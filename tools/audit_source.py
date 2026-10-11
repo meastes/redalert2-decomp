@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 raw=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT)
 paths=sorted(set(p.decode() for p in raw.split(b'\0') if p))
-blocked_suffixes={'.exe','.dll','.mix','.vxl','.hva','.pal','.shp','.tem','.sno','.map','.cab','.iso','.bin','.dmg','.cue','.ppm','.png','.bmp','.disasm','.dylib','.a','.o','.pyc'}
+blocked_suffixes={'.exe','.dll','.mix','.vxl','.vpl','.hva','.pal','.shp','.tem','.sno','.map','.cab','.iso','.bin','.dmg','.cue','.ppm','.png','.bmp','.disasm','.dylib','.a','.o','.pyc'}
 errors=[]
 for name in paths:
     p=Path(name)
@@ -17,7 +17,7 @@ for name in paths:
         with full.open('rb') as f:magic=f.read(4)
         if magic[:2]==b'MZ' or magic in (b'\x7fELF',b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe'):
             errors.append(name+': executable magic')
-for local in ('private/derived/direction-data.bin','private/game/ra2.mix','private/disc-allied/game.exe','build/native/redalert2-native','private/references/OpenRA/.git/config'):
+for local in ('private/derived/direction-data.bin','private/derived/render-data.bin','private/presentation/voxels.vpl','private/game/ra2.mix','private/disc-allied/game.exe','build/native/redalert2-native','private/references/OpenRA/.git/config'):
     if subprocess.run(['git','check-ignore','--quiet',local],cwd=ROOT).returncode!=0:errors.append(local+': not ignored')
 if errors:raise SystemExit('\n'.join(errors))
 print(f'{len(paths)} source candidates audited: PASS; owned data, binaries and research ignored')

@@ -23,6 +23,10 @@ user's fingerprinted executable only by the optional local research harness.
   No license file was found in this snapshot. No headers or code were incorporated.
   `Facing.h`/`Dir.h`, locomotion declarations and Unit/Foot/Techno declarations
   supplied search vocabulary and structure hypotheses only.
+  Milestone 5 additionally inspected Drawing/Convert/ColorScheme/IsometricTile
+  declarations for naming and type hypotheses. Their headers/implementations were
+  not incorporated; lighting, palette and depth primitives were located and
+  verified independently in the fingerprinted base binary.
   All implemented facing behavior was re-established from the base RA2 executable;
   a material division-order difference was found. No YR addresses are used.
 - **Outpost 2 native**, user's sibling checkout: read-only design reference, not a

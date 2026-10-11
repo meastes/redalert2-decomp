@@ -8,7 +8,7 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 | --- | --- | --- |
 | Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive and turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
 | Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
-| Presentation | `ra2_render`, `src/render` | Portable pixel buffer; terrain composition and voxel mesh rasterization. No SDL types or platform APIs. |
+| Presentation | `ra2_render`, `src/render` | Recovered normal shading, RGB565 palettes, VPL lookup and depth primitives; adapted camera/triangle rasterizer and shared terrain depth. No SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
 | Recovery | `tools/inspect_exe.py`, `tests/compare_*.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
@@ -36,6 +36,10 @@ the same drive core to six ordinary raw tracks and 64 transition descriptors,
 including the stock Rhino's guard against mid-curve switching. Direct-route and
 waypoint controls supply the queue; a copied-drive preview checks sampled footprint
 clearance before acceptance. This is bounded command integration, not route search.
+Milestone 5 adds the isolated presentation primitives in Lighting.cpp and their
+integration into the existing renderer. Prepared render data stays outside Git;
+GAME.EXE runtime reads remain limited to track data. See PRESENTATION.md for the
+original square-root quantization and remaining geometry/lighting adapters.
 
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.

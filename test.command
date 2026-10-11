@@ -9,5 +9,6 @@ python3 tests/test_prepare_data.py
 if [[ $# -gt 0 ]]; then
   if [[ "$1" != --data-dir || $# -ne 2 ]]; then echo 'Usage: ./test.command [--data-dir OWNED_INSTALL]' >&2; exit 2; fi
   build/native/ra2-inspect "$2"
+  build/native/presentation-check "$2"
   build/native/redalert2-native --data-dir "$2" --smoke-test
 fi
