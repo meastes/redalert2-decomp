@@ -8,13 +8,13 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-Milestone 3 adds recovered skirmish pacing and destination-aware turret aiming:
-**29,627 original-routine comparisons passed**, alongside the existing **30,608
-movement** and **16,598 facing** comparisons. The prototype preserves original
-track arithmetic, floating-point behavior and bearing-table quantization.
+Milestone 4 adds original ordinary curved tracks, waypoint queues and changed
+orders while moving: **48,240 new original-routine comparisons passed**, bringing
+the regression total to **125,073**. The prototype preserves original track
+arithmetic, floating-point behavior, skirmish pacing and bearing-table quantization.
 Mouse routing, display refresh, pause integration, lighting, shadows and clearance
 still include adapters. This is not full gameplay or presentation fidelity.
-See [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
+See [curved tracks](docs/CURVES.md), [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
 [original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
 
 ## Try the prepared prototype on this Mac
@@ -46,23 +46,27 @@ Terrain is visible; omitted objects and overlays are not drawn.
 | Control | Action |
 | --- | --- |
 | Left-click Rhino | Select; clicking elsewhere deselects |
-| Right-click | Move along the nearest of eight clear, level rays, 1–23 cells; yellow marker shows the endpoint |
+| Right-click | Direct route to the clicked cell center, up to 23 pending cells; yellow marker shows the endpoint |
+| Ctrl + right-click | Append a waypoint to the pending route |
 | Shift + right-click | Aim the turret independently |
-| Q / E | Request a 45-degree body turn; finish the active cell before turning |
+| Q / E | Request a 45-degree body turn; finish the active track before turning |
 | A / D | Manual 45-degree turret turn; next move restores automatic following |
-| S | Stop at the active cell center using the original capped speed |
+| S | Finish the active track using the original capped stop speed |
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | Space / Escape | Pause / quit |
 
-Controls and eight-way ray selection are temporary and displayed in the window.
-Rejected routes do not invoke pathfinding. Retargeting while translating finishes
-the active cell before selecting a new straight segment; original curved tracks
-are not implemented. Orders changed during a body turn are checked against the
-original process. Paths crossing slopes, different elevations, omitted objects,
-overlays or non-whitelisted terrain are rejected. A rejected replacement move
-leaves an already valid move active. Without manual aim, the turret aims at the movement destination; after the
+Controls and direct-route selection are temporary and displayed in the window.
+The route takes diagonal cells first, then the remaining axis; it does not search
+for detours. The drive chooses original curves from those queued directions.
+Waypoints define direction changes, not mandatory intermediate stops. Retargeting
+a moving stock Rhino finishes its committed track, which can span two cells,
+before following the new route. This non-passive Unit behavior is checked against
+the original process. Clearance previews the actual curved motion with a sampled
+footprint. Slopes, different elevations, omitted objects, overlays and unsupported
+terrain are rejected. A rejected order leaves the existing move active.
+Without manual aim, the turret aims at the movement destination; after the
 coordinate target clears, it follows the body through the recovered update. Manual aim overrides that following until another move command.
 
 Game speed defaults to 3. Set it at launch with `./run.command --speed 5`.
@@ -175,14 +179,16 @@ build/tools-env/bin/python tests/compare_movement.py \
   --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_timing_targeting.py \
   --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_curves.py \
+  --exe private/disc-allied/game.exe
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
 no original game process and no modified instruction bytes. Facing/movement
 checks need no Windows API stubs. Timing tests explicitly substitute timeGetTime
 and Sleep with a deterministic clock; these are research-only test doubles.
-The movement suite substitutes explicitly listed flat-world services for map,
-occupation and mission access; its movement arithmetic and turret routines run
+The movement/curve suites substitute explicitly listed flat-world services for map,
+occupation, neighbor-cell and mission access; their movement arithmetic and turret routines run
 unchanged. This does not verify original pathfinding, combat targets or full missions.
 Unicorn requires executable/JIT memory and SDL requires the Mac window server;
 a restricted automation sandbox can block them. Run these commands from a normal

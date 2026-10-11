@@ -18,8 +18,8 @@ public:
     std::int32_t tick=0;
     bool moving=false,selected=false,paused=false;
     std::string status="LEFT CLICK THE RHINO TO SELECT";
-    Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data);
-    bool move(Position target,const std::function<bool(int,int,int)>& clear);
+    Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data,bool passive=false);
+    bool move(Position target,const std::function<bool(int,int,int)>& clear,bool append=false);
     void turnBody(int delta);
     void turnTurret(int delta);
     void aim(Position target);

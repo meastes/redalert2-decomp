@@ -6,7 +6,7 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
-| Simulation | `ra2_sim`, `src/sim` | Recovered facing and bounded flat drive/turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
+| Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive and turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
 | Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
 | Presentation | `ra2_render`, `src/render` | Portable pixel buffer; terrain composition and voxel mesh rasterization. No SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
@@ -25,10 +25,17 @@ one identity HVA frame per part in this supplied data set.
 2. Extract owned content to ignored local storage, fingerprint the base executable,
    inspect public licenses, and document format/evidence boundaries.
 3. Read one original map and original terrain/voxel/palette/animation files.
-4. Select one Rhino, turn body/turret separately, and issue bounded straight moves.
+4. Select one Rhino, turn body/turret separately, and issue bounded moves.
 5. Differentially verify facing behavior against this exact base-game executable;
    separately run synthetic, owned-data, rendering, and SDL integration checks.
 6. Preserve commands, evidence, known approximations and the next recovery work.
+
+Milestone 2 replaced translation with recovered straight drive arithmetic.
+Milestone 3 added skirmish pacing and destination bearings. Milestone 4 extends
+the same drive core to six ordinary raw tracks and 64 transition descriptors,
+including the stock Rhino's guard against mid-curve switching. Direct-route and
+waypoint controls supply the queue; a copied-drive preview checks sampled footprint
+clearance before acceptance. This is bounded command integration, not route search.
 
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.
@@ -43,10 +50,11 @@ Cell-space doubles are presentation/input conversions only. Track interpolation
 retains original binary64 operations, a float32 store, truncation, and round-toward-
 zero behavior, scoped to restore the host rounding mode. See MOVEMENT.md for the
 x87 control-word evidence and the bounded domain compared on arm64. Direction
-queues, plane-relative Z, mouse snapping, display cadence, pause and target lifetime remain adapters.
+queues, plane-relative Z, direct routing, sampled clearance, display cadence, pause
+and target lifetime remain adapters.
 The skirmish host uses original coarse timer quanta with no catch-up accumulation;
 destination bearings use prepared original lookup data, not standard atan2.
-See TIMING_TARGETING.md for oracle and platform-integration boundaries.
+See TIMING_TARGETING.md and CURVES.md for oracle and platform-integration boundaries.
 
 ## Portability
 

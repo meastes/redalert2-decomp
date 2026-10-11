@@ -107,7 +107,7 @@ void Renderer::vehiclePart(const VehiclePart& model,const std::vector<Face>& fac
 void Renderer::draw(const Simulation& sim) {
     if(!valid_||!(camera==previous_)) terrain();pixels=ground_;std::fill(depth_.begin(),depth_.end(),-1e20f);
     if(sim.selected && sim.drive.hasDestination) {
-        // Temporary command marker shows the actual snapped eight-way endpoint.
+        // Temporary command marker shows the actual queued-route endpoint.
         const auto goal=project(sim.drive.destination.x/256.0,sim.drive.destination.y/256.0,sim.elevation);
         for(int i=-7;i<=7;++i) {
             auto put=[&](int x,int y){if(x>=0&&y>=0&&x<width&&y<height)pixels[std::size_t(y)*width+x]=0xfff7dc70;};

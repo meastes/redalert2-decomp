@@ -1,132 +1,146 @@
-# Handoff — milestone 3: skirmish timing and destination aiming
+# Handoff — milestone 4: original curved tracks
 
 October 10, 2026. Ivalice, arm64, macOS 26.6.2.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
 
-Milestone 1 is preserved in `d5bdc66`; milestone 2 is preserved in `cd17eb8`.
-Read [TIMING_TARGETING.md](TIMING_TARGETING.md) for the new evidence and limits,
-[MOVEMENT.md](MOVEMENT.md) for drive recovery, and [RECOVERY.md](RECOVERY.md) for
-the exact executable identity and facing oracle.
+Earlier milestones are preserved in `d5bdc66`, `cd17eb8` and `0e6eb78`.
+Read [CURVES.md](CURVES.md) for this milestone's evidence and boundaries,
+[TIMING_TARGETING.md](TIMING_TARGETING.md) for pacing and bearings,
+[MOVEMENT.md](MOVEMENT.md) for drive arithmetic, and [RECOVERY.md](RECOVERY.md)
+for the exact executable identity and facing oracle.
 
 ## What works now
 
-The native prototype loads the original map and Rhino, supports selection and
-bounded straight movement, and now applies the recovered foreground-skirmish
-pacing policy. The original 16 ms coarse clock and speed-slider conversion replace
-the fixed 15 Hz catch-up accumulator. Speed changes apply to the next frame timer;
-late work does not produce a burst of missed simulation updates.
+The native prototype loads the original map and Rhino, supports selection,
+independent body/turret turns, recovered ordinary curved movement, waypoint queues
+and changed orders while moving. The existing skirmish clock and quantized turret
+bearings remain intact. Simulation, assets, rendering and SDL stay separate.
 
-The turret uses the original quantized destination bearing while a movement target
-is active, and body following after that coordinate target clears. Busy turrets
-finish their current turns. Manual Shift-right-click aim uses the same recovered
-bearing calculation, while remaining a temporary control override.
+The core reads six ordinary point streams and 64 transition descriptors from the
+hash-checked supplied GAME.EXE. It applies original track selection, one/two-cell
+queue consumption, point facings, interpolation, arrival credit and stopping.
+The application never executes original code.
 
-Every simulation update is rendered, including uncapped mode. The camera/UI can
-also refresh during timer waits. That display scheduling is a native-host choice,
-not a claim of original DirectDraw behavior or original-machine throughput.
+A key recovery finding: **a stock Rhino completes its committed curve before
+following a replacement route**. The original mid-curve switch is guarded by the
+UnitType `Passive` field. The normal Rhino is non-passive; controlled tests also
+exercise the enabled switch branch without claiming complete passive-unit behavior.
 
 ## Try it
 
 ```sh
+cd /Volumes/Lesalia/Code/redalert2-native
 ./build.command
 ./run.command
-# Optional initial slider position:
-./run.command --speed 5
 ```
 
-Close an older running prototype first. Defaults are already prepared locally.
-Use **[ / ]** to slow down / speed up. Positions run from 0 (slowest) through 6
-(uncapped); the prototype defaults to 3. The current setting appears in the footer.
+Close an older running prototype first. The owned game files and separate direction
+data are already prepared locally. The prototype remains an arm64 development
+build linked to the installed Homebrew libraries, not a packaged app bundle.
 
-Left-click selects; right-click chooses the nearest eight-way clear movement ray,
-1–23 cells. The yellow marker shows its actual endpoint. S finishes the active cell
-at the recovered capped stop speed. Q/E request a body turn after that cell. A/D
-or Shift-right-click manually aim the turret; a new move restores automatic aiming.
-Space pauses, R resets, H centers, arrows pan and the wheel zooms.
+- Left-click selects the tank. Right-click targets the clicked cell center along
+  a direct route; Ctrl-right-click appends a waypoint. The yellow marker shows
+  the final endpoint. The queue is limited to 23 pending cells.
+- To see a compact curve, pause with Space, select the Rhino, right-click one cell
+  north, then Ctrl-right-click one cell east of that destination. Resume with
+  Space. A waypoint supplies a bend rather than requiring an intermediate stop.
+- S finishes the active track at the original capped stop speed. A curved track
+  can span two cells. Q/E defer a manual body turn until that track finishes.
+- A/D or Shift-right-click manually aim the turret; a new move restores automatic
+  destination aiming. R resets, H centers, arrows pan and the wheel zooms.
+- [ / ] change game speed from 0 (slowest) to 6 (uncapped); default is 3.
+  `./run.command --speed 5` selects an initial setting. Space pauses, Escape quits.
 
-## Data boundary
+Direct routes take diagonal cells first, then the remaining axis. There is no
+detour search. Clearance previews the actual curve with a sampled footprint,
+including any committed active track. Rejected orders preserve the current move.
+The controls and clearance policy are labeled adapters in the prototype.
 
-The runtime still reads only track data from the hash-checked original GAME.EXE.
-It never executes it. Angle data is prepared separately into ignored private data:
+## Verification completed
+
+| Original-routine suite | Matched comparisons |
+| --- | ---: |
+| New ordinary curves, 304 traces | 48,240 |
+| Existing movement, 144 traces | 30,608 |
+| Timing and targeting | 29,627 |
+| Facing | 16,598 |
+| **Total** | **125,073** |
+
+The curve suite covers every direction pair, stops, route replacement around
+jump points, mixed routes, interpolation and the Passive guard. It compares exact
+integer coordinates, track/index/accumulator state, headings, flags, endpoints
+and queue prefixes against isolated original routines. Branch instrumentation
+confirms fallback, one/two-cell consumption and actual enabled switch commits.
+All address-based runs use the exact base executable hash in RECOVERY.md.
+
+Original instruction bytes are unchanged. Flat-world map/admission/occupation,
+neighbor-cell and mission services are explicit fixtures; supplied queues bypass
+original pathfinding. Timing uses deterministic clock/Sleep services. These are
+routine-boundary checks, not whole-game parity or original-performance recordings.
+
+Additional regression checks pass:
+
+- 59 synthetic C++ checks, two disc-reader tests and two preparation-safety tests.
+- Owned-data map/terrain/tank load, rendering, straight movement and curved waypoint
+  integration. Minimal runtime inputs also remain sufficient.
+- A 170-frame SDL smoke through actual input/host code: selection, body/turret,
+  movement, speed, pause, curved waypoints and a mid-curve replacement order.
+- Real-clock smoke of the normal SDL loop at default speed; this verifies native
+  liveness/pacing bounds, not original-machine throughput.
+- ASan/UBSan headless tests and owned-data rendering/movement integration, plus
+  all 48,240 cached curve states replayed through the instrumented native runner.
+- Source audit and diff checks. Original data, binaries, disassembly and previews
+  remain ignored. No new third-party source or dependency was incorporated.
 
 ```sh
-python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
-```
-
-This has already been done here. The command is idempotent for identical data,
-refuses unknown source hashes, refuses output inside the source installation tree,
-and never overwrites different existing output. Its generated file is
-`private/derived/direction-data.bin`, validated again by the native reader's hash.
-It must not enter Git or a distribution. No original lookup arrays are compiled
-into the application. Python is needed for preparation/testing, not the game.
-
-`run.command` selects the prepared local game folder even when options are supplied;
-explicit `--data-dir` and `RA2_DATA_DIR` still take precedence. To launch from another
-working directory, pass `--direction-data /absolute/path/to/direction-data.bin`.
-
-## Verification
-
-- **29,627 new original/native comparisons passed**: 756 timer cases, 616 complete
-  skirmish waits, 6,361 bearings, 12,294 table-boundary inputs and 9,600 turret updates.
-- **30,608 movement** and **16,598 facing** comparisons still pass: **76,833 total**.
-- Timing comparisons use deterministic timeGetTime/Sleep test doubles and a
-  presentation-service boundary. Targeting uses coordinate/weapon service fixtures.
-  Original instruction bytes remain unchanged. See the recovery note for the exact
-  boundaries; these are not whole-game or original-performance recordings.
-- **51 synthetic C++ checks**, two disc-reader tests and two preparation-safety
-  tests pass. They include pacing boundaries, pause/resume, FP-mode restoration,
-  target clearing, derived-data hash rejection and source-tree protection.
-- Mac SDL tests pass selection, destination movement, turret controls, speed keys,
-  pause/resume and 90 rendered frames through the actual input/host code.
-- Real-clock SDL smoke checks exercise the normal loop at slow, default, faster
-  and uncapped settings. These check this prototype's pacing bound and liveness;
-  measured throughput is not a fidelity claim about the original executable.
-- AddressSanitizer/UndefinedBehaviorSanitizer headless tests and owned-data
-  load/render/movement integration pass. These establish native safety/regression
-  coverage, independently of the original-routine oracle.
-
-Commands:
-
-```sh
+./test.command
 ./test.command --data-dir "$PWD/private/game"
 ./run.command --speed 3 --timing-smoke-test
 build/tools-env/bin/python tests/compare_original.py --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_movement.py --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_timing_targeting.py --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_curves.py --exe private/disc-allied/game.exe
 python3 tools/audit_source.py
 ```
 
-Unicorn requires an authorized JIT-capable research context; SDL window tests need
-the Mac window server. Neither Windows code nor Unicorn is a runtime dependency.
+Unicorn needs a JIT-capable research context; SDL window tests need the Mac window
+server. Neither Python nor Unicorn enters the game runtime. Sanitizer build
+commands are in README. The inspect tool can save a mid-curve visual QA frame:
 
-Local evidence is kept in `private/timing-targeting-report.json`,
-`private/movement-report.json`, `private/recovery-report.json`, and the source
-identity/import manifests. Reports contain hashes of the actual native test
-executables. New disassembly/probes remain under `private/timing/`.
+```sh
+build/native/ra2-inspect private/game mp03t4.map build/preview.ppm
+sips -s format png build/preview.ppm.curve.ppm --out build/curve.png
+```
+
+The image checks presentation integration only; it establishes no original pixel
+fidelity. Reports live at `private/curves-report.json`,
+`private/curves-sanitize-report.json`, `private/movement-report.json`,
+`private/timing-targeting-report.json` and `private/recovery-report.json`.
+They record native binary hashes. New local probes/disassembly/vectors are under
+`private/curves/`; no extracted point streams or original instructions enter Git.
 
 ## Remaining approximations and next milestone
 
-The timer is the **foreground skirmish branch**, not campaign/network scheduling,
-background-focus behavior, Windows sleep accuracy, imported RA2.INI preferences,
-or a reconstructed match update order. Native pause resumes with a fresh timer.
-The simulation owns an optional target coordinate and clears it on stop/arrival;
-original mission/actor lifetime and combat targeting are not implemented.
+Mouse routing, sampled footprint clearance, queue replacement, coordinate-target
+lifetime, manual input, native pause and display scheduling remain adapters.
+The recovered core covers flat ordinary tracks for a healthy, unpromoted Rhino.
+It does not cover short/special tracks, blocked-cell reactions, original occupation,
+ramps, general route finding or full actor/mission behavior. Runtime support for a
+Passive key does not establish arbitrary mod/unit support.
 
-The existing flat-plane Rhino profile remains: healthy/unpromoted, neutral speed
-multipliers, fixed terrain elevation and a supplied straight queue. Mouse ray
-selection, conservative clearance and cell-boundary redirects are adapters.
-Original curved tracks, route finding, ramps and collisions remain deferred.
-Lighting, shadows, normals, occlusion and full scenery are still incomplete; audio,
-combat, economy, AI, campaigns, multiplayer, saves and Yuri's Revenge remain absent.
-Only Apple Silicon macOS has been tested.
+The timer is the foreground skirmish branch, not campaign/network timing or a
+reconstructed match update order. Lighting, voxel normals, shadows, terrain/unit
+occlusion and exact rasterization remain presentation approximations. Scenery,
+audio, combat, economy, AI, campaigns, multiplayer, original saves and Yuri's
+Revenge remain absent. Only Apple Silicon macOS is tested.
 
-The next recommended bounded milestone is **original curved-track transitions and
-changed orders while moving**, preserving these oracles. Start from the track-jump
-branch near `0x4A1730`, the owned additional track data and an explicit supplied-route
-fixture. Keep general pathfinding separate. Alternatively, voxel lighting/occlusion
-can be a separate presentation milestone. TIMING_TARGETING.md includes precise
-original-game observation requests for broader timing and target-lifetime parity.
+The recommended next bounded milestone is **original voxel lighting/palette
+treatment and terrain/unit occlusion**. Preserve the movement oracles and pin
+rendering evidence to this executable. If advancing navigation first, recover
+blocked-cell admission/occupation and short-track selection before adding obstacle
+navigation. CURVES.md and TIMING_TARGETING.md specify original-game observations
+needed to validate the remaining command and target-lifetime boundaries.
 
-All original media, derived content, binaries, environments and reference clones
-remain ignored. No remote or publication was created. Source images/installations
-and the sibling Outpost 2 project were left unchanged.
+Source discs/installations and the sibling Outpost 2 project were left unchanged.
+No remote, public release or hosting was created. Do not accept Xcode licenses or
+change global tool selection; `build.command` continues to honor DEVELOPER_DIR.

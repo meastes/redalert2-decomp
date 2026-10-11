@@ -2,6 +2,9 @@
 
 The drive recovery remains current. [TIMING_TARGETING.md](TIMING_TARGETING.md)
 supersedes the 15 Hz host cadence and destination-bearing limitations below.
+[CURVES.md](CURVES.md) supersedes the straight-only, two-stream and cell-boundary
+redirect limitations below with six ordinary streams, curved transitions and a
+tested Passive guard. This document retains the milestone 2 evidence and scope.
 
 October 10, 2026. Baseline commit: `d5bdc66` (tested milestone 1).
 The oracle remains the Allied-disc base RA2 `GAME.EXE`, SHA-256:

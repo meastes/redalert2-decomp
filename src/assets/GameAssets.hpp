@@ -16,6 +16,7 @@ public:
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
     VehiclePart body,turret,barrel;
     int rot=0,speed=0;
+    bool passive=false;
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;

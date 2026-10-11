@@ -16,42 +16,60 @@ static Coord startingCoordinate(Position p) {
     // Bounded flat-plane Z=0; terrain elevation remains separate presentation data.
     return {int(std::llround(p.x*256)),int(std::llround(p.y*256)),0};
 }
-Simulation::Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data)
-    :drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {refresh();}
+Simulation::Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data,bool passive)
+    :drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {drive.passive=passive;refresh();}
 void Simulation::refresh() {position={drive.position.x/256.0,drive.position.y/256.0};moving=drive.active();}
-bool Simulation::move(Position target,const std::function<bool(int,int,int)>& clear) {
-    if(!std::isfinite(target.x)||!std::isfinite(target.y)) return false;
+bool Simulation::move(Position target,const std::function<bool(int,int,int)>& clear,bool append) {
+    if(!std::isfinite(target.x)||!std::isfinite(target.y)||target.x<0||target.y<0||target.x>=1024||target.y>=1024) return false;
     const Coord anchor=drive.driving?drive.head:drive.position;
-    const Position from{anchor.x/256.0,anchor.y/256.0};
-    const double dx=target.x-from.x,dy=target.y-from.y;
-    if(std::hypot(dx,dy)>32) {status="BOUNDED TEST: CHOOSE A DESTINATION WITHIN 23 CELLS";return false;}
-    const int direction=((unsigned(directionTo(from,target))+4096)>>13)&7;
-    const auto [ox,oy]=directionOffset(direction);
-    const int count=int(std::llround((dx*ox+dy*oy)/(ox*ox+oy*oy)));
-    if(count<1||count>23) {status="CHOOSE A DESTINATION 1-23 CELLS AWAY";return false;}
-    // Temporary eight-way command adapter. A ray is checked conservatively; this
-    // does not perform or claim original pathfinding, footprint or terrain rules.
-    const int samples=count*32;
-    for(int i=0;i<=samples;++i) {
-        const double distance=double(i)*count/samples;
-        const double x=from.x+ox*distance,y=from.y+oy*distance;
-        for(const double px:{-0.25,0.25}) for(const double py:{-0.25,0.25})
-            if(!clear(int(std::floor(x+px)),int(std::floor(y+py)),elevation)) {
-                status="ROUTE REJECTED: CHOOSE A LEVEL CLEAR EIGHT-WAY RAY";return false;
-            }
+    const Coord start=append&&drive.hasDestination?drive.destination:anchor;
+    const Coord destination=cellCenter(int(std::floor(target.x)),int(std::floor(target.y)));
+    int dx=destination.x/256-start.x/256,dy=destination.y/256-start.y/256;
+    std::vector<int> route;
+    if(append&&drive.hasDestination) route.assign(drive.route.begin(),drive.route.end());
+    const auto distance=std::max(std::abs(dx),std::abs(dy));
+    if(distance==0) {status="CHOOSE A DIFFERENT DESTINATION CELL";return false;}
+    if(route.size()+std::size_t(distance)>23) {status="BOUNDED ROUTE: AT MOST 23 QUEUED CELLS";return false;}
+    // Temporary direct route: diagonal steps first, then the remaining axis.
+    // No detours or search. The original core selects curves from this queue.
+    while(dx||dy) {
+        const int sx=(dx>0)-(dx<0),sy=(dy>0)-(dy<0);
+        for(int d=0;d<8;++d) if(directionOffset(d)==std::pair{sx,sy}) {route.push_back(d);break;}
+        dx-=sx;dy-=sy;
     }
-    // Redirects during translation are queued until the active cell completes.
-    // Curved tracks are deliberately outside this milestone and remain an adapter.
-    drive.order({anchor.x+ox*count*256,anchor.y+oy*count*256,0},std::vector<int>(count,direction));
-    drive.navigationTarget=drive.destination;
+    Drive preview=drive;preview.order(destination,route);
+    auto previous=preview.position;
+    // Bounded sampled-footprint check over the actual recovered motion, including
+    // the already committed track. It is not original collision/pathfinding code.
+    bool completed=false;
+    for(int step=0;step<4096;++step) {
+        if(step) preview.processMovement(signed32(std::uint32_t(tick)+std::uint32_t(step)));
+        const auto at=preview.position;
+        const int samples=std::max(1,(std::max(std::abs(at.x-previous.x),std::abs(at.y-previous.y))+15)/16);
+        for(int sample=0;sample<=samples;++sample) {
+            const double fraction=double(sample)/samples;
+            const double x=(previous.x+(at.x-previous.x)*fraction)/256.0;
+            const double y=(previous.y+(at.y-previous.y)*fraction)/256.0;
+            for(double ox:{-0.25,0.25}) for(double oy:{-0.25,0.25}) {
+                if(!clear(int(std::floor(x+ox)),int(std::floor(y+oy)),elevation)) {
+                    status="DIRECT ROUTE BLOCKED / NO DETOUR SEARCH";return false;
+                }
+            }
+        }
+        previous=at;
+        if(!preview.active()) {completed=preview.position==destination;break;}
+    }
+    if(!completed) {status="ROUTE EXCEEDS THE BOUNDED PREVIEW";return false;}
+    drive.order(destination,route);drive.navigationTarget=destination;
     pendingBodyTurn_.reset();stopRequested_=false;refresh();
-    status="RECOVERED STRAIGHT TRACK / EIGHT-WAY COMMAND ADAPTER";return true;
+    status=append?"WAYPOINT APPENDED / ORIGINAL TRACK CURVES":"ORIGINAL TRACK CURVES / DIRECT-ROUTE ADAPTER";
+    return true;
 }
 void Simulation::turnBody(int delta) {
     const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();drive.navigationTarget.reset();stopRequested_=true;
     if(drive.driving) pendingBodyTurn_=heading;
     else drive.body.setDesired(heading,tick);
-    refresh();status="BODY TURN / ACTIVE CELL FINISHES BEFORE MANUAL TURN";
+    refresh();status="BODY TURN / ACTIVE TRACK FINISHES BEFORE MANUAL TURN";
 }
 void Simulation::turnTurret(int delta) {
     drive.manualTurret=true;drive.turret.setDesired(std::uint16_t(drive.turret.desired+delta),tick);
@@ -63,7 +81,7 @@ void Simulation::aim(Position target) {
     drive.aimAt(startingCoordinate(target),tick);
     status="RECOVERED BEARING / MANUAL AIM CONTROL";
 }
-void Simulation::stop() {drive.stop();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE CELL":"STOPPED";}
+void Simulation::stop() {drive.stop();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE TRACK":"STOPPED";}
 void Simulation::step() {
     if(paused) return;tick=signed32(std::uint32_t(tick)+1);
     const bool wasMoving=moving;drive.processMovement(tick);
@@ -72,6 +90,6 @@ void Simulation::step() {
     if(!drive.active()) drive.navigationTarget.reset();
     drive.updateTurret(tick);
     if(!drive.driving && pendingBodyTurn_) {drive.body.setDesired(*pendingBodyTurn_,tick);pendingBodyTurn_.reset();}
-    refresh();if(wasMoving&&!moving) status=stopRequested_?"STOPPED / ACTIVE CELL FINISHED":"ARRIVED / ORIGINAL STRAIGHT-TRACK MOVEMENT";
+    refresh();if(wasMoving&&!moving) status=stopRequested_?"STOPPED / ACTIVE TRACK FINISHED":"ARRIVED / ORIGINAL TRACK MOVEMENT";
 }
 }
