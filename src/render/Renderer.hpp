@@ -3,6 +3,7 @@
 #include "assets/GameAssets.hpp"
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
+#include "render/VoxelRaster.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -10,11 +11,10 @@ struct Camera {
     double x=0,y=0,zoom=1.5;
     bool operator==(const Camera&) const = default;
 };
-struct Face {
-    std::array<Vec3,4> corners;
-    std::uint8_t color=0,normal=0;
-    int axis=0;
-    std::size_t section=0;
+struct PartRasterCache {
+    Matrix pose{};
+    int frame=-1;
+    RasterFrame bitmap;
 };
 class Renderer {
     const GameAssets& assets_;
@@ -23,10 +23,9 @@ class Renderer {
     std::vector<Palette16> terrainPalettes_,unitPalettes_;
     Camera previous_{};
     bool valid_=false;
-    std::vector<Face> body_,turret_,barrel_;
+    PartRasterCache body_,turret_,barrel_;
     void terrain();
-    void vehiclePart(const VehiclePart& model,const std::vector<Face>& mesh,std::uint16_t heading,const Simulation& sim);
-    void triangle(const std::array<Vec3,3>& points,std::uint8_t index,std::uint16_t color);
+    void vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim);
     int depthValue(double worldDepth) const;
 public:
     int width,height;

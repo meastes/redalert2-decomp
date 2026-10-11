@@ -3,6 +3,7 @@
 #include "assets/Formats.hpp"
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
+#include "render/VoxelRaster.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -113,7 +114,19 @@ int main() {
     auto animation=readHva(Data(hva));require(animation.frames==1&&animation.names[0]=="x"&&animation.at(0,0)[3]==3,"HVA row-major translation");rejects([&]{animation.at(1,0);},"HVA frame bounds");hva.resize(60);rejects([&]{readHva(Data(hva));},"HVA truncated");
     Bytes vxl(802+28+13+92);const std::string magic="Voxel Animation";std::copy(magic.begin(),magic.end(),vxl.begin());put32(vxl,20,1);put32(vxl,24,1);put32(vxl,28,13);vxl[802]='x';const int b=830,foot=b+13;put32(vxl,b,0);put32(vxl,b+4,4);vxl[b+8]=0;vxl[b+9]=1;vxl[b+10]=7;vxl[b+11]=3;vxl[b+12]=1;
     put32(vxl,foot,0);put32(vxl,foot+4,4);put32(vxl,foot+8,8);putFloat(vxl,foot+12,1);putFloat(vxl,foot+76,1);putFloat(vxl,foot+80,1);putFloat(vxl,foot+84,1);vxl[foot+88]=vxl[foot+89]=vxl[foot+90]=1;vxl[foot+91]=4;
-    auto model=readVxl(Data(vxl));require(model.sections.size()==1&&model.sections[0].voxels.size()==1&&model.sections[0].voxels[0].color==7&&model.sections[0].voxels[0].normal==3,"VXL span decoding");vxl[b+12]=2;rejects([&]{readVxl(Data(vxl));},"VXL corrupt duplicate count");
+    auto model=readVxl(Data(vxl));require(model.sections.size()==1&&model.sections[0].voxels.size()==1&&model.sections[0].voxels[0].color==7&&model.sections[0].voxels[0].normal==3,"VXL span decoding");
+    require(model.sections[0].spans[0]==Bytes({0,1,7,3,1}),"retain validated original span sequence");
+    vxl[b+12]=2;rejects([&]{readVxl(Data(vxl));},"VXL corrupt duplicate count");
+    require(voxelHeading(1023)==0&&voxelHeading(1024)==1&&voxelHeading(65535)==0,"32-bin raster heading ties and wrap");
+    rejects([]{readRasterData(Data(Bytes(41312)));},"raster data hash mismatch rejected");
+    RasterData syntheticRaster;std::array<std::uint8_t,256> flatShade;flatShade.fill(1);voxelPalette.sections[1][7]=77;
+    // Deliberately degenerate one-column synthetic traversal; no extracted table.
+    auto raster=rasterVoxel(syntheticRaster,model.sections[0],voxelIdentity(),flatShade,voxelPalette);
+    require(raster.pixels[127*256+128]==77&&std::count(raster.pixels.begin(),raster.pixels.end(),77)==1,"indexed single-voxel coverage");
+    require(raster.rectangle==std::array<int,6>{-4,-4,124,124,9,9},"original scratch crop truncation");
+    require(std::fegetround()==hostRounding,"raster restores host rounding");
+    auto oversized=voxelIdentity();oversized[0]=300;
+    rejects([&]{rasterVoxel(syntheticRaster,model.sections[0],oversized,flatShade,voxelPalette);},"scratch extent bound");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

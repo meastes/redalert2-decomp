@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
-#include <numbers>
 #include <numeric>
 
 namespace ra2 {
@@ -14,39 +13,19 @@ int shadeRow(const MapData& map,int elevation) {
     return int(std::clamp((map.ambient+elevation*map.level)*26,0.0,52.0));
 }
 }
-static std::vector<Face> mesh(const VehiclePart& model) {
-    std::vector<Face> faces;
-    constexpr int neighbor[6][3]={{-1,0,0},{1,0,0},{0,-1,0},{0,1,0},{0,0,-1},{0,0,1}};
-    constexpr int corners[6][4][3]={{{0,0,0},{0,0,1},{0,1,1},{0,1,0}},{{1,0,0},{1,1,0},{1,1,1},{1,0,1}},{{0,0,0},{1,0,0},{1,0,1},{0,0,1}},{{0,1,0},{0,1,1},{1,1,1},{1,1,0}},{{0,0,0},{0,1,0},{1,1,0},{1,0,0}},{{0,0,1},{1,0,1},{1,1,1},{0,1,1}}};
-    for(std::size_t si=0;si<model.voxels.sections.size();++si) {
-        const auto& s=model.voxels.sections[si];const int sx=s.size[0],sy=s.size[1],sz=s.size[2];
-        Bytes solid(std::size_t(sx)*sy*sz);auto index=[&](int x,int y,int z){return (z*sy+y)*sx+x;};
-        for(const auto& v:s.voxels) solid[index(v.x,v.y,v.z)]=1;
-        const Vec3 step{(s.max.x-s.min.x)/sx,(s.max.y-s.min.y)/sy,(s.max.z-s.min.z)/sz};
-        for(const auto& v:s.voxels) for(int side=0;side<6;++side) {
-            const int nx=v.x+neighbor[side][0],ny=v.y+neighbor[side][1],nz=v.z+neighbor[side][2];
-            if(nx>=0&&ny>=0&&nz>=0&&nx<sx&&ny<sy&&nz<sz&&solid[index(nx,ny,nz)]) continue;
-            Face f;f.color=v.color;f.normal=v.normal;f.axis=side;f.section=si;
-            for(int k=0;k<4;++k) f.corners[k]={s.min.x+(v.x+corners[side][k][0])*step.x,s.min.y+(v.y+corners[side][k][1])*step.y,s.min.z+(v.z+corners[side][k][2])*step.z};
-            faces.push_back(f);
-        }
-    }
-    return faces;
-}
 Renderer::Renderer(const GameAssets& assets,int w,int h):assets_(assets),width(w),height(h),pixels(std::size_t(w)*h) {
     if(w<=0||h<=0||w>4096||h>4096) throw std::runtime_error("Invalid framebuffer size");
     if(!std::isfinite(assets.map.ambient)||!std::isfinite(assets.map.level))throw std::runtime_error("Invalid map lighting");
     for(auto tint:assets.map.tint)if(!std::isfinite(tint))throw std::runtime_error("Invalid map tint");
     ground_.resize(pixels.size());groundDepth_.resize(pixels.size());colors_.resize(pixels.size());depth_.resize(pixels.size());
     vehicleCoverage_.resize(pixels.size());
-    body_=mesh(assets.body);turret_=mesh(assets.turret);barrel_=mesh(assets.barrel);
     std::array<int,3> tint{};for(int i=0;i<3;++i)tint[i]=int(std::clamp(assets.map.tint[i],0.0,2.0)*1000);
     std::array<std::uint8_t,256> affected;affected.fill(1);
     terrainPalettes_=lightPalette(assets.renderData,assets.terrainPalette,tint,53,affected);
     unitPalettes_=lightPalette(assets.renderData,assets.unitPalette,tint,53,affected);
 }
 int Renderer::depthValue(double worldDepth) const {
-    // Shared depth-space adapter for the existing triangle camera and TMP planes.
+    // Shared depth-space adapter for recovered voxel buffers and TMP planes.
     // Quarter-pixel depth, smaller is nearer. The primitive test/store is recovered;
     // this projection/quantization and camera-relative origin are not original.
     return std::clamp(int(std::lround(32768-4*(worldDepth-camera.y*Root3))),0,65534);
@@ -85,49 +64,37 @@ void Renderer::terrain() {
     }
     previous_=camera;valid_=true;
 }
-void Renderer::triangle(const std::array<Vec3,3>& p,std::uint8_t index,std::uint16_t color) {
-    auto edge=[](Vec3 a,Vec3 b,float x,float y){return (b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x);};
-    const float area=edge(p[0],p[1],p[2].x,p[2].y);if(std::abs(area)<0.00001f) return;
-    const int minx=std::max(0,int(std::floor(std::min({p[0].x,p[1].x,p[2].x})))),maxx=std::min(width-1,int(std::ceil(std::max({p[0].x,p[1].x,p[2].x}))));
-    const int miny=std::max(0,int(std::floor(std::min({p[0].y,p[1].y,p[2].y})))),maxy=std::min(height-1,int(std::ceil(std::max({p[0].y,p[1].y,p[2].y}))));
-    for(int y=miny;y<=maxy;++y) for(int x=minx;x<=maxx;++x) {
-        const float a=edge(p[1],p[2],x+0.5f,y+0.5f)/area,b=edge(p[2],p[0],x+0.5f,y+0.5f)/area,c=1-a-b;
-        if(a<-0.0001f||b<-0.0001f||c<-0.0001f) continue;
-        const float worldDepth=a*p[0].z+b*p[1].z+c*p[2].z;const auto i=std::size_t(y)*width+x;
-        const int z=depthValue(worldDepth);if(index&&z>=groundDepth_[i])++terrainRejections;
-        if(index&&z<depth_[i]&&!vehicleCoverage_[i]){vehicleCoverage_[i]=1;++vehiclePixels;}
-        depthPixel(index,z,color,colors_[i],depth_[i]);
+void Renderer::vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim) {
+    if(model.voxels.sections.size()!=1)throw std::runtime_error("Multi-section voxel composition requires additional recovery");
+    const int frame=sim.tick%model.animation.frames;
+    // Bounded host cache: exact pose and HVA frame. Original full cache lifetime
+    // and cross-body turret reuse are not reconstructed.
+    bool same=cache.frame==frame;
+    for(std::size_t i=0;i<pose.size();++i)same&=std::bit_cast<std::uint32_t>(cache.pose[i])==std::bit_cast<std::uint32_t>(pose[i]);
+    if(!same) {
+        const auto& section=model.voxels.sections.front();
+        const auto shades=voxelSectionShades(assets_.rasterData,assets_.renderData,section.normalType,pose);
+        const auto matrix=voxelMultiply(voxelIdentity(),voxelMultiply(pose,model.animation.at(frame,0)));
+        cache.bitmap=rasterVoxel(assets_.rasterData,section,matrix,shades,assets_.voxelPalette);cache.pose=pose;cache.frame=frame;
     }
-}
-void Renderer::vehiclePart(const VehiclePart& model,const std::vector<Face>& faces,std::uint16_t heading,const Simulation& sim) {
+    const auto& bitmap=cache.bitmap;const auto& box=bitmap.rectangle;
     const auto origin=project(sim.position.x,sim.position.y,sim.elevation);
-    // Presentation adapter: 30-degree camera; zero heading is decreasing grid Y. Original rasterizer not recovered.
-    const double angle=double(heading)*(2*std::numbers::pi/65536)-std::numbers::pi/2;
-    const double cs=std::cos(angle),sn=std::sin(angle),root=std::sqrt(0.5);
-    const double worldDepth=(sim.position.x+sim.position.y)*15*Root3+sim.elevation*5*Root3;
-    // Lighting kernel and normal tables are recovered. Transforming its inputs
-    // through this camera/model convention remains a presentation adapter.
-    const Vec3 worldLight{float(-0.707106947*std::cos(assets_.renderData.lightAngle)),-0.707106947f,float(0.707106947*std::sin(assets_.renderData.lightAngle))};
-    auto inverse=[&](Vec3 v){return Vec3{float(v.x*cs+v.y*sn),float(v.x*sn-v.y*cs),v.z};};
-    std::vector<std::array<std::uint8_t,256>> shades;
-    for(const auto& section:model.voxels.sections)
-        shades.push_back(voxelShades(assets_.renderData,section.normalType,inverse(worldLight),inverse({0.612372436f,0.612372436f,0.5f})));
+    const double left=origin.x+box[0]*camera.zoom,top=origin.y+box[1]*camera.zoom;
+    const int x0=std::max(0,int(std::floor(left))),y0=std::max(0,int(std::floor(top)));
+    const int x1=std::min(width,int(std::ceil(left+box[4]*camera.zoom))),y1=std::min(height,int(std::ceil(top+box[5]*camera.zoom)));
     const auto& palette=unitPalettes_[shadeRow(assets_.map,sim.elevation)];
-    for(const auto& face:faces) {
-        const auto& section=model.voxels.sections[face.section];const auto& m=model.animation.at(sim.tick%model.animation.frames,face.section);
-        const auto& size=section.size;const Vec3 unit{(section.max.x-section.min.x)/size[0],(section.max.y-section.min.y)/size[1],(section.max.z-section.min.z)/size[2]};
-        std::array<Vec3,4> projected{};
-        for(int i=0;i<4;++i) {
-            const auto v=face.corners[i];
-            const double x=(m[0]*v.x+m[1]*v.y+m[2]*v.z+m[3]*section.scale*unit.x)*section.scale*12;
-            const double y=-(m[4]*v.x+m[5]*v.y+m[6]*v.z+m[7]*section.scale*unit.y)*section.scale*12;
-            const double z=(m[8]*v.x+m[9]*v.y+m[10]*v.z+m[11]*section.scale*unit.z)*section.scale*12;
-            const double rx=x*cs-y*sn,ry=x*sn+y*cs;
-            projected[i]={float(origin.x+(rx-ry)*root*camera.zoom),float(origin.y+((rx+ry)*root*0.5-z*0.8660254)*camera.zoom),float(worldDepth+(rx+ry)*root*0.8660254+z*0.5)};
-        }
-        const auto index=assets_.voxelPalette.lookup(face.color,shades[face.section][face.normal]);
-        const auto color=palette[index];
-        triangle({projected[0],projected[1],projected[2]},index,color);triangle({projected[0],projected[2],projected[3]},index,color);
+    const double worldDepth=(sim.position.x+sim.position.y)*15*Root3+sim.elevation*5*Root3;
+    for(int y=y0;y<y1;++y)for(int x=x0;x<x1;++x) {
+        const int sx=box[2]+int(std::floor((x+0.5-left)/camera.zoom)),sy=box[3]+int(std::floor((y+0.5-top)/camera.zoom));
+        if(sx<0||sy<0||sx>=256||sy>=256)continue;
+        const auto source=std::size_t(sy)*256+sx,destination=std::size_t(y)*width+x;
+        const auto index=bitmap.pixels[source];if(!index)continue;
+        // Placement/zoom and this auxiliary depth projection are host adapters.
+        // Indexed coverage before compositing is compared to the full original section pipeline.
+        const int z=depthValue(worldDepth+bitmap.depth[source]);
+        if(z>=groundDepth_[destination])++terrainRejections;
+        if(z<depth_[destination]&&!vehicleCoverage_[destination]){vehicleCoverage_[destination]=1;++vehiclePixels;}
+        depthPixel(index,z,palette[index],colors_[destination],depth_[destination]);
     }
 }
 void Renderer::draw(const Simulation& sim,bool terrainOcclusion) {
@@ -144,9 +111,13 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion) {
             if(!terrainOcclusion||depthValue(d)<=groundDepth_[i]+4)colors_[i]=(colors_[i]&0xf7de)>>1;
         }
     }
-    vehiclePart(assets_.body,body_,sim.drive.body.current(sim.tick),sim);
-    vehiclePart(assets_.turret,turret_,sim.drive.turret.current(sim.tick),sim);
-    vehiclePart(assets_.barrel,barrel_,sim.drive.turret.current(sim.tick),sim);
+    const auto body=sim.drive.body.current(sim.tick),turret=sim.drive.turret.current(sim.tick);
+    const auto cameraMatrix=voxelCameraMatrix(assets_.rasterData);
+    const auto bodyPose=voxelMultiply(cameraMatrix,voxelBodyMatrix(assets_.rasterData,body));
+    const auto turretPose=voxelMultiply(cameraMatrix,voxelTurretMatrix(assets_.rasterData,body,turret));
+    vehiclePart(assets_.body,body_,bodyPose,sim);
+    vehiclePart(assets_.turret,turret_,turretPose,sim);
+    vehiclePart(assets_.barrel,barrel_,turretPose,sim);
     std::transform(colors_.begin(),colors_.end(),pixels.begin(),expand565);
     if(sim.selected && sim.drive.hasDestination) {
         // Temporary command marker shows the actual queued-route endpoint.

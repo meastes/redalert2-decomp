@@ -14,13 +14,13 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData="private/derived/direction-data.bin",renderData="private/derived/render-data.bin";std::string map="mp03t4.map",render;bool smoke=false,timingSmoke=false;int speed=3;};
+struct Options {std::filesystem::path data,directionData="private/derived/direction-data.bin",renderData="private/derived/render-data.bin",rasterData="private/derived/raster-data.bin";std::string map="mp03t4.map",render;bool smoke=false,timingSmoke=false;int speed=3;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
         const std::string arg=argv[i];
         auto value=[&](){if(++i>=argc) throw std::runtime_error("Missing value for "+arg);return std::string(argv[i]);};
-        if(arg=="--render-data") o.renderData=value();else if(arg=="--direction-data") o.directionData=value();else if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;else if(arg=="--timing-smoke-test") o.timingSmoke=true;
+        if(arg=="--raster-data") o.rasterData=value();else if(arg=="--render-data") o.renderData=value();else if(arg=="--direction-data") o.directionData=value();else if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;else if(arg=="--timing-smoke-test") o.timingSmoke=true;
         else if(arg=="--speed") {
             const auto raw=value();std::size_t used=0;o.speed=std::stoi(raw,&used);
             if(used!=raw.size()) throw std::runtime_error("Game speed must be an integer 0..6");
@@ -31,6 +31,7 @@ Options options(int argc,char** argv) {
               <<"       [--speed 0..6] [--render OUTPUT.ppm | --smoke-test | --timing-smoke-test]\n"
               <<"--direction-data PATH overrides private/derived/direction-data.bin.\n"
               <<"--render-data PATH overrides private/derived/render-data.bin.\n"
+              <<"--raster-data PATH overrides private/derived/raster-data.bin.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
               <<"Shift-right click: aim turret. Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: center.\n"
@@ -48,12 +49,12 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 }
 int main(int argc,char** argv) {
     try {
-        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData);const auto spawn=assets.spawn();
+        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);const auto spawn=assets.spawn();
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height);view.center(sim);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 5 | lighting and depth",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 6 | indexed voxel raster",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
@@ -154,8 +155,8 @@ int main(int argc,char** argv) {
                 check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
                 check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
                 check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
-                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 5 / RHINO"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered drive and shading kernels | Routing, camera, light transforms and depth mapping approximate"));
+                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 6 / RHINO"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered poses and indexed voxel raster | Terrain placement, depth and shadows remain approximate"));
                 check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB direct move | Ctrl-RMB waypoint | Shift-RMB aim | Q/E body | A/D turret"));
                 check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
                 std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | [ ] speed | Clear level routes | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());

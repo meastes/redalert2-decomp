@@ -142,6 +142,7 @@ VoxelModel readVxl(const Data& d) {
         if(s.max.x<=s.min.x||s.max.y<=s.min.y||s.max.z<=s.min.z) throw std::runtime_error("Inverted VXL bounds");
         const auto spanStart=d.u32(p),spanEnd=d.u32(p+4),spanData=d.u32(p+8);
         Data b=d.slice(body,bodySize);const auto columns=std::size_t(s.size[0])*s.size[1];b.check(spanStart,4*columns);b.check(spanEnd,4*columns);
+        s.spans.resize(columns);
         for(std::size_t col=0;col<columns;++col) {
             const int start=b.i32(spanStart+4*col),end=b.i32(spanEnd+4*col);if(start==-1&&end==-1) continue;
             if(start<0||end<start) throw std::runtime_error("Invalid VXL span offsets");
@@ -153,6 +154,7 @@ VoxelModel readVxl(const Data& d) {
                 if(span.u8(pos++)!=count) throw std::runtime_error("Invalid VXL duplicate count");
             }
             if(pos!=span.size) throw std::runtime_error("Trailing VXL span bytes");
+            s.spans[col].assign(span.ptr(),span.ptr()+span.size);
         }
         model.sections.push_back(std::move(s));
     }
