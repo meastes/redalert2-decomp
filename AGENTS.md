@@ -1,6 +1,6 @@
 # Red Alert 2 native reconstruction
 
-Read README.md, docs/RECOVERY.md and docs/HANDOFF.md before continuing.
+Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -16,3 +16,7 @@ Read README.md, docs/RECOVERY.md and docs/HANDOFF.md before continuing.
 - Do not accept Xcode licenses or change global xcode-select. Honor DEVELOPER_DIR.
 - ./build.command; ./test.command; owned-data and differential commands are in README.
 - Only Apple Silicon macOS is currently tested. Windows/Linux builds are unverified.
+
+- Drive arithmetic requires round-toward-zero and a float32 interpolation store.
+  Preserve scoped FP state restoration and strict compilation; see MOVEMENT.md.
+- The runtime reads hash-checked GAME.EXE track data only; never execute it.

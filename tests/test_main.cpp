@@ -4,6 +4,7 @@
 #include "sim/Simulation.hpp"
 #include <bit>
 #include <cmath>
+#include <cfenv>
 #include <iostream>
 #include <stdexcept>
 using namespace ra2;
@@ -22,12 +23,21 @@ int main() {
     f.setRate(300);require(f.rate==32512,"ROT cap");f.setRate(-1);require(f.rate==65280,"ROT low byte behavior");
     Facing turn;turn.setRate(5);turn.setDesired(16384,0);auto middle=turn.current(4);turn.setDesired(40000,4);require(turn.start==middle,"interrupted turn starts at recovered current");
     const auto duration=turn.duration;require(!turn.setDesired(40000,5)&&turn.duration==duration,"repeat target does not restart");
-    Simulation sim({10.5,10.5},0,5);auto clear=[](int x,int y,int z){return x>=10&&x<=14&&y>=10&&y<=14&&z==0;};
+    // Deliberately synthetic four-lepton tracks, not extracted original tables.
+    auto driveData=std::make_shared<DriveData>();driveData->stopScale=0.3;
+    for(int i=1;i<=64;++i) {int q=256-4*i;driveData->tracks[0].points.push_back({0,q,0});driveData->tracks[1].points.push_back({-q,q,32});}
+    const int flags[8]={0,0,3,4,4,1,1,2};
+    for(int d=0;d<8;++d)driveData->directions[d]={d%2+1,flags[d]};
+    require(internalSpeed(6)==15&&internalSpeed(100)==255&&internalSpeed(-1,33)==33,"original INI speed scaling");
+    const int hostRounding=std::fegetround();
+    require(currentSpeed(15,0.3)==4&&std::fegetround()==hostRounding,"speed truncation restores host rounding");
+    Simulation sim({10.5,10.5},0,5,6,driveData);auto clear=[](int x,int y,int z){return x>=10&&x<=14&&y>=10&&y<=14&&z==0;};
     require(sim.move({12.5,10.5},clear),"clear move accepted");const auto before=sim.position;sim.step();require(sim.position.x==before.x&&sim.position.y==before.y,"adapter waits for turn");
     for(int i=0;i<200;++i)sim.step();require(!sim.moving&&sim.position.x==12.5&&sim.position.y==10.5,"arrival exact");
+    require(std::fegetround()==hostRounding,"movement restores host rounding");
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");
-    sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(sim.position.x==pos.x,"stop");
+    sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(!sim.moving&&sim.position.x==pos.x,"stationary stop");
     Ini ini(" [Test] ; comment\n K = first\nk=last ; suffix\nFloat=1.25\n");require(ini.get("TEST","K")=="last","INI comments/case/last value");require(ini.number("test","float")==1.25,"INI decimal");
     require(decodeBase64("YWJjZA==")==Bytes({'a','b','c','d'}),"base64");rejects([]{decodeBase64("ab$!");},"base64 reject");
     require(mixHash("HTNK.VXL")==mixHash("htnk.vxl"),"MIX case folding");

@@ -83,8 +83,8 @@ void Renderer::triangle(const std::array<Vec3,3>& p,std::uint32_t color) {
 }
 void Renderer::vehiclePart(const VehiclePart& model,const std::vector<Face>& faces,std::uint16_t heading,const Simulation& sim) {
     const auto origin=project(sim.position.x,sim.position.y,sim.elevation);
-    // Presentation adapter: 30-degree camera; zero heading is north. Original rasterizer not recovered.
-    const double angle=double(heading)*(2*std::numbers::pi/65536)-3*std::numbers::pi/4;
+    // Presentation adapter: 30-degree camera; zero heading is decreasing grid Y. Original rasterizer not recovered.
+    const double angle=double(heading)*(2*std::numbers::pi/65536)-std::numbers::pi/2;
     const double cs=std::cos(angle),sn=std::sin(angle),root=std::sqrt(0.5);
     for(const auto& face:faces) {
         const auto& section=model.voxels.sections[face.section];const auto& m=model.animation.at(sim.tick%model.animation.frames,face.section);
@@ -106,15 +106,23 @@ void Renderer::vehiclePart(const VehiclePart& model,const std::vector<Face>& fac
 }
 void Renderer::draw(const Simulation& sim) {
     if(!valid_||!(camera==previous_)) terrain();pixels=ground_;std::fill(depth_.begin(),depth_.end(),-1e20f);
+    if(sim.selected && sim.drive.hasDestination) {
+        // Temporary command marker shows the actual snapped eight-way endpoint.
+        const auto goal=project(sim.drive.destination.x/256.0,sim.drive.destination.y/256.0,sim.elevation);
+        for(int i=-7;i<=7;++i) {
+            auto put=[&](int x,int y){if(x>=0&&y>=0&&x<width&&y<height)pixels[std::size_t(y)*width+x]=0xfff7dc70;};
+            put(int(goal.x)+i,int(goal.y));put(int(goal.x),int(goal.y)+i);
+        }
+    }
     const auto at=project(sim.position.x,sim.position.y,sim.elevation);
     // Temporary soft ellipse shadow; source shadow/rasterization rules remain unverified.
     const int rx=int(24*camera.zoom),ry=int(11*camera.zoom);
     for(int y=-ry;y<=ry;++y) for(int x=-rx;x<=rx;++x) if(double(x*x)/std::max(1,rx*rx)+double(y*y)/std::max(1,ry*ry)<=1) {
         const int px=int(at.x)+x,py=int(at.y)+y;if(px>=0&&py>=0&&px<width&&py<height) {auto& c=pixels[std::size_t(py)*width+px];c=0xff000000|((c&0xfefefe)>>1);}
     }
-    vehiclePart(assets_.body,body_,sim.body.current(sim.tick),sim);
-    vehiclePart(assets_.turret,turret_,sim.turret.current(sim.tick),sim);
-    vehiclePart(assets_.barrel,barrel_,sim.turret.current(sim.tick),sim);
+    vehiclePart(assets_.body,body_,sim.drive.body.current(sim.tick),sim);
+    vehiclePart(assets_.turret,turret_,sim.drive.turret.current(sim.tick),sim);
+    vehiclePart(assets_.barrel,barrel_,sim.drive.turret.current(sim.tick),sim);
     if(sim.selected) {
         const int r=int(31*camera.zoom),h=int(21*camera.zoom);
         for(int i=0;i<11;++i) for(int sx:{-1,1}) for(int sy:{-1,1}) {

@@ -21,7 +21,8 @@ user's fingerprinted executable only by the optional local research harness.
   `b22f1860dd7b100cad57123d4ca5d459b9020d88`:
   https://github.com/Phobos-developers/YRpp/tree/b22f1860dd7b100cad57123d4ca5d459b9020d88
   No license file was found in this snapshot. No headers or code were incorporated.
-  `Facing.h`/`Dir.h` supplied search vocabulary and structure hypotheses only.
+  `Facing.h`/`Dir.h`, locomotion declarations and Unit/Foot/Techno declarations
+  supplied search vocabulary and structure hypotheses only.
   All implemented facing behavior was re-established from the base RA2 executable;
   a material division-order difference was found. No YR addresses are used.
 - **Outpost 2 native**, user's sibling checkout: read-only design reference, not a
@@ -32,7 +33,7 @@ user's fingerprinted executable only by the optional local research harness.
 | Library | Version | License | Use |
 | --- | --- | --- | --- |
 | SDL3 | 3.4.2 | zlib | Window, input, texture upload, debug text |
-| OpenSSL | 3.6.1 | Apache-2.0 | MIX RSA modular arithmetic / Blowfish block decoding |
+| OpenSSL | 3.6.1 | Apache-2.0 | MIX RSA/Blowfish decoding and original-data SHA-256 |
 | LZO | 2.10 | GPL-2.0-or-later | Safe LZO1X map decompression; compatible GPLv3 distribution |
 | zlib | SDK 1.2.12 interface | zlib | MIX CRC-32 filename IDs |
 
