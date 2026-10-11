@@ -8,10 +8,13 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-The implemented original-facing subset passed **16,598 differential comparisons**
-against the supplied base RA2 executable. Translation, lighting, shadows, input,
-and route clearance remain temporary adapters. This is not full gameplay or
-presentation fidelity. See [recovery evidence](docs/RECOVERY.md) and
+Milestone 2 passed **30,608 movement comparisons across 144 traces**, plus the
+existing **16,598 facing comparisons**, against the supplied base RA2 executable.
+The bounded flat-ground drive core now uses original integer coordinates, track
+points, speed conversion, floating-point rounding, stop behavior and no-target
+turret following. Mouse routing, wall-clock cadence, lighting, shadows and clearance
+remain adapters. This is not full gameplay or presentation fidelity. See
+[movement recovery](docs/MOVEMENT.md). See [recovery evidence](docs/RECOVERY.md) and
 [handoff](docs/HANDOFF.md).
 
 ## Try the prepared prototype on this Mac
@@ -43,19 +46,23 @@ Terrain is visible; omitted objects and overlays are not drawn.
 | Control | Action |
 | --- | --- |
 | Left-click Rhino | Select; clicking elsewhere deselects |
-| Right-click | Turn and move on a straight, clear, level route |
+| Right-click | Move along the nearest of eight clear, level rays, 1–23 cells; yellow marker shows the endpoint |
 | Shift + right-click | Aim the turret independently |
-| Q / E | Turn the body 45 degrees, canceling translation |
-| A / D | Turn the turret 45 degrees |
-| S | Stop translation |
+| Q / E | Request a 45-degree body turn; finish the active cell before turning |
+| A / D | Manual 45-degree turret turn; next move restores automatic following |
+| S | Stop at the active cell center using the original capped speed |
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
 | Space / Escape | Pause / quit |
 
-Controls are temporary and displayed in the window. Rejected routes do not invoke
-pathfinding. Paths crossing slopes, different elevations, omitted objects,
+Controls and eight-way ray selection are temporary and displayed in the window.
+Rejected routes do not invoke pathfinding. Retargeting while translating finishes
+the active cell before selecting a new straight segment; original curved tracks
+are not implemented. Orders changed during a body turn are checked against the
+original process. Paths crossing slopes, different elevations, omitted objects,
 overlays or non-whitelisted terrain are rejected. A rejected replacement move
-leaves an already valid move active. Body turns keep the turret's world heading.
+leaves an already valid move active. Without manual aim, the turret follows the body through the recovered no-target
+update. Manual aim overrides that following until another move command.
 
 ## Build dependencies
 
@@ -102,15 +109,20 @@ python3 tools/import_disc.py \
   --output private/disc-allied
 mkdir -p private/game
 bsdtar -xf private/disc-allied/game1.cab -C private/game
-cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix private/game/
+cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
+  private/disc-allied/game.exe private/game/
 ```
 
 `game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
 `language.mix`. macOS bsdtar extracts it locally. Runtime requires `ra2.mix` and
-`multi.mix` for the default map; it handles nested/encrypted MIX indexes itself.
-`GAME.EXE` is needed only for recovery/tests. Source media are never modified.
+`multi.mix` for the default map and the matching `game.exe` for its original drive
+track tables. It handles nested/encrypted MIX indexes itself. The runtime hashes
+and reads the executable as **data only**; it never maps or executes its code.
+Unknown executable versions fail closed. The supplied executable must remain
+user-provided and outside any distribution. Source media are never modified.
 Loose leaf files in a supplied folder override archive members for research/mod
-inspection; the prepared `private/game` contains only original top-level archives.
+inspection; the prepared `private/game` contains original top-level archives and the supplied
+executable. No extracted asset override is needed.
 Patch/expansion archive merging is not yet implemented.
 
 The Soviet and Yuri's Revenge images were located but not imported or used.
@@ -143,10 +155,15 @@ For the independent original-routine oracle:
 build/tools-env/bin/python -m pip install -r requirements-research.txt
 build/tools-env/bin/python tests/compare_original.py \
   --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_movement.py \
+  --exe private/disc-allied/game.exe
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
 no original game process, no modified instructions and no Windows API stubs.
+The movement suite substitutes explicitly listed flat-world services for map,
+occupation and mission access; its movement arithmetic and turret routines run
+unchanged. This does not verify original pathfinding, combat targets or full missions.
 Unicorn requires executable/JIT memory and SDL requires the Mac window server;
 a restricted automation sandbox can block them. Run these commands from a normal
 Mac terminal or an authorized execution context. They passed in that context here.

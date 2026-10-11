@@ -6,8 +6,8 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
-| Simulation | `ra2_sim`, `src/sim` | Recovered facing arithmetic; explicitly temporary straight-move adapter; host-supplied ticks and commands. Standard library only. |
-| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. OpenSSL, zlib, LZO. |
+| Simulation | `ra2_sim`, `src/sim` | Recovered facing and bounded flat drive/turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
+| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable data tables, OpenSSL, zlib, LZO. |
 | Presentation | `ra2_render`, `src/render` | Portable pixel buffer; terrain composition and voxel mesh rasterization. No SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels, 15 Hz scheduler. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
@@ -15,7 +15,8 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 
 Data flows from original files to decoded immutable assets. Map clearance is passed
 to the simulation as a callback. Rendering reads simulation state; it does not
-advance it. Body and turret own independent recovered facing state; barrel geometry
+advance it. Body and turret own independent recovered facing state with the recovered
+no-target turret update; barrel geometry
 uses the turret heading. The chosen Rhino has a zero turret-offset override and
 one identity HVA frame per part in this supplied data set.
 
@@ -38,10 +39,12 @@ Do not infer full fidelity from the rendered view or integration tests.
 
 Facing uses original 16-bit wrapped angles, signed differences, explicit signed
 32-bit timer wrapping, and C++ signed integer division toward zero. The division
-order is preserved from the base binary. Temporary cell-space positions use double
-precision only inside the unrecovered locomotion adapter; they are not a proposed
-replacement numeric model for the eventual simulation. Replace that adapter with
-recovered coordinate/locomotor semantics when evidence is available.
+order is preserved from the base binary. Authoritative drive positions now use signed integer leptons (256 per cell).
+Cell-space doubles are presentation/input conversions only. Track interpolation
+retains original binary64 operations, a float32 store, truncation, and round-toward-
+zero behavior, scoped to restore the host rounding mode. See MOVEMENT.md for the
+x87 control-word evidence and the bounded domain compared on arm64. Direction
+queues, plane-relative Z, mouse snapping and 15 Hz wall-clock pacing remain adapters.
 
 ## Portability
 

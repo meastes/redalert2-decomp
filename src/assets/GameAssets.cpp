@@ -33,6 +33,7 @@ static VehiclePart loadPart(const AssetStore& store,const std::string& name) {
     return p;
 }
 GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile):store(root),mapName(mapFile) {
+    driveData=readDriveData(store.require("game.exe"));
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());

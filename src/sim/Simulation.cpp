@@ -2,41 +2,70 @@
 #include "sim/Simulation.hpp"
 #include <cmath>
 #include <numbers>
+#include <stdexcept>
 
 namespace ra2 {
 std::uint16_t directionTo(Position from,Position to) {
-    // Host adapter: grid axes point SE/SW, angular zero points screen north.
-    const double dx=to.x-from.x,dy=to.y-from.y;
-    const auto angle=std::atan2(dx-dy,-dx-dy);
+    // Host adapter for mouse/manual aim. Original grid direction 0 is decreasing Y.
+    const auto angle=std::atan2(to.x-from.x,from.y-to.y);
     return std::uint16_t(std::int64_t(std::llround(angle*65536/(2*std::numbers::pi))));
 }
-Simulation::Simulation(Position start,int z,int rot):position(start),elevation(z) {
-    body.setRate(rot);turret.setRate(rot);body.setCurrent(0,0);turret.setCurrent(0,0);
+static Coord startingCoordinate(Position p) {
+    if(!std::isfinite(p.x)||!std::isfinite(p.y)||p.x<0||p.y<0||p.x>1024||p.y>1024)
+        throw std::invalid_argument("Invalid simulation start");
+    // Bounded flat-plane Z=0; terrain elevation remains separate presentation data.
+    return {int(std::llround(p.x*256)),int(std::llround(p.y*256)),0};
 }
+Simulation::Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data)
+    :drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {refresh();}
+void Simulation::refresh() {position={drive.position.x/256.0,drive.position.y/256.0};moving=drive.active();}
 bool Simulation::move(Position target,const std::function<bool(int,int,int)>& clear) {
     if(!std::isfinite(target.x)||!std::isfinite(target.y)) return false;
-    const double dx=target.x-position.x,dy=target.y-position.y,distance=std::hypot(dx,dy);
-    if(distance>1024) return false;
-    // Bounded straight-line clearance sampling, no route finding or original collision claim.
-    const int steps=std::max(1,int(std::ceil(distance*16)));
-    for(int i=0;i<=steps;++i) {
-        const double t=double(i)/steps;const double x=position.x+dx*t,y=position.y+dy*t;
-        for(const double ox:{-0.25,0.25}) for(const double oy:{-0.25,0.25})
-            if(!clear(int(std::floor(x+ox)),int(std::floor(y+oy)),elevation)) {status="ROUTE REJECTED: ONLY LEVEL CLEAR GROUND IS ENABLED";return false;}
+    const Coord anchor=drive.driving?drive.head:drive.position;
+    const Position from{anchor.x/256.0,anchor.y/256.0};
+    const double dx=target.x-from.x,dy=target.y-from.y;
+    if(std::hypot(dx,dy)>32) {status="BOUNDED TEST: CHOOSE A DESTINATION WITHIN 23 CELLS";return false;}
+    const int direction=((unsigned(directionTo(from,target))+4096)>>13)&7;
+    const auto [ox,oy]=directionOffset(direction);
+    const int count=int(std::llround((dx*ox+dy*oy)/(ox*ox+oy*oy)));
+    if(count<1||count>23) {status="CHOOSE A DESTINATION 1-23 CELLS AWAY";return false;}
+    // Temporary eight-way command adapter. A ray is checked conservatively; this
+    // does not perform or claim original pathfinding, footprint or terrain rules.
+    const int samples=count*32;
+    for(int i=0;i<=samples;++i) {
+        const double distance=double(i)*count/samples;
+        const double x=from.x+ox*distance,y=from.y+oy*distance;
+        for(const double px:{-0.25,0.25}) for(const double py:{-0.25,0.25})
+            if(!clear(int(std::floor(x+px)),int(std::floor(y+py)),elevation)) {
+                status="ROUTE REJECTED: CHOOSE A LEVEL CLEAR EIGHT-WAY RAY";return false;
+            }
     }
-    goal_=target;moving=distance>0.01;
-    if(moving) {auto dir=directionTo(position,target);body.setDesired(dir,tick);turret.setDesired(dir,tick);}
-    status="STRAIGHT MOVE / APPROXIMATE TRANSLATION";return true;
+    // Redirects during translation are queued until the active cell completes.
+    // Curved tracks are deliberately outside this milestone and remain an adapter.
+    drive.order({anchor.x+ox*count*256,anchor.y+oy*count*256,0},std::vector<int>(count,direction));
+    pendingBodyTurn_.reset();stopRequested_=false;refresh();
+    status="RECOVERED STRAIGHT TRACK / EIGHT-WAY COMMAND ADAPTER";return true;
 }
-void Simulation::turnBody(int delta) {moving=false;body.setDesired(std::uint16_t(body.desired+delta),tick);status="BODY TURN / RECOVERED FACING ARITHMETIC";}
-void Simulation::turnTurret(int delta) {turret.setDesired(std::uint16_t(turret.desired+delta),tick);status="TURRET TURN / INDEPENDENT HEADING";}
-void Simulation::aim(Position target) {turret.setDesired(directionTo(position,target),tick);status="TURRET AIM / TEMPORARY CONTROL";}
-void Simulation::stop() {moving=false;status="STOPPED";}
+void Simulation::turnBody(int delta) {
+    const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();stopRequested_=true;
+    if(drive.driving) pendingBodyTurn_=heading;
+    else drive.body.setDesired(heading,tick);
+    refresh();status="BODY TURN / ACTIVE CELL FINISHES BEFORE MANUAL TURN";
+}
+void Simulation::turnTurret(int delta) {
+    drive.manualTurret=true;drive.turret.setDesired(std::uint16_t(drive.turret.desired+delta),tick);
+    status="MANUAL TURRET OVERRIDE / NEXT MOVE RESTORES FOLLOWING";
+}
+void Simulation::aim(Position target) {
+    if(!std::isfinite(target.x)||!std::isfinite(target.y)) return;
+    drive.manualTurret=true;drive.turret.setDesired(directionTo(position,target),tick);
+    status="MANUAL TURRET AIM / TEMPORARY CONTROL";
+}
+void Simulation::stop() {drive.stop();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE CELL":"STOPPED";}
 void Simulation::step() {
     if(paused) return;tick=signed32(std::uint32_t(tick)+1);
-    if(!moving||body.rotating(tick)) return;
-    const double dx=goal_.x-position.x,dy=goal_.y-position.y,d=std::hypot(dx,dy);
-    if(d<=adapterSpeed) {position=goal_;moving=false;status="ARRIVED / APPROXIMATE TRANSLATION";}
-    else {position.x+=dx/d*adapterSpeed;position.y+=dy/d*adapterSpeed;}
+    const bool wasMoving=moving;drive.process(tick);
+    if(!drive.driving && pendingBodyTurn_) {drive.body.setDesired(*pendingBodyTurn_,tick);pendingBodyTurn_.reset();}
+    refresh();if(wasMoving&&!moving) status=stopRequested_?"STOPPED / ACTIVE CELL FINISHED":"ARRIVED / ORIGINAL STRAIGHT-TRACK MOVEMENT";
 }
 }

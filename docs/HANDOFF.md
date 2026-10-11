@@ -1,117 +1,115 @@
-# Handoff — first native movement prototype
+# Handoff — milestone 2: original straight-track movement
 
-Date: October 10, 2026. Host: Ivalice, arm64, macOS 26.6.2.
+October 10, 2026. Ivalice, arm64, macOS 26.6.2.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
 
-## Current result
+The tested milestone 1 was committed as **`d5bdc66`** before this work. Its source,
+recovery notes and handoff remain available in that commit. Current movement
+recovery is documented in [MOVEMENT.md](MOVEMENT.md); original executable identity
+and the unchanged facing oracle remain in [RECOVERY.md](RECOVERY.md).
 
-Build and run:
+## What changed
+
+The native Rhino now uses original integer-coordinate straight tracks, the original
+Speed=6 → 15 conversion, speed-accumulator and interpolation rules, turn-to-move
+transitions, cell-center arrival, capped-speed stopping and no-target turret follow.
+The rounding-mode and diagonal-corner behavior were recovered after real oracle
+mismatches; ordinary nearest rounding and normalized movement did not match.
+
+The original straight track data is read from the hash-checked supplied GAME.EXE.
+The runtime reads it as data only, with no executable mapping, x86 execution,
+Unicorn, Wine or Rosetta. The owned file has been copied into ignored private/game.
+No extracted table arrays are embedded in source. Unknown executable hashes fail
+closed and require separate recovery.
+
+## How to try it
+
+Restart the prototype to load the new build:
 
 ```sh
 ./build.command
 ./run.command
 ```
 
-The default original map (`mp03t4.map`) renders terrain from the user's archives.
-A native voxel Rhino appears at cell (33,86), elevation 4. Select it with the left
-mouse button; right-click a nearby clear level destination. Q/E turn the body,
-A/D turn the turret, Shift-right-click aims the turret. Body and turret headings
-are independent; the original separate barrel model follows the turret. The UI
-labels temporary controls, lighting and movement speed. S stops, R resets,
-H centers, Space pauses, arrows pan and the wheel zooms.
+Left-click selects. Right-click chooses the nearest of eight level movement rays,
+1–23 cells, and displays the actual snapped endpoint. The ray selector is a
+**temporary command adapter**. S now finishes the active cell at the recovered stop
+speed rather than freezing position immediately. Q/E request a body turn after
+that active cell. A/D and Shift-right-click manually control the turret; the next
+move restores automatic following. R resets, H centers, Space pauses, arrows pan,
+and the wheel zooms.
 
-This reaches the bounded asset/selection/turn/straight-movement milestone.
-It does **not** establish original locomotion speed, full vehicle behavior or
-pixel-perfect presentation. There are no operating match systems or sound.
+Orders changed during a body turn follow the tested original process. Retargeting
+while already translating uses a cell-boundary adapter; original curved tracks,
+pathfinding, obstacles, slopes and general destination actors are not recovered.
 
-## What was verified
+## Verification and evidence
 
-| Check | Result and limit |
-| --- | --- |
-| Native host | Mach-O arm64 executable. Apple clang 21.0.0 and SDL 3.4.2; no x86 game process or compatibility layer. |
-| Synthetic C++ regression | 34 explicit checks passed: facing edge semantics, movement adapter, parsers and malformed/truncated input rejection. CTest also checks CLI help. |
-| Disc importer | Two synthetic tests passed for ISO and MODE1/2352 extraction, unchanged source bytes, and unknown-format rejection. |
-| Owned-data integration | All 13,515 map cells / 266 terrain templates; body 4,816, turret 1,501, barrel 155 voxels; three one-frame HVA assets. Nearby route accepted and reached exact adapter endpoint. |
-| Archive-only loading | Passed with a directory containing only original `ra2.mix` and `multi.mix`; no extracted asset overrides, original executable or Python at runtime. |
-| Native SDL event integration | Hidden native Mac SDL window: selection, independent body/turret commands, right-click move, exact arrival and 90 rendered frames passed. |
-| Original-routine oracle | 16,598 comparisons passed for base RA2 facing state/arithmetic, including interrupted sequences; executable SHA-256 enforced. No patched original instructions or Windows API stubs. |
-| Sanitizers | AddressSanitizer and UndefinedBehaviorSanitizer headless build, synthetic tests, complete original-map/tank rasterization and movement integration passed. |
-| Visual inspection | Native-rendered scene inspected. Body/turret/barrel and terrain are present. This is visual QA, not evidence of original pixel fidelity. |
-| Source boundary | Source-candidate audit passes; data, media, binaries, virtual environments and reference clones ignored. No external publication. |
+- **30,608 original/native comparisons across 144 movement traces passed.** Every
+  grid direction; several starting headings; one-, three- and 23-cell routes;
+  stopping before/during travel and turning; changed orders while turning;
+  fractional terrain factors; alternate ROT; initial x87 precision modes.
+- **16,598 existing facing comparisons passed unchanged.**
+- The movement oracle executes the full original Drive Process and Unit turret
+  routine with explicitly substituted flat-world services. Original speed, track,
+  facing, interpolation and preparation instructions remain unchanged. No Windows
+  API stubs are used. Callback scope is listed in MOVEMENT.md and the local report.
+- **37 synthetic C++ checks**, two synthetic disc tests, original-asset
+  load/render/arrival integration, and the Mac SDL input/render smoke test passed.
+- Sanitizer build and original-asset headless integration verify memory/UB concerns;
+  they are not an original-behavior oracle.
 
-The SDL program was also opened as a live native Mac window. The computer-use
-inventory does not expose this unbundled development executable, so manual clicks
-through that tool were not claimed. The separate SDL event test used the actual
-application input handler and renderer.
-
-The first restricted runs of Unicorn and SDL failed at JIT memory / window-server
-access. Both passed in authorized execution outside that sandbox. These were host
-access limitations, not native simulation failures. No system settings changed.
-
-## Evidence locations
-
-- `docs/RECOVERY.md`: original identity, exact VAs, recovered numeric order,
-  format evidence, presentation limits, and original observation protocol.
-- `docs/ARCHITECTURE.md`: boundaries, milestone scope and platform status.
-- `THIRD_PARTY.md` / `LICENSE`: inspected licenses and source attribution.
-- `private/disc-allied/import-manifest.json`: source member paths and hashes.
-- `private/executable-identity.json`: full PE identity/version fields.
-- `private/recovery-report.json`: oracle counts, addresses and native-vector hash.
-- `private/facing-disassembly.txt`: local research only, never tracked.
-- `build/preview.png` / `build/preview.ppm`: local original-asset preview, never ship.
-- `private/runtime-check`: symlinks to just the two original runtime archives,
-  used to prove extracted research files are unnecessary.
-
-The Git repository was initialized with `.gitignore` before considering source
-candidates. No commit, remote, or publication was created. The initial source tree
-is uncommitted; preserve `private/` and `build/` exclusions when making a baseline.
-Run `python3 tools/audit_source.py` before staging or distribution.
-
-## What remains approximate
-
-1. **Locomotion:** 0.08 cell/tick double-precision straight-line movement, wait for
-   body turn, 15 Hz cadence, footprint sampling and terrain whitelist. Original
-   Speed=6 conversion, position representation, x87 operations, locomotor update,
-   acceleration, terrain factors and turn/move coupling remain to be recovered.
-2. **Turret integration:** the recovered Facing helper is used, but choosing the
-   body's ROT=5 for turret motion and exposing manual aim are adapter decisions.
-3. **Graphics:** source geometry/palette/HVA data are real; normal lookup shading,
-   rasterization, scale/camera, remaps, shadows, terrain Z-buffer occlusion and
-   exact map lighting are unverified. Clear variants are deterministic; no water
-   animation or original scenery/overlay art is drawn.
-4. **Map initialization/UI:** the demo tank spawn, selection markers, text,
-   camera, command rules and LocalSize restriction are temporary. Map houses,
-   units, props, triggers and match behavior are not instantiated.
-5. **Distribution/platforms:** dynamic Homebrew-linked development executable;
-   no portable bundle, Windows/Linux execution, original-save support or YR build.
-
-## Recommended next recovery
-
-Start with the base executable's tracked-vehicle locomotor call path and coordinate
-conversion. Keep the existing facing helper and its oracle unchanged. Identify the
-original coordinate storage and instruction-level arithmetic before replacing the
-translation adapter. Build a small isolated routine harness for Speed=6, flat
-clear/road terrain, cardinal/diagonal headings, stopping and mid-turn orders. Use
-original-game observations described in RECOVERY.md to check integrated cadence
-and movement coupling. Do not import OpenRA locomotion as a shortcut.
-
-Then recover the Rhino's original turret update/rate and VXL normal/rasterization
-pipeline. Terrain depth planes are already loaded for later occlusion work.
-Maintain the base-game/YR version boundary: import and fingerprint YR separately
-only after base behavior and data variants are understood.
-
-Deferred: general pathfinding, combat, AI, economy, campaigns, multiplayer and
-original saves. There is no need to build a general-purpose engine for these steps.
-
-## Reproduce the evidence
+Reproduce:
 
 ```sh
 ./test.command --data-dir "$PWD/private/game"
-build/tools-env/bin/python tests/compare_original.py \
-  --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_original.py --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_movement.py --exe private/disc-allied/game.exe
 python3 tools/audit_source.py
 ```
 
-The source installation and Downloads images were opened only for reading. The
-Outpost 2 project was inspected for design patterns only and was not changed or
-built. Its running application was not interacted with.
+Unicorn needs an authorized JIT-capable execution context; SDL tests need the Mac
+window server. The runtime does not depend on either Python or Unicorn.
+
+Local-only evidence:
+
+- `private/movement-report.json`: trace count, executable/native hashes, substituted
+  service inventory and callback counts.
+- `private/movement/vectors.txt`, `private/movement/expected.json`: diagnostic traces.
+- `private/movement/`: disassembly and exploratory probes, never tracked.
+- `private/recovery-report.json`: unchanged facing oracle result.
+- `private/disc-allied/import-manifest.json`, `private/executable-identity.json`:
+  owned source member hashes and PE identity.
+- `private/runtime-check`: only original ra2.mix, multi.mix and game.exe, no loose
+  extracted asset overrides.
+- `build/movement-preview.ppm` / `.png`: visual QA only, never distribute.
+
+## Boundaries that remain
+
+- Healthy, unpromoted Rhino, neutral house/instance speed multipliers, flat plane.
+  Authoritative X/Y are integer leptons; Z is relative to a fixed plane, with map
+  elevation supplied separately to presentation. Ramps and vertical motion are absent.
+- Supplied straight direction queues, conservative clearance and eight-way mouse
+  snapping. No original pathfinder, curved-track selection, collision or route repair.
+- No combat/destination actor targeting. The recovered turret-follow branch assumes
+  no such actor; manual aim is an explicit override.
+- The host still uses **15 updates/second** as an unverified wall-clock adapter.
+  Per-update agreement does not establish original game-speed timing or match-wide
+  update order. The original-game observation protocol remains in RECOVERY.md.
+- Original voxel lighting/normals, shadows, terrain occlusion and full map scenery
+  remain incomplete. Audio, combat, AI, economy, campaigns, multiplayer, saves and
+  Yuri's Revenge remain deferred. Windows and Linux are untested.
+
+## Next recommended work
+
+Recover original game-speed/update scheduling and destination-actor turret aiming,
+then either original curved track transitions or voxel lighting/occlusion as a
+separately bounded milestone. Keep the current fixed-profile oracle intact.
+For locomotion expansion, start with changed orders while translating and the
+track-jump decisions around `0x4A1730`, using the owned additional tables and an
+explicit path-service fixture. Do not describe the existing ray adapter as RA2
+pathfinding. See RECOVERY.md for controlled original-game measurement requests.
+
+All owned media, binaries, reference clones, research output and environments
+remain ignored. No external publication or remote was created. Source images,
+source installations and the read-only Outpost 2 project were left unchanged.

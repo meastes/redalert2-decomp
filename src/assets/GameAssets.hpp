@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/Archive.hpp"
 #include "assets/Formats.hpp"
+#include "assets/MovementData.hpp"
 #include <set>
 
 namespace ra2 {
@@ -9,6 +10,7 @@ struct VehiclePart { VoxelModel voxels; Animation animation; };
 class GameAssets {
 public:
     AssetStore store;
+    std::shared_ptr<const DriveData> driveData;
     MapData map;
     Palette terrainPalette,unitPalette;
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
