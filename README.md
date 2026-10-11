@@ -8,14 +8,14 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-Milestone 2 passed **30,608 movement comparisons across 144 traces**, plus the
-existing **16,598 facing comparisons**, against the supplied base RA2 executable.
-The bounded flat-ground drive core now uses original integer coordinates, track
-points, speed conversion, floating-point rounding, stop behavior and no-target
-turret following. Mouse routing, wall-clock cadence, lighting, shadows and clearance
-remain adapters. This is not full gameplay or presentation fidelity. See
-[movement recovery](docs/MOVEMENT.md). See [recovery evidence](docs/RECOVERY.md) and
-[handoff](docs/HANDOFF.md).
+Milestone 3 adds recovered skirmish pacing and destination-aware turret aiming:
+**29,627 original-routine comparisons passed**, alongside the existing **30,608
+movement** and **16,598 facing** comparisons. The prototype preserves original
+track arithmetic, floating-point behavior and bearing-table quantization.
+Mouse routing, display refresh, pause integration, lighting, shadows and clearance
+still include adapters. This is not full gameplay or presentation fidelity.
+See [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
+[original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
 
 ## Try the prepared prototype on this Mac
 
@@ -25,8 +25,8 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ./run.command
 ```
 
-`run.command` uses the already prepared `private/game` folder when invoked without
-arguments. Double-clicking `run.command` in Finder also launches it from Terminal.
+`run.command` uses the already prepared `private/game` folder unless overridden
+by `--data-dir` or `RA2_DATA_DIR`. The private direction-data file is also prepared. Double-clicking `run.command` in Finder also launches it from Terminal.
 It remains a development build and requires the installed Homebrew libraries.
 
 Or supply another legitimate installation explicitly:
@@ -53,6 +53,7 @@ Terrain is visible; omitted objects and overlays are not drawn.
 | S | Stop at the active cell center using the original capped speed |
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
+| [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | Space / Escape | Pause / quit |
 
 Controls and eight-way ray selection are temporary and displayed in the window.
@@ -61,8 +62,13 @@ the active cell before selecting a new straight segment; original curved tracks
 are not implemented. Orders changed during a body turn are checked against the
 original process. Paths crossing slopes, different elevations, omitted objects,
 overlays or non-whitelisted terrain are rejected. A rejected replacement move
-leaves an already valid move active. Without manual aim, the turret follows the body through the recovered no-target
-update. Manual aim overrides that following until another move command.
+leaves an already valid move active. Without manual aim, the turret aims at the movement destination; after the
+coordinate target clears, it follows the body through the recovered update. Manual aim overrides that following until another move command.
+
+Game speed defaults to 3. Set it at launch with `./run.command --speed 5`.
+The recovered skirmish timer uses 16 ms quanta; its nominal speed-3 span is 48 ms.
+Actual throughput depends on processing and host scheduling. Every simulation update is presented; the camera/UI also refreshes during waits.
+There is no overdue simulation catch-up burst.
 
 ## Build dependencies
 
@@ -111,6 +117,7 @@ mkdir -p private/game
 bsdtar -xf private/disc-allied/game1.cab -C private/game
 cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
   private/disc-allied/game.exe private/game/
+python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
 ```
 
 `game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
@@ -118,7 +125,10 @@ cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
 `multi.mix` for the default map and the matching `game.exe` for its original drive
 track tables. It handles nested/encrypted MIX indexes itself. The runtime hashes
 and reads the executable as **data only**; it never maps or executes its code.
-Unknown executable versions fail closed. The supplied executable must remain
+The direction table is prepared separately under ignored `private/derived/`,
+keeping runtime executable access limited to track data. Use `--direction-data`
+to supply that generated file from another private location. Preparation refuses
+to write within the source installation. Unknown executable versions fail closed. The supplied executable must remain
 user-provided and outside any distribution. Source media are never modified.
 Loose leaf files in a supplied folder override archive members for research/mod
 inspection; the prepared `private/game` contains original top-level archives and the supplied
@@ -149,7 +159,13 @@ build/native/redalert2-native --data-dir private/game --render build/preview.ppm
 sips -s format png build/preview.ppm --out build/preview.png
 ```
 
-For the independent original-routine oracle:
+For a real-clock smoke of the normal SDL loop:
+
+```sh
+./run.command --speed 3 --timing-smoke-test
+```
+
+For the independent original-routine oracles:
 
 ```sh
 build/tools-env/bin/python -m pip install -r requirements-research.txt
@@ -157,10 +173,14 @@ build/tools-env/bin/python tests/compare_original.py \
   --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_movement.py \
   --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_timing_targeting.py \
+  --exe private/disc-allied/game.exe
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
-no original game process, no modified instructions and no Windows API stubs.
+no original game process and no modified instruction bytes. Facing/movement
+checks need no Windows API stubs. Timing tests explicitly substitute timeGetTime
+and Sleep with a deterministic clock; these are research-only test doubles.
 The movement suite substitutes explicitly listed flat-world services for map,
 occupation and mission access; its movement arithmetic and turret routines run
 unchanged. This does not verify original pathfinding, combat targets or full missions.

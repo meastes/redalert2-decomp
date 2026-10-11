@@ -2,7 +2,8 @@
 
 Milestone 1 evidence below is retained as the baseline. [MOVEMENT.md](MOVEMENT.md)
 supersedes the original translation/turret limitations and documents milestone 2.
-The executable identity and facing recovery below remain current.
+The executable identity and facing recovery below remain current. Milestone 3
+timing and destination bearings are recorded in [TIMING_TARGETING.md](TIMING_TARGETING.md).
 
 Recorded October 10, 2026 (Ivalice / America/Chicago). The executable identity,
 not a reference header's patch label, selects the supported address table.

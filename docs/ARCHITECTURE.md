@@ -7,17 +7,16 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
 | Simulation | `ra2_sim`, `src/sim` | Recovered facing and bounded flat drive/turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
-| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable data tables, OpenSSL, zlib, LZO. |
+| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
 | Presentation | `ra2_render`, `src/render` | Portable pixel buffer; terrain composition and voxel mesh rasterization. No SDL types or platform APIs. |
-| Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels, 15 Hz scheduler. |
+| Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
-| Recovery | `tools/inspect_exe.py`, `tests/compare_original.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
+| Recovery | `tools/inspect_exe.py`, `tests/compare_*.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
 
 Data flows from original files to decoded immutable assets. Map clearance is passed
 to the simulation as a callback. Rendering reads simulation state; it does not
 advance it. Body and turret own independent recovered facing state with the recovered
-no-target turret update; barrel geometry
-uses the turret heading. The chosen Rhino has a zero turret-offset override and
+destination-aware turret update; barrel geometry uses the turret heading. The chosen Rhino has a zero turret-offset override and
 one identity HVA frame per part in this supplied data set.
 
 ## Milestone sequence and completion boundary
@@ -44,7 +43,10 @@ Cell-space doubles are presentation/input conversions only. Track interpolation
 retains original binary64 operations, a float32 store, truncation, and round-toward-
 zero behavior, scoped to restore the host rounding mode. See MOVEMENT.md for the
 x87 control-word evidence and the bounded domain compared on arm64. Direction
-queues, plane-relative Z, mouse snapping and 15 Hz wall-clock pacing remain adapters.
+queues, plane-relative Z, mouse snapping, display cadence, pause and target lifetime remain adapters.
+The skirmish host uses original coarse timer quanta with no catch-up accumulation;
+destination bearings use prepared original lookup data, not standard atan2.
+See TIMING_TARGETING.md for oracle and platform-integration boundaries.
 
 ## Portability
 

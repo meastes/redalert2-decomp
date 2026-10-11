@@ -43,11 +43,12 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
     // Redirects during translation are queued until the active cell completes.
     // Curved tracks are deliberately outside this milestone and remain an adapter.
     drive.order({anchor.x+ox*count*256,anchor.y+oy*count*256,0},std::vector<int>(count,direction));
+    drive.navigationTarget=drive.destination;
     pendingBodyTurn_.reset();stopRequested_=false;refresh();
     status="RECOVERED STRAIGHT TRACK / EIGHT-WAY COMMAND ADAPTER";return true;
 }
 void Simulation::turnBody(int delta) {
-    const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();stopRequested_=true;
+    const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();drive.navigationTarget.reset();stopRequested_=true;
     if(drive.driving) pendingBodyTurn_=heading;
     else drive.body.setDesired(heading,tick);
     refresh();status="BODY TURN / ACTIVE CELL FINISHES BEFORE MANUAL TURN";
@@ -58,13 +59,18 @@ void Simulation::turnTurret(int delta) {
 }
 void Simulation::aim(Position target) {
     if(!std::isfinite(target.x)||!std::isfinite(target.y)) return;
-    drive.manualTurret=true;drive.turret.setDesired(directionTo(position,target),tick);
-    status="MANUAL TURRET AIM / TEMPORARY CONTROL";
+    if(target.x<0||target.y<0||target.x>1024||target.y>1024) {status="AIM WITHIN THE MAP COORDINATE BOUNDS";return;}
+    drive.aimAt(startingCoordinate(target),tick);
+    status="RECOVERED BEARING / MANUAL AIM CONTROL";
 }
-void Simulation::stop() {drive.stop();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE CELL":"STOPPED";}
+void Simulation::stop() {drive.stop();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE CELL":"STOPPED";}
 void Simulation::step() {
     if(paused) return;tick=signed32(std::uint32_t(tick)+1);
-    const bool wasMoving=moving;drive.process(tick);
+    const bool wasMoving=moving;drive.processMovement(tick);
+    // The prototype owns this coordinate target, not a full mission/actor object.
+    // Clear it on arrival before the original turret update sees a zero vector.
+    if(!drive.active()) drive.navigationTarget.reset();
+    drive.updateTurret(tick);
     if(!drive.driving && pendingBodyTurn_) {drive.body.setDesired(*pendingBodyTurn_,tick);pendingBodyTurn_.reset();}
     refresh();if(wasMoving&&!moving) status=stopRequested_?"STOPPED / ACTIVE CELL FINISHED":"ARRIVED / ORIGINAL STRAIGHT-TRACK MOVEMENT";
 }
