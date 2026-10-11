@@ -1,0 +1,56 @@
+# Architecture and bounded milestone
+
+The engine is a native C++20 program. SDL3 owns windows, input, frame presentation,
+and the monotonic clock. The first host tested is Ivalice, an Apple Silicon Mac.
+There is no Wine, Rosetta, Windows process, or original-code execution in the app.
+
+| Boundary | Target / source | Responsibility |
+| --- | --- | --- |
+| Simulation | `ra2_sim`, `src/sim` | Recovered facing arithmetic; explicitly temporary straight-move adapter; host-supplied ticks and commands. Standard library only. |
+| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. OpenSSL, zlib, LZO. |
+| Presentation | `ra2_render`, `src/render` | Portable pixel buffer; terrain composition and voxel mesh rasterization. No SDL types or platform APIs. |
+| Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels, 15 Hz scheduler. |
+| Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
+| Recovery | `tools/inspect_exe.py`, `tests/compare_original.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
+
+Data flows from original files to decoded immutable assets. Map clearance is passed
+to the simulation as a callback. Rendering reads simulation state; it does not
+advance it. Body and turret own independent recovered facing state; barrel geometry
+uses the turret heading. The chosen Rhino has a zero turret-offset override and
+one identity HVA frame per part in this supplied data set.
+
+## Milestone sequence and completion boundary
+
+1. Inspect the empty directory, host, toolchain, discs and reference project.
+2. Extract owned content to ignored local storage, fingerprint the base executable,
+   inspect public licenses, and document format/evidence boundaries.
+3. Read one original map and original terrain/voxel/palette/animation files.
+4. Select one Rhino, turn body/turret separately, and issue bounded straight moves.
+5. Differentially verify facing behavior against this exact base-game executable;
+   separately run synthetic, owned-data, rendering, and SDL integration checks.
+6. Preserve commands, evidence, known approximations and the next recovery work.
+
+This is a movement and asset pipeline prototype, not a complete match. Paths,
+combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.
+Do not infer full fidelity from the rendered view or integration tests.
+
+## Numeric policy
+
+Facing uses original 16-bit wrapped angles, signed differences, explicit signed
+32-bit timer wrapping, and C++ signed integer division toward zero. The division
+order is preserved from the base binary. Temporary cell-space positions use double
+precision only inside the unrecovered locomotion adapter; they are not a proposed
+replacement numeric model for the eventual simulation. Replace that adapter with
+recovered coordinate/locomotor semantics when evidence is available.
+
+## Portability
+
+CMake separates the headless libraries from SDL (`RA2_BUILD_SDL=OFF`). Public code
+uses C++/SDL/library APIs; Apple paths are limited to optional convenience scripts
+and documentation. Windows and Linux have not been built or tested. The current
+Mac development executable dynamically links Homebrew SDL3, OpenSSL and LZO. It is
+not a self-contained distributable bundle. Future packaging must include each
+library's applicable notices and corresponding-source obligations.
+
+The Outpost 2 checkout was read only for its architecture, build/recovery documents
+and differential harness design. No files or processes there were changed.

@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "assets/GameAssets.hpp"
+#include <algorithm>
+#include <cstdio>
+#include <sstream>
+#include <limits>
+
+namespace ra2 {
+static std::string packedSection(const Ini& ini,const std::string& name) {
+    std::map<int,std::string> rows;for(const auto& [k,v]:ini.section(name)) rows.emplace(std::stoi(k),v);
+    std::string all;for(const auto& [k,v]:rows) all+=v;return all;
+}
+// Bounded Format80 reader, used only to conservatively exclude overlays from routes.
+static Bytes lcw(const Data& d,std::size_t wanted) {
+    Bytes out;std::size_t p=0;
+    auto copy=[&](std::size_t from,std::size_t count) {
+        if(from>=out.size()||count>wanted-out.size()) throw std::runtime_error("Invalid LCW copy");
+        while(count--) out.push_back(out.at(from++));
+    };
+    while(p<d.size) {
+        auto cmd=d.u8(p++);
+        if(!(cmd&0x80)) {auto distance=((cmd&15)<<8)|d.u8(p++);if(std::size_t(distance)>out.size()) throw std::runtime_error("Invalid LCW distance");copy(out.size()-distance,((cmd>>4)&7)+3);}
+        else if(!(cmd&0x40)) {auto count=cmd&63;if(!count) break;if(std::size_t(count)>wanted-out.size()) throw std::runtime_error("LCW output overflow");auto v=d.ptr(p,count);out.insert(out.end(),v,v+count);p+=count;}
+        else if(cmd==0xfe) {auto count=d.u16(p);p+=2;auto value=d.u8(p++);if(count>wanted-out.size()) throw std::runtime_error("LCW fill overflow");out.insert(out.end(),count,value);}
+        else {std::size_t count=(cmd&63)+3;if(cmd==0xff) {count=d.u16(p);p+=2;}auto from=d.u16(p);p+=2;copy(from,count);}
+    }
+    if(out.size()!=wanted) throw std::runtime_error("LCW output length mismatch");return out;
+}
+static VehiclePart loadPart(const AssetStore& store,const std::string& name) {
+    VehiclePart p{readVxl(store.require(name+".vxl")),readHva(store.require(name+".hva"))};
+    if(p.voxels.sections.size()!=p.animation.names.size()) throw std::runtime_error("VXL/HVA section mismatch: "+name);
+    for(std::size_t i=0;i<p.voxels.sections.size();++i) if(lower(p.voxels.sections[i].name)!=lower(p.animation.names[i])) throw std::runtime_error("VXL/HVA name mismatch: "+name);
+    return p;
+}
+GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile):store(root),mapName(mapFile) {
+    Ini source(store.require(mapFile).text());map=readMap(source);
+    terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
+    Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
+    rot=rules.integer("HTNK","ROT",-1);speed=rules.integer("HTNK","Speed",-1);
+    if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
+    if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
+    body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");
+    Ini theater(store.require("temperat.ini").text());std::vector<std::string> filenames;
+    for(int set=0;set<2048;++set) {
+        char section[32];std::snprintf(section,sizeof(section),"TileSet%04d",set);
+        if(theater.section(section).empty()) break;
+        const int count=theater.integer(section,"TilesInSet",0);const auto prefix=theater.get(section,"FileName");
+        if(count<0||count>10000) throw std::runtime_error("Invalid theater tile count");
+        for(int t=1;t<=count;++t) {char suffix[32];std::snprintf(suffix,sizeof(suffix),"%02d.tem",t);filenames.push_back(prefix+suffix);}
+    }
+    for(std::size_t i=0;i<map.cells.size();++i) {
+        auto& c=map.cells[i];if(c.tile==0xffff||c.tile==0xffffffffu) {c.tile=0;c.sub=0;}
+        if(c.tile>=filenames.size()) throw std::runtime_error("Map tile outside theater table");
+        if(!tiles.contains(c.tile)) tiles.emplace(c.tile,readTmp(store.require(filenames[c.tile])));
+        if(c.sub>=tiles.at(c.tile).size() || tiles.at(c.tile)[c.sub].pixels.empty()) throw std::runtime_error("Missing map sub-tile");
+        cellIndex.emplace(std::pair{c.x,c.y},i);
+    }
+    // Omitted original objects are conservative route exclusions, not simulated actors.
+    for(const char* section:{"Terrain","Structures","Units","Infantry"}) for(const auto& [k,v]:source.section(section)) {
+        int x=0,y=0;
+        if(std::string(section)=="Terrain") {int n=std::stoi(k);x=n%1000;y=n/1000;}
+        else {std::istringstream in(v);std::string f;std::vector<std::string> fields;while(std::getline(in,f,',')) fields.push_back(f);if(fields.size()<5) continue;x=std::stoi(fields[3]);y=std::stoi(fields[4]);}
+        const int radius=std::string(section)=="Structures"?4:1;
+        for(int dx=-radius;dx<=radius;++dx) for(int dy=-radius;dy<=radius;++dy) occupied.emplace(x+dx,y+dy);
+    }
+    const auto packed=packedSection(source,"OverlayPack");
+    if(!packed.empty()) {
+        Data d(decodeBase64(packed));Bytes expanded;std::size_t p=0;
+        while(p<d.size) {auto in=d.u16(p),out=d.u16(p+2);p+=4;if(!in&&!out) break;if(out==0||out>8192||expanded.size()+out>512*512) throw std::runtime_error("Invalid OverlayPack block");auto block=lcw(d.slice(p,in),out);expanded.insert(expanded.end(),block.begin(),block.end());p+=in;}
+        if(expanded.size()!=512*512) throw std::runtime_error("OverlayPack size mismatch");
+        for(const auto& c:map.cells) if(c.x<512&&c.y<512&&expanded[std::size_t(c.y)*512+c.x]!=255) occupied.emplace(c.x,c.y);
+    }
+}
+const MapCell* GameAssets::cell(int x,int y) const {auto it=cellIndex.find({x,y});return it==cellIndex.end()?nullptr:&map.cells[it->second];}
+const TileImage& GameAssets::tile(const MapCell& c) const {return tiles.at(c.tile).at(c.sub);}
+bool GameAssets::clearCell(int x,int y,int z) const {
+    auto c=cell(x,y);if(!c||c->z!=z||occupied.contains({x,y})) return false;
+    const double u=(x-y+map.width-1)*0.5,v=(x+y-map.width-1)*0.5;
+    const auto& bounds=map.local;
+    if(u<bounds[0]||v<bounds[1]||u>=bounds[0]+bounds[2]||v>=bounds[1]+bounds[3]) return false;
+    const auto& image=tile(*c);
+    // Temporary whitelist, checked against the supplied road/grass/dirt templates.
+    // These are raw TMP tags, NOT a recovered LandType or movement-zone mapping.
+    return (image.terrain==11||image.terrain==13||image.terrain==14)&&image.ramp==0;
+}
+std::pair<int,int> GameAssets::spawn() const {
+    auto desired=map.waypoints.contains(0)?map.waypoints.at(0):std::pair{map.width,map.height};
+    int best=std::numeric_limits<int>::max();std::pair<int,int> result{-1,-1};
+    for(const auto& c:map.cells) {
+        const double u=(c.x-c.y+map.width-1)*0.5,v=(c.x+c.y-map.width-1)*0.5;
+        const auto& bounds=map.local;
+        if(u<bounds[0]+8||v<bounds[1]+6||u>=bounds[0]+bounds[2]-8||v>=bounds[1]+bounds[3]-6) continue;
+        bool clear=true;for(int dx=-2;dx<=2;++dx) for(int dy=-2;dy<=2;++dy) clear&=clearCell(c.x+dx,c.y+dy,c.z);
+        if(!clear) continue;int distance=(c.x-desired.first)*(c.x-desired.first)+(c.y-desired.second)*(c.y-desired.second);
+        if(distance<best) {best=distance;result={c.x,c.y};}
+    }
+    if(result.first<0) throw std::runtime_error("No bounded clear-ground spawn found on this map");return result;
+}
+}

@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "assets/Archive.hpp"
+#include "assets/Formats.hpp"
+#include "sim/Simulation.hpp"
+#include <bit>
+#include <cmath>
+#include <iostream>
+#include <stdexcept>
+using namespace ra2;
+static int checks=0;
+static void require(bool ok,const char* what) {++checks;if(!ok)throw std::runtime_error(what);}
+template<class F> static void rejects(F f,const char* what) {bool failed=false;try{f();}catch(const std::exception&){failed=true;}require(failed,what);}
+static void put16(Bytes& b,std::size_t p,unsigned v){b.at(p)=v&255;b.at(p+1)=(v>>8)&255;}
+static void put32(Bytes& b,std::size_t p,std::uint32_t v){for(int i=0;i<4;++i)b.at(p+i)=std::uint8_t(v>>(i*8));}
+static void putFloat(Bytes& b,std::size_t p,float f){put32(b,p,std::bit_cast<std::uint32_t>(f));}
+int main() {
+ try {
+    Facing f;f.setRate(5);f.setDesired(8193,0);
+    require(f.duration==6,"facing duration");require(f.current(0)==3,"preserve divide-before-multiply remainder");require(f.current(6)==8193,"facing completion");
+    f.setCurrent(65500,20);f.setDesired(1000,20);require(f.duration==0&&f.current(20)==1000,"sub-rate wrap snap");
+    f.setCurrent(0,0);f.setDesired(32768,0);require(f.difference()==-32768,"half turn signed tie");
+    f.setRate(300);require(f.rate==32512,"ROT cap");f.setRate(-1);require(f.rate==65280,"ROT low byte behavior");
+    Facing turn;turn.setRate(5);turn.setDesired(16384,0);auto middle=turn.current(4);turn.setDesired(40000,4);require(turn.start==middle,"interrupted turn starts at recovered current");
+    const auto duration=turn.duration;require(!turn.setDesired(40000,5)&&turn.duration==duration,"repeat target does not restart");
+    Simulation sim({10.5,10.5},0,5);auto clear=[](int x,int y,int z){return x>=10&&x<=14&&y>=10&&y<=14&&z==0;};
+    require(sim.move({12.5,10.5},clear),"clear move accepted");const auto before=sim.position;sim.step();require(sim.position.x==before.x&&sim.position.y==before.y,"adapter waits for turn");
+    for(int i=0;i<200;++i)sim.step();require(!sim.moving&&sim.position.x==12.5&&sim.position.y==10.5,"arrival exact");
+    require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
+    sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");
+    sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(sim.position.x==pos.x,"stop");
+    Ini ini(" [Test] ; comment\n K = first\nk=last ; suffix\nFloat=1.25\n");require(ini.get("TEST","K")=="last","INI comments/case/last value");require(ini.number("test","float")==1.25,"INI decimal");
+    require(decodeBase64("YWJjZA==")==Bytes({'a','b','c','d'}),"base64");rejects([]{decodeBase64("ab$!");},"base64 reject");
+    require(mixHash("HTNK.VXL")==mixHash("htnk.vxl"),"MIX case folding");
+    Bytes archive(25);put32(archive,0,0);put16(archive,4,1);put32(archive,6,3);put32(archive,10,mixHash("test"));put32(archive,14,0);put32(archive,18,3);archive[22]='a';archive[23]='b';archive[24]='c';
+    Mix mix{Data(archive)};require(mix.find("TEST")->text()=="abc"&&!mix.find("absent"),"MIX entry lookup");archive.pop_back();rejects([&]{Mix bad{Data(archive)};},"MIX truncation");
+    Bytes pal(768,63);auto p=readPalette(Data(pal));require(p[1].r==252&&p[0].a==0,"palette expansion");pal[0]=64;rejects([&]{readPalette(Data(pal));},"palette range");
+    Bytes raw(11);put16(raw,0,1);put16(raw,2,1);Bytes lzo{28};lzo.insert(lzo.end(),raw.begin(),raw.end());lzo.insert(lzo.end(),{17,0,0});Bytes pack(4);put16(pack,0,unsigned(lzo.size()));put16(pack,2,11);pack.insert(pack.end(),lzo.begin(),lzo.end());require(unpackMap(pack)==raw,"LZO chunk framing");pack.pop_back();rejects([&]{unpackMap(pack);},"LZO truncated");
+    Bytes tmp(1872);put32(tmp,0,1);put32(tmp,4,1);put32(tmp,8,60);put32(tmp,12,30);put32(tmp,16,20);std::fill(tmp.begin()+72,tmp.begin()+972,7);
+    auto tile=readTmp(Data(tmp));require(tile.size()==1&&tile[0].pixels[28]==7&&tile[0].pixels[0]==0,"TMP diamond geometry");tmp.resize(500);rejects([&]{readTmp(Data(tmp));},"TMP truncated");
+    Bytes hva(88);put32(hva,16,1);put32(hva,20,1);hva[24]='x';putFloat(hva,40,1);putFloat(hva,40+20,1);putFloat(hva,40+40,1);putFloat(hva,52,3);
+    auto animation=readHva(Data(hva));require(animation.frames==1&&animation.names[0]=="x"&&animation.at(0,0)[3]==3,"HVA row-major translation");rejects([&]{animation.at(1,0);},"HVA frame bounds");hva.resize(60);rejects([&]{readHva(Data(hva));},"HVA truncated");
+    Bytes vxl(802+28+13+92);const std::string magic="Voxel Animation";std::copy(magic.begin(),magic.end(),vxl.begin());put32(vxl,20,1);put32(vxl,24,1);put32(vxl,28,13);vxl[802]='x';const int b=830,foot=b+13;put32(vxl,b,0);put32(vxl,b+4,4);vxl[b+8]=0;vxl[b+9]=1;vxl[b+10]=7;vxl[b+11]=3;vxl[b+12]=1;
+    put32(vxl,foot,0);put32(vxl,foot+4,4);put32(vxl,foot+8,8);putFloat(vxl,foot+12,1);putFloat(vxl,foot+76,1);putFloat(vxl,foot+80,1);putFloat(vxl,foot+84,1);vxl[foot+88]=vxl[foot+89]=vxl[foot+90]=1;vxl[foot+91]=4;
+    auto model=readVxl(Data(vxl));require(model.sections.size()==1&&model.sections[0].voxels.size()==1&&model.sections[0].voxels[0].color==7&&model.sections[0].voxels[0].normal==3,"VXL span decoding");vxl[b+12]=2;rejects([&]{readVxl(Data(vxl));},"VXL corrupt duplicate count");
+    std::cout<<checks<<" synthetic regression checks: PASS\n";
+ } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
+}

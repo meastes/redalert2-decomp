@@ -1,0 +1,18 @@
+# Red Alert 2 native reconstruction
+
+Read README.md, docs/RECOVERY.md and docs/HANDOFF.md before continuing.
+
+- Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
+- Preserve the original numeric behavior when recovered. Keep adapters explicitly
+  labeled. Never claim original parity from screenshots/native-only tests.
+- Simulation is SDL-free; assets, rendering, platform and audio remain separate.
+- Pin each original executable by hash before using addresses. YR findings do not
+  automatically apply to base RA2. Unicorn is research-only.
+- Original assets, executables, disassembly, copied research material, environments,
+  previews and binaries stay under ignored private/ or build/, never tracked.
+- Never modify the user's source discs/install. Do not download replacement game files.
+- The sibling outpost2-native project is read-only. Do not run builds/tests or edit
+  there; it may have ongoing work.
+- Do not accept Xcode licenses or change global xcode-select. Honor DEVELOPER_DIR.
+- ./build.command; ./test.command; owned-data and differential commands are in README.
+- Only Apple Silicon macOS is currently tested. Windows/Linux builds are unverified.
