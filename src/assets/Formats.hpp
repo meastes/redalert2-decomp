@@ -49,6 +49,7 @@ struct VoxelSection {
     int normalType=0;
     Matrix base{};
     std::vector<Voxel> voxels;
+    std::vector<Bytes> spans; // Validated original runs, retained for forward/reverse raster traversal.
 };
 struct VoxelModel { std::vector<VoxelSection> sections; };
 struct Animation {

@@ -9,6 +9,9 @@ and supersedes the old straight-route control/clearance descriptions below.
 [PRESENTATION.md](PRESENTATION.md) supersedes fixed face lighting and the absence
 of terrain/unit depth integration. Camera, transforms, rasterizer and full-frame
 parity remain unverified; the historical milestone 1 limits below are retained.
+[RASTER.md](RASTER.md) further replaces cube triangles with verified indexed
+section rasterization and flat pose/camera transforms. Whole-screen composition
+remains outside those exact-buffer comparisons.
 
 Recorded October 10, 2026 (Ivalice / America/Chicago). The executable identity,
 not a reference header's patch label, selects the supported address table.

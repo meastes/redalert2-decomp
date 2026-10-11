@@ -1,7 +1,7 @@
 # Red Alert 2 native reconstruction
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
-docs/CURVES.md, docs/PRESENTATION.md and docs/HANDOFF.md before continuing.
+docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -36,3 +36,9 @@ docs/CURVES.md, docs/PRESENTATION.md and docs/HANDOFF.md before continuing.
   VXL section, float32 stores, RGB565 quantization and strict depth comparison.
   Recovered presentation kernels do not establish camera, light-transform,
   map-light, depth-projection, rasterizer or full-frame parity.
+- Milestone 6 recovers the bounded lit single-section raster path and flat pose
+  matrices; RASTER.md supersedes the old triangle-rasterizer limitation. Keep
+  32-bin render headings separate from simulation angles, original table trig,
+  packed coordinate carries and original span traversal. Prepare raster data with
+  tools/prepare_raster_data.py under private/. Full-frame/cache-lifetime and terrain
+  composition parity remain unverified.

@@ -4,6 +4,7 @@
 #include "assets/Formats.hpp"
 #include "assets/MovementData.hpp"
 #include "assets/RenderData.hpp"
+#include "assets/RasterData.hpp"
 #include <set>
 
 namespace ra2 {
@@ -13,6 +14,7 @@ public:
     AssetStore store;
     std::shared_ptr<const DriveData> driveData;
     RenderData renderData;
+    RasterData rasterData;
     VoxelPalette voxelPalette;
     MapData map;
     Palette terrainPalette,unitPalette;
@@ -25,7 +27,8 @@ public:
     std::set<std::pair<int,int>> occupied;
     GameAssets(const std::filesystem::path& root,const std::string& mapFile,
                const std::filesystem::path& directionFile="private/derived/direction-data.bin",
-               const std::filesystem::path& renderFile="private/derived/render-data.bin");
+               const std::filesystem::path& renderFile="private/derived/render-data.bin",
+               const std::filesystem::path& rasterFile="private/derived/raster-data.bin");
     const MapCell* cell(int x,int y) const;
     const TileImage& tile(const MapCell& c) const;
     bool clearCell(int x,int y,int z) const;

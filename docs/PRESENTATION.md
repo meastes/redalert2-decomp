@@ -1,5 +1,9 @@
 # Milestone 5: lighting, palettes and terrain depth
 
+[RASTER.md](RASTER.md) supersedes the triangle coverage, flat-pose camera and
+lighting-input limitations below. World composition and full-screen parity remain
+unverified. This document retains milestone 5 evidence and its original scope.
+
 October 10, 2026. Baseline: `b2a5617`. Tested on Ivalice, Apple Silicon macOS.
 The supplied base RA2 GAME.EXE has embedded version `1.08`, image base `0x400000`,
 and SHA-256:

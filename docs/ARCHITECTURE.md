@@ -8,7 +8,7 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 | --- | --- | --- |
 | Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive and turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
 | Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
-| Presentation | `ra2_render`, `src/render` | Recovered normal shading, RGB565 palettes, VPL lookup and depth primitives; adapted camera/triangle rasterizer and shared terrain depth. No SDL types or platform APIs. |
+| Presentation | `ra2_render`, `src/render` | Recovered flat pose/camera matrices, indexed VXL span rasterization, normal shading, RGB565 palettes, VPL lookup and depth primitives; adapted final terrain/part composition. No SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
 | Recovery | `tools/inspect_exe.py`, `tests/compare_*.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
@@ -40,6 +40,11 @@ Milestone 5 adds the isolated presentation primitives in Lighting.cpp and their
 integration into the existing renderer. Prepared render data stays outside Git;
 GAME.EXE runtime reads remain limited to track data. See PRESENTATION.md for the
 original square-root quantization and remaining geometry/lighting adapters.
+Milestone 6 removes triangle coverage in favor of exact bounded indexed section
+buffers, retaining original compressed spans and prepared traversal/trig tables.
+The original flat pose quantizes visual headings to 32 bins without changing
+simulation angles. Per-part last-result caches and final world-depth composition
+remain native adapters; RASTER.md defines the tested original routine boundary.
 
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.

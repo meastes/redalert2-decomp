@@ -8,14 +8,16 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-Milestone 5 adds recovered voxel normal shading, the original VPL lookup, RGB565
-palette conversion and transparent depth tests. **8,568 presentation cases compare
-312,208 values against original routines.** The existing **125,073** drive, facing,
-timing and targeting comparisons remain regression requirements.
-Terrain can now occlude the tank. Camera/light transforms, map lighting integration,
-depth projection, rasterization and shadows still include presentation adapters;
-this is not full-frame parity. Routing and controls remain bounded adapters too.
-See [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
+Milestone 6 replaces cube triangles with original indexed voxel span rendering.
+**192 complete 256×256 section buffers match the original**, alongside 128 pose
+cases, 192 matrix products and 192 full lighting setups. The original 32-bin render
+headings and lookup-table camera rotations are preserved. Simulation retains its
+finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
+presentation cases (312,208 values) still pass.
+Final sprite placement, terrain/part depth composition, map-light integration,
+shadows and cache lifetime remain adapters; this is not whole-screen parity.
+Routing and controls remain bounded adapters too.
+See [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
 [original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
 
@@ -28,7 +30,7 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ```
 
 `run.command` uses the already prepared `private/game` folder unless overridden
-by `--data-dir` or `RA2_DATA_DIR`. The private direction and render-data files are
+by `--data-dir` or `RA2_DATA_DIR`. The private direction, render and raster data files are
 also prepared. Double-clicking `run.command` in Finder launches it from Terminal.
 It remains a development build and requires the installed Homebrew libraries.
 
@@ -94,7 +96,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestone 5 adds no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–6 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -126,6 +128,7 @@ cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
   private/disc-allied/game.exe private/game/
 python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
 python3 tools/prepare_render_data.py --exe private/disc-allied/game.exe
+python3 tools/prepare_raster_data.py --exe private/disc-allied/game.exe
 ```
 
 `game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
@@ -135,7 +138,7 @@ track tables. It handles nested/encrypted MIX indexes itself. The runtime hashes
 and reads the executable as **data only**; it never maps or executes its code.
 Direction and rendering lookup tables are prepared separately under ignored
 `private/derived/`, keeping runtime executable access limited to track data. Use
-`--direction-data` and `--render-data` to supply generated files from another
+`--direction-data`, `--render-data` and `--raster-data` to supply generated files from another
 private location. Preparation refuses
 to write within the source installation. Unknown executable versions fail closed. The supplied executable must remain
 user-provided and outside any distribution. Source media are never modified.
@@ -190,6 +193,8 @@ build/tools-env/bin/python tests/compare_curves.py \
   --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_presentation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_raster.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -208,6 +213,11 @@ depth-span routines plus a VPL lookup block, with no API stubs. It supplies
 primitive inputs and does not establish full-renderer or original-image parity.
 Its VPL research copy is exported to ignored `private/presentation/` read-only
 from the installation; different existing data and source-tree writes are refused.
+The raster suite executes the original VXL loader with file/heap fixtures, then
+original pose, lighting and complete section drawing without service callbacks.
+It compares full indexed buffers, corner bits and crop fields before world
+composition. Its read-only research exports stay under `private/raster/assets/`;
+source-tree destinations, symlinks and replacement of different data are refused.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -221,6 +231,9 @@ build/sanitize/presentation-check private/game
 build/tools-env/bin/python tests/compare_presentation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/presentation-vectors \
   --report private/presentation-sanitize-report.json
+build/tools-env/bin/python tests/compare_raster.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/raster-vectors \
+  --report private/raster-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

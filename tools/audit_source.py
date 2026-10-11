@@ -17,7 +17,7 @@ for name in paths:
         with full.open('rb') as f:magic=f.read(4)
         if magic[:2]==b'MZ' or magic in (b'\x7fELF',b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe'):
             errors.append(name+': executable magic')
-for local in ('private/derived/direction-data.bin','private/derived/render-data.bin','private/presentation/voxels.vpl','private/game/ra2.mix','private/disc-allied/game.exe','build/native/redalert2-native','private/references/OpenRA/.git/config'):
+for local in ('private/derived/direction-data.bin','private/derived/render-data.bin','private/derived/raster-data.bin','private/raster/assets/htnk.vxl','private/presentation/voxels.vpl','private/game/ra2.mix','private/disc-allied/game.exe','build/native/redalert2-native','private/references/OpenRA/.git/config'):
     if subprocess.run(['git','check-ignore','--quiet',local],cwd=ROOT).returncode!=0:errors.append(local+': not ignored')
 if errors:raise SystemExit('\n'.join(errors))
 print(f'{len(paths)} source candidates audited: PASS; owned data, binaries and research ignored')

@@ -8,6 +8,7 @@ TOOLS=Path(__file__).resolve().parents[1]/'tools'
 sys.path.insert(0,str(TOOLS))
 import prepare_direction_data
 import prepare_render_data
+import prepare_raster_data
 class PreparationTests(unittest.TestCase):
     def test_vpl_export_protects_source_tree(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -18,18 +19,27 @@ class PreparationTests(unittest.TestCase):
             self.assertIn('outside the source installation',result.stderr)
             self.assertFalse(output.exists())
     def test_unknown_executable_refused(self):
-        for module in (prepare_direction_data,prepare_render_data):
+        for module in (prepare_direction_data,prepare_render_data,prepare_raster_data):
             with self.subTest(module=module.__name__),self.assertRaisesRegex(ValueError,'Unsupported executable hash'):
                 module.extract(bytes(512))
     def test_source_tree_is_read_only(self):
         with tempfile.TemporaryDirectory() as folder:
             source=Path(folder)/'game.exe';original=b'MZ synthetic';source.write_bytes(original)
             output=Path(folder)/'cache'/'directions.bin'
-            for module in (prepare_direction_data,prepare_render_data):
+            for module in (prepare_direction_data,prepare_render_data,prepare_raster_data):
                 with self.subTest(module=module.__name__):
                     result=subprocess.run([sys.executable,str(TOOLS/(module.__name__+'.py')),'--exe',str(source),'--output',str(output)],capture_output=True,text=True)
                     self.assertNotEqual(result.returncode,0)
                     self.assertIn('outside the source installation',result.stderr)
                     self.assertFalse(output.exists())
                     self.assertEqual(source.read_bytes(),original)
+    def test_raster_export_rejects_source_symlink(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'install';source.mkdir();output=root/'research';output.mkdir()
+            (output/'htnk.vxl').symlink_to(source/'missing.vxl')
+            native=TOOLS.parent/'build/native/raster-vectors'
+            result=subprocess.run([str(native),'--export',str(source),str(output)],capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('outside the source installation',result.stderr)
+            self.assertFalse((source/'missing.vxl').exists())
 if __name__=='__main__':unittest.main()
