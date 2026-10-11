@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "render/Renderer.hpp"
+#include <algorithm>
+#include <cmath>
+#include <fstream>
+#include <numbers>
+#include <numeric>
+
+namespace ra2 {
+static std::uint32_t rgb(Color c,double light=1) {
+    auto scale=[&](int v){return std::uint32_t(std::clamp(int(std::lround(v*light)),0,255));};
+    return 0xff000000u|(scale(c.r)<<16)|(scale(c.g)<<8)|scale(c.b);
+}
+static std::vector<Face> mesh(const VehiclePart& model) {
+    std::vector<Face> faces;
+    constexpr int neighbor[6][3]={{-1,0,0},{1,0,0},{0,-1,0},{0,1,0},{0,0,-1},{0,0,1}};
+    constexpr int corners[6][4][3]={{{0,0,0},{0,0,1},{0,1,1},{0,1,0}},{{1,0,0},{1,1,0},{1,1,1},{1,0,1}},{{0,0,0},{1,0,0},{1,0,1},{0,0,1}},{{0,1,0},{0,1,1},{1,1,1},{1,1,0}},{{0,0,0},{0,1,0},{1,1,0},{1,0,0}},{{0,0,1},{1,0,1},{1,1,1},{0,1,1}}};
+    for(std::size_t si=0;si<model.voxels.sections.size();++si) {
+        const auto& s=model.voxels.sections[si];const int sx=s.size[0],sy=s.size[1],sz=s.size[2];
+        Bytes solid(std::size_t(sx)*sy*sz);auto index=[&](int x,int y,int z){return (z*sy+y)*sx+x;};
+        for(const auto& v:s.voxels) solid[index(v.x,v.y,v.z)]=1;
+        const Vec3 step{(s.max.x-s.min.x)/sx,(s.max.y-s.min.y)/sy,(s.max.z-s.min.z)/sz};
+        for(const auto& v:s.voxels) for(int side=0;side<6;++side) {
+            const int nx=v.x+neighbor[side][0],ny=v.y+neighbor[side][1],nz=v.z+neighbor[side][2];
+            if(nx>=0&&ny>=0&&nz>=0&&nx<sx&&ny<sy&&nz<sz&&solid[index(nx,ny,nz)]) continue;
+            Face f;f.color=v.color;f.normal=v.normal;f.axis=side;f.section=si;
+            for(int k=0;k<4;++k) f.corners[k]={s.min.x+(v.x+corners[side][k][0])*step.x,s.min.y+(v.y+corners[side][k][1])*step.y,s.min.z+(v.z+corners[side][k][2])*step.z};
+            faces.push_back(f);
+        }
+    }
+    return faces;
+}
+Renderer::Renderer(const GameAssets& assets,int w,int h):assets_(assets),width(w),height(h),pixels(std::size_t(w)*h) {
+    if(w<=0||h<=0||w>4096||h>4096) throw std::runtime_error("Invalid framebuffer size");
+    ground_.resize(pixels.size());depth_.resize(pixels.size());body_=mesh(assets.body);turret_=mesh(assets.turret);barrel_=mesh(assets.barrel);
+}
+Point Renderer::project(double x,double y,double z) const {
+    return {width*0.5+((x-y)*30-camera.x)*camera.zoom,height*0.5+((x+y)*15-z*15-camera.y)*camera.zoom};
+}
+Position Renderer::unproject(double x,double y,double z) const {
+    const double a=((x-width*0.5)/camera.zoom+camera.x)/30;
+    const double b=((y-height*0.5)/camera.zoom+camera.y+z*15)/15;
+    return {(a+b)/2,(b-a)/2};
+}
+void Renderer::center(const Simulation& sim) {camera.x=(sim.position.x-sim.position.y)*30;camera.y=(sim.position.x+sim.position.y)*15-sim.elevation*15;}
+void Renderer::terrain() {
+    std::fill(ground_.begin(),ground_.end(),0xff121919);
+    std::vector<const MapCell*> order;order.reserve(assets_.map.cells.size());for(const auto& c:assets_.map.cells) order.push_back(&c);
+    std::stable_sort(order.begin(),order.end(),[](auto a,auto b){return a->x+a->y<b->x+b->y;});
+    for(const auto* c:order) {
+        const auto& t=assets_.tile(*c);const auto at=project(c->x+0.5,c->y+0.5,c->z);
+        const double left=at.x+(t.x-30)*camera.zoom,top=at.y+(t.y-15)*camera.zoom;
+        const int x0=std::max(0,int(std::floor(left))),y0=std::max(0,int(std::floor(top)));
+        const int x1=std::min(width,int(std::ceil(left+t.width*camera.zoom))),y1=std::min(height,int(std::ceil(top+t.height*camera.zoom)));
+        if(x1<=x0||y1<=y0) continue;
+        const double light=assets_.map.ambient+c->z*assets_.map.level;
+        std::array<std::uint32_t,256> palette{};
+        for(std::size_t i=0;i<256;++i) {
+            auto color=assets_.terrainPalette[i];auto component=[&](int v,int axis){return std::uint8_t(std::clamp(int(v*assets_.map.tint[axis]*light),0,255));};
+            color.r=component(color.r,0);color.g=component(color.g,1);color.b=component(color.b,2);palette[i]=rgb(color);
+        }
+        for(int y=y0;y<y1;++y) {
+            const int sy=int(std::floor((y+0.5-top)/camera.zoom));if(sy<0||sy>=t.height) continue;
+            for(int x=x0;x<x1;++x) {
+                const int sx=int(std::floor((x+0.5-left)/camera.zoom));if(sx<0||sx>=t.width) continue;
+                const auto index=t.pixels[std::size_t(sy)*t.width+sx];if(index) ground_[std::size_t(y)*width+x]=palette[index];
+            }
+        }
+    }
+    previous_=camera;valid_=true;
+}
+void Renderer::triangle(const std::array<Vec3,3>& p,std::uint32_t color) {
+    auto edge=[](Vec3 a,Vec3 b,float x,float y){return (b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x);};
+    const float area=edge(p[0],p[1],p[2].x,p[2].y);if(std::abs(area)<0.00001f) return;
+    const int minx=std::max(0,int(std::floor(std::min({p[0].x,p[1].x,p[2].x})))),maxx=std::min(width-1,int(std::ceil(std::max({p[0].x,p[1].x,p[2].x}))));
+    const int miny=std::max(0,int(std::floor(std::min({p[0].y,p[1].y,p[2].y})))),maxy=std::min(height-1,int(std::ceil(std::max({p[0].y,p[1].y,p[2].y}))));
+    for(int y=miny;y<=maxy;++y) for(int x=minx;x<=maxx;++x) {
+        const float a=edge(p[1],p[2],x+0.5f,y+0.5f)/area,b=edge(p[2],p[0],x+0.5f,y+0.5f)/area,c=1-a-b;
+        if(a<-0.0001f||b<-0.0001f||c<-0.0001f) continue;
+        const float depth=a*p[0].z+b*p[1].z+c*p[2].z;const auto i=std::size_t(y)*width+x;
+        if(depth>depth_[i]) {depth_[i]=depth;pixels[i]=color;}
+    }
+}
+void Renderer::vehiclePart(const VehiclePart& model,const std::vector<Face>& faces,std::uint16_t heading,const Simulation& sim) {
+    const auto origin=project(sim.position.x,sim.position.y,sim.elevation);
+    // Presentation adapter: 30-degree camera; zero heading is north. Original rasterizer not recovered.
+    const double angle=double(heading)*(2*std::numbers::pi/65536)-3*std::numbers::pi/4;
+    const double cs=std::cos(angle),sn=std::sin(angle),root=std::sqrt(0.5);
+    for(const auto& face:faces) {
+        const auto& section=model.voxels.sections[face.section];const auto& m=model.animation.at(sim.tick%model.animation.frames,face.section);
+        const auto& size=section.size;const Vec3 unit{(section.max.x-section.min.x)/size[0],(section.max.y-section.min.y)/size[1],(section.max.z-section.min.z)/size[2]};
+        std::array<Vec3,4> projected{};
+        for(int i=0;i<4;++i) {
+            const auto v=face.corners[i];
+            const double x=(m[0]*v.x+m[1]*v.y+m[2]*v.z+m[3]*section.scale*unit.x)*section.scale*12;
+            const double y=-(m[4]*v.x+m[5]*v.y+m[6]*v.z+m[7]*section.scale*unit.y)*section.scale*12;
+            const double z=(m[8]*v.x+m[9]*v.y+m[10]*v.z+m[11]*section.scale*unit.z)*section.scale*12;
+            const double rx=x*cs-y*sn,ry=x*sn+y*cs;
+            projected[i]={float(origin.x+(rx-ry)*root*camera.zoom),float(origin.y+((rx+ry)*root*0.5-z*0.8660254)*camera.zoom),float((rx+ry)*root*0.8660254+z*0.5)};
+        }
+        // Temporary face lighting. Source VXL normal indices are retained for later recovery.
+        constexpr double shade[6]={0.82,0.92,0.74,0.88,0.65,1.08};
+        const auto color=rgb(assets_.unitPalette[face.color],shade[face.axis]);
+        triangle({projected[0],projected[1],projected[2]},color);triangle({projected[0],projected[2],projected[3]},color);
+    }
+}
+void Renderer::draw(const Simulation& sim) {
+    if(!valid_||!(camera==previous_)) terrain();pixels=ground_;std::fill(depth_.begin(),depth_.end(),-1e20f);
+    const auto at=project(sim.position.x,sim.position.y,sim.elevation);
+    // Temporary soft ellipse shadow; source shadow/rasterization rules remain unverified.
+    const int rx=int(24*camera.zoom),ry=int(11*camera.zoom);
+    for(int y=-ry;y<=ry;++y) for(int x=-rx;x<=rx;++x) if(double(x*x)/std::max(1,rx*rx)+double(y*y)/std::max(1,ry*ry)<=1) {
+        const int px=int(at.x)+x,py=int(at.y)+y;if(px>=0&&py>=0&&px<width&&py<height) {auto& c=pixels[std::size_t(py)*width+px];c=0xff000000|((c&0xfefefe)>>1);}
+    }
+    vehiclePart(assets_.body,body_,sim.body.current(sim.tick),sim);
+    vehiclePart(assets_.turret,turret_,sim.turret.current(sim.tick),sim);
+    vehiclePart(assets_.barrel,barrel_,sim.turret.current(sim.tick),sim);
+    if(sim.selected) {
+        const int r=int(31*camera.zoom),h=int(21*camera.zoom);
+        for(int i=0;i<11;++i) for(int sx:{-1,1}) for(int sy:{-1,1}) {
+            auto put=[&](int x,int y){if(x>=0&&y>=0&&x<width&&y<height) pixels[std::size_t(y)*width+x]=0xff69f07f;};
+            put(int(at.x)+sx*(r-i),int(at.y-8*camera.zoom)+sy*h);put(int(at.x)+sx*r,int(at.y-8*camera.zoom)+sy*(h-i));
+        }
+    }
+}
+bool Renderer::hitTank(const Simulation& sim,double x,double y) const {auto p=project(sim.position.x,sim.position.y,sim.elevation);return std::abs(x-p.x)<36*camera.zoom&&std::abs(y-(p.y-8*camera.zoom))<25*camera.zoom;}
+void Renderer::writePpm(const std::filesystem::path& path) const {
+    std::ofstream f(path,std::ios::binary);if(!f) throw std::runtime_error("Cannot write preview");f<<"P6\n"<<width<<" "<<height<<"\n255\n";
+    for(auto p:pixels) {const char b[3]={char(p>>16),char(p>>8),char(p)};f.write(b,3);}if(!f) throw std::runtime_error("Preview write failed");
+}
+}

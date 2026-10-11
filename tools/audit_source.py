@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Audit tracked and unignored source candidates; never package owned game data."""
+import subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+raw=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT)
+paths=sorted(set(p.decode() for p in raw.split(b'\0') if p))
+blocked_suffixes={'.exe','.dll','.mix','.vxl','.hva','.pal','.shp','.tem','.sno','.map','.cab','.iso','.bin','.dmg','.cue','.ppm','.png','.bmp','.disasm','.dylib','.a','.o','.pyc'}
+errors=[]
+for name in paths:
+    p=Path(name)
+    if any(part in {'private','build','.venv','__pycache__'} or part.endswith('.app') for part in p.parts):
+        errors.append(name+': local-only path')
+    if p.suffix.lower() in blocked_suffixes:errors.append(name+': binary/asset extension')
+    full=ROOT/p
+    if full.is_file():
+        with full.open('rb') as f:magic=f.read(4)
+        if magic[:2]==b'MZ' or magic in (b'\x7fELF',b'\xcf\xfa\xed\xfe',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xca\xfe\xba\xbe'):
+            errors.append(name+': executable magic')
+for local in ('private/game/ra2.mix','private/disc-allied/game.exe','build/native/redalert2-native','private/references/OpenRA/.git/config'):
+    if subprocess.run(['git','check-ignore','--quiet',local],cwd=ROOT).returncode!=0:errors.append(local+': not ignored')
+if errors:raise SystemExit('\n'.join(errors))
+print(f'{len(paths)} source candidates audited: PASS; owned data, binaries and research ignored')

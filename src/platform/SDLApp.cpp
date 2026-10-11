@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "render/Renderer.hpp"
+#include <SDL3/SDL.h>
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdlib>
+#include <iostream>
+#include <memory>
+#include <stdexcept>
+
+namespace {
+constexpr int Width=1024,Height=720;
+struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
+void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
+struct Options {std::filesystem::path data;std::string map="mp03t4.map",render;bool smoke=false;};
+Options options(int argc,char** argv) {
+    Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
+    for(int i=1;i<argc;++i) {
+        const std::string arg=argv[i];
+        auto value=[&](){if(++i>=argc) throw std::runtime_error("Missing value for "+arg);return std::string(argv[i]);};
+        if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;
+        else if(arg=="--help") {
+            std::cout<<"Red Alert 2 native reconstruction / bounded prototype\n"
+              <<"Usage: redalert2-native --data-dir OWNED_INSTALL [--map mp03t4.map]\n"
+              <<"       [--render OUTPUT.ppm | --smoke-test]\n"
+              <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
+              <<"Left click: select. Right click: straight move. Shift-right click: aim turret.\n"
+              <<"Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: center.\n"
+              <<"Arrows: pan. Mouse wheel or +/-: zoom. R: reset. Esc: quit.\n"
+              <<"Original assets; recovered facing arithmetic. Temporary lighting, controls,\n"
+              <<"translation speed and collision adapter. No audio, combat or pathfinding.\n";std::exit(0);
+        } else throw std::runtime_error("Unknown option: "+arg);
+    }
+    if(o.data.empty()) throw std::runtime_error("Supply --data-dir or RA2_DATA_DIR; see README.md for disc import");return o;
+}
+void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=button;e.button.x=x;e.button.y=y;check(SDL_PushEvent(&e));}
+void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=code;check(SDL_PushEvent(&e));}
+}
+int main(int argc,char** argv) {
+    try {
+        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map);const auto spawn=assets.spawn();
+        auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot);};
+        auto sim=initial();ra2::Renderer view(assets,Width,Height);view.center(sim);
+        if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
+        check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 1 | movement prototype",Width,Height,SDL_WINDOW_RESIZABLE|(o.smoke?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        check(bool(window));
+        std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
+        check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
+        std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)> texture(SDL_CreateTexture(renderer.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,Width,Height),SDL_DestroyTexture);check(bool(texture));
+        check(SDL_SetTextureScaleMode(texture.get(),SDL_SCALEMODE_NEAREST));
+        auto clear=[&](int x,int y,int z){return assets.clearCell(x,y,z);};
+        bool running=true;double accumulator=0;auto last=SDL_GetTicksNS();int frame=0;
+        bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
+        while(running) {
+            if(o.smoke) {
+                if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(frame==1) key(SDLK_E);
+                if(frame==2) key(SDLK_A);
+                if(frame==20) {auto p=view.project(spawn.first+1.5,spawn.second+0.5,sim.elevation);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
+            }
+            SDL_Event e{};
+            while(SDL_PollEvent(&e)) {
+                check(SDL_ConvertEventToRenderCoordinates(renderer.get(),&e));
+                if(e.type==SDL_EVENT_QUIT) running=false;
+                else if(e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
+                    if(e.button.button==SDL_BUTTON_LEFT) sim.selected=view.hitTank(sim,e.button.x,e.button.y);
+                    if(sim.selected&&e.button.button==SDL_BUTTON_RIGHT) {
+                        auto p=view.unproject(e.button.x,e.button.y,sim.elevation);
+                        if(SDL_GetModState()&SDL_KMOD_SHIFT) sim.aim(p);
+                        else sim.move(p,clear);
+                    }
+                } else if(e.type==SDL_EVENT_MOUSE_WHEEL) view.camera.zoom=std::clamp(view.camera.zoom*std::pow(1.15,e.wheel.y),0.5,4.0);
+                else if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat) {
+                    const auto k=e.key.key;
+                    if(k==SDLK_ESCAPE) running=false;
+                    else if(k==SDLK_SPACE) sim.paused=!sim.paused;
+                    else if(k==SDLK_H) view.center(sim);
+                    else if(k==SDLK_R) {sim=initial();view.center(sim);}
+                    else if(k==SDLK_EQUALS||k==SDLK_PLUS) view.camera.zoom=std::min(4.0,view.camera.zoom*1.15);
+                    else if(k==SDLK_MINUS) view.camera.zoom=std::max(0.5,view.camera.zoom/1.15);
+                    else if(sim.selected) {
+                        if(k==SDLK_Q||k==SDLK_E) sim.turnBody(k==SDLK_Q?-8192:8192);
+                        else if(k==SDLK_A||k==SDLK_D) sim.turnTurret(k==SDLK_A?-8192:8192);
+                        else if(k==SDLK_S) sim.stop();
+                    }
+                }
+            }
+            if(o.smoke) {
+                if(frame==0) selectedViaEvent=sim.selected;
+                if(frame==1) bodyViaEvent=sim.body.desired==8192;
+                if(frame==2) turretViaEvent=sim.turret.desired==57344;
+                if(frame==20) moveViaEvent=sim.moving;
+                sim.step();
+            } else {
+                const auto now=SDL_GetTicksNS();const double elapsed=std::min(0.1,double(now-last)/1e9);last=now;accumulator+=elapsed;
+                const auto* keys=SDL_GetKeyboardState(nullptr);const double pan=360*elapsed/view.camera.zoom;
+                view.camera.x+=(keys[SDL_SCANCODE_RIGHT]-keys[SDL_SCANCODE_LEFT])*pan;
+                view.camera.y+=(keys[SDL_SCANCODE_DOWN]-keys[SDL_SCANCODE_UP])*pan;
+                // Temporary 15 Hz host cadence. It does not establish original game-speed timing.
+                while(accumulator>=1.0/15) {sim.step();accumulator-=1.0/15;}
+            }
+            view.draw(sim);check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),Width*4));
+            check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
+            check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
+            check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
+            check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 1 / RHINO"));
+            check(SDL_RenderDebugText(renderer.get(),14,29,"Original map + assets | Binary-verified facing | Approximate lighting, speed and controls"));
+            check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB move | Shift-RMB aim | Q/E body | A/D turret | Arrows pan | Wheel zoom"));
+            check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
+            std::string info="Map: "+o.map+" | Clear level routes only | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
+            check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
+            check(SDL_RenderPresent(renderer.get()));++frame;
+            if(o.smoke&&frame>=90) {
+                if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement smoke failed");
+                std::cout<<"SDL selection, body/turret input, straight move and 90 render frames: PASS\n";running=false;
+            }
+            if(!o.smoke) SDL_Delay(8);
+        }
+    } catch(const std::exception& e) {std::cerr<<"Error: "<<e.what()<<"\n";return 1;}
+}

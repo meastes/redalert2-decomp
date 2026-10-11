@@ -1,0 +1,176 @@
+# Red Alert 2 native reconstruction
+
+A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
+render its original terrain and one Rhino heavy tank, select it, independently
+turn its body/turret, and move across unobstructed level ground.
+
+**Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.
+Windows and Linux are design targets, not tested platforms. This is an engine
+reconstruction, not an OpenRA mod. No original executable runs inside the game.
+
+The implemented original-facing subset passed **16,598 differential comparisons**
+against the supplied base RA2 executable. Translation, lighting, shadows, input,
+and route clearance remain temporary adapters. This is not full gameplay or
+presentation fidelity. See [recovery evidence](docs/RECOVERY.md) and
+[handoff](docs/HANDOFF.md).
+
+## Try the prepared prototype on this Mac
+
+```sh
+cd /Volumes/Lesalia/Code/redalert2-native
+./build.command
+./run.command
+```
+
+`run.command` uses the already prepared `private/game` folder when invoked without
+arguments. Double-clicking `run.command` in Finder also launches it from Terminal.
+It remains a development build and requires the installed Homebrew libraries.
+
+Or supply another legitimate installation explicitly:
+
+```sh
+./run.command --data-dir "/absolute/path/to/owned/RA2"
+# Equivalent:
+RA2_DATA_DIR="/absolute/path/to/owned/RA2" ./build/native/redalert2-native
+```
+
+The default map is `mp03t4.map`, an original 80×85 temperate multiplayer map with
+13,515 cells. The prototype creates one demonstration Rhino near waypoint 0;
+it does not instantiate that map's match, houses, props, units or triggers.
+Original overlay/object locations are read solely for conservative route exclusions.
+Terrain is visible; omitted objects and overlays are not drawn.
+
+| Control | Action |
+| --- | --- |
+| Left-click Rhino | Select; clicking elsewhere deselects |
+| Right-click | Turn and move on a straight, clear, level route |
+| Shift + right-click | Aim the turret independently |
+| Q / E | Turn the body 45 degrees, canceling translation |
+| A / D | Turn the turret 45 degrees |
+| S | Stop translation |
+| Arrow keys / mouse wheel / + and − | Pan / zoom |
+| H / R | Center on tank / reset prototype |
+| Space / Escape | Pause / quit |
+
+Controls are temporary and displayed in the window. Rejected routes do not invoke
+pathfinding. Paths crossing slopes, different elevations, omitted objects,
+overlays or non-whitelisted terrain are rejected. A rejected replacement move
+leaves an already valid move active. Body turns keep the turret's world heading.
+
+## Build dependencies
+
+Tested: Apple clang 21.0.0, Command Line Tools, CMake 4.4.4, SDL 3.4.2, OpenSSL
+3.6.1, LZO 2.10, and the macOS SDK zlib interface. No Xcode license was accepted
+and system-wide tool selection was not changed. `build.command` honors an existing
+`DEVELOPER_DIR`, otherwise uses the installed Command Line Tools for that process.
+
+On a new Mac with Homebrew, install the missing development libraries yourself:
+
+```sh
+brew install sdl3 openssl@3 lzo
+python3 -m venv build/tools-env
+build/tools-env/bin/python -m pip install cmake==4.4.4
+./build.command
+```
+
+Only the project-local Python environment was installed during this milestone;
+the Homebrew libraries already existed. The generic CMake equivalent is:
+
+```sh
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_PREFIX_PATH=/opt/homebrew
+cmake --build build/native --parallel 6
+ctest --test-dir build/native --output-on-failure
+```
+
+CMake finds SDL3, OpenSSL Crypto, LZO2 and zlib. Set `CMAKE_PREFIX_PATH` for other
+installations. `-DRA2_BUILD_SDL=OFF` builds only the headless libraries and tools.
+There is no automatic dependency or game-content download in CMake.
+
+## Import the supplied disc without running its installer
+
+The user's Allied disc is ISO9660 on MODE1/2352 sectors. The importer also accepts
+2048-byte ISO images. It opens the image read-only, copies a fixed set of files,
+refuses overwrites, and records the source member paths and SHA-256 values.
+It does not mount discs, install drivers, or execute Windows code.
+
+The following has **already been done** here. For a fresh checkout, run once:
+
+```sh
+python3 tools/import_disc.py \
+  "$HOME/Downloads/Command & Conquer - Red Alert 2 (USA, Europe) (Allied Disc).bin" \
+  --output private/disc-allied
+mkdir -p private/game
+bsdtar -xf private/disc-allied/game1.cab -C private/game
+cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix private/game/
+```
+
+`game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
+`language.mix`. macOS bsdtar extracts it locally. Runtime requires `ra2.mix` and
+`multi.mix` for the default map; it handles nested/encrypted MIX indexes itself.
+`GAME.EXE` is needed only for recovery/tests. Source media are never modified.
+Loose leaf files in a supplied folder override archive members for research/mod
+inspection; the prepared `private/game` contains only original top-level archives.
+Patch/expansion archive merging is not yet implemented.
+
+The Soviet and Yuri's Revenge images were located but not imported or used.
+Yuri's Revenge remains the next engine family after base RA2 recovery, with its
+own fingerprints and verification. No findings are silently shared between builds.
+
+## Verification
+
+Synthetic tests use no proprietary data:
+
+```sh
+./test.command
+```
+
+Owned-data tests load all map terrain and tank parts, rasterize them, then verify
+selection, independent turns and movement through injected SDL events:
+
+```sh
+./test.command --data-dir "$PWD/private/game"
+build/native/ra2-inspect private/game mp03t4.map build/preview.ppm
+# Or a headless frame without opening a window:
+build/native/redalert2-native --data-dir private/game --render build/preview.ppm
+# macOS conversion for convenient viewing:
+sips -s format png build/preview.ppm --out build/preview.png
+```
+
+For the independent original-routine oracle:
+
+```sh
+build/tools-env/bin/python -m pip install -r requirements-research.txt
+build/tools-env/bin/python tests/compare_original.py \
+  --exe private/disc-allied/game.exe
+```
+
+This fails closed on any executable hash mismatch. It uses isolated x86 memory,
+no original game process, no modified instructions and no Windows API stubs.
+Unicorn requires executable/JIT memory and SDL requires the Mac window server;
+a restricted automation sandbox can block them. Run these commands from a normal
+Mac terminal or an authorized execution context. They passed in that context here.
+The native application does not link Unicorn or Python.
+
+```sh
+# Sanitizers, headless (use the local CMake path if cmake is not on PATH):
+build/tools-env/bin/cmake -S . -B build/sanitize \
+  -DCMAKE_PREFIX_PATH=/opt/homebrew -DCMAKE_BUILD_TYPE=Debug \
+  -DRA2_SANITIZE=ON -DRA2_BUILD_SDL=OFF
+build/tools-env/bin/cmake --build build/sanitize --parallel 6
+build/tools-env/bin/ctest --test-dir build/sanitize --output-on-failure
+build/sanitize/ra2-inspect private/game mp03t4.map build/sanitize-preview.ppm
+python3 tools/audit_source.py
+```
+
+Local reports, screenshots, binaries, recovered data and environments are ignored.
+Source tests generate their small fixtures; they do not distribute extracted data.
+
+## Scope and licensing
+
+The app is silent. No general pathfinding, combat, AI, economy, campaigns,
+multiplayer, original saves, YR support, or full original UI is implemented.
+No public release or hosting was performed. Preserve [THIRD_PARTY.md](THIRD_PARTY.md)
+and GPL-3.0-or-later [LICENSE](LICENSE) for the public-reference-informed code.
+Game content must come from the user's legitimate installation and must never
+be included in a source/binary distribution.

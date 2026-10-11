@@ -1,0 +1,173 @@
+# Recovery evidence — base RA2, milestone 1
+
+Recorded October 10, 2026 (Ivalice / America/Chicago). The executable identity,
+not a reference header's patch label, selects the supported address table.
+
+## Original identity and source boundary
+
+Source: user's `Command & Conquer - Red Alert 2 (USA, Europe) (Allied Disc).bin`
+and matching CUE in Downloads, `INSTALL/GAME.EXE` copied read-only from ISO9660.
+
+| Identity field | Value |
+| --- | --- |
+| Size | 4,387,088 bytes |
+| SHA-256 | `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743` |
+| Architecture / preferred image base | PE32 i386 / `0x00400000` |
+| Entry RVA | `0x00371020` |
+| PE timestamp integer | `970447173` |
+| Embedded FileVersion / ProductVersion | `1.08` / `1.08` |
+| Embedded description | Main executable for Red Alert 2 |
+
+The embedded `1.08` is recorded literally. No equivalence to a retail patch number
+or YR 1.001 is asserted. This exact disc build plus its hash is the oracle identity.
+`tools/inspect_exe.py` reproduces the identity; full output is local in
+`private/executable-identity.json`. `private/disc-allied/import-manifest.json`
+records all extracted disc-member hashes. Addresses below are preferred-image VAs.
+
+## Facing recovery
+
+YRpp supplied names/structure hypotheses, not a licensed code dependency or a
+base-game address table. The actual base routines were located in the supplied
+binary, disassembled locally, and exercised using its original instructions.
+
+| Routine / field | Base RA2 VA |
+| --- | --- |
+| Facing constructor with ROT (inspected) | `0x4B8510` |
+| SetDesired | `0x4B8550` |
+| SetCurrent | `0x4B8630` |
+| Current (hidden return pointer on stack) | `0x4B8700` |
+| IsRotating | `0x4B87B0` |
+| Clockwise predicate | `0x4B87E0` |
+| Counterclockwise predicate | `0x4B8820` |
+| SetROT | `0x4B89B0` |
+| Timer remaining helper, used by SetCurrent | `0x453B30` |
+| Global frame counter | `0xA2894C` |
+
+Observed object fields: desired angle at +0, starting angle at +4 (each is a
+16-bit value in a four-byte slot), timer start at +8, unused timer field at +12,
+duration at +16, ROT angle at +20. The unused field/padding bytes are intentionally
+not compared or modeled; the routines write stack-derived unused padding.
+
+Recovered behavior implemented in `src/sim/Facing.hpp`:
+
+- Angles wrap modulo 65,536. The difference is narrowed to a signed 16-bit value;
+  exactly half a turn is `-32768`, including the signed tie behavior.
+- ROT is capped at 127 above; the low byte is shifted by eight. Negative inputs
+  retain the original low-byte behavior, although the loaded Rhino has ROT=5.
+- Remaining ticks use signed 32-bit wrapped subtraction. Timer start -1 returns
+  the stored duration; expiration returns zero. Rotation requires signed ROT > 0
+  and nonzero remaining time.
+- Steps are `abs(signed difference) / signed ROT`. During interpolation that
+  quotient is narrowed to signed 16 bits, as in the executable.
+- **Current = desired − (difference / steps) × remaining**, wrapping to 16 bits.
+  Division happens BEFORE multiplication. Do not algebraically reorder this.
+- A repeated desired angle does not restart the timer. A new desired angle begins
+  from the current interpolated angle. A positive ROT starts the new timer with
+  the truncated step count. Sub-step turns therefore snap to the new angle.
+- SetCurrent only changes the two angles when the requested angle differs from
+  the current result, but always resets the timer to zero duration.
+
+Concrete discriminator: start 0, desired 8193, ROT 1280, six remaining ticks gives
+current **3**, not 0. A multiply-before-divide implementation would lose this
+base-game behavior. YRpp's inspected Current expression uses that other order;
+we make no claim here about which original YR binary it matches.
+
+## Differential oracle and limits
+
+`tests/compare_original.py` first verifies the complete SHA-256, maps the PE's
+original sections into isolated Unicorn x86 memory, supplies one facing object,
+a frame counter and a stack, and calls the routines. It patches no instructions
+and stubs no APIs. The original SetCurrent's timer-helper call runs normally.
+The arm64 `native-vectors` executable invokes the same Facing implementation used
+by the app. Comparisons cover heading, rotating/CW/CCW predicates, request return
+values and relevant state after each operation.
+
+**16,598 comparisons passed**: explicit boundary products, seeded arbitrary timer
+and angle cases, signed/wrapped timers, ROT changes, and 200 sequences of 35 ticks
+with interrupted requests. Seed `0x524132`. A hash of the tested native binary and
+counts are saved locally in `private/recovery-report.json`.
+
+This verifies the facing helper, not the vehicle's complete turn/move integration,
+turret AI, world-direction conversion, original scheduler, locomotor or input code.
+The native adapter uses `rules.ini` HTNK ROT=5 for both body and turret; the original
+turret-rate selection/call path remains unverified. Translation deliberately waits
+for the body turn, using an unverified 0.08 cells/tick at an unverified 15 Hz cadence.
+Original `Speed=6` is loaded/reported but not falsely treated as that conversion.
+
+## Asset recovery / format evidence
+
+The runtime loads the original encrypted top-level and nested MIX archives using
+RSA key-block decoding, Blowfish index decoding and padded CRC-32 filename IDs.
+Index extents are checked before slicing. The SHA-1 trailer flag is recognized
+implicitly through the data-body extent; its checksum is not authenticated.
+The source is never rewritten. Original compressed map chunks are decoded by the
+safe LZO1X library routine; OverlayPack uses bounded Format80/LCW decoding solely
+to exclude omitted overlays from straight routes.
+
+`temperat.ini` builds tile-number-to-filename mappings in TileSet order. TMP
+60×30 diamonds, extra images and stored depth planes are decoded; extras use
+header-relative offsets and template-relative coordinates. Rendering sorts terrain
+cells by grid depth. **Original Z-buffer composition is not recovered**; the
+stored depth plane is retained but not applied. Base clear-tile visual variants
+are not randomly selected. Object/overlay art and animated water are absent.
+
+The original 768-byte palettes retain 6-bit channels expanded by a left shift of
+two. Map `[Lighting]` tint/elevation factors are applied by a temporary
+linear adapter, not original palette lookup/lighting tables. No original on-screen
+pixel oracle has been established.
+
+VXL sections use their own span-start/end/data offsets, explicit bounds, scale,
+color and normal indices. HVA stores section names and per-frame 3×4 matrices.
+Names/counts are matched; translation scaling/axis interpretation follows public
+format references. The model matrices are float assets; source values are kept.
+The Rhino data in this installation has:
+
+| Part | Voxels | Grid | Normal encoding | HVA frames |
+| --- | ---: | --- | ---: | ---: |
+| htnk (body) | 4,816 | 46×34×12 | 2 | 1 |
+| htnktur (turret) | 1,501 | 28×18×9 | 2 | 1 |
+| htnkbarl (barrel) | 155 | 19×3×3 | 4 | 1 |
+
+All three HVA matrices are identity. Geometry positions come from original VXL
+bounds, including the elevated turret and forward barrel. TurretOffset has no
+active override for HTNK. Body and turret rotate independently about their original
+model origin; the barrel follows the turret. No fake tank sprite substitutes for
+these parts. Arbitrary animated units and nonidentity base transforms remain
+untested, despite generic HVA frame parsing.
+
+The native CPU renderer draws exposed voxel cube faces with a shared depth buffer
+for all three tank parts. Camera angle/scale, face lighting, unit normals, shadows,
+terrain occlusion and exact rasterization are **presentation approximations**.
+VXL normal indices are retained; the original normal tables and lookup shading
+are not reconstructed. The one-frame HVA assets make animation timing inert for
+this chosen unit; cycling of other assets is not verified original timing.
+
+## Bounded original map and movement adapter
+
+`mp03t4.map`: Size 80×85, LocalSize 5,5,70,73; 13,515 map cells, 266 referenced
+terrain templates. Native demo spawn is cell (33,86), elevation 4, chosen near the
+original waypoint 0 with a clear 5×5 neighborhood and an interior viewport margin.
+This is a demonstration spawn, not an original match initialization result.
+
+Temporary route clearance accepts level raw TMP tags 11,13,14 (observed paved,
+grass and dirt templates), excludes ramps, and bounds commands using LocalSize.
+It excludes all original overlay cells and pads omitted object positions
+conservatively. These raw TMP tags are NOT asserted to be recovered LandType
+values. Straight routes sample four footprint corners at ≤1/16-cell intervals.
+This is an intentionally restricted test adapter, not collision/pathfinding recovery.
+
+## Original-game observations still needed
+
+No original game was launched and no gameplay video/pixel comparison was claimed.
+When a legitimate runnable original environment is available, record its executable
+hash, game-speed setting, map, resolution, renderer options and selected unit first.
+
+| Measure | Exact setup and measurement | Purpose |
+| --- | --- | --- |
+| Translation and turn/move coupling | Undamaged, unpromoted Rhino; flat road and flat grass; command 10-cell cardinal and diagonal routes. Capture at ≥60 fps, mark command frame, first heading change, first translation and arrival; repeat each route five times. | Resolve Speed=6 conversion, terrain effects, direction normalization, and whether translation overlaps turns. |
+| Turret behavior | Stationary Rhino, then the same move routes. Capture body/turret headings frame by frame; repeat a changed order mid-turn. | Recover turret rate/call path and world-vs-body heading policy. |
+| Rasterization and palette | Same map lighting, player color and zoom; capture tank at eight headings with turret both aligned and offset. Include flat grass and a cliff edge. | Recover normals, shadow, scale, pivots and terrain depth composition. |
+| Map projection and bounds | Capture the chosen map's corners, ramps and known waypoint cells at fixed resolution. | Check LocalSize interpretation, height offsets and screen/world conversion. |
+
+Use observations to constrain integration; preserve the original-routine oracle
+for arithmetic. Do not replace missing binary evidence with OpenRA behavior.
