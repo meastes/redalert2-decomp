@@ -8,16 +8,20 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-Milestone 6 replaces cube triangles with original indexed voxel span rendering.
+Milestone 7 adds recovered ordinary world projection, TMP depth and final unit
+composition: **424 original/native cases pass**, including complete RGB565/depth
+surfaces. Units now read terrain depth without writing it; terrain accepts ties,
+and barrel/turret painting order follows original direction rules.
+Milestone 6 replaced cube triangles with original indexed voxel span rendering.
 **192 complete 256×256 section buffers match the original**, alongside 128 pose
 cases, 192 matrix products and 192 full lighting setups. The original 32-bin render
 headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
-Final sprite placement, terrain/part depth composition, map-light integration,
-shadows and cache lifetime remain adapters; this is not whole-screen parity.
+Map-light sources, special/status depth branches, shadows, zoom/UI and cache
+lifetime remain adapters; this is not whole-screen parity.
 Routing and controls remain bounded adapters too.
-See [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
+See [composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
 [original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
 
@@ -96,7 +100,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–6 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–7 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -195,6 +199,8 @@ build/tools-env/bin/python tests/compare_presentation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_raster.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_composition.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -218,6 +224,9 @@ original pose, lighting and complete section drawing without service callbacks.
 It compares full indexed buffers, corner bits and crop fields before world
 composition. Its read-only research exports stay under `private/raster/assets/`;
 source-tree destinations, symlinks and replacement of different data are refused.
+The composition suite executes complete original unit/TMP buffer-surface draws,
+with explicit data/getter/cache fixtures. It compares RGB565 and depth planes;
+it does not establish whole-actor, lighting-source or whole-screen parity.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -234,6 +243,9 @@ build/tools-env/bin/python tests/compare_presentation.py \
 build/tools-env/bin/python tests/compare_raster.py \
   --exe private/disc-allied/game.exe --native build/sanitize/raster-vectors \
   --report private/raster-sanitize-report.json
+build/tools-env/bin/python tests/compare_composition.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/composition-vectors \
+  --report private/composition-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

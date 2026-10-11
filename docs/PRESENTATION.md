@@ -1,5 +1,9 @@
 # Milestone 5: lighting, palettes and terrain depth
 
+[COMPOSITION.md](COMPOSITION.md) replaces the temporary depth projection with a
+verified ordinary TMP/unit composition path. This document retains milestone 5
+evidence and its historical scope.
+
 [RASTER.md](RASTER.md) supersedes the triangle coverage, flat-pose camera and
 lighting-input limitations below. World composition and full-screen parity remain
 unverified. This document retains milestone 5 evidence and its original scope.

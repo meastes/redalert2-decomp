@@ -1,5 +1,8 @@
 # Recovery evidence — base RA2
 
+[COMPOSITION.md](COMPOSITION.md) records milestone 7 ordinary world/TMP/unit
+composition and supersedes the historical depth/placement limitations below.
+
 Milestone 1 evidence below is retained as the baseline. [MOVEMENT.md](MOVEMENT.md)
 supersedes the original translation/turret limitations and documents milestone 2.
 The executable identity and facing recovery below remain current. Milestone 3

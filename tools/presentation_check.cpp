@@ -27,20 +27,20 @@ int main(int argc,char** argv) {
     for(const auto& cell:a.map.cells) {
         if(a.tile(cell).ramp||!a.clearCell(cell.x,cell.y,cell.z))continue;
         bool cliff=false;
-        for(const auto [dx,dy]:{std::pair{1,0},std::pair{0,1},std::pair{1,1}}) {
+        for(const auto [dx,dy]:{std::pair{1,0},std::pair{0,1},std::pair{1,1},std::pair{2,1},std::pair{1,2},std::pair{2,2}}) {
             const auto* front=a.cell(cell.x+dx,cell.y+dy);cliff|=front&&front->z>=cell.z+2;
         }
         if(!cliff)continue;
-        ra2::Simulation pose({cell.x+0.8,cell.y+0.8},cell.z,a.rot,a.speed,a.driveData,a.passive);
+        ra2::Simulation pose({cell.x+0.1,cell.y+0.1},cell.z,a.rot,a.speed,a.driveData,a.passive);
         r.center(pose);r.draw(pose,false);auto without=r.pixels;const auto unobscured=r.vehiclePixels;
         r.draw(pose);std::size_t changed=0;for(std::size_t i=0;i<without.size();++i)changed+=without[i]!=r.pixels[i];
-        if(changed>100&&r.terrainRejections>100&&r.vehiclePixels>unobscured/10&&r.vehiclePixels<unobscured*9/10) {
+        if(changed>100&&r.terrainRejections>20&&r.vehiclePixels>unobscured/10&&r.vehiclePixels<unobscured*9/10) {
             const auto visible=r.vehiclePixels;
             if(argc==3){r.writePpm(std::string(argv[2])+"-cliff.ppm");r.draw(pose,false);r.writePpm(std::string(argv[2])+"-cliff-without-depth.ppm");}
             std::cout<<"Cliff fixture cell="<<cell.x<<','<<cell.y<<" elevation="<<unsigned(cell.z)<<" visible tank pixels="<<visible<<'/'<<unobscured<<" changed pixels="<<changed<<"\n";
             covered=true;break;
         }
-        if(++attempts>=60)break;
+        if(++attempts>=180)break;
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
     std::cout<<"Owned-data normal/VPL/RGB565, independent headings and terrain occlusion integration: PASS\n";

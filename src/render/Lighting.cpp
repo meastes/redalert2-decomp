@@ -6,7 +6,7 @@
 #include <cmath>
 #include <stdexcept>
 namespace ra2 {
-static double lightingSqrt(const RenderData& data,double value) {
+double tableSqrt(const RenderData& data,double value) {
     // Base helper 0x4B9F30: float32 store, exponent parity and a 14-bit table bin.
     if(value==0)return 0;
     const auto bits=std::bit_cast<std::uint32_t>(float(value));
@@ -26,7 +26,7 @@ std::array<std::uint8_t,256> voxelShades(const RenderData& data,int type,Vec3 li
     if(!single) {
         half.x=float(double(light.x)+view.x);half.y=float(double(light.y)+view.y);
         const double z=double(light.z)+view.z;half.z=float(z);
-        const double length=lightingSqrt(data,(z*half.z+double(half.x)*half.x)+double(half.y)*half.y);
+        const double length=tableSqrt(data,(z*half.z+double(half.x)*half.x)+double(half.y)*half.y);
         if(length!=0)half={float(half.x/length),float(half.y/length),float(half.z/length)};
     }
     for(std::size_t i=0;i<data.normals[type].size();++i) {

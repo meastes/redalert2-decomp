@@ -4,6 +4,7 @@
 #include "assets/RenderData.hpp"
 namespace ra2 {
 int voxelHeading(std::uint16_t heading);
+float tableSine(const RasterData&,double angle);
 Matrix voxelIdentity();
 Matrix voxelMultiply(const Matrix&,const Matrix&);
 Vec3 voxelTransform(const Matrix&,Vec3);
@@ -15,7 +16,6 @@ Vec3 voxelDefaultLight(const RasterData&,float angle);
 std::array<std::uint8_t,256> voxelSectionShades(const RasterData&,const RenderData&,int normalType,const Matrix&);
 struct RasterFrame {
     Bytes pixels=Bytes(65536);
-    std::vector<float> depth=std::vector<float>(65536); // auxiliary host depth adapter, not original Z-buffer mode
     std::array<int,6> rectangle{}; // destination offset, scratch-buffer origin, dimensions
     std::array<Vec3,8> corners{};
     int traversal=0;

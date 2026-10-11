@@ -29,6 +29,9 @@ user's fingerprinted executable only by the optional local research harness.
   verified independently in the fingerprinted base binary.
   Milestone 6 used VXL.h only as a runtime-layout lead; the base VXL loader and
   raster routines verified that layout. No YR headers or implementation were copied.
+  Milestone 7 additionally inspected Tactical/Surface/BlitterFlags names and
+  declarations as leads. Projection, depth, clipping and alpha behavior came from
+  the pinned base routines; no reference implementation was incorporated.
   All implemented facing behavior was re-established from the base RA2 executable;
   a material division-order difference was found. No YR addresses are used.
 - **Outpost 2 native**, user's sibling checkout: read-only design reference, not a

@@ -1,7 +1,7 @@
 # Red Alert 2 native reconstruction
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
-docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md and docs/HANDOFF.md before continuing.
+docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -42,3 +42,9 @@ docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md and docs/HANDOFF.md before 
   packed coordinate carries and original span traversal. Prepare raster data with
   tools/prepare_raster_data.py under private/. Full-frame/cache-lifetime and terrain
   composition parity remain unverified.
+- Milestone 7 recovers bounded ordinary world/TMP/unit composition; COMPOSITION.md
+  supersedes the auxiliary depth adapter. Preserve terrain ties and opaque zero,
+  depth-read-only unit blits, relative clip origins, the flat gradient remainder,
+  alpha divisor 32258, height correction at 728 and directional barrel/turret order.
+  Host lighting sources, zoom/UI, shadows, status/ramp depth overrides and full
+  actor/cache integration remain outside the claim.
