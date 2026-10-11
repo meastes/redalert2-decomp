@@ -32,8 +32,9 @@ static VehiclePart loadPart(const AssetStore& store,const std::string& name) {
     for(std::size_t i=0;i<p.voxels.sections.size();++i) if(lower(p.voxels.sections[i].name)!=lower(p.animation.names[i])) throw std::runtime_error("VXL/HVA name mismatch: "+name);
     return p;
 }
-GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile,const std::filesystem::path& directionFile):store(root),mapName(mapFile) {
+GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile,const std::filesystem::path& directionFile,const std::filesystem::path& renderFile):store(root),mapName(mapFile) {
     driveData=readDriveData(store.require("game.exe"),readFile(directionFile));
+    renderData=readRenderData(readFile(renderFile));voxelPalette=readVpl(store.require("voxels.vpl"));
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
@@ -43,6 +44,11 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
     body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");
+    for(const auto* part:{&body,&turret,&barrel})for(const auto& section:part->voxels.sections) {
+        if(section.normalType<1||section.normalType>4)throw std::runtime_error("Unsupported voxel normal type");
+        for(const auto& voxel:section.voxels)if(voxel.normal>=renderData.normals[section.normalType].size()&&voxel.normal<253)
+            throw std::runtime_error("Voxel normal outside its original table");
+    }
     Ini theater(store.require("temperat.ini").text());std::vector<std::string> filenames;
     for(int set=0;set<2048;++set) {
         char section[32];std::snprintf(section,sizeof(section),"TileSet%04d",set);

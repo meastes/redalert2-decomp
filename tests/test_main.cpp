@@ -2,6 +2,7 @@
 #include "assets/Archive.hpp"
 #include "assets/Formats.hpp"
 #include "assets/MovementData.hpp"
+#include "render/Lighting.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -56,6 +57,31 @@ int main() {
     rejects([]{FramePacer invalid(7);},"speed range validation");
     rejects([]{readDirectionData(Data(Bytes(32)));},"truncated derived angle data rejected");
     rejects([]{readDirectionData(Data(Bytes(16464)));},"derived angle hash mismatch rejected");
+    rejects([]{readRenderData(Data(Bytes(32)));},"truncated derived render data rejected");
+    rejects([]{readRenderData(Data(Bytes(69944)));},"derived render hash mismatch rejected");
+    RenderData syntheticLight;syntheticLight.normals[1]={{0,0,1},{0,0,-1}};syntheticLight.shadeScale=16;
+    const auto normalShades=voxelShades(syntheticLight,1,{0,0,1},{0,0,1},3,true);
+    require(normalShades[0]==16&&normalShades[1]==0&&normalShades[253]==16,"normal signs and special slots");
+    require(std::fegetround()==hostRounding,"lighting restores host rounding");
+    rejects([&]{voxelShades(syntheticLight,0,{},{},3,true);},"normal encoding bound");
+    rejects([&]{voxelShades(syntheticLight,1,{NAN,0,0},{},3,true);},"nonfinite lighting rejected");
+    Palette16 testPalette{};testPalette[1]=42;testPalette[2]=84;
+    std::uint16_t output=7,zbuffer=100;
+    depthPixel(1,100,42,output,zbuffer);require(output==7&&zbuffer==100,"equal-depth pixel preserves first writer");
+    depthPixel(0,90,42,output,zbuffer);require(output==7&&zbuffer==100,"transparent pixel preserves color and depth");
+    depthPixel(1,99,42,output,zbuffer);require(output==42&&zbuffer==99,"nearer nonzero pixel writes both planes");
+    std::array<std::uint8_t,3> span{1,0,2};std::array<std::uint16_t,3> dest{7,7,7};std::array<std::uint16_t,2> depths{100,100};
+    depthSpan(span,50,testPalette,dest,depths,1);
+    require(dest==std::array<std::uint16_t,3>{42,7,7}&&depths==std::array<std::uint16_t,2>{100,50},"wrapped span preserves transparency and equal-depth first write");
+    Bytes vpl(784+512);put32(vpl,0,16);put32(vpl,4,31);put32(vpl,8,2);vpl[19]=255;vpl[784+256+9]=77;
+    auto voxelPalette=readVpl(Data(vpl));require(voxelPalette.palette[1].r==255&&voxelPalette.lookup(9,1)==77,"VPL eight-bit palette and shade-major lookup");
+    rejects([&]{voxelPalette.lookup(9,2);},"VPL shade bound");
+    vpl.pop_back();rejects([&]{readVpl(Data(vpl));},"VPL truncated section rejected");
+    syntheticLight.paletteCoefficient=0.0625;Palette syntheticPalette{};syntheticPalette[1]={128,64,32};std::array<std::uint8_t,256> allAffected;allAffected.fill(1);
+    const auto lit=lightPalette(syntheticLight,syntheticPalette,{1000,1000,1000},53,allAffected);
+    require(lit.front()[1]==0&&lit[26][1]!=0&&lit.back()[1]!=lit[26][1],"synthetic palette dark/middle/bright rows");
+    require(std::fegetround()==hostRounding,"palette builder restores host rounding");
+    rejects([&]{lightPalette(syntheticLight,syntheticPalette,{1000,1000,1000},2,allAffected);},"unsupported low shade count rejected safely");
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");
     sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(!sim.moving&&sim.position.x==pos.x,"stationary stop");

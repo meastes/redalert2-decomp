@@ -1,7 +1,7 @@
 # Red Alert 2 native reconstruction
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
-docs/CURVES.md and docs/HANDOFF.md before continuing.
+docs/CURVES.md, docs/PRESENTATION.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -31,3 +31,8 @@ docs/CURVES.md and docs/HANDOFF.md before continuing.
   descriptor. Preserve the Passive guard on mid-curve switches; stock HTNK is
   non-passive and finishes its committed curve. Direct routing and sampled
   footprint clearance are adapters, not original pathfinding or collision code.
+- Prepare hash-checked render data under private/ with tools/prepare_render_data.py.
+  Preserve the original table-quantized lighting square root, normal encoding per
+  VXL section, float32 stores, RGB565 quantization and strict depth comparison.
+  Recovered presentation kernels do not establish camera, light-transform,
+  map-light, depth-projection, rasterizer or full-frame parity.

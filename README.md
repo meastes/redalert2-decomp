@@ -8,13 +8,15 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
-Milestone 4 adds original ordinary curved tracks, waypoint queues and changed
-orders while moving: **48,240 new original-routine comparisons passed**, bringing
-the regression total to **125,073**. The prototype preserves original track
-arithmetic, floating-point behavior, skirmish pacing and bearing-table quantization.
-Mouse routing, display refresh, pause integration, lighting, shadows and clearance
-still include adapters. This is not full gameplay or presentation fidelity.
-See [curved tracks](docs/CURVES.md), [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
+Milestone 5 adds recovered voxel normal shading, the original VPL lookup, RGB565
+palette conversion and transparent depth tests. **8,568 presentation cases compare
+312,208 values against original routines.** The existing **125,073** drive, facing,
+timing and targeting comparisons remain regression requirements.
+Terrain can now occlude the tank. Camera/light transforms, map lighting integration,
+depth projection, rasterization and shadows still include presentation adapters;
+this is not full-frame parity. Routing and controls remain bounded adapters too.
+See [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
+[timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
 [original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
 
 ## Try the prepared prototype on this Mac
@@ -26,7 +28,8 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ```
 
 `run.command` uses the already prepared `private/game` folder unless overridden
-by `--data-dir` or `RA2_DATA_DIR`. The private direction-data file is also prepared. Double-clicking `run.command` in Finder also launches it from Terminal.
+by `--data-dir` or `RA2_DATA_DIR`. The private direction and render-data files are
+also prepared. Double-clicking `run.command` in Finder launches it from Terminal.
 It remains a development build and requires the installed Homebrew libraries.
 
 Or supply another legitimate installation explicitly:
@@ -90,8 +93,8 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ./build.command
 ```
 
-Only the project-local Python environment was installed during this milestone;
-the Homebrew libraries already existed. The generic CMake equivalent is:
+Initial setup installed only the project-local Python environment; the Homebrew
+libraries already existed. Milestone 5 adds no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -122,6 +125,7 @@ bsdtar -xf private/disc-allied/game1.cab -C private/game
 cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
   private/disc-allied/game.exe private/game/
 python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
+python3 tools/prepare_render_data.py --exe private/disc-allied/game.exe
 ```
 
 `game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
@@ -129,9 +133,10 @@ python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
 `multi.mix` for the default map and the matching `game.exe` for its original drive
 track tables. It handles nested/encrypted MIX indexes itself. The runtime hashes
 and reads the executable as **data only**; it never maps or executes its code.
-The direction table is prepared separately under ignored `private/derived/`,
-keeping runtime executable access limited to track data. Use `--direction-data`
-to supply that generated file from another private location. Preparation refuses
+Direction and rendering lookup tables are prepared separately under ignored
+`private/derived/`, keeping runtime executable access limited to track data. Use
+`--direction-data` and `--render-data` to supply generated files from another
+private location. Preparation refuses
 to write within the source installation. Unknown executable versions fail closed. The supplied executable must remain
 user-provided and outside any distribution. Source media are never modified.
 Loose leaf files in a supplied folder override archive members for research/mod
@@ -152,11 +157,13 @@ Synthetic tests use no proprietary data:
 ```
 
 Owned-data tests load all map terrain and tank parts, rasterize them, then verify
-selection, independent turns and movement through injected SDL events:
+normal/VPL/palette integration, independent headings, cliff occlusion, selection,
+turns and movement through injected SDL events:
 
 ```sh
 ./test.command --data-dir "$PWD/private/game"
 build/native/ra2-inspect private/game mp03t4.map build/preview.ppm
+build/native/presentation-check private/game build/presentation
 # Or a headless frame without opening a window:
 build/native/redalert2-native --data-dir private/game --render build/preview.ppm
 # macOS conversion for convenient viewing:
@@ -181,6 +188,8 @@ build/tools-env/bin/python tests/compare_timing_targeting.py \
   --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_curves.py \
   --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_presentation.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -194,6 +203,11 @@ Unicorn requires executable/JIT memory and SDL requires the Mac window server;
 a restricted automation sandbox can block them. Run these commands from a normal
 Mac terminal or an authorized execution context. They passed in that context here.
 The native application does not link Unicorn or Python.
+The presentation suite executes complete lighting, scalar RGB565 palette and
+depth-span routines plus a VPL lookup block, with no API stubs. It supplies
+primitive inputs and does not establish full-renderer or original-image parity.
+Its VPL research copy is exported to ignored `private/presentation/` read-only
+from the installation; different existing data and source-tree writes are refused.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -203,6 +217,10 @@ build/tools-env/bin/cmake -S . -B build/sanitize \
 build/tools-env/bin/cmake --build build/sanitize --parallel 6
 build/tools-env/bin/ctest --test-dir build/sanitize --output-on-failure
 build/sanitize/ra2-inspect private/game mp03t4.map build/sanitize-preview.ppm
+build/sanitize/presentation-check private/game
+build/tools-env/bin/python tests/compare_presentation.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/presentation-vectors \
+  --report private/presentation-sanitize-report.json
 python3 tools/audit_source.py
 ```
 
