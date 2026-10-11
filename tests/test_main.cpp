@@ -4,6 +4,7 @@
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
+#include "render/Composition.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -127,6 +128,23 @@ int main() {
     require(std::fegetround()==hostRounding,"raster restores host rounding");
     auto oversized=voxelIdentity();oversized[0]=300;
     rejects([&]{rasterVoxel(syntheticRaster,model.sections[0],oversized,flatShade,voxelPalette);},"scratch extent bound");
+    require(worldPixels(0.125,{256,0,0})==PixelPoint{30,15},"integer world projection");
+    require(heightPixels(0.125,727)==91&&heightPixels(0.125,728)==92,"original height correction threshold");
+    require(std::fegetround()==hostRounding,"world projection restores FP mode");
+    require(!barrelAfterTurret(8191)&&barrelAfterTurret(8192)&&!barrelAfterTurret(49152),"directional barrel/turret order");
+    require(alphaShadeRow(127,1000,53)==26&&alphaShadeRow(254,1000,53)==52,"original alpha-map integer divisor");
+    std::uint16_t groundColor=0,groundZ=10;terrainPixel(0,10,0,42,groundColor,groundZ);
+    require(groundColor==42&&groundZ==10,"terrain accepts depth ties and opaque palette zero");
+    std::vector<Palette16> composePalette(53);for(int row=0;row<53;++row)for(int i=0;i<256;++i)composePalette[row][i]=std::uint16_t(row*256+i);
+    std::vector<std::uint16_t> ccolors(2,5),cdepth{32766,65535},calpha(2,128);const auto depthBefore=cdepth;
+    blitUnit(Bytes{7,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},-1,1000,composePalette,2,1,ccolors,cdepth,calpha);
+    require(ccolors==std::vector<std::uint16_t>({5,5})&&cdepth==depthBefore,"unit depth ties and transparency preserve planes");
+    cdepth[0]=32767;blitUnit(Bytes{7,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},-1,1000,composePalette,2,1,ccolors,cdepth,calpha);
+    require(ccolors[0]==6663&&cdepth[0]==32767,"unit reads depth without writing it");
+    std::vector<std::uint16_t> offsetColors(8),offsetDepth(8,65535),offsetAlpha(8,128);
+    blitUnit(Bytes{7,0},2,1,{0,0,2,1},{0,0},{2,1,2,1},-1,1000,composePalette,4,2,offsetColors,offsetDepth,offsetAlpha);
+    require(offsetColors[6]==6663&&offsetColors[0]==0,"blit placement is relative to clip origin");
+    require(std::count(tile[0].coverage.begin(),tile[0].coverage.end(),1)==900,"TMP opaque base coverage retained");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

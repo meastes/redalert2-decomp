@@ -4,6 +4,7 @@
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
+#include "render/Composition.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -18,7 +19,7 @@ struct PartRasterCache {
 };
 class Renderer {
     const GameAssets& assets_;
-    std::vector<std::uint16_t> ground_,groundDepth_,colors_,depth_;
+    std::vector<std::uint16_t> ground_,groundDepth_,groundAlpha_,colors_,depth_,alpha_;
     Bytes vehicleCoverage_;
     std::vector<Palette16> terrainPalettes_,unitPalettes_;
     Camera previous_{};
@@ -26,7 +27,9 @@ class Renderer {
     PartRasterCache body_,turret_,barrel_;
     void terrain();
     void vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim);
-    int depthValue(double worldDepth) const;
+    double heightScale_=0;
+    int renderWidth_=0,renderHeight_=0;
+    PixelPoint viewportOrigin() const;
 public:
     int width,height;
     Camera camera;

@@ -6,7 +6,7 @@
 #include <cmath>
 namespace ra2 {
 namespace {
-float trig(const RasterData& data,float angle,bool cosine) {
+float trig(const RasterData& data,double angle,bool cosine) {
     const int raw=int(double(angle)*(cosine?data.cosineScale:data.sineScale));
     int index=(raw/2)%8192;if(index<0)index+=8192;
     if(cosine)index+=2048;
@@ -24,6 +24,7 @@ void rotate(const RasterData& data,Matrix& m,float angle,bool xAxis) {
 std::uint32_t packed(int x,int y){return std::uint16_t(x)|(std::uint32_t(std::uint16_t(y))<<16);}
 }
 int voxelHeading(std::uint16_t heading){return (((unsigned(heading)>>10)+1)>>1)&31;}
+float tableSine(const RasterData& data,double angle){OriginalRounding rounding;return trig(data,angle,false);}
 Matrix voxelIdentity(){return {1,0,0,0,0,1,0,0,0,0,1,0};}
 Matrix voxelBodyMatrix(const RasterData& data,std::uint16_t heading) {
     OriginalRounding rounding;auto m=voxelIdentity();rotate(data,m,float((voxelHeading(heading)-8)*data.headingStep),false);return m;
@@ -100,7 +101,6 @@ RasterFrame rasterVoxel(const RasterData& data,const VoxelSection& s,const Matri
     const int dx=step(xp.x,start.x,s.size[0]),dy=step(xp.y,start.y,s.size[0]);
     const int yx=step(yp.x,start.x,s.size[1]),yy=step(yp.y,start.y,s.size[1]);
     const int zx=step(zp.x,start.x,s.size[2]),zy=step(zp.y,start.y,s.size[2]);
-    const double depthStart=start.z,depthX=(double(xp.z)-start.z)/s.size[0],depthY=(double(yp.z)-start.z)/s.size[1],depthZ=(double(zp.z)-start.z)/s.size[2];
     std::uint32_t row=packed(int(((double(start.x)+128)-center.x)*256),int(((double(start.y)+128)-center.y)*256));
     int column=walk[6]*(s.size[1]-1)*s.size[0]+walk[5]*(s.size[0]-1);
     for(int y=0;y<s.size[1];++y) {
@@ -111,7 +111,6 @@ RasterFrame rasterVoxel(const RasterData& data,const VoxelSection& s,const Matri
             auto emit=[&](std::uint8_t color,std::uint8_t normal) {
                 const auto index=std::size_t((location&0xff00)>>8)|std::size_t((location>>16)&0xff00);
                 result.pixels[index]=vpl.lookup(color,shades[normal]);
-                result.depth[index]=float(depthStart+x*depthX+y*depthY+z*depthZ);
                 location+=packed(zx,zy);++z;
             };
             if(!span.empty()) {

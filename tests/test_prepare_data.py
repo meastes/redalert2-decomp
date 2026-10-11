@@ -42,4 +42,13 @@ class PreparationTests(unittest.TestCase):
             self.assertNotEqual(result.returncode,0)
             self.assertIn('outside the source installation',result.stderr)
             self.assertFalse((source/'missing.vxl').exists())
+    def test_composition_export_rejects_source_symlink(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'install';source.mkdir();output=root/'research';output.mkdir()
+            (output/'clear01.tem').symlink_to(source/'missing.tem')
+            native=TOOLS.parent/'build/native/composition-vectors'
+            result=subprocess.run([str(native),'--export',str(source),str(output)],capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('outside the source installation',result.stderr)
+            self.assertFalse((source/'missing.tem').exists())
 if __name__=='__main__':unittest.main()

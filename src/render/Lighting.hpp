@@ -3,6 +3,7 @@
 #include "assets/RenderData.hpp"
 #include <span>
 namespace ra2 {
+double tableSqrt(const RenderData&,double value);
 // Recovered routine inputs are model-space float32 vectors. Camera/model transforms
 // are a separate host adapter; this kernel does not certify them. See PRESENTATION.md.
 std::array<std::uint8_t,256> voxelShades(const RenderData&,int normalType,Vec3 light,Vec3 view,float intensity=3,bool single=false);

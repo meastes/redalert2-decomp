@@ -1,5 +1,9 @@
 # Milestone 6: flat voxel poses and indexed rasterization
 
+[COMPOSITION.md](COMPOSITION.md) supersedes ordinary placement/depth composition
+and removes the auxiliary voxel depth plane described below. Indexed-buffer
+evidence remains current; special actor/cache/shadow branches remain unverified.
+
 October 10, 2026, Ivalice / Apple Silicon macOS. Baseline: `a6b49b9`.
 The oracle remains the supplied Allied-disc base RA2 GAME.EXE, embedded version
 `1.08`, preferred base `0x400000`, SHA-256:

@@ -79,16 +79,19 @@ std::vector<TileImage> readTmp(const Data& d) {
         if(extra && (ew<0||eh<0||ew>2048||eh>2048||std::abs(std::int64_t(ex))>2048||std::abs(std::int64_t(ey))>2048)) throw std::runtime_error("Invalid TMP extra bounds");
         auto& t=out[i];t.x=extra?std::min(0,ex):0;t.y=extra?std::min(0,ey):0;
         t.width=(extra?std::max(60,ex+ew):60)-t.x;t.height=(extra?std::max(30,ey+eh):30)-t.y;
-        t.terrain=d.u8(p+41);t.ramp=d.u8(p+42);t.pixels.resize(t.width*t.height);t.depth.resize(t.pixels.size());
+        t.terrain=d.u8(p+41);t.ramp=d.u8(p+42);t.pixels.resize(t.width*t.height);t.depth.resize(t.pixels.size());t.coverage.resize(t.pixels.size());
         std::size_t cursor=p+52;
         for(auto* dst:{&t.pixels,&t.depth}) {
             int width=4;
             for(int y=0;y<30;++y) {
                 const int x=(60-width)/2;const auto* row=d.ptr(cursor,std::size_t(width));
                 std::copy(row,row+width,dst->begin()+(y-t.y)*t.width+x-t.x);cursor+=width;
+                if(dst==&t.pixels)std::fill_n(t.coverage.begin()+(y-t.y)*t.width+x-t.x,width,1);
                 width+=y<14?4:-4;
             }
         }
+        t.basePixels=t.pixels;t.baseDepth=t.depth;
+        t.extraPixels.resize(t.pixels.size());t.extraDepth.resize(t.pixels.size());
         if(extra) {
             // Stored offsets are relative to this sub-tile header, not the file.
             const auto colorOffset=d.u32(p+8),depthOffset=d.u32(p+16);
@@ -98,6 +101,9 @@ std::vector<TileImage> readTmp(const Data& d) {
                 auto& dst=kind?t.depth:t.pixels;
                 for(int y=0;y<eh;++y) for(int x=0;x<ew;++x) {
                     const auto value=d.u8(base+std::size_t(y)*ew+x);
+                    const auto at=(y+ey-t.y)*t.width+x+ex-t.x;
+                    if(!kind&&value){t.extraPixels[at]=value;t.coverage[at]|=2;}
+                    if(kind)t.extraDepth[at]=value;
                     if((kind && value<32)||(!kind && value)) dst[(y+ey-t.y)*t.width+x+ex-t.x]=value;
                 }
             }
