@@ -1,6 +1,7 @@
 # Red Alert 2 native reconstruction
 
-Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md and docs/HANDOFF.md before continuing.
+Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
+docs/CURVES.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -26,3 +27,7 @@ Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md and
   executable-read boundary limited to tracks.
 - Preserve the 16 ms skirmish clock and table-quantized destination bearings.
   Display cadence and native pause/target lifetime remain explicit host adapters.
+- Ordinary curves consume one or two queued cells according to the original
+  descriptor. Preserve the Passive guard on mid-curve switches; stock HTNK is
+  non-passive and finishes its committed curve. Direct routing and sampled
+  footprint clearance are adapters, not original pathfinding or collision code.

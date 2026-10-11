@@ -22,14 +22,25 @@ int main(int argc,char** argv) {
                 int dir,count;in>>dir>>count;const auto [dx,dy]=ra2::directionOffset(dir);
                 const auto start=drive->driving?drive->head:drive->position;
                 drive->order({start.x+dx*count*256,start.y+dy*count*256,0},std::vector<int>(count,dir));
+            } else if(op=="PATH") {
+                int count;in>>count;if(count<0||count>23)return 5;
+                std::vector<int> route;auto target=drive->driving?drive->head:drive->position;
+                for(int i=0;i<count;++i) {int d;in>>d;route.push_back(d);const auto [dx,dy]=ra2::directionOffset(d);target.x+=dx*256;target.y+=dy*256;}
+                drive->order(target,route);
+            } else if(op=="PASSIVE") {int value;in>>value;drive->passive=value!=0;
             } else if(op=="STOP") drive->stop();
             else if(op=="TURN") {int heading,tick;in>>heading>>tick;drive->body.setDesired(std::uint16_t(heading),tick);}
-            else if(op=="STEP") {
+            else if(op=="STEP"||op=="DETAIL") {
                 int tick;in>>tick;drive->process(tick);
                 std::cout<<drive->position.x<<' '<<drive->position.y<<' '<<drive->position.z<<' '
-                  <<(drive->track<0?-1:drive->track*9)<<' '<<drive->index<<' '<<drive->accumulator<<' '
+                  <<drive->track<<' '<<drive->index<<' '<<drive->accumulator<<' '
                   <<drive->driving<<' '<<drive->body.current(tick)<<' '<<drive->turret.current(tick)<<' '
-                  <<drive->wasRotating<<' '<<drive->turretTurning<<'\n';
+                  <<drive->wasRotating<<' '<<drive->turretTurning;
+                if(op=="DETAIL") {
+                    std::cout<<' '<<drive->head.x<<' '<<drive->head.y;
+                    for(std::size_t i=0;i<4;++i)std::cout<<' '<<(i<drive->route.size()?drive->route[i]:-1);
+                }
+                std::cout<<'\n';
             } else if(op=="SPEED") {
                 int value,previous;double scale;in>>value>>previous>>scale;
                 const int speed=ra2::internalSpeed(value,previous);

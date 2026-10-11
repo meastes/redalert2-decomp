@@ -1,5 +1,8 @@
 # Milestone 3: skirmish pacing and destination bearings
 
+[CURVES.md](CURVES.md) supersedes the curved-track limitation below. The timing,
+bearing and target-lifetime boundaries documented here remain current.
+
 October 10, 2026, Ivalice / Apple Silicon macOS. Baseline: milestone 2 commit
 `cd17eb8`. The source is the same supplied Allied-disc base RA2 GAME.EXE:
 

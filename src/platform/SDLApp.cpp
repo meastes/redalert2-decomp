@@ -31,8 +31,8 @@ Options options(int argc,char** argv) {
               <<"       [--speed 0..6] [--render OUTPUT.ppm | --smoke-test | --timing-smoke-test]\n"
               <<"--direction-data PATH overrides private/derived/direction-data.bin.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
-              <<"Left click: select. Right click: nearest eight-way ray (1-23 cells). Shift-right click: aim turret.\n"
-              <<"Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: center.\n"
+              <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
+              <<"Shift-right click: aim turret. Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: center.\n"
               <<"Arrows: pan. Mouse wheel or +/-: zoom. [ / ]: slower / faster. R: reset. Esc: quit.\n"
               <<"Speed defaults to 3; 0 is slowest and 6 is uncapped (original skirmish policy).\n"
               <<"Original assets and recovered drive, timing and destination-bearing routines.\n"
@@ -48,11 +48,11 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData);const auto spawn=assets.spawn();
-        auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData);};
+        auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height);view.center(sim);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 3 | timing and targeting",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 4 | original track curves",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
@@ -63,6 +63,7 @@ int main(int argc,char** argv) {
         ra2::FramePacer pacer(o.speed);const auto timingStart=last;
         bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
         std::uint16_t expectedTurret=0;bool speedViaEvent=false,pauseViaEvent=false;
+        bool legacyPassed=false,waypointViaEvent=false,curveSeen=false,retargetViaEvent=false,heldCommittedCurve=false;
         while(running) {
             if(o.smoke) {
                 if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
@@ -73,6 +74,21 @@ int main(int argc,char** argv) {
                 if(frame==12||frame==13) key(SDLK_SPACE);
                 if(frame==20) {auto p=view.project(spawn.first+1.5,spawn.second+0.5,sim.elevation);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
             }
+            if(o.smoke) {
+                if(frame==90) key(SDLK_R);
+                if(frame==91) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(frame==92) {
+                    SDL_SetModState(SDL_KMOD_CTRL);
+                    auto first=view.project(spawn.first+0.5,spawn.second-0.5,sim.elevation);
+                    auto second=view.project(spawn.first+1.5,spawn.second-0.5,sim.elevation);
+                    mouse(SDL_BUTTON_RIGHT,float(first.x),float(first.y));
+                    mouse(SDL_BUTTON_RIGHT,float(second.x),float(second.y));
+                }
+                if(frame==100) {
+                    auto target=view.project(spawn.first+1.5,spawn.second-1.5,sim.elevation);
+                    mouse(SDL_BUTTON_RIGHT,float(target.x),float(target.y));
+                }
+            }
             SDL_Event e{};
             while(SDL_PollEvent(&e)) {
                 check(SDL_ConvertEventToRenderCoordinates(renderer.get(),&e));
@@ -82,7 +98,7 @@ int main(int argc,char** argv) {
                     if(sim.selected&&e.button.button==SDL_BUTTON_RIGHT) {
                         auto p=view.unproject(e.button.x,e.button.y,sim.elevation);
                         if(SDL_GetModState()&SDL_KMOD_SHIFT) sim.aim(p);
-                        else sim.move(p,clear);
+                        else sim.move(p,clear,(SDL_GetModState()&SDL_KMOD_CTRL)!=0);
                     }
                 } else if(e.type==SDL_EVENT_MOUSE_WHEEL) view.camera.zoom=std::clamp(view.camera.zoom*std::pow(1.15,e.wheel.y),0.5,4.0);
                 else if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat) {
@@ -102,7 +118,10 @@ int main(int argc,char** argv) {
                     }
                 }
             }
+            if(o.smoke&&frame==92) SDL_SetModState(SDL_KMOD_NONE);
             if(o.smoke) {
+                if(frame==92) waypointViaEvent=sim.drive.route.size()==2&&sim.drive.route[0]==0&&sim.drive.route[1]==2;
+                if(frame==100) retargetViaEvent=sim.drive.destination==ra2::cellCenter(spawn.first+1,spawn.second-2);
                 if(frame==0) selectedViaEvent=sim.selected;
                 if(frame==1) bodyViaEvent=sim.drive.body.desired==8192;
                 if(frame==2) turretViaEvent=sim.drive.turret.desired==expectedTurret&&sim.drive.manualTurret;
@@ -122,6 +141,10 @@ int main(int argc,char** argv) {
             if(advanced) {pacer.begin(milliseconds);sim.step();}
             if(o.smoke&&frame==12) pauseViaEvent=sim.paused&&sim.tick==oldTick;
             if(o.smoke&&frame==13) pauseViaEvent&=!sim.paused&&sim.tick==oldTick+1;
+            if(o.smoke && frame>=92) {
+                curveSeen|=sim.drive.driving&&sim.drive.track>=0&&sim.drive.track/8!=sim.drive.track%8;
+                if(frame==105) heldCommittedCurve=sim.drive.track==2&&sim.drive.head==ra2::cellCenter(spawn.first+1,spawn.second-1);
+            }
             // Present every update, including uncapped mode. While waiting,
             // refresh the camera/UI at ~16 ms intervals as a host adaptation.
             if(advanced||o.smoke||frame==0||now-lastRender>=16000000) {
@@ -130,17 +153,23 @@ int main(int argc,char** argv) {
                 check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
                 check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
                 check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
-                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 3 / RHINO"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered flat drive, skirmish pacing and target bearings | Rendering and controls approximate"));
-                check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB 8-way move | Shift-RMB aim | Q/E body | A/D turret | Arrows pan | Wheel zoom"));
+                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 4 / RHINO"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered drive curves, skirmish pacing and bearings | Routing and presentation are adapters"));
+                check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB direct move | Ctrl-RMB waypoint | Shift-RMB aim | Q/E body | A/D turret"));
                 check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
                 std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | [ ] speed | Clear level routes | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
                 check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
                 check(SDL_RenderPresent(renderer.get()));++frame;
             }
-            if(o.smoke&&frame>=90) {
+            if(o.smoke&&frame==90) {
                 if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement smoke failed");
-                std::cout<<"SDL selection, destination move, turret, speed, pause/resume and 90 render frames: PASS\n";running=false;
+                legacyPassed=true;
+            }
+            if(o.smoke&&frame>=170) {
+                if(!legacyPassed||!waypointViaEvent||!curveSeen||!retargetViaEvent||!heldCommittedCurve||sim.moving||
+                    std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second-1.5))>0.001)
+                    throw std::runtime_error("SDL curve/waypoint/retarget smoke failed");
+                std::cout<<"SDL movement, turret, speed, pause, curved waypoints and mid-curve retarget: PASS (170 frames)\n";running=false;
             }
             if(o.timingSmoke && now-timingStart>=1000000000) {
                 const auto elapsed=(now-timingStart)/1000000;

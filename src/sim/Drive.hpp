@@ -16,12 +16,15 @@ struct Coord {
     bool operator==(const Coord&) const = default;
 };
 struct TrackPoint { std::int32_t x=0,y=0,facing=0; };
-struct StraightTrack { std::vector<TrackPoint> points; };
-struct TrackTransform { int rawTrack=0,flags=0; };
+struct DriveTrack {
+    std::vector<TrackPoint> points;
+    int jumpIndex=-1,entryIndex=0,cellIndex=-1;
+};
+struct TrackTransform { int rawTrack=0,flags=0,facing=0,shortTrack=0; };
 // Filled from the hash-checked owned executable, never compiled-in extracted tables.
 struct DriveData {
-    std::array<StraightTrack,2> tracks;
-    std::array<TrackTransform,8> directions;
+    std::array<DriveTrack,6> tracks;
+    std::array<TrackTransform,64> transitions;
     double stopScale=0.0;
     DirectionData directionsToTargets;
 };
@@ -30,8 +33,8 @@ int currentSpeed(int baseSpeed,double percentage);
 Coord cellCenter(int x,int y,int z=0);
 std::pair<int,int> directionOffset(int direction);
 
-// Bounded recovery: flat-ground straight tracks, unpromoted healthy Rhino,
-// supplied direction queue, no target/combat/towing/curved tracks. See MOVEMENT.md.
+// Bounded recovery: flat-ground ordinary drive tracks and a supplied direction
+// queue. No pathfinder, combat, towing or short/special tracks. See CURVES.md.
 class Drive {
     std::shared_ptr<const DriveData> data_;
     void prepare(std::int32_t tick);
@@ -44,6 +47,7 @@ public:
     int baseSpeed=0,track=-1,index=0,accumulator=0;
     double terrainScale=1.0,movementScale=1.0;
     bool driving=false,hasDestination=false,wasRotating=false;
+    bool passive=false; // Original UnitType Passive guard, not a smoother-turn option.
     bool turretTurning=false,manualTurret=false;
     Drive(std::shared_ptr<const DriveData> data,Coord start,int rot,int speed);
     void order(Coord target,const std::vector<int>& directions);

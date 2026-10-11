@@ -36,13 +36,14 @@ Drive::Drive(std::shared_ptr<const DriveData> data,Coord start,int rot,int speed
     body.setRate(rot);turret.setRate(rot);
 }
 void Drive::order(Coord target,const std::vector<int>& directions) {
+    if(directions.size()>23) throw std::invalid_argument("Supplied route exceeds 23 cells");
     for(int d:directions) (void)directionOffset(d);
     destination=target;hasDestination=!directions.empty()||driving;
     route.assign(directions.begin(),directions.end());manualTurret=false;
 }
 void Drive::stop() {
     // Original ILocomotion::Stop_Moving caps speed and clears destination; the
-    // command adapter clears its supplied route. An active cell track finishes.
+    // command adapter clears its supplied route. The active track finishes.
     movementScale=std::min(movementScale,data_->stopScale);
     hasDestination=false;route.clear();
 }
@@ -52,15 +53,25 @@ void Drive::prepare(std::int32_t tick) {
     if(body.current(tick)!=wanted) {body.setDesired(wanted,tick);return;}
     const auto [dx,dy]=directionOffset(d);
     head={position.x+dx*256,position.y+dy*256,position.z};
-    movementScale=terrainScale;track=d;index=0;driving=true;route.pop_front();
+    const int next=route.size()>1?route[1]:d;
+    track=d*8+next;
+    if(data_->transitions.at(std::size_t(track)).rawTrack==0) track=d*9;
+    if(data_->transitions.at(std::size_t(track)).flags&8) {
+        const auto [nx,ny]=directionOffset(next);
+        head.x+=nx*256;head.y+=ny*256;
+        route.pop_front();
+    }
+    route.pop_front();movementScale=terrainScale;index=0;driving=true;
 }
 void Drive::advance(std::int32_t tick,bool suppressSpeed) {
     if(!driving||track<0) {accumulator=0;return;}
     if(!suppressSpeed) accumulator+=currentSpeed(baseSpeed,movementScale);
-    const auto transform=data_->directions.at(std::size_t(track));
-    const auto& points=data_->tracks.at(std::size_t(transform.rawTrack-1)).points;
+    auto transform=data_->transitions.at(std::size_t(track));
+    const DriveTrack* rawTrack=&data_->tracks.at(std::size_t(transform.rawTrack-1));
+    const int queued=route.empty()?-1:route.front();
+    bool changedDirection=queued>=0 && queued!=((transform.facing+16)>>5&7);
     auto point=[&](int i) {
-        auto p=points.at(std::size_t(i));
+        auto p=rawTrack->points.at(std::size_t(i));
         if(transform.flags&1) {std::swap(p.x,p.y);p.facing=(-64-p.facing)&255;}
         if(transform.flags&2) {p.x=-p.x;p.facing=(-p.facing)&255;}
         if(transform.flags&4) {p.y=-p.y;p.facing=(-128-p.facing)&255;}
@@ -69,20 +80,35 @@ void Drive::advance(std::int32_t tick,bool suppressSpeed) {
     // Strictly > 7, not >= 7. Residual seven remains an interpolation update.
     while(accumulator>7) {
         accumulator-=7;
-        const auto& raw=points.at(std::size_t(index));
+        const auto& raw=rawTrack->points.at(std::size_t(index));
         if(index!=0 && raw.x==0 && raw.y==0) {
             const int distance=std::abs(head.x-position.x)+std::abs(head.y-position.y);
             // Original x87 order and its 1/11 binary64 constant. On the bounded
-            // straight tracks this truncation is checked against original code.
+            // ordinary tracks this truncation is checked against original code.
             accumulator+=int((1.0-distance*ArrivalFraction)*7.0);
             position=head;head={};track=-1;index=0;driving=false;return;
         }
         const auto p=point(index);
         position={p.x,p.y,head.z};body.setCurrent(std::uint16_t(p.facing<<8),tick);
+        // Original switch point and entry point are stored with the raw track.
+        // For an ordinary Unit, the complete advance routine also requires Passive.
+        if(changedDirection && passive && index>0 && index==rawTrack->jumpIndex) {
+            const int nextTrack=(((transform.facing+16)>>5)&7)*8+queued;
+            const auto nextTransform=data_->transitions.at(std::size_t(nextTrack));
+            if(nextTransform.rawTrack>0) {
+                const auto* nextRaw=&data_->tracks.at(std::size_t(nextTransform.rawTrack-1));
+                if(nextRaw->entryIndex>0) {
+                    const auto [dx,dy]=directionOffset(queued);
+                    head.x+=dx*256;head.y+=dy*256;
+                    track=nextTrack;transform=nextTransform;rawTrack=nextRaw;
+                    index=nextRaw->entryIndex-1;changedDirection=false;route.pop_front();
+                }
+            }
+        }
         ++index;
     }
     if(accumulator>0) {
-        const auto& raw=points.at(std::size_t(index));
+        const auto& raw=rawTrack->points.at(std::size_t(index));
         if(index!=0 && raw.x==0 && raw.y==0) return;
         const auto p=point(index);
         // Original stores a single-precision fraction, then FTOLs each component.

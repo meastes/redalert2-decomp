@@ -38,6 +38,8 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
     rot=rules.integer("HTNK","ROT",-1);speed=rules.integer("HTNK","Speed",-1);
+    const auto passiveFlag=lower(rules.get("HTNK","Passive","no"));
+    passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
     if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
     body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");

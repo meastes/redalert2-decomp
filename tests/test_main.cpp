@@ -34,7 +34,7 @@ int main() {
     for(std::size_t i=0;i<aim.atan.size();++i)aim.atan[i]=float(std::atan(i*double(aim.slopeStep)));
     for(int i=1;i<=64;++i) {int q=256-4*i;driveData->tracks[0].points.push_back({0,q,0});driveData->tracks[1].points.push_back({-q,q,32});}
     const int flags[8]={0,0,3,4,4,1,1,2};
-    for(int d=0;d<8;++d)driveData->directions[d]={d%2+1,flags[d]};
+    for(int d=0;d<8;++d)driveData->transitions[d*9]={d%2+1,flags[d],d*32,0};
     require(internalSpeed(6)==15&&internalSpeed(100)==255&&internalSpeed(-1,33)==33,"original INI speed scaling");
     const int hostRounding=std::fegetround();
     require(currentSpeed(15,0.3)==4&&std::fegetround()==hostRounding,"speed truncation restores host rounding");
@@ -59,6 +59,21 @@ int main() {
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");
     sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(!sim.moving&&sim.position.x==pos.x,"stationary stop");
+    Simulation direct({10.5,10.5},0,5,6,driveData);
+    require(direct.move({12.8,11.2},clear),"off-axis direct route accepted");
+    require(direct.drive.destination==cellCenter(12,11)&&direct.drive.route==std::deque<int>({3,2}),"direct route snaps the requested cell, not a ray");
+    require(direct.move({12.5,13.5},clear,true)&&direct.drive.route.size()==4,"waypoint appends queued cells");
+    auto queued=direct.drive.route;
+    require(!direct.move({100.5,100.5},clear,true)&&direct.drive.route==queued,"oversized append preserves existing order");
+    rejects([&]{direct.drive.order(cellCenter(30,30),std::vector<int>(24,2));},"bounded original queue capacity");
+    auto curveData=std::make_shared<DriveData>(*driveData);
+    curveData->tracks[2].points={{-256,224,0},{-128,128,32},{-16,0,64},{0,0,64}};
+    curveData->transitions[2]={3,8,64,0}; // Synthetic curve touches an off-route corner.
+    Simulation corner({10.5,10.5},0,5,6,curveData);
+    auto blockedCorner=[](int x,int y,int z){return x>=8&&x<=15&&y>=8&&y<=15&&z==0&&!(x==11&&y==10);};
+    require(corner.move({10.5,9.5},blockedCorner),"first waypoint clear");
+    require(!corner.move({11.5,9.5},blockedCorner,true),"curve footprint checks cells beyond the route centerline");
+    require(corner.drive.destination==cellCenter(10,9)&&corner.drive.route==std::deque<int>({0}),"rejected curve preview has no command side effects");
     Ini ini(" [Test] ; comment\n K = first\nk=last ; suffix\nFloat=1.25\n");require(ini.get("TEST","K")=="last","INI comments/case/last value");require(ini.number("test","float")==1.25,"INI decimal");
     require(decodeBase64("YWJjZA==")==Bytes({'a','b','c','d'}),"base64");rejects([]{decodeBase64("ab$!");},"base64 reject");
     require(mixHash("HTNK.VXL")==mixHash("htnk.vxl"),"MIX case folding");
