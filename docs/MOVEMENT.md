@@ -1,5 +1,8 @@
 # Milestone 2: bounded original drive movement
 
+The drive recovery remains current. [TIMING_TARGETING.md](TIMING_TARGETING.md)
+supersedes the 15 Hz host cadence and destination-bearing limitations below.
+
 October 10, 2026. Baseline commit: `d5bdc66` (tested milestone 1).
 The oracle remains the Allied-disc base RA2 `GAME.EXE`, SHA-256:
 

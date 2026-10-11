@@ -19,7 +19,8 @@ public:
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;
-    GameAssets(const std::filesystem::path& root,const std::string& mapFile);
+    GameAssets(const std::filesystem::path& root,const std::string& mapFile,
+               const std::filesystem::path& directionFile="private/derived/direction-data.bin");
     const MapCell* cell(int x,int y) const;
     const TileImage& tile(const MapCell& c) const;
     bool clearCell(int x,int y,int z) const;

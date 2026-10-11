@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
+#include "platform/FramePacer.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
@@ -13,25 +14,32 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data;std::string map="mp03t4.map",render;bool smoke=false;};
+struct Options {std::filesystem::path data,directionData="private/derived/direction-data.bin";std::string map="mp03t4.map",render;bool smoke=false,timingSmoke=false;int speed=3;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
         const std::string arg=argv[i];
         auto value=[&](){if(++i>=argc) throw std::runtime_error("Missing value for "+arg);return std::string(argv[i]);};
-        if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;
-        else if(arg=="--help") {
+        if(arg=="--direction-data") o.directionData=value();else if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;else if(arg=="--timing-smoke-test") o.timingSmoke=true;
+        else if(arg=="--speed") {
+            const auto raw=value();std::size_t used=0;o.speed=std::stoi(raw,&used);
+            if(used!=raw.size()) throw std::runtime_error("Game speed must be an integer 0..6");
+            (void)ra2::frameDelay(o.speed);
+        } else if(arg=="--help") {
             std::cout<<"Red Alert 2 native reconstruction / bounded prototype\n"
               <<"Usage: redalert2-native --data-dir OWNED_INSTALL [--map mp03t4.map]\n"
-              <<"       [--render OUTPUT.ppm | --smoke-test]\n"
+              <<"       [--speed 0..6] [--render OUTPUT.ppm | --smoke-test | --timing-smoke-test]\n"
+              <<"--direction-data PATH overrides private/derived/direction-data.bin.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: nearest eight-way ray (1-23 cells). Shift-right click: aim turret.\n"
               <<"Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: center.\n"
-              <<"Arrows: pan. Mouse wheel or +/-: zoom. R: reset. Esc: quit.\n"
-              <<"Original assets; recovered flat-ground drive and turret routines. Temporary lighting, controls,\n"
-              <<"cadence and route clearance. No audio, combat or pathfinding.\n";std::exit(0);
+              <<"Arrows: pan. Mouse wheel or +/-: zoom. [ / ]: slower / faster. R: reset. Esc: quit.\n"
+              <<"Speed defaults to 3; 0 is slowest and 6 is uncapped (original skirmish policy).\n"
+              <<"Original assets and recovered drive, timing and destination-bearing routines.\n"
+              <<"Rendering, controls and route clearance remain approximate. No audio, combat or pathfinding.\n";std::exit(0);
         } else throw std::runtime_error("Unknown option: "+arg);
     }
+    if(o.smoke&&o.timingSmoke) throw std::runtime_error("Choose one smoke-test mode");
     if(o.data.empty()) throw std::runtime_error("Supply --data-dir or RA2_DATA_DIR; see README.md for disc import");return o;
 }
 void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=button;e.button.x=x;e.button.y=y;check(SDL_PushEvent(&e));}
@@ -39,26 +47,30 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 }
 int main(int argc,char** argv) {
     try {
-        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map);const auto spawn=assets.spawn();
+        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData);const auto spawn=assets.spawn();
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height);view.center(sim);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 2 | straight-track movement",Width,Height,SDL_WINDOW_RESIZABLE|(o.smoke?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 3 | timing and targeting",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
         std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)> texture(SDL_CreateTexture(renderer.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,Width,Height),SDL_DestroyTexture);check(bool(texture));
         check(SDL_SetTextureScaleMode(texture.get(),SDL_SCALEMODE_NEAREST));
         auto clear=[&](int x,int y,int z){return assets.clearCell(x,y,z);};
-        bool running=true;double accumulator=0;auto last=SDL_GetTicksNS();int frame=0;
+        bool running=true;auto last=SDL_GetTicksNS();Uint64 lastRender=0;int frame=0;
+        ra2::FramePacer pacer(o.speed);const auto timingStart=last;
         bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
-        std::uint16_t expectedTurret=0;
+        std::uint16_t expectedTurret=0;bool speedViaEvent=false,pauseViaEvent=false;
         while(running) {
             if(o.smoke) {
                 if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
                 if(frame==1) key(SDLK_E);
                 if(frame==2) {expectedTurret=std::uint16_t(sim.drive.turret.desired-8192);key(SDLK_A);}
+                if(frame==10) key(SDLK_LEFTBRACKET);
+                if(frame==11) key(SDLK_RIGHTBRACKET);
+                if(frame==12||frame==13) key(SDLK_SPACE);
                 if(frame==20) {auto p=view.project(spawn.first+1.5,spawn.second+0.5,sim.elevation);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
             }
             SDL_Event e{};
@@ -77,8 +89,10 @@ int main(int argc,char** argv) {
                     const auto k=e.key.key;
                     if(k==SDLK_ESCAPE) running=false;
                     else if(k==SDLK_SPACE) sim.paused=!sim.paused;
+                    else if(k==SDLK_LEFTBRACKET) pacer.setSpeed(std::max(0,pacer.speed()-1));
+                    else if(k==SDLK_RIGHTBRACKET) pacer.setSpeed(std::min(6,pacer.speed()+1));
                     else if(k==SDLK_H) view.center(sim);
-                    else if(k==SDLK_R) {sim=initial();view.center(sim);}
+                    else if(k==SDLK_R) {sim=initial();view.center(sim);pacer.reset();}
                     else if(k==SDLK_EQUALS||k==SDLK_PLUS) view.camera.zoom=std::min(4.0,view.camera.zoom*1.15);
                     else if(k==SDLK_MINUS) view.camera.zoom=std::max(0.5,view.camera.zoom/1.15);
                     else if(sim.selected) {
@@ -92,32 +106,52 @@ int main(int argc,char** argv) {
                 if(frame==0) selectedViaEvent=sim.selected;
                 if(frame==1) bodyViaEvent=sim.drive.body.desired==8192;
                 if(frame==2) turretViaEvent=sim.drive.turret.desired==expectedTurret&&sim.drive.manualTurret;
-                if(frame==20) moveViaEvent=sim.moving;
-                sim.step();
-            } else {
-                const auto now=SDL_GetTicksNS();const double elapsed=std::min(0.1,double(now-last)/1e9);last=now;accumulator+=elapsed;
-                const auto* keys=SDL_GetKeyboardState(nullptr);const double pan=360*elapsed/view.camera.zoom;
-                view.camera.x+=(keys[SDL_SCANCODE_RIGHT]-keys[SDL_SCANCODE_LEFT])*pan;
-                view.camera.y+=(keys[SDL_SCANCODE_DOWN]-keys[SDL_SCANCODE_UP])*pan;
-                // Temporary 15 Hz host cadence. It does not establish original game-speed timing.
-                while(accumulator>=1.0/15) {sim.step();accumulator-=1.0/15;}
+                if(frame==10) speedViaEvent=pacer.speed()==std::max(0,o.speed-1);
+                if(frame==11) speedViaEvent&=pacer.speed()==std::min(6,std::max(0,o.speed-1)+1);
+                if(frame==20) moveViaEvent=sim.moving&&sim.drive.navigationTarget.has_value()&&!sim.drive.manualTurret;
             }
-            view.draw(sim);check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),Width*4));
-            check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
-            check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
-            check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
-            check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 2 / RHINO"));
-            check(SDL_RenderDebugText(renderer.get(),14,29,"Original map + assets | Verified flat drive | Approximate lighting, cadence and controls"));
-            check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB 8-way move | Shift-RMB aim | Q/E body | A/D turret | Arrows pan | Wheel zoom"));
-            check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
-            std::string info="Map: "+o.map+" | Clear level routes only | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
-            check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
-            check(SDL_RenderPresent(renderer.get()));++frame;
+            const auto now=SDL_GetTicksNS();
+            const double elapsed=std::min(0.1,double(now-last)/1e9);last=now;
+            const auto* keys=SDL_GetKeyboardState(nullptr);const double pan=360*elapsed/view.camera.zoom;
+            view.camera.x+=(keys[SDL_SCANCODE_RIGHT]-keys[SDL_SCANCODE_LEFT])*pan;
+            view.camera.y+=(keys[SDL_SCANCODE_DOWN]-keys[SDL_SCANCODE_UP])*pan;
+            // Smoke drives the real scheduler with a deterministic late-host clock.
+            const auto milliseconds=o.smoke?std::uint32_t(frame*96):std::uint32_t(now/1000000);
+            const auto oldTick=sim.tick;pacer.pause(sim.paused);
+            const bool advanced=pacer.ready(milliseconds);
+            if(advanced) {pacer.begin(milliseconds);sim.step();}
+            if(o.smoke&&frame==12) pauseViaEvent=sim.paused&&sim.tick==oldTick;
+            if(o.smoke&&frame==13) pauseViaEvent&=!sim.paused&&sim.tick==oldTick+1;
+            // Present every update, including uncapped mode. While waiting,
+            // refresh the camera/UI at ~16 ms intervals as a host adaptation.
+            if(advanced||o.smoke||frame==0||now-lastRender>=16000000) {
+                lastRender=now;
+                view.draw(sim);check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),Width*4));
+                check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
+                check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
+                check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
+                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 3 / RHINO"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered flat drive, skirmish pacing and target bearings | Rendering and controls approximate"));
+                check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB 8-way move | Shift-RMB aim | Q/E body | A/D turret | Arrows pan | Wheel zoom"));
+                check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
+                std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | [ ] speed | Clear level routes | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
+                check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
+                check(SDL_RenderPresent(renderer.get()));++frame;
+            }
             if(o.smoke&&frame>=90) {
-                if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement smoke failed");
-                std::cout<<"SDL selection, body/turret input, straight move and 90 render frames: PASS\n";running=false;
+                if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement smoke failed");
+                std::cout<<"SDL selection, destination move, turret, speed, pause/resume and 90 render frames: PASS\n";running=false;
             }
-            if(!o.smoke) SDL_Delay(8);
+            if(o.timingSmoke && now-timingStart>=1000000000) {
+                const auto elapsed=(now-timingStart)/1000000;
+                const auto quanta=ra2::originalClock(std::uint32_t(now/1000000))-ra2::originalClock(std::uint32_t(timingStart/1000000));
+                const int delay=ra2::frameDelay(pacer.speed());
+                if(sim.tick<=0||(delay>0&&std::uint32_t(sim.tick)>1+quanta/std::uint32_t(delay)))
+                    throw std::runtime_error("Real-clock pacing violated its quantum bound");
+                std::cout<<"SDL real-clock speed "<<pacer.speed()<<": "<<sim.tick<<" updates in "<<elapsed<<" ms: PASS\n";
+                running=false;
+            }
+            if(!o.smoke) SDL_Delay(std::min(8u,pacer.sleepHint(std::uint32_t(SDL_GetTicks()))));
         }
     } catch(const std::exception& e) {std::cerr<<"Error: "<<e.what()<<"\n";return 1;}
 }

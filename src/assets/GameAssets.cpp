@@ -32,8 +32,8 @@ static VehiclePart loadPart(const AssetStore& store,const std::string& name) {
     for(std::size_t i=0;i<p.voxels.sections.size();++i) if(lower(p.voxels.sections[i].name)!=lower(p.animation.names[i])) throw std::runtime_error("VXL/HVA name mismatch: "+name);
     return p;
 }
-GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile):store(root),mapName(mapFile) {
-    driveData=readDriveData(store.require("game.exe"));
+GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile,const std::filesystem::path& directionFile):store(root),mapName(mapFile) {
+    driveData=readDriveData(store.require("game.exe"),readFile(directionFile));
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());

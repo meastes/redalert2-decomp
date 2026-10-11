@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/Archive.hpp"
 #include "assets/Formats.hpp"
+#include "assets/MovementData.hpp"
 #include "sim/Simulation.hpp"
+#include "platform/FramePacer.hpp"
 #include <bit>
 #include <cmath>
 #include <cfenv>
@@ -25,6 +27,11 @@ int main() {
     const auto duration=turn.duration;require(!turn.setDesired(40000,5)&&turn.duration==duration,"repeat target does not restart");
     // Deliberately synthetic four-lepton tracks, not extracted original tables.
     auto driveData=std::make_shared<DriveData>();driveData->stopScale=0.3;
+    // Synthetic angle data; original lookup bytes remain user-supplied only.
+    auto& aim=driveData->directionsToTargets;aim.slopeStep=0.125f;
+    aim.pi=std::acos(-1.0);aim.halfPi=aim.pi/2;aim.angleScale=-65536/(2*aim.pi);
+    aim.positiveHalfPi=float(aim.halfPi);aim.negativeHalfPi=-aim.positiveHalfPi;
+    for(std::size_t i=0;i<aim.atan.size();++i)aim.atan[i]=float(std::atan(i*double(aim.slopeStep)));
     for(int i=1;i<=64;++i) {int q=256-4*i;driveData->tracks[0].points.push_back({0,q,0});driveData->tracks[1].points.push_back({-q,q,32});}
     const int flags[8]={0,0,3,4,4,1,1,2};
     for(int d=0;d<8;++d)driveData->directions[d]={d%2+1,flags[d]};
@@ -35,6 +42,20 @@ int main() {
     require(sim.move({12.5,10.5},clear),"clear move accepted");const auto before=sim.position;sim.step();require(sim.position.x==before.x&&sim.position.y==before.y,"adapter waits for turn");
     for(int i=0;i<200;++i)sim.step();require(!sim.moving&&sim.position.x==12.5&&sim.position.y==10.5,"arrival exact");
     require(std::fegetround()==hostRounding,"movement restores host rounding");
+    require(!sim.drive.navigationTarget,"arrival clears coordinate target adapter");
+    sim.aim({11.5,9.5});require(sim.drive.manualTurret&&std::fegetround()==hostRounding,"manual aim preserves host rounding");
+    rejects([&]{destinationDirection(aim,{0,0,0},{2000000,0,0});},"bearing domain check");
+    FramePacer pacer(3);require(pacer.ready(7),"first frame immediately eligible");pacer.begin(7);
+    require(!pacer.ready(47)&&pacer.ready(48),"original 16ms clock phase");
+    pacer.setSpeed(5);require(!pacer.ready(47),"speed change retains active wait");pacer.begin(48);
+    require(!pacer.ready(63)&&pacer.ready(64),"new speed applies next frame");
+    pacer.begin(1000);require(!pacer.ready(1000)&&pacer.ready(1008),"late frame resets origin without catch-up");
+    pacer.pause(true);require(!pacer.ready(5000),"pause blocks updates");pacer.pause(false);
+    require(pacer.ready(5000),"resume rebases without backlog");pacer.setSpeed(6);pacer.begin(5000);
+    require(pacer.ready(5000)&&pacer.sleepHint(5000)==0,"fastest is uncapped");
+    rejects([]{FramePacer invalid(7);},"speed range validation");
+    rejects([]{readDirectionData(Data(Bytes(32)));},"truncated derived angle data rejected");
+    rejects([]{readDirectionData(Data(Bytes(16464)));},"derived angle hash mismatch rejected");
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");
     sim.paused=false;sim.move({11.5,10.5},clear);sim.stop();auto pos=sim.position;sim.step();require(!sim.moving&&sim.position.x==pos.x,"stationary stop");

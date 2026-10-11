@@ -1,6 +1,6 @@
 # Red Alert 2 native reconstruction
 
-Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md and docs/HANDOFF.md before continuing.
+Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -20,3 +20,9 @@ Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md and docs/HANDOFF.md before co
 - Drive arithmetic requires round-toward-zero and a float32 interpolation store.
   Preserve scoped FP state restoration and strict compilation; see MOVEMENT.md.
 - The runtime reads hash-checked GAME.EXE track data only; never execute it.
+
+- Prepare direction data under ignored private/ with tools/prepare_direction_data.py;
+  never write derived tables into the source installation. Keep the runtime
+  executable-read boundary limited to tracks.
+- Preserve the 16 ms skirmish clock and table-quantized destination bearings.
+  Display cadence and native pause/target lifetime remain explicit host adapters.

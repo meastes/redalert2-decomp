@@ -1,25 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/Drive.hpp"
+#include "sim/OriginalMath.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cfenv>
 #include <stdexcept>
 
-#if defined(__clang__)
-#pragma STDC FENV_ACCESS ON
-#endif
-
 namespace ra2 {
 namespace {
-// The original FTOL helper loads 0x0e7f and leaves it active: binary64 precision,
-// round toward zero. ARM64's per-thread FP environment supplies the same rounding
-// for these bounded binary64/float operations; restore the host mode afterward.
-class OriginalRounding {
-    int previous_=std::fegetround();
-public:
-    OriginalRounding() { if(std::fesetround(FE_TOWARDZERO)!=0) throw std::runtime_error("Required FP rounding unavailable"); }
-    ~OriginalRounding() { std::fesetround(previous_); }
-};
 constexpr double TrackFraction=0x1.2492492492492p-3; // owned binary64 1/7
 constexpr double ArrivalFraction=0x1.745d1745d1746p-4; // owned binary64 1/11
 }
@@ -112,12 +100,19 @@ void Drive::advance(std::int32_t tick,bool suppressSpeed) {
     }
 }
 void Drive::updateTurret(std::int32_t tick) {
-    // No combat target, no spinning/locked weapon, no destination actor object.
-    // Full original routine: 0x6F03D0. A busy turret finishes its current request.
-    if(!manualTurret && !turret.rotating(tick)) turret.setDesired(body.current(tick),tick);
+    // No combat target or spinning/locked weapon. An optional destination
+    // supplies the original coordinate-bearing branch. Busy turrets finish first.
+    if(!manualTurret && !turret.rotating(tick)) {
+        const auto wanted=navigationTarget?destinationDirection(data_->directionsToTargets,position,*navigationTarget):body.current(tick);
+        turret.setDesired(wanted,tick);
+    }
     turretTurning=turret.rotating(tick);
 }
-void Drive::process(std::int32_t tick) {
+void Drive::aimAt(Coord target,std::int32_t tick) {
+    manualTurret=true;
+    turret.setDesired(destinationDirection(data_->directionsToTargets,position,target),tick);
+}
+void Drive::processMovement(std::int32_t tick) {
     OriginalRounding rounding;
     if(driving && track>=0) {
         advance(tick,false);
@@ -129,6 +124,6 @@ void Drive::process(std::int32_t tick) {
         if(hasDestination || !route.empty()) {prepare(tick);advance(tick,false);}
     }
     if(!driving && route.empty()) hasDestination=false;
-    updateTurret(tick);
 }
+void Drive::process(std::int32_t tick) {processMovement(tick);updateTurret(tick);}
 }

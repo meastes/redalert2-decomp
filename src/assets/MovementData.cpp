@@ -6,13 +6,29 @@
 #include <sstream>
 
 namespace ra2 {
-std::shared_ptr<const DriveData> readDriveData(const Data& exe) {
+static std::string sha256(const Data& exe) {
     unsigned char digest[EVP_MAX_MD_SIZE];unsigned int count=0;
     if(!EVP_Digest(exe.ptr(),exe.size,digest,&count,EVP_sha256(),nullptr))
         throw std::runtime_error("Cannot fingerprint original drive data");
     std::ostringstream hash;
     for(unsigned i=0;i<count;++i) hash<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(digest[i]);
-    if(hash.str()!="135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743")
+    return hash.str();
+}
+DirectionData readDirectionData(const Data& data) {
+    if(data.size!=16464 || sha256(data)!="26cad37f9cab1e7fe290113a2c9322968637489a9c2aad65aa0150ae548f29e6")
+        throw std::runtime_error("Invalid derived direction data; run tools/prepare_direction_data.py for the verified source");
+    DirectionData direction;
+    for(std::size_t i=0;i<direction.atan.size();++i) direction.atan[i]=data.f32(40+i*4);
+    constexpr std::size_t fields=40+4097*4;
+    direction.slopeStep=data.f32(fields);
+    direction.positiveHalfPi=data.f32(fields+4);
+    direction.negativeHalfPi=data.f32(fields+8);
+    auto number=[&](std::size_t p) {return std::bit_cast<double>(std::uint64_t(data.u32(p))|(std::uint64_t(data.u32(p+4))<<32));};
+    direction.pi=number(fields+12);direction.halfPi=number(fields+20);direction.angleScale=number(fields+28);
+    return direction;
+}
+std::shared_ptr<const DriveData> readDriveData(const Data& exe,const Data& directionData) {
+    if(sha256(exe)!="135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743")
         throw std::runtime_error("Unsupported GAME.EXE hash: drive tables require the verified base RA2 Allied-disc build");
     const auto pe=exe.u32(0x3c);
     const auto sections=exe.u16(pe+6),optional=exe.u16(pe+20);
@@ -47,6 +63,7 @@ std::shared_ptr<const DriveData> readDriveData(const Data& exe) {
     }
     const auto stop=at(0x789a50,8);
     data->stopScale=std::bit_cast<double>(std::uint64_t(stop.u32(0))|(std::uint64_t(stop.u32(4))<<32));
+    if(directionData.storage) data->directionsToTargets=readDirectionData(directionData);
     return data;
 }
 }

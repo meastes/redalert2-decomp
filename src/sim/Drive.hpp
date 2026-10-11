@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/Facing.hpp"
+#include "sim/Targeting.hpp"
+#include <optional>
 #include <array>
 #include <cstdint>
 #include <deque>
@@ -21,6 +23,7 @@ struct DriveData {
     std::array<StraightTrack,2> tracks;
     std::array<TrackTransform,8> directions;
     double stopScale=0.0;
+    DirectionData directionsToTargets;
 };
 int internalSpeed(int iniSpeed,int previous=0);
 int currentSpeed(int baseSpeed,double percentage);
@@ -35,6 +38,7 @@ class Drive {
     void advance(std::int32_t tick,bool suppressSpeed);
 public:
     Coord position{},head{},destination{};
+    std::optional<Coord> navigationTarget;
     Facing body,turret;
     std::deque<int> route;
     int baseSpeed=0,track=-1,index=0,accumulator=0;
@@ -44,8 +48,10 @@ public:
     Drive(std::shared_ptr<const DriveData> data,Coord start,int rot,int speed);
     void order(Coord target,const std::vector<int>& directions);
     void stop();
+    void processMovement(std::int32_t tick);
     void process(std::int32_t tick);
     void updateTurret(std::int32_t tick);
+    void aimAt(Coord target,std::int32_t tick);
     bool active() const { return driving || (hasDestination && !route.empty()); }
 };
 }
