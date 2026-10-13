@@ -8,6 +8,9 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 8 adds original occupied-column shadows and player ColorScheme ramps:
+**9,812 original/native cases pass**, including complete shadow masks and clipped
+RGB565/depth surfaces. Use `--player-color DarkBlue` or C to change the tank's color.
 Milestone 7 adds recovered ordinary world projection, TMP depth and final unit
 composition: **424 original/native cases pass**, including complete RGB565/depth
 surfaces. Units now read terrain depth without writing it; terrain accepts ties,
@@ -18,12 +21,15 @@ cases, 192 matrix products and 192 full lighting setups. The original 32-bin ren
 headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
-Map-light sources, special/status depth branches, shadows, zoom/UI and cache
-lifetime remain adapters; this is not whole-screen parity.
+Map-light sources, special/status depth branches, shadow staging/actor selection,
+house palette choice, zoom/UI and cache lifetime remain adapters; this is not
+whole-screen parity.
 Routing and controls remain bounded adapters too.
-See [composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
+See [shadow and player-color evidence](docs/SHADOW_COLOR.md),
+[composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
-[original identity](docs/RECOVERY.md), and the [handoff](docs/HANDOFF.md).
+[original identity](docs/RECOVERY.md), [public reference workflow](docs/REFERENCES.md),
+and the [handoff](docs/HANDOFF.md).
 
 ## Try the prepared prototype on this Mac
 
@@ -64,9 +70,13 @@ Terrain is visible; omitted objects and overlays are not drawn.
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
+| C | Cycle supplied rules.ini named color schemes; default DarkRed |
 | Space / Escape | Pause / quit |
 
 Controls and direct-route selection are temporary and displayed in the window.
+Color selection is a host adapter rather than an original house assignment. Choose
+a named scheme at launch with `./run.command --player-color DarkBlue`; names are
+case-insensitive and unknown names fail. Remap affects only palette indices 16–31.
 The route takes diagonal cells first, then the remaining axis; it does not search
 for detours. The drive chooses original curves from those queued directions.
 Waypoints define direction changes, not mandatory intermediate stops. Retargeting
@@ -100,7 +110,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–7 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–8 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -164,7 +174,7 @@ Synthetic tests use no proprietary data:
 ```
 
 Owned-data tests load all map terrain and tank parts, rasterize them, then verify
-normal/VPL/palette integration, independent headings, cliff occlusion, selection,
+normal/VPL/player-palette integration, shadows, independent headings, cliff occlusion, selection,
 turns and movement through injected SDL events:
 
 ```sh
@@ -201,6 +211,8 @@ build/tools-env/bin/python tests/compare_raster.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_shadow_color.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -227,6 +239,14 @@ source-tree destinations, symlinks and replacement of different data are refused
 The composition suite executes complete original unit/TMP buffer-surface draws,
 with explicit data/getter/cache fixtures. It compares RGB565 and depth planes;
 it does not establish whole-actor, lighting-source or whole-screen parity.
+The shadow/color suite compares integer HSV, the ColorScheme copy/ramp prefix,
+flat shadow poses/offsets, complete occupied-column masks with explicit BSurface
+stencils, and complete clipped shadow RGB565/depth surfaces. Its 9,812 cases include
+all named colors and every RGB565 halving input. Actor staging, house palette
+assignment, cache lifetime and full-frame integration remain outside the claim.
+Its read-only research exports stay under `private/shadow-color/assets/`. The
+sanitizer command below replays the identity-checked cached original expectations
+created by a normal oracle run; omit `--expectations` to run the original again.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -246,6 +266,10 @@ build/tools-env/bin/python tests/compare_raster.py \
 build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --native build/sanitize/composition-vectors \
   --report private/composition-sanitize-report.json
+build/tools-env/bin/python tests/compare_shadow_color.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/shadow-color-vectors \
+  --expectations private/shadow-color/expected.json \
+  --report private/shadow-color-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

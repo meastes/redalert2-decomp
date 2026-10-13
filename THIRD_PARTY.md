@@ -34,8 +34,30 @@ user's fingerprinted executable only by the optional local research harness.
   the pinned base routines; no reference implementation was incorporated.
   All implemented facing behavior was re-established from the base RA2 executable;
   a material division-order difference was found. No YR addresses are used.
+  Milestone 8 used ColorScheme/Techno/TechnoType/UnitType declarations for shadow
+  and palette naming leads only; the base binary and isolated oracles establish
+  implemented behavior. No headers or implementation were incorporated.
 - **Outpost 2 native**, user's sibling checkout: read-only design reference, not a
   code/library dependency. No source from it was copied into this project.
+- **sp00nznet/redalert2-recomp**, commit
+  `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`:
+  https://github.com/sp00nznet/redalert2-recomp/tree/eebcf725ef99f942a8f9a5e0437a8a6154d7d439
+  MIT for its own work, Copyright (c) 2026 sp00nz; generated lifted game code is
+  explicitly excluded. LICENSE's explanatory scope text retains stale references
+  to The Movies; README identifies RA2/YR. Build/runtime, analysis, voxel and test
+  sources were inspected as leads. No code was incorporated or builds/tests run.
+  Its Steam/EA RA2 1.006 and YR 1.001 addresses are not our disc build's addresses.
+  Milestone 8 consulted `docs/voxels.md`, `src/runtime/hdvox.c` and `run_lift.py`
+  for shadow/render call-chain hypotheses. Stock behavior was independently
+  recovered from our disc executable; no HD/remaster or generated code was reused.
+- **sp00nznet/pcrecomp**, commit
+  `8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1`:
+  https://github.com/sp00nznet/pcrecomp/tree/8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1
+  MIT for its authored tools/runtime, Copyright (c) 2026 sp00nz; its grant does not
+  cover the input game or generated lifted code. License, tool inventory and
+  32-bit Win32/SDL runtime sources were inspected. No code was incorporated,
+  tooling installed or builds/tests run. Neither reference is a new dependency.
+  See [docs/REFERENCES.md](docs/REFERENCES.md) for the use and verification procedure.
 
 ## Native linked libraries (tested development versions)
 

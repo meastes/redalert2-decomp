@@ -5,6 +5,8 @@
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
+#include "render/PlayerColor.hpp"
+#include "render/VoxelShadow.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -145,6 +147,26 @@ int main() {
     blitUnit(Bytes{7,0},2,1,{0,0,2,1},{0,0},{2,1,2,1},-1,1000,composePalette,4,2,offsetColors,offsetDepth,offsetAlpha);
     require(offsetColors[6]==6663&&offsetColors[0]==0,"blit placement is relative to clip origin");
     require(std::count(tile[0].coverage.begin(),tile[0].coverage.end(),1)==900,"TMP opaque base coverage retained");
+    const auto red=originalHsvToRgb({0,255,255}),wrapRed=originalHsvToRgb({255,255,255}),yellow=originalHsvToRgb({42,255,255});
+    require(red.r==255&&red.g==0&&red.b==0&&wrapRed.r==red.r&&wrapRed.g==red.g&&wrapRed.b==red.b,"HSV hue endpoint wraps");
+    require(yellow.r==255&&yellow.g==252&&yellow.b==0,"HSV retains integer fraction below sector boundary");
+    const auto grey=originalHsvToRgb({137,0,151});require(grey.r==151&&grey.g==151&&grey.b==151,"zero-saturation hue independence");
+    const auto remapped=playerPalette(syntheticRaster,syntheticPalette,{90,0,0});
+    require(remapped[1].r==128&&remapped[1].g==64&&remapped[1].b==32&&remapped[16].r==0&&remapped[31].b==0,"remap only replaces its sixteen slots");
+    require(std::fegetround()==hostRounding,"player remap restores host rounding");
+    auto shadow=rasterVoxelShadow(model.sections[0],voxelIdentity(),voxelIdentity(),{});
+    require(shadow.pixels[128*256+127]==1&&shadow.pixels[128*256+128]==1&&std::count(shadow.pixels.begin(),shadow.pixels.end(),1)==2,"one occupied shadow column writes two pixels");
+    Bytes solidStencil(65536,7);auto masked=rasterVoxelShadow(model.sections[0],voxelIdentity(),voxelIdentity(),{},{solidStencil,256,256,{0,0}});
+    require(std::count(masked.pixels.begin(),masked.pixels.end(),1)==0,"nonzero staging pixels suppress shadow");
+    require(std::fegetround()==hostRounding,"shadow projection restores host rounding");
+    rejects([&]{rasterVoxelShadow(model.sections[0],voxelIdentity(),voxelIdentity(),{NAN,0,0});},"nonfinite shadow offset rejected");
+    rejects([&]{rasterVoxelShadow(model.sections[0],voxelIdentity(),voxelIdentity(),{},{solidStencil,2,2,{}});},"shadow stencil plane mismatch rejected");
+    rejects([&]{rasterVoxelShadow(model.sections[0],oversized,voxelIdentity(),{});},"shadow scratch bounds enforced");
+    std::vector<std::uint16_t> shadowColors{65535,65535},shadowDepth{32766,65535};const auto untouchedDepth=shadowDepth;
+    blitShadow(Bytes{1,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},-1,2,1,shadowColors,shadowDepth);
+    require(shadowColors==std::vector<std::uint16_t>({65535,65535})&&shadowDepth==untouchedDepth,"shadow tie/transparency preserves both planes");
+    shadowDepth[0]=32767;blitShadow(Bytes{1,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},-1,2,1,shadowColors,shadowDepth);
+    require(shadowColors[0]==0x7bef&&shadowDepth[0]==32767,"shadow RGB565 half mask and depth read only");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

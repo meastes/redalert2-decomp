@@ -1,5 +1,9 @@
 # Milestone 7: ordinary world-depth and unit composition
 
+[SHADOW_COLOR.md](SHADOW_COLOR.md) supersedes the absent player-remap and original
+voxel-shadow limitations below. This document retains milestone 7's evidence;
+actor staging/selection, lighting sources and full cache integration remain open.
+
 October 11, 2026. Baseline: `4f8a099`. Tested on Ivalice, arm64, macOS 26.6.2.
 The supplied base RA2 GAME.EXE remains embedded version `1.08`, image base
 `0x400000`, SHA-256:

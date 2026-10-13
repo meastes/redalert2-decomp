@@ -5,6 +5,7 @@
 namespace ra2 {
 int voxelHeading(std::uint16_t heading);
 float tableSine(const RasterData&,double angle);
+float tableCosine(const RasterData&,double angle);
 Matrix voxelIdentity();
 Matrix voxelMultiply(const Matrix&,const Matrix&);
 Vec3 voxelTransform(const Matrix&,Vec3);

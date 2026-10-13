@@ -1,7 +1,8 @@
 # Red Alert 2 native reconstruction
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
-docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md and docs/HANDOFF.md before continuing.
+docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
+docs/SHADOW_COLOR.md, docs/REFERENCES.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -9,6 +10,14 @@ docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md and do
 - Simulation is SDL-free; assets, rendering, platform and audio remain separate.
 - Pin each original executable by hash before using addresses. YR findings do not
   automatically apply to base RA2. Unicorn is research-only.
+- redalert2-recomp and pcrecomp are pinned research/tooling references, not the
+  runtime architecture or an original-behavior oracle. Before recovering a
+  subsystem, consult relevant entries in docs/REFERENCES.md; record the source
+  commit/path, hypothesis and verification against our exact executable.
+  Preserve readable C++ recovery, SDL-free simulation and scoped differential tests.
+- Reuse only separately checked, licensed upstream-authored code that fits our
+  boundaries; preserve notices and record it in THIRD_PARTY.md. Never track or
+  ship lifted game code, including code copied from generated recompilation output.
 - Original assets, executables, disassembly, copied research material, environments,
   previews and binaries stay under ignored private/ or build/, never tracked.
 - Never modify the user's source discs/install. Do not download replacement game files.
@@ -46,5 +55,12 @@ docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md and do
   supersedes the auxiliary depth adapter. Preserve terrain ties and opaque zero,
   depth-read-only unit blits, relative clip origins, the flat gradient remainder,
   alpha divisor 32258, height correction at 728 and directional barrel/turret order.
-  Host lighting sources, zoom/UI, shadows, status/ramp depth overrides and full
+  Host lighting sources, zoom/UI, status/ramp depth overrides and full
   actor/cache integration remain outside the claim.
+- Milestone 8 recovers integer HSV/player remapping and bounded single-section
+  voxel shadows; SHADOW_COLOR.md supersedes the ellipse and absent-remap limits.
+  Replace only palette slots 16–31, retain table trig and integer HSV division,
+  independent 16-bit shadow coordinates, two-pixel stencil writes, RGB565 half
+  mask 0x7BEF and strict depth reads without depth writes. Named color selection,
+  body-only shadow selection and indexed part staging are host adapters; full
+  actor/type/house/cache integration and whole-frame parity remain unverified.

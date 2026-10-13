@@ -6,7 +6,7 @@
 #include <numeric>
 
 namespace ra2 {
-Renderer::Renderer(const GameAssets& assets,int w,int h):assets_(assets),width(w),height(h),pixels(std::size_t(w)*h) {
+Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playerColor):assets_(assets),width(w),height(h),pixels(std::size_t(w)*h) {
     if(w<=0||h<=0||w>4096||h>4096) throw std::runtime_error("Invalid framebuffer size");
     if(!std::isfinite(assets.map.ambient)||!std::isfinite(assets.map.level))throw std::runtime_error("Invalid map lighting");
     for(auto tint:assets.map.tint)if(!std::isfinite(tint))throw std::runtime_error("Invalid map tint");
@@ -14,7 +14,15 @@ Renderer::Renderer(const GameAssets& assets,int w,int h):assets_(assets),width(w
     std::array<int,3> tint{};for(int i=0;i<3;++i)tint[i]=int(std::clamp(assets.map.tint[i],0.0,2.0)*1000);
     std::array<std::uint8_t,256> affected;affected.fill(1);
     terrainPalettes_=lightPalette(assets.renderData,assets.terrainPalette,tint,53,affected);
-    unitPalettes_=lightPalette(assets.renderData,assets.unitPalette,tint,53,affected);
+    setPlayerColor(playerColor);
+}
+void Renderer::setPlayerColor(const std::string& name) {
+    const auto color=lower(name);const auto it=assets_.playerColors.find(color);
+    if(it==assets_.playerColors.end())throw std::invalid_argument("Unknown rules player color: "+name);
+    std::array<int,3> tint{};for(int i=0;i<3;++i)tint[i]=int(std::clamp(assets_.map.tint[i],0.0,2.0)*1000);
+    std::array<std::uint8_t,256> affected;affected.fill(1);
+    unitPalettes_=lightPalette(assets_.renderData,playerPalette(assets_.rasterData,assets_.unitPalette,it->second),tint,53,affected);
+    playerColor_=color;
 }
 PixelPoint Renderer::viewportOrigin() const {
     const int w=int(std::ceil(width/camera.zoom)),h=int(std::ceil(height/camera.zoom));
@@ -63,7 +71,7 @@ void Renderer::terrain() {
     }
     previous_=camera;valid_=true;
 }
-void Renderer::vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim) {
+void Renderer::prepareVehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim) {
     if(model.voxels.sections.size()!=1)throw std::runtime_error("Multi-section voxel composition requires additional recovery");
     const int frame=sim.tick%model.animation.frames;
     // Bounded host cache: exact pose and HVA frame. Original full cache lifetime
@@ -76,6 +84,9 @@ void Renderer::vehiclePart(const VehiclePart& model,PartRasterCache& cache,const
         const auto matrix=voxelMultiply(voxelIdentity(),voxelMultiply(pose,model.animation.at(frame,0)));
         cache.bitmap=rasterVoxel(assets_.rasterData,section,matrix,shades,assets_.voxelPalette);cache.pose=pose;cache.frame=frame;
     }
+}
+void Renderer::vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim) {
+    prepareVehiclePart(model,cache,pose,sim);
     const auto& bitmap=cache.bitmap;const auto& box=bitmap.rectangle;
     const auto origin=viewportOrigin();const auto location=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
     const PixelPoint destination{location.x-origin.x+box[0],location.y-origin.y+box[1]};
@@ -84,24 +95,40 @@ void Renderer::vehiclePart(const VehiclePart& model,PartRasterCache& cache,const
     vehiclePixels+=stats.visible;terrainRejections+=stats.rejected;
 
 }
-void Renderer::draw(const Simulation& sim,bool terrainOcclusion) {
+void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim) {
+    // Bounded indexed staging adapter: part pixels share the original scratch
+    // center. Its lifetime/actor integration is not a recovered cache manager.
+    Bytes stencil(65536);
+    for(const auto* part:{&body_,&turret_,&barrel_}) {
+        const auto& frame=part->bitmap;const auto& b=frame.rectangle;
+        for(int y=0;y<b[5];++y)for(int x=0;x<b[4];++x) {
+            const int dx=128+b[0]+x,dy=128+b[1]+y;
+            if(dx>=0&&dy>=0&&dx<256&&dy<256) {
+                const auto index=frame.pixels.at(std::size_t(b[3]+y)*256+b[2]+x);
+                if(index)stencil[std::size_t(dy)*256+dx]=index;
+            }
+        }
+    }
+    const auto pose=voxelMultiply(model,assets_.body.animation.at(sim.tick%assets_.body.animation.frames,0));
+    const auto shadow=rasterVoxelShadow(assets_.body.voxels.sections[0],pose,voxelCameraMatrix(assets_.rasterData),
+                        voxelShadowOffset(assets_.rasterData,assets_.renderData.lightAngle),{stencil,256,256,{0,0}});
+    const auto& b=shadow.rectangle;const auto origin=viewportOrigin();
+    const auto at=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
+    const auto stats=blitShadow(shadow.pixels,256,256,{b[2],b[3],b[4],b[5]},{at.x-origin.x+b[0],at.y-origin.y+b[1]},
+                       {0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),renderWidth_,renderHeight_,colors_,depth_);
+    shadowPixels=stats.visible;
+}
+void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows) {
     if(!valid_||!(camera==previous_)) terrain();colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;terrainRejections=0;
     vehiclePixels=0;std::fill(vehicleCoverage_.begin(),vehicleCoverage_.end(),0);
     if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
     const auto at=project(sim.position.x,sim.position.y,sim.elevation);
-    // Temporary ellipse shadow; original shadow rasterization remains unrecovered.
-    const auto world=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});const auto origin=viewportOrigin();
-    for(int y=-11;y<=11;++y)for(int x=-24;x<=24;++x)if(double(x*x)/576+double(y*y)/121<=1) {
-        const int px=world.x-origin.x+x,py=world.y-origin.y+y;
-        if(px>=0&&py>=0&&px<renderWidth_&&py<renderHeight_) {
-            const auto i=std::size_t(py)*renderWidth_+px;
-            if(!terrainOcclusion||std::abs(int(groundDepth_[i])-(32768-py-heightPixels(heightScale_,sim.elevation*104)-1))<=4)colors_[i]=(colors_[i]&0xf7de)>>1;
-        }
-    }
     const auto body=sim.drive.body.current(sim.tick),turret=sim.drive.turret.current(sim.tick);
     const auto cameraMatrix=voxelCameraMatrix(assets_.rasterData);
     const auto bodyPose=voxelMultiply(cameraMatrix,voxelBodyMatrix(assets_.rasterData,body));
     const auto turretPose=voxelMultiply(cameraMatrix,voxelTurretMatrix(assets_.rasterData,body,turret));
+    prepareVehiclePart(assets_.body,body_,bodyPose,sim);prepareVehiclePart(assets_.turret,turret_,turretPose,sim);prepareVehiclePart(assets_.barrel,barrel_,turretPose,sim);
+    shadowPixels=0;if(shadows)vehicleShadow(voxelBodyMatrix(assets_.rasterData,body),sim);
     vehiclePart(assets_.body,body_,bodyPose,sim);
     if(barrelAfterTurret(turret)){vehiclePart(assets_.turret,turret_,turretPose,sim);vehiclePart(assets_.barrel,barrel_,turretPose,sim);}
     else {vehiclePart(assets_.barrel,barrel_,turretPose,sim);vehiclePart(assets_.turret,turret_,turretPose,sim);}

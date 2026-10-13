@@ -25,6 +25,7 @@ std::uint32_t packed(int x,int y){return std::uint16_t(x)|(std::uint32_t(std::ui
 }
 int voxelHeading(std::uint16_t heading){return (((unsigned(heading)>>10)+1)>>1)&31;}
 float tableSine(const RasterData& data,double angle){OriginalRounding rounding;return trig(data,angle,false);}
+float tableCosine(const RasterData& data,double angle){OriginalRounding rounding;return trig(data,angle,true);}
 Matrix voxelIdentity(){return {1,0,0,0,0,1,0,0,0,0,1,0};}
 Matrix voxelBodyMatrix(const RasterData& data,std::uint16_t heading) {
     OriginalRounding rounding;auto m=voxelIdentity();rotate(data,m,float((voxelHeading(heading)-8)*data.headingStep),false);return m;

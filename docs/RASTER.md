@@ -2,7 +2,9 @@
 
 [COMPOSITION.md](COMPOSITION.md) supersedes ordinary placement/depth composition
 and removes the auxiliary voxel depth plane described below. Indexed-buffer
-evidence remains current; special actor/cache/shadow branches remain unverified.
+evidence remains current. [SHADOW_COLOR.md](SHADOW_COLOR.md) supersedes the ellipse
+and absent player remap below with bounded verified kernels. Special actor/cache
+branches and full staging integration remain unverified.
 
 October 10, 2026, Ivalice / Apple Silicon macOS. Baseline: `a6b49b9`.
 The oracle remains the supplied Allied-disc base RA2 GAME.EXE, embedded version

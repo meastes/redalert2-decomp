@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[REFERENCES.md](REFERENCES.md) defines how pinned public recovery/tooling references
+inform searches without becoming an original-behavior oracle or runtime dependency.
+Record a reference lead separately from its verification in our exact base binary.
+
+[SHADOW_COLOR.md](SHADOW_COLOR.md) records milestone 8 integer player-color ramps
+and projected voxel shadows, superseding the historical ellipse/absent-remap
+limitations below. Actor staging, house selection and full-frame parity remain open.
+
 [COMPOSITION.md](COMPOSITION.md) records milestone 7 ordinary world/TMP/unit
 composition and supersedes the historical depth/placement limitations below.
 
