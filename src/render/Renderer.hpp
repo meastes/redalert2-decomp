@@ -3,6 +3,7 @@
 #include "assets/GameAssets.hpp"
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
+#include "render/MapLighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -25,7 +26,11 @@ class Renderer {
     const GameAssets& assets_;
     std::vector<std::uint16_t> ground_,groundDepth_,groundAlpha_,colors_,depth_,alpha_;
     Bytes vehicleCoverage_;
-    std::vector<Palette16> terrainPalettes_,unitPalettes_;
+    std::map<std::array<int,3>,std::vector<Palette16>> terrainPalettes_,unitPalettes_;
+    Palette playerPalette_{};
+    MapLightSettings lightSettings_;
+    std::vector<CellLight> mapLights_;
+    const std::vector<Palette16>& palettes(std::array<int,3> tint,bool unit);
     Camera previous_{};
     bool valid_=false;
     PartRasterCache body_,turret_,barrel_;
@@ -50,6 +55,7 @@ public:
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed");
     void setPlayerColor(const std::string&);
     const std::string& playerColor() const {return playerColor_;}
+    const CellLight& lightingAt(const MapCell&) const;
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);

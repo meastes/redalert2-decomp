@@ -8,22 +8,29 @@
 namespace ra2 {
 Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playerColor):assets_(assets),width(w),height(h),pixels(std::size_t(w)*h) {
     if(w<=0||h<=0||w>4096||h>4096) throw std::runtime_error("Invalid framebuffer size");
-    if(!std::isfinite(assets.map.ambient)||!std::isfinite(assets.map.level))throw std::runtime_error("Invalid map lighting");
-    for(auto tint:assets.map.tint)if(!std::isfinite(tint))throw std::runtime_error("Invalid map tint");
+    if(assets.hasPlacedLights)throw std::runtime_error("Placed light emitters require actor/source creation recovery; ordinary maps only");
+    lightSettings_=mapLightSettings(assets.map.ambient,assets.map.tint,assets.map.ground,assets.map.level);
+    for(const auto& c:assets.map.cells)mapLights_.push_back(cellLight(assets.renderData,lightSettings_,c.x,c.y,c.z));
     heightScale_=worldHeightScale(assets.rasterData,assets.renderData);
     stagingRemap_=stagingRemap(assets.stagingPalette,assets.stagingPalette);
-    std::array<int,3> tint{};for(int i=0;i<3;++i)tint[i]=int(std::clamp(assets.map.tint[i],0.0,2.0)*1000);
-    std::array<std::uint8_t,256> affected;affected.fill(1);
-    terrainPalettes_=lightPalette(assets.renderData,assets.terrainPalette,tint,53,affected);
     setPlayerColor(playerColor);
 }
 void Renderer::setPlayerColor(const std::string& name) {
     const auto color=lower(name);const auto it=assets_.playerColors.find(color);
     if(it==assets_.playerColors.end())throw std::invalid_argument("Unknown rules player color: "+name);
-    std::array<int,3> tint{};for(int i=0;i<3;++i)tint[i]=int(std::clamp(assets_.map.tint[i],0.0,2.0)*1000);
-    std::array<std::uint8_t,256> affected;affected.fill(1);
-    unitPalettes_=lightPalette(assets_.renderData,playerPalette(assets_.rasterData,assets_.unitPalette,it->second),tint,53,affected);
+    playerPalette_=playerPalette(assets_.rasterData,assets_.unitPalette,it->second);unitPalettes_.clear();
     playerColor_=color;
+}
+const CellLight& Renderer::lightingAt(const MapCell& c) const {return mapLights_.at(assets_.cellIndex.at({c.x,c.y}));}
+const std::vector<Palette16>& Renderer::palettes(std::array<int,3> tint,bool unit) {
+    // Native value-keyed palette cache. Original converter ownership/lifetime
+    // and house association are not established by the numeric kernel oracle.
+    auto& cache=unit?unitPalettes_:terrainPalettes_;auto it=cache.find(tint);
+    if(it==cache.end()) {
+        std::array<std::uint8_t,256> affected;affected.fill(1);
+        it=cache.emplace(tint,lightPalette(assets_.renderData,unit?playerPalette_:assets_.terrainPalette,tint,53,affected)).first;
+    }
+    return it->second;
 }
 PixelPoint Renderer::viewportOrigin() const {
     const int w=int(std::ceil(width/camera.zoom)),h=int(std::ceil(height/camera.zoom));
@@ -45,28 +52,25 @@ void Renderer::terrain() {
     renderWidth_=int(std::ceil(width/camera.zoom));renderHeight_=int(std::ceil(height/camera.zoom));
     if(renderWidth_<1||renderHeight_<1||renderWidth_>4096||renderHeight_>4096)throw std::runtime_error("Invalid logical viewport");
     const auto count=std::size_t(renderWidth_)*renderHeight_;
-    ground_.assign(count,0x10c3);groundDepth_.assign(count,65535);groundAlpha_.assign(count,128);vehicleCoverage_.resize(count);
+    // Original alpha-buffer constructor fills 127. Keeping every pixel visible
+    // is a host visibility policy; map brightness belongs to each blit input.
+    ground_.assign(count,0x10c3);groundDepth_.assign(count,65535);groundAlpha_.assign(count,VisibleAlpha);vehicleCoverage_.resize(count);
     const auto origin=viewportOrigin();
     std::vector<const MapCell*> order;order.reserve(assets_.map.cells.size());for(const auto& c:assets_.map.cells)order.push_back(&c);
     std::stable_sort(order.begin(),order.end(),[](auto a,auto b){return a->x+a->y<b->x+b->y;});
     for(const auto* c:order) {
         const auto& tile=assets_.tile(*c);const int left=(c->x-c->y)*30-30+tile.x-origin.x,top=(c->x+c->y)*15-15*c->z+tile.y-origin.y;
         const int base=terrainDepthBase((c->x+c->y)*15-15*c->z-origin.y,c->z);
-        // Map light-source integration remains an adapter. The alpha remap and
-        // original palette-row selection are recovered from the original blitters.
-        const auto alpha=std::uint16_t(int(std::clamp((assets_.map.ambient+c->z*assets_.map.level)*128,0.0,255.0)));
-        const auto& palette=terrainPalettes_[alphaShadeRow(alpha,1000,53)];
+        const auto& light=lightingAt(*c);const auto& palette=palettes(light.tint,false)[alphaShadeRow(VisibleAlpha,light.terrain,53)];
         for(int y=std::max(0,top);y<std::min(renderHeight_,top+tile.height);++y)for(int x=std::max(0,left);x<std::min(renderWidth_,left+tile.width);++x) {
             const auto source=std::size_t(y-top)*tile.width+x-left,dest=std::size_t(y)*renderWidth_+x;
             if(tile.coverage[source]&1) {
-                const auto index=tile.basePixels[source];const auto before=groundDepth_[dest];
+                const auto index=tile.basePixels[source];
                 terrainPixel(index,tile.baseDepth[source],base,palette[index],ground_[dest],groundDepth_[dest]);
-                if(groundDepth_[dest]!=before||std::uint16_t(base+tile.baseDepth[source])==before)groundAlpha_[dest]=alpha;
             }
             if((tile.coverage[source]&2)&&tile.extraDepth[source]<32) {
-                const auto index=tile.extraPixels[source];const auto before=groundDepth_[dest];
+                const auto index=tile.extraPixels[source];
                 terrainPixel(index,tile.extraDepth[source],base,palette[index],ground_[dest],groundDepth_[dest]);
-                if(groundDepth_[dest]!=before||std::uint16_t(base+tile.extraDepth[source])==before)groundAlpha_[dest]=alpha;
             }
         }
     }
@@ -90,8 +94,13 @@ void Renderer::vehicle(const Simulation& sim) {
     const auto box=staging_.dirty;
     const auto origin=viewportOrigin();const auto location=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
     const PixelPoint destination{location.x-origin.x+box.x-128,location.y-origin.y+box.y-128};
-    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,{0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),1000,
-             unitPalettes_,renderWidth_,renderHeight_,colors_,depth_,alpha_,&vehicleCoverage_);
+    // Current-cell sampling and applying that tint to the named player converter
+    // are explicit host actor/house adapters. Cell inputs themselves are recovered.
+    const auto* cell=assets_.cell(sim.drive.position.x/256,sim.drive.position.y/256);
+    if(!cell)throw std::runtime_error("Unit outside prepared lighting cells");
+    const auto& light=lightingAt(*cell);
+    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,{0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),light.terrain,
+             palettes(light.tint,true),renderWidth_,renderHeight_,colors_,depth_,alpha_,&vehicleCoverage_);
     vehiclePixels+=stats.visible;terrainRejections+=stats.rejected;
 
 }

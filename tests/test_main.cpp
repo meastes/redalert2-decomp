@@ -3,6 +3,7 @@
 #include "assets/Formats.hpp"
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
+#include "render/MapLighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -87,6 +88,20 @@ int main() {
     const auto lit=lightPalette(syntheticLight,syntheticPalette,{1000,1000,1000},53,allAffected);
     require(lit.front()[1]==0&&lit[26][1]!=0&&lit.back()[1]!=lit[26][1],"synthetic palette dark/middle/bright rows");
     require(std::fegetround()==hostRounding,"palette builder restores host rounding");
+    const auto mapSettings=mapLightSettings(0.6,{1,1,0.87},0,0.028);
+    require(mapSettings.ambient==59&&mapSettings.level==28&&mapSettings.tint[2]==86,"map INI original decimal truncation");
+    require(std::fegetround()==hostRounding,"map light conversion restores FP state");
+    auto neutral=cellLight(syntheticLight,{100,{100,100,100},0,32},33,86,4);
+    require(neutral.terrain==1128&&neutral.bridge==1256&&neutral.tint==std::array<int,3>{1000,1000,1000},"height lighting remains distinct from visibility");
+    int lightScale=0,brightness=1200;std::array<int,3> tintZero{};normalizeLight(lightScale,brightness,tintZero);
+    require(lightScale==65536&&brightness==0&&tintZero==std::array<int,3>{1000,1000,1000},"near-zero tint clears brightness and restores neutral converter");
+    require(VisibleAlpha==127&&alphaShadeRow(VisibleAlpha,1000,53)==26,"original visible alpha and neutral row");
+    require(cellLight(syntheticLight,{0,{0,0,0},0,0},0,0,0).terrain==1000,"invalid-cell lighting sentinel ignores scenario");
+    rejects([&]{mapLightSettings(NAN,{1,1,1},0,0);},"nonfinite map settings refused");
+    rejects([&]{cellLight(syntheticLight,{},33,86,32);},"unsupported map light elevation refused");
+    const std::array<LightSource,1> invalidRadius{{{0,0,0,0}}};
+    rejects([&]{cellLight(syntheticLight,{},33,86,4,invalidRadius);},"zero light radius refused");
+    require(std::fegetround()==hostRounding,"map lighting restores FP mode after exceptions");
     rejects([&]{lightPalette(syntheticLight,syntheticPalette,{1000,1000,1000},2,allAffected);},"unsupported low shade count rejected safely");
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");

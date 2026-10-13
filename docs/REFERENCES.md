@@ -65,7 +65,16 @@ union behavior and successful wrapper/index decisions; [STAGING.md](STAGING.md)
 records the evidence, fixture boundaries and 2,600 matching behavior cases. No
 upstream code or cache-disabling/HD patches were incorporated.
 
-For the next actor key/map-light question, consult the same entry and original
+Milestone 10 consulted `docs/voxels.md` (Following the image onto the battlefield,
+Units flashed), `src/runtime/hdvox.c` header and `docs/testing.md` at that same
+pinned commit. They identify the final lighting input boundary but provide no
+verified map-light formula or source creation lead. Independent base-binary
+recovery established ordinary settings conversion, complete cell/source arithmetic,
+tint normalization and visible alpha initialization. [MAP_LIGHTING.md](MAP_LIGHTING.md)
+records 17,510 matching cases and the remaining source actor/visibility/house
+association adapters. No upstream or generated code was incorporated.
+
+For the next actor key/static-source question, consult the same entry and original
 test-design material, then verify corresponding callers and state decisions in
 our pinned base binary. Preserve [RASTER.md](RASTER.md),
 [COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.
