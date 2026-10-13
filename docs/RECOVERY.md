@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[MAP_LIGHTING.md](MAP_LIGHTING.md) supersedes the direct ambient/elevation-to-alpha
+adapter with verified ordinary cell lighting and separate visibility alpha. Source
+actor creation, fog and unit/house association remain outside that claim. Historical
+milestone limits below are retained for their original evidence.
+
+
 [STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
 blits with bounded verified part staging and one final surface copy. Successful
 shadow wrapper/index decisions are verified; full actor keys, invalidation and

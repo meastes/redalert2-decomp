@@ -128,7 +128,7 @@ MapData readMap(const Ini& ini) {
     }
     for(const auto& [k,v]:ini.section("Waypoints")) {int n=std::stoi(v);map.waypoints[std::stoi(k)]={n%1000,n/1000};}
     map.tint={ini.number("Lighting","Red",1),ini.number("Lighting","Green",1),ini.number("Lighting","Blue",1)};
-    map.ambient=ini.number("Lighting","Ambient",1);map.level=ini.number("Lighting","Level",0);
+    map.ambient=ini.number("Lighting","Ambient",1);map.ground=ini.number("Lighting","Ground",0);map.level=ini.number("Lighting","Level",0);
     return map;
 }
 static Matrix matrix(const Data& d,std::size_t p) {

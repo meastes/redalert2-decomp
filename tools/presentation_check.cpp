@@ -11,6 +11,17 @@ int main(int argc,char** argv) {
     ra2::GameAssets a(argv[1],"mp03t4.map");auto spawn=a.spawn();
     ra2::Simulation sim({spawn.first+0.5,spawn.second+0.5},a.cell(spawn.first,spawn.second)->z,a.rot,a.speed,a.driveData,a.passive);
     ra2::Renderer r(a,512,360);r.camera.zoom=3;r.center(sim);
+    const auto& spawnLight=r.lightingAt(*a.cell(spawn.first,spawn.second));
+    if(spawnLight.terrain!=1112||spawnLight.tint!=std::array<int,3>{1000,1000,860})throw std::runtime_error("Supplied map original light inputs regression");
+    r.draw(sim);const auto normalLightFrame=r.pixels;const auto lightTick=sim.tick;const auto lightPosition=sim.drive.position;
+    auto darker=a;darker.map.ambient=0.35;darker.map.ground=0.2;
+    ra2::Renderer dim(darker,512,360);dim.camera=r.camera;dim.draw(sim);
+    if(dim.pixels==normalLightFrame||dim.vehiclePixels!=r.vehiclePixels||sim.tick!=lightTick||sim.drive.position!=lightPosition)throw std::runtime_error("Map light rendering or simulation isolation regression");
+    if(argc==3)dim.writePpm(std::string(argv[2])+"-dim.ppm");
+    bool emittersRejected=false;auto unsupported=a;unsupported.hasPlacedLights=true;
+    try{ra2::Renderer rejected(unsupported,512,360);}catch(const std::exception&){emittersRejected=true;}
+    if(!emittersRejected)throw std::runtime_error("Unrecovered placed light-source creation accepted");
+    std::cout<<"Recovered map light: brightness="<<spawnLight.terrain<<" tint="<<spawnLight.tint[0]<<','<<spawnLight.tint[1]<<','<<spawnLight.tint[2]<<"; darker scene changes colors without changing coverage/simulation: PASS\n";
     std::set<std::uint64_t> body,turret;
     for(int heading=0;heading<8;++heading) {
         sim.drive.body.setCurrent(std::uint16_t(heading*8192),sim.tick);r.draw(sim);body.insert(frameHash(r.pixels));

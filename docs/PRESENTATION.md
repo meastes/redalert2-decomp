@@ -1,5 +1,11 @@
 # Milestone 5: lighting, palettes and terrain depth
 
+[MAP_LIGHTING.md](MAP_LIGHTING.md) supersedes the direct ambient/elevation-to-alpha
+adapter with verified ordinary cell lighting and separate visibility alpha. Source
+actor creation, fog and unit/house association remain outside that claim. Historical
+milestone limits below are retained for their original evidence.
+
+
 [COMPOSITION.md](COMPOSITION.md) replaces the temporary depth projection with a
 verified ordinary TMP/unit composition path. This document retains milestone 5
 evidence and its historical scope.

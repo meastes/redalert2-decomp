@@ -40,6 +40,11 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     stagingPalette=readPalette(store.require("temperat.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
+    for(const auto& [key,value]:source.section("Structures")) {
+        std::istringstream in(value);std::string owner,type;
+        std::getline(in,owner,',');std::getline(in,type,',');
+        hasPlacedLights|=rules.number(type,"LightIntensity",0)!=0;
+    }
     for(const auto& [name,value]:rules.section("Colors")) {
         const auto hsv=integers(value);
         if(hsv.size()!=3||std::any_of(hsv.begin(),hsv.end(),[](int v){return v<0||v>255;}))throw std::runtime_error("Invalid rules player color: "+name);

@@ -8,6 +8,14 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 10 replaces the direct map-light-to-alpha formula with original integer
+cell-light inputs and separate visibility alpha. **17,510 new original/native cases
+pass**, including every supplied map cell, overlapping source kernels, tint
+normalization, eight complete alpha buffers and 96 complete lit color/depth surfaces.
+The tested map has no emitting buildings; their creation/activation is deferred and
+maps with placed emitters are refused. Fully visible alpha and unit/house light
+association remain explicit adapters.
+
 Milestone 9 assembles body/turret/barrel on an original indexed staging surface,
 then makes one final world blit. **2,600 new original/native behavior cases pass**,
 including 128 complete staged unit/shadow/world surfaces and 1,686 successful
@@ -28,11 +36,11 @@ cases, 192 matrix products and 192 full lighting setups. The original 32-bin ren
 headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
-Map-light sources, special/status depth branches, shadow actor selection,
+Map-light source actors, fog, special/status depth branches, shadow actor selection,
 house palette choice, zoom/UI and cache lifetime remain adapters; this is not
 whole-screen parity.
 Routing and controls remain bounded adapters too.
-See [indexed staging/cache evidence](docs/STAGING.md),
+See [map-light input evidence](docs/MAP_LIGHTING.md), [indexed staging/cache evidence](docs/STAGING.md),
 [shadow and player-color evidence](docs/SHADOW_COLOR.md),
 [composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
@@ -118,7 +126,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–9 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–10 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -223,6 +231,8 @@ build/tools-env/bin/python tests/compare_shadow_color.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_map_light.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -257,6 +267,14 @@ remain outside that suite; the new staging suite extends the bounded integration
 Its read-only research exports stay under `private/shadow-color/assets/`. The
 sanitizer command below replays the identity-checked cached original expectations
 created by a normal oracle run; omit `--expectations` to run the original again.
+The map-light suite executes the complete ordinary cell calculation/normalizer,
+actual loader numeric conversion blocks and complete visible-alpha constructor.
+Its 17,510 cases include every supplied map cell and full lit surfaces. Explicit
+source records/counters and a flat world-height getter isolate source arithmetic;
+source actors, original INI parsing, fog and house association are not executed.
+The eight alpha-buffer tests use successful allocation and original surface fills.
+It exports original inputs read-only to `private/lighting/assets/`, and caches
+identity-checked expectations at `private/lighting/expected.json` for sanitizer replay.
 The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
@@ -290,6 +308,10 @@ build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --native build/sanitize/staging-vectors \
   --expectations private/staging/expected.json \
   --report private/staging-sanitize-report.json
+build/tools-env/bin/python tests/compare_map_light.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
+  --expectations private/lighting/expected.json \
+  --report private/map-light-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

@@ -2,7 +2,8 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/REFERENCES.md and docs/HANDOFF.md before continuing.
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/REFERENCES.md
+and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -73,3 +74,12 @@ docs/SHADOW_COLOR.md, docs/STAGING.md, docs/REFERENCES.md and docs/HANDOFF.md be
   cacheable misses obey the rebuild guard. Preserve signed sort/hot-entry behavior.
   Runtime heading identity, actor key/invalidation, lit-part host cache, original
   compressed pool, eviction/allocation recovery and full-frame parity remain open.
+- Milestone 10 recovers ordinary map-light numeric inputs; MAP_LIGHTING.md supersedes
+  the ambient/elevation-to-alpha adapter. Quantize Ambient/tints by 100 and Ground/
+  Level by 1000 with original rounding. Preserve per-source integer truncation,
+  table sqrt, dominant-channel ties, red's untruncated normalization denominator
+  versus green/blue's integer denominator and low-32-bit scaling products.
+  Visibility alpha starts at 127 and remains a fully visible host policy. Runtime
+  supports the tested map with no emitting structures; refuse placed emitters until
+  source creation is recovered. Current-cell unit/house association, native palette
+  cache lifetime, fog, source actor activation and alternate lighting remain open.

@@ -90,3 +90,10 @@ Milestone 9 also consulted that pinned redalert2-recomp snapshot's `docs/voxels.
 Its MIT license and generated-game-code exclusion were rechecked. No code was
 incorporated. The readable C++ and differential fixtures were authored here from
 our independently inspected hash-pinned executable; see [STAGING.md](docs/STAGING.md).
+
+Milestone 10 consulted the same snapshot's `docs/voxels.md`, `src/runtime/hdvox.c`
+header and `docs/testing.md` for the final light-input boundary. No verified map-light
+formula/source creation lead was available there. Ordinary light arithmetic and
+alpha initialization were independently recovered and tested against our base
+binary. The license/generated-code boundary was rechecked; no code was incorporated.
+See [MAP_LIGHTING.md](docs/MAP_LIGHTING.md).

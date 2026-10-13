@@ -24,6 +24,7 @@ public:
     int rot=0,speed=0;
     bool passive=false;
     bool noShadow=false,disableShadowCache=false;
+    bool hasPlacedLights=false; // unsupported actor/source creation, checked by renderer
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;

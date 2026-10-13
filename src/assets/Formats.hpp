@@ -36,7 +36,7 @@ struct MapData {
     std::vector<MapCell> cells;
     std::map<int,std::pair<int,int>> waypoints;
     std::array<double,3> tint{1,1,1};
-    double ambient=1,level=0;
+    double ambient=1,ground=0,level=0;
 };
 MapData readMap(const Ini& ini);
 struct Vec3 { float x=0,y=0,z=0; };

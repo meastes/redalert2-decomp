@@ -1,5 +1,11 @@
 # Milestone 9: indexed unit staging and bounded shadow cache decisions
 
+[MAP_LIGHTING.md](MAP_LIGHTING.md) supersedes the direct ambient/elevation-to-alpha
+adapter with verified ordinary cell lighting and separate visibility alpha. Source
+actor creation, fog and unit/house association remain outside that claim. Historical
+milestone limits below are retained for their original evidence.
+
+
 October 12, 2026. Baseline: `78333ac` (committed milestone 8). Tested on Ivalice,
 Apple Silicon macOS. The supplied Allied-disc base GAME.EXE is embedded version
 `1.08`, image base `0x400000`, SHA-256:
