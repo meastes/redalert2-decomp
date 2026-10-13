@@ -18,6 +18,7 @@ public:
     VoxelPalette voxelPalette;
     MapData map;
     Palette terrainPalette,unitPalette;
+    std::map<std::string,HsvColor> playerColors; // named [Colors] inputs, no house-ID assumptions
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
     VehiclePart body,turret,barrel;
     int rot=0,speed=0;

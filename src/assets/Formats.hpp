@@ -21,6 +21,7 @@ Bytes decodeBase64(const std::string& text);
 Bytes unpackMap(const Bytes& packed);
 struct Color { std::uint8_t r=0,g=0,b=0,a=255; };
 using Palette = std::array<Color,256>;
+struct HsvColor {std::uint8_t hue=0,saturation=0,value=0;};
 Palette readPalette(const Data& data);
 struct TileImage {
     int width=0,height=0,x=0,y=0;

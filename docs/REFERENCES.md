@@ -1,0 +1,139 @@
+# Public reference workflow
+
+Recorded October 11, 2026. This document codifies the inspected
+redalert2-recomp and pcrecomp snapshots as recovery and tooling references.
+They are not dependencies of the native application. No code from either
+project has been incorporated, and neither project was built or run here.
+
+## Goal and authority
+
+Our goal is readable recovery of original RA2 algorithms into a portable
+C++/SDL native port. We verify bounded behavior against the user's exact binary;
+we do not currently build a byte-for-byte matching original Windows executable.
+The community's decompilation/native-port terminology describes that direction.
+Adopting an automatically lifted game runtime is a different implementation
+strategy and is not authorized by adding these references.
+
+The supplied base executable remains the oracle identified in
+[RECOVERY.md](RECOVERY.md): embedded version `1.08`, SHA-256
+`135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
+Its recovered behavior, not another project's naming, patches or output, decides
+our implementation. Preserve the simulation/assets/rendering/platform/audio
+boundaries in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Inspected snapshots
+
+| Reference | Pinned commit | Role and boundary |
+| --- | --- | --- |
+| [sp00nznet/redalert2-recomp](https://github.com/sp00nznet/redalert2-recomp/tree/eebcf725ef99f942a8f9a5e0437a8a6154d7d439) | `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` | Static recompilation of Steam/EA RA2 1.006 and YR 1.001; call-chain, test-design and host-code leads. Its Mac path builds a Windows x86 executable for CrossOver; its SDL2 native host is Linux/i386. |
+| [sp00nznet/pcrecomp](https://github.com/sp00nznet/pcrecomp/tree/8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1) | `8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1` | Binary analysis, lifting and differential-test tools; selected authored platform code may be reusable after review. The inspected RA2 runtime uses 32-bit guest addresses as host pointers. |
+
+These platform facts are source/document inspection, not our own execution tests.
+Upstream gameplay reports do not establish full-game or whole-frame parity here.
+The supplied disc build is not assumed equivalent to upstream RA2 1.006, and
+upstream YR addresses/layouts do not apply to base RA2 without verification.
+
+## Where to look before repeating recovery work
+
+Paths below are relative to the pinned repositories above. Prefer targeted reads
+at these commits. There is no requirement to clone or scan an entire repository
+for every milestone. Other public references remain listed in
+[THIRD_PARTY.md](../THIRD_PARTY.md).
+
+| Work | Relevant upstream material | Use in this project |
+| --- | --- | --- |
+| Identify binary families, classes and locomotion | redalert2-recomp `docs/RECON.md`; pcrecomp `tools/cpp/rtti.py`, `tools/disasm/disasm32.py`, `tools/disasm/callgraph.py` | Locate candidate classes, vtables and callers in our binary. Re-establish object layouts and routine identities locally. |
+| Voxel, shadow, palette and cache recovery | redalert2-recomp `docs/voxels.md`, `src/runtime/hdvox.c`, `run_lift.py` | Use the documented render chain and per-target patch sites to find corresponding original callers and branches. `docs/voxels.md` primarily maps YR; HD/remaster behavior is not stock RA2 behavior. |
+| Original-versus-port integration tests | redalert2-recomp `docs/testing.md`, `tools/playtest.py`, `src/runtime/oracle.c` | Study scripted input, observable state and failure diagnosis. Their Windows original-code host is research/reference architecture only; our native application never executes it. |
+| Translation correctness and binary discovery | pcrecomp `tools/lift/difftest.py`, `tools/lift/generate.py`, `tools/lift/lift32.py` | Investigate function boundaries or isolate a disputed operation under private research. Generated register-level C is neither an oracle nor our runtime implementation. |
+| Future input, audio and platform work | redalert2-recomp `src/linux/`; pcrecomp `runtime/win32hle/README.md`, `screen.c`, `dsound.c`, `winmm.c` | Inspect authored SDL/POSIX implementations for useful ideas or small licensed components. Keep our separate portable interfaces; do not import a general Win32/CPU compatibility layer. |
+| Scope and regression gaps | redalert2-recomp `ROADMAP.md`, `docs/testing.md` | Identify measurements worth adding. A reached menu, changing frame checksum or completed scripted action proves only that stated integration boundary. |
+
+Milestone 8 consulted the voxel/shadow/cache entry at the pinned commit above:
+`docs/voxels.md`, `src/runtime/hdvox.c` and `run_lift.py` supplied call-chain and
+patch-site hypotheses. Our disc build's routines independently established the
+integer ColorScheme ramp, lower-corner shadow projection and ordinary shadow
+blitter. [SHADOW_COLOR.md](SHADOW_COLOR.md) records the addresses, 9,812 passing
+original/native cases and remaining staging/actor/house/cache boundaries. No
+upstream code or HD shadow treatment was incorporated.
+
+For the next actor staging/cache question, consult the same entry and original
+test-design material, then verify corresponding callers and state decisions in
+our pinned base binary. Preserve [RASTER.md](RASTER.md),
+[COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.
+Do not adopt upstream HD shadow smoothing or player-color assumptions as the
+original result.
+
+## Recovery procedure
+
+1. Define a bounded question and inspect the relevant pinned reference material.
+   Record the commit, file and section/function used. If it supplies no useful
+   lead, record that briefly and continue direct binary recovery.
+2. State a hypothesis, including the reference game's executable/version and
+   any remaster patch or host adaptation that may affect it. Find the corresponding
+   routine/callers in our hash-checked base executable. Do not carry addresses or
+   field offsets across builds by assumption.
+3. Recover original operations and data dependencies locally. Preserve integer
+   wrapping/division, FP control state, float32 stores, lookup tables and traversal
+   order where established. Neither the lifted runtime's FP model nor a convenient
+   standard-library replacement establishes our numeric behavior.
+4. Implement the recovered algorithm as readable portable C++ within its existing
+   boundary. Keep temporary routing, lighting, control or lifetime adapters named
+   and documented. Required original data comes from the owned installation via
+   the existing read-only/private preparation rules.
+5. Compare the native implementation against unchanged isolated original routines
+   where possible. State fixture services, input domain and exactly what outputs
+   match. Use original-game observations for integration questions that the
+   routine boundary cannot settle, with the exact measurement setup documented.
+6. Update the subsystem recovery note and handoff with provenance, results and
+   remaining approximations. Record any incorporated authored code and its notices
+   in THIRD_PARTY.md. Retain relevant regressions; reference discovery is not a
+   reason to replace passing original-routine checks.
+
+Use explicit evidence labels: a **reference lead** is an external hypothesis;
+**inspected original behavior** comes from our binary; **observed behavior** comes
+from a recorded original-game run; **differentially verified behavior** names the
+tested original/native boundary; an **adapter/approximation** remains unverified.
+Native-only tests and screenshots may demonstrate integration, not original parity.
+
+A new subsystem note can use this compact record:
+
+```text
+Reference: repository, full commit, file and section/function
+Reference target: game/version; original path or remaster/host adaptation
+Question and hypothesis:
+Original identity: executable SHA-256
+Local evidence: corresponding routine/callers; private artifact paths
+Native implementation: source path and numeric/data boundary
+Verification: command, domain, fixtures, compared outputs and result
+Evidence status and remaining adapters:
+Code reuse: none, or authored file/license/notices recorded in THIRD_PARTY.md
+```
+
+## Licenses and private material
+
+[redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)
+and [pcrecomp's LICENSE](https://github.com/sp00nznet/pcrecomp/blob/8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1/LICENSE)
+grant MIT terms for their own work. Preserve applicable
+copyright/license notices when incorporating that work, inspect individual file
+provenance and dependencies, and record the exact commit and copied/adapted paths.
+Neither grant supplies rights to EA's original game or generated lifted game code.
+The RA2 LICENSE's explanatory scope text contains stale references to The Movies;
+its README identifies RA2/YR and the generated-code exclusion. Record and resolve
+the provenance and applicable scope for any files actually incorporated; that
+stale text does not supply permission to copy game-derived output.
+
+Do not track or distribute original binaries/assets, lifted C, instruction dumps,
+disassembly, extracted tables, copied research, screenshots or research environments.
+If downloaded, public reference checkouts and raw research copies belong under
+ignored `private/references/`; generated runs/reports belong under `private/` or
+`build/`. Track our own concise summaries, links, provenance and test source.
+Do not run upstream setup scripts against the user's source installation or
+download replacement game files. Use isolated private inputs for any later
+upstream experiment. Keep the shipped application free of Wine/CrossOver,
+lifted game code and CPU/Win32 compatibility runtimes.
+
+Updating a reference is deliberate: record the newly inspected commit and relevant
+changes, reassess affected leads/licenses, and reverify any affected recovered
+behavior. Updating this reference inventory alone never changes the game's
+supported executable hash or validated platform claims.

@@ -20,6 +20,20 @@ int main(int argc,char** argv) {
         sim.drive.turret.setCurrent(std::uint16_t(heading*8192),sim.tick);r.draw(sim);turret.insert(frameHash(r.pixels));
         if(heading==2&&argc==3)r.writePpm(std::string(argv[2])+"-tank.ppm");
     }
+    sim.drive.turret.setCurrent(0,sim.tick);r.draw(sim,true,false);const auto withoutShadow=r.pixels;
+    r.draw(sim);std::size_t shadowChanges=0;for(std::size_t i=0;i<r.pixels.size();++i)shadowChanges+=r.pixels[i]!=withoutShadow[i];
+    if(!r.shadowPixels||!shadowChanges)throw std::runtime_error("Original-column shadow integration regression");
+    const auto redFrame=r.pixels;const auto simPosition=sim.drive.position;const auto tick=sim.tick;
+    r.setPlayerColor("Gold");r.draw(sim);const auto goldFrame=r.pixels;
+    r.setPlayerColor("DarkBlue");r.draw(sim);const auto blueFrame=r.pixels;
+    if(redFrame==goldFrame||goldFrame==blueFrame||redFrame==blueFrame||sim.drive.position!=simPosition||sim.tick!=tick)throw std::runtime_error("Player color integration or simulation isolation regression");
+    std::size_t colorChanges=0;for(std::size_t i=0;i<goldFrame.size();++i)colorChanges+=goldFrame[i]!=blueFrame[i];
+    if(colorChanges>r.vehiclePixels*9)throw std::runtime_error("Player color changed pixels outside the zoomed vehicle footprint");
+    if(argc==3)r.writePpm(std::string(argv[2])+"-blue.ppm");
+    bool unknownRejected=false;try{r.setPlayerColor("missing-scheme");}catch(const std::invalid_argument&){unknownRejected=true;}
+    if(!unknownRejected||r.playerColor()!="darkblue")throw std::runtime_error("Invalid player color changed the current scheme");
+    r.setPlayerColor("DarkRed");
+    std::cout<<"Shadow pixels="<<r.shadowPixels<<" displayed changes="<<shadowChanges<<"; three distinct player schemes, simulation unchanged: PASS\n";
     if(body.size()!=8||turret.size()!=8)throw std::runtime_error("Independent heading render regression");
     // Static diagnostic pose near an original cliff; not a navigable route or
     // original-game screenshot. Find one low flat cell with higher ground in front.
@@ -43,6 +57,6 @@ int main(int argc,char** argv) {
         if(++attempts>=180)break;
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
-    std::cout<<"Owned-data normal/VPL/RGB565, independent headings and terrain occlusion integration: PASS\n";
+    std::cout<<"Owned-data normal/VPL/RGB565, independent headings, shadows, player colors and terrain occlusion integration: PASS\n";
  } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

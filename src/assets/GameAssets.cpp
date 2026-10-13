@@ -39,6 +39,11 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
+    for(const auto& [name,value]:rules.section("Colors")) {
+        const auto hsv=integers(value);
+        if(hsv.size()!=3||std::any_of(hsv.begin(),hsv.end(),[](int v){return v<0||v>255;}))throw std::runtime_error("Invalid rules player color: "+name);
+        playerColors.emplace(name,HsvColor{std::uint8_t(hsv[0]),std::uint8_t(hsv[1]),std::uint8_t(hsv[2])});
+    }
     rot=rules.integer("HTNK","ROT",-1);speed=rules.integer("HTNK","Speed",-1);
     const auto passiveFlag=lower(rules.get("HTNK","Passive","no"));
     passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
