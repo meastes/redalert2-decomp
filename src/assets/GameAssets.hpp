@@ -17,12 +17,13 @@ public:
     RasterData rasterData;
     VoxelPalette voxelPalette;
     MapData map;
-    Palette terrainPalette,unitPalette;
+    Palette terrainPalette,unitPalette,stagingPalette;
     std::map<std::string,HsvColor> playerColors; // named [Colors] inputs, no house-ID assumptions
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
     VehiclePart body,turret,barrel;
     int rot=0,speed=0;
     bool passive=false;
+    bool noShadow=false,disableShadowCache=false;
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;

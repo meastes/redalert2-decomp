@@ -7,6 +7,8 @@
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
 #include "render/VoxelShadow.hpp"
+#include "render/UnitStaging.hpp"
+#include "render/ShadowCache.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -27,11 +29,14 @@ class Renderer {
     Camera previous_{};
     bool valid_=false;
     PartRasterCache body_,turret_,barrel_;
+    UnitStaging staging_;
+    IndexRemap stagingRemap_{};
+    ShadowCache shadowCache_;
     std::string playerColor_;
     void terrain();
     void prepareVehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim);
-    void vehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim);
-    void vehicleShadow(const Matrix& model,const Simulation& sim);
+    void vehicle(const Simulation& sim);
+    void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
     PixelPoint viewportOrigin() const;
@@ -41,13 +46,14 @@ public:
     std::vector<std::uint32_t> pixels;
     std::size_t terrainRejections=0,vehiclePixels=0;
     std::size_t shadowPixels=0;
+    std::size_t shadowBuilds=0,shadowHits=0;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed");
     void setPlayerColor(const std::string&);
     const std::string& playerColor() const {return playerColor_;}
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);
-    void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true);
+    void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true);
     bool hitTank(const Simulation& sim,double x,double y) const;
     void writePpm(const std::filesystem::path& path) const;
 };

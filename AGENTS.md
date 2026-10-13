@@ -2,7 +2,7 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/REFERENCES.md and docs/HANDOFF.md before continuing.
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/REFERENCES.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -62,5 +62,14 @@ docs/SHADOW_COLOR.md, docs/REFERENCES.md and docs/HANDOFF.md before continuing.
   Replace only palette slots 16–31, retain table trig and integer HSV division,
   independent 16-bit shadow coordinates, two-pixel stencil writes, RGB565 half
   mask 0x7BEF and strict depth reads without depth writes. Named color selection,
-  body-only shadow selection and indexed part staging are host adapters; full
+  body-only shadow selection are host adapters; full
   actor/type/house/cache integration and whole-frame parity remain unverified.
+- Milestone 9 recovers bounded indexed part staging and successful shadow wrapper/
+  index decisions; STAGING.md supersedes the manual stencil and per-part world blits.
+  Use TEMPERAT.PAL for the one-shade staging remap (first weighted-Manhattan tie),
+  source-zero transparency with nonzero-to-zero erasure, the 128-pixel anchor and
+  original dirty union's extra right/bottom pixel. Perform one final unit world blit,
+  then shadows. Shadow key -1 bypasses the cache even when rebuild is disallowed;
+  cacheable misses obey the rebuild guard. Preserve signed sort/hot-entry behavior.
+  Runtime heading identity, actor key/invalidation, lit-part host cache, original
+  compressed pool, eviction/allocation recovery and full-frame parity remain open.

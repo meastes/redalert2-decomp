@@ -1,5 +1,11 @@
 # Milestone 6: flat voxel poses and indexed rasterization
 
+[STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
+blits with bounded verified part staging and one final surface copy. Successful
+shadow wrapper/index decisions are verified; full actor keys, invalidation and
+global compressed-pool lifetime remain outside the claim. Historical limitations
+below are retained for their milestone's evidence.
+
 [COMPOSITION.md](COMPOSITION.md) supersedes ordinary placement/depth composition
 and removes the auxiliary voxel depth plane described below. Indexed-buffer
 evidence remains current. [SHADOW_COLOR.md](SHADOW_COLOR.md) supersedes the ellipse

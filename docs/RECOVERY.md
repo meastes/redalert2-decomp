@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
+blits with bounded verified part staging and one final surface copy. Successful
+shadow wrapper/index decisions are verified; full actor keys, invalidation and
+global compressed-pool lifetime remain outside the claim. Historical limitations
+below are retained for their milestone's evidence.
+
 [REFERENCES.md](REFERENCES.md) defines how pinned public recovery/tooling references
 inform searches without becoming an original-behavior oracle or runtime dependency.
 Record a reference lead separately from its verification in our exact base binary.

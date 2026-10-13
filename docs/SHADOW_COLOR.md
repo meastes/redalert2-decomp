@@ -1,5 +1,11 @@
 # Milestone 8: voxel shadows and player ColorScheme remapping
 
+[STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
+blits with bounded verified part staging and one final surface copy. Successful
+shadow wrapper/index decisions are verified; full actor keys, invalidation and
+global compressed-pool lifetime remain outside the claim. Historical limitations
+below are retained for their milestone's evidence.
+
 October 12, 2026. Baseline: `bc6b772`, milestone 7. Tested on Ivalice,
 Apple Silicon macOS 26.6.2. Windows testing is deferred at the user's request.
 The supplied Allied-disc base RA2 GAME.EXE remains embedded version `1.08`,

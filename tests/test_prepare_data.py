@@ -10,6 +10,16 @@ import prepare_direction_data
 import prepare_render_data
 import prepare_raster_data
 class PreparationTests(unittest.TestCase):
+    def test_staging_export_protects_source_and_symlinks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);source=root/'install';source.mkdir();output=root/'research';output.mkdir()
+            native=TOOLS.parent/'build/native/staging-vectors'
+            result=subprocess.run([str(native),'--export',str(source),str(source/'research')],capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0);self.assertIn('outside source installation',result.stderr)
+            (output/'temperat.pal').symlink_to(source/'missing.pal')
+            result=subprocess.run([str(native),'--export',str(source),str(output)],capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0);self.assertIn('Symlink',result.stderr)
+            self.assertFalse((source/'missing.pal').exists())
     def test_shadow_color_export_protects_source_and_symlinks(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder);source=root/'install';source.mkdir();output=root/'research';output.mkdir()
