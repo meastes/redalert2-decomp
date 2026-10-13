@@ -8,6 +8,13 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 9 assembles body/turret/barrel on an original indexed staging surface,
+then makes one final world blit. **2,600 new original/native behavior cases pass**,
+including 128 complete staged unit/shadow/world surfaces and 1,686 successful
+shadow wrapper/cache decisions (plus three test-protocol resets). The theater
+palette remap, dirty bounds, source-zero transparency and shadow miss/hit/bypass
+flow are recovered; actor key construction and global pool lifetime remain open.
+
 Milestone 8 adds original occupied-column shadows and player ColorScheme ramps:
 **9,812 original/native cases pass**, including complete shadow masks and clipped
 RGB565/depth surfaces. Use `--player-color DarkBlue` or C to change the tank's color.
@@ -21,11 +28,12 @@ cases, 192 matrix products and 192 full lighting setups. The original 32-bin ren
 headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
-Map-light sources, special/status depth branches, shadow staging/actor selection,
+Map-light sources, special/status depth branches, shadow actor selection,
 house palette choice, zoom/UI and cache lifetime remain adapters; this is not
 whole-screen parity.
 Routing and controls remain bounded adapters too.
-See [shadow and player-color evidence](docs/SHADOW_COLOR.md),
+See [indexed staging/cache evidence](docs/STAGING.md),
+[shadow and player-color evidence](docs/SHADOW_COLOR.md),
 [composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
 [original identity](docs/RECOVERY.md), [public reference workflow](docs/REFERENCES.md),
@@ -110,7 +118,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–8 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–9 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -213,6 +221,8 @@ build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_shadow_color.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_staging.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -242,11 +252,17 @@ it does not establish whole-actor, lighting-source or whole-screen parity.
 The shadow/color suite compares integer HSV, the ColorScheme copy/ramp prefix,
 flat shadow poses/offsets, complete occupied-column masks with explicit BSurface
 stencils, and complete clipped shadow RGB565/depth surfaces. Its 9,812 cases include
-all named colors and every RGB565 halving input. Actor staging, house palette
-assignment, cache lifetime and full-frame integration remain outside the claim.
+all named colors and every RGB565 halving input. House palette assignment, full actor/cache lifetime and full-frame integration
+remain outside that suite; the new staging suite extends the bounded integration.
 Its read-only research exports stay under `private/shadow-color/assets/`. The
 sanitizer command below replays the identity-checked cached original expectations
 created by a normal oracle run; omit `--expectations` to run the original again.
+The staging suite runs the complete indexed Convert constructor and surface
+blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
+and the full shadow wrapper with recorded render/snapshot/cached-blit services.
+It verifies successful index growth, signed keys, hot hits, suppression and bypass,
+not the compressed global pool or whole actor. Its read-only exports stay under
+`private/staging/assets/`; full expectations are `private/staging/expected.json`.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -270,6 +286,10 @@ build/tools-env/bin/python tests/compare_shadow_color.py \
   --exe private/disc-allied/game.exe --native build/sanitize/shadow-color-vectors \
   --expectations private/shadow-color/expected.json \
   --report private/shadow-color-sanitize-report.json
+build/tools-env/bin/python tests/compare_staging.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/staging-vectors \
+  --expectations private/staging/expected.json \
+  --report private/staging-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

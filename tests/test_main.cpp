@@ -7,6 +7,8 @@
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
 #include "render/VoxelShadow.hpp"
+#include "render/UnitStaging.hpp"
+#include "render/ShadowCache.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -167,6 +169,42 @@ int main() {
     require(shadowColors==std::vector<std::uint16_t>({65535,65535})&&shadowDepth==untouchedDepth,"shadow tie/transparency preserves both planes");
     shadowDepth[0]=32767;blitShadow(Bytes{1,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},-1,2,1,shadowColors,shadowDepth);
     require(shadowColors[0]==0x7bef&&shadowDepth[0]==32767,"shadow RGB565 half mask and depth read only");
+    Palette duplicatePalette{};duplicatePalette[4]={2,1,1};duplicatePalette[9]=duplicatePalette[4];
+    auto indexMap=stagingRemap(duplicatePalette,duplicatePalette);
+    require(indexMap[0]==0&&indexMap[9]==4&&indexMap[7]==0,"staging maps duplicate colors to first palette entry");
+    auto grown=stagingUnion({128,128,10,10},{138,138,1,1});
+    require(grown.x==128&&grown.y==128&&grown.width==12&&grown.height==12,"dirty union extra right and bottom pixel");
+    auto leftUnion=stagingUnion({128,128,10,10},{126,126,10,10});
+    require(leftUnion.width==12&&leftUnion.height==12,"left and top extension has no extra pixel");
+    auto unchanged=stagingUnion(grown,{0,0,0,1});require(unchanged.width==grown.width&&unchanged.x==grown.x,"empty part preserves dirty bounds");
+    Bytes indexed{91,92};indexMap[1]=0;
+    blitIndexed(Bytes{1,0},2,1,{0,0,2,1},{0,0},{0,0,2,1},indexMap,2,1,indexed);
+    require(indexed==Bytes({0,92}),"nonzero remapped to zero erases earlier staging pixel; source zero transparent");
+    rejects([&]{blitIndexed(Bytes{1},2,1,{},{},{},indexMap,2,1,indexed);},"invalid staging source rejected");
+    rejects([&]{stagingUnion({2147483647,0,1,1},{});},"staging union bounds reject overflow");
+    UnitStaging staged;RasterFrame part;part.rectangle={0,0,128,128,1,1};part.pixels[128*256+128]=4;
+    staged.add(part,indexMap);require(staged.pixels[128*256+128]==4&&staged.dirty.x==128&&staged.dirty.width==1,"staging original center anchor");
+    staged.clear();require(staged.dirty.width==0&&std::count(staged.pixels.begin(),staged.pixels.end(),0)==65536,"staging reset prevents prior frame trails");
+    ShadowCache cache;int builds=0;
+    auto buildShadow=[&]{RasterFrame f;f.traversal=++builds;return f;};
+    auto result=cache.draw({2},buildShadow);
+    require(result.built&&!result.bypass&&result.frame->traversal==1&&cache.size()==1&&cache.capacity()==10,"shadow miss builds then inserts and draws");
+    result=cache.draw({2,false,false,false,true,false,false},buildShadow);
+    require(!result.built&&result.frame&&builds==1,"cache hit allowed when rebuild is disabled");
+    result=cache.draw({1,false,false,false,true,false,false},buildShadow);
+    require(!result.frame&&cache.size()==1&&builds==1,"cacheable miss with build disabled does not draw");
+    result=cache.draw({-1,false,false,false,true,false,false},buildShadow);
+    require(result.built&&result.bypass&&cache.size()==1,"minus one bypass ignores build guard and preserves cache");
+    result=cache.draw({3,false,false,false,true,true,false},buildShadow);
+    require(result.bypass&&cache.size()==1,"DisableShadowCache forces direct render");
+    result=cache.draw({3,false,false,false,false,false,false},buildShadow);
+    require(result.bypass&&cache.size()==1,"absent cache forces direct render");
+    const auto beforeBuilds=builds;
+    require(!cache.draw({3,true},buildShadow).frame&&!cache.draw({3,false,true},buildShadow).frame&&!cache.draw({3,false,false,true},buildShadow).frame&&builds==beforeBuilds,"all three original shadow suppression guards precede cache lookup");
+    cache.draw({-2147483647-1},buildShadow);cache.draw({2147483647},buildShadow);
+    require(cache.keys()==std::vector<std::int32_t>({-2147483647-1,2,2147483647}),"shadow cache uses signed key ordering");
+    for(int i=0;i<20;++i)cache.draw({i},buildShadow);
+    require(cache.size()==22&&cache.capacity()==40&&cache.hotKey()==19,"shadow cache growth and hot key survive sorting");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

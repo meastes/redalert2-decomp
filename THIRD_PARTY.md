@@ -84,3 +84,9 @@ virtual environment remain local. The temporary research probe used PyCryptodome
 
 No game content was downloaded. Public reference repositories and Python build/test
 packages were the only network downloads. Nothing has been published externally.
+
+Milestone 9 also consulted that pinned redalert2-recomp snapshot's `docs/voxels.md`,
+`docs/testing.md` and `run_lift.py` for indexed staging and cache dispatch leads.
+Its MIT license and generated-game-code exclusion were rechecked. No code was
+incorporated. The readable C++ and differential fixtures were authored here from
+our independently inspected hash-pinned executable; see [STAGING.md](docs/STAGING.md).

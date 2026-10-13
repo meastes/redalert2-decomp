@@ -38,6 +38,7 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     rasterData=readRasterData(readFile(rasterFile));
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
+    stagingPalette=readPalette(store.require("temperat.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
     for(const auto& [name,value]:rules.section("Colors")) {
         const auto hsv=integers(value);
@@ -47,6 +48,9 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     rot=rules.integer("HTNK","ROT",-1);speed=rules.integer("HTNK","Speed",-1);
     const auto passiveFlag=lower(rules.get("HTNK","Passive","no"));
     passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
+    auto yes=[&](const char* key){const auto v=lower(rules.get("HTNK",key,"no"));return v=="yes"||v=="true"||v=="1";};
+    noShadow=yes("NoShadow");disableShadowCache=yes("DisableShadowCache");
+    if(yes("UseTurretShadow")||art.integer("HTNK","ShadowIndex",0)!=0)throw std::runtime_error("Alternate HTNK shadow selection requires additional recovery");
     if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
     body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");

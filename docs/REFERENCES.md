@@ -57,7 +57,15 @@ blitter. [SHADOW_COLOR.md](SHADOW_COLOR.md) records the addresses, 9,812 passing
 original/native cases and remaining staging/actor/house/cache boundaries. No
 upstream code or HD shadow treatment was incorporated.
 
-For the next actor staging/cache question, consult the same entry and original
+Milestone 9 consulted `docs/voxels.md` (Following the image onto the battlefield,
+Shadows, Cost), `run_lift.py` HD_VOXEL_PATCHES and `docs/testing.md` at the same
+pinned commit. These supplied staging/remap and cache-miss dispatch hypotheses.
+Our base binary independently established TEMPERAT.PAL, indexed flags 0, dirty
+union behavior and successful wrapper/index decisions; [STAGING.md](STAGING.md)
+records the evidence, fixture boundaries and 2,600 matching behavior cases. No
+upstream code or cache-disabling/HD patches were incorporated.
+
+For the next actor key/map-light question, consult the same entry and original
 test-design material, then verify corresponding callers and state decisions in
 our pinned base binary. Preserve [RASTER.md](RASTER.md),
 [COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.

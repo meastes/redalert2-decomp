@@ -23,6 +23,14 @@ int main(int argc,char** argv) {
     sim.drive.turret.setCurrent(0,sim.tick);r.draw(sim,true,false);const auto withoutShadow=r.pixels;
     r.draw(sim);std::size_t shadowChanges=0;for(std::size_t i=0;i<r.pixels.size();++i)shadowChanges+=r.pixels[i]!=withoutShadow[i];
     if(!r.shadowPixels||!shadowChanges)throw std::runtime_error("Original-column shadow integration regression");
+    const auto warmFrame=r.pixels;const auto buildCount=r.shadowBuilds,hitCount=r.shadowHits;
+    r.draw(sim);
+    if(r.pixels!=warmFrame||r.shadowBuilds!=buildCount||r.shadowHits!=hitCount+1)throw std::runtime_error("Warm shadow cache repeat regression");
+    // Fresh cache and bypass compare the same staged input; cross-heading pool
+    // eviction or original full-actor invalidation is not established here.
+    ra2::Renderer fresh(a,512,360);fresh.camera=r.camera;fresh.draw(sim);
+    const auto cached=fresh.pixels;fresh.draw(sim,true,true,false);
+    if(fresh.pixels!=cached||fresh.shadowBuilds!=2)throw std::runtime_error("Shadow miss/hit/bypass buffer integration regression");
     const auto redFrame=r.pixels;const auto simPosition=sim.drive.position;const auto tick=sim.tick;
     r.setPlayerColor("Gold");r.draw(sim);const auto goldFrame=r.pixels;
     r.setPlayerColor("DarkBlue");r.draw(sim);const auto blueFrame=r.pixels;

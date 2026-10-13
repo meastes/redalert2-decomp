@@ -1,5 +1,11 @@
 # Milestone 7: ordinary world-depth and unit composition
 
+[STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
+blits with bounded verified part staging and one final surface copy. Successful
+shadow wrapper/index decisions are verified; full actor keys, invalidation and
+global compressed-pool lifetime remain outside the claim. Historical limitations
+below are retained for their milestone's evidence.
+
 [SHADOW_COLOR.md](SHADOW_COLOR.md) supersedes the absent player-remap and original
 voxel-shadow limitations below. This document retains milestone 7's evidence;
 actor staging/selection, lighting sources and full cache integration remain open.
