@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
+#include "render/ShadowKeys.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -132,10 +133,12 @@ void Renderer::vehicle(const Simulation& sim) {
 
 }
 void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache) {
-    // Heading-only identity for this flat, single-frame profile. Full actor key
-    // construction/invalidation and original compressed-pool lifetime are excluded.
-    const auto result=shadowCache_.draw({voxelHeading(sim.drive.body.current(sim.tick)),false,assets_.noShadow,false,true,assets_.disableShadowCache||!useCache,true},[&]{
-        const auto pose=voxelMultiply(model,assets_.body.animation.at(sim.tick%assets_.body.animation.frames,0));
+    const auto heading=sim.drive.body.current(sim.tick);
+    const auto key=flatUnitShadowKey(bodyVoxelKey(voxelHeading(heading),0),heading);
+    // Healthy ordinary Drive: ground-relative height and Shadow_Point are zero.
+    // Shared pool, status/ramp/tilt/timer invalidation and lifecycle remain open.
+    const auto result=shadowCache_.draw({key,false,assets_.noShadow,false,true,assets_.disableShadowCache||!useCache,true},[&]{
+        const auto pose=voxelMultiply(model,assets_.body.animation.at(0,0));
         return rasterVoxelShadow(assets_.body.voxels.sections[0],pose,voxelCameraMatrix(assets_.rasterData),
                         voxelShadowOffset(assets_.rasterData,assets_.renderData.lightAngle),{staging_.pixels,256,256,{0,0}});
     });
@@ -144,7 +147,8 @@ void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useC
     const auto& shadow=*result.frame;
     const auto& b=shadow.rectangle;const auto origin=viewportOrigin();
     const auto at=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
-    const auto stats=blitShadow(shadow.pixels,256,256,{b[2],b[3],b[4],b[5]},{at.x-origin.x+b[0],at.y-origin.y+b[1]},
+    const auto placement=footShadowPlacement({at.x-origin.x+b[0],at.y-origin.y+b[1]},{0,0},true,1);
+    const auto stats=blitShadow(shadow.pixels,256,256,{b[2],b[3],b[4],b[5]},*placement,
                        {0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),renderWidth_,renderHeight_,colors_,depth_);
     shadowPixels=stats.visible;
 }

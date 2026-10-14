@@ -2,7 +2,7 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/REFERENCES.md
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -111,3 +111,12 @@ and docs/HANDOFF.md before continuing.
   one-frame HTNK only; animated actor timing is unrecovered and refused. Runtime
   shadow identity, cross-actor sharing, compressed pool/failure/eviction, lifecycle
   and full-frame parity remain open; do not silently apply lit keys to shadows.
+- Milestone 14 recovers flat Unit shadow keys and complete Foot dispatch;
+  SHADOW_KEYS.md supersedes the heading-only runtime shadow identity. Extract
+  (bodyKey >> 5) & 1023. Track/Wheel/BalloonHover retain that seed; other tested
+  metadata adds the five Shadow_Point.y-minus-16 bits before flat Drive packing.
+  Stock Crusher=yes defaults SpeedType to Track=1; its key is bodyBin<<11|bodyBin.
+  Preserve the exact predicate byte-one gate and wrapped Foot screen additions.
+  Keep runtime Track/healthy/ground-relative-height-zero only; alternate type
+  profiles are refused. Full actor prechecks, tilt/timer/ramp/status invalidation,
+  compressed pool/shared ownership/lifecycle and full-frame parity remain open.

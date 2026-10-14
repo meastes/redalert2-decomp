@@ -9,6 +9,7 @@
 #include <optional>
 
 namespace ra2 {
+int unitSpeedTypeDefault(int current,bool crusher);
 struct VehiclePart { VoxelModel voxels; Animation animation; };
 struct StaticLightAsset {
     int radius=0;

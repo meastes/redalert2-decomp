@@ -104,10 +104,21 @@ and 13 resets, including 312 selected complete buffers/crops. No upstream or
 generated code was incorporated; compressed pool, sharing/lifecycle and shadow
 identity remain open.
 
-For the next flat actor shadow-key/dispatch question, consult the same voxel/cache
-entry and relevant YRpp naming leads, then verify corresponding Foot/locomotor/type
-callers in our pinned base binary. Preserve lit/raster/staging/light/color oracles.
-Do not adopt upstream HD shadow smoothing as the original result.
+Milestone 14 consulted pinned `docs/voxels.md` (The path of one unit, Shadows,
+Cost) and LICENSE, plus the same pinned YRpp `Drawing.h` key commentary,
+`FootClass.h`, `Interfaces.h`, `LocomotionClass.h`, `ObjectTypeClass.h`,
+`TechnoTypeClass.h` and `GeneralDefinitions.h`. Exact-base Unit/Drive/Foot code
+verified seed branches, flat keys, screen offsets and eligibility; type-loader
+inspection and the actual default block establish the stock Crusher-to-Track
+branch. [SHADOW_KEYS.md](SHADOW_KEYS.md) records 2,203 matching behavior cases and
+one reset, including 129 selected masks/crops. No code was incorporated. Full
+actor/nonflat/status prechecks and shared pool/lifetime remain open.
+
+The next one-tree terrain/SHP question should consult licensed format material in
+the pinned OpenRA reference listed in THIRD_PARTY.md, plus available type/surface
+naming leads. Record exact paths, license, hypotheses and corresponding base-binary
+loader/draw evidence before incorporation. Replacement scenery/animation behavior
+is not an oracle. Preserve movement, voxel and lighting regressions.
 
 ## Recovery procedure
 

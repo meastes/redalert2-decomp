@@ -60,6 +60,10 @@ with tempfile.TemporaryDirectory(prefix='static-light-assets-',dir=build_root) a
     render('bad-cell','\n[Structures]\n'+structure(x=-1),error='valid placement cell')
     render('second-demo',one,('--light-demo',),error='Only one static light')
     assert render('voxel-cache-disabled',rules_extra='\n[HTNK]\nDisableVoxelCache=yes\n')==baseline,'Cache bypass changed cold indexed output'
+    render('balloon-type',rules_extra='\n[HTNK]\nBalloonHover=yes\n',error='Only ordinary Track HTNK')
+    render('wheel-type',rules_extra='\n[HTNK]\nSpeedType=Wheel\n',error='Only ordinary Track HTNK')
+    render('wheel-default',rules_extra='\n[HTNK]\nCrusher=no\n',error='Only ordinary Track HTNK')
+    assert render('explicit-track',rules_extra='\n[HTNK]\nCrusher=no\nSpeedType=Track\n')==baseline,'Explicit Track did not override Wheel default'
     # A valid two-frame identity HVA isolates the unrecovered animation/key gate.
     # Read the section name from a protected export, then write only this fixture.
     subprocess.run(['build/native/raster-vectors','--export',str(source),str(export)],check=True)

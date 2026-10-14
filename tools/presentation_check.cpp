@@ -95,6 +95,14 @@ int main(int argc,char** argv) {
     ra2::Renderer fresh(a,512,360);fresh.camera=r.camera;fresh.draw(sim);
     const auto cached=fresh.pixels;fresh.draw(sim,true,true,false);
     if(fresh.pixels!=cached||fresh.shadowBuilds!=2)throw std::runtime_error("Shadow miss/hit/bypass buffer integration regression");
+    auto disabledShadow=a;disabledShadow.disableShadowCache=true;
+    ra2::Renderer directShadow(disabledShadow,512,360);directShadow.camera=r.camera;
+    directShadow.draw(sim);directShadow.draw(sim);
+    if(directShadow.pixels!=cached||directShadow.shadowBuilds!=2||directShadow.shadowHits)throw std::runtime_error("Type DisableShadowCache bypass integration regression");
+    auto suppressedShadow=a;suppressedShadow.noShadow=true;
+    ra2::Renderer absentShadow(suppressedShadow,512,360);absentShadow.camera=r.camera;absentShadow.draw(sim);
+    if(absentShadow.pixels!=withoutShadow||absentShadow.shadowPixels||absentShadow.shadowBuilds)throw std::runtime_error("Type NoShadow suppression integration regression");
+    std::cout<<"Recovered flat shadow identity: warm/bypass pixels, type disabling and suppression: PASS\n";
     const auto redFrame=r.pixels;const auto simPosition=sim.drive.position;const auto tick=sim.tick;
     const auto colorBuilds=r.voxelBuilds;
     r.setPlayerColor("Gold");r.draw(sim);const auto goldFrame=r.pixels;
