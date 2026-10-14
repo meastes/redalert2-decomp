@@ -87,8 +87,9 @@ are build/import/research tools, not linked into the application. Python and its
 virtual environment remain local. The temporary research probe used PyCryptodome
 3.24.0; it is not required by the checked-in workflow or native reader.
 
-No game content was downloaded. Public reference repositories and Python build/test
-packages were the only network downloads. Nothing has been published externally.
+No game content was downloaded. Network downloads comprise public references,
+Python build/test packages and the separately recorded Windows research-host
+cnc-ddraw release below. Nothing has been published externally.
 
 Milestone 9 also consulted that pinned redalert2-recomp snapshot's `docs/voxels.md`,
 `docs/testing.md` and `run_lift.py` for indexed staging and cache dispatch leads.
@@ -152,8 +153,17 @@ game code was incorporated; no new dependency was added.
 October 14 patched-baseline preparation inspects user-supplied RTPatch packages
 as private inputs only. Pocket Soft's embedded engine and EA's deltas remain
 proprietary research material; no code was incorporated or redistributed. The
-inspector uses the existing research-only pefile dependency. cnc-ddraw README and
-MIT LICENSE were inspected as a possible Windows research-host compatibility
-tool; no release/code was downloaded, incorporated or installed by this Mac
-checkpoint. [WINDOWS_TESTING.md](docs/WINDOWS_TESTING.md) records the boundary;
-any subsequent selected release needs its own hash/config/license record.
+inspector uses the existing research-only pefile dependency. The successful private
+virtual materialization executes that supplied DLL in research-only Unicorn; no
+proprietary engine code, resources or disassembly are tracked or redistributed.
+[BASELINE_1006.md](docs/BASELINE_1006.md) records exact inputs/output and fixture
+boundaries. Authored Facing mapping/test code uses the existing pefile/Capstone/
+Unicorn tooling; no upstream code was copied or runtime dependency added.
+
+**FunkyFr3sh/cnc-ddraw v7.1.0.0**, MIT license, is used only in a private Windows
+original-game observation copy, not linked or bundled with the native game.
+https://github.com/FunkyFr3sh/cnc-ddraw/releases/tag/v7.1.0.0
+The Windows task downloaded the release archive, preserved its license and tested
+base menu/minimize/restore presentation; output is altered host presentation, not
+an original pixel oracle. [WINDOWS_TESTING.md](docs/WINDOWS_TESTING.md) records
+archive/DLL hashes, configuration and private provenance. No code was incorporated.

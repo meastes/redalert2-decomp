@@ -2,8 +2,11 @@
 
 October 14, 2026. User reports Codex installed on **mike-gaming**, original RA2
 installed at **`D:\Games\RA2`**, and a launch compatibility failure. The user
-believes official and no-CD patches have been applied; stock identity is
-unestablished. A subsequent copied YR launch succeeded, as recorded below.
+believes official and no-CD patches have been applied. Both base and YR research
+startup now work in separate copies. The base engine was transferred with explicit
+approval and exactly matches the supplied 1.006 patch output;
+[BASELINE_1006.md](BASELINE_1006.md) records that identity and scoped verification.
+YR and the entire installation are not certified pristine.
 
 The user's **Red Alert 2 Windows** task is now visible at `D:\Games\RA2`, thread
 `01a13a90-a4fa-7fb3-92b8-cbcedc276dbb`, remote host
@@ -21,7 +24,8 @@ the source installation; results will be retrieved with read_thread.
 | `gamemd.exe` | 4,813,072 | `7b8a068535d6af06845edf95ae829b113d00c02909330e16f197426cd7db94b6` |
 | `gamemd.bak.exe` | 4,813,072 | `b29c47a94d6d414fad3b53ab0f9ebcd0ce22f0a98ca2be6f0c6920c4dd7e2fe2` |
 
-These are Windows-task-reported hashes, not locally inspected executable files.
+Base `game.exe` is now locally inspected and byte-compared with supplied patch
+output. YR entries remain Windows-task-reported, not locally inspected files.
 YR's active/backup contents differ despite equal sizes; neither is certified
 pristine. The Windows patch-package hashes match both Mac supplied packages.
 `ra2.exe` was absent from that executable listing. Clean baseline and compatibility
@@ -142,12 +146,76 @@ These inputs enable safe patch preparation without a runnable original game UI;
 the preferred pristine patched output remains pending. Static analysis and isolated routine tests
 need no mounted disc. Local evidence summary: `private/patch-inspection/windows-base-ra2.json`.
 
+## Verified base startup and private transfer
+
+Working base copy:
+`D:\RA2Research\private\base-renderer-20261014-092256\ra2-copy`.
+The source lacked base `Ra2.exe`; the task copied the supplied generic `RA2MD.exe`
+byte-for-byte to that name only in private storage. Launcher SHA-256
+`4c5678a72d28a857e20386e75cc2839469ccaaaa82d4ce7180bb07ada07f1352`, 94,208 bytes;
+supplied `Ra2.lcf` selects `game.exe`. `Ra2.exe -SPEEDCONTROL` started the copied
+base engine. No launcher instructions changed. Direct-engine exit-0 observations
+and embedded handshake strings support a launcher requirement; no exact branch
+has been recovered.
+
+Native fullscreen played the intro, then the user reported black output after
+minimization. `-WIN` displayed **"This product requires a 16bit pixel depth!"**;
+the desktop was not changed. The selected **cnc-ddraw v7.1.0.0** route uses global
+`windowed=true`, `fullscreen=false`, `renderer=gdi`, 800×600, border enabled, empty
+shader and preserved game presets. Game-internal fullscreen remains enabled;
+`-WIN` is omitted. Loaded-module evidence confirms this private wrapper.
+The user observed the intro and answered **"Yes"** to menu and minimize/restore
+success. This establishes base startup/presentation, not gameplay, timing,
+original pixels or a native Windows build. UI automation stopped on user Escape.
+
+The preserved shortcut is
+`D:\RA2Research\private\base-renderer-20261014-092256\Launch base RA2.lnk`.
+Its `findings.txt` SHA-256 is
+`6771ca068b285a58b1b3646208979494a4122e365f01813830fef9d6ffd33be3`.
+Final checks reported 354 source files, zero hash changes/new files, unchanged
+source registry/backups and preserved YR copy. No Origin files are used in this
+route. No new bypass or security/driver change was made.
+
+cnc-ddraw is MIT research-host compatibility tooling, not a native dependency or
+pixel oracle. [Release v7.1.0.0](https://github.com/FunkyFr3sh/cnc-ddraw/releases/tag/v7.1.0.0):
+archive 2,688,079 bytes, locally computed SHA-256
+`0b13ab89a64c9918189b1dadd449ef6ed3cb3b7b19cabd96d8adbd95505bb908`;
+release API had no supplied asset digest. DLL 411,648 bytes, SHA-256
+`85e0f7d530dfda134793a57cb3e76b0287dcc96892ee57162dd68f47283b03a9`.
+License/download record:
+`D:\RA2Research\private\cnc-ddraw-7.1-20261014-092132`.
+Runtime/config hashes are in `research-runtime-final.csv` beside the working copy.
+
+`D:\RA2Research\private\baseline-20261014-094604` records 18 stable base asset/
+config candidates. `base-assets.csv` SHA-256:
+`86ce84ecd957f53ff8633f17730eb8bc48dc6f7bd98230a7ae1c04efddafa6dd`;
+findings SHA-256:
+`902fefccb36979da40846e082da2624250fc99cb1c5e520e57d00293016cb38b`.
+Windows inspected the official DLL statically; it did not execute the patch.
+Effective archive/loose-member precedence remains unverified.
+
+The user confirmed Z: maps to Ivalice `/Volumes/Lesalia`. After a fresh shared
+identity-marker check, explicit user approval authorized copying only base engine
+to `Z:\Code\redalert2-native\private\windows-baseline-20261014\game.exe`.
+Reparse/overwrite/hash/stability checks passed. Receipt
+`D:\RA2Research\private\game-exe-transfer-20261014-100539.json`, SHA-256
+`3064bf7a378819874ef1fdad2a82118a14b894d4d8588e9d4bd6bb06fc0e9242`,
+reports stable source metadata and matching destination. No additional proprietary
+payload was transferred; Mac metadata was distilled from the task's report.
+
+The supplied Mac patch output is byte-identical to the copied engine. Eleven
+output archive/map hashes/sizes match Windows metadata. This corrects an assumption
+that the base engine itself must contain no-CD edits; launcher/wrapper/entire-install
+provenance remains separate. BASELINE_1006.md records isolated patched Facing
+verification and remaining migration; startup success is not that oracle evidence.
+
 ## Current no-CD research policy
 
 The user explicitly directs **existing supplied no-CD versions** for Windows
 testing. Use fresh isolated copies, preserve all installations/backups and the
 working YR copy, and pin launcher/engine/asset/configuration hashes. Base RA2 is
-first; the installed base engine's earlier direct exit-0 probe remains unresolved.
+first; the earlier direct exit-0 limitation is superseded by the supplied-launcher
+working route above.
 An existing legitimate alternative installation may be inventoried read-only for
 its launcher/engine provenance. No new bypass or replacement game download is
 needed or authorized by this policy, and no driver/security changes are needed.
@@ -255,7 +323,8 @@ Then use a fresh research copy for one change at a time, keeping source hashes i
 presentation compatibility tool**, not our native renderer or an original pixel
 oracle. Its upstream README lists RA2 and describes black-screen/display fixes;
 its [LICENSE](https://github.com/FunkyFr3sh/cnc-ddraw/blob/master/LICENSE) was inspected
-as MIT on October 14. No release was downloaded, installed, pinned or tested here.
+as MIT on October 14. It was initially a static lead; the later Windows research
+copy pins and tests v7.1.0.0 above. Nothing is installed in the native app/source game.
 If selected after diagnosis, pin the actual release/hash and configuration, preserve
 its license, and disclose altered presentation/input/timing in observations.
 It does not establish a remedy for an unidentified launch failure. Avoid gameplay
