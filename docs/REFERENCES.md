@@ -226,6 +226,18 @@ full actor/frame, nonflat branches, lifetime and runtime promotion remain exclud
 
 ## Recovery procedure
 
+Static-source migration revisited the same pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield, Units flashed), `docs/testing.md` and
+LICENSE, plus pinned YRpp `LightSourceClass.h`, `GameOptionsClass.h`,
+`BuildingClass.h` and `BuildingTypeClass.h` for source/detail/foundation vocabulary.
+Hypothesis: map actual source operations, cell installation and building virtual
+dispatch, then execute the retained immediate domain. No verified static-source
+formula was supplied by the recomp. Independent operand/byte/constant/RTTI checks
+cover 15 ranges / 851 instructions; [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md)
+records 2,574 fresh matching results per engine, scoped audits and both sanitizer
+replays. No upstream/header/generated code was reused. Deferred updates, original
+heap/converter/actor lifetime, full frame and runtime promotion remain excluded.
+
 Ordinary map-light migration revisited the same pinned recomp `docs/voxels.md`
 (Following the image onto the battlefield, Units flashed), `docs/testing.md` and
 LICENSE. Hypothesis: locate ordinary numeric/cell inputs and the actual visible-alpha
