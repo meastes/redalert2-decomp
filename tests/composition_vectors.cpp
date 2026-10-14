@@ -27,7 +27,8 @@ int main(int argc,char** argv) {
             else {std::filesystem::create_directories(dir);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(data.ptr()),std::streamsize(data.size));if(!f)throw std::runtime_error("Research export failed");}
         }return 0;
     }
-    const auto raster=ra2::readRasterData(ra2::readFile("private/derived/raster-data.bin"));const auto render=ra2::readRenderData(ra2::readFile("private/derived/render-data.bin"));const auto scale=ra2::worldHeightScale(raster,render);
+    if(argc!=1&&argc!=3)throw std::runtime_error("Usage: composition-vectors [RASTER_DATA RENDER_DATA]");
+    const auto raster=ra2::readRasterData(ra2::readFile(argc==3?argv[1]:"private/derived/raster-data.bin"));const auto render=ra2::readRenderData(ra2::readFile(argc==3?argv[2]:"private/derived/render-data.bin"));const auto scale=ra2::worldHeightScale(raster,render);
     std::string op;
     while(std::cin>>op) {
         if(op=="P"){ra2::Coord c;std::cin>>c.x>>c.y>>c.z;auto p=ra2::worldPixels(scale,c);std::cout<<p.x<<' '<<p.y;}

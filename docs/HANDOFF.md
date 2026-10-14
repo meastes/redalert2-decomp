@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 voxel raster profile verified; milestone 19 retained
+# Handoff — supplied 1.006 composition profile verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -16,7 +16,7 @@ Read [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.
 ## Current baseline transition
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
-Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`) and voxel loader/pose/raster.**
+Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`) and world/TMP/unit composition.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -125,7 +125,42 @@ are rechecked; 182 source candidates, Python syntax, Markdown links and diff che
 pass. Source installations/Outpost 2 are untouched. No original-game observation
 or runtime promotion occurred.
 
-Next migrate composition and remaining rendering/lifecycle profiles, re-run retained
+[COMPOSITION_1006.md](COMPOSITION_1006.md) records **424 fresh original/native
+results per engine**, including 256 projections, 40 part orders, eight healthy flat
+depths, 96 complete clipped unit color/depth surfaces and 24 complete TMP surfaces.
+Both ASan/UBSan replays pass. Native algorithms are unchanged. Independent byte/
+operand, 10 data-range and actual RTTI/slot checks cover 34 ranges / 4,255 instructions.
+No opcode change was found in those ranges; unexecuted branch parity is unclaimed.
+
+523 callable roots, 41 isolated blocks and 17 flat-fixture roots per engine audit
+caller/ESP/register/input/write boundaries. The latter include nine setup calls.
+Successful alpha allocation has canaries; actual surface locks restore their counts.
+Lazy TMP scratch bounds follow inspected loops, including the interior span-table
+pointer. These are scoped original-fixture audits, not ordered native/original
+writes, full actor arenas or lifetime/frame parity. Flat depth has a local inspected
+movement-fixture subclass; descendant rendering oracles retain disc-only defaults.
+
+Profile expectations/receipts/assets remain under the `composition/` subfolders of
+`private/migration/allied-disc/` and `private/migration/supplied-ra2-1006/`.
+Fresh execution refuses existing receipts; replay checks source/mapping/data/asset/
+engine identities and the expectation fingerprint, and cannot replace original
+evidence. Nine synthetic guards pass. The runner accepts explicit raster/render
+paths while preserving its no-argument mode. Runtime/data gates and source inputs
+remain unchanged. Mapping evidence is `private/patch-inspection/composition-1006-mapping.json`.
+
+Fresh affected **disc** regressions pass in
+`private/migration/disc-composition-regressions/`: 9,812 shadow/color, 2,603 staging,
+3,257 unit-light, 4,743 lit-cache, 2,204 shadow-key, 420 scenery, 808 props and
+1,128 terrain-type results, including reset/protocol results. These preserve
+historical outputs and re-execute descendant fixtures with their disc-only gates.
+README now points their sanitizer replay commands to these current expectations.
+Native/sanitizer checks, import/preparation, owned light/scenery checks and both
+170-frame SDL regressions pass. Source/receipt/native identities and all 424
+cross-engine outputs agree; 187 source candidates, syntax, links, arm64 and diff
+checks pass. Unaffected suites retain their earlier checkpoint evidence. No source
+installation, media, Outpost 2, Windows task or system configuration changed.
+
+Next migrate remaining shadow/light/cache/scenery/occupation/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -285,7 +320,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: finish patched profile/data migration**, beginning with
-composition/light/cache/scenery/occupation/lifecycle profiles,
+shadow/color/staging/light/cache/scenery/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
