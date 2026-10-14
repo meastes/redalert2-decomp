@@ -13,6 +13,7 @@
 #include "render/UnitStaging.hpp"
 #include "render/ShadowCache.hpp"
 #include "render/VoxelCache.hpp"
+#include "render/Scenery.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -55,6 +56,7 @@ public:
     std::vector<std::uint32_t> pixels;
     std::size_t terrainRejections=0,vehiclePixels=0;
     std::size_t shadowPixels=0;
+    std::size_t treePixels=0,treeShadowPixels=0; // Cached static viewport layer.
     std::size_t shadowBuilds=0,shadowHits=0;
     std::size_t voxelBuilds=0,voxelHits=0;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
@@ -71,6 +73,7 @@ public:
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);
+    bool centerTree(std::size_t index); // Host camera inspection of recorded scenery.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     bool hitTank(const Simulation& sim,double x,double y) const;
     void writePpm(const std::filesystem::path& path) const;

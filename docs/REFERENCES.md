@@ -114,11 +114,21 @@ branch. [SHADOW_KEYS.md](SHADOW_KEYS.md) records 2,203 matching behavior cases a
 one reset, including 129 selected masks/crops. No code was incorporated. Full
 actor/nonflat/status prechecks and shared pool/lifetime remain open.
 
-The next one-tree terrain/SHP question should consult licensed format material in
-the pinned OpenRA reference listed in THIRD_PARTY.md, plus available type/surface
-naming leads. Record exact paths, license, hypotheses and corresponding base-binary
-loader/draw evidence before incorporation. Replacement scenery/animation behavior
-is not an oracle. Preserve movement, voxel and lighting regressions.
+Milestone 15 consulted OpenRA `e7e9e4ad270221d7fb9725b348c75504d48c1ebd`,
+`OpenRA.Mods.Common/SpriteLoaders/ShpTSLoader.cs`,
+`OpenRA.Mods.Common/FileFormats/RLEZerosCompression.cs` and COPYING.
+Its frame/header/zero-run interpretation supplies the bounded SHP reader as an
+attributed GPL-3.0-or-later adaptation. Even export padding and replacement
+rendering are excluded. The same pinned YRpp `TerrainClass.h`, `TerrainTypeClass.h`,
+`ObjectClass.h`, `ObjectTypeClass.h`, `FileFormats/SHP.h` and `Surface.h` supplied
+type/image/draw signature hypotheses only; no header code was incorporated.
+Exact-base Terrain/type/image callers and complete SHP/BSurface/RLE/LightConvert
+routines establish crop placement, ordinary cell palette/light selection,
+compressed row phase and color/depth writes. [SCENERY.md](SCENERY.md) records
+addresses, 420 matching results and the remaining actor/order/lifecycle boundaries.
+No generated game code was incorporated. Preserve movement, voxel and lighting
+regressions when extending to other stock nonanimated trees; verify each type/image
+decision in this base binary before enabling it.
 
 ## Recovery procedure
 

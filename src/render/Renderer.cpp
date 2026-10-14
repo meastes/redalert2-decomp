@@ -77,6 +77,12 @@ Position Renderer::unproject(double x,double y,double z) const {
 void Renderer::center(const Simulation& sim) {
     const auto p=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});camera.x=p.x;camera.y=p.y;
 }
+bool Renderer::centerTree(std::size_t index) {
+    if(assets_.trees.empty())return false;
+    const auto [x,y]=assets_.trees[index%assets_.trees.size()];
+    const auto p=worldPixels(heightScale_,{x*256+128,y*256+128,assets_.cell(x,y)->z*104});
+    camera.x=p.x;camera.y=p.y;return true;
+}
 void Renderer::terrain() {
     renderWidth_=int(std::ceil(width/camera.zoom));renderHeight_=int(std::ceil(height/camera.zoom));
     if(renderWidth_<1||renderHeight_<1||renderWidth_>4096||renderHeight_>4096)throw std::runtime_error("Invalid logical viewport");
@@ -100,6 +106,23 @@ void Renderer::terrain() {
             if((tile.coverage[source]&2)&&tile.extraDepth[source]<32) {
                 const auto index=tile.extraPixels[source];
                 terrainPixel(index,tile.extraDepth[source],base,palette[index],ground_[dest],groundDepth_[dest]);
+            }
+        }
+    }
+    treePixels=treeShadowPixels=0;
+    if(assets_.tree) {
+        auto trees=assets_.trees;
+        std::stable_sort(trees.begin(),trees.end(),[](auto a,auto b){return a.first+a.second<b.first+b.second;});
+        // Host static-layer scheduling/storage. Original actor visibility,
+        // redraw queues, cross-actor ordering and lifecycle remain unrecovered.
+        for(const auto& [x,y]:trees) {
+            const auto& cell=*assets_.cell(x,y);const auto& light=lightingAt(cell);
+            const auto location=worldPixels(heightScale_,{x*256+128,y*256+128,cell.z*104});
+            const auto inputs=treeDrawInputs(int(assets_.tree->frames.size()),heightPixels(heightScale_,cell.z*104),std::int16_t(light.terrain));
+            for(std::size_t i=0;i<inputs.size();++i) {
+                const auto stats=blitTreeFrame(*assets_.tree,inputs[i],{location.x-origin.x,location.y-origin.y},{0,0,renderWidth_,renderHeight_},
+                    terrainPalettes(light.tint),renderWidth_,renderHeight_,ground_,groundDepth_,groundAlpha_);
+                (i?treeShadowPixels:treePixels)+=stats.visible;
             }
         }
     }

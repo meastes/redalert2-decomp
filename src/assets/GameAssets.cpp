@@ -102,7 +102,24 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         if(c.sub>=tiles.at(c.tile).size() || tiles.at(c.tile)[c.sub].pixels.empty()) throw std::runtime_error("Missing map sub-tile");
         cellIndex.emplace(std::pair{c.x,c.y},i);
     }
-    // Omitted original objects are conservative route exclusions, not simulated actors.
+    // One bounded healthy static type. INI/type/image/actor initialization is
+    // deliberately guarded; omitted scenery still uses conservative exclusions.
+    for(const auto& [key,value]:source.section("Terrain"))if(lower(value)=="tree01") {
+        const int n=std::stoi(key),x=n%1000,y=n/1000;
+        if(!cell(x,y))throw std::runtime_error("TREE01 outside prepared map cells");
+        trees.emplace_back(x,y);
+    }
+    if(!trees.empty()) {
+        auto flag=[&](const char* section,const char* key){const auto v=lower(rules.get(section,key,"no"));return v=="yes"||v=="true"||v=="1";};
+        if(!source.section("TREE01").empty()||flag("TREE01","IsAnimated")||flag("TREE01","SpawnsTiberium")||flag("TREE01","IsVeinhole")||
+           rules.integer("TREE01","Strength",rules.integer("General","TreeStrength",-1))<2||
+           lower(art.get("TREE01","Theater"))!="yes"||art.get("TREE01","Foundation")!="1x1"||
+           lower(rules.get("TREE01","Image","TREE01"))!="tree01"||!art.get("TREE01","Image").empty())
+            throw std::runtime_error("Only stock static ordinary TREE01 is recovered");
+        tree=readShp(store.require("tree01.tem"));
+        if(tree->frames.size()!=2)throw std::runtime_error("Animated/damaged TREE01 images require additional recovery");
+    }
+    // Original object locations are conservative route exclusions, not simulated actors.
     for(const char* section:{"Terrain","Structures","Units","Infantry"}) for(const auto& [k,v]:source.section(section)) {
         int x=0,y=0;
         if(std::string(section)=="Terrain") {int n=std::stoi(k);x=n%1000;y=n/1000;}

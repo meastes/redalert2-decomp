@@ -16,6 +16,10 @@ user's fingerprinted executable only by the optional local research harness.
   informed HVA translation scaling and axis interpretation. Treat these portions
   as GPL-covered adaptations; preserve this attribution and LICENSE. No OpenRA
   simulation or mod is linked. Its rendering/movement behavior is not an oracle.
+  Milestone 15 additionally used `OpenRA.Mods.Common/SpriteLoaders/ShpTSLoader.cs`
+  and `OpenRA.Mods.Common/FileFormats/RLEZerosCompression.cs` for the bounded
+  format-3 SHP reader in `src/assets/Shp.cpp/.hpp`, under the same GPL attribution.
+  Exact cropped sizes are retained; no OpenRA export padding or renderer is used.
   The public MIX RSA modulus is format metadata, not a private cryptographic key.
 - **Phobos-developers/YRpp**, commit
   `b22f1860dd7b100cad57123d4ca5d459b9020d88`:
@@ -112,3 +116,10 @@ from Techno/Foot/ObjectType/Locomotion/Drawing/GeneralDefinitions declarations.
 No upstream authored/generated or unlicensed header code was incorporated; exact
 base-binary oracles established implemented behavior. See
 [VOXEL_CACHE.md](docs/VOXEL_CACHE.md) and [SHADOW_KEYS.md](docs/SHADOW_KEYS.md).
+
+Milestone 15 consulted pinned YRpp `TerrainClass.h`, `TerrainTypeClass.h`,
+`ObjectClass.h`, `ObjectTypeClass.h`, `FileFormats/SHP.h` and `Surface.h` for naming,
+layout and signature leads only. No unlicensed header or generated game code was
+incorporated. Drawing operations were independently recovered and verified against
+the exact base binary; the separately attributed OpenRA format adaptation is listed
+above. See [SCENERY.md](docs/SCENERY.md).

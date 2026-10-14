@@ -2,7 +2,8 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/REFERENCES.md
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -120,3 +121,13 @@ and docs/HANDOFF.md before continuing.
   Keep runtime Track/healthy/ground-relative-height-zero only; alternate type
   profiles are refused. Full actor prechecks, tilt/timer/ramp/status invalidation,
   compressed pool/shared ownership/lifecycle and full-frame parity remain open.
+- Milestone 15 recovers healthy static TREE01 inputs and compressed SHP body/shadow
+  draws; SCENERY.md supersedes the blanket omission of scenery. Preserve exact
+  cropped dimensions, canvas half 77, bounded terminal transparent padding,
+  cell converter +0x34 and signed terrain brightness +0x10C. Both shapes require
+  strict depth less-than and write depth. Body uses original crop-height gradient
+  phase even when bottom clipped; shadow depth decrements each row and halves
+  RGB565 with 0x7BEF. Keep ordinary two-frame/healthy/nonanimated type guards.
+  Static-layer ordering/storage, elevation placement, visibility and T camera
+  controls are adapters. Other scenery, original occupation, actor lifecycle and
+  whole-frame parity remain open. OpenRA format adaptation requires its notices.

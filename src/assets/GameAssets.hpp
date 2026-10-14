@@ -5,6 +5,7 @@
 #include "assets/MovementData.hpp"
 #include "assets/RenderData.hpp"
 #include "assets/RasterData.hpp"
+#include "assets/Shp.hpp"
 #include <set>
 #include <optional>
 
@@ -38,6 +39,8 @@ public:
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;
+    std::optional<ShpImage> tree; // One healthy static TREE01 type; other scenery omitted.
+    std::vector<std::pair<int,int>> trees;
     GameAssets(const std::filesystem::path& root,const std::string& mapFile,
                const std::filesystem::path& directionFile="private/derived/direction-data.bin",
                const std::filesystem::path& renderFile="private/derived/render-data.bin",
