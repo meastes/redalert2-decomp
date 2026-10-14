@@ -139,6 +139,29 @@ int main(int argc,char** argv) {
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
     if(a.sceneryImages.size()!=30||a.scenery.size()!=565||a.sceneryImages.at("tree01").width!=155||a.sceneryImages.at("tree01").height!=155)throw std::runtime_error("Stock static terrain assets/map regression");
+    if(a.sceneryOccupation.members.size()!=565||a.sceneryOccupation.cells.size()!=a.map.cells.size())
+        throw std::runtime_error("Prepared ordinary scenery occupation count regression");
+    for(std::size_t i=0;i<a.scenery.size();++i) {
+        const auto& placement=a.scenery[i];const auto& actor=a.sceneryOccupation.members.at(int(i));
+        const auto& cell=a.sceneryOccupation.cells.at({std::int16_t(placement.x),std::int16_t(placement.y)});
+        if(actor.state.onMap!=1||actor.state.needsRedraw!=1||actor.state.limbo||actor.next!=-1||cell.head!=int(i)||
+           cell.flags!=((actor.type.temperate&7)<<2)||cell.alternateHead!=-1)
+            throw std::runtime_error("Prepared scenery membership/occupation regression");
+        if(!a.occupied.contains({placement.x,placement.y}))throw std::runtime_error("Conservative scenery clearance disappeared");
+    }
+    auto occupation=a.sceneryOccupation;const auto initialCells=occupation.cells;
+    for(std::size_t i=0;i<a.scenery.size();++i)if(!occupation.mark(int(i),0)||occupation.mark(int(i),0))
+        throw std::runtime_error("Native scenery remove/idempotence regression");
+    for(const auto& [point,cell]:occupation.cells)if(cell.flags||cell.head!=-1||cell.alternateHead!=-1)
+        throw std::runtime_error("Native scenery removal left cell state");
+    for(std::size_t i=0;i<a.scenery.size();++i)if(!occupation.mark(int(i),1)||occupation.mark(int(i),1))
+        throw std::runtime_error("Native scenery restore/idempotence regression");
+    for(const auto& [point,cell]:occupation.cells) {
+        const auto& old=initialCells.at(point);
+        if(cell.flags!=old.flags||cell.head!=old.head||cell.alternateHead!=old.alternateHead)
+            throw std::runtime_error("Native scenery restore changed cell state");
+    }
+    std::cout<<"Prepared 565 scenery members: original occupation inputs, remove/restore and conservative clearance PASS (native integration)\n";
     auto noTrees=a;noTrees.sceneryImages.clear();noTrees.scenery.clear();
     ra2::Renderer scenery(a,512,360),emptyScenery(noTrees,512,360);scenery.camera.zoom=emptyScenery.camera.zoom=2;
     if(!scenery.centerScenery(0)||emptyScenery.centerScenery(0))throw std::runtime_error("Scenery camera inspection regression");

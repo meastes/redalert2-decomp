@@ -148,6 +148,17 @@ ordinary prop draw. [PROPS.md](PROPS.md) records 808 matching results, actual ra
 blitter identities and fixture boundaries. The existing attributed GPL format
 adaptation includes raw format 1; no YRpp/generated game code was incorporated.
 
+Milestone 18 consulted the same pinned YRpp `ObjectClass.h`, `ObjectTypeClass.h`,
+`TerrainTypeClass.h` and `CellClass.h` for Mark, foundation, occupation and linked
+cell vocabulary. Exact base Terrain/Object/Map/Cell routines independently
+established signed word coordinates, theater masks, repeated byte stores,
+non-reference-counted removal, the head-next insertion guard and complete ordinary
+Mark/redraw decisions. [OCCUPATION.md](OCCUPATION.md) records 13,472 matching results,
+ordered-write/arena/stack audits and supplied services. No unlicensed header or
+generated game code was incorporated. The recomp/tooling references do not
+provide a stock occupation oracle; original scheduling/lifecycle and locomotor
+clearance remain outside the claim.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

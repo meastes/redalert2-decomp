@@ -8,6 +8,14 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 18 prepares **original occupation and cell membership for 565 scenery
+placements**. **13,472 new original/native results pass**, including complete
+ordinary Object/Terrain Mark decisions, ordered cell/member writes, signed
+coordinates and all supported map placements. `ra2-inspect` reports these states.
+Route exclusions remain conservative; locomotor clearance/pathfinding, global
+scheduling and complete actor lifecycle remain open. See
+[occupation evidence and boundaries](docs/OCCUPATION.md).
+
 Milestone 17 renders **565 ordinary scenery placements across 30 map types**:
 531 trees plus 34 signs, traffic lights, headstones and a pole. All **23 supplied
 ordinary prop images** are checked against original draws, including SIGN03..06
@@ -192,7 +200,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–17 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–18 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -314,6 +322,8 @@ build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_occupation.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -414,6 +424,14 @@ records are isolation fixtures. Original occupation, actor scheduling/lifecycle,
 file-loader ownership and whole-frame parity remain excluded. Exports/expectations
 stay under `private/props/`; see [PROPS.md](docs/PROPS.md).
 
+The occupation suite compares 13,472 complete Terrain mask, Cell membership and
+Object/Terrain Mark results, including ordered writes/services, arena canaries,
+caller stack and callee-saved registers. All 51 supported type inputs and 565 map
+placements are exercised. Flat ground/visibility/redraw/lookup services and 1x1
+foundation assignment are supplied; global scheduling, complete lifecycle and
+locomotor clearance remain open. Expectations and exports stay under ignored
+`private/occupation/`; see [OCCUPATION.md](docs/OCCUPATION.md).
+
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
 build/tools-env/bin/cmake -S . -B build/sanitize \
@@ -472,6 +490,10 @@ build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
   --expectations private/props/expected.json \
   --report private/props-sanitize-report.json
+build/tools-env/bin/python tests/compare_occupation.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
+  --expectations private/occupation/expected.json \
+  --report private/occupation-sanitize-report.json
 python3 tools/audit_source.py
 ```
 
