@@ -105,3 +105,10 @@ The existing license/no-incorporation boundaries apply: no upstream authored or
 generated code was reused, and no YR behavior was assumed to be base behavior.
 Source operations and terrain decisions were independently recovered against
 our hash-pinned disc executable; see [STATIC_LIGHT.md](docs/STATIC_LIGHT.md).
+
+Milestones 13/14 consulted the same pinned redalert2-recomp `docs/voxels.md`
+and LICENSE for lit/shadow cache leads. YRpp supplied type/key/interface naming
+from Techno/Foot/ObjectType/Locomotion/Drawing/GeneralDefinitions declarations.
+No upstream authored/generated or unlicensed header code was incorporated; exact
+base-binary oracles established implemented behavior. See
+[VOXEL_CACHE.md](docs/VOXEL_CACHE.md) and [SHADOW_KEYS.md](docs/SHADOW_KEYS.md).

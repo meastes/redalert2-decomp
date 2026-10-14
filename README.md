@@ -8,6 +8,13 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 14 recovers **flat Unit shadow keys and Foot shadow dispatch**.
+**2,203 new original/native behavior cases pass** (2,204 protocol results),
+including 129 complete selected masks/crops. The stock Rhino's Track branch is
+verified through its Crusher-dependent type default. Nonflat/status branches,
+shared pool/lifecycle and whole-frame parity remain open. See
+[shadow key evidence](docs/SHADOW_KEYS.md).
+
 Milestone 13 replaces the matrix-based lit-part cache with **original actor keys
 and successful cache reuse**. **4,730 new original/native behavior cases pass**
 (4,743 protocol results), including 312 complete selected voxel buffers and crops.
@@ -43,7 +50,7 @@ then makes one final world blit. **2,600 new original/native behavior cases pass
 including 128 complete staged unit/shadow/world surfaces and 1,686 successful
 shadow wrapper/cache decisions (plus three test-protocol resets). The theater
 palette remap, dirty bounds, source-zero transparency and shadow miss/hit/bypass
-flow are recovered; milestone 13 extends lit actor keys; shadow identity and global pool lifetime remain open.
+flow are recovered; milestones 13/14 extend flat lit/shadow keys; shared pool lifetime remains open.
 
 Milestone 8 adds original occupied-column shadows and player ColorScheme ramps:
 **9,812 original/native cases pass**, including complete shadow masks and clipped
@@ -159,7 +166,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–13 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–14 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -272,6 +279,8 @@ build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_shadow_keys.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -322,7 +331,7 @@ installation uses a null converter, factory construction uses a recorder and red
 is record-only. INI parsing, full actors, house association, converter pixels/lifetime
 and deferred updates are excluded. Research copies/expectations stay ignored under
 `private/static-light/`. [STATIC_LIGHT.md](docs/STATIC_LIGHT.md) records the boundaries.
-`./test.command --data-dir ...` also runs 15 temporary map/CLI checks and SDL light
+`./test.command --data-dir ...` also runs 19 temporary map/CLI checks and SDL light
 toggles. The temporary maps/rules are outside the supplied installation and removed
 after the checks; native integration comparisons do not establish original pixels.
 The unit-light suite executes the actual rules numeric block, coordinate getter,
@@ -342,6 +351,14 @@ failure/eviction, runtime shadow identity and full-frame parity are excluded.
 Research/expectations stay under `private/voxel-cache/`; protected owned exports
 reuse `private/staging/assets/`. Animated HTNK is explicitly refused until its
 actor animation/key timing is recovered.
+The shadow-key suite runs actual Unit seed/type-default blocks, the complete flat
+Drive shadow matrix and complete Foot forwarding. Its 2,203 behavior cases include
+all seed branches with supplied metadata, 129 selected masks/crops and four Foot
+calls through the real flat Drive predicate/point. Virtual point/map/actor-height
+services and logical snapshot identities isolate the boundary. Stock HTNK defaults
+to Track because Crusher=yes; other runtime type profiles are refused. Full actor
+prechecks, nonflat/status invalidation, shared pool and full-frame parity remain
+excluded. Research/expectations stay under `private/shadow-keys/`.
 The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
@@ -391,6 +408,10 @@ build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
   --expectations private/voxel-cache/expected.json \
   --report private/voxel-cache-sanitize-report.json
+build/tools-env/bin/python tests/compare_shadow_keys.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/shadow-key-vectors \
+  --expectations private/shadow-keys/expected.json \
+  --report private/shadow-key-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

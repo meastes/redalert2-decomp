@@ -1,5 +1,9 @@
 # Milestone 8: voxel shadows and player ColorScheme remapping
 
+[SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only shadow identity for
+the healthy flat stock Track Rhino and verifies Foot dispatch. Shared ownership,
+nonflat/status invalidation, lifecycle and full-frame parity remain open.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.

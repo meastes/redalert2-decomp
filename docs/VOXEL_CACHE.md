@@ -1,5 +1,9 @@
 # Milestone 13: ordinary lit voxel keys and successful cache reuse
 
+[SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only shadow identity for
+the healthy flat stock Track Rhino and verifies Foot dispatch. Shared ownership,
+nonflat/status invalidation, lifecycle and full-frame parity remain open.
+
 October 14, 2026. Baseline: `311d65e` (milestone 12). Tested on Ivalice,
 Apple Silicon macOS. Allied-disc GAME.EXE, embedded version `1.08`, image
 base `0x400000`, SHA-256:

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/Archive.hpp"
 #include "assets/Formats.hpp"
+#include "assets/GameAssets.hpp"
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
@@ -13,6 +14,7 @@
 #include "render/UnitStaging.hpp"
 #include "render/ShadowCache.hpp"
 #include "render/VoxelCache.hpp"
+#include "render/ShadowKeys.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -276,6 +278,18 @@ int main() {
     litCache.draw({2},buildLit);require(litCache.capacity()==10&&litCache.hotKey()==2,"lit capacity ten retains hot selection");
     litCache.draw({16},buildLit);
     require(litCache.capacity()==20&&litCache.size()==11&&!litCache.hotKey()&&!litCache.sorted(),"lit successful growth doubles capacity and clears hot entry");
+    require(flatUnitShadowKey(0,0)==0&&flatUnitShadowKey(992,63488)==63519,"Track flat shadow identity differs from lit keys");
+    require(flatUnitShadowKey(992,63488)==flatUnitShadowKey(1023,63488),"shadow seed drops body animation frame bits");
+    require(flatUnitShadowKey(0,0,16,0)==0&&flatUnitShadowKey(0,0,-16,0)==0,"general shadow point packs five wrapped bits after subtracting sixteen");
+    require(flatUnitShadowKey(-1,0)==2095104,"shadow key recovers actual ten-bit body seed rather than propagating lit invalidation");
+    require(flatUnitShadowKey(0,1023)==0&&flatUnitShadowKey(0,1024)==1,"shadow matrix preserves visual heading ties");
+    require(flatUnitShadowKey(32,2048,15,2)==2049&&flatUnitShadowKey(32,2048,15,0,true)==2049,"Wheel and BalloonHover take direct shadow seed branch");
+    require(unitSpeedTypeDefault(-1,true)==1&&unitSpeedTypeDefault(-1,false)==2&&unitSpeedTypeDefault(3,true)==3,"Unit default selects Track for Crusher or Wheel otherwise, preserving explicit type");
+    auto placement=footShadowPlacement({10,-10},{-3,4},true,1);
+    require(placement&&placement->x==7&&placement->y==-6,"Foot adds the locomotor shadow screen offset");
+    placement=footShadowPlacement({2147483647,-2147483647-1},{1,-1},true,1);
+    require(placement&&placement->x==-2147483647-1&&placement->y==2147483647,"Foot screen location wraps at thirty-two bits");
+    require(!footShadowPlacement({},{},false,1)&&!footShadowPlacement({},{},true,0)&&!footShadowPlacement({},{},true,2),"Foot requires locomotor and exact predicate byte one");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

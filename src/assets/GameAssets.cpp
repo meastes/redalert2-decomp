@@ -6,6 +6,7 @@
 #include <limits>
 
 namespace ra2 {
+int unitSpeedTypeDefault(int current,bool crusher) {return current==-1?(crusher?1:2):current;}
 static std::string packedSection(const Ini& ini,const std::string& name) {
     std::map<int,std::string> rows;for(const auto& [k,v]:ini.section(name)) rows.emplace(std::stoi(k),v);
     std::string all;for(const auto& [k,v]:rows) all+=v;return all;
@@ -72,6 +73,10 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
     auto yes=[&](const char* key){const auto v=lower(rules.get("HTNK",key,"no"));return v=="yes"||v=="true"||v=="1";};
     noShadow=yes("NoShadow");disableShadowCache=yes("DisableShadowCache");disableVoxelCache=yes("DisableVoxelCache");
+    const auto speedType=lower(rules.get("HTNK","SpeedType"));
+    if(yes("BalloonHover")||(!speedType.empty()&&speedType!="track")||
+       (speedType.empty()&&unitSpeedTypeDefault(-1,yes("Crusher"))!=1))
+        throw std::runtime_error("Only ordinary Track HTNK shadow/type profile is recovered");
     if(yes("UseTurretShadow")||art.integer("HTNK","ShadowIndex",0)!=0)throw std::runtime_error("Alternate HTNK shadow selection requires additional recovery");
     if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
