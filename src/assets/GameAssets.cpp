@@ -71,11 +71,12 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     const auto passiveFlag=lower(rules.get("HTNK","Passive","no"));
     passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
     auto yes=[&](const char* key){const auto v=lower(rules.get("HTNK",key,"no"));return v=="yes"||v=="true"||v=="1";};
-    noShadow=yes("NoShadow");disableShadowCache=yes("DisableShadowCache");
+    noShadow=yes("NoShadow");disableShadowCache=yes("DisableShadowCache");disableVoxelCache=yes("DisableVoxelCache");
     if(yes("UseTurretShadow")||art.integer("HTNK","ShadowIndex",0)!=0)throw std::runtime_error("Alternate HTNK shadow selection requires additional recovery");
     if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
     body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");
+    for(const auto* part:{&body,&turret,&barrel})if(part->animation.frames!=1)throw std::runtime_error("Animated HTNK actor frame/key timing requires additional recovery");
     for(const auto* part:{&body,&turret,&barrel})for(const auto& section:part->voxels.sections) {
         if(section.normalType<1||section.normalType>4)throw std::runtime_error("Unsupported voxel normal type");
         for(const auto& voxel:section.voxels)if(voxel.normal>=renderData.normals[section.normalType].size()&&voxel.normal<253)

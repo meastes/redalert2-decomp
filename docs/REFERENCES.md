@@ -94,12 +94,20 @@ neutral ordinary converter tint, its affected mask and complete palette tables.
 house initialization/lifetime and full actor boundaries. No upstream/generated
 code was incorporated.
 
-For the next actor cache-key/invalidation question, consult the same entry and original
-test-design material, then verify corresponding callers and state decisions in
-our pinned base binary. Preserve [RASTER.md](RASTER.md),
-[COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.
-Do not adopt upstream HD shadow smoothing or player-color assumptions as the
-original result.
+Milestone 13 consulted pinned `docs/voxels.md` (The path of one unit, Cost)
+and LICENSE, plus the same pinned YRpp `TechnoClass.h`, `FootClass.h` and
+`TechnoTypeClass.h`. Key-based reuse and cache disabling supplied hypotheses.
+Exact-base key blocks and the complete healthy lit wrapper/index independently
+established body/frame packing, zero-offset turret masking and miss/hit/hot/sort
+semantics. [VOXEL_CACHE.md](VOXEL_CACHE.md) records 4,730 passing behavior cases
+and 13 resets, including 312 selected complete buffers/crops. No upstream or
+generated code was incorporated; compressed pool, sharing/lifecycle and shadow
+identity remain open.
+
+For the next flat actor shadow-key/dispatch question, consult the same voxel/cache
+entry and relevant YRpp naming leads, then verify corresponding Foot/locomotor/type
+callers in our pinned base binary. Preserve lit/raster/staging/light/color oracles.
+Do not adopt upstream HD shadow smoothing as the original result.
 
 ## Recovery procedure
 

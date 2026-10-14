@@ -1,5 +1,9 @@
 # Milestone 10: ordinary map-light inputs
 
+[VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
+cache with verified ordinary actor keys and successful wrapper/index reuse.
+Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
+
 [UNIT_LIGHTING.md](UNIT_LIGHTING.md) supersedes the historical unit cell/house
 lighting adapter with verified ordinary brightness and house-converter selection.
 House initialization/lifetime and full actor/full-frame parity remain open.

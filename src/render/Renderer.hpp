@@ -12,17 +12,13 @@
 #include "render/VoxelShadow.hpp"
 #include "render/UnitStaging.hpp"
 #include "render/ShadowCache.hpp"
+#include "render/VoxelCache.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
 struct Camera {
     double x=0,y=0,zoom=1.5;
     bool operator==(const Camera&) const = default;
-};
-struct PartRasterCache {
-    Matrix pose{};
-    int frame=-1;
-    RasterFrame bitmap;
 };
 class Renderer {
     const GameAssets& assets_;
@@ -41,13 +37,13 @@ class Renderer {
     const std::vector<Palette16>& terrainPalettes(std::array<int,3> tint);
     Camera previous_{};
     bool valid_=false;
-    PartRasterCache body_,turret_,barrel_;
+    VoxelCache body_,turret_,barrel_;
     UnitStaging staging_;
     IndexRemap stagingRemap_{};
     ShadowCache shadowCache_;
     std::string playerColor_;
     void terrain();
-    void prepareVehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim);
+    const RasterFrame& prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache);
     void vehicle(const Simulation& sim);
     void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache);
     double heightScale_=0;
@@ -60,6 +56,7 @@ public:
     std::size_t terrainRejections=0,vehiclePixels=0;
     std::size_t shadowPixels=0;
     std::size_t shadowBuilds=0,shadowHits=0;
+    std::size_t voxelBuilds=0,voxelHits=0;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
     void addLightDemo(int x,int y); // explicit host placement of stock invisible light
     std::size_t setLightActive(bool active);
@@ -74,7 +71,7 @@ public:
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);
-    void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true);
+    void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     bool hitTank(const Simulation& sim,double x,double y) const;
     void writePpm(const std::filesystem::path& path) const;
 };

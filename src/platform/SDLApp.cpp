@@ -64,7 +64,7 @@ int main(int argc,char** argv) {
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 12 | unit and house lighting",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 13 | voxel cache keys",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
@@ -176,8 +176,8 @@ int main(int argc,char** argv) {
                 check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
                 check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
                 check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
-                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 11 / RHINO"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered cell/house light inputs | Demo placement, house creation, visibility and UI remain adapters"));
+                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 13 / RHINO"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered lit cache keys/reuse | Shared pool, actor lifecycle, visibility and UI remain adapters"));
                 check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB direct move | Ctrl-RMB waypoint | Shift-RMB aim | Q/E body | A/D turret"));
                 check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
                 std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | C color: "+view.playerColor()+" | [ ] speed | H center | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());

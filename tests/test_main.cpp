@@ -12,6 +12,7 @@
 #include "render/VoxelShadow.hpp"
 #include "render/UnitStaging.hpp"
 #include "render/ShadowCache.hpp"
+#include "render/VoxelCache.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -247,6 +248,34 @@ int main() {
     require(cache.keys()==std::vector<std::int32_t>({-2147483647-1,2,2147483647}),"shadow cache uses signed key ordering");
     for(int i=0;i<20;++i)cache.draw({i},buildShadow);
     require(cache.size()==22&&cache.capacity()==40&&cache.hotKey()==19,"shadow cache growth and hot key survive sorting");
+    require(bodyVoxelKey(-1,3)==-1&&turretVoxelKey(-1,8192,0)==-1,"invalid locomotor key propagates to both lit keys");
+    require(bodyVoxelKey(31,32)==992&&bodyVoxelKey(31,-1)==1023,"body key packs five low animation bits");
+    require(bodyVoxelKey(2147483647,0)==-32&&bodyVoxelKey(-2147483647-1,1)==1,"body key shift wraps without signed overflow");
+    require(turretVoxelKey(992,8192,0)==4&&turretVoxelKey(992,8192,1)==996,"zero turret offset removes body-heading bits");
+    require(turretVoxelKey(992,1023,0)==0&&turretVoxelKey(992,1024,0)==1,"turret key preserves render heading ties");
+    VoxelCache litCache;int litBuilds=0;
+    auto buildLit=[&]{RasterFrame frame;frame.traversal=++litBuilds;return frame;};
+    auto litResult=litCache.draw({2},buildLit);
+    require(litResult.built&&!litResult.bypass&&litResult.frame->traversal==1&&litCache.size()==1&&litCache.capacity()==10&&!litCache.sorted()&&!litCache.hotKey(),"lit miss draws before snapshot insertion without recursive hit");
+    litResult=litCache.draw({2,true,false,false},buildLit);
+    require(!litResult.built&&litResult.frame->traversal==1&&litCache.sorted()&&litCache.hotKey()==2&&litBuilds==1,"lit warm lookup precedes model validation");
+    require(!litCache.draw({9,true,false,false},buildLit).frame&&litBuilds==1&&litCache.hotKey()==2,"invalid model miss preserves hot cache and skips render");
+    litCache.draw({1},buildLit);
+    require(!litCache.sorted()&&litCache.hotKey()==2&&litCache.keys()==std::vector<std::int32_t>({2,1}),"lit append preserves existing hot entry and marks unsorted");
+    litCache.draw({2},buildLit);
+    require(!litCache.sorted()&&litBuilds==2,"hot hit skips sorting a dirty index");
+    litCache.draw({1},buildLit);
+    require(litCache.sorted()&&litCache.hotKey()==1&&litCache.keys()==std::vector<std::int32_t>({1,2}),"nonhot lookup sorts and selects the signed key");
+    litCache.draw({-2147483647-1},buildLit);litCache.draw({2147483647},buildLit);litCache.draw({2},buildLit);
+    require(litCache.keys()==std::vector<std::int32_t>({-2147483647-1,1,2,2147483647}),"lit index sorts signed endpoint keys");
+    litResult=litCache.draw({-1},buildLit);
+    require(litResult.bypass&&litResult.built&&litCache.size()==4,"minus one lit bypass renders without snapshot insertion");
+    require(litCache.draw({2,false},buildLit).bypass&&litCache.draw({2,true,true},buildLit).bypass&&litCache.size()==4,"absent and disabled lit caches bypass warm entries");
+    require(!litCache.draw({2,true,true,false},buildLit).frame,"invalid model bypass does not render");
+    for(int key=10;key<16;++key)litCache.draw({key},buildLit);
+    litCache.draw({2},buildLit);require(litCache.capacity()==10&&litCache.hotKey()==2,"lit capacity ten retains hot selection");
+    litCache.draw({16},buildLit);
+    require(litCache.capacity()==20&&litCache.size()==11&&!litCache.hotKey()&&!litCache.sorted(),"lit successful growth doubles capacity and clears hot entry");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

@@ -18,6 +18,22 @@ int main(int argc,char** argv) {
     if(tintTest.unitConverter().shades!=r.unitConverter().shades||tintTest.unitBrightnessAt(*a.cell(spawn.first,spawn.second))!=1312)
         throw std::runtime_error("Local map tint entered ordinary house converter or unit brightness");
     r.draw(sim);const auto normalLightFrame=r.pixels;const auto lightTick=sim.tick;const auto lightPosition=sim.drive.position;
+    if(r.voxelBuilds!=3||r.voxelHits!=0)throw std::runtime_error("Cold lit part cache did not build three parts");
+    r.draw(sim);
+    if(r.pixels!=normalLightFrame||r.voxelBuilds!=3||r.voxelHits!=3)throw std::runtime_error("Warm lit part cache did not reuse three parts");
+    ra2::Renderer keys(a,512,360);keys.camera=r.camera;keys.draw(sim,true,false);
+    const auto startFrame=keys.pixels;
+    auto turned=sim;turned.drive.body.setCurrent(8192,turned.tick);
+    keys.draw(turned,true,false);
+    if(keys.voxelBuilds!=4||keys.voxelHits!=2||keys.pixels==startFrame)throw std::runtime_error("Fixed zero-offset turret/barrel did not reuse across body turn");
+    keys.draw(sim,true,false);
+    if(keys.voxelBuilds!=4||keys.voxelHits!=5||keys.pixels!=startFrame)throw std::runtime_error("Returning to previous lit key did not restore cached frame");
+    keys.draw(sim,true,false,true,false);
+    if(keys.voxelBuilds!=7||keys.pixels!=startFrame)throw std::runtime_error("Diagnostic lit cache bypass changed ordinary cold-key output");
+    auto disabled=a;disabled.disableVoxelCache=true;ra2::Renderer noCache(disabled,512,360);noCache.camera=r.camera;
+    noCache.draw(sim,true,false);noCache.draw(sim,true,false);
+    if(noCache.voxelBuilds!=6||noCache.voxelHits||noCache.pixels!=startFrame)throw std::runtime_error("Type DisableVoxelCache did not bypass all three parts");
+    std::cout<<"Lit voxel keys: warm repeat, cross-body zero-offset turret reuse, return and disable/bypass: PASS\n";
     auto darker=a;darker.map.ambient=0.35;darker.map.ground=0.2;
     ra2::Renderer dim(darker,512,360);dim.camera=r.camera;dim.draw(sim);
     if(dim.pixels==normalLightFrame||dim.vehiclePixels!=r.vehiclePixels||sim.tick!=lightTick||sim.drive.position!=lightPosition)throw std::runtime_error("Map light rendering or simulation isolation regression");
@@ -28,6 +44,7 @@ int main(int argc,char** argv) {
     std::cout<<"Recovered map light: brightness="<<spawnLight.terrain<<" tint="<<spawnLight.tint[0]<<','<<spawnLight.tint[1]<<','<<spawnLight.tint[2]<<"; darker scene changes colors without changing coverage/simulation: PASS\n";
     ra2::Renderer lamp(a,512,360);lamp.camera=r.camera;lamp.draw(sim);
     const auto unlit=lamp.pixels;const auto coverage=lamp.vehiclePixels;const auto shadowBuilds=lamp.shadowBuilds;
+    const auto litBuilds=lamp.voxelBuilds;
     const auto* converter=&lamp.unitConverter();
     lamp.addLightDemo(spawn.first+2,spawn.second);lamp.draw(sim);
     const auto lit=lamp.pixels;const auto updates=lamp.lightUpdates();
@@ -40,7 +57,7 @@ int main(int argc,char** argv) {
         inside|=inputs.sourceIntensity>0;outside|=inputs.sourceIntensity==0;
     }
     if(!inside||!outside)throw std::runtime_error("Unit source-radius crossing integration did not exercise both sides");
-    if(lit==unlit||!updates||lamp.vehiclePixels!=coverage||lamp.shadowBuilds!=shadowBuilds||sim.tick!=lightTick||sim.drive.position!=lightPosition)
+    if(lit==unlit||!updates||lamp.vehiclePixels!=coverage||lamp.shadowBuilds!=shadowBuilds||lamp.voxelBuilds!=litBuilds||sim.tick!=lightTick||sim.drive.position!=lightPosition)
         throw std::runtime_error("Static emitter color/coverage/cache/simulation isolation regression");
     if(argc==3)lamp.writePpm(std::string(argv[2])+"-light-on.ppm");
     if(lamp.setLightActive(true)!=0||lamp.setLightActive(false)!=updates)throw std::runtime_error("Static emitter immediate/idempotent update regression");
@@ -79,9 +96,10 @@ int main(int argc,char** argv) {
     const auto cached=fresh.pixels;fresh.draw(sim,true,true,false);
     if(fresh.pixels!=cached||fresh.shadowBuilds!=2)throw std::runtime_error("Shadow miss/hit/bypass buffer integration regression");
     const auto redFrame=r.pixels;const auto simPosition=sim.drive.position;const auto tick=sim.tick;
+    const auto colorBuilds=r.voxelBuilds;
     r.setPlayerColor("Gold");r.draw(sim);const auto goldFrame=r.pixels;
     r.setPlayerColor("DarkBlue");r.draw(sim);const auto blueFrame=r.pixels;
-    if(redFrame==goldFrame||goldFrame==blueFrame||redFrame==blueFrame||sim.drive.position!=simPosition||sim.tick!=tick)throw std::runtime_error("Player color integration or simulation isolation regression");
+    if(redFrame==goldFrame||goldFrame==blueFrame||redFrame==blueFrame||r.voxelBuilds!=colorBuilds||sim.drive.position!=simPosition||sim.tick!=tick)throw std::runtime_error("Player color integration or simulation isolation regression");
     std::size_t colorChanges=0;for(std::size_t i=0;i<goldFrame.size();++i)colorChanges+=goldFrame[i]!=blueFrame[i];
     if(colorChanges>r.vehiclePixels*9)throw std::runtime_error("Player color changed pixels outside the zoomed vehicle footprint");
     if(argc==3)r.writePpm(std::string(argv[2])+"-blue.ppm");

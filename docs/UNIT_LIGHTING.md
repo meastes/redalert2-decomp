@@ -1,5 +1,9 @@
 # Milestone 12: ordinary Rhino cell and house lighting
 
+[VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
+cache with verified ordinary actor keys and successful wrapper/index reuse.
+Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
+
 October 14, 2026. Baseline: `219a3e2` (committed milestone 11). Tested on
 Ivalice, Apple Silicon macOS. Allied-disc GAME.EXE, embedded version `1.08`,
 image base `0x400000`, SHA-256:

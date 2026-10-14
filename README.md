@@ -8,6 +8,13 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 13 replaces the matrix-based lit-part cache with **original actor keys
+and successful cache reuse**. **4,730 new original/native behavior cases pass**
+(4,743 protocol results), including 312 complete selected voxel buffers and crops.
+The stock zero-offset turret/barrel reuse images across body turns. Shared pool,
+actor lifetime and whole-frame parity remain open. See
+[voxel cache evidence](docs/VOXEL_CACHE.md).
+
 Milestone 12 separates **unit brightness from house colors**. The Rhino uses cell
 ambient plus rules ExtraUnitLight and its house's neutral-tint ColorScheme converter.
 **3,257 new original/native cases pass**, including every supplied named-color
@@ -36,7 +43,7 @@ then makes one final world blit. **2,600 new original/native behavior cases pass
 including 128 complete staged unit/shadow/world surfaces and 1,686 successful
 shadow wrapper/cache decisions (plus three test-protocol resets). The theater
 palette remap, dirty bounds, source-zero transparency and shadow miss/hit/bypass
-flow are recovered; actor key construction and global pool lifetime remain open.
+flow are recovered; milestone 13 extends lit actor keys; shadow identity and global pool lifetime remain open.
 
 Milestone 8 adds original occupied-column shadows and player ColorScheme ramps:
 **9,812 original/native cases pass**, including complete shadow masks and clipped
@@ -152,7 +159,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–12 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–13 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -263,6 +270,8 @@ build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_voxel_cache.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -313,7 +322,7 @@ installation uses a null converter, factory construction uses a recorder and red
 is record-only. INI parsing, full actors, house association, converter pixels/lifetime
 and deferred updates are excluded. Research copies/expectations stay ignored under
 `private/static-light/`. [STATIC_LIGHT.md](docs/STATIC_LIGHT.md) records the boundaries.
-`./test.command --data-dir ...` also runs 13 temporary map/CLI checks and SDL light
+`./test.command --data-dir ...` also runs 15 temporary map/CLI checks and SDL light
 toggles. The temporary maps/rules are outside the supplied installation and removed
 after the checks; native integration comparisons do not establish original pixels.
 The unit-light suite executes the actual rules numeric block, coordinate getter,
@@ -323,6 +332,16 @@ alpha registry. Its 3,257 cases include 182 complete color/depth surfaces and
 brightness above 2000. Actor/house records, the unnamed predicate, visibility and
 placement are fixtures; full Unit draw, house creation and lifetime are excluded.
 Research/expectations remain under `private/unit-light/`.
+The voxel-cache suite executes actual body/turret key blocks, the complete healthy
+lit wrapper, signed comparator/qsort/search and successful index growth. Its 4,730
+behavior cases compare dispatch/index state and 312 selected owned pixel buffers
+and crop rectangles. Healthy virtual/type/house services, rendering/snapshot/cached
+draw recording and logical snapshot storage isolate the wrapper; owned cases run
+original pose/lighting/raster separately. Full actor, compressed pool, allocation
+failure/eviction, runtime shadow identity and full-frame parity are excluded.
+Research/expectations stay under `private/voxel-cache/`; protected owned exports
+reuse `private/staging/assets/`. Animated HTNK is explicitly refused until its
+actor animation/key timing is recovered.
 The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
@@ -368,6 +387,10 @@ build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
   --expectations private/unit-light/expected.json \
   --report private/unit-light-sanitize-report.json
+build/tools-env/bin/python tests/compare_voxel_cache.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
+  --expectations private/voxel-cache/expected.json \
+  --report private/voxel-cache-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

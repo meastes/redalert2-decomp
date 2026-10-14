@@ -104,19 +104,17 @@ void Renderer::terrain() {
     }
     previous_=camera;valid_=true;
 }
-void Renderer::prepareVehiclePart(const VehiclePart& model,PartRasterCache& cache,const Matrix& pose,const Simulation& sim) {
+const RasterFrame& Renderer::prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache) {
     if(model.voxels.sections.size()!=1)throw std::runtime_error("Multi-section voxel composition requires additional recovery");
-    const int frame=sim.tick%model.animation.frames;
-    // Bounded host cache: exact pose and HVA frame. Original full cache lifetime
-    // and cross-body turret reuse are not reconstructed.
-    bool same=cache.frame==frame;
-    for(std::size_t i=0;i<pose.size();++i)same&=std::bit_cast<std::uint32_t>(cache.pose[i])==std::bit_cast<std::uint32_t>(pose[i]);
-    if(!same) {
+    const auto result=cache.draw({key,true,assets_.disableVoxelCache||!useCache,true},[&]{
         const auto& section=model.voxels.sections.front();
         const auto shades=voxelSectionShades(assets_.rasterData,assets_.renderData,section.normalType,pose);
-        const auto matrix=voxelMultiply(voxelIdentity(),voxelMultiply(pose,model.animation.at(frame,0)));
-        cache.bitmap=rasterVoxel(assets_.rasterData,section,matrix,shades,assets_.voxelPalette);cache.pose=pose;cache.frame=frame;
-    }
+        const auto matrix=voxelMultiply(voxelIdentity(),voxelMultiply(pose,model.animation.at(0,0)));
+        return rasterVoxel(assets_.rasterData,section,matrix,shades,assets_.voxelPalette);
+    });
+    if(!result.frame)throw std::runtime_error("Missing loaded unit raster frame");
+    if(result.built)++voxelBuilds;else ++voxelHits;
+    return *result.frame;
 }
 void Renderer::vehicle(const Simulation& sim) {
     const auto box=staging_.dirty;
@@ -150,7 +148,7 @@ void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useC
                        {0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),renderWidth_,renderHeight_,colors_,depth_);
     shadowPixels=stats.visible;
 }
-void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache) {
+void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache,bool useVoxelCache) {
     if(!valid_||!(camera==previous_)) terrain();colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;terrainRejections=0;
     vehiclePixels=0;std::fill(vehicleCoverage_.begin(),vehicleCoverage_.end(),0);
     if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
@@ -159,10 +157,13 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,boo
     const auto cameraMatrix=voxelCameraMatrix(assets_.rasterData);
     const auto bodyPose=voxelMultiply(cameraMatrix,voxelBodyMatrix(assets_.rasterData,body));
     const auto turretPose=voxelMultiply(cameraMatrix,voxelTurretMatrix(assets_.rasterData,body,turret));
-    prepareVehiclePart(assets_.body,body_,bodyPose,sim);prepareVehiclePart(assets_.turret,turret_,turretPose,sim);prepareVehiclePart(assets_.barrel,barrel_,turretPose,sim);
-    staging_.clear();staging_.add(body_.bitmap,stagingRemap_);
-    if(barrelAfterTurret(turret)){staging_.add(turret_.bitmap,stagingRemap_);staging_.add(barrel_.bitmap,stagingRemap_);}
-    else {staging_.add(barrel_.bitmap,stagingRemap_);staging_.add(turret_.bitmap,stagingRemap_);}
+    const auto bodyKey=bodyVoxelKey(voxelHeading(body),0),turretKey=turretVoxelKey(bodyKey,turret,0);
+    const auto& bodyFrame=prepareVehiclePart(assets_.body,body_,bodyKey,bodyPose,useVoxelCache);
+    const auto& turretFrame=prepareVehiclePart(assets_.turret,turret_,turretKey,turretPose,useVoxelCache);
+    const auto& barrelFrame=prepareVehiclePart(assets_.barrel,barrel_,turretKey,turretPose,useVoxelCache);
+    staging_.clear();staging_.add(bodyFrame,stagingRemap_);
+    if(barrelAfterTurret(turret)){staging_.add(turretFrame,stagingRemap_);staging_.add(barrelFrame,stagingRemap_);}
+    else {staging_.add(barrelFrame,stagingRemap_);staging_.add(turretFrame,stagingRemap_);}
     vehicle(sim);
     shadowPixels=0;if(shadows)vehicleShadow(voxelBodyMatrix(assets_.rasterData,body),sim,useShadowCache);
     for(int y=0;y<height;++y)for(int x=0;x<width;++x) {
