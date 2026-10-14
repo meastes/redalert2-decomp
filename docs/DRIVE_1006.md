@@ -168,8 +168,10 @@ scheduling and full-frame integration remain adapters or open. This checkpoint
 adds no pathfinding, combat or Windows/Linux native support and makes no new
 original-game observation claim. Sources and Outpost 2 remain untouched.
 
-Next migrate presentation/raster/composition/light/cache/scenery/occupation/lifecycle
-profiles, preserving their stronger audits, then establish original asset precedence
+The subsequent [PRESENTATION_1006.md](PRESENTATION_1006.md) checkpoint verifies
+the lighting/palette/depth primitives. Next migrate remaining raster/composition/
+light/cache/scenery/occupation/lifecycle profiles, preserving their stronger audits,
+then establish original asset precedence
 and matching prepared inputs. Patched native integration and runtime promotion
 follow those checks. Ground-layer traversal/draw eligibility remains milestone 20;
 YR 1.001 follows base RA2.

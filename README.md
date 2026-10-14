@@ -16,8 +16,10 @@ The user supplied patches targeting **RA2 1.006 / YR 1.001** and prefers them fo
 future recovery. The supplied RA2 patch has now been completely materialized:
 its engine exactly matches the privately copied Windows engine. Facing plus bounded
 Drive/curves/timing/targeting pass **125,073 comparisons on each engine**.
-Presentation/lifecycle profiles and data promotion remain pending; the prepared
-prototype still uses its verified disc build. See [1.006 evidence and commands](docs/BASELINE_1006.md),
+[Presentation primitives](docs/PRESENTATION_1006.md) now pass **8,568 cases /
+312,208 values on each engine**. Other rendering/lifecycle profiles and data promotion
+remain pending; the prepared prototype still uses its verified disc build.
+See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
 [baseline transition](docs/PATCH_BASELINE.md) and
 [mike-gaming original-game research](docs/WINDOWS_TESTING.md).
@@ -478,6 +480,7 @@ build/sanitize/ra2-inspect private/game mp03t4.map build/sanitize-preview.ppm
 build/sanitize/presentation-check private/game
 build/tools-env/bin/python tests/compare_presentation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/presentation-vectors \
+  --expectations private/migration/allied-disc/presentation/expected.json \
   --report private/presentation-sanitize-report.json
 build/tools-env/bin/python tests/compare_raster.py \
   --exe private/disc-allied/game.exe --native build/sanitize/raster-vectors \
@@ -495,8 +498,8 @@ build/tools-env/bin/python tests/compare_staging.py \
   --report private/staging-sanitize-report.json
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
-  --expectations private/lighting/expected.json \
-  --report private/map-light-sanitize-report.json
+  --expectations private/migration/disc-presentation-regressions/private/lighting/expected.json \
+  --report private/migration/disc-presentation-regressions/private/map-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
   --expectations private/static-light/expected.json \
@@ -527,12 +530,12 @@ build/tools-env/bin/python tests/compare_props.py \
   --report private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
-  --expectations private/occupation/expected.json \
-  --report private/occupation-sanitize-report.json
+  --expectations private/migration/disc-presentation-regressions/private/occupation/expected.json \
+  --report private/migration/disc-presentation-regressions/private/occupation-sanitize-report.json
 build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
-  --expectations private/placement/expected.json \
-  --report private/lifecycle-sanitize-report.json
+  --expectations private/migration/disc-presentation-regressions/private/placement/expected.json \
+  --report private/migration/disc-presentation-regressions/private/lifecycle-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

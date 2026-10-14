@@ -6,6 +6,7 @@ docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.m
 docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md,
 docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md,
 docs/PATCH_BASELINE.md, docs/BASELINE_1006.md, docs/DRIVE_1006.md,
+docs/PRESENTATION_1006.md,
 docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
@@ -39,7 +40,9 @@ and docs/HANDOFF.md before continuing.
   e6418111... identity, equal to the supplied Windows copy. Facing and the bounded
   Drive/curves/timing/targeting family have executed profiles; DRIVE_1006.md records
   108,475 additional comparisons per engine and retained native table inputs.
-  Presentation/lifecycle mappings and data promotion remain pending. Preserve
+  PRESENTATION_1006.md adds 8,568 executed lighting/palette/depth primitive cases
+  per engine, explicit mappings and retained disc render inputs. Other presentation/
+  lifecycle mappings and data promotion remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;
   never relabel results or infer addresses from an installer/version. The user

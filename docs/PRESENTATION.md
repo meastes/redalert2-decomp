@@ -1,5 +1,10 @@
 # Milestone 5: lighting, palettes and terrain depth
 
+[PRESENTATION_1006.md](PRESENTATION_1006.md) records separately hash-selected
+supplied RA2 1.006 primitive mappings and fresh comparisons on both engines.
+This note retains its disc addresses/historical evidence; prepared/runtime inputs
+remain disc-only, and full raster/actor profiles are not migrated by those kernels.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.

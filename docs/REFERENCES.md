@@ -193,6 +193,16 @@ evidence. [DRIVE_1006.md](DRIVE_1006.md) records 108,475 fresh executed comparis
 per engine, audit limits and retained native data inputs. No upstream/header/
 generated code was incorporated; structural similarity alone is not branch parity.
 
+Presentation migration consulted the same pinned recomp `docs/voxels.md`
+(The buffers, Following the image onto the battlefield), `docs/testing.md` and
+LICENSE. The hypothesis was to re-establish actual shade/palette/span operands
+and consumed normal/math data, then execute the bounded primitives. Independent
+complete-range/explicit-operand and pointer-table checks plus fresh tests on each
+exact engine establish that boundary. [PRESENTATION_1006.md](PRESENTATION_1006.md)
+records 8,568 matching cases / 312,208 values per profile, audits and retained disc
+render inputs. No upstream/generated code or YR/HD behavior was incorporated.
+Rasters, actors, effective asset precedence and runtime promotion remain separate.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.
