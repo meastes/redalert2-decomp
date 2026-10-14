@@ -3,6 +3,7 @@
 """Owned-data integration checks; map copies stay in an ignored temporary fixture."""
 import argparse
 import subprocess
+import struct
 import tempfile
 from pathlib import Path
 
@@ -26,10 +27,10 @@ with tempfile.TemporaryDirectory(prefix='static-light-assets-',dir=build_root) a
     rulesfile=fixture/'rules.ini'
     if rulesfile.is_symlink():rulesfile.unlink()
     mapfile=fixture/'mp03t4.map';checks=0
-    def render(suffix,extra='',options=(),error=None,zero=False):
+    def render(suffix,extra='',options=(),error=None,zero=False,rules_extra=''):
         global checks
         mapfile.write_text(original+extra)
-        rulesfile.write_text(rules+('\n[INGALITE]\nLightIntensity=0\n' if zero else ''))
+        rulesfile.write_text(rules+('\n[INGALITE]\nLightIntensity=0\n' if zero else '')+rules_extra)
         target=work/(suffix+'.ppm')
         result=subprocess.run([str(a.native),'--data-dir',str(fixture),'--render',str(target),*options],text=True,capture_output=True)
         if error:
@@ -58,5 +59,14 @@ with tempfile.TemporaryDirectory(prefix='static-light-assets-',dir=build_root) a
     render('custom-emitter','\n[Structures]\n'+structure('NEWLAMP')+'\n[NEWLAMP]\nLightIntensity=0.2\n',error='type overrides require recovery')
     render('bad-cell','\n[Structures]\n'+structure(x=-1),error='valid placement cell')
     render('second-demo',one,('--light-demo',),error='Only one static light')
+    assert render('voxel-cache-disabled',rules_extra='\n[HTNK]\nDisableVoxelCache=yes\n')==baseline,'Cache bypass changed cold indexed output'
+    # A valid two-frame identity HVA isolates the unrecovered animation/key gate.
+    # Read the section name from a protected export, then write only this fixture.
+    subprocess.run(['build/native/raster-vectors','--export',str(source),str(export)],check=True)
+    name=(export/'htnk.vxl').read_bytes()[802:818]
+    hva=fixture/'htnk.hva'
+    if hva.is_symlink():hva.unlink()
+    hva.write_bytes(bytes(16)+struct.pack('<2I',2,1)+name+struct.pack('<12f',1,0,0,0,0,1,0,0,0,0,1,0)*2)
+    render('animated-body',error='Animated HTNK actor frame/key timing')
     assert mapfile.parent!=source
-print(f'{checks} owned-data static-light map/CLI checks: PASS (native integration only)')
+print(f'{checks} owned-data static-light/cache map/CLI checks: PASS (native integration only)')

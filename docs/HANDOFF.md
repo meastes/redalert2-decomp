@@ -1,53 +1,48 @@
-# Handoff — milestone 12: ordinary unit and house lighting
+# Handoff — milestone 13: ordinary lit voxel cache keys and reuse
 
 October 14, 2026. Ivalice / Apple Silicon macOS. Project:
 `/Volumes/Lesalia/Code/redalert2-native`.
-Milestone 11 is committed as **219a3e2 — Recover one static light source and terrain converter decisions**.
-Milestone 12 is the verified unit/house-lighting checkpoint recorded by this commit.
-The active full-game goal remains incomplete; continue in bounded, verified milestones.
+Milestone 12 is committed as **311d65e — Recover ordinary unit brightness and house light converters**.
+Milestone 13 is the verified lit-cache checkpoint recorded by this commit.
+The active full-game goal remains incomplete; continue in bounded verified milestones.
 
-Read [UNIT_LIGHTING.md](UNIT_LIGHTING.md), [STATIC_LIGHT.md](STATIC_LIGHT.md),
-[MAP_LIGHTING.md](MAP_LIGHTING.md), [STAGING.md](STAGING.md),
-[SHADOW_COLOR.md](SHADOW_COLOR.md), [COMPOSITION.md](COMPOSITION.md),
-[RASTER.md](RASTER.md), [PRESENTATION.md](PRESENTATION.md), [CURVES.md](CURVES.md),
+Read [VOXEL_CACHE.md](VOXEL_CACHE.md), [UNIT_LIGHTING.md](UNIT_LIGHTING.md),
+[STATIC_LIGHT.md](STATIC_LIGHT.md), [MAP_LIGHTING.md](MAP_LIGHTING.md),
+[STAGING.md](STAGING.md), [SHADOW_COLOR.md](SHADOW_COLOR.md),
+[COMPOSITION.md](COMPOSITION.md), [RASTER.md](RASTER.md),
+[PRESENTATION.md](PRESENTATION.md), [CURVES.md](CURVES.md),
 [MOVEMENT.md](MOVEMENT.md), [TIMING_TARGETING.md](TIMING_TARGETING.md),
 [RECOVERY.md](RECOVERY.md) and [REFERENCES.md](REFERENCES.md) before continuing.
 
 ## What works
 
-The arm64 prototype loads the original map and Rhino, supports selection,
-independent body/turret turns, ordinary curved movement, waypoints and changed
-orders, and uses recovered skirmish pacing. Indexed staging, player ramps,
-column shadows, bounded shadow-cache decisions and one stock invisible INGALITE
-remain active. Simulation is unchanged and SDL-free. Runtime never executes
-original instructions; hash-checked GAME.EXE reads remain track data only.
+The arm64 prototype loads original terrain and one Rhino; selection, independent
+body/turret turns, ordinary curved movement, waypoints, changed orders and recovered
+skirmish pacing remain working. Indexed staging, player ramps, column shadows,
+bounded shadow-wrapper reuse, ordinary cell/house lighting and one INGALITE remain
+active. Simulation stays SDL-free. Runtime executes no original instructions;
+hash-checked GAME.EXE reads remain **track data only**.
 
-The ordinary unit now samples signed cell ambient, adds rules ExtraUnitLight and
-selects the house ColorScheme converter separately. The old normalized terrain
-brightness / local tint / all-entry unit palette adapter is removed. Stock
-ExtraUnitLight=.2 quantizes to 200 without the static-type +0.1 bias. Spawn unit
-brightness is **1312**, or **1491** near the active demo light. Ordinary house
-converters use neutral RGB, 53 rows and exclude palette indices 240–254 from tint
-scaling. Brightness above 2000 saturates its alpha lookup bin at 254.
+The matrix-based lit-part last-result cache is replaced by recovered body/turret
+keys and successful lit-wrapper/index decisions. For stock flat HTNK, frame zero:
+body key = body render bin << 5; turret/barrel key = turret render bin. Zero-offset
+turret/barrel images intentionally reuse across body turns. Warm keys retain their
+first indexed pixels/crop. Source intensity and house color are final-blit inputs;
+they leave indexed caches intact. DisableVoxelCache forces direct rendering.
+Animated HTNK is explicitly refused until actor animation/key timing is recovered.
 
-UnitLighting.cpp models location-to-cell division, brightness/wrapping, the
-unnamed cell flag/predicate branch, effects threshold, portable registry selection
-and complete unit palette construction. Runtime uses a healthy zero-flag profile;
-it does not instantiate those tested status branches. The single logical house
-uses the named color selected by CLI/C. Original house IDs, creation, paired
-one-row/53-row scheme registry and converter lifetime remain outside the claim.
+The lit wrapper checks warm lookup before model validity. Misses draw, snapshot
+and append without the shadow wrapper's recursive hit; preserve unsorted/hot state
+and clear hot on successful capacity growth. C++ uses unsigned wrapping and signed
+key ordering. Three per-renderer logical caches replace compressed storage; full
+shared type ownership, pool failures/eviction, actor lifecycle and shadow key creation
+remain open. Do not apply these lit keys to the shadow adapter by assumption.
 
-One healthy stock invisible INGALITE remains supported from Structures or
-`--light-demo`. L toggles it immediately, with detail threshold 2 and idempotent
-transitions. Stock radius/intensity/RGB are 5000/200/(50,50,10); zero integer
-intensity skips creation. Demo source at (35,86), Z=416, visits 1,201 cells.
-Terrain uses recovered detail tint quantization and 27/53-row decisions.
-
-Demo placement/initial activation, actor Z, conservative route exclusions,
-whole-terrain invalidation, converter storage, fixed visibility alpha 127,
-zoom/control/UI and full actor/cache integration remain adapters. Deferred source
-updates, health/power/destruction, weather, bridges/status depth and fog are open.
-Multiple/other emitters and emitter-type map overrides remain refused.
+Unit brightness remains 1312 at spawn, 1491 near demo INGALITE; ordinary house
+converters use neutral tint, 53 rows and exclude 240–254. Stock source radius /
+intensity / RGB = 5000 / 200 / (50,50,10), graphics-detail threshold 2. Demo cell
+(35,86), Z=416, visits 1,201 cells. Host placement, source/house lifecycle, visibility
+127, terrain invalidation, zoom/controls and direct-route clearance remain adapters.
 
 ## Build, run and test
 
@@ -55,89 +50,81 @@ Multiple/other emitters and emitter-type map overrides remain refused.
 cd /Volumes/Lesalia/Code/redalert2-native
 ./build.command
 ./run.command --light-demo
-./run.command --light-demo --detail 1
 ./test.command --data-dir "$PWD/private/game"
-build/tools-env/bin/python tests/compare_unit_light.py --exe private/disc-allied/game.exe
-build/native/presentation-check private/game build/unit-light
+build/tools-env/bin/python tests/compare_voxel_cache.py --exe private/disc-allied/game.exe
+build/native/presentation-check private/game build/voxel-cache
 ./run.command --light-demo --speed 3 --timing-smoke-test
 python3 tools/audit_source.py
 ```
 
-Left-click selects; right-click routes; Ctrl-right-click appends; Shift-right-click
-or A/D aims; Q/E turns; S finishes the active track at capped stop speed; H centers;
-R resets the tank; arrows/wheel pan/zoom; [ / ] changes speed; C cycles colors;
-L toggles the source; Space pauses; Escape quits. Routing/clearance and controls
-remain temporary host policies. README contains all retained oracle/sanitizer commands.
+README contains retained oracle and headless sanitizer commands. Original instruction
+execution is research-only; Unicorn needs the authorized Mac host/JIT context.
+Original assets and the three prepared hash-checked data files already exist here;
+no new dependency/data preparation is added. Fresh checkouts need legitimate user
+files and README import/preparation. Development binaries link Homebrew libraries;
+they are not self-contained bundles. Only Apple Silicon macOS is tested.
 
-Owned data and three prepared hash-checked data files already exist here. No new
-dependency or preparation file is added. A fresh checkout requires legitimate
-supplied files and README import/preparation steps. Development binaries link
-Homebrew libraries and are not self-contained bundles. Only Apple Silicon macOS
-is tested; Windows host setup remains deferred.
+Left-click selects; right-click routes; Ctrl-right-click appends; Shift-right-click
+or A/D aims; Q/E turns; S finishes the committed track at capped stop speed; H centers;
+R resets the tank; arrows/wheel pan/zoom; [ / ] changes speed; C cycles colors;
+L toggles the source; Space pauses; Escape quits. Controls and routing remain host
+policies. Windows setup remains deferred.
 
 ## Verification completed
 
-- **3,257 new original/native cases** match: 1,545 rules numeric conversions,
-  256 actor cell-coordinate getters, 630 ordinary brightness/effects, 512 house
-  converter/blitter selections, one stock extra value, 19 complete ColorScheme
-  converter tables, 109 all-alpha brightness cases, 182 complete color/depth
-  surfaces (54 positions across the source radius), and three numeric repeats.
-- Actual loader block, complete coordinate getter, ordinary Unit brightness block,
-  actual map lookup, complete effects helper, final house lookup and actual
-  blitter selection execute unchanged original instructions. Explicit actor/type/
-  house/map-pointer records and the unnamed virtual predicate are fixtures.
-- Palette tests execute complete scheme recreation, copy/ramp, LightConvert,
-  blitter construction and scalar update, with successful heap/free/registry
-  fixtures and a warm alpha map generated by original code. Combined cases run
-  original cell lighting and complete final surface copy with supplied placement,
-  visibility/source/depth inputs. Full Unit draw, initial house/ColorScheme creation,
-  failure/destruction/lifetime and full actor-arena/ordered-write audits are excluded.
-- Every retained original suite was rerun and passes: **125,073 movement/facing/
-  timing/curve comparisons**, **8,568 presentation cases / 312,208 values**, 128
-  poses, 192 matrix products, 192 lighting setups, 192 indexed buffers,
-  **424 composition**, **9,812 shadow/color**, **2,600 staging/cache behavior cases**
-  (2,603 protocol results), **17,510 map-light**, and **2,574 static-light** cases.
-- **156 synthetic checks**, two disc-reader tests, eight preparation/export tests,
-  13 owned map/CLI checks and owned renderer checks pass. Palette identity stays
-  stable through source toggles/radius crossings and map-tint changes. Complete
-  light-off frames restore; coverage/simulation/shadow reuse remain stable.
-  Cliff fixture remains **678/1,033** visible tank pixels at (51,72), elevation 4.
-- Both **170-frame SDL input regressions**, with and without light-demo, pass.
-  Real-clock speed 3 with the light produced **19 updates in 1,003 ms** during
-  concurrent regression work. This measures this Mac prototype, not original FPS.
-- **ASan/UBSan** synthetic/owned renderer checks and all 3,257 unit-light cached
-  expectations pass; retained staging, map-light and static-light expectations
-  also pass in the instrumented runners. No new sanitizer diagnostic was emitted.
-- Source audit, Python syntax, local Markdown links and diff checks pass.
-  Application is Mach-O arm64. Updated light-on/off previews were inspected as
-  native integration QA. No original-game capture or whole-frame parity is claimed.
+- **4,730 new original/native behavior cases**, plus 13 independent protocol resets:
+  1,934 actor-key blocks, 2,484 complete healthy lit-wrapper/index state/dispatch
+  cases, 300 selected owned cached buffers/crops and 12 disabled-cache buffers/crops.
+- Actual key blocks, full lit wrapper, signed comparator, original qsort/search and
+  successful index growth execute unchanged instructions. Healthy virtual/type/house
+  services, rendered rectangle, snapshot identity and cached-draw recording are
+  explicit fixtures. Owned cases separately execute original pose/lighting/raster,
+  selecting logical snapshots by actual wrapper decisions; complete pixels and six
+  crop fields match. Full actor-arena/ordered-write, compressed encoding, failures,
+  eviction, status systems and full-frame parity are excluded.
+- Every retained original suite was rerun: **125,073 movement/facing/timing/curve**
+  comparisons; **8,568 presentation cases / 312,208 values**; 128 poses, 192 products,
+  192 lighting setups and 192 indexed buffers; **424 composition**, **9,812 shadow/color**,
+  **2,600 staging/cache behavior cases** (2,603 results), **17,510 map-light**,
+  **2,574 static-light** and **3,257 unit-light** cases. All pass.
+- **173 synthetic checks**, two disc-reader tests, eight preparation/export tests,
+  **15 owned map/CLI checks**, and owned renderer checks pass. New integration covers
+  three cold builds / three warm hits, fixed-turret reuse across body turns, return
+  to prior keys, bypass/type disabling, animated-HVA refusal and source/color cache
+  isolation. The cliff fixture remains **678/1,033** visible tank pixels at (51,72).
+- Both **170-frame SDL input regressions**, with/without light-demo, pass. Normal
+  speed-3 light-demo loop measured **21 updates in 1,004 ms** on this Mac. This is
+  native-host timing, not an original FPS observation.
+- **ASan/UBSan** synthetic/owned renderer checks, all new voxel-cache expectations,
+  and retained staging/map/static/unit-light expectation replays pass. No new
+  sanitizer diagnostic. Source audit, Python syntax, local Markdown links and diff
+  checks pass; app is Mach-O arm64. Native previews are integration QA only.
 
 Exact original: Allied-disc GAME.EXE, embedded 1.08, SHA-256:
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 
-Reports: private/unit-light-report.json and private/unit-light-sanitize-report.json.
-Original expectations, input exports, probes/disassembly and retained regression
-logs: private/unit-light/. Native previews: build/unit-light-light-{on,off}.png
-and build/unit-light-{tank,dim,blue,cliff}.ppm. All are ignored. Reports pin
-original/native/table/owned-input/oracle-source identities; replay also pins the
-expectations file. No original instruction bytes are patched.
+Reports: private/voxel-cache-report.json and private/voxel-cache-sanitize-report.json.
+Original expectations, disassembly/probes and retained regression logs stay under
+private/voxel-cache/. Protected exports reuse private/staging/assets/. Native
+previews are build/voxel-cache-*.ppm. All are ignored. Reports pin executable,
+native, tables, owned inputs and oracle source; replay also pins expectations.
+Original instructions are never patched. No original-game capture is claimed.
 
 ## Next work
 
-**Next bounded slice: actor voxel cache-key construction and invalidation.**
-Consult the pinned voxel/cache references, locate corresponding exact-base callers,
-then compare actor/type/locomotor key and dispatch decisions with isolated fixtures.
-Trace body/turret heading, animation and type contributions before replacing the
-native per-part matrix/frame cache or expanding shared shadow identity/lifetime.
-Preserve the movement, unit/house, source/cell, raster, staging and shadow oracles.
-UNIT_LIGHTING.md records exact future Windows fields/frames to measure.
+**Next bounded slice: flat actor shadow-key construction and dispatch.** Consult
+pinned voxel/cache and relevant YRpp naming leads; locate the Foot shadow caller,
+locomotor key and type ShadowIndex in our exact base executable. Verify the key
+transformation and draw arguments before replacing the runtime's heading-only
+shadow identity. Preserve lit/raster/staging/light/color oracles. VOXEL_CACHE.md
+records future Windows instrumentation and measurements for cache integration.
 
-Public references supplied hypotheses only; no upstream/generated code or runtime
-was incorporated. No proprietary content is tracked/shipped. Source discs/install
-and outpost2-native remain untouched. No Xcode license/global tool change, Windows
-setup, public release or publication occurred.
+Shared cache/pool storage/eviction, actor ordering/invalidation/lifecycle, full house
+creation, fog, general lighting, scenery, animated poses, pathfinding, combat,
+economy, AI, campaigns, multiplayer, audio, original saves and Yuri's Revenge remain
+subsequent work. The active full-game goal is incomplete.
 
-Full shared cache/pool allocation/eviction, actor ordering, house creation, fog,
-general lighting, scenery, animated poses, pathfinding, combat, economy, AI,
-campaigns, multiplayer, audio, original saves and Yuri's Revenge remain subsequent
-work. This milestone is a verified checkpoint, not completion of the full game.
+Public references supplied hypotheses only. No upstream/generated code or runtime
+was incorporated, no proprietary content tracked/shipped, and source discs/install
+and outpost2-native remain untouched. No Xcode license/global tool changes,
+Windows setup, public release or publication occurred.

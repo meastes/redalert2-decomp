@@ -2,7 +2,7 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/REFERENCES.md
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -102,3 +102,12 @@ and docs/HANDOFF.md before continuing.
   flags, converter storage/lifetime, weather/bridges and full actor/full-frame
   integration remain adapters or open. Local static-source tint must not be fed
   into the ordinary house converter.
+- Milestone 13 recovers ordinary lit body/turret keys and successful wrapper/index
+  reuse; VOXEL_CACHE.md supersedes the exact-matrix lit-part cache. Preserve uint32
+  shift/wrap, five frame bits and zero-offset turret mask 0xFFFFFC1F. Lookup precedes
+  model validity. Lit misses render then append without recursive hit; preserve
+  unsorted/hot state and clear hot on successful growth. Lighting/player colors
+  do not invalidate indexed images. DisableVoxelCache forces -1 bypass. Keep stock
+  one-frame HTNK only; animated actor timing is unrecovered and refused. Runtime
+  shadow identity, cross-actor sharing, compressed pool/failure/eviction, lifecycle
+  and full-frame parity remain open; do not silently apply lit keys to shadows.
