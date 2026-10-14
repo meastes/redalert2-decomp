@@ -226,6 +226,17 @@ full actor/frame, nonflat branches, lifetime and runtime promotion remain exclud
 
 ## Recovery procedure
 
+Ordinary map-light migration revisited the same pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield, Units flashed), `docs/testing.md` and
+LICENSE. Hypothesis: locate ordinary numeric/cell inputs and the actual visible-alpha
+constructor, then execute the retained domain. No verified map-light formula was
+supplied. Independent operand/byte/constant and caller/BSurface inspection covers
+13 ranges / 1,064 instructions; the actual caller resolves two constructor leads.
+[MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md) records 17,510 fresh matching results
+per engine, scoped audits and both sanitizer replays. No upstream/header/generated
+code was incorporated. Full INI parsing, source/house/visibility/lifetime, actor/
+frame parity and runtime promotion remain excluded.
+
 Indexed staging migration revisited the same pinned recomp `docs/voxels.md`
 (Following the image onto the battlefield, Shadows, Cost), `docs/testing.md` and
 LICENSE. Hypothesis: locate actual byte Convert/indexed dispatch, dirty bounds and

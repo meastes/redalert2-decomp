@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 indexed staging verified; milestone 19 retained
+# Handoff — supplied 1.006 ordinary map lighting verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_100
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`) and indexed staging/shadow-index decisions.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`) and ordinary map lighting.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -236,7 +236,39 @@ regressions pass. Current source/receipt/engine/data/native hashes and cross-eng
 outputs pass the checkpoint verifier. Source inputs, Outpost 2, Windows task and
 system configuration are untouched.
 
-Next migrate map lighting, then remaining static/unit light/cache/scenery/occupation/lifecycle profiles, re-run retained
+[MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md) records **17,510 fresh original/native
+results per engine**: eight visible-alpha buffers, 1,544 numeric conversions,
+1,509 normalizations, 838 cell/source cases, 13,515 owned-map cells and 96 complete
+lit color/depth surfaces. Both sanitizer replays pass. Thirteen ranges / 1,064
+instructions, four constants and actual BSurface slots have inspected mappings.
+The actual caller/alpha-global store selects 0x410A60 over a similar constructor
+candidate. Native algorithms and runtime/prepared-data gates are unchanged.
+
+Per engine, 16,354 callable roots, 18,541 blocks and 17 guarded allocations check
+caller/input/permitted-write boundaries, including setup/inherited calls. Numeric
+blocks preserve input/caller bytes; cell calls preserve scenario/source records
+and selector globals; alpha surface locks restore their counts. These audits do
+not establish ordered native/original writes, full actor arenas or lifetime/frame
+parity. Ten synthetic guards pass. Local map-light surface opt-in does not migrate
+static/unit light or other descendant defaults.
+
+Fresh profile receipts/assets/expectations stay in `map-light/` subfolders under
+`private/migration/allied-disc/` and `private/migration/supplied-ra2-1006/`.
+Replay pins current source/mapping/engine/exporter/asset/render identities and the
+expectation fingerprint. Cross-engine outputs and both sanitizer receipts pass
+`private/patch-inspection/verify-map-light-checkpoint.py`; its receipt is
+`private/migration/map-light-checkpoint-verification.json`. Retained native inputs
+consume disc render data only; patched research requires explicit native-data-exe.
+
+Fresh affected disc regressions in `private/migration/disc-map-light-regressions/`
+pass: 2,574 static-light and 3,257 unit-light results plus both sanitizer replays.
+An initial relative-engine replay path failed before execution; absolute-path
+replay passed. Build, native/sanitizer synthetic and owned-data checks, import/
+preparation guards and both 170-frame SDL regressions pass. Source/input/native
+identity checks and the 201-candidate source audit pass. Historical evidence,
+source installations/media, Outpost 2, Windows task and system settings are preserved.
+
+Next migrate remaining static/unit light/cache/scenery/occupation/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -396,7 +428,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: finish patched profile/data migration**, beginning with
-map/static/unit light/cache/scenery/occupation/lifecycle profiles,
+static/unit light/cache/scenery/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility

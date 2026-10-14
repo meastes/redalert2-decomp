@@ -25,7 +25,9 @@ and both sanitizer replays. [Shadows and player colors](docs/SHADOW_COLOR_1006.m
 pass **9,812 fresh results on each engine**, with bounded caller/input/write audits
 and both sanitizer replays. [Indexed staging and shadow-index profiles](docs/STAGING_1006.md)
 pass **2,600 fresh behavior cases plus three resets on each engine**, with both
-sanitizer replays. Other rendering/lifecycle profiles and data promotion
+sanitizer replays. [Ordinary map lighting and visible alpha](docs/MAP_LIGHTING_1006.md)
+pass **17,510 fresh results on each engine**, with both sanitizer replays and
+bounded caller/input/write audits. Other rendering/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -347,7 +349,8 @@ build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
   --expectations private/migration/allied-disc/staging/expected.json
 build/tools-env/bin/python tests/compare_map_light.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/map-light/expected.json
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_unit_light.py \
@@ -523,16 +526,16 @@ build/tools-env/bin/python tests/compare_staging.py \
   --report private/migration/allied-disc/staging/sanitize-report.json
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
-  --expectations private/migration/disc-raster-regressions/private/lighting/expected.json \
-  --report private/migration/disc-raster-regressions/private/map-light-sanitize-report.json
+  --expectations private/migration/allied-disc/map-light/expected.json \
+  --report private/migration/allied-disc/map-light/sanitize-report.json
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
-  --expectations private/static-light/expected.json \
-  --report private/static-light-sanitize-report.json
+  --expectations private/migration/disc-map-light-regressions/private/static-light/expected.json \
+  --report private/migration/disc-map-light-regressions/private/static-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
-  --expectations private/migration/disc-staging-regressions-v2/private/unit-light/expected.json \
-  --report private/migration/disc-staging-regressions-v2/private/unit-light-sanitize-report.json
+  --expectations private/migration/disc-map-light-regressions/private/unit-light/expected.json \
+  --report private/migration/disc-map-light-regressions/private/unit-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
   --expectations private/migration/disc-staging-regressions-v2/private/voxel-cache/expected.json \

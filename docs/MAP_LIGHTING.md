@@ -1,5 +1,10 @@
 # Milestone 10: ordinary map-light inputs
 
+[MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md) adds independently mapped and executed
+RA2 1.006 coverage for the retained 17,510-result domain, both sanitizer replays
+and scoped caller/input/write audits. Runtime/data promotion remains pending;
+the historical disc evidence below retains its exact identity.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
@@ -183,7 +188,8 @@ build/native/presentation-check private/game build/lighting
 # After the sanitizer build documented in README:
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
-  --expectations private/lighting/expected.json --report private/map-light-sanitize-report.json
+  --expectations private/migration/allied-disc/map-light/expected.json \
+  --report private/migration/allied-disc/map-light/sanitize-report.json
 ```
 
 No new dependency or derived data file is added. Runtime GAME.EXE access remains
