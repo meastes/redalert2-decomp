@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 presentation primitives verified; milestone 19 retained
+# Handoff — supplied 1.006 voxel raster profile verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -16,7 +16,7 @@ Read [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md
 ## Current baseline transition
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
-Drive/curves/timing/targeting (`5207979`) and lighting/palette/depth primitives.**
+Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`) and voxel loader/pose/raster.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -90,7 +90,42 @@ Historical disc presentation evidence is preserved. The primitive runner explici
 retains disc render inputs, with fresh equality checks against consumed patched
 normal/math data. Prepared-file/runtime gates and asset precedence remain unchanged.
 
-Next migrate remaining rendering/lifecycle profiles, re-run retained
+[RASTER_1006.md](RASTER_1006.md) records **707 fresh original/native results per
+engine**: three stock VXL loader metadata/span results, 128 poses, 192 products,
+192 lighting setups and 192 complete 256×256 indexed buffers. All eight traversals
+occur; both native ASan/UBSan replays pass. 31 complete ranges / 2,512 instructions,
+15 data ranges, Drive RTTI/slot 9, actual light-angle caller and lit dispatch 4/5
+have independent inspected mappings. Native algorithms are unchanged.
+
+The optional embedded-palette loop changes `jl` to `jb`; UseContainedPalette=0
+skips it. Optional palette/error/multisection/nonflat/alternate dispatch behavior
+receives no executed parity claim. 2,499 callable roots and 640 isolated blocks
+per engine audit caller/ESP/register/input/permitted-write boundaries; 12 loader
+allocations retain canaries. File/heap services remain supplied and ordered native/
+original writes/full actor arena/lifetime remain outside this audit.
+
+Raster expectations/receipts/assets/buffers stay in the per-profile `raster/`
+folders under `private/migration/`. Seven synthetic guards pass. Replays verify
+all source/data/asset/engine identities and fresh receipt fingerprints. Fresh
+runs refuse existing evidence, and replay cannot replace original receipts.
+The runner now takes an explicit render-data path; its legacy default remains
+for unmigrated callers. Runtime/preparation inputs retain the disc profile, with
+fresh consumed-table equality checks against the patched engine. Descendant
+oracles still reject patched engines by default.
+
+Fresh inherited **disc** regressions pass in
+`private/migration/disc-raster-regressions/`: 424 composition, 9,812 shadow/color,
+2,603 staging protocol results (2,600 behavior cases), 4,743 lit-cache protocol
+results, 2,204 shadow-key protocol results, 17,510 map-light, 2,574 static-light,
+3,257 unit-light, 420 scenery, 808 props and 1,128 terrain-type results. Historical
+outputs are preserved. Both raster sanitizer replays, native/sanitizer synthetic
+checks, owned-data checks, seven raster/eight presentation guards and both
+170-frame SDL regressions pass. The arm64 executable and retained engine hashes
+are rechecked; 182 source candidates, Python syntax, Markdown links and diff checks
+pass. Source installations/Outpost 2 are untouched. No original-game observation
+or runtime promotion occurred.
+
+Next migrate composition and remaining rendering/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -250,7 +285,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: finish patched profile/data migration**, beginning with
-flat voxel poses/loader/raster, then composition/light/cache/scenery/occupation/lifecycle profiles,
+composition/light/cache/scenery/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility

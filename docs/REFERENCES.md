@@ -249,6 +249,16 @@ Evidence status and remaining adapters:
 Code reuse: none, or authored file/license/notices recorded in THIRD_PARTY.md
 ```
 
+The RA2 1.006 voxel migration revisited pinned redalert2-recomp `docs/voxels.md`
+(The path of one unit, The buffers, Following the image onto the battlefield),
+`docs/testing.md` and LICENSE, and the pinned YRpp `FileFormats/VXL.h` above.
+Loader/runtime-tail, actual interface/dispatch and oracle isolation were hypotheses.
+Exact-engine inspection establishes 31 ranges / 2,512 instructions, consumed data
+and the optional embedded-palette branch difference; **707 fresh results per engine**
+and two native sanitizer replays establish the stock bounded domain. See
+[RASTER_1006.md](RASTER_1006.md). No reference/header/generated code was incorporated;
+whole actor/frame, optional palette and runtime promotion remain excluded.
+
 ## Licenses and private material
 
 [redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)
