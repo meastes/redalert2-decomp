@@ -7,6 +7,10 @@ turn its body/turret, and move across unobstructed level ground.
 **Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
+The native runtime reads supplied local files and needs no mounted disc, original
+Windows launcher or SafeDisc driver. Disc import is an optional preparation step.
+The existing no-CD Windows builds are research/observation targets with separately
+recorded hashes and modifications; they do not run inside the native app.
 
 The user supplied patches targeting **RA2 1.006 / YR 1.001** and prefers them for
 future recovery. Their package hashes/payloads are inspected; pristine resulting

@@ -25,6 +25,9 @@ and docs/HANDOFF.md before continuing.
 - Original assets, executables, disassembly, copied research material, environments,
   previews and binaries stay under ignored private/ or build/, never tracked.
 - Never modify the user's source discs/install. Do not download replacement game files.
+- Native runtime loads supplied local files without mounted-media checks, CD
+  authentication, SafeDisc/DRM drivers or the original Windows launcher. Disc
+  import remains optional read-only preparation, not a runtime dependency.
 - The sibling outpost2-native project is read-only. Do not run builds/tests or edit
   there; it may have ongoing work.
 - Do not accept Xcode licenses or change global xcode-select. Honor DEVELOPER_DIR.
@@ -38,7 +41,10 @@ and docs/HANDOFF.md before continuing.
   believes the Windows installation also has no-CD modifications; record that
   provenance and do not treat it as pristine. WINDOWS_TESTING.md records the
   separate mike-gaming research task. Source installations stay read-only; patch/
-  compatibility experiments use copies. No new copy-protection bypass is requested.
+  compatibility experiments use copies. The user authorizes existing supplied
+  no-CD executables for Windows research/observations; pin their hashes and record
+  modifications separately from pristine evidence. Do not create/download a new
+  bypass or change drivers/security to run protected launchers.
 
 - Drive arithmetic requires round-toward-zero and a float32 interpolation store.
   Preserve scoped FP state restoration and strict compilation; see MOVEMENT.md.

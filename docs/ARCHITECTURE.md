@@ -3,6 +3,16 @@
 The engine is a native C++20 program. SDL3 owns windows, input, frame presentation,
 and the monotonic clock. The first host tested is Ivalice, an Apple Silicon Mac.
 There is no Wine, Rosetta, Windows process, or original-code execution in the app.
+The native runtime loads the user's local game files without CD authentication,
+mounted-media checks, SafeDisc drivers or the original Windows launcher. Importing
+legitimate media is optional read-only preparation. Reproducing gameplay and
+presentation does not require reconstructing the distribution's DRM.
+
+User-supplied no-CD builds may run in isolated Windows research copies for
+observations. Their modifications and exact hashes must be recorded separately
+from pristine binaries and verified routine evidence. They are not a native runtime
+dependency. The current native loader's hash-checked GAME.EXE access remains data
+only (track tables); a new binary needs its own verified data/address profile.
 
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
