@@ -1,4 +1,4 @@
-# Handoff — patched-baseline preparation; milestone 19 retained
+# Handoff — supplied 1.006 identity and Facing verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -13,64 +13,56 @@ Read [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 
 ## Current baseline transition
 
-The user supplied `private/patches/RA21006EN.EXE` and
-`YURI-1001-ENGLISH.EXE` and prefers RA2 1.006, then YR 1.001 as future recovery
-baselines. [PATCH_BASELINE.md](PATCH_BASELINE.md) records full package/engine/
-payload hashes and acceptance. Both packages passed read-only inspection; they
-are RTPatch 5.20 delta wrappers, not standalone game executables. No patch has
-been applied by this Mac task, and no pristine resulting game executable/profile
-has been established. Existing runtime/data and all milestone evidence retain
-the exact disc hash below. Do not extend disc-address recovery while this transition
-is unresolved or silently transfer addresses/results to a patched label.
+**Completed checkpoint: supplied RA2 1.006 materialization and Facing migration.**
+[BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
+The private virtual patch engine returned 0 after 13 patches (four modified files,
+nine added, zero missing/invalid/skipped). All 16 final root files were saved and
+fingerprinted; retained source inputs remain unchanged. No host registry or source
+installation was exposed. The experimental probe stays private and is not a
+supported installer or native dependency.
 
-`tools/inspect_patch.py` uses existing research pefile; `tests/test_patch_inspection.py`
-passes three synthetic identity/output guard tests. `./test.command` also passes
-the existing synthetic/import/preparation suites. Private reports are
-`private/patch-inspection/{ra2-1006,yr-1001}.json`. No gameplay or dependency changed.
+Patched base `game.exe`, 4,485,392 bytes, embedded 1.08, SHA-256:
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+It is byte-identical to the explicitly approved Windows copy at
+`private/windows-baseline-20261014/game.exe`. Eleven output archive/map hashes
+match Windows metadata. This establishes supplied-patch lineage; it does not
+certify publisher authenticity, the entire no-CD installation or Yuri's Revenge.
 
-The user started **Red Alert 2 Windows** on mike-gaming and explicitly authorized
-diagnostics and isolated-copy experiments. [WINDOWS_TESTING.md](WINDOWS_TESTING.md)
-records task/host identifiers and reported hashes. The user believes official and
-no-CD modifications are present, so installed/backup stock identities are unknown.
-Its first user-initiated turn wrote an executable CSV inside `D:\Games\RA2`;
-preserve it. Our follow-ups keep further source access read-only and all research
-outside the installation. Read task results rather than requiring cross-task replies.
-The Windows task verified a 354-file copy and successfully launched copied
-`RA2MD.exe` / `gamemd.exe`; the user confirmed it worked. Final checks reported
-zero source hash changes and zero new source files. No compatibility/official
-patch was applied; startup success does not establish the prior failure's cause.
-Base RA2 startup and clean patched identity remain unresolved. Allied media is
-confirmed at F:; engine/launcher/cabinet and both expanded archives match the Mac
-imports. A fresh copy using the exact original backup launcher with installed
-engine e6418111... reached "Access Denied"; no engine was in its recorded process
-snapshot. The user supplied "Please login with admin privileges and try again"
-and authorized an admin retry. That retry exited 1 with matching Secdrv
-driver-block events; final checks reported zero changed hashes/new files across
-354 source files and preserved the working YR copy. This is a pre-render startup
-blocker, not a renderer failure.
-Clean inputs were separately prepared from F: in private Windows research storage.
-WINDOWS_TESTING.md records full identities/provenance; local summary is
-`private/patch-inspection/windows-base-ra2.json`. Safe copy-only patch destination
-and registry effects still need verification before applying the official delta.
-The user now explicitly directs existing supplied no-CD versions for Windows
-research. That direction supersedes protected-launcher/media/admin experiments;
-the Windows task has been instructed to establish a base-RA2 launch in fresh
-research storage using existing local files. Its earlier direct engine exit-0
-probe remains unresolved. Retrieve results without requiring a return message.
-No new bypass/download or driver/security change is part of this work. Record
-modified executable hashes and relevant differences separately from pristine
-patch output and routine evidence. The native runtime already uses local supplied
-files without mounted-media authentication, SafeDisc or the Windows launcher;
-those distribution mechanisms are outside reconstruction scope.
-The missing base launcher and divergent registry install paths are findings,
-not a diagnosis of the user's earlier YR failure.
-Our `tools/windows_diagnostics.ps1` passed syntax, all three requested output
-guards and six independent core hash checks under PowerShell 7.6.5 on mike-gaming.
-The Windows canonical source matches the Mac SHA-256 exactly; no source fix was
-needed. Its 167-file inventory had no unstable files and made no game launches.
-Windows evidence paths/hashes and the successful YR launch command are in
-WINDOWS_TESTING.md; local summary is `private/patch-inspection/windows-validation.json`.
-This tests research tooling and user-observed YR startup, not the native Windows game.
+Eight complete Facing/helper ranges (358 instructions) have independently checked
+operands/control flow. **16,598 fresh original/native comparisons pass on patched
+and disc engines**, with caller/ESP/register/write-range/arena audits. Patched
+ASan/UBSan comparison also passes. `compare_original.py` accepts these two hashes
+for Facing only; its original EXPECTED import remains disc-only for every other
+oracle. Three synthetic profile/evidence guard tests pass. No runtime gate changed.
+Reports remain profile-specific; do not overwrite/relabel disc evidence.
+
+All selected presentation candidates except rules.ini retain hashes (63/64).
+The 15 changed rules keys leave all HTNK/INGALITE fields, TreeStrength and
+ExtraUnitLight unchanged (68 checks). Numeric tables have byte-identical leads,
+but transition/track data has duplicate copies; identify callers and pointers
+before accepting either. Effective original archive/loose-file precedence remains
+unverified. Existing prepared files and native runtime remain disc-only.
+
+Next migrate Drive/targeting and presentation/lifecycle profiles, re-run retained
+original suites, establish effective asset precedence, then run native patched
+integration before promotion. Milestone 20's ground traversal/eligibility follows.
+No new disc-address subsystem should substitute for that migration. YR 1.001
+materialization remains later work.
+
+The authorized **Red Alert 2 Windows** task now has working base and YR research
+copies. Base uses the unchanged supplied generic launcher renamed in private
+storage, with cnc-ddraw v7.1.0.0; the user confirmed menu and minimize/restore
+success. [WINDOWS_TESTING.md](WINDOWS_TESTING.md) records full launcher/wrapper/
+configuration/download/license provenance, source integrity and the approved
+one-engine transfer. No new bypass, host patch, driver/security change or native
+Windows build occurred. Read task results; no cross-task reply is required.
+
+Current evidence: `private/official-1006-probe/manifest.json`,
+`private/patch-inspection/materialization-verification.json`,
+`facing-official-mapping.json`, `facing-{1006,disc}*-report.json`,
+`archive-member-comparison.json`, `rules-comparison.json` and `table-candidates.json`.
+The private source-input/Windows metadata summaries accompany them. Public source
+contains only authored inspection/test code, metadata mappings and concise notes.
 
 ## What works and what is supplied
 
@@ -118,6 +110,11 @@ build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
   --expectations private/placement/expected.json --report private/lifecycle-sanitize-report.json
 python3 tools/audit_source.py
+build/tools-env/bin/python tests/test_facing_profiles.py
+build/tools-env/bin/python tools/verify_facing_mapping.py \
+  --disc private/disc-allied/game.exe --patched private/official-1006-probe/game.exe
+build/tools-env/bin/python tests/compare_original.py \
+  --exe private/official-1006-probe/game.exe --report private/facing-1006-report.json
 ```
 
 README retains the earlier owned-data/oracle/sanitizer commands. Original instructions
@@ -134,6 +131,12 @@ and zoom; [ / ] changes speed; C cycles colors; L toggles the source; Space paus
 Escape quits. Controls and direct routing remain host policies.
 
 ## Verification completed
+
+Current baseline checkpoint: build, 228 native synthetic checks, disc/preparation
+tests, owned light/scenery checks and both 170-frame SDL regressions pass on the
+retained disc inputs. The scoped patched/disc Facing runs and patched ASan/UBSan
+run above are fresh; other original suites were not rerun for this checkpoint.
+The milestone 19 evidence below remains specific to its disc hash.
 
 - **3,868 new original/native results**: 1,860 layer vectors, 559 complete type-ground
   adjustments and 1,449 lifecycle vectors. The latter execute **4,580 root calls**,
@@ -178,8 +181,9 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 
 ## Next work
 
-**Next bounded slice: ordinary ground-layer sorting/draw traversal and Terrain draw
-eligibility, after patched-baseline materialization and verification.** Consult pinned Object/Display declarations as naming leads, locate
+**Next bounded slice: finish patched profile/data migration**, beginning with Drive/
+targeting, then presentation/lifecycle and original archive precedence. Ground-layer
+sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
 state transitions, ties and skipped actors. Recover this boundary before mixing the
 moving Rhino into scenery scheduling or claiming dynamic invalidation. LIFECYCLE.md

@@ -2,9 +2,12 @@
 
 October 14, 2026. **Preferred targets: base RA2 1.006, then YR 1.001.**
 The user supplied both patches and requested patched versions as the basis for
-future recovery. Patch identification is complete; materializing and verifying
-the resulting game executables is pending. No patched runtime support or new
-original-behavior result is claimed by this checkpoint.
+future recovery. The supplied base patch is now completely materialized; its engine
+hash is `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`,
+identical to the privately copied Windows base engine. [BASELINE_1006.md](BASELINE_1006.md)
+records all outputs, virtual-host boundaries and 16,598 passing patched Facing
+comparisons. Other profiles, native asset/data promotion and YR materialization
+remain pending. No patched native-runtime support is claimed.
 
 The native application's intended runtime needs **no mounted disc or DRM**. It
 loads user-supplied local assets; the original launcher, SafeDisc and CD checks
@@ -29,7 +32,9 @@ not the game. Both have a zero-length PE security directory. Their identical
 `20530/19274/1033` resource contains a four-byte length followed by a 171,520-byte
 patch-engine DLL, SHA-256
 `8b8d253f39d734611644d4d0833cf5c297c63dd9acaca55d5117a8f0af8eb7a2`.
-No engine code was extracted into tracked source, incorporated or executed.
+No engine code was extracted into tracked source or incorporated. The later private
+virtual materialization executes the supplied DLL in research-only Unicorn; it is
+not a runtime dependency. Its successful result and fixtures are recorded separately.
 
 Payloads begin at file offset 209,408 (`0x33200`), with RTPatch signature
 `4b 2a 08 02`. RA2's 2,733,630-byte overlay hashes to
@@ -80,7 +85,9 @@ are `private/patch-inspection/ra2-1006.json` and `yr-1001.json`.
    only after its explicit destination and registry behavior are established. If
    needed, use an isolated Windows research environment with copy-only installation
    records; do not redirect the host's source-install registry. Keep logs and compare
-   source hashes afterward. This application has **not** been attempted here.
+   source hashes afterward. The successful Mac route instead uses an entirely
+   in-memory filesystem/registry, including the observed Version stores and the
+   unchanged DLL's final exception handler; it exposes no host Windows APIs.
 3. Record success, changed asset hashes, resulting `game.exe` SHA-256, bytes, PE
    layout and embedded version. Record `gamemd.exe` independently when YR work begins.
    Keep resulting files and reports in ignored private storage. Do not infer a
@@ -98,8 +105,9 @@ are `private/patch-inspection/ra2-1006.json` and `yr-1001.json`.
    fingerprints consistent with its executable profile. Promotion requires native
    integration regressions as well as the new original-routine evidence.
 
-The actual preferred target executable hash is currently **unknown**. No new
-disc-address subsystem recovery should proceed while this transition is unresolved.
+The preferred base target hash is established above; **only Facing has a migrated
+executed profile so far**. No new disc-address subsystem recovery should proceed
+as a substitute for completing the remaining patched migration.
 Baseline materialization does not require a runnable game UI; integration observations
 do. Keep Windows launch troubleshooting separate from binary migration acceptance.
 The earlier authorized backup-launcher tests used Allied media at F:, whose
@@ -108,7 +116,8 @@ engine/launcher/cabinet hashes match our Mac imports. The stock launcher reached
 Secdrv driver-block events. Protected-launcher testing is now superseded by the
 user's no-CD direction. Clean inputs were separately prepared from that media.
 [WINDOWS_TESTING.md](WINDOWS_TESTING.md) records paths, hashes and the exact tested
-launcher/engine pair. No official delta has been applied. Keep launcher/startup
+launcher/engine pair. The supplied delta has now succeeded in private virtual
+materialization, with no host registry/installation changes. Keep launcher/startup
 evidence separate from pristine patched engine provenance. No mounted media is
 needed for static analysis or isolated original-routine tests.
 
@@ -117,12 +126,12 @@ needed for static analysis or isolated original-routine tests.
 Milestones 1–19 remain specific to Allied-disc `game.exe`, embedded version `1.08`,
 SHA-256 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 Their evidence is neither invalidated nor silently reassigned by this preference.
-The existing app and test gates still use that build; patch/expansion archive
+The existing app and all other oracle gates still use that build; patch/expansion archive
 merging remains unimplemented. `./build.command`, `./run.command` and the README
 disc-build regressions remain usable. No new gameplay behavior was added.
 
 The native app never executes original code. Its executable-read boundary remains
-hash-checked track data only. The patch inspector and future Windows patch application
+hash-checked track data only. The patch inspector and private virtual materialization
 are private research tooling, not application dependencies. No Wine/Rosetta runtime,
 game-content downloads, original-code incorporation, source-install changes or
 Windows-native build support was introduced.

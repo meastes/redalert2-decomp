@@ -8,9 +8,10 @@ project has been incorporated, and neither project was built or run here.
 ## Goal and authority
 
 October 14 baseline steering: [PATCH_BASELINE.md](PATCH_BASELINE.md) records a
-preferred future RA2 1.006 / YR 1.001 basis. Supplied package identity is established;
-pristine resulting executable identity and migration are pending. The Windows
-installation likely includes no-CD modifications, per the user. The inspected
+preferred RA2 1.006 / YR 1.001 basis. [BASELINE_1006.md](BASELINE_1006.md) now
+establishes the supplied base-patch engine and its first migrated Facing oracle;
+other profiles and runtime promotion remain pending. The user reports a no-CD
+installation; its base engine exactly matches the supplied patch's output. The inspected
 upstream Steam/EA patch labels remain discovery leads, not evidence of equal
 binary content or stock provenance. Existing recovery retains its disc hash.
 
@@ -21,7 +22,7 @@ The community's decompilation/native-port terminology describes that direction.
 Adopting an automatically lifted game runtime is a different implementation
 strategy and is not authorized by adding these references.
 
-The supplied base executable remains the oracle identified in
+The retained milestone 1–19 executable remains the oracle identified in
 [RECOVERY.md](RECOVERY.md): embedded version `1.08`, SHA-256
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 Its recovered behavior, not another project's naming, patches or output, decides
@@ -174,6 +175,14 @@ tails. [LIFECYCLE.md](LIFECYCLE.md) records 3,868 matching results, including th
 1,695-call whole-map sequence, ordered-write/arena/stack audits and supplied
 services. No unlicensed header/generated code was incorporated. Original global
 traversal, visibility, construction, heap ownership and clearance remain open.
+
+The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
+`docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
+engine differs from the materialized 4,485,392-byte target. Version labels do not
+establish equal bytes or addresses. Independent complete Facing-range/operand
+inspection and 16,598 executed comparisons establish the scoped new profile;
+BASELINE_1006.md records mappings, fixtures and remaining migration. No upstream
+authored/generated code was incorporated and no address offset was assumed.
 
 ## Recovery procedure
 
