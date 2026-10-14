@@ -37,8 +37,9 @@ results on each engine** (4,730 behavior cases plus 13 resets), with both saniti
 replays and scoped caller/input/heap/supplied-write audits. [Flat Unit shadow keys/
 Foot dispatch](docs/SHADOW_KEYS_1006.md) passes **2,204 fresh protocol results per
 engine** (2,203 behavior cases plus one reset), including complete masks/crops, both
-sanitizer replays and scoped audits. Other
-rendering/lifecycle profiles and data promotion
+sanitizer replays and scoped audits. [Ordinary scenery, trees and props](docs/SCENERY_1006.md)
+pass **2,356 fresh results on each engine**, with both sanitizer replays and explicit
+SHP wrapper patch differences. Occupation/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -374,13 +375,13 @@ build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain/expected.json
+  --expectations private/migration/allied-disc/scenery/expected.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain-types/expected.json
+  --expectations private/migration/allied-disc/terrain-types/expected.json
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/props/expected.json
+  --expectations private/migration/allied-disc/props/expected.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_lifecycle.py \
@@ -491,7 +492,7 @@ compare forwarding, full color/depth planes and palette tables. Map/image/health
 actor inputs, successful allocation and warm alpha-registry storage are fixtures;
 combined calls execute both final shape draws. Full file-loader/actor lifecycle,
 ordering, visibility and whole-frame parity are excluded. Protected owned exports
-and identity-checked expectations stay under `private/terrain/`. See
+and per-profile identity-checked expectations stay under `private/migration/`. See
 [SCENERY.md](docs/SCENERY.md) for clipping/depth rules and exact boundaries.
 The props suite extends that boundary to all 23 supplied ordinary props, including
 raw SHP bodies/shadows. Its 808 results compare complete Terrain and frame color/depth
@@ -568,15 +569,15 @@ build/tools-env/bin/python tests/compare_shadow_keys.py \
   --report private/migration/allied-disc/shadow-keys/sanitize-report.json
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain/expected.json \
+  --expectations private/migration/allied-disc/scenery/expected.json \
   --report private/migration/disc-unit-light-regressions-v2/private/scenery-sanitize-report.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain-types/expected.json \
+  --expectations private/migration/allied-disc/terrain-types/expected.json \
   --report private/migration/disc-unit-light-regressions-v2/private/terrain-types-sanitize-report.json
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-unit-light-regressions-v2/private/props/expected.json \
+  --expectations private/migration/allied-disc/props/expected.json \
   --report private/migration/disc-unit-light-regressions-v2/private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \

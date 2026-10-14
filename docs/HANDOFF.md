@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 lit-cache/shadow keys verified; migration continues
+# Handoff — supplied 1.006 ordinary scenery verified; migration continues
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [SCENERY_1006.md](SCENERY_1006.md), [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CAC
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`), lit voxel-cache keys/reuse (`87e465a`) and flat Unit shadow keys/Foot dispatch.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`), lit voxel-cache keys/reuse (`87e465a`) flat Unit shadow keys/Foot dispatch (`c4b0b7f`) and ordinary scenery/tree/prop profiles.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -416,12 +416,60 @@ executed no original routines and required no evidence regeneration. No playtest
 repair or new cache infrastructure occurred. These are partial costs,
 not total inherited delivery time or independent acceptance.
 
+## Ordinary scenery/tree/prop checkpoint
+
+[SCENERY_1006.md](SCENERY_1006.md) records **2,356 fresh results per engine**:
+420 scenery, 1,128 tree-type and 808 prop results. Both sanitizer replays pass;
+all outputs equal each other and the retained disc suites. Native algorithms,
+prepared data and runtime gates remain unchanged. No original-game observation
+or whole-frame parity claim is added. This is a committed checkpoint candidate,
+not an independently accepted complete baseline delivery.
+
+Fourteen aligned ranges / 1,564 instructions, 42 new explicit mappings, actual
+Terrain/TerrainType/span dispatch and three theater extensions are inspected.
+The SHP wrapper has changed prologue/cleanup regions with separately reviewed
+fingerprints: null-image guard, reordered valid loads/pushes, delayed EBX pop and
+compensated destructor stack pointer. Valid-image behavior receives execution
+comparison; null-image handling is inspection only. Each engine audits 6,405
+callable roots, 76 blocks and 996 allocations across the three suites. Reload
+retains ordered pointer/ownership writes and service events. Full actor arenas,
+original file/heap/converter lifetime, alternate animation/status and global
+scheduling/full-frame parity remain open.
+
+Fresh receipts/exports/synthetic fixtures remain in each engine profile's
+`scenery/`, `terrain-types/` and `props/` migration folders. README replay commands
+now point there; historical disc evidence remains intact. Ten new guards pass.
+Mapping receipt: `private/patch-inspection/scenery-1006-mapping.json`. Sources and
+engine/input/native/receipt fingerprints, both sanitizer receipts, cross-engine
+and historical outputs are checked by the private checkpoint verifier.
+
+Short probes repaired a disc-address vtable read, a strength-prefix allowance
+missing nested pushes and the reload root selection. Initial full executions
+correctly rejected unaccounted 27-row alpha-table registration (16.53 / 17.84 s);
+no evidence was accepted. The final fixture bounds the new registry slot/count
+and alpha reference counts while preserving existing data. Synthetic guard import/
+name/path typos and a private verifier string/Path typo were corrected; neither
+requires original regeneration. No original instruction byte or native runtime
+changed. No playtest repair/new caching infrastructure occurred.
+
+Fresh original generation: scenery **16.37 / 17.19 s**, tree types **38.34 / 39.90 s**,
+props **21.31 / 21.96 s** (disc / patched). Native comparisons: **8.70 / 8.68 s**,
+**31.64 / 31.72 s**, **30.20 / 30.32 s**. Whole fresh CLIs: **26.75 / 29.24 s**,
+**72.67 / 75.68 s**, **55.74 / 56.29 s**. Engines ran in parallel, potentially
+contending for CPU. Full inherited implementation/delivery time is unavailable.
+Sanitizer replays: **11.81 / 15.40 s**, **42.18 / 43.53 s** and **36.54 / 36.96 s**
+for scenery/tree types/props. Checkpoint verification: **9.70 s** in
+`private/migration/scenery-checkpoint-verification.json`. The previous build/owned-data/real SDL checks still cover this
+unchanged native build; complete coverage on promoted data remains required at
+the final migration delivery. Next: occupation/lifecycle and archive precedence,
+then preparation/runtime promotion and actor traversal/drawing integration.
+
 ## Active delivery and cadence trial
 
 The next complete delivery is **the selected 1.006 baseline running the existing
 prototype scenario**: original map, scenery, selectable Rhino, body/turret turning,
 movement and lighting/cache behavior with consistent prepared inputs. Dependencies
-remaining: scenery/type/prop/occupation/lifecycle profiles, original
+remaining: occupation/lifecycle profiles, original
 archive precedence and coordinated preparation/runtime gate promotion. Completion
 requires fresh applicable patched evidence, guarded replay of eligible unchanged
 coverage and complete native/owned-data/real SDL verification on promoted inputs.

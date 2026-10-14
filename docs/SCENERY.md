@@ -1,5 +1,8 @@
 # Milestone 15: one static terrain tree and its SHP draws
 
+The separately hash-selected supplied 1.006 migration is recorded in
+[SCENERY_1006.md](SCENERY_1006.md). This note preserves the original disc evidence.
+
 October 14, 2026. Baseline `23f2b37` (milestone 14). Ivalice, Apple Silicon macOS.
 Base Allied-disc GAME.EXE, embedded version 1.08, image base `0x400000`, SHA-256:
 
