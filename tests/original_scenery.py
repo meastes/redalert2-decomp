@@ -18,14 +18,14 @@ class SceneryOracle(UnitLightOracle):
   self.body_blitter=struct.unpack('<I',self.u.mem_read(self.cvt+0x158,4))[0]
   self.shadow_blitter=struct.unpack('<I',self.u.mem_read(self.cvt+0x114,4))[0]
   self.put(self.shadow_blitter+4,0x7bef)
- def inputs(self,frames,height,light,location=(13,-17),clip=(4,3,90,80),render_full=False):
+ def inputs(self,frames,height,light,location=(13,-17),clip=(4,3,90,80),render_full=False,canvas=(155,155)):
   actor=0x1b10000;kind=0x1b11000;vt=0x1b12000;cell=0x1b13000;shape=0x1b90000
   self.u.mem_write(actor,bytes(0x200));self.u.mem_write(kind,bytes(0x400));self.u.mem_write(cell,bytes(0x200));self.u.mem_write(vt,bytes(0x200))
   self.put(actor,vt);self.put(actor+0xb0,kind);self.put(actor+0x6c,2)
   self.put(actor+0x88,10*256+128);self.put(actor+0x8c,11*256+128);self.put(actor+0x90,height)
   self.put(vt+0x1a0,0x41b320);self.put(vt+0x1b8,0x5ccd40);self.put(vt+0x68,0x1202300)
   self.put(cell+0x34,self.cvt);self.u.mem_write(cell+0x10a,struct.pack('<h',123));self.u.mem_write(cell+0x10c,struct.pack('<h',light))
-  self.u.mem_write(shape,struct.pack('<4H',0,155,155,frames));self.u.mem_write(0x7c3965,b'\1');self.put(0x821c7c,0x1600000)
+  self.u.mem_write(shape,struct.pack('<4H',0,*canvas,frames));self.u.mem_write(0x7c3965,b'\1');self.put(0x821c7c,0x1600000)
   self.u.mem_write(ARG,struct.pack('<6i',*location,*clip));records=[]
   def service(u,a,n,ctx):
    if a not in (0x5453b0,0x1202300,0x49ea80):return
@@ -49,7 +49,7 @@ class SceneryOracle(UnitLightOracle):
   self.blit(w,h,[0],1,1,[0,0,1,1],[0,0],[0,0,w,h],-1,1000,colors,depth,alpha,palette)
   self.put(self.body_blitter+4,0x1900000);self.put(self.body_blitter+8,self.alpha_map)
   self.u.mem_write(0x1b90000,blob)
-  self.inputs(2,height,light,location,clip,True)
+  self.inputs(2,height,light,location,clip,True,struct.unpack_from('<2H',blob,2))
   return [list(struct.unpack('<'+str(w*h)+'H',self.u.mem_read(addr,w*h*2))) for addr in (0x1700000,0x1780000)]
  def converter(self,primary,secondary,tint,shades):
   cvt=0x1b60000;pal=0x1b61000;other=0x1b62000;surface=0x1b43000

@@ -23,13 +23,17 @@ with tempfile.TemporaryDirectory(prefix='scenery-assets-',dir=build) as work:
   else:assert r.returncode==0,(name,r.stderr)
   checks+=1
  run('stock')
- for key in ('IsAnimated','SpawnsTiberium','IsVeinhole'):
-  run(key,{'rules.ini':originals['rules.ini']+f'\n[TREE01]\n{key}=yes\n'.encode()},'Only stock static ordinary TREE01')
- run('strength',{'rules.ini':originals['rules.ini']+b'\n[TREE01]\nStrength=1\n'},'Only stock static ordinary TREE01')
- run('image',{'rules.ini':originals['rules.ini']+b'\n[TREE01]\nImage=TREE02\n'},'Only stock static ordinary TREE01')
+ run('unverified-theater',{'mp03t4.map':originals['mp03t4.map'].replace(b'Theater=TEMPERATE',b'Theater=SNOW')},'Only TEMPERATE maps are currently verified')
+ run('strength-sentinel',{'rules.ini':originals['rules.ini']+b'\n[TREE01]\nStrength=-1\n'})
+ for tree in ('TREE05','TREE13','TREE28'):
+  run(tree+'-animated',{'rules.ini':originals['rules.ini']+f'\n[{tree}]\nIsAnimated=yes\n'.encode()},'Only stock static ordinary tree types')
+ for key in ('IsAnimated','SpawnsTiberium','IsVeinhole','WaterBound'):
+  run(key,{'rules.ini':originals['rules.ini']+f'\n[TREE01]\n{key}=yes\n'.encode()},'Only stock static ordinary tree types')
+ run('strength',{'rules.ini':originals['rules.ini']+b'\n[TREE01]\nStrength=1\n'},'Only stock static ordinary tree types')
+ run('image',{'rules.ini':originals['rules.ini']+b'\n[TREE01]\nImage=TREE02\n'},'Only stock static ordinary tree types')
  for key,value in [('Theater','no'),('Foundation','2x2'),('Image','TREE02')]:
-  run(key,{'art.ini':originals['art.ini']+f'\n[TREE01]\n{key}={value}\n'.encode()},'Only stock static ordinary TREE01')
- run('map-override',{'mp03t4.map':originals['mp03t4.map']+b'\n[TREE01]\nName=Override\n'},'Only stock static ordinary TREE01')
+  run(key,{'art.ini':originals['art.ini']+f'\n[TREE01]\n{key}={value}\n'.encode()},'Only stock static ordinary tree types')
+ run('map-override',{'mp03t4.map':originals['mp03t4.map']+b'\n[TREE01]\nName=Override\n'},'Only stock static ordinary tree types')
  bad=bytearray(originals['tree01.tem']);bad[16]=2
  run('format',{'tree01.tem':bad},'Only format-3 SHP')
  run('truncated',{'tree01.tem':originals['tree01.tem'][:-16]},'Truncated or invalid')

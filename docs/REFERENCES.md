@@ -130,6 +130,15 @@ No generated game code was incorporated. Preserve movement, voxel and lighting
 regressions when extending to other stock nonanimated trees; verify each type/image
 decision in this base binary before enabling it.
 
+Milestone 16 revisited those same pinned OpenRA ShpTSLoader/COPYING and YRpp
+TerrainTypeClass naming/default leads. Exact-base strength-default prefix and the
+complete theater-image reload established identifier-based filenames, guard/free
+decisions and ordered pointer/ownership stores. [TREE_TYPES.md](TREE_TYPES.md)
+records 1,128 matching results, including every supplied ordinary tree image.
+No new upstream or generated code was incorporated; the existing licensed SHP
+adaptation remains attributed. Registry/loader ownership, occupation and actor
+lifecycle remain outside the claim.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

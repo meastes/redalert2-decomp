@@ -32,6 +32,12 @@ static void put32(Bytes& b,std::size_t p,std::uint32_t v){for(int i=0;i<4;++i)b.
 static void putFloat(Bytes& b,std::size_t p,float f){put32(b,p,std::bit_cast<std::uint32_t>(f));}
 int main() {
  try {
+    require(terrainStrengthDefault(-1,200)==200&&terrainStrengthDefault(0,200)==0,"Terrain strength sentinel defaults to TreeStrength only for -1");
+    const auto reload=terrainImageReload("TREE28",true,true,7,false,0,1);
+    require(reload&&reload->filename=="TREE28.TEM"&&reload->releasePrevious,"Terrain theater reload uses type ID and releases owned nonnull image");
+    require(!terrainImageReload("TREE01",true,true,7,false,0,0)&&!terrainImageReload("TREE01",false,true,7,true,0,1),"Same-theater and nontheater terrain skip reload");
+    require(terrainImageReload("TREE01",true,false,7,true,1,1)->filename=="TREE01.SNO"&&!terrainImageReload("TREE01",true,true,0,true,2,0)->releasePrevious,"Forced reload, extension and null ownership behavior");
+    rejects([]{terrainImageReload("../TREE01",true,false,0,true,0,1);},"Bounded terrain filenames refuse paths");
     Bytes shp(39);put16(shp,2,7);put16(shp,4,7);put16(shp,6,1);
     put16(shp,8,2);put16(shp,10,3);put16(shp,12,3);put16(shp,14,1);put32(shp,16,3);put32(shp,28,32);
     put16(shp,32,7);shp[34]=9;shp[35]=0;shp[36]=2;shp[37]=0;shp[38]=1;

@@ -10,6 +10,9 @@ executes no original instructions, and executable reads remain track data only.
 This slice adds one healthy static TREE01 type. It does not recover general SHP
 animation, scenery actors, original occupation/pathfinding or whole-frame parity.
 
+[TREE_TYPES.md](TREE_TYPES.md) extends this historical one-tree checkpoint to
+all supplied ordinary tree images and 531 map placements, preserving these kernels.
+
 ## Result and references
 
 `assets/Shp.cpp` reads bounded format-3 TS/RA2 SHP files. `render/Scenery.cpp`

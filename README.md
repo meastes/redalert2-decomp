@@ -8,6 +8,12 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 16 renders **531 original trees across 22 map types**. All 28 supplied
+ordinary tree images have been checked against original draws. **1,128 new
+original/native results pass**, including complete theater-image reload decisions,
+ordered type writes and signed strength defaults. Snow/Urban filenames are verified;
+runtime presentation remains temperate only. See [tree type evidence](docs/TREE_TYPES.md).
+
 Milestone 15 draws all **27 original TREE01 placements** in the selected map,
 using the original SHP body and shadow frames, terrain lighting and depth writes.
 **420 new original/native results pass**, including complete healthy Terrain calls,
@@ -111,7 +117,7 @@ RA2_DATA_DIR="/absolute/path/to/owned/RA2" ./build/native/redalert2-native
 The default map is `mp03t4.map`, an original 80×85 temperate multiplayer map with
 13,515 cells. The prototype creates one demonstration Rhino near waypoint 0;
 it does not instantiate that map's match, houses, other units or triggers.
-Terrain and healthy static TREE01 images are visible. Other objects and overlays
+Terrain and healthy static TREE01..28 images are visible. Other objects and overlays
 remain omitted. Original object/overlay locations, including the drawn trees,
 retain conservative route exclusions; original occupation/pathfinding is unrecovered.
 
@@ -126,7 +132,7 @@ retain conservative route exclusions; original occupation/pathfinding is unrecov
 | S | Finish the active track using the original capped stop speed |
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
-| T | Cycle the camera through recorded TREE01 placements |
+| T | Cycle the camera through recorded static tree placements |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | C | Cycle supplied rules.ini named color schemes; default DarkRed |
 | L | Toggle the one static light, if present; source updates require detail 2 |
@@ -176,7 +182,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–15 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–16 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -293,6 +299,8 @@ build/tools-env/bin/python tests/compare_voxel_cache.py \
 build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_scenery.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
@@ -437,6 +445,10 @@ build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
   --expectations private/terrain/expected.json \
   --report private/scenery-sanitize-report.json
+build/tools-env/bin/python tests/compare_terrain_types.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
+  --expectations private/terrain-types/expected.json \
+  --report private/terrain-types-sanitize-report.json
 python3 tools/audit_source.py
 ```
 
