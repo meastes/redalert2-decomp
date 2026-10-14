@@ -7,7 +7,7 @@ docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md
 docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md,
 docs/PATCH_BASELINE.md, docs/BASELINE_1006.md, docs/DRIVE_1006.md,
 docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
-docs/SHADOW_COLOR_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
+docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -47,7 +47,9 @@ and docs/HANDOFF.md before continuing.
   fresh world/depth/part-order/complete-unit/TMP results per engine, both sanitizer
   replays and inspected actual surface/blitter/Drive slots. SHADOW_COLOR_1006.md
   adds 9,812 fresh shadow/color cases per engine, both sanitizer replays and
-  bounded caller/input/write audits. Other presentation/
+  bounded caller/input/write audits. STAGING_1006.md adds 2,600 fresh behavior
+  cases plus three resets per engine, both sanitizer replays and bounded byte
+  Convert/staging/shadow-index audits. Other presentation/
   lifecycle mappings and data promotion remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;

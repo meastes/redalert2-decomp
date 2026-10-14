@@ -226,6 +226,17 @@ full actor/frame, nonflat branches, lifetime and runtime promotion remain exclud
 
 ## Recovery procedure
 
+Indexed staging migration revisited the same pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield, Shadows, Cost), `docs/testing.md` and
+LICENSE. Hypothesis: locate actual byte Convert/indexed dispatch, dirty bounds and
+successful shadow-index calls, then execute the retained domain on both exact
+engines. Independent operand/byte and actual RTTI/slot inspection covers 11 ranges /
+1,416 instructions. [STAGING_1006.md](STAGING_1006.md) records 2,600 fresh behavior
+cases plus three resets per engine, bounded caller/input/write audits and both
+sanitizer replays. No reference/header/generated code was incorporated. Word-surface
+initialization, compressed pool/lifetime, full actor/frame and runtime promotion
+remain excluded.
+
 1. Define a bounded question and inspect the relevant pinned reference material.
    Record the commit, file and section/function used. If it supplies no useful
    lead, record that briefly and continue direct binary recovery.
