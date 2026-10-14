@@ -163,7 +163,8 @@ The preceding map-light checkpoint's build, native/sanitizer synthetic, owned-da
 and both 170-frame SDL checks remain applicable: this changes isolated static
 research fixtures only. Unit and other runtime algorithms/fixtures are unchanged;
 no new native-platform or whole-frame claim is added. Source installations/media,
-Outpost 2, Windows task and system settings are untouched. Next migrate unit light,
-cache, scenery and occupation/lifecycle, then archive precedence/prepared inputs
+Outpost 2, Windows task and system settings are untouched.
+[UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md) now verifies ordinary unit light.
+Next migrate cache, scenery and occupation/lifecycle, then archive precedence/prepared inputs
 before runtime promotion and milestone 20. Demo placement, visibility, controls/
 clearance, actor/house/cache lifetime and redraw/scheduling remain adapters or open.

@@ -29,7 +29,10 @@ sanitizer replays. [Ordinary map lighting and visible alpha](docs/MAP_LIGHTING_1
 pass **17,510 fresh results on each engine**, with both sanitizer replays and
 bounded caller/input/write audits. [Static-source profiles](docs/STATIC_LIGHT_1006.md)
 pass **2,574 fresh results on each engine**, with both sanitizer replays and
-scoped audits. Other rendering/lifecycle profiles and data promotion
+scoped audits. [Ordinary unit lighting](docs/UNIT_LIGHTING_1006.md) passes
+**3,257 fresh results on each engine**, including complete house palettes/surfaces,
+RGB565 constructor inspection, bounded audits and both sanitizer replays. Other
+rendering/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -357,17 +360,21 @@ build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
   --expectations private/migration/allied-disc/static-light/expected.json
 build/tools-env/bin/python tests/compare_unit_light.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/unit-light/expected.json
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_scenery.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain/expected.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain-types/expected.json
 build/tools-env/bin/python tests/compare_props.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/disc-unit-light-regressions-v2/private/props/expected.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_lifecycle.py \
@@ -438,7 +445,13 @@ ColorScheme/LightConvert reconstruction with successful heap and a warm original
 alpha registry. Its 3,257 cases include 182 complete color/depth surfaces and
 brightness above 2000. Actor/house records, the unnamed predicate, visibility and
 placement are fixtures; full Unit draw, house creation and lifetime are excluded.
-Research/expectations remain under `private/unit-light/`.
+Fresh disc/1.006 evidence uses `private/migration/<profile>/unit-light/`.
+Existing receipts replay with `--expectations`; fresh execution refuses existing
+receipts. Patched research requires explicit retained disc `--native-data-exe`.
+[UNIT_LIGHTING_1006.md](docs/UNIT_LIGHTING_1006.md) records the full RGB565 initializer
+inspection, two exporters, caller/input/heap audits and reproduction commands.
+Historical `private/unit-light/` evidence is preserved; full actor/frame and runtime
+promotion remain outside the claim.
 The voxel-cache suite executes actual body/turret key blocks, the complete healthy
 lit wrapper, signed comparator/qsort/search and successful index growth. Its 4,730
 behavior cases compare dispatch/index state and 312 selected owned pixel buffers
@@ -537,8 +550,8 @@ build/tools-env/bin/python tests/compare_static_light.py \
   --report private/migration/allied-disc/static-light/sanitize-report.json
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
-  --expectations private/migration/disc-map-light-regressions/private/unit-light/expected.json \
-  --report private/migration/disc-map-light-regressions/private/unit-light-sanitize-report.json
+  --expectations private/migration/allied-disc/unit-light/expected.json \
+  --report private/migration/allied-disc/unit-light/sanitize-report.json
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
   --expectations private/migration/disc-staging-regressions-v2/private/voxel-cache/expected.json \
@@ -549,16 +562,16 @@ build/tools-env/bin/python tests/compare_shadow_keys.py \
   --report private/migration/disc-staging-regressions-v2/private/shadow-key-sanitize-report.json
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-staging-regressions-v2/private/terrain/expected.json \
-  --report private/migration/disc-staging-regressions-v2/private/scenery-sanitize-report.json
+  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain/expected.json \
+  --report private/migration/disc-unit-light-regressions-v2/private/scenery-sanitize-report.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-staging-regressions-v2/private/terrain-types/expected.json \
-  --report private/migration/disc-staging-regressions-v2/private/terrain-types-sanitize-report.json
+  --expectations private/migration/disc-unit-light-regressions-v2/private/terrain-types/expected.json \
+  --report private/migration/disc-unit-light-regressions-v2/private/terrain-types-sanitize-report.json
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-staging-regressions-v2/private/props/expected.json \
-  --report private/migration/disc-staging-regressions-v2/private/props-sanitize-report.json
+  --expectations private/migration/disc-unit-light-regressions-v2/private/props/expected.json \
+  --report private/migration/disc-unit-light-regressions-v2/private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
   --expectations private/migration/disc-presentation-regressions/private/occupation/expected.json \
