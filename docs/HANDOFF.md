@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 lit-cache verified; migration delivery in progress
+# Handoff — supplied 1.006 lit-cache/shadow keys verified; migration continues
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LI
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`) and lit voxel-cache keys/reuse.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`), lit voxel-cache keys/reuse (`87e465a`) and flat Unit shadow keys/Foot dispatch.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -381,12 +381,47 @@ guards also pass. Unchanged unrelated original suites retain their earlier evide
 and were not regenerated for this cache-only fixture change. No Windows action,
 source installation change, runtime promotion or independent review occurred.
 
+[SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md) records **2,204 fresh results per engine**
+(2,203 behavior cases plus one reset), including 129 complete masks/crops, both
+sanitizer replays and equality with retained disc outputs. Thirteen ranges / 261
+instructions, eight ordered SpeedType names, three INI associations and actual
+Unit/Drive/Foot/parser callers/slots are independently checked; 36 explicit mappings
+remain research-only. Native C++ algorithms and runtime/prepared gates are unchanged.
+
+Per engine, 1,457 callable roots, 3,545 blocks, eight allocations and 785 supplied
+point writes are audited. Seed/default/matrix blocks preserve unrelated caller
+locals and actor/type/cell/locomotor/interface inputs. Complete Foot preserves its
+input location and checks all forwarded arguments, caller/ESP/registers and explicit
+point-write bounds. Successful logical snapshot/heap services, full type/Unit draw,
+nonflat/status/airborne, compressed pool/lifetime and whole-frame parity remain open.
+
+Receipts/expectations and exporter inventories are in profile-specific `shadow-keys/`
+folders. Current receipt/source/input/native/sanitizer and cross-engine/retained-disc
+checks pass `private/patch-inspection/verify-shadow-key-checkpoint.py`; verification
+is `private/migration/shadow-keys-checkpoint-verification.json`, mapping
+`private/patch-inspection/shadow-key-1006-mapping.json`. Ten new profile guards and
+retained cache guards pass. The raster export now supplies the body VXL explicitly.
+No source installation, Windows task, native runtime or ancestor fixture changed.
+The preceding build/owned/SDL checks still cover this same native build; complete
+coverage on promoted inputs remains required at the migration delivery boundary.
+
+A short probe caught an output guard using +0x164 before accounting for a preceding
+push; the inspected actual matrix output is +0x160. The corrected probes and fresh
+full executions pass. Fresh CLI: disc **41.46 s**, patched **44.26 s**, in parallel;
+original generation **39.80 / 42.19 s**, native comparison **0.047 / 0.048 s**.
+Sanitizer replay including mapping/export/identity checks **3.18 s per engine**,
+also in parallel. Private fresh/replay timing files retain precise measurements.
+A private receipt-verifier filename typo also failed once before correction; it
+executed no original routines and required no evidence regeneration. No playtest
+repair or new cache infrastructure occurred. These are partial costs,
+not total inherited delivery time or independent acceptance.
+
 ## Active delivery and cadence trial
 
 The next complete delivery is **the selected 1.006 baseline running the existing
 prototype scenario**: original map, scenery, selectable Rhino, body/turret turning,
 movement and lighting/cache behavior with consistent prepared inputs. Dependencies
-remaining: shadow-key/scenery/type/prop/occupation/lifecycle profiles, original
+remaining: scenery/type/prop/occupation/lifecycle profiles, original
 archive precedence and coordinated preparation/runtime gate promotion. Completion
 requires fresh applicable patched evidence, guarded replay of eligible unchanged
 coverage and complete native/owned-data/real SDL verification on promoted inputs.
@@ -551,7 +586,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: continue patched profile/data migration**, beginning with
-shadow-key/scenery/type/prop/occupation/lifecycle profiles,
+scenery/type/prop/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility

@@ -1,5 +1,10 @@
 # Milestone 14: flat Unit shadow keys and Foot dispatch
 
+[SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md) verifies this retained domain on separately
+hash-selected disc and supplied RA2 1.006 engines, with fresh protected receipts,
+scoped caller/input/heap/point-write audits and both sanitizer replays. Runtime/data
+promotion remains pending; its replay commands supersede historical paths.
+
 October 14, 2026. Baseline: `fa6a773` (milestone 13). Tested on Ivalice,
 Apple Silicon macOS. Allied-disc GAME.EXE, embedded `1.08`, image base
 `0x400000`, SHA-256:

@@ -34,7 +34,10 @@ scoped audits. [Ordinary unit lighting](docs/UNIT_LIGHTING_1006.md) passes
 RGB565 constructor inspection, bounded audits and both sanitizer replays.
 [Lit voxel-cache keys/reuse](docs/VOXEL_CACHE_1006.md) passes **4,743 fresh protocol
 results on each engine** (4,730 behavior cases plus 13 resets), with both sanitizer
-replays and scoped caller/input/heap/supplied-write audits. Other
+replays and scoped caller/input/heap/supplied-write audits. [Flat Unit shadow keys/
+Foot dispatch](docs/SHADOW_KEYS_1006.md) passes **2,204 fresh protocol results per
+engine** (2,203 behavior cases plus one reset), including complete masks/crops, both
+sanitizer replays and scoped audits. Other
 rendering/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
@@ -561,8 +564,8 @@ build/tools-env/bin/python tests/compare_voxel_cache.py \
   --report private/migration/allied-disc/voxel-cache/sanitize-report.json
 build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --native build/sanitize/shadow-key-vectors \
-  --expectations private/migration/disc-staging-regressions-v2/private/shadow-keys/expected.json \
-  --report private/migration/disc-staging-regressions-v2/private/shadow-key-sanitize-report.json
+  --expectations private/migration/allied-disc/shadow-keys/expected.json \
+  --report private/migration/allied-disc/shadow-keys/sanitize-report.json
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
   --expectations private/migration/disc-unit-light-regressions-v2/private/terrain/expected.json \
