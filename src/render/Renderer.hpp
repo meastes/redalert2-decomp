@@ -4,6 +4,7 @@
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
+#include "render/StaticLight.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -30,6 +31,10 @@ class Renderer {
     Palette playerPalette_{};
     MapLightSettings lightSettings_;
     std::vector<CellLight> mapLights_;
+    std::optional<LightSource> staticLight_;
+    int detail_=2;
+    std::size_t lightUpdates_=0;
+    void installStaticLight(int x,int y);
     const std::vector<Palette16>& palettes(std::array<int,3> tint,bool unit);
     Camera previous_{};
     bool valid_=false;
@@ -52,7 +57,12 @@ public:
     std::size_t terrainRejections=0,vehiclePixels=0;
     std::size_t shadowPixels=0;
     std::size_t shadowBuilds=0,shadowHits=0;
-    Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed");
+    Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
+    void addLightDemo(int x,int y); // explicit host placement of stock invisible light
+    std::size_t setLightActive(bool active);
+    bool hasLight() const {return staticLight_.has_value();}
+    bool lightActive() const {return staticLight_&&staticLight_->active;}
+    std::size_t lightUpdates() const {return lightUpdates_;}
     void setPlayerColor(const std::string&);
     const std::string& playerColor() const {return playerColor_;}
     const CellLight& lightingAt(const MapCell&) const;

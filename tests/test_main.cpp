@@ -4,6 +4,7 @@
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
+#include "render/StaticLight.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -102,6 +103,20 @@ int main() {
     const std::array<LightSource,1> invalidRadius{{{0,0,0,0}}};
     rejects([&]{cellLight(syntheticLight,{},33,86,4,invalidRadius);},"zero light radius refused");
     require(std::fegetround()==hostRounding,"map lighting restores FP mode after exceptions");
+    const auto lamp=lightTypeInputs(5000,-0.15,{0.05,0.05,0.01});
+    require(lamp.intensity==-149&&lamp.tint==std::array<int,3>{50,50,10},"type-light original bias before truncation");
+    auto source=makeStaticLight(lamp,256,512,104);
+    require(!source.active&&source.minimumDetail==2&&source.x==256&&source.z==104,"source starts inactive at graphics detail threshold 2");
+    require(changeLightActive(source,true)&&!changeLightActive(source,true)&&changeLightActive(source,false),"source activation/deactivation are idempotent");
+    require(affectedLightCells(syntheticLight,source,{},1).empty(),"stock source is gated at low graphics detail");
+    require(affectedLightCells(syntheticLight,source,{},2,false).empty(),"disabled lighting has no map updates");
+    require(terrainConverterInputs({1000,1000,860},2).tint==std::array<int,3>{992,992,832},"detail-2 terrain tint mask");
+    require(terrainConverterInputs({1000,1000,1000},0).tint==std::array<int,3>{1000,1000,1000},"neutral converter fast path precedes mask");
+    require(terrainConverterInputs({1000,1000,0},2).shades==27&&terrainConverterInputs({1000,1000,32},2).shades==53,"terrain shade count uses quantized-channel sum");
+    rejects([&]{lightTypeInputs(0,0.2,{1,1,1});},"unsupported emitter radius rejected");
+    rejects([&]{lightTypeInputs(5000,NAN,{1,1,1});},"nonfinite emitter setting rejected");
+    rejects([&]{terrainConverterInputs({1000,1000,860},3);},"unsupported graphics detail rejected");
+    require(std::fegetround()==hostRounding,"static source arithmetic restores host FP state");
     rejects([&]{lightPalette(syntheticLight,syntheticPalette,{1000,1000,1000},2,allAffected);},"unsupported low shade count rejected safely");
     require(!sim.move({16.5,10.5},clear),"blocked route rejected");require(!sim.move({11.5,NAN},clear),"NaN command rejected");
     sim.paused=true;auto tick=sim.tick;sim.step();require(sim.tick==tick,"pause");

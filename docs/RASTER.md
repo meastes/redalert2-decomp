@@ -1,5 +1,9 @@
 # Milestone 6: flat voxel poses and indexed rasterization
 
+[STATIC_LIGHT.md](STATIC_LIGHT.md) extends map lighting with one bounded static
+source and immediate updates. Source lifecycle, unit/house association, visibility
+and full-frame parity remain open; historical milestone limits below are retained.
+
 [STAGING.md](STAGING.md) supersedes the manual indexed stencil and per-part world
 blits with bounded verified part staging and one final surface copy. Successful
 shadow wrapper/index decisions are verified; full actor keys, invalidation and

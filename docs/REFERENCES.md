@@ -74,7 +74,17 @@ tint normalization and visible alpha initialization. [MAP_LIGHTING.md](MAP_LIGHT
 records 17,510 matching cases and the remaining source actor/visibility/house
 association adapters. No upstream or generated code was incorporated.
 
-For the next actor key/static-source question, consult the same entry and original
+Milestone 11 consulted the same pinned `docs/voxels.md`, `src/runtime/hdvox.c`
+header and LICENSE for the source/input boundary; no verified static-source formula
+was supplied. YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`LightSourceClass.h`, `GameOptionsClass.h`, `BuildingClass.h`, `BuildingTypeClass.h`
+supplied source/detail/placement naming hypotheses. Independent base recovery
+verified source fields, immediate traversal, detail semantics, type bias and terrain
+factory decisions. [STATIC_LIGHT.md](STATIC_LIGHT.md) records 2,574 matching cases,
+fixtures and remaining actor/house/lifetime adapters. YR names are leads only;
+no upstream or generated code was incorporated, including unlicensed header code.
+
+For the next actor key/house-converter question, consult the same entry and original
 test-design material, then verify corresponding callers and state decisions in
 our pinned base binary. Preserve [RASTER.md](RASTER.md),
 [COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.

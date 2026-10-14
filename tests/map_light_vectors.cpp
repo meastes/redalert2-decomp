@@ -55,7 +55,7 @@ int main(int argc,char** argv) {
             ra2::MapLightSettings s;int x,y,z,clock,n;
             std::cin>>s.ambient>>s.tint[0]>>s.tint[1]>>s.tint[2]>>s.ground>>s.level>>x>>y>>z>>clock>>n;
             if(n<0||n>256)return 4;std::vector<ra2::LightSource> sources(n);
-            for(auto& v:sources)std::cin>>v.x>>v.y>>v.z>>v.radius>>v.intensity>>v.tint[0]>>v.tint[1]>>v.tint[2]>>v.active>>v.activation;
+            for(auto& v:sources)std::cin>>v.x>>v.y>>v.z>>v.radius>>v.intensity>>v.tint[0]>>v.tint[1]>>v.tint[2]>>v.active>>v.minimumDetail;
             const auto r=ra2::cellLight(data,s,x,y,z,sources,clock);
             if(op=="C") {
                 std::cout<<r.scale<<' '<<r.sourceIntensity<<' '<<r.ambient<<' '<<r.terrain<<' '<<r.bridge;for(auto c:r.tint)std::cout<<' '<<c;

@@ -1,5 +1,9 @@
 # Milestone 5: lighting, palettes and terrain depth
 
+[STATIC_LIGHT.md](STATIC_LIGHT.md) extends map lighting with one bounded static
+source and immediate updates. Source lifecycle, unit/house association, visibility
+and full-frame parity remain open; historical milestone limits below are retained.
+
 [MAP_LIGHTING.md](MAP_LIGHTING.md) supersedes the direct ambient/elevation-to-alpha
 adapter with verified ordinary cell lighting and separate visibility alpha. Source
 actor creation, fog and unit/house association remain outside that claim. Historical

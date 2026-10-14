@@ -16,7 +16,7 @@ struct LightSource {
     int intensity=0;
     std::array<int,3> tint{};
     bool active=true;
-    int activation=0;
+    int minimumDetail=0; // graphics-detail threshold, not a frame/time delay
 };
 struct CellLight {
     int scale=65536,sourceIntensity=0,ambient=1000,terrain=1000,bridge=1000;
@@ -25,7 +25,7 @@ struct CellLight {
 // Complete ordinary cell input calculation, including supplied ordered sources.
 // Source creation/lifetime and actor/house converter association are separate.
 CellLight cellLight(const RenderData&,const MapLightSettings&,int x,int y,int elevation,
-                   std::span<const LightSource> sources={},int clock=0);
+                   std::span<const LightSource> sources={},int detail=0);
 // Original LightConvert normalization has distinct red and green/blue divisions.
 void normalizeLight(int& scale,int& brightness,std::array<int,3>& tint);
 }

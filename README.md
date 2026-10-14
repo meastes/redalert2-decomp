@@ -8,13 +8,20 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 11 adds one stock invisible **INGALITE** source, immediate reversible
+activation/deactivation and original terrain converter decisions. **2,574 new
+original/native cases pass**, including source construction, cell visit order,
+all 13,515 map-cell records, 1,524 converter decisions and zero-intensity skips.
+Use `./run.command --light-demo` and press L. Stock sources require graphics
+detail 2; `--detail 1` demonstrates the recovered gate. Demo placement, actor/house
+association, fully visible alpha and redraw/cache ownership remain explicit adapters.
+
 Milestone 10 replaces the direct map-light-to-alpha formula with original integer
 cell-light inputs and separate visibility alpha. **17,510 new original/native cases
 pass**, including every supplied map cell, overlapping source kernels, tint
 normalization, eight complete alpha buffers and 96 complete lit color/depth surfaces.
-The tested map has no emitting buildings; their creation/activation is deferred and
-maps with placed emitters are refused. Fully visible alpha and unit/house light
-association remain explicit adapters.
+The tested map has no emitting buildings; milestone 11 extends its explicit source
+kernel to one healthy placed INGALITE. Other emitter profiles are refused.
 
 Milestone 9 assembles body/turret/barrel on an original indexed staging surface,
 then makes one final world blit. **2,600 new original/native behavior cases pass**,
@@ -36,11 +43,12 @@ cases, 192 matrix products and 192 full lighting setups. The original 32-bin ren
 headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
-Map-light source actors, fog, special/status depth branches, shadow actor selection,
+General light actor lifecycle, fog, special/status depth branches, shadow actor selection,
 house palette choice, zoom/UI and cache lifetime remain adapters; this is not
 whole-screen parity.
 Routing and controls remain bounded adapters too.
-See [map-light input evidence](docs/MAP_LIGHTING.md), [indexed staging/cache evidence](docs/STAGING.md),
+See [static-source evidence](docs/STATIC_LIGHT.md),
+[map-light input evidence](docs/MAP_LIGHTING.md), [indexed staging/cache evidence](docs/STAGING.md),
 [shadow and player-color evidence](docs/SHADOW_COLOR.md),
 [composition evidence](docs/COMPOSITION.md), [voxel raster evidence](docs/RASTER.md), [presentation evidence](docs/PRESENTATION.md), [curved tracks](docs/CURVES.md),
 [timing and targeting](docs/TIMING_TARGETING.md), [movement](docs/MOVEMENT.md),
@@ -53,6 +61,8 @@ and the [handoff](docs/HANDOFF.md).
 cd /Volumes/Lesalia/Code/redalert2-native
 ./build.command
 ./run.command
+# One original invisible light near the Rhino; L toggles it:
+./run.command --light-demo
 ```
 
 `run.command` uses the already prepared `private/game` folder unless overridden
@@ -87,12 +97,20 @@ Terrain is visible; omitted objects and overlays are not drawn.
 | H / R | Center on tank / reset prototype |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | C | Cycle supplied rules.ini named color schemes; default DarkRed |
+| L | Toggle the one static light, if present; source updates require detail 2 |
 | Space / Escape | Pause / quit |
 
 Controls and direct-route selection are temporary and displayed in the window.
 Color selection is a host adapter rather than an original house assignment. Choose
 a named scheme at launch with `./run.command --player-color DarkBlue`; names are
 case-insensitive and unknown names fail. Remap affects only palette indices 16–31.
+One healthy stock INGALITE in Structures is supported without changing the map;
+other emitters, multiple emitters and map emitter-type overrides fail explicitly.
+Placed structures retain conservative route exclusions and can change the demo spawn.
+`--light-demo` supplies placement and initial activation as a host demonstration.
+Graphics detail defaults to 2; use `--detail 0` or `--detail 1` for the recovered
+lower-detail terrain tint masks and stock-source gate. The light's active state
+can remain ON while detail prevents its contribution. R resets only the tank.
 The route takes diagonal cells first, then the remaining axis; it does not search
 for detours. The drive chooses original curves from those queued directions.
 Waypoints define direction changes, not mandatory intermediate stops. Retargeting
@@ -126,7 +144,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–10 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–11 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -233,6 +251,8 @@ build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_static_light.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -270,11 +290,22 @@ created by a normal oracle run; omit `--expectations` to run the original again.
 The map-light suite executes the complete ordinary cell calculation/normalizer,
 actual loader numeric conversion blocks and complete visible-alpha constructor.
 Its 17,510 cases include every supplied map cell and full lit surfaces. Explicit
-source records/counters and a flat world-height getter isolate source arithmetic;
+source records/detail inputs and a flat world-height getter isolate source arithmetic;
 source actors, original INI parsing, fog and house association are not executed.
 The eight alpha-buffer tests use successful allocation and original surface fills.
 It exports original inputs read-only to `private/lighting/assets/`, and caches
 identity-checked expectations at `private/lighting/expected.json` for sanitizer replay.
+The static-source suite executes complete construction/activation/immediate updates,
+actual membership/lookup helpers, cell numeric installation, a building creation
+block and ordinary terrain factory decisions. Its 2,574 cases include detail gates
+and zero-intensity skips. Map/cell pointers and flat height are fixtures; cell
+installation uses a null converter, factory construction uses a recorder and redraw
+is record-only. INI parsing, full actors, house association, converter pixels/lifetime
+and deferred updates are excluded. Research copies/expectations stay ignored under
+`private/static-light/`. [STATIC_LIGHT.md](docs/STATIC_LIGHT.md) records the boundaries.
+`./test.command --data-dir ...` also runs 13 temporary map/CLI checks and SDL light
+toggles. The temporary maps/rules are outside the supplied installation and removed
+after the checks; native integration comparisons do not establish original pixels.
 The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
@@ -312,6 +343,10 @@ build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
   --expectations private/lighting/expected.json \
   --report private/map-light-sanitize-report.json
+build/tools-env/bin/python tests/compare_static_light.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
+  --expectations private/static-light/expected.json \
+  --report private/static-light-sanitize-report.json
 python3 tools/audit_source.py
 ```
 
