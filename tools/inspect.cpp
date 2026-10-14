@@ -12,6 +12,7 @@ int main(int argc,char** argv) {
           <<"Rhino: body="<<vox(a.body)<<" turret="<<vox(a.turret)<<" barrel="<<vox(a.barrel)<<" voxels; HVA frames="<<a.body.animation.frames<<","<<a.turret.animation.frames<<","<<a.barrel.animation.frames<<"\n"
           <<"Rules: ROT="<<a.rot<<" Speed="<<a.speed<<" (recovered internal Speed="<<ra2::internalSpeed(a.speed)<<")\n"
           <<"spawn="<<spawn.first<<","<<spawn.second<<" elevation="<<sim.elevation<<"\n";
+        std::cout<<"Static TREE01 scenery: "<<a.trees.size()<<" map placements (other object types omitted)\n";
         if(argc>3) {ra2::Renderer r(a,1024,720);r.center(sim);sim.selected=true;r.draw(sim);r.writePpm(argv[3]);}
         // Native integration: a nearby guaranteed-clear route must reach its exact endpoint.
         auto clear=[&](int x,int y,int z){return a.clearCell(x,y,z);};auto target=sim.position;target.x+=1;

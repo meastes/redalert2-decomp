@@ -15,6 +15,7 @@
 #include "render/ShadowCache.hpp"
 #include "render/VoxelCache.hpp"
 #include "render/ShadowKeys.hpp"
+#include "render/Scenery.hpp"
 #include "sim/Simulation.hpp"
 #include "platform/FramePacer.hpp"
 #include <bit>
@@ -31,6 +32,32 @@ static void put32(Bytes& b,std::size_t p,std::uint32_t v){for(int i=0;i<4;++i)b.
 static void putFloat(Bytes& b,std::size_t p,float f){put32(b,p,std::bit_cast<std::uint32_t>(f));}
 int main() {
  try {
+    Bytes shp(39);put16(shp,2,7);put16(shp,4,7);put16(shp,6,1);
+    put16(shp,8,2);put16(shp,10,3);put16(shp,12,3);put16(shp,14,1);put32(shp,16,3);put32(shp,28,32);
+    put16(shp,32,7);shp[34]=9;shp[35]=0;shp[36]=2;shp[37]=0;shp[38]=1;
+    const auto decoded=readShp(Data(shp));
+    require(decoded.width==7&&decoded.frames[0].x==2&&decoded.frames[0].y==3&&decoded.frames[0].pixels==Bytes({9,0,0}),"SHP exact odd crop and terminal transparent padding");
+    auto bad=shp;bad.pop_back();rejects([&]{readShp(Data(bad));},"SHP truncated run rejected");
+    bad=shp;put32(bad,28,12);rejects([&]{readShp(Data(bad));},"SHP header-overlapping pixels rejected");
+    bad=shp;bad[37]=8;rejects([&]{readShp(Data(bad));},"SHP literal beyond crop rejected");
+    bad=shp;bad[38]=2;rejects([&]{readShp(Data(bad));},"SHP excessive row padding rejected");
+    bad=shp;bad[36]=0;rejects([&]{readShp(Data(bad));},"SHP zero-length run rejected");
+    bad=shp;put32(bad,16,2);rejects([&]{readShp(Data(bad));},"Unrecovered SHP format refused");
+    bad=shp;put32(bad,28,0);require(readShp(Data(bad)).frames[0].pixels==Bytes(3),"Missing SHP pixel offset stays transparent");
+    const auto treeInput=treeDrawInputs(2,60,1234);
+    require(treeInput[0].zAdjust==-72&&treeInput[0].brightness==1234&&treeInput[1].zAdjust==-63&&treeInput[1].gradient==0,"Tree body and shadow use distinct original inputs");
+    rejects([]{treeDrawInputs(4,0,1000);},"Animated tree profile refused");
+    ShpImage tinyTree{5,5,{{1,1,3,3,Bytes(9,1)},{1,1,3,3,Bytes(9,1)}}};
+    std::vector<std::uint16_t> treeColors(25,0xffff),treeDepth(25,32751),treeAlpha(25,127);
+    std::vector<Palette16> treeRows(53);for(auto& row:treeRows)row[1]=123;
+    const auto flatTree=treeDrawInputs(2,0,1000);
+    blitTreeFrame(tinyTree,flatTree[0],{2,2},{0,0,5,5},treeRows,5,5,treeColors,treeDepth,treeAlpha);
+    require(treeColors[6]==0xffff&&treeDepth[6]==32751,"Tree body rejects depth ties");
+    treeDepth.assign(25,65535);blitTreeFrame(tinyTree,flatTree[0],{2,2},{0,0,5,5},treeRows,5,5,treeColors,treeDepth,treeAlpha);
+    require(treeColors[6]==123&&treeDepth[6]==32751&&treeDepth[0]==65535,"Tree body writes color and depth only under nonzero source");
+    treeColors.assign(25,0xffff);treeDepth.assign(25,65535);
+    blitTreeFrame(tinyTree,flatTree[1],{2,2},{0,0,5,5},{},5,5,treeColors,treeDepth,treeAlpha);
+    require(treeColors[6]==0x7bef&&treeDepth[6]==32764&&treeDepth[11]==32763,"SHP shadow halves RGB565 and writes descending depth");
     Facing f;f.setRate(5);f.setDesired(8193,0);
     require(f.duration==6,"facing duration");require(f.current(0)==3,"preserve divide-before-multiply remainder");require(f.current(6)==8193,"facing completion");
     f.setCurrent(65500,20);f.setDesired(1000,20);require(f.duration==0&&f.current(20)==1000,"sub-rate wrap snap");

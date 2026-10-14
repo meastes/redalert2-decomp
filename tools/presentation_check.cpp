@@ -138,6 +138,33 @@ int main(int argc,char** argv) {
         if(++attempts>=180)break;
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
+    if(!a.tree||a.trees.size()!=27||a.tree->width!=155||a.tree->height!=155)throw std::runtime_error("Stock TREE01 asset/map regression");
+    auto noTrees=a;noTrees.tree.reset();noTrees.trees.clear();
+    ra2::Renderer scenery(a,512,360),emptyScenery(noTrees,512,360);scenery.camera.zoom=emptyScenery.camera.zoom=2;
+    if(!scenery.centerTree(0)||emptyScenery.centerTree(0))throw std::runtime_error("Scenery camera inspection regression");
+    emptyScenery.camera=scenery.camera;scenery.draw(sim);emptyScenery.draw(sim);
+    const auto treesFrame=scenery.pixels;const auto sceneryTick=sim.tick;
+    if(!scenery.treePixels||!scenery.treeShadowPixels||treesFrame==emptyScenery.pixels)throw std::runtime_error("Tree image/shadow integration regression");
+    scenery.draw(sim);scenery.setPlayerColor("Gold");scenery.draw(sim);
+    if(scenery.pixels!=treesFrame||sim.tick!=sceneryTick)throw std::runtime_error("Static scenery cache/house separation regression");
+    if(argc==3)scenery.writePpm(std::string(argv[2])+"-trees.ppm");
+    const auto [tx,ty]=a.trees.front();const auto treeCoverage=scenery.treePixels;
+    scenery.addLightDemo(tx,ty);scenery.draw(sim);
+    if(scenery.pixels==treesFrame||scenery.treePixels!=treeCoverage)throw std::runtime_error("Tree local light integration regression");
+    if(argc==3)scenery.writePpm(std::string(argv[2])+"-trees-lit.ppm");
+    scenery.setLightActive(false);scenery.draw(sim);
+    if(scenery.pixels!=treesFrame)throw std::runtime_error("Tree light deactivation did not restore static layer");
+    bool treeOcclusion=false;
+    for(int dx=-1;dx<=1&&!treeOcclusion;++dx)for(int dy=-1;dy<=1&&!treeOcclusion;++dy) {
+        // Diagnostic poses bypass routing; occupation/pathfinding is not claimed.
+        const auto* cell=a.cell(tx+dx,ty+dy);if(!cell)continue;
+        ra2::Simulation pose({tx+dx+0.5,ty+dy+0.5},cell->z,a.rot,a.speed,a.driveData,a.passive);
+        scenery.draw(pose);emptyScenery.draw(pose);
+        treeOcclusion=scenery.vehiclePixels>0&&scenery.vehiclePixels<emptyScenery.vehiclePixels;
+        if(treeOcclusion&&argc==3)scenery.writePpm(std::string(argv[2])+"-tree-occlusion.ppm");
+    }
+    if(!treeOcclusion)throw std::runtime_error("Scenery depth did not exercise a bounded tank overlap");
+    std::cout<<"Static TREE01: 27 owned map placements; image/shadow, cache repeat, house separation, reversible local light and diagnostic unit occlusion: PASS (native integration only)\n";
     std::cout<<"Owned-data normal/VPL/RGB565, independent headings, shadows, player colors and terrain occlusion integration: PASS\n";
  } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

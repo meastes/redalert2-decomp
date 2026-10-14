@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "render/Scenery.hpp"
+#include <algorithm>
+#include <stdexcept>
+namespace ra2 {
+std::array<TreeDrawInputs,2> treeDrawInputs(int frames,int height,std::int16_t light) {
+    if(frames!=2||height<-65536||height>65536)throw std::invalid_argument("Only static two-frame tree is recovered");
+    return {{{0,0x4e00,-height-12,2,light},{frames/2,0x4e01,-height-3,0,1000}}};
+}
+BlitStats blitTreeFrame(const ShpImage& image,const TreeDrawInputs& input,PixelPoint at,PixelRect clip,
+                       const std::vector<Palette16>& palettes,int width,int height,
+                       std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,
+                       const std::vector<std::uint16_t>& alpha) {
+    if(width<1||height<1||width>4096||height>4096||colors.size()!=std::size_t(width)*height||depth.size()!=colors.size()||alpha.size()!=colors.size())
+        throw std::invalid_argument("Invalid tree blit planes");
+    for(int v:{at.x,at.y,clip.x,clip.y,clip.width,clip.height,input.zAdjust})
+        if(std::abs(std::int64_t(v))>1048576)throw std::invalid_argument("Tree blit outside bounded profile");
+    const bool shadow=input.flags==0x4e01&&input.gradient==0;
+    if(!shadow&&(input.flags!=0x4e00||input.gradient!=2))throw std::invalid_argument("Unsupported tree blitter");
+    const auto& f=image.frames.at(std::size_t(input.frame));
+    if(image.width<1||image.height<1||image.width>4096||image.height>4096||f.x<0||f.y<0||f.width<0||f.height<0||
+       f.x+std::int64_t(f.width)>image.width||f.y+std::int64_t(f.height)>image.height||f.pixels.size()!=std::size_t(f.width)*f.height)
+        throw std::invalid_argument("Invalid tree frame");
+    // The SHP wrapper centers by signed canvas halves, adds the crop, then the
+    // surface helper applies the clip origin. No padding of odd crop dimensions.
+    at.x+=clip.x-image.width/2+f.x;at.y+=clip.y-image.height/2+f.y;
+    const int left=std::max({0,clip.x,at.x}),top=std::max({0,clip.y,at.y});
+    const int right=std::min({width,clip.x+clip.width,at.x+f.width});
+    const int bottom=std::min({height,clip.y+clip.height,at.y+f.height});
+    BlitStats stats;if(left>=right||top>=bottom)return stats;
+    // Compressed surface drawing retains the original crop height even when
+    // the bottom is clipped. Top clipping advances the original row phase.
+    const int remaining=f.height-(top-at.y);
+    const int base=int(std::uint16_t(32768-f.height-at.y+1))+input.zAdjust;
+    int candidate=shadow?int(std::uint16_t(32768-top))+input.zAdjust:(base/3)*3-remaining/3;
+    int remainder=3-remaining%3;
+    if(!shadow&&remainder==3){remainder=0;++candidate;}
+    for(int y=top;y<bottom;++y) {
+        for(int x=left;x<right;++x) {
+            const auto src=std::size_t(y-at.y)*f.width+x-at.x,dest=std::size_t(y)*width+x;
+            if(!f.pixels[src])continue;
+            if(candidate<int(depth[dest])) {
+                colors[dest]=shadow?std::uint16_t((colors[dest]>>1)&0x7bef):
+                    palettes.at(std::size_t(alphaShadeRow(alpha[dest],input.brightness,int(palettes.size()))))[f.pixels[src]];
+                depth[dest]=std::uint16_t(candidate);++stats.visible;
+            } else ++stats.rejected;
+        }
+        if(shadow)--candidate;
+        else if(++remainder>=3){++candidate;remainder-=3;}
+    }
+    return stats;
+}
+}

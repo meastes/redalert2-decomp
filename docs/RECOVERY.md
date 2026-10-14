@@ -1,8 +1,19 @@
 # Recovery evidence — base RA2
 
+[SCENERY.md](SCENERY.md) adds one healthy static TREE01 type and its original
+compressed SHP body/shadow drawing. All 27 map placements are presented; 420
+original/native results verify bounded callers, surfaces and converters. General
+scenery, actor ordering/lifecycle, occupation and whole-frame parity remain open.
+Historical milestone 1 presentation limits below are retained as baseline evidence.
+
+[SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only flat shadow identity
+with verified Unit/Drive keys and Foot dispatch. Full actor prechecks, status,
+nonflat poses and shared pool/lifetime remain open.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
-Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
+Shared pool/lifecycle and full-frame parity remain open; SHADOW_KEYS.md extends
+the flat shadow identity separately.
 
 [UNIT_LIGHTING.md](UNIT_LIGHTING.md) supersedes the historical unit cell/house
 lighting adapter with verified ordinary brightness and house-converter selection.

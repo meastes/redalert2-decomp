@@ -7,8 +7,8 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
 | Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive and turret arithmetic; host-supplied ticks and direction queue. Standard library only. |
-| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
-| Presentation | `ra2_render`, `src/render` | Recovered flat pose/camera matrices, indexed VXL spans, world/TMP/unit composition, player remaps/shadows/staging, map-light inputs, static-source updates, terrain converter decisions, unit/house light inputs and lit actor keys/cache reuse and flat shadow keys/Foot dispatch. Actor/house/pool/zoom adapters; no SDL types or platform APIs. |
+| Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, bounded format-3 SHP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
+| Presentation | `ra2_render`, `src/render` | Recovered flat pose/camera matrices, indexed VXL spans, world/TMP/unit composition, player remaps/shadows/staging, map-light inputs, static-source updates, terrain converter decisions, unit/house light inputs, lit actor keys/cache reuse, flat shadow keys/Foot dispatch and healthy static tree body/shadow draws. Actor/house/pool/zoom adapters; no SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
 | Recovery | `tools/inspect_exe.py`, `tests/compare_*.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
@@ -70,6 +70,13 @@ shadow identity with actual Unit/Drive packing and portable Foot offset/eligibil
 The asset boundary verifies the Crusher-dependent SpeedType default and restricts
 the runtime to ordinary Track HTNK. SHADOW_KEYS.md distinguishes executed blocks
 from inspected type/model/cache association and full actor/pool lifetime.
+Milestone 15 adds one guarded TREE01 type at the asset boundary and portable
+ordinary compressed SHP draws in Scenery.cpp. Its original terrain converter and
+cell brightness feed both body/shadow color and depth writes. A host static layer
+rebuilds with camera/light changes; its ordering, redraw/storage, fully visible
+policy and healthy supplied actor state remain adapters. SCENERY.md distinguishes
+complete original draw/converter evidence from the unrecovered file-loader,
+foundation/occupation, actor ordering and lifecycle integration.
 
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.
