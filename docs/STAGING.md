@@ -1,5 +1,10 @@
 # Milestone 9: indexed unit staging and bounded shadow cache decisions
 
+[STAGING_1006.md](STAGING_1006.md) verifies this retained domain on separately
+hash-selected disc and supplied RA2 1.006 engines, with fresh protected receipts,
+caller/input/write audits and both sanitizer replays. Runtime/data promotion remains
+pending; its replay commands supersede the historical paths below.
+
 [SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only shadow identity for
 the healthy flat stock Track Rhino and verifies Foot dispatch. Shared ownership,
 nonflat/status invalidation, lifecycle and full-frame parity remain open.

@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 shadow/color profile verified; milestone 19 retained
+# Handoff — supplied 1.006 indexed staging verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSI
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`) and shadows/player colors.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`) and indexed staging/shadow-index decisions.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -199,7 +199,44 @@ The checkpoint verification receipt is
 `private/migration/shadow-color-checkpoint-verification.json`. No source install,
 media, Outpost 2, Windows task or system configuration changed.
 
-Next migrate indexed staging and remaining light/cache/scenery/occupation/lifecycle profiles, re-run retained
+[STAGING_1006.md](STAGING_1006.md) records **2,600 fresh behavior cases plus three
+resets per engine**, including 128 complete assembled staging/shadow/world surfaces
+and 1,686 successful shadow wrapper/index decisions. Both native sanitizer replays
+pass. Eleven inspected ranges / 1,416 instructions and actual Convert/indexed-blitter/
+BSurface RTTI/slots have explicit mappings. The newly inspected initializer domain
+is the byte branch only; word-surface initialization remains outside this checkpoint.
+Native algorithms and runtime/prepared-data gates remain unchanged.
+
+Per engine, 5,305 callable roots, 903 blocks and 403 guarded allocations check
+caller/input/permitted-write boundaries, including setup/inherited calls. Dirty
+union preserves other stack locals; surfaces restore all four lock counts. Model,
+matrix, stencil, palettes and unrelated heap/actor/type inputs remain immutable.
+File/heap/render/snapshot/type services retain their bounded fixture roles. These
+audits are not ordered native/original writes, full actor arenas or pool/lifetime
+parity. The 52 explicit mappings do not enable full implementations of supplied
+render/snapshot/cached-draw services.
+
+Fresh evidence lives in each profile's `staging/` folder under `private/migration/`.
+Replay pins source/profile/engine/data/exporter/assets/expectations and cannot
+replace fresh receipts. Ten synthetic guards pass. Initial complete runs with a
+numeric viewport case overwriting the engine-profile label were rejected and
+preserved unchanged in `staging-rejected-profile-label/`; accepted evidence comes
+from corrected fresh execution. The new live-engine/profile guard detects this.
+Mapping receipt: `private/patch-inspection/staging-1006-mapping.json`. Checkpoint
+receipt: `private/migration/staging-checkpoint-verification.json`.
+
+Fresh affected disc regressions in `private/migration/disc-staging-regressions-v2/`
+pass: 3,257 unit-light, 4,743 lit-cache, 2,204 shadow-key, 420 scenery, 808 props and
+1,128 terrain-type protocol results. The earlier failed workspace is preserved;
+v2 supplies the cache suite's legacy relative staging exports. Full draws also
+revealed temporary locks on existing depth/alpha surfaces, corrected in fixture
+audit declarations. No native algorithm changed. Both sanitizer replays, native/
+sanitizer synthetic checks, import/preparation, owned-data and both 170-frame SDL
+regressions pass. Current source/receipt/engine/data/native hashes and cross-engine
+outputs pass the checkpoint verifier. Source inputs, Outpost 2, Windows task and
+system configuration are untouched.
+
+Next migrate map lighting, then remaining static/unit light/cache/scenery/occupation/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -359,7 +396,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: finish patched profile/data migration**, beginning with
-shadow/color/staging/light/cache/scenery/occupation/lifecycle profiles,
+map/static/unit light/cache/scenery/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility

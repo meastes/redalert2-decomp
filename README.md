@@ -23,7 +23,9 @@ per engine and both sanitizer replays. [World/TMP/unit composition](docs/COMPOSI
 passes **424 fresh results on each engine**, including complete color/depth surfaces
 and both sanitizer replays. [Shadows and player colors](docs/SHADOW_COLOR_1006.md)
 pass **9,812 fresh results on each engine**, with bounded caller/input/write audits
-and both sanitizer replays. Other rendering/lifecycle profiles and data promotion
+and both sanitizer replays. [Indexed staging and shadow-index profiles](docs/STAGING_1006.md)
+pass **2,600 fresh behavior cases plus three resets on each engine**, with both
+sanitizer replays. Other rendering/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -339,9 +341,11 @@ build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
   --expectations private/migration/allied-disc/composition/expected.json
 build/tools-env/bin/python tests/compare_shadow_color.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/shadow-color/expected.json
 build/tools-env/bin/python tests/compare_staging.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/staging/expected.json
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_static_light.py \
@@ -451,8 +455,11 @@ The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
 It verifies successful index growth, signed keys, hot hits, suppression and bypass,
-not the compressed global pool or whole actor. Its read-only exports stay under
-`private/staging/assets/`; full expectations are `private/staging/expected.json`.
+not the compressed global pool or whole actor. Its disc/1.006 profiles use protected
+exports and fresh receipts under `private/migration/<profile>/staging/`.
+Existing evidence replays with `--expectations`; fresh execution refuses existing
+receipts. Patched research requires explicit retained disc `--native-data-exe`.
+[STAGING_1006.md](docs/STAGING_1006.md) records mappings, audit scope and commands.
 The scenery suite executes complete healthy Terrain calls, the actual compressed
 SHP wrapper/BSurface/RLE spans and ordinary LightConvert constructor. Its 420 results
 compare forwarding, full color/depth planes and palette tables. Map/image/healthy
@@ -512,8 +519,8 @@ build/tools-env/bin/python tests/compare_shadow_color.py \
   --report private/migration/allied-disc/shadow-color/sanitize-report.json
 build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --native build/sanitize/staging-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/staging/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/staging-sanitize-report.json
+  --expectations private/migration/allied-disc/staging/expected.json \
+  --report private/migration/allied-disc/staging/sanitize-report.json
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
   --expectations private/migration/disc-raster-regressions/private/lighting/expected.json \
@@ -524,28 +531,28 @@ build/tools-env/bin/python tests/compare_static_light.py \
   --report private/static-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/unit-light/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/unit-light-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/unit-light/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/unit-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/voxel-cache/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/voxel-cache-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/voxel-cache/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/voxel-cache-sanitize-report.json
 build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --native build/sanitize/shadow-key-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/shadow-keys/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/shadow-key-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/shadow-keys/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/shadow-key-sanitize-report.json
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/terrain/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/scenery-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/terrain/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/scenery-sanitize-report.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/terrain-types/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/terrain-types-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/terrain-types/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/terrain-types-sanitize-report.json
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/migration/disc-shadow-color-regressions/private/props/expected.json \
-  --report private/migration/disc-shadow-color-regressions/private/props-sanitize-report.json
+  --expectations private/migration/disc-staging-regressions-v2/private/props/expected.json \
+  --report private/migration/disc-staging-regressions-v2/private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
   --expectations private/migration/disc-presentation-regressions/private/occupation/expected.json \
