@@ -158,6 +158,11 @@ Milestone 20's ground traversal/eligibility follows that migration.
 
 ## Reproduce and try the retained prototype
 
+[COMPOSITION_1006.md](COMPOSITION_1006.md) adds 424 fresh world/depth/part-order/
+unit/TMP surface results per engine and both sanitizer replays after the voxel
+checkpoint. Native algorithms and runtime/data gates remain unchanged; the remaining
+profile/archive-precedence migration still precedes promotion.
+
 ```sh
 ./build.command
 ./test.command --data-dir "$PWD/private/game"

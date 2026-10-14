@@ -203,6 +203,17 @@ records 8,568 matching cases / 312,208 values per profile, audits and retained d
 render inputs. No upstream/generated code or YR/HD behavior was incorporated.
 Rasters, actors, effective asset precedence and runtime promotion remain separate.
 
+Composition migration consulted the same pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield), `docs/testing.md` and LICENSE, plus
+the pinned YRpp `TacticalClass.h` and `Surface.h` naming/layout leads. The hypothesis
+was to map actual projection/depth/order/surface paths and dispatch, then execute
+the retained ordinary domain on both exact engines. Independent operand/byte,
+data and RTTI/slot inspection establishes 34 ranges / 4,255 instructions;
+[COMPOSITION_1006.md](COMPOSITION_1006.md) records 424 fresh matching results per
+engine and both sanitizer replays. No reference/header/generated code was reused.
+Full actor/frame, special rendering branches, archive precedence and runtime
+promotion remain excluded.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

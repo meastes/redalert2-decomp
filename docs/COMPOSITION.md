@@ -1,5 +1,10 @@
 # Milestone 7: ordinary world-depth and unit composition
 
+[COMPOSITION_1006.md](COMPOSITION_1006.md) adds independently mapped and executed
+RA2 1.006 coverage for this retained 424-case domain, scoped fixture audits and
+profile-specific replay. Runtime/data promotion remains pending; the historical
+disc evidence below keeps its original identity.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
