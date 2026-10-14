@@ -3,7 +3,9 @@
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
-docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md, docs/REFERENCES.md
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md,
+docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md,
+docs/PATCH_BASELINE.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -28,6 +30,15 @@ and docs/HANDOFF.md before continuing.
 - Do not accept Xcode licenses or change global xcode-select. Honor DEVELOPER_DIR.
 - ./build.command; ./test.command; owned-data and differential commands are in README.
 - Only Apple Silicon macOS is currently tested. Windows/Linux builds are unverified.
+- Preferred future baselines are the supplied RA2 1.006 and then YR 1.001 patches.
+  PATCH_BASELINE.md records package fingerprints; resulting pristine game hashes/
+  mappings are not verified. Preserve disc-build evidence and runtime gates. Resolve
+  patched provenance/materialization before new disc-address subsystem recovery;
+  never relabel results or infer addresses from an installer/version. The user
+  believes the Windows installation also has no-CD modifications; record that
+  provenance and do not treat it as pristine. WINDOWS_TESTING.md records the
+  separate mike-gaming research task. Source installations stay read-only; patch/
+  compatibility experiments use copies. No new copy-protection bypass is requested.
 
 - Drive arithmetic requires round-toward-zero and a float32 interpolation store.
   Preserve scoped FP state restoration and strict compilation; see MOVEMENT.md.

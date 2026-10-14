@@ -7,6 +7,13 @@ project has been incorporated, and neither project was built or run here.
 
 ## Goal and authority
 
+October 14 baseline steering: [PATCH_BASELINE.md](PATCH_BASELINE.md) records a
+preferred future RA2 1.006 / YR 1.001 basis. Supplied package identity is established;
+pristine resulting executable identity and migration are pending. The Windows
+installation likely includes no-CD modifications, per the user. The inspected
+upstream Steam/EA patch labels remain discovery leads, not evidence of equal
+binary content or stock provenance. Existing recovery retains its disc hash.
+
 Our goal is readable recovery of original RA2 algorithms into a portable
 C++/SDL native port. We verify bounded behavior against the user's exact binary;
 we do not currently build a byte-for-byte matching original Windows executable.

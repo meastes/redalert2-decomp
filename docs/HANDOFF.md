@@ -1,14 +1,66 @@
-# Handoff — milestone 19: ordinary Terrain lifecycle and layers
+# Handoff — patched-baseline preparation; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
-Milestone 18 is committed as **aa0b5a3 — Recover ordinary Terrain occupation and cell membership**.
-This checkpoint verifies milestone 19. The full native-game goal remains active
+Milestone 19 is committed as **2d50586 — Recover ordinary Terrain lifecycle and layer registration**;
+milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membership**.
+This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
 Read [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
+
+## Current baseline transition
+
+The user supplied `private/patches/RA21006EN.EXE` and
+`YURI-1001-ENGLISH.EXE` and prefers RA2 1.006, then YR 1.001 as future recovery
+baselines. [PATCH_BASELINE.md](PATCH_BASELINE.md) records full package/engine/
+payload hashes and acceptance. Both packages passed read-only inspection; they
+are RTPatch 5.20 delta wrappers, not standalone game executables. No patch has
+been applied by this Mac task, and no pristine resulting game executable/profile
+has been established. Existing runtime/data and all milestone evidence retain
+the exact disc hash below. Do not extend disc-address recovery while this transition
+is unresolved or silently transfer addresses/results to a patched label.
+
+`tools/inspect_patch.py` uses existing research pefile; `tests/test_patch_inspection.py`
+passes three synthetic identity/output guard tests. `./test.command` also passes
+the existing synthetic/import/preparation suites. Private reports are
+`private/patch-inspection/{ra2-1006,yr-1001}.json`. No gameplay or dependency changed.
+
+The user started **Red Alert 2 Windows** on mike-gaming and explicitly authorized
+diagnostics and isolated-copy experiments. [WINDOWS_TESTING.md](WINDOWS_TESTING.md)
+records task/host identifiers and reported hashes. The user believes official and
+no-CD modifications are present, so installed/backup stock identities are unknown.
+Its first user-initiated turn wrote an executable CSV inside `D:\Games\RA2`;
+preserve it. Our follow-ups keep further source access read-only and all research
+outside the installation. Read task results rather than requiring cross-task replies.
+The Windows task verified a 354-file copy and successfully launched copied
+`RA2MD.exe` / `gamemd.exe`; the user confirmed it worked. Final checks reported
+zero source hash changes and zero new source files. No compatibility/official
+patch was applied; startup success does not establish the prior failure's cause.
+Base RA2 startup and clean patched identity remain unresolved. Allied media is
+confirmed at F:; engine/launcher/cabinet and both expanded archives match the Mac
+imports. A fresh copy using the exact original backup launcher with installed
+engine e6418111... reached "Access Denied"; no engine was in its recorded process
+snapshot. The exact dialog text/cause and final source recheck are pending.
+Clean inputs were separately prepared from F: in private Windows research storage.
+WINDOWS_TESTING.md records full identities/provenance; local summary is
+`private/patch-inspection/windows-base-ra2.json`. Safe copy-only patch destination
+and registry effects still need verification before applying the official delta.
+The Windows task currently reports `waitingOnApproval` during read-only dialog
+inspection; explicit human authorization for scoped diagnostics/copy experiments
+is already recorded. Resolve the local tool gate in that task, then retrieve its
+results without asking again for the same scope or requiring a return message.
+The missing base launcher and divergent registry install paths are findings,
+not a diagnosis of the user's earlier YR failure.
+Our `tools/windows_diagnostics.ps1` passed syntax, all three requested output
+guards and six independent core hash checks under PowerShell 7.6.5 on mike-gaming.
+The Windows canonical source matches the Mac SHA-256 exactly; no source fix was
+needed. Its 167-file inventory had no unstable files and made no game launches.
+Windows evidence paths/hashes and the successful YR launch command are in
+WINDOWS_TESTING.md; local summary is `private/patch-inspection/windows-validation.json`.
+This tests research tooling and user-observed YR startup, not the native Windows game.
 
 ## What works and what is supplied
 
@@ -38,7 +90,8 @@ was added. All original locations retain **conservative route exclusions**; occu
 and lifecycle do not establish original locomotor clearance/pathfinding. The eight
 alternate TIBTRE01/02 placements remain omitted. SHP formats 0/2 fail; presentation
 remains temperate only. Full-frame parity and Windows/Linux support remain unclaimed.
-Windows mike-gaming testing/setup is deferred.
+Windows diagnostics and user-observed YR startup are recorded above. Native
+Windows builds and gameplay/frame integration measurements remain unverified.
 
 ## Build, run and test
 
@@ -96,7 +149,8 @@ Escape quits. Controls and direct routing remain host policies.
   pass. These demonstrate native integration, not original input/timing/frame parity.
 - Source audit, Python syntax, local Markdown links, arm64 identity, report/current
   source/input/native hashes and diff checks pass. Research and proprietary data
-  remain ignored. No original-game FPS or Windows observation is claimed.
+  remain ignored. This milestone suite claims no original-game FPS or Windows
+  gameplay/frame measurement; the later startup-only observation is separate.
 
 Earlier unchanged subsystem evidence remains in its notes: 125,073 movement/
 facing/timing/curve cases; 8,568 presentation cases / 312,208 values; 128 poses,
@@ -115,7 +169,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: ordinary ground-layer sorting/draw traversal and Terrain draw
-eligibility.** Consult pinned Object/Display declarations as naming leads, locate
+eligibility, after patched-baseline materialization and verification.** Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
 state transitions, ties and skipped actors. Recover this boundary before mixing the
 moving Rhino into scenery scheduling or claiming dynamic invalidation. LIFECYCLE.md
@@ -129,4 +183,5 @@ saves and Yuri's Revenge remain later work. This checkpoint does not complete th
 game. Existing OpenRA SHP format attribution is retained. No unlicensed headers,
 generated/lifted/copied original code, private research or proprietary assets are
 tracked or shipped. Source discs/install and outpost2-native are untouched. No
-Xcode/global tool changes, Windows setup, publication or public release occurred.
+Xcode/global tool changes, publication or public release occurred. The new Windows
+research task does not change the tested native-platform claim.

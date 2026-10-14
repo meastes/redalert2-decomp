@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[PATCH_BASELINE.md](PATCH_BASELINE.md) records the user's October 14 preference
+for RA2 1.006, then YR 1.001, and inspected supplied patch fingerprints. Clean
+resulting executable identities/profiles are pending. Existing results below
+remain specific to the Allied-disc hash; no patched-build parity is inferred.
+[WINDOWS_TESTING.md](WINDOWS_TESTING.md) records the separate mike-gaming task
+and the user's reported likely official/no-CD modifications there.
+
 [LIFECYCLE.md](LIFECYCLE.md) adds complete ordinary Terrain/Object placement and
 removal with ground-layer registration/resize/search, neighbor counters and actual
 projection. Its 3,868 matching results include a 1,695-call whole-map sequence;

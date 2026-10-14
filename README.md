@@ -8,6 +8,12 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+The user supplied patches targeting **RA2 1.006 / YR 1.001** and prefers them for
+future recovery. Their package hashes/payloads are inspected; pristine resulting
+game identities and migration remain pending. The prepared prototype still uses
+its verified disc build. See [baseline transition](docs/PATCH_BASELINE.md) and
+[mike-gaming original-game research](docs/WINDOWS_TESTING.md).
+
 Milestone 19 prepares **565 ordinary scenery actors** through recovered ground
 placement/removal and layer registration. **3,868 new original/native results
 pass**, including a **1,695-call whole-map place/remove/restore sequence**. Drawing
@@ -258,6 +264,9 @@ Loose leaf files in a supplied folder override archive members for research/mod
 inspection; the prepared `private/game` contains original top-level archives and the supplied
 executable. No extracted asset override is needed.
 Patch/expansion archive merging is not yet implemented.
+Do not substitute a patched executable in this folder until its hash-selected
+table/routine profiles and effective archive inputs are verified. Patch package
+inspection commands and migration acceptance are in [PATCH_BASELINE.md](docs/PATCH_BASELINE.md).
 
 The Soviet and Yuri's Revenge images were located but not imported or used.
 Yuri's Revenge remains the next engine family after base RA2 recovery, with its
