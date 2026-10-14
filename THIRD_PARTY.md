@@ -148,3 +148,12 @@ declarations for lifecycle/layer hypotheses. Exact-base routines independently
 establish the readable C++ operations and differential evidence in
 [LIFECYCLE.md](docs/LIFECYCLE.md). No header code, generated output or original
 game code was incorporated; no new dependency was added.
+
+October 14 patched-baseline preparation inspects user-supplied RTPatch packages
+as private inputs only. Pocket Soft's embedded engine and EA's deltas remain
+proprietary research material; no code was incorporated or redistributed. The
+inspector uses the existing research-only pefile dependency. cnc-ddraw README and
+MIT LICENSE were inspected as a possible Windows research-host compatibility
+tool; no release/code was downloaded, incorporated or installed by this Mac
+checkpoint. [WINDOWS_TESTING.md](docs/WINDOWS_TESTING.md) records the boundary;
+any subsequent selected release needs its own hash/config/license record.
