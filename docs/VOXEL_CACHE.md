@@ -1,5 +1,10 @@
 # Milestone 13: ordinary lit voxel keys and successful cache reuse
 
+[VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md) verifies this retained domain on separately
+hash-selected disc and supplied RA2 1.006 engines, with protected fresh receipts,
+scoped caller/input/heap/supplied-write audits and both sanitizer replays. Runtime/
+data promotion remains pending; its replay commands supersede historical paths.
+
 [SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only shadow identity for
 the healthy flat stock Track Rhino and verifies Foot dispatch. Shared ownership,
 nonflat/status invalidation, lifecycle and full-frame parity remain open.

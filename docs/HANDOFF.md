@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 unit lighting verified; milestone 19 retained
+# Handoff — supplied 1.006 lit-cache verified; migration delivery in progress
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STAT
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`) and ordinary unit lighting.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`) and lit voxel-cache keys/reuse.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -352,6 +352,66 @@ installations/media, Outpost 2, Windows task and system settings are untouched.
 Continue cache/shadow keys, scenery/types/props, occupation/lifecycle and archive
 precedence before patched runtime/data promotion and milestone 20.
 
+[VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md) records **4,743 fresh protocol results
+per engine** (4,730 behavior cases plus 13 resets) and both ASan/UBSan replays.
+All outputs equal each other and the retained disc suite. Eight ranges / 654
+instructions, two jump tables, two INI associations and actual Unit/index dispatch
+have checked explicit mappings. The profile adds 30 mappings to its inspected
+ancestors; native C++ algorithms and prepared/runtime gates remain unchanged.
+
+Per engine, 5,611 callable roots, 4,285 blocks, 70 allocations and 2,168 supplied
+service writes are audited. Body keys preserve unrelated locals and verify the
+48-byte pose copy; turret keys preserve actor/type/vtable inputs. Lit wrapper
+checks caller/ESP/callee-saved registers, permitted writes, other heap/index inputs,
+canaries and prior logical snapshot bytes. Real snapshot encoding, pool/failure/
+eviction/lifetime, full actor/status and whole-frame parity remain excluded.
+
+Fresh receipts/expectations and both protected exporter inventories are in each
+profile's `voxel-cache/` directory. Replays pin engines/profiles/sources/mappings,
+render/raster files, both exporters/assets and expectation fingerprints. The fresh
+suite now exports VXL/VPL explicitly rather than depending on earlier staging
+exports. Ten guards pass. Current receipts/source/native/input and cross-engine/
+retained-disc equality pass `private/patch-inspection/verify-voxel-cache-checkpoint.py`;
+verification is `private/migration/voxel-cache-checkpoint-verification.json`.
+Mapping is `private/patch-inspection/voxel-cache-1006-mapping.json`.
+
+Build, synthetic/import/preparation/owned-data checks and both 170-frame SDL
+regressions pass; no SDL defect or playtest repair occurred. Unit-light profile
+guards also pass. Unchanged unrelated original suites retain their earlier evidence
+and were not regenerated for this cache-only fixture change. No Windows action,
+source installation change, runtime promotion or independent review occurred.
+
+## Active delivery and cadence trial
+
+The next complete delivery is **the selected 1.006 baseline running the existing
+prototype scenario**: original map, scenery, selectable Rhino, body/turret turning,
+movement and lighting/cache behavior with consistent prepared inputs. Dependencies
+remaining: shadow-key/scenery/type/prop/occupation/lifecycle profiles, original
+archive precedence and coordinated preparation/runtime gate promotion. Completion
+requires fresh applicable patched evidence, guarded replay of eligible unchanged
+coverage and complete native/owned-data/real SDL verification on promoted inputs.
+After delivery, proceed with the already planned actor traversal/drawing integration.
+Intermediate commits are verified checkpoint candidates, not independent acceptance.
+
+Keep this thread as integration owner with no new workers/coordinator. Organize
+subsequent milestones around observable capabilities/reproducible scenarios with
+explicit dependencies/criteria. Use focused checks while recovering; complete all
+applicable coverage at stable delivery boundaries and repeat for relevant changes,
+failures or unresolved risks. Preserve exact-hash/profile/fixture invalidation and
+saved expectation receipts. Do not relabel disc evidence or import OP2 cache settings.
+Actual SDL rendering/input is required at capability boundaries. Evaluate this trial
+after the complete baseline delivery; the full-game goal remains active/incomplete.
+
+Timing began during the inherited lit-cache checkpoint. Earlier implementation,
+original generation, build and complete owned-data wall times were **not measured**;
+do not reconstruct them as precise timings. Both initial original attempts failed
+source-identity validation after a mapping-tool description changed; no receipts
+were saved. Final fresh executions pass. Identity-checked native replay, including
+preparation/mapping checks: patched normal **2.63 s**, disc sanitizer **3.02 s**,
+patched sanitizer **4.75 s** (latter replays overlapped other work). Private
+`*-timing.json` files preserve measured values. No cache infrastructure was added;
+measure oracle generation/build/check and elapsed delivery/repair costs going forward.
+
 ## What works and what is supplied
 
 All **565 supported scenery actors / 30 types** now pass through the recovered
@@ -490,8 +550,8 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 
 ## Next work
 
-**Next bounded slice: finish patched profile/data migration**, beginning with
-lit cache/shadow-key/scenery/occupation/lifecycle profiles,
+**Next bounded slice: continue patched profile/data migration**, beginning with
+shadow-key/scenery/type/prop/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
