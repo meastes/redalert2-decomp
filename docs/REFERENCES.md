@@ -336,6 +336,15 @@ sanitizer replays. No reference/header/generated code was incorporated. Real
 compressed pool/lifetime, alternate status, full actor/frame and runtime promotion
 remain excluded.
 
+Flat shadow-key migration revisited the same pinned recomp `docs/voxels.md`
+(The path of one unit, Shadows, Cost), LICENSE and the milestone-14 YRpp names
+above. Actual Unit/Drive/Foot and SpeedType helper callers resolve ambiguous enum
+parser prefixes; the complete BalloonHover association includes its INI read and
+intervening argument pushes before the store. [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md)
+records 13 ranges / 261 instructions, 2,204 fresh results per engine and both
+sanitizer replays. No upstream/header/generated code was incorporated. Full type/
+Unit creation/draw, nonflat/status/airborne, pool/lifetime and promotion remain open.
+
 ## Licenses and private material
 
 [redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)

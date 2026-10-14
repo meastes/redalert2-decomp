@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare actual Unit/Drive shadow keys, full Foot forwarding and selected masks."""
-import argparse,hashlib,json,random,struct,subprocess
+import argparse,hashlib,random,struct,time
 from pathlib import Path
-from compare_original import EXPECTED
-def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+from shadow_key_evidence import prepare, identities, save, replay, run_native
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--exe',type=Path,required=True);p.add_argument('--native',type=Path,default=Path('build/native/shadow-key-vectors'))
 p.add_argument('--data-dir',type=Path,default=Path('private/game'));p.add_argument('--expectations',type=Path)
 p.add_argument('--raster-data',type=Path,default=Path('private/derived/raster-data.bin'));p.add_argument('--render-data',type=Path,default=Path('private/derived/render-data.bin'))
-p.add_argument('--report',type=Path,default=Path('private/shadow-key-report.json'))
-a=p.parse_args();work=Path('private/shadow-keys');work.mkdir(parents=True,exist_ok=True)
-if digest(a.exe)!=EXPECTED:raise ValueError('Unsupported executable hash')
+p.add_argument('--report',type=Path)
+p.add_argument('--native-data-exe',type=Path,help='Explicit retained disc identity; required for patched research')
+p.add_argument('--exporter',type=Path,default=Path('build/native/raster-vectors'))
+p.add_argument('--staging-exporter',type=Path,default=Path('build/native/staging-vectors'))
+a=p.parse_args();engine_digest,engine_profile,native_data,work=prepare(a)
 if a.expectations:
- saved=json.loads(a.expectations.read_text());commands=saved['commands'];expected=saved['expected'];report=saved['report']
- if report['executable_sha256']!=EXPECTED or report['raster_data_sha256']!=digest(a.raster_data) or report['render_data_sha256']!=digest(a.render_data):raise ValueError('Cached identity mismatch')
- for path,h in report['input_sha256'].items():
-  if digest(path)!=h:raise ValueError('Cached input mismatch: '+path)
+ replay(a,engine_digest,engine_profile,native_data,work)
+ raise SystemExit(0)
 else:
+ original_started=time.monotonic()
  from original_shadow_keys import ShadowKeysOracle
- o=ShadowKeysOracle(a.exe);commands=[];expected=[];groups={};rng=random.Random(0x52413134)
+ o=ShadowKeysOracle(a.exe,allow_patched=True);commands=[];expected=[];labels=[];groups={};rng=random.Random(0x52413134)
  def add(group,command,result):
-  commands.append(' '.join(map(str,command)));expected.append(list(map(str,result)));groups[group]=groups.get(group,0)+1
+  commands.append(' '.join(map(str,command)));expected.append(list(map(str,result)));labels.append(group);groups[group]=groups.get(group,0)+1
  bodies=[-2147483648,-1,0,1,31,32,992,1023,1024,32768,2147483647]
  headings=[0,1023,1024,2048,8192,32767,32768,64511,64512,65535]
  for body in bodies:
@@ -47,9 +47,9 @@ else:
   loc=[rng.randrange(-2147483648,2147483648) for _ in range(2)];offset=[rng.randrange(-2147483648,2147483648) for _ in range(2)]
   has=rng.choice([True,True,False]);predicate=rng.choice([0,1,1,2,255])
   add('complete_foot_forwarding',['F',*loc,*offset,int(has),predicate],o.foot(loc,offset,has,predicate))
- assets=Path('private/staging/assets');subprocess.run(['build/native/staging-vectors','--export',str(a.data_dir),str(assets)],check=True)
+ assets=a.assets
  model=o.load(assets/'htnk.vxl');o.begin_cache();add('protocol_reset',['O'],['reset']);snapshots={}
- angle=struct.unpack('<f',o.u.mem_read(0x785cf0,4))[0];offset=struct.unpack('<3f',struct.pack('<3I',*o.offset(angle)))
+ angle=struct.unpack('<f',o.u.mem_read(o.va(0x785cf0),4))[0];offset=struct.unpack('<3f',struct.pack('<3I',*o.offset(angle)))
  for n in range(129):
   heading=((n%32) if n<64 else (31-n%32))*2048 if n<128 else 0
   body=((((heading>>10)+1)>>1)&31)<<5;words=o.keys(body,heading);key=words[0]
@@ -60,16 +60,19 @@ else:
   if built:snapshots[identity]=(candidate,meta[:6])
   pixels,rectangle=snapshots[identity]
   add('selected_owned_shadow_masks',['R',assets,body,heading,style],[key,int(built),hashlib.sha256(pixels).hexdigest(),*rectangle])
- inputs=[assets/'htnk.vxl',*[Path('tests')/name for name in ['compare_shadow_keys.py','original_shadow_keys.py','original_staging.py','original_shadow_color.py','original_composition.py','original_raster.py','original_presentation.py']]]
- report={'executable_sha256':EXPECTED,'raster_data_sha256':digest(a.raster_data),'render_data_sha256':digest(a.render_data),'input_sha256':{str(path):digest(path) for path in inputs},'groups':groups,'seed':0x52413134,'original_instructions_modified':False,'scope':'Actual ordinary Unit seed blocks and complete flat Drive Shadow_Matrix/base pose with supplied point and map cell. Complete Foot dispatch with virtual predicate/point and final-wrapper recorder; all other forwarded arguments asserted unchanged. Selected original occupied-column masks/crops plus original successful shadow-wrapper decisions use logical snapshot identities. Full Unit draw, original compressed pool/lifecycle, nonflat/status/airborne profiles excluded.'}
- (work/'expected.json').write_text(json.dumps({'commands':commands,'expected':expected,'report':report})+'\n')
-r=subprocess.run([str(a.native),str(a.raster_data),str(a.render_data)],input='\n'.join(commands)+'\n',text=True,capture_output=True)
-if r.returncode:raise RuntimeError(r.stderr)
-actual=[line.split() for line in r.stdout.splitlines()]
+ o.check_heap()
+ report={**identities(a,engine_digest,engine_profile,native_data),'groups':groups,'seed':0x52413134,
+         'fixture_services':o.services,'heap_file_services':o.counts,'audited_callable_roots':o.audit_calls,
+         'audited_blocks':o.audit_blocks,'audited_supplied_point_writes':o.host_point_writes,
+         'guarded_allocations':len(o.allocations),'original_generation_seconds':time.monotonic()-original_started,'original_instructions_modified':False,
+         'scope':'Actual ordinary Unit seed/default blocks and complete flat Drive Shadow_Matrix/base pose with supplied point/map cell. Complete Foot dispatch with virtual predicate/point and final-wrapper recorder; forwarding is checked. Caller/input/permitted-write/heap audits and explicit supplied point write bounds exclude ordered native-original writes and full actor arenas. Selected occupied-column masks/crops with original successful shadow-wrapper decisions use supplied logical snapshot identities. Full Unit/type/INI draw/creation, original compressed pool/lifetime, nonflat/status/airborne and whole-frame parity are excluded.'}
+native_started=time.monotonic()
+actual=run_native(a,commands)
+report['native_comparison_seconds']=time.monotonic()-native_started
 if len(actual)!=len(expected):raise AssertionError('Result count mismatch')
 for i,(x,y) in enumerate(zip(actual,expected)):
  if x!=y:raise AssertionError(f'{i} {commands[i]}: native {x}, original {y}')
-report={**report,'native_sha256':digest(a.native),'cases':len(commands)}
-if a.expectations:report['cached_expectations_sha256']=digest(a.expectations)
-a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n')
-print(f'{len(commands):,} original/native shadow-key protocol results: PASS; {report["groups"]}')
+report['cases']=len(commands)
+report.update(identities(a,engine_digest,engine_profile,native_data))
+save(a,work,commands,expected,labels,report)
+print(f'{engine_profile}: {len(commands):,} original/native shadow-key protocol results: PASS; {report["groups"]}')
