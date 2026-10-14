@@ -139,6 +139,15 @@ No new upstream or generated code was incorporated; the existing licensed SHP
 adaptation remains attributed. Registry/loader ownership, occupation and actor
 lifecycle remain outside the claim.
 
+Milestone 17 revisited the same pinned OpenRA ShpTSLoader raw format/header branch
+and COPYING, plus YRpp TerrainClass/TerrainTypeClass vocabulary. The hypothesis was
+that ordinary healthy props share the Terrain caller while raw bodies may differ
+from compressed depth phases. Exact-base complete Terrain, SHP, raw BSurface and
+selected alpha/color/shadow spans established that distinction and every supplied
+ordinary prop draw. [PROPS.md](PROPS.md) records 808 matching results, actual raw
+blitter identities and fixture boundaries. The existing attributed GPL format
+adaptation includes raw format 1; no YRpp/generated game code was incorporated.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

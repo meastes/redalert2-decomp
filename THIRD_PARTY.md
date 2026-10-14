@@ -19,6 +19,7 @@ user's fingerprinted executable only by the optional local research harness.
   Milestone 15 additionally used `OpenRA.Mods.Common/SpriteLoaders/ShpTSLoader.cs`
   and `OpenRA.Mods.Common/FileFormats/RLEZerosCompression.cs` for the bounded
   format-3 SHP reader in `src/assets/Shp.cpp/.hpp`, under the same GPL attribution.
+  Milestone 17 extends that adaptation to the same source's raw format-1 branch.
   Exact cropped sizes are retained; no OpenRA export padding or renderer is used.
   The public MIX RSA modulus is format metadata, not a private cryptographic key.
 - **Phobos-developers/YRpp**, commit
@@ -128,3 +129,10 @@ Milestone 16 revisited those pinned OpenRA ShpTSLoader/COPYING and YRpp
 TerrainTypeClass leads. No additional upstream code was incorporated. Terrain
 strength/image decisions and all supplied ordinary tree draws were independently
 verified against the exact base binary; see [TREE_TYPES.md](docs/TREE_TYPES.md).
+
+Milestone 17 revisited those pinned OpenRA format/license and YRpp TerrainClass/
+TerrainTypeClass leads. Only the separately attributed GPL SHP format adaptation
+was extended. Original raw/compressed drawing operations and all ordinary prop
+images were independently verified against the exact base binary; see
+[PROPS.md](docs/PROPS.md). No unlicensed header, generated output or original game
+code was incorporated.

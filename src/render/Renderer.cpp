@@ -77,11 +77,16 @@ Position Renderer::unproject(double x,double y,double z) const {
 void Renderer::center(const Simulation& sim) {
     const auto p=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});camera.x=p.x;camera.y=p.y;
 }
-bool Renderer::centerTree(std::size_t index) {
-    if(assets_.trees.empty())return false;
-    const auto& tree=assets_.trees[index%assets_.trees.size()];const auto x=tree.x,y=tree.y;
+bool Renderer::centerScenery(std::size_t index) {
+    if(assets_.scenery.empty())return false;
+    const auto& tree=assets_.scenery[index%assets_.scenery.size()];const auto x=tree.x,y=tree.y;
     const auto p=worldPixels(heightScale_,{x*256+128,y*256+128,assets_.cell(x,y)->z*104});
     camera.x=p.x;camera.y=p.y;return true;
+}
+bool Renderer::centerProp(std::size_t index) {
+    std::vector<std::size_t> props;
+    for(std::size_t i=0;i<assets_.scenery.size();++i)if(!assets_.scenery[i].type.starts_with("tree"))props.push_back(i);
+    return !props.empty()&&centerScenery(props[index%props.size()]);
 }
 void Renderer::terrain() {
     renderWidth_=int(std::ceil(width/camera.zoom));renderHeight_=int(std::ceil(height/camera.zoom));
@@ -109,21 +114,22 @@ void Renderer::terrain() {
             }
         }
     }
-    treePixels=treeShadowPixels=0;
-    if(!assets_.trees.empty()) {
-        auto trees=assets_.trees;
+    sceneryPixels=sceneryShadowPixels=propPixels=propShadowPixels=0;
+    if(!assets_.scenery.empty()) {
+        auto trees=assets_.scenery;
         std::stable_sort(trees.begin(),trees.end(),[](const auto& a,const auto& b){return a.x+a.y<b.x+b.y;});
         // Host static-layer scheduling/storage. Original actor visibility,
         // redraw queues, cross-actor ordering and lifecycle remain unrecovered.
         for(const auto& tree:trees) {
-            const auto x=tree.x,y=tree.y;const auto& image=assets_.treeImages.at(tree.type);
+            const auto x=tree.x,y=tree.y;const auto& image=assets_.sceneryImages.at(tree.type);
             const auto& cell=*assets_.cell(x,y);const auto& light=lightingAt(cell);
             const auto location=worldPixels(heightScale_,{x*256+128,y*256+128,cell.z*104});
-            const auto inputs=treeDrawInputs(int(image.frames.size()),heightPixels(heightScale_,cell.z*104),std::int16_t(light.terrain));
+            const auto inputs=staticTerrainDrawInputs(int(image.frames.size()),heightPixels(heightScale_,cell.z*104),std::int16_t(light.terrain));
             for(std::size_t i=0;i<inputs.size();++i) {
-                const auto stats=blitTreeFrame(image,inputs[i],{location.x-origin.x,location.y-origin.y},{0,0,renderWidth_,renderHeight_},
+                const auto stats=blitTerrainFrame(image,inputs[i],{location.x-origin.x,location.y-origin.y},{0,0,renderWidth_,renderHeight_},
                     terrainPalettes(light.tint),renderWidth_,renderHeight_,ground_,groundDepth_,groundAlpha_);
-                (i?treeShadowPixels:treePixels)+=stats.visible;
+                (i?sceneryShadowPixels:sceneryPixels)+=stats.visible;
+                if(!tree.type.starts_with("tree"))(i?propShadowPixels:propPixels)+=stats.visible;
             }
         }
     }

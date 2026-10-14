@@ -43,7 +43,7 @@ Options options(int argc,char** argv) {
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
-              <<"Shift-right click: aim turret. Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: tank. T: tree.\n"
+              <<"Shift-right click: aim turret. Q/E: body turn. A/D: turret turn. S: stop. Space: pause. H: tank. T: scenery. P: props.\n"
               <<"Arrows: pan. Mouse wheel or +/-: zoom. [ / ]: slower / faster. C: cycle colors. R: reset. Esc: quit.\n"
               <<"Speed defaults to 3; 0 is slowest and 6 is uncapped (original skirmish policy).\n"
               <<"Original assets and recovered drive, timing and destination-bearing routines.\n"
@@ -60,11 +60,11 @@ int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);const auto spawn=assets.spawn();
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
-        auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0;
+        auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 16 | stock static trees",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 17 | ordinary scenery",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
@@ -76,7 +76,7 @@ int main(int argc,char** argv) {
         bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
         std::uint16_t expectedTurret=0;bool speedViaEvent=false,pauseViaEvent=false,colorViaEvent=false;
         bool lightViaEvent=!o.lightDemo;
-        bool treeViaEvent=assets.trees.empty();
+        bool treeViaEvent=assets.scenery.empty(),propViaEvent=false;
         bool legacyPassed=false,waypointViaEvent=false,curveSeen=false,retargetViaEvent=false,heldCommittedCurve=false;
         while(running) {
             if(o.smoke) {
@@ -90,6 +90,8 @@ int main(int argc,char** argv) {
                 if(frame==12||frame==13) key(SDLK_SPACE);
                 if(frame==14)key(SDLK_T);
                 if(frame==15)key(SDLK_H);
+                if(frame==16)key(SDLK_P);
+                if(frame==17)key(SDLK_H);
                 if(frame==20) {auto p=view.project(spawn.first+1.5,spawn.second+0.5,sim.elevation);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
             }
             if(o.smoke) {
@@ -126,7 +128,8 @@ int main(int argc,char** argv) {
                     else if(k==SDLK_LEFTBRACKET) pacer.setSpeed(std::max(0,pacer.speed()-1));
                     else if(k==SDLK_RIGHTBRACKET) pacer.setSpeed(std::min(6,pacer.speed()+1));
                     else if(k==SDLK_H) view.center(sim);
-                    else if(k==SDLK_T) view.centerTree(treeCamera++);
+                    else if(k==SDLK_T) view.centerScenery(treeCamera++);
+                    else if(k==SDLK_P) {const bool found=view.centerProp(propCamera++);if(o.smoke&&!found)propViaEvent=true;}
                     else if(k==SDLK_L)view.setLightActive(!view.lightActive());
                     else if(k==SDLK_C) {
                         auto color=assets.playerColors.find(view.playerColor());++color;
@@ -180,26 +183,27 @@ int main(int argc,char** argv) {
                 check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
                 check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
                 check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
-                if(o.smoke&&frame==14)treeViaEvent|=view.treePixels>0&&view.treeShadowPixels>0;
-                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 16 / RHINO + STOCK TREES"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered static tree SHP | Other scenery, actor lifecycle, visibility and UI remain adapters"));
+                if(o.smoke&&frame==14)treeViaEvent|=view.sceneryPixels>0&&view.sceneryShadowPixels>0;
+                if(o.smoke&&frame==16)propViaEvent|=view.propPixels>0&&view.propShadowPixels>0;
+                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 17 / RHINO + ORDINARY SCENERY"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,"Recovered raw/RLE static SHP | Animated terrain, actor lifecycle, visibility and UI remain adapters"));
                 check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB direct move | Ctrl-RMB waypoint | Shift-RMB aim | Q/E body | A/D turret"));
                 check(SDL_RenderDebugText(renderer.get(),14,Height-34,sim.status.c_str()));
-                std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | C color: "+view.playerColor()+" | [ ] speed | H tank | T tree | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
+                std::string info="Speed "+std::to_string(pacer.speed())+"/6"+(pacer.speed()==6?" UNCAPPED":"")+" | C color: "+view.playerColor()+" | [ ] speed | H tank | T scenery | P props | R reset | S stop | Space pause"+(sim.paused?std::string(" [PAUSED]"):std::string());
                 info+=" | Detail "+std::to_string(o.detail);
                 if(view.hasLight())info+=" | L light: "+std::string(view.lightActive()?"ON":"OFF")+(o.detail<2?" [detail gated]":"");
                 check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
                 check(SDL_RenderPresent(renderer.get()));++frame;
             }
             if(o.smoke&&frame==90) {
-                if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||!colorViaEvent||!lightViaEvent||!treeViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement/light/scenery smoke failed");
+                if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||!colorViaEvent||!lightViaEvent||!treeViaEvent||!propViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement/light/scenery smoke failed");
                 legacyPassed=true;
             }
             if(o.smoke&&frame>=170) {
                 if(!legacyPassed||!waypointViaEvent||!curveSeen||!retargetViaEvent||!heldCommittedCurve||sim.moving||
                     std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second-1.5))>0.001)
                     throw std::runtime_error("SDL curve/waypoint/retarget smoke failed");
-                std::cout<<"SDL movement, turret, speed, pause, player color, static light toggle, tree inspection, curved waypoints and mid-curve retarget: PASS (170 frames)\n";running=false;
+                std::cout<<"SDL movement, turret, speed, pause, player color, static light toggle, scenery/prop inspection, curved waypoints and mid-curve retarget: PASS (170 frames)\n";running=false;
             }
             if(o.timingSmoke && now-timingStart>=1000000000) {
                 const auto elapsed=(now-timingStart)/1000000;

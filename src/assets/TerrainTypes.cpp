@@ -3,6 +3,12 @@
 #include <array>
 #include <stdexcept>
 namespace ra2 {
+const std::vector<std::string>& stockStaticPropTypes() {
+    static const std::vector<std::string> types{"hdstn01","lt_gen01","lt_gen02","lt_gen03","lt_gen04",
+        "lt_sgn01","lt_sgn02","lt_sgn03","lt_sgn04","lt_eur01","lt_eur02","pole01","pole02",
+        "sign01","sign02","sign03","sign04","sign05","sign06","trff01","trff02","trff03","trff04"};
+    return types;
+}
 int terrainStrengthDefault(int current,int rulesTreeStrength) {
     return current==-1?rulesTreeStrength:current;
 }

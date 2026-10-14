@@ -14,14 +14,17 @@ ShpImage readShp(const Data& d) {
     for(unsigned i=0;i<count;++i) {
         const std::size_t h=8+i*24;
         ShpFrame f{int(d.u16(h)),int(d.u16(h+2)),int(d.u16(h+4)),int(d.u16(h+6)),{}};
-        if(d.u32(h+8)!=3)throw std::runtime_error("Only format-3 SHP scanlines are recovered");
+        f.format=int(d.u32(h+8));
+        if(f.format!=3&&f.format!=1)throw std::runtime_error("Only SHP formats 1 and 3 are recovered");
         if(f.x+f.width>image.width||f.y+f.height>image.height)throw std::runtime_error("SHP crop outside canvas");
         const auto size=std::size_t(f.width)*f.height;total+=size;
         if(total>64*1024*1024)throw std::runtime_error("SHP decoded size limit");
         f.pixels.assign(size,0);std::size_t p=d.u32(h+20);
         if(p) {
             if(p<8+std::size_t(count)*24)throw std::runtime_error("SHP pixels overlap headers");
-            for(int y=0;y<f.height;++y) {
+            if(f.format==1) {
+                const auto bytes=d.ptr(p,size);std::copy(bytes,bytes+size,f.pixels.begin());
+            } else for(int y=0;y<f.height;++y) {
                 const auto length=d.u16(p);
                 if(length<2)throw std::runtime_error("Invalid SHP row length");
                 d.check(p,length);const auto end=p+length;p+=2;int x=0;

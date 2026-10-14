@@ -13,7 +13,7 @@
 namespace ra2 {
 int unitSpeedTypeDefault(int current,bool crusher);
 struct VehiclePart { VoxelModel voxels; Animation animation; };
-struct TreePlacement {int x=0,y=0;std::string type;};
+struct SceneryPlacement {int x=0,y=0;std::string type;};
 struct StaticLightAsset {
     int radius=0;
     double intensity=0;
@@ -41,8 +41,8 @@ public:
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;
-    std::map<std::string,ShpImage> treeImages; // Verified stock static TREE01..28 only.
-    std::vector<TreePlacement> trees;
+    std::map<std::string,ShpImage> sceneryImages; // Verified healthy static trees/props only.
+    std::vector<SceneryPlacement> scenery;
     GameAssets(const std::filesystem::path& root,const std::string& mapFile,
                const std::filesystem::path& directionFile="private/derived/direction-data.bin",
                const std::filesystem::path& renderFile="private/derived/render-data.bin",

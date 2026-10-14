@@ -102,28 +102,30 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         if(c.sub>=tiles.at(c.tile).size() || tiles.at(c.tile)[c.sub].pixels.empty()) throw std::runtime_error("Missing map sub-tile");
         cellIndex.emplace(std::pair{c.x,c.y},i);
     }
-    // The healthy ordinary tree profile remains guarded. Other scenery still
+    // The healthy ordinary scenery profile remains guarded. Other scenery still
     // uses conservative exclusions, without claiming original occupation.
     for(const auto& [key,value]:source.section("Terrain")) {
         const auto id=lower(value);
-        if(id.size()!=6||id.substr(0,4)!="tree"||id[4]<'0'||id[4]>'9'||id[5]<'0'||id[5]>'9')continue;
-        const int type=(id[4]-'0')*10+id[5]-'0';
-        if(type<1||type>28)throw std::runtime_error("Tree image/type is outside the verified stock TREE01..28 profile");
+        const bool tree=id.size()==6&&id.substr(0,4)=="tree"&&id[4]>='0'&&id[4]<='9'&&id[5]>='0'&&id[5]<='9';
+        if(tree) {
+            const int type=(id[4]-'0')*10+id[5]-'0';
+            if(type<1||type>28)throw std::runtime_error("Tree image/type is outside the verified stock TREE01..28 profile");
+        } else if(std::find(stockStaticPropTypes().begin(),stockStaticPropTypes().end(),id)==stockStaticPropTypes().end())continue;
         const int n=std::stoi(key),x=n%1000,y=n/1000;
-        if(!cell(x,y))throw std::runtime_error("Tree outside prepared map cells");
-        if(!treeImages.contains(id)) {
+        if(!cell(x,y))throw std::runtime_error("Scenery outside prepared map cells");
+        if(!sceneryImages.contains(id)) {
             auto flag=[&](const char* key){const auto v=lower(rules.get(id,key,"no"));return v=="yes"||v=="true"||v=="1";};
             if(rules.section(id).empty()||!source.section(id).empty()||flag("IsAnimated")||flag("SpawnsTiberium")||flag("IsVeinhole")||flag("WaterBound")||
                terrainStrengthDefault(rules.integer(id,"Strength",-1),rules.integer("General","TreeStrength",-1))<2||
                lower(art.get(id,"Theater"))!="yes"||art.get(id,"Foundation")!="1x1"||
                lower(rules.get(id,"Image",id))!=id||!art.get(id,"Image").empty())
-                throw std::runtime_error("Only stock static ordinary tree types are recovered: "+id);
+                throw std::runtime_error("Only stock healthy static terrain types are recovered: "+id);
             const auto reload=terrainImageReload(id,true,false,0,true,0,-1);
             auto image=readShp(store.require(reload->filename));
-            if(image.frames.size()!=2)throw std::runtime_error("Animated/damaged tree images require additional recovery: "+id);
-            treeImages.emplace(id,std::move(image));
+            if(image.frames.size()!=2)throw std::runtime_error("Animated/damaged terrain images require additional recovery: "+id);
+            sceneryImages.emplace(id,std::move(image));
         }
-        trees.push_back({x,y,id});
+        scenery.push_back({x,y,id});
     }
     // Original object locations are conservative route exclusions, not simulated actors.
     for(const char* section:{"Terrain","Structures","Units","Infantry"}) for(const auto& [k,v]:source.section(section)) {
