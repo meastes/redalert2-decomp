@@ -4,6 +4,11 @@
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
 
+[UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md) extends this bounded domain to the
+supplied RA2 1.006 engine with fresh evidence on both profiles and explicit
+RGB565 initializer/caller/input/heap inspection. Runtime/data promotion remains
+pending; preserve the historical disc evidence below.
+
 October 14, 2026. Baseline: `219a3e2` (committed milestone 11). Tested on
 Ivalice, Apple Silicon macOS. Allied-disc GAME.EXE, embedded version `1.08`,
 image base `0x400000`, SHA-256:
@@ -160,11 +165,13 @@ simulation/coverage/shadow reuse. Native previews are visual QA only.
 ./build.command
 ./run.command --light-demo
 ./test.command --data-dir "$PWD/private/game"
-build/tools-env/bin/python tests/compare_unit_light.py --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_unit_light.py --exe private/disc-allied/game.exe \
+  --expectations private/migration/allied-disc/unit-light/expected.json
 # After the headless sanitizer build in README:
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
-  --expectations private/unit-light/expected.json --report private/unit-light-sanitize-report.json
+  --expectations private/migration/allied-disc/unit-light/expected.json \
+  --report private/migration/allied-disc/unit-light/sanitize-report.json
 ```
 
 Reports: `private/unit-light-report.json`, `private/unit-light-sanitize-report.json`.

@@ -224,6 +224,18 @@ records 9,812 fresh matching results per engine, open-prefix/callable/input/writ
 audits and both sanitizer replays. No reference/header/generated code was reused;
 full actor/frame, nonflat branches, lifetime and runtime promotion remain excluded.
 
+Ordinary unit-light migration revisited pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield, Units flashed), `docs/testing.md` and
+LICENSE, plus pinned YRpp `TechnoClass.h`, `RulesClass.h`, `ScenarioClass.h` and
+`ConvertClass.h` naming leads. Hypothesis: map actual ordinary brightness/house
+selection and complete RGB565 converter initialization, then execute the retained
+domain. Independent range/operand/data/RTTI inspection covers 14 ranges / 2,238
+instructions, including the full word continuation of the earlier byte initializer.
+[UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md) records 3,257 fresh matching results
+per engine, both sanitizer replays and scoped caller/input/heap audits. No upstream/
+header/generated code was reused. Original house/converter/allocator lifetime,
+alternate/status methods, full actor/frame and runtime promotion remain excluded.
+
 ## Recovery procedure
 
 Static-source migration revisited the same pinned recomp `docs/voxels.md`
