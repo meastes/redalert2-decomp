@@ -17,7 +17,9 @@ future recovery. The supplied RA2 patch has now been completely materialized:
 its engine exactly matches the privately copied Windows engine. Facing plus bounded
 Drive/curves/timing/targeting pass **125,073 comparisons on each engine**.
 [Presentation primitives](docs/PRESENTATION_1006.md) now pass **8,568 cases /
-312,208 values on each engine**. Other rendering/lifecycle profiles and data promotion
+312,208 values on each engine**. [Voxel loader/pose/raster profiles](docs/RASTER_1006.md)
+now pass **707 results on each engine**, including 192 complete indexed buffers
+per engine and both sanitizer replays. Other rendering/lifecycle profiles and data promotion
 remain pending; the prepared prototype still uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -325,8 +327,10 @@ build/tools-env/bin/python tests/compare_curves.py \
   --exe private/disc-allied/game.exe
 build/tools-env/bin/python tests/compare_presentation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+# Raster fresh evidence exists on this checkout; replay it without original execution:
 build/tools-env/bin/python tests/compare_raster.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/raster/expected.json
 build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_shadow_color.py \
@@ -484,50 +488,51 @@ build/tools-env/bin/python tests/compare_presentation.py \
   --report private/presentation-sanitize-report.json
 build/tools-env/bin/python tests/compare_raster.py \
   --exe private/disc-allied/game.exe --native build/sanitize/raster-vectors \
-  --report private/raster-sanitize-report.json
+  --expectations private/migration/allied-disc/raster/expected.json \
+  --report private/migration/allied-disc/raster/sanitize-report.json
 build/tools-env/bin/python tests/compare_composition.py \
   --exe private/disc-allied/game.exe --native build/sanitize/composition-vectors \
   --report private/composition-sanitize-report.json
 build/tools-env/bin/python tests/compare_shadow_color.py \
   --exe private/disc-allied/game.exe --native build/sanitize/shadow-color-vectors \
-  --expectations private/shadow-color/expected.json \
-  --report private/shadow-color-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/shadow-color/expected.json \
+  --report private/migration/disc-raster-regressions/private/shadow-color-sanitize-report.json
 build/tools-env/bin/python tests/compare_staging.py \
   --exe private/disc-allied/game.exe --native build/sanitize/staging-vectors \
-  --expectations private/staging/expected.json \
-  --report private/staging-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/staging/expected.json \
+  --report private/migration/disc-raster-regressions/private/staging-sanitize-report.json
 build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/map-light-vectors \
-  --expectations private/migration/disc-presentation-regressions/private/lighting/expected.json \
-  --report private/migration/disc-presentation-regressions/private/map-light-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/lighting/expected.json \
+  --report private/migration/disc-raster-regressions/private/map-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
   --expectations private/static-light/expected.json \
   --report private/static-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_unit_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
-  --expectations private/unit-light/expected.json \
-  --report private/unit-light-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/unit-light/expected.json \
+  --report private/migration/disc-raster-regressions/private/unit-light-sanitize-report.json
 build/tools-env/bin/python tests/compare_voxel_cache.py \
   --exe private/disc-allied/game.exe --native build/sanitize/voxel-cache-vectors \
-  --expectations private/voxel-cache/expected.json \
-  --report private/voxel-cache-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/voxel-cache/expected.json \
+  --report private/migration/disc-raster-regressions/private/voxel-cache-sanitize-report.json
 build/tools-env/bin/python tests/compare_shadow_keys.py \
   --exe private/disc-allied/game.exe --native build/sanitize/shadow-key-vectors \
-  --expectations private/shadow-keys/expected.json \
-  --report private/shadow-key-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/shadow-keys/expected.json \
+  --report private/migration/disc-raster-regressions/private/shadow-key-sanitize-report.json
 build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/terrain/expected.json \
-  --report private/scenery-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/terrain/expected.json \
+  --report private/migration/disc-raster-regressions/private/scenery-sanitize-report.json
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/terrain-types/expected.json \
-  --report private/terrain-types-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/terrain-types/expected.json \
+  --report private/migration/disc-raster-regressions/private/terrain-types-sanitize-report.json
 build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
-  --expectations private/props/expected.json \
-  --report private/props-sanitize-report.json
+  --expectations private/migration/disc-raster-regressions/private/props/expected.json \
+  --report private/migration/disc-raster-regressions/private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
   --expectations private/migration/disc-presentation-regressions/private/occupation/expected.json \

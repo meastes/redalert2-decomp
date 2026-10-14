@@ -30,11 +30,31 @@ int main(int argc,char** argv) {
         }
         return 0;
     }
-    if(argc!=2)return 2;
+    if(argc!=2&&argc!=3)return 2;
     const auto data=ra2::readRasterData(ra2::readFile(argv[1]));
+    const auto renderPath=argc==3?argv[2]:"private/derived/render-data.bin";
     std::string op;
     while(std::cin>>op) {
-        if(op=="M") {
+        if(op=="L") {
+            std::string path;std::cin>>path;
+            const auto model=ra2::readVxl(ra2::readFile(path));
+            std::cout<<model.sections.size()<<' ';
+            for(const auto& s:model.sections) {
+                for(int v:s.size)std::cout<<v<<' ';std::cout<<s.normalType<<' ';
+                std::cout<<std::bit_cast<std::uint32_t>(s.scale)<<' ';
+                for(float v:s.base)std::cout<<std::bit_cast<std::uint32_t>(v)<<' ';
+                const ra2::Vec3 corners[]={{s.max.x,s.max.y,s.min.z},{s.max.x,s.min.y,s.min.z},{s.min.x,s.min.y,s.min.z},{s.min.x,s.max.y,s.min.z},
+                    {s.max.x,s.max.y,s.max.z},{s.max.x,s.min.y,s.max.z},{s.min.x,s.min.y,s.max.z},{s.min.x,s.max.y,s.max.z}};
+                for(auto p:corners)for(float v:{p.x,p.y,p.z})std::cout<<std::bit_cast<std::uint32_t>(v)<<' ';
+                ra2::Bytes spans;
+                for(const auto& span:s.spans) {
+                    auto size=std::uint32_t(span.size());
+                    for(unsigned shift=0;shift<32;shift+=8)spans.push_back(std::uint8_t(size>>shift));
+                    spans.insert(spans.end(),span.begin(),span.end());
+                }
+                std::cout<<digest(spans)<<' ';
+            }
+        } else if(op=="M") {
             unsigned body,turret;std::cin>>body>>turret;
             for(const auto& m:{ra2::voxelBodyMatrix(data,std::uint16_t(body)),ra2::voxelTurretMatrix(data,std::uint16_t(body),std::uint16_t(turret)),ra2::voxelCameraMatrix(data)})
                 for(float v:m)std::cout<<std::bit_cast<std::uint32_t>(v)<<' ';
@@ -43,7 +63,7 @@ int main(int argc,char** argv) {
             for(float v:ra2::voxelMultiply(a,b))std::cout<<std::bit_cast<std::uint32_t>(v)<<' ';
         } else if(op=="S") {
             int type;std::cin>>type;ra2::Matrix m;for(auto& v:m)std::cin>>v;
-            const auto light=ra2::readRenderData(ra2::readFile("private/derived/render-data.bin"));
+            const auto light=ra2::readRenderData(ra2::readFile(renderPath));
             for(auto v:ra2::voxelSectionShades(data,light,type,m))std::cout<<unsigned(v)<<' ';
         } else if(op=="D") {
             std::string path,vplPath;ra2::Matrix m;std::cin>>path>>vplPath;for(auto& v:m)std::cin>>v;

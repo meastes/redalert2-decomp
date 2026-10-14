@@ -6,7 +6,7 @@ docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.m
 docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md,
 docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md,
 docs/PATCH_BASELINE.md, docs/BASELINE_1006.md, docs/DRIVE_1006.md,
-docs/PRESENTATION_1006.md,
+docs/PRESENTATION_1006.md, docs/RASTER_1006.md,
 docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
@@ -41,7 +41,9 @@ and docs/HANDOFF.md before continuing.
   Drive/curves/timing/targeting family have executed profiles; DRIVE_1006.md records
   108,475 additional comparisons per engine and retained native table inputs.
   PRESENTATION_1006.md adds 8,568 executed lighting/palette/depth primitive cases
-  per engine, explicit mappings and retained disc render inputs. Other presentation/
+  per engine, explicit mappings and retained disc render inputs. RASTER_1006.md
+  adds 707 voxel loader/pose/light/indexed-buffer results per engine, two sanitizer
+  replays and bounded caller/heap/write audits. Other presentation/
   lifecycle mappings and data promotion remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;

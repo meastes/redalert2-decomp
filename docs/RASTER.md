@@ -1,5 +1,10 @@
 # Milestone 6: flat voxel poses and indexed rasterization
 
+[RASTER_1006.md](RASTER_1006.md) extends this bounded domain to the supplied
+RA2 1.006 engine with explicit profiles, fresh evidence and caller/heap audits.
+Runtime and prepared data remain disc-only. Its guarded receipt/replay commands
+supersede the historical evidence paths below.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
