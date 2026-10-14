@@ -1,5 +1,9 @@
 # Milestone 10: ordinary map-light inputs
 
+[STATIC_LIGHT.md](STATIC_LIGHT.md) extends this historical milestone with one
+static source, immediate updates and terrain converter decisions. It also verifies
+that the earlier unknown gate is graphics detail, not a timer.
+
 October 12, 2026. Baseline: `45ba7e3` (milestone 9). Tested on Ivalice,
 Apple Silicon macOS. The Allied-disc base GAME.EXE is embedded version `1.08`,
 image base `0x400000`, SHA-256:
@@ -26,9 +30,9 @@ everywhere as an explicitly fully visible host policy. It does not reconstruct
 the original shroud/visibility SHP writes or alpha-buffer scrolling/lifetime.
 
 The chosen mp03t4.map has 80 placed structures and no emitting LightIntensity
-among their supplied rules types. Runtime therefore supplies an empty source
-list. Maps with placed emitting types are refused, since source creation/placement
-and activation are not yet recovered. The kernel and oracle accept explicit
+among their supplied rules types. At milestone 10 runtime supplied an empty source
+list and refused maps with placed emitting types. Milestone 11 extends that boundary
+to one healthy INGALITE; see STATIC_LIGHT.md. The milestone 10 kernel and oracle accept explicit
 original source records; that does not mean the prototype instantiates lights.
 Map/rules type merging, dynamic lights and time-of-day transitions are absent.
 
@@ -60,7 +64,7 @@ See [REFERENCES.md](REFERENCES.md) and [THIRD_PARTY.md](../THIRD_PARTY.md).
 | Cell converter/input field installation, inspected | `0x478CF0` |
 | Normal TMP brightness field/call, inspected | `0x475374..0x4753C9` |
 | Complete alpha-buffer construction/visible fill | `0x410A60` |
-| Original source array/count / signed gating counter | `0xA5642C`, `0xA56438` / `0xA2874C` |
+| Original source array/count / signed graphics detail | `0xA5642C`, `0xA56438` / `0xA2874C` |
 | Ordinary versus alternate lighting selectors | `0x51F040`, `0x51F050` |
 
 Ordinary Scenario fields are Ambient `+0x22AC`, tint `+0x22B4/+0x22B8/+0x22BC`,
@@ -68,13 +72,15 @@ Ground `+0x22C0`, Level `+0x22C4`. Loader Ambient first writes `+0x22A8` and cop
 to `+0x22AC/+0x22B0`. Original cell installation stores scale at `+0x104`, source
 intensity at `+0x108`, unnormalized ambient at `+0x10A`, terrain brightness at
 `+0x10C`, bridge brightness at `+0x10E`, tint at `+0x110/+0x112/+0x114`.
-Installation/ownership/refcounts and the complete converter factory are inspection
-evidence only. The full calculation outputs are differentially verified.
+Installation/ownership/refcounts and the complete converter factory were inspection
+evidence only in this milestone. STATIC_LIGHT.md extends numeric installation and
+factory decision verification with listed fixtures. The full calculation outputs
+are differentially verified.
 
-Source records supply intensity/tints `+0x24..+0x30`, counter threshold `+0x34`,
+Source records supply intensity/tints `+0x24..+0x30`, minimum detail `+0x34`,
 position `+0x38..+0x40`, visibility radius `+0x44`, active byte `+0x48`.
-The threshold/counter semantic lifetime remains unverified; no host frame/time
-conversion is claimed. Disassembly/probes, original expectations and owned inputs
+Milestone 11 independently verified that the threshold is graphics detail and
+constructor default 2; no frame/time conversion applies. Disassembly/probes, original expectations and owned inputs
 stay under ignored `private/lighting/`.
 
 ## Consequential arithmetic
@@ -86,7 +92,7 @@ to **59**; Blue=0.87 becomes **86**. Native functions preserve operation order,
 scope/restore round-toward-zero and compile strictly without fused contraction.
 
 The ordinary cell routine expands Ambient/tints with integer `value * 1000 / 100`,
-then accumulates active sources whose signed threshold has passed. It tests the
+then accumulates active sources whose signed minimum-detail threshold is met. It tests the
 integer squared XY distance against radius squared. Inside that radius it uses
 the original table-quantized square root and truncates the resulting distance:
 
@@ -98,8 +104,8 @@ bridge = ambient + sourceIntensity + (elevation + 4) * Level - Ground
 ```
 
 Falloff ignores source/cell Z in this routine. Ordered contributions preserve
-individual signed integer truncation. Sources with inactive bytes or future
-thresholds contribute nothing. Cell coordinates (0,0) and (-1,-1) bypass scenario
+individual signed integer truncation. Sources with inactive bytes or minimum detail above the supplied graphics
+detail contribute nothing. Cell coordinates (0,0) and (-1,-1) bypass scenario
 and sources and return neutral inputs.
 
 Tint channels clamp to 0..2000. A neutral triple (1000,1000,1000) retains 65536
@@ -149,7 +155,7 @@ inputs; whole actor, house, source creation and original visibility are excluded
 | Complete visible-alpha constructor buffers | 8 |
 | Actual INI numeric conversion blocks, decimal boundaries and neighbors | 1,544 |
 | Complete normalization, dominant channels/ties/clamps/dark cutoff | 1,509 |
-| Complete ordinary cell inputs, all elevations, sentinels, ordered overlapping sources, radial boundaries and inactive/future gates | 838 |
+| Complete ordinary cell inputs, all elevations, sentinels, ordered overlapping sources, radial boundaries and inactive/detail gates | 838 |
 | Every supplied map cell, complete original numeric outputs | 13,515 |
 | Combined lighting/palette/final blit, complete RGB565/depth planes | 96 |
 | **Total** | **17,510** |
@@ -180,6 +186,8 @@ Native previews establish integration only; original-game observations remain ab
 
 ## Next bounded work and original measurements
 
+The following was milestone 10's next-slice recommendation; STATIC_LIGHT.md now
+records source recovery and the remaining actor/house association question.
 Recover source creation/placement and actor/house light association before extending
 this ordinary-input claim. A useful next slice is one stock static light-emitting
 building: verify its rules quantization, position, source activation, affected cells,
@@ -191,7 +199,7 @@ When Windows is available, pin the exact executable and record map/cell/elevatio
 resolution/pixel format, color scheme and console versus RDP session. Compare one
 healthy Rhino on flat cells at different elevations, then at measured distances
 from one static light with known radius/intensity/tint. Log cell fields +0x104..+0x114,
-source records/counter, selected terrain/house converter and final blit brightness.
+source records/detail, selected terrain/house converter and final blit brightness.
 Capture alpha-plane values separately from lossless RGB565 frames. Revisit the same
 cell after moving/panning and switching player color. Those measurements resolve
 actor association, visibility and cache lifetime; screenshots alone cannot do so.

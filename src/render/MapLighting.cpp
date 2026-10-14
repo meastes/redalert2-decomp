@@ -44,7 +44,7 @@ void normalizeLight(int& scale,int& brightness,std::array<int,3>& tint) {
     }
     brightness=std::min(brightness,2000);
 }
-CellLight cellLight(const RenderData& data,const MapLightSettings& settings,int x,int y,int elevation,std::span<const LightSource> sources,int clock) {
+CellLight cellLight(const RenderData& data,const MapLightSettings& settings,int x,int y,int elevation,std::span<const LightSource> sources,int detail) {
     bounded(x,1023);bounded(y,1023);if(elevation<0||elevation>31||sources.size()>256)throw std::invalid_argument("Unsupported map light cell");
     bounded(settings.ambient,1000);bounded(settings.ground,10000);bounded(settings.level,10000);
     CellLight r;
@@ -58,7 +58,7 @@ CellLight cellLight(const RenderData& data,const MapLightSettings& settings,int 
         bounded(s.x,1<<20);bounded(s.y,1<<20);bounded(s.intensity,10000);
         for(int c:s.tint)bounded(c,10000);
         if(s.radius<=0||s.radius>32767)throw std::invalid_argument("Unsupported light source radius");
-        if(!s.active||clock<s.activation)continue;
+        if(!s.active||detail<s.minimumDetail)continue;
         const std::int64_t dx=std::int64_t(cx)-s.x,dy=std::int64_t(cy)-s.y;
         const auto distanceSquared=dx*dx+dy*dy;
         // Restrict to non-overflowing original squared-distance inputs.

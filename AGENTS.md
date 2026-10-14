@@ -2,7 +2,7 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/REFERENCES.md
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -79,7 +79,15 @@ and docs/HANDOFF.md before continuing.
   Level by 1000 with original rounding. Preserve per-source integer truncation,
   table sqrt, dominant-channel ties, red's untruncated normalization denominator
   versus green/blue's integer denominator and low-32-bit scaling products.
-  Visibility alpha starts at 127 and remains a fully visible host policy. Runtime
-  supports the tested map with no emitting structures; refuse placed emitters until
-  source creation is recovered. Current-cell unit/house association, native palette
-  cache lifetime, fog, source actor activation and alternate lighting remain open.
+  Visibility alpha starts at 127 and remains a fully visible host policy. Current-cell
+  unit/house association, native palette cache lifetime, fog and alternate lighting remain open.
+- Milestone 11 recovers one static INGALITE source and immediate mode-0 updates;
+  STATIC_LIGHT.md supersedes the blanket emitter refusal and unknown counter semantics.
+  The threshold is graphics detail, not a timer. Preserve type conversion's +0.1,
+  zero-intensity building skip, inactive constructor/minimum detail 2, idempotent
+  active changes, y-major visits and table-sqrt inclusion without a squared-radius
+  shortcut. Terrain factory neutral lookup precedes detail masking; use quantized
+  sum <2000 for 27 rows, otherwise 53. Demo placement, health/power/house lifecycle,
+  current-cell unit converter association and whole-terrain invalidation remain
+  adapters. Deferred updates, full converter construction/lifetime and full-frame
+  parity are unverified. Keep only one healthy stock invisible 1x1 emitter supported.

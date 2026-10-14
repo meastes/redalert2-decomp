@@ -40,10 +40,25 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     stagingPalette=readPalette(store.require("temperat.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
+    if(!rules.section("INGALITE").empty()) {
+        for(const char* key:{"LightVisibility","LightIntensity","LightRedTint","LightGreenTint","LightBlueTint"})
+            if(rules.get("INGALITE",key).empty())throw std::runtime_error("INGALITE requires explicit light settings");
+        if(lower(rules.get("INGALITE","Image"))!="galite"||lower(rules.get("INGALITE","InvisibleInGame"))!="yes"||art.get("GALITE","Foundation")!="1x1")
+            throw std::runtime_error("Unsupported INGALITE image/foundation profile");
+        invisibleLight=StaticLightAsset{rules.integer("INGALITE","LightVisibility"),rules.number("INGALITE","LightIntensity"),
+            {rules.number("INGALITE","LightRedTint"),rules.number("INGALITE","LightGreenTint"),rules.number("INGALITE","LightBlueTint")}};
+    }
     for(const auto& [key,value]:source.section("Structures")) {
         std::istringstream in(value);std::string owner,type;
         std::getline(in,owner,',');std::getline(in,type,',');
-        hasPlacedLights|=rules.number(type,"LightIntensity",0)!=0;
+        if(rules.number(type,"LightIntensity",0)==0&&source.number(type,"LightIntensity",0)==0)continue;
+        hasPlacedLights=true;
+        if(lower(type)!="ingalite"||placedLight||!source.section(type).empty())throw std::runtime_error("Only one stock INGALITE emitter is supported; type overrides require recovery");
+        // Read only the numeric health/location prefix; later structure fields
+        // include names and are not a reconstructed actor initialization path.
+        std::string health,x,y;
+        if(!std::getline(in,health,',')||!std::getline(in,x,',')||!std::getline(in,y,',')||std::stoi(health)!=256)throw std::runtime_error("Only a healthy static INGALITE is supported");
+        placedLight=std::pair{std::stoi(x),std::stoi(y)};
     }
     for(const auto& [name,value]:rules.section("Colors")) {
         const auto hsv=integers(value);

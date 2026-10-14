@@ -6,9 +6,15 @@
 #include "assets/RenderData.hpp"
 #include "assets/RasterData.hpp"
 #include <set>
+#include <optional>
 
 namespace ra2 {
 struct VehiclePart { VoxelModel voxels; Animation animation; };
+struct StaticLightAsset {
+    int radius=0;
+    double intensity=0;
+    std::array<double,3> tint{};
+};
 class GameAssets {
 public:
     AssetStore store;
@@ -24,7 +30,9 @@ public:
     int rot=0,speed=0;
     bool passive=false;
     bool noShadow=false,disableShadowCache=false;
-    bool hasPlacedLights=false; // unsupported actor/source creation, checked by renderer
+    bool hasPlacedLights=false; // only the bounded placedLight profile is accepted
+    std::optional<StaticLightAsset> invisibleLight; // bounded stock INGALITE, complete explicit keys
+    std::optional<std::pair<int,int>> placedLight;
     std::string mapName;
     std::map<std::pair<int,int>,std::size_t> cellIndex;
     std::set<std::pair<int,int>> occupied;

@@ -97,3 +97,11 @@ formula/source creation lead was available there. Ordinary light arithmetic and
 alpha initialization were independently recovered and tested against our base
 binary. The license/generated-code boundary was rechecked; no code was incorporated.
 See [MAP_LIGHTING.md](docs/MAP_LIGHTING.md).
+Milestone 11 consulted the same redalert2-recomp commit's LICENSE, `docs/voxels.md`
+and `src/runtime/hdvox.c` header. YRpp at the previously pinned
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` supplied naming/layout leads from
+`LightSourceClass.h`, `GameOptionsClass.h`, `BuildingClass.h`, `BuildingTypeClass.h`.
+The existing license/no-incorporation boundaries apply: no upstream authored or
+generated code was reused, and no YR behavior was assumed to be base behavior.
+Source operations and terrain decisions were independently recovered against
+our hash-pinned disc executable; see [STATIC_LIGHT.md](docs/STATIC_LIGHT.md).

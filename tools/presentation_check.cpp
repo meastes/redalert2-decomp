@@ -22,6 +22,26 @@ int main(int argc,char** argv) {
     try{ra2::Renderer rejected(unsupported,512,360);}catch(const std::exception&){emittersRejected=true;}
     if(!emittersRejected)throw std::runtime_error("Unrecovered placed light-source creation accepted");
     std::cout<<"Recovered map light: brightness="<<spawnLight.terrain<<" tint="<<spawnLight.tint[0]<<','<<spawnLight.tint[1]<<','<<spawnLight.tint[2]<<"; darker scene changes colors without changing coverage/simulation: PASS\n";
+    ra2::Renderer lamp(a,512,360);lamp.camera=r.camera;lamp.draw(sim);
+    const auto unlit=lamp.pixels;const auto coverage=lamp.vehiclePixels;const auto shadowBuilds=lamp.shadowBuilds;
+    lamp.addLightDemo(spawn.first+2,spawn.second);lamp.draw(sim);
+    const auto lit=lamp.pixels;const auto updates=lamp.lightUpdates();
+    if(lit==unlit||!updates||lamp.vehiclePixels!=coverage||lamp.shadowBuilds!=shadowBuilds||sim.tick!=lightTick||sim.drive.position!=lightPosition)
+        throw std::runtime_error("Static emitter color/coverage/cache/simulation isolation regression");
+    if(argc==3)lamp.writePpm(std::string(argv[2])+"-light-on.ppm");
+    if(lamp.setLightActive(true)!=0||lamp.setLightActive(false)!=updates)throw std::runtime_error("Static emitter immediate/idempotent update regression");
+    lamp.draw(sim);if(lamp.pixels!=unlit)throw std::runtime_error("Deactivated light did not restore complete frame");
+    if(argc==3)lamp.writePpm(std::string(argv[2])+"-light-off.ppm");
+    auto placed=a;placed.hasPlacedLights=true;placed.placedLight=std::pair{spawn.first+2,spawn.second};
+    ra2::Renderer placedLamp(placed,512,360);placedLamp.camera=r.camera;placedLamp.draw(sim);
+    if(placedLamp.pixels!=lit)throw std::runtime_error("Placed stock light differs from bounded demonstration");
+    ra2::Renderer low(a,512,360,"DarkRed",1);low.camera=r.camera;low.draw(sim);const auto lowFrame=low.pixels;
+    low.addLightDemo(spawn.first+2,spawn.second);low.draw(sim);
+    if(low.pixels!=lowFrame||low.lightUpdates()!=0||!low.lightActive())throw std::runtime_error("Graphics-detail source eligibility regression");
+    auto zero=a;zero.invisibleLight->intensity=0.0001;
+    ra2::Renderer absent(zero,512,360);absent.camera=r.camera;absent.addLightDemo(spawn.first+2,spawn.second);absent.draw(sim);
+    if(absent.hasLight()||absent.lightUpdates()!=0||absent.pixels!=unlit)throw std::runtime_error("Zero integer intensity created a source");
+    std::cout<<"Stock INGALITE immediate cell updates="<<updates<<"; reversible pixels, stable coverage/shadow cache/simulation, low-detail gate: PASS\n";
     std::set<std::uint64_t> body,turret;
     for(int heading=0;heading<8;++heading) {
         sim.drive.body.setCurrent(std::uint16_t(heading*8192),sim.tick);r.draw(sim);body.insert(frameHash(r.pixels));
