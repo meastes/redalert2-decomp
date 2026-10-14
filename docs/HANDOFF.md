@@ -43,15 +43,25 @@ Base RA2 startup and clean patched identity remain unresolved. Allied media is
 confirmed at F:; engine/launcher/cabinet and both expanded archives match the Mac
 imports. A fresh copy using the exact original backup launcher with installed
 engine e6418111... reached "Access Denied"; no engine was in its recorded process
-snapshot. The exact dialog text/cause and final source recheck are pending.
+snapshot. The user supplied "Please login with admin privileges and try again"
+and authorized an admin retry. That retry exited 1 with matching Secdrv
+driver-block events; final checks reported zero changed hashes/new files across
+354 source files and preserved the working YR copy. This is a pre-render startup
+blocker, not a renderer failure.
 Clean inputs were separately prepared from F: in private Windows research storage.
 WINDOWS_TESTING.md records full identities/provenance; local summary is
 `private/patch-inspection/windows-base-ra2.json`. Safe copy-only patch destination
 and registry effects still need verification before applying the official delta.
-The Windows task currently reports `waitingOnApproval` during read-only dialog
-inspection; explicit human authorization for scoped diagnostics/copy experiments
-is already recorded. Resolve the local tool gate in that task, then retrieve its
-results without asking again for the same scope or requiring a return message.
+The user now explicitly directs existing supplied no-CD versions for Windows
+research. That direction supersedes protected-launcher/media/admin experiments;
+the Windows task has been instructed to establish a base-RA2 launch in fresh
+research storage using existing local files. Its earlier direct engine exit-0
+probe remains unresolved. Retrieve results without requiring a return message.
+No new bypass/download or driver/security change is part of this work. Record
+modified executable hashes and relevant differences separately from pristine
+patch output and routine evidence. The native runtime already uses local supplied
+files without mounted-media authentication, SafeDisc or the Windows launcher;
+those distribution mechanisms are outside reconstruction scope.
 The missing base launcher and divergent registry install paths are findings,
 not a diagnosis of the user's earlier YR failure.
 Our `tools/windows_diagnostics.ps1` passed syntax, all three requested output

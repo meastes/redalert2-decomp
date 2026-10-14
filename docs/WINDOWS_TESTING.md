@@ -96,16 +96,32 @@ The launch at **2026-10-14 13:44:38 UTC**, with no arguments and the copy as its
 working directory, remained at a responsive **"Access Denied"** window after
 15 seconds. The recorded process snapshot contained only that launcher, with no
 `game.exe`, and no matching Application crash event. The dialog's exact body text
-and cause are pending. This observation does not establish a renderer failure or
-successful base-game startup. Do not bypass the launcher or change legacy drivers/
-security settings to pursue this test.
+was supplied by the user: **"Please login with admin privileges and try again."**
+The user then explicitly authorized an admin launch in the Windows task.
+
+The `RunAs` retry at **2026-10-14 13:54:33 UTC** exited with code **1** within
+15 seconds. No game engine remained running. Two matching Service Control Manager
+event-7000 entries report **"The Secdrv service failed to start ... This driver
+has been blocked from loading."** This establishes a legacy-driver startup blocker
+on the actual Windows 11 research host; it does not establish a renderer failure.
+The task reported no manual driver/security changes. Protected-launcher tests are
+now superseded by the user's direction to use the existing no-CD versions.
+
+Private admin-launch report:
+`D:\RA2Research\private\base-ra2-20261014-084353\launch-admin-20261014-085434.json`,
+reported SHA-256 `b9b96f3e4f8bbea792ed69f9aebfaa88280aba0f5901a46da2340fd87fc56cb4`.
+Local follow-up summary: `private/patch-inspection/windows-secdrv.json`; the earlier
+`windows-base-ra2.json` retains its initial, pre-retry observation.
 
 Private media report:
 `D:\RA2Research\private\base-ra2-media-20261014-084223.json`, SHA-256
 `0d090ebbdbe436923b5bf946ff7a5f7ee641b4170e382461af2cf71a3d01bac0`.
-The base-copy setup/launch outputs are in
-the Windows task. Source preservation after this experiment still requires its
-final manifest comparison; the earlier zero-change result covers the YR experiment.
+The base-copy setup/launch outputs are in the Windows task. Its final comparison
+reported **zero changed hashes and zero new files** across all 354 source files;
+the working YR copy remained present. The selected InstallPath values stayed the
+same. Private findings:
+`D:\RA2Research\private\base-ra2-20261014-084353\findings-base.txt`, reported
+SHA-256 `891d44dc534f118ec2107ebc96119915a3394f200d3f3596b840934ac6ec8200`.
 
 The Windows task also prepared clean inputs directly from legitimate mounted
 media in `D:\RA2Research\private\clean-allied-inputs-20261014-084544\ra2-clean`,
@@ -123,9 +139,27 @@ Clean-input provenance report:
 `D:\RA2Research\private\clean-allied-inputs-20261014-084544\provenance.json`,
 reported SHA-256 `f292d54ced0ac63153d27962f2a3daa58ce7fd3074136e95152623fe80cee65c`.
 These inputs enable safe patch preparation without a runnable original game UI;
-the preferred pristine patched output remains pending. YR backup tests later need
-their own media and exact fingerprint. Static analysis and isolated routine tests
+the preferred pristine patched output remains pending. Static analysis and isolated routine tests
 need no mounted disc. Local evidence summary: `private/patch-inspection/windows-base-ra2.json`.
+
+## Current no-CD research policy
+
+The user explicitly directs **existing supplied no-CD versions** for Windows
+testing. Use fresh isolated copies, preserve all installations/backups and the
+working YR copy, and pin launcher/engine/asset/configuration hashes. Base RA2 is
+first; the installed base engine's earlier direct exit-0 probe remains unresolved.
+An existing legitimate alternative installation may be inventoried read-only for
+its launcher/engine provenance. No new bypass or replacement game download is
+needed or authorized by this policy, and no driver/security changes are needed.
+
+The native app already reads supplied local data without CD checks or original
+code execution. SafeDisc/launcher reconstruction is outside its scope. A no-CD
+Windows build is a practical observation target, not automatically a pristine
+oracle: identify changed routines and distinguish their observed behavior from
+unchanged isolated-original tests. Keep clean media inputs for independent official
+patch materialization. The native data/profile gates still select the retained
+disc hash until patched mappings are verified; no-CD selection for research does
+not disable them. Ordinary no-CD launch tests need no mounted-media gate.
 
 ## Reusable initial diagnostic prompt
 
@@ -225,8 +259,9 @@ as MIT on October 14. No release was downloaded, installed, pinned or tested her
 If selected after diagnosis, pin the actual release/hash and configuration, preserve
 its license, and disclose altered presentation/input/timing in observations.
 It does not establish a remedy for an unidentified launch failure. Avoid gameplay
-mods for a stock behavior baseline. No copy-protection bypass or driver change is
-part of this procedure.
+mods for a stock behavior baseline. The current policy above authorizes using
+existing supplied no-CD builds; creating/downloading a new bypass or changing
+drivers/security is outside this procedure.
 
 ## Useful observations once runnable
 

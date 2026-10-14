@@ -6,6 +6,14 @@ future recovery. Patch identification is complete; materializing and verifying
 the resulting game executables is pending. No patched runtime support or new
 original-behavior result is claimed by this checkpoint.
 
+The native application's intended runtime needs **no mounted disc or DRM**. It
+loads user-supplied local assets; the original launcher, SafeDisc and CD checks
+are outside reconstruction scope. Pristine inputs are for recovery provenance,
+not a requirement to run a protected original launcher. On October 14 the user
+explicitly selected existing supplied no-CD versions for Windows testing. Pin
+those modified executables independently and verify relevant routines; do not
+silently label their observations as pristine official-patch behavior.
+
 ## Inspected inputs
 
 These hashes pin the user's packages. Their banners identify the advertised
@@ -94,10 +102,11 @@ The actual preferred target executable hash is currently **unknown**. No new
 disc-address subsystem recovery should proceed while this transition is unresolved.
 Baseline materialization does not require a runnable game UI; integration observations
 do. Keep Windows launch troubleshooting separate from binary migration acceptance.
-The user permits backup executables for stock-launch testing and will mount the
-required disc. Allied media is now confirmed at F:, and its engine/launcher/cabinet
-hashes match our Mac imports. The isolated stock-launcher test reached an "Access
-Denied" window; clean inputs were separately prepared directly from that media.
+The earlier authorized backup-launcher tests used Allied media at F:, whose
+engine/launcher/cabinet hashes match our Mac imports. The stock launcher reached
+"Access Denied"; a subsequently user-authorized admin retry exited 1 with matching
+Secdrv driver-block events. Protected-launcher testing is now superseded by the
+user's no-CD direction. Clean inputs were separately prepared from that media.
 [WINDOWS_TESTING.md](WINDOWS_TESTING.md) records paths, hashes and the exact tested
 launcher/engine pair. No official delta has been applied. Keep launcher/startup
 evidence separate from pristine patched engine provenance. No mounted media is
