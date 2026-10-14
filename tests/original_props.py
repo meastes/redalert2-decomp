@@ -3,14 +3,14 @@
 import struct
 from original_scenery import SceneryOracle
 class PropsOracle(SceneryOracle):
- def __init__(self,exe,palette):
-  super().__init__(exe,palette)
+ def __init__(self,exe,palette,*,allow_patched=False):
+  super().__init__(exe,palette,allow_patched=allow_patched)
   self.raw_body_blitter=struct.unpack('<I',self.u.mem_read(self.cvt+0xbc,4))[0]
   self.raw_shadow_blitter=struct.unpack('<I',self.u.mem_read(self.cvt+0x54,4))[0]
   for obj,vt,methods in [(self.raw_body_blitter,0x78918c,(0x48cef0,0x489000,0x4890f0)),
                          (self.raw_shadow_blitter,0x7892fc,(0x48ca50,0x4878c0,0x487930))]:
-   assert struct.unpack('<I',self.u.mem_read(obj,4))[0]==vt
-   assert struct.unpack('<3I',self.u.mem_read(vt,12))==methods
+   assert struct.unpack('<I',self.u.mem_read(obj,4))[0]==self.va(vt)
+   assert struct.unpack('<3I',self.u.mem_read(self.va(vt),12))==tuple(self.va(p) for p in methods)
  def raw_fixture(self):
   # Supplied palettes/alpha data for primitive-surface cases. Actual original
   # converters are used without these redirects in owned I cases.

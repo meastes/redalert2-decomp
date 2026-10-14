@@ -9,7 +9,7 @@ docs/PATCH_BASELINE.md, docs/BASELINE_1006.md, docs/DRIVE_1006.md,
 docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
 docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
-docs/SHADOW_KEYS_1006.md,
+docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md,
 docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
@@ -63,7 +63,9 @@ and docs/HANDOFF.md before continuing.
   protocol results per engine, both sanitizer replays and scoped caller/input/heap/
   supplied-write audits. SHADOW_KEYS_1006.md adds 2,204 fresh flat Unit/Foot
   protocol results per engine, both sanitizer replays and scoped caller/input/heap/
-  point-write audits. Other presentation/
+  point-write audits. SCENERY_1006.md adds 2,356 fresh scenery/tree/prop results
+  per engine, both sanitizer replays, actual Terrain/type/span dispatch and explicit
+  SHP prologue/cleanup differences. Occupation/
   lifecycle mappings and data promotion remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;

@@ -1,5 +1,8 @@
 # Milestone 16: stock static tree types and image reload decisions
 
+The separately hash-selected supplied 1.006 migration is recorded in
+[SCENERY_1006.md](SCENERY_1006.md). This note preserves the original disc evidence.
+
 October 14, 2026. Baseline 8b90481. Ivalice / Apple Silicon macOS.
 Base Allied-disc GAME.EXE, embedded 1.08, image base 0x400000, SHA-256:
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.

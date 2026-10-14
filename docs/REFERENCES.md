@@ -345,6 +345,16 @@ records 13 ranges / 261 instructions, 2,204 fresh results per engine and both
 sanitizer replays. No upstream/header/generated code was incorporated. Full type/
 Unit creation/draw, nonflat/status/airborne, pool/lifetime and promotion remain open.
 
+Ordinary scenery/tree/prop migration revisited the milestone 15–17 OpenRA/YRpp
+paths and commits above. Format/type names supplied hypotheses. Actual Terrain/
+TerrainType RTTI/slots and constructed converter spans resolve the selected patched
+routines; the SHP prologue adds a null-image guard and its cleanup reorders EBX.
+[SCENERY_1006.md](SCENERY_1006.md) records 14 aligned ranges / 1,564 instructions,
+separately inspected changed-wrapper fingerprints, 2,356 fresh results per engine
+and both sanitizer replays. Valid-image behavior has executed comparisons;
+null-image difference is inspection only. No new upstream/header/generated game
+code was incorporated. Actor/lifetime/full-frame and runtime promotion remain open.
+
 ## Licenses and private material
 
 [redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)
