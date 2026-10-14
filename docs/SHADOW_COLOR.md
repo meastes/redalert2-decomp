@@ -1,5 +1,10 @@
 # Milestone 8: voxel shadows and player ColorScheme remapping
 
+[SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md) adds independently mapped and executed
+RA2 1.006 coverage for this retained 9,812-case domain, scoped fixture audits and
+profile-specific replay. Runtime/data promotion remains pending; the historical
+disc evidence below keeps its original identity.
+
 [SHADOW_KEYS.md](SHADOW_KEYS.md) supersedes the heading-only shadow identity for
 the healthy flat stock Track Rhino and verifies Foot dispatch. Shared ownership,
 nonflat/status invalidation, lifecycle and full-frame parity remain open.
