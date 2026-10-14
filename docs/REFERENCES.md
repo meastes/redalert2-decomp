@@ -214,6 +214,16 @@ engine and both sanitizer replays. No reference/header/generated code was reused
 Full actor/frame, special rendering branches, archive precedence and runtime
 promotion remain excluded.
 
+Shadow/color migration revisited that same pinned recomp `docs/voxels.md`
+(Following the image onto the battlefield, Shadows, Cost), `docs/testing.md` and
+LICENSE. The hypothesis was to identify actual palette/shadow/BSurface/Drive
+boundaries on the supplied patched engine, then execute the retained ordinary
+domain. Independent operand/byte/data and actual dispatch inspection covers
+15 ranges / 1,768 instructions. [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md)
+records 9,812 fresh matching results per engine, open-prefix/callable/input/write
+audits and both sanitizer replays. No reference/header/generated code was reused;
+full actor/frame, nonflat branches, lifetime and runtime promotion remain excluded.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

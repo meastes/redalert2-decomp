@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 composition profile verified; milestone 19 retained
+# Handoff — supplied 1.006 shadow/color profile verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -16,7 +16,8 @@ Read [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md
 ## Current baseline transition
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
-Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`) and world/TMP/unit composition.**
+Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
+world/TMP/unit composition (`9a12034`) and shadows/player colors.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -160,7 +161,45 @@ cross-engine outputs agree; 187 source candidates, syntax, links, arm64 and diff
 checks pass. Unaffected suites retain their earlier checkpoint evidence. No source
 installation, media, Outpost 2, Windows task or system configuration changed.
 
-Next migrate remaining shadow/light/cache/scenery/occupation/lifecycle profiles, re-run retained
+[SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md) records **9,812 fresh original/native
+results per engine**: 6,912 HSV, 2,323 complete palette remaps, 64 offsets,
+128 flat poses/keys, 288 complete masks/crops and 97 complete shadow color/depth
+surfaces. Both ASan/UBSan replays pass. Native algorithms are unchanged. Fifteen
+ranges / 1,768 instructions, ten consumed data ranges and actual BSurface/shadow/
+Drive RTTI/slots have independent inspected mappings. No opcode difference was
+found in those ranges; unexecuted branch parity is unclaimed.
+
+8,747 callable roots and 2,516 isolated blocks per engine audit caller/input/write
+boundaries, including setup/inherited calls. The ColorScheme prefix has its own
+open/aligned-frame contract; it preserves return/arguments/caller stack and inputs.
+The initializer's two 256-vector output arrays follow the inspected loop bound.
+Thirteen successful allocations retain canaries. Surface/stencil locks restore
+counts, source/model inputs stay immutable and shadow depth stays unchanged.
+These are scoped audits, not ordered native/original writes, full actor arenas,
+nonflat table parity or lifetime/frame parity.
+
+Profile expectations/receipts/assets/buffers stay in each profile's `shadow-color/`
+subfolder. Fresh runs refuse existing evidence; replay pins source/mapping/data/
+exporter/asset/engine identities and expectation fingerprints, without replacing
+original receipts. Nine synthetic guards pass. Mapping evidence is
+`private/patch-inspection/shadow-color-1006-mapping.json`. The native runner still
+consumes one raster-data argument. Runtime/data gates and source inputs remain
+unchanged; supplied rules/palettes/models remain retained disc research inputs.
+Historical evidence is preserved.
+
+Fresh affected **disc** regressions pass in
+`private/migration/disc-shadow-color-regressions/`: 2,603 staging, 3,257 unit-light,
+4,743 lit-cache, 2,204 shadow-key, 420 scenery, 808 prop and 1,128 terrain-type
+results, including reset/protocol commands. These exercise retained disc profiles;
+they do not migrate those subsystems. Build, synthetic native/sanitizer checks,
+import/preparation guards, owned-data checks and both 170-frame SDL regressions
+pass. Current receipt/source/engine/data/native identities, all cross-engine
+outputs, Python syntax, local links, arm64 identity and diff/source audits pass.
+The checkpoint verification receipt is
+`private/migration/shadow-color-checkpoint-verification.json`. No source install,
+media, Outpost 2, Windows task or system configuration changed.
+
+Next migrate indexed staging and remaining light/cache/scenery/occupation/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
