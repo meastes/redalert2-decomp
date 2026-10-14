@@ -127,6 +127,17 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         }
         scenery.push_back({x,y,id});
     }
+    // Host preparation of healthy, ground-layer, 1x1 scenery. The original
+    // mark/cell/occupation transitions are recovered; constructor/Unlimbo and
+    // global actor scheduling are not supplied by this immutable asset snapshot.
+    for(const auto& c:map.cells)sceneryOccupation.cells.try_emplace({std::int16_t(c.x),std::int16_t(c.y)});
+    for(std::size_t i=0;i<scenery.size();++i) {
+        const auto& placement=scenery[i];
+        const TerrainOccupationType type{std::uint32_t(rules.integer(placement.type,"TemperateOccupationBits",7)),
+                                         std::uint32_t(rules.integer(placement.type,"SnowOccupationBits",7))};
+        sceneryOccupation.members.emplace(int(i),TerrainMember{cellCenter(placement.x,placement.y,cell(placement.x,placement.y)->z*104),type,-1,{}});
+        if(!sceneryOccupation.mark(int(i),1))throw std::runtime_error("Prepared scenery mark failed");
+    }
     // Original object locations are conservative route exclusions, not simulated actors.
     for(const char* section:{"Terrain","Structures","Units","Infantry"}) for(const auto& [k,v]:source.section(section)) {
         int x=0,y=0;

@@ -32,6 +32,40 @@ static void put32(Bytes& b,std::size_t p,std::uint32_t v){for(int i=0;i<4;++i)b.
 static void putFloat(Bytes& b,std::size_t p,float f){put32(b,p,std::bit_cast<std::uint32_t>(f));}
 int main() {
  try {
+    const auto point=terrainCellPoint({-255,-257,2147483647});
+    require(point.x==0&&point.y==-1,"Terrain cell conversion divides signed coordinates toward zero before word truncation");
+    require(terrainCellPoint({8388608,-8388864,0})==TerrainCellPoint{-32768,32767},"Terrain cell coordinates wrap at sixteen bits");
+    auto occupied=terrainOccupation({0,0,0},0,{0xfffffff7u,2},0xa573c900,true);
+    require(occupied.flags==0xa573c91c&&occupied.writes==std::vector<std::uint8_t>({4,12,28}),"Terrain occupation preserves high bytes and ordered low-mask stores");
+    require(terrainOccupation({},0,{7,0},occupied.flags,true).writes==std::vector<std::uint8_t>({28,28,28}),"Repeated occupation still writes every selected bit");
+    require(terrainOccupation({},1,{7,2},0xffffffffu,false).flags==0xfffffff7u,"Snow alone selects snow occupation mask");
+    require(terrainOccupation({},-1,{0,7},0xffffffffu,false).writes.empty(),"Zero temperate mask ignores snow and has no stores");
+    TerrainMarkState markState{0,2,0};
+    auto markDecision=terrainMark(markState,3);
+    require(markDecision.accepted&&markDecision.coordinates&&markDecision.action==TerrainMapAction::Insert&&markState.onMap==1&&markState.needsRedraw==2,"Mark mode three preserves existing noncanonical redraw byte");
+    require(!terrainMark(markState,1).accepted&&!terrainMark(markState,2).accepted,"Already marked or already dirty actor rejects duplicate mark/redraw");
+    require(terrainMark(markState,0).accepted&&markState.onMap==0&&markState.needsRedraw==2,"Removal leaves redraw state unchanged");
+    markState={2,0,0};markDecision=terrainMark(markState,2);
+    require(markDecision.accepted&&markDecision.action==TerrainMapAction::None&&markState.onMap==2&&markState.needsRedraw==1,"Redraw accepts nonzero onMap without insertion");
+    markState={0,0,255};require(!terrainMark(markState,1).accepted&&markState.onMap==0,"Limbo rejects insertion before changing fields");
+    TerrainOccupationWorld world;const TerrainCellPoint origin{0,0};world.cells[origin]={0xa573c900};
+    world.members.emplace(0,TerrainMember{{128,128,0},{7,7}});
+    world.members.emplace(1,TerrainMember{{128,128,0},{2,2}});
+    std::vector<TerrainOccupationEvent> occupationEvents;auto trace=[&](auto e){occupationEvents.push_back(e);};
+    require(world.mark(0,1,trace)&&world.cells.at(origin).head==0&&world.cells.at(origin).flags==0xa573c91c,"Mark inserts ordinary terrain and occupies its coordinate cell");
+    std::string sequence;for(const auto& e:occupationEvents)sequence+=e.kind;
+    require(sequence=="MBRCNHVLWWWD","Terrain mark preserves actor, redraw, coordinate, list and cell-event order");
+    require(world.mark(1,1)&&world.cells.at(origin).head==1&&world.members.at(1).next==0,"Terrain insertion prepends to ground membership");
+    world.cellInsert(0,origin,false);
+    require(world.cells.at(origin).head==1&&world.members.at(0).next==-1,"Terrain insertion preserves unusual head-next duplicate guard");
+    require(world.mark(0,0)&&world.cells.at(origin).head==1&&world.members.at(1).next==-1&&world.cells.at(origin).flags==0xa573c900,"Overlapping terrain removal clears bits without reference counting");
+    world.members.at(0).next=1;occupationEvents.clear();world.cellRemove(0,origin,false,trace);
+    sequence.clear();for(const auto& e:occupationEvents)sequence+=e.kind;
+    require(world.members.at(0).next==1&&sequence=="LWWW","Missing-member removal leaves Next but still unmarks occupation");
+    world.members.at(0).next=-1;world.cellInsert(0,origin,true);
+    require(world.cells.at(origin).alternateHead==0&&world.cells.at(origin).head==1,"Alternate cell head is independent from ground head");
+    world.cellRemove(0,origin,true);
+    require(world.cells.at(origin).alternateHead==-1&&world.members.at(0).next==-1,"Alternate removal clears only selected head and removed Next");
     require(terrainStrengthDefault(-1,200)==200&&terrainStrengthDefault(0,200)==0,"Terrain strength sentinel defaults to TreeStrength only for -1");
     const auto reload=terrainImageReload("TREE28",true,true,7,false,0,1);
     require(reload&&reload->filename=="TREE28.TEM"&&reload->releasePrevious,"Terrain theater reload uses type ID and releases owned nonnull image");

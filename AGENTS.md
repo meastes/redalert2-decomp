@@ -3,7 +3,7 @@
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
-docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/REFERENCES.md
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -149,3 +149,16 @@ and docs/HANDOFF.md before continuing.
   Keep alternate/animated TIBTRE01/02 omitted and formats 0/2 refused. T cycles
   all scenery, P props, H tank (host controls). Occupation, scheduling/ordering,
   lifecycle, visibility and full-frame parity remain open.
+- Milestone 18 recovers ordinary Terrain occupation, Cell membership and Object/
+  Terrain Mark; OCCUPATION.md supersedes the blanket occupation omission. Divide
+  signed coordinates by 256 toward zero before word truncation; snow is theater
+  exactly 1. Low mask bits 1/2/4 produce ordered low-byte Cell +0x124 stores of
+  bits 4/8/16, including ties and zero-mask lookup. Preserve high flag bytes, no
+  reference counts, the unusual head->next==actor insertion guard and absent-member
+  unmark without Next clearing. Limbo rejects Mark; modes 1/3 insert only off-map,
+  0 removes only on-map, 2 redraws only on-map and clean. Queue only on zero-to-one
+  redraw; accepted Terrain Mark always obtains coordinates. Runtime prepares 565
+  healthy ground 1x1 members; storage, INI/foundation assignment, visibility/redraw
+  services and construction/Unlimbo remain host boundaries. Keep conservative
+  route exclusions: original locomotor clearance/pathfinding, global scheduling,
+  lifecycle and full-frame parity remain open.

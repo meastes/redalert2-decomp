@@ -13,6 +13,8 @@ int main(int argc,char** argv) {
           <<"Rules: ROT="<<a.rot<<" Speed="<<a.speed<<" (recovered internal Speed="<<ra2::internalSpeed(a.speed)<<")\n"
           <<"spawn="<<spawn.first<<","<<spawn.second<<" elevation="<<sim.elevation<<"\n";
         std::cout<<"Static terrain scenery: "<<a.scenery.size()<<" map placements / "<<a.sceneryImages.size()<<" types (other object types omitted)\n";
+        std::size_t marked=0;for(const auto& [point,c]:a.sceneryOccupation.cells)marked+=bool(c.flags&0x1c);
+        std::cout<<"Recovered scenery occupation: "<<a.sceneryOccupation.members.size()<<" prepared members / "<<marked<<" marked cells; route clearance remains conservative\n";
         if(argc>3) {ra2::Renderer r(a,1024,720);r.center(sim);sim.selected=true;r.draw(sim);r.writePpm(argv[3]);}
         // Native integration: a nearby guaranteed-clear route must reach its exact endpoint.
         auto clear=[&](int x,int y,int z){return a.clearCell(x,y,z);};auto target=sim.position;target.x+=1;

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[OCCUPATION.md](OCCUPATION.md) adds ordinary Terrain occupation, cell membership
+and complete Object/Terrain Mark decisions with 13,472 matching original/native
+results and ordered-write/arena/stack audits. All 565 supported map placements
+have prepared native membership. This supersedes blanket occupation omissions
+below; original locomotor clearance/pathfinding, global scheduling and full
+construction/lifecycle remain open. Conservative exclusions remain active.
+
 [PROPS.md](PROPS.md) extends ordinary scenery to 565 map placements / 30 types,
 including 34 props and all 23 supplied ordinary prop images. Raw format-1 bodies
 retain their clipped-height phase separately from compressed format 3. The 808

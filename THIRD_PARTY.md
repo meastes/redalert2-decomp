@@ -136,3 +136,9 @@ was extended. Original raw/compressed drawing operations and all ordinary prop
 images were independently verified against the exact base binary; see
 [PROPS.md](docs/PROPS.md). No unlicensed header, generated output or original game
 code was incorporated.
+
+Milestone 18 consulted the same pinned YRpp Object/ObjectType/TerrainType/Cell
+declarations for occupation, foundation and Mark vocabulary. No header, upstream
+generated output or original code was incorporated. Readable C++ and scoped
+original-routine tests were authored here; [OCCUPATION.md](docs/OCCUPATION.md)
+records the exact-base verification and host boundaries. No new dependency added.
