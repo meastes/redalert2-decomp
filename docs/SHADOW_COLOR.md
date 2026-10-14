@@ -1,5 +1,9 @@
 # Milestone 8: voxel shadows and player ColorScheme remapping
 
+[UNIT_LIGHTING.md](UNIT_LIGHTING.md) supersedes the historical unit cell/house
+lighting adapter with verified ordinary brightness and house-converter selection.
+House initialization/lifetime and full actor/full-frame parity remain open.
+
 [STATIC_LIGHT.md](STATIC_LIGHT.md) extends map lighting with one bounded static
 source and immediate updates. Source lifecycle, unit/house association, visibility
 and full-frame parity remain open; historical milestone limits below are retained.

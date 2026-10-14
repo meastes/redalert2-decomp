@@ -11,9 +11,13 @@ Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playe
     if(detail<0||detail>2)throw std::runtime_error("Graphics detail must be 0..2");
     if(assets.hasPlacedLights&&!assets.placedLight)throw std::runtime_error("Unsupported placed emitter; only one stock INGALITE is recovered");
     lightSettings_=mapLightSettings(assets.map.ambient,assets.map.tint,assets.map.ground,assets.map.level);
+    extraUnitLight_=extraUnitLight(assets.extraUnitLight);
     for(const auto& c:assets.map.cells)mapLights_.push_back(cellLight(assets.renderData,lightSettings_,c.x,c.y,c.z));
     heightScale_=worldHeightScale(assets.rasterData,assets.renderData);
     stagingRemap_=stagingRemap(assets.stagingPalette,assets.stagingPalette);
+    // Supplied registry: named colors represent the prototype's one house.
+    // Original house creation/ID assignment and converter lifetime remain open.
+    for(const auto& [name,color]:assets.playerColors)houseConverters_.push_back(unitLightConverter(assets.rasterData,assets.renderData,assets.unitPalette,color));
     setPlayerColor(playerColor);
     if(assets.placedLight){installStaticLight(assets.placedLight->first,assets.placedLight->second);setLightActive(true);}
 }
@@ -41,18 +45,18 @@ std::size_t Renderer::setLightActive(bool active) {
 void Renderer::setPlayerColor(const std::string& name) {
     const auto color=lower(name);const auto it=assets_.playerColors.find(color);
     if(it==assets_.playerColors.end())throw std::invalid_argument("Unknown rules player color: "+name);
-    playerPalette_=playerPalette(assets_.rasterData,assets_.unitPalette,it->second);unitPalettes_.clear();
+    houseScheme_=std::size_t(std::distance(assets_.playerColors.begin(),it));
     playerColor_=color;
 }
 const CellLight& Renderer::lightingAt(const MapCell& c) const {return mapLights_.at(assets_.cellIndex.at({c.x,c.y}));}
-const std::vector<Palette16>& Renderer::palettes(std::array<int,3> tint,bool unit) {
-    // Native value-keyed palette cache. Original converter ownership/lifetime
-    // and house association are not established by the numeric kernel oracle.
-    const auto converter=unit?TerrainConverterInputs{tint,53}:terrainConverterInputs(tint,detail_);tint=converter.tint;
-    auto& cache=unit?unitPalettes_:terrainPalettes_;auto it=cache.find(tint);
+int Renderer::unitBrightnessAt(const MapCell& c) const {return ordinaryUnitBrightness(std::int16_t(lightingAt(c).ambient),extraUnitLight_);}
+const std::vector<Palette16>& Renderer::terrainPalettes(std::array<int,3> tint) {
+    // Native value-keyed terrain storage; original ownership/lifetime remains open.
+    const auto converter=terrainConverterInputs(tint,detail_);tint=converter.tint;
+    auto& cache=terrainPalettes_;auto it=cache.find(tint);
     if(it==cache.end()) {
         std::array<std::uint8_t,256> affected;affected.fill(1);
-        it=cache.emplace(tint,lightPalette(assets_.renderData,unit?playerPalette_:assets_.terrainPalette,tint,converter.shades,affected)).first;
+        it=cache.emplace(tint,lightPalette(assets_.renderData,assets_.terrainPalette,tint,converter.shades,affected)).first;
     }
     return it->second;
 }
@@ -85,7 +89,7 @@ void Renderer::terrain() {
     for(const auto* c:order) {
         const auto& tile=assets_.tile(*c);const int left=(c->x-c->y)*30-30+tile.x-origin.x,top=(c->x+c->y)*15-15*c->z+tile.y-origin.y;
         const int base=terrainDepthBase((c->x+c->y)*15-15*c->z-origin.y,c->z);
-        const auto& light=lightingAt(*c);const auto& rows=palettes(light.tint,false);const auto& palette=rows[alphaShadeRow(VisibleAlpha,light.terrain,int(rows.size()))];
+        const auto& light=lightingAt(*c);const auto& rows=terrainPalettes(light.tint);const auto& palette=rows[alphaShadeRow(VisibleAlpha,light.terrain,int(rows.size()))];
         for(int y=std::max(0,top);y<std::min(renderHeight_,top+tile.height);++y)for(int x=std::max(0,left);x<std::min(renderWidth_,left+tile.width);++x) {
             const auto source=std::size_t(y-top)*tile.width+x-left,dest=std::size_t(y)*renderWidth_+x;
             if(tile.coverage[source]&1) {
@@ -118,13 +122,14 @@ void Renderer::vehicle(const Simulation& sim) {
     const auto box=staging_.dirty;
     const auto origin=viewportOrigin();const auto location=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
     const PixelPoint destination{location.x-origin.x+box.x-128,location.y-origin.y+box.y-128};
-    // Current-cell sampling and applying that tint to the named player converter
-    // are explicit host actor/house adapters. Cell inputs themselves are recovered.
-    const auto* cell=assets_.cell(sim.drive.position.x/256,sim.drive.position.y/256);
+    // Ordinary healthy profile: coordinate-derived cell ambient plus rules extra;
+    // final colors select the house converter independently of local source tint.
+    // Bridges, cell/status flags and full actor draw dispatch remain outside it.
+    const auto locationCell=unitLightCell(sim.drive.position.x,sim.drive.position.y);
+    const auto* cell=assets_.cell(locationCell.x,locationCell.y);
     if(!cell)throw std::runtime_error("Unit outside prepared lighting cells");
-    const auto& light=lightingAt(*cell);
-    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,{0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),light.terrain,
-             palettes(light.tint,true),renderWidth_,renderHeight_,colors_,depth_,alpha_,&vehicleCoverage_);
+    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,{0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),unitBrightnessAt(*cell),
+             unitConverter().shades,renderWidth_,renderHeight_,colors_,depth_,alpha_,&vehicleCoverage_);
     vehiclePixels+=stats.visible;terrainRejections+=stats.rejected;
 
 }

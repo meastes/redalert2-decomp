@@ -2,7 +2,7 @@
 
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
-docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/REFERENCES.md
+docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md, docs/UNIT_LIGHTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -91,3 +91,14 @@ and docs/HANDOFF.md before continuing.
   current-cell unit converter association and whole-terrain invalidation remain
   adapters. Deferred updates, full converter construction/lifetime and full-frame
   parity are unverified. Keep only one healthy stock invisible 1x1 emitter supported.
+- Milestone 12 recovers ordinary Rhino cell/house lighting; UNIT_LIGHTING.md
+  supersedes the normalized-terrain/local-tint/all-entry unit converter adapter.
+  Use signed cell ambient +0x10A plus ExtraUnitLight, whose conversion has no +0.1
+  bias. Preserve word cell coordinates, wrapped addition, the unnamed flag/predicate
+  subtraction and tested brightness-effects threshold. Final colors select the
+  house ColorScheme converter, ordinary neutral tint/53 rows with 240–254 excluded
+  from tint scaling. Brightness above 2000 saturates the alpha lookup bin at 254;
+  native span domain ends at 65535. Named color/house initialization, zero status
+  flags, converter storage/lifetime, weather/bridges and full actor/full-frame
+  integration remain adapters or open. Local static-source tint must not be fed
+  into the ordinary house converter.

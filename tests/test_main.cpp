@@ -5,6 +5,7 @@
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
 #include "render/StaticLight.hpp"
+#include "render/UnitLighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -97,6 +98,16 @@ int main() {
     int lightScale=0,brightness=1200;std::array<int,3> tintZero{};normalizeLight(lightScale,brightness,tintZero);
     require(lightScale==65536&&brightness==0&&tintZero==std::array<int,3>{1000,1000,1000},"near-zero tint clears brightness and restores neutral converter");
     require(VisibleAlpha==127&&alphaShadeRow(VisibleAlpha,1000,53)==26,"original visible alpha and neutral row");
+    require(extraUnitLight(-1)==-1000&&extraUnitLight(0.2)==200,"rules unit light has no static-type bias");
+    require(std::fegetround()==hostRounding,"unit light conversion restores FP state");
+    require(ordinaryUnitBrightness(1112,200)==1312,"unit uses unnormalized signed ambient plus extra");
+    require(ordinaryUnitBrightness(1112,200,0x10000,false)==812&&ordinaryUnitBrightness(1112,200,0x10000,true)==1312,"unnamed cell flag/predicate branch");
+    require(ordinaryUnitBrightness(32767,2147483647)==-2147450882,"unit brightness preserves wrapped addition");
+    require(unitBrightnessEffect(1500,2)==2000&&unitBrightnessEffect(1501,2)==500&&unitBrightnessEffect(2200,0)==2200,"actor brightness effect threshold");
+    require(unitLightCell(-255,257)==UnitLightCell{0,1},"unit lighting coordinate division truncates toward zero");
+    rejects([]{unitLightCell(1048577,0);},"unit light coordinate bound");
+    rejects([]{extraUnitLight(NAN);},"nonfinite unit light refused");
+    rejects([]{houseUnitConverter({},0);},"missing house converter refused");
     require(cellLight(syntheticLight,{0,{0,0,0},0,0},0,0,0).terrain==1000,"invalid-cell lighting sentinel ignores scenario");
     rejects([&]{mapLightSettings(NAN,{1,1,1},0,0);},"nonfinite map settings refused");
     rejects([&]{cellLight(syntheticLight,{},33,86,32);},"unsupported map light elevation refused");
@@ -167,6 +178,7 @@ int main() {
     require(std::fegetround()==hostRounding,"world projection restores FP mode");
     require(!barrelAfterTurret(8191)&&barrelAfterTurret(8192)&&!barrelAfterTurret(49152),"directional barrel/turret order");
     require(alphaShadeRow(127,1000,53)==26&&alphaShadeRow(254,1000,53)==52,"original alpha-map integer divisor");
+    require(alphaShadeRow(127,2200,53)==52&&alphaShadeRow(255,65535,53)==52,"original unit brightness saturates lookup bin above 2000");
     std::uint16_t groundColor=0,groundZ=10;terrainPixel(0,10,0,42,groundColor,groundZ);
     require(groundColor==42&&groundZ==10,"terrain accepts depth ties and opaque palette zero");
     std::vector<Palette16> composePalette(53);for(int row=0;row<53;++row)for(int i=0;i<256;++i)composePalette[row][i]=std::uint16_t(row*256+i);

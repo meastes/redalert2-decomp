@@ -84,7 +84,17 @@ factory decisions. [STATIC_LIGHT.md](STATIC_LIGHT.md) records 2,574 matching cas
 fixtures and remaining actor/house/lifetime adapters. YR names are leads only;
 no upstream or generated code was incorporated, including unlicensed header code.
 
-For the next actor key/house-converter question, consult the same entry and original
+Milestone 12 consulted that pinned `docs/voxels.md` (Following the image onto the
+battlefield) and LICENSE, plus YRpp at the same pinned commit, `TechnoClass.h`
+GetDrawer, `ConvertClass.h`, `RulesClass.h` ExtraUnitLight and `ScenarioClass.h`.
+House-palette separation and names supplied hypotheses. Exact-base verification
+established signed cell ambient plus extra, actual house/scheme/blitter selection,
+neutral ordinary converter tint, its affected mask and complete palette tables.
+[UNIT_LIGHTING.md](UNIT_LIGHTING.md) records 3,257 comparisons and the remaining
+house initialization/lifetime and full actor boundaries. No upstream/generated
+code was incorporated.
+
+For the next actor cache-key/invalidation question, consult the same entry and original
 test-design material, then verify corresponding callers and state decisions in
 our pinned base binary. Preserve [RASTER.md](RASTER.md),
 [COMPOSITION.md](COMPOSITION.md) and [SHADOW_COLOR.md](SHADOW_COLOR.md) oracles.

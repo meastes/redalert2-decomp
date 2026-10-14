@@ -13,6 +13,10 @@ int main(int argc,char** argv) {
     ra2::Renderer r(a,512,360);r.camera.zoom=3;r.center(sim);
     const auto& spawnLight=r.lightingAt(*a.cell(spawn.first,spawn.second));
     if(spawnLight.terrain!=1112||spawnLight.tint!=std::array<int,3>{1000,1000,860})throw std::runtime_error("Supplied map original light inputs regression");
+    if(r.unitBrightnessAt(*a.cell(spawn.first,spawn.second))!=1312)throw std::runtime_error("Unit ambient plus ExtraUnitLight regression");
+    auto tinted=a;tinted.map.tint={2,0.5,0.2};ra2::Renderer tintTest(tinted,512,360);
+    if(tintTest.unitConverter().shades!=r.unitConverter().shades||tintTest.unitBrightnessAt(*a.cell(spawn.first,spawn.second))!=1312)
+        throw std::runtime_error("Local map tint entered ordinary house converter or unit brightness");
     r.draw(sim);const auto normalLightFrame=r.pixels;const auto lightTick=sim.tick;const auto lightPosition=sim.drive.position;
     auto darker=a;darker.map.ambient=0.35;darker.map.ground=0.2;
     ra2::Renderer dim(darker,512,360);dim.camera=r.camera;dim.draw(sim);
@@ -24,13 +28,24 @@ int main(int argc,char** argv) {
     std::cout<<"Recovered map light: brightness="<<spawnLight.terrain<<" tint="<<spawnLight.tint[0]<<','<<spawnLight.tint[1]<<','<<spawnLight.tint[2]<<"; darker scene changes colors without changing coverage/simulation: PASS\n";
     ra2::Renderer lamp(a,512,360);lamp.camera=r.camera;lamp.draw(sim);
     const auto unlit=lamp.pixels;const auto coverage=lamp.vehiclePixels;const auto shadowBuilds=lamp.shadowBuilds;
+    const auto* converter=&lamp.unitConverter();
     lamp.addLightDemo(spawn.first+2,spawn.second);lamp.draw(sim);
     const auto lit=lamp.pixels;const auto updates=lamp.lightUpdates();
+    if(&lamp.unitConverter()!=converter||lamp.unitBrightnessAt(*a.cell(spawn.first,spawn.second))!=1491)
+        throw std::runtime_error("Light intensity/house converter separation regression");
+    bool inside=false,outside=false;
+    for(int dx=-27;dx<=26;++dx)if(const auto* c=a.cell(spawn.first+2+dx,spawn.second)) {
+        const int brightness=lamp.unitBrightnessAt(*c);const auto& inputs=lamp.lightingAt(*c);
+        if(brightness!=inputs.ambient+200||&lamp.unitConverter()!=converter)throw std::runtime_error("Crossing source radius changed converter identity");
+        inside|=inputs.sourceIntensity>0;outside|=inputs.sourceIntensity==0;
+    }
+    if(!inside||!outside)throw std::runtime_error("Unit source-radius crossing integration did not exercise both sides");
     if(lit==unlit||!updates||lamp.vehiclePixels!=coverage||lamp.shadowBuilds!=shadowBuilds||sim.tick!=lightTick||sim.drive.position!=lightPosition)
         throw std::runtime_error("Static emitter color/coverage/cache/simulation isolation regression");
     if(argc==3)lamp.writePpm(std::string(argv[2])+"-light-on.ppm");
     if(lamp.setLightActive(true)!=0||lamp.setLightActive(false)!=updates)throw std::runtime_error("Static emitter immediate/idempotent update regression");
     lamp.draw(sim);if(lamp.pixels!=unlit)throw std::runtime_error("Deactivated light did not restore complete frame");
+    if(&lamp.unitConverter()!=converter||lamp.unitBrightnessAt(*a.cell(spawn.first,spawn.second))!=1312)throw std::runtime_error("Deactivated unit light did not restore brightness and palette identity");
     if(argc==3)lamp.writePpm(std::string(argv[2])+"-light-off.ppm");
     auto placed=a;placed.hasPlacedLights=true;placed.placedLight=std::pair{spawn.first+2,spawn.second};
     ra2::Renderer placedLamp(placed,512,360);placedLamp.camera=r.camera;placedLamp.draw(sim);
@@ -42,6 +57,7 @@ int main(int argc,char** argv) {
     ra2::Renderer absent(zero,512,360);absent.camera=r.camera;absent.addLightDemo(spawn.first+2,spawn.second);absent.draw(sim);
     if(absent.hasLight()||absent.lightUpdates()!=0||absent.pixels!=unlit)throw std::runtime_error("Zero integer intensity created a source");
     std::cout<<"Stock INGALITE immediate cell updates="<<updates<<"; reversible pixels, stable coverage/shadow cache/simulation, low-detail gate: PASS\n";
+    std::cout<<"Ordinary unit brightness=1312, near active INGALITE=1491; stable house converter across map tint, source radius and toggles: PASS\n";
     std::set<std::uint64_t> body,turret;
     for(int heading=0;heading<8;++heading) {
         sim.drive.body.setCurrent(std::uint16_t(heading*8192),sim.tick);r.draw(sim);body.insert(frameHash(r.pixels));

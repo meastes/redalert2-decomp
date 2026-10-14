@@ -21,7 +21,7 @@ PixelPoint worldPixels(double scale,Coord location) {
 int flatUnitDepthAdjust(double scale,int height){return -heightPixels(scale,height)-1;}
 bool barrelAfterTurret(std::uint16_t heading) {const unsigned quadrant=(((unsigned(heading)>>13)+1)>>1)&3;return quadrant==1||quadrant==2;}
 int alphaShadeRow(std::uint16_t alpha,int brightness,int shades) {
-    if(alpha>255||brightness>2000||shades<1||shades>256)throw std::invalid_argument("Alpha lighting outside bounded profile");
+    if(alpha>255||brightness>65535||shades<1||shades>256)throw std::invalid_argument("Alpha lighting outside bounded profile");
     const int bin=std::min(254,std::max(0,brightness)*261/2048);
     return std::min(shades-1,bin*int(alpha)*(shades-1)/32258);
 }

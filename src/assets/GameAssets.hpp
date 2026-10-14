@@ -28,6 +28,7 @@ public:
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
     VehiclePart body,turret,barrel;
     int rot=0,speed=0;
+    double extraUnitLight=0; // explicit rules value; quantized by render recovery
     bool passive=false;
     bool noShadow=false,disableShadowCache=false;
     bool hasPlacedLights=false; // only the bounded placedLight profile is accepted
