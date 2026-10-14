@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare original actor keys, complete healthy lit cache wrapper and selected buffers."""
-import argparse,hashlib,json,random,subprocess
+import argparse,hashlib,random
 from pathlib import Path
-from compare_original import EXPECTED
-def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+from voxel_cache_evidence import prepare, identities, save, replay, run_native
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--exe',type=Path,required=True);p.add_argument('--native',type=Path,default=Path('build/native/voxel-cache-vectors'))
 p.add_argument('--data-dir',type=Path,default=Path('private/game'))
 p.add_argument('--raster-data',type=Path,default=Path('private/derived/raster-data.bin'));p.add_argument('--render-data',type=Path,default=Path('private/derived/render-data.bin'))
-p.add_argument('--report',type=Path,default=Path('private/voxel-cache-report.json'));p.add_argument('--expectations',type=Path)
-a=p.parse_args();work=Path('private/voxel-cache');work.mkdir(parents=True,exist_ok=True)
-if digest(a.exe)!=EXPECTED:raise ValueError('Unsupported executable hash')
+p.add_argument('--report',type=Path);p.add_argument('--expectations',type=Path)
+p.add_argument('--native-data-exe',type=Path,help='Explicit retained disc identity; required for patched research')
+p.add_argument('--exporter',type=Path,default=Path('build/native/raster-vectors'))
+p.add_argument('--staging-exporter',type=Path,default=Path('build/native/staging-vectors'))
+a=p.parse_args();engine_digest,engine_profile,native_data,work=prepare(a)
 if a.expectations:
- saved=json.loads(a.expectations.read_text());commands=saved['commands'];expected=saved['expected'];report=saved['report']
- if report['executable_sha256']!=EXPECTED or report['raster_data_sha256']!=digest(a.raster_data) or report['render_data_sha256']!=digest(a.render_data):raise ValueError('Cached identity mismatch')
- for f,h in report['input_sha256'].items():
-  if digest(f)!=h:raise ValueError('Cached input mismatch: '+f)
+ replay(a,engine_digest,engine_profile,native_data,work)
+ raise SystemExit(0)
 else:
  from original_voxel_cache import VoxelCacheOracle
- o=VoxelCacheOracle(a.exe);rng=random.Random(0x52413133);commands=[];expected=[];groups={}
+ o=VoxelCacheOracle(a.exe,allow_patched=True);rng=random.Random(0x52413133);commands=[];expected=[];labels=[];groups={}
  def add(group,command,result):
-  commands.append(' '.join(map(str,command)));expected.append(list(map(str,result)));groups[group]=groups.get(group,0)+1
+  commands.append(' '.join(map(str,command)));expected.append(list(map(str,result)));labels.append(group);groups[group]=groups.get(group,0)+1
  def reset():
   o.begin();add('protocol_resets',['O'],['reset'])
  angles=[0,1,1023,1024,2047,2048,8191,8192,32767,32768,64511,64512,65535]
@@ -44,7 +43,7 @@ else:
    add('healthy_lit_wrapper_index',['D',key,int(available),int(disabled),int(valid),frame,brightness],[v for row in result for v in row])
  # Reuse the staging helper's source-path/symlink/different-content safeguards.
  # The harness never downloads or modifies the supplied installation.
- assets=Path('private/staging/assets');subprocess.run(['build/native/staging-vectors','--export',str(a.data_dir),str(assets)],check=True)
+ assets=a.assets
  names=['htnk','htnktur','htnkbarl'];vpl=(assets/'voxels.vpl').read_bytes()
  models=[o.load(assets/(n+'.vxl')) for n in names]
  # Each part has a separate supplied type index, as in the actual Unit caller.
@@ -68,16 +67,17 @@ else:
    matrix=o.multiply(camera,turret if part else body);candidate,meta=o.draw(models[part],matrix,vpl,o.shades(models[part],matrix))
    events=o.dispatch(key,True,True,True);assert len(events)==2 and events[0][0]=='render'
    add('owned_bypass_buffers',['R',assets,part,bh,th,1],[key,1,1,hashlib.sha256(candidate).hexdigest(),*meta[:6]])
- inputs=[*assets.iterdir(),*[Path('tests')/n for n in ['compare_voxel_cache.py','original_voxel_cache.py','original_staging.py','original_shadow_color.py','original_composition.py','original_raster.py','original_presentation.py']]]
- report={'executable_sha256':EXPECTED,'raster_data_sha256':digest(a.raster_data),'render_data_sha256':digest(a.render_data),'input_sha256':{str(f):digest(f) for f in inputs if f.is_file()},'groups':groups,'seed':0x52413133,'services':o.services,'heap_file_services':o.counts,'original_instructions_modified':False,'scope':'Actual Unit body/turret key blocks, complete healthy ordinary lit wrapper, real signed comparator/qsort/search and successful index growth. Virtual healthy predicates/type/house query, render rectangle, snapshot identity and cached draw are fixtures. Owned selected buffers combine original pose/lighting/raster with wrapper decisions and logical snapshot contents. Full actor/type creation, compressed pool/failure/eviction, status flags, shadow identity and whole-frame parity excluded.'}
- (work/'expected.json').write_text(json.dumps({'commands':commands,'expected':expected,'report':report})+'\n')
-result=subprocess.run([str(a.native),str(a.raster_data),str(a.render_data)],input='\n'.join(commands)+'\n',text=True,capture_output=True)
-if result.returncode:raise RuntimeError(result.stderr)
-actual=[row.split() for row in result.stdout.splitlines()]
+ o.check_heap()
+ report={**identities(a,engine_digest,engine_profile,native_data),'groups':groups,'seed':0x52413133,
+         'services':o.services,'heap_file_services':o.counts,'audited_callable_roots':o.audit_calls,
+         'audited_blocks':o.audit_blocks,'audited_supplied_service_writes':o.host_writes,
+         'guarded_allocations':len(o.allocations),'original_instructions_modified':False,
+         'scope':'Actual Unit body/turret key blocks, complete healthy ordinary lit wrapper, real signed comparator/qsort/search and successful index growth. Virtual healthy predicates/type/house query, render rectangle, snapshot identity and cached draw are fixtures. Owned selected buffers combine original pose/lighting/raster with wrapper decisions and logical snapshot contents. Bounded caller/input/permitted-write/heap and explicit supplied-write audits exclude ordered native-original writes, full actor/type creation, compressed pool/failure/eviction, status flags, shadow identity and whole-frame parity.'}
+actual=run_native(a,commands)
 if len(actual)!=len(expected):raise AssertionError(f'Result count {len(actual)}/{len(expected)}')
 for i,(x,y) in enumerate(zip(actual,expected)):
  if x!=y:raise AssertionError(f'{i} {commands[i][:180]}: native {x[:12]}, original {y[:12]}')
-report={**report,'native_sha256':digest(a.native),'cases':len(commands)}
-if a.expectations:report['cached_expectations_sha256']=digest(a.expectations)
-a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n')
-print(f'{len(commands):,} original/native voxel-cache protocol results: PASS; {report["groups"]}')
+report['cases']=len(commands)
+report.update(identities(a,engine_digest,engine_profile,native_data))
+save(a,work,commands,expected,labels,report)
+print(f'{engine_profile}: {len(commands):,} original/native voxel-cache protocol results: PASS; {report["groups"]}')

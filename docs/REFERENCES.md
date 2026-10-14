@@ -326,6 +326,16 @@ and two native sanitizer replays establish the stock bounded domain. See
 [RASTER_1006.md](RASTER_1006.md). No reference/header/generated code was incorporated;
 whole actor/frame, optional palette and runtime promotion remain excluded.
 
+Lit voxel-cache migration revisited pinned recomp `docs/voxels.md` (The path of
+one unit, Cost), LICENSE and the pinned YRpp `TechnoClass.h`, `FootClass.h` and
+`TechnoTypeClass.h`. Key reuse and names supplied hypotheses. Actual base-engine
+callers resolve sort/search identity; full range/operand checks include both jump
+tables and INI field association. [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md) records
+eight ranges / 654 instructions, 4,743 fresh protocol results per engine and both
+sanitizer replays. No reference/header/generated code was incorporated. Real
+compressed pool/lifetime, alternate status, full actor/frame and runtime promotion
+remain excluded.
+
 ## Licenses and private material
 
 [redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)
