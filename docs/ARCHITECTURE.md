@@ -6,7 +6,7 @@ There is no Wine, Rosetta, Windows process, or original-code execution in the ap
 
 | Boundary | Target / source | Responsibility |
 | --- | --- | --- |
-| Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive, turret arithmetic and ordinary Terrain occupation/Mark/membership; host-supplied ticks, direction queue, logical member/map storage. Standard library only. |
+| Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive, turret arithmetic, ordinary Terrain occupation/Mark/membership, ground placement/removal and layer registration; host-supplied ticks, services, direction queue and logical storage. Standard library only. |
 | Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, bounded raw format-1/RLE format-3 SHP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
 | Presentation | `ra2_render`, `src/render` | Recovered flat pose/camera matrices, indexed VXL spans, world/TMP/unit composition, player remaps/shadows/staging, map-light inputs, static-source updates, terrain converter decisions, unit/house light inputs, lit actor keys/cache reuse, flat shadow keys/Foot dispatch and healthy static tree body/shadow draws. Actor/house/pool/zoom adapters; no SDL types or platform APIs. |
 | Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |

@@ -127,17 +127,6 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         }
         scenery.push_back({x,y,id});
     }
-    // Host preparation of healthy, ground-layer, 1x1 scenery. The original
-    // mark/cell/occupation transitions are recovered; constructor/Unlimbo and
-    // global actor scheduling are not supplied by this immutable asset snapshot.
-    for(const auto& c:map.cells)sceneryOccupation.cells.try_emplace({std::int16_t(c.x),std::int16_t(c.y)});
-    for(std::size_t i=0;i<scenery.size();++i) {
-        const auto& placement=scenery[i];
-        const TerrainOccupationType type{std::uint32_t(rules.integer(placement.type,"TemperateOccupationBits",7)),
-                                         std::uint32_t(rules.integer(placement.type,"SnowOccupationBits",7))};
-        sceneryOccupation.members.emplace(int(i),TerrainMember{cellCenter(placement.x,placement.y,cell(placement.x,placement.y)->z*104),type,-1,{}});
-        if(!sceneryOccupation.mark(int(i),1))throw std::runtime_error("Prepared scenery mark failed");
-    }
     // Original object locations are conservative route exclusions, not simulated actors.
     for(const char* section:{"Terrain","Structures","Units","Infantry"}) for(const auto& [k,v]:source.section(section)) {
         int x=0,y=0;
@@ -153,6 +142,26 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         if(expanded.size()!=512*512) throw std::runtime_error("OverlayPack size mismatch");
         for(const auto& c:map.cells) if(c.x<512&&c.y<512&&expanded[std::size_t(c.y)*512+c.x]!=255) occupied.emplace(c.x,c.y);
     }
+}
+void GameAssets::prepareSceneryLifecycle(const TerrainLifeServices& services) {
+    // Native construction/storage and map-load policy. Original Unlimbo/Mark/
+    // layer transitions run in the SDL-free model; loading=1 deliberately
+    // bypasses placement permission for the supplied map's existing actors.
+    sceneryLifecycle={};sceneryLifecycle.loading=1;
+    Ini rules(store.require("rules.ini").text());
+    auto& world=sceneryLifecycle.occupation;
+    for(const auto& c:map.cells)world.cells.try_emplace({std::int16_t(c.x),std::int16_t(c.y)});
+    for(std::size_t i=0;i<scenery.size();++i) {
+        const auto& placement=scenery[i];
+        const TerrainOccupationType type{std::uint32_t(rules.integer(placement.type,"TemperateOccupationBits",7)),
+                                         std::uint32_t(rules.integer(placement.type,"SnowOccupationBits",7))};
+        const auto position=cellCenter(placement.x,placement.y,cell(placement.x,placement.y)->z*104);
+        world.members.emplace(int(i),TerrainMember{position,type,-1,{0,0,1}});
+        sceneryLifecycle.actors.emplace(int(i),TerrainLifeState{});
+        sceneryLifecycle.objects.actors.emplace(int(i),ObjectLayerActor{position,-1});
+        if(!sceneryLifecycle.unlimbo(int(i),position,services))throw std::runtime_error("Prepared scenery placement failed");
+    }
+    sceneryLifecycle.loading=0;
 }
 const MapCell* GameAssets::cell(int x,int y) const {auto it=cellIndex.find({x,y});return it==cellIndex.end()?nullptr:&map.cells[it->second];}
 const TileImage& GameAssets::tile(const MapCell& c) const {return tiles.at(c.tile).at(c.sub);}

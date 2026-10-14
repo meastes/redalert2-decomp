@@ -8,6 +8,14 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 19 prepares **565 ordinary scenery actors** through recovered ground
+placement/removal and layer registration. **3,868 new original/native results
+pass**, including a **1,695-call whole-map place/remove/restore sequence**. Drawing
+uses the registered scenery order and projected coordinates. Construction/storage,
+immutable-layer rebuilding, visibility and mixed tank/scenery scheduling remain
+host boundaries or open; clearance stays conservative. See
+[lifecycle evidence and limits](docs/LIFECYCLE.md).
+
 Milestone 18 prepares **original occupation and cell membership for 565 scenery
 placements**. **13,472 new original/native results pass**, including complete
 ordinary Object/Terrain Mark decisions, ordered cell/member writes, signed
@@ -137,7 +145,7 @@ it does not instantiate that map's match, houses, other units or triggers.
 Terrain, healthy static TREE01..28 and ordinary prop images are visible. The eight
 alternate/animated Tiberium trees, other objects and overlays remain omitted.
 Original object/overlay locations, including drawn scenery,
-retain conservative route exclusions; original occupation/pathfinding is unrecovered.
+retain conservative route exclusions; locomotor clearance/pathfinding remains unrecovered.
 
 | Control | Action |
 | --- | --- |
@@ -324,6 +332,8 @@ build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_lifecycle.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -432,6 +442,14 @@ foundation assignment are supplied; global scheduling, complete lifecycle and
 locomotor clearance remain open. Expectations and exports stay under ignored
 `private/occupation/`; see [OCCUPATION.md](docs/OCCUPATION.md).
 
+The lifecycle suite checks 3,868 results, including 4,580 complete root lifecycle
+calls and the 1,695-call full-map sequence. It checks all five layers, capacity tails,
+ordered writes/services and caller/arena state. Height, Cell placement permission,
+visibility/redraw/logic/global cleanup and allocation outcomes are supplied.
+Construction, global traversal, dynamic invalidation and whole-frame parity remain
+open. Research/expectations stay under `private/placement/`; see
+[LIFECYCLE.md](docs/LIFECYCLE.md).
+
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
 build/tools-env/bin/cmake -S . -B build/sanitize \
@@ -494,6 +512,10 @@ build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
   --expectations private/occupation/expected.json \
   --report private/occupation-sanitize-report.json
+build/tools-env/bin/python tests/compare_lifecycle.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
+  --expectations private/placement/expected.json \
+  --report private/lifecycle-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

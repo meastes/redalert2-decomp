@@ -58,7 +58,7 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 }
 int main(int argc,char** argv) {
     try {
-        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);const auto spawn=assets.spawn();
+        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);ra2::prepareStaticScenery(assets);const auto spawn=assets.spawn();
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);

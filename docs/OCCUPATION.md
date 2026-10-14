@@ -1,5 +1,10 @@
 # Ordinary Terrain occupation and cell membership — milestone 18
 
+[LIFECYCLE.md](LIFECYCLE.md) extends this checkpoint with ground Unlimbo/Limbo,
+neighbor counters, projection and layer registration/removal. It supersedes direct
+Mark preparation and the separate scenery sort below. Construction/storage,
+global draw/update traversal, visibility, clearance and whole-frame parity stay open.
+
 October 14, 2026. Ivalice / Apple Silicon macOS. Base RA2 first.
 
 This milestone recovers ordinary static Terrain occupation, linked cell membership

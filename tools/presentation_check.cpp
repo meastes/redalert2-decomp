@@ -8,7 +8,7 @@ std::uint64_t frameHash(const std::vector<std::uint32_t>& pixels) {
 int main(int argc,char** argv) {
  try {
     if(argc<2||argc>3){std::cerr<<"Usage: presentation-check OWNED_INSTALL [PREVIEW_PREFIX]\n";return 2;}
-    ra2::GameAssets a(argv[1],"mp03t4.map");auto spawn=a.spawn();
+    ra2::GameAssets a(argv[1],"mp03t4.map");ra2::prepareStaticScenery(a);auto spawn=a.spawn();
     ra2::Simulation sim({spawn.first+0.5,spawn.second+0.5},a.cell(spawn.first,spawn.second)->z,a.rot,a.speed,a.driveData,a.passive);
     ra2::Renderer r(a,512,360);r.camera.zoom=3;r.center(sim);
     const auto& spawnLight=r.lightingAt(*a.cell(spawn.first,spawn.second));
@@ -139,30 +139,53 @@ int main(int argc,char** argv) {
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
     if(a.sceneryImages.size()!=30||a.scenery.size()!=565||a.sceneryImages.at("tree01").width!=155||a.sceneryImages.at("tree01").height!=155)throw std::runtime_error("Stock static terrain assets/map regression");
-    if(a.sceneryOccupation.members.size()!=565||a.sceneryOccupation.cells.size()!=a.map.cells.size())
+    if(a.sceneryLifecycle.occupation.members.size()!=565||a.sceneryLifecycle.occupation.cells.size()!=a.map.cells.size())
         throw std::runtime_error("Prepared ordinary scenery occupation count regression");
     for(std::size_t i=0;i<a.scenery.size();++i) {
-        const auto& placement=a.scenery[i];const auto& actor=a.sceneryOccupation.members.at(int(i));
-        const auto& cell=a.sceneryOccupation.cells.at({std::int16_t(placement.x),std::int16_t(placement.y)});
+        const auto& placement=a.scenery[i];const auto& actor=a.sceneryLifecycle.occupation.members.at(int(i));
+        const auto& cell=a.sceneryLifecycle.occupation.cells.at({std::int16_t(placement.x),std::int16_t(placement.y)});
         if(actor.state.onMap!=1||actor.state.needsRedraw!=1||actor.state.limbo||actor.next!=-1||cell.head!=int(i)||
            cell.flags!=((actor.type.temperate&7)<<2)||cell.alternateHead!=-1)
             throw std::runtime_error("Prepared scenery membership/occupation regression");
         if(!a.occupied.contains({placement.x,placement.y}))throw std::runtime_error("Conservative scenery clearance disappeared");
     }
-    auto occupation=a.sceneryOccupation;const auto initialCells=occupation.cells;
-    for(std::size_t i=0;i<a.scenery.size();++i)if(!occupation.mark(int(i),0)||occupation.mark(int(i),0))
+    auto lifecycle=a.sceneryLifecycle;const auto initialCells=lifecycle.occupation.cells;
+    const auto services=ra2::staticSceneryServices(a);
+    const auto layer=lifecycle.objects.layers[2];
+    if(layer.count!=565||layer.slots.size()!=570)throw std::runtime_error("Prepared scenery layer registration/growth regression");
+    std::map<ra2::TerrainCellPoint,unsigned> expectedNeighbors;
+    std::int32_t previousKey=-2147483647-1;
+    for(int slot=0;slot<layer.count;++slot) {
+        const auto id=layer.slots.at(std::size_t(slot));const auto& actor=lifecycle.occupation.members.at(id);
+        const auto key=ra2::terrainSortKey(actor.position);
+        if(key<previousKey||lifecycle.objects.actors.at(id).lastLayer!=2)throw std::runtime_error("Scenery layer order/identity regression");
+        previousKey=key;
+        const auto screen=services.projectWorld(actor.position);const auto& life=lifecycle.actors.at(id);
+        if(life.screenX!=screen[0]||life.screenY!=screen[1])throw std::runtime_error("Scenery projection stores regression");
+        const auto point=ra2::terrainCellPoint(actor.position);
+        for(int d=0;d<8;++d){const auto [dx,dy]=ra2::directionOffset(d);++expectedNeighbors[{std::int16_t(point.x+dx),std::int16_t(point.y+dy)}];}
+    }
+    for(const auto& [point,cell]:initialCells)if(cell.neighbors!=std::uint8_t(expectedNeighbors[point]))
+        throw std::runtime_error("Scenery neighbor counter regression");
+    for(std::size_t i=0;i<a.scenery.size();++i)if(!lifecycle.limbo(int(i),services)||lifecycle.limbo(int(i),services))
         throw std::runtime_error("Native scenery remove/idempotence regression");
-    for(const auto& [point,cell]:occupation.cells)if(cell.flags||cell.head!=-1||cell.alternateHead!=-1)
+    if(lifecycle.objects.layers[2].count)throw std::runtime_error("Scenery removal left layer registrations");
+    for(const auto& [point,cell]:lifecycle.occupation.cells)if(cell.flags||cell.head!=-1||cell.alternateHead!=-1||cell.neighbors)
         throw std::runtime_error("Native scenery removal left cell state");
-    for(std::size_t i=0;i<a.scenery.size();++i)if(!occupation.mark(int(i),1)||occupation.mark(int(i),1))
-        throw std::runtime_error("Native scenery restore/idempotence regression");
-    for(const auto& [point,cell]:occupation.cells) {
+    for(std::size_t i=0;i<a.scenery.size();++i) {
+        const auto id=int(i);const auto position=lifecycle.occupation.members.at(id).position;
+        if(!lifecycle.unlimbo(id,position,services)||lifecycle.unlimbo(id,position,services))
+            throw std::runtime_error("Native scenery restore/idempotence regression");
+    }
+    for(const auto& [point,cell]:lifecycle.occupation.cells) {
         const auto& old=initialCells.at(point);
-        if(cell.flags!=old.flags||cell.head!=old.head||cell.alternateHead!=old.alternateHead)
+        if(cell.flags!=old.flags||cell.head!=old.head||cell.alternateHead!=old.alternateHead||cell.neighbors!=old.neighbors)
             throw std::runtime_error("Native scenery restore changed cell state");
     }
-    std::cout<<"Prepared 565 scenery members: original occupation inputs, remove/restore and conservative clearance PASS (native integration)\n";
-    auto noTrees=a;noTrees.sceneryImages.clear();noTrees.scenery.clear();
+    if(lifecycle.objects.layers[2].count!=565||lifecycle.objects.layers[2].slots!=layer.slots)
+        throw std::runtime_error("Scenery restoration changed layer order/tail");
+    std::cout<<"Prepared 565 scenery actors: occupation, 4520 neighbor contributions, projection, sorted registration and removal/restoration PASS (native integration)\n";
+    auto noTrees=a;noTrees.sceneryImages.clear();noTrees.scenery.clear();ra2::prepareStaticScenery(noTrees);
     ra2::Renderer scenery(a,512,360),emptyScenery(noTrees,512,360);scenery.camera.zoom=emptyScenery.camera.zoom=2;
     if(!scenery.centerScenery(0)||emptyScenery.centerScenery(0))throw std::runtime_error("Scenery camera inspection regression");
     emptyScenery.camera=scenery.camera;scenery.draw(sim);emptyScenery.draw(sim);
@@ -205,7 +228,7 @@ int main(int argc,char** argv) {
         auto image=ra2::readShp(a.store.require(id+".tem"));
         if(id>="sign03"&&id<="sign06"&&(image.frames[0].format!=1||image.frames[1].format!=3))
             throw std::runtime_error("Owned raw sign profile regression");
-        prop.sceneryImages.emplace(id,std::move(image));prop.scenery.push_back({tx,ty,id});
+        prop.sceneryImages.emplace(id,std::move(image));prop.scenery.push_back({tx,ty,id});ra2::prepareStaticScenery(prop);
         ra2::Renderer inspect(prop,512,360);inspect.camera.zoom=2;inspect.centerProp(0);inspect.draw(sim);
         if(!inspect.propPixels||!inspect.propShadowPixels)throw std::runtime_error("Isolated prop lacks body/shadow: "+id);
         const auto frame=inspect.pixels;inspect.draw(sim);
