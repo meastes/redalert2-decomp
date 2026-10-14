@@ -3,7 +3,7 @@
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
-docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/REFERENCES.md
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -131,3 +131,12 @@ and docs/HANDOFF.md before continuing.
   Static-layer ordering/storage, elevation placement, visibility and T camera
   controls are adapters. Other scenery, original occupation, actor lifecycle and
   whole-frame parity remain open. OpenRA format adaptation requires its notices.
+- Milestone 16 extends healthy static trees to verified TREE01..28 images and all
+  531 ordinary map tree placements; TREE_TYPES.md supersedes the one-type limit.
+  Strength -1 alone defaults to TreeStrength. Theater reload uses the type ID,
+  skips same-theater unless forced, skips nontheater types, frees only owned
+  nonnull images, then clears image/ownership before loading and storing even a
+  null result. Preserve ordered events/writes and per-image canvas dimensions.
+  TEM/SNO/URB filename decisions are verified; runtime rendering is temperate only.
+  Native registry/storage and case folding remain adapters; absent TREE29/30,
+  other props, animation, occupation, actor lifecycle and full-frame parity remain open.

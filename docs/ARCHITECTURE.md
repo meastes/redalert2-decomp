@@ -78,6 +78,12 @@ policy and healthy supplied actor state remain adapters. SCENERY.md distinguishe
 complete original draw/converter evidence from the unrecovered file-loader,
 foundation/occupation, actor ordering and lifecycle integration.
 
+Milestone 16 adds portable terrain image/strength decisions in TerrainTypes.cpp,
+immutable images per stock tree type and 531 map placements. TREE_TYPES.md records
+complete original reload/ordered-write evidence and every supplied tree image.
+Global type/loader ownership and occupation remain adapters. Runtime refuses
+unverified non-temperate map presentation.
+
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.
 Do not infer full fidelity from the rendered view or integration tests.

@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[TREE_TYPES.md](TREE_TYPES.md) extends healthy static scenery to all 28 supplied
+ordinary tree images and 531 placements. Strength defaults and complete theater
+reload decisions have 1,128 matching results; full registry/actor/occupation and
+whole-frame parity remain open. Runtime presentation remains temperate only.
+
 [SCENERY.md](SCENERY.md) adds one healthy static TREE01 type and its original
 compressed SHP body/shadow drawing. All 27 map placements are presented; 420
 original/native results verify bounded callers, surfaces and converters. General

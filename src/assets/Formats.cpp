@@ -112,7 +112,7 @@ std::vector<TileImage> readTmp(const Data& d) {
     return out;
 }
 MapData readMap(const Ini& ini) {
-    if(lower(ini.get("Map","Theater"))!="temperate") throw std::runtime_error("First milestone supports TEMPERATE maps only");
+    if(lower(ini.get("Map","Theater"))!="temperate") throw std::runtime_error("Only TEMPERATE maps are currently verified");
     MapData map;auto size=integers(ini.get("Map","Size"));map.local=integers(ini.get("Map","LocalSize"));
     if(size.size()!=4||map.local.size()!=4||size[2]<1||size[3]<1||size[2]>512||size[3]>512) throw std::runtime_error("Invalid map dimensions");
     map.width=size[2];map.height=size[3];

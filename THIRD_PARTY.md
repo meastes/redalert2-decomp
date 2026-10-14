@@ -123,3 +123,8 @@ layout and signature leads only. No unlicensed header or generated game code was
 incorporated. Drawing operations were independently recovered and verified against
 the exact base binary; the separately attributed OpenRA format adaptation is listed
 above. See [SCENERY.md](docs/SCENERY.md).
+
+Milestone 16 revisited those pinned OpenRA ShpTSLoader/COPYING and YRpp
+TerrainTypeClass leads. No additional upstream code was incorporated. Terrain
+strength/image decisions and all supplied ordinary tree draws were independently
+verified against the exact base binary; see [TREE_TYPES.md](docs/TREE_TYPES.md).

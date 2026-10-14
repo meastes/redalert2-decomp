@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Scenery.hpp"
 #include "assets/Archive.hpp"
+#include "assets/TerrainTypes.hpp"
 #include <openssl/evp.h>
 #include <algorithm>
 #include <fstream>
@@ -17,7 +18,9 @@ int main(int argc,char** argv) {
     if(argc==4&&std::string(argv[1])=="--export") {
         const auto root=std::filesystem::weakly_canonical(argv[2]),out=std::filesystem::weakly_canonical(argv[3]);
         ra2::AssetStore store(root);std::vector<std::pair<std::string,ra2::Data>> files;
-        for(const char* name:{"tree01.tem","isotem.pal","temperat.pal","rules.ini","art.ini","mp03t4.map"}) {
+        std::vector<std::string> names{"isotem.pal","temperat.pal","rules.ini","art.ini","mp03t4.map"};
+        for(int n=1;n<=28;++n){std::ostringstream name;name<<"tree"<<std::setw(2)<<std::setfill('0')<<n<<".tem";names.push_back(name.str());}
+        for(const auto& name:names) {
             const auto path=std::filesystem::path(argv[3])/name;
             for(auto p=path;!p.empty();) {
                 if(std::filesystem::is_symlink(p))throw std::runtime_error("Symlink research export refused");
@@ -39,7 +42,23 @@ int main(int argc,char** argv) {
     }
     if(argc!=2)return 2;const auto render=ra2::readRenderData(ra2::readFile(argv[1]));std::string op;
     while(std::cin>>op) {
-        if(op=="P") {
+        if(op=="S") {
+            int current,stock;std::cin>>current>>stock;std::cout<<ra2::terrainStrengthDefault(current,stock);
+        } else if(op=="R") {
+            bool force;int requested,previous,count;std::cin>>force>>requested>>previous>>count;
+            struct Item {std::string id;bool theater,owned;std::uint32_t image,loaded;};
+            std::vector<Item> types(std::size_t(count),Item{});std::ostringstream events;
+            for(auto& type:types)std::cin>>type.id>>type.theater>>type.owned>>type.image>>type.loaded;
+            for(std::size_t i=0;i<types.size();++i) {
+                auto& t=types[i];const auto plan=ra2::terrainImageReload(t.id,t.theater,t.owned,t.image,force,requested,previous);
+                if(!plan)continue;
+                if(plan->releasePrevious)events<<" F "<<i<<' '<<t.image;
+                t.image=0;events<<" W "<<i<<" 0 0";t.owned=false;events<<" W "<<i<<" 1 0";
+                events<<" L "<<i<<' '<<plan->filename;t.image=t.loaded;events<<" W "<<i<<" 0 "<<t.image;
+            }
+            for(const auto& t:types)std::cout<<t.image<<' '<<int(t.owned)<<' ';
+            std::cout<<events.str();
+        } else if(op=="P") {
             int frames,h,light;std::cin>>frames>>h>>light;
             for(const auto& i:ra2::treeDrawInputs(frames,h,std::int16_t(light)))std::cout<<i.frame<<' '<<i.flags<<' '<<i.zAdjust<<' '<<i.gradient<<' '<<i.brightness<<' ';
         } else if(op=="B"||op=="I"||op=="F") {
