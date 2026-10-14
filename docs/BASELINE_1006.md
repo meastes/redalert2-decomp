@@ -1,7 +1,11 @@
 # Supplied RA2 1.006 materialization and first migrated oracle
 
 October 14, 2026. Ivalice / Apple Silicon macOS. This completes the bounded
-**baseline identity and Facing** checkpoint. It does not promote the patched
+**baseline identity and Facing** checkpoint, committed as `291e30b`.
+[DRIVE_1006.md](DRIVE_1006.md) extends it with 108,475 executed Drive/curves/
+timing/targeting comparisons per engine and resolves the duplicate Drive/Ship
+streams. Presentation/lifecycle migration and promotion remain pending.
+This note does not promote the patched
 installation into the native app or complete milestone 20.
 
 ## Identity and provenance
@@ -137,14 +141,15 @@ members in the current native candidate order, **not original load precedence**.
 Private evidence: `archive-member-comparison.json` and `rules-comparison.json`.
 
 Byte-identical candidates exist for bearing/sqrt/trig/normal/raster tables. The
-transition table and all six raw movement streams each have **two candidates**.
-`table-candidates.json` records them; callers/pointers and execution must identify
-the correct copy. These are data-identity leads, not migrated differential results.
+transition table and all six raw movement streams initially each had **two candidates**.
+`table-candidates.json` preserves those leads. DRIVE_1006.md now records the
+independently inspected Drive/Ship RTTI, caller/descriptor pointers and executed
+Drive profile; its first streams and transition data are verified.
 
-The runtime, other oracles and prepared files still require Allied hash
+The runtime, presentation/lifecycle oracles and prepared files still require Allied hash
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 Do not alias addresses, accept patched tables from a duplicate match, mix prepared
-source headers or promote the patched folder yet. Next migrate Drive/targeting and
+source headers or promote the patched folder yet. Drive/targeting migration now has a separate completed checkpoint; next migrate
 presentation/lifecycle profiles, re-run their retained differential suites, verify
 effective archive/loose-file precedence, then run native patched integration.
 Milestone 20's ground traversal/eligibility follows that migration.

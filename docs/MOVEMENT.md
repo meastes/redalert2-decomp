@@ -1,5 +1,9 @@
 # Milestone 2: bounded original drive movement
 
+[DRIVE_1006.md](DRIVE_1006.md) records the separately hash-selected supplied RA2
+1.006 profile and fresh comparisons on both engines. This note retains its disc
+addresses/evidence; native prepared/runtime inputs remain disc-only.
+
 The drive recovery remains current. [TIMING_TARGETING.md](TIMING_TARGETING.md)
 supersedes the 15 Hz host cadence and destination-bearing limitations below.
 [CURVES.md](CURVES.md) supersedes the straight-only, two-stream and cell-boundary

@@ -3,7 +3,9 @@
 [PATCH_BASELINE.md](PATCH_BASELINE.md) records the user's October 14 preference
 for RA2 1.006, then YR 1.001, and inspected supplied patch fingerprints.
 [BASELINE_1006.md](BASELINE_1006.md) establishes the supplied base-patch output
-identity and 16,598 patched Facing comparisons; other profiles/promotion are pending.
+identity and 16,598 patched Facing comparisons. [DRIVE_1006.md](DRIVE_1006.md)
+adds 108,475 Drive/curves/timing/targeting comparisons per engine; presentation/
+lifecycle profiles and promotion are pending.
 Existing results below
 remain specific to the Allied-disc hash; no patched-build parity is inferred.
 [WINDOWS_TESTING.md](WINDOWS_TESTING.md) records the separate mike-gaming task
