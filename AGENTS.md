@@ -8,6 +8,7 @@ docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md,
 docs/PATCH_BASELINE.md, docs/BASELINE_1006.md, docs/DRIVE_1006.md,
 docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
 docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
+docs/STATIC_LIGHT_1006.md,
 docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
@@ -52,7 +53,9 @@ and docs/HANDOFF.md before continuing.
   cases plus three resets per engine, both sanitizer replays and bounded byte
   Convert/staging/shadow-index audits. MAP_LIGHTING_1006.md adds 17,510 fresh
   numeric/cell/visible-alpha/surface results per engine, both sanitizer replays
-  and bounded caller/input/write audits. Other presentation/
+  and bounded caller/input/write audits. STATIC_LIGHT_1006.md adds 2,574 fresh
+  source/update/factory results per engine, both sanitizer replays, actual
+  building dispatch and scoped caller/input/write audits. Other presentation/
   lifecycle mappings and data promotion remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;

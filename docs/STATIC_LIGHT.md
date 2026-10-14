@@ -1,5 +1,10 @@
 # Milestone 11: one static light source
 
+[STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md) adds independently mapped and executed
+RA2 1.006 coverage for the retained 2,574-result domain, both sanitizer replays
+and scoped caller/input/write audits. Runtime/data promotion remains pending;
+the historical disc evidence below retains its identity.
+
 [VOXEL_CACHE.md](VOXEL_CACHE.md) supersedes the historical exact-matrix lit-part
 cache with verified ordinary actor keys and successful wrapper/index reuse.
 Runtime shadow identity, shared pool/lifecycle and full-frame parity remain open.
@@ -193,7 +198,8 @@ build/native/presentation-check private/game build/static-light
 # After the headless sanitizer build in README:
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
-  --expectations private/static-light/expected.json --report private/static-light-sanitize-report.json
+  --expectations private/migration/allied-disc/static-light/expected.json \
+  --report private/migration/allied-disc/static-light/sanitize-report.json
 ```
 
 The 145 synthetic checks, disc/export tests, 13 owned map/CLI checks, owned renderer
