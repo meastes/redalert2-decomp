@@ -5,6 +5,8 @@ Base Allied-disc GAME.EXE, embedded 1.08, image base 0x400000, SHA-256:
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 The original oracle checks that hash before addresses. Runtime original executable
 reads remain track data only; no original instructions execute in the game.
+[PROPS.md](PROPS.md) extends this checkpoint with ordinary props and raw SHP bodies;
+the omitted-prop and format-3-only limits below are historical.
 
 ## Result and provenance
 

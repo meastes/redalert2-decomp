@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[PROPS.md](PROPS.md) extends ordinary scenery to 565 map placements / 30 types,
+including 34 props and all 23 supplied ordinary prop images. Raw format-1 bodies
+retain their clipped-height phase separately from compressed format 3. The 808
+new complete surface results verify that boundary; actor occupation/ordering,
+lifecycle, visibility and whole-frame parity remain open.
+
 [TREE_TYPES.md](TREE_TYPES.md) extends healthy static scenery to all 28 supplied
 ordinary tree images and 531 placements. Strength defaults and complete theater
 reload decisions have 1,128 matching results; full registry/actor/occupation and

@@ -138,19 +138,19 @@ int main(int argc,char** argv) {
         if(++attempts>=180)break;
     }
     if(!covered)throw std::runtime_error("No original-map cliff occlusion fixture exercised");
-    if(a.treeImages.size()!=22||a.trees.size()!=531||a.treeImages.at("tree01").width!=155||a.treeImages.at("tree01").height!=155)throw std::runtime_error("Stock tree assets/map regression");
-    auto noTrees=a;noTrees.treeImages.clear();noTrees.trees.clear();
+    if(a.sceneryImages.size()!=30||a.scenery.size()!=565||a.sceneryImages.at("tree01").width!=155||a.sceneryImages.at("tree01").height!=155)throw std::runtime_error("Stock static terrain assets/map regression");
+    auto noTrees=a;noTrees.sceneryImages.clear();noTrees.scenery.clear();
     ra2::Renderer scenery(a,512,360),emptyScenery(noTrees,512,360);scenery.camera.zoom=emptyScenery.camera.zoom=2;
-    if(!scenery.centerTree(0)||emptyScenery.centerTree(0))throw std::runtime_error("Scenery camera inspection regression");
+    if(!scenery.centerScenery(0)||emptyScenery.centerScenery(0))throw std::runtime_error("Scenery camera inspection regression");
     emptyScenery.camera=scenery.camera;scenery.draw(sim);emptyScenery.draw(sim);
     const auto treesFrame=scenery.pixels;const auto sceneryTick=sim.tick;
-    if(!scenery.treePixels||!scenery.treeShadowPixels||treesFrame==emptyScenery.pixels)throw std::runtime_error("Tree image/shadow integration regression");
+    if(!scenery.sceneryPixels||!scenery.sceneryShadowPixels||treesFrame==emptyScenery.pixels)throw std::runtime_error("Tree image/shadow integration regression");
     scenery.draw(sim);scenery.setPlayerColor("Gold");scenery.draw(sim);
     if(scenery.pixels!=treesFrame||sim.tick!=sceneryTick)throw std::runtime_error("Static scenery cache/house separation regression");
     if(argc==3)scenery.writePpm(std::string(argv[2])+"-trees.ppm");
-    const auto tx=a.trees.front().x,ty=a.trees.front().y;const auto treeCoverage=scenery.treePixels;
+    const auto tx=a.scenery.front().x,ty=a.scenery.front().y;const auto treeCoverage=scenery.sceneryPixels;
     scenery.addLightDemo(tx,ty);scenery.draw(sim);
-    if(scenery.pixels==treesFrame||scenery.treePixels!=treeCoverage)throw std::runtime_error("Tree local light integration regression");
+    if(scenery.pixels==treesFrame||scenery.sceneryPixels!=treeCoverage)throw std::runtime_error("Tree local light integration regression");
     if(argc==3)scenery.writePpm(std::string(argv[2])+"-trees-lit.ppm");
     scenery.setLightActive(false);scenery.draw(sim);
     if(scenery.pixels!=treesFrame)throw std::runtime_error("Tree light deactivation did not restore static layer");
@@ -167,11 +167,30 @@ int main(int argc,char** argv) {
     // Every supplied map type gets a native inspection frame; original pixel
     // comparisons are separately performed by compare_terrain_types.py.
     std::set<std::string> checkedTypes;
-    for(std::size_t i=0;i<a.trees.size();++i)if(checkedTypes.insert(a.trees[i].type).second) {
-        scenery.centerTree(i);scenery.draw(sim);
-        if(!scenery.treePixels||!scenery.treeShadowPixels)throw std::runtime_error("Tree type inspection frame missing body/shadow");
+    for(std::size_t i=0;i<a.scenery.size();++i)if(checkedTypes.insert(a.scenery[i].type).second) {
+        scenery.centerScenery(i);scenery.draw(sim);
+        if(!scenery.sceneryPixels||!scenery.sceneryShadowPixels)throw std::runtime_error("Tree type inspection frame missing body/shadow");
     }
-    std::cout<<"Static trees: 531 owned map placements / 22 types; image/shadow, cache repeat, house separation, reversible local light and diagnostic unit occlusion: PASS (native integration only)\n";
+    if(!scenery.centerProp(0)||emptyScenery.centerProp(0))throw std::runtime_error("Prop-only camera inspection regression");
+    scenery.draw(sim);
+    if(!scenery.propPixels||!scenery.propShadowPixels)throw std::runtime_error("Prop inspection frame lacks body/shadow");
+    if(argc==3)scenery.writePpm(std::string(argv[2])+"-props.ppm");
+    // Isolate every owned ordinary prop, including raw signs absent from this
+    // map. This is native pipeline QA; compare_props.py checks original pixels.
+    for(const auto& id:ra2::stockStaticPropTypes()) {
+        auto prop=noTrees;
+        auto image=ra2::readShp(a.store.require(id+".tem"));
+        if(id>="sign03"&&id<="sign06"&&(image.frames[0].format!=1||image.frames[1].format!=3))
+            throw std::runtime_error("Owned raw sign profile regression");
+        prop.sceneryImages.emplace(id,std::move(image));prop.scenery.push_back({tx,ty,id});
+        ra2::Renderer inspect(prop,512,360);inspect.camera.zoom=2;inspect.centerProp(0);inspect.draw(sim);
+        if(!inspect.propPixels||!inspect.propShadowPixels)throw std::runtime_error("Isolated prop lacks body/shadow: "+id);
+        const auto frame=inspect.pixels;inspect.draw(sim);
+        if(inspect.pixels!=frame)throw std::runtime_error("Isolated static prop repeat changed: "+id);
+        if(argc==3&&id=="sign03")inspect.writePpm(std::string(argv[2])+"-sign03.ppm");
+    }
+    std::cout<<"Static scenery: 565 owned map placements / 30 types; 34 props, body/shadow, cache repeat, house separation, reversible local light and diagnostic unit occlusion: PASS (native integration only)\n";
+    std::cout<<"All 23 owned ordinary props, including four raw-body/RLE-shadow signs: isolated native rendering PASS\n";
     std::cout<<"Owned-data normal/VPL/RGB565, independent headings, shadows, player colors and terrain occlusion integration: PASS\n";
  } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
 }

@@ -56,7 +56,8 @@ public:
     std::vector<std::uint32_t> pixels;
     std::size_t terrainRejections=0,vehiclePixels=0;
     std::size_t shadowPixels=0;
-    std::size_t treePixels=0,treeShadowPixels=0; // Cached static viewport layer.
+    std::size_t sceneryPixels=0,sceneryShadowPixels=0; // Cached static viewport layer.
+    std::size_t propPixels=0,propShadowPixels=0; // Subset, for native inspection checks.
     std::size_t shadowBuilds=0,shadowHits=0;
     std::size_t voxelBuilds=0,voxelHits=0;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
@@ -73,7 +74,8 @@ public:
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);
-    bool centerTree(std::size_t index); // Host camera inspection of recorded scenery.
+    bool centerScenery(std::size_t index); // Host camera inspection of recorded scenery.
+    bool centerProp(std::size_t index); // Cycle the ordinary non-tree props only.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     bool hitTank(const Simulation& sim,double x,double y) const;
     void writePpm(const std::filesystem::path& path) const;

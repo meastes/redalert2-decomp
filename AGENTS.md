@@ -3,7 +3,7 @@
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
-docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/REFERENCES.md
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -139,4 +139,13 @@ and docs/HANDOFF.md before continuing.
   null result. Preserve ordered events/writes and per-image canvas dimensions.
   TEM/SNO/URB filename decisions are verified; runtime rendering is temperate only.
   Native registry/storage and case folding remain adapters; absent TREE29/30,
-  other props, animation, occupation, actor lifecycle and full-frame parity remain open.
+  animation, occupation, actor lifecycle and full-frame parity remain open.
+- Milestone 17 adds all 23 supplied ordinary static props and raw SHP format 1;
+  PROPS.md supersedes the ordinary-prop omission and format-3-only limit. The map
+  renders 565 placements / 30 types, including 34 props. SIGN03..06 have raw bodies
+  and RLE shadows. Preserve raw clipped-height depth phase versus compressed
+  crop-height phase, source-zero transparency and strict depth writes in both.
+  Stock traffic lights are static; do not infer animation from frame counts.
+  Keep alternate/animated TIBTRE01/02 omitted and formats 0/2 refused. T cycles
+  all scenery, P props, H tank (host controls). Occupation, scheduling/ordering,
+  lifecycle, visibility and full-frame parity remain open.

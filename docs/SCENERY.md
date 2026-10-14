@@ -12,6 +12,8 @@ animation, scenery actors, original occupation/pathfinding or whole-frame parity
 
 [TREE_TYPES.md](TREE_TYPES.md) extends this historical one-tree checkpoint to
 all supplied ordinary tree images and 531 map placements, preserving these kernels.
+[PROPS.md](PROPS.md) adds ordinary props and the separately recovered raw format-1
+depth phase; the format-3-only and omitted-prop limits below are historical.
 
 ## Result and references
 

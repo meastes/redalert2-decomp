@@ -20,6 +20,7 @@ int main(int argc,char** argv) {
         ra2::AssetStore store(root);std::vector<std::pair<std::string,ra2::Data>> files;
         std::vector<std::string> names{"isotem.pal","temperat.pal","rules.ini","art.ini","mp03t4.map"};
         for(int n=1;n<=28;++n){std::ostringstream name;name<<"tree"<<std::setw(2)<<std::setfill('0')<<n<<".tem";names.push_back(name.str());}
+        for(const auto& id:ra2::stockStaticPropTypes())names.push_back(id+".tem");
         for(const auto& name:names) {
             const auto path=std::filesystem::path(argv[3])/name;
             for(auto p=path;!p.empty();) {
@@ -60,7 +61,7 @@ int main(int argc,char** argv) {
             std::cout<<events.str();
         } else if(op=="P") {
             int frames,h,light;std::cin>>frames>>h>>light;
-            for(const auto& i:ra2::treeDrawInputs(frames,h,std::int16_t(light)))std::cout<<i.frame<<' '<<i.flags<<' '<<i.zAdjust<<' '<<i.gradient<<' '<<i.brightness<<' ';
+            for(const auto& i:ra2::staticTerrainDrawInputs(frames,h,std::int16_t(light)))std::cout<<i.frame<<' '<<i.flags<<' '<<i.zAdjust<<' '<<i.gradient<<' '<<i.brightness<<' ';
         } else if(op=="B"||op=="I"||op=="F") {
             std::string path;int w,h,frame,gradient,z,brightness,flags;ra2::PixelPoint at;ra2::PixelRect clip;
             std::cin>>path>>w>>h>>frame>>at.x>>at.y>>clip.x>>clip.y>>clip.width>>clip.height>>flags>>z>>gradient>>brightness;
@@ -75,9 +76,9 @@ int main(int argc,char** argv) {
                 palettes=ra2::lightPalette(render,ra2::readPalette(ra2::readFile(pal)),tint,shades,mask);
             }
             const auto image=ra2::readShp(ra2::readFile(path));
-            if(op=="F")for(const auto& input:ra2::treeDrawInputs(int(image.frames.size()),z,std::int16_t(brightness)))
-                ra2::blitTreeFrame(image,input,at,clip,palettes,w,h,colors,depth,alpha);
-            else ra2::blitTreeFrame(image,{frame,flags,z,gradient,brightness},at,clip,palettes,w,h,colors,depth,alpha);
+            if(op=="F")for(const auto& input:ra2::staticTerrainDrawInputs(int(image.frames.size()),z,std::int16_t(brightness)))
+                ra2::blitTerrainFrame(image,input,at,clip,palettes,w,h,colors,depth,alpha);
+            else ra2::blitTerrainFrame(image,{frame,flags,z,gradient,brightness},at,clip,palettes,w,h,colors,depth,alpha);
             std::cout<<hash(words(colors))<<' '<<hash(words(depth));
         } else if(op=="L") {
             std::string path;int shades;std::array<int,3> tint;std::cin>>path>>tint[0]>>tint[1]>>tint[2]>>shades;

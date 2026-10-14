@@ -8,6 +8,15 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 17 renders **565 ordinary scenery placements across 30 map types**:
+531 trees plus 34 signs, traffic lights, headstones and a pole. All **23 supplied
+ordinary prop images** are checked against original draws, including SIGN03..06
+raw bodies and compressed shadows. **808 new original/native results pass**,
+including complete color/depth surfaces with actual 27/53-row converters.
+Press **P** to inspect props, **T** for all scenery, **H** for the Rhino.
+Alternate/animated terrain, actor occupation/ordering/lifecycle and whole-frame
+parity remain open. See [prop and raw-SHP evidence](docs/PROPS.md).
+
 Milestone 16 renders **531 original trees across 22 map types**. All 28 supplied
 ordinary tree images have been checked against original draws. **1,128 new
 original/native results pass**, including complete theater-image reload decisions,
@@ -117,8 +126,9 @@ RA2_DATA_DIR="/absolute/path/to/owned/RA2" ./build/native/redalert2-native
 The default map is `mp03t4.map`, an original 80×85 temperate multiplayer map with
 13,515 cells. The prototype creates one demonstration Rhino near waypoint 0;
 it does not instantiate that map's match, houses, other units or triggers.
-Terrain and healthy static TREE01..28 images are visible. Other objects and overlays
-remain omitted. Original object/overlay locations, including the drawn trees,
+Terrain, healthy static TREE01..28 and ordinary prop images are visible. The eight
+alternate/animated Tiberium trees, other objects and overlays remain omitted.
+Original object/overlay locations, including drawn scenery,
 retain conservative route exclusions; original occupation/pathfinding is unrecovered.
 
 | Control | Action |
@@ -132,7 +142,7 @@ retain conservative route exclusions; original occupation/pathfinding is unrecov
 | S | Finish the active track using the original capped stop speed |
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
-| T | Cycle the camera through recorded static tree placements |
+| T / P | Cycle the camera through all ordinary scenery / props only |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | C | Cycle supplied rules.ini named color schemes; default DarkRed |
 | L | Toggle the one static light, if present; source updates require detail 2 |
@@ -182,7 +192,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–16 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–17 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -302,6 +312,8 @@ build/tools-env/bin/python tests/compare_scenery.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_props.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -394,6 +406,13 @@ combined calls execute both final shape draws. Full file-loader/actor lifecycle,
 ordering, visibility and whole-frame parity are excluded. Protected owned exports
 and identity-checked expectations stay under `private/terrain/`. See
 [SCENERY.md](docs/SCENERY.md) for clipping/depth rules and exact boundaries.
+The props suite extends that boundary to all 23 supplied ordinary props, including
+raw SHP bodies/shadows. Its 808 results compare complete Terrain and frame color/depth
+surfaces, with original 27/53-row converters and synthetic clipping/depth/light
+inputs. Actual raw spans execute; palettes/surfaces and healthy map/image/actor
+records are isolation fixtures. Original occupation, actor scheduling/lifecycle,
+file-loader ownership and whole-frame parity remain excluded. Exports/expectations
+stay under `private/props/`; see [PROPS.md](docs/PROPS.md).
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -449,6 +468,10 @@ build/tools-env/bin/python tests/compare_terrain_types.py \
   --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
   --expectations private/terrain-types/expected.json \
   --report private/terrain-types-sanitize-report.json
+build/tools-env/bin/python tests/compare_props.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/scenery-vectors \
+  --expectations private/props/expected.json \
+  --report private/props-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

@@ -5,12 +5,13 @@ namespace ra2 {
 struct ShpFrame {
     int x=0,y=0,width=0,height=0;
     Bytes pixels; // Exact cropped dimensions; no OpenRA export padding.
+    int format=3; // Keep raw (1) versus RLE (3): their clipped depth phases differ.
 };
 struct ShpImage {
     int width=0,height=0;
     std::vector<ShpFrame> frames;
 };
-// Bounded TS/RA2 format-3 scanlines, as used by the stock TREE01.
+// Bounded TS/RA2 raw format 1 and RLE format 3 frames.
 // Reference interpretation: OpenRA ShpTSLoader/RLEZerosCompression, GPLv3+.
 ShpImage readShp(const Data&);
 }

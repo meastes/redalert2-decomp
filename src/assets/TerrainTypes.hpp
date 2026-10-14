@@ -3,8 +3,10 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <vector>
 namespace ra2 {
 int terrainStrengthDefault(int current,int rulesTreeStrength);
+const std::vector<std::string>& stockStaticPropTypes();
 struct TerrainImageReload {std::string filename;bool releasePrevious=false;};
 // Exact-base theater reload decisions, with resource storage supplied by the host.
 // Only base Temperate/Snow/Urban ordinals; other theaters are not established.
