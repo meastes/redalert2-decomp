@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 movement family verified; milestone 19 retained
+# Handoff — supplied 1.006 presentation primitives verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,15 +7,16 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [DRIVE_1006.md](DRIVE_1006.md), [BASELINE_1006.md](BASELINE_1006.md),
+Read [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+[BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
 
 ## Current baseline transition
 
-**Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`) and bounded
-Drive/curves/timing/targeting migration.**
+**Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
+Drive/curves/timing/targeting (`5207979`) and lighting/palette/depth primitives.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -72,7 +73,24 @@ and the Drive/Ship duplicate track candidates are now resolved by actual
 RTTI/callers/descriptors plus the migrated executed suites. Effective original archive/loose-file precedence remains
 unverified. Existing prepared files and native runtime remain disc-only.
 
-Next migrate presentation/lifecycle profiles, re-run retained
+[PRESENTATION_1006.md](PRESENTATION_1006.md) records **8,568 fresh presentation
+primitive cases / 312,208 matching values per engine**, with both ASan/UBSan replays.
+Eight complete ranges / 615 instructions and nine data ranges/four referenced
+normal arrays have explicit inspected mappings. The native kernels are unchanged.
+568 callable roots per engine now audit caller return/ESP/registers, permitted
+writes and immutable inputs; 8,192 lookup blocks audit their stack-byte store.
+Full actor/ordered native-original write parity and unexecuted optimized palette
+branches are excluded. Patched opt-in applies only to the primitive suite;
+inherited raster/light/occupation/lifecycle constructors retain their disc default.
+
+Fresh expectations/receipts are in the profile-specific `presentation/` subfolders
+under `private/migration/`. Replays check sources/profile/render/VPL/expectation
+identities and refuse overwriting original receipts. Eight synthetic guards pass.
+Historical disc presentation evidence is preserved. The primitive runner explicitly
+retains disc render inputs, with fresh equality checks against consumed patched
+normal/math data. Prepared-file/runtime gates and asset precedence remain unchanged.
+
+Next migrate remaining rendering/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -137,7 +155,8 @@ build/tools-env/bin/python tests/compare_lifecycle.py --exe private/disc-allied/
 # After README's headless sanitizer build:
 build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
-  --expectations private/placement/expected.json --report private/lifecycle-sanitize-report.json
+  --expectations private/migration/disc-presentation-regressions/private/placement/expected.json \
+  --report private/migration/disc-presentation-regressions/private/lifecycle-sanitize-report.json
 python3 tools/audit_source.py
 build/tools-env/bin/python tests/test_facing_profiles.py
 build/tools-env/bin/python tools/verify_facing_mapping.py \
@@ -164,6 +183,17 @@ and zoom; [ / ] changes speed; C cycles colors; L toggles the source; Space paus
 Escape quits. Controls and direct routing remain host policies.
 
 ## Verification completed
+
+Current presentation checkpoint: 8,568 cases / 312,208 values freshly match each
+engine, and both ASan/UBSan replays pass. Build, native/import/preparation tests,
+owned light/scenery/profile tests and both 170-frame SDL regressions pass. Fresh
+disc regressions pass for raster (128 poses / 192 complete indexed buffers),
+17,510 map-light, 13,472 occupation and 3,868 lifecycle results. The latter three
+also pass sanitizer replay. Fresh regression evidence is under
+`private/migration/disc-presentation-regressions/`; older evidence is preserved.
+Historical occupation/lifecycle caches pin the older shared fixture; use the new
+expectation paths in README or freshly regenerate separate evidence when needed.
+Other unrerun suites remain historical evidence, not new source receipts.
 
 Current Drive checkpoint: 108,475 fresh comparisons per engine and patched
 ASan/UBSan replay pass. Seven new synthetic profile/cache/receipt guards pass. Build
@@ -220,7 +250,7 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 ## Next work
 
 **Next bounded slice: finish patched profile/data migration**, beginning with
-presentation/raster/composition/light/cache/scenery/occupation/lifecycle profiles,
+flat voxel poses/loader/raster, then composition/light/cache/scenery/occupation/lifecycle profiles,
 then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility

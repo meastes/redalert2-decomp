@@ -7,7 +7,8 @@ hash is `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`,
 identical to the privately copied Windows base engine. [BASELINE_1006.md](BASELINE_1006.md)
 records all outputs, virtual-host boundaries and 16,598 passing patched Facing
 comparisons. [DRIVE_1006.md](DRIVE_1006.md) adds 108,475 passing Drive/curves/
-timing/targeting comparisons per engine. Presentation/lifecycle profiles,
+timing/targeting comparisons per engine. [PRESENTATION_1006.md](PRESENTATION_1006.md)
+adds 8,568 lighting/palette/depth primitive cases per engine. Remaining rendering/lifecycle profiles,
 native asset/data promotion and YR materialization
 remain pending. No patched native-runtime support is claimed.
 
@@ -107,8 +108,9 @@ are `private/patch-inspection/ra2-1006.json` and `yr-1001.json`.
    fingerprints consistent with its executable profile. Promotion requires native
    integration regressions as well as the new original-routine evidence.
 
-The preferred base target hash is established above; **Facing and bounded Drive/curves/timing/targeting have migrated executed profiles**.
-Presentation/lifecycle and native data promotion remain pending. No new disc-address subsystem recovery should proceed
+The preferred base target hash is established above; **Facing, bounded Drive/curves/
+timing/targeting and presentation primitives have migrated executed profiles**.
+Remaining rendering/lifecycle and native data promotion are pending. No new disc-address subsystem recovery should proceed
 as a substitute for completing the remaining patched migration.
 Baseline materialization does not require a runnable game UI; integration observations
 do. Keep Windows launch troubleshooting separate from binary migration acceptance.
@@ -128,8 +130,9 @@ needed for static analysis or isolated original-routine tests.
 Milestones 1–19 remain specific to Allied-disc `game.exe`, embedded version `1.08`,
 SHA-256 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 Their evidence is neither invalidated nor silently reassigned by this preference.
-The existing app and presentation/lifecycle oracle gates still use that build; patch/expansion archive
-merging remains unimplemented. `./build.command`, `./run.command` and the README
+The existing app and unmigrated rendering/lifecycle oracles still use that build;
+the separately verified primitive suite has an explicit patched research profile.
+Patch/expansion archive merging remains unimplemented. `./build.command`, `./run.command` and the README
 disc-build regressions remain usable. No new gameplay behavior was added.
 
 The native app never executes original code. Its executable-read boundary remains

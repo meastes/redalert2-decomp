@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare recovered lighting, RGB565 palette, VPL lookup and depth primitives."""
 import argparse
-import hashlib
-import json
 import math
 import random
 import struct
@@ -11,7 +9,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 from original_presentation import PresentationOracle
-from compare_original import EXPECTED
+from presentation_evidence import prepare, identities, save, replay
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--exe',type=Path,required=True)
@@ -19,11 +17,14 @@ p.add_argument('--vpl',type=Path,help='Existing private VPL; otherwise export it
 p.add_argument('--data-dir',type=Path,default=Path('private/game'))
 p.add_argument('--render-data',type=Path,default=Path('private/derived/render-data.bin'))
 p.add_argument('--native',type=Path,default=Path('build/native/presentation-vectors'))
-p.add_argument('--report',type=Path,default=Path('private/presentation-report.json'))
-a=p.parse_args();o=PresentationOracle(a.exe);rng=random.Random(0x524135)
-if a.vpl is None:
-    a.vpl=Path('private/presentation/voxels.vpl')
-    subprocess.run([str(a.native),'--export-vpl',str(a.data_dir),str(a.vpl)],check=True)
+p.add_argument('--report',type=Path)
+p.add_argument('--expectations',type=Path,help='Identity-checked native replay of private original expectations')
+p.add_argument('--native-data-exe',type=Path,help='Explicit retained disc identity for data verification; required for patched research')
+a=p.parse_args();digest,profile,native_data,out=prepare(a)
+if a.expectations:
+    replay(a,digest,profile,native_data,out)
+    raise SystemExit(0)
+o=PresentationOracle(a.exe,allow_patched=True);rng=random.Random(0x524135)
 commands=[];expected=[];labels=[];groups=Counter()
 def case(command,value,group):
     commands.append(command);expected.append(value);labels.append(group+f' #{len(commands)}');groups[group]+=len(value)
@@ -50,8 +51,6 @@ for n in range(160):
     destination=[rng.randrange(65536) for _ in range(count)]
     depth=[(candidate+[-1,0,1,32000][i%4])&65535 for i in range(size)]
     case('Z '+' '.join(map(str,[candidate,count,size,start,*palette,*source,*destination,*depth])),o.span(candidate,palette,source,destination,depth,start),'depth outputs')
-out=Path('private/presentation');out.mkdir(parents=True,exist_ok=True)
-(out/'vectors.txt').write_text('\n'.join(commands)+'\n');(out/'expected.json').write_text(json.dumps({'commands':commands,'expected':expected,'labels':labels}))
 proc=subprocess.run([str(a.native),str(a.render_data),str(a.vpl)],input='\n'.join(commands)+'\n',text=True,capture_output=True,check=True)
 actual=[[int(v) for v in line.split()] for line in proc.stdout.splitlines()]
 if len(actual)!=len(expected):raise AssertionError('Output count mismatch')
@@ -59,6 +58,8 @@ for label,x,y in zip(labels,actual,expected):
     if x!=y:
         differences=[(i,xx,yy) for i,(xx,yy) in enumerate(zip(x,y)) if xx!=yy]
         raise AssertionError(f'{label}: lengths {len(x)}/{len(y)}, differences (index,native,original): {differences[:12]}')
-report={'executable_sha256':EXPECTED,'native_sha256':hashlib.sha256(a.native.read_bytes()).hexdigest(),'vpl_sha256':hashlib.sha256(vpl).hexdigest(),'render_data_sha256':hashlib.sha256(a.render_data.read_bytes()).hexdigest(),'cases':len(expected),'matched_values':sum(groups.values()),'groups':dict(groups),'seed':0x524135,'x87_control_word':'0x0e7f','original_instruction_bytes_changed':False,'fixture_services':[], 'scope':'Full normal shade kernels, LightConvert scalar RGB565 output with supplied palette/mask/tint, VPL lookup block, transparent depth span including circular buffer wrap. No original full-frame or rasterizer parity.'}
-a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(report,indent=2)+'\n')
+report={**identities(a,digest,profile,native_data),'cases':len(expected),'matched_values':sum(groups.values()),'groups':dict(groups),'seed':0x524135,'x87_control_word':'0x0e7f','original_instruction_bytes_changed':False,'fixture_services':[], 'scope':'Full normal shade kernels, LightConvert scalar RGB565 output with supplied palette/mask/tint, VPL lookup block, transparent depth span including circular buffer wrap. No original full-frame or rasterizer parity.',
+        'audited_callable_roots':o.audit_calls,'audited_lookup_blocks':o.audit_blocks,
+        'audit_scope':'Callable root return/ESP/callee-saved registers/caller stack beyond consumed arguments, bounded output/field/stack writes and immutable primitive inputs. Lookup block checks its single permitted stack-byte store and unchanged ESP. No ordered native/original write or full actor-arena comparison.'}
+save(a,out,commands,expected,labels,report)
 print(f'{len(expected):,} presentation cases / {sum(groups.values()):,} original/native values: PASS');print(dict(groups))
