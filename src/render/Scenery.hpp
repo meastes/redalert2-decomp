@@ -3,6 +3,12 @@
 #include "assets/Shp.hpp"
 #include "render/Composition.hpp"
 namespace ra2 {
+class GameAssets;
+struct TerrainLifeServices;
+// Native immutable map preparation; supplies ground/projection and map-load
+// policy to the recovered SDL-free ordinary lifecycle. No global scheduler.
+void prepareStaticScenery(GameAssets&);
+TerrainLifeServices staticSceneryServices(const GameAssets&);
 struct TerrainDrawInputs {int frame=0,flags=0,zAdjust=0,gradient=0,brightness=0;};
 // Healthy, nonanimated, ordinary terrain converter profile only.
 std::array<TerrainDrawInputs,2> staticTerrainDrawInputs(int frames,int heightInPixels,std::int16_t cellTerrainLight);

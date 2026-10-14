@@ -364,6 +364,29 @@ int main() {
     placement=footShadowPlacement({2147483647,-2147483647-1},{1,-1},true,1);
     require(placement&&placement->x==-2147483647-1&&placement->y==2147483647,"Foot screen location wraps at thirty-two bits");
     require(!footShadowPlacement({},{},false,1)&&!footShadowPlacement({},{},true,0)&&!footShadowPlacement({},{},true,2),"Foot requires locomotor and exact predicate byte one");
+    TerrainLifecycle terrainLife;
+    for(int x=49;x<=51;++x)for(int y=49;y<=51;++y)terrainLife.occupation.cells[{std::int16_t(x),std::int16_t(y)}]={};
+    terrainLife.occupation.members[0]={{12928,12928,0},{7,7},-1,{0,0,1}};
+    terrainLife.objects.actors[0]={{12928,12928,0},-1};terrainLife.actors[0]={};
+    TerrainLifeServices services;
+    services.groundHeight=[](auto){return 104;};services.placementAllowed=[](auto){return true;};
+    services.projectWorld=[](auto){return std::array<std::int32_t,2>{0,1499};};services.screenOrigin={2147483647,-2147483647-1};
+    bool refused=false;
+    try{terrainLife.unlimbo(0,{12928,12928,105},services);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&terrainLife.occupation.members.at(0).state.limbo==1&&terrainLife.objects.layers[2].count==0,
+            "elevated Terrain profile guard precedes lifecycle mutation");
+    require(terrainLife.unlimbo(0,{12928,12928,0},services)&&terrainLife.occupation.members.at(0).position.z==104,
+            "native lifecycle prepares grounded placement");
+    require(terrainLife.actors.at(0).screenX==0&&terrainLife.actors.at(0).screenY==1499,
+            "native projection service survives wrapped tactical origin stores");
+    terrainLife.occupation.members.at(0).position.z=105;
+    refused=false;
+    try{terrainLife.limbo(0,services);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&terrainLife.occupation.members.at(0).state.onMap==1&&terrainLife.objects.layers[2].count==1,
+            "nonground removal profile guard preserves prior registration");
+    terrainLife.occupation.members.at(0).position.z=104;
+    require(terrainLife.limbo(0,services)&&!terrainLife.limbo(0,services)&&terrainLife.objects.layers[2].count==0,
+            "native lifecycle unregisters without rebuilding layer storage");
     std::cout<<checks<<" synthetic regression checks: PASS\n";
  } catch(const std::exception& e) {std::cerr<<"FAIL: "<<e.what()<<"\n";return 1;}
 }

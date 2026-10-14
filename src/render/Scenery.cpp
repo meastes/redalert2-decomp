@@ -1,8 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Scenery.hpp"
+#include "assets/GameAssets.hpp"
 #include <algorithm>
 #include <stdexcept>
 namespace ra2 {
+TerrainLifeServices staticSceneryServices(const GameAssets& assets) {
+    const auto scale=worldHeightScale(assets.rasterData,assets.renderData);
+    TerrainLifeServices services;
+    services.groundHeight=[&assets](Coord p){
+        const auto point=terrainCellPoint(p);const auto* cell=assets.cell(point.x,point.y);
+        if(!cell)throw std::invalid_argument("Scenery height outside prepared map");
+        return cell->z*104;
+    };
+    services.placementAllowed=[](auto){return true;}; // Existing map placements only; loader policy.
+    services.projectWorld=[scale](Coord p){const auto screen=worldPixels(scale,p);return std::array<std::int32_t,2>{screen.x,screen.y};};
+    return services;
+}
+void prepareStaticScenery(GameAssets& assets){assets.prepareSceneryLifecycle(staticSceneryServices(assets));}
 std::array<TerrainDrawInputs,2> staticTerrainDrawInputs(int frames,int height,std::int16_t light) {
     if(frames!=2||height<-65536||height>65536)throw std::invalid_argument("Only healthy static two-frame terrain is recovered");
     return {{{0,0x4e00,-height-12,2,light},{frames/2,0x4e01,-height-3,0,1000}}};

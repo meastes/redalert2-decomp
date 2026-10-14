@@ -35,7 +35,11 @@ struct TerrainMember {
     int next=-1; // Native logical identity; original NextObject +0x30.
     TerrainMarkState state;
 };
-struct TerrainCellState {std::uint32_t flags=0;int head=-1,alternateHead=-1;};
+struct TerrainCellState {
+    std::uint32_t flags=0;int head=-1,alternateHead=-1;
+    std::uint8_t neighbors=0,overlayFrame=0;
+    std::int32_t overlay=-1;
+};
 struct TerrainOccupationEvent {char kind=' ';int id=0;std::int64_t value=0;};
 // Portable ordinary static Terrain cell membership. Map storage, successful
 // foundation assignment and redraw/visibility services remain host-owned.

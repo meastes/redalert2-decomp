@@ -159,6 +159,15 @@ generated game code was incorporated. The recomp/tooling references do not
 provide a stock occupation oracle; original scheduling/lifecycle and locomotor
 clearance remain outside the claim.
 
+Milestone 19 revisited the same pinned YRpp `ObjectClass.h`, `ObjectTypeClass.h`,
+`TerrainClass.h` and `DisplayClass.h` for Limbo/Unlimbo, GetYSort, LastLayer and
+Submit/Remove hypotheses. Exact-base complete lifecycle, layer/vector and projection
+routines verified ground adjustment, counter/order/failure decisions and capacity
+tails. [LIFECYCLE.md](LIFECYCLE.md) records 3,868 matching results, including the
+1,695-call whole-map sequence, ordered-write/arena/stack audits and supplied
+services. No unlicensed header/generated code was incorporated. Original global
+traversal, visibility, construction, heap ownership and clearance remain open.
+
 ## Recovery procedure
 
 1. Define a bounded question and inspect the relevant pinned reference material.

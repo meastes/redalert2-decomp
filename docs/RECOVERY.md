@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[LIFECYCLE.md](LIFECYCLE.md) adds complete ordinary Terrain/Object placement and
+removal with ground-layer registration/resize/search, neighbor counters and actual
+projection. Its 3,868 matching results include a 1,695-call whole-map sequence;
+ordered writes, capacity tails, arenas and caller stack/registers are checked.
+Native construction/storage/map-load policy and immutable-layer rebuilding remain
+supplied; global traversal, visibility, dynamic invalidation and clearance are open.
+
 [OCCUPATION.md](OCCUPATION.md) adds ordinary Terrain occupation, cell membership
 and complete Object/Terrain Mark decisions with 13,472 matching original/native
 results and ordered-write/arena/stack audits. All 565 supported map placements

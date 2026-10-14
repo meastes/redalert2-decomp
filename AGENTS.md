@@ -3,7 +3,7 @@
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,
-docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/REFERENCES.md
+docs/UNIT_LIGHTING.md, docs/VOXEL_CACHE.md, docs/SHADOW_KEYS.md, docs/SCENERY.md, docs/TREE_TYPES.md, docs/PROPS.md, docs/OCCUPATION.md, docs/LIFECYCLE.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -162,3 +162,16 @@ and docs/HANDOFF.md before continuing.
   services and construction/Unlimbo remain host boundaries. Keep conservative
   route exclusions: original locomotor clearance/pathfinding, global scheduling,
   lifecycle and full-frame parity remain open.
+- Milestone 19 recovers ordinary ground Terrain Unlimbo/Limbo and layer
+  registration/removal; LIFECYCLE.md supersedes direct Mark preparation and the
+  separate scenery sort. Preserve enable/loading gates, type adjustment's second
+  ground call, input-based neighbors, six projection stores and Limbo's counter/
+  bit-0x40 changes before rejection. Keep signed wrapped X+Y and stable ties,
+  candidate-first getters, capacity-tail copies, ordered growth/failure writes,
+  known-layer single removal and stale-layer duplicate cleanup. Prepare through
+  prepareStaticScenery before rendering; native construction/storage and loading=1
+  map preparation remain host boundaries. Keep ground-only guards, conservative
+  clearance and immutable-layer rebuilding. Cell placement permission, logic/
+  redraw/cleanup effects, actual heap ownership, dynamic invalidation, mixed actor
+  traversal/scheduling, visibility and whole-frame parity remain open. Veinhole
+  metadata tests do not enable veinhole gameplay. No removal UI is exposed.

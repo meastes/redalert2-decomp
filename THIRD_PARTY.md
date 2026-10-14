@@ -142,3 +142,9 @@ declarations for occupation, foundation and Mark vocabulary. No header, upstream
 generated output or original code was incorporated. Readable C++ and scoped
 original-routine tests were authored here; [OCCUPATION.md](docs/OCCUPATION.md)
 records the exact-base verification and host boundaries. No new dependency added.
+
+Milestone 19 consulted the same pinned YRpp Object/ObjectType/Terrain/Display
+declarations for lifecycle/layer hypotheses. Exact-base routines independently
+establish the readable C++ operations and differential evidence in
+[LIFECYCLE.md](docs/LIFECYCLE.md). No header code, generated output or original
+game code was incorporated; no new dependency was added.

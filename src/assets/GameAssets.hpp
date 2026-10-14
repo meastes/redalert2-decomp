@@ -7,7 +7,7 @@
 #include "assets/RasterData.hpp"
 #include "assets/Shp.hpp"
 #include "assets/TerrainTypes.hpp"
-#include "sim/TerrainOccupation.hpp"
+#include "sim/TerrainLifecycle.hpp"
 #include <set>
 #include <optional>
 
@@ -44,12 +44,13 @@ public:
     std::set<std::pair<int,int>> occupied;
     std::map<std::string,ShpImage> sceneryImages; // Verified healthy static trees/props only.
     std::vector<SceneryPlacement> scenery;
-    TerrainOccupationWorld sceneryOccupation; // Prepared healthy ordinary actors; SDL-free state.
+    TerrainLifecycle sceneryLifecycle; // Prepared healthy ordinary actors; SDL-free state.
     GameAssets(const std::filesystem::path& root,const std::string& mapFile,
                const std::filesystem::path& directionFile="private/derived/direction-data.bin",
                const std::filesystem::path& renderFile="private/derived/render-data.bin",
                const std::filesystem::path& rasterFile="private/derived/raster-data.bin");
     const MapCell* cell(int x,int y) const;
+    void prepareSceneryLifecycle(const TerrainLifeServices&);
     const TileImage& tile(const MapCell& c) const;
     bool clearCell(int x,int y,int z) const;
     std::pair<int,int> spawn() const;
