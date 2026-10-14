@@ -159,6 +159,9 @@ proprietary engine code, resources or disassembly are tracked or redistributed.
 [BASELINE_1006.md](docs/BASELINE_1006.md) records exact inputs/output and fixture
 boundaries. Authored Facing mapping/test code uses the existing pefile/Capstone/
 Unicorn tooling; no upstream code was copied or runtime dependency added.
+[DRIVE_1006.md](docs/DRIVE_1006.md) extends those authored research tools to bounded
+Drive/curves/timing/targeting profiles. Pinned testing/interface references supply
+hypotheses only; no upstream, YRpp header or generated game code was incorporated.
 
 **FunkyFr3sh/cnc-ddraw v7.1.0.0**, MIT license, is used only in a private Windows
 original-game observation copy, not linked or bundled with the native game.

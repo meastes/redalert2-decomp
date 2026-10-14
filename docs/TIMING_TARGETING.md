@@ -1,5 +1,9 @@
 # Milestone 3: skirmish pacing and destination bearings
 
+[DRIVE_1006.md](DRIVE_1006.md) records the separately hash-selected supplied RA2
+1.006 profile and fresh comparisons on both engines. This note retains its disc
+addresses/evidence; native prepared/runtime inputs remain disc-only.
+
 [CURVES.md](CURVES.md) supersedes the curved-track limitation below. The timing,
 bearing and target-lifetime boundaries documented here remain current.
 

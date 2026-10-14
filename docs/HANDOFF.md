@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 identity and Facing verified; milestone 19 retained
+# Handoff — supplied 1.006 movement family verified; milestone 19 retained
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,13 +7,15 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
+Read [DRIVE_1006.md](DRIVE_1006.md), [BASELINE_1006.md](BASELINE_1006.md),
+[LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
 
 ## Current baseline transition
 
-**Completed checkpoint: supplied RA2 1.006 materialization and Facing migration.**
+**Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`) and bounded
+Drive/curves/timing/targeting migration.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -36,14 +38,41 @@ for Facing only; its original EXPECTED import remains disc-only for every other
 oracle. Three synthetic profile/evidence guard tests pass. No runtime gate changed.
 Reports remain profile-specific; do not overwrite/relabel disc evidence.
 
+[DRIVE_1006.md](DRIVE_1006.md) records **108,475 additional fresh original/native
+comparisons on each engine**: 30,608 movement, 48,240 curves and 29,627 timing/
+targeting. With Facing, the migrated family has 125,073 comparisons per profile.
+22 complete instruction ranges / 5,571 instructions and Drive RTTI/interface slots
+are inspected; actual callers/descriptors distinguish Drive from similar Ship
+routines and duplicate tables. All six streams (269 points), transitions and
+selected bearing/sqrt/constants match byte-for-byte. Native algorithms are unchanged.
+
+Movement root calls now check return addresses, caller-owned stack beyond consumed
+arguments, ESP/callee-saved registers, fixture-edge canaries and original read-only
+image stores. Full actor arenas/ordered native-original writes are not compared
+by this suite. Flat-world/mission/admission fixtures and virtual time services
+retain their prior scope. Other oracles keep the disc-only default. The migrated
+CLI suites explicitly use the retained disc executable for native table inputs
+after fresh mapping/data verification; runtime/preparation gates remain unchanged.
+
+Fresh reports and expectations are under `private/migration/allied-disc/` and
+`private/migration/supplied-ra2-1006/`, each with `movement`, `curves` and
+`timing-targeting` subfolders. Original historical disc
+reports stay intact. Source/profile/data identities and expectation fingerprints
+guard sanitizer/native replay; fresh receipts and replay reports are separate.
+The successful mapping report is `private/patch-inspection/drive-1006-mapping.json`;
+`movement-discovery.json`, `movement-range-differences.json`,
+`movement-operand-mapping.json` and `movement-identity.txt` retain private leads
+and inspection. The mapping tool refuses output replacement; omit --output to
+recheck or choose a fresh private filename.
+
 All selected presentation candidates except rules.ini retain hashes (63/64).
 The 15 changed rules keys leave all HTNK/INGALITE fields, TreeStrength and
 ExtraUnitLight unchanged (68 checks). Numeric tables have byte-identical leads,
-but transition/track data has duplicate copies; identify callers and pointers
-before accepting either. Effective original archive/loose-file precedence remains
+and the Drive/Ship duplicate track candidates are now resolved by actual
+RTTI/callers/descriptors plus the migrated executed suites. Effective original archive/loose-file precedence remains
 unverified. Existing prepared files and native runtime remain disc-only.
 
-Next migrate Drive/targeting and presentation/lifecycle profiles, re-run retained
+Next migrate presentation/lifecycle profiles, re-run retained
 original suites, establish effective asset precedence, then run native patched
 integration before promotion. Milestone 20's ground traversal/eligibility follows.
 No new disc-address subsystem should substitute for that migration. YR 1.001
@@ -117,6 +146,10 @@ build/tools-env/bin/python tests/compare_original.py \
   --exe private/official-1006-probe/game.exe --report private/facing-1006-report.json
 ```
 
+For patched movement reproduction and sanitizer replay, use the explicit
+`--native-data-exe private/disc-allied/game.exe` commands in DRIVE_1006.md. The
+native data reader does not accept the patched engine yet.
+
 README retains the earlier owned-data/oracle/sanitizer commands. Original instructions
 execute only in research-only Unicorn tests using the authorized Mac JIT context;
 SDL tests use the Mac window server. Supplied files and hash-checked prepared data
@@ -132,10 +165,14 @@ Escape quits. Controls and direct routing remain host policies.
 
 ## Verification completed
 
-Current baseline checkpoint: build, 228 native synthetic checks, disc/preparation
-tests, owned light/scenery checks and both 170-frame SDL regressions pass on the
-retained disc inputs. The scoped patched/disc Facing runs and patched ASan/UBSan
-run above are fresh; other original suites were not rerun for this checkpoint.
+Current Drive checkpoint: 108,475 fresh comparisons per engine and patched
+ASan/UBSan replay pass. Seven new synthetic profile/cache/receipt guards pass. Build
+and the retained prototype checks pass: native synthetic/import/preparation tests, owned
+light/scenery checks and both 170-frame SDL regressions on disc inputs. The
+424-case disc composition oracle also passes because its flat-depth fixture uses
+the shared movement Oracle. The scoped patched/disc Facing runs and patched ASan/UBSan
+run remain tied to the `291e30b` checkpoint. Drive/curves/timing are freshly rerun
+on both engines for this change; other original suites remain earlier evidence.
 The milestone 19 evidence below remains specific to its disc hash.
 
 - **3,868 new original/native results**: 1,860 layer vectors, 559 complete type-ground
@@ -169,7 +206,8 @@ Earlier unchanged subsystem evidence remains in its notes: 125,073 movement/
 facing/timing/curve cases; 8,568 presentation cases / 312,208 values; 128 poses,
 192 indexed raster buffers, 424 composition, 9,812 shadow/color, 2,600 staging,
 17,510 map-light, 2,574 static-light, 3,257 unit-light, 4,730 lit-cache and 2,203
-shadow-key behavior cases. Those unrelated suites were not rerun for this change.
+shadow-key behavior cases. Composition was freshly rerun for the shared fixture;
+other unrelated suites were not rerun for this change.
 
 Exact original: Allied-disc GAME.EXE, embedded 1.08, SHA-256
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
@@ -181,8 +219,9 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 
 ## Next work
 
-**Next bounded slice: finish patched profile/data migration**, beginning with Drive/
-targeting, then presentation/lifecycle and original archive precedence. Ground-layer
+**Next bounded slice: finish patched profile/data migration**, beginning with
+presentation/raster/composition/light/cache/scenery/occupation/lifecycle profiles,
+then original archive precedence and consistent prepared inputs. Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
 state transitions, ties and skipped actors. Recover this boundary before mixing the

@@ -14,9 +14,11 @@ recorded hashes and modifications; they do not run inside the native app.
 
 The user supplied patches targeting **RA2 1.006 / YR 1.001** and prefers them for
 future recovery. The supplied RA2 patch has now been completely materialized:
-its engine exactly matches the privately copied Windows engine, and 16,598 patched
-Facing comparisons pass. Other profiles/data migration remain pending; the prepared
+its engine exactly matches the privately copied Windows engine. Facing plus bounded
+Drive/curves/timing/targeting pass **125,073 comparisons on each engine**.
+Presentation/lifecycle profiles and data promotion remain pending; the prepared
 prototype still uses its verified disc build. See [1.006 evidence and commands](docs/BASELINE_1006.md),
+[Drive migration and regression commands](docs/DRIVE_1006.md),
 [baseline transition](docs/PATCH_BASELINE.md) and
 [mike-gaming original-game research](docs/WINDOWS_TESTING.md).
 

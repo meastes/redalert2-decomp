@@ -10,7 +10,8 @@ project has been incorporated, and neither project was built or run here.
 October 14 baseline steering: [PATCH_BASELINE.md](PATCH_BASELINE.md) records a
 preferred RA2 1.006 / YR 1.001 basis. [BASELINE_1006.md](BASELINE_1006.md) now
 establishes the supplied base-patch engine and its first migrated Facing oracle;
-other profiles and runtime promotion remain pending. The user reports a no-CD
+DRIVE_1006.md adds bounded Drive/curves/timing/targeting migration. Presentation/
+lifecycle profiles and runtime promotion remain pending. The user reports a no-CD
 installation; its base engine exactly matches the supplied patch's output. The inspected
 upstream Steam/EA patch labels remain discovery leads, not evidence of equal
 binary content or stock provenance. Existing recovery retains its disc hash.
@@ -183,6 +184,14 @@ establish equal bytes or addresses. Independent complete Facing-range/operand
 inspection and 16,598 executed comparisons establish the scoped new profile;
 BASELINE_1006.md records mappings, fixtures and remaining migration. No upstream
 authored/generated code was incorporated and no address offset was assumed.
+
+Drive migration revisited pinned `docs/testing.md` and YRpp
+`DriveLocomotionClass.h` for interface/testing hypotheses. Independent exact-engine
+RTTI/vtable links distinguish Drive from similar Ship code and duplicate streams;
+22 instruction ranges and explicit table/pointer checks establish inspection
+evidence. [DRIVE_1006.md](DRIVE_1006.md) records 108,475 fresh executed comparisons
+per engine, audit limits and retained native data inputs. No upstream/header/
+generated code was incorporated; structural similarity alone is not branch parity.
 
 ## Recovery procedure
 

@@ -1,5 +1,9 @@
 # Milestone 4: ordinary curved tracks and changed orders
 
+[DRIVE_1006.md](DRIVE_1006.md) records the separately hash-selected supplied RA2
+1.006 profile and fresh comparisons on both engines. This note retains its disc
+addresses/evidence; native prepared/runtime inputs remain disc-only.
+
 October 10, 2026, Ivalice / Apple Silicon macOS. Baseline: milestone 3 commit
 `0e6eb78`. The oracle is the supplied Allied-disc base RA2 GAME.EXE, embedded
 version `1.08`, preferred image base `0x400000`, SHA-256:
