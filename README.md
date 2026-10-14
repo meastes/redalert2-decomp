@@ -8,13 +8,21 @@ turn its body/turret, and move across unobstructed level ground.
 Windows and Linux are design targets, not tested platforms. This is an engine
 reconstruction, not an OpenRA mod. No original executable runs inside the game.
 
+Milestone 12 separates **unit brightness from house colors**. The Rhino uses cell
+ambient plus rules ExtraUnitLight and its house's neutral-tint ColorScheme converter.
+**3,257 new original/native cases pass**, including every supplied named-color
+converter and 182 complete clipped color/depth surfaces. The stock spawn brightness
+is 1312, or 1491 near the demo light. Local source tint affects terrain separately.
+House creation/assignment, converter lifetime, visibility and full-frame parity remain open.
+See [unit and house lighting evidence](docs/UNIT_LIGHTING.md).
+
 Milestone 11 adds one stock invisible **INGALITE** source, immediate reversible
 activation/deactivation and original terrain converter decisions. **2,574 new
 original/native cases pass**, including source construction, cell visit order,
 all 13,515 map-cell records, 1,524 converter decisions and zero-intensity skips.
 Use `./run.command --light-demo` and press L. Stock sources require graphics
-detail 2; `--detail 1` demonstrates the recovered gate. Demo placement, actor/house
-association, fully visible alpha and redraw/cache ownership remain explicit adapters.
+detail 2; `--detail 1` demonstrates the recovered gate. Demo placement, full actor/house
+initialization, fully visible alpha and redraw/cache ownership remain explicit adapters.
 
 Milestone 10 replaces the direct map-light-to-alpha formula with original integer
 cell-light inputs and separate visibility alpha. **17,510 new original/native cases
@@ -44,7 +52,7 @@ headings and lookup-table camera rotations are preserved. Simulation retains its
 finer facing angles. Earlier **125,073** movement/timing comparisons and **8,568**
 presentation cases (312,208 values) still pass.
 General light actor lifecycle, fog, special/status depth branches, shadow actor selection,
-house palette choice, zoom/UI and cache lifetime remain adapters; this is not
+house initialization/assignment, zoom/UI and cache lifetime remain adapters; this is not
 whole-screen parity.
 Routing and controls remain bounded adapters too.
 See [static-source evidence](docs/STATIC_LIGHT.md),
@@ -144,7 +152,7 @@ build/tools-env/bin/python -m pip install cmake==4.4.4
 ```
 
 Initial setup installed only the project-local Python environment; the Homebrew
-libraries already existed. Milestones 5–11 add no dependencies. The generic CMake equivalent is:
+libraries already existed. Milestones 5–12 add no dependencies. The generic CMake equivalent is:
 
 ```sh
 cmake -S . -B build/native -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -253,6 +261,8 @@ build/tools-env/bin/python tests/compare_map_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
 build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --data-dir private/game
+build/tools-env/bin/python tests/compare_unit_light.py \
+  --exe private/disc-allied/game.exe --data-dir private/game
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -306,6 +316,13 @@ and deferred updates are excluded. Research copies/expectations stay ignored und
 `./test.command --data-dir ...` also runs 13 temporary map/CLI checks and SDL light
 toggles. The temporary maps/rules are outside the supplied installation and removed
 after the checks; native integration comparisons do not establish original pixels.
+The unit-light suite executes the actual rules numeric block, coordinate getter,
+ordinary brightness block/effects, house/scheme/blitter selection and complete
+ColorScheme/LightConvert reconstruction with successful heap and a warm original
+alpha registry. Its 3,257 cases include 182 complete color/depth surfaces and
+brightness above 2000. Actor/house records, the unnamed predicate, visibility and
+placement are fixtures; full Unit draw, house creation and lifetime are excluded.
+Research/expectations remain under `private/unit-light/`.
 The staging suite runs the complete indexed Convert constructor and surface
 blitters, the dirty-union block, complete assembled unit/staged-shadow surfaces,
 and the full shadow wrapper with recorded render/snapshot/cached-blit services.
@@ -347,6 +364,10 @@ build/tools-env/bin/python tests/compare_static_light.py \
   --exe private/disc-allied/game.exe --native build/sanitize/static-light-vectors \
   --expectations private/static-light/expected.json \
   --report private/static-light-sanitize-report.json
+build/tools-env/bin/python tests/compare_unit_light.py \
+  --exe private/disc-allied/game.exe --native build/sanitize/unit-light-vectors \
+  --expectations private/unit-light/expected.json \
+  --report private/unit-light-sanitize-report.json
 python3 tools/audit_source.py
 ```
 

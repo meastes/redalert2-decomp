@@ -40,6 +40,8 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     stagingPalette=readPalette(store.require("temperat.pal"));
     Ini rules(store.require("rules.ini").text());Ini art(store.require("art.ini").text());
+    if(rules.get("AudioVisual","ExtraUnitLight").empty())throw std::runtime_error("Explicit ExtraUnitLight required for ordinary unit lighting");
+    extraUnitLight=rules.number("AudioVisual","ExtraUnitLight");
     if(!rules.section("INGALITE").empty()) {
         for(const char* key:{"LightVisibility","LightIntensity","LightRedTint","LightGreenTint","LightBlueTint"})
             if(rules.get("INGALITE",key).empty())throw std::runtime_error("INGALITE requires explicit light settings");

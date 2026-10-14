@@ -5,6 +5,7 @@
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
 #include "render/StaticLight.hpp"
+#include "render/UnitLighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "render/Composition.hpp"
 #include "render/PlayerColor.hpp"
@@ -27,15 +28,17 @@ class Renderer {
     const GameAssets& assets_;
     std::vector<std::uint16_t> ground_,groundDepth_,groundAlpha_,colors_,depth_,alpha_;
     Bytes vehicleCoverage_;
-    std::map<std::array<int,3>,std::vector<Palette16>> terrainPalettes_,unitPalettes_;
-    Palette playerPalette_{};
+    std::map<std::array<int,3>,std::vector<Palette16>> terrainPalettes_;
+    std::vector<UnitLightConverter> houseConverters_;
+    std::size_t houseScheme_=0;
+    int extraUnitLight_=0;
     MapLightSettings lightSettings_;
     std::vector<CellLight> mapLights_;
     std::optional<LightSource> staticLight_;
     int detail_=2;
     std::size_t lightUpdates_=0;
     void installStaticLight(int x,int y);
-    const std::vector<Palette16>& palettes(std::array<int,3> tint,bool unit);
+    const std::vector<Palette16>& terrainPalettes(std::array<int,3> tint);
     Camera previous_{};
     bool valid_=false;
     PartRasterCache body_,turret_,barrel_;
@@ -66,6 +69,8 @@ public:
     void setPlayerColor(const std::string&);
     const std::string& playerColor() const {return playerColor_;}
     const CellLight& lightingAt(const MapCell&) const;
+    int unitBrightnessAt(const MapCell&) const;
+    const UnitLightConverter& unitConverter() const {return houseUnitConverter(houseConverters_,houseScheme_);}
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);

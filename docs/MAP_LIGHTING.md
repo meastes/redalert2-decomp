@@ -1,5 +1,9 @@
 # Milestone 10: ordinary map-light inputs
 
+[UNIT_LIGHTING.md](UNIT_LIGHTING.md) supersedes the historical unit cell/house
+lighting adapter with verified ordinary brightness and house-converter selection.
+House initialization/lifetime and full actor/full-frame parity remain open.
+
 [STATIC_LIGHT.md](STATIC_LIGHT.md) extends this historical milestone with one
 static source, immediate updates and terrain converter decisions. It also verifies
 that the earlier unknown gate is graphics detail, not a timer.

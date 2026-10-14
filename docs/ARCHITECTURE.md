@@ -55,7 +55,11 @@ from visibility alpha. Milestone 11 adds one static INGALITE source, immediate
 affected-cell updates and detail-quantized terrain converter inputs. Renderer owns
 that bounded source and cell/palette storage; host placement and terrain invalidation
 are adapters, not simulation or original actor lifecycle. STATIC_LIGHT.md defines
-the original routine/fixture boundary. General lighting/fog and house assignment remain open.
+the original routine/fixture boundary. Milestone 12 separates ordinary unit ambient
+plus rules extra from the house converter, using neutral tint and its affected-index
+mask. UnitLighting.cpp owns those portable inputs and registry selection;
+UNIT_LIGHTING.md defines the verified scope. General lighting/fog, full house
+initialization/assignment and converter lifetime remain open.
 
 This is a movement and asset pipeline prototype, not a complete match. Paths,
 combat, economy, AI, missions, multiplayer, saves and Yuri's Revenge are deferred.

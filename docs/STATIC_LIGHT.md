@@ -1,5 +1,9 @@
 # Milestone 11: one static light source
 
+[UNIT_LIGHTING.md](UNIT_LIGHTING.md) supersedes the historical unit cell/house
+lighting adapter with verified ordinary brightness and house-converter selection.
+House initialization/lifetime and full actor/full-frame parity remain open.
+
 October 12, 2026. Baseline: `8fd8981` (committed milestone 10). Tested on Ivalice,
 Apple Silicon macOS. The Allied-disc base GAME.EXE is embedded version `1.08`,
 image base `0x400000`, SHA-256:

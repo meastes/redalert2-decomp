@@ -1,49 +1,53 @@
-# Handoff — milestone 11: one static light source
+# Handoff — milestone 12: ordinary unit and house lighting
 
-October 12, 2026. Ivalice / Apple Silicon macOS. Project:
+October 14, 2026. Ivalice / Apple Silicon macOS. Project:
 `/Volumes/Lesalia/Code/redalert2-native`.
-Milestone 10 is committed as **8fd8981 — Recover ordinary map-light inputs and separate visibility alpha**.
-Milestone 11 is the verified static-source checkpoint recorded by this commit.
-Read [STATIC_LIGHT.md](STATIC_LIGHT.md), [MAP_LIGHTING.md](MAP_LIGHTING.md),
-[STAGING.md](STAGING.md), [SHADOW_COLOR.md](SHADOW_COLOR.md),
-[COMPOSITION.md](COMPOSITION.md), [RASTER.md](RASTER.md),
-[PRESENTATION.md](PRESENTATION.md), [CURVES.md](CURVES.md),
+Milestone 11 is committed as **219a3e2 — Recover one static light source and terrain converter decisions**.
+Milestone 12 is the verified unit/house-lighting checkpoint recorded by this commit.
+The active full-game goal remains incomplete; continue in bounded, verified milestones.
+
+Read [UNIT_LIGHTING.md](UNIT_LIGHTING.md), [STATIC_LIGHT.md](STATIC_LIGHT.md),
+[MAP_LIGHTING.md](MAP_LIGHTING.md), [STAGING.md](STAGING.md),
+[SHADOW_COLOR.md](SHADOW_COLOR.md), [COMPOSITION.md](COMPOSITION.md),
+[RASTER.md](RASTER.md), [PRESENTATION.md](PRESENTATION.md), [CURVES.md](CURVES.md),
 [MOVEMENT.md](MOVEMENT.md), [TIMING_TARGETING.md](TIMING_TARGETING.md),
 [RECOVERY.md](RECOVERY.md) and [REFERENCES.md](REFERENCES.md) before continuing.
 
 ## What works
 
 The arm64 prototype loads the original map and Rhino, supports selection,
-independent body/turret turns, ordinary drive curves, waypoints and changed orders,
-and uses recovered skirmish pacing. Indexed staging, player-color ramps, column
-shadows and bounded shadow-cache decisions remain active. Simulation is unchanged
-and SDL-free. The runtime never executes original instructions.
+independent body/turret turns, ordinary curved movement, waypoints and changed
+orders, and uses recovered skirmish pacing. Indexed staging, player ramps,
+column shadows, bounded shadow-cache decisions and one stock invisible INGALITE
+remain active. Simulation is unchanged and SDL-free. Runtime never executes
+original instructions; hash-checked GAME.EXE reads remain track data only.
 
-One healthy stock invisible **INGALITE** is now supported, either from Structures
-or through `--light-demo`. L toggles it immediately. Type conversion preserves
-`value * 1000 + 0.1` followed by truncation; stock radius/intensity/RGB become
-**5000 / 200 / (50,50,10)**. The original building block skips zero integer intensity.
-The source starts inactive, and activation/deactivation are idempotent.
+The ordinary unit now samples signed cell ambient, adds rules ExtraUnitLight and
+selects the house ColorScheme converter separately. The old normalized terrain
+brightness / local tint / all-entry unit palette adapter is removed. Stock
+ExtraUnitLight=.2 quantizes to 200 without the static-type +0.1 bias. Spawn unit
+brightness is **1312**, or **1491** near the active demo light. Ordinary house
+converters use neutral RGB, 53 rows and exclude palette indices 240–254 from tint
+scaling. Brightness above 2000 saturates its alpha lookup bin at 254.
 
-The source gate is **graphics detail**, resolving milestone 10's unknown counter
-semantics. Its constructor threshold and original options default are both **2**.
-`--detail 0..2` defaults to 2; lower detail allows an active source but prevents its
-contribution. A source at (35,86), Z=416, visits **1,201 cells** in original Y-major
-order using table sqrt/truncation, without a squared-radius prefilter. Existing
-cell arithmetic retains its separate squared-distance check.
+UnitLighting.cpp models location-to-cell division, brightness/wrapping, the
+unnamed cell flag/predicate branch, effects threshold, portable registry selection
+and complete unit palette construction. Runtime uses a healthy zero-flag profile;
+it does not instantiate those tested status branches. The single logical house
+uses the named color selected by CLI/C. Original house IDs, creation, paired
+one-row/53-row scheme registry and converter lifetime remain outside the claim.
 
-Terrain converters now use recovered neutral lookup, detail tint masks and
-27/53-row selection. At detail 2 the map tint (1000,1000,860) quantizes to
-(992,992,832). This changes terrain colors even without a source. Unit current-cell
-lighting remains applied through an explicit 53-row actor/house adapter.
+One healthy stock invisible INGALITE remains supported from Structures or
+`--light-demo`. L toggles it immediately, with detail threshold 2 and idempotent
+transitions. Stock radius/intensity/RGB are 5000/200/(50,50,10); zero integer
+intensity skips creation. Demo source at (35,86), Z=416, visits 1,201 cells.
+Terrain uses recovered detail tint quantization and 27/53-row decisions.
 
-Demo placement, map health/location parsing, initial activation, elevation-derived
-actor Z, conservative structure route exclusions and L control are host adapters.
-A placed structure can move the demonstration spawn because it enters those exclusions.
-Whole-terrain invalidation and native palette ownership are adapters. Fully visible
-alpha stays 127. Deferred source updates, destruction, power/house lifecycle,
-complete converter construction/lifetime, original fog and whole-frame parity are open.
-Other emitters, multiple emitters and map emitter-type overrides are refused.
+Demo placement/initial activation, actor Z, conservative route exclusions,
+whole-terrain invalidation, converter storage, fixed visibility alpha 127,
+zoom/control/UI and full actor/cache integration remain adapters. Deferred source
+updates, health/power/destruction, weather, bridges/status depth and fog are open.
+Multiple/other emitters and emitter-type map overrides remain refused.
 
 ## Build, run and test
 
@@ -53,89 +57,87 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ./run.command --light-demo
 ./run.command --light-demo --detail 1
 ./test.command --data-dir "$PWD/private/game"
-build/tools-env/bin/python tests/compare_static_light.py --exe private/disc-allied/game.exe
-build/native/presentation-check private/game build/static-light
+build/tools-env/bin/python tests/compare_unit_light.py --exe private/disc-allied/game.exe
+build/native/presentation-check private/game build/unit-light
 ./run.command --light-demo --speed 3 --timing-smoke-test
 python3 tools/audit_source.py
 ```
 
-Existing controls remain temporary: left-click selects; right-click routes;
-Ctrl-right-click appends; Shift-right-click/A/D aims; Q/E turns; S finishes the
-active track at capped stop speed; H centers, R resets only the tank, arrows/wheel
-pan/zoom, [ / ] changes speed, C cycles player colors, Space pauses and Escape quits.
-L toggles the source if present. Direct routing/clearance and UI remain adapters.
+Left-click selects; right-click routes; Ctrl-right-click appends; Shift-right-click
+or A/D aims; Q/E turns; S finishes the active track at capped stop speed; H centers;
+R resets the tank; arrows/wheel pan/zoom; [ / ] changes speed; C cycles colors;
+L toggles the source; Space pauses; Escape quits. Routing/clearance and controls
+remain temporary host policies. README contains all retained oracle/sanitizer commands.
 
-Owned data and three hash-checked prepared data files already exist locally.
-No dependency or preparation file was added. Runtime GAME.EXE reads remain track
-data only. A fresh checkout needs legitimate supplied files and README import/
-preparation steps. Development binaries link Homebrew libraries; they are not
-self-contained bundles. Only Apple Silicon macOS is tested; Windows remains deferred.
+Owned data and three prepared hash-checked data files already exist here. No new
+dependency or preparation file is added. A fresh checkout requires legitimate
+supplied files and README import/preparation steps. Development binaries link
+Homebrew libraries and are not self-contained bundles. Only Apple Silicon macOS
+is tested; Windows host setup remains deferred.
 
 ## Verification completed
 
-- **2,574 new original/native cases** match: 779 type numeric blocks, 1,524 complete
-  terrain factory decisions, 128 source constructors, 128 immediate updates,
-  one owned type, three stock building blocks, three zero-intensity building skips,
-  three complete-map updates and five numeric repeatability regressions.
-  Complete-map cases hash every **13,515 cell numeric records** and visit order.
-- Complete source construction/activation/deactivation/update, actual map lookup,
-  sqrt, cell calculation and numeric installation execute unchanged original
-  instructions. Map/cell pointers and a flat-height getter are fixtures. Cell
-  converter creation returns null; redraw notification is recorded. Factory tests
-  separately use an existing neutral pool, successful allocator and constructor
-  recorder. Building tests execute real 1x1 coordinate/foundation helpers with
-  explicit actor/type fields. INI parsing and whole actors are excluded.
-- Translation-cache invalidation/stop checks protect isolated original numeric
-  loads after sqrt/source calls. No original instruction bytes are patched.
+- **3,257 new original/native cases** match: 1,545 rules numeric conversions,
+  256 actor cell-coordinate getters, 630 ordinary brightness/effects, 512 house
+  converter/blitter selections, one stock extra value, 19 complete ColorScheme
+  converter tables, 109 all-alpha brightness cases, 182 complete color/depth
+  surfaces (54 positions across the source radius), and three numeric repeats.
+- Actual loader block, complete coordinate getter, ordinary Unit brightness block,
+  actual map lookup, complete effects helper, final house lookup and actual
+  blitter selection execute unchanged original instructions. Explicit actor/type/
+  house/map-pointer records and the unnamed virtual predicate are fixtures.
+- Palette tests execute complete scheme recreation, copy/ramp, LightConvert,
+  blitter construction and scalar update, with successful heap/free/registry
+  fixtures and a warm alpha map generated by original code. Combined cases run
+  original cell lighting and complete final surface copy with supplied placement,
+  visibility/source/depth inputs. Full Unit draw, initial house/ColorScheme creation,
+  failure/destruction/lifetime and full actor-arena/ordered-write audits are excluded.
 - Every retained original suite was rerun and passes: **125,073 movement/facing/
   timing/curve comparisons**, **8,568 presentation cases / 312,208 values**, 128
-  poses, 192 matrix products, 192 lighting setups, 192 indexed section buffers,
+  poses, 192 matrix products, 192 lighting setups, 192 indexed buffers,
   **424 composition**, **9,812 shadow/color**, **2,600 staging/cache behavior cases**
-  (2,603 protocol results), and **17,510 map-light cases**.
-- **145 synthetic checks**, two disc-reader tests, eight preparation/export tests
-  and **13 owned map/CLI checks** pass. Temporary maps/rules remain in ignored
-  build fixtures outside the supplied installation and are removed after the checks.
-- Owned renderer checks verify reversible complete native frames, stable vehicle
-  coverage/simulation/shadow cache, low-detail gate, zero intensity and placed/demo
-  renderer equivalence. Cliff fixture remains **678/1,033** visible tank pixels.
-- Both **170-frame SDL input regressions**, including light toggles, pass.
-  An additional 170-frame light/control regression at detail 1 also passes.
-  Real-clock speed 3 with a light produced **21 updates in 1,002 ms**.
-- **ASan/UBSan** headless/owned-data checks and all 2,574 cached source expectations
-  pass; retained 17,510 map-light expectations pass with the renamed native gate.
-- Source audit, Python syntax, Markdown links and diff checks pass. The executable
-  is Mach-O arm64. Light-on/off PNG previews were visually inspected as integration QA.
+  (2,603 protocol results), **17,510 map-light**, and **2,574 static-light** cases.
+- **156 synthetic checks**, two disc-reader tests, eight preparation/export tests,
+  13 owned map/CLI checks and owned renderer checks pass. Palette identity stays
+  stable through source toggles/radius crossings and map-tint changes. Complete
+  light-off frames restore; coverage/simulation/shadow reuse remain stable.
+  Cliff fixture remains **678/1,033** visible tank pixels at (51,72), elevation 4.
+- Both **170-frame SDL input regressions**, with and without light-demo, pass.
+  Real-clock speed 3 with the light produced **19 updates in 1,003 ms** during
+  concurrent regression work. This measures this Mac prototype, not original FPS.
+- **ASan/UBSan** synthetic/owned renderer checks and all 3,257 unit-light cached
+  expectations pass; retained staging, map-light and static-light expectations
+  also pass in the instrumented runners. No new sanitizer diagnostic was emitted.
+- Source audit, Python syntax, local Markdown links and diff checks pass.
+  Application is Mach-O arm64. Updated light-on/off previews were inspected as
+  native integration QA. No original-game capture or whole-frame parity is claimed.
 
-Exact original oracle: Allied-disc GAME.EXE, embedded 1.08, SHA-256:
+Exact original: Allied-disc GAME.EXE, embedded 1.08, SHA-256:
 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
-No original-game recording, full actor-arena/ordered-write audit or whole-frame
-comparison has been made.
 
-Reports: private/static-light-report.json and private/static-light-sanitize-report.json.
-Original expectations/owned inputs: private/static-light/; probes/disassembly: private/lights/.
-Native previews: build/static-light-light-on.png, build/static-light-light-off.png,
-and build/static-light-{tank,dim,blue,cliff}.ppm. All are ignored. Reports pin original,
-native, data and input identities; cached replay also pins the expectations file.
-The sanitizer build/replay and retained oracle commands are in README.
+Reports: private/unit-light-report.json and private/unit-light-sanitize-report.json.
+Original expectations, input exports, probes/disassembly and retained regression
+logs: private/unit-light/. Native previews: build/unit-light-light-{on,off}.png
+and build/unit-light-{tank,dim,blue,cliff}.ppm. All are ignored. Reports pin
+original/native/table/owned-input/oracle-source identities; replay also pins the
+expectations file. No original instruction bytes are patched.
 
-## Boundaries and next work
+## Next work
 
-Pinned redalert2-recomp material supplied no static-source formula. YRpp headers
-supplied naming hypotheses; base source/detail/placement/terrain decisions were
-independently verified. No upstream/generated code was incorporated or runtime
-adopted. No proprietary content is tracked or shipped. Source discs/installations
+**Next bounded slice: actor voxel cache-key construction and invalidation.**
+Consult the pinned voxel/cache references, locate corresponding exact-base callers,
+then compare actor/type/locomotor key and dispatch decisions with isolated fixtures.
+Trace body/turret heading, animation and type contributions before replacing the
+native per-part matrix/frame cache or expanding shared shadow identity/lifetime.
+Preserve the movement, unit/house, source/cell, raster, staging and shadow oracles.
+UNIT_LIGHTING.md records exact future Windows fields/frames to measure.
+
+Public references supplied hypotheses only; no upstream/generated code or runtime
+was incorporated. No proprietary content is tracked/shipped. Source discs/install
 and outpost2-native remain untouched. No Xcode license/global tool change, Windows
-host setup, public release or publication occurred.
+setup, public release or publication occurred.
 
-**Recommended next bounded slice: Rhino cell-to-house converter association.**
-Recover which converter the original healthy actor selects and how its inputs/cache
-invalidate when crossing this light's radius. Use a bounded actor/type/house fixture,
-preserve existing source/cell/pixel oracles, and retain fixed visibility. Do not
-assume our current-cell-to-player-palette adapter is the original call path.
-STATIC_LIGHT.md specifies exact future Windows fields/frames to measure.
-
-Full shadow keys/invalidation/sharing, global compressed-pool lifetime, actor
-staging, player-house ownership, fog, general dynamic lighting, status/ramp depth,
-scenery, animated poses and full match ordering remain open. General pathfinding,
-combat, economy, AI, campaigns, multiplayer, audio, original saves and Yuri's Revenge
-remain deferred to subsequent milestones.
+Full shared cache/pool allocation/eviction, actor ordering, house creation, fog,
+general lighting, scenery, animated poses, pathfinding, combat, economy, AI,
+campaigns, multiplayer, audio, original saves and Yuri's Revenge remain subsequent
+work. This milestone is a verified checkpoint, not completion of the full game.
