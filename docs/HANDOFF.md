@@ -1,4 +1,39 @@
-# Handoff — moving Rhino/scenery crossing delivered locally
+# Handoff — ordinary Unit DrawIt caller and nested gate verified
+
+October 15, 2026. [UNIT_DRAW_CALLER_1006.md](UNIT_DRAW_CALLER_1006.md) adds **9,167
+fresh original/native cases**, normal/sanitizer replays, 12 complete ranges / 892
+instructions and 9,168 root audits. This is a prerequisite checkpoint after
+`49df1e2`, not a completed new observable milestone. Runtime remains at milestone
+20; the new caller is not wired into Renderer.
+
+The full ordinary root executes with actual coordinate/map/height-wrapper/screen-
+registration code, and 1,024 cases nest the actual Unit/Object gate around it.
+Layer/ground/predicates/alternate selection/resource lookup/final draws/Foot
+decoration are explicit read-only services. Preserve signed byte offset, distinct
+add-14 and Foot points, layer exactly 5 exit, inclusive registry margins, actor/X/Y/
+count write order, separate cell lookups, wrapping brightness, low-byte predicates,
+secondary exactly 0xFF, missing-model rules and unconditional type restoration.
+Selected ordinary state is a fixture domain, not recovered complete construction.
+
+Current receipts: `private/unit-draw-1006/caller-v3/`. Earlier isolated caller/
+contains its accepted 8,143-case profile. The first nested attempt rejected a missing
+original type-leaf trace event; the hook was corrected from inspected instructions
+without changing native behavior. No accepted receipt was saved for that attempt.
+The final fresh CLI took 2.67 s (2.102 s generation / 0.184 s native). Both replays,
+normal/sanitizer CTest, all 216 Python tests and source/diff checks pass. The actual
+existing SDL crossing also passes (2.41 s); it demonstrates unchanged runtime,
+not integration of the new kernel. Other milestone 20 evidence remains unchanged.
+The recovery note records builds, failed-attempt accounting and full boundaries.
+
+**Continue the same healthy Rhino drawing delivery.** Verify actual supported
+constructor/type metadata and actor/house visibility associations, then execute
+ordinary voxel child dispatch and wire this caller into the existing gate. Keep
+the reproducible moving crossing/current-cell light scenario and scoped original
+evidence. Full children, Foot decoration, outer frame scheduling, construction/
+ownership, inverse camera and fog/UI remain open. No extra worker or Windows action
+is needed. The full game/YR goal stays active and incomplete.
+
+# Earlier handoff — moving Rhino/scenery crossing delivered locally
 
 October 14, 2026. [CROSSING_1006.md](CROSSING_1006.md) completes the bounded
 milestone 20 integration after `b1ae7e7`. Patched runtime draws the Rhino through
