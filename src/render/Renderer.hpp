@@ -15,6 +15,8 @@
 #include "render/VoxelCache.hpp"
 #include "render/Scenery.hpp"
 #include "render/StaticTerrainTraversal.hpp"
+#include "render/DynamicTraversal.hpp"
+#include "render/UnitVisibility.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -40,6 +42,7 @@ class Renderer {
     Camera previous_{};
     bool valid_=false;
     std::map<int,TerrainMarkState> sceneryDrawStates_;
+    TerrainMarkState unitDrawState_{1,1,0}; // Healthy one-actor host lifetime.
     VoxelCache body_,turret_,barrel_;
     UnitStaging staging_;
     IndexRemap stagingRemap_{};
@@ -47,8 +50,10 @@ class Renderer {
     std::string playerColor_;
     void terrain();
     const RasterFrame& prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache);
-    void vehicle(const Simulation& sim);
-    void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache);
+    void vehicle(const Simulation& sim,PixelPoint at,PixelRect clip);
+    void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip);
+    void drawVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
+    void drawDynamic(const Simulation&,bool shadows,bool shadowCache,bool voxelCache);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
     PixelPoint viewportOrigin() const;
@@ -62,6 +67,9 @@ public:
     std::size_t propPixels=0,propShadowPixels=0; // Subset, for native inspection checks.
     std::size_t shadowBuilds=0,shadowHits=0;
     std::size_t voxelBuilds=0,voxelHits=0;
+    // Per-display integration telemetry, not original actor ownership/scheduling.
+    std::size_t dynamicClears=0,footQueries=0,unitDrawCalls=0,extrasCalls=0;
+    bool unitVisible=false;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
     void addLightDemo(int x,int y); // explicit host placement of stock invisible light
     std::size_t setLightActive(bool active);

@@ -15,7 +15,7 @@ docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
-docs/STATIC_REDRAW_1006.md and docs/HANDOFF.md
+docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -250,6 +250,19 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- CROSSING_1006.md delivers the bounded moving Rhino/scenery integration on the
+  patched profile. Preserve static reverse and dynamic forward passes; final
+  native Unit composition runs inside the recovered ordinary gate. Healthy
+  field/layer inputs, analytic inverse camera, fully visible projection, force=1
+  and full static restoration are explicit host policies. Foot uses the committed
+  Drive head, preserving its zero sentinel. 45,451 identity-checked original
+  traversal/redraw results replay per build; no fresh original execution is
+  claimed. Actual SDL crossing and 170-frame regressions on both datasets pass.
+  79 native crossing samples / 78 updates, occlusion, fresh final/no trail,
+  offscreen and partial clipping/cache bypass checks are integration evidence.
+  Complete Unit DrawIt, outer frame scheduling and actor ownership remain open;
+  earlier unused/incomplete labels below describe their checkpoint dates.
 
 - TERRAIN_VISIBILITY_1006.md is a focused prerequisite checkpoint: nine complete
   patched ranges / 425 instructions, 9,364 fresh original/native bounds/eligibility

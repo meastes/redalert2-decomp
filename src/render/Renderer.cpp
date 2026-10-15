@@ -2,6 +2,7 @@
 #include "render/Renderer.hpp"
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
+#include "sim/FootCoordinates.hpp"
 #include "assets/PreparedData.hpp"
 #include <algorithm>
 #include <cmath>
@@ -183,22 +184,21 @@ const RasterFrame& Renderer::prepareVehiclePart(const VehiclePart& model,VoxelCa
     if(result.built)++voxelBuilds;else ++voxelHits;
     return *result.frame;
 }
-void Renderer::vehicle(const Simulation& sim) {
+void Renderer::vehicle(const Simulation& sim,PixelPoint at,PixelRect clip) {
     const auto box=staging_.dirty;
-    const auto origin=viewportOrigin();const auto location=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
-    const PixelPoint destination{location.x-origin.x+box.x-128,location.y-origin.y+box.y-128};
+    const PixelPoint destination{at.x+box.x-128,at.y+box.y-128};
     // Ordinary healthy profile: coordinate-derived cell ambient plus rules extra;
     // final colors select the house converter independently of local source tint.
     // Bridges, cell/status flags and full actor draw dispatch remain outside it.
     const auto locationCell=unitLightCell(sim.drive.position.x,sim.drive.position.y);
     const auto* cell=assets_.cell(locationCell.x,locationCell.y);
     if(!cell)throw std::runtime_error("Unit outside prepared lighting cells");
-    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,{0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),unitBrightnessAt(*cell),
+    const auto stats=blitUnit(staging_.pixels,256,256,box,destination,clip,flatUnitDepthAdjust(heightScale_,sim.elevation*104),unitBrightnessAt(*cell),
              unitConverter().shades,renderWidth_,renderHeight_,colors_,depth_,alpha_,&vehicleCoverage_);
     vehiclePixels+=stats.visible;terrainRejections+=stats.rejected;
 
 }
-void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache) {
+void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip) {
     const auto heading=sim.drive.body.current(sim.tick);
     const auto key=flatUnitShadowKey(bodyVoxelKey(voxelHeading(heading),0),heading);
     // Healthy ordinary Drive: ground-relative height and Shadow_Point are zero.
@@ -211,18 +211,13 @@ void Renderer::vehicleShadow(const Matrix& model,const Simulation& sim,bool useC
     if(!result.frame)return;
     if(result.built)++shadowBuilds;else ++shadowHits;
     const auto& shadow=*result.frame;
-    const auto& b=shadow.rectangle;const auto origin=viewportOrigin();
-    const auto at=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
-    const auto placement=footShadowPlacement({at.x-origin.x+b[0],at.y-origin.y+b[1]},{0,0},true,1);
+    const auto& b=shadow.rectangle;
+    const auto placement=footShadowPlacement({at.x+b[0],at.y+b[1]},{0,0},true,1);
     const auto stats=blitShadow(shadow.pixels,256,256,{b[2],b[3],b[4],b[5]},*placement,
-                       {0,0,renderWidth_,renderHeight_},flatUnitDepthAdjust(heightScale_,sim.elevation*104),renderWidth_,renderHeight_,colors_,depth_);
+                       clip,flatUnitDepthAdjust(heightScale_,sim.elevation*104),renderWidth_,renderHeight_,colors_,depth_);
     shadowPixels=stats.visible;
 }
-void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache,bool useVoxelCache) {
-    if(!valid_||!(camera==previous_)) terrain();colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;terrainRejections=0;
-    vehiclePixels=0;std::fill(vehicleCoverage_.begin(),vehicleCoverage_.end(),0);
-    if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
-    const auto at=project(sim.position.x,sim.position.y,sim.elevation);
+void Renderer::drawVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bool shadows,bool useShadowCache,bool useVoxelCache) {
     const auto body=sim.drive.body.current(sim.tick),turret=sim.drive.turret.current(sim.tick);
     const auto cameraMatrix=voxelCameraMatrix(assets_.rasterData);
     const auto bodyPose=voxelMultiply(cameraMatrix,voxelBodyMatrix(assets_.rasterData,body));
@@ -234,8 +229,72 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,boo
     staging_.clear();staging_.add(bodyFrame,stagingRemap_);
     if(barrelAfterTurret(turret)){staging_.add(turretFrame,stagingRemap_);staging_.add(barrelFrame,stagingRemap_);}
     else {staging_.add(barrelFrame,stagingRemap_);staging_.add(turretFrame,stagingRemap_);}
-    vehicle(sim);
-    shadowPixels=0;if(shadows)vehicleShadow(voxelBodyMatrix(assets_.rasterData,body),sim,useShadowCache);
+    vehicle(sim,at,clip);
+    if(shadows)vehicleShadow(voxelBodyMatrix(assets_.rasterData,body),sim,useShadowCache,at,clip);
+}
+void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCache,bool useVoxelCache) {
+    const auto origin=viewportOrigin();
+    const Coord location{sim.drive.position.x,sim.drive.position.y,sim.elevation*104};
+    const auto inputs=initialUnitDrawingInputs(0); // Supplied zero upper allocation bits.
+    std::vector<TraversalActor> actors;
+    actors.reserve(assets_.scenery.size()+1);
+    for(std::size_t i=0;i<assets_.scenery.size();++i)
+        actors.push_back({TraversalKind::Terrain,2,0,0,0,assets_.sceneryLifecycle.occupation.members.at(int(i)).position});
+    const int unit=int(actors.size());actors.push_back({TraversalKind::Unit,inputs.flags,0,0,0,location});
+    const auto& registered=assets_.sceneryLifecycle.objects.layers[2];
+    std::vector<int> ground(registered.slots.begin(),registered.slots.begin()+registered.count);
+    // One healthy Unit is attached by the host; original Unit registration and
+    // movement-time layer maintenance remain open. Static Terrain is skipped here.
+    ground.push_back(unit);
+    std::array<std::span<const int>,5> layers{};layers[2]=ground;
+    PixelRect viewport{0,0,renderWidth_,renderHeight_};
+    DynamicTraversalContext context;
+    context.origin=origin;context.surfaceWidth=renderWidth_;context.surfaceHeight=renderHeight_;
+    context.heightScale=heightScale_;context.force=1;
+    // Every display starts from the host's complete static color/depth cache.
+    // Force=1 is its redraw policy, not recovered original frame scheduling.
+    DynamicTraversalServices services;
+    services.type=[&](int id){return actors.at(id).kind;};
+    services.inverse=[](TraversalVector p){
+        // Existing flat input/camera inverse, supplied to the recovered caller.
+        return TraversalVector{float((double(p.x)/30+double(p.y)/15)*128),
+                               float((double(p.y)/15-double(p.x)/30)*128),0};
+    };
+    services.coordinates=[&](int id){return actors.at(id).location;};
+    services.footCoordinates=[&](int){
+        ++footQueries;
+        auto head=sim.drive.head;if(head!=Coord{})head.z+=location.z;
+        (void)footSecondaryCoordinates(inputs.secondaryIndex,{},
+            {[&]{return driveSecondaryCoordinates(location,head);},[&]{return location;}});
+    };
+    services.mapRejects=[](int,Coord){return false;}; // Scenario bit 0x1000 is clear.
+    services.drawBehind=[](int,PixelPoint,PixelRect&){}; // Actual ordinary Unit type=1 exit.
+    services.drawIfVisible=[&](int id,PixelRect& bounds,int force,int third){
+        if(id!=unit||third!=0)throw std::runtime_error("Unexpected healthy dynamic drawing branch");
+        UnitVisibilityServices drawing;
+        drawing.coordinates=[&]{return location;};
+        drawing.project=[&](Coord p){const auto q=worldPixels(heightScale_,p);
+            return std::pair{PixelPoint{q.x-origin.x,q.y-origin.y},true};}; // Host tactical visibility.
+        drawing.draw=[&](PixelPoint at,PixelRect clip){++unitDrawCalls;drawVehicle(sim,at,clip,shadows,useShadowCache,useVoxelCache);};
+        drawOrdinaryUnitIfVisible(unitDrawState_,bounds,viewport,{0,true,std::uint8_t(force)},inputs.specialState,drawing);
+    };
+    services.drawExtras=[&](int,PixelPoint,PixelRect&){++extrasCalls;}; // Native selection UI follows below.
+    drawDynamicLayers(actors,layers,viewport,context,services,[&](int,std::uint8_t value){dynamicClears+=value==0;});
+    unitVisible=actors.at(unit).visible!=0;
+}
+void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache,bool useVoxelCache) {
+    if(!valid_||!(camera==previous_)) terrain();colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;terrainRejections=0;
+    vehiclePixels=shadowPixels=0;std::fill(vehicleCoverage_.begin(),vehicleCoverage_.end(),0);
+    dynamicClears=footQueries=unitDrawCalls=extrasCalls=0;unitVisible=false;
+    if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
+    const auto at=project(sim.position.x,sim.position.y,sim.elevation);
+    if(assets_.engineDataSource==PatchedEngineSha)drawDynamic(sim,shadows,useShadowCache,useVoxelCache);
+    else{
+        // Retain the historical disc integration; patched caller proof is separate.
+        const auto p=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
+        const auto origin=viewportOrigin();
+        drawVehicle(sim,{p.x-origin.x,p.y-origin.y},{0,0,renderWidth_,renderHeight_},shadows,useShadowCache,useVoxelCache);
+    }
     for(int y=0;y<height;++y)for(int x=0;x<width;++x) {
         const int sx=std::min(renderWidth_-1,int(x/camera.zoom)),sy=std::min(renderHeight_-1,int(y/camera.zoom));
         pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);

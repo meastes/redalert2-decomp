@@ -1,4 +1,50 @@
-# Handoff — static redraw caller verified and full branch integrated
+# Handoff — moving Rhino/scenery crossing delivered locally
+
+October 14, 2026. [CROSSING_1006.md](CROSSING_1006.md) completes the bounded
+milestone 20 integration after `b1ae7e7`. Patched runtime draws the Rhino through
+the recovered dynamic caller, ordinary Unit gate and Foot/Drive getters; static
+Terrain remains a separate recovered reverse pass. Full native composition runs
+inside the gate callback. Original complete Unit DrawIt and outer scheduling are
+still open. Healthy inputs/layer attachment, camera inverse, visibility, force=1,
+full static-cache restoration and native UI are explicit host policies.
+
+Try `./run.command --crossing-demo`: select the Rhino, G to cross, R to reset.
+The fixture uses `trff03` at (89,103), route (86.5,101.5) to (92.5,101.5), elevation
+4, fixed zoom 2, 1024x720. Both headless builds and actual SDL mouse selection/
+right-click order pass: 79 samples / 78 updates, 22 occluded samples, maximum
+150 scenery-hidden pixels, clear endpoints. Final fresh-render/cache-bypass,
+four offscreen directions, two partial edges and pan-return checks pass. Native
+frames/coverage are integration proof only, not original full-frame fidelity.
+
+All 209 Python tests, normal/sanitizer CTest, owned presentation on both datasets/
+builds and both actual 170-frame SDL regressions per dataset pass. Seven traversal/
+redraw suites replay 45,451 exact-original results per build. Complete broad
+replays pass 180,573 cached original results per engine/table pass, on both builds
+with retained then promoted data. No fresh original execution occurred; unchanged
+Facing/archive families retain prior evidence. Engine hashes were rechecked;
+supplied patched/Windows copies remain identical `e6418111...`, with reported
+no-CD provenance. Source installs and Windows state were untouched.
+
+Private receipts: `private/traversal-1006/crossing/{headless-final,sanitize-final,
+sdl-v2,replays}/` and `private/migration/crossing-{patched,disc}-{normal,sanitize}/`.
+Every broad directory has a complete summary. Broad elapsed costs: patched normal
+194.78 s, disc normal 194.82 s, patched sanitizer 238.27 s, disc sanitizer 239.16 s.
+Final crossing 2.06/17.70 s normal/sanitizer; SDL 2.37 s. Replays/checks contended;
+no FPS claim. Full inherited delivery elapsed is unavailable. The note records
+remaining build/check times, the stale patch/zlib-link attempts and the diagnostic
+viewport repair. Entry/occluded/exit previews were inspected after that repair.
+
+**Continue base RA2; full game/YR goal stays active.** Next observable slice is a
+healthy Rhino moving/turning past scenery and changing cell light through recovered
+original Unit DrawIt inputs. Consult the pinned actor/voxel reference leads,
+locate exact patched prechecks and actor/type/house/cache associations, then execute
+the nested original boundary before integrating. Keep current crossing and surface
+regressions. Complete constructor/ownership, outer frame scheduling, inverse
+camera, fog and extras/UI remain distinct dependencies; do not declare them solved
+by this delivery. No extra worker or Windows action is needed. This is a committed
+candidate after local validation, not independently accepted work.
+
+# Earlier handoff — static redraw caller verified and full branch integrated
 
 October 14, 2026. [STATIC_REDRAW_1006.md](STATIC_REDRAW_1006.md) adds **1,172 fresh
 original/native results**, normal/sanitizer replays, six complete ranges / 293
