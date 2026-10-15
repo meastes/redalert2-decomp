@@ -1,4 +1,51 @@
-# Handoff — nonzero bridge-size selection and split final pixels verified
+# Handoff — ordinary Unit model-loading protocol verified
+
+October 15, 2026, after `1781c87`. [UNIT_MODELS_1006.md](UNIT_MODELS_1006.md)
+adds **2,391 fresh original/native results** and both normal/ASan/UBSan replays.
+The complete original model root executes on UnitType/nonzero Turret/count zero,
+with actual kind/count/VXL section getters. File/heap/CRT/parser/construction/
+association services, image-base/default inputs and descriptor arrays remain
+supplied. The new helper is unwired. No whole type/actor construction, ownership,
+parser or frame parity is claimed.
+
+Preserve base/TUR/BARL request order, constructor-visible previous type slots,
+missing optional-file retention and continued loading after errors. Failure clears
+only body/turret, retaining barrel/caches. Success repeats equal-or-larger dimension
+getters, clamps the maximum to eight and resets four cache records in field order,
+preserving padding. Native input refusals are domain/safety guards.
+
+Receipts: `private/unit-draw-1006/models-v3/`, both replays and actual SDL.
+Four complete ranges / 836 instructions, 2,391 roots, 20,628 actual section getter
+calls, 10,219 kind calls, 5,437 count predicates, 50,364 type stores, 116,875
+supplied services and 21,895 guarded host filename writes are audited. Caller,
+return, stack, execution allowlist and full arena/padding guards pass. Existing
+successful v1 evidence remains separate; no accepted receipt was overwritten.
+
+Normal/sanitizer builds, **283 Python tests**, **9 normal / 8 sanitizer CTest
+checks**, source/diff/link audits and actual SDL selection/right-click crossing
+pass. SDL retains 79 samples / 78 updates, 22 occluded samples / 150 maximum
+hidden pixels, no trails, bypass, clipping and camera return. It checks the
+unchanged milestone 20 runtime. Exact `e6418111...` identity and reported no-CD
+provenance remain; the approved private Windows transfer was already complete.
+No Windows/source/system changes, workers or new cache infrastructure occurred.
+
+Normal builds 5.02/3.18 s; sanitizer 6.54/2.19 s plus 3.55 s configuration.
+Fresh final driver/original/native costs: 7.116/6.648/0.078 s; SDL 2.37 s.
+One wrong unittest invocation and a discarded 7.01 s signed test-input refusal
+are documented. Review also corrected native assignment timing before generating
+the strengthened receipt, which compares constructor-visible previous slots.
+No original/native numeric mismatch or game-playtest repair occurred. The private
+checkpoint records closing time; full inherited delivery time is unavailable.
+
+**Continue the same healthy Rhino drawing delivery.** Verify stock Image/count/
+offset defaults and required neutral actor/type inputs, then combine actual Foot/
+base depth with caller/cache/raster/staging/shadow/final-surface children before
+runtime wiring. Moving/turning past scenery while current-cell light changes
+remains the observable scenario. Full construction/ownership, decorations, outer
+scheduling, camera/fog/UI and whole-frame parity remain open. Full base RA2/YR
+stays active and incomplete. This is locally verified, not independent acceptance.
+
+# Earlier handoff — nonzero bridge-size selection and split final pixels verified
 
 October 15, 2026, after `212b881`. [UNIT_SURFACE_SPLIT_1006.md](UNIT_SURFACE_SPLIT_1006.md)
 adds **3,264 fresh original/native results** and both normal/ASan/UBSan replays.
