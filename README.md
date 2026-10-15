@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Ordinary temporary Overlay placement](docs/OVERLAY_PLACEMENT_1006.md) adds
+1,180 fresh exact-engine results and both replays. Constructor/Mark/Object Unlimbo
+and identity counter children verify Cell write order and retirement requests.
+Base construction, resource/recalculation and retirement effects remain services;
+walls/bridges/animation and reader/runtime integration are still pending. This
+continues the same incomplete terrain-aware crossing/cliff capability.
+
 [Decoded overlay map loading](docs/OVERLAY_LOADING_1006.md) adds 1,111 fresh
 exact-engine results and both replays. The complete reader verifies registry-slot
 selection, full-map permission, type-before-data order and special data restoration.

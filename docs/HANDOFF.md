@@ -1,3 +1,66 @@
+# Handoff — ordinary temporary Overlay placement verified
+
+October 15, 2026, after `ddff77e`.
+[OVERLAY_PLACEMENT_1006.md](OVERLAY_PLACEMENT_1006.md) adds **1,180 fresh original/
+native results** and both replays for complete Overlay constructor/Mark with actual
+Object Mark/Unlimbo/identity/counter/coordinate/redraw children. It is separately
+verified, unwired and not yet nested into the decoded reader. The same terrain-
+aware crossing/cliff capability and full base RA2 then YR remain incomplete.
+This is a locally verified checkpoint, not independent acceptance.
+
+Preserve identity and transient registration before invalid coordinates; counter
+wrap before token store; count-before-slot append; flag reset to -1 rather than
+old value; unchanged OverlayType placement coordinates; base writes before slope
+rejection; mode 0/2 base mutations despite Overlay false; resource then crate
+data writes; recalculation then onMap=0/limbo=1/retirement. An overlay updates a
+Cell and consumes a temporary actor; do not use Terrain's persistent lifecycle.
+
+Twelve complete ranges / 1,339 inspected instructions execute. Object constructor
+and actual retirement (194 instructions) are inspection only. Loading is nonzero;
+identity provider/counter initial state is supplied. Provider 0xA3D290 is distinct
+from map-loading 0xA40774. Base flags/position, registry growth/heap, animation
+absence, redraw, Cell lookup/storage/resource/recalculation and retirement effects
+remain services. Native type guards refuse walls, land 9, CellAnim and documented
+special bridge/vein indices before mutation. No actual lifetime/alternate placement
+or startup/runtime claim follows.
+
+Current receipts: `private/map-depth-1006/overlay-placement-v3/`. Counts: 1,180
+outer audits; 652 constructor/identity, 651 counter, 641 Overlay/base Mark, 655
+Unlimbo, 257 type getter/adjust/set, 359 word getter, 361 redraw, 416 kind entries;
+7,421 selected guest stores and 2,566 supplied services. Compare selected actor/
+Cell/counter/global flag, complete registry slots and ordered digests; caller/
+return/register, immutable inputs, nonselected bytes and capacity tails pass.
+v1/v2 precede final scope/provider execution; they stay historical. v3 is fresh.
+
+All prior 36 source/runner sets and decoder remain current; final audit covers
+**38 sets / 810 source entries**. Both builds, **532 Python tests**, **32 normal /
+31 sanitizer CTests**, source/diff/local-link audits and actual rebuilt SDL baseline
+pass. Baseline selection/right-click/light/culling/clipping/cache/pan evidence is
+native integration, not new overlay or original-frame fidelity. Only Apple Silicon
+macOS is tested. Both supplied engine hashes remain e6418111...; embedded version,
+patch lineage and reported no-CD provenance remain separate.
+
+Final driver/original/native 0.972/0.609/0.036 s (CLI 1.106 s). Normal/sanitizer
+replay CLI 0.583/0.822 s; builds 14.806/9.643 s; test.command 1.147 s, sanitizer
+CTest 2.805 s, Python CLI 0.990 s, SDL 3.344 s. Private timing files retain earlier
+successful proofs/builds/checks. No original/native mismatch, failed build/test or
+gameplay repair in this checkpoint. Inspection corrected the provisional provider-
+zero boundary before final evidence. Full delivery/initial continuation elapsed
+unavailable. No worker, new Windows/source/system action or transfer.
+
+**Continue the same capability:** required base construction/retirement/cleanup
+and map-required wall/bridge placement, then nest reader and resource/Cell
+recalculation on shared state. Complete overlay-bearing map resource/wall-owner
+effects before prepared Cell/TMP-to-Foot/base-depth and Unit/world integration.
+Require actual SDL level crossing and parked `(51,72)`, elevation 4. Runtime depth
+fields remain neutral. Parser/defaults/actor/contact/cache/heap lifetime,
+scheduling/camera/fog/UI/pathfinding and whole-frame parity stay open. Baseline:
+`./build.command`, `./test.command`, `./run.command --crossing-light-demo`; select
+Rhino, G/right-click moves, L toggles light, R resets. Commands and scope are in
+the linked note.
+
+# Historical checkpoints
+
 # Handoff — decoded overlay map reader verified
 
 October 15, 2026, after `43e3655`.

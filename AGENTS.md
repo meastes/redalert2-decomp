@@ -37,6 +37,20 @@ docs/LAND_CHARACTERISTICS_1006.md, docs/RESIDENT_MAP_1006.md and docs/HANDOFF.md
 before continuing. Also read docs/OVERLAY_CELLS_1006.md.
 Also read docs/OVERLAY_TYPES_1006.md.
 Also read docs/OVERLAY_LOADING_1006.md.
+Also read docs/OVERLAY_PLACEMENT_1006.md.
+
+- OVERLAY_PLACEMENT_1006.md adds 1,180 fresh ordinary loaded Overlay constructor/
+  Mark/Object Unlimbo/identity results and both replays: 12 complete ranges /
+  1,339 inspected instructions. Base Object constructor and retirement roots
+  (194 instructions) are inspection only. Preserve count-before-slot append,
+  identity counter wrapping before invalid-position checks, unchanged OverlayType
+  coordinate adjustment, rejected base writes, resource-before-crate writes and
+  temporary onMap=0/limbo=1/retire order. Identity provider 0xA3D290 is distinct
+  from map loading 0xA40774; provider initialization/lifetime stay supplied.
+  Base construction, lookup/resource/recalculation/retirement effects remain
+  services. Helper is unwired and not yet nested in the reader. Continue required
+  base/retirement/cleanup and wall/bridge dependencies, shared reader/Cell join,
+  then Foot/world/SDL crossing/cliff acceptance. No workers requested.
 
 - OVERLAY_LOADING_1006.md adds 1,111 fresh decoded reader/full-map permission
   results and both replays; nine complete ranges / 491 inspected instructions.

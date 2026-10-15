@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 ordinary temporary Overlay placement:
+[OVERLAY_PLACEMENT_1006.md](OVERLAY_PLACEMENT_1006.md) consults pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `OverlayClass.h`, `ObjectClass.h`,
+`OverlayTypeClass.h`, `CellClass.h`, `MapClass.h`. Hypothesis: temporary Overlay
+actors update Cells and retire rather than persist as Terrain actors. Exact base
+complete-root execution verifies 1,180 fresh ordinary loaded cases, actual base
+Mark/Unlimbo/identity/counter/coordinate/redraw children and both replays. Base
+construction and actual retirement roots are inspection only; heap/lookup/resource/
+recalculation/retirement effects remain services. No upstream/header/generated/
+lifted code was incorporated. YR offsets remain leads, recomp is not an oracle;
+no complete startup/alternate placement/reader integration/runtime/frame claim.
+
 October 15 decoded overlay map loading:
 [OVERLAY_LOADING_1006.md](OVERLAY_LOADING_1006.md) consults pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
