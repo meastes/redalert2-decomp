@@ -117,6 +117,12 @@ cached world spans: 402 fresh results including three resets and both replays.
 All parts/headings, signed-key growth, frame-zero HVA, stencil/prechecks/bypass,
 world pixels, pool and index state match. The helper remains unwired; nest it
 in the complete Unit/world root with a fourth index before caller/runtime wiring.
+[Complete Unit drawing and shadows](docs/UNIT_VOXEL_SHADOW_WORLD_1006.md)
+now nests that actual shadow child inside the Unit/staging/depth/final-world root:
+152 fresh results including eight resets and both replays. All four indexes share
+the supplied pool; full pixels/stencil/cleanup/pool/index state matches. The helper
+remains unwired pending ordinary DrawIt/current-cell-light caller integration and
+the moving crossing acceptance; the existing playable renderer is unchanged.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

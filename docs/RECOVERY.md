@@ -5,6 +5,16 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[UNIT_VOXEL_SHADOW_WORLD_1006.md](UNIT_VOXEL_SHADOW_WORLD_1006.md) nests actual
+Foot shadow/fresh raster/snapshot/recursive cache/raw and compressed world spans
+inside complete Unit/staging/depth/final drawing: 152 fresh results including
+eight resets and both replays. Four indexes share a supplied pool; full world/
+stencil/cleanup/pool/index state matches. Preserve saved pre-shadow cleanup bounds
+even when shadow enlarges dirty state. Healthy loaded body/HVA/map/planes/converter
+and successful heap/sufficient pool remain supplied. The helper stays unwired;
+ordinary DrawIt/current-cell-light caller and runtime crossing acceptance are next.
+Full ownership/lifetime, alternate status/ramps and whole-frame parity remain open.
+
 [CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md) verifies the complete
 cached Unit shadow wrapper/selector/compressed surface/span: 160 fresh results
 and both replays, full world color/depth, dirty bounds and scalar order.
