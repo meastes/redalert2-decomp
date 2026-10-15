@@ -42,7 +42,9 @@ pass **2,356 fresh results on each engine**, with both sanitizer replays and exp
 SHP wrapper patch differences. [Ordinary occupation/lifecycle and layers](docs/TERRAIN_LIFECYCLE_1006.md)
 pass **17,340 fresh results on each engine**, with all four sanitizer replays,
 ordered-write/arena/caller audits and equality to retained disc expectations.
-Archive precedence and data promotion remain pending; the prepared prototype still
+[MIX primitives and bootstrap requests](docs/ARCHIVES_1006.md) pass **5,344 fresh
+results per engine**, both sanitizer replays and 84 separate original-only
+assertions. Complete startup archive precedence and data promotion remain pending; the prepared prototype still
 uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -530,6 +532,12 @@ existing fresh receipts and require explicit retained disc --native-data-exe for
 patched research. Runtime/data promotion remains pending.
 
 ```sh
+# Archive evidence guards and retained private original expectations:
+build/tools-env/bin/python tests/test_archive_profiles.py
+build/tools-env/bin/python tests/compare_archive.py \
+  --exe private/official-1006-probe/game.exe \
+  --expectations private/migration/supplied-ra2-1006/archive/expected.json \
+  --report private/archive-native-replay.json
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
 build/tools-env/bin/cmake -S . -B build/sanitize \
   -DCMAKE_PREFIX_PATH=/opt/homebrew -DCMAKE_BUILD_TYPE=Debug \

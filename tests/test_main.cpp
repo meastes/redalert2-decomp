@@ -229,6 +229,21 @@ int main() {
     require(mixHash("HTNK.VXL")==mixHash("htnk.vxl"),"MIX case folding");
     Bytes archive(25);put32(archive,0,0);put16(archive,4,1);put32(archive,6,3);put32(archive,10,mixHash("test"));put32(archive,14,0);put32(archive,18,3);archive[22]='a';archive[23]='b';archive[24]='c';
     Mix mix{Data(archive)};require(mix.find("TEST")->text()=="abc"&&!mix.find("absent"),"MIX entry lookup");archive.pop_back();rejects([&]{Mix bad{Data(archive)};},"MIX truncation");
+    const std::array<MixEntry,7> signedIndex{{{0x80000000,0,1},{0xffffffff,1,1},{0,2,1},{0,3,1},{0,4,1},{1,5,1},{0x7fffffff,6,1}}};
+    require(findMixEntry(signedIndex,0)==&signedIndex[3],"MIX duplicate chooses original midpoint");
+    require(findMixEntry(signedIndex,0x80000000)==&signedIndex[0]&&findMixEntry(signedIndex,0x7fffffff)==&signedIndex[6],"MIX signed extremes");
+    require(!findMixEntry(signedIndex,0xfffffffe)&&!findMixEntry({},0),"MIX signed miss and empty index");
+    Bytes duplicates(75);put32(duplicates,0,0x10000);put16(duplicates,4,5);put32(duplicates,6,5);
+    for(unsigned i=0;i<5;++i){put32(duplicates,10+12*i,mixHash("test"));put32(duplicates,14+12*i,i);put32(duplicates,18+12*i,1);duplicates[70+i]=std::uint8_t('a'+i);}
+    Mix duplicateMix{Data(duplicates)};
+    require(duplicateMix.count()==5&&duplicateMix.find("test")->text()=="c","MIX parser retains duplicate index order");
+    require(duplicateMix.hasChecksum()&&!duplicateMix.isEncrypted()&&duplicateMix.bodyOffset()==70&&duplicateMix.bodySize()==5,"MIX plaintext header metadata");
+    put32(duplicates,10,0);put32(duplicates,22,0xffffffff);
+    rejects([&]{Mix bad{Data(duplicates)};},"MIX unsorted signed index safety guard");
+    Bytes negativeCount(10);put16(negativeCount,4,0x8000);
+    rejects([&]{Mix bad{Data(negativeCount)};},"MIX negative signed count safety guard");
+    std::array<bool,100> expansions{};expansions[0]=expansions[4]=expansions[99]=true;
+    require(baseMixBootstrapNames(expansions)==std::vector<std::string>({"expand99.mix","expand04.mix","expand00.mix","ra2.mix","cache.mix","local.mix"}),"MIX descending bootstrap requests");
     Bytes pal(768,63);auto p=readPalette(Data(pal));require(p[1].r==252&&p[0].a==0,"palette expansion");pal[0]=64;rejects([&]{readPalette(Data(pal));},"palette range");
     Bytes raw(11);put16(raw,0,1);put16(raw,2,1);Bytes lzo{28};lzo.insert(lzo.end(),raw.begin(),raw.end());lzo.insert(lzo.end(),{17,0,0});Bytes pack(4);put16(pack,0,unsigned(lzo.size()));put16(pack,2,11);pack.insert(pack.end(),lzo.begin(),lzo.end());require(unpackMap(pack)==raw,"LZO chunk framing");pack.pop_back();rejects([&]{unpackMap(pack);},"LZO truncated");
     Bytes tmp(1872);put32(tmp,0,1);put32(tmp,4,1);put32(tmp,8,60);put32(tmp,12,30);put32(tmp,16,20);std::fill(tmp.begin()+72,tmp.begin()+972,7);

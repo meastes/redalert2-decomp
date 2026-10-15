@@ -10,7 +10,7 @@ docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
 docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
-docs/WINDOWS_TESTING.md, docs/REFERENCES.md
+docs/ARCHIVES_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -68,7 +68,11 @@ and docs/HANDOFF.md before continuing.
   SHP prologue/cleanup differences. TERRAIN_LIFECYCLE_1006.md adds 17,340 fresh
   occupation/lifecycle/layer results per engine, all four sanitizer replays,
   actual Terrain/type/Layer dispatch, return-address/image-write guards and retained
-  ordered-write/arena/capacity-tail audits. Archive precedence and data promotion
+  ordered-write/arena/capacity-tail audits. ARCHIVES_1006.md adds 5,344 fresh
+  bounded MIX/ASCII-CRC/bootstrap results per engine, both sanitizer replays and
+  84 separate original-only file/failure assertions. Preserve signed midpoint
+  lookup and duplicate index order; native malformed-input refusals are safety
+  guards. Complete startup archive precedence and data promotion
   remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;
