@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 staged voxel part renderer
 
+Later October 15 update: [VOXEL_PART_STAGING_1006.md](VOXEL_PART_STAGING_1006.md)
+adds actual converter selection/final staging copy for the zero-flag byte path.
+The independently supplied flags and service boundary below remain this
+checkpoint's domain; complete Unit/cache/runtime integration is still open.
+
 October 15, 2026, after `eb28019`. **342 fresh original/native comparisons**
 and normal/ASan/UBSan replays pass. The complete ordinary Techno part-render
 wrapper now nests actual original lighting, matrix, projection, raster and flush

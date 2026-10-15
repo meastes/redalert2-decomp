@@ -78,6 +78,11 @@ child integration remain open. Runtime still uses the earlier flat barrel pose.
 wrapper/raster results and both replays. Actual light, optional HVA geometry,
 projection and flush produce matching full indexed buffers and forwarding events.
 Blitter selection/final staging copy remain services; this helper is unwired.
+[Raster-to-staging integration](docs/VOXEL_PART_STAGING_1006.md) now adds 242 fresh
+results and both replays with actual byte-converter selection and indexed copies.
+The ordinary cache parent clears `0x2800` before the part call, selecting zero
+flags for staging. Both raster/staging buffers match; the full Unit/cache join
+and runtime wiring remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

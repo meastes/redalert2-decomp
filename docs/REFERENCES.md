@@ -1,5 +1,12 @@
 # Public reference workflow
 
+October 15 part-staging join: [VOXEL_PART_STAGING_1006.md](VOXEL_PART_STAGING_1006.md)
+reuses pinned recomp voxel staging/final-copy docs/LICENSE and YRpp Techno/Surface
+leads. Exact base cache-parent inspection distinguishes zero staging flags from
+final-world 0x2800. 242 fresh comparisons nest actual part/raster/byte-selector/
+surface/span children. No reference/header/generated code was incorporated;
+complete Unit/cache and runtime integration remain open.
+
 October 15 part-render checkpoint: [VOXEL_PART_1006.md](VOXEL_PART_1006.md)
 consults pinned recomp voxel miss/view/section/finish/staging docs and LICENSE,
 plus YRpp TechnoClass DrawVoxel declarations. Exact base wrapper/slots/operands
