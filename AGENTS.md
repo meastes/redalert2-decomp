@@ -28,8 +28,17 @@ docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
-docs/MAP_CELL_ATTRIBUTES_1006.md and docs/HANDOFF.md
+docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_CELL_CHILDREN_1006.md verifies complete LAT, empty-cell passability and
+  map permission with actual lookup/word-add/resident image children: 5,888 fresh
+  results and both replays. Preserve sequential stages/ordered writes, full slope
+  byte fallback, signed/wrapped geometry, low-byte elevation gate, fallback position
+  stores and float32-speed-versus-double-0.01 unordered behavior. Tile-set globals,
+  directions, map/type/record construction and speeds remain supplied. No overlay/
+  occupants/lazy loading/runtime or whole-frame claim. Nest children into complete
+  recalculation next, then original theater/default/initialization associations.
 
 - MAP_CELL_ATTRIBUTES_1006.md verifies complete ordinary Cell recalculation with
   actual resident validation/TMP/index children: 2,816 fresh results and both

@@ -1,3 +1,52 @@
+# Handoff — Cell connectivity and empty passability children verified
+
+October 15, 2026, after `b187701`.
+[MAP_CELL_CHILDREN_1006.md](MAP_CELL_CHILDREN_1006.md) adds **5,888 fresh
+original/native results**, normal and ASan/UBSan replays. Complete LAT and
+no-overlay/no-occupant passability execute with actual permission, pointer lookup,
+word-add and resident/null image getters. Seven complete ranges / 828 instructions.
+No API service replaces those children. Tile-set globals/directions, geometry,
+records/registry and float32 land speeds remain supplied. Helpers stay unwired;
+neutral Foot tile/contact fields remain in the playable renderer.
+
+Receipts: `private/map-depth-1006/cell-children-v1/`. Counts: 5,888 audited roots,
+12,322 selected stores, 16,581 lookup events; actual LAT 2,304, word-add 3,584,
+separate getter 13,568, image getter/ensure 2,011/1,147, permission 3,584 and
+passability 1,536 entries. Permission lookup is inlined, not a nested getter call.
+Caller return/ESP/stack/registers, exact writes, immutable tables and unmodeled
+actor/neighbor/fallback bytes pass. Preserve sequential stages/overlap, ordered
+mask/slope queries, full slope-byte fallback, signed/wrapped strict geometry,
+low-byte elevation gate and fallback position stores. Empty passability compares
+float32 speed with double 0.01, including tested unordered -> 6. No instruction
+patch, lazy image/overlay/occupant/constructor/ownership or full read-order claim.
+
+Both builds, 404 distinct Python tests, 20 normal / 19 sanitizer CTests and
+source/diff/local-link audits pass. Six prior input/recalculation/complete-world
+runner/source identity sets remain exact (`children-retention.json`); previous
+receipts are retained, not fresh joined evidence. No new SDL test for this unwired
+prerequisite; actual SDL remains required at capability integration. Fresh driver/
+original/native 4.798/4.036/0.181 s, CLI 4.90 s. Replay CLI 0.78/14.16 s, native
+0.163/13.025 s. Builds 7.48/13.31 s; CTest totals 0.71/2.03 s; Python CLI 2.33 s.
+Private attempts/closing/logs retain arena allocation correction before pilot,
+30-result pilot/full first-execution success and unavailable start/inherited total.
+No worker/evidence cache/source-install/system/Windows change or transfer. Exact
+engine e6418111... and reported no-CD provenance remain. Only Apple Silicon macOS
+is tested; locally verified is not independent acceptance or a completed capability.
+
+**Continue the same crossing/cliff capability:** nest actual LAT/passability/
+permission/lookup children into complete ordinary recalculation. Existing core
+sources and receipts are frozen; add a scoped join fixture rather than relabeling
+separate roots as a complete original call. Then verify original theater tile/
+type/default/shift associations and map initialization order before promoting
+prepared fields into Foot depth. Retain joined Unit/world drawing, then actual
+SDL crossing and parked cliff (51,72), elevation 4. Contact/overlay/bridge/tube/
+actor/map lifetime, ownership, pathfinding, camera/fog/scheduling and whole-frame
+parity remain open. Full base RA2 then YR stays active and incomplete.
+Existing runnable checkpoint: `./build.command`, `./run.command --crossing-light-demo`,
+select Rhino, G/right-click moves, L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — ordinary Cell recalculation verified; child initialization continues
 
 October 15, 2026, after `209397b`.

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[MAP_CELL_CHILDREN_1006.md](MAP_CELL_CHILDREN_1006.md) adds complete LAT and
+ordinary empty-cell passability with actual permission/lookup/word-add/resident
+image children: seven complete ranges / 828 instructions, 5,888 fresh results and
+both replays. Globals/geometry/records/speeds are supplied; join into complete
+recalculation and original theater/map initialization remain pending. No runtime
+field is promoted here.
+
 [MAP_CELL_ATTRIBUTES_1006.md](MAP_CELL_ATTRIBUTES_1006.md) adds 2,816 fresh
 results and both replays for complete ordinary Cell recalculation with actual
 resident validity/TMP/clamped-index children. LAT/passability and neighbor records
