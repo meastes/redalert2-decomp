@@ -1,4 +1,49 @@
-# Handoff — stock Image/count/offset inputs verified and guarded
+# Handoff — scoped drawing fields and status timer verified
+
+October 15, 2026, after `b9988d5`. [UNIT_DRAWING_STATE_1006.md](UNIT_DRAWING_STATE_1006.md)
+adds **2,347 fresh original/native results** and both normal/ASan/UBSan replays.
+Five complete ranges / 49 instructions and nine aligned blocks / 18 instructions
+verify actual Facing initialization, Unit status/flag leaves and scoped actor
+defaults. The new SDL-free helper remains unwired; runtime stays at milestone 20.
+
+Preserve signed upper-only rate clamp/low-byte packing, actual current-frame
+initialization and untouched bytes. Unit status slot +0x32C requires a **positive
+signed remainder**, unlike the drawing timer's nonzero check. Flags +0x204/+0x205
+remain offset-named raw bytes. 5,817 callable roots, 324 scoped blocks and 666
+actual Facing constructor calls have execution/stack/arena/ordered-write guards.
+Full construction/post-placement state and native layout equivalence are not claimed.
+
+**Constructor barrel facing is zero; the existing neutral voxel fixture supplies
+16384.** A candidate placement sequence at 0x6C4719 sets 16384, then reads type
++0x3A0 and adjusts its desired angle. These are private inspection leads, not
+accepted execution evidence. Verify the full parent/acceptance gates and stock
+type field before runtime integration. Do not silently use constructor defaults
+as a neutral barrel or claim the fixture already established that association.
+
+Receipts: `private/unit-draw-1006/drawing-state-v1/`, both replays and actual SDL.
+Normal/sanitizer builds, **297 Python tests**, **9 normal / 8 sanitizer CTest
+checks**, source/diff/link audits pass. Actual unchanged SDL selection/right-click
+crossing retains 79 samples / 78 updates, 22 occluded samples / maximum 150 hidden
+pixels, fresh final/no trails, bypass, clipping and pan return. These are scoped
+original results and native integration checks, not whole-frame parity.
+
+Exact e6418111... identity and reported no-CD provenance remain. No Windows task,
+new executable transfer, source/system change, workers or cache infrastructure.
+Builds: 5.56/4.93 s; fresh driver/original/native: 1.561/0.805/0.021 s. No comparison,
+build or game-playtest failure. Pre-execution slot/range corrections and abandoned
+exploratory scan are recorded in the note; private accounting retains closing time.
+Full inherited delivery time is unavailable. The prior model-input checkpoint is
+committed as `b9988d5`; final review repeated its 4,322 source-matched results on
+both builds without regenerating or relabeling original evidence.
+
+**Continue the same healthy Rhino drawing delivery.** Recover stock pitch and
+accepted placement initialization, then combine actual Foot/base depth with
+caller/cache/raster/staging/shadow/final-surface children before runtime wiring.
+Full constructors/ownership, decorations, outer scheduling, camera/fog/UI and
+whole-frame parity remain open. Full base RA2 then YR remains active/incomplete;
+this is locally verified, not independent acceptance or a new gameplay milestone.
+
+# Earlier handoff — stock Image/count/offset inputs verified and guarded
 
 October 15, 2026, after `ce464a3`. [UNIT_MODEL_INPUTS_1006.md](UNIT_MODEL_INPUTS_1006.md)
 adds **4,322 fresh original/native results** and both normal/ASan/UBSan replays.

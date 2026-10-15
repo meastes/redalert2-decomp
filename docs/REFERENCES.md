@@ -1,5 +1,12 @@
 # Public reference workflow
 
+October 15 drawing-state checkpoint: [UNIT_DRAWING_STATE_1006.md](UNIT_DRAWING_STATE_1006.md)
+consults pinned recomp voxel docs/LICENSE and YRpp TechnoClass/Facing fields as
+initialization leads. Exact base constructors/status/flag leaves and 2,347 fresh
+comparisons verify the scoped fields and signed-positive status check. Constructor
+barrel facing zero does not establish the neutral drawing fixture; stock pitch
+and placement initialization remain open. No reference/generated code was adopted.
+
 October 15 model-input checkpoint: [UNIT_MODEL_INPUTS_1006.md](UNIT_MODEL_INPUTS_1006.md)
 revisits pinned recomp voxel docs/LICENSE and YRpp ObjectType ImageFile and
 TechnoType TurretCount/TurretOffset at the commits below. The default/image/art-

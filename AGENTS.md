@@ -20,7 +20,8 @@ docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
 docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
-docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md and docs/HANDOFF.md
+docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
+docs/UNIT_DRAWING_STATE_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -256,6 +257,13 @@ before continuing.
 
 ## Delivery cadence trial
 
+- UNIT_DRAWING_STATE_1006.md adds 2,347 fresh constructor/status/flag results and
+  both replays: five complete ranges / nine aligned scoped blocks. Preserve
+  signed rate clamping/low-byte packing, untouched constructor bytes and the
+  status timer's positive signed remainder, distinct from nonzero drawing timers.
+  Constructor barrel facing is zero, not the neutral 16384 fixture input. Verify
+  the stock type +0x3A0/placement sequence before using that neutral profile at
+  runtime. New helper is unwired; full construction/ownership/frame parity open.
 - UNIT_SURFACE_SPLIT_1006.md closes the selected nonzero TooBig surface branch
   with 3,264 fresh results and both replays. Actual first-contact getter and 456
   actual surface calls (136 gradient 0 / 320 gradient 2) execute. Preserve predicate
