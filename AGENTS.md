@@ -29,16 +29,28 @@ docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
-docs/MAP_CELL_PREPARATION_1006.md and docs/HANDOFF.md
+docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md and docs/HANDOFF.md
 before continuing.
+
+- THEATER_TILE_INPUTS_1006.md verifies selected theater bases/shifts/type defaults:
+  481 fresh complete-loader/actual-tile-constructor projections and both replays,
+  all TMP/alternate images absent. Foot 0xA52C74 is BridgeSet. Cell's +0x2B1 is
+  ShadowCaster with nonzero ShadowTiles, not Morphable (+0x2B0). Rename only;
+  guarded neighbor writes remain refused. Current receipts theater-inputs-v2,
+  cell-attributes-v3 and cell-preparation-v3 are fresh, never relabeled. Earlier
+  v1/v2 scopes remain historical. Verify loaded-image/type association, map geometry
+  and initialization next, then complete map/Foot/world integration and SDL
+  crossing/cliff acceptance. No runtime neutral field is promoted by this projection.
 
 - MAP_CELL_PREPARATION_1006.md nests actual LAT/passability/permission/lookup/TMP
   children in complete ordinary Cell recalculation: 1,536 fresh joined results and
-  both replays, current cell-preparation-v2. Alternate post-LAT metadata makes saved
+  both replays, refreshed as cell-preparation-v3 after the type-field correction.
+  Alternate post-LAT metadata makes saved
   type retention observable; 305 changed-tile/alternate getters execute. Native
   bindings use unchanged kernels; no runtime wiring. Registry/geometry/theater
-  globals/directions/records/speeds remain supplied. Verify original theater/type/
-  default/shift/map initialization associations next, then Foot/world/SDL crossing
+  globals/directions/records/speeds remain supplied. Selected theater/type/default/
+  shifts now have the separate projection above; verify loaded inputs/map
+  initialization next, then Foot/world/SDL crossing
   and cliff acceptance; keep neutral runtime fields until those inputs are proven.
 
 - MAP_CELL_CHILDREN_1006.md verifies complete LAT, empty-cell passability and
@@ -52,10 +64,11 @@ before continuing.
 
 - MAP_CELL_ATTRIBUTES_1006.md verifies complete ordinary Cell recalculation with
   actual resident validation/TMP/index children: 2,816 fresh results and both
-  replays, current cell-attributes-v2 receipts. LAT/passability and neighbor records
+  replays, refreshed as cell-attributes-v3 after the type-field correction.
+  LAT/passability and neighbor records
   remain supplied services. Preserve signed levels, wrapped height subtraction /
   signed divide by 15, saved type across LAT tile changes, cliff query order and
-  distinct early/final buffer write order. No overlay/new tube/animation/morphable
+  distinct early/final buffer write order. No overlay/new tube/animation/shadow-casting
   neighbor writes or runtime initialization claim. Recover LAT/passability and
   theater type/initialization order next; retain neutral runtime fields until then.
 

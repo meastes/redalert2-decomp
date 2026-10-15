@@ -1,3 +1,63 @@
+# Handoff — selected theater tile bases/defaults verified
+
+October 15, 2026, after `360ba0c`.
+[THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md) adds **481 fresh
+original/native projections** and both replays through the complete original
+theater loader and actual tile constructor: two complete ranges / 1,730 instructions.
+INI/base construction/file/heap/graphics/timer/vector services are supplied;
+**every TMP/alternate image is absent**. No runtime field is promoted. This is a
+prerequisite of the same crossing/cliff capability, not a playable milestone.
+
+Recovered selected inputs: fifteen LAT globals and Foot's **BridgeSet** base
+`0xA52C74`, cumulative set starts including the terminator, ordered LastTilesInSet
+shifts, selected type flags/defaults and MarbleMadness set-to-tile conversion.
+Unassigned bases remain -1. General association occurs before the exact count=-1
+termination test. Owned temperate values cover 82 sets / 838 primary types plus
+the terminal entry; privately copied INI bytes match the retained physical source
+slice. No new original archive query/INI parse/loaded-theater claim follows.
+
+**Field correction:** Cell's guarded type +0x2B1 is ShadowCaster with nonzero
+ShadowTiles, not Morphable (+0x2B0). `MapTileAttributes.shadowCaster` replaces the
+provisional name; guard/arithmetic is unchanged and neighbor writes remain refused.
+The affected Cell recalculation and joined preparation suites have fresh v3
+receipts: **2,816 / 1,536 results**, normal and ASan/UBSan replays. Historical
+v1/v2 evidence is preserved. Current theater receipts are
+`private/map-depth-1006/theater-inputs-v2/`; v1 is historical after stronger audits.
+
+Return/ESP/stack/registers, allowed PE-image writes, dynamic allocation bounds,
+unmodeled type bytes, immutable vector headers and capacity tails pass. Counts:
+481 loader entries, 5,096 actual tile constructors, 49,689 supplied INI calls,
+1,202,672 guest stores. This compares selected results, not all read/write order,
+full type/base construction, loaded images, ownership/lifetime or frame parity.
+
+Both builds, **421 Python tests**, **21 normal / 20 sanitizer CTests** and source/
+diff/local-link audits pass. Six earlier input/child/complete-world runner/source
+identity sets remain unchanged, including all 160 complete-world source entries
+(`theater-retention.json`). No runtime source changed; no new SDL test for this
+unwired prerequisite. Only Apple Silicon macOS is tested. Locally verified is not
+independent acceptance. Fresh theater v2 driver/original/native 8.668/8.212/0.028 s,
+CLI 8.827 s; replay CLI 0.472/0.513 s. Final builds 6.954/6.992 s; CTest 0.74/3.13 s.
+Private theater start/attempts/build/fresh/replay/closing records retain inherited
+work, unavailable initial build/active-total measurements, initial native missing-base
+mismatch/correction and historical v1. No original execution failed. No workers,
+new cache infrastructure, source-install/system/Windows change or new transfer.
+Both e6418111... engine copies were rehashed unchanged; no-CD provenance remains.
+
+**Continue the same capability:** verify original map geometry and initialization
+order, loaded-image/type association and remaining supplied tables for complete
+Cell preparation. Do not promote the absent-image projection as a loaded-theater
+result. Existing private map-load leads need aligned boundaries and callers before
+using MapPermissionShape assignments. Neutral runtime fields remain until relevant
+overlay/bridge/tube/contact guards and associations are proven. Then join prepared
+cells with Foot depth and retained Unit/world drawing and perform actual SDL level
+crossing and parked cliff `(51,72)`, elevation 4. Map/actor/contact/cache ownership/
+lifetime, pathfinding, camera/fog/scheduling and whole-frame parity remain open.
+Full base RA2 then YR stays active and incomplete. Try the existing playable
+checkpoint with `./build.command`, `./run.command --crossing-light-demo`; select the
+Rhino, G/right-click moves, L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — complete ordinary Cell recalculation and actual children joined
 
 October 15, 2026, after `ecf1c91`.

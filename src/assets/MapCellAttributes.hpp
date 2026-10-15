@@ -11,7 +11,9 @@ struct MapCellAttributes {
 struct MapTileAttributes {
     const MapTileImageInput* image=nullptr;
     int animation=-1,animationSubTile=0;
-    bool morphable=false;
+    // Original +0x2B1, not Morphable (+0x2B0). Theater loader sets this only
+    // for ShadowCaster and nonzero ShadowTiles; neighbor writes stay refused.
+    bool shadowCaster=false;
 };
 enum class MapAttributeField {Tile,SubTile,Land,Slope,Level,ExtraHeight,Buffer4,Buffer10};
 struct MapAttributeServices {
@@ -30,7 +32,7 @@ struct MapAttributeServices {
 // Nonpositive capacity is a native safety refusal.
 int mapAttributeBufferIndex(MapInputPosition,int dimension0,int dimension1,int capacity);
 // Complete root restricted to no overlay, resident TMP, no new tube/animation
-// allocation and nonmorphable type. LAT/passability and neighbor storage supplied.
+// allocation and non-shadow-casting type. LAT/passability and neighbor storage supplied.
 // Buffers are the already selected original 4-byte/10-byte records.
 void recalculateMapCellAttributes(MapCellAttributes&,int levelOverride,
     std::span<std::uint8_t,4> buffer4,std::span<std::uint8_t,10> buffer10,

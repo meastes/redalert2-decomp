@@ -6,6 +6,12 @@ helpers. The original fixture nests their actual instructions inside the complet
 recalculation root. This is a verified prerequisite of the crossing/cliff map-depth
 capability. No runtime field is promoted and no playable capability is added.
 
+Current update: [THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md) corrects
+the guarded +0x2B1 field's provisional `morphable` name to `shadowCaster`. The
+guard/arithmetic is unchanged. Fresh v3 repeats all 1,536 results and both replays
+after that source correction; v1/v2 remain historical. Original checkpoint check
+counts/times below retain their original scope; the new note records current checks.
+
 ## Identity and reference hypothesis
 
 Exact supplied base engine: `private/official-1006-probe/game.exe`, 4,485,392 bytes,
@@ -47,7 +53,7 @@ zero; their original final checks execute without loading.
 The fixture supplies the 1,024-entry registry, resident TMP pointer headers,
 initial fields, geometry, tile-set globals, directions, land mapping, float32
 speeds, tube count and immutable neighboring records. It starts from an ordinary
-nonfallback cell, no overlay/occupants, no new tube/animation/morphable writes.
+nonfallback cell, no overlay/occupants, no new tube/animation/shadow-casting writes.
 Signed levels/overrides, header dimensions, table aliases/missing cells, shared
 type pointers and low-32-bit arithmetic retain the earlier recovered behavior.
 Full type/theater/map construction and initialization order remain unverified.
@@ -71,7 +77,7 @@ map getters, 8,476 total lookup events and 17,506 ordered selected stores.
 Final selected fields, fallback coordinate, both record buffers and events match.
 These are scoped execution counts, not fidelity percentages.
 
-Current receipts: `private/map-depth-1006/cell-preparation-v2/{expected,report}.json`,
+Current receipts: `private/map-depth-1006/cell-preparation-v3/{expected,report}.json`,
 `native-replay.json`, `sanitize-replay.json`. V1 is historical after fixture
 strengthening with differing post-LAT metadata; v2 was freshly generated, never
 relabeled. The numerical recovery kernels did not change. Relevant engine,
@@ -89,8 +95,8 @@ build/tools-env/bin/python tests/compare_map_cell_preparation.py \
   --output private/map-depth-1006/cell-preparation-new
 build/tools-env/bin/python tests/compare_map_cell_preparation.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/cell-preparation-v2/expected.json \
-  --report private/map-depth-1006/cell-preparation-v2/replay-new.json
+  --expectations private/map-depth-1006/cell-preparation-v3/expected.json \
+  --report private/map-depth-1006/cell-preparation-v3/replay-new.json
 # Add --native build/sanitize/map-cell-preparation-vectors for sanitizer replay.
 ```
 

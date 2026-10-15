@@ -18,9 +18,9 @@ int main(){
     tiles[0].animation=0;
     refused([&]{recalculateMapCellAttributes(c,-1,b4,b10,s);});
     if(c.input.tile!=0||c.input.slope!=0)throw std::runtime_error("Animation guard altered Cell fields");
-    tiles[0].animation=-1;tiles[0].morphable=true;
+    tiles[0].animation=-1;tiles[0].shadowCaster=true;
     refused([&]{recalculateMapCellAttributes(c,-1,b4,b10,s);});
-    tiles[0].morphable=false;mapping[0]=10;
+    tiles[0].shadowCaster=false;mapping[0]=10;
     refused([&]{recalculateMapCellAttributes(c,-1,b4,b10,s);});
     mapping[0]=0;image.columns=0;
     refused([&]{recalculateMapCellAttributes(c,-1,b4,b10,s);});
