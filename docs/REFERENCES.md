@@ -367,6 +367,15 @@ encrypted-parser behavior and effective patched-asset promotion remain open.
 
 ## Licenses and private material
 
+Later-startup/theater recovery revisited the same pinned YRpp archive/file paths.
+Independent base execution corrects the earlier TEM/ISOTEMP ordering hypothesis.
+[ARCHIVE_SEQUENCE_1006.md](ARCHIVE_SEQUENCE_1006.md) records two complete ranges /
+824 instructions, three theater metadata rows, 688 fresh request results per engine,
+both sanitizer replays and separately inspected language/bootstrap bridge control
+flow. Native helpers preserve supplied enumeration order; original OS enumeration,
+file/cache ownership and runtime integration remain open. No upstream/header/
+generated code was incorporated.
+
 Occupation/lifecycle migration revisited the milestone 18–19 YRpp paths and commit
 above for Mark/Unlimbo/Limbo, foundation, membership and Submit/Remove hypotheses.
 Actual Terrain/type/Layer RTTI and slots, aligned Foundation INI association and

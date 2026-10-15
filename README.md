@@ -44,7 +44,10 @@ pass **17,340 fresh results on each engine**, with all four sanitizer replays,
 ordered-write/arena/caller audits and equality to retained disc expectations.
 [MIX primitives and bootstrap requests](docs/ARCHIVES_1006.md) pass **5,344 fresh
 results per engine**, both sanitizer replays and 84 separate original-only
-assertions. Complete startup archive precedence and data promotion remain pending; the prepared prototype still
+assertions. [Later-startup and theater requests](docs/ARCHIVE_SEQUENCE_1006.md)
+pass **688 fresh results per engine**, both sanitizer replays and independently
+inspected language/bootstrap bridge ordering. Registration integration, effective
+patched inputs and data promotion remain pending; the prepared prototype still
 uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),

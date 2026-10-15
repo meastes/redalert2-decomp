@@ -10,7 +10,7 @@ docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
 docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
-docs/ARCHIVES_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
+docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -72,7 +72,11 @@ and docs/HANDOFF.md before continuing.
   bounded MIX/ASCII-CRC/bootstrap results per engine, both sanitizer replays and
   84 separate original-only file/failure assertions. Preserve signed midpoint
   lookup and duplicate index order; native malformed-input refusals are safety
-  guards. Complete startup archive precedence and data promotion
+  guards. ARCHIVE_SEQUENCE_1006.md adds 688 fresh later-startup/theater request
+  results per engine and both sanitizer replays, plus inspected language/bootstrap
+  bridge order. Initial temperate requests are GENERIC/TEMPERAT/TEM/ISOTEMP/ISOGEN;
+  retain supplied enumeration order. Helpers do not yet change AssetStore. Full
+  registration integration, effective patched assets and data promotion
   remain pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;

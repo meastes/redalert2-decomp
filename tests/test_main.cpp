@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/Archive.hpp"
+#include "assets/ArchiveSequence.hpp"
 #include "assets/Formats.hpp"
 #include "assets/GameAssets.hpp"
 #include "assets/MovementData.hpp"
@@ -244,6 +245,15 @@ int main() {
     rejects([&]{Mix bad{Data(negativeCount)};},"MIX negative signed count safety guard");
     std::array<bool,100> expansions{};expansions[0]=expansions[4]=expansions[99]=true;
     require(baseMixBootstrapNames(expansions)==std::vector<std::string>({"expand99.mix","expand04.mix","expand00.mix","ra2.mix","cache.mix","local.mix"}),"MIX descending bootstrap requests");
+    require(theaterMixRequests(0,-1)==std::vector<std::string>({"generic.mix","temperat.mix","tem.mix","isotemp.mix","isogen.mix"}),"MIX first temperate requests");
+    require(theaterMixRequests(0,0).empty(),"MIX same theater skips reload");
+    require(theaterMixRequests(1,0)==std::vector<std::string>({"snow.mix","sno.mix","isosnow.mix","isogen.mix"}),"MIX snow requests omit generic reload");
+    rejects([]{theaterMixRequests(3,-1);},"MIX unsupported theater request guard");
+    auto allExist=[](const std::string&){return true;};
+    auto requests=startupMixRequests(true,0,{"maps02.mix","maps01.mix"},{"movies02.mix","movies01.mix"},allExist);
+    require(requests.success&&requests.names==std::vector<std::string>({"conquer.mix","cameo.mix","maps02.mix","maps01.mix","multi.mix","theme.mix","movies02.mix","movies01.mix"}),"MIX supplied enumeration order retained");
+    require(!startupMixRequests(true,0,{}, {},allExist).success,"MIX missing enumerated map family stops startup");
+    rejects([&]{startupMixRequests(false,2,{}, {},allExist);},"MIX unverified media index guard");
     Bytes pal(768,63);auto p=readPalette(Data(pal));require(p[1].r==252&&p[0].a==0,"palette expansion");pal[0]=64;rejects([&]{readPalette(Data(pal));},"palette range");
     Bytes raw(11);put16(raw,0,1);put16(raw,2,1);Bytes lzo{28};lzo.insert(lzo.end(),raw.begin(),raw.end());lzo.insert(lzo.end(),{17,0,0});Bytes pack(4);put16(pack,0,unsigned(lzo.size()));put16(pack,2,11);pack.insert(pack.end(),lzo.begin(),lzo.end());require(unpackMap(pack)==raw,"LZO chunk framing");pack.pop_back();rejects([&]{unpackMap(pack);},"LZO truncated");
     Bytes tmp(1872);put32(tmp,0,1);put32(tmp,4,1);put32(tmp,8,60);put32(tmp,12,30);put32(tmp,16,20);std::fill(tmp.begin()+72,tmp.begin()+972,7);
