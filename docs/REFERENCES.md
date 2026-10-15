@@ -1,5 +1,14 @@
 # Public reference workflow
 
+October 15 model-input checkpoint: [UNIT_MODEL_INPUTS_1006.md](UNIT_MODEL_INPUTS_1006.md)
+revisits pinned recomp voxel docs/LICENSE and YRpp ObjectType ImageFile and
+TechnoType TurretCount/TurretOffset at the commits below. The default/image/art-
+section hypothesis is verified against exact base strings, scoped constructor/
+INI blocks, complete ReadString/trim/copy helpers and 4,322 fresh results. Present
+integer decoding, original INI text/index construction and full constructors remain
+open. Patched asset guards use the scoped inputs; model lifecycle/new drawing
+roots remain unwired. No header/reference/generated code was incorporated.
+
 October 15 model-loading checkpoint: [UNIT_MODELS_1006.md](UNIT_MODELS_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`/LICENSE, and YRpp

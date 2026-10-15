@@ -54,6 +54,11 @@ original/native protocol comparisons and both replays. Actual kind/count/section
 getters execute inside the complete root; filename requests, missing optional
 parts, failure cleanup and ordered cache reset are verified. File/allocator/parser
 services, Image/default construction and runtime wiring remain open.
+[Model image/count/offset inputs](docs/UNIT_MODEL_INPUTS_1006.md) now add 4,322
+fresh original/native results and both replays, including actual ReadString/trim/
+bounded-copy and missing integer fallbacks. Supplied HTNK resolves HTNK/0/0;
+patched asset naming and stock guards use this result. Present integer decoding,
+text/index construction, neutral actor fields and full drawing integration remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
