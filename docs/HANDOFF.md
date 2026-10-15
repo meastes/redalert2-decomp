@@ -1,3 +1,61 @@
+# Handoff — temporary Overlay base construction and cleanup verified
+
+October 15, 2026, after `76036ee`.
+[OVERLAY_OBJECT_LIFETIME_1006.md](OVERLAY_OBJECT_LIFETIME_1006.md) adds **3,681
+fresh original/native cases** and both replays, joining actual Abstract/Object/
+resource construction, ordinary placement, retirement and nonempty cleanup/
+Overlay destructor. This supersedes the earlier inspection-only base/retirement
+boundary within the new suite. The helper remains unwired/not nested in decoded
+reader. Same terrain-aware crossing/cliff capability and full base RA2 then YR
+remain incomplete. This is local verification, not independent acceptance.
+
+Preserve resource tag before zero words, four ordered registrations, count before
+slot and low-byte growth; optional tag/removed-one expiration/rejected Limbo/
+active=0/queue order; all retirement duplicates before one Overlay-registry
+removal and capacity tails. Actual Release returns one; four supplied negative
+RTTI comparisons bound the Overlay-only domain. Base Object destructor/broadcast/
+tag internals/RTTI/heap and Cell lookup/resource/recalculation/redraw services
+remain supplied. Persistent retirement and alternate overlays remain refused.
+
+Twenty-two complete ranges / 1,847 inspected instructions execute unchanged.
+Current receipts: `private/map-depth-1006/overlay-object-lifetime-v2/`. Counts:
+16,494 outer audits, 6,345 Overlay/Abstract/Object/identity constructor entries,
+6,342 counter, 12,690 embedded resource constructor, 11,886 retirement, 16,778
+Object Limbo, 2,229 cleanup, 11,036 inactive predicate, 4,892 Release/Overlay
+destructor, 20,134 search; 505,647 ordered selected stores and 105,643 supplied
+services. Full selected state/six registries/freed-service counts/ordered digests,
+caller/return/register/input/nonselected-byte/tail/vtable/constructor-return
+guards pass. v1 precedes final vtable/return guards and stays historical.
+
+Both builds, **539 Python tests**, **33 normal / 32 sanitizer CTests**, source/
+diff/local-link audits pass. All prior 38 source/runner sets and decoder remain
+current; coverage is **40 sets / 856 source entries**. Actual rebuilt SDL baseline
+passes 79 samples/78 updates, selection/right-click/light/culling/clipping/cache/
+pan return. This is existing baseline integration, not new lifetime/runtime or
+original-frame proof. No new screenshot inspection. Only Apple Silicon macOS is
+tested. Both supplied engines freshly retain e6418111... identity; embedded
+version, patch lineage and reported no-CD provenance remain distinct.
+
+Fresh driver/original/native 14.871/14.147/0.069 s (CLI 15.004 s). Normal/sanitizer
+replay CLI 0.768/2.483 s; normal initial build/guard rebuild 6.831/8.028 s,
+sanitizer build 11.201 s; Python CLI 2.505 s (unittest 0.672 s), test.command
+2.203 s, sanitizer CTest 5.148 s, actual SDL 2.332 s. Intermediate timings/runs
+remain private. No original/native mismatch, failed build/test or gameplay repair.
+Full delivery/initial continuation elapsed unavailable. No workers, new transfer,
+Windows/source-install/system action or dependency.
+
+**Continue the same capability:** map-required wall/bridge placement, shared
+decoded-reader/Cell/resource/recalculation join and overlay-bearing map resource/
+wall-owner effects. Then prepared Cell/TMP through actual Foot/base-depth and
+Unit/world, with actual SDL level crossing and parked `(51,72)`, elevation 4.
+Runtime depth fields stay neutral. Full parser/defaults/actor/contact/cache/heap
+lifetime, scheduling/camera/fog/UI/pathfinding and whole-frame parity stay open.
+Baseline: `./build.command`, `./test.command`, `./run.command --crossing-light-demo`;
+select Rhino, G/right-click moves, L toggles light, R resets. Detailed commands and
+service boundaries are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — ordinary temporary Overlay placement verified
 
 October 15, 2026, after `ddff77e`.
