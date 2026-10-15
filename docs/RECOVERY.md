@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Map finalization with actual floor height](RESIDENT_FLOOR_1006.md) nests the
+actual Cell-center/floor/lazy-plane path in the shared later parent: 268 fresh
+scenarios, 816 actual floor queries, 35 entered ranges / 3,435 instructions.
+Height changes owner selection in a same-XY regression. Preserve post-recalculation
+Cell reads and skipped-wall lazy-state suppression; older G/wall receipts retain
+supplied height. Initial/global/type/actor storage remains supplied and runtime
+depth is neutral pending prepared-map Foot/world and SDL crossing/cliff integration.
+
 [Cell and map floor height](MAP_FLOOR_HEIGHT_1006.md) adds five complete entered
 roots / 413 instructions, 4,279 fresh sequences / 13,382 queries and both replays.
 Preserve stale lazy state, signed/wrapped level bias, all 20 ramp planes, low X/Y

@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 combined map/floor dependency: [RESIDENT_FLOOR_1006.md](RESIDENT_FLOOR_1006.md)
+consults the same pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`CellClass.h` SetWallOwner/GetCellCoords/GetFloorHeight and Map/Abstract distance
+leads. Hypothesis: candidate distances observe the recalculated Cell ramp/current
+level and share lazy height state. Exact base execution verifies 268 scenarios /
+816 actual floor chains, including a height-dependent owner change; YR names and
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` voxel context remain leads.
+Initial/global/type/actor records, startup and runtime remain explicit boundaries.
+No upstream/header/generated/lifted code or extracted table incorporated; existing
+license/provenance notes remain unchanged.
+
 October 15 floor-height dependency: [MAP_FLOOR_HEIGHT_1006.md](MAP_FLOOR_HEIGHT_1006.md)
 consults pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `CellClass.h`
 GetFloorHeight/GetCellCoords, `MapClass.h` GetCellFloorHeight and earlier Abstract/

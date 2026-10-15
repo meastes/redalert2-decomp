@@ -1,3 +1,95 @@
+# Handoff — actual floor height joined to map finalization
+
+October 15, 2026, after `6cd79d3`.
+[RESIDENT_FLOOR_1006.md](RESIDENT_FLOOR_1006.md) adds **268 fresh original/native
+scenarios and both replays** with actual Cell-center/floor/lazy-plane arithmetic
+inside shared later map finalization and wall-owner distance. **816 actual floor
+queries**, 35 entered complete ranges / 3,435 instructions from 42 allowed /
+3,737 inspected. The helper is not wired into the application. Prepared-map
+Foot/base-depth/Unit-world, actual level crossing and parked `(51,72)`, elevation 4
+remain incomplete; runtime depth stays neutral. Full native base RA2 then YR remain
+the active goal. This is a locally verified checkpoint, not independent acceptance
+or a completed playable terrain-depth capability.
+
+`finalizeResidentMapWithFloor` binds existing recovered kernels on the **current
+shared Cell after recalculation**, preserving resource-before-recalculation and
+the later overlay read. No floor work occurs after wall clearing or without an
+eligible candidate. Shared lazy state retains independent bits/cache/planes across
+all candidates/Cells. Same-XY candidates at Z=0/832 select owner 7 on flat level 4,
+then 9 with ramp 1; the initial slope 20 differs in both, detecting stale capture.
+Initial/template/live-height/type/actor/house/registry/terrain/geometry/table and
+resource records remain supplied. In particular 104 is a supplied global input,
+not recovered startup. Empty transient list/no tags/no occupants, factory-disabled
+lighting and read-only observers remain explicit bounds. Candidate-count and
+extra-supplied-distance refusals are native safety boundaries. No runtime binary
+read boundary expanded. The helper remains assets-only and SDL/render independent.
+
+F is a distinct fixture, rejects supplied Cell heights and bounds ramps to 0..20.
+Historical G/wall fixtures keep their supplied-height scope. Earlier parent
+expectations supply **scenario inputs only**, with receipt/hash checked; new
+behavior expectations are freshly executed in one guest. Resource construction/
+INI/list and earlier map/overlay readers do not execute in this parent. Full
+initial/type/actor/occupant/tag/bridge associations, original startup and heap/
+converter/cache ownership, visibility/pathfinding/scheduling/frame fidelity remain
+open. Initializer split-store order and complete read order are not compared.
+
+Receipts `private/map-depth-1006/resident-floor-v1/`: 269 audited calls including
+direction initialization, 41,482 actual resource/Cell/passability/permission/light
+entries each, 594 owner calls, 816 distance/center/floor chains, 342 lazy flag stores,
+20,520 plane writes and 124,446 selected buffer writes. The inherited parent hook
+observes 9,941,197 total guest writes including stack writes. Selected Cell/light/
+owner fields, both complete buffers, cursor/fallback, visits, ordered query/store
+digests, wrapped resource total and complete final lazy-state hash match. Caller/
+return/ESP/register/code/write/input/capacity-tail/nonselected-byte guards pass;
+original instructions remain unchanged. All 20 ramps, partial/warm state, live
+height 104/208, skipped paths and first-distance ties receive combined comparisons.
+
+All 64 earlier applicable map/world normal/sanitizer sets replay against rebuilt
+runners, plus both new ones. Fresh affected proofs: **sweep-v7 (129), map-preparation-v10
+(65), resident-map-v9 (51), resident-finalization-v2 (35)**. Commands/results/labels
+are unchanged from predecessors; supplied-height G evidence is not relabeled.
+Closing inventory: **66 sets / 2,134 source entries**, current source/runner/
+expectation/retained-decoder/input hashes. Both builds, **632 Python tests**,
+**45 normal / 44 sanitizer CTests**, source/diff/local-link audits pass. Source
+audit checks 801 candidates; proprietary data/binaries/research stay ignored.
+
+Actual SDL moving-light crossing passes 79 samples / 78 updates, brightness
+1450..1512, selection/right-click/occlusion/clipping/culling/cache bypass/pan/
+no trails. Capture inspected; frame/summary equal the prior baseline. This checks
+existing native integration, not the new helper or original-frame parity.
+Try `./run.command --crossing-light-demo` (select Rhino; G/right-click, L toggles
+light, R resets). Build/test/fresh/replay commands are in the linked note. Only
+Apple Silicon macOS is tested; Windows/Linux native builds remain unverified.
+
+Fresh driver generation **46.131 s**, native comparison **0.294 s**, total CLI
+**52.446 s**. New normal/sanitizer replay CLIs **6.240/10.885 s**. Changed-proof
+fresh CLIs **6.743/10.137/34.889/44.048 s**; full fresh/replay refresh **164.181 s**.
+Normal/sanitizer builds **20.457/22.042 s**, Python CLI **1.354 s** (unittest
+0.463 s), test.command **1.283 s**, sanitizer CTest **3.673 s**, SDL **3.048 s**,
+source audit **3.745 s**. Combined original/native pilot **3.655 s**. Builds,
+original generation and comparisons had no failed attempts or parity mismatches.
+One instruction-count diagnostic used system Python without pefile; rerunning in
+the existing tools environment succeeded. No accepted evidence or implementation
+changed for that diagnostic. No gameplay repair, evidence-cache infrastructure,
+worker or new dependency was introduced. Commands overlap; full inherited/active
+elapsed is unavailable. Closing audit interval since `6cd79d3` is retained privately
+and excludes remaining docs/commit work.
+
+Both private engines rehash to e6418111...; embedded-version, patch lineage and
+reported no-CD provenance remain distinct and pristine authenticity unverified.
+The approved Windows copy already exists; no new Windows/transfer/source-install/
+system action occurred. Reference/license boundaries are unchanged, with no
+upstream/header/generated/lifted code or extracted table incorporated.
+
+**Next:** bind prepared Cell/TMP/current floor to Foot/base-depth/Unit-world,
+resolving required original initial/type/actor/occupant/tag/bridge associations and
+preserving separately verified phase boundaries. Actual SDL level crossing and
+parked cliff remain acceptance scenarios before runtime depth promotion. Full
+startup/ownership/visibility/pathfinding/scheduling/frame parity and the complete
+game remain unachieved; keep the goal active.
+
+# Historical checkpoints
+
 # Handoff — Cell/map/relative floor height verified
 
 October 15, 2026, after `f7b247b`.

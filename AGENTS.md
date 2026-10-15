@@ -51,6 +51,17 @@ Also read docs/RESIDENT_OVERLAY_1006.md.
 Also read docs/MAP_WALL_OWNER_1006.md.
 Also read docs/RESIDENT_FINALIZATION_1006.md.
 Also read docs/MAP_FLOOR_HEIGHT_1006.md.
+Also read docs/RESIDENT_FLOOR_1006.md.
+
+- RESIDENT_FLOOR_1006.md joins actual Cell-center/floor/lazy planes to shared
+  map finalization/wall distance: 268 fresh scenarios, 816 actual floor queries,
+  35 entered ranges / 3,435 instructions. Preserve post-recalculation Cell reads,
+  height-dependent owner choice and no lazy work for cleared/empty/ineligible
+  wall paths. F rejects supplied Cell heights; older G/wall receipts keep supplied
+  height scope. Initial globals/template/type/actor/house/registry/terrain records
+  remain supplied; helper unwired/runtime depth neutral. Continue prepared Cell/
+  TMP-to-Foot/base-depth/Unit-world then actual SDL level crossing/parked cliff.
+  No workers, new runtime binary reads or startup/frame parity claim.
 
 - MAP_FLOOR_HEIGHT_1006.md adds 4,279 fresh finite height sequences / 13,382
   queries and both replays: five complete entered roots / 413 instructions,
