@@ -94,6 +94,13 @@ including six resets, with normal/sanitizer replay. Cold/warm full-buffer/pool
 and index states match for all three parts and headings. Sufficient supplied
 pool/heap and healthy records remain explicit; the helper remains unwired pending
 Unit/depth/shadow/final-surface integration.
+[Complete Unit-to-staging integration](docs/UNIT_VOXEL_STAGING_1006.md) adds
+286 fresh results including 20 resets and both replays. Actual Unit/Foot/cache/
+raster/snapshot/cached children, independent part indexes, bounds and byte cleanup
+now execute together. Full composed stencil/pool/index and post-clear state match.
+The extracted Foot/Techno boundary has fresh 732-result receipts and both replays;
+584 prior snapshot results also replay. This helper remains unwired pending actual
+depth/final-surface/shadow children; the playable crossing remains unchanged.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

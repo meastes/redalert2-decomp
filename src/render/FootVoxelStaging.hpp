@@ -34,4 +34,9 @@ FootVoxelDrawResult drawOrdinaryFootVoxelPart(const RasterData&,const RenderData
     const VoxelModel*,const Animation*,const VoxelPalette&,const FootLitRequest&,
     bool hasDrive,bool disableCache,VoxelSnapshotIndex*,VoxelSnapshotPool&,
     const StagedVoxelPartServices&,const IndexRemap&,UnitStaging&);
+// Direct Techno boundary for callers that have already executed Foot forwarding.
+FootVoxelDrawResult drawOrdinaryTechnoVoxelPart(const RasterData&,const RenderData&,
+    const VoxelModel*,const Animation*,const VoxelPalette&,const FootLitRequest&,
+    bool disableCache,VoxelSnapshotIndex*,VoxelSnapshotPool&,
+    const StagedVoxelPartServices&,const IndexRemap&,UnitStaging&);
 }

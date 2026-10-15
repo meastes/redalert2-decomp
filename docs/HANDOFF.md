@@ -1,4 +1,62 @@
-# Handoff — actual Foot/cache parent and pixel children joined
+# Handoff — complete Unit caller and actual voxel staging joined
+
+October 15, 2026, after `93a5b46`. [UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md)
+adds **286 fresh results including 20 resets**, normal/ASan/UBSan replay and
+complete Unit -> Foot/Drive -> Techno cache -> raster/staging/snapshot/cached
+nesting. Actual BSurface bounds and byte Fill execute in the same root. The
+readable `UnitVoxelStaging.*` helper remains unwired. This is a prerequisite in
+the same moving/turning/current-cell-light delivery, not a gameplay milestone.
+
+The Unit helper already performs Foot forwarding. Its lit callback now binds
+directly to exported `drawOrdinaryTechnoVoxelPart`; never apply Foot/offset twice.
+The extracted old helper has **732 fresh source-matched results** and both
+replays in `foot-stage-v2/`; v1 remains historical. Three independent indexes
+share a supplied pool. Preserve warm prechecks before bypass/model validity,
+body HVA frame count before body validity, zero part flags, dirty synchronization,
+full final/shadow stencil, surface/flag restoration before shadow, then clipped
+saved-dirty clear retaining the rectangle and bytes outside it. Stock one-frame
+HVA is a supplied input, even with a missing body model. Camera/template/healthy
+records, scalar getters, heap/sufficient pool and final world/depth/shadow services
+remain supplied; full ownership/lifetime/pitch invalidation are not claimed.
+
+Both palettes/all headings, independent partial caches, changed pitch/brightness/
+models, disable/key bypass, absent barrel, persistent surface and clipped/invalid
+cleanup cases match complete stencil, normalized pool/cursor and three index
+states. Audits: **542 roots / 124 allocations**, **266 actual Unit roots/fills**,
+702 Foot/Drive/cache calls, 280 rasters, 220 snapshots, 386 cached draws / 13,796
+spans, 1,078 bounds calls and 300,982 bounded encoder reads. These are execution
+counts, not additional independent comparisons. No reference/header/generated
+code, original instruction patch or native numeric workaround was introduced.
+
+Receipts: `private/unit-draw-1006/unit-stage-v1/`, `foot-stage-v2/`, both replays;
+584 prior snapshot results also replay on both current builds. Builds, **341
+Python tests**, **12 normal / 11 sanitizer CTest checks**, source/diff/link audits
+and actual unchanged SDL crossing pass. SDL: 79 samples / 78 updates, selection/
+right-click, 22 occluded samples / maximum 150 hidden pixels, no trails, bypass,
+clipping and pan return. Occluded PNG visually inspected. This checks milestone
+20, not the unwired join or original whole-frame fidelity. The app remains arm64;
+only Apple Silicon macOS is tested. Both private supplied/reported no-CD engines
+rehash e6418111...; no Windows action/transfer or source/system change occurred.
+
+Unit fresh driver/original/native: **443.955/428.101/0.162 s**; changed-source Foot
+**612.488/602.215/0.247 s**. Unit replay **0.084/0.617 s**, Foot **0.195/1.461 s**,
+snapshot **0.074/1.295 s** for native/sanitizer comparisons. SDL **3.339 s**.
+Runs may contend; these are not FPS claims. Private start/attempts/closing notes
+record accounting; inherited full-delivery/build/interrupted-run elapsed times
+are unavailable. Four-case pilot passed. A preliminary full Unit run was stopped
+before receipts to make inspection call records JSON-stable; exact replay then
+passed. No gameplay repair, worker or new evidence cache. Locally verified,
+not independently accepted. Full base RA2 then YR remains active/incomplete.
+
+**Continue the same drawing delivery.** Next nest actual ordinary Foot/base depth
+and the stock nonzero bridge-size final surface branch into this Unit root, then
+actual shadow children before runtime wiring. Reuse existing exact inspections
+and eligible expectations; changed source identities require fresh evidence in
+new directories. Keep the current crossing/current-cell-light scenario as the
+observable acceptance target. Full construction/ownership, pitch invalidation,
+pool lifecycle, decorations, scheduling/camera/fog/UI and frame parity remain open.
+
+# Earlier handoff — actual Foot/cache parent and pixel children joined
 
 October 15, 2026, after `cc2b411`. [FOOT_VOXEL_STAGING_1006.md](FOOT_VOXEL_STAGING_1006.md)
 adds **732 fresh joined results including six resets** and both normal/ASan/UBSan
