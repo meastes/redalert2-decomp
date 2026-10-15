@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Shared overlay map preparation](docs/OVERLAY_MAP_PREPARATION_1006.md) joins the
+decoded reader, temporary base construction, ordinary/wall placement, wall updates,
+retirement and cleanup on shared Cells. Ten fresh exact-engine scenarios include
+all 660 supplied-map overlays / 13,515 Cells, with normal and sanitizer replays.
+Resource/Cell recalculation effects remain services and runtime wiring is pending;
+terrain-aware crossing/cliff integration remains the active capability.
+
 [Wall construction and shared update](docs/OVERLAY_WALL_CONSTRUCTION_1006.md)
 join constructor/Unlimbo/Mark with actual wall-update children on shared Cells:
 1,560 fresh exact-engine cases and both replays. Owner/neighbor effects now

@@ -42,6 +42,21 @@ Also read docs/OVERLAY_OBJECT_LIFETIME_1006.md.
 Also read docs/OVERLAY_WALL_PLACEMENT_1006.md.
 Also read docs/MAP_WALL_UPDATE_1006.md.
 Also read docs/OVERLAY_WALL_CONSTRUCTION_1006.md.
+Also read docs/OVERLAY_MAP_PREPARATION_1006.md.
+
+- OVERLAY_MAP_PREPARATION_1006.md joins actual decoded reader/base construction/
+  ordinary/wall placement/wall update/retirement/cleanup on shared Cells: ten fresh
+  scenarios, 38 complete ranges / 3,176 instructions and both replays. Both owned
+  scenarios process all 660 overlays / 13,515 Cells. Preserve shared mutation,
+  type-before-data, constructor flag -1/reset, low-byte growth/count-before-slot,
+  active retention and capacity tails. Resource/recalculation, host type/initial
+  Cell/image state, heap/bounds/queues/broadcast/RTTI/base destruction remain
+  services; diagnostic resource/passability writes are not original behavior.
+  Current affected receipts: reader-v2, placement-v6, lifetime-v5, wall-Mark-v3,
+  wall-construction-v3; both replays pass and old outputs equal prior scopes.
+  Helper/runtime unwired. Continue actual resource/Cell/LAT/passability/TMP and
+  overlay-bearing parent before Foot/world/SDL crossing/cliff; depth stays neutral.
+  No workers requested.
 
 - OVERLAY_WALL_CONSTRUCTION_1006.md adds 1,560 fresh actual constructor/Unlimbo/
   loaded-wall-Mark/wall-update results and both replays: 20 complete ranges /

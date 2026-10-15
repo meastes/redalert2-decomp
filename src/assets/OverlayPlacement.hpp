@@ -14,7 +14,7 @@ struct TransientMapOverlay {
     std::uint8_t onMap=0,redraw=0,limbo=1,active=1;
     std::uint32_t identityToken=0;
 };
-struct OverlayPlacementCell : MapWallCell {
+struct OverlayPlacementCell : OverlayLoadCell {
     // Placement and wall update share the same selected Cell fields/storage.
     std::uint8_t slope=0;
 };

@@ -7,7 +7,7 @@ from compare_terrain_visibility import ROOT,native
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_map_overlay_loading import verify
-SOURCES=('src/assets/MapOverlayLoading.hpp','src/assets/MapOverlayLoading.cpp',
+SOURCES=('src/assets/MapWallUpdate.hpp','src/assets/MapOverlayLoading.hpp','src/assets/MapOverlayLoading.cpp',
  'src/assets/OverlayTypeInputs.hpp','src/assets/MapCellInputs.hpp',
  'tests/map_overlay_loading_vectors.cpp','tests/compare_map_overlay_loading.py',
  'tests/original_map_overlay_loading.py','tools/verify_map_overlay_loading.py',

@@ -1,3 +1,75 @@
+# Handoff — shared overlay map preparation verified
+
+October 15, 2026, after `d8eada9`.
+[OVERLAY_MAP_PREPARATION_1006.md](OVERLAY_MAP_PREPARATION_1006.md) joins decoded
+reader, actual Abstract/Object/Overlay construction, ordinary/wall placement,
+wall update, retirement and nonempty cleanup on shared Cells. **Ten complete
+fresh original/native scenarios** and both replays pass; all **38 complete ranges /
+3,176 inspected instructions** enter unchanged. Two supplied-map scenarios process
+all 660 overlays / 13,515 Cells each (both passes and type-only). Native helper
+remains unwired. Same terrain-aware Foot/world crossing and parked `(51,72)`,
+elevation 4 capability/full base RA2 then YR remain incomplete. This is local
+checkpoint verification, not independent acceptance.
+
+Reader/placement/wall records now share selected storage. Preserve type-before-
+data/Y-major order, identity/base/Overlay registrations before invalid coordinates,
+low-byte growth/count-before-slot, constructor flag -1/reset, base writes before
+rejection, wall update before later effects, active retention and capacity tails.
+Helper binds every lookup to one storage provider and actual lifetime children.
+Native retained freed records/handles are diagnostic storage; no base-registration
+destruction/heap ownership claim. Resource callback writes a diagnostic formula,
+recalculation writes presence-based passability: neither is original Cell behavior.
+Host type/image/initial Cell state, decoding, bounds/camera/queues/zones/heap,
+full expiration broadcasts, RTTI and base destruction remain supplied.
+
+Current receipts: `private/map-depth-1006/overlay-map-preparation-v1/`.
+10 outer audits, 1,332 constructors, 1,328 Mark/retirement/destructor, 2,664 resource
+constructors, 2,656 rejected-Limbo, 3,984 pointer searches, 1,574,204 permission,
+20,088 lookup and 194 wall-update entries. **982,224 selected guest stores /
+3,437,518 supplied calls** compare through ordered digests. Complete selected
+Cell/actor/base/registry/stream/provider/global/freed state, caller/register/return/
+immutable-input/nonselected-byte/raw-allocation/capacity-tail guards pass. Full
+read order is not claimed. Images resident, CellAnim/occupancy/slope zero and
+other initial fields are supplied; no actual loaded TMP/type startup proof.
+
+Changed-source proofs are fresh: reader-v2 (1,111), placement-v6 (1,180),
+lifetime-v5 (3,681), wall-Mark-v3 (2,000), wall-construction-v3 (1,560), all with
+both replays. Their commands/labels/results equal previous scopes; historical
+receipts remain intact. All other source/runner/decoder identities stay current:
+**48 sets / 1,118 source entries**. Both builds, **567 Python tests**, **37 normal /
+36 sanitizer CTests**, source/diff/local-link checks pass. Actual rebuilt SDL
+baseline passes selection/right-click, 79 samples/78 updates, changing light,
+culling/clipping/cache bypass/pan/no trails; captured occluded frame inspected.
+Existing native integration only, not new helper/runtime or original-frame proof.
+Only Apple Silicon macOS is tested; e6418111... hashes/provenance remain unchanged.
+
+Driver/original/native 218.050/214.897/0.168 s (CLI 218.263 s), replay CLI
+2.221/14.827 s, four-scenario probe 41.068 s. Builds 11.696/6.428 s; sanitizer
+10.615/7.308 s. Fresh reader/ordinary/lifetime/wall-Mark/wall-construction CLI
+114.326/1.320/17.824/2.888/18.222 s. Final Python CLI 0.433 s (unittest 0.245 s),
+test.command 2.474 s, sanitizer CTest 2.692 s, actual SDL 2.424 s. Independent
+checks ran concurrently. A Python syntax typo was caught before the probe; one
+Python guard assertion mislabeled a valid empty command and was corrected.
+Private audit first raced an unfinished replay receipt, then passed after that
+same run completed. Sandbox status command was unavailable; live exec handles
+were retained, with no restarted original runs. No original/native mismatch,
+failed build or gameplay repair. Full delivery/initial continuation elapsed
+unavailable. No workers/new Windows/transfer/source/system changes/dependency.
+
+**Continue the same capability:** bind actual resource classification/update and
+complete Cell recalculation/LAT/passability/TMP children over these shared records,
+with original input/initialization associations and the overlay-bearing preparation
+parent. Then prepared Cell/TMP-to-Foot/base-depth and Unit/world, actual SDL level
+crossing and parked cliff. Runtime depth stays neutral until proven. Full parser/
+defaults/actor/contact/cache/heap lifetime, scheduling/camera/fog/UI/pathfinding and
+whole-frame parity remain open; special long-bridge/vein gameplay stays deferred
+beyond chosen-map placement needs. Build/test/replay commands are in the linked
+note; playable baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — wall construction and shared update verified
 
 October 15, 2026, after `fc87af8`.
