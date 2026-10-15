@@ -26,8 +26,20 @@ docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
-docs/SHADOW_VOXEL_WORLD_1006.md and docs/HANDOFF.md
+docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md and docs/HANDOFF.md
 before continuing.
+
+- UNIT_VOXEL_SHADOW_WORLD_1006.md nests actual Foot shadow/fresh raster/snapshot/
+  recursive cache/raw and compressed world spans inside complete Unit/staging/
+  depth/final drawing: 152 fresh results including eight resets and both replays.
+  Four independent indexes share the supplied pool; shadow is +0x23C. Preserve
+  restored flags/stencil, shared immutable depth inputs and saved pre-shadow
+  cleanup rectangle even when shadow enlarges global dirty bounds. Loaded body/
+  one-frame HVA, healthy Track/ground/ramp-zero, identity global/no half scale and
+  sufficient pool/successful heap remain supplied. Helper stays unwired; next
+  nest ordinary DrawIt/visibility/current-cell-light caller, then runtime and
+  crossing acceptance. Full ownership/lifetime/pitch invalidation/status/ramps/
+  scheduling/camera/fog/UI and whole-frame parity remain open.
 
 - SHADOW_VOXEL_WORLD_1006.md joins the actual complete shadow parent/fresh render/
   snapshot/recursive hit/raw and compressed world pixels: 402 fresh results

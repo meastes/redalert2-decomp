@@ -1,3 +1,54 @@
+# Handoff — complete Unit world and shadow children joined
+
+October 15, 2026, after `c3c2b78`.
+[UNIT_VOXEL_SHADOW_WORLD_1006.md](UNIT_VOXEL_SHADOW_WORLD_1006.md) adds **152 fresh
+original/native results including eight resets**, normal and ASan/UBSan replays.
+Actual Unit/staging/depth/final drawing now nests Foot shadow forwarding, fresh
+render/snapshot/recursive cache/raw and compressed world spans in one root.
+Complete world/stencil/cleanup/pool/four-index state matches; depth/alpha remain
+unchanged. The helper stays unwired. This advances the same moving/turning/
+current-cell-light drawing delivery, not a new gameplay milestone.
+
+Four independent indexes share the supplied pool; shadow is type +0x23C. Preserve
+restored flags/composed stencil and saved pre-shadow dirty cleanup even when the
+shadow enlarges global dirty bounds. Loaded one-section body/one-frame HVA,
+healthy Track/ground/ramp-zero, identity global/no half scale, zero Z-shape,
+map/type/actor/planes/converter and successful heap/sufficient pool remain supplied.
+No ownership/failure/eviction/lifetime/pitch invalidation/status/ramps/frame claim.
+Existing numeric/oracle/runner sources remain frozen and their prior Unit/world,
+cached-shadow and complete-shadow normal/sanitizer receipts remain eligible.
+
+Receipts: `private/unit-draw-1006/unit-shadow-world-v1/`, both replays. Counts:
+306 checked roots / 120 allocations, 144 Unit roots/Foot shadow entries, 208
+shadow-parent entries, 82 fresh shadow renders, 4,913 compressed / 786 raw shadow
+spans, 220,725 checked zero Z-shape bytes and 344,255 bounded encoder reads.
+Builds, 372 Python tests, 16 normal / 15 sanitizer CTests and source/diff/local-link
+audits pass. Existing actual SDL crossing: 79 samples / 78 updates, 22 occluded
+samples / maximum 150 hidden pixels, selection/right-click, no trails, bypass,
+clipping/pan return. PNG visually inspected; it checks existing runtime, not the
+unwired helper or original whole-frame fidelity. Only Apple Silicon macOS tested.
+
+Fresh driver/original/native **1335.806/1291.513/0.229 s**; normal replay driver/
+native **43.493/0.083 s**, sanitizer **45.787/2.696 s**. Normal/sanitizer builds
+**3.890/7.460 s**; test drivers **0.990/1.780 s**, Python **1.480 s**, SDL
+**2.970 s**. Private start/attempts/closing records retain accounting and unavailable
+inherited/build times. First pilot exposed the older lit-only generic world
+assertion on raw shadows; the new scoped fixture distinguishes it without changing
+original instructions or native arithmetic. Final five-result pilot/full suite pass.
+No worker/new evidence cache/gameplay repair/source/system/Windows change occurred.
+Both supplied engines retain hash e6418111...; reported no-CD provenance is retained.
+Locally verified, not independently accepted; full base RA2 then YR stays active.
+
+**Continue the same drawing delivery.** Nest ordinary DrawIt/visibility/current-
+cell-light caller around this complete child, then runtime wiring and reproducible
+moving/turning/lighting crossing acceptance. Private `caller-world-next.json` holds
+inspection leads only. Prepare caller fields before inherited actor snapshots;
+preserve four indexes/pool/planes and registry tails. Begin map mode 0 (coordinate
+cell bit 0x100 is refused). Retain healthy original-visible/no bridge/no harvester/
+no flag/inactive timer, stock settled barrel pitch 14336 and disc runtime path.
+Full actor/map/type/pool construction/ownership, cache lifetime/invalidation,
+decorations, scheduling/camera/fog/UI and whole-frame parity remain open.
+
 # Handoff — complete shadow cache, render and world pixels verified
 
 October 15, 2026, after `cd03eb9`. [SHADOW_VOXEL_WORLD_1006.md](SHADOW_VOXEL_WORLD_1006.md)

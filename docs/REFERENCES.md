@@ -1,5 +1,15 @@
 # Public reference workflow
 
+October 15 complete Unit/world/shadow join:
+[UNIT_VOXEL_SHADOW_WORLD_1006.md](UNIT_VOXEL_SHADOW_WORLD_1006.md) revisits pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` Shadows/cache
+and LICENSE, plus YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+Techno/Foot/TechnoType/Surface declarations. Hypothesis: the actual Unit root can
+forward through Foot into the complete shadow child with a fourth index/shared
+pool and saved-dirty cleanup. Exact base inspection and 152 fresh results verify
+that bounded nesting. No upstream/header/generated code was incorporated. Caller/
+runtime wiring, ownership/lifetime and whole-frame parity remain open.
+
 October 15 complete shadow/world join: [SHADOW_VOXEL_WORLD_1006.md](SHADOW_VOXEL_WORLD_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` Shadows/cache and LICENSE, plus YRpp
