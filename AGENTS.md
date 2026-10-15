@@ -24,9 +24,21 @@ docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
 docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
-docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md and docs/HANDOFF.md
+docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
+docs/UNIT_VOXEL_WORLD_1006.md and docs/HANDOFF.md
 before continuing.
 
+- UNIT_VOXEL_WORLD_1006.md joins actual ordinary Foot depth/gradient, ramp-zero
+  base depth across headings and stock split final RGB565 surfaces into the
+  unchanged complete Unit/staging root: 284 fresh results including twelve resets
+  and both replays. Shared generic surfaces have staging and world receivers;
+  cached zero-flag staging also executes with initialized world depth/alpha globals.
+  Preserve stock metadata 10/8/13/0 and TooBigToFitUnderBridge=1, immutable matched
+  planes and contained clips. Map/tile dimension/contact/house/palette/camera/type/
+  HVA records, successful heap/sufficient pool and base callback remain supplied.
+  Shadow stays supplied and the helper unwired. Next actual shadow children, then
+  caller/runtime integration and current-cell-light crossing acceptance. No ramp/
+  status/ownership/eviction/lifetime/pitch invalidation or whole-frame parity claim.
 - UNIT_VOXEL_STAGING_1006.md nests the complete Unit root around actual Foot/
   Drive/Techno/raster/staging/snapshot/cached children plus actual bounds/byte
   Fill: 286 fresh results including 20 resets and both replays. The extracted

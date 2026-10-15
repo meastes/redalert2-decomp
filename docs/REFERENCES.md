@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 Unit/world join: [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` and LICENSE, plus YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, Foot/Techno/TechnoType/Surface
+declarations. Hypothesis: actual ordinary Foot scalars and stock final copy can
+nest in the complete Unit/cache/staging root. Exact base inspection and 284
+fresh joined results verify the bounded map/plane profile, including both generic
+surface receivers and initialized-global cached byte copies. No upstream/header/
+generated code is incorporated. Shadow, caller/runtime wiring, full ownership/
+lifetime and whole-frame parity remain open.
+
 October 15 Unit/staging join: [UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`'s separate staging/final-copy chain and LICENSE, plus YRpp
