@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 Cell tile variants: [TILE_VARIANTS_1006.md](TILE_VARIANTS_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`CellClass.h`/`Randomizer.h`. Hypothesis: variation preserves shared RNG consumption
+and persistent first-use state. Recomp supplies no verified base algorithm; YR
+names/layout are leads. Three complete base ranges / 165 instructions and 320 fresh
+comparisons verify the selector, actual XOR step, resident/null getter, signed-word
+normalization and complete RNG/cache state. No upstream/header/generated/lifted
+code or extracted table was embedded in native source. RNG seeding/global lifetime,
+parent usage/count reduction/load sweep, broader map initialization, runtime and
+whole-frame parity remain outside the claim.
+
 October 15 loaded theater associations:
 [THEATER_TILE_FILES_1006.md](THEATER_TILE_FILES_1006.md) revisits pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp

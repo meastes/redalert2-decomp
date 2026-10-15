@@ -31,8 +31,17 @@ docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
 docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
-docs/THEATER_TILE_FILES_1006.md and docs/HANDOFF.md
+docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md and docs/HANDOFF.md
 before continuing.
+
+- TILE_VARIANTS_1006.md verifies the complete Cell selector with actual XOR RNG
+  step/resident-null image getter: 320 fresh results and both replays, three
+  complete ranges / 165 instructions. Preserve first-use initialization before
+  small-set/null decisions, 64 retries per cell, linear +/-64 neighbor wrapping,
+  raw pattern return, signed-word sub-tile subtraction/division and full RNG/cache
+  state/consumption. Tables/initial state remain supplied, not embedded in native
+  code. Seeding/global lifetime, parent usage/count reduction/load sweep and wider
+  map initialization remain open; helper is unwired and runtime fields stay neutral.
 
 - THEATER_TILE_FILES_1006.md verifies complete nonlazy file/type/alternate binding
   with actual TMP color preparation: 135 fresh results and both replays, six

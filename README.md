@@ -4,6 +4,12 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Cell tile variants and the RNG step](docs/TILE_VARIANTS_1006.md) now verify
+first-use table initialization, generator consumption and signed sub-tile
+coordinates: 320 fresh original/native results and both replays. Initial RNG/cache
+state and original tables remain supplied; seeding/lifetime, parent usage/load
+sweep and broader map initialization are pending. This helper is unwired.
+
 [Loaded theater associations](docs/THEATER_TILE_FILES_1006.md) now verify ordered
 filename/marble fallback requests, primary/alternate links and loaded TMP color
 preparation: 135 fresh original/native results and both replays. INI/file-cache/
