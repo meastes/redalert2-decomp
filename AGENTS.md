@@ -49,6 +49,19 @@ Also read docs/RESOURCE_MAP_INPUTS_1006.md.
 Also read docs/RESIDENT_CELL_1006.md.
 Also read docs/RESIDENT_OVERLAY_1006.md.
 Also read docs/MAP_WALL_OWNER_1006.md.
+Also read docs/RESIDENT_FINALIZATION_1006.md.
+
+- RESIDENT_FINALIZATION_1006.md verifies the overlay-bearing later two-pass
+  parent with actual shared resource/Cell/LAT/passability/TMP/lighting/wall-owner
+  children: 35 fresh scenarios and both replays, 34 entered ranges / 3,128
+  instructions from 39 allowed / 3,368 inspected. Preserve complete first pass,
+  wrapped resource sum, resource-before-recalculation and post-recalculation wall
+  read. Empty transient list/no tags/no occupants, factory-disabled lighting and
+  supplied terrain/type/actor/house/height associations remain explicit. Resource
+  initialization is a separate audited guest/selected-record transfer; no reader/
+  startup order claim. Earlier APIs/fixtures retain guards/scopes. Helper unwired;
+  runtime depth neutral. Finish required original associations and prepared Cell/
+  TMP-to-Foot/base-depth/Unit-world, then actual SDL crossing/parked cliff. No workers.
 
 - MAP_WALL_OWNER_1006.md adds 637 fresh owner/Cell-target distance results and
   both replays: ten complete ranges / 266 instructions, actual coordinate/

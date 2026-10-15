@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+[Overlay-bearing map finalization](docs/RESIDENT_FINALIZATION_1006.md) now joins
+the later two-pass parent to actual shared resource/Cell/LAT/passability/TMP,
+lighting and wall-owner children. Thirty-five fresh exact-engine scenarios and
+both replays pass, including all 13,515 map positions / 660 decoded overlays in
+three cliff-mode fixtures. Initial terrain/type/actor/height inputs remain supplied;
+the helper is unwired and runtime depth stays neutral. Terrain-aware crossing/
+cliff integration remains incomplete. The existing demo is unchanged:
+`./run.command --crossing-light-demo`.
+
 [Wall ownership](docs/MAP_WALL_OWNER_1006.md) verifies the later map pass's
 nearest eligible building selection and nested Cell-target distance/getters:
 637 fresh exact-engine results and both replays. Terrain height and actor/house
