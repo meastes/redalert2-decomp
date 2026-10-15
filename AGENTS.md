@@ -28,8 +28,18 @@ docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
-docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md and docs/HANDOFF.md
+docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
+docs/MAP_CELL_PREPARATION_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_CELL_PREPARATION_1006.md nests actual LAT/passability/permission/lookup/TMP
+  children in complete ordinary Cell recalculation: 1,536 fresh joined results and
+  both replays, current cell-preparation-v2. Alternate post-LAT metadata makes saved
+  type retention observable; 305 changed-tile/alternate getters execute. Native
+  bindings use unchanged kernels; no runtime wiring. Registry/geometry/theater
+  globals/directions/records/speeds remain supplied. Verify original theater/type/
+  default/shift/map initialization associations next, then Foot/world/SDL crossing
+  and cliff acceptance; keep neutral runtime fields until those inputs are proven.
 
 - MAP_CELL_CHILDREN_1006.md verifies complete LAT, empty-cell passability and
   map permission with actual lookup/word-add/resident image children: 5,888 fresh

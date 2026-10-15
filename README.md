@@ -21,6 +21,11 @@ add 5,888 fresh results and both replays, including actual map permission/lookup
 children. Their complete recalculation join, theater inputs and original map
 initialization order remain pending; the playable renderer is unchanged.
 
+[Complete ordinary Cell recalculation](docs/MAP_CELL_PREPARATION_1006.md) now
+nests those actual children in 1,536 fresh results and both replays, including
+different post-connectivity tile metadata. Theater/type/map construction and
+runtime association remain pending; neutral runtime fields are retained.
+
 The current patched renderer uses the [complete healthy Unit drawing chain](docs/UNIT_CALLER_WORLD_1006.md):
 ordinary visibility/DrawIt, current-cell brightness, settled stock barrel pitch,
 body/turret/barrel staging and compressed caches, final world surfaces and shadows.
