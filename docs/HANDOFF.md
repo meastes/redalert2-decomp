@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 ordinary scenery verified; migration continues
+# Handoff — supplied 1.006 occupation/lifecycle verified; data migration continues
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -7,7 +7,7 @@ milestone 18 as **aa0b5a3 — Recover ordinary Terrain occupation and cell membe
 This checkpoint prepares the user's preferred patched baseline. The full native-game goal remains active
 and incomplete; continue with bounded verified milestones, base RA2 before YR.
 
-Read [SCENERY_1006.md](SCENERY_1006.md), [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
+Read [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md), [SCENERY_1006.md](SCENERY_1006.md), [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.md), [VOXEL_CACHE_1006.md](VOXEL_CACHE_1006.md), [UNIT_LIGHTING_1006.md](UNIT_LIGHTING_1006.md), [STATIC_LIGHT_1006.md](STATIC_LIGHT_1006.md), [MAP_LIGHTING_1006.md](MAP_LIGHTING_1006.md), [STAGING_1006.md](STAGING_1006.md), [SHADOW_COLOR_1006.md](SHADOW_COLOR_1006.md), [COMPOSITION_1006.md](COMPOSITION_1006.md), [RASTER_1006.md](RASTER_1006.md), [PRESENTATION_1006.md](PRESENTATION_1006.md), [DRIVE_1006.md](DRIVE_1006.md),
 [BASELINE_1006.md](BASELINE_1006.md),
 [LIFECYCLE.md](LIFECYCLE.md), [OCCUPATION.md](OCCUPATION.md),
 [PROPS.md](PROPS.md), [TREE_TYPES.md](TREE_TYPES.md), [SCENERY.md](SCENERY.md),
@@ -17,7 +17,7 @@ Read [SCENERY_1006.md](SCENERY_1006.md), [SHADOW_KEYS_1006.md](SHADOW_KEYS_1006.
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),
-world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`), lit voxel-cache keys/reuse (`87e465a`) flat Unit shadow keys/Foot dispatch (`c4b0b7f`) and ordinary scenery/tree/prop profiles.**
+world/TMP/unit composition (`9a12034`), shadows/player colors (`3c32f05`), indexed staging/shadow-index decisions (`ac6adab`), ordinary map lighting (`8c82d86`), static sources (`8a918c2`), ordinary unit lighting (`51df1b9`), lit voxel-cache keys/reuse (`87e465a`) flat Unit shadow keys/Foot dispatch (`c4b0b7f`), ordinary scenery/tree/prop profiles (`896c0ec`) and ordinary occupation/lifecycle/layers.**
 [BASELINE_1006.md](BASELINE_1006.md) is the current recovery/provenance record.
 The private virtual patch engine returned 0 after 13 patches (four modified files,
 nine added, zero missing/invalid/skipped). All 16 final root files were saved and
@@ -416,6 +416,53 @@ executed no original routines and required no evidence regeneration. No playtest
 repair or new cache infrastructure occurred. These are partial costs,
 not total inherited delivery time or independent acceptance.
 
+## Ordinary occupation/lifecycle/layer checkpoint
+
+[TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) records **17,340 fresh results
+per engine**: 13,472 occupation and 3,868 lifecycle/layer/ground results. All four
+ASan/UBSan replays pass; commands and complete outputs equal each other and retained
+disc expectations. The 4,580 root lifecycle calls preserve the 1,695-call whole-map
+sequence, all 565 actors/13,515 cells, ordered writes/services and full capacity tails.
+No native C++ algorithms or runtime/prepared gates changed. Full-game completion,
+construction/traversal/visibility/resources/clearance and whole-frame parity remain open.
+
+56 complete selected ranges / 3,033 instructions and 190 new explicit mappings are
+checked without blanket relocation. Actual Terrain/type/Layer RTTI/slots and aligned
+Foundation loader/enum/40-byte stride association are verified. The height predicate
+retains its independently resolved threshold. Type-adjustment return addresses are
+mapped explicitly. Inspection of skipped status/resource branches is not executed
+parity, and the incidental +0x2FC table lookup is excluded. Existing actor/cell/type/
+scenario/tactical/input/table/freed-buffer audits remain. **20,471 callable roots
+per engine** additionally preserve the return-address slot; **11,161 image writes**
+obey bounded lazy-foundation/layer fields, with separate ordered layer-field checks.
+Startup initializers are separate from those counts/guards. Supplied fixture services
+remain as documented in OCCUPATION/LIFECYCLE; no original instructions are patched.
+
+Protected receipts: `private/migration/{allied-disc,supplied-ra2-1006}/{occupation,lifecycle}/`.
+Replay rejects changed source/input/engine/profile/suite/expectation identities and
+cannot replace fresh receipts. Mapping receipt:
+`private/patch-inspection/terrain-lifecycle-1006-mapping.json`. Checkpoint receipt:
+`private/migration/terrain-lifecycle-checkpoint-verification.json`, produced by the
+private `verify-terrain-lifecycle-checkpoint.py`. Ten profile/evidence guards pass.
+No upstream/header/generated code was incorporated; original files remain ignored.
+
+Original generation, disc / patched: occupation **8.08 / 8.44 s**, lifecycle
+**22.48 / 22.56 s**. Native comparison: **0.28 / 0.21 s**, **0.73 / 0.69 s**.
+Whole fresh CLIs: **10.16 / 9.87 s**, **24.39 / 25.24 s**. Sanitizer CLIs:
+**0.75 / 1.49 s**, **2.33 / 3.18 s**. Engines ran concurrently. Checkpoint
+verification: **2.31 s**. Earlier inherited delivery time is unavailable. Private
+probe syntax and missing inspected Foundation operands/helper bounds were corrected
+before accepted execution; no full comparison failed. No native playtest repair was
+needed. Build, native/import/preparation, owned-data checks and both **170-frame SDL
+regressions** pass. Sandbox SDL lacked displays; window-server runs passed. Only
+Apple Silicon macOS is tested. Independent review/acceptance has not occurred.
+
+Next: original archive precedence, effective patched map/rules/art inputs and
+coordinated prepared/runtime promotion. Applicable full verification and real SDL
+input/rendering on promoted data are required at the delivery boundary. Planned
+ground-layer draw traversal/eligibility and mixed actor integration follow that.
+Earlier checkpoint sections below retain their historical scope and next-work notes.
+
 ## Ordinary scenery/tree/prop checkpoint
 
 [SCENERY_1006.md](SCENERY_1006.md) records **2,356 fresh results per engine**:
@@ -469,8 +516,8 @@ then preparation/runtime promotion and actor traversal/drawing integration.
 The next complete delivery is **the selected 1.006 baseline running the existing
 prototype scenario**: original map, scenery, selectable Rhino, body/turret turning,
 movement and lighting/cache behavior with consistent prepared inputs. Dependencies
-remaining: occupation/lifecycle profiles, original
-archive precedence and coordinated preparation/runtime gate promotion. Completion
+remaining: original archive precedence and coordinated preparation/runtime gate
+promotion. Completion
 requires fresh applicable patched evidence, guarded replay of eligible unchanged
 coverage and complete native/owned-data/real SDL verification on promoted inputs.
 After delivery, proceed with the already planned actor traversal/drawing integration.
@@ -535,12 +582,13 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ./run.command --light-demo
 ./test.command --data-dir "$PWD/private/game"
 build/native/ra2-inspect private/game
-build/tools-env/bin/python tests/compare_lifecycle.py --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_lifecycle.py --exe private/disc-allied/game.exe \
+  --expectations private/migration/allied-disc/lifecycle/expected.json
 # After README's headless sanitizer build:
 build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
-  --expectations private/migration/disc-presentation-regressions/private/placement/expected.json \
-  --report private/migration/disc-presentation-regressions/private/lifecycle-sanitize-report.json
+  --expectations private/migration/allied-disc/lifecycle/expected.json \
+  --report private/migration/allied-disc/lifecycle/sanitize-replay-report.json
 python3 tools/audit_source.py
 build/tools-env/bin/python tests/test_facing_profiles.py
 build/tools-env/bin/python tools/verify_facing_mapping.py \
@@ -633,9 +681,10 @@ and `private/terrain-types/`. User-owned inputs remain read-only.
 
 ## Next work
 
-**Next bounded slice: continue patched profile/data migration**, beginning with
-scenery/type/prop/occupation/lifecycle profiles,
-then original archive precedence and consistent prepared inputs. Ground-layer
+**Next bounded slice: continue patched data migration**, beginning with
+original archive precedence and consistent prepared inputs. Bounded subsystem
+research profiles through occupation/lifecycle now have executed 1.006 evidence.
+Ground-layer
 sorting/draw traversal and Terrain draw eligibility follows promotion/regressions. Consult pinned Object/Display declarations as naming leads, locate
 actual base traversal and guards, then verify ordered actor visits, redraw/visibility
 state transitions, ties and skipped actors. Recover this boundary before mixing the

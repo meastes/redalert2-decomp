@@ -357,6 +357,17 @@ code was incorporated. Actor/lifetime/full-frame and runtime promotion remain op
 
 ## Licenses and private material
 
+Occupation/lifecycle migration revisited the milestone 18–19 YRpp paths and commit
+above for Mark/Unlimbo/Limbo, foundation, membership and Submit/Remove hypotheses.
+Actual Terrain/type/Layer RTTI and slots, aligned Foundation INI association and
+the ground-predicate threshold resolve the explicit base-engine mappings.
+[TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) records 56 complete selected
+ranges / 3,033 instructions, 17,340 fresh results per engine and all four sanitizer
+replays, preserving ordered writes/arenas/caller checks and the 1,695-call whole-map
+sequence. No reference/header/generated code was incorporated. Original resources,
+construction/traversal/visibility, locomotor clearance, full-frame parity and
+runtime/data promotion remain excluded.
+
 [redalert2-recomp's LICENSE](https://github.com/sp00nznet/redalert2-recomp/blob/eebcf725ef99f942a8f9a5e0437a8a6154d7d439/LICENSE)
 and [pcrecomp's LICENSE](https://github.com/sp00nznet/pcrecomp/blob/8f4aa77aaf9e70f486a0fbc6b39a7ee14ae4fda1/LICENSE)
 grant MIT terms for their own work. Preserve applicable

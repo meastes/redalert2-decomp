@@ -1,5 +1,10 @@
 # Ordinary Terrain placement, removal and layers — milestone 19
 
+[TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) adds independently mapped,
+freshly executed disc/1.006 profiles and both sanitizer replays, preserving ordered
+writes/arenas/capacity tails and the whole-map sequence. Its protected replay paths
+supersede the historical paths below; runtime/data promotion remains pending.
+
 October 14, 2026. Baseline `aa0b5a3`. Ivalice / Apple Silicon macOS.
 
 The prototype prepares **565 ordinary scenery actors**, including occupation,
@@ -150,11 +155,13 @@ allocation/storage and the underlying original heap implementation are outside s
 ```sh
 ./build.command
 ./test.command --data-dir "$PWD/private/game"
-build/tools-env/bin/python tests/compare_lifecycle.py --exe private/disc-allied/game.exe
+build/tools-env/bin/python tests/compare_lifecycle.py --exe private/disc-allied/game.exe \
+  --expectations private/migration/allied-disc/lifecycle/expected.json
 # After README's headless sanitizer build:
 build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
-  --expectations private/placement/expected.json --report private/lifecycle-sanitize-report.json
+  --expectations private/migration/allied-disc/lifecycle/expected.json \
+  --report private/migration/allied-disc/lifecycle/sanitize-replay-report.json
 ```
 
 Reports pin the executable, oracle/native sources, owned rules/art/map, prepared data

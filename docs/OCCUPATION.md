@@ -1,5 +1,10 @@
 # Ordinary Terrain occupation and cell membership — milestone 18
 
+[TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) adds independently mapped,
+freshly executed disc/1.006 occupation and lifecycle profiles, protected receipts,
+both sanitizer replays and scoped return-address/image-write audits. Its replay
+paths supersede the historical paths below; runtime/data promotion remains pending.
+
 [LIFECYCLE.md](LIFECYCLE.md) extends this checkpoint with ground Unlimbo/Limbo,
 neighbor counters, projection and layer registration/removal. It supersedes direct
 Mark preparation and the separate scenery sort below. Construction/storage,
@@ -97,12 +102,13 @@ the valid 1x1 pointer, and runtime retains the existing Foundation=1x1 guard.
 ```sh
 ./build.command
 build/tools-env/bin/python tests/compare_occupation.py \
-  --exe private/disc-allied/game.exe
+  --exe private/disc-allied/game.exe \
+  --expectations private/migration/allied-disc/occupation/expected.json
 # Headless ASan/UBSan build is in README:
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
-  --expectations private/occupation/expected.json \
-  --report private/occupation-sanitize-report.json
+  --expectations private/migration/allied-disc/occupation/expected.json \
+  --report private/migration/allied-disc/occupation/sanitize-replay-report.json
 ```
 
 **13,472 original/native results pass**:
