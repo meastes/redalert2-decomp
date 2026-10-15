@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 shared overlay map preparation:
+[OVERLAY_MAP_PREPARATION_1006.md](OVERLAY_MAP_PREPARATION_1006.md) consults pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `OverlayClass.h` constructor/
+destructor, `ObjectClass.h` Unlimbo/Mark and earlier Map/Cell/type declarations.
+Hypothesis: the reader retains shared placement/wall effects before draining actual
+temporary actors. Exact base execution verifies ten scenarios including all 660
+owned overlays / 13,515 Cells, 38 complete ranges / 3,176 instructions and both
+replays. Type/initial Cell/image/decoding, resource/recalculation, bounds/heap/
+queues/broadcast/RTTI/base destruction stay supplied. No full startup/runtime/frame
+claim. No upstream/header/generated/lifted code was incorporated; YR remains a lead.
+
+
 October 15 wall construction/shared update:
 [OVERLAY_WALL_CONSTRUCTION_1006.md](OVERLAY_WALL_CONSTRUCTION_1006.md) consulted
 pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE

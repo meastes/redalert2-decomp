@@ -1,16 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MapCellInputs.hpp"
+#include "assets/MapWallUpdate.hpp"
 #include "assets/OverlayTypeInputs.hpp"
 #include <optional>
 
 namespace ra2 {
 enum class OverlayMapPack {Types,Data};
-struct OverlayLoadCell {
-    MapInputPosition position{};
-    int overlay=-1;
-    std::uint8_t data=0;
-};
+struct OverlayLoadCell : MapWallCell {};
 // Full-map diamond permission, distinct from visible/elevation permission.
 bool overlayMapPositionPermitted(MapInputPosition,int width,int height);
 struct OverlayMapLoadServices {

@@ -35,10 +35,10 @@ int main(){try{
             for(auto& type:types){unsigned crate=0,demand=0;in>>type.image>>type.cellAnim>>crate>>demand;type.crate=std::uint8_t(crate);type.demandLoad=std::uint8_t(demand);}
             unsigned count=0;in>>count;if(count>16384)throw std::invalid_argument("Too many overlay fixture Cells");
             std::vector<OverlayLoadCell> cells(count);std::unordered_map<unsigned,unsigned> binding;
-            for(unsigned i=0;i<count;++i){unsigned index=0;in>>index;if(index>=262144||!binding.emplace(index,i).second)throw std::invalid_argument("Invalid overlay Cell binding");cells[i]={position((index%512)|((index/512)<<16)),std::bit_cast<std::int32_t>(seed+i*2654435761u),std::uint8_t(seed+i*37)};}
+            for(unsigned i=0;i<count;++i){unsigned index=0;in>>index;if(index>=262144||!binding.emplace(index,i).second)throw std::invalid_argument("Invalid overlay Cell binding");cells[i].position=position((index%512)|((index/512)<<16));cells[i].overlay=std::bit_cast<std::int32_t>(seed+i*2654435761u);cells[i].data=std::uint8_t(seed+i*37);}
             std::array<std::unordered_map<unsigned,std::uint8_t>,2> bytes;
             for(auto& stream:bytes){in>>count;if(count>262144)throw std::invalid_argument("Too many overlay stream overrides");for(unsigned i=0;i<count;++i){unsigned index=0,value=0;in>>index>>value;if(index>=262144||value>255||!stream.emplace(index,std::uint8_t(value)).second)throw std::invalid_argument("Invalid overlay byte override");}}
-            OverlayLoadCell fallback{position(0x12345678),std::bit_cast<std::int32_t>(seed^0x87654321u),std::uint8_t(seed^0xa5)};
+            OverlayLoadCell fallback;fallback.position=position(0x12345678);fallback.overlay=std::bit_cast<std::int32_t>(seed^0x87654321u);fallback.data=std::uint8_t(seed^0xa5);
             const auto id=[&](const OverlayLoadCell& c){return &c==&fallback?0xffffffffu:unsigned(&c-cells.data());};
             const auto target=[&](MapInputPosition p)->OverlayLoadCell&{const auto it=binding.find(unsigned(int(p.y)*512+int(p.x)));return it==binding.end()?fallback:cells[it->second];};
             std::array<unsigned,2> cursors{};unsigned attempts=0;

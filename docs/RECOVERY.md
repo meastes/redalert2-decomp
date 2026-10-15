@@ -1,5 +1,17 @@
 # Recovery evidence — base RA2
 
+[Shared overlay map preparation](OVERLAY_MAP_PREPARATION_1006.md) now nests
+actual base construction/ordinary/wall placement/update/retirement/nonempty cleanup
+inside the decoded reader. Ten fresh complete scenarios and both replays include
+both supplied-map passes and type-only loading: 660 overlays / 13,515 Cells each.
+All 38 complete ranges / 3,176 instructions enter. Shared Cell storage preserves
+ordered changes and registry capacity tails. Host type/initial Cell/image state,
+resource/recalculation effects, bounds/heap/queues/broadcast/RTTI/base destruction
+remain supplied; no parsing/full startup/runtime/frame claim. Affected reader/
+placement/lifetime/wall proofs are fresh, historical outputs retained. The same
+terrain-aware crossing/cliff delivery remains incomplete.
+
+
 [Wall construction/shared update](OVERLAY_WALL_CONSTRUCTION_1006.md) executes the
 complete constructor/Unlimbo/loaded wall Mark with actual wall-update children:
 1,560 fresh results and both replays, 20 complete ranges / 2,269 instructions.
