@@ -1,5 +1,14 @@
 # Supplied RA2 1.006 ordinary Unit DrawIt caller
 
+[UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md) extends this checkpoint
+with 20,442 fresh type/owner/timer/scoped-constructor cases and both replays.
+The caller now supports its original timer decision with a supplied decoration;
+the predicate/alternate-type children execute in the new nested fixture. Its
+changed sources have fresh 9,167-case receipts at `caller-state-v1/`, with both
+replays. The inactive-timer and supplied-type-predicate limits below describe this
+earlier checkpoint. Full constructor/type loading, final children and runtime
+wiring remain open.
+
 October 15, 2026, following `49df1e2`. **9,167 fresh original/native results** and
 normal/ASan/UBSan replays pass. This is a prerequisite recovery checkpoint toward
 the next healthy Unit drawing delivery. The new caller is not wired into Renderer;

@@ -10,21 +10,19 @@ int main(){try{
         catch(const std::invalid_argument&){++refused;}
         if(registry.count!=count)return 2;
     }
-    for(int profile=0;profile<6;++profile){
+    for(int profile=0;profile<4;++profile){
         OrdinaryUnitDrawInputs a;
         if(profile==0)a.type.simpleDeployer=1;
         if(profile==1)a.alternate.simpleDeployer=255;
         if(profile==2)a.bridge=1;
         if(profile==3)a.flagHouse=0;
-        if(profile==4)a.timerStart=0;
-        if(profile==5)a.timerDuration=1;
         UnitDrawResource resource{};OrdinaryUnitDrawServices s;
         s.loadShape=[&]{++callbacks;return 1u;};
         try{drawOrdinaryUnitCaller(resource,a,{0,0},{0,0,96,88},s);return 3;}
         catch(const std::invalid_argument&){++refused;}
         if(callbacks||resource.flags||resource.shape)return 4;
     }
-    if(refused!=8)return 5;
+    if(refused!=6)return 5;
     for(int count:{0,499,500}){
         UnitScreenRegistry registry;registry.count=count;
         registry.entries.fill({11,{13,17}});

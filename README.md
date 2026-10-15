@@ -15,6 +15,11 @@ The next drawing checkpoint now verifies the [ordinary Unit DrawIt caller and
 screen registry](docs/UNIT_DRAW_CALLER_1006.md): 9,167 fresh exact-patched results,
 including the actual visibility gate nested around it, with normal/sanitizer replay.
 That new kernel remains unwired while stock inputs and child dispatch are recovered.
+[Unit image selection and scoped constructor fields](docs/UNIT_TYPE_VISIBILITY_1006.md)
+now add 20,442 fresh original/native cases and both replays, with actual nested
+owner/alliance/cell decisions and the original drawing-timer branch. The caller
+has a fresh 9,167-case regression after that change. Full stock construction,
+voxel child dispatch and runtime wiring remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

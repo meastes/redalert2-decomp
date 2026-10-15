@@ -16,7 +16,7 @@ docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
-docs/UNIT_DRAW_CALLER_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -251,6 +251,20 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- UNIT_TYPE_VISIBILITY_1006.md extends the caller checkpoint: 20,442 fresh
+  original/native type/house/timer/default cases and both replays, seven complete
+  added routines / 161 instructions, four aligned inspected constructors / 885
+  instructions and eight executed scoped blocks. 20,304 roots / 1,112 blocks are
+  audited. Preserve signed compare-before-subtract timers, signed phase remainder,
+  owner-query order, duplicate actual cell lookups, signed observer counters,
+  alliance shift masking and display argument's low byte. Drawing timer decoration
+  remains a service after Foot; changed caller sources have fresh 9,167-case
+  caller-state-v1 receipts and both replays. Scoped constructor stores are not
+  full stock construction. New kernel stays unwired until HTNK type/model inputs
+  and ordinary voxel child dispatch are verified. Earlier inactive-timer/supplied
+  predicate statements describe their checkpoint dates. Full actor/frame work
+  and the healthy moving/current-cell-light delivery remain active.
 
 - UNIT_DRAW_CALLER_1006.md is a prerequisite checkpoint after milestone 20:
   9,167 fresh original/native caller/registry/nested-gate cases and both replays,

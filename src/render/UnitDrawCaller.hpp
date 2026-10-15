@@ -19,7 +19,7 @@ struct OrdinaryUnitDrawInputs {
     int actor=0;Coord coordinates{};
     std::int8_t screenOffset=0,secondaryIndex=-1;
     std::uint8_t addFourteen=0,bridge=0;
-    int flagHouse=-1,timerStart=-1,timerDuration=0,extraLight=0;
+    int flagHouse=-1,timerStart=-1,timerDuration=0,extraLight=0,currentFrame=0;
     UnitDrawType type,alternate;
 };
 struct UnitDrawCell {std::int16_t ambient=0;std::uint32_t flags=0;};
@@ -34,9 +34,10 @@ struct OrdinaryUnitDrawServices {
     std::function<void()> alternateType;
     std::function<void(bool,PixelPoint,PixelRect,int)> draw; // bool: voxel
     std::function<void(PixelPoint,PixelRect)> footDecoration;
+    std::function<void()> timerDecoration;
 };
 // Complete Unit DrawIt caller in the ordinary nondeployer/nonbridge/no-flag/
-// inactive-timer domain. Final draws, visibility/type predicates, ground and
+// domain. Final draws, visibility/type predicates, ground, timer decoration and
 // lighting storage remain explicit services. This is not complete Unit rendering.
 void drawOrdinaryUnitCaller(UnitDrawResource&,const OrdinaryUnitDrawInputs&,
                            PixelPoint,PixelRect,const OrdinaryUnitDrawServices&,
