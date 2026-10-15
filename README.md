@@ -74,6 +74,10 @@ the nonneutral pose/cache path. Base placement/map/house effects remain supplied
 boundary. Stock pitch, every pitch bin and independent part-cache states match.
 The drawing helper remains unwired; pitch-driven cache invalidation and complete
 child integration remain open. Runtime still uses the earlier flat barrel pose.
+[Staged voxel part rendering](docs/VOXEL_PART_1006.md) adds 342 fresh complete
+wrapper/raster results and both replays. Actual light, optional HVA geometry,
+projection and flush produce matching full indexed buffers and forwarding events.
+Blitter selection/final staging copy remain services; this helper is unwired.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

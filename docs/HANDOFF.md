@@ -1,4 +1,45 @@
-# Handoff — nonneutral barrel pose and part-cache decisions verified
+# Handoff — complete staged part wrapper and raster verified
+
+October 15, 2026, after `eb28019`. [VOXEL_PART_1006.md](VOXEL_PART_1006.md)
+adds **342 fresh original/native results** and both normal/ASan/UBSan replays.
+The complete Techno part root nests actual light/matrix/project/raster/flush
+children for body, turret and settled barrel, with absent/identity/three-frame
+HVA inputs. All 65,536 raster bytes, crop, traversal, corner words and ordered
+forwarding match. Five complete ranges / 246 instructions and actual slots/
+operands are pinned. Thirty-two identity-checked prior original pose scenarios
+are reused inputs, not relabeled fresh pose evidence.
+
+Preserve lighting before HVA geometry, unsigned frame DIV, original matrix stores,
+flag short circuit, bit-0x10 clear, staging converter choice, +0x2C4-before-+0x2C0
+and wrapped forwarding. Native one-section helper stays unwired. House/predicate/
+adjustment/value/blitter/final surface drawing remain services. Flag bit 8 and
+nonstaging branches are refused. Actual final staging copy is next; then join
+the Foot/cache/Unit root with depth/shadow/final children before runtime wiring.
+
+Receipts: `private/unit-draw-1006/part-v1/`, both replays and
+`private/unit-draw-1006/part-crossing-sdl/`. There are 687 audited callable roots,
+12 guarded loader allocations, 342 actual calls each to light/reset/project/flush
+and 570 matrix multiplies. Previous barrel results replay 5,379 cases on each
+current build. Builds, **312 Python tests**, **9 normal / 8 sanitizer CTest
+checks** and source/diff/link audits pass. Unchanged actual SDL passes 79 samples /
+78 updates, occlusion/no trails, selection/right-click, bypass, clipping and pan
+return. This checks milestone 20, not the new unwired helper or frame parity.
+
+Exact e6418111... identity and reported no-CD provenance remain. Started
+10:50:15 UTC; closing/elapsed times are private, inherited delivery time unavailable.
+Fresh driver/original/native: 159.429/157.101/0.086 s. A missing namespace brace
+caused one build failure; an original pilot argument-position error and an observer
+rectangle-width error were corrected before accepted comparisons. No full-run
+numeric mismatch, gameplay repair, workers, Windows/source/system change or cache
+infrastructure. `eb28019` is the previous committed checkpoint; this remains
+locally verified recovery, not independent acceptance or a new gameplay milestone.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Full
+construction/ownership, pitch lifecycle/invalidation, decorations, scheduling,
+camera/fog/UI and whole-frame parity remain open. Full base RA2 then YR remains
+active and incomplete.
+
+# Earlier handoff — nonneutral barrel pose and part-cache decisions verified
 
 October 15, 2026, after `812e463`. [UNIT_BARREL_1006.md](UNIT_BARREL_1006.md)
 adds **5,379 fresh original/native results** and both normal/ASan/UBSan replays.
