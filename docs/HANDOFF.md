@@ -1,4 +1,34 @@
-# Handoff — corrected base Harvester association and HTNK metadata verified
+# Handoff — complete Foot lit forwarding and nested cache verified
+
+October 15, 2026, after `1cbc04b`. [FOOT_LIT_1006.md](FOOT_LIT_1006.md)
+adds **2,263 fresh original/native results** and normal/ASan/UBSan replays.
+Actual Unit +0x3D8 selects complete Foot `0x4C9880`; actual Drive +0x2C selects
+the zero-point leaf. Preserve twelve raw matrix dwords, local point, optional
+offset query, wrapping addition and unchanged nine-argument forwarding. Matrix
+copy helper is inspected only. 1,591 standalone and 668 nested roots including
+retained setup are audited, with 242 forwarding/659 cache supplied-write guards.
+664 new roots nest actual Foot with actual Techno lit-cache protocol. Fixtures,
+render/snapshot/heap services remain supplied; no new original pixels execute.
+
+Receipts and both replays: `private/unit-draw-1006/foot-lit-v1/`. Both supplied
+engines rehash equal `e6418111...`, retaining reported no-CD provenance. Normal/
+sanitizer builds/CTest, all 238 Python tests, audits and actual SDL crossing pass.
+Crossing retains 79 samples / 78 updates, 22 occluded samples / 150 maximum hidden
+pixels, no trails, cache bypass, clipping and camera return. New helper is unused;
+this validates existing runtime, not new integration or whole-frame fidelity.
+Fresh driver/original/native costs: 7.448/6.580/0.091 s; SDL 2.264 s. The note
+records builds/replays/checks and the code-hook/bytecode-cache attempts. No game
+repair, Windows action, extra worker or source-install change occurred.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Execute
+complete ordinary Unit voxel child `0x6FF690..0x7005A5`, nesting verified
+pose/key/Foot/cache/staging/shadow/surface boundaries, then integrate caller/type
+decisions. Alternate body, multiple turrets, construction/ownership, decorations,
+outer scheduling, camera/fog/UI and whole-frame parity remain open. Full base
+RA2/YR stays active and incomplete; this is a local recovery checkpoint, not an
+independently accepted result or a new observable gameplay milestone.
+
+# Earlier handoff — corrected base Harvester association and HTNK metadata verified
 
 October 15, 2026, after `a49d769`. [UNIT_METADATA_1006.md](UNIT_METADATA_1006.md)
 adds **9,138 fresh original/native results**, both normal/ASan/UBSan replays,
