@@ -23,6 +23,7 @@ struct StaticLightAsset {
 class GameAssets {
 public:
     AssetStore store;
+    std::string engineDataSource; // verified data profile; no original execution
     std::shared_ptr<const DriveData> driveData;
     RenderData renderData;
     RasterData rasterData;
@@ -46,9 +47,9 @@ public:
     std::vector<SceneryPlacement> scenery;
     TerrainLifecycle sceneryLifecycle; // Prepared healthy ordinary actors; SDL-free state.
     GameAssets(const std::filesystem::path& root,const std::string& mapFile,
-               const std::filesystem::path& directionFile="private/derived/direction-data.bin",
-               const std::filesystem::path& renderFile="private/derived/render-data.bin",
-               const std::filesystem::path& rasterFile="private/derived/raster-data.bin");
+               const std::filesystem::path& directionFile={},
+               const std::filesystem::path& renderFile={},
+               const std::filesystem::path& rasterFile={});
     const MapCell* cell(int x,int y) const;
     void prepareSceneryLifecycle(const TerrainLifeServices&);
     const TileImage& tile(const MapCell& c) const;

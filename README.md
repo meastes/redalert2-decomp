@@ -47,11 +47,13 @@ results per engine**, both sanitizer replays and 84 separate original-only
 assertions. [Later-startup and theater requests](docs/ARCHIVE_SEQUENCE_1006.md)
 pass **688 fresh results per engine**, both sanitizer replays and independently
 inspected language/bootstrap bridge ordering. Effective patched inputs now have
-an [opt-in initial reader and private source audit](docs/EFFECTIVE_ASSETS_1006.md):
+an [initial reader and private source audit](docs/EFFECTIVE_ASSETS_1006.md):
 **317 queries per engine on decoded-index original fixtures**, both sanitizer
-replays, and only game.exe/rules.ini differ. Coordinated preparation/runtime
-promotion remains pending; the prepared prototype still
-uses its verified disc build.
+replays, and only game.exe/rules.ini differ. The [coordinated native promotion](docs/PROMOTION_1006.md)
+now runs that supplied 1.006 dataset, with source-matched prepared inputs and
+**180,573 original expectations replayed per profile/pass** on normal and sanitizer
+builds. Both profiles pass actual SDL input/rendering checks. These are scoped
+original expectations and native integration, not whole-game or whole-frame parity.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
 [baseline transition](docs/PATCH_BASELINE.md) and
@@ -175,9 +177,11 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ./run.command --light-demo
 ```
 
-`run.command` uses the already prepared `private/game` folder unless overridden
-by `--data-dir` or `RA2_DATA_DIR`. The private direction, render and raster data files are
-also prepared. Double-clicking `run.command` in Finder launches it from Terminal.
+`run.command` prefers the already prepared `private/official-1006-probe` folder,
+falls back to `private/game`, and honors `--data-dir` or `RA2_DATA_DIR`. The verified
+GAME.EXE hash selects matching direction/render/raster defaults: `private/derived/ra2-1006`
+for the supplied patch, `private/derived` for the retained disc. Mixed source overrides
+are refused. Both sets are already prepared. Double-clicking `run.command` in Finder launches it from Terminal.
 It remains a development build and requires the installed Homebrew libraries.
 
 Or supply another legitimate installation explicitly:
@@ -306,10 +310,12 @@ user-provided and outside any distribution. Source media are never modified.
 Loose leaf files in a supplied folder override archive members for research/mod
 inspection; the prepared `private/game` contains original top-level archives and the supplied
 executable. No extracted asset override is needed.
-Patch/expansion archive merging is not yet implemented.
-Do not substitute a patched executable in this folder until its hash-selected
-table/routine profiles and effective archive inputs are verified. Patch package
-inspection commands and migration acceptance are in [PATCH_BASELINE.md](docs/PATCH_BASELINE.md).
+The application uses the bounded initial archive registration described in
+[EFFECTIVE_ASSETS_1006.md](docs/EFFECTIVE_ASSETS_1006.md), including descending
+available expansion requests. This does not enable expansion gameplay. The supplied
+1.006 dataset now has its own verified table profile and effective input audit; keep
+it and its prepared files separate from the retained disc folder. Preparation and
+verification commands are in [PROMOTION_1006.md](docs/PROMOTION_1006.md).
 
 The Soviet and Yuri's Revenge images were located but not imported or used.
 Yuri's Revenge remains the next engine family after base RA2 recovery, with its
@@ -329,11 +335,11 @@ tree occlusion, static tree lighting, selection, turns and movement through
 injected SDL events. They also check unsupported scenery profiles and export guards:
 
 ```sh
-./test.command --data-dir "$PWD/private/game"
-build/native/ra2-inspect private/game mp03t4.map build/preview.ppm
-build/native/presentation-check private/game build/presentation
+./test.command --data-dir "$PWD/private/official-1006-probe"
+build/native/ra2-inspect private/official-1006-probe mp03t4.map build/preview.ppm
+build/native/presentation-check private/official-1006-probe build/presentation
 # Or a headless frame without opening a window:
-build/native/redalert2-native --data-dir private/game --render build/preview.ppm
+build/native/redalert2-native --data-dir private/official-1006-probe --render build/preview.ppm
 # macOS conversion for convenient viewing:
 sips -s format png build/preview.ppm --out build/preview.png
 ```

@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+Current runtime/preparation status: [PROMOTION_1006.md](PROMOTION_1006.md). The
+bounded prototype now selects the supplied 1.006 dataset by default, with distinct
+source-matched prepared files. Historical checkpoint gates/commands below preserve
+their original evidence scope and do not describe the current runtime gate.
+
 [PATCH_BASELINE.md](PATCH_BASELINE.md) records the user's October 14 preference
 for RA2 1.006, then YR 1.001, and inspected supplied patch fingerprints.
 [BASELINE_1006.md](BASELINE_1006.md) establishes the supplied base-patch output

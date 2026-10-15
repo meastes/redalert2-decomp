@@ -1,5 +1,10 @@
 # Bounded initial registration and effective supplied prototype inputs
 
+Current runtime/preparation status: [PROMOTION_1006.md](PROMOTION_1006.md). The
+bounded prototype now selects the supplied 1.006 dataset by default, with distinct
+source-matched prepared files. Historical checkpoint gates/commands below preserve
+their original evidence scope and do not describe the current runtime gate.
+
 October 14, 2026. Ivalice / Apple Silicon macOS. Baseline: `5c6e3c2`.
 
 The opt-in initial-temperate reader registers supplied archives in the recovered

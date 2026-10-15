@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include <string_view>
 #include "assets/Formats.hpp"
 namespace ra2 {
 struct RasterData {
@@ -8,5 +9,5 @@ struct RasterData {
     float sineScale=0,cosineScale=0;
     double headingStep=0,degrees=0;
 };
-RasterData readRasterData(const Data&);
+RasterData readRasterData(const Data&,std::string_view expectedSource={});
 }
