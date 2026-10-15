@@ -1,4 +1,4 @@
-# Handoff — archive request stages verified; registration and data migration continue
+# Handoff — effective input audit passes; coordinated patched promotion is next
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -14,6 +14,21 @@ Read [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md), [SCENERY_1006.md](S
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
 
 ## Current baseline transition
+
+Latest checkpoint: [EFFECTIVE_ASSETS_1006.md](EFFECTIVE_ASSETS_1006.md). Opt-in
+InitialTemperate registration records 13 archives and physical source provenance.
+**317 queries per engine pass on native-decoded-index original fixtures**, both
+sanitizer replays, engine/source/receipt identity checks and direct physical slices.
+Only game.exe/rules.ini differ among selected inputs; 315 retain hashes. This is
+not original encrypted parsing/full nested-open/startup parity. All four archive
+primitive/stage runs were freshly regenerated for the changed reader source, plus
+four sanitizer replays, in per-profile `archive-registration-refresh/` and
+`archive-sequence-registration-refresh/`; older receipts stay historical. Four
+authored asset-reader tests, two replay guards, native/owned/sanitizer checks and both
+170-frame SDL regressions pass on retained runtime inputs. Next: coordinate patched
+preparation profiles and runtime/numeric gates with this reader, then verify actual
+1.006 prototype integration. The native runtime still defaults to legacy registration
+and disc prepared data. No further Windows action or executable transfer is needed.
 
 Newest checkpoint: [ARCHIVE_SEQUENCE_1006.md](ARCHIVE_SEQUENCE_1006.md), **688 fresh
 request results per engine** and both sanitizer replays. Two complete stage ranges /

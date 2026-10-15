@@ -46,8 +46,11 @@ ordered-write/arena/caller audits and equality to retained disc expectations.
 results per engine**, both sanitizer replays and 84 separate original-only
 assertions. [Later-startup and theater requests](docs/ARCHIVE_SEQUENCE_1006.md)
 pass **688 fresh results per engine**, both sanitizer replays and independently
-inspected language/bootstrap bridge ordering. Registration integration, effective
-patched inputs and data promotion remain pending; the prepared prototype still
+inspected language/bootstrap bridge ordering. Effective patched inputs now have
+an [opt-in initial reader and private source audit](docs/EFFECTIVE_ASSETS_1006.md):
+**317 queries per engine on decoded-index original fixtures**, both sanitizer
+replays, and only game.exe/rules.ini differ. Coordinated preparation/runtime
+promotion remains pending; the prepared prototype still
 uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
@@ -539,7 +542,7 @@ patched research. Runtime/data promotion remains pending.
 build/tools-env/bin/python tests/test_archive_profiles.py
 build/tools-env/bin/python tests/compare_archive.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/migration/supplied-ra2-1006/archive/expected.json \
+  --expectations private/migration/supplied-ra2-1006/archive-registration-refresh/expected.json \
   --report private/archive-native-replay.json
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
 build/tools-env/bin/cmake -S . -B build/sanitize \

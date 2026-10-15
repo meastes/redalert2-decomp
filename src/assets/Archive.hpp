@@ -37,7 +37,17 @@ class AssetStore {
     std::filesystem::path root_;
     std::map<std::string,std::filesystem::path> files_;
 public:
-    explicit AssetStore(const std::filesystem::path& root);
+    enum class Registration { LegacyPrototype, InitialTemperate };
+    struct ArchiveSource { std::string name; std::filesystem::path file; std::size_t offset, bodyOffset; };
+    struct Match { Data data; std::filesystem::path file; std::optional<std::size_t> archive; };
+private:
+    std::vector<ArchiveSource> sources_;
+public:
+    // Legacy remains the runtime default during coordinated patched migration.
+    explicit AssetStore(const std::filesystem::path& root, Registration registration=Registration::LegacyPrototype);
+    std::optional<Match> resolve(const std::string& name) const;
+    std::span<const ArchiveSource> sources() const { return sources_; }
+    const Mix& archive(std::size_t index) const { return archives_.at(index); }
     std::optional<Data> find(const std::string& name) const;
     Data require(const std::string& name) const;
 };
