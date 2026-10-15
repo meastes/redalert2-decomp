@@ -1,3 +1,83 @@
+# Handoff — overlay Cell decisions recovered and verified
+
+October 15, 2026, after `86240fd`.
+[OVERLAY_CELLS_1006.md](OVERLAY_CELLS_1006.md) adds **6,795 fresh original/native
+results** and normal/sanitizer replay: 4,491 classifier/resource/empty-passability
+cases and 2,304 complete Cell recalculation cases with actual classifier,
+passability/permission and resident TMP children. The helpers remain unwired;
+this advances the same map-depth crossing/cliff capability. It is not a completed
+playable milestone or independent acceptance. Full base RA2 then YR stays active.
+
+Preserve the overlay early path: initial land store, eligible ramp read, resource
+clearing, unrestricted mode-2 cliff-to-rock, LAT then passability, level/height
+preservation and four-byte-level/ten-byte-level/passability buffer order. Ordinary
+resource slopes >4 restore tile land and clear overlay/data. Classifier ranges
+wrap signed endpoints and choose the first match; unmatched marked resources log
+and return zero. Resource argument zero visits all eight neighbors and uses the
+NumFrames remainder, then wraps the value product. Empty overlay passability uses
+zero/unordered Wheel speed; ordinary land uses double 0.01. +0x1FD stays unnamed.
+
+Five child complete ranges / 392 instructions are inspected and entered. The
+Cell join inspects 17 complete ranges / 1,473 instructions; inherited constructors
+and the separate resource-update root are not entered by the join. Actual native
+callbacks bind classifier/passability/permission; LAT and cliff neighbor outputs
+remain supplied. Original code/frame bytes are unchanged, logging is a guarded
+service, and original input/Cell/fallback/stack/register/tail/selected-write audits
+pass. No complete read-order claim. The new resource helpers accept supplied
+tables and do not extend runtime executable reading.
+
+Current new receipts: `private/map-depth-1006/overlay-children-v3/` and
+`overlay-recalculation-v4/`, each with expected/report and both replays. Child v1
+predates the explicit permitted numeric/priority and all-present 256-mask cases;
+join v1 had supplied passability and is historical. Failed expanded join attempt
+identified permission-height/TMP-Y fixture variable collisions, corrected before
+current proof. Initial range-length and py_compile-cache/timing-help failures are
+recorded; no remaining native mismatch or gameplay repair. v2 is historical
+after review made the saved value read explicit and corrected the oracle scope
+docstring; fresh v3 commands/results equal v2 and both replays pass. Join v4 freshly
+repeats v3 after final whitespace cleanup, retaining exact source fingerprints.
+
+Affected ordinary scopes were freshly regenerated: **attributes-v4 (2,816)**,
+**cell-preparation-v4 (1,536)**, **map-preparation-v5 (65)** and
+**resident-map-v4 (51)**. Commands/results exactly match their earlier scopes;
+old receipts remain untouched. All twelve affected/new normal/sanitizer replays
+pass. Twenty unchanged source/runner sets are identity-retained. Final coverage:
+**32 sets / 716 source entries**; decoder identity unchanged.
+
+Both builds, **500 Python tests**, **29 normal / 28 sanitizer CTests**, source/
+diff/local-link audits pass. Actual rebuilt SDL baseline verifies lighted crossing,
+selection/right-click, 79 samples/78 updates, culling/clipping/cache bypass and
+pan return. No new overlay/map-depth integration or original-frame claim follows.
+Only Apple Silicon macOS is tested. Both private engines still hash e6418111...;
+embedded version, supplied patch lineage and reported no-CD provenance stay
+separate. The approved Windows transfer was already complete; no new Windows/
+transfer/source-install/system action, worker or evidence cache occurred.
+
+Child driver/original/native 5.745/5.288/0.136 s (CLI 5.856); joined
+4.640/3.864/0.112 s (CLI 4.703). Four final replays overlap over 9.660 s; earlier
+v2/ordinary twelve replays took 14.748 s. Ordinary fresh refresh CLI
+3.005/5.328/10.180/32.385 s; initial/final normal builds 6.789/13.899 s,
+intermediate builds retained, final sanitizer 9.166 s. Python CLI 1.229 s,
+final CTest CLI 0.645/3.459 s, SDL 3.354 s. Private overlay timing/replay/
+coverage/closing records retain individual times and failures. Full active-delivery
+elapsed and initial turn-start measurement are unavailable.
+
+**Continue the same capability:** verify original overlay default/INI/registry and
+decoded loading associations, then the overlay-bearing map parent's resource and
+wall-owner effects. Host decoding found 660 active map overlays; raw indices are
+not INI numeric keys (list keys start at 1). Corrected list-order names remain
+hypotheses. Repeated type bindings/initial Cells/registries/tables/geometry/TMP
+relocation are supplied fixtures. Keep unrelated zones/pathfinding deferred. Then
+verify prepared Cell/TMP fields through actual Foot/base-depth branches and wire
+Unit/world drawing. Require actual SDL level crossing and parked `(51,72)`,
+elevation 4, before declaring that capability complete. Neutral runtime map-depth
+fields remain. Actor/contact/heap/cache lifetime, scheduling/camera/fog/UI and
+whole-frame parity remain open. Baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Reproduction and limits are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — resident map preparation joined and verified
 
 October 15, 2026, after `44ff3d7`.

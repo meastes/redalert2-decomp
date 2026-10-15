@@ -7,7 +7,7 @@ from compare_terrain_visibility import ROOT,native
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_map_cell_preparation import verify
-SOURCES=('src/assets/MapCellAttributes.hpp','src/assets/MapCellAttributes.cpp','src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp',
+SOURCES=('src/assets/MapOverlay.hpp','src/assets/MapCellAttributes.hpp','src/assets/MapCellAttributes.cpp','src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp',
  'src/assets/MapCellInputs.hpp','src/assets/MapCellInputs.cpp','tests/map_cell_preparation_vectors.cpp',
  'tests/compare_map_cell_preparation.py','tests/original_map_cell_preparation.py','tests/original_presentation.py',
  'tests/original_foot_lit.py','tests/presentation_profiles.py','tests/presentation_evidence.py','tests/compare_original.py',
