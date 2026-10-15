@@ -1,3 +1,70 @@
+# Handoff — loaded theater associations verified
+
+October 15, 2026, after `19d8b1c`.
+[THEATER_TILE_FILES_1006.md](THEATER_TILE_FILES_1006.md) adds **135 fresh
+original/native results** and both replays. Complete nonlazy theater loading nests
+actual tile construction/color preparation: six executed complete ranges / 2,168
+instructions. The combined verifier also pins five unexecuted inherited lazy/
+consumer ranges; do not count those as fresh executed proof. INI/base constructor/
+file-cache/heap/vector/graphics/timer services remain supplied. This helper stays
+unwired; no runtime neutral field changes. Same map-depth crossing/cliff capability,
+not a playable milestone, independent acceptance or complete map loading.
+
+Preserve theater TEM/SNO/URB then MMT/MMS/MMU fallback only when raw
+NonMarbleMadness!=0 (including default 65535), minimum-two-digit numbering,
+contiguous a/b/... alternates, primary creation even if missing, all-type creation
+order, next links/descending remaining counts, and final set-to-tile remapping of
+primary types only. Repeated cached-image binding relocates only still-relative
+references. Actual color preparation matches every ramp word. Native ASCII prefix
+length<=16 (including stock hyphens), base+a..z chain and prior TMP-domain refusals
+are safety boundaries. Lazy/animated paths and signed-byte overflow are excluded.
+
+Cases: 128 synthetic, three supplied clear/cliff/slope, three repeated-cache and
+one full temperate INI/838-primary-type fixture with only those three files
+available. Synthetic snow/urban names serving temperate bytes do not establish
+real snow/urban assets or runtime support. Actual counts: 135 loader entries,
+1,557 constructors, 609 color builders, 28,990 interpolation, 2,230 scale,
+93,660 FTOL, 1,215,754 guest stores and 38,647 supplied service calls. Caller
+stack/registers, checked new service boundaries, allocation/registry/vector tails,
+image bytes after normalization and selected type/header outputs pass. Complete
+construction, field-store/read order and ownership/lifetime remain open.
+
+Current receipts: `private/map-depth-1006/theater-files-v1/`. Both builds,
+**445 Python tests**, **24 normal / 23 sanitizer CTests**, source/diff/local-link
+audits pass. Sixteen earlier drawing/input/children/attributes/joined/theater/
+geometry/TMP runner and source sets remain unchanged (488 source entries,
+including all 160 complete-world entries); see theater-files-retention.json.
+Their retained receipts remain evidence, not new original executions. Runtime
+source is unchanged; no new SDL test for this unwired prerequisite.
+
+Fresh driver/original/native 10.935/9.903/0.046 s. Replay CLI normal/sanitizer
+0.759/0.947 s, native 0.027/0.204 s. Final builds 5.886/6.743 s; initial normal
+build 7.158 s. CTest CLI 0.475/2.327 s (test 0.29/2.28 s); Python CLI 0.929 s
+(445 tests, 0.330 s). Private theater-files start/attempts/verification/closing
+records retain inherited work and unavailable full active-delivery measurement.
+Initial pilot's allocation allowlist omitted three inspected startup file sites;
+corrected pilot passes. Initial full generation refused stock hyphenated prefixes;
+corrected native/fixture guard then passes fresh. No accepted receipts were created
+by failed attempts, and no native algorithm mismatch was observed. No workers,
+gameplay repairs, new evidence cache, source-install/system/Windows change/transfer.
+Only Apple Silicon macOS is tested; no-CD provenance is unchanged.
+
+**Continue the same capability:** recover actual Cell usage/variant selection
+(`0x52B2E0`, `0x4767A0`, including its first-use RNG table), broader map
+initialization (`0x54B2E0/0x54FDA0/0x54EBD0`) and remaining direction/land-speed
+inputs. Do not replace variant selection with a convenient host hash or infer the
+broader services from these loaded bindings. Keep neutral runtime tile/flags/tube/
+cliff/contact fields until construction/unsupported branch guards are proven.
+Then join prepared cells to retained Foot depth/Unit/world drawing and require
+actual SDL level crossing and parked cliff `(51,72)`, elevation 4. Map/actor/contact/
+heap/cache lifetime, pathfinding, scheduling/camera/fog/UI and whole-frame parity
+remain open. Full base RA2 then YR stays active and incomplete. Existing playable
+checkpoint: `./build.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets. New recovery/test commands are in
+the linked note.
+
+# Historical checkpoints
+
 # Handoff — loaded TMP preparation verified
 
 October 15, 2026, after `764e1ca`.

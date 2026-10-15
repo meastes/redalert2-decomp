@@ -30,8 +30,18 @@ docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
-docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md and docs/HANDOFF.md
+docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
+docs/THEATER_TILE_FILES_1006.md and docs/HANDOFF.md
 before continuing.
+
+- THEATER_TILE_FILES_1006.md verifies complete nonlazy file/type/alternate binding
+  with actual TMP color preparation: 135 fresh results and both replays, six
+  complete executed ranges / 2,168 instructions. Preserve NonMarbleMadness!=0
+  fallback to theater marble extensions, contiguous chains/descending counts,
+  primary-only final set remapping and repeated-image pointer relocation. INI/
+  file cache/heap/vector/graphics/timer services remain supplied. Helper stays
+  unwired; Cell variant/usage selection (including first-use RNG), broader map
+  initialization and branch guards still precede Foot/world crossing/cliff delivery.
 
 - TILE_IMAGE_1006.md verifies complete lazy TMP loading and actual color-ramp/
   interpolation/scale/FTOL/metadata children: 390 fresh results and both replays,
