@@ -35,6 +35,20 @@ docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
 docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md,
 docs/LAND_CHARACTERISTICS_1006.md, docs/RESIDENT_MAP_1006.md and docs/HANDOFF.md
 before continuing. Also read docs/OVERLAY_CELLS_1006.md.
+Also read docs/OVERLAY_TYPES_1006.md.
+
+- OVERLAY_TYPES_1006.md adds 1,349 fresh constructor/resolver/list/INI results
+  and both replays, five actual complete roots / 374 inspected instructions.
+  Base ObjectType constructor/INI (428 instructions) are inspection only and
+  supplied services. Preserve NoUseTileLandType/DrawFlat defaults, first equal
+  pointer after append, none/case-insensitive ID resolution, positive-count
+  list success, low-byte results, saved CellAnim and art DemandLoad before
+  resource Armor=6/Land=5 and image request. Actual list parent consumes all
+  243 host-decoded rules entries; no parser/startup/map-byte association claim.
+  +0x1FD is Crushable by base INI inspection; old numeric API remains unchanged.
+  No runtime wiring. Continue decoded overlay loading/base/default association
+  and overlay-bearing map parent before Foot/world/SDL crossing/cliff acceptance.
+  No extra workers requested.
 
 - OVERLAY_CELLS_1006.md adds 6,795 fresh classifier/resource/empty-passability
   and complete Cell results with actual classifier/passability/permission/TMP

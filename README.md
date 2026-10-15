@@ -1,11 +1,18 @@
 # Red Alert 2 native reconstruction
 
+[Overlay registry and INI inputs](docs/OVERLAY_TYPES_1006.md) add 1,349 fresh
+exact-engine results: selected constructor defaults, duplicate/none resolution,
+list ordering and overlay INI decisions. The complete list parent also executes
+on all 243 supplied rules entries. Base construction/parsing, image/heap services
+and map-pack loading remain supplied or pending; these helpers are unwired.
+This continues the same terrain-aware crossing/cliff capability.
+
 [Overlay Cell decisions](docs/OVERLAY_CELLS_1006.md) add 6,795 fresh exact-engine
 results and normal/sanitizer replay: resource classification/update, empty overlay
 passability and complete Cell recalculation with actual classification/permission/
 passability children. Preserve early-path level/height and buffer order, distinct
 zero/0.01 speed predicates, signed resource ranges and remainder-based frames.
-Type/default/INI/registry/loading inputs remain supplied; the preparation parent
+That suite supplies type/default/INI/registry/loading inputs; the preparation parent
 still refuses overlays and these helpers remain unwired. This is another
 prerequisite of the same map-depth crossing/cliff capability, not a completed gameplay milestone. Current ordinary
 regressions are Cell attributes/preparation v4, map-preparation-v5 and resident-map-v4.
