@@ -44,6 +44,17 @@ Also read docs/MAP_WALL_UPDATE_1006.md.
 Also read docs/OVERLAY_WALL_CONSTRUCTION_1006.md.
 Also read docs/OVERLAY_MAP_PREPARATION_1006.md.
 Also read docs/OVERLAY_MAP_RESOURCES_1006.md.
+Also read docs/RESOURCE_TYPES_1006.md.
+
+- RESOURCE_TYPES_1006.md adds 1,261 fresh construction/INI/numeric-key list cases
+  and both replays, three complete roots / 360 instructions and all four supplied
+  rules entries. Preserve count-before-index/append, low-byte growth, untouched
+  timer words, Image=2 slopes, stored overlay index, positive list-read gate and
+  ignored child false. Base/parser/CRT/color/animation/vector/heap remain supplied;
+  direct-register signaling-NaN transfers do not prove hardware/parser semantics.
+  Helper unwired; join actual resource initialization with shared reader before
+  Cell/LAT/passability/TMP and map parent, then Foot/world/SDL crossing/cliff.
+  Runtime depth stays neutral. No workers requested.
 
 - OVERLAY_MAP_RESOURCES_1006.md joins actual resource/classifier children with the
   decoded reader/lifetime/wall path: nine fresh complete scenarios, 40 complete
