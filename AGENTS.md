@@ -17,7 +17,8 @@ docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
-docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md and docs/HANDOFF.md
+docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
+docs/UNIT_VOXEL_DRAW_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -252,6 +253,19 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- UNIT_VOXEL_DRAW_1006.md adds 3,200 fresh complete healthy Unit voxel root
+  results and both replays, 28 complete ranges / 2,363 instructions and 3,200
+  audited roots. Preserve signed HVA remainder, raw 0x839A58 gate zero->-1 /
+  nonzero->0, ordered dirty reset, warm-image untransformed body matrices,
+  repeated queries, part order, surface/flag restoration and saved dirty clear.
+  The tested Track/height-zero false predicate adds shadow key 0x80000000 and
+  supplies the staging stencil; true retains the key and omits stencil. This is
+  beyond the earlier partial shadow-key block. Actual Drive/Foot/matrix/hot-empty
+  prechecks execute; camera/ramp-zero/template and healthy fields are fixtures,
+  final Techno/Unit surface draws and services supplied. New helper is unwired.
+  Recover ordinary final wrapper 0x6FF3E0 and required type/model/neutral-field
+  associations, then nest established rendering children before caller wiring.
 
 - FOOT_LIT_1006.md adds 2,263 fresh complete Foot/Drive/nested Techno cache
   results and both replays. Preserve twelve raw matrix dwords, local point,
