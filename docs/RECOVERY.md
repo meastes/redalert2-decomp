@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Wall ownership](MAP_WALL_OWNER_1006.md) adds 637 fresh exact-base results and
+both replays, ten complete ranges / 266 instructions. Actual Cell-target distance,
+coordinates/foundation/house index/kind/table sqrt/FTOL execute around a supplied
+terrain-height service. Preserve strict first-distance ties, nonzero flag bytes,
+wrapped coordinates and qword-to-low-dword conversion, including negative results.
+House/type/actor construction, other distance targets and later map-parent/runtime
+integration remain open. Depth stays neutral; this is a prerequisite checkpoint.
+
 [Resident overlay preparation](RESIDENT_OVERLAY_1006.md) replaces diagnostic
 recalculation in the new joined reader/placement/wall/resource suite. Nine fresh
 scenarios and both replays pass, 1,727 actual Cell/LAT/passability entries,

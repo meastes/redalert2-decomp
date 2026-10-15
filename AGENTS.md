@@ -48,6 +48,18 @@ Also read docs/RESOURCE_TYPES_1006.md.
 Also read docs/RESOURCE_MAP_INPUTS_1006.md.
 Also read docs/RESIDENT_CELL_1006.md.
 Also read docs/RESIDENT_OVERLAY_1006.md.
+Also read docs/MAP_WALL_OWNER_1006.md.
+
+- MAP_WALL_OWNER_1006.md adds 637 fresh owner/Cell-target distance results and
+  both replays: ten complete ranges / 266 instructions, actual coordinate/
+  foundation/owner/kind/sqrt/FTOL children. Preserve first signed-distance ties,
+  nonzero eligibility bytes, word Cell coordinates, wrapped Building adjustment/
+  subtraction and qword-to-low-dword distance conversion (including negative).
+  Terrain height and selected registry/type/house/actor records remain supplied;
+  base WallOwner INI association is inspection only. Null/building targets,
+  construction/startup/map-parent/runtime remain open. Helper unwired. Reuse only
+  current runner/decoder receipts; retain no-overlay/tag guards and depth neutral.
+  Join actual overlay-bearing parent before Foot/world/SDL crossing/cliff. No workers.
 
 - RESIDENT_OVERLAY_1006.md nests actual Cell/LAT/passability/TMP inside shared
   reader/placement/wall/resource updates: nine fresh scenarios and both replays,

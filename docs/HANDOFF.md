@@ -1,3 +1,71 @@
+# Handoff — wall owner and Cell-target distance verified
+
+October 15, 2026, after `59e5b38`. [MAP_WALL_OWNER_1006.md](MAP_WALL_OWNER_1006.md)
+adds the later map pass's wall-owner dependency: **637 fresh original/native
+results and both replays**, ten complete ranges / 266 instructions, all roots
+entered. The helper remains unwired; the overlay-bearing two-pass parent and
+terrain-aware Foot/world crossing/parked `(51,72)`, elevation 4 remain incomplete.
+Runtime depth stays neutral. Full base RA2 then Yuri's Revenge remain the goal.
+
+Preserve active/on-map/house-type WallOwner nonzero gates, registry order, signed
+strictly-nearer replacement, first ties and final -1 store for no candidate.
+Query Cell then Building coordinates; signed-word Cell X/Y and foundation-adjusted
+Building X/Y use original wrapping. Distance uses wrapped subtraction, 53-bit
+X-square+Y-square then Z-square, table sqrt/float32 and qword-to-low-dword FTOL.
+**84 real numeric outputs are negative**, 110 zero; do not clamp or use std::sqrt.
+Test caller FP mode 0x0E7F is supplied, not recovered startup initialization.
+Actual Building/Cell RTTI/virtual slots, foundation/house index/kind/math children
+execute. Terrain height is a service; type/actor/house/registry construction,
+null/building targets and startup/runtime/frame parity remain outside the claim.
+WallOwner key-to-byte association is base INI inspection only.
+
+Receipts `private/map-depth-1006/map-wall-owner-v2/`: 637 audited calls,
+633 actual nested distance/coordinate/foundation/kind/sqrt/FTOL calls each,
+536 owner getters, 512 owner stores, 735 supplied height or diagnostic-distance
+calls. The 48 selector-only cases explicitly supply distance; W uses the actual
+child. Ordered numeric/getter/service/store events and owner agree; immutable
+inputs/capacity tail/nonselected Cell bytes, caller/stack/register/code/write
+guards pass. Original instructions are unchanged. Native invalid-input guards
+are safety boundaries. No original height/ramp/heap/read-order claim follows.
+
+New assets object relinked earlier runners and decoder: fresh **sweep-v4 (129),
+map-preparation-v7 (65), resident-map-v6 (51)** repeat identical commands/results/
+labels; earlier expectations remain historical. All 58 prior normal/sanitizer
+sets replay, plus both new ones. **60 sets / 1,748 source entries** current in
+`wall-owner-coverage.json`, including runner/expectation/decoder identities.
+Both builds, **609 Python tests**, **43 normal / 42 sanitizer CTests**, source/
+diff/local-link audits pass. Actual SDL moving-light crossing passes 79 samples /
+78 updates, brightness 1450..1512, selection/right-click/occlusion/clipping/culling/
+cache bypass/pan/no trails. Summary/frame equal the inspected prior baseline;
+existing native integration only, not wall-helper runtime or frame parity.
+Apple Silicon macOS only; local verification, no independent acceptance.
+
+Both engines freshly rehash to e6418111... with separate patch/version/no-CD
+provenance; approved Windows copy already exists. No new Windows/transfer/source/
+system action or workers. Reference/licensing/source boundaries stay intact.
+Final driver/original/native **1.129/0.707/0.031 s**, CLI **1.311 s**; replays
+**0.415/0.438 s**. Fresh decoder-bound CLIs **7.098/10.489/33.158 s**; full fresh/
+replay CLI **156.497 s**. Reviewed builds **19.434/10.907 s**, Python CLI **2.349 s**,
+test.command **2.355 s**, sanitizer CTest **4.254 s**, SDL **2.373 s**. Failed
+loader build **13.879 s**, missing-runner original **0.543 s**, zero-table-slot
+fixture rejection **0.928 s**; corrected v1 **0.981 s**, then review/fresh v2.
+No original/native mismatch; no gameplay repair or cache infrastructure. Commands
+overlap; full inherited/active elapsed unavailable. Closing audit interval from
+`59e5b38` is frozen privately; this excludes final documentation/commit work.
+
+**Next:** execute/join overlay-bearing later map parent `0x54B2E0` with actual
+shared resource/resident Cell/lighting/wall-owner children. Preserve full first
+pass before second, wrapped resource-sum return and post-recalculation overlay
+read. Empty transient list/no-tag domain, original ordinary guards and supplied
+building/house/height associations stay explicit. Then prepared Cell/TMP-to-Foot/
+base-depth/Unit-world and actual SDL level crossing/parked cliff before runtime
+depth promotion. Original actor/type/house/default associations, height/ramp
+calculation, full startup/ownership/cache/visibility/pathfinding/scheduling and
+frame fidelity remain open. Commands in the linked note; existing demo:
+`./run.command --crossing-light-demo` (select Rhino; G/right-click, L, R).
+
+# Historical checkpoints
+
 # Handoff — resident Cell and overlay preparation verified
 
 October 15, 2026, after `046a089`.
