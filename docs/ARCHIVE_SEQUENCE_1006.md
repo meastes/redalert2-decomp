@@ -104,6 +104,9 @@ native assertions, build, synthetic/owned/sanitizer integration and both actual
 
 ## Commands and next work
 
+For current reader-source replay, use the fresh sibling receipts recorded in
+[EFFECTIVE_ASSETS_1006.md](EFFECTIVE_ASSETS_1006.md). Earlier receipts remain historical.
+
 ```sh
 ./build.command
 ./test.command --data-dir "$PWD/private/game"
@@ -116,7 +119,7 @@ build/tools-env/bin/python tests/compare_archive_sequence.py \
 # After README's sanitizer build; select a new replay report destination.
 build/tools-env/bin/python tests/compare_archive_sequence.py \
   --exe private/official-1006-probe/game.exe --native build/sanitize/archive-sequence-vectors \
-  --expectations private/migration/supplied-ra2-1006/archive-sequence/expected.json \
+  --expectations private/migration/supplied-ra2-1006/archive-sequence-registration-refresh/expected.json \
   --report private/archive-sequence-sanitizer-replay.json
 ```
 

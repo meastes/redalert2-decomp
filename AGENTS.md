@@ -10,7 +10,8 @@ docs/PRESENTATION_1006.md, docs/RASTER_1006.md, docs/COMPOSITION_1006.md,
 docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
-docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
+docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
+docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -75,9 +76,14 @@ and docs/HANDOFF.md before continuing.
   guards. ARCHIVE_SEQUENCE_1006.md adds 688 fresh later-startup/theater request
   results per engine and both sanitizer replays, plus inspected language/bootstrap
   bridge order. Initial temperate requests are GENERIC/TEMPERAT/TEM/ISOTEMP/ISOGEN;
-  retain supplied enumeration order. Helpers do not yet change AssetStore. Full
-  registration integration, effective patched assets and data promotion
-  remain pending. Preserve
+  retain supplied enumeration order. Helpers are used by the opt-in initial reader.
+  EFFECTIVE_ASSETS_1006.md adds an opt-in initial reader and 317 private source
+  queries per engine on decoded-index original fixtures, both sanitizer replays
+  and source hashes: only game.exe/rules.ini differ. Native-decoded indexes are
+  fixture inputs; do not claim original encrypted parsing/full nested-open parity.
+  Sorted root enumeration and missing-movie omission are host boundaries.
+  Runtime still defaults to legacy registration. Coordinated patched data promotion
+  remains pending. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;
   never relabel results or infer addresses from an installer/version. The user

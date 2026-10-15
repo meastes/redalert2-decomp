@@ -367,6 +367,14 @@ encrypted-parser behavior and effective patched-asset promotion remain open.
 
 ## Licenses and private material
 
+Effective-asset integration reuses the verified base archive request/lookup leads
+above and existing licensed format adaptation. [EFFECTIVE_ASSETS_1006.md](EFFECTIVE_ASSETS_1006.md)
+records 317 private source queries per engine on native-decoded index fixtures,
+original Offset/loose Open and direct physical slices, both sanitizer replays and
+315 retained selected input hashes. Native-decoded indexes, sorted host enumeration
+and absent movies remain explicit boundaries; no original encryption/full startup/
+lifetime claim is made. No new reference/header/generated code was incorporated.
+
 Later-startup/theater recovery revisited the same pinned YRpp archive/file paths.
 Independent base execution corrects the earlier TEM/ISOTEMP ordering hypothesis.
 [ARCHIVE_SEQUENCE_1006.md](ARCHIVE_SEQUENCE_1006.md) records two complete ranges /

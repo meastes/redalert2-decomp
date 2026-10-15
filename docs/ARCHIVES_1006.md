@@ -117,6 +117,9 @@ receipt. Fresh corrected runs generated the evidence above.
 
 ## Reproduce and continue
 
+Current reader-source identities use the fresh sibling receipts described in
+[EFFECTIVE_ASSETS_1006.md](EFFECTIVE_ASSETS_1006.md); older receipts remain historical.
+
 ```sh
 ./build.command
 ./test.command --data-dir "$PWD/private/game"
@@ -129,7 +132,7 @@ build/tools-env/bin/python tests/compare_archive.py \
 # Native sanitizer replay after README's sanitizer build; use a fresh report path.
 build/tools-env/bin/python tests/compare_archive.py \
   --exe private/official-1006-probe/game.exe --native build/sanitize/archive-vectors \
-  --expectations private/migration/supplied-ra2-1006/archive/expected.json \
+  --expectations private/migration/supplied-ra2-1006/archive-registration-refresh/expected.json \
   --report private/archive-sanitizer-replay.json
 ```
 

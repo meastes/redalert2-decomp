@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // MIX layout/hash/key encoding informed by OpenRA; see THIRD_PARTY.md.
 #include "assets/Archive.hpp"
+#include "assets/ArchiveSequence.hpp"
 #define OPENSSL_SUPPRESS_DEPRECATED
 #include <openssl/bn.h>
 #include <openssl/blowfish.h>
@@ -102,7 +103,7 @@ std::optional<Data> Mix::find(const std::string& name) const {
     const auto* entry=findMixEntry(entries_,mixHash(name));if(!entry) return std::nullopt;
     return data_.slice(body_+entry->offset,entry->length);
 }
-AssetStore::AssetStore(const std::filesystem::path& root):root_(root) {
+AssetStore::AssetStore(const std::filesystem::path& root,Registration registration):root_(root) {
     if(!std::filesystem::is_directory(root)) throw std::runtime_error("Game data directory does not exist: "+root.string());
     for(const auto& f:std::filesystem::directory_iterator(root)) if(f.is_regular_file()) {
         if(!files_.emplace(lower(f.path().filename().string()),f.path()).second)
@@ -110,22 +111,56 @@ AssetStore::AssetStore(const std::filesystem::path& root):root_(root) {
     }
     auto it=files_.find("ra2.mix");
     if(it==files_.end()) throw std::runtime_error("ra2.mix missing; supply your base RA2 installation (see README.md)");
+    auto append=[&](const Data& data,const std::string& name,const std::filesystem::path& file) {
+        archives_.emplace_back(data);
+        sources_.push_back({name,file,data.offset,data.offset+archives_.back().bodyOffset()});
+    };
+    if(registration==Registration::InitialTemperate) {
+        // Bounded initial base startup. Directory ordering is a deterministic host
+        // adapter, not a claim about unobserved Windows FindFirst/FindNext order.
+        auto request=[&](const std::string& name) {
+            if(auto match=resolve(name)) {append(match->data,name,match->file);return true;}
+            return false;
+        };
+        request("language.mix");
+        std::array<bool,100> expansions{};
+        for(unsigned n=0;n<100;++n) {char name[16];std::snprintf(name,sizeof(name),"expand%02u.mix",n);expansions[n]=files_.contains(name);}
+        for(const auto& name:baseMixBootstrapNames(expansions)) request(name);
+        std::vector<std::string> maps,movies;
+        for(const auto& [name,path]:files_) {
+            if(name.ends_with(".mix")&&name.starts_with("maps")) maps.push_back(name);
+            if(name.ends_with(".mix")&&name.starts_with("movies")) movies.push_back(name);
+        }
+        const auto startup=startupMixRequests(true,0,maps,movies,[&](const auto& name){return resolve(name).has_value();});
+        for(const auto& name:startup.names) request(name);
+        // The prototype does not consume movie data. Missing movies are an
+        // explicit bounded host omission; required visual/game assets still fail.
+        if(std::find(startup.names.begin(),startup.names.end(),"multi.mix")==startup.names.end())
+            throw std::runtime_error("Initial base archive registration requires conquer/cameo/maps/multi");
+        for(const auto& name:theaterMixRequests(0,-1)) request(name);
+        return;
+    }
     Mix rootMix(readFile(it->second));
     // Explicit base-game scope and load order. Expansion/patch merging is deferred.
     for(const char* name:{"local.mix","cache.mix","conquer.mix","generic.mix","isotemp.mix","temperat.mix"}) {
-        auto data=rootMix.find(name);if(data) archives_.emplace_back(*data);
+        auto data=rootMix.find(name);if(data) append(*data,name,it->second);
     }
+    sources_.push_back({"ra2.mix",it->second,0,rootMix.bodyOffset()});
     archives_.push_back(std::move(rootMix));
     for(const char* name:{"multi.mix","maps01.mix","maps02.mix"}) {
-        auto p=files_.find(name);if(p!=files_.end()) archives_.emplace_back(readFile(p->second));
+        auto p=files_.find(name);if(p!=files_.end()) append(readFile(p->second),name,p->second);
     }
 }
-std::optional<Data> AssetStore::find(const std::string& name) const {
+std::optional<AssetStore::Match> AssetStore::resolve(const std::string& name) const {
     // Leaf names only. Loose user files are read-only overrides, never written.
     if(name.find('/')!=std::string::npos || name.find('\\')!=std::string::npos || name=="..")
         throw std::runtime_error("Asset name must be a leaf filename");
-    auto it=files_.find(lower(name));if(it!=files_.end()) return readFile(it->second);
-    for(const auto& archive:archives_) if(auto d=archive.find(name)) return d;
+    auto it=files_.find(lower(name));if(it!=files_.end()) return Match{readFile(it->second),it->second,std::nullopt};
+    for(std::size_t i=0;i<archives_.size();++i) if(auto d=archives_[i].find(name)) return Match{*d,sources_.at(i).file,i};
+    return std::nullopt;
+}
+std::optional<Data> AssetStore::find(const std::string& name) const {
+    if(auto match=resolve(name)) return match->data;
     return std::nullopt;
 }
 Data AssetStore::require(const std::string& name) const {
