@@ -1,4 +1,54 @@
-# Handoff — scoped drawing fields and status timer verified
+# Handoff — stock FireAngle and complete Techno placement wrapper verified
+
+October 15, 2026, after `69e277a`. [UNIT_PLACEMENT_1006.md](UNIT_PLACEMENT_1006.md)
+adds **1,588 fresh original/native results** and both normal/ASan/UBSan replays.
+Ten complete ranges / 488 instructions and two scoped field blocks verify
+FireAngle default 8 and the complete Unit-kind-1 Techno Unlimbo wrapper with
+actual Facing/type/kind children. The combined stock case executes actual scoped
+FireAngle default/missing read and Facing constructors before placement/pitch
+samples. Base Object placement result/post-state and map/house/cell effects remain
+supplied; outer Unit/Foot placement and complete construction are not claimed.
+
+**Stock barrel samples are 16384, 15360, 14336, 14336, 14336 at clock deltas
+0/1/2/3/10.** Earlier neutral 16384 voxel evidence remains valid for its supplied
+inputs; it is not settled stock pitch. Runtime still uses the earlier flat barrel
+pose. Recover the nonneutral pose/cache decisions before drawing integration;
+do not silently promote the neutral fixture or introduce arbitrary pitch changes.
+
+Preserve bridge +0x32D store before base rejection, low-byte acceptance/on-map
+early return, repeated type/bridge queries, direction/FireAngle low-byte shifts,
+wrapped +0x1F4+3, requested-Z height versus actor-coordinate map/projection inputs,
+ordered scalar stores, null-cell retention and field +0x114's exact -1 fallback.
+8,559 callable roots, 328 scoped blocks, 18,531 bounded original Facing writes,
+12,633 scalar writes and 1,329 supplied stack writes are audited. Actual missing
+GetInt executes 83 times; 81 present integer decodes remain services. Native
+layout/padding and full text/integer parsing equivalence remain open.
+
+Receipts: `private/unit-draw-1006/placement-v3/`, both replays and actual SDL.
+Accepted v1/v2 retain their earlier source/fixture identities. Prior drawing-state
+expectations replay 2,347 results on each current build without fresh original
+execution. Builds, **304 Python tests**, **9 normal / 8 sanitizer CTest checks**,
+four native divisor-domain refusals and source/diff/link audits pass. Actual
+unchanged SDL retains 79 samples / 78 updates, 22 occluded samples / maximum
+150 hidden pixels, fresh final/no trails, bypass, clipping and pan return. It
+verifies existing milestone 20 integration, not the new unwired helper/frame parity.
+
+Both supplied engines rehash e6418111..., retaining reported no-CD provenance.
+No Windows task/transfer, source/system changes, workers or cache infrastructure.
+Normal builds 7.46/3.27 s; sanitizer 7.42/1.64 s. Final fresh driver/original/native:
+4.879/4.001/0.051 s. One pre-execution incomplete SetDesired range was corrected
+from aligned inspection; no comparison/build/game-playtest failure. Private
+accounting records closing time and SDL cost; inherited delivery time unavailable.
+
+**Continue the same moving/turning/current-cell-light delivery.** Recover the
+stock nonneutral barrel pose/cache path, then combine actual Foot/base depth and
+caller/cache/raster/staging/shadow/final-surface children before runtime wiring.
+Full construction/ownership, outer placement, decorations, scheduling, camera/
+fog/UI and whole-frame parity remain open. Full base RA2 then YR stays active
+and incomplete. This is locally verified, not independent acceptance or a new
+observable gameplay milestone.
+
+# Earlier handoff — scoped drawing fields and status timer verified
 
 October 15, 2026, after `b9988d5`. [UNIT_DRAWING_STATE_1006.md](UNIT_DRAWING_STATE_1006.md)
 adds **2,347 fresh original/native results** and both normal/ASan/UBSan replays.

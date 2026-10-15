@@ -21,7 +21,7 @@ docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
 docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
 docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
-docs/UNIT_DRAWING_STATE_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -257,6 +257,14 @@ before continuing.
 
 ## Delivery cadence trial
 
+- UNIT_PLACEMENT_1006.md verifies stock FireAngle=8, scoped defaults/missing-key
+  reads and the complete Unit-kind-1 Techno Unlimbo wrapper with actual Facing/
+  type/kind children: 1,588 fresh results and both replays. Base placement result/
+  post-state and map/house effects remain supplied. Preserve low-byte direction/
+  FireAngle use, wrapped scalar stores and requested-versus-actor coordinates.
+  Stock barrel samples are 16384/15360/14336, then 14336; earlier neutral fixture
+  is not settled stock pitch. New helper is unwired. Recover nonneutral barrel
+  pose/cache handling before drawing integration; full construction/frame parity open.
 - UNIT_DRAWING_STATE_1006.md adds 2,347 fresh constructor/status/flag results and
   both replays: five complete ranges / nine aligned scoped blocks. Preserve
   signed rate clamping/low-byte packing, untouched constructor bytes and the

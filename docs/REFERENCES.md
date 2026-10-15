@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 placement checkpoint: [UNIT_PLACEMENT_1006.md](UNIT_PLACEMENT_1006.md)
+revisits pinned recomp voxel docs/LICENSE and YRpp Object/Techno/TechnoType/Facing
+leads. Exact base FireAngle key/default/read/store and 1,588 fresh comparisons
+verify the complete Techno wrapper with actual facing/type/kind children, including
+combined stock initialization. Settled stock pitch differs from the earlier
+neutral voxel fixture. Base placement/map/house effects and runtime drawing remain
+open. No upstream/header/generated code was incorporated.
+
 October 15 drawing-state checkpoint: [UNIT_DRAWING_STATE_1006.md](UNIT_DRAWING_STATE_1006.md)
 consults pinned recomp voxel docs/LICENSE and YRpp TechnoClass/Facing fields as
 initialization leads. Exact base constructors/status/flag leaves and 2,347 fresh
