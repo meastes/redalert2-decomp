@@ -1,5 +1,15 @@
 # Public reference workflow
 
+October 15 complete Cell join: [MAP_CELL_PREPARATION_1006.md](MAP_CELL_PREPARATION_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`CellClass.h`, `MapClass.h`, `IsometricTileTypeClass.h`. Hypothesis: actual child
+nesting preserves saved type across LAT tile changes, level updates, lookups and
+buffer store order. Exact base complete-root/child execution and 1,536 fresh
+joined results verify that scoped composition, including differing alternate
+metadata. No upstream/header/generated code was incorporated. Original theater/
+map/type construction, runtime wiring and whole-frame parity remain open.
+
 October 15 Cell child recovery: [MAP_CELL_CHILDREN_1006.md](MAP_CELL_CHILDREN_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` and LICENSE, plus YRpp

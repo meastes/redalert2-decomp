@@ -1,3 +1,55 @@
+# Handoff — complete ordinary Cell recalculation and actual children joined
+
+October 15, 2026, after `ecf1c91`.
+[MAP_CELL_PREPARATION_1006.md](MAP_CELL_PREPARATION_1006.md) adds **1,536 fresh
+original/native results** and both replays. Actual complete recalculation now nests
+LAT, empty passability, permission, lookup, word-add and resident TMP/image children.
+The native runner binds unchanged kernels; no runtime source or neutral Foot field
+changes. Theater/registry/type/record/geometry/direction/land-speed construction is
+still supplied. This is a prerequisite of the same crossing/cliff capability.
+
+Current receipts: `private/map-depth-1006/cell-preparation-v2/`. V1 is historical
+after strengthening with differing post-LAT metadata; v2 was freshly generated.
+305 actual LAT changes/alternate-type image queries and 218 null-image ensures
+test retained original type use afterward. Counts: 3,072 checked roots, 1,536
+complete recalculation/passability/permission entries, 438 LAT/ramp/land/dimension
+entries, 6,940 separate map getters, 8,476 lookup events, 17,506 selected stores.
+18 unique complete inspected ranges / 1,896 instructions include inherited input
+ranges that this joined fixture does not execute. No API service replaces the
+new children and no original instruction is patched. Full current/fallback/record
+results, ordered stores, stack/registers, immutable tables/neighbors and capacity
+tails pass. No full read-order/constructor/ownership/runtime/frame parity claim.
+
+Both builds, 413 distinct Python tests, 20 normal / 19 sanitizer CTests and
+source/diff/local-link audits pass. Eight earlier input/root/child/complete-world
+runner/source identity sets remain exact (`joined-retention.json`), retaining
+their accepted receipts. Actual SDL is still required at complete capability
+integration; no new SDL test for this unwired join. Fresh v2 driver/original/native
+5.711/4.501/0.097 s, CLI 5.86 s. Replay CLI 1.15/5.15 s, native 0.078/3.770 s.
+Initial sanitizer full build 11.59 s; updated runner builds 1.93/1.69 s; CTest
+0.60/2.11 s; final Python CLI 1.57 s. Private joined start/attempts/closing/logs
+retain unavailable initial normal-build/inherited total times, no-occupant setup
+correction before successful 16-result pilot and v2 strengthening. No failed
+original execution/gameplay repair/worker/evidence cache/source-install/system/
+Windows change or transfer. Only Apple Silicon macOS is tested. Locally verified
+checkpoint, not independent acceptance or a completed map-depth capability.
+
+**Continue the same capability:** recover original theater tile/type/default/shift
+and map geometry/initialization order from exact e6418111... before promoting
+prepared supplied-map fields. Follow `MapPermissionShape` fields to their actual
+base assignments; do not infer them from native Map Size/LocalSize. Foot's supplied
+tile-base global is `0xA52C74`; its theater association is not established here.
+Existing neutral runtime flags/tile/tube/level/contact remain until relevant
+initialization and unsupported overlay/bridge/tube guards are verified. Then
+join prepared cells with Foot predicates/depth and retained Unit/world drawing,
+followed by actual SDL level crossing and parked cliff (51,72), elevation 4.
+Map/actor/contact lifetime, ownership, pathfinding, camera/fog/scheduling and
+whole-frame parity remain open. Full base RA2 then YR stays active and incomplete.
+Existing runnable checkpoint: `./build.command`, `./run.command --crossing-light-demo`,
+select Rhino, G/right-click moves, L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — Cell connectivity and empty passability children verified
 
 October 15, 2026, after `b187701`.

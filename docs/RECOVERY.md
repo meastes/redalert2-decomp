@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[MAP_CELL_PREPARATION_1006.md](MAP_CELL_PREPARATION_1006.md) joins complete
+ordinary recalculation to actual LAT/passability/permission/lookup/TMP children:
+1,536 fresh results and both replays, 18 unique inspected complete ranges /
+1,896 instructions including inherited input inspection. Differing alternate tile
+metadata tests retained type use after LAT changes. Registry/theater/geometry/
+records/speeds remain supplied; runtime neutral fields remain unchanged.
+
 [MAP_CELL_CHILDREN_1006.md](MAP_CELL_CHILDREN_1006.md) adds complete LAT and
 ordinary empty-cell passability with actual permission/lookup/word-add/resident
 image children: seven complete ranges / 828 instructions, 5,888 fresh results and
