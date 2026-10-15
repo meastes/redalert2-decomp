@@ -24,9 +24,8 @@ def validate(e,r,f,current):
         try:
             assert c and c[0]=='J' and len(c)==88;list(map(int,c[1:]));assert int(c[13])==0
         except (AssertionError,ValueError):raise ValueError('Malformed Cell preparation command') from None
-def generate(a):
-    from original_map_cell_preparation import MapCellPreparationOracle
-    o=MapCellPreparationOracle(a.exe);rng=random.Random(0x43454c4c);commands=[];expected=[];labels=[]
+def cases():
+    rng=random.Random(0x43454c4c);result=[]
     def packed(x,y):return (x&65535)|((y&65535)<<16)
     dirs=[packed(0,-1),packed(1,-1),packed(1,0),packed(1,1),packed(0,1),packed(-1,1),packed(-1,0),packed(-1,-1)]
     standard=[10,20,0,200,300,400,450,500,550,600,700,90,190,290,390]
@@ -48,6 +47,13 @@ def generate(a):
             for i in (0,1,6,7,8):settings[i]=2147483647
         shape=[100,0,0,100,100] if n%3 else [rng.choice([-2147483648,-100,-1,0,100,2147483647]) for _ in range(5)]
         v += [*mapping,*([0]*6),n%8,*settings,*dirs,*shape,*[speed_bits[(n+i)%len(speed_bits)] for i in range(11)]]
+        result.append(v)
+    return result
+
+def generate(a):
+    from original_map_cell_preparation import MapCellPreparationOracle
+    o=MapCellPreparationOracle(a.exe);commands=[];expected=[];labels=[]
+    for v in cases():
         row=o.run(v);commands.append('J '+' '.join(map(str,v)));expected.append(list(map(str,row)));labels.append('complete_Cell_root_nested_actual_LAT_passability_permission_lookup_resident_TMP')
     return commands,expected,labels,{'audited_roots':o.audit_calls,'actual_root_entries':o.actual_entries,
       'map_lookup_events':o.neighbor_calls,'actual_LAT_entries':o.lat_calls,'actual_passability_entries':o.passability_calls,

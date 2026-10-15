@@ -1,3 +1,62 @@
+# Handoff — shared resident Cell recalculation verified
+
+October 15, 2026, after `75d664f`. [RESIDENT_CELL_1006.md](RESIDENT_CELL_1006.md)
+binds complete Cell recalculation to actual LAT/classifier/no-occupant passability/
+permission/lookup/TMP on mutable shared state. **784 fresh original/native cases
+and both replays pass**, 14 entered ranges / 1,728 instructions from 19 allowed
+complete ranges / 1,968 inspected. This is a locally verified prerequisite;
+helper remains unwired, runtime depth stays neutral and terrain-aware crossing/
+parked `(51,72)`, elevation 4/full base RA2 then YR remain incomplete. Independent
+acceptance has not occurred.
+
+Preserve saved TMP/type after LAT changes, resource/data clear before passability,
+earlier stores visible in neighbor lookup and passability store before its
+observer. Review corrected that observer ordering; a nonzero sentinel guard now
+checks it. V2 was freshly generated after the change, with commands/results/
+labels equal historical v1. Registry/type/resource/default/INI/initial-map/
+geometry/table/Wheel inputs remain supplied; no original startup parent/order,
+overlay reader/placement/map-parent or runtime claim.
+
+Receipts `private/map-depth-1006/resident-cell-v2/`: 1,568 audited calls,
+784 Cell/passability/permission entries, 729 LAT, 157 classifier, 60 missing logs,
+589 LAT changes/alternate getters, 5,753 lookups, 8,469 selected stores. Inherited
+caller/code/input/nonselected-byte/capacity-tail audits pass; no complete memory-
+read-order claim. Shared-oracle changes have fresh **cell-preparation-v5 (1,536),
+map-preparation-v6 (65), resident-map-v5 (51)** proofs and both replays; prior
+commands/results/labels are unchanged. Closing inventory **56 sets / 1,508 source
+entries** checks sources/runners/expectations and retained decoder identity.
+
+Both builds, **595 Python tests**, **41 normal / 40 sanitizer CTests**, source/
+diff/local-link checks pass. Actual rebuilt SDL crossing passes 79 samples/78
+updates, brightness 1450..1512, selection/right-click/occlusion/clipping/culling/
+cache bypass/pan/no trails; converted frame inspected. Existing native integration
+only, not new Cell runtime or original-frame fidelity. Both engines freshly
+hash to e6418111... with separate version/patch/no-CD provenance. No Windows/
+transfer/source/system action or workers. Only Apple Silicon macOS tested.
+
+Final driver/original/native 10.026/7.305/0.091 s (CLI 10.481 s), replay CLI
+1.378/3.321 s. Ordinary/parent/resident fresh CLI 6.422/11.305/35.982 s,
+normal replay 1.612/2.273/2.850 s, sanitizer 5.640/3.893/5.987 s. Final rebuilds
+7.268/7.882 s; observer rebuilds 11.641/12.770 s. Final Python CLI 2.537 s
+(unittest 0.679), test.command 2.522 s, sanitizer CTest 5.705 s, probes 1.587 s,
+SDL 2.278 s. Independent runs overlap; full inherited/active elapsed unavailable.
+One nonexistent private audit path was corrected by search. No build/test/original
+comparison failed; observer repair was review-driven. No gameplay repair/cache
+infrastructure. Earlier proof/build/check logs remain private.
+
+**Next:** bind this helper into shared overlay placement/wall updates, forwarding
+each overlay/data/slope/passability store before later queries. Canonical terrain
+input records must be visible directly through the shared map lookup. The current
+placement callback remains diagnostic (`passability = overlay != -1`). Then verify
+the actual overlay-bearing map parent `0x54B2E0` branches; do not merely remove
+the native no-overlay guards. Prepared Cell/TMP-to-Foot/base-depth and Unit/world,
+then actual SDL crossing/parked cliff precede depth/capability promotion. Startup/
+heap/cache/ownership/scheduling/pathfinding/visibility/frame parity remain open.
+Commands in linked note; baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo` (select Rhino; G/right-click, L, R).
+
+# Historical checkpoints
+
 # Handoff — initialized resource map inputs verified
 
 October 15, 2026, after `ea94d2f`.

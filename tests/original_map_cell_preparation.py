@@ -16,6 +16,11 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 def pack(values):return b''.join(struct.pack('<I',v&0xffffffff) for v in values)
 GRID=0x240a000;TABLE=0x2500000;ALT_TYPE=0x2415000;ALT_IMAGE=0x2416000;ALT_SUB=0x2417000
 class MapCellPreparationOracle(PresentationOracle):
+    state_fields=STATE
+    store_fields=FIELD_MAP
+    def configure_cell(self):
+        """Optional supplied fixture fields, installed before audited snapshots."""
+        pass
     def __init__(self,exe):
         self.inspection=verify(exe.read_bytes());super().__init__(exe,allow_patched=True)
         self.u.mem_map(CELL,0x20000);self.u.mem_map(TABLE,0x100000);self.u.hook_add(UC_HOOK_CODE,self.service)
@@ -51,7 +56,7 @@ class MapCellPreparationOracle(PresentationOracle):
         c=FALLBACK if fallback else CELL;self.cell=c
         self.u.mem_write(c,b'\xa5'*0x148);self.put(c+0x24,pos);self.put(c+0x44,-1);self.put(c+0xe4,0)
         initial=[tile,land,tube,sub,level,slope,flags,extra,overlay_data,ice,passability^0x13572468]
-        for (off,n),value in zip(STATE,initial):self.u.mem_write(c+off,(value&((1<<(8*n))-1)).to_bytes(n,'little'))
+        for (off,n),value in zip(self.state_fields,initial):self.u.mem_write(c+off,(value&((1<<(8*n))-1)).to_bytes(n,'little'))
         self.u.mem_write(TYPE,bytes(0x500));self.put(TYPE,0x7a51a8);self.put(TYPE+0xa4,IMAGE if present else 0)
         self.put(TYPE+0x298,-1);self.u.mem_write(IMAGE,struct.pack('<4I',1,1,60,height&0xffffffff));self.put(IMAGE+16,SUB if valid else 0)
         self.u.mem_write(SUB,bytes(64));self.put(SUB+4,y);self.put(SUB+0x18,ey);self.put(SUB+0x24,has_extra)
@@ -89,6 +94,7 @@ class MapCellPreparationOracle(PresentationOracle):
         for i,bits in enumerate(speeds):self.put(0x850ea8+i*36,bits)
         self.put(POSITION,pos);self.checked_call(0x54fab0,[POSITION],MAP,inputs=[(POSITION,4),(MAP,0x140)])
         index=self.u.reg_read(UC_X86_REG_EAX);b4=BUFF4+index*4;b10=BUFF10+index*10
+        self.configure_cell()
         before=bytes(self.u.mem_read(c,0x148));buffers=[bytes(self.u.mem_read(p,n)) for p,n in ((BUFF4,68),(BUFF10,170))]
         def stores(u,access,p,n,value,ctx):
             if p==FALLBACK+0x24:
@@ -96,8 +102,8 @@ class MapCellPreparationOracle(PresentationOracle):
             if p==c+0x4c:
                 assert n==4;self.events.extend([103,value&0xffffffff]);self.selected_stores+=1;return
             if c<=p<c+0x148:
-                assert p-c in FIELD_MAP and FIELD_MAP[p-c][1]==n,(hex(p),n)
-                self.events.extend([FIELD_MAP[p-c][0],value&((1<<(8*n))-1)])
+                assert p-c in self.store_fields and self.store_fields[p-c][1]==n,(hex(p),n)
+                self.events.extend([self.store_fields[p-c][0],value&((1<<(8*n))-1)])
             elif b4<=p<b4+4:
                 assert n==1 and p-b4 in (0,1);self.events.extend([6,((p-b4)<<8)|(value&255)])
             elif b10<=p<b10+10:
@@ -111,10 +117,10 @@ class MapCellPreparationOracle(PresentationOracle):
         try:self.checked_call(0x472540,[override],c,writes=[(c,0x148),(b4,4),(b10,10),(FALLBACK+0x24,4)],inputs=inputs)
         finally:self.u.hook_del(hook)
         after=bytearray(self.u.mem_read(c,0x148))
-        for off,n in [*STATE,(0x4c,4)]:after[off:off+n]=before[off:off+n]
+        for off,n in [*self.state_fields,(0x4c,4)]:after[off:off+n]=before[off:off+n]
         assert bytes(after)==before,'Unmodeled Cell byte changed'
         for (base,total,stride),old in zip(((BUFF4,68,4),(BUFF10,170,10)),buffers):
             after=bytearray(self.u.mem_read(base,total));after[index*stride:(index+1)*stride]=old[index*stride:(index+1)*stride];assert bytes(after)==old,'Buffer capacity tail changed'
         f=bytearray(self.u.mem_read(FALLBACK,0x148));f[0x24:0x28]=old_fallback[0x24:0x28];assert bytes(f)==old_fallback
-        state=pack([int.from_bytes(self.u.mem_read(c+off,n),'little') for off,n in STATE])+pack(words(self.u,FALLBACK+0x24,1))+bytes(self.u.mem_read(b4,4))+bytes(self.u.mem_read(b10,10))
+        state=pack([int.from_bytes(self.u.mem_read(c+off,n),'little') for off,n in self.state_fields])+pack(words(self.u,FALLBACK+0x24,1))+bytes(self.u.mem_read(b4,4))+bytes(self.u.mem_read(b10,10))
         return [digest(state),digest(pack(self.events))]
