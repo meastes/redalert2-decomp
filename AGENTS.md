@@ -24,9 +24,23 @@ docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
 docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
-docs/FOOT_VOXEL_STAGING_1006.md and docs/HANDOFF.md
+docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md and docs/HANDOFF.md
 before continuing.
 
+- UNIT_VOXEL_STAGING_1006.md nests the complete Unit root around actual Foot/
+  Drive/Techno/raster/staging/snapshot/cached children plus actual bounds/byte
+  Fill: 286 fresh results including 20 resets and both replays. The extracted
+  Foot/Techno boundary has fresh 732-result foot-stage-v2 receipts and both
+  replays; foot-stage-v1 is historical after the source change. Preserve three
+  separate indexes/shared supplied pool, warm prechecks before bypass/validity,
+  one-frame body HVA read before model validity, dirty synchronization, restored
+  flags before shadow and clipped saved-dirty clearing afterward without resetting
+  the rectangle. The Unit helper already forwards through Foot; its lit callback
+  binds directly to drawOrdinaryTechnoVoxelPart, never Foot twice. Final world/
+  depth/shadow services, scalar +0x2C0/+0x2C4, supplied healthy records/camera and
+  sufficient pool/successful heap remain boundaries. Helper stays unwired; next
+  nest Foot/base depth and stock final-surface branch, then shadow before runtime
+  integration. Full ownership/pitch invalidation/lifetime/frame parity remain open.
 - FOOT_VOXEL_STAGING_1006.md nests actual Foot/Drive and complete Techno cache
   parent around actual raster/staging/snapshot/cached children: 732 fresh results
   including six resets and both replays. Preserve zero staging flags, lookup
@@ -35,7 +49,7 @@ before continuing.
   heap are supplied; failure/eviction/status alternates remain refused. Code-only
   allowlist includes inspected out-of-line raster spans, not data tables. Scalar
   depth/gradient and house services remain supplied. Helper stays unwired; next
-  nest Unit/depth/shadow/final children. Existing Unit helper already forwards
+  nest depth/shadow/final children (Unit join is recorded above). Existing Unit helper already forwards
   through Foot; do not apply Foot/offset twice when binding its Techno callback.
   Full ownership/pool lifecycle/pitch invalidation/frame parity remain open.
 - VOXEL_SNAPSHOT_1006.md adds 584 fresh row/pool/cached-part results and both

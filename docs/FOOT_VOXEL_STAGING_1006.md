@@ -1,5 +1,12 @@
 # Supplied RA2 1.006 nested Foot and lit-cache drawing
 
+Current source-matched receipts after the Unit join are `foot-stage-v2/`:
+**732 fresh results and both replays**. `foot-stage-v1/` below records the earlier
+checkpoint and no longer matches the extracted Foot/Techno source identity.
+[UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md) now nests complete Unit
+with these children and actual byte cleanup; final depth/world/shadow children
+and runtime integration remain open. Commands below select current v2 receipts.
+
 October 15, 2026, after `cc2b411`. This joins actual Foot/Drive forwarding,
 the complete ordinary Techno cache parent, raster/staging drawing, compressed
 snapshot insertion and cached staging. The native helper remains unwired.
@@ -125,8 +132,8 @@ build/tools-env/bin/python tools/verify_foot_voxel_staging.py \
   --exe private/official-1006-probe/game.exe
 build/tools-env/bin/python tests/compare_foot_voxel_staging.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/unit-draw-1006/foot-stage-v1/expected.json \
-  --report private/unit-draw-1006/foot-stage-v1/NEW-REPLAY.json
+  --expectations private/unit-draw-1006/foot-stage-v2/expected.json \
+  --report private/unit-draw-1006/foot-stage-v2/NEW-REPLAY.json
 # Add --native build/sanitize/foot-voxel-staging-vectors for sanitizer replay.
 # Fresh original execution needs the authorized Mac host JIT context and a NEW
 # --output directory; omit --expectations. Never replace accepted receipts.

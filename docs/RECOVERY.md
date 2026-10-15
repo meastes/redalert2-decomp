@@ -5,6 +5,15 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md) joins the complete Unit
+root to actual Foot/cache/raster/snapshot/cached staging and byte cleanup:
+286 fresh results including 20 resets, both replays, three indexes/shared pool
+and complete stencil/pool/post-clear comparisons. The extracted Foot/Techno
+boundary has 732 fresh source-matched results and both replays; old v1 receipts
+remain historical. Final world/depth/shadow/scalar services, supplied records and
+pool/heap ownership remain boundaries. The helper remains unwired; runtime and
+whole-frame parity remain open.
+
 [FOOT_VOXEL_STAGING_1006.md](FOOT_VOXEL_STAGING_1006.md) adds actual Foot/Drive/
 complete Techno cache-parent nesting around raster, compressed snapshot and
 cached staging: 732 fresh results including six resets and both replays.
