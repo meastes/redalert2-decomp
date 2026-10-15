@@ -5,6 +5,15 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[UNIT_CALLER_WORLD_1006.md](UNIT_CALLER_WORLD_1006.md) now connects ordinary
+visibility/DrawIt/current-cell brightness to complete Unit/staging/cache/depth/
+world/shadow drawing in the patched playable renderer. Its lighted crossing uses
+stock settled barrel pitch 14336, original body/turret/barrel data and four indexes
+sharing a bounded supplied pool. Source-matched original receipts, native SDL
+integration and remaining actor/map/camera/cache ownership boundaries are recorded
+there. Earlier "unwired" and pending runtime statements below describe historical
+checkpoints; original whole-frame parity remains unverified.
+
 [UNIT_VOXEL_SHADOW_WORLD_1006.md](UNIT_VOXEL_SHADOW_WORLD_1006.md) nests actual
 Foot shadow/fresh raster/snapshot/recursive cache/raw and compressed world spans
 inside complete Unit/staging/depth/final drawing: 152 fresh results including

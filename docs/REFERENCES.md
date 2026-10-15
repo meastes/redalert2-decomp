@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 complete caller/runtime drawing:
+[UNIT_CALLER_WORLD_1006.md](UNIT_CALLER_WORLD_1006.md) revisits pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` and LICENSE,
+plus YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`, Unit/Techno/Foot/
+TechnoType/Surface declarations. Hypothesis: ordinary visibility/DrawIt can nest
+the complete world/shadow child, forwarding current-cell brightness without
+changing cached indexed geometry or saved-dirty cleanup. Exact base instructions,
+56 fresh joined results, both replays and actual SDL crossing are distinguished
+in that note.
+No upstream/header/generated code was incorporated. Full actor/map/house/cache
+construction/ownership/lifetime, scheduling/camera/fog/UI and frame parity remain open.
+Older pending/unwired statements below retain their historical checkpoint scope.
+
 October 15 complete Unit/world/shadow join:
 [UNIT_VOXEL_SHADOW_WORLD_1006.md](UNIT_VOXEL_SHADOW_WORLD_1006.md) revisits pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` Shadows/cache

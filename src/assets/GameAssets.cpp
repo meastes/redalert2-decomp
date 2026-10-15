@@ -3,6 +3,7 @@
 #include "assets/PreparedData.hpp"
 #include "assets/UnitTypeMetadata.hpp"
 #include "assets/UnitModelInputs.hpp"
+#include "assets/UnitFireAngle.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <sstream>
@@ -89,6 +90,11 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
     if(rot<=0||rot>127||speed<=0) throw std::runtime_error("Unsupported HTNK rules");
     std::string rhinoImage="htnk";
     if(engineDataSource==PatchedEngineSha) {
+        unitDrawMetadata=readUnitDrawMetadata(rules,"HTNK");
+        if(unitDrawMetadata.zFudgeCliff!=10||unitDrawMetadata.zFudgeColumn!=8||
+           unitDrawMetadata.zFudgeTunnel!=13||unitDrawMetadata.zFudgeBridge!=0||
+           unitDrawMetadata.tooBigToFitUnderBridge!=1||readUnitFireAngle(rules,"HTNK")!=8)
+            throw std::runtime_error("Only stock HTNK drawing metadata/FireAngle are supported");
         const auto modelInputs=readUnitModelInputs(rules,art,"HTNK");
         requireOrdinaryRhinoModelInputs(modelInputs);
         rhinoImage=lower(modelImageString(modelInputs.image));

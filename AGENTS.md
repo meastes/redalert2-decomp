@@ -26,8 +26,24 @@ docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
-docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md and docs/HANDOFF.md
+docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
+docs/UNIT_CALLER_WORLD_1006.md and docs/HANDOFF.md
 before continuing.
+
+- UNIT_CALLER_WORLD_1006.md completes the bounded healthy caller/runtime drawing
+  delivery: 56 fresh results including four resets and both replays. Patched
+  Renderer nests ordinary visibility/DrawIt/current-cell light
+  with complete Unit/staging/cache/depth/final-world/shadow children. Retain stock
+  draw metadata 10/8/13/0/TooBig=1 and FireAngle=8/settled pitch 14336; current
+  Drive-cell light is queried twice. Four indexes share a supplied 512 KiB pool;
+  exhaustion is refused, eviction/ownership/lifetime are unrecovered. Foot tile/
+  tunnel/cliff/contact construction remains explicitly neutral and supplied.
+  Diagnostic bypass also selects raw global key gate zero because warm-matrix
+  reuse precedes child disable; do not rename that gate or change recovered
+  kernels to fit a diagnostic. Disc runtime remains historical. The crossing-light
+  scenario is native integration evidence; whole-frame fidelity, full actor/map/
+  converter construction, cache invalidation, scheduling/camera/fog/UI remain open.
+  Older unwired/pending statements below are historical checkpoint scopes.
 
 - UNIT_VOXEL_SHADOW_WORLD_1006.md nests actual Foot shadow/fresh raster/snapshot/
   recursive cache/raw and compressed world spans inside complete Unit/staging/

@@ -1,3 +1,74 @@
+# Handoff — complete healthy Unit caller and runtime drawing delivered
+
+October 15, 2026, after `43dea64`.
+[UNIT_CALLER_WORLD_1006.md](UNIT_CALLER_WORLD_1006.md) closes the bounded
+moving/turning/current-cell-light drawing delivery. Patched Renderer now nests
+ordinary visibility/DrawIt, two current-cell light reads, complete Unit/staging/
+cache/depth/final-world and actual shadow children. Stock FireAngle=8 gives
+settled barrel heading 14336; read/guard metadata 10/8/13/0/TooBig=1. Disc runtime
+retains its historical integration. Older unwired/flat-barrel/pending caller
+statements below describe historical checkpoints.
+
+**56 fresh original/native results including four resets**, normal and ASan/UBSan
+replays pass. Complete pixels/planes/staging/saved-dirty cleanup/pool/four-index/
+caller resource/registry/tail and ordered caller events match. Actual parent map,
+coordinate-copy/height/registry and complete world/shadow children execute unchanged;
+projection/ground/type visibility/Foot decoration/record construction remain services.
+Joined pixel brightness is bounded to 0..65535; separate caller-only arithmetic
+edge receipts retain their own scope. 124 checked roots / 96 allocations, 48
+DrawIt / 26 visibility / 44 Unit entries, 1,350 compressed / 278 raw shadow spans,
+54,023 checked zero Z-shape bytes and 98,441 encoder reads are execution counts.
+Receipts: `private/unit-draw-1006/caller-world-v1/`.
+
+**Try:** `./build.command`, then `./run.command --crossing-light-demo`.
+Select the Rhino; G or right-click moves, L toggles the host-placed source, R resets.
+Actual SDL passes 79 samples / 78 updates, 22 occluded samples / max 150 hidden
+pixels, brightness 1450..1512, two light lookups, selection/right-click, reversible
+light changes without rebuilding indexed images, no trails, bypass, clipping/pan
+return. Occluded PNG inspected. These are native integration results, not original
+frame/input/scheduler observations. Normal/sanitizer ordinary and light crossings
+pass, as do both owned-data commands with two 170-frame SDL tests per dataset,
+380 Python tests, 17 normal / 16 sanitizer CTests and normal/sanitizer presentation
+on patched and disc data. Source/diff/local-link audits and arm64 identity pass.
+
+79,978 eligible earlier original results replay per build across eleven caller/
+type/metadata/placement/traversal/redraw suites. Eight earlier child runner hashes
+and transitive source entries remain exact; their accepted replays stay eligible.
+Current sources match caller-harvester-v1/type-harvester-v1; historical state-v1
+receipt selection was refused. Do not relabel old expectations as fresh evidence.
+
+Four indexes share a supplied 512 KiB pool with explicit exhaustion refusal.
+Original heap ownership/eviction/lifetime/pitch invalidation remain open. Foot tile/
+tunnel/cliff/contact fields are deliberately supplied neutral; never infer their
+original initialization from native map metadata. Diagnostic bypass supplies raw
+key gate zero plus child disable because warm-matrix reuse precedes that child.
+Camera/visibility/force=1/static restoration, actor/house/status/registry lifetime,
+decorations/UI/scheduler remain host policies. Healthy loaded one-frame Track/
+ground/ramp-zero only; whole-frame fidelity and alternate actors/status are open.
+
+Fresh driver/original/native: 543.737/492.357/0.503 s; normal/sanitizer replay CLI:
+49.45/49.78 s (native 0.028/0.979 s). Final broad builds 12.05/9.08 s; owned-data
+commands 18.34/17.81 s; Python 1.22 s; sanitizer CTest 2.05 s; light crossing
+0.86/13.81 s; actual SDL 1.04 s. Private start/attempts/closing JSON and logs retain
+other times, failed pilots, first rejected full fixture generation and unavailable
+inherited elapsed. Fixes stayed in inspection/fixtures/diagnostic selection/test
+expectations; no recovered arithmetic or original instructions changed to fit.
+No worker/new evidence cache/source/system/Windows change or new transfer occurred.
+Both supplied engines rehash to e6418111...; reported no-CD provenance remains.
+Locally verified and committed is not independently accepted. Full base RA2 then
+YR remains active and incomplete; only Apple Silicon macOS is tested.
+
+**Next bounded capability:** verify original map/tile construction fields consumed
+by Foot depth, replacing neutral associations only with exact initialization
+proof. Reproduce the level-ground crossing and parked cliff cell 51,72/elevation 4;
+require exact-patched initialization/consumer comparisons, retained joined receipts
+and actual SDL checks. Cell/tile/contact construction is the missing dependency;
+existing predicates are already recovered. Cache ownership/lifetime and outer
+scheduling remain separate open work. Consult pinned references before recovery;
+no new address or initialization behavior is established by this handoff.
+
+# Historical checkpoints
+
 # Handoff — complete Unit world and shadow children joined
 
 October 15, 2026, after `c3c2b78`.
