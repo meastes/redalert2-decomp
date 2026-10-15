@@ -1,12 +1,21 @@
 # Recovery evidence — base RA2
 
+[MAP_GEOMETRY_1006.md](MAP_GEOMETRY_1006.md) verifies selected initial geometry,
+actual Cell/position/buffer children and complete empty-actor visible bounds:
+1,067 fresh results and both replays; eight complete ranges / 1,948 instructions.
+Three complete map INI/screen/reset callers are separately inspected. Heap/zone/
+light/graphics services and complete loaded-map association remain supplied/open;
+no runtime neutral field is promoted. The supplied 80x85 geometry produces 13,515
+cells. This is a prerequisite of the same crossing/cliff capability.
+
 [THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md) verifies selected
 theater bases/shifts/type defaults through the complete original loader and actual
 tile constructor: 481 fresh results and both replays, images/alternates absent.
 Foot's base is BridgeSet; Cell's +0x2B1 is ShadowCaster with nonzero ShadowTiles,
 not Morphable (+0x2B0). The naming correction has fresh Cell v3 receipts
 (2,816 recalculation / 1,536 joined results) and both replays. No runtime field
-changes. Loaded-image/type association, map geometry and initialization remain open.
+changes. Loaded-image/type association and full initialization remain open;
+selected initial geometry is verified separately above.
 
 [MAP_CELL_PREPARATION_1006.md](MAP_CELL_PREPARATION_1006.md) joins complete
 ordinary recalculation to actual LAT/passability/permission/lookup/TMP children:
