@@ -1,3 +1,73 @@
+# Handoff — shared overlay resource updates verified
+
+October 15, 2026, after `33e987f`.
+[OVERLAY_MAP_RESOURCES_1006.md](OVERLAY_MAP_RESOURCES_1006.md) binds actual
+classifier/argument-zero resource update to decoded reader/construction/ordinary-
+wall placement/update/retirement/cleanup on the same evolving Cells. **Nine fresh
+complete original/native scenarios** and both normal/ASan/UBSan replays pass;
+all **40 complete ranges / 3,331 inspected instructions** enter unchanged.
+Two scenarios process all 660 supplied-map overlays / 13,515 Cells each, with
+both streams and type-only loading. This is a locally verified checkpoint,
+not independent acceptance, runtime integration or a completed playable milestone.
+The full base RA2 then YR goal and terrain-aware Foot/world crossing/parked
+`(51,72)`, elevation 4 capability remain active and incomplete.
+
+Preserve shared neighbor visibility, first matching range/stored resource index,
+missing log then zero, value saved before lookups, all eight word-wrapped visits,
+remainder frame choice, byte store and wrapped returned amount. Resource update
+precedes crate 255 and the reader's later saved-data pass. The profile has a stable
+ordinary origin; a self-aliasing fallback that changes origin coordinates is
+outside the binding. Resource records are **diagnostic supplied inputs**, not
+original registry/default/INI/Image association. Cell recalculation/passability
+still uses diagnostic presence-based writes. Host type/image/initial Cell state,
+decoding, heap/bounds/camera/queues/zones/broadcast/RTTI/base destruction remain
+services. Native retained freed records are diagnostic storage.
+
+Current receipts: `private/map-depth-1006/overlay-map-resources-v1/`.
+**956 resource updates**, **8,572 classifier entries**, nine missing-resource
+logger services, 1,347 constructors, 1,343 Mark/retirement/destructor, 194 wall
+updates and 27,716 lookups. **984,347 selected guest stores / 3,436,841 supplied
+calls** compare in ordered digests. Complete selected Cell/actor/base/registry/
+stream/provider/global/freed state and resource return values match. Caller/
+return/registers, immutable resource/type/frame/direction inputs, nonselected bytes,
+raw allocation and capacity tails pass. No full memory-read-order claim.
+
+Earlier sources/runners are unchanged and current: **50 sets / 1,250 source
+entries** including the two new replays. Both builds, **574 Python tests**,
+**38 normal / 37 sanitizer CTests**, source/diff/local-link audits pass. Actual
+rebuilt unlit and moving-light SDL crossings pass 79 samples / 78 updates each,
+selection/right-click, occlusion, clipping/culling/cache bypass/pan/no trails.
+Lit brightness is 1450..1512. Converted unlit occluded frame was inspected.
+This checks existing native integration, not new resource/runtime or original
+frame fidelity. Only Apple Silicon macOS is tested; e6418111... hashes/provenance
+remain unchanged. No new Windows/transfer/source-install/system action or workers.
+
+Full driver/original/native 254.494/249.790/0.160 s (CLI 254.634 s); normal/
+sanitizer replay CLI 4.039/16.001 s; original probe 15.968 s. Builds 10.563/
+12.871 s; Python CLI 3.614 s (unittest 0.885 s), test.command 3.618 s,
+sanitizer CTest 6.634 s, unlit/lit SDL 2.723/2.307 s. Independent checks overlap;
+full inherited/active-delivery elapsed unavailable. One system-Python dry run
+lacked pefile and was rerun in the established environment before any original
+execution. A reference path was corrected to the pinned snapshot. No original run,
+comparison or build failed, no gameplay repair or cache infrastructure was added.
+
+**Next:** recover the original resource registry/default/Image input association,
+then bind complete Cell recalculation/LAT/passability/TMP over these shared records
+and execute the overlay-bearing preparation parent. Private
+`resource-input-string-leads.json`, `resource-input-list-lead.txt` and
+`resource-input-ini-lead.txt` locate the Tiberiums list and candidate INI/Image
+switch/field stores. They are inspection leads only; full root/dispatch/execution
+and constructor/default associations are not verified. Do not promote them from
+the tail listing. Next verify prepared Cell/TMP-to-Foot/base-depth and Unit/world,
+then actual SDL level crossing and parked cliff. Runtime depth stays neutral
+until proven. No full startup/heap/cache/scheduling/pathfinding/frame claim.
+
+Commands: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`. Select Rhino; G/right-click moves,
+L toggles light, R resets. Fresh/replay/sanitizer commands are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — shared overlay map preparation verified
 
 October 15, 2026, after `d8eada9`.

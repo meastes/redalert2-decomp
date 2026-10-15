@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Shared overlay resource updates](docs/OVERLAY_MAP_RESOURCES_1006.md) bind the
+decoded reader/placement/lifetime/wall path to actual resource classification and
+neighbor updates. Nine fresh exact-engine scenarios and both replays include all
+660 supplied-map overlays. Resource records remain explicit diagnostic inputs;
+original initialization and Cell terrain/passability recalculation still precede
+runtime integration. The playable baseline remains unchanged.
+
 [Shared overlay map preparation](docs/OVERLAY_MAP_PREPARATION_1006.md) joins the
 decoded reader, temporary base construction, ordinary/wall placement, wall updates,
 retirement and cleanup on shared Cells. Ten fresh exact-engine scenarios include

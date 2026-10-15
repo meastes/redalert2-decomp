@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Shared overlay resource updates](OVERLAY_MAP_RESOURCES_1006.md) nest actual
+classifier/argument-zero update inside decoded reader/construction/wall/lifetime/
+cleanup over the same Cells. Nine fresh original/native scenarios and both replays
+pass, all 40 complete ranges / 3,331 instructions enter, including 956 resource
+and 8,572 classifier entries. Two scenarios process 660 overlays / 13,515 Cells
+each. Resource byte/returned amount and selected ordered state/events match;
+resource/default/type records remain diagnostic inputs and Cell recalculation/
+passability remains a diagnostic service. No runtime/full startup/frame claim.
+Original initialization and shared Cell/LAT/passability/TMP parent still precede
+terrain-aware Foot/world crossing/cliff delivery.
+
 [Shared overlay map preparation](OVERLAY_MAP_PREPARATION_1006.md) now nests
 actual base construction/ordinary/wall placement/update/retirement/nonempty cleanup
 inside the decoded reader. Ten fresh complete scenarios and both replays include

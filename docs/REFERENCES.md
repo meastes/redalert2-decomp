@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 shared overlay resource join:
+[OVERLAY_MAP_RESOURCES_1006.md](OVERLAY_MAP_RESOURCES_1006.md) consults pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `TiberiumClass.h` properties/
+FindIndex, `CellClass.h` resource declarations and `OverlayTypeClass.h`.
+Hypothesis: placement resource updates use the current shared neighbors before
+later crate/saved-data writes. Exact base execution verifies nine scenarios,
+40 complete ranges / 3,331 instructions, 956 update / 8,572 classifier entries and
+both replays. Diagnostic resource records and recalculation services do not prove
+original initialization. Private INI/Image-switch leads remain inspection only.
+No upstream/header/generated/lifted code or extracted table was incorporated.
+
 October 15 shared overlay map preparation:
 [OVERLAY_MAP_PREPARATION_1006.md](OVERLAY_MAP_PREPARATION_1006.md) consults pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and

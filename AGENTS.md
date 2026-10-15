@@ -43,6 +43,21 @@ Also read docs/OVERLAY_WALL_PLACEMENT_1006.md.
 Also read docs/MAP_WALL_UPDATE_1006.md.
 Also read docs/OVERLAY_WALL_CONSTRUCTION_1006.md.
 Also read docs/OVERLAY_MAP_PREPARATION_1006.md.
+Also read docs/OVERLAY_MAP_RESOURCES_1006.md.
+
+- OVERLAY_MAP_RESOURCES_1006.md joins actual resource/classifier children with the
+  decoded reader/lifetime/wall path: nine fresh complete scenarios, 40 complete
+  ranges / 3,331 instructions, 956 resource / 8,572 classifier entries and both
+  replays. Preserve shared neighbor visibility, first match/stored resource index,
+  missing-log-to-zero, value-before-query, remainder frame/byte/return wrapping and
+  resource-before-crate/saved-data writes. Origin coordinates are stable ordinary
+  Cells in this profile. Resource records are diagnostic supplied ranges/frames/
+  values, not original initialization; Cell recalculation/passability still uses
+  a diagnostic callback. Earlier sources/runners stay current (50 sets / 1,250
+  source entries). No runtime promotion. Continue actual resource/type/default
+  association and shared Cell/LAT/passability/TMP plus the overlay-bearing parent,
+  then Foot/world and actual SDL crossing/cliff. Runtime depth stays neutral.
+  Private resource INI/Image-switch leads are inspection only. No workers requested.
 
 - OVERLAY_MAP_PREPARATION_1006.md joins actual decoded reader/base construction/
   ordinary/wall placement/wall update/retirement/cleanup on shared Cells: ten fresh
