@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 final-surface checkpoint: [UNIT_SURFACE_1006.md](UNIT_SURFACE_1006.md)
+revisits pinned recomp `docs/voxels.md`/LICENSE and YRpp Techno/Surface headers.
+The staging-to-world/house/disguise chain is the hypothesis. Exact base complete
+wrapper/flag/selector inspection and 5,602 fresh results verify ordinary forwarding,
+healthy layer inputs and actual final surface/RGB565 pixels. Depth/gradient and
+stock construction remain services; the helper is unwired. No upstream/header,
+generated or lifted code was incorporated. Nonordinary pixels remain open.
+
 October 15 Unit voxel checkpoint: [UNIT_VOXEL_DRAW_1006.md](UNIT_VOXEL_DRAW_1006.md)
 revisits pinned recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/Locomotion/
 Interfaces. Their body/staging/final/shadow chain is the hypothesis. Exact base

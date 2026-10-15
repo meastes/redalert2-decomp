@@ -1,4 +1,44 @@
-# Handoff — complete healthy Unit voxel drawing caller verified
+# Handoff — ordinary final Unit surface wrapper and nested pixels verified
+
+October 15, 2026, after `c0746b5`. [UNIT_SURFACE_1006.md](UNIT_SURFACE_1006.md)
+adds **5,602 fresh original/native results**, normal/ASan/UBSan replays,
+23 complete inspected ranges / 1,741 instructions and 5,602 new audited roots.
+Complete Unit final root `0x6FF3E0..0x6FF67F` executes with actual owner/disguise/
+flag leaves, initialized house selector and source BSurface bounds. 384 cases
+nest actual final surface/clipping/alpha/depth-read/RGB565 pixels (751 span calls).
+640 cases execute actual healthy Foot/Drive/Techno layer on supplied neutral fields.
+Other layer values, layer-four extra, depth/gradient, ready converter/palette and
+actor/house/plane storage are services/fixtures. No full construction/ownership,
+nonordinary blitter pixels or whole-frame parity is claimed.
+
+Preserve low-byte flag short circuit, owner-before-disguise, signed wrapped timer
+and phase flags, actual house scheme/selector slots, wrapped point+dirty-128 and
+gradient/depth/bounds order. Type `+0xBAE` must be zero; its semantic name and
+alternate split are open. Pixel viewports are contained in the destination;
+extreme signed rectangles are tested at forwarding only. Native helper and earlier
+caller/voxel helpers remain unwired. Runtime is still milestone 20's composition.
+
+Receipts: `private/unit-draw-1006/surface-v1/`, both replays and actual SDL crossing.
+Exact `e6418111...` engine identity and reported no-CD provenance are retained.
+All **254 distinct Python tests**, **7 normal / 6 sanitizer CTest checks**, builds
+and audits pass. SDL retains 79 samples / 78 updates, 22 occluded samples / 150
+maximum hidden pixels, no trails, bypass, clipping and camera return. This is
+unchanged integration evidence. Fresh driver/original/native: 8.526/7.410/0.064 s;
+SDL: 2.331 s. Build/external fresh elapsed is unavailable; other timings and two
+discarded fixture attempts are documented. No accepted run failed or game repair
+was needed. No Windows/source-install/system/worker changes occurred.
+
+**Continue the same healthy Rhino drawing delivery.** Recover actual ordinary
+Foot depth `0x4C9930` and gradient `0x4C9A10` wrappers and required stock type/
+model/neutral-field associations, including `+0xBAE`. Then nest established
+cache/raster/staging/house/surface children under the complete drawing caller before
+runtime wiring. Keep moving/turning past scenery and changing current-cell light
+as the observable scenario. Full construction/ownership, decorations, outer
+scheduling, camera/fog/UI and frame parity remain open. Full base RA2/YR stays
+active and incomplete; this is local verification, not independent acceptance
+or a new observable gameplay milestone.
+
+# Earlier handoff — complete healthy Unit voxel drawing caller verified
 
 October 15, 2026, after `d1c9d9a`. [UNIT_VOXEL_DRAW_1006.md](UNIT_VOXEL_DRAW_1006.md)
 adds **3,200 fresh original/native scenarios**, normal/ASan/UBSan replays,
