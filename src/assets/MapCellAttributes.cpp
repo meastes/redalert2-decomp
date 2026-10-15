@@ -63,7 +63,7 @@ void recalculateMapCellAttributes(MapCellAttributes& c,int level,
     if(land==10&&(v.tube<0||int(v.tube)>=s.tubeCount))throw std::invalid_argument("New map tube construction is unrecovered");
     if(!(v.flags&0x20000u)&&tile.animation!=-1&&tile.animationSubTile==v.subTile)
         throw std::invalid_argument("Map tile animation construction is unrecovered");
-    if(tile.morphable)throw std::invalid_argument("Morphable map neighbor writes are unrecovered");
+    if(tile.shadowCaster)throw std::invalid_argument("Shadow-casting map neighbor writes are unrecovered");
     slopeStore(std::uint8_t(mapTileRamp(tile.image,v.subTile)));
     if(!s.setupLAT)throw std::invalid_argument("Missing Cell LAT service");
     v.tile=s.setupLAT(c);

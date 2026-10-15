@@ -4,11 +4,19 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Selected theater tile inputs](docs/THEATER_TILE_INPUTS_1006.md) now verify the
+General set-number to tile-base associations, ordered index shifts and selected
+type defaults: 481 fresh original/native results and both replays, including all
+838 supplied temperate primary types with images deliberately absent. This also
+corrects the Cell guard's provisional `morphable` name to `shadowCaster`; affected
+Cell suites have fresh v3 receipts. Loaded-theater/map geometry/initialization and
+Foot integration remain pending. No new playable capability is claimed here.
+
 [Decoded map-cell inputs](docs/MAP_CELL_INPUTS_1006.md) now have 537 fresh
 exact-patched results and normal/sanitizer replay, including the original reader
 over all 13,515 supplied map records. This is a prerequisite for map-depth
 initialization; it adds no playable feature and leaves neutral runtime tile/contact
-fields in place pending Cell recalculation recovery. Commands and limits are in
+fields in place pending original map initialization/association. Commands and limits are in
 the linked note.
 
 [Ordinary Cell recalculation](docs/MAP_CELL_ATTRIBUTES_1006.md) adds 2,816 fresh
@@ -18,8 +26,8 @@ are still pending. This is another prerequisite of the same crossing/cliff work.
 
 [Cell connectivity and empty passability](docs/MAP_CELL_CHILDREN_1006.md) now
 add 5,888 fresh results and both replays, including actual map permission/lookup
-children. Their complete recalculation join, theater inputs and original map
-initialization order remain pending; the playable renderer is unchanged.
+children. The complete recalculation join follows below; original map
+initialization order remains pending and the playable renderer is unchanged.
 
 [Complete ordinary Cell recalculation](docs/MAP_CELL_PREPARATION_1006.md) now
 nests those actual children in 1,536 fresh results and both replays, including

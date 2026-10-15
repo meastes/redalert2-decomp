@@ -5,4 +5,4 @@ from verify_map_cell_attributes import verify as attributes_verify,RANGES as ATT
 from verify_map_cell_children import verify as children_verify,RANGES as CHILD_RANGES
 RANGES={**ATTRIBUTE_RANGES,**CHILD_RANGES}
 def verify(data):
-    return {'attributes':attributes_verify(data),'children':children_verify(data),'scope':'Complete ordinary nonfallback Cell recalculation with actual resident TMP, LAT, empty passability, permission, pointer lookup and word-add children. Supplied registry/type/record/geometry/directions/tile globals/land speed construction; no overlay/new tube/animation/morphable/lazy loading/runtime initialization or full-frame parity.'}
+    return {'attributes':attributes_verify(data),'children':children_verify(data),'scope':'Complete ordinary nonfallback Cell recalculation with actual resident TMP, LAT, empty passability, permission, pointer lookup and word-add children. Supplied registry/type/record/geometry/directions/tile globals/land speed construction; no overlay/new tube/animation/shadow-casting/lazy loading/runtime initialization or full-frame parity.'}

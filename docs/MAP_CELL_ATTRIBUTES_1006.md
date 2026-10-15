@@ -5,6 +5,13 @@ initialization capability. `assets/MapCellAttributes.*` recovers the bounded
 ordinary recalculation around supplied LAT/passability services. It stays unwired;
 the playable renderer still supplies neutral Foot tile/contact fields.
 
+Current update: [THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md) establishes
+that the guarded type byte +0x2B1 is ShadowCaster with nonzero ShadowTiles, not
+Morphable (+0x2B0). The native field is now `shadowCaster`; the guard/arithmetic
+is unchanged. Fresh v3 repeats all 2,816 results and both replays after that source
+correction. Earlier v1/v2 receipts remain historical. Original checkpoint check
+counts/times below retain their original scope; the new note records current checks.
+
 ## Identity and references
 
 Exact supplied base engine: 4,485,392 bytes, SHA256
@@ -31,7 +38,7 @@ including [MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md)'s nine ranges. Adde
 
 | Root | Scope |
 | --- | --- |
-| `0x472540..0x472FF2` | Complete Cell recalculation; no overlay/new tube/new animation/morphable neighbor writes |
+| `0x472540..0x472FF2` | Complete Cell recalculation; no overlay/new tube/new animation/shadow-casting neighbor writes |
 | `0x529340..0x529393` | Resident sub-tile validity; optional loading is refused |
 | `0x54FAB0..0x54FAE6` | Actual wrapped/clamped map-buffer index |
 
@@ -68,7 +75,7 @@ The comparison establishes selected writes and service order, not all read order
 Native geometry/negative-subscript/nonpositive-capacity/unsupported-branch refusals
 are safety guards, not original malformed-input parity. Overlay is refused; loaded
 ordinary land 10 requires a supplied valid tube index/count. Animation construction
-and morphable neighbor writes remain refused. Those guards do not enable tunnels
+and shadow-casting neighbor writes remain refused. Those guards do not enable tunnels
 or animation gameplay.
 
 ## Verification and reproduction
@@ -81,7 +88,7 @@ Counts: 5,120 audited roots, 6,858 neighbor calls, 257 LAT and 2,254 passability
 service calls, 14,979 ordered selected stores. The 13-result pilot and full suite
 match. No owned-map recalculation or runtime association is established here.
 
-Current receipts: `private/map-depth-1006/cell-attributes-v2/{expected,report}.json`,
+Current receipts: `private/map-depth-1006/cell-attributes-v3/{expected,report}.json`,
 `native-replay.json`, `sanitize-replay.json`. Initial v1 is historical after the
 receipt's source list was expanded to include imported native/verifier helpers;
 v2 was freshly generated, never relabeled. Relevant engine/source/inspection/
@@ -99,8 +106,8 @@ build/tools-env/bin/python tests/compare_map_cell_attributes.py \
   --output private/map-depth-1006/cell-attributes-new
 build/tools-env/bin/python tests/compare_map_cell_attributes.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/cell-attributes-v2/expected.json \
-  --report private/map-depth-1006/cell-attributes-v2/replay-new.json
+  --expectations private/map-depth-1006/cell-attributes-v3/expected.json \
+  --report private/map-depth-1006/cell-attributes-v3/replay-new.json
 # Add --native build/sanitize/map-cell-attribute-vectors for sanitizer replay.
 ```
 

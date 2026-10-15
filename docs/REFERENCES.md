@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 selected theater inputs: [THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`IsometricTileTypeClass.h`, `CellClass.h`, `MapClass.h`. Hypothesis: original
+theater General set numbers become cumulative tile bases and selected type defaults.
+Exact base complete loader/constructor execution verifies 481 selected projections,
+images/alternates absent, including 838 owned primary types. Base +0x2B1 is
+ShadowCaster with nonzero ShadowTiles, correcting the provisional Cell guard name;
+affected Cell suites have fresh v3 evidence. No upstream/header/generated/lifted
+code was incorporated. Loaded images, original parsing/base construction/heap/
+graphics services, map geometry/initialization, runtime and whole-frame parity
+remain outside the claim. Reference property names did not establish base offsets.
+
 October 15 complete Cell join: [MAP_CELL_PREPARATION_1006.md](MAP_CELL_PREPARATION_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
