@@ -19,7 +19,7 @@ docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
-docs/UNIT_DRAW_METADATA_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -254,6 +254,17 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- UNIT_SURFACE_SPLIT_1006.md closes the selected nonzero TooBig surface branch
+  with 3,264 fresh results and both replays. Actual first-contact getter and 456
+  actual surface calls (136 gradient 0 / 320 gradient 2) execute. Preserve predicate
+  low bytes, contact-before-actor-field order, height>16, upper depth-5/gradient-0,
+  repeated depth/bounds, bottom 16 rows/gradient-2 and wrapped source/destination Y.
+  Contact kind, depth and record construction remain supplied. Old zero-field
+  wrapper remains unchanged; earlier surface/depth expectations replay on both
+  current builds. New helper stays unwired pending model/neutral associations and
+  complete caller/cache/raster/staging/Foot-depth integration. No bridge gameplay
+  or whole-frame claim is implied.
 
 - UNIT_DRAW_METADATA_1006.md verifies exact base ZFudge/TooBigToFitUnderBridge
   fields and scoped defaults with 3,330 fresh results and both replays. Stock HTNK

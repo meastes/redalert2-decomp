@@ -44,9 +44,11 @@ healthy base depth nested into final surface pixels. Stock field/map association
 and runtime wiring remain open.
 [Stock drawing metadata](docs/UNIT_DRAW_METADATA_1006.md) adds 3,330 fresh
 results and both replays. HTNK enables `TooBigToFitUnderBridge` and uses
-Cliff/Column/Tunnel/Bridge values 10/8/13/0; its nonzero surface-selection branch
-must be recovered before wiring the final wrapper. Original integer parsing and
-full type construction remain open; the new reader is unwired.
+Cliff/Column/Tunnel/Bridge values 10/8/13/0. Its [nonzero surface-selection and
+split draw](docs/UNIT_SURFACE_SPLIT_1006.md) now add 3,264 fresh results and both
+replays, including actual contact reads and both depth gradients' RGB565 pixels.
+Original integer parsing, full type/model construction and complete child/runtime
+integration remain open; the new helpers are unwired.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
