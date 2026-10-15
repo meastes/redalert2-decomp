@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[RESIDENT_MAP_1006.md](RESIDENT_MAP_1006.md) closes the absent-image preparation
+fixture gap with 51 fresh results and both replays, including all 13,515 owned
+records / 268 resident primary images. The native join uses shared evolving Cells
+and Wheel speeds; the original parent/children execute unchanged. Complete scenario,
+Map INI and usage-reset ranges are inspection only. Initial/type/geometry/table/
+parser/primary-image state remains supplied, no overlays/actors/palette allocation.
+Helper is unwired; the same terrain-aware Foot/world capability remains incomplete.
+Current parent refresh is map-preparation-v4; old receipts are historical.
+
 [LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md) verifies complete
 land assignment `0x64D610`, 178 instructions: 196 fresh results and both replays.
 Preserve absent-section records, duplicate reads for less-than/unordered, forced

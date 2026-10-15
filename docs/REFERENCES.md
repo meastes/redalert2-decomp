@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 resident map preparation: [RESIDENT_MAP_1006.md](RESIDENT_MAP_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`MapClass.h`, `CellClass.h`, `IsometricTileTypeClass.h`, `ScenarioClass.h`.
+Hypothesis: scenario preparation revisits loaded Cells, and general resident TMP
+metadata changes Foot inputs. Exact base complete caller inspection distinguishes
+creation-time and later preparation calls; actual map-parent/children execution
+on supplied resident metadata yields 51 fresh results and both replays. Recomp is
+not an original-behavior oracle; YR names are leads. No upstream/header/generated/
+lifted code or extracted table was incorporated. Initial/type/table/geometry/
+parser/primary-image state remains supplied; no complete startup/runtime/frame claim.
+
 October 15 land-characteristic assignment:
 [LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md) revisits pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
