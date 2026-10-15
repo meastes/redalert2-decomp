@@ -12,7 +12,9 @@ uses the original reverse layer order on that dataset.
 [Per-frame Unit/Foot/Terrain traversal](docs/DYNAMIC_TRAVERSAL_1006.md) adds 2,808
 fresh two-pass caller scenarios and both replays. That kernel is not yet integrated;
 [ordinary Unit draw eligibility](docs/UNIT_VISIBILITY_1006.md) adds 5,318 fresh
-results and both replays. Combined dispatch, redraw scheduling and whole-viewport
+results and both replays. [Combined caller and secondary coordinates](docs/ACTOR_TRAVERSAL_1006.md)
+add 6,225 fresh results and both replays, including actual nested Unit eligibility
+and Foot/Drive getters. Redraw scheduling, runtime integration and whole-viewport
 rebuilding remain open or host policies. The moving crossing is still incomplete.
 
 **Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.

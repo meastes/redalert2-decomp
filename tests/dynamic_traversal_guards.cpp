@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/DynamicTraversal.hpp"
 #include "render/UnitVisibility.hpp"
+#include "sim/FootCoordinates.hpp"
 #include <cfenv>
 #include <iostream>
 #include <limits>
@@ -42,6 +43,12 @@ int main(){try{
         try{drawOrdinaryUnitIfVisible(unit,bounds,bounds,{0,true,1},special,drawing,
                                      [&](auto){++events;});}catch(const std::invalid_argument&){rejected=true;}
         if(!rejected||events||unit.needsRedraw!=1)throw std::runtime_error("Special Unit state must be refused before mutation");
+    }
+    FootCoordinateServices foot;
+    for(std::int8_t index:{0,-1}){
+        bool rejected=false;
+        try{(void)footSecondaryCoordinates(index,{},foot);}catch(const std::invalid_argument&){rejected=true;}
+        if(!rejected)throw std::runtime_error("Missing Foot coordinate services/entries must be refused");
     }
     std::cout<<"Dynamic traversal domain and FP restoration guards: PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

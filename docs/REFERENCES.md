@@ -213,6 +213,15 @@ viewport aliasing. [UNIT_VISIBILITY_1006.md](UNIT_VISIBILITY_1006.md) records 5,
 fresh results and both replays, actual coordinate/type methods, supplied projection/
 DrawIt and no scheduling/runtime/full-frame claim. No upstream code was imported.
 
+Combined caller/secondary-coordinate recovery revisited the same pinned recomp
+voxel-chain and YRpp Object/Foot/Techno/Drive/GeneralDefinitions naming leads.
+Exact base execution establishes signed indexed coordinates, Drive/Foot sentinel
+fallbacks and scoped drawing-field initialization with upper flag bits preserved.
+[ACTOR_TRAVERSAL_1006.md](ACTOR_TRAVERSAL_1006.md) records 6,225 fresh results,
+both replays and actual nested Unit eligibility/getter execution. Complete Unit
+construction, redraw scheduling, final drawing/runtime and whole-frame parity
+remain open. No upstream/header/generated code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not
