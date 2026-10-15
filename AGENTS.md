@@ -33,8 +33,23 @@ docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
 docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
 docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
 docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md,
-docs/LAND_CHARACTERISTICS_1006.md and docs/HANDOFF.md
+docs/LAND_CHARACTERISTICS_1006.md, docs/RESIDENT_MAP_1006.md and docs/HANDOFF.md
 before continuing.
+
+- RESIDENT_MAP_1006.md joins shared native Cell/LAT/passability/permission/TMP
+  children with Wheel records: 51 fresh results and both replays, including all
+  13,515 owned records / 268 resident primary images. Preserve shared state and
+  original ordered selected stores; general dimensions/null subtiles are covered.
+  Complete scenario 0x65EB40, map INI 0x49CFD0 and usage reset 0x52B650 are
+  inspected only. Map INI creates before decode; scenario recalculates later at
+  0x65F71B and calls the two-pass parent at 0x65F846 after actor loading. Theater
+  branch resets usage only when no reload occurs. Do not infer startup execution.
+  Initial/type/table/geometry/host parsing/primary-image state remains supplied;
+  no overlays/actors/palette allocation. Mode 2 makes (51,72), level 4, land 3 /
+  passability 6 in the tile-only fixture. Helper remains unwired. Current parent
+  proof is fresh map-preparation-v4; earlier receipts stay historical. Continue
+  the same map-depth crossing/cliff capability; do not promote runtime fields
+  until relevant stage/remaining inputs and actual Foot/depth consumers are proven.
 
 - LAND_CHARACTERISTICS_1006.md verifies complete land assignment parent, 178
   instructions / 196 fresh results and both replays. Preserve missing-section

@@ -1,3 +1,84 @@
+# Handoff — resident map preparation joined and verified
+
+October 15, 2026, after `44ff3d7`.
+[RESIDENT_MAP_1006.md](RESIDENT_MAP_1006.md) adds **51 fresh original/native
+results** and normal/sanitizer replay. `prepareResidentMapCells` binds the recovered
+parent to actual native LAT/passability/permission/resident-TMP children over
+shared evolving Cells and the verified Wheel column. The helper remains unwired;
+neutral runtime Foot fields and playable behavior are unchanged. This is a
+prerequisite of the same map-depth crossing/cliff capability, not a completed
+playable milestone or independent acceptance. Full base RA2 then YR stays active.
+
+The important ordering correction: complete scenario caller `0x65EB40..0x65F979`
+is now inspected (963 instructions), alongside complete Map INI and usage reset.
+Creation-time Cell preparation precedes decode, but scenario later recalculates
+Cells at `0x65F71B` and calls the two-pass parent at `0x65F846` after actor loading.
+Map INI either reloads theater or resets usage; reset is not unconditional.
+These callers/reset are **inspection only**, not executed startup evidence. Do
+not assume their intermediate actor/overlay/service effects are absent.
+
+Executed scope retains 29 complete ranges / 3,050 inspected instructions and
+24 entered roots. Cases: 48 seeded general resident maps plus all **13,515 owned
+records** with **268 resident primary images / 838 supplied primary records**, for
+each cliff mode 0/1/2. General dimensions, null subtiles, signed extra geometry,
+visible permission bounds, shared state and independent non-Wheel columns are
+covered. All 1,532 sloped Cells and 872 extra-height Cells participate. Mode 2
+changes 28 clear Cells to rock; `(51,72)`, level 4, becomes land 3 / passability 6.
+This makes the planned parked cliff test distinct from an unobstructed move.
+
+Compare full selected Cell/light state and buffers, final cursor/fallback,
+visits and ordered selected query/child/store digests. Counts: 52 audited roots,
+41,830 recalculation/light/resource entries each, 83,762 iterator entries,
+9,675,055 guest stores. Stack/register/return-address, immutable general image/
+type/table/geometry/scenario inputs, unmodeled Cell/fallback bytes and tails pass.
+Fixture decoding/file resolution/INI/primary-image/type/initial state/land table/
+geometry are supplied; overlays/actors/occupants/tags and palette allocation absent.
+No complete original startup/parser/heap/type/variant/converter/contact or frame
+claim. Native geometry/slot/position/fallback/buffer guards are safety boundaries.
+
+Current receipts: `private/map-depth-1006/resident-map-v3/` and parent
+`map-preparation-v4/`, each with expected/report and both replays. Resident v1/v2 are
+historical after safety tightening, including malformed-height overflow refusal;
+v3 freshly executes identical commands/results. Parent v4 freshly executes
+identical v2/v3 commands/results after source/oracle changes.
+Twenty-four earlier source/runner sets replay retained original expectations;
+sweep-v3 decoder identity is unchanged. Final coverage audit checks **28 sets /
+628 source entries** against current runners. Old receipts are untouched.
+
+Both builds, **485 Python tests**, **28 normal / 27 sanitizer CTests** and source/
+diff/local-link audits pass. Runtime behavior is unchanged; actual SDL verifies
+the rebuilt existing lighted crossing (79 samples / 78 updates, selection/right-
+click, culling/clipping/cache bypass/pan return). This is baseline integration
+evidence, not the unwired helper/new cliff capability or original frame parity.
+Only Apple Silicon macOS is tested. Both supplied engines still hash e6418111...;
+embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain separate.
+No new Windows action/transfer, source-install/system changes, workers or cache.
+
+Fresh resident driver/original/native 31.833/29.659/0.166 s (CLI 32.015 s).
+Normal/sanitizer replay CLI 2.099/5.088 s. Parent refresh CLI 10.080 s, replay
+1.687/3.146 s. Initial/final normal builds 7.268/13.104 s, final sanitizer 9.019 s;
+intermediate/guard builds retained privately. Python CLI 1.737 s (485 tests,
+0.537 s), final CTest 0.534/2.117 s. Twenty-two earlier runner replays overlap,
+wall 54.724 s; sweep replays 1.356/2.602 s. Actual baseline SDL 2.309 s.
+Private resident start/attempt/coverage/closing records retain timings/inherited
+work; full active-delivery elapsed is unavailable. One malformed-domain test
+initially changed a still-valid height and was corrected. Review found and repaired
+potential signed overflow in the malformed-height guard before final evidence.
+No native/original mismatch, original execution failure or gameplay repair.
+
+**Continue the same capability:** choose the relevant stage using the inspected
+scenario order. Verify remaining initial state/usage reset/variant associations
+and relevant overlay/actor branch inputs before promoting neutral fields. Keep
+unrelated zone/pathfinding deferred. Then test prepared Cell/TMP dimensions against
+actual Foot/base-depth branches, join Unit/world drawing and require actual SDL
+level crossing plus parked `(51,72)` cliff acceptance. Map/actor/contact/heap/cache
+lifetime, scheduling/camera/fog/UI and whole-frame parity remain open. Current
+playable baseline: `./build.command`, `./run.command --crossing-light-demo`;
+select Rhino, G/right-click moves, L toggles light, R resets. Reproduction and
+private fixture preparation commands are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — land-characteristic input assignment verified
 
 October 15, 2026, after `9f10723`.

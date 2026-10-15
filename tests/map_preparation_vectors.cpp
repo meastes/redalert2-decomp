@@ -24,17 +24,42 @@ int main(int argc,char** argv){try{
         std::istringstream in(line);char op=0;int width=0,height=0,hole=-1;unsigned seed=0,cliff=0;
         MapLightSettings light;std::array<int,16> mapping;MapLATSettings lat;std::array<MapInputPosition,8> directions;std::array<float,11> speeds;
         in>>op>>width>>height>>seed>>hole>>cliff>>light.ambient>>light.tint[0]>>light.tint[1]>>light.tint[2]>>light.ground>>light.level;
-        if(op!='P'||width<2||height<1||width+height>256||cliff>2)throw std::invalid_argument("Unsupported map preparation fixture");
+        if((op!='P'&&op!='Q')||width<2||height<1||width+height>256||cliff>2)throw std::invalid_argument("Unsupported map preparation fixture");
         for(auto& n:mapping)in>>n;for(auto& n:lat)in>>n;
         for(auto& d:directions){std::uint32_t n=0;in>>n;d={std::bit_cast<std::int16_t>(std::uint16_t(n)),std::bit_cast<std::int16_t>(std::uint16_t(n>>16))};}
         for(auto& f:speeds){std::uint32_t n=0;in>>n;f=std::bit_cast<float>(n);}
+        ResidentMapPreparationInputs resident;
+        resident.width=width;resident.height=height;resident.permission={width,0,0,width,height};
+        resident.landMap=mapping;resident.lat=lat;resident.directions=directions;resident.cliffMode=std::uint8_t(cliff);
+        for(unsigned i=0;i<11;++i)resident.land[i].speed[unsigned(LandSpeed::Wheel)]=speeds[i];
+        if(op=='Q') {
+            for(auto& row:resident.land){for(auto& f:row.speed){std::uint32_t n=0;in>>n;f=std::bit_cast<float>(n);}unsigned b=0;in>>b;if(b>255)throw std::invalid_argument("Bad land byte");row.buildable=std::uint8_t(b);}
+            auto& p=resident.permission;in>>p.dimension0>>p.originX>>p.originY>>p.width>>p.height;
+            if(p.dimension0!=width)throw std::invalid_argument("Permission geometry differs");
+            for(unsigned i=0;i<11;++i)if(std::bit_cast<std::uint32_t>(resident.land[i].speed[unsigned(LandSpeed::Wheel)])!=std::bit_cast<std::uint32_t>(speeds[i]))throw std::invalid_argument("Wheel fixture differs");
+        }
         unsigned count=0;in>>count;if(count<1||count>1024)throw std::invalid_argument("Invalid registry capacity");
         std::vector<MapTileImageInput> images(count);std::vector<MapTileAttributes> types(count);
-        for(unsigned i=0;i<count;++i){int present=0,valid=0,ramp=0,land=0,extra=0;MapSubTileInput sub;auto& image=images[i];
-            in>>present>>valid>>ramp>>land>>image.height>>sub.y>>sub.extraY>>extra;
-            if((present!=0&&present!=1)||(valid!=0&&valid!=1)||ramp<0||ramp>255||land<0||land>15||(extra!=0&&extra!=1))throw std::invalid_argument("Invalid TMP fixture");
-            image.columns=image.rows=1;image.width=60;sub.ramp=std::uint8_t(ramp);sub.land=std::uint8_t(land);sub.extra=extra;
-            image.subTiles.push_back(valid?std::optional{sub}:std::nullopt);if(present)types[i].image=&image;
+        for(unsigned i=0;i<count;++i) {
+            int present=0;auto& image=images[i];in>>present;
+            if(present!=0&&present!=1)throw std::invalid_argument("Bad image presence");
+            if(op=='P') {
+                int valid=0,ramp=0,land=0,extra=0;MapSubTileInput sub;
+                in>>valid>>ramp>>land>>image.height>>sub.y>>sub.extraY>>extra;
+                if((valid!=0&&valid!=1)||ramp<0||ramp>255||land<0||land>15||(extra!=0&&extra!=1))throw std::invalid_argument("Invalid TMP fixture");
+                image.columns=image.rows=1;image.width=60;sub.ramp=std::uint8_t(ramp);sub.land=std::uint8_t(land);sub.extra=extra;
+                image.subTiles.push_back(valid?std::optional{sub}:std::nullopt);
+            } else {
+                in>>image.columns>>image.rows>>image.width>>image.height;
+                if(image.columns<1||image.columns>60||image.rows<1||image.rows>60||image.columns*image.rows>60)throw std::invalid_argument("Unsupported general TMP fixture");
+                for(int j=0;j<image.columns*image.rows;++j){int valid=0,land=0,ramp=0,extra=0;MapSubTileInput sub;
+                    in>>valid>>land>>ramp>>sub.y>>sub.extraY>>extra;
+                    if((valid!=0&&valid!=1)||land<0||land>15||ramp<0||ramp>255||(extra!=0&&extra!=1))throw std::invalid_argument("Bad general TMP subheader");
+                    sub.land=std::uint8_t(land);sub.ramp=std::uint8_t(ramp);sub.extra=extra;
+                    image.subTiles.push_back(valid?std::optional{sub}:std::nullopt);
+                }
+            }
+            if(present)types[i].image=&image;
         }
         in>>count;if(count>16384)throw std::invalid_argument("Too many map cells");std::vector<MapPreparationCell> cells(count);std::vector<int> slots(512*512,-1);std::vector<MapCellInput*> table(512*512);
         for(unsigned i=0;i<count;++i){auto& c=cells[i];auto& v=c.attributes.input;int x=0,y=0,sub=0,level=0,slope=0,extra=0,overlayData=0,ice=0;
@@ -66,7 +91,19 @@ int main(int argc,char** argv){try{
             s.store=[&](MapAttributeField field,std::uint32_t n){switch(field){case MapAttributeField::Tile:event(unsigned(id),1,n);break;case MapAttributeField::SubTile:event(unsigned(id),2,n);break;case MapAttributeField::Land:event(unsigned(id),3,n);break;case MapAttributeField::Slope:event(unsigned(id),4,n);break;case MapAttributeField::Level:event(unsigned(id),5,n);break;case MapAttributeField::ExtraHeight:event(unsigned(id),6,n);break;case MapAttributeField::Buffer4:event(0xfffffffeu,unsigned(index*4+(n>>8)),n&255);break;case MapAttributeField::Buffer10:event(0xfffffffdu,unsigned(index*10+(n>>8)),n&255);break;}};
             recalculateMapCellAttributes(c,level,std::span<std::uint8_t,4>(b4.data()+index*4,4),std::span<std::uint8_t,10>(b10.data()+index*10,10),s);
         };
-        const auto cursor=prepareMapCells(width,slots,cells,services);Words state;
+        const auto attributeEvent=[&](int id,MapAttributeField field,std::uint32_t n){
+            const auto index=std::size_t(mapAttributeBufferIndex(cells[std::size_t(id)].attributes.input.position,width,height,int(capacity)));
+            switch(field){case MapAttributeField::Tile:event(unsigned(id),1,n);break;case MapAttributeField::SubTile:event(unsigned(id),2,n);break;case MapAttributeField::Land:event(unsigned(id),3,n);break;case MapAttributeField::Slope:event(unsigned(id),4,n);break;case MapAttributeField::Level:event(unsigned(id),5,n);break;case MapAttributeField::ExtraHeight:event(unsigned(id),6,n);break;case MapAttributeField::Buffer4:event(0xfffffffeu,unsigned(index*4+(n>>8)),n&255);break;case MapAttributeField::Buffer10:event(0xfffffffdu,unsigned(index*10+(n>>8)),n&255);break;}
+        };
+        ResidentMapPreparationServices joined;
+        joined.initializeLighting=services.initializeLighting;joined.visit=services.visit;joined.parentStore=services.store;
+        joined.query=world.query;joined.fallbackStore=world.fallbackStore;
+        joined.beforeRecalculation=[&](int id){events.insert(events.end(),{302,unsigned(id),303,unsigned(id)});};
+        joined.beforeLAT=[&](int id){attributes(id,305);};joined.beforePassability=[&](int id){attributes(id,306);};
+        joined.passabilityStore=[&](int id,int n){event(unsigned(id),7,unsigned(n));};joined.attributeStore=attributeEvent;
+        resident.slots=slots;resident.tiles=types;
+        const auto cursor=op=='P'?prepareMapCells(width,slots,cells,services):prepareResidentMapCells(resident,cells,fallback,b4,b10,joined);
+        Words state;
         for(std::size_t i=0;i<cells.size();++i){const auto& c=cells[i];const auto& v=c.attributes.input;state.insert(state.end(),{position(v.position),unsigned(v.tile),unsigned(v.land),std::uint16_t(v.tube),v.subTile,std::uint8_t(v.level),v.slope,v.flags,c.attributes.extraHeight,c.attributes.overlayData,v.ice,unsigned(c.attributes.passability),c.field30});state.insert(state.end(),lights[i].begin(),lights[i].end());}
         std::cout<<digest(state)<<' '<<digest(events)<<' '<<digest(visits)<<' '<<digest(b4.data(),b4.size())<<' '<<digest(b10.data(),b10.size())<<' '<<digest(Words{unsigned(cursor.x),unsigned(cursor.y),unsigned(cursor.remaining),cursor.index,position(fallback.position)})<<'\n';
     }

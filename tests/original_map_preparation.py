@@ -40,14 +40,17 @@ class MapPreparationOracle(PresentationOracle):
         elif a==0x55a679:self.events.extend([304,self.permission])
         elif a in (0x471d10,0x478f40):
             assert CELLS<=ecx<CELLS+self.count*512;self.events.extend([305 if a==0x471d10 else 306,(ecx-CELLS)//512,*[int.from_bytes(u.mem_read(ecx+off,n),'little') for off,n in ((0x38,4),(0xec,4),(0x11c,1),(0x11b,1),(0x11d,1),(0x4c,4))]])
-    def run(self,width,height,seed,hole,cliff,light,mapping,lat,directions,speeds,types,cells):
-        self.count=len(cells);self.events=[];self.visits=[];capacity=(width+height+1)**2
-        self.u.mem_write(CELLS,b'\xa5'*(len(cells)*512));self.u.mem_write(SLOTS,bytes(0x100000));self.u.mem_write(TYPES,bytes(len(types)*1024))
+    def install_types(self,types):
         for i,row in enumerate(types):
             present,valid,ramp,land,h,y,ey,extra=row;p=TYPES+i*1024;image=IMAGES+i*128;sub=image+32
             self.put(p,0x7a51a8);self.put(p+0xa4,image if present else 0);self.put(p+0x298,-1);self.put(REGISTRY+i*4,p)
             self.u.mem_write(image,pack([1,1,60,h,sub if valid else 0])+bytes(12));self.u.mem_write(sub,bytes(64));self.put(sub+4,y);self.put(sub+0x18,ey);self.put(sub+0x24,extra);self.u.mem_write(sub+0x29,bytes([land,ramp]))
         self.u.mem_write(REGISTRY+len(types)*4,b'\xa7'*64)
+        return IMAGES,len(types)*128
+    def run(self,width,height,seed,hole,cliff,light,mapping,lat,directions,speeds,types,cells,shape=None):
+        self.count=len(cells);self.events=[];self.visits=[];capacity=(width+height+1)**2
+        self.u.mem_write(CELLS,b'\xa5'*(len(cells)*512));self.u.mem_write(SLOTS,bytes(0x100000));self.u.mem_write(TYPES,bytes(len(types)*1024))
+        image_region=self.install_types(types)
         for i,row in enumerate(cells):
             x,y,tile,sub,level,flags,tube,land,slope,extra,data,ice,passability,field30=row;p=CELLS+i*512
             self.put(p+0x24,(x&65535)|((y&65535)<<16));self.put(p+0x3c,0);self.put(p+0x44,-1);self.put(p+0xe4,0);self.put(p+0x34,0);self.put(p+0x30,field30)
@@ -55,7 +58,8 @@ class MapPreparationOracle(PresentationOracle):
             if i!=hole:self.put(SLOTS+(y*512+x)*4,p)
         self.u.mem_write(FALLBACK,bytes(0x148));self.put(FALLBACK+0x24,0xffffffff);self.put(FALLBACK+0x38,65535);self.u.mem_write(FALLBACK+0x116,b'\xff\xff')
         self.put(MAP+0xf0,width);self.put(MAP+0xf4,height)
-        for off,v in zip((0xf8,0xfc,0x100,0x104),(0,0,width,height)):self.put(MAP+off,v)
+        assert shape is None or shape[0]==width
+        for off,v in zip((0xf8,0xfc,0x100,0x104),(shape or [width,0,0,width,height])[1:]):self.put(MAP+off,v)
         self.put(MAP+0x138,SLOTS);self.put(MAP+0x64,BUFF4);self.put(MAP+0x68,capacity);self.put(MAP+0x6c,BUFF10)
         self.u.mem_write(BUFF4,b'\xa5'*(capacity*4)+b'\xa7'*64);self.u.mem_write(BUFF10,b'\xa5'*(capacity*10)+b'\xa7'*64)
         self.put(0xa40970,0);self.put(0xa40cd4,REGISTRY);self.put(0xa40ce0,len(types));self.put(0x8661d8,0);self.put(0x839848,RULES);self.u.mem_write(RULES,bytes(0x600));self.u.mem_write(RULES+0x584,bytes([cliff]))
@@ -73,7 +77,7 @@ class MapPreparationOracle(PresentationOracle):
             elif p==FALLBACK+0x24:assert n==4;self.events.extend([0xffffffff,0,v&0xffffffff])
             elif BUFF4<=p<BUFF4+capacity*4:assert n==1;self.events.extend([0xfffffffe,p-BUFF4,v&255])
             elif BUFF10<=p<BUFF10+capacity*10:assert n==1;self.events.extend([0xfffffffd,p-BUFF10,v&255])
-        immutable=[(TYPES,len(types)*1024),(REGISTRY,len(types)*4+64),(IMAGES,len(types)*128),(SLOTS,0x100000),(MAP+0xf0,24),(MAP+0x64,16),(MAP+0x138,4),(RULES,0x600),(SCENARIO,0x22c8),(0xa3d290,4),(0x839848,4),(0xa40cd4,4),(0xa40ce0,4),(0x8661d8,4),(0xa40970,4),(0x851a70,32),(0x7de4ec,64),(0x850ea8,396),(0xa51934,1),(0xa5193c,4),(0xa6e828,4),(0x839950,4),*[(a,4) for a in LAT_GLOBALS]]
+        immutable=[(TYPES,len(types)*1024),(REGISTRY,len(types)*4+64),image_region,(SLOTS,0x100000),(MAP+0xf0,24),(MAP+0x64,16),(MAP+0x138,4),(RULES,0x600),(SCENARIO,0x22c8),(0xa3d290,4),(0x839848,4),(0xa40cd4,4),(0xa40ce0,4),(0x8661d8,4),(0xa40970,4),(0x851a70,32),(0x7de4ec,64),(0x850ea8,396),(0xa51934,1),(0xa5193c,4),(0xa6e828,4),(0x839950,4),*[(a,4) for a in LAT_GLOBALS]]
         hook=self.u.hook_add(UC_HOOK_MEM_WRITE,stores)
         try:self.checked_call(0x54b2e0,ecx=MAP,writes=[(CELLS,len(cells)*512),(MAP+0x108,16),(FALLBACK+0x24,4),(BUFF4,capacity*4),(BUFF10,capacity*10)],inputs=immutable)
         finally:self.u.hook_del(hook)

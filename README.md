@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+[Resident map preparation](docs/RESIDENT_MAP_1006.md) now binds the recovered
+parent to shared native Cell/LAT/passability/permission/TMP children and the verified
+Wheel speeds. **51 fresh original/native results** and both replays include all
+13,515 supplied records with 268 resident primary images. Scenario callers are
+inspected separately: loaded Cells are revisited before and after actor loading.
+The fixture deliberately omits overlays/actors/palette allocation and supplies
+initial/type/table state. The helper remains unwired; terrain-aware Foot/world
+crossing and cliff integration is still incomplete. No new gameplay/frame fidelity
+claim follows. Recovery commands and limits are in the linked note.
+
 A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
