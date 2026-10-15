@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 complete shadow/world join: [SHADOW_VOXEL_WORLD_1006.md](SHADOW_VOXEL_WORLD_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` Shadows/cache and LICENSE, plus YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, Techno/Foot/TechnoType/Surface
+declarations. Hypothesis: actual fresh rendering and successful snapshot can
+recursively hit the complete cached wrapper. Exact base call/stack/complete
+unmasked plotting-tail inspection and 402 fresh results verify the bounded join,
+including model-before-Z-flatten transforms and distinct raw/cached dirty behavior.
+No upstream/header/generated code was incorporated. Complete Unit nesting,
+runtime wiring, ownership/lifetime and whole-frame parity remain open.
+
 October 15 cached-shadow child: [CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` Shadows/cache and LICENSE, and YRpp

@@ -12,6 +12,15 @@ Gradient 2, checked zero Z-shape and supplied nonnull converter/pool/planes/
 actor services bound the claim. Fresh shadow rendering and parent nesting are
 next; helper/runtime integration, ownership/lifetime and frame parity remain open.
 
+[SHADOW_VOXEL_WORLD_1006.md](SHADOW_VOXEL_WORLD_1006.md) joins the actual complete
+shadow parent, fresh render, compressed snapshot, recursive cache hit and raw/
+cached RGB565 world spans: 402 fresh results including three resets and both
+replays. Preserve pose/HVA as the model transform before Z flattening, separate
+identity camera, frame zero, prechecks before lookup and no dirty union on raw
+bypass. Actor/planes/converter/pool/heap services stay supplied. The helper
+remains unwired; complete Unit/world nesting needs a fourth index before caller/
+runtime integration. Ownership/lifetime and whole-frame parity remain open.
+
 [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md) joins the actual ordinary
 Foot depth/gradient, ramp-zero base depth across headings and stock split final
 surface/RGB565 children into the complete Unit/staging root: 284 fresh results

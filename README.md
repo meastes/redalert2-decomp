@@ -111,6 +111,12 @@ service; this helper remains unwired pending shadow and caller integration.
 fresh original/native cases and both replays, preserving world dirty bounds,
 clipped RLE transparency and strict RGB565 depth reads. This child remains
 unwired; actual fresh shadow rendering/cache-parent nesting is next.
+[Complete shadow cache and world drawing](docs/SHADOW_VOXEL_WORLD_1006.md)
+now joins actual fresh render, compressed snapshot, recursive cache hit and raw/
+cached world spans: 402 fresh results including three resets and both replays.
+All parts/headings, signed-key growth, frame-zero HVA, stencil/prechecks/bypass,
+world pixels, pool and index state match. The helper remains unwired; nest it
+in the complete Unit/world root with a fourth index before caller/runtime wiring.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
