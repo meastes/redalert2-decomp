@@ -1,11 +1,20 @@
 # Recovery evidence — base RA2
 
+[TILE_SWEEP_1006.md](TILE_SWEEP_1006.md) verifies complete tile usage/load with
+actual iterator/selector/RNG/lazy TMP/color children: eleven complete ranges /
+926 instructions, 129 fresh results and both replays. Preserve terminal-null
+advance, forced subheader variants, conditional signed reduction, usage wrap,
+release regardless of ownership and second-pass-only load totals. File/heap/
+construction/initial RNG remain supplied; broader initialization and runtime
+Cell-to-Foot integration remain pending. No runtime neutral field is promoted.
+
 [TILE_VARIANTS_1006.md](TILE_VARIANTS_1006.md) verifies the complete Cell selector
 with actual 250-word XOR generator and resident/null image getter: three complete
 ranges / 165 instructions, 320 fresh results and both replays. Compare all RNG/cache
 state words, raw result and exact generator consumption, including first-use
-initialization before small-set/null-image decisions. Seeding/lifetime, parent
-usage/load/count reduction, wider map preparation and runtime remain open.
+initialization before small-set/null-image decisions. Seeding/lifetime, wider map
+preparation and runtime remain open; parent usage/load/count reduction now has
+the separate proof above.
 
 [THEATER_TILE_FILES_1006.md](THEATER_TILE_FILES_1006.md) verifies complete nonlazy
 theater file/type/alternate binding with actual TMP color preparation: six executed

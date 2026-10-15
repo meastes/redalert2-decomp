@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 tile usage/load: [TILE_SWEEP_1006.md](TILE_SWEEP_1006.md) revisits pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `IsometricTileTypeClass.h` /
+`MapClass.h` iterator declarations. Hypothesis: actual iterator/parent order
+controls variant reduction, usage and image retention before Cell preparation.
+Exact base execution, eleven complete ranges / 926 instructions and 129 fresh
+comparisons verify that bounded join with actual selector/RNG/lazy/color children.
+Recomp is not a base behavior oracle; YR names are leads. No upstream/header/
+generated/lifted code or extracted table was incorporated. File/heap/construction/
+initial RNG state, broader map preparation, runtime and whole-frame parity remain
+supplied/open.
+
 October 15 Cell tile variants: [TILE_VARIANTS_1006.md](TILE_VARIANTS_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
