@@ -17,7 +17,7 @@ docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
-docs/UNIT_METADATA_1006.md and docs/HANDOFF.md
+docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -252,6 +252,14 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- FOOT_LIT_1006.md adds 2,263 fresh complete Foot/Drive/nested Techno cache
+  results and both replays. Preserve twelve raw matrix dwords, local point,
+  optional offset query before wrapping addition and nine unchanged arguments.
+  Actual Unit +0x3D8 and Drive +0x2C slots are checked; matrix-copy helper is
+  inspected only. Read-only callbacks/immutable inputs are the domain; aliasing,
+  ownership, compressed pool and full Unit drawing remain open. Helper is unwired.
+  Continue complete ordinary Unit voxel child 0x6FF690 before caller integration.
 
 - UNIT_METADATA_1006.md corrects base type +0xBA6 to Harvester, not the former
   provisional simpleDeployer name. Preserve first-decoded-byte GetBool semantics,

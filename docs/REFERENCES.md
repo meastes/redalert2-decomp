@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 Foot checkpoint: [FOOT_LIT_1006.md](FOOT_LIT_1006.md) consults pinned
+recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/Locomotion/Interfaces as
+offset/forwarding leads. Exact base Unit/Drive slots and complete Foot/Drive
+execution establish the nine-argument wrapper and wrapping point addition;
+2,263 fresh results include the actual nested Techno lit-cache protocol. YR's
+ten-argument signature was not adopted. No upstream code was incorporated.
+Full Unit voxel drawing, ownership and runtime wiring remain open.
+
 October 15 image-selection checkpoint: [UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md)
 revisits the pinned recomp voxel path/LICENSE and YRpp Techno/Object/House/type/
 Timer declarations as disguise/owner/timer leads. Exact base-engine inspection and
