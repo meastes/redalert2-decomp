@@ -205,6 +205,14 @@ records supplied inverse/secondary-getter/map/eligibility/extras services and fl
 Constructors, scheduling, runtime integration and full-frame parity remain open.
 No upstream/generated game code was incorporated.
 
+Ordinary Unit eligibility revisited those same pinned ObjectClass/UnitClass/
+TechnoClass and recomp voxel-chain leads. Exact patched Unit wrapper/Object gate
+execution establishes the zero special-state path, forced third=0, redraw/limbo
+gates without an on-map test, projection failure, empty-clip drawing and live
+viewport aliasing. [UNIT_VISIBILITY_1006.md](UNIT_VISIBILITY_1006.md) records 5,318
+fresh results and both replays, actual coordinate/type methods, supplied projection/
+DrawIt and no scheduling/runtime/full-frame claim. No upstream code was imported.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not

@@ -13,7 +13,7 @@ docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
 docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
 docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
-docs/DYNAMIC_TRAVERSAL_1006.md and docs/HANDOFF.md
+docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -271,8 +271,18 @@ before continuing.
   projection and Unit behind no-op execute. Inverse camera, Foot secondary getter,
   map predicate, eligibility and extras remain services; flags are fixture inputs.
   Refuse other actor branches/null members/nonempty auxiliary collection. Recover
-  Unit eligibility/redraw scheduling and stock field/getter inputs before runtime
+  nested Unit eligibility/redraw scheduling and stock field/getter inputs before runtime
   integration and moving crossing. No completed crossing/full-frame claim.
+
+- UNIT_VISIBILITY_1006.md recovers the ordinary Unit +0x370=0 wrapper and complete
+  nested Object gate: 5,318 fresh results, both replays, 5,319 audited roots. The
+  wrapper forces third=0; gate reads force's low byte, tests redraw/limbo but not
+  on-map, clears redraw before projection, leaves bounds unchanged on projection
+  failure and draws even with empty clipped bounds. Keep viewport a live reference
+  for bounds aliasing; refuse nonzero special state. Projection/DrawIt remain
+  services. Both new kernels are unused until stock inputs, combined execution and
+  redraw scheduling/integration are verified. Current dynamic source receipts are
+  dynamic-v2/; dynamic/ retains the 0b0bae6 snapshot. Crossing remains incomplete.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
   The selected RA2 1.006 migration is delivered locally; the next coherent delivery
