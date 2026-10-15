@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Wall ownership](docs/MAP_WALL_OWNER_1006.md) verifies the later map pass's
+nearest eligible building selection and nested Cell-target distance/getters:
+637 fresh exact-engine results and both replays. Terrain height and actor/house
+construction remain supplied. The helper is unwired; overlay-bearing map-parent
+integration and terrain-aware crossing/cliff depth remain next.
+
 [Resident overlay preparation](docs/RESIDENT_OVERLAY_1006.md) now nests actual
 Cell/LAT/passability/TMP children inside shared reader/placement/wall/resource
 updates. Nine fresh original/native scenarios and both replays pass, including
