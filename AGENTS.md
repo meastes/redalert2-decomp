@@ -52,6 +52,17 @@ Also read docs/MAP_WALL_OWNER_1006.md.
 Also read docs/RESIDENT_FINALIZATION_1006.md.
 Also read docs/MAP_FLOOR_HEIGHT_1006.md.
 Also read docs/RESIDENT_FLOOR_1006.md.
+Also read docs/UNIT_BASE_DEPTH_1006.md.
+
+- UNIT_BASE_DEPTH_1006.md adds ordinary kind-1/nonharvester/special-zero base
+  depth after actual shared map/floor finalization: 131 fresh scenarios / 9,561
+  queries, 4,529 actual TMP dimension calls, 41 entered ranges / 4,025 instructions.
+  Preserve signed height/FTOL wrapping, repeated Facing/Cell queries, first occupied
+  overlay priority, ramps/flags, 255/65535 default tile and retained dimension scratch
+  on image misses. Caller scratch/actor/type/global state remain supplied. D is
+  distinct; earlier zero-dimension Foot/world/G/F scopes stay intact. Helper unwired;
+  bind actual base through Foot/Unit-world and actor-height associations next, then
+  SDL level crossing/parked cliff. Keep neutral runtime depth; no workers.
 
 - RESIDENT_FLOOR_1006.md joins actual Cell-center/floor/lazy planes to shared
   map finalization/wall distance: 268 fresh scenarios, 816 actual floor queries,

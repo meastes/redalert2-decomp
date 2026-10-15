@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Ordinary Unit base depth on prepared Cells](UNIT_BASE_DEPTH_1006.md) adds
+131 fresh scenarios / 9,561 queries, 4,529 real TMP dimension calls and 41 entered
+ranges / 4,025 instructions. Preserve absolute-height wrapping, ordered heading/
+Cell reads, first occupied overlay priority, flags, sentinel default tiles and
+retained dimension scratch on missing images. Actual shared map/floor finalization
+precedes each query sequence; actor/global state remains supplied. Earlier
+zero-dimension Foot/world scopes are unchanged; runtime depth remains neutral.
+
 [Map finalization with actual floor height](RESIDENT_FLOOR_1006.md) nests the
 actual Cell-center/floor/lazy-plane path in the shared later parent: 268 fresh
 scenarios, 816 actual floor queries, 35 entered ranges / 3,435 instructions.

@@ -1,3 +1,94 @@
+# Handoff — ordinary Unit base depth on prepared Cells
+
+October 15, 2026, after `352beef`.
+[UNIT_BASE_DEPTH_1006.md](UNIT_BASE_DEPTH_1006.md) adds **131 fresh original/native
+scenarios / 9,561 base-depth queries**, both normal/sanitizer replays and an
+eleven-scenario original/native/sanitizer branch audit. The actual ordinary Unit
+root uses the same guest's finalized Cell/TMP/overlay records. There are **4,529
+actual base-phase TMP dimension calls**, 73,397 Facing queries and 474 parent
+floor calls. The helper remains unwired; runtime depth stays neutral. Prepared-map
+Foot/Unit-world integration, actor-height associations and actual terrain-aware
+crossing/parked cliff remain incomplete. Full native base RA2 then YR remain active;
+this is a locally verified checkpoint, not independent acceptance or a completed
+playable terrain-depth capability.
+
+Preserve absolute-Z pixel conversion/FTOL/low-dword wrapping, full signed /256
+before word truncation, repeated Facing reads, six neighbor query order and
+neighbor-before-current ramp decisions. South/east/southeast are fetched before
+overlay checks; the first occupied nonrock overlay gates later rock. Cardinal
+Cell flags suppress dimensions; 255/65535 select default tile/subtile zero.
+Actual TMP dimensions include extra-Y correction and signed wrap; height >36
+selects base-2. **A missing image leaves caller scratch unchanged**, and a later
+miss retains the preceding successful height. The new input explicitly supplies
+initial scratch; its original caller/startup value is not established. The
+focused audit reaches current/neighbor ramp, all three rock exits, nonrock priority,
+36/37 thresholds, missing/retained scratch and selected-flag suppression.
+
+The D fixture first runs actual shared map/floor finalization, then actual depth
+on the same prepared records. Historical F/G/Foot/world evidence keeps its scope;
+prior snapshots supply scenario inputs only. Kind 1/nonharvester/special-zero,
+actor/type/Facing/tick/globals/default tile/height scale and **absolute actor Z**
+remain supplied. Z is not an original placement/update result. Initial template/
+terrain/geometry/registry/resource/type associations and original startup retain
+their earlier separate-phase limits. No runtime binary-read boundary expanded.
+No startup, heap/cache/converter ownership, complete read order, alternate Unit,
+null-map or whole-frame parity claim is made.
+
+Receipts: `private/map-depth-1006/unit-base-depth-v1/`; complete allowed ranges
+48 / 4,327 inspected instructions, **41 entered / 4,025 instructions**. There are
+9,693 audited roots and 47,585 actual resource/Cell/passability/permission/light
+entries each. Parent state/buffers/cursor/ordered traces match; each subsequent
+depth, retained scratch, fallback coordinate and cumulative query/store digest
+matches. Caller/ESP/return/register/stack/input/code/write/nonselected-byte guards
+pass and original instructions are unchanged. Native safety refusals are not
+original malformed-input parity. Owned scenarios include all 13,515 positions /
+660 overlays under three cliff modes and parked `(51,72)`, elevation 4.
+
+Changed shared-runner proofs are freshly generated: **resident-finalization-v3
+(35)** and **resident-floor-v2 (268)**. Commands/results/labels equal predecessors.
+All earlier applicable proofs replay against current runners, plus both new D
+replays: **68 sets / 2,336 source entries**, with source/runner/expectation/
+retained-decoder/input identities checked. The decoder hash is unchanged. Both
+builds, **640 Python tests**, **46 normal / 45 sanitizer CTests**, Python syntax,
+source/diff/local-link audits pass. Source audit checks 809 candidates; 712 local
+links resolve. Proprietary files, fixtures, environments and captures remain ignored.
+
+Actual SDL moving-light crossing passes 79 samples / 78 updates, brightness
+1450..1512, selection/right-click/occlusion/clipping/culling/cache bypass/pan/no
+trails. The capture was visually inspected; frame/summary equal the prior baseline.
+This verifies existing native integration, not the new helper or original frames.
+Try `./run.command --crossing-light-demo` (select Rhino; G/right-click, L toggles
+light, R resets). Build/test/fresh/replay commands are in the linked recovery note.
+Only Apple Silicon macOS is tested; Windows/Linux native builds are unverified.
+
+Fresh CLI **96.087 s**, original generation **83.946 s**, native comparison
+**1.286 s**; full affected fresh/replay refresh **299.735 s**. Branch audit
+**15.132 s**. Initial/reviewed normal builds **19.468/14.616 s**, sanitizer
+**19.944/14.845 s**. Python CLI **2.240 s** (unittest 0.571 s), test.command
+**2.249 s**, sanitizer CTest CLI **4.367 s** (CTest 3.99 s), SDL **5.277 s**,
+source audit **4.970 s**. One atomic patch failed to match CMake and was reapplied;
+one evidence test exposed PE parsing before hash refusal and the verifier now
+checks identity first. The pilot executes 32 base queries but zero dimensions;
+the accepted main suite supplies actual dimension coverage. No original/native
+mismatch, gameplay repair, worker, cache infrastructure or dependency was added.
+Commands overlap; full inherited delivery elapsed is unavailable. Closing audit
+interval since `352beef` is retained privately and excludes final docs/commit work.
+
+Both supplied engines rehash to e6418111...; embedded 1.08, supplied 1.006 lineage
+and reported no-CD modifications remain distinct; pristine authenticity is
+unverified. The authorized Windows copy already exists; no new Windows/transfer/
+source-install/system action occurred. Reference/license boundaries are unchanged;
+no upstream/header/generated/lifted code or extracted table was incorporated.
+
+**Next:** bind actual prepared-map base through Foot predicates/type factors and
+Unit-world drawing, then resolve floor-to-actor absolute/relative-height
+associations. Preserve separate initialization boundaries. Actual SDL level crossing
+and parked cliff are acceptance scenarios before runtime depth promotion. Full
+startup/ownership/visibility/pathfinding/scheduling/frame parity and the complete
+game remain unachieved; keep the goal active.
+
+# Historical checkpoints
+
 # Handoff — actual floor height joined to map finalization
 
 October 15, 2026, after `6cd79d3`.
