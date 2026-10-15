@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Resource type inputs](RESOURCE_TYPES_1006.md) add 1,261 fresh exact-base results
+and both replays: three complete roots / 360 instructions for construction,
+numeric-key lists and INI/Image association, including the four supplied entries.
+Preserve count-before-append/index, Image=2 slope retention and stored overlay
+index. Base/parser/CRT/color/animation/vector/heap remain services; signaling-NaN
+transfers are direct-register emulator diagnostics, not hardware/parser evidence.
+Helper unwired; shared overlay initialization and Cell/map preparation remain next.
+
 [Shared overlay resource updates](OVERLAY_MAP_RESOURCES_1006.md) nest actual
 classifier/argument-zero update inside decoded reader/construction/wall/lifetime/
 cleanup over the same Cells. Nine fresh original/native scenarios and both replays

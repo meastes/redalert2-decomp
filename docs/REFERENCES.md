@@ -1,5 +1,14 @@
 # Public reference workflow
 
+October 15 resource type inputs: [RESOURCE_TYPES_1006.md](RESOURCE_TYPES_1006.md)
+consults recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE
+and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `TiberiumClass.h`,
+`OverlayTypeClass.h`, `CellClass.h`. Hypothesis: original defaults/list/Image
+association supplies resource classifier ranges/frames/values. Exact base execution
+verifies three complete roots / 360 instructions, 1,261 cases and both replays.
+Base/parser/CRT/color/animation/vector/heap remain services; no startup/runtime or
+physical x87 signaling-NaN claim. No upstream/header/generated/lifted code copied.
+
 October 15 shared overlay resource join:
 [OVERLAY_MAP_RESOURCES_1006.md](OVERLAY_MAP_RESOURCES_1006.md) consults pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and

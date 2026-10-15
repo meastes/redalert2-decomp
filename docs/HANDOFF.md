@@ -1,3 +1,48 @@
+# Handoff — resource type inputs verified
+
+October 15, 2026, after `e486515`. [RESOURCE_TYPES_1006.md](RESOURCE_TYPES_1006.md)
+adds native resource construction/INI/numeric-key list orchestration: **1,261
+fresh original/native cases** and both replays, three complete roots / 360
+instructions, actual constructor/INI/Image association for all four supplied
+rules entries. This is local checkpoint verification, not independent acceptance
+or a new playable milestone. Full RA2/YR and crossing/parked-cliff capability remain
+active. Runtime stays unchanged with neutral depth.
+
+Preserve count-before-index/append, low-byte growth, untouched timer words,
+Image=2 slope retention, selected overlay's stored index, positive list-read gate
+and ignored child false. Base/parser/CRT/color/animation/vector/heap remain
+supplied; direct-register signaling-NaN transfers are emulator diagnostics, not
+physical x87/parser evidence. The initial case-505 quieting mismatch was resolved
+by removing the unsupported native assumption; failed log remains private.
+
+Receipts: `private/map-depth-1006/resource-inputs-v2/`; 474 constructor/974 INI/
+99 list entries, 24,438 selected stores/17,558 service calls, caller/input/arena/
+capacity-tail/x87 balance guards. **52 sets / 1,288 source entries** current.
+Both builds, **581 Python tests**, **39 normal / 38 sanitizer CTests** and closing
+audits pass. Actual moving-light SDL crossing passes 79 samples/78 updates,
+1450..1512 brightness and selection/right-click/occlusion/clipping/cache/pan/no
+trails. Converted captured frame inspected; existing native integration only.
+Both engine hashes remain e6418111... with separate no-CD/patch/version provenance.
+No Windows/source/system action or workers. Only Apple Silicon macOS tested.
+
+Driver/original/native 15.023/14.599/0.059 s (CLI 15.149 s), replays CLI
+0.957/2.999 s; builds 6.611/8.136 s, Python CLI 2.704 s (unittest 0.698 s),
+test.command 2.667 s, sanitizer CTest 4.910 s, SDL 2.670 s. Earlier inherited
+checks/failed 15.236 s comparison remain logged. Full delivery elapsed unavailable;
+independent checks overlap. Patch context/fixture whitespace errors were caught
+before execution; absent Pillow capture conversion used sips. No gameplay repair.
+
+**Next:** replace diagnostic resource records in shared overlay preparation with
+actual constructed/read/associated records, then bind complete Cell recalculation/
+LAT/passability/TMP and the overlay-bearing parent. Verify prepared Cell/TMP into
+actual Foot/base-depth and Unit/world, actual SDL crossing and parked `(51,72)`,
+elevation 4 before promoting depth or completing the capability. Full startup,
+heap/cache lifetime/scheduling/pathfinding/frame parity remain open. Commands in
+the linked note; existing demo: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo` (select Rhino; G/right-click, L, R).
+
+# Historical checkpoints
+
 # Handoff — shared overlay resource updates verified
 
 October 15, 2026, after `33e987f`.

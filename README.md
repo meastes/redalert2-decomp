@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Resource type inputs](docs/RESOURCE_TYPES_1006.md) verify construction,
+numeric-key lists and INI/Image association in 1,261 fresh exact-engine cases and
+both replays, including all four supplied rules entries. Base/parser/color/vector/
+animation/heap services remain supplied. The helper is unwired; shared Cell/map
+preparation still precedes runtime promotion. Try the existing crossing with
+`./run.command --crossing-light-demo`.
+
 [Shared overlay resource updates](docs/OVERLAY_MAP_RESOURCES_1006.md) bind the
 decoded reader/placement/lifetime/wall path to actual resource classification and
 neighbor updates. Nine fresh exact-engine scenarios and both replays include all
