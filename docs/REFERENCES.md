@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 caller checkpoint: [UNIT_DRAW_CALLER_1006.md](UNIT_DRAW_CALLER_1006.md)
+uses the pinned recomp voxel path/LICENSE and YRpp Unit/Foot/Techno/type declarations
+as caller-selection leads. Exact patched inspection and 9,167 fresh executed cases
+establish the ordinary Unit wrapper, screen registry and nested gate behavior.
+Layer/ground/predicates/alternate selection/final children remain services; stock
+construction and runtime wiring remain open. No upstream/header/generated code was
+incorporated, and YR signatures were not assumed for base RA2.
+
 October 14 integration update: [CROSSING_1006.md](CROSSING_1006.md) wires the
 already exact-patched static/dynamic callers, ordinary Unit gate and Foot/Drive
 getters into the native moving crossing. It uses the same pinned reference leads

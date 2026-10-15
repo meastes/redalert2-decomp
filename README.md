@@ -10,6 +10,11 @@ the traffic light, and **R** to reset. It uses recovered ordinary static/dynamic
 traversal and Unit eligibility on the supplied 1.006 dataset. Actual SDL input,
 79 sampled frames, partial/offscreen clipping and no-trail checks pass. This is
 native integration evidence; original whole-frame/input/scheduler parity is open.
+
+The next drawing checkpoint now verifies the [ordinary Unit DrawIt caller and
+screen registry](docs/UNIT_DRAW_CALLER_1006.md): 9,167 fresh exact-patched results,
+including the actual visibility gate nested around it, with normal/sanitizer replay.
+That new kernel remains unwired while stock inputs and child dispatch are recovered.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

@@ -15,7 +15,8 @@ docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
-docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md and docs/HANDOFF.md
+docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
+docs/UNIT_DRAW_CALLER_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -250,6 +251,17 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- UNIT_DRAW_CALLER_1006.md is a prerequisite checkpoint after milestone 20:
+  9,167 fresh original/native caller/registry/nested-gate cases and both replays,
+  12 complete ranges / 892 instructions, 9,168 audited roots. Preserve signed
+  screen offset, distinct add-14/Foot points, layer-5 early return, ordered registry
+  writes/capacity, two light lookups, exact secondary byte 0xFF and type restoration.
+  Layer/ground/predicates/alternate selection/final children remain services;
+  ordinary nondeployer/nonbridge/no-flag/inactive-timer state is a fixture domain,
+  not complete stock construction. Runtime does not use the new caller yet.
+  Verify stock metadata/actor associations and ordinary child dispatch before
+  wiring it into the moving crossing/current-cell light delivery.
 
 - CROSSING_1006.md delivers the bounded moving Rhino/scenery integration on the
   patched profile. Preserve static reverse and dynamic forward passes; final
