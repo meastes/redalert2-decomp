@@ -1,5 +1,11 @@
 # Supplied RA2 1.006 tile usage and image sweep
 
+Current evidence update: [LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md)
+records new-target relinking and a changed map fixture-decoder identity. Fresh
+`private/map-depth-1006/sweep-v3/` repeats all 129 results and both replays on that
+decoder; commands/results equal v2. Older sets remain historical. This changes
+no recovery kernel/runtime claim; checkpoint counts/times below retain their dates.
+
 October 15, 2026, after `aac7e6e`. This joins the recovered Cell selector and
 loaded-image children inside their complete usage/load parent. It is an unwired
 prerequisite of the same terrain-aware Foot/world crossing and cliff capability;

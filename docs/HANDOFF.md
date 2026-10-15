@@ -1,3 +1,71 @@
+# Handoff — land-characteristic input assignment verified
+
+October 15, 2026, after `9f10723`.
+[LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md) adds **196 fresh
+original/native results** and normal/sanitizer replay. Complete parent `0x64D610`,
+568 bytes / 178 instructions, executes unchanged. Initial records, section
+presence, double INI results, Buildable results and caller FP mode are supplied.
+Original parser/static initialization/layering are not recovered. The helper is
+unwired; runtime neutral Foot fields and playable behavior remain unchanged.
+This is a prerequisite of the same map-depth crossing/cliff capability, not a
+completed playable milestone or independent acceptance.
+
+Preserve missing-section records; Hover/Foot/Track/Wheel reads, forced Winged,
+Float/Amphibious/FloatBeach then Buildable order. Less-than or unordered first
+reads cause another read; store the second without reclamping. Do not cache the
+first result, add a lower clamp or impose a new FP mode. Strict native stores
+respect all four tested caller modes. Actual pushed keys/store offsets establish
+that empty-cell passability uses **Wheel** at table+8, not Foot. Native record
+layout is not original padding/global ownership. The parent leaves FP mode
+unchanged; startup FP mode/precision/exception state remain open.
+
+Cases: 128 seeded tables, 64 focused cases and four host-decoded owned-rules
+projections. Thirty consumed double patterns occur in each mode, including
+signed zero/subnormal/threshold/overflow/infinity/quiet NaN cases. Compare all
+selected final field bits and ordered service/store digests. Counts: 196 audited
+parents, 26,125 supplied INI calls and 15,921 original table stores. Caller stack/
+registers, receiver/return-address/default arguments, immutable inputs, record
+padding/tail and final empty x87 stack are guarded. No instruction patches.
+
+Current land receipts: `private/map-depth-1006/land-v2/`. v1 is historical after
+stronger service/x87 guards; fresh v2 commands/results equal v1. Both builds,
+**477 Python tests**, **28 normal / 27 sanitizer CTests**, source/diff/local-link
+audits pass. New target relinking changed earlier runners: twenty earlier source
+sets replayed retained original expectations. A changed fixture decoder correctly
+rejected dependent receipts. Fresh **sweep-v3 (129)** and
+**map-preparation-v2 (65)** plus both replays now cover the current decoder;
+their commands/results equal historical sets. Old receipts are untouched, not
+relabeled. The private ledger distinguishes twenty retained and four refreshed
+normal/sanitizer sets. No runtime change or new SDL run for this unwired helper.
+
+Fresh land driver/original/native 1.514/1.174/0.069 s (CLI 1.648 s).
+Replay CLI normal/sanitizer 0.493/0.883 s. Initial/final normal builds
+8.697/7.975 s; sanitizer 12.871 s. CTest CLI 1.287/2.705 s; Python CLI
+1.710 s (477 tests, 0.530 s). Prior-runner replay/audit CLI 130.570 s through
+the expected decoder refusal; fresh sweep/map CLI 6.365/10.267 s. Private land
+start/attempts/verification/closing records retain refresh replay times, inherited
+work and unavailable full active-delivery measurement. Initial whole-rules host
+parser refused narrative lines and was corrected with valueless-entry support.
+An exploratory linear xref scan stopped early at data and was repeated with
+skip-data before aligned inspection. Completed numeric evidence has no native
+mismatch. No workers, evidence cache, gameplay repair, source-install/system/
+Windows change or new transfer. Only Apple Silicon macOS is tested.
+
+**Continue the same capability:** relevant startup/constructor/branch inputs,
+including usage reset/initial state and binding the verified Wheel column.
+Inspected bridge preparation builds connection records; zone construction remains
+deferred pathfinding unless a drawing-field dependency is established. Do not
+infer complete initialization or promote neutral fields from inspected callers.
+Then join prepared Cell fields to Foot depth and retained Unit/world drawing;
+require actual SDL level crossing and parked cliff `(51,72)`, elevation 4.
+Map/actor/contact/heap/cache lifetime, scheduling/camera/fog/UI, original
+pathfinding and whole-frame parity remain open. Full base RA2 then YR stays
+active/incomplete. Current playable scenario: `./build.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Commands/limits are in the linked recovery note.
+
+# Historical checkpoints
+
 # Handoff — ordinary map cell-preparation parent verified
 
 October 15, 2026, after `6e4210c`.

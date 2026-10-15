@@ -1,5 +1,12 @@
 # Supplied RA2 1.006 ordinary map cell preparation
 
+Current evidence update: [LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md)
+records new-target relinking and a changed map fixture-decoder identity. Fresh
+`private/map-depth-1006/map-preparation-v2/` repeats all 65 results and both replays
+on that decoder; commands/results equal v1. Older receipts remain historical.
+No recovery kernel/runtime claim changes; checkpoint counts/times below retain
+their original dates.
+
 October 15, 2026, after `6e4210c`. This recovers the ordinary two-pass map
 cell-preparation parent, nesting actual Cell recalculation and lighting over
 evolving shared state. It is an unwired prerequisite of the same terrain-aware

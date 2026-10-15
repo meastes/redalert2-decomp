@@ -32,8 +32,21 @@ docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
 docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
 docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
-docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md and docs/HANDOFF.md
+docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md,
+docs/LAND_CHARACTERISTICS_1006.md and docs/HANDOFF.md
 before continuing.
+
+- LAND_CHARACTERISTICS_1006.md verifies complete land assignment parent, 178
+  instructions / 196 fresh results and both replays. Preserve missing-section
+  records, Hover/Foot/Track/Wheel order, forced Winged only for present sections,
+  remaining Float/Amphibious/FloatBeach order, Buildable low byte and duplicate
+  numeric reads for less-than/unordered. The second result is stored without a
+  new clamp. Parent preserves supplied caller FP mode; do not impose another
+  mode or claim startup FP/parser/static defaults. Empty-cell passability consumes
+  Wheel at table+8. Helper is unwired. New target relinking changed the fixture
+  decoder: current sweep-v3/map-preparation-v2 have fresh exact-engine evidence
+  and both replays; older sets remain historical, never relabeled. Continue the
+  same map-depth crossing/cliff capability; defer unrelated zone/pathfinding work.
 
 - MAP_PREPARATION_1006.md verifies the ordinary two-pass map Cell parent with
   actual shared-state recalculation/LAT/passability/permission/lookup/TMP and

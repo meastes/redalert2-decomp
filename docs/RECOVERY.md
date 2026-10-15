@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md) verifies complete
+land assignment `0x64D610`, 178 instructions: 196 fresh results and both replays.
+Preserve absent-section records, duplicate reads for less-than/unordered, forced
+Winged only for present sections, unclamped second result and caller FP mode.
+INI results/initial state are services; text parsing remains open. Actual base
+key/store mapping identifies the Wheel column consumed by empty-cell passability.
+No runtime fields are promoted. Dependent decoder-bound evidence is freshly
+refreshed to sweep-v3/map-preparation-v2 after relinking; older receipts stay historical.
+
 [MAP_PREPARATION_1006.md](MAP_PREPARATION_1006.md) verifies the ordinary two-pass
 map parent with actual iterator/resource-absent/Cell/LAT/passability/permission/
 lookup/TMP/lighting/normalization/factory-null children: 65 fresh results and both
