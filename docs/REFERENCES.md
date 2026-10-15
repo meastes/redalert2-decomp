@@ -1,5 +1,12 @@
 # Public reference workflow
 
+October 15 barrel checkpoint: [UNIT_BARREL_1006.md](UNIT_BARREL_1006.md)
+revisits pinned recomp voxel/cache docs/LICENSE and YRpp TechnoClass BarrelFacing
+as pose/cache leads. Exact base root, field/angle/rotation operands and 5,379
+fresh comparisons verify nonneutral matrix forwarding and independent hot/empty
+part decisions. Pitch-driven cache invalidation and final child/runtime integration
+remain open. No reference/header/generated code was incorporated.
+
 October 15 placement checkpoint: [UNIT_PLACEMENT_1006.md](UNIT_PLACEMENT_1006.md)
 revisits pinned recomp voxel docs/LICENSE and YRpp Object/Techno/TechnoType/Facing
 leads. Exact base FireAngle key/default/read/store and 1,588 fresh comparisons

@@ -9,6 +9,8 @@ class UnitVoxelEvidenceGuards(unittest.TestCase):
         e,r,c=fixture_guards.VisibilityEvidenceGuards().fixture();e['commands']=['V fixture'];return e,r,c
     def test_rebuilt_runner_allowed(self):
         e,r,c=self.fixture();validate(e,r,'fingerprint',c)
+    def test_pitched_command_allowed(self):
+        e,r,c=self.fixture();e['commands']=['B fixture'];validate(e,r,'fingerprint',c)
     def test_changed_source_refused(self):
         e,r,c=self.fixture();c['sources']['kernel']='changed'
         with self.assertRaisesRegex(ValueError,'identity differs'):validate(e,r,'fingerprint',c)

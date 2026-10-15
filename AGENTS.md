@@ -21,7 +21,8 @@ docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
 docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
 docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
-docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
+docs/UNIT_BARREL_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -257,6 +258,13 @@ before continuing.
 
 ## Delivery cadence trial
 
+- UNIT_BARREL_1006.md extends the complete healthy Unit voxel root to nonneutral
+  barrel facing and independent hot/empty part caches: 5,379 fresh results and
+  both replays, 30 complete ranges / 2,396 instructions with execution allowlists.
+  Preserve table-quantized X/Z pitch rotation before camera multiplication and
+  warm-image body-matrix shortcuts. Pitch does not enter the tested key; cache
+  invalidation/lifecycle is not recovered. The helper is unwired; runtime remains
+  flat-barrel. Combine actual depth and drawing children before runtime wiring.
 - UNIT_PLACEMENT_1006.md verifies stock FireAngle=8, scoped defaults/missing-key
   reads and the complete Unit-kind-1 Techno Unlimbo wrapper with actual Facing/
   type/kind children: 1,588 fresh results and both replays. Base placement result/

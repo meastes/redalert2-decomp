@@ -20,15 +20,21 @@ int main(int argc,char** argv){try {
         input>>op>>body>>turret>>in.animationFrame>>in.bodyFrames>>gate>>warm>>barrel
              >>in.point.x>>in.point.y>>in.clip.x>>in.clip.y>>in.clip.width>>in.clip.height
              >>in.brightness>>result>>predicate>>camera>>coords.x>>coords.y>>coords.z;
-        if(!input||op!='V')throw std::runtime_error("Incomplete Unit voxel command");
+        unsigned pitch=16384;
+        if(op=='B')input>>pitch;
+        if(!input||(op!='V'&&op!='B'))throw std::runtime_error("Incomplete Unit voxel command");
+        input>>std::ws;if(!input.eof())throw std::runtime_error("Trailing Unit voxel input");
+        const int warmMask=op=='V'?(warm?3:0):warm;
+        if(warmMask<0||warmMask>3)throw std::runtime_error("Invalid part cache mask");
         in.bodyHeading=std::uint16_t(body);in.turretHeading=std::uint16_t(turret);in.keyGate=std::uint8_t(gate);
-        in.barrelModel=barrel!=0;in.turretCacheHasEntries=warm!=0;
+        in.barrelHeading=std::uint16_t(pitch);
+        in.barrelModel=barrel!=0;in.turretCacheHasEntries=(warmMask&1)!=0;
         if(camera)in.camera={0.5f,0.25f,-0.5f,0.125f,-0.25f,0.5f,0.25f,-0.25f,0.25f,-0.5f,0.5f,0.5f};
         in.emptyDirty={9,11,13,15};UnitVoxelDrawState state;state.dirty={-7,-9,-11,-13};int count=0;
         UnitVoxelDrawServices s;
         s.originalTypeVisible=[]{std::cout<<"visible ";};s.stagingBounds=[]{std::cout<<"bounds ";return PixelRect{0,0,256,256};};
         s.bodyPose=[]{std::cout<<"body_pose ";};s.multipleTurretQuery=[]{std::cout<<"multi ";};
-        s.cachedImage=[&](auto p,int key){std::cout<<"cache "<<cache(p)<<' '<<key<<' ';return warm!=0;};
+        s.cachedImage=[&](auto p,int key){std::cout<<"cache "<<cache(p)<<' '<<key<<' ';return (warmMask&(p==UnitVoxelPart::Turret?1:2))!=0;};
         s.drawOffset=[]{std::cout<<"offset ";return driveLitDrawOffset();};
         s.lit=[&](const FootLitRequest& r){
             std::cout<<"lit "<<model(UnitVoxelPart(r.model))<<' '<<r.frame<<' '<<r.key<<' '<<cache(UnitVoxelPart(r.cache))<<' ';
