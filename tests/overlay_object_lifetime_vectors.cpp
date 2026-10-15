@@ -44,7 +44,7 @@ int main(){try{
         life.detachTag=[&](unsigned tag){event({60,tag});};life.expired=[&](unsigned id){current=id;event({61,id});};
         life.baseDestroy=[&](unsigned id){event({62,id});};life.free=[&](unsigned id){event({63,id});++freed.at(id-1);};
         life.rttiQuery=[&](unsigned id,unsigned kind){event({64,id,kind});};
-        OverlayPlacementCell cell{std::bit_cast<std::int32_t>(seed^0x76543210),std::uint8_t(seed),std::uint8_t((mode&4)?5:0)};
+        OverlayPlacementCell cell;cell.overlay=std::bit_cast<std::int32_t>(seed^0x76543210);cell.data=std::uint8_t(seed);cell.slope=std::uint8_t((mode&4)?5:0);
         OverlayPlacementServices placement;
         placement.identityCounter=seed?&identityCounter:nullptr;
         placement.base=[&](auto& a){constructOverlayObjectBase(a,bases[current-1],{std::bit_cast<std::int32_t>(seed),17,-19},1,current,{&regs[0],&regs[1],&regs[2],&regs[3]},life);};

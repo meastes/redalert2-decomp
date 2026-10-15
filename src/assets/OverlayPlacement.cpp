@@ -57,23 +57,24 @@ bool markLoadedMapOverlay(TransientMapOverlay& actor,int mode,const OverlayPlace
     s.retire(actor);
     return true;
 }
-bool unlimboLoadedMapOverlay(TransientMapOverlay& actor,Coord position,std::uint8_t enabled,
-                            const OverlayPlacementServices& s){
-    check(actor.type);
+namespace {
+template<class Mark>
+bool unlimbo(TransientMapOverlay& actor,Coord position,std::uint8_t enabled,
+             const OverlayPlacementServices& s,Mark mark){
     if(!enabled||!actor.limbo||actor.onMap)return false;
     put(actor.limbo,std::uint8_t(0),s,0,0x76);put(actor.redraw,std::uint8_t(0),s,0,0x75);
     // The actual OverlayType adjustment copies all three coordinates unchanged.
     put(actor.position.x,position.x,s,0,0x88);put(actor.position.y,position.y,s,0,0x8c);
     put(actor.position.z,position.z,s,0,0x90);
-    if(!markLoadedMapOverlay(actor,1,s)){put(actor.limbo,std::uint8_t(1),s,0,0x76);return false;}
+    if(!mark(actor)){put(actor.limbo,std::uint8_t(1),s,0,0x76);return false;}
     if(actor.active)throw std::invalid_argument("Overlay retirement service retained active actor");
     return true;
 }
-void constructLoadedMapOverlay(TransientMapOverlay& actor,const OverlayTypeInputs& type,
+template<class Place>
+void construct(TransientMapOverlay& actor,const OverlayTypeInputs& type,
     MapInputPosition point,MapInputPosition invalid,int flag,int& placementFlag,
     std::uint32_t identity,OverlayTransientRegistry& registry,std::uint8_t enabled,
-    const OverlayPlacementServices& s){
-    check(&type);
+    const OverlayPlacementServices& s,Place place){
     if(registry.count<0||registry.slots.size()>INT_MAX||std::size_t(registry.count)>registry.slots.size())
         throw std::invalid_argument("Invalid transient overlay registry");
     if(!s.base)throw std::invalid_argument("Missing temporary Object constructor");
@@ -96,16 +97,33 @@ void constructLoadedMapOverlay(TransientMapOverlay& actor,const OverlayTypeInput
     if(point==invalid)return;
     placementFlag=flag;emit(s,3,0,4,std::uint32_t(placementFlag));
     const Coord center{int(point.x)*256+128,int(point.y)*256+128,0};
-    unlimboLoadedMapOverlay(actor,center,enabled,s);
+    place(actor,center,enabled);
     placementFlag=-1;emit(s,3,0,4,std::uint32_t(placementFlag));
 }
-bool markLoadedMapWall(TransientMapOverlay& actor,int mode,const LoadedWallPlacementServices& wall){
-    const auto* type=actor.type;
+void checkWall(const OverlayTypeInputs* type,const LoadedWallPlacementServices& wall){
     if(!type||!type->wall||type->cellAnim||type->land==9||!wall.loading)
         throw std::invalid_argument("Only loaded ordinary walls are supported");
     const int index=type->index;
     if(index==0x18||index==0x19||index==0xed||index==0xee||index==0x7e||index==0xa7)
         throw std::invalid_argument("Special wall placement requires recovery");
+}
+}
+bool unlimboLoadedMapOverlay(TransientMapOverlay& actor,Coord position,std::uint8_t enabled,
+                            const OverlayPlacementServices& s){
+    check(actor.type);
+    return unlimbo(actor,position,enabled,s,[&](auto& a){return markLoadedMapOverlay(a,1,s);});
+}
+void constructLoadedMapOverlay(TransientMapOverlay& actor,const OverlayTypeInputs& type,
+    MapInputPosition point,MapInputPosition invalid,int flag,int& placementFlag,
+    std::uint32_t identity,OverlayTransientRegistry& registry,std::uint8_t enabled,
+    const OverlayPlacementServices& s){
+    check(&type);
+    construct(actor,type,point,invalid,flag,placementFlag,identity,registry,enabled,s,
+        [&](auto& a,Coord p,std::uint8_t e){return unlimboLoadedMapOverlay(a,p,e,s);});
+}
+bool markLoadedMapWall(TransientMapOverlay& actor,int mode,const LoadedWallPlacementServices& wall){
+    checkWall(actor.type,wall);
+    const int index=actor.type->index;
     const auto& s=wall.object;
     if(!s.cell||!wall.updateWall||!s.recalculate||!s.retire)
         throw std::invalid_argument("Missing loaded wall placement services");
@@ -117,17 +135,35 @@ bool markLoadedMapWall(TransientMapOverlay& actor,int mode,const LoadedWallPlace
     // is nonzero; alternate occupancy/placement decisions are outside this API.
     put(cell.data,std::uint8_t(0),s,1,0x11e);put(cell.overlay,index,s,1,0x44);
     wall.updateWall(cell,1);
-    if(wall.placementFlag!=-1)put(cell.wallOwner,wall.currentOwner,s,1,0x50);
+    if((wall.livePlacementFlag?*wall.livePlacementFlag:wall.placementFlag)!=-1)
+        put(cell.owner,wall.currentOwner,s,1,0x50);
     for(const auto& direction:wall.directions){
         const MapInputPosition next{
             std::bit_cast<std::int16_t>(std::uint16_t(unsigned(std::uint16_t(cell.position.x))+unsigned(std::uint16_t(direction.x)))),
             std::bit_cast<std::int16_t>(std::uint16_t(unsigned(std::uint16_t(cell.position.y))+unsigned(std::uint16_t(direction.y))))};
         auto& neighbor=s.cell(next);
-        put(neighbor.wallNeighbors,std::uint8_t(unsigned(neighbor.wallNeighbors)+1),s,1,0x122);
+        put(neighbor.neighbors,std::uint8_t(unsigned(neighbor.neighbors)+1),s,1,0x122);
     }
     s.recalculate(cell,-1);
     put(actor.onMap,std::uint8_t(0),s,0,0x74);put(actor.limbo,std::uint8_t(1),s,0,0x76);
     s.retire(actor);
     return true;
+}
+bool unlimboLoadedMapWall(TransientMapOverlay& actor,Coord position,std::uint8_t enabled,
+                         const LoadedWallPlacementServices& wall){
+    checkWall(actor.type,wall);
+    return unlimbo(actor,position,enabled,wall.object,[&](auto& a){return markLoadedMapWall(a,1,wall);});
+}
+void constructLoadedMapWall(TransientMapOverlay& actor,const OverlayTypeInputs& type,
+    MapInputPosition point,MapInputPosition invalid,int flag,int& placementFlag,
+    std::uint32_t identity,OverlayTransientRegistry& registry,std::uint8_t enabled,
+    const LoadedWallPlacementServices& wall){
+    checkWall(&type,wall);
+    construct(actor,type,point,invalid,flag,placementFlag,identity,registry,enabled,wall.object,
+        [&](auto& a,Coord p,std::uint8_t e){
+            // Mark observes the flag just stored by the actual constructor.
+            auto live=wall;live.livePlacementFlag=&placementFlag;
+            return unlimboLoadedMapWall(a,p,e,live);
+        });
 }
 }

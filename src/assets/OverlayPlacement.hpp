@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MapOverlayLoading.hpp"
+#include "assets/MapWallUpdate.hpp"
 #include "sim/Drive.hpp"
 #include <array>
 
@@ -13,12 +14,9 @@ struct TransientMapOverlay {
     std::uint8_t onMap=0,redraw=0,limbo=1,active=1;
     std::uint32_t identityToken=0;
 };
-struct OverlayPlacementCell {
-    int overlay=-1;
-    std::uint8_t data=0,slope=0;
-    MapInputPosition position{};
-    int wallOwner=-1;
-    std::uint8_t wallNeighbors=0;
+struct OverlayPlacementCell : MapWallCell {
+    // Placement and wall update share the same selected Cell fields/storage.
+    std::uint8_t slope=0;
 };
 struct OverlayTransientRegistry {
     std::vector<std::uint32_t> slots;
@@ -57,7 +55,9 @@ struct LoadedWallPlacementServices {
     // Directions and current owner/placement globals are supplied inputs.
     std::array<MapInputPosition,8> directions{};
     int loading=1,placementFlag=-1,currentOwner=-1;
-    // Actual wall connection/redraw/recalculation parent remains a service.
+    const int* livePlacementFlag=nullptr;
+    // May bind updateMapWall directly on this shared Cell projection. Image/
+    // camera/queue/recalculation providers remain explicit services there.
     std::function<void(OverlayPlacementCell&,std::uint8_t)> updateWall;
     // Observer for the loaded Cell permission call (1, null, null), whose
     // actual complete original root returns true immediately while loading.
@@ -66,4 +66,12 @@ struct LoadedWallPlacementServices {
 // Complete Overlay Mark, loaded wall/no-CellAnim domain. Long bridges/veins
 // and land 9 remain refused. Object Mark is shared with ordinary placement.
 bool markLoadedMapWall(TransientMapOverlay&,int mode,const LoadedWallPlacementServices&);
+bool unlimboLoadedMapWall(TransientMapOverlay&,Coord,std::uint8_t enabled,
+                         const LoadedWallPlacementServices&);
+// The placement flag is a live reference: Mark reads the constructor's new
+// value, then the constructor resets it to -1 even after rejected placement.
+void constructLoadedMapWall(TransientMapOverlay&,const OverlayTypeInputs&,
+    MapInputPosition,MapInputPosition invalid,int flag,int& placementFlag,
+    std::uint32_t identity,OverlayTransientRegistry&,std::uint8_t enabled,
+    const LoadedWallPlacementServices&);
 }

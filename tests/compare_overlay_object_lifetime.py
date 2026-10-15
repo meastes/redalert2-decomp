@@ -7,7 +7,7 @@ from compare_terrain_visibility import ROOT,native
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_overlay_object_lifetime import verify
-SOURCES=('src/assets/OverlayObjectLifetime.hpp','src/assets/OverlayObjectLifetime.cpp',
+SOURCES=('src/assets/MapWallUpdate.hpp','src/assets/OverlayObjectLifetime.hpp','src/assets/OverlayObjectLifetime.cpp',
  'src/assets/OverlayPlacement.hpp','src/assets/OverlayPlacement.cpp',
  'src/assets/OverlayTypeInputs.hpp','src/assets/MapOverlayLoading.hpp','src/assets/MapCellInputs.hpp','src/sim/Drive.hpp',
  'tests/overlay_object_lifetime_vectors.cpp','tests/compare_overlay_object_lifetime.py',
