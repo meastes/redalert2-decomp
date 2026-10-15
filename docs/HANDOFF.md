@@ -1,4 +1,47 @@
-# Handoff — complete staged part wrapper and raster verified
+# Handoff — actual part raster, byte selector and staging copy joined
+
+October 15, 2026, after `237a644`. [VOXEL_PART_STAGING_1006.md](VOXEL_PART_STAGING_1006.md)
+adds **242 fresh original/native results** and normal/ASan/UBSan replays:
+two complete byte converter remaps and 240 full part/raster/staging draws.
+Stock body/turret/settled barrel over all headings, clipping/optional HVA and
+zero-remap erasure match full raster/staging hashes, crop and corner words.
+Native `drawOrdinaryVoxelPartIntoStaging` joins existing kernels; it is unwired.
+
+**Staging part flags are zero.** The ordinary cache parent masks the caller's
+0x2800 bits out of its own 0x2800 before invoking the part root. Final world copy
+still uses 0x2800. Byte Convert zero flags select +0x0C; source zero preserves
+the destination while nonzero remapped to zero erases it. Preserve relative clip
+origins and restored locks. Exact part/staging/composition/cache inspections pin
+the association; this new fixture executes actual part/selector/surface/span
+nesting but not the cache parent. Actor/house/value/surface-storage services,
+compressed snapshots, ownership and lifecycle remain outside this join.
+
+Receipts: `private/unit-draw-1006/part-stage-v1/`, both replays and
+`private/unit-draw-1006/part-stage-crossing-sdl/`. Audits cover 490 roots / 78
+allocations; actual calls: 240 selectors, 240 surfaces, 7,134 byte spans,
+240 each light/reset/project/flush and 456 matrix multiplies. Earlier 342 part
+results replay on both current builds. Builds, **318 Python tests**, **9 normal /
+8 sanitizer CTest checks** and source/diff/link audits pass. Unchanged actual SDL
+passes 79 samples / 78 updates, occlusion/no trails, selection/right-click,
+bypass, clipping and pan return. That checks milestone 20, not this unwired helper.
+
+Exact e6418111... identity and reported no-CD provenance remain. Normal/sanitizer
+builds 5.04/6.83 s; fresh external/driver/original/native 139.57/139.491/134.951/
+0.100 s; SDL 2.32 s. The first joined pilot's final-copy flag assumption stopped
+at the draw assertion; complete parent inspection corrected the fixture before
+accepted evidence. No accepted full-run mismatch, build/gameplay failure, workers,
+Windows/source/system change or cache infrastructure. Private receipt records
+closing/elapsed times; inherited delivery time unavailable. Locally verified
+recovery is not independent acceptance or a new observable gameplay milestone.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Next
+join Foot/cache/Unit around the actual staged child and dirty/cache decisions,
+then combine depth/shadow/final surface children before runtime wiring. Full
+construction/ownership, pitch lifecycle/invalidation, decorations, scheduling,
+camera/fog/UI and whole-frame parity remain open. Full base RA2 then YR remains
+active and incomplete.
+
+# Earlier handoff — complete staged part wrapper and raster verified
 
 October 15, 2026, after `eb28019`. [VOXEL_PART_1006.md](VOXEL_PART_1006.md)
 adds **342 fresh original/native results** and both normal/ASan/UBSan replays.
