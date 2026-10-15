@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/OverlayMapPreparation.hpp"
 #include "assets/OverlayMapResources.hpp"
+#include "assets/ResourceMapInputs.hpp"
 #include "render/Redraw.hpp"
 #include <openssl/evp.h>
 #include <array>
@@ -35,7 +36,14 @@ int main(){try{
         if(op=='B'){
             unsigned p=0;int w=0,h=0;in>>p>>w>>h;
             std::cout<<overlayMapPositionPermitted(position(p),w,h);
-        }else if(op=='N'){
+        }else if(op=='N'||op=='J'){
+            struct ResourceRow {int key=0,length=0;unsigned base=0;int image=0,value=0;};
+            std::vector<ResourceRow> resourceRows;
+            if(op=='J'){
+                unsigned count=0;in>>count;if(count>8)throw std::invalid_argument("Too many initialized resource rows");
+                resourceRows.resize(count);
+                for(auto& r:resourceRows)in>>r.key>>r.length>>r.base>>r.image>>r.value;
+            }
             unsigned resourceCount=0,flagCount=0;in>>resourceCount;
             if(resourceCount>8)throw std::invalid_argument("Too many resource records");
             std::vector<MapResourceType> resources(resourceCount);
@@ -52,6 +60,30 @@ int main(){try{
             std::vector<OverlayTypeInputs> types(typeCount);unsigned typeIndex=0;
             for(auto& type:types){unsigned crate=0,demand=0;in>>type.image>>type.cellAnim>>crate>>demand>>type.land;unsigned wall=0;in>>wall;type.wall=std::uint8_t(wall);type.index=int(typeIndex++);type.crate=std::uint8_t(crate);type.demandLoad=std::uint8_t(demand);}
             for(unsigned i=0;i<typeCount;++i)types[i].tiberium=std::uint8_t(flags[i]);
+            if(op=='J'){
+                if(resourceCount)throw std::invalid_argument("Initialized resources require an empty diagnostic prefix");
+                std::vector<ResourceTypeInputs> objects(resourceRows.size());unsigned allocated=0,selected=0;
+                ResourceTypeRegistry primary,secondary;
+                primary.slots.resize(resourceRows.size());secondary.slots.resize(resourceRows.size());
+                ResourceListServices list;list.construction.currentFrame=seed;
+                list.construction.base=[](auto& t,auto name){t.id=name;};
+                list.construction.constructDebris=[](auto& d){d={};d.owns=1;};
+                list.construction.clearDebris=[](auto& d){d.count=0;d.items.clear();};
+                list.entry=[&](int i){selected=unsigned(i);const auto& r=resourceRows[selected];return ResourceListEntry{std::to_string(r.key),"Resource"+std::to_string(i),r.length};};
+                list.numericKey=[&](auto){return resourceRows[selected].key;};
+                list.allocate=[&](){return &objects.at(allocated++);};
+                ResourceIniServices ini;ini.overlays=types;
+                ini.base=[&](auto&){return std::uint8_t(resourceRows[selected].base)!=0;};
+                ini.integer=[&](auto,auto key,int value){const auto& r=resourceRows[selected];return key=="Image"?r.image:key=="Value"?r.value:value;};
+                ini.real=[](auto,auto,double value){return value;};ini.color=[](auto,int value){return value;};
+                ini.debrisText=[](auto){return std::pair{0,std::string{}};};
+                ini.copyDebris=[](const auto& d){return d;};ini.assignDebris=[](auto& d,const auto& copy){d=copy;};ini.releaseDebris=[](auto&){};
+                list.readIni=[&](auto& t){return readResourceTypeIni(t,ini);};
+                resources=readMapResourceTypes(int(resourceRows.size()),primary,secondary,list);
+                resourceCount=unsigned(resources.size());Words selectedInputs{resourceCount};
+                for(const auto& r:resources)selectedInputs.insert(selectedInputs.end(),{unsigned(r.index),unsigned(r.imageIndex),unsigned(r.numImages),unsigned(r.numSlopes),unsigned(r.numFrames),unsigned(r.value)});
+                std::cout<<digest(selectedInputs)<<' ';
+            }
             for(const auto& r:resources)if(r.index<0||unsigned(r.index)>=resourceCount||r.imageIndex<0||unsigned(r.imageIndex)>=typeCount||r.numFrames<=0)
                 throw std::invalid_argument("Resource fixture registry domain");
             unsigned count=0;in>>count;if(count>16384)throw std::invalid_argument("Too many overlay fixture Cells");

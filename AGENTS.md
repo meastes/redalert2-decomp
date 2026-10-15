@@ -45,10 +45,22 @@ Also read docs/OVERLAY_WALL_CONSTRUCTION_1006.md.
 Also read docs/OVERLAY_MAP_PREPARATION_1006.md.
 Also read docs/OVERLAY_MAP_RESOURCES_1006.md.
 Also read docs/RESOURCE_TYPES_1006.md.
+Also read docs/RESOURCE_MAP_INPUTS_1006.md.
+
+- RESOURCE_MAP_INPUTS_1006.md supplies initialized resource records to shared
+  overlay preparation: nine fresh phase scenarios and both replays, all 660 owned
+  overlays, three type roots / 40 overlay ranges. Original guests are independently
+  audited with explicit selected-record transfer; no original startup parent/order
+  claim. Preserve active registry order/stored indices and Image=2 slope retention.
+  Prior changed-runner resource suite has fresh v2 proof with unchanged outputs;
+  current inventory 54 sets / 1,450 entries. Cell recalculation/passability stays
+  diagnostic; bind actual shared Cell/LAT/passability/TMP and overlay-bearing
+  parent next, then Foot/world/actual SDL crossing/cliff. Runtime depth stays
+  neutral; helpers unwired and full capability incomplete. No workers requested.
 
 - RESOURCE_TYPES_1006.md adds 1,261 fresh construction/INI/numeric-key list cases
   and both replays, three complete roots / 360 instructions and all four supplied
-  rules entries. Preserve count-before-index/append, low-byte growth, untouched
+  rules entries. Preserve index-from-count before append/count-before-slot, low-byte growth, untouched
   timer words, Image=2 slopes, stored overlay index, positive list-read gate and
   ignored child false. Base/parser/CRT/color/animation/vector/heap remain supplied;
   direct-register signaling-NaN transfers do not prove hardware/parser semantics.

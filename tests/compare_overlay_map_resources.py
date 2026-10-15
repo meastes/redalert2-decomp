@@ -11,6 +11,8 @@ from compare_overlay_map_preparation import SOURCES as BASE_SOURCES,parse as par
 from compare_map_overlay import SOURCES as RESOURCE_SOURCES
 SOURCES=tuple(dict.fromkeys((*BASE_SOURCES,*RESOURCE_SOURCES,
  'src/assets/OverlayMapResources.hpp','src/assets/OverlayMapResources.cpp',
+ 'src/assets/ResourceMapInputs.hpp','src/assets/ResourceMapInputs.cpp',
+ 'src/assets/ResourceTypeInputs.hpp','src/assets/ResourceTypeInputs.cpp',
  'tests/overlay_map_resource_vectors.cpp','tests/original_overlay_map_resources.py',
  'tests/compare_overlay_map_resources.py','tools/verify_overlay_map_resources.py')))
 def parse(command):

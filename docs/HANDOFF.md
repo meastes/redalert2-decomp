@@ -1,3 +1,60 @@
+# Handoff — initialized resource map inputs verified
+
+October 15, 2026, after `ea94d2f`.
+[RESOURCE_MAP_INPUTS_1006.md](RESOURCE_MAP_INPUTS_1006.md) supplies actual selected
+resource construction/INI results to shared overlay preparation. **Nine fresh
+original/native phase scenarios and both replays pass**, including all 660 owned
+overlays / 13,515 Cells in both-stream and type-only executions. Three resource
+roots / 360 instructions and 40 overlay ranges / 3,331 instructions execute in
+**separately audited guests with explicit selected-record transfer**. This does
+not execute an original startup parent or prove phase ordering. Helper remains
+unwired; runtime depth stays neutral. This is local verification, not independent
+acceptance or completion of crossing/parked cliff/full base RA2 then YR.
+
+Preserve initialized registry order/stored resource and overlay indices, original
+Image ranges/frames/values, first match and Image=2 slope retention. Resource
+records now come from actual constructor/INI, replacing diagnostic runs in the
+new phase suite. Names/base/parser/CRT/color/animation/vector/heap, overlay type/
+image initialization and initial Cell state remain services. The original type
+fixture supplies only consumer-required Image/Value overrides. Cell recalculation/
+passability is still a diagnostic presence-based callback. No complete startup,
+economy/growth/spread, original heap lifetime/scheduling/pathfinding/frame claim.
+
+Receipts: `private/map-depth-1006/resource-map-inputs-v1/`; nine audits per phase,
+16 constructors/18 INI/nine list, 762 selected type stores/334 supplied calls;
+958 resource/8,622 classifier/four missing logs, 984,375 selected overlay stores/
+3,436,836 supplied calls. Six resource consumer fields, complete selected overlay
+state/ordered digests and inherited
+caller/input/arena/capacity-tail guards pass. Changed earlier resource suite has
+fresh **overlay-map-resources-v2** proof and both replays; commands/results/labels
+equal v1 exactly. **54 sets / 1,450 source entries** current. Both builds,
+**588 Python tests**, **40 normal / 39 sanitizer CTests**, closing audits and actual
+rebuilt SDL crossing pass (79 samples/78 updates, 1450..1512 brightness, selection/
+right-click/occlusion/clipping/cache/pan/no trails). Converted frame inspected;
+existing native integration only. e6418111... remains pinned with distinct patch/
+version/no-CD provenance. No Windows/source/system action or workers. Apple Silicon
+macOS only.
+
+New driver/original/native 248.023/241.625/0.151 s (CLI 248.090 s), replay CLI
+6.176/17.680 s. Refreshed prior driver/original/native 246.854/242.716/0.162 s
+(CLI 246.953 s), replay CLI 4.073/15.612 s. Probe 74.627 s; final runner builds
+8.544/8.290 s; Python CLI 1.946 s (unittest 0.574 s), test.command 1.951 s,
+sanitizer CTest 3.634 s, SDL 2.451 s. Commit `ea94d2f` to closing identity audit
+692.504 s; full inherited/active elapsed unavailable. Independent runs overlap.
+No comparison/build/test failure or gameplay repair/cache infrastructure. One
+nonexistent read path was corrected by search. Earlier build/probe logs retained.
+
+**Next:** bind complete Cell recalculation/LAT/passability/TMP over shared overlay
+records and execute the overlay-bearing preparation parent. Preserve each field
+store before subsequent neighbor queries; do not bulk-sync stale copies after
+callbacks. Then prepared Cell/TMP-to-Foot/base-depth and Unit/world, actual SDL
+level crossing and parked `(51,72)`, elevation 4 before depth/capability promotion.
+Full startup/type/parser/heap/cache/scheduling/visibility/frame parity remain open.
+Commands in linked note. Baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click, L, R.
+
+# Historical checkpoints
+
 # Handoff — resource type inputs verified
 
 October 15, 2026, after `e486515`. [RESOURCE_TYPES_1006.md](RESOURCE_TYPES_1006.md)
