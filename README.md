@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Temporary Overlay base construction and cleanup](docs/OVERLAY_OBJECT_LIFETIME_1006.md)
+adds 3,681 fresh exact-engine results and both replays. Actual Abstract/Object
+construction, retirement and nonempty cleanup/Overlay destruction now join
+ordinary placement. Heap/broadcast/RTTI/base destruction and Cell effects remain
+services. The helper is unwired and not yet nested into the reader; terrain-aware
+crossing/cliff integration remains incomplete. Earlier inspection-only labels
+below retain their historical suite scope.
+
 [Ordinary temporary Overlay placement](docs/OVERLAY_PLACEMENT_1006.md) adds
 1,180 fresh exact-engine results and both replays. Constructor/Mark/Object Unlimbo
 and identity counter children verify Cell write order and retirement requests.

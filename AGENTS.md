@@ -38,6 +38,19 @@ before continuing. Also read docs/OVERLAY_CELLS_1006.md.
 Also read docs/OVERLAY_TYPES_1006.md.
 Also read docs/OVERLAY_LOADING_1006.md.
 Also read docs/OVERLAY_PLACEMENT_1006.md.
+Also read docs/OVERLAY_OBJECT_LIFETIME_1006.md.
+
+- OVERLAY_OBJECT_LIFETIME_1006.md adds 3,681 fresh actual base-construction/
+  placement/retirement/nonempty-cleanup/Overlay-destructor results and both
+  replays: 22 complete ranges / 1,847 inspected instructions. This supersedes
+  the placement suite's base/retirement inspection-only boundary in the new join.
+  Preserve resource tag before zero words, four ordered registrations with count
+  before slot and low-byte growth, tag/expiration/rejected-Limbo/active/queue
+  order, all retirement duplicates before one Overlay-registry removal and
+  capacity tails. Base Object destruction, broadcasts/tag/RTTI/heap and Cell
+  resource/recalculation remain services. Helper is unwired/not nested in reader.
+  Continue map-required wall/bridge placement and shared reader/Cell join before
+  Foot/world/SDL crossing/cliff acceptance; keep runtime depth neutral. No workers.
 
 - OVERLAY_PLACEMENT_1006.md adds 1,180 fresh ordinary loaded Overlay constructor/
   Mark/Object Unlimbo/identity results and both replays: 12 complete ranges /

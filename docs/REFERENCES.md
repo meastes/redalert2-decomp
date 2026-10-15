@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 temporary Overlay base construction and cleanup:
+[OVERLAY_OBJECT_LIFETIME_1006.md](OVERLAY_OBJECT_LIFETIME_1006.md) revisits pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `AbstractClass.h`,
+`ObjectClass.h`, `OverlayClass.h` and earlier Overlay/Cell/Map declarations.
+Hypothesis: temporary actors require ordered base registration and retirement
+cleanup before sharing actual reader/Cell effects. Exact base execution verifies
+3,681 fresh cases and both replays with actual base construction, retirement and
+nonempty cleanup/Overlay destructor. Broadcast/tag/RTTI/heap/base destruction and
+Cell effects remain services. No upstream/header/generated/lifted code was
+incorporated. Recomp is not an oracle and YR declarations remain leads; no complete
+ownership/startup/reader nesting/runtime/frame claim follows.
+
 October 15 ordinary temporary Overlay placement:
 [OVERLAY_PLACEMENT_1006.md](OVERLAY_PLACEMENT_1006.md) consults pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp

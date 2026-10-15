@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[OVERLAY_OBJECT_LIFETIME_1006.md](OVERLAY_OBJECT_LIFETIME_1006.md) adds 3,681 fresh
+results and both replays, joining actual Abstract/Object construction, ordinary
+placement, retirement and nonempty cleanup/Overlay destruction. Twenty-two complete
+ranges / 1,847 inspected instructions execute. Preserve ordered registrations,
+low-byte growth, resource tag-before-zero stores, retirement ordering, all queue
+duplicates before one Overlay-registry removal and capacity tails. This supersedes
+the earlier placement suite's inspection-only base/retirement boundary in the new
+join. Broadcast/tag/RTTI/heap/base destruction and Cell effects remain services.
+No decoded-reader nesting/runtime/full-frame claim follows.
+
 [OVERLAY_PLACEMENT_1006.md](OVERLAY_PLACEMENT_1006.md) verifies 1,180 fresh
 ordinary loaded Overlay constructor/Mark/Object Unlimbo/identity results and both
 replays. Preserve counter wrapping and registration before invalid checks,
