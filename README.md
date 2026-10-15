@@ -59,6 +59,11 @@ fresh original/native results and both replays, including actual ReadString/trim
 bounded-copy and missing integer fallbacks. Supplied HTNK resolves HTNK/0/0;
 patched asset naming and stock guards use this result. Present integer decoding,
 text/index construction, neutral actor fields and full drawing integration remain open.
+[Scoped actor drawing state](docs/UNIT_DRAWING_STATE_1006.md) adds 2,347 fresh
+original/native results and both replays: Facing constructors, status-timer
+decisions and selected initial fields. Constructor barrel facing is zero; the
+existing voxel fixture's neutral pitch still requires verified placement/type
+initialization. This new helper remains unwired.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
