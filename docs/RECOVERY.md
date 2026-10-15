@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Initialized resource map inputs](RESOURCE_MAP_INPUTS_1006.md) bind recovered
+resource list construction/INI to shared overlay placement/update: nine fresh
+scenarios, both replays and all 660 owned overlays. Three type roots and 40 overlay
+ranges execute in separately audited guests joined by selected-record transfer;
+no original startup caller/order claim. Prior changed-runner scope has fresh v2
+proof with unchanged outputs. Cell recalculation remains diagnostic; runtime unwired.
+
 [Resource type inputs](RESOURCE_TYPES_1006.md) add 1,261 fresh exact-base results
 and both replays: three complete roots / 360 instructions for construction,
 numeric-key lists and INI/Image association, including the four supplied entries.

@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Initialized resource map inputs](docs/RESOURCE_MAP_INPUTS_1006.md) now feed
+constructor/INI-derived records into shared overlay preparation. Nine fresh
+original/native scenarios and both replays include all 660 supplied-map overlays.
+Original phases are separately audited with an explicit record-transfer boundary;
+startup ordering, actual Cell recalculation and runtime integration remain open.
+
 [Resource type inputs](docs/RESOURCE_TYPES_1006.md) verify construction,
 numeric-key lists and INI/Image association in 1,261 fresh exact-engine cases and
 both replays, including all four supplied rules entries. Base/parser/color/vector/
