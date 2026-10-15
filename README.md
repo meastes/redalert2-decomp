@@ -101,6 +101,12 @@ now execute together. Full composed stencil/pool/index and post-clear state matc
 The extracted Foot/Techno boundary has fresh 732-result receipts and both replays;
 584 prior snapshot results also replay. This helper remains unwired pending actual
 depth/final-surface/shadow children; the playable crossing remains unchanged.
+[Joined Unit staging, depth and world pixels](docs/UNIT_VOXEL_WORLD_1006.md)
+adds 284 fresh results including twelve resets and both normal/sanitizer replays.
+Actual Foot/base depth and stock conditional split/RGB565 surfaces now execute
+inside the complete Unit root. Full color/depth/alpha, stencil, pool and cache
+states match under the bounded supplied map/plane profile. Shadow remains a
+service; this helper remains unwired pending shadow and caller integration.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

@@ -5,6 +5,14 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md) joins the actual ordinary
+Foot depth/gradient, ramp-zero base depth across headings and stock split final
+surface/RGB565 children into the complete Unit/staging root: 284 fresh results
+including twelve resets and both replays. Full world/color/depth/alpha, staging,
+pool and index state match. Supplied immutable map/planes/converter/contact/
+camera/healthy records and successful heap/pool remain explicit. Shadow is still
+a service; runtime/caller integration, ownership/lifetime and frame parity are open.
+
 [UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md) joins the complete Unit
 root to actual Foot/cache/raster/snapshot/cached staging and byte cleanup:
 286 fresh results including 20 resets, both replays, three indexes/shared pool

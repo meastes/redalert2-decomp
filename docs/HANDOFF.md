@@ -1,3 +1,51 @@
+# Handoff — actual Unit staging, depth and world copy joined
+
+October 15, 2026, after `c6b305c`. [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md)
+adds **284 fresh results including twelve resets**, normal/ASan/UBSan replays,
+and the complete healthy Unit/cache/staging root nested with actual Foot depth/
+gradient, ramp-zero base depth across headings and stock split final RGB565
+surfaces. Full world color/depth/alpha, staging, normalized pool and part indexes
+match. The readable helper remains unwired; this is a prerequisite in the same
+moving/turning/current-cell-light delivery, not a new gameplay milestone.
+
+Preserve stock factors 10/8/13/0 and TooBigToFitUnderBridge=1. Both staging
+scalar queries and final drawing share immutable map/type inputs. Generic
+surfaces have distinct staging/world receivers. Actual cached byte instructions
+now execute with initialized depth/alpha globals; only the older fixture's null-
+global assertion is bypassed in this expanded subclass. Earlier sources/receipts
+remain eligible. Tile dimensions, map/contact/house/palette/planes/camera/healthy
+records, base callback and successful heap/sufficient pool remain supplied.
+Shadow stays supplied. No ramp/status/ownership/eviction/lifetime or frame claim.
+
+Receipts: `private/unit-draw-1006/unit-world-v1/`, both replays. Counts: 562
+audited roots / 128 guarded allocations, 272 Unit/final/cleanup calls, 1,160
+depth/base queries, 888 gradient queries, 408 world surfaces, 432 staging surfaces,
+14,550 RGB565 spans, 36,006 map queries and 1,680 checked dimension services.
+Prior unchanged Unit staging (286), Foot depth (5,952) and surface split (3,264)
+results replay on both builds. Builds, 349 Python tests, 13 normal / 12 sanitizer
+CTests and source/diff/local-link audits pass. Actual unchanged SDL crossing:
+79 samples / 78 updates, selection/right-click, 22 occluded samples / maximum
+150 hidden pixels, no trails, bypass, clipping and pan return; PNG visually
+inspected. It checks milestone 20, not the unwired join or original frame parity.
+Only Apple Silicon macOS is tested; the app remains arm64.
+
+Normal/sanitizer builds: **7.429/10.454 s**. Accepted fresh driver/original/native:
+**1293.497/1271.457/0.164 s**. Replay native comparisons: **0.125/4.494 s**;
+SDL **2.594 s**. Runs contend; these are not FPS. Private start/closing notes
+record accounting; inherited full-delivery and initial failed-build/pilot times
+are unavailable. Initial generic-surface receiver and initialized-global fixture
+assertions were corrected without original instruction or native numeric changes.
+No source/system/Windows change, worker, new cache or gameplay repair occurred.
+Locally verified, not independently accepted. Full base RA2 then YR stays active.
+
+**Continue the same drawing delivery.** Actual shadow children are next, then
+complete caller/runtime integration and current-cell-light crossing acceptance.
+A separate cached-shadow child is already in progress; keep its sources/receipts
+separate from this frozen evidence. Fresh shadow render, recursive cache hit,
+compressed copy and full caller still need nesting. Full construction/ownership,
+pitch invalidation, pool lifetime, decorations, scheduling/camera/fog/UI and
+whole-frame parity remain open.
+
 # Handoff — complete Unit caller and actual voxel staging joined
 
 October 15, 2026, after `93a5b46`. [UNIT_VOXEL_STAGING_1006.md](UNIT_VOXEL_STAGING_1006.md)
