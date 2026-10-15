@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 ordinary Cell recalculation:
+[MAP_CELL_ATTRIBUTES_1006.md](MAP_CELL_ATTRIBUTES_1006.md) revisits pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` and LICENSE,
+plus YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`, `CellClass.h`,
+`MapClass.h` and `IsometricTileTypeClass.h`. Hypothesis: complete ordinary
+recalculation consumes loaded tile inputs and writes height/land/ramp/buffers
+before Foot depth. Exact base complete-root/child inspection and 2,816 fresh
+results verify that bounded root around supplied LAT/passability/neighbor services.
+No upstream/header/generated code was incorporated. Type construction, original
+child behavior, initialization order, runtime wiring and whole-frame parity remain open.
+
 October 15 map-cell input prerequisite: [MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` and LICENSE, plus YRpp

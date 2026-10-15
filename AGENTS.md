@@ -27,8 +27,18 @@ docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
-docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md and docs/HANDOFF.md
+docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
+docs/MAP_CELL_ATTRIBUTES_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_CELL_ATTRIBUTES_1006.md verifies complete ordinary Cell recalculation with
+  actual resident validation/TMP/index children: 2,816 fresh results and both
+  replays, current cell-attributes-v2 receipts. LAT/passability and neighbor records
+  remain supplied services. Preserve signed levels, wrapped height subtraction /
+  signed divide by 15, saved type across LAT tile changes, cliff query order and
+  distinct early/final buffer write order. No overlay/new tube/animation/morphable
+  neighbor writes or runtime initialization claim. Recover LAT/passability and
+  theater type/initialization order next; retain neutral runtime fields until then.
 
 - MAP_CELL_INPUTS_1006.md verifies decoded IsoMapPack5 input, signed tile-index
   remap, selected constructor fields and resident TMP consumers: 537 fresh results

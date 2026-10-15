@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[MAP_CELL_ATTRIBUTES_1006.md](MAP_CELL_ATTRIBUTES_1006.md) adds 2,816 fresh
+results and both replays for complete ordinary Cell recalculation with actual
+resident validity/TMP/clamped-index children. LAT/passability and neighbor records
+remain services; twelve complete ranges / 1,081 instructions include inherited
+input ranges. Runtime neutral fields remain; initialization/association is open.
+
 [MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md) verifies the complete decoded
 IsoMapPack5 reader, signed index remap, selected Cell constructor projection and
 resident TMP land/ramp/dimension consumers: nine complete ranges / 326 instructions,
