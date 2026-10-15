@@ -23,9 +23,21 @@ docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
 docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
 docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
-docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md and docs/HANDOFF.md
+docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
+docs/FOOT_VOXEL_STAGING_1006.md and docs/HANDOFF.md
 before continuing.
 
+- FOOT_VOXEL_STAGING_1006.md nests actual Foot/Drive and complete Techno cache
+  parent around actual raster/staging/snapshot/cached children: 732 fresh results
+  including six resets and both replays. Preserve zero staging flags, lookup
+  before model validity, unique signed keys/hot/sort/growth, normalized pool
+  offsets and complete cold/warm pixel/pool state. Sufficient pool/successful
+  heap are supplied; failure/eviction/status alternates remain refused. Code-only
+  allowlist includes inspected out-of-line raster spans, not data tables. Scalar
+  depth/gradient and house services remain supplied. Helper stays unwired; next
+  nest Unit/depth/shadow/final children. Existing Unit helper already forwards
+  through Foot; do not apply Foot/offset twice when binding its Techno callback.
+  Full ownership/pool lifecycle/pitch invalidation/frame parity remain open.
 - VOXEL_SNAPSHOT_1006.md adds 584 fresh row/pool/cached-part results and both
   replays, eleven complete ranges / 1,108 instructions. Preserve inclusive
   zero-run lookahead before the 255 cap and supply two readable padding bytes;

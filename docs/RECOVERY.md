@@ -5,6 +5,13 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[FOOT_VOXEL_STAGING_1006.md](FOOT_VOXEL_STAGING_1006.md) adds actual Foot/Drive/
+complete Techno cache-parent nesting around raster, compressed snapshot and
+cached staging: 732 fresh results including six resets and both replays.
+The helper remains unwired; sufficient supplied pool/heap, healthy records,
+scalar depth/gradient and house services remain boundaries. Unit/depth/shadow/
+final integration and whole-frame parity are still open.
+
 [VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md) adds 584 fresh exact-patched
 compressed-row/snapshot/cached-staging results and both replays, including actual
 stock part raster-to-snapshot-to-cached pixels. Preserve padded encoder lookahead
