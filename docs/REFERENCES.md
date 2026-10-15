@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 14 integration update: [CROSSING_1006.md](CROSSING_1006.md) wires the
+already exact-patched static/dynamic callers, ordinary Unit gate and Foot/Drive
+getters into the native moving crossing. It uses the same pinned reference leads
+recorded in the traversal notes; no new upstream code or addresses were introduced.
+45,451 recorded original results replay per build. Native SDL/coverage/previews
+verify integration only. Complete Unit DrawIt and original frame scheduling remain
+open; neither recomp output nor native screenshots establish those boundaries.
+
 Recorded October 11, 2026. This document codifies the inspected
 redalert2-recomp and pcrecomp snapshots as recovery and tooling references.
 They are not dependencies of the native application. No code from either

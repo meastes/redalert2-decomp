@@ -4,21 +4,27 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
-The next crossing/occlusion delivery is in progress.
+Milestone 20 delivers a [moving Rhino/scenery crossing](docs/CROSSING_1006.md).
+Run `./run.command --crossing-demo`, select the Rhino, press **G** to move past
+the traffic light, and **R** to reset. It uses recovered ordinary static/dynamic
+traversal and Unit eligibility on the supplied 1.006 dataset. Actual SDL input,
+79 sampled frames, partial/offscreen clipping and no-trail checks pass. This is
+native integration evidence; original whole-frame/input/scheduler parity is open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
 uses the original reverse layer order on that dataset.
 [Per-frame Unit/Foot/Terrain traversal](docs/DYNAMIC_TRAVERSAL_1006.md) adds 2,808
-fresh two-pass caller scenarios and both replays. That kernel is not yet integrated;
+fresh two-pass caller scenarios and both replays. It is now integrated on the patched profile;
 [ordinary Unit draw eligibility](docs/UNIT_VISIBILITY_1006.md) adds 5,318 fresh
 results and both replays. [Combined caller and secondary coordinates](docs/ACTOR_TRAVERSAL_1006.md)
 add 6,225 fresh results and both replays, including actual nested Unit eligibility
 and Foot/Drive getters. [Redraw requests and dirty regions](docs/REDRAW_1006.md)
 add 17,272 fresh results and both replays. The [static request caller](docs/STATIC_REDRAW_1006.md)
 adds 1,172 fresh nested results and both replays; its full-viewport branch is used
-by the patched scenery rebuild. Dynamic runtime integration, outer frame scheduling and whole-viewport
-rebuilding remain open or host policies. The moving crossing is still incomplete.
+by the patched scenery rebuild. All seven suites replay 45,451 recorded original
+results per build. Whole-viewport rebuilding remains a host policy; complete Unit
+DrawIt, outer frame scheduling and actor ownership remain open.
 
 **Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.
 Windows and Linux are design targets, not tested platforms. This is an engine
@@ -191,6 +197,8 @@ cd /Volumes/Lesalia/Code/redalert2-native
 ./run.command
 # One original invisible light near the Rhino; L toggles it:
 ./run.command --light-demo
+# Reproducible moving Rhino / traffic-light crossing (supplied 1.006 only):
+./run.command --crossing-demo
 ```
 
 `run.command` prefers the already prepared `private/official-1006-probe` folder,
@@ -228,6 +236,7 @@ retain conservative route exclusions; locomotor clearance/pathfinding remains un
 | Arrow keys / mouse wheel / + and − | Pan / zoom |
 | H / R | Center on tank / reset prototype |
 | T / P | Cycle the camera through all ordinary scenery / props only |
+| G (crossing demo) | Order the selected Rhino through the fixed crossing; R resets |
 | [ / ] | Slower / faster game speed, positions 0–6; 6 is uncapped |
 | C | Cycle supplied rules.ini named color schemes; default DarkRed |
 | L | Toggle the one static light, if present; source updates require detail 2 |
@@ -354,6 +363,10 @@ injected SDL events. They also check unsupported scenery profiles and export gua
 ./test.command --data-dir "$PWD/private/official-1006-probe"
 build/native/ra2-inspect private/official-1006-probe mp03t4.map build/preview.ppm
 build/native/presentation-check private/official-1006-probe build/presentation
+# Milestone 20 moving scenery crossing (native integration; private diagnostics):
+build/native/crossing-check private/official-1006-probe private/crossing-headless
+build/native/redalert2-native --data-dir private/official-1006-probe \
+  --crossing-smoke-test private/crossing-sdl
 # Or a headless frame without opening a window:
 build/native/redalert2-native --data-dir private/official-1006-probe --render build/preview.ppm
 # macOS conversion for convenient viewing:
