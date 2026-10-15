@@ -32,8 +32,21 @@ docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
 docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
 docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
-docs/TILE_SWEEP_1006.md and docs/HANDOFF.md
+docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_PREPARATION_1006.md verifies the ordinary two-pass map Cell parent with
+  actual shared-state recalculation/LAT/passability/permission/lookup/TMP and
+  lighting/normalization/factory-null children: 65 fresh results and both replays.
+  Twenty-nine complete ranges / 3,050 instructions are inspected; 24 roots enter,
+  including the actual direction initializer (its output is BSS, not a PE table).
+  Preserve full flag-clearing pass before lighting/recalculation, lighting before
+  level-override -1 recalculation and both terminal-null advances. Construction/
+  tables/speeds/scenario are supplied, transient list empty, no tags/overlays and
+  palette disabled. Owned-record fixture deliberately has all images absent;
+  no full loaded-map fidelity follows. Broader bridge/zone/usage-reset inputs and
+  guards remain pending; helper is unwired and neutral runtime fields remain.
+  Continue Cell-to-Foot/world depth then actual SDL crossing/cliff acceptance.
 
 - TILE_SWEEP_1006.md verifies complete usage/load parent with actual map iterator,
   selector/RNG/GetImage/lazy TMP/color children: 129 fresh results and both replays,

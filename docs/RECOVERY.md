@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[MAP_PREPARATION_1006.md](MAP_PREPARATION_1006.md) verifies the ordinary two-pass
+map parent with actual iterator/resource-absent/Cell/LAT/passability/permission/
+lookup/TMP/lighting/normalization/factory-null children: 65 fresh results and both
+replays. Twenty-nine complete ranges / 3,050 instructions are inspected; 24 roots
+are entered, including actual direction initialization. Compare shared evolving
+state, full selected buffers, visits and ordered selected writes/child/query events.
+Construction/tables/scenario/speeds remain supplied, palette disabled; bridge/zone
+construction and runtime integration remain open. No neutral runtime field is promoted.
+
 [TILE_SWEEP_1006.md](TILE_SWEEP_1006.md) verifies complete tile usage/load with
 actual iterator/selector/RNG/lazy TMP/color children: eleven complete ranges /
 926 instructions, 129 fresh results and both replays. Preserve terminal-null

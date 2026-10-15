@@ -1,5 +1,19 @@
 # Public reference workflow
 
+October 15 ordinary map cell preparation:
+[MAP_PREPARATION_1006.md](MAP_PREPARATION_1006.md) revisits pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `MapClass.h`, `CellClass.h`,
+`IsometricTileTypeClass.h`. Hypothesis: ordered complete map passes affect shared
+Cell inputs before Foot depth. Exact base execution verifies 65 fresh results
+with actual iterator, resource-absent, recalculation/LAT/passability/permission/
+lookup/TMP and lighting/normalization/factory-null children. Twenty-nine complete
+ranges / 3,050 instructions are inspected; 24 roots enter, including direction
+initialization. Construction/tables/scenario/speeds remain supplied, palette
+disabled; bridge/zone startup and runtime integration remain open. Recomp is not
+an original-behavior oracle; YR names are leads. No upstream/header/generated/
+lifted code or extracted table was incorporated; license boundaries below remain.
+
 October 15 tile usage/load: [TILE_SWEEP_1006.md](TILE_SWEEP_1006.md) revisits pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
 YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `IsometricTileTypeClass.h` /
