@@ -13,7 +13,8 @@ docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
 docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
 docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
-docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md and docs/HANDOFF.md
+docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
+docs/ACTOR_TRAVERSAL_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -285,6 +286,13 @@ before continuing.
   dynamic-v2/; dynamic/ retains the 0b0bae6 snapshot. Crossing remains incomplete.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
+  ACTOR_TRAVERSAL_1006.md adds 6,225 fresh combined caller/getter/field results,
+  both replays, five complete routines plus five scoped blocks, 6,230 root and
+  1,280 block audits. Keep preserved upper flag bits, zero special state, signed
+  secondary index, signed-word pool coordinates and both zero-coordinate fallbacks.
+  These are scoped constructor fields, not complete Unit construction. Actual
+  nested Unit eligibility and Foot/Drive getters execute together; redraw scheduling
+  and runtime integration remain prerequisites of the incomplete moving crossing.
   The selected RA2 1.006 migration is delivered locally; the next coherent delivery
   is the planned actor traversal/drawing integration. This process trial does not
   replace the goal.

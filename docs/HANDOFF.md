@@ -1,4 +1,25 @@
-# Handoff — ordinary Unit eligibility recovered; crossing remains active
+# Handoff — combined actor traversal verified; redraw scheduling next
+
+October 14, 2026. [ACTOR_TRAVERSAL_1006.md](ACTOR_TRAVERSAL_1006.md) adds **6,225
+fresh original/native results**, both normal/sanitizer replays, five complete
+routines and five scoped blocks / 156 additional instructions, 6,230 callable
+root and 1,280 scoped-block audits. The inherited builds completed; all 195 Python
+checks, native/sanitizer CTest and source audit pass. Runtime remains unchanged.
+
+The combined original caller now executes actual nested ordinary Unit eligibility
+and Foot/Drive getters. Preserve upper flag bits, zero +0x370, signed +0x574,
+signed-word pool coordinates and Drive then Foot zero-coordinate fallbacks. Only
+scoped construction inputs are recovered. Inverse camera, map, tactical projection,
+final DrawIt and extras remain supplied. Private receipts: `private/traversal-1006/actors/`.
+
+**Continue the selected moving-Rhino/scenery crossing delivery.** Recover redraw
+scheduling from inspected-only leads `0x5D36E0`, `0x4E09A0`, `0x6A3020` and static
+scan callers, then integrate and exercise actual SDL input/rendering. Both new
+dynamic kernels remain unused by runtime. No completed crossing, full-frame parity,
+independent acceptance or full game is claimed. No extra worker or Windows action
+is needed. Exact boundaries, commands and accounting are in the new note.
+
+# Earlier handoff — ordinary Unit eligibility recovered; crossing remains active
 
 October 14, 2026. [UNIT_VISIBILITY_1006.md](UNIT_VISIBILITY_1006.md) adds the ordinary
 Unit +0x370=0 wrapper and complete nested Object draw gate. **5,318 fresh results**,
