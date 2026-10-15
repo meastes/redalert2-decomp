@@ -5,6 +5,13 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md) verifies the complete
+cached Unit shadow wrapper/selector/compressed surface/span: 160 fresh results
+and both replays, full world color/depth, dirty bounds and scalar order.
+Gradient 2, checked zero Z-shape and supplied nonnull converter/pool/planes/
+actor services bound the claim. Fresh shadow rendering and parent nesting are
+next; helper/runtime integration, ownership/lifetime and frame parity remain open.
+
 [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md) joins the actual ordinary
 Foot depth/gradient, ramp-zero base depth across headings and stock split final
 surface/RGB565 children into the complete Unit/staging root: 284 fresh results
