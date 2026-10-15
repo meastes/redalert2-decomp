@@ -1,4 +1,33 @@
-# Handoff — Terrain eligibility prerequisite recovered; traversal continues
+# Handoff — patched static Terrain traversal integrated
+
+October 14, 2026. [STATIC_TRAVERSAL_1006.md](STATIC_TRAVERSAL_1006.md) adds the
+complete original static region scan, actual type/alive leaves and native
+integration for the verified 1.006 hash. **3,292 fresh original/native scenarios**
+and normal/sanitizer replays pass, including 16 scans of all 565 supported map
+placements; 12,333 roots audit caller, arena and ordered external events. The
+renderer now uses reverse registered-layer visits and recovered bounds/eligibility
+for that dataset. Disc keeps its historical static rebuild; no patched proof is
+relabeled. Whole-viewport invalidation and healthy construction remain supplied.
+
+Patched full owned-data checks and both actual 170-frame SDL regressions pass,
+along with retained-disc presentation/both SDL runs, patched sanitizer presentation,
+native/sanitizer CTest and 12 new evidence guards. An overlapping Rhino/pole frame
+was inspected. Private current receipts are `private/traversal-1006/static-v2/`;
+the bounds suite remains `visibility-integrated/`. No original full-frame parity
+or completed moving crossing is claimed.
+
+**Continue the same crossing delivery.** Inspection found that the dynamic
+`0x6A93F0` caller skips healthy nonanimated/noncrumbling Terrain; it uses a separate
+static scan, not a single mixed painter's sort. Execute the bounded full dynamic
+caller with actual Unit/Foot/Terrain dispatch and recover missing redraw-region/
+scheduling services before claiming actor traversal or frame order. Then exercise
+a reproducible moving tank past scenery. No additional workers or Windows action
+are required. The full-game goal remains active and incomplete.
+
+The earlier 1.006 promotion and eligibility checkpoint below remain preserved.
+Their statements that static drawing is not yet integrated are historical.
+
+# Terrain eligibility prerequisite
 
 October 14, 2026. [TERRAIN_VISIBILITY_1006.md](TERRAIN_VISIBILITY_1006.md) adds a
 focused prerequisite to the selected crossing/occlusion delivery: readable native

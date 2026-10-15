@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
 #include "render/ShadowKeys.hpp"
+#include "assets/PreparedData.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -12,6 +13,7 @@ Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playe
     if(detail<0||detail>2)throw std::runtime_error("Graphics detail must be 0..2");
     if(assets.hasPlacedLights&&!assets.placedLight)throw std::runtime_error("Unsupported placed emitter; only one stock INGALITE is recovered");
     if(assets.sceneryLifecycle.occupation.members.size()!=assets.scenery.size())throw std::runtime_error("Prepare ordinary scenery lifecycle before rendering");
+    for(const auto& [id,member]:assets.sceneryLifecycle.occupation.members)sceneryDrawStates_[id]=member.state;
     lightSettings_=mapLightSettings(assets.map.ambient,assets.map.tint,assets.map.ground,assets.map.level);
     extraUnitLight_=extraUnitLight(assets.extraUnitLight);
     for(const auto& c:assets.map.cells)mapLights_.push_back(cellLight(assets.renderData,lightSettings_,c.x,c.y,c.z));
@@ -118,21 +120,46 @@ void Renderer::terrain() {
     sceneryPixels=sceneryShadowPixels=propPixels=propShadowPixels=0;
     if(!assets_.scenery.empty()) {
         const auto& layer=assets_.sceneryLifecycle.objects.layers[2];
-        // Verified registration order, within a native immutable static-layer
-        // rebuild. Original draw traversal/visibility and mixed actors are open.
-        for(int slot=0;slot<layer.count;++slot) {
-            const int id=layer.slots.at(std::size_t(slot));
+        auto drawActor=[&](int id,PixelPoint location,PixelRect clip){
             const auto& tree=assets_.scenery.at(std::size_t(id));
             const auto x=tree.x,y=tree.y;const auto& image=assets_.sceneryImages.at(tree.type);
             const auto& cell=*assets_.cell(x,y);const auto& light=lightingAt(cell);
-            const auto& state=assets_.sceneryLifecycle.actors.at(id);
-            const PixelPoint location{state.screenX,state.screenY};
             const auto inputs=staticTerrainDrawInputs(int(image.frames.size()),heightPixels(heightScale_,cell.z*104),std::int16_t(light.terrain));
             for(std::size_t i=0;i<inputs.size();++i) {
-                const auto stats=blitTerrainFrame(image,inputs[i],{location.x-origin.x,location.y-origin.y},{0,0,renderWidth_,renderHeight_},
+                const auto stats=blitTerrainFrame(image,inputs[i],location,clip,
                     terrainPalettes(light.tint),renderWidth_,renderHeight_,ground_,groundDepth_,groundAlpha_);
                 (i?sceneryShadowPixels:sceneryPixels)+=stats.visible;
                 if(!tree.type.starts_with("tree"))(i?propShadowPixels:propPixels)+=stats.visible;
+            }
+        };
+        const PixelRect viewport{0,0,renderWidth_,renderHeight_};
+        if(assets_.engineDataSource==PatchedEngineSha){
+            StaticTerrainTraversalServices traversal;
+            // Healthy static construction/whole-viewport invalidation remain
+            // host policy. Only this hash has an executed static-scan profile.
+            traversal.isTerrain=[](int){return true;};traversal.isDead=[](int){return false;};
+            traversal.isAnimated=[](int){return false;};traversal.isCrumbling=[](int){return false;};
+            traversal.renderBounds=[&](int id){
+                const auto& life=assets_.sceneryLifecycle.actors.at(id);
+                const auto& image=assets_.sceneryImages.at(assets_.scenery.at(std::size_t(id)).type);
+                return terrainRenderBounds(&image,{life.screenX,life.screenY},origin);
+            };
+            traversal.clearRedraw=[&](int id){sceneryDrawStates_.at(id).needsRedraw=0;};
+            traversal.drawIfVisible=[&](int id,PixelRect& clip,std::uint8_t force){
+                TerrainVisibilityServices services;
+                services.renderBounds=[&]{return traversal.renderBounds(id);};
+                services.coordinates=[&]{return assets_.sceneryLifecycle.occupation.members.at(id).position;};
+                services.project=[&](Coord p){const auto screen=worldPixels(heightScale_,p);return PixelPoint{screen.x-origin.x,screen.y-origin.y};};
+                services.draw=[&](PixelPoint at,PixelRect bounds){drawActor(id,at,bounds);};
+                drawTerrainIfVisible(sceneryDrawStates_.at(id),clip,viewport,{0,true,force},services);
+            };
+            drawStaticTerrainRegion(std::span(layer.slots.data(),std::size_t(layer.count)),1,viewport,viewport,viewport,traversal);
+        }else{
+            // Retained disc profile keeps its historical forward rebuild;
+            // patched-only traversal evidence is never relabeled as disc proof.
+            for(int slot=0;slot<layer.count;++slot){
+                const int id=layer.slots.at(std::size_t(slot));const auto& life=assets_.sceneryLifecycle.actors.at(id);
+                drawActor(id,{life.screenX-origin.x,life.screenY-origin.y},viewport);
             }
         }
     }
