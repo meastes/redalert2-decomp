@@ -25,8 +25,22 @@ docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
-docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md and docs/HANDOFF.md
+docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
+docs/SHADOW_VOXEL_WORLD_1006.md and docs/HANDOFF.md
 before continuing.
+
+- SHADOW_VOXEL_WORLD_1006.md joins the actual complete shadow parent/fresh render/
+  snapshot/recursive hit/raw and compressed world pixels: 402 fresh results
+  including three resets and both replays. Preserve prechecks before lookup,
+  frame-zero HVA, pose*HVA as model transform before Z flattening, separate identity
+  camera/no half scale, recursive signed sort/hot state and raw bypass's lack of
+  dirty union. Both paths use flags 0x2001/gradient 2/strict depth reads; cached
+  Convert +0xF0 differs from raw +0x2C. Actor/type/HVA/stencil/planes/converter/
+  successful heap/sufficient pool remain supplied. Complete unmasked plotting
+  tail is inspected; code-only allowlists must not include tables. Helper stays
+  unwired; next nest it in complete Unit/world with a fourth index/shared pool,
+  then caller/runtime/current-cell-light crossing acceptance. No failure/eviction/
+  ownership/lifetime/alternate status/shape/scale or whole-frame parity claim.
 
 - CACHED_VOXEL_SHADOW_1006.md verifies the complete cached Unit shadow child and
   compressed RGB565 depth-read span: 160 fresh results and both replays. Keep

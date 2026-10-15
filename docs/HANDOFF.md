@@ -1,3 +1,60 @@
+# Handoff — complete shadow cache, render and world pixels verified
+
+October 15, 2026, after `cd03eb9`. [SHADOW_VOXEL_WORLD_1006.md](SHADOW_VOXEL_WORLD_1006.md)
+adds **402 fresh original/native results including three resets**, normal and
+ASan/UBSan replays. Actual healthy shadow parent/fresh renderer/HVA/projection/
+mask/pool/signed-index/recursive-hit/raw and compressed world spans now execute
+together. Full raster/color/depth/dirty/pool/index state matches. The helper
+remains unwired; the existing complete Unit/world root still supplies shadow.
+This is a prerequisite of the same drawing delivery, not a gameplay milestone.
+
+Preserve prechecks before cache lookup, frame-zero fresh HVA and pose*HVA as the
+model transform **before** Z flattening. Global/half-scale camera is separate;
+this profile supplies identity/no half scale. Warm hits can omit HVA, but still
+require a valid loaded model. Bypass ignores the rebuild guard and has no dirty
+union. Cacheable misses snapshot then recursively hit, preserving signed sort/
+hot/capacity behavior. Cached flags 0x2001 select Convert +0xF0; raw selects
++0x2C. Both use gradient 2/strict depth reads/half mask 0x7BEF. Original checked
+Z-shape is zero. Actor/type/HVA/stencil/planes/converter and successful heap/
+sufficient pool remain supplied. No ownership/failure/eviction/lifetime/status/
+scale/read-order/frame claim. Only code ranges grant execution; the whole
+unmasked plotting tail including its second return is newly inspected.
+
+Receipts: `private/unit-draw-1006/shadow-world-v1/`, both replays. Counts: 807
+audited roots / 49 allocations, 495 shadow-parent entries, 168 fresh renderer/
+queue/flush/plotter calls, 96 snapshots, 288 cached wrappers, 7,302 compressed
+spans, 1,224 raw spans, 255,558 checked zero Z-shape bytes and 113,043 bounded
+encoder reads. Prior Unit/world and cached-shadow source entries/normal/sanitizer
+runner hashes remain identical; their accepted replays stay eligible. Builds,
+364 Python tests, 15 normal / 14 sanitizer CTests and source/diff/link audits
+pass. Actual existing SDL crossing passes 79 samples / 78 updates, 22 occluded
+samples / maximum 150 hidden pixels, selection/right-click, no trails, bypass,
+clipping/pan return. PNG visually inspected; this is existing runtime evidence,
+not the new helper or original whole-frame fidelity. App remains arm64; only
+Apple Silicon macOS is tested.
+
+Fresh driver/original/native **361.541/323.420/0.172 s**; normal replay driver/
+native **34.506/0.122 s**, sanitizer **38.498/4.113 s**; sanitizer CTest driver
+**2.120 s**, SDL **1.240 s**. Private start/attempts/closing notes record the
+continuation and unavailable inherited/build/pilot/normal-test wall times. Three
+pilot failures identified the uninspected no-stencil tail, undeclared known
+converter scratch store, then a real native barrel transform-order mismatch;
+inspection/fixture declarations and native assembly were corrected. The final
+ten-result pilot and fresh full suite pass. No instruction patch, worker,
+evidence cache, gameplay repair or source/system/Windows change occurred.
+Locally verified, not independently accepted; full base RA2 then YR stays active.
+
+**Continue the same drawing delivery.** Nest this complete shadow child in the
+complete Unit/world root with a fourth independent type index (+0x23C) sharing
+the supplied pool, then finish caller/runtime wiring and current-cell-light
+crossing acceptance. Original Unit calls Foot `0x4C9A40` at `0x700580`, which
+forwards to the shadow parent; keep that forwarding exactly once. Private
+`unit-shadow-join-next.json` is inspection leads only. Earlier Unit fixtures
+preserve/audit only three lit indexes; use a new scoped fixture for four indexes
+without changing frozen source identities. Keep loaded body/HVA in the selected
+shadow profile. Full actor/pool ownership, pitch invalidation, ramps/status,
+decorations, scheduling/camera/fog/UI and whole-frame parity remain open.
+
 # Handoff — complete compressed Unit shadow child verified
 
 October 15, 2026, after `ee3dc9b`. [CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md)
