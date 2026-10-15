@@ -1,3 +1,49 @@
+# Handoff — ordinary Cell recalculation verified; child initialization continues
+
+October 15, 2026, after `209397b`.
+[MAP_CELL_ATTRIBUTES_1006.md](MAP_CELL_ATTRIBUTES_1006.md) adds **2,816 fresh
+original/native results**, normal and ASan/UBSan replays for complete ordinary
+Cell recalculation with actual resident validation/getter/land/ramp/dimensions
+and wrapped/clamped map-buffer index. LAT `0x471D10`, passability `0x478F40`
+and signed neighbor levels remain services. Overlay/new tube/new animation/
+morphable neighbor writes are refused. It stays unwired and neutral runtime
+Foot tile/contact fields remain; this is a prerequisite, not a new capability.
+
+Current receipts: `private/map-depth-1006/cell-attributes-v2/`. V1 is historical
+after source identities expanded to include imported runner/verifier helpers;
+v2 was freshly generated. Twelve complete ranges / 1,081 instructions include
+inherited input ranges. Counts: 5,120 audited roots, 6,858 neighbor calls, 257 LAT /
+2,254 passability services and 14,979 selected stores. Return/ESP/stack/registers,
+allowed guest writes, immutable inputs, unmodeled Cell bytes and buffer capacity
+tails pass. Preserve original saved tile type after LAT changes the tile index,
+signed level override, wrapped height-minus-30 then signed /15, six ordered cliff
+queries/early exit and distinct invalid-image/final buffer write order. Supplied
+child API stores are explicit boundaries; no whole read-order or child behavior claim.
+
+Both builds, 396 distinct Python tests, 19 normal / 18 sanitizer CTests and
+source/diff/local-link audits pass. Preceding 537 input results replay on both
+current runners. Complete caller/world runner hashes and 160 source entries remain
+identical for both builds, retaining prior accepted receipts. No new SDL run for
+this unwired prerequisite; actual SDL remains required at capability integration.
+Fresh v2 driver/original/native and all elapsed/attempts are in private closing/log
+records; v2 CLI 3.25 s, normal/sanitizer replay 0.80/1.00 s. Builds 9.07/11.30 s;
+CTest totals 1.66/2.73 s; Python CLI 2.56 s. Initial field-owner compile failure
+was corrected; duplicate imported-test discovery was removed. No worker/cache
+infrastructure/source-install/system/Windows change or transfer. Only Apple Silicon
+macOS is tested; local verification is not independent acceptance.
+
+**Continue the same crossing/cliff capability:** recover actual LAT and ordinary
+passability children, theater tile/default fields and original initialization order,
+then join prepared cells with Foot depth/predicates and retained Unit/world drawing.
+Keep neutral runtime fields until those associations are proven. Reproduce the
+level crossing and parked cliff (51,72), elevation 4, with actual SDL checks.
+Full map/actor/contact/bridge/tube lifecycle, ownership, pathfinding/scheduling/
+camera/fog and whole-frame parity remain open; full base RA2 then YR is incomplete.
+Existing runnable checkpoint: `./build.command`, `./run.command --crossing-light-demo`,
+select Rhino, G/right-click moves, L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — decoded map-cell inputs verified; depth initialization continues
 
 October 15, 2026, after `2bb36af`.

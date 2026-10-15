@@ -11,6 +11,11 @@ initialization; it adds no playable feature and leaves neutral runtime tile/cont
 fields in place pending Cell recalculation recovery. Commands and limits are in
 the linked note.
 
+[Ordinary Cell recalculation](docs/MAP_CELL_ATTRIBUTES_1006.md) adds 2,816 fresh
+results and both replays with actual resident TMP/index children. LAT/passability
+remain supplied services; original map-depth initialization and runtime wiring
+are still pending. This is another prerequisite of the same crossing/cliff work.
+
 The current patched renderer uses the [complete healthy Unit drawing chain](docs/UNIT_CALLER_WORLD_1006.md):
 ordinary visibility/DrawIt, current-cell brightness, settled stock barrel pitch,
 body/turret/barrel staging and compressed caches, final world surfaces and shadows.
