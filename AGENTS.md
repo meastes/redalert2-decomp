@@ -14,7 +14,7 @@ docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006
 docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
-docs/ACTOR_TRAVERSAL_1006.md and docs/HANDOFF.md
+docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -286,6 +286,13 @@ before continuing.
   dynamic-v2/; dynamic/ retains the 0b0bae6 snapshot. Crossing remains incomplete.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
+  REDRAW_1006.md adds 17,272 fresh request/dirty-region results and both replays,
+  eight complete ranges / 528 instructions and 17,273 root audits. Preserve
+  idempotent object requests, tactical writes, mode-2 preservation with byte-counter
+  increment, signed wrapped area comparisons, first candidate ties, asymmetric
+  incoming-first final union and uncleared capacity tails. Heap growth/atexit are
+  supplied; entry padding is not native parity. Caller/frame scheduling and runtime
+  integration remain open; 0x6A4350 is a lead, not completed scheduling evidence.
   ACTOR_TRAVERSAL_1006.md adds 6,225 fresh combined caller/getter/field results,
   both replays, five complete routines plus five scoped blocks, 6,230 root and
   1,280 block audits. Keep preserved upper flag bits, zero special state, signed

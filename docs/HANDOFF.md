@@ -1,4 +1,25 @@
-# Handoff — combined actor traversal verified; redraw scheduling next
+# Handoff — redraw requests/regions verified; static caller next
+
+October 14, 2026. [REDRAW_1006.md](REDRAW_1006.md) adds **17,272 fresh original/
+native results**, both replays, eight complete ranges / 528 instructions and
+17,273 audited roots. Seven new evidence guards, native domain guards, all 202
+Python tests, normal/sanitizer CTest and source audit pass. Runtime is unchanged;
+the moving crossing remains active and incomplete.
+
+Preserve idempotent object transitions, Tactical writes even with mode zero,
+mode-2 preservation with wrapping byte increments, signed wrapped area comparisons,
+strict candidate ties, incoming-first final union and uncleared capacity tails.
+Heap/atexit are supplied; three entry padding bytes have no native parity claim.
+Private receipts: `private/traversal-1006/redraw/`; source/engine identities match.
+
+**Continue the same crossing delivery.** Execute the `0x6A4350` static request
+caller (visible cells, reverse regions, full/edge requests and static scan links),
+then integrate ordinary traversal and exercise actual SDL input/rendering. Outer
+frame scheduling, camera inversion, final Unit DrawIt, host surfaces/cache lifetime
+and whole-frame parity remain open. No extra worker or Windows action is needed.
+Commands, boundaries and timings are in the new note. Full game/YR remains active.
+
+# Earlier handoff — combined actor traversal verified; redraw scheduling next
 
 October 14, 2026. [ACTOR_TRAVERSAL_1006.md](ACTOR_TRAVERSAL_1006.md) adds **6,225
 fresh original/native results**, both normal/sanitizer replays, five complete
