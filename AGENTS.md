@@ -18,7 +18,8 @@ docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
-docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md and docs/HANDOFF.md
+docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md
+and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -253,6 +254,15 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- FOOT_DEPTH_1006.md adds 5,952 fresh Foot depth/gradient/cell/pixel results and
+  both replays, 20 complete ranges / 1,340 instructions and 9,152 new audited roots.
+  Preserve full-int divide then word truncation, wrapped neighbor additions,
+  query order, low-byte gate, wrapped products then signed maximum and north/south
+  bit-0x800 polarity. Actual healthy base depth nests into final pixels; map lookup,
+  type factors/global construction and zero tile dimensions remain supplied.
+  Other base/status/ramp branches and runtime integration remain open. New helper
+  stays unwired pending stock metadata/model/neutral fields and full child nesting.
 
 - UNIT_SURFACE_1006.md adds 5,602 fresh final-wrapper/flag/house/pixel results
   and both replays, 23 complete ranges / 1,741 instructions, 5,602 new audited

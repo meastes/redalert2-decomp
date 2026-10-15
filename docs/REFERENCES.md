@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 Foot-depth checkpoint: [FOOT_DEPTH_1006.md](FOOT_DEPTH_1006.md)
+consults pinned recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/TechnoType
+headers as depth/gradient leads. Exact base slots, complete predicates, direction
+initializer and 5,952 fresh comparisons establish wrapped arithmetic and query
+order, including healthy actual base/final-surface nesting. YR ZFudge names are
+unverified leads. Map/type construction and runtime integration remain open.
+No upstream/header/generated or lifted code was incorporated.
+
 October 15 final-surface checkpoint: [UNIT_SURFACE_1006.md](UNIT_SURFACE_1006.md)
 revisits pinned recomp `docs/voxels.md`/LICENSE and YRpp Techno/Surface headers.
 The staging-to-world/house/disguise chain is the hypothesis. Exact base complete

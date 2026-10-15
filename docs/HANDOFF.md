@@ -1,4 +1,42 @@
-# Handoff — ordinary final Unit surface wrapper and nested pixels verified
+# Handoff — ordinary Foot depth/gradient and nested final pixels verified
+
+October 15, 2026, after `06c2c8c`. [FOOT_DEPTH_1006.md](FOOT_DEPTH_1006.md)
+adds **5,952 fresh original/native results**, both normal/ASan/UBSan replays,
+20 complete ranges / 1,340 instructions and 9,152 new audited roots. Complete
+Foot wrappers, five cell predicates, actual coordinates/type/Drive/cell leaves
+and direction initialization execute. 320 healthy actual base-depth calls include
+192 final-surface cases / 751 RGB565 spans. Map lookup/records, type factors,
+globals and zero tile dimensions remain supplied. General base/ramp/status,
+map/type construction, ownership and whole-frame parity remain open.
+
+Preserve signed division before word truncation, wrapped neighbors/products/final
+sum, signed maximum, low-byte gate and repeated query order. North/south flags
+require bit 0x800 set; west/east require it clear. Differential evidence caught
+and corrected a native north-neighbor polarity error. The healthy base trace is
+suppressed internally for numeric comparison; original execution/write/caller
+guards remain. Native missing-required-current-cell refusals are safety guards.
+
+Receipts: `private/unit-draw-1006/foot-depth-v1/`, both replays and actual SDL.
+Exact `e6418111...` engine and reported no-CD provenance are retained. Builds,
+**262 distinct Python tests**, **8 normal / 7 sanitizer CTest checks** and audits
+pass. SDL retains 79 samples / 78 updates, 22 occluded samples / 150 maximum
+hidden pixels, no trails, bypass, clipping and camera return. New helper and
+earlier caller/voxel/final-surface helpers remain unwired; this is unchanged
+native integration evidence. Fresh driver/original/native: 20.284/19.467/0.072 s;
+SDL 3.33 s. Other timings and failed attempts are in the note/private checkpoint;
+build and failed-attempt elapsed measurements are unavailable. No game repair,
+Windows/source-install/system changes, workers or cache infrastructure occurred.
+
+**Continue the same healthy Rhino drawing delivery.** Verify exact base stock
+depth/split metadata defaults and type/model/neutral-field associations, including
+type `+0xBAE`, then nest caller/cache/raster/staging/surface children before runtime
+wiring. Moving/turning past scenery and changing current-cell light remains the
+observable scenario. Full construction/ownership, decorations, outer scheduling,
+camera/fog/UI and frame parity remain open. Full base RA2/YR remains active and
+incomplete; this is locally verified, not independently accepted or a new gameplay
+milestone.
+
+# Earlier handoff — ordinary final Unit surface wrapper and nested pixels verified
 
 October 15, 2026, after `c0746b5`. [UNIT_SURFACE_1006.md](UNIT_SURFACE_1006.md)
 adds **5,602 fresh original/native results**, normal/ASan/UBSan replays,

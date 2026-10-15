@@ -37,7 +37,11 @@ remain supplied; caller/runtime integration is still open.
 [Final Unit surface wrapper](docs/UNIT_SURFACE_1006.md) adds 5,602 fresh
 original/native results and both replays, including actual house selection,
 healthy layer dispatch and complete ordinary final surface/RGB565 pixels.
-Depth/gradient and field construction remain supplied; the helper is unwired.
+Field construction remains supplied; the helper is unwired.
+[Foot depth and gradient](docs/FOOT_DEPTH_1006.md) add 5,952 fresh exact-patched
+results and both replays, with all five complete cell predicates and actual
+healthy base depth nested into final surface pixels. Stock field/map association
+and runtime wiring remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
