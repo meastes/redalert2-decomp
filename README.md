@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Decoded overlay map loading](docs/OVERLAY_LOADING_1006.md) adds 1,111 fresh
+exact-engine results and both replays. The complete reader verifies registry-slot
+selection, full-map permission, type-before-data order and special data restoration.
+The tracked private-fixture tool reproduces the owned decoded input. Parsing,
+image availability and temporary Overlay placement effects remain supplied; the
+helper is unwired. Terrain-aware crossing/cliff integration remains incomplete.
+
 [Overlay registry and INI inputs](docs/OVERLAY_TYPES_1006.md) add 1,349 fresh
 exact-engine results: selected constructor defaults, duplicate/none resolution,
 list ordering and overlay INI decisions. The complete list parent also executes

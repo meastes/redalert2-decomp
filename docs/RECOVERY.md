@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[OVERLAY_LOADING_1006.md](OVERLAY_LOADING_1006.md) verifies the complete decoded
+map reader with actual full-map permission, lookup, resident image getter, buffer
+dimensions and empty cleanup: 1,111 fresh results and both replays. Preserve
+registry-slot bytes, Y-major types before data, EOF defaults and four special data
+restorations even after allocation failure. Original parsing, image availability
+and temporary Overlay construction/placement effects remain supplied. The tracked
+fixture tool reproduces owned inputs. Helper remains unwired; no runtime depth or
+whole-frame claim follows.
+
 [OVERLAY_CELLS_1006.md](OVERLAY_CELLS_1006.md) verifies 6,795 fresh results and
 both replays: complete resource classifier, argument-zero resource update and
 no-occupant overlay passability, plus complete Cell recalculation nesting actual

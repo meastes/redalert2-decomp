@@ -36,6 +36,17 @@ docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md,
 docs/LAND_CHARACTERISTICS_1006.md, docs/RESIDENT_MAP_1006.md and docs/HANDOFF.md
 before continuing. Also read docs/OVERLAY_CELLS_1006.md.
 Also read docs/OVERLAY_TYPES_1006.md.
+Also read docs/OVERLAY_LOADING_1006.md.
+
+- OVERLAY_LOADING_1006.md adds 1,111 fresh decoded reader/full-map permission
+  results and both replays; nine complete ranges / 491 inspected instructions.
+  Preserve registry-slot bytes, types-before-data/Y-major order, image-before-
+  crate/permission queries, EOF defaults and four special saved-data restorations
+  even after failed allocation. The tracked tool reproduces manifest-checked
+  owned fixtures. Decoding, availability and temporary constructor/placement
+  effects remain supplied; constructor inspection is not execution. Helper is
+  unwired. Continue actual Overlay/Object placement and overlay-bearing parent
+  effects before Foot/world/SDL crossing/cliff acceptance. No workers requested.
 
 - OVERLAY_TYPES_1006.md adds 1,349 fresh constructor/resolver/list/INI results
   and both replays, five actual complete roots / 374 inspected instructions.
