@@ -69,6 +69,11 @@ original/native results and both replays, including actual stock initialization
 followed by the complete Techno wrapper. The tested stock barrel settles at
 facing 14336; the current flat-barrel presentation remains approximate pending
 the nonneutral pose/cache path. Base placement/map/house effects remain supplied.
+[Nonneutral barrel pose and cache decisions](docs/UNIT_BARREL_1006.md) now add
+5,379 fresh complete-root results and both replays, superseding that pending pose
+boundary. Stock pitch, every pitch bin and independent part-cache states match.
+The drawing helper remains unwired; pitch-driven cache invalidation and complete
+child integration remain open. Runtime still uses the earlier flat barrel pose.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

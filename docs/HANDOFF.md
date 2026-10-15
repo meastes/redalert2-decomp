@@ -1,4 +1,50 @@
-# Handoff — stock FireAngle and complete Techno placement wrapper verified
+# Handoff — nonneutral barrel pose and part-cache decisions verified
+
+October 15, 2026, after `812e463`. [UNIT_BARREL_1006.md](UNIT_BARREL_1006.md)
+adds **5,379 fresh original/native results** and both normal/ASan/UBSan replays.
+The complete Unit voxel root accepts nonneutral barrel facing and independent
+hot/empty turret/barrel states. Every event/argument/raw matrix word matches,
+including stock settled 14336 over all body/turret bin pairs. Thirty complete
+ranges / 2,396 instructions and barrel operands are pinned with an execution
+allowlist. The native helper remains unwired; runtime still uses flat barrel pose.
+
+Preserve 32-bin quantization, subtract-eight/negated float32 angle, table X/Z
+rotation before camera multiplication and warm-image untransformed body-matrix
+copies. The tested key contains no pitch. Do not invent pitch cache identity or
+claim pitch-driven invalidation/lifecycle from this caller. Steady supplied pitch,
+flat/zero-offset pivot, camera/ramp-zero and dirty initialization remain fixture
+inputs. Visibility/map/height/status/brightness/final drawing remain services.
+Complete original raster/staging/shadow/final-pixel nesting is the next work.
+
+Receipts: `private/unit-draw-1006/barrel-v1/`, both replays; actual SDL diagnostics
+at `private/unit-draw-1006/barrel-crossing-sdl/`. Earlier neutral `voxel-root-v1/`
+remains historical; its 3,200 scenarios were freshly executed on changed sources.
+There are 5,379 root audits, 20,353 supplied writes, 3,669 actual barrel Facing/
+rotation/build calls and 1,710 warm-copy branches. No original instruction patch.
+Builds, **305 Python tests**, **9 normal / 8 sanitizer CTest checks** and source/
+diff/link audits pass. Actual unchanged SDL retains 79 samples / 78 updates,
+22 occluded samples / maximum 150 hidden pixels, no trails, bypass, clipping
+and pan return. It does not execute the new helper or prove original frame parity.
+
+Exact e6418111... identity and reported no-CD provenance remain. Placement
+checkpoint was committed `812e463`; its worktree was clean before this extension.
+Sanitizer build 4.42 s; normal build elapsed unavailable. Fresh external/driver/
+original/native: 71.42/71.198/70.610/0.151 s. Two preliminary allowlist stops led
+to complete inspection of inherited conversion/height helpers before execution
+was allowed; a missing PATH cmake launch used the bundled path on retry. No
+native numeric mismatch, compilation failure or game-playtest repair. No Windows
+transfer/task, source/system changes, workers or cache infrastructure. Private
+accounting records close/replay/check/SDL times; inherited delivery time unavailable.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Combine
+actual Foot/base depth with established caller/cache/raster/staging/shadow/final-
+surface children before runtime wiring. Actor construction/ownership, outer
+placement, pitch lifecycle/invalidation, decorations, scheduling, camera/fog/UI
+and whole-frame parity remain open. Full base RA2 then YR stays active/incomplete.
+This is locally verified recovery, not independent acceptance or a new observable
+milestone.
+
+# Earlier handoff — stock FireAngle and complete Techno placement wrapper verified
 
 October 15, 2026, after `69e277a`. [UNIT_PLACEMENT_1006.md](UNIT_PLACEMENT_1006.md)
 adds **1,588 fresh original/native results** and both normal/ASan/UBSan replays.

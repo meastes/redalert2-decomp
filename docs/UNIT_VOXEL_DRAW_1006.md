@@ -1,5 +1,11 @@
 # Supplied RA2 1.006 healthy Unit voxel drawing caller
 
+[UNIT_BARREL_1006.md](UNIT_BARREL_1006.md) extends this neutral checkpoint with
+nonneutral barrel inputs and independent hot/empty part caches: 5,379 fresh results
+and both replays, including newly executed instances of all 3,200 scenarios below.
+Earlier receipts retain their source identities and recorded neutral domain.
+Cache invalidation, final drawing children and runtime wiring remain open.
+
 October 15, 2026, after `d1c9d9a`. **3,200 fresh original/native results** and
 normal/ASan/UBSan replays pass. The complete original Unit voxel root executes
 on a bounded healthy branch with actual Drive poses, Facing, matrix helpers,

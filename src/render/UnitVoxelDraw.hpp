@@ -8,7 +8,7 @@ struct UnitVoxelDrawInputs {
     PixelRect clip{};
     PixelRect emptyDirty{}; // Supplied initialized staging template.
     int brightness=0,animationFrame=0,bodyFrames=1;
-    std::uint16_t bodyHeading=0,turretHeading=0;
+    std::uint16_t bodyHeading=0,turretHeading=0,barrelHeading=16384;
     // Raw global +0x839A58 gate: zero seeds -1; nonzero seeds zero.
     std::uint8_t keyGate=1;
     bool barrelModel=true,turretCacheHasEntries=false;
@@ -43,7 +43,7 @@ struct UnitVoxelDrawServices {
 };
 using UnitVoxelStore=std::function<void(char,int)>;
 // Complete Unit voxel root's healthy flat Track/single-turret/zero-offset path.
-// Neutral barrel pitch, original type visible, height zero, no status/alternate
+// Supplied barrel facing, original type visible, height zero, no status/alternate
 // body/add-14/bridge/clip-height branches. Services do not imply actor ownership,
 // original surfaces, compressed pool, startup globals or raster pixel parity.
 void drawHealthyUnitVoxel(const RasterData&,const UnitVoxelDrawInputs&,

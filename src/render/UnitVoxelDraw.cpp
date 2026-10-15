@@ -7,6 +7,18 @@
 namespace ra2 {
 namespace {
 void emit(const UnitVoxelStore& s,char event,int value){if(s)s(event,value);}
+Matrix applyBarrelPitch(const RasterData& data,Matrix pose,std::uint16_t heading) {
+    // The ordinary flat/zero-offset branch pivots around the turret matrix's
+    // zero translation. Original 0x590880 rotates columns X/Z, unlike the
+    // body/turret rotation of columns X/Y. Keep the float32 angle store.
+    const float angle=float(-((voxelHeading(heading)-8)*data.headingStep));
+    const double c=tableCosine(data,angle),s=tableSine(data,angle);
+    for(int row=0;row<3;++row) {
+        const int x=row*4,z=x+2;const double a=pose[x],b=pose[z];
+        pose[x]=float(a*c-b*s);pose[z]=float(a*s+b*c);
+    }
+    return pose;
+}
 }
 void drawHealthyUnitVoxel(const RasterData& data,const UnitVoxelDrawInputs& in,
                           UnitVoxelDrawState& state,const UnitVoxelDrawServices& s,
@@ -47,7 +59,7 @@ void drawHealthyUnitVoxel(const RasterData& data,const UnitVoxelDrawInputs& in,
     } else {
         const auto pose=voxelTurretMatrix(data,in.bodyHeading,in.turretHeading);
         turretPose=voxelMultiply(in.camera,pose);
-        barrelPose=turretPose; // Neutral pitch and zero offset, flat body only.
+        barrelPose=voxelMultiply(in.camera,applyBarrelPitch(data,pose,in.barrelHeading));
     }
     s.multipleTurretQuery();
     if(!barrelAfterTurret(in.turretHeading)&&in.barrelModel)

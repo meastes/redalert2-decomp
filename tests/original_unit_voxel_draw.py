@@ -8,7 +8,7 @@ brightness are bounded services. No raster pixels or actual pool execute here.
 import struct
 from original_presentation import PresentationOracle,STACK
 from original_foot_lit import words,ints,signed,ret
-from verify_unit_voxel_draw import verify
+from verify_unit_voxel_draw import verify,RANGES,TAILS
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_ECX,UC_X86_REG_ESP
 ARENA=0x2300000;UNIT=ARENA;TYPE=ARENA+0x1000;LOCO=ARENA+0x2000
@@ -16,10 +16,13 @@ VT=ARENA+0x3000;SVT=ARENA+0x4000;STAGE=ARENA+0x4100;WORLD=ARENA+0x4200
 HVA=ARENA+0x5000;CELL=ARENA+0x6000;ENTRY=ARENA+0x7000
 BOUNDS=ARENA+0xf000;FILL=ARENA+0xf010
 SURFACE=0x83995c;DIRTY=0xad0490
+SERVICES={0x6d8ce0,BOUNDS,0x6d1d00,0x6d79d0,0x41b390,0x6ff3e0,
+          0x5d4810,0x548000,0x4cce70,0x6d21e0,FILL}
 class UnitVoxelDrawOracle(PresentationOracle):
     def __init__(self,exe):
         verify(exe.read_bytes());super().__init__(exe,allow_patched=True);self.u.mem_map(ARENA,0x20000)
         self.active=False;self.host_writes=0
+        self.pitch_rotations=0;self.barrel_facing_reads=0;self.pose_builds=0;self.warm_pose_copies=0
         self.u.hook_add(UC_HOOK_CODE,self.service)
     def va(self,a):return a
     def write(self,p,data):
@@ -32,7 +35,12 @@ class UnitVoxelDrawOracle(PresentationOracle):
         return p-TYPE
     def service(self,u,a,n,ctx):
         if not self.active:return
+        assert a in SERVICES or any(p<=a<p+size for p,size in {**RANGES,**TAILS}.items()),f'Unexpected Unit voxel execution {a:#x}'
         sp=u.reg_read(UC_X86_REG_ESP);ecx=u.reg_read(UC_X86_REG_ECX)
+        if a==0x590880:self.pitch_rotations+=1
+        if a==0x4b8be0 and ecx==UNIT+0x2c8:self.barrel_facing_reads+=1
+        if a==0x6ffbf8:self.pose_builds+=1
+        if a==0x6ffbd2:self.warm_pose_copies+=1
         arg=lambda i:words(u,sp+4+4*i,1)[0]
         if a==0x6d8ce0:
             assert ecx==UNIT and arg(0)==0x2468;self.event('visible');ret(u,4,1)
@@ -82,15 +90,19 @@ class UnitVoxelDrawOracle(PresentationOracle):
         elif a==FILL:
             assert ecx==STAGE and arg(1)==0;self.event('fill',*ints(u,arg(0),4));ret(u,8)
     def draw(self,values):
+        pitched=len(values)==21
+        pitch=values[-1] if pitched else 16384
+        if pitched:values=values[:-1]
         body,turret,frame,frames,key_gate,warm,barrel,x,y,bx,by,bw,bh,brightness,self.brightness_result,self.predicate,camera,*self.coords=values
-        assert frames>0 and warm in (0,1) and barrel in (0,1) and len(self.coords)==3
+        assert frames>0 and warm in (range(4) if pitched else range(2)) and barrel in (0,1) and len(self.coords)==3
+        warm_mask=warm if pitched else (3 if warm else 0)
         self.u.mem_write(ARENA,bytes(0x20000));self.u.mem_write(VT,bytes(self.u.mem_read(0x7addf8,0x600)))
         for p,v in [(UNIT,VT),(UNIT+0x564,LOCO+4),(UNIT+0x5ac,TYPE),(LOCO+4,0x7a04cc),(LOCO+12,UNIT),
                     (TYPE+0xb0,1),(TYPE+0xb4,HVA),(TYPE+0xb8,2),(TYPE+0xbc,HVA),(HVA+8,frames),
                     (TYPE+0xc0,3 if barrel else 0),(TYPE+0xc4,HVA if barrel else 0),
                     (TYPE+0x5a4,1),(UNIT+0x430,frame),(0xa35db4,0x2468),
                     (SURFACE,WORLD),(0xad0604,STAGE),(STAGE,SVT),(SVT+0x78,BOUNDS),(SVT+0x14,FILL)]:self.put(p,v)
-        for off,heading in ((0x2e0,body),(0x2f8,turret),(0x2c8,16384)):
+        for off,heading in ((0x2e0,body),(0x2f8,turret),(0x2c8,pitch)):
             self.put(UNIT+off,heading);self.put(UNIT+off+4,heading)
         self.u.mem_write(TYPE+0xaab,b'\1');self.u.mem_write(0x839a58,bytes([key_gate]));self.bounds=[0,0,256,256]
         self.u.mem_write(UNIT+0x88,struct.pack('<3i',*self.coords))
@@ -105,8 +117,9 @@ class UnitVoxelDrawOracle(PresentationOracle):
         key=((((body>>10)+1)>>1)&31)<<5
         remainder=frame%frames if frame>=0 else -((-frame)%frames);key|=remainder&31
         turret_key=(key&0xffffffe0)|((((turret>>10)+1)>>1)&31);turret_key&=0xfffffc1f
-        for off,entry in ((0x228,ENTRY),(0x250,ENTRY+0x100)):
-            self.put(TYPE+off+4,warm);self.put(TYPE+off+0x10,entry if warm else 0)
+        for off,entry,bit in ((0x228,ENTRY,1),(0x250,ENTRY+0x100,2)):
+            hot=bool(warm_mask&bit)
+            self.put(TYPE+off+4,hot);self.put(TYPE+off+0x10,entry if hot else 0)
             self.put(entry,turret_key);self.put(entry+4,1)
         self.put(0xb2b624,0);self.events=[];self.lit_count=0
         before=bytes(self.u.mem_read(ARENA,0x20000))

@@ -26,13 +26,13 @@ def validate(e,r,f,current):
     if e.get('executable_sha256')!=PATCHED_EXPECTED or e.get('profile')!='supplied-ra2-1006':raise ValueError('Unit voxel engine/profile differs')
     if e['evidence'].get('identities')!=current:raise ValueError('Unit voxel source/data/inspection identity differs')
     if not(len(e['commands'])==len(e['expected'])==len(e['labels'])):raise ValueError('Unit voxel counts differ')
-    if any(c.split()[0]!='V' for c in e['commands']):raise ValueError('Unknown Unit voxel command')
+    if any(c.split()[0] not in ('V','B') for c in e['commands']):raise ValueError('Unknown Unit voxel command')
 def generate(exe):
     from original_unit_voxel_draw import UnitVoxelDrawOracle
     oracle=UnitVoxelDrawOracle(exe);rng=random.Random(0x52413239)
     commands=[];expected=[];labels=[];groups={}
     def save(group,v):
-        commands.append('V '+' '.join(map(str,v)));expected.append(list(map(str,oracle.draw(v))))
+        commands.append(('B ' if len(v)==21 else 'V ')+' '.join(map(str,v)));expected.append(list(map(str,oracle.draw(v))))
         labels.append(group);groups[group]=groups.get(group,0)+1
     for body,turret,warm in itertools.product(range(32),range(32),range(2)):
         save('complete_root_actual_Drive_Foot_matrix_and_cold_warm_part_order',
@@ -50,8 +50,27 @@ def generate(exe):
               rng.choice([0,1,2,127,255]),rng.randrange(2),rng.randrange(2),
               *[rng.choice(edges) for _ in range(8)],rng.choice([0,1,2,255,256,257]),rng.randrange(2),
               *[rng.choice(edges) for _ in range(3)]])
+    # Steady original-facing inputs: stock placement's three sampled angles
+    # quantize to neutral, neutral and bin 7. These are not firing/timer recovery.
+    for body,turret in itertools.product(range(32),range(32)):
+        save('stock_settled_barrel_all_body_turret_bins_cold',
+             [body*2048,turret*2048,0,1,1,0,1,200,100,0,0,400,300,1312,1400,
+              (body+turret)%2,body%2,1000,2000,416,14336])
+    for pitch,warm,barrel,gate,camera in itertools.product(range(32),range(4),range(2),(0,1),range(2)):
+        save('all_pitch_bins_independent_hot_empty_parts_missing_barrel_and_bypass',
+             [(pitch*7%32)*2048,(pitch*11%32)*2048,0,1,gate,warm,barrel,
+              200,100,0,0,400,300,1312,1400,pitch%2,camera,1000,2000,416,pitch*2048])
+    for n,heading in enumerate(headings):
+        save('pitch_quantization_ties_wrap_and_intermediate_stock_sample',
+             [headings[n],headings[(n*13)%len(headings)],0,1,1,0,1,200,100,
+              0,0,400,300,1312,1400,0,n%2,1000,2000,416,heading])
+    for pitch in (16384,15360,14336):
+        save('stock_placement_pitch_samples_supplied_to_complete_drawing_root',
+             [0,8192,0,1,1,0,1,200,100,0,0,400,300,1312,1400,0,1,1000,2000,416,pitch])
     return commands,expected,labels,{'groups':groups,'audited_roots':oracle.audit_calls,
-                                  'guarded_supplied_writes':oracle.host_writes,'seed':0x52413239}
+        'guarded_supplied_writes':oracle.host_writes,'actual_pitch_rotation_calls':oracle.pitch_rotations,
+        'actual_barrel_Facing_calls':oracle.barrel_facing_reads,'actual_pose_builds':oracle.pose_builds,
+        'actual_warm_pose_copies':oracle.warm_pose_copies,'seed':0x52413239}
 def native(path,raster,commands):
     proc=subprocess.run([str(path),str(raster)],input='\n'.join(commands)+'\n',text=True,capture_output=True,check=True)
     return [line.split() for line in proc.stdout.splitlines()]
@@ -82,7 +101,7 @@ def main():
             'native_sha256':runner,'cases':len(commands),'evidence_mode':'cached-original-replay' if a.expectations else 'fresh-original',
             'original_instructions_executed':not bool(a.expectations),'original_instructions_modified':False,
             'native_comparison_seconds':elapsed,'original_generation_seconds':generation,'elapsed_seconds':time.monotonic()-start,
-            'scope':current['inspection']['scope']+' Complete root stack/return/callee-saved and arena/image-write guards. Cache prechecks use hot matching entries or empty counts; no cold-search/nonempty indexes. Foot forwards into supplied final Techno children. Pose key gate at 0x839A58 is a raw input, not recovered startup/global ownership.'}
+            'scope':current['inspection']['scope']+' Complete root stack/return/callee-saved, execution allowlist and arena/image-write guards. Cache prechecks use independently hot matching entries or empty counts; no cold-search/nonempty indexes. Foot forwards into supplied final Techno children. Pose key gate at 0x839A58 is a raw input, not recovered startup/global ownership.'}
     if not a.expectations:
         source=out/'expected.json';write_report(a.exe,source,{'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
                      'commands':commands,'expected':expected,'labels':labels,'evidence':result});fingerprint=hash_file(source)

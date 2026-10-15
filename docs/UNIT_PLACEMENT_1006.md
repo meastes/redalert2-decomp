@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 FireAngle and ordinary Techno placement
 
+[UNIT_BARREL_1006.md](UNIT_BARREL_1006.md) now verifies the nonneutral pose/cache
+prerequisite exposed below, including stock settled pitch and independent part
+cache states. Placement-to-drawing lifecycle/invalidation and runtime integration
+remain open. The earlier pending-pose statements retain this checkpoint's scope.
+
 October 15, 2026, after `69e277a`. **1,588 fresh original/native comparisons**
 and normal/ASan/UBSan replays pass. The complete Techno placement wrapper now
 executes with actual Facing/type/kind children. Its stock case joins scoped
