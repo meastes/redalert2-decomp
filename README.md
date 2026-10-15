@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Wall connections and update](docs/MAP_WALL_UPDATE_1006.md) add 4,640 fresh
+exact-engine results and both replays. Actual connection/damage-removal decisions,
+shared five-Cell update order and passability-dependent map notifications now have
+a readable native projection. Image bounds/queues/lookup/Cell recalculation remain
+services; wall placement/constructor/reader nesting and runtime are pending.
+The same terrain-aware crossing/cliff capability remains incomplete.
+
 [Loaded wall placement](docs/OVERLAY_WALL_PLACEMENT_1006.md) adds 2,000 fresh
 exact-engine results and both replays: wall write order, loaded permission,
 owner assignment and eight wrapped neighbor increments. The wall connection/
