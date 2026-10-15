@@ -23,9 +23,19 @@ docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
 docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
 docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
-docs/VOXEL_PART_STAGING_1006.md and docs/HANDOFF.md
+docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md and docs/HANDOFF.md
 before continuing.
 
+- VOXEL_SNAPSHOT_1006.md adds 584 fresh row/pool/cached-part results and both
+  replays, eleven complete ranges / 1,108 instructions. Preserve inclusive
+  zero-run lookahead before the 255 cap and supply two readable padding bytes;
+  the final skip can exceed width by one. Pool failures retain header/earlier
+  rows/cursor. Cached zero flags select Convert +0xD0, clear bit 0x10, preserve
+  clipped-left skips, dirty union and +0x2C4-before-+0x2C0. Native header pointers
+  are pool-relative offsets. Stock fixtures execute successive raster/snapshot/
+  cached roots, not their Foot/cache parent. Helpers remain unwired; nest that
+  parent next, then depth/shadow/final integration. Pool allocation/eviction/
+  ownership/lifecycle and whole-frame parity remain open.
 - VOXEL_PART_STAGING_1006.md adds 242 fresh actual raster/byte-converter/staging
   results and both replays. Ordinary cache parent clears caller 0x2800 bits, so
   part selector flags are zero and select byte Convert +0x0C; final world flags

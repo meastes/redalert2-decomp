@@ -1,5 +1,15 @@
 # Public reference workflow
 
+October 15 compressed snapshot checkpoint: [VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` cache-hit/staging chain and LICENSE, and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, `TechnoClass.h`/`Surface.h`,
+as leads for a distinct compressed cache-hit copy. Exact base complete ranges,
+actual selector/span dispatch and 584 fresh comparisons verify row lookahead,
+partial pool failure and actual cached pixels. Native pointer/storage ownership
+is supplied; no reference/header/generated code was incorporated. Foot/cache
+parent nesting and runtime/whole-frame integration remain open.
+
 October 15 part-staging join: [VOXEL_PART_STAGING_1006.md](VOXEL_PART_STAGING_1006.md)
 reuses pinned recomp voxel staging/final-copy docs/LICENSE and YRpp Techno/Surface
 leads. Exact base cache-parent inspection distinguishes zero staging flags from
