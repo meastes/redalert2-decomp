@@ -8,6 +8,16 @@
 #include <limits>
 
 namespace ra2 {
+std::uint8_t iniBooleanValue(std::string_view value,std::uint8_t fallback) {
+    if(value.empty())return fallback;
+    auto first=static_cast<unsigned char>(value.front());
+    if(first>='a'&&first<='z')first-=32;
+    switch(first) {
+        case '0':case 'F':case 'N':return 0;
+        case '1':case 'T':case 'Y':return 1;
+        default:return fallback;
+    }
+}
 static std::string trim(std::string s) {
     auto a=s.find_first_not_of(" \t\r\n");if(a==std::string::npos) return {};
     return s.substr(a,s.find_last_not_of(" \t\r\n")-a+1);
@@ -32,6 +42,9 @@ int Ini::integer(const std::string& s,const std::string& k,int fallback) const {
 double Ini::number(const std::string& s,const std::string& k,double fallback) const {
     const auto v=get(s,k);const auto n=v.empty()?fallback:std::stod(v);
     if(!std::isfinite(n)) throw std::runtime_error("Non-finite INI value");return n;
+}
+std::uint8_t Ini::boolean(const std::string& s,const std::string& k,std::uint8_t fallback) const {
+    return iniBooleanValue(get(s,k),fallback);
 }
 std::vector<int> integers(const std::string& text) {
     std::vector<int> out;std::istringstream in(text);std::string s;while(std::getline(in,s,',')) out.push_back(std::stoi(s));return out;

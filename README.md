@@ -20,6 +20,12 @@ now add 20,442 fresh original/native cases and both replays, with actual nested
 owner/alliance/cell decisions and the original drawing-timer branch. The caller
 has a fresh 9,167-case regression after that change. Full stock construction,
 voxel child dispatch and runtime wiring remain open.
+[Selected HTNK metadata and boolean values](docs/UNIT_METADATA_1006.md) add
+9,138 fresh original/native results and both replays. The base type field formerly
+called `simpleDeployer` is verified as **Harvester**. The native asset loader now
+uses original first-byte boolean decisions and guards the ordinary voxel/turret
+profile. The affected caller/type regressions have fresh source-matched receipts;
+full type construction and voxel child dispatch remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
@@ -373,6 +379,7 @@ injected SDL events. They also check unsupported scenery profiles and export gua
 ./test.command --data-dir "$PWD/private/official-1006-probe"
 build/native/ra2-inspect private/official-1006-probe mp03t4.map build/preview.ppm
 build/native/presentation-check private/official-1006-probe build/presentation
+build/tools-env/bin/python tests/check_unit_metadata_assets.py --data-dir private/official-1006-probe
 # Milestone 20 moving scenery crossing (native integration; private diagnostics):
 build/native/crossing-check private/official-1006-probe private/crossing-headless
 build/native/redalert2-native --data-dir private/official-1006-probe \

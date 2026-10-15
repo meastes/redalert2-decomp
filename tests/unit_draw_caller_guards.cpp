@@ -12,8 +12,8 @@ int main(){try{
     }
     for(int profile=0;profile<4;++profile){
         OrdinaryUnitDrawInputs a;
-        if(profile==0)a.type.simpleDeployer=1;
-        if(profile==1)a.alternate.simpleDeployer=255;
+        if(profile==0)a.type.harvester=1;
+        if(profile==1)a.alternate.harvester=255;
         if(profile==2)a.bridge=1;
         if(profile==3)a.flagHouse=0;
         UnitDrawResource resource{};OrdinaryUnitDrawServices s;

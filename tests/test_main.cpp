@@ -2,6 +2,7 @@
 #include "assets/Archive.hpp"
 #include "assets/ArchiveSequence.hpp"
 #include "assets/Formats.hpp"
+#include "assets/UnitTypeMetadata.hpp"
 #include "assets/GameAssets.hpp"
 #include "assets/MovementData.hpp"
 #include "render/Lighting.hpp"
@@ -33,6 +34,19 @@ static void put32(Bytes& b,std::size_t p,std::uint32_t v){for(int i=0;i<4;++i)b.
 static void putFloat(Bytes& b,std::size_t p,float f){put32(b,p,std::bit_cast<std::uint32_t>(f));}
 int main() {
  try {
+    const UnitTypeMetadata ordinary{0,1,1,0,0};
+    requireOrdinaryRhinoMetadata(ordinary);
+    for(int field=0;field<5;++field) {
+        auto unsupported=ordinary;
+        std::uint8_t* flags[]={&unsupported.harvester,&unsupported.voxel,&unsupported.turret,
+                               &unsupported.hunterSeeker,&unsupported.balloonHover};
+        *flags[field]=(field==1||field==2)?0:255;
+        rejects([&]{requireOrdinaryRhinoMetadata(unsupported);},"Unsupported drawing type metadata is refused");
+    }
+    const auto type=readUnitTypeMetadata(Ini("[HTNK]\nTurret=Totally\nHarvester=Nonsense\n"),Ini("[HTNK]\nVoxel=Yarbitrary\n"),"HTNK");
+    require(type.harvester==0&&type.voxel==1&&type.turret==1,"Rhino metadata uses recovered first-byte boolean decisions");
+    const auto defaults=readUnitTypeMetadata(Ini("[HTNK]\nTurret=unknown\n"),Ini(""),"HTNK",{0,255,127,0,0});
+    require(defaults.voxel==255&&defaults.turret==127,"Missing or unknown metadata preserves its default byte");
     const auto point=terrainCellPoint({-255,-257,2147483647});
     require(point.x==0&&point.y==-1,"Terrain cell conversion divides signed coordinates toward zero before word truncation");
     require(terrainCellPoint({8388608,-8388864,0})==TerrainCellPoint{-32768,32767},"Terrain cell coordinates wrap at sixteen bits");

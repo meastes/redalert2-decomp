@@ -14,7 +14,7 @@ using UnitDrawTrace=std::function<void(char,int)>;
 bool registerUnitScreen(UnitScreenRegistry&,int actor,PixelPoint,PixelPoint origin,
                         int width,int height,const UnitDrawTrace& trace={});
 struct UnitDrawResource {std::uint8_t flags=0;std::uint32_t shape=0;};
-struct UnitDrawType {std::uint8_t simpleDeployer=0,voxel=1;bool voxelModel=true;};
+struct UnitDrawType {std::uint8_t harvester=0,voxel=1;bool voxelModel=true;};
 struct OrdinaryUnitDrawInputs {
     int actor=0;Coord coordinates{};
     std::int8_t screenOffset=0,secondaryIndex=-1;
@@ -36,7 +36,7 @@ struct OrdinaryUnitDrawServices {
     std::function<void(PixelPoint,PixelRect)> footDecoration;
     std::function<void()> timerDecoration;
 };
-// Complete Unit DrawIt caller in the ordinary nondeployer/nonbridge/no-flag/
+// Complete Unit DrawIt caller in the ordinary nonharvester/nonbridge/no-flag/
 // domain. Final draws, visibility/type predicates, ground, timer decoration and
 // lighting storage remain explicit services. This is not complete Unit rendering.
 void drawOrdinaryUnitCaller(UnitDrawResource&,const OrdinaryUnitDrawInputs&,
