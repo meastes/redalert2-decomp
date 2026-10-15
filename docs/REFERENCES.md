@@ -1,5 +1,12 @@
 # Public reference workflow
 
+October 15 split-surface checkpoint: [UNIT_SURFACE_SPLIT_1006.md](UNIT_SURFACE_SPLIT_1006.md)
+uses the same pinned recomp voxel/final-draw docs/LICENSE and YRpp type/Techno/
+Surface leads. Exact base root/getter/descriptors and 3,264 fresh results verify
+the nonzero bridge-size selection and split gradients, including actual pixels.
+Contact kind/depth/construction remain supplied; no reference/generated code was
+adopted. Whole actor/runtime/frame work remains open.
+
 October 15 draw-metadata checkpoint: [UNIT_DRAW_METADATA_1006.md](UNIT_DRAW_METADATA_1006.md)
 revisits pinned recomp voxel docs/LICENSE and YRpp TechnoType/UnitType fields.
 Exact base strings/call/store/default blocks verify ZFudge and bridge-size names;

@@ -1,4 +1,52 @@
-# Handoff — stock depth and bridge drawing metadata verified
+# Handoff — nonzero bridge-size selection and split final pixels verified
+
+October 15, 2026, after `212b881`. [UNIT_SURFACE_SPLIT_1006.md](UNIT_SURFACE_SPLIT_1006.md)
+adds **3,264 fresh original/native results** and both normal/ASan/UBSan replays.
+Complete final Unit root now executes with nonzero TooBigToFitUnderBridge,
+actual four-instruction first-contact getter and conditional split. 320 pixel
+cases nest 456 actual surfaces (136 gradient 0 / 320 gradient 2) and 2,563 RGB565
+spans. 512 other cases nest actual recovered cell predicates. Contact kind,
+depth values, contact/map/house/plane construction remain supplied. No complete
+stock construction, bridge gameplay, ownership or whole-frame parity is claimed.
+
+Preserve predicate low bytes, contact lookup before actor +0x494 test, kind-6/
+type +0x1357 gates and signed height>16. Upper region uses height-16, depth minus
+5 and gradient 0; bottom region uses 16 rows and gradient 2. Do not query actor
+gradient when split. Query depth and source bounds twice; preserve second depth
+return and wrapped source/destination Y. Top gradient starts at narrowed
+32768-clippedTop plus adjustment and decreases one per row, reading strict depth.
+New SDL-free wrapper reuses the unchanged zero-field final wrapper.
+
+Receipts: `private/unit-draw-1006/surface-split-v1/`, both replays and actual SDL.
+3,264 new roots / five inherited setup roots / one alpha block, 1,456 actual
+contact getters and 532 supplied-kind calls are audited. All 3,660 final-child
+invocations are either captured arguments or the 456 actual surfaces above.
+Full-plane/arena/caller/write/lock guards pass. Earlier unchanged surface/depth
+expectations replay 5,602/5,952 results on both current builds; new reports are
+`post-split-*-replay.json`. No accepted fresh receipt was overwritten.
+
+Builds, **276 distinct Python tests**, **8 normal / 7 sanitizer CTest checks**,
+source/diff/link audits and actual SDL selection/right-click crossing pass.
+SDL retains 79 samples / 78 updates, 22 occluded samples / 150 maximum hidden
+pixels, no trails, cache bypass, clipping and camera return. It verifies existing
+milestone 20 runtime; the new caller/voxel/final-surface/split helpers remain
+unwired. Exact `e6418111...` identity and reported no-CD provenance remain.
+Builds 4.76/4.77 s; fresh driver/original/native 26.382/25.840/0.063 s; SDL 2.33 s.
+Two discarded fixture attempts (hook initialization and boolean serialization)
+are documented. No native numeric/game repair, Windows/source/system changes,
+workers or cache infrastructure. Private checkpoint records closing time.
+
+**Continue the same healthy Rhino drawing delivery.** Verify required model and
+neutral actor/type associations, then combine this wrapper with actual Foot/base
+depth and established caller/cache/raster/staging/shadow children before runtime
+wiring. Stock HTNK's bridge-size flag is one; the selected branch gap is now
+covered, superseding the zero-field limitation in earlier handoffs. Moving/turning
+past scenery and changing current-cell light remains the observable scenario.
+Full construction/ownership, decorations, outer scheduling, camera/fog/UI and frame
+parity remain open. Full base RA2/YR stays active and incomplete. This is locally
+verified work, not independent acceptance or a new gameplay milestone.
+
+# Earlier handoff — stock depth and bridge drawing metadata verified
 
 October 15, 2026, after `bd59b6e`. [UNIT_DRAW_METADATA_1006.md](UNIT_DRAW_METADATA_1006.md)
 adds **3,330 fresh original/native results** and both normal/ASan/UBSan replays.
