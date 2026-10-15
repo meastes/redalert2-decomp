@@ -83,6 +83,11 @@ results and both replays with actual byte-converter selection and indexed copies
 The ordinary cache parent clears `0x2800` before the part call, selecting zero
 flags for staging. Both raster/staging buffers match; the full Unit/cache join
 and runtime wiring remain open.
+[Compressed voxel snapshots and cached staging](docs/VOXEL_SNAPSHOT_1006.md)
+add 584 fresh original/native results and both replays. Original row encoding,
+partial pool failures and the complete cached byte-copy path match, including
+actual stock raster-to-snapshot-to-cached staging pixels across all headings.
+The Foot/cache parent is not nested by these fixtures; runtime wiring remains open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

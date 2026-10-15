@@ -1,4 +1,56 @@
-# Handoff — actual part raster, byte selector and staging copy joined
+# Handoff — compressed voxel snapshots and cached staging verified
+
+October 15, 2026, after `607e25e`. [VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md)
+adds **584 fresh original/native results**, normal/ASan/UBSan replays, eleven
+complete ranges / 1,108 instructions and bounded execution allowlists. Native
+`VoxelSnapshot.*` implements row encoding/decoding, retained partial pool append
+and complete ordinary cached-part byte staging. Helpers remain unwired.
+
+Preserve inclusive zero lookahead **before** the 255-byte cap; it requires two
+readable padding bytes and can encode one extra trailing zero. Row prefixes
+include their two bytes. Pool failure retains the header/earlier rows/cursor.
+Cached zero flags select byte Convert +0xD0 (fresh uses +0x0C); clear bit 0x10,
+retain clipped-left run overshoot, dirty union and +0x2C4-before-+0x2C0. Native
+header +8 is explicitly a pool-relative offset instead of an original pointer.
+No allocation/eviction/ownership/lifetime claim follows from caller-owned storage.
+
+The 192 stock cases execute actual part/raster/staging, snapshot and cached
+wrapper/selector/compressed surface/span as successive roots, using all three
+parts/32 headings and both supplied/black converters. They do **not** execute
+the Foot/cache parent between those roots. All full pool/raster/staging hashes,
+row bytes/decodes, cursor, dirty bounds and query ordering match. Prior original
+pose matrices are identity-checked reused inputs, not newly recovered poses.
+
+Receipts: `private/unit-draw-1006/snapshot-v1/`, both replays and actual SDL
+`snapshot-crossing-sdl/`. There are 1,690 audited roots, 78 guarded allocations,
+404 snapshot calls, 352 cached wrappers/selectors/surfaces and 6,468 spans.
+Original reads stay within explicit padded sources; caller/arena/heap/capacity
+tails/locks and immutable inputs pass. Earlier 242 part/staging results replay
+on both current builds. Builds, **325 Python tests**, **10 normal / 9 sanitizer
+CTest checks** and source/diff/link audits pass. Unchanged actual SDL passes
+79 samples / 78 updates, selection/right-click, occlusion/no trails, bypass,
+clipping and pan return. This checks milestone 20, not the unwired helper/frame parity.
+
+Exact e6418111... supplied/reported no-CD identity remains. Later normal/sanitizer
+builds: 8.16/5.99 s; fresh driver/original/native: 158.077/152.216/0.103 s.
+Separate SDL elapsed, earlier turn elapsed and full inherited delivery time are
+unavailable. Private start/closing receipts label that interval. Before accepted
+generation, an unaligned inspection operand and supplied-getter allowlist entry
+were corrected; no original patch, accepted native mismatch or build/gameplay
+failure occurred. One documentation patch used a stale heading and applied no
+changes before correction. No workers/Windows/source/system change or new evidence
+caching infrastructure. This is locally verified recovery, not independent acceptance.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Next
+nest actual Foot `0x4C9880`/Drive and complete cache parent `0x6D1D00` around
+the actual staged renderer, snapshot and cached draw. Existing Foot/cache protocol
+fixtures still supply those children; replace that boundary with execution and
+full cold/warm pixel checks, retaining the original flag complement. Then join
+Unit/depth/shadow/final surfaces before runtime wiring. Full construction/ownership,
+pitch invalidation, pool lifecycle, decorations, scheduling/camera/fog/UI and
+whole-frame parity remain open. Full base RA2 then YR stays active/incomplete.
+
+# Earlier handoff — actual part raster, byte selector and staging copy joined
 
 October 15, 2026, after `237a644`. [VOXEL_PART_STAGING_1006.md](VOXEL_PART_STAGING_1006.md)
 adds **242 fresh original/native results** and normal/ASan/UBSan replays:

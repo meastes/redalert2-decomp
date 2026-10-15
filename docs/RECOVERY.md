@@ -5,6 +5,13 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md) adds 584 fresh exact-patched
+compressed-row/snapshot/cached-staging results and both replays, including actual
+stock part raster-to-snapshot-to-cached pixels. Preserve padded encoder lookahead
+and retained partial pool writes. These are successive roots with supplied
+storage, not a nested Foot/cache parent or runtime/whole-frame parity. The same
+moving/turning/current-cell-light drawing delivery remains active.
+
 [DYNAMIC_TRAVERSAL_1006.md](DYNAMIC_TRAVERSAL_1006.md) adds 2,808 fresh bounded
 per-frame Unit/Foot/Terrain caller scenarios and normal/sanitizer replay, actual
 dispatch/coordinates/projection/Unit behind exit and ordered visibility audits.
