@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+[Overlay Cell decisions](docs/OVERLAY_CELLS_1006.md) add 6,795 fresh exact-engine
+results and normal/sanitizer replay: resource classification/update, empty overlay
+passability and complete Cell recalculation with actual classification/permission/
+passability children. Preserve early-path level/height and buffer order, distinct
+zero/0.01 speed predicates, signed resource ranges and remainder-based frames.
+Type/default/INI/registry/loading inputs remain supplied; the preparation parent
+still refuses overlays and these helpers remain unwired. This is another
+prerequisite of the same map-depth crossing/cliff capability, not a completed gameplay milestone. Current ordinary
+regressions are Cell attributes/preparation v4, map-preparation-v5 and resident-map-v4.
+
 [Resident map preparation](docs/RESIDENT_MAP_1006.md) now binds the recovered
 parent to shared native Cell/LAT/passability/permission/TMP children and the verified
 Wheel speeds. **51 fresh original/native results** and both replays include all

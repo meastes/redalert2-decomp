@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 overlay Cell decisions: [OVERLAY_CELLS_1006.md](OVERLAY_CELLS_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`OverlayTypeClass.h`, `TiberiumClass.h` and `CellClass.h`. Hypothesis: overlays
+replace land, alter passability and update resource data before Foot map inputs.
+Exact base complete-root inspection and 6,795 fresh results verify the bounded
+classifier/resource/passability and Cell decisions with actual nested children.
+Registry/default/INI/loading association remains supplied; raw-index/list-order
+names are hypotheses. Recomp/generated code is not an oracle or incorporated code;
+YR names/offsets require exact-base verification. No upstream code was incorporated.
+
 October 15 resident map preparation: [RESIDENT_MAP_1006.md](RESIDENT_MAP_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`

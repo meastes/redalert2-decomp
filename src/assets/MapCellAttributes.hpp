@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MapCellInputs.hpp"
+#include "assets/MapOverlay.hpp"
 #include <array>
 namespace ra2 {
 struct MapCellAttributes {
@@ -15,7 +16,7 @@ struct MapTileAttributes {
     // for ShadowCaster and nonzero ShadowTiles; neighbor writes stay refused.
     bool shadowCaster=false;
 };
-enum class MapAttributeField {Tile,SubTile,Land,Slope,Level,ExtraHeight,Buffer4,Buffer10};
+enum class MapAttributeField {Tile,SubTile,Land,Slope,Level,ExtraHeight,Buffer4,Buffer10,Overlay,OverlayData};
 struct MapAttributeServices {
     std::span<const MapTileAttributes> tiles;
     std::span<const int> landMap;
@@ -27,11 +28,13 @@ struct MapAttributeServices {
     // passability supplies +0x4C. Other cell fields stay immutable in services.
     std::function<int(const MapCellAttributes&)> setupLAT,updatePassability;
     std::function<void(MapAttributeField,std::uint32_t)> store;
+    std::span<const MapOverlayType> overlays;
+    std::function<int(int)> classifyResource;
 };
 // Original map-buffer index: wrapped signed geometry/product, then clamped.
 // Nonpositive capacity is a native safety refusal.
 int mapAttributeBufferIndex(MapInputPosition,int dimension0,int dimension1,int capacity);
-// Complete root restricted to no overlay, resident TMP, no new tube/animation
+// Complete root on supplied overlay/type records and resident TMP, no new tube/animation
 // allocation and non-shadow-casting type. LAT/passability and neighbor storage supplied.
 // Buffers are the already selected original 4-byte/10-byte records.
 void recalculateMapCellAttributes(MapCellAttributes&,int levelOverride,

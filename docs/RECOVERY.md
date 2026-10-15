@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[OVERLAY_CELLS_1006.md](OVERLAY_CELLS_1006.md) verifies 6,795 fresh results and
+both replays: complete resource classifier, argument-zero resource update and
+no-occupant overlay passability, plus complete Cell recalculation nesting actual
+classifier/passability/permission/TMP children. LAT/cliff neighbors and all type/
+registry/default/INI/loading inputs remain supplied. Preserve early-path level/
+height and buffer order, zero/unordered versus ordinary 0.01 comparisons and
+remainder-based frames. No original overlay loading, overlay-bearing map parent or
+runtime promotion follows. Affected old scopes have fresh attributes/preparation
+v4, map-preparation-v5 and resident-map-v4 receipts; old evidence is untouched.
+
 [RESIDENT_MAP_1006.md](RESIDENT_MAP_1006.md) closes the absent-image preparation
 fixture gap with 51 fresh results and both replays, including all 13,515 owned
 records / 268 resident primary images. The native join uses shared evolving Cells

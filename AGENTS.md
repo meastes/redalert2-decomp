@@ -34,7 +34,20 @@ docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
 docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
 docs/TILE_SWEEP_1006.md, docs/MAP_PREPARATION_1006.md,
 docs/LAND_CHARACTERISTICS_1006.md, docs/RESIDENT_MAP_1006.md and docs/HANDOFF.md
-before continuing.
+before continuing. Also read docs/OVERLAY_CELLS_1006.md.
+
+- OVERLAY_CELLS_1006.md adds 6,795 fresh classifier/resource/empty-passability
+  and complete Cell results with actual classifier/passability/permission/TMP
+  children, plus both replays. Preserve signed wrapped first-match ranges,
+  missing-resource zero result, argument-zero remainder-based frames, overlay
+  zero/unordered versus ordinary 0.01 speed checks, early-path level/height and
+  buffer order and resource clearing. LAT/cliff/type/default/INI/registry/loading
+  remain supplied; no original overlay-bearing map parent/runtime claim. Raw
+  map indices are not INI keys (the list starts at key 1); list-order names remain
+  hypotheses. Current affected ordinary proof: attributes/preparation v4,
+  map-preparation-v5, resident-map-v4. Continue overlay association/map effects,
+  then Foot/world and actual SDL crossing/cliff acceptance; keep neutral runtime
+  fields until those dependencies are proven. No workers requested.
 
 - RESIDENT_MAP_1006.md joins shared native Cell/LAT/passability/permission/TMP
   children with Wheel records: 51 fresh results and both replays, including all

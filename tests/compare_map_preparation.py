@@ -8,7 +8,7 @@ from compare_terrain_visibility import ROOT
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_map_preparation import verify
-SOURCES=('src/assets/MapPreparation.hpp','src/assets/MapPreparation.cpp','src/assets/LandCharacteristics.hpp','src/assets/TileSweep.hpp','src/assets/TileSweep.cpp',
+SOURCES=('src/assets/MapOverlay.hpp','src/assets/MapPreparation.hpp','src/assets/MapPreparation.cpp','src/assets/LandCharacteristics.hpp','src/assets/TileSweep.hpp','src/assets/TileSweep.cpp',
  'src/assets/MapCellAttributes.hpp','src/assets/MapCellAttributes.cpp','src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp',
  'src/assets/MapCellInputs.hpp','src/assets/MapCellInputs.cpp','src/assets/Bytes.hpp','src/render/MapLighting.hpp','src/render/MapLighting.cpp',
  'src/assets/RenderData.hpp','src/assets/RenderData.cpp','src/render/Lighting.hpp','src/sim/OriginalMath.hpp','tests/map_preparation_vectors.cpp',
