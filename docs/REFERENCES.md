@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 overlay registry/INI inputs: [OVERLAY_TYPES_1006.md](OVERLAY_TYPES_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`OverlayTypeClass.h`, `ObjectTypeClass.h`, `TiberiumClass.h`, `RulesClass.h`.
+Hypothesis: constructed registry order/defaults/INI decisions must precede map
+overlay association. Exact base complete-root inspection and 1,349 fresh results
+verify the selected constructor/resolver/list/INI boundary, including 243 supplied
+rules entries. Base roots are inspection only; parsing/CRT/heap/image services
+stay supplied. Original art key is DemandLoad; Crushable is associated by base
+INI inspection. No upstream/header/generated/lifted code was incorporated.
+Recomp is not an oracle; no startup/map-pack/runtime/full-frame claim follows.
+
 October 15 overlay Cell decisions: [OVERLAY_CELLS_1006.md](OVERLAY_CELLS_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`

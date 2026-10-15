@@ -1,3 +1,79 @@
+# Handoff — overlay registry and INI inputs verified
+
+October 15, 2026, after `b2ade29`.
+[OVERLAY_TYPES_1006.md](OVERLAY_TYPES_1006.md) adds **1,349 fresh original/native
+results** and both replays for selected overlay constructor defaults, resolver,
+list ordering and complete overlay INI decisions. The actual list parent also
+consumes all **243 host-decoded owned-rules entries**. These helpers remain
+unwired. This advances the same map-depth crossing/cliff capability; it is not
+a completed playable milestone or independent acceptance. Full base RA2 then YR
+remains active/incomplete.
+
+Preserve NoUseTileLandType/DrawFlat byte-one defaults, count-before-slot append,
+first equal pointer index after append/failure, none sentinels and case-insensitive
+first ID match. Positive list count alone determines success; nonzero string-read
+returns can resolve an empty buffer. Preserve low-byte results and saved CellAnim,
+art DamageLevels/DemandLoad before resource Armor=6 / zero Land=5, conditional
+Image+.SHP request and trailing flag read order. Original key is **DemandLoad**,
+not the YR header's ImageLoaded label. Complete base INI inspection names +0x1FD
+Crushable; old Cell APIs/receipts keep their numeric field unchanged.
+
+Five complete actual roots / 374 inspected instructions execute. Two complete
+base ObjectType roots / 428 instructions are **inspection only**. Base constructor
+and INI, decoded INI results/enumeration/land parser, ASCII CRT comparison,
+path/image/animation and heap/growth services remain supplied. Native storage is
+a selected projection, not original layout/ownership. Identity storage is outside
+that record; its loading-zero original child and ordered store are audited.
+Do not infer original base defaults, full parsing/layering/startup/map loading.
+Registry list association is verified for supplied entries; raw map byte-to-Cell
+association still requires the reader. Numeric INI keys are not map indices.
+
+Compare complete selected state/IDs/images, count/capacity/all slots and ordered
+service/selected-write digests. Counts: 1,349 outer audits, 1,114 constructor and
+identity entries, 768 INI, 1,525 resolver, 197 list entries, 38,856 selected guest
+stores and 50,488 supplied service calls. Caller stack/register/return-address,
+service ABI/arguments, record bytes outside the projection, capacity tails/key/
+loading inputs pass. No instructions modified or complete read-order claim.
+
+Current receipts: `private/map-depth-1006/overlay-inputs-v3/`, with expected/report
+and normal/sanitizer replays. v1 precedes expanded empty-buffer cases and corrected
+field vocabulary/base inspection; v2 precedes explicit saved CellAnim. v3 is fresh
+and its commands/results/labels equal v2. Old receipts remain untouched. All 32
+earlier source/runner sets remain identity-current; no refresh was needed. Final
+coverage is **34 sets / 742 source entries**, including unchanged decoder identity.
+
+Both builds, **508 Python tests**, **30 normal / 29 sanitizer CTests**, source/diff
+and local-link audits pass. Actual SDL baseline verifies selection/right-click,
+79 samples/78 updates, lighted crossing, culling/clipping/cache bypass/pan return.
+This is baseline integration, not new overlay/map-depth integration or original
+frame parity. Only Apple Silicon macOS is tested. Both private engine hashes still
+equal e6418111...; embedded version/supplied lineage/reported no-CD provenance stay
+separate. No Windows/source-install/system action, worker, new transfer or cache.
+
+Fresh v3 driver/original/native 16.653/15.956/0.064 s (CLI 17.044 s). Normal and
+sanitizer replay CLI 0.493/1.890 s. Final normal/sanitizer builds 7.640/7.062 s,
+Python CLI 1.029 s, final normal test command 1.234 s and sanitizer CTest 2.599 s.
+Actual baseline SDL 2.741 s. Private overlay-input timing/continuation/coverage/
+closing records retain intermediate runs. No original/native mismatch or gameplay
+repair. Inspection corrected provisional field labels before final proof; an
+unneeded process-list probe was sandbox-denied. Full active-delivery and original
+continuation-start elapsed measurements remain unavailable.
+
+**Continue the same capability:** verify decoded overlay loading/Cell association,
+needed base defaults and the overlay-bearing map parent's resource/wall-owner
+effects. Complete candidate reader `0x5DB670..0x5DBA27` remains inspection lead
+only; stream/temporary Overlay constructor/image/permission/Cell side effects must
+be bounded explicitly. Then verify prepared Cell/TMP inputs through actual Foot/
+base-depth branches and wire Unit/world drawing. Require actual SDL level crossing
+and parked `(51,72)`, elevation 4, before capability completion. Runtime map-depth
+fields remain neutral. Base construction/parser/actor/contact/heap/cache lifetime,
+scheduling/camera/fog/UI/pathfinding and whole-frame parity stay open. Baseline:
+`./build.command`, `./test.command`, `./run.command --crossing-light-demo`;
+select Rhino, G/right-click moves, L toggles light, R resets. Commands and limits
+are in the linked recovery note.
+
+# Historical checkpoints
+
 # Handoff — overlay Cell decisions recovered and verified
 
 October 15, 2026, after `86240fd`.
