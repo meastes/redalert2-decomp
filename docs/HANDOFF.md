@@ -1,3 +1,66 @@
+# Handoff — wall construction and shared update verified
+
+October 15, 2026, after `fc87af8`.
+[OVERLAY_WALL_CONSTRUCTION_1006.md](OVERLAY_WALL_CONSTRUCTION_1006.md) joins
+complete constructor/Object Unlimbo/loaded wall Mark with actual wall-update
+children: **1,560 fresh original/native results** and both replays. All 20
+complete ranges / 2,269 inspected instructions enter unchanged. Native placement
+and update share selected Cell fields; no copy synchronization. Same terrain-aware
+crossing/parked `(51,72)`, elevation 4 capability and full base RA2 then YR remain
+incomplete. This is local checkpoint verification, not independent acceptance.
+
+Preserve invalid-coordinate identity/registration before skipping placement,
+low-byte growth/count-before-slot, base gates/writes before slope failure,
+constructor live flag through Mark/reset to -1, data-before-index, actual update(1)
+before optional owner, eight wrapped neighbor increments/final recalculation/
+onMap=0/limbo=1/retirement. The update's shared removals and counters survive.
+Base Object construction/retirement remain services in this join despite separate
+lifetime evidence. Heap/image bounds/camera/lookup/occupant kinds/queues/zones/
+expiration/recalculation remain supplied; no reader/runtime/map-startup claim.
+
+Current receipts: `private/map-depth-1006/overlay-wall-construction-v2/`.
+1,560 outer audits, 972 constructors, 1,461 Unlimbo, 693 wall-update/permission,
+11,976 connection entries; 27,725 selected guest stores / 59,348 supplied calls.
+All six special removals, both zone paths and removal decrements execute. Complete
+selected state, ordered digests, caller/register/return/input/nonselected-byte/
+capacity-tail/constructor-result guards pass. v1 is historical before tightened
+fixture scope and corrected inspection-only metadata. Changed shared sources
+have fresh **placement-v5 (1,180)**, **object-lifetime-v4 (3,681)** and
+**wall-placement-v2 (2,000)** comparisons and both replays; their commands/labels/
+outputs equal prior scopes. All other source/runner/decoder identities are current:
+**46 sets / 1,012 source entries**.
+
+Both builds, **560 Python tests**, **36 normal / 35 sanitizer CTests**, source/
+diff/local-link audits pass. Rebuilt actual SDL baseline passes selection/right-
+click, 79 samples/78 updates, changing light, clipping/culling/cache bypass/pan/
+no trails; converted captured PPM and inspected occluded frame. Existing baseline
+integration only, not new wall or original-frame proof. Only Apple Silicon macOS
+is tested; both engine hashes retain e6418111... and separate version/patch/no-CD
+provenance. No new Windows/transfer/source/system action, worker or dependency.
+
+Final v2 driver/original/native 16.100/14.853/0.108 s (CLI 16.182 s), replay CLI
+1.491/2.079 s. Builds 9.351/6.317 s then final runner rebuild 7.605 s; sanitizer
+11.544/5.890 s. Fresh ordinary placement/lifetime/Mark CLI 1.168/15.329/2.189 s;
+Python CLI 2.814 s (unittest 1.475 s), test.command 0.908 s, sanitizer CTest 2.703 s,
+actual SDL 3.696 s. v1 passed in 17.393 s. No comparison/build/test or gameplay
+repair. System Python's cache permission failure was resolved with build/ prefix;
+SDL PPM was converted after initially requesting absent PNG. No algorithm change
+resulted. Full delivery/initial continuation elapsed unavailable; private logs retain
+measured runs, including concurrent checks.
+
+**Continue the same capability:** shared base lifetime/decoded reader/Cell resource
+and recalculation nesting with actual supplied overlay inputs, then overlay-bearing
+map effects into prepared Cell/TMP-to-Foot/base-depth and Unit/world. Require actual
+SDL level crossing and parked cliff before capability completion. Runtime depth
+stays neutral. Full parser/defaults/actor/contact/cache/heap lifetime, scheduling/
+camera/fog/UI/pathfinding/full-frame parity remain open; special long-bridge/vein
+gameplay stays deferred beyond chosen-map placement requirements. Build/run/test/
+replay commands are in the linked note. Baseline: `./build.command`,
+`./test.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets.
+
+# Historical checkpoints
+
 # Handoff — wall connections and update verified
 
 October 15, 2026, after `a5d2c49`.

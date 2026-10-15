@@ -33,7 +33,7 @@ int main(){try{
         actor.limbo=std::uint8_t(limbo);actor.onMap=std::uint8_t(onMap);actor.redraw=std::uint8_t(redraw);actor.active=std::uint8_t(active);
         std::array<OverlayPlacementCell,9> cells;
         for(unsigned i=0;i<cells.size();++i){auto& c=cells[i];c.overlay=std::bit_cast<int>(seed^(i*0x1234567u));c.data=std::uint8_t(seed+i);
-            c.slope=std::uint8_t(i?slope^i:slope);c.position=point(p);c.wallOwner=std::bit_cast<int>(seed^(i*0x7654321u));c.wallNeighbors=std::uint8_t(seed+i*31);}
+            c.slope=std::uint8_t(i?slope^i:slope);c.position=point(p);c.owner=std::bit_cast<int>(seed^(i*0x7654321u));c.neighbors=std::uint8_t(seed+i*31);}
         Words events;unsigned current=0,lookups=0;
         const auto event=[&](std::initializer_list<unsigned> values){events.insert(events.end(),values.begin(),values.end());};
         auto& s=wall.object;
@@ -46,11 +46,11 @@ int main(){try{
         wall.updateWall=[&](auto& c,std::uint8_t argument){
             if(&c!=&cells[0]||argument!=1)throw std::runtime_error("Wall-update arguments");event({8,argument});current=0;
             if(effect&1){c.data=std::uint8_t(seed>>8);s.store(1,0x11e,1,c.data);}
-            if(effect&2){c.overlay=-1;s.store(1,0x44,4,unsigned(c.overlay));c.wallNeighbors=255;s.store(1,0x122,1,c.wallNeighbors);}
+            if(effect&2){c.overlay=-1;s.store(1,0x44,4,unsigned(c.overlay));c.neighbors=255;s.store(1,0x122,1,c.neighbors);}
         };
         const bool result=markLoadedMapWall(actor,mode,wall);
         Words output{unsigned(result),actor.onMap,actor.redraw,actor.limbo,actor.active,unsigned(actor.position.x),unsigned(actor.position.y),unsigned(actor.position.z)};
-        for(const auto& c:cells)output.insert(output.end(),{unsigned(c.overlay),c.data,c.slope,packed(c.position),unsigned(c.wallOwner),c.wallNeighbors});
+        for(const auto& c:cells)output.insert(output.end(),{unsigned(c.overlay),c.data,c.slope,packed(c.position),unsigned(c.owner),c.neighbors});
         output.push_back(lookups);std::cout<<digest(output)<<' '<<digest(events)<<'\n';
     }
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

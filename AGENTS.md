@@ -41,6 +41,18 @@ Also read docs/OVERLAY_PLACEMENT_1006.md.
 Also read docs/OVERLAY_OBJECT_LIFETIME_1006.md.
 Also read docs/OVERLAY_WALL_PLACEMENT_1006.md.
 Also read docs/MAP_WALL_UPDATE_1006.md.
+Also read docs/OVERLAY_WALL_CONSTRUCTION_1006.md.
+
+- OVERLAY_WALL_CONSTRUCTION_1006.md adds 1,560 fresh actual constructor/Unlimbo/
+  loaded-wall-Mark/wall-update results and both replays: 20 complete ranges /
+  2,269 instructions, shared Cell fields and live placement flag. Preserve base
+  gates/writes, invalid-coordinate identity/registration, flag reset to -1,
+  update before owner and wrapped neighbor effects. Base lifetime/heap/bounds/
+  lookup/queues/Cell recalculation/retirement remain services in this join.
+  Shared-source suites have fresh placement-v5/lifetime-v4/wall-placement-v2
+  receipts and both replays; older sets stay historical. Reader/runtime unwired.
+  Continue shared base lifetime/decoded reader/Cell resource/recalculation before
+  Foot/world/SDL crossing/cliff; keep runtime depth neutral. No workers requested.
 
 - MAP_WALL_UPDATE_1006.md adds 4,640 fresh complete wall-update/connection results
   and both replays: six complete ranges / 540 instructions, actual word-add/

@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Wall construction and shared update](docs/OVERLAY_WALL_CONSTRUCTION_1006.md)
+join constructor/Unlimbo/Mark with actual wall-update children on shared Cells:
+1,560 fresh exact-engine cases and both replays. Owner/neighbor effects now
+execute together; base lifetime, decoded reader and actual Cell effects remain
+separate boundaries. Fresh affected placement/lifetime suites pass. The helper
+remains unwired; the terrain-aware crossing/cliff capability is still incomplete.
+
 [Wall connections and update](docs/MAP_WALL_UPDATE_1006.md) add 4,640 fresh
 exact-engine results and both replays. Actual connection/damage-removal decisions,
 shared five-Cell update order and passability-dependent map notifications now have

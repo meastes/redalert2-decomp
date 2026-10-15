@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Wall construction/shared update](OVERLAY_WALL_CONSTRUCTION_1006.md) executes the
+complete constructor/Unlimbo/loaded wall Mark with actual wall-update children:
+1,560 fresh results and both replays, 20 complete ranges / 2,269 instructions.
+Portable placement and update share selected Cell fields and a live placement
+flag. Preserve invalid-coordinate registration/identity, flag reset after rejection,
+update-before-owner and ordered wrapped counters. Base lifetime, heap/image/
+lookup/queues/recalculation/retirement remain services; reader/runtime nesting
+stays pending. Affected ordinary placement/lifetime/Mark proofs are fresh under
+v5/v4/v2; prior receipts remain historical. Same crossing/cliff capability open.
+
+
 [MAP_WALL_UPDATE_1006.md](MAP_WALL_UPDATE_1006.md) adds 4,640 fresh results and
 both replays for actual complete wall-update/connection plus numeric rectangle
 children: six complete ranges / 540 instructions. Preserve shared cardinal/self

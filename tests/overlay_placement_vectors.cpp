@@ -29,7 +29,7 @@ int main(){try{
         OverlayTypeInputs type;type.index=index;type.land=land;type.crate=std::uint8_t(crate);
         TransientMapOverlay actor{&type,op=='M'?center:Coord{signedValue(seed),signedValue(seed^0x12345678),signedValue(seed+17)},std::uint8_t(onMap),std::uint8_t(redraw),std::uint8_t(limbo),std::uint8_t(active)};
         actor.identityToken=seed^0xaaaaaaaa;
-        OverlayPlacementCell cell{signedValue(seed^0x76543210),std::uint8_t(seed),std::uint8_t(slope)};
+        OverlayPlacementCell cell;cell.overlay=signedValue(seed^0x76543210);cell.data=std::uint8_t(seed);cell.slope=std::uint8_t(slope);
         OverlayTransientRegistry registry;registry.count=int(count);registry.growth=growth;registry.owns=std::uint8_t(owns);
         for(unsigned i=0;i<capacity;++i)registry.slots.push_back(i+2);
         Words events;

@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 wall construction/shared update:
+[OVERLAY_WALL_CONSTRUCTION_1006.md](OVERLAY_WALL_CONSTRUCTION_1006.md) consulted
+pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE
+and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `OverlayClass.h`,
+`ObjectClass.h` Unlimbo/Mark and `CellClass.h` connection/owner/neighbor names.
+Hypothesis: constructor flag visibility and actual shared wall mutations must
+survive the nested call before owner/neighbor/retirement effects. Exact supplied
+base execution verifies 20 complete ranges / 2,269 instructions and 1,560 fresh
+cases with both replays. Base lifetime/heap/bounds/lookup/queues/Cell recalculation/
+retirement remain services; decoded reader/runtime are not nested. YR names are
+leads; no upstream/header/generated/lifted code was incorporated.
+
+
 October 15 wall connections/update: [MAP_WALL_UPDATE_1006.md](MAP_WALL_UPDATE_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
