@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 loaded TMP preparation: [TILE_IMAGE_1006.md](TILE_IMAGE_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`MapClass.h` and `IsometricTileTypeClass.h`. Hypothesis: lazy loaded-image
+preparation supplies the verified resident metadata consumers. Recomp supplies no
+verified base tile-loader algorithm; YR declarations are names only. Nine complete
+base ranges / 593 instructions and 390 fresh comparisons verify local reference
+relocation, selected metadata and every 13-pair color-ramp word. No upstream/header/
+generated/lifted code was incorporated. File/heap/vector storage services, complete
+theater file/type/variant association, map initialization, runtime and whole-frame
+parity remain outside the claim.
+
 October 15 initial map geometry: [MAP_GEOMETRY_1006.md](MAP_GEOMETRY_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,

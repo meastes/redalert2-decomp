@@ -30,8 +30,18 @@ docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
-docs/MAP_GEOMETRY_1006.md and docs/HANDOFF.md
+docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md and docs/HANDOFF.md
 before continuing.
+
+- TILE_IMAGE_1006.md verifies complete lazy TMP loading and actual color-ramp/
+  interpolation/scale/FTOL/metadata children: 390 fresh results and both replays,
+  nine complete ranges / 593 instructions. Preserve local normalized references,
+  byte-derived type dimensions, null entries, binary32 1.4, binary64 1/12 with
+  float32 interpolation store, original truncation and x86 masked packing shifts.
+  File/heap/vector services remain supplied. Full theater file/type/variant
+  association and map initialization remain open; the helper is unwired and no
+  runtime neutral field is promoted. Continue the same Foot/world crossing/cliff
+  capability after those input dependencies and branch guards are verified.
 
 - MAP_GEOMETRY_1006.md verifies initial empty-table/reuse=1 geometry, actual
   Cell/position/buffer children and complete empty-actor visible bounds: 1,067

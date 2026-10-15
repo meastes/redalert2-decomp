@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[TILE_IMAGE_1006.md](TILE_IMAGE_1006.md) verifies complete lazy TMP loading and
+actual color-ramp/scale/interpolation/FTOL/metadata children: nine complete ranges /
+593 instructions, 390 fresh results and both replays. Normalized references,
+selected metadata and every color-ramp word match, including supplied clear,
+cliff and slope images. File/heap/vector services remain supplied. Full theater
+association/variant selection/map initialization and runtime remain open; neutral
+Foot tile/contact fields are unchanged.
+
 [MAP_GEOMETRY_1006.md](MAP_GEOMETRY_1006.md) verifies selected initial geometry,
 actual Cell/position/buffer children and complete empty-actor visible bounds:
 1,067 fresh results and both replays; eight complete ranges / 1,948 instructions.
