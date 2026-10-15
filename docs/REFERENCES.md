@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 loaded theater associations:
+[THEATER_TILE_FILES_1006.md](THEATER_TILE_FILES_1006.md) revisits pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `IsometricTileTypeClass.h` and
+`MapClass.h`. Hypothesis: original theater loading binds loaded images and alternate
+chains before Cell preparation. Recomp supplies no verified base algorithm; YR
+filename/type declarations are leads. Six complete executed base ranges / 2,168
+instructions and 135 fresh comparisons verify nonlazy requests/marble fallback,
+membership/links/counts, primary-only set remapping, repeated relocation and actual
+color preparation. No upstream/header/generated/lifted code was incorporated.
+INI/file-cache/heap/vector/graphics/timer services, Cell variant selection, broader
+map initialization, runtime and whole-frame parity remain outside the claim.
+
 October 15 loaded TMP preparation: [TILE_IMAGE_1006.md](TILE_IMAGE_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,

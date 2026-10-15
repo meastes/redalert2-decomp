@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[THEATER_TILE_FILES_1006.md](THEATER_TILE_FILES_1006.md) verifies complete nonlazy
+theater file/type/alternate binding with actual TMP color preparation: six executed
+complete ranges / 2,168 instructions, 135 fresh results and both replays. Preserve
+NonMarbleMadness-nonzero marble fallback, contiguous chains/descending counts,
+primary-only final set remapping and repeated pointer relocation. INI/file cache/
+heap/vector/graphics/timer services, Cell variant selection and broader map
+initialization remain supplied/open; no runtime neutral field is promoted.
+
 [TILE_IMAGE_1006.md](TILE_IMAGE_1006.md) verifies complete lazy TMP loading and
 actual color-ramp/scale/interpolation/FTOL/metadata children: nine complete ranges /
 593 instructions, 390 fresh results and both replays. Normalized references,
