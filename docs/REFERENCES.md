@@ -177,6 +177,15 @@ tails. [LIFECYCLE.md](LIFECYCLE.md) records 3,868 matching results, including th
 services. No unlicensed header/generated code was incorporated. Original global
 traversal, visibility, construction, heap ownership and clearance remain open.
 
+The traversal prerequisite revisited YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `ObjectClass.h`, `TerrainClass.h`,
+`TacticalClass.h` and `DisplayClass.h` for DrawIfVisible/GetRenderDimensions and
+visibility vocabulary. The exact supplied patched engine independently verified
+actual Terrain/type slots, signed SHP crop bounds, wrapped clipping and redraw
+ordering. [TERRAIN_VISIBILITY_1006.md](TERRAIN_VISIBILITY_1006.md) records 9,364
+fresh comparisons and normal/sanitizer replay, with supplied projection/final draw
+and no original traversal claim. No upstream/generated code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not
