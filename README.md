@@ -88,6 +88,12 @@ add 584 fresh original/native results and both replays. Original row encoding,
 partial pool failures and the complete cached byte-copy path match, including
 actual stock raster-to-snapshot-to-cached staging pixels across all headings.
 The Foot/cache parent is not nested by these fixtures; runtime wiring remains open.
+[Nested Foot/cache staging](docs/FOOT_VOXEL_STAGING_1006.md) now joins that parent
+to actual raster, compressed snapshot and cached drawing: 732 fresh results
+including six resets, with normal/sanitizer replay. Cold/warm full-buffer/pool
+and index states match for all three parts and headings. Sufficient supplied
+pool/heap and healthy records remain explicit; the helper remains unwired pending
+Unit/depth/shadow/final-surface integration.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

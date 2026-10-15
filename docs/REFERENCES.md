@@ -1,5 +1,15 @@
 # Public reference workflow
 
+October 15 Foot/cache join: [FOOT_VOXEL_STAGING_1006.md](FOOT_VOXEL_STAGING_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` cache miss/hit/staging and LICENSE, plus YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, `TechnoClass.h`/`Surface.h`.
+Actual base Foot/cache parent now nests the original pixel/snapshot children;
+732 fresh results including six resets verify full buffers/pool/index state.
+Sufficient supplied pool/heap, scalar/house services and healthy records remain
+boundaries. No reference/header/generated code was incorporated. Full Unit,
+depth/shadow/final surfaces, runtime wiring and whole-frame parity remain open.
+
 October 15 compressed snapshot checkpoint: [VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` cache-hit/staging chain and LICENSE, and YRpp

@@ -1,4 +1,65 @@
-# Handoff — compressed voxel snapshots and cached staging verified
+# Handoff — actual Foot/cache parent and pixel children joined
+
+October 15, 2026, after `cc2b411`. [FOOT_VOXEL_STAGING_1006.md](FOOT_VOXEL_STAGING_1006.md)
+adds **732 fresh joined results including six resets** and both normal/ASan/UBSan
+replays. Actual Foot/Drive and the complete Techno cache parent now nest actual
+raster/staging/snapshot/cached drawing and original signed qsort/search. The
+native `FootVoxelStaging.*` helper remains unwired; this is a prerequisite in
+the same moving/turning/current-cell-light delivery, not a new gameplay milestone.
+
+Preserve zero staging flags from complementing caller 0x2800, lookup before
+model/HVA validity, cached +0xD0 versus fresh +0x0C, dirty union, relative clips,
+unique signed keys/hot/sort/growth, padded lookahead and pool-relative native
+snapshot offsets. The actual parent obtains the raster surface and directly
+appends to the supplied pool; no additional pool wrapper is needed. Failure/
+eviction/status alternates remain refused. Successful heap/sufficient pool,
+healthy actor/type/HVA/global records, house query and scalar +0x2C0/+0x2C4
+remain explicit services/inputs; full ownership/layout/lifetime are not claimed.
+
+All three parts / 32 headings / supplied and black remaps cover cold renders,
+warm hits with missing current models and changed pose/brightness, reverse warm
+searches, clipping, null/disabled/-1 bypass and invalid skips. Full raster/staging/
+normalized pool hashes, cursor, dirty and index states match. Prior original
+poses are identity-checked reused inputs. The code-only allowlist includes both
+newly inspected out-of-line raster spans and actual parent jumps; inspected
+tables do not grant execution. Bounded caller/heap/immutable-prefix/capacity-tail/
+padded-read/lock audits pass; ordered native/original heap writes remain unclaimed.
+
+Receipts: `private/unit-draw-1006/foot-stage-v1/`, both replays; prior 584 snapshot
+results also replay on both current builds. Actual unchanged SDL diagnostics:
+`foot-stage-crossing-sdl/`, with 79 samples / 78 updates, selection/right-click,
+22 occluded samples / maximum 150 hidden pixels, fresh final/no trails, bypass,
+clipping and pan return. Occluded frame visually inspected. This checks milestone
+20, not the unwired helper or original whole-frame parity. Builds, **333 Python
+tests**, **11 normal / 10 sanitizer CTest checks** and source/diff/link audits pass.
+The native application remains arm64; only Apple Silicon macOS is tested.
+
+Both supplied executables rehash e6418111... with reported no-CD provenance
+retained. Private start/attempts/closing receipts record accounting, including
+unavailable inherited/build/failed-attempt elapsed time. SDL: 2.321 s.
+Fresh driver/original/native: **603.548/593.124/0.273 s**; the run was CPU-bound.
+Audits: 1,462 roots / 96 allocations, 726 Foot/cache calls, 318 raster calls,
+192 snapshots, 384 cached draws / 12,412 spans; eight new complete ranges /
+326 instructions. Initial
+allowlist stops led to complete presentation/span inspection; stale raster-source
+address and missing known scratch-write allowance were corrected before the
+five-case pilot passed. One preliminary full generation was deliberately stopped
+to tighten the allowlist to code only, then restarted without modifying original
+instructions or native arithmetic. A documentation patch used stale context and
+applied no changes before correction. No worker, Windows transfer/task, source/
+system change or new evidence caching infrastructure occurred.
+
+**Continue the same drawing delivery.** Nest complete Unit `0x6FF690` around
+these lit children, then actual Foot/base depth, shadow and final surfaces before
+runtime wiring. **The existing native Unit helper already invokes Foot forwarding;
+its `lit` callback represents Techno. Do not call the full new Foot wrapper there
+and apply the offset twice.** Extract/bind the child at its actual boundary and
+obtain fresh evidence for changed source identities. Construction/ownership,
+pitch invalidation, pool management/lifecycle, decorations, scheduling/camera/
+fog/UI and frame parity remain open. This is locally verified recovery, not
+independent acceptance. Full base RA2 then YR remains active and incomplete.
+
+# Earlier handoff — compressed voxel snapshots and cached staging verified
 
 October 15, 2026, after `607e25e`. [VOXEL_SNAPSHOT_1006.md](VOXEL_SNAPSHOT_1006.md)
 adds **584 fresh original/native results**, normal/ASan/UBSan replays, eleven
