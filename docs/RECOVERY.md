@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Overlay-bearing map finalization](RESIDENT_FINALIZATION_1006.md) executes the
+later two-pass parent with actual shared resource/Cell/LAT/passability/TMP,
+lighting and wall-owner children: 35 fresh scenarios and both replays,
+34 entered ranges / 3,128 instructions from 39 allowed / 3,368 inspected.
+Preserve full first-pass order, uint32 resource-sum wrapping and the overlay read
+after recalculation. Supplied initial/type/actor/height associations and separate
+resource initialization remain explicit; no earlier reader/startup/runtime claim.
+The helper is unwired and depth neutral; terrain-aware crossing/cliff remains open.
+
 [Wall ownership](MAP_WALL_OWNER_1006.md) adds 637 fresh exact-base results and
 both replays, ten complete ranges / 266 instructions. Actual Cell-target distance,
 coordinates/foundation/house index/kind/table sqrt/FTOL execute around a supplied

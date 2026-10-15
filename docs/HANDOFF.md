@@ -1,3 +1,87 @@
+# Handoff — overlay-bearing map finalization verified
+
+October 15, 2026, after `a027325`.
+[RESIDENT_FINALIZATION_1006.md](RESIDENT_FINALIZATION_1006.md) adds the complete
+later two-pass parent with actual shared resource/Cell/LAT/passability/TMP,
+lighting and wall-owner children. **35 fresh original/native scenarios and both
+replays pass**, 34 entered ranges / 3,128 instructions from 39 allowed complete
+ranges / 3,368 inspected. Helper/runtime wiring remains open and depth stays
+neutral. Terrain-aware crossing and parked `(51,72)`, elevation 4 are incomplete;
+full base RA2 then Yuri's Revenge remain the active goal.
+
+Preserve the full first pass before second-pass work, both iterator resets,
+field30/light/flag order, argument-zero resource update and **uint32-wrapped
+sum before recalculation**, then the **post-recalculation** overlay read before
+wall-owner selection. Empty transient list/no tags/no occupants and disabled
+palette factory are explicit bounds. Canonical Cell/slot/fallback/geometry/buffer/
+tag guards are native safety boundaries. Existing parent/fixture guards and old
+scope labels remain intact; the new G fixture/API carries the expanded claim.
+
+Each of three owned-input scenarios includes 13,515 positions, 660 decoded
+overlays, 838 primary type records / 268 resident images, cliff mode 0/1/2 and
+resource total 133,800. Initial terrain/TMP snapshots, host-projected overlay INI
+fields/defaults and diagnostic Building/type/house/height remain **supplied**.
+Owned resource fields transfer from a separately audited original guest (four
+constructors/four INI/one list); no original startup parent/order or earlier
+overlay-reader execution is claimed. x87 0x0E7F is a supplied caller profile.
+Terrain-height/ramp/occupant/tag/actor/initialization/heap/converter/cache/
+visibility/scheduling/pathfinding/full-frame work remains open.
+
+Receipts `private/map-depth-1006/resident-finalization-v1/`: 36 audited calls,
+41,249 actual resource/Cell/passability/permission/light entries each, 17,078
+classifier, 381 owner, 474 coordinate/distance/foundation/getter/sqrt chains,
+430 owner-index getters, 361 missing-resource logs and 123,747 selected buffer
+stores. Compare all selected Cell/light/owner state, both buffers, visits,
+cursor/fallback, ordered query/store digests and resource return. The receipt's
+9,842,466 `selected_stores` are total guest writes seen by its hook, including
+stack writes. Caller/code/write/immutable-input/nonselected-byte/capacity-tail
+guards pass; original instructions remain unchanged. No complete read-order claim.
+
+All 60 prior applicable map/world normal/sanitizer sets replay against rebuilt
+runners, plus both new ones. Changed-decoder proofs are freshly regenerated:
+**sweep-v5 (129), map-preparation-v8 (65), resident-map-v7 (51)**; commands/results/
+labels equal their predecessors. The new terrain snapshot is pinned input, not
+reused behavior proof. Closing inventory: **62 sets / 1,908 source entries**,
+current source/runner/expectation/retained-decoder identities. Both builds,
+**616 Python tests**, **44 normal / 43 sanitizer CTests**, source/diff/local-link
+audits pass. Local verification has no independent acceptance.
+
+Actual SDL moving-light crossing passes 79 samples / 78 updates, brightness
+1450..1512, selection/right-click/occlusion/clipping/culling/cache bypass/pan/
+no trails. Captured frame inspected; summary/frame equal the prior baseline.
+This checks existing runtime integration, not the new helper or original-frame
+fidelity. Try `./run.command --crossing-light-demo` (select Rhino; G/right-click,
+L toggles light, R resets). Build/test/fresh-original/replay commands are in the
+linked note. Only Apple Silicon macOS is tested.
+
+Final driver/original/native **42.830/39.044/0.226 s** (CLI **43.010 s**), normal/
+sanitizer replay CLI **3.621/6.495 s**. Fresh decoder-bound CLIs
+**7.011/10.404/33.418 s**; full fresh/replay verification **144.269 s**.
+Reviewed builds **15.782/11.395 s**, initial builds **10.322/14.180 s**; Python
+CLI **2.569 s** (unittest 0.796 s), test.command **2.821 s**, sanitizer CTest
+**6.075 s**, SDL **2.383 s**. The first original attempt failed after **5.823 s**
+on a missing host `Weeds` enum before native comparison/accepted expectations;
+adding Tunnel/Weeds enum names fixed fixture preparation. No original/native
+mismatch or gameplay repair occurred. An initial py_compile user-cache sandbox
+failure was resolved with build-local cache storage. Other guessed local search
+paths were corrected without changing scope. Independent commands overlap;
+full inherited/active delivery elapsed is unavailable. Closing audit interval
+from `a027325` is retained privately and excludes final docs/commit work.
+
+Both supplied engines rehash to e6418111...; embedded version, patch lineage and
+reported no-CD provenance remain distinct. Approved Windows copy already exists;
+no new Windows/transfer/source/system action, dependency, worker or evidence-cache
+infrastructure was introduced. Licensing/reference boundaries remain intact.
+
+**Next:** recover/bind required original initial/type/actor/occupant/tag/height
+associations and join prepared Cell/TMP-to-Foot/base-depth/Unit-world. The new
+parent and earlier reader are verified separate phases, not original startup.
+Keep explicit bounds and neutral runtime depth until supported; actual SDL level
+crossing/parked cliff remain the acceptance scenario. Full startup/ownership/
+visibility/pathfinding/scheduling/frame parity and the complete game remain open.
+
+# Historical checkpoints
+
 # Handoff — wall owner and Cell-target distance verified
 
 October 15, 2026, after `59e5b38`. [MAP_WALL_OWNER_1006.md](MAP_WALL_OWNER_1006.md)

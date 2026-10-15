@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 overlay-bearing finalization: [RESIDENT_FINALIZATION_1006.md](RESIDENT_FINALIZATION_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`MapClass.h`, `CellClass.h` SetupLAT/RecalcAttributes/SetWallOwner and
+`ScenarioClass.h` lighting declarations. Hypothesis: the later parent adds resource
+returns before recalculation and tests the resulting overlay before owner selection,
+with shared earlier stores visible to later Cells. Exact supplied-base execution
+verifies 35 scenarios and both replays, 34 entered ranges / 3,128 instructions.
+Initial/type/actor/height inputs, separate resource guest transfer and no earlier
+reader/startup/runtime boundaries remain explicit. No upstream/header/generated/
+lifted code or extracted table incorporated. Recomp is no oracle; YR names remain
+leads and the existing license/provenance boundaries are unchanged.
+
 October 15 wall-owner dependency: [MAP_WALL_OWNER_1006.md](MAP_WALL_OWNER_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
