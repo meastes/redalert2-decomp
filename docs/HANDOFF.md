@@ -1,3 +1,69 @@
+# Handoff — Cell variant selection and actual RNG step verified
+
+October 15, 2026, after `039bedf`.
+[TILE_VARIANTS_1006.md](TILE_VARIANTS_1006.md) adds **320 fresh original/native
+results** and both replays. Three complete ranges / 165 instructions execute the
+complete Cell selector, actual 250-word XOR generator and resident/null image
+getter unchanged. No API service replaces a nested child. Initial RNG/cache state,
+original pattern/direction tables and resident actor/type/header fields remain
+supplied. The helpers are unwired; runtime neutral fields remain. This is another
+prerequisite of the same map-depth crossing/cliff capability, not a playable
+milestone, independent acceptance or whole-map/frame fidelity.
+
+Preserve first-use initialization before small-count and null-image decisions,
+64 attempts per cell, linear neighbor +/-64 wrapping, raw pattern return and
+signed-word sub-tile subtraction/division toward zero. Nonzero cache bytes remain
+unchanged. Generator nonzero first byte returns zero without state changes; active
+steps XOR one table word and advance/wrap both indices at 250. A disabled cold
+generator still receives 4,033 calls. Original tables are read privately for fixture
+inputs, not embedded in tracked native code; runtime preparation must preserve the
+existing executable-read boundary. RNG seeding/global lifetime and parent count
+reduction/usage/load sweep remain open.
+
+Cases: 64 generator sequences and 256 selectors (64 cold / 192 warm), including
+index ties/wrap, uint32 values, disabled bytes, signed count/coordinate boundaries,
+zero sub-tile bypass and resident/null images. Raw result, all RNG/cache words
+and generator consumption match. Counts: 17,175 audited roots, 256 actual selectors,
+150,049 actual generator entries and 450 image getters. Caller stack/registers,
+allowed state writes, immutable actor/type/header/tables and disabled/padding bytes
+pass; full memory access/write order is not claimed. Native index/dimension/
+neighbor refusals are safety guards.
+
+Current receipts: `private/map-depth-1006/variant-v1/`. Both builds,
+**453 Python tests**, **25 normal / 24 sanitizer CTests**, source/diff/local-link
+audits pass. Eighteen prior source sets remain unchanged (542 source entries,
+including all 160 complete-world entries). Nine normal runners were relinked and
+replayed retained expectations successfully; nine sanitizer runners retain their
+identities. `variant-retention.json` records each outcome. Earlier evidence is
+retained/replayed, not fresh original execution. Runtime source is unchanged;
+no new SDL run is claimed for this unwired prerequisite.
+
+Fresh driver/original/native 4.052/3.669/0.091 s. Replay CLI normal/sanitizer
+0.406/0.651 s, native 0.062/0.339 s. Builds 6.758/7.184 s; CTest CLI 0.415/2.477 s
+(test 0.25/2.41 s); Python CLI 0.984 s (453 tests, 0.336 s). Prior rebuilt-runner
+replay CLI total 52.456 s. Private variant start/pilot/attempts/verification/closing
+records retain inherited work and unavailable full active-delivery measurement.
+The pilot and first complete generation pass; no failed original execution or
+native mismatch. No workers, gameplay repairs, new cache infrastructure, source-
+install/system/Windows changes or transfer. Only Apple Silicon macOS is tested;
+no-CD provenance remains unchanged.
+
+**Continue the same capability:** nest the verified selector and loaded-image
+handling in actual parent `0x52B2E0`, including remaining-count reduction, usage
+and load/unload decisions. Recover wider map preparation
+`0x54B2E0/0x54FDA0/0x54EBD0`, remaining directions/speeds and relevant construction/
+unsupported-branch guards. Do not infer their effects from these children or
+promote neutral tile/flags/tube/cliff/contact fields early. Then join prepared
+Cell fields to retained Foot depth/Unit/world drawing and require actual SDL
+level crossing and parked cliff `(51,72)`, elevation 4. Map/actor/contact/heap/cache
+lifetime, pathfinding, scheduling/camera/fog/UI and whole-frame parity remain open.
+Full base RA2 then YR stays active and incomplete. Existing playable checkpoint:
+`./build.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets. New recovery/test commands are in
+the linked note.
+
+# Historical checkpoints
+
 # Handoff — loaded theater associations verified
 
 October 15, 2026, after `19d8b1c`.
