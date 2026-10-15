@@ -11,8 +11,8 @@ docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
 docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
-docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
-and docs/HANDOFF.md before continuing.
+docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
+docs/TERRAIN_VISIBILITY_1006.md and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
@@ -246,6 +246,14 @@ and docs/HANDOFF.md before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- TERRAIN_VISIBILITY_1006.md is a focused prerequisite checkpoint: nine complete
+  patched ranges / 425 instructions, 9,364 fresh original/native bounds/eligibility
+  results and normal/sanitizer replay. Preserve signed/wrapped clipping, signed
+  SHP words, asymmetric union extra pixel, redraw clearing before clipping and
+  ignored projection boolean. Kernels are not wired into runtime traversal yet;
+  projection/final drawing are supplied in this oracle. Mixed traversal remains
+  the active observable delivery, not a completed milestone.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
   The selected RA2 1.006 migration is delivered locally; the next coherent delivery

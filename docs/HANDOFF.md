@@ -1,4 +1,26 @@
-# Handoff — supplied RA2 1.006 prototype runs natively
+# Handoff — Terrain eligibility prerequisite recovered; traversal continues
+
+October 14, 2026. [TERRAIN_VISIBILITY_1006.md](TERRAIN_VISIBILITY_1006.md) adds a
+focused prerequisite to the selected crossing/occlusion delivery: readable native
+intersection, Terrain body/shadow bounds and complete draw-gate kernels, verified
+against the hash-pinned supplied 1.006 engine. **9,364 fresh original/native
+results**, normal and ASan/UBSan replay, nine complete inspected ranges / 425
+instructions and seven evidence-invalidation guards pass. Actual Terrain/type/
+image/coordinate dispatch executes; projection/final drawing remain supplied.
+
+The kernels are not yet wired into runtime traversal. The moving-Rhino/scenery
+crossing milestone remains incomplete. Next resolve the complete caller at the
+`0x6A93F0` discovery lead, stock type/actor gate inputs and ordered layer traversal,
+then dynamic invalidation/mixed drawing and an actual SDL crossing regression.
+Preserve immutable-scenery/tank-after-scenery adapter labels until integration.
+No further Windows action is needed. Private evidence, failed instrumentation
+attempt, reproduction commands and limits are in the new note. No original
+instructions/assets or upstream code were added to Git.
+
+The committed 1.006 promotion and existing prototype capability below remain
+current; the full-game goal remains active and incomplete.
+
+# Supplied RA2 1.006 prototype runs natively
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 The selected baseline migration is locally verified. The full reconstruction goal
