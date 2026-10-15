@@ -1,4 +1,4 @@
-# Handoff — supplied 1.006 occupation/lifecycle verified; data migration continues
+# Handoff — MIX primitives verified; startup sequencing and data migration continue
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -14,6 +14,17 @@ Read [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md), [SCENERY_1006.md](S
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
 
 ## Current baseline transition
+
+Latest checkpoint: [ARCHIVES_1006.md](ARCHIVES_1006.md), **5,344 fresh original/native
+results per engine**, both sanitizer replays, 84 separate original-only assertions
+and 11 inspected ranges / 935 instructions. Native MIX lookup now uses original
+signed midpoint search and preserves duplicate index order. Complete bootstrap
+requests, bounded plaintext metadata, CRC and optional-output write contracts pass.
+Caller/input/write guards, five synthetic evidence guards, native/owned/sanitizer
+checks and both 170-frame SDL regressions pass. Fresh receipts stay in the per-profile
+`archive/` folders under `private/migration/`. Complete startup/language/theater
+registration and effective patched assets remain pending; AssetStore order and
+prepared/runtime gates remain unchanged. No new Windows action is needed.
 
 **Completed checkpoints: supplied RA2 1.006 identity/Facing (`291e30b`), bounded
 Drive/curves/timing/targeting (`5207979`), lighting/palette/depth primitives (`0e970d1`), voxel loader/pose/raster (`3aff17d`),

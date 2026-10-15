@@ -355,6 +355,16 @@ and both sanitizer replays. Valid-image behavior has executed comparisons;
 null-image difference is inspection only. No new upstream/header/generated game
 code was incorporated. Actor/lifetime/full-frame and runtime promotion remain open.
 
+Archive migration consulted pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`MixFileClass.h`, `CCFileClass.h` and `FileSystem.h` for registration/layout/file
+names. Independent base-engine inspection and execution establish signed search,
+successful append, plaintext parsing, bounded bootstrap and file decisions.
+[ARCHIVES_1006.md](ARCHIVES_1006.md) records 11 ranges / 935 instructions, 5,344
+fresh original/native results per engine, both sanitizer replays and 84 separate
+original-only assertions. No header/generated/upstream code was incorporated.
+Existing OpenRA format attribution remains; full startup/theater sequencing,
+encrypted-parser behavior and effective patched-asset promotion remain open.
+
 ## Licenses and private material
 
 Occupation/lifecycle migration revisited the milestone 18–19 YRpp paths and commit
