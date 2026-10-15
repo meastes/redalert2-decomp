@@ -11,7 +11,7 @@ docs/SHADOW_COLOR_1006.md, docs/STAGING_1006.md, docs/MAP_LIGHTING_1006.md,
 docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
 docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
-docs/WINDOWS_TESTING.md, docs/REFERENCES.md
+docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md
 and docs/HANDOFF.md before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -82,8 +82,11 @@ and docs/HANDOFF.md before continuing.
   and source hashes: only game.exe/rules.ini differ. Native-decoded indexes are
   fixture inputs; do not claim original encrypted parsing/full nested-open parity.
   Sorted root enumeration and missing-movie omission are host boundaries.
-  Runtime still defaults to legacy registration. Coordinated patched data promotion
-  remains pending. Preserve
+  PROMOTION_1006.md completes the bounded native dataset promotion: GameAssets
+  uses initial temperate registration and source-matched prepared files; run.command
+  prefers the supplied patched folder. 180,573 cached original results per profile/
+  pass replay on normal/sanitizer builds with retained then promoted data. Historical
+  research exporters/CLI defaults keep their disc inputs. Preserve
   disc-build evidence and runtime gates. Finish patched migration before new
   disc-address subsystem recovery;
   never relabel results or infer addresses from an installer/version. The user
@@ -245,8 +248,9 @@ and docs/HANDOFF.md before continuing.
 ## Delivery cadence trial
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
-  The next coherent delivery is the selected RA2 1.006 migration, then the planned
-  actor traversal/drawing integration. This process trial does not replace the goal.
+  The selected RA2 1.006 migration is delivered locally; the next coherent delivery
+  is the planned actor traversal/drawing integration. This process trial does not
+  replace the goal.
 - Define subsequent milestones by an observable capability and reproducible scenario,
   with missing dependencies and completion criteria. Keep focused recovery commits/
   checks; run complete applicable verification at stable delivery boundaries. Repeat

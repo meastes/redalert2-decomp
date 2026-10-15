@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/GameAssets.hpp"
+#include "assets/PreparedData.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <sstream>
@@ -33,10 +34,14 @@ static VehiclePart loadPart(const AssetStore& store,const std::string& name) {
     for(std::size_t i=0;i<p.voxels.sections.size();++i) if(lower(p.voxels.sections[i].name)!=lower(p.animation.names[i])) throw std::runtime_error("VXL/HVA name mismatch: "+name);
     return p;
 }
-GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile,const std::filesystem::path& directionFile,const std::filesystem::path& renderFile,const std::filesystem::path& rasterFile):store(root),mapName(mapFile) {
-    driveData=readDriveData(store.require("game.exe"),readFile(directionFile));
-    renderData=readRenderData(readFile(renderFile));voxelPalette=readVpl(store.require("voxels.vpl"));
-    rasterData=readRasterData(readFile(rasterFile));
+GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapFile,const std::filesystem::path& directionFile,const std::filesystem::path& renderFile,const std::filesystem::path& rasterFile):store(root,AssetStore::Registration::InitialTemperate),mapName(mapFile) {
+    const auto engine=store.require("game.exe");engineDataSource=verifiedEngineDataSource(engine);
+    const auto prepared=[&](const std::filesystem::path& override,const char* name) {
+        return readFile(override.empty()?preparedDataPath(engineDataSource,name):override);
+    };
+    driveData=readDriveData(engine,prepared(directionFile,"direction-data.bin"));
+    renderData=readRenderData(prepared(renderFile,"render-data.bin"),engineDataSource);voxelPalette=readVpl(store.require("voxels.vpl"));
+    rasterData=readRasterData(prepared(rasterFile,"raster-data.bin"),engineDataSource);
     Ini source(store.require(mapFile).text());map=readMap(source);
     terrainPalette=readPalette(store.require("isotem.pal"));unitPalette=readPalette(store.require("unittem.pal"));
     stagingPalette=readPalette(store.require("temperat.pal"));

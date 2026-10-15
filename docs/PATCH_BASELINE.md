@@ -1,5 +1,10 @@
 # Patched executable baseline transition
 
+Current runtime/preparation status: [PROMOTION_1006.md](PROMOTION_1006.md). The
+bounded prototype now selects the supplied 1.006 dataset by default, with distinct
+source-matched prepared files. Historical checkpoint gates/commands below preserve
+their original evidence scope and do not describe the current runtime gate.
+
 October 14, 2026. **Preferred targets: base RA2 1.006, then YR 1.001.**
 The user supplied both patches and requested patched versions as the basis for
 future recovery. The supplied base patch is now completely materialized; its engine

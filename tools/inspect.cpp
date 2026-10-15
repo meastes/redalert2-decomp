@@ -6,6 +6,7 @@ int main(int argc,char** argv) {
     try {
         if(argc<2) {std::cerr<<"Usage: ra2-inspect DATA_DIR [MAP] [OUTPUT.ppm]\n";return 2;}
         ra2::GameAssets a(argv[1],argc>2?argv[2]:"mp03t4.map");
+        std::cout<<"Verified engine data: "<<a.engineDataSource<<"; initial temperate archive registration\n";
         ra2::prepareStaticScenery(a);
         auto spawn=a.spawn();ra2::Simulation sim({spawn.first+0.5,spawn.second+0.5},a.cell(spawn.first,spawn.second)->z,a.rot,a.speed,a.driveData,a.passive);
         auto vox=[](const ra2::VehiclePart& p){std::size_t n=0;for(const auto& s:p.voxels.sections)n+=s.voxels.size();return n;};

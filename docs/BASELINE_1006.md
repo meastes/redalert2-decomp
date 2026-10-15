@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 materialization and first migrated oracle
 
+Current runtime/preparation status: [PROMOTION_1006.md](PROMOTION_1006.md). The
+bounded prototype now selects the supplied 1.006 dataset by default, with distinct
+source-matched prepared files. Historical checkpoint gates/commands below preserve
+their original evidence scope and do not describe the current runtime gate.
+
 [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) completes the retained
 occupation/lifecycle/layer research profiles with 17,340 fresh results per engine
 and all four sanitizer replays. Earlier subsystem migration checkpoints remain in

@@ -1,4 +1,109 @@
-# Handoff — effective input audit passes; coordinated patched promotion is next
+# Handoff — supplied RA2 1.006 prototype runs natively
+
+October 14, 2026. Ivalice / Apple Silicon macOS.
+The selected baseline migration is locally verified. The full reconstruction goal
+remains active and incomplete. Continue base RA2, then YR; no Windows action is
+currently needed. No extra workers/coordinator are requested.
+
+Read [PROMOTION_1006.md](PROMOTION_1006.md) for implementation, commands, exact
+hashes, replay receipts, timing, failed attempts and limitations. It supersedes
+historical runtime/preparation gates in the earlier checkpoint notes below.
+The supplied patch engine remains `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`,
+byte-identical to the approved private Windows transfer. Both images embed 1.08;
+use the hash and supplied patch lineage. User-reported no-CD provenance does not
+establish pristine publisher authenticity.
+
+## What works now
+
+`run.command` prefers `private/official-1006-probe`, honors data overrides and falls
+back to `private/game`. GameAssets explicitly selects initial temperate archive
+registration; general AssetStore/research exporter defaults remain historical.
+The verified resolved GAME.EXE hash selects prepared direction/render/raster files
+in `private/derived/ra2-1006` or `private/derived`; mismatches are refused.
+Runtime reads hash-checked executable tracks as data and never executes originals.
+
+The existing original map/scenery/Rhino scenario works on both datasets: 13,515
+cells / 266 templates, 565 healthy supported scenery actors / 30 types, independent
+body/turret turning, unobstructed movement/curves/waypoints, player colors, shadows,
+reversible static light and recovered bounded cache/occupation/lifecycle behavior.
+No numeric simulation/presentation algorithm was changed for promotion.
+
+## Verified evidence
+
+- Complete decoded input serialization: **131,956 identical bytes**; all prepared
+  payloads agree after their distinct source headers. **38 owned profile/decoder
+  checks** pass on normal/sanitizer builds; **five runtime override checks per
+  dataset** pass. Original input files and old prepared files remain unchanged.
+- **180,573 cached original results per engine/pass** pass on both normal and
+  ASan/UBSan runners, first with retained data and then source-matched data. These
+  are prior independently executed profile expectations, with content-checked
+  source/fixture/receipt identities; no fresh original execution occurred here.
+  Historical exporter binaries were rebuilt; old strict replay rejects those
+  identities. The separate content replay does no exporting and requires exact
+  recorded fixture bytes, keeping historical receipts and their scope intact.
+- **5,344 archive primitive + 688 stage results**, plus **317 effective source
+  queries**, pass their unchanged strict native replay validators per engine/build.
+  Encrypted parsing/full original nested-open/startup parity remains outside the
+  source audit. Unchanged Facing runner hashes match normal both-engine and patched
+  sanitizer receipts; no new Facing execution occurred.
+- **162 Python tests**, native/sanitizer CTest, owned rendering/light/cache/scenery
+  integration and both actual **170-frame SDL checks per dataset** pass. Preferred
+  patched launcher real-clock smoke: **21 updates / 1,002 ms at speed 3**. Normal
+  diagnostic still and curve images match between datasets; the still was inspected.
+  These tests do not establish original frame/input/timing parity.
+
+Complete replay folders are `private/migration/promoted-{disc-normal,disc-sanitize,patched-sanitize}/`
+and `private/migration/promoted-patched-normal-v3/`. Each has a complete `summary.json`.
+Earlier partial attempts remain preserved and are not complete evidence. Other
+receipts: `promotion-numeric*-check.json`, `promotion-archive-replays/`, and
+`promotion-effective-*.json` in `private/migration/`. Original fixtures, source
+manifests, supplied data, previews and binaries remain ignored.
+
+## Try it and continue
+
+```sh
+./build.command
+./run.command
+./run.command --light-demo
+./test.command --data-dir "$PWD/private/official-1006-probe"
+# Retained profile:
+./run.command --data-dir "$PWD/private/game"
+```
+
+Use the README and PROMOTION_1006 commands for data preparation, sanitizer builds,
+source/override checks and reproducible native replay. Fresh original runs still
+require the authorized Mac JIT context; do not overwrite their existing receipts.
+Only Apple Silicon macOS is tested. Native Windows/Linux and whole-game fidelity
+remain unclaimed. Source installs/discs, Windows copies, Outpost 2 and global
+system settings were untouched. No proprietary code/assets or new upstream code
+were tracked or published.
+
+**Next delivery: moving-Rhino/scenery traversal and occlusion in a reproducible
+crossing scenario.** Recover the patched ground-layer traversal and Terrain draw
+eligibility first; consult REFERENCES' Object/Display leads, resolve actual callers,
+and verify ordered actor visits, stable ties, skipped actors and redraw/visibility
+transitions. Then integrate mixed actors. Current immutable scenery rebuilding and
+tank-after-scenery ordering remain host policies; dynamic invalidation/ownership
+are dependencies. Preserve conservative route clearance until locomotor clearance
+and pathfinding are recovered. General actor scheduling, alternate/animated terrain,
+nonflat poses, fog/house initialization, combat, economy, AI, campaigns, multiplayer,
+audio, original saves and YR remain later work.
+
+The cadence trial's complete replay CLIs took **170.30 s patched normal, 173.61 s
+disc normal, 229.74 s patched sanitizer and 223.44 s disc sanitizer**, each including
+both retained/promoted passes and content checks, with overlapping runs. Per-suite
+times are recorded. Full inherited delivery elapsed time and uninstrumented build/
+owned/SDL costs are unavailable. No cache infrastructure or playtest repair was
+needed. This is local verification and a committed delivery candidate, not an
+independent acceptance. Continue the original full-game goal.
+
+---
+
+The remaining sections preserve the earlier handoff verbatim as historical
+checkpoint evidence. Their “next”, “pending” and runtime-gate statements are not
+current; use the delivery state above.
+
+# Historical handoff before native promotion
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.

@@ -14,7 +14,7 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData="private/derived/direction-data.bin",renderData="private/derived/render-data.bin",rasterData="private/derived/raster-data.bin";std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
@@ -35,9 +35,9 @@ Options options(int argc,char** argv) {
             std::cout<<"Red Alert 2 native reconstruction / bounded prototype\n"
               <<"Usage: redalert2-native --data-dir OWNED_INSTALL [--map mp03t4.map]\n"
               <<"       [--speed 0..6] [--render OUTPUT.ppm | --smoke-test | --timing-smoke-test]\n"
-              <<"--direction-data PATH overrides private/derived/direction-data.bin.\n"
-              <<"--render-data PATH overrides private/derived/render-data.bin.\n"
-              <<"--raster-data PATH overrides private/derived/raster-data.bin.\n"
+              <<"--direction-data / --render-data / --raster-data PATH override prepared files.\n"
+              <<"Defaults follow verified GAME.EXE: private/derived (disc), private/derived/ra2-1006 (patch).\n"
+              <<"Every prepared file must match that source profile.\n"
               <<"--player-color NAME selects a rules.ini [Colors] scheme (default DarkRed).\n"
               <<"--light-demo places one stock invisible INGALITE near the tank; L toggles it (host demo).\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
@@ -59,12 +59,13 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);ra2::prepareStaticScenery(assets);const auto spawn=assets.spawn();
+        std::cout<<"Verified engine data: "<<assets.engineDataSource<<"; initial temperate archive registration\n";
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | Milestone 18 | scenery occupation",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | bounded terrain and Rhino prototype",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
