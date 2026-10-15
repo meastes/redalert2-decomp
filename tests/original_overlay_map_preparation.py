@@ -12,6 +12,13 @@ ACTORS=0x3500000;BUFFERS=ACTORS+0x80000;PROVIDER=ACTORS+0x98000;TYPEINFO=PROVIDE
 FLAG=0x7e8a8c
 CELL_FIELDS=((0x44,4),(0x4c,4),(0x50,4),(0x11e,1),(0x122,1))
 class OverlayMapPreparationOracle(MapOverlayLoadingOracle):
+    cell_fields=CELL_FIELDS
+    def configure_cells(self):
+        """Install supplied consumer fields before the audited snapshots."""
+        pass
+    def extra_inputs(self):return []
+    def extra_writes(self):return []
+    def extra_output(self):return []
     def __init__(self,exe):
         super().__init__(exe);self.inspection=verify(exe.read_bytes());self.u.mem_map(ACTORS,0x100000)
         self.roots={hex(a):0 for a in RANGES};self.constructed=0
@@ -105,6 +112,7 @@ class OverlayMapPreparationOracle(MapOverlayLoadingOracle):
         u.mem_write(0xa40958,bytes([enabled]));u.mem_write(0xa72f00,pack([self.seed,17,-19]))
         u.mem_write(0x851a70,pack([0xffff0000,0xffff0001,1,0x10001,0x10000,0x1ffff,0xffff,0xffffffff]))
         for off in (0x77c,0x780,0x78c,0x784,0x788):self.put(0x2f01000+off,0)
+        self.configure_cells()
         before=bytes(u.mem_read(CELLS,self.count*512));fallback=bytes(u.mem_read(FALLBACK,0x148));before_actors=bytes(u.mem_read(ACTORS,0x80000))
         before_buffers=[bytes(u.mem_read(BUFFERS+i*0x3000,0x3000)) for i in range(6)]
         def stores(u,access,p,n,value,ctx):
@@ -112,7 +120,7 @@ class OverlayMapPreparationOracle(MapOverlayLoadingOracle):
             if FALLBACK<=p<FALLBACK+0x148 or CELLS<=p<CELLS+self.count*512:
                 cell=FALLBACK if FALLBACK<=p<FALLBACK+0x148 else CELLS+((p-CELLS)//512)*512;off=p-cell
                 if off==0x24 and n==4 and cell==FALLBACK:self.events.extend([7,value])
-                else:assert (off,n) in CELL_FIELDS;self.events.extend([21,self.cell_id(cell),off,n,value])
+                else:assert (off,n) in self.cell_fields;self.events.extend([21,self.cell_id(cell),off,n,value])
             elif ACTORS<=p<ACTORS+self.allocated*256:
                 id=(p-ACTORS)//256+1;off=(p-ACTORS)%256
                 if off in VTABLE_STORES:assert n==4 and value in VTABLE_STORES[off];return
@@ -131,15 +139,15 @@ class OverlayMapPreparationOracle(MapOverlayLoadingOracle):
             self.stores+=1
         hook=u.hook_add(UC_HOOK_MEM_WRITE,stores)
         try:self.checked_call(ROOT,[],OBJ,
-            writes=[(CELLS,self.count*512),(FALLBACK,0x148),(ACTORS,0x80000),(FLAG,4),(PROVIDER+0x214,4),*[(r,24) for r in REGS],*[(BUFFERS+i*0x3000,0x3000) for i in range(6)]],
+            writes=[(CELLS,self.count*512),(FALLBACK,0x148),(ACTORS,0x80000),(FLAG,4),(PROVIDER+0x214,4),*[(r,24) for r in REGS],*[(BUFFERS+i*0x3000,0x3000) for i in range(6)],*self.extra_writes()],
             inputs=[(TABLE,0x100000),(TYPES,0x41000),(SCRATCH,512000),(MAP+0xf0,8),(0xa40d24,4),(0xa3d298,4),(0xa35dec,4),(0x832618,4),
              (0x7e8b44,16),(0x7e8b54,12),(0xa40774,4),(0xa40958,1),(0xa73088,4),(0xa3d290,4),(0xa72f00,12),
-             (0x83996c,4),(0x839630,8),(0x839848,4),(0x851a70,32),(0x7d2b58,20),(0x2f01000,0x1000)])
+             (0x83996c,4),(0x839630,8),(0x839848,4),(0x851a70,32),(0x7d2b58,20),(0x2f01000,0x1000),*self.extra_inputs()])
         finally:u.hook_del(hook)
         after=bytearray(u.mem_read(CELLS,self.count*512));other=bytearray(u.mem_read(FALLBACK,0x148))
         for i in range(self.count):
-            for off,n in CELL_FIELDS:after[i*512+off:i*512+off+n]=before[i*512+off:i*512+off+n]
-        for off,n in ((0x24,4),*CELL_FIELDS):other[off:off+n]=fallback[off:off+n]
+            for off,n in self.cell_fields:after[i*512+off:i*512+off+n]=before[i*512+off:i*512+off+n]
+        for off,n in ((0x24,4),*self.cell_fields):other[off:off+n]=fallback[off:off+n]
         assert bytes(after)==before and bytes(other)==fallback
         # Allocator supplies raw bytes. Audit nonselected bytes against that
         # allocation pattern, including the untouched tail beyond all objects.
@@ -160,5 +168,5 @@ class OverlayMapPreparationOracle(MapOverlayLoadingOracle):
         for role,reg in enumerate(REGS):
             cap=self.capacities[role];output.extend([words(u,reg+16,1)[0],cap,u.mem_read(reg+13,1)[0]]);output.extend(self.slot(p) for p in words(u,BUFFERS+role*0x3000,cap))
             tail=max(capacity,cap)*4;assert bytes(u.mem_read(BUFFERS+role*0x3000+tail,0x3000-tail))==before_buffers[role][tail:]
-        output.extend(self.freed);self.last_state=output;self.last_events=self.events
+        output.extend(self.freed);output.extend(self.extra_output());self.last_state=output;self.last_events=self.events
         return [digest(output),digest(self.events)]

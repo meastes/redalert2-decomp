@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Resident overlay preparation](docs/RESIDENT_OVERLAY_1006.md) now nests actual
+Cell/LAT/passability/TMP children inside shared reader/placement/wall/resource
+updates. Nine fresh original/native scenarios and both replays pass, including
+all 660 supplied-map overlays; a targeted constructed-null-image probe also passes.
+The later map parent and Foot/world/runtime depth integration remain next.
+
 [Shared resident Cell recalculation](docs/RESIDENT_CELL_1006.md) joins actual
 LAT, overlay classification, passability, permission and TMP reads on mutable
 Cell state: 784 fresh exact-engine cases and both replays pass. Affected earlier

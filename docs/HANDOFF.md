@@ -1,3 +1,79 @@
+# Handoff — resident Cell and overlay preparation verified
+
+October 15, 2026, after `046a089`.
+[RESIDENT_OVERLAY_1006.md](RESIDENT_OVERLAY_1006.md) joins the decoded reader/
+base lifetime/ordinary-wall placement/update/resource/cleanup with actual shared
+Cell/LAT/passability/permission/lookup/TMP children. **Nine fresh original/native
+scenarios and both replays pass**, including all 660 overlays / 13,515 positions
+in both owned executions. **50 ranges / 4,943 instructions enter** from 54 allowed
+complete ranges / 5,171 inspected. Resource construction/INI still executes in
+a separate audited guest with explicit selected-record transfer; no original
+startup-parent/order claim. Helper/runtime remains unwired and depth neutral;
+crossing/parked `(51,72)`, elevation 4/full base RA2 then YR remain incomplete.
+
+Preserve immediate overlay/data/slope/passability forwarding before observers
+and subsequent queries, canonical terrain input records, fallback coordinate
+visibility, saved TMP/type across LAT changes and later saved-data overwrites.
+Type/width/direction/buffer guards are native safety boundaries. Initial terrain/
+TMP/type/geometry/table/Wheel inputs remain supplied; these diagnostic terrain
+profiles do not establish original supplied-map preparation. Old M/N/J fixtures
+retain diagnostic recalculation; new R uses actual children.
+
+Receipts `private/map-depth-1006/resident-overlay-v2/`: nine audits per phase,
+16 resource constructors/18 INI/nine list, **1,727 actual Cell/LAT/passability/
+permission entries**, 958 resource updates / 9,483 classifier entries / four
+missing logs, 1,347 constructors / 194 wall updates, 993,350 selected record/
+registry stores / 5,181 buffer stores / 3,435,109 supplied calls. Selected states,
+both full 65,536-record buffers and ordered digests match. Inherited caller/
+code/input/nonselected-byte/raw-allocation/capacity-tail guards pass; new buffer
+writes are restricted to the actual current Cell's index/original byte offsets.
+No full memory-read-order, heap ownership/startup/scheduling/frame claim.
+
+The main absent-image profile has allocation failure, so a separate fresh
+constructed-null-image probe compares both current runners: seven actual Cell/
+passability calls and 21 buffer stores. Its command/results/engine/public-source/
+private-producer/runner identities are in `resident-overlay-null-probe.json`;
+this is separate from reusable main-suite receipts. Shared-source prior proofs
+are fresh **overlay-map-preparation-v2 (10), overlay-map-resources-v3 (nine),
+resource-map-inputs-v2 (nine)**, with unchanged commands/results/labels and both
+replays. The last two use `reviewed-native-replay.json` / `reviewed-sanitize-replay.json`.
+Current inventory: **58 sets / 1,704 source entries**, including runner/expectation/
+retained map-decoder checks.
+
+Both builds, **602 Python tests**, **42 normal / 41 sanitizer CTests**, source/
+diff/local-link audits and final actual SDL moving-light crossing pass: 79 samples /
+78 updates, brightness 1450..1512, selection/right-click/occlusion/clipping/culling/
+cache bypass/pan/no trails. Final capture equals the inspected earlier frame.
+Existing native integration only, not new helper runtime or original-frame fidelity.
+e6418111... engines/provenance remain pinned; no Windows/transfer/source/system
+action or workers. Apple Silicon macOS only; no independent acceptance.
+
+Final driver/original/native 354.761/344.075/0.181 s (CLI 354.924 s), replays
+9.510/22.572 s, null-image CLI 65.392 s. Parent/resource/input fresh CLIs
+220.733/257.293/258.612 s; final normal/sanitizer replays 2.665/18.411,
+5.003/19.209, 7.368/22.470 s. Builds 12.460/12.992 s; Python CLI 2.314 s,
+test.command 2.320 s, sanitizer CTest 4.182 s, final SDL 2.491 s. Earlier v1
+attempt was interrupted after 404.757 s for review (no accepted expectations):
+host-sized buffer offsets, association guards and cheaper already-inspected
+reader-loop dispatch. Four earlier probes pass in 248.299 s. No original/native
+mismatch or build/test failure. Private path/process-name lookup corrections
+and sandbox process-inspection denial are recorded; only the exact own research
+child was interrupted. Independent runs overlap; full inherited/active elapsed
+unavailable. No gameplay repair/evidence-cache infrastructure was added.
+Frozen `resident-overlay-closing.json` retains the complete audit/null-probe
+identity check: 1,747.138 s from `046a089`, excluding final docs/commit and earlier work.
+
+**Next:** verify overlay-bearing branches of later two-pass parent `0x54B2E0`,
+including wall/resource owner effects, and required original terrain/type/default
+associations. Keep the native no-overlay guards until proven. Then prepared
+Cell/TMP-to-Foot/base-depth and Unit/world, actual SDL level crossing/parked cliff
+before runtime depth/capability promotion. Full startup/heap/cache/ownership/
+scheduling/pathfinding/visibility/frame parity remain open. Commands in linked
+note; baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo` (select Rhino; G/right-click, L, R).
+
+# Historical checkpoints
+
 # Handoff — shared resident Cell recalculation verified
 
 October 15, 2026, after `75d664f`. [RESIDENT_CELL_1006.md](RESIDENT_CELL_1006.md)

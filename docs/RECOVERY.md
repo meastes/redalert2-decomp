@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Resident overlay preparation](RESIDENT_OVERLAY_1006.md) replaces diagnostic
+recalculation in the new joined reader/placement/wall/resource suite. Nine fresh
+scenarios and both replays pass, 1,727 actual Cell/LAT/passability entries,
+50 entered ranges / 4,943 instructions from 54 allowed ranges / 5,171 inspected.
+Immediate store forwarding and canonical lookup retain shared mutation. A fresh
+constructed-null-image probe compares both runners; earlier suites have fresh
+unchanged outputs. Type/terrain/geometry/table and other services remain supplied;
+resource initialization remains a separately audited phase, and later map parent/
+startup/runtime/frame parity remain open. Current inventory: 58 sets / 1,704 entries.
+
 [Shared resident Cell recalculation](RESIDENT_CELL_1006.md) executes actual
 LAT/classifier/passability/permission/lookup/TMP together: 784 fresh results and
 both replays, 14 entered ranges / 1,728 instructions from 19 allowed complete

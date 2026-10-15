@@ -47,6 +47,22 @@ Also read docs/OVERLAY_MAP_RESOURCES_1006.md.
 Also read docs/RESOURCE_TYPES_1006.md.
 Also read docs/RESOURCE_MAP_INPUTS_1006.md.
 Also read docs/RESIDENT_CELL_1006.md.
+Also read docs/RESIDENT_OVERLAY_1006.md.
+
+- RESIDENT_OVERLAY_1006.md nests actual Cell/LAT/passability/TMP inside shared
+  reader/placement/wall/resource updates: nine fresh scenarios and both replays,
+  50 entered ranges / 4,943 instructions from 54 allowed / 5,171 inspected,
+  1,727 actual recalculations. Preserve immediate store forwarding, canonical
+  terrain records and shared fallback coordinates. Type/width/direction/buffer
+  association guards are native safety boundaries. Resource initialization is
+  still a separate audited phase; initial terrain/TMP/type/geometry/table/Wheel
+  inputs remain supplied. Fresh constructed-null-image probe matches normal/
+  sanitizer; main absent-image profile itself has allocation failure. Current
+  earlier proofs: overlay-map-preparation-v2/overlay-map-resources-v3/
+  resource-map-inputs-v2 with unchanged outputs; latter two use reviewed-* replay
+  receipts. Inventory 58 sets / 1,704 entries. R is the joined fixture; M/N/J keep
+  diagnostic scopes. Helper/runtime unwired; verify overlay-bearing two-pass
+  parent before Foot/world/actual SDL crossing/cliff. Keep depth neutral. No workers.
 
 - RESIDENT_CELL_1006.md joins actual complete Cell/LAT/classifier/no-occupant
   passability/permission/lookup/TMP: 784 fresh cases and both replays, 14 entered

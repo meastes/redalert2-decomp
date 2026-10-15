@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 resident overlay join: [RESIDENT_OVERLAY_1006.md](RESIDENT_OVERLAY_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`CellClass.h` SetupLAT/RecalcAttributes, `OverlayClass.h`,
+`OverlayTypeClass.h` and `ObjectTypeClass.h`. Hypothesis: placement/wall/resource
+stores must remain visible to actual Cell recalculation and subsequent neighbors.
+Nine fresh exact-base scenarios and both replays verify that join; 50 ranges /
+4,943 instructions enter, including 1,727 actual Cell/LAT/passability calls. A
+targeted fresh constructed-null-image probe also matches both runners. Resource
+initialization is a separate audited phase; supplied terrain/type/geometry/table,
+later map parent/startup/runtime/frame boundaries remain explicit. No upstream/
+header/generated/lifted code incorporated; YR names remain leads, recomp no oracle.
+
 October 15 resident Cell join: [RESIDENT_CELL_1006.md](RESIDENT_CELL_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
