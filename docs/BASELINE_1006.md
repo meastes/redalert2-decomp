@@ -1,5 +1,11 @@
 # Supplied RA2 1.006 materialization and first migrated oracle
 
+[TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md) completes the retained
+occupation/lifecycle/layer research profiles with 17,340 fresh results per engine
+and all four sanitizer replays. Earlier subsystem migration checkpoints remain in
+their notes. Archive precedence and prepared/runtime promotion are still pending;
+historical identity/Facing details below keep their original checkpoint scope.
+
 October 14, 2026. Ivalice / Apple Silicon macOS. This completes the bounded
 **baseline identity and Facing** checkpoint, committed as `291e30b`.
 [DRIVE_1006.md](DRIVE_1006.md) extends it with 108,475 executed Drive/curves/

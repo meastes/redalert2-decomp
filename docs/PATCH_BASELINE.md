@@ -127,6 +127,13 @@ needed for static analysis or isolated original-routine tests.
 
 ## Retained evidence and current runtime
 
+Bounded research profiles through ordinary occupation/lifecycle now have independent
+disc/1.006 execution evidence; [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md)
+records the latest grouped checkpoint. The remaining transition is original archive
+precedence and consistent prepared/runtime inputs, followed by applicable full and
+real SDL verification on promoted data. Historical transition text above retains
+its checkpoint scope; it does not imply that the runtime gate has been promoted.
+
 Milestones 1–19 remain specific to Allied-disc `game.exe`, embedded version `1.08`,
 SHA-256 `135a57a026aebd62d80ed71a896ad9b5ab56ada781cdf80be99727849db64743`.
 Their evidence is neither invalidated nor silently reassigned by this preference.

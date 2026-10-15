@@ -39,8 +39,11 @@ Foot dispatch](docs/SHADOW_KEYS_1006.md) passes **2,204 fresh protocol results p
 engine** (2,203 behavior cases plus one reset), including complete masks/crops, both
 sanitizer replays and scoped audits. [Ordinary scenery, trees and props](docs/SCENERY_1006.md)
 pass **2,356 fresh results on each engine**, with both sanitizer replays and explicit
-SHP wrapper patch differences. Occupation/lifecycle profiles and data promotion
-remain pending; the prepared prototype still uses its verified disc build.
+SHP wrapper patch differences. [Ordinary occupation/lifecycle and layers](docs/TERRAIN_LIFECYCLE_1006.md)
+pass **17,340 fresh results on each engine**, with all four sanitizer replays,
+ordered-write/arena/caller audits and equality to retained disc expectations.
+Archive precedence and data promotion remain pending; the prepared prototype still
+uses its verified disc build.
 See [1.006 evidence and commands](docs/BASELINE_1006.md),
 [Drive migration and regression commands](docs/DRIVE_1006.md),
 [baseline transition](docs/PATCH_BASELINE.md) and
@@ -383,9 +386,11 @@ build/tools-env/bin/python tests/compare_props.py \
   --exe private/disc-allied/game.exe --data-dir private/game \
   --expectations private/migration/allied-disc/props/expected.json
 build/tools-env/bin/python tests/compare_occupation.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/occupation/expected.json
 build/tools-env/bin/python tests/compare_lifecycle.py \
-  --exe private/disc-allied/game.exe --data-dir private/game
+  --exe private/disc-allied/game.exe --data-dir private/game \
+  --expectations private/migration/allied-disc/lifecycle/expected.json
 ```
 
 This fails closed on any executable hash mismatch. It uses isolated x86 memory,
@@ -507,16 +512,22 @@ Object/Terrain Mark results, including ordered writes/services, arena canaries,
 caller stack and callee-saved registers. All 51 supported type inputs and 565 map
 placements are exercised. Flat ground/visibility/redraw/lookup services and 1x1
 foundation assignment are supplied; global scheduling, complete lifecycle and
-locomotor clearance remain open. Expectations and exports stay under ignored
-`private/occupation/`; see [OCCUPATION.md](docs/OCCUPATION.md).
+locomotor clearance remain open. Fresh disc/1.006 expectations and exports stay
+under ignored `private/migration/<profile>/occupation/`; historical evidence is
+preserved. See [OCCUPATION.md](docs/OCCUPATION.md) and
+[1.006 migration and replay](docs/TERRAIN_LIFECYCLE_1006.md).
 
 The lifecycle suite checks 3,868 results, including 4,580 complete root lifecycle
 calls and the 1,695-call full-map sequence. It checks all five layers, capacity tails,
 ordered writes/services and caller/arena state. Height, Cell placement permission,
 visibility/redraw/logic/global cleanup and allocation outcomes are supplied.
 Construction, global traversal, dynamic invalidation and whole-frame parity remain
-open. Research/expectations stay under `private/placement/`; see
-[LIFECYCLE.md](docs/LIFECYCLE.md).
+open. Fresh disc/1.006 research/expectations stay under
+`private/migration/<profile>/lifecycle/`; historical `private/placement/` evidence
+is preserved. See [LIFECYCLE.md](docs/LIFECYCLE.md) and
+[1.006 migration and replay](docs/TERRAIN_LIFECYCLE_1006.md). Both suites refuse
+existing fresh receipts and require explicit retained disc --native-data-exe for
+patched research. Runtime/data promotion remains pending.
 
 ```sh
 # Sanitizers, headless (use the local CMake path if cmake is not on PATH):
@@ -581,12 +592,12 @@ build/tools-env/bin/python tests/compare_props.py \
   --report private/migration/disc-unit-light-regressions-v2/private/props-sanitize-report.json
 build/tools-env/bin/python tests/compare_occupation.py \
   --exe private/disc-allied/game.exe --native build/sanitize/occupation-vectors \
-  --expectations private/migration/disc-presentation-regressions/private/occupation/expected.json \
-  --report private/migration/disc-presentation-regressions/private/occupation-sanitize-report.json
+  --expectations private/migration/allied-disc/occupation/expected.json \
+  --report private/migration/allied-disc/occupation/sanitize-replay-report.json
 build/tools-env/bin/python tests/compare_lifecycle.py \
   --exe private/disc-allied/game.exe --native build/sanitize/lifecycle-vectors \
-  --expectations private/migration/disc-presentation-regressions/private/placement/expected.json \
-  --report private/migration/disc-presentation-regressions/private/lifecycle-sanitize-report.json
+  --expectations private/migration/allied-disc/lifecycle/expected.json \
+  --report private/migration/allied-disc/lifecycle/sanitize-replay-report.json
 python3 tools/audit_source.py
 ```
 
