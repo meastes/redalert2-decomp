@@ -1,3 +1,48 @@
+# Handoff — decoded map-cell inputs verified; depth initialization continues
+
+October 15, 2026, after `2bb36af`.
+[MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md) adds a verified prerequisite
+of the crossing/cliff map-depth capability. Complete original decoded map reader,
+signed index remap, Cell/Abstract constructors (selected projection only), loaded/
+null TMP getter and land/ramp/dimension consumers execute unchanged. Nine complete
+ranges / 326 instructions, **537 fresh results**, normal and ASan/UBSan replay
+pass, including one complete reader sequence over all **13,515** owned map records.
+Native decoding/stream/storage/resident TMP headers/shift and land tables remain
+supplied. No runtime wiring, complete construction, Cell recalculation or original
+decompression/TMP relocation claim follows. Neutral Foot tile/contact fields remain.
+
+Receipts: `private/map-depth-1006/cell-inputs-v1/`. Original return/ESP/stack/
+callee-saved registers, allowed stores, immutable tables and unmodeled ordinary
+cell bytes are audited. Preserve signed lookup aliases, duplicate order, tile
+prewrite, wrapped shift additions against original signed input, distinct stream
+terminator/constructor-invalid coordinates and selected constructor high flags.
+Explicit service-write tracing corrects Unicorn API writes bypassing guest hooks.
+Counts: 1,321 audited roots / 85,515 selected stores / 70,536 stream reads /
+1,176 TMP helper roots / eight owned clear/cliff/slope sub-tiles.
+
+Both builds, 388 Python tests, 18 normal / 17 sanitizer CTests and source/diff/
+local-link audits pass. Fresh driver/original/native 3.019/2.586/0.057 s; normal/
+sanitizer replay CLI 0.99/1.53 s (native 0.043/0.587 s). Final sanitizer build
+16.39 s. Private start/attempts/closing records retain inherited/unavailable times,
+failed exploratory reads, range/RTTI corrections, stream-store pilot and sanitizer
+target configuration retry. No new SDL test was needed for this unwired assets
+prerequisite; the previous actual SDL delivery evidence below is separate.
+No worker/new evidence cache/source-install/system/Windows change or new transfer.
+Both supplied engines retain e6418111...; reported no-CD provenance is unchanged.
+Locally verified checkpoint, not independent acceptance; the full game is incomplete.
+
+**Continue the same capability:** recover ordinary Cell recalculation `0x472540`
+with loaded tile inputs and explicit overlay/cliff/tunnel/bridge/side-effect scope,
+then original associations consumed by Foot depth. Inspection lead files under
+`private/map-depth-1006/` are not proof of unrecovered behavior. Existing predicates
+already have their own receipts. Retain the joined Unit/world evidence before
+runtime integration, then actual SDL crossing and parked cliff (51,72), elevation
+4. Camera/visibility/pathfinding/cache ownership/lifetime/scheduling and whole-frame
+parity remain open. Try the existing playable checkpoint using `./build.command`,
+`./run.command --crossing-light-demo`, select Rhino, G/right-click, L, R.
+
+# Historical checkpoints
+
 # Handoff — complete healthy Unit caller and runtime drawing delivered
 
 October 15, 2026, after `43dea64`.

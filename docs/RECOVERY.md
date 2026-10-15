@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md) verifies the complete decoded
+IsoMapPack5 reader, signed index remap, selected Cell constructor projection and
+resident TMP land/ramp/dimension consumers: nine complete ranges / 326 instructions,
+537 fresh original/native results and both replays. Native decompression and
+resident storage remain supplied. Runtime neutral tile/contact fields are unchanged;
+Cell recalculation/association is the next dependency, not established by this
+prerequisite or its complete 13,515-record owned-map fixture.
+
 Current runtime/preparation status: [PROMOTION_1006.md](PROMOTION_1006.md). The
 bounded prototype now selects the supplied 1.006 dataset by default, with distinct
 source-matched prepared files. Historical checkpoint gates/commands below preserve

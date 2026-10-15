@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 map-cell input prerequisite: [MAP_CELL_INPUTS_1006.md](MAP_CELL_INPUTS_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` and LICENSE, plus YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, `CellClass.h`, `MapClass.h`,
+`IsometricTileTypeClass.h` and GeneralDefinitions. Hypothesis: decoded map records
+and resident TMP metadata supply inputs to original Cell recalculation/Foot depth.
+Exact base complete roots/RTTI/getter slot and 537 fresh results verify only the
+decoded reader, selected constructor fields and resident consumers. Cell
+recalculation/association, original decompression/relocation and runtime wiring
+remain open. No upstream/header/generated code was incorporated. The private
+recomp directory is an archived snapshot; parent-repository `git rev-parse HEAD`
+there is not evidence of its upstream revision. Use recorded snapshot provenance.
+
 October 15 complete caller/runtime drawing:
 [UNIT_CALLER_WORLD_1006.md](UNIT_CALLER_WORLD_1006.md) revisits pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` and LICENSE,

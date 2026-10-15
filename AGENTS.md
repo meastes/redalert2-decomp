@@ -27,8 +27,18 @@ docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
 docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
-docs/UNIT_CALLER_WORLD_1006.md and docs/HANDOFF.md
+docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_CELL_INPUTS_1006.md verifies decoded IsoMapPack5 input, signed tile-index
+  remap, selected constructor fields and resident TMP consumers: 537 fresh results
+  and both replays, including all 13,515 supplied map records. Preserve flags
+  &0xFF800000, signed pointer-index aliases, separate terminator/constructor-invalid
+  coordinates, ordered stream/selected stores and supplied shift/land tables.
+  Native decoding/stream/storage/TMP relocation remain fixture boundaries. No
+  runtime wiring or complete Cell construction/recalculation claim follows.
+  Neutral Foot tile/contact fields remain until original initialization/association
+  is verified. Continue the same crossing/cliff map-depth capability next.
 
 - UNIT_CALLER_WORLD_1006.md completes the bounded healthy caller/runtime drawing
   delivery: 56 fresh results including four resets and both replays. Patched
