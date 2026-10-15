@@ -4,6 +4,13 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Decoded map-cell inputs](docs/MAP_CELL_INPUTS_1006.md) now have 537 fresh
+exact-patched results and normal/sanitizer replay, including the original reader
+over all 13,515 supplied map records. This is a prerequisite for map-depth
+initialization; it adds no playable feature and leaves neutral runtime tile/contact
+fields in place pending Cell recalculation recovery. Commands and limits are in
+the linked note.
+
 The current patched renderer uses the [complete healthy Unit drawing chain](docs/UNIT_CALLER_WORLD_1006.md):
 ordinary visibility/DrawIt, current-cell brightness, settled stock barrel pitch,
 body/turret/barrel staging and compressed caches, final world surfaces and shadows.
