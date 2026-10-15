@@ -4,6 +4,12 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Ordinary map cell preparation](docs/MAP_PREPARATION_1006.md) now verifies the
+two-pass parent with actual shared-state Cell recalculation and lighting: 65 fresh
+original/native results and both replays. The owned-record fixture deliberately
+has no loaded images; construction, bridge/zone preparation and runtime Cell-to-Foot
+integration remain pending. This prerequisite leaves the playable prototype unchanged.
+
 [Tile usage and image sweep](docs/TILE_SWEEP_1006.md) now joins the actual map
 iterator, selector/RNG and lazy TMP/color children: 129 fresh original/native
 results and both replays, including usage traversal over all 13,515 decoded map

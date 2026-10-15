@@ -1,3 +1,69 @@
+# Handoff — ordinary map cell-preparation parent verified
+
+October 15, 2026, after `6e4210c`.
+[MAP_PREPARATION_1006.md](MAP_PREPARATION_1006.md) adds **65 fresh original/native
+results** and normal/sanitizer replay. The complete ordinary parent executes with
+actual iterator, resource-absent leaf, shared-state Cell/LAT/passability/permission/
+lookup/TMP and lighting/normalization/factory-null children. Twenty-nine complete
+ranges / 3,050 instructions are inspected; 24 roots are entered, including actual
+direction initialization. Construction/tables/speeds/scenario remain supplied,
+transient list empty, no tags/overlays and palette disabled. The helper is unwired;
+runtime neutral fields remain. This is another prerequisite of the same map-depth
+crossing/cliff capability, not a playable milestone or independent acceptance.
+
+Preserve the complete flag-clearing first pass before any lighting/recalculation.
+Second pass clears +0x30, installs lighting, clears flag 0x20000, calls the absent
+resource child and recalculates with override -1. Lighting sees incoming level;
+later cell queries see earlier stores. Preserve both terminal-null advances.
+Directions come from executed initializer output in BSS, not PE file bytes.
+Native tag/overlay/callback/reference/geometry refusals are safety boundaries.
+
+Cases: 64 synthetic shared maps plus all **13,515 native-decoded owned records**
+with 838 types and **all images deliberately absent**. The owned case verifies
+iteration/light/buffer sequencing, not actual loaded-map metadata fidelity.
+Compare all selected Cell/light fields, full buffers, final cursor/fallback,
+ordered visits and selected write/query/child events. Counts: 66 audited roots,
+65 parents, 29,970 iterator entries, 14,920 recalculation/resource/lighting/
+numeric/normalization/factory entries each, 568 LAT, 14,920 empty passability/
+permission and 2,352,515 guest stores. Caller stack/registers, immutable inputs,
+unmodeled Cell/fallback bytes and buffer tails pass; full access order and original
+construction/palette/cache/heap ownership remain open. No original patches.
+
+Receipts: `private/map-depth-1006/map-preparation-v1/`. Both builds, **469 Python
+tests**, **27 normal / 26 sanitizer CTests**, source/diff/local-link audits pass.
+All 22 earlier source/runner sets retain exact identities (704 source entries);
+earlier receipts are retained, not fresh original execution. The fixture decoder
+identity is unchanged. No runtime change/new SDL run for this unwired prerequisite.
+Source audit: 627 candidates; local-link count recorded in the closing audit.
+
+Fresh driver/original/native 10.036/8.450/0.156 s (CLI 10.123 s). Normal/sanitizer
+replay CLI 2.518/2.889 s, native 0.132/1.596 s. Initial/final normal builds
+6.996/5.394 s; sanitizer build 8.228 s. CTest CLI normal/sanitizer 1.547/2.422 s;
+Python CLI 1.942 s (469 tests, 0.350 s). Earlier identity audit 1.468 s. Some
+checks overlapped. Private map-init start/attempts/verification/closing records
+retain inherited work and unavailable full active-delivery timing. Pre-pilot
+corrections: import setup, BSS direction assumption and fixture registry capacity.
+Pilot/full evidence pass without native mismatch. No workers, evidence cache,
+gameplay repairs, source-install/system/Windows changes or new transfer. Both
+local engine copies rehash to e6418111...; only Apple Silicon macOS is tested.
+
+**Continue the same capability:** inspect remaining preparation branches against
+actual Cell/Foot consumers. Buffer root `0x5499C0` calls cell parent, bridge
+`0x54FDA0`, then zone `0x54EBD0`; those callers/bridge/zone are inspection only.
+Loaded-map `0x49CFD0` separately resets usage `0x52B650`, calls the tile sweep,
+then level scan `0x56A8A0`. Remaining speed/table inputs and construction/
+unsupported-branch guards precede promoting relevant Cell fields. Do not expand
+deferred pathfinding merely to execute unrelated zone bookkeeping. Join prepared
+Cell fields to retained Foot depth/Unit/world drawing and require actual SDL level
+crossing and parked cliff `(51,72)`, elevation 4. Map/actor/contact/heap/cache
+lifetime, pathfinding, scheduling/camera/fog/UI and whole-frame parity remain open.
+Full base RA2 then YR stays active/incomplete. Current playable scenario:
+`./build.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets. Detailed commands/limits are in
+the linked note.
+
+# Historical checkpoints
+
 # Handoff — complete tile usage/load parent verified
 
 October 15, 2026, after `aac7e6e`.
