@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Redraw.hpp"
+#include "render/StaticRedraw.hpp"
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -16,5 +17,13 @@ int main(){try{
         catch(const std::invalid_argument&){refused=true;}
         if(!refused||events||calls)throw std::runtime_error("Native dirty-region domain guard failed");
     }
-    std::cout<<"Dirty-region storage, overflow and missing allocator guards: PASS\n";
+    for(int mode=0;mode<3;++mode){
+        std::vector<TerrainCellPoint> cells(mode==0?801:0);std::vector<DirtyRegion> dirty(mode==1?129:0);
+        if(mode==2)cells.push_back({32767,0});
+        bool refused=false;int calls=0;
+        try{requestStaticTerrainRedraw(cells,dirty,{},{},{},{},1,0.1,[&](auto,const auto&,const auto&){++calls;});}
+        catch(const std::invalid_argument&){refused=true;}
+        if(!refused||calls)throw std::runtime_error("Static redraw domain guard failed before callbacks");
+    }
+    std::cout<<"Dirty-region and static request native domain guards: PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

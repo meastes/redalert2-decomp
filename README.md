@@ -15,7 +15,9 @@ fresh two-pass caller scenarios and both replays. That kernel is not yet integra
 results and both replays. [Combined caller and secondary coordinates](docs/ACTOR_TRAVERSAL_1006.md)
 add 6,225 fresh results and both replays, including actual nested Unit eligibility
 and Foot/Drive getters. [Redraw requests and dirty regions](docs/REDRAW_1006.md)
-add 17,272 fresh results and both replays. Caller/frame scheduling, runtime integration and whole-viewport
+add 17,272 fresh results and both replays. The [static request caller](docs/STATIC_REDRAW_1006.md)
+adds 1,172 fresh nested results and both replays; its full-viewport branch is used
+by the patched scenery rebuild. Dynamic runtime integration, outer frame scheduling and whole-viewport
 rebuilding remain open or host policies. The moving crossing is still incomplete.
 
 **Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.

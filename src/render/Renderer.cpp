@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
 #include "render/ShadowKeys.hpp"
+#include "render/StaticRedraw.hpp"
 #include "assets/PreparedData.hpp"
 #include <algorithm>
 #include <cmath>
@@ -153,7 +154,12 @@ void Renderer::terrain() {
                 services.draw=[&](PixelPoint at,PixelRect bounds){drawActor(id,at,bounds);};
                 drawTerrainIfVisible(sceneryDrawStates_.at(id),clip,viewport,{0,true,force},services);
             };
-            drawStaticTerrainRegion(std::span(layer.slots.data(),std::size_t(layer.count)),1,viewport,viewport,viewport,traversal);
+            // Native cache invalidation still requests a full viewport. The
+            // recovered caller selects/forwards the actual static scan request.
+            requestStaticTerrainRedraw({}, {},origin,viewport,{}, {},1,heightScale_,
+                [&](std::uint8_t force,const PixelRect& dirty,const PixelRect& clip){
+                    drawStaticTerrainRegion(std::span(layer.slots.data(),std::size_t(layer.count)),force,dirty,clip,viewport,traversal);
+                });
         }else{
             // Retained disc profile keeps its historical forward rebuild;
             // patched-only traversal evidence is never relabeled as disc proof.

@@ -1,4 +1,30 @@
-# Handoff — redraw requests/regions verified; static caller next
+# Handoff — static redraw caller verified and full branch integrated
+
+October 14, 2026. [STATIC_REDRAW_1006.md](STATIC_REDRAW_1006.md) adds **1,172 fresh
+original/native results**, normal/sanitizer replays, six complete ranges / 293
+instructions and 1,176 root audits. Actual complete static scan/eligibility execute
+under the new caller; dimensions, tactical projection and final draws remain
+services. Patched Renderer uses the caller's full branch on its host cache rebuild.
+Its visible/dirty lists are still empty; original frame/cache scheduling is open.
+
+All 209 Python checks, normal/sanitizer CTest, patched owned presentation on both
+builds, source/diff audits and both actual 170-frame SDL checks pass. The sandbox
+first exposed no displays after successful non-SDL checks; only the affected SDL
+commands were retried with authorized desktop access and passed (1.79/1.67 s).
+A Rhino/pole overlap preview was inspected. No original whole-frame/crossing or
+independent acceptance claim is made. Private receipts/previews:
+`private/traversal-1006/static-redraw/`. Commands, boundaries and timing are in the note.
+
+**Continue the same moving crossing delivery.** Wire the verified dynamic caller,
+ordinary Unit gate and getters with clearly labeled host inverse-camera, healthy
+actor/layer and redraw-lifetime inputs; then exercise a reproducible moving Rhino/
+scenery crossing with actual SDL input/rendering. Preserve separate static reverse
+and dynamic forward passes, conservative clearance and source/engine receipt
+identities. Complete Unit DrawIt, outer frame scheduling, actor ownership, UI/extras
+and whole-frame parity remain open. No extra worker or Windows action is needed.
+Full native game/YR goal stays active and incomplete.
+
+# Earlier handoff — redraw requests/regions verified; static caller next
 
 October 14, 2026. [REDRAW_1006.md](REDRAW_1006.md) adds **17,272 fresh original/
 native results**, both replays, eight complete ranges / 528 instructions and

@@ -230,6 +230,15 @@ records 17,272 fresh results and both replays. Heap/atexit are supplied; origina
 padding, caller/frame scheduling, runtime and full-frame parity are excluded.
 No upstream/header/generated code was incorporated.
 
+Static redraw caller recovery continued the same pinned Object/Map/Display/
+Tactical and recomp voxel-chain leads. Exact base execution resolves visible-cell
+coordinates, forward cell/reverse region order, low-byte full flag and rectangle
+aliasing. [STATIC_REDRAW_1006.md](STATIC_REDRAW_1006.md) records 1,172 fresh nested
+caller/static-scan/eligibility results and both replays; dimensions, tactical
+projection and final drawing remain services. The patched renderer uses its full
+branch on host cache rebuild. Outer scheduling, dynamic integration and full-frame
+parity remain open. No upstream/header/generated code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not
