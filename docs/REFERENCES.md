@@ -222,6 +222,14 @@ both replays and actual nested Unit eligibility/getter execution. Complete Unit
 construction, redraw scheduling, final drawing/runtime and whole-frame parity
 remain open. No upstream/header/generated code was incorporated.
 
+Redraw recovery consulted the same pinned recomp voxel documentation/LICENSE and
+YRpp Object/Map/Display/Tactical naming leads (MarkForRedraw, RegisterDirtyArea).
+Exact base execution establishes request transitions, counter wrapping, region
+containment, asymmetric merges and ordered storage changes. [REDRAW_1006.md](REDRAW_1006.md)
+records 17,272 fresh results and both replays. Heap/atexit are supplied; original
+padding, caller/frame scheduling, runtime and full-frame parity are excluded.
+No upstream/header/generated code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not
