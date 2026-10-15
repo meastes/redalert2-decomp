@@ -40,6 +40,20 @@ Also read docs/OVERLAY_LOADING_1006.md.
 Also read docs/OVERLAY_PLACEMENT_1006.md.
 Also read docs/OVERLAY_OBJECT_LIFETIME_1006.md.
 Also read docs/OVERLAY_WALL_PLACEMENT_1006.md.
+Also read docs/MAP_WALL_UPDATE_1006.md.
+
+- MAP_WALL_UPDATE_1006.md adds 4,640 fresh complete wall-update/connection results
+  and both replays: six complete ranges / 540 instructions, actual word-add/
+  union/subtraction/rectangle children and explicit removal/zone branch counts.
+  Preserve five shared visits, kind before positive-health/type gates, equality
+  excluding -1, high data nibble, special owner-preserving 2/26 removals and
+  passability-change gating of removal/addition/second notifications and eight
+  wrapped decrements. Image/camera bounds, lookup/occupant kind/queues/zones/
+  expiration/recalculation remain services. Native union binds earlier recovered
+  render kernel. Helper unwired/not nested in wall placement or reader. Current
+  proof wall-update-v2; v1 stays historical. Continue constructor dispatch and
+  shared placement/reader/Cell join before Foot/world/SDL crossing/cliff; keep
+  runtime depth neutral. No workers requested.
 
 - OVERLAY_WALL_PLACEMENT_1006.md adds 2,000 fresh loaded wall Mark results and
   both replays: seven complete ranges / 1,359 instructions, actual base Mark,

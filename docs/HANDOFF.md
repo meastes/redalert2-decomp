@@ -1,3 +1,62 @@
+# Handoff — wall connections and update verified
+
+October 15, 2026, after `a5d2c49`.
+[MAP_WALL_UPDATE_1006.md](MAP_WALL_UPDATE_1006.md) adds **4,640 fresh original/
+native cases** and both replays for complete wall update and connection, with
+actual word-add/union/subtraction/rectangle children. Six complete ranges / 540
+instructions execute. This supersedes the prior inspection-only wall-update
+boundary within the new suite. It remains unwired/not nested in placement or
+reader. The same terrain-aware crossing/cliff capability and full base RA2 then
+YR remain incomplete. Local verification is not independent acceptance.
+
+Preserve ordered cardinal/self shared visits and bounds calls, terrain+overlay
+then shadow union, wrapped screen subtraction and map notification before Wall
+tests. Connection queries kind before positive health/type, equal non--1 wins,
+requested -1 accepts 2/26. Keep damage nibble and special removals: 2/26 preserve
+owner; 0/1/22/3 clear it. Recalculate before passability comparison. Only changed
+passability triggers zone add/remove then second notification; removed+changed
+alone decrements eight wrapped neighbor counters. Bounds/camera/lookup/occupant
+kind/dirty/map/zone queues/expiration/Cell recalculation remain services. Native
+union binds the earlier recovered render kernel. No full gate/image/zone lifetime.
+
+Receipts: `private/map-depth-1006/map-wall-update-v2/`. Counts: 4,640 outer audits,
+2,368 parent, 35,252 connection, 9,472 word-add, 23,680 union, 11,840 subtraction/
+rectangle each; 8,933 selected guest stores and 144,164 supplied calls. All six
+special removals and both zone paths execute (details in linked note). Complete
+selected Cell/ordered digests, caller/register/return/immutable type/occupant/
+rules/direction/vtable/visit/nonselected-byte guards pass. v1 is historical before
+branch counters/isolated cases; v2 is fresh. All prior 42 source/runner sets and
+decoder remain current: **44 sets / 938 source entries**.
+
+Both builds, **553 Python tests**, **35 normal / 34 sanitizer CTests**, source/
+diff/local-link audits pass. Actual rebuilt SDL baseline passes 79 samples/78
+updates, selection/right-click/light/culling/clipping/cache/pan/no trails; captured
+occluded frame inspected. This is existing baseline integration, not new wall or
+original-frame fidelity. Apple Silicon macOS only; both engine hashes retain
+e6418111...; embedded version/patch lineage/reported no-CD provenance stay separate.
+
+Fresh driver/original/native 19.866/19.526/0.096 s (CLI 19.956 s); replay CLI
+0.421/1.255 s; builds 11.096/9.345 s; Python CLI 2.622 s (unittest 0.703 s),
+test.command 2.615 s, sanitizer CTest 5.101 s, actual SDL 2.343 s. Initial comparison
+stopped at case 4084 from Python fixture wall-flag addition lacking uint32 wrap
+(18.422 s). Corrected inputs passed v1 (17.045 s), then expanded final v2; native
+algorithm unchanged. No failed build/test or gameplay repair. Full delivery/
+initial continuation elapsed unavailable. No workers/new transfer/Windows/source/
+system action/dependency; private logs retain measured attempts/concurrent checks.
+
+**Continue the same capability:** wall constructor/Unlimbo dispatch and actual
+wall update nested with placement, decoded reader and shared Cell/resource/
+recalculation. Complete overlay-bearing map resource/wall-owner effects before
+prepared Cell/TMP-to-Foot/base-depth and Unit/world, with actual SDL level crossing
+and parked `(51,72)`, elevation 4. Runtime depth remains neutral. Full parser/
+defaults/actor/contact/cache/heap lifetime, scheduling/camera/fog/UI/pathfinding
+and whole-frame parity stay open. Special long-bridge/vein gameplay remains
+deferred beyond this map's required placement domain. Baseline: `./build.command`,
+`./test.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets. Commands/limits in linked note.
+
+# Historical checkpoints
+
 # Handoff — loaded wall placement verified
 
 October 15, 2026, after `54043af`.

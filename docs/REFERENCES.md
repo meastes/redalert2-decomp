@@ -1,5 +1,19 @@
 # Public reference workflow
 
+October 15 wall connections/update: [MAP_WALL_UPDATE_1006.md](MAP_WALL_UPDATE_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`CellClass.h` ConnectsToOverlay/wall-owner/neighbor and `OverlayTypeClass.h` Wall,
+with earlier Object/Overlay/Map declarations. Hypothesis: connection/damage removal
+must evolve before Cell passability preparation. Exact base execution verifies
+4,640 fresh cases and both replays: six complete ranges / 540 instructions,
+actual connection/word/union/subtraction/rectangle children and removal/zone
+branch counts. Image/camera bounds, lookup/occupant dispatch/queues/zones/
+expiration/recalculation remain services. No upstream/header/generated/lifted
+code or extracted table was incorporated; YR names are leads and recomp is not
+an oracle. No complete image/zone/map preparation/placement/reader/runtime/frame
+claim follows.
+
 October 15 loaded wall placement:
 [OVERLAY_WALL_PLACEMENT_1006.md](OVERLAY_WALL_PLACEMENT_1006.md) consults pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and

@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[MAP_WALL_UPDATE_1006.md](MAP_WALL_UPDATE_1006.md) adds 4,640 fresh results and
+both replays for actual complete wall-update/connection plus numeric rectangle
+children: six complete ranges / 540 instructions. Preserve shared cardinal/self
+order, gate/health short circuits, damage nibble and special owner-preserving
+removal, passability-change zone gates and wrapped neighbor decrements. All six
+special removal and both zone paths have explicit execution counts. Image bounds/
+lookup/occupants/queues/zones/expiration/Cell recalculation remain supplied;
+native union binds the earlier render kernel. No wall placement/constructor/
+reader nesting/runtime or whole-frame claim follows.
+
 [OVERLAY_WALL_PLACEMENT_1006.md](OVERLAY_WALL_PLACEMENT_1006.md) adds 2,000 fresh
 results and both replays for complete loaded wall Mark around explicit wall/
 Cell/lifetime services. Seven complete ranges / 1,359 instructions execute;
