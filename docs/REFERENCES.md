@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 model-loading checkpoint: [UNIT_MODELS_1006.md](UNIT_MODELS_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md`/LICENSE, and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, `ObjectTypeClass.h`,
+`TechnoTypeClass.h` and `UnitTypeClass.h`. ImageFile and Main/Turret/Barrel names
+suggested the type-level loader. Exact base strings, complete root, actual kind/
+count/section leaves and 2,391 fresh comparisons verify the bounded protocol.
+Image/default initialization and file/heap/parser/construction/association services
+remain supplied. No reference/generated code was incorporated; whole type/actor/
+runtime/frame integration remains open.
+
 October 15 split-surface checkpoint: [UNIT_SURFACE_SPLIT_1006.md](UNIT_SURFACE_SPLIT_1006.md)
 uses the same pinned recomp voxel/final-draw docs/LICENSE and YRpp type/Techno/
 Surface leads. Exact base root/getter/descriptors and 3,264 fresh results verify

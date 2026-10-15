@@ -19,7 +19,8 @@ docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
-docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
+docs/UNIT_MODELS_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -265,6 +266,17 @@ before continuing.
   current builds. New helper stays unwired pending model/neutral associations and
   complete caller/cache/raster/staging/Foot-depth integration. No bridge gameplay
   or whole-frame claim is implied.
+
+- UNIT_MODELS_1006.md adds 2,391 fresh ordinary model protocol results and both
+  replays, four complete ranges / 836 instructions, actual UnitType kind/count/
+  VXL section leaves and guarded ordered stores/services. Preserve base/TUR/BARL
+  request order, constructor-visible old slots, optional missing-file retention,
+  continued loads after failure, body/turret-only failure clearing, repeated equal
+  dimension queries, minimum eight and four cache resets/padding. File/heap/CRT/
+  parser/construction/association services and image/count/offset inputs remain
+  supplied. New helper is unwired; verify stock Image/defaults/neutral inputs and
+  complete child nesting before runtime wiring. No actual parser/ownership/frame
+  parity is established by this protocol fixture.
 
 - UNIT_DRAW_METADATA_1006.md verifies exact base ZFudge/TooBigToFitUnderBridge
   fields and scoped defaults with 3,330 fresh results and both replays. Stock HTNK

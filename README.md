@@ -49,6 +49,11 @@ split draw](docs/UNIT_SURFACE_SPLIT_1006.md) now add 3,264 fresh results and bot
 replays, including actual contact reads and both depth gradients' RGB565 pixels.
 Original integer parsing, full type/model construction and complete child/runtime
 integration remain open; the new helpers are unwired.
+[Ordinary Unit model loading](docs/UNIT_MODELS_1006.md) adds 2,391 fresh
+original/native protocol comparisons and both replays. Actual kind/count/section
+getters execute inside the complete root; filename requests, missing optional
+parts, failure cleanup and ordered cache reset are verified. File/allocator/parser
+services, Image/default construction and runtime wiring remain open.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
