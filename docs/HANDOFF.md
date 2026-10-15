@@ -1,4 +1,4 @@
-# Handoff — MIX primitives verified; startup sequencing and data migration continue
+# Handoff — archive request stages verified; registration and data migration continue
 
 October 14, 2026. Ivalice / Apple Silicon macOS.
 Project: `/Volumes/Lesalia/Code/redalert2-native`.
@@ -14,6 +14,18 @@ Read [TERRAIN_LIFECYCLE_1006.md](TERRAIN_LIFECYCLE_1006.md), [SCENERY_1006.md](S
 [REFERENCES.md](REFERENCES.md) and the earlier recovery notes listed in AGENTS.md.
 
 ## Current baseline transition
+
+Newest checkpoint: [ARCHIVE_SEQUENCE_1006.md](ARCHIVE_SEQUENCE_1006.md), **688 fresh
+request results per engine** and both sanitizer replays. Two complete stage ranges /
+824 instructions and three theater metadata rows are checked. Static control flow
+places language before bootstrap before later startup, within the recorded opaque-
+service bounds. Correct first temperate requests are GENERIC/TEMPERAT/TEM/ISOTEMP/
+ISOGEN. Native helpers retain directory-service enumeration order and stop on missing
+required families; they do not implement media checks or change AssetStore yet.
+Fresh receipts are in per-profile `archive-sequence/` folders. Next is initial
+registration integration, effective patched-input manifests and coordinated data/
+runtime promotion. Eight evidence guards, seven native assertions, owned/sanitizer
+integration and both 170-frame SDL regressions pass. No Windows action is needed.
 
 Latest checkpoint: [ARCHIVES_1006.md](ARCHIVES_1006.md), **5,344 fresh original/native
 results per engine**, both sanitizer replays, 84 separate original-only assertions
