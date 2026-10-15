@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 ordinary Unit base-depth dependency:
+[UNIT_BASE_DEPTH_1006.md](UNIT_BASE_DEPTH_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `TechnoClass.h` GetZAdjustment,
+`FootClass.h`, `ObjectClass.h` heights and earlier Cell/TMP declarations.
+Hypothesis: absolute height, heading-selected ramps/flags/overlays and TMP sizes
+feed Foot's base. Exact base execution verifies 131 prepared-map scenarios /
+9,561 queries and 4,529 actual dimension calls. YR names and recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` voxel context remain leads, not oracles.
+Actor/global/initial scratch and runtime/startup boundaries remain explicit.
+No upstream/header/generated/lifted code or extracted table incorporated;
+existing licensing/provenance notes remain unchanged.
+
 October 15 combined map/floor dependency: [RESIDENT_FLOOR_1006.md](RESIDENT_FLOOR_1006.md)
 consults the same pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
 `CellClass.h` SetWallOwner/GetCellCoords/GetFloorHeight and Map/Abstract distance

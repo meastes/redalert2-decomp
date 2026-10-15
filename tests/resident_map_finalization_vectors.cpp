@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/ResidentMapFloor.hpp"
+#include "render/UnitBaseDepth.hpp"
 #include "render/MapLighting.hpp"
 #include <openssl/evp.h>
 #include <bit>
@@ -21,14 +22,14 @@ int main(int argc,char** argv){try{
   std::array<int,16> mapping;MapLATSettings lat;std::array<MapInputPosition,8> directions;std::array<float,11> speeds;
   MapFloorHeightState floorState;int levelHeight=0;
   in>>op;
-  if(op=='F'){
+  if(op=='F'||op=='D'){
    unsigned flags=0;std::uint64_t bits=0;in>>flags>>bits;floorState.flags=std::uint8_t(flags);floorState.height=std::bit_cast<double>(bits);
    in>>bits;floorState.scale=std::bit_cast<double>(bits);
    for(auto& plane:floorState.planes)for(double* v:{&plane.x,&plane.y,&plane.offset,&plane.limit,&plane.add}){in>>bits;*v=std::bit_cast<double>(bits);}
    in>>levelHeight;if(flags>255)throw std::invalid_argument("Invalid floor flags");
   }
   in>>width>>height>>seed>>hole>>cliff>>light.ambient>>light.tint[0]>>light.tint[1]>>light.tint[2]>>light.ground>>light.level;
-  if((op!='G'&&op!='F')||width<2||height<1||width+height>256||cliff>2)throw std::invalid_argument("Unsupported finalization profile");
+  if((op!='G'&&op!='F'&&op!='D')||width<2||height<1||width+height>256||cliff>2)throw std::invalid_argument("Unsupported finalization profile");
   for(auto& n:mapping)in>>n;for(auto& n:lat)in>>n;for(auto& d:directions){unsigned n=0;in>>n;d={std::bit_cast<std::int16_t>(std::uint16_t(n)),std::bit_cast<std::int16_t>(std::uint16_t(n>>16))};}
   for(auto& f:speeds){unsigned n=0;in>>n;f=std::bit_cast<float>(std::uint32_t(n));}
   MapPermissionShape shape;in>>shape.dimension0>>shape.originX>>shape.originY>>shape.width>>shape.height;
@@ -43,7 +44,7 @@ int main(int argc,char** argv){try{
   in>>count;if(count>16384)throw std::invalid_argument("Too many Cells");std::vector<MapFinalizationCell> cells(count);std::vector<int> cellHeights(count),slots(262144,-1);std::vector<MapCellInput*> table(262144);
   for(unsigned i=0;i<count;++i){auto& c=cells[i];auto& v=c.attributes.input;int x=0,y=0,sub=0,level=0,slope=0,extra=0,data=0,ice=0;
    in>>x>>y>>v.tile>>sub>>level>>v.flags>>v.tube>>v.land>>slope>>extra>>data>>ice>>c.attributes.passability>>c.field30>>c.attributes.overlay>>c.wallOwner>>cellHeights[i];
-   if(op=='F'&&cellHeights[i]!=0)throw std::invalid_argument("F profile cannot supply Cell heights");
+   if((op=='F'||op=='D')&&cellHeights[i]!=0)throw std::invalid_argument("F profile cannot supply Cell heights");
    if(x<0||x>=512||y<0||y>=512||slots[std::size_t(y)*512+x]!=-1||level<0||level>31)throw std::invalid_argument("Invalid Cell association");
    v.position={std::int16_t(x),std::int16_t(y)};v.subTile=std::uint8_t(sub);v.level=std::int8_t(level);v.slope=std::uint8_t(slope);v.ice=std::uint8_t(ice);c.attributes.extraHeight=std::uint8_t(extra);c.attributes.overlayData=std::uint8_t(data);slots[std::size_t(y)*512+x]=int(i);table[std::size_t(y)*512+x]=&v;
   }
@@ -54,6 +55,17 @@ int main(int argc,char** argv){try{
   std::array<std::uint8_t,9> frames;for(auto& f:frames){unsigned n=0;in>>n;f=std::uint8_t(n);}
   in>>count;if(count>64)throw std::invalid_argument("Too many buildings");std::vector<Building> buildings(count);std::vector<WallOwnerBuilding> flags;
   for(auto& b:buildings){int active=0,onMap=0,wall=0;in>>active>>onMap>>wall>>b.owner>>b.foundation>>b.width>>b.height>>b.point.x>>b.point.y>>b.point.z;b.flags={std::uint8_t(active),std::uint8_t(onMap),std::uint8_t(wall)};flags.push_back(b.flags);}
+  std::vector<UnitBaseDepthInputs> depthQueries;
+  if(op=='D'){
+   char separator=0;unsigned queries=0;in>>separator>>queries;if(separator!='|'||queries<1||queries>4096)throw std::invalid_argument("Invalid base-depth query count");
+   depthQueries.resize(queries);
+   for(auto& q:depthQueries){unsigned desired=0,start=0,rate=0;std::uint64_t scale=0;
+    in>>q.location.x>>q.location.y>>q.location.z>>desired>>start>>q.facing.timerStart>>q.facing.duration>>rate>>q.tick>>scale
+      >>q.currentRamp>>q.neighborRamp>>q.rock>>q.dimensionHeight>>q.defaultTile;
+    if(desired>65535||start>65535||rate>65535)throw std::invalid_argument("Invalid base-depth Facing");
+    q.facing.desired=std::uint16_t(desired);q.facing.start=std::uint16_t(start);q.facing.rate=std::uint16_t(rate);q.heightScale=std::bit_cast<double>(scale);
+   }
+  }
   if(!in)throw std::invalid_argument("Incomplete finalization fixture");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing finalization fixture");
   Words events,visits;const auto event=[&](std::initializer_list<std::uint32_t> v){events.insert(events.end(),v);};
   MapCellAttributes fallback;fallback.input.tile=65535;fallback.input.tube=-1;fallback.input.position={-1,-1};
@@ -72,7 +84,7 @@ int main(int argc,char** argv){try{
   s.buildingDistance=[&](int id,std::size_t b){event({314,unsigned(b)});const auto& c=cells[std::size_t(id)].attributes.input;const auto target=wallOwnerCellCoordinates(c.position,cellHeights[std::size_t(id)]);event({317,unsigned(id),unsigned(target.x),unsigned(target.y)});const auto& building=buildings[b];const auto source=wallOwnerBuildingCoordinates(building.point,building.width,building.height);const int n=wallOwnerCellDistance(source,target,[&](double v){return tableSqrt(render,v);});event({315,unsigned(n)});return n;};
   s.buildingOwner=[&](int,std::size_t b){event({316,unsigned(b)});return buildings[b].owner;};
   MapFinalizationResult result;
-  if(op=='F'){
+  if(op=='F'||op=='D'){
    s.buildingDistance={};std::vector<MapWallBuildingPosition> positions;
    for(const auto& b:buildings)positions.push_back({b.point,b.width,b.height});
    MapFinalizationFloor floor{floorState,levelHeight,positions,[&](double v){return tableSqrt(render,v);},
@@ -84,11 +96,24 @@ int main(int argc,char** argv){try{
   Words state;
   for(std::size_t i=0;i<cells.size();++i){const auto& c=cells[i];const auto& a=c.attributes;const auto& v=a.input;state.insert(state.end(),{packed(v.position),unsigned(v.tile),unsigned(v.land),std::uint16_t(v.tube),v.subTile,std::uint8_t(v.level),v.slope,v.flags,a.extraHeight,a.overlayData,v.ice,unsigned(a.passability),c.field30});state.insert(state.end(),lights[i].begin(),lights[i].end());state.insert(state.end(),{unsigned(a.overlay),unsigned(c.wallOwner)});}
   const auto& cursor=result.cursor;std::cout<<digest(state)<<' '<<digest(events)<<' '<<digest(visits)<<' '<<digest(b4.data(),b4.size())<<' '<<digest(b10.data(),b10.size())<<' '<<digest(Words{unsigned(cursor.x),unsigned(cursor.y),unsigned(cursor.remaining),cursor.index,packed(fallback.input.position)})<<' '<<result.resourceTotal;
-  if(op=='F'){
+  if(op=='F'||op=='D'){
    Bytes floorBytes{floorState.flags};
    const auto append=[&](double v){const auto bits=std::bit_cast<std::uint64_t>(v);for(unsigned i=0;i<8;++i)floorBytes.push_back(std::uint8_t(bits>>(i*8)));};
    append(floorState.height);append(floorState.scale);for(const auto& p:floorState.planes)for(double v:{p.x,p.y,p.offset,p.limit,p.add})append(v);
    std::cout<<' '<<digest(floorBytes.data(),floorBytes.size());
+  }
+  if(op=='D'){
+   UnitBaseDepthWorld world;world.tiles=tiles;world.overlays=overlays;
+   world.cell=[&](MapInputPosition p)->const MapCellAttributes&{
+    const auto& found=mapAttributeCell(p,resident.world);if(&found==&fallback.input)return fallback;
+    const auto slot=std::size_t(int(p.y)*512+int(p.x));return cells[std::size_t(slots[slot])].attributes;
+   };
+   world.query=[&](int kind){event({401u+unsigned(kind)});};
+   world.dimensions=[&](int tile,int sub){event({404,unsigned(tile),unsigned(sub)});};
+   for(const auto& q:depthQueries){
+    const auto value=ordinaryUnitBaseDepth(q,world);
+    std::cout<<' '<<std::uint32_t(value.depth)<<' '<<std::uint32_t(value.dimensionHeight)<<' '<<packed(fallback.input.position)<<' '<<digest(events);
+   }
   }
   std::cout<<'\n';
  }

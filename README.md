@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Ordinary Unit base depth](docs/UNIT_BASE_DEPTH_1006.md) now matches 9,561
+fresh exact-engine queries after shared map/floor finalization, with 4,529 actual
+TMP dimension calls. Heading/ramp/overlay/flag decisions and retained missing-image
+scratch are recovered. Actor height/initial state remains supplied; the helper is
+not yet wired into gameplay. Complete Foot/Unit depth integration remains next.
+
 [Map finalization with actual floor height](docs/RESIDENT_FLOOR_1006.md) now
 matches 268 fresh exact-engine scenarios, including 816 nested floor queries and
 a height-dependent wall-owner change. The new profile reads the shared Cell after
