@@ -16,6 +16,11 @@ results and both replays with actual resident TMP/index children. LAT/passabilit
 remain supplied services; original map-depth initialization and runtime wiring
 are still pending. This is another prerequisite of the same crossing/cliff work.
 
+[Cell connectivity and empty passability](docs/MAP_CELL_CHILDREN_1006.md) now
+add 5,888 fresh results and both replays, including actual map permission/lookup
+children. Their complete recalculation join, theater inputs and original map
+initialization order remain pending; the playable renderer is unchanged.
+
 The current patched renderer uses the [complete healthy Unit drawing chain](docs/UNIT_CALLER_WORLD_1006.md):
 ordinary visibility/DrawIt, current-cell brightness, settled stock barrel pitch,
 body/turret/barrel staging and compressed caches, final world surfaces and shadows.
