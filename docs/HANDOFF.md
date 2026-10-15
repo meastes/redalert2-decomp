@@ -1,3 +1,67 @@
+# Handoff — decoded overlay map reader verified
+
+October 15, 2026, after `43e3655`.
+[OVERLAY_LOADING_1006.md](OVERLAY_LOADING_1006.md) adds **1,111 fresh original/native
+results** and both replays for complete decoded map loading with actual full-map
+permission, lookup, resident image getter, buffer dimensions and empty cleanup.
+The helper remains unwired; the same terrain-aware crossing/cliff capability and
+full base RA2 then YR remain incomplete. This checkpoint is not independent acceptance.
+
+Preserve byte-to-registry-slot association, types before data, 512x512 Y-major
+visits, image before animation/crate/permission gates and compressed input
+capacities 512000/256000. Save Cell data before allocation; indices 0x18/0x19/
+0xED/0xEE look up again and restore even after failure. EOF skips types and writes
+zero data. Version <=1 skips sections but still cleans up. Full-map permission
+uses signed words/strict edges/wrapped end, separately from visible permission.
+
+Nine complete ranges / 491 inspected instructions execute. Complete temporary
+Overlay constructor `0x5DA7D0..0x5DA8CF`, 67 instructions, is inspection only.
+Original section/LCW/filter/buffer construction, decoded streams, storage, image
+availability, heap and temporary constructor/placement effects remain supplied.
+No full original parsing/startup/placement/lifetime/runtime claim follows.
+
+Receipts: `private/map-depth-1006/overlay-loading-v1/`. Compare complete selected
+Cell/fallback state, stream cursors, allocation attempts and ordered request/store
+digests. Counts: 1,111 outer audits, 15 parent, 1,051,189 permission, 55,408 lookup,
+1,951 image, 12 buffer constructor, 37 per getter and 15 cleanup entries; 95,277
+selected guest stores and 3,410,414 supplied service calls. Caller/register/return
+address, service ABI, immutable inputs and nonselected record bytes pass.
+
+Tracked `tools/prepare_overlay_loading_fixture.py` reproduces the prior fixture
+byte for byte from manifest-hash-checked owned slices. Two decoded streams of
+262144 bytes supply 660 active overlays, 600 nonzero data bytes, 243 types and
+13,515 Cells. Images are deliberately supplied resident; the constructor's index/
+data writes are diagnostic fixture effects. No original availability/placement
+is inferred. All prior 34 source/runner sets and decoder stay current; final audit
+covers **36 sets / 772 source entries**.
+
+Both builds, **525 Python tests**, **31 normal / 30 sanitizer CTests**, source/
+diff/local-link audits and actual rebuilt SDL baseline pass. The occluded frame
+was inspected. Baseline selection/right-click/light/culling/clipping/cache/pan
+coverage is native integration, not new overlay or original-frame fidelity.
+Only Apple Silicon macOS is tested. Both engine hashes remain e6418111...;
+embedded version, patch lineage and reported no-CD provenance remain separate.
+
+Fresh driver/original/native 106.843/106.119/0.140 s (CLI 107.007 s). Normal/
+sanitizer replay CLI 0.743/10.054 s. Initial builds 17.930/7.874 s, guard rebuilds
+5.770/4.796 s. Final test.command 1.177 s, sanitizer CTest 2.122 s, unittest suite
+0.339 s and SDL 4.291 s. Preparation tests initially had three failures/one error
+from macOS temporary path aliasing; resolved test roots fix it. No original/native
+mismatch or gameplay repair. Full delivery/initial continuation elapsed unavailable.
+No worker, new Windows/source/system action or transfer.
+
+**Continue the same capability:** actual temporary Overlay constructor/Object
+Unlimbo/Cell placement effects and overlay-bearing map resource/wall-owner effects;
+then prepared Cell/TMP through actual Foot/base-depth consumers and Unit/world
+integration. Require actual SDL level crossing and parked `(51,72)`, elevation 4.
+Runtime map-depth fields remain neutral. Full base/default/parser/actor/contact/
+heap/cache lifetime, scheduling/camera/fog/UI/pathfinding and whole-frame parity
+stay open. Baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves, L toggles
+light, R resets. Detailed reproduction commands are in the linked recovery note.
+
+# Historical checkpoints
+
 # Handoff — overlay registry and INI inputs verified
 
 October 15, 2026, after `b2ade29`.

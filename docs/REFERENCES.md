@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 decoded overlay map loading:
+[OVERLAY_LOADING_1006.md](OVERLAY_LOADING_1006.md) consults pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `OverlayClass.h`,
+`OverlayTypeClass.h`, `CellClass.h`, `MapClass.h`. Hypothesis: map bytes select
+registry slots and reader order/special restoration affect later Cell inputs.
+Exact base complete-root execution verifies 1,111 fresh cases and both replays,
+with actual full-map permission/lookup/resident image/buffer/empty cleanup children.
+Decoded streams, image availability and temporary placement effects stay supplied;
+the constructor is inspected separately, not executed here. No upstream/header/
+generated/lifted code was incorporated. Recomp is not a base oracle; no original
+parser/startup/complete placement/runtime/full-frame claim follows.
+
 October 15 overlay registry/INI inputs: [OVERLAY_TYPES_1006.md](OVERLAY_TYPES_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
