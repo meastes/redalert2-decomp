@@ -64,6 +64,11 @@ original/native results and both replays: Facing constructors, status-timer
 decisions and selected initial fields. Constructor barrel facing is zero; the
 existing voxel fixture's neutral pitch still requires verified placement/type
 initialization. This new helper remains unwired.
+[FireAngle and ordinary placement](docs/UNIT_PLACEMENT_1006.md) add 1,588 fresh
+original/native results and both replays, including actual stock initialization
+followed by the complete Techno wrapper. The tested stock barrel settles at
+facing 14336; the current flat-barrel presentation remains approximate pending
+the nonneutral pose/cache path. Base placement/map/house effects remain supplied.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

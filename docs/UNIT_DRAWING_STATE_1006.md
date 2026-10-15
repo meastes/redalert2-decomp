@@ -1,5 +1,11 @@
 # Supplied RA2 1.006 scoped drawing state and status timer
 
+[UNIT_PLACEMENT_1006.md](UNIT_PLACEMENT_1006.md) now verifies the candidate
+FireAngle/placement boundary below: scoped stock default 8, actual facing
+initializers and complete Techno wrapper yield settled pitch 14336. Its base
+placement/map/house services remain supplied; nonneutral drawing is still open.
+The earlier pending statements below retain this checkpoint's date and scope.
+
 October 15, 2026, after `b9988d5`. **2,347 fresh original/native results** and
 normal/ASan/UBSan replays pass. This verifies selected constructor fields needed
 by the ordinary Unit drawing path. The helper remains unwired; this is a
