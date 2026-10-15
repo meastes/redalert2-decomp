@@ -18,8 +18,8 @@ docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
 docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
-docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md
-and docs/HANDOFF.md
+docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
+docs/UNIT_DRAW_METADATA_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -254,6 +254,15 @@ before continuing.
   metadata tests do not enable veinhole gameplay. No removal UI is exposed.
 
 ## Delivery cadence trial
+
+- UNIT_DRAW_METADATA_1006.md verifies exact base ZFudge/TooBigToFitUnderBridge
+  fields and scoped defaults with 3,330 fresh results and both replays. Stock HTNK
+  is Cliff=10/Column=8/Tunnel=13/Bridge=0/TooBig=1. Do not wire the earlier +0xBAE=0
+  surface domain as stock Rhino. Actual GetBool executes; integer decoding remains
+  a read-only service, and native text/integer parsing remains a host boundary.
+  Eight aligned blocks, constructor register setup and exact writes are checked;
+  omitted constructor calls' EBX preservation is an ABI boundary. New reader is
+  unwired. Recover nonzero selection/contact/conditional split drawing next.
 
 - FOOT_DEPTH_1006.md adds 5,952 fresh Foot depth/gradient/cell/pixel results and
   both replays, 20 complete ranges / 1,340 instructions and 9,152 new audited roots.

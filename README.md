@@ -42,6 +42,11 @@ Field construction remains supplied; the helper is unwired.
 results and both replays, with all five complete cell predicates and actual
 healthy base depth nested into final surface pixels. Stock field/map association
 and runtime wiring remain open.
+[Stock drawing metadata](docs/UNIT_DRAW_METADATA_1006.md) adds 3,330 fresh
+results and both replays. HTNK enables `TooBigToFitUnderBridge` and uses
+Cliff/Column/Tunnel/Bridge values 10/8/13/0; its nonzero surface-selection branch
+must be recovered before wiring the final wrapper. Original integer parsing and
+full type construction remain open; the new reader is unwired.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
