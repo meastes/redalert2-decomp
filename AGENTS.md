@@ -46,6 +46,19 @@ Also read docs/OVERLAY_MAP_PREPARATION_1006.md.
 Also read docs/OVERLAY_MAP_RESOURCES_1006.md.
 Also read docs/RESOURCE_TYPES_1006.md.
 Also read docs/RESOURCE_MAP_INPUTS_1006.md.
+Also read docs/RESIDENT_CELL_1006.md.
+
+- RESIDENT_CELL_1006.md joins actual complete Cell/LAT/classifier/no-occupant
+  passability/permission/lookup/TMP: 784 fresh cases and both replays, 14 entered
+  ranges / 1,728 instructions from 19 allowed ranges / 1,968 inspected. Preserve
+  shared input mutation, saved TMP after LAT changes and passability store before
+  observers. Initial/type/resource/default/INI/geometry/table/Wheel inputs remain
+  supplied. Current affected proofs: cell-preparation-v5/map-preparation-v6/
+  resident-map-v5, freshly regenerated with unchanged commands/results/labels.
+  Inventory 56 sets / 1,508 entries. Helper unwired; overlay placement/parent
+  still uses diagnostic recalculation. Bind immediate ordered field forwarding,
+  then verify overlay-bearing parent before Foot/world/actual SDL crossing/cliff.
+  Keep runtime depth neutral; no completed playable capability or workers.
 
 - RESOURCE_MAP_INPUTS_1006.md supplies initialized resource records to shared
   overlay preparation: nine fresh phase scenarios and both replays, all 660 owned

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Shared resident Cell recalculation](RESIDENT_CELL_1006.md) executes actual
+LAT/classifier/passability/permission/lookup/TMP together: 784 fresh results and
+both replays, 14 entered ranges / 1,728 instructions from 19 allowed complete
+ranges / 1,968 inspected instructions. Preserve current-state visibility and
+saved TMP across LAT mutation. Three affected prior proofs are fresh with
+unchanged results; 56 sets / 1,508 source entries remain current. Type/initial/
+table/geometry inputs remain supplied; overlay placement/parent/runtime unwired.
+
 [Initialized resource map inputs](RESOURCE_MAP_INPUTS_1006.md) bind recovered
 resource list construction/INI to shared overlay placement/update: nine fresh
 scenarios, both replays and all 660 owned overlays. Three type roots and 40 overlay

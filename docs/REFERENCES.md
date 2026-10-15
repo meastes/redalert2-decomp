@@ -1,5 +1,16 @@
 # Public reference workflow
 
+October 15 resident Cell join: [RESIDENT_CELL_1006.md](RESIDENT_CELL_1006.md)
+consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`
+`CellClass.h` SetupLAT/RecalcAttributes, `OverlayTypeClass.h` and
+`ObjectTypeClass.h`. Hypothesis: actual child nesting retains saved TMP/type
+after LAT changes and exposes resource clearing before passability/lookups.
+Exact base execution verifies 784 cases and both replays, 14 entered ranges /
+1,728 instructions. Original initialization/overlay reader/map parent/runtime
+remain boundaries. No upstream/header/generated/lifted code was incorporated.
+Recomp is not an oracle and YR names remain leads; licenses remain unchanged.
+
 October 15 initialized resource/map binding:
 [RESOURCE_MAP_INPUTS_1006.md](RESOURCE_MAP_INPUTS_1006.md) consults recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
