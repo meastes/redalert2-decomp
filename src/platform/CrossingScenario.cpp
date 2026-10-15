@@ -28,16 +28,21 @@ Simulation CrossingScenario::initial(const GameAssets& a) const {
 }
 void CrossingScenario::center(Renderer& view) const {view.camera.zoom=2;view.centerScenery(scenery);}
 CrossingRegression::CrossingRegression(const GameAssets& a,const Renderer& view,const std::filesystem::path& output)
-    :assets_(a),bare_(withoutScenery(a)),baseline_(bare_,view.width,view.height,view.playerColor()),output_(output){
+    :assets_(a),bare_(withoutScenery(a)),baseline_(bare_,view.width,view.height,view.playerColor()),output_(output),lightDemo_(view.hasLight()){
+    if(lightDemo_)baseline_.addLightDemo(CrossingScenario::lightX,CrossingScenario::lightY);
     if(!output.empty()){
         std::filesystem::create_directories(output);
         csv_.open(output/"frames.csv");require(bool(csv_),"Cannot create crossing CSV");
-        csv_<<"sample,tick,x,y,visible_pixels,without_scenery,hidden_pixels,clears,foot_queries,draws,extras\n";
+        csv_<<"sample,tick,x,y,visible_pixels,without_scenery,hidden_pixels,clears,foot_queries,draws,extras,caller_calls,light_lookups,brightness\n";
     }
 }
 void CrossingRegression::sample(const Simulation& sim,const Renderer& view){
     require(view.dynamicClears==assets_.scenery.size()+1&&view.footQueries==2&&view.unitDrawCalls==1&&
             view.extrasCalls==1&&view.unitVisible,"Crossing did not use ordinary dynamic traversal and Unit gate");
+    require(view.unitCallerCalls==1&&view.unitLightLookups==2,"Crossing did not use complete Unit DrawIt and both light lookups");
+    const auto p=unitLightCell(sim.drive.position.x,sim.drive.position.y);const auto* cell=assets_.cell(p.x,p.y);
+    require(cell&&view.lastUnitBrightness==view.unitBrightnessAt(*cell),"Caller brightness did not follow current Drive cell");
+    minimumBrightness_=std::min(minimumBrightness_,view.lastUnitBrightness);maximumBrightness_=std::max(maximumBrightness_,view.lastUnitBrightness);
     // Only the diagnostic renderer loses scenery. Orders always use the full
     // original map's conservative clearance, including its scenery occupation.
     baseline_.camera=view.camera;baseline_.draw(sim);
@@ -48,7 +53,7 @@ void CrossingRegression::sample(const Simulation& sim,const Renderer& view){
     occluded_+=hidden>0;emerged_|=occluded_>0&&hidden==0;last_=hidden;
     if(csv_)csv_<<samples_<<','<<sim.tick<<','<<sim.drive.position.x<<','<<sim.drive.position.y<<','
         <<view.vehiclePixels<<','<<baseline_.vehiclePixels<<','<<hidden<<','<<view.dynamicClears<<','
-        <<view.footQueries<<','<<view.unitDrawCalls<<','<<view.extrasCalls<<'\n';
+        <<view.footQueries<<','<<view.unitDrawCalls<<','<<view.extrasCalls<<','<<view.unitCallerCalls<<','<<view.unitLightLookups<<','<<view.lastUnitBrightness<<'\n';
     ++samples_;
 }
 void CrossingRegression::finish(const Simulation& sim,Renderer& view){
@@ -59,6 +64,7 @@ void CrossingRegression::finish(const Simulation& sim,Renderer& view){
     const auto final=view.pixels;const auto camera=view.camera;
     if(!output_.empty())view.writePpm(output_/"exit.ppm");
     Renderer fresh(assets_,view.width,view.height,view.playerColor());fresh.camera=camera;fresh.draw(sim);
+    if(lightDemo_){fresh.addLightDemo(CrossingScenario::lightX,CrossingScenario::lightY);fresh.draw(sim);}
     require(fresh.pixels==final,"Moving renderer left a trail compared with fresh final rendering");
     view.draw(sim,true,true,false,false);
     require(view.pixels==final,"Crossing final frame changed with lit/shadow cache bypass");
@@ -80,16 +86,30 @@ void CrossingRegression::finish(const Simulation& sim,Renderer& view){
         require(fresh.pixels==view.pixels,"Partly clipped Unit differs from a fresh render");
     }
     view.camera=camera;view.draw(sim);require(view.pixels==final,"Pan-away/return did not restore the final scene");
+    if(lightDemo_){
+        require(maximumBrightness_>minimumBrightness_,"Moving caller did not traverse different current-cell light values");
+        const auto lit=view.pixels;const auto brightness=view.lastUnitBrightness;
+        const auto litBuilds=view.voxelBuilds,shadowBuilds=view.shadowBuilds;const auto* converter=&view.unitConverter();
+        view.setLightActive(false);view.draw(sim);
+        require(view.lastUnitBrightness<brightness&&view.pixels!=lit&&view.voxelBuilds==litBuilds&&view.shadowBuilds==shadowBuilds&& &view.unitConverter()==converter,
+                "Light toggle failed to change caller brightness while retaining indexed images and house converter");
+        view.setLightActive(true);view.draw(sim);
+        require(view.pixels==lit&&view.lastUnitBrightness==brightness&&view.voxelBuilds==litBuilds&&view.shadowBuilds==shadowBuilds,
+                "Light toggle failed to restore complete drawing without rebuilding indexed images");
+    }
     if(!output_.empty()){
         csv_.close();require(!csv_.fail(),"Crossing CSV write failed");
         std::ofstream report(output_/"summary.json");
         report<<"{\n  \"evidence\": \"native integration only\",\n  \"engine_sha256\": \""<<assets_.engineDataSource
               <<"\",\n  \"map\": \"mp03t4.map\",\n  \"scenery\": \"trff03 at 89,103\",\n  \"updates\": "<<sim.tick
               <<",\n  \"samples\": "<<samples_<<",\n  \"maximum_hidden_pixels\": "<<maximum_
-              <<",\n  \"occluded_samples\": "<<occluded_<<",\n  \"fresh_final_equal\": true,\n  \"offscreen_checks\": 4,\n  \"partial_clip_checks\": 2,\n  \"cache_bypass_equal\": true,\n  \"pan_return_equal\": true\n}\n";
+              <<",\n  \"occluded_samples\": "<<occluded_<<",\n  \"complete_unit_caller\": true,\n  \"light_lookups_per_draw\": 2,\n  \"light_demo\": "<<(lightDemo_?"true":"false")
+              <<",\n  \"minimum_brightness\": "<<minimumBrightness_<<",\n  \"maximum_brightness\": "<<maximumBrightness_
+              <<",\n  \"fresh_final_equal\": true,\n  \"offscreen_checks\": 4,\n  \"partial_clip_checks\": 2,\n  \"cache_bypass_equal\": true,\n  \"pan_return_equal\": true\n}\n";
         require(bool(report),"Crossing report write failed");
     }
     std::cout<<"Native crossing: "<<samples_<<" samples / "<<sim.tick<<" updates, "<<maximum_
-             <<" maximum hidden pixels / "<<occluded_<<" occluded samples; fresh final, cache bypass, offscreen culling, partial clipping and pan return: PASS\n";
+             <<" maximum hidden pixels / "<<occluded_<<" occluded samples; complete Unit caller, two light lookups, brightness "<<minimumBrightness_<<".."<<maximumBrightness_
+             <<"; fresh final, cache bypass, offscreen culling, partial clipping and pan return: PASS\n";
 }
 }

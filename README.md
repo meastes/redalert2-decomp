@@ -4,6 +4,24 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+The current patched renderer uses the [complete healthy Unit drawing chain](docs/UNIT_CALLER_WORLD_1006.md):
+ordinary visibility/DrawIt, current-cell brightness, settled stock barrel pitch,
+body/turret/barrel staging and compressed caches, final world surfaces and shadows.
+Run `./run.command --crossing-light-demo`, select the Rhino, then press **G** or
+right-click to move; **L** toggles the host-placed light and **R** resets the tank.
+The native scenario checks movement through changing cell light, scenery occlusion,
+cache reuse/bypass, clipping and no trails. Camera, visibility, actor/map initialization,
+pool ownership/lifetime and UI remain bounded host policies; whole-frame parity is open.
+The complete join passes 56 fresh exact-binary cases and normal/sanitizer replay;
+79,978 eligible earlier original results replay per build. These scoped comparisons
+and actual SDL checks do not establish original whole-frame fidelity.
+Build with `./build.command`; run owned-data regressions with
+`./test.command --data-dir "$PWD/private/official-1006-probe"`.
+
+The checkpoint descriptions below retain their historical scope. Statements that
+these helpers are unwired or that runtime uses flat barrel pitch are superseded
+by the current integration note above; their original evidence is unchanged.
+
 Milestone 20 delivers a [moving Rhino/scenery crossing](docs/CROSSING_1006.md).
 Run `./run.command --crossing-demo`, select the Rhino, press **G** to move past
 the traffic light, and **R** to reset. It uses recovered ordinary static/dynamic

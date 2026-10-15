@@ -7,6 +7,7 @@
 #include "assets/RasterData.hpp"
 #include "assets/Shp.hpp"
 #include "assets/TerrainTypes.hpp"
+#include "assets/UnitDrawMetadata.hpp"
 #include "sim/TerrainLifecycle.hpp"
 #include <set>
 #include <optional>
@@ -33,6 +34,7 @@ public:
     std::map<std::string,HsvColor> playerColors; // named [Colors] inputs, no house-ID assumptions
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
     VehiclePart body,turret,barrel;
+    UnitDrawMetadata unitDrawMetadata; // Patched healthy drawing fields only.
     int rot=0,speed=0;
     double extraUnitLight=0; // explicit rules value; quantized by render recovery
     bool passive=false;

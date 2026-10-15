@@ -17,6 +17,7 @@
 #include "render/StaticTerrainTraversal.hpp"
 #include "render/DynamicTraversal.hpp"
 #include "render/UnitVisibility.hpp"
+#include "render/UnitCallerWorld.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -47,12 +48,17 @@ class Renderer {
     UnitStaging staging_;
     IndexRemap stagingRemap_{};
     ShadowCache shadowCache_;
+    UnitVoxelShadowWorldState unitWorld_;
+    UnitDrawResource unitResource_;
+    UnitScreenRegistry unitRegistry_;
+    std::vector<FootDepthCell> unitDepthCells_; // Supplied neutral flat fields.
     std::string playerColor_;
     void terrain();
     const RasterFrame& prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache);
     void vehicle(const Simulation& sim,PixelPoint at,PixelRect clip);
     void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip);
     void drawVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
+    void drawPatchedVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
     void drawDynamic(const Simulation&,bool shadows,bool shadowCache,bool voxelCache);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
@@ -69,6 +75,8 @@ public:
     std::size_t voxelBuilds=0,voxelHits=0;
     // Per-display integration telemetry, not original actor ownership/scheduling.
     std::size_t dynamicClears=0,footQueries=0,unitDrawCalls=0,extrasCalls=0;
+    std::size_t unitCallerCalls=0,unitLightLookups=0;
+    int lastUnitBrightness=0;
     bool unitVisible=false;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
     void addLightDemo(int x,int y); // explicit host placement of stock invisible light

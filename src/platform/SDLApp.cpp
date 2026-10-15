@@ -15,7 +15,7 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
@@ -25,6 +25,8 @@ Options options(int argc,char** argv) {
         else if(arg=="--player-color") o.playerColor=value();
         else if(arg=="--light-demo") o.lightDemo=true;
         else if(arg=="--crossing-demo") o.crossingDemo=true;
+        else if(arg=="--crossing-light-demo") o.crossingDemo=o.crossingLight=true;
+        else if(arg=="--crossing-light-smoke-test") {o.crossingDemo=o.crossingSmoke=o.crossingLight=true;o.crossingOutput=value();}
         else if(arg=="--crossing-smoke-test") {o.crossingDemo=o.crossingSmoke=true;o.crossingOutput=value();}
         else if(arg=="--detail") {
             const auto raw=value();std::size_t used=0;o.detail=std::stoi(raw,&used);
@@ -45,6 +47,8 @@ Options options(int argc,char** argv) {
               <<"--light-demo places one stock invisible INGALITE near the tank; L toggles it (host demo).\n"
               <<"--crossing-demo stages the supplied 1.006 Rhino/traffic-light crossing; select, then G to move.\n"
               <<"--crossing-smoke-test PRIVATE_OUTPUT_DIR tests actual SDL selection/move and saves native diagnostics.\n"
+              <<"--crossing-light-demo adds one stock invisible light; L toggles it (host placement).\n"
+              <<"--crossing-light-smoke-test PRIVATE_OUTPUT_DIR also checks moving cell light and reversible toggles.\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
@@ -71,6 +75,7 @@ int main(int argc,char** argv) {
         auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
         if(crossing)crossing->center(view);
+        if(o.crossingLight)view.addLightDemo(ra2::CrossingScenario::lightX,ra2::CrossingScenario::lightY);
         std::unique_ptr<ra2::CrossingRegression> crossingCheck;
         if(o.crossingSmoke)crossingCheck=std::make_unique<ra2::CrossingRegression>(assets,view,o.crossingOutput);
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
