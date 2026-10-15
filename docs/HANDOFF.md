@@ -1,4 +1,44 @@
-# Handoff — ordinary Foot depth/gradient and nested final pixels verified
+# Handoff — stock depth and bridge drawing metadata verified
+
+October 15, 2026, after `bd59b6e`. [UNIT_DRAW_METADATA_1006.md](UNIT_DRAW_METADATA_1006.md)
+adds **3,330 fresh original/native results** and both normal/ASan/UBSan replays.
+Exact base strings, read/call/store blocks and scoped register/default stores
+establish ZFudgeCliff/Column/Tunnel/Bridge and TooBigToFitUnderBridge. Defaults
+are **10/5/10/0/0**; supplied stock HTNK resolves **10/8/13/0/1**.
+
+**Stock HTNK enables +0xBAE. Do not wire the earlier zero-field surface profile
+as stock Rhino.** Recover its initial predicate/contact selection and conditional
+split final draw before runtime wiring. The new metadata reader is unwired;
+milestone 20's composition remains the runtime capability. Full type/model
+construction, neutral actor associations and complete nested drawing remain open.
+
+Eight aligned scoped blocks / 46 instructions supplement the complete existing
+parent/helper inspection. 9,992 blocks, 13,316 read-only integer-service calls,
+3,329 unrelated original-only +0xBA9 byte writes and eleven inherited setup roots
+are audited. Actual GetBool executes; GetInt decoding is supplied. EBX preservation
+across omitted constructor calls is an ABI boundary, not whole construction proof.
+Native text/integer parsing, ownership and whole-frame parity remain open.
+
+Receipts: `private/unit-draw-1006/draw-metadata-v2/`; v1 remains separate after
+strengthened EBX inspection and removal of an unverified unrelated-field label.
+Both supplied engines rehash equal `e6418111...`, retaining reported no-CD
+provenance. Normal/sanitizer builds, **269 distinct Python tests**, **8 normal /
+7 sanitizer CTest checks**, audits and replays pass. The preceding same-continuation
+SDL crossing remains unchanged runtime evidence, not a new metadata playtest.
+Builds 4.05/3.40 s; fresh v2 driver/original/native 2.370/1.571/0.048 s. No build,
+comparison or game-playtest failure; an unaligned discovery slice was replaced
+with complete-parent inspection before verification. Private accounting records
+closing time. No Windows/source-install/system changes, workers or cache work.
+
+**Continue the same healthy Rhino drawing delivery.** Recover the stock nonzero
+surface-selection/contact/split domain, then model/neutral actor associations and
+complete caller/cache/raster/staging/surface nesting. Moving/turning past scenery
+and changing current-cell light remains the observable scenario. Full construction,
+ownership, decorations, outer scheduling, camera/fog/UI and frame parity remain
+open. Full base RA2/YR is active and incomplete; this is local verification,
+not independent acceptance or a new gameplay milestone.
+
+# Earlier handoff — ordinary Foot depth/gradient and nested final pixels verified
 
 October 15, 2026, after `06c2c8c`. [FOOT_DEPTH_1006.md](FOOT_DEPTH_1006.md)
 adds **5,952 fresh original/native results**, both normal/ASan/UBSan replays,

@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 draw-metadata checkpoint: [UNIT_DRAW_METADATA_1006.md](UNIT_DRAW_METADATA_1006.md)
+revisits pinned recomp voxel docs/LICENSE and YRpp TechnoType/UnitType fields.
+Exact base strings/call/store/default blocks verify ZFudge and bridge-size names;
+3,330 fresh results and both replays establish selected field values. HTNK's
+nonzero TooBig flag requires the previously excluded surface-selection branch.
+Actual GetBool executes, GetInt decoding remains supplied, and full construction/
+runtime integration remain open. No upstream/header/generated code was adopted.
+
 October 15 Foot-depth checkpoint: [FOOT_DEPTH_1006.md](FOOT_DEPTH_1006.md)
 consults pinned recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/TechnoType
 headers as depth/gradient leads. Exact base slots, complete predicates, direction
