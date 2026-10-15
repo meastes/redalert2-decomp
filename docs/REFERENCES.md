@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 initial map geometry: [MAP_GEOMETRY_1006.md](MAP_GEOMETRY_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,
+`MapClass.h` CreateEmptyMap/SetVisibleRect and rectangle/buffer declarations.
+Hypothesis: Size/LocalSize initialize the permission geometry. Recomp supplies no
+verified base map-creation algorithm; YR declarations are naming leads. Exact
+base complete roots/children, actual Map RTTI/slots and 1,067 fresh comparisons
+verify initial empty-table reuse=1 geometry, selected Cell initialization, buffer
+numeric/fill and empty-actor visible bounds. Full INI/screen/reset callers are
+inspection only. No upstream/header/generated/lifted code was incorporated.
+Heap/zone/light/graphics services, loaded-image/full initialization, ownership,
+runtime integration and whole-frame parity remain outside the claim.
+
 October 15 selected theater inputs: [THEATER_TILE_INPUTS_1006.md](THEATER_TILE_INPUTS_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`,

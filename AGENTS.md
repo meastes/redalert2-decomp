@@ -29,8 +29,21 @@ docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md,
 docs/SHADOW_VOXEL_WORLD_1006.md, docs/UNIT_VOXEL_SHADOW_WORLD_1006.md,
 docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
-docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md and docs/HANDOFF.md
+docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
+docs/MAP_GEOMETRY_1006.md and docs/HANDOFF.md
 before continuing.
+
+- MAP_GEOMETRY_1006.md verifies initial empty-table/reuse=1 geometry, actual
+  Cell/position/buffer children and complete empty-actor visible bounds: 1,067
+  fresh results and both replays. Eight complete ranges / 1,948 instructions;
+  three complete INI/screen/reset callers are inspection only. Preserve Y-major
+  creation, constructor/position/level order, wrapped buffer arithmetic, partial
+  byte initialization and possible negative visible sizes. Supplied 80x85 creates
+  13,515 cells. Native positive dimensions/sum<=256 and empty-storage guards are
+  safety boundaries. Heap/zone/light/graphics services and full map initialization
+  remain supplied/open. Current geometry-v2 is fresh after a faster allocation
+  audit; v1 remains historical. No runtime neutral fields promoted. Verify loaded
+  TMP/type and broader initialization before Foot/world/SDL crossing/cliff delivery.
 
 - THEATER_TILE_INPUTS_1006.md verifies selected theater bases/shifts/type defaults:
   481 fresh complete-loader/actual-tile-constructor projections and both replays,
@@ -38,8 +51,9 @@ before continuing.
   ShadowCaster with nonzero ShadowTiles, not Morphable (+0x2B0). Rename only;
   guarded neighbor writes remain refused. Current receipts theater-inputs-v2,
   cell-attributes-v3 and cell-preparation-v3 are fresh, never relabeled. Earlier
-  v1/v2 scopes remain historical. Verify loaded-image/type association, map geometry
-  and initialization next, then complete map/Foot/world integration and SDL
+  v1/v2 scopes remain historical. Selected initial map geometry is verified
+  separately; verify loaded-image/type association and broader initialization next,
+  then complete map/Foot/world integration and SDL
   crossing/cliff acceptance. No runtime neutral field is promoted by this projection.
 
 - MAP_CELL_PREPARATION_1006.md nests actual LAT/passability/permission/lookup/TMP

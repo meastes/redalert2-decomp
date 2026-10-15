@@ -4,13 +4,21 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Initial map geometry](docs/MAP_GEOMETRY_1006.md) now verifies initial cell
+creation, buffer numeric/fill inputs and visible-rectangle bounds: 1,067 fresh
+original/native results and normal/sanitizer replays. Original creation produces
+13,515 cells for the supplied 80x85 map. Heap/zone/light/graphics services remain
+supplied; complete map loading and loaded-image/type association are pending.
+This preparation checkpoint leaves runtime neutral fields in place.
+
 [Selected theater tile inputs](docs/THEATER_TILE_INPUTS_1006.md) now verify the
 General set-number to tile-base associations, ordered index shifts and selected
 type defaults: 481 fresh original/native results and both replays, including all
 838 supplied temperate primary types with images deliberately absent. This also
 corrects the Cell guard's provisional `morphable` name to `shadowCaster`; affected
-Cell suites have fresh v3 receipts. Loaded-theater/map geometry/initialization and
-Foot integration remain pending. No new playable capability is claimed here.
+Cell suites have fresh v3 receipts. Loaded-theater/full initialization and
+Foot integration remain pending; selected initial geometry is verified above.
+No new playable capability is claimed here.
 
 [Decoded map-cell inputs](docs/MAP_CELL_INPUTS_1006.md) now have 537 fresh
 exact-patched results and normal/sanitizer replay, including the original reader

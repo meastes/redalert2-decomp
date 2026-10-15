@@ -1,3 +1,69 @@
+# Handoff — initial map geometry verified
+
+October 15, 2026, after `0991d63`.
+[MAP_GEOMETRY_1006.md](MAP_GEOMETRY_1006.md) adds **1,067 fresh original/native
+results** and both replays: 18 initial creation, 24 buffer and 1,025 visible-bound
+cases. Eight complete ranges / 1,948 instructions execute actual Cell/Abstract/
+null-scenario registration, packed position and intersection children. Initial
+pointer table is empty, reuse=1, actors absent; heap/zone/light/graphics/vector
+services are supplied. Complete map INI/screen/reset callers are separately
+inspected (three ranges / 786 instructions), not executed as a map-loading chain.
+No runtime neutral field is promoted. This is a prerequisite of the same map-depth
+crossing/cliff capability, not a new playable milestone or independent acceptance.
+
+Preserve Y-major diamond creation, full x/y reset to zero, bounds 1..width+height-1,
+diamond globals width/width+2*height, constructor/position/level selected-store order
+and terminal fallback construction. Buffer arithmetic wraps; only bytes 0/1 of
+four-byte records initialize to 7/0, secondary allocation stays untouched, and
+subzone capacities use signed wrapped area divided by 4/16/64 toward zero.
+Visible intersection then applies x/y>=2 and full.width-x-2/full.height-y-6 caps;
+negative final dimensions remain. Actual initial creation produces **13,515
+cells** for supplied Size 0,0,80,85; LocalSize is 5,5,70,73. Original creation
+uses level zero before later INI Level/Fill. `0x548490` resets existing cells;
+`0x52B2E0` is a tile selection/load sweep, not Cell recalculation. Native positive
+dimensions/sum<=256, empty-storage and malformed-buffer refusals are safety guards.
+
+Current receipts `private/map-depth-1006/geometry-v2/` contain fresh expectations,
+report and normal/sanitizer replays. V1 remains historical after an audit speed
+change; both fresh result payloads agree exactly. Counts: 18 creation entries,
+33 actual buffer entries, 1,025 visible/intersection entries each, 64,175 actual
+position setters, 64,193 Cell/Abstract/registration entries each, 9,422,031 guest
+stores and 65,671 supplied service calls. Selected Cell fields/stores, Map fields,
+caller ESP/return/stack/registers, immutable headers/globals, dynamic allocation
+bounds and buffer/cell tails pass. Full constructor/all read-write order/heap
+ownership/broader preparation/full-frame parity remain outside the claim.
+
+Both builds, **429 Python tests**, **22 normal / 21 sanitizer CTests**, source/
+diff/local-link audits pass. Twelve prior drawing/input/children/attributes/joined/
+theater runner/source identity sets remain unchanged (`geometry-retention.json`),
+including all 160 complete-world entries. Runtime source is unchanged; no new SDL
+playtest for this unwired prerequisite. Fresh v2 driver/original/native
+41.316/40.939/0.041 s; v1 103.500/103.027/0.060 s. Normal/sanitizer replay CLI
+0.414/1.555 s, native 0.027/1.224 s. CTest 0.25/1.71 s; Python discovery 0.462 s.
+Private geometry-start/attempts/replay-times/closing/log records retain inherited
+work, unavailable build/whole-delivery elapsed times, initial padding-boundary
+inspection correction and a sandbox-denied read-only process listing. V1 completed
+before an attempted interruption; no run was terminated and no original execution
+failed. Direct allocation checks reduced harness cost without a cache subsystem.
+No worker, game playtest repair, source-install/system/Windows change or transfer.
+Both e6418111... engine copies were rehashed unchanged; no-CD provenance remains.
+Only Apple Silicon macOS is tested.
+
+**Continue the same capability:** verify loaded TMP/type associations, broader
+map/buffer initialization and remaining supplied direction/land-speed inputs.
+`0x54B2E0/0x54FDA0/0x54EBD0` are still fixture services; the complete creation
+root around them does not recover their effects. Keep runtime neutral Foot tile/
+flags/tube/cliff/contact fields until the relevant construction/unsupported branch
+guards are proven. Then join prepared cells with retained Foot depth/Unit/world
+drawing and require actual SDL level crossing and parked cliff `(51,72)`,
+elevation 4. Actor/map/contact/cache/heap lifetime, pathfinding, scheduling/camera/
+fog/UI and whole-frame parity remain open. Full base RA2 then YR remains active
+and incomplete. Existing runnable checkpoint: `./build.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. New build/run/test/recovery commands are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — selected theater tile bases/defaults verified
 
 October 15, 2026, after `360ba0c`.
