@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[OVERLAY_PLACEMENT_1006.md](OVERLAY_PLACEMENT_1006.md) verifies 1,180 fresh
+ordinary loaded Overlay constructor/Mark/Object Unlimbo/identity results and both
+replays. Preserve counter wrapping and registration before invalid checks,
+unchanged position adjustment, base mutations before rejection and resource then
+crate then recalculation/retirement order. Base construction and retirement roots
+are inspection only; lookup/resource/recalculation/retirement effects stay supplied.
+No reader nesting/runtime/full-frame claim follows.
+
 [OVERLAY_LOADING_1006.md](OVERLAY_LOADING_1006.md) verifies the complete decoded
 map reader with actual full-map permission, lookup, resident image getter, buffer
 dimensions and empty cleanup: 1,111 fresh results and both replays. Preserve

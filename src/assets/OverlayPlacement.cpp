@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "assets/OverlayPlacement.hpp"
+#include <bit>
+#include <climits>
+#include <stdexcept>
+
+namespace ra2 {
+namespace {
+void check(const OverlayTypeInputs* type){
+    if(!type)throw std::invalid_argument("Missing temporary overlay type");
+    const int i=type->index;
+    if(type->wall||type->land==9||type->cellAnim||i==0x18||i==0x19||i==0xed||i==0xee||
+       i==0x7e||i==0xa7||(i>=0x7a&&i<=0x7d)||(i>=0xe9&&i<=0xec))
+        throw std::invalid_argument("Alternate overlay placement requires recovery");
+}
+void emit(const OverlayPlacementServices& s,unsigned role,unsigned offset,unsigned size,std::uint32_t value){
+    if(s.store)s.store(role,offset,size,value);
+}
+template<class T> void put(T& field,T value,const OverlayPlacementServices& s,unsigned role,unsigned offset){
+    field=value;emit(s,role,offset,sizeof(T),std::uint32_t(value));
+}
+MapInputPosition cellPoint(Coord p){
+    return {std::bit_cast<std::int16_t>(std::uint16_t(p.x/256)),
+            std::bit_cast<std::int16_t>(std::uint16_t(p.y/256))};
+}
+bool baseMark(TransientMapOverlay& actor,int mode,const OverlayPlacementServices& s){
+    if(actor.limbo)return false;
+    const auto redraw=[&]{
+        if(!actor.redraw){
+            if(!s.redraw)throw std::invalid_argument("Missing overlay redraw queue");
+            put(actor.redraw,std::uint8_t(1),s,0,0x75);s.redraw();
+        }
+    };
+    if(mode==2){if(actor.redraw||!actor.onMap)return false;redraw();return true;}
+    if(!s.noAttachedAnimation)throw std::invalid_argument("Missing overlay animation association service");
+    s.noAttachedAnimation();
+    if((mode==1||mode==3)&&!actor.onMap){put(actor.onMap,std::uint8_t(1),s,0,0x74);redraw();return true;}
+    if(mode==0&&actor.onMap){put(actor.onMap,std::uint8_t(0),s,0,0x74);return true;}
+    return false;
+}
+}
+bool markLoadedMapOverlay(TransientMapOverlay& actor,int mode,const OverlayPlacementServices& s){
+    check(actor.type);
+    if(!baseMark(actor,mode,s)||(mode!=1&&mode!=3))return false;
+    if(!s.cell)throw std::invalid_argument("Missing overlay placement Cell lookup");
+    auto& cell=s.cell(cellPoint(actor.position));const auto& type=*actor.type;
+    if(cell.slope>4&&type.index!=0xb2)return false;
+    put(cell.overlay,type.index,s,1,0x44);put(cell.data,std::uint8_t(0),s,1,0x11e);
+    if(type.land==5){
+        if(!s.resource)throw std::invalid_argument("Missing overlay resource update");
+        put(cell.data,std::uint8_t(1),s,1,0x11e);s.resource(cell);
+    }
+    if(type.crate)put(cell.data,std::uint8_t(255),s,1,0x11e);
+    if(!s.recalculate||!s.retire)throw std::invalid_argument("Missing overlay recalculation/retirement services");
+    s.recalculate(cell,-1);
+    put(actor.onMap,std::uint8_t(0),s,0,0x74);put(actor.limbo,std::uint8_t(1),s,0,0x76);
+    s.retire(actor);
+    return true;
+}
+bool unlimboLoadedMapOverlay(TransientMapOverlay& actor,Coord position,std::uint8_t enabled,
+                            const OverlayPlacementServices& s){
+    check(actor.type);
+    if(!enabled||!actor.limbo||actor.onMap)return false;
+    put(actor.limbo,std::uint8_t(0),s,0,0x76);put(actor.redraw,std::uint8_t(0),s,0,0x75);
+    // The actual OverlayType adjustment copies all three coordinates unchanged.
+    put(actor.position.x,position.x,s,0,0x88);put(actor.position.y,position.y,s,0,0x8c);
+    put(actor.position.z,position.z,s,0,0x90);
+    if(!markLoadedMapOverlay(actor,1,s)){put(actor.limbo,std::uint8_t(1),s,0,0x76);return false;}
+    if(actor.active)throw std::invalid_argument("Overlay retirement service retained active actor");
+    return true;
+}
+void constructLoadedMapOverlay(TransientMapOverlay& actor,const OverlayTypeInputs& type,
+    MapInputPosition point,MapInputPosition invalid,int flag,int& placementFlag,
+    std::uint32_t identity,OverlayTransientRegistry& registry,std::uint8_t enabled,
+    const OverlayPlacementServices& s){
+    check(&type);
+    if(registry.count<0||registry.slots.size()>INT_MAX||std::size_t(registry.count)>registry.slots.size())
+        throw std::invalid_argument("Invalid transient overlay registry");
+    if(!s.base)throw std::invalid_argument("Missing temporary Object constructor");
+    s.base(actor);actor.type=&type;emit(s,0,0x98,4,1);
+    // Identity provider association is separate from the map-loading global.
+    std::uint32_t token=0;
+    if(s.identityCounter){token=++*s.identityCounter;emit(s,4,0,4,token);}
+    put(actor.identityToken,token,s,0,0x10);
+    bool append=registry.count<int(registry.slots.size());
+    if(!append&&(registry.owns||registry.slots.empty())&&registry.growth>0){
+        const int capacity=std::bit_cast<std::int32_t>(std::uint32_t(registry.slots.size())+std::uint32_t(registry.growth));
+        if(capacity<0)throw std::invalid_argument("Unsupported transient capacity wrap");
+        append=s.grow&&s.grow(capacity);
+    }
+    if(append){
+        if(std::size_t(registry.count)>=registry.slots.size())throw std::invalid_argument("Transient growth supplied no capacity");
+        const unsigned index=unsigned(registry.count++);
+        emit(s,2,0,4,std::uint32_t(registry.count));registry.slots[index]=identity;emit(s,2,index+1,4,identity);
+    }
+    if(point==invalid)return;
+    placementFlag=flag;emit(s,3,0,4,std::uint32_t(placementFlag));
+    const Coord center{int(point.x)*256+128,int(point.y)*256+128,0};
+    unlimboLoadedMapOverlay(actor,center,enabled,s);
+    placementFlag=-1;emit(s,3,0,4,std::uint32_t(placementFlag));
+}
+}
