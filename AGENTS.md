@@ -31,8 +31,22 @@ docs/UNIT_CALLER_WORLD_1006.md, docs/MAP_CELL_INPUTS_1006.md,
 docs/MAP_CELL_ATTRIBUTES_1006.md, docs/MAP_CELL_CHILDREN_1006.md,
 docs/MAP_CELL_PREPARATION_1006.md, docs/THEATER_TILE_INPUTS_1006.md,
 docs/MAP_GEOMETRY_1006.md, docs/TILE_IMAGE_1006.md,
-docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md and docs/HANDOFF.md
+docs/THEATER_TILE_FILES_1006.md, docs/TILE_VARIANTS_1006.md,
+docs/TILE_SWEEP_1006.md and docs/HANDOFF.md
 before continuing.
+
+- TILE_SWEEP_1006.md verifies complete usage/load parent with actual map iterator,
+  selector/RNG/GetImage/lazy TMP/color children: 129 fresh results and both replays,
+  eleven complete ranges / 926 instructions. Preserve terminal-null cursor advance,
+  fallback selector even at count one, subheader bit-2 forcing, conditional signed
+  count reduction, wrapped usage and second-pass-only load totals. Nonzero force
+  skips usage/reset and preserves incoming cursor; unused lazy images free regardless
+  of ownership while metadata/colors survive. Original tables/initial RNG/cache,
+  Cell/type/table construction and file/heap/vector/timer/log services remain supplied.
+  Current sweep-v2 is fresh after readability changes; v1 stays historical. No
+  runtime neutral field is promoted; broader map preparation/branch guards and
+  Cell-to-Foot/world crossing/cliff delivery remain next. Usage reset/seeding/
+  ownership/lifetime and whole-frame parity are outside this proof.
 
 - TILE_VARIANTS_1006.md verifies the complete Cell selector with actual XOR RNG
   step/resident-null image getter: 320 fresh results and both replays, three
@@ -40,8 +54,9 @@ before continuing.
   small-set/null decisions, 64 retries per cell, linear +/-64 neighbor wrapping,
   raw pattern return, signed-word sub-tile subtraction/division and full RNG/cache
   state/consumption. Tables/initial state remain supplied, not embedded in native
-  code. Seeding/global lifetime, parent usage/count reduction/load sweep and wider
-  map initialization remain open; helper is unwired and runtime fields stay neutral.
+  code. Seeding/global lifetime and wider map initialization remain open; parent
+  usage/count reduction/load sweep are separately verified above. Helpers remain
+  unwired and runtime fields stay neutral.
 
 - THEATER_TILE_FILES_1006.md verifies complete nonlazy file/type/alternate binding
   with actual TMP color preparation: 135 fresh results and both replays, six

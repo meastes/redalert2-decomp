@@ -1,3 +1,70 @@
+# Handoff — complete tile usage/load parent verified
+
+October 15, 2026, after `aac7e6e`.
+[TILE_SWEEP_1006.md](TILE_SWEEP_1006.md) adds **129 fresh original/native
+results** and both replays. Eleven complete ranges / 926 instructions execute
+complete usage/load parent, actual map iterator/reset, selector/XOR RNG, GetImage,
+lazy TMP loader and color children unchanged. Supplied construction/file/heap/
+vector/initial RNG/cache/tables/fixed clock/log services remain explicit. The
+helper is unwired; runtime neutral fields remain. This is another prerequisite
+of the same map-depth crossing/cliff capability, not a playable milestone,
+independent acceptance or original whole-map/frame fidelity.
+
+Preserve terminal-null cursor advance, nonzero force skipping usage/reset without
+clearing usage, valid single-count bypass versus always-selecting fallback,
+subheader raw flag bit-2 forcing, conditional signed remainder and wrapped usage.
+Second pass traverses primary/alternate order and only handles nonzero lazy plus
+nonempty filename. Keep/load on force/usage/RMG policy; otherwise free regardless
+of ownership, clear image/ownership and retain dimensions/colors. Only second-pass
+loads contribute to reported count/bytes; usage-pass loads are excluded. Separate
+usage reset/seeding/global lifetime remain open. Native cursor/dimension/registry/
+chain refusals are safety guards, not original malformed-input parity.
+
+Cases: 128 synthetic plus all **13,515 native-decoded owned map records** / 838
+supplied primary types with only three resident TMPs. Original iteration visits
+every record and terminal null, and all usage stores match in order. The owned
+fixture does not establish full loaded-theater construction. Compare complete
+selected type/image/color and RNG/cache state, final cursor, ordered visits/usage/
+releases/file requests and load totals. Counts: 573 audited callable roots,
+129 parents, 56 resets, 14,463 iterator entries, 2,331 selectors, 36,864 generator
+entries, 1,593 GetImage entries and 302 lazy loads. Caller stack/registers,
+immutable inputs, type-write/allocation/tail guards pass; full memory access/write
+order, original ownership/timer behavior and RMG gameplay are unclaimed.
+
+Current receipts: `private/map-depth-1006/sweep-v2/`. v1 remains historical after
+a readability-only source edit; v2 is freshly executed and its commands/results
+equal v1. Both builds, **461 Python tests**, **26 normal / 25 sanitizer CTests**,
+source/diff/local-link audits pass. Twenty earlier source sets remain unchanged
+(644 source entries, coalesced within each set). Ten normal runners relinked and
+replayed retained expectations successfully; ten sanitizer runners retain identities.
+`sweep-retention.json` records each result. Retained earlier evidence is not new
+original execution. No runtime change/new SDL run is claimed for this prerequisite.
+
+Fresh v2 driver/original/native 6.920/5.818/0.100 s (CLI 7.084 s). Replay CLI
+normal/sanitizer 1.080/1.878 s, native 0.082/0.910 s. Final builds 7.614/7.103 s;
+initial builds 30.322/8.023 s, intermediate normal 6.351 s. Final CTest CLI
+1.335/2.659 s; Python CLI 1.697 s (461 tests). Earlier rebuilt-runner replay CLI
+sum 55.470 s. Some independent checks overlapped. Private sweep start/pilot/
+attempts/verification/closing records retain inherited work and unavailable full
+active-delivery measurement. Pilot and both fresh runs pass; no failed original
+execution or native mismatch. No workers, gameplay repairs, cache infrastructure,
+source-install/system/Windows changes or transfer. Both local engine copies rehash
+to e6418111...; only Apple Silicon macOS is tested and no-CD provenance is unchanged.
+
+**Continue the same capability:** broader map preparation
+`0x54B2E0/0x54FDA0/0x54EBD0`, remaining direction/speed inputs and relevant
+construction/unsupported-branch guards. Do not infer those effects from this
+parent or promote neutral tile/flags/tube/cliff/contact fields early. Then join
+prepared Cell fields to retained Foot depth/Unit/world drawing and require actual
+SDL level crossing and parked cliff `(51,72)`, elevation 4. Map/actor/contact/heap/
+cache lifetime, pathfinding, scheduling/camera/fog/UI and whole-frame parity remain
+open. Full base RA2 then YR stays active/incomplete. Current playable checkpoint:
+`./build.command`, `./run.command --crossing-light-demo`; select Rhino,
+G/right-click moves, L toggles light, R resets. Build/test/fresh/replay commands and
+precise boundaries are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — Cell variant selection and actual RNG step verified
 
 October 15, 2026, after `039bedf`.
