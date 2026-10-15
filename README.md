@@ -34,6 +34,10 @@ original/native scenarios and both replays, executing the complete root with
 actual Drive/Foot/matrix/cache-precheck children. It preserves warm-image pose
 decisions and later shadow key/stencil selection. Final drawing/surface services
 remain supplied; caller/runtime integration is still open.
+[Final Unit surface wrapper](docs/UNIT_SURFACE_1006.md) adds 5,602 fresh
+original/native results and both replays, including actual house selection,
+healthy layer dispatch and complete ordinary final surface/RGB565 pixels.
+Depth/gradient and field construction remain supplied; the helper is unwired.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
