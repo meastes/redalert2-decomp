@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 Unit voxel checkpoint: [UNIT_VOXEL_DRAW_1006.md](UNIT_VOXEL_DRAW_1006.md)
+revisits pinned recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/Locomotion/
+Interfaces. Their body/staging/final/shadow chain is the hypothesis. Exact base
+inspection and 3,200 complete-root scenarios with actual Drive/Foot/matrix/hot-
+empty cache prechecks verify the selected healthy path, including the later
+shadow high-bit/stencil decision. Final Techno/Unit surface draws remain services;
+no YR layout, generated/header or upstream code was adopted. Runtime is unchanged.
+
 October 15 Foot checkpoint: [FOOT_LIT_1006.md](FOOT_LIT_1006.md) consults pinned
 recomp `docs/voxels.md`/LICENSE and YRpp Foot/Techno/Locomotion/Interfaces as
 offset/forwarding leads. Exact base Unit/Drive slots and complete Foot/Drive

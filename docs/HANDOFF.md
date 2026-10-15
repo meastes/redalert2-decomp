@@ -1,4 +1,43 @@
-# Handoff — complete Foot lit forwarding and nested cache verified
+# Handoff — complete healthy Unit voxel drawing caller verified
+
+October 15, 2026, after `d1c9d9a`. [UNIT_VOXEL_DRAW_1006.md](UNIT_VOXEL_DRAW_1006.md)
+adds **3,200 fresh original/native scenarios**, normal/ASan/UBSan replays,
+28 complete inspected ranges / 2,363 instructions and 3,200 audited roots.
+Complete root `0x6FF690..0x7005A5` executes on the healthy flat Track, single-
+turret/zero-offset/neutral-barrel path with actual Drive poses, Facing, matrix
+helpers, hot/empty cache prechecks and complete Foot lit/shadow wrappers. Final
+Techno drawing and Unit surface wrapper remain supplied, as do visibility,
+height/map/brightness/status/surfaces and camera/ramp-zero/template inputs.
+No new original raster pixels, pool or complete startup/ownership execute.
+
+Preserve signed HVA remainder, raw 0x839A58 gate zero->-1/nonzero->0, dirty reset,
+cacheable prechecks and warm-image untransformed body matrices, repeated queries,
+part order, final returned brightness, surface/flag restoration and saved dirty
+clear. The later Track/height-zero false predicate **adds shadow key 0x80000000
+and supplies staging stencil**; true retains the packed key and omits stencil.
+Earlier partial key evidence did not cover this caller decision. Runtime remains
+milestone 20's bounded composition; the new root and drawing caller stay unwired.
+
+Receipts: `private/unit-draw-1006/voxel-root-v1/`, both replays and actual SDL
+crossing. Exact engine identity remains `e6418111...`, with reported no-CD
+provenance. All 246 Python tests, 6 normal / 5 sanitizer CTest checks and audits
+pass. SDL retains 79 samples / 78 updates, 22 occluded samples / 150 maximum
+hidden pixels, no trails, cache bypass, clipping and camera return. These are
+unchanged integration results. Fresh driver/original/native costs:
+30.384/29.798/0.091 s; SDL 2.303 s. The note records remaining timings and
+fixture/discovery adjustments; no accepted fresh run failed or game repair was
+needed. No Windows/source-install/system/worker changes occurred.
+
+**Continue the same healthy Rhino drawing delivery.** Recover ordinary final
+Unit surface wrapper `0x6FF3E0`, confirm required type/model/neutral-field
+associations and nest actual cache/raster/staging/house/surface children with the
+verified caller before wiring runtime. Keep moving/turning past scenery and
+changing cell light as the observable scenario. Complete construction/ownership,
+decorations, outer scheduling, camera/fog/UI and whole-frame parity remain open.
+Full base RA2/YR stays active and incomplete. This is locally verified work,
+not an independently accepted result or a new observable gameplay milestone.
+
+# Earlier handoff — complete Foot lit forwarding and nested cache verified
 
 October 15, 2026, after `1cbc04b`. [FOOT_LIT_1006.md](FOOT_LIT_1006.md)
 adds **2,263 fresh original/native results** and normal/ASan/UBSan replays.
