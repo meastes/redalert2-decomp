@@ -1,3 +1,61 @@
+# Handoff — loaded TMP preparation verified
+
+October 15, 2026, after `764e1ca`.
+[TILE_IMAGE_1006.md](TILE_IMAGE_1006.md) adds **390 fresh original/native
+results** and both replays, including supplied clear/cliff/slope images. Nine
+complete ranges / 593 instructions execute the lazy loader, color-vector builder,
+scale/interpolation/FTOL, GetImage and land/ramp/dimension consumers unchanged.
+File/heap/vector services remain supplied. This assets-only helper stays unwired;
+no runtime neutral field is promoted. It is a prerequisite of the same map-depth
+crossing/cliff capability, not a new playable milestone or independent acceptance.
+
+Preserve normalized local references/null entries, full header versus byte-derived
+type dimensions, all 26 color words per present sub-tile, original binary32 1.4,
+binary64 1/12 with float32 interpolation store, truncation/clamping, x86 masked
+packing shifts and caller FP restoration. Supported dimensions are 0..255 with
+at most 16,384 sub-tiles. Malformed header/table overlap/truncation refusals are
+native safety guards. The pixel/depth decoder remains separate. Counts: 4,485
+audited roots, 863,910 guest stores and 4,467 supplied service calls. Caller stack/
+registers, checked service arguments, type/header/image immutability, actual heap
+bounds and vector capacity tails pass. Old image/color frees are original-only
+ownership observations. Full read/write order/heap lifetime are outside the claim.
+
+Current receipts `private/map-depth-1006/tile-image-v1/` contain fresh expectations,
+report and normal/sanitizer replays. Both builds, **437 Python tests**, **23 normal /
+22 sanitizer CTests**, and source/diff/local-link audits pass. Fourteen earlier
+drawing/input/children/attributes/joined/theater/geometry source sets are unchanged
+(452 source entries total, including all 160 complete-world entries). Their runners
+were relinked, so all fourteen replayed retained identity-checked original
+expectations successfully; `image-retention.json` records the new runner identities.
+Replay CLI total 121.038 s, including complete-world inspection. This is retained
+original evidence against rebuilt binaries, not fresh original execution.
+
+Fresh driver/original/native 5.251/4.886/0.032 s. TMP normal/sanitizer replay CLI
+0.461/0.453 s, native 0.021/0.144 s. CTest CLI 0.430/1.849 s (test times
+0.23/1.79 s); Python CLI 1.120 s (437 tests, 0.364 s). Build elapsed and full
+delivery active time are unavailable; logs and image-start/attempts/closing records
+retain inherited work and checks. Two retention-script assumptions failed before
+the full successful replay: it initially assumed unchanged runner identities and
+only the top-level source dictionary. The final audit includes nested dictionaries.
+No failed original execution, worker, gameplay repair, new cache infrastructure,
+source-install/system/Windows change or transfer. No new SDL test for this unwired
+prerequisite. Only Apple Silicon macOS is tested; no-CD provenance remains.
+
+**Continue the same capability:** verify complete theater filename/type/alternate
+bindings and usage/variant selection, broader map initialization and remaining
+direction/land-speed inputs. Loaded TMP preparation alone does not prove the
+theater registry associations. `0x54B2E0/0x54FDA0/0x54EBD0` remain supplied wider
+services. Keep neutral runtime tile/flags/tube/cliff/contact fields until relevant
+construction/branch guards are proven. Then join prepared cells to Foot depth and
+retained Unit/world drawing and require actual SDL level crossing and parked cliff
+`(51,72)`, elevation 4. Actor/map/contact/cache/heap lifetime, pathfinding, scheduling/
+camera/fog/UI and whole-frame parity remain open. Full base RA2 then YR stays active
+and incomplete. Existing runnable checkpoint: `./build.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. New build/test/recovery commands are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — initial map geometry verified
 
 October 15, 2026, after `0991d63`.

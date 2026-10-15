@@ -4,6 +4,13 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Loaded TMP preparation](docs/TILE_IMAGE_1006.md) verifies the lazy image loader,
+selected metadata and all 26 color-ramp words per present sub-tile: 390 fresh
+original/native results and normal/sanitizer replays, including supplied clear,
+cliff and slope images. File/heap/vector services remain supplied; complete
+theater file/type/variant association and map initialization are pending. This
+assets-only prerequisite leaves runtime neutral tile/contact fields in place.
+
 [Initial map geometry](docs/MAP_GEOMETRY_1006.md) now verifies initial cell
 creation, buffer numeric/fill inputs and visible-rectangle bounds: 1,067 fresh
 original/native results and normal/sanitizer replays. Original creation produces
