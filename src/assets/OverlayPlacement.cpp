@@ -99,4 +99,35 @@ void constructLoadedMapOverlay(TransientMapOverlay& actor,const OverlayTypeInput
     unlimboLoadedMapOverlay(actor,center,enabled,s);
     placementFlag=-1;emit(s,3,0,4,std::uint32_t(placementFlag));
 }
+bool markLoadedMapWall(TransientMapOverlay& actor,int mode,const LoadedWallPlacementServices& wall){
+    const auto* type=actor.type;
+    if(!type||!type->wall||type->cellAnim||type->land==9||!wall.loading)
+        throw std::invalid_argument("Only loaded ordinary walls are supported");
+    const int index=type->index;
+    if(index==0x18||index==0x19||index==0xed||index==0xee||index==0x7e||index==0xa7)
+        throw std::invalid_argument("Special wall placement requires recovery");
+    const auto& s=wall.object;
+    if(!s.cell||!wall.updateWall||!s.recalculate||!s.retire)
+        throw std::invalid_argument("Missing loaded wall placement services");
+    if(!baseMark(actor,mode,s)||(mode!=1&&mode!=3))return false;
+    auto& cell=s.cell(cellPoint(actor.position));
+    if(cell.slope>4&&index!=0xb2)return false;
+    if(wall.permissionQuery)wall.permissionQuery();
+    // Actual CanThisExistHere returns one before reading the Cell when loading
+    // is nonzero; alternate occupancy/placement decisions are outside this API.
+    put(cell.data,std::uint8_t(0),s,1,0x11e);put(cell.overlay,index,s,1,0x44);
+    wall.updateWall(cell,1);
+    if(wall.placementFlag!=-1)put(cell.wallOwner,wall.currentOwner,s,1,0x50);
+    for(const auto& direction:wall.directions){
+        const MapInputPosition next{
+            std::bit_cast<std::int16_t>(std::uint16_t(unsigned(std::uint16_t(cell.position.x))+unsigned(std::uint16_t(direction.x)))),
+            std::bit_cast<std::int16_t>(std::uint16_t(unsigned(std::uint16_t(cell.position.y))+unsigned(std::uint16_t(direction.y))))};
+        auto& neighbor=s.cell(next);
+        put(neighbor.wallNeighbors,std::uint8_t(unsigned(neighbor.wallNeighbors)+1),s,1,0x122);
+    }
+    s.recalculate(cell,-1);
+    put(actor.onMap,std::uint8_t(0),s,0,0x74);put(actor.limbo,std::uint8_t(1),s,0,0x76);
+    s.retire(actor);
+    return true;
+}
 }

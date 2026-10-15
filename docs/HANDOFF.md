@@ -1,3 +1,67 @@
+# Handoff — loaded wall placement verified
+
+October 15, 2026, after `54043af`.
+[OVERLAY_WALL_PLACEMENT_1006.md](OVERLAY_WALL_PLACEMENT_1006.md) adds **2,000
+fresh original/native cases** and both replays for complete loaded wall Mark,
+actual base Mark, loaded permission and word/neighbor/redraw/kind children.
+Seven complete ranges / 1,359 instructions execute. Wall-update parent (310
+instructions) is inspection only; effects remain supplied. Helper is unwired;
+wall constructor/Unlimbo/reader nesting remain pending. Same terrain-aware
+crossing/cliff capability and full base RA2 then YR remain incomplete. Local
+verification is not independent acceptance.
+
+Preserve data zero before index, wall update(1) before optional owner assignment,
+Cell-origin word wrapping, direction order, repeated alias increments with byte
+wrapping, final recalculation then onMap=0/limbo=1/retirement. Loaded Cell
+permission returns true before reading Cell contents. Lookup/animation absence/
+redraw queue/wall update/recalculation/retirement remain services. Wall-update
+fixture mutations are diagnostic, not recovered connections.
+
+Receipts: `private/map-depth-1006/overlay-wall-placement-v1/`. Counts: 2,000 outer/
+Overlay/base Mark, 1,718 word getter, 1,720 redraw, 1,058 permission, 8,464 neighbor,
+1,775 kind entries; 17,080 selected guest stores / 16,847 supplied service calls.
+Full selected actor/nine-Cell state, lookup count and ordered digests; caller/
+register/return/input/nonselected-byte guards pass. Shared source changes have
+fresh **placement-v4 (1,180)** and **object-lifetime-v3 (3,681)** comparisons and
+both replays. Their commands/results/labels equal the prior scopes; older receipts
+are historical. Remaining identities/decoder stay current: **42 sets / 898 source
+entries**.
+
+Manifest-backed host input inventory finds 95 walls (45 CAFNCB, 23 CAFNCW,
+27 CAKRMW), 471 resource overlays, 36 rocks and 58 low-bridge pieces. Those
+low-bridge indices do not select special long-bridge construction; this inventory
+is not original startup/gameplay proof. Continue their shared actual Cell effects.
+
+Both builds, **546 Python tests**, **34 normal / 33 sanitizer CTests**, source/
+diff/local-link audits pass. Rebuilt actual SDL baseline passes 79 samples/78
+updates, selection/right-click/light/culling/clipping/cache/pan/no trails; captured
+occluded frame inspected. This is existing native integration, not new wall or
+original-frame fidelity. Apple Silicon macOS only. Both engine identities remain
+e6418111...; embedded version/patch lineage/reported no-CD provenance stay distinct.
+
+Fresh wall driver/original/native 2.092/1.481/0.072 s, CLI 2.267 s; replay CLI
+0.733/0.997 s. Placement/lifetime fresh CLI 0.955/15.034 s; builds 9.612/10.748 s;
+Python CLI 2.172 s (unittest 0.405 s), test.command 2.148 s, sanitizer CTest
+3.789 s, actual SDL 2.527 s. Initial oracle attempt stopped at an omitted actual
+kind getter (1.604 s); inspected allowlist corrected before saved evidence.
+No original/native mismatch, failed build/test or gameplay repair. Full delivery/
+initial continuation elapsed unavailable. No workers/new transfer/Windows/source/
+system action/dependency. Private logs retain measured attempts and concurrent
+checks.
+
+**Continue the same capability:** actual wall connection/update dependencies,
+wall constructor/Unlimbo dispatch, shared decoded-reader/Cell/resource/recalculation
+join and overlay-bearing map resource/wall-owner effects. Then prepared Cell/TMP
+through actual Foot/base-depth and Unit/world, with SDL level crossing and parked
+`(51,72)`, elevation 4. Runtime depth remains neutral. Full parser/defaults/actor/
+contact/cache/heap lifetime, scheduling/camera/fog/UI/pathfinding and whole-frame
+parity stay open. Special long-bridge/vein gameplay is deferred beyond this map's
+required placement domain. Baseline: `./build.command`, `./test.command`,
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves, L toggles
+light, R resets. Commands/limits are in the linked note.
+
+# Historical checkpoints
+
 # Handoff — temporary Overlay base construction and cleanup verified
 
 October 15, 2026, after `76036ee`.

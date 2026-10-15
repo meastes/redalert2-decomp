@@ -39,6 +39,20 @@ Also read docs/OVERLAY_TYPES_1006.md.
 Also read docs/OVERLAY_LOADING_1006.md.
 Also read docs/OVERLAY_PLACEMENT_1006.md.
 Also read docs/OVERLAY_OBJECT_LIFETIME_1006.md.
+Also read docs/OVERLAY_WALL_PLACEMENT_1006.md.
+
+- OVERLAY_WALL_PLACEMENT_1006.md adds 2,000 fresh loaded wall Mark results and
+  both replays: seven complete ranges / 1,359 instructions, actual base Mark,
+  loaded Cell permission, neighbor/word/redraw/kind children. Wall-update parent
+  (310 instructions) is inspection only. Preserve data-before-index, update(1)
+  before optional owner, supplied direction order/Cell-origin word wrapping,
+  repeated alias byte increments and final recalculation/retirement. Wall update/
+  lookup/redraw/recalculation/retirement effects remain services. Shared changes
+  have fresh placement-v4/lifetime-v3 receipts and both replays; old sets remain
+  historical. Host-decoded chosen map has 95 walls and no special long-bridge
+  construction indices. Continue actual wall update, constructor dispatch and
+  shared reader/Cell join before Foot/world/SDL crossing/cliff. Helper unwired;
+  runtime depth stays neutral. No workers requested.
 
 - OVERLAY_OBJECT_LIFETIME_1006.md adds 3,681 fresh actual base-construction/
   placement/retirement/nonempty-cleanup/Overlay-destructor results and both
