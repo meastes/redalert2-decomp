@@ -12,7 +12,8 @@ docs/STATIC_LIGHT_1006.md, docs/UNIT_LIGHTING_1006.md, docs/VOXEL_CACHE_1006.md,
 docs/SHADOW_KEYS_1006.md, docs/SCENERY_1006.md, docs/TERRAIN_LIFECYCLE_1006.md,
 docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006.md,
 docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
-docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md and docs/HANDOFF.md
+docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
+docs/DYNAMIC_TRAVERSAL_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -260,6 +261,18 @@ before continuing.
   dynamic traversal and frame order remain open; projection/final drawing are
   supplied in both new oracles. Mixed traversal remains
   the active observable delivery, not a completed milestone.
+
+- DYNAMIC_TRAVERSAL_1006.md adds an unused bounded two-pass caller kernel with
+  2,808 fresh scenarios, normal/sanitizer replay and 2,811 audited roots. Keep five
+  forward layers, every-visit visibility clearing, duplicate semantics, inclusive
+  screen margins, full force dword, shared clip rectangle and Terrain third=0.
+  Third inverse input repeats second Y through a reused local; preserve float32
+  stores, truncation and wrapped bounds. Actual Unit/Terrain dispatch, coordinates,
+  projection and Unit behind no-op execute. Inverse camera, Foot secondary getter,
+  map predicate, eligibility and extras remain services; flags are fixture inputs.
+  Refuse other actor branches/null members/nonempty auxiliary collection. Recover
+  Unit eligibility/redraw scheduling and stock field/getter inputs before runtime
+  integration and moving crossing. No completed crossing/full-frame claim.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
   The selected RA2 1.006 migration is delivered locally; the next coherent delivery
