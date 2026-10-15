@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Map finalization with actual floor height](docs/RESIDENT_FLOOR_1006.md) now
+matches 268 fresh exact-engine scenarios, including 816 nested floor queries and
+a height-dependent wall-owner change. The new profile reads the shared Cell after
+recalculation; earlier supplied-height proofs retain their scope. Initial global/
+type/actor records remain supplied. The helper is not wired into the application;
+terrain-aware unit depth/crossing remains next. Existing playable demo:
+`./run.command --crossing-light-demo`.
+
 [Cell and map floor height](docs/MAP_FLOOR_HEIGHT_1006.md) now have 4,279 fresh
 exact-engine sequences / 13,382 matching queries, including all 20 ramps, lazy
 state reuse, map aliases/fallback and actor-relative subtraction. Initial global/

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-#include "assets/ResidentMapFinalization.hpp"
+#include "assets/ResidentMapFloor.hpp"
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -27,5 +27,25 @@ int main(){try{
  table[1025]=&a.input;cell.attachedTag=true;refused=false;
  try{finalizeResidentMap(input,std::span(&cell,1),fallback,b4,b10,s);}catch(const std::invalid_argument&){refused=true;}
  if(!refused||cell.field30!=91)throw std::runtime_error("Unrecovered tag was used");
+ cell.attachedTag=false;s.ownerStore={};a.overlay=0;types[0].tiberium=0;
+ a.input.level=4;a.input.slope=20;MapFloorHeightState floorState;floorState.planes[0].x=1;
+ std::array<WallOwnerBuilding,2> candidates{{{1,1,1},{1,1,1}}};input.buildings=candidates;
+ std::array<MapWallBuildingPosition,2> positions{{{{384,640,0},1,1},{{384,640,832},1,1}}};
+ unsigned floorCalls=0;s.buildingOwner=[](int,std::size_t b){return b?9:7;};
+ // Squared distance is a diagnostic monotone service in this guard only; exact
+ // numerical fidelity is established by the private original-table oracle.
+ MapFinalizationFloor floor{floorState,104,positions,[](double n){return n;},{},
+  [&](int id,Coord p){if(id||p.x!=384||p.y!=640||a.input.slope!=1||a.input.level!=4)throw std::runtime_error("Height saw stale Cell");++floorCalls;},{}};
+ finalizeResidentMapWithFloor(input,std::span(&cell,1),fallback,b4,b10,s,floor);
+ if(cell.wallOwner!=9||floorCalls!=2||floorState.flags!=7)throw std::runtime_error("Actual floor binding ignored post-recalculation ramp");
+ types[0].tiberium=1;a.overlay=0;floorCalls=0;floorState.flags=0;
+ finalizeResidentMapWithFloor(input,std::span(&cell,1),fallback,b4,b10,s,floor);
+ if(a.overlay!=-1||floorCalls||floorState.flags)throw std::runtime_error("Cleared wall initialized floor state");
+ cell.field30=91;auto invalidFloor=floor;invalidFloor.buildings={};refused=false;
+ try{finalizeResidentMapWithFloor(input,std::span(&cell,1),fallback,b4,b10,s,invalidFloor);}catch(const std::invalid_argument&){refused=true;}
+ if(!refused||cell.field30!=91)throw std::runtime_error("Candidate association guard changed parent");
+ s.buildingDistance=[](int,std::size_t){return 0;};refused=false;
+ try{finalizeResidentMapWithFloor(input,std::span(&cell,1),fallback,b4,b10,s,floor);}catch(const std::invalid_argument&){refused=true;}
+ if(!refused||cell.field30!=91)throw std::runtime_error("Supplied distance leaked into floor profile");
  std::cout<<"Map finalization canonical stores/post-recalculation wall selection/return guards: PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
