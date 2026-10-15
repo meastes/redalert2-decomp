@@ -16,7 +16,8 @@ SOURCES=('tests/compare_unit_draw_caller.py','tests/original_unit_draw_caller.py
          'src/render/UnitDrawCaller.hpp','src/render/UnitDrawCaller.cpp',
          'src/render/UnitLighting.hpp','src/render/UnitLighting.cpp','src/sim/OriginalMath.hpp')
 SOURCES+=('src/render/UnitVisibility.hpp','src/render/UnitVisibility.cpp',
-          'src/render/TerrainVisibility.hpp','src/render/TerrainVisibility.cpp')
+          'src/render/TerrainVisibility.hpp','src/render/TerrainVisibility.cpp',
+          'src/render/UnitTypeVisibility.hpp','src/render/UnitTypeVisibility.cpp','src/sim/Facing.hpp')
 def identities(exe):
     return {'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
             'inspection':verify(exe.read_bytes()),'sources':{p:hash_file(ROOT/p) for p in SOURCES}}

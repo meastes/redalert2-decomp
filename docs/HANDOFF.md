@@ -1,4 +1,51 @@
-# Handoff — ordinary Unit DrawIt caller and nested gate verified
+# Handoff — Unit image selection, owner helpers and drawing timer verified
+
+October 15, 2026, after `a9d3edd`. [UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md)
+adds **20,442 fresh original/native cases**, normal/ASan/UBSan replays, seven added
+complete routines / 161 instructions, four aligned inspected constructors / 885
+instructions and eight executed scoped field blocks. **20,304 callable roots /
+1,112 blocks** are audited. Exact supplied patch/Windows hashes remain identical
+`e6418111...`, with reported no-CD provenance. No Windows/source-install change.
+
+The complete original type/disguise predicate, owner helper, alliance helper,
+signed observer-counter query, alternate-type getter and Unit disguise/cell leaves
+execute unchanged. 2,048 cases nest actual type/owner/map selection inside the
+complete drawing caller; 1,331 more exercise its timer/layer-5 decisions. Preserve
+compare-before-subtract signed timers, paused nonzero durations, signed phase
+modulo, owner query order, duplicate map lookups even for undisguised actors,
+signed observer words, x86 alliance shift masks and display argument's low byte.
+The constructor stores current frame / zero for both selected timers, rather
+than -1 / zero. Native caller now supports the real timer decision after Foot,
+with the effect itself a read-only service. Existing ordinary guards remain.
+
+Constructor tests execute only eight scoped blocks with supplied live registers;
+full stock post-construction state is not proved. House/map records and the table
+remain synthetic associations. Layer/ground/brightness/resource/final VXL/SHP/
+Foot/active timer decoration remain services. Runtime still uses milestone 20's
+native composition callback; the new image decisions remain unwired. This is a
+recovery checkpoint, not a new observable milestone or whole-frame parity.
+
+Receipts: `private/unit-draw-1006/type-state-v1/` and fresh changed-source
+`caller-state-v1/` (9,167 cases), both normal/sanitizer replays. Earlier caller-v3
+retains its own identities. All **224 Python tests**, normal/sanitizer CTest,
+builds, audits, headless crossing and actual SDL mouse/input crossing pass. The
+79 samples / 78 updates and 150 maximum hidden pixels remain unchanged. These
+native checks do not prove integration of the unused new kernel. Broad suites
+were not repeated for this checkpoint. Fresh generation costs: 6.094 s new,
+2.418 s caller; actual SDL 1.321 s. Other times, limits and the harmless CLI/
+discarded unaligned-inspection attempts are recorded in the recovery note.
+
+**Continue the same healthy Rhino drawing delivery.** Next recover actual HTNK
+type/model metadata and ordinary voxel child dispatch `0x6FF690`, nesting the
+established numeric/cache/staging/surface routines as appropriate. Then wire
+the recovered caller/type decisions into moving/turning past scenery and changing
+current-cell light. Full construction/ownership, Foot/timer decorations, outer
+scheduling, inverse camera, fog/UI and whole-frame parity remain separate work.
+No extra worker or Windows action is needed. Full base RA2/YR goal stays active
+and incomplete. The committed checkpoint is locally verified, not independently
+accepted.
+
+# Earlier handoff — ordinary Unit DrawIt caller and nested gate verified
 
 October 15, 2026. [UNIT_DRAW_CALLER_1006.md](UNIT_DRAW_CALLER_1006.md) adds **9,167
 fresh original/native cases**, normal/sanitizer replays, 12 complete ranges / 892

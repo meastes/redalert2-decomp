@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/UnitDrawCaller.hpp"
+#include "render/UnitTypeVisibility.hpp"
 #include "sim/OriginalMath.hpp"
 #include <stdexcept>
 namespace ra2 {
@@ -21,8 +22,7 @@ bool registerUnitScreen(UnitScreenRegistry& registry,int actor,PixelPoint p,Pixe
 void drawOrdinaryUnitCaller(UnitDrawResource& resource,const OrdinaryUnitDrawInputs& actor,
                            PixelPoint point,PixelRect bounds,const OrdinaryUnitDrawServices& s,
                            const UnitDrawTrace& trace){
-    if(actor.type.simpleDeployer||actor.alternate.simpleDeployer||actor.bridge||actor.flagHouse!=-1||
-       actor.timerStart!=-1||actor.timerDuration)
+    if(actor.type.simpleDeployer||actor.alternate.simpleDeployer||actor.bridge||actor.flagHouse!=-1)
         throw std::invalid_argument("Unsupported ordinary Unit DrawIt profile");
     if(!(resource.flags&1)){
         resource.flags|=1;emit(trace,'i',resource.flags);
@@ -51,5 +51,6 @@ void drawOrdinaryUnitCaller(UnitDrawResource& resource,const OrdinaryUnitDrawInp
     // The original restores +0x5AC even without a transient type change.
     emit(trace,'T',0);
     s.footDecoration(footPoint,bounds);
+    if(unitDrawTimerHasRemainder(actor.timerStart,actor.timerDuration,actor.currentFrame))s.timerDecoration();
 }
 }

@@ -1,5 +1,13 @@
 # Public reference workflow
 
+October 15 image-selection checkpoint: [UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md)
+revisits the pinned recomp voxel path/LICENSE and YRpp Techno/Object/House/type/
+Timer declarations as disguise/owner/timer leads. Exact base-engine inspection and
+20,442 fresh original/native cases establish selected signed timer/phase/house/
+cell decisions and eight scoped constructor blocks, including nested DrawIt.
+No YR layout/arithmetic or generated/header code was adopted. Full construction,
+stock type/model loading, voxel child dispatch and runtime integration remain open.
+
 October 15 caller checkpoint: [UNIT_DRAW_CALLER_1006.md](UNIT_DRAW_CALLER_1006.md)
 uses the pinned recomp voxel path/LICENSE and YRpp Unit/Foot/Techno/type declarations
 as caller-selection leads. Exact patched inspection and 9,167 fresh executed cases
