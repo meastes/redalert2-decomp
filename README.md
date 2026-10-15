@@ -107,6 +107,10 @@ Actual Foot/base depth and stock conditional split/RGB565 surfaces now execute
 inside the complete Unit root. Full color/depth/alpha, stencil, pool and cache
 states match under the bounded supplied map/plane profile. Shadow remains a
 service; this helper remains unwired pending shadow and caller integration.
+[Compressed Unit shadow drawing](docs/CACHED_VOXEL_SHADOW_1006.md) adds 160
+fresh original/native cases and both replays, preserving world dirty bounds,
+clipped RLE transparency and strict RGB565 depth reads. This child remains
+unwired; actual fresh shadow rendering/cache-parent nesting is next.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
 9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
 [static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now

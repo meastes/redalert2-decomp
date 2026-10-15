@@ -25,9 +25,18 @@ docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
 docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md,
 docs/VOXEL_PART_STAGING_1006.md, docs/VOXEL_SNAPSHOT_1006.md,
 docs/FOOT_VOXEL_STAGING_1006.md, docs/UNIT_VOXEL_STAGING_1006.md,
-docs/UNIT_VOXEL_WORLD_1006.md and docs/HANDOFF.md
+docs/UNIT_VOXEL_WORLD_1006.md, docs/CACHED_VOXEL_SHADOW_1006.md and docs/HANDOFF.md
 before continuing.
 
+- CACHED_VOXEL_SHADOW_1006.md verifies the complete cached Unit shadow child and
+  compressed RGB565 depth-read span: 160 fresh results and both replays. Keep
+  flags 0x2001, selector mask 0x3000 / Convert +0xF0, Unit dirty union even on
+  world draws, getter order, clipped-left RLE skips, signed crop offsets, strict
+  depth reads and half mask 0x7BEF. Only gradient 2 / checked zero Z-shape and
+  supplied nonnull converter/pool/planes/actor services are verified. The helper
+  stays unwired; actual fresh render and shadow cache parent/recursive hit must
+  nest in the Unit/world join before caller/runtime integration. No alternate
+  shape/status/ownership/lifetime/read-order or whole-frame parity claim.
 - UNIT_VOXEL_WORLD_1006.md joins actual ordinary Foot depth/gradient, ramp-zero
   base depth across headings and stock split final RGB565 surfaces into the
   unchanged complete Unit/staging root: 284 fresh results including twelve resets

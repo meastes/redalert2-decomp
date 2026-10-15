@@ -1,5 +1,15 @@
 # Public reference workflow
 
+October 15 cached-shadow child: [CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md)
+revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
+`docs/voxels.md` Shadows/cache and LICENSE, and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, Techno/Foot/TechnoType/Surface
+declarations. Hypothesis: the complete compressed wrapper also handles shadow
+hits with distinct depth-read selector/span and still updates Unit dirty bounds.
+Exact base RTTI/mask/slot/complete span inspection and 160 fresh cases verify
+that zero-Z-shape boundary. No reference/header/generated code was incorporated.
+Fresh rendering/parent nesting, ownership, runtime wiring and frame parity remain open.
+
 October 15 Unit/world join: [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md)
 revisits pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`,
 `docs/voxels.md` and LICENSE, plus YRpp

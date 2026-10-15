@@ -1,3 +1,49 @@
+# Handoff — complete compressed Unit shadow child verified
+
+October 15, 2026, after `ee3dc9b`. [CACHED_VOXEL_SHADOW_1006.md](CACHED_VOXEL_SHADOW_1006.md)
+adds **160 fresh original/native results and both normal/ASan/UBSan replays** for
+the complete cached Unit shadow wrapper, selector, compressed surface and actual
+RLE RGB565 depth-read span. Full color/depth, dirty bounds and scalar order match.
+The helper stays unwired. This advances the same drawing delivery; the playable
+crossing is unchanged and the complete Unit/world join still supplies shadow.
+
+Keep flags 0x2001, original selector mask 0x3000 / Convert +0xF0, signed crop
+words, Unit dirty union even on world draws, clipped-left zero runs, gradient
+then depth, strict depth reads and half mask 0x7BEF. Original signed Z-shape reads
+are checked zero in this profile. Nonnull converter, snapshot pool/planes/actor
+scalars/house records are supplied. Four row patterns / five dimensions / eight
+clip-point-depth-dirty profiles exercise 329 audited roots, 2,604 actual compressed
+spans and 214,328 checked shape bytes. Fresh render, cache parent, alternate
+shape/status/gradient, ownership/lifetime/read ordering and frame parity are open.
+
+Receipts: `private/unit-draw-1006/cached-shadow-v1/`, both replays; actual SDL
+`cached-shadow-crossing-sdl/`. 356 Python tests, 14 normal / 13 sanitizer CTests,
+builds and source/diff/local-link audits pass. Unit/world runner hashes remain
+unchanged on both builds, retaining their accepted 284-result replays. Actual
+SDL passes 79 samples / 78 updates, 22 occluded samples / maximum 150 hidden
+pixels, selection/right-click, no trails, bypass, clipping and pan return; PNG
+visually inspected. It tests existing runtime, not this unwired child. Only
+Apple Silicon macOS is tested; application remains arm64.
+
+Fresh driver/original/native **136.772/109.375/0.035 s**; normal/sanitizer builds
+**5.432/6.305 s**; replay driver/native **28.004/0.021 s** and **29.389/1.543 s**;
+SDL **2.532 s**. Private accounting records the overlap with frozen Unit/world
+generation and unavailable inherited/initial-pilot/compile elapsed. One direct
+compile needed configured Homebrew includes; the first original pilot exposed
+an incorrectly supplied no-depth converter slot, corrected from original mask/
+selector inspection. No original code or native arithmetic changed to fit it.
+No Windows/source/system change, worker, new cache or gameplay repair occurred.
+Locally verified, not independently accepted. Full base RA2 then YR remains active.
+
+**Continue the same drawing delivery.** Nest actual fresh shadow render and
+compressed snapshot/recursive cache hit into the Unit/world join, then complete
+caller/runtime wiring and current-cell-light crossing acceptance. Complete fresh
+render `0x6D2810..0x6D29C8` and the next children have private inspection leads in
+`unit-shadow-next-inspection.json`; its early +0xD4 hypothesis is superseded by
+this executed +0xF0 result. Do not infer parity for those unexecuted children.
+Full actor/pool ownership, pitch invalidation, ramps/status, decorations, scheduling/
+camera/fog/UI and whole-frame parity remain open.
+
 # Handoff — actual Unit staging, depth and world copy joined
 
 October 15, 2026, after `c6b305c`. [UNIT_VOXEL_WORLD_1006.md](UNIT_VOXEL_WORLD_1006.md)
