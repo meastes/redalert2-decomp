@@ -2,6 +2,7 @@
 #include "assets/OverlayMapPreparation.hpp"
 #include "assets/OverlayMapResources.hpp"
 #include "assets/ResourceMapInputs.hpp"
+#include "assets/ResidentOverlayPreparation.hpp"
 #include "render/Redraw.hpp"
 #include <openssl/evp.h>
 #include <array>
@@ -36,10 +37,10 @@ int main(){try{
         if(op=='B'){
             unsigned p=0;int w=0,h=0;in>>p>>w>>h;
             std::cout<<overlayMapPositionPermitted(position(p),w,h);
-        }else if(op=='N'||op=='J'){
+        }else if(op=='N'||op=='J'||op=='R'){
             struct ResourceRow {int key=0,length=0;unsigned base=0;int image=0,value=0;};
             std::vector<ResourceRow> resourceRows;
-            if(op=='J'){
+            if(op=='J'||op=='R'){
                 unsigned count=0;in>>count;if(count>8)throw std::invalid_argument("Too many initialized resource rows");
                 resourceRows.resize(count);
                 for(auto& r:resourceRows)in>>r.key>>r.length>>r.base>>r.image>>r.value;
@@ -60,7 +61,7 @@ int main(){try{
             std::vector<OverlayTypeInputs> types(typeCount);unsigned typeIndex=0;
             for(auto& type:types){unsigned crate=0,demand=0;in>>type.image>>type.cellAnim>>crate>>demand>>type.land;unsigned wall=0;in>>wall;type.wall=std::uint8_t(wall);type.index=int(typeIndex++);type.crate=std::uint8_t(crate);type.demandLoad=std::uint8_t(demand);}
             for(unsigned i=0;i<typeCount;++i)types[i].tiberium=std::uint8_t(flags[i]);
-            if(op=='J'){
+            if(op=='J'||op=='R'){
                 if(resourceCount)throw std::invalid_argument("Initialized resources require an empty diagnostic prefix");
                 std::vector<ResourceTypeInputs> objects(resourceRows.size());unsigned allocated=0,selected=0;
                 ResourceTypeRegistry primary,secondary;
@@ -144,13 +145,70 @@ int main(){try{
             wall.notify=[&](auto p){event({55,packed(p)});};wall.expired=[&](auto& c){event({56,id(c)});};wall.zone=[&](unsigned kind,auto p){event({57,kind,packed(p)});};
             wall.store=[&](auto& c,unsigned off,unsigned size,unsigned value){event({21,id(c),off,size,value});};
             wall.recalculate=[&](MapWallCell& c,int level){placement.recalculate(static_cast<OverlayPlacementCell&>(c),level);};
-            prepareDecodedMapOverlays(version,w,h,filter!=0,types,prepared,input,services);
+            std::vector<MapCellAttributes> residentCells;
+            MapCellAttributes residentFallback;
+            std::vector<std::uint8_t> buffer4,buffer10;
+            if(op=='R'){
+                unsigned profile=0;in>>profile;if(profile>3)throw std::invalid_argument("Resident overlay fixture profile");
+                residentCells.resize(cells.size());
+                const auto initialize=[&](MapCellAttributes& a,OverlayPlacementCell& c,unsigned i){
+                    a.overlay=c.overlay;a.overlayData=c.data;a.passability=c.passability;a.input.position=c.position;
+                    a.input.tile=i%2?200:100;a.input.level=std::int8_t(i%7);a.input.slope=std::uint8_t(i%5);c.slope=a.input.slope;
+                };
+                for(unsigned i=0;i<cells.size();++i)initialize(residentCells[i],cells[i],i);
+                initialize(residentFallback,fallback,7);residentFallback.input.tile=777;
+                std::vector<MapCellInput*> table(262144);
+                for(unsigned i=0;i<cells.size();++i)table[unsigned(int(cells[i].position.y)*512+int(cells[i].position.x))]=&residentCells[i].input;
+                MapTileImageInput first,second,alternate;
+                first.columns=first.rows=second.columns=second.rows=alternate.columns=alternate.rows=1;
+                first.width=second.width=alternate.width=60;first.height=45;second.height=60;alternate.height=77;
+                first.subTiles={MapSubTileInput{0,std::uint8_t(profile==1?5:1),false,0,0}};
+                second.subTiles={MapSubTileInput{2,0,false,0,0}};alternate.subTiles={MapSubTileInput{6,4,false,0,0}};
+                std::vector<MapTileAttributes> tiles(1024);for(auto& t:tiles)t.image=profile==2?nullptr:&alternate;
+                tiles[100].image=profile==2?nullptr:&first;tiles[200].image=profile==2?nullptr:&second;
+                std::array<int,16> landMap{};for(unsigned i=0;i<landMap.size();++i)landMap[i]=int(i%10);
+                std::array<float,11> speeds;speeds.fill(1.0f);speeds[3]=0;
+                std::vector<MapOverlayType> overlayTypes;
+                for(unsigned i=0;i<types.size();++i){auto& t=types[i];t.noUseTileLandType=std::uint8_t(profile%2);t.crushable=std::uint8_t(i%3==0);
+                    overlayTypes.push_back({t.land,t.crushable,t.wall,t.tiberium,t.noUseTileLandType,t.rubble,t.rock});}
+                buffer4.resize(65536*4,0xa5);buffer10.resize(65536*10,0xa5);
+                ResidentCellInputs resident;resident.world={table,&residentFallback.input,{},{}};
+                resident.tiles=tiles;resident.landMap=landMap;resident.overlays=overlayTypes;resident.resources=resources;
+                resident.wheelSpeeds=speeds;resident.permission={w,0,0,w,h};resident.directions=wall.directions;
+                resident.lat={10,20,100,200,300,400,450,500,550,600,700,90,190,290,390};resident.cliffMode=profile==3?2:0;
+                resident.world.query=[&](auto p){event({6,packed(p)});};
+                resident.world.fallbackStore=[&](auto p){event({7,packed(p)});};
+                ResidentOverlayServices joined;joined.overlay=services;
+                joined.attributes=[&](auto& c)->MapCellAttributes&{const auto i=id(c);return i==0xffffffffu?residentFallback:residentCells.at(i);};
+                joined.beforeResource=[&](auto& c,int argument){event({51,id(c),unsigned(argument)});};
+                joined.afterResource=[&](auto& c,int amount){currentCell=id(c);event({66,currentCell,unsigned(amount)});};
+                joined.beforeRecalculation=[&](auto& c,int level){currentCell=id(c);event({52,currentCell,unsigned(level)});};
+                joined.classifyQuery=resourceServices.classifyQuery;joined.missingResource=resourceServices.missing;
+                joined.attributeStore=[&](auto& c,MapAttributeField field,unsigned value){
+                    currentCell=id(c);
+                    constexpr std::array<unsigned,10> offsets{0x38,0x11a,0xec,0x11c,0x11b,0x11d,0,0,0x44,0x11e};
+                    if(field==MapAttributeField::Buffer4||field==MapAttributeField::Buffer10){
+                        const auto& a=joined.attributes(c);const unsigned i=unsigned(mapAttributeBufferIndex(a.input.position,w,h,65536));
+                        event({68,unsigned(field==MapAttributeField::Buffer10),i,(value>>8)&255,value&255});
+                    }else{const auto off=offsets[unsigned(field)];event({21,currentCell,off,unsigned(field==MapAttributeField::Tile||field==MapAttributeField::Land||field==MapAttributeField::Overlay?4:1),value});}
+                };
+                joined.passabilityStore=[&](auto& c,int value){currentCell=id(c);event({21,currentCell,0x4c,4,unsigned(value)});};
+                prepareResidentMapOverlays(version,w,h,filter!=0,types,prepared,input,fallback,resident,frames,buffer4,buffer10,joined);
+            }else prepareDecodedMapOverlays(version,w,h,filter!=0,types,prepared,input,services);
             Words output{cursors[0],cursors[1],attempts,unsigned(prepared.objects.size()),prepared.identityCounter,unsigned(prepared.placementFlag)};
             for(const auto& cell:cells)output.insert(output.end(),{packed(cell.position),unsigned(cell.overlay),unsigned(cell.passability),unsigned(cell.owner),cell.data,cell.neighbors});
             output.insert(output.end(),{packed(fallback.position),unsigned(fallback.overlay),unsigned(fallback.passability),unsigned(fallback.owner),fallback.data,fallback.neighbors});
             for(const auto& object:prepared.objects)state(output,object.actor,object.base);
             for(const auto& r:prepared.registries){output.insert(output.end(),{unsigned(r.count),unsigned(r.slots.size()),r.owns});output.insert(output.end(),r.slots.begin(),r.slots.end());}
             freed.resize(prepared.objects.size());output.insert(output.end(),freed.begin(),freed.end());
+            if(op=='R'){
+                for(const auto& a:residentCells)output.insert(output.end(),{unsigned(a.input.tile),unsigned(a.input.land),unsigned(std::uint16_t(a.input.tube)),
+                    a.input.subTile,unsigned(std::uint8_t(a.input.level)),a.input.slope,a.input.flags,a.extraHeight,a.input.ice});
+                const auto& a=residentFallback;output.insert(output.end(),{unsigned(a.input.tile),unsigned(a.input.land),unsigned(std::uint16_t(a.input.tube)),
+                    a.input.subTile,unsigned(std::uint8_t(a.input.level)),a.input.slope,a.input.flags,a.extraHeight,a.input.ice});
+                for(const auto* bytes:{&buffer4,&buffer10})for(unsigned i=0;i<bytes->size();i+=4)
+                    output.push_back(unsigned((*bytes)[i])|(unsigned((*bytes)[i+1])<<8)|(unsigned((*bytes)[i+2])<<16)|(unsigned((*bytes)[i+3])<<24));
+            }
             std::cout<<digest(output)<<' '<<digest(events);
         }else throw std::invalid_argument("Unknown overlay loading command");
         if(!in)throw std::invalid_argument("Incomplete overlay loading command");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing overlay loading command");std::cout<<'\n';
