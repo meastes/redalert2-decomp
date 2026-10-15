@@ -1,3 +1,88 @@
+# Handoff — Cell/map/relative floor height verified
+
+October 15, 2026, after `f7b247b`.
+[MAP_FLOOR_HEIGHT_1006.md](MAP_FLOOR_HEIGHT_1006.md) adds **4,279 fresh sequences /
+13,382 original/native height queries and both replays**. Five complete roots /
+413 instructions enter: Cell floor/lazy planes, map floor, actor-relative height,
+Cell-center coordinates and FTOL. The new C fixture uses actual height inside
+the Cell-center wrapper; earlier wall/map suites retain their supplied child.
+Helper/runtime wiring remains open, depth stays neutral and terrain-aware
+crossing/parked `(51,72)`, elevation 4 remain incomplete. Full base RA2 then YR
+remain the active goal; this is a locally verified checkpoint, not independent
+acceptance or a completed playable capability.
+
+Preserve independent lazy bits/upper flags, retained first-plane template fields,
+stale cached height/scale/planes after a live-global change, signed byte level /
+wrapped product / +0.5-to-FTOL bias (level -1 at 104 returns -103), X/Y low-byte
+sampling and lower-zero then upper-limit clamp order. Compare every final plane/
+cache bit after each query; split initializer-store order is not modeled. Map
+lookup divides full signed coordinates toward zero **before** wrapped Y*512+X
+indexing; only fallback stores truncated words. Do not substitute the earlier
+word-coordinate lookup. Relative Z-minus-floor and nonzero bridge-byte subtraction
+wrap. Native guards/refusals are safety boundaries, not malformed-input parity.
+
+Initial static/global/template/map/Cell/actor/bridge storage is supplied. An
+exploratory original initializer sequence yields 104, but CRT/internal code is not
+fully inspected/native-compared; it is a diagnostic lead, not accepted startup
+proof. Actual initial/type/actor/occupant/tag/bridge association, ramp locomotion/
+base-depth branches, heap/cache/converter ownership, full startup/visibility/
+scheduling/pathfinding/frame fidelity remain open. No runtime executable-read
+boundary was expanded; the new asset helper is SDL/render independent.
+
+Receipts `private/map-depth-1006/floor-height-v1/`: all 20 ramps and 256 level
+bytes, cold/partial/warm state, noncanonical upper/bridge bytes, coordinate/index
+aliases, fallback positions and wrapped arithmetic. **13,382 audited calls / Cell
+entries**, 2,048 map, 1,024 relative, 1,470 center, 24,653 FTOL entries, 12,453 lazy
+flag stores, 1,154 fallback position stores and 955,191 audited guest writes.
+Return/coordinate values and full state/fallback hashes agree after every query.
+Caller/code/write/input/nonselected-byte guards pass; original instructions are
+unchanged. Complete read order, split initializer stores and concurrent/heap
+ownership remain outside the comparison.
+
+All 62 earlier applicable map/world normal/sanitizer sets replay against rebuilt
+runners, plus both new ones. Changed-decoder proofs are freshly regenerated:
+**sweep-v6 (129), map-preparation-v9 (65), resident-map-v8 (51)**; commands/results/
+labels equal their predecessors. **64 sets / 1,942 source entries** have current
+source/runner/expectation/retained-decoder identities. Both builds, **623 Python
+tests**, **45 normal / 44 sanitizer CTests**, source/diff/local-link audits pass.
+Current source audit checks 794 candidates; owned data/binaries/research stay ignored.
+
+Actual SDL moving-light crossing passes 79 samples / 78 updates, brightness
+1450..1512, selection/right-click/occlusion/clipping/culling/cache bypass/pan/
+no trails. Capture inspected; summary/frame equal the previous baseline. This
+checks existing native integration, not the new helper or original-frame parity.
+Only Apple Silicon macOS is tested. Build/test/fresh/replay commands are in the
+linked note. Existing demo: `./run.command --crossing-light-demo` (select Rhino;
+G/right-click, L toggles light, R resets).
+
+Fresh driver/original/native **5.549/4.982/0.253 s** (CLI **5.708 s**), normal/
+sanitizer replay CLI **0.708/11.344 s**. Changed-decoder fresh CLIs
+**6.997/10.442/32.114 s**; full fresh/replay verification **137.324 s**.
+Successful normal/sanitizer builds **19.118/13.771 s**, Python CLI **2.064 s**
+(unittest 0.560 s), test.command **2.285 s**, sanitizer CTest **4.336 s**, SDL
+**2.542 s**. Initial builds **12.944/12.454 s** failed on a duplicate signed32
+helper; the existing shared helper is now used/pinned. First private inspection
+**0.282 s** omitted the last two ret-4 instruction bytes and stopped before guest
+execution; corrected pilot **0.396 s**, supplied-104 pilot **0.380 s**, original
+initializer diagnostic **0.395 s**. No original/native mismatch or gameplay repair
+occurred. No evidence-cache infrastructure, worker, new dependency, Windows/
+transfer/source-install/system action was added. Full inherited/active elapsed is
+unavailable; overlapping command times and the closing interval from `f7b247b`
+are frozen privately, excluding final docs/commit work.
+
+Both supplied engines rehash to e6418111... with distinct embedded-version,
+patch-lineage and reported no-CD provenance; pristine authenticity remains
+unverified. Approved Windows copy already exists. Reference/license boundaries
+are unchanged; no upstream/header/generated/lifted code or extracted table copied.
+
+**Next:** bind actual height into shared map/wall processing, then prepared Cell/
+TMP state into Foot/base-depth/Unit-world. Preserve required original initial/
+type/actor/occupant/tag/bridge associations and separately verified phase limits.
+Actual SDL level crossing and parked cliff remain the acceptance scenario before
+runtime depth promotion. The complete game remains unachieved; keep the goal active.
+
+# Historical checkpoints
+
 # Handoff — overlay-bearing map finalization verified
 
 October 15, 2026, after `a027325`.

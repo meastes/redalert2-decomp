@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 floor-height dependency: [MAP_FLOOR_HEIGHT_1006.md](MAP_FLOOR_HEIGHT_1006.md)
+consults pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `CellClass.h`
+GetFloorHeight/GetCellCoords, `MapClass.h` GetCellFloorHeight and earlier Abstract/
+Unit caller leads. Hypothesis: actual level/ramp floor queries supply Cell centers
+and actor-relative heights. Exact base inspection/execution verifies five complete
+roots / 413 instructions and 4,279 sequences / 13,382 queries with both replays.
+Full signed map indexing and lazy-state retention are established from base code,
+not YR definitions. Recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md` remains surrounding drawing context, not a height oracle. Initial
+global/template/map/actor storage and startup/runtime remain boundaries. No upstream/
+header/generated/lifted code or extracted table incorporated; licenses unchanged.
+
 October 15 overlay-bearing finalization: [RESIDENT_FINALIZATION_1006.md](RESIDENT_FINALIZATION_1006.md)
 consults pinned recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
 `docs/voxels.md`/LICENSE and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`

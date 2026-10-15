@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Cell and map floor height](MAP_FLOOR_HEIGHT_1006.md) adds five complete entered
+roots / 413 instructions, 4,279 fresh sequences / 13,382 queries and both replays.
+Preserve stale lazy state, signed/wrapped level bias, all 20 ramp planes, low X/Y
+bytes, full signed coordinate division before combined-index wrapping, fallback
+word stores and wrapped relative/bridge subtraction. Initial static/global/map/
+actor state remains supplied; split initialization-store order, full startup and
+runtime are outside the claim. Old wall/map receipts retain supplied height.
+
 [Overlay-bearing map finalization](RESIDENT_FINALIZATION_1006.md) executes the
 later two-pass parent with actual shared resource/Cell/LAT/passability/TMP,
 lighting and wall-owner children: 35 fresh scenarios and both replays,
