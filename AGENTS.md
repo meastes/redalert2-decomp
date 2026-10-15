@@ -20,7 +20,7 @@ docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
 docs/UNIT_METADATA_1006.md, docs/FOOT_LIT_1006.md,
 docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md,
 docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
-docs/UNIT_MODELS_1006.md and docs/HANDOFF.md
+docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -266,6 +266,17 @@ before continuing.
   current builds. New helper stays unwired pending model/neutral associations and
   complete caller/cache/raster/staging/Foot-depth integration. No bridge gameplay
   or whole-frame claim is implied.
+
+- UNIT_MODEL_INPUTS_1006.md adds 4,322 fresh Image/count/offset/string results
+  and both replays. Preserve 25-byte constructor ID copy, separate fallback,
+  capacity-before-trim, unsigned <=32 controls and the old first-nonblank pointer's
+  live trailing guard. Actual missing GetInt paths execute; present integer
+  decoding, INI text/index construction and full constructors remain supplied/open.
+  Stock resolves HTNK/0/0. Patched GameAssets uses these inputs for names and
+  stock guards; disc retains its earlier path. Four complete ranges / 483 new
+  instructions, 11 scoped blocks, arena/caller/frame/write audits and actual SDL
+  pass. Old model protocol replays on both builds. Whole model lifecycle/new
+  drawing roots remain unwired pending neutral fields and complete child nesting.
 
 - UNIT_MODELS_1006.md adds 2,391 fresh ordinary model protocol results and both
   replays, four complete ranges / 836 instructions, actual UnitType kind/count/

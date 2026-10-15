@@ -2,6 +2,7 @@
 #include "assets/GameAssets.hpp"
 #include "assets/PreparedData.hpp"
 #include "assets/UnitTypeMetadata.hpp"
+#include "assets/UnitModelInputs.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <sstream>
@@ -86,8 +87,14 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         throw std::runtime_error("Only ordinary Track HTNK shadow/type profile is recovered");
     if(yes("UseTurretShadow")||art.integer("HTNK","ShadowIndex",0)!=0)throw std::runtime_error("Alternate HTNK shadow selection requires additional recovery");
     if(rot<=0||rot>127||speed<=0) throw std::runtime_error("Unsupported HTNK rules");
-    if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
-    body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");
+    std::string rhinoImage="htnk";
+    if(engineDataSource==PatchedEngineSha) {
+        const auto modelInputs=readUnitModelInputs(rules,art,"HTNK");
+        requireOrdinaryRhinoModelInputs(modelInputs);
+        rhinoImage=lower(modelImageString(modelInputs.image));
+    } else if(art.integer("HTNK","TurretOffset",0)!=0)
+        throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
+    body=loadPart(store,rhinoImage);turret=loadPart(store,rhinoImage+"tur");barrel=loadPart(store,rhinoImage+"barl");
     for(const auto* part:{&body,&turret,&barrel})if(part->animation.frames!=1)throw std::runtime_error("Animated HTNK actor frame/key timing requires additional recovery");
     for(const auto* part:{&body,&turret,&barrel})for(const auto& section:part->voxels.sections) {
         if(section.normalType<1||section.normalType>4)throw std::runtime_error("Unsupported voxel normal type");

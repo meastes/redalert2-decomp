@@ -1,4 +1,59 @@
-# Handoff — ordinary Unit model-loading protocol verified
+# Handoff — stock Image/count/offset inputs verified and guarded
+
+October 15, 2026, after `ce464a3`. [UNIT_MODEL_INPUTS_1006.md](UNIT_MODEL_INPUTS_1006.md)
+adds **4,322 fresh original/native results** and both normal/ASan/UBSan replays.
+Stock supplied HTNK resolves **Image=HTNK, TurretCount=0, TurretOffset=0** from
+scoped defaults and actual missing-entry paths. Patched GameAssets now derives
+body/TUR/BARL names from this input and refuses alternate image/count/offset
+profiles. Disc retains its earlier path. The complete model-loading protocol and
+new Unit drawing callers remain unwired.
+
+Preserve full 25-byte constructor ID copying, the separate Image fallback buffer,
+rules Image/count then Image-named art offset, truncation before trim, NUL padding,
+unsigned bytes <=32 and the live old first-nonblank pointer during trailing trim.
+Decoded `"  A   "` can yield `"A "`; do not replace this with generic trimming.
+Present integer parsing is a read-only service; actual GetInt runs the missing
+branches. INI text/index construction and whole type/actor constructors are open.
+
+Four complete ranges / 483 new instructions and 11 aligned blocks supplement
+existing complete parent/helper inspection. 3,050 callable roots, 5,892 blocks,
+4,066 actual ReadString calls, 1,026 actual missing GetInt calls, 1,024 supplied
+present integer calls and 14,362 type stores are guarded. Full string bytes,
+scalars, callbacks, arena/global inputs, caller/parent-frame bounds and original-
+only vtable stores are checked. No instructions were patched. Native internal
+string store widths/aliasing and full integer parsing are not claimed equivalent.
+
+Receipts: `private/unit-draw-1006/model-inputs-v5/`, both replays and SDL. The
+successful pre-wiring v3 and pre-API-refinement v4 remain historical with their
+original identities. Earlier
+model-protocol expectations replay **2,391 results on each rebuilt runner** at
+`models-v3/post-inputs-*-replay.json`; this is no fresh original execution.
+Normal/sanitizer builds, **290 Python tests**, **9 normal / 8 sanitizer CTest
+checks**, native input guards, source/diff/link audits and owned-data inspection/
+presentation pass. Actual patched SDL retains 79 samples / 78 updates, 22 occluded
+samples / 150 maximum hidden pixels, no trails, bypass, clipping and pan return.
+These are scoped original and native integration results, not frame parity.
+
+Exact `e6418111...` identity and reported no-CD provenance remain. Normal builds
+4.86/9.10/7.40 s; sanitizer 4.67/7.42/5.84 s. Final driver/original/native costs:
+4.660/3.859/0.054 s; actual SDL 2.33 s. Two discarded fixture/research-reader
+attempts (parent-frame push and valueless INI lines) took 3.48/4.44 s. Scalar
+constructor captures were strengthened before accepted evidence. Final v5 also
+retains original signed capacity directly, including negative input cases.
+No native numeric
+mismatch, playtest repair, workers, cache work, source/system/Windows change or
+new transfer occurred. Private accounting records closing time; full inherited
+delivery time is unavailable.
+
+**Continue the same healthy Rhino drawing delivery.** Verify remaining neutral
+actor/type inputs, then combine actual Foot/base depth and established caller/
+cache/raster/staging/shadow/final-surface children before runtime drawing wiring.
+Model Image/count/offset scope is now verified, superseding the preceding snapshot's
+pending-input statement. Full constructors/ownership, decorations, outer scheduler,
+camera/fog/UI and whole-frame parity remain open. Full base RA2 then YR stays
+active and incomplete. This is locally verified, not independent acceptance.
+
+# Earlier handoff — ordinary Unit model-loading protocol verified
 
 October 15, 2026, after `1781c87`. [UNIT_MODELS_1006.md](UNIT_MODELS_1006.md)
 adds **2,391 fresh original/native results** and both normal/ASan/UBSan replays.
