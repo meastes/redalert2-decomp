@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/DynamicTraversal.hpp"
+#include "render/UnitVisibility.hpp"
 #include <cfenv>
 #include <iostream>
 #include <limits>
@@ -35,5 +36,12 @@ int main(){try{
         if(!rejected||std::fegetround()!=FE_UPWARD)throw std::runtime_error("Invalid inverse conversion or FP restoration differs");
     }
     std::fesetround(saved);
+    TerrainMarkState unit{1,1,0};UnitVisibilityServices drawing;
+    for(std::uint8_t special:{1,255}){
+        bool rejected=false;int events=0;
+        try{drawOrdinaryUnitIfVisible(unit,bounds,bounds,{0,true,1},special,drawing,
+                                     [&](auto){++events;});}catch(const std::invalid_argument&){rejected=true;}
+        if(!rejected||events||unit.needsRedraw!=1)throw std::runtime_error("Special Unit state must be refused before mutation");
+    }
     std::cout<<"Dynamic traversal domain and FP restoration guards: PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

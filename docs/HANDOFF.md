@@ -1,4 +1,34 @@
-# Handoff — bounded per-frame traversal recovered; crossing remains active
+# Handoff — ordinary Unit eligibility recovered; crossing remains active
+
+October 14, 2026. [UNIT_VISIBILITY_1006.md](UNIT_VISIBILITY_1006.md) adds the ordinary
+Unit +0x370=0 wrapper and complete nested Object draw gate. **5,318 fresh results**,
+normal/sanitizer replays, two complete additional ranges / 217 instructions,
+5,319 audited roots and seven evidence guards pass. Full Python discovery has 188
+tests; native/sanitizer CTest pass, including special-state refusal before mutation.
+Actual Unit coordinate/type methods execute; projection and DrawIt are services.
+
+Preserve the wrapper's forced third=0, low-byte force, redraw/limbo gates without
+Terrain's on-map test, redraw clear before projection, unchanged bounds on failed
+projection and drawing even with empty clipped bounds. Keep viewport a live
+reference when bounds alias it. Nonzero +0x370 is refused. Neither new kernel is
+used by the runtime yet; static drawing remains the committed reverse pass.
+
+Current Unit evidence: `private/traversal-1006/unit-visibility/`. Traversal source
+identities were narrowed to relevant code files to exclude unrelated CMake target
+additions; fresh 2,808-case evidence and sanitizer replay now live in `dynamic-v2/`.
+The older `dynamic/` files preserve the `0b0bae6` snapshot. No caller algorithm or
+old expectations were relabeled. Patched owned presentation passed at the preceding
+checkpoint; no new full SDL crossing or independent acceptance is claimed.
+
+**Continue the same selected delivery.** Verify stock Unit flags/+0x370 and the
+secondary Foot getter, execute combined traversal with actual nested eligibility,
+recover necessary redraw scheduling, then integrate and exercise a reproducible
+moving-Rhino/scenery crossing with actual SDL input/rendering. Camera inversion,
+UI/extras, other actor branches, dynamic lifetimes/general frame order and whole-
+frame parity remain open. No extra worker or Windows action is needed. Full game/
+YR goal remains active and incomplete. Commands and accounting are in the new note.
+
+# Earlier handoff — bounded per-frame traversal recovered
 
 October 14, 2026. [DYNAMIC_TRAVERSAL_1006.md](DYNAMIC_TRAVERSAL_1006.md) adds readable
 native two-pass Unit/Foot/Terrain traversal for the exact supplied 1.006 hash.

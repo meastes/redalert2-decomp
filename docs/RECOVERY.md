@@ -11,6 +11,9 @@ dispatch/coordinates/projection/Unit behind exit and ordered visibility audits.
 It is an unused kernel pending Unit eligibility and redraw scheduling, not a
 completed crossing or whole-frame parity claim. Static drawing remains integrated
 as documented in STATIC_TRAVERSAL_1006.md.
+The subsequent [UNIT_VISIBILITY_1006.md](UNIT_VISIBILITY_1006.md) recovers the
+ordinary Unit wrapper/Object gate with 5,318 fresh results and both replays;
+combined caller execution and scheduling/integration remain pending.
 
 [PATCH_BASELINE.md](PATCH_BASELINE.md) records the user's October 14 preference
 for RA2 1.006, then YR 1.001, and inspected supplied patch fingerprints.

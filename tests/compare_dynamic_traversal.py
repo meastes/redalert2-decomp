@@ -20,7 +20,7 @@ SOURCES=('tests/compare_dynamic_traversal.py','tests/original_dynamic_traversal.
          'tests/compare_original.py','tests/presentation_evidence.py','tools/verify_dynamic_traversal.py',
          'tools/verify_terrain_visibility.py','src/render/DynamicTraversal.hpp','src/render/DynamicTraversal.cpp',
          'src/render/Composition.hpp','src/render/Composition.cpp','src/sim/OriginalMath.hpp',
-         'tests/dynamic_traversal_vectors.cpp','CMakeLists.txt')
+         'tests/dynamic_traversal_vectors.cpp')
 def identities(exe):
     return {'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006','inspection':verify(exe.read_bytes()),
             'sources':{p:hash_file(ROOT/p) for p in SOURCES}}

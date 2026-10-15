@@ -3,8 +3,9 @@
 October 14, 2026. This is a prerequisite of the moving-Rhino/scenery crossing
 delivery, not its completion. Readable C++ now reproduces the bounded original
 two-pass caller. **2,808 fresh original/native scenarios**, normal and ASan/UBSan
-replays pass. The runtime does not yet call this kernel: ordinary Unit eligibility,
-redraw-region scheduling and their integration remain dependencies.
+replays pass. The runtime does not yet call this kernel: combined execution with
+the subsequently recovered ordinary Unit eligibility, redraw-region scheduling
+and their integration remain dependencies. See UNIT_VISIBILITY_1006.md.
 
 ## Identity and references
 
@@ -100,8 +101,10 @@ claim original Unit eligibility or final rendering from those earlier results.
 
 ## Evidence and reproduction
 
-`private/traversal-1006/dynamic/` retains `expected.json`, fresh `report.json`,
-`native-replay-report.json` and `sanitize-report.json`. **2,811 audited roots**
+The original `private/traversal-1006/dynamic/` receipts retain the `0b0bae6`
+checkpoint. Current source identities use fresh `private/traversal-1006/dynamic-v2/`
+expectations/report and sanitizer replay; see UNIT_VISIBILITY_1006.md for the source
+identity refinement and timings. **2,811 audited roots**
 include three scale initializers. All scenarios compare final visibility, final
 shared rectangle, ordered visibility writes and service/virtual-call events.
 Audits check callee-saved registers, ESP, return address, caller guards, permitted
@@ -122,8 +125,8 @@ build/tools-env/bin/python tools/verify_dynamic_traversal.py \
   --exe private/official-1006-probe/game.exe
 build/tools-env/bin/python tests/compare_dynamic_traversal.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/traversal-1006/dynamic/expected.json \
-  --report private/traversal-1006/dynamic/NEW-NATIVE-REPLAY.json
+  --expectations private/traversal-1006/dynamic-v2/expected.json \
+  --report private/traversal-1006/dynamic-v2/NEW-NATIVE-REPLAY.json
 # Add --native build/sanitize/dynamic-traversal-vectors for ASan/UBSan replay.
 build/tools-env/bin/python tests/test_dynamic_traversal_evidence.py
 # Fresh original execution requires the authorized Apple Silicon host JIT context:
@@ -157,7 +160,7 @@ were patched and no cache infrastructure was introduced.
 Runtime traversal was deliberately not changed at this prerequisite boundary.
 Actual SDL input/rendering was exercised at the inherited committed static-pass
 delivery and has not been repeated for this unused kernel. The full crossing
-delivery still requires ordinary Unit eligibility and relevant redraw scheduling,
+delivery still requires nested Unit eligibility execution and relevant redraw scheduling,
 stock field initialization/secondary getter verification, native integration and
 a reproducible moving crossing with actual SDL input/rendering. Camera inversion,
 UI/extras, alternate actors, dynamic invalidation/lifetime and whole-frame original
