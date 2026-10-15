@@ -194,6 +194,17 @@ static region scan. [STATIC_TRAVERSAL_1006.md](STATIC_TRAVERSAL_1006.md) records
 drawing and no whole dynamic-traversal/frame-order claim. Native patched static
 drawing now uses the recovered pass; no reference/generated code was incorporated.
 
+The per-frame traversal checkpoint revisited the same pinned recomp `docs/voxels.md`
+(The path of one unit) and LICENSE plus YRpp Object/Foot/TechnoClass and
+GeneralDefinitions naming leads. The exact patched caller independently establishes
+two forward layer passes, visibility mutations, map/context gates, inclusive screen
+margins and the reused inverse-camera input local. Actual Unit/Terrain tables,
+coordinate/projection routines and Unit DrawBehind no-op execute in 2,808 fresh
+bounded scenarios; both replays pass. [DYNAMIC_TRAVERSAL_1006.md](DYNAMIC_TRAVERSAL_1006.md)
+records supplied inverse/secondary-getter/map/eligibility/extras services and flags.
+Constructors, scheduling, runtime integration and full-frame parity remain open.
+No upstream/generated game code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not

@@ -5,6 +5,13 @@ bounded prototype now selects the supplied 1.006 dataset by default, with distin
 source-matched prepared files. Historical checkpoint gates/commands below preserve
 their original evidence scope and do not describe the current runtime gate.
 
+[DYNAMIC_TRAVERSAL_1006.md](DYNAMIC_TRAVERSAL_1006.md) adds 2,808 fresh bounded
+per-frame Unit/Foot/Terrain caller scenarios and normal/sanitizer replay, actual
+dispatch/coordinates/projection/Unit behind exit and ordered visibility audits.
+It is an unused kernel pending Unit eligibility and redraw scheduling, not a
+completed crossing or whole-frame parity claim. Static drawing remains integrated
+as documented in STATIC_TRAVERSAL_1006.md.
+
 [PATCH_BASELINE.md](PATCH_BASELINE.md) records the user's October 14 preference
 for RA2 1.006, then YR 1.001, and inspected supplied patch fingerprints.
 [BASELINE_1006.md](BASELINE_1006.md) establishes the supplied base-patch output

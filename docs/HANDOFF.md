@@ -1,4 +1,32 @@
-# Handoff — patched static Terrain traversal integrated
+# Handoff — bounded per-frame traversal recovered; crossing remains active
+
+October 14, 2026. [DYNAMIC_TRAVERSAL_1006.md](DYNAMIC_TRAVERSAL_1006.md) adds readable
+native two-pass Unit/Foot/Terrain traversal for the exact supplied 1.006 hash.
+**2,808 fresh original/native scenarios**, normal/sanitizer replay, four additional
+complete inspected ranges / 1,113 instructions, 2,811 audited roots, seven Python
+evidence guards and native domain/FP guards pass. Full Python discovery is 181
+tests; native/sanitizer CTest and patched owned presentation also pass.
+
+The original caller executes on actual Unit/Terrain vtables, coordinate/projection
+routines and Unit DrawBehind's type=1 no-op. Inverse camera, Foot +0x4C, map
+predicate, complete eligibility and extras remain explicit services. Preserve
+forward five-layer passes, duplicate visibility clears, context/scenario gates,
+inclusive screen margins, shared clip mutations, full force dword and Terrain
+third=0. The third inverse-camera input repeats the second Y through a reused local;
+do not use the earlier discovery interpretation that it simply receives height.
+Private receipts are `private/traversal-1006/dynamic/`; current source identities
+must match before replay. No original instructions/assets or upstream code tracked.
+
+**Continue the same moving-Rhino/scenery crossing delivery.** This new kernel is
+not yet used by the runtime. Recover ordinary Unit eligibility and relevant redraw
+scheduling, verify stock flag/secondary-getter inputs, then integrate and exercise
+the reproducible moving crossing with actual SDL input/rendering. Static drawing
+still uses the committed reverse scan below. No new actor/full-frame/crossing
+parity, independent acceptance, Windows action or extra worker is claimed/needed.
+The full native game/YR goal remains active and incomplete. Commands, boundaries,
+timings and three corrected failed attempts are in the new recovery note.
+
+# Earlier handoff — patched static Terrain traversal integrated
 
 October 14, 2026. [STATIC_TRAVERSAL_1006.md](STATIC_TRAVERSAL_1006.md) adds the
 complete original static region scan, actual type/alive leaves and native
