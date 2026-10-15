@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/MapOverlayLoading.hpp"
 #include "sim/Drive.hpp"
+#include <array>
 
 namespace ra2 {
 // Selected temporary Object/Overlay fields. Base construction, identity-provider
@@ -12,7 +13,13 @@ struct TransientMapOverlay {
     std::uint8_t onMap=0,redraw=0,limbo=1,active=1;
     std::uint32_t identityToken=0;
 };
-struct OverlayPlacementCell {int overlay=-1;std::uint8_t data=0,slope=0;};
+struct OverlayPlacementCell {
+    int overlay=-1;
+    std::uint8_t data=0,slope=0;
+    MapInputPosition position{};
+    int wallOwner=-1;
+    std::uint8_t wallNeighbors=0;
+};
 struct OverlayTransientRegistry {
     std::vector<std::uint32_t> slots;
     int count=0,growth=1;
@@ -45,4 +52,18 @@ void constructLoadedMapOverlay(TransientMapOverlay&,const OverlayTypeInputs&,
     MapInputPosition,MapInputPosition invalid,int flag,int& placementFlag,
     std::uint32_t identity,OverlayTransientRegistry&,std::uint8_t enabled,
     const OverlayPlacementServices&);
+struct LoadedWallPlacementServices {
+    OverlayPlacementServices object;
+    // Directions and current owner/placement globals are supplied inputs.
+    std::array<MapInputPosition,8> directions{};
+    int loading=1,placementFlag=-1,currentOwner=-1;
+    // Actual wall connection/redraw/recalculation parent remains a service.
+    std::function<void(OverlayPlacementCell&,std::uint8_t)> updateWall;
+    // Observer for the loaded Cell permission call (1, null, null), whose
+    // actual complete original root returns true immediately while loading.
+    std::function<void()> permissionQuery;
+};
+// Complete Overlay Mark, loaded wall/no-CellAnim domain. Long bridges/veins
+// and land 9 remain refused. Object Mark is shared with ordinary placement.
+bool markLoadedMapWall(TransientMapOverlay&,int mode,const LoadedWallPlacementServices&);
 }

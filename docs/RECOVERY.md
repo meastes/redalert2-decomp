@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[OVERLAY_WALL_PLACEMENT_1006.md](OVERLAY_WALL_PLACEMENT_1006.md) adds 2,000 fresh
+results and both replays for complete loaded wall Mark around explicit wall/
+Cell/lifetime services. Seven complete ranges / 1,359 instructions execute;
+wall-update parent is inspected only. Preserve data-before-index, update-before-
+owner, Cell-origin word wrapping, ordered repeated alias increments and final
+recalculation/retirement. The shared-source change has fresh placement-v4 and
+lifetime-v3 receipts; old evidence remains historical. No complete wall
+connections, constructor/reader nesting/runtime or whole-frame claim follows.
+
 [OVERLAY_OBJECT_LIFETIME_1006.md](OVERLAY_OBJECT_LIFETIME_1006.md) adds 3,681 fresh
 results and both replays, joining actual Abstract/Object construction, ordinary
 placement, retirement and nonempty cleanup/Overlay destruction. Twenty-two complete

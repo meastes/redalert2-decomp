@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Loaded wall placement](docs/OVERLAY_WALL_PLACEMENT_1006.md) adds 2,000 fresh
+exact-engine results and both replays: wall write order, loaded permission,
+owner assignment and eight wrapped neighbor increments. The wall connection/
+redraw parent remains a supplied service; constructor/reader/runtime integration
+is pending. Shared-source changes have fresh ordinary placement-v4/lifetime-v3
+proofs. This continues the same incomplete terrain-aware crossing/cliff capability.
+
 [Temporary Overlay base construction and cleanup](docs/OVERLAY_OBJECT_LIFETIME_1006.md)
 adds 3,681 fresh exact-engine results and both replays. Actual Abstract/Object
 construction, retirement and nonempty cleanup/Overlay destruction now join

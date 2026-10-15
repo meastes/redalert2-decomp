@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 loaded wall placement:
+[OVERLAY_WALL_PLACEMENT_1006.md](OVERLAY_WALL_PLACEMENT_1006.md) consults pinned
+recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `OverlayClass.h`,
+`ObjectClass.h`, `CellClass.h` CanThisExistHere/GetNeighbourCell/wall-owner and
+earlier OverlayType/Map declarations. Hypothesis: loaded walls have distinct
+ordered Cell/owner/neighbor effects. Seven complete base ranges / 1,359 inspected
+instructions and 2,000 fresh cases verify the bounded Mark join and both replays.
+Wall-update parent is inspection only; lookup/wall update/recalculation/lifetime
+effects remain supplied. No upstream/header/generated/lifted code was copied.
+YR names remain leads, recomp is not an oracle; no complete wall connections,
+constructor/reader/runtime/frame claim follows.
+
 October 15 temporary Overlay base construction and cleanup:
 [OVERLAY_OBJECT_LIFETIME_1006.md](OVERLAY_OBJECT_LIFETIME_1006.md) revisits pinned
 recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and
