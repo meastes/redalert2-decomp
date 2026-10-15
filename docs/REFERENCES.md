@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 land-characteristic assignment:
+[LAND_CHARACTERISTICS_1006.md](LAND_CHARACTERISTICS_1006.md) revisits pinned recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `RulesClass.h`
+Read_LandCharacteristics / `GeneralDefinitions.h` LandType and SpeedType.
+Hypothesis: rules loading supplies Cell passability speeds. Exact base complete
+parent `0x64D610`, 178 instructions and 196 fresh comparisons establish key/store
+mapping, duplicate reads, capping and caller-mode float stores; the passability
+offset selects Wheel. INI parsing/initial records/FP mode remain supplied. No
+upstream/header/generated/lifted code or binary table was incorporated. No runtime
+integration, static initialization, layering or whole-frame claim follows.
+
 October 15 ordinary map cell preparation:
 [MAP_PREPARATION_1006.md](MAP_PREPARATION_1006.md) revisits pinned recomp
 `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/LICENSE and YRpp

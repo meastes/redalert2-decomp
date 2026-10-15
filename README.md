@@ -4,6 +4,12 @@ A bounded native C++20/SDL3 prototype: load an original base Red Alert 2 map,
 render its original terrain and one Rhino heavy tank, select it, independently
 turn its body/turret, and move across unobstructed level ground.
 
+[Land-characteristic assignment](docs/LAND_CHARACTERISTICS_1006.md) now verifies
+ordered INI-result consumption, capping and float32 stores in all four supplied
+rounding modes: 196 fresh original/native results and both replays. Original text
+parsing and initial table state remain supplied; this helper is unwired. It also
+establishes that ordinary empty-cell passability reads the Wheel speed column.
+
 [Ordinary map cell preparation](docs/MAP_PREPARATION_1006.md) now verifies the
 two-pass parent with actual shared-state Cell recalculation and lighting: 65 fresh
 original/native results and both replays. The owned-record fixture deliberately
