@@ -50,6 +50,20 @@ Also read docs/RESIDENT_CELL_1006.md.
 Also read docs/RESIDENT_OVERLAY_1006.md.
 Also read docs/MAP_WALL_OWNER_1006.md.
 Also read docs/RESIDENT_FINALIZATION_1006.md.
+Also read docs/MAP_FLOOR_HEIGHT_1006.md.
+
+- MAP_FLOOR_HEIGHT_1006.md adds 4,279 fresh finite height sequences / 13,382
+  queries and both replays: five complete entered roots / 413 instructions,
+  actual Cell/map/relative/center/FTOL. Preserve independent lazy bits, stale
+  cached planes after live-height changes, first-plane template retention,
+  signed level/product +0.5 bias, low coordinate bytes and sequential clamping.
+  Map indexes full signed divisions before wrapped combination; only fallback
+  stores word coordinates. Relative subtraction wraps and any nonzero bridge
+  byte subtracts bridge height. Initial static/global/map/actor storage remains
+  supplied; initializer split-store/read/concurrent order and full startup are
+  unverified. Helper unwired; old wall/parent scopes retain supplied height.
+  Bind actual height/shared prepared map/Foot/world next, then SDL crossing/
+  parked cliff; keep depth neutral. No workers or new runtime executable reads.
 
 - RESIDENT_FINALIZATION_1006.md verifies the overlay-bearing later two-pass
   parent with actual shared resource/Cell/LAT/passability/TMP/lighting/wall-owner

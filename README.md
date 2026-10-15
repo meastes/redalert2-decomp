@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Cell and map floor height](docs/MAP_FLOOR_HEIGHT_1006.md) now have 4,279 fresh
+exact-engine sequences / 13,382 matching queries, including all 20 ramps, lazy
+state reuse, map aliases/fallback and actor-relative subtraction. Initial global/
+map/actor state remains supplied; the helper is unwired. Prepared-map terrain
+depth and crossing/cliff integration remain next; the existing demo is unchanged.
+
 [Overlay-bearing map finalization](docs/RESIDENT_FINALIZATION_1006.md) now joins
 the later two-pass parent to actual shared resource/Cell/LAT/passability/TMP,
 lighting and wall-owner children. Thirty-five fresh exact-engine scenarios and
