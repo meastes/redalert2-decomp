@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 Terrain draw eligibility checkpoint
 
+Runtime update: [STATIC_TRAVERSAL_1006.md](STATIC_TRAVERSAL_1006.md) subsequently
+wires these kernels into the patched static scenery pass. The original checkpoint
+description below preserves its prerequisite scope; general actor traversal and
+the crossing delivery remain incomplete.
+
 October 14, 2026, Ivalice / Apple Silicon macOS. This is a focused recovery
 checkpoint toward the moving-Rhino/scenery crossing delivery. The native kernels
 are available to the renderer but are **not yet wired into runtime traversal**.

@@ -14,6 +14,7 @@
 #include "render/ShadowCache.hpp"
 #include "render/VoxelCache.hpp"
 #include "render/Scenery.hpp"
+#include "render/StaticTerrainTraversal.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -38,6 +39,7 @@ class Renderer {
     const std::vector<Palette16>& terrainPalettes(std::array<int,3> tint);
     Camera previous_{};
     bool valid_=false;
+    std::map<int,TerrainMarkState> sceneryDrawStates_;
     VoxelCache body_,turret_,barrel_;
     UnitStaging staging_;
     IndexRemap stagingRemap_{};

@@ -186,6 +186,14 @@ ordering. [TERRAIN_VISIBILITY_1006.md](TERRAIN_VISIBILITY_1006.md) records 9,364
 fresh comparisons and normal/sanitizer replay, with supplied projection/final draw
 and no original traversal claim. No upstream/generated code was incorporated.
 
+The same pinned YRpp TerrainType/Class and GeneralDefinitions leads suggested a
+static/dynamic Terrain distinction. Exact patched code established the IsAnimated
+loader string/byte, actual Terrain type/alive virtual leaves and a separate reverse
+static region scan. [STATIC_TRAVERSAL_1006.md](STATIC_TRAVERSAL_1006.md) records
+3,292 fresh scenarios and both replays, with supplied dimensions/projection/final
+drawing and no whole dynamic-traversal/frame-order claim. Native patched static
+drawing now uses the recovered pass; no reference/generated code was incorporated.
+
 The baseline checkpoint consulted pinned redalert2-recomp `docs/RECON.md` and
 `docs/testing.md` for binary-family/testing leads. Its 5,077,312-byte Steam base
 engine differs from the materialized 4,485,392-byte target. Version labels do not

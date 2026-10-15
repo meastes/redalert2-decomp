@@ -6,9 +6,10 @@ turn its body/turret, and move across unobstructed level ground.
 
 The next crossing/occlusion delivery is in progress.
 [Terrain draw eligibility and bounds](docs/TERRAIN_VISIBILITY_1006.md) now have
-9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. These kernels
-are not yet connected to runtime actor traversal; existing drawing order remains
-an explicit host policy.
+9,364 fresh supplied-1.006 comparisons and normal/sanitizer replay. The
+[static scenery scan](docs/STATIC_TRAVERSAL_1006.md) adds 3,292 scenarios and now
+uses the original reverse layer order on that dataset. Whole-viewport rebuilding
+and per-frame Unit/Foot traversal remain host policies or open dependencies.
 
 **Working on Ivalice / Apple Silicon macOS 26.6.2.** The executable is arm64.
 Windows and Linux are design targets, not tested platforms. This is an engine
