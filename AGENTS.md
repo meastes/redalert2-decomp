@@ -14,7 +14,8 @@ docs/ARCHIVES_1006.md, docs/ARCHIVE_SEQUENCE_1006.md, docs/EFFECTIVE_ASSETS_1006
 docs/PROMOTION_1006.md, docs/WINDOWS_TESTING.md, docs/REFERENCES.md,
 docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
-docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md and docs/HANDOFF.md
+docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
+docs/STATIC_REDRAW_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -286,6 +287,15 @@ before continuing.
   dynamic-v2/; dynamic/ retains the 0b0bae6 snapshot. Crossing remains incomplete.
 
 - Keep this thread as integration owner; no extra workers/coordinator are requested.
+  STATIC_REDRAW_1006.md adds 1,172 fresh nested static request results and both
+  replays, six complete ranges / 293 instructions and 1,176 root audits. Preserve
+  signed cell divide toward zero, forward visible cells, reverse dirty regions,
+  viewport-Y adjustment, positive intersections, low-byte full flag after earlier
+  requests and full/edge rectangle aliasing. Actual static scan/eligibility execute;
+  dimensions/projection/final draw remain services. Patched Renderer uses full=1
+  on host cache rebuild; dirty/visible lists remain empty there. Outer scheduler,
+  cache lifetime and dynamic integration remain open. Both actual 170-frame SDL
+  checks pass after retrying sandbox's missing-display failure with desktop access.
   REDRAW_1006.md adds 17,272 fresh request/dirty-region results and both replays,
   eight complete ranges / 528 instructions and 17,273 root audits. Preserve
   idempotent object requests, tactical writes, mode-2 preservation with byte-counter
