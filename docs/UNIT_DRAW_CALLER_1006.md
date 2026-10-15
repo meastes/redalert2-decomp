@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 ordinary Unit DrawIt caller
 
+[UNIT_METADATA_1006.md](UNIT_METADATA_1006.md) corrects the provisional
+`simpleDeployer` name below: base `+0xBA6` is **Harvester**, established by its
+actual INI key/call/store. The zero-field domain remains; fresh source-matched
+caller/type receipts are `caller-harvester-v1/` and `type-harvester-v1/`.
+
 [UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md) extends this checkpoint
 with 20,442 fresh type/owner/timer/scoped-constructor cases and both replays.
 The caller now supports its original timer decision with a supplied decoration;

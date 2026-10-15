@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/GameAssets.hpp"
 #include "assets/PreparedData.hpp"
+#include "assets/UnitTypeMetadata.hpp"
 #include <algorithm>
 #include <cstdio>
 #include <sstream>
@@ -74,16 +75,17 @@ GameAssets::GameAssets(const std::filesystem::path& root,const std::string& mapF
         playerColors.emplace(name,HsvColor{std::uint8_t(hsv[0]),std::uint8_t(hsv[1]),std::uint8_t(hsv[2])});
     }
     rot=rules.integer("HTNK","ROT",-1);speed=rules.integer("HTNK","Speed",-1);
-    const auto passiveFlag=lower(rules.get("HTNK","Passive","no"));
-    passive=passiveFlag=="yes"||passiveFlag=="true"||passiveFlag=="1";
-    auto yes=[&](const char* key){const auto v=lower(rules.get("HTNK",key,"no"));return v=="yes"||v=="true"||v=="1";};
+    const auto rhinoType=readUnitTypeMetadata(rules,art,"HTNK");
+    requireOrdinaryRhinoMetadata(rhinoType);
+    passive=rules.boolean("HTNK","Passive")!=0;
+    auto yes=[&](const char* key){return rules.boolean("HTNK",key)!=0;};
     noShadow=yes("NoShadow");disableShadowCache=yes("DisableShadowCache");disableVoxelCache=yes("DisableVoxelCache");
     const auto speedType=lower(rules.get("HTNK","SpeedType"));
     if(yes("BalloonHover")||(!speedType.empty()&&speedType!="track")||
        (speedType.empty()&&unitSpeedTypeDefault(-1,yes("Crusher"))!=1))
         throw std::runtime_error("Only ordinary Track HTNK shadow/type profile is recovered");
     if(yes("UseTurretShadow")||art.integer("HTNK","ShadowIndex",0)!=0)throw std::runtime_error("Alternate HTNK shadow selection requires additional recovery");
-    if(rot<=0||rot>127||speed<=0||lower(rules.get("HTNK","Turret"))!="yes") throw std::runtime_error("Unsupported HTNK rules");
+    if(rot<=0||rot>127||speed<=0) throw std::runtime_error("Unsupported HTNK rules");
     if(art.integer("HTNK","TurretOffset",0)!=0) throw std::runtime_error("Nonzero HTNK TurretOffset requires additional recovery");
     body=loadPart(store,"htnk");turret=loadPart(store,"htnktur");barrel=loadPart(store,"htnkbarl");
     for(const auto* part:{&body,&turret,&barrel})if(part->animation.frames!=1)throw std::runtime_error("Animated HTNK actor frame/key timing requires additional recovery");

@@ -108,7 +108,7 @@ def main():
         if (out/'expected.json').exists() or (out/'report.json').exists():raise ValueError('Fresh caller evidence exists')
         now=time.monotonic();commands,expected,labels,groups,calls=generate(a.exe);generation=time.monotonic()-now
         metadata={'groups':groups,'audited_callable_roots':calls,'seed':0x52413235,
-                  'scope':'Complete unmodified ordinary Unit caller and screen registry, actual nested coordinate/map/height wrapper. Layer/ground/predicates/alternate type/final VXL/SHP/Foot decoration supplied read-only. Ordered external writes/events, whole fixture arenas/capacity tails/table, caller ESP/register/return guards. No simple deployer/bridge/flag/timer or alternate cell-light branch, full child rendering, runtime integration or frame parity.'}
+                  'scope':'Complete unmodified ordinary Unit caller and screen registry, actual nested coordinate/map/height wrapper. Layer/ground/predicates/alternate type/final VXL/SHP/Foot decoration supplied read-only. Ordered external writes/events, whole fixture arenas/capacity tails/table, caller ESP/register/return guards. No harvester/bridge/flag/active-timer or alternate cell-light branch, full child rendering, runtime integration or frame parity.'}
         report=out/'report.json'
     now=time.monotonic();actual=native(a.native,commands);elapsed=time.monotonic()-now
     if not(len(actual)==len(expected)==len(commands)==len(labels)):raise AssertionError('Caller result count differs')

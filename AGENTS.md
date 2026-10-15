@@ -16,7 +16,8 @@ docs/TERRAIN_VISIBILITY_1006.md, docs/STATIC_TRAVERSAL_1006.md,
 docs/DYNAMIC_TRAVERSAL_1006.md, docs/UNIT_VISIBILITY_1006.md,
 docs/ACTOR_TRAVERSAL_1006.md, docs/REDRAW_1006.md,
 docs/STATIC_REDRAW_1006.md, docs/CROSSING_1006.md,
-docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md and docs/HANDOFF.md
+docs/UNIT_DRAW_CALLER_1006.md, docs/UNIT_TYPE_VISIBILITY_1006.md,
+docs/UNIT_METADATA_1006.md and docs/HANDOFF.md
 before continuing.
 
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
@@ -252,6 +253,15 @@ before continuing.
 
 ## Delivery cadence trial
 
+- UNIT_METADATA_1006.md corrects base type +0xBA6 to Harvester, not the former
+  provisional simpleDeployer name. Preserve first-decoded-byte GetBool semantics,
+  locale-zero ASCII uppercase and unchanged fallback low byte. 9,138 fresh cases,
+  both replays, 7,942 roots / 2,656 blocks establish five scoped type INI/default
+  associations, not full parsing/construction/model loading. GameAssets uses the
+  five-field ordinary HTNK guard. Fresh changed-source caller/type receipts use
+  caller-harvester-v1 / type-harvester-v1; earlier receipts remain historical.
+  Continue ordinary voxel child and actual Foot lit wrapper before caller wiring.
+
 - UNIT_TYPE_VISIBILITY_1006.md extends the caller checkpoint: 20,442 fresh
   original/native type/house/timer/default cases and both replays, seven complete
   added routines / 161 instructions, four aligned inspected constructors / 885
@@ -272,7 +282,7 @@ before continuing.
   screen offset, distinct add-14/Foot points, layer-5 early return, ordered registry
   writes/capacity, two light lookups, exact secondary byte 0xFF and type restoration.
   Layer/ground/predicates/alternate selection/final children remain services;
-  ordinary nondeployer/nonbridge/no-flag/inactive-timer state is a fixture domain,
+  ordinary nonharvester/nonbridge/no-flag/inactive-timer state is a fixture domain,
   not complete stock construction. Runtime does not use the new caller yet.
   Verify stock metadata/actor associations and ordinary child dispatch before
   wiring it into the moving crossing/current-cell light delivery.

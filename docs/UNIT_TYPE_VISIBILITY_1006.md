@@ -1,5 +1,10 @@
 # Supplied RA2 1.006 Unit image selection and drawing state
 
+[UNIT_METADATA_1006.md](UNIT_METADATA_1006.md) corrects the earlier nondeployer
+label to **nonharvester** (`+0xBA6`) from actual base INI association. Fresh
+source-matched type/caller receipts now use `type-harvester-v1/` and
+`caller-harvester-v1/`; the earlier receipts below remain unchanged.
+
 October 15, 2026, after `a9d3edd`. **20,442 fresh original/native cases** and
 normal/ASan/UBSan replays pass. The changed caller also has a fresh **9,167-case**
 regression, including its nested Unit/Object gate, and both replays. This is a

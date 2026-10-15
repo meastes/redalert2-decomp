@@ -3,10 +3,14 @@
 #include "assets/Bytes.hpp"
 #include <array>
 #include <map>
+#include <string_view>
 #include <vector>
 
 namespace ra2 {
 using Section = std::map<std::string,std::string>;
+// Original GetBool value boundary, with the CRT in its locale-zero mode.
+// Only the first decoded byte is consumed; unrecognized values retain fallback.
+std::uint8_t iniBooleanValue(std::string_view value,std::uint8_t fallback);
 class Ini {
     std::map<std::string,Section> sections_;
 public:
@@ -15,6 +19,7 @@ public:
     std::string get(const std::string& section,const std::string& key,const std::string& fallback="") const;
     int integer(const std::string& section,const std::string& key,int fallback=0) const;
     double number(const std::string& section,const std::string& key,double fallback=0) const;
+    std::uint8_t boolean(const std::string& section,const std::string& key,std::uint8_t fallback=0) const;
 };
 std::vector<int> integers(const std::string& text);
 Bytes decodeBase64(const std::string& text);

@@ -1,4 +1,54 @@
-# Handoff — Unit image selection, owner helpers and drawing timer verified
+# Handoff — corrected base Harvester association and HTNK metadata verified
+
+October 15, 2026, after `a49d769`. [UNIT_METADATA_1006.md](UNIT_METADATA_1006.md)
+adds **9,138 fresh original/native results**, both normal/ASan/UBSan replays,
+five complete inspected helpers / 462 instructions, six aligned inspected type
+parents / 5,181 instructions and selected executed read/call/store/default blocks.
+**7,942 callable roots / 2,656 blocks** are audited. Supplied patched/Windows
+copies were rehashed and remain identical `e6418111...`; reported no-CD provenance
+is retained. No Windows task, source installation or system state changed.
+
+**Type +0xBA6 is Harvester, not simpleDeployer.** The exact base INI key push,
+GetBool call and byte store establish the correction. Native caller/guards are
+renamed; previous zero-field evidence remains historical. Complete GetBool with
+actual CRC/hot-key/locale-zero uppercase executes, including in selected type
+loader blocks. Preserve first-byte decisions, ignored suffixes and unnormalized
+fallback low byte. Native text parsing is still a host boundary. Five scoped
+constructor zero stores are proved, not full construction or post-load state.
+
+Owned stock decoded HTNK fields are **0/1/1/0/0** for Harvester/Voxel/Turret/
+HunterSeeker/BalloonHover. GameAssets uses those associations and refuses other
+profiles; existing HTNK bool decisions use the same recovered value semantics.
+Full INI parsing, cold indexes, nonzero locale, model/type ownership and complete
+voxel dispatch remain open. The caller/type/house kernels are still unwired;
+runtime remains milestone 20's bounded native composition callback.
+
+Receipts: `private/unit-draw-1006/metadata-v1/`, fresh affected
+`caller-harvester-v1/` (**9,167**) and `type-harvester-v1/` (**20,442**), all with
+normal/sanitizer replays. Earlier receipts are unchanged. Normal/sanitizer builds,
+CTest, **231 Python tests**, audits, eight owned override/guard checks, both
+headless crossings and actual SDL selection/right-click crossing pass. The same
+79 samples / 78 updates, 22 occluded samples / 150 maximum hidden pixels, no trails,
+cache bypass, clipping and camera-return checks pass; these are native integration,
+not original full-frame proof. Broad unrelated suites were not repeated.
+
+New original generation costs 1.543 s driver / 1.154 s original; refreshed caller/
+type generation 2.613/6.255 s driver. Metadata normal/sanitizer replays cost
+0.327/0.637 s. Headless crossing 3.34/13.37 s, SDL 1.12 s, owned overrides 1.21 s.
+The note records builds/checks and the audit-mask/INI-fixture/range-inspection
+attempts. No game playtest repair was needed. Private checkpoint records closing
+clock, final include-only rebuild/check times and local acceptance status.
+
+**Continue the same moving/turning/current-cell-light drawing delivery.** Recover
+the ordinary `0x6FF690` voxel child using actual Foot lit wrapper `0x4C9880`, then
+nest verified key/pose/raster/staging/shadow/surface routines and integrate the
+caller/type decisions. These addresses are inspected leads until that execution
+is recorded. Full construction/ownership, decorations, outer scheduling, inverse
+camera, fog/UI and whole-frame parity remain separate work. No worker or Windows
+action is needed. Full base RA2/YR stays active and incomplete; this checkpoint is
+locally verified, not independently accepted.
+
+# Earlier handoff — Unit image selection, owner helpers and drawing timer verified
 
 October 15, 2026, after `a9d3edd`. [UNIT_TYPE_VISIBILITY_1006.md](UNIT_TYPE_VISIBILITY_1006.md)
 adds **20,442 fresh original/native cases**, normal/ASan/UBSan replays, seven added

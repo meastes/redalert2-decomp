@@ -453,6 +453,17 @@ encrypted-parser behavior and effective patched-asset promotion remain open.
 
 ## Licenses and private material
 
+Selected HTNK metadata recovery revisited pinned redalert2-recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md` and LICENSE, and
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88`, `ObjectTypeClass.h`,
+`TechnoTypeClass.h`, `UnitTypeClass.h`, `CCINIClass.h`. Type flags and defaulting
+were hypotheses. Exact base INI key/call/store inspection corrects the earlier
+provisional +0xBA6 name to Harvester. [UNIT_METADATA_1006.md](UNIT_METADATA_1006.md)
+records 9,138 fresh GetBool/scoped-field results and both replays, plus refreshed
+caller/type proof. Hot decoded indexes, locale zero and supplied live registers
+remain explicit; full parsing/construction/model loading are open. No upstream,
+header, generated or lifted code was incorporated.
+
 Effective-asset integration reuses the verified base archive request/lookup leads
 above and existing licensed format adaptation. [EFFECTIVE_ASSETS_1006.md](EFFECTIVE_ASSETS_1006.md)
 records 317 private source queries per engine on native-decoded index fixtures,
