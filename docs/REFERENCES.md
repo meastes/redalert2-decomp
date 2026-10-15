@@ -1,5 +1,12 @@
 # Public reference workflow
 
+October 15 part-render checkpoint: [VOXEL_PART_1006.md](VOXEL_PART_1006.md)
+consults pinned recomp voxel miss/view/section/finish/staging docs and LICENSE,
+plus YRpp TechnoClass DrawVoxel declarations. Exact base wrapper/slots/operands
+and 342 fresh comparisons establish actual lighting/HVA/raster nesting and
+staging forwarding. Converter selection/final blit remain services; no upstream,
+header/generated or lifted code was incorporated. Runtime wiring remains open.
+
 October 15 barrel checkpoint: [UNIT_BARREL_1006.md](UNIT_BARREL_1006.md)
 revisits pinned recomp voxel/cache docs/LICENSE and YRpp TechnoClass BarrelFacing
 as pose/cache leads. Exact base root, field/angle/rotation operands and 5,379

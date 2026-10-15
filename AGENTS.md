@@ -22,9 +22,17 @@ docs/UNIT_VOXEL_DRAW_1006.md, docs/UNIT_SURFACE_1006.md, docs/FOOT_DEPTH_1006.md
 docs/UNIT_DRAW_METADATA_1006.md, docs/UNIT_SURFACE_SPLIT_1006.md,
 docs/UNIT_MODELS_1006.md, docs/UNIT_MODEL_INPUTS_1006.md,
 docs/UNIT_DRAWING_STATE_1006.md, docs/UNIT_PLACEMENT_1006.md,
-docs/UNIT_BARREL_1006.md and docs/HANDOFF.md
+docs/UNIT_BARREL_1006.md, docs/VOXEL_PART_1006.md and docs/HANDOFF.md
 before continuing.
 
+- VOXEL_PART_1006.md adds 342 fresh complete staged part/raster results and both
+  replays. Preserve lighting before HVA geometry, unsigned HVA frame DIV, float32
+  matrix stores, flag/house short circuit, bit-0x10 clear, staging converter choice,
+  +0x2C4-before-+0x2C0 and wrapped forwarding. Actual raster children execute;
+  house/adjustment/value/blitter/final draw remain services. One loaded section,
+  optional supplied HVA, Unit kind 1/staging/identity global/ordinary light only;
+  refuse flag bit 8 including adjustment. Helper is unwired. Nest actual staging
+  blit and caller/cache/depth/shadow/final children before runtime integration.
 - Base RA2 first; this is a native reconstruction, not OpenRA gameplay or a mod.
 - Preserve the original numeric behavior when recovered. Keep adapters explicitly
   labeled. Never claim original parity from screenshots/native-only tests.
