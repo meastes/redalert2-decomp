@@ -1,5 +1,20 @@
 # Public reference workflow
 
+Live movement through complete Unit drawing after `9597abe`:
+[MOVING_UNIT_WORLD_1006.md](MOVING_UNIT_WORLD_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
+`TechnoClass.h` BarrelFacing and `Matrix3D.h`, plus retained recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` and LICENSE.
+Hypothesis: the actual stored-ramp body matrix, including translation, must reach
+Unit's turret/barrel pivot consumers on the actor moved by complete Process.
+Exact base execution verifies 228 results / 867 ticks / 92 complete draws in one
+guest. The 111-instruction consumer span preserves separate X/Y float stores and
+Z precision. Initial/type/routes/speeds/rocking, Mark/occupation/mission, camera/
+planes and lifetime remain supplied; runtime and whole frames remain open.
+YR/recomp names are leads; no upstream/header/generated/lifted code or extracted
+content incorporated. Existing license and provenance boundaries apply.
+
+
 Ordinary terrain-aware Process after `2700647`:
 [GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md) consults the same
 pinned YRpp DriveLocomotion declarations and retained recomp reference context.
