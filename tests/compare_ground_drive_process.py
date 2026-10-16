@@ -15,6 +15,8 @@ SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveProcess.hpp'
  'src/assets/MovementData.hpp','src/assets/MovementData.cpp','src/assets/PreparedData.hpp','src/assets/PreparedData.cpp',
  'src/assets/Bytes.hpp','src/assets/MapCoordinateCell.hpp','src/assets/MapCoordinateCell.cpp',
  'src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp','src/assets/RenderData.hpp','src/assets/RenderData.cpp','src/render/Lighting.hpp','src/render/Lighting.cpp')))
+SOURCES=tuple(dict.fromkeys((*SOURCES,'tests/GroundDriveGateVectors.hpp',
+ 'src/sim/MovementGate.hpp','src/sim/MovementGate.cpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp')))
 FIELDS=('track','index','acc','driving','speed','tick','steps','suppress','marked','mark_effect','hx','hy','hz','x','y','z','level','ramp','pattern','resident','mode')
 DEFAULT=[-1,0,0,0,15,100,128,0,1,1,51*256+128,72*256+128,999,50*256+128,72*256+128,23,4,0,1,1,0]
 def command(planes=None,percentage=1.,land_speed=1.,uphill=1.,downhill=1.2,heading=16384,rot=5,initial_ramp=0,dest=1,route=(2,2,2),**kwargs):

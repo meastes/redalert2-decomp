@@ -1,5 +1,11 @@
 # Movement gate interaction and actual Mission children
 
+The subsequent [complete Process gate join](GROUND_DRIVE_GATE_PROCESS_1006.md)
+executes the formerly inspection-only false-return caller: 297 fresh sequences /
+13,048 Process calls and both replays. The new result-bearing entry is unwired;
+nonzero admission/next-Cell and production-map joins still precede runtime adoption.
+The standalone gate-v4 receipt below remains current and unchanged.
+
 Subsequent [Unit admission recovery](UNIT_ADMISSION_1006.md) joins actual
 IsTraversable/House/Mission children inside complete admission in a bounded
 ordinary profile. Current gate proof is freshly movement-gate-v4 after CMake

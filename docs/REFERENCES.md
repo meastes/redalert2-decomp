@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Result-bearing gate/Process recovery](GROUND_DRIVE_GATE_PROCESS_1006.md) tests
+the earlier base-caller hypothesis directly: actual gate false returns precede
+Facing/admission/route commitment in complete Process. The base executable and
+same-guest execution establish behavior; existing YRpp names remain leads only.
+YRpp revision/license absence and retained recomp MIT exclusions were rechecked;
+no upstream/header/generated/lifted code, table or dependency was incorporated.
+
 [Unit admission recovery](UNIT_ADMISSION_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, Interfaces Can_Enter_Cell and Foot
 TryCrushCell names as leads. Hypothesis: actual Unit admission includes distinct

@@ -14,6 +14,7 @@
 #include <iostream>
 #include <sstream>
 using namespace ra2;
+#include "GroundDriveGateVectors.hpp"
 namespace {
 std::string digest(const MapFloorHeightState& s,MapInputPosition p){
     std::vector<unsigned char> bytes{s.flags};
@@ -31,6 +32,8 @@ int main(int argc,char** argv){try{
         GroundDriveProcessState s;s.movement.actor.position={1,2,3};s.movement.accumulator=7;bool refused=false;
         try{processOrdinaryGroundDrive(s,{},15,0,7,{});}catch(const std::invalid_argument&){refused=true;}
         if(!refused||s.movement.actor.position!=Coord{1,2,3}||s.movement.accumulator!=7)throw std::runtime_error("Process missing-service guard changed state");
+        refused=false;try{processGatedOrdinaryGroundDrive(s,{},15,0,7,{},{});}catch(const std::invalid_argument&){refused=true;}
+        if(!refused||s.movement.actor.position!=Coord{1,2,3}||s.movement.accumulator!=7)throw std::runtime_error("Process missing-gate guard changed state");
         std::cout<<"Ground Process service guard: PASS\n";return 0;
     }
     if(argc!=3)throw std::invalid_argument("Process vectors require owned executable and prepared render data");
@@ -45,7 +48,7 @@ int main(int argc,char** argv){try{
         const auto [percentage,landSpeed,uphill,downhill]=numeric;
         bool end=false;for(int d:route){if(d==-1)end=true;else if(end||d<0||d>7)throw std::invalid_argument("Process route outside domain");}
         if(route.back()!=-1||heading<0||heading>65535||rot<1||rot>127||initialRamp<0||initialRamp>20||dest<0||dest>1)throw std::invalid_argument("Process state outside domain");
-        if(!in||cmd!='P'||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
+        if(!in||(cmd!='P'&&cmd!='G')||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
            steps<1||steps>256||suppress!=0||marked<0||marked>255||markEffect<0||markEffect>1||level<-126||level>125||
            ramp<0||ramp>20||pattern<0||pattern>1||resident<0||resident>1||mode<0||mode>3||!std::isfinite(percentage))
             throw std::invalid_argument("Unsupported ground Process command");
@@ -54,7 +57,11 @@ int main(int argc,char** argv){try{
             std::uint64_t bits=0;in>>bits;*n=std::bit_cast<double>(bits);
             if(!std::isfinite(*n))throw std::invalid_argument("Nonfinite Process plane");
         }
-        if(!in)throw std::invalid_argument("Malformed Process planes");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing Process input");
+        if(!in)throw std::invalid_argument("Malformed Process planes");
+        std::unique_ptr<GroundDriveGateVectors> gates;
+        if(cmd=='G')gates=std::make_unique<GroundDriveGateVectors>(in);
+        if(gates)for(const auto& r:gates->updates)if(r[0]>=steps)throw std::invalid_argument("Gate transition beyond Process sequence");
+        if(!in)throw std::invalid_argument("Malformed gate Process input");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing Process input");
         GroundDriveProcessState state;auto& s=state.movement;s.actor={{x,y,z},std::uint8_t(marked),0};s.head={hx,hy,hz};s.track=track;s.index=index;
         s.accumulator=acc;s.driving=driving!=0;s.reached5a0=7;s.reached5a1=9;s.body.rate=std::uint16_t(rot*256);s.body.desired=s.body.start=std::uint16_t(heading);
         if(track==-1)s.head={};state.destination=dest?Coord{hx,hy,hz}:Coord{};state.route=route;state.percentage=percentage;
@@ -69,6 +76,7 @@ int main(int argc,char** argv){try{
             }
         }
         MapFloorHeightWorld world{slots,&fallback,{}};MapAttributeLookup words{slots,&fallback,{},{}};
+        if(gates)gates->bind(slots,cells,fallback);
         const auto event=[&](auto... args){((std::cout<<args<<' '),...);};
         const auto store=[&](int off,int n){event('A',off,std::uint32_t(n));};
         GroundDriveProcessServices svc;auto& adv=svc.advance;
@@ -84,6 +92,7 @@ int main(int argc,char** argv){try{
         svc.wordCell=[&](std::int16_t xx,std::int16_t yy){event('W',xx,yy);return record(mapAttributeCell({xx,yy},words));};
         svc.center=[&](const GroundDriveCell& c){event('T',c.x,c.y);return Coord{int(c.x)*256+128,int(c.y)*256+128,cellFloorHeight(floor,104,c.level,c.ramp,128,128)};};
         svc.reserve=[&](std::int16_t xx,std::int16_t yy){event('R',xx,yy);};svc.markNext=[&](std::int16_t xx,std::int16_t yy){event('K',xx,yy);};
+        if(gates)svc.reserve={}; // The result-bearing entry must not use the old service.
         svc.admit=[&](const GroundDriveCell& c,int d,int level){event('D',c.x,c.y,d,level);};
         svc.noRoute=[&]{event('B');event('J');event('V',0,1);};svc.markOccupation=[&](Coord p){event('E',p.x,p.y,p.z);};
         svc.squareRoot=[&](double n){return tableSqrt(render,n);};
@@ -91,7 +100,11 @@ int main(int argc,char** argv){try{
         const int old=std::fegetround();const int modes[]={FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO};std::fesetround(modes[mode]);
         for(int j=0;j<steps;++j){
             const int current=signed32(std::uint32_t(tick)+std::uint32_t(j));
-            const bool result=processOrdinaryGroundDrive(state,*data,speed,current,7,svc,store,[&](int off,int n){event('L',off+4,std::uint32_t(n));});
+            const auto rampStore=[&](int off,int n){event('L',off+4,std::uint32_t(n));};
+            if(gates)gates->beforeTick(j,current);
+            const bool result=gates?processGatedOrdinaryGroundDrive(state,*data,speed,current,7,svc,
+                [&](std::int16_t xx,std::int16_t yy){return gates->check(xx,yy);},store,rampStore):
+                processOrdinaryGroundDrive(state,*data,speed,current,7,svc,store,rampStore);
             if(std::fegetround()!=modes[mode])throw std::runtime_error("Process leaked FP mode");
             event('S',result,s.actor.position.x,s.actor.position.y,s.actor.position.z,s.head.x,s.head.y,s.head.z,s.track,s.index,s.accumulator,s.driving,
                 unsigned(s.actor.marked74),unsigned(s.reached5a0),unsigned(s.reached5a1),s.body.desired,s.body.start,s.body.timerStart,s.body.duration,s.body.rate,
@@ -100,6 +113,7 @@ int main(int argc,char** argv){try{
                 state.ramps.current,state.ramps.previous,state.ramps.start,state.ramps.padding,state.ramps.remaining,state.ramps.duration,
                 state.retryStart,state.retryPadding,state.retryRemaining);
             for(int d:state.route)event(d);
+            if(gates)gates->state();
         }
         std::fesetround(old);event('H',digest(floor,fallback.position));std::cout<<'\n';
     }

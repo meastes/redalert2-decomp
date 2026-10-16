@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Result-bearing gate checks](docs/GROUND_DRIVE_GATE_PROCESS_1006.md) now join
+complete original Process/preparation/Advance: 297 fresh sequences / 13,048 calls
+and both replays. Waiting gates return before turning or committing a route.
+The new entry remains unwired; admission results and next-Cell effects still
+precede runtime adoption. The rebuilt SDL terrain demo passes its existing checks.
+
 [Ordinary Unit admission](docs/UNIT_ADMISSION_1006.md) now matches 2,391 fresh
 original scenarios / 3,619 calls, including rejection, stationary occupants,
 gates, elevation and occupation decisions. The helper remains unwired; runtime

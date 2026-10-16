@@ -21,7 +21,8 @@ void consume(GroundDriveProcessState& s,int count){
     s.route.back()=-1;
 }
 void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int padding,
-    const GroundDriveProcessServices& svc,const GroundStateStore& w){
+    const GroundDriveProcessServices& svc,const GroundStateStore& w,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate){
     auto& m=s.movement;
     if(s.route[0]==-1&&!moving(s)){m.head={};m.driving=false;return;}
     if(s.destination==Coord{})return;
@@ -33,7 +34,8 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     const Coord next{add(m.actor.position.x,dx*256),add(m.actor.position.y,dy*256),m.actor.position.z};
     const int currentLevel=svc.cell(m.actor.position).level;
     (void)svc.cell(next);
-    svc.reserve(cell(next.x),cell(next.y));
+    if(gate){if(!gate(cell(next.x),cell(next.y)))return;}
+    else svc.reserve(cell(next.x),cell(next.y));
     const auto wanted=std::uint16_t(std::uint32_t(first)<<13);
     if(m.body.current(tick)!=wanted){m.body.setDesired(wanted,tick);return;}
     const auto target=svc.wordCell(cell(next.x),cell(next.y));
@@ -94,11 +96,11 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     }
     svc.markOccupation(head);
 }
-}
-bool processOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     int tick,int padding,const GroundDriveProcessServices& svc,
-    const GroundStateStore& w,const GroundStateStore& rw){
-    if(!svc.cell||!svc.wordCell||!svc.liveCell||!svc.reserve||!svc.markNext||!svc.center||!svc.admit||!svc.noRoute||!svc.markOccupation||!svc.squareRoot||
+    const GroundStateStore& w,const GroundStateStore& rw,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate){
+    if(!svc.cell||!svc.wordCell||!svc.liveCell||(!gate&&!svc.reserve)||!svc.markNext||!svc.center||!svc.admit||!svc.noRoute||!svc.markOccupation||!svc.squareRoot||
        !svc.advance.ground.floor||!svc.advance.ground.mark||!svc.advance.coordinateCell||!svc.advance.wordCell||
        !svc.advance.unmarkOccupation||!svc.advance.notify||!svc.advance.postCell||
        s.movement.actor.bridge79||s.route.back()!=-1||speed<0||speed>255)
@@ -122,16 +124,29 @@ bool processOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data
     };
     if(m.track!=-1&&m.driving){
         advance(false);
-        if(m.track==-1&&(moving(s)||s.route[0]!=-1)){prepare(s,data,tick,padding,svc,w);advance(true);}
+        if(m.track==-1&&(moving(s)||s.route[0]!=-1)){prepare(s,data,tick,padding,svc,w,gate);advance(true);}
     }else if(m.body.rotating(tick)){s.wasRotating=true;}
     else{
         if(s.wasRotating){s.wasRotating=false;svc.advance.notify(0);}
-        if(moving(s)||s.route[0]!=-1){prepare(s,data,tick,padding,svc,w);advance(false);}
+        if(moving(s)||s.route[0]!=-1){prepare(s,data,tick,padding,svc,w,gate);advance(false);}
     }
     if((m.body.rotating(tick)||(moving(s)&&m.head!=Coord{}&&currentSpeed(speed,s.instancePercentage)>0))&&tick%10==0){
         (void)svc.cell(m.actor.position);(void)svc.cell(m.actor.position);
     }
     if(s.destination==Coord{}&&m.head==Coord{}&&s.route[0]==-1&&s.instancePercentage>0.)s.instancePercentage=0.;
     return moving(s);
+}
+}
+bool processOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+    int tick,int padding,const GroundDriveProcessServices& svc,
+    const GroundStateStore& w,const GroundStateStore& rw){
+    return process(s,data,speed,tick,padding,svc,w,rw,{});
+}
+bool processGatedOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+    int tick,int padding,const GroundDriveProcessServices& svc,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate,
+    const GroundStateStore& w,const GroundStateStore& rw){
+    if(!gate)throw std::invalid_argument("Ground Process requires a result-bearing gate check");
+    return process(s,data,speed,tick,padding,svc,w,rw,gate);
 }
 }

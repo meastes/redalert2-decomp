@@ -1,5 +1,12 @@
 # Ordinary terrain-aware Drive Process and preparation
 
+The later [result-bearing gate join](GROUND_DRIVE_GATE_PROCESS_1006.md) executes
+actual gate children through complete Process/preparation/Advance, including
+false waits before Facing/admission/commitment. It preserves this legacy entry's
+supplied-success scope. Its admission/next-Cell services remain supplied and the
+new entry remains unwired. This older proof is freshly ground-drive-process-v3,
+with unchanged v2 command/result/label projection and both replays.
+
 Later [gate recovery](MOVEMENT_GATE_1006.md) identifies the provisional direct
 reserve/55ACD0 service as gate interaction. This note's supplied-success profile
 and historical reserve/R protocol remain unchanged. Real false returns still need

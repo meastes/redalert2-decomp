@@ -1,3 +1,112 @@
+# Handoff — result-bearing gates through complete ordinary Process
+
+After `b0ef401`, [GROUND_DRIVE_GATE_PROCESS_1006.md](GROUND_DRIVE_GATE_PROCESS_1006.md)
+joins actual map/Building gate checks and House/Mission/animation children with
+complete original Process/preparation/Advance in one guest. **297 fresh sequences /
+13,048 complete Process calls**, normal and ASan/UBSan replays pass. The native
+entry is SDL-free and **unwired**. Base RA2, then YR, remain incomplete; keep the
+full-game goal active. No workers.
+
+Current private proof: `ground-drive-gate-process-v2`. Actual gate results are
+2,899 false / 559 true. At every false caller exit, original Facing, route, head,
+track and driving records equal their gate-entry values. Both Process preparation
+call sites execute (445 / 6,186 entries, including earlier exits). There are
+533 first-admission entries, 29,759 selected gate/fallback stores, 3,270 supplied
+temporary padding stores and 145 supplied animation changes. Actual kind returns
+are Building6=3,365 / Terrain36=86. Fifty of 55 allowed complete ranges enter;
+6,403 inspected instructions / 2,935 distinct original instructions executed.
+Five unentered leaves retain their older scopes. No original instructions patched.
+
+Preserve false-gate preparation AL=1 before Facing, Mark/admission or route/track
+commitment. Process still runs its own Advance/return logic; do not return the gate
+boolean as the Process result. Preserve actual ordered Set/Queue/Commence writes,
+primary-only traversal, self-skip, exact animation19==1, enemy-open early return
+and shared fallback coordinate forwarding. Animation changes and both opaque
+padding words are supplied, not original animation/startup observations.
+
+The two native entries share one implementation. The legacy entry retains its
+void supplied-success `reserve` callback; the new entry requires a boolean check
+and does not use `reserve`. Its fixture binds actual recovered gate logic on the
+same map slots/fallback. Initial actor/type/map/House/Country1 records and their
+associations remain supplied. Admission is still supplied zero; next-Cell, Mark,
+occupation/notification/mission and failed pathfinding retain service boundaries.
+These resident Buildings test gate ordering, not faithful occupied movement.
+The full Process requires a nonnull mover House. v1's 250 result/command/label
+records survive exactly as the prefix of v2; v1 stays historical.
+
+Both builds, 832 Python tests, 61 normal / 60 sanitizer CTests pass. Six affected
+families have fresh proof and both replays: ground-drive-process-v3,
+prepared-drive-state-v4, moving-unit-world-v3, membership-drive-v3,
+runtime-membership-v2 and terrain-runtime-map-v16. Earlier projections stay equal;
+the map retains all 13,515 selected Cells / 255 source slices. Other prior records
+retain current source/runner identities without reexecution. Closing audit and
+timings are private under the `gate-process-*` prefix.
+
+The rebuilt arm64 SDL app passes injected-event selection, right-click/G,
+active-track stop, body/turret turns, live membership, 78-update level crossing,
+44-update ramp (29 tilted / one lag / 23 positive-height samples) and parked
+cliff (Z416 / depth-52 / 153 visible / 886 rejected). The new entry is not used
+by this demo. OS pointer/keyboard testing, original-game timing/whole frames,
+independent acceptance and platforms beyond Apple Silicon macOS remain open.
+The app still uses local development dependencies.
+
+Both private engines freshly rehash e6418111... / 4,485,392 bytes. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD stay distinct; pristine authenticity is
+unverified. The authorized Windows copy already exists. No new transfer/Windows
+action, source install/disc/outpost2 modification, system/Xcode/DRM change,
+upstream/header/generated/lifted code, table or dependency incorporation, runtime
+binary read or private data format was introduced. Reference revisions/licenses
+were rechecked. No workers or publication.
+
+Next recover preparation's supported nonzero admission outcomes and required
+ordinary next-Cell705160 behavior, then join actual admission/gates with production
+mutable map/membership before runtime adoption and an SDL blocked-move/gate
+scenario. Preserve Crusher+AF3 versus IsTrain+AA0, immutable renderer preparation
+and preview isolation. Inspected owned HTNK INI says Crusher=yes, Accelerates=false,
+Speed=6, no explicit IsTrain; type construction remains unverified. Inspection
+shows preparation passes warning=1 to next-Cell. Verify the chosen tank's
+Crusher=1/warning=1/low-five-occupation-zero return path, not only noncrusher or
+warning=0 list paths.
+Keep occupied-route/multi-actor expansion refused until
+its evidence exists. General pathfinding, combat, AI/economy/campaigns/multiplayer/
+audio/saves and YR remain later work. This is progress, not whole-game completion.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Select Rhino; G/right-click moves; Q/E body turn; A/D turret; S finishes the
+committed track then stops; R resets. Recovery note has fresh/replay/sanitizer
+commands. The controls, direct routes/clearance and current runtime admission
+remain adapters. Inherited aggregate research/delivery time is unavailable;
+individual build/oracle/replay/check timings are recorded privately. The one
+exploratory missing Country association was fixed before accepted evidence;
+no failing comparison or unsupported branch was accepted. Existing duplicate
+static-library linker warning remains; no sanitizer diagnostic.
+
+Closing audit: `private/map-depth-1006/gate-process-closing-audit.py` and JSON
+verify 124 current replay records (110 unchanged without reexecution), 8,616
+direct / 8,882 transitive source entries, 488 Python ASTs, 901 local links and
+1,029 public candidates. App SHA256:
+`fe2e9454e67853ad0713de01dc59d01d1ced90149147a778607ba694217ec7f5`.
+The result is local verification, not independent acceptance.
+
+The OS-input attempt failed: raw executable attachment was unavailable, then a
+private own-binary test bundle hit computer-use server error -10005 timeout after
+2,495.692 seconds. No pointer/keyboard action completed; the launched demo was
+closed by checked PID/command. No other app was controlled. Private failure
+record: `gate-process-ui-attempt.json`. Do not retry the same long call blindly.
+The existing injected-event SDL regression passed in 3.459 seconds. Native builds
+33.528/36.244; sanitizer build33.066; Python2.443; test command3.163; sanitizer
+CTest6.532. Seven fresh/replay triplets total2,365.933 sequential seconds, including
+the drawing triplet1,302.936/151.437/158.097. Overlap prevents summing these as total
+delivery time; inherited research/earlier elapsed remains unavailable.
+
+Private `preparation-next-join-notes.md` records additional inspection leads.
+`preparation-admission-diagnostic-probe.py/.json` explores complete original
+callers with supplied admission3/7 and successful gate answers; it has no native
+comparison or actual admission join claim. In particular, first result7 retains
+queue tails after writing only queue[0]=-1, while second admission failures use
+a different already-assigned-track path. Do not apply the legacy canonical queue
+guard or first-admission early exit to those newly reachable states by policy.
+
 # Handoff — ordinary Unit admission with actual terrain and resident children
 
 After `35a04ab`, [UNIT_ADMISSION_1006.md](UNIT_ADMISSION_1006.md) recovers the

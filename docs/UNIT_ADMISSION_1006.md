@@ -1,5 +1,11 @@
 # Ordinary Unit admission and actual terrain/resident decisions
 
+Subsequent [gate/Process recovery](GROUND_DRIVE_GATE_PROCESS_1006.md) verifies
+result-bearing gate waits through complete Process, while admission remains
+supplied zero in that fixture. Nonzero admission-result handling and the actual
+admission/next-Cell/production-map join are still required before runtime adoption.
+This standalone admission-v3 evidence remains current and unchanged.
+
 After `35a04ab`, the complete Unit admission root executes with actual Foot,
 registry/map, Drive, House, Mission, kind/cast, weapon, ability and stationary
 resident children in one guest: **2,391 fresh scenarios / 3,619 calls**, followed
