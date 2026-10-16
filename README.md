@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+[Terrain-aware ordinary Drive Process](docs/GROUND_DRIVE_PROCESS_1006.md) now
+matches 194 fresh sequences / 28,552 complete original Process calls and both
+replays. Complete preparation, queued turns/track consumption, actual floor/speed
+children and stored ramp observation execute together. Live fallback identity,
+second-Cell admission and queries before rejected non-Passive switches are
+preserved. Initial records, route finding and occupation/mission effects remain
+supplied. The helper is unwired; prepared-map/body/drawing integration and actual
+SDL terrain crossing/parked-cliff acceptance remain next. The playable demo is
+unchanged. Earlier checkpoint scopes follow.
+
 [Committed ordinary Drive Advance on terrain](docs/GROUND_DRIVE_ADVANCE_1006.md)
 now matches 514 fresh sequences / 10,866 complete original calls and both replays.
 Actual location/floor children preserve committed height updates, fractional

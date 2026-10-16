@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Terrain-aware ordinary Drive Process](GROUND_DRIVE_PROCESS_1006.md) now
+matches 194 fresh sequences / 28,552 complete original Process calls and both
+replays. Complete preparation, queued turns/track consumption, actual floor/speed
+children and stored ramp observation execute together. Live fallback identity,
+second-Cell admission and queries before rejected non-Passive switches are
+preserved. Initial records, route finding and occupation/mission effects remain
+supplied. The helper is unwired; prepared-map/body/drawing integration and actual
+SDL terrain crossing/parked-cliff acceptance remain next. The playable demo is
+unchanged. Earlier checkpoint scopes follow.
+
 [Committed ordinary Advance on terrain](GROUND_DRIVE_ADVANCE_1006.md) adds 514
 fresh sequences / 10,866 complete calls and both replays, with actual transform,
 interpolation, Facing, speed, Foot/Object/map/floor children. Preserve committed

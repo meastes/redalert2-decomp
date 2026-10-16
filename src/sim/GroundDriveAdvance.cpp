@@ -15,12 +15,14 @@ void write(const GroundStateStore& w,int offset,int value){if(w)w(offset,value);
 }
 void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data,
     int speed,double percentage,int tick,bool suppressSpeed,
-    const GroundDriveAdvanceServices& svc,const GroundStateStore& w){
+    const GroundDriveAdvanceServices& svc,const GroundStateStore& w,int queued){
     if(!svc.ground.floor||!svc.ground.mark||!svc.coordinateCell||!svc.wordCell||
        !svc.unmarkOccupation||!svc.notify||!svc.postCell||s.actor.bridge79)
         throw std::invalid_argument("Ordinary Advance requires empty nonbridge Cell/actor services");
     if(speed<0||speed>255||!std::isfinite(percentage))
         throw std::invalid_argument("Ordinary Advance speed outside bounded domain");
+    if(queued<-1||queued>7||(queued!=-1&&!svc.rejectedSwitchAdmission))
+        throw std::invalid_argument("Queued non-Passive Advance requires admission service");
     if(!s.driving||s.track==-1){s.accumulator=0;return;}
     if(s.track<0||s.track>=64)throw std::invalid_argument("Ordinary Advance track outside domain");
     const auto& t=data.transitions[std::size_t(s.track)];
@@ -66,6 +68,13 @@ void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data
         }
         s.body.setCurrent(std::uint16_t(std::uint32_t(p.facing)<<8),tick);
         if(s.index&&s.index==raw.cellIndex)svc.unmarkOccupation(s.actor.position);
+        if(queued!=-1&&queued!=(((t.facing+16)>>5)&7)&&s.index>0&&s.index==raw.jumpIndex){
+            const auto& next=data.transitions[std::size_t(((((p.facing+16)>>5)&7)*8)+queued)];
+            if(next.rawTrack>0&&data.tracks.at(std::size_t(next.rawTrack-1)).entryIndex>0){
+                const auto [dx,dy]=directionOffset(queued);
+                svc.rejectedSwitchAdmission({add(s.head.x,dx*256),add(s.head.y,dy*256),s.head.z},queued);
+            }
+        }
         ++s.index;
     }
     s.accumulator=remaining;
