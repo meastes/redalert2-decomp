@@ -1,5 +1,9 @@
 # Unit occupation writes on actual map floors
 
+[UNIT_MARK_1006.md](UNIT_MARK_1006.md) subsequently verifies the complete Mark
+wrappers with membership effects still supplied. The checkpoint below retains its
+earlier scope; actual shared membership/occupation/Process integration remains open.
+
 After `1b382a2`, complete Unit occupation mark/unmark matches **2,142 fresh
 sequences / 9,060 calls**, followed by normal and ASan/UBSan replays. This is a
 recovery checkpoint toward original movement marking. The helper is unwired;

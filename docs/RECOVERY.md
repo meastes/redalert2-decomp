@@ -8,6 +8,12 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit Mark recovery](UNIT_MARK_1006.md) verifies 4,263 fresh sequences / 11,667
+complete Object/Techno/Foot calls and both replays. Actual cast/getter/Drive-layer/
+redraw children execute; map membership and event effects remain services. Preserve
+Foot mode-2 bypass and ordered unused probes/stores. Helper unwired; actual shared
+Unit membership/occupation/recalculation and Process join still precede promotion.
+
 [Unit occupation recovery](UNIT_OCCUPATION_1006.md) verifies complete mark/unmark
 with actual map/floor children: 2,142 fresh sequences / 9,060 compared calls and
 both replays. Preserve saved Cell identity, delayed Z/threshold/flag reads, signed
