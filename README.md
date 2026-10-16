@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Prepared-map Foot depth](docs/PREPARED_FOOT_DEPTH_1006.md) now matches 6,848
+fresh complete depth/gradient queries, including parked-cliff and traffic-light
+crossing inputs. Actual Foot predicates, type/Drive leaves, Unit base and TMP
+dimensions execute together. Actor Z remains supplied; Unit-world/runtime depth
+integration and original placement/update association remain next.
+
 [Ordinary Unit base depth](docs/UNIT_BASE_DEPTH_1006.md) now matches 9,561
 fresh exact-engine queries after shared map/floor finalization, with 4,529 actual
 TMP dimension calls. Heading/ramp/overlay/flag decisions and retained missing-image

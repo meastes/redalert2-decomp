@@ -1,3 +1,99 @@
+# Handoff — Foot depth joined to prepared Cells and actual Unit base
+
+October 15, 2026, after `f77b3c6`.
+[PREPARED_FOOT_DEPTH_1006.md](PREPARED_FOOT_DEPTH_1006.md) adds **67 fresh
+original/native scenarios / 6,848 complete depth and 6,848 gradient queries**, both
+replays and a seven-map / 56-query original/native/sanitizer branch audit. Actual
+Foot predicates/type/Drive/coordinates/Cell/map/Unit base/TMP children share the
+same guest's finalized records. **5,132 actual base-phase dimensions**, 61 complete
+allowed ranges / 5,037 instructions, **53 entered / 4,720 instructions**. Helper
+unwired/runtime depth neutral; final Unit-world binding, actor-height associations
+and terrain-aware SDL level crossing/parked cliff remain open. Full base RA2 then
+YR remain active. This is a locally verified checkpoint, not independent acceptance
+or a new completed playable capability.
+
+Preserve ordered type/predicate calls, low-32-bit signed products, signed maximum,
+wrapped additions, optional fourth type query and actual ordinary Unit base. The
+map projects actual tile/land/tube/signed level/flags; record identity preserves
+one shared mutable fallback Cell. Drive returns zero/two; null Drive uses wrapper
+zero/two. Nonbridge and empty tube registry remain explicit. E is a distinct
+fixture; earlier D/F/G and supplied-map Foot/world scopes retain their boundaries.
+Missing images are refused **when dimensions are requested**: nested caller
+scratch is not the standalone base test's supplied seed. Original scratch/startup,
+alternate Unit/harvester/locomotor/tunnel/bridge behavior remains open; native
+refusals are safety boundaries, not original malformed-input parity.
+
+Initial actor/type/Facing/tick/absolute Z, height scale/default tile/tile base/
+invalid-coordinate globals and earlier terrain/geometry/registry/resource/type
+associations remain supplied. Owned queries use supplied level-times-104 Z,
+not original actor placement/update. Earlier snapshots provide scenario inputs
+only; no original final-state transfer. No startup/heap/cache/converter/complete
+read-order/frame claim or expanded runtime executable-read boundary. Simulation
+remains SDL-free. No upstream/header/generated/lifted code or extracted table
+incorporated; pinned reference/license boundaries and notices are unchanged.
+
+Main receipts `private/map-depth-1006/prepared-foot-depth-v1/`: 13,764 audited
+roots, 24,240 actual type queries, 51,088 coordinates, 56,659 Facing, 20,544 Cell
+predicate calls; 44,769 resource/Cell/passability/permission/light entries each
+and 285 parent floor calls. Parent state/buffers/cursor/ordered traces and each
+subsequent depth/gradient/fallback/cumulative query-store digest match. Caller/
+ESP/return/register/stack/code/input/write/nonselected-fallback guards pass;
+original instructions are unchanged. Three owned-input maps cover parked
+`(51,72)`, elevation 4 and crossing `(86..93,101)` across headings/Drive presence.
+Synthetic maps add flags, ramps, overlays, dimensions, FP/height/timer/coordinate/
+word boundaries and signed factor products. Focused audit reaches tile and cliff
+outputs 0/1/2, flag-0x100 false/true, nonzero bridge-factor selection and fallback.
+Tunnel stays zero under the empty registry; focused mask-0x400 stays false.
+
+Affected shared-runner proofs are freshly generated: **resident-finalization-v4
+(35), resident-floor-v3 (268), unit-base-depth-v2 (131)**. Commands/results/labels
+are unchanged from predecessors. All earlier applicable normal/sanitizer sets
+replay plus both new ones: **70 sets / 2,568 source entries** with
+current source/runner/expectation/retained-decoder/input hashes. Decoder is unchanged.
+Both builds, **648 Python tests**, **46 normal / 45 sanitizer CTests**, Python
+syntax and source/diff/local-link audits pass. Source audit checks 816 candidates;
+722 local links resolve. Owned files/research/captures remain ignored.
+
+Actual SDL moving-light crossing passes 79 samples / 78 updates, brightness
+1450..1512, selection/right-click/occlusion/clipping/culling/bypass/pan/no trails.
+Capture visually inspected; summary/frame equal the previous baseline. This checks
+existing native integration, not the new helper or original-frame fidelity. Try
+`./run.command --crossing-light-demo` (select Rhino; G/right-click, L toggles light,
+R resets). Build/test/fresh/replay commands are in the linked note. Only Apple
+Silicon macOS is tested; Windows/Linux native builds remain unverified.
+
+Fresh CLI **207.425 s**, original generation **190.440 s**, native comparison
+**6.309 s**; affected fresh refresh **98.436 s**, replay refresh **872.584** s.
+New normal/sanitizer replay CLIs **16.537/753.704 s**, including
+**6.513/743.281 s** native execution. Focused branch audit **8.981 s**, 64-query pilot **21.966 s** (30 dimensions).
+Initial/reviewed normal builds **9.449/11.914 s**, sanitizer **12.349/5.972 s**.
+Python CLI **2.093 s** (unittest 0.363 s), test.command **1.694 s**, sanitizer
+CTest CLI **3.982 s** (CTest 3.61 s), source audit **3.779 s**. First SDL attempt **2.369 s** had no sandbox
+display; host-display rerun **2.717 s** passes. Initial system Python py_compile
+could not write its cache outside the workspace; AST parsing and tools-environment
+tests pass. A one-second native sanitizer profile records 468 of 532 main-thread samples
+in the trace-digest byte-push branch; retain `prepared-foot-profile.json` and its
+private sample. This measures test serialization, not game FPS. Bulk serialization
+without changing byte order is a possible next harness improvement; no caching
+was added. No differential mismatch or gameplay repair occurred. No worker,
+evidence-cache infrastructure or dependency was introduced. Commands overlap;
+full inherited delivery elapsed is unavailable. Closing interval since `f77b3c6`
+is **1,561.749 s** in the private closing audit and excludes remaining docs/commit work.
+
+Both supplied engines rehash to e6418111...; embedded 1.08, supplied 1.006 lineage
+and reported no-CD modifications remain distinct; pristine authenticity is
+unverified. The approved Windows private copy already exists. No new Windows/
+transfer/source-install/system action occurred.
+
+**Next:** bind prepared Foot/base results through the established Unit-world final
+surface and shadow consumers, then resolve floor-to-actor absolute/relative-height
+associations and required initial/global/type boundaries. Keep actual SDL level
+crossing and parked cliff as acceptance scenarios before runtime depth promotion.
+Full startup/ownership/visibility/pathfinding/scheduling/frame parity and complete
+RA2/YR remain unachieved; keep the goal active.
+
+# Historical checkpoints
+
 # Handoff — ordinary Unit base depth on prepared Cells
 
 October 15, 2026, after `352beef`.

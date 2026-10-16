@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 prepared-map Foot depth dependency:
+[PREPARED_FOOT_DEPTH_1006.md](PREPARED_FOOT_DEPTH_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `FootClass.h`, `TechnoClass.h`,
+`TechnoTypeClass.h`, `CellClass.h` and earlier exact-base ZFudge associations.
+Hypothesis: current prepared tile/land/tube/level/flag records feed the complete
+Foot predicates before actual Unit base. Exact base execution verifies 67 scenarios /
+6,848 complete depth/gradient queries. YR declarations remain leads; recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` voxel context is not an oracle.
+Initial actor/type/globals/absolute Z, empty tube registry/nonbridge and requested
+missing-image refusal stay explicit. No upstream/header/generated/lifted code or
+extracted table incorporated; licenses/notices remain unchanged.
+
 October 15 ordinary Unit base-depth dependency:
 [UNIT_BASE_DEPTH_1006.md](UNIT_BASE_DEPTH_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `TechnoClass.h` GetZAdjustment,

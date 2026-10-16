@@ -22,7 +22,9 @@ SOURCES=tuple(dict.fromkeys((*terrain.SOURCES,*wall.SOURCES,*CELL_SOURCES,*RESOU
  'tools/verify_resident_map_finalization.py',
  'src/assets/ResidentMapFloor.hpp','src/assets/ResidentMapFloor.cpp',
  'src/assets/MapFloorHeight.hpp','src/assets/MapFloorHeight.cpp',
- 'src/render/UnitBaseDepth.hpp','src/render/UnitBaseDepth.cpp')))
+ 'src/render/UnitBaseDepth.hpp','src/render/UnitBaseDepth.cpp',
+ 'src/render/PreparedFootDepth.hpp','src/render/PreparedFootDepth.cpp',
+ 'src/render/FootDepth.hpp','src/render/FootDepth.cpp')))
 def command(common,shape,types,cells,overlays,resources,frames,buildings):
  return 'G '+' '.join(map(str,[*common,*shape,len(types),*[n for r in types for n in r],len(cells),*[n for r in cells for n in r],len(overlays),*[n for r in overlays for n in r],len(resources),*[n for r in resources for n in r],*frames,len(buildings),*[n for r in buildings for n in r]]))
 def parse(cmd):

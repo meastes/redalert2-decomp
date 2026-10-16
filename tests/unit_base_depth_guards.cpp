@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/UnitBaseDepth.hpp"
+#include "render/PreparedFootDepth.hpp"
 #include <cfenv>
 #include <iostream>
 #include <limits>
@@ -31,5 +32,11 @@ int main(){try{
     if(r.depth!=std::numeric_limits<int>::max())throw std::runtime_error("Height FTOL low-dword/wrapped negation differs");
     in.heightScale=0;bool refused=false;try{ordinaryUnitBaseDepth(in,w);}catch(const std::invalid_argument&){refused=true;}
     if(!refused||std::fegetround()!=FE_UPWARD)throw std::runtime_error("Invalid scale/rounding guard differs");
+    PreparedFootDepthInputs foot;foot.unit=in;foot.unit.heightScale=.125;foot.unit.location.z=416;foot.unit.dimensionHeight=0;
+    PreparedFootDepthWorld prepared;prepared.unit=w;
+    refused=false;try{preparedFootDepth(foot,prepared);}catch(const std::invalid_argument&){refused=true;}
+    if(!refused||std::fegetround()!=FE_UPWARD)throw std::runtime_error("Prepared Foot accepted missing-image caller scratch");
+    foot.unit.dimensionHeight=37;refused=false;try{preparedFootDepth(foot,prepared);}catch(const std::invalid_argument&){refused=true;}
+    if(!refused)throw std::runtime_error("Prepared Foot accepted a supplied nested scratch value");
     std::fesetround(old);std::cout<<"Ordinary base depth dimension threshold/retained scratch/overlay priority/FP guards: PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
