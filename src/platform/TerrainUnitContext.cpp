@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "platform/TerrainUnitContext.hpp"
+#include "sim/Simulation.hpp"
+namespace ra2 {
+TerrainUnitContext::TerrainUnitContext(std::shared_ptr<MutableUnitMap> owned,GroundDriveProcessServices supplied,
+    const GroundDriveProcessState& initial,const GroundStateStore& actorStore,
+    const PreparedMembershipStore& store,const PreparedUnitMembership::Query& query)
+    :supplied_(std::move(supplied)),map(std::move(owned)){
+    if(!map)throw std::invalid_argument("Terrain Unit requires owned mutable Cells");
+    state=initial;unit=std::make_unique<PreparedUnitMembership>(map->input(),store,query);
+    unit->visibility={104,1,0,0};unit->houses.currentHouse=0;unit->houses.mode=1;unit->houses.loading=1;
+    unit->houses.houses[0].human134=1;unit->discovery.owner=0;unit->discovery.mission98=2;
+    unit->discovery.queuedA0=-1;unit->discovery.queuedA4=255;
+    for(auto& c:unit->visibilityCells)c.flags12c=8;
+    unit->redrawMap=[this,store]{requestMapRedraw(redraw,0,[&](auto e){if(store)store('t',0,0,e.value);});};
+    const auto check=[this](const MapCellInput& c){
+        const auto* a=map->find(c);
+        if(!a||a->overlay!=-1||c.tube!=-1||c.slope>20||(c.flags&0x100u))
+            throw UnsupportedGroundRoute("Terrain movement refuses missing, overlay, tube or bridge Cells");
+    };
+    terrain_=std::make_unique<PreparedDriveTerrain>(map->floor,map->levelHeight,unit->world(),check,query);
+    services=unit->bind(terrain_->bind(supplied_),state,actorStore);
+}
+std::unique_ptr<GroundDriveContext> TerrainUnitContext::clone()const{
+    // Keep warm floor/fallback, logical memberships and actor state, with no
+    // pointers/callbacks into the source context and no live observation hooks.
+    auto copy=std::make_unique<TerrainUnitContext>(std::shared_ptr<MutableUnitMap>(map->clone()),supplied_,state);
+    copy->redraw=redraw;copy->unit->copyStateFrom(*unit);return copy;
+}
+}

@@ -1,5 +1,21 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/RUNTIME_MEMBERSHIP_1006.md. Terrain runtime now owns mutable Cells,
+lists, occupation, full buffers, fallback/lazy/House/redraw state and binds actual
+membership to complete Process. Production context: 84 fresh results / 6,652 ticks,
+782 Mark/recalculations, 175 old-location unmarks and both replays. Copy clones
+logical values into independent storage; move retains stable callback addresses.
+Keep immutable renderer preparation separate, never copy bound callbacks. Actual
+SDL selection/right-click/G/stop/body/turret turns and crossing/ramp/cliff pass;
+OS-level pointer automation was not completed. Runtime initial eligibility 1,
+actor/type/House/visibility/startup and admission/reservation/mission/control
+policies remain supplied. Current receipts runtime-membership-v1,
+membership-drive-v2 and terrain-runtime-map-v12; historical entries below retain
+their earlier scopes. Next recover supported original admission/reservation and
+occupied-Cell decisions before multi-actor/route expansion. No workers, runtime
+binary-read expansion, full-frame fidelity or whole-game completion claim.
+
+
 Also read docs/MEMBERSHIP_DRIVE_1006.md. Same-guest finalized Cells and complete
 Process now join actual Unit Mark/membership/discovery/occupation/recalculation:
 84 fresh results / 6,652 ticks, 782 Mark/recalculations and both replays. Unit

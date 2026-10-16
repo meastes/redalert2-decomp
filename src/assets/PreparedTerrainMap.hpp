@@ -6,6 +6,7 @@
 #include "assets/LandCharacteristics.hpp"
 #include "assets/TheaterTileInputs.hpp"
 #include "assets/PreparedDriveTerrain.hpp"
+#include "assets/MutableUnitMap.hpp"
 #include <memory>
 namespace ra2 {
 struct MapRuntimeData {
@@ -31,12 +32,19 @@ public:
     TheaterTileInputs theater;
     MapFloorHeightState initialFloor;
     MapCellAttributes initialFallback;
+    std::array<int,16> landMap;
+    std::array<float,11> wheelSpeeds;
+    std::vector<MapResourceType> resourceTypes;
+    ResidentCellInputs membershipResident;
+    Bytes buffer4,buffer10;
+    int width=0,height=0;
     int levelHeight=0,bridgeHeight=0;
     double uphill=1,downhill=1.2;
     PreparedTerrainMap(const AssetStore&,const Ini& map,const MapRuntimeData&,int levelHeight,int bridgeHeight);
     PreparedTerrainMap(const PreparedTerrainMap&)=delete;
     PreparedTerrainMap& operator=(const PreparedTerrainMap&)=delete;
     const MapCellAttributes* find(int x,int y) const;
+    UnitMapSeed unitSeed() const;
 };
 // Each simulation/preview/drawing context owns its lazy floor/fallback state.
 // Immutable canonical Cells/images remain shared, with stable pointer identity.

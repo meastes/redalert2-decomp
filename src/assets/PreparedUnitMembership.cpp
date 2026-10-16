@@ -3,6 +3,7 @@
 #include "assets/MapCoordinateCell.hpp"
 #include "assets/OccupiedCellPassability.hpp"
 #include <bit>
+#include <algorithm>
 #include <stdexcept>
 namespace ra2 {
 namespace {
@@ -47,6 +48,19 @@ PreparedUnitMembership::PreparedUnitMembership(PreparedMembershipMap map,const P
     houses.store=[this](int subject,int off,std::uint32_t value){write(subject?'h':'a',subject?subject-1:0,off,value);};
 }
 void PreparedUnitMembership::write(char kind,int id,int off,std::uint32_t value)const{if(store_)store_(kind,id,off,value);}
+void PreparedUnitMembership::copyStateFrom(const PreparedUnitMembership& other){
+    if(occupation.size()!=other.occupation.size()||visibilityCells.size()!=other.visibilityCells.size()||membership.slots!=other.membership.slots||
+       other.discovery.hasTag||other.houses.tagEvent)
+        throw std::invalid_argument("Incompatible Unit membership snapshot");
+    membership.foundation=other.membership.foundation;membership.actors=other.membership.actors;membership.cells=other.membership.cells;
+    membership.services.visibilityGate=other.membership.services.visibilityGate;
+    membership.services.notificationArgument=other.membership.services.notificationArgument;
+    std::copy(other.occupation.begin(),other.occupation.end(),occupation.begin());
+    std::copy(other.visibilityCells.begin(),other.visibilityCells.end(),visibilityCells.begin());
+    marking=other.marking;discovery=other.discovery;visibility=other.visibility;occupationThreshold=other.occupationThreshold;
+    houses.houses=other.houses.houses;houses.currentHouse=other.houses.currentHouse;houses.mode=other.houses.mode;
+    houses.loading=other.houses.loading;houses.tagContext=other.houses.tagContext;
+}
 MapCellAttributes& PreparedUnitMembership::attributes(int i){
     if(i==int(map_.cells.size()))return map_.fallback;
     if(i<0||std::size_t(i)>=map_.cells.size()||!map_.cells[std::size_t(i)])throw std::invalid_argument("Missing prepared membership Cell");

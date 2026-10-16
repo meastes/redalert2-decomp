@@ -1,5 +1,15 @@
 # Public reference workflow
 
+[Runtime membership adoption](RUNTIME_MEMBERSHIP_1006.md) uses the already pinned
+base-binary dispatch and membership/Drive evidence. Private mutable map ownership,
+copy/preview isolation and callback lifetime are new native host infrastructure,
+not recovered original clone behavior. The production binding is compared against
+the same isolated original profile; SDL event integration is separately labeled.
+No new public reference, license assumption, upstream/header/generated/lifted
+code, table or dependency is introduced. Existing pinned references and license
+boundaries below remain unchanged.
+
+
 [Joined movement membership](MEMBERSHIP_DRIVE_1006.md) follows the pinned base
 Unit dispatch and earlier membership/discovery/occupied-Cell evidence. Hypothesis:
 the actual live eligibility getter reaches an occupation branch skipped by the
