@@ -1,3 +1,76 @@
+# Handoff — current-ramp Drive shadow pose and key
+
+October 15, 2026, after `a421c1c`.
+[DRIVE_SHADOW_POSE_1006.md](DRIVE_SHADOW_POSE_1006.md) verifies complete base
+current-ramp shadow pose/key and Drive timer/rocking wrapper: **3,904 fresh
+original/native results** and both normal/ASan/UBSan replays pass. Actual original
+stock numeric/matrix initialization, full-coordinate Cell lookup, dynamic/settled
+Facing, table copy and Z rotation execute in the same guest without replacement
+services or original patches. This is locally verified, not independent acceptance
+or a new playable capability. Complete base RA2 then Yuri's Revenge remain active.
+
+All 21 ramps/32 heading bins and boundaries, signed timer wraparound, both rocking
+components around 0.005, null/-1/extreme keys, dynamic Facing and resident/fallback
+coordinates are covered. Compare all twelve matrix dwords, final key/fallback and
+ordered map/ramp/Facing/key writes. Preserve fraction !=1 invalidation, signed
+compare-before-subtract, float-versus-double threshold, null/-1 pose construction,
+two wrapped key writes and repeated Facing. Six identical poses run under all
+four native FP modes; every case restores caller mode.
+
+Five selected complete ranges / 254 instructions were already inspected as flat
+ancestors; this checkpoint newly verifies their current-ramp/timer/key behavior.
+The prior 41 numeric/matrix/CRT regions are pinned too. Actual counts: **2,596
+Drive wrappers / 3,904 base getters / 3,904 map/table-copy calls / 6,329 Facing
+calls / 5,477 key writes / 136 fallback stores**. There are 3,925 audited root
+calls including numeric setup. Return/ESP/callee-saved registers/caller stack,
+code/block bounds, immutable code/matrix/inputs, output/key/fallback writes and
+actor/locomotor/nonselected fallback arena bytes are guarded. The original vtable
+target is inspected; this does not execute the Unit caller's virtual dispatch.
+Nine native safety refusals are separate from original parity.
+
+Actor/locomotor/map/Facing/timer/tick records and entry FP remain supplied. Only
+the stock initialized table is joined here; arbitrary alternate matrices, aliasing,
+mutable services, full read order and ownership are unverified. `MapCellInput::slope`
+represents the actual current Cell ramp byte. Existing Unit/Foot/shadow raster/cache/
+staging/world consumers and actual floor-relative height are not joined. Helper
+unwired: **keep prepared Unit's ramp-zero guard**. No runtime binary reads, prepared
+formats, dependencies, workers, cache infrastructure or gameplay behavior changed.
+
+Receipts: `private/map-depth-1006/drive-shadow-pose-v1/`. Both builds, **685
+Python tests, 47 normal / 46 sanitizer CTests**, source/diff/link/AST audits pass.
+Source audit: 860 candidates. **78 prior replay sets** retain current source/
+runner/input/expectation identities without reexecution; closing inventory is
+**80 sets / 3,258 source entries**, recursively 3,524 checked entries. Rebuilt SDL
+app hash remains b736d742...; prior actual selection/right-click/moving-light/
+occlusion/clipping/culling/bypass/pan/no-trail capture remains applicable. It does
+not exercise the new helper or prove original frames.
+
+Fresh CLI/original/native: **4.346/3.321/0.069 s**. Normal replay CLI/native:
+**1.401/0.041 s**; sanitizer **1.969/0.169 s**. Normal/sanitizer CTests:
+**0.82/3.68 s**; Python unittest **1.042 s**. Exact build and full inherited-delivery
+durations are unavailable. Two fixture compile failures used vector operations
+on the existing span, then the wrong native ramp field name; owned pointer storage
+and `slope` fix them. One compare attempt found the missing runner before original
+execution. The first completed fresh comparison passes. A private closing-script
+template assertion was corrected before its successful audit. No failed expectations
+were accepted, original instructions patched or gameplay repair required.
+
+Both supplied engines still have 4,485,392 bytes / e6418111... . Embedded 1.08,
+supplied 1.006 lineage and reported no-CD modifications remain distinct; pristine
+authenticity is unverified. No Windows/transfer/source-install/system action or
+upstream/header/generated/lifted code/data incorporation occurred. Existing
+license notices remain unchanged. Only Apple Silicon macOS is tested.
+
+Build/run/test/fresh/replay commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves, L toggles
+light, R resets. Next join actual Drive pose/key and floor-relative height with
+Unit/shadow consumers on prepared Cells, then recover floor-to-actor placement/
+update before runtime depth promotion. Actual SDL level crossing and parked
+`(51,72)`, elevation 4 remain acceptance scenarios. Full startup/ownership/
+pathfinding/scheduling/frame parity and complete RA2/YR remain unachieved.
+
+# Historical checkpoints
+
 # Handoff — stock ramp and Cell numeric geometry
 
 October 15, 2026, after `577b407`.

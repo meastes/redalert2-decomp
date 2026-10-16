@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Current-ramp Drive shadow pose](docs/DRIVE_SHADOW_POSE_1006.md) now matches
+3,904 fresh original results across all 21 ramps, heading boundaries, slope timers,
+rocking and null/wrapped cache keys. Actual original Cell and Facing children
+execute. The helper is unwired; complete shadow/height integration still precedes
+terrain-aware runtime drawing.
+
 [Stock ramp/Cell geometry](docs/RAMP_GEOMETRY_1006.md) now derives level height
 104 and both tilt angles through verified original table math, then initializes
 all 21 shadow matrices. Both distinct original numeric chains and exhaustive
