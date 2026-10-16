@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/GROUND_DRIVE_PROCESS_1006.md. Complete ordinary Process/preparation/
+Advance with supplied queues and actual terrain children matches 194 fresh
+sequences / 28,552 complete Process calls and both replays. Preserve pre-movement
+ramp observation, first/second-Cell admission, live fallback identity after floor
+queries, float land-speed clamp before slope factors, retained queue tails and
+admission before non-Passive switch rejection. Current no-queue Advance proof is
+v3 (514 sequences; old outputs unchanged); v2 remains historical. Type/actor/map/
+route/speed inputs, zero retry delay and admission/occupation/mission effects stay
+supplied. Helper unwired. Join stored ramps/body and finalized shared Cells to
+complete drawing before runtime/actual SDL crossing/parked-cliff promotion. No
+workers or runtime binary-read expansion; no new playable/frame claim.
+
 Also read docs/GROUND_DRIVE_ADVANCE_1006.md. Complete committed ordinary Advance
 with actual Foot/Object/map/floor/speed/Facing/transform/interpolation matches 514
 fresh sequences / 10,866 complete calls and both replays. Preserve committed Z=0

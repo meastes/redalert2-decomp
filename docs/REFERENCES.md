@@ -1,5 +1,16 @@
 # Public reference workflow
 
+Ordinary terrain-aware Process after `2700647`:
+[GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md) consults the same
+pinned YRpp DriveLocomotion declarations and retained recomp reference context.
+Hypothesis: queued preparation, actual floor/speed and Process's stored-ramp
+observation must be joined before runtime promotion. Exact base execution verifies
+194 sequences / 28,552 complete Process calls with complete preparation/Advance;
+shared fallback mutation and admission before switch rejection are preserved.
+Type/actor/map/route, speed and occupation/mission services remain supplied.
+YR/replacement behavior remains a lead; existing license boundaries apply. No
+upstream/header/generated/lifted code or extracted data incorporated.
+
 Committed terrain Advance after `c23e2c5`:
 [GROUND_DRIVE_ADVANCE_1006.md](GROUND_DRIVE_ADVANCE_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` DriveLocomotion/TechnoType/UnitType

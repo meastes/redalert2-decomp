@@ -22,11 +22,14 @@ struct GroundDriveAdvanceServices {
     std::function<void(Coord)> unmarkOccupation;
     std::function<void(int)> notify;
     std::function<void()> postCell;
+    // In the queued non-Passive join, the original still tests admission before
+    // rejecting a mid-curve switch. No callback is needed in the queue=-1 scope.
+    std::function<void(Coord,int)> rejectedSwitchAdmission;
 };
 // Complete original Advance in the domain above, with actual Foot/Object/floor
 // placement children. Ordinary residual interpolation does NOT SetHeight.
 // This kernel is not yet called by Drive::processMovement or the SDL runtime.
 void advanceOrdinaryGroundDrive(GroundDriveAdvanceState&,const DriveData&,
     int speed,double percentage,int tick,bool suppressSpeed,
-    const GroundDriveAdvanceServices&,const GroundStateStore& store={});
+    const GroundDriveAdvanceServices&,const GroundStateStore& store={},int queuedDirection=-1);
 }

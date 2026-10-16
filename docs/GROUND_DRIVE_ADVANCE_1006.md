@@ -1,5 +1,12 @@
 # Committed ordinary Drive Advance on terrain
 
+The no-queue source proof was refreshed after `2700647` while joining queued
+Process: [GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md). Current
+v3 commands, results and labels equal v2, with fresh original execution and both
+replays. The new queued non-Passive extension additionally preserves admission
+queries before rejecting a switch; it is verified by that separate Process suite.
+The no-queue domain below is unchanged.
+
 After `c23e2c5`, **514 fresh exact-engine sequences / 10,866 complete Advance
 calls** match the native implementation, followed by normal and ASan/UBSan
 replays. Actual Foot/Object location, relative SetHeight, map/Cell floor,
@@ -103,7 +110,7 @@ and complete drawing. Keep the existing runtime depth guards until that join.
 
 ## Evidence and reproduction
 
-Current receipts: `private/map-depth-1006/ground-drive-advance-v2/`. Earlier v1
+Current receipts: `private/map-depth-1006/ground-drive-advance-v3/`. Earlier v1/v2
 receipts retain their narrower development/source identity and are historical.
 All 40 valid ordinary transforms, all 21 ramps, negative/zero/elevated terrain,
 resident/fallback identity, marked-byte alternatives, four incoming native FP
@@ -148,8 +155,8 @@ build/tools-env/bin/python tests/compare_ground_drive_advance.py \
   --output private/map-depth-1006/ground-drive-advance-new
 build/tools-env/bin/python tests/compare_ground_drive_advance.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/ground-drive-advance-v2/expected.json \
-  --report private/map-depth-1006/ground-drive-advance-v2/replay-new.json
+  --expectations private/map-depth-1006/ground-drive-advance-v3/expected.json \
+  --report private/map-depth-1006/ground-drive-advance-v3/replay-new.json
 # Add --native build/sanitize/ground-drive-advance-vectors for sanitizer replay.
 
 ./run.command --crossing-light-demo

@@ -1,3 +1,90 @@
+# Handoff — ordinary terrain-aware Process and queued preparation
+
+After `2700647`, [GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md)
+adds **194 fresh sequences / 28,552 complete original Process calls**, followed
+by normal and ASan/UBSan replays. Complete preparation and Advance execute with
+actual Foot/Object/map/Cell/floor, Facing, speed, transform/interpolation and
+pre-movement stored-ramp children. The helper is unwired and SDL gameplay is
+unchanged. This is a locally verified recovery checkpoint, not independent
+acceptance or a completed playable milestone. Complete native base RA2, then
+Yuri's Revenge, remain incomplete.
+
+Preserve two current-Cell queries before movement; previous-before-current ramp
+writes and retained equal-ramp timers; next-Cell reservation before turning;
+Mark/admission/Mark and separate second-Cell admission; float land-speed clamp
+before slope multiplication; local Cell center floor then separate next/current
+map floors; exact-zero half fallback; one/two-entry route consumption and retained
+capacity tails. A saved shared fallback record is live: current-floor queries can
+rewrite its word coordinates before the neighbor helper reads them. Copying its
+earlier coordinates failed the broad comparison. Occupation marks use actor
+absolute Z, including the transformed descriptor point before the head. A
+non-Passive Rhino still queries level/admission before rejecting a curve switch.
+Track completion can prepare and advance the next track with speed suppressed
+in the same tick. Earlier committed Z=0/SetHeight and fractional Z retention remain.
+
+The added/retained complete inspection family is **18 ranges / 3,565 instructions**,
+including complete Process (493) and preparation (2,583); earlier Advance/floor
+ranges stay pinned. Actual entries: **19,207 preparation, 27,226 Advance, 22,930
+Foot/Object setters, 15,258 SetHeight, 16,326 map-floor, 16,860 Cell-floor, 91,886
+full-coordinate and 4,148 word lookups, 36,652 transforms, 7,672 interpolations**.
+There are 159,758 selected actor stores, 2,316 supplied Mark calls, 140 desired-
+Facing setters and 26 current-level calls before rejected switches.
+
+Domain: healthy ordinary Unit/Move, Accelerates=0, IsTrain=0, Passive=0, on-map,
+empty overlay-free nonbridge Cells, no destination object/jumpjet/turret rotation/
+special tracks. Initial actor/type/map/land-speed/slope/route records are supplied.
+Admission/reservation succeeds, pathfinding fails, occupation/mission/notification
+services are supplied; Mark either preserves fields or changes only marked byte.
+Retry delay is supplied zero, copied temporary padding supplied at its boundary.
+The native finite-int32 distance guard is a safety boundary. Construction/startup,
+mutable arbitrary services, full memory-read/native internal-write order and real
+route finding remain open. Shared test Cells are synthetic, not finalized prepared
+map records. Body pose/shadow/drawing are not yet joined to these movement outputs.
+
+Current Process receipts: `private/map-depth-1006/ground-drive-process-v1/`.
+Changed no-queue Advance sources have fresh `ground-drive-advance-v3/` evidence:
+**514 sequences / 10,866 complete calls and both replays**, commands/results/labels
+unchanged from v2. Old v1/v2 retain historical source identities. Both builds,
+**732 Python tests, 52 normal / 51 sanitizer CTests** pass. Inventory: **92 replay
+sets / 4,258 source entries**, recursively 4,524 checked; **88 prior sets unchanged
+without reexecution**. Closing audit: `private/map-depth-1006/ground-process-closing-audit.py`
+and JSON; 911 source candidates. App remains arm64 SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`.
+No new SDL capture; earlier SDL evidence applies to that unchanged runtime only.
+
+Fresh Process CLI/original/native: **57.693 / 55.122 / 0.282 s**. Normal replay
+**2.509 / 0.286 s**, sanitizer **4.636 / 1.324 s**. Refreshed Advance fresh
+**16.736 / 15.388 / 0.097 s**; replays **1.875 / 0.085 s** and **4.627 / 1.938 s**.
+Boundary build **20.328 s**, test-command **2.078 s** (CTest 1.36), Python unittest
+wall **2.109 s** (unittest 0.417), sanitizer build **13.685 s**, sanitizer CTest wall
+**4.629 s** (CTest 4.32). Independent work ran concurrently. Initial builds,
+failed-attempt/full inherited work time unavailable; elapsed since the previous
+commit includes idle time. No workers or caching infrastructure introduced.
+
+The instruction allowlist stopped at unlisted coordinate/sqrt/current-level
+children before they were inspected and admitted. Comparisons rejected missing
+second-Cell admission and copied fallback coordinates; corrected fresh runs pass.
+One missing prepared-data include caused a compile failure; sanitizer configuration
+needed regeneration before its new target existed. No failed expectation accepted,
+original instruction patched or gameplay repair required. Details are in the note.
+
+Both approved supplied engines rehash equal at 4,485,392 bytes / e6418111... .
+Embedded 1.08, supplied 1.006 lineage and reported no-CD modifications stay distinct;
+pristine authenticity unverified. No new Windows action/transfer/download/source-
+installation/disc/system change, upstream/generated/lifted code or extracted data
+incorporation. Runtime executable reads and prepared formats are unchanged;
+simulation remains SDL-free. Only Apple Silicon macOS is tested.
+
+Build/run/test/replay commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Next join this complete bounded caller's height/Facing/
+stored-ramp outputs to finalized shared Cells and complete body/shadow/Unit drawing,
+then adapt runtime and perform actual SDL terrain crossing and parked `(51,72)`,
+elevation 4 acceptance. General pathfinding, combat, economy, AI, campaigns,
+multiplayer, audio, original saves and Yuri's Revenge remain later work.
+
+# Historical checkpoints
+
 # Handoff — committed ordinary Drive Advance on terrain
 
 After `c23e2c5`, [GROUND_DRIVE_ADVANCE_1006.md](GROUND_DRIVE_ADVANCE_1006.md)

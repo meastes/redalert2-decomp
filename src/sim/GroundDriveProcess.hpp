@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include "sim/GroundDriveAdvance.hpp"
+namespace ra2 {
+// Supplied records at the empty, nonbridge, overlay-free movement boundary.
+// Position is the Cell's word coordinate, not the queried world coordinate.
+struct GroundDriveCell {
+    std::int16_t x=0,y=0;
+    std::int8_t level=0;
+    std::uint8_t ramp=0;
+    int land=0;
+    const void* identity=nullptr;
+};
+struct GroundDriveProcessState {
+    GroundDriveAdvanceState movement;
+    DriveRampState ramps;
+    Coord destination{};
+    std::array<int,24> route=[] {std::array<int,24> a{};a.fill(-1);return a;}();
+    double percentage=1.;
+    double instancePercentage=1.;
+    bool wasRotating=false;
+    std::uint8_t crossing57b=0;
+    std::int16_t nextX=0,nextY=0;
+    int retryStart=-1,retryPadding=0,retryRemaining=0;
+};
+struct GroundDriveProcessServices {
+    GroundDriveAdvanceServices advance;
+    std::function<GroundDriveCell(Coord)> cell;
+    std::function<GroundDriveCell(std::int16_t,std::int16_t)> wordCell;
+    // Reload a retained record after intervening queries. The shared fallback's
+    // word coordinates can have changed without changing its identity.
+    std::function<GroundDriveCell(const void*)> liveCell;
+    std::function<void(std::int16_t,std::int16_t)> reserve;
+    std::function<void(std::int16_t,std::int16_t)> markNext;
+    std::function<Coord(const GroundDriveCell&)> center;
+    std::function<void(Coord)> markOccupation;
+    // These callbacks represent empty admission and pathfinding failure. They
+    // must preserve the supported actor/Cell state; no pathfinder is implemented.
+    std::function<void(const GroundDriveCell&,int,int)> admit;
+    std::function<void()> noRoute;
+    std::function<double(double)> squareRoot;
+    std::array<float,12> trackSpeed{};
+    double uphill=1.,downhill=1.2;
+};
+// Complete Process/preparation in the ordinary healthy, Accelerates=0,
+// IsTrain=0, Passive=0, mission=Move, on-map, nonbridge empty-ground profile.
+// Supplied route has 0..7 entries then -1; retry delay is zero. Type/actor/map
+// construction, admission/occupation/mission effects and route finding are not
+// recovered here. The existing flat Drive/runtime adapter is unchanged.
+bool processOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+}
