@@ -1,5 +1,22 @@
 # Red Alert 2 native reconstruction
 
+Read docs/RUNTIME_ADMISSION_1006.md. TerrainScenario now enables actual admission
+on the owned mutable map. Preserve all24 Process queue words between ticks;
+replace only at explicit move/waypoint/stop/body-turn commands. Preview refusals
+must leave all live owned state unchanged; typed unsupported Advance results are
+explicit refusals in preview and propagate live, while unrelated faults propagate.
+Concrete TerrainUnitContext is immovable; move pointers or clone/rebind. Host
+domain/scenery/bounds guards remain, but actual admission decides zero Track
+speed. SDL stock (73,41)->(74,41) refusal and move/stop/turn/crossing/ramp/cliff pass.
+Current owned-admission-v6 has232 fresh results/18,088 ticks, with128 actual
+unchanged blocked-state samples/retained tails and result7; zero Track speed is
+supplied in those original fixtures and separately checked in the stock runtime.
+Scoped missing restriction input has11 fresh results/both replays; present keys
+are refused. Allied resident result6 still needs its actual Process caller join.
+No stationary resident/playable gate/full-game/frame claim. Next
+shared resident Next/list/type/House/recalculation and complete Process join before
+multi-Unit acceptance. No workers or runtime executable-read expansion.
+
 Read docs/OWNED_UNIT_ADMISSION_1006.md. Actual gates/admission/next-Cell now join
 complete Process and production owned mutable Mark/membership/discovery/occupation/
 recalculation: 228 fresh results / 17,960 ticks and both replays. Preserve immediate

@@ -149,7 +149,7 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
         (void)svc.cell(m.actor.position);const int level=svc.cell(m.actor.position).level;
         const auto c=svc.wordCell(cell(target.x),cell(target.y));
         if(admission){const int result=admission->check(c,direction,level);
-            if(result!=0)throw std::invalid_argument("Ground Process switch admission requires zero result");}
+            if(result!=0)throw UnsupportedGroundAdmission(result);}
         else svc.admit(c,direction,level);
     };
     const auto advance=[&](bool suppress){

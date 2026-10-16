@@ -20,6 +20,10 @@ public:
     TerrainUnitContext(std::shared_ptr<MutableUnitMap>,GroundDriveProcessServices,
         const GroundDriveProcessState& initial={},const GroundStateStore& actorStore={},
         const PreparedMembershipStore& store={},const PreparedUnitMembership::Query& query={});
+    TerrainUnitContext(const TerrainUnitContext&)=delete;
+    TerrainUnitContext& operator=(const TerrainUnitContext&)=delete;
+    TerrainUnitContext(TerrainUnitContext&&)=delete;
+    TerrainUnitContext& operator=(TerrainUnitContext&&)=delete;
     std::unique_ptr<GroundDriveContext> clone()const override;
     void enableAdmission(PreparedUnitAdmissionInputs={},const PreparedUnitMembership::Query& = {},
         const PreparedUnitAdmission::Decision& = {},const GroundStateStore& driveStore={});

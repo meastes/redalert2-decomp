@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import copy,re,unittest
 from compare_original import PATCHED_EXPECTED
-from compare_owned_unit_admission import command,parse,validate,SOURCES
+from compare_owned_unit_admission import command,parse,validate,SOURCES,blocked_trace_samples
 from presentation_evidence import ROOT
 from verify_owned_unit_admission import verify
 class OwnedAdmissionEvidenceGuards(unittest.TestCase):
@@ -36,4 +36,12 @@ class OwnedAdmissionEvidenceGuards(unittest.TestCase):
     pending.append(str(candidate.relative_to(ROOT)) if candidate.exists() else 'src/'+name)
  def test_exact_binary(self):
   with self.assertRaises(ValueError):verify(b'unsupported')
+ def test_blocked_coverage_requires_actual_state_and_return(self):
+  with self.assertRaises(ValueError):blocked_trace_samples(['a','d','7','0','0'])
+  state=[0]*57;state[1:4]=[18816,10624,832];state[33:36]=[-1,4,5];state[56]=-1
+  row=['S',*map(str,state)]*32
+  with self.assertRaisesRegex(ValueError,'result7'):blocked_trace_samples(row)
+  row+=['a','d','7','0','0'];self.assertEqual(blocked_trace_samples(row),32)
+  row[34]='2'
+  with self.assertRaisesRegex(ValueError,'retained queue'):blocked_trace_samples(row)
 if __name__=='__main__':unittest.main()

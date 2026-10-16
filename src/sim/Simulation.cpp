@@ -39,13 +39,20 @@ void Simulation::groundMovement(){
     auto& s=ground_->state;auto& m=s.movement;
     m.actor.position=drive.position;m.head=drive.head;m.body=drive.body;m.track=drive.track;m.index=drive.index;
     m.accumulator=drive.accumulator;m.driving=drive.driving;s.wasRotating=drive.wasRotating;s.percentage=drive.movementScale;
-    s.destination=drive.hasDestination?drive.destination:Coord{};s.route.fill(-1);std::copy(drive.route.begin(),drive.route.end(),s.route.begin());
+    s.destination=drive.hasDestination?drive.destination:Coord{};
     ground_->process(*data_,drive.baseSpeed,tick,0);
     drive.position=m.actor.position;drive.head=m.head;drive.body=m.body;drive.track=m.track;drive.index=m.index;
     drive.accumulator=m.accumulator;drive.driving=m.driving;drive.wasRotating=s.wasRotating;drive.movementScale=s.percentage;
     drive.route.clear();for(int d:s.route){if(d==-1)break;drive.route.push_back(d);}
     // Arrival/mission completion is the prototype's target-lifetime adapter.
     if(!m.driving&&drive.route.empty()){drive.hasDestination=false;s.destination={};}
+}
+void Simulation::replaceGroundRoute(){
+    if(!ground_)return;
+    // Host command boundary only. Process owns all 24 words between commands,
+    // including retained entries beyond its first -1 after failed admission.
+    auto& route=ground_->state.route;route.fill(-1);
+    std::copy(drive.route.begin(),drive.route.end(),route.begin());
 }
 void Simulation::refresh() {position={drive.position.x/256.0,drive.position.y/256.0};moving=drive.active();}
 bool Simulation::move(Position target,const std::function<bool(int,int,int)>& clear,bool append) {
@@ -69,7 +76,7 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
     }
     Simulation preview=*this;
     if(ground_)destination.z=preview.ground_->services.advance.ground.floor(destination);
-    preview.drive.order(destination,route);preview.paused=false;preview.pendingBodyTurn_.reset();
+    preview.drive.order(destination,route);preview.replaceGroundRoute();preview.paused=false;preview.pendingBodyTurn_.reset();
     auto previous=preview.drive.position;
     // Bounded sampled-footprint check over the actual recovered motion, including
     // the already committed track. It is not original collision/pathfinding code.
@@ -77,7 +84,9 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
     for(int step=0;step<4096;++step) {
         if(step){preview.tick=signed32(std::uint32_t(tick)+std::uint32_t(step));
             if(ground_){
-                try{preview.groundMovement();}catch(const UnsupportedGroundRoute&){status="UNSUPPORTED TERRAIN ROUTE / NO DETOUR SEARCH";return false;}
+                try{preview.groundMovement();}
+                catch(const UnsupportedGroundRoute&){status="UNSUPPORTED TERRAIN ROUTE / NO DETOUR SEARCH";return false;}
+                catch(const UnsupportedGroundAdmission&){status="UNSUPPORTED MOVEMENT ADMISSION / NO DETOUR SEARCH";return false;}
             }else preview.drive.processMovement(preview.tick);}
         const auto at=preview.drive.position;
         const int samples=std::max(1,(std::max(std::abs(at.x-previous.x),std::abs(at.y-previous.y))+15)/16);
@@ -92,16 +101,20 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
             }
         }
         previous=at;
-        if(!preview.drive.active()) {completed=preview.drive.position.x==destination.x&&preview.drive.position.y==destination.y;break;}
+        if(!preview.drive.active()) {
+            completed=preview.drive.position.x==destination.x&&preview.drive.position.y==destination.y;
+            if(!completed){status="MOVEMENT REJECTED / NO DETOUR SEARCH";return false;}
+            break;
+        }
     }
     if(!completed) {status="ROUTE EXCEEDS THE BOUNDED PREVIEW";return false;}
-    drive.order(destination,route);drive.navigationTarget=destination;
+    drive.order(destination,route);replaceGroundRoute();drive.navigationTarget=destination;
     pendingBodyTurn_.reset();stopRequested_=false;refresh();
     status=append?"WAYPOINT APPENDED / ORIGINAL TRACK CURVES":"ORIGINAL TRACK CURVES / DIRECT-ROUTE ADAPTER";
     return true;
 }
 void Simulation::turnBody(int delta) {
-    const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();drive.navigationTarget.reset();stopRequested_=true;
+    const auto heading=std::uint16_t(drive.body.desired+delta);drive.stop();replaceGroundRoute();drive.navigationTarget.reset();stopRequested_=true;
     if(drive.driving) pendingBodyTurn_=heading;
     else drive.body.setDesired(heading,tick);
     refresh();status="BODY TURN / ACTIVE TRACK FINISHES BEFORE MANUAL TURN";
@@ -116,15 +129,20 @@ void Simulation::aim(Position target) {
     drive.aimAt(startingCoordinate(target),tick);
     status="RECOVERED BEARING / MANUAL AIM CONTROL";
 }
-void Simulation::stop() {drive.stop();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE TRACK":"STOPPED";}
+void Simulation::stop() {drive.stop();replaceGroundRoute();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE TRACK":"STOPPED";}
 void Simulation::step() {
     if(paused) return;tick=signed32(std::uint32_t(tick)+1);
-    const bool wasMoving=moving;if(ground_)groundMovement();else drive.processMovement(tick);
+    const bool wasMoving=moving;const auto target=drive.navigationTarget;
+    if(ground_)groundMovement();else drive.processMovement(tick);
     // The prototype owns this coordinate target, not a full mission/actor object.
     // Clear it on arrival before the original turret update sees a zero vector.
     if(!drive.active()) drive.navigationTarget.reset();
     drive.updateTurret(tick);
     if(!drive.driving && pendingBodyTurn_) {drive.body.setDesired(*pendingBodyTurn_,tick);pendingBodyTurn_.reset();}
-    refresh();if(wasMoving&&!moving) status=stopRequested_?"STOPPED / ACTIVE TRACK FINISHED":"ARRIVED / ORIGINAL TRACK MOVEMENT";
+    refresh();if(wasMoving&&!moving){
+        if(stopRequested_)status="STOPPED / ACTIVE TRACK FINISHED";
+        else if(target&&(drive.position.x!=target->x||drive.position.y!=target->y))status="MOVEMENT REJECTED / NO DETOUR SEARCH";
+        else status="ARRIVED / ORIGINAL TRACK MOVEMENT";
+    }
 }
 }

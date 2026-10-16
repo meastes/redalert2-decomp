@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[RUNTIME_ADMISSION_1006.md](RUNTIME_ADMISSION_1006.md) enables the owned-map
+binding in TerrainScenario after preserving the complete queue and explicit
+unsupported-result handling. Actual SDL zero-speed terrain refusal and the
+existing move/stop/turn/crossing/ramp/cliff checks pass. The scoped missing
+MovementRestrictedTo/default input has11 fresh original results and both replays;
+present values remain refused. Initial associations and command policies retain
+their supplied scopes. Stationary residents/playable gates and whole-game/frame
+parity remain unproved.
+Earlier entries below retain their checkpoint scopes.
+
 [OWNED_UNIT_ADMISSION_1006.md](OWNED_UNIT_ADMISSION_1006.md) joins actual
 gates/admission/next-Cell to complete Process and production owned map/membership:
 228 fresh results / 17,960 ticks and both replays. Live Mark/discovery/occupation/

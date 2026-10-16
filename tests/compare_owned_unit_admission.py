@@ -39,6 +39,13 @@ def validate(e,r,f,current):
   except (ValueError,AssertionError,IndexError,TypeError,OverflowError,struct.error):raise ValueError('Malformed owned admission command') from None
   if op=='P':ready=True
   elif not ready:raise ValueError('Owned admission requires a prepared map')
+def blocked_trace_samples(row):
+ try:states=[list(map(int,row[i+1:i+58])) for i,t in enumerate(row) if t=='S']
+ except (ValueError,TypeError):raise ValueError('Malformed blocked guest state') from None
+ if len(states)!=32 or not all(len(s)==57 and s[1:4]==[18816,10624,832] and s[10]==0 and s[33:36]==[-1,4,5] and s[56]==-1 for s in states):
+  raise ValueError('Blocked guest position/driving/retained queue coverage differs')
+ if not any(row[i:i+5]==['a','d','7','0','0'] for i in range(len(row)-4)):raise ValueError('Blocked guest result7 not observed')
+ return len(states)
 def generate(a,ramps=range(21),owned=True):
  from original_owned_unit_admission import OwnedUnitAdmissionOracle
  o=OwnedUnitAdmissionOracle(a.exe);source=json.loads(a.depth_fixture.read_text());commands=[];expected=[];labels=[];ticks=0;synthetic=True
@@ -81,10 +88,14 @@ def generate(a,ramps=range(21),owned=True):
   f,_=prepared.parse(source['commands'][0]);prepare(f,'owned_original_map_13515_Cells')
   move('owned_parked_cliff_floor_height_and_actual_Mark',at=(51*256+128,72*256+128,-500),destination=(0,0,0),route=(),steps=8,heading=49152)
   for mode in range(4):move('owned_level_crossing_actual_admission_and_membership',at=(86*256+128,101*256+128,31),destination=(92*256+128,101*256+128,0),route=(2,)*6,steps=160,mode=mode)
+  for mode in range(4):move('owned_zero_speed_terrain_rejection_retains_route_tail',at=(73*256+128,41*256+128,31),destination=(74*256+128,41*256+128,0),route=(2,4,5),heading=16384,steps=32,mode=mode,numeric=(1.,0.,.7,1.2))
+ blocked_samples=sum(blocked_trace_samples(row) for label,row in zip(labels,expected) if label=='owned_zero_speed_terrain_rejection_retains_route_tail')
+ if owned and blocked_samples!=128:raise AssertionError('Missing actual stock-map blocked-state coverage')
  required=(0x55acd0,0x703040,0x705160,0x4c2e60,0x54ab70,0x54af70,0x707980,0x7079e0,0x472540,0x478f40)
  if not all(o.all_entries[hex(a)] for a in required) or not o.next_calls or not all(o.admission_returns.get(n) for n in (0,7)) or o.actual_actor57a_checks!=ticks:
   raise AssertionError('Missing joined original decision/membership coverage')
  return commands,expected,labels,{'movement_ticks':ticks,'complete_Process_calls':o.roots,'actual_entries':o.all_entries,
+  'stock_blocked_guest_state_samples':blocked_samples,'stock_blocked_Track_speed_supplied_zero':True,
   'actual_admission_returns':o.admission_returns,'admission_callers':{hex(k):v for k,v in o.callers.items()},'actual_gate_returns':o.gate_returns,
   'actual_next_Cell_calls':o.next_calls,'actual_self_skip_entries':o.self_skips,'selected_preparation_stores':o.preparation_stores,
   'supplied_retry_padding_words':o.supplied_retry_words,'actual_actor57a_state_checks':o.actual_actor57a_checks,

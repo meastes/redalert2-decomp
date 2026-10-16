@@ -1,5 +1,9 @@
 # Admission and live Unit membership on owned Cells
 
+The later [runtime adoption](RUNTIME_ADMISSION_1006.md) enables this binding in the
+terrain demo after queue/lifetime/refusal guards and scoped missing input proof.
+Statements below about the unwired demo describe the `29eba92` checkpoint.
+
 After `d7edfebe`, the production owned-map binding joins actual gate checks,
 Unit admission and required next-Cell with complete ordinary Process and live
 Mark/membership/discovery/occupation/recalculation. Current proof is

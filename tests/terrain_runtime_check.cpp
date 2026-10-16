@@ -32,7 +32,7 @@ int main(int argc,char** argv){try{
     require(assets.preparedTerrain->cells.size()==13515,"Owned prepared map count differs");
     auto sim=terrainSimulation(assets,{86.5,101.5});Renderer view(assets,1024,720);view.center(sim);view.draw(sim);
     require(sim.coordinates().z==416&&view.vehiclePixels>0,"Derived entry height/drawing failed");
-    const auto clear=[&](int x,int y,int){return assets.clearTerrainCell(x,y);};
+    const auto clear=[&](int x,int y,int){return terrainCommandCell(assets,x,y);};
     const auto before=sim.coordinates();const auto beforeRamp=sim.groundState()->ramps.current;
     require(!sim.move({92.5,101.5},[](int,int,int){return false;}),"Blocked route accepted");
     require(!sim.move({-1,0},clear),"Invalid coordinate accepted");
@@ -40,6 +40,13 @@ int main(int argc,char** argv){try{
     require(sim.coordinates()==before&&sim.tick==0&&sim.groundState()->ramps.current==beforeRamp,"Preview changed the live actor");
     for(int i=0;i<1024&&sim.moving;++i)sim.step();view.draw(sim);
     require(!sim.moving&&sim.tick==78&&sim.coordinates()==Coord{23680,25984,416},"Prepared crossing arrival differs");
+    auto blocked=terrainSimulation(assets,{73.5,41.5},16384);const auto blockedBefore=blocked.coordinates();
+    const auto* target=assets.preparedTerrain->find(74,41);
+    require(target&&assets.preparedTerrain->land[std::size_t(target->input.land)].speed[unsigned(LandSpeed::Track)]==0.f,"Stock blocked target Track speed is not zero");
+    require(terrainCommandCell(assets,74,41)&&!assets.clearTerrainCell(74,41),"Stock zero-speed target/domain differs");
+    require(!blocked.move({74.5,41.5},clear)&&blocked.status=="MOVEMENT REJECTED / NO DETOUR SEARCH","Stock terrain admission rejection was not exercised");
+    require(blocked.coordinates()==blockedBefore&&blocked.tick==0&&!blocked.moving,"Admission rejection changed live actor");
+    std::cout<<"Actual terrain admission blocks 73,41 -> 74,41 with host domain guard accepting the target: PASS\n";
     sim.turnBody(8192);for(int i=0;i<32;++i)sim.step();require(!sim.moving&&sim.drive.body.current(sim.tick)==sim.drive.body.desired,"Prepared manual turn did not settle");
     TerrainRegression regression(assets);auto ramp=terrainSimulation(assets,TerrainRegression::rampEntry,16384);view.center(ramp);view.draw(ramp);regression.ramp(ramp,view);
     require(ramp.move(TerrainRegression::rampExit,clear),"Fixed ramp order rejected");

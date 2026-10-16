@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Runtime admission](RUNTIME_ADMISSION_1006.md) formalizes the earlier pinned-YRpp
+MovementRestrictedTo naming hypothesis with scoped exact-base default/loader and
+actual missing-key string/enum execution. Present values/full constructors remain
+outside the proof. No new upstream source, license assumption, header/generated/
+lifted code, table or dependency is incorporated; the existing YRpp license absence
+and retained recomp MIT exclusions continue to apply.
+
 [Owned admission/membership](OWNED_UNIT_ADMISSION_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, UnitTypeClass MovementRestrictedTo.
 Hypothesis: the old +B94 MovementZone label is incorrect. Exact base constructor/

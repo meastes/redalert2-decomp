@@ -9,6 +9,9 @@
 using namespace ra2;
 static_assert(!std::is_copy_constructible_v<PreparedUnitAdmission> &&
     !std::is_move_constructible_v<PreparedUnitAdmission>);
+static_assert(!std::is_copy_constructible_v<TerrainUnitContext> &&
+    !std::is_move_constructible_v<TerrainUnitContext> &&
+    !std::is_move_assignable_v<TerrainUnitContext>);
 namespace {
 void require(bool b,const char* message){if(!b)throw std::runtime_error(message);}
 const TerrainUnitContext& context(const Simulation& s){
@@ -122,11 +125,17 @@ int main(int argc,char** argv){try{
     require(c.unit->discovery.current373==1&&c.unit->houses.houses.at(0).discovered13c==1,"Initial recovered discovery did not run");
     const int start=c.map->slots.at(101*512+86);
     require((c.unit->occupation.at(std::size_t(start)).ground&0x20)!=0,"Initial occupation missing");
-    const auto clear=[&](int x,int y,int){return assets.clearTerrainCell(x,y);};
+    const auto clear=[&](int x,int y,int){return terrainCommandCell(assets,x,y);};
     require(!sim.move({92.5,101.5},[](int x,int,int){return x<90;}),"Partially blocked preview accepted");
     require(snapshot(c)==initial,"Rejected preview mutated live map/lists/buffers/House/actor");
+    auto commandExpected=c.clone();
     require(sim.move({92.5,101.5},clear),"Crossing order refused");
-    require(snapshot(c)==initial,"Successful preview mutated live map/lists/buffers/House/actor");
+    require(c.admission!=nullptr,"Terrain scenario retained supplied admission");
+    commandExpected->state.route=c.state.route;
+    require(snapshot(c)==snapshot(dynamic_cast<const TerrainUnitContext&>(*commandExpected)),"Successful preview mutated state beyond command queue");
+    auto blocked=terrainSimulation(assets,{73.5,41.5},16384);const auto blockedBefore=snapshot(context(blocked));
+    require(!blocked.move({74.5,41.5},clear)&&blocked.status=="MOVEMENT REJECTED / NO DETOUR SEARCH","Actual admission rejection did not reach command adapter");
+    require(snapshot(context(blocked))==blockedBefore,"Admission-refused preview mutated live owned state");
     for(int i=0;i<19;++i)sim.step();linked(sim);const auto warm=snapshot(c);
     Simulation copied(sim);require(snapshot(context(copied))==warm,"Warm copy changed logical state");distinct(c,context(copied));
     copied.stop();for(int i=0;i<100&&copied.moving;++i)copied.step();linked(copied);
