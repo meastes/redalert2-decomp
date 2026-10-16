@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/GROUND_MOVEMENT_PLACEMENT_1006.md. Complete Foot/Object setters
+and only two aligned Advance placement blocks match 1,108 fresh results/both
+replays. Preserve signed divide then word Cell equality, marked-byte suppression/
+restoration, cross-Cell Mark/location/SetHeight(0)/Mark order and late on-map gate.
+Candidate/register/parent scratch/Mark effects/initial map state are supplied;
+complete Advance/Process/body/world remain open. Helpers unwired; bind actual
+ordinary movement before prepared-map drawing/runtime/SDL crossing/cliff promotion.
+No workers, new binary reads or new playable/frame claim.
+
 Also read docs/DRIVE_BODY_POSE_1006.md. It verifies complete stored-ramp body
 pose/key and stock quaternion/interpolation/rocking children: 3,201 fresh results
 and both replays. Preserve stored body ramps versus shadow current-Cell selection,

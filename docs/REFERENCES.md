@@ -1,5 +1,17 @@
 # Public reference workflow
 
+Drive location/floor placement after `1ce16a6`:
+[GROUND_MOVEMENT_PLACEMENT_1006.md](GROUND_MOVEMENT_PLACEMENT_1006.md) consults
+pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `ObjectClass.h`,
+`FootClass.h`, `DriveLocomotionClass.h` and retained recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` voxel context. Hypothesis: Drive's
+Cell-dependent location/height ordering must precede actor/drawing promotion.
+Exact base execution verifies 1,108 results, complete Foot/Object setters and
+two aligned Advance blocks with actual floor children. Candidate/parent/Mark/
+initial storage remain supplied; complete Advance/body/world/runtime stay open.
+Existing license boundaries apply; no upstream/header/generated/lifted code/data
+incorporated. YR/recomp names remain leads, not original-behavior oracles.
+
 October 15 stored-ramp body-pose consumption:
 [DRIVE_BODY_POSE_1006.md](DRIVE_BODY_POSE_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,

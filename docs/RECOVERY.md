@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Drive location/floor placement](GROUND_MOVEMENT_PLACEMENT_1006.md) adds 1,108
+fresh results and both replays for complete Foot/Object setters and two scoped
+Advance blocks with actual SetHeight/map/Cell/floor children. Preserve signed
+divide then word Cell equality, saved marked-byte suppression, cross-Cell call
+order and late on-map gate. Candidate/register/scratch/Mark/initial map state stay
+supplied; complete Advance/Process/body/world/runtime remain open. Helpers unwired.
+
 [Stored-ramp Drive body pose](DRIVE_BODY_POSE_1006.md) adds 3,201 fresh results
 and both replays: complete pose/key, original stock quaternion setup, interpolation,
 rocking, actual Facing/type/matrix children and selected Unlimbo/Process-prefix

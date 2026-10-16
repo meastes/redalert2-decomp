@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Drive location/floor placement](docs/GROUND_MOVEMENT_PLACEMENT_1006.md) now
+matches 1,108 fresh exact-engine results and both replays. Complete Foot/Object
+setters and two aligned Advance blocks preserve same-Cell marking suppression,
+cross-Cell call order and SetHeight(0). Candidate/parent context and Mark effects
+remain supplied; the complete movement/drawing join and runtime promotion remain
+open. The helpers are unwired and the demo is unchanged.
+
 [Stored-ramp Drive body pose](docs/DRIVE_BODY_POSE_1006.md) now matches 3,201
 fresh exact-engine results and both replays: initialized quaternions, three-tick
 ramp interpolation, rocking and ordered heading/cache-key decisions. Actual
