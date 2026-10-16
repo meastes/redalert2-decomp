@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Stock ramp/Cell geometry](docs/RAMP_GEOMETRY_1006.md) now derives level height
+104 and both tilt angles through verified original table math, then initializes
+all 21 shadow matrices. Both distinct original numeric chains and exhaustive
+table-bin/sign checks match. The helper remains unwired; Drive ramp pose/key
+and actor-height integration remain next.
+
 [Ramp shadow matrix initialization](docs/VOXEL_RAMP_SHADOW_1006.md) now matches
 all 21 matrices from 44 fresh complete original initializer calls, across four
 native FP modes. Angle globals remain supplied and the helper is unwired;

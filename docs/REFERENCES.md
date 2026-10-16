@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 stock ramp/Cell numeric geometry:
+[RAMP_GEOMETRY_1006.md](RAMP_GEOMETRY_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `Unsorted.h`, `MapClass.h`,
+`CellClass.h`, `DriveLocomotionClass.h`, `Matrix3D.h` and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` Shadows / MIT
+LICENSE. Hypothesis: original stock geometry determines both shadow tilts and the
+Cell floor's height input. Exact base inspection/execution verifies two distinct
+ten-root chains, fixed 256-squared original CRT execution, table sqrt/tan/atan
+and all 21 final shadow matrices. Level height is 104. General CRT/startup
+ordering, joined floor consumption, Drive and runtime remain separate. Existing
+license boundaries apply; no upstream/header/generated/lifted code or extracted
+table incorporated. The new table stays private and hash checked.
+
 October 15 nonflat shadow matrix dependency:
 [VOXEL_RAMP_SHADOW_1006.md](VOXEL_RAMP_SHADOW_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
