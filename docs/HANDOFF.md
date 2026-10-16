@@ -1,3 +1,104 @@
+# Handoff — prepared map through complete lit Unit drawing
+
+October 15, 2026, after `4453ac4`.
+[PREPARED_UNIT_WORLD_1006.md](PREPARED_UNIT_WORLD_1006.md) adds **129 fresh
+original/native results / 111 complete lit draws** and both normal/sanitizer
+replays. Nine actual map finalizations share one guest with Unit/cache/raster/
+staging/pool/Foot/base/TMP/final RGB565 drawing. Separate full-coordinate Cell
+lookup adds **2,445 fresh queries** and both replays. The new helper is unwired;
+runtime depth stays neutral. This is a locally verified recovery checkpoint,
+not independent acceptance or a new playable terrain-depth milestone. Full native
+base RA2 then Yuri's Revenge remain active and incomplete.
+
+`PreparedUnitDepth` projects stable Cell views by record identity and runs actual
+Foot predicates and ordinary Unit base at each consumer. Full-coordinate lookup
+uses signed /256 before wrapped combined indexing and only stores fallback word
+coordinates on misses. The original fixture attaches disjoint arenas/bookkeeping
+to the existing world guest; no second guest or final-record transfer. Previous
+snapshots supply inputs only. Parent signatures/buffers/cursor/lazy state, surface
+arguments/depth/gradient, complete staging, final color/depth/alpha, pool/index
+state and ordered map/TMP/fallback-store digests match. Caller return/ESP/register/
+stack, immutable inputs, permitted writes and fallback bytes retain scoped audits.
+Original instructions remain unchanged; full read order/ownership are not claimed.
+
+Original draw-phase counts: **480 Foot depth / Unit base, 354 gradient, 1,103
+TMP dimensions**, 14,475 CellStruct and 222 full-coordinate lookups; 231 checked
+world roots / nine map roots. Final copies include 63 gradient-zero and 111
+gradient-two surfaces / 3,984 RGB565 spans. Parent entries include 40,941 actual
+resource/Cell/passability/permission/light calls each and 285 floor queries.
+The coordinate root is complete: 104 bytes / 36 instructions; supplied counts
+0/1/512/65536/262144, signed extremes/aliases/misses and mutable fallback stores.
+These nested counts are not additional independent comparisons.
+
+**Current Cell ramp zero is required; neighboring ramps remain supported.** The
+first complete attempt failed at command 143, the first synthetic nonflat actor,
+after 979.598 s. Inspection found actual `0x53D0D0`/`0x718D60` selecting shadow
+matrix `0xAF8608 + 48*ramp` and adding ramp key bits. Only matrix zero was initialized
+in that fixture. Its zero nonflat matrices were missing fixture initialization,
+not original initialized-game behavior. No receipt was accepted from that run.
+The corrected profile refuses nonflat current Cells before drawing. Synthetic
+maps constrain supplied current-tile ramp metadata before actual recalculation;
+finalized Cell records are never overwritten. A focused 15-command corrected
+original/native pilot passes in 73.641 s. Ramp initializer leads are private,
+inspection only; their complete entry/execution remains unestablished.
+
+Actor absolute Z = supplied level*104, relative-height zero service, settled
+Facing, healthy Track/type/factor/global/camera/house/contact/plane/palette inputs
+and earlier map preparation/initialization boundaries remain explicit. Shadow
+requests/stencils are observed; **shadow pixels are not part of this proof**.
+Requested absent images and nonordinary coordinate domains are refused safely;
+nested missing-image caller scratch remains unknown. Input/service records must
+outlive the binding and callbacks. No gameplay/actor-height promotion or runtime
+binary-read expansion occurred; simulation stays SDL-free.
+
+Receipts: `private/map-depth-1006/prepared-unit-world-v2/` and `coordinate-cell-v1/`.
+**70 prior replay sets / 2,568 source entries remain current**, retaining their
+unchanged runner/input/expectation/decoder identities; they were not reexecuted
+this checkpoint. Both new suites add four replay sets: closing inventory **74
+sets / 3,038 source entries**, with all identities current. Both builds, **663 Python
+tests, 47 normal / 46 sanitizer CTests**, source/diff/local-link checks pass.
+Source audit checks 833 candidates; 726 local links resolve. The native fixture uses bulk allocation and
+indexed little-endian trace serialization, preserving byte order; previous byte-
+push sanitizer overhead was harness serialization, not game performance. Earlier
+shared sources/runners remain frozen. No evidence cache or dependency was added.
+
+Actual SDL rerun passes in **2.932 s**: 79 samples / 78 updates, brightness
+1450..1512, selection/right-click, occlusion, clipping, culling, bypass, pan return
+and fresh final/no trails. Occluded capture visually inspected; application hash
+recorded. This checks the existing runtime, not the new helper or original frames.
+Try `./run.command --crossing-light-demo`: select Rhino; G/right-click moves,
+L toggles the host light, R resets. Build/test/fresh/replay commands are in the
+linked note. Only Apple Silicon macOS is tested; Windows/Linux builds unverified.
+
+Fresh complete CLI **699.784 s**, original generation **656.355 s**, native
+comparison **0.272 s**. Normal/sanitizer replay CLIs **41.976/44.149 s**, native
+execution **0.203/2.561 s**. Coordinate fresh/normal/sanitizer CLIs
+**1.196/0.445/0.592 s**. Reviewed normal build **12.659 s**, sanitizer initial/
+post-guard **21.906/10.276 s**; normal tests **1.926 s**, Python CLI **2.049 s**
+(unittest 0.447 s), sanitizer tests **4.047 s**. Source audit **5.080 s** before
+final docs. Initial typedef build typo, sanitizer target requiring reconfiguration,
+and an early pilot selecting an absent-image fixture were corrected; the latter
+was properly refused. One final multi-file documentation patch failed atomically
+on a context mismatch and was reapplied. No gameplay repair or worker was added.
+Commands overlap; inherited full-delivery elapsed is unavailable. Closing audit
+records current identities and **2,947.486 s** since `4453ac4`, excluding final commit.
+
+Both supplied engines remain 4,485,392 bytes / e6418111... . Embedded 1.08,
+supplied 1.006 lineage and reported no-CD modifications remain distinct; pristine
+authenticity is unverified. The approved private Windows copy already exists.
+No new Windows action/transfer/source-install/system change occurred. No upstream/
+header/generated/lifted code, extracted table or proprietary material was tracked;
+existing license/provenance notices remain unchanged.
+
+**Next:** recover ramp shadow-matrix initialization, join established actual shadow
+consumers and floor-relative height, resolve floor-to-actor placement/update and
+required initial/type/global inputs, then promote runtime depth. Actual SDL level
+crossing and parked `(51,72)`, elevation 4 remain acceptance scenarios. Full startup/
+ownership/visibility/pathfinding/scheduling/frame parity and complete RA2/YR remain
+unachieved; keep the goal active.
+
+# Historical checkpoints
+
 # Handoff — Foot depth joined to prepared Cells and actual Unit base
 
 October 15, 2026, after `f77b3c6`.

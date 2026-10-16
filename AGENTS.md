@@ -54,6 +54,20 @@ Also read docs/MAP_FLOOR_HEIGHT_1006.md.
 Also read docs/RESIDENT_FLOOR_1006.md.
 Also read docs/UNIT_BASE_DEPTH_1006.md.
 Also read docs/PREPARED_FOOT_DEPTH_1006.md.
+Also read docs/PREPARED_UNIT_WORLD_1006.md.
+
+- PREPARED_UNIT_WORLD_1006.md joins finalized shared map Cells/TMP to complete
+  lit Unit/cache/raster/staging/pool/Foot/base/final RGB565 drawing in one guest:
+  129 fresh results / 111 complete draws, plus 2,445 coordinate-lookup queries.
+  Preserve full signed /256 before wrapped combined index and shared fallback
+  identity. Current Cell ramp must be zero; neighboring ramps remain supported.
+  Nonflat shadow matrices were uninitialized in the failed exploratory fixture,
+  not evidence of original ramp appearance. Recover their initialization before
+  removing the guard. Actor absolute Z/type/globals and relative-zero service
+  remain supplied; shadow pixels excluded. Helper unwired/runtime depth neutral.
+  Next ramp shadows, actual shadow consumers and floor-to-actor placement/update,
+  then runtime promotion/SDL level crossing/parked cliff. No workers or new binary
+  reads; local verification is not independent acceptance or frame parity.
 
 - PREPARED_FOOT_DEPTH_1006.md joins complete Foot depth/gradient, five predicates,
   Drive/type/coordinate/Cell leaves and ordinary Unit base on the finalized shared

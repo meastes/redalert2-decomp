@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+[Prepared-map complete lit Unit drawing](docs/PREPARED_UNIT_WORLD_1006.md) now
+matches 129 fresh exact-engine results, including 111 complete draws through
+actual Foot/base/TMP depth and final RGB565 pixels. A separate 2,445-query suite
+verifies full-coordinate Cell lookup and shared fallback identity. Current Cells
+must be flat; neighboring ramps are supported. Actor height remains supplied and
+shadow pixels are outside this proof. The helper is not wired into gameplay;
+ramp shadow initialization and floor-to-actor associations precede runtime promotion.
+Try the existing playable baseline with `./run.command --crossing-light-demo`.
+
 [Prepared-map Foot depth](docs/PREPARED_FOOT_DEPTH_1006.md) now matches 6,848
 fresh complete depth/gradient queries, including parked-cliff and traffic-light
 crossing inputs. Actual Foot predicates, type/Drive leaves, Unit base and TMP
