@@ -1,8 +1,8 @@
 # Native prepared terrain, movement and Unit drawing
 
-Current source-inventory proof refresh is `terrain-runtime-map-v5`, recorded in
-[UNIT_MARK_1006.md](UNIT_MARK_1006.md). Selected outputs/inputs are
-unchanged from v3/v4; fresh original and both replays pass. The delivery evidence
+Current source-inventory proof refresh is `terrain-runtime-map-v6`, recorded in
+[UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md). Selected outputs/inputs are
+unchanged from v3/v4/v5; fresh original and both replays pass. The delivery evidence
 below retains its original v3 date and scope.
 
 The opt-in terrain prototype joins original-file map preparation, ordinary Drive

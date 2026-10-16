@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Unit membership recovery](UNIT_MEMBERSHIP_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, ObjectClass foundation/occupation/
+DiscoveredBy declarations, CellClass AddContent/RemoveContent and MapClass
+AddContentAt/RemoveContentAt. Hypothesis: Unit-specific foundation, membership
+and occupation dependencies differ from Terrain. Actual base vtables and 3,743
+fresh joined calls establish the tested boundary. Visibility/notification/
+recalculation remain services, with explicit diagnostic mutations. Recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` license boundaries were rechecked;
+no YRpp license file found and no upstream/header/generated/lifted code or table
+incorporated. Native helper unwired; YR names remain leads, not base behavior.
+
 [Unit Mark recovery](UNIT_MARK_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, Object/Techno/Foot/Unit virtual
 declarations and retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`

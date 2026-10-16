@@ -1,3 +1,80 @@
+# Handoff — joined Unit membership and occupation
+
+After `cc9c8b7`, [UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md) verifies
+complete Unit map/Cell insert/remove, stock lazy foundation/copy and joined
+Object/Techno/Foot Mark plus occupation with actual shared map/floor children:
+**594 fresh sequences / 3,743 complete calls**, normal and ASan/UBSan replays.
+The SDL-free helper is unwired. Actual visibility/notification/occupied-Cell
+recalculation remain explicit services. Complete native base RA2, then YR, remain
+incomplete; local routine evidence is not independent acceptance/frame parity.
+No workers or runtime executable-read expansion.
+
+Preserve the Unit head->next insertion guard; absent-member unmark without Next
+clearing; saved center coordinates before actual floor and repeated second floor
+only after low-byte false; notification before live eligibility/actor coordinates;
+stock lazy flag/list stores before supplied atexit; and post-Cell map slot reload,
+including replacement and shared fallback coordinates before recalculation(-1).
+Map word coordinates differ from full-coordinate occupation lookup. Native map
+membership refuses invalid combined indices before the original speculative
+slot read; valid negative individual coordinates remain admitted. Foot mode2
+still bypasses the chain. Existing renderer layer adapters remain separate.
+
+Current proof `private/map-depth-1006/unit-membership-v3/`: 30 complete inspected
+ranges / 1,636 instructions; 28 enter / 1,588 instructions. All eight new roots
+enter. There are 10,802 selected original stores, 2,180 foundation/copy calls,
+1,150 entries per map parent, 1,420 Cell inserts / 1,524 removes, 1,082 occupation
+marks / 1,153 unmarks, 4,290 Cell-floor / 7,252 FTOL calls. Services remain
+1,419 first / 636 second visibility, 798 notifications, 2,020 recalculations and
+351 atexit registrations. Forty-two sequences apply explicit diagnostic supplied
+notification mutations, not gameplay observations, to verify late coordinates/
+eligibility and live slot replacement/removal. Ten native safety refusals are
+separate. Initial actor/type/house/Cell/table/global records remain supplied.
+
+V1 has 552 sequences before the mutation header/fallback identity parameter.
+V2 adds the 42 diagnostic sequences; v3 tightens region-wide write-width audits.
+V2/v3 commands/results/labels are equal; the first 552 results/labels retain v1.
+No failed result was accepted, original instruction modified or receipt relabeled.
+Two earlier harness failures corrected an invalid generated map point and an
+incorrectly selected native refusal point (4.255 / 8.488 seconds).
+
+Both builds, **782 Python tests, 56 normal / 55 sanitizer CTests**, and the final
+focused evidence checks pass. Actual SDL crossing/ramp/cliff still passes:
+78-update crossing, 44-update ramp (29 tilted / one stored-ramp lag / 23 positive
+height samples), parked Z416/depth-52/gradient2/153 visible/886 rejected pixels.
+New membership is not wired into this native integration check. App remains
+`61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+The broad runtime projection has fresh `terrain-runtime-map-v6` proof and both
+replays, with unchanged command, outputs and 255 input slices / 13,515 Cells.
+Closing receipt/source/privacy/AST/link checks and timings are in
+`private/map-depth-1006/unit-membership-closing-audit.py` / JSON. Full inherited
+research/delivery elapsed is unavailable; independent checks ran concurrently.
+Audit: **106 replay records / 6,580 source entries**, recursively 6,846; **102
+prior records unchanged without reexecution**, 458 Python ASTs / 848 local links.
+Builds 12.671/11.186s; final fresh membership CLI 10.185s, replays 1.200/3.397s;
+runtime original 14.181/CLI 26.273s, replays 7.907/14.577s; actual SDL 5.227s.
+Existing harmless duplicate static-library warning remains; no sanitizer diagnostic.
+
+Next recover actual visibility `0x568140/0x5683C0`, Unit notification `0x6C2440`,
+occupied-Cell recalculation `0x472540` and required field/house/map associations.
+Then join this chain into complete Process on shared prepared Cells before
+runtime move/stop/turn acceptance. Do not wire partial mutable membership or
+activate bridge gameplay. Admission/reservation/mission and construction/startup,
+host parsing/raw overlay placement/primary TMP, routing/clearance/picking/camera/
+presentation/ownership remain adapters. General pathfinding, combat/economy/AI/
+campaigns/multiplayer/audio/original saves/YR remain later.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses the ramp, R resets, Q/E turns,
+A/D aims, S finishes the committed track and stops. Fresh/replay commands and
+limits are in the linked note. Only Apple Silicon macOS is tested. Both supplied
+executable copies still match e6418111... / 4,485,392 bytes; embedded1.08,
+supplied1.006 lineage and reported no-CD changes remain separate, pristine
+authenticity unverified. No new Windows action/transfer/download, source-install/
+disc/outpost2 write, DRM/system change, upstream/header/generated/lifted code/
+new dependency incorporation or publication.
+
+# Historical checkpoints
+
 # Handoff — complete Unit Mark protocol
 
 After `11b8349`, [UNIT_MARK_1006.md](UNIT_MARK_1006.md) verifies complete Unit-kind

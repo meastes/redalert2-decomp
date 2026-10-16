@@ -8,6 +8,13 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit membership recovery](UNIT_MEMBERSHIP_1006.md) joins complete Mark/map/Cell/
+foundation/occupation with actual shared floors: 594 fresh sequences / 3,743
+calls and both replays. Preserve list-miss unmark and live post-Cell table reload;
+42 supplied notification mutations are diagnostic. Visibility/notification/
+occupied-Cell recalculation remain services; helper unwired pending their required
+associations and Process join. Earlier checkpoint scopes below remain historical.
+
 [Unit Mark recovery](UNIT_MARK_1006.md) verifies 4,263 fresh sequences / 11,667
 complete Object/Techno/Foot calls and both replays. Actual cast/getter/Drive-layer/
 redraw children execute; map membership and event effects remain services. Preserve

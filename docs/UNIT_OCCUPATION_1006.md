@@ -1,5 +1,9 @@
 # Unit occupation writes on actual map floors
 
+[UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md) subsequently joins these actual
+occupation/floor children with complete Mark/map/Cell/foundation. Visibility/
+notification/recalculation remain services and runtime remains unwired.
+
 [UNIT_MARK_1006.md](UNIT_MARK_1006.md) subsequently verifies the complete Mark
 wrappers with membership effects still supplied. The checkpoint below retains its
 earlier scope; actual shared membership/occupation/Process integration remains open.
