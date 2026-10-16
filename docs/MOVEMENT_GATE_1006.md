@@ -55,7 +55,8 @@ callback or infer complete blocked-route/gate behavior from this leaf proof.
   to the shared fallback before examining residents.
 - Traverse **primary +0xE4** only, following shared Next +0x30. Skip mover identity
   before querying kind. Only kind6 with a nonzero type +0x1351 reaches alliance.
-  Alternate/elevated +0xEC residents are deliberately populated and ignored.
+  Elevated +0xE8 and unrelated +0xEC decoy residents are deliberately populated
+  and ignored.
 - Alliance first calls the mover's actual owner virtual. Null object/owner is
   false; equal House pointers or stored indices are true, including equal -1
   indices. A different owner index -1 is false. Other indices use the x86
@@ -78,14 +79,28 @@ callback or infer complete blocked-route/gate behavior from this leaf proof.
 shared fallback, stable primary lists and read-only observers. It does not own or
 construct those original records. Native finite-list/slot/kind and malformed-input
 refusals are safety boundaries, not emulation of original faults. Supported kind
-dispatch is Unit1/Building6/Terrain21; arbitrary callback mutation is excluded.
+dispatch is Unit1/Building6/Terrain36; arbitrary callback mutation is excluded.
 Gate Buildings have a nonnull supplied House; movers may have null owners.
 
 ## Evidence and remaining scope
 
-Current private proof: `private/map-depth-1006/movement-gate-v2/`. The v1 probe
-has the same command/result/label projection; v2 additionally pins the evidence
-guard test and CMake registration. Both retain their historical source identities.
+Current private proof: `private/map-depth-1006/movement-gate-v3/`. A later base
+admission inspection exposed an error in v1/v2: their logical Terrain tag was 21,
+while the actual kind leaf returns 36 (`0x24`). The earlier gate outputs are
+unaffected because only Building 6 is tested, and the actual Terrain owner leaf
+already returned null. Their trace recorded the object queried but omitted its
+kind result, so it did not catch the mistaken label. v1/v2 remain historical;
+they must not be silently relabeled or reused as proof of kind 21.
+
+v3 corrects the tag, pins each actual kind immediate/dispatch, asserts returned
+kinds against supplied records and compares 603 returned-value events: Unit 1=40,
+Building 6=448, Terrain 36=115. The parser rejects the old Terrain 21 tag. Normalize
+only the acknowledged 21-to-36 command field and remove the added three-token `V`
+events to reproduce every v2 command/output/label exactly. This normalization is
+a historical comparison, never an acceptance rule for fresh proof. Both actual
+elevated +E8 and unrelated +EC decoy lists are now populated and ignored. The
+old note's elevated +EC label was incorrect; primary +E4 traversal was already
+correct. No original instruction or earlier receipt was edited.
 Coverage includes raw Gate/animation bytes, current/queued missions, signed House
 indices and tick/padding words, aliased heads, self skips, mixed residents,
 enemy-before-allied ordering, fallback rewrites and repeated opening requests.
@@ -102,12 +117,12 @@ House/Cell arenas and fallback bytes are checked. No original instruction is
 patched; no final original state is transferred to native execution. Full native
 machine read/write order and whole startup/frame parity are not claimed.
 
-Normal and sanitizer builds, 817 Python tests, 60 normal /59 sanitizer CTests,
-the evidence guards and both replays pass. Of the prior 118 replay records, 116
+Normal and sanitizer builds, 818 Python tests, 60 normal / 59 sanitizer CTests,
+the evidence guards and both replays pass. Of the prior 120 replay records, 116
 retain current source/runner identities without reexecution. The prepared-map
 projection fingerprints CMake and all simulation sources, so it has fresh
-`terrain-runtime-map-v13` evidence and both replays: all 13,515 selected Cells /
-255 source slices remain equal to v12. The arm64 application is
+`terrain-runtime-map-v14` evidence and both replays: all 13,515 selected Cells /
+255 source slices remain equal to v13. The arm64 application is
 byte-identical to the previous runtime milestone, SHA256
 `f1a5a2921b14ec6b43279e2f9eb8c59a9b49c9faf7a169ccd8cc29a6e805011e`;
 no new SDL playtest is claimed or required for this unwired helper. Earlier SDL
@@ -135,8 +150,8 @@ build/tools-env/bin/python -B tests/compare_movement_gate.py \
   --output private/map-depth-1006/movement-gate-new
 build/tools-env/bin/python -B tests/compare_movement_gate.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/movement-gate-v2/expected.json \
-  --report private/map-depth-1006/movement-gate-v2/replay-new.json
+  --expectations private/map-depth-1006/movement-gate-v3/expected.json \
+  --report private/map-depth-1006/movement-gate-v3/replay-new.json
 # Add --native build/sanitize/movement-gate-vectors for sanitizer replay.
 ./run.command --terrain-demo
 ```

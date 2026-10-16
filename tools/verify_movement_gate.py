@@ -25,7 +25,8 @@ def verify(data):
  for vt,slots in DISPATCH.items():
   for off,target in slots.items():
    if p.get_data(vt+off-0x400000,4)!=struct.pack('<I',target):raise ValueError('Gate dispatch differs')
- for a,op in {0x55ad03:('mov','esi, dword ptr [eax + 0xe4]'),
+ for a,op in {0x70a2d0:('mov','eax, 1'),0x453c40:('mov','eax, 6'),
+  0x6e4b00:('mov','eax, 0x24'),0x55ad03:('mov','esi, dword ptr [eax + 0xe4]'),
   0x55ad12:('cmp','edi, esi'),0x55ad4d:('mov','esi, dword ptr [esi + 0x30]'),
   0x55acf8:('mov','dword ptr [0xa6fa1c], eax'),0x44d82d:('call','dword ptr [edx + 0x16c]'),
   0x4e55c1:('shl','edx, cl'),0x496b3c:('cmp','dl, al'),
@@ -35,4 +36,4 @@ def verify(data):
   if ops.get(a)!=op:raise ValueError('Gate field/caller association differs '+hex(a))
  return {'ranges':ranges,'caller_inspection_only':callers,
   'dispatch':{hex(vt):{hex(k):hex(v) for k,v in row.items()} for vt,row in DISPATCH.items()},
-  'scope':'Complete map gate interaction, both Building helpers, House/object alliance, exact animation-byte predicates and actual Mission Set/Queue(second arg zero)/Commence. Stable primary lists, kinds Unit/Building/Terrain, initial records and opaque child-entry timer padding supplied. Gate animation progression, admission and complete Process join/runtime excluded. Caller inspected only.'}
+  'scope':'Complete map gate interaction, both Building helpers, House/object alliance, exact animation-byte predicates and actual Mission Set/Queue(second arg zero)/Commence. Stable primary lists, actual kinds Unit1/Building6/Terrain36 with returned-value checks, initial records and opaque child-entry timer padding supplied. Gate animation progression, admission and complete Process join/runtime excluded. Caller inspected only.'}

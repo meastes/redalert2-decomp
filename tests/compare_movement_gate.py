@@ -19,7 +19,7 @@ OBJECTS=[[1,1,0,0,2,-1,255,0,0,17,18,19,20,21],
  [6,-1,0,1,2,-1,255,0,0,27,28,29,30,31],
  [6,-1,1,0,24,7,127,0,1,37,38,39,40,41],
  [6,-1,1,1,2,-1,1,0,0,47,48,49,50,51],
- [21,-1,2,0,14,-1,0,2,255,57,58,59,60,61]]
+ [36,-1,2,0,14,-1,0,2,255,57,58,59,60,61]]
 def command(h=None,houses=None,objects=None,steps=None):
  steps=[['C',0,51,72]] if steps is None else steps
  return 'W '+' '.join(map(str,[*(HEADER if h is None else h),
@@ -36,7 +36,7 @@ def parse(cmd):
  require(all(obj(x) for x in h[5:8]) and all(word(x) for x in h[8:10]))
  require(all(i32(index) and 0<=mask<1<<32 for index,mask in houses))
  for o in objects:
-  require(o[0] in (1,6,21) and obj(o[1]) and -1<=o[2]<=2 and all(byte(o[i]) for i in (3,6,7,8))
+  require(o[0] in (1,6,36) and obj(o[1]) and -1<=o[2]<=2 and all(byte(o[i]) for i in (3,6,7,8))
    and all(i32(o[i]) for i in (4,5,9,10,11,12,13)) and not(o[0]==6 and o[3] and o[2]==-1))
  for i in range(5):
   seen=set()
@@ -106,15 +106,15 @@ def generate(a):
    obj[4:9]=[rng.choice((-1,2,19,24,28)),rng.choice((-1,7,24)),rng.randrange(256),rng.choice((0,1,2,255)),rng.choice((0,1,2,255))]
   add('stable_shared_list_aliased_heads_signed_mission_and_upper_bytes',h=h,houses=houses,objects=objects,
    steps=[['C',rng.randrange(-1,5),51,72],['C',rng.randrange(-1,5),52,72],['C',0,-1,-1]])
- require(all(o.entries.values()))
+ require(all(o.entries.values()) and all(o.kind_return_checks.values()))
  return commands,expected,labels,{'groups':groups,'audited_original_calls':o.audit_calls,'actual_entries':o.entries,
-  'entered_distinct_instructions':len(o.instructions),'selected_original_stores':o.selected_stores,
+  'kind_return_checks':o.kind_return_checks,'entered_distinct_instructions':len(o.instructions),'selected_original_stores':o.selected_stores,
   'supplied_child_entry_padding_stores':o.supplied_padding_stores,'supplied_animation_transitions':o.supplied_animation_transitions,
   'initial_records_and_opaque_timer_padding_supplied':True,'gate_animation_admission_Process_runtime_excluded':True}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--exe',type=Path,required=True)
  p.add_argument('--native',type=Path,default=ROOT/'build/native/movement-gate-vectors')
- p.add_argument('--output',type=Path,default=ROOT/'private/map-depth-1006/movement-gate-v1')
+ p.add_argument('--output',type=Path,default=ROOT/'private/map-depth-1006/movement-gate-v3')
  p.add_argument('--expectations',type=Path);p.add_argument('--report',type=Path)
  a=p.parse_args();start=time.monotonic();current=identities(a);runner=hash_file(a.native)
  if a.expectations:

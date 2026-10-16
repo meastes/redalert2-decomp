@@ -45,12 +45,13 @@ int main(int argc,char** argv){try{
             a.gate=std::uint8_t(byte(in));in>>a.mission.mission98>>a.mission.queuedA0;
             a.mission.queuedA4=std::uint8_t(byte(in));a.animation18=std::uint8_t(byte(in));a.animation19=std::uint8_t(byte(in));
             in>>a.statusA8>>a.lastAC>>a.timerStart>>a.timerPadding>>a.timerRemaining;
-            if(!in||(a.kind!=1&&a.kind!=6&&a.kind!=21)||!object(a.next)||a.owner<-1||a.owner>2||
+            if(!in||(a.kind!=1&&a.kind!=6&&a.kind!=36)||!object(a.next)||a.owner<-1||a.owner>2||
                (a.kind==6&&a.gate&&a.owner==-1))throw std::invalid_argument("Invalid gate object");
         }
         // Stable acyclic resident lists are the original comparison domain.
         for(int i=0;i<5;++i){int p=i;std::size_t n=0;while(p!=-1){if(++n>5)throw std::invalid_argument("Cyclic gate fixture");p=w.objects.at(p).next;}}
         w.trace=[](char k,int id){event(k,id);};
+        w.kindResult=[](int id,int kind){event('V',id,kind);};
         w.store=[](int id,int off,int n,std::uint32_t v){event('W',id,off,n,v);};
         w.fallbackStore=[](TerrainCellPoint p){event('F',int(p.x),int(p.y));};
         int count=0;in>>count;if(!in||count<1||count>128)throw std::invalid_argument("Invalid gate sequence size");

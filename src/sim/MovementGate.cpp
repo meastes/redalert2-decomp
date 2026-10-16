@@ -46,7 +46,7 @@ bool movementGateAllied(int house,int object,MovementGateWorld& w){
     event(w,'A',house);if(object==-1)return false;
     event(w,'O',object);const auto& a=w.objects.at(object);
     // Terrain's actual owner virtual is the null-return leaf.
-    const int owner=a.kind==21?-1:a.owner;
+    const int owner=a.kind==36?-1:a.owner;
     if(owner==-1)return false;
     if(owner==house)return true;
     const int index=w.houses.at(owner).index;const auto& h=w.houses.at(house);
@@ -87,6 +87,7 @@ bool checkMovementGates(int mover,TerrainCellPoint p,MovementGateWorld& w){
         auto& a=w.objects.at(current);
         if(current!=mover){
             event(w,'K',current);
+            if(w.kindResult)w.kindResult(current,a.kind);
             if(a.kind==6&&a.gate){
                 if(movementGateAllied(a.owner,mover,w))return makeMovementGateTraversable(current,w);
                 if(movementGateTraversable(current,w))return true;

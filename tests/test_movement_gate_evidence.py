@@ -46,6 +46,11 @@ class MovementGateEvidenceGuards(unittest.TestCase):
  def test_supplied_transition_and_sequence_bound(self):
   parse(command(steps=[['T',1,0,1]]*128))
   with self.assertRaises(ValueError):parse(command(steps=[['T',1,0,1]]*129))
+ def test_actual_Terrain_kind_36_and_old_provisional_21_refused(self):
+  _,_,objects,_=parse(command())
+  self.assertEqual(objects[4][0],36)
+  objects[4][0]=21
+  with self.assertRaisesRegex(ValueError,'command'):parse(command(objects=objects))
  def test_exact_binary_required(self):
   with self.assertRaisesRegex(ValueError,'engine'):verify(b'unsupported')
 if __name__=='__main__':unittest.main()

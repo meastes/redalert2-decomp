@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+The [gate evidence correction](docs/MOVEMENT_GATE_1006.md) fixes the provisional
+Terrain kind 21 tag to the actual 36 (`0x24`) and verifies 603 original kind returns.
+All 2,074 gate results and the native application behavior remain unchanged;
+current proof is movement-gate-v3. Unit admission and gate runtime adoption remain
+open. This corrects evidence; it adds no playable gate capability.
+
 [Movement gate recovery](docs/MOVEMENT_GATE_1006.md) identifies the older supplied
 “reservation” call as gate interaction. Complete gate/alliance/animation/mission
 helpers match 2,074 fresh original results and both replays. The helper is unwired;

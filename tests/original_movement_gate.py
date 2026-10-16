@@ -19,7 +19,7 @@ class MovementGateOracle(PresentationOracle):
   self.inspection=verify(exe.read_bytes());super().__init__(exe,allow_patched=True)
   self.u.mem_map(ARENA,ARENA_SIZE);self.u.mem_map(SLOTS,0x100000)
   self.entries={hex(a):0 for a in RANGES};self.selected_stores=0;self.supplied_padding_stores=0
-  self.supplied_animation_transitions=0;self.instructions=set();self.active=False;self.events=[]
+  self.kind_return_checks={1:0,6:0,36:0};self.supplied_animation_transitions=0;self.instructions=set();self.active=False;self.events=[]
   self.u.hook_add(UC_HOOK_CODE,self.code)
  def va(self,a):return a
  def event(self,*values):self.events.extend(map(str,values))
@@ -31,6 +31,10 @@ class MovementGateOracle(PresentationOracle):
   if a in RANGES:self.entries[hex(a)]+=1
   ecx=u.reg_read(UC_X86_REG_ECX);sp=u.reg_read(UC_X86_REG_ESP)
   if a in (0x70a2d0,0x453c40,0x6e4b00):self.event('K',oid(ecx))
+  elif a in (0x70a2d5,0x453c45,0x6e4b05):
+   value=u.reg_read(UC_X86_REG_EAX);id_=oid(ecx)
+   assert value==self.object_kinds[id_],('Kind return differs',id_,value,self.object_kinds[id_])
+   self.kind_return_checks[value]+=1;self.event('V',id_,value)
   elif a==0x4e5580:self.event('A',hid(ecx))
   elif a in (0x6c7430,0x410240):self.event('O',oid(ecx))
   elif a==0x44d7d0:self.event('G',oid(ecx))
@@ -53,16 +57,16 @@ class MovementGateOracle(PresentationOracle):
   for i,slot in enumerate((slot0,slot1)):
    if slot!=-1:self.put(SLOTS+4*slot,CELLS[i])
   for cell,head in zip(CELLS,(head0,head1,headf)):
-   self.put(cell+0xe4,ptr(head));self.put(cell+0xec,ptr(4)) # Elevated list deliberately differs and must be ignored.
+   self.put(cell+0xe4,ptr(head));self.put(cell+0xe8,ptr(4));self.put(cell+0xec,ptr(4)) # Elevated list and unrelated decoy must be ignored.
   u.mem_write(CELLS[2]+0x24,struct.pack('<hh',fx,fy))
   for p,(index,mask) in zip(HOUSES,houses):self.put(p+0x30,index);self.put(p+0x5674,mask)
   for i,(kind,next_,owner,gate,current,queued,a4,b18,b19,status,last,start,padding,remaining) in enumerate(objects):
-   p=OBJECTS[i];self.put(p,{1:0x7addf8,6:0x79cbbc,21:0x7ad3cc}[kind]);self.put(p+0x30,ptr(next_))
+   p=OBJECTS[i];self.put(p,{1:0x7addf8,6:0x79cbbc,36:0x7ad3cc}[kind]);self.put(p+0x30,ptr(next_))
    self.put(p+0x1b4,0 if owner==-1 else HOUSES[owner]);self.put(p+0x418,TYPES[i]);u.mem_write(TYPES[i]+0x1351,bytes([gate]))
    self.put(p+0x98,current);self.put(p+0xa0,queued);u.mem_write(p+0xa4,bytes([a4]))
    for off,value in ((0xa8,status),(0xac,last),(0xb0,start),(0xb4,padding),(0xb8,remaining)):self.put(p+off,value)
    u.mem_write(p+0x2c0,bytes([b18,b19]))
-  self.events=[]
+  self.events=[];self.object_kinds=[o[0] for o in objects]
   ranges=[*RANGES.items(),*[(vt+off,4) for vt,slots in DISPATCH.items() for off in slots],(0x832618,4),(0xa40d2c,4),(SLOTS,0x100000)]
   for action,a,b,c in steps:
    if action=='T':

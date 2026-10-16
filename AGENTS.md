@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Correction after d8f54d6: actual Terrain kind is 36 (0x24), not the gate fixture's
+old logical 21 tag. Read docs/MOVEMENT_GATE_1006.md. Current movement-gate-v3
+freshly verifies the same 2,074 results / 2,494 calls plus 603 actual kind returns;
+both replays pass. v1/v2 remain historical; only the acknowledged tag changes
+and added V events distinguish projections. Elevated Cell list is +E8; earlier
++EC was an unrelated ignored decoy, now both populated. Current prepared map
+projection terrain-runtime-map-v14/both replays retains 13,515 Cells / 255 slices.
+App byte-identical; no new SDL claim. Unit admission 703040/next-Cell 705160 and
+result-bearing caller joins remain open. No workers/runtime binary-read expansion.
+
+
 Also read docs/MOVEMENT_GATE_1006.md. The provisional reserve/55ACD0 service is
 actual gate interaction, not a generic reservation. Complete map/Building/House/
 animation/Mission children match 2,074 fresh results /2,494 calls and both replays.
