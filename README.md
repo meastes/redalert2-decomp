@@ -8,6 +8,11 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit Mark recovery](docs/UNIT_MARK_1006.md) verifies complete Object/Techno/Foot
+wrappers with actual getters, Drive layer and redraw children: 4,263 fresh
+sequences / 11,667 calls and both replays. Map membership remains a supplied
+service; actual membership/occupation integration is next. The helper is unwired.
+
 [Unit occupation recovery](docs/UNIT_OCCUPATION_1006.md) now matches 2,142 fresh
 original sequences / 9,060 calls, including actual floor queries, signed threshold
 wrapping and asymmetric elevated-field marking. Both replays pass. The helper is

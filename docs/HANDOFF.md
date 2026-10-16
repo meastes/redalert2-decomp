@@ -1,3 +1,82 @@
+# Handoff — complete Unit Mark protocol
+
+After `11b8349`, [UNIT_MARK_1006.md](UNIT_MARK_1006.md) verifies complete Unit-kind
+Object/Techno/Foot Mark with actual cast/type/image/owner/coordinate, nonnull Drive
+layer and Object/map redraw children: **4,263 fresh sequences / 11,667 calls**,
+normal and ASan/UBSan replays pass. Map insert/remove and special-event effects
+remain supplied services. New helper is unwired; complete base RA2, then YR,
+remain incomplete. This is local routine evidence, not independent acceptance or
+whole-frame parity. No workers or new runtime executable reads.
+
+Preserve Foot mode2's immediate true return before all parent checks/events;
+Object's distinct limbo/on-map/dirty gates; unused image→owner→coordinates probes
+before mode rejection; marked/dirty writes before Techno event13; actual Drive
+layer2 and repeated coordinates before membership. Signed coordinate division
+precedes word truncation. Redraw's virtual still enters when dirty, but only zero
+dirty state stores1 and invokes map redraw(0). Its actual child writes tactical
+dirty if present, preserving map mode/counter. Do not reuse Terrain Mark here.
+
+Current proof `private/map-depth-1006/unit-mark-v2/`: **14 complete ranges / 274
+instructions**, all entered; 11,667 audited roots, 4,756 cast/image/owner calls,
+5,274 coordinate getters, 518 Foot/Drive layer calls, 958 redraw virtual / 669
+actual map redraw calls, 2,737 selected byte stores. There are 518 supplied
+membership and 441 supplied special-event calls. V1 predates switching inspection
+table-byte validation to a hash; its commands/results/labels are unchanged.
+No original instruction modified or failed expectation accepted. Thirteen native
+domain/malformed refusals are safety checks. Initial actor/type/house/locomotor/
+tactical records and row dirty resets are supplied, not construction/frame updates.
+Type-null image tests do not establish null-type validity for actual membership.
+
+Both builds, **775 Python tests, 55 normal / 54 sanitizer CTests**, source/privacy/
+AST/link/receipt/diff checks pass. Final inspection-only edit also has focused
+guards and fresh/replay evidence. Actual SDL terrain crossing/ramp/cliff regression
+passes unchanged: 78-update crossing, 44-update ramp (29 tilted / one lag /
+23 positive-height samples), parked Z416/depth-52/153 visible/886 rejected pixels.
+Private output `private/map-depth-1006/unit-mark-sdl/`; app hash remains
+`61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+No newly wired Mark gameplay follows from that native check. Runtime projection
+has fresh `terrain-runtime-map-v5` proof and both replays for the broad changed
+source inventory; all 13,515 selected Cells, commands and 255 input slices retain
+v4 outputs/inputs. Earlier receipts stay historical.
+
+Closing audit: `private/map-depth-1006/unit-mark-closing-audit.py` and JSON, with
+**104 replay records / 6,484 source entries**, recursively 6,750 checked;
+**100 prior records unchanged without reexecution**, 454 Python ASTs. Final
+link/source-candidate counts and unchanged evidence identities are in the audit.
+Measured builds **13.581 / 14.453 s**, test-command **3.348 s**, Python wall
+**3.360 s** (unittest1.100), sanitizer CTest wall **8.833 s**. Fresh Mark
+CLI/original/native **3.081 / 2.521 / 0.069 s**; normal replay **0.391 / 0.059 s**,
+sanitizer **1.257 / 0.290 s**. Runtime refresh original **13.993 s**, CLI
+**26.240 s**, replays **4.862 / 11.605 s**. SDL **5.678 s**. Independent checks
+ran concurrently; full inherited/research delivery time is unavailable. Existing
+benign duplicate static-library warning remains; no sanitizer diagnostic or failed
+execution attempt. No caching infrastructure introduced.
+
+Next actual Unit-specific map/Cell membership, required type/foundation, visibility,
+occupation and recalculation on shared Cells, then Process join and move/stop/turn
+SDL acceptance. Inspected next leads: map insert/remove0x54AB70/0x54AF70,
+Cell insert/remove0x473B30/0x473D20; Unit +0xBC eligibility reads +0x5A0, and
+UnitType +0x90 dispatches to lazy single-Cell foundation0x5D5D90. Its original
+initialization/list-copy and Object foundation wrapper need execution proof.
+Earlier Terrain membership and this supplied map protocol do not establish those
+dependencies. Keep current renderer layer adapters separate; no partial runtime
+membership or bridge/tube/overlay promotion. Admission/reservation/mission,
+initial records, host parsing/raw overlay placement/primary TMP, route finding/
+clearance/picking/camera/presentation/ownership remain adapters.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses the ramp, R resets, Q/E turns,
+A/D aims, S finishes its committed track and stops. Fresh/replay commands and
+limits are in the linked note. Only Apple Silicon macOS is tested. General
+pathfinding/combat/economy/AI/campaigns/multiplayer/audio/original saves/YR remain
+later. Both supplied executable copies still rehash equal at e6418111... /
+4,485,392 bytes; embedded1.08, supplied1.006 lineage and reported no-CD changes
+remain separate, pristine authenticity unverified. No new Windows action/transfer/
+download, source-install/disc/outpost2 write, DRM/system change, upstream code/
+dependency incorporation or publication.
+
+# Historical checkpoints
+
 # Handoff — Unit occupation recovery checkpoint
 
 After `1b382a2`, [UNIT_OCCUPATION_1006.md](UNIT_OCCUPATION_1006.md) recovers

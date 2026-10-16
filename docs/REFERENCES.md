@@ -1,5 +1,15 @@
 # Public reference workflow
 
+[Unit Mark recovery](UNIT_MARK_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, Object/Techno/Foot/Unit virtual
+declarations and retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+license/reference context. Hypothesis: Unit Foot's Mark/membership layer differs
+from Terrain. Actual base inspection and 11,667 fresh calls verify the complete
+three wrappers with actual getter/Drive-layer/redraw children. Foot mode2 bypasses
+its parents; map membership/event effects remain supplied. YR names remain leads;
+existing license boundaries apply. No upstream/header/generated/lifted code or
+extracted table incorporated. Native helper is unwired pending the membership join.
+
 [Unit occupation recovery](UNIT_OCCUPATION_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, UnitClass/ObjectClass virtual
 declarations and CellClass occupation comments, plus retained recomp

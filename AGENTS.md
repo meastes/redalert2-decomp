@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/UNIT_MARK_1006.md. Complete Unit-kind Object/Techno/Foot Mark
+matches 4,263 fresh sequences / 11,667 calls and both replays, with actual cast/
+type/image/owner/coordinate/Drive-layer/redraw children. Preserve Foot mode-2
+bypass, unused ordered probes, signed division before word truncation, marked/
+dirty writes before event 13 and repeated coordinates before membership. Map
+insert/remove and event effects remain services; helper unwired. Current proof
+unit-mark-v2, runtime projection refreshed v5; actual SDL baseline passes. Actual
+Unit foundation/membership/visibility/occupation/recalculation join precedes
+Process/runtime promotion. No workers or runtime binary-read expansion.
+
 Also read docs/UNIT_OCCUPATION_1006.md. Complete Unit occupation mark/unmark with
 actual map/floor children matches 2,142 fresh sequences / 9,060 compared calls and
 both replays. Preserve saved Cell identity, delayed Z/threshold/flag reads, signed
