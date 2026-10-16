@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Unit occupation recovery](UNIT_OCCUPATION_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, UnitClass/ObjectClass virtual
+declarations and CellClass occupation comments, plus retained recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` LICENSE. Names supplied the hypothesis;
+actual base vtable/roots verify 2,142 sequences with actual map/floor children.
+Mark's bridge gate differs from unmark. Initial records/threshold and full Mark/
+membership/runtime remain separate. YR addresses and replacement behavior are not
+oracles. No YRpp license file found; recomp MIT excludes lifted/original game code
+and retains stale The Movies scope text. No header/upstream/generated/lifted code
+or extracted table incorporated; existing license/provenance boundaries apply.
+
 Live movement through complete Unit drawing after `9597abe`:
 [MOVING_UNIT_WORLD_1006.md](MOVING_UNIT_WORLD_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,

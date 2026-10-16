@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/UNIT_OCCUPATION_1006.md. Complete Unit occupation mark/unmark with
+actual map/floor children matches 2,142 fresh sequences / 9,060 compared calls and
+both replays. Preserve saved Cell identity, delayed Z/threshold/flag reads, signed
+wrapped floor+threshold, mark-only bridge-bit gate and repeated whole-field dword
+assignments; no reference counts. Diagnostic boundary mutations are supplied,
+not gameplay observations. Helper unwired; complete Object/Techno/Foot Mark,
+Unit-specific membership/association and Process join still precede runtime
+promotion. Terrain projection freshly v4 with unchanged results; actual SDL
+terrain baseline passes. No workers, bridge promotion or runtime binary reads.
+
 Also read docs/TERRAIN_RUNTIME_1006.md. Opt-in owned-file terrain preparation,
 complete ordinary Process and posed Unit/shadow/depth drawing are now wired.
 All 13,515 selected prepared Cell/light/overlay/owner records match a fresh
