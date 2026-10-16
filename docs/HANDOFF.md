@@ -1,3 +1,101 @@
+# Handoff — two posed Units sharing complete world drawing
+
+After `013470b`, [SHARED_GROUND_WORLD_1006.md](SHARED_GROUND_WORLD_1006.md)
+joins explicit actor/type/global storage through the existing complete posed
+Unit body/turret/barrel, prepared-map depth/floor and raw/cached RGB565 world/
+shadow consumers. **302 fresh results / 172 complete original Unit draws**,
+normal and ASan/UBSan replays pass. Two distinct original actor/Drive addresses
+share prepared Cells, all four type indexes, staging/pool and persistent world
+planes in one guest. The entry remains unwired; SDL still has one Unit. Base
+RA2, then Yuri's Revenge, remain incomplete. Keep the whole-game goal active.
+No workers.
+
+The suite covers all 21 ramps, equal/opposite and independent body/turret poses,
+cold/warm/interleaved cache reuse, interpolation/rocking/translation, positive/
+negative relative height, clipping, bypass, NoShadow and the owned cliff map.
+It compares 1,376 selected ordered caller stores and
+505 actual part keys/matrices, full normalized pool/index and
+staging state, exact world/shadow pixels and ordered map/floor query hashes.
+Actual coverage: 42 stored-body/current-Cell ramp differences,
+105 positive /63 negative height draws and
+21 nonzero translation draws. Cross-actor hits by body/turret/barrel/
+shadow index: [42, 42, 31, 32]; 107 warm shortcuts and
+65 cold transforms. These counts come from actual original entries/
+returns, not case names. Preserve cold turret/barrel pivots, warm untransformed
+matrices, independent height/point queries and saved pre-shadow cleanup.
+
+All legacy profiles and the new shared entry use the same posed drawing root
+through borrowed references. No per-actor full-state copy/cache transfer or
+actor1-as-actor0 execution. Full actor/Drive records, second 64-KiB arena/gaps,
+prepared records, caller/stack, heap/pool guards and unchanged instructions are
+audited. Only selected actor staging/type index writes are allowed; actor records
+finish restored. Native observer exceptions retain immediate partial writes;
+that policy is not recovered original fault behavior.
+
+Current proof: `private/unit-draw-1006/shared-ground-world-v1/expected.json`, with
+`report.json`, `native-replay.json` and `sanitize-replay.json` alongside. Initial
+actor/Drive pose, Z, turret/type/House/model/camera/palette/planes and successful
+heap/sufficient pool remain supplied. Production mutable-map/Process/membership,
+parked turret association, registry/selection and two-Unit SDL are not joined.
+No construction, cache lifetime, scheduling, full-frame or playable two-Unit claim.
+
+Both builds, **891 Python tests / 66 normal / 65 sanitizer CTests**, the new native
+domain/isolation/partial-write check and existing actual host SDL regression pass.
+Selection/right-click/G, zero-speed terrain refusal, active-track stop, body/
+turret turns and live membership retain their checks. Crossing: 78 updates;
+ramp: 44 / 29 tilted / one lag / 23 positive-height; cliff: Z416 / depth -52 / 153 visible /
+886 rejected. The terrain-refusal frame was viewed after lossless private
+conversion. Injected events/native frames are not original-game observations or
+OS-level input acceptance. Only Apple Silicon macOS is tested. App arm64 SHA256:
+`7d79055f9e7da73509eb20dd340350decf48e3b732dd61d31d19992b5dd9fd25`.
+
+Eight affected families have fresh original execution and both replays:
+ground-unit-world-v5, ground-unit-height-v5, moving-unit-world-v8, unit-admission-v9,
+movement-gate-v10, unit-next-cell-v7, terrain-runtime-map-v24 and shared-unit-stage-v2.
+All 24 refresh comparisons pass: 23 observed zero exits and one completed
+original receipt adopted while its old coordinator was paused; that process
+exit status was unavailable. Earlier commands/results/labels or map-input projections
+are unchanged, including 13,515 selected Cells / 255 source slices. Closing inventory:
+140 replay records: 122 unaffected source/runner identities, 16 refreshed and two
+new; 1,087 public source candidates. Earlier receipts stay historical.
+Local verification is not independent acceptance.
+
+Measured fresh CLI time: 1978.881s, including
+1798.234s original generation and
+0.184s native comparison. Normal replay:
+178.734s; sanitizer: 191.306s. Legacy refresh:
+4230.269s summed per-check intervals, not concurrent wall time. The adopted
+in-flight height pass uses report elapsed; its full CLI interval is unavailable.
+Python discovery 1.669s; CTest 0.76s
+normal /6.37s sanitizer. Inherited total, unwrapped build/SDL/pilot times are
+unavailable. The first full run was deliberately interrupted before accepting
+receipts after a fixture requested black remap while retaining normal original
+palette. Corrected command O0 precedes this complete restarted proof; no native
+arithmetic or original instructions changed. Failed/interrupted logs remain.
+
+Both private engines remain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed.
+Reference licenses were rechecked; no upstream/header/generated/lifted code,
+original table or dependency was incorporated. No Windows action/transfer,
+download, source-install/disc/outpost2 write, runtime executable-read expansion,
+system/Xcode/DRM change, worker or publication occurred.
+
+Next bind explicit parked turret Facing and borrowed drawing queries to the
+production owned mover/parked group, then prove Process -> interleaved complete
+draws -> Process in one guest. Preserve membership's fallback callback and owned
+floor state, immutable renderer preparation and preview isolation. Private
+`shared-ground-next-owned-world.md` records inspected arena conflicts and the
+native-only owned-map candidate; that candidate is not accepted runtime code or
+original proof. Then expose distinct SDL drawing/resources/registry identities
+and parked inspection selection. Selecting parked must never silently command
+Unit 0. General pathfinding, moving residents/nonzero Advance/scatter, construction/
+frame scheduling, combat/economy/AI/campaigns/multiplayer/audio/saves and YR remain
+open. Build/run/test/replay commands are in the detailed checkpoint note above.
+
+---
+
 # Handoff — shared staging across two Unit actors
 
 After `8e92ebe`, [SHARED_UNIT_STAGING_1006.md](SHARED_UNIT_STAGING_1006.md) adds

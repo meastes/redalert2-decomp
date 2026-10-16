@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Shared posed world drawing](docs/SHARED_GROUND_WORLD_1006.md) extends explicit
+actor/type/global ownership through complete body/turret/barrel and world/shadow
+pixels on prepared Cells. The helper remains unwired pending the live owned
+movement/membership join and SDL parked drawing/selection.
+
 [Shared two-actor staging](docs/SHARED_UNIT_STAGING_1006.md) separates each
 actor's staging byte from global scratch and type-owned voxel indexes. The
 helper remains unwired pending complete live world/shadow drawing; the SDL

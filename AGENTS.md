@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Read docs/SHARED_GROUND_WORLD_1006.md. Explicit actor/type/global owners now use
+the same complete posed ground root, including all four type indexes and shared
+world/shadow/pool state. The original fixture uses two distinct actor/Drive
+addresses on shared prepared Cells; never copy actor1 onto actor0. Keep ordered
+stores, body/current-Cell ramp distinction, cold pivot/warm matrices, independent
+height/point queries and saved pre-shadow cleanup. Initial actor/Drive poses,
+turret/Z/type/House/camera/planes/heap remain supplied. Proof/replays and totals
+are in HANDOFF. The entry remains unwired; production mutable-map/Process/
+membership join, parked turret association and SDL drawing/selection still
+precede two-Unit promotion. No workers or runtime executable-read expansion.
+
 Read docs/SHARED_UNIT_STAGING_1006.md. A separate unwired entry splits actor
 staging byte from shared global surface/dirty/image/pool and type-owned lit
 indexes. Two original actor addresses/Drives share one supplied type in one
