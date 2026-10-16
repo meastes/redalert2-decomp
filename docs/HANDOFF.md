@@ -1,3 +1,88 @@
+# Handoff — committed ordinary Drive Advance on terrain
+
+After `c23e2c5`, [GROUND_DRIVE_ADVANCE_1006.md](GROUND_DRIVE_ADVANCE_1006.md)
+adds **514 fresh exact-engine sequences / 10,866 complete Advance calls**, then
+normal and ASan/UBSan replays. Actual transform/interpolation/Facing/speed and
+Foot/Object/map/Cell/floor children execute unchanged. The helper is unwired and
+the SDL application is unchanged. This is a locally verified checkpoint, not
+independent acceptance or a completed playable milestone. Complete native base
+RA2 then Yuri's Revenge remain incomplete.
+
+Preserve committed Z=0 before the separately suppressed height setter; cross-Cell
+Mark/location/two word-Cell queries/Mark/height order; descriptor occupation point
+and post-floor Facing. Ordinary fractional interpolation does **not** SetHeight:
+four ordered full-coordinate lookups arbitrate by shared record identity, with
+third-Cell residual <=3 holding and >3 taking the next point. It retains old Z.
+Track completion uses the earlier `placeDriveResidualGround` helper, signed
+Manhattan/1/11 credit, arrival bytes, final floor placement and notification.
+Do not impose a nonnegative accumulator; signed wrapped additions/credit match.
+
+The complete 1,613-instruction Advance parent is now executed in the bounded
+committed ordinary profile. Sixteen additional/retained complete ranges / 2,128
+instructions plus earlier floor ranges are pinned. Domain: queue=-1, ordinary
+track, Accelerates=0, IsTrain=0, on-map=1, bridge=0, empty overlay-free Cells, null
+destination object, no jumpjet/turret rotation/Passive switch. Mark services either
+preserve flags or update only marked; occupation/notification/post-Cell services
+have no effects. Initial track/head/index/map/type/actor/global records remain
+supplied. Type default/read associations are inspection only: +0xB59 Accelerates
+(default 1, owned Rhino false); +0xAA0 IsTrain (default 0, owned Rhino key absent).
+Crusher is separately +0xAF3. Full preparation/Process, actual Unit Mark/occupation,
+finalized shared-map association, stored ramp/body/drawing/runtime/startup/frame
+integration remain open.
+
+Counts: **14,489 actual Foot/Object setters, 9,961 SetHeight/map-floor/Cell-floor
+calls, 23,585 transforms, 4,528 interpolations, 43,068 FTOL calls, 18,112 coordinate
+lookups, 1,066 word lookups, 101,050 selected actor stores and 1,672 supplied Mark
+calls**. There are 4,983 active speed calls. Return/ESP/callee-saved/caller-tail,
+code/dispatch/input/table identity, instruction and write allowlists, whole arenas
+and selected ordered stores/services match. Thirteen native safety refusals stay
+separate from original parity. Arbitrary aliases/mutable services, full memory
+read order and every native internal write are not proved.
+
+Current receipts: `private/map-depth-1006/ground-drive-advance-v2/`. Earlier v1
+retains historical development/source identity. Both builds, **725 Python tests,
+51 normal / 50 sanitizer CTests**, source/diff/link/AST audits pass. Inventory:
+**90 replay sets / 4,150 source entries**, recursively 4,416 checked. **88 prior
+sets retain unchanged source/runner/input/expectation identities without
+reexecution.** Closing audit: `private/map-depth-1006/ground-advance-closing-audit.py`
+and JSON; 903 source candidates. Native arm64 application retains SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`.
+Earlier actual SDL evidence remains applicable to that unchanged runtime; no new
+SDL capture, terrain-aware gameplay or frame fidelity is claimed.
+
+Fresh CLI/original/native: **15.631 / 14.138 / 0.111 s**. Normal replay CLI/native:
+**1.499 / 0.081 s**; sanitizer **3.858 / 1.497 s**. Boundary build **10.948 s**,
+test-command **0.959 s** (CTest 0.15), Python unittest **2.440 s** (unittest 0.371),
+sanitizer build **8.208 s**, sanitizer CTest **2.784 s** (CTest 2.56). Initial builds,
+failed-attempt/full inherited work time are unavailable; the closing interval since
+`c23e2c5` includes idle/other time and is not a work-time measurement. No workers,
+caching infrastructure or new dependency introduced.
+
+Initial execution allowlists stopped at two real children, subsequently inspected:
+country speed factor and Facing timer. The first native run rejected an invented
+nonnegative-accumulator guard; signed behavior was restored. A temporary branch
+hypothesis called +0xAA0 Crusher; exact IsTrain association rejected it before
+new expectations were accepted, and the speculative branch was removed. Final
+fresh execution/replays pass. No failed expectation accepted, original instruction
+patched or gameplay repair required.
+
+Both supplied engines rehash equal, 4,485,392 bytes / e6418111... . Embedded 1.08,
+supplied 1.006 lineage and reported no-CD modifications remain distinct; pristine
+authenticity is unverified. No new Windows action/transfer/download/source-install/
+disc/system change, upstream/header/generated/lifted code or extracted table
+incorporation. Runtime executable reads/prepared formats are unchanged; simulation
+remains SDL-free. Only Apple Silicon macOS is tested.
+
+Build/run/test and oracle commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Next join the complete bounded Process/preparation
+caller, stored ramps/body pose and finalized shared Cells to complete drawing,
+then adapt runtime and perform actual SDL terrain crossing / parked `(51,72)`,
+elevation 4 acceptance. General pathfinding, combat, economy, AI, campaigns,
+multiplayer, audio, original saves and Yuri's Revenge remain later work.
+
+# Historical checkpoints
+
 # Handoff — Drive location and floor-height placement
 
 After `1ce16a6`, [GROUND_MOVEMENT_PLACEMENT_1006.md](GROUND_MOVEMENT_PLACEMENT_1006.md)

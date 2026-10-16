@@ -1,5 +1,11 @@
 # Drive location and ground-height placement
 
+Follow-up: [complete committed Advance](GROUND_DRIVE_ADVANCE_1006.md) establishes
+that `0x4A2054..0x4A2112` is reached at track completion. Its legacy helper name
+`placeDriveResidualGround` must not be read as regular fractional interpolation:
+that separate path updates location without SetHeight. The scoped evidence below
+retains its original boundary; the later note verifies the complete parent domain.
+
 After `1ce16a6`, **1,108 fresh exact-engine comparisons** and normal/ASan/UBSan
 replays verify complete Foot/Object SetLocation and two aligned placement blocks
 inside Drive Advance. Actual relative-height/map/Cell/floor children execute.

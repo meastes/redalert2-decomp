@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/GROUND_DRIVE_ADVANCE_1006.md. Complete committed ordinary Advance
+with actual Foot/Object/map/floor/speed/Facing/transform/interpolation matches 514
+fresh sequences / 10,866 complete calls and both replays. Preserve committed Z=0
+then height, fractional location without SetHeight, four ordered identity lookups,
+word Cell comparisons and signed wrapped accumulator/arrival credit. Domain is
+queue=-1, Accelerates=0, IsTrain=0, empty nonbridge/no-overlay Cells and supplied
+Mark/occupation/notification effects. +0xAA0 is IsTrain, not Crusher (+0xAF3).
+Type defaults/INI association are inspection only. Helper unwired; actual Process/
+preparation, finalized shared Cells and stored ramp/body/world/runtime join remain
+open before actual SDL crossing/parked-cliff promotion. No workers or new binary
+reads; old placement scopes and flat runtime guards remain intact.
+
 Also read docs/GROUND_MOVEMENT_PLACEMENT_1006.md. Complete Foot/Object setters
 and only two aligned Advance placement blocks match 1,108 fresh results/both
 replays. Preserve signed divide then word Cell equality, marked-byte suppression/
