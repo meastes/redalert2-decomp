@@ -1,5 +1,15 @@
 # Public reference workflow
 
+[Owned Process and shared world drawing](OWNED_UNIT_WORLD_1006.md) tests the
+existing ownership hypothesis through live Cells, membership, House, floor and
+fallback state across Process -> two complete draws -> Process. The retained
+recomp `eebcf725...` voxel notes and YRpp `b22f1860...` cache/Next declarations
+remain leads; exact base execution determines this join. Retained license limits
+were rechecked: recomp MIT excludes original/lifted output and retains stale
+The Movies wording; no YRpp license file found. No upstream/header/generated/
+lifted code, original table or dependency incorporated. Native cloning, SDL
+selection/control and frame scheduling remain host policies.
+
 [Shared complete ground drawing](SHARED_GROUND_WORLD_1006.md) extends the existing
 recomp `eebcf725...` `docs/voxels.md` and YRpp `b22f1860...` TechnoClass ownership
 hypothesis through the shadow index and persistent world planes. Exact base

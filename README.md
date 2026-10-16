@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+[Owned movement and two-Unit drawing](docs/OWNED_UNIT_WORLD_1006.md) connects the
+live mutable map, resident membership and Process to both tanks' complete drawing.
+Try `./build.command` then `./run.command --resident-demo`: select the mover and
+press G, or right-click the parked tank to test occupied-target refusal. Selecting
+the parked tank is inspection only and clears mover command selection. Q/E turns
+the mover's body, A/D its turret, S stops after its active track, and R resets.
+Direct routing, picking, clearance, camera and frame scheduling remain host
+policies. Base RA2 and Yuri's Revenge remain incomplete. The handoff records the
+joint original-routine proof, native/SDL checks and remaining supplied behavior.
+
+Earlier progress entries below describe their checkpoint states.
+
 [Shared posed world drawing](docs/SHARED_GROUND_WORLD_1006.md) extends explicit
 actor/type/global ownership through complete body/turret/barrel and world/shadow
 pixels on prepared Cells. The helper remains unwired pending the live owned

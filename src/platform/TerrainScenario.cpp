@@ -28,7 +28,7 @@ std::optional<Position> terrainPick(const GameAssets& assets,const Renderer& ren
         if(distance<nearest){nearest=distance;result=Position{c.x+.5,c.y+.5};}}
     return result;
 }
-Simulation terrainSimulation(const GameAssets& assets,Position at,int heading){
+static Simulation terrainSimulationImpl(const GameAssets& assets,Position at,int heading,bool resident){
     if(!assets.preparedTerrain)throw std::invalid_argument("Prepare terrain before creating its Unit");
     const auto* cell=assets.cell(int(at.x),int(at.y));if(!cell)throw std::invalid_argument("Terrain Unit outside prepared map");
     Simulation sim(at,cell->z,assets.rot,assets.speed,assets.driveData,assets.passive);sim.drive.body.setCurrent(std::uint16_t(heading),0);
@@ -46,8 +46,24 @@ Simulation terrainSimulation(const GameAssets& assets,Position at,int heading){
     (void)readUnitMovementRestriction(rules,"HTNK");
     if(!rules.section("HTNK").contains("crusher"))throw std::invalid_argument("Terrain admission requires explicit HTNK Crusher input");
     auto context=std::make_unique<TerrainUnitContext>(std::move(owned),std::move(services),initial);
-    context->enableAdmission({rules.boolean("HTNK","Crusher"),0,0});
+    if(resident){
+        GroundDriveProcessState parked;parked.movement.actor.position=cellCenter(90,101);
+        parked.movement.reached5a0=1;parked.movement.body.setRate(assets.rot);
+        parked.movement.body.setCurrent(16384,0);
+        UnitDiscoveryActor discovery;discovery.owner=0;discovery.mission98=2;
+        discovery.queuedA0=-1;discovery.queuedA4=255;
+        Facing turret;turret.setRate(assets.rot);turret.setCurrent(32768,0);
+        context->bindParked(parked,{},discovery,{},turret);
+        auto& p=*context->parked;const auto& services=p.services;
+        setActorRelativeHeight(p.state.movement.actor,0,416,services.advance.ground);
+        unlimboDriveRamp(p.state.ramps,[&]{(void)services.cell(p.state.movement.actor.position);
+            return services.cell(p.state.movement.actor.position).ramp;},0,0);
+        services.advance.ground.mark(1);
+    }
+    context->enableAdmission({rules.boolean("HTNK","Crusher"),0,0,resident});
     sim.enableGround(std::move(context));
     return sim;
 }
+Simulation terrainSimulation(const GameAssets& assets,Position at,int heading){return terrainSimulationImpl(assets,at,heading,false);}
+Simulation residentTerrainSimulation(const GameAssets& assets){return terrainSimulationImpl(assets,{86.5,101.5},16384,true);}
 }

@@ -1,5 +1,20 @@
 # Red Alert 2 native reconstruction
 
+Read docs/OWNED_UNIT_WORLD_1006.md and the opening handoff before continuing.
+OwnedUnitDrawingMap borrows actual mutable Cells, floors and membership fallback;
+binding makes no queries. Keep actor references explicit across platform/render,
+distinct resources/registry IDs/staging bytes, shared type indexes/global pool,
+independent parked turret and preview/renderer isolation. Mutable-owner telemetry
+observes consumer queries, never warms floor/fallback in advance. The opt-in
+resident demo has one mover and one inspection-only parked Unit. Parked selection
+clears mover selection; RMB/G/Q/E/A/D/S must not command mover0 while parked1 is
+selected. Initial records, named services, direct routing/clearance/picking/camera/
+layer scheduling remain supplied. Preserve unsupported moving residents/nonzero
+Advance/scatter refusals and original old-location/eligibility/occupation/Next/
+buffer/ramp/height/cache order. Current proof/replays/SDL acceptance are recorded
+in HANDOFF. Earlier unwired statements below describe historical checkpoints.
+No workers or runtime executable-read expansion; base RA2 then YR remain incomplete.
+
 Read docs/SHARED_GROUND_WORLD_1006.md. Explicit actor/type/global owners now use
 the same complete posed ground root, including all four type indexes and shared
 world/shadow/pool state. The original fixture uses two distinct actor/Drive
