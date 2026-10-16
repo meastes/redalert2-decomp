@@ -1,5 +1,10 @@
 # Native prepared terrain, movement and Unit drawing
 
+Current source-inventory proof refresh is `terrain-runtime-map-v4`, recorded in
+[UNIT_OCCUPATION_1006.md](UNIT_OCCUPATION_1006.md). Selected outputs/inputs are
+unchanged from v3; fresh original and both replays pass. The delivery evidence
+below retains its original v3 date and scope.
+
 The opt-in terrain prototype joins original-file map preparation, ordinary Drive
 Process and live body/turret/barrel/shadow/depth drawing. It runs natively on Apple
 Silicon macOS. This delivers the bounded level crossing, ramp movement and parked

@@ -8,6 +8,11 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit occupation recovery](docs/UNIT_OCCUPATION_1006.md) now matches 2,142 fresh
+original sequences / 9,060 calls, including actual floor queries, signed threshold
+wrapping and asymmetric elevated-field marking. Both replays pass. The helper is
+unwired; complete Unit Mark/membership remains next before movement integration.
+
 Historical checkpoint notes below retain their scope at the time of recovery.
 
 

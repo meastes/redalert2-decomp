@@ -8,6 +8,12 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit occupation recovery](UNIT_OCCUPATION_1006.md) verifies complete mark/unmark
+with actual map/floor children: 2,142 fresh sequences / 9,060 compared calls and
+both replays. Preserve saved Cell identity, delayed Z/threshold/flag reads, signed
+wrapping, asymmetric bridge gate and repeated logical dword assignments. The helper
+is unwired; Object/Techno/Foot Mark and membership remain separate dependencies.
+
 Historical checkpoint notes below retain their scope at the time of recovery.
 
 

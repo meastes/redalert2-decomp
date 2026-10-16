@@ -1,3 +1,85 @@
+# Handoff — Unit occupation recovery checkpoint
+
+After `1b382a2`, [UNIT_OCCUPATION_1006.md](UNIT_OCCUPATION_1006.md) recovers
+complete Unit occupation mark/unmark with actual coordinate lookup/map-floor/
+Cell-floor/FTOL children: **2,142 fresh sequences / 9,060 compared calls**, normal
+and ASan/UBSan replays pass. Initial map/Cell/global/occupation records and threshold
+remain supplied. The helper is unwired; complete native base RA2, then YR, remain
+incomplete. This is local routine evidence, not independent acceptance or whole
+frame fidelity. No workers or new runtime executable reads.
+
+Preserve saved Cell identity before floor; post-floor Z/threshold/flag reads;
+signed wrapped floor+threshold; mark-only bit-0x100 bridge gate; and repeated
+logical dword assignments preserving all other bits. Unmark intentionally lacks
+that bridge test. There are no reference counts. Forty-eight sequences use
+explicit diagnostic supplied input mutations at floor boundaries, not gameplay
+observations. The actual original stores are audited as four-byte aligned writes;
+native tracing covers logical assignments, not machine-store width/order.
+
+Current occupation proof: `private/map-depth-1006/unit-occupation-v2/`. V1 remains
+historical before the stricter region-wide width check, with unchanged commands/
+results/labels. Including 63 original boundary discovery calls, the fixture audits
+9,123 complete roots/map/floor/occupation calls, 17,782 FTOL entries, 1,454 elevated
+mark / 2,845 elevated unmark stores and 768 separately supplied diagnostic scalar
+writes. Six entered ranges / 458 instructions execute from eight inspected
+ranges / 506 instructions. All 21 ramps, boundary/wrap/asymmetry, fallback/alias,
+upper bits/repeated writes, warm lazy state and four native FP modes are covered.
+Ten native malformed/domain refusals are safety checks, not original error parity.
+
+Actual SDL terrain regression still passes: 78-update level crossing, 44-update
+ramp (29 tilted / one lag / 23 positive-height samples), parked cliff derived
+Z416/depth-52/153 visible/886 rejected pixels. Private SDL output:
+`private/map-depth-1006/unit-occupation-sdl/`. The unchanged arm64 app hash remains
+`61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+No new occupation gameplay claim follows from that native regression.
+
+CMake and the broad source inventory changed, so the selected runtime projection
+has fresh `private/map-depth-1006/terrain-runtime-map-v4/` evidence and both
+replays: all 13,515 selected Cells / 255 input slices retain v3 outputs/inputs.
+The first refresh used the older `private/game` directory, lacking patched prepared
+ramp data, and failed before original execution; corrected to the existing
+`private/official-1006-probe`. No failed output accepted or instruction patched.
+
+Both full builds, **768 Python tests, 54 normal / 53 sanitizer CTests**, source/
+privacy/AST/link/diff audits pass. Closing audit:
+`private/map-depth-1006/unit-occupation-closing-audit.py` / JSON. Current inventory
+**102 replay records / 6,430 source entries**, recursively 6,696 checked;
+**98 prior records unchanged without reexecution**. Python AST count450;
+local-link/source-candidate counts are recorded by the final private audit.
+
+Measured build **10.604 s**, sanitizer build **13.778 s**, test-command **2.373 s**,
+Python wall **2.305 s** (unittest0.758), sanitizer CTest wall **6.176 s**. Fresh
+occupation CLI/original/native **6.371 / 5.284 / 0.187 s**; normal replay
+**0.978 / 0.162 s**, sanitizer **7.165 / 5.854 s**. Runtime refresh original
+**13.808 s**, CLI **21.165 s**, normal replay CLI **3.457 s**, sanitizer **11.091 s**
+(the latter two include launcher overhead). Actual SDL **2.980 s**. Independent
+checks ran concurrently; full inherited/research/aggregate failed-attempt delivery
+times are unavailable. Existing benign duplicate-library link warning remains.
+
+Next recover complete ordinary Unit Mark and Unit-specific map/Cell membership
+with required type/foundation/visibility associations. Inspection-only leads:
+Unit +0x11C → Foot0x4C2E60 → Techno0x6C2550 → Object0x5D4160; Foot mode2 skips
+the parent, while accepted other modes query layer and layer2 inserts/removes.
+Earlier Terrain membership proof does not establish those Unit dependencies.
+Then join actual occupation to complete Process on shared prepared Cells and run
+move/stop/turn SDL acceptance. Admission/reservation/mission effects, initial
+actor/type/house/threshold records, host parsing/raw overlay placement/primary TMP,
+routes/clearance/picking/camera and presentation/ownership remain adapters.
+Do not enable bridge/tube/overlay routes from this standalone occupation proof.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses the ramp, R resets, Q/E turns,
+A/D aims, S finishes the committed track and stops. Full fresh/replay commands are
+in the linked note. Only Apple Silicon macOS is tested. General pathfinding,
+combat/economy/AI/campaigns/multiplayer/audio/original saves/YR remain later.
+Both supplied executables still rehash equal at e6418111... / 4,485,392 bytes;
+embedded 1.08, supplied 1.006 lineage and reported no-CD changes remain separate,
+pristine authenticity unverified. No new Windows action/transfer/download,
+source-install/disc/outpost2 write, DRM/system change, upstream code/dependency
+incorporation or publication occurred.
+
+# Historical checkpoints
+
 # Handoff — native prepared terrain movement delivery
 
 After `be14435`, [TERRAIN_RUNTIME_1006.md](TERRAIN_RUNTIME_1006.md) delivers the
