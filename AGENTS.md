@@ -56,6 +56,17 @@ Also read docs/UNIT_BASE_DEPTH_1006.md.
 Also read docs/PREPARED_FOOT_DEPTH_1006.md.
 Also read docs/PREPARED_UNIT_WORLD_1006.md.
 Also read docs/VOXEL_RAMP_SHADOW_1006.md.
+Also read docs/RAMP_GEOMETRY_1006.md.
+
+- RAMP_GEOMETRY_1006.md derives stock height 104 and both shadow tilts through
+  two distinct ten-root numeric chains, actual fixed 256-squared CRT execution
+  and table sqrt/tan/atan, then all 21 shadow matrices: 16,914 fresh native results,
+  four original stock chain pairs / 16,514 original leaf calls, both replays.
+  Preserve full-double arctangent division with float-copy sign, toward-zero and
+  stored values. Separate private tangent data is hash checked; existing formats
+  and runtime binary reads stay unchanged. General CRT/startup order, joined floor
+  consumption, Drive pose/key and actor placement/update remain open. Helper
+  unwired; keep current-ramp-zero guard. No new playable/frame parity claim/workers.
 
 - VOXEL_RAMP_SHADOW_1006.md recovers 21 final shadow matrices for supplied
   axis/diagonal tilt globals: 44 fresh complete initializer calls / 176 native

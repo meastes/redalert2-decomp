@@ -1,3 +1,80 @@
+# Handoff — stock ramp and Cell numeric geometry
+
+October 15, 2026, after `577b407`.
+[RAMP_GEOMETRY_1006.md](RAMP_GEOMETRY_1006.md) derives **height 104** and both
+shadow tilt globals, then initializes all 21 shadow matrices. Two distinct
+original ten-root chains (shadow and Cell) match the same native final values.
+Four differently seeded original chain pairs and 16,514 original table-leaf calls
+supply **16,914 fresh native results**; normal and ASan/UBSan replays pass.
+This is a locally verified recovery checkpoint, not independent acceptance or
+a new playable capability. Full native base RA2 then Yuri's Revenge stay active.
+
+The original executes its actual fixed 256-squared CRT path and table sqrt/tan/
+atan; native uses the exact product for that fixed input, not general `pow`.
+Preserve full-double arctangent division with stored-float sign, original tables,
+stored double intermediates, table sqrt float32 result and toward-zero arithmetic.
+Both numeric chains' separate globals, all three degree products, height/tilts
+and all 252 shadow matrix dwords match. Every table bin with both signs and
+selected truncation/remainder/saturation/underflow boundaries is checked; native
+FP restoration passes. General CRT/startup ordering is outside this proof.
+
+Inspection pins 41 regions / 1,788 instructions, including prior shadow code
+and five bounded CRT regions, not 41 new general routines. Caller/return/ESP/
+callee-saved registers/stack, code/constants/table immutability and allowed writes
+are guarded. The harness audits 16,598 root/leaf calls, 80 numeric global stores
+and 1,008 matrix dword stores. Table leaves use a distinct cdecl audit and x87
+register return observation. CRT flag zero/output storage/53-bit-toward-zero
+entry remain supplied. Fifteen native safety refusals are separate from parity.
+Full read order and native ordered global writes are not compared.
+
+New private tangent artifact: `private/derived/ra2-1006/ramp-geometry-data.bin`,
+16,432 bytes / `2168b23a...`; the exact-source preparation tool and native reader
+pin it. Existing render/raster/direction formats are unchanged. No runtime GAME.EXE
+read expansion, original execution in gameplay, extracted table or upstream/
+header/generated/lifted code tracked. Existing license notices remain unchanged.
+Both supplied engines retain 4,485,392 bytes / e6418111... . Embedded 1.08,
+supplied 1.006 lineage and reported no-CD changes remain separate provenance;
+pristine authenticity is unverified. No Windows/transfer/source-install/system
+action, dependency, worker or cache infrastructure was introduced.
+
+The Cell chain stores its level height at `0x850C40`, the actual Cell floor's
+inspected input. It is distinct from shadow height `0xAF89F8`. This checkpoint
+does not newly execute floor queries after the numeric initializer or verify
+floor-to-actor placement/update. The helper remains unwired and prepared Unit
+drawing **still requires current ramp zero**. Actual Drive current-ramp pose/key,
+relative height and shadow consumers still precede runtime promotion. Do not
+relabel earlier floor/map proofs' supplied initialization as newly joined proof.
+
+Receipts: `private/map-depth-1006/ramp-geometry-v1/`. Both builds, **678 Python
+tests, 47 normal / 46 sanitizer CTests**, source/diff/link/AST checks pass. Source
+audit: 852 candidates. Closing audit retains **76 prior replay sets** with current
+source/runner/input/expectation identities and no reexecution. Total inventory:
+**78 sets / 3,158 source entries**, recursively 3,424 checked entries. Prior actual
+SDL selection/right-click/moving light/clipping/occlusion/culling/bypass/pan/no-trail
+capture remains applicable because the rebuilt application hash is unchanged
+(`b736d742...`). It does not exercise this helper or prove original frames.
+
+Fresh CLI/original/native: **4.073/3.214/0.058 s**. Normal test time **0.50 s**,
+sanitizer **7.23 s** while concurrent checks ran; Python unittest **0.600 s**.
+Exact build durations and full inherited-delivery elapsed are unavailable; builds
+completed successfully. A successful original-only diagnostic precedes the new
+suite. One pilot rejected the wrong callee-clean leaf audit; the corrected
+17-result pilot passes. The range verifier also caught a trailing arctangent NOP;
+the final inspected range ends at its return. No failed expectations were accepted,
+original code patched or gameplay repair needed. The private closing audit records
+the interval since `577b407`, excluding final docs/commit; it is not full work time.
+
+Build/run/test/fresh/replay commands are in the linked recovery note. Existing
+demo: `./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Only Apple Silicon macOS is tested. Next recover the
+complete Drive ramp pose/key wrapper, join actual floor-relative height and shadow
+consumers with prepared Cells, resolve actor placement/update, then promote depth.
+Actual SDL level crossing and parked `(51,72)`, elevation 4 remain acceptance
+scenarios. Full startup/ownership/pathfinding/scheduling/frame parity and complete
+RA2/YR remain unachieved.
+
+# Historical checkpoints
+
 # Handoff — initialized nonflat shadow matrices
 
 October 15, 2026, after `fa9bb28`.

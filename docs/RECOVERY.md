@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Stock ramp/Cell numeric geometry](RAMP_GEOMETRY_1006.md) adds both distinct
+ten-root chains, actual fixed-input CRT power and complete table tan/atan to the
+shadow initializer: 16,914 fresh native results, four original stock chain pairs
+and 16,514 original leaf calls, both replays. Level height is 104; both tilt angles
+and all 21 matrices match. Separate private tangent data is hash checked. General
+CRT/startup ordering, joined floor consumption, Drive/actor/runtime remain open.
+
 [Foot depth on prepared Cells](PREPARED_FOOT_DEPTH_1006.md) adds 67 fresh scenarios /
 6,848 complete depth and gradient queries, 5,132 actual TMP dimension calls and
 53 entered ranges / 4,720 instructions. Actual Foot predicates and Unit base share

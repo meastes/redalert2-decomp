@@ -5,6 +5,7 @@
 #include "assets/UnitTypeMetadata.hpp"
 #include "assets/GameAssets.hpp"
 #include "assets/MovementData.hpp"
+#include "assets/RampGeometryData.hpp"
 #include "render/Lighting.hpp"
 #include "render/MapLighting.hpp"
 #include "render/StaticLight.hpp"
@@ -158,6 +159,8 @@ int main() {
     rejects([]{FramePacer invalid(7);},"speed range validation");
     rejects([]{readDirectionData(Data(Bytes(32)));},"truncated derived angle data rejected");
     rejects([]{readDirectionData(Data(Bytes(16464)));},"derived angle hash mismatch rejected");
+    rejects([]{readRampGeometryData(Data(Bytes(32)));},"truncated ramp geometry data rejected");
+    rejects([]{readRampGeometryData(Data(Bytes(16432)));},"ramp geometry hash mismatch rejected");
     rejects([]{readRenderData(Data(Bytes(32)));},"truncated derived render data rejected");
     rejects([]{readRenderData(Data(Bytes(69944)));},"derived render hash mismatch rejected");
     RenderData syntheticLight;syntheticLight.normals[1]={{0,0,1},{0,0,-1}};syntheticLight.shadeScale=16;
