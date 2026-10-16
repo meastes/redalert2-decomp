@@ -24,4 +24,14 @@ void drawGroundUnitVoxelToWorld(const RasterData&,const RenderData&,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState&,
     const UnitVoxelWorldServices&,const GroundUnitShadowServices&,
     const IndexRemap&,UnitVoxelWorldPlanes);
+
+// Extends the same drawing boundary through the ordinary positive-height shadow
+// branch. Lit body state is still flat/settled; this does not join live movement
+// or its stored-ramp body matrix. Keep the earlier entry point's height guard.
+void drawHeightAwareGroundUnitVoxelToWorld(const RasterData&,const RenderData&,
+    const std::array<const VoxelModel*,3>&,const std::array<const Animation*,3>&,
+    const VoxelPalette&,const UnitVoxelDrawInputs&,bool disableLitCache,
+    bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState&,
+    const UnitVoxelWorldServices&,const GroundUnitShadowServices&,
+    const IndexRemap&,UnitVoxelWorldPlanes);
 }

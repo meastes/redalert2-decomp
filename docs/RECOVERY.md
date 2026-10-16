@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[GROUND_UNIT_HEIGHT_1006.md](GROUND_UNIT_HEIGHT_1006.md) verifies the positive/
+nonpositive relative-height shadow caller through complete prepared-map drawing:
+96 fresh results / 52 complete draws, 48 positive branches, 300 actual height
+queries and separately queried stencil/world points. Only stencil Y increments.
+Current v2 asserts actual boundary heights; v1 retains its mistaken synthetic
+boundary inputs and historical identity. Earlier ground drawing has fresh v2
+proof with unchanged commands/results/labels. Both helpers remain unwired; lit
+state is still supplied flat/settled. Complete live stored-ramp body/turret/barrel
+drawing, runtime and actual SDL crossing/parked-cliff acceptance remain required.
+
 [Prepared-map movement and pose](PREPARED_DRIVE_STATE_1006.md) adds 84 fresh
 results / 6,652 complete Process ticks and 13,304 body/shadow poses, with actual
 SetHeight/Unlimbo and finalized shared Cells. It verifies 96 stored/current-Cell
