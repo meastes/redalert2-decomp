@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Stationary Unit admission now joins complete Process](docs/GROUND_DRIVE_RESIDENT_PROCESS_1006.md):
+137 fresh results / 1,192 original ticks, with both replays. A separate native
+entry preserves the original occupied-Unit retry behavior. It remains unwired;
+shared resident membership and drawing/selection still precede a playable
+two-Unit scenario. The existing one-Unit terrain demo passes unchanged.
+
 [Terrain admission is enabled in the native demo](docs/RUNTIME_ADMISSION_1006.md).
 Actual Unit entry decisions now share the mutable map and live membership;
 the stock zero-speed target (74,41) is refused through SDL right-click input.

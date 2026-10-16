@@ -13,7 +13,7 @@ struct GroundDriveGateVectors {
     ra2::MovementGateWorld world;
     std::vector<int> slots;
     template<class... T> static void event(T... args){((std::cout<<args<<' '),...);}
-    explicit GroundDriveGateVectors(std::istream& in){
+    explicit GroundDriveGateVectors(std::istream& in,bool stationaryUnits=false){
         for(auto& n:header)in>>n;
         for(auto& [index,mask]:houses){std::uint64_t n=0;in>>index>>n;if(n>0xffffffffu)throw std::invalid_argument("Gate House mask outside domain");mask=std::uint32_t(n);}
         for(auto& row:objects)for(auto& n:row)in>>n;
@@ -29,7 +29,7 @@ struct GroundDriveGateVectors {
         world.objects[0].mission.mission98=2;
         for(int i=1;i<5;++i){
             const auto& r=objects[std::size_t(i-1)];
-            if((r[0]!=6&&r[0]!=36)||!id(r[1])||r[2]<-1||r[2]>2||
+            if((r[0]!=6&&r[0]!=36&&!(stationaryUnits&&r[0]==1))||!id(r[1])||r[2]<-1||r[2]>2||
                !byte(r[3])||!byte(r[6])||!byte(r[7])||!byte(r[8])||
                (r[0]==6&&r[3]&&r[2]==-1))throw std::invalid_argument("Gate object outside domain");
             auto& a=world.objects[i];a.kind=r[0];a.next=r[1];a.owner=r[2];a.gate=std::uint8_t(r[3]);

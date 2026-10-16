@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+Read docs/GROUND_DRIVE_RESIDENT_PROCESS_1006.md. Actual stationary Unit admission
+and both ordinary Process flag-1 result6 retry paths match 137 fresh results /1,192
+ticks and both replays. Preserve first6's lack of early head clear, distinct
+first/second temporary padding sources, retained queue tails and recursive flag0
+empty-queue retry. Both enclosing Process callers actually reach6. Flag0 scatter/
+close-enough and nonzero Advance remain refused. New entry unwired; shared owned
+resident Mark/membership/discovery/occupation/recalculation and drawing/selection/
+SDL acceptance precede playable multi-Unit promotion. No workers/runtime reads.
+
 Read docs/RUNTIME_ADMISSION_1006.md. TerrainScenario now enables actual admission
 on the owned mutable map. Preserve all24 Process queue words between ticks;
 replace only at explicit move/waypoint/stop/body-turn commands. Preview refusals

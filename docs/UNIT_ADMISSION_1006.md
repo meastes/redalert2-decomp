@@ -1,5 +1,9 @@
 # Ordinary Unit admission and actual terrain/resident decisions
 
+The later [stationary Unit/Process proof](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
+executes actual resident admission6 through both ordinary Process callers. The
+new entry is unwired; production shared resident membership/drawing remain open.
+
 [Owned admission/membership](OWNED_UNIT_ADMISSION_1006.md) corrects the earlier
 UnitType+B94 label to **MovementRestrictedTo**, distinct from MovementZone. This
 fixture still supplies -1; its numbers are unchanged. Current standalone proof

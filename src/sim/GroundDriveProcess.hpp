@@ -77,6 +77,11 @@ struct GroundDriveAdmissionServices {
     std::function<int(const GroundDriveCell&,int,int)> check;
     GroundStateStore driveStore;
 };
+// Opaque timer words supplied at the two distinct result-6 load boundaries.
+// They are not the ramp timer padding or evidence of original initialization.
+struct GroundDriveResidentRetry {
+    int firstPadding=0,secondPadding=0;
+};
 // Result-bearing gate and 0/3/7 admission extension. Retained entries after a
 // route sentinel are permitted. IsTrain=0, overlay-free, preparation57a=0,
 // zero retry delay and all earlier ordinary type/actor boundaries remain.
@@ -86,5 +91,15 @@ bool processAdmittedOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData
     int tick,int timerPadding,const GroundDriveProcessServices&,
     const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
     const GroundDriveAdmissionServices&,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+// Extends preparation to allied stationary resident result 6. Both complete
+// Process callers pass preparation flag 1; the recursive retry passes 0 after
+// clearing the queue head. Close-enough/scatter and nonzero Advance admission
+// remain refused. Initial resident associations and Mark effects are separate.
+// This entry is not enabled in the runtime.
+bool processResidentOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }
