@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/DRIVE_BODY_POSE_1006.md. It verifies complete stored-ramp body
+pose/key and stock quaternion/interpolation/rocking children: 3,201 fresh results
+and both replays. Preserve stored body ramps versus shadow current-Cell selection,
+float32 fraction/type stores, original table inverse trig, ordered wrapped key
+writes, float-versus-double threshold and matrix product order. Selected actual
+Unlimbo/Process-prefix writers feed the consumer; full Process/placement/movement
+callers remain open. Helper unwired; join prepared-map drawing before runtime/SDL
+crossing/cliff promotion. New hash-checked pose data remains private; runtime
+executable-read boundary unchanged. No workers or new playable/frame claim.
+
 Read README.md, docs/RECOVERY.md, docs/MOVEMENT.md, docs/TIMING_TARGETING.md,
 docs/CURVES.md, docs/PRESENTATION.md, docs/RASTER.md, docs/COMPOSITION.md,
 docs/SHADOW_COLOR.md, docs/STAGING.md, docs/MAP_LIGHTING.md, docs/STATIC_LIGHT.md,

@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Stored-ramp Drive body pose](docs/DRIVE_BODY_POSE_1006.md) now matches 3,201
+fresh exact-engine results and both replays: initialized quaternions, three-tick
+ramp interpolation, rocking and ordered heading/cache-key decisions. Actual
+Unlimbo/changed-ramp children feed the body consumer in selected cases. The helper
+is unwired; original placement/movement callers and joined terrain-aware gameplay
+remain next. Build/run/test commands and evidence limits are in the linked note.
+
 [Actor height and Drive ramp state](docs/ACTOR_GROUND_STATE_1006.md) now match
 1,696 fresh exact-engine results and both replays. The relative-height setter and
 initial/changed-ramp writers are recovered; complete placement/movement callers

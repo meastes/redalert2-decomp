@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Stored-ramp Drive body pose](DRIVE_BODY_POSE_1006.md) adds 3,201 fresh results
+and both replays: complete pose/key, original stock quaternion setup, interpolation,
+rocking, actual Facing/type/matrix children and selected Unlimbo/Process-prefix
+consumption. Preserve separate body stored ramps versus shadow current-Cell ramp,
+float32 fraction narrowing, table inverse trig and ordered wrapped key stores.
+Helper unwired; actor placement/movement callers, prepared-map complete drawing
+join and actual SDL crossing/cliff acceptance remain next. Earlier checkpoints
+below retain their original scopes.
+
 [Prepared ground Unit/shadow drawing](GROUND_UNIT_WORLD_1006.md) adds 87 fresh
 results / 43 complete draws, actual stock numeric/matrix setup and prepared map
 Cells through floor-relative height, Drive pose/point, four caches/pool, final lit/
