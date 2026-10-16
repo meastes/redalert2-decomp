@@ -50,4 +50,13 @@ struct GroundDriveProcessServices {
 bool processOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
     int tick,int timerPadding,const GroundDriveProcessServices&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+// Result-bearing gate join. A false result waits before Facing, Mark/admission
+// or track commitment. Admission, next-Cell, routes and the other services keep
+// the earlier supplied-success domain. This entry is not wired to the runtime.
+// reserve is unused here; checkGates must be nonnull and may change gate missions
+// and the shared fallback, but must preserve mover/route/terrain records.
+bool processGatedOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }

@@ -1,5 +1,19 @@
 # Red Alert 2 native reconstruction
 
+Read docs/GROUND_DRIVE_GATE_PROCESS_1006.md. Complete ordinary Process/preparation/
+Advance now consumes actual gate results on shared slots/fallback: 297 fresh
+sequences / 13,048 calls and both replays. Preserve false-gate return before
+Facing/Mark/admission/route commitment and the two Process preparation callers;
+2,899 protected-record checks and actual gate mission writes match. Animation
+changes/padding and initial map/actor/type/House/Country associations remain
+supplied. New result-bearing entry unwired; legacy reserve keeps supplied-success
+scope. Admission zero, next-Cell/Mark/occupation/mission/pathfinder services remain
+supplied in this new join. Current gate-process-v2, Process-v3, prepared-state-v4,
+moving-world-v3, membership-drive-v3, runtime-membership-v2 and terrain-map-v16;
+earlier projections unchanged and actual rebuilt SDL baseline passes. Join
+nonzero admission and required ordinary next-Cell705160 with shared production
+membership before runtime/occupied-route expansion. No workers/runtime binary reads.
+
 Also read docs/UNIT_ADMISSION_1006.md. Complete Unit admission 703040 in the
 ordinary overlay-free/zone-1/loading1/unpromoted profile now joins actual Foot
 terrain, registry/map/Drive, House/Mission, kind/cast/weapon/ability and stationary
