@@ -28,7 +28,11 @@ class SharedGroundWorldOracle(MovingUnitWorldOracle):
   super().__init__(*args);self.u.mem_map(SECOND,0x10000)
   self.cache_owners={};self.current_part=None;self.cross_actor_hits=[0,0,0,0]
   self.warm_shortcuts=self.cold_transforms=0
+  self.viewer_house=0x2468
+  self.owner_house=0x2000000
  writes=SharedUnitStagingOracle.writes
+ def bind_draw_associations(self):
+  self.put(self.subject+0xcc,0x2030000);self.put(self.subject+0x1b4,0x2000000)
  def reset_shared(self,seed):
   self.begin_unit(seed);self.seed=seed;self.map_mode=self.contact_mode=0
   self.u.mem_write(TYPE,bytes(0xc00));self.u.mem_write(SECOND,bytes(0x10000))
@@ -76,7 +80,9 @@ class SharedGroundWorldOracle(MovingUnitWorldOracle):
    if a==0x6ffbd2:self.warm_shortcuts+=1
    if a==0x6ffbf8:self.cold_transforms+=1
    if a==0x6d8ce0:
-    assert ecx==self.subject and words(u,sp+4,1)==[0x2468];ret(u,4,1);return
+    assert ecx==self.subject and words(u,sp+4,1)==[self.viewer_house];ret(u,4,1);return
+   if a==0x4f52b0:
+    assert ecx==self.owner_house;ret(u,0,0);return
    if a==0x4a0050:
     interface,self.body_out,self.body_key=words(u,sp+4,3)
     assert interface==DRIVES[self.identity]+4 and self.body_return is None
@@ -120,7 +126,7 @@ class SharedGroundWorldOracle(MovingUnitWorldOracle):
   self.identity=id;self.subject=SUBJECTS[id];self.map_events=[]
   self.height_scale=struct.unpack('<d',struct.pack('<Q',scale))[0]
   self.u.mem_write(0xabe490,struct.pack('<d',self.height_scale));self.put(0xa40d2c,tick)
-  self.contact_mode=contact;self.put(self.subject+0xcc,0x2030000);self.put(self.subject+0x1b4,0x2000000)
+  self.contact_mode=contact;self.bind_draw_associations()
   self.put(self.subject+0x494,contact);self.put(0x2030000,0x2030100 if contact else 0)
   self.put(self.subject+0x430,frame);self.put(0x839a58,gate)
   for off,val in ((0xb48,self.no_shadow),(0xb5b,self.disable_shadow),(0xb5a,disabled)):self.u.mem_write(TYPE+off,bytes([val]))

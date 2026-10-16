@@ -5,6 +5,7 @@
 #include "assets/PreparedUnitAdmission.hpp"
 #include "render/Redraw.hpp"
 #include "sim/GroundDriveContext.hpp"
+#include <optional>
 namespace ra2 {
 // One native mover and optional parked Unit on shared private prepared Cells.
 // Initial actor/House/visibility and command policies are host inputs. No
@@ -19,6 +20,10 @@ public:
         UnitMarkState marking;
         UnitDiscoveryActor discovery;
         GroundDriveProcessServices services;
+        // Explicit supplied association, independent of the body Facing.
+        // Movement-only callers may omit it; drawing must require it.
+        std::optional<Facing> turret;
+        const Facing& drawingTurret()const;
     };
     std::shared_ptr<MutableUnitMap> map;
     std::unique_ptr<PreparedUnitMembership> unit;
@@ -36,7 +41,8 @@ public:
     // Explicit supplied records; caller performs verified height/ramp/Mark
     // initialization. This does not enable a second runtime-controlled Unit.
     void bindParked(const GroundDriveProcessState&,const UnitMarkState&,
-        const UnitDiscoveryActor&,const GroundStateStore& actorStore={});
+        const UnitDiscoveryActor&,const GroundStateStore& actorStore={},
+        std::optional<Facing> turret=std::nullopt);
     void enableAdmission(PreparedUnitAdmissionInputs={},const PreparedUnitMembership::Query& = {},
         const PreparedUnitAdmission::Decision& = {},const GroundStateStore& driveStore={});
     bool process(const DriveData&,int speed,int tick,int padding,

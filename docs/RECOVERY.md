@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[OWNED_UNIT_WORLD_1006.md](OWNED_UNIT_WORLD_1006.md) wires production mutable
+Cells, resident membership and complete ordinary Process to interleaved complete
+posed drawing for both Units. The same original guest retains both actor
+identities, shared lists/House/floors/fallback and type/global caches across
+Process, draws and later ticks. The opt-in resident demo draws both tanks and
+supports mover commands plus parked inspection selection. Initial associations,
+named services, direct routing/clearance, picking, camera and scheduling remain
+supplied. Current receipts, actual coverage, native/SDL checks and limitations are
+in HANDOFF; earlier unwired statements below describe historical checkpoints.
+
 [SHARED_GROUND_WORLD_1006.md](SHARED_GROUND_WORLD_1006.md) joins two original
 actor/Drive addresses to shared prepared Cells, four type indexes, staging/pool
 and complete posed world/shadow drawing. Initial pose/Z records remain supplied;

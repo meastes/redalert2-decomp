@@ -248,12 +248,26 @@ void Renderer::drawVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bo
     vehicle(sim,at,clip);
     if(shadows)vehicleShadow(voxelBodyMatrix(assets_.rasterData,body),sim,useShadowCache,at,clip);
 }
-void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bool shadows,bool useShadowCache,bool useVoxelCache) {
+void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bool shadows,bool useShadowCache,bool useVoxelCache,
+    OwnedUnitDrawScene* scene,const OwnedUnitDrawActor* owned) {
     ++unitCallerCalls;
-    OrdinaryUnitDrawInputs actor;actor.actor=0;
-    actor.coordinates=sim.coordinates();actor.extraLight=extraUnitLight_;
+    const auto* live=owned?&owned->state:sim.groundState();
+    const auto& bodyFacing=owned?live->movement.body:sim.drive.body;
+    const auto& turretFacing=owned?owned->turret:sim.drive.turret;
+    auto& resource=owned?ownedActors_.at(owned->id).resource:unitResource_;
+    auto& indexes=owned?ownedType_.lit.parts:unitWorld_.unit.indexes;
+    auto& shadowIndex=owned?ownedType_.shadow:unitWorld_.shadow;
+    const auto floor=[&](Coord p){return scene?scene->map.floor(p):terrainView_->floor(p);};
+    const auto coordinate=[&](Coord p)->const MapCellInput&{
+        const auto& cell=scene?scene->map.coordinate(p):terrainView_->coordinate(p);
+        if(owned)lastUnitCellRamp=cell.slope;return cell;
+    };
+    const auto attribute=[&](MapInputPosition p)->const MapCellAttributes&{return scene?scene->map.cell(p):terrainView_->cell(p);};
+    const auto relative=[&](Coord p){return scene?scene->map.relative(p):terrainView_->relative(p);};
+    OrdinaryUnitDrawInputs actor;actor.actor=owned?owned->id:0;
+    actor.coordinates=owned?live->movement.actor.position:sim.coordinates();actor.extraLight=extraUnitLight_;
     UnitVoxelDrawInputs input;
-    input.bodyHeading=sim.drive.body.current(sim.tick);input.turretHeading=sim.drive.turret.current(sim.tick);
+    input.bodyHeading=bodyFacing.current(sim.tick);input.turretHeading=turretFacing.current(sim.tick);
     // Recovered stock FireAngle=8 settles at 14336. Placement timing and actor
     // construction remain supplied; the prototype starts in the settled state.
     input.barrelHeading=14336;input.camera=voxelCameraMatrix(assets_.rasterData);
@@ -297,14 +311,14 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
         const int body=bodyVoxelKey(input.keyGate?voxelHeading(input.bodyHeading):-1,0),turret=turretVoxelKey(body,input.turretHeading,0);
         for(std::size_t part=0;part<3;++part){
             const int key=part?turret:body;
-            if(assets_.disableVoxelCache||!useVoxelCache||!contains(unitWorld_.unit.indexes[part],key))++voxelBuilds;else ++voxelHits;
+            if(assets_.disableVoxelCache||!useVoxelCache||!contains(indexes[part],key))++voxelBuilds;else ++voxelHits;
         }
     };
     // Instrumentation observes immutable staging/planes on a scratch surface.
     // It neither supplies nor changes the actual recovered final-world draw.
     w.surface=[&](const UnitSurfaceRequest& r){
         lastUnitDepth=r.depth;lastUnitGradient=r.gradient;
-        auto scratch=colors_;const auto& pixels=unitWorld_.unit.image.pixels;
+        auto scratch=colors_;const auto& pixels=owned?ownedStage_.image.pixels:unitWorld_.unit.image.pixels;
         const auto stats=r.gradient==0?blitUnitTopGradient(pixels,256,256,r.source,{r.destination.x,r.destination.y},r.clip,r.depth,r.brightness,
             unitConverter().shades,renderWidth_,renderHeight_,scratch,depth_,alpha_):
             blitUnit(pixels,256,256,r.source,{r.destination.x,r.destination.y},r.clip,r.depth,r.brightness,
@@ -315,55 +329,63 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
     s.shadow=[&](const UnitVoxelShadowRequest& r){
         beforeShadow=colors_;
         if(!shadows||assets_.noShadow)return;
-        if(assets_.disableShadowCache||!useShadowCache||r.key==-1||!contains(unitWorld_.shadow,r.key))++shadowBuilds;else ++shadowHits;
+        if(assets_.disableShadowCache||!useShadowCache||r.key==-1||!contains(shadowIndex,r.key))++shadowBuilds;else ++shadowHits;
     };
     if(terrainView_){
-        const auto* live=sim.groundState();if(!live)throw std::runtime_error("Prepared drawing requires live ground movement state");
+        if(!live)throw std::runtime_error("Prepared drawing requires live ground movement state");
         const auto& map=*assets_.preparedTerrain;
-        lastUnitAbsoluteZ=actor.coordinates.z;lastUnitRelativeHeight=terrainView_->relative(actor.coordinates);
-        lastUnitStoredRamp=live->ramps.current;lastUnitCellRamp=terrainView_->coordinate(actor.coordinates).slope;
-        c.groundHeight=[&](Coord p){return terrainView_->floor(p);};
-        c.coordinateCell=[&](Coord p){return UnitDrawCell{0,terrainView_->coordinate(p).flags};};
+        lastUnitAbsoluteZ=actor.coordinates.z;lastUnitStoredRamp=live->ramps.current;
+        // On the mutable owner, telemetry observes actual consumer queries.
+        // It must not warm lazy floor/fallback state before the recovered draw.
+        if(!owned){lastUnitRelativeHeight=relative(actor.coordinates);lastUnitCellRamp=coordinate(actor.coordinates).slope;}
+        c.groundHeight=[&](Coord p){return floor(p);};
+        c.coordinateCell=[&](Coord p){return UnitDrawCell{0,coordinate(p).flags};};
         // Preserve canonical prepared-record identity, including the fallback.
         std::map<const MapCellAttributes*,FootDepthCell> views;
         w.map.tileBase=map.theater.depthBases[15];w.map.invalid={-32768,-32768};
-        w.map.cell=[&](UnitLightCell p)->const FootDepthCell*{const auto& cell=terrainView_->cell({p.x,p.y});const auto& v=cell.input;
+        w.map.cell=[&](UnitLightCell p)->const FootDepthCell*{const auto& cell=attribute({p.x,p.y});const auto& v=cell.input;
             auto& out=views[&cell];out={{v.position.x,v.position.y},v.flags,v.tile,v.land,v.tube,v.level};return &out;};
         w.map.cellPredicate=[](const FootDepthCell& cell){return footDepthCellPredicate(cell,0);};
         w.baseDepth=[&]{
-            UnitBaseDepthInputs in;in.location=actor.coordinates;in.facing=sim.drive.body;in.tick=sim.tick;in.heightScale=heightScale_;
+            UnitBaseDepthInputs in;in.location=actor.coordinates;in.facing=bodyFacing;in.tick=sim.tick;in.heightScale=heightScale_;
             UnitBaseDepthWorld binding;binding.tiles=map.tiles;binding.overlays=map.overlays;
-            binding.cell=[&](MapInputPosition p)->const MapCellAttributes&{return terrainView_->cell(p);};
+            binding.cell=[&](MapInputPosition p)->const MapCellAttributes&{return attribute(p);};
             binding.dimensions=[&](int tile,int){if(tile<0||std::size_t(tile)>=map.tiles.size()||!map.tiles[std::size_t(tile)].image)
                 throw std::runtime_error("Prepared drawing needs an available TMP dimension record");};
             return ordinaryUnitBaseDepth(in,binding).depth;
         };
-        s.cell=[&]{(void)terrainView_->coordinate(actor.coordinates);};
+        s.cell=[&]{(void)coordinate(actor.coordinates);};
         GroundUnitBodyServices body;
         body.pose=[&](std::int32_t* key){DriveBodyInputs in;in.ramp=live->ramps;in.tick=sim.tick;
             // Rocking remains zero. Type extent inputs do not contribute at zero
             // rocking; dynamic rocking/physics and their association stay open.
             return driveBodyPose(assets_.rasterData,rampPoseData_,rampMatrices_,rampQuaternions_,in,
-                [&]{return sim.drive.body.current(sim.tick);},key);};
+                [&]{return bodyFacing.current(sim.tick);},key);};
         body.observePart=[&](UnitVoxelPart part,int key,const Matrix&){const auto index=std::size_t(part);
-            if(assets_.disableVoxelCache||!useVoxelCache||key==-1||!contains(unitWorld_.unit.indexes[index],key))++voxelBuilds;else ++voxelHits;};
+            if(assets_.disableVoxelCache||!useVoxelCache||key==-1||!contains(indexes[index],key))++voxelBuilds;else ++voxelHits;};
         GroundUnitShadowServices ground;
         ground.pose=[&](std::int32_t* key){DriveShadowInputs in;in.position=actor.coordinates;in.tick=sim.tick;
             in.slopeStart=live->ramps.start;in.slopeRemaining=live->ramps.remaining;in.slopeDuration=live->ramps.duration;
             return driveShadowPose(assets_.rasterData,rampMatrices_,in,
-                {[&](Coord p){return terrainView_->coordinate(p).slope;},[&]{return sim.drive.body.current(sim.tick);}},key);};
-        ground.relativeHeight=[&]{return terrainView_->relative(actor.coordinates);};
+                {[&](Coord p){return coordinate(p).slope;},[&]{return bodyFacing.current(sim.tick);}},key);};
+        ground.relativeHeight=[&]{const int height=relative(actor.coordinates);if(owned)lastUnitRelativeHeight=height;return height;};
         ground.point=[&]{return PixelPoint{0,heightPixels(heightScale_,ground.relativeHeight())};};
         c.draw=[&](bool voxel,PixelPoint point,PixelRect bounds,int brightness){
             if(!voxel)throw std::runtime_error("Prepared drawing requires ordinary voxel Unit");lastUnitBrightness=brightness;
             auto in=input;in.point=point;in.clip=bounds;in.brightness=brightness;
-            drawPosedGroundUnitVoxelToWorld(assets_.rasterData,assets_.renderData,
+            if(owned)drawSharedPosedGroundUnitVoxelToWorld(assets_.rasterData,assets_.renderData,
+                {&assets_.body.voxels,&assets_.turret.voxels,&assets_.barrel.voxels},
+                {&assets_.body.animation,&assets_.turret.animation,&assets_.barrel.animation},assets_.voxelPalette,in,
+                assets_.disableVoxelCache||!useVoxelCache,assets_.noShadow||!shadows,assets_.disableShadowCache||!useShadowCache,
+                ownedStage_,ownedType_,ownedActors_.at(owned->id).stage,w,body,ground,stagingRemap_,
+                {renderWidth_,renderHeight_,colors_,depth_,alpha_,unitConverter().shades});
+            else drawPosedGroundUnitVoxelToWorld(assets_.rasterData,assets_.renderData,
                 {&assets_.body.voxels,&assets_.turret.voxels,&assets_.barrel.voxels},
                 {&assets_.body.animation,&assets_.turret.animation,&assets_.barrel.animation},assets_.voxelPalette,in,
                 assets_.disableVoxelCache||!useVoxelCache,assets_.noShadow||!shadows,assets_.disableShadowCache||!useShadowCache,
                 unitWorld_,w,body,ground,stagingRemap_,{renderWidth_,renderHeight_,colors_,depth_,alpha_,unitConverter().shades});
         };
-        drawOrdinaryUnitCaller(unitResource_,actor,at,clip,c);
+        drawOrdinaryUnitCaller(resource,actor,at,clip,c);
     }else drawHealthyUnitCallerToWorld(assets_.rasterData,assets_.renderData,
         {&assets_.body.voxels,&assets_.turret.voxels,&assets_.barrel.voxels},
         {&assets_.body.animation,&assets_.turret.animation,&assets_.barrel.animation},assets_.voxelPalette,
@@ -371,21 +393,28 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
         assets_.noShadow||!shadows,assets_.disableShadowCache||!useShadowCache,unitWorld_,services,stagingRemap_,
         {renderWidth_,renderHeight_,colors_,depth_,alpha_,unitConverter().shades});
     if(!beforeShadow.empty())for(std::size_t i=0;i<colors_.size();++i)shadowPixels+=colors_[i]!=beforeShadow[i];
+    if(owned)ownedDraws.push_back({owned->id,actor.coordinates,input.bodyHeading,input.turretHeading,
+        lastUnitDepth,lastUnitRelativeHeight,lastUnitStoredRamp,lastUnitCellRamp});
 }
-void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCache,bool useVoxelCache) {
+void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCache,bool useVoxelCache,OwnedUnitDrawScene* scene) {
     const auto origin=viewportOrigin();
-    const Coord location=sim.coordinates();
     const auto inputs=initialUnitDrawingInputs(0); // Supplied zero upper allocation bits.
     std::vector<TraversalActor> actors;
-    actors.reserve(assets_.scenery.size()+1);
+    actors.reserve(assets_.scenery.size()+(scene?scene->actors.size():1));
     for(std::size_t i=0;i<assets_.scenery.size();++i)
         actors.push_back({TraversalKind::Terrain,2,0,0,0,assets_.sceneryLifecycle.occupation.members.at(int(i)).position});
-    const int unit=int(actors.size());actors.push_back({TraversalKind::Unit,inputs.flags,0,0,0,location});
+    const int firstUnit=int(actors.size());
+    if(scene)for(const auto& actor:scene->actors)
+        actors.push_back({TraversalKind::Unit,inputs.flags,0,0,0,actor.state.movement.actor.position});
+    else actors.push_back({TraversalKind::Unit,inputs.flags,0,0,0,sim.coordinates()});
+    const auto ownedActor=[&](int id)->const OwnedUnitDrawActor*{
+        if(id<firstUnit||std::size_t(id)>=actors.size())throw std::runtime_error("Unexpected dynamic Unit identity");
+        return scene?&scene->actors[std::size_t(id-firstUnit)]:nullptr;
+    };
     const auto& registered=assets_.sceneryLifecycle.objects.layers[2];
     std::vector<int> ground(registered.slots.begin(),registered.slots.begin()+registered.count);
-    // One healthy Unit is attached by the host; original Unit registration and
-    // movement-time layer maintenance remain open. Static Terrain is skipped here.
-    ground.push_back(unit);
+    // Host registration/order; original Unit layer maintenance remains open.
+    for(int id=firstUnit;std::size_t(id)<actors.size();++id)ground.push_back(id);
     std::array<std::span<const int>,5> layers{};layers[2]=ground;
     PixelRect viewport{0,0,renderWidth_,renderHeight_};
     DynamicTraversalContext context;
@@ -396,40 +425,57 @@ void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCach
     DynamicTraversalServices services;
     services.type=[&](int id){return actors.at(id).kind;};
     services.inverse=[](TraversalVector p){
-        // Existing flat input/camera inverse, supplied to the recovered caller.
         return TraversalVector{float((double(p.x)/30+double(p.y)/15)*128),
                                float((double(p.y)/15-double(p.x)/30)*128),0};
     };
     services.coordinates=[&](int id){return actors.at(id).location;};
-    services.footCoordinates=[&](int){
-        ++footQueries;
-        auto head=sim.drive.head;if(head!=Coord{}&&!sim.groundState())head.z+=location.z;
+    services.footCoordinates=[&](int id){
+        ++footQueries;const auto* actor=ownedActor(id);const auto location=actors.at(id).location;
+        auto head=actor?actor->state.movement.head:sim.drive.head;
+        if(head!=Coord{}&&!sim.groundState())head.z+=location.z;
         (void)footSecondaryCoordinates(inputs.secondaryIndex,{},
             {[&]{return driveSecondaryCoordinates(location,head);},[&]{return location;}});
     };
     services.mapRejects=[](int,Coord){return false;}; // Scenario bit 0x1000 is clear.
     services.drawBehind=[](int,PixelPoint,PixelRect&){}; // Actual ordinary Unit type=1 exit.
     services.drawIfVisible=[&](int id,PixelRect& bounds,int force,int third){
-        if(id!=unit||third!=0)throw std::runtime_error("Unexpected healthy dynamic drawing branch");
+        if(third!=0)throw std::runtime_error("Unexpected healthy dynamic drawing branch");
+        const auto* actor=ownedActor(id);const auto location=actors.at(id).location;
         UnitVisibilityServices drawing;
         drawing.coordinates=[&]{return location;};
         drawing.project=[&](Coord p){const auto q=worldPixels(heightScale_,p);
             return std::pair{PixelPoint{q.x-origin.x,q.y-origin.y},true};}; // Host tactical visibility.
-        drawing.draw=[&](PixelPoint at,PixelRect clip){++unitDrawCalls;drawPatchedVehicle(sim,at,clip,shadows,useShadowCache,useVoxelCache);};
-        drawOrdinaryUnitIfVisible(unitDrawState_,bounds,viewport,{0,true,std::uint8_t(force)},inputs.specialState,drawing);
+        drawing.draw=[&](PixelPoint at,PixelRect clip){++unitDrawCalls;
+            drawPatchedVehicle(sim,at,clip,shadows,useShadowCache,useVoxelCache,scene,actor);};
+        auto& state=actor?ownedActors_.at(actor->id).visibility:unitDrawState_;
+        drawOrdinaryUnitIfVisible(state,bounds,viewport,{0,true,std::uint8_t(force)},inputs.specialState,drawing);
     };
     services.drawExtras=[&](int,PixelPoint,PixelRect&){++extrasCalls;}; // Native selection UI follows below.
     drawDynamicLayers(actors,layers,viewport,context,services,[&](int,std::uint8_t value){dynamicClears+=value==0;});
-    unitVisible=actors.at(unit).visible!=0;
+    unitVisible=actors.at(firstUnit).visible!=0;
 }
-void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache,bool useVoxelCache) {
+void Renderer::drawOwned(const Simulation& sim,OwnedUnitDrawScene& scene,bool terrainOcclusion,bool shadows,bool shadowCache,bool voxelCache){
+    if(!terrainView_||assets_.engineDataSource!=PatchedEngineSha||scene.actors.size()!=2||
+       scene.actors[0].id!=0||scene.actors[1].id!=1||&scene.actors[0].state==&scene.actors[1].state||
+       &scene.map.actorState(0)!=&scene.actors[0].state||&scene.map.actorState(1)!=&scene.actors[1].state||
+       scene.selected< -1||scene.selected>1)
+        throw std::invalid_argument("Owned drawing requires distinct mover0/parked1 on prepared base terrain");
+    if(ownedStage_.pool.bytes.empty())ownedStage_.pool.bytes.resize(0x80000);
+    for(const auto& actor:scene.actors)ownedActors_.try_emplace(actor.id);
+    drawScene(sim,terrainOcclusion,shadows,shadowCache,voxelCache,&scene);
+}
+void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,bool shadowCache,bool voxelCache){
+    drawScene(sim,terrainOcclusion,shadows,shadowCache,voxelCache,nullptr);
+}
+void Renderer::drawScene(const Simulation& sim,bool terrainOcclusion,bool shadows,bool useShadowCache,bool useVoxelCache,OwnedUnitDrawScene* scene) {
     if(!valid_||!(camera==previous_)) terrain();colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;terrainRejections=0;
     vehiclePixels=shadowPixels=0;std::fill(vehicleCoverage_.begin(),vehicleCoverage_.end(),0);
-    dynamicClears=footQueries=unitDrawCalls=extrasCalls=0;unitVisible=false;
+    dynamicClears=footQueries=unitDrawCalls=extrasCalls=0;unitVisible=false;ownedDraws.clear();
     unitCallerCalls=unitLightLookups=0;lastUnitBrightness=0;unitRegistry_.count=0;
     if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
-    const auto at=project(sim.position.x,sim.position.y,sim.drawElevation());
-    if(assets_.engineDataSource==PatchedEngineSha)drawDynamic(sim,shadows,useShadowCache,useVoxelCache);
+    auto at=project(sim.position.x,sim.position.y,sim.drawElevation());
+    if(scene&&scene->selected>=0){const auto p=scene->actors[std::size_t(scene->selected)].state.movement.actor.position;at=project(p.x/256.0,p.y/256.0,p.z/104.0);}
+    if(assets_.engineDataSource==PatchedEngineSha)drawDynamic(sim,shadows,useShadowCache,useVoxelCache,scene);
     else{
         // Retain the historical disc integration; patched caller proof is separate.
         const auto p=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});
@@ -448,13 +494,21 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,boo
             put(int(goal.x)+i,int(goal.y));put(int(goal.x),int(goal.y)+i);
         }
     }
-    if(sim.selected) {
+    if(scene?scene->selected>=0:sim.selected) {
         const int r=int(31*camera.zoom),h=int(21*camera.zoom);
         for(int i=0;i<11;++i) for(int sx:{-1,1}) for(int sy:{-1,1}) {
             auto put=[&](int x,int y){if(x>=0&&y>=0&&x<width&&y<height) pixels[std::size_t(y)*width+x]=0xff69f07f;};
             put(int(at.x)+sx*(r-i),int(at.y-8*camera.zoom)+sy*h);put(int(at.x)+sx*r,int(at.y-8*camera.zoom)+sy*(h-i));
         }
     }
+}
+int Renderer::hitOwnedActor(const OwnedUnitDrawScene& scene,double x,double y)const{
+    double distance=1e30;int selected=-1;
+    for(const auto& actor:scene.actors){const auto p=actor.state.movement.actor.position;
+        const auto q=project(p.x/256.0,p.y/256.0,p.z/104.0);
+        const double dx=std::abs(x-q.x),dy=std::abs(y-(q.y-8*camera.zoom));
+        if(dx<36*camera.zoom&&dy<25*camera.zoom&&dx+2*dy<distance){distance=dx+2*dy;selected=actor.id;}}
+    return selected;
 }
 bool Renderer::hitTank(const Simulation& sim,double x,double y) const {auto p=project(sim.position.x,sim.position.y,sim.drawElevation());return std::abs(x-p.x)<36*camera.zoom&&std::abs(y-(p.y-8*camera.zoom))<25*camera.zoom;}
 void Renderer::writePpm(const std::filesystem::path& path) const {

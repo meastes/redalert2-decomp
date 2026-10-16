@@ -17,7 +17,7 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false,resident=false,residentSmoke=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
@@ -31,6 +31,8 @@ Options options(int argc,char** argv) {
         else if(arg=="--crossing-light-smoke-test") {o.crossingDemo=o.crossingSmoke=o.crossingLight=true;o.crossingOutput=value();}
         else if(arg=="--crossing-smoke-test") {o.crossingDemo=o.crossingSmoke=true;o.crossingOutput=value();}
         else if(arg=="--terrain-demo")o.terrain=true;
+        else if(arg=="--resident-demo")o.terrain=o.resident=true;
+        else if(arg=="--resident-smoke-test"){o.terrain=o.resident=o.residentSmoke=true;o.crossingOutput=value();}
         else if(arg=="--parked-cliff-demo")o.terrain=o.parked=true;
         else if(arg=="--terrain-smoke-test"){o.terrain=o.terrainSmoke=o.crossingDemo=o.crossingSmoke=true;o.crossingOutput=value();}
         else if(arg=="--detail") {
@@ -57,6 +59,8 @@ Options options(int argc,char** argv) {
               <<"--terrain-demo enables prepared terrain, height/tilt/depth and a fixed ramp route; select then G.\n"
               <<"--parked-cliff-demo stages the prepared-height Rhino behind the original cliff.\n"
               <<"--terrain-smoke-test PRIVATE_OUTPUT_DIR tests SDL crossing, ramp and parked cliff.\n"
+              <<"--resident-demo stages a mover and an allied inspection-only parked Rhino; select mover then G.\n"
+              <<"--resident-smoke-test PRIVATE_OUTPUT_DIR checks two actors, selection isolation, blocked orders and empty movement.\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
@@ -70,6 +74,7 @@ Options options(int argc,char** argv) {
     if(int(o.smoke)+int(o.timingSmoke)+int(o.crossingSmoke)>1) throw std::runtime_error("Choose one smoke-test mode");
     if(o.crossingDemo&&(o.lightDemo||o.smoke||o.timingSmoke))throw std::runtime_error("Run the crossing scenario separately from other demos/tests");
     if(o.terrain&&(o.smoke||o.timingSmoke||o.lightDemo||o.crossingLight||(o.parked&&o.crossingDemo)))throw std::runtime_error("Run terrain scenarios separately from light/legacy smoke modes");
+    if(o.resident&&(o.parked||o.crossingDemo||o.terrainSmoke||o.map!="mp03t4.map"))throw std::runtime_error("Resident scenario requires the stock mp03t4 map and a separate run");
     if(o.data.empty()) throw std::runtime_error("Supply --data-dir or RA2_DATA_DIR; see README.md for disc import");return o;
 }
 void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=button;e.button.x=x;e.button.y=y;check(SDL_PushEvent(&e));}
@@ -95,8 +100,17 @@ int main(int argc,char** argv) {
         std::optional<ra2::CrossingScenario> crossing;if(o.crossingDemo)crossing.emplace(assets);
         const auto spawn=crossing?std::pair{86,101}:o.terrain?(o.parked?std::pair{51,72}:std::pair{65,26}):assets.spawn();
         std::cout<<"Verified engine data: "<<assets.engineDataSource<<"; initial temperate archive registration\n";
-        auto initial=[&](){if(o.terrain)return ra2::terrainSimulation(assets,{spawn.first+.5,spawn.second+.5},o.parked?49152:crossing?0:16384);return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
+        auto initial=[&](){if(o.resident)return ra2::residentTerrainSimulation(assets);if(o.terrain)return ra2::terrainSimulation(assets,{spawn.first+.5,spawn.second+.5},o.parked?49152:crossing?0:16384);return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
+        int residentSelection=-1;
+        const auto withOwnedScene=[&](auto&& fn){
+            const auto* c=dynamic_cast<const ra2::TerrainUnitContext*>(sim.groundContext());
+            if(!c||!c->parked)throw std::runtime_error("Resident drawing requires its owned actor group");
+            ra2::OwnedUnitDrawingMap map(*c->map,*c->unit);
+            const std::array<ra2::OwnedUnitDrawActor,2> actors{{{0,c->state,sim.drive.turret},{1,c->parked->state,c->parked->drawingTurret()}}};
+            ra2::OwnedUnitDrawScene scene{map,actors,residentSelection};return fn(scene);
+        };
+        const auto draw=[&]{if(o.resident)withOwnedScene([&](auto& scene){view.drawOwned(sim,scene);});else view.draw(sim);};
         if(crossing)crossing->center(view);else if(o.terrain){view.camera.zoom=2;view.center(sim);}
         if(o.crossingLight)view.addLightDemo(ra2::CrossingScenario::lightX,ra2::CrossingScenario::lightY);
         std::unique_ptr<ra2::CrossingRegression> crossingCheck;
@@ -104,9 +118,9 @@ int main(int argc,char** argv) {
         std::unique_ptr<ra2::TerrainRegression> terrainCheck;if(o.terrainSmoke)terrainCheck=std::make_unique<ra2::TerrainRegression>(assets,o.crossingOutput);
         int terrainStage=0,stageFrame=0;std::uint16_t terrainBody=0,terrainTurret=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
-        if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
+        if(!o.render.empty()) {sim.selected=true;if(o.resident)residentSelection=0;draw();view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
-        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | bounded terrain and Rhino prototype",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke||o.crossingSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
+        std::unique_ptr<SDL_Window,decltype(&SDL_DestroyWindow)> window(SDL_CreateWindow("Red Alert 2 Native | bounded terrain and Rhino prototype",Width,Height,SDL_WINDOW_RESIZABLE|((o.smoke||o.timingSmoke||o.crossingSmoke||o.residentSmoke)?SDL_WINDOW_HIDDEN:0)),SDL_DestroyWindow);
         check(bool(window));
         std::unique_ptr<SDL_Renderer,decltype(&SDL_DestroyRenderer)> renderer(SDL_CreateRenderer(window.get(),nullptr),SDL_DestroyRenderer);check(bool(renderer));
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
@@ -120,7 +134,28 @@ int main(int argc,char** argv) {
         bool lightViaEvent=!o.lightDemo;
         bool treeViaEvent=assets.scenery.empty(),propViaEvent=false;
         bool legacyPassed=false,waypointViaEvent=false,curveSeen=false,retargetViaEvent=false,heldCommittedCurve=false;
+        int residentStage=0,residentFrame=0;std::uint16_t residentBody=0,residentTurret=0;
+        std::optional<ra2::Coord> parkedPosition;
+        if(o.resident){const auto* c=dynamic_cast<const ra2::TerrainUnitContext*>(sim.groundContext());
+            parkedPosition=c->parked->state.movement.actor.position;
+            if(o.residentSmoke)std::filesystem::create_directories(o.crossingOutput);
+        }
         while(running) {
+            if(o.residentSmoke){
+                const auto click=[&](ra2::Coord p,Uint8 button){const auto at=view.project(p.x/256.0,p.y/256.0,p.z/104.0);mouse(button,float(at.x),float(at.y));};
+                if(residentStage==0){
+                    if(residentFrame==0)click(*parkedPosition,SDL_BUTTON_LEFT);
+                    if(residentFrame==1){for(auto k:{SDLK_G,SDLK_Q,SDLK_E,SDLK_A,SDLK_D,SDLK_S})key(k);
+                        click(ra2::cellCenter(88,101),SDL_BUTTON_RIGHT);}
+                    if(residentFrame==2)click(sim.coordinates(),SDL_BUTTON_LEFT);
+                    if(residentFrame==3)click(*parkedPosition,SDL_BUTTON_RIGHT);
+                    if(residentFrame==4)key(SDLK_G);
+                    if(residentFrame==6)key(SDLK_S);
+                }else if(residentStage==1&&residentFrame==0){
+                    residentBody=std::uint16_t(sim.drive.body.desired-8192);residentTurret=std::uint16_t(sim.drive.turret.desired+8192);
+                    key(SDLK_Q);key(SDLK_D);
+                }else if(residentStage==2&&residentFrame==0)key(SDLK_G);
+            }
             if(o.crossingSmoke&&terrainStage==0){
                 if(frame==0){auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
                 if(frame==1){auto p=view.project(crossing->destination.x,crossing->destination.y,sim.drawElevation());mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
@@ -179,7 +214,12 @@ int main(int argc,char** argv) {
                 check(SDL_ConvertEventToRenderCoordinates(renderer.get(),&e));
                 if(e.type==SDL_EVENT_QUIT) running=false;
                 else if(e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
-                    if(e.button.button==SDL_BUTTON_LEFT) sim.selected=view.hitTank(sim,e.button.x,e.button.y);
+                    if(e.button.button==SDL_BUTTON_LEFT){
+                        if(o.resident){residentSelection=withOwnedScene([&](auto& scene){return view.hitOwnedActor(scene,e.button.x,e.button.y);});
+                            sim.selected=residentSelection==0;
+                            sim.status=residentSelection==1?"PARKED ALLIED RHINO / INSPECTION ONLY":residentSelection==0?"MOVER RHINO SELECTED":"NO UNIT SELECTED";
+                        }else sim.selected=view.hitTank(sim,e.button.x,e.button.y);
+                    }
                     if(sim.selected&&e.button.button==SDL_BUTTON_RIGHT) {
                         auto p=view.unproject(e.button.x,e.button.y,sim.drawElevation());
                         if(o.terrain){const auto picked=ra2::terrainPick(assets,view,e.button.x,e.button.y);if(!picked){sim.status="NO PREPARED CELL AT CURSOR";continue;}p=*picked;}
@@ -201,17 +241,26 @@ int main(int argc,char** argv) {
                         auto color=assets.playerColors.find(view.playerColor());++color;
                         if(color==assets.playerColors.end())color=assets.playerColors.begin();view.setPlayerColor(color->first);
                     }
-                    else if(k==SDLK_R) {sim=initial();if(crossing)crossing->center(view);else view.center(sim);pacer.reset();}
+                    else if(k==SDLK_R) {sim=initial();residentSelection=-1;if(crossing)crossing->center(view);else view.center(sim);pacer.reset();}
                     else if(k==SDLK_EQUALS||k==SDLK_PLUS) view.camera.zoom=std::min(4.0,view.camera.zoom*1.15);
                     else if(k==SDLK_MINUS) view.camera.zoom=std::max(0.5,view.camera.zoom/1.15);
                     else if(sim.selected) {
-                        if(k==SDLK_G&&o.terrain&&(!crossing||terrainStage>0)&&!o.parked)sim.move(ra2::TerrainRegression::rampExit,clear);
+                        if(k==SDLK_G&&o.resident)sim.move({88.5,101.5},clear);
+                        else if(k==SDLK_G&&o.terrain&&(!crossing||terrainStage>0)&&!o.parked)sim.move(ra2::TerrainRegression::rampExit,clear);
                         else if(k==SDLK_G&&crossing)sim.move(crossing->destination,clear);
                         else if(k==SDLK_Q||k==SDLK_E) sim.turnBody(k==SDLK_Q?-8192:8192);
                         else if(k==SDLK_A||k==SDLK_D) sim.turnTurret(k==SDLK_A?-8192:8192);
                         else if(k==SDLK_S) sim.stop();
                     }
                 }
+            }
+            if(o.residentSmoke&&residentStage==0){
+                if(residentFrame<=1&&(residentSelection!=1||sim.selected||sim.moving||sim.coordinates().x!=22144||
+                    sim.drive.body.desired!=16384||sim.drive.turret.desired!=16384||!sim.drive.route.empty()))
+                    throw std::runtime_error("Parked SDL selection silently commanded the mover");
+                if(residentFrame==2&&(residentSelection!=0||!sim.selected))throw std::runtime_error("Mover SDL selection failed");
+                if(residentFrame==3&&(sim.moving||sim.status!="MOVEMENT REJECTED / NO DETOUR SEARCH"))throw std::runtime_error("SDL occupied-target refusal failed: "+sim.status);
+                if(residentFrame==4&&!sim.moving)throw std::runtime_error("SDL resident empty move failed: "+sim.status);
             }
             if(o.crossingSmoke&&terrainStage==0){
                 if(frame==0&&!sim.selected)throw std::runtime_error("SDL crossing selection event failed");
@@ -255,9 +304,9 @@ int main(int argc,char** argv) {
             view.camera.x+=(keys[SDL_SCANCODE_RIGHT]-keys[SDL_SCANCODE_LEFT])*pan;
             view.camera.y+=(keys[SDL_SCANCODE_DOWN]-keys[SDL_SCANCODE_UP])*pan;
             // Smoke drives the real scheduler with a deterministic late-host clock.
-            const auto milliseconds=(o.smoke||o.crossingSmoke)?std::uint32_t(frame*96):std::uint32_t(now/1000000);
+            const auto milliseconds=(o.smoke||o.crossingSmoke||o.residentSmoke)?std::uint32_t(frame*96):std::uint32_t(now/1000000);
             const auto oldTick=sim.tick;pacer.pause(sim.paused);
-            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&(frame==0||(o.terrainSmoke&&terrainStage>0&&stageFrame==0)));
+            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&(frame==0||(o.terrainSmoke&&terrainStage>0&&stageFrame==0)))&&!(o.residentSmoke&&frame==0);
             if(advanced) {pacer.begin(milliseconds);sim.step();}
             if(o.terrainSmoke)terrainMembership(sim);
             if(o.smoke&&frame==12) pauseViaEvent=sim.paused&&sim.tick==oldTick;
@@ -268,9 +317,17 @@ int main(int argc,char** argv) {
             }
             // Present every update, including uncapped mode. While waiting,
             // refresh the camera/UI at ~16 ms intervals as a host adaptation.
-            if(advanced||o.smoke||o.crossingSmoke||frame==0||now-lastRender>=16000000) {
+            if(advanced||o.smoke||o.crossingSmoke||o.residentSmoke||frame==0||now-lastRender>=16000000) {
                 lastRender=now;
-                view.draw(sim);if(crossingCheck&&terrainStage==0)crossingCheck->sample(sim,view);
+                draw();if(crossingCheck&&terrainStage==0)crossingCheck->sample(sim,view);
+                if(o.residentSmoke){
+                    const auto* c=dynamic_cast<const ra2::TerrainUnitContext*>(sim.groundContext());
+                    if(view.ownedDraws.size()!=2||view.registeredUnits().size()!=2||view.registeredUnits()[0].actor!=0||view.registeredUnits()[1].actor!=1||
+                       c->parked->state.movement.actor.position!=*parkedPosition||c->parked->drawingTurret().desired!=32768)
+                        throw std::runtime_error("SDL resident drawing lost identity, pose or stationary actor");
+                    if(residentStage==0&&residentFrame==1)view.writePpm(o.crossingOutput/"parked-inspection.ppm");
+                    if(residentStage==0&&residentFrame==3)view.writePpm(o.crossingOutput/"occupied-refusal.ppm");
+                }
                 if(terrainCheck&&terrainStage==1)terrainCheck->ramp(sim,view);
                 if(terrainCheck&&terrainStage==2)terrainCheck->cliff(sim,view);
                 check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),Width*4));
@@ -280,7 +337,8 @@ int main(int argc,char** argv) {
                 if(o.smoke&&frame==14)treeViaEvent|=view.sceneryPixels>0&&view.sceneryShadowPixels>0;
                 if(o.smoke&&frame==16)propViaEvent|=view.propPixels>0&&view.propShadowPixels>0;
                 check(SDL_RenderDebugText(renderer.get(),14,12,o.terrain?"RED ALERT 2 NATIVE / PREPARED TERRAIN, LIVE HEIGHT AND RAMP POSE":"RED ALERT 2 NATIVE / RHINO AND SCENERY TRAVERSAL"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,o.terrain?
+                check(SDL_RenderDebugText(renderer.get(),14,29,o.resident?
+                    "Two Rhinos: mover commands / parked inspection only | G moves mover | Routes, picking, camera are host policies":o.terrain?
                     "Terrain demo: select, G crosses ramp, R resets | Direct routes, clearance, picking and camera are host policies":crossing?
                     "CROSSING: select Rhino, G to cross past traffic light, R to reset | Camera, controls and full redraw are host policies":
                     "Recovered ordinary Unit/Terrain traversal | Full actor lifetime, frame scheduling, visibility and UI remain open"));
@@ -291,6 +349,24 @@ int main(int argc,char** argv) {
                 if(view.hasLight())info+=" | L light: "+std::string(view.lightActive()?"ON":"OFF")+(o.detail<2?" [detail gated]":"");
                 check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
                 check(SDL_RenderPresent(renderer.get()));++frame;
+            }
+            if(o.residentSmoke){
+                if(residentStage==0&&residentFrame>6&&!sim.moving){
+                    if(sim.position.x==88.5)throw std::runtime_error("SDL resident active-track stop did not shorten the route");
+                    residentStage=1;residentFrame=-1;
+                }else if(residentStage==1&&residentFrame>=40){
+                    if(sim.moving||sim.drive.body.current(sim.tick)!=residentBody||sim.drive.turret.current(sim.tick)!=residentTurret)
+                        throw std::runtime_error("SDL resident body/turret turns did not settle");
+                    residentStage=2;residentFrame=-1;
+                }else if(residentStage==2&&residentFrame>1&&!sim.moving){
+                    if(sim.position.x!=88.5||sim.position.y!=101.5)throw std::runtime_error("SDL resident empty route did not arrive");
+                    view.writePpm(o.crossingOutput/"empty-arrival.ppm");
+                    std::ofstream report(o.crossingOutput/"resident-summary.json");
+                    report<<"{\n  \"evidence\": \"native SDL injected events; not original gameplay observations\",\n  \"two_distinct_actor_draws_and_registry_ids\": true,\n  \"parked_selection_commands_mover\": false,\n  \"occupied_order_rejected\": true,\n  \"active_track_stop_and_body_turret_turns\": true,\n  \"empty_arrival\": [88.5, 101.5],\n  \"parked_inspection_only\": true\n}\n";
+                    if(!report)throw std::runtime_error("Cannot write resident SDL report");
+                    std::cout<<"SDL resident two-actor drawing/registry, parked inspection/input isolation, occupied-target refusal, active-track stop, body/turret turns and empty movement: PASS\n";running=false;
+                }
+                ++residentFrame;if(frame>220)throw std::runtime_error("SDL resident scenario did not finish");
             }
             if(o.crossingSmoke&&terrainStage==0&&frame>1&&!sim.moving){
                 crossingCheck->finish(sim,view);std::cout<<"SDL crossing selection, right-click order and presentation: PASS\n";

@@ -1,3 +1,120 @@
+# Handoff — owned movement and interleaved two-Unit drawing
+
+After `840ad80`, [OWNED_UNIT_WORLD_1006.md](OWNED_UNIT_WORLD_1006.md) wires the
+production mutable map, actual resident membership and complete ordinary Process
+to both Units' complete posed body/turret/barrel, depth and RGB565 world/shadow
+drawing. **303 fresh results / 210 original Process ticks / 78 complete draws**,
+normal and ASan/UBSan replays pass. The opt-in `--resident-demo` has one mover and
+one allied inspection-only parked Rhino. This is a wired bounded capability;
+complete base RA2, then Yuri's Revenge, remain incomplete. No workers.
+
+`OwnedUnitDrawingMap` borrows the actual movement-owned Cells, lazy floor state
+and membership fallback callback; binding performs no queries. Coordinate and
+attribute roots remain distinct. Explicit actor references cross platform/render
+through `OwnedUnitDrawScene`. Each actor has separate resources, visibility,
+staging bytes and screen-registry identity, with common type indexes/global pool.
+The parked turret has an explicit independent Facing; clone/reclone retains it.
+Renderer telemetry observes actual consumer queries instead of warming mutable
+floor/fallback state before drawing. Immutable renderer preparation and preview
+clones remain independent.
+
+The same existing original graphics guest executes actual shared preparation,
+height/Unlimbo/initial Mark, resident admission and Process, then interleaved
+draws0/1/0 and later Process. Actor addresses remain distinct; no second Uc,
+actor1-as-actor0 execution or final-record transfer substitutes for ownership.
+Snapshots after every initialization, tick and draw compare both supported actor
+states, all24 queue words, Facing/ramp/retry, Mark/Next/discovery/mission, shared
+Cell/list/occupation/visibility/buffers/foundation/House/redraw and lazy floor
+state. Complete drawing retains ordered stores, matrices/keys, normalized shared
+pool/index/staging, ordered query hashes and exact world/shadow pixels. Original
+instructions, immutable inputs, allowed writes, arenas, caller/stack and heap
+boundaries are audited.
+
+Actual original coverage includes 4 stored-body/current-Cell ramp-lag draws,
+2 positive / 4 negative-height draws,
+44 Mark calls / 44 recalculations,
+2 first / 1 second result6 retry loads,
+234 part matrices and 624 selected ordered draw stores.
+Actual admission returns: {'6': 3, '0': 8}.
+There are 175 actual UnitType kind40 returns through the stock speed caller,
+67 warm matrix shortcuts / 11 cold builds and
+cross-actor body/turret/barrel/shadow hits [0, 0, 0, 0].
+This joined workflow has no cross-actor cache hit; the refreshed broader world
+and staging suites retain that coverage. Full shared cache state still matches.
+The suite covers both occupied-target preparation paths, traversable synthetic
+ramp entry/exit, the stock crossing toward a parked Unit and the stock cliff.
+Supplied initial/type/House/contact/route/speed/turret/pitch/visibility/heap and
+named predicate/mission/notification/pathfinder/atexit services remain explicit.
+
+Current proof: `private/unit-draw-1006/owned-unit-world-v3/expected.json`, with
+`report.json`, `native-replay.json` and `sanitize-replay.json` alongside. No prior
+failed/interrupted attempt is accepted. The formal pilot rejected source/runner
+changes at its final identity check. Full v1 stopped at the already-inspected
+UnitType kind getter, newly reached because this shared fixture uses the actual
+type vtable instead of the earlier supplied kind service. The new attachment now
+pins that exact leaf and caller, with immutable bytes and actual return checks.
+V2 was deliberately interrupted when native preflight showed that its nominal
+ramp plus level step returned admission7 and never moved. V3 uses a traversable
+level0 ramp and requires actual lag and both height signs before stock scenarios.
+No original instruction or native movement arithmetic changed to fit a result.
+
+Both builds, **896 Python tests /66 normal /65 sanitizer CTests**, normal and
+sanitizer owned-data checks and actual host SDL baseline/resident checks pass.
+Resident SDL verifies separate draws/registry IDs, parked inspection/input
+isolation, occupied-target refusal, active-track stop, body/turret turns and empty
+arrival at(88.5,101.5). Parked selection clears mover selection: RMB/G/Q/E/A/D/S
+cannot silently command mover0. Baseline retains crossing78 updates; ramp44 /
+29 tilted /one lag /23 positive-height samples; cliff Z416/depth-52/153 visible /
+886 rejected. Both native final frames were viewed after lossless private
+conversion. Injected events/native frames are integration evidence, not original
+gameplay observations, OS-level pointer acceptance or whole-frame fidelity.
+Only Apple Silicon macOS is tested. App arm64 SHA256:
+`1bc33c8279ef4c6108e1a05fd9e9657446b596a494ce8a68fe280a49c3ae1394`.
+
+All27 legacy refresh checks (fresh original plus both replays for nine families)
+pass with unchanged earlier commands/results/labels or map inputs:
+shared-ground-world-v2, owned-unit-admission-v9, runtime-membership-v8,
+owned-unit-resident-v3, unit-admission-v10, movement-gate-v11, unit-next-cell-v8,
+terrain-runtime-map-v25 and shared-unit-stage-v3. The selected map remains13,515
+Cells /255 source slices. Closing inventory:142 replay records, comprising122
+unaffected source/runner identities,18 refreshed and two new records. Closing
+receipt/source/link/AST/privacy audit is `private/unit-draw-1006/owned-world-closing.json`;
+run it again after final documentation changes. Local verification is not
+independent acceptance. Earlier receipts retain their historical scopes.
+
+Measured final fresh CLI: 1112.324s, including 882.416s original generation and
+0.377s native comparison. Normal/sanitizer replay CLI:
+225.865s /227.280s. Legacy refresh summed per-check intervals:
+3735.986s; concurrent coordinator wall time 2318.963s. These are verification
+costs, not native gameplay performance. Full inherited delivery/research and
+unwrapped build/SDL/failed-attempt intervals remain unavailable. Final Python
+discovery reports1.155s. Existing duplicate static-library warnings remain;
+there is no final sanitizer diagnostic or further SDL playtest repair.
+
+Both private engines remain4,485,392 bytes /SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed.
+Reference license limits remain recorded in REFERENCES; no upstream/header/
+generated/lifted code, original table or dependency was incorporated. No Windows
+action/transfer, download, source-install/disc/outpost2 write, runtime executable-
+read expansion, system/Xcode/DRM change, worker or publication occurred.
+
+Try `./build.command`, `./test.command`, then `./run.command --resident-demo`.
+Select mover and G for empty movement; right-click parked to test refusal.
+Q/E turns body, A/D turret, S finishes the active track then stops, R resets.
+The recovery note gives fresh-original/replay/SDL commands. Controls, direct
+routing/clearance, picking, camera, layer ordering and frame scheduling remain
+host adapters. Unsupported moving/rotating residents, nonzero Advance admission
+and flag-zero scatter remain refusals. Before making parked1 commandable, recover
+supported moving-resident/nonzero Advance effects and establish genuine per-actor
+Process/queue/Facing/turret ownership on the shared map. Prove both Process calls
+and interleaved draws at distinct original addresses before SDL acceptance.
+General pathfinding, construction/cache lifetime/frame scheduling, combat/economy/
+AI/campaigns/multiplayer/audio/saves and YR remain open.
+
+---
+
 # Handoff — two posed Units sharing complete world drawing
 
 After `013470b`, [SHARED_GROUND_WORLD_1006.md](SHARED_GROUND_WORLD_1006.md)

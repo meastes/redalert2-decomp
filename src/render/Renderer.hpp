@@ -20,6 +20,8 @@
 #include "render/UnitCallerWorld.hpp"
 #include "render/GroundUnitVoxelWorld.hpp"
 #include "render/DriveBodyPose.hpp"
+#include "render/OwnedUnitDrawScene.hpp"
+#include "render/SharedGroundUnitVoxelWorld.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -51,6 +53,14 @@ class Renderer {
     IndexRemap stagingRemap_{};
     ShadowCache shadowCache_;
     UnitVoxelShadowWorldState unitWorld_;
+    SharedUnitVoxelStage ownedStage_;
+    UnitVoxelWorldTypeIndexes ownedType_;
+    struct OwnedDrawState {
+        UnitDrawResource resource;
+        TerrainMarkState visibility{1,1,0};
+        UnitVoxelActorStage stage;
+    };
+    std::map<int,OwnedDrawState> ownedActors_;
     UnitDrawResource unitResource_;
     UnitScreenRegistry unitRegistry_;
     std::vector<FootDepthCell> unitDepthCells_; // Supplied neutral flat fields.
@@ -64,8 +74,10 @@ class Renderer {
     void vehicle(const Simulation& sim,PixelPoint at,PixelRect clip);
     void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip);
     void drawVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
-    void drawPatchedVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
-    void drawDynamic(const Simulation&,bool shadows,bool shadowCache,bool voxelCache);
+    void drawPatchedVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache,
+        OwnedUnitDrawScene* scene=nullptr,const OwnedUnitDrawActor* actor=nullptr);
+    void drawDynamic(const Simulation&,bool shadows,bool shadowCache,bool voxelCache,OwnedUnitDrawScene* scene=nullptr);
+    void drawScene(const Simulation&,bool,bool,bool,bool,OwnedUnitDrawScene*);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
     PixelPoint viewportOrigin() const;
@@ -86,6 +98,11 @@ public:
     int lastUnitDepth=0,lastUnitGradient=0;
     int lastUnitAbsoluteZ=0,lastUnitRelativeHeight=0,lastUnitStoredRamp=0,lastUnitCellRamp=0;
     bool unitVisible=false;
+    struct OwnedActorTelemetry {
+        int id;Coord location;std::uint16_t body,turret;
+        int depth,relativeHeight,storedRamp,cellRamp;
+    };
+    std::vector<OwnedActorTelemetry> ownedDraws;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
     void addLightDemo(int x,int y); // explicit host placement of stock invisible light
     std::size_t setLightActive(bool active);
@@ -103,6 +120,10 @@ public:
     bool centerScenery(std::size_t index); // Host camera inspection of recorded scenery.
     bool centerProp(std::size_t index); // Cycle the ordinary non-tree props only.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
+    void drawOwned(const Simulation&,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
+    // Nearest projected actor bounds are a temporary host picking policy.
+    int hitOwnedActor(const OwnedUnitDrawScene&,double x,double y)const;
+    std::span<const UnitScreenEntry> registeredUnits()const{return {unitRegistry_.entries.data(),std::size_t(unitRegistry_.count)};}
     bool hitTank(const Simulation& sim,double x,double y) const;
     void writePpm(const std::filesystem::path& path) const;
 };

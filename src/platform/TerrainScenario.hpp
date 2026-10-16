@@ -10,4 +10,6 @@ void prepareTerrainAssets(GameAssets&);
 bool terrainCommandCell(const GameAssets&,int x,int y);
 std::optional<Position> terrainPick(const GameAssets&,const Renderer&,double x,double y);
 Simulation terrainSimulation(const GameAssets&,Position,int heading=0);
+// Bounded mover plus allied inspection-only parked Unit on one owned map.
+Simulation residentTerrainSimulation(const GameAssets&);
 }
