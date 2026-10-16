@@ -1,5 +1,18 @@
 # Public reference workflow
 
+October 15 nonflat shadow matrix dependency:
+[VOXEL_RAMP_SHADOW_1006.md](VOXEL_RAMP_SHADOW_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
+`LocomotionClass.h`, `Matrix3D.h` and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md`/MIT LICENSE.
+Hypothesis: a separate initialized ramp shadow table feeds the Drive getter.
+Exact base inspection/execution verifies 21 final matrices from 44 complete
+initializer calls / 176 native four-FP-mode results, including four later identity
+entries. The earlier complete initializer inspection/fixture execution is reused;
+other outputs, angle startup/height association and runtime remain separate.
+YR names are leads; recomp is not an oracle. No upstream/header/generated/lifted
+code or extracted table incorporated; existing license/provenance notes apply.
+
 October 15 prepared-map complete lit Unit/world join:
 [PREPARED_UNIT_WORLD_1006.md](PREPARED_UNIT_WORLD_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `MapClass.h`, `CellClass.h` and
