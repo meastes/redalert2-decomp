@@ -53,6 +53,18 @@ Also read docs/RESIDENT_FINALIZATION_1006.md.
 Also read docs/MAP_FLOOR_HEIGHT_1006.md.
 Also read docs/RESIDENT_FLOOR_1006.md.
 Also read docs/UNIT_BASE_DEPTH_1006.md.
+Also read docs/PREPARED_FOOT_DEPTH_1006.md.
+
+- PREPARED_FOOT_DEPTH_1006.md joins complete Foot depth/gradient, five predicates,
+  Drive/type/coordinate/Cell leaves and ordinary Unit base on the finalized shared
+  map: 67 fresh scenarios / 6,848 queries each, 5,132 actual TMP dimension calls,
+  53 entered ranges / 4,720 instructions. Preserve shared fallback record identity
+  and ordered calls/products/max/wrapping. E is distinct; earlier D/F/G/Foot/world
+  scopes stay intact. Nonbridge/empty tube registry and initial actor/type/global/
+  absolute Z remain supplied. Refuse requested missing images; nested caller scratch
+  is not established by the standalone seed. Helper unwired/runtime depth neutral.
+  Continue Unit-world binding and floor-to-actor associations, then actual SDL level
+  crossing/parked cliff. No workers, new runtime binary reads or frame parity claim.
 
 - UNIT_BASE_DEPTH_1006.md adds ordinary kind-1/nonharvester/special-zero base
   depth after actual shared map/floor finalization: 131 fresh scenarios / 9,561

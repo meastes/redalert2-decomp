@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Foot depth on prepared Cells](PREPARED_FOOT_DEPTH_1006.md) adds 67 fresh scenarios /
+6,848 complete depth and gradient queries, 5,132 actual TMP dimension calls and
+53 entered ranges / 4,720 instructions. Actual Foot predicates and Unit base share
+the finalized map records. Ordered calls/wrapped products/max/fallback identity
+match; requested missing images are refused because nested caller scratch remains
+unknown. Initial actor/type/globals/absolute Z remain supplied; helper/runtime
+depth integration and placement/update association remain open.
+
 [Ordinary Unit base depth on prepared Cells](UNIT_BASE_DEPTH_1006.md) adds
 131 fresh scenarios / 9,561 queries, 4,529 real TMP dimension calls and 41 entered
 ranges / 4,025 instructions. Preserve absolute-height wrapping, ordered heading/
