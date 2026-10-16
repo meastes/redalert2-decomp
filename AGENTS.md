@@ -1,5 +1,22 @@
 # Red Alert 2 native reconstruction
 
+Read docs/GROUND_DRIVE_ADMISSION_PROCESS_1006.md. Complete ordinary Process now
+joins actual gates, 0/3/7 preparation admission, zero-result Advance switch
+admission and required next-Cell on shared diagnostic Cells/fallback: 221 fresh
+sequences / 13,708 ticks and both replays. Preserve distinct first/second failure
+paths, second3's second-target gate check (even false is ignored), retained tails,
+queue22 -> 57B -> queue23 order and actual zero-head +4C8 speed setter. Actor57A
+is measured each tick; timer padding/initial records/Mark/occupation/notification/
+other mission/pathfinder effects remain supplied. Nonzero Advance admission is
+explicitly refused, not treated as a rejected switch with no effects. New entry
+unwired. Join production owned mutable map/membership before runtime adoption and
+SDL blocked-move/gate acceptance. Keep immutable renderer/preview isolation.
+Current affected proofs are gate-process-v5 / Process-v6 / prepared-state-v7 /
+moving-world-v4 / membership-drive-v4 / runtime-membership-v3 / terrain-map-v18;
+fresh execution and both replays retain earlier output projections. Closing
+inventory is 128 replay records; 112 earlier source/runner identities are unchanged.
+No workers or runtime executable-read expansion; full base RA2 then YR incomplete.
+
 Read docs/UNIT_NEXT_CELL_1006.md. Unit +4B8 target/layer/type/ability and
 warning-mode selected-low-five-zero early paths match 567 fresh scenarios / 613
 complete calls and both replays. Preserve lookup before Crusher+AF3, signed

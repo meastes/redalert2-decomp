@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[GROUND_DRIVE_ADMISSION_PROCESS_1006.md](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+joins actual gates/admission/required next-Cell through complete ordinary Process:
+221 fresh sequences / 13,708 ticks and both replays. All three admission callers
+enter, with 32,183 selected preparation stores and actual per-tick actor57A reads.
+Preparation supports 0/3/7; Advance's rejected-switch caller requires 0 and refuses
+nonzero results. Preserve second3's second-target gate check, retained tails,
+queue22/57B/queue23 order and actual zero-head speed setter. Initial associations,
+retry padding and Mark/occupation/notification/other missions/pathfinding remain
+supplied. The entry is unwired; production mutable map/membership and original
+joined evidence precede runtime adoption and SDL blocked-move/gate acceptance.
+
 [UNIT_NEXT_CELL_1006.md](UNIT_NEXT_CELL_1006.md) verifies the required Unit+4B8
 warning-mode early paths with actual map/coordinate/ability children: 567 fresh
 scenarios / 613 complete calls and both replays. Preserve ordered layer queries,

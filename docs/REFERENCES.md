@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Admission/Process recovery](GROUND_DRIVE_ADMISSION_PROCESS_1006.md) tests the
+prior base-caller hypothesis with actual 0/3/7 preparation admission, actual gates,
+next-Cell and zero-result Advance admission. Base dispatch/instruction/execution
+evidence distinguishes second-target gate checks and the existing Unit+4C8 speed
+setter; no new callback identity is inferred from a provisional name. Nonzero
+Advance results are refused pending their own caller effects. Earlier pinned
+YRpp names remain leads only. YRpp revision/license absence and retained recomp
+MIT exclusions/stale wording were rechecked; no upstream/header/generated/lifted
+code, table or dependency was incorporated. Supplied records and service effects
+are documented separately from the unchanged original routines.
+
 [Unit next-Cell recovery](UNIT_NEXT_CELL_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, `FootClass.h` TryCrushCell.
 Hypothesis: preparation's warning1 call needs target/layer queries even when no
