@@ -1,3 +1,105 @@
+# Handoff — shared owned movement and a parked Unit
+
+After `9a53330`, [OWNED_UNIT_RESIDENT_1006.md](OWNED_UNIT_RESIDENT_1006.md) joins
+one mover and one parked allied Unit to production owned Cells, lists, House,
+visibility, foundation, occupation and recalculation, then complete ordinary
+Process with actual admission 6. **112 fresh results / 1,744 original ticks**
+and both native/sanitizer replays pass. This extension is in recovery/native
+ownership drivers only; the SDL demo still has one Unit. Base RA2, then Yuri's
+Revenge, remain incomplete. Keep the whole-game goal active. No workers.
+
+Separate stable actor/Drive, Mark and discovery bindings retain explicit IDs
+0/1 and one shared map. Scoped discovery observers restore on return/exception;
+live House/list/occupation state is refreshed before decisions. Clone/reclone
+rebuild the whole group against independent owned Cells/buffers/fallback/lazy
+state and drop observers. No independent second map or persistent active-actor
+fallback substitutes for identity. Native clone/error policy is a host boundary.
+
+Current proof: `private/map-depth-1006/owned-unit-resident-v2/expected.json`,
+with `report.json`, `native-replay.json` and `sanitize-replay.json` alongside.
+Actual returns are 41 zero / 84 six / four seven; retry loads are 63 first /
+21 second. There are 436 Mark/recalculations, 41 next-Cell calls, 20 eligible
+old-location unmarks, 5,439 selected preparation stores, 5,619 inherited selected
+membership stores and 991 parked stores. All 90 parked initializations audit
+the full 64-KiB arena and gaps; after initialization only shared Next writes are
+permitted. Actual initial Mark leaves parked type/Drive records unchanged.
+All 1,744 actor57A samples and 3,488 mover poses are actual guest results;
+4,414 distinct original instructions enter. Five native safety refusals include
+an actual admission6 trace immediately before unsupported Advance refusal.
+
+The same guest finalizes shared Cells, then executes actual height/Unlimbo/
+initial Mark for both actors and complete mover Process. Both initial list
+orders, eight directions, four FP modes, all21 parked ramps, both retry words,
+clock wrap, turns, zero-speed override, later residents and the owned stock map
+are covered. Admission self-skip, ramp-lag and nonzero relative heights do not
+enter this new suite; earlier proofs retain their scopes. Both overlapping-start
+traces store whole ground-occupation zero with the Cell head still Unit1;
+preserve this behavior rather than adding reference counts. v1 remains historical
+before stricter whole-arena/write/native-safety/receipt checks; its output
+projection equals v2.
+
+Initial actor/type/House/mission/visibility/registry/direction/owner/settled
+associations, flags5, temporary retry padding, zero retry delay, other notification/
+mission/failed-pathfinder/atexit effects remain supplied. Nonzero Advance,
+moving/rotating residents, arbitrary owners, bridges/overlays/crushing and flag0
+scatter/close-enough remain refused. No startup/construction/whole-frame proof.
+
+Normal/sanitizer builds, **877 Python tests /64 normal /63 sanitizer CTests**,
+explicit owned-data old/new membership checks and actual host SDL baseline pass.
+Native checks cover per-actor discovery, exception restoration, clone/reclone,
+observer/preview isolation, fallback, occupied-target rejection, empty movement,
+warm Simulation copy/assignment/move, turns and parked removal/reinsertion.
+The rebuilt SDL demo retains selection/right-click/G, stock terrain refusal,
+active-track stop, body/turret turns, live membership and crossing/ramp/cliff:
+78 crossing updates; ramp44 /29 tilted /one lag /23 positive-height samples;
+cliff Z416/depth-52/153 visible/886 rejected. The terrain-refusal frame was
+viewed after lossless private PPM-to-PNG conversion; Pillow was absent and no
+dependency was installed. Injected events/native frames are not original-game
+observations or OS-level input acceptance. Only Apple Silicon macOS is tested.
+App arm64 SHA256:
+`da53717ec4ece84381459839d35da3961d8ce5a8fee77d91b09370ec5e6a00d8`.
+
+Seven affected legacy families have fresh original execution and both replays:
+membership-drive-v8, runtime-membership-v7, terrain-runtime-map-v22 and
+owned-unit-admission-v8, plus unit-admission-v7, movement-gate-v8 and
+unit-next-cell-v5. The closing audit detected the latter three stale build-file
+identities after the new CMake test target; fresh runs replace them without
+weakening identity checks. All 21 refresh checks pass and earlier command/result/
+label or map-input projections remain unchanged. Closing inventory: 136 replay
+records, including 120 unaffected source/runner identities, fourteen refreshed
+and two new records. Public source inventory: 1,070 candidates. Private
+`owned-resident-*` logs, refresh/preflight/closing/delivery receipts retain exact
+identities and elapsed checks; inherited total work time is unavailable. Earlier
+receipts are not relabeled. Local verification is not independent acceptance.
+
+Both private engines remain4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD remain distinct;
+pristine authenticity is unverified. Approved Windows copy already existed.
+No Windows action/transfer, source-install/disc/outpost2 write, download,
+upstream/header/generated/lifted code or table/dependency incorporation, runtime
+executable read, system/Xcode/DRM change, worker or publication occurred.
+
+Next: parked drawing/selection and actual SDL occupied-target/empty-Cell movement.
+Inspect original per-actor staging/dirty/matrices versus shared type cache/pool
+ownership before sharing or duplicating state. Add explicit parked turret Facing
+association and verify cold/warm/interleaved opposite-heading two-actor draws in
+one guest, with ordered state/query/write/pixel evidence. Keep stored body ramps
+distinct from current-Cell shadow ramps and forward required mutable map reads
+through an explicit view while preserving immutable renderer/preview Cells.
+Renderer currently hardcodes actor0/one draw state and dynamic Unit. Selecting
+an inspection-only parked actor must never command actor0. Private
+`owned-resident-next-drawing.md` records the inspected boundaries. Full
+pathfinding, nonzero Advance, moving residents, construction/frame scheduling,
+combat/economy/AI/campaigns/multiplayer/audio/saves and YR remain later work.
+
+Try `./build.command`, `./test.command`,
+`build/native/terrain-resident-check private/official-1006-probe` and
+`./run.command --terrain-demo`. Select Rhino; G/right-click moves, Ctrl-right-click
+appends, Q/E body, A/D turret, S finishes the active track then stops, R resets.
+Controls/direct routing/clearance/camera/picking/target lifetime remain adapters.
+The new recovery note contains fresh-original and replay reproduction commands.
+
 # Handoff — stationary Unit result 6 through complete Process
 
 After `a8bc50a`, [GROUND_DRIVE_RESIDENT_PROCESS_1006.md](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)

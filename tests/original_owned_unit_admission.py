@@ -11,6 +11,7 @@ EXCLUDED=(0x7030c5,0x7032bf,0x70333d,0x70347d,0x7034d6,0x703506,0x7035c0,
  0x7035ef,0x703601,0x703623,0x703649,0x70371e,0x703748,0x7039df,0x703a23,0x703b7a,
  0x6d7931,0x6d8563,0x70522a,0x705252,0x705256)
 class OwnedUnitAdmissionOracle(MembershipDriveOracle):
+ admission_codes=(0,3,7)
  def __init__(self,exe):
   super().__init__(exe);self.inspection=verify(exe.read_bytes())
   for off,target in DISPATCH[0x7addf8].items():self.put(VT+off,target)
@@ -41,7 +42,7 @@ class OwnedUnitAdmissionOracle(MembershipDriveOracle):
   if self.phase and a==self.return_to:
    result=u.reg_read(UC_X86_REG_EAX)
    if self.phase=='D':
-    assert result in (0,3,7),result
+    assert result in self.admission_codes,result
     if a==0x4a1c9f:assert result==0,'Nonzero Advance result remains outside this join'
     self.admission_returns[result]=self.admission_returns.get(result,0)+1
     self.callers[a]=self.callers.get(a,0)+1;self.event('a','d',result,0,0)

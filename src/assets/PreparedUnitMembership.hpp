@@ -21,9 +21,9 @@ struct PreparedMembershipMap {
     int width=0,height=0,levelHeight=104;
 };
 using PreparedMembershipStore=std::function<void(char,int,int,std::uint32_t)>;
-// Single ordinary nonbridge Unit on an otherwise actor-empty map. No allocation,
-// Tag execution, admission/reservation, actor lifecycle or route finding.
-// The borrowed map and this binding must outlive every returned callback.
+// Ordinary nonbridge mover and an optional explicitly bound parked Unit. No
+// original allocation, Tag execution, actor lifecycle or route finding.
+// The borrowed map, bound actor records and this binding must outlive callbacks.
 class PreparedUnitMembership {
 public:
     using Query=std::function<void(char,Coord)>;
@@ -44,6 +44,12 @@ public:
     // terrain services; the latter must use world() to forward shared fallback.
     GroundDriveProcessServices bind(GroundDriveProcessServices,GroundDriveProcessState&,
         const GroundStateStore& actorStore={});
+    // The extra actor is logical id 1. Its records and stable addresses belong
+    // to the enclosing owner; it shares Cells/House/foundation/visibility here.
+    GroundDriveProcessServices bindParked(GroundDriveProcessServices,GroundDriveProcessState&,
+        UnitMarkState&,UnitDiscoveryActor&,const GroundStateStore& actorStore={});
+    const GroundDriveProcessState& actorState(int) const;
+    const UnitDiscoveryActor& actorDiscovery(int) const;
     MapFloorHeightWorld world();
     const UnitMembershipCell& cellMembership(std::size_t index) const;
     // Host preview snapshot. Copy only logical values; callbacks and pointer
@@ -55,6 +61,15 @@ private:
     PreparedMembershipStore store_;
     Query query_;
     std::vector<MapVisibilityCell*> visibilityTable_;
+    struct ActorBinding {
+        GroundDriveProcessState* state;
+        UnitMarkState* marking;
+        UnitDiscoveryActor* discovery;
+    };
+    std::map<int,ActorBinding> actors_;
+    GroundDriveProcessServices bindActor(int,GroundDriveProcessServices,
+        GroundDriveProcessState&,UnitMarkState&,UnitDiscoveryActor&,const GroundStateStore&);
+    void notify(int,int);
     MapCellAttributes& attributes(int);
     int index(const MapCellInput&) const;
     void fallback(MapInputPosition);

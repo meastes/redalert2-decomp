@@ -42,7 +42,7 @@ PreparedUnitMembership::PreparedUnitMembership(PreparedMembershipMap map,const P
     };
     membership.services.visible=[visible](Coord p){return int(visible(p,false));};
     membership.services.visibleSecondary=[visible](Coord p){return int(visible(p,true));};
-    membership.services.notify=[this](int actor,int discoverer){if(actor!=0)throw std::invalid_argument("Only one Unit is bound");discoverUnit(discovery,discoverer,houses);};
+    membership.services.notify=[this](int actor,int discoverer){notify(actor,discoverer);};
     membership.services.occupation=[this](int,Coord p,bool mark){occupationChange(p,mark);};
     membership.services.recalculate=[this](int id,int level){recalculate(id-CellBase,level);};
     houses.store=[this](int subject,int off,std::uint32_t value){write(subject?'h':'a',subject?subject-1:0,off,value);};
@@ -50,16 +50,39 @@ PreparedUnitMembership::PreparedUnitMembership(PreparedMembershipMap map,const P
 void PreparedUnitMembership::write(char kind,int id,int off,std::uint32_t value)const{if(store_)store_(kind,id,off,value);}
 void PreparedUnitMembership::copyStateFrom(const PreparedUnitMembership& other){
     if(occupation.size()!=other.occupation.size()||visibilityCells.size()!=other.visibilityCells.size()||membership.slots!=other.membership.slots||
-       other.discovery.hasTag||other.houses.tagEvent)
+       actors_.size()!=other.actors_.size()||other.discovery.hasTag||other.houses.tagEvent)
         throw std::invalid_argument("Incompatible Unit membership snapshot");
+    for(const auto& [id,binding]:other.actors_)
+        if(!actors_.contains(id)||binding.discovery->hasTag)
+            throw std::invalid_argument("Incompatible parked Unit membership snapshot");
     membership.foundation=other.membership.foundation;membership.actors=other.membership.actors;membership.cells=other.membership.cells;
     membership.services.visibilityGate=other.membership.services.visibilityGate;
     membership.services.notificationArgument=other.membership.services.notificationArgument;
     std::copy(other.occupation.begin(),other.occupation.end(),occupation.begin());
     std::copy(other.visibilityCells.begin(),other.visibilityCells.end(),visibilityCells.begin());
     marking=other.marking;discovery=other.discovery;visibility=other.visibility;occupationThreshold=other.occupationThreshold;
+    for(const auto& [id,binding]:other.actors_){
+        *actors_.at(id).marking=*binding.marking;*actors_.at(id).discovery=*binding.discovery;
+    }
     houses.houses=other.houses.houses;houses.currentHouse=other.houses.currentHouse;houses.mode=other.houses.mode;
     houses.loading=other.houses.loading;houses.tagContext=other.houses.tagContext;
+}
+const GroundDriveProcessState& PreparedUnitMembership::actorState(int id)const{return *actors_.at(id).state;}
+const UnitDiscoveryActor& PreparedUnitMembership::actorDiscovery(int id)const{return *actors_.at(id).discovery;}
+void PreparedUnitMembership::notify(int id,int discoverer){
+    auto& actor=*actors_.at(id).discovery;
+    // Discovery's observer uses subject zero for its actor. Keep the shared
+    // House records live, remapping only this call's actor stores. The scoped
+    // observer restores even when a diagnostic observer throws or reenters.
+    struct Restore {
+        UnitDiscoveryWorld& world;UnitDiscoveryStore previous;
+        ~Restore(){world.store=std::move(previous);}
+    } restore{houses,std::move(houses.store)};
+    houses.store=[this,id,&restore](int subject,int off,std::uint32_t value){
+        if(subject==0)write('a',id,off,value);
+        else if(restore.previous)restore.previous(subject,off,value);
+    };
+    discoverUnit(actor,discoverer,houses);
 }
 MapCellAttributes& PreparedUnitMembership::attributes(int i){
     if(i==int(map_.cells.size()))return map_.fallback;
@@ -113,15 +136,25 @@ void PreparedUnitMembership::recalculate(int i,int level){
     recalculateMapCellAttributes(c,level,std::span<std::uint8_t,4>{map_.buffer4.data()+slot*4,4},std::span<std::uint8_t,10>{map_.buffer10.data()+slot*10,10},s);
 }
 GroundDriveProcessServices PreparedUnitMembership::bind(GroundDriveProcessServices s,GroundDriveProcessState& state,const GroundStateStore& actorStore){
-    s.advance.ground.mark=[this,&state,actorStore](int mode){
-        auto& actor=state.movement.actor;if(actor.bridge79||marking.special||marking.limbo||discovery.hasTag||houses.loading!=1)
+    return bindActor(0,std::move(s),state,marking,discovery,actorStore);
+}
+GroundDriveProcessServices PreparedUnitMembership::bindParked(GroundDriveProcessServices s,GroundDriveProcessState& state,
+    UnitMarkState& mark,UnitDiscoveryActor& discover,const GroundStateStore& actorStore){
+    return bindActor(1,std::move(s),state,mark,discover,actorStore);
+}
+GroundDriveProcessServices PreparedUnitMembership::bindActor(int id,GroundDriveProcessServices s,GroundDriveProcessState& state,
+    UnitMarkState& mark,UnitDiscoveryActor& discover,const GroundStateStore& actorStore){
+    if(actors_.contains(id))throw std::invalid_argument("Prepared Unit actor is already bound");
+    actors_.emplace(id,ActorBinding{&state,&mark,&discover});membership.actors.try_emplace(id);
+    s.advance.ground.mark=[this,id,&state,&mark,&discover,actorStore](int mode){
+        auto& actor=state.movement.actor;if(actor.bridge79||mark.special||mark.limbo||discover.hasTag||houses.loading!=1)
             throw std::invalid_argument("Prepared Unit Mark outside ordinary loaded profile");
-        marking.onMap=actor.marked74;auto& member=membership.actors.at(0);member.position=actor.position;member.alternate=actor.bridge79;member.eligible=state.movement.reached5a0;
+        mark.onMap=actor.marked74;auto& member=membership.actors.at(id);member.position=actor.position;member.alternate=actor.bridge79;member.eligible=state.movement.reached5a0;
         membership.services.visibilityGate=visibility.mode;membership.services.notificationArgument=houses.currentHouse;
-        UnitMarkServices ms;ms.imageValue=[](){return 17;};ms.owner=[this](){return discovery.owner;};ms.layer=[](){return 2;};
+        UnitMarkServices ms;ms.imageValue=[](){return 17;};ms.owner=[&discover](){return discover.owner;};ms.layer=[](){return 2;};
         ms.coordinates=[&](){return terrainCellPoint(actor.position);};ms.redrawMap=redrawMap;
-        ms.insert=[this](TerrainCellPoint p){membership.mapInsert(0,p);};ms.remove=[this](TerrainCellPoint p){membership.mapRemove(0,p);};
-        markUnitFoot(marking,mode,ms,[&](int off,std::uint8_t value){if(off==0x74){actor.marked74=value;if(actorStore)actorStore(off,value);}else write('a',0,off,value);});
+        ms.insert=[this,id](TerrainCellPoint p){membership.mapInsert(id,p);};ms.remove=[this,id](TerrainCellPoint p){membership.mapRemove(id,p);};
+        markUnitFoot(mark,mode,ms,[&](int off,std::uint8_t value){if(off==0x74){actor.marked74=value;if(actorStore)actorStore(off,value);}else write('a',id,off,value);});
     };
     s.advance.occupationEligible=[&state](){return state.movement.reached5a0;};
     s.advance.unmarkOccupation=[this](Coord p){occupationChange(p,false);};s.markOccupation=[this](Coord p){occupationChange(p,true);};return s;

@@ -6,16 +6,24 @@
 #include "render/Redraw.hpp"
 #include "sim/GroundDriveContext.hpp"
 namespace ra2 {
-// One native Unit on private prepared Cells. Initial actor/House/visibility and
-// command/admission policies are host inputs. No original startup or clone claim.
+// One native mover and optional parked Unit on shared private prepared Cells.
+// Initial actor/House/visibility and command policies are host inputs. No
+// original startup or clone claim; the parked extension is not in the demo.
 class TerrainUnitContext final:public GroundDriveContext {
     GroundDriveProcessServices supplied_;
     std::unique_ptr<PreparedDriveTerrain> terrain_;
     GroundStateStore admissionDriveStore_;
 public:
+    struct ParkedUnit {
+        GroundDriveProcessState state;
+        UnitMarkState marking;
+        UnitDiscoveryActor discovery;
+        GroundDriveProcessServices services;
+    };
     std::shared_ptr<MutableUnitMap> map;
     std::unique_ptr<PreparedUnitMembership> unit;
     std::unique_ptr<PreparedUnitAdmission> admission;
+    std::unique_ptr<ParkedUnit> parked;
     RedrawState redraw{2,255,0,true};
     TerrainUnitContext(std::shared_ptr<MutableUnitMap>,GroundDriveProcessServices,
         const GroundDriveProcessState& initial={},const GroundStateStore& actorStore={},
@@ -25,6 +33,10 @@ public:
     TerrainUnitContext(TerrainUnitContext&&)=delete;
     TerrainUnitContext& operator=(TerrainUnitContext&&)=delete;
     std::unique_ptr<GroundDriveContext> clone()const override;
+    // Explicit supplied records; caller performs verified height/ramp/Mark
+    // initialization. This does not enable a second runtime-controlled Unit.
+    void bindParked(const GroundDriveProcessState&,const UnitMarkState&,
+        const UnitDiscoveryActor&,const GroundStateStore& actorStore={});
     void enableAdmission(PreparedUnitAdmissionInputs={},const PreparedUnitMembership::Query& = {},
         const PreparedUnitAdmission::Decision& = {},const GroundStateStore& driveStore={});
     bool process(const DriveData&,int speed,int tick,int padding,

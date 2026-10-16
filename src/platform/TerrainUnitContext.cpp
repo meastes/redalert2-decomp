@@ -25,9 +25,16 @@ std::unique_ptr<GroundDriveContext> TerrainUnitContext::clone()const{
     // Keep warm floor/fallback, logical memberships and actor state, with no
     // pointers/callbacks into the source context and no live observation hooks.
     auto copy=std::make_unique<TerrainUnitContext>(std::shared_ptr<MutableUnitMap>(map->clone()),supplied_,state);
+    if(parked)copy->bindParked(parked->state,parked->marking,parked->discovery);
     copy->redraw=redraw;copy->unit->copyStateFrom(*unit);
     if(admission)copy->enableAdmission(admission->inputs());
     return copy;
+}
+void TerrainUnitContext::bindParked(const GroundDriveProcessState& state,const UnitMarkState& mark,
+    const UnitDiscoveryActor& discovery,const GroundStateStore& actorStore){
+    if(parked||admission)throw std::invalid_argument("Parked Unit must bind once before admission");
+    parked=std::make_unique<ParkedUnit>();parked->state=state;parked->marking=mark;parked->discovery=discovery;
+    parked->services=unit->bindParked(terrain_->bind(supplied_),parked->state,parked->marking,parked->discovery,actorStore);
 }
 void TerrainUnitContext::enableAdmission(PreparedUnitAdmissionInputs inputs,
     const PreparedUnitMembership::Query& query,const PreparedUnitAdmission::Decision& decision,
