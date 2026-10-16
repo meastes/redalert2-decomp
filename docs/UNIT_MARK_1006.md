@@ -1,5 +1,10 @@
 # Unit Object, Techno and Foot Mark
 
+[UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md) subsequently joins actual map/
+Cell/foundation/occupation with these complete wrappers. Its visibility/notification/
+recalculation effects remain services and the helper is unwired. The checkpoint
+below retains its own earlier scope and receipts.
+
 After `11b8349`, complete Unit-kind Object/Techno/Foot Mark matches **4,263 fresh
 sequences / 11,667 calls**, followed by normal and ASan/UBSan replays. Actual
 kind/cast, image/type/owner/coordinate, nonnull Drive layer and Object/map redraw

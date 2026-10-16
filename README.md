@@ -8,6 +8,12 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit membership recovery](docs/UNIT_MEMBERSHIP_1006.md) joins complete Mark,
+map/Cell membership, stock foundation and occupation with actual shared floors:
+594 fresh sequences / 3,743 calls and both replays pass. Visibility/notification/
+occupied-Cell recalculation remain services; helper unwired. The playable terrain
+demo is unchanged. Earlier Mark/occupation notes below retain checkpoint scopes.
+
 [Unit Mark recovery](docs/UNIT_MARK_1006.md) verifies complete Object/Techno/Foot
 wrappers with actual getters, Drive layer and redraw children: 4,263 fresh
 sequences / 11,667 calls and both replays. Map membership remains a supplied

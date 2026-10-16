@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/UNIT_MEMBERSHIP_1006.md. Actual Unit map/Cell insert/remove,
+stock lazy foundation/copy and joined Mark/occupation/map/floor match 594 fresh
+sequences / 3,743 calls and both replays. Preserve head->next guard, absent-member
+unmark, repeated center floors, live eligibility/coordinates after notification
+and post-Cell table reload/fallback identity. Forty-two notification mutations
+are explicitly diagnostic services, not gameplay observations. Visibility,
+notification, occupied-Cell recalculation and atexit effects remain supplied;
+helper unwired. Current membership-v3/runtime-map-v6; actual SDL baseline passes.
+Recover required services/associations and Process join before runtime promotion.
+No workers or runtime executable-read expansion.
+
 Also read docs/UNIT_MARK_1006.md. Complete Unit-kind Object/Techno/Foot Mark
 matches 4,263 fresh sequences / 11,667 calls and both replays, with actual cast/
 type/image/owner/coordinate/Drive-layer/redraw children. Preserve Foot mode-2
