@@ -1,5 +1,23 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/TERRAIN_RUNTIME_1006.md. Opt-in owned-file terrain preparation,
+complete ordinary Process and posed Unit/shadow/depth drawing are now wired.
+All 13,515 selected prepared Cell/light/overlay/owner records match a fresh
+original parent with the demo's empty building registry and 255 source slices;
+current standard proof terrain-runtime-map-v3 and both replays pass. Preserve
+canonical identity, private view/fallback/lazy state, declaration-order type slots,
+preview isolation, fractional Z, stored body versus current-Cell shadow ramps and
+independent height/point queries. Actual SDL level crossing (78 updates), ramp
+(44 updates; 29 tilted / one lag / 23 positive-height samples) and parked cliff
+(Z416/depth-52/153 visible/886 rejected) pass. Default baseline stays separate;
+old unwired statements below describe earlier checkpoints. Initial records, raw
+overlay placement, primary TMP selection, Mark/occupation/mission/admission and
+controls/clearance/camera remain host adapters. Do not promote unsupported routes
+or claim full startup/frame parity. Next actual Unit Mark/occupation effects on
+supported prepared Cells, with original state/query/write evidence and move/stop/
+turn acceptance. No workers or runtime executable-read expansion.
+
+
 Also read docs/MOVING_UNIT_WORLD_1006.md. Complete ordinary Process now feeds
 live actor location/Z/Facing/stored ramps to complete Unit body/turret/barrel,
 shadow/cache/raster/staging/depth/RGB565 drawing in one guest: 228 fresh results /

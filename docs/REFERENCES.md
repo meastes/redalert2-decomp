@@ -1252,3 +1252,10 @@ Updating a reference is deliberate: record the newly inspected commit and releva
 changes, reassess affected leads/licenses, and reverify any affected recovered
 behavior. Updating this reference inventory alone never changes the game's
 supported executable hash or validated platform claims.
+
+
+[Terrain runtime integration](TERRAIN_RUNTIME_1006.md) binds the previously recovered
+map, movement and drawing kernels to owned files. No new upstream code or dependency
+was incorporated; prior pinned YRpp/recomp naming leads and license boundaries stay
+unchanged. The selected runtime map projection has fresh exact-base execution;
+SDL terrain results are native integration evidence, not original frame fidelity.

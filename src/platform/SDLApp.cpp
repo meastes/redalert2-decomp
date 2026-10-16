@@ -2,6 +2,7 @@
 #include "render/Renderer.hpp"
 #include "platform/FramePacer.hpp"
 #include "platform/CrossingScenario.hpp"
+#include "platform/TerrainRegression.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
@@ -15,7 +16,7 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
@@ -28,6 +29,9 @@ Options options(int argc,char** argv) {
         else if(arg=="--crossing-light-demo") o.crossingDemo=o.crossingLight=true;
         else if(arg=="--crossing-light-smoke-test") {o.crossingDemo=o.crossingSmoke=o.crossingLight=true;o.crossingOutput=value();}
         else if(arg=="--crossing-smoke-test") {o.crossingDemo=o.crossingSmoke=true;o.crossingOutput=value();}
+        else if(arg=="--terrain-demo")o.terrain=true;
+        else if(arg=="--parked-cliff-demo")o.terrain=o.parked=true;
+        else if(arg=="--terrain-smoke-test"){o.terrain=o.terrainSmoke=o.crossingDemo=o.crossingSmoke=true;o.crossingOutput=value();}
         else if(arg=="--detail") {
             const auto raw=value();std::size_t used=0;o.detail=std::stoi(raw,&used);
             if(used!=raw.size()||o.detail<0||o.detail>2)throw std::runtime_error("Graphics detail must be 0..2");
@@ -49,6 +53,9 @@ Options options(int argc,char** argv) {
               <<"--crossing-smoke-test PRIVATE_OUTPUT_DIR tests actual SDL selection/move and saves native diagnostics.\n"
               <<"--crossing-light-demo adds one stock invisible light; L toggles it (host placement).\n"
               <<"--crossing-light-smoke-test PRIVATE_OUTPUT_DIR also checks moving cell light and reversible toggles.\n"
+              <<"--terrain-demo enables prepared terrain, height/tilt/depth and a fixed ramp route; select then G.\n"
+              <<"--parked-cliff-demo stages the prepared-height Rhino behind the original cliff.\n"
+              <<"--terrain-smoke-test PRIVATE_OUTPUT_DIR tests SDL crossing, ramp and parked cliff.\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
@@ -61,6 +68,7 @@ Options options(int argc,char** argv) {
     }
     if(int(o.smoke)+int(o.timingSmoke)+int(o.crossingSmoke)>1) throw std::runtime_error("Choose one smoke-test mode");
     if(o.crossingDemo&&(o.lightDemo||o.smoke||o.timingSmoke))throw std::runtime_error("Run the crossing scenario separately from other demos/tests");
+    if(o.terrain&&(o.smoke||o.timingSmoke||o.lightDemo||o.crossingLight||(o.parked&&o.crossingDemo)))throw std::runtime_error("Run terrain scenarios separately from light/legacy smoke modes");
     if(o.data.empty()) throw std::runtime_error("Supply --data-dir or RA2_DATA_DIR; see README.md for disc import");return o;
 }
 void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=button;e.button.x=x;e.button.y=y;check(SDL_PushEvent(&e));}
@@ -68,16 +76,18 @@ void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=co
 }
 int main(int argc,char** argv) {
     try {
-        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);ra2::prepareStaticScenery(assets);
+        const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);if(o.terrain)ra2::prepareTerrainAssets(assets);ra2::prepareStaticScenery(assets);
         std::optional<ra2::CrossingScenario> crossing;if(o.crossingDemo)crossing.emplace(assets);
-        const auto spawn=crossing?std::pair{86,101}:assets.spawn();
+        const auto spawn=crossing?std::pair{86,101}:o.terrain?(o.parked?std::pair{51,72}:std::pair{65,26}):assets.spawn();
         std::cout<<"Verified engine data: "<<assets.engineDataSource<<"; initial temperate archive registration\n";
-        auto initial=[&](){return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
+        auto initial=[&](){if(o.terrain)return ra2::terrainSimulation(assets,{spawn.first+.5,spawn.second+.5},o.parked?49152:crossing?0:16384);return ra2::Simulation({spawn.first+0.5,spawn.second+0.5},assets.cell(spawn.first,spawn.second)->z,assets.rot,assets.speed,assets.driveData,assets.passive);};
         auto sim=initial();ra2::Renderer view(assets,Width,Height,o.playerColor,o.detail);view.center(sim);std::size_t treeCamera=0,propCamera=0;
-        if(crossing)crossing->center(view);
+        if(crossing)crossing->center(view);else if(o.terrain){view.camera.zoom=2;view.center(sim);}
         if(o.crossingLight)view.addLightDemo(ra2::CrossingScenario::lightX,ra2::CrossingScenario::lightY);
         std::unique_ptr<ra2::CrossingRegression> crossingCheck;
         if(o.crossingSmoke)crossingCheck=std::make_unique<ra2::CrossingRegression>(assets,view,o.crossingOutput);
+        std::unique_ptr<ra2::TerrainRegression> terrainCheck;if(o.terrainSmoke)terrainCheck=std::make_unique<ra2::TerrainRegression>(assets,o.crossingOutput);
+        int terrainStage=0,stageFrame=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
@@ -87,7 +97,7 @@ int main(int argc,char** argv) {
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
         std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)> texture(SDL_CreateTexture(renderer.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,Width,Height),SDL_DestroyTexture);check(bool(texture));
         check(SDL_SetTextureScaleMode(texture.get(),SDL_SCALEMODE_NEAREST));
-        auto clear=[&](int x,int y,int z){return assets.clearCell(x,y,z);};
+        auto clear=[&](int x,int y,int z){return o.terrain?assets.clearTerrainCell(x,y):assets.clearCell(x,y,z);};
         bool running=true;auto last=SDL_GetTicksNS();Uint64 lastRender=0;int frame=0;
         ra2::FramePacer pacer(o.speed);const auto timingStart=last;
         bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
@@ -96,12 +106,17 @@ int main(int argc,char** argv) {
         bool treeViaEvent=assets.scenery.empty(),propViaEvent=false;
         bool legacyPassed=false,waypointViaEvent=false,curveSeen=false,retargetViaEvent=false,heldCommittedCurve=false;
         while(running) {
-            if(o.crossingSmoke){
-                if(frame==0){auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
-                if(frame==1){auto p=view.project(crossing->destination.x,crossing->destination.y,sim.elevation);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
+            if(o.crossingSmoke&&terrainStage==0){
+                if(frame==0){auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(frame==1){auto p=view.project(crossing->destination.x,crossing->destination.y,sim.drawElevation());mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
+            }
+            if(o.terrainSmoke&&terrainStage==1){
+                if(stageFrame==0){const auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(stageFrame==1){ra2::TerrainMapView map(assets.preparedTerrain);const auto to=ra2::TerrainRegression::rampExit;
+                    const auto p=view.project(to.x,to.y,map.floor(ra2::cellCenter(69,26))/104.0);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
             }
             if(o.smoke) {
-                if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
                 if(frame==1) key(SDLK_E);
                 if(frame==2) {expectedTurret=std::uint16_t(sim.drive.turret.desired-8192);key(SDLK_A);}
                 if(frame==10) key(SDLK_LEFTBRACKET);
@@ -117,7 +132,7 @@ int main(int argc,char** argv) {
             }
             if(o.smoke) {
                 if(frame==90) key(SDLK_R);
-                if(frame==91) {auto p=view.project(sim.position.x,sim.position.y,sim.elevation);mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(frame==91) {auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
                 if(frame==92) {
                     SDL_SetModState(SDL_KMOD_CTRL);
                     auto first=view.project(spawn.first+0.5,spawn.second-0.5,sim.elevation);
@@ -137,7 +152,8 @@ int main(int argc,char** argv) {
                 else if(e.type==SDL_EVENT_MOUSE_BUTTON_DOWN) {
                     if(e.button.button==SDL_BUTTON_LEFT) sim.selected=view.hitTank(sim,e.button.x,e.button.y);
                     if(sim.selected&&e.button.button==SDL_BUTTON_RIGHT) {
-                        auto p=view.unproject(e.button.x,e.button.y,sim.elevation);
+                        auto p=view.unproject(e.button.x,e.button.y,sim.drawElevation());
+                        if(o.terrain){const auto picked=ra2::terrainPick(assets,view,e.button.x,e.button.y);if(!picked){sim.status="NO PREPARED CELL AT CURSOR";continue;}p=*picked;}
                         if(SDL_GetModState()&SDL_KMOD_SHIFT) sim.aim(p);
                         else sim.move(p,clear,(SDL_GetModState()&SDL_KMOD_CTRL)!=0);
                     }
@@ -160,17 +176,22 @@ int main(int argc,char** argv) {
                     else if(k==SDLK_EQUALS||k==SDLK_PLUS) view.camera.zoom=std::min(4.0,view.camera.zoom*1.15);
                     else if(k==SDLK_MINUS) view.camera.zoom=std::max(0.5,view.camera.zoom/1.15);
                     else if(sim.selected) {
-                        if(k==SDLK_G&&crossing)sim.move(crossing->destination,clear);
+                        if(k==SDLK_G&&o.terrain&&!crossing&&!o.parked)sim.move(ra2::TerrainRegression::rampExit,clear);
+                        else if(k==SDLK_G&&crossing)sim.move(crossing->destination,clear);
                         else if(k==SDLK_Q||k==SDLK_E) sim.turnBody(k==SDLK_Q?-8192:8192);
                         else if(k==SDLK_A||k==SDLK_D) sim.turnTurret(k==SDLK_A?-8192:8192);
                         else if(k==SDLK_S) sim.stop();
                     }
                 }
             }
-            if(o.crossingSmoke){
+            if(o.crossingSmoke&&terrainStage==0){
                 if(frame==0&&!sim.selected)throw std::runtime_error("SDL crossing selection event failed");
-                if(frame==1&&(!sim.moving||sim.drive.destination!=ra2::cellCenter(92,101)))
+                if(frame==1&&(!sim.moving||sim.drive.destination!=ra2::Coord{23680,25984,o.terrain?416:0}))
                     throw std::runtime_error("SDL crossing right-click order failed");
+            }
+            if(o.terrainSmoke&&terrainStage==1){
+                if(stageFrame==0&&!sim.selected)throw std::runtime_error("SDL ramp selection failed");
+                if(stageFrame==1&&!sim.moving)throw std::runtime_error("SDL ramp right-click failed: "+sim.status);
             }
             if(o.smoke&&frame==92) SDL_SetModState(SDL_KMOD_NONE);
             if(o.smoke) {
@@ -194,7 +215,7 @@ int main(int argc,char** argv) {
             // Smoke drives the real scheduler with a deterministic late-host clock.
             const auto milliseconds=(o.smoke||o.crossingSmoke)?std::uint32_t(frame*96):std::uint32_t(now/1000000);
             const auto oldTick=sim.tick;pacer.pause(sim.paused);
-            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&frame==0);
+            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&(frame==0||(o.terrainSmoke&&terrainStage==1&&stageFrame==0)));
             if(advanced) {pacer.begin(milliseconds);sim.step();}
             if(o.smoke&&frame==12) pauseViaEvent=sim.paused&&sim.tick==oldTick;
             if(o.smoke&&frame==13) pauseViaEvent&=!sim.paused&&sim.tick==oldTick+1;
@@ -206,15 +227,18 @@ int main(int argc,char** argv) {
             // refresh the camera/UI at ~16 ms intervals as a host adaptation.
             if(advanced||o.smoke||o.crossingSmoke||frame==0||now-lastRender>=16000000) {
                 lastRender=now;
-                view.draw(sim);if(crossingCheck)crossingCheck->sample(sim,view);
+                view.draw(sim);if(crossingCheck&&terrainStage==0)crossingCheck->sample(sim,view);
+                if(terrainCheck&&terrainStage==1)terrainCheck->ramp(sim,view);
+                if(terrainCheck&&terrainStage==2)terrainCheck->cliff(sim,view);
                 check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),Width*4));
                 check(SDL_SetRenderDrawColor(renderer.get(),0,0,0,255));check(SDL_RenderClear(renderer.get()));check(SDL_RenderTexture(renderer.get(),texture.get(),nullptr,nullptr));
                 check(SDL_SetRenderDrawColor(renderer.get(),14,19,23,255));SDL_FRect top{0,0,Width,69},bottom{0,Height-46,Width,46};check(SDL_RenderFillRect(renderer.get(),&top));check(SDL_RenderFillRect(renderer.get(),&bottom));
                 check(SDL_SetRenderDrawColor(renderer.get(),226,233,228,255));
                 if(o.smoke&&frame==14)treeViaEvent|=view.sceneryPixels>0&&view.sceneryShadowPixels>0;
                 if(o.smoke&&frame==16)propViaEvent|=view.propPixels>0&&view.propShadowPixels>0;
-                check(SDL_RenderDebugText(renderer.get(),14,12,"RED ALERT 2 NATIVE / MILESTONE 20 / RHINO AND SCENERY TRAVERSAL"));
-                check(SDL_RenderDebugText(renderer.get(),14,29,crossing?
+                check(SDL_RenderDebugText(renderer.get(),14,12,o.terrain?"RED ALERT 2 NATIVE / PREPARED TERRAIN, LIVE HEIGHT AND RAMP POSE":"RED ALERT 2 NATIVE / RHINO AND SCENERY TRAVERSAL"));
+                check(SDL_RenderDebugText(renderer.get(),14,29,o.terrain?
+                    "Terrain demo: select, G crosses ramp, R resets | Direct routes, clearance, picking and camera are host policies":crossing?
                     "CROSSING: select Rhino, G to cross past traffic light, R to reset | Camera, controls and full redraw are host policies":
                     "Recovered ordinary Unit/Terrain traversal | Full actor lifetime, frame scheduling, visibility and UI remain open"));
                 check(SDL_RenderDebugText(renderer.get(),14,46,"LMB select | RMB direct move | Ctrl-RMB waypoint | Shift-RMB aim | Q/E body | A/D turret"));
@@ -225,9 +249,16 @@ int main(int argc,char** argv) {
                 check(SDL_RenderDebugText(renderer.get(),14,Height-17,info.c_str()));
                 check(SDL_RenderPresent(renderer.get()));++frame;
             }
-            if(o.crossingSmoke&&frame>1&&!sim.moving){
-                crossingCheck->finish(sim,view);std::cout<<"SDL crossing selection, right-click order and presentation: PASS\n";running=false;
+            if(o.crossingSmoke&&terrainStage==0&&frame>1&&!sim.moving){
+                crossingCheck->finish(sim,view);std::cout<<"SDL crossing selection, right-click order and presentation: PASS\n";
+                if(o.terrainSmoke){terrainStage=1;stageFrame=-1;sim=ra2::terrainSimulation(assets,ra2::TerrainRegression::rampEntry,16384);view.center(sim);pacer.reset();}
+                else running=false;
+            }else if(o.terrainSmoke&&terrainStage==1&&stageFrame>1&&!sim.moving){
+                terrainCheck->finishRamp(sim,view);terrainStage=2;stageFrame=-1;sim=ra2::terrainSimulation(assets,ra2::TerrainRegression::cliffEntry,49152);view.center(sim);pacer.reset();
+            }else if(o.terrainSmoke&&terrainStage==2&&stageFrame==0){
+                std::cout<<"SDL terrain crossing, ramp selection/right-click, body/shadow pose and parked cliff: PASS\n";running=false;
             }
+            if(o.terrainSmoke)++stageFrame;
             if(o.crossingSmoke&&frame>200)throw std::runtime_error("SDL crossing did not finish");
             if(o.smoke&&frame==90) {
                 if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||!colorViaEvent||!lightViaEvent||!treeViaEvent||!propViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement/light/scenery smoke failed");

@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Native prepared terrain movement](TERRAIN_RUNTIME_1006.md) is now available with
+`./run.command --terrain-demo` and `--parked-cliff-demo`. Actual SDL selection,
+level crossing, ramp height/tilt/shadow and parked-cliff occlusion pass. All 13,515
+prepared Cells match an isolated original parent projection from owned inputs.
+Controls, direct routing/clearance, initial records and Mark/occupation effects
+remain host adapters; this is not full startup/frame parity. Only Apple Silicon
+macOS is tested. Complete base RA2, then YR, remain incomplete.
+
+Historical checkpoint notes below retain their scope at the time of recovery.
+
+
 [Live movement through complete Unit drawing](MOVING_UNIT_WORLD_1006.md)
 now matches **228 fresh original results / 867 movement ticks / 92 complete draws**.
 The same actor supplies location, height, Facing and stored ramps to body/turret/

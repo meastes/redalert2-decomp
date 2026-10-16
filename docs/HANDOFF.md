@@ -1,3 +1,94 @@
+# Handoff — native prepared terrain movement delivery
+
+After `be14435`, [TERRAIN_RUNTIME_1006.md](TERRAIN_RUNTIME_1006.md) delivers the
+opt-in original-file prepared map → ordinary Process → live body/turret/barrel/
+shadow/cache/raster/staging/Foot/base/RGB565 path. Actual SDL selection/right-click,
+level crossing, ramp height/pose and parked cliff pass. This completes the bounded
+terrain-crossing capability locally; it is not independent acceptance or original
+whole-frame parity. Complete native base RA2, then Yuri's Revenge, remain incomplete.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Left-click Rhino then G crosses the fixed ramp; R resets. `--parked-cliff-demo`
+shows derived-height cliff occlusion. Q/E turns, A/D aims, S finishes the committed
+track and stops; arrows/wheel pan/zoom. Right-click uses approximate Cell-center
+picking and bounded direct routes. Existing `--crossing-light-demo` remains the
+default flat-profile comparison. Only Apple Silicon macOS is tested.
+
+`PreparedTerrainMap` owns canonical Cells/table/images and actual later two-pass
+finalization; each simulation/preview/renderer owns its lazy floor/fallback view.
+The SDL-free `ra2_scenarios` library orchestrates assets, simulation and rendering.
+Source declaration order handles gaps in OverlayTypes numeric keys. No final
+records or oracle commands enter runtime. Preserve actual SetHeight/Unlimbo,
+fractional Z and independent stored body/current-Cell shadow ramps and repeated
+relative-height/point queries. Keep older entry guards. Unsupported routes now
+return status without mutating the actor; unrelated failures still propagate.
+
+Current exact-original projection proof:
+`private/map-depth-1006/terrain-runtime-map-v3/`. All **13,515 Cells** and selected
+lighting/overlay/owner fields match original finalization with the demo's empty
+building registry. **255 source slices** are pinned, including 251 distinct TMP
+files behind 268 resident type slots. The applicable historic map/rules/theater/
+TMP slice hashes match; art is additionally recorded. The earlier fixture supplies
+a synthetic owner-7 building and therefore differs at 95 wall owners. The fresh
+case explicitly removes that input building, not final fields. V1 used a
+nonstandard envelope; v2 preceded the final replay-destination guard. Both remain
+historical. Current v3 fresh and normal/sanitizer replay pass. The 98 existing
+replay records retain unchanged source and runner identities without reexecution.
+
+Actual SDL evidence `private/map-depth-1006/terrain-sdl-v2/`:
+level crossing **79 samples / 78 updates**, maximum 150 hidden pixels across 22
+samples, then emergence; complete Unit caller/two lights, fresh final/cache bypass,
+offscreen/partial clipping/pan checks. Fixed ramp `(65.5,26.5)`→`(69.5,26.5)`,
+heading 16384: **44 updates, 29 tilted samples, one ramp-lag sample, 23 positive
+relative heights**, Z416..676 including initial state. No negative-height sample
+is claimed for that route. Every moving frame matches bypass. Parked `(51.5,72.5)`,
+heading 49152: **derived Z416/depth-52/gradient2, 153 visible/886 rejected pixels**,
+fresh/bypass/pan equality. Private output images were inspected. These tests use
+actual SDL input/render/present, not the offscreen preview CLI.
+
+Both full builds, **761 Python tests, 53 normal / 52 sanitizer CTests**, owned
+terrain checks, existing 170-frame SDL baseline with/without light, existing light
+crossing and final terrain SDL pass. Source/privacy, AST/link/diff and exact-engine
+hash audits pass. The normal link emits an innocuous duplicate static-library
+warning; no compile error or sanitizer diagnostic. Current arm64 app SHA256:
+`61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+Closing audit: `private/map-depth-1006/terrain-closing-audit.py` / JSON. Current
+inventory: **100 replay records / 6,376 source entries**, recursively 6,642 checked;
+98 prior records unchanged, 446 Python ASTs / 830 links / 943 source candidates.
+
+Measured final fresh original **14.162 s**, CLI **23.464 s**; normal replay **3.467 s**, sanitizer replay **11.178 s**.
+The current receipt folder retains the exact values. Test-command **2.161 s** (CTest1.17), Python wall
+**1.711 s** (unittest0.526), sanitizer CTest wall **7.754 s** (CTest7.55), owned
+native **0.445 s**, owned sanitizer **10.795 s**, final SDL terrain **1.812 s**,
+default SDL **1.719 s**, light SDL **1.654 s**, light crossing **1.048 s**.
+Independent checks ran concurrently. Full inherited delivery/build and failed-
+attempt times are unavailable. The earlier inherited recovery commit `be14435`
+is already closed; its original times/counts below are not fresh runtime results.
+No workers or new caching infrastructure.
+
+Initial/type/house fields, primary TMP selection, host parsers/raw overlay
+placement, empty actor/building registries, Mark/occupation/admission/reservation/
+mission/notification effects, direct routes/clearance, camera/input/visibility,
+healthy presentation state, zero rocking and successful allocation remain explicit
+adapters. Overlays are prepared but not newly rendered/traversed; bridges/tubes/
+attached CellTags and other unsupported routes are refused. Complete startup,
+variant/RNG loading, original actor construction, occupation/clearance/pathfinding,
+cache lifetime/scheduling and whole frames remain open. Next recover actual Unit
+Mark/occupation effects needed by ordinary supported movement, compare state/
+queries/ordered writes, then join the verified chain and rerun move/stop/turn SDL
+acceptance. General combat/economy/AI/campaigns/multiplayer/audio/saves/YR remain later.
+
+Both supplied executable copies still hash equal at 4,485,392 bytes / e6418111...;
+embedded 1.08, supplied 1.006 lineage and reported no-CD changes remain distinct,
+pristine authenticity unverified. New map-runtime-data.bin is a private hash-pinned
+export of already recovered immutable tables; runtime reads no new exe ranges.
+No new Windows action/transfer/download/DRM/system change, upstream code/dependency,
+source-install/disc/outpost2-native write or publication occurred. Preparation
+failures and repaired input assumptions are recorded in the runtime note; no
+original instruction was patched or failed output accepted.
+
+# Historical checkpoints
+
 # Handoff — live terrain movement through complete Unit drawing
 
 After `9597abe`, [MOVING_UNIT_WORLD_1006.md](MOVING_UNIT_WORLD_1006.md) joins

@@ -185,6 +185,29 @@ void GameAssets::prepareSceneryLifecycle(const TerrainLifeServices& services) {
 }
 const MapCell* GameAssets::cell(int x,int y) const {auto it=cellIndex.find({x,y});return it==cellIndex.end()?nullptr:&map.cells[it->second];}
 const TileImage& GameAssets::tile(const MapCell& c) const {return tiles.at(c.tile).at(c.sub);}
+void GameAssets::prepareTerrainMap(int levelHeight,int bridgeHeight){
+    if(preparedTerrain)throw std::runtime_error("Terrain already prepared");
+    if(engineDataSource!=PatchedEngineSha||mapName!="mp03t4.map"||passive)
+        throw std::runtime_error("Terrain mode requires supplied base 1.006, stock non-Passive HTNK and mp03t4.map");
+    const Ini rules(store.require("rules.ini").text());
+    if(rules.boolean("HTNK","Accelerates")||rules.boolean("HTNK","IsTrain"))throw std::runtime_error("Accelerating/train terrain movement requires recovery");
+    auto prepared=std::make_shared<PreparedTerrainMap>(store,Ini(store.require(mapName).text()),
+        readMapRuntimeData(readFile(preparedDataPath(engineDataSource,"map-runtime-data.bin"))),levelHeight,bridgeHeight);
+    for(auto& c:map.cells){
+        const auto* value=prepared->find(c.x,c.y);if(!value)throw std::runtime_error("Prepared Cell missing from display map");
+        const auto& v=value->input;c.tile=v.tile==65535?0u:std::uint32_t(v.tile);c.sub=v.tile==65535?0:v.subTile;c.z=std::uint8_t(v.level);
+        if(!tiles.contains(c.tile))tiles.emplace(c.tile,readTmp(store.require(prepared->filenames.at(c.tile))));
+        if(c.sub>=tiles.at(c.tile).size()||tiles.at(c.tile)[c.sub].pixels.empty())throw std::runtime_error("Prepared display TMP is missing");
+    }
+    preparedTerrain=std::move(prepared);
+}
+bool GameAssets::clearTerrainCell(int x,int y) const{
+    if(!preparedTerrain||occupied.contains({x,y}))return false;
+    const auto* c=preparedTerrain->find(x,y);if(!c||c->overlay!=-1||c->input.tube!=-1||c->input.slope>20||(c->input.flags&0x100u))return false;
+    const auto& v=c->input;if(v.land<0||v.land>=12||preparedTerrain->land[std::size_t(v.land)].speed[unsigned(LandSpeed::Track)]<=.01f)return false;
+    const double u=(x-y+map.width-1)*.5,w=(x+y-map.width-1)*.5;const auto& b=map.local;
+    return u>=b[0]&&w>=b[1]&&u<b[0]+b[2]&&w<b[1]+b[3];
+}
 bool GameAssets::clearCell(int x,int y,int z) const {
     auto c=cell(x,y);if(!c||c->z!=z||occupied.contains({x,y})) return false;
     const double u=(x-y+map.width-1)*0.5,v=(x+y-map.width-1)*0.5;
