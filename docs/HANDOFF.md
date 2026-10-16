@@ -1,3 +1,79 @@
+# Handoff — actor height and stored Drive ramp state
+
+October 15, 2026, after `0bce269`.
+[ACTOR_GROUND_STATE_1006.md](ACTOR_GROUND_STATE_1006.md) adds **1,696 fresh
+exact-engine results**, followed by normal and ASan/UBSan replays, for complete
+Object relative SetHeight, Drive Force_New_Slope/Unlimbo and only the ramp-change
+prefix of Process. Actual nested Cell/map/floor and timer children execute.
+Helpers remain unwired; this is locally verified, not independent acceptance or
+a new playable milestone. Complete native base RA2 then Yuri's Revenge remain active.
+
+Preserve bridge-height addition before Mark, current-coordinate copying after
+Mark(0), wrapped floor-plus-offset Z before Mark(1), both current-Cell lookups,
+previous-before-current ramp stores, three-tick changed-ramp transitions and no
+state writes for equal ramps. Direct Force retains full signed input; Cell ramp
+reads retain their unsigned byte. Process stops exactly before `0x4A064A`; no
+complete locomotion/placement caller is claimed. Mark effects are supplied services.
+The original timer constructor leaves a copied temporary padding word untouched;
+its scratch input is supplied at Force child/prefix entry, not recovered game
+initialization. Original instructions remain unchanged. Store observers are
+read-only; selected supplied Mark/getter mutations test ordering, not arbitrary aliasing.
+
+Six complete added ranges / 156 instructions and the prior floor family are pinned.
+The complete 493-instruction Process parent establishes alignment; only its first
+30 instructions execute. Actual counts: **906 height/floor setters, 1,278 current-Cell
+getters / 2,556 map lookups, 545 Force calls, 429 Unlimbo wrappers, 831 timer
+constructors and 849 prefixes**. There are 1,451 audited complete root calls,
+9,162 actual scalar stores and 953 separately counted supplied service/scratch
+scalar writes. Complete-root return/ESP/callee-saved/caller-tail, prefix endpoint/
+prologue, execution bounds, image writes, immutable input regions and whole arena/
+fallback canaries are guarded. Selected ordered events/state and final lazy floor
+bytes match; no full native lazy-initializer write order or actual Mark behavior claim.
+Twelve native safety refusals are separate from original parity.
+
+Receipts: `private/map-depth-1006/actor-ground-state-v1/`. Both builds,
+**702 Python tests, 48 normal / 47 sanitizer CTests**, source/diff/link/AST audits
+pass. Closing inventory: **84 replay sets / 3,856 source entries**, recursively
+4,122 checked entries. **82 prior sets retain unchanged source/runner/input/
+expectation identities without reexecution.** Source audit: 876 candidates.
+The arm64 application retains SHA256 `b736d742...`; prior actual SDL selection/
+right-click/moving-light/occlusion/clipping/culling/bypass/pan/no-trail evidence
+remains applicable. No new SDL capture or playable capability is claimed.
+
+Fresh CLI/original/native times: **3.327 / 2.531 / 0.099 s**. Normal replay
+CLI/native **0.916 / 0.135 s**; sanitizer **5.782 / 4.415 s**. Measured boundary
+build **6.609 s**, test-command wall **1.038 s** (CTest 0.47), Python unittest wall
+**1.467 s** (unittest 0.397), sanitizer CTest wall **4.643 s** (CTest 4.60).
+Initial build, sanitizer build and full inherited-delivery elapsed are unavailable.
+Closing audit records interval since `0bce269`, excluding final docs/commit, not
+full work time. No caching infrastructure or workers introduced.
+
+The first fresh comparison rejected a fixture padding input seeded before outer
+Unlimbo: its actual getter overwrote that stack slot. The corrected fixture supplies
+the opaque word at Force child entry and passes fresh; no failed expectations were
+accepted or relabeled. The initial setter inspection length missed two final bytes;
+it now ends after the actual ret. No original code was patched or gameplay repair
+needed. The failed first generation's exact duration was not measured separately.
+
+Both supplied engines remain 4,485,392 bytes / e6418111...; embedded 1.08,
+supplied 1.006 lineage and reported no-CD modifications remain distinct. Pristine
+authenticity is unverified. The approved Windows copy already exists; no new
+Windows action/transfer, source-install/system change, upstream/header/generated/
+lifted code or extracted data incorporation. Runtime binary reads/prepared formats
+and SDL-free simulation boundaries are unchanged. Only Apple Silicon macOS is tested.
+
+Commands are in the linked note. Existing playable demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. The new state writers do not change that demo.
+Next recover actual placement/movement callers and stored ramp-to-body-pose
+consumption, then join these inputs to prepared-map complete drawing before
+runtime promotion. Existing ground-world receipts retain supplied actor Z and
+flat/settled lit locomotor state. Actual SDL level crossing and parked `(51,72)`,
+elevation 4 remain acceptance scenarios. General pathfinding, combat, economy, AI,
+campaigns, multiplayer, audio, original saves and Yuri's Revenge remain later work.
+
+# Historical checkpoints
+
 # Handoff — prepared ground Unit and shadow consumers
 
 October 15, 2026, after `6957a16`.

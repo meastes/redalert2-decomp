@@ -1,5 +1,19 @@
 # Public reference workflow
 
+October 15 actor floor-height and stored Drive ramp writers:
+[ACTOR_GROUND_STATE_1006.md](ACTOR_GROUND_STATE_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `ObjectClass.h`, `FootClass.h`,
+`LocomotionClass.h`, `DriveLocomotionClass.h` and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` Shadows / LICENSE.
+Hypothesis: floor-relative actor writes and stored ramp transitions are distinct
+inputs that must precede drawing promotion. Exact base execution verifies 1,696
+results, complete SetHeight/Force/Unlimbo and actual repeated Cell/floor children;
+Process only its aligned ramp prefix. Mark effects and copied temporary padding
+remain explicit supplied services/state; original placement/movement callers and
+body-pose consumption remain open. YR/recomp names are leads, not an oracle.
+Existing license boundaries apply; no upstream/header/generated/lifted code/data
+incorporated. Runtime and prior profile scopes stay unchanged.
+
 October 15 prepared ground Unit/shadow join:
 [GROUND_UNIT_WORLD_1006.md](GROUND_UNIT_WORLD_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,

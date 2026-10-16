@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Actor height and Drive ramp state](docs/ACTOR_GROUND_STATE_1006.md) now match
+1,696 fresh exact-engine results and both replays. The relative-height setter and
+initial/changed-ramp writers are recovered; complete placement/movement callers
+and body-pose integration remain open. Helpers are unwired and the demo is unchanged.
+
 [Prepared ground Unit/shadow drawing](docs/GROUND_UNIT_WORLD_1006.md) now matches
 87 fresh exact-engine results, including 43 complete draws on all 21 current-Cell
 ramps and the supplied map. Actual floor height, Drive pose and repeated shadow
