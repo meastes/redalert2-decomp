@@ -451,3 +451,7 @@ add_test(NAME actor-ground-state-domain COMMAND actor-ground-state-vectors --gua
 add_executable(drive-body-pose-vectors tests/drive_body_pose_vectors.cpp)
 target_link_libraries(drive-body-pose-vectors PRIVATE ra2_render)
 add_test(NAME drive-body-pose-domain COMMAND drive-body-pose-vectors --guards)
+target_sources(ra2_sim PRIVATE src/sim/GroundMovementPlacement.cpp)
+add_executable(ground-movement-placement-vectors tests/ground_movement_placement_vectors.cpp)
+target_link_libraries(ground-movement-placement-vectors PRIVATE ra2_assets OpenSSL::Crypto)
+add_test(NAME ground-movement-placement-domain COMMAND ground-movement-placement-vectors --guards)

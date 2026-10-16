@@ -1,3 +1,81 @@
+# Handoff — Drive location and floor-height placement
+
+After `1ce16a6`, [GROUND_MOVEMENT_PLACEMENT_1006.md](GROUND_MOVEMENT_PLACEMENT_1006.md)
+adds **1,108 fresh exact-engine comparisons**, then normal and ASan/UBSan replays,
+for complete Foot/Object SetLocation and two scoped Drive Advance placement blocks.
+Actual relative SetHeight/map-floor/Cell-floor/FTOL children execute unchanged.
+This is a locally verified recovery checkpoint, not independent acceptance or a
+new playable milestone. Helpers remain unwired; complete native base RA2 then
+Yuri's Revenge remain incomplete.
+
+Preserve Foot's saved nonzero marked-byte branch and X/Y/Z read/store order.
+Residual movement compares signed /256 results after word truncation. Same-Cell
+movement clears/restores marked byte around location and SetHeight(0); cross-Cell
+movement uses Mark(0), location, SetHeight(0), Mark(1), retaining any nested Mark
+calls implied by supplied service effects. Candidate Z is intermediate; floor plus
+bridge offset determines final Z. The committed same-Cell block restores marked
+after location, then tests on-map before separately clearing/restoring it around
+SetHeight(0). Zero on-map exits before floor work.
+
+Two complete added roots / **33 instructions**, two aligned blocks / **84
+instructions** and the earlier height family are pinned. Complete **1,613-instruction
+Advance parent is inspected only**, except the two blocks. Candidates, entry
+registers and parent scratch are supplied. The on-map-false branch stops before
+`0x4A263A` cleanup. Complete Advance/Process/candidate calculation, other committed
+cross-Cell placement, route/clearance, actual Unit Mark/occupation/redraw, actor
+construction, body/world/runtime/startup/frame behavior remain open.
+
+Actual counts: **100 audited complete roots, 1,008 scoped blocks, 1,108 Foot/Object
+setters, 960 SetHeight/map-floor/Cell-floor calls, 1,884 FTOL calls, 6,164 actor
+scalar stores and 1,260 supplied Mark calls**. Exact ordered calls/selected stores,
+actor/candidate bytes and lazy floor/fallback state match. Complete-call return/ESP/
+callee-saved/caller-tail, block endpoint/ESP/parent records, selected scratch bytes,
+execution bounds, immutable inputs/code, arena/fallback and permitted writes are
+guarded. Thirteen native safety refusals remain separate from original parity.
+Mark mutations are explicit services; arbitrary aliases/throwing services and full
+native internal-store/read order are not claimed.
+
+Receipts: `private/map-depth-1006/movement-placement-v1/`. Both builds, **718 Python
+tests, 50 normal / 49 sanitizer CTests**, source/diff/link/AST audits pass. Closing
+inventory: **88 replay sets / 4,056 source entries**, recursively 4,322 checked.
+**86 previous sets retain unchanged source/runner/input/expectation identities
+without reexecution.** Source audit: 895 candidates. Arm64 app retains SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`;
+earlier actual SDL selection/right-click/moving-light/occlusion/clipping/culling/
+bypass/pan/no-trail evidence remains applicable. No new SDL capture/playable claim.
+
+Fresh CLI/original/native: **5.187 / 3.306 / 0.082 s**. Normal replay CLI/native
+**1.149 / 0.050 s**; sanitizer **4.353 / 2.725 s**. Boundary build **14.282 s**,
+test-command wall **1.370 s** (CTest 0.67), Python unittest wall **3.186 s**
+(unittest 1.309), sanitizer build **26.094 s**, sanitizer CTest wall **3.265 s**
+(CTest 3.20). Initial builds/failed attempts/full delivery effort are not separately
+measured. Closing audit's interval since `1ce16a6` includes idle time, not measured
+work time. No workers or caching infrastructure introduced.
+
+First generation stopped on inherited timer-fixture setup unrelated to this family.
+Two comparisons rejected fixture observer mistakes: an extra native current-Cell
+event and high register bits reported for a byte store. Those two diagnostics had
+matching final state; corrected traces/widths now pass fresh. No failed expectations
+were accepted, original instructions modified or gameplay repair needed.
+
+Both supplied engines were rehashed equal, 4,485,392 bytes / e6418111... . Embedded
+1.08, supplied 1.006 lineage and reported no-CD modifications remain distinct;
+pristine authenticity is unverified. No new Windows/transfer/download/source-install/
+disc/system action, upstream/header/generated/lifted code or data incorporation.
+Runtime executable reads/prepared formats are unchanged. Simulation remains SDL-free;
+only Apple Silicon macOS is tested.
+
+Commands and boundaries are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Next bind the actual placement children into complete
+ordinary Advance and stored ramp/body state on prepared Cells, then complete
+drawing/runtime integration. Actual SDL level crossing and parked `(51,72)`,
+elevation 4 remain required acceptance scenarios. General pathfinding, combat,
+economy, AI, campaigns, multiplayer, audio, original saves and Yuri's Revenge remain
+later work; this checkpoint does not complete the game.
+
+# Historical checkpoints
+
 # Handoff — stored-ramp Drive body pose
 
 October 15, 2026, after `3addd1e`.
