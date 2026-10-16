@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Prepared-map movement and pose](docs/PREPARED_DRIVE_STATE_1006.md) now joins
+finalized Cells, actual height/ramp writers, complete ordinary Drive movement and
+both body/shadow poses: 6,652 fresh original movement ticks / 13,304 pose calls.
+Stored body ramps and current-Cell shadows can differ; fractional Z retention
+also produces positive relative heights. Complete drawing must cover those live
+states before runtime promotion and SDL crossing/cliff acceptance. The demo is
+unchanged; complete base RA2 then Yuri's Revenge remain incomplete.
+
 [Terrain-aware ordinary Drive Process](docs/GROUND_DRIVE_PROCESS_1006.md) now
 matches 194 fresh sequences / 28,552 complete original Process calls and both
 replays. Complete preparation, queued turns/track consumption, actual floor/speed
