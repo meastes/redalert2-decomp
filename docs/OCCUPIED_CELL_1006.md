@@ -1,5 +1,10 @@
 # Occupied Cell passability and joined Unit recalculation
 
+Later [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) joins these actual
+children into complete ordinary Process on shared prepared Cells. This note's
+standalone/membership proofs retain their checkpoint scope; runtime adoption
+still requires separate mutable simulation ownership and SDL acceptance.
+
 After `1fa329a`, actual resident Cell recalculation joins Unit Mark/membership/
 discovery/occupation on shared Cells. **796 fresh standalone results** and **367
 fresh joined sequences / 1,921 complete calls** match native, with normal and

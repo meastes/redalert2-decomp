@@ -54,6 +54,10 @@ void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data
         }
         const auto p=point(s.index);
         const Coord next{p.x,p.y,0};
+        if(svc.occupationEligible&&svc.occupationEligible()){
+            svc.unmarkOccupation(s.actor.position);
+            s.reached5a0=0;write(w,0x5a0,0);s.reached5a1=0;write(w,0x5a1,0);
+        }
         if(same(s.actor.position,next)){
             const std::uint8_t onMap=1;
             placeDriveCommittedSameCell(s.actor,next,onMap,0,svc.ground,w);

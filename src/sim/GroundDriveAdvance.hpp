@@ -20,6 +20,9 @@ struct GroundDriveAdvanceServices {
     std::function<const void*(Coord)> coordinateCell;
     std::function<void(std::int16_t,std::int16_t)> wordCell;
     std::function<void(Coord)> unmarkOccupation;
+    // Actual Unit +0xBC returns the live +0x5A0 byte. Earlier supplied-false
+    // fixtures leave this empty; the mutable membership join binds the getter.
+    std::function<std::uint8_t()> occupationEligible;
     std::function<void(int)> notify;
     std::function<void()> postCell;
     // In the queued non-Passive join, the original still tests admission before

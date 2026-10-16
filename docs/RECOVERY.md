@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) joins complete ordinary
+Process with actual Unit Mark/membership/visibility/discovery/occupation/occupied
+Cell recalculation on shared finalized Cells: 84 fresh results / 6,652 ticks,
+782 Mark calls/recalculations, 13,304 poses and both replays. Actual Unit +BC
+reads live +5A0; 175 committed steps unmark at the old location then clear5A0/5A1
+before placement. Earlier false-service profiles retain unchanged projections.
+The binding is unwired. Establish simulation-owned mutable map storage, preserving
+renderer/preview isolation, before SDL move/stop/turn adoption. Initial actor/
+House/visibility/admission/reservation/mission/ownership remain supplied.
+
 [Occupied Cell recalculation](OCCUPIED_CELL_1006.md) joins actual complete Cell,
 LAT/TMP/permission and occupied passability into Unit Mark/membership/discovery/
 occupation: 796 standalone results and 367 sequences / 1,921 joined calls, both

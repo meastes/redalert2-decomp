@@ -1,5 +1,10 @@
 # Native prepared terrain, movement and Unit drawing
 
+Current source-inventory proof is `terrain-runtime-map-v9`, refreshed in
+[MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) with unchanged v8 selected
+outputs/inputs and both replays. The new mutable membership binding is unwired;
+the runtime behavior below keeps its existing adapters and scope.
+
 Current source-inventory proof refresh is `terrain-runtime-map-v6`, recorded in
 [UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md). Selected outputs/inputs are
 unchanged from v3/v4/v5; fresh original and both replays pass. The delivery evidence

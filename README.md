@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Movement with Unit membership](docs/MEMBERSHIP_DRIVE_1006.md) now matches 6,652
+complete original movement ticks with actual Mark, discovery, occupation and
+occupied Cell recalculation on shared prepared Cells. Both replays pass. A newly
+reached branch clears occupation at the old location before placement. The helper
+is unwired; mutable simulation-map ownership and SDL move/stop/turn adoption are
+next. Earlier checkpoint notes retain their scopes.
+
 [Native prepared terrain movement](docs/TERRAIN_RUNTIME_1006.md) is now available with
 `./run.command --terrain-demo` and `--parked-cliff-demo`. Actual SDL selection,
 level crossing, ramp height/tilt/shadow and parked-cliff occlusion pass. All 13,515
