@@ -1,3 +1,86 @@
+# Handoff — occupied Cell recalculation joined to Unit membership
+
+After `1fa329a`, [OCCUPIED_CELL_1006.md](OCCUPIED_CELL_1006.md) replaces occupied
+Cell recalculation's supplied service in a new complete joined profile. **796
+fresh standalone results** and **367 fresh sequences / 1,921 complete calls**
+match native, with normal and ASan/UBSan replays. Actual complete Cell/LAT/TMP/
+permission/passability now observes Unit Mark/membership/discovery/occupation on
+shared records. Helpers remain SDL-free and unwired; complete native base RA2,
+then YR, remain incomplete. No new playable capability, independent acceptance or
+original-frame fidelity is claimed. No workers.
+
+Preserve primary head +E4 only, linked Next +30, Unit-kind continuation, Building
+type135A/House142 immediate return versus type1359/mission intermediate6 followed
+by continued traversal/final0, and Terrain's exact theater1 field selection.
+Do not take a maximum of passability writes. Shared canonical Next/fallback and
+live TMP/type inputs feed actual Cell recalculation; retain invalid-image versus
+ordinary map-buffer write order. Initial actor/House/type/TMP/geometry/Wheel/LAT
+records, null Tag/loading1/no-overlay/no-allocation domain and atexit effects
+remain supplied. Native cycle/unknown-kind/binding guards are safety boundaries.
+
+Current private proofs under `private/map-depth-1006/`:
+`occupied-cell-v2`, `occupied-membership-v2`, `unit-membership-v5`,
+`unit-discovery-v3`, `unit-membership-discovery-v3`, `terrain-runtime-map-v8`.
+All have fresh original evidence and both replays. Old domains retain prior
+commands/results/labels; runtime retains all 13,515 selected Cells / 255 input
+slices. Both occupied v2 sets retain v1 commands/results/labels; earlier receipts
+remain historical. Standalone v1 predates the shared vector-source change; joined
+v2 strengthens actual-child entry assertions. No original instruction modified or
+failed expectation accepted.
+
+Complete passability plus three actual kind leaves: four ranges / 148 instructions;
+combined allowlist110 / 5,846 instructions, joined enters65 / 4,004. Standalone
+audits796 roots / 838 selected stores; joined1,932 roots including11 initialization
+calls / 22,543 selected stores, 1,548 recalculations / 536 occupied Unit-kind queries.
+Atexit remains734 supplied calls. Caller/register/return, block/width/write, input/
+dispatch/constant, full arenas, unselected buffer capacity, ordered selected
+events and final floor digests pass. Full native machine-store/read order and
+original construction/ownership remain outside the proof.
+
+Both builds, **802 Python tests, 58 normal / 57 sanitizer CTests**, closing
+source/receipt/AST/link/privacy/diff checks and actual SDL terrain regression pass.
+Crossing78 updates; ramp44 / 29 tilted / one lag / 23 positive heights; parked
+Z416/depth-52/gradient2/153 visible/886 rejected. Visually inspected ramp and cliff
+captures. The new helper is not used by this SDL regression. App hash remains
+`61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+Private closing audit/timings: `occupied-cell-closing-audit.py` / JSON. Full
+inherited research/delivery elapsed is unavailable; independent checks ran
+concurrently. Builds17.029/28.053s, Python wall5.286 (unittest1.798), normal
+tests3.252, sanitizer6.501, actual SDL1.845. No sanitizer diagnostic or runtime/
+playtest repair. Existing harmless duplicate static-library warning remains.
+
+Before accepted evidence, inspection corrected a guessed Terrain vtable and a
+test-only SubTile offset was fixed before original joined execution. Two runtime
+replay CLI attempts omitted required data-dir and exited before comparison;
+corrected calls pass with failures retained privately. A documentation patch
+failed atomically on a historical heading and was corrected; optional image
+conversion lacked Pillow, so installed macOS sips converted private captures.
+No new dependency/system setting was introduced.
+
+Next join actual Mark/membership/discovery/occupation/recalculation into complete
+ordinary Process on shared owned prepared Cells, forwarding live actor fields
+and Cell mutations at original service boundaries. `PreparedDriveTerrain::bind`
+intentionally retains caller Mark/occupation services; do not promote partial
+mutable membership. Then verify runtime move/stop/turn with original state/query/
+write evidence and actual SDL acceptance. Admission/reservation/mission,
+construction/startup, host parsing/raw overlay placement/primary TMP, routes/
+clearance/picking/camera/presentation/ownership remain adapters. Bridges/general
+pathfinding/combat/economy/AI/campaigns/multiplayer/audio/original saves/YR remain
+later. Only Apple Silicon macOS is tested.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses the ramp, R resets, Q/E turns,
+A/D aims, S finishes the committed track and stops. Fresh/replay commands and
+scope are in the linked note. Both supplied binaries still match e6418111... /
+4,485,392 bytes; embedded1.08, supplied1.006 lineage and reported no-CD changes
+remain separate, pristine authenticity unverified. The previously authorized
+Windows private copy already exists; no new Windows action/transfer/download,
+source-install/disc/outpost2 write, DRM/system change, upstream/header/generated/
+lifted code/new dependency incorporation, runtime executable-read expansion or
+publication occurred. Keep the overall reconstruction goal active.
+
+# Historical checkpoints
+
 # Handoff — Unit visibility and discovery joined to membership
 
 After `89456e4`, [UNIT_DISCOVERY_1006.md](UNIT_DISCOVERY_1006.md) replaces three

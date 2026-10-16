@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Occupied Cell recovery](OCCUPIED_CELL_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` BuildingType LaserFencePost/
+LaserFence, TerrainType occupation fields and Scenario Theater declarations.
+Hypothesis: occupied-list passability must execute inside Unit membership's
+shared Cell recalculation. Base vtable/routine inspection and fresh execution
+verify ordered assignments and exact theater selection; numeric native fields
+avoid promoting YR names to base facts. No YRpp license file found. Retained recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` MIT text covers own tools/docs,
+excludes lifted/original code and retains stale The Movies wording. No upstream/
+header/generated/lifted code, extracted table or new dependency incorporated.
+
 [Unit discovery recovery](UNIT_DISCOVERY_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` MapClass visibility, ObjectClass
 DiscoveredBy, TechnoClass discovery fields and HouseClass control declarations.

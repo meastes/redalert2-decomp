@@ -8,6 +8,13 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Occupied Cell recovery](docs/OCCUPIED_CELL_1006.md) now joins actual resident
+recalculation, LAT/TMP and occupied passability into Unit Mark/membership:
+796 standalone results and 367 sequences / 1,921 calls match the original, with
+both replays. Ordered intermediate writes and shared list/fallback state are
+preserved. Helpers remain unwired pending the complete Process join; the playable
+terrain demo is unchanged. Earlier notes retain their checkpoint scopes.
+
 [Unit visibility/discovery recovery](docs/UNIT_DISCOVERY_1006.md) now joins actual
 visibility, discovery notification and mission queuing into Mark/membership:
 560 fresh sequences / 3,376 calls, plus 884 child/initialization results and both

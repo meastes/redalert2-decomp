@@ -1,5 +1,10 @@
 # Unit visibility and discovery
 
+Later [occupied Cell recovery](OCCUPIED_CELL_1006.md) replaces recalculation's
+service in a new joined profile. Current old-domain proofs are discovery-v3,
+membership-discovery-v3 and membership-v5, with unchanged commands/results/labels;
+the broad runtime projection is v8. The checkpoint scopes below remain historical.
+
 After `89456e4`, the actual map visibility predicates and Unit discovery notification
 join complete Object/Techno/Foot Mark, map/Cell membership and occupation with
 shared floor state. **560 fresh sequences / 3,376 complete calls** match native
