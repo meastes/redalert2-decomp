@@ -81,6 +81,12 @@ initialization/pose and nonflat actor shadow integration remain separate work.
 The normal and sanitizer domain guard checks include refusal of nonflat current
 Cells. Do not remove that guard or apply flat shadow identity to a ramp.
 
+Subsequent [VOXEL_RAMP_SHADOW_1006.md](VOXEL_RAMP_SHADOW_1006.md) recovers all
+21 initialized shadow matrices for supplied tilt globals. The complete initializer
+was already inspected/executed as earlier shadow fixture setup; its nonflat table
+outputs now have differential proof. Angle startup and actual Drive pose/key/
+relative-height integration remain open, so the current-ramp-zero guard stays.
+
 ## Coordinate lookup evidence
 
 `tests/compare_map_coordinate_cell.py` independently executes the complete

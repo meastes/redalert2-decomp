@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Ramp shadow matrix initialization](docs/VOXEL_RAMP_SHADOW_1006.md) now matches
+all 21 matrices from 44 fresh complete original initializer calls, across four
+native FP modes. Angle globals remain supplied and the helper is unwired;
+Drive ramp pose/key and actor-height integration remain next.
+
 [Prepared-map complete lit Unit drawing](docs/PREPARED_UNIT_WORLD_1006.md) now
 matches 129 fresh exact-engine results, including 111 complete draws through
 actual Foot/base/TMP depth and final RGB565 pixels. A separate 2,445-query suite

@@ -83,6 +83,7 @@ target_sources(ra2_render PRIVATE src/render/UnitCallerWorld.cpp)
 target_sources(ra2_render PRIVATE src/render/UnitBaseDepth.cpp)
 target_sources(ra2_assets PRIVATE src/assets/MapCoordinateCell.cpp)
 target_sources(ra2_render PRIVATE src/render/PreparedFootDepth.cpp src/render/PreparedUnitDepth.cpp)
+target_sources(ra2_render PRIVATE src/render/VoxelRampShadow.cpp)
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
   target_compile_options(ra2_render PRIVATE -ffp-contract=off -frounding-math)
 elseif(MSVC)
@@ -427,3 +428,6 @@ target_link_libraries(prepared-unit-world-vectors PRIVATE ra2_render OpenSSL::Cr
 
 add_executable(map-coordinate-cell-vectors tests/map_coordinate_cell_vectors.cpp)
 target_link_libraries(map-coordinate-cell-vectors PRIVATE ra2_assets)
+
+add_executable(voxel-ramp-shadow-vectors tests/voxel_ramp_shadow_vectors.cpp)
+target_link_libraries(voxel-ramp-shadow-vectors PRIVATE ra2_render)

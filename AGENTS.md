@@ -55,6 +55,18 @@ Also read docs/RESIDENT_FLOOR_1006.md.
 Also read docs/UNIT_BASE_DEPTH_1006.md.
 Also read docs/PREPARED_FOOT_DEPTH_1006.md.
 Also read docs/PREPARED_UNIT_WORLD_1006.md.
+Also read docs/VOXEL_RAMP_SHADOW_1006.md.
+
+- VOXEL_RAMP_SHADOW_1006.md recovers 21 final shadow matrices for supplied
+  axis/diagonal tilt globals: 44 fresh complete initializer calls / 176 native
+  four-FP-mode results, 14 complete ranges / 1,357 instructions. Entries 17..20
+  are explicitly identity; 5..8 and 9..12 duplicate the diagonal matrices. Keep
+  original decimal direction literals, table trig and float32 component stores.
+  Original initializer execution was already fixture setup in SHADOW_COLOR_1006;
+  new nonflat table outputs now have differential proof. Other initializer outputs,
+  native ordered global stores and angle startup/height association remain open.
+  Helper unwired; preserve prepared Unit's ramp-zero guard until actual Drive
+  pose/key/relative-height integration is verified. No workers or runtime reads.
 
 - PREPARED_UNIT_WORLD_1006.md joins finalized shared map Cells/TMP to complete
   lit Unit/cache/raster/staging/pool/Foot/base/final RGB565 drawing in one guest:

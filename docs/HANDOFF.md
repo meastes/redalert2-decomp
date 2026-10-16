@@ -1,3 +1,77 @@
+# Handoff — initialized nonflat shadow matrices
+
+October 15, 2026, after `fa9bb28`.
+[VOXEL_RAMP_SHADOW_1006.md](VOXEL_RAMP_SHADOW_1006.md) recovers all **21 final
+shadow matrices** for supplied axis/diagonal tilt globals. **44 fresh complete
+original initializer calls / 176 native four-FP-mode results** and both normal/
+sanitizer replays pass. All 252 component dwords match per result, including signed
+zero and float rounding boundaries. The helper is unwired; the prepared Unit-world
+current-ramp-zero guard remains required. This is a locally verified recovery
+checkpoint, not independent acceptance or a new playable capability. Complete
+native base RA2 then Yuri's Revenge remain active and incomplete.
+
+The complete original initializer was already inspected/executed as earlier
+shadow fixture setup; its nonflat table outputs now have differential proof.
+The new profile executes 14 complete roots / 1,357 instructions unchanged, with
+no substituted numerical child. Block/code, caller/return/ESP/register/stack,
+immutable angle/code inputs and permitted global writes are guarded. There are
+11,088 actual shadow-table dword stores: all 252 distinct destinations on every
+call. Original table writes are audited; native ordered global stores and other
+initializer outputs are not compared. Returned value arrays avoid a new global
+engine subsystem. Seven native safety refusals are separate from original parity.
+
+Preserve original table trig, double-to-float tilt conversion under toward-zero,
+float32 component stores and Z/X/-Z order. Decimal direction literals are not
+recomputed from exact pi or multiples of a smaller float. Entries 5..8 and 9..12
+are duplicate diagonal matrices. Entries 0 and 17..20 are explicitly identity.
+Axis `0xAF77A0` and diagonal `0xAF7398` globals, camera/light globals and starting
+output storage remain supplied. Their original startup/height association and
+actual current-ramp Drive pose/key/relative height remain open. Runtime binary
+reads and prepared data formats are unchanged; simulation stays SDL-free.
+
+Receipts `private/map-depth-1006/ramp-shadow-v3/` pin all relevant new math,
+reader, fixture and inspection sources. Earlier v1/v2 receipts are historical;
+valid commands/results/labels equal v3, freshly generated after parser guards
+and reader identity additions. All **74 prior replay sets** retain current
+source/runner/input/expectation identities without reexecution. Closing inventory
+is **76 sets / 3,080 inventory source entries**; the recursive audit additionally
+checks nested transitive entries (3,346 total). Both builds, **670 Python tests,
+47 normal / 46 sanitizer CTests**, source/diff/local-link and Python AST checks
+pass. Source audit checks 841 candidates. The prior actual SDL capture remains
+applicable: rebuilt application hash is unchanged (b736d742...). It passed
+selection/right-click, moving light, clipping/occlusion/culling/bypass/pan/no trails;
+it does not exercise this helper or prove original frames.
+
+Fresh final CLI/original/native: **2.958/2.417/0.023 s**. Normal replay CLI/native
+**0.648/0.010 s**, sanitizer **1.145/0.254 s**. Normal initial/final builds
+**9.167/12.454 s**, sanitizer **8.435 s**; normal tests **1.077 s**, Python CLI
+**2.768 s** (unittest 0.831 s), sanitizer tests **2.896 s**. Three original-only
+probes take 0.517 s after two rejected diagnostic assumptions: the initial allowlist
+ended at sqrt's early return, and a later assertion wrongly expected untouched
+last slots. Complete prior sqrt inspection and the later four identity calls
+resolved these without original patches. Early filename/glob/raw-BSS and snapshot
+Git diagnostics also failed harmlessly; pinned reference snapshot identity remains
+its recorded provenance, not the enclosing project's HEAD. No gameplay repair,
+worker, cache, dependency, Windows/transfer/source-install/system change occurred.
+Commands overlap; full inherited-delivery elapsed is unavailable. The private
+closing audit retains the interval since `fa9bb28`, excluding final docs/commit.
+
+Both supplied engines remain 4,485,392 bytes / e6418111... . Embedded 1.08,
+supplied 1.006 lineage and reported no-CD changes remain distinct; pristine
+authenticity is unverified. No upstream/header/generated/lifted code or extracted
+table was incorporated. License/reference notices are unchanged.
+
+Try the existing baseline with `./run.command --crossing-light-demo`; select
+Rhino, G/right-click moves, L toggles host light, R resets. Build/test/fresh/replay
+commands are in the linked note. Only Apple Silicon macOS is tested. Next recover
+angle initialization and complete Drive ramp pose/key/relative-height associations,
+join actual shadow consumers/floor-to-actor placement/update with prepared Cells,
+then promote runtime depth. Actual SDL level crossing and parked `(51,72)`,
+elevation 4 remain acceptance scenarios. Full startup/ownership/visibility/
+pathfinding/scheduling/frame parity and complete RA2/YR remain unachieved.
+
+# Historical checkpoints
+
 # Handoff — prepared map through complete lit Unit drawing
 
 October 15, 2026, after `4453ac4`.
