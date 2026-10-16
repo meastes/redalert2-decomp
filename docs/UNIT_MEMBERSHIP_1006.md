@@ -1,5 +1,11 @@
 # Unit map and Cell membership
 
+Current continuation: [UNIT_DISCOVERY_1006.md](UNIT_DISCOVERY_1006.md) joins actual
+visibility/discovery in a separate profile. This earlier supplied-service domain
+has fresh `unit-membership-v4` proof and both replays with unchanged v3 commands,
+results and labels after extension hooks/vector additions. Statements below
+retain the original checkpoint scope. Helpers remain unwired.
+
 After `cc9c8b7`, complete ordinary Unit map/Cell insert/remove, stock lazy
 foundation, Object/Techno/Foot Mark and occupation execute together with actual
 shared map/floor children. **594 fresh sequences / 3,743 complete calls** match

@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/UNIT_DISCOVERY_1006.md. Actual visibility/Techno discovery and
+House/Mission children join Unit Mark/membership/occupation/floors: 560 fresh
+sequences / 3,376 calls, plus 884 standalone results and both replays. Preserve
+negative-odd projection, stored neighbor words/shared fallback forwarding, raw
+House control bytes, ordered queued mission writes and post-Tag owner lookup.
+Third stock map numeric chain derives separate divisor104 and direction3=(1,1).
+Optional Tag/recalculation/atexit effects and initial actor/House/map associations
+remain supplied; helper unwired. Current discovery-v2/membership-discovery-v2,
+old membership domain freshly v4 and runtime-map-v7. Recover occupied-Cell
+recalculation/remaining associations and complete Process join before runtime
+move/stop/turn acceptance. No workers or runtime executable-read expansion.
+
 Also read docs/UNIT_MEMBERSHIP_1006.md. Actual Unit map/Cell insert/remove,
 stock lazy foundation/copy and joined Mark/occupation/map/floor match 594 fresh
 sequences / 3,743 calls and both replays. Preserve head->next guard, absent-member

@@ -1,3 +1,83 @@
+# Handoff — Unit visibility and discovery joined to membership
+
+After `89456e4`, [UNIT_DISCOVERY_1006.md](UNIT_DISCOVERY_1006.md) replaces three
+service boundaries with actual original children: primary/secondary visibility
+and Unit discovery notification, including Object/House/Mission/QueueMission.
+**560 fresh joined sequences / 3,376 complete calls**, **884 standalone results**
+and both replays pass. Twenty added roots / 488 instructions execute. The third
+stock map numeric chain derives its separate divisor104, and actual direction
+initialization establishes direction3=(1,1). Helpers remain SDL-free and unwired;
+no new playable capability, independent acceptance or frame parity is claimed.
+Complete native base RA2, then YR, remain incomplete. No workers.
+
+Preserve the negative-odd projection (-1 quotient -> shift+1; -3 ->0), signed
+division before words, first flag test before neighbor, neighbor's stored Cell
+coordinates, repeated shared fallback writes and the secondary three-gate return
+before division. Discovery preserves other-byte write before null rejection,
+raw House134 in nonzero mode, actual mission14->queued15/A4=0, repeated owner
+queries and post-Tag owner13C. Diagnostic Tag owner replacement is a supplied
+effect, not gameplay observation. J binds shared floor/visibility/membership
+fallback state immediately; earlier U service/mutation scope is unchanged.
+
+Current proof folders under `private/map-depth-1006/`:
+`unit-discovery-v2`, `unit-membership-discovery-v2`, `unit-membership-v4`,
+`terrain-runtime-map-v7`; each has fresh original evidence and both replays.
+Earlier receipts remain historical. V4 retains all 594 old membership commands/
+outputs/labels; runtime v7 retains all 13,515 Cells / 255 input slices. Discovery
+v1 had 864 cases before the additional 20 stored-neighbor cases; joined v1/v2
+commands/results/labels are equal. No failed expectation accepted or original
+instruction modified. The initial build missed a test-only include, and one
+evidence test caught the joined generator's unused invalid default header;
+both were repaired before final fresh proofs. No runtime/playtest repair.
+
+Standalone audits 1,632 original calls / 1,598 selected stores, four supplied Tag
+events; joined audits 3,387 roots including 11 initialization calls / 16,812 selected
+stores, 1,504 primary / 399 secondary / 1,288 notification entries, 474 Object/House
+children and 178 mission queues. Occupied-Cell recalculation (3,008) and atexit
+effects (1,075) remain services. Standalone and joined block allowlists, caller/
+register/return, input/dispatch/constant, selected width/store/query and arena
+audits pass. Initial actor/type/House/map/global fields remain supplied, not full
+construction/startup. QueueMission second argument zero only; no Tag execution,
+fog update/rendering or general mission recovery is claimed.
+
+Both builds, **794 Python tests, 57 normal / 56 sanitizer CTests**, and actual SDL
+crossing/ramp/cliff checks pass. The new helpers are not used by that SDL check.
+Fresh/replay/run commands and source/provenance limitations are in the linked
+note. Broad runtime evidence was refreshed for new source/CMake inventory.
+Full inherited research/delivery elapsed is unavailable; independent checks ran
+concurrently. Private timings/closing audit are named `unit-discovery-*`.
+
+Closing audit: 110 replay records / 6,940 source entries, recursively 7,206;
+102 prior records unchanged without reexecution, 465 Python ASTs / 853 local
+links. App hash remains `61731c8f45379c83107b8b73e85848e65523ba7558245b5c256ce6b0c4f63617`.
+SDL retains 78 crossing updates; ramp44 / 29 tilted / one lag / 23 positive-height
+samples; parked Z416/depth-52/gradient2/153 visible/886 rejected. Builds
+37.091/34.336s; fresh standalone/joined/old-domain/runtime CLI
+4.386/20.525/10.774/26.168s; actual SDL1.578s. Full replay/check timings are in
+the linked note/private audit. An initial audit wrongly assumed the 20 new cases
+were appended; retained command/result/label occurrences now pass. No sanitizer
+diagnostic; the existing harmless duplicate static-library warning remains.
+
+Next recover occupied-Cell recalculation `0x472540` and remaining required
+actor/House/map associations. Then join mutable Mark/membership/occupation into
+complete ordinary Process on prepared Cells before runtime move/stop/turn
+acceptance. Do not promote partial mutable membership or bridge gameplay.
+Admission/reservation, construction/startup, host parsing/raw overlay placement/
+primary TMP, routes/clearance/picking/camera/presentation/ownership remain adapters.
+General pathfinding/combat/economy/AI/campaigns/multiplayer/audio/original saves/YR
+remain later. Only Apple Silicon macOS is tested.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses the ramp, R resets, Q/E turns,
+A/D aims, S finishes the committed track and stops. Both supplied binaries still
+match e6418111... / 4,485,392 bytes; embedded 1.08, supplied 1.006 lineage and reported
+no-CD changes remain separate, pristine authenticity unverified. The previously
+authorized Windows private copy is already present; no new transfer/Windows action,
+download, source-install/disc/outpost2 write, DRM/system change, upstream/header/
+generated/lifted code/new dependency incorporation or publication occurred.
+
+# Historical checkpoints
+
 # Handoff — joined Unit membership and occupation
 
 After `cc9c8b7`, [UNIT_MEMBERSHIP_1006.md](UNIT_MEMBERSHIP_1006.md) verifies

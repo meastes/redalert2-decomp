@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Unit visibility/discovery](UNIT_DISCOVERY_1006.md) joins the actual map predicates,
+Techno/Object/House/Mission notification and third stock numeric chain with Unit
+Mark/membership/occupation: 560 fresh sequences / 3,376 calls and 884 standalone
+results, both replays. Preserve negative odd projection, stored neighbor words,
+shared fallback identity, raw House returns and late owner reads. Occupied-Cell
+recalculation remains supplied; helpers unwired pending Process/runtime promotion.
+Historical service labels below retain their checkpoint scopes.
+
 [Native prepared terrain movement](TERRAIN_RUNTIME_1006.md) is now available with
 `./run.command --terrain-demo` and `--parked-cliff-demo`. Actual SDL selection,
 level crossing, ramp height/tilt/shadow and parked-cliff occlusion pass. All 13,515
