@@ -1,5 +1,24 @@
 # Public reference workflow
 
+October 15 prepared-map complete lit Unit/world join:
+[PREPARED_UNIT_WORLD_1006.md](PREPARED_UNIT_WORLD_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `MapClass.h`, `CellClass.h` and
+`FootClass.h`, plus recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+`docs/voxels.md`/MIT LICENSE. Hypothesis: actual finalized Cells/TMP must remain
+shared through staging and final copy, and the full-coordinate lookup cannot
+be inferred from the CellStruct overload. Exact base inspection resolves the
+104-byte / 36-instruction full-coordinate routine; 2,445 fresh queries verify
+signed division, wrapped combined indexes, supplied counts and shared fallback.
+The joined chain matches 129 fresh results / 111 complete draws, with 1,103
+actual draw-phase TMP dimension calls and both final-copy gradients. Actual
+current-Cell ramp zero is enforced after discovering an uninitialized nonflat
+shadow-matrix dependency; neighboring ramps remain supported. Shadow pixels
+remain excluded from this proof.
+YR declarations are naming leads and recomp is not an oracle. Actor absolute Z,
+relative-zero service, startup/placement/update and runtime remain explicit
+boundaries. No upstream/header/generated/lifted code or extracted table was
+incorporated; existing licensing/provenance boundaries remain unchanged.
+
 October 15 prepared-map Foot depth dependency:
 [PREPARED_FOOT_DEPTH_1006.md](PREPARED_FOOT_DEPTH_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `FootClass.h`, `TechnoClass.h`,
