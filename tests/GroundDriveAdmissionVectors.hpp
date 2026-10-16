@@ -6,11 +6,17 @@ struct GroundDriveAdmissionVectors {
     GroundDriveGateVectors gates;
     ra2::UnitAdmissionWorld world;
     int crusher=0;
+    ra2::GroundDriveResidentRetry retry;
+    int residentFlags=1;
     ra2::MapCellInput* fallback=nullptr;
     std::array<ra2::MapCellInput,81>* cells=nullptr;
-    explicit GroundDriveAdmissionVectors(std::istream& in):gates(in){
+    explicit GroundDriveAdmissionVectors(std::istream& in,bool stationaryUnits=false):gates(in,stationaryUnits){
         in>>crusher;if(!in||crusher<0||crusher>255)throw std::invalid_argument("Invalid admission Crusher byte");
-        for(const auto& r:gates.objects)if(r[0]!=6||r[2]<0)throw std::invalid_argument("Joined admission requires Building residents with owners");
+        for(const auto& r:gates.objects)if((r[0]!=6&&!(stationaryUnits&&r[0]==1))||r[2]<0)throw std::invalid_argument("Joined admission requires supported residents with owners");
+        if(stationaryUnits){
+            in>>retry.firstPadding>>retry.secondPadding>>residentFlags;
+            if(residentFlags!=1&&residentFlags!=5)throw std::invalid_argument("Resident flags outside stationary profile");
+        }
     }
     void bind(const std::vector<ra2::MapCellInput*>& slots,std::array<ra2::MapCellInput,81>& data,ra2::MapCellInput& fb,double landSpeed){
         gates.bind(slots,data,fb);world.gates=std::move(gates.world);fallback=&fb;cells=&data;
@@ -19,6 +25,7 @@ struct GroundDriveAdmissionVectors {
             a.elevatedHead=4;
         }
         for(int i=0;i<5;++i){auto& a=world.objects[i];a.flags=i?1:5;}
+        for(int i=1;i<5;++i)if(world.gates.objects.at(i).kind==1)world.objects[i].flags=std::uint8_t(residentFlags);
         world.objects[0].crusher=std::uint8_t(crusher);
         world.directions={ra2::TerrainCellPoint{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1}};
         for(int i=0;i<12;++i)world.speedBits[std::size_t(i)]=std::bit_cast<std::uint32_t>(float(double(landSpeed)*(1.-i/16.)));

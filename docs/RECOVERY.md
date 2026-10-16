@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[GROUND_DRIVE_RESIDENT_PROCESS_1006.md](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
+verifies actual stationary Unit admission6 through complete ordinary Process:
+137 fresh results /1,192 ticks and both replays. Both Process callers pass flag1;
+first/second retry paths preserve distinct temporary padding and retained tails.
+The new entry is unwired. Shared owned resident membership, drawing/selection and
+SDL acceptance precede playable multi-Unit support; flag0 scatter/close-enough
+and nonzero Advance remain excluded.
+
 [RUNTIME_ADMISSION_1006.md](RUNTIME_ADMISSION_1006.md) enables the owned-map
 binding in TerrainScenario after preserving the complete queue and explicit
 unsupported-result handling. Actual SDL zero-speed terrain refusal and the

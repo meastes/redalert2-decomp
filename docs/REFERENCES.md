@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Stationary Unit/Process recovery](GROUND_DRIVE_RESIDENT_PROCESS_1006.md) corrects
+the inspection hypothesis that ordinary result6 requires scatter: both exact base
+Process callers pass preparation flag1 and execute retry paths. Flag0 branches
+remain inspection only. Actual Unit vtable/Facing/Drive records and unchanged
+original execution establish this bounded behavior. Existing YRpp license absence
+and recomp MIT exclusions/stale wording were rechecked; no new upstream source,
+header/generated/lifted code, table or dependency was incorporated.
+
 [Runtime admission](RUNTIME_ADMISSION_1006.md) formalizes the earlier pinned-YRpp
 MovementRestrictedTo naming hypothesis with scoped exact-base default/loader and
 actual missing-key string/enum execution. Present values/full constructors remain

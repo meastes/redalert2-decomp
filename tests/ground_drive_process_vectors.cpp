@@ -49,9 +49,9 @@ int main(int argc,char** argv){try{
         std::array<int,24> route{};for(auto& n:route)in>>n;
         std::array<double,4> numeric{};for(auto& n:numeric){std::uint64_t bits=0;in>>bits;n=std::bit_cast<double>(bits);if(!std::isfinite(n))throw std::invalid_argument("Nonfinite Process input");}
         const auto [percentage,landSpeed,uphill,downhill]=numeric;
-        bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&cmd!='A')||d<0||d>7)throw std::invalid_argument("Process route outside domain");}
+        bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&cmd!='A'&&cmd!='R')||d<0||d>7)throw std::invalid_argument("Process route outside domain");}
         if(route.back()!=-1||heading<0||heading>65535||rot<1||rot>127||initialRamp<0||initialRamp>20||dest<0||dest>1)throw std::invalid_argument("Process state outside domain");
-        if(!in||(cmd!='P'&&cmd!='G'&&cmd!='A')||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
+        if(!in||(cmd!='P'&&cmd!='G'&&cmd!='A'&&cmd!='R')||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
            steps<1||steps>256||suppress!=0||marked<0||marked>255||markEffect<0||markEffect>1||level<-126||level>125||
            ramp<0||ramp>20||pattern<0||pattern>1||resident<0||resident>1||mode<0||mode>3||!std::isfinite(percentage))
             throw std::invalid_argument("Unsupported ground Process command");
@@ -65,6 +65,7 @@ int main(int argc,char** argv){try{
         std::unique_ptr<GroundDriveAdmissionVectors> admissions;
         if(cmd=='G')gates=std::make_unique<GroundDriveGateVectors>(in);
         if(cmd=='A')admissions=std::make_unique<GroundDriveAdmissionVectors>(in);
+        if(cmd=='R')admissions=std::make_unique<GroundDriveAdmissionVectors>(in,true);
         if(gates)for(const auto& r:gates->updates)if(r[0]>=steps)throw std::invalid_argument("Gate transition beyond Process sequence");
         if(admissions)for(const auto& r:admissions->gates.updates)if(r[0]>=steps)throw std::invalid_argument("Admission transition beyond Process sequence");
         if(!in)throw std::invalid_argument("Malformed gate Process input");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing Process input");
@@ -117,7 +118,9 @@ int main(int argc,char** argv){try{
             const auto rampStore=[&](int off,int n){event('L',off+4,std::uint32_t(n));};
             if(gates)gates->beforeTick(j,current);
             if(admissions)admissions->beforeTick(j,current);
-            const bool result=admissions?processAdmittedOrdinaryGroundDrive(state,*data,speed,current,7,svc,
+            const bool result=cmd=='R'?processResidentOrdinaryGroundDrive(state,*data,speed,current,7,svc,
+                [&](std::int16_t xx,std::int16_t yy){return admissions->check(xx,yy);},admissionServices,admissions->retry,store,rampStore):
+                admissions?processAdmittedOrdinaryGroundDrive(state,*data,speed,current,7,svc,
                 [&](std::int16_t xx,std::int16_t yy){return admissions->check(xx,yy);},admissionServices,store,rampStore):
                 gates?processGatedOrdinaryGroundDrive(state,*data,speed,current,7,svc,
                 [&](std::int16_t xx,std::int16_t yy){return gates->check(xx,yy);},store,rampStore):

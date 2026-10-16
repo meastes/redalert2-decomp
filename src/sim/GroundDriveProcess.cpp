@@ -25,18 +25,19 @@ void consume(GroundDriveProcessState& s,int count,const GroundStateStore& w){
 void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int padding,
     const GroundDriveProcessServices& svc,const GroundStateStore& w,
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
-    const GroundDriveAdmissionServices* admission){
+    const GroundDriveAdmissionServices* admission,
+    const GroundDriveResidentRetry* residentRetry=nullptr,bool preparationFlag=true){
     auto& m=s.movement;
     const GroundStateStore aw=admission?w:GroundStateStore{},dw=admission?admission->driveStore:GroundStateStore{};
     const auto clearHead=[&]{if(m.head!=Coord{}){
         m.head={};write(dw,0x40,0);write(dw,0x44,0);m.driving=false;write(dw,0x63,0);write(dw,0x48,0);
     }};
-    const auto retry=[&]{s.retryStart=tick;s.retryPadding=padding;s.retryRemaining=0;
-        write(aw,0x530,tick);write(aw,0x534,padding);write(aw,0x538,0);};
+    const auto retry=[&](int word){s.retryStart=tick;s.retryPadding=word;s.retryRemaining=0;
+        write(aw,0x530,tick);write(aw,0x534,word);write(aw,0x538,0);};
     if(s.route[0]==-1&&!moving(s)){m.head={};m.driving=false;return;}
     if(s.destination==Coord{})return;
     if(s.route[0]==-1){
-        retry();
+        retry(padding);
         svc.noRoute();return;
     }
     const int first=s.route[0];const auto [dx,dy]=directionOffset(first);
@@ -52,10 +53,16 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     const int result=admission?admission->check(target,first,currentLevel):(svc.admit(target,first,currentLevel),0);
     svc.advance.ground.mark(1);
     if(result){
+        if(result==6&&residentRetry){
+            if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
+            // Unlike first result 7, no head clear precedes the queue/retry writes.
+            route(s,0,-1,aw);retry(residentRetry->firstPadding);
+            prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false);return;
+        }
         if(result!=3&&result!=7)throw std::invalid_argument("Ground Process admission result outside 0/3/7 domain");
         if(result==3)(void)gate(cell(next.x),cell(next.y)); // The second gate result is ignored.
         clearHead();
-        if(result==7){route(s,0,-1,aw);retry();prepare(s,data,tick,padding,svc,w,gate,admission);}
+        if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false);}
         else{s.preparation57a=0;write(aw,0x57a,0);m.track=-1;write(dw,0x58,-1);}
         return;
     }
@@ -101,8 +108,13 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
         const auto secondCell=svc.wordCell(cell(head.x),cell(head.y));
         const int result=admission?admission->check(secondCell,second,admissionLevel):(svc.admit(secondCell,second,admissionLevel),0);
         if(result){
+            if(result==6&&residentRetry){
+                if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
+                route(s,0,-1,aw);retry(residentRetry->secondPadding);
+                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false);return;
+            }
             if(result!=3&&result!=7)throw std::invalid_argument("Ground Process second admission outside 0/3/7 domain");
-            if(result==7){route(s,0,-1,aw);retry();prepare(s,data,tick,padding,svc,w,gate,admission);return;}
+            if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false);return;}
             (void)gate(cell(head.x),cell(head.y));route(s,0,-1,aw);m.track=-1;write(dw,0x58,-1);
             head={};
         }
@@ -130,7 +142,8 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     int tick,int padding,const GroundDriveProcessServices& svc,
     const GroundStateStore& w,const GroundStateStore& rw,
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
-    const GroundDriveAdmissionServices* admission=nullptr){
+    const GroundDriveAdmissionServices* admission=nullptr,
+    const GroundDriveResidentRetry* residentRetry=nullptr){
     if(!svc.cell||!svc.wordCell||!svc.liveCell||(!gate&&!svc.reserve)||!svc.markNext||!svc.center||(!admission&&!svc.admit)||!svc.noRoute||!svc.markOccupation||!svc.squareRoot||
        !svc.advance.ground.floor||!svc.advance.ground.mark||!svc.advance.coordinateCell||!svc.advance.wordCell||
        !svc.advance.unmarkOccupation||!svc.advance.notify||!svc.advance.postCell||
@@ -158,11 +171,11 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     };
     if(m.track!=-1&&m.driving){
         advance(false);
-        if(m.track==-1&&(moving(s)||s.route[0]!=-1)){prepare(s,data,tick,padding,svc,w,gate,admission);advance(true);}
+        if(m.track==-1&&(moving(s)||s.route[0]!=-1)){prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry);advance(true);}
     }else if(m.body.rotating(tick)){s.wasRotating=true;}
     else{
         if(s.wasRotating){s.wasRotating=false;svc.advance.notify(0);}
-        if(moving(s)||s.route[0]!=-1){prepare(s,data,tick,padding,svc,w,gate,admission);advance(false);}
+        if(moving(s)||s.route[0]!=-1){prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry);advance(false);}
     }
     if((m.body.rotating(tick)||(moving(s)&&m.head!=Coord{}&&currentSpeed(speed,s.instancePercentage)>0))&&tick%10==0){
         (void)svc.cell(m.actor.position);(void)svc.cell(m.actor.position);
@@ -190,5 +203,13 @@ bool processAdmittedOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveDa
     if(!gate||!admission.check)
         throw std::invalid_argument("Ground Process requires result-bearing admission/gates");
     return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission);
+}
+bool processResidentOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+    int tick,int padding,const GroundDriveProcessServices& svc,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate,const GroundDriveAdmissionServices& admission,
+    const GroundDriveResidentRetry& retry,const GroundStateStore& w,const GroundStateStore& rw){
+    if(!gate||!admission.check)
+        throw std::invalid_argument("Ground Process requires result-bearing resident admission/gates");
+    return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry);
 }
 }

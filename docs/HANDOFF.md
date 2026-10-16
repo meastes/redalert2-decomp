@@ -1,3 +1,92 @@
+# Handoff — stationary Unit result 6 through complete Process
+
+After `a8bc50a`, [GROUND_DRIVE_RESIDENT_PROCESS_1006.md](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
+adds a separate unwired native entry for actual stationary allied Unit admission 6
+through complete ordinary Process. **137 fresh results / 1,192 original ticks**,
+normal and ASan/UBSan replays pass. Base RA2, then YR, remain incomplete; keep the
+whole-game goal active. No workers.
+
+Both original Process preparation callers pass flag 1. First 6 clears queue[0] and
+starts retry without first clearing a nonzero Drive head; second 6 retries after
+track assignment. Preserve their distinct temporary +48/+54 padding sources,
+ordered intermediate timer stores, retained queue tails and recursive flag 0
+empty-queue retry. Two original nonzero-head entries verify the first distinction.
+Do not substitute 7 or generic blocked behavior. Flag0 close-enough/Cell scatter
+and nonzero Advance effects remain excluded. A native safety scenario requires
+actual Advance admission 6 before the typed refusal.
+
+Current proof is `private/map-depth-1006/ground-drive-resident-process-v4/`.
+Actual results: 33 zero / 98 six / 12 seven. First preparation returns 6 74 times;
+second 24. Both enclosing Process callers actually reach 6: 97 idle / one after
+Advance. There are 3,365 selected preparation stores, 1,192 actual actor57A checks,
+31 actual next-Cell calls, 209 stationary-record checks and 3,053 distinct entered
+instructions (52 of 76 allowed complete ranges enter). All resident actor/type/
+locomotor records remain unchanged after each sequence. No original instruction
+is modified or service allowed inside actual admission/next-Cell.
+
+The diagnostic profile has shared Unit lists/self/fallback, actual vtables,
+settled Facing/Drive and allied House children. Initial actor/type/House/Cell/
+route/speed/direction/settled associations and Mark/occupation/notification/other
+mission/failed-pathfinder effects stay supplied. Retry delay is zero; opaque
+timer words are supplied at actual load boundaries, not original initialization.
+v1 has 113 initial cases; v2 predates explicit nonzero-head/both-caller assertions;
+v3 predates the stricter actual-Advance6 trace guard.
+Old receipts remain historical.
+
+The production demo still has one Unit. New entry is unwired. Both builds,
+869 Python tests / 63 normal / 62 sanitizer CTests, explicit owned-data normal/
+sanitizer membership/preview checks and actual SDL baseline pass. Selection,
+right-click/G, terrain refusal, active-track stop, body/turret turns, live
+membership, crossing/ramp/cliff retain their checks. Crossing 78 updates; ramp 44 /
+29 tilted / one lag / 23 positive-height; cliff Z 416/depth-52/153 visible/886 rejected.
+The native terrain-refusal rendered frame was viewed. Sandbox SDL initially had
+no display; the authorized host rerun passed. These injected-event/presentation
+checks are not original-game observations or OS-level pointer/keyboard acceptance.
+Application is arm64 SHA256:
+`73aa96b1b966e1571dd2838a78eba6f9c9897d5f2b643e3ff797040a44f28c58`.
+
+Nine affected legacy families have fresh original execution plus both replays,
+with unchanged earlier command/result/label or map-input projections:
+ground-drive-admission-process-v5, ground-drive-gate-process-v8,
+ground-drive-process-v9, prepared-drive-state-v10, moving-unit-world-v7,
+membership-drive-v7, runtime-membership-v6, terrain-runtime-map-v21 and
+owned-unit-admission-v7. All 27 refresh checks pass. The map projection retains
+13,515 selected Cells / 255 source slices. Closing inventory is 134 replay records,
+including 114 earlier unchanged source/runner/expectation identities, 18 refreshed
+legacy records and the two new resident records. Private `resident-process-*`
+logs/audits retain results, failed display attempt, final source identities and
+delivery evidence. Earlier receipts are not relabeled or weakened.
+
+Both private engines still rehash e6418111... / 4,485,392 bytes. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD remain distinct; pristine authenticity
+is unverified. The approved Windows copy was already present. No new Windows
+action/transfer, source-install/disc/outpost2 mutation, download, upstream/header/
+generated/lifted code or table/dependency incorporation, runtime executable-read
+expansion, system/Xcode/DRM change, worker or publication. Reference licenses
+retain their documented limits.
+
+Next integrate a parked Unit into shared owned Mark/membership/discovery/
+occupation/recalculation, then this result 6 Process entry. PreparedUnitMembership
+hardcodes actor 0 in Mark/notification/store binding; PreparedUnitAdmission refuses
+extra actors/heads; GroundDriveContext and Simulation clone one actor/map.
+Keep one shared map/House/foundation/visibility/list owner and independent actor
+Mark/discovery/Drive state. Clone the complete resident group and rebind callbacks;
+do not compose independent contexts and expect shared collision. The original
+owned oracle also only normalizes null/Unit 0 heads/Next; extend ordered writes,
+full actor/type/locomotor arenas and final map hashes before accepting Unit 1.
+Private `resident-process-next-ownership.md` records the inspected boundaries.
+Then drawing/selection and actual SDL parked-Unit/empty-Cell movement acceptance
+precede a playable multi-Unit claim. General pathfinding, nonzero Advance,
+flag 0 scatter/close-enough, combat/economy/AI/campaigns/multiplayer/audio/saves and
+YR remain later work.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`./run.command --terrain-smoke-test private/map-depth-1006/terrain-resident-local-new`.
+Select Rhino; G/right-click moves, Ctrl-right-click appends, Q/E body, A/D turret,
+S finishes the active track then stops, R resets. These controls/direct routes/
+clearance/picking/target lifetime remain host adapters. The new recovery note
+contains fresh original and normal/sanitizer replay commands.
+
 # Handoff — terrain admission enabled in the native demo
 
 After `29eba92`, [RUNTIME_ADMISSION_1006.md](RUNTIME_ADMISSION_1006.md) enables

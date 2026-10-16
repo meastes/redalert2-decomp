@@ -1,5 +1,9 @@
 # Admission results inside complete ordinary Process
 
+The later [stationary Unit/Process extension](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
+adds a separate unwired flag-1 result6 entry. This earlier 0/3/7 entry keeps its
+scope; flag0 scatter/close-enough and nonzero Advance effects remain excluded.
+
 After `1898529`, the new join matches **221 fresh sequences / 13,708 complete
 original Process ticks**, followed by normal and ASan/UBSan replays. Current proof is
 `private/map-depth-1006/ground-drive-admission-process-v2/`.
