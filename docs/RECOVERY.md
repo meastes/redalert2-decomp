@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[SHARED_UNIT_STAGING_1006.md](SHARED_UNIT_STAGING_1006.md) checks two actual actor
+addresses consuming shared type indexes/global staging with separate actor bytes.
+It preserves interleaved cache reuse, matrices and selected caller stores; live
+owned-map/RGB565/shadow drawing and SDL parked selection remain open.
+
 [OWNED_UNIT_RESIDENT_1006.md](OWNED_UNIT_RESIDENT_1006.md) joins production owned
 membership for a mover and parked Unit with actual admission6/complete Process.
 Both initial Marks, shared lists/House/occupation/recalculation and independent

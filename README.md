@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Shared two-actor staging](docs/SHARED_UNIT_STAGING_1006.md) separates each
+actor's staging byte from global scratch and type-owned voxel indexes. The
+helper remains unwired pending complete live world/shadow drawing; the SDL
+demo still has one Unit.
+
 [Shared owned movement and a parked Unit](docs/OWNED_UNIT_RESIDENT_1006.md) now
 match original Mark/membership/discovery/occupation/recalculation and Process
 on one map. The extension is explicit in the recovery driver; the SDL demo
