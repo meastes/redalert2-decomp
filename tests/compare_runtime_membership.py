@@ -15,7 +15,9 @@ from compare_terrain_visibility import ROOT
 SOURCES=('src/assets/MutableUnitMap.hpp','src/assets/MutableUnitMap.cpp',
  'src/platform/TerrainUnitContext.hpp','src/platform/TerrainUnitContext.cpp',
  'src/sim/GroundDriveContext.hpp','src/sim/Simulation.hpp','src/sim/Simulation.cpp',
- 'tests/runtime_membership_vectors.cpp','tests/compare_runtime_membership.py')
+ 'tests/runtime_membership_vectors.cpp','tests/compare_runtime_membership.py',
+ 'src/assets/PreparedUnitAdmission.hpp','src/assets/PreparedUnitAdmission.cpp',
+ 'src/assets/TileImagePreparation.hpp','src/assets/TileVariants.hpp','src/sim/OriginalRandom.hpp')
 def identities(a):
  return {'membership':member.identities(a),'production_sources':{p:hash_file(ROOT/p) for p in SOURCES}}
 def arguments():

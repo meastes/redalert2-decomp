@@ -508,7 +508,7 @@ target_link_libraries(prepared-drive-state-vectors PRIVATE ra2_render OpenSSL::C
 add_executable(moving-unit-world-vectors tests/moving_unit_world_vectors.cpp)
 target_link_libraries(moving-unit-world-vectors PRIVATE ra2_render OpenSSL::Crypto)
 add_library(ra2_scenarios src/platform/TerrainScenario.cpp src/platform/TerrainRegression.cpp)
-target_sources(ra2_scenarios PRIVATE src/platform/TerrainUnitContext.cpp)
+target_sources(ra2_scenarios PRIVATE src/platform/TerrainUnitContext.cpp src/assets/PreparedUnitAdmission.cpp)
 target_link_libraries(ra2_scenarios PUBLIC ra2_render)
 if(RA2_BUILD_SDL)
   target_link_libraries(redalert2-native PRIVATE ra2_scenarios)

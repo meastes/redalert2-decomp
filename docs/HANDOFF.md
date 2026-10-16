@@ -1,3 +1,108 @@
+# Handoff — actual admission on the owned mutable map
+
+After `d7edfebe`, [OWNED_UNIT_ADMISSION_1006.md](OWNED_UNIT_ADMISSION_1006.md)
+joins actual gates/admission/next-Cell, complete Process and production owned
+Mark/membership/discovery/occupation/recalculation: **228 fresh results / 17,960
+original Process ticks**, normal and ASan/UBSan replays. Current proof is
+`private/map-depth-1006/owned-unit-admission-v4/`. The new binding requires explicit
+enabling and is **not enabled in the demo**. Full base RA2, then YR, remain
+incomplete; keep the whole-game goal active. No workers.
+
+`PreparedUnitAdmission` refreshes level/ramp/flags/land, both lists/occupation,
+actor Next and discovery/mission state before each decision. Inner fallback
+stores immediately reach the canonical map/list/visibility views. The context
+clones by rebuilding the admission owner on independent storage and drops all
+observers. The callback owner itself is noncopyable/nonmovable; only its owning
+pointer moves. Concrete TerrainUnitContext objects must also stay at their
+construction address; current consumers move owning pointers or use clone().
+Add an explicit concrete-context move prohibition before runtime adoption.
+Do not copy bound callbacks or mutate renderer preparation.
+
+The same guest performs initial map finalization and actual Unit Mark before
+Process. There are 1,364 actual Mark calls/recalculations, 256 eligible old-location
+unmarks, 15,446 selected membership stores and 35,920 body/shadow poses. Actual
+admission returns are 261 zero / 86 code 7, at 342 first / three second / two Advance
+callers. Gates return true 407 times; next-Cell enters 256 times. There are 50,451
+selected preparation stores and 86 supplied retry-padding words. All 17,960 actor57A
+samples come from the guest. Of 215 complete allowed ranges, 154 enter; 4,582 distinct
+observed Process instructions are recorded. Code/input/arena/stack/register/write
+audits pass; no original instruction is patched or service used inside decisions.
+
+The production profile is one nonbridge Unit with otherwise empty resident lists,
+House0/loading1/null Tag and supplied actor/type/House/registry/direction/speed/
+owner/mission associations. It enters no self-skip, result3 or false-gate branch.
+Earlier standalone/diagnostic proofs retain those branches, not a new occupied
+runtime claim. Actual Mark effects, preparation failure ordering, old-location
+unmark before +5A0/+5A1 clearing, shared fallback and retained queue tails are
+preserved. Body/current-Cell ramp lag occurs on 80 ticks, with 280 differing matrices
+and 124 positive / 120 negative relative heights, distinct from whole-frame evidence.
+
+UnitType **+B94 is MovementRestrictedTo**, not MovementZone. Pinned YRpp's name
+was a lead; exact base constructor/loader blocks and the key establish the
+association. A separate private scoped missing-section/missing-key probe executes
+actual ReadString/trim/copy/enum/locale-zero comparison and returns -1 in both
+cases. It remains exploratory, not a standard native replay or full-construction
+proof. The joined profile explicitly supplies -1; earlier numbers stay unchanged.
+
+Both builds, 854 Python tests, 62 normal / 61 sanitizer CTests pass. Native guard
+checks cover live occupation/list refusal, fallback forwarding, clone/observer
+isolation, duplicate enabling and the immovable owner. Actual rebuilt SDL
+injected-event selection, right-click/G, active-track stop, body/turret turns and
+membership pass; crossing 78 updates, ramp 44 (29 tilted / one lag / 23 positive-height
+samples), parked cliff Z416/depth-52/153 visible/886 rejected. App SHA256:
+`ee601b86bada192c9b6876453a464bfb6efb8460a6c83bcce99300d59d04ea67`.
+These SDL checks use the legacy entry. OS pointer/keyboard, original-game timing/
+whole-frame fidelity, independent acceptance and other platforms remain unverified.
+
+All 14 affected legacy families have fresh original execution and normal/sanitizer
+replays with unchanged earlier command/result/label projections: admission-v5,
+movement-gate-v6, next-cell-v3, admission-process-v3, gate-process-v6, Process-v7,
+prepared-state-v8, moving-world-v5, membership-drive-v5, runtime-membership-v4,
+terrain-map-v19, sweep-v8, map-preparation-v11 and resident-map-v10. The closing
+inventory checks 130 current replay records: 50 unchanged without reexecution or
+replay, 50 unchanged-source relinked native replays, 28 refreshed legacy replays
+and two new joined replays. All 42 fresh/replay refresh checks pass. Older
+receipts stay historical; earlier outputs remain unchanged. Private prefix
+`owned-admission-*` records builds/tests, fresh/replay timings, source/privacy/link/
+receipt audits and delivery. The first unwrapped rebuild and total inherited
+research/delivery elapsed are unavailable; overlapping checks must not be summed.
+Final native/sanitizer builds are 28.364s/8.729s; Python 3.104s, normal tests 2.395s,
+sanitizer 5.638s, SDL 3.696s. New fresh CLI 439.335s (generation 398.026s / native
+comparison 0.569s); normal/sanitizer replay CLIs 35.791s/42.527s include identity
+and inspection work. The moving-world refresh took 1,423.438s, including
+1,263.038s original generation and 0.187s native comparison. This is not native
+gameplay performance measurement.
+
+The full-length fixture initially reached missing Cells on unused diagonal
+probes; production correctly refused them. The synthetic map was enlarged and
+an 84.069s full-length ramp0/all-directions diagnostic passed before the final
+proof. The rejected full attempt is 407.017s. Exploratory runs were stopped for
+immutable-input and callback-lifetime corrections; logs remain private. No failing
+comparison or unsupported branch was accepted. Existing duplicate static-library
+linker warning remains; no final sanitizer diagnostic or new playtest repair.
+
+Both private engines rehash e6418111... / 4,485,392 bytes. Embedded 1.08, supplied 1.006
+lineage and reported no-CD remain distinct; pristine authenticity is unverified.
+The authorized Windows copy already exists. No new transfer/Windows action,
+source-install/disc/outpost2 mutation, download, system/Xcode/DRM change, upstream/
+header/generated/lifted code, table/dependency incorporation, runtime binary read,
+private format, worker or publication occurred. Reference licenses were rechecked.
+
+Next **adopt the verified single-Unit binding**: formalize the scoped stock input
+probe; preserve all 24 queue words across Simulation ticks and reset them only at
+explicit host command boundaries; keep unsupported Advance outcomes explicit
+during preview. The current adapter rebuilds the queue from its public prefix
+and would discard retained tails. Then enable the profile and perform actual SDL
+blocked-terrain/move/stop/turn/crossing/ramp/cliff acceptance. Do not call empty-list
+gate traversal a playable gate. Stationary residents need the shared Next/list/
+recalculation/type/House join before that expansion. General pathfinding, combat,
+AI/economy/campaigns/multiplayer/audio/saves and YR remain later work.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`. Select
+Rhino; G/right-click moves, Q/E body turn, A/D turret, S finishes the active track
+then stops, R resets. Controls/direct routing/clearance and current runtime
+admission remain adapters. The new recovery note has fresh/replay/sanitizer commands.
+
 # Handoff — actual admission through complete ordinary Process
 
 After `1898529`, [GROUND_DRIVE_ADMISSION_PROCESS_1006.md](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)

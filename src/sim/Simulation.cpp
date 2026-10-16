@@ -40,7 +40,7 @@ void Simulation::groundMovement(){
     m.actor.position=drive.position;m.head=drive.head;m.body=drive.body;m.track=drive.track;m.index=drive.index;
     m.accumulator=drive.accumulator;m.driving=drive.driving;s.wasRotating=drive.wasRotating;s.percentage=drive.movementScale;
     s.destination=drive.hasDestination?drive.destination:Coord{};s.route.fill(-1);std::copy(drive.route.begin(),drive.route.end(),s.route.begin());
-    processOrdinaryGroundDrive(s,*data_,drive.baseSpeed,tick,0,ground_->services);
+    ground_->process(*data_,drive.baseSpeed,tick,0);
     drive.position=m.actor.position;drive.head=m.head;drive.body=m.body;drive.track=m.track;drive.index=m.index;
     drive.accumulator=m.accumulator;drive.driving=m.driving;drive.wasRotating=s.wasRotating;drive.movementScale=s.percentage;
     drive.route.clear();for(int d:s.route){if(d==-1)break;drive.route.push_back(d);}

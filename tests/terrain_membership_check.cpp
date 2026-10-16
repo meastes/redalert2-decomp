@@ -5,7 +5,10 @@
 #include <bit>
 #include <iostream>
 #include <sstream>
+#include <type_traits>
 using namespace ra2;
+static_assert(!std::is_copy_constructible_v<PreparedUnitAdmission> &&
+    !std::is_move_constructible_v<PreparedUnitAdmission>);
 namespace {
 void require(bool b,const char* message){if(!b)throw std::runtime_error(message);}
 const TerrainUnitContext& context(const Simulation& s){
@@ -41,7 +44,7 @@ std::string snapshot(const TerrainUnitContext& c){
     put(m.body.desired,m.body.start,m.body.timerStart,m.body.duration,m.body.rate,m.track,m.index,m.accumulator,m.driving,m.reached5a0,m.reached5a1);
     const auto& r=s.ramps;put(r.current,r.previous,r.start,r.padding,r.remaining,r.duration);coord(s.destination);
     for(auto n:s.route)put(n);put(std::bit_cast<std::uint64_t>(s.percentage),std::bit_cast<std::uint64_t>(s.instancePercentage),s.wasRotating,
-        s.crossing57b,s.nextX,s.nextY,s.retryStart,s.retryPadding,s.retryRemaining);
+        s.crossing57b,s.preparation57a,s.nextX,s.nextY,s.retryStart,s.retryPadding,s.retryRemaining);
     return out.str();
 }
 void linked(const Simulation& sim){
@@ -81,10 +84,34 @@ int main(int argc,char** argv){try{
             if(test==4)bad.resident.landMap={};if(test==5)slots[513]=2;
             try{MutableUnitMap invalid(bad);}catch(const std::invalid_argument&){++refused;}}
         require(refused==6,"Invalid mutable map seed accepted");
+        int queries=0,decisions=0;
+        source.enableAdmission({},[&](char,Coord){++queries;},[&](char,int,int,int){++decisions;});
+        require(!source.services.reserve&&!source.services.admit&&source.admission,"Legacy admission services retained");
+        source.services.markNext(1,1);
+        require(queries==1&&decisions==1,"Actual next-Cell decision was not observed");
+        // Every decision must refresh the canonical occupation and lists. These
+        // are native safety checks, not evidence of original warning delivery.
+        source.unit->occupation[0].ground=1;bool warningRefused=false;
+        try{source.services.markNext(1,1);}catch(const std::invalid_argument&){warningRefused=true;}
+        require(warningRefused,"Admission used stale occupation");source.unit->occupation[0].ground=0;
+        source.services.markNext(1,1);
+        auto admittedCopy=source.clone();auto& admitted=dynamic_cast<TerrainUnitContext&>(*admittedCopy);
+        require(admitted.admission&&admitted.admission.get()!=source.admission.get(),"Clone shares admission owner");
+        const auto sourceBefore=snapshot(source);const int beforeQueries=queries,beforeDecisions=decisions;
+        admitted.services.markNext(-1,-2);
+        require(admitted.map->fallback.input.position==MapInputPosition{-1,-2}&&
+            admitted.unit->visibilityCells.back().point.y==-2&&
+            admitted.unit->cellMembership(admitted.map->cells.size()).point.x==-1,"Admission fallback forwarding differs");
+        require(snapshot(source)==sourceBefore&&queries==beforeQueries&&decisions==beforeDecisions,"Cloned admission retained source state or observer");
+        admitted.unit->membership.cells.at(1000).head=99;bool residentRefused=false;
+        try{admitted.services.markNext(1,1);}catch(const std::invalid_argument&){residentRefused=true;}
+        require(residentRefused,"Unsupported stationary resident accepted");
+        bool rebound=false;try{source.enableAdmission();}catch(const std::invalid_argument&){rebound=true;}
+        require(rebound,"Admission rebound over live callbacks");
         source.unit->discovery.hasTag=true;bool tagRefused=false;
         try{(void)source.clone();}catch(const std::invalid_argument&){tagRefused=true;}
         require(tagRefused,"Unsupported tagged preview accepted");
-        std::cout<<"Mutable map seed/canonical ownership, clone isolation and unsupported Tag guards: PASS\n";return 0;
+        std::cout<<"Mutable map ownership, admission live occupation/list refusal, fallback/clone observer isolation and Tag guards: PASS\n";return 0;
     }
     if(argc!=2)return 2;GameAssets assets(argv[1],"mp03t4.map");prepareTerrainAssets(assets);prepareStaticScenery(assets);
     // The immutable prepared map is independently copied, so no test callback can mutate it.

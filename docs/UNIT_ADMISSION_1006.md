@@ -1,5 +1,11 @@
 # Ordinary Unit admission and actual terrain/resident decisions
 
+[Owned admission/membership](OWNED_UNIT_ADMISSION_1006.md) corrects the earlier
+UnitType+B94 label to **MovementRestrictedTo**, distinct from MovementZone. This
+fixture still supplies -1; its numbers are unchanged. Current standalone proof
+is unit-admission-v5, with fresh execution and both replays. The new single-Unit
+owned-map join remains unwired and does not expand occupied/gate runtime support.
+
 The later [admission/Process join](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
 executes actual 0/3/7 preparation admission and zero-result Advance admission,
 gates and required next-Cell in one guest. That entry is unwired; nonzero Advance
@@ -107,7 +113,7 @@ replays and closing audit are in [HANDOFF.md](HANDOFF.md).
 
 The profile supplies initial actor/type/House/Cell/registry records, eight
 synthetic direction pairs, speed-table bits and all their associations. It fixes
-movement-zone=-1, overlay=-1, loading=1, null team, empty passenger vector,
+UnitType+B94 restriction=-1, overlay=-1, loading=1, null team, empty passenger vector,
 unpromoted 0.0, Type 704=0, first weapon slot and settled resident Facing/Drive.
 Native specializations of those leaves are valid only for these supplied states;
 they do not recover constructors, moving residents, promotions or weapon selection.

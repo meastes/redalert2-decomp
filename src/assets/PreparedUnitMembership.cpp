@@ -80,6 +80,10 @@ void PreparedUnitMembership::fallback(MapInputPosition p){
     write('c',int(map_.cells.size()),0x24,packed(p));
 }
 MapFloorHeightWorld PreparedUnitMembership::world(){return {map_.resident.world.cells,&map_.fallback.input,[this](MapInputPosition p){fallback(p);}};}
+const UnitMembershipCell& PreparedUnitMembership::cellMembership(std::size_t i)const{
+    if(i>map_.cells.size())throw std::invalid_argument("Prepared membership Cell index outside map");
+    return membership.cells.at(CellBase+int(i));
+}
 void PreparedUnitMembership::occupationChange(Coord p,bool mark){
     UnitOccupationServices s;s.heightThreshold=occupationThreshold;
     s.cell=[this](const Coord& p)->UnitOccupationCell&{if(query_)query_('C',p);return occupation[std::size_t(index(mapCoordinateCell(p,world(),262144)))];};
