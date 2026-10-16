@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[MOVEMENT_GATE_1006.md](MOVEMENT_GATE_1006.md) corrects the provisional reserve
+service: 55ACD0 is a gate predicate with actual Building/House/animation/Mission
+children, verified by 2,074 fresh results /2,494 calls and both replays. Exact-byte
+animation predicates, primary list/identity/order and mission stores are preserved.
+Initial records/animation progression/timer padding remain supplied. Helper unwired;
+complete caller failure handling/admission join precedes runtime adoption. Old
+reserve/R evidence retains its historical supplied-success scope. Prepared-map
+projection is freshly terrain-runtime-map-v13 after CMake/source registration,
+with unchanged 13,515 selected Cells/255 slices and both replays.
+
 [RUNTIME_MEMBERSHIP_1006.md](RUNTIME_MEMBERSHIP_1006.md) adopts the recovered Unit
 membership join in the terrain runtime with separately owned mutable map/actor
 state. The production context matches 84 fresh original results / 6,652 Process

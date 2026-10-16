@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Movement gate recovery](docs/MOVEMENT_GATE_1006.md) identifies the older supplied
+“reservation” call as gate interaction. Complete gate/alliance/animation/mission
+helpers match 2,074 fresh original results and both replays. The helper is unwired;
+admission and the complete failure caller still precede runtime adoption. The
+playable terrain demo below is unchanged.
+
 [Native Unit membership](docs/RUNTIME_MEMBERSHIP_1006.md) is now wired into the
 terrain demo: moving, stopping and turning the Rhino updates recovered Mark,
 Cell lists, discovery, occupation and occupied recalculation. Each simulation
