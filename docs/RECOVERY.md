@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Occupied Cell recalculation](OCCUPIED_CELL_1006.md) joins actual complete Cell,
+LAT/TMP/permission and occupied passability into Unit Mark/membership/discovery/
+occupation: 796 standalone results and 367 sequences / 1,921 joined calls, both
+replays. Preserve primary-list traversal and intermediate Building assignments
+that later writes can overwrite. Initial associations and atexit remain supplied;
+helpers unwired pending complete Process/shared-owned-map integration. Earlier
+recalculation-service labels describe their checkpoint scopes.
+
 [Unit visibility/discovery](UNIT_DISCOVERY_1006.md) joins the actual map predicates,
 Techno/Object/House/Mission notification and third stock numeric chain with Unit
 Mark/membership/occupation: 560 fresh sequences / 3,376 calls and 884 standalone

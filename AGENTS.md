@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/OCCUPIED_CELL_1006.md. Actual occupied passability and complete
+shared resident Cell recalculation join Unit Mark/membership/discovery/occupation:
+796 standalone results and 367 sequences / 1,921 calls, both replays. Preserve
+primary-only traversal, intermediate Building6 overwritten by later results,
+exact theater1 selection, shared Next/fallback identity and buffer store order.
+Initial actor/House/type/TMP/geometry/speeds and atexit remain supplied. Current
+occupied-cell-v2/occupied-membership-v2; old domains freshly membership-v5/
+discovery-v3/membership-discovery-v3/runtime-map-v8 with unchanged outputs.
+Helper unwired. Join complete ordinary Process on shared owned prepared Cells
+before runtime move/stop/turn acceptance. No workers or runtime binary reads.
+
 Also read docs/UNIT_DISCOVERY_1006.md. Actual visibility/Techno discovery and
 House/Mission children join Unit Mark/membership/occupation/floors: 560 fresh
 sequences / 3,376 calls, plus 884 standalone results and both replays. Preserve

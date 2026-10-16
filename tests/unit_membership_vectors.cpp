@@ -5,6 +5,8 @@
 #include "sim/MapVisibility.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "assets/MapCoordinateCell.hpp"
+#include "assets/MapCellAttributes.hpp"
+#include "assets/OccupiedCellPassability.hpp"
 #include "render/Redraw.hpp"
 #include <openssl/evp.h>
 #include <bit>
@@ -24,7 +26,7 @@ std::string digest(const MapFloorHeightState& s,MapInputPosition p){
     unsigned char hash[32];unsigned n=0;if(!EVP_Digest(bytes.data(),bytes.size(),hash,&n,EVP_sha256(),nullptr)||n!=32)throw std::runtime_error("Membership state digest");
     std::ostringstream out;for(auto v:hash)out<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(v);return out.str();
 }
-struct Record {MapCellInput map;UnitOccupationCell occupation;};
+struct Record {MapCellAttributes attributes;MapCellInput& map=attributes.input;UnitOccupationCell occupation;};
 void guards(){
     UnitMembershipWorld w;w.actors[0]={};w.cells[0]={};
     // Null entry does not reach floor, visibility or occupation services.
@@ -44,7 +46,13 @@ int main(int argc,char** argv){try{
     if(argc!=1)throw std::invalid_argument("Unit membership vectors take stdin");
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char op=0;int of=0,uf=0,tf=0,gate=0,v1=0,v2=0,param=0,threshold=0,mutation=0,count=0;
-        in>>op;const bool joined=op=='J';std::array<std::uint32_t,4> visibilityFlags{};
+        in>>op;const bool occupied=op=='K',joined=op=='J'||occupied;std::array<std::uint32_t,4> visibilityFlags{};
+        std::array<std::array<int,8>,4> prepared{};
+        if(occupied)for(auto& row:prepared){
+            for(auto& v:row)in>>v;
+            const auto [tile,land,sub,extra,present,valid,tmpLand,height]=row;
+            if(!in||(tile!=65535&&(tile<0||tile>2))||land<0||land>10||sub<0||sub>255||extra<0||extra>255||present<0||present>1||valid<0||valid>1||tmpLand<0||tmpLand>10)throw std::invalid_argument("Invalid occupied membership Cell inputs");
+        }
         UnitDiscoveryWorld discovery;UnitDiscoveryActor discovered;MapVisibilityState visibilityState;
         if(joined){
             for(auto& flags:visibilityFlags){std::uint64_t v=0;in>>v;if(!in||v>0xffffffff)throw std::invalid_argument("Invalid joined visibility flags");flags=std::uint32_t(v);}
@@ -70,6 +78,7 @@ int main(int argc,char** argv){try{
             if(!in||level<-128||level>127||ramp<0||ramp>20||flags>0xffffffff||g>0xffffffff||e>0xffffffff||!id(head)||!id(alt))throw std::invalid_argument("Invalid Unit membership Cell");
             auto& r=records[i];r.map.position={std::int16_t(i<3?51+i:-7),std::int16_t(i<3?72:5)};
             r.map.level=std::int8_t(level);r.map.slope=std::uint8_t(ramp);r.occupation={std::uint32_t(g),std::uint32_t(e),std::uint32_t(flags)};
+            if(occupied){const auto& a=prepared[i];r.map.tile=a[0];r.map.land=a[1];r.map.subTile=std::uint8_t(a[2]);r.attributes.extraHeight=std::uint8_t(a[3]);r.attributes.passability=17;r.map.flags=std::uint32_t(flags);r.map.tube=0;}
             membership.cells[i]={{r.map.position.x,r.map.position.y},head,alt};
         }
         for(int i=0;i<4;++i){int next=0;in>>next;if(!in||!id(next))throw std::invalid_argument("Invalid Unit membership link");membership.actors[i].next=next;membership.actors[i].typeMapFlag=std::uint8_t(tf);}
@@ -113,6 +122,32 @@ int main(int argc,char** argv){try{
             discovery.trace=[](char k,int v){event(k,v);};discovery.store=[](int s,int off,std::uint32_t v){event('w',s,off,v);};
             membership.services.notify=[&](int actor,int arg){event('N',actor,arg);if(actor!=0)throw std::invalid_argument("Unsupported joined discovery actor");discoverUnit(discovered,arg,discovery);};
         }
+        std::array<MapTileImageInput,3> images;std::array<MapTileAttributes,3> tiles;std::array<int,16> landMap;std::array<float,11> speeds;speeds.fill(1.f);
+        std::array<std::array<std::uint8_t,4>,4> buffer4;std::array<std::array<std::uint8_t,10>,4> buffer10;
+        for(auto& b:buffer4)b.fill(0xa5);for(auto& b:buffer10)b.fill(0xa5);
+        for(int i=0;i<16;++i)landMap[i]=i;
+        if(occupied){
+            for(int i=0;i<3;++i){auto& image=images[i];image.columns=image.rows=1;image.width=60;image.height=prepared[i][7];image.subTiles={prepared[i][5]?std::optional{MapSubTileInput{std::uint8_t(prepared[i][6]),records[i].map.slope,false,0,0}}:std::nullopt};tiles[i].image=prepared[i][4]?&image:nullptr;}
+            membership.services.recalculate=[&](int cell,int arg){
+                event('R',cell,arg);MapAttributeServices s;s.tiles=tiles;s.landMap=landMap;s.fallback=cell==3;s.tubeCount=1;
+                s.store=[&](MapAttributeField f,std::uint32_t v){
+                    if(f==MapAttributeField::Buffer4)event('b',cell,int(v>>8),int(v&255));
+                    else if(f==MapAttributeField::Buffer10)event('c',cell,int(v>>8),int(v&255));
+                    else{const int off=f==MapAttributeField::Tile?0x38:f==MapAttributeField::SubTile?0x11a:f==MapAttributeField::Land?0xec:f==MapAttributeField::Slope?0x11c:f==MapAttributeField::Level?0x11b:0x11d;event('a',cell,off,v);}
+                };
+                MapAttributeLookup lookup{table,&records[3].map,{},[&](MapInputPosition p){membership.cells[3].point={p.x,p.y};visibilityCells[3].point={p.x,p.y};event('W',103,0x24,std::uint16_t(p.x)|(std::uint32_t(std::uint16_t(p.y))<<16));}};
+                s.setupLAT=[&](const MapCellAttributes&){event('l',cell);MapLATSettings lat;lat.fill(-1);constexpr std::array<MapInputPosition,8> dirs{{{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1}}};setupMapLAT(records[cell].map,lat,dirs,lookup,3,[&](int tile){event('a',cell,0x38,std::uint32_t(tile));});return records[cell].map.tile;};
+                s.updatePassability=[&](const MapCellAttributes& c){
+                    event('p',cell);OccupiedCellPassabilityWorld pw;pw.head=membership.cells.at(cell).head;
+                    for(int j=0;j<4;++j)pw.actors[j].next=membership.actors.at(j).next;
+                    pw.kindQuery=[](int id,int kind){event('k',id,kind);};pw.store=[&](int value){event('a',cell,0x4c,value);};
+                    const bool permitted=mapCellPermitted(c.input.position,true,{80,0,0,80,85},lookup);
+                    updateOccupiedCellPassability(records[cell].attributes.passability,c.input,permitted,nullptr,speeds,pw);
+                    return records[cell].attributes.passability;
+                };
+                recalculateMapCellAttributes(records[cell].attributes,arg,buffer4[cell],buffer10[cell],s);
+            };
+        }
         membership.services.occupation=[&](int,const Coord& p,bool mark){
             event('O',int(mark),p.x,p.y,p.z);UnitOccupationServices s;s.heightThreshold=threshold;
             s.cell=[&](const Coord& point)->UnitOccupationCell&{
@@ -147,6 +182,7 @@ int main(int argc,char** argv){try{
             for(int j=0;j<4;++j){const auto& c=membership.cells.at(j);event(c.head,c.alternateHead,records[j].occupation.ground,records[j].occupation.elevated);}
             for(int j=0;j<4;++j)event(membership.actors.at(j).next);event(digest(floor,records[3].map.position));
             if(joined){event('X',unsigned(discovered.current373),unsigned(discovered.other374),discovered.queuedA0,unsigned(discovered.queuedA4));for(int j=0;j<2;++j){const auto& h=discovery.houses.at(j);event(unsigned(h.discovered13c),unsigned(h.field5668),unsigned(h.field5669));}}
+            if(occupied)for(int j=0;j<4;++j){const auto& a=records[j].attributes;event('Y',a.input.tile,a.input.land,unsigned(a.input.subTile),int(a.input.level),unsigned(a.input.slope),unsigned(a.extraHeight),a.passability);for(auto v:buffer4[j])event(unsigned(v));for(auto v:buffer10[j])event(unsigned(v));}
         }
         in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing Unit membership fixture");std::cout<<'\n';
     }

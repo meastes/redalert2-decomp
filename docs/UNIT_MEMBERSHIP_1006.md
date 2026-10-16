@@ -1,5 +1,9 @@
 # Unit map and Cell membership
 
+Later [occupied Cell recovery](OCCUPIED_CELL_1006.md) joins actual recalculation
+in a separate profile. This earlier supplied-service domain has fresh v5 proof
+with unchanged v4 commands/results/labels. The scopes below remain historical.
+
 Current continuation: [UNIT_DISCOVERY_1006.md](UNIT_DISCOVERY_1006.md) joins actual
 visibility/discovery in a separate profile. This earlier supplied-service domain
 has fresh `unit-membership-v4` proof and both replays with unchanged v3 commands,
