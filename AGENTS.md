@@ -59,6 +59,15 @@ Also read docs/VOXEL_RAMP_SHADOW_1006.md.
 Also read docs/RAMP_GEOMETRY_1006.md.
 Also read docs/DRIVE_SHADOW_POSE_1006.md.
 Also read docs/GROUND_UNIT_WORLD_1006.md.
+Also read docs/ACTOR_GROUND_STATE_1006.md.
+
+- ACTOR_GROUND_STATE_1006.md verifies relative SetHeight, Drive Force/Unlimbo
+  and only Process's ramp prefix: 1,696 fresh results and both replays. Preserve
+  pre-Mark bridge addition, post-Mark coordinates, wrapped Z, repeated current-Cell
+  lookups, previous-before-current writes, three-tick changes and unchanged timers
+  on equal ramps. Copied temporary timer padding is supplied at child entry, not
+  original initialization. Mark effects/placement/movement callers/body-pose
+  consumers remain open. Helpers unwired; no new playable/frame claim or workers.
 
 - GROUND_UNIT_WORLD_1006.md joins complete prepared-Cell Unit/shadow drawing,
   stock numeric/matrix setup and actual floor/Drive pose/point consumers: 87 fresh
