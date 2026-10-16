@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Committed ordinary Drive Advance on terrain](docs/GROUND_DRIVE_ADVANCE_1006.md)
+now matches 514 fresh sequences / 10,866 complete original calls and both replays.
+Actual location/floor children preserve committed height updates, fractional
+movement without floor resampling, endpoint credit and ordered marking/Cell
+queries. Initial track/map/type state and Mark/notification effects stay supplied;
+Process, prepared-map/body/drawing integration and runtime promotion remain next.
+The helper is unwired and the playable demo is unchanged.
+
 [Drive location/floor placement](docs/GROUND_MOVEMENT_PLACEMENT_1006.md) now
 matches 1,108 fresh exact-engine results and both replays. Complete Foot/Object
 setters and two aligned Advance blocks preserve same-Cell marking suppression,

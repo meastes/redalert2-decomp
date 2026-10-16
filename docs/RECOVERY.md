@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Committed ordinary Advance on terrain](GROUND_DRIVE_ADVANCE_1006.md) adds 514
+fresh sequences / 10,866 complete calls and both replays, with actual transform,
+interpolation, Facing, speed, Foot/Object/map/floor children. Preserve committed
+Z=0 before SetHeight, fractional location without height resampling, Cell record
+identity and signed endpoint credit. Track/head/map/type/Mark/notification state
+remain supplied; no full Process, prepared-map/body/world/runtime claim. Helper
+unwired; earlier checkpoint scopes below remain historical.
+
 [Drive location/floor placement](GROUND_MOVEMENT_PLACEMENT_1006.md) adds 1,108
 fresh results and both replays for complete Foot/Object setters and two scoped
 Advance blocks with actual SetHeight/map/Cell/floor children. Preserve signed

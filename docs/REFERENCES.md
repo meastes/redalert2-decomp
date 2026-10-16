@@ -1,5 +1,17 @@
 # Public reference workflow
 
+Committed terrain Advance after `c23e2c5`:
+[GROUND_DRIVE_ADVANCE_1006.md](GROUND_DRIVE_ADVANCE_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` DriveLocomotion/TechnoType/UnitType
+headers and retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` testing/
+voxel context. Hypothesis: complete caller ordering decides when floor height is
+updated. Exact base execution verifies 514 sequences / 10,866 complete Advance
+calls in the committed nontrain/no-queue/empty-ground profile. The base INI key
+corrects the temporary `+0xAA0` Crusher hypothesis to IsTrain. Type initialization
+is inspection only here; initial records and Mark/notification effects stay
+supplied. YR/recomp remain leads; existing license boundaries apply. No upstream/
+header/generated/lifted code or extracted table incorporated.
+
 Drive location/floor placement after `1ce16a6`:
 [GROUND_MOVEMENT_PLACEMENT_1006.md](GROUND_MOVEMENT_PLACEMENT_1006.md) consults
 pinned YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `ObjectClass.h`,
