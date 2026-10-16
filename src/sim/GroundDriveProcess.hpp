@@ -1,7 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/GroundDriveAdvance.hpp"
+#include <stdexcept>
 namespace ra2 {
+// Domain refusal, not an original return code. Preview may reject the command;
+// live stepping must propagate it rather than continue with missing effects.
+struct UnsupportedGroundAdmission : std::invalid_argument {
+    int result;
+    explicit UnsupportedGroundAdmission(int code)
+        :std::invalid_argument("Ground Process switch admission requires zero result"),result(code){}
+};
 // Supplied records at the empty, nonbridge, overlay-free movement boundary.
 // Position is the Cell's word coordinate, not the queried world coordinate.
 struct GroundDriveCell {

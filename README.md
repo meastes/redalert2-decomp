@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+[Terrain admission is enabled in the native demo](docs/RUNTIME_ADMISSION_1006.md).
+Actual Unit entry decisions now share the mutable map and live membership;
+the stock zero-speed target (74,41) is refused through SDL right-click input.
+The complete queue survives between ticks and previews stay isolated. Existing
+crossing/ramp/stop/turn/cliff checks pass. This remains one Unit with direct-route,
+control and clearance adapters; stationary residents and general pathfinding are
+not implemented. Run `./run.command --terrain-demo` or the documented smoke test.
+Earlier entries below describe their checkpoint states.
+
 [Admission on owned mutable Cells](docs/OWNED_UNIT_ADMISSION_1006.md) now joins
 the production map and live Unit membership effects: **228 fresh results / 17,960
 original Process ticks**, with normal/sanitizer replays. It preserves live

@@ -18,6 +18,7 @@ class Simulation {
     bool stopRequested_=false;
     void refresh();
     void groundMovement();
+    void replaceGroundRoute();
 public:
     Drive drive;
     Position position{}; // Read-only-by-convention presentation snapshot, in cells.

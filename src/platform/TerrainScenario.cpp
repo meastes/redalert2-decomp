@@ -2,6 +2,7 @@
 #include "platform/TerrainScenario.hpp"
 #include "platform/TerrainUnitContext.hpp"
 #include "assets/PreparedData.hpp"
+#include "assets/UnitMovementRestriction.hpp"
 #include "render/RampGeometry.hpp"
 #include <cmath>
 namespace ra2 {
@@ -9,6 +10,13 @@ void prepareTerrainAssets(GameAssets& assets){
     const auto geometry=stockRampGeometry(assets.renderData,assets.rasterData,assets.driveData->directionsToTargets,
         readRampGeometryData(readFile(preparedDataPath(assets.engineDataSource,"ramp-geometry-data.bin")),assets.engineDataSource));
     assets.prepareTerrainMap(geometry.levelHeight,geometry.quadrupleHeight);
+}
+bool terrainCommandCell(const GameAssets& assets,int x,int y){
+    if(!assets.preparedTerrain||assets.occupied.contains({x,y}))return false;
+    const auto* c=assets.preparedTerrain->find(x,y);
+    if(!c||c->overlay!=-1||c->input.tube!=-1||c->input.slope>20||(c->input.flags&0x100u)||c->input.land<0||c->input.land>=12)return false;
+    const double u=(x-y+assets.map.width-1)*.5,v=(x+y-assets.map.width-1)*.5;const auto& b=assets.map.local;
+    return u>=b[0]&&v>=b[1]&&u<b[0]+b[2]&&v<b[1]+b[3];
 }
 std::optional<Position> terrainPick(const GameAssets& assets,const Renderer& renderer,double x,double y){
     if(!assets.preparedTerrain)throw std::invalid_argument("Terrain picking requires prepared Cells");
@@ -34,7 +42,12 @@ Simulation terrainSimulation(const GameAssets& assets,Position at,int heading){
     for(unsigned i=0;i<12;++i)services.trackSpeed[i]=map->land[i].speed[unsigned(LandSpeed::Track)];
     services.squareRoot=[&assets](double n){return tableSqrt(assets.renderData,n);};
     GroundDriveProcessState initial;initial.movement.reached5a0=1;
-    sim.enableGround(std::make_unique<TerrainUnitContext>(std::move(owned),std::move(services),initial));
+    const Ini rules(assets.store.require("rules.ini").text());
+    (void)readUnitMovementRestriction(rules,"HTNK");
+    if(!rules.section("HTNK").contains("crusher"))throw std::invalid_argument("Terrain admission requires explicit HTNK Crusher input");
+    auto context=std::make_unique<TerrainUnitContext>(std::move(owned),std::move(services),initial);
+    context->enableAdmission({rules.boolean("HTNK","Crusher"),0,0});
+    sim.enableGround(std::move(context));
     return sim;
 }
 }

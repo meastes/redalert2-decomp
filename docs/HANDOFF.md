@@ -1,3 +1,145 @@
+# Handoff — terrain admission enabled in the native demo
+
+After `29eba92`, [RUNTIME_ADMISSION_1006.md](RUNTIME_ADMISSION_1006.md) enables
+actual gates/admission/next-Cell on the owned mutable terrain map. The application
+now refuses stock zero-Track-speed Cell (74,41) through SDL right-click input,
+preserving the tank at (73,41). The complete 24-word queue persists between
+ordinary ticks; explicit move/waypoint/stop/body-turn commands replace it.
+Whole base RA2, then YR, remain incomplete; keep the whole-game goal active.
+No workers.
+
+Preview clones complete mutable state, runs actual Process and never applies its
+map or actor results to the live simulation. The successful command changes only
+the queue at its host boundary. Supported rejection reports movement rejected;
+unsupported nonzero Advance outcomes carry a typed refusal. Preview returns false
+with an explicit status; live stepping and unrelated faults propagate. No missing
+side effects or live rollback are fabricated. Concrete TerrainUnitContext is now
+noncopyable/nonmovable; move owning pointers or clone/rebind. Renderer preparation
+remains immutable and all clone Cells/lists/House/buffers/fallback/lazy state stay
+independent.
+
+The command domain guard keeps host bounds/scenery and missing/overlay/tube/
+bridge/ramp/land refusals but removes the old speed whitelist. Actual admission
+makes terrain speed decisions. Direct routes, sampled footprint/picking/camera,
+target lifetime and initial actor/type/House/registry/owner/mission associations
+remain adapters. The profile remains one nonbridge Unit with otherwise empty
+resident lists, loading1/House0/null Tag. No stationary resident/playable gate or
+whole-frame claim.
+
+Current owned proof is `owned-unit-admission-v6/`: 232 fresh results / 18,088
+complete Process ticks. Its four corrected blocked cases contribute 128 actual
+unchanged-position/driving/retained-tail samples and actual result7 traces.
+The earlier 228 command/result/label projections remain unchanged. Actual returns
+are 261 zero / 90 code7, at 346 first / three second / two Advance callers; gates
+return true 411 times and next-Cell enters 256 times. There are 1,376 actual
+Mark/recalculations, 256 eligible old-location unmarks, 15,610 selected membership
+stores, 50,851 selected preparation stores and 90 supplied retry-padding words.
+All 18,088 actor57A samples and 36,176 poses are actual guest results; 4,587 distinct
+original instructions enter. Body/current-Cell ramp lag 80, differing matrices 280,
+relative heights 124 positive / 120 negative retain earlier scope. No original
+instruction is patched or service used inside decisions. Native/sanitizer replay
+and source/receipt audits are recorded below.
+
+The scoped stock restriction input proof is `unit-movement-restriction-v3/`:
+11 fresh results / 33 audited default/loader blocks / 260 entered instructions,
+followed by both replays. Actual ReadString/trim/copy/locale-zero enum children
+execute on missing-section/key decoded fixtures. Neighbor BA4 writes and ordered
+stores, stack/register/arena/code/locale checks pass. Present restriction keys
+(including empty/None/-1 text), complete construction/text/index parsing and
+present enum behavior remain outside the native reader. MovementZone is separate.
+The runtime reads explicit owned HTNK Crusher and the verified absent restriction;
+rules input hashes must match the original fixture's private export.
+
+Both builds, 859 Python tests / 63 normal / 62 sanitizer CTests pass. Diagnostic
+command tests cover all queue words, explicit resets, copy/preview isolation,
+typed refusals/unrelated faults and rejection status. Actual SDL injected-event
+selection/right-click/G, zero-speed terrain refusal, active-track stop, body/turret
+turns, live membership and crossing/ramp/cliff pass. Crossing78 updates; ramp44 /
+29 tilted /one lag /23 positive-height; cliff Z416/depth-52/153 visible/886 rejected.
+The blocked scene stays at (18816,10624,832). Its native rendered frame was viewed;
+this is presentation QA, not original-frame evidence. OS pointer/keyboard,
+original-game timing/whole frames, independent acceptance and other platforms
+remain unverified. App arm64 SHA256:
+`a2a76ab3591efc03a037233c7a81de53f5509206fdd37f74175791f17020f7d1`.
+
+All 11 affected legacy families have fresh original execution and normal/sanitizer
+replays with unchanged earlier command/result/label or map-input projections:
+unit-admission-v6, movement-gate-v7, unit-next-cell-v4,
+ground-drive-admission-process-v4, ground-drive-gate-process-v7,
+ground-drive-process-v8, prepared-drive-state-v9, moving-unit-world-v6,
+membership-drive-v6, runtime-membership-v5 and terrain-runtime-map-v20.
+All 33 refresh checks pass. The map projection retains 13,515 selected Cells /
+255 source slices. The current inventory is **132 replay records / 9,762 source
+entries**: 106 unchanged prior source/runner/expectation identities, 22 refreshed
+legacy replays, two corrected owned-admission replays and two restriction replays.
+Earlier receipts remain historical; no earlier profile is enlarged by a refresh.
+
+Private `runtime-admission-*` receipts record builds/tests, fresh/replay times,
+source/runner/receipt identities, links/AST/privacy audits and delivery. Initial
+complete builds took 15.339s / 32.730s; final incremental native/sanitizer builds
+25.603s / 10.149s. Final Python wall time is 2.754s (859 tests), normal CTests
+1.980s, sanitizer CTests 14.988s and actual SDL 8.332s. Explicit owned-data terrain
+checks took 4.268s / 23.576s. New owned proof fresh CLI is 452.074s, comprising
+408.962s original generation and 0.568s native comparison plus identity/inspection
+work. Normal/sanitizer replay CLIs are 52.164s / 59.804s, with 0.591s / 9.703s
+native comparison. Restriction fresh/normal/sanitizer CLIs are
+1.840s / 0.905s / 1.145s. The corrected focused blocked probe took 44.479s.
+Moving-world fresh CLI took 1398.480s, including 1246.685s original
+generation and 0.204s native comparison. These are verification
+measurements, not native gameplay performance. Concurrent times must not be
+summed; total inherited research/delivery and initial unwrapped build elapsed
+remain unavailable. Existing duplicate static-library warnings persist; no final
+sanitizer diagnostic or new SDL playtest repair occurred.
+
+The rejected v5 coverage attempt took 441.227s fresh / 37.642s normal replay /
+45.350s sanitizer replay; its successful comparisons do not establish rejection.
+Early unsuccessful terrain probes took 1.906s / 2.800s; the corrected diagnostic
+took 2.670s. Other exploratory/failed logs remain private, with unavailable
+individual elapsed times left unclaimed.
+
+The v5 fixture's intended blocked labels were rejected: a positive supplied
+Track-speed table made the guest move despite passing native comparisons.
+v6 supplies zero speed and requires 128 actual unchanged-position/driving/queue
+samples plus result7. A focused corrected original/native probe passed first.
+The runtime separately asserts the stock target's actual zero Track speed;
+complete original speed-table initialization remains outside this fixture.
+
+Early terrain candidate probes found none while retaining the old speed filter;
+the corrected domain/admission split exposes the stock zero-speed rejection.
+A successful-preview snapshot assertion now allows the explicit command queue
+change while checking every other owned value. The first restriction run looked
+for a nonexistent loose rules.ini; an older private scenery export was used
+instead. v1 stays historical after the rules-path guard. The closing audit
+refused v2's f34900cb... rules hash against runtime fd1e95ce.... v3 repeats the
+same scoped results using the exact effective runtime rules in the resident
+fixture. v1/v2 retain their historical identities; the hash equality guard stays.
+Private `runtime-admission-*` files preserve failed/exploratory runs, builds,
+comparisons/replays, audits, native diagnostics and delivery.
+
+Both private engines still rehash e6418111... / 4,485,392 bytes. Embedded1.08,
+supplied1.006 lineage and reported no-CD remain distinct; pristine authenticity is
+unverified. No new Windows action/transfer, source-install/disc/outpost2 mutation,
+download, upstream/header/generated/lifted code, table/dependency incorporation,
+runtime executable-read expansion, system/Xcode/DRM change, worker or publication.
+Reference license boundaries remain as recorded.
+
+Next join a stationary resident's actual shared Next/list/type/House/recalculation
+to this complete Process/membership profile. The next intended capability is
+moving toward another parked Unit: retain both memberships, refuse occupation,
+and still allow movement across empty Cells. Drawing/selection and shared
+construction need acceptance before claiming playable multi-Unit collision or gates.
+Allied stationary Units already return6 in the standalone proof; the current
+Process join supports preparation0/3/7 only. Verify the chosen resident's actual
+return and caller effects rather than forcing a generic refusal into that scope.
+General pathfinding, combat, economy/AI/campaigns/multiplayer/audio/saves and YR remain
+later work.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`./run.command --terrain-smoke-test private/map-depth-1006/terrain-admission-local-new`.
+Select Rhino; G/right-click moves, Ctrl-right-click appends, Q/E body, A/D turret,
+S completes the active track then stops, R resets. The smoke command also stages
+the stock blocked-terrain scene. The new note has original/replay/sanitizer commands.
+
 # Handoff — actual admission on the owned mutable map
 
 After `d7edfebe`, [OWNED_UNIT_ADMISSION_1006.md](OWNED_UNIT_ADMISSION_1006.md)

@@ -76,7 +76,8 @@ void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_B
 void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=code;check(SDL_PushEvent(&e));}
 void terrainMembership(const ra2::Simulation& sim) {
     const auto* context=dynamic_cast<const ra2::TerrainUnitContext*>(sim.groundContext());
-    if(!context)throw std::runtime_error("SDL terrain lost its owned membership context");
+    if(!context||!context->admission||context->services.admit||context->services.reserve)
+        throw std::runtime_error("SDL terrain lost its actual owned admission/membership binding");
     int count=0;for(const auto& [id,cell]:context->unit->membership.cells){
         count+=cell.head==0;if(cell.alternateHead!=-1)throw std::runtime_error("SDL terrain entered unsupported alternate list");
     }
@@ -111,7 +112,7 @@ int main(int argc,char** argv) {
         check(SDL_SetRenderLogicalPresentation(renderer.get(),Width,Height,SDL_LOGICAL_PRESENTATION_LETTERBOX));
         std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)> texture(SDL_CreateTexture(renderer.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,Width,Height),SDL_DestroyTexture);check(bool(texture));
         check(SDL_SetTextureScaleMode(texture.get(),SDL_SCALEMODE_NEAREST));
-        auto clear=[&](int x,int y,int z){return o.terrain?assets.clearTerrainCell(x,y):assets.clearCell(x,y,z);};
+        auto clear=[&](int x,int y,int z){return o.terrain?ra2::terrainCommandCell(assets,x,y):assets.clearCell(x,y,z);};
         bool running=true;auto last=SDL_GetTicksNS();Uint64 lastRender=0;int frame=0;
         ra2::FramePacer pacer(o.speed);const auto timingStart=last;
         bool selectedViaEvent=false,bodyViaEvent=false,turretViaEvent=false,moveViaEvent=false;
@@ -137,6 +138,11 @@ int main(int argc,char** argv) {
             if(o.terrainSmoke&&terrainStage==4){
                 if(stageFrame==0){terrainBody=std::uint16_t(sim.drive.body.desired-8192);key(SDLK_Q);}
                 if(stageFrame==1){terrainTurret=std::uint16_t(sim.drive.turret.desired+8192);key(SDLK_D);}
+            }
+            if(o.terrainSmoke&&terrainStage==5){
+                if(stageFrame==0){const auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(stageFrame==1){ra2::TerrainMapView map(assets.preparedTerrain);const auto to=ra2::TerrainRegression::blockedExit;
+                    const auto p=view.project(to.x,to.y,map.floor(ra2::cellCenter(74,41))/104.0);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
             }
             if(o.smoke) {
                 if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
@@ -225,6 +231,10 @@ int main(int argc,char** argv) {
                 if(stageFrame==0&&sim.drive.body.desired!=terrainBody)throw std::runtime_error("SDL membership body turn key failed");
                 if(stageFrame==1&&(sim.drive.turret.desired!=terrainTurret||!sim.drive.manualTurret))throw std::runtime_error("SDL membership turret key failed");
             }
+            if(o.terrainSmoke&&terrainStage==5&&stageFrame==1){
+                if(!sim.selected||sim.moving||sim.status!="MOVEMENT REJECTED / NO DETOUR SEARCH"||!sim.drive.route.empty())
+                    throw std::runtime_error("SDL actual admission did not reject stock zero-speed terrain: "+sim.status);
+            }
             if(o.smoke&&frame==92) SDL_SetModState(SDL_KMOD_NONE);
             if(o.smoke) {
                 if(frame==92) waypointViaEvent=sim.drive.route.size()==2&&sim.drive.route[0]==0&&sim.drive.route[1]==2;
@@ -297,7 +307,15 @@ int main(int argc,char** argv) {
             }else if(o.terrainSmoke&&terrainStage==4&&stageFrame>=40){
                 if(sim.moving||sim.drive.body.current(sim.tick)!=terrainBody||sim.drive.turret.current(sim.tick)!=terrainTurret)
                     throw std::runtime_error("SDL membership turns did not settle");
-                std::cout<<"SDL terrain selection/right-click/G, active-track stop, body/turret turns, live membership, crossing/ramp and parked cliff: PASS\n";running=false;
+                terrainStage=5;stageFrame=-1;sim=ra2::terrainSimulation(assets,ra2::TerrainRegression::blockedEntry,16384);view.center(sim);pacer.reset();
+            }else if(o.terrainSmoke&&terrainStage==5&&stageFrame>=2){
+                if(sim.coordinates()!=ra2::Coord{18816,10624,832}||sim.moving)
+                    throw std::runtime_error("SDL rejected terrain order moved the actor");
+                view.writePpm(o.crossingOutput/"blocked-terrain.ppm");
+                std::ofstream report(o.crossingOutput/"admission-summary.json");
+                report<<"{\n  \"evidence\": \"native SDL integration only\",\n  \"actual_admission_enabled\": true,\n  \"source\": [73, 41],\n  \"target\": [74, 41],\n  \"order_rejected\": true,\n  \"actor_unchanged\": true\n}\n";
+                if(!report)throw std::runtime_error("Cannot write terrain admission report");
+                std::cout<<"SDL terrain selection/right-click/G, actual zero-speed admission refusal, active-track stop, body/turret turns, live membership, crossing/ramp and parked cliff: PASS\n";running=false;
             }
             if(o.terrainSmoke)++stageFrame;
             if(o.crossingSmoke&&frame>(o.terrainSmoke?300:200))throw std::runtime_error("SDL crossing did not finish");
