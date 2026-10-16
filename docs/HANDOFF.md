@@ -1,3 +1,78 @@
+# Handoff — prepared terrain through movement and both poses
+
+After `ef434d3`, [PREPARED_DRIVE_STATE_1006.md](PREPARED_DRIVE_STATE_1006.md)
+joins finalized shared Cells, actual SetHeight/Drive Unlimbo, complete ordinary
+Process/preparation/Advance and body/shadow poses in one original guest. **84 fresh
+results / 6,652 Process ticks / 13,304 pose calls**, normal replay and ASan/UBSan
+replay pass. The terrain binding is unwired; SDL gameplay is unchanged. This is a
+locally verified checkpoint, not independent acceptance or a completed playable
+milestone. Complete native base RA2, then Yuri's Revenge, remain incomplete.
+
+Preserve the distinction between stored body ramps and post-movement current-Cell
+shadow ramps: **96 lag ticks, 328 different body/shadow matrices and 288 actual
+quaternion interpolations**. Unequal stored ramps persist after the timer settles
+and do not alone prove active interpolation. Fractional movement retains Z:
+**153 positive and 194 negative relative heights** are original outputs. Do not
+force Z onto the floor or remove the earlier drawing guard. Complete drawing must
+verify the positive-height shadow branch (inspection lead: extra Y increment at
+`0x700489`) and bind the live stored-ramp body/turret/barrel before runtime use.
+
+Twenty-two maps are freshly finalized, including all 21 synthetic ramp maps and
+all **13,515 owned Cells**. There are 62 SetHeight/Unlimbo initialization sequences,
+4,134 preparation calls, 6,513 Advance calls, 4,412 SetHeight calls, 11,589 Cell-floor
+queries, 30,483 full-coordinate and 1,167 word lookups. Owned parked `(51,72)`
+derives **Z=416 / relative height=0**. No prepared records or final poses transfer
+between guests. The inspected union has 147 ranges; 96 roots enter during numeric/
+movement/pose execution, with map-root accounting separate. Selected ordered
+queries/stores, matrix dwords/keys, actor/locomotor/fallback arenas, immutable
+map/type/registry inputs and final lazy floor state are checked.
+
+Initial actor/type/map inputs, routes, land speeds/slope factors, successful
+admission/reservation and Mark/occupation/mission/notification effects remain
+supplied. Type doubles 30.5/24.25 and zero rocking are fixture inputs; timer padding
+is supplied at child entry. Full actor/type construction, Mark/occupation effects,
+route finding, cache ownership/invalidation/lifetime, startup/scheduling and
+whole-frame fidelity remain open. Complete Unit drawing is outside this suite.
+
+Current receipts: `private/map-depth-1006/prepared-drive-state-v2/`. V2 corrects a
+coverage label, counts actual interpolation and tightens arena checks; commands,
+results and labels equal v1. V1 retains its historical identity. Both builds,
+**742 Python tests, 52 normal / 51 sanitizer CTests**, source/AST/link/diff audits
+pass. Inventory: **94 replay sets / 4,620 source entries**, recursively 4,886 checked;
+**92 prior sets unchanged without reexecution**. Closing audit:
+`private/map-depth-1006/prepared-drive-closing-audit.py` and JSON; 919 source
+candidates. App remains arm64 SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`.
+No new SDL capture; previous SDL evidence applies to that unchanged runtime only.
+
+V2 fresh CLI/original/native: **134.719 / 116.468 / 0.174 s**. Normal replay:
+**20.445 / 0.147 s**, sanitizer **21.775 / 1.532 s**. Boundary build **22.309 s**,
+test-command **1.901 s**, Python unittest wall **1.416 s** (unittest 0.381),
+sanitizer build **15.003 s**, sanitizer CTest **6.000 s**. Independent checks ran
+concurrently. V1 fresh **137.859 / 118.118 / 0.233 s**; v1 replays **18.660 / 0.148 s**
+and **20.177 / 1.556 s**. Initial/failed-attempt/full inherited work time unavailable;
+time since the previous commit includes idle time. No workers or caching added.
+One closing Python command quoted its discovery glob as a literal and ran zero
+tests; it was rejected as verification and rerun correctly for all 742 tests.
+Other corrected development failures are in the linked note; no failed expectation
+was accepted, original instruction patched or gameplay repair needed.
+
+Both supplied executables rehash equal at 4,485,392 bytes / e6418111... . Embedded
+1.08, supplied 1.006 lineage and reported no-CD changes remain distinct; pristine
+authenticity unverified. The authorized Windows copy is already present privately.
+No new Windows action/transfer/download/source-install/disc/system change. No
+upstream/header/generated/lifted code or extracted data incorporated; runtime
+binary reads/prepared formats are unchanged and simulation stays SDL-free.
+
+Build/run/test/replay commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Only Apple Silicon macOS is tested. Next join complete
+moving-actor drawing, including positive relative height, then runtime and actual
+SDL terrain crossing / parked-cliff acceptance. General pathfinding, combat,
+economy, AI, campaigns, multiplayer, audio, original saves and YR remain later work.
+
+# Historical checkpoints
+
 # Handoff — ordinary terrain-aware Process and queued preparation
 
 After `2700647`, [GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md)

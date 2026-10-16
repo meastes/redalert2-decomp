@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Prepared-map movement and pose](PREPARED_DRIVE_STATE_1006.md) adds 84 fresh
+results / 6,652 complete Process ticks and 13,304 body/shadow poses, with actual
+SetHeight/Unlimbo and finalized shared Cells. It verifies 96 stored/current-Cell
+ramp lag ticks, 288 actual interpolations and retained fractional Z with 153
+positive / 194 negative relative heights. V2 corrects a coverage metric and adds
+arena checks; v1 retains its historical identity. The binding is unwired. Complete
+Unit drawing must consume these live states, including the positive-height shadow
+branch, before runtime/SDL terrain crossing/parked cliff. Earlier guards stay intact.
+
 [Terrain-aware ordinary Drive Process](GROUND_DRIVE_PROCESS_1006.md) now
 matches 194 fresh sequences / 28,552 complete original Process calls and both
 replays. Complete preparation, queued turns/track consumption, actual floor/speed

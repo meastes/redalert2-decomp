@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/PREPARED_DRIVE_STATE_1006.md. Finalized shared Cells now feed
+actual SetHeight/Unlimbo, complete ordinary Process and both body/shadow poses:
+84 fresh results / 6,652 ticks / 13,304 pose calls. Preserve stored body ramps
+versus post-movement current-Cell shadow ramp (96 lag ticks), actual interpolation
+and fractional retained Z (153 positive / 194 negative relative heights). Current
+proof v2 corrects a coverage label and tightens arena checks; v1 stays historical.
+New terrain binding unwired. Complete Unit drawing, including verified positive-
+height shadow consumption, still precedes runtime/actual SDL crossing/parked-cliff
+promotion. Do not force fractional Z onto the floor or relax old flat/nonpositive
+guards. Initial/type/map/route/speed/Mark/occupation/mission inputs remain supplied.
+No workers, new runtime binary reads, playable completion or frame parity claim.
+
 Also read docs/GROUND_DRIVE_PROCESS_1006.md. Complete ordinary Process/preparation/
 Advance with supplied queues and actual terrain children matches 194 fresh
 sequences / 28,552 complete Process calls and both replays. Preserve pre-movement

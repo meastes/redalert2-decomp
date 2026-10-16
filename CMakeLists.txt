@@ -464,3 +464,7 @@ target_sources(ra2_sim PRIVATE src/sim/GroundDriveProcess.cpp)
 add_executable(ground-drive-process-vectors tests/ground_drive_process_vectors.cpp)
 target_link_libraries(ground-drive-process-vectors PRIVATE ra2_render OpenSSL::Crypto)
 add_test(NAME ground-drive-process-domain COMMAND ground-drive-process-vectors --guards)
+
+target_sources(ra2_assets PRIVATE src/assets/PreparedDriveTerrain.cpp)
+add_executable(prepared-drive-state-vectors tests/prepared_drive_state_vectors.cpp)
+target_link_libraries(prepared-drive-state-vectors PRIVATE ra2_render OpenSSL::Crypto)
