@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Movement gate recovery](MOVEMENT_GATE_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` BuildingClass
+MakeTraversable/IsTraversable comments and BuildingType Gate/GateStages names.
+Hypothesis: the provisional reserve service actually requests gate traversal.
+Exact base inspection/execution verifies the complete map/Building/House/animation/
+Mission dependency; YR addresses and replacement behavior remain leads only.
+No YRpp license file found; retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+has no Git metadata and its MIT text excludes original/lifted code, with stale
+The Movies wording. No upstream/header/generated/lifted code, table or dependency
+incorporated. Runtime and animation progression remain outside the new proof.
+
 [Runtime membership adoption](RUNTIME_MEMBERSHIP_1006.md) uses the already pinned
 base-binary dispatch and membership/Drive evidence. Private mutable map ownership,
 copy/preview isolation and callback lifetime are new native host infrastructure,

@@ -1,3 +1,93 @@
+# Handoff — movement gate interaction and actual Mission children
+
+After `266a875`, [MOVEMENT_GATE_1006.md](MOVEMENT_GATE_1006.md) recovers the
+complete base map gate predicate, allied/nonallied Building helpers and actual
+House/object alliance, animation predicates, Mission getter/Set/Queue/Commence
+and kind/owner children. **2,074 fresh results / 2,494 isolated original calls**
+match native, followed by normal and ASan/UBSan replays. Helper unwired; no new
+playable capability, whole-frame parity or independent acceptance claim. Complete
+base RA2, then YR, remain incomplete; keep the full-game goal active. No workers.
+
+Important correction: the old supplied reserve/55ACD0 call is **gate interaction**,
+not generic reservation. Old reserve/R protocols and receipts keep their original
+supplied-success scope. Actual Unit admission 703040 and next-Cell 705160 remain
+open; the latter appears to include crusher behavior. Larger routine bounds and
+complete semantics are not yet verified. Preparation's gate-false early return
+before Facing/admission/track commitment is inspection-only in this new suite;
+the old void callback cannot represent it. A result-bearing complete caller join
+precedes adoption. Other call sites handle the result differently.
+
+Preserve combined signed-word index bounds, shared fallback stores, primary-only
+list traversal, self skip before kind, allied immediate result and enemy-open
+early return. A closed enemy gate continues, rather than itself returning false.
+Preserve House pointer/index equality, -1 exclusion after equality, x86 masked
+alliance shifts, actual Terrain null-owner leaf, repeated mission/gate probes,
+animation19==1 (not generic nonzero) and ordered width-specific mission writes.
+Initial records/animation progression remain supplied; two opaque temporary timer
+padding values are explicitly supplied at actual child entry. Forty-eight
+animation changes are caller inputs, not original gameplay observations.
+
+Current private proof: `private/map-depth-1006/movement-gate-v2/`. The earlier v1
+probe retains its source identity and equal command/result/label projection; v2
+also pins the evidence-guard test and CMake registration. Sixteen complete ranges /
+297 instructions are inspected; all ranges enter, 275 distinct instructions execute.
+The separately inspected full preparation caller has 2,583 instructions. There are
+8,814 selected original mission/fallback stores and 958 supplied padding stores.
+Return/ESP/callee-saved/caller-tail, instruction/write allowlists, code/dispatch/
+type/House/slots and full unselected arenas/fallback bytes pass. No instructions
+patched, original state imported or runtime binary-read boundary expanded.
+
+Both builds, **817 Python tests, 60 normal / 59 sanitizer CTests** and both replays
+pass. Of the prior 118 replay records, 116 retain current source/runner identities
+without reexecution. The map projection fingerprints CMake/all simulation sources;
+fresh terrain-runtime-map-v13 and both replays retain all 13,515 selected Cells /
+255 source slices and equal v12 commands/inputs/results. App remains byte-identical arm64 SHA256
+`f1a5a2921b14ec6b43279e2f9eb8c59a9b49c9faf7a169ccd8cc29a6e805011e`.
+No new SDL test is claimed; existing selection/move/stop/turn/crossing/ramp/cliff
+evidence applies to that unchanged runtime. OS-level pointer/keyboard testing
+remains open. Only Apple Silicon macOS is tested.
+
+Closing audit: `private/map-depth-1006/movement-gate-closing-audit.py` and JSON,
+with 120 current replay records (116 earlier unchanged, two map refreshes and two
+new gate replays), all direct/transitive
+source and runner hashes, fresh/replay receipts, local links, Python ASTs and
+source privacy checked. New expectation SHA256:
+`68c45a198a29767b5b312fd98aa267a6263489af225eae5ae528e01803d87165`.
+Private/build/proprietary material remains excluded from Git.
+
+Measured seconds: native incremental build 13.934; sanitizer build 19.702; Python
+wall 3.868 (unittest 0.814); test-command 3.890 (CTest 2.90); sanitizer CTest 5.939
+(CTest 5.81). Final fresh CLI/original/native 2.816/2.070/0.110; normal replay
+CLI/native 0.836/0.094; sanitizer 7.408/6.223. Independent checks overlapped; sums
+are not delivery wall time. Refreshed map projection fresh/normal/sanitizer CLI
+seconds are 28.767/5.015/11.708. Initial unwrapped native build and full inherited
+research/delivery elapsed are unavailable. An incomplete alliance-range estimate
+was rejected by byte-completeness verification before execution; the correct
+range includes all three ret-immediate bytes. Base Terrain owner dispatch differed
+from Techno, was inspected and joined before accepted evidence. The first closing
+audit correctly rejected the older map receipt's CMake fingerprint; fresh v13
+evidence replaces it in the current inventory and v12 remains historical. No
+original instruction was changed or failed expectation accepted. Existing duplicate static-
+library linker warning remains; no sanitizer diagnostic or runtime repair.
+
+Both supplied executable copies rehash e6418111.../4,485,392 bytes. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD changes remain distinct; pristine
+authenticity unverified. Already authorized private copy is present; no new Windows
+action/transfer/download, installation/disc/outpost2 write, DRM/system/Xcode change,
+upstream/header/generated/lifted code/table/dependency incorporation or publication.
+Pinned YRpp/recomp reference/license boundaries remain unchanged.
+
+Next recover supported actual Unit admission and next-Cell decisions, then join
+gate return handling and complete preparation/Process on shared owned Cells before
+runtime/occupied-route/multiple-actor expansion. Keep immutable renderer preparation
+and preview ownership boundaries. Original startup, general pathfinding/combat/
+AI/economy/campaigns/multiplayer/audio/saves and YR remain later work.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Select Rhino, G/right-click moves, Q/E body turn, A/D turret, S finishes the
+committed track then stops, R resets. Recovery note has fresh/replay/sanitizer
+commands. This checkpoint adds verified gate dependencies, not playable gates.
+
 # Handoff — recovered Unit membership adopted in terrain runtime
 
 After `26c9174`, [RUNTIME_MEMBERSHIP_1006.md](RUNTIME_MEMBERSHIP_1006.md) adopts

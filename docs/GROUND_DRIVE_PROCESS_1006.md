@@ -1,5 +1,10 @@
 # Ordinary terrain-aware Drive Process and preparation
 
+Later [gate recovery](MOVEMENT_GATE_1006.md) identifies the provisional direct
+reserve/55ACD0 service as gate interaction. This note's supplied-success profile
+and historical reserve/R protocol remain unchanged. Real false returns still need
+a result-bearing preparation/Process join; they are not supported by this entry.
+
 After `2700647`, **194 fresh sequences / 28,552 complete original Process calls**
 match native, followed by normal and ASan/UBSan replays. This checkpoint joins
 complete ordinary Process, preparation and Advance with

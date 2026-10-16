@@ -1,5 +1,18 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/MOVEMENT_GATE_1006.md. The provisional reserve/55ACD0 service is
+actual gate interaction, not a generic reservation. Complete map/Building/House/
+animation/Mission children match 2,074 fresh results /2,494 calls and both replays.
+Preserve primary-only/self-first traversal, enemy-open early return, allied result,
+exact animation19==1, masked alliance shift and ordered Set/Queue/Commence writes.
+Initial records, animation progression and two timer padding words stay supplied.
+Helper unwired; the preparation false-return branch is inspection only and needs
+a result-bearing caller join. Actual Unit admission703040 and next-Cell705160
+remain open before runtime/occupied-route expansion. Current proof movement-gate-v2;
+old reserve/R receipts keep their supplied-success scope. App and 116 prior replay
+identities unchanged; prepared projection freshly terrain-runtime-map-v13/both
+replays retains 13,515 Cells/255 slices. No workers or runtime binary-read expansion.
+
 Also read docs/RUNTIME_MEMBERSHIP_1006.md. Terrain runtime now owns mutable Cells,
 lists, occupation, full buffers, fallback/lazy/House/redraw state and binds actual
 membership to complete Process. Production context: 84 fresh results / 6,652 ticks,
