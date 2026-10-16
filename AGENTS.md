@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/GROUND_UNIT_HEIGHT_1006.md. The explicit height-aware entry joins
+positive/nonpositive floor-relative shadow decisions to complete prepared-map
+Unit drawing: 96 fresh results / 52 complete draws, 48 positive branches and
+300 actual relative-height queries. Preserve Y-query/increment/X-query order;
+only stencil Y increments, Foot's later world point does not. Keep the earlier
+entry's guard. Current height proof v2 asserts actual boundary returns; v1 retains
+its mistaken synthetic boundary inputs and historical identity. Earlier ground
+drawing has fresh v2 proof with unchanged outputs. Lit state remains flat/settled,
+actor Z and predicate/type/house/camera/planes supplied. New entry unwired; actual
+stored-ramp body/turret/barrel and moving-actor drawing join precedes runtime/SDL
+crossing/parked-cliff acceptance. No workers or runtime binary-read expansion.
+
 Also read docs/PREPARED_DRIVE_STATE_1006.md. Finalized shared Cells now feed
 actual SetHeight/Unlimbo, complete ordinary Process and both body/shadow poses:
 84 fresh results / 6,652 ticks / 13,304 pose calls. Preserve stored body ramps

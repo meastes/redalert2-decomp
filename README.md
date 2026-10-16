@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Floor-relative Unit shadow drawing](docs/GROUND_UNIT_HEIGHT_1006.md) now matches
+52 fresh complete original draws, including positive heights, zero boundaries,
+raw/cached shadows and clipping. The extra pixel belongs to the stencil Y origin;
+Foot's world point remains separate. The earlier 43-draw profile also has fresh
+unchanged results. Both entries remain unwired and lit body state remains flat/
+settled. Complete moving-actor body/turret/barrel drawing still precedes terrain
+runtime promotion and actual SDL crossing/parked-cliff acceptance.
+
 [Prepared-map movement and pose](docs/PREPARED_DRIVE_STATE_1006.md) now joins
 finalized Cells, actual height/ramp writers, complete ordinary Drive movement and
 both body/shadow poses: 6,652 fresh original movement ticks / 13,304 pose calls.

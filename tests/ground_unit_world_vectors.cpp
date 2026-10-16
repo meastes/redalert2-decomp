@@ -28,7 +28,8 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 }
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
-    if(argc!=7)return 2;
+    const bool heightAware=argc==8&&std::string(argv[7])=="--height-aware";
+    if(argc!=7&&!heightAware)return 2;
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
     const std::filesystem::path assets=argv[3];const auto vpl=readVpl(readFile(assets/"voxels.vpl"));
     const std::array<VoxelModel,3> models={readVxl(readFile(assets/"htnk.vxl")),readVxl(readFile(assets/"htnktur.vxl")),readVxl(readFile(assets/"htnkbarl.vxl"))};
@@ -127,7 +128,7 @@ int main(int argc,char** argv){try{
                !map->table[std::size_t(location.y/256)*512+std::size_t(location.x/256)])
                 throw std::invalid_argument("Ground draw requires a resident current Cell");
             auto floorPreflight=map->floorState;
-            if(relativeMapHeight(floorPreflight,stock.levelHeight,prepared.unit.location,0,0,{map->table,&map->fallback.input,{}})>0)
+            if(!heightAware&&relativeMapHeight(floorPreflight,stock.levelHeight,prepared.unit.location,0,0,{map->table,&map->fallback.input,{}})>0)
                 throw std::invalid_argument("Ground profile refuses positive floor-relative height");
             queries.clear(); // Fixture preflight is outside the original draw trace.
             s.cell=[&]{const auto p=prepared.unit.location;event({405,unsigned(p.x),unsigned(p.y),unsigned(p.z)});
@@ -140,7 +141,8 @@ int main(int argc,char** argv){try{
             constexpr unsigned depths[]={0,32720,32740,32760,32768,32780,65535};
             for(unsigned i=0;i<colors.size();++i){colors[i]=std::uint16_t(i*37+unsigned(seed)*91);depth[i]=std::uint16_t(depths[(i+unsigned(seed))%7]);alpha[i]=std::uint16_t((i*17+unsigned(seed)*11)&255);}
             for(unsigned row=0;row<53;++row)for(unsigned i=0;i<256;++i)palettes[row][i]=std::uint16_t(unsigned(seed)*257+row*599+i*131);
-            drawGroundUnitVoxelToWorld(data,light,selected,{&hva,&hva,&hva},vpl,in,disabled!=0,noShadow!=0,disableShadow!=0,joined,services,ground,maps[std::size_t(pm)],{w,h,colors,depth,alpha,palettes});
+            const auto draw=heightAware?drawHeightAwareGroundUnitVoxelToWorld:drawGroundUnitVoxelToWorld;
+            draw(data,light,selected,{&hva,&hva,&hva},vpl,in,disabled!=0,noShadow!=0,disableShadow!=0,joined,services,ground,maps[std::size_t(pm)],{w,h,colors,depth,alpha,palettes});
             out("after");stage();out("pool",state.pool.cursor,digest(state.pool.bytes));
             for(const auto* ip:std::array<const VoxelSnapshotIndex*,4>{&state.indexes[0],&state.indexes[1],&state.indexes[2],&joined.shadow}){const auto& index=*ip;out("index",index.size(),index.capacity(),int(index.sorted()));if(index.hotKey())out(*index.hotKey());else out("None");for(auto k:index.keys())out(k);}
             out("world",digestWords(colors),digestWords(depth),digestWords(alpha));

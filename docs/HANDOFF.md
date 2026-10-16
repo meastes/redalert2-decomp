@@ -1,3 +1,94 @@
+# Handoff — complete ground drawing on both relative-height shadow branches
+
+After `a07db87`, [GROUND_UNIT_HEIGHT_1006.md](GROUND_UNIT_HEIGHT_1006.md) extends
+the complete prepared-map Unit/shadow/world drawing boundary through positive
+floor-relative heights: **96 fresh results / 52 complete draws** match the exact
+supplied engine. The earlier nonpositive entry retains its guard and has fresh
+**87 results / 43 complete draws** with unchanged commands/results/labels. Both
+entries remain unwired; lit body state is still supplied flat/settled. These are
+locally verified recovery checkpoints, not independent acceptance or a completed
+playable milestone. Complete native base RA2, then Yuri's Revenge, remain incomplete.
+
+Preserve independent relative-height queries. A false Unit shadow predicate
+uses key bit `0x80000000` for height <=0 and key -1 for height >0. The separate
+following query selects the point branch. Positive height increments only the
+first shadow-point Y, with dword wrapping, before the independent X query; those
+values are the stencil origin. Foot then queries the point a third time and adds
+it to the world point **without that increment**. Do not coalesce these calls or
+force fractional movement Z onto the floor. The earlier movement proof already
+establishes positive and negative relative heights as actual Process outputs.
+
+New evidence enters **48 positive branches, 36 key invalidations and four
+nonpositive branches**, with **300 actual relative-height returns**: 276 positive,
+12 zero and 12 negative. Boundary draws assert every repeated original return
+at -1/0/1/7/8/9/104 relative height on a synthetic flat floor zero and owned floor
+416. All 21 current-Cell ramps and all **13,515 owned Cells** are represented.
+Actual drawing calls: 52 Drive shadow poses, 156 point getters, 104 full-coordinate
+and 8,218 word lookups, 370 TMP dimension queries, 1,634 raw / 624 compressed
+shadow spans and 52 gradient-2 / four gradient-0 final surface calls. There are
+1,205 audited world/setup roots and 22 audited map roots. The explicit branch
+inspection spans 112 instructions / 368 bytes inside the earlier complete Unit
+root. Query/results, pose/key, final planes, cleanup and four indexes/pool match.
+
+Initial actor Z, flat/settled lit state, type/map records, one-frame identity HVA,
+camera/contact/house/converter/palettes, destination color and immutable depth/
+alpha planes, successful heap/sufficient pool and predicate/type-visible/brightness/
+status responses remain supplied. Finalized Cells, actual numeric initialization,
+floor/relative-height/point and complete drawing share one guest; no finalized
+Cells or final poses/pixels transfer between guests. This is not a movement-to-
+drawing join. Full actor/Mark/occupation construction, cache ownership/invalidation/
+lifetime, startup/scheduling and whole-frame fidelity remain open.
+
+Current height receipts: `private/map-depth-1006/ground-unit-height-v2/`; earlier
+ground profile: `ground-unit-world-v2/`. Height v1 matched pixels but mislabeled
+synthetic "zero-height" cases by assuming floor 104 for a level-zero Cell. V2
+corrects the inputs, asserts actual returns and confines its new branch counter
+to the inspected span; inherited full execution/write audits remain intact.
+Native drawing code is unchanged between v1/v2. Historical receipts are retained,
+not relabeled. No failed expectation accepted or original instruction patched.
+
+Both builds, **750 Python tests, 52 normal / 51 sanitizer CTests** pass. The normal
+build succeeded without a separate elapsed measurement; sanitizer build took
+**12.143 s**, test-command **1.352 s**, Python wall **1.754 s** (unittest 0.550),
+sanitizer CTest **4.048 s**. Height v2 fresh CLI/original/native:
+**889.691 / 777.733 / 0.176 s**; development v1 **926.213 / 813.680 / 0.154 s**.
+Earlier ground refreshed fresh: **630.986 / 537.639 / 0.167 s**, normal replay
+**93.450 / 0.086 s**, sanitizer **93.802 / 1.345 s**. Independent checks/oracles
+ran concurrently. Full inherited/failed-attempt work time remains unavailable;
+elapsed since the preceding commit includes other time. No workers/caching added.
+
+Height v2 normal replay CLI/native: **113.695 / 0.094 s**, sanitizer
+**113.689 / 1.565 s**, both passing. Source/AST/link/diff audits pass. Current
+inventory: **96 replay sets / 5,174 source entries**, recursively 5,440 checked;
+**92 prior sets unchanged without reexecution**. Closing audit:
+`private/map-depth-1006/height-unit-closing-audit.py` and JSON; 924 source candidates,
+438 Python ASTs and 813 local links checked. The earlier legacy positive-height
+refusal remains verified with the corrected level-zero native fixture. Historical
+height v1 is not included in this current inventory.
+
+The arm64 SDL application retains SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`.
+No new SDL capture or terrain-aware gameplay is claimed; earlier SDL evidence
+applies to the unchanged runtime only. Both supplied executables rehash equal at
+4,485,392 bytes / e6418111...; embedded 1.08, supplied 1.006 lineage and reported
+no-CD changes remain distinct, pristine authenticity unverified. The authorized
+Windows copy is already present privately. No new transfer/Windows action/download/
+source-install/disc/DRM/system change. No upstream/header/generated/lifted code or
+extracted data incorporated; runtime executable reads/prepared formats unchanged.
+
+Build/run/test/replay commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. Only Apple Silicon macOS is tested. Next join complete
+Process's live actor/height/Facing/stored-ramp outputs to actual body/turret/barrel
+and complete drawing in one guest, then runtime and actual SDL terrain crossing /
+parked-cliff acceptance. Preserve turret/barrel pivot/matrix operations; do not
+infer body state from current-Cell shadow ramps. Movement and drawing fixtures
+use different type/locomotor arena addresses; join them explicitly rather than
+transferring final states between guests. General pathfinding, combat, economy,
+AI, campaigns, multiplayer, audio, original saves and YR remain later work.
+
+# Historical checkpoints
+
 # Handoff — prepared terrain through movement and both poses
 
 After `ef434d3`, [PREPARED_DRIVE_STATE_1006.md](PREPARED_DRIVE_STATE_1006.md)
