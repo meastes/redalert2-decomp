@@ -1,5 +1,11 @@
 # Committed ordinary Drive Advance on terrain
 
+Later [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) binds actual Unit +BC
+to live +5A0 and verifies the committed old-location occupation-unmark/byte-clear
+branch. The earlier provisional jumpjet name describes a supplied-false fixture,
+not this Unit dispatch. Current earlier-domain proof is v4, with unchanged v3
+commands/results/labels and both replays; the checkpoint scope below stays intact.
+
 The no-queue source proof was refreshed after `2700647` while joining queued
 Process: [GROUND_DRIVE_PROCESS_1006.md](GROUND_DRIVE_PROCESS_1006.md). Current
 v3 commands, results and labels equal v2, with fresh original execution and both

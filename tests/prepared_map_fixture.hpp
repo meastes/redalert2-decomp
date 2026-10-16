@@ -21,10 +21,14 @@ struct Map {
  std::vector<MapOverlayType> overlays;
  MapCellAttributes fallback;
  MapFloorHeightState floorState;
- int levelHeight=0;
+ int levelHeight=0,width=0,height=0;
+ unsigned cliff=0;
+ std::array<int,16> mapping;MapLATSettings lat;std::array<MapInputPosition,8> directions;std::array<float,11> speeds;
+ MapPermissionShape shape;
+ ResidentCellInputs membershipResident;
+ Bytes buffer4,buffer10;
  void prepare(std::istream& in,const RenderData& render){
-  char op=0;int width=0,height=0,hole=-1;unsigned seed=0,cliff=0;MapLightSettings light;
-  std::array<int,16> mapping;MapLATSettings lat;std::array<MapInputPosition,8> directions;std::array<float,11> speeds;
+  char op=0;int hole=-1;unsigned seed=0;MapLightSettings light;
   floorState={};
   in>>op;
   if(op=='F'||op=='D'||op=='E'){
@@ -37,7 +41,7 @@ struct Map {
   if((op!='G'&&op!='F'&&op!='D'&&op!='E')||width<2||height<1||width+height>256||cliff>2)throw std::invalid_argument("Unsupported finalization profile");
   for(auto& n:mapping)in>>n;for(auto& n:lat)in>>n;for(auto& d:directions){unsigned n=0;in>>n;d={std::bit_cast<std::int16_t>(std::uint16_t(n)),std::bit_cast<std::int16_t>(std::uint16_t(n>>16))};}
   for(auto& f:speeds){unsigned n=0;in>>n;f=std::bit_cast<float>(std::uint32_t(n));}
-  MapPermissionShape shape;in>>shape.dimension0>>shape.originX>>shape.originY>>shape.width>>shape.height;
+  in>>shape.dimension0>>shape.originX>>shape.originY>>shape.width>>shape.height;
   unsigned count=0;in>>count;if(count<1||count>1024)throw std::invalid_argument("Invalid type count");
   images.resize(count);tiles.resize(count);
   for(unsigned i=0;i<count;++i){auto& image=images[i];int present=0;in>>present>>image.columns>>image.rows>>image.width>>image.height;
@@ -65,7 +69,8 @@ struct Map {
   fallback={};fallback.input.tile=65535;fallback.input.tube=-1;fallback.input.position={-1,-1};
   ResidentCellInputs resident;resident.world={table,&fallback.input,[&](auto p){event({304,packed(p)});},[&](auto p){event({0xffffffffu,0,packed(p)});}};
   resident.tiles=tiles;resident.landMap=mapping;resident.overlays=overlays;resident.resources=resources;resident.wheelSpeeds=speeds;resident.lat=lat;resident.directions=directions;resident.permission=shape;resident.cliffMode=std::uint8_t(cliff);
-  MapFinalizationInputs input{width,height,slots,resident,frames,flags};const auto capacity=std::size_t(width+height+1)*(width+height+1);Bytes b4(capacity*4,0xa5),b10(capacity*10,0xa5);
+  membershipResident=resident;membershipResident.resources={};membershipResident.world.query={};membershipResident.world.fallbackStore={};
+  MapFinalizationInputs input{width,height,slots,resident,frames,flags};const auto capacity=std::size_t(width+height+1)*(width+height+1);buffer4.assign(capacity*4,0xa5);buffer10.assign(capacity*10,0xa5);auto& b4=buffer4;auto& b10=buffer10;
   std::vector<std::array<unsigned,9>> lights(cells.size());for(auto& l:lights){l.fill(0xa5a5u);l[0]=0;l[1]=0xa5a5a5a5u;}
   MapFinalizationServices s;s.visit=[&](int id){visits.push_back(unsigned(id));};
   s.parentStore=[&](int id,auto f,unsigned n){event({unsigned(id),f==MapPreparationField::Field30?8u:9u,n});};

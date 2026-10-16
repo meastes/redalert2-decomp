@@ -1,3 +1,139 @@
+# Handoff — complete Drive with mutable Unit membership
+
+After `39b8f3c`, [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) joins complete
+ordinary Process/preparation/Advance with actual Unit Mark/membership/visibility/
+discovery/occupation and occupied Cell recalculation in one finalized-map guest.
+**84 fresh results / 6,652 Process calls**, **782 Mark calls/recalculations** and
+**13,304 body/shadow poses** match native, followed by normal and ASan/UBSan
+replays. The binding is SDL-free and unwired. Complete base RA2, then YR, remain
+incomplete. This is a recovery checkpoint, not a new playable capability,
+independent acceptance or original-frame parity. No workers.
+
+Actual Unit virtual +BC is `0x41B470`, returning live actor +5A0. The earlier
+movement fixture supplied false and provisionally named it jumpjet; do not apply
+that name to this Unit association. At the nonterminal committed point, preserve
+unmark at the **old position**, then zero +5A0/+5A1 stores before same-/cross-Cell
+placement. This branch enters 175 times. The optional native eligibility callback
+is empty in older false-service profiles, whose outputs stay unchanged.
+
+`assets/PreparedUnitMembership` borrows mutable canonical attributes/table,
+shared fallback/floor, resident LAT/TMP/permission/Wheel records and full four-/ten-byte
+buffers. It binds only Mark/occupation/eligibility. `PreparedDriveTerrain` must use
+its `world()` so fallback writes immediately reach all logical views. Cell IDs
+start at 1000 to avoid legacy foundation-global subject 200; observers normalize them
+back to map indices. Redraw remains a callback, bound to the recovered tactical
+request in the fixture. Preserve live actor fields at each Mark, primary list/
+Next order, immediate occupied passability, attribute/buffer store order and
+separate body stored ramps versus shadow current-Cell selection.
+
+Domain: one nonbridge Unit, otherwise actor-empty map, stock single-Cell foundation,
+null Tag/loading 1, initially empty lists/occupation, supplied actor/type/current
+human House/visibility flags, threshold 128 and overlay-free traversed/recalculated
+Cells. Other owned-map Cells retain overlays. Original initial Mark(1) precedes
+Process. Initial records, host parsing/raw overlay placement/primary TMP selection,
+authorized routes/speeds, successful admission/reservation, notification/mission,
+heap/atexit and ownership remain supplied. No final original state is imported
+into native. Full native machine-read/write order, construction/startup, fog and
+whole frames remain outside this proof. Complete pixel drawing is not performed
+by the new suite; existing drawing domains retain their separately refreshed scope.
+
+Current private proof: `private/map-depth-1006/membership-drive-v1/`, fresh original
+and both replays. All 21 ramps, reverse/turning routes, zero-speed parking, keys,
+signed tick wrapping, actual owned 13,515-Cell map, cliff (51,72) and crossing in four
+caller FP modes pass. Coverage: 96 stored/current-Cell lag ticks, 288 actual body
+quaternion interpolations, 153 positive /194 negative relative heights, 328
+body/shadow matrix differences. There are 22 map finalizations, 62 actor initializations
+and 8,502 selected membership-effect stores. Combined 185 inspected ranges / 15,025
+distinct instructions; 144 entered ranges / 12,132 instructions. Root return/caller/
+callee-saved/stack, instruction/width/write allowlists, immutable dispatch/code/
+type/image/registry inputs, unselected full arenas, full buffers/canary tails,
+ordered selected events and lazy floor digests pass.
+
+Affected earlier domains have fresh original evidence and both replays, preserving
+prior commands/results/labels: prepared-unit-world-v3, ground-drive-advance-v4,
+ground-drive-process-v2, prepared-drive-state-v3, ground-unit-world-v4,
+ground-unit-height-v4, moving-unit-world-v2 and terrain-runtime-map-v9. Runtime
+keeps all 13,515 selected Cells / 255 input slices. Old receipts remain historical,
+never relabeled. All other eligible receipts retain current source/runner identities.
+
+Both builds, **809 Python tests, 58 normal / 57 sanitizer CTests** and actual SDL
+terrain regression pass. Crossing 78 updates; ramp 44 / 29 tilted/one lag/23 positive
+heights; parked Z416 / depth-52 / gradient2 / 153 visible / 886 rejected. Ramp/cliff captures
+were visually inspected. These SDL checks exercise the earlier runtime adapters,
+not the new binding. App SHA256:
+`c09d60d337426d46d21c3fe9a55719c7380205e8506745e96f4e4b7b484dbd30`.
+Only Apple Silicon macOS is tested. No runtime/playtest repair or sanitizer
+diagnostic; existing harmless duplicate static-library warning remains.
+
+Private timings/audit: `private/map-depth-1006/membership-drive-*`. Full inherited
+research/delivery and aggregate exploratory-failure elapsed are unavailable.
+Builds 31.681 / 42.287 s; Python wall 6.287 (unittest 2.667); CTest walls 0.926 / 4.364;
+SDL 3.553 s. New proof CLI/original/native 170.877 / 146.402 / 0.221 s; normal replay
+CLI/native 25.849 / 0.191, sanitizer 28.450 s CLI. Independent checks ran concurrently.
+The earlier full drawing refreshes dominate this boundary's elapsed time.
+
+Closing audit passes: **116 replay records / 7,878 source entries**, recursively
+8,144 checked; **98 prior records unchanged without reexecution**, 475 Python
+ASTs, 872 local links and 998 source candidates. Private/build artifacts remain
+excluded. Exact receipt/runner/source fingerprints are in
+`membership-drive-closing-audit.json`; the new expected fixture SHA256 is
+`cca1723cde9c01d9d73cd324ee69e3ceba20f5750516da6ee49d7acc66d10a4f`.
+
+Fresh earlier-suite CLI/original-generation seconds, respectively:
+prepared Unit 750.689/704.079; Advance 19.392/17.503; Process 56.281/53.634;
+prepared Drive 145.023/125.180; ground Unit 664.536/565.351; height-aware Unit
+958.811/839.822; moving Unit 1423.059/1258.887; runtime projection 24.473/14.218.
+Moving normal/sanitizer replays took 153.029/153.978 s; height 111.009/112.040 s;
+ground 102.440/103.313 s; prepared Unit 43.884/49.768 s. These include repeated input/
+source/inspection validation; native comparison itself remains below a second
+for those fresh suites. New sanitizer native comparison is 2.840 s. Independent
+commands overlapped; their sum is not wall delivery time. Full inherited time
+remains unavailable. No cache infrastructure was introduced.
+
+Exploratory probes rejected a House-arena overlap, direct-address translation and
+wrong UnitType foundation slot before the focused 484-tick probe and final proof
+passed. Guard tests now use a valid prepared map and include positive acceptance.
+A documentation patch failed atomically on a historical heading and was corrected.
+An early closing-audit attempt correctly refused missing not-yet-generated refreshed
+receipts; it was not treated as success. Sandbox ps access was unavailable; an
+authorized read-only host check identified only our test commands. The sequential
+second test wrapper was suspended and retired after its active original comparison
+finished, so the remaining expensive comparisons could run independently. No
+original execution was killed or failed expectation accepted. No original instruction
+was modified. Private logs retain the failed probes and orchestration status.
+
+Next establish simulation-owned mutable map Cells/buffers and membership, then
+adopt this verified binding and check actual SDL move/stop/turn plus crossing/ramp/
+cliff with original state/query/write evidence. `PreparedTerrainMap/TerrainMapView`
+currently shares immutable canonical Cells with renderer and previews; do not mutate
+through const views or alter preview/render state. Preserve stable owned pointer
+identity, per-context lazy/fallback state and initial registry/type/TMP associations.
+The existing prepared map constructor does not expose all membership buffers/inputs;
+retain or build these in an explicit owner before binding. Do not wire partial
+membership or infer original scenario/actor startup. Route/admission/reservation/
+mission and host control/clearance/picking/camera/presentation stay explicit adapters.
+Ownership inspection: `Simulation::enableGround` currently creates a local state
+then copies it into its optional; `move` copies the Simulation for preview and
+rebuilds terrain callbacks through a factory taking no state argument. A new
+membership callback bound to that local state would dangle, and copied callbacks
+could target the real actor. Establish stable actor storage and explicit preview
+rebinding before calling `PreparedUnitMembership::bind`. Also start actual initial
+Mark from on-map zero after height/Unlimbo, matching the joined fixture. The map
+constructor currently discards its finalization buffers and uses local land-map/
+Wheel/resource inputs; do not retain spans into those temporaries.
+Bridges/general pathfinding/combat/economy/AI/campaigns/multiplayer/audio/original
+saves/YR remain later. Keep the overall reconstruction goal active.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses, R resets, Q/E turns, A/D aims, S finishes
+the committed track and stops. Fresh/replay commands are in the linked recovery
+note. Both supplied binaries rehash e6418111... / 4,485,392 bytes; embedded 1.08,
+supplied 1.006 lineage and reported no-CD changes remain distinct, pristine
+authenticity unverified. The authorized private Windows copy was already present.
+No new Windows action/transfer/download, source-install/disc/outpost2 write,
+DRM/system change, upstream/header/generated/lifted code/table/dependency
+incorporation, runtime executable-read expansion or publication occurred.
+
 # Handoff — occupied Cell recalculation joined to Unit membership
 
 After `1fa329a`, [OCCUPIED_CELL_1006.md](OCCUPIED_CELL_1006.md) replaces occupied

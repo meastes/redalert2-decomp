@@ -1,5 +1,18 @@
 # Public reference workflow
 
+[Joined movement membership](MEMBERSHIP_DRIVE_1006.md) follows the pinned base
+Unit dispatch and earlier membership/discovery/occupied-Cell evidence. Hypothesis:
+the actual live eligibility getter reaches an occupation branch skipped by the
+older supplied-false movement fixtures. Exact base inspection and 6,652 complete
+Process ticks verify old-location unmark and ordered arrival-byte clears before
+placement; the provisional jumpjet label is not retained for this Unit getter.
+YRpp revision `b22f1860dd7b100cad57123d4ca5d459b9020d88` and retained recomp
+snapshot `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` remain reference leads.
+License boundaries rechecked: no YRpp license file found; recomp MIT covers own
+tools/docs, excludes lifted/original code and retains stale The Movies text.
+The recomp snapshot has no Git metadata; parent-repository HEAD is not upstream
+identity. No upstream/header/generated/lifted code, table or dependency incorporated.
+
 [Occupied Cell recovery](OCCUPIED_CELL_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` BuildingType LaserFencePost/
 LaserFence, TerrainType occupation fields and Scenario Theater declarations.

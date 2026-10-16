@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/MEMBERSHIP_DRIVE_1006.md. Same-guest finalized Cells and complete
+Process now join actual Unit Mark/membership/discovery/occupation/recalculation:
+84 fresh results / 6,652 ticks, 782 Mark/recalculations and both replays. Unit
++BC is live +5A0 eligibility, not the older fixture's provisional jumpjet name.
+Preserve old-location unmark then ordered zero5A0/5A1 before placement. Actual
+branch enters175 times; shared fallback/list/buffer ordering and body/current-Cell
+ramp distinction remain. Initial records/House/visibility/routes/admission/
+reservation/mission/ownership remain supplied. Helper unwired. Establish private
+mutable simulation map ownership before runtime move/stop/turn and SDL acceptance;
+do not mutate shared renderer/preview Cells. No workers or runtime binary reads.
+
 Also read docs/OCCUPIED_CELL_1006.md. Actual occupied passability and complete
 shared resident Cell recalculation join Unit Mark/membership/discovery/occupation:
 796 standalone results and 367 sequences / 1,921 calls, both replays. Preserve
