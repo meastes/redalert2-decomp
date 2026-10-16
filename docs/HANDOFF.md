@@ -1,3 +1,84 @@
+# Handoff — stored-ramp Drive body pose
+
+October 15, 2026, after `3addd1e`.
+[DRIVE_BODY_POSE_1006.md](DRIVE_BODY_POSE_1006.md) adds **3,201 fresh exact-engine
+comparisons**, followed by normal and ASan/UBSan replays, for complete Drive body
+pose/key, stock quaternion initialization and previous/current ramp interpolation
+with rocking. Selected actual Unlimbo/Force and Process ramp prefixes feed the body
+consumer in the same guest. The helper is unwired; this is a locally verified
+checkpoint, not independent acceptance or a new playable milestone. Complete native
+base RA2 then Yuri's Revenge remain incomplete.
+
+Preserve stored body ramps versus current-Cell shadow selection, signed wrapped
+timer comparisons, fraction !=1 invalidation, double 0.005 rocking threshold,
+separate type-double-to-float stores and two actual type queries. Settled keys
+write shift-six/add-ramp then heading shift-five/OR through repeated Facing.
+Transient keys become -1, including already -1. Interpolation narrows its fraction
+to float and uses original table acos/sine, stock quaternion axes/literals and
+float32 matrix stores; equal ramps copy directly. Final products are slope*heading
+or ((lift*slope)*heading)*rock. Do not substitute current Cell ramp for stored ramps.
+
+Seventeen complete added/retained ranges / **1,024 instructions** are pinned,
+including the type tail. Actual numeric setup, initializer, Facing/type/matrix/
+timer/FTOL children execute unchanged. All 84 quaternion dwords and their original
+84 stores are audited. Counts: **3,197 body roots, 3,323 audited complete calls,
+210 Process prefixes, 105 Unlimbo/Force calls, 1,618 interpolation wrappers /
+1,555 conversions, 4,232 Facing calls, 3,836 type queries and 5,817 key writes**.
+Return/ESP/callee-saved/caller stack, inspected code bounds, immutable image/table/
+inputs and whole arena/permitted-write checks pass. Full Process suffix, original
+actor/type construction, placement/movement callers, mutable aliasing, general
+quaternion/antipodal behavior and complete Unit/world drawing remain open.
+Opaque copied timer padding is supplied zero at the child/prefix boundary.
+
+New 16,456-byte private hash-checked ramp-pose data contains inverse trig and
+four scalar constants. No runtime executable-read expansion or existing prepared
+format change. Fifteen native domain refusals and three corrupted-reader checks
+remain safety behavior, not original malformed-input parity. Index overflow is
+refused before C++ conversion. No original instruction is patched.
+
+Receipts: `private/map-depth-1006/drive-body-pose-v1/`. Both builds, **710 Python
+tests, 49 normal / 48 sanitizer CTests**, source/diff/link/AST audits pass. Closing
+inventory: **86 replay sets / 3,994 source entries**, recursively 4,260 checked.
+**84 prior sets retain unchanged source/runner/input/expectation identities without
+reexecution.** Source audit: 887 candidates. Arm64 app SHA256 remains
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`;
+prior actual SDL selection/right-click/moving-light/occlusion/clipping/culling/
+bypass/pan/no-trail evidence remains applicable. No new SDL capture is claimed.
+
+Fresh CLI/original/native times: **9.974 / 8.155 / 0.048 s**. Normal replay
+CLI/native **2.385 / 0.038 s**; sanitizer **3.515 / 0.162 s**. Test-command wall
+**2.269 s** (CTest 1.34), Python unittest wall **2.312 s** (unittest 0.393),
+sanitizer build **15.370 s**, sanitizer CTest wall **4.711 s** (CTest 4.47).
+Build commands succeeded; normal build elapsed and full inherited-work elapsed
+are unavailable. Closing audit records interval since `3addd1e`, excluding final
+documentation/commit, rather than full work time. No caching infrastructure/workers.
+
+The resumed build was already running and passed. An initial verifier range was
+two bytes short; it now ends at the actual return. An ad hoc import initially
+omitted tests/ from its path. The first complete 3,201-case comparison passed;
+the final fresh run followed tighter dispatch/store/overflow guards and the
+inspected unrounded matrix-product distinction. No numerical mismatch, failed
+accepted expectation or gameplay repair occurred. Earlier attempt receipts remain
+private/historical and are not the current source proof.
+
+Both supplied engines were rehashed equal, 4,485,392 bytes / e6418111... . Embedded
+1.08, supplied 1.006 lineage and reported no-CD modifications stay separate;
+pristine authenticity is unverified. Approved Windows copy already exists; no new
+Windows action/transfer, source-install/system change, upstream/header/generated/
+lifted code/data incorporation. SDL-free simulation remains separate. Only Apple
+Silicon macOS is tested.
+
+Commands and recovery limits are in the linked note. Existing playable demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves,
+L toggles light, R resets. New body recovery does not change that demo.
+Next recover actual placement/movement callers and join state writers/body pose
+with prepared-map complete drawing before runtime promotion. Actual SDL level
+crossing and parked `(51,72)`, elevation 4 remain required acceptance scenarios.
+General pathfinding, combat, economy, AI, campaigns, multiplayer, audio, original
+saves and Yuri's Revenge remain later work.
+
+# Historical checkpoints
+
 # Handoff — actor height and stored Drive ramp state
 
 October 15, 2026, after `0bce269`.

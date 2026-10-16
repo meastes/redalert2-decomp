@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 stored-ramp body-pose consumption:
+[DRIVE_BODY_POSE_1006.md](DRIVE_BODY_POSE_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
+`LocomotionClass.h`, `Matrix3D.h` (Quaternion declarations), and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` Shadows / LICENSE.
+Hypothesis: body pose consumes stored previous/current ramps and a timer, distinct
+from shadow current-Cell selection. Exact base execution verifies 3,201 results,
+all stock quaternions and complete body/key/matrix/interpolation children, including
+selected actual ramp writers. Type/state association, placement/movement and runtime
+remain open. YR/recomp names are leads; existing license boundaries apply. No
+upstream/header/generated/lifted code or extracted tables incorporated.
+
 October 15 actor floor-height and stored Drive ramp writers:
 [ACTOR_GROUND_STATE_1006.md](ACTOR_GROUND_STATE_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `ObjectClass.h`, `FootClass.h`,
