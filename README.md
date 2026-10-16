@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Unit next-Cell recovery](docs/UNIT_NEXT_CELL_1006.md) verifies the Rhino's
+required warning-mode early paths: 567 fresh scenarios / 613 original calls
+and both replays. Target/layer queries still run before the crusher check;
+only the selected layer's low five occupation bits control the warning test.
+The helper remains unwired; nonzero admission handling and production-map joins
+still precede runtime adoption. The playable terrain demo remains unchanged.
+
 [Result-bearing gate checks](docs/GROUND_DRIVE_GATE_PROCESS_1006.md) now join
 complete original Process/preparation/Advance: 297 fresh sequences / 13,048 calls
 and both replays. Waiting gates return before turning or committing a route.

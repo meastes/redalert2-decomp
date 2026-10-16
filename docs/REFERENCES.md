@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Unit next-Cell recovery](UNIT_NEXT_CELL_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, `FootClass.h` TryCrushCell.
+Hypothesis: preparation's warning1 call needs target/layer queries even when no
+warning is delivered. Exact base Unit dispatch, complete root/child inspection
+and execution establish the selected early paths; YR names remain leads only.
+No YRpp license file found; retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+MIT text covers authored tools/docs, excludes original/lifted code and retains
+stale The Movies wording. No upstream/header/generated/lifted code, extracted
+table or dependency incorporated. Initial/unpromoted associations stay supplied;
+warning/list/crush and Process/runtime integration remain open.
+
 [Result-bearing gate/Process recovery](GROUND_DRIVE_GATE_PROCESS_1006.md) tests
 the earlier base-caller hypothesis directly: actual gate false returns precede
 Facing/admission/route commitment in complete Process. The base executable and

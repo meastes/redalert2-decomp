@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Read docs/UNIT_NEXT_CELL_1006.md. Unit +4B8 target/layer/type/ability and
+warning-mode selected-low-five-zero early paths match 567 fresh scenarios / 613
+complete calls and both replays. Preserve lookup before Crusher+AF3, signed
+divide before word truncation, target/current shared fallback, signed level+4,
+nonzero bridge-byte shortcut and primary124/elevated128 bit masks. Unpromoted
+state and initial actor/type/Cell/slot associations remain supplied; warning
+delivery and warning0/list/crushing paths refused. Helper unwired. Current
+next-cell-v2, admission-v4, movement-gate-v5, terrain-runtime-map-v17; older
+projections unchanged. Next nonzero admission/retained-tail Process join, then
+actual gates/admission/next-Cell with production mutable membership before SDL
+blocked-move/gate adoption. No workers or new runtime executable reads.
+
 Read docs/GROUND_DRIVE_GATE_PROCESS_1006.md. Complete ordinary Process/preparation/
 Advance now consumes actual gate results on shared slots/fallback: 297 fresh
 sequences / 13,048 calls and both replays. Preserve false-gate return before

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[UNIT_NEXT_CELL_1006.md](UNIT_NEXT_CELL_1006.md) verifies the required Unit+4B8
+warning-mode early paths with actual map/coordinate/ability children: 567 fresh
+scenarios / 613 complete calls and both replays. Preserve ordered layer queries,
+shared fallback, signed level+4 and selected low-five masks. Initial records and
+unpromoted state remain supplied; warning/list/crush paths and runtime excluded.
+Nonzero admission handling and the production shared-map join remain next.
+
 [MOVEMENT_GATE_1006.md](MOVEMENT_GATE_1006.md) corrects the provisional reserve
 service: 55ACD0 is a gate predicate with actual Building/House/animation/Mission
 children, verified by 2,074 fresh results /2,494 calls and both replays. Exact-byte
