@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Prepared ground Unit/shadow drawing](GROUND_UNIT_WORLD_1006.md) adds 87 fresh
+results / 43 complete draws, actual stock numeric/matrix setup and prepared map
+Cells through floor-relative height, Drive pose/point, four caches/pool, final lit/
+shadow pixels and cleanup. Three point getters per draw remain separate: Unit Y,
+Unit X, then Foot placement. Preserve stencil origin, wrapped world addition and
+repeated height queries. Lit locomotor records/actor absolute Z remain supplied;
+old flat guards stay intact. Helper unwired; placement/update and actual SDL
+crossing/cliff acceptance remain next.
+
 [Drive/base current-ramp shadow pose](DRIVE_SHADOW_POSE_1006.md) adds 3,904
 fresh complete results and both replays. Actual stock numeric/matrix setup,
 Cell lookup, Facing, table copy and Z rotation execute unchanged; twelve matrix

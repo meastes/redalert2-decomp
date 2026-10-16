@@ -438,3 +438,7 @@ add_executable(ramp-geometry-vectors tests/ramp_geometry_vectors.cpp)
 target_link_libraries(ramp-geometry-vectors PRIVATE ra2_render)
 add_executable(drive-shadow-pose-vectors tests/drive_shadow_pose_vectors.cpp)
 target_link_libraries(drive-shadow-pose-vectors PRIVATE ra2_render)
+
+target_sources(ra2_render PRIVATE src/render/GroundUnitVoxelWorld.cpp)
+add_executable(ground-unit-world-vectors tests/ground_unit_world_vectors.cpp)
+target_link_libraries(ground-unit-world-vectors PRIVATE ra2_render OpenSSL::Crypto)

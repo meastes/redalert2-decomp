@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+[Prepared ground Unit/shadow drawing](docs/GROUND_UNIT_WORLD_1006.md) now matches
+87 fresh exact-engine results, including 43 complete draws on all 21 current-Cell
+ramps and the supplied map. Actual floor height, Drive pose and repeated shadow
+points reach lit/shadow pixels, cache/pool state and cleanup. The helper is unwired;
+lit locomotor state remains supplied flat/settled. Actor height placement and ramp
+updates still precede terrain-aware gameplay. Existing demo:
+`./run.command --crossing-light-demo`.
+
+Entries below retain their earlier checkpoint scopes.
+
 [Current-ramp Drive shadow pose](docs/DRIVE_SHADOW_POSE_1006.md) now matches
 3,904 fresh original results across all 21 ramps, heading boundaries, slope timers,
 rocking and null/wrapped cache keys. Actual original Cell and Facing children
