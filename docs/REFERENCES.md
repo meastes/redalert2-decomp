@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 prepared ground Unit/shadow join:
+[GROUND_UNIT_WORLD_1006.md](GROUND_UNIT_WORLD_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
+`FootClass.h`, `ObjectClass.h`, `MapClass.h`, `CellClass.h` and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` Shadows / MIT
+LICENSE. Hypothesis: actual floor-relative height and repeated Drive point/pose
+queries must reach the complete Unit/shadow consumers on shared prepared Cells.
+Exact base inspection/execution verifies 87 results / 43 complete draws, including
+all 21 current ramps. YR names and recomp replacement presentation remain leads. Lit locomotor records, actor Z/placement/update, startup
+and runtime stay separate. Existing license/provenance boundaries apply; no upstream/
+header/generated/lifted code or extracted table incorporated.
+
 October 15 current-ramp Drive shadow getter:
 [DRIVE_SHADOW_POSE_1006.md](DRIVE_SHADOW_POSE_1006.md) consults the same pinned
 YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,

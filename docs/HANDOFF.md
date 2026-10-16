@@ -1,3 +1,96 @@
+# Handoff — prepared ground Unit and shadow consumers
+
+October 15, 2026, after `6957a16`.
+[GROUND_UNIT_WORLD_1006.md](GROUND_UNIT_WORLD_1006.md) joins complete Unit drawing
+to shared finalized map Cells, actual stock numeric/matrix setup, Drive current-ramp
+pose/key, actual floor-relative height and repeated shadow-point consumers.
+**87 fresh exact-engine results / 43 complete draws** pass, followed by normal and
+ASan/UBSan replays. This is locally verified, not independent acceptance or a new
+playable capability. Full native base RA2 then Yuri's Revenge remain incomplete.
+
+The original and native independently prepare 21 synthetic current-ramp maps and
+one supplied full map. All 21 ramps, zero/negative relative height, warm reuse,
+changed camera/pitch/brightness/contact, clipping, raw bypass, NoShadow and saved
+cleanup are covered. Selected query/result order, twelve shadow matrix dwords,
+final key, RGB565/depth/alpha planes, staging pixels/dirty state, all four indexes
+and normalized shared pool match. Actual supplied-map positions include parked
+`(51,72)`, elevation 4 and crossing cells. These supplied drawing fixtures do not
+establish original actor placement or an SDL terrain-depth scene.
+
+Preserve Unit's first height query before its explicit Cell lookup; predicate false
+queries again before the high key bit, then another query selects the nonpositive
+height branch. Unit obtains shadow-point Y then X through separate getters, and
+Foot gets both again for wrapped world placement. Every point getter runs the
+actual floor-relative-height/conversion chain. The first two point results feed
+the staging stencil origin; they are not redundant world offsets. Native lower
+shadow raster/stencil/blit kernels and earlier flat profiles remain unchanged.
+
+Actual drawing-phase counts: **43 Drive poses, 242 relative heights, 129 shadow
+points, 86 full-coordinate / 7,307 CellStruct lookups and 108 TMP dimensions**.
+There are 998 audited setup/world roots and 22 audited map roots. Stock setup
+performs 860 numeric global / 10,836 shadow matrix dword stores. Caller/return/ESP/
+callee-saved stack, code bounds, immutable Cell/type/map/actor/locomotor/planes,
+permitted output/fallback/heap/pool writes and capacity canaries retain explicit
+guards. No original instructions are patched. Complete read/native write order,
+startup, construction/ownership and full-frame parity remain unverified.
+
+`drawGroundUnitVoxelToWorld` is a separate readable ground profile sharing existing
+lower kernels. **It is unwired.** Lit locomotor state is still supplied flat/settled;
+current Cell ramp does not establish stored current/previous ramp or updates.
+Actor absolute Z, initial actor/type/resource/map records, identity one-frame HVA,
+camera/scale, contact/house/palettes/planes and sufficient pool/successful heap remain
+supplied. The original complete initializer executes in the same guest before each
+draw; its other outputs are not native numeric proof, and the fixture restores its
+supplied camera afterward. No finalized Cells or final floor/draw outputs are
+imported from another guest. Earlier `PreparedUnitDepth` retains its ramp-zero guard.
+No bridge/add-14/alternate type/status or positive-height shadow branch is enabled.
+Eleven native safety refusals are separate from original parity.
+
+Receipts: `private/map-depth-1006/ground-unit-world-v1/`. Both builds, **694 Python
+tests, 47 normal / 46 sanitizer CTests**, source/diff/link/AST audits pass. Source
+audit: 868 candidates. Closing inventory: **82 replay sets / 3,806 source entries**,
+recursively 4,072 checked entries. **80 prior sets retain their unchanged source,
+runner, input and expectation identities without reexecution.** The application
+is still arm64 / `b736d742...`; prior actual SDL selection/right-click/moving-light/
+occlusion/clipping/culling/bypass/pan/no-trail capture remains applicable. No new
+SDL capture or playable feature is claimed for this unwired helper.
+
+Fresh CLI/original-generation/native: **618.494/527.686/0.125 s**. Normal replay
+CLI/native: **91.678/0.088 s**; sanitizer **92.794/1.362 s**. Boundary build **8.403 s**,
+test-command wall **0.848 s** (CTest 0.25), sanitizer CTest wall **3.308 s** (CTest 3.26),
+Python unittest **0.446 s**. Inspection/identity overhead and full inherited-delivery
+elapsed are not separately measured. Closing audit records the interval since
+`6957a16`, excluding final documentation/commit, not full work time. No caching
+infrastructure or workers were introduced.
+
+Two initial pilots correctly rejected the inherited flat shadow-argument assertion
+on ramp 1. Inspection identified nonzero shadow-point Y and its three actual height
+queries; native point/stencil/world consumers now preserve them. The stock initializer
+also writes the camera, so the fixture explicitly restores its documented supplied
+camera. The corrected 15-result / nine-draw pilot passes. An explicit py_compile
+attempt hit the sandbox's external Python cache; subsequent checks use AST/no bytecode.
+An initial sanitizer-target build preceded CMake regeneration and found no target;
+the full build regenerated it successfully. No failed expectations were accepted,
+original code changed or gameplay playtest repair needed.
+
+Both supplied engines remain 4,485,392 bytes / e6418111... . Embedded 1.08, supplied
+1.006 lineage and reported no-CD changes stay separate; pristine authenticity is
+unverified. The approved Windows copy already exists and was rehashed equal; no new
+Windows action/transfer/source-install/system change occurred. No upstream/header/
+generated/lifted code/data was incorporated; license notices remain unchanged.
+Only Apple Silicon macOS is tested. Runtime executable reads/data formats and
+SDL-free simulation boundaries are unchanged.
+
+Reproduction commands are in the linked note. Existing demo:
+`./run.command --crossing-light-demo`; select Rhino, G/right-click moves, L toggles
+light, R resets. Next recover floor-to-actor placement/update and the locomotor's
+stored ramp/body-pose association, then join those inputs and promote runtime depth.
+Actual SDL level crossing and parked-cliff acceptance still follow that integration.
+General pathfinding, combat, economy, AI, campaigns, multiplayer, audio, original
+saves and Yuri's Revenge remain later work; this checkpoint does not complete RA2.
+
+# Historical checkpoints
+
 # Handoff — current-ramp Drive shadow pose and key
 
 October 15, 2026, after `a421c1c`.

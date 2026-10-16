@@ -58,6 +58,17 @@ Also read docs/PREPARED_UNIT_WORLD_1006.md.
 Also read docs/VOXEL_RAMP_SHADOW_1006.md.
 Also read docs/RAMP_GEOMETRY_1006.md.
 Also read docs/DRIVE_SHADOW_POSE_1006.md.
+Also read docs/GROUND_UNIT_WORLD_1006.md.
+
+- GROUND_UNIT_WORLD_1006.md joins complete prepared-Cell Unit/shadow drawing,
+  stock numeric/matrix setup and actual floor/Drive pose/point consumers: 87 fresh
+  results / 43 complete draws. Preserve
+  separate height queries, Unit point Y then X and Foot's third point, wrapped
+  world additions, stencil origin and saved pre-shadow cleanup. Earlier flat
+  profiles/PreparedUnitDepth guard stay intact. New helper unwired; lit locomotor
+  state remains supplied flat/settled. Floor-to-actor placement/update and stored
+  locomotor ramp association still precede runtime promotion and actual SDL
+  crossing/parked-cliff acceptance. No workers or runtime binary-read expansion.
 
 - DRIVE_SHADOW_POSE_1006.md verifies complete base current-ramp pose/key and Drive
   timer/rocking wrapper: 3,904 fresh results and both replays, actual stock numeric/
