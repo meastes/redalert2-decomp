@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[RUNTIME_MEMBERSHIP_1006.md](RUNTIME_MEMBERSHIP_1006.md) adopts the recovered Unit
+membership join in the terrain runtime with separately owned mutable map/actor
+state. The production context matches 84 fresh original results / 6,652 Process
+ticks and both replays; native copy/preview isolation and actual SDL move/stop/
+turn checks pass. Renderer preparation remains immutable. Current receipts are
+runtime-membership-v1, membership-drive-v2 and terrain-runtime-map-v12. Startup
+records, routes/admission/reservation/mission and controls retain supplied scope.
+Earlier unwired/service descriptions below refer to their recovery checkpoints.
+
+
 [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) joins complete ordinary
 Process with actual Unit Mark/membership/visibility/discovery/occupation/occupied
 Cell recalculation on shared finalized Cells: 84 fresh results / 6,652 ticks,

@@ -18,19 +18,29 @@ static Coord startingCoordinate(Position p) {
 }
 Simulation::Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data,bool passive)
     :data_(data),drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {drive.passive=passive;refresh();}
-void Simulation::enableGround(const std::function<GroundDriveProcessServices()>& factory){
-    if(ground_||drive.active()||drive.passive||!factory)throw std::invalid_argument("Ground binding requires an idle ordinary Unit");
-    auto services=factory();GroundDriveProcessState state;state.movement.actor.position=drive.position;state.movement.body=drive.body;
+Simulation::Simulation(const Simulation& other)
+    :data_(other.data_),ground_(other.ground_?other.ground_->clone():nullptr),
+     pendingBodyTurn_(other.pendingBodyTurn_),stopRequested_(other.stopRequested_),
+     drive(other.drive),position(other.position),elevation(other.elevation),tick(other.tick),
+     moving(other.moving),selected(other.selected),paused(other.paused),status(other.status){}
+Simulation& Simulation::operator=(const Simulation& other){
+    if(this!=&other){Simulation copy(other);*this=std::move(copy);}return *this;
+}
+void Simulation::enableGround(std::unique_ptr<GroundDriveContext> context){
+    if(ground_||drive.active()||drive.passive||!context)throw std::invalid_argument("Ground binding requires an idle ordinary Unit");
+    auto& state=context->state;const auto& services=context->services;
+    state.movement.actor.position=drive.position;state.movement.body=drive.body;
     setActorRelativeHeight(state.movement.actor,0,416,services.advance.ground);
     unlimboDriveRamp(state.ramps,[&]{(void)services.cell(state.movement.actor.position);return services.cell(state.movement.actor.position).ramp;},tick,0);
-    ground_=state;groundFactory_=factory;groundServices_=std::move(services);drive.position=state.movement.actor.position;refresh();
+    services.advance.ground.mark(1);
+    drive.position=state.movement.actor.position;ground_=std::move(context);refresh();
 }
 void Simulation::groundMovement(){
-    auto& s=*ground_;auto& m=s.movement;
+    auto& s=ground_->state;auto& m=s.movement;
     m.actor.position=drive.position;m.head=drive.head;m.body=drive.body;m.track=drive.track;m.index=drive.index;
     m.accumulator=drive.accumulator;m.driving=drive.driving;s.wasRotating=drive.wasRotating;s.percentage=drive.movementScale;
     s.destination=drive.hasDestination?drive.destination:Coord{};s.route.fill(-1);std::copy(drive.route.begin(),drive.route.end(),s.route.begin());
-    processOrdinaryGroundDrive(s,*data_,drive.baseSpeed,tick,0,groundServices_);
+    processOrdinaryGroundDrive(s,*data_,drive.baseSpeed,tick,0,ground_->services);
     drive.position=m.actor.position;drive.head=m.head;drive.body=m.body;drive.track=m.track;drive.index=m.index;
     drive.accumulator=m.accumulator;drive.driving=m.driving;drive.wasRotating=s.wasRotating;drive.movementScale=s.percentage;
     drive.route.clear();for(int d:s.route){if(d==-1)break;drive.route.push_back(d);}
@@ -58,7 +68,7 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
         dx-=sx;dy-=sy;
     }
     Simulation preview=*this;
-    if(ground_){preview.groundServices_=groundFactory_();destination.z=preview.groundServices_.advance.ground.floor(destination);}
+    if(ground_)destination.z=preview.ground_->services.advance.ground.floor(destination);
     preview.drive.order(destination,route);preview.paused=false;preview.pendingBodyTurn_.reset();
     auto previous=preview.drive.position;
     // Bounded sampled-footprint check over the actual recovered motion, including

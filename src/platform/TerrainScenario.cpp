@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/TerrainScenario.hpp"
+#include "platform/TerrainUnitContext.hpp"
 #include "assets/PreparedData.hpp"
 #include "render/RampGeometry.hpp"
 #include <cmath>
@@ -24,18 +25,16 @@ Simulation terrainSimulation(const GameAssets& assets,Position at,int heading){
     const auto* cell=assets.cell(int(at.x),int(at.y));if(!cell)throw std::invalid_argument("Terrain Unit outside prepared map");
     Simulation sim(at,cell->z,assets.rot,assets.speed,assets.driveData,assets.passive);sim.drive.body.setCurrent(std::uint16_t(heading),0);
     sim.drive.turret.setCurrent(std::uint16_t(heading),0);
-    sim.enableGround([&assets]{
-        const auto map=assets.preparedTerrain;auto view=std::make_shared<TerrainMapView>(map);
-        auto services=view->movementServices([map](const MapCellInput& c){
-            const auto* a=map->find(c.position.x,c.position.y);
-            if(!a||&a->input!=&c||a->overlay!=-1||c.tube!=-1||c.slope>20||(c.flags&0x100u))
-                throw UnsupportedGroundRoute("Terrain movement refuses missing, overlay, tube or bridge Cells");
-        });
-        // Retain the view through a required callback; all terrain callbacks
-        // borrow the same canonical records, fallback and lazy state.
-        const auto lookup=services.cell;services.cell=[view,lookup](Coord p){return lookup(p);};
-        services.squareRoot=[&assets](double n){return tableSqrt(assets.renderData,n);};return services;
-    });
+    const auto map=assets.preparedTerrain;
+    auto owned=std::make_shared<MutableUnitMap>(map->unitSeed(),map);
+    GroundDriveProcessServices services;
+    services.advance.notify=[](int){};services.advance.postCell=[]{};
+    services.reserve=services.markNext=[](auto,auto){};services.admit=[](const auto&,int,int){};services.noRoute=[]{};
+    services.uphill=map->uphill;services.downhill=map->downhill;
+    for(unsigned i=0;i<12;++i)services.trackSpeed[i]=map->land[i].speed[unsigned(LandSpeed::Track)];
+    services.squareRoot=[&assets](double n){return tableSqrt(assets.renderData,n);};
+    GroundDriveProcessState initial;initial.movement.reached5a0=1;
+    sim.enableGround(std::make_unique<TerrainUnitContext>(std::move(owned),std::move(services),initial));
     return sim;
 }
 }

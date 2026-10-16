@@ -1,3 +1,118 @@
+# Handoff — recovered Unit membership adopted in terrain runtime
+
+After `26c9174`, [RUNTIME_MEMBERSHIP_1006.md](RUNTIME_MEMBERSHIP_1006.md) adopts
+actual Unit Mark/membership/visibility/discovery/occupation/occupied recalculation
+in the terrain demo's complete ordinary Process. Simulation now owns mutable
+Cells, full buffers, fallback/lazy state, actor lists, occupation and House/redraw
+records. Copies deep-clone these values and rebind callbacks; moves retain stable
+actor addresses. Shared renderer preparation remains immutable. No workers.
+Complete base RA2, then YR, remain incomplete; keep the full-game goal active.
+
+Production context proof `runtime-membership-v1` matches 84 fresh results / 6,652
+Process ticks, 782 Mark/recalculations, 175 old-location eligible unmarks, 8,502
+selected membership-effect stores and 13,304 body/shadow poses. Both replays pass.
+Earlier binding is freshly `membership-drive-v2`, same command/result/label
+projection as v1 and the production binding. Prepared projection is freshly
+`terrain-runtime-map-v12`, all 13,515 selected Cells / 255 owned source slices,
+with both replays and unchanged v9 command/input/results. Intermediate v10/v11
+remain historical after SDL source changes. Other current prior source/runner
+identities are checked by the closing audit without needlessly regenerating them.
+
+Preserve actual live +5A0 eligibility, old-position occupation unmark before
+ordered +5A0/+5A1 clears, immediate fallback/list/recalculation forwarding,
+attribute/buffer ordering, fractional Z and distinct body stored ramps versus
+shadow current-Cell queries. Initial runtime eligibility 1 and zero timer padding
+are supplied; original comparison supplies 7/9 and padding 7. Neither is recovered
+constructor state. The production binding proof executes under the earlier fixture
+inputs; Simulation command/copy behavior and SDL integration have separate tests.
+No full original startup, complete-frame or arbitrary native memory-order claim.
+
+Native owned checks pass normal and ASan/UBSan: warm copy/move/assignment,
+accepted/rejected previews, complete mutable map/list/occupation/buffer/House/
+redraw isolation, initial discovery/occupation, old-Cell cleanup and stop/turn.
+The new synthetic domain test rejects malformed ownership seeds and unsupported
+Tags while accepting a valid clone. All 809 Python tests, 59 normal and 58 sanitizer
+CTests pass. Final `./test.command` passes. Only Apple Silicon macOS is tested.
+
+Actual SDL events now check selection, right-click/G movement, S stop after the
+committed track, Q body and D turret turns, with one correct current Cell
+membership throughout. Crossing 78 updates, ramp 44/29 tilted/one lag/23 positive
+heights and parked Z416/depth-52/gradient2/153 visible/886 rejected remain intact.
+Both 170-frame legacy/light regressions pass. Saved ramp/cliff captures were visually
+inspected. OS-level pointer/keyboard playtesting was not completed; these are
+actual app event-queue/rendering checks and do not establish original-game frames.
+Current arm64 app SHA256:
+`f1a5a2921b14ec6b43279e2f9eb8c59a9b49c9faf7a169ccd8cc29a6e805011e`.
+
+Private evidence and timings are under `private/map-depth-1006/runtime-membership-*`.
+Fresh production proof CLI/original/native seconds: 170.637/142.288/0.401;
+normal replay 31.065 CLI/0.229 native, sanitizer 33.298/3.123. Refreshed earlier binding:
+182.842/151.018/0.235 fresh;25.835/0.249 normal,27.976/3.149 sanitizer. Final map
+projection fresh whole wrapper24.194 seconds; generation/replay values are in its
+receipt. Independent checks overlapped; sums are not delivery wall time.
+Measured incremental native builds15.866,12.984 and9.736 seconds; measured late
+sanitizer build16.649, after an earlier successful full sanitizer relink whose
+elapsed time was not wrapped. Python wall5.006/unittest2.727; CTest walls2.031/7.762;
+owned normal/sanitizer3.951/9.840; terrain normal/sanitizer0.952/16.096; final test
+command2.407; final input SDL3.845; legacy/light SDL4.481/4.836. Full inherited
+research/delivery and aggregate exploratory/repair elapsed remain unavailable.
+
+The expanded SDL probe initially found a stale crossing destination in the
+harness's G dispatch after switching to the ramp. Active-scene dispatch was fixed,
+rebuilt and the complete event regression passed. No movement kernel was changed
+to fit expectations. Two replay commands started before the fresh earlier fixture
+existed; they were rerun only after its confirmed completion. No failed report
+was accepted. A temporary desktop wrapper lookup stalled and was interrupted
+(after 587.7 seconds reported by the tool); no OS-input check was claimed. Live
+process inspection found no surviving demo. No original execution was restarted
+because of a timeout or killed. PPM viewing required local PNG conversion. An
+initial broad process read was narrowed to exact own demo commands; unrelated
+work was not altered. Existing harmless duplicate static-library warning remains.
+
+Closing audit: **118 current replay records / 8,364 source entries**, recursively
+8,630 checked; **112 prior records unchanged without reexecution**, 476 Python
+ASTs, 877 local links and 1,007 source candidates. All public delivery sources,
+owned-test runners and app hashes are pinned in
+`private/map-depth-1006/runtime-membership-closing-audit.json`. Source privacy and
+both supplied executable hashes pass. New production fixture SHA256:
+`880772f3558c366e3ef846320f7007ea2361828e33c559eb5c3abeb760cf15b6`.
+No proprietary/research/build content is staged. This is local integration evidence,
+not an independent acceptance report.
+
+Current ownership APIs:
+- `MutableUnitMap` owns copies of mutable map data and resident type tables,
+  borrowing immutable TMP image storage pinned by a shared prepared-map keepalive.
+- `TerrainUnitContext` binds membership/terrain callbacks to heap-stable state.
+- `Simulation` clones the complete context on copy; its route preview uses only
+  the cloned context. Supplied service policies must remain copy-safe/read-only.
+- `PreparedTerrainMap::unitSeed()` supplies const preparation records; retained
+  land/Wheel/resource inputs and full buffers avoid spans into temporaries.
+
+Next recover original supported movement admission/reservation and occupied-Unit
+Cell decisions on this shared mutable map, with original state/query/write
+comparison, before expanding routes or multiple actors. Keep one nonbridge Unit,
+null Tag/loading1, overlay-free traversed/recalculated Cells and conservative
+scenery clearance until broader original associations are verified. Initial
+actor/type/House/visibility/startup/primary-TMP/raw-overlay/buffer associations,
+missions/targets/heap/atexit/ownership and controls remain supplied. No general
+pathfinding, bridges, combat, economy, AI, campaigns, multiplayer, audio, original
+saves or YR completion. Static renderer views remain separate from mutable actor
+membership; full mixed-actor scheduling/visibility/lifetime remains open.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo` or
+`--parked-cliff-demo`. Select Rhino, G crosses, Q/E body, A/D turret, S stops after
+the active track, R resets. Recovery note includes normal/sanitizer/owned/original
+reproduction commands. Development executables still use local Homebrew libraries;
+the ignored test wrapper is not a supported distributable app bundle.
+
+Both supplied private engines rehash e6418111... /4,485,392 bytes. The authorized
+Windows private copy was already present. Embedded 1.08, supplied 1.006 lineage and
+reported no-CD changes remain separate; pristine authenticity is unverified.
+Pinned YRpp/recomp reference/license boundaries are unchanged. No new Windows
+action/transfer/download, source-install/disc/outpost2 write, DRM/system/Xcode
+change, upstream/header/generated/lifted code/table/dependency incorporation,
+runtime executable-read expansion, publication or independent acceptance occurred.
+
 # Handoff — complete Drive with mutable Unit membership
 
 After `39b8f3c`, [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) joins complete

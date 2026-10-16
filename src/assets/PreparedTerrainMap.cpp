@@ -67,9 +67,9 @@ MapRuntimeData readMapRuntimeData(const Data& data){
     }
     return out;
 }
-PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source,const MapRuntimeData& data,int height,int bridge)
-    :initialFloor(data.floor),levelHeight(height),bridgeHeight(bridge){
-    if(height!=104||bridge!=416)throw std::runtime_error("Prepared terrain requires verified stock geometry");
+PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source,const MapRuntimeData& data,int stockHeight,int bridge)
+    :initialFloor(data.floor),levelHeight(stockHeight),bridgeHeight(bridge){
+    if(stockHeight!=104||bridge!=416)throw std::runtime_error("Prepared terrain requires verified stock geometry");
     const auto decoded=readMap(source);const auto rulesText=store.require("rules.ini").text();const Ini rules(rulesText),art(store.require("art.ini").text());
     if(!source.section("Tubes").empty()||!source.section("CellTags").empty())throw std::runtime_error("Tubes/attached Cell tags require further map recovery");
     uphill=rules.number("General","TrackedUphill",1);downhill=rules.number("General","TrackedDownhill",1.2);
@@ -130,7 +130,7 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
         s.debrisText=[](std::string_view){return std::pair{0,std::string{}};};s.copyDebris=[](const auto& v){return v;};
         s.assignDebris=[](auto& a,const auto& b){a=b;};s.releaseDebris=[](auto&){};return readResourceTypeIni(t,s);
     };
-    const auto resourceTypes=readMapResourceTypes(int(resourceRows.size()),resources,secondary,list);
+    resourceTypes=readMapResourceTypes(int(resourceRows.size()),resources,secondary,list);
     const auto geometry=initialMapGeometry({0,0,decoded.width,decoded.height});cells.resize(geometry.positions.size());table.assign(262144,nullptr);slots.assign(262144,-1);
     for(std::size_t i=0;i<cells.size();++i){auto& v=cells[i].attributes.input;resetMapCellInput(v,{-1,-1});v.position=geometry.positions[i];
         const auto slot=std::size_t(v.position.y)*512+std::size_t(v.position.x);table[slot]=&v;slots[slot]=int(i);}
@@ -143,18 +143,21 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     for(auto& c:cells){const auto& p=c.attributes.input.position;const auto slot=std::size_t(p.y)*512+std::size_t(p.x);
         const auto index=indexes[slot];if(index!=255){if(index>=overlays.size())throw std::runtime_error("Overlay index outside stock registry");c.attributes.overlay=index;}
         c.attributes.overlayData=values[slot];}
-    ResidentCellInputs resident;resident.world={table,&initialFallback.input,{},{}};resident.tiles=tiles;resident.landMap=data.landMap;resident.overlays=overlays;resident.resources=resourceTypes;
-    std::array<float,11> wheelSpeeds;for(unsigned i=0;i<11;++i)wheelSpeeds[i]=land[i].speed[unsigned(LandSpeed::Wheel)];resident.wheelSpeeds=wheelSpeeds;
+    landMap=data.landMap;
+    ResidentCellInputs resident;resident.world={table,&initialFallback.input,{},{}};resident.tiles=tiles;resident.landMap=landMap;resident.overlays=overlays;resident.resources=resourceTypes;
+    for(unsigned i=0;i<11;++i)wheelSpeeds[i]=land[i].speed[unsigned(LandSpeed::Wheel)];resident.wheelSpeeds=wheelSpeeds;
     std::copy_n(theater.depthBases.begin(),15,resident.lat.begin());
     for(int i=0;i<8;++i){const auto [x,y]=directionOffset(i);resident.directions[std::size_t(i)]={std::int16_t(x),std::int16_t(y)};}
     resident.permission={decoded.width,decoded.local[0],decoded.local[1],decoded.local[2],decoded.local[3]};
     const auto cliff=rules.integer("General","CliffBackImpassability",2);if(cliff<0||cliff>2)throw std::runtime_error("Unsupported cliff mode");resident.cliffMode=std::uint8_t(cliff);
-    MapFinalizationInputs input{decoded.width,decoded.height,slots,resident,data.frames,{}};
-    const auto allocation=mapGeometryAllocation(decoded.width,decoded.height);Bytes b4(allocation.attributeBytes),b10(allocation.secondaryBytes);initializeMapGeometryBuffer(b4);
+    width=decoded.width;height=decoded.height;membershipResident=resident;
+    MapFinalizationInputs input{width,height,slots,resident,data.frames,{}};
+    const auto allocation=mapGeometryAllocation(width,height);buffer4.resize(allocation.attributeBytes);buffer10.resize(allocation.secondaryBytes);initializeMapGeometryBuffer(buffer4);
     lightingLevels.resize(cells.size());
     MapFinalizationServices services;services.initializeLighting=[&](int id){lightingLevels[std::size_t(id)]=cells[std::size_t(id)].attributes.input.level;}; // Renderer owns light/converter records.
-    finalizeResidentMap(input,cells,initialFallback,b4,b10,services);
+    finalizeResidentMap(input,cells,initialFallback,buffer4,buffer10,services);
 }
+UnitMapSeed PreparedTerrainMap::unitSeed()const{return {cells,slots,initialFallback,initialFloor,membershipResident,buffer4,buffer10,width,height,levelHeight};}
 const MapCellAttributes* PreparedTerrainMap::find(int x,int y) const{
     if(x<0||y<0||x>=512||y>=512)return nullptr;const auto i=slots[std::size_t(y)*512+std::size_t(x)];
     return i<0?nullptr:&cells[std::size_t(i)].attributes;

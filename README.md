@@ -1,19 +1,22 @@
 # Red Alert 2 native reconstruction
 
-[Movement with Unit membership](docs/MEMBERSHIP_DRIVE_1006.md) now matches 6,652
-complete original movement ticks with actual Mark, discovery, occupation and
-occupied Cell recalculation on shared prepared Cells. Both replays pass. A newly
-reached branch clears occupation at the old location before placement. The helper
-is unwired; mutable simulation-map ownership and SDL move/stop/turn adoption are
-next. Earlier checkpoint notes retain their scopes.
+[Native Unit membership](docs/RUNTIME_MEMBERSHIP_1006.md) is now wired into the
+terrain demo: moving, stopping and turning the Rhino updates recovered Mark,
+Cell lists, discovery, occupation and occupied recalculation. Each simulation
+owns its mutable map; previews and copies leave live and renderer state unchanged.
+The production binding matches **6,652 isolated original movement ticks**, with
+normal/sanitizer replays and actual SDL event checks for selection, move, stop
+and body/turret turning.
 
-[Native prepared terrain movement](docs/TERRAIN_RUNTIME_1006.md) is now available with
-`./run.command --terrain-demo` and `--parked-cliff-demo`. Actual SDL selection,
-level crossing, ramp height/tilt/shadow and parked-cliff occlusion pass. All 13,515
-prepared Cells match an isolated original parent projection from owned inputs.
-Controls, direct routing/clearance, initial records and Mark/occupation effects
-remain host adapters; this is not full startup/frame parity. Only Apple Silicon
-macOS is tested. Complete base RA2, then YR, remain incomplete.
+Try `./run.command --terrain-demo` or `--parked-cliff-demo`. All 13,515 selected
+prepared Cells match the original parent projection. Direct routing/clearance,
+controls, initial actor/type/House records, admission/reservation and missions
+remain supplied adapters. This is not full startup/frame parity. Only Apple
+Silicon macOS is tested; complete base RA2, then YR, remain incomplete.
+
+Earlier checkpoint entries below describe the scope before runtime adoption;
+[RUNTIME_MEMBERSHIP_1006.md](docs/RUNTIME_MEMBERSHIP_1006.md) records the current
+binding, ownership, evidence, reproduction commands and remaining boundaries.
 
 [Occupied Cell recovery](docs/OCCUPIED_CELL_1006.md) now joins actual resident
 recalculation, LAT/TMP and occupied passability into Unit Mark/membership:

@@ -3,6 +3,7 @@
 #include "platform/FramePacer.hpp"
 #include "platform/CrossingScenario.hpp"
 #include "platform/TerrainRegression.hpp"
+#include "platform/TerrainUnitContext.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
@@ -73,6 +74,19 @@ Options options(int argc,char** argv) {
 }
 void mouse(Uint8 button,float x,float y) {SDL_Event e{};e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;e.button.button=button;e.button.x=x;e.button.y=y;check(SDL_PushEvent(&e));}
 void key(SDL_Keycode code) {SDL_Event e{};e.type=SDL_EVENT_KEY_DOWN;e.key.key=code;check(SDL_PushEvent(&e));}
+void terrainMembership(const ra2::Simulation& sim) {
+    const auto* context=dynamic_cast<const ra2::TerrainUnitContext*>(sim.groundContext());
+    if(!context)throw std::runtime_error("SDL terrain lost its owned membership context");
+    int count=0;for(const auto& [id,cell]:context->unit->membership.cells){
+        count+=cell.head==0;if(cell.alternateHead!=-1)throw std::runtime_error("SDL terrain entered unsupported alternate list");
+    }
+    const auto at=sim.coordinates();const int x=at.x/256,y=at.y/256;
+    if(count!=1||x<0||x>=512||y<0||y>=512||!context->state.movement.actor.marked74)
+        throw std::runtime_error("SDL terrain lost or duplicated the Unit membership");
+    const auto slot=std::size_t(y)*512+x;const auto id=context->map->slots.at(slot);
+    if(id<0||context->unit->membership.cells.at(1000+id).head!=0)
+        throw std::runtime_error("SDL terrain Unit is linked to a different Cell");
+}
 }
 int main(int argc,char** argv) {
     try {
@@ -87,7 +101,7 @@ int main(int argc,char** argv) {
         std::unique_ptr<ra2::CrossingRegression> crossingCheck;
         if(o.crossingSmoke)crossingCheck=std::make_unique<ra2::CrossingRegression>(assets,view,o.crossingOutput);
         std::unique_ptr<ra2::TerrainRegression> terrainCheck;if(o.terrainSmoke)terrainCheck=std::make_unique<ra2::TerrainRegression>(assets,o.crossingOutput);
-        int terrainStage=0,stageFrame=0;
+        int terrainStage=0,stageFrame=0;std::uint16_t terrainBody=0,terrainTurret=0;
         if(o.lightDemo)view.addLightDemo(spawn.first+2,spawn.second);
         if(!o.render.empty()) {sim.selected=true;view.draw(sim);view.writePpm(o.render);std::cout<<"Saved original-asset preview: "<<o.render<<"\n";return 0;}
         check(SDL_Init(SDL_INIT_VIDEO));SdlQuit cleanup;
@@ -114,6 +128,15 @@ int main(int argc,char** argv) {
                 if(stageFrame==0){const auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
                 if(stageFrame==1){ra2::TerrainMapView map(assets.preparedTerrain);const auto to=ra2::TerrainRegression::rampExit;
                     const auto p=view.project(to.x,to.y,map.floor(ra2::cellCenter(69,26))/104.0);mouse(SDL_BUTTON_RIGHT,float(p.x),float(p.y));}
+            }
+            if(o.terrainSmoke&&terrainStage==3){
+                if(stageFrame==0){const auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
+                if(stageFrame==1)key(SDLK_G);
+                if(stageFrame==9)key(SDLK_S);
+            }
+            if(o.terrainSmoke&&terrainStage==4){
+                if(stageFrame==0){terrainBody=std::uint16_t(sim.drive.body.desired-8192);key(SDLK_Q);}
+                if(stageFrame==1){terrainTurret=std::uint16_t(sim.drive.turret.desired+8192);key(SDLK_D);}
             }
             if(o.smoke) {
                 if(frame==0) {auto p=view.project(sim.position.x,sim.position.y,sim.drawElevation());mouse(SDL_BUTTON_LEFT,float(p.x),float(p.y));}
@@ -176,7 +199,7 @@ int main(int argc,char** argv) {
                     else if(k==SDLK_EQUALS||k==SDLK_PLUS) view.camera.zoom=std::min(4.0,view.camera.zoom*1.15);
                     else if(k==SDLK_MINUS) view.camera.zoom=std::max(0.5,view.camera.zoom/1.15);
                     else if(sim.selected) {
-                        if(k==SDLK_G&&o.terrain&&!crossing&&!o.parked)sim.move(ra2::TerrainRegression::rampExit,clear);
+                        if(k==SDLK_G&&o.terrain&&(!crossing||terrainStage>0)&&!o.parked)sim.move(ra2::TerrainRegression::rampExit,clear);
                         else if(k==SDLK_G&&crossing)sim.move(crossing->destination,clear);
                         else if(k==SDLK_Q||k==SDLK_E) sim.turnBody(k==SDLK_Q?-8192:8192);
                         else if(k==SDLK_A||k==SDLK_D) sim.turnTurret(k==SDLK_A?-8192:8192);
@@ -192,6 +215,15 @@ int main(int argc,char** argv) {
             if(o.terrainSmoke&&terrainStage==1){
                 if(stageFrame==0&&!sim.selected)throw std::runtime_error("SDL ramp selection failed");
                 if(stageFrame==1&&!sim.moving)throw std::runtime_error("SDL ramp right-click failed: "+sim.status);
+            }
+            if(o.terrainSmoke&&terrainStage==3){
+                if(stageFrame==0&&!sim.selected)throw std::runtime_error("SDL membership selection failed");
+                if(stageFrame==1&&!sim.moving)throw std::runtime_error("SDL membership move key failed");
+                if(stageFrame==9&&(!sim.drive.route.empty()||sim.drive.navigationTarget))throw std::runtime_error("SDL membership stop key failed");
+            }
+            if(o.terrainSmoke&&terrainStage==4){
+                if(stageFrame==0&&sim.drive.body.desired!=terrainBody)throw std::runtime_error("SDL membership body turn key failed");
+                if(stageFrame==1&&(sim.drive.turret.desired!=terrainTurret||!sim.drive.manualTurret))throw std::runtime_error("SDL membership turret key failed");
             }
             if(o.smoke&&frame==92) SDL_SetModState(SDL_KMOD_NONE);
             if(o.smoke) {
@@ -215,8 +247,9 @@ int main(int argc,char** argv) {
             // Smoke drives the real scheduler with a deterministic late-host clock.
             const auto milliseconds=(o.smoke||o.crossingSmoke)?std::uint32_t(frame*96):std::uint32_t(now/1000000);
             const auto oldTick=sim.tick;pacer.pause(sim.paused);
-            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&(frame==0||(o.terrainSmoke&&terrainStage==1&&stageFrame==0)));
+            const bool advanced=pacer.ready(milliseconds)&&!(o.crossingSmoke&&(frame==0||(o.terrainSmoke&&terrainStage>0&&stageFrame==0)));
             if(advanced) {pacer.begin(milliseconds);sim.step();}
+            if(o.terrainSmoke)terrainMembership(sim);
             if(o.smoke&&frame==12) pauseViaEvent=sim.paused&&sim.tick==oldTick;
             if(o.smoke&&frame==13) pauseViaEvent&=!sim.paused&&sim.tick==oldTick+1;
             if(o.smoke && frame>=92) {
@@ -256,10 +289,18 @@ int main(int argc,char** argv) {
             }else if(o.terrainSmoke&&terrainStage==1&&stageFrame>1&&!sim.moving){
                 terrainCheck->finishRamp(sim,view);terrainStage=2;stageFrame=-1;sim=ra2::terrainSimulation(assets,ra2::TerrainRegression::cliffEntry,49152);view.center(sim);pacer.reset();
             }else if(o.terrainSmoke&&terrainStage==2&&stageFrame==0){
-                std::cout<<"SDL terrain crossing, ramp selection/right-click, body/shadow pose and parked cliff: PASS\n";running=false;
+                terrainStage=3;stageFrame=-1;sim=ra2::terrainSimulation(assets,ra2::TerrainRegression::rampEntry,16384);view.center(sim);pacer.reset();
+            }else if(o.terrainSmoke&&terrainStage==3&&stageFrame>9&&!sim.moving){
+                if(sim.position.x==ra2::TerrainRegression::rampExit.x&&sim.position.y==ra2::TerrainRegression::rampExit.y)
+                    throw std::runtime_error("SDL stop failed to shorten the route");
+                terrainStage=4;stageFrame=-1;
+            }else if(o.terrainSmoke&&terrainStage==4&&stageFrame>=40){
+                if(sim.moving||sim.drive.body.current(sim.tick)!=terrainBody||sim.drive.turret.current(sim.tick)!=terrainTurret)
+                    throw std::runtime_error("SDL membership turns did not settle");
+                std::cout<<"SDL terrain selection/right-click/G, active-track stop, body/turret turns, live membership, crossing/ramp and parked cliff: PASS\n";running=false;
             }
             if(o.terrainSmoke)++stageFrame;
-            if(o.crossingSmoke&&frame>200)throw std::runtime_error("SDL crossing did not finish");
+            if(o.crossingSmoke&&frame>(o.terrainSmoke?300:200))throw std::runtime_error("SDL crossing did not finish");
             if(o.smoke&&frame==90) {
                 if(!selectedViaEvent||!bodyViaEvent||!turretViaEvent||!moveViaEvent||!speedViaEvent||!pauseViaEvent||!colorViaEvent||!lightViaEvent||!treeViaEvent||!propViaEvent||sim.moving||std::abs(sim.position.x-(spawn.first+1.5))>0.001||std::abs(sim.position.y-(spawn.second+0.5))>0.001) throw std::runtime_error("SDL input/movement/light/scenery smoke failed");
                 legacyPassed=true;

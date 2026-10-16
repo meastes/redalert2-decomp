@@ -45,6 +45,9 @@ public:
     GroundDriveProcessServices bind(GroundDriveProcessServices,GroundDriveProcessState&,
         const GroundStateStore& actorStore={});
     MapFloorHeightWorld world();
+    // Host preview snapshot. Copy only logical values; callbacks and pointer
+    // tables remain bound to the destination's independently owned map.
+    void copyStateFrom(const PreparedUnitMembership&);
 private:
     static constexpr int CellBase=1000; // Disjoint from legacy global subject200.
     PreparedMembershipMap map_;
