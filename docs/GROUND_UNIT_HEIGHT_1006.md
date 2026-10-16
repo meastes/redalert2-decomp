@@ -1,5 +1,10 @@
 # Ground Unit shadows above the prepared floor
 
+The later [live movement/drawing join](MOVING_UNIT_WORLD_1006.md) changes the shared
+native implementation. This earlier profile has fresh v3 evidence and both
+replays, with commands/results/labels unchanged from v2. V2 and its measurements
+below retain their historical identities. Current replay commands use v3.
+
 After `a07db87`, this checkpoint extends complete ordinary Unit drawing through
 the positive floor-relative-height shadow branch exposed by actual movement.
 The earlier `drawGroundUnitVoxelToWorld` entry keeps its nonpositive-height guard;
@@ -64,7 +69,7 @@ locomotor records remain explicitly flat and settled.
 
 ## Evidence and remaining work
 
-Current receipts: `private/map-depth-1006/ground-unit-height-v2/`. There are
+V2 receipts: `private/map-depth-1006/ground-unit-height-v2/`. There are
 **48 positive-height branches, 36 false-predicate key invalidations and four
 nonpositive branches**. All **300 actual relative-height returns** are recorded:
 276 positive, 12 zero and 12 negative. Boundary draws assert every repeated
@@ -150,8 +155,8 @@ build/tools-env/bin/python tests/compare_ground_unit_height.py \
   --output private/map-depth-1006/ground-unit-height-new
 build/tools-env/bin/python tests/compare_ground_unit_height.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/ground-unit-height-v2/expected.json \
-  --report private/map-depth-1006/ground-unit-height-v2/replay-new.json
+  --expectations private/map-depth-1006/ground-unit-height-v3/expected.json \
+  --report private/map-depth-1006/ground-unit-height-v3/replay-new.json
 # Add --native build/sanitize/ground-unit-world-vectors for sanitizer replay.
 
 # Existing playable baseline; new drawing entry is not enabled here.

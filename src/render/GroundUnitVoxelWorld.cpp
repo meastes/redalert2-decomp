@@ -24,7 +24,7 @@ static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
                           UnitVoxelDrawState& state,const UnitVoxelDrawServices& s,
                           const GroundUnitShadowServices& ground,
                           const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,
-                          bool heightAware,
+                          bool heightAware,const GroundUnitBodyServices* body,
                           const UnitVoxelStore& store={}) {
     if(in.bodyFrames<=0)throw std::invalid_argument("Positive body HVA frame count required");
     if(state.staging||state.stagingSurface)throw std::invalid_argument("Unit voxel drawing requires the ordinary world surface");
@@ -35,9 +35,11 @@ static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
     state.stagingSurface=true;emit(store,'s',1);
     const auto bounds=s.stagingBounds();
     state.staging=true;emit(store,'f',1);
-    s.bodyPose();
-    const auto bodyPose=voxelBodyMatrix(data,in.bodyHeading);
-    const auto bodyKey=bodyVoxelKey(in.keyGate?voxelHeading(in.bodyHeading):-1,frame);
+    std::int32_t seed=in.keyGate?0:-1;
+    Matrix bodyPose;
+    if(body)bodyPose=body->pose(&seed);
+    else {s.bodyPose();bodyPose=voxelBodyMatrix(data,in.bodyHeading);seed=in.keyGate?voxelHeading(in.bodyHeading):-1;}
+    const auto bodyKey=bodyVoxelKey(seed,frame);
     // Four ordered assignments, even when an earlier draw left a dirty region.
     state.dirty.x=in.emptyDirty.x;emit(store,'0',state.dirty.x);
     state.dirty.y=in.emptyDirty.y;emit(store,'1',state.dirty.y);
@@ -47,6 +49,7 @@ static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
         FootLitRequest call;call.model=std::uint32_t(which);call.cache=call.model;
         call.frame=partFrame;call.key=key;call.clip=bounds;call.point={128,128};
         call.pose=pose;call.brightness=in.brightness;call.flags=0x2800;
+        if(body&&body->observePart)body->observePart(which,key,pose);
         drawFootLit(call,true,s.drawOffset,s.lit);
     };
     part(UnitVoxelPart::Body,bodyKey,frame,voxelMultiply(in.camera,bodyPose));
@@ -60,9 +63,31 @@ static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
         // makes the geometry unused by the child; the caller still forwards it.
         turretPose=bodyPose;barrelPose=bodyPose;
     } else {
-        const auto pose=voxelTurretMatrix(data,in.bodyHeading,in.turretHeading);
+        auto pose=body?bodyPose:voxelBodyMatrix(data,in.bodyHeading);
+        // Stock TurretOffset is zero. Rotate the actual locomotor matrix, not a
+        // fresh flat heading matrix. Preserve the float32 angle boundary.
+        const float angle=float((voxelHeading(in.turretHeading)-8)*data.headingStep-
+                                (voxelHeading(in.bodyHeading)-8)*data.headingStep);
+        const double c=tableCosine(data,angle),sine=tableSine(data,angle);
+        for(int row=0;row<3;++row){const int a=row*4;const double x=pose[a],y=pose[a+1];
+            pose[a]=float(y*sine+x*c);pose[a+1]=float(y*c-x*sine);}
+        const Vec3 pivot{pose[3],pose[7],pose[11]};
+        auto barrel=pose;
+        const auto translate=[](Matrix& m,Vec3 v){
+            // 0x5900F0 stores X/Y accumulators after each component; its Z
+            // accumulator survives the intermediate stores at full precision.
+            for(int row=0;row<2;++row){const int a=row*4;
+                const float x=float(double(v.x)*m[a]+m[a+3]);
+                const float y=float(double(v.y)*m[a+1]+x);
+                m[a+3]=float(double(v.z)*m[a+2]+y);}
+            m[11]=float((double(v.z)*m[10])+
+                (double(v.y)*m[9]+(double(v.x)*m[8]+m[11])));
+        };
+        translate(barrel,{-pivot.x,-pivot.y,-pivot.z});
+        barrel=applyBarrelPitch(data,barrel,in.barrelHeading);
+        translate(barrel,pivot);
         turretPose=voxelMultiply(in.camera,pose);
-        barrelPose=voxelMultiply(in.camera,applyBarrelPitch(data,pose,in.barrelHeading));
+        barrelPose=voxelMultiply(in.camera,barrel);
     }
     s.multipleTurretQuery();
     if(!barrelAfterTurret(in.turretHeading)&&in.barrelModel)
@@ -107,7 +132,7 @@ static void drawGroundStaging(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableCache,
     UnitVoxelStagingState& state,const UnitVoxelStagingServices& s,const IndexRemap& remap,const GroundUnitShadowServices& ground,
-    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware){
+    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body){
     if(input.bodyFrames!=1||!animations[0]||animations[0]->frames!=1)
         throw std::invalid_argument("Unit staging requires the stock one-frame body HVA");
     if(state.image.pixels.size()!=65536)throw std::invalid_argument("Unit staging requires a 256 by 256 byte surface");
@@ -139,13 +164,13 @@ static void drawGroundStaging(const RasterData& data,const RenderData& light,
         if(r.width<=0||r.height<=0||right<=left||bottom<=top)return;
         for(int y=top;y<bottom;++y)std::fill(state.image.pixels.begin()+y*256+left,state.image.pixels.begin()+y*256+right,0);
     };
-    drawGroundRoot(data,in,state.draw,bound,ground,shadow,heightAware);
+    drawGroundRoot(data,in,state.draw,bound,ground,shadow,heightAware,body);
 }
 static void drawGroundWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableCache,
     UnitVoxelStagingState& state,const UnitVoxelWorldServices& s,const IndexRemap& remap,UnitVoxelWorldPlanes world,const GroundUnitShadowServices& ground,
-    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware){
+    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body){
     if(world.width<1||world.height<1||world.width>4096||world.height>4096||
        world.colors.size()!=std::size_t(world.width)*world.height||world.depth.size()!=world.colors.size()||
        world.alpha.size()!=world.colors.size()||world.palettes.size()!=53)
@@ -181,13 +206,13 @@ static void drawGroundWorld(const RasterData& data,const RenderData& light,
         auto bridge=s.contact;bridge.flag100=[&]{return std::uint8_t(footDepthFlag(s.map));};bridge.predicate0=[&]{return footDepthPredicate0(s.map);};
         drawBridgeUnitSurface(in,s.actor494,bridge,surface);
     };
-    drawGroundStaging(data,light,models,animations,vpl,input,disableCache,state,actor,remap,ground,shadow,heightAware);
+    drawGroundStaging(data,light,models,animations,vpl,input,disableCache,state,actor,remap,ground,shadow,heightAware,body);
 }
 static void drawGroundProfile(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
-    const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world,bool heightAware){
+    const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world,bool heightAware,const GroundUnitBodyServices* body){
     if(!ground.pose||!ground.relativeHeight||!ground.point)throw std::invalid_argument("Ground Unit requires pose and height services");
     if(!models[0]||models[0]->sections.size()!=1)
         throw std::invalid_argument("Unit shadow join requires a loaded one-section body");
@@ -213,20 +238,30 @@ static void drawGroundProfile(const RasterData& data,const RenderData& light,
         drawOrdinaryShadowVoxelToWorld(data,light,models[0],animations[0],in,&state.shadow,state.unit.pool,shadow,
             world.width,world.height,world.colors,world.depth,state.unit.draw.dirty);
     };
-    drawGroundWorld(data,light,models,animations,vpl,input,disableLitCache,state.unit,services,remap,world,ground,drawShadow,heightAware);
+    drawGroundWorld(data,light,models,animations,vpl,input,disableLitCache,state.unit,services,remap,world,ground,drawShadow,heightAware,body);
 }
 void drawGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
     const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
-    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,false);
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,false,nullptr);
 }
 void drawHeightAwareGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
     const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
-    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,true);
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,true,nullptr);
 }
+void drawPosedGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
+    const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
+    const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
+    bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
+    const UnitVoxelWorldServices& s,const GroundUnitBodyServices& body,
+    const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
+    if(!body.pose)throw std::invalid_argument("Posed Unit requires an actual body pose service");
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,true,&body);
+}
+
 }

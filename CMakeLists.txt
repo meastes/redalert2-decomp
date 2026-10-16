@@ -468,3 +468,6 @@ add_test(NAME ground-drive-process-domain COMMAND ground-drive-process-vectors -
 target_sources(ra2_assets PRIVATE src/assets/PreparedDriveTerrain.cpp)
 add_executable(prepared-drive-state-vectors tests/prepared_drive_state_vectors.cpp)
 target_link_libraries(prepared-drive-state-vectors PRIVATE ra2_render OpenSSL::Crypto)
+
+add_executable(moving-unit-world-vectors tests/moving_unit_world_vectors.cpp)
+target_link_libraries(moving-unit-world-vectors PRIVATE ra2_render OpenSSL::Crypto)

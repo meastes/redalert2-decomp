@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Live movement through complete Unit drawing](MOVING_UNIT_WORLD_1006.md)
+now matches **228 fresh original results / 867 movement ticks / 92 complete draws**.
+The same actor supplies location, height, Facing and stored ramps to body/turret/
+barrel drawing; shadows retain their separate current-Cell queries. Nonzero
+translation/pivot, interpolation, warm reuse and positive/negative heights are
+covered. The helper remains unwired. Runtime promotion and actual SDL terrain
+crossing/parked-cliff acceptance remain next; complete base RA2 then YR remain
+incomplete. Earlier checkpoint scopes follow.
+
+
 [GROUND_UNIT_HEIGHT_1006.md](GROUND_UNIT_HEIGHT_1006.md) verifies the positive/
 nonpositive relative-height shadow caller through complete prepared-map drawing:
 96 fresh results / 52 complete draws, 48 positive branches, 300 actual height

@@ -1,5 +1,18 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/MOVING_UNIT_WORLD_1006.md. Complete ordinary Process now feeds
+live actor location/Z/Facing/stored ramps to complete Unit body/turret/barrel,
+shadow/cache/raster/staging/depth/RGB565 drawing in one guest: 228 fresh results /
+867 ticks / 92 complete draws and both replays. Preserve body versus current-Cell
+shadow ramps, retained fractional Z, result-bearing pose/key, cold turret rotation,
+barrel translation pivot and warm untransformed matrix forwarding. Coverage uses
+actual returns: 24 ramp-lag, 20 positive / 17 negative height and five nonzero
+translation draws. Earlier ground/height proofs are freshly v3 with unchanged
+outputs; old guards remain. Supplied route/speed/Mark/occupation/type/presentation/
+allocation boundaries remain explicit. Helper unwired; bind verified preparation,
+movement and drawing from owned files before actual SDL crossing/parked-cliff
+acceptance. No receipt-derived runtime state, workers or new binary reads.
+
 Also read docs/GROUND_UNIT_HEIGHT_1006.md. The explicit height-aware entry joins
 positive/nonpositive floor-relative shadow decisions to complete prepared-map
 Unit drawing: 96 fresh results / 52 complete draws, 48 positive branches and

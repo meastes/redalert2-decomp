@@ -1,3 +1,80 @@
+# Handoff — live terrain movement through complete Unit drawing
+
+After `9597abe`, [MOVING_UNIT_WORLD_1006.md](MOVING_UNIT_WORLD_1006.md) joins
+finalized shared Cells, actual SetHeight/Unlimbo, complete ordinary Process and
+live actor location/Z/Facing/stored ramps to complete body/turret/barrel/shadow,
+cache/raster/staging/Foot/base/final RGB565 drawing in one original guest.
+**228 fresh results / 867 Process ticks / 92 complete draws**, normal replay and
+ASan/UBSan replay pass. The new entry remains unwired; runtime/actual SDL terrain
+crossing and parked-cliff acceptance remain next. This is a locally verified
+checkpoint, not independent acceptance or whole-frame fidelity. Complete native
+base RA2, then Yuri's Revenge, remain incomplete.
+
+Preserve result-bearing body pose/key, stored body ramps versus shadow current
+Cell, retained fractional Z, cold turret rotation of the tilted body matrix,
+barrel translation pivot and warm untransformed body-matrix forwarding. Original
+translation rounds intermediate X/Y stores to float32 but keeps the intermediate
+Z accumulator in double precision. Positive height increments only stencil Y;
+Foot's later world point remains separate. Earlier flat/nonpositive and flat/
+height-aware entries retain their guards/contracts. Actual returned state covers
+**24 ramp-lag draws, 20 positive / 17 negative heights and five nonzero body
+translation/pivot draws**. There are 274 forwarded part matrices, 512 actual
+height returns, 276 point getters, 184 coordinate / 14,557 word lookups and 229
+TMP dimension calls during drawing. All 21 ramps, interpolation/settling, warm
+caches, bypass/clipping/NoShadow, barrel absence, supplied rocking, four owned
+crossing sequences and the owned parked cliff are represented; parked Z derives
+as 416 and all 13,515 owned Cells are finalized.
+
+Current evidence: `private/map-depth-1006/moving-unit-world-v1/`, plus freshly
+refreshed `ground-unit-world-v3/` and `ground-unit-height-v3/`; both older profiles
+retain unchanged commands/results/labels and pass both replays. Moving fresh
+CLI/original/native times: **1367.935 / 1212.301 / 0.300 s**; normal replay
+**159.270 / 0.168 s**, sanitizer **159.261 / 1.899 s**. Earlier ground fresh
+**638.646 / 542.843 / 0.119 s**, replays **97.176 / 0.090 s** and
+**97.509 / 1.566 s**. Height fresh **917.289 / 803.589 / 0.117 s**, replays
+**113.724 / 0.092 s** and **113.687 / 1.453 s**. Independent checks ran
+concurrently; full inherited/failed-attempt delivery time is unavailable.
+
+Both builds, **759 Python tests, 52 normal / 51 sanitizer CTests**, source/AST/
+link/diff audits pass. Measured boundary checks: test-command 2.452 s, Python
+wall 2.512 s (unittest 0.758), sanitizer CTest wall 5.502 s (CTest 5.16).
+Separate normal/sanitizer build elapsed measurements are unavailable. Closing
+audit: `private/map-depth-1006/moving-unit-closing-audit.py` and JSON,
+**98 replay sets / 5,814 source entries**, recursively 6,080 checked, with
+**92 prior sets unchanged without reexecution**. No workers or caching added.
+
+The first joined pilot exposed omitted supplied `Map+0x13C=262144` before
+movement. Supplying it only at drawing made floor queries return zero and skip
+slope speed factors. Corrected pilots match 12 ticks / two draws and 26 ticks /
+seven draws, including a nonzero pivot; native movement code did not change.
+Other fixture corrections and rejected attempts are recorded in the linked note.
+No original instruction was patched or failed expectation accepted.
+
+Initial records, routes/speeds/slope factors, Mark/occupation/mission effects,
+type doubles 30.5/24.25, selected rocking, HVA, facings, camera/house/palettes/
+planes and successful allocation/pool capacity remain supplied. Actor construction,
+cache invalidation/ownership/lifetime, startup/scheduling/pathfinding and whole
+frames remain open. Both executables rehash equal at 4,485,392 bytes / e6418111...;
+embedded 1.08, supplied 1.006 lineage and reported no-CD changes stay distinct,
+pristine authenticity unverified. The authorized Windows copy is already present;
+no new transfer/Windows/download/DRM/source-install/system action. No upstream/
+generated/lifted code or extracted content incorporated. Runtime reads/prepared
+formats are unchanged and simulation stays SDL-free.
+
+The unchanged arm64 app retains SHA256
+`b736d7429556ba10b90e3122c870db28b8b13b4ceb6d73c23b25aaf7dcf031a5`;
+no new SDL capture applies to this unwired entry. Existing playable baseline:
+`./build.command`, `./test.command`, `./run.command --crossing-light-demo`.
+Select Rhino, G/right-click moves, L toggles light, R resets. Only Apple Silicon
+macOS is tested. Next bind runtime-owned finalized Cells/slot table/fallback/floor
+from original files, PreparedDriveTerrain/ordinary Process and actual body/shadow/
+depth drawing, then exercise actual SDL crossing and parked `(51,72)` elevation 4.
+Do not import final state from oracle receipts, floor-snap fractional Z, merge body/
+shadow ramps or enable unsupported overlay/bridge routes. General pathfinding,
+combat/economy/AI/campaigns/multiplayer/audio/saves/YR remain later work.
+
+# Historical checkpoints
+
 # Handoff — complete ground drawing on both relative-height shadow branches
 
 After `a07db87`, [GROUND_UNIT_HEIGHT_1006.md](GROUND_UNIT_HEIGHT_1006.md) extends

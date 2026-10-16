@@ -1,9 +1,14 @@
 # Prepared ground Unit and shadow drawing
 
+The later [live movement/drawing join](MOVING_UNIT_WORLD_1006.md) changes the shared
+native implementation. This earlier profile has fresh v3 evidence and both
+replays, with commands/results/labels unchanged from v2. V2 and its measurements
+below retain their historical identities. Current replay commands use v3.
+
 After the shared implementation's height extension, this earlier nonpositive
 profile has fresh `ground-unit-world-v2/` evidence with unchanged commands,
 results and labels. V1 keeps its historical sources and timings. Current replay
-commands below use v2; the separate height-aware entry is documented in
+commands below use v3; the separate height-aware entry is documented in
 [GROUND_UNIT_HEIGHT_1006.md](GROUND_UNIT_HEIGHT_1006.md).
 
 October 15, 2026, after `6957a16`. This profile joins shared finalized map Cells,
@@ -110,7 +115,7 @@ remains SDL-free. Only Apple Silicon macOS is tested.
 
 ## Reproduce
 
-Private receipts: `private/map-depth-1006/ground-unit-world-v2/`. The suite prepares
+V2 receipts: `private/map-depth-1006/ground-unit-world-v2/`. The suite prepares
 21 synthetic current-ramp maps and one full supplied map, then compares matrices,
 selected query order/results, final RGB565/depth/alpha planes, staging cleanup, all four
 indexes and normalized pool state. It includes parked `(51,72)`, elevation 4 and
@@ -130,8 +135,8 @@ PYTHONDONTWRITEBYTECODE=1 build/tools-env/bin/python tests/compare_ground_unit_w
   --output private/map-depth-1006/ground-unit-world-new
 PYTHONDONTWRITEBYTECODE=1 build/tools-env/bin/python tests/compare_ground_unit_world.py \
   --exe private/official-1006-probe/game.exe \
-  --expectations private/map-depth-1006/ground-unit-world-v2/expected.json \
-  --report private/map-depth-1006/ground-unit-world-v2/replay-new.json
+  --expectations private/map-depth-1006/ground-unit-world-v3/expected.json \
+  --report private/map-depth-1006/ground-unit-world-v3/replay-new.json
 # Add --native build/sanitize/ground-unit-world-vectors for sanitizer replay.
 
 # Existing playable baseline; the new helper is not enabled there.

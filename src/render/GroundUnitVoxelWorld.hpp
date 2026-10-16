@@ -2,6 +2,11 @@
 #pragma once
 #include "render/UnitVoxelShadowWorld.hpp"
 namespace ra2 {
+struct GroundUnitBodyServices {
+    // Actual Drive pose mutates the caller seed before Unit adds frame bits.
+    std::function<Matrix(std::int32_t*)> pose;
+    std::function<void(UnitVoxelPart,int,const Matrix&)> observePart;
+};
 struct GroundUnitShadowServices {
     // Actual locomotor pose/key query, followed by result-bearing relative-height
     // queries. These are independent of the lit body pose and must not be folded
@@ -34,4 +39,14 @@ void drawHeightAwareGroundUnitVoxelToWorld(const RasterData&,const RenderData&,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState&,
     const UnitVoxelWorldServices&,const GroundUnitShadowServices&,
     const IndexRemap&,UnitVoxelWorldPlanes);
+// Explicit live-body profile. The caller binds actual stored-ramp/timer/Facing
+// state; shadow pose and height remain separate queries. Earlier entries retain
+// their supplied flat/settled lit state and guards.
+void drawPosedGroundUnitVoxelToWorld(const RasterData&,const RenderData&,
+    const std::array<const VoxelModel*,3>&,const std::array<const Animation*,3>&,
+    const VoxelPalette&,const UnitVoxelDrawInputs&,bool disableLitCache,
+    bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState&,
+    const UnitVoxelWorldServices&,const GroundUnitBodyServices&,
+    const GroundUnitShadowServices&,const IndexRemap&,UnitVoxelWorldPlanes);
+
 }
