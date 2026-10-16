@@ -1,5 +1,17 @@
 # Public reference workflow
 
+[Unit admission recovery](UNIT_ADMISSION_1006.md) consults pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, Interfaces Can_Enter_Cell and Foot
+TryCrushCell names as leads. Hypothesis: actual Unit admission includes distinct
+terrain/registry/Drive and occupied-list decisions, while 705160 is crusher-related.
+Base complete-root/child inspection and execution verify the supported ordinary
+admission profile; next-Cell and excluded branches remain open. No YR return enum
+or behavior is promoted to base facts. No YRpp license file found; retained recomp
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` has no Git metadata, and its MIT text
+covers own tools/docs, excludes lifted/original code and retains stale The Movies
+wording. No upstream/header/generated/lifted code, extracted table or dependency
+incorporated. Direction/speed fixture records are explicitly synthetic/supplied.
+
 [Movement gate recovery](MOVEMENT_GATE_1006.md) consults pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` BuildingClass
 MakeTraversable/IsTraversable comments and BuildingType Gate/GateStages names.
