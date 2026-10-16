@@ -57,7 +57,7 @@ void CrossingRegression::sample(const Simulation& sim,const Renderer& view){
     ++samples_;
 }
 void CrossingRegression::finish(const Simulation& sim,Renderer& view){
-    require(samples_>=79&&!sim.moving&&sim.drive.position==cellCenter(92,101)&&sim.tick==78,
+    require(samples_>=79&&!sim.moving&&sim.drive.position==Coord{23680,25984,sim.groundState()?416:0}&&sim.tick==78,
             "Crossing did not arrive in the retained 78-update native scenario");
     require(first_==0&&last_==0&&maximum_>=30&&occluded_>=3&&emerged_,
             "Crossing did not enter, become occluded and emerge");
@@ -78,7 +78,7 @@ void CrossingRegression::finish(const Simulation& sim,Renderer& view){
     }
     for(double edge:{0.0,double(view.width)}){
         view.camera=camera;
-        const auto point=view.project(sim.position.x,sim.position.y,sim.elevation);
+        const auto point=view.project(sim.position.x,sim.position.y,sim.drawElevation());
         view.camera.x+=(point.x-edge)/camera.zoom;view.draw(sim);
         require(view.unitVisible&&view.unitDrawCalls==1&&view.footQueries==2&&view.vehiclePixels>0&&
                 view.vehiclePixels<baseline_.vehiclePixels,"Partly clipped Unit did not reach the drawing gate");

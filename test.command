@@ -7,6 +7,7 @@ if ! command -v "$ctest_bin" >/dev/null 2>&1; then ctest_bin="$PWD/build/tools-e
 python3 tests/test_import_disc.py
 python3 tests/test_prepare_data.py
 python3 tests/test_prepared_profiles.py
+python3 tests/test_prepare_map_runtime_data.py
 python3 tests/test_archive_store.py
 if [[ $# -gt 0 ]]; then
   if [[ "$1" != --data-dir || $# -ne 2 ]]; then echo 'Usage: ./test.command [--data-dir OWNED_INSTALL]' >&2; exit 2; fi

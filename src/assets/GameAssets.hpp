@@ -8,6 +8,7 @@
 #include "assets/Shp.hpp"
 #include "assets/TerrainTypes.hpp"
 #include "assets/UnitDrawMetadata.hpp"
+#include "assets/PreparedTerrainMap.hpp"
 #include "sim/TerrainLifecycle.hpp"
 #include <set>
 #include <optional>
@@ -30,6 +31,7 @@ public:
     RasterData rasterData;
     VoxelPalette voxelPalette;
     MapData map;
+    std::shared_ptr<const PreparedTerrainMap> preparedTerrain; // Explicit opt-in; immutable shared records.
     Palette terrainPalette,unitPalette,stagingPalette;
     std::map<std::string,HsvColor> playerColors; // named [Colors] inputs, no house-ID assumptions
     std::map<std::uint32_t,std::vector<TileImage>> tiles;
@@ -56,6 +58,8 @@ public:
     void prepareSceneryLifecycle(const TerrainLifeServices&);
     const TileImage& tile(const MapCell& c) const;
     bool clearCell(int x,int y,int z) const;
+    void prepareTerrainMap(int levelHeight,int bridgeHeight);
+    bool clearTerrainCell(int x,int y) const;
     std::pair<int,int> spawn() const;
 };
 }

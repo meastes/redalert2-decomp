@@ -466,8 +466,20 @@ target_link_libraries(ground-drive-process-vectors PRIVATE ra2_render OpenSSL::C
 add_test(NAME ground-drive-process-domain COMMAND ground-drive-process-vectors --guards)
 
 target_sources(ra2_assets PRIVATE src/assets/PreparedDriveTerrain.cpp)
+target_sources(ra2_assets PRIVATE src/assets/PreparedTerrainMap.cpp)
 add_executable(prepared-drive-state-vectors tests/prepared_drive_state_vectors.cpp)
 target_link_libraries(prepared-drive-state-vectors PRIVATE ra2_render OpenSSL::Crypto)
 
 add_executable(moving-unit-world-vectors tests/moving_unit_world_vectors.cpp)
 target_link_libraries(moving-unit-world-vectors PRIVATE ra2_render OpenSSL::Crypto)
+add_library(ra2_scenarios src/platform/TerrainScenario.cpp src/platform/TerrainRegression.cpp)
+target_link_libraries(ra2_scenarios PUBLIC ra2_render)
+if(RA2_BUILD_SDL)
+  target_link_libraries(redalert2-native PRIVATE ra2_scenarios)
+endif()
+add_executable(terrain-runtime-check tests/terrain_runtime_check.cpp)
+target_link_libraries(terrain-runtime-check PRIVATE ra2_scenarios)
+
+if(BUILD_TESTING)
+  add_test(NAME terrain-runtime-data-domain COMMAND terrain-runtime-check --guards)
+endif()

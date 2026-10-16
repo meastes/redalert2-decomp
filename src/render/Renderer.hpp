@@ -18,6 +18,8 @@
 #include "render/DynamicTraversal.hpp"
 #include "render/UnitVisibility.hpp"
 #include "render/UnitCallerWorld.hpp"
+#include "render/GroundUnitVoxelWorld.hpp"
+#include "render/DriveBodyPose.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -52,6 +54,10 @@ class Renderer {
     UnitDrawResource unitResource_;
     UnitScreenRegistry unitRegistry_;
     std::vector<FootDepthCell> unitDepthCells_; // Supplied neutral flat fields.
+    std::unique_ptr<TerrainMapView> terrainView_;
+    RampPoseData rampPoseData_;
+    std::array<Matrix,21> rampMatrices_{};
+    std::array<RampQuaternion,21> rampQuaternions_{};
     std::string playerColor_;
     void terrain();
     const RasterFrame& prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache);
@@ -77,6 +83,8 @@ public:
     std::size_t dynamicClears=0,footQueries=0,unitDrawCalls=0,extrasCalls=0;
     std::size_t unitCallerCalls=0,unitLightLookups=0;
     int lastUnitBrightness=0;
+    int lastUnitDepth=0,lastUnitGradient=0;
+    int lastUnitAbsoluteZ=0,lastUnitRelativeHeight=0,lastUnitStoredRamp=0,lastUnitCellRamp=0;
     bool unitVisible=false;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);
     void addLightDemo(int x,int y); // explicit host placement of stock invisible light

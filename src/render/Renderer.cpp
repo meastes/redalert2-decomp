@@ -4,6 +4,9 @@
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
 #include "assets/PreparedData.hpp"
+#include "render/RampGeometry.hpp"
+#include "render/VoxelRampShadow.hpp"
+#include "render/UnitBaseDepth.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -25,6 +28,14 @@ Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playe
             unitDepthCells_.push_back({{std::int16_t(c.x),std::int16_t(c.y)},0,65535,0,-1,0});
     }
     heightScale_=worldHeightScale(assets.rasterData,assets.renderData);
+    if(assets.preparedTerrain){
+        terrainView_=std::make_unique<TerrainMapView>(assets.preparedTerrain);
+        rampPoseData_=readRampPoseData(readFile(preparedDataPath(assets.engineDataSource,"ramp-pose-data.bin")),assets.engineDataSource);
+        const auto geometry=stockRampGeometry(assets.renderData,assets.rasterData,assets.driveData->directionsToTargets,
+            readRampGeometryData(readFile(preparedDataPath(assets.engineDataSource,"ramp-geometry-data.bin")),assets.engineDataSource));
+        rampMatrices_=voxelRampShadowMatrices(assets.rasterData,geometry.axisTilt,geometry.diagonalTilt);
+        rampQuaternions_=voxelRampQuaternions(assets.rasterData,assets.renderData,geometry.axisTilt,geometry.diagonalTilt);
+    }
     stagingRemap_=stagingRemap(assets.stagingPalette,assets.stagingPalette);
     // Supplied registry: named colors represent the prototype's one house.
     // Original house creation/ID assignment and converter lifetime remain open.
@@ -85,7 +96,7 @@ Position Renderer::unproject(double x,double y,double z) const {
     return {(a+b)/2,(b-a)/2}; // input/camera adapter, original tactical inverse not yet recovered
 }
 void Renderer::center(const Simulation& sim) {
-    const auto p=worldPixels(heightScale_,{sim.drive.position.x,sim.drive.position.y,sim.elevation*104});camera.x=p.x;camera.y=p.y;
+    const auto p=worldPixels(heightScale_,sim.coordinates());camera.x=p.x;camera.y=p.y;
 }
 bool Renderer::centerScenery(std::size_t index) {
     if(assets_.scenery.empty())return false;
@@ -240,7 +251,7 @@ void Renderer::drawVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bo
 void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect clip,bool shadows,bool useShadowCache,bool useVoxelCache) {
     ++unitCallerCalls;
     OrdinaryUnitDrawInputs actor;actor.actor=0;
-    actor.coordinates={sim.drive.position.x,sim.drive.position.y,sim.elevation*104};actor.extraLight=extraUnitLight_;
+    actor.coordinates=sim.coordinates();actor.extraLight=extraUnitLight_;
     UnitVoxelDrawInputs input;
     input.bodyHeading=sim.drive.body.current(sim.tick);input.turretHeading=sim.drive.turret.current(sim.tick);
     // Recovered stock FireAngle=8 settles at 14336. Placement timing and actor
@@ -292,6 +303,7 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
     // Instrumentation observes immutable staging/planes on a scratch surface.
     // It neither supplies nor changes the actual recovered final-world draw.
     w.surface=[&](const UnitSurfaceRequest& r){
+        lastUnitDepth=r.depth;lastUnitGradient=r.gradient;
         auto scratch=colors_;const auto& pixels=unitWorld_.unit.image.pixels;
         const auto stats=r.gradient==0?blitUnitTopGradient(pixels,256,256,r.source,{r.destination.x,r.destination.y},r.clip,r.depth,r.brightness,
             unitConverter().shades,renderWidth_,renderHeight_,scratch,depth_,alpha_):
@@ -305,7 +317,54 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
         if(!shadows||assets_.noShadow)return;
         if(assets_.disableShadowCache||!useShadowCache||r.key==-1||!contains(unitWorld_.shadow,r.key))++shadowBuilds;else ++shadowHits;
     };
-    drawHealthyUnitCallerToWorld(assets_.rasterData,assets_.renderData,
+    if(terrainView_){
+        const auto* live=sim.groundState();if(!live)throw std::runtime_error("Prepared drawing requires live ground movement state");
+        const auto& map=*assets_.preparedTerrain;
+        lastUnitAbsoluteZ=actor.coordinates.z;lastUnitRelativeHeight=terrainView_->relative(actor.coordinates);
+        lastUnitStoredRamp=live->ramps.current;lastUnitCellRamp=terrainView_->coordinate(actor.coordinates).slope;
+        c.groundHeight=[&](Coord p){return terrainView_->floor(p);};
+        c.coordinateCell=[&](Coord p){return UnitDrawCell{0,terrainView_->coordinate(p).flags};};
+        // Preserve canonical prepared-record identity, including the fallback.
+        std::map<const MapCellAttributes*,FootDepthCell> views;
+        w.map.tileBase=map.theater.depthBases[15];w.map.invalid={-32768,-32768};
+        w.map.cell=[&](UnitLightCell p)->const FootDepthCell*{const auto& cell=terrainView_->cell({p.x,p.y});const auto& v=cell.input;
+            auto& out=views[&cell];out={{v.position.x,v.position.y},v.flags,v.tile,v.land,v.tube,v.level};return &out;};
+        w.map.cellPredicate=[](const FootDepthCell& cell){return footDepthCellPredicate(cell,0);};
+        w.baseDepth=[&]{
+            UnitBaseDepthInputs in;in.location=actor.coordinates;in.facing=sim.drive.body;in.tick=sim.tick;in.heightScale=heightScale_;
+            UnitBaseDepthWorld binding;binding.tiles=map.tiles;binding.overlays=map.overlays;
+            binding.cell=[&](MapInputPosition p)->const MapCellAttributes&{return terrainView_->cell(p);};
+            binding.dimensions=[&](int tile,int){if(tile<0||std::size_t(tile)>=map.tiles.size()||!map.tiles[std::size_t(tile)].image)
+                throw std::runtime_error("Prepared drawing needs an available TMP dimension record");};
+            return ordinaryUnitBaseDepth(in,binding).depth;
+        };
+        s.cell=[&]{(void)terrainView_->coordinate(actor.coordinates);};
+        GroundUnitBodyServices body;
+        body.pose=[&](std::int32_t* key){DriveBodyInputs in;in.ramp=live->ramps;in.tick=sim.tick;
+            // Rocking remains zero. Type extent inputs do not contribute at zero
+            // rocking; dynamic rocking/physics and their association stay open.
+            return driveBodyPose(assets_.rasterData,rampPoseData_,rampMatrices_,rampQuaternions_,in,
+                [&]{return sim.drive.body.current(sim.tick);},key);};
+        body.observePart=[&](UnitVoxelPart part,int key,const Matrix&){const auto index=std::size_t(part);
+            if(assets_.disableVoxelCache||!useVoxelCache||key==-1||!contains(unitWorld_.unit.indexes[index],key))++voxelBuilds;else ++voxelHits;};
+        GroundUnitShadowServices ground;
+        ground.pose=[&](std::int32_t* key){DriveShadowInputs in;in.position=actor.coordinates;in.tick=sim.tick;
+            in.slopeStart=live->ramps.start;in.slopeRemaining=live->ramps.remaining;in.slopeDuration=live->ramps.duration;
+            return driveShadowPose(assets_.rasterData,rampMatrices_,in,
+                {[&](Coord p){return terrainView_->coordinate(p).slope;},[&]{return sim.drive.body.current(sim.tick);}},key);};
+        ground.relativeHeight=[&]{return terrainView_->relative(actor.coordinates);};
+        ground.point=[&]{return PixelPoint{0,heightPixels(heightScale_,ground.relativeHeight())};};
+        c.draw=[&](bool voxel,PixelPoint point,PixelRect bounds,int brightness){
+            if(!voxel)throw std::runtime_error("Prepared drawing requires ordinary voxel Unit");lastUnitBrightness=brightness;
+            auto in=input;in.point=point;in.clip=bounds;in.brightness=brightness;
+            drawPosedGroundUnitVoxelToWorld(assets_.rasterData,assets_.renderData,
+                {&assets_.body.voxels,&assets_.turret.voxels,&assets_.barrel.voxels},
+                {&assets_.body.animation,&assets_.turret.animation,&assets_.barrel.animation},assets_.voxelPalette,in,
+                assets_.disableVoxelCache||!useVoxelCache,assets_.noShadow||!shadows,assets_.disableShadowCache||!useShadowCache,
+                unitWorld_,w,body,ground,stagingRemap_,{renderWidth_,renderHeight_,colors_,depth_,alpha_,unitConverter().shades});
+        };
+        drawOrdinaryUnitCaller(unitResource_,actor,at,clip,c);
+    }else drawHealthyUnitCallerToWorld(assets_.rasterData,assets_.renderData,
         {&assets_.body.voxels,&assets_.turret.voxels,&assets_.barrel.voxels},
         {&assets_.body.animation,&assets_.turret.animation,&assets_.barrel.animation},assets_.voxelPalette,
         unitResource_,actor,at,clip,input,assets_.disableVoxelCache||!useVoxelCache,
@@ -315,7 +374,7 @@ void Renderer::drawPatchedVehicle(const Simulation& sim,PixelPoint at,PixelRect 
 }
 void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCache,bool useVoxelCache) {
     const auto origin=viewportOrigin();
-    const Coord location{sim.drive.position.x,sim.drive.position.y,sim.elevation*104};
+    const Coord location=sim.coordinates();
     const auto inputs=initialUnitDrawingInputs(0); // Supplied zero upper allocation bits.
     std::vector<TraversalActor> actors;
     actors.reserve(assets_.scenery.size()+1);
@@ -344,7 +403,7 @@ void Renderer::drawDynamic(const Simulation& sim,bool shadows,bool useShadowCach
     services.coordinates=[&](int id){return actors.at(id).location;};
     services.footCoordinates=[&](int){
         ++footQueries;
-        auto head=sim.drive.head;if(head!=Coord{})head.z+=location.z;
+        auto head=sim.drive.head;if(head!=Coord{}&&!sim.groundState())head.z+=location.z;
         (void)footSecondaryCoordinates(inputs.secondaryIndex,{},
             {[&]{return driveSecondaryCoordinates(location,head);},[&]{return location;}});
     };
@@ -369,7 +428,7 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,boo
     dynamicClears=footQueries=unitDrawCalls=extrasCalls=0;unitVisible=false;
     unitCallerCalls=unitLightLookups=0;lastUnitBrightness=0;unitRegistry_.count=0;
     if(!terrainOcclusion)std::fill(depth_.begin(),depth_.end(),65535); // diagnostic comparison only
-    const auto at=project(sim.position.x,sim.position.y,sim.elevation);
+    const auto at=project(sim.position.x,sim.position.y,sim.drawElevation());
     if(assets_.engineDataSource==PatchedEngineSha)drawDynamic(sim,shadows,useShadowCache,useVoxelCache);
     else{
         // Retain the historical disc integration; patched caller proof is separate.
@@ -397,7 +456,7 @@ void Renderer::draw(const Simulation& sim,bool terrainOcclusion,bool shadows,boo
         }
     }
 }
-bool Renderer::hitTank(const Simulation& sim,double x,double y) const {auto p=project(sim.position.x,sim.position.y,sim.elevation);return std::abs(x-p.x)<36*camera.zoom&&std::abs(y-(p.y-8*camera.zoom))<25*camera.zoom;}
+bool Renderer::hitTank(const Simulation& sim,double x,double y) const {auto p=project(sim.position.x,sim.position.y,sim.drawElevation());return std::abs(x-p.x)<36*camera.zoom&&std::abs(y-(p.y-8*camera.zoom))<25*camera.zoom;}
 void Renderer::writePpm(const std::filesystem::path& path) const {
     std::ofstream f(path,std::ios::binary);if(!f) throw std::runtime_error("Cannot write preview");f<<"P6\n"<<width<<" "<<height<<"\n255\n";
     for(auto p:pixels) {const char b[3]={char(p>>16),char(p>>8),char(p)};f.write(b,3);}if(!f) throw std::runtime_error("Preview write failed");

@@ -17,13 +17,33 @@ static Coord startingCoordinate(Position p) {
     return {int(std::llround(p.x*256)),int(std::llround(p.y*256)),0};
 }
 Simulation::Simulation(Position start,int z,int rot,int speed,std::shared_ptr<const DriveData> data,bool passive)
-    :drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {drive.passive=passive;refresh();}
+    :data_(data),drive(std::move(data),startingCoordinate(start),rot,speed),elevation(z) {drive.passive=passive;refresh();}
+void Simulation::enableGround(const std::function<GroundDriveProcessServices()>& factory){
+    if(ground_||drive.active()||drive.passive||!factory)throw std::invalid_argument("Ground binding requires an idle ordinary Unit");
+    auto services=factory();GroundDriveProcessState state;state.movement.actor.position=drive.position;state.movement.body=drive.body;
+    setActorRelativeHeight(state.movement.actor,0,416,services.advance.ground);
+    unlimboDriveRamp(state.ramps,[&]{(void)services.cell(state.movement.actor.position);return services.cell(state.movement.actor.position).ramp;},tick,0);
+    ground_=state;groundFactory_=factory;groundServices_=std::move(services);drive.position=state.movement.actor.position;refresh();
+}
+void Simulation::groundMovement(){
+    auto& s=*ground_;auto& m=s.movement;
+    m.actor.position=drive.position;m.head=drive.head;m.body=drive.body;m.track=drive.track;m.index=drive.index;
+    m.accumulator=drive.accumulator;m.driving=drive.driving;s.wasRotating=drive.wasRotating;s.percentage=drive.movementScale;
+    s.destination=drive.hasDestination?drive.destination:Coord{};s.route.fill(-1);std::copy(drive.route.begin(),drive.route.end(),s.route.begin());
+    processOrdinaryGroundDrive(s,*data_,drive.baseSpeed,tick,0,groundServices_);
+    drive.position=m.actor.position;drive.head=m.head;drive.body=m.body;drive.track=m.track;drive.index=m.index;
+    drive.accumulator=m.accumulator;drive.driving=m.driving;drive.wasRotating=s.wasRotating;drive.movementScale=s.percentage;
+    drive.route.clear();for(int d:s.route){if(d==-1)break;drive.route.push_back(d);}
+    // Arrival/mission completion is the prototype's target-lifetime adapter.
+    if(!m.driving&&drive.route.empty()){drive.hasDestination=false;s.destination={};}
+}
 void Simulation::refresh() {position={drive.position.x/256.0,drive.position.y/256.0};moving=drive.active();}
 bool Simulation::move(Position target,const std::function<bool(int,int,int)>& clear,bool append) {
     if(!std::isfinite(target.x)||!std::isfinite(target.y)||target.x<0||target.y<0||target.x>=1024||target.y>=1024) return false;
     const Coord anchor=drive.driving?drive.head:drive.position;
     const Coord start=append&&drive.hasDestination?drive.destination:anchor;
-    const Coord destination=cellCenter(int(std::floor(target.x)),int(std::floor(target.y)));
+    Coord destination=cellCenter(int(std::floor(target.x)),int(std::floor(target.y)));
+    if(ground_&&!clear(destination.x/256,destination.y/256,elevation)){status="UNSUPPORTED OR BLOCKED TERRAIN DESTINATION";return false;}
     int dx=destination.x/256-start.x/256,dy=destination.y/256-start.y/256;
     std::vector<int> route;
     if(append&&drive.hasDestination) route.assign(drive.route.begin(),drive.route.end());
@@ -37,14 +57,19 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
         for(int d=0;d<8;++d) if(directionOffset(d)==std::pair{sx,sy}) {route.push_back(d);break;}
         dx-=sx;dy-=sy;
     }
-    Drive preview=drive;preview.order(destination,route);
-    auto previous=preview.position;
+    Simulation preview=*this;
+    if(ground_){preview.groundServices_=groundFactory_();destination.z=preview.groundServices_.advance.ground.floor(destination);}
+    preview.drive.order(destination,route);preview.paused=false;preview.pendingBodyTurn_.reset();
+    auto previous=preview.drive.position;
     // Bounded sampled-footprint check over the actual recovered motion, including
     // the already committed track. It is not original collision/pathfinding code.
     bool completed=false;
     for(int step=0;step<4096;++step) {
-        if(step) preview.processMovement(signed32(std::uint32_t(tick)+std::uint32_t(step)));
-        const auto at=preview.position;
+        if(step){preview.tick=signed32(std::uint32_t(tick)+std::uint32_t(step));
+            if(ground_){
+                try{preview.groundMovement();}catch(const UnsupportedGroundRoute&){status="UNSUPPORTED TERRAIN ROUTE / NO DETOUR SEARCH";return false;}
+            }else preview.drive.processMovement(preview.tick);}
+        const auto at=preview.drive.position;
         const int samples=std::max(1,(std::max(std::abs(at.x-previous.x),std::abs(at.y-previous.y))+15)/16);
         for(int sample=0;sample<=samples;++sample) {
             const double fraction=double(sample)/samples;
@@ -57,7 +82,7 @@ bool Simulation::move(Position target,const std::function<bool(int,int,int)>& cl
             }
         }
         previous=at;
-        if(!preview.active()) {completed=preview.position==destination;break;}
+        if(!preview.drive.active()) {completed=preview.drive.position.x==destination.x&&preview.drive.position.y==destination.y;break;}
     }
     if(!completed) {status="ROUTE EXCEEDS THE BOUNDED PREVIEW";return false;}
     drive.order(destination,route);drive.navigationTarget=destination;
@@ -84,7 +109,7 @@ void Simulation::aim(Position target) {
 void Simulation::stop() {drive.stop();drive.navigationTarget.reset();stopRequested_=true;pendingBodyTurn_.reset();refresh();status=drive.driving?"STOP REQUESTED / FINISHING ACTIVE TRACK":"STOPPED";}
 void Simulation::step() {
     if(paused) return;tick=signed32(std::uint32_t(tick)+1);
-    const bool wasMoving=moving;drive.processMovement(tick);
+    const bool wasMoving=moving;if(ground_)groundMovement();else drive.processMovement(tick);
     // The prototype owns this coordinate target, not a full mission/actor object.
     // Clear it on arrival before the original turret update sees a zero vector.
     if(!drive.active()) drive.navigationTarget.reset();
