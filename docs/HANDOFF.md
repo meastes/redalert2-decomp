@@ -1,3 +1,75 @@
+# Handoff — corrected gate kind association
+
+After `d8f54d6`, fresh base admission inspection exposed a gate-fixture labeling
+error: actual Terrain kind is 36 (`0x24`), not 21. The original kind leaf already
+executed in v1/v2, but its returned value was missing from the comparison trace.
+Only Building 6 affects gate decisions and actual Terrain owner-null dispatch was
+already correct, so earlier outputs are unaffected. Do not silently relabel old
+receipts or treat them as kind 21 proof. No workers; full-game goal stays active.
+
+[Movement gate recovery](MOVEMENT_GATE_1006.md) now has current
+`private/map-depth-1006/movement-gate-v3/`: **2,074 fresh results / 2,494 calls**,
+normal and ASan/UBSan replays, and **603 actual kind-return assertions/events**
+(Unit 1=40, Building 6=448, Terrain 36=115). The verifier pins all three immediates
+and vtables. The parser rejects 21. Normalizing only the acknowledged input tag
+and removing added V events reproduces all prior command/output/label tokens.
+Actual elevated list +E8 and unrelated +EC decoy are both populated and ignored;
+the earlier note's elevated +EC label is corrected. Primary +E4 traversal was sound.
+
+Both builds, 818 Python tests, 60 normal / 59 sanitizer CTests pass. Current prepared
+projection `terrain-runtime-map-v14` and both replays retain all 13,515 selected
+Cells / 255 slices and identical v13 commands/inputs/outputs. App remains byte-
+identical arm64 SHA256
+`f1a5a2921b14ec6b43279e2f9eb8c59a9b49c9faf7a169ccd8cc29a6e805011e`.
+No new SDL claim; earlier SDL event evidence applies to this unchanged binary.
+OS pointer/keyboard playtesting and original whole-frame measurements remain open.
+
+Private closing audit/timings use the `movement-gate-v3-*` prefix. Older gate v2
+and map v13 receipts stay historical. 116 earlier replay records retain their source
+and runner identities without reexecution; four current gate/map records replace
+the affected ones. No original instruction, upstream code, supplied installation,
+Windows machine, system/Xcode setting or runtime executable-read boundary changed.
+The already authorized private Windows copy is present and matches the supplied
+engine hash e6418111.../4,485,392 bytes; no transfer is needed. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD remain separate; pristine authenticity
+unverified. Existing reference/license boundaries remain unchanged.
+
+Admission research (inspection only) is saved privately in
+`unit-admission-full-inspection.txt`, `foot-admission-inspection.txt`,
+`cell-admission-object-inspection.txt` and `unit-next-cell-inspection.txt` under
+`private/map-depth-1006/`. Candidate roots are 703040..703BC8,
+4C8730..4C8937,4C86E0..4C8729,47A130..47A156 and 705160..7053E8;
+these are not yet admitted executable ranges. Unit+194 arguments are Cell,
+direction, mutable-level seed, previous-Cell (ordinary caller null), and consult-
+locomotor byte. Foot+198 changes level/elevated output; Drive+1C dispatch points
+to 53D4F0 (zero-return leaf). Next-Cell705160 includes actual crusher behavior,
+not reservation. These findings require bounded verification and original/native
+comparison before use. No YR name is promoted to base behavior.
+
+Next recover supported result-bearing actual Unit admission, then join gate
+returns and complete preparation/Process on the shared mutable map. Keep occupied
+route/multiple-actor expansion refused. Terrain/ramp/bridge logic, resident
+relations, House/weapon/type associations and unsupported branches must retain
+explicit scopes. Complete base RA2, then YR, remain incomplete; no new playable
+capability or independent acceptance claim.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Select Rhino; G/right-click moves; Q/E body turn; A/D turret; S finishes the active
+track then stops; R resets. Recovery note has fresh/replay/sanitizer commands.
+
+Fresh expectation SHA256: `331f1984c1c61a967c7f56d1888b9e00fb7412cf5006da9a54993eed75a36ab0`.
+Closing audit checks120 current replay records,8,400 direct/8,666 transitive source
+entries,480 Python ASTs,886 local links and1,015 public source candidates. No
+proprietary/private/build content is staged. This is local evidence, not
+independent acceptance.
+
+Measured seconds: native build27.848; sanitizer18.311; Python wall9.060
+(unittest4.168); test-command2.433; sanitizer CTest6.113. Fresh gate CLI2.898,
+normal replay0.570, sanitizer7.237; fresh map27.625, normal4.929,
+sanitizer11.441. Independent checks overlapped, so their sum is not delivery
+wall time. Full inherited research/delivery time remains unavailable. Existing
+duplicate static-library linker warning remains; no sanitizer diagnostic.
+
 # Handoff — movement gate interaction and actual Mission children
 
 After `266a875`, [MOVEMENT_GATE_1006.md](MOVEMENT_GATE_1006.md) recovers the
