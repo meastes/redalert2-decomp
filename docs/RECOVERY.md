@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Drive/base current-ramp shadow pose](DRIVE_SHADOW_POSE_1006.md) adds 3,904
+fresh complete results and both replays. Actual stock numeric/matrix setup,
+Cell lookup, Facing, table copy and Z rotation execute unchanged; twelve matrix
+dwords, final key/fallback and ordered calls/key writes match. Preserve wrapped
+signed timer order, float-versus-double rocking threshold and repeated Facing.
+Helper unwired; Unit/shadow/relative-height/placement/runtime remain open.
+
 [Stock ramp/Cell numeric geometry](RAMP_GEOMETRY_1006.md) adds both distinct
 ten-root chains, actual fixed-input CRT power and complete table tan/atan to the
 shadow initializer: 16,914 fresh native results, four original stock chain pairs

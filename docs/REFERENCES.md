@@ -1,5 +1,17 @@
 # Public reference workflow
 
+October 15 current-ramp Drive shadow getter:
+[DRIVE_SHADOW_POSE_1006.md](DRIVE_SHADOW_POSE_1006.md) consults the same pinned
+YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` `DriveLocomotionClass.h`,
+`LocomotionClass.h`, `Matrix3D.h` shadow/timer declarations and recomp snapshot
+`eebcf725ef99f942a8f9a5e0437a8a6154d7d439` `docs/voxels.md` Shadows / MIT
+LICENSE. Hypothesis: base current-ramp selection and Drive invalidation are
+separate decisions. Exact base execution verifies 3,904 complete poses with actual
+stock initialization/map/Facing, twelve matrix dwords and ordered key writes.
+Unit/shadow consumers, height/placement/runtime remain separate. YR names stay
+leads; no upstream/header/generated/lifted code or extracted table incorporated.
+Existing license/provenance boundaries remain unchanged.
+
 October 15 stock ramp/Cell numeric geometry:
 [RAMP_GEOMETRY_1006.md](RAMP_GEOMETRY_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` `Unsorted.h`, `MapClass.h`,

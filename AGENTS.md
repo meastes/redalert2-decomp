@@ -57,6 +57,16 @@ Also read docs/PREPARED_FOOT_DEPTH_1006.md.
 Also read docs/PREPARED_UNIT_WORLD_1006.md.
 Also read docs/VOXEL_RAMP_SHADOW_1006.md.
 Also read docs/RAMP_GEOMETRY_1006.md.
+Also read docs/DRIVE_SHADOW_POSE_1006.md.
+
+- DRIVE_SHADOW_POSE_1006.md verifies complete base current-ramp pose/key and Drive
+  timer/rocking wrapper: 3,904 fresh results and both replays, actual stock numeric/
+  matrix setup, map/Facing/table-copy/Z-rotation. Preserve signed timer compare/
+  subtraction/wrap, fraction !=1 invalidation, float-vs-double 0.005 threshold,
+  null/-1 pose construction and two ordered wrapped key writes with repeated
+  Facing. Actor/map/timer records supplied; only stock initialized table joined.
+  Helper unwired; keep prepared Unit's ramp-zero guard until actual shadow/relative-
+  height consumers and actor placement/update are joined. No runtime reads/workers.
 
 - RAMP_GEOMETRY_1006.md derives stock height 104 and both shadow tilts through
   two distinct ten-root numeric chains, actual fixed 256-squared CRT execution
