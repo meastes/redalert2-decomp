@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Read docs/SHARED_UNIT_STAGING_1006.md. A separate unwired entry splits actor
+staging byte from shared global surface/dirty/image/pool and type-owned lit
+indexes. Two original actor addresses/Drives share one supplied type in one
+guest; preserve interleaved cache reuse, warm untransformed matrices, selected
+ordered caller stores, persistent cleanup and per-actor identity. Initial
+Facing/location/type/global/visibility/height/final-world/shadow inputs remain
+supplied. Final proof/replays and totals are in HANDOFF. This does not join live
+owned movement, prepared-map queries or RGB565/shadow pixels. Parked turret
+association, complete shared world drawing and SDL selection/input still precede
+two-Unit promotion. Do not duplicate a whole legacy drawing state per actor or
+render actor1 as actor0. No workers or runtime executable-read expansion.
+
 Read docs/OWNED_UNIT_RESIDENT_1006.md. Explicit parked-Unit ownership now joins
 actual initial Mark, shared Cells/Next/House/discovery/occupation/recalculation and
 complete resident-result6 Process: 112 results /1,744 original ticks. Separate

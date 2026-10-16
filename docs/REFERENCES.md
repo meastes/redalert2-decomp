@@ -1,5 +1,15 @@
 # Public reference workflow
 
+[Shared two-actor staging](SHARED_UNIT_STAGING_1006.md) uses the retained recomp
+snapshot labeled `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md`,
+and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` TechnoClass DrawVoxel/cache
+declarations as leads for global scratch versus actor/type storage. Exact base
+operands and interleaved actor execution establish the selected association;
+YR addresses and HD replacement rendering are not base evidence. License limits
+were rechecked: retained recomp MIT excludes original/lifted output and retains
+stale The Movies wording; no YRpp license file was found. No upstream code/table/
+dependency was incorporated. World/shadow/owned-map/runtime integration remains open.
+
 [Shared parked ownership](OWNED_UNIT_RESIDENT_1006.md) follows pinned base Unit
 dispatch and existing membership/discovery/admission roots. The YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` ObjectClass NextObject/DiscoveredBy and

@@ -1,3 +1,93 @@
+# Handoff — shared staging across two Unit actors
+
+After `8e92ebe`, [SHARED_UNIT_STAGING_1006.md](SHARED_UNIT_STAGING_1006.md) adds
+a separate unwired entry with per-actor staging bytes, type-owned lit indexes
+and shared global surface/dirty/image/pool state. **416 fresh results / 280
+complete original Unit draws**, normal and ASan/UBSan replays pass. Both actors
+execute at distinct original addresses with separate Drives and a common supplied
+type in one guest. The SDL demo still has one Unit. Base RA2, then Yuri's Revenge,
+remain incomplete; keep the whole-game goal active. No workers.
+
+The two-remap suite covers all32 bins, equal/opposite headings, cold/warm
+interleaving, changing only one actor, bypass, absent parts and patterned/clipped
+cleanup. It compares 2,240 selected ordered caller stores and 768 actual part
+keys/matrices. Actual children record 368 cross-actor cache hits, 212 warm matrix
+shortcuts and 68 cold matrix builds. Warm calls retain the untransformed matrix;
+cleanup uses the saved pre-shadow region. Both full actor/Drive records and the
+second 64-KiB arena/gaps are immutable apart from the selected staging byte,
+which finishes restored. Full normalized pool/index state and staging pixels
+match. Do not replace shared caches with per-actor copies or execute Unit1 as
+Unit0. Heap/global writes beyond the selected caller stores are audited, not
+claimed as ordered native heap-write parity.
+
+Current proof: `private/unit-draw-1006/shared-unit-stage-v1/expected.json`, with
+`report.json`, `native-replay.json` and `sanitize-replay.json` alongside. Initial
+actor/type/Drive/global/camera/model associations, flat/settled pose, visibility,
+height zero, scalar depth, final-world/shadow observations and successful heap/
+sufficient pool remain supplied. No live owned-map/Process, RGB565 world/shadow
+pixels, registry, two-Unit SDL selection, constructors or scheduling are joined.
+Pitch/camera changes under warm keys are diagnostic, not gameplay invalidation.
+Native guards cover six malformed/domain refusals and immediate partial writes
+after a throwing observer; exception policy is a host boundary.
+
+Both builds, **884 Python tests /65 normal /64 sanitizer CTests** and the existing
+actual host SDL regression pass. Selection/right-click/G, stock zero-speed
+terrain refusal, active-track stop, body/turret turns and live membership retain
+their checks. Crossing78 updates; ramp44 /29 tilted /one lag /23 positive-height;
+cliff Z416/depth-52/153 visible/886 rejected. The terrain-refusal frame was viewed
+after lossless private conversion. These injected-event/native frame checks are
+not original-game observations or OS-level input acceptance. Only Apple Silicon
+macOS is tested. App remains arm64 SHA256
+`da53717ec4ece84381459839d35da3961d8ce5a8fee77d91b09370ec5e6a00d8`.
+
+Four affected legacy families have fresh original execution and both replays:
+unit-admission-v8, movement-gate-v9, unit-next-cell-v6 and terrain-runtime-map-v23.
+All12 refresh checks pass; earlier commands/results/labels or map inputs are
+unchanged, including13,515 selected Cells /255 source slices. Closing inventory:
+138 replay records,128 unchanged source/runner identities, eight refreshed and
+two new records;1,079 public source candidates. Earlier evidence stays historical.
+Private `shared-stage-*` logs/preflight/refresh/closing/delivery receipts retain
+identities and failures. Local verification is not independent acceptance.
+
+Measured accepted fresh CLI time was374.064s, including353.422s original generation
+and0.191s native comparison. Normal replay20.145s /sanitizer replay21.038s;
+legacy refresh65.951s. CTest0.69s normal /6.01s sanitizer; Python discovery2.395s.
+Inherited total, unwrapped build/SDL/pilot times are unavailable. Initial native
+target attempts preceded CMake generation and failed; configured builds passed.
+Pilot COM-this and outer-query observer assumptions were corrected before the
+accepted proof. One exploratory full run was deliberately interrupted before
+receipts to reduce selected-store observer overhead; whole-call write/pixel/
+heap/instruction audits remained intact. The restarted complete run passed.
+
+Both private engines remain4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed.
+Reference license limits were rechecked; no upstream/header/generated/lifted code,
+table or dependency was incorporated. No Windows action/transfer, download,
+source-install/disc/outpost2 write, runtime executable-read expansion, system/
+Xcode/DRM change, worker or publication occurred.
+
+Next join explicit actor/type/global owners to complete posed body/turret/barrel,
+prepared-map depth/height and raw/cached world/shadow consumers. Bind an explicit
+parked turret Facing and actual live owned-map field/fallback/floor queries while
+preserving immutable renderer preparation and preview isolation. Extend the
+original owned resident/moving-world fixture in the same guest, with interleaved
+draws and Process -> draws -> Process. Keep body stored ramps separate from
+current-Cell shadow ramps. Private `shared-stage-next-world.md` records the
+inspected boundaries. Then expose bounded parked drawing/selection and actual SDL
+occupied-target refusal/empty movement. An inspection-only parked selection must
+never silently command Unit0. General pathfinding, moving residents/nonzero
+Advance/scatter, construction/frame scheduling, combat/economy/AI/campaigns/
+multiplayer/audio/saves and YR remain open.
+
+Try `./build.command`, `./test.command`,
+`build/native/shared-unit-staging-check` and `./run.command --terrain-demo`.
+Select Rhino; G/right-click moves, Ctrl-right-click appends, Q/E body, A/D turret,
+S finishes the active track then stops, R resets. Controls/direct routing/
+clearance/camera/picking/target lifetime remain adapters. The recovery note gives
+fresh-original and replay reproduction commands.
+
 # Handoff — shared owned movement and a parked Unit
 
 After `9a53330`, [OWNED_UNIT_RESIDENT_1006.md](OWNED_UNIT_RESIDENT_1006.md) joins
