@@ -1,5 +1,13 @@
 # Movement gate interaction and actual Mission children
 
+Subsequent [Unit admission recovery](UNIT_ADMISSION_1006.md) joins actual
+IsTraversable/House/Mission children inside complete admission in a bounded
+ordinary profile. Current gate proof is freshly movement-gate-v4 after CMake
+fingerprints changed, with unchanged v3 command/result/label projection and both
+replays. Prepared projection is freshly terrain-runtime-map-v15. v3 correction
+history below stays explicit. Both helpers remain unwired; result-bearing caller
+and next-Cell joins still precede runtime adoption.
+
 After `266a875`, complete base map gate interaction and both Building helpers
 match **2,074 fresh results / 2,494 isolated original calls**, followed by normal
 and ASan/UBSan replays. Actual House/object alliance, three animation-byte

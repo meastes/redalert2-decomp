@@ -1,5 +1,20 @@
 # Red Alert 2 native reconstruction
 
+Also read docs/UNIT_ADMISSION_1006.md. Complete Unit admission 703040 in the
+ordinary overlay-free/zone-1/loading1/unpromoted profile now joins actual Foot
+terrain, registry/map/Drive, House/Mission, kind/cast/weapon/ability and stationary
+Unit/Building children: 2,391 fresh scenarios / 3,619 calls and both replays.
+Seven actual parent codes 0/1/2/3/5/6/7; preserve separate elevated-list/occupation
+selection, shared fallback forwarding, partial level writes, self local-bit5
+clear, ordered resident promotion and zero-or-unordered speed rejection before
+returning accumulated results. Initial records/directions/speeds/associations and
+settled Facing/Drive are supplied. Moving/crushing/overlay/special actor branches
+remain excluded, not success callbacks. Helper unwired; result-bearing complete
+preparation/Process and actual supported next-Cell 705160 join must precede runtime
+adoption. Current unit-admission-v3, movement-gate-v4, terrain-runtime-map-v15 and replays;
+116 earlier replay records and app unchanged. No workers/runtime binary reads.
+
+
 Correction after d8f54d6: actual Terrain kind is 36 (0x24), not the gate fixture's
 old logical 21 tag. Read docs/MOVEMENT_GATE_1006.md. Current movement-gate-v3
 freshly verifies the same 2,074 results / 2,494 calls plus 603 actual kind returns;

@@ -1,3 +1,98 @@
+# Handoff — ordinary Unit admission with actual terrain and resident children
+
+After `35a04ab`, [UNIT_ADMISSION_1006.md](UNIT_ADMISSION_1006.md) recovers the
+complete Unit 703040 root in an ordinary overlay-free/zone-1/loading1/unpromoted
+profile. Actual Foot elevation/ramp, registry/map/Drive, House/Mission, kind/cast,
+weapon/ability and stationary Unit/Building children execute in one guest.
+**2,391 fresh scenarios / 3,619 original calls** match C++, followed by normal and
+ASan/UBSan replays. The helper is SDL-free and unwired. No new playable capability,
+whole-frame parity or independent acceptance claim. Full base RA2, then YR,
+remain incomplete; keep the full-game goal active. No workers.
+
+Current private proof is `unit-admission-v3`. Of 3,619 calls, 1,531 enter Unit and
+2,088 are standalone Foot calls. Unit returns 0/1/2/3/5/6/7 with actual counts
+564/64/217/40/151/122/373. Foot returns 0/7 with 1,360/728 counts. All 31 complete
+ranges enter: 1,528 inspected instructions, 971 distinct executed. There are 788
+selected stores and 1,240 actual kind-return checks (Unit 744 / Building 496).
+Selected instruction coverage confirms primary 1,386 / elevated 13 list selections,
+112 self skips, 112 closed allied / 45 closed enemy gates, 167 allied stationary
+residents, 201 enemy casts, 102 speed rejections, 217 occupation-bit5 results and
+59 weapon-tail entries. Actual Foot stores: 112 level-from-previous, 84 level-from-
+target and 41 elevated-byte writes. These counters derive from actual execution,
+not input labels; selected locations are documented as instruction entries.
+
+Preserve full signed/word arithmetic and INT_MIN wrapping, opposite lookups even
+on direction-1, fallback identity with immediately forwarded coordinates, partial
+Foot output writes before rejection, separate elevated-list and occupation/owner
+choices, self local bit5 clearing, ordered promotion across residents, actual gate
+and queued-mission predicates, speed zero-or-unordered rejection before accumulated
+results, and repeated weapon/House/mission probes. Codes stay unnamed. Return 4
+belongs to excluded overlay logic. No original instruction or final state enters
+native execution; no callback answer replaces original admitted children.
+
+Initial actor/type/House/Cell/registry/direction/speed records, nonnull Drive,
+unpromoted 0.0/Type 704=0, null team/empty passengers and settled resident Facing/
+Drive remain supplied. Native leaf specializations retain that domain. The fixture
+explicitly supplies queued mission 7. No constructors, initial actor associations,
+moving/crushing residents, Terrain/other actor kinds, overlay/special Building
+behavior, promoted abilities, general weapon selection or loading0 visibility
+claim. Bridge flag decision probes do not enable bridge gameplay. Unsupported
+native input and instruction paths are refused rather than assigned success.
+
+v1/v2 are historical probes. v1 had 2,219 scenarios/3,447 calls and an unused A5
+queued word; v2 explicitly supplies 7, adds pending-mission and registry cases and
+asserts original return/selected-instruction coverage (2,295/3,523). v3 additionally
+checks all 12 land-speed indexes with distinct neighboring entries and all 60 ordered
+three-resident lists. Current expectation SHA256:
+`b707cd149e338ae15f72310cc1703fe6ae814226e5d2df1691e6dab1803d4d3d`.
+No historical receipt was rewritten to pass a changed identity.
+
+Both builds, 825 Python tests, 61 normal / 60 sanitizer CTests pass. CMake changes
+require fresh movement-gate-v4 proof/replays; commands/results/labels equal gate-v3. All
+13,515 selected prepared Cells / 255 slices match fresh terrain-runtime-map-v15
+and both replays, with unchanged v14 command/input/result projection. 116 earlier
+replay records retain source/runner identities without reexecution. App remains
+byte-identical arm64 SHA256
+`f1a5a2921b14ec6b43279e2f9eb8c59a9b49c9faf7a169ccd8cc29a6e805011e`.
+No new SDL check is claimed; earlier event selection/move/stop/turn/crossing/ramp/
+cliff evidence applies. OS pointer/keyboard and original whole-frame tests remain
+open. Only Apple Silicon macOS is tested; development app uses local dependencies.
+
+Both supplied executables freshly rehash e6418111.../4,485,392 bytes. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD remain distinct; pristine authenticity
+unverified. The authorized private Windows copy is already present. No Windows
+activity/transfer, install/disc/outpost2 modification, system/Xcode/DRM change,
+upstream/header/generated/lifted code, table or dependency incorporation occurred.
+YRpp/recomp reference revisions/licenses were rechecked; naming leads are not
+base behavior evidence. No new runtime executable read or private data format.
+
+Next recover result-bearing preparation/Process branches and required ordinary
+next-Cell 705160 behavior, then join actual admission/gate results with the shared
+mutable prepared map and membership effects. Do not substitute into the old void
+callbacks or expand occupied routes/multiple actors yet. Maintain immutable
+rendering preparation and independent preview ownership. General pathfinding,
+combat, AI/economy/campaigns/multiplayer/audio/saves and YR remain later work.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Select Rhino; G/right-click moves; Q/E body turn; A/D turret; S finishes committed
+track then stops; R resets. Recovery note provides original/replay/sanitizer commands.
+
+Closing audit: `private/map-depth-1006/unit-admission-closing-audit.py` and JSON
+verify 122 current replay records, 8,444 direct / 8,710 transitive source entries,
+484 Python ASTs, 892 local links and 1,023 public source candidates. Source privacy
+and both executable identities pass; proprietary/private/build content stays out
+of Git. This is local verification, not independent acceptance.
+
+Measured seconds: initial native build 27.102, final 37.524; sanitizer 44.064.
+Final Python wall 2.085 (825 tests); normal test-command 2.772 (CTest 1.80), sanitizer
+CTest 9.230 (CTest 9.02). Final fresh admission CLI/original/native 5.892/4.875/0.153;
+normal replay 0.975; sanitizer 8.370. Gate refresh fresh/normal/sanitizer
+2.812/1.924/8.876; map refresh 33.930/27.893/27.914. Independent checks overlapped,
+so sums are not delivery wall time. Full inherited research/delivery and aggregate
+exploration time remain unavailable. No failed comparison or excluded branch was
+accepted; the exploratory bounds verifier passed before original execution.
+Existing duplicate static-library warning remains; no sanitizer diagnostic.
+
 # Handoff — corrected gate kind association
 
 After `d8f54d6`, fresh base admission inspection exposed a gate-fixture labeling

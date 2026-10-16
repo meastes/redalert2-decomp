@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Ordinary Unit admission](docs/UNIT_ADMISSION_1006.md) now matches 2,391 fresh
+original scenarios / 3,619 calls, including rejection, stationary occupants,
+gates, elevation and occupation decisions. The helper remains unwired; runtime
+adoption needs a result-bearing preparation/Process join. The playable demo is
+unchanged.
+
 The [gate evidence correction](docs/MOVEMENT_GATE_1006.md) fixes the provisional
 Terrain kind 21 tag to the actual 36 (`0x24`) and verifies 603 original kind returns.
 All 2,074 gate results and the native application behavior remain unchanged;
