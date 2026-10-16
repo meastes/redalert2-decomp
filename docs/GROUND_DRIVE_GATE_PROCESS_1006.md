@@ -1,5 +1,10 @@
 # Result-bearing gates inside complete ordinary Process
 
+The later [admission/Process join](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+adds actual supported admission and next-Cell children. This gated entry keeps
+its supplied-zero admission scope; production map/membership and runtime adoption
+remain open. The evidence below describes this earlier bounded profile.
+
 After `b0ef401`, the complete original Process/preparation/Advance path now
 consumes actual map/Building gate results in one guest: **297 fresh sequences /
 13,048 complete Process calls**, followed by normal and ASan/UBSan replays.

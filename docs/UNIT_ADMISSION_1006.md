@@ -1,5 +1,11 @@
 # Ordinary Unit admission and actual terrain/resident decisions
 
+The later [admission/Process join](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+executes actual 0/3/7 preparation admission and zero-result Advance admission,
+gates and required next-Cell in one guest. That entry is unwired; nonzero Advance
+outcomes and production mutable-map/membership binding remain open. The following
+earlier statements retain their historical checkpoint scopes.
+
 Subsequent [gate/Process recovery](GROUND_DRIVE_GATE_PROCESS_1006.md) verifies
 result-bearing gate waits through complete Process, while admission remains
 supplied zero in that fixture. Nonzero admission-result handling and the actual

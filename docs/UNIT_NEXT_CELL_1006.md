@@ -1,5 +1,10 @@
 # Ordinary Unit next-Cell early paths
 
+The later [admission/Process join](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+executes these required early paths inside complete Process with actual gates
+and supported admission results. Production mutable map/membership and runtime
+adoption remain open. This standalone proof retains its original boundary.
+
 After `96b8e3a`, the required warning-mode early paths of Unit virtual +4B8
 match **567 fresh scenarios / 613 complete original calls**, with normal and
 ASan/UBSan replays. The new SDL-free helper is **unwired**. This removes one

@@ -20,6 +20,7 @@ struct GroundDriveProcessState {
     double instancePercentage=1.;
     bool wasRotating=false;
     std::uint8_t crossing57b=0;
+    std::uint8_t preparation57a=0;
     std::int16_t nextX=0,nextY=0;
     int retryStart=-1,retryPadding=0,retryRemaining=0;
 };
@@ -58,5 +59,24 @@ bool processOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int sp
 bool processGatedOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
     int tick,int timerPadding,const GroundDriveProcessServices&,
     const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+struct GroundDriveAdmissionServices {
+    // Complete admission decisions may return 0/3/7 in this ordinary bounded
+    // join. Other codes need additional warning/combat/wait behavior and are
+    // refused. Advance's rejected-switch caller requires result zero; its
+    // nonzero-result side effects remain outside this entry. Callbacks preserve
+    // mover/route/terrain except shared fallback.
+    std::function<int(const GroundDriveCell&,int,int)> check;
+    GroundStateStore driveStore;
+};
+// Result-bearing gate and 0/3/7 admission extension. Retained entries after a
+// route sentinel are permitted. IsTrain=0, overlay-free, preparation57a=0,
+// zero retry delay and all earlier ordinary type/actor boundaries remain.
+// reserve/admit are unused; required next-Cell/Mark effects are separate binds.
+// This entry is not wired to the runtime.
+bool processAdmittedOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundDriveAdmissionServices&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }

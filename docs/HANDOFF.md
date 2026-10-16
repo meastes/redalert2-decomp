@@ -1,3 +1,122 @@
+# Handoff — actual admission through complete ordinary Process
+
+After `1898529`, [GROUND_DRIVE_ADMISSION_PROCESS_1006.md](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+joins actual gates, Unit admission and required next-Cell inside complete original
+Process/preparation/Advance: **221 fresh sequences / 13,708 ticks**, with normal
+and ASan/UBSan replays. The new SDL-free entry is **unwired**. Full base RA2, then
+Yuri's Revenge, remain incomplete; keep the whole-game goal active. No workers.
+
+Current proof: `private/map-depth-1006/ground-drive-admission-process-v2/`.
+All three admission callers enter: first 565, second 51, Advance 3. Actual results
+are 405 zero / 178 code 3 / 36 code 7. There are 363 next-Cell calls, eight actual
+zero-head speed-setter calls, 178 repeated gate checks (two false / 176 true),
+36 explicitly supplied opaque retry words and 32,183 selected preparation stores.
+Every tick's actor57A byte is measured from the guest. Sixty-four of 76 complete
+allowed ranges enter, with 3,522 distinct original instructions. No original
+instruction is patched and no supplied service executes inside admission/next-Cell.
+
+Preserve the distinct first/second result 3/7 paths, first failure's head clearing,
+retained words after queue[0]=-1, assignment of track before second admission,
+second result 3's **second-target** gate check and ignored false return, and two-step
+queue22 -> actor57B -> queue23 write order. Unit+4C8 at zero-head completion is
+the existing actual speed setter with double zero, not a new no-head callback.
+Advance's rejected-switch caller is verified only for result 0; nonzero outcomes
+have additional side effects and are explicitly refused, with native 3/7 refusal
+checks. This is not evidence that they behave like a zero-result rejected switch.
+
+Initial actor/type/House/Country1/Cell/map/direction/speed/loading/registry and
+unpromoted records remain supplied. Mark, occupation, notification, other mission
+and failed-pathfinder effects stay supplied in this new fixture. Gate mission
+children execute; later animation changes remain supplied. Temporary timer words
+are supplied at the two result 7 copy boundaries; original initialization is open.
+Actual membership is not joined to this new entry yet. Warning/list/crushing,
+overlays, bridges, moving residents, other preparation codes and nonzero Advance
+outcomes remain excluded. Exceptions can follow earlier effects; no rollback or
+original malformed-input behavior is claimed.
+
+v1's 151 cases stay historical. All earlier expected streams match after removing
+new 57B trace events and normalizing incoming native FP modes reassigned in 47
+commands. v2 adds actual Advance calls, false second gate checks, direction pairs
+and the zero world-point head sentinel. Source/header-closure and receipt guards
+pass; unsupported branches are not accepted service callbacks.
+
+All seven affected families have fresh original execution and normal/sanitizer
+replays: `ground-drive-gate-process-v5`, `ground-drive-process-v6`,
+`prepared-drive-state-v7`, `moving-unit-world-v4`, `membership-drive-v4`,
+`runtime-membership-v3` and `terrain-runtime-map-v18`. Their earlier command,
+result and label/input projections match unchanged. The prepared map retains
+all 13,515 selected Cells / 255 source slices. The closing audit checks 128 current
+replay records, including 112 prior records whose source/runner/receipt identities
+remain unchanged without original reexecution. Historical intermediate receipts
+are retained. This does not enlarge any earlier fixture's supported domain.
+
+Both builds, 848 Python tests, 62 normal / 61 sanitizer CTests pass. Private
+`admission-process-closing-audit.json` records source privacy, local links,
+Python syntax, complete receipt/source/runner identities and the application hash.
+
+The rebuilt arm64 app passes the established injected-event SDL selection,
+right-click/G movement, active-track stop, body/turret turns and live membership
+checks; level crossing 78 updates, ramp 44 (29 tilted / one lag / 23 positive-height
+samples) and parked cliff Z416/depth-52/153 visible/886 rejected pass. App SHA256:
+`beb5891fdab3e9e53cfd749fac37e23783a78f1182be453e3f954d12fefb53d4`.
+The new entry is not exercised there. OS pointer/keyboard input, original-game
+animation/timing/whole-frame fidelity, independent acceptance and platforms beyond
+Apple Silicon macOS remain unverified. The app uses local development dependencies.
+Do not repeat the earlier hanging computer-use attachment.
+
+Both private engines rehash e6418111... / 4,485,392 bytes. Embedded 1.08, supplied 1.006
+lineage and reported no-CD stay distinct; pristine authenticity is unverified.
+The authorized Windows copy already exists. No new Windows action/transfer,
+source-install/disc/outpost2 mutation, system/Xcode/DRM change, upstream/header/
+generated/lifted code, table/dependency incorporation, runtime binary read, private
+data format, worker or publication occurred. Reference license boundaries were
+rechecked.
+
+Next bind gates/admission/required next-Cell to the production simulation's owned
+mutable Cells/lists/fallback and actual Mark/membership effects. Verify this joined
+profile against the original before runtime adoption and an SDL blocked-move/gate
+scenario. Preserve immutable renderer preparation and copy/preview isolation;
+keep nonzero Advance outcomes refused until their caller effects are verified.
+General pathfinding/combat/AI/economy/campaigns/multiplayer/audio/saves and YR
+remain later work. No new playable gate/collision capability is claimed here.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`.
+Select Rhino; G/right-click moves; Q/E body turn; A/D turret; S completes the
+committed track then stops; R resets. Controls, direct routes/clearance and current
+runtime admission remain adapters. The new recovery note has fresh/replay and
+sanitizer commands.
+
+Measured seconds in private `admission-process-*-closed.json`: native build
+14.596, sanitizer build 15.024, Python tests 0.884, normal CTests 1.002, sanitizer
+CTests 3.396 and actual SDL smoke 1.973. The new admission proof's fresh CLI is
+103.658 (original generation 100.427 / native comparison 0.235); normal replay
+2.920 and sanitizer replay 5.618. The seven affected-family CLI timings include
+identity/inspection and other harness work, not just native simulation time:
+
+| Current proof | Fresh original CLI (s) | Normal replay (s) | Sanitizer replay (s) |
+| --- | ---: | ---: | ---: |
+| `ground-drive-gate-process-v5` | 56.989 | 2.199 | 5.121 |
+| `ground-drive-process-v6` | 53.735 | 1.726 | 3.833 |
+| `prepared-drive-state-v7` | 134.228 | 18.339 | 19.751 |
+| `moving-unit-world-v4` | 1313.745 | 151.180 | 152.586 |
+| `membership-drive-v4` | 159.269 | 22.435 | 24.561 |
+| `runtime-membership-v3` | 161.087 | 22.227 | 23.698 |
+| `terrain-runtime-map-v18` | 22.717 | 3.296 | 11.601 |
+
+Timed failed exploratory checks were 100.575s (coverage assertion) and 115.418s
+(changed-runner rejection). Interrupted legacy refreshes remain historical.
+Total inherited delivery/research and unwrapped exploratory elapsed are unavailable;
+overlapping checks must not be summed as delivery wall time.
+
+Exploratory checks exposed the initial stub/callback mistake, reused timer word,
+second-target gate query and missing caller coverage; all were corrected before
+final evidence. An overlapping build changed the runner during an original run;
+the identity guard rejected it and the run was repeated after both builds finished.
+Earlier legacy refreshes were stopped for the final guard/store-order corrections;
+historical receipts remain intact. No failed comparison was accepted. There was no
+new playtest repair. The existing duplicate static-library linker warning remains;
+final sanitizer checks have no diagnostic.
+
 # Handoff — required Unit next-Cell warning early paths
 
 After `96b8e3a`, [UNIT_NEXT_CELL_1006.md](UNIT_NEXT_CELL_1006.md) verifies the

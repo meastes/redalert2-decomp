@@ -1,5 +1,14 @@
 # Red Alert 2 native reconstruction
 
+[Admission through complete Process](docs/GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
+now matches **221 fresh original sequences / 13,708 ticks**, with normal and
+sanitizer replays. It joins actual gates, supported admission results and the
+Rhino's required next-Cell path, preserving different first/second failure
+handling and retained queue tails. The new entry remains unwired; production
+map/membership integration and blocked-move/gate SDL acceptance come next.
+The existing terrain demo passes again. Earlier progress entries below retain
+their checkpoint scopes; this does not complete base RA2 or Yuri's Revenge.
+
 [Unit next-Cell recovery](docs/UNIT_NEXT_CELL_1006.md) verifies the Rhino's
 required warning-mode early paths: 567 fresh scenarios / 613 original calls
 and both replays. Target/layer queries still run before the crusher check;
