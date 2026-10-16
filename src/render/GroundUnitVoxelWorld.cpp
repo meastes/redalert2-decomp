@@ -1,11 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/GroundUnitVoxelWorld.hpp"
+#include "render/SharedGroundUnitVoxelWorld.hpp"
 #include <algorithm>
 #include "render/VoxelCache.hpp"
 #include "sim/OriginalMath.hpp"
 #include <stdexcept>
 namespace ra2 {
 namespace {
+// Borrow the actual owners throughout a call. The legacy profiles and shared
+// profile use the same root; no cache/pool/image state is copied or leased.
+struct GroundDrawView { bool& stagingSurface;bool& staging;PixelRect& dirty; };
+struct GroundStagingView {
+    GroundDrawView draw;
+    UnitStaging& image;
+    std::array<VoxelSnapshotIndex,3>& indexes;
+    VoxelSnapshotPool& pool;
+};
+struct GroundWorldView { GroundStagingView unit;VoxelSnapshotIndex& shadow; };
+GroundWorldView view(UnitVoxelShadowWorldState& s){
+    return {{{s.unit.draw.stagingSurface,s.unit.draw.staging,s.unit.draw.dirty},
+        s.unit.image,s.unit.indexes,s.unit.pool},s.shadow};
+}
 void emit(const UnitVoxelStore& s,char event,int value){if(s)s(event,value);}
 Matrix applyBarrelPitch(const RasterData& data,Matrix pose,std::uint16_t heading) {
     // The ordinary flat/zero-offset branch pivots around the turret matrix's
@@ -21,7 +36,7 @@ Matrix applyBarrelPitch(const RasterData& data,Matrix pose,std::uint16_t heading
 }
 }
 static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
-                          UnitVoxelDrawState& state,const UnitVoxelDrawServices& s,
+                          GroundDrawView state,const UnitVoxelDrawServices& s,
                           const GroundUnitShadowServices& ground,
                           const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,
                           bool heightAware,const GroundUnitBodyServices* body,
@@ -131,8 +146,9 @@ static void drawGroundRoot(const RasterData& data,const UnitVoxelDrawInputs& in,
 static void drawGroundStaging(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableCache,
-    UnitVoxelStagingState& state,const UnitVoxelStagingServices& s,const IndexRemap& remap,const GroundUnitShadowServices& ground,
-    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body){
+    GroundStagingView state,const UnitVoxelStagingServices& s,const IndexRemap& remap,const GroundUnitShadowServices& ground,
+    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body,
+    const UnitVoxelStore& store){
     if(input.bodyFrames!=1||!animations[0]||animations[0]->frames!=1)
         throw std::invalid_argument("Unit staging requires the stock one-frame body HVA");
     if(state.image.pixels.size()!=65536)throw std::invalid_argument("Unit staging requires a 256 by 256 byte surface");
@@ -164,13 +180,14 @@ static void drawGroundStaging(const RasterData& data,const RenderData& light,
         if(r.width<=0||r.height<=0||right<=left||bottom<=top)return;
         for(int y=top;y<bottom;++y)std::fill(state.image.pixels.begin()+y*256+left,state.image.pixels.begin()+y*256+right,0);
     };
-    drawGroundRoot(data,in,state.draw,bound,ground,shadow,heightAware,body);
+    drawGroundRoot(data,in,state.draw,bound,ground,shadow,heightAware,body,store);
 }
 static void drawGroundWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableCache,
-    UnitVoxelStagingState& state,const UnitVoxelWorldServices& s,const IndexRemap& remap,UnitVoxelWorldPlanes world,const GroundUnitShadowServices& ground,
-    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body){
+    GroundStagingView state,const UnitVoxelWorldServices& s,const IndexRemap& remap,UnitVoxelWorldPlanes world,const GroundUnitShadowServices& ground,
+    const std::function<void(const UnitVoxelShadowRequest&,PixelPoint)>& shadow,bool heightAware,const GroundUnitBodyServices* body,
+    const UnitVoxelStore& store){
     if(world.width<1||world.height<1||world.width>4096||world.height>4096||
        world.colors.size()!=std::size_t(world.width)*world.height||world.depth.size()!=world.colors.size()||
        world.alpha.size()!=world.colors.size()||world.palettes.size()!=53)
@@ -206,13 +223,14 @@ static void drawGroundWorld(const RasterData& data,const RenderData& light,
         auto bridge=s.contact;bridge.flag100=[&]{return std::uint8_t(footDepthFlag(s.map));};bridge.predicate0=[&]{return footDepthPredicate0(s.map);};
         drawBridgeUnitSurface(in,s.actor494,bridge,surface);
     };
-    drawGroundStaging(data,light,models,animations,vpl,input,disableCache,state,actor,remap,ground,shadow,heightAware,body);
+    drawGroundStaging(data,light,models,animations,vpl,input,disableCache,state,actor,remap,ground,shadow,heightAware,body,store);
 }
 static void drawGroundProfile(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
-    bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
-    const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world,bool heightAware,const GroundUnitBodyServices* body){
+    bool noShadow,bool disableShadowCache,GroundWorldView state,
+    const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world,bool heightAware,const GroundUnitBodyServices* body,
+    const UnitVoxelStore& store={}){
     if(!ground.pose||!ground.relativeHeight||!ground.point)throw std::invalid_argument("Ground Unit requires pose and height services");
     if(!models[0]||models[0]->sections.size()!=1)
         throw std::invalid_argument("Unit shadow join requires a loaded one-section body");
@@ -238,21 +256,21 @@ static void drawGroundProfile(const RasterData& data,const RenderData& light,
         drawOrdinaryShadowVoxelToWorld(data,light,models[0],animations[0],in,&state.shadow,state.unit.pool,shadow,
             world.width,world.height,world.colors,world.depth,state.unit.draw.dirty);
     };
-    drawGroundWorld(data,light,models,animations,vpl,input,disableLitCache,state.unit,services,remap,world,ground,drawShadow,heightAware,body);
+    drawGroundWorld(data,light,models,animations,vpl,input,disableLitCache,state.unit,services,remap,world,ground,drawShadow,heightAware,body,store);
 }
 void drawGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
     const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
-    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,false,nullptr);
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,view(state),s,ground,remap,world,false,nullptr);
 }
 void drawHeightAwareGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
     const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
     bool noShadow,bool disableShadowCache,UnitVoxelShadowWorldState& state,
     const UnitVoxelWorldServices& s,const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
-    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,true,nullptr);
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,view(state),s,ground,remap,world,true,nullptr);
 }
 void drawPosedGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
     const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
@@ -261,7 +279,21 @@ void drawPosedGroundUnitVoxelToWorld(const RasterData& data,const RenderData& li
     const UnitVoxelWorldServices& s,const GroundUnitBodyServices& body,
     const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world){
     if(!body.pose)throw std::invalid_argument("Posed Unit requires an actual body pose service");
-    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,state,s,ground,remap,world,true,&body);
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,disableShadowCache,view(state),s,ground,remap,world,true,&body);
+}
+void drawSharedPosedGroundUnitVoxelToWorld(const RasterData& data,const RenderData& light,
+    const std::array<const VoxelModel*,3>& models,const std::array<const Animation*,3>& animations,
+    const VoxelPalette& vpl,const UnitVoxelDrawInputs& input,bool disableLitCache,
+    bool noShadow,bool disableShadowCache,SharedUnitVoxelStage& stage,
+    UnitVoxelWorldTypeIndexes& type,UnitVoxelActorStage& actor,
+    const UnitVoxelWorldServices& s,const GroundUnitBodyServices& body,
+    const GroundUnitShadowServices& ground,const IndexRemap& remap,UnitVoxelWorldPlanes world,
+    const UnitVoxelStore& store){
+    if(!body.pose)throw std::invalid_argument("Shared posed Unit requires an actual body pose service");
+    GroundWorldView storage{{{stage.stagingSurface,actor.staging,stage.image.dirty},
+        stage.image,type.lit.parts,stage.pool},type.shadow};
+    drawGroundProfile(data,light,models,animations,vpl,input,disableLitCache,noShadow,
+        disableShadowCache,storage,s,ground,remap,world,true,&body,store);
 }
 
 }

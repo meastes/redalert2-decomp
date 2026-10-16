@@ -15,6 +15,7 @@ import compare_unit_voxel_shadow_world as shadow
 from compare_drive_shadow_pose import SOURCES as DRIVE_SOURCES
 SOURCES=tuple(dict.fromkeys((*DRIVE_SOURCES,
  'src/render/GroundUnitVoxelWorld.hpp','src/render/GroundUnitVoxelWorld.cpp',
+ 'src/render/SharedGroundUnitVoxelWorld.hpp','src/render/SharedUnitVoxelStaging.hpp',
  'tests/ground_unit_world_vectors.cpp','tests/compare_ground_unit_world.py',
  'tests/original_ground_unit_world.py','tools/verify_ground_unit_world.py',
  'tests/prepared_map_fixture.hpp','tests/original_prepared_unit_world.py')))

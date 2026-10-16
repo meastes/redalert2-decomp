@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[SHARED_GROUND_WORLD_1006.md](SHARED_GROUND_WORLD_1006.md) joins two original
+actor/Drive addresses to shared prepared Cells, four type indexes, staging/pool
+and complete posed world/shadow drawing. Initial pose/Z records remain supplied;
+production owned-map/Process/membership and two-Unit SDL integration remain open.
+
 [SHARED_UNIT_STAGING_1006.md](SHARED_UNIT_STAGING_1006.md) checks two actual actor
 addresses consuming shared type indexes/global staging with separate actor bytes.
 It preserves interleaved cache reuse, matrices and selected caller stores; live

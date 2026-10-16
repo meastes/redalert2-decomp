@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Shared complete ground drawing](SHARED_GROUND_WORLD_1006.md) extends the existing
+recomp `eebcf725...` `docs/voxels.md` and YRpp `b22f1860...` TechnoClass ownership
+hypothesis through the shadow index and persistent world planes. Exact base
+execution determines part matrices, map queries and pixels; YR offsets and
+replacement rendering remain leads. The pinned sources and license limits below
+are unchanged; no upstream code/table/dependency is incorporated.
+
 [Shared two-actor staging](SHARED_UNIT_STAGING_1006.md) uses the retained recomp
 snapshot labeled `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`, `docs/voxels.md`,
 and YRpp `b22f1860dd7b100cad57123d4ca5d459b9020d88` TechnoClass DrawVoxel/cache
