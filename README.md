@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Shared owned movement and a parked Unit](docs/OWNED_UNIT_RESIDENT_1006.md) now
+match original Mark/membership/discovery/occupation/recalculation and Process
+on one map. The extension is explicit in the recovery driver; the SDL demo
+still has one Unit pending separate parked drawing/selection acceptance.
+
 [Stationary Unit admission now joins complete Process](docs/GROUND_DRIVE_RESIDENT_PROCESS_1006.md):
 137 fresh results / 1,192 original ticks, with both replays. A separate native
 entry preserves the original occupied-Unit retry behavior. It remains unwired;

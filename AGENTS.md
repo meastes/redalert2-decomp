@@ -1,5 +1,17 @@
 # Red Alert 2 native reconstruction
 
+Read docs/OWNED_UNIT_RESIDENT_1006.md. Explicit parked-Unit ownership now joins
+actual initial Mark, shared Cells/Next/House/discovery/occupation/recalculation and
+complete resident-result6 Process: 112 results /1,744 original ticks. Separate
+actor bindings and clone/rebound callbacks share one owned map; retain scoped
+discovery observer restoration, live list refresh, full parked arena/Next-only
+Process writes, distinct retry words and unsupported Advance refusal. Initial
+records/flags5/type/House/settled states and other mission/pathfinder/padding stay
+supplied. Extension is in the differential/native ownership drivers, not the SDL
+demo. Parked drawing/selection and actual SDL acceptance precede playable two-Unit
+promotion. Current proof/replays and limitations are in HANDOFF. No workers or
+runtime executable-read expansion.
+
 Read docs/GROUND_DRIVE_RESIDENT_PROCESS_1006.md. Actual stationary Unit admission
 and both ordinary Process flag-1 result6 retry paths match 137 fresh results /1,192
 ticks and both replays. Preserve first6's lack of early head clear, distinct

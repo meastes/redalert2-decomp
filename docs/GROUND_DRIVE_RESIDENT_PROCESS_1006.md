@@ -1,5 +1,9 @@
 # Stationary allied Unit admission through complete Process
 
+The later [shared parked ownership join](OWNED_UNIT_RESIDENT_1006.md) binds this
+entry to production owned two-Unit membership in its recovery/native ownership
+drivers. The SDL demo remains one Unit pending parked drawing/selection.
+
 After `a8bc50a`, a separate SDL-free `processResidentOrdinaryGroundDrive` entry
 handles actual allied stationary-Unit admission result 6 in complete ordinary
 Process. **137 fresh results / 1,192 complete original ticks** match native,

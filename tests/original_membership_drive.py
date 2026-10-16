@@ -54,13 +54,17 @@ class MembershipDriveOracle(PreparedDriveStateOracle):
   if p==FALLBACK:return self.prepared.count
   assert CELLS<=p<CELLS+self.prepared.count*512 and (p-CELLS)%512==0,hex(p)
   return (p-CELLS)//512
+ def actor_id(self,p):
+  assert p in (0,UNIT),hex(p)
+  return 0 if p else 0xffffffff
+ def extra_arenas(self):return []
  def store(self,u,access,a,n,v,ctx):
   if not self.active:return super().store(u,access,a,n,v,ctx)
   mask=(1<<(8*n))-1;value=v&mask
   if CELLS<=a<CELLS+self.prepared.count*512 or FALLBACK<=a<FALLBACK+0x148:
    cp=FALLBACK if FALLBACK<=a<FALLBACK+0x148 else CELLS+((a-CELLS)//512)*512;off=a-cp
    assert (off==0x24 and cp==FALLBACK and n==4) or FIELDS.get(off)==n,(hex(a),n)
-   if off in (0xe4,0xe8):assert value in (0,UNIT);value=0 if value else 0xffffffff
+   if off in (0xe4,0xe8):value=self.actor_id(value)
    self.event('w','c',self.cell_id(cp),off,value);self.effect_stores+=1;return
   if BUFF4<=a<BUFF4+self.prepared.capacity*4 or BUFF10<=a<BUFF10+self.prepared.capacity*10:
    stride=4 if a<BUFF10 else 10;offset=a-(BUFF4 if a<BUFF10 else BUFF10)
@@ -70,7 +74,7 @@ class MembershipDriveOracle(PreparedDriveStateOracle):
   if a==TACTICAL+0xd7d:assert n==1;self.event('w','t',0,0,value);self.effect_stores+=1;return
   if a in (UNIT+0x30,UNIT+0x75,UNIT+0x373,UNIT+0x374,UNIT+0xa0,UNIT+0xa4):
    assert n==(4 if a in (UNIT+0x30,UNIT+0xa0) else 1)
-   if a==UNIT+0x30:assert value in (0,UNIT);value=0 if value else 0xffffffff
+   if a==UNIT+0x30:value=self.actor_id(value)
    self.event('w','a',0,a-UNIT,value);self.effect_stores+=1;return
   if HOUSE<=a<HOUSE+0x6000:
    assert a in (HOUSE+0x13c,HOUSE+0x5668,HOUSE+0x5669) and n==1;self.event('w','h',0,a-HOUSE,value);self.effect_stores+=1;return
@@ -99,6 +103,7 @@ class MembershipDriveOracle(PreparedDriveStateOracle):
   before=[bytes(self.u.mem_read(a,n)) for a,n in immutable]
   arenas=[(UNIT,0x1000,[(0x30,4),(0x74,2),(0x88,12),(0xa0,4),(0xa4,1),(0x2e0,24),(0x373,2),(0x450,4),(0x468,8),(0x4d0,108),(0x57a,2),(0x5a0,2)]),(LOCO,0x100,[(0x1c,24),(0x34,49)]),(HOUSE,0x10000,[(0x13c,1),(0x5668,2)]),(FALLBACK,0x148,[(0x24,4),*FIELDS.items()])]
   arenas.extend((CELLS+i*512,512,list(FIELDS.items())) for i in range(self.prepared.count))
+  arenas.extend(self.extra_arenas())
   arena_before=[bytes(self.u.mem_read(a,n)) for a,n,fields in arenas]
   tick,steps=v[9:11]
   from original_ground_drive_advance import div
@@ -121,7 +126,7 @@ class MembershipDriveOracle(PreparedDriveStateOracle):
   selected=[]
   for cp in [*[CELLS+i*512 for i in range(self.prepared.count)],FALLBACK]:
    values=[self.get(cp+off,'B' if off in (0x11a,0x11b,0x11c,0x11d) else 'I') for off in (0x38,0xec,0x11a,0x11b,0x11c,0x11d,0x4c,0xe4,0xe8,0x124,0x128)]
-   for j in (7,8):assert values[j] in (0,UNIT);values[j]=0 if values[j] else 0xffffffff
+   for j in (7,8):values[j]=self.actor_id(values[j])
    selected.extend(values)
-  result.extend(map(str,['map',hashlib.sha256(struct.pack('<'+'I'*len(selected),*selected)).hexdigest(),hashlib.sha256(self.u.mem_read(BUFF4,self.prepared.capacity*4)).hexdigest(),hashlib.sha256(self.u.mem_read(BUFF10,self.prepared.capacity*10)).hexdigest(),-1 if self.get(UNIT+0x30)==0 else 0,self.get(UNIT+0x75,'B'),self.get(UNIT+0x373,'B'),self.get(UNIT+0x374,'B'),self.get(HOUSE+0x13c,'B'),self.get(HOUSE+0x5668,'B'),self.get(HOUSE+0x5669,'B')]))
+  result.extend(map(str,['map',hashlib.sha256(struct.pack('<'+'I'*len(selected),*selected)).hexdigest(),hashlib.sha256(self.u.mem_read(BUFF4,self.prepared.capacity*4)).hexdigest(),hashlib.sha256(self.u.mem_read(BUFF10,self.prepared.capacity*10)).hexdigest(),-1 if self.get(UNIT+0x30)==0 else self.actor_id(self.get(UNIT+0x30)),self.get(UNIT+0x75,'B'),self.get(UNIT+0x373,'B'),self.get(UNIT+0x374,'B'),self.get(HOUSE+0x13c,'B'),self.get(HOUSE+0x5668,'B'),self.get(HOUSE+0x5669,'B')]))
   return result

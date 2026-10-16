@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[OWNED_UNIT_RESIDENT_1006.md](OWNED_UNIT_RESIDENT_1006.md) joins production owned
+membership for a mover and parked Unit with actual admission6/complete Process.
+Both initial Marks, shared lists/House/occupation/recalculation and independent
+clone storage are checked; parked drawing/selection and SDL acceptance remain open.
+
 [GROUND_DRIVE_RESIDENT_PROCESS_1006.md](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
 verifies actual stationary Unit admission6 through complete ordinary Process:
 137 fresh results /1,192 ticks and both replays. Both Process callers pass flag1;

@@ -30,17 +30,28 @@ void PreparedUnitAdmission::fallback(TerrainCellPoint p){
     member_.world().fallbackStore({p.x,p.y});
 }
 void PreparedUnitAdmission::refresh(int tick){
-    if(member_.membership.actors.size()!=1||!member_.membership.actors.contains(0)||
+    if(member_.membership.actors.size()!=(inputs_.parkedResident?2u:1u)||!member_.membership.actors.contains(0)||
        member_.discovery.owner!=0||member_.discovery.hasTag||member_.houses.loading!=1||
        state_.movement.actor.bridge79)
-        throw std::invalid_argument("Prepared admission requires one loaded nonbridge Unit and House 0");
+        throw std::invalid_argument("Prepared admission requires explicitly bound loaded nonbridge Units and House 0");
     world_.gates.tick=tick;
-    auto& actor=world_.gates.objects.at(0);actor.mission=member_.discovery;
-    actor.next=member_.membership.actors.at(0).next;
+    for(const auto& [id,member]:member_.membership.actors){
+        if(id!=0&&(!inputs_.parkedResident||id!=1))
+            throw std::invalid_argument("Prepared admission actor identity outside joined profile");
+        const auto& discovery=member_.actorDiscovery(id);
+        const auto& drive=member_.actorState(id).movement;
+        if(discovery.owner!=0||discovery.hasTag||drive.actor.bridge79||member.alternate||
+           (member.next!=-1&&!member_.membership.actors.contains(member.next))||
+           (id==1&&(drive.driving||drive.head!=Coord{}||drive.track!=-1||drive.body.rotating(tick))))
+            throw std::invalid_argument("Prepared admission resident is not a stationary allied Unit");
+        auto& actor=world_.gates.objects[id];actor.owner=0;actor.mission=discovery;actor.next=member.next;
+        world_.objects[id].flags=5;
+    }
     for(std::size_t i=0;i<=map_.cells.size();++i){
         const auto& c=i==map_.cells.size()?map_.fallback:*map_.cells[i];
         const auto& m=member_.cellMembership(i);
-        if((m.head!=-1&&m.head!=0)||(m.alternateHead!=-1&&m.alternateHead!=0))
+        const auto valid=[&](int id){return id==-1||member_.membership.actors.contains(id);};
+        if(!valid(m.head)||!valid(m.alternateHead))
             throw std::invalid_argument("Prepared admission stationary residents are not joined");
         auto& gate=world_.gates.cells[int(i)];gate.point={c.input.position.x,c.input.position.y};gate.head=m.head;
         auto& a=world_.cells[int(i)];a.level=c.input.level;a.ramp=c.input.slope;a.flags=c.input.flags;
@@ -83,6 +94,8 @@ bool PreparedUnitAdmission::process(const DriveData& data,int speed,int tick,int
     GroundDriveAdmissionServices admission;
     admission.check=[this,tick](const auto& c,int direction,int level){return admit(c,direction,level,tick);};
     admission.driveStore=driveStore;
+    if(inputs_.parkedResident)return processResidentOrdinaryGroundDrive(state_,data,speed,tick,padding,services,
+        [this,tick](auto x,auto y){return gates(x,y,tick);},admission,inputs_.residentRetry,actorStore,rampStore);
     return processAdmittedOrdinaryGroundDrive(state_,data,speed,tick,padding,services,
         [this,tick](auto x,auto y){return gates(x,y,tick);},admission,actorStore,rampStore);
 }

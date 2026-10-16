@@ -41,17 +41,20 @@ int main(int argc,char** argv){try{
             prepared=std::make_unique<prepared_fixture::Map>();prepared->prepare(in,render);
             map=std::make_shared<MutableUnitMap>(UnitMapSeed{prepared->cells,prepared->slots,prepared->fallback,prepared->floorState,prepared->membershipResident,prepared->buffer4,prepared->buffer10,prepared->width,prepared->height,prepared->levelHeight});
             if(map->levelHeight!=stock.levelHeight)throw std::invalid_argument("Prepared Drive requires stock height");
-        }else if(op=='M'||op=='A'){
+        }else if(op=='M'||op=='A'||op=='R'){
             if(!map)throw std::invalid_argument("Prepared Drive requires a prepared map");
             Coord at,destination;int heading=0,rot=0,speed=0,tick=0,steps=0,marked=0,effect=0,mode=0,present=0,key=0;
             in>>at.x>>at.y>>at.z>>destination.x>>destination.y>>destination.z>>heading>>rot>>speed>>tick>>steps>>marked>>effect>>mode>>present>>key;
             std::array<int,24> route;for(auto& d:route)in>>d;
             std::array<std::uint64_t,4> numeric;for(auto& n:numeric)in>>n;
-            int crusher=1;if(op=='A')in>>crusher;
+            int crusher=1;if(op=='A'||op=='R')in>>crusher;
+            Coord parkedAt;int parkedHeading=0,firstPadding=0,secondPadding=0,parkedOrder=0;
+            if(op=='R')in>>parkedAt.x>>parkedAt.y>>parkedAt.z>>parkedHeading>>firstPadding>>secondPadding>>parkedOrder;
             if(!in||heading<0||heading>65535||rot<1||rot>127||speed<0||speed>255||steps<1||steps>256||marked<0||marked>255||
-               marked!=0||effect!=1||mode<0||mode>3||present<0||present>1||crusher<0||crusher>255)throw std::invalid_argument("Prepared Drive command outside domain");
+               marked!=0||effect!=1||mode<0||mode>3||present<0||present>1||crusher<0||crusher>255||
+               parkedHeading<0||parkedHeading>65535||parkedOrder<0||parkedOrder>1)throw std::invalid_argument("Prepared Drive command outside domain");
             std::array<double,4> numbers;for(unsigned i=0;i<4;++i){numbers[i]=std::bit_cast<double>(numeric[i]);if(!std::isfinite(numbers[i]))throw std::invalid_argument("Nonfinite Drive numeric input");}
-            bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&op!='A')||d<0||d>7)throw std::invalid_argument("Invalid route");}if(route.back()!=-1)throw std::invalid_argument("Unterminated route");
+            bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&op=='M')||d<0||d>7)throw std::invalid_argument("Invalid route");}if(route.back()!=-1)throw std::invalid_argument("Unterminated route");
             GroundDriveProcessState state;auto& m=state.movement;
             m.actor={at,std::uint8_t(marked),0};m.reached5a0=7;m.reached5a1=9;
             m.body.desired=m.body.start=std::uint16_t(heading);m.body.rate=std::uint16_t(rot*256);
@@ -71,7 +74,15 @@ int main(int argc,char** argv){try{
             const auto query=[](char c,Coord p){out(c,p.x,p.y);if(c=='C'||c=='F')out(p.z);};
             const auto store=[](char kind,int id,int off,std::uint32_t value){out('w',kind,id,off,value);};
             TerrainUnitContext context(map,std::move(supplied),state,actorStore,store,query);
-            if(op=='A')context.enableAdmission({std::uint8_t(crusher),0,0},query,
+            if(op=='R'){
+                GroundDriveProcessState parked;parked.movement.actor={parkedAt,0,0};
+                parked.movement.reached5a0=7;parked.movement.reached5a1=9;
+                parked.movement.body.desired=parked.movement.body.start=std::uint16_t(parkedHeading);
+                parked.movement.body.rate=std::uint16_t(rot*256);
+                UnitDiscoveryActor discovery;discovery.owner=0;discovery.mission98=2;discovery.queuedA0=-1;discovery.queuedA4=255;
+                context.bindParked(parked,{},discovery,[](int off,int n){out('r','A',off,std::uint32_t(n));});
+            }
+            if(op=='A'||op=='R')context.enableAdmission({std::uint8_t(crusher),0,0,op=='R',{firstPadding,secondPadding}},query,
                 [](char kind,int a,int b,int c){out('a',kind,a,b,c);},
                 [](int off,int n){out('a','L',off,std::uint32_t(n));});
             auto& live=context.state;auto& movement=live.movement;
@@ -80,7 +91,15 @@ int main(int argc,char** argv){try{
             const int old=std::fegetround();const int modes[]={FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO};std::fesetround(modes[mode]);
             setActorRelativeHeight(movement.actor,0,416,services.advance.ground,actorStore);
             unlimboDriveRamp(live.ramps,[&]{(void)services.cell(movement.actor.position);return services.cell(movement.actor.position).ramp;},tick,7,rampStore);
+            if(op=='R'){
+                auto& p=*context.parked;
+                setActorRelativeHeight(p.state.movement.actor,0,416,p.services.advance.ground,[](int off,int n){out('r','A',off,std::uint32_t(n));});
+                unlimboDriveRamp(p.state.ramps,[&]{(void)p.services.cell(p.state.movement.actor.position);return p.services.cell(p.state.movement.actor.position).ramp;},tick,7,
+                    [](int off,int n){out('r','L',off+4,std::uint32_t(n));});
+                if(!parkedOrder)p.services.advance.ground.mark(1);
+            }
             services.advance.ground.mark(1);
+            if(op=='R'&&parkedOrder)context.parked->services.advance.ground.mark(1);
             for(int j=0;j<steps;++j){
                 const int now=signed32(std::uint32_t(tick)+std::uint32_t(j));
                 const bool result=context.process(*drive,speed,now,7,actorStore,rampStore);
@@ -92,7 +111,7 @@ int main(int argc,char** argv){try{
                     live.ramps.current,live.ramps.previous,live.ramps.start,live.ramps.padding,live.ramps.remaining,live.ramps.duration,
                     live.retryStart,live.retryPadding,live.retryRemaining);
                 for(int d:live.route)out(d);
-                if(op=='A')out('a','s',unsigned(live.preparation57a));
+                if(op=='A'||op=='R')out('a','s',unsigned(live.preparation57a));
                 DriveBodyInputs body;body.ramp=live.ramps;body.tick=now;body.type330=30.5;body.type338=24.25;
                 std::int32_t bodyKey=key,shadowKey=key;const auto facing=[&]{out('f');return movement.body.current(now);};
                 const auto keyStore=[](int n){out('k',std::uint32_t(n));};
@@ -117,6 +136,11 @@ int main(int argc,char** argv){try{
                 for(auto n:{std::uint32_t(c.input.tile),std::uint32_t(c.input.land),std::uint32_t(c.input.subTile),std::uint32_t(std::uint8_t(c.input.level)),std::uint32_t(c.input.slope),std::uint32_t(c.extraHeight),std::uint32_t(c.passability),std::uint32_t(m.head),std::uint32_t(m.alternateHead),o.ground,o.elevated})word(n);
             }
             out("map",digest(selected),digest(map->buffer4),digest(map->buffer10),membership.membership.actors.at(0).next,unsigned(membership.marking.needsRedraw),unsigned(membership.discovery.current373),unsigned(membership.discovery.other374),unsigned(membership.houses.houses.at(0).discovered13c),unsigned(membership.houses.houses.at(0).field5668),unsigned(membership.houses.houses.at(0).field5669));
+            if(op=='R'){
+                const auto& p=*context.parked;const auto& a=p.state.movement.actor;const auto& d=p.discovery;
+                out("parked",a.position.x,a.position.y,a.position.z,unsigned(a.marked74),membership.membership.actors.at(1).next,
+                    unsigned(p.marking.needsRedraw),unsigned(d.current373),unsigned(d.other374));
+            }
         }else throw std::invalid_argument("Unknown prepared Drive command");
         if(!in)throw std::invalid_argument("Incomplete prepared Drive command");in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing prepared Drive command");std::cout<<'\n';
     }

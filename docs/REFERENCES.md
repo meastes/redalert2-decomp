@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Shared parked ownership](OWNED_UNIT_RESIDENT_1006.md) follows pinned base Unit
+dispatch and existing membership/discovery/admission roots. The YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` ObjectClass NextObject/DiscoveredBy and
+CellClass AddContent/RemoveContent declarations are naming leads. Hypothesis:
+both actors must mutate the same original lists, House and occupation state.
+One-guest initial Mark and complete Process verify this bounded join; native
+cloning/observers are separate host ownership policies. License boundaries were
+rechecked: no YRpp license file found; retained recomp MIT excludes original/
+lifted content and retains stale The Movies wording. No upstream code/table/
+dependency was incorporated, and the parked extension is absent from the SDL demo.
+
 [Stationary Unit/Process recovery](GROUND_DRIVE_RESIDENT_PROCESS_1006.md) corrects
 the inspection hypothesis that ordinary result6 requires scatter: both exact base
 Process callers pass preparation flag1 and execute retry paths. Flag0 branches
