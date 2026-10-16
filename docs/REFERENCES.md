@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Unit discovery recovery](UNIT_DISCOVERY_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` MapClass visibility, ObjectClass
+DiscoveredBy, TechnoClass discovery fields and HouseClass control declarations.
+Hypothesis: actual map visibility and notification must join Unit membership.
+Base inspection/execution establishes the signed projection and ordered discovery/
+mission writes, including a distinct stock divisor chain. YR names remain leads.
+No YRpp license file found; retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439`
+license boundary rechecked, MIT for own tools/docs excluding lifted/original code,
+with stale The Movies wording. No upstream/header/generated/lifted code or table
+incorporated. Tag/recalculation effects and initial associations remain supplied.
+
 [Unit membership recovery](UNIT_MEMBERSHIP_1006.md) revisits pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88`, ObjectClass foundation/occupation/
 DiscoveredBy declarations, CellClass AddContent/RemoveContent and MapClass

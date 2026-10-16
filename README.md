@@ -8,6 +8,12 @@ Controls, direct routing/clearance, initial records and Mark/occupation effects
 remain host adapters; this is not full startup/frame parity. Only Apple Silicon
 macOS is tested. Complete base RA2, then YR, remain incomplete.
 
+[Unit visibility/discovery recovery](docs/UNIT_DISCOVERY_1006.md) now joins actual
+visibility, discovery notification and mission queuing into Mark/membership:
+560 fresh sequences / 3,376 calls, plus 884 child/initialization results and both
+replays. Occupied-Cell recalculation remains supplied; helpers stay unwired until
+the complete Process join. The playable terrain demo is unchanged.
+
 [Unit membership recovery](docs/UNIT_MEMBERSHIP_1006.md) joins complete Mark,
 map/Cell membership, stock foundation and occupation with actual shared floors:
 594 fresh sequences / 3,743 calls and both replays pass. Visibility/notification/

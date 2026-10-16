@@ -25,10 +25,17 @@ class UnitMembershipOracle(MapFloorHeightOracle):
   assert ACTOR<=p<ACTOR+0x4000 and (p-ACTOR)%0x1000==0,hex(p)
   return (p-ACTOR)//0x1000
  def cell(self,p):return CELLS.index(p)
+ def configure_membership(self):pass
+ def membership_writes(self):return []
+ def membership_inputs(self):return []
+ def membership_store(self,u,p,n,v):pass
+ def membership_result(self):pass
+ def membership_service(self,u,a,sp,ecx):return False
  def observe(self,u,a,n,ctx):
   if not self.active:return
   if a in RANGES and a not in self.floor_ranges:self.entries[hex(a)]+=1
   sp=u.reg_read(UC_X86_REG_ESP);ecx=u.reg_read(UC_X86_REG_ECX)
+  if self.membership_service(u,a,sp,ecx):return
   if a in SERVICES:
    self.service_counts[hex(a)]+=1;args=words(u,sp+4,1)
    if a==0x78298a:
@@ -70,11 +77,13 @@ class UnitMembershipOracle(MapFloorHeightOracle):
    self.put(p+0x5ac,TYPE);self.put(p+0x564,LOCO);self.put(p+0x1b4,HOUSE);self.u.mem_write(p+0x74,b'\0\0\0');self.u.mem_write(p+0x370,b'\0')
   self.put(TYPE,0x7ae328);self.u.mem_write(TYPE+0x205,bytes([tf]));self.put(TYPE+0x598,17);self.put(LOCO,0x7a04cc);self.put(HOUSE+0x30,0)
   self.put(0x83996c,TACTICAL);self.u.mem_write(TACTICAL+0xd7d,b'\0');self.put(MAP+0xc,2);self.u.mem_write(MAP+0x1154,b'\xff')
+  self.configure_membership()
   self.events=[]
   for root,mode,actor,cell,x,y,z,alt,eligible in rows:
    self.u.mem_write(ACTOR+0x88,packed([x,y,z]));self.u.mem_write(ACTOR+0x79,bytes([alt]));self.u.mem_write(ACTOR+0x5a0,bytes([eligible]));self.u.mem_write(INPUT,struct.pack('<hh',*((int(n/256)+32768)%65536-32768 for n in (x,y))))
    before=bytes(self.u.mem_read(CELL,0x10000));fb=bytes(self.u.mem_read(FALLBACK,0x148))
    def stores(u,access,p,n,v,ctx):
+    self.membership_store(u,p,n,v)
     for base,(_,width) in GLOBALS.items():
      if base<=p<base+width:assert p==base and n==width
     if p in GLOBALS:
@@ -99,7 +108,9 @@ class UnitMembershipOracle(MapFloorHeightOracle):
    if self.mutation&1:writes.extend([(ACTOR+0x88,12),(ACTOR+0x5a0,1)])
    slot=SLOTS+(72*512+51)*4
    if self.mutation&6:writes.append((slot,4))
+   writes.extend(self.membership_writes())
    inputs=[*RANGES.items(),*[(p,4) for p in DISPATCH],(0x40dc4c,23),*([(SLOTS,slot-SLOTS),(slot+4,SLOTS+0x100000-slot-4)] if self.mutation&6 else [(SLOTS,0x100000)]),(MAP+0x138,8),(0xad057c,4),(0xa3d298,4),(0xa35db4,4),(0x850c40,4),(0x83996c,4)]
+   inputs.extend(self.membership_inputs())
    if root<2:a,args,ecx=(0x473b30,0x473d20)[root],[ACTOR if actor==0 else 0,alt],CELLS[cell]
    elif root<4:a,args,ecx=(0x54ab70,0x54af70)[root-2],[INPUT,ACTOR if actor==0 else 0],MAP
    else:a,args,ecx=0x4c2e60,[mode],ACTOR
@@ -116,4 +127,5 @@ class UnitMembershipOracle(MapFloorHeightOracle):
    self.event('S',u.reg_read(UC_X86_REG_EAX)&255 if root==4 else -1,*u.mem_read(ACTOR+0x74,2),u.mem_read(TACTICAL+0xd7d,1)[0])
    for cp in CELLS:self.event(*[self.actor(v) for v in words(u,cp+0xe4,2)],*words(u,cp+0x124,2))
    self.event(*[self.actor(words(u,ACTOR+i*0x1000+0x30,1)[0]) for i in range(4)],hashlib.sha256(self.state()).hexdigest())
+   self.membership_result()
   return self.events
