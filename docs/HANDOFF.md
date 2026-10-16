@@ -1,3 +1,80 @@
+# Handoff — required Unit next-Cell warning early paths
+
+After `96b8e3a`, [UNIT_NEXT_CELL_1006.md](UNIT_NEXT_CELL_1006.md) verifies the
+required Unit+4B8 early paths with complete original root/map/coordinate/ability
+execution: **567 fresh scenarios / 613 calls**, normal and ASan/UBSan replays.
+The SDL-free helper is **unwired**. This is progress toward movement integration;
+full base RA2, then YR, remain incomplete. Keep the full-game goal active. No workers.
+
+Current proof is `private/map-depth-1006/unit-next-cell-v2/`. Six complete ranges
+enter: 300 inspected instructions / 132 distinct executed. Actual root calls 613,
+map lookups 1,011, coordinate getters 398, ability/promotion children 95 each;
+417 primary / 101 elevated low-five tests, 344 fallback stores and 613 full arena
+checks. Preserve target lookup/layer classification before Crusher+AF3, signed
+divide before word truncation, integer target signed-level+4, nonzero actor+79
+shortcut, actual unpromoted ability children and selected124/128 low-five masks.
+No warning, list or crushing child enters. No original instruction is modified;
+the void root's leftover EAX is not a compared return value.
+
+`sim/UnitNextCell` borrows `UnitAdmissionWorld`'s canonical Cell/slot/fallback/type
+identities. Initial actor location/bridge byte, unpromoted 0.0/type associations
+and Cell/map records remain supplied. Crusher warning0/list paths and selected
+nonzero low-five warning delivery are refused, not supplied successful services.
+Earlier lookups can already have changed fallback coordinates before refusal.
+Invalid resident pointer fixtures establish that the accepted early path never
+traverses either list; they do not establish occupied gameplay. Layer/bridge
+decision coverage does not promote bridge movement.
+
+v1 stays historical. v2 adds the transitive Targeting header to the source manifest
+and a native-header closure regression; all v1 command/result/label records match
+unchanged. Both builds, 840 Python tests, 62 normal / 61 sanitizer CTests pass.
+CMake registration has fresh admission-v4, movement-gate-v5 and terrain-map-v17
+proofs with both replays and unchanged earlier projections. All 13,515 selected
+Cells / 255 source slices remain equal. Other prior source/runner proof identities
+remain unchanged without original reexecution. The private closing audit records
+the exact inventory and source/privacy checks.
+
+The arm64 app remains byte-identical SHA256
+`fe2e9454e67853ad0713de01dc59d01d1ced90149147a778607ba694217ec7f5`.
+Actual SDL injected-event selection/right-click/G/stop/body/turret/membership,
+78-update crossing, 44-update ramp (29 tilted / one lag / 23 positive-height samples)
+and parked cliff (Z416/depth-52/153 visible/886 rejected) pass again. The new helper
+is not part of that runtime. OS pointer/keyboard input, original-game timing/
+whole-frame parity, independent acceptance and platforms beyond Apple Silicon
+macOS remain unverified. Do not repeat the earlier hanging computer-use attachment.
+The application still uses local development dependencies.
+
+Both private executables freshly rehash e6418111... / 4,485,392 bytes. Embedded 1.08,
+supplied 1.006 lineage and reported no-CD remain distinct; pristine authenticity
+unverified. The authorized Windows copy already existed. No new transfer/Windows
+action, source install/disc/outpost2 mutation, system/Xcode/DRM change, upstream/
+header/generated/lifted code, table or dependency incorporation, private data
+format or runtime executable-read expansion occurred. Pinned reference license
+boundaries were rechecked. No workers or publication.
+
+Next implement nonzero admission handling inside complete preparation/Process,
+including different first/second admission failure paths, first7's retained tails
+and two-step queue[22]=-1. Then join actual gates/admission/required next-Cell on
+the production mutable map and membership before runtime/occupied-route expansion
+and an SDL blocked-move/gate scenario. Preserve immutable renderer preparation,
+copy/preview isolation, Crusher+AF3 versus IsTrain+AA0 and existing historical
+domains. General pathfinding/combat/AI/economy/campaigns/multiplayer/audio/saves/YR
+remain later work. No new playable gate/collision capability is claimed.
+
+Try `./build.command`, `./test.command`, `./run.command --terrain-demo`. Select
+Rhino; G/right-click moves, Q/E body turn, A/D turret, S finishes the committed
+track then stops, R resets. Controls, direct routes/clearance and current runtime
+admission remain supplied. The recovery note provides fresh and replay commands.
+
+Timings in private `next-cell-*.json`: sanitizer build 21.378s; final Python 2.247s;
+test command 1.840s; sanitizer CTest 11.718s; SDL 2.866s; final next-Cell fresh CLI 1.319s,
+normal replay 0.390s, sanitizer replay 2.376s. The three refreshed proof triplets
+record individual command timings. Initial native build and total inherited
+research/delivery elapsed were not measured; overlapping checks cannot be summed
+as delivery wall time. The initial manifest omission was corrected by a fresh
+version, with no changed outputs or accepted mismatch. No new playtest repair;
+the existing duplicate static-library linker warning remains, no sanitizer diagnostic.
+
 # Handoff — result-bearing gates through complete ordinary Process
 
 After `b0ef401`, [GROUND_DRIVE_GATE_PROCESS_1006.md](GROUND_DRIVE_GATE_PROCESS_1006.md)
