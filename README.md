@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Admission on owned mutable Cells](docs/OWNED_UNIT_ADMISSION_1006.md) now joins
+the production map and live Unit membership effects: **228 fresh results / 17,960
+original Process ticks**, with normal/sanitizer replays. It preserves live
+occupation/list reads, ordered writes and independent clone storage. This new
+binding is not enabled in the demo yet; queue retention and input association
+still precede runtime adoption. The existing SDL terrain demo passes. The profile
+has one Unit and no other residents; playable gates/general collision remain open.
+
 [Admission through complete Process](docs/GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
 now matches **221 fresh original sequences / 13,708 ticks**, with normal and
 sanitizer replays. It joins actual gates, supported admission results and the

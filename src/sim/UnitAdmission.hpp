@@ -34,7 +34,7 @@ struct UnitAdmissionWorld {
 // retained unless the original writes them. Cells share one fallback identity.
 int unitTerrainAdmission(int target,int direction,int& level,std::uint8_t& elevated,
     int previous,UnitAdmissionWorld&);
-// Complete Unit admission in the overlay-free, movement-zone -1, loading=1,
+// Complete Unit admission in the overlay-free, UnitType+B94 restriction -1, loading=1,
 // unpromoted/count704=0 profile. Stable stationary Unit and ordinary/gate Building
 // residents, no team/passengers/special Building type flags, actual Drive leaves.
 // Numeric return codes are deliberately unnamed. Moving/combat/overlay branches

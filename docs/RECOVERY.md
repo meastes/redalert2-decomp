@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[OWNED_UNIT_ADMISSION_1006.md](OWNED_UNIT_ADMISSION_1006.md) joins actual
+gates/admission/next-Cell to complete Process and production owned map/membership:
+228 fresh results / 17,960 ticks and both replays. Live Mark/discovery/occupation/
+recalculation now share those decisions. Actual codes0/7 and gate true enter;
+resident/self-skip/result3/false-gate branches do not. UnitType+B94 is
+MovementRestrictedTo, not MovementZone; scoped original default/missing-key
+inspection/probing is distinct from full construction and the supplied profile.
+The new binding remains unwired. Queue retention, explicit unsupported-result
+handling and input-probe formalization precede runtime adoption and SDL acceptance.
+
 [GROUND_DRIVE_ADMISSION_PROCESS_1006.md](GROUND_DRIVE_ADMISSION_PROCESS_1006.md)
 joins actual gates/admission/required next-Cell through complete ordinary Process:
 221 fresh sequences / 13,708 ticks and both replays. All three admission callers

@@ -1,5 +1,20 @@
 # Red Alert 2 native reconstruction
 
+Read docs/OWNED_UNIT_ADMISSION_1006.md. Actual gates/admission/next-Cell now join
+complete Process and production owned mutable Mark/membership/discovery/occupation/
+recalculation: 228 fresh results / 17,960 ticks and both replays. Preserve immediate
+fallback forwarding, refreshed live lists/occupation, ordered Mark/preparation
+writes and independent clone owners/observers. Profile is one Unit with otherwise
+empty lists: actual results0/7 and gate true only; self-skip/resident/false-gate
+branches are not entered here. UnitType+B94 is MovementRestrictedTo, not
+MovementZone; -1 remains supplied. A scoped private missing-key/default probe
+yields -1 but is not standard native replay or full construction proof. New
+binding explicitly enabled only in its driver; demo remains legacy. Formalize
+the input probe and preserve all24 queue words across Simulation ticks before
+runtime/SDL blocked-move adoption; keep unsupported Advance outcomes explicit.
+Stationary gate residents still need shared list/recalculation associations.
+No workers, runtime executable-read expansion or whole-game/frame parity claim.
+
 Read docs/GROUND_DRIVE_ADMISSION_PROCESS_1006.md. Complete ordinary Process now
 joins actual gates, 0/3/7 preparation admission, zero-result Advance switch
 admission and required next-Cell on shared diagnostic Cells/fallback: 221 fresh

@@ -41,16 +41,17 @@ int main(int argc,char** argv){try{
             prepared=std::make_unique<prepared_fixture::Map>();prepared->prepare(in,render);
             map=std::make_shared<MutableUnitMap>(UnitMapSeed{prepared->cells,prepared->slots,prepared->fallback,prepared->floorState,prepared->membershipResident,prepared->buffer4,prepared->buffer10,prepared->width,prepared->height,prepared->levelHeight});
             if(map->levelHeight!=stock.levelHeight)throw std::invalid_argument("Prepared Drive requires stock height");
-        }else if(op=='M'){
+        }else if(op=='M'||op=='A'){
             if(!map)throw std::invalid_argument("Prepared Drive requires a prepared map");
             Coord at,destination;int heading=0,rot=0,speed=0,tick=0,steps=0,marked=0,effect=0,mode=0,present=0,key=0;
             in>>at.x>>at.y>>at.z>>destination.x>>destination.y>>destination.z>>heading>>rot>>speed>>tick>>steps>>marked>>effect>>mode>>present>>key;
             std::array<int,24> route;for(auto& d:route)in>>d;
             std::array<std::uint64_t,4> numeric;for(auto& n:numeric)in>>n;
+            int crusher=1;if(op=='A')in>>crusher;
             if(!in||heading<0||heading>65535||rot<1||rot>127||speed<0||speed>255||steps<1||steps>256||marked<0||marked>255||
-               marked!=0||effect!=1||mode<0||mode>3||present<0||present>1)throw std::invalid_argument("Prepared Drive command outside domain");
+               marked!=0||effect!=1||mode<0||mode>3||present<0||present>1||crusher<0||crusher>255)throw std::invalid_argument("Prepared Drive command outside domain");
             std::array<double,4> numbers;for(unsigned i=0;i<4;++i){numbers[i]=std::bit_cast<double>(numeric[i]);if(!std::isfinite(numbers[i]))throw std::invalid_argument("Nonfinite Drive numeric input");}
-            bool end=false;for(int d:route){if(d==-1)end=true;else if(end||d<0||d>7)throw std::invalid_argument("Invalid route");}if(route.back()!=-1)throw std::invalid_argument("Unterminated route");
+            bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&op!='A')||d<0||d>7)throw std::invalid_argument("Invalid route");}if(route.back()!=-1)throw std::invalid_argument("Unterminated route");
             GroundDriveProcessState state;auto& m=state.movement;
             m.actor={at,std::uint8_t(marked),0};m.reached5a0=7;m.reached5a1=9;
             m.body.desired=m.body.start=std::uint16_t(heading);m.body.rate=std::uint16_t(rot*256);
@@ -70,6 +71,9 @@ int main(int argc,char** argv){try{
             const auto query=[](char c,Coord p){out(c,p.x,p.y);if(c=='C'||c=='F')out(p.z);};
             const auto store=[](char kind,int id,int off,std::uint32_t value){out('w',kind,id,off,value);};
             TerrainUnitContext context(map,std::move(supplied),state,actorStore,store,query);
+            if(op=='A')context.enableAdmission({std::uint8_t(crusher),0,0},query,
+                [](char kind,int a,int b,int c){out('a',kind,a,b,c);},
+                [](int off,int n){out('a','L',off,std::uint32_t(n));});
             auto& live=context.state;auto& movement=live.movement;
             auto& membership=*context.unit;const auto& services=context.services;
             MapFloorHeightWorld world=membership.world();
@@ -79,7 +83,7 @@ int main(int argc,char** argv){try{
             services.advance.ground.mark(1);
             for(int j=0;j<steps;++j){
                 const int now=signed32(std::uint32_t(tick)+std::uint32_t(j));
-                const bool result=processOrdinaryGroundDrive(live,*drive,speed,now,7,services,actorStore,rampStore);
+                const bool result=context.process(*drive,speed,now,7,actorStore,rampStore);
                 out('S',result,movement.actor.position.x,movement.actor.position.y,movement.actor.position.z,movement.head.x,movement.head.y,movement.head.z,
                     movement.track,movement.index,movement.accumulator,movement.driving,unsigned(movement.actor.marked74),unsigned(movement.reached5a0),unsigned(movement.reached5a1),
                     movement.body.desired,movement.body.start,movement.body.timerStart,movement.body.duration,movement.body.rate,live.wasRotating,
@@ -88,6 +92,7 @@ int main(int argc,char** argv){try{
                     live.ramps.current,live.ramps.previous,live.ramps.start,live.ramps.padding,live.ramps.remaining,live.ramps.duration,
                     live.retryStart,live.retryPadding,live.retryRemaining);
                 for(int d:live.route)out(d);
+                if(op=='A')out('a','s',unsigned(live.preparation57a));
                 DriveBodyInputs body;body.ramp=live.ramps;body.tick=now;body.type330=30.5;body.type338=24.25;
                 std::int32_t bodyKey=key,shadowKey=key;const auto facing=[&]{out('f');return movement.body.current(now);};
                 const auto keyStore=[](int n){out('k',std::uint32_t(n));};

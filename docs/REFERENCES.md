@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Owned admission/membership](OWNED_UNIT_ADMISSION_1006.md) revisits pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88`, UnitTypeClass MovementRestrictedTo.
+Hypothesis: the old +B94 MovementZone label is incorrect. Exact base constructor/
+loader blocks and key establish MovementRestrictedTo; a separate private scoped
+original probe returns -1 through actual missing-key string/enum children. The
+production join still supplies that input and does not claim full type construction.
+No YR behavior or address is promoted to base facts. No YRpp license file found;
+retained recomp `eebcf725ef99f942a8f9a5e0437a8a6154d7d439` MIT text covers its
+authored tools/docs, excludes original/lifted code and retains stale The Movies
+wording. No upstream/header/generated/lifted code, table or dependency incorporated.
+
 [Admission/Process recovery](GROUND_DRIVE_ADMISSION_PROCESS_1006.md) tests the
 prior base-caller hypothesis with actual 0/3/7 preparation admission, actual gates,
 next-Cell and zero-result Advance admission. Base dispatch/instruction/execution

@@ -45,6 +45,7 @@ public:
     GroundDriveProcessServices bind(GroundDriveProcessServices,GroundDriveProcessState&,
         const GroundStateStore& actorStore={});
     MapFloorHeightWorld world();
+    const UnitMembershipCell& cellMembership(std::size_t index) const;
     // Host preview snapshot. Copy only logical values; callbacks and pointer
     // tables remain bound to the destination's independently owned map.
     void copyStateFrom(const PreparedUnitMembership&);

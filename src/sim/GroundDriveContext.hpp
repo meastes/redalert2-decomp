@@ -9,6 +9,10 @@ namespace ra2 {
 struct GroundDriveContext {
     GroundDriveProcessState state;
     GroundDriveProcessServices services;
+    virtual bool process(const DriveData& data,int speed,int tick,int padding,
+        const GroundStateStore& actorStore={},const GroundStateStore& rampStore={}){
+        return processOrdinaryGroundDrive(state,data,speed,tick,padding,services,actorStore,rampStore);
+    }
     virtual std::unique_ptr<GroundDriveContext> clone() const=0;
     virtual ~GroundDriveContext()=default;
 };
