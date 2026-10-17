@@ -1,5 +1,12 @@
 # Unit Scatter with actual world queries and Cell destinations
 
+Current optional-motion/view and reusable-harness refresh is
+`unit-scatter-world-v5`: all 477 commands, labels and outputs remain identical to
+v1, with all three replays. The later
+[Cell-to-Unit join](CELL_UNIT_SCATTER_WORLD_1006.md) supplies live motion only at
+admission queries. This parent proof retains its stationary initial residents.
+Current status and remaining runtime gates are in HANDOFF.
+
 `UnitScatterWorld.hpp` joins the complete ordinary, nonzero-point Unit Scatter
 parent to actual coordinate/layer/floor/map, permission, level, stationary
 admission, projection and Cell destination algorithms. It borrows movement,

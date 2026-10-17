@@ -4,7 +4,7 @@
 #include "assets/ScatterProjection.hpp"
 #include "sim/FootCoordinates.hpp"
 #include "sim/FootLayer.hpp"
-#include "sim/UnitAdmission.hpp"
+#include "sim/MovingUnitAdmission.hpp"
 #include "sim/UnitCellDestination.hpp"
 #include "sim/UnitScatter.hpp"
 #include <map>
@@ -30,6 +30,8 @@ struct UnitScatterWorldView {
     int& layerHeight;
     const MapPermissionShape& permission;
     std::span<const TerrainCellPoint> registry;
+    // Optional actual motion projection, refreshed only at the admission query.
+    std::function<const UnitAdmissionMotionWorld*()> admissionMotion={};
 };
 struct UnsupportedUnitScatter : std::invalid_argument {
     explicit UnsupportedUnitScatter(const char* why):std::invalid_argument(why){}
@@ -132,7 +134,9 @@ inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
     v.admission.gates.trace=[&](char k,int a){event('a',k,a);};
     s.admission=[&](CellView& cell,int direction,int level){
         const auto id=binding(cell.input).id;event('w','A',id,direction,level);
-        const int result=ordinaryUnitAdmission(v.mover,id,direction,level,-1,1,v.admission);
+        const auto* motion=v.admissionMotion?v.admissionMotion():nullptr;
+        const int result=motion?movingUnitAdmission(v.mover,id,direction,level,-1,1,v.admission,*motion):
+            ordinaryUnitAdmission(v.mover,id,direction,level,-1,1,v.admission);
         event('w','a',result);return result;
     };
     s.project=[&](Coord p){event('w','P',p.x,p.y,p.z);const auto q=scatterProjectedCell(p,words);event('w','p',q.x,q.y);return ScatterCellPoint{q.x,q.y};};

@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Cell-to-Unit Scatter](docs/CELL_UNIT_SCATTER_WORLD_1006.md) now joins complete
+resident dispatch to actual Unit Scatter/world queries and destinations on
+distinct actor records. Later admission sees earlier commands. Original proofs
+and native ownership checks are recorded in [HANDOFF](docs/HANDOFF.md). This
+separate unwired entry adds no runtime movement; Advance6/Process/owned-world/
+preview/SDL joins and their guards remain open.
+
 [Unit Scatter world queries and Cell destinations](docs/UNIT_SCATTER_WORLD_1006.md)
 now match 477 sequences / 708 complete Scatter calls plus 63 direct projection calls,
 with normal/sanitizer/uncached replays. Actual mission 7 Cell destinations retain

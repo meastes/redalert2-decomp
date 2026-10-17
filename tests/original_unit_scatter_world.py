@@ -18,12 +18,14 @@ def signed(v):return (v+0x80000000)%0x100000000-0x80000000
 def pack(*v):return struct.pack('<'+'I'*len(v),*[n&0xffffffff for n in v])
 def ptr(i,table):return table[i] if i!=-1 else 0
 class UnitScatterWorldOracle(PresentationOracle):
+ ranges=RANGES;tables=TABLES;inspection_verify=staticmethod(verify)
  def __init__(self,exe):
-  self.inspection=verify(exe.read_bytes());super().__init__(exe,allow_patched=True)
+  self.inspection=self.inspection_verify(exe.read_bytes());super().__init__(exe,allow_patched=True)
   self.u.mem_map(ARENA,SIZE);self.u.mem_map(SLOTS,0x100000);self.u.mem_map(0x3c7000,0x1000);self.u.mem_map(0x2800000,0x4000)
+  self.actor=ACTOR;self.drive=DRIVE
   self.active=False;self.counts=Counter();self.instructions=set();self.writes=Counter();self.pending=[];self.context='s'
   cs=Cs(CS_ARCH_X86,CS_MODE_32)
-  self.allowed={(i.address,i.size) for lo,size in RANGES.items() for i in cs.disasm(bytes(self.u.mem_read(lo,size)),lo)}
+  self.allowed={(i.address,i.size) for lo,size in self.ranges.items() for i in cs.disasm(bytes(self.u.mem_read(lo,size)),lo)}
   self.u.hook_add(UC_HOOK_CODE,self.code);self.u.hook_add(UC_HOOK_MEM_WRITE,self.store)
  def va(self,a):return a
  def word(self,p):return int.from_bytes(self.u.mem_read(p,4),'little')
@@ -56,11 +58,11 @@ class UnitScatterWorldOracle(PresentationOracle):
   if not self.active or a==STOP:return
   sp=u.reg_read(UC_X86_REG_ESP);self.returned(a,sp);arg=lambda i:self.word(sp+4+4*i);ecx=u.reg_read(UC_X86_REG_ECX)
   if a in (INC,DEC):
-   p=arg(0);assert p==DRIVE+0x14;value=(self.word(p)+(1 if a==INC else -1))&0xffffffff;assert 0<value<0x80000000
+   p=arg(0);assert p==self.drive+0x14;value=(self.word(p)+(1 if a==INC else -1))&0xffffffff;assert 0<value<0x80000000
    u.mem_write(p,pack(value));self.expected[p-ARENA:p-ARENA+4]=pack(value);self.emit('d','I',0,0,value) if self.context=='d' else self.emit('s','I',value);self.counts['atomic_inc' if a==INC else 'atomic_dec']+=1;self.ret(4,value);return
   assert (a,n) in self.allowed,('Uninspected joined Scatter instruction',hex(a))
   self.instructions.add(a)
-  if a in RANGES:self.counts[hex(a)]+=1
+  if a in self.ranges:self.counts[hex(a)]+=1
   if a==0x4706c0:self.counts['ramp.'+str(self.byte(ecx+0x11c))]+=1
   if a==0x4ca6f0:self.emit('w','Q',signed(arg(1)));self.enter('q',8,arg(0))
   elif a==0x4cc4b0:assert arg(0)==0;self.emit('w','Y');self.enter('y',4)
@@ -78,11 +80,11 @@ class UnitScatterWorldOracle(PresentationOracle):
   elif a==0x5502e0:raise AssertionError('Unjoined zero-point pathfinder entered')
   if self.context=='a':self.admission_code(a,ecx,arg);return
   if self.context=='d':self.destination_code(a,ecx,arg,sp);return
-  if a==0x594770:self.emit('s','M',signed(self.word(ACTOR+0xa0) if self.word(ACTOR+0x98)==0xffffffff else self.word(ACTOR+0x98)))
+  if a==0x594770:self.emit('s','M',signed(self.word(self.actor+0xa0) if self.word(self.actor+0x98)==0xffffffff else self.word(self.actor+0x98)))
   elif a==0x705020:self.emit('s','T')
   elif a==0x70733e:self.emit('s','G')
   elif a in (0x707375,0x7074f5):
-   off=9 if a==0x707375 else 7;control=u.reg_read(UC_X86_REG_EAX);raw=signed(self.word(ACTOR+0x98))
+   off=9 if a==0x707375 else 7;control=u.reg_read(UC_X86_REG_EAX);raw=signed(self.word(self.actor+0x98))
    assert control==((0xa403b0+(raw<<5))&0xffffffff);self.emit('s','H',raw,off,self.byte(control+off))
   elif a==0x707391:self.emit('s','F',u.reg_read(UC_X86_REG_EAX)&255)
   elif a==0x70a2d0:self.emit('s','K',1)
@@ -124,12 +126,12 @@ class UnitScatterWorldOracle(PresentationOracle):
  def destination_code(self,a,ecx,arg,sp):
   u=self.u;emit=lambda k,x=0,y=0,z=0:self.emit('d',k,x,y,z)
   if a==0x4c8030:self.current_target=arg(0);self.current_padding=self.padding;u.mem_write(sp-0x18,pack(self.padding))
-  elif a==0x594770:emit('M',0,0,signed(self.word(ACTOR+0xa0) if self.word(ACTOR+0x98)==0xffffffff else self.word(ACTOR+0x98)))
+  elif a==0x594770:emit('M',0,0,signed(self.word(self.actor+0xa0) if self.word(self.actor+0x98)==0xffffffff else self.word(self.actor+0x98)))
   elif a in (0x47cf80,0x70a2d0):emit('k',0,0,11 if a==0x47cf80 else 1)
   elif a==0x4a47f0:emit('G')
   elif a==0x4a4c40:emit('r')
   elif a in (0x49fca7,0x49fcf9,0x49fd03):emit('v',0,0,u.reg_read(UC_X86_REG_EAX)&255)
-  elif a==0x53d230:emit('P',0,0,self.byte(DRIVE+0x10))
+  elif a==0x53d230:emit('P',0,0,self.byte(self.drive+0x10))
   elif a==0x49fe30:emit('m',0,0,a)
   elif a in (0x49fe41,0x49fe54,0x49fe67,0x49fe76):emit('b',{0x49fe41:0x324,0x49fe54:0x328,0x49fe67:0x1bc,0x49fe76:0x1c0}[a],0,u.reg_read(UC_X86_REG_EAX)&255)
   elif a==0x4102ba:
@@ -157,21 +159,25 @@ class UnitScatterWorldOracle(PresentationOracle):
     elif a in (0x638926,0x638935):assert p==STATE+(4 if a==0x638926 else 8) and self.word(p)==250 and value==0
     else:raise AssertionError('Unexpected joined RNG store')
    elif a in (0x594ce4,0x594cea):
-    assert (p,n,value)==(ACTOR+(0xa0 if a==0x594ce4 else 0xa4),4 if a==0x594ce4 else 1,2 if a==0x594ce4 else 0)
-    self.emit('s','W',p-ACTOR,value)
+    assert (p,n,value)==(self.actor+(0xa0 if a==0x594ce4 else 0xa4),4 if a==0x594ce4 else 1,2 if a==0x594ce4 else 0)
+    self.emit('s','W',p-self.actor,value)
    elif self.context=='d':
     fields={0x705491:(0x190,1,0),0x70581c:(0x4d0,4,0xffffffff),0x4cde39:(0x488,4,0),0x4cde4e:(0x47c,4,0),0x4cde51:(0x485,1,0),0x4cde54:(0x480,4,0),0x4c8041:(0x490,4,0),0x4c8047:(0x494,4,self.current_target),0x4c8119:(0x598,1,0),0x4c81ca:(0x5a1,1,0),0x4c81ea:(0x558,4,self.action[5]&0xffffffff),0x4c81f0:(0x55c,4,self.current_padding&0xffffffff),0x4c81f3:(0x560,4,self.delay&0xffffffff),0x4c8207:(0x530,4,self.action[5]&0xffffffff),0x4c820a:(0x534,4,self.current_padding&0xffffffff),0x4c820d:(0x538,4,0)}
     if a in fields:
-     off,size,want=fields[a];assert (p,n,value)==(ACTOR+off,size,want),(hex(a),hex(p),value,want)
+     off,size,want=fields[a];assert (p,n,value)==(self.actor+off,size,want),(hex(a),hex(p),value,want)
      self.emit('d','a',off,n,self.tid(value) if off==0x494 else value)
     elif a in (0x49fe89,0x49fe8c,0x49fe8f):
-     off={0x49fe89:0x34,0x49fe8c:0x38,0x49fe8f:0x3c}[a];assert (p,n,value)==(DRIVE+off,4,self.observed_point[(off-0x34)//4]&0xffffffff);self.emit('d','d',off,n,value)
+     off={0x49fe89:0x34,0x49fe8c:0x38,0x49fe8f:0x3c}[a];assert (p,n,value)==(self.drive+off,4,self.observed_point[(off-0x34)//4]&0xffffffff);self.emit('d','d',off,n,value)
     else:raise AssertionError(('Unexpected joined destination store',hex(a),hex(p),n))
    else:raise AssertionError(('Unexpected joined arena store',hex(a),hex(p),n))
    self.expected[p-ARENA:p-ARENA+n]=value.to_bytes(n,'little')
   self.writes[hex(a)]+=1
+ def prepare_join(self,c):pass
+ def append_join_state(self,c):pass
+ def original_entry(self,c):
+  return (0x6a6a50,[STACK-0x1f00,POINT],MAP) if c["projection"] else (0x7072d0,[POINT,self.action[3],self.action[4]],ACTOR)
  def run(self,c):
-  u=self.u;u.mem_write(ARENA,b'\xa5'*SIZE);u.mem_write(SLOTS,bytes(0x100000));u.mem_write(FALLBACK,b'\xa5'*0x148);self.events=[];self.context='s';self.pending=[];self.delay=c['delay'];self.padding=c['padding']
+  u=self.u;u.mem_write(ARENA,b'\xa5'*SIZE);u.mem_write(SLOTS,bytes(0x100000));u.mem_write(FALLBACK,b'\xa5'*0x148);self.actor=ACTOR;self.drive=DRIVE;self.events=[];self.context='s';self.pending=[];self.delay=c['delay'];self.padding=c['padding']
   for p,(index,mask) in zip(HOUSES,((0,1),(1,2),(33,0))):self.put(p+0x30,index);self.put(p+0x5674,mask)
   self.put(WEAPON+0xa0,PROJECTILE)
   for i,row in enumerate(c['objects']):
@@ -211,11 +217,12 @@ class UnitScatterWorldOracle(PresentationOracle):
   u.mem_write(0x850bb8,b'\0');u.mem_write(0x850ba8,bytes(8));u.mem_write(0x850bd0,bytes(8));u.mem_write(PLANES,struct.pack('<100d',1.,*([0.]*99)))
   raw=c['objects'][0][4];control=0xa403b0+32*raw;u.mem_write(control+9,bytes([c['control9']]));u.mem_write(control+7,bytes([c['control7']]))
   self.put(0xa3d290,STATE-0x218);u.mem_write(STATE,bytes([c['disabled']])+b'\xa5'*3+struct.pack('<ii250I',c['next1'],c['next2'],*c['table']))
+  self.prepare_join(c)
   self.expected=bytearray(u.mem_read(ARENA,SIZE))
   for self.action in c['actions']:
    awayx,awayy,awayz,ignoreMission,ignoreDestination,tick=self.action;u.mem_write(POINT,pack(awayx,awayy,awayz));self.expected[POINT-ARENA:POINT-ARENA+12]=pack(awayx,awayy,awayz);self.put(0xa40d2c,tick);before=bytes(u.mem_read(FALLBACK,0x148));self.active=True
    try:
-    self.checked_call(0x6a6a50 if c['projection'] else 0x7072d0,[STACK-0x1f00,POINT] if c['projection'] else [POINT,ignoreMission,ignoreDestination],MAP if c['projection'] else ACTOR,writes=[(ARENA,SIZE),(0xa6eb14,4),(FALLBACK+0x24,4),(0x850bb8,1),(0x850ba8,8),(0x850bd0,8),(PLANES,800)],inputs=[*RANGES.items(),*TABLES.items(),(SLOTS,0x100000),(MAP+0xf0,24),(MAP+0x138,8),(0x8661cc,16),(0xa40774,4),(0x851a70,32),(0x850ea0,12*9*4),(0x852998,12),(0x865f20,12),(0xad04c0,12),(0xad0488,4),(0xad0588,4),(0x850c40,4),(0xa72f40,4),(control,32),(0xa3d290,4),(0xa40d2c,4),(0x839848,4),(0x2800000,0x4000)])
+    self.checked_call(*self.original_entry(c),writes=[(ARENA,SIZE),(0xa6eb14,4),(FALLBACK+0x24,4),(0x850bb8,1),(0x850ba8,8),(0x850bd0,8),(PLANES,800)],inputs=[*self.ranges.items(),*self.tables.items(),(SLOTS,0x100000),(MAP+0xf0,24),(MAP+0x138,8),(0x8661cc,16),(0xa40774,4),(0x851a70,32),(0x850ea0,12*9*4),(0x852998,12),(0x865f20,12),(0xad04c0,12),(0xad0488,4),(0xad0588,4),(0x850c40,4),(0xa72f40,4),(control,32),(0xa3d290,4),(0xa40d2c,4),(0x839848,4),(0x2800000,0x4000)])
     if c['projection']:self.returned(STOP,STACK+12)
    finally:self.active=False
    assert not self.pending and self.context=='s'
@@ -223,4 +230,5 @@ class UnitScatterWorldOracle(PresentationOracle):
    after=bytearray(u.mem_read(FALLBACK,0x148));after[0x24:0x28]=before[0x24:0x28];assert bytes(after)==before
   self.event('state',signed(self.word(ACTOR+0xa0)),self.byte(ACTOR+0xa4),self.word(0xa6eb14),self.word(DRIVE+0x14),self.byte(ACTOR+0x190),signed(self.word(ACTOR+0x490)),self.tid(self.word(ACTOR+0x494)),self.byte(ACTOR+0x598),self.byte(ACTOR+0x5a1),int(self.word(ACTOR+0x47c)!=0),signed(self.word(ACTOR+0x480)),signed(self.word(ACTOR+0x488)),self.byte(ACTOR+0x485),*self.coord(DRIVE+0x34),*struct.unpack('<24i',u.mem_read(ACTOR+0x4d0,96)),*self.coord(ACTOR+0x530),*self.coord(ACTOR+0x558),*self.cell(FALLBACK+0x24),self.byte(0x850bb8),*struct.unpack('<Q',u.mem_read(0x850ba8,8)),*struct.unpack('<Q',u.mem_read(0x850bd0,8)),*struct.unpack('<100Q',u.mem_read(PLANES,800)),signed(self.word(STATE+4)),signed(self.word(STATE+8)),*struct.unpack('<250I',u.mem_read(STATE+12,1000)))
   self.event('retained',*self.coord(ACTOR+0x88),*self.coord(DRIVE+0x40),signed(self.word(DRIVE+0x58)),signed(self.word(DRIVE+0x5c)),signed(self.word(DRIVE+0x4c)),self.byte(DRIVE+0x63),*struct.unpack('<Q',u.mem_read(DRIVE+0x50,8)))
+  self.append_join_state(c)
   return self.events

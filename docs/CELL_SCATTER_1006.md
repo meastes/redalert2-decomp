@@ -1,5 +1,11 @@
 # Cell resident snapshot and Scatter dispatch
 
+Current structural-view refresh is `cell-scatter-v5`: all 998 original commands,
+labels and outputs remain identical to v1, with all three replays. The later
+[Cell-to-Unit join](CELL_UNIT_SCATTER_WORLD_1006.md) executes actual Unit Scatter
+separately; the supplied member boundary described below belongs to this parent
+proof. Current status and remaining runtime gates are in HANDOFF.
+
 `scatterCellResidents` recovers the complete Cell snapshot/dispatch root and
 its Techno cast, promotion predicates, ability3 and Unit/Building type children.
 It is **unwired**. Member Scatter, vector growth and heap disposal remain named
