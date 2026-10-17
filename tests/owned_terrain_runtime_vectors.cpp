@@ -17,6 +17,7 @@
 #include "platform/OwnedUnitWorld.hpp"
 #include "platform/OwnedTerrainRuntime.hpp"
 #include "owned_preview_checks.hpp"
+#include "owned_advance_preview_checks.hpp"
 #include <algorithm>
 #include "platform/TerrainUnitContext.hpp"
 #include "assets/Archive.hpp"
@@ -40,7 +41,8 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 }
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
-    const bool twoProcesses=argc==10&&std::string_view(argv[9])=="--two-processes";
+    const bool advanceAdmission=argc==11&&std::string_view(argv[10])=="--advance-admission";
+    const bool twoProcesses=(argc==10||advanceAdmission)&&std::string_view(argv[9])=="--two-processes";
     if(!twoProcesses)return 2;
     const auto driveData=twoProcesses?readDriveData(readFile(argv[8]),readFile(argv[6])):readDriveData(readFile(argv[8]));
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
@@ -57,13 +59,14 @@ int main(int argc,char** argv){try{
     const auto quaternions=voxelRampQuaternions(data,light,stock.axisTilt,stock.diagonalTilt);
     struct Actor {Coord at;std::uint16_t body=0,turret=0,pitch=0;DriveBodyInputs pose;UnitVoxelActorStage stage;bool ready=false;};
     std::array<Actor,2> actors;SharedUnitVoxelStage state;UnitVoxelWorldTypeIndexes type;
-    const OwnedUnitProcessesInputs ownershipInputs{5,1,0,0,8,
+    OwnedUnitProcessesInputs ownershipInputs{5,1,0,0,8,
         std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{19,-23},31},OwnedUnitProcessActorInputs{{-29,37},-41}}};
+    if(advanceAdmission)ownershipInputs.advancePolicy=OwnedUnitAdvancePolicy::ordinaryAdmission;
     int identityGuards=0,warmCloneGuards=0,refusalCloneGuards=0,unknownActorGuards=0;
     std::unique_ptr<OwnedTerrainRuntime> runtime;OwnedUnitWorld* world=nullptr;
     int pm=0,seed=0;bool reset=false;std::unique_ptr<prepared_fixture::Map> map;
     constexpr int w=160,h=144;std::vector<std::uint16_t> colors(w*h),depth(w*h),alpha(w*h);std::vector<Palette16> palettes(53);
-    std::shared_ptr<MutableUnitMap> owned;std::unique_ptr<TerrainUnitContext> initialContext;TerrainUnitContext* context=nullptr;bool drawing=false;std::function<void(MapInputPosition)> fallbackObserver;int tick=0,speed=0;
+    std::shared_ptr<MutableUnitMap> owned;std::unique_ptr<TerrainUnitContext> initialContext;TerrainUnitContext* context=nullptr;bool drawing=false;std::function<void(MapInputPosition)> fallbackObserver;int tick=0,speed=0;bool initialSeeded=false,scheduled=false;
     const auto snapshot=[&]{
         auto& m=*context->unit;
         for(int id:{0,1}){
@@ -114,6 +117,7 @@ int main(int argc,char** argv){try{
             for(unsigned row=0;row<53;++row)for(unsigned i=0;i<256;++i)palettes[row][i]=std::uint16_t(unsigned(seed)*257+row*599+i*131);
             out("reset");
         }else if(op=='I'){
+            initialSeeded=scheduled=false;
             if(!map||!reset||context)throw std::invalid_argument("Prepared reset required");
             Coord at,dest,parkedAt;int heading,rot,start,steps,marked,effect,mode,present,key,crusher,parkedHeading,first,second,order;
             input>>at.x>>at.y>>at.z>>dest.x>>dest.y>>dest.z>>heading>>rot>>speed>>start>>steps>>marked>>effect>>mode>>present>>key;
@@ -205,6 +209,13 @@ int main(int argc,char** argv){try{
                 throw std::invalid_argument("Invalid owned actor1 route/timer input");
             a=next;
             for(int id:{0,1})world->actor(id).wait={0,0,0};
+        }else if(op=='K'){
+            int id=-1,driving=-1;Coord head;int track=-1,index=-1,credit=0;
+            input>>id>>head.x>>head.y>>head.z>>track>>index>>credit>>driving;
+            if(!advanceAdmission||!world||initialSeeded||scheduled||!input||(id!=0&&id!=1)||track<0||track>=64||index<0||index>=128||driving<0||driving>1)
+                throw std::invalid_argument("Invalid explicit initial Advance curve");
+            auto& movement=world->actor(id).state.movement;
+            movement.head=head;movement.track=track;movement.index=index;movement.accumulator=credit;movement.driving=driving!=0;initialSeeded=true;
         }else if(op=='H'){
             input>>tick;if(!world||!input)throw std::invalid_argument("Scheduled initialization required");
             std::array<OwnedUnitWorldCall,2> calls;
@@ -218,14 +229,18 @@ int main(int argc,char** argv){try{
             call.failedRoute=[id](int option){out("o",'B',id,option);};
             call.decision=[id](char kind,int result){out("o",kind,id,result);};
             }
-            out("phase0");
+            scheduled=true;out("phase0");
             if(runtime->tick()!=tick-1)throw std::invalid_argument("Runtime proof requires consecutive scheduled ticks");
             runtime->step(calls,
                 [](int id,bool result){out("o",'R',id,int(result));out(id?"finish":"phase1");});
         }else if(op=='X'){
             int mode=0;input>>mode;if(!world||!input)throw std::invalid_argument("Preview initialization required");
-            owned_check::previewChecks(*world,*driveData,light,tick,speed,mode,[&]{
+            const auto rendererSnapshot=[&]{
                 std::ostringstream capture;
+                capture<<static_cast<const void*>(state.image.pixels.data())<<' '
+                    <<static_cast<const void*>(state.pool.bytes.data())<<' '
+                    <<static_cast<const void*>(colors.data())<<' '<<static_cast<const void*>(depth.data())<<' '
+                    <<static_cast<const void*>(alpha.data())<<' ';
                 capture<<int(actors[0].stage.staging)<<' '<<int(actors[1].stage.staging)<<' '
                     <<state.stagingSurface<<' '<<state.image.dirty.x<<' '<<state.image.dirty.y<<' '
                     <<state.image.dirty.width<<' '<<state.image.dirty.height<<' '<<digest(state.image.pixels)<<' '
@@ -237,7 +252,9 @@ int main(int argc,char** argv){try{
                     for(auto key:index->keys())capture<<' '<<key<<' '<<diagnostic.find(key).value();
                 }
                 return capture.str();
-            });
+            };
+            if(advanceAdmission)owned_advance_preview::check(*world,*driveData,tick,speed,mode,rendererSnapshot);
+            else owned_check::previewChecks(*world,*driveData,light,tick,speed,mode,rendererSnapshot);
         }else if(op=='M'){
             int id=-1,count=0;Coord destination;input>>id>>tick>>destination.x>>destination.y>>destination.z>>count;
             if(!world||!input||count<1||count>23)throw std::invalid_argument("Invalid owned route command");

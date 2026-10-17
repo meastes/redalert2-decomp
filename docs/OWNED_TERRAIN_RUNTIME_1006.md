@@ -6,6 +6,13 @@ has one commandable mover and an inspection-only parked tank. Base RA2 and Yuri'
 Revenge remain incomplete. Current receipts, counts and acceptance status belong
 in the opening [HANDOFF.md](HANDOFF.md).
 
+The subsequent [ordinary Advance command/preview integration](OWNED_ADVANCE_RUNTIME_1006.md)
+explicitly enables 0/2/7 in the bounded SDL factory and reset path, after genuine
+original commands/finalization, full preview isolation and actual SDL acceptance.
+The optional factory argument and low-level inputs retain guarded defaults.
+Earlier 6/7 guard descriptions below retain their checkpoint scope; Advance6 and
+scatter still refuse. There is no new movement kernel or mirrored state.
+
 ## Ownership and runtime boundary
 
 `OwnedTerrainRuntime.hpp` owns one stable `OwnedUnitWorld`, an explicit tick,
@@ -30,7 +37,7 @@ See [OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md).
 Both actors' named services and speeds are validated before advancing the live
 tick. Reentry is refused. Unrelated live faults propagate and release the guard;
 partially executed live steps are not rolled back. Tick addition preserves signed32
-wrapping. Preview domain/admission refusals stay typed; unsupported Advance6/7
+wrapping. Preview domain/admission refusals stay typed; unsupported Advance6
 aftermath, scatter, nonzero57A/sound and earlier excluded paths remain refusals.
 Callbacks and observers must obey the existing explicit-owner/pure-numeric
 contracts. Arbitrary external side effects are not transactional.
