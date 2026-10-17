@@ -120,4 +120,14 @@ bool processMovingResidentOrdinaryGroundDrive(GroundDriveProcessState&,const Dri
     const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
     GroundDriveMovingWaitState&,const GroundDriveMovingWaitServices&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+// Separate complete Process join for actual Advance0/2/7. Result7 continues
+// the committed track through the unsigned default branch; preparation retains
+// the moving-resident wait/retry behavior above. Other Advance results/scatter
+// remain refused. Shared owned-world/runtime adoption is a separate gate.
+bool processAdvanceAdmittedOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
+    GroundDriveMovingWaitState&,const GroundDriveMovingWaitServices&,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }

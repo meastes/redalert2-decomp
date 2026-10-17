@@ -16,6 +16,7 @@ SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveProcess.hpp'
  'src/assets/Bytes.hpp','src/assets/MapCoordinateCell.hpp','src/assets/MapCoordinateCell.cpp',
  'src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp','src/assets/RenderData.hpp','src/assets/RenderData.cpp','src/render/Lighting.hpp','src/render/Lighting.cpp')))
 SOURCES=tuple(dict.fromkeys((*SOURCES,'tests/GroundDriveGateVectors.hpp',
+ 'src/sim/GroundDriveAdvanceAdmission.hpp',
  'src/sim/MovementGate.hpp','src/sim/MovementGate.cpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp',
  'tests/GroundDriveAdmissionVectors.hpp','tests/GroundDriveMovingResidentVectors.hpp','src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp','src/sim/MovingUnitAdmission.hpp','src/sim/MovingUnitAdmission.cpp',
  'src/sim/UnitNextCell.hpp','src/sim/UnitNextCell.cpp','src/sim/Targeting.hpp')))

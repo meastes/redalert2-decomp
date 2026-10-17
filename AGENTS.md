@@ -60,14 +60,16 @@ note for unrelated work.
 
 ## Active ownership contract
 
-- Read `docs/ADVANCE_ADMISSION_1006.md`. A separate unwired adapter reuses the
-  complete Advance kernel with actual0/2/7 admission. Result7 takes the unsigned
-  default continuation; result6 enters different resident effects. Preserve
-  repeated current-Cell queries, signed divide before word truncation, immediate
-  fallback identity and placement/admission/index order. Advance-only proof is
-  not Process proof. Complete Process/shared-world/preview/drawing and SDL joins
-  still precede widening the live runtime's Advance7 guard. Keep all other
-  unsupported results and current playable two-tank acceptance intact.
+- Read `docs/PROCESS_ADVANCE_ADMISSION_1006.md` and
+  `docs/ADVANCE_ADMISSION_1006.md`. A separate opt-in complete Process entry reuses
+  the shared kernel with actual Advance0/2/7. All three Process callers and
+  nonzero-speed head-on7 now have original proof; this is not production world
+  adoption. Result7 takes the unsigned default continuation, distinct from6.
+  Preserve repeated current-Cell queries, signed division before word truncation,
+  immediate fallback identity, retained queues and ordered placement/admission/
+  index stores. Genuine shared-world/two-Process/drawing, warm discarded preview
+  isolation and actual SDL acceptance still precede widening the live Advance7
+  guard. Preserve the current playable two-tank baseline and all other refusals.
 
 
 - Read `docs/OWNED_TERRAIN_RUNTIME_1006.md`. The opt-in `--owned-demo` now owns
