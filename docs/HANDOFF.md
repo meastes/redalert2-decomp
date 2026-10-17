@@ -1,5 +1,42 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Approved execution-contract revision — adopted 2026-10-17
+
+The user approved the audit thread's concrete workflow revision. Current
+`AGENTS.md` supersedes older checkpoint-specific per-layer completion ceremonies,
+whole-inventory refreshes and mandatory full-journey preview acceptance. The
+previous standing contract is preserved verbatim in
+[AGENTS_CONTRACT_20261017_ARCHIVE.md](AGENTS_CONTRACT_20261017_ARCHIVE.md), including
+pending recovery requirements. Historical receipt scopes remain unchanged.
+
+Develop the occupied-area encounter on the application's actual mutable owners.
+Reuse original expectations when executable/oracle/input/environment provenance
+matches (including native-produced inputs), rebuild/run current affected native
+comparisons, and explicitly select supported reuse in normal commands. Scope
+proof guards to actual dependencies or use a recorded immutable snapshot; do not
+freeze unrelated edits. Use focused checks during development and broad current-
+native regression/relevant SDL acceptance at actual capability integration.
+
+Normal command acceptance will use bounded domain/command validation and a
+bounded transaction where needed, then faithful tick execution. Eventual arrival
+is not an admission requirement. Full cloned simulation remains useful for
+selected tests/diagnostics. Preserve rejection without partial mutation,
+unsupported-state diagnostics, lifetime safety and necessary protection.
+Routing/scheduling remain supplied. Fidelity, private data and single-owner
+boundaries are unchanged; no workers, Windows actions or runtime-read expansion.
+
+**Policy adoption is implemented; code changes below are still pending.**
+The current application still uses its old copied admission binding and full-
+journey preview. Source-wide `run_evidence.py` guards and the new Process driver's
+lack of whole-generation reuse are also unchanged at this policy checkpoint.
+Four original-observer files have local work in progress to make root actor/Drive
+identities explicit; no proof is running and no new evidence is claimed for them.
+Next integrate production owners/interaction and make only the needed reuse,
+guard and command-boundary changes. Do not perform another broad methodology
+assessment or regenerate unchanged matrices to finalize this internal step.
+
+## Delivered implementation and retained evidence
+
 The active capability remains the bounded **two-tank occupied-area encounter**:
 order one tank into the other's area, execute original nearby displacement,
 actually move both tanks and continue independent commands and complete draws
