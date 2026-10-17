@@ -62,6 +62,22 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/PROCESS_TERMINAL_SCATTER_1006.md`. A separate complete ordinary
+  Process joins actual idle/preparation/result-bearing Advance/Cell/Unit/nearby/
+  destination children through the single Process/preparation kernel. Preserve
+  caller0 AL early return versus ignored AL at callers1/2 and late on-map reads,
+  repeated target-kind queries, actual actor530/558 timer words, Drive60/61/64
+  flags, ordered percentage dwords and all queue tails. Healthy400/400, threshold
+  .5 and each Advance's uninitialized frame bytes remain supplied; do not claim
+  dead-stack propagation. Named effects and initial associations remain supplied.
+  Complete Process proof is actor0; actor1 receives actual Scatter/destination
+  calls only. Complete Process1/production coupling is not yet verified.
+  Runtime Scatter/6 stays refused. Production must bind actual mutable Cell/Unit
+  owners; `OwnedUnitProcesses::refresh` admission copies are not those owners.
+  Production ownership/full discarded previews/warm drawing/actual SDL displacement
+  remain next. HANDOFF records proof/closure; older entries retain their scopes.
+  No workers or runtime executable-read expansion.
+
 - Read `docs/GROUND_DRIVE_IDLE_TARGET_1006.md`. The separate inactive-track
   Process interior precedes rotation: actual actor signed /256/word truncation
   compares direct target Cell words, with conditional Y read. Preserve raw
