@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Terminal Cell targets and return flow](ADVANCE_TERMINAL_1006.md) follows exact
+base4A2166 and actual Cell410290 versus Foot4CA6F0 dispatch, signed height check,
+target clears and mission getter. Existing recovered portable coordinate/floor/
+getter code is reused. No upstream source/header/generated/lifted output, data or
+dependency is incorporated. Mission414/postCell490 effects remain supplied;
+external names and test return values establish no original mission behavior.
+
 [Complete Advance through nearby Scatter](ADVANCE_NEARBY_SCATTER_1006.md) follows
 exact base4A1000, its word-sized scratch producer, actual direction initializer,
 admission0/2/6/7 and original Cell/Unit/nearby/destination children. Existing readable

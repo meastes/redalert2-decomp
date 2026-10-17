@@ -1,3 +1,103 @@
+# Handoff — terminal Cell-target checks, clears and return flow
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, using
+ordinary Advance0/2/7. A **separate unwired terminal interior entry** now joins
+actual target Cell coordinates/floor, actor Cell words, distinct Foot/Drive/
+registry coordinates, wrapped strict height comparison, target/queue clears and
+result-bearing returns. **Notification174, mission414 and postCell490 effects
+remain named supplied services.** This does not enable targets in complete
+Advance: its existing guard, single movement kernel and runtime Scatter/Advance6
+refusal remain unchanged. Complete Advance/Process/production-world/preview/
+drawing/SDL joins remain open. Base RA2 first, then YR remain incomplete/active.
+Read [ADVANCE_TERMINAL_1006.md](ADVANCE_TERMINAL_1006.md).
+
+Fresh exact-original/native evidence matches **202 terminal blocks**, including
+196 target Cell/floor/actor-Cell queries,187 Foot coordinate queries,156 accepted
+height checks and149 actual target/queue clears/mission getters. Actual returns
+are21 AL1/181 AL0;180 paths store the residual and one AL0 skips it after a
+diagnostic post-service on-map change. Six mission414 effects are supplied, not
+actual mission execution.630 distinct original instructions execute. Canonical:
+`private/map-depth-1006/advance-terminal-v1/`.
+
+Preserve target virtual4C=410290 versus actor virtual4C=4CA6F0. Foot registry or
+Drive **head+40** coordinates can differ from actor location; Drive destination
+**+3C** is read after that independent query for wrapped Z subtraction/absolute
+and signed strict `<2*8529D0`. The earlier inspection note's generic actor-wrapper
+description was too broad. Preserve destination34/38/3C clear, repeated head/
+byte63 stores in their own order, notify before live eligibility flags, actual
+490 then494 then queue-head clear, current-or-queued mission getter, nonzero
+service-byte returns and post-service on-map re-read. All23 queue tails remain.
+The legacy void Advance entry cannot yet consume these result-bearing returns.
+
+All target ramps0..20, signed Cell boundaries, INT_MIN/wrapped height/threshold,
+registry/head selection, raw nonzero effect returns, flag mutations, residuals
+and four native FP modes are covered. Nonzero initial head and service mutations
+are diagnostic boundary inputs, not original-game observations or proof of the
+preceding placement state. Entry registers/frame, track=-1/index=0/head/residual,
+actor/Drive/Cell/registry associations, floor template and divisor are supplied.
+Stock divisor104 retains its earlier distinct Drive initializer proof; this
+suite's extra divisor values are diagnostics, not stock startup recovery.
+
+The original interior entry runs unchanged through its actual epilogue/ret4 and
+actual coordinate/floor/clear/getter children. It audits declared writes, complete
+owner arenas, unrelated stack, supplied saved registers, code/tables/input globals
+and compares selected ordered stores/query/service streams, return/queues/flags
+and complete final floor state. This is not complete-parent/prologue ABI proof,
+every native store, FP exception flags, original mission implementations, startup,
+original-game UI observation, independent acceptance, frame or whole-game fidelity.
+Missing entered services/non-Cell targets/resumed positive tracks are refused;
+prefix effects remain committed. No rollback claim or new SDL acceptance.
+
+Normal/ASan+UBSan/uncached guarded replays pass. **1,079 Python tests,10 focused
+native checks per mode, both standalone CTests,67 normal/66 sanitizer legacy
+CTests, app build and `./test.command` pass.** The198-record closing inventory
+preserves all196 previous source/runner/expectation/receipt identities unchanged
+and adds two replay records; no parent refresh. Never rerun closed finalizers or
+rewrite receipts. The app remains byte-identical:
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Only Apple Silicon macOS is tested. Local verification is not independent acceptance.
+
+Original generation/comparison took0.677s/0.027s; guarded fresh/normal/sanitizer/
+uncached invocations took1.375s/0.365s/0.424s/0.578s. These are verification costs,
+not game performance. Full manual review/repair time was unmeasured. One initial
+CTest command named a nonexistent sanitizer directory; its failure log remains,
+and the actual `build/sanitize` suite passed. Frozen sources, read-only preflight,
+one-shot closure and delivery/next work:
+`private/map-depth-1006/advance-terminal-candidate/`.
+
+The private executable remains4,485,392 bytes/SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance stay distinct;
+pristine authenticity remains unverified. Existing local data made the authorized
+Windows copy unnecessary; no transfer occurred. No new upstream code/header/
+generated/lifted output, extracted data/dependency or runtime executable read.
+Originals/research/evidence/binaries stay ignored/unshipped. Installations/discs/
+Outpost2 stay read-only. No workers, Windows actions/transfers, downloads,
+publication, system/Xcode/DRM changes or push. Unicorn stays research/test-only.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/advance-terminal --output-on-failure
+build/advance-terminal/advance-terminal-vectors --guards
+```
+
+Next join this result-bearing terminal continuation to complete Advance using
+the same movement kernel, preserving all173 old commands/labels/output projections
+in fresh affected-family evidence at new paths. Keep actual mission414/postCell490
+recovery versus supplied effects explicit. Then complete Process on the same
+actors/Drives/map -> production mutable membership -> discarded full scheduled
+previews/warm drawing isolation -> actual SDL displacement before runtime6/Scatter.
+General routes/combat/economy/AI/campaigns/multiplayer/audio/original saves/YR and
+the full-game goal remain incomplete/active.
+
+## Previous checkpoint — complete Advance through nearby dispatch
+
 # Handoff — complete ordinary Advance joins Cell/Unit nearby dispatch
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, with

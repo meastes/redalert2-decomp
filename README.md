@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Advance terminal targets and returns](docs/ADVANCE_TERMINAL_1006.md) now have a
+separate original/native proof:202 terminal blocks with actual Cell/Foot/Drive
+coordinates, height checks and target/queue clears. Mission effects and entry
+associations remain supplied. This is unwired; complete Advance retains its
+nonnull-target refusal and the playable two-Rhino demo is unchanged. Current
+evidence, remaining joins and commands are in [HANDOFF](docs/HANDOFF.md).
+
 [Complete ordinary Advance through nearby Scatter](docs/ADVANCE_NEARBY_SCATTER_1006.md)
 now joins actual admission0/2/6/7 and Cell/Unit destinations on shared diagnostic
 records. The original function entry, scratch producer and continuation are tested;

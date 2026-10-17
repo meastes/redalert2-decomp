@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+`GroundDriveTerminal.hpp` reconstructs the result-bearing terminal continuation
+without duplicating movement. `AdvanceTerminalWorld.hpp` borrows actual target
+Cells, Unit/Drive, registry and floor cache, binding actual coordinate algorithms
+without queries at binding. It preserves separate target Cell/actor Cell/Foot
+queries, late destination Z and flag reads, ordered clears and AL returns. Named
+notification/mission effects remain supplied. This separate interior entry is
+unwired; the legacy complete Advance kernel and target guard are unchanged. See
+[ADVANCE_TERMINAL_1006.md](ADVANCE_TERMINAL_1006.md).
+
 `AdvanceNearbyScatterWorld.hpp` joins complete ordinary Advance to actual
 admission0/2/6/7 and existing Cell/Unit/nearby destinations. It reuses the movement
 kernel, borrows one explicit actor/Drive/map owner and retains the caller's queue

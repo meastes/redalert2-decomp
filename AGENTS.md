@@ -60,6 +60,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/ADVANCE_TERMINAL_1006.md`. A separate unwired terminal interior
+  entry joins actual Cell target/floor, actor Cell words and distinct Foot
+  registry/Drive-head coordinates, strict wrapped height check, ordered target/
+  queue clears, mission getter and result-bearing returns. Notification174,
+  mission414 and postCell490 effects, entry context/associations/divisor remain
+  supplied. Preserve late destination Z, duplicate byte63 stores, all queue tails
+  and post-service flag reads. Complete Advance still refuses nonnull terminal
+  targets; do not silently enable it. Result-bearing kernel join and fresh old
+  projections precede Process/production world/preview/drawing/SDL displacement.
+  Current proof/198-record closure are in HANDOFF. No workers or runtime reads.
+
 - Read `docs/ADVANCE_NEARBY_SCATTER_1006.md`. A separate complete ordinary Advance
   now joins actual admission0/2/6/7 to the same Cell/Unit/nearby/destination tree.
   Reuse the single movement kernel. Produce the scratch low word before movement;
