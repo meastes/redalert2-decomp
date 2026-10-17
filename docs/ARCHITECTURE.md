@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+`AdvanceNearbyScatterWorld.hpp` joins complete ordinary Advance to actual
+admission0/2/6/7 and existing Cell/Unit/nearby destinations. It reuses the movement
+kernel, borrows one explicit actor/Drive/map owner and retains the caller's queue
+value across child commands. Advance produces the scratch low word; incoming
+high16 bits and initial records remain supplied. Nonnull terminal target handling
+remains refused. This entry is unwired; complete Process and production preview/
+drawing/SDL acceptance remain next. See
+[ADVANCE_NEARBY_SCATTER_1006.md](ADVANCE_NEARBY_SCATTER_1006.md). Older entries below
+retain their checkpoint scopes; the opening handoff identifies current delivery.
+
 `AdvanceCellScatterWorld.hpp` composes the isolated result6 dispatch block with
 actual borrowed map/Cell/Unit/nearby destination owners. Candidate flags and signed
 height checks precede a separate late head+40 lookup; only the scratch low byte is

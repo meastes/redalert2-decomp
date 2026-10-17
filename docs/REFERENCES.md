@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Complete Advance through nearby Scatter](ADVANCE_NEARBY_SCATTER_1006.md) follows
+exact base4A1000, its word-sized scratch producer, actual direction initializer,
+admission0/2/6/7 and original Cell/Unit/nearby/destination children. Existing readable
+portable algorithms are composed without copying lifted/generated code or adding
+upstream source, headers, extracted tables or dependencies. YR/recomp material does
+not establish base behavior or enlarge this bounded caller proof. The following
+entries retain their earlier scopes.
+
 [Advance result6 dispatch](ADVANCE_CELL_SCATTER_1006.md) follows the exact base
 4A1F05..4A1F8D block and actual Cell/Unit children. The separately executed Drive
 numeric chain supplies 8529D0=104, independently of Cell/shadow storage. Existing
