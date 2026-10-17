@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+`NearbyLocationMap.hpp` joins the generic `NearbyLocationPolicy.hpp` consumer to
+actual direct permission, rectangle/Cell admission and projection. It borrows one
+map/fallback plus live Cell/occupation/overlay/type/speed and geometry/frame fields.
+The legacy facade forwards to the same policy. This remains unwired; see
+[NEARBY_LOCATION_MAP_1006.md](NEARBY_LOCATION_MAP_1006.md).
+
 `assets/NearbyCellAdmission.hpp` borrows actual map, occupation and overlay fields
 for complete rectangle/Cell admission and direct-Cell permission. Overlay/type and
 land-speed tables are borrowed; non-default zone resolution remains a named
