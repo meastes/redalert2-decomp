@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+`UnitDestination.hpp` adds an unwired ordinary Unit/Foot Cell destination
+dependency. A reference view borrows actual movement/mission/lifetime records;
+extra target/vector/timer state stays distinct from the Drive destination. The
+comparison binds existing Cell floor/map algorithms. It does not replace Scatter's
+supplied callback, add routes or alter the owned runtime. See
+[UNIT_DESTINATION_1006.md](UNIT_DESTINATION_1006.md).
+
 `UnitScatter.hpp` adds the unwired ordinary Drive Scatter parent policy over
 existing Facing, Targeting, RNG and Mission primitives, with explicit retained
 interface ownership and named supplied world/pathfinder/destination services.

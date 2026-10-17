@@ -1,3 +1,100 @@
+# Handoff — ordinary Unit destination dependency
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. A new **separate unwired Unit → Foot → Drive destination
+dependency** joins actual command guards, Cell center/floor/map queries, vector
+clearing and retained interface ownership. It installs destinations without
+finding paths or demonstrating later movement. It does not replace the earlier
+Scatter destination callback. Scatter/Advance6/Process/owned-world/preview/drawing/
+SDL joins remain open and all runtime refusals stay intact. Base RA2 first, then
+Yuri's Revenge remain incomplete. Read
+[UNIT_DESTINATION_1006.md](UNIT_DESTINATION_1006.md).
+
+Fresh exact-original execution and normal/ASan+UBSan/uncached replays match
+**819 sequences / 1,833 complete top-level calls**, including 1,061 Unit entries
+and 772 direct Foot entries; 909 Unit entries reach Foot, giving 1,681 total Foot
+entries. Actual children include 1,207 center/floor/Move_To calls, 1,085 map
+lookups, 344 Stop_Moving calls, 823 vector clears and 1,992 successful retained
+interface acquisition/GetClassID/release pairs. All 21 ramps and both outcomes of
+IsMoving and each of the four Move_To guards execute. There are 1,059 distinct
+executed instructions, not every branch of every inspected range. Canonical:
+`private/map-depth-1006/unit-destination-v3/`.
+
+Borrow actual movement/mission/lifetime records. Keep Unit target references,
+Drive coordinate destinations and vector allocation distinct. Preserve the
+same-target/190 bypass, only-head queue clearing with 23 retained tails, flag0
+query bypass, owned/unowned buffer distinction, head-Z-only IsMoving false,
+ordered global/instance references and Move_To short-circuit guards. A rejected
+Move_To retains Foot target/timer effects. Actual target coordinate Y aliases
+both final timer padding words, including after command rejection; null/skipped
+coordinate paths retain supplied child-entry scratch. Update timers one word at
+a time so observers cannot see future state. Stop retains committed head/track.
+
+The selected Unit profile is powered, Cell/null target, non7/non16 mission,
+ordinary Drive, no transport, special type, attached effect, train or bridge
+adjustment. Those unsupported paths are explicit refusals. Native error/release
+guards do not claim original failure/rollback parity. Initial actor/type/Drive/
+Cell/map/rules/floor-template/reference/vector records and heap disposal remain
+supplied. Atomic import shims perform actual increments/decrements at unchanged
+targets without executing Windows APIs. Compare selected ordered logical writes,
+queries/returns, final full queue, target/destination/percentage/timers/references
+and complete floor cache. Whole original arenas, immutable code/data/dispatch/
+slots, computed selected writes, stack/registers/canaries remain guarded.
+No native machine-store-order, general COM/heap, original-game observation,
+Scatter caller, Process, owned-world or full-frame claim follows.
+
+**1,007 Python tests, 67 normal / 66 sanitizer legacy CTests, `./test.command`,
+both standalone builds and seven native guard checks per mode pass.** The new
+runner stays outside the app/legacy CTest graph. All 174 prior replay records
+retain exact identities; two new records give a 176-record closing inventory.
+The app remains byte-identical at SHA256
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL acceptance is claimed.
+Only Apple Silicon macOS is tested. Local verification is not independent acceptance.
+
+Original generation took 4.672s; native comparison 0.075s. Guarded wrapper times:
+fresh 12.677s, normal 0.338s, sanitizer 2.166s, uncached 0.449s. These measure
+verification cost, not game performance or a controlled speedup. Full manual
+review/repair time was not measured. Retained pilots caught scratch initialization,
+inspection closure, authored tick and flag0 query-order issues. Historical v1/v2
+results remain preserved. V3 retains their logged output prefix,
+adds explicit retained head/track/position checks and uses fresh final identities;
+native guards also protect intermediate timer state. No original instruction,
+result, previous proof or runtime guard was relaxed.
+
+The exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain separate;
+pristine authenticity is unverified. No new external source/header/table/dependency
+or runtime executable-read expansion is introduced. Supplied originals/assets/
+research/results/binaries remain ignored and unshipped. Installations/discs and
+Outpost2 stay read-only. No workers, Windows actions/transfers, downloads,
+publication or system/Xcode/DRM changes occurred.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/unit-destination/unit-destination-vectors --guards
+```
+
+The recovery note supplies standalone build and exact original/replay commands.
+Closure/preflight, pilots and retained failures stay private in
+`private/map-depth-1006/scatter-destination-candidate/`. Never rerun closed
+finalizers. Next join actual Scatter coordinate/layer/map/admission consumers and
+this destination dependency, recovering or refusing entered mission7/16 and
+zero-point pathfinder branches, then Cell dispatch and enclosing Advance6/Process,
+owned records, previews, drawing and SDL before enabling Scatter. General
+pathfinding, combat, economy, AI, campaigns, multiplayer, audio, original saves and
+YR remain open. No startup/full-frame/whole-game completion claim follows. The
+full-game goal remains active.
+
+## Previous checkpoint — Unit Scatter parent policy
+
 # Handoff — Unit Scatter parent policy
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including
