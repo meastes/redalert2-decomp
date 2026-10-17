@@ -1,3 +1,103 @@
+# Handoff — original nearby destination search
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. The new **separate unwired nearby-Cell destination policy**
+executes complete original 5502E0 enumeration/selection and actual table square
+root. It finds a destination candidate; it neither finds routes nor moves Units.
+Permission, rectangle admission, burrowability and projection remain supplied
+services in this proof. Base RA2 first, then YR remain incomplete. Read
+[NEARBY_LOCATION_1006.md](NEARBY_LOCATION_1006.md).
+
+Fresh original and normal/ASan+UBSan/uncached replays match **306 complete search
+calls** (+one sentinel initializer in the canonical fixture). All 32 radii and
+four candidate append sites execute; the 24-candidate limit is reached 13 times.
+There are 1,641 retained candidates, 3,167 supplied projection calls and 329 actual
+original square roots: 297 positive, 8 zero, 24 negative. All four incoming native FP
+modes match. Actual execution covers 749 distinct instructions, not every branch
+of every inspected range. Canonical: `private/map-depth-1006/nearby-location-v2/`.
+
+Preserve duplicate radius 0, exact edge/interior order, immediate shared-fallback
+forwarding, saved Cell identity, append-before-projection/24 bound, independent
+final projection partition, signed frame remainder without RNG, first-wins strict
+distance ties and signed wrapped squared sums. The original sqrt accepts negative
+sums by taking their magnitude; do not widen, clamp or refuse those inputs. A
+negative frame remainder still indexes before the original local array and is an
+explicit native safety refusal. Live frame/target reads occur after services.
+Unsupported prefixes may consume queries; future previews must discard whole calls.
+
+Advance6 inspection found pointer 852998 passed as the away point, two flags 1 and
+the retained elevated dword. Its final Cell lookup uses actual Drive head+40;
+earlier flag/level queries use the queued candidate. Independent complete original
+initializers 49F600/6FA390 turn poisoned 852998/AD04C0 records into zero. Thus the
+initialized-zero profile requires Unit Scatter's zero-point child 5502E0, not the
+earlier nonzero-point composition. The supplemental two-call initializer proof
+remains private; no complete startup-order/global-lifetime or Advance6 execution
+claim follows. Global 8529D0's initialization and complete result6 effects remain
+open. Caller/argument details are in the recovery note.
+
+Compare full service arguments/order, final points, projection order, actual sqrt
+outputs and final fallback/frame/target. Original complete arenas/fallback,
+code/tables/slots/globals and caller registers/stack/canaries are guarded. Supplied
+service shims act at unchanged targets; no original instructions are modified.
+Initial Cells/dimensions/frame/sentinels/associations and child decisions remain
+supplied. Diagnostic frame/target mutations are not original-game observations.
+No native machine-store-order, full startup, original gameplay or frame claim.
+No Unit/Cell caller, Advance6/Process, production-owned-world, preview/drawing/SDL
+join is added. All runtime Scatter/Advance6 and earlier refusals remain intact.
+
+**1,039 Python tests, 67 normal / 66 sanitizer legacy CTests, both standalone builds,
+eight native guards per mode, standalone CTests, app build and `./test.command`
+pass.** The new runner stays outside the app/legacy CTest graph. App SHA256 stays
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL claim. Only Apple
+Silicon macOS is tested; local verification is not independent acceptance.
+Closed inventory 184 retains all 182 earlier record identities and adds 2 search
+replay records. No earlier finalizer is rerun or receipt rewritten.
+
+Original generation/comparison took 2.627s / 0.059s; guarded fresh/normal/sanitizer/
+uncached wrappers took 10.472s / 0.322s / 1.364s / 0.444s. Some checks overlapped; these
+measure verification cost, not game speed or a controlled speedup. Full manual
+review/repair time was not measured. Initial pilot repair supplied the required
+map pointer. Review replaced an unnecessary negative-distance safety refusal with
+the original sign behavior and 32 more fresh scenarios. Earlier pilots/v1 remain
+private and superseded; v2 uses final source/runner identities. Preflight, closure,
+logs, supplemental sentinel proof, delivery and next work:
+`private/map-depth-1006/advance-scatter-candidate/`. Never rerun closed finalizers.
+
+Exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The existing verified local copy made the
+authorized Windows transfer unnecessary. No upstream source/header/generated/
+lifted output, dependency, extracted table or runtime executable-read expansion.
+The existing private render table is reused by tests only. Proprietary originals,
+assets/research/results/binaries stay ignored and unshipped. Installations/discs/
+Outpost2 remain read-only. No workers, Windows actions/transfers, downloads,
+publication or system/Xcode/DRM changes occurred. No push.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/nearby-location --output-on-failure
+build/nearby-location/nearby-location-vectors --guards
+```
+
+The recovery note gives standalone builds and original/replay commands. Next join
+required rectangle 550CF0 -> Cell 478760, direct-Cell permission 55A740 and existing
+projection on one shared map/fallback. Do not substitute a permission helper with
+an extra map lookup. Then actual zero-point Unit Scatter -> Cell dispatch ->
+complete Advance6/Process -> production owned actors -> full discarded previews
+and drawing/SDL acceptance before enabling displacement. Keep every entered
+unsupported branch explicit. General pathfinding, combat, economy, AI, campaigns,
+multiplayer, audio, original saves and YR remain open. The full-game goal stays active.
+
+## Previous checkpoint — Cell dispatch joins actual Unit Scatter/world
+
 # Handoff — Cell dispatch joins actual Unit Scatter/world
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

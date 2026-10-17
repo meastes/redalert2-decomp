@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Nearby destination search](NEARBY_LOCATION_1006.md) follows exact base Advance6
+and Unit Scatter caller arguments. Retained YRpp `MapClass.h` at
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` provides a naming lead only; its YR
+signature/address does not establish base behavior. No YRpp license file was
+found. No upstream code/header/generated/lifted output, table or dependency is
+incorporated. Exact original execution establishes the scoped search policy;
+named supplied admission/projection services are not recovered child behavior.
+
 [Cell-to-Unit Scatter joining](CELL_UNIT_SCATTER_WORLD_1006.md) follows exact base
 Cell+15C dispatch through actual Unit/world/destination and moving admission.
 Existing separately recovered portable algorithms are composed; no new upstream

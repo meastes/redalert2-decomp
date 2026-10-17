@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Nearby destination search](docs/NEARBY_LOCATION_1006.md) now matches 306 complete
+original calls, including candidate order, repeated projection, frame selection
+and wrapped distances. This unwired dependency retains supplied admission/query
+services. Advance6 needs the zero-point Scatter branch; its caller/world/preview/
+SDL joins remain open. The playable two-Rhino baseline is unchanged.
+
 [Cell-to-Unit Scatter](docs/CELL_UNIT_SCATTER_WORLD_1006.md) now joins complete
 resident dispatch to actual Unit Scatter/world queries and destinations on
 distinct actor records. Later admission sees earlier commands. Original proofs

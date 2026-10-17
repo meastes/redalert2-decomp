@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Nearby destination search](NEARBY_LOCATION_1006.md) verifies 306 complete original
+candidate-policy calls and 329 actual table square roots, including signed wrapped
+negative inputs. Normal/sanitizer/uncached replays pass. Actual Advance6 and Unit
+callers are inspected, not executed here; their zero-point child still needs real
+permission/rectangle/projection and shared-world joins. Runtime guards remain.
+
 [Cell-to-Unit Scatter](CELL_UNIT_SCATTER_WORLD_1006.md) joins complete original
 Cell dispatch to actual distinct Unit Scatter/world and Cell destinations.
 Live moving admission observes prior dispatched commands, with executed distance
