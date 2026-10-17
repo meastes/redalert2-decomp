@@ -5,19 +5,6 @@
 namespace ra2 {
 // Explicit supplied records for the ordinary Unit resident extension. These
 // are not constructors, a command owner, or permission to move runtime Unit 1.
-struct UnitAdmissionMotionActor {
-    Coord position,destination,head;
-    Facing body;
-    std::uint8_t eligibility5a0=1;
-    int queueHead=-1,track=0,index=0;
-    std::uint8_t shortTrack=0;
-};
-struct UnitAdmissionMotionWorld {
-    std::map<int,UnitAdmissionMotionActor> actors;
-    const DriveData* data=nullptr;
-    // Bind the recovered original table sqrt; no host std::sqrt substitution.
-    std::function<double(double)> squareRoot;
-};
 // Same complete ordinary admission root with actual target/Facing/Drive and
 // moving allied Unit decisions. All residents are Unit-kind. Other restrictions
 // of ordinaryUnitAdmission remain; special track descriptors are refused.

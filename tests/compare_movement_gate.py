@@ -8,6 +8,7 @@ from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,c
 from verify_movement_gate import verify
 SOURCES=('src/sim/MovementGate.hpp','src/sim/MovementGate.cpp',
  'src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp','src/sim/TerrainOccupation.hpp',
+ 'src/sim/Drive.hpp','src/sim/Facing.hpp','src/sim/Targeting.hpp',
  'tests/movement_gate_vectors.cpp','tests/original_movement_gate.py','tests/compare_movement_gate.py',
  'tools/verify_movement_gate.py','tests/original_presentation.py','tests/presentation_profiles.py',
  'tests/presentation_evidence.py','tests/compare_original.py','tools/verify_terrain_visibility.py',

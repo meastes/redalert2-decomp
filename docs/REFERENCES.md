@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Borrowed admission ownership](BORROWED_UNIT_ADMISSION_1006.md) uses the existing
+exact-base Unit/Foot admission and moving-child oracles. The native value and
+prepared-record views share the authored recovered algorithms. No new upstream
+code/header/generated/lifted output, extracted table or dependency is incorporated.
+Initial records and associations remain supplied; the new binding does not infer
+startup, Process1, successful pathfinding or runtime Scatter behavior.
+
 [Complete Process terminal/nearby joining](PROCESS_TERMINAL_SCATTER_1006.md)
 follows exact base4A05F0/4A2670 and the three actual Advance call continuations.
 Existing readable idle, Move_To, movement, destination and map algorithms are
