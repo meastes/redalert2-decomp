@@ -1,5 +1,11 @@
 # Ordinary Advance admission: rejected switch and result7 continuation
 
+This Advance-only checkpoint is retained below. The separate complete Process
+join is now verified in [PROCESS_ADVANCE_ADMISSION_1006.md](PROCESS_ADVANCE_ADMISSION_1006.md).
+The production owned world/runtime still retains its Advance7 guard pending
+shared-world/preview/drawing and SDL acceptance. Earlier Process-unwired statements
+below describe this note's original checkpoint.
+
 `advanceWithOrdinaryAdmission` adds a separate **unwired** result-bearing entry
 around the existing complete ordinary Advance kernel. It accepts actual admission
 0/2 only in the supplied Unit-kind1/Passive0 rejected-switch profile, and result7

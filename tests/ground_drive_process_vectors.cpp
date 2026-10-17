@@ -42,6 +42,9 @@ int main(int argc,char** argv){try{
         refused=false;try{processMovingResidentOrdinaryGroundDrive(s,{},15,0,7,{},{},{},{},wait,services);}catch(const std::invalid_argument&){refused=true;}
         if(!refused||s.movement.actor.position!=Coord{1,2,3}||s.movement.accumulator!=7||wait.start!=-1)
             throw std::runtime_error("Process missing moving-resident service guard changed state");
+        refused=false;try{processAdvanceAdmittedOrdinaryGroundDrive(s,{},15,0,7,{},{},{},{},wait,services);}catch(const std::invalid_argument&){refused=true;}
+        if(!refused||s.movement.actor.position!=Coord{1,2,3}||s.movement.accumulator!=7||wait.start!=-1)
+            throw std::runtime_error("Process missing Advance admission services changed state");
         std::cout<<"Ground Process service guard: PASS\n";return 0;
     }
     if(argc!=3&&argc!=4)throw std::invalid_argument("Process vectors require owned executable and prepared render data");
@@ -54,9 +57,9 @@ int main(int argc,char** argv){try{
         std::array<int,24> route{};for(auto& n:route)in>>n;
         std::array<double,4> numeric{};for(auto& n:numeric){std::uint64_t bits=0;in>>bits;n=std::bit_cast<double>(bits);if(!std::isfinite(n))throw std::invalid_argument("Nonfinite Process input");}
         const auto [percentage,landSpeed,uphill,downhill]=numeric;
-        bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&cmd!='A'&&cmd!='R'&&cmd!='M')||d<0||d>7)throw std::invalid_argument("Process route outside domain");}
+        bool end=false;for(int d:route){if(d==-1)end=true;else if((end&&cmd!='A'&&cmd!='R'&&cmd!='M'&&cmd!='N')||d<0||d>7)throw std::invalid_argument("Process route outside domain");}
         if(route.back()!=-1||heading<0||heading>65535||rot<1||rot>127||initialRamp<0||initialRamp>20||dest<0||dest>1)throw std::invalid_argument("Process state outside domain");
-        if(!in||(cmd!='P'&&cmd!='G'&&cmd!='A'&&cmd!='R'&&cmd!='M')||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
+        if(!in||(cmd!='P'&&cmd!='G'&&cmd!='A'&&cmd!='R'&&cmd!='M'&&cmd!='N')||track<-1||track>=64||index<0||index>127||driving<0||driving>1||speed<0||speed>255||
            steps<1||steps>256||suppress!=0||marked<0||marked>255||markEffect<0||markEffect>1||level<-126||level>125||
            ramp<0||ramp>20||pattern<0||pattern>1||resident<0||resident>1||mode<0||mode>3||!std::isfinite(percentage))
             throw std::invalid_argument("Unsupported ground Process command");
@@ -74,7 +77,7 @@ int main(int argc,char** argv){try{
         if(cmd=='A')admissionOwner=std::make_unique<GroundDriveAdmissionVectors>(in);
         if(cmd=='R')admissionOwner=std::make_unique<GroundDriveAdmissionVectors>(in,true);
         admissions=admissionOwner.get();
-        if(cmd=='M'){
+        if(cmd=='M'||cmd=='N'){
             if(argc!=4)throw std::invalid_argument("Moving-resident vectors require owned direction data");
             moving=std::make_unique<GroundDriveMovingResidentVectors>(in);admissions=moving.get();
         }
@@ -122,6 +125,7 @@ int main(int argc,char** argv){try{
         svc.noRoute=[&]{event('B');event('J');event('V',0,1);};
         if(moving)moving->waitServices.failedRoute=[&](int option){event('b',option);svc.noRoute();};svc.markOccupation=[&](Coord p){event('E',p.x,p.y,p.z);};
         svc.squareRoot=[&](double n){return tableSqrt(render,n);};
+        if(cmd=='N')adv.driveStore=[&](int off,int n){event('d',off,std::uint32_t(n));};
         GroundDriveAdmissionServices admissionServices;
         if(admissions){
             svc.reserve={};svc.admit={};
@@ -136,7 +140,8 @@ int main(int argc,char** argv){try{
             const auto rampStore=[&](int off,int n){event('L',off+4,std::uint32_t(n));};
             if(gates)gates->beforeTick(j,current);
             if(admissions)admissions->beforeTick(j,current);
-            const bool result=moving?processMovingResidentOrdinaryGroundDrive(state,*data,speed,current,7,svc,
+            const auto movingProcess=cmd=='N'?processAdvanceAdmittedOrdinaryGroundDrive:processMovingResidentOrdinaryGroundDrive;
+            const bool result=moving?movingProcess(state,*data,speed,current,7,svc,
                 [&](std::int16_t xx,std::int16_t yy){return moving->check(xx,yy);},admissionServices,moving->retry,
                 moving->wait,moving->waitServices,store,rampStore):
                 cmd=='R'?processResidentOrdinaryGroundDrive(state,*data,speed,current,7,svc,

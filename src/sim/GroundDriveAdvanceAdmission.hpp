@@ -6,7 +6,8 @@
 namespace ra2 {
 // Result-bearing admission at the ordinary Advance jump point. Actor kind1,
 // Passive0, ordinary tracks and all existing Advance exclusions are required.
-// This separate entry is not enabled in Process or the live world/runtime.
+// The separate Advance-admitted Process entry opts in; the live world/runtime
+// retains its earlier guarded policy until the shared-world join is verified.
 struct GroundDriveAdvanceAdmissionServices {
     std::function<GroundDriveCell(Coord)> cell;
     std::function<GroundDriveCell(std::int16_t,std::int16_t)> wordCell;

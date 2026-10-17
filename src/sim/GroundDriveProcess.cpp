@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/GroundDriveProcess.hpp"
+#include "sim/GroundDriveAdvanceAdmission.hpp"
 #include "sim/OriginalMath.hpp"
 #include <bit>
 #include <cmath>
@@ -169,7 +170,8 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     const GroundStateStore& w,const GroundStateStore& rw,
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
     const GroundDriveAdmissionServices* admission=nullptr,
-    const GroundDriveResidentRetry* residentRetry=nullptr,MovingWaitBinding* movingWait=nullptr){
+    const GroundDriveResidentRetry* residentRetry=nullptr,MovingWaitBinding* movingWait=nullptr,
+    bool advanceDefaultAdmission=false){
     if(movingWait&&!movingWait->services.failedRoute)throw std::invalid_argument("Moving resident Process requires explicit failed-route service");
     if(!svc.cell||!svc.wordCell||!svc.liveCell||(!gate&&!svc.reserve)||!svc.markNext||!svc.center||(!admission&&!svc.admit)||!svc.noRoute||!svc.markOccupation||!svc.squareRoot||
        !svc.advance.ground.floor||!svc.advance.ground.mark||!svc.advance.coordinateCell||!svc.advance.wordCell||
@@ -194,7 +196,11 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     };
     const auto advance=[&](bool suppress){
         if(m.driving&&m.track!=-1)s.instancePercentage=std::clamp(s.percentage,0.,1.);
-        advanceOrdinaryGroundDrive(m,data,speed,s.percentage,tick,suppress,advanceServices,w,s.route[0]);
+        if(advanceDefaultAdmission){
+            const GroundDriveAdvanceAdmissionServices checked{svc.cell,svc.wordCell,admission->check};
+            advanceWithOrdinaryAdmission(m,data,speed,s.percentage,tick,suppress,
+                svc.advance,s.route[0],checked,w);
+        }else advanceOrdinaryGroundDrive(m,data,speed,s.percentage,tick,suppress,advanceServices,w,s.route[0]);
     };
     if(m.track!=-1&&m.driving){
         advance(false);
@@ -210,6 +216,15 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     if(s.destination==Coord{}&&m.head==Coord{}&&s.route[0]==-1&&s.instancePercentage>0.)s.instancePercentage=0.;
     return moving(s);
 }
+}
+bool processAdvanceAdmittedOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+    int tick,int padding,const GroundDriveProcessServices& svc,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate,const GroundDriveAdmissionServices& admission,
+    const GroundDriveResidentRetry& retry,GroundDriveMovingWaitState& wait,
+    const GroundDriveMovingWaitServices& services,const GroundStateStore& w,const GroundStateStore& rw){
+    if(!gate||!admission.check)throw std::invalid_argument("Advance-admitted Process requires gates/admission");
+    MovingWaitBinding binding{wait,services};
+    return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry,&binding,true);
 }
 bool processMovingResidentOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
     int tick,int padding,const GroundDriveProcessServices& svc,
