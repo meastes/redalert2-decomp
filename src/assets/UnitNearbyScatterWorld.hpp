@@ -24,9 +24,17 @@ inline void scatterUnitWithNearbyOnMap(UnitScatterWorldView v,const Coord& away,
     const std::function<std::uint8_t(int,int)>& missionControl,
     UnitNearbySearchInputs nearby,const ScatterWorldTrace& trace={},
     const NearbyLocationMapTrace& nearbyTrace={}){
+    // Nonzero-point admission still has the earlier Track-only association.
+    // The nearby Cell child accepts all supplied speed types, but must never
+    // silently widen that distinct Unit-admission profile.
+    const ScatterWorldTrace checkedTrace=[&](char g,char k,std::int64_t a,std::int64_t b,std::int64_t c){
+        if(g=='w'&&k=='A'&&nearby.type5a4!=1)
+            throw UnsupportedUnitScatter("Non-Track Unit admission speed remains unjoined");
+        if(trace)trace(g,k,a,b,c);
+    };
     scatterOrdinaryUnitOnMapWithSearch(v,away,ignoreMission,ignoreDestination,directions,
         random,neighbors,height,tick,destinationPadding,destinationDelay,stopScale,
-        missionControl,trace,nearby.type5a4,[&](auto source,auto close,int speed,std::uint32_t alternate,const auto& map){
+        missionControl,checkedTrace,nearby.type5a4,[&](auto source,auto close,int speed,std::uint32_t alternate,const auto& map){
             const NearbyLocationPoint p{source.x,source.y},target{close.x,close.y};
             if(nearbyTrace){nearbyTrace('S',p,nullptr,speed);nearbyTrace('A',target,nullptr,std::bit_cast<std::int32_t>(alternate));}
             NearbyLocationOptions options;options.speedType=speed;options.alternate=alternate;

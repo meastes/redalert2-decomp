@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Cell dispatch through zero-point Unit Scatter](docs/CELL_NEARBY_SCATTER_1006.md)
+now joins actual nearby search and Cell destinations for distinct actors, including
+shared type aliases. Fresh original proof matches 128 sequences/141 Cell calls and
+262 nested Unit calls; all 258 zero-point dispatches preserve RNG and queued mission.
+The entry remains unwired: Advance6/Process/owned-world/full-preview/drawing/SDL
+joins still precede runtime displacement. The two-commandable-Rhino demo is
+unchanged. Current evidence, commands and limits are in [HANDOFF](docs/HANDOFF.md).
+
 [Zero-point Unit Scatter](docs/UNIT_NEARBY_SCATTER_1006.md) now joins the actual
 nearby search and Cell destination effects on shared actor/Drive/map/fallback
 records. It preserves the borrowed type speed, signed source/alternate bytes and

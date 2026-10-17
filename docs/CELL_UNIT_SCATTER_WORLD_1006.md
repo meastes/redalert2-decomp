@@ -1,5 +1,12 @@
 # Cell dispatch with actual Unit Scatter and shared world queries
 
+The subsequent [zero-point nearby join](CELL_NEARBY_SCATTER_1006.md) reuses this
+Cell composition with the verified nearby Unit entry. Its separate facade does
+not widen this legacy nonzero entry. Refreshed `cell-unit-scatter-world-v8` retains
+all 165 prior commands/labels/outputs and 10 native guards per mode. Earlier
+zero-point-unjoined statements below describe the original checkpoint; the
+Advance6/Process/owned-world/preview/drawing/SDL and runtime gates remain open.
+
 `CellUnitScatterWorld.hpp` joins the complete Cell resident snapshot/dispatch
 policy to actual nonzero-point Unit Scatter, world queries, moving admission and
 Cell destination effects. It borrows distinct Unit/Drive/mission/target/reference

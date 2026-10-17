@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Cell dispatch through zero-point Unit Scatter](CELL_NEARBY_SCATTER_1006.md)
+verifies 128 sequences/141 complete original Cell calls,262 Unit calls and 251
+nearby searches on distinct actor/Drive records with shared type aliases. Every
+one of 258 zero-point member dispatches preserves all RNG bytes and queued mission;
+interleaved nonzero Track calls retain their own effects. Both affected parent
+projections remain identical; normal/sanitizer/uncached replays pass. Initial
+records/associations, heap/atomic/padding remain supplied. The entry is unwired;
+Advance6/Process/owned-world/full-preview/drawing/SDL joins remain open.
+
 [Zero-point Unit Scatter](UNIT_NEARBY_SCATTER_1006.md) now executes the complete
 original Unit caller through actual nearby search, permission, rectangle/Cell
 admission, projection and Cell destination effects on shared records. This caller

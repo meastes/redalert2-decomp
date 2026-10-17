@@ -60,6 +60,19 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/CELL_NEARBY_SCATTER_1006.md`. Separate unwired complete Cell
+  dispatch now joins actual zero-point Unit nearby search/destinations, retaining
+  distinct actors/Drives/references and shared type aliases/speed fields/map/
+  fallback/floor/RNG. Shared Cell composition stays single; legacy zero-point
+  refusal remains. Entered non-Track nonzero Unit admission is explicitly refused,
+  not widened by nearby Cell speed handling. All258 zero-point dispatches preserve
+  RNG/queued mission. On exceptional dispatch, observers/references restore but
+  the supplied snapshot release callback is not invoked; no rollback claim.
+  Initial records/associations/heap/atomic/padding remain supplied. Current proofs,
+  replays and 192-record inventory are in HANDOFF. Complete Advance6/Process/
+  production owned world/full discarded previews/warm drawing/SDL still precede
+  runtime displacement. No workers or runtime executable-read expansion.
+
 - Read `docs/UNIT_NEARBY_SCATTER_1006.md`. Separate unwired zero-point Unit caller
   now joins actual nearby map search and Cell destinations. Borrow type+5A4; keep
   signed source /256 then word truncation, retained alternate upper Y bytes, a

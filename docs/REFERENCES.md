@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Cell dispatch through nearby Unit destinations](CELL_NEARBY_SCATTER_1006.md)
+follows exact base476920 ->7072D0 ->5502E0 and actual destination children, with
+shared type aliases and late borrowed speed fields. Existing recovered portable
+algorithms are composed. No upstream source/header/generated/lifted output,
+extracted table or dependency is incorporated. Initial records and named heap/
+atomic/padding boundaries remain supplied; YR/recomp names establish no behavior.
+
 [Zero-point Unit Scatter](UNIT_NEARBY_SCATTER_1006.md) follows the exact base Unit
 7072D0 -> 5502E0 arguments and actual Cell destination children. Existing recovered
 portable algorithms are composed; no new upstream source/header/generated/lifted

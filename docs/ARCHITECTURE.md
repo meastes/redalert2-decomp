@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+`CellNearbyScatterWorld.hpp` binds the shared Cell snapshot/eligibility/admission-
+refresh composition to actual zero-point Unit nearby search and Cell destinations.
+It borrows each actor/Drive/reference and the same shared type indexes/speed fields,
+map/fallback/floor/RNG; no whole world is duplicated or prewarmed. The legacy Cell
+facade retains its zero-point refusal. Entered non-Track nonzero Unit admission is
+explicitly refused; nearby Cell speed handling is distinct. This separate entry
+remains unwired. See [CELL_NEARBY_SCATTER_1006.md](CELL_NEARBY_SCATTER_1006.md).
+
 `UnitNearbyScatterWorld.hpp` binds the actual zero-point Unit caller to the shared
 nearby map search and destination effects. `UnitScatterWorld.hpp` holds the common
 composition once, with explicit borrowed type/search inputs; its legacy facade

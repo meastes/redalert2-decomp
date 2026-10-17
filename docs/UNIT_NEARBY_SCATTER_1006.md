@@ -1,5 +1,13 @@
 # Zero-point Unit Scatter on shared Cells
 
+The subsequent [Cell dispatcher join](CELL_NEARBY_SCATTER_1006.md) now reaches
+this zero-point entry with distinct actors and shared type aliases. The refreshed
+`unit-nearby-scatter-v2` retains all 157 previous commands/labels/outputs;9 native
+guards per mode include explicit refusal of entered non-Track nonzero Unit
+admission. Nearby Cell speed handling remains separate. Earlier Cell-unjoined
+statements below describe this note's original checkpoint; Advance6/Process/
+owned-world/preview/drawing/SDL and runtime gates remain open.
+
 `scatterUnitWithNearbyOnMap` joins the complete zero-point Unit Scatter caller to
 actual nearby destination search, permission, rectangle/Cell admission, projection
 and ordinary Cell destination effects on one borrowed map/fallback. It installs a

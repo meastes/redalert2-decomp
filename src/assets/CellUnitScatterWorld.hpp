@@ -30,9 +30,9 @@ struct CellUnitScatterInputs {
 };
 // Unwired Unit-only Cell dispatch -> complete actual Unit Scatter/world.
 // No replacement member callback, movement step, pathfinder or allocator.
-inline void scatterCellUnitsOnMap(int cell,const Coord& at,std::uint8_t ignoreMission,
+inline void scatterCellUnitsOnMapWithUnitCall(int cell,const Coord& at,std::uint8_t ignoreMission,
     std::uint8_t ignoreDestination,std::uint8_t elevated,CellUnitScatterView v,
-    const CellUnitScatterInputs& input,const ScatterWorldTrace& trace={}){
+    const CellUnitScatterInputs& input,const ScatterWorldTrace& trace,const auto& invokeUnit){
     const auto event=[&](char k,std::int64_t a=0,std::int64_t b=0,std::int64_t c=0){if(trace)trace('c',k,a,b,c);};
     if(v.units.empty()||v.units.size()!=v.admission.gates.objects.size()||
        v.units.size()!=v.veterancy.size()||v.units.size()!=v.typeIds.size()||
@@ -100,10 +100,20 @@ inline void scatterCellUnitsOnMap(int cell,const Coord& at,std::uint8_t ignoreMi
                 throw UnsupportedUnitScatter("Promoted admission ability17 remains unjoined");
             if(trace)trace(group,k,a,b,c);
         };
-        scatterOrdinaryUnitOnMap(unit,point,im,dest,input.driveData.directionsToTargets,
-            input.random,input.neighbors,input.height,input.tick,input.destinationPadding[std::size_t(id)],
-            input.delay,input.stopScale,input.missionControl,checkedTrace);
+        invokeUnit(unit,id,point,im,dest,checkedTrace);
     };
     scatterCellResidents(cell,at,ignoreMission,ignoreDestination,elevated,world,services);
 }
+// Retained nonzero-point entry; its Unit facade keeps zero-point search refused.
+inline void scatterCellUnitsOnMap(int cell,const Coord& at,std::uint8_t ignoreMission,
+    std::uint8_t ignoreDestination,std::uint8_t elevated,CellUnitScatterView v,
+    const CellUnitScatterInputs& input,const ScatterWorldTrace& trace={}){
+    scatterCellUnitsOnMapWithUnitCall(cell,at,ignoreMission,ignoreDestination,elevated,v,input,trace,
+        [&](auto unit,int id,const Coord& point,std::uint8_t im,std::uint8_t dest,const auto& checkedTrace){
+            scatterOrdinaryUnitOnMap(unit,point,im,dest,input.driveData.directionsToTargets,
+                input.random,input.neighbors,input.height,input.tick,input.destinationPadding[std::size_t(id)],
+                input.delay,input.stopScale,input.missionControl,checkedTrace);
+        });
+}
+
 }
