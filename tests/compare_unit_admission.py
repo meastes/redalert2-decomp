@@ -6,7 +6,7 @@ from pathlib import Path
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_unit_admission import verify
-SOURCES=('src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp','src/sim/MovementGate.hpp','src/sim/MovementGate.cpp',
+SOURCES=('src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp','src/sim/MovingUnitAdmission.hpp','src/sim/MovingUnitAdmission.cpp','src/sim/MovementGate.hpp','src/sim/MovementGate.cpp',
  'src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp','src/sim/TerrainOccupation.hpp','src/sim/Drive.hpp',
  'src/sim/Facing.hpp','tests/unit_admission_vectors.cpp','tests/original_unit_admission.py',
  'tests/compare_unit_admission.py','tools/verify_unit_admission.py','tests/test_unit_admission_evidence.py',
@@ -36,7 +36,7 @@ def command(h=None,directions=None,speeds=None,houses=None,regs=None,cells=None,
   *flat(CELLS if cells is None else cells),*flat(OBJECTS if objects is None else objects),len(steps),*flat(steps)]))
 def require(ok):
  if not ok:raise ValueError('Malformed or unsupported admission command')
-def parse(cmd):
+def parse(cmd,*,moving=False):
  tokens=cmd.split();require(tokens and tokens[0]=='W');i=1
  def read(n):
   nonlocal i
@@ -51,7 +51,7 @@ def parse(cmd):
  for c in cells:require(all(word(x) for x in c[:3]) and -128<=c[3]<=127 and byte(c[4]) and all(0<=x<1<<32 for x in c[5:8]) and all(i32(x) for x in c[8:10]) and 0<=c[10]<12 and all(obj(x) for x in c[11:13]))
  for j,o in enumerate(objects):
   require(o[0] in (1,6) and obj(o[1]) and 0<=o[2]<3 and byte(o[3]) and i32(o[4]) and all(byte(x) for x in o[5:12]) and i32(o[12]) and all(obj(x) for x in o[13:15]) and all(x in (0,1) for x in o[15:17]))
-  require(not j or o[13]==-1)
+  require(moving or not j or o[13]==-1)
   # Crushing resident decisions need their own actual occupied-Unit child join.
   require(not(objects[0][9] and j and o[8]))
  require(objects[0][0]==1)

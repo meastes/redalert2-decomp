@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[MOVING_UNIT_ADMISSION_1006.md](MOVING_UNIT_ADMISSION_1006.md) extends complete
+ordinary admission with actual moving/turning Unit decisions and stock numeric
+and Drive+A4 children. Initial motion records and associations remain supplied.
+The helper is unwired; result2 preparation, nonzero Advance and shared per-actor
+Process ownership still precede second-Unit commands. The opening handoff records
+current proof/replays and unchanged legacy outputs.
+
 [OWNED_UNIT_WORLD_1006.md](OWNED_UNIT_WORLD_1006.md) wires production mutable
 Cells, resident membership and complete ordinary Process to interleaved complete
 posed drawing for both Units. The same original guest retains both actor

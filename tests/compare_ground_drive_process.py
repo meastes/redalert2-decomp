@@ -17,7 +17,7 @@ SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveProcess.hpp'
  'src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp','src/assets/RenderData.hpp','src/assets/RenderData.cpp','src/render/Lighting.hpp','src/render/Lighting.cpp')))
 SOURCES=tuple(dict.fromkeys((*SOURCES,'tests/GroundDriveGateVectors.hpp',
  'src/sim/MovementGate.hpp','src/sim/MovementGate.cpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp',
- 'tests/GroundDriveAdmissionVectors.hpp','src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp',
+ 'tests/GroundDriveAdmissionVectors.hpp','src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp','src/sim/MovingUnitAdmission.hpp','src/sim/MovingUnitAdmission.cpp',
  'src/sim/UnitNextCell.hpp','src/sim/UnitNextCell.cpp','src/sim/Targeting.hpp')))
 FIELDS=('track','index','acc','driving','speed','tick','steps','suppress','marked','mark_effect','hx','hy','hz','x','y','z','level','ramp','pattern','resident','mode')
 DEFAULT=[-1,0,0,0,15,100,128,0,1,1,51*256+128,72*256+128,999,50*256+128,72*256+128,23,4,0,1,1,0]

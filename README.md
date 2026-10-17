@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Moving and turning Unit admission](docs/MOVING_UNIT_ADMISSION_1006.md) now
+matches 3,666 fresh isolated original calls, with normal and sanitizer replays.
+It preserves actual Facing/Drive activity, heading/bearing/distance decisions
+and ordered result2 promotion. The helper remains unwired: its Process caller
+effects and independent moving actor owners still precede second-tank commands.
+The playable resident demo below retains one mover and one inspection-only tank.
+
 [Owned movement and two-Unit drawing](docs/OWNED_UNIT_WORLD_1006.md) connects the
 live mutable map, resident membership and Process to both tanks' complete drawing.
 Try `./build.command` then `./run.command --resident-demo`: select the mover and

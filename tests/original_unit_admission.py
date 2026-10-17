@@ -28,6 +28,8 @@ class UnitAdmissionOracle(PresentationOracle):
  def va(self,a):return a
  def word(self,a):return int.from_bytes(self.u.mem_read(a,4),'little')
  def event(self,k,a=0,b=0,c=0):self.events.extend(map(str,(k,a,b,c)))
+ def prepare_motion(self):pass
+ def extra_inputs(self):return []
  def code(self,u,a,n,ctx):
   if not self.active or a==STOP:return
   assert any(lo<=a and a+n<=lo+size for lo,size in RANGES.items()),f'Uninspected admission instruction {a:#x}/{n}'
@@ -94,10 +96,10 @@ class UnitAdmissionOracle(PresentationOracle):
    for off,v in ((0x1351,gate),(0x1fd,crushable),(0xaf3,crusher),(0xaa0,train),(0x1350,b1350)):u.mem_write(t+off,bytes([v]))
    self.put(LOCOS[i],0x7a04cc);u.mem_write(LOCOS[i]+0x30,bytes(24));self.put(LOCOS[i]+8,p)
    if i==0:u.mem_write(PROJECTILE+0x275,bytes([projectile]))
-  self.object_kinds=[r[0] for r in objects];self.events=[]
+  self.object_kinds=[r[0] for r in objects];self.prepare_motion();self.events=[]
   ranges=[*RANGES.items(),*[(vt+off,4) for vt,slots in DISPATCH.items() for off in slots],(0x40dbfc,23),
    (0x79a708,8),(0x79a6f8,8),(0x79a738,4),(0x851a70,32),(0x850ea0,12*9*4),(0x852998,12),
-   (0x832618,4),(0x8661cc,16),(0xa40774,4),(0xa40d2c,4),(SLOTS,0x100000)]
+   (0x832618,4),(0x8661cc,16),(0xa40774,4),(0xa40d2c,4),(SLOTS,0x100000),*self.extra_inputs()]
   for action,mover,target,direction,level,previous,consult,elevated in steps:
    self.put(OUT,level);u.mem_write(OUT+4,bytes([elevated]));before=bytes(u.mem_read(ARENA,SIZE));fb=bytes(u.mem_read(CELLS[2],0x148))
    def writes(u,access,p,n,v,ctx):
