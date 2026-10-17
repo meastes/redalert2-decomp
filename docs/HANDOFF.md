@@ -1,3 +1,88 @@
+# Handoff — inclusive RNG ranges for Unit Scatter
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. A new **unwired signed inclusive RNG range helper** now
+reuses the existing raw XOR generator and preserves original rejection sampling
+and consumption. Unit Scatter, Advance6 and their caller/world/preview/SDL joins
+remain open; all existing runtime refusals stay intact. Seeding and scenario/
+global generator association remain supplied. Base RA2 first, then Yuri's Revenge
+remain incomplete. Read [RANDOM_RANGE_1006.md](RANDOM_RANGE_1006.md).
+
+Fresh original execution and normal/ASan+UBSan/uncached replays match
+**371 sequences / 7,011 complete calls**. All 66 instructions of the complete
+range root execute. Compare every returned value, all 7,096 raw draw attempts and
+post-step indices, then every generator word at each sequence end. Actual counts
+include 718 rejected samples, 3,868 active XOR steps, 3,228 disabled attempts,
+633 no-draw calls and both index wraps (134 first / 36 second). The longest
+authored rejection prefix consumes 101 draws. Canonical proof:
+`private/map-depth-1006/random-range-v1/`.
+
+Preserve signed endpoint swaps, masked rejection, exact consumed draws and
+wrapped lower-endpoint addition. Equal endpoints bypass generator access;
+disabled state returns raw zero without advancing. Width7FFFFFFF returns
+lower+80000000 with wrapping and no generator access, even outside the requested
+range. This is actual original behavior. Wider spans are refused because their
+inspected signed loop does not terminate; the native host draw bound is also a
+safety refusal, retaining any consumed prefix. Neither guard claims original
+error parity or rollback. Do not substitute modulo reduction or clamping.
+
+The original harness checks state stores by instruction/address/computed value,
+complete arena, immutable code/disabled/padding, registers/stack and canaries.
+Native machine write-order parity is not claimed. Initial generator states are
+authored/supplied. Unit Scatter's three call sites are inspected only; its actual
+parent does not execute in this suite. The prior Cell member callback remains
+supplied, not a recovered Scatter implementation or successful runtime no-op.
+
+**993 Python tests, 67 normal / 66 sanitizer legacy CTests, `./test.command`,
+both standalone CMake builds and six native guard checks in each mode pass.**
+The dedicated vector runner remains outside the application/legacy CTest graph.
+All 170 prior replay records retain exact source/runner/receipt/expectation
+identities. Two new range records give a 172-record closing inventory. The app
+remains unchanged at SHA256
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL behavior/check is
+claimed. Only Apple Silicon macOS is tested. Local verification is not independent
+acceptance; dynamic development linking remains.
+
+Original generation took 1.575s; native comparison 0.091s. Guarded wrapper times
+were fresh 8.224s, normal 0.337s, sanitizer 0.563s and uncached 0.461s. These are
+verification costs, not game performance or a controlled speedup. Full repair/
+manual-review time was not measured. The first pilot's disabled negative-index
+trace used unsigned serialization; the oracle projection was corrected and
+rerun with fresh original execution. The failed record remains private.
+
+The private supplied executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance are distinct;
+pristine authenticity is unverified. No original code, external table, header,
+dependency or runtime executable-read expansion was introduced. Private original
+files/assets/research/results/binaries remain ignored and unshipped. Source
+installations/discs and outpost2 stay read-only. No workers, Windows actions/
+transfers, downloads, publication, system/Xcode/DRM changes occurred.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+```
+
+The recovery note supplies standalone build/guard and exact fresh/replay commands.
+New closure/preflight and retained failures stay private in
+`private/map-depth-1006/random-range-candidate/`. Never rerun closed finalizers.
+Next join actual Unit Scatter's mission/type eligibility, locomotor interface
+ownership, Facing/mission-control, bearing/range, neighbor map/admission and
+destination effects, then enclosing Advance6/Process and owned-world/preview/
+drawing/SDL before enabling it. Initial construction, controls/routes/clearance/
+schedule remain supplied. General pathfinding, combat, economy, AI, campaigns,
+multiplayer, audio, original saves and YR remain open. No startup/full-frame or
+whole-game claim follows. The full-game goal remains active.
+
+## Previous checkpoint — Cell resident snapshot/dispatch dependency
+
 # Handoff — Cell resident snapshot/dispatch dependency
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Inclusive RNG range recovery](RANDOM_RANGE_1006.md) compares 7,011 complete
+original calls, raw rejection sequences and final generator words. It is an
+unwired dependency; original seeding/scenario ownership and Unit Scatter/Advance6
+caller/world/preview/SDL joins remain open.
+
 [Cell resident snapshot/dispatch](CELL_SCATTER_1006.md) verifies the complete
 Cell root and actual cast/promotion/ability/type children in 998 fresh calls.
 Heap and member callbacks stay supplied; Unit Scatter/Advance6 and caller/world/

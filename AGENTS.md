@@ -60,6 +60,14 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/RANDOM_RANGE_1006.md`. The unwired inclusive RNG range helper reuses
+  the raw XOR state/step, preserves rejection consumption, signed endpoint swaps,
+  disabled no-advance/equal no-access cases and the actual width7FFFFFFF bypass.
+  Wider nonterminating spans and the host draw bound remain explicit native
+  refusals; do not repair them with modulo/clamping. Initial seeding/scenario
+  association stays supplied. Actual Unit Scatter/Advance6 and caller/world/
+  preview/SDL joins remain open. Current 371 sequences / 7,011 calls, replays and
+  172-record inventory are in HANDOFF. No workers/runtime-read expansion.
 - Read `docs/CELL_SCATTER_1006.md`. The separate unwired Cell snapshot/dispatch
   dependency has 998 fresh complete calls and normal/sanitizer/uncached replays.
   Preserve primary/E4 versus elevated/E8 heads, elite prepass then head reload,

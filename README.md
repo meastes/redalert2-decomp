@@ -1,5 +1,9 @@
 # Red Alert 2 native reconstruction
 
+[Inclusive RNG ranges](docs/RANDOM_RANGE_1006.md) now preserve original rejection
+sampling and consumption in 7,011 complete original calls. This unwired Scatter
+dependency changes no playable behavior; Unit Scatter and Advance6 stay guarded.
+
 [Cell resident snapshot/dispatch](docs/CELL_SCATTER_1006.md) now matches 998
 fresh original calls and normal/sanitizer/uncached replays. This unwired dependency
 keeps heap and member Scatter effects supplied; Unit Scatter and Advance6 remain

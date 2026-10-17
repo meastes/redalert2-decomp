@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+`OriginalRandomRange.hpp` adds the original signed inclusive range/rejection
+policy over the existing generator state and raw step. It introduces no new
+generator or runtime binding. Seeding/scenario association and actual Unit Scatter
+remain open; see [RANDOM_RANGE_1006.md](RANDOM_RANGE_1006.md).
+
 `CellScatter.hpp` adds an SDL-free, unwired Cell resident snapshot/dispatch helper
 with explicit logical owners and supplied heap/member callbacks. It supplies no
 replacement Unit movement or pathfinding. Existing Advance6/scatter runtime guards
