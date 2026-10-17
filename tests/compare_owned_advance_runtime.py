@@ -6,6 +6,7 @@ from collections import Counter
 import compare_owned_advance_world as advance
 import compare_owned_terrain_runtime as runtime
 import compare_owned_orders_world as orders
+from original_results import OriginalResults
 from compare_original import PATCHED_EXPECTED,write_report
 from owned_process_events import original as original_events,native as native_events
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
@@ -206,16 +207,17 @@ def generate(a,progress):
   'initial_curves_routes_commands_finalization_scheduling_and_services_supplied':True,'pilot':a.pilot}
 
 def main():
-    args = advance.owned.shared.arguments()
+    args = advance.owned.shared.arguments(original_cache=True)
     if args.native == ROOT/'build/native/shared-ground-world-vectors':
         args.native = ROOT/'build/owned-advance-runtime/owned-advance-runtime-vectors'
     if args.output == ROOT/'private/unit-draw-1006/shared-ground-world-v1':
         args.output = ROOT/'private/unit-draw-1006/owned-advance-runtime-v1'
     start = time.monotonic(); current = identities(args); runner = hash_file(args.native)
+    reuse = OriginalResults(args, current, __file__)
     if args.expectations:
         source = private_path(args.expectations, args.exe); receipt = source.parent/'report.json'
         fingerprint = hash_file(source); envelope = json.loads(source.read_text())
-        validate(envelope, json.loads(receipt.read_text()), fingerprint, current)
+        reuse.validate(validate, envelope, json.loads(receipt.read_text()), fingerprint, current)
         commands, expected, labels = [envelope[k] for k in ('commands','expected','labels')]
         metadata = envelope['evidence']; generation = 0
         report = private_path(args.report, args.exe); check_replay_destination(report, source, receipt)
@@ -240,12 +242,14 @@ def main():
               'evidence_mode':'cached-original-replay' if args.expectations else 'fresh-original',
               'original_instructions_executed':not bool(args.expectations),'original_instructions_modified':False,
               'original_generation_seconds':generation,'native_comparison_seconds':comparison,'elapsed_seconds':time.monotonic()-start}
+    reuse.annotate(result)
     if not args.expectations:
         source = folder/'expected.json'
         write_report(args.exe, source, {'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
                     'commands':commands,'expected':expected,'labels':labels,'evidence':result})
         fingerprint = hash_file(source)
     result['expectations_sha256'] = fingerprint; write_report(args.exe, report, result)
+    reuse.finish(source, report, validate)
     print(f'{len(commands)} scheduled world results / {metadata["draws"]} complete draws: PASS')
 
 

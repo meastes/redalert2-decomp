@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+Research-only whole-generation reuse now separates original expectations from
+current C++/runner identities in eight reviewed comparison drivers. It changes no
+application subsystem or runtime dependency. Current native comparisons always
+execute; new original dependencies require a fresh generation. See
+[ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md).
+
 `GroundDriveAdvanceResult.hpp` exposes the original return through the same
 movement kernel as the legacy void entry. `AdvanceTerminalScatterWorld.hpp`
 binds the terminal Cell/Foot/Drive/floor/registry tree to the same complete

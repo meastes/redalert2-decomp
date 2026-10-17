@@ -5,6 +5,7 @@ import argparse,json,struct,subprocess,time
 from pathlib import Path
 import pefile
 import compare_ground_drive_advance as base
+from original_results import OriginalResults, add_arguments as add_original_arguments
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_ground_drive_stores import verify,STORE_SITES
@@ -66,10 +67,12 @@ def main():
  parser.add_argument('--native',type=Path,default=ROOT/'build/native/ground-drive-advance-vectors')
  parser.add_argument('--output',type=Path,default=ROOT/'private/map-depth-1006/ground-drive-stores-v1')
  parser.add_argument('--expectations',type=Path);parser.add_argument('--report',type=Path)
+ add_original_arguments(parser)
  a=parser.parse_args();start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ reuse = OriginalResults(a, current, __file__)
  if a.expectations:
   source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source)
-  e=json.loads(source.read_text());validate(e,json.loads(receipt.read_text()),fingerprint,current)
+  e=json.loads(source.read_text());reuse.validate(validate,e,json.loads(receipt.read_text()),fingerprint,current)
   report=private_path(a.report or source.parent/'replay.json',a.exe);check_replay_destination(report,source,receipt)
   commands,expected,labels=[e[k] for k in ('commands','expected','labels')];metadata=e['evidence'];generation=0
  else:
@@ -93,10 +96,11 @@ def main():
   'evidence_mode':'cached-original-replay' if a.expectations else 'fresh-original',
   'original_instructions_executed':not bool(a.expectations),'original_instructions_modified':False,
   'native_comparison_seconds':elapsed,'original_generation_seconds':generation,'elapsed_seconds':time.monotonic()-start}
+ reuse.annotate(result)
  if not a.expectations:
   source=dest/'expected.json';write_report(a.exe,source,{'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
    'commands':commands,'expected':expected,'labels':labels,'evidence':result});fingerprint=hash_file(source)
- result['expectations_sha256']=fingerprint;write_report(a.exe,report,result)
+ result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);reuse.finish(source,report,validate)
  print(f'{len(commands)} Drive-store sequences /{metadata["audited_complete_Advance_roots"]} original calls: PASS ({result["evidence_mode"]})')
 
 if __name__=='__main__':main()

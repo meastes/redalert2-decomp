@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Whole-original-generation reuse](ORIGINAL_RESULT_REUSE.md) now separates original
+provenance from current native implementation identity for eight reviewed drivers.
+Every hit still executes/compares the current native runner and preserves the
+original receipt. Changed original dependencies require fresh execution. This is
+verification infrastructure, not new recovered behavior or a refresh of the closed
+gameplay proof below. Existing strict replays remain available; historical receipts
+cannot be imported into the new store.
+
 [Complete Advance with terminal targets](ADVANCE_TERMINAL_SCATTER_1006.md) now
 matches292 scenarios/317 complete original calls through one movement kernel.
 All173 earlier command/label/output projections remain identical.121 terminal

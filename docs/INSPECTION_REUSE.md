@@ -15,7 +15,10 @@ Aliases are restored on exit, including aliases imported during the invocation.
 The cache dies with that invocation; there is no disk cache or cross-run reuse.
 
 Original routines, original results, fixture construction, native comparisons and
-mutable map/actor state are never cached by this tool. Inspectors first imported
+mutable map/actor state are never cached by the inspection helper. A separate
+explicit whole-generation protocol is now available for eight reviewed drivers;
+see [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md). `--uncached` controls
+inspection reuse only. Inspectors first imported
 after installation may run uncached. This affects performance, not validation.
 The supported inspectors read their supplied binary bytes/scalars; source hashes
 and final guards protect their implementation. Do not apply this helper to a
