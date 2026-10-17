@@ -22,16 +22,16 @@ class AdvanceNearbyScatterOracle(AdvanceCellScatterOracle):
   for off,value in ((0xb59,0),(0xba4,0),(0xaa0,0)):u.mem_write(TYPES[c['type_indexes'][0]]+off,bytes([value]))
   self.put(TYPES[c['type_indexes'][0]]+0x5a0,c['speed']);self.put(TYPES[c['type_indexes'][0]],0x7ae328)
   for h in HOUSES:self.put(h+0x34,ARENA+0x3f800)
-  self.put(ARENA+0x3f800+0x12c,0x3f800000);self.put(ACTOR+0x5b4,-1);u.mem_write(ACTOR+0x470,struct.pack('<d',1.))
-  for off,value in ((0x74,c['marked']),(0x76,0),(0x7a,0),(0x7d,1)):u.mem_write(ACTOR+off,bytes([value]))
-  u.mem_write(ACTOR+0x468,struct.pack('<d',1.))
-  self.put(DRIVE+0x4c,c['acc']);u.mem_write(DRIVE+0x63,bytes([c['driving']]))
-  u.mem_write(DRIVE+0x62,b'\0');u.mem_write(DRIVE+0x50,struct.pack('<Q',c['percentage']))
+  self.put(ARENA+0x3f800+0x12c,0x3f800000);self.put(self.root_actor+0x5b4,-1);u.mem_write(self.root_actor+0x470,struct.pack('<d',1.))
+  for off,value in ((0x74,c['marked']),(0x76,0),(0x7a,0),(0x7d,1)):u.mem_write(self.root_actor+off,bytes([value]))
+  u.mem_write(self.root_actor+0x468,struct.pack('<d',1.))
+  self.put(self.root_drive+0x4c,c['acc']);u.mem_write(self.root_drive+0x63,bytes([c['driving']]))
+  u.mem_write(self.root_drive+0x62,b'\0');u.mem_write(self.root_drive+0x50,struct.pack('<Q',c['percentage']))
  def original_entry(self,c):
   self.context='s';self.block_sp=STACK-0xf4
   self.u.mem_write(STACK-0x2000,b'\xa7'*0x2000);self.put(self.block_sp+0x14,c['scratch'])
   self.event('geometry',*self.geometry_values);self.event('directions',*self.direction_values)
-  return 0x4a1000,[c['suppress']],DRIVE
+  return 0x4a1000,[c['suppress']],self.root_drive
  def checked_call(self,root,args=(),ecx=0,edx=0,**kw):
   if root!=0x4a1000:return super().checked_call(root,args,ecx,edx,**kw)
   kw['writes']=[*kw['writes'],(HEAP,HEAP_SIZE)]
@@ -41,7 +41,7 @@ class AdvanceNearbyScatterOracle(AdvanceCellScatterOracle):
   assert not self.unit_stack and not self.pending and self.context=='s' and self._block_zero is None
   assert bytes(self.u.mem_read(HEAP,HEAP_SIZE))==bytes(self.heap_expected)
   self.event('scratch',self.word(self.block_sp+0x14))
-  self.event('moving',self.byte(ACTOR+0x74),self.byte(ACTOR+0x5a0),self.word(ACTOR+0x2e0)&65535,self.word(ACTOR+0x2e4)&65535,signed(self.word(ACTOR+0x2e8)),signed(self.word(ACTOR+0x2f0)),self.word(ACTOR+0x2f4)&65535,*struct.unpack('<Q',self.u.mem_read(ACTOR+0x468,8)))
+  self.event('moving',self.byte(self.root_actor+0x74),self.byte(self.root_actor+0x5a0),self.word(self.root_actor+0x2e0)&65535,self.word(self.root_actor+0x2e4)&65535,signed(self.word(self.root_actor+0x2e8)),signed(self.word(self.root_actor+0x2f0)),self.word(self.root_actor+0x2f4)&65535,*struct.unpack('<Q',self.u.mem_read(self.root_actor+0x468,8)))
   return result
  def code(self,u,a,n,ctx):
   if self.direction_active:
@@ -59,11 +59,11 @@ class AdvanceNearbyScatterOracle(AdvanceCellScatterOracle):
    if self.context=='c':self.context='s';self.counts['Advance6_continuation']+=1
   # These are declared supplied boundaries, not substituted admission/movement.
   if a in (0x4c2e60,0x7079e0,0x6fe610,0x4ca2b0):
-   assert ecx==ACTOR and self.context=='s'
+   assert ecx==self.root_actor and self.context=='s'
    if a==0x4c2e60:
-    value=arg(0);assert value in (0,1);self.emit('v','M',value,self.byte(ACTOR+0x74))
+    value=arg(0);assert value in (0,1);self.emit('v','M',value,self.byte(self.root_actor+0x74))
     if self.c['mark_effect']:
-     u.mem_write(ACTOR+0x74,bytes([value]));self.expected[0x74]=value
+     u.mem_write(self.root_actor+0x74,bytes([value]));self.expected[self.root_actor-ARENA+0x74]=value
     self.ret(4,1)
    elif a==0x7079e0:self.event('v','U',*self.coord(arg(0)));self.ret(4,0)
    elif a==0x6fe610:self.emit('v','N',arg(0));self.ret(4,0)
@@ -82,14 +82,14 @@ class AdvanceNearbyScatterOracle(AdvanceCellScatterOracle):
    self.emit('g','I' if n==2 else 'E',raw);self.counts['scratch.'+hex(a)]+=1
   if self.context=='s' and ARENA<=p and p+n<=ARENA+SIZE:
    actor_fields=((0x74,1),(0x88,4),(0x8c,4),(0x90,4),(0x5a0,1),(0x5a1,1))
-   if ACTOR<=p<ACTOR+0x1000:
-    off=p-ACTOR
+   if self.root_actor<=p<self.root_actor+0x1000:
+    off=p-self.root_actor
     assert (off,n) in actor_fields or (0x2e0<=off and off+n<=0x2f8) or (0x468<=off and off+n<=0x470),(hex(a),hex(p),n)
     if (off,n) in actor_fields:self.emit('v','A',off,value)
     self.counts['actor_store.'+hex(a)]+=1
-   elif DRIVE<=p<DRIVE+0x100:
-    assert STORE_SITES.get(a)==(p-DRIVE,n),(hex(a),hex(p),n)
-    self.emit('v','L',p-DRIVE,value);self.counts['drive_store.'+hex(a)]+=1
+   elif self.root_drive<=p<self.root_drive+0x100:
+    assert STORE_SITES.get(a)==(p-self.root_drive,n),(hex(a),hex(p),n)
+    self.emit('v','L',p-self.root_drive,value);self.counts['drive_store.'+hex(a)]+=1
    else:raise AssertionError(('Unexpected Advance owner write',hex(a),hex(p),n))
    self.expected[p-ARENA:p-ARENA+n]=value.to_bytes(n,'little');return
   # Parent block observer assumes every +14 write is a byte. Caller word
