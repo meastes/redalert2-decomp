@@ -1,4 +1,62 @@
-# Guarded reuse of complete original generations
+# Guarded reuse of complete original generations (v2)
+
+Format v2 supports reuse across separate Codex tool commands. Exactly
+`CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX` are kept as hashed invocation metadata
+outside the original key. The supported Python generators/oracles/verifiers do
+not read these orchestration variables; the isolated original routines cannot
+see parent command identifiers. The sandbox marker determines whether original
+JIT execution is available. A hit executes no original code and still runs the
+current native comparison. Every other environment variable, including unknown
+CODEX variables, remains in the key. Invocation context must stay unchanged
+during each run. Origin and current reports retain their own context hashes;
+missing, malformed or inherited context is refused.
+
+Default remains off. `--original-cache-require-hit` makes a cold key fail before
+original execution or publication. It requires a cache in `use` mode and cannot
+combine with `refresh`. This execution-policy option does not alter the original
+key. It is useful for predictable native checks in the restricted sandbox.
+V1 entries are historical and unchanged; there is no import or migration.
+
+## Separate-command v2 validation
+
+Eight audited invocations pass across four separate real tool commands. Fresh
+host generation and sandboxed normal/sanitizer require-hit replays retain the
+same original keys. Each command records its own context hashes; host and
+sandbox markers differ.
+Every hit executes its current native runner; normal/sanitizer hashes differ.
+Fresh controls with inspection reuse disabled retain every command/label/output.
+V2 origin bytes and 35 pinned historical files, including the 204-record Process
+closure, remain identical. Private commands, audits, metadata and validation:
+`private/original-result-reuse-v2-20261017/`.
+
+| Pilot | Fresh miss | Normal hit | Sanitizer hit | Fresh control |
+| --- | --- | --- | --- | --- |
+| Full Drive stores | 20.817s | 1.501s | 2.875s | 17.196s |
+| Shared-world pilot | 93.359s | 9.033s | 9.154s | 286.831s |
+
+Fresh misses and hits above use guarded inspection reuse. Controls generate
+fresh originals with that separate inspection reuse disabled; their times are
+not a controlled speed comparison. Full Drive stores cover 594 sequences / 11,026
+original calls; the shared pilot covers 8 commands / 4 complete draws across
+distinct actors and warm shared state. These are bounded verification timings,
+not project-wide or game-performance measurements. A new original key still
+pays first-generation cost; full v2 matrices were not repopulated for tooling.
+
+**1,123 Python tests, 67 normal and 66 sanitizer CTests and `./test.command` pass.**
+The 27 cache regressions include nine new context/require-hit/format checks; all
+eight supported CLI interfaces expose the flag. A real cold request fails in
+4.344s before original/native execution or output/store publication. Reported
+Python/normal/sanitizer test times are 3.399s/1.95s/7.71s; complete wrapper wall
+and manual review/repair time are not separately measured.
+
+No C++/CMake/application source or dependency changes accompany v2. The last
+actual SDL baseline remains the Process checkpoint; no SDL or full-family matrix
+was rerun for this Python-only infrastructure change. The pilot entries live
+under the evidence directory's `cache/`; new keys/stores populate only through
+fresh successful generation. No historical receipt is imported. Local
+verification is not independent acceptance or whole-game fidelity.
+
+## Why original reuse helps
 
 Original execution dominated the last terminal-Advance refresh: 10,160.069s
 aggregate original generation versus 95.050s of reported native comparisons
@@ -12,8 +70,8 @@ It never caches native execution or native pass/fail. It is separate from the
 invocation-local immutable inspection cache in [INSPECTION_REUSE.md](INSPECTION_REUSE.md).
 No gameplay, runtime reads, original addresses or recovered algorithms change.
 
-Full-family cache population during the later Process join gives these guarded
-wall measurements. Every normal/sanitizer hit executes its current native
+Historical v1 full-family population during the Process join gives these
+guarded wall measurements. Every normal/sanitizer hit executes its current native
 comparison; original command/label/output streams remain identical to the prior
 family proof.
 
@@ -35,12 +93,12 @@ native C++/CMake and runner changes while preserving original provenance.
 The first population still pays the full generation cost. These bounded timings
 are not a project-wide speedup or game performance measurement.
 
-The v1 checkpoint has a known cross-command limitation: its full environment
+The v1 checkpoint had a cross-command limitation: its full environment
 fingerprint includes `CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX`. These measurements
 are valid within one coordinating command, but a separate Codex command changes
-the key. This was measured before claiming cross-command reuse. A separate
-versioned fix must retain those fields as invocation metadata outside the key
-and prove hits across actual commands; old v1 receipts must remain unchanged.
+the key. This was measured before claiming cross-command reuse. V2 separates
+those fields as described above. V1 measurements remain valid for their original
+coordinator; they are not represented as cross-command hits or v2 entries.
 
 ## Supported drivers
 
@@ -73,8 +131,9 @@ mixed source identity checks. Cache mode cannot combine with `--expectations` or
 `--report`; it requires a new output directory outside the store. Historical
 receipts cannot be imported or silently relabeled. The first use of each new key
 executes originals and the current native comparison before publishing an entry.
-The existing closed 200-record gameplay closure remains pinned to its original
-sources; this tooling update does not regenerate it or reopen its finalizer.
+Closed gameplay inventories remain pinned to their original sources; this tooling
+update does not regenerate them or reopen their finalizers. The Process checkpoint
+has 204 records under its own frozen tool/source identities.
 
 Each key includes:
 
@@ -87,12 +146,14 @@ Each key includes:
   verifiers, comparison helpers, the cache and audit tools;
 - interpreter bytes/version/flags, stdlib files, Unicorn/Capstone/PE library trees
   including native libraries, environment bootstrap files, OS/architecture and
-  import paths; every environment variable value is hashed rather than exposed.
+  import paths; all environment values except the exact two reviewed invocation
+  fields above are hashed into the key rather than exposed.
 
 Require Python `-B` and `PYTHONHASHSEED=0`. Seeded original-case generation remains
 in the fingerprinted driver/helpers. Only C++/header/CMake entries in named source
 maps and the current native runner are excluded from the **original** key. All
-other identity fields remain exact. This is deliberately conservative: Python
+other identity fields remain exact. The two invocation fields have a separate
+guarded identity. This is deliberately conservative: Python
 helper/test, data, environment or research-runtime changes can require a fresh
 original generation even when behavior would have stayed the same.
 
@@ -131,7 +192,21 @@ PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
   --output private/reuse-stores-01
 ```
 
-Repeat with a **new** output and audit path for a hit. Use the sanitizer runner
+Repeat in a separate command with a **new** output and audit path for a hit. Add
+`--original-cache-require-hit` to refuse unexpected generation:
+
+```sh
+PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
+  build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/reuse-stores-02.audit.json \
+  tests/compare_ground_drive_stores.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/native/ground-drive-advance-vectors \
+  --original-cache private/original-results --original-cache-require-hit \
+  --output private/reuse-stores-02
+```
+
+Use the sanitizer runner
 with those new paths for a separate current sanitizer comparison. Rebuilt runners
 and changed C++ sources can share original expectations when original provenance
 still matches. A changed original dependency selects a different key and executes
@@ -152,7 +227,7 @@ PYTHONPATH=tools:tests build/tools-env/bin/python -B \
 ./test.command
 ```
 
-## Validation and measured costs
+## Historical v1 validation and measured costs
 
 The private pilot commands, logs, audits, origins, cache entries and timing records
 are under `private/original-result-reuse-20261017/`. Final-source invocations and
@@ -178,7 +253,10 @@ hit and fresh control. After the report-label/seed-guard refinement, the final D
 all four modes and the final shared pilot repeats miss/normal/sanitizer with fresh
 current originals. Native runner identities remain distinct; control streams must agree.
 
-Focused tests cover changed native source/runner reuse with real subprocess
+Focused tests also cover cross-invocation context changes and immutable metadata,
+semantic/unknown CODEX environment invalidation, within-run context drift,
+require-hit cold refusal and contradictory options, and v1 format refusal.
+They cover changed native source/runner reuse with real subprocess
 execution, current runner failures on hits, exact whole-sequence retention,
 original code/data/seed/scope/runtime invalidation, explicit producer dependencies,
 legacy strict validation, changed-during-run guards, corrupt/partial/symlinked
