@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+`FootLayer.hpp` adds an unwired Object/Foot coordinate-layer view with live actor,
+coordinate, floor/global and conditional Cell queries. It reuses `FootCoordinates`,
+`MapFloorHeight` and `MapCoordinateCell` without mirrored actor/map ownership or
+runtime changes. The Drive coordinate source is its head+40, distinct from the
+Move_To destination+34. See [FOOT_LAYER_1006.md](FOOT_LAYER_1006.md).
+
 `UnitDestination.hpp` adds an unwired ordinary Unit/Foot Cell destination
 dependency. A reference view borrows actual movement/mission/lifetime records;
 extra target/vector/timer state stays distinct from the Drive destination. The

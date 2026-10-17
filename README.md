@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Foot coordinate-layer recovery](docs/FOOT_LAYER_1006.md) now joins the actual
+coordinate/floor/map children in 2,296 sequences / 3,643 top-level original layer
+calls. This separate unwired dependency preserves raw bridge bytes and ordered
+queries; the playable baseline and Scatter/Advance6 guards remain unchanged.
+
 [Ordinary destination effects](docs/UNIT_DESTINATION_1006.md) now join the complete
 Unit/Foot roots to actual Drive commands/guards, Cell center/floor/map queries,
 vector clearing and retained interface ownership in 819 sequences / 1,833 top-level
