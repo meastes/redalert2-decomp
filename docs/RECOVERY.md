@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Terminal Cell-target continuation](ADVANCE_TERMINAL_1006.md) verifies202 original
+interior blocks through actual coordinates/floor/mission getter/target clears and
+original AL returns, with supplied notification/mission effects.196 target queries,
+156 accepted height checks,149 target/queue clears and21 AL1 returns execute;
+normal/sanitizer/uncached replays pass. Entry context/divisor/associations are
+supplied; complete Advance's target guard and runtime guards remain unchanged.
+
 [Complete ordinary Advance through nearby Scatter](ADVANCE_NEARBY_SCATTER_1006.md)
 now starts at4A1000 and returns through an audited caller, using actual admission
 and distinct Unit/Drive records on the same diagnostic map. The original caller
