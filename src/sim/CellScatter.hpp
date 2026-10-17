@@ -36,15 +36,15 @@ struct CellScatterServices {
 };
 
 namespace cell_scatter_detail {
-inline void event(CellScatterWorld& w,char op,int id=0,int value=0){if(w.trace)w.trace(op,id,value);}
-inline bool techno(int id,CellScatterWorld& w){
+inline void event(auto& w,char op,int id=0,int value=0){if(w.trace)w.trace(op,id,value);}
+inline bool techno(int id,auto& w){
     event(w,'X',id);const int kind=w.members.at(id).kind;event(w,'K',id,kind);
     // Exact base cast table: other kinds return null, including Terrain36.
     return kind==1||kind==2||kind==6||kind==15;
 }
-inline bool veteran(int id,CellScatterWorld& w){event(w,'V',id);const double n=w.members.at(id).veterancy;return n>=1.0&&n<2.0;}
-inline bool elite(int id,CellScatterWorld& w){event(w,'E',id);return w.members.at(id).veterancy>=2.0;}
-inline bool ability3(int id,CellScatterWorld& w){
+inline bool veteran(int id,auto& w){event(w,'V',id);const double n=w.members.at(id).veterancy;return n>=1.0&&n<2.0;}
+inline bool elite(int id,auto& w){event(w,'E',id);return w.members.at(id).veterancy>=2.0;}
+inline bool ability3(int id,auto& w){
     event(w,'B',id,3);
     if(!veteran(id,w)&&!elite(id,w))return false;
     event(w,'T',id);const int type=w.members.at(id).type;event(w,'t',id,type);
@@ -60,7 +60,7 @@ inline bool ability3(int id,CellScatterWorld& w){
 // This helper is unwired; the existing Advance6/scatter refusals stay intact.
 inline void scatterCellResidents(int cell,const Coord& at,std::uint8_t ignoreMission,
     std::uint8_t ignoreDestination,std::uint8_t elevated,
-    CellScatterWorld& w,const CellScatterServices& services){
+    auto& w,const CellScatterServices& services){
     using namespace cell_scatter_detail;
     if(!services.grow||!services.release||!services.scatter||!w.cells.contains(cell))
         throw std::invalid_argument("Cell scatter requires explicit Cell and services");

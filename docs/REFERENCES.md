@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Cell-to-Unit Scatter joining](CELL_UNIT_SCATTER_WORLD_1006.md) follows exact base
+Cell+15C dispatch through actual Unit/world/destination and moving admission.
+Existing separately recovered portable algorithms are composed; no new upstream
+code/header/generated/lifted output, extracted table or dependency is incorporated.
+Initial associations and heap services stay supplied. Recomp/YR naming supplies
+no original behavior or permission to promote runtime Scatter.
+
 [Unit Scatter world joining](UNIT_SCATTER_WORLD_1006.md) follows exact base caller
 associations and executes actual nested coordinate/layer/map/admission/projection/
 Cell destination code. Existing portable algorithms are reused; no new upstream

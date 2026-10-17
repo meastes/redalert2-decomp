@@ -1,3 +1,122 @@
+# Handoff — Cell dispatch joins actual Unit Scatter/world
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. A new **separate unwired Unit-only Cell dispatch join** now
+executes complete original Cell snapshot/dispatch -> actual distinct Unit Scatter/
+world queries/moving admission -> Cell destinations. Later admission sees earlier
+commands. It installs destinations without pathfinding or advancing Units.
+Advance6/Process/production owned-world/full-preview/drawing/SDL Scatter joins
+remain open; every runtime Scatter/Advance6 refusal stays intact. Base RA2 first,
+then Yuri's Revenge remain incomplete. Read
+[CELL_UNIT_SCATTER_WORLD_1006.md](CELL_UNIT_SCATTER_WORLD_1006.md).
+
+Fresh exact-original execution and normal/ASan+UBSan/uncached replays match
+**165 sequences / 305 complete top-level Cell calls**, including **788 actual
+nested Unit Scatter calls**, 732 Unit destinations, 530 Foot destinations and
+529 actual Move_To calls. All five distinct actors dispatch; all 21 ramps execute.
+Actual moving-resident branch748 executes 170 times; actual admission returns
+0/2/6/7 occur 732/128/152/40 times. There are 64 actual distance returns and pending-
+switch true/false returns 8/2. Counters assert execution, not scenario names.
+Execution covers 2,754 distinct instructions, not all inspected branches. Canonical:
+`private/map-depth-1006/cell-unit-scatter-world-v6/`.
+
+Borrow actual actor/Drive/mission/target/queue/reference records, heads/Next/kind/
+owner/type/veterancy; share RNG/fallback/floor/cache. Binding makes no queries.
+Refresh motion only at admission consumption, after earlier dispatch writes.
+A nonnull Cell target is a distinct non-actor identity, never null or an actor ID.
+Preserve snapshot/prepass/head reload/late eligibility/growth-low-byte/cleanup,
+mission7 retained 24 words, independent commands/timers/references and observer
+restoration. Reject mirrored/split owners. Cell's ability3 promotion is separate
+from admission ability17: refuse the latter at actual consumption for promoted
+actors. Initial eligibility/short-track bytes remain supplied borrowed inputs.
+
+Original fixtures retain five distinct Unit/type/Drive addresses and ten Cell
+identities, plus a separate snapshot heap. Compare logged dispatch/query/return
+order, selected ordered stores, all actors' commands/24 queue words/timers/
+references/retained movement, full RNG, fallback/cache and Next/veterancy. Whole
+arenas/heap, immutable code/data/dispatch/slots/globals and caller registers/stack/
+canaries are guarded. Atomic shims at unchanged import targets perform actual
+counter increments/decrements: 1,608 matched acquire/release pairs. No original
+instructions are modified. No native machine-store-order, original heap/API,
+original-game observation, construction/startup, complete Process/world or frame
+claim follows. Authored shared resident lists are diagnostic inputs, not observed
+original-game placement or complete construction.
+
+Initial actor/type/House/Cell/slot/rules/registry/mission-control/speed/height/floor-
+template associations, membership/occupation, timer scratch and heap growth/
+disposal remain supplied. Zero-point pathfinder, Building Scatter, mission16/
+active Object destinations, owned nonnull disposal, bridge commands, promoted
+admission ability17 and special moving descriptors stay refused. Mission7/null
+in the destination extension remains inspected composition, not an executed
+original case for another caller to adopt. Supported prefixes may write before
+refusal; future previews must discard the complete unsupported call.
+
+Fresh parent `cell-scatter-v5` retains all 998 original v1 commands/labels/outputs;
+`unit-scatter-world-v5` retains all 477 v1 commands/labels/outputs and 771 top-level
+calls. Both modes plus uncached replay pass. All 154 initial new join fixtures also
+retain identical commands/labels/outputs; the 11 added live-branch fixtures now
+assert actual distance/pending execution. Closing inventory 182 preserves 176 prior
+record identities, refreshes 4 parent records and adds 2 join records. Earlier
+parent fresh global audits predate the final NEW-driver fixture correction;
+preflight verifies that sole changed file lies outside both parent source
+closures. Their own source identities remain current; all replay inventories are
+final. No old audit or closed finalizer is rewritten or rerun.
+
+**1,031 Python tests, 67 normal/66 sanitizer legacy CTests, `./test.command`, app
+build, both standalone builds, ten new native ownership/refusal checks and six
+retained world checks per mode pass.** The new runner remains outside the app/
+legacy CTest graph. App SHA256 stays
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL acceptance is claimed.
+Only Apple Silicon macOS is tested; local verification is not independent acceptance.
+
+Canonical original generation/comparison took 68.089s/0.191s; guarded wrapper
+fresh/normal/sanitizer/uncached times were 69.568s/3.098s/4.915s/4.702s. Parent
+Cell and world original generation/comparison took 1.600s/0.043s and 41.369s/0.241s.
+Some verification overlapped; these measure verification cost under contention,
+not game performance or controlled speedup. Full manual review/repair time was
+not measured. Pilots caught a missing register import; fixture review caught an
+impossible ordinary short-track true expectation and scenarios choosing an empty
+neighbor before the intended resident. The six-case private live pilot explicitly
+reached distance and both pending returns before final generation. Native refusal
+fixture repairs supplied its mission-control/House/numeric inputs. V4 audits
+correctly rejected source/runner changes during those repairs; failed/earlier
+attempts remain private and are not canonical. Results/instructions/guards were
+not relaxed. Preflight, one-shot closure, delivery and next work:
+`private/map-depth-1006/cell-scatter-world-candidate/`. Never rerun closed finalizers.
+
+The exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The existing local file made the authorized
+Windows transfer unnecessary. No upstream code/header/generated/lifted output,
+extracted table/dependency or runtime executable-read expansion. Proprietary
+originals/assets/research/results/binaries remain ignored and unshipped.
+Installations/discs and Outpost2 stay read-only. No workers, Windows actions/
+transfers, downloads, publication or system/Xcode/DRM changes occurred.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/cell-unit-scatter-world/cell-unit-scatter-world-vectors --guards
+```
+
+The recovery note gives standalone builds and original/replay commands. Next
+inspect actual Advance6 call arguments and needed nonzero/zero-point and mission
+paths, then join complete Process, production owned actors/mutable map, full
+discarded previews and drawing/SDL acceptance before enabling Scatter. Keep or
+recover every entered unsupported branch. General pathfinding, combat, economy,
+AI, campaigns, multiplayer, audio, original saves and YR remain open. Initial
+records, routes, clearance, controls and scheduling stay supplied. No startup/
+full-frame/whole-game completion claim. The full-game goal remains active. No push.
+
+## Previous checkpoint — Unit Scatter world queries and Cell destinations
+
 # Handoff — Unit Scatter world queries and Cell destinations
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

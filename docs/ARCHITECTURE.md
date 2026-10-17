@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+`CellUnitScatterWorld.hpp` composes complete Cell snapshot/dispatch with actual
+Unit Scatter/world/destination and moving admission. Its structural member view
+borrows heads/Next/kind/owner/type/veterancy; each Unit retains its actual Drive,
+mission, command and reference records. Motion projection refresh occurs only at
+admission consumption and preserves earlier dispatch effects, including nonnull
+Cell targets as explicit non-actor identities. It guards split/mirrored owners
+and entered promoted ability17 queries; initial records and named heap services
+remain supplied. This separate entry is unwired; no runtime or executable-read
+boundary changes. See [CELL_UNIT_SCATTER_WORLD_1006.md](CELL_UNIT_SCATTER_WORLD_1006.md).
+
 `UnitScatterWorld.hpp` now composes the existing Scatter policy through borrowed
 actor/Drive/mission/lifetime views with actual map/floor/layer/permission/level/
 stationary admission and destination algorithms. `ScatterProjection.hpp` adds the

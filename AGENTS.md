@@ -60,6 +60,20 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/CELL_UNIT_SCATTER_WORLD_1006.md`. A separate unwired complete Cell
+  snapshot/dispatch now reaches actual distinct Unit Scatter/world/destinations
+  and live moving admission. Borrow actual heads/Next/kind/owner/type/veterancy,
+  actors/Drives/mission/targets/queues/references; share RNG/fallback/floor cache.
+  Refresh motion only at actual admission, including earlier dispatch writes;
+  nonnull Cell target is a non-actor identity, never null or an actor ID. Binding
+  makes no world queries. Preserve snapshot/prepass/late eligibility/growth-low-
+  byte/cleanup and ordered per-actor state. Keep named heap/initial associations
+  supplied. Cell ability3 promotion is separate from admission ability17; refuse
+  the latter when entered by a promoted actor. Current original proof, actual
+  branch counts, replays and 182-record inventory are in HANDOFF. Advance6/Process/
+  production owned world/full previews/drawing/SDL still precede runtime Scatter;
+  preserve all existing refusals. No workers or runtime executable-read expansion.
+
 - Read `docs/UNIT_SCATTER_WORLD_1006.md`. A separate unwired nonzero-point Unit
   Scatter now joins actual coordinates/layer/floors/map/permission/level/stationary
   admission/projection and Cell destinations on shared logical identities. Borrow

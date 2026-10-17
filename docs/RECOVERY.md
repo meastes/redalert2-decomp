@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Cell-to-Unit Scatter](CELL_UNIT_SCATTER_WORLD_1006.md) joins complete original
+Cell dispatch to actual distinct Unit Scatter/world and Cell destinations.
+Live moving admission observes prior dispatched commands, with executed distance
+and pending-switch coverage checked separately from scenario labels. Fresh
+parent projections remain identical. Initial records and heap services remain
+supplied; runtime Scatter still awaits Advance6/Process/production-owned-world/
+full-preview/drawing/SDL joins. HANDOFF records current proof/replay totals.
+
 [Unit Scatter world queries and Cell destinations](UNIT_SCATTER_WORLD_1006.md)
 join the complete nonzero-point parent to actual coordinate/layer/floor/map,
 permission/level/stationary admission/projection and destination children:
