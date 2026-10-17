@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/ADVANCE_NEARBY_SCATTER_1006.md`. A separate complete ordinary Advance
+  now joins actual admission0/2/6/7 to the same Cell/Unit/nearby/destination tree.
+  Reuse the single movement kernel. Produce the scratch low word before movement;
+  incoming high word remains supplied. Retain queued direction across dispatch,
+  distinct candidate/head/destination identities, actual direction initialization
+  and complete post-dispatch continuation. Nonnull terminal target handling is
+  explicitly refused; Mark/occupation/notification and initial diagnostic records
+  remain supplied. Current proof/replays and unchanged parent inventory are in
+  HANDOFF. Complete Process, production owned world, discarded full previews/warm
+  drawing and actual SDL still precede runtime Scatter/Advance6. No workers or
+  runtime executable-read expansion. Earlier entries retain their checkpoint scope.
+
 - Read `docs/ADVANCE_CELL_SCATTER_1006.md`. Only result6 block 4A1F05..4A1F8D
   now joins actual Cell/Unit/nearby destinations. Separate candidate flags/second
   signed level query, saved actor Z, wrapped height difference and retained upper

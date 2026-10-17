@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Complete ordinary Advance through nearby Scatter](docs/ADVANCE_NEARBY_SCATTER_1006.md)
+now joins actual admission0/2/6/7 and Cell/Unit destinations on shared diagnostic
+records. The original function entry, scratch producer and continuation are tested;
+nonnull terminal targets remain refused. This remains unwired: complete Process,
+production world/previews/drawing/SDL precede displacement. The two-commandable-
+Rhino demo is unchanged. Current evidence/commands are in [HANDOFF](docs/HANDOFF.md);
+entries below describe earlier checkpoints.
+
 [Advance result6 dispatch](docs/ADVANCE_CELL_SCATTER_1006.md) now has an isolated
 original block proof through actual Cell/Unit/nearby destinations: 160 blocks and
 287 Unit calls. It distinguishes queued candidate checks from the final Drive-head

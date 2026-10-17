@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Complete ordinary Advance through nearby Scatter](ADVANCE_NEARBY_SCATTER_1006.md)
+now starts at4A1000 and returns through an audited caller, using actual admission
+and distinct Unit/Drive records on the same diagnostic map. The original caller
+produces the scratch low word before movement; only its incoming high word stays
+supplied. Actual direction initialization, admission0/2/6/7 and post-dispatch
+continuation are covered. Nonnull terminal target handling is explicitly refused.
+Process/production ownership/previews/drawing/SDL remain open; runtime guards stay.
+Current totals/replays are in HANDOFF. The following entries are earlier scopes.
+
 [Advance result6 dispatch block](ADVANCE_CELL_SCATTER_1006.md) verifies 160
 interior blocks with actual Cell/Unit/nearby/destination children and a distinct
 stock ten-root Drive numeric chain yielding divisor 104. Final primary/elevated
