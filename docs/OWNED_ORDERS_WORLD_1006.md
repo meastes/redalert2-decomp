@@ -7,6 +7,10 @@ actor's actual membership-bound Process state, queue and command record. Selecti
 is independent of these explicit command IDs. The application remains unchanged;
 Unit1 in `--resident-demo` is still inspection-only.
 
+The subsequent [scheduled-preview integration](OWNED_SCHEDULED_PREVIEW_1006.md)
+records the shared both-actor schedule and warm simulation/renderer isolation.
+Earlier open-preview statements below describe this command checkpoint.
+
 ## Original boundary and supplied policy
 
 The exact supplied executable is 4,485,392 bytes, SHA256

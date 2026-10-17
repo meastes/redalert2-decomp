@@ -4,11 +4,17 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Scheduled movement previews](docs/OWNED_SCHEDULED_PREVIEW_1006.md) advance both
+actual actors on a discarded world copy, using the same explicit schedule as live
+stepping. Warm simulation and renderer isolation checks accompany original
+Process/drawing comparisons. Selected-actor runtime routing and SDL acceptance
+remain next; the resident demo's second tank is still inspection-only.
+
 [Per-actor orders](docs/OWNED_ORDERS_WORLD_1006.md) add bounded routes, stops and
 deferred body turns over the shared world's actual records. Original command,
 later Process and complete drawing evidence is recorded in the opening handoff.
-Full scheduled preview/renderer isolation and runtime/SDL adoption remain open;
-the resident demo still has one commandable tank.
+The subsequent scheduled-preview note records isolation; runtime/SDL adoption
+remains open. The resident demo still has one commandable tank.
 
 [Independent turret commands](docs/OWNED_TURRET_WORLD_1006.md) now match original
 requests/automatic updates on both real actors through complete Process and shared

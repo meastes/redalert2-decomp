@@ -8,7 +8,13 @@ one mutable map. `OwnedUnitOrders` borrows that world for explicit per-actor
 commands; all command/turret/wait state stays on the world. Direct routing and
 deferred manual turns remain prototype policies. See
 [OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md) for the original command
-boundary and remaining preview/runtime/SDL gates.
+boundary. `OwnedUnitSchedule` shares the explicit both-actor Process/finalization
+order between live stepping and discarded `OwnedUnitMovePreview` clones.
+Clearance owns immutable mask bytes and never borrows rendering state. Acceptance
+applies only the live floor/order command, never advanced preview state. See
+[OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md) for isolation and
+the remaining runtime/SDL gates. Scheduling, routes and sampled clearance remain
+supplied policies.
 The native runtime loads the user's local game files without CD authentication,
 mounted-media checks, SafeDisc drivers or the original Windows launcher. Importing
 legitimate media is optional read-only preparation. Reproducing gameplay and

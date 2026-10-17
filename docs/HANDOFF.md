@@ -1,3 +1,118 @@
+# Handoff — shared scheduled movement previews and renderer isolation
+
+`OwnedUnitSchedule.hpp` now shares one explicit **Process0 -> Process1 ->
+finishTick0 -> finishTick1** schedule between live advancement and discarded
+`OwnedUnitMovePreview.hpp` command previews. Both use the actual distinct actor/
+Drive records, shared map and independent commands/turrets/waits. Clearance owns
+an immutable mask and borrows no renderer or floor callback. Accepted entry applies
+only the live floor/order effects, never advanced preview actors or simulated
+time. This is an **unwired integration checkpoint**; the SDL application remains
+unchanged, with one commandable mover and one inspection-only Unit.
+[OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md) records contracts,
+build/original/replay commands and limitations.
+
+The canonical fresh distinct-address original proof and normal/ASan/UBSan replays
+match **192 results /300 original Process calls /20 complete draws**. Each actor
+executes 150 original Process calls at its own address; actor1 is never executed
+at actor0's address. Commands run before each complete scheduled step. The two
+scenarios cover both actors' ramp movement, curved resident interaction, stops,
+replaced deferred body requests, their later actual Do_Turn, restarts, manual
+wrapped turret turns, shared drawing before/after preview checks and later Process.
+Six original Move_To, four Stop_Moving and two Do_Turn calls execute afresh.
+
+All returns, **4,762 selected ordered Process stores and 1,947 logged queries**
+match. Complete drawing retains 160 selected caller stores, both actor/shared-map/
+command views, body/turret/barrel/shadow matrices and keys, shared indexes/image/
+pool and world RGB565/depth/alpha projections. This verifies the bounded supplied
+schedule's consumption of recovered routines, not the original frame scheduler,
+every machine store, original UI observation or full-frame fidelity.
+
+**Nineteen native warm preview isolation checks** pass in both builds. They include
+replacement/append acceptance for both moving actors, another actor's deferred
+stop/body work, invalid inputs, immediate/late clearance, a late block on the
+other actor's route, tick limit, unsupported bridge, actual native Advance6/7
+refusals and an unrelated fault after both clone positions change. The excluded
+original Advance6/7 aftermath is never executed. The zero-speed diagnostic is a
+new supplied type at construction, retained by reclones; changing a bound service
+view alone does not change the context's supplied construction input.
+
+Every preview checks both source actors/all24 queues, command/turret/wait/selection,
+Cells/slots/Next/lists, House/discovery/occupation, buffers/floor/fallback and logical
+map associations; source pointer identities are checked separately. Warm renderer
+checks include both staging bytes, surface/dirty/entire image, full pool/cursor,
+all four type indexes and snapshot offsets, and world color/depth/alpha planes.
+Diagnostic index lookups run on copies. Later complete original/native draws and
+Process still match. Native checks establish these host policies and isolation;
+they do not establish original pathfinding, clearance or control behavior.
+
+Both actors' required named services/speeds are validated before Process0. Scoped
+reentry/fault cleanup, immutable clearance ownership and accepted live command-only
+application also pass. **951 Python tests, normal and ASan/UBSan CTests, and a
+strict C++20 standalone-header check pass.** The dedicated project leaves root
+CMake, application sources and legacy runner identities unchanged. Its checks are
+not registered in `./test.command` yet.
+
+Current proof: `unit-draw-1006/owned-scheduled-preview-v1/`; audits, logs, inventory,
+closing state and `NEXT_RUNTIME_SDL.md` live in
+`unit-draw-1006/owned-scheduled-preview-candidate/`. The fresh pilot separately
+matched 58 results /72 Process calls /eight complete draws before the full stream.
+Only pinned authored map/initial-route/label inputs are reused; no older expected
+actor/map/pose/cache/pixel supplies a new original result. Never rerun a closed
+finalizer or relabel old expectations.
+
+All 156 previous fixed record identities were checked unchanged. Full terrain
+source enumeration adds two headers, requiring fresh
+`map-depth-1006/terrain-runtime-map-v31` and both replays: all 13,515 Cells / 255
+source slices retain the exact previous projection. The closing inventory has
+**158 records: 154 unchanged, two refreshed terrain records and two new scheduled
+records**. Legacy 67 normal / 66 sanitizer CTests and prior actual resident/terrain SDL
+acceptance are retained by unchanged source/app identity, not claimed as new runs.
+The arm64 app remains SHA256
+`5e641de6297084149bcecd0f2c954550a1623b1433aba26cd93203e3f94c3810`.
+Only Apple Silicon macOS is tested. This is local verification, not independent
+acceptance or playable two-mover completion.
+
+Direct routes, sampled quarter-Cell clearance, scheduling, controls, target lifetime,
+initial actor/type/House/visibility/heap/camera/planes and named effects/padding
+remain supplied. Factory/callback contracts prohibit capturing live mutable owners;
+arbitrary external callback effects are not transactional. Live floor/order faults
+propagate; low-level order is not a general rollback facility. Unsupported
+Advance6/7 aftermath, scatter, nonzero57A/sound and earlier exclusions remain
+explicit refusals. No stationary/moving resident gate is made permissive.
+
+Fresh original generation took 222.718s, native comparison 0.744s and its wrapper
+244.998s. Normal/sanitizer/uncached replay wrappers took 10.801s / 13.911s /
+283.455s. The uncached control has identical source/input/runner/expectation
+identities and native results; only immutable inspection reuse differs. Fresh
+terrain/normal/sanitizer wrappers took 20.530s / 1.350s / 9.302s. Prior fixed inventory
+validation took 15.717s. These are verification costs during concurrent work, not
+game performance or a controlled project-wide speedup. Original execution/results
+and native comparisons were never cached. Initial native diagnostics used a route
+that missed the refusal seam and changed a bound speed view instead of supplying
+a type at construction; both were corrected before accepted evidence. An initial
+test include also failed compilation and was corrected. Build/repair costs are
+not fully measured. Logs remain private.
+
+Both private supplied executables remain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance stay distinct;
+pristine authenticity is unverified. The Windows copy already existed; no transfer
+or Windows action occurred. No workers, downloads/installations, source-install/
+disc/outpost2 writes, system/Xcode/DRM changes, publication or runtime executable-
+read expansion occurred. All proprietary inputs/results remain ignored. Base RA2
+then Yuri's Revenge remain incomplete; the full goal stays active.
+
+Try the unchanged demo with `./build.command`, `./test.command`, then
+`./run.command --resident-demo`. For the new headless checks, configure/build the
+dedicated project as documented above, then run
+`build/tools-env/bin/ctest --test-dir build/owned-scheduled-preview --output-on-failure`.
+Next: replace the opt-in resident runtime's legacy mirrored Simulation Drive/single
+Process seam with the actual world, explicit frame/scene inputs and selected-actor
+commands. Exercise actual SDL move/stop/body/turret/reset/interaction/refusal for
+both tanks before making Unit1 commandable. **Do not enable Unit1 controls early.**
+
+---
+
 # Handoff — verified per-actor route, stop and deferred body commands
 
 `OwnedUnitOrders.hpp` now borrows the stable `OwnedUnitWorld` for explicit

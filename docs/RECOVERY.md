@@ -1,10 +1,19 @@
 # Recovery evidence — base RA2
 
+[Scheduled preview integration](OWNED_SCHEDULED_PREVIEW_1006.md) executes complete
+Process0/Process1 and original-backed finalization on the two genuine actor/Drive
+addresses, with later shared complete drawing. Native warm-state checks separately
+verify discarded both-actor route/clearance previews and simulation/renderer
+isolation. The schedule, direct routes and clearance remain supplied policies;
+selected-actor runtime routing and actual SDL acceptance remain open. Current
+receipts and limits belong in the opening handoff.
+
 [Per-actor orders](OWNED_ORDERS_WORLD_1006.md) exercise original Move_To,
 Stop_Moving and Do_Turn on the genuine shared-world actors, with subsequent
 Process and complete drawing comparisons. Direct routes, queue replacement,
-deferred manual turns and scheduling remain supplied policies. Complete scheduled
-preview/renderer isolation and runtime/SDL acceptance still precede Unit1 commands.
+deferred manual turns and scheduling remain supplied policies. The subsequent
+scheduled-preview note records isolation; runtime/SDL acceptance still precedes
+Unit1 commands.
 Current receipts and coverage belong in the opening handoff.
 
 [Independent shared-world turret commands](OWNED_TURRET_WORLD_1006.md) now verify
