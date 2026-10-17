@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Inclusive RNG ranges](RANDOM_RANGE_1006.md) follow exact base Unit Scatter call
+sites and the already recovered raw XOR generator. Original execution determines
+the signed range, rejection consumption and overflow bypass. Existing reference/
+license limits remain; no upstream code/header/generated/lifted output, table or
+dependency is incorporated. Unit Scatter caller sites remain inspection only.
+
 [Cell snapshot/dispatch](CELL_SCATTER_1006.md) follows the already pinned base
 Advance6 call and actual Unit+15C vtable association. Exact executable instructions
 and fresh original execution establish the bounded Cell behavior; no external

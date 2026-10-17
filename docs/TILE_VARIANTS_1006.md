@@ -1,5 +1,9 @@
 # Supplied RA2 1.006 Cell variant selection and RNG step
 
+The later [inclusive range recovery](RANDOM_RANGE_1006.md) adds signed range and
+rejection behavior over this same raw generator. Seeding/scenario association and
+Unit Scatter remain open. The checkpoint below retains its original raw-step scope.
+
 October 15, 2026, after `039bedf`. This is an unwired prerequisite of the same
 terrain-aware Foot/world crossing and cliff capability. It follows
 [loaded theater bindings](THEATER_TILE_FILES_1006.md); it does not yet execute
