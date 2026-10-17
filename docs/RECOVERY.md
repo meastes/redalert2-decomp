@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Nearby search on shared Cells](NEARBY_LOCATION_MAP_1006.md) verifies 327 complete
+original searches with actual permission, rectangle/Cell admission, projection
+and table square root, without decision shims. Four actual retained 24 exits and
+all 32 radii execute. Both runner modes/uncached replay pass. The old policy freshly
+retains all 306 outputs. Unit/Cell Scatter and later runtime joins remain open.
+
 [Nearby Cell admission](NEARBY_CELL_ADMISSION_1006.md) verifies complete rectangle,
 Cell policy and direct permission in 2,372 fresh original calls, including actual
 nested Cell calls, occupation masks, wall rules and zero/unordered speed tests.

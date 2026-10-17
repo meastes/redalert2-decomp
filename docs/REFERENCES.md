@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Nearby search on shared Cells](NEARBY_LOCATION_MAP_1006.md) follows exact base
+5502E0 and its actual permission/admission/projection children, reusing recovered
+portable algorithms and field models. No new upstream code/header/generated/
+lifted output, extracted table or dependency is incorporated. YR/recomp naming
+supplies no authority to promote the still-unjoined Unit/Advance6 caller.
+
 [Nearby Cell admission](NEARBY_CELL_ADMISSION_1006.md) follows the exact base
 550CF0/478760/55A740 instructions and existing recovered map/overlay field models.
 No new upstream source/header/generated/lifted output, extracted table or

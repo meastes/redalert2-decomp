@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Nearby destination search on shared Cells](docs/NEARBY_LOCATION_MAP_1006.md)
+now joins actual permission, rectangle/Cell admission and projection in 327 complete
+original searches. The standalone policy retains all 306 earlier outputs. This
+unwired destination search adds no runtime movement; actual Unit Scatter and
+Advance6/Process/owned-world/preview/SDL joins remain next.
+
 [Nearby Cell admission](docs/NEARBY_CELL_ADMISSION_1006.md) now matches 2,372
 complete original calls, covering rectangle admission, its actual Cell child and
 permission from a Cell pointer. Zone resolution stays supplied; the required Unit

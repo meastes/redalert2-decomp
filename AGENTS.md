@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/NEARBY_LOCATION_MAP_1006.md`. The complete nearby parent now joins
+  actual pointer permission/rectangle/Cell admission/projection/table sqrt on one
+  borrowed map/fallback: 327 fresh searches, both replays and uncached control.
+  Generic policy uses live Cell level/flag refs; the legacy facade retains all 306
+  original outputs. Preserve ring/order/24/partition/frame/wrapped distance,
+  direct permission with no lookup and immediate shared fallback forwarding.
+  Zone-1/burrow0 and initial Cells/occupation/type/speed/shape/frame remain supplied
+  scope; entered unsupported children stay explicit. HANDOFF records 188 inventory,
+  including 184 unchanged prior records and 2 refreshed policy/2 new join records.
+  Actual zero-point Unit Scatter/Cell dispatch/Advance6/Process/owned-world/full
+  preview/drawing/SDL still precede runtime displacement. No workers/runtime reads.
+
 - Read `docs/NEARBY_CELL_ADMISSION_1006.md`. Separate complete rectangle550CF0,
   Cell478760 and direct-Cell permission55A740 now match 2,372 fresh original roots
   and normal/sanitizer/uncached replays. Borrow actual Cell/occupation/overlay/type/

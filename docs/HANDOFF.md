@@ -1,3 +1,119 @@
+# Handoff — nearby destination search joins actual shared-Cell children
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. New **separate unwired complete nearby search** now joins
+actual pointer permission, rectangle/Cell admission, center projection and table
+square root on one borrowed map/slot/fallback owner. It chooses a destination;
+it does not find routes, command Units or advance them. Zone-1/burrow0 is the
+required Unit zero-point caller profile; initial records and associations remain
+supplied. Actual Unit/Cell Scatter, Advance6/Process, owned-world/full-preview/
+drawing/SDL joins remain open. Runtime Scatter/Advance6 stays refused. Base RA2
+first, then YR remain incomplete. Read
+[NEARBY_LOCATION_MAP_1006.md](NEARBY_LOCATION_MAP_1006.md).
+
+Fresh exact-original execution and normal/ASan+UBSan/uncached replays match
+**327 complete searches**, with actual 10,014 permission calls, 6,603 rectangles,
+5,949 Cell admissions, 2,631 projections and 415,577 projection map lookups.
+Both returns of permission/rectangle/Cell admission execute. All 32 radii run;
+the common enumeration exit observes retained 24 four times. There are 1,440
+retained candidates: 1,226 preferred and 214 nonmatching final projections. Actual
+table roots total 257: 223 positive / 8 zero / 26 negative. Execution covers 1,091
+distinct instructions across seven complete ranges, not every inspected branch.
+Canonical: `private/map-depth-1006/nearby-location-map-v1/`.
+
+The original executes complete 5502E0 -> 55A740/550CF0 -> 478760/6A6A50 -> 548070/
+4BA410 in one guest. No decision/API shims or modified instructions are used.
+Zone 54F8F0 and burrowability 47C200 are not entered; request 65535 normalizes to -1
+at the actual parent. The Unit caller itself is inspection only in this proof.
+Do not label separately supplied associations as original startup/construction.
+
+`NearbyLocationPolicy.hpp` now holds the policy once; the old facade forwards to
+it. `NearbyLocationMap.hpp` borrows live Cell level/flags, occupation/overlay/type/
+speed inputs, permission shape, dimension1/frame/sentinel and actual map/fallback.
+Dimension0 comes from the same shape field consumed by permission. Local views
+contain references, not mirrored Cell values or copied world owners. Constructing
+the view makes no queries. Preserve duplicate radius 0, exact edge/interior order,
+append-before-projection/24 limit, failed retained projections, independent final
+projection/stable partition, signed frame remainder without RNG, wrapped signed
+distances and original negative-input table sqrt. Keep direct permission without
+an extra lookup, rectangle order/word offsets/overlay-before-speed 4, immediate
+fallback forwarding and saved Cell identity across nested queries. No floor/cache
+warming or runtime executable-read expansion is added.
+
+Compare ordered parent/permission/rectangle/complete Cell/projection/map/fallback
+queries, child arguments, return points/table-root values and final Cell records.
+Original whole arenas/unmodeled Cell/fallback bytes, slots/types/registry/speeds/
+geometry/frame/sentinel/code/tables and caller registers/stack/canaries are guarded.
+Four incoming native FP modes retain their caller setting. No native machine-
+store-order, FP exception-flag, original-game observation or full startup/global-
+lifetime claim follows. Native malformed-memory/projection-bound/missing-child
+refusals remain explicit, not original results or rollback. Unsupported prefixes
+may consume effects; future previews must discard the entire call.
+
+Parent `nearby-location-v3` freshly retains all 306 v2 commands/labels/outputs,
+with normal/sanitizer/uncached replays. Its supplied decision-service profile is
+not relabeled as this joined proof. **1,055 Python tests, 67 normal / 66 sanitizer
+legacy CTests, both standalone normal/sanitizer builds/CTests, 8 policy / 9 joined
+native guards per mode, app build and `./test.command` pass.** App SHA256 remains
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL claim. Only Apple
+Silicon macOS is tested. Local verification is not independent acceptance.
+The 188-record inventory retains 184 earlier records unchanged, refreshes 2 policy
+records and adds 2 map records. No earlier closed finalizer/receipt is rerun/rewritten.
+
+Joined original generation/comparison took 103.254s / 0.310s; guarded fresh/normal/
+sanitizer/uncached wrappers took 122.482s / 48.946s / 48.042s / 46.911s. Parent wrappers
+took 10.031s / 10.449s / 10.487s / 8.335s. Some checks overlapped, including replay reads;
+these measure verification cost under contention, not game performance or a
+controlled speedup. Full manual review/repair time was not measured. Six-case
+and focused pilots preceded canonical generation. The first full pilot correctly
+failed capacity coverage: the supplied diamond excluded enough candidates to
+leave 20. Geometry was corrected, and the common enumeration exit now asserts the
+actual retained count across all capacity branches. No algorithm/instruction/
+result or coverage requirement was weakened. Earlier attempts remain private and
+superseded. Preflight/closure/logs/delivery/next work:
+`private/map-depth-1006/nearby-map-candidate/`. Never rerun closed finalizers.
+
+Initial Cells/occupation/overlays/types/registry/speeds, shape/frame/sentinel and
+associations remain supplied. No Unit/Cell Scatter, Advance6, Process, production
+owned map, full preview, drawing or SDL join is added. General pathfinding/combat/
+economy/AI/campaigns/multiplayer/audio/original saves/YR remain open. Existing
+runtime exclusions stay intact; full-game goal remains active.
+
+The supplied executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The existing verified local file made the
+authorized Windows copy unnecessary; no transfer occurred. No upstream source/
+header/generated/lifted output, extracted table/dependency or runtime binary-read
+expansion. Existing private render data is reused only by these test runners.
+Proprietary originals/assets/research/results/binaries stay ignored/unshipped.
+Installations/discs/Outpost2 remain read-only. No workers, Windows operations/
+transfers, downloads, publication or system/Xcode/DRM changes occurred. No push.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/nearby-location-map --output-on-failure
+build/nearby-location-map/nearby-location-map-vectors --guards
+```
+
+The recovery note gives standalone builds and original/replay commands. Next
+execute actual zero-point Unit Scatter through this search and actual destination
+effects, then Cell dispatch -> complete Advance6/Process -> production owned
+actors -> full discarded previews/warm drawing isolation -> actual SDL acceptance
+before enabling displacement. Keep initialized-zero 852998/AD04C0 findings and
+actual Drive head+40 distinct from destination+34. Advance's height global and
+complete result6 caller effects remain open. Do not substitute a nonzero away
+point to reuse the earlier nonzero Scatter kernel.
+
+## Previous checkpoint — nearby Cell admission dependencies
+
 # Handoff — original nearby Cell admission dependencies
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including
