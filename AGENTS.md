@@ -60,13 +60,20 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/OWNED_TURRET_WORLD_1006.md` for original independent turret requests,
+  ordinary destination/body updates and complete Process/drawing on the same
+  actors. Manual override, scoped target lifetime, weapon services and padding
+  remain supplied. Command/preview/renderer integration and SDL acceptance still
+  precede Unit1 controls; the owner remains unwired.
+
 - Read `docs/OWNED_COMMAND_WORLD_1006.md` for the stable SDL-free composition
   owner. It uses exact actor references, independent command/turret/wait records,
   fresh clone bindings and scoped named services. Its dedicated CMake check
   project leaves the application and legacy runners unchanged. Preview operates
   only on the supplied copy; unrelated faults propagate. Numeric callbacks need
-  an explicit immutable lifetime. Independent turret/command evidence and full
-  preview/runtime/SDL acceptance still precede Unit1 commands.
+  an explicit immutable lifetime. Independent turret evidence is now recorded
+  separately; command and full preview/runtime/SDL acceptance still precede
+  Unit1 commands.
 - Read `docs/OWNED_UNIT_WORLD_1006.md`, `docs/MOVING_UNIT_ADMISSION_1006.md` and
   `docs/MOVING_RESIDENT_PROCESS_1006.md` for the next shared two-Process join.
   `docs/OWNED_UNIT_PROCESSES_1006.md` records the public explicit two-Process

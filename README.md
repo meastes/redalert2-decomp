@@ -4,11 +4,15 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Independent turret commands](docs/OWNED_TURRET_WORLD_1006.md) now match original
+requests/automatic updates on both real actors through complete Process and shared
+drawing. Controls and target lifetime remain adapters; runtime/SDL adoption is next.
+
 [Stable two-Unit command ownership](docs/OWNED_COMMAND_WORLD_1006.md) adds an
 SDL-free shared world owner, separate command/turret/wait records and cloned
 preview isolation. It remains unwired; the resident demo still has one commandable
 mover and one inspection-only Unit. The opening handoff records verification and
-the remaining independent turret, command routing and SDL gates.
+the remaining command, preview and SDL gates.
 
 [Selected ordinary Drive stores](docs/GROUND_DRIVE_STORES_1006.md) now match
 594 original scenarios /11,026 complete Advance calls, including the recovered

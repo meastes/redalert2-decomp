@@ -1,11 +1,16 @@
 # Recovery evidence — base RA2
 
+[Independent shared-world turret commands](OWNED_TURRET_WORLD_1006.md) now verify
+actual per-actor Facing requests, complete ordinary automatic updates and later
+Process/draw consumption. Manual override, scoped target lifetime and weapon
+services stay supplied. The opening handoff records receipts and remaining gates.
+
 [Stable command world ownership](OWNED_COMMAND_WORLD_1006.md) composes that
 two-Process binding with actual map/actor owners and separate command/turret/wait
 state. The dedicated runner keeps the original protocol and full Process/drawing
 comparisons. Native clone/service/preview checks establish host isolation, not
-original command or scheduler behavior. The new owner stays unwired; independent
-turret evidence and runtime/SDL acceptance remain open. The opening handoff gives
+original command or scheduler behavior. The owner stays unwired; command/preview
+integration and runtime/SDL acceptance remain open. The opening handoff gives
 the current receipts and limits.
 
 [Owned two-Process binding](OWNED_UNIT_PROCESSES_1006.md) now has a canonical

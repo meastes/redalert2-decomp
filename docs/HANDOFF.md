@@ -1,3 +1,92 @@
+# Handoff — independently verified turret commands on the shared world
+
+`OwnedUnitWorld::turnTurret` and `updateTurret` now have a separate fresh original
+proof on the same two genuine actor/Drive addresses, shared mutable map, complete
+Process and interleaved complete world drawing. Neither actor is copied onto the
+other's address. The existing owner algorithms needed no correction. This is a
+verification milestone; no application source or live SDL behavior changed.
+[OWNED_TURRET_WORLD_1006.md](OWNED_TURRET_WORLD_1006.md) records the actual addresses,
+supplied services, target/control boundaries and build/original/replay commands.
+
+The canonical proof and normal/ASan/UBSan replays match **three scenarios /
+867 results / 384 original Process calls / 30 original Facing requests /
+384 turret updates / 57 complete interleaved draws**. Of those updates,
+330 execute the actual complete ordinary Unit turret root; 54 are explicitly
+supplied manual-override root skips with actual Facing queries.
+Both actors enter busy, destination and body-following branches. Actor0's branch
+counts are 62 / 6 / 103; actor1's are 79 / 4 / 76.
+
+The stream covers interrupted turns, wrapped positive/negative deltas and
+unchanged desired requests, separate current/desired/start/timer/rate records,
+release to automatic destination/body following, reversed actor roles and ramp
+movement/drawing. Original automatic `+3F0` turning flags are read directly and
+compared to the native command views. Complete Process retains
+9,637 selected ordered stores, 3,259 logged queries and every return. Complete
+draws retain 456 selected caller stores, body/turret/barrel/shadow matrices and keys, shared
+indexes/image/pool, query hashes and world RGB565/depth/alpha outputs.
+
+Isolated turret calls check every entered instruction against inspected ranges,
+caller stack/callee-saved registers, permitted writes, immutable code/type/vtable/
+Drive inputs and both full actor arenas. Original turret stores remain private;
+their order is not claimed as a native store comparison. Temporary timer padding
+and the no-combat `+599` byte remain outside the native owner representation.
+Weapon-slot/disabled-weapon children, initial records and scheduling are supplied.
+Static targets are fixture records; other-actor targets call its actual coordinate
+getter. Target association is scoped/restored before Process/drawing, not original
+mission/contact lifetime recovery. Manual override is a prototype host policy.
+
+Current private evidence is `unit-draw-1006/owned-turret-world-v1/`, with fresh
+`report.json`/`expected.json`, normal/sanitizer replays and an identity-equal
+uncached-inspection control. Audits, logs, closing/commit state and
+`NEXT_COMMAND_OWNER.md` are under `unit-draw-1006/owned-turret-world-candidate/`.
+The authored schedule reuses only commands/labels from two-Process-v3 and pins that
+input file; every original result is freshly executed. No earlier expectation,
+actor, map, pose, cache or pixel supplies the new result. The dedicated runner
+actually calls the owner. Never rerun this or an earlier closed finalizer.
+
+All **945 Python tests** and both new normal/sanitizer native comparisons pass.
+All **152 prior replay records** retain their exact source/runner/input/receipt
+identities; the new closing inventory has **154 records: 152 unchanged and two
+new turret records**. Legacy CTests and actual resident/terrain SDL acceptance are
+retained by unchanged source/app identity, not claimed as new runs. The arm64 app
+remains SHA256
+`5e641de6297084149bcecd0f2c954550a1623b1433aba26cd93203e3f94c3810`.
+Unit1 remains inspection-only. Only Apple Silicon macOS is tested; this is local
+verification, not independent review, original UI observation or full-frame parity.
+
+Fresh original generation took 465.622s, native comparison 0.198s and the wrapper
+476.372s. The normal/sanitizer/uncached replay wrappers took 17.597s / 18.955s /
+306.770s during concurrent work. The unchanged legacy inventory validation took
+11.116s.
+These are verification costs, not game performance or a controlled project-wide
+speedup. Original execution/results and native comparisons were never cached.
+Two preliminary pilots stopped at the new fixture's map parser and explicit
+actual-address mapping guards. Their logs/partial diagnostics remain private.
+The corrected pilot matched 288 results/18 draws before the canonical proof added
+direct parent-turning-flag comparison. No failed pilot was relabeled as accepted.
+Build and other repair costs are not completely measured.
+
+Both supplied engines retain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain separate;
+pristine authenticity is unverified. All original material and results remain
+ignored. No workers, Windows actions/transfers, downloads/installations, source-
+install/disc/outpost2 writes, system/Xcode/DRM changes, publication or runtime
+executable-read expansion occurred. Base RA2 then Yuri's Revenge remain incomplete;
+the full reconstruction goal stays active.
+
+Try `./build.command`, `./test.command`, `./run.command --resident-demo`:
+one commandable mover and one inspection-only parked Unit. The owner remains
+**unwired in the application**. Next: direct route/stop/pending-body-turn operations
+on each actual actor record, complete both-actor scheduled preview/refusal and
+renderer isolation, then selected-actor SDL routing and actual movement/stop/body/
+turret/reset/interaction acceptance. Initial records, named services, direct
+routing/clearance/picking/camera/layer/scheduling remain supplied. **Do not enable
+Unit1 commands yet.** Unsupported Advance6/7 aftermath, scatter, nonzero57A/sound
+and earlier route exclusions remain explicit refusals.
+
+---
+
 # Handoff — stable shared world and per-actor command ownership
 
 `OwnedUnitWorld.hpp` now owns one stable `TerrainUnitContext`, the exact two

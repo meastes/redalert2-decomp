@@ -77,10 +77,11 @@ it is not a live type mutation or execution of the excluded original aftermath.
 
 `turnTurret` and `updateTurret` reuse the recovered Facing/bearing operations and
 existing ordinary target/body policy without duplicating movement state. Their
-per-actor integration is currently native ownership evidence. The canonical
-original Process/drawing stream retains supplied initial turrets and does not
-exercise these new command methods. Independent command/step original evidence
-is still required before selected-actor runtime promotion.
+per-actor original integration is now separately verified in
+[OWNED_TURRET_WORLD_1006.md](OWNED_TURRET_WORLD_1006.md). The original canonical
+owner stream retains supplied initial turrets; the separate extension exercises
+these methods before later Process and complete drawing. Command/preview and
+selected-actor runtime/SDL acceptance remain open.
 
 ## Build and reproduce
 
@@ -139,8 +140,9 @@ Rendering retains separate actor resources/registry/staging and shared type
 indexes/global pool; this owner adds no renderer cache or duplicate drawing state.
 Preview drawing and full scheduled command/refusal behavior still need integration.
 
-Independent turret command/step evidence, route/stop/body-turn policies over both
-actual records, complete preview/refusal isolation including renderer boundaries,
+With independent turret command/step evidence recorded separately, route/stop/
+body-turn policies over both actual records, complete preview/refusal isolation
+including renderer boundaries,
 selected-actor runtime routing and actual SDL move/stop/body/turret/reset/interaction
 acceptance still precede two-mover promotion. Unsupported Advance6/7 aftermath,
 scatter, nonzero57A/sound and earlier route exclusions remain refusals.
