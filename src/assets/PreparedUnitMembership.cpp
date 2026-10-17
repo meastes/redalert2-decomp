@@ -69,6 +69,7 @@ void PreparedUnitMembership::copyStateFrom(const PreparedUnitMembership& other){
 }
 const GroundDriveProcessState& PreparedUnitMembership::actorState(int id)const{return *actors_.at(id).state;}
 const UnitDiscoveryActor& PreparedUnitMembership::actorDiscovery(int id)const{return *actors_.at(id).discovery;}
+UnitDiscoveryActor& PreparedUnitMembership::actorDiscovery(int id){return *actors_.at(id).discovery;}
 void PreparedUnitMembership::notify(int id,int discoverer){
     auto& actor=*actors_.at(id).discovery;
     // Discovery's observer uses subject zero for its actor. Keep the shared

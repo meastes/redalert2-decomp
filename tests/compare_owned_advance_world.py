@@ -21,7 +21,10 @@ SOURCES=tuple(dict.fromkeys((*command_world.SOURCES,'tests/original_owned_advanc
 # Complete quoted-header closure for every retained native fixture/library source.
 SOURCES=tuple(dict.fromkeys((*SOURCES,
  'src/assets/ArchiveSequence.hpp',
+ 'src/assets/BorrowedPreparedUnitAdmission.hpp',
  'src/assets/UnitDrawMetadata.hpp',
+ 'src/sim/BorrowedUnitAdmission.hpp',
+ 'src/sim/UnitDestination.hpp',
  'src/platform/OwnedUnitOrders.hpp',
  'src/platform/OwnedUnitSchedule.hpp',
  'src/render/CachedVoxelShadow.hpp',

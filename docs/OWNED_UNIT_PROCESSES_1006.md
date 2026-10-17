@@ -1,5 +1,52 @@
 # Explicit owned two-Process binding
 
+## Current production binding — 2026-10-17
+
+`OwnedUnitProcesses` now uses `BorrowedPreparedUnitAdmission` against the actual
+membership-bound Drive/mission, Next/head, occupation and map owners. The old
+per-query admission/motion projection copies are gone. Additional supplied
+type/House/registry fields have stable lifetime in this binding. Live checks
+validate the bounded profile; they do not copy gameplay state. Fallback forwarding
+belongs to the borrowed binding; the observer never repeats its stores.
+
+The ordinary owned runtime and its diagnostic clones use this same binding.
+Runtime Scatter/6 remains refused. Complete Scatter Process adoption, a single
+retry/wait owner, cloned target rebinding and supplied displacement routing are
+still pending. This change does not supply construction, scheduling or pathfinding.
+
+A current fresh pilot matches 16 complete original Process calls (8 at each
+genuine actor address) and 9 interleaved complete draws, followed by normal and
+sanitizer cache hits against rebuilt runners. All 29 results, ordered selected
+stores/queries and supported state match. Native association/unknown-actor
+refusals remain. The broader historical matrix below retains its earlier scope;
+it was not regenerated or relabeled. Actual owned runtime/clone/refusal tests
+pass in both builds, as do 1,573 SDL frames and 58 baseline image comparisons.
+Measured costs and limits are in the opening handoff; current private evidence
+is `private/owned-scatter-integration-20261017/validation.json`.
+
+Use fresh audit/output names. The normal pilot command explicitly reuses eligible
+originals; a cold key generates a new bounded original sample and requires host
+Unicorn JIT. Add `--original-cache-require-hit` for a predictable native-only
+check; change `--native` to the sanitizer runner for sanitizer validation.
+
+```sh
+DEVELOPER_DIR=/Library/Developer/CommandLineTools \
+PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
+  build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/owned-process-pilot-new.audit.json \
+  tests/compare_owned_unit_processes.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/native/owned-unit-world-vectors --pilot \
+  --original-cache private/original-results \
+  --output private/owned-process-pilot-new
+
+./build.command
+./test.command
+./run.command --owned-demo
+```
+
+## Earlier complete matrix and original scope
+
 The canonical fresh proof and normal/ASan/UBSan replays pass **nine scenarios /
 1,064 results / 896 original Process calls / 132 complete interleaved draws**.
 There are 16,511 selected ordered Process stores, 5,855 logged coordinate/floor/
@@ -29,8 +76,8 @@ Current proof and acceptance status is in the opening [handoff](HANDOFF.md).
 The constructor validates both exact actor records, matching shared type speed
 bits, the membership/map pointer table, fallback and every slot association before
 installing callbacks. It performs no coordinate/floor query and warms no lazy
-state. Live admission refreshes the actual membership heads, Next, occupation,
-eligibility, body Facing, queue/head/destination and Drive records of both actors.
+state. Live admission now borrows membership heads, Next, occupation, eligibility,
+body Facing, queue/head/destination and Drive records of both actors at consumption.
 It does not infer activity from the `driving` byte. Unknown actor IDs and malformed
 host associations are explicit native refusals, not recovered original faults.
 
@@ -83,7 +130,8 @@ Advance admission6/7 and require the corresponding typed unsupported refusal,
 again preserving live state. Those native checks do not execute the excluded
 original Advance6/7 aftermath and do not establish full runtime preview acceptance.
 
-This binding is **not wired into the application**. Independent turret commands,
+At that earlier checkpoint this binding was **not wired into the application**.
+Independent turret commands,
 the stable shared world owner, full preview/command refusal isolation and selected
 actor runtime/SDL integration remain open. Unit1 stays inspection-only. Initial
 records, type/House/visibility/heap/camera/planes and named services remain

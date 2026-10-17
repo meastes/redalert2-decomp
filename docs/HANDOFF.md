@@ -1,5 +1,59 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Production admission uses actual owners — 2026-10-17
+
+`OwnedUnitProcesses` now binds `BorrowedPreparedUnitAdmission` to the application's
+actual two Drives, mutable missions, Next lists, Cell heads/occupation and terrain.
+It no longer refreshes copied admission or motion projections. Profile/association
+refusals remain; missing-slot stores forward through membership once, before the
+read-only observer. The existing ordinary 0/2/7 policy stays in force. This closes
+the production admission-copy blocker, **not runtime Scatter/6 or displacement**.
+See [OWNED_UNIT_PROCESSES_1006.md](OWNED_UNIT_PROCESSES_1006.md).
+
+A focused fresh original pilot matches **16 Process calls (8 per distinct actor)
+and 9 interleaved complete draws /29 results**, including ordered stores/queries
+and supported state. Both actual original actors remain at their separate
+addresses in one shared guest. Normal and sanitizer require-hit replays match the
+same immutable expectations and execute no original instructions. This proves
+the existing ordinary Process binding; it adds no complete Scatter Process1
+claim, original construction or original pathfinding. The older 896-call matrix
+was not regenerated or relabeled. Current sources/runners/receipts and validation:
+`private/owned-scatter-integration-20261017/validation.json`.
+
+Guarded fresh/normal-hit/sanitizer-hit wall times are **138.37s/16.36s/15.57s**;
+fresh original generation is 120.129s, native comparisons 0.122s/0.027s/0.425s.
+These overlapping bounded checks are not a project-wide speedup. The actual
+reference binding adds clone/setup work: current normal command validation
+measures 0.011727s (prior sample 0.001842s), sanitizer 0.203502s (prior 0.060647s),
+still with zero predicted ticks. Do not claim a command-latency improvement
+from this ownership change. The much larger full-journey admission cost remains
+removed. Manual review/repair time and total task wall are unmeasured.
+
+**1,153 Python tests, 67 normal/66 sanitizer root CTests, normal/sanitizer
+standalone runtime checks and `./test.command` pass.** Python regression caught
+three new transitive native headers missing from the Advance driver's declared
+fingerprints; these were added and regression passes. No original/native mismatch
+was found. Root build/check times are 33.57s/1.52s normal and 28.73s/7.25s sanitizer;
+final standalone build/check is 4.32s/2.96s normal and 15.82s/19.05s sanitizer.
+The final Python command takes 8.86s. No whole-inventory refresh or closed
+finalizer was run.
+
+The rebuilt SDL app passes **1,573 actual input/drawing frames** in 13.76s. Its
+trace and all 58 captured PPMs match the retained native baseline byte-for-byte;
+the arrival PNG was inspected. App SHA256:
+`31646810b74afcae67d82d62549591cfcec7f72e965c69e369b0c354b06870b0`.
+This is native integration, not original-frame fidelity or independent acceptance.
+
+Next bind the existing complete Process/Scatter tree to this same production
+owner. Preserve one retry/wait owner, rebind Cell targets in clones, and add the
+explicit supplied positive-route phase before idle destination cleanup. Then
+verify a distinct-original interaction and actual SDL displacement. Destination
+assignment alone is not movement. Keep runtime Scatter/6 refused until that join
+is verified; no further separately finalized representation is needed.
+Build/run/test: `./build.command`, `./run.command --owned-demo`, `./test.command`.
+Only Apple Silicon macOS is tested; whole-game reconstruction remains active.
+No workers, Windows actions, downloads, publication or runtime-read expansion.
+
 ## Implemented workflow improvements — 2026-10-17
 
 Normal `--owned-demo` movement now uses bounded command validation and a discarded
@@ -52,11 +106,11 @@ root5.06s; final focused evidence aggregation is14.460s. Manual review/repair
 time and total task wall are unavailable. No historical inventory/finalizer was
 refreshed or prior receipt relabeled.
 
-The two-tank occupied-area encounter is still incomplete: production admission
-still refreshes copied projections, runtime Scatter/6 remains guarded, and a
-Scatter destination still needs its supplied positive-route phase. Next join
-the existing borrowed kernels to these actual owners, verify distinct original
-Process identities and displacement, then exercise ordinary SDL commands.
+At this checkpoint production admission still refreshed copied projections;
+the newer section above closes that blocker. The two-tank occupied-area encounter
+is still incomplete: runtime Scatter/6 remains guarded, and a Scatter destination
+still needs its supplied positive-route phase. Verify distinct original Process
+identities and displacement, then exercise ordinary SDL commands.
 Do not restore full-journey admission or add another representation/finalization
 series. Build/run/test: `./build.command`, `./run.command --owned-demo`,
 `./test.command`. Only Apple Silicon macOS is tested; the whole-game goal remains
