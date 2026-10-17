@@ -8,6 +8,7 @@ from verify_advance_cell_scatter import verify,RANGES,TABLES,ROOTS,GLOBALS,CONST
 from unicorn import UC_HOOK_MEM_WRITE
 from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_ECX,UC_X86_REG_ESI,UC_X86_REG_EBP,UC_X86_REG_EIP,UC_X86_REG_FPCW
 class AdvanceCellScatterOracle(CellNearbyScatterOracle):
+ root_actor=ACTOR;root_drive=DRIVE
  ranges=RANGES;tables=TABLES;inspection_verify=staticmethod(verify)
  def __init__(self,exe):
   self.geometry_active=False;super().__init__(exe)
@@ -27,7 +28,7 @@ class AdvanceCellScatterOracle(CellNearbyScatterOracle):
   u.mem_write(self.block_sp-0x1e00,b'\xa7'*0x2000)
   u.mem_write(self.block_sp+0x18,pack(*c['candidate']));self.put(self.block_sp+0x14,c['scratch'])
   # Register/stack inputs are authored at this inspected interior boundary.
-  u.reg_write(UC_X86_REG_ESP,self.block_sp);u.reg_write(UC_X86_REG_EBP,DRIVE);u.reg_write(UC_X86_REG_ESI,DRIVE+0x40)
+  u.reg_write(UC_X86_REG_ESP,self.block_sp);u.reg_write(UC_X86_REG_EBP,self.root_drive);u.reg_write(UC_X86_REG_ESI,self.root_drive+0x40)
   self.event('geometry',*self.geometry_values)
   return BLOCK,[],0
  def checked_call(self,root,args=(),ecx=0,edx=0,**kw):
@@ -40,7 +41,7 @@ class AdvanceCellScatterOracle(CellNearbyScatterOracle):
   try:u.reg_write(UC_X86_REG_FPCW,0xe7f);u.emu_start(BLOCK,END,count=4000000)
   finally:u.hook_del(hook)
   assert u.reg_read(UC_X86_REG_EIP)==END and u.reg_read(UC_X86_REG_ESP)==self.block_sp
-  assert u.reg_read(UC_X86_REG_EBP)==DRIVE and u.reg_read(UC_X86_REG_ESI)==DRIVE+0x40
+  assert u.reg_read(UC_X86_REG_EBP)==self.root_drive and u.reg_read(UC_X86_REG_ESI)==self.root_drive+0x40
   assert bytes(u.mem_read(self.block_sp+0x100,0x100))==caller
   after=bytearray(u.mem_read(self.block_sp,0x100));after[0x14:0x15]=entry[0x14:0x15]
   after[0x5c:0x64]=entry[0x5c:0x64]
@@ -48,7 +49,7 @@ class AdvanceCellScatterOracle(CellNearbyScatterOracle):
   assert all(bytes(u.mem_read(p,n))==old for (p,n),old in zip(kw['inputs']+list(GLOBALS.items()),before))
   assert not self.unit_stack and not self.pending and self.context=='c' and self._block_zero is None
   assert bytes(u.mem_read(HEAP,HEAP_SIZE))==bytes(self.heap_expected)
-  self.event('scratch',self.word(self.block_sp+0x14));self.context='s';self.actor=ACTOR;self.drive=DRIVE;self.audit_calls+=1
+  self.event('scratch',self.word(self.block_sp+0x14));self.context='s';self.actor=self.root_actor;self.drive=self.root_drive;self.audit_calls+=1
  def code(self,u,a,n,ctx):
   if self.geometry_active:
    assert (a,n) in self.allowed or a==END,('Uninspected Drive geometry instruction',hex(a))
@@ -56,7 +57,7 @@ class AdvanceCellScatterOracle(CellNearbyScatterOracle):
    return
   if not self.active:return
   sp=u.reg_read(UC_X86_REG_ESP);ecx=u.reg_read(UC_X86_REG_ECX)
-  if a==0x4a1f38:self.emit('g','P',*self.coord(ACTOR+0x88))
+  if a==0x4a1f38:self.emit('g','P',*self.coord(self.root_actor+0x88))
   if a==0x476920:
    assert ecx==CELLS[self.c['cell']]
    assert [self.word(sp+4+i*4) for i in range(3)]==[0x852998,1,1]
