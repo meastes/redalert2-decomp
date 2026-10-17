@@ -1,5 +1,14 @@
 # Public reference workflow
 
+[Two-Process ownership research](OWNED_UNIT_PROCESSES_1006.md) uses the already
+installed [REA](https://github.com/morluto/rea)6.5.0 with Ghidra12.1.4 on the
+unresolved Process sound dependency713DB0. REA's MIT and Ghidra's Apache2.0
+licenses were checked locally; no tool code, decompiled output or dependency is
+incorporated or shipped. A separate ephemeral read-only session leaves Outpost 2
+and its active tools unchanged. Static pseudocode/assembly identifies hypotheses;
+exact-original/native checks remain required for recovered behavior. The earlier
+method assessment is closed; this analysis belongs to ordinary recovery work.
+
 The [bounded method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) consulted
 BFM-decomp's starting/bootstrap wiki pages and compiler-version/Rich metadata
 references. They provide process/toolchain hypotheses; no kit, upstream code,

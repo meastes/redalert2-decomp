@@ -1,4 +1,67 @@
-# Current state — recovery-method assessment after `6eac1dc`
+# Current state — independent two-Process research after `9f2f4df`
+
+[OWNED_UNIT_PROCESSES_1006.md](OWNED_UNIT_PROCESSES_1006.md) records a private
+two-actor implementation and exploratory original/normal/sanitizer comparisons:
+**960 original Process ticks /108 complete interleaved draws /1,074 compared
+outputs**. Both original actors execute at their genuine distinct addresses
+`1100000` /`4100000` in one guest on shared mutable Cells, Next/lists, House,
+occupation/discovery/recalculation, buffers, fallback/floors and drawing caches.
+The authored private C++ binding uses both live motion records and separate
+queue/Facing/retry/wait owners. No actor-address substitution, second guest or
+original result transfer supplies the join.
+
+Actual Advance admission2 occurs once for each actor in the two curve batches.
+Reversed-role following also reaches13 actor1 first-preparation2 results, six
+wait dword stores and both supplied failed-route options (nine option1 /four
+option2). The separate ordering projection matches832 ticks /13,832 selected
+actor/shared/ramp stores /5,038 coordinate-or-floor queries /429 decision or
+supplied failed-route results in both builds. **Full ordinary Drive ordering
+remains unresolved:** native Advance does not expose all index/terminal head/
+track stores. Failed diagnostic sources/output are retained; the successful
+narrower projection explicitly excludes those stores. Snapshots still compare
+all supported Drive values. Word queries/all machine stores are not compared.
+
+All pilot sources, runners, data identities, original results, replays, failed
+attempts, static analysis and `closing.json` stay ignored under
+`private/map-depth-1006/two-process-pilot/`. No production/runtime/CMake/canonical
+evidence-driver source changed, no new canonical proof was accepted, and no
+playable capability was promoted. Accepted gameplay/recovery remains `6eac1dc`;
+app SHA256 `56dfc7dfffc24f9287784732857c913acb257476223499d88c58b0934db0434c`
+and the prior closing receipt are unchanged. The14 focused evidence tests pass;
+prior909 Python /67 normal /66 sanitizer checks and SDL acceptance below belong
+to that accepted checkpoint and were not repeated wholesale for this private work.
+
+The closed method assessment is not reopened. Existing REA6.5.0/Ghidra12.1.4
+was used in a separate ephemeral read-only session on unresolved sound callee
+`713DB0`, with independent171-byte /65-instruction inspection. This clarifies
+sound-registry/voice dependencies only; it is static analysis, not behavioral
+recovery. Nonzero57A/sound refusal remains. Tool licenses were checked; no
+generated/decompiled code or dependency entered Git or the application.
+Outpost 2's installation/reference files were read only; its tools/settings/
+active sessions were not changed. No installation/download or Windows action/
+transfer occurred. Both private engine copies retain SHA256 `e6418111…e70f`;
+the approved Windows copy was already present.
+
+The four successful original batches cost981.685s in summed inspection/setup/
+execution intervals; narrower ordering replays cost0.033–0.680s each. Private
+invocation-local inspection reuse remains experimental. Full inherited research/
+failed-attempt/compile costs are unavailable. No performance-speedup claim.
+
+Next: add truthful ordinary Advance store observers, formalize the explicit owned
+two-Process binding and canonical driver with full identities, and verify joined
+refusals, clone/rebind/preview isolation, independent turret commands and both
+actors on nonflat terrain. Runtime selected-actor routing and actual SDL
+move/stop/turn/reset acceptance follow those gates. **Do not enable Unit1 commands
+yet.** Try `./build.command`, `./test.command`, `./run.command --resident-demo`:
+one commandable mover and one inspection-only parked Unit. Direct routing,
+clearance/picking/camera/layer scheduling, initial records and named services
+remain supplied. No full-frame/full-game claim. Only Apple Silicon macOS is tested;
+base RA2 then YR remain incomplete and the goal stays active. No workers or
+runtime executable-read expansion. Do not rerun either closed finalizer/assessment.
+
+---
+
+# Recovery-method assessment after `6eac1dc` — closed checkpoint
 
 The bounded [method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) is complete.
 It retains readable portable C++/SDL and exact-original differential verification.

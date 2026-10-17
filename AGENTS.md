@@ -62,6 +62,8 @@ note for unrelated work.
 
 - Read `docs/OWNED_UNIT_WORLD_1006.md`, `docs/MOVING_UNIT_ADMISSION_1006.md` and
   `docs/MOVING_RESIDENT_PROCESS_1006.md` for the next shared two-Process join.
+  `docs/OWNED_UNIT_PROCESSES_1006.md` records the private distinct-address pilot;
+  full Drive-store ordering and canonical/runtime acceptance remain open.
   Moving admission and result2 wait/retry helpers remain unwired. The opt-in
   resident demo has one commandable mover and one inspection-only parked Unit.
   Parked selection clears mover selection; RMB/G/Q/E/A/D/S must not command mover0

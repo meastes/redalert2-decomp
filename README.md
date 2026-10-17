@@ -4,6 +4,12 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Two-Process ownership research](docs/OWNED_UNIT_PROCESSES_1006.md) now checks
+genuine independent Process calls against both original actors in one guest,
+with native/sanitizer state and complete drawing comparisons. It is a private
+pilot; complete Drive ordering and runtime/SDL acceptance remain open. The
+resident demo's second tank remains inspection only.
+
 [Moving-resident Process callers](docs/MOVING_RESIDENT_PROCESS_1006.md) now
 match 163 fresh scenarios /964 complete original ticks, with normal and sanitizer
 replays. The separate entry preserves result2 wait/retry and recursive preparation
