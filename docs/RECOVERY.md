@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Admission over actual prepared owners](BORROWED_UNIT_ADMISSION_1006.md) matches
+187 scenarios / 241 exact original calls through one shared algorithm. The four
+direct legacy matrices freshly retain all 8,698 old scenario outputs; normal/
+sanitizer replays and the new binding's fresh uncached control pass. Initial
+records/associations remain supplied. The new binding is unwired; this is not
+Process1, full downstream inventory closure or runtime Scatter adoption. HANDOFF
+records current receipts, costs, SDL baseline and remaining integration work.
+
 [Complete ordinary Process with terminal/nearby Scatter](PROCESS_TERMINAL_SCATTER_1006.md)
 matches332 scenarios/339 complete original calls, including all three Advance
 callers, actual first/second preparation0/2/6/7, idle/null destination and direct

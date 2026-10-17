@@ -65,6 +65,20 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/BORROWED_UNIT_ADMISSION_1006.md`. The separate unwired
+  `BorrowedPreparedUnitAdmission` now borrows actual prepared mission/House,
+  Next/heads/occupation/terrain, Drive/body/route and target494 owners through the
+  single admission/gate/next-Cell policy. Binding makes no world queries; fallback
+  forwards exactly once before read-only observers. Keep Cell targets distinct
+  from actor IDs, actor1's exact addresses and saved point words. Rebind on clones;
+  do not copy reference maps or bound callbacks. Initial extra records/associations
+  remain supplied. Current direct proofs/replays and legacy projections are in
+  HANDOFF; this is not full downstream closure or Process1 adoption. Existing
+  owned runtime still uses its earlier projection policy. Actual Cell/Unit/
+  Advance/Process adoption, complete two-Process/drawing proof, full discarded
+  previews/warm storage isolation and SDL displacement precede Scatter/6 runtime.
+  Preserve all entered refusals and no workers/runtime-read expansion.
+
 - Read `docs/PROCESS_TERMINAL_SCATTER_1006.md`. A separate complete ordinary
   Process joins actual idle/preparation/result-bearing Advance/Cell/Unit/nearby/
   destination children through the single Process/preparation kernel. Preserve

@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Admission over actual prepared owners](docs/BORROWED_UNIT_ADMISSION_1006.md)
+now shares one recovered policy with the legacy APIs and observes live mission,
+list, occupation, terrain, Drive and target records without refresh copies.
+The separate binding is differentially verified and remains unwired. The playable
+two-Rhino baseline and runtime Scatter/Advance6 guards are unchanged. Current
+commands, receipts, caching and next integration are in [HANDOFF](docs/HANDOFF.md).
+Earlier entries below describe their checkpoint scopes.
+
 [Complete Advance with terminal targets](docs/ADVANCE_TERMINAL_SCATTER_1006.md)
 now joins movement, admission/Scatter and actual Cell/Foot target checks, clears
 and return flow in one kernel:292 scenarios/317 original calls match. Mission

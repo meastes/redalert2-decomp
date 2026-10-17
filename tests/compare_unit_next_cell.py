@@ -7,7 +7,7 @@ from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_unit_next_cell import verify
 SOURCES=('src/sim/UnitNextCell.hpp','src/sim/UnitNextCell.cpp','src/sim/UnitAdmission.hpp',
- 'src/sim/MovementGate.hpp','src/sim/UnitDiscovery.hpp','src/sim/TerrainOccupation.hpp','src/sim/Drive.hpp','src/sim/Facing.hpp','src/sim/Targeting.hpp',
+ 'src/sim/MovementGate.hpp','src/sim/UnitDiscovery.hpp','src/sim/TerrainOccupation.hpp','src/sim/Drive.hpp','src/sim/Facing.hpp','src/sim/Targeting.hpp','src/sim/OriginalMath.hpp',
  'tests/unit_next_cell_vectors.cpp','tests/original_unit_next_cell.py','tests/compare_unit_next_cell.py',
  'tests/test_unit_next_cell_evidence.py','tools/verify_unit_next_cell.py','tests/original_presentation.py',
  'tests/presentation_profiles.py','tests/presentation_evidence.py','tests/compare_original.py','tools/verify_terrain_visibility.py','CMakeLists.txt')

@@ -1,4 +1,54 @@
-# Handoff — original-result reuse across separate commands
+# Handoff — admission borrowing actual prepared owners
+
+`BorrowedPreparedUnitAdmission` now binds the actual prepared mission, House,
+Next/head lists, occupation, terrain attributes, Drive/body/route and target494
+owners without refresh copies. Binding makes no map/floor/permission queries.
+Missing-slot stores forward once through the shared map/membership/visibility
+fallback before read-only observers. Cell targets retain a non-actor identity.
+The legacy value APIs and borrowed entry share one admission/gate/next-Cell and
+moving-resident implementation. See
+[BORROWED_UNIT_ADMISSION_1006.md](BORROWED_UNIT_ADMISSION_1006.md).
+
+**187 scenarios / 241 original calls** match, including 1,020 distinct original
+instructions. Current normal/sanitizer replays and a fresh inspection-uncached
+control retain every command/label/output. Root admission is actor0 with actual
+resident1 children; this is not Process1 or the complete two-Process production
+join. Initial records, type/numeric inputs and associations remain supplied.
+Canonical: `private/map-depth-1006/borrowed-unit-admission-v3/`.
+
+All **8,698 prior direct legacy scenarios / 10,392 original calls** freshly retain
+their old projections across stationary/moving admission, gate interaction and
+next-Cell early paths, with current normal/sanitizer replays. Source fingerprints
+now include the exposed numeric/header dependencies; include-closure regressions
+check them. Current audits, command costs, historical hashes and validation:
+`private/borrowed-admission-candidate-20261017/`. Final borrowed fresh/normal/
+sanitizer/control guarded wall times are 1.327s/0.514s/11.427s/1.787s; fresh
+original generation/native comparison take 0.738s/0.129s. Four legacy generations
+report 21.520s aggregate original time. These are bounded verification costs,
+not game-performance or total task-wall measurements. Build and manual
+review/repair time are unmeasured. Failed/narrower attempts remain immutable.
+
+**1,133 Python tests, 67 normal/66 sanitizer root CTests, both new standalone
+ownership CTests and `./test.command` pass.** The rebuilt app passes the existing
+1,573-frame actual SDL input/drawing workflow; its arrival image was inspected.
+This checks the existing ordinary0/2/7 baseline. No original-frame parity or
+independent acceptance is claimed. Closed gameplay receipts/finalizers remain
+unchanged; the prior 204-record inventory is pinned to its earlier source commit,
+not represented as a current refresh of all downstream families.
+
+Playable capability remains two commandable Rhinos in `./run.command --owned-demo`.
+Build/test entry points remain `./build.command` and `./test.command`; standalone
+binding and exact-original commands are in the new note. The binding is separate
+and unwired. Next adopt its actual owners through the existing Cell/Unit/Advance/
+Process composition, prove Process0 -> Process1 -> interleaved complete draws ->
+later Process, then full discarded previews/warm renderer/storage isolation and
+actual SDL displacement. Runtime Scatter/Advance6 remains refused. Destination
+assignment is not movement; routing/clearance/scheduling/controls remain supplied.
+Only Apple Silicon macOS is tested. Base RA2, YR and the whole-game goal remain
+incomplete/active. No workers, Windows actions, downloads, publication, runtime
+read expansion or system/Xcode/DRM changes.
+
+## Previous checkpoint — original-result reuse across separate commands
 
 Whole-generation original expectation reuse now uses format v2. Exactly two
 reviewed orchestration variables, `CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX`, are

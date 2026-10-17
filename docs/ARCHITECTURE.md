@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+`BorrowedPreparedUnitAdmission` is a separate unwired binding over actual
+prepared map/membership and Unit/Drive records. Narrow typed field references
+serve the same admission/gate/next-Cell policies as the legacy value APIs; no
+refresh projection or second algorithm is added. Target pointers resolve at
+consumption, and shared fallback effects forward once before read-only observers.
+Binding makes no world queries. Complete Process composition, discarded previews,
+warm drawing/storage isolation and SDL displacement remain next. See
+[BORROWED_UNIT_ADMISSION_1006.md](BORROWED_UNIT_ADMISSION_1006.md).
+
 `ProcessTerminalScatterWorld.hpp` joins complete ordinary Process/preparation to
 actual result-bearing Advance, idle targets, Cell/Unit Scatter, nearby search
 and destination children on the same borrowed owners. The existing Process and
