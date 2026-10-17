@@ -1,3 +1,144 @@
+# Handoff — two commandable Rhinos on one owned terrain world
+
+The opt-in **`--owned-demo` now lets either Rhino move, stop, turn its body and
+independently aim/turn its turret** on the same mutable terrain world. Selection,
+replacement/appended routes, pause and reset enter the actual selected actor.
+`OwnedTerrainRuntime` owns one stable `OwnedUnitWorld`, explicit tick/pause/status
+and immutable clearance. There is no dummy `Simulation`, mirrored `Drive`, second
+map or actor1-as-actor0 execution. The existing `--resident-demo` still keeps its
+second tank inspection-only. Base RA2 and Yuri's Revenge remain incomplete.
+
+`OwnedSdlApp` dispatches before legacy Simulation construction. Rendering receives
+`OwnedUnitDrawFrame` and explicit scene/actor/turret references. Separate resources,
+registry IDs, visibility and staging bytes share all four type indexes, image,
+surface, pool and world planes. Factory initial actors retain actual height,
+Unlimbo and actor1-before-actor0 Mark; construction/type/House/visibility/poses,
+wait duration 8 and zero runtime padding remain supplied. Numeric services retain
+copied immutable data, never mutable GameAssets or a renderer. Selected markers
+and camera read actual coordinates. Complete queues, list/Next/occupation and
+floor/fallback ordering and preview isolation retain their earlier contracts.
+
+**755 actual SDL event/drawing frames pass.** The smoke injects events through the
+interactive handler, uploads/presents drawing and checks both actors' identities,
+poses and membership every frame. It exercises both selections, no-selection
+commands, independent turns, concurrent motion, occupied/future-occupied refusals,
+active-track stop, deferred body turn, waypoint append/arrival, replacement/
+retarget arrival, manual aim, pause/resume and reset. Warm caches are reused.
+Private frames and JSONL are under `unit-draw-1006/owned-runtime-sdl-pilot-host/`;
+`owned-runtime-candidate/SDL_ACCEPTANCE.json` records hashes and the exact app/source
+identities. A rendered both-moving frame was visually inspected. This is native
+SDL acceptance, not original UI observation or OS-level pointer automation.
+
+The fresh distinct-address original proof through **`OwnedTerrainRuntime::step`**
+passes **192 results /300 complete original Process calls /20 complete draws**.
+Each genuine original actor/Drive executes 150 Process calls in one guest.
+Runtime stepping retains Process0 -> Process1 -> finishTick0 -> finishTick1.
+Both ramp motion and curved resident interaction execute; commands include stops,
+replaced pending body requests, actual later Do_Turn, restarts and manual turret
+turns. Original results are generated afresh from authored initial map/routes/labels;
+no earlier expected actor/map/cache/pixel state supplies a new result.
+
+All returns, **4,762 selected ordered Process stores and 1,947 logged queries** match.
+Drawing retains 160 selected caller stores, both supported actor/map/command/
+turret/wait views, all 24 queues, body/turret/barrel/shadow matrices and keys,
+shared indexes/image/pool and world RGB565/depth/alpha projections. Six original
+Move_To, four Stop_Moving and two Do_Turn calls run afresh. Command timestamps
+remain explicit authored inputs; this is not original input timing, the original
+frame scheduler, every machine store, every renderer adapter or full-frame fidelity.
+
+The original proof has normal and ASan/UBSan replays plus an uncached control.
+All 19 retained warm preview isolation checks pass in both runners, including
+actual native unsupported Advance6/7 refusal and unrelated-fault propagation.
+The new normal/sanitizer runtime CTests check initial retained-resident pixel
+parity, no legacy admission/mirror, distinct concurrent movement and membership,
+command-only acceptance, occupied/future refusal, stop/deferred turns/turrets,
+pause/reset/append, explicit-frame warm rendering, both-service prevalidation,
+observer order/reentry, live-fault cleanup and signed32 tick wrap. A fault test
+initially used a query absent from the settled path; it was corrected to a
+reached observer boundary. Live failures propagate without rolling back ticks.
+
+**953 Python tests, normal/sanitizer runtime CTests, 67 normal /66 sanitizer
+legacy CTests and strict C++20 standalone headers pass.** All six rebuilt normal/
+sanitizer terrain runtime/membership/resident owned-data checks pass. The rebuilt
+application also passes baseline/light SDL smoke, inspection-only resident smoke
+and terrain crossing/ramp/cliff/blocked/stop/turn smoke. The ramp retains 44 updates,
+29 tilted /one lag /23 positive-height samples; the cliff retains Z416/depth-52/
+153 visible/886 rejected. These are native integration checks, not original
+whole-frame evidence. The nested runtime checks are not in `./test.command` yet.
+
+Current proof: `private/unit-draw-1006/owned-runtime-v1/`. The fresh pilot separately
+passed 58 results /72 Process calls /eight draws. Current terrain projection is
+`private/map-depth-1006/terrain-runtime-map-v32/`, with fresh original execution and
+both replays: all 13,515 Cells /255 source slices exactly retain v31's projection.
+Three new public headers enter its full source enumeration. Inventory is
+**160 records =156 unchanged +two refreshed terrain +two new runtime records**.
+The prior closed finalizer was not rerun. New audits, logs, source/app/SDL hashes,
+validation and closure are in `private/unit-draw-1006/owned-runtime-candidate/`.
+
+The rebuilt Mach-O arm64 app SHA256 is
+`fa9b8b9fc978b9c5c62ed70639ddf767abb481f7ba816ccb26b7812232f41fa5`.
+Only Apple Silicon macOS is tested. This checkpoint is locally verified, not
+independently accepted. Private data/frames are ignored and are not shipped.
+The app remains dynamically linked to the development libraries, not a packaged
+self-contained distribution.
+
+Try from the repository directory:
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either tank; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; G +2 Cells; Space pause; R reset.
+./run.command --owned-smoke-test private/my-two-tank-sdl
+./test.command
+build/tools-env/bin/ctest --test-dir build/owned-terrain-runtime --output-on-failure
+```
+
+[OWNED_TERRAIN_RUNTIME_1006.md](OWNED_TERRAIN_RUNTIME_1006.md) gives complete normal/
+sanitizer build, original/replay commands, control and ownership contracts and
+limitations. [OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md) retains
+the full discarded-preview contract. Public sources/tests/CMake must remain fixed
+during guarded invocations. Never rerun a closed finalizer or relabel expectations.
+
+Direct routes, sampled quarter-Cell clearance, selection/input/camera/visibility/
+layer order, target lifetime, deferred turns, two-actor scheduling, named
+mission/pathfinder effects and initial records remain supplied. Actual supported
+admission decides interaction; no stationary/moving resident branch is made
+permissive. Unsupported Advance6/7 aftermath, scatter, nonzero57A/sound and earlier
+exclusions remain explicit refusals. No general pathfinding, combat, AI, economy,
+campaign, multiplayer, save compatibility or YR implementation is added.
+
+Fresh runtime generation took 269.523s, native comparison
+0.796s and wrapper 287.659s. Normal/sanitizer/uncached
+replay wrappers took 11.005s /15.276s /
+281.523s. Fresh terrain/normal/sanitizer wrappers took
+20.087s /9.752s /27.135s.
+The uncached control has identical source/input/runner/expectation identities and
+native results; only immutable inspection reuse differs. These concurrent-run
+verification costs are not game performance or a controlled project speedup.
+Original execution/results and native comparisons were never cached. Build/repair
+costs are not fully measured. Early repairs included a missing PreparedData include,
+a CTest working-directory mistake, a test's incorrect Z0 expectation for a Z416
+actor, and make's stale target list after nested-project regeneration. A sandbox
+SDL attempt had no display; host-context SDL acceptance passed. Logs remain private.
+
+Both private executable copies remain 4,485,392 bytes, SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The Windows copy already existed; no transfer
+was needed. No workers, new Windows actions, downloads, source-install/disc/
+outpost2 writes, publication, system/Xcode/DRM changes or runtime executable-read
+expansion occurred.
+
+Next: recover a bounded excluded congestion/retry or route-failure caller path
+needed for two-tank interaction, with exact original ordered effects and a
+scenario acceptance gate before making it permissive. Keep the current two-tank
+baseline playable and preserve explicit refusals. This does not authorize an
+invented pathfinder, broad actor-count expansion or supplied combat behavior.
+The full-game goal remains active.
+
+## Previous checkpoint — scheduled previews
+
 # Handoff — shared scheduled movement previews and renderer isolation
 
 `OwnedUnitSchedule.hpp` now shares one explicit **Process0 -> Process1 ->

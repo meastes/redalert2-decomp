@@ -1,8 +1,10 @@
 # Scheduled two-Unit movement previews
 
 `OwnedUnitSchedule.hpp` and `OwnedUnitMovePreview.hpp` add SDL-free host adapters
-over the actual records in `OwnedUnitWorld`. The application remains unwired:
+over the actual records in `OwnedUnitWorld`. The subsequent [owned runtime integration](OWNED_TERRAIN_RUNTIME_1006.md) adopts
+these adapters in `--owned-demo`, with selected-actor SDL acceptance. The retained
 `--resident-demo` still has one commandable mover and one inspection-only Unit.
+Earlier open-runtime statements below describe this preview checkpoint.
 The opening [HANDOFF.md](HANDOFF.md) records accepted evidence and limitations.
 
 The schedule validates both actors' speeds and required named services before

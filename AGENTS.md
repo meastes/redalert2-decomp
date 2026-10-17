@@ -60,6 +60,19 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/OWNED_TERRAIN_RUNTIME_1006.md`. The opt-in `--owned-demo` now owns
+  one stable world, explicit tick/pause/status and immutable clearance; no dummy
+  Simulation or mirrored Drive. `OwnedSdlApp` dispatches before legacy Simulation
+  construction. Either actual actor is commandable after recorded SDL acceptance.
+  Render explicit `OwnedUnitDrawFrame` and scene references; retain distinct
+  resources/registry/staging and shared type/image/pool/world state. The older
+  `--resident-demo` remains inspection-only for Unit1. Preserve both modes.
+  Normal/sanitizer runtime tests, fresh distinct-address runtime Process/drawing,
+  terrain projection and actual SDL checks are in the opening handoff. Controls,
+  routing/clearance/frame schedule/initial records remain supplied. No general
+  pathfinding, combat, original UI/frame or whole-game claim follows. Current
+  runtime integration supersedes earlier unwired gates only in this bounded mode.
+
 - Read `docs/OWNED_SCHEDULED_PREVIEW_1006.md` for the shared explicit Process0 ->
   Process1 -> finishTick0 -> finishTick1 schedule and discarded command previews.
   Validate both actors before Process0; bind named services only to the clone.
@@ -68,9 +81,8 @@ note for unrelated work.
   faults. Commit accepted floor/order effects only, never advanced preview state.
   Warm source actor/map/association and renderer staging/index/image/pool/world
   isolation precedes runtime adoption. This is a supplied schedule/route/clearance
-  policy, not original pathfinding or frame scheduling. The owner remains unwired;
-  selected-actor runtime routing and actual SDL acceptance still precede Unit1
-  commands. Current receipts and limits belong in the opening handoff.
+  policy, not original pathfinding or frame scheduling. The runtime now adopts
+  this schedule/preview; current receipts and limits belong in the opening handoff.
 - Read `docs/OWNED_ORDERS_WORLD_1006.md` for per-actor route/stop/pending body
   commands over the actual shared-world records. `OwnedUnitOrders` borrows the
   world and original `DriveData::stopScale`; it owns no mirrored Drive or command
@@ -80,13 +92,12 @@ note for unrelated work.
   Direct routing, destination Z/clearance, deferred-turn and tick policies remain
   supplied. Low-level unsupported bridge orders may have written the destination;
   discard their preview. The scheduled-preview note records the subsequent
-  isolation integration; selected-actor runtime/SDL adoption still precedes Unit1
-  controls.
+  isolation integration; runtime/SDL adoption is recorded in the runtime note.
 - Read `docs/OWNED_TURRET_WORLD_1006.md` for original independent turret requests,
   ordinary destination/body updates and complete Process/drawing on the same
   actors. Manual override, scoped target lifetime, weapon services and padding
-  remain supplied. Selected-actor runtime routing and SDL acceptance still
-  precede Unit1 controls; the owner remains unwired.
+  remain supplied. Selected-actor runtime routing and SDL acceptance are recorded
+  separately in the runtime note.
 
 - Read `docs/OWNED_COMMAND_WORLD_1006.md` for the stable SDL-free composition
   owner. It uses exact actor references, independent command/turret/wait records,
@@ -94,8 +105,8 @@ note for unrelated work.
   project leaves the application and legacy runners unchanged. Preview operates
   only on the supplied copy; unrelated faults propagate. Numeric callbacks need
   an explicit immutable lifetime. Independent turret evidence is now recorded
-  separately; command and full preview/runtime/SDL acceptance still precede
-  Unit1 commands.
+  separately; subsequent command/preview/runtime/SDL acceptance is recorded
+  in the newer notes.
 - Read `docs/OWNED_UNIT_WORLD_1006.md`, `docs/MOVING_UNIT_ADMISSION_1006.md` and
   `docs/MOVING_RESIDENT_PROCESS_1006.md` for the next shared two-Process join.
   `docs/OWNED_UNIT_PROCESSES_1006.md` records the public explicit two-Process
@@ -103,10 +114,9 @@ note for unrelated work.
   `docs/GROUND_DRIVE_STORES_1006.md` adds selected ordinary Advance Drive stores
   and the zero-head/driving-byte correction. Both actors' first2/wait/failed-route
   options, narrow Advance2 and first/second stationary6 now have actual coverage.
-  `OwnedUnitProcesses` remains unwired in the application. Stable shared world/
-  command/turret ownership and complete preview isolation precede runtime/SDL
-  selected-actor adoption. The opt-in
-  resident demo has one commandable mover and one inspection-only parked Unit.
+  `OwnedUnitProcesses` is now adopted by the opt-in owned runtime. Stable shared
+  world/command/turret ownership and complete preview isolation are retained. The
+  opt-in resident demo has one commandable mover and one inspection-only parked Unit.
   Parked selection clears mover selection; RMB/G/Q/E/A/D/S must not command mover0
   while parked1 is selected. Preserve existing moving-resident, unsupported
   nonzero Advance and scatter refusals until verified adoption.
@@ -129,7 +139,8 @@ note for unrelated work.
   named services remain supplied. Direct routing/clearance/picking/controls/
   layer ordering/frame scheduling are adapters. Require genuine distinct-address
   Process0 -> Process1 -> interleaved complete draws -> later Process evidence,
-  actual interaction/refusal coverage and SDL acceptance before Unit1 commands.
+  actual interaction/refusal coverage and SDL acceptance for Unit1 commands.
+  The runtime note records that bounded acceptance; preserve its checks.
 
 Optional guarded inspection reuse is documented in `docs/INSPECTION_REUSE.md`.
 Use `tools/run_evidence.py` with a new private audit and explicit binary/runner

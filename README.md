@@ -4,6 +4,18 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Two commandable Rhinos](docs/OWNED_TERRAIN_RUNTIME_1006.md) now run in the opt-in
+`./run.command --owned-demo` on one shared mutable terrain world. Select either
+tank, RMB to move, Ctrl-RMB to append, Shift-RMB to aim, Q/E to turn its body,
+A/D its turret, S to stop and R to reset. This runtime has no mirrored Simulation
+or Drive. Controls, direct routes, clearance and scheduling remain supplied
+policies. The opening handoff records original-routine and native SDL evidence;
+base RA2 and Yuri's Revenge remain incomplete. The older `--resident-demo` keeps
+its second tank inspection-only.
+
+Earlier entries below describe their checkpoint states. Runtime/SDL gates that
+were open there are closed only within the new bounded profile above.
+
 [Scheduled movement previews](docs/OWNED_SCHEDULED_PREVIEW_1006.md) advance both
 actual actors on a discarded world copy, using the same explicit schedule as live
 stepping. Warm simulation and renderer isolation checks accompany original
