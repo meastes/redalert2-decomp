@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/NEARBY_LOCATION_1006.md`. Advance6 passes initialized-zero 852998,
+  so its Unit Scatter branch needs nearby destination search, not the earlier
+  nonzero-point kernel. The separate complete 5502E0 policy now matches 306 fresh
+  original calls and normal/sanitizer/uncached replays. Preserve duplicate radius 0,
+  exact ring order, append-before-projection/24 limit, independent final projection,
+  signed frame remainder, wrapped signed squared distance/negative table sqrt,
+  live late frame/target and shared fallback identity. Permission/rectangle/
+  burrowability/projection and initial records remain supplied. Actual Unit/Cell
+  callers, Advance6/Process/owned world/full previews/drawing/SDL still precede
+  runtime Scatter. Direct 55A740 consumes a Cell; do not add an extra lookup.
+  HANDOFF records proof/184-record closure. No workers/runtime-read expansion.
+
 - Read `docs/CELL_UNIT_SCATTER_WORLD_1006.md`. A separate unwired complete Cell
   snapshot/dispatch now reaches actual distinct Unit Scatter/world/destinations
   and live moving admission. Borrow actual heads/Next/kind/owner/type/veterancy,

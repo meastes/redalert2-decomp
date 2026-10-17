@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+`NearbyLocation.cpp` adds the complete original nearby-Cell candidate search
+policy as a separate SDL-free dependency. It borrows live world/target references,
+preserves fixed candidate arrays, frame selection and original numeric distance,
+and names permission/rectangle/burrowability/projection/sqrt services explicitly.
+It adds no route search or runtime binding. Actual Advance6 inspection requires
+the zero-point Unit Scatter branch, whose child/world joins remain open. See
+[NEARBY_LOCATION_1006.md](NEARBY_LOCATION_1006.md).
+
 `CellUnitScatterWorld.hpp` composes complete Cell snapshot/dispatch with actual
 Unit Scatter/world/destination and moving admission. Its structural member view
 borrows heads/Next/kind/owner/type/veterancy; each Unit retains its actual Drive,
