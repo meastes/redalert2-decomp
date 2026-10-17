@@ -3,6 +3,12 @@
 The engine is a native C++20 program. SDL3 owns windows, input, frame presentation,
 and the monotonic clock. The first host tested is Ivalice, an Apple Silicon Mac.
 There is no Wine, Rosetta, Windows process, or original-code execution in the app.
+The unwired `OwnedUnitWorld` composition owns the two actual Process records and
+one mutable map. `OwnedUnitOrders` borrows that world for explicit per-actor
+commands; all command/turret/wait state stays on the world. Direct routing and
+deferred manual turns remain prototype policies. See
+[OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md) for the original command
+boundary and remaining preview/runtime/SDL gates.
 The native runtime loads the user's local game files without CD authentication,
 mounted-media checks, SafeDisc drivers or the original Windows launcher. Importing
 legitimate media is optional read-only preparation. Reproducing gameplay and

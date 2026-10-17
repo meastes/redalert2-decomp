@@ -4,9 +4,16 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Per-actor orders](docs/OWNED_ORDERS_WORLD_1006.md) add bounded routes, stops and
+deferred body turns over the shared world's actual records. Original command,
+later Process and complete drawing evidence is recorded in the opening handoff.
+Full scheduled preview/renderer isolation and runtime/SDL adoption remain open;
+the resident demo still has one commandable tank.
+
 [Independent turret commands](docs/OWNED_TURRET_WORLD_1006.md) now match original
 requests/automatic updates on both real actors through complete Process and shared
-drawing. Controls and target lifetime remain adapters; runtime/SDL adoption is next.
+drawing. Controls and target lifetime remain adapters; preview/runtime/SDL adoption
+remain open.
 
 [Stable two-Unit command ownership](docs/OWNED_COMMAND_WORLD_1006.md) adds an
 SDL-free shared world owner, separate command/turret/wait records and cloned

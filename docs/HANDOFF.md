@@ -1,3 +1,110 @@
+# Handoff — verified per-actor route, stop and deferred body commands
+
+`OwnedUnitOrders.hpp` now borrows the stable `OwnedUnitWorld` for explicit
+per-actor commands over its actual Process, queue, command, turret and wait
+records. It owns no mirrored Drive, second map or drawing state. Pure bounded
+route construction, alias-safe all 24 queue replacement, independent stops,
+interrupted pending body turns and explicit tick finalization are implemented.
+This is an unwired command integration checkpoint; **the SDL application is
+unchanged and Unit1 remains inspection-only**.
+[OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md) records the original
+boundary, supplied policies, build/original/replay commands and remaining gates.
+
+The canonical fresh distinct-address original proof and normal/ASan/UBSan replays
+match **599 results /280 complete original Process calls /16 complete draws**.
+It actually executes four `Move_To` calls (`49FE30`), eleven `Stop_Moving` calls
+(`49FEF0`, including stops inside body commands) and six `Do_Turn` calls
+(`4A0FD0`) on the two genuine actor/Drive addresses. Neither actor is executed at
+the other's address. Both actors take idle and deferred body-turn paths; three
+pending requests reach original Do_Turn after their committed tracks finish, and
+an earlier pending request is replaced. Restart, wrapped deltas, manual turret
+requests, ramp movement and later interleaved drawing are included.
+
+All 280 Process returns, **1,737 selected ordered stores and 1,120 logged queries**
+match. Complete draws retain 128 selected caller stores, both actor snapshots,
+body/turret/barrel/shadow matrices and keys, shared indexes/image/pool and world
+RGB565/depth/alpha projections. Isolated command calls audit inspected ranges,
+caller stack/callee-saved registers, immutable code/type/vtable inputs and both
+actor/Drive arenas. Original command store traces remain private; these are
+**not a native ordered-command-store proof**. Disabled predicates, timer padding,
+initial records and named services remain supplied. This new command schedule
+executes 18 automatic turret roots and 262 supplied manual-override skips; the
+separate earlier turret proof retains its broader automatic branch coverage.
+
+Original stop uses the exact loaded binary64 cap `0.30000001192092896`, preserves
+a lower percentage and leaves committed head/track/index/accumulator/driving state
+alone. Do_Turn forwards to the actual body's Facing. Prototype policies still
+supply diagonal-first routes, destination Z/clearance, all 24 command queue writes,
+coordinate-target lifetime, deferred manual-turn behavior and scheduling.
+`finishTick` clears arrived targets before turret update and applies pending body
+turns afterward. Low-level bridge orders are explicitly unsupported and can have
+written their destination before throwing; discard the preview instead of
+assuming the low-level method is an atomic live request.
+
+Native checks separately pass pure direct/append/committed-head routing and 23-Cell
+limits, alias-safe queues, no-query invalid-input refusals, explicit actor routing
+independent of selection, independent stop/wait state, committed-track retention,
+wrapped/interrupted pending turns, turret/body ordering, warm clones and rejected/
+bridge command-preview isolation. **949 Python tests, the new normal and ASan/UBSan
+CTest, and strict C++20 standalone-header checks pass.** Native checks establish
+these host policies and isolation, not original pathfinding or full scheduled
+preview acceptance.
+
+Current command evidence is `unit-draw-1006/owned-orders-world-v1/`: fresh original,
+normal/sanitizer replays and an identity-equal uncached-inspection control. Its
+input schedule pins/reuses only authored map/initial-command inputs from the old
+two-Process receipt; no earlier expected actor/map/pose/cache/pixel supplies a new
+result. Audits, logs, inventory, closing/commit records and
+`NEXT_SCHEDULED_PREVIEW.md` are in `unit-draw-1006/owned-orders-world-candidate/`.
+Never rerun this or an earlier closed finalizer.
+
+All 154 prior fixed source/runner/receipt identities were checked unchanged. The
+terrain driver's full-source enumeration adds the new header, requiring fresh
+`map-depth-1006/terrain-runtime-map-v30` and both replays: 13,515 Cells / 255 source
+slices retain the exact previous output projection. The closing inventory has
+**156 records: 152 unchanged, two refreshed terrain records and two new command
+records**. Older receipts remain intact. Legacy 67 normal / 66 sanitizer CTests and
+actual resident/terrain SDL acceptance are retained by unchanged source/app
+identity, not claimed as new runs. The arm64 app is still SHA256
+`5e641de6297084149bcecd0f2c954550a1623b1433aba26cd93203e3f94c3810`.
+Only Apple Silicon macOS is tested. This is local verification, not independent
+review, original UI observation, playable two-mover acceptance or full-frame parity.
+
+Fresh original generation took 233.368s, native comparison
+0.131s and its wrapper 245.033s. Normal/sanitizer/uncached
+replay wrappers took 11.563s /12.533s /276.777s.
+The fresh map wrapper took 16.926s; both map replay wrappers took
+12.732s /25.207s. Prior fixed inventory validation took 18.399s.
+These are verification costs during concurrent work, not game performance or a
+controlled project-wide speedup. Original execution/results and native comparisons
+were never cached. The passing pilot retained 111 results/48 Process calls / two
+draws before the full schedule. One new evidence-test assertion initially changed
+only the envelope rather than its paired receipt; it was corrected before the
+passing 949-test run. The first map command selected the unpatched `private/game`
+data directory and stopped at its missing derived ramp data; the retry used the
+configured patched installation. Both diagnostics remain private; neither failure
+was relabeled as accepted. Build and other repair costs are not fully measured.
+
+Both supplied private engines retain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance stay separate;
+pristine authenticity is unverified. The approved Windows copy already existed;
+no new transfer or Windows action occurred. No workers, downloads/installations,
+source-install/disc/outpost2 writes, system/Xcode/DRM changes, publication or runtime
+executable-read expansion occurred. All original material/results remain ignored.
+Base RA2 then Yuri's Revenge remain incomplete; the full goal stays active.
+
+Try `./build.command`, `./test.command`, `./run.command --resident-demo` for the
+existing one-mover/inspection-only tank demo. The new headless check uses
+`build/tools-env/bin/ctest --test-dir build/owned-orders-world --output-on-failure`
+after the dedicated build documented above. Next: complete same-schedule both-actor
+command/clearance previews, refusal and renderer index/image/pool isolation, then
+selected-actor SDL routing and actual move/stop/body/turret/reset/interaction
+acceptance. **Do not enable Unit1 commands yet.** Unsupported Advance6/7 aftermath,
+scatter, nonzero57A/sound and earlier route exclusions remain refusals.
+
+---
+
 # Handoff — independently verified turret commands on the shared world
 
 `OwnedUnitWorld::turnTurret` and `updateTurret` now have a separate fresh original

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Per-actor orders](OWNED_ORDERS_WORLD_1006.md) exercise original Move_To,
+Stop_Moving and Do_Turn on the genuine shared-world actors, with subsequent
+Process and complete drawing comparisons. Direct routes, queue replacement,
+deferred manual turns and scheduling remain supplied policies. Complete scheduled
+preview/renderer isolation and runtime/SDL acceptance still precede Unit1 commands.
+Current receipts and coverage belong in the opening handoff.
+
 [Independent shared-world turret commands](OWNED_TURRET_WORLD_1006.md) now verify
 actual per-actor Facing requests, complete ordinary automatic updates and later
 Process/draw consumption. Manual override, scoped target lifetime and weapon

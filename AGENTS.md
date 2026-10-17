@@ -60,10 +60,20 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/OWNED_ORDERS_WORLD_1006.md` for per-actor route/stop/pending body
+  commands over the actual shared-world records. `OwnedUnitOrders` borrows the
+  world and original `DriveData::stopScale`; it owns no mirrored Drive or command
+  state. Explicit commands replace all24 queue words; Process retains tails.
+  Keep committed tracks on stop, wrap pending turns against actual desired Facing,
+  and clear arrival targets before turret update, then apply deferred body turns.
+  Direct routing, destination Z/clearance, deferred-turn and tick policies remain
+  supplied. Low-level unsupported bridge orders may have written the destination;
+  discard their preview. Full both-actor scheduled preview and renderer isolation
+  still precede selected-actor runtime/SDL adoption and Unit1 controls.
 - Read `docs/OWNED_TURRET_WORLD_1006.md` for original independent turret requests,
   ordinary destination/body updates and complete Process/drawing on the same
   actors. Manual override, scoped target lifetime, weapon services and padding
-  remain supplied. Command/preview/renderer integration and SDL acceptance still
+  remain supplied. Complete scheduled preview/renderer integration and SDL acceptance still
   precede Unit1 controls; the owner remains unwired.
 
 - Read `docs/OWNED_COMMAND_WORLD_1006.md` for the stable SDL-free composition
