@@ -1,3 +1,120 @@
+# Handoff — moving-resident Process wait and retry callers
+
+After `02dbe03`, [MOVING_RESIDENT_PROCESS_1006.md](MOVING_RESIDENT_PROCESS_1006.md)
+adds a separate opt-in shared-kernel entry joining actual moving Unit admission
+through complete ordinary Process/preparation/Advance. **163 fresh scenarios /
+964 complete original Process ticks**, normal and ASan/UBSan replays pass. The
+helper remains unwired. The resident SDL demo keeps one mover and one inspection-
+only parked tank, with moving-resident/nonzero Advance/scatter refusals intact.
+Complete base RA2, then Yuri's Revenge, remain incomplete. Keep the goal active.
+
+First2 retains the recovered old-head clear before testing5A1; a zero byte writes1
+then wait+558/+55C/+560 in order. The suite measures72 initializations /216 wait
+dword stores. Separate retry and wait records preserve signed wrapped timeout
+arithmetic and start=-1. A nonzero retry follows the bounded57A-zero path, clears
+57A and Drive track while retaining queues (100 actual completion entries).
+Expired retry selects named supplied failed-pathfinder option1 or2 (388 /379
+actual calls). Second2 recursively prepares with arguments1/1 (two actual calls),
+forcing its second direction to the first. Only the Unit-kind1/Passive0 rejected-
+switch boundary permits Advance2; other nonzero Advance/scatter outcomes remain
+refused. Initial nonzero57A/sound behavior is outside the native domain.
+
+Actual admission2 returns867 first preparation /two second /one Advance. Both
+enclosing Process callers reach2: idle868 /post-Advance1 /Advance1. There are
+3,415 entered distinct original instructions. Four incoming native FP modes,
+eight directions, signed wait/retry boundaries, initial5A1=0/1/255, activity
+sentinels/Facing, actual Drive+A4 true/false, later stationary6 and late zero-speed7
+are covered. Fourteen native refusal fixtures include actual admission6/7
+immediately before typed unsupported Advance refusals. Initial motion/type/House/
+queue/wait/rule duration/temporary padding and named failed-pathfinder,
+accessibility, mission, Mark and occupation effects remain supplied. The resident
+actors retain distinct addresses but do not execute their own Process ticks here.
+A supplemental private diagnostic checks two nonzero-old-head scenarios /eight
+original ticks, with complete original/normal/sanitizer streams equal, including
+clear-before-5A1/wait stores and initial5A1=255 retention. It preserves the
+canonical proof and count. Its source/runner/input identities and ordered stores
+are recorded in `private/map-depth-1006/moving-resident-old-head-diagnostic.json`;
+this is supplementary evidence rather than a new canonical suite.
+
+Original complete roots and actual children execute unchanged in one guest.
+Class-owned range/exclusion/result/caller extensions retain legacy defaults.
+Allowed wait writes are three exact dword instructions; the full actor audit
+allows the12-byte record. Instruction/write/input/numeric/dispatch, complete
+actor/type/House/Drive/Cell/slot arenas, caller registers and stack are checked.
+The native M protocol is distinct from legacy P/G/A/R, with direction data
+required only for M and separate base/derived owners. Native runtime state never
+comes from original result records. Private pilots remain exploratory; their
+observer/source-snapshot failures are preserved, not accepted as proof.
+
+Current proof: `private/map-depth-1006/moving-resident-process-v1/expected.json`,
+with `report.json`, `native-replay.json` and `sanitize-replay.json` alongside.
+`private/map-depth-1006/moving-resident-run.json` records12 passing integration
+checks. Both builds, **909 Python tests /67 normal /66 sanitizer CTests**, both
+owned-data checks and actual host SDL resident/terrain regressions pass. The
+resident test retains distinct draws/registry IDs, parked command isolation,
+occupied-target refusal, active-track stop, body/turret turns and arrival at
+(88.5,101.5). Terrain retains crossing78 updates; ramp44 /29 tilted /one lag /
+23 positive-height samples; cliff Z416/depth-52/153 visible/886 rejected. Both
+native final frames were viewed after lossless private conversion. Native tests
+and injected SDL events are integration evidence, not original gameplay
+observations, OS-level pointer acceptance or whole-frame fidelity. Only Apple
+Silicon macOS is tested. App arm64 SHA256:
+`56dfc7dfffc24f9287784732857c913acb257476223499d88c58b0934db0434c`.
+
+Dynamic impact expanded the predicted13 changed-source families to16 because
+the rebuilt native map decoder is also a pinned input for three older families.
+All48 fresh-original/normal/sanitizer checks pass with unchanged earlier commands,
+results and labels or map inputs. Current versions:
+sweep-v9, map-preparation-v12, resident-map-v11, ground-drive-gate-process-v10, ground-drive-process-v11, ground-drive-admission-process-v7, ground-drive-resident-process-v6, prepared-drive-state-v12, membership-drive-v10, owned-unit-admission-v11, moving-unit-world-v10, runtime-membership-v10, terrain-runtime-map-v27, owned-unit-resident-v5, shared-ground-world-v4, owned-unit-world-v5.
+The selected map retains13,515 Cells /255 source slices. Fifty-six additional
+unchanged-source native binaries were relinked; their current binaries replay
+unchanged original expectations with explicit new receipts. No source/runner
+identity check was bypassed or silently relabeled. The first private impact
+scan correctly stopped at the first changed runner before this classification.
+
+Closing inventory:146 replay records, comprising56 unchanged source/runner
+identities,56 unchanged-source rebuilt-runner replays,32 refreshed records and
+two new records. The closing receipt/source/link/AST/privacy audit is
+`private/map-depth-1006/moving-resident-closing.json`; rerun after final docs.
+Refresh/relink status and commands are in `moving-resident-refresh.json` and
+`moving-resident-relink.json` in that folder. Local verification is not
+independent acceptance; earlier checkpoints retain their historical scopes.
+
+Measured fresh CLI19.129s includes
+14.799s original generation /0.064s native comparison.
+Normal/sanitizer replay CLI3.490s /
+5.992s. Legacy refresh summed
+per-check intervals7407.082s /concurrent coordinator wall4158.202s.
+Relink replays summed573.346s /coordinator wall4386.653s;
+the latter includes waiting for the original-refresh queue. These are
+verification costs, not gameplay performance. Build, Python, CTest, owned-data
+and SDL timings are recorded individually in the coordinator. Full inherited
+research/failed-attempt costs remain unavailable. The existing duplicate-static-
+library warning remains; final sanitizer checks report no diagnostic.
+
+Both supplied engines remain4,485,392 bytes /SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed.
+Reference license limits remain recorded in REFERENCES; no upstream/header/
+generated/lifted code, original table or dependency was incorporated. No worker,
+Windows action/transfer, download, source-install/disc/outpost2 write, runtime
+executable-read expansion, system/Xcode/DRM change or publication occurred.
+
+Try `./build.command`, `./test.command`, then `./run.command --resident-demo`.
+The new note gives fresh-original/replay commands. Controls, direct routing/
+clearance, picking, camera, layer ordering and frame scheduling remain supplied.
+This is caller recovery, not a playable two-mover promotion or full pathfinding.
+Before Unit1 commands, join genuine per-actor Process/queue/Facing/retry/wait/
+turret owners and live motion records with shared mutable membership. Prove
+Process0 -> Process1 -> interleaved complete drawing at both distinct original
+actor/Drive addresses, then later Process and actual SDL acceptance. General
+pathfinding, construction/lifecycle, combat/economy/AI/campaigns/multiplayer/audio/
+saves and YR remain open. The requested bounded recovery-method assessment
+follows this accepted checkpoint, before that next integrated capability.
+
+---
+
 # Handoff — moving and turning Unit admission
 
 After `368d981`, [MOVING_UNIT_ADMISSION_1006.md](MOVING_UNIT_ADMISSION_1006.md)

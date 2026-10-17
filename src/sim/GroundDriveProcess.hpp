@@ -102,4 +102,22 @@ bool processResidentOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData
     const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
     const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+// Separate opt-in moving-resident caller extension. Initial timer inputs and
+// failed-route effects are supplied; this does not enable runtime actor commands.
+// Preparation admits2 with actual wait/retry and force-single recursion. Advance
+// accepts2 only at the ordinary Unit-kind1/Passive0 rejected-switch boundary.
+// Other nonzero Advance results and flag-zero scatter remain explicit refusals.
+struct GroundDriveMovingWaitState { int start=-1,padding=0,remaining=0; };
+struct GroundDriveMovingWaitServices {
+    int duration=0,temporaryPadding=0;
+    // Supplied failed pathfinder, false accessibility and mission request,
+    // in that order. The original caller selects the measured option1 or2.
+    std::function<void(int)> failedRoute;
+};
+bool processMovingResidentOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
+    GroundDriveMovingWaitState&,const GroundDriveMovingWaitServices&,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }

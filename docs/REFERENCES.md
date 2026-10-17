@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Moving-resident Process](MOVING_RESIDENT_PROCESS_1006.md) follows the existing
+Unit/Drive naming leads and verifies caller effects against the exact base
+executable. YR declarations and recomp output do not establish base behavior.
+Existing license restrictions remain; no reference code/header/generated/lifted
+output, extracted table or dependency is incorporated. Wait/rule/padding inputs
+and failed-pathfinder effects remain explicit supplied boundaries.
+
 [Moving Unit admission](MOVING_UNIT_ADMISSION_1006.md) follows the existing
 YRpp interface/Unit field naming leads, while exact base parent and child
 execution determines target/Facing/Drive, heading/bearing/distance and +A4

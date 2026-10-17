@@ -1,5 +1,16 @@
 # Red Alert 2 native reconstruction
 
+Read docs/MOVING_RESIDENT_PROCESS_1006.md and the opening handoff. The separate
+moving-resident Process entry joins actual result2 wait/retry effects and
+force-single preparation recursion in the shared kernel. Keep first2 head clear,
+5A1-before-wait stores, signed timer arithmetic, distinct retry/wait records,
+recursive arguments1/1 and the narrow Unit-kind1/Passive0 Advance2 boundary.
+Initial motion/wait/rule/padding and named failed-pathfinder effects stay supplied.
+Formal verification status belongs in HANDOFF. Helper remains unwired; preserve
+runtime moving-resident/nonzero Advance/scatter refusals and parked command
+isolation until genuine per-actor Process/membership/drawing joins. No workers
+or runtime executable-read expansion; base RA2 then YR remain incomplete.
+
 Read docs/MOVING_UNIT_ADMISSION_1006.md and the opening handoff. The separate
 movingUnitAdmission entry joins actual target/Facing/Drive activity, rounded
 headings with opposite +7FFF, table bearing, wrapped X/Z/Y distance and complete
