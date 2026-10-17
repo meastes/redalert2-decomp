@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/UNIT_DESTINATION_1006.md`. The separate unwired ordinary powered
+  Cell/null Unit -> Foot -> Drive destination join executes actual center/floor/
+  map/command guards, vector clearing and interface ownership. Borrow actual
+  movement; keep target references distinct from coordinate destinations. Preserve
+  only-head queue clearing/23 tails, flag0 query bypass, unowned buffer retention,
+  head-Z-only IsMoving false, ordered references and target-Y timer-padding alias
+  with word-at-a-time timer stores. Initial records, heap disposal and skipped-query
+  scratch stay supplied. Mission7/16, special type/transport/power/effect/train/
+  bridge adjustment remain refused. Current 819 sequences / 1,833 top-level calls,
+  v3 replays and 176-record inventory are in HANDOFF. This does not replace the
+  earlier Scatter callback or enable Advance6/Process/world/runtime; retain guards.
+  No workers/runtime executable-read expansion.
 - Read `docs/UNIT_SCATTER_1006.md`. The unwired ordinary Drive Scatter parent
   now joins actual mission/type eligibility, Facing/bearing/RNG/QueueMission and
   successful interface acquisition/GetClassID/AddRef/Release. Preserve repeated

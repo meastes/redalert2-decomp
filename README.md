@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Ordinary destination effects](docs/UNIT_DESTINATION_1006.md) now join the complete
+Unit/Foot roots to actual Drive commands/guards, Cell center/floor/map queries,
+vector clearing and retained interface ownership in 819 sequences / 1,833 top-level
+original calls. This separate helper is unwired; it installs destinations without
+pathfinding or later movement and does not promote the earlier Scatter callback.
+The playable two-Rhino baseline and Scatter/Advance6 guards are unchanged.
+
 [Unit Scatter control policy](docs/UNIT_SCATTER_1006.md) now matches 1,622 complete
 original parent calls, including actual eligibility, RNG, bearing, mission queuing
 and retained Drive interface ownership. World queries, pathfinder and destination

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Ordinary destination effects](UNIT_DESTINATION_1006.md) verify complete scoped
+Unit/Foot roots, actual Drive command/guard, Cell center/floor/map, vector clear
+and retained interface calls in 819 sequences / 1,833 top-level calls. Initial state,
+heap disposal and skipped-coordinate scratch remain supplied. Scatter caller,
+Advance6/Process/owned-world/preview/drawing/SDL joins remain open.
+
 [Unit Scatter control policy](UNIT_SCATTER_1006.md) compares 1,622 complete original
 parent calls, actual eligibility/Facing/bearing/RNG/Mission and retained ordinary
 Drive interface ownership. World queries, pathfinder and destination effects stay

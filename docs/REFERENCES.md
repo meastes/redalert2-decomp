@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Ordinary destination effects](UNIT_DESTINATION_1006.md) follow exact base Unit
+dispatch and actual Unit/Foot/Drive/Cell children, reusing previously recovered
+portable map/floor implementations. No new public source/header/generated/lifted
+output, table or dependency is incorporated. Existing license/reference boundaries
+apply. The separate proof does not promote the earlier Scatter callback or infer
+unrecovered special missions, transport, heap or pathfinder behavior.
+
 [Unit Scatter policy](UNIT_SCATTER_1006.md) follows the exact base Unit dispatch
 and actual mission/Drive interface/bearing/RNG caller associations. No new public
 source, header, generated/lifted output, table or dependency is incorporated.
