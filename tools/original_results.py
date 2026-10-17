@@ -25,7 +25,10 @@ SUPPORTED = frozenset(('compare_ground_drive_stores', 'compare_moving_unit_world
     'compare_owned_unit_processes', 'compare_owned_command_world',
     'compare_owned_advance_world', 'compare_owned_advance_runtime'))
 NATIVE_SUFFIXES = ('.cpp', '.hpp', '.h', '.cmake')
-FORMAT = 'ra2-whole-original-generation-v1'
+FORMAT = 'ra2-whole-original-generation-v2'
+# Reviewed orchestration context, not an input to any supported original oracle.
+# Unknown CODEX variables and all other environment inputs remain in the key.
+INVOCATION_ONLY_ENV = frozenset(('CODEX_TOOL_CALL_ID', 'CODEX_SANDBOX'))
 
 
 def digest(value):
@@ -108,6 +111,31 @@ def tree_identity(path):
     return {'path': str(path), 'files': files}
 
 
+def environment_identity():
+    return {k: hashlib.sha256(v.encode()).hexdigest() for k, v in sorted(os.environ.items())
+            if k not in INVOCATION_ONLY_ENV}
+
+
+def invocation_context():
+    # Explicit null distinguishes absence from an empty value without exposing
+    # either value. Retain this in original and current receipts, outside the key.
+    return {'environment_value_sha256': {
+        k: hashlib.sha256(os.environ[k].encode()).hexdigest() if k in os.environ else None
+        for k in sorted(INVOCATION_ONLY_ENV)}}
+
+
+def validate_invocation_context(context):
+    if not isinstance(context, dict) or set(context) != {'environment_value_sha256'}:
+        raise ValueError('Original cache invocation metadata differs')
+    values = context['environment_value_sha256']
+    if not isinstance(values, dict) or set(values) != INVOCATION_ONLY_ENV:
+        raise ValueError('Original cache invocation metadata differs')
+    for value in values.values():
+        if value is not None and (not isinstance(value, str) or len(value) != 64 or
+                                  any(c not in '0123456789abcdef' for c in value)):
+            raise ValueError('Original cache invocation metadata differs')
+
+
 def runtime_identity():
     """Fingerprint the interpreter, stdlib, JIT/disassembler/PE libraries and OS.
 
@@ -148,8 +176,7 @@ def runtime_identity():
             'module_search_path': list(dict.fromkeys(str(Path(p).resolve()) for p in sys.path)),
             'system': platform.system(), 'release': platform.release(),
             'version_os': platform.version(), 'machine': platform.machine(),
-            'files': files, 'environment_value_sha256': {
-                k: hashlib.sha256(v.encode()).hexdigest() for k, v in sorted(os.environ.items())}}
+            'files': files, 'environment_value_sha256': environment_identity()}
 
 
 def add_arguments(parser):
@@ -157,6 +184,8 @@ def add_arguments(parser):
                         help='Opt-in private whole-original-generation store (default: off)')
     parser.add_argument('--original-cache-mode', choices=('use', 'refresh'), default='use',
                         help='refresh executes originals as an uncached control, retaining old entries')
+    parser.add_argument('--original-cache-require-hit', action='store_true',
+                        help='Refuse a cold key before original execution; requires cache in use mode')
 
 
 def streams(envelope):
@@ -166,6 +195,7 @@ def streams(envelope):
 class OriginalResults:
     def __init__(self, args, identities, driver):
         self.enabled = bool(getattr(args, 'original_cache', None))
+        self.require_hit = bool(getattr(args, 'original_cache_require_hit', False))
         self.entry = None
         self.record = None
         self.hashes = None
@@ -173,7 +203,11 @@ class OriginalResults:
         if not self.enabled:
             if getattr(args, 'original_cache_mode', 'use') != 'use':
                 raise ValueError('--original-cache-mode requires --original-cache')
+            if self.require_hit:
+                raise ValueError('--original-cache-require-hit requires --original-cache')
             return
+        if self.require_hit and args.original_cache_mode != 'use':
+            raise ValueError('--original-cache-require-hit requires use mode, not refresh')
         from presentation_evidence import private_path
         self.driver = Path(driver).resolve(strict=True)
         if self.driver.parent != ROOT/'tests' or self.driver.stem not in SUPPORTED:
@@ -188,8 +222,10 @@ class OriginalResults:
                 self.output.is_relative_to(self.store)):
             raise ValueError('Use a new output separate from the original store')
         self.args = {k: v for k, v in vars(args).items() if k not in (
-            'native', 'output', 'expectations', 'report', 'original_cache', 'original_cache_mode')}
+            'native', 'output', 'expectations', 'report', 'original_cache', 'original_cache_mode',
+            'original_cache_require_hit')}
         self.runner = tree_identity(args.native)
+        self.invocation_context = invocation_context()
         self.provenance = self.snapshot()
         self.key = digest(self.provenance)
         self.entry = self.store/self.key
@@ -199,6 +235,9 @@ class OriginalResults:
             self.state = 'hit'
             args.expectations = self.entry/'expected.json'
             args.report = self.output/'report.json'
+        if self.require_hit and self.state != 'hit':
+            raise ValueError('Original cache hit required; cold key '+self.key+
+                             ' (no original execution performed)')
         print('Original result reuse:', self.state, self.key, flush=True)
 
     def snapshot(self):
@@ -216,6 +255,8 @@ class OriginalResults:
         return result
 
     def check_unchanged(self):
+        if self.enabled and invocation_context() != self.invocation_context:
+            raise ValueError('Original invocation context changed during invocation')
         if self.enabled and (self.snapshot() != self.provenance or
                              tree_identity(Path(self.runner['path'])) != self.runner):
             raise ValueError('Original provenance/current native runner changed during invocation')
@@ -244,6 +285,14 @@ class OriginalResults:
                 proof.get('original_result_reuse', {}).get('key') != self.key or
                 original_identity(proof['identities']) != original_identity(self.identity)):
             raise ValueError('Original cache origin identity/execution differs')
+        reuse = proof['original_result_reuse']
+        if (reuse.get('format') != FORMAT or reuse.get('state') not in ('miss', 'refresh') or
+                reuse.get('invocation_context_in_original_key') is not False or
+                reuse.get('require_hit') is not False or
+                reuse.get('native_comparison_cached') is not False or
+                reuse.get('original_execution_performed') is not True):
+            raise ValueError('Original cache origin execution/context metadata differs')
+        validate_invocation_context(reuse.get('invocation_context'))
         return (e, r), hashes
 
     def validate(self, validator, envelope, receipt, fingerprint, current):
@@ -266,6 +315,9 @@ class OriginalResults:
                     'entry': str(self.entry), 'origin_files': self.hashes,
                     'native_comparison_cached': False,
                     'original_execution_performed': self.state != 'hit',
+                    'invocation_context': copy.deepcopy(self.invocation_context),
+                    'invocation_context_in_original_key': False,
+                    'require_hit': self.require_hit,
                     'provenance_check_seconds': self.provenance_seconds}}
 
     def annotate(self, result):
@@ -281,6 +333,12 @@ class OriginalResults:
         result = json.loads(report.read_text())
         if result['identities'] != self.identity or result['native_sha256'] != self.runner['sha256']:
             raise ValueError('Current native report identity differs')
+        metadata = result.get('original_result_reuse', {})
+        validate_invocation_context(metadata.get('invocation_context'))
+        if (metadata['invocation_context'] != self.invocation_context or
+                metadata.get('invocation_context_in_original_key') is not False or
+                metadata.get('require_hit') is not self.require_hit):
+            raise ValueError('Current invocation context metadata differs')
         if self.state == 'hit':
             if (result['evidence_mode'] != 'cached-original-replay' or
                     result['original_instructions_executed'] is not False or self.read_entry() != (self.record, self.hashes)):

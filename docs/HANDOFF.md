@@ -1,4 +1,68 @@
-# Handoff — complete ordinary Process terminal/nearby join; runtime unchanged
+# Handoff — original-result reuse across separate commands
+
+Whole-generation original expectation reuse now uses format v2. Exactly two
+reviewed orchestration variables, `CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX`, are
+retained as hashed original/current invocation metadata outside the original
+key. All other environment, executable/data, oracle/helper, input/scope/seed,
+Python/library/OS and current native/source/receipt guards remain. Unknown CODEX
+variables still invalidate the key. Context drift within an invocation fails.
+Old v1 entries and receipts are unchanged; no import, migration or relabeling.
+See [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md).
+
+Default remains off. The eight reviewed drivers also expose
+`--original-cache-require-hit`: a cold key fails before original execution, and
+disabled/refresh combinations are refused. Every hit still executes the current
+native runner, output comparison and existing guards. This is test infrastructure;
+no C++/CMake/application/runtime-read change accompanies this fix.
+
+Eight audited invocations pass across four separate real tool commands. Fresh
+host generation and sandboxed normal/sanitizer require-hit replays retain the
+same original keys. Each command records its own context hashes; host and
+sandbox markers differ.
+Every hit executes its current native runner; normal/sanitizer hashes differ.
+Fresh controls with inspection reuse disabled retain every command/label/output.
+V2 origin bytes and 35 pinned historical files, including the 204-record Process
+closure, remain identical. Private commands, audits, metadata and validation:
+`private/original-result-reuse-v2-20261017/`.
+
+| Pilot | Fresh miss | Normal hit | Sanitizer hit | Fresh control |
+| --- | --- | --- | --- | --- |
+| Full Drive stores | 20.817s | 1.501s | 2.875s | 17.196s |
+| Shared-world pilot | 93.359s | 9.033s | 9.154s | 286.831s |
+
+Fresh misses and hits above use guarded inspection reuse. Controls generate
+fresh originals with that separate inspection reuse disabled; their times are
+not a controlled speed comparison. Full Drive stores cover 594 sequences / 11,026
+original calls; the shared pilot covers 8 commands / 4 complete draws across
+distinct actors and warm shared state. These are bounded verification timings,
+not project-wide or game-performance measurements. A new original key still
+pays first-generation cost; full v2 matrices were not repopulated for tooling.
+
+**1,123 Python tests, 67 normal and 66 sanitizer CTests and `./test.command` pass.**
+The 27 cache regressions include nine new context/require-hit/format checks; all
+eight supported CLI interfaces expose the flag. A real cold request fails in
+4.344s before original/native execution or output/store publication. Reported
+Python/normal/sanitizer test times are 3.399s/1.95s/7.71s; complete wrapper wall
+and manual review/repair time are not separately measured.
+
+The Process gameplay checkpoint below is pinned to `e894e41f959cd051aa14cfdef986df7868539660` and its
+unchanged 204-record closure; it is not represented as a refreshed current-tool
+inventory. No closed finalizer or full gameplay matrix was rerun for this
+Python-only fix. Its rebuilt 1,573-frame SDL baseline remains the last actual SDL
+acceptance. Local verification is not independent acceptance or original-frame
+fidelity. Manual review/repair time is unmeasured.
+
+Playable capability remains two commandable Rhinos using ordinary Advance0/2/7
+in `./run.command --owned-demo`; build/test commands are `./build.command` and
+`./test.command`. Complete Process/Scatter remains separate and runtime
+Scatter/Advance6 is refused. Next is production mutable ownership, discarded full
+previews/warm drawing isolation and actual SDL displacement. Direct routing,
+clearance, controls, frame scheduling and presentation adapters remain supplied.
+Only Apple Silicon macOS is tested. Base RA2, YR and the whole-game goal remain
+incomplete/active. No workers, Windows actions, downloads, publication,
+runtime dependencies or system/Xcode/DRM changes.
+
+## Previous checkpoint — complete ordinary Process terminal/nearby join
 
 A separate SDL-free `processWithTerminalScatter` now joins complete ordinary
 Process/preparation to actual result-bearing Advance, idle/null destination,

@@ -54,7 +54,10 @@ note for unrelated work.
   source/runner/input/receipt guards. Native-only changes may use the reviewed
   whole-generation protocol in `docs/ORIGINAL_RESULT_REUSE.md`; changed original
   dependencies require fresh originals. Keep current native and retained original
-  provenance explicit. Do not rerun closed finalizers.
+  provenance explicit. For an expected replay, add `--original-cache-require-hit`
+  so a cold key refuses before original execution. Format v2 records only the two
+  reviewed orchestration fields outside the original key; do not import/relabel
+  v1 entries or ignore other environment inputs. Do not rerun closed finalizers.
 - Measure overhead before adding caching. Record elapsed/check/repair costs and
   unavailable measurements. Local verification is not independent acceptance.
   Build/run/test entry points: `./build.command`, `./run.command`, `./test.command`;

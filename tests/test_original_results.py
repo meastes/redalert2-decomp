@@ -46,7 +46,8 @@ class OriginalResultsTests(unittest.TestCase):
         # The default argument of python_closure is intentionally explicit here.
         closure = cache.python_closure
         patch.object(cache, 'python_closure', side_effect=lambda d, i: closure(d, i, self.root)).start()
-        patch.object(cache, 'runtime_identity', side_effect=lambda: copy.deepcopy(self.runtime)).start()
+        patch.object(cache, 'runtime_identity', side_effect=lambda: {
+            **copy.deepcopy(self.runtime), 'environment_value_sha256': cache.environment_identity()}).start()
         patch('presentation_evidence.ROOT', self.root).start()
         patch.object(Path, 'cwd', return_value=self.root).start()
         self.counter = 0
@@ -58,7 +59,7 @@ class OriginalResultsTests(unittest.TestCase):
         return argparse.Namespace(exe=self.exe, native=self.runner, rules=self.input,
             output=self.root/f'private/run-{self.counter}', expectations=None, report=None,
             original_cache=self.root/'private/cache' if enabled else None,
-            original_cache_mode=mode, pilot=False)
+            original_cache_mode=mode, original_cache_require_hit=False, pilot=False)
 
     @staticmethod
     def validator(e, r, f, current):
@@ -125,8 +126,126 @@ class OriginalResultsTests(unittest.TestCase):
             reuse.validate(self.validator, e, r, 'hash', self.current)
         self.assertFalse((self.root/'private/cache').exists())
 
+    def test_cross_invocation_context_keeps_key_and_immutable_origin(self):
+        with patch.dict(os.environ, {'CODEX_TOOL_CALL_ID': 'origin-command', 'CODEX_SANDBOX': 'host'}):
+            first, _ = self.run_generation()
+            origin_context = cache.invocation_context()
+        frozen = {p.name: p.read_bytes() for p in first.entry.iterdir()}
+        self.runner.write_text('print("native-current-context")\n')
+        changed = copy.deepcopy(self.current); changed['sources']['src/movement.cpp'] = 'native-changed'
+        with patch.dict(os.environ, {'CODEX_TOOL_CALL_ID': 'replay-command', 'CODEX_SANDBOX': 'restricted'}):
+            args = self.args(); args.original_cache_require_hit = True
+            hit, report = self.run_generation(args, current=changed)
+            metadata = json.loads(report.read_text())['original_result_reuse']
+            self.assertEqual(metadata['invocation_context'], cache.invocation_context())
+        self.assertEqual((first.state, hit.state), ('miss', 'hit'))
+        self.assertEqual(first.key, hit.key)
+        self.assertEqual(self.original_calls, 1)
+        self.assertEqual(self.native_calls, ['native-one', 'native-current-context'])
+        self.assertTrue(metadata['require_hit'])
+        self.assertIs(metadata['invocation_context_in_original_key'], False)
+        self.assertNotEqual(metadata['invocation_context'], origin_context)
+        original = json.loads((first.entry/'expected.json').read_text())
+        self.assertEqual(original['evidence']['original_result_reuse']['invocation_context'], origin_context)
+        self.assertEqual(frozen, {p.name: p.read_bytes() for p in first.entry.iterdir()})
+
+    def test_only_two_reviewed_environment_variables_leave_original_key(self):
+        self.assertEqual(cache.INVOCATION_ONLY_ENV, {'CODEX_TOOL_CALL_ID', 'CODEX_SANDBOX'})
+        for key in ('RA2_ORIGINAL_INPUT', 'CODEX_ORACLE_INPUT'):
+            with self.subTest(key=key), patch.dict(os.environ, {key: 'original-input'}):
+                first = cache.OriginalResults(self.args(), self.current, self.driver)
+                os.environ[key] = 'changed-input'
+                second = cache.OriginalResults(self.args(), self.current, self.driver)
+                self.assertNotEqual(first.key, second.key)
+
+    def test_context_absence_empty_and_values_are_hashed_and_distinct(self):
+        with patch.dict(os.environ, clear=True):
+            absent = cache.invocation_context()
+            self.assertEqual(set(absent['environment_value_sha256']), cache.INVOCATION_ONLY_ENV)
+            self.assertTrue(all(v is None for v in absent['environment_value_sha256'].values()))
+            os.environ['CODEX_TOOL_CALL_ID'] = ''
+            empty = cache.invocation_context()
+            os.environ['CODEX_TOOL_CALL_ID'] = 'private-invocation-value'
+            present = cache.invocation_context()
+            self.assertNotEqual(absent, empty)
+            self.assertNotEqual(empty, present)
+            self.assertNotIn('private-invocation-value', json.dumps(present))
+            self.assertEqual(cache.environment_identity(), {})
+            for context in (absent, empty, present):cache.validate_invocation_context(context)
+
+    def test_invocation_context_drift_fails_even_though_key_inputs_match(self):
+        for key in sorted(cache.INVOCATION_ONLY_ENV):
+            with self.subTest(key=key), patch.dict(os.environ, {key: 'initial'}):
+                reuse = cache.OriginalResults(self.args(), self.current, self.driver)
+                provenance = reuse.provenance
+                os.environ[key] = 'changed'
+                self.assertEqual(reuse.snapshot(), provenance)
+                with self.assertRaisesRegex(ValueError, 'context changed during'):
+                    reuse.check_unchanged()
+                del os.environ[key]
+                with self.assertRaisesRegex(ValueError, 'context changed during'):
+                    reuse.report_fields()
+                os.environ[key] = 'initial'
+                reuse.check_unchanged()
+
+    def test_require_hit_cold_refuses_before_original_or_native_execution(self):
+        args = self.args(); args.original_cache_require_hit = True
+        with self.assertRaisesRegex(ValueError, 'hit required; cold key'):
+            self.run_generation(args)
+        self.assertEqual(self.original_calls, 0)
+        self.assertEqual(self.native_calls, [])
+        self.assertFalse(args.output.exists())
+        self.assertFalse(args.original_cache.exists())
+
+    def test_require_hit_rejects_disabled_and_refresh_before_runtime_inspection(self):
+        for args in (self.args(enabled=False), self.args(mode='refresh')):
+            args.original_cache_require_hit = True
+            with self.subTest(args=args), \
+                    patch.object(cache, 'runtime_identity', side_effect=AssertionError('unused')), \
+                    self.assertRaisesRegex(ValueError, 'requires'):
+                cache.OriginalResults(args, self.current, self.driver)
+
+    def test_origin_invocation_metadata_is_required_and_shape_checked(self):
+        first, _ = self.run_generation()
+        frozen = {p.name: p.read_bytes() for p in first.entry.iterdir()}
+        for invalid in (None, {}, {'environment_value_sha256': {}},
+                        {'environment_value_sha256': {k: 'unhashed' for k in cache.INVOCATION_ONLY_ENV}}):
+            e = json.loads(frozen['expected.json'])
+            e['evidence']['original_result_reuse']['invocation_context'] = invalid
+            (first.entry/'expected.json').write_text(json.dumps(e))
+            r = {**e['evidence'], 'expectations_sha256': cache.hash_file(first.entry/'expected.json')}
+            (first.entry/'report.json').write_text(json.dumps(r))
+            manifest = json.loads(frozen['manifest.json'])
+            manifest['files'] = {name: cache.hash_file(first.entry/name) for name in manifest['files']}
+            (first.entry/'manifest.json').write_text(json.dumps(manifest))
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'invocation metadata'):
+                cache.OriginalResults(self.args(), self.current, self.driver)
+            for name, data in frozen.items():(first.entry/name).write_bytes(data)
+
+    def test_current_report_cannot_inherit_origin_context(self):
+        first, _ = self.run_generation()
+        with patch.dict(os.environ, {'CODEX_TOOL_CALL_ID': 'current-report'}):
+            hit, report = self.run_generation()
+            result = json.loads(report.read_text())
+            result['original_result_reuse']['invocation_context'] = first.invocation_context
+            report.write_text(json.dumps(result))
+            with self.assertRaisesRegex(ValueError, 'Current invocation context'):
+                hit.finish(hit.entry/'expected.json', report, self.validator)
+
+    def test_v1_manifest_is_not_imported_or_rewritten(self):
+        self.assertEqual(cache.FORMAT, 'ra2-whole-original-generation-v2')
+        first, _ = self.run_generation()
+        manifest_path = first.entry/'manifest.json'
+        manifest = json.loads(manifest_path.read_text());manifest['format'] = 'ra2-whole-original-generation-v1'
+        manifest_path.write_text(json.dumps(manifest))
+        frozen = {p.name: p.read_bytes() for p in first.entry.iterdir()}
+        with self.assertRaisesRegex(ValueError, 'provenance/key'):
+            cache.OriginalResults(self.args(), self.current, self.driver)
+        self.assertEqual(frozen, {p.name: p.read_bytes() for p in first.entry.iterdir()})
+
     def test_off_does_not_fingerprint_runtime_or_inputs(self):
-        with patch.object(cache, 'runtime_identity', side_effect=AssertionError('unused')):
+        with patch.object(cache, 'runtime_identity', side_effect=AssertionError('unused')), \
+                patch.object(cache, 'invocation_context', side_effect=AssertionError('unused')):
             self.run_generation(self.args(enabled=False))
 
     def test_strict_replay_does_not_inherit_origins_cache_annotation(self):
@@ -282,6 +401,8 @@ class OriginalResultsTests(unittest.TestCase):
         parser = argparse.ArgumentParser(); cache.add_arguments(parser)
         args = parser.parse_args([])
         self.assertIsNone(args.original_cache)
+        self.assertFalse(args.original_cache_require_hit)
+        self.assertTrue(parser.parse_args(['--original-cache-require-hit']).original_cache_require_hit)
         args = self.args(mode='refresh', enabled=False)
         with self.assertRaisesRegex(ValueError, 'requires'):cache.OriginalResults(args, self.current, self.driver)
 
