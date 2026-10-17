@@ -30,7 +30,8 @@ int main(int argc,char** argv){try{
         if(!refused||s.actor.position!=Coord{1,2,3}||s.accumulator!=7)throw std::runtime_error("Advance missing-service guard changed state");
         std::cout<<"Ground Advance service guard: PASS\n";return 0;
     }
-    if(argc!=2)throw std::invalid_argument("Advance vectors require an owned executable for track data");
+    const bool observeDrive=argc==3&&std::string_view(argv[2])=="--drive-stores";
+    if(argc!=2&&!observeDrive)throw std::invalid_argument("Advance vectors require an owned executable and optional --drive-stores");
     const auto data=readDriveData(readFile(argv[1]));
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char cmd=0;std::array<int,21> v{};in>>cmd;for(auto& n:v)in>>n;
@@ -61,6 +62,7 @@ int main(int argc,char** argv){try{
         const auto event=[&](auto... args){((std::cout<<args<<' '),...);};
         const auto store=[&](int off,int n){event('A',off,std::uint32_t(n));};
         GroundDriveAdvanceServices svc;
+        if(observeDrive)svc.driveStore=[&](int off,int value){event('L',off,std::uint32_t(value));};
         svc.ground.mark=[&](int kind){event('M',kind,s.actor.position.x,s.actor.position.y,s.actor.position.z,unsigned(s.actor.bridge79),unsigned(s.actor.marked74));
             if(markEffect)s.actor.marked74=std::uint8_t(kind);};
         svc.ground.floor=[&](Coord p){event('F',p.x,p.y,p.z);return mapFloorHeight(floor,104,p,world);};

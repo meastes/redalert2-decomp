@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Selected ordinary Drive stores](GROUND_DRIVE_STORES_1006.md) verifies the
+Advance head/accumulator/track/index/driving stores and corrects the zero-head
+terminal case. A fresh private two-Process trace includes those selected stores
+and all logged word queries. Canonical ownership and runtime/SDL gates stay open.
+[Invocation-local inspection reuse](INSPECTION_REUSE.md) is now a supported,
+guarded verification tool; it never caches original execution or test results.
+
 The [16 October method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 matching-toolchain limits and actual replay profiling; it changes no evidence
 driver or runtime source. Current delivery status is in the opening handoff.
@@ -7,10 +14,10 @@ driver or runtime source. Current delivery status is in the opening handoff.
 [Private two-Process research](OWNED_UNIT_PROCESSES_1006.md) now executes genuine
 actor0/1 Process calls and shared complete drawing in one original guest, with
 native/sanitizer state and drawing comparisons. A selected actor/shared/ramp/query
-ordering projection also matches. It remains exploratory: complete Drive-store
-ordering, refusal/clone coverage and runtime/SDL adoption are open.
-Its REA sound-dependency analysis is static evidence only. Accepted runtime,
-evidence drivers and canonical receipts are unchanged.
+ordering projection also matches. It remains exploratory: canonical two-Process
+ownership, refusal/clone coverage and runtime/SDL adoption are open. Its REA
+sound-dependency analysis is static evidence only. The opening handoff identifies
+current accepted runtime and canonical receipts; the closed pilot is unchanged.
 
 [MOVING_RESIDENT_PROCESS_1006.md](MOVING_RESIDENT_PROCESS_1006.md) adds a
 separate shared-kernel entry for moving result2 wait/retry, measured failed-route

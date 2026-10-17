@@ -41,9 +41,11 @@ def validate(e,r,f,current):
  for cmd in e['commands']:
   try:parse(cmd)
   except (AssertionError,ValueError,IndexError,struct.error,OverflowError):raise ValueError('Malformed ground Advance command') from None
-def generate(a):
- from original_ground_drive_advance import GroundDriveAdvanceOracle
- o=GroundDriveAdvanceOracle(a.exe);p=pefile.PE(str(a.exe));planes=list(struct.unpack('<100Q',p.get_data(0x7d27e8-0x400000,800)))
+def generate(a,oracle_type=None):
+ if oracle_type is None:
+  from original_ground_drive_advance import GroundDriveAdvanceOracle
+  oracle_type=GroundDriveAdvanceOracle
+ o=oracle_type(a.exe);p=pefile.PE(str(a.exe));planes=list(struct.unpack('<100Q',p.get_data(0x7d27e8-0x400000,800)))
  rules=configparser.ConfigParser(strict=False,interpolation=None,allow_no_value=True,inline_comment_prefixes=(';',));rules.read(a.rules,encoding='latin1')
  if rules.get('HTNK','Accelerates',fallback=None)!='false':raise ValueError('Selected owned Rhino Accelerates input changed')
  if rules.get('HTNK','IsTrain',fallback=None) is not None:raise ValueError('Selected owned Rhino IsTrain absence changed')

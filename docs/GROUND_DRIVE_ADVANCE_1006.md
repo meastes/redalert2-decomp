@@ -1,5 +1,11 @@
 # Committed ordinary Drive Advance on terrain
 
+[GROUND_DRIVE_STORES_1006.md](GROUND_DRIVE_STORES_1006.md) adds optional selected
+Drive-store observation and verifies the terminal zero-head correction: head and
+driving clears are conditional on any nonzero head coordinate. The earlier
+514-scenario projection remains unchanged. Current receipt versions and runtime
+regressions are in the opening HANDOFF; unwired statements below are historical.
+
 Later [MEMBERSHIP_DRIVE_1006.md](MEMBERSHIP_DRIVE_1006.md) binds actual Unit +BC
 to live +5A0 and verifies the committed old-location occupation-unmark/byte-clear
 branch. The earlier provisional jumpjet name describes a supplied-false fixture,
