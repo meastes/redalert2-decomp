@@ -99,7 +99,12 @@ int PreparedUnitMembership::index(const MapCellInput& c)const{
     return i;
 }
 void PreparedUnitMembership::fallback(MapInputPosition p){
-    map_.fallback.input.position=p;membership.cells.at(membership.fallbackCell).point={p.x,p.y};visibilityCells.back().point={p.x,p.y};
+    map_.fallback.input.position=p;forwardAssignedFallback(p);
+}
+void PreparedUnitMembership::forwardAssignedFallback(MapInputPosition p){
+    if(map_.fallback.input.position.x!=p.x||map_.fallback.input.position.y!=p.y)
+        throw std::invalid_argument("Fallback associations require the actual assigned point");
+    membership.cells.at(membership.fallbackCell).point={p.x,p.y};visibilityCells.back().point={p.x,p.y};
     write('c',int(map_.cells.size()),0x24,packed(p));
 }
 MapFloorHeightWorld PreparedUnitMembership::world(){return {map_.resident.world.cells,&map_.fallback.input,[this](MapInputPosition p){fallback(p);}};}

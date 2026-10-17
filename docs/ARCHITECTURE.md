@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Cell/Unit Scatter over prepared owners](BORROWED_CELL_SCATTER_1006.md) uses the
+single existing Cell/Unit/nearby composition with live Drive/target/admission
+references and immediate fallback associations. The 170-sequence proof remains
+an internal step toward the two-tank occupied-area encounter; destination
+assignment is not movement. Complete two-Process/drawing, full preview isolation
+and SDL displacement acceptance remain open. No new public/generated/lifted
+code or dependency is incorporated, and runtime Scatter/6 remains refused.
+
 `BorrowedPreparedUnitAdmission` is a separate unwired binding over actual
 prepared map/membership and Unit/Drive records. Narrow typed field references
 serve the same admission/gate/next-Cell policies as the legacy value APIs; no

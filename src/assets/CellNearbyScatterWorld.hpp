@@ -16,8 +16,9 @@ struct CellNearbySearchInputs {
 // Snapshot/eligibility and admission-refresh policy remain in the shared Cell
 // kernel. Every dispatched Unit borrows its own records and actual shared type
 // field. No actor, map, floor cache, RNG or renderer owner is copied here.
+template<class Admission,class Motion>
 inline void scatterCellUnitsWithNearbyOnMap(int cell,const Coord& at,std::uint8_t ignoreMission,
-    std::uint8_t ignoreDestination,std::uint8_t elevated,CellUnitScatterView v,
+    std::uint8_t ignoreDestination,std::uint8_t elevated,BasicCellUnitScatterView<Admission,Motion> v,
     const CellUnitScatterInputs& input,CellNearbySearchInputs nearby,
     const ScatterWorldTrace& trace={},const NearbyLocationMapTrace& nearbyTrace={}){
     for(const int type:v.typeIds)if(!nearby.speedTypes5a4.contains(type))

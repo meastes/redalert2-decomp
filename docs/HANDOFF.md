@@ -1,4 +1,82 @@
-# Handoff — admission borrowing actual prepared owners
+# Handoff — occupied-area encounter capability in progress
+
+The active capability is a bounded **two-tank occupied-area encounter**: order
+one tank into the other's area, execute the original nearby-displacement decision,
+actually move both tanks, and continue independent commands and complete draws
+through ordinary SDL controls. Rejected orders and full preview isolation are
+part of acceptance. This capability is **not yet playable**. The current delivered
+runtime remains two commandable Rhinos using ordinary Advance0/2/7 in
+`./run.command --owned-demo`; runtime Scatter/6 stays refused. Routine/ownership
+proofs below are internal checkpoints, not new gameplay milestones.
+
+Cell -> Unit Scatter -> nearby/destination now consumes the actual prepared
+admission, Drive/body/head/queue/target, membership/occupation and map/floor owners.
+The borrowed path no longer refreshes copied motion/targets. Value and borrowed
+views use the same kernels; all legacy aliases, projection scope and entered
+refusals remain. Actual fallback stores forward membership/visibility once before
+read-only observers. See [BORROWED_CELL_SCATTER_1006.md](BORROWED_CELL_SCATTER_1006.md).
+The entry is separate/unwired and supplies no movement or original pathfinding.
+
+**170 scenarios / 196 complete original Cell calls** match, covering 3,134 distinct
+original instructions, both separately addressed actors, nonzero Scatter and
+zero-point nearby destinations. Normal/sanitizer replays and a fresh inspection-
+uncached control preserve every command/label/output. Canonical:
+`private/map-depth-1006/borrowed-cell-scatter-v1/`. Initial records/associations,
+profiles and named heap/atomic/padding services remain supplied. This is not
+original construction or complete Process1 evidence.
+
+Five directly affected legacy families freshly preserve **1,259 previous scenarios /
+1,734 original calls**, with current normal/sanitizer replays. The existing borrowed
+admission binding freshly retains all 187 scenarios / 241 calls too. All 21 current-
+source proof/replay receipts validate; the 205 historical receipt/closure hashes
+remain identical. This is not a current full refresh of the old 204-record downstream
+inventory. Its closed finalizer stays pinned and was not rerun. Current commands,
+audit identities, costs, historical hashes and validation are under
+`private/borrowed-cell-scatter-candidate-20261017/`.
+
+**1,141 Python tests, 67 normal / 66 sanitizer root CTests, both new ownership CTests,
+both retained borrowed-admission CTests and `./test.command` pass.** The rebuilt
+app passes the existing 1,573-frame actual SDL input/drawing workflow; its arrival
+PNG was inspected. This verifies the existing ordinary0/2/7 baseline, with no
+original-frame parity or independent acceptance claim.
+
+Guarded borrowed fresh/normal/sanitizer/control wall times are
+100.705s/6.507s/15.324s/87.825s. Fresh original generation/native comparison is
+79.915s/4.601s; the uncached control is79.120s/3.442s. The five-family sequential
+build/fresh/replay script takes682.381s, including 579.774s reported original
+generation. These bounded costs overlap other checks and are not total task wall
+or game-performance measurements. Root build and manual review/repair time are
+unmeasured; failed native observer-count and cold-cache attempts are preserved.
+
+The existing v2 whole-original cache also reuses its retained shared-world pilot
+key with the rebuilt native runner: 8 commands/4 complete draws, no original
+execution, current native comparisons. The first require-hit request correctly
+refused before execution because it omitted the retained `DEVELOPER_DIR`.
+Using `/Library/Developer/CommandLineTools` restores the same key without weakening
+any guard. Commands in [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) now
+state this environment requirement. That hit takes 38.193s guarded / 17.200s driver
+wall under overlapping checks; its native comparison is 0.013s. This is not a
+controlled speed comparison. Default remains off; the new borrowed driver does
+not silently opt into whole-generation caching.
+
+Next carry these exact mutable owners through Advance and complete Process, prove
+Process0 -> Process1 -> interleaved complete draws -> later Process, then full
+discarded command previews/warm renderer values, associations and backing-storage
+isolation, and actual SDL displacement. `OwnedUnitOrders::finishTick` currently
+clears an idle destination with an empty queue: a Scatter-selected destination
+therefore needs an explicit bounded positive-route phase before finalization.
+Keep that phase a supplied adapter outside recovered roots; it is not original
+pathfinding. Clone Cell/actor targets must be rebound, and host navigation/turret
+state must follow the actual actor. Do not equate destination assignment with
+movement or simply enable Scatter/6 in the factory.
+
+Build/run/test: `./build.command`, `./run.command --owned-demo`, `./test.command`.
+The new subsystem note gives standalone and exact-original/replay commands.
+Only Apple Silicon macOS is tested. Base RA2, YR and the whole-game goal remain
+incomplete/active. No workers, Windows actions/transfers, downloads, publication,
+runtime executable-read expansion or system/Xcode/DRM changes.
+
+## Previous checkpoint — admission borrowing actual prepared owners
 
 `BorrowedPreparedUnitAdmission` now binds the actual prepared mission, House,
 Next/head lists, occupation, terrain attributes, Drive/body/route and target494

@@ -51,6 +51,7 @@ struct BorrowedMovementGateWorld {
     std::function<void(TerrainCellPoint)> fallbackStore;
     // Sole physical fallback forwarding. Observers above do not mutate owners.
     std::function<void(TerrainCellPoint)> forwardFallback;
+    std::function<void(TerrainCellPoint)> forwardAssignedFallback;
     void storeFallbackPoint(TerrainCellPoint p){
         if(!forwardFallback)throw std::invalid_argument("Missing borrowed admission fallback forwarding");
         forwardFallback(p);

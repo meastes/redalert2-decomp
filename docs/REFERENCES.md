@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Cell/Unit Scatter over prepared owners](BORROWED_CELL_SCATTER_1006.md) uses the
+single existing Cell/Unit/nearby composition with live Drive/target/admission
+references and immediate fallback associations. The 170-sequence proof remains
+an internal step toward the two-tank occupied-area encounter; destination
+assignment is not movement. Complete two-Process/drawing, full preview isolation
+and SDL displacement acceptance remain open. No new public/generated/lifted
+code or dependency is incorporated, and runtime Scatter/6 remains refused.
+
 [Borrowed admission ownership](BORROWED_UNIT_ADMISSION_1006.md) uses the existing
 exact-base Unit/Foot admission and moving-child oracles. The native value and
 prepared-record views share the authored recovered algorithms. No new upstream

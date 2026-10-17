@@ -5,9 +5,9 @@
 namespace ra2 {
 // The Cell policy borrows actual list heads, Next/kind/owner and per-actor
 // Scatter views. Promotion/type/House/rule inputs remain supplied records.
-struct CellUnitScatterView {
-    UnitAdmissionWorld& admission;
-    std::span<UnitScatterWorldView* const> units;
+template<class Admission,class Motion> struct BasicCellUnitScatterView {
+    Admission& admission;
+    std::span<BasicUnitScatterWorldView<Admission,Motion>* const> units;
     std::span<double> veterancy;
     std::span<const int> typeIds;
     std::span<const std::uint8_t> eligibility5a0,shortTrack;
@@ -15,7 +15,9 @@ struct CellUnitScatterView {
     std::map<int,int>& house194;
     std::uint8_t& rules1431;
     int& rules10b4;
+    const Motion* liveMotion=nullptr;
 };
+using CellUnitScatterView=BasicCellUnitScatterView<UnitAdmissionWorld,UnitAdmissionMotionWorld>;
 struct CellUnitScatterInputs {
     const DriveData& driveData;
     std::function<double(double)> squareRoot;
@@ -30,16 +32,24 @@ struct CellUnitScatterInputs {
 };
 // Unwired Unit-only Cell dispatch -> complete actual Unit Scatter/world.
 // No replacement member callback, movement step, pathfinder or allocator.
+template<class Admission,class Motion>
 inline void scatterCellUnitsOnMapWithUnitCall(int cell,const Coord& at,std::uint8_t ignoreMission,
-    std::uint8_t ignoreDestination,std::uint8_t elevated,CellUnitScatterView v,
+    std::uint8_t ignoreDestination,std::uint8_t elevated,BasicCellUnitScatterView<Admission,Motion> v,
     const CellUnitScatterInputs& input,const ScatterWorldTrace& trace,const auto& invokeUnit){
     const auto event=[&](char k,std::int64_t a=0,std::int64_t b=0,std::int64_t c=0){if(trace)trace('c',k,a,b,c);};
     if(v.units.empty()||v.units.size()!=v.admission.gates.objects.size()||
        v.units.size()!=v.veterancy.size()||v.units.size()!=v.typeIds.size()||
        v.units.size()!=input.destinationPadding.size()||
-       v.units.size()!=v.eligibility5a0.size()||v.units.size()!=v.shortTrack.size()||!v.admission.cells.contains(cell)||
+       !v.admission.cells.contains(cell)||
        !v.admission.gates.cells.contains(cell)||!input.grow||!input.release||!input.squareRoot)
         throw std::invalid_argument("Cell Unit Scatter requires explicit shared owners/services");
+    constexpr bool borrowed=requires {v.admission.gates.forwardAssignedFallback;};
+    if constexpr(borrowed){
+        if(!v.liveMotion||v.liveMotion->actors.size()!=v.units.size()||v.liveMotion->data!=&input.driveData||
+           !v.liveMotion->squareRoot||!v.eligibility5a0.empty()||!v.shortTrack.empty())
+            throw std::invalid_argument("Borrowed Cell Scatter requires actual motion owners without refresh spans");
+    }else if(v.units.size()!=v.eligibility5a0.size()||v.units.size()!=v.shortTrack.size()||v.liveMotion)
+        throw std::invalid_argument("Value Cell Scatter requires its existing motion projection");
     struct Member {const int& kind;const int& next;const int& type;const int& owner;double& veterancy;};
     struct Heads {int& primary;int& elevated;};
     struct World {
@@ -57,6 +67,14 @@ inline void scatterCellUnitsOnMapWithUnitCall(int cell,const Coord& at,std::uint
            &unit->unit.mission!=&actor.mission||actor.kind!=1||!v.types.contains(v.typeIds[i])||
            unit->profile.isTrain!=v.admission.objects.at(int(i)).train)
             throw std::invalid_argument("Cell Unit Scatter excludes non-Unit or mirrored actors");
+        if constexpr(borrowed){
+            const auto& m=v.liveMotion->actors.at(int(i));const auto& d=unit->unit.drive;
+            if(&m.position!=&d.movement.actor.position||&m.destination!=&d.destination||&m.head!=&d.movement.head||
+               &m.body!=&d.movement.body||&m.queueHead!=&d.route[0]||&m.track!=&d.movement.track||
+               &m.index!=&d.movement.index||&m.eligibility5a0!=&d.movement.reached5a0||
+               &v.admission.objects.at(int(i)).target494!=&unit->unit.actor.target494)
+                throw std::invalid_argument("Borrowed Cell Scatter excludes split motion or target owners");
+        }
         if(i){const auto& first=*v.units[0];
             if(unit->slots.data()!=first.slots.data()||unit->slots.size()!=first.slots.size()||
                &unit->fallback!=&first.fallback||&unit->floor!=&first.floor||
@@ -76,15 +94,19 @@ inline void scatterCellUnitsOnMapWithUnitCall(int cell,const Coord& at,std::uint
     // Rebuild only at an actual admission query. Later dispatches must see
     // earlier destinations, queue-head clearing and raw nonnull Cell targets.
     // -2 is an explicit non-actor Cell reference, never a resident actor ID.
-    UnitAdmissionMotionWorld motion;motion.data=&input.driveData;motion.squareRoot=input.squareRoot;
-    const auto refreshMotion=[&]()->const UnitAdmissionMotionWorld*{
+    std::optional<Motion> motion;
+    if constexpr(!borrowed){motion.emplace();motion->data=&input.driveData;motion->squareRoot=input.squareRoot;}
+    const auto refreshMotion=[&]()->const Motion*{
+        if constexpr(borrowed)return v.liveMotion;
+        else{
         for(std::size_t i=0;i<v.units.size();++i){
             const auto& u=v.units[i]->unit;const auto& d=u.drive;
-            motion.actors[int(i)]={d.movement.actor.position,d.destination,d.movement.head,
+            motion->actors[int(i)]={d.movement.actor.position,d.destination,d.movement.head,
                 d.movement.body,v.eligibility5a0[i],d.route[0],d.movement.track,d.movement.index,v.shortTrack[i]};
             v.admission.objects.at(int(i)).target=u.actor.target494?-2:-1;
         }
-        return &motion;
+        return &*motion;
+        }
     };
     CellScatterServices services;
     services.grow=[&](int n){const auto result=input.grow(n);event('G',n,result);return result;};
@@ -105,8 +127,9 @@ inline void scatterCellUnitsOnMapWithUnitCall(int cell,const Coord& at,std::uint
     scatterCellResidents(cell,at,ignoreMission,ignoreDestination,elevated,world,services);
 }
 // Retained nonzero-point entry; its Unit facade keeps zero-point search refused.
+template<class Admission,class Motion>
 inline void scatterCellUnitsOnMap(int cell,const Coord& at,std::uint8_t ignoreMission,
-    std::uint8_t ignoreDestination,std::uint8_t elevated,CellUnitScatterView v,
+    std::uint8_t ignoreDestination,std::uint8_t elevated,BasicCellUnitScatterView<Admission,Motion> v,
     const CellUnitScatterInputs& input,const ScatterWorldTrace& trace={}){
     scatterCellUnitsOnMapWithUnitCall(cell,at,ignoreMission,ignoreDestination,elevated,v,input,trace,
         [&](auto unit,int id,const Coord& point,std::uint8_t im,std::uint8_t dest,const auto& checkedTrace){
