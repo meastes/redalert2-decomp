@@ -181,8 +181,9 @@ class AttachedResident(OwnedUnitResidentOracle):
    'redraw',self.get(TACTICAL+0xd7d,'B'),'lazy',hashlib.sha256(lazy).hexdigest()])
   return result
 class OwnedUnitWorldOracle(SharedGroundWorldOracle):
+ movement_type=AttachedResident
  def __init__(self,*args):
-  super().__init__(*args);self.movement=AttachedResident(self);self.viewer_house=HOUSE;self.owner_house=HOUSE
+  super().__init__(*args);self.movement=self.movement_type(self);self.viewer_house=HOUSE;self.owner_house=HOUSE
  def va(self,a):return a if a in RANGES else super().va(a)
  def prepare_map(self,f):
   result=super().prepare_map(f);self.map_config=f;self.prepared.capacity=(f[5][0]+f[5][1]+1)**2

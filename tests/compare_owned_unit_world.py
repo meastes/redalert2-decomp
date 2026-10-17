@@ -8,7 +8,7 @@ from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_owned_unit_world import verify
 SOURCES=tuple(dict.fromkeys((*shared.SOURCES,*resident.SOURCES,
- 'src/assets/OwnedUnitDrawingMap.hpp','src/assets/OwnedUnitDrawingMap.cpp',
+ 'src/assets/OwnedUnitDrawingMap.hpp','src/assets/OwnedUnitDrawingMap.cpp','src/assets/OwnedUnitProcesses.hpp',
  'src/render/OwnedUnitDrawScene.hpp','tests/owned_unit_world_vectors.cpp',
  'tests/original_owned_unit_world.py','tests/compare_owned_unit_world.py',
  'tests/test_owned_unit_world_evidence.py','tools/verify_owned_unit_world.py','tools/verify_unit_models.py')))

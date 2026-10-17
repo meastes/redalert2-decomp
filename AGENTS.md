@@ -62,11 +62,14 @@ note for unrelated work.
 
 - Read `docs/OWNED_UNIT_WORLD_1006.md`, `docs/MOVING_UNIT_ADMISSION_1006.md` and
   `docs/MOVING_RESIDENT_PROCESS_1006.md` for the next shared two-Process join.
-  `docs/OWNED_UNIT_PROCESSES_1006.md` records the private distinct-address pilot;
+  `docs/OWNED_UNIT_PROCESSES_1006.md` records the public explicit two-Process
+  binding and canonical distinct-address proof, followed by the historical pilot;
   `docs/GROUND_DRIVE_STORES_1006.md` adds selected ordinary Advance Drive stores
-  and the zero-head/driving-byte correction. The separate expanded private joint
-  projection passes; canonical two-Process/runtime acceptance remains open.
-  Moving admission and result2 wait/retry helpers remain unwired. The opt-in
+  and the zero-head/driving-byte correction. Both actors' first2/wait/failed-route
+  options, narrow Advance2 and first/second stationary6 now have actual coverage.
+  `OwnedUnitProcesses` remains unwired in the application. Stable shared world/
+  command/turret ownership and complete preview isolation precede runtime/SDL
+  selected-actor adoption. The opt-in
   resident demo has one commandable mover and one inspection-only parked Unit.
   Parked selection clears mover selection; RMB/G/Q/E/A/D/S must not command mover0
   while parked1 is selected. Preserve existing moving-resident, unsupported

@@ -10,6 +10,8 @@
 #include "render/PreparedUnitDepth.hpp"
 #include "assets/MapCoordinateCell.hpp"
 #include "assets/OwnedUnitDrawingMap.hpp"
+#include "assets/OwnedUnitProcesses.hpp"
+#include <algorithm>
 #include "platform/TerrainUnitContext.hpp"
 #include "assets/Archive.hpp"
 #include <openssl/evp.h>
@@ -32,8 +34,9 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 }
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
-    if(argc!=9)return 2;
-    const auto driveData=readDriveData(readFile(argv[8]));
+    const bool twoProcesses=argc==10&&std::string_view(argv[9])=="--two-processes";
+    if(argc!=9&&!twoProcesses)return 2;
+    const auto driveData=twoProcesses?readDriveData(readFile(argv[8]),readFile(argv[6])):readDriveData(readFile(argv[8]));
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
     const std::filesystem::path assets=argv[3];const auto vpl=readVpl(readFile(assets/"voxels.vpl"));
     const std::array<VoxelModel,3> models={readVxl(readFile(assets/"htnk.vxl")),readVxl(readFile(assets/"htnktur.vxl")),readVxl(readFile(assets/"htnkbarl.vxl"))};
@@ -48,6 +51,10 @@ int main(int argc,char** argv){try{
     const auto quaternions=voxelRampQuaternions(data,light,stock.axisTilt,stock.diagonalTilt);
     struct Actor {Coord at;std::uint16_t body=0,turret=0,pitch=0;DriveBodyInputs pose;UnitVoxelActorStage stage;bool ready=false;};
     std::array<Actor,2> actors;SharedUnitVoxelStage state;UnitVoxelWorldTypeIndexes type;
+    const OwnedUnitProcessesInputs ownershipInputs{5,1,0,0,8,
+        std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{19,-23},31},OwnedUnitProcessActorInputs{{-29,37},-41}}};
+    int identityGuards=0,warmCloneGuards=0,refusalCloneGuards=0,unknownActorGuards=0;
+    std::unique_ptr<OwnedUnitProcesses> moving;
     int pm=0,seed=0;bool reset=false;std::unique_ptr<prepared_fixture::Map> map;
     constexpr int w=160,h=144;std::vector<std::uint16_t> colors(w*h),depth(w*h),alpha(w*h);std::vector<Palette16> palettes(53);
     std::shared_ptr<MutableUnitMap> owned;std::unique_ptr<TerrainUnitContext> context;bool drawing=false;std::function<void(MapInputPosition)> fallbackObserver;int tick=0,speed=0;
@@ -83,16 +90,17 @@ int main(int argc,char** argv){try{
         Bytes lazy{owned->floor.flags};const auto append=[&](double n){const auto bits=std::bit_cast<std::uint64_t>(n);for(unsigned i=0;i<8;++i)lazy.push_back(std::uint8_t(bits>>(i*8)));};
         append(owned->floor.height);append(owned->floor.scale);for(const auto& p:owned->floor.planes)for(double n:{p.x,p.y,p.offset,p.limit,p.add})append(n);
         out("lazy",digest(lazy));
+        if(moving)for(int id:{0,1}){const auto& v=moving->wait[std::size_t(id)];out("wait-state",id,v.start,v.padding,v.remaining);}
     };
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream input(line);char op=0;input>>op;
         if(op=='P'){
-            reset=false;context.reset();owned.reset();
+            reset=false;moving.reset();context.reset();owned.reset();
             map=std::make_unique<prepared_fixture::Map>();map->prepare(input,light);
             if(map->levelHeight!=stock.levelHeight)throw std::invalid_argument("Ground profile requires stock Cell level height");
         }else if(op=='O'){
             input>>pm>>seed;if(!map||reset||pm!=0||seed<0||seed>100000)throw std::invalid_argument("Fresh prepared map and normal remap required");
-            context.reset();owned.reset();state={};type={};actors={};state.pool={Bytes(0x80000,0xa5)};reset=true;
+            moving.reset();context.reset();owned.reset();state={};type={};actors={};state.pool={Bytes(0x80000,0xa5)};reset=true;
             for(unsigned i=0;i<65536;++i)state.image.pixels[i]=std::uint8_t(i*37+seed*19);
             constexpr unsigned depths[]={0,32720,32740,32760,32768,32780,65535};
             for(unsigned i=0;i<colors.size();++i){colors[i]=std::uint16_t(i*37+unsigned(seed)*91);depth[i]=std::uint16_t(depths[(i+unsigned(seed))%7]);alpha[i]=std::uint16_t((i*17+unsigned(seed)*11)&255);}
@@ -127,7 +135,7 @@ int main(int argc,char** argv){try{
             UnitDiscoveryActor discovery;discovery.owner=0;discovery.mission98=2;discovery.queuedA0=-1;discovery.queuedA4=255;
             Facing turret;turret.desired=turret.start=std::uint16_t(t1);turret.rate=std::uint16_t(rot*256);
             context->bindParked(parked,{},discovery,[](int off,int n){out('r','A',off,std::uint32_t(n));},{turret});
-            context->enableAdmission({std::uint8_t(crusher),0,0,true,{first,second}},
+            if(!twoProcesses)context->enableAdmission({std::uint8_t(crusher),0,0,true,{first,second}},
                 [&](char k,Coord p){if(!drawing){out(k,p.x,p.y);if(k=='C'||k=='F')out(p.z);}},
                 [](char k,int a,int b,int c){out('a',k,a,b,c);},[](int off,int n){out('a','L',off,std::uint32_t(n));});
             tick=start;
@@ -140,13 +148,122 @@ int main(int argc,char** argv){try{
                 services.advance.ground.mark(1);
             }
             for(unsigned id=0;id<2;++id){actors[id].turret=std::uint16_t(id?t1:t0);actors[id].pitch=14336;actors[id].ready=true;}
+            if(twoProcesses){
+            moving=std::make_unique<OwnedUnitProcesses>(context->map->input(),*context->unit,
+                std::array<GroundDriveProcessState*,2>{&context->state,&context->parked->state},
+                std::array<GroundDriveProcessServices,2>{context->services,context->parked->services},*driveData,ownershipInputs,
+                [&](char k,Coord p){out(k,p.x,p.y);if(k=='C'||k=='F')out(p.z);});
+            // Rejected associations must not query or mutate the live owners.
+            for(int test=0;test<6;++test){
+                auto records=std::array<GroundDriveProcessState*,2>{&context->state,&context->parked->state};
+                auto services=std::array<GroundDriveProcessServices,2>{context->services,context->parked->services};
+                if(test==0)records[1]=records[0];
+                if(test==1)records[0]=nullptr;
+                if(test==2)services[1].trackSpeed[0]=std::nextafter(services[0].trackSpeed[0],100.0f);
+                int queries=0;bool refused=false;
+                auto foreign=owned->clone();auto binding=context->map->input();
+                std::vector<int> alteredSlots(binding.slots.begin(),binding.slots.end());
+                if(test==5){
+                    auto selected=std::find_if(alteredSlots.begin(),alteredSlots.end(),[](int n){return n>=0;});
+                    if(selected==alteredSlots.end())throw std::runtime_error("No canonical Cell index for guard");
+                    *selected=-1;
+                }
+                PreparedMembershipMap badMap{binding.cells,test==5?std::span<const int>(alteredSlots):binding.slots,
+                    test==4?foreign->fallback:binding.fallback,binding.floor,binding.resident,
+                    binding.buffer4,binding.buffer10,binding.width,binding.height,binding.levelHeight};
+                try{OwnedUnitProcesses bad(test==3?foreign->input():badMap,*context->unit,records,services,*driveData,ownershipInputs,
+                    [&](char,Coord){++queries;});}
+                catch(const std::invalid_argument&){refused=true;}
+                if(!refused||queries)throw std::runtime_error("Owned Process association guard failed");
+                ++identityGuards;
+            }
+            moving->wait={GroundDriveMovingWaitState{0,0,0},GroundDriveMovingWaitState{0,0,0}};
+            bool refused=false;
+            try{moving->process(2,speed,tick,7,{},{},{},[](int){});}
+            catch(const std::invalid_argument&){refused=true;}
+            if(!refused)throw std::runtime_error("Unknown owned actor was accepted");
+            ++unknownActorGuards;
+            }
+        }else if(op=='J'){
+            if(!twoProcesses)throw std::invalid_argument("Two-Process mode required");
+            if(!moving)throw std::invalid_argument("Owned Process initialization required");
+            auto& a=context->parked->state;auto next=a;
+            input>>next.destination.x>>next.destination.y>>next.destination.z;
+            for(auto& n:next.route)input>>n;
+            input>>next.retryStart>>next.retryPadding>>next.retryRemaining;
+            if(!input||next.route.back()!=-1||std::any_of(next.route.begin(),next.route.end(),[](int n){return n<-1||n>7;}))
+                throw std::invalid_argument("Invalid owned actor1 route/timer input");
+            a=next;
+            moving->wait={GroundDriveMovingWaitState{0,0,0},GroundDriveMovingWaitState{0,0,0}};
         }else if(op=='T'){
+            if(twoProcesses){
+            int id=-1;input>>id>>tick;if(!context||!moving||!input)throw std::invalid_argument("Owned initialization required");
+            if(id==1&&tick==117&&context->parked->state.destination.y==3968){
+                const auto capture=[&]{
+                    std::ostringstream stream;auto* saved=std::cout.rdbuf(stream.rdbuf());
+                    try{snapshot();}catch(...){std::cout.rdbuf(saved);throw;}
+                    std::cout.rdbuf(saved);return stream.str();
+                };
+                const auto before=capture();
+                for(int wanted:{6,7}){
+                    auto owner=context->clone();auto* copy=dynamic_cast<TerrainUnitContext*>(owner.get());
+                    if(!copy||!copy->parked)throw std::runtime_error("Refusal clone owner missing");
+                    auto services=std::array<GroundDriveProcessServices,2>{copy->services,copy->parked->services};
+                    for(auto& service:services){service.noRoute=[]{};service.advance.notify=[](int){};service.advance.postCell=[]{};}
+                    if(wanted==6){
+                        auto& other=copy->state;auto& movement=other.movement;
+                        const auto settled=movement.body.current(tick);
+                        movement.body.desired=movement.body.start=settled;movement.body.duration=0;
+                        other.destination={};movement.head={};
+                    }else for(auto& service:services)service.trackSpeed.fill(0.0f);
+                    OwnedUnitProcesses probe(copy->map->input(),*copy->unit,
+                        {&copy->state,&copy->parked->state},services,*driveData,ownershipInputs,{});
+                    probe.wait=moving->wait;
+                    int lastAdmission=-1;bool refused=false;
+                    try{probe.process(1,speed,tick,7,{},{},{},[](int){},
+                        [&](char kind,int result){if(kind=='D')lastAdmission=result;});}
+                    catch(const UnsupportedGroundAdmission& failure){
+                        if(failure.result!=wanted||lastAdmission!=wanted)throw;
+                        refused=true;
+                    }
+                    if(!refused||capture()!=before)throw std::runtime_error("Joined refusal clone isolation failed");
+                    ++refusalCloneGuards;
+                }
+            }
+            const auto result=moving->process(id,speed,tick,7,
+                [id](int off,int value){if(id)out('r','A',off,std::uint32_t(value));else out('A',off,std::uint32_t(value));},
+                [id](int off,int value){out("o",'L',id,off+4,std::uint32_t(value));},
+                [id](int off,int value){out("o",'L',id,off,std::uint32_t(value));},
+                [id](int option){out("o",'B',id,option);},
+                [id](char kind,int result){out("o",kind,id,result);});
+            out("o",'R',id,int(result));
+            if(id==0&&tick==116){
+                const auto capture=[&]{
+                    std::ostringstream stream;auto* saved=std::cout.rdbuf(stream.rdbuf());
+                    try{snapshot();}catch(...){std::cout.rdbuf(saved);throw;}
+                    std::cout.rdbuf(saved);return stream.str();
+                };
+                const auto before=capture();
+                auto owner=context->clone();auto* copy=dynamic_cast<TerrainUnitContext*>(owner.get());
+                if(!copy||copy->map.get()==context->map.get()||!copy->parked)
+                    throw std::runtime_error("Owned Process warm clone owner missing");
+                auto services=std::array<GroundDriveProcessServices,2>{copy->services,copy->parked->services};
+                for(auto& service:services){service.noRoute=[]{};service.advance.notify=[](int){};service.advance.postCell=[]{};}
+                OwnedUnitProcesses cloned(copy->map->input(),*copy->unit,
+                    {&copy->state,&copy->parked->state},services,*driveData,ownershipInputs,{});
+                cloned.wait=moving->wait;
+                for(int actor:{0,1})cloned.process(actor,speed,tick+1,7,{},{},{},[](int){});
+                if(capture()!=before)throw std::runtime_error("Owned Process warm clone modified source owners");
+                ++warmCloneGuards;
+            }
+            }else{
             input>>tick;if(!context||!input)throw std::invalid_argument("Owned initialization required");
             const auto actorStore=[](int off,int n){out('A',off,std::uint32_t(n));};
             const auto rampStore=[](int off,int n){out('L',off+4,std::uint32_t(n));};
             const auto result=context->process(*driveData,speed,tick,7,actorStore,rampStore);
             const auto& a=context->state;out('S',result,a.movement.actor.position.x,a.movement.actor.position.y,a.movement.actor.position.z,
                 a.ramps.current,a.ramps.previous,a.ramps.start,a.ramps.padding,a.ramps.remaining,a.ramps.duration);
+            }
         }else if(op=='D'){
 
             if(!map)throw std::invalid_argument("Map must be prepared before Unit draw");
@@ -264,4 +381,6 @@ int main(int argc,char** argv){try{
         if(context) snapshot();
         if(!input)throw std::invalid_argument("Incomplete owned world command");input>>std::ws;if(!input.eof())throw std::invalid_argument("Trailing owned world command");std::cout<<'\n';
     }
+    if(twoProcesses)std::cerr<<"Owned two-Process guards: "<<identityGuards<<"; unknown actor: "<<unknownActorGuards
+        <<"; warm clone pairs: "<<warmCloneGuards<<"; actual Advance6/7 clone refusals: "<<refusalCloneGuards<<": PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
