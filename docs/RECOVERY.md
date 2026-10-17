@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Cell resident snapshot/dispatch](CELL_SCATTER_1006.md) verifies the complete
+Cell root and actual cast/promotion/ability/type children in 998 fresh calls.
+Heap and member callbacks stay supplied; Unit Scatter/Advance6 and caller/world/
+preview/SDL joins remain open. This unwired dependency changes no playable behavior.
+
 [Commands, full previews and SDL curve admission](OWNED_ADVANCE_RUNTIME_1006.md) now join the
 original result7 continuation to both actual actors in `--owned-demo`. Original
 command/Process/finalization/drawing comparisons and separate warm route/clearance

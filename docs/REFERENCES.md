@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Cell snapshot/dispatch](CELL_SCATTER_1006.md) follows the already pinned base
+Advance6 call and actual Unit+15C vtable association. Exact executable instructions
+and fresh original execution establish the bounded Cell behavior; no external
+behavior, generated/lifted output, header, table, code or dependency is incorporated.
+Existing reference/license limits below apply. Unit Scatter remains inspection
+only; its supplied callback must not be relabeled as recovered behavior.
+
 [Two-Process ownership research](OWNED_UNIT_PROCESSES_1006.md) uses the already
 installed [REA](https://github.com/morluto/rea)6.5.0 with Ghidra12.1.4 on the
 unresolved Process sound dependency713DB0. REA's MIT and Ghidra's Apache2.0

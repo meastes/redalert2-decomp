@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+`CellScatter.hpp` adds an SDL-free, unwired Cell resident snapshot/dispatch helper
+with explicit logical owners and supplied heap/member callbacks. It supplies no
+replacement Unit movement or pathfinding. Existing Advance6/scatter runtime guards
+remain until actual Unit Scatter and its caller/world/preview/SDL joins are proven.
+See [CELL_SCATTER_1006.md](CELL_SCATTER_1006.md).
+
 The engine is a native C++20 program. SDL3 owns windows, input, frame presentation,
 and the monotonic clock. The first host tested is Ivalice, an Apple Silicon Mac.
 There is no Wine, Rosetta, Windows process, or original-code execution in the app.

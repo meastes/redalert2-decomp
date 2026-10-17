@@ -1,3 +1,79 @@
+# Handoff — Cell resident snapshot/dispatch dependency
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. The new **unwired Cell snapshot/dispatch helper** matches
+the complete original Cell root and actual Techno cast/promotion/ability3/type
+children. Heap growth/disposal and member Scatter remain supplied services.
+**Actual Unit Scatter and Advance6 remain unrecovered and refused at runtime.**
+Base RA2 first, then Yuri's Revenge remain incomplete. Read
+[CELL_SCATTER_1006.md](CELL_SCATTER_1006.md).
+
+Fresh original execution and normal/ASan+UBSan/uncached replays match
+**998 complete Cell calls / 2,492 ordered snapshot stores**. All 11 declared
+root/child entries execute, covering 241 distinct original instructions. Actual
+ability3 returns are false 248 / true 78; veteran false 286 / true 144; elite
+false 1,804 / true 136. Whole original Cell/member/type/House/rules/heap arenas,
+unchanged code/input/dispatch, stack/register/canary checks remain. The root is
+void; no EAX return-value claim is made. Canonical proof:
+`private/map-depth-1006/cell-scatter-v1/`.
+
+Preserve separate primary/elevated lists, elite prepass then head reload, snapshot
+membership across callbacks, capacity growth by ten and AL-only success, live
+Next after failed growth, late ignoreDestination/rules/ability/signed House
+eligibility, repeated promotion/type queries, borrowed coordinate identity and
+cleanup. Initial records/associations and the 1,348 growth / 852 disposal /
+2,268 member callbacks remain supplied. Callback mutations are diagnostic
+experiments, not observed original gameplay. Native error guards do not claim
+original failure parity. Unit Scatter7072D0 remains static inspection only.
+
+**985 Python tests, 67 normal / 66 sanitizer legacy CTests, `./test.command`
+and both new standalone builds pass.** The dedicated runner is outside the
+application build graph and must be compared separately. All 168 preceding replay
+records retain exact source/runner/receipt/expectation identities; two new records
+give a 170-record closing inventory. The application's hash is unchanged:
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL behavior/check is
+claimed. Only Apple Silicon macOS is tested. Local verification is not independent
+acceptance; dynamic development linking remains.
+
+Original generation took 1.499s and native comparison 0.060s. Guarded wrapper
+times were fresh 8.261s, normal 4.692s, sanitizer 4.843s and uncached 4.783s.
+These are verification costs, not game performance or a controlled speedup;
+full repair/manual-review time was not measured. Retained private failures caught
+a verifier instruction address, a saved-stack argument association and ability
+fixtures that bypassed their intended children. Coverage guards stayed enforced.
+
+The exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance are distinct;
+pristine authenticity is unverified. The authorized Windows copy already existed;
+no new transfer/action occurred. Private executables/assets/research/results/
+binaries remain ignored and unshipped. Source installations/discs and outpost2
+stay read-only. No workers, downloads, publication, system/Xcode/DRM changes or
+runtime executable-read expansion occurred.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+```
+
+The recovery note supplies nested build and exact fresh/replay commands. New
+closure/preflight and retained failures stay private in
+`private/map-depth-1006/resident-scatter-candidate/`. Never rerun closed finalizers.
+Next: recover actual Unit Scatter and required locomotor/mission/RNG/neighbor
+admission dependencies, then enclosing Advance6/Process and owned-world/preview/
+drawing/SDL joins before enabling it. Controls/routes/clearance/scheduling and
+initial construction remain supplied. General pathfinding, combat, economy, AI,
+campaigns, multiplayer, audio, original saves and YR remain open. No full-frame,
+startup or whole-game claim follows. The full-game goal stays active.
+
+## Previous checkpoint — commands, full previews and live curve admission
+
 # Handoff — commands, full previews and live curve admission
 
 The playable `--owned-demo` now explicitly enables ordinary Advance0/2/7 for
