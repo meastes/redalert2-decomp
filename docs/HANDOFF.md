@@ -1,3 +1,112 @@
+# Handoff — isolated Advance result6 dispatch joins actual Cell/Unit children
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. A new **separate unwired result6 block** at 4A1F05..4A1F8D
+now joins actual Cell snapshot/dispatch, distinct Unit Scatter, nearby search and
+Cell destinations, with the separately verified stock Drive divisor 104.
+**This is not complete Advance or Process**: entry registers/stack and admission/
+placement/index continuation remain supplied or unjoined. Runtime Scatter/
+Advance6 stays refused. Production owned actors, full discarded previews/warm
+drawing isolation and actual SDL acceptance still precede runtime displacement.
+Base RA2 first, then YR remain incomplete. Read
+[ADVANCE_CELL_SCATTER_1006.md](ADVANCE_CELL_SCATTER_1006.md).
+
+Fresh exact-original execution matches **160 interior blocks / 287 nested Unit
+Scatter calls**, with 287 nearby searches and Cell destinations, 574 direct
+permission/rectangle/Cell admissions, 1,148 projections/205,779 projection map
+lookups. The final list selection is 127 primary/33 elevated; temporary byte stores
+are 127 zero/80 one because some paths write 1 then 0. All 287 actual zero-point Unit
+dispatches preserve all 1,012 RNG bytes and queued mission A0/A4. Only actors 0/1,
+flat destination floors and successful nearby decisions enter here; broader child
+branches retain their earlier proofs. There are 1,990 distinct executed block/child
+instructions, not every inspected branch. Canonical:
+`private/map-depth-1006/advance-cell-scatter-v1/`.
+
+The separate original Drive ten-root numeric chain 49F450..49F5E7 executes actual
+fixed positive 256-squared CRT and table sqrt/tangent/arctangent. All ten output
+values match existing portable `stockRampGeometry`; divisor 8529D0 is 104 and
+quadruple height 416. Ten ordered original global stores are audited; native
+machine-store order is not claimed. These globals do not alias Cell/shadow
+storage. CRT flag 0, entry 53-bit/toward-zero and chain execution order remain
+supplied, not original whole-startup/global-lifetime evidence.
+
+`AdvanceCellScatterWorld.hpp` borrows actual shared map/fallback/Cells and the
+existing complete Cell/Unit/nearby composition. Query queued candidate flags,
+conditionally save actor words then query its signed level independently, retain
+signed divide/wrapped difference/absolute/threshold 2, write only the stack low
+byte and forward the raw retained dword. **Final lookup uses the late Drive
+head+40**, not queued candidate stack+18 or destination+34. Actual original
+Cell 476920 receives zero-global 852998/flags 1/1/elevated dword; its member call
+receives that actual global pointer, without rewriting it to fixture POINT or a
+nonzero away point. Initial ESP/EBP/ESI/scratch and all actor/type/House/map/speed/
+frame associations remain supplied. Binding makes no queries or copied world.
+
+Original execution stops before the index continuation at 4A1F8D, without patched
+instructions. It does not invoke complete Advance 4A1000 or Process 4A05F0 and
+establishes no function ABI for this interior entry. Ordered map/fallback/actor/
+scratch/Cell/Unit/search/destination streams, selected stores, final actor/Drive/
+mission/queue/reference/Next/veterancy/RNG/Cell/floor state match. Entry ESP,
+retained EBP/ESI, unrelated local/caller stack, complete arenas/unmodeled fields,
+heap/fallback/slots/code/tables/globals are guarded. Native FP modes retain the
+caller setting. Named heap/atomic import/copied destination timer padding remain
+supplied. Unsupported prefixes may consume effects; supplied snapshot release is
+not invoked on exceptional dispatch. Discard full owners in future previews.
+
+Normal/ASan+UBSan/uncached replays pass. **1,071 Python tests, 16 native guard
+groups per mode, standalone CTests, 67 normal/66 sanitizer legacy CTests, app build
+and `./test.command` pass.** Native diagnostic second-query mutations separately
+check saved actor Z versus late head consumption; these are not original gameplay
+or original stores. The 194-record inventory preserves all 192 prior records and
+adds 2 new replay records. Earlier source/runner/receipt identities are unchanged;
+no parent refresh is necessary. Never rerun closed finalizers or rewrite receipts.
+Local verification is not independent acceptance. Only Apple Silicon macOS is
+tested. No new SDL, every-native-store, FP-exception-flag, original-game
+observation, startup, full-frame or whole-game claim follows. The app remains:
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+
+Original generation/comparison cost 134.477s/0.831s; guarded fresh/normal/sanitizer/
+uncached wrappers took 145.975s/4.184s/4.411s/6.631s. Some checks overlapped; these
+are verification costs under contention, not game benchmarks. Full manual
+review/repair time was not measured. The three-case original/native pilot and
+separate 160-case native-only fixture acceptance passed; the latter is not
+original evidence. Preflight/closure/logs/delivery/next work:
+`private/map-depth-1006/advance-cell-candidate/`.
+
+The supplied executable remains 4,485,392 bytes/SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance stay distinct;
+pristine authenticity is unverified. Existing local data made the authorized
+Windows copy unnecessary; no transfer occurred. No upstream code/header/generated/
+lifted output, extracted table/dependency or runtime executable-read expansion is
+added. This standalone runner reuses existing hash-checked private ramp/render/
+raster/direction data. Proprietary files/research/evidence/binaries remain ignored/
+unshipped. Installations/discs/Outpost2 remain read-only. No workers, Windows
+operations/transfers, downloads, publication, system/Xcode/DRM changes or push.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/advance-cell-scatter --output-on-failure
+build/advance-cell-scatter/advance-cell-scatter-vectors --guards
+```
+
+The recovery note gives standalone builds and original/replay commands. Next join
+complete Advance6 admission/placement/index continuation and complete Process to
+this actual child tree on the same actor/Drive/map owner. Entry scratch was
+supplied here: recover its enclosing writes rather than relabel it as original
+initialization. Preserve true ESI/head/global-zero arguments and all earlier
+0/2/7 outputs. Then production owned records -> discarded full scheduled previews/
+warm drawing isolation -> actual SDL displacement acceptance before runtime
+promotion. General routes/combat/economy/AI/campaigns/multiplayer/audio/original
+saves/YR and the whole-game goal remain incomplete/active.
+
+## Previous checkpoint — Cell dispatch through nearby destinations
+
 # Handoff — Cell dispatch joins zero-point Unit nearby destinations
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

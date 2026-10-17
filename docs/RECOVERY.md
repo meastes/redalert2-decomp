@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Advance result6 dispatch block](ADVANCE_CELL_SCATTER_1006.md) verifies 160
+interior blocks with actual Cell/Unit/nearby/destination children and a distinct
+stock ten-root Drive numeric chain yielding divisor 104. Final primary/elevated
+selection is 127/33; all 287 zero-point Unit calls preserve RNG and queued mission.
+Normal/sanitizer/uncached replays pass. Entry registers/stack scratch are supplied;
+complete Advance admission/placement/index continuation and Process remain open.
+This is not runtime Scatter, original startup or a whole-frame proof.
+
 [Cell dispatch through zero-point Unit Scatter](CELL_NEARBY_SCATTER_1006.md)
 verifies 128 sequences/141 complete original Cell calls,262 Unit calls and 251
 nearby searches on distinct actor/Drive records with shared type aliases. Every

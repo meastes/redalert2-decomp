@@ -60,6 +60,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/ADVANCE_CELL_SCATTER_1006.md`. Only result6 block 4A1F05..4A1F8D
+  now joins actual Cell/Unit/nearby destinations. Separate candidate flags/second
+  signed level query, saved actor Z, wrapped height difference and retained upper
+  scratch bytes precede the late head+40 lookup/zero away/flags1/1. Distinct stock
+  Drive initializer chain verifies divisor 104; do not assume global aliasing.
+  Entry ESP/EBP/ESI/scratch and initial records remain supplied. Complete Advance
+  admission/placement/index continuation and Process are not joined. Current
+  proofs/replays and 194-record inventory are in HANDOFF. Runtime guards stay;
+  owned actors/full discarded previews/warm drawing/SDL precede displacement.
+  No workers or runtime executable-read expansion.
+
 - Read `docs/CELL_NEARBY_SCATTER_1006.md`. Separate unwired complete Cell
   dispatch now joins actual zero-point Unit nearby search/destinations, retaining
   distinct actors/Drives/references and shared type aliases/speed fields/map/
