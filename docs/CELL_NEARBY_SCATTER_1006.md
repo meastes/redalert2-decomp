@@ -1,5 +1,11 @@
 # Cell dispatch through zero-point Unit nearby destinations
 
+The subsequent [isolated Advance dispatch block](ADVANCE_CELL_SCATTER_1006.md)
+now calls this entry with the actual initialized-zero away pointer and flags1/1,
+using the late Drive head rather than queued candidate. Its distinct stock divisor
+is verified 104. Complete Advance admission/placement/index continuation and
+Process remain open; the runtime/owned-world/preview/drawing/SDL gates below stay.
+
 `scatterCellUnitsWithNearbyOnMap` joins complete Cell snapshot/dispatch to actual
 distinct Unit Scatter, nearby search and ordinary Cell destination effects. It
 borrows actor/Drive/mission/target/reference records, shared type indexes and live

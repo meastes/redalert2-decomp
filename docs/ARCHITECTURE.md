@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+`AdvanceCellScatterWorld.hpp` composes the isolated result6 dispatch block with
+actual borrowed map/Cell/Unit/nearby destination owners. Candidate flags and signed
+height checks precede a separate late head+40 lookup; only the scratch low byte is
+written. A distinct original ten-root Drive numeric chain justifies reusing
+`stockRampGeometry` for divisor 104. Entry stack/registers and the enclosing
+admission/placement/continuation remain supplied or unjoined. No runtime binding
+is added. See [ADVANCE_CELL_SCATTER_1006.md](ADVANCE_CELL_SCATTER_1006.md).
+
 `CellNearbyScatterWorld.hpp` binds the shared Cell snapshot/eligibility/admission-
 refresh composition to actual zero-point Unit nearby search and Cell destinations.
 It borrows each actor/Drive/reference and the same shared type indexes/speed fields,

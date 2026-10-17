@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Advance result6 dispatch](ADVANCE_CELL_SCATTER_1006.md) follows the exact base
+4A1F05..4A1F8D block and actual Cell/Unit children. The separately executed Drive
+numeric chain supplies 8529D0=104, independently of Cell/shadow storage. Existing
+portable arithmetic and private hash-checked data are reused; no new upstream
+code/header/generated/lifted output, extracted table or dependency is incorporated.
+YR/recomp names do not establish this base behavior or enclosing caller evidence.
+
 [Cell dispatch through nearby Unit destinations](CELL_NEARBY_SCATTER_1006.md)
 follows exact base476920 ->7072D0 ->5502E0 and actual destination children, with
 shared type aliases and late borrowed speed fields. Existing recovered portable

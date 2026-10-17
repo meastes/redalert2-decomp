@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Advance result6 dispatch](docs/ADVANCE_CELL_SCATTER_1006.md) now has an isolated
+original block proof through actual Cell/Unit/nearby destinations: 160 blocks and
+287 Unit calls. It distinguishes queued candidate checks from the final Drive-head
+lookup, retains the raw stack word and verifies the separate stock divisor 104.
+This remains unwired and is not complete Advance or Process; the two-tank demo
+and runtime Scatter/Advance6 guards remain unchanged. See [HANDOFF](docs/HANDOFF.md).
+
 [Cell dispatch through zero-point Unit Scatter](docs/CELL_NEARBY_SCATTER_1006.md)
 now joins actual nearby search and Cell destinations for distinct actors, including
 shared type aliases. Fresh original proof matches 128 sequences/141 Cell calls and
