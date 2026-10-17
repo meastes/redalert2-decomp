@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Cell resident snapshot/dispatch](docs/CELL_SCATTER_1006.md) now matches 998
+fresh original calls and normal/sanitizer/uncached replays. This unwired dependency
+keeps heap and member Scatter effects supplied; Unit Scatter and Advance6 remain
+refused in the playable demo. Current evidence and next joins are in the handoff.
+
 [Commands, full previews and SDL curve admission](docs/OWNED_ADVANCE_RUNTIME_1006.md) now join the
 original result7 continuation to both actual actors in `--owned-demo`. Original
 command/Process/finalization/drawing comparisons and separate warm route/clearance

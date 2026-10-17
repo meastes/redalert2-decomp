@@ -60,6 +60,16 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/CELL_SCATTER_1006.md`. The separate unwired Cell snapshot/dispatch
+  dependency has 998 fresh complete calls and normal/sanitizer/uncached replays.
+  Preserve primary/E4 versus elevated/E8 heads, elite prepass then head reload,
+  snapshot membership across callbacks, capacity+10/AL growth, live Next after
+  failed growth, late ignoreDestination (not ignoreMission)/rules/ability/House
+  eligibility, borrowed coordinates and cleanup. Heap/member callbacks and initial
+  associations remain supplied; diagnostic mutations are not gameplay observations.
+  Actual Unit Scatter 7072D0, Advance6 and caller/world/preview/SDL joins remain
+  open. Keep all existing runtime scatter/Advance6 refusals. Current receipts,
+  170-record inventory and limits are in HANDOFF. No workers/runtime-read expansion.
 - Read `docs/OWNED_ADVANCE_RUNTIME_1006.md`. The bounded SDL factory/reset now
   explicitly selects ordinaryAdmission after original commands/Process/finalization/
   drawing proof, full warm route/clearance isolation and actual SDL result7
