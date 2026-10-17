@@ -1,19 +1,13 @@
 # Red Alert 2 native reconstruction
 
-[Advance terminal targets and returns](docs/ADVANCE_TERMINAL_1006.md) now have a
-separate original/native proof:202 terminal blocks with actual Cell/Foot/Drive
-coordinates, height checks and target/queue clears. Mission effects and entry
-associations remain supplied. This is unwired; complete Advance retains its
-nonnull-target refusal and the playable two-Rhino demo is unchanged. Current
-evidence, remaining joins and commands are in [HANDOFF](docs/HANDOFF.md).
-
-[Complete ordinary Advance through nearby Scatter](docs/ADVANCE_NEARBY_SCATTER_1006.md)
-now joins actual admission0/2/6/7 and Cell/Unit destinations on shared diagnostic
-records. The original function entry, scratch producer and continuation are tested;
-nonnull terminal targets remain refused. This remains unwired: complete Process,
-production world/previews/drawing/SDL precede displacement. The two-commandable-
-Rhino demo is unchanged. Current evidence/commands are in [HANDOFF](docs/HANDOFF.md);
-entries below describe earlier checkpoints.
+[Complete Advance with terminal targets](docs/ADVANCE_TERMINAL_SCATTER_1006.md)
+now joins movement, admission/Scatter and actual Cell/Foot target checks, clears
+and return flow in one kernel:292 scenarios/317 original calls match. Mission
+effects remain supplied. This entry is unwired; Process, production ownership,
+previews/drawing and SDL displacement remain next. The playable two-Rhino baseline
+keeps runtime Scatter/Advance6 refused. Current verification, limitations and
+commands are in [HANDOFF](docs/HANDOFF.md). Earlier entries below retain their
+checkpoint scopes.
 
 [Advance result6 dispatch](docs/ADVANCE_CELL_SCATTER_1006.md) now has an isolated
 original block proof through actual Cell/Unit/nearby destinations: 160 blocks and

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Complete Advance with terminal targets](ADVANCE_TERMINAL_SCATTER_1006.md) now
+matches292 scenarios/317 complete original calls through one movement kernel.
+All173 earlier command/label/output projections remain identical.121 terminal
+entries include102 accepted height checks,99 clears and15 AL1 returns;90 mission414
+effects remain supplied. Legacy guards stay; no Process/production-world/runtime
+Scatter join follows. Current affected-family refresh and SDL baseline verification
+are recorded in HANDOFF. Entries below retain their checkpoint scope.
+
 [Terminal Cell-target continuation](ADVANCE_TERMINAL_1006.md) verifies202 original
 interior blocks through actual coordinates/floor/mission getter/target clears and
 original AL returns, with supplied notification/mission effects.196 target queries,

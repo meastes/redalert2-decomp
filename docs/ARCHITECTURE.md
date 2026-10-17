@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+`GroundDriveAdvanceResult.hpp` exposes the original return through the same
+movement kernel as the legacy void entry. `AdvanceTerminalScatterWorld.hpp`
+binds the terminal Cell/Foot/Drive/floor/registry tree to the same complete
+Advance/admission/Scatter owners. Binding makes no world queries. The legacy
+facade keeps its target refusal; the new entry accepts the bounded terminal Cell
+profile with named supplied notification/mission effects. Complete Process,
+production ownership/previews/drawing/SDL remain unjoined and runtime Scatter/6
+stays refused. See [ADVANCE_TERMINAL_SCATTER_1006.md](ADVANCE_TERMINAL_SCATTER_1006.md).
+The following checkpoint descriptions retain their earlier entry scopes.
+
 `GroundDriveTerminal.hpp` reconstructs the result-bearing terminal continuation
 without duplicating movement. `AdvanceTerminalWorld.hpp` borrows actual target
 Cells, Unit/Drive, registry and floor cache, binding actual coordinate algorithms

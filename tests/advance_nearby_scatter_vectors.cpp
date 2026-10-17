@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/AdvanceNearbyScatterWorld.hpp"
+#ifdef RA2_ADVANCE_TERMINAL
+#include "assets/AdvanceTerminalScatterWorld.hpp"
+#endif
 #include "render/RampGeometry.hpp"
 #include <cfenv>
 #include "render/Lighting.hpp"
@@ -118,7 +121,22 @@ void guards(){
     refused=false;try{advanceWithNearbyScatter(0,0,1.,false,svc,admit,104,scratch,world,input,nearby);}catch(const UnsupportedUnitScatter&){refused=true;}
     check(refused&&actors[0].target494==&fallback&&drives[0].movement.track==-1&&drives[0].movement.index==0);
     actors[0].target494=nullptr;
+#ifdef RA2_ADVANCE_TERMINAL
+    std::uint8_t onMap=1,flag76=0,flag7a=0;AdvanceTerminalFlags flags{onMap,flag76,flag7a};
+    AdvanceTerminalServices effects;effects.notify174=svc.notify;effects.postCell490=[]{return 0;};
+    const auto resetTerminal=[&]{fallback.position={7,9};admission.gates.objects[0].mission.mission98=2;drives[0].destination={1920,2432,0};auto& m=drives[0].movement;m={};m.actor.position={1920+14,2432,0};m.head={1920,2432,0};m.track=0;m.index=3;m.accumulator=8;m.driving=true;drives[0].route.fill(23);drives[0].route[0]=-1;actors[0].target494=&fallback;};
+    resetTerminal();refused=false;try{advanceWithTerminalScatter(0,0,1.,false,svc,admit,104,scratch,world,input,nearby,flags,effects);}catch(const UnsupportedAdvanceTerminal&){refused=true;}
+    check(refused&&!actors[0].target494&&drives[0].route[0]==-1&&drives[0].route[23]==23);
+    resetTerminal();effects.mission414=[](int a,int b){if(a||b!=1)throw std::logic_error("Mission arguments");return 255;};
+    check(advanceWithTerminalScatter(0,0,1.,false,svc,admit,104,scratch,world,input,nearby,flags,effects)&&drives[0].movement.accumulator==8);
+    resetTerminal();effects.mission414=[](int,int){return 0;};
+    check(!advanceWithTerminalScatter(0,0,1.,false,svc,admit,104,scratch,world,input,nearby,flags,effects)&&drives[0].movement.accumulator==0);
+    resetTerminal();effects.notify174=[&](int){onMap=0;};
+    check(advanceWithTerminalScatter(0,0,1.,false,svc,admit,104,scratch,world,input,nearby,flags,effects)&&actors[0].target494==&fallback);
+    std::cout<<checks<<" complete terminal Advance and legacy ownership/order/refusal checks PASS\n";
+#else
     std::cout<<checks<<" native complete Advance and child ownership/order/refusal checks PASS\n";
+#endif
 }
 
 int main(int argc,char** argv){try{
@@ -130,7 +148,16 @@ int main(int argc,char** argv){try{
     const auto geometry=readRampGeometryData(load(argv[5]),PatchedEngineSha);
     const auto stock=stockRampGeometry(render,raster,data->directionsToTargets,geometry);
     std::string line;while(std::getline(std::cin,line)){
-        std::istringstream in(line);if(take<char>(in)!='F')throw std::invalid_argument("Expected complete Advance input");
+        std::istringstream in(line);char rootTag=take<char>(in);
+#ifdef RA2_ADVANCE_TERMINAL
+        const bool terminalRecord=rootTag=='T';std::array<std::uint8_t,3> terminalFlags{1,0,0};
+        int terminalMissionReturn=0,terminalPostReturn=0;std::array<int,3> terminalNotify{-1,-1,-1},terminalPost{-1,-1,-1};
+        if(terminalRecord){for(auto& n:terminalFlags)n=std::uint8_t(number(in,0,255));terminalMissionReturn=number(in,0,255);terminalPostReturn=number(in,0,255);
+            for(auto* flags:{&terminalNotify,&terminalPost}){for(auto& n:*flags)n=number(in,-1,255);if((*flags)[0]<0&&*flags!=std::array<int,3>{-1,-1,-1})throw std::invalid_argument("Malformed terminal effects");if((*flags)[0]>=0&&((*flags)[1]<0||(*flags)[2]<0))throw std::invalid_argument("Malformed terminal effects");}
+            rootTag=take<char>(in);
+        }
+#endif
+        if(rootTag!='F')throw std::invalid_argument("Expected complete Advance input");
         const int speed=number(in,0,255),acc=take<int>(in),driving=number(in,0,1),suppress=number(in,0,1),marked=number(in,0,255),markEffect=number(in,0,1);
         const double percentage=std::bit_cast<double>(take<std::uint64_t>(in));
         auto scratch=take<std::uint32_t>(in);const auto entryScratch=scratch;
@@ -261,8 +288,23 @@ int main(int argc,char** argv){try{
                 for(int i=0;i<5;++i){const auto& d=drives[i];motion.actors[i]={d.movement.actor.position,d.destination,d.movement.head,d.movement.body,d.movement.reached5a0,d.route[0],d.movement.track,d.movement.index,shortTracks[i]};admission.objects.at(i).target=actors[i].target494?-2:-1;}
                 const int result=movingUnitAdmission(0,id,direction,level,-1,1,admission,motion);event('w','a',result,0,0);return result;
             };
+#ifdef RA2_ADVANCE_TERMINAL
+            const auto effect=[&](const auto& values){if(values[0]>=0){for(int i=0;i<3;++i)terminalFlags[i]=std::uint8_t(values[i]);event('t','E',values[0],values[1],values[2]);}};
+            AdvanceTerminalServices effects;
+            effects.notify174=[&](int n){services.notify(n);effect(terminalNotify);};
+            effects.postCell490=[&]{services.postCell();if(terminalRecord)event('t','P',terminalPostReturn,0,0);effect(terminalPost);return std::uint8_t(terminalPostReturn);};
+            effects.mission414=[&](int a,int b){event('t','B',a,b,terminalMissionReturn);return std::uint8_t(terminalMissionReturn);};
+            effects.missionQuery=[&](int n){event('t','M',n,0,0);};
+            effects.store=[&](char owner,int off,int,std::uint32_t n){event('v',owner=='a'?'A':'L',off,n,0);};
+            const bool returned=advanceWithTerminalScatter(0,speed,percentage,suppress,services,admit,stock.levelHeight,
+                scratch,world,input,nearby,{terminalFlags[0],terminalFlags[1],terminalFlags[2]},effects,
+                [&](int off,int value){event('v','A',off,std::uint32_t(value),0);},trace,nearbyTrace,
+                [&](char k,int a,int b,int c){event('t',k,a,b,c);});
+            if(terminalRecord)event("return",int(returned),int(terminalFlags[0]),int(terminalFlags[1]),int(terminalFlags[2]));
+#else
             advanceWithNearbyScatter(0,speed,percentage,suppress,services,admit,stock.levelHeight,
                 scratch,world,input,nearby,[&](int off,int value){event('v','A',off,std::uint32_t(value),0);},trace,nearbyTrace);
+#endif
             admission.trace=oldTrace;admission.gates.trace=oldGate;
             event("scratch",scratch);
             const auto& f=drive.movement.body;

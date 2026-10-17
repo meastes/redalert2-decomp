@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/AdvanceCellScatterWorld.hpp"
 #include "sim/GroundDriveAdvanceAdmission.hpp"
+#include "sim/GroundDriveAdvanceResult.hpp"
 #include "sim/OriginalMath.hpp"
 #include <cmath>
 
@@ -10,13 +11,14 @@ namespace ra2 {
 // must borrow this same actor/map. Process, production ownership and runtime
 // adoption are deliberately separate. Only the incoming scratch high word is
 // supplied: Advance itself produces the low word before committed movement.
-inline void advanceWithNearbyScatter(int mover, int speed, double percentage,
+inline bool advanceNearbyScatterWorld(int mover, int speed, double percentage,
     bool suppressSpeed, const GroundDriveAdvanceServices& services,
     const GroundDriveAdvanceAdmissionServices& admission, int heightDivisor,
     std::uint32_t& scratch, CellUnitScatterView world,
     const CellUnitScatterInputs& input, CellNearbySearchInputs nearby,
-    const GroundStateStore& actorStore={}, const ScatterWorldTrace& trace={},
-    const NearbyLocationMapTrace& nearbyTrace={}) {
+    const GroundStateStore& actorStore, const ScatterWorldTrace& trace,
+    const NearbyLocationMapTrace& nearbyTrace,
+    const std::function<bool(int)>& terminal) {
     if(mover<0 || std::size_t(mover)>=world.units.size() || !world.units[mover] ||
        world.units[mover]->mover!=mover ||
        world.veterancy.size()!=world.units.size() || !(world.veterancy[mover]<1.) ||
@@ -46,7 +48,7 @@ inline void advanceWithNearbyScatter(int mover, int speed, double percentage,
     }
     auto bound=services;
     bound.notify=[&](int value) {
-        if(world.units[mover]->unit.actor.target494)
+        if(!terminal && world.units[mover]->unit.actor.target494)
             throw UnsupportedUnitScatter("Advance terminal target handling remains unjoined");
         services.notify(value);
     };
@@ -65,7 +67,20 @@ inline void advanceWithNearbyScatter(int mover, int speed, double percentage,
             throw UnsupportedGroundAdmission(result);
         }
     };
+    if(terminal)return advanceOrdinaryGroundDriveResult(state,input.driveData,speed,percentage,
+        input.tick,suppressSpeed,bound,actorStore,queued,terminal);
     advanceOrdinaryGroundDrive(state,input.driveData,speed,percentage,input.tick,
         suppressSpeed,bound,actorStore,queued);
+    return false;
+}
+// Legacy scope and its entered nonnull-target refusal stay explicit.
+inline void advanceWithNearbyScatter(int mover,int speed,double percentage,
+    bool suppressSpeed,const GroundDriveAdvanceServices& services,
+    const GroundDriveAdvanceAdmissionServices& admission,int heightDivisor,
+    std::uint32_t& scratch,CellUnitScatterView world,const CellUnitScatterInputs& input,
+    CellNearbySearchInputs nearby,const GroundStateStore& actorStore={},
+    const ScatterWorldTrace& trace={},const NearbyLocationMapTrace& nearbyTrace={}) {
+    (void)advanceNearbyScatterWorld(mover,speed,percentage,suppressSpeed,services,admission,
+        heightDivisor,scratch,world,input,nearby,actorStore,trace,nearbyTrace,{});
 }
 }

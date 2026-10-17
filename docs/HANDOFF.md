@@ -1,3 +1,111 @@
+# Handoff — complete ordinary Advance with terminal Cell handling
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, using
+ordinary Advance0/2/7. A **separate unwired complete Advance entry** now joins
+actual Cell/Unit nearby dispatch and terminal Cell target/coordinate/clear/return
+handling through one movement kernel. **Notification174, mission414 and
+postCell490 effects remain named supplied services.** The legacy nearby facade
+retains its entered nonnull-target refusal. Complete Process, production mutable
+ownership, discarded full previews, warm drawing and actual SDL displacement
+remain next; runtime Scatter/Advance6 is still refused. Base RA2 first, then YR
+remain incomplete/active. See
+[ADVANCE_TERMINAL_SCATTER_1006.md](ADVANCE_TERMINAL_SCATTER_1006.md).
+
+Fresh exact-original/native proof matches **292 scenarios /317 complete Advance
+calls**, freshly retaining all173 old commands, labels and output projections.
+There are121 terminal entries,102 accepted height checks and99 actual target/
+queue clears;302 AL0/15 AL1 returns and105 terminal residual stores. The90
+mission414 calls have supplied effects. The retained166 result6 continuations
+execute327 Unit calls and326 nearby searches; admissions0/2/7 each execute once.
+3,687 distinct original instructions execute. Canonical evidence:
+`private/map-depth-1006/advance-terminal-scatter-v1/`.
+
+The new `GroundDriveAdvanceResult.hpp` entry uses the same movement algorithm as
+legacy void Advance. Its continuation runs after actual placement, first head
+clear and track=-1/index=0 stores, consuming the live residual. The composition
+borrows the same actors/Drives/Cells/floor/registry and makes no queries at binding.
+Preserve target Cell versus actor Cell/Foot queries, registry/head+40 selection,
+late destination+3C, wrapped strict height comparison, repeated byte63 stores,
+all23 queue tails, notification before live flag reads and post-service on-map
+rereads. Initial nonzero on-map/zero76/7A and entered child restrictions remain.
+Nonnull terminal targets do not widen active-target Scatter or mission profiles.
+
+The matrix covers all40 ordinary transition terminal entries, null/distinct/
+fallback Cell targets, wrapped height boundaries, current/queued mission getters,
+raw supplied effect returns, late flags, registry selection,21 current-Cell ramps,
+later complete calls and four native FP modes. Original prologue/epilogue,
+registers/stack/canaries, owner arenas/unmodeled fields, heap, code/tables/globals,
+selected ordered stores, queues/references/RNG and complete floor state are audited.
+It is not every native store, FP exception flags, startup, actual mission effects,
+original-game UI observation, independent acceptance or whole-frame/game fidelity.
+Initial records/associations, Mark/occupation/notification/mission, heap/atomic/
+padding boundaries remain supplied. Refused entered paths retain prefix effects;
+there is no rollback claim.
+
+Normal/sanitizer/uncached canonical replays pass. **All27 affected parent families
+were regenerated at new paths**, preserving every old command/label/output
+projection and passing both rebuilt runner replays. The **200-record closure**
+retains144 unchanged records, refreshes54 parent records and adds two new records.
+Sources and38 runner identities stayed frozen throughout. Old receipts and closed
+finalizers remain untouched. Read-only preflight and one-shot closure are recorded
+in `private/map-depth-1006/terminal-advance-candidate/`; delivery/next work record
+the actual commit and clean state. Local verification is not independent acceptance.
+
+**1,083 Python tests,59 native guards per mode,67 normal/66 sanitizer legacy
+CTests, all affected standalone CTests, all20 build directories, app build and
+`./test.command` pass.** The rebuilt app also passed **1,573 actual SDL input/
+drawing frames**, with actual result7 and later independent arrivals in the existing
+two-Rhino scenario. Arrival/result7 PNGs were visually inspected. SDL acceptance
+pins the app, trace and frames. This confirms the bounded native baseline only;
+it does not enable Scatter/6 or establish original UI/frame parity.
+
+Original canonical generation/comparison took212.993s/1.321s; the guarded fresh
+invocation took225.824s. Parent refresh wall time was5505.868s (91.8 minutes).
+Aggregate original generation was10160.069s. Reported native comparison across26
+families took95.050s, including fresh/normal/sanitizer modes; separate terrain-runtime
+comparison timing is unavailable. At most two original-test processes ran
+concurrently, without workers/subagents. Read-only preflight took56.021s. These are verification costs, not game performance.
+Full manual review/repair time remains unmeasured. Retained harness failures were
+an initial missing-data-argument pilot, missing header fingerprints repaired
+before freeze, and a regression-log naming collision; the complete reruns passed.
+No algorithm mismatch or sanitizer failure was found.
+
+The private supplied target remains4,485,392 bytes/SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. Matching local data made the previously
+authorized transfer unnecessary; no Windows transfer occurred. No upstream code/
+header/generated/lifted output, extracted data/dependency or runtime executable
+read was added. Originals/research/receipts/previews/binaries stay ignored and
+unshipped. Installations/discs/Outpost2 remain read-only. No workers, Windows
+operations, downloads, publication, system/Xcode/DRM changes or push. Only Apple
+Silicon macOS is tested; Unicorn remains research/test-only.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/advance-terminal-scatter --output-on-failure
+build/advance-terminal-scatter/advance-terminal-scatter-vectors --guards
+```
+
+Exact fresh-original and guarded replay commands, including new-output rules,
+are in [ADVANCE_TERMINAL_SCATTER_1006.md](ADVANCE_TERMINAL_SCATTER_1006.md).
+Next join complete Process on the same actors/Drives/map: its first Advance
+caller tests AL, while later two callers only reread on-map, and idle Process has
+a separate target branch before rotation. Private static inspection records
+those distinctions but supplies no new Process proof. Then production mutable
+ownership -> discarded complete scheduled previews/warm renderer isolation ->
+actual SDL displacement before enabling runtime Scatter/Advance6. General
+pathfinding, combat, economy, AI, campaigns, multiplayer, audio, original saves,
+YR and the full-game goal remain incomplete/active.
+
+## Previous checkpoint — terminal interior entry
+
 # Handoff — terminal Cell-target checks, clears and return flow
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, using
