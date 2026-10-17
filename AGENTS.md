@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/FOOT_LAYER_1006.md`. Separate unwired complete Object/Foot layer
+  roots now join actual secondary/Object coordinates, independent map/Cell floors
+  and conditional coordinate lookup. Borrow live actor/map state; preserve signed
+  registry bypass, saved raw bridge79 and rereads, forwarded flag, wrapped strict
+  differences/triple threshold, conditional global reread, saved-point lookup and
+  shared fallback/lazy cache. Drive getter consumes head+40, NOT destination+34.
+  Supplied associations/globals/template and diagnostic mutations are not startup
+  or gameplay. Current 2,296 sequences / 3,643 layer calls plus two initializer calls,
+  v2 replays and 178-record inventory are in HANDOFF. Actual Scatter consumers/
+  destination mission7/16/pathfinder, Cell dispatch, Advance6/Process/world/preview/
+  drawing/SDL joins remain open. Keep runtime guards. No workers/runtime reads.
+
 - Read `docs/UNIT_DESTINATION_1006.md`. The separate unwired ordinary powered
   Cell/null Unit -> Foot -> Drive destination join executes actual center/floor/
   map/command guards, vector clearing and interface ownership. Borrow actual

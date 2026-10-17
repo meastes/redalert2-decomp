@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Foot coordinate layer](FOOT_LAYER_1006.md) joins both complete layer roots and
+actual coordinate/floor/map children in 2,296 sequences / 3,643 top-level layer
+calls, plus two sentinel initializers. Raw bridge returns, independent floors,
+wrapped thresholds and shared fallback/cache effects match both runner modes
+and uncached replay. This separate helper remains unwired; Scatter/world/runtime
+joins and their guards stay open.
+
 [Ordinary destination effects](UNIT_DESTINATION_1006.md) verify complete scoped
 Unit/Foot roots, actual Drive command/guard, Cell center/floor/map, vector clear
 and retained interface calls in 819 sequences / 1,833 top-level calls. Initial state,

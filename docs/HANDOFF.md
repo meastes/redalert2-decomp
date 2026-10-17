@@ -1,3 +1,97 @@
+# Handoff — Foot coordinate layer and actual world queries
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. A new **separate unwired Object/Foot coordinate-layer
+dependency** joins actual Foot/Drive/Object coordinates, map/Cell floor queries
+and conditional Cell lookup. It does not replace the earlier Scatter services
+or enable Scatter/Advance6/Process/owned-world/preview/drawing/SDL joins. All
+existing runtime refusals stay intact. Base RA2 first, then Yuri's Revenge remain
+incomplete. Read [FOOT_LAYER_1006.md](FOOT_LAYER_1006.md).
+
+Fresh exact-original execution and normal/ASan+UBSan/uncached replays match
+**2,296 sequences / 3,643 complete top-level layer calls**, plus two separately
+checked original sentinel initializers. The layer entries comprise 2,410 Foot
+and 1,233 direct Object calls; 2,242 Foot calls reach Object, giving 3,475 actual
+Object/secondary-coordinate entries. Actual children include 6,950 map/Cell
+floor calls, 1,038 conditional coordinate lookups, 3,307 Drive getters and one
+Object-coordinate fallback. All signed registry indices, all 256 result bytes
+and all 21 ramps execute. There are 611 distinct executed instructions, not every
+branch of every inspected child. Canonical:
+`private/map-depth-1006/foot-layer-v2/`.
+
+Borrow live actor/map state through the query view. Preserve nonnegative registry
+bypass with no queries; saved raw bridge79 and two rereads; forwarded flag; point
+floor then independent actor88 floor; wrapped strict differences and triple
+threshold; conditional global reread; saved-point Cell lookup; shared fallback
+stores and persistent lazy floor cache. The Drive getter consumes **head+40**,
+not Move_To destination+34. Existing coordinate/floor/map implementations remain
+unchanged. Global850C40 floor height differs from globalA72F40 threshold input;
+do not conflate them or prewarm the map at binding.
+
+Initial actor/Drive/registry/Cell/slot/global/template associations remain supplied.
+The 533 declared bridge mutations at the first actual floor return are diagnostic
+ordering probes, not recovered effects or original-game observations. Compare
+all logged live queries/returns, selected ordered fallback stores, each result,
+final fallback and every bit of the lazy floor cache. Original whole arenas,
+immutable code/data/dispatch/slots/globals and caller registers/stack/canaries are
+guarded. Native safety guards and a native callback-only changing-threshold check
+are not original failure/concurrency/gameplay evidence. No native machine-store-
+order, full construction/startup, Scatter caller, Process/world or frame claim.
+
+**1,014 Python tests, 67 normal / 66 sanitizer legacy CTests, `./test.command`,
+both standalone builds and five native guard checks per mode pass.** The new
+runner stays outside the app/legacy CTest graph. All 176 prior replay records
+retain exact identities; two new records give a 178-record closing inventory.
+The app remains byte-identical at SHA256
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL acceptance is claimed.
+Only Apple Silicon macOS is tested. Local verification is not independent acceptance.
+
+Original generation took 10.282s; native comparison 0.150s. Guarded wrapper times:
+fresh 10.933s, normal 21.738s, sanitizer 28.141s, uncached 21.732s. The replay
+wrappers ran concurrently with regression checks; these are verification costs
+under contention, not game performance or a controlled speedup. Full manual
+review/repair time was not measured. V1 passed original comparisons; review found
+a replay-only helper-name typo before replay. V2 corrects it, preserves identical
+commands/labels/outputs and has fresh identities and successful replays. V1 and
+earlier closed proofs remain untouched. No original instruction/result or
+runtime guard was relaxed.
+
+The exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain separate;
+pristine authenticity is unverified. No new upstream source/header/table/dependency
+or runtime executable-read expansion. Originals/assets/research/results/binaries
+remain ignored and unshipped. Installations/discs and Outpost2 stay read-only.
+No workers, Windows actions/transfers, downloads, publication or system/Xcode/DRM
+changes occurred. The existing private binary made the authorized transfer
+unnecessary for this checkpoint.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/foot-layer/foot-layer-vectors --guards
+```
+
+The recovery note supplies standalone build and exact original/replay commands.
+Closure/preflight, pilots and limitations stay private in
+`private/map-depth-1006/foot-layer-candidate/`. Never rerun closed finalizers.
+Next join the actual Scatter coordinate/layer/map/admission consumers and the
+separate destination dependency; recover or refuse entered mission7/16 Cell
+policy and the zero-point pathfinder. Then Cell dispatch, Advance6/Process,
+shared owned records, full discarded previews, drawing and SDL acceptance precede
+enabling Scatter. General pathfinding, combat, economy, AI, campaigns, multiplayer,
+audio, original saves and YR remain open. Initial records, direct routes,
+controls, clearance and scheduling remain supplied. No startup/full-frame/
+whole-game completion claim follows. The full-game goal remains active.
+
+## Previous checkpoint — ordinary Unit destination dependency
+
 # Handoff — ordinary Unit destination dependency
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

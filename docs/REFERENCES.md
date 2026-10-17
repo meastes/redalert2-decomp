@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Foot coordinate layer](FOOT_LAYER_1006.md) follows the exact base Unit slot+B8
+and original coordinate/floor/map children. Existing portable algorithms are
+reused; no new upstream source/header/generated/lifted output, extracted table
+or dependency is incorporated. Existing license/reference limits apply. The
+separate original proof does not promote Scatter or runtime behavior.
+
 [Ordinary destination effects](UNIT_DESTINATION_1006.md) follow exact base Unit
 dispatch and actual Unit/Foot/Drive/Cell children, reusing previously recovered
 portable map/floor implementations. No new public source/header/generated/lifted
