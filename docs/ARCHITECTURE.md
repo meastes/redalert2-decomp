@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+`UnitScatter.hpp` adds the unwired ordinary Drive Scatter parent policy over
+existing Facing, Targeting, RNG and Mission primitives, with explicit retained
+interface ownership and named supplied world/pathfinder/destination services.
+It establishes no Unit movement or runtime capability. See
+[UNIT_SCATTER_1006.md](UNIT_SCATTER_1006.md).
+
 `OriginalRandomRange.hpp` adds the original signed inclusive range/rejection
 policy over the existing generator state and raw step. It introduces no new
 generator or runtime binding. Seeding/scenario association and actual Unit Scatter

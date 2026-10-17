@@ -1,3 +1,92 @@
+# Handoff — Unit Scatter parent policy
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. The new **unwired Unit Scatter parent policy** joins actual
+eligibility, Facing, bearing, inclusive RNG, mission queuing and retained ordinary
+Drive interface ownership. Coordinate/layer/map/level/bounds/admission/projection,
+pathfinder and **destination effects remain supplied**. It does not move a Unit;
+Advance6/Process/owned-world/preview/drawing/SDL joins remain open and all runtime
+Scatter/Advance6 refusals stay intact. Base RA2 first, then Yuri's Revenge remain
+incomplete. Read [UNIT_SCATTER_1006.md](UNIT_SCATTER_1006.md).
+
+Fresh original execution and normal/ASan+UBSan/uncached replays match
+**1,063 sequences / 1,622 complete Unit Scatter parent calls**, covering 832
+distinct parent/child instructions. Actual execution includes 1,205 successful
+Drive acquisitions/GetClassID/release pairs, 1,611 RNG calls, 1,032 QueueMission
+calls, six supplied pathfinder calls and 1,036 supplied destination calls. Compare
+every logged query/raw draw/post-step index, selected mission and ordered global/
+instance reference changes, sequence-final 250 RNG words and logical final state.
+Canonical proof: `private/map-depth-1006/unit-scatter-v1/`.
+
+Preserve up to three virtual mission reads versus separate raw-mission control
+selection, eligibility before interface acquisition, all entered early/late
+releases, borrowed coordinate identity, bearing/range consumption, signed /256
+before word truncation, repeated coordinates, lookup before bounds and separate
+layer/admission-level queries. The local first/preferred Cells initialize to zero,
+not the global sentinel. The zero-point pathfinder branch forwards 14 actual
+arguments and reaches destination without QueueMission; the nonzero branch queues
+mission2 before final lookup/destination. Supplied nonzero sentinels and wrapped
+global counters retain their surprising original behavior. Retained sequences
+include 512 calls and both RNG index wraps.
+
+Original arenas, immutable code/data/dispatch, stack/register/canaries and selected
+computed writes are guarded. Atomic import shims perform actual increment/decrement
+at unchanged targets; original Windows APIs are not executed. The native lifetime
+models only verified ordinary Drive identity, successful acquisition and retained
+positive references. Other classes, acquisition failures and destruction remain
+outside the profile. Native safety guards/exception release are not original
+error/rollback parity. World services and destination callbacks are authored
+boundaries, not recovered effects; diagnostic point mutations are ordering probes,
+not original-game observations. Foot layer must not be simplified to actor+79.
+
+**1,000 Python tests, 67 normal / 66 sanitizer legacy CTests, `./test.command`,
+both standalone builds and four native guard checks per mode pass.** The new
+comparison runner is outside the app/legacy CTest graph and must run separately.
+All 172 prior replay records retain exact identities; two new records give a
+174-record closing inventory. The app remains unchanged at SHA256
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL acceptance is claimed.
+Only Apple Silicon macOS is tested. Local verification is not independent acceptance.
+
+Original generation took 2.785s; native comparison 0.128s. Guarded wrapper times
+were fresh 6.593s, normal 0.432s, sanitizer 0.724s and uncached 0.531s. These are
+verification costs, not game performance or a controlled speedup. Full repair/
+manual-review time was not measured. Failed build preparation and a corrected
+Facing inspection range remain private with the pilots. No original instructions,
+results, earlier proofs or runtime exclusions were relaxed.
+
+The exact private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. No new external source/header/table/dependency
+or runtime executable-read expansion is introduced. Originals/assets/research/
+results/binaries remain ignored and unshipped. Source installations/discs and
+Outpost2 stay read-only. No workers, Windows actions/transfers, downloads,
+publication or system/Xcode/DRM changes occurred in this checkpoint.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+```
+
+The recovery note supplies standalone build/guard and exact original/replay
+commands. Closure/preflight, pilots and retained failures stay private in
+`private/map-depth-1006/unit-scatter-candidate/`. Never rerun closed finalizers.
+Next join actual coordinate/layer/map/admission consumers and destination7053F0,
+then enclosing Advance6/Process, Cell dispatch, owned-world/preview/drawing/SDL
+before enabling Scatter. Zero-point pathfinder success needs its own proof or an
+explicit refusal. Initial records, direct routes, controls, clearance and scheduling
+remain supplied. General pathfinding, combat, economy, AI, campaigns, multiplayer,
+audio, original saves and YR remain open. No startup/full-frame/whole-game claim
+follows. The full-game goal remains active.
+
+## Previous checkpoint — inclusive RNG range dependency
+
 # Handoff — inclusive RNG ranges for Unit Scatter
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

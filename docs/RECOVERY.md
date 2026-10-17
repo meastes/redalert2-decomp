@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Unit Scatter control policy](UNIT_SCATTER_1006.md) compares 1,622 complete original
+parent calls, actual eligibility/Facing/bearing/RNG/Mission and retained ordinary
+Drive interface ownership. World queries, pathfinder and destination effects stay
+supplied; Advance6/Process/owned-world/preview/drawing/SDL joins remain open.
+
 [Inclusive RNG range recovery](RANDOM_RANGE_1006.md) compares 7,011 complete
 original calls, raw rejection sequences and final generator words. It is an
 unwired dependency; original seeding/scenario ownership and Unit Scatter/Advance6

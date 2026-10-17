@@ -60,6 +60,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/UNIT_SCATTER_1006.md`. The unwired ordinary Drive Scatter parent
+  now joins actual mission/type eligibility, Facing/bearing/RNG/QueueMission and
+  successful interface acquisition/GetClassID/AddRef/Release. Preserve repeated
+  queries, raw-mission control lookup, borrowed point, lookup-before-bounds,
+  zero-initialized local Cells, queue-before-destination and ordered global/instance
+  reference changes on every entered return. Coordinate/layer/map/level/bounds/
+  admission/projection/pathfinder/destination and initial state remain supplied;
+  do not simplify Foot layer to actor+79 or label destination callbacks as movement.
+  Current 1,063 sequences /1,622 calls, replays and 174-record inventory are in
+  HANDOFF. Advance6/Process/owned-world/preview/drawing/SDL joins stay open; retain
+  runtime refusals. No workers/runtime executable-read expansion.
 - Read `docs/RANDOM_RANGE_1006.md`. The unwired inclusive RNG range helper reuses
   the raw XOR state/step, preserves rejection consumption, signed endpoint swaps,
   disabled no-advance/equal no-access cases and the actual width7FFFFFFF bypass.

@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Unit Scatter control policy](docs/UNIT_SCATTER_1006.md) now matches 1,622 complete
+original parent calls, including actual eligibility, RNG, bearing, mission queuing
+and retained Drive interface ownership. World queries, pathfinder and destination
+effects remain supplied. The helper is unwired; Scatter/Advance6 stay refused.
+
 [Inclusive RNG ranges](docs/RANDOM_RANGE_1006.md) now preserve original rejection
 sampling and consumption in 7,011 complete original calls. This unwired Scatter
 dependency changes no playable behavior; Unit Scatter and Advance6 stay guarded.
