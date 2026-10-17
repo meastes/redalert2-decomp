@@ -45,6 +45,11 @@ void guards(){
     bind={};bool refused=false;try{call();}catch(const std::invalid_argument&){refused=true;}check(refused&&refs==3&&global==7);
     // Legacy runtime-facing entry must retain its zero-point refusal.
     refused=false;try{scatterOrdinaryUnitOnMap(world,{},1,1,directions,random,neighbors,104,100,-31,5,0.3,[](int,int){return 1;});}catch(const UnsupportedUnitScatter&){refused=true;}check(refused&&refs==3&&global==7);
+    bind=[&](const auto& c){return NearbyAdmissionCell{c,admission.cells[0].occupation,admission.cells[0].elevatedOccupation,overlay};};
+    directions.slopeStep=1.;refused=false;
+    try{scatterUnitWithNearbyOnMap(world,{1,0,0},1,1,directions,random,neighbors,104,100,-31,5,0.3,[](int,int off){return off==9;},nearby);}
+    catch(const UnsupportedUnitScatter& e){refused=std::string(e.what()).find("speed")!=std::string::npos;}
+    check(refused&&refs==3&&global==7);
     std::cout<<checks<<" native Unit nearby guard checks PASS\n";
 }
 int main(int argc,char** argv){try{

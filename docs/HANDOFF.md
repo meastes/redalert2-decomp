@@ -1,3 +1,121 @@
+# Handoff — Cell dispatch joins zero-point Unit nearby destinations
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance 0/2/7. A new **separate unwired complete Cell -> zero-point Unit
+Scatter -> nearby search/Cell destination** entry now keeps distinct actor/Drive/
+reference records and shared type aliases, speed fields, map/fallback/floor/RNG
+owners. It installs destinations without route generation or later movement.
+Runtime Scatter/Advance 6 remains refused. Complete Advance 6/Process, production
+owned actors, discarded full previews/warm drawing isolation and actual SDL
+acceptance remain next. Base RA2 first, then YR remain incomplete. Read
+[CELL_NEARBY_SCATTER_1006.md](CELL_NEARBY_SCATTER_1006.md).
+
+Fresh exact-original execution matches **128 sequences / 141 complete Cell calls /
+262 nested Unit calls**, with 251 nearby searches, 48,102 direct permission calls,
+43,566 rectangle/Cell admissions, 928 projections /  166,367 projection map lookups
+and 235 actual Cell destinations. Search returns 20 empty / 231 nonempty; both
+permission/Cell returns, all five actors, shared type aliases, all 21 destination
+ramps, fallback and all four native FP modes execute. 3,058 distinct instructions
+execute across composed ranges, not every inspected branch. Canonical:
+`private/map-depth-1006/cell-nearby-scatter-v1/`.
+
+Every one of **258 zero-point Unit dispatches** independently preserves all 1,012
+RNG bytes and queued mission A0/A4 before/after the original member call. Four
+interleaved nonzero Track dispatches separately enter RNG and mission queuing;
+whole-corpus counts must not be attributed to zero-point calls. Actual original
+Cell 476920 -> Unit 7072D0 -> nearby 5502E0 and permission/rectangle/Cell/projection/
+map/destination children execute in one guest without instruction patches or
+substituted decisions. Named heap/atomic import/copied timer-padding and initial
+actor/type/House/Cell/occupation/speed/frame/geometry associations remain supplied.
+This is not original startup or production mutable-world ownership.
+
+`CellNearbyScatterWorld.hpp` selects the actual Unit entry through the shared
+`CellUnitScatterWorld.hpp` snapshot/eligibility/live-admission composition. Borrow
+same type indexes and type+5A4 fields, including aliases; keep all actors/Drives/
+mission/targets/queues/references distinct. Binding makes no queries or copied
+owners; refresh motion only at actual admission and observe earlier dispatch
+writes. The legacy facade keeps its zero-point refusal. Entered non-Track
+nonzero Unit admission now refuses explicitly because that older association
+remains Track-only; nearby Cell speed handling does not widen it. Native checks
+observe late shared type-speed changes during supplied growth.
+
+Keep signed /256 before word truncation, retained alternate upper Y bytes and
+actor 79 low byte, separate zero target, frame selection, head+40 versus
+destination+34, mission 7's head bypass/all 23 tails, immediate fallback forwarding,
+saved Cell identity and ordered floor/target/timer/reference effects. Ordered
+streams/arguments/selected stores, all queue/RNG words, retained actors/Drives,
+Next/veterancy, final Cells and floor cache match. Whole original arenas/unmodeled
+fields/heap/fallback/slots/types/tables/code/globals and caller registers/stack/
+canaries are guarded. Native caller FP modes are retained. No every-native-store,
+FP-exception-flag, original-game observation, startup/lifetime, independent
+acceptance or full-frame claim follows.
+
+Unsupported prefixes may consume effects. An exception during Cell member
+dispatch restores scoped observers/references but does not invoke the supplied
+snapshot release callback; existing policy has no exceptional release/rollback.
+Native storage unwinds normally. Future previews must discard the complete owner.
+Promoted admission ability 17, special actors/missions/disposal/bridge and all
+runtime refusals stay. This milestone has no new SDL acceptance. Only Apple
+Silicon macOS is tested; local verification is not independent acceptance.
+
+Both affected parents were freshly executed: `unit-nearby-scatter-v2` retains all
+157 previous commands/labels/outputs (178 Unit calls), and
+`cell-unit-scatter-world-v8` retains all 165 previous commands/labels/outputs (305
+Cell calls). Normal/ASan+UBSan/uncached replays pass for all three families.
+**1,067 Python tests, 67 normal/66 sanitizer legacy CTests, standalone normal/
+sanitizer CTests, 11 new/9 Unit/10 retained Cell native guard groups per mode,
+app build and `./test.command` pass.** App remains byte-identical:
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+The 192-record closing inventory preserves 186 earlier records unchanged, refreshes 4
+affected parent records and adds 2 new join records. Never rerun closed finalizers
+or rewrite receipts. Read-only preflight, one-shot closure, logs/delivery/next work:
+`private/map-depth-1006/cell-nearby-candidate/`.
+
+Original generation/native comparison cost 160.156s/1.063s. Guarded fresh/normal/
+sanitizer/uncached wrappers took join 163.618s/3.756s/4.841s/6.844s;
+Unit 109.967s/3.067s/4.432s/4.505s; Cell 93.498s/2.936s/4.344s/4.310s. Some checks
+ran concurrently; these measure verification cost under contention, not game
+performance. Full manual review/repair time was not measured. The three-case
+original pilot passed 4 Cell calls/9 searches; the 128-case native-only fixture
+acceptance check is not original evidence. Review corrected an exceptional-release
+expectation and made the non-Track Unit-admission boundary explicit. Canonical
+runs froze source/runner identities; no original instruction/result/algorithm or
+guard was weakened.
+
+The private supplied executable remains 4,485,392 bytes/SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance stay distinct;
+pristine authenticity is unverified. The existing local file made the authorized
+Windows copy unnecessary; no transfer occurred. No upstream source/header/
+generated/lifted output, extracted table/dependency or runtime executable-read
+expansion is added. Proprietary data/research/evidence/binaries remain ignored/
+unshipped. Installations/discs/Outpost 2 remain read-only. No workers, Windows
+operations/transfers, downloads, publication, system/Xcode/DRM changes or push.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/cell-nearby-scatter --output-on-failure
+build/cell-nearby-scatter/cell-nearby-scatter-vectors --guards
+```
+
+The recovery note gives standalone builds and exact-original/replay commands.
+Next complete original Advance 6/Process effects using this actual zero-point Cell
+entry, then production owned actors -> discarded full previews/warm drawing ->
+actual SDL acceptance before enabling displacement. Advance ESI is Drive head+40;
+final lookup 548000 uses it before Scatter 476920, away 852998 is initialized zero,
+flags 1/1 and elevated raw dword retained. Global 8529D0 initialization/value and
+complete Advance 6 effects remain to verify. Never substitute a nonzero away point.
+General routes/combat/economy/AI/campaigns/multiplayer/audio/original saves/YR and
+the whole-game goal remain incomplete/active.
+
+## Previous checkpoint — zero-point Unit caller
+
 # Handoff — zero-point Unit Scatter joins nearby search and destinations
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including
