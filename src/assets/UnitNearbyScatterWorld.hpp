@@ -17,7 +17,8 @@ struct UnitNearbySearchInputs {
 // effects. It supplies neither routes nor movement. Initial associations remain
 // supplied; unsupported calls are not transactional and previews must discard
 // their entire owner. The legacy nonzero-point facade keeps its refusal.
-inline void scatterUnitWithNearbyOnMap(UnitScatterWorldView v,const Coord& away,
+template<class Admission,class Motion>
+inline void scatterUnitWithNearbyOnMap(BasicUnitScatterWorldView<Admission,Motion> v,const Coord& away,
     std::uint8_t ignoreMission,std::uint8_t ignoreDestination,const DirectionData& directions,
     OriginalRandomState& random,std::array<ScatterCellPoint,8> neighbors,int height,int tick,
     int destinationPadding,int destinationDelay,double stopScale,

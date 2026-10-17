@@ -65,6 +65,21 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- The active capability milestone is a bounded two-tank occupied-area encounter:
+  original nearby-displacement decisions must lead to actual movement, then both
+  actors must continue independent commands/state and complete drawing through
+  ordinary SDL controls. Require rejected-order/full preview isolation. Treat
+  ownership bindings/routine proofs as internal checkpoints, not new playable
+  milestones. Later obstacle/combat/economy capabilities remain proposals.
+- Read `docs/BORROWED_CELL_SCATTER_1006.md`. Separate unwired Cell/Unit/nearby
+  composition now consumes prepared admission/motion/target owners without
+  refresh copies. Retain value APIs and the single shared kernels. Map-root
+  fallback stores forward membership/visibility once before read-only traces;
+  admission F observation must not repeat physical stores. Current exact proof,
+  replays and legacy projections are in HANDOFF. Actual Advance/complete two-
+  Process/drawing, discarded full previews/warm storage isolation and SDL
+  displacement still precede runtime Scatter/6. No workers/runtime reads.
+
 - Read `docs/BORROWED_UNIT_ADMISSION_1006.md`. The separate unwired
   `BorrowedPreparedUnitAdmission` now borrows actual prepared mission/House,
   Next/heads/occupation/terrain, Drive/body/route and target494 owners through the

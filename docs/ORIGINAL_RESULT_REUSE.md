@@ -179,9 +179,17 @@ whole-frame fidelity or whole-game completion.
 ## Commands
 
 Run from the project root. Choose new private output/audit paths each time.
+Keep the toolchain environment identical between generation and replay. On this
+Mac, use the explicit `DEVELOPER_DIR` below for both; do not change global tool
+selection. A measured require-hit attempt without this variable correctly refused
+the older shared-world pilot key. Setting it to the retained Command Line Tools
+path permits eligible reuse; the variable is still part of the key. See the
+current handoff for that replay's receipt. A require-hit refusal does not execute
+originals or silently repopulate the cache.
 The usual authorized Mac host JIT context is required on a miss or refresh.
 
 ```sh
+DEVELOPER_DIR=/Library/Developer/CommandLineTools \
 PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
   build/tools-env/bin/python -B tools/run_evidence.py \
   --audit private/reuse-stores-01.audit.json \
@@ -196,6 +204,7 @@ Repeat in a separate command with a **new** output and audit path for a hit. Add
 `--original-cache-require-hit` to refuse unexpected generation:
 
 ```sh
+DEVELOPER_DIR=/Library/Developer/CommandLineTools \
 PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
   build/tools-env/bin/python -B tools/run_evidence.py \
   --audit private/reuse-stores-02.audit.json \

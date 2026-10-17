@@ -49,7 +49,7 @@ public:
         const DriveData& data,std::function<double(double)>& squareRoot)
         :member_(member),actors_(std::move(actors)),
          world_{{shared.houses,{},{},map.slots,int(map.cells.size()),shared.tick,shared.setPadding,
-             shared.commencePadding,{},{},{},{},{}},{},{},shared.registry,shared.speedBits,shared.directions,{}},
+             shared.commencePadding,{},{},{},{},{},{}},{},{},shared.registry,shared.speedBits,shared.directions,{}},
          motion_{{},&data,squareRoot}{
         // Pure association checks. No floor, permission, coordinate or lazy query.
         const auto prepared=member.world();
@@ -102,6 +102,7 @@ public:
                 m.reached5a0,drive.route[0],m.track,m.index,extra.shortTrack});
         }
         world_.gates.forwardFallback=[this](TerrainCellPoint p){member_.world().fallbackStore({p.x,p.y});};
+        world_.gates.forwardAssignedFallback=[this](TerrainCellPoint p){member_.forwardAssignedFallback({p.x,p.y});};
     }
     BorrowedPreparedUnitAdmission(const BorrowedPreparedUnitAdmission&)=delete;
     BorrowedPreparedUnitAdmission& operator=(const BorrowedPreparedUnitAdmission&)=delete;

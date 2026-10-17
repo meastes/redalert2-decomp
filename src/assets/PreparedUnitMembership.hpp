@@ -51,6 +51,9 @@ public:
     const GroundDriveProcessState& actorState(int) const;
     const UnitDiscoveryActor& actorDiscovery(int) const;
     MapFloorHeightWorld world();
+    // Coordinate/map roots already stored the physical fallback point before
+    // calling their observer. Forward the remaining associations once.
+    void forwardAssignedFallback(MapInputPosition);
     const UnitMembershipCell& cellMembership(std::size_t index) const;
     // Host preview snapshot. Copy only logical values; callbacks and pointer
     // tables remain bound to the destination's independently owned map.

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Cell/Unit Scatter over prepared owners](BORROWED_CELL_SCATTER_1006.md) uses the
+single existing Cell/Unit/nearby composition with live Drive/target/admission
+references and immediate fallback associations. The 170-sequence proof remains
+an internal step toward the two-tank occupied-area encounter; destination
+assignment is not movement. Complete two-Process/drawing, full preview isolation
+and SDL displacement acceptance remain open. No new public/generated/lifted
+code or dependency is incorporated, and runtime Scatter/6 remains refused.
+
 [Admission over actual prepared owners](BORROWED_UNIT_ADMISSION_1006.md) matches
 187 scenarios / 241 exact original calls through one shared algorithm. The four
 direct legacy matrices freshly retain all 8,698 old scenario outputs; normal/

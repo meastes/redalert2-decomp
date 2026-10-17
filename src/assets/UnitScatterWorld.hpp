@@ -16,11 +16,11 @@ struct UnitScatterExtra {
 };
 struct ScatterWorldCellBinding {MapCellInput* cell=nullptr;int id=-1;std::uint8_t abstractFlags=0;};
 using ScatterWorldTrace=std::function<void(char,char,std::int64_t,std::int64_t,std::int64_t)>;
-struct UnitScatterWorldView {
+template<class Admission,class Motion> struct BasicUnitScatterWorldView {
     UnitDestinationView unit;
     const UnitDestinationProfile& profile;
     UnitScatterExtra& extra;
-    UnitAdmissionWorld& admission;
+    Admission& admission;
     int mover=0;
     std::span<MapCellInput* const> slots;
     MapCellInput& fallback;
@@ -31,8 +31,9 @@ struct UnitScatterWorldView {
     const MapPermissionShape& permission;
     std::span<const TerrainCellPoint> registry;
     // Optional actual motion projection, refreshed only at the admission query.
-    std::function<const UnitAdmissionMotionWorld*()> admissionMotion={};
+    std::function<const Motion*()> admissionMotion={};
 };
+using UnitScatterWorldView=BasicUnitScatterWorldView<UnitAdmissionWorld,UnitAdmissionMotionWorld>;
 struct UnsupportedUnitScatter : std::invalid_argument {
     explicit UnsupportedUnitScatter(const char* why):std::invalid_argument(why){}
 };
@@ -41,7 +42,8 @@ struct UnsupportedUnitScatter : std::invalid_argument {
 // Unwired complete Scatter join. All reads/commands borrow the
 // same movement, mission, lifetime and Cell identities. Initial records and
 // world associations remain supplied; this neither finds routes nor advances.
-inline void scatterOrdinaryUnitOnMapWithSearch(UnitScatterWorldView v,const Coord& away,
+template<class Admission,class Motion>
+inline void scatterOrdinaryUnitOnMapWithSearch(BasicUnitScatterWorldView<Admission,Motion> v,const Coord& away,
     std::uint8_t ignoreMission,std::uint8_t ignoreDestination,const DirectionData& directions,
     OriginalRandomState& random,std::array<ScatterCellPoint,8> neighbors,int height,int tick,
     int destinationPadding,int destinationDelay,double stopScale,
@@ -56,8 +58,14 @@ inline void scatterOrdinaryUnitOnMapWithSearch(UnitScatterWorldView v,const Coor
         throw std::invalid_argument("Scatter Cell identity missing");
     };
     const auto fallback=[&](MapInputPosition p){
-        v.fallback.position=p;
-        v.admission.gates.cells.at(v.admission.gates.fallbackCell).point={p.x,p.y};
+        if constexpr(requires {v.admission.gates.forwardAssignedFallback;}){
+            if(!v.admission.gates.forwardAssignedFallback)
+                throw std::invalid_argument("Missing assigned Scatter fallback forwarding");
+            v.admission.gates.forwardAssignedFallback({p.x,p.y});
+        }else{
+            v.fallback.position=p;
+            v.admission.gates.cells.at(v.admission.gates.fallbackCell).point={p.x,p.y};
+        }
         event('w','W',std::uint32_t(std::uint16_t(p.x))|(std::uint32_t(std::uint16_t(p.y))<<16));
     };
     MapAttributeLookup words{v.slots,&v.fallback,[&](auto p){event('w','L',p.x,p.y);},fallback};
@@ -125,21 +133,24 @@ inline void scatterOrdinaryUnitOnMapWithSearch(UnitScatterWorldView v,const Coor
         const int level=int(cell.level)+(actor.bridge79?4:0);event('w','v',level);return level;
     };
     struct TraceScope {
-        UnitAdmissionWorld& world;decltype(world.trace) saved;decltype(world.gates.trace) gate;
-        explicit TraceScope(UnitAdmissionWorld& w):world(w),saved(w.trace),gate(w.gates.trace){}
+        Admission& world;decltype(world.trace) saved;decltype(world.gates.trace) gate;
+        explicit TraceScope(Admission& w):world(w),saved(w.trace),gate(w.gates.trace){}
         ~TraceScope(){world.trace=saved;world.gates.trace=gate;}
     } scope(v.admission);
     v.admission.trace=[&](char k,int a,int b,int c){
         if(k=='L')event('w','L',a,b);
-        else if(k=='F')fallback({std::int16_t(a),std::int16_t(b)});
+        else if(k=='F'){
+            if constexpr(requires {v.admission.gates.forwardAssignedFallback;})
+                event('w','W',std::uint32_t(std::uint16_t(a))|(std::uint32_t(std::uint16_t(b))<<16));
+            else fallback({std::int16_t(a),std::int16_t(b)});
+        }
         else event('a',k,a,b,c);
     };
     v.admission.gates.trace=[&](char k,int a){event('a',k,a);};
     s.admission=[&](CellView& cell,int direction,int level){
         const auto id=binding(cell.input).id;event('w','A',id,direction,level);
         const auto* motion=v.admissionMotion?v.admissionMotion():nullptr;
-        const int result=motion?movingUnitAdmission(v.mover,id,direction,level,-1,1,v.admission,*motion):
-            ordinaryUnitAdmission(v.mover,id,direction,level,-1,1,v.admission);
+        const int result=unit_admission_policy::unitAdmission(v.mover,id,direction,level,-1,1,v.admission,motion);
         event('w','a',result);return result;
     };
     s.project=[&](Coord p){event('w','P',p.x,p.y,p.z);const auto q=scatterProjectedCell(p,words);event('w','p',q.x,q.y);return ScatterCellPoint{q.x,q.y};};
@@ -166,7 +177,8 @@ inline void scatterOrdinaryUnitOnMapWithSearch(UnitScatterWorldView v,const Coor
 }
 // Retained nonzero-point facade. Its supplied type value is never consumed by a
 // supported call: the zero-point search stays explicitly refused.
-inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
+template<class Admission,class Motion>
+inline void scatterOrdinaryUnitOnMap(BasicUnitScatterWorldView<Admission,Motion> v,const Coord& away,
     std::uint8_t ignoreMission,std::uint8_t ignoreDestination,const DirectionData& directions,
     OriginalRandomState& random,std::array<ScatterCellPoint,8> neighbors,int height,int tick,
     int destinationPadding,int destinationDelay,double stopScale,
