@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Nearby Cell admission](NEARBY_CELL_ADMISSION_1006.md) follows the exact base
+550CF0/478760/55A740 instructions and existing recovered map/overlay field models.
+No new upstream source/header/generated/lifted output, extracted table or
+dependency is incorporated. Zone resolution remains an explicit supplied service;
+its inspected bridge paths do not establish recovered base or YR behavior.
+
 [Nearby destination search](NEARBY_LOCATION_1006.md) follows exact base Advance6
 and Unit Scatter caller arguments. Retained YRpp `MapClass.h` at
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` provides a naming lead only; its YR

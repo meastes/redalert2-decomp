@@ -60,6 +60,18 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/NEARBY_CELL_ADMISSION_1006.md`. Separate complete rectangle550CF0,
+  Cell478760 and direct-Cell permission55A740 now match 2,372 fresh original roots
+  and normal/sanitizer/uncached replays. Borrow actual Cell/occupation/overlay/type/
+  speed owners; binding makes no queries. Preserve speed4 early bypass, zone-1,
+  signed base/bridge level, low-byte occupation/masks, wall/land0 rules, wrapped
+  combined speed index and equal-zero/unordered rather than positivity rejection.
+  Rectangle X-outer/Y-inner/word offsets/shared fallback and direct permission's
+  lack of lookup remain exact. Zone54F8F0 and initial associations stay supplied;
+  no nearby parent/Unit/Cell Scatter/Advance6/Process/world/runtime join. HANDOFF
+  records the 186-record inventory and unchanged prior proofs. Keep all runtime
+  guards. No workers or runtime executable-read expansion.
+
 - Read `docs/NEARBY_LOCATION_1006.md`. Advance6 passes initialized-zero 852998,
   so its Unit Scatter branch needs nearby destination search, not the earlier
   nonzero-point kernel. The separate complete 5502E0 policy now matches 306 fresh

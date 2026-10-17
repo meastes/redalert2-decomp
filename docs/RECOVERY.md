@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Nearby Cell admission](NEARBY_CELL_ADMISSION_1006.md) verifies complete rectangle,
+Cell policy and direct permission in 2,372 fresh original calls, including actual
+nested Cell calls, occupation masks, wall rules and zero/unordered speed tests.
+Normal/sanitizer/uncached replays pass. Zone resolution and initial associations
+remain supplied. The nearby parent/world/runtime join is still open.
+
 [Nearby destination search](NEARBY_LOCATION_1006.md) verifies 306 complete original
 candidate-policy calls and 329 actual table square roots, including signed wrapped
 negative inputs. Normal/sanitizer/uncached replays pass. Actual Advance6 and Unit

@@ -1,3 +1,103 @@
+# Handoff — original nearby Cell admission dependencies
+
+The playable baseline remains two commandable Rhinos in `--owned-demo`, including
+ordinary Advance0/2/7. New **separate unwired complete rectangle 550CF0 / Cell 478760
+admission and direct-Cell permission 55A740** now provide required zero-point
+Scatter search dependencies. They borrow actual map/occupation/overlay records,
+type registry and land-speed bits. Zone 54F8F0 and initial associations remain
+supplied; the actual Unit zero-point caller uses zone -1 and bypasses that service.
+The nearby parent/projection/world join is still open. Runtime Scatter/Advance6
+remain refused. Base RA2 first, then YR remain incomplete. Read
+[NEARBY_CELL_ADMISSION_1006.md](NEARBY_CELL_ADMISSION_1006.md).
+
+Fresh unchanged-original execution and normal/ASan+UBSan/uncached replays match
+**2,372 complete top-level calls**: 1,684 direct Cell, 169 rectangle and 519 direct
+permission calls. Rectangles enter another 609 actual Cell calls, totaling 2,293.
+All 278 inspected instructions execute. Actual coverage includes both returns of
+all three roots, every occupation byte/both masks, primary/elevated selection,
+wall movement-zone/crushable rules, 662 rectangle lookups, word/combined-index
+aliases and shared fallback. FP comparisons execute 738 positive / 24 negative /
+16 zero / 16 unordered outcomes. There are 135 supplied zone calls and 10 explicit
+diagnostic mutations; these are synthetic tests, not gameplay observations.
+Canonical: `private/map-depth-1006/nearby-cell-admission-v1/`.
+
+Preserve speed 4's early bypass, zone-1, signed base/bridge level, selected low-byte
+occupation/masks, wall/land0 handling and wrapped combined land*9+speed indexing.
+Original zero/unordered test is not positivity or the other passability root's
+0.01 test: negative nonzero values and infinities pass. Rectangle X-outer/Y-inner
+and signed-word offsets precede immediate fallback forwarding; disallowed overlay
+rejects before speed 4. Direct permission consumes the supplied Cell and makes
+no lookup. Binding performs no world queries or state copies. Keep borrowed origin
+rereads and zone-callback late Cell reads. Observer callbacks remain observational.
+
+Compare ordered lookup/fallback/child/service events, full arguments/return bytes
+and final Cell values. Original whole arenas/unmodeled Cell/fallback bytes,
+code/type/registry/slots/speed/geometry inputs and caller registers/stack/canaries
+are guarded. Supplied zone mutation executes at its unchanged original target;
+no original instructions are patched. No native machine-store-order, FP exception-
+flag, startup/global-lifetime or original-game observation claim. Native guards
+are explicit safety refusals, not original malformed-memory results or rollback.
+Calls may consume state before refusal; future previews must discard the whole call.
+
+Initial Cells/occupation/overlays/types/speeds/dimensions/associations stay supplied.
+The bridge/zone child 54F8F0 and burrowability 47C200 are inspection only; the required
+Unit profile bypasses both. Nearby 5502E0 and projection 6A6A50 remain separately
+verified, not a joined original search. No Unit/Cell Scatter/Advance6/Process/
+production-owned-world/preview/drawing/SDL join is added. Earlier guards stay intact.
+
+**1,047 Python tests, 67 normal / 66 sanitizer legacy CTests, both standalone builds,
+13 native guards per mode, standalone CTests, `./test.command` and app build pass.**
+The standalone runner stays outside the app/legacy CTest graph. App SHA256 remains
+`419aac6d0fbcbd33b0fe042ec57c03e508547f1fa3bc3d1971945fda1e3d2ecc`.
+Earlier SDL acceptance is retained by identity; no new SDL claim. Only Apple
+Silicon macOS is tested. Local verification is not independent acceptance.
+The 186-record inventory retains all 184 earlier record identities and adds 2
+admission replays; no earlier closed finalizer/receipt is rewritten or rerun.
+
+Original generation/comparison took 1.973s / 0.397s; guarded fresh/normal/sanitizer/
+uncached wrappers took 15.213s / 0.697s / 7.002s / 0.799s. Checks overlapped; these are
+verification costs, not game performance or controlled speedup. Full manual
+review/repair time was not measured. Initial compilation caught an unavailable
+integer-helper include; explicit bit casts fixed it. Six-case and full pilots
+preceded canonical generation, including signed/wrapped speed addresses and
+asserted actual FP comparison branches. Earlier pilots remain private/superseded;
+no original instruction/result/guard was relaxed. Preflight/closure/logs/delivery
+and next work: `private/map-depth-1006/nearby-world-candidate/`.
+Never rerun this or any earlier closed finalizer.
+
+The exact supplied private executable remains 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The existing verified local file made the
+authorized Windows copy unnecessary; no transfer occurred. No upstream source/
+header/generated/lifted output, table/dependency or runtime executable-read
+expansion. Proprietary originals/assets/research/results/binaries stay ignored
+and unshipped. Installations/discs/Outpost2 remain read-only. No workers, Windows
+actions/transfers, downloads, publication or system/Xcode/DRM changes occurred.
+No push. Full-game goal remains active.
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/nearby-cell-admission --output-on-failure
+build/nearby-cell-admission/nearby-cell-admission-vectors --guards
+```
+
+The recovery note gives standalone builds and original/replay commands. Next join
+the actual nearby search, these children and complete existing projection on one
+borrowed map/fallback, with entered unsupported burrowability/zone paths explicit.
+Then actual zero-point Unit Scatter -> Cell dispatch -> complete Advance6/Process
+-> production owned actors -> full discarded previews/warm drawing isolation and
+actual SDL acceptance before enabling displacement. General pathfinding, combat,
+economy, AI, campaigns, multiplayer, audio, original saves and YR remain open.
+
+## Previous checkpoint — original nearby destination search
+
 # Handoff — original nearby destination search
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, including

@@ -1,5 +1,11 @@
 # Red Alert 2 native reconstruction
 
+[Nearby Cell admission](docs/NEARBY_CELL_ADMISSION_1006.md) now matches 2,372
+complete original calls, covering rectangle admission, its actual Cell child and
+permission from a Cell pointer. Zone resolution stays supplied; the required Unit
+caller skips it. These separate unwired dependencies preserve runtime guards.
+The next join is the nearby search with actual admission/permission/projection.
+
 [Nearby destination search](docs/NEARBY_LOCATION_1006.md) now matches 306 complete
 original calls, including candidate order, repeated projection, frame selection
 and wrapped distances. This unwired dependency retains supplied admission/query
