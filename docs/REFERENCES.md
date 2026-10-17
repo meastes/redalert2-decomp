@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Unit Scatter policy](UNIT_SCATTER_1006.md) follows the exact base Unit dispatch
+and actual mission/Drive interface/bearing/RNG caller associations. No new public
+source, header, generated/lifted output, table or dependency is incorporated.
+The existing license/reference boundaries apply; named supplied world/pathfinder/
+destination services are not original effects or runtime behavior evidence.
+
 [Inclusive RNG ranges](RANDOM_RANGE_1006.md) follow exact base Unit Scatter call
 sites and the already recovered raw XOR generator. Original execution determines
 the signed range, rejection consumption and overflow bypass. Existing reference/
