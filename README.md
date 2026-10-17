@@ -4,17 +4,22 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Stable two-Unit command ownership](docs/OWNED_COMMAND_WORLD_1006.md) adds an
+SDL-free shared world owner, separate command/turret/wait records and cloned
+preview isolation. It remains unwired; the resident demo still has one commandable
+mover and one inspection-only Unit. The opening handoff records verification and
+the remaining independent turret, command routing and SDL gates.
+
 [Selected ordinary Drive stores](docs/GROUND_DRIVE_STORES_1006.md) now match
 594 original scenarios /11,026 complete Advance calls, including the recovered
 zero-head/driving-byte edge case. [Guarded inspection reuse](docs/INSPECTION_REUSE.md)
 is available for verification; original execution and comparisons still run.
 
-[Two-Process ownership research](docs/OWNED_UNIT_PROCESSES_1006.md) now checks
+[Two-Process ownership](docs/OWNED_UNIT_PROCESSES_1006.md) now checks
 genuine independent Process calls against both original actors in one guest,
-with native/sanitizer state and complete drawing comparisons. It is a private
-pilot; a fresh expanded selected Drive/query projection now also passes, while
-canonical two-Process ownership and runtime/SDL acceptance remain open. The
-resident demo's second tank remains inspection only.
+with fresh original and native/sanitizer state and complete drawing comparisons.
+The public binding has canonical distinct-address evidence; runtime/SDL
+acceptance remains open. The resident demo's second tank remains inspection only.
 
 [Moving-resident Process callers](docs/MOVING_RESIDENT_PROCESS_1006.md) now
 match 163 fresh scenarios /964 complete original ticks, with normal and sanitizer

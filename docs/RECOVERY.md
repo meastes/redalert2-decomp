@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Stable command world ownership](OWNED_COMMAND_WORLD_1006.md) composes that
+two-Process binding with actual map/actor owners and separate command/turret/wait
+state. The dedicated runner keeps the original protocol and full Process/drawing
+comparisons. Native clone/service/preview checks establish host isolation, not
+original command or scheduler behavior. The new owner stays unwired; independent
+turret evidence and runtime/SDL acceptance remain open. The opening handoff gives
+the current receipts and limits.
+
 [Owned two-Process binding](OWNED_UNIT_PROCESSES_1006.md) now has a canonical
 fresh distinct-address proof and normal/sanitizer replays: 896 original Process
 calls /132 complete interleaved draws on one owned map. Both actors enter actual
