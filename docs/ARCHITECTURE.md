@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+`assets/NearbyCellAdmission.hpp` borrows actual map, occupation and overlay fields
+for complete rectangle/Cell admission and direct-Cell permission. Overlay/type and
+land-speed tables are borrowed; non-default zone resolution remains a named
+supplied service. No copied world or runtime binding is added. See
+[NEARBY_CELL_ADMISSION_1006.md](NEARBY_CELL_ADMISSION_1006.md).
+
 `NearbyLocation.cpp` adds the complete original nearby-Cell candidate search
 policy as a separate SDL-free dependency. It borrows live world/target references,
 preserves fixed candidate arrays, frame selection and original numeric distance,
