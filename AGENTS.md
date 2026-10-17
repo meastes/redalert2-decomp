@@ -63,7 +63,9 @@ note for unrelated work.
 - Read `docs/OWNED_UNIT_WORLD_1006.md`, `docs/MOVING_UNIT_ADMISSION_1006.md` and
   `docs/MOVING_RESIDENT_PROCESS_1006.md` for the next shared two-Process join.
   `docs/OWNED_UNIT_PROCESSES_1006.md` records the private distinct-address pilot;
-  full Drive-store ordering and canonical/runtime acceptance remain open.
+  `docs/GROUND_DRIVE_STORES_1006.md` adds selected ordinary Advance Drive stores
+  and the zero-head/driving-byte correction. The separate expanded private joint
+  projection passes; canonical two-Process/runtime acceptance remains open.
   Moving admission and result2 wait/retry helpers remain unwired. The opt-in
   resident demo has one commandable mover and one inspection-only parked Unit.
   Parked selection clears mover selection; RMB/G/Q/E/A/D/S must not command mover0
@@ -89,3 +91,8 @@ note for unrelated work.
   layer ordering/frame scheduling are adapters. Require genuine distinct-address
   Process0 -> Process1 -> interleaved complete draws -> later Process evidence,
   actual interaction/refusal coverage and SDL acceptance before Unit1 commands.
+
+Optional guarded inspection reuse is documented in `docs/INSPECTION_REUSE.md`.
+Use `tools/run_evidence.py` with a new private audit and explicit binary/runner
+paths. Reuse only immutable inspections, retain uncached controls and all existing
+identity/receipt checks; never cache original execution or native results.

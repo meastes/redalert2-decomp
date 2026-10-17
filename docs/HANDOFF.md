@@ -1,3 +1,125 @@
+# Handoff — selected Drive stores and guarded inspection reuse
+
+The ordinary Advance correction and optional selected-store observer are complete.
+[GROUND_DRIVE_STORES_1006.md](GROUND_DRIVE_STORES_1006.md) verifies **594 fresh
+scenarios / 11,026 complete original Advance calls / 22,752 selected Drive stores**
+in normal and ASan/UBSan builds. When all three head coordinates are already zero,
+the original retains the driving byte. A Z-only head still clears. Entered terminal
+clear order is X -> Y -> driving byte -> Z, then track/index. Default diagnostic
+streams keep their earlier form; this does not claim every machine-store order.
+
+All **15 affected families** pass fresh original execution plus normal/sanitizer
+replays with unchanged legacy commands, labels and output projections. The closing
+inventory has **148 replay records: 116 unchanged source/runner records, 30 refreshed
+records and two new selected-store records**. Fresh receipts and source/input/
+runner identities remain explicit. Current versions are:
+
+| Family | Current private receipt directory |
+| --- | --- |
+| Ordinary Advance | `map-depth-1006/ground-drive-advance-v5` |
+| Gate Process | `map-depth-1006/ground-drive-gate-process-v11` |
+| Complete Process | `map-depth-1006/ground-drive-process-v12` |
+| Admission Process | `map-depth-1006/ground-drive-admission-process-v8` |
+| Stationary resident Process | `map-depth-1006/ground-drive-resident-process-v7` |
+| Prepared Drive state | `map-depth-1006/prepared-drive-state-v13` |
+| Membership Drive | `map-depth-1006/membership-drive-v11` |
+| Owned admission | `map-depth-1006/owned-unit-admission-v12` |
+| Runtime membership | `map-depth-1006/runtime-membership-v11` |
+| Terrain preparation | `map-depth-1006/terrain-runtime-map-v28` |
+| Owned resident | `map-depth-1006/owned-unit-resident-v6` |
+| Moving world | `map-depth-1006/moving-unit-world-v11` |
+| Shared ground world | `unit-draw-1006/shared-ground-world-v5` |
+| Owned Unit world | `unit-draw-1006/owned-unit-world-v6` |
+| Moving resident Process | `map-depth-1006/moving-resident-process-v2` |
+
+All paths above are under `private/`. The completed coordinator's `refresh.json`
+and logs are under `private/map-depth-1006/drive-store-candidate/`. Do not restart
+it or rerun this checkpoint's `close.py`; `closing.json` pins the delivery sources,
+receipts, expectations and runners. The refresh took 3,952.216s wall time with two
+coordinator slots; summed fresh/normal/sanitizer driver intervals were 6,308.445s /
+749.456s / 820.119s and overlap. These are verification costs, not game performance.
+
+Both full builds, **926 Python tests / 67 normal CTests / 66 sanitizer CTests**,
+both owned-data resident checks and actual host resident/terrain SDL regressions
+pass. The arm64 app SHA256 is
+`814f52598ac7d8a828e04b7644fae885536b4d1c9fb23cf331600ad9bebf1e6f`.
+Both current native frames were viewed after lossless private conversion. Selection,
+parked input isolation, occupied-target refusal, stop/body/turret turns, movement,
+crossing/ramp/cliff and preview isolation retain their earlier accepted scopes.
+Native checks/injected SDL events/frames are not original gameplay observations,
+OS pointer acceptance, independent review or whole-frame fidelity.
+
+A separate fresh private two-Process trace matches **320 ticks / 36 interleaved
+draws / 6,443 selected stores / 2,243 logged coordinate/floor/word queries / 163
+gate/admission/supplied failed-route results** in both builds. It uses genuine
+actor0/1 addresses on shared actual state and no experimental inspection reuse.
+The assets-only v3 binding replays those same calls with explicit supplied type/
+House/wait/retry/Process padding, six association refusals and two warm-clone step
+pairs. Its v4 isolated copies compute native Advance admission6/7, then raise the
+matching typed unsupported refusals while preserving live state. These are native
+ownership/refusal checks, not execution of excluded original Advance6/7 aftermath.
+
+The additional fresh nonflat trace matches **192 original ticks / 24 interleaved
+draws / 3,372 selected stores / 1,172 logged queries / 110 decision/failed-route
+results** in both builds. Actor0 has four lagged body/current-Cell draws, two
+positive and four negative-height draws; actor1 has two, one and two respectively.
+Three constructor refusals and one warm-clone step pair pass per build. Generation
+took 216.588s; native/sanitizer comparison took 0.125s / 0.379s. Supported immutable
+inspection reuse leaves all original routines executing. Replaying the same calls
+through the separate `drive-store-candidate/next/OwnedUnitProcesses.hpp` draft adds
+map/table/fallback/slot guards and optional-observer handling, with six constructor
+refusals and one warm-clone check per build. Its header compiles independently of
+platform/render headers. The draft is outside public sources/CMake. Reused calls
+are not additional original coverage; none of this is canonical two-Process or
+runtime acceptance. See [OWNED_UNIT_PROCESSES_1006.md](OWNED_UNIT_PROCESSES_1006.md).
+The old closed pilot and assessment stay unchanged; inherited research/repair and
+draft compile costs are not completely measured.
+
+[INSPECTION_REUSE.md](INSPECTION_REUSE.md) documents the supported invocation-local
+inspection wrapper, exact immutable keys, mutable bypass, defensive copies and
+source/binary/runner/CMake/receipt guards. Uncached/reused controls have equal
+identities and results: selected stores 594 results, 10.368s / 1.105s CLI; complete
+Unit/world 56 results, 66.342s / 4.454s. A separate fresh run through the wrapper
+executes all 11,026 original calls and retains equal commands, expected streams,
+labels, identities and store counts in 30.984s. Concurrent refresh was active;
+these are command measurements, not project-wide speedups. Original execution,
+fixture state and native results are never cached. Twelve focused tests pass.
+
+Both supplied engine copies retain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed;
+no new Windows action/transfer occurred. Proprietary inputs, original results,
+private candidates and frames remain ignored. No worker, download/installation,
+source-install/disc/outpost2 write, system/Xcode/DRM change, publication or runtime
+executable-read expansion occurred. Only Apple Silicon macOS is tested. Base RA2
+then YR remain incomplete; the full-game goal stays active.
+
+Try:
+
+```sh
+./build.command
+./test.command
+./run.command --resident-demo
+# Full Python discovery and sanitizer checks:
+PYTHONPATH=tools:tests build/tools-env/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+build/tools-env/bin/ctest --test-dir build/sanitize --output-on-failure
+```
+
+The demo retains **one commandable mover and one inspection-only parked Unit**.
+Initial actor/type/House/visibility/heap/camera/planes/route/padding and named
+services remain supplied. Direct routing, clearance, controls, picking, layer
+ordering and scheduling are adapters. Unsupported Advance/scatter/sound domains
+remain refusals. Next is public registration of the explicit two-Process binding
+and canonical distinct-address fixture/driver, both-role interactions and retained
+wait/queue/refusal/clone/preview evidence, independent turret ownership and the
+stable shared world owner. Selected-actor runtime routing and actual SDL move/
+stop/body/turret/reset acceptance follow those gates. **Do not enable Unit1 commands
+yet.** Concrete seams and remaining guards are in ignored
+`drive-store-candidate/CANONICAL_NEXT.md`.
+
+---
+
 # Current state — independent two-Process research after `9f2f4df`
 
 [OWNED_UNIT_PROCESSES_1006.md](OWNED_UNIT_PROCESSES_1006.md) records a private

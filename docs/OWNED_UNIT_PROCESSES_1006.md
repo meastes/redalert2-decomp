@@ -1,8 +1,65 @@
 # Two-Process ownership research — private pilot
 
+Later [selected Drive-store recovery](GROUND_DRIVE_STORES_1006.md) closes the
+missing observer boundary for head/accumulator/track/index/driving. A separate
+fresh private trace matches 320 ticks /36 draws, including 6,443 selected stores
+and 2,243 logged coordinate/floor/word queries in both builds. It uses no
+experimental inspection reuse. The closed pilot and its narrower ordering
+projection below remain unchanged. Canonical owned two-Process binding, refusal/
+clone/preview/turret/nonflat coverage and runtime/SDL acceptance remain open.
+
+A subsequent private assets-only candidate borrows explicit actor0/1 state and
+service records plus the membership/map owner; its header has no platform
+dependency and is immovable because its callbacks capture it. Both builds match
+the same320-tick /36-draw expanded trace, rather than adding original calls to
+that count. Six duplicate/null/type association refusals and two native warm-clone
+checks also pass: both cloned actors take a Process step and the source actors,
+shared map/floors/buffers and wait state remain unchanged. Sources, runners and
+reports stay under `drive-store-candidate/owned-process-*`, `owned-guarded-*`
+and `joint-original-owned-candidate-*`. These are private implementation and
+ownership checks, **not a canonical receipt, runtime adoption or complete preview
+acceptance**. Initial profiles and named services remain supplied; independent
+turret commands and both actors' nonflat scenarios are still open.
+The private v3 `owned-process-inputs.hpp` also makes type/House flags, wait
+duration/padding, retry padding and Process timer padding explicit supplied
+inputs; it retains both same-trace replays and the native association/clone checks.
+The private v4 runner additionally clones the actual pre-Advance2 state and
+supplies a settled resident or zero Track speeds. Native admission actually
+returns6 /7, then complete Process raises the corresponding typed unsupported
+admission refusal. Both discarded clones leave the complete live snapshot
+unchanged, and both builds retain the original320-tick /36-draw comparison.
+These two checks establish native refusal isolation; they do not execute the
+original excluded Advance6/7 aftermath or constitute runtime preview acceptance.
+
+A separate fresh private nonflat trace now matches **192 original Process ticks /
+24 complete interleaved draws**, with 3,372 selected ordered stores, 1,172 logged
+coordinate/floor/word queries and 110 gate/admission/failed-route results in both
+builds. Each actor crosses the ramp at its genuine original address: actor0 has
+four lagged-body/current-Cell draws, two positive and four negative-height draws;
+actor1 has two, one and two respectively. Full supported state and complete drawing
+streams match, including later Process after draws. Three association refusals and
+one warm-clone isolation check pass in each build. This uses supported immutable
+inspection reuse, while all original routines execute. Generation takes 216.588s;
+native/sanitizer comparisons take 0.125s / 0.379s. Artifacts are
+`drive-store-candidate/nonflat-original*`, `owned-process-nonflat-*` and
+`compare_owned_nonflat.py`. These are additional exploratory calls, not a canonical
+receipt or runtime/SDL promotion. The separately supplied map/member constructor
+association still needs a stronger guard before public binding adoption.
+
+The separate private `drive-store-candidate/next/OwnedUnitProcesses.hpp` draft
+adds exact map/member table, fallback and per-slot identity checks, bound list
+identities and optional observer handling. Its header compiles independently of
+platform/render headers. Both builds replay the same 192-tick nonflat trace with
+six constructor refusals, including mixed map owners, a foreign fallback and an
+altered slot index, plus a warm clone stepping both actors without a decision
+observer. These reuse the existing original calls. The draft remains outside
+public sources/CMake; canonical fixture/receipt registration, broader role and
+refusal coverage, independent turret ownership and runtime adoption are open.
+
 This is an exploratory integration checkpoint, **not a canonical proof, runtime
-adoption or a playable two-mover milestone**. The accepted app and evidence drivers
-remain at `6eac1dc`; the method assessment at `9f2f4df` is complete. The opt-in
+adoption or a playable two-mover milestone**. At this pilot checkpoint the accepted
+app and evidence drivers were at `6eac1dc`; the method assessment at `9f2f4df` was
+complete. The opt-in
 resident demo still has one commandable mover and one inspection-only Unit.
 
 ## What the pilot executes

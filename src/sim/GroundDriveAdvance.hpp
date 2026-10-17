@@ -28,6 +28,11 @@ struct GroundDriveAdvanceServices {
     // In the queued non-Passive join, the original still tests admission before
     // rejecting a mid-curve switch. No callback is needed in the queue=-1 scope.
     std::function<void(Coord,int)> rejectedSwitchAdmission;
+    // Optional read-only observer at actual supported Drive stores: head words
+    // +40/+44/+48, accumulator +4C, track +58, index +5C and byte +63.
+    // Separate from actor stores and from preparation's admission observer.
+    // An empty observer preserves earlier diagnostic streams.
+    GroundStateStore driveStore;
 };
 // Complete original Advance in the domain above, with actual Foot/Object/floor
 // placement children. Ordinary residual interpolation does NOT SetHeight.

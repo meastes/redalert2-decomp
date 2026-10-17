@@ -23,7 +23,7 @@ void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data
         throw std::invalid_argument("Ordinary Advance speed outside bounded domain");
     if(queued<-1||queued>7||(queued!=-1&&!svc.rejectedSwitchAdmission))
         throw std::invalid_argument("Queued non-Passive Advance requires admission service");
-    if(!s.driving||s.track==-1){s.accumulator=0;return;}
+    if(!s.driving||s.track==-1){s.accumulator=0;write(svc.driveStore,0x4c,0);return;}
     if(s.track<0||s.track>=64)throw std::invalid_argument("Ordinary Advance track outside domain");
     const auto& t=data.transitions[std::size_t(s.track)];
     if(t.rawTrack<1||t.rawTrack>6)throw std::invalid_argument("Ordinary Advance has no raw track");
@@ -49,8 +49,17 @@ void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data
             remaining=add(remaining,int((1.0-double(distance)*0x1.745d1745d1746p-4)*7.0));
             s.reached5a0=1;write(w,0x5a0,1);s.reached5a1=0;write(w,0x5a1,0);
             placeDriveResidualGround(s.actor,s.head,0,svc.ground,w);
-            s.head={};s.driving=false;s.track=-1;s.index=0;
-            svc.notify(2);svc.postCell();s.accumulator=remaining;return;
+            // The original skips this clear when all three head words are
+            // already zero; in that case it also retains the driving byte.
+            if(s.head!=Coord{}){
+                s.head.x=0;write(svc.driveStore,0x40,0);
+                s.head.y=0;write(svc.driveStore,0x44,0);
+                s.driving=false;write(svc.driveStore,0x63,0);
+                s.head.z=0;write(svc.driveStore,0x48,0);
+            }
+            s.track=-1;write(svc.driveStore,0x58,-1);
+            s.index=0;write(svc.driveStore,0x5c,0);
+            svc.notify(2);svc.postCell();s.accumulator=remaining;write(svc.driveStore,0x4c,remaining);return;
         }
         const auto p=point(s.index);
         const Coord next{p.x,p.y,0};
@@ -79,9 +88,9 @@ void advanceOrdinaryGroundDrive(GroundDriveAdvanceState& s,const DriveData& data
                 svc.rejectedSwitchAdmission({add(s.head.x,dx*256),add(s.head.y,dy*256),s.head.z},queued);
             }
         }
-        ++s.index;
+        ++s.index;write(svc.driveStore,0x5c,s.index);
     }
-    s.accumulator=remaining;
+    s.accumulator=remaining;write(svc.driveStore,0x4c,remaining);
     if(remaining<=0||terminal())return;
     const auto p=point(s.index);const Coord old=s.actor.position;
     const Coord next{p.x,p.y,old.z};

@@ -4,10 +4,16 @@ Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
 
+[Selected ordinary Drive stores](docs/GROUND_DRIVE_STORES_1006.md) now match
+594 original scenarios /11,026 complete Advance calls, including the recovered
+zero-head/driving-byte edge case. [Guarded inspection reuse](docs/INSPECTION_REUSE.md)
+is available for verification; original execution and comparisons still run.
+
 [Two-Process ownership research](docs/OWNED_UNIT_PROCESSES_1006.md) now checks
 genuine independent Process calls against both original actors in one guest,
 with native/sanitizer state and complete drawing comparisons. It is a private
-pilot; complete Drive ordering and runtime/SDL acceptance remain open. The
+pilot; a fresh expanded selected Drive/query projection now also passes, while
+canonical two-Process ownership and runtime/SDL acceptance remain open. The
 resident demo's second tank remains inspection only.
 
 [Moving-resident Process callers](docs/MOVING_RESIDENT_PROCESS_1006.md) now
