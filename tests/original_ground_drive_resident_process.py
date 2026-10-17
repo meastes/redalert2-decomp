@@ -7,6 +7,7 @@ from verify_ground_drive_resident_process import verify
 from unicorn.x86_const import UC_X86_REG_ESP,UC_X86_REG_EAX
 
 class GroundDriveResidentProcessOracle(GroundDriveAdmissionProcessOracle):
+ preparation_callers={0x4a0739:1,0x4a0b75:1,0x4a4518:0}
  def __init__(self,exe):
   super().__init__(exe);self.inspection=verify(exe.read_bytes());self.returns[6]=0
   self.preparation_flags={};self.resident_loads={'first':0,'second':0};self.stationary_checks=0
@@ -30,14 +31,14 @@ class GroundDriveResidentProcessOracle(GroundDriveAdmissionProcessOracle):
   if not self.active or a==STOP:return
   if a==0x4a2670:
    caller=self.get(u.reg_read(UC_X86_REG_ESP));flag=self.arg(1)
-   assert caller in (0x4a0739,0x4a0b75,0x4a4518),(hex(caller),flag)
-   assert flag==(0 if caller==0x4a4518 else 1),(hex(caller),flag)
+   assert caller in self.preparation_callers,(hex(caller),flag)
+   assert flag==self.preparation_callers[caller],(hex(caller),flag)
    key=f'{caller:#x}:{flag}';self.preparation_flags[key]=self.preparation_flags.get(key,0)+1
    self.prepare_stack.append(caller)
-  elif a in (0x4a0739,0x4a0b75,0x4a4518):
+  elif a in self.preparation_callers:
    assert self.prepare_stack.pop()==a
   if self.phase=='admit' and a==self.return_to:
-   self.admission_caller_returns.setdefault(hex(a),{0:0,3:0,6:0,7:0})
+   self.admission_caller_returns.setdefault(hex(a),dict.fromkeys(self.returns,0))
    if u.reg_read(UC_X86_REG_EAX)==6:
     caller=hex(self.prepare_stack[-1]);self.resident_Process_callers[caller]=self.resident_Process_callers.get(caller,0)+1
   if a in (0x4a3732,0x4a422b):

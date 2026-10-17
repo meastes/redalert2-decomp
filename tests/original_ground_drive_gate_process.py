@@ -23,6 +23,7 @@ class GroundDriveGateProcessOracle(GroundDriveProcessOracle):
   self.entries={hex(a):0 for a in RANGES};self.instructions=set();self.gate_returns={0:0,1:0}
   self.locations={hex(a):0 for a in (0x4a0734,0x4a0b70,0x4a3427,0x4a3433,0x4a34eb)}
   self.gate_stores=0;self.padding_stores=0;self.animation_changes=0;self.kind_returns={6:0,36:0};self.false_snapshots=0
+ def extra_actor_writes(self):return ()
  def setup_gate(self,h,houses,objects,updates):
   self.gate_header=h;self.updates=updates;self.u.mem_write(ARENA,b'\xa5'*SIZE)
   self.put(UNIT+0x1b4,0 if h[7]==-1 else HOUSES[h[7]]);self.put(UNIT+0x30,ptr(h[8]))
@@ -131,7 +132,7 @@ class GroundDriveGateProcessOracle(GroundDriveProcessOracle):
     for p in OBJECTS[1:]:self.event(self.get(p+0x98,'i'),self.get(p+0xa0,'i'),self.get(p+0xa4,'B'),*[self.get(p+off,'i') for off in (0xa8,0xac,0xb0,0xb4,0xb8)],*self.u.mem_read(p+0x2c0,2))
   finally:self.active=False
   assert all(bytes(self.u.mem_read(a,n))==old for (a,n),old in zip(immutable,before))
-  for a,n,old,mutable in ((UNIT,0x1000,actor_before,[(0x74,1),(0x88,12),(0x2e0,24),(0x450,4),(0x468,8),(0x4d0,108),(0x57a,2),(0x5a0,2)]),
+  for a,n,old,mutable in ((UNIT,0x1000,actor_before,[(0x74,1),(0x88,12),(0x2e0,24),(0x450,4),(0x468,8),(0x4d0,108),(0x57a,2),(0x5a0,2),*self.extra_actor_writes()]),
    (LOCO,0x100,loco_before,[(0x1c,24),(0x34,49)]),(FALLBACK,0x148,fb_before,[(0x24,4)])):
    after=bytearray(self.u.mem_read(a,n))
    for off,size in mutable:after[off:off+size]=old[off:off+size]

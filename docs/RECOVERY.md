@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[MOVING_RESIDENT_PROCESS_1006.md](MOVING_RESIDENT_PROCESS_1006.md) adds a
+separate shared-kernel entry for moving result2 wait/retry, measured failed-route
+options and recursive preparation arguments1/1. The narrow Advance2 rejected
+switch is supported only there. Current original proof/replays and regression status are in HANDOFF.
+Initial records and named services remain supplied; runtime stays unchanged.
+
 [MOVING_UNIT_ADMISSION_1006.md](MOVING_UNIT_ADMISSION_1006.md) extends complete
 ordinary admission with actual moving/turning Unit decisions and stock numeric
 and Drive+A4 children. Initial motion records and associations remain supplied.

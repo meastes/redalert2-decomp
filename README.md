@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Moving-resident Process callers](docs/MOVING_RESIDENT_PROCESS_1006.md) now
+match 163 fresh scenarios /964 complete original ticks, with normal and sanitizer
+replays. The separate entry preserves result2 wait/retry and recursive preparation
+arguments1/1. It remains unwired: genuine per-actor Process and shared mutable
+membership still precede second-tank commands. The opening handoff records the
+full regression, evidence and remaining supplied boundaries.
+
 [Moving and turning Unit admission](docs/MOVING_UNIT_ADMISSION_1006.md) now
 matches 3,666 fresh isolated original calls, with normal and sanitizer replays.
 It preserves actual Facing/Drive activity, heading/bearing/distance decisions
