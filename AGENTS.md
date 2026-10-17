@@ -60,6 +60,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/OWNED_SCHEDULED_PREVIEW_1006.md` for the shared explicit Process0 ->
+  Process1 -> finishTick0 -> finishTick1 schedule and discarded command previews.
+  Validate both actors before Process0; bind named services only to the clone.
+  Clearance owns immutable mask bytes, never a renderer/floor callback. Check
+  both actors' sampled footprints, retain typed admissions and propagate unrelated
+  faults. Commit accepted floor/order effects only, never advanced preview state.
+  Warm source actor/map/association and renderer staging/index/image/pool/world
+  isolation precedes runtime adoption. This is a supplied schedule/route/clearance
+  policy, not original pathfinding or frame scheduling. The owner remains unwired;
+  selected-actor runtime routing and actual SDL acceptance still precede Unit1
+  commands. Current receipts and limits belong in the opening handoff.
 - Read `docs/OWNED_ORDERS_WORLD_1006.md` for per-actor route/stop/pending body
   commands over the actual shared-world records. `OwnedUnitOrders` borrows the
   world and original `DriveData::stopScale`; it owns no mirrored Drive or command
@@ -68,12 +79,13 @@ note for unrelated work.
   and clear arrival targets before turret update, then apply deferred body turns.
   Direct routing, destination Z/clearance, deferred-turn and tick policies remain
   supplied. Low-level unsupported bridge orders may have written the destination;
-  discard their preview. Full both-actor scheduled preview and renderer isolation
-  still precede selected-actor runtime/SDL adoption and Unit1 controls.
+  discard their preview. The scheduled-preview note records the subsequent
+  isolation integration; selected-actor runtime/SDL adoption still precedes Unit1
+  controls.
 - Read `docs/OWNED_TURRET_WORLD_1006.md` for original independent turret requests,
   ordinary destination/body updates and complete Process/drawing on the same
   actors. Manual override, scoped target lifetime, weapon services and padding
-  remain supplied. Complete scheduled preview/renderer integration and SDL acceptance still
+  remain supplied. Selected-actor runtime routing and SDL acceptance still
   precede Unit1 controls; the owner remains unwired.
 
 - Read `docs/OWNED_COMMAND_WORLD_1006.md` for the stable SDL-free composition
