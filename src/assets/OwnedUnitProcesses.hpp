@@ -2,12 +2,11 @@
 // Borrow two exact membership-bound Process records and their shared map/type.
 // The enclosing stable owner keeps records, services, map and Drive data alive.
 // Initial type/House/timer records and named services are explicit supplied inputs.
-// This binding does not construct actors, schedule ticks or enable runtime Unit1.
+// This binding does not construct actors or schedule ticks.
 #pragma once
-#include "assets/PreparedUnitMembership.hpp"
+#include "assets/BorrowedPreparedUnitAdmission.hpp"
 #include <array>
-#include "sim/MovingUnitAdmission.hpp"
-#include "sim/UnitNextCell.hpp"
+#include <memory>
 #include <stdexcept>
 #include <bit>
 #include <utility>
@@ -37,15 +36,20 @@ class OwnedUnitProcesses {
     std::array<GroundDriveProcessServices,2> services_;
     PreparedMembershipMap map_;
     const DriveData& data_;
-    UnitAdmissionWorld world_;
+    std::array<PreparedAdmissionActor,2> admissionActors_;
+    std::vector<PreparedAdmissionCell> admissionCells_;
+    PreparedAdmissionShared shared_;
+    std::unique_ptr<BorrowedPreparedUnitAdmission> admission_;
     PreparedUnitMembership::Query query_;
     GroundDriveProcessState& state(int id){return *actors_.at(std::size_t(id));}
-    void refresh(int tick){
+    // Validate the supported profile without refreshing projected gameplay state.
+    // Admission reads each actual owner when its recovered consumer enters.
+    void validateLive(int tick){
         auto& member=member_;
         if(member.membership.actors.size()!=2||!member.membership.actors.contains(0)||
            !member.membership.actors.contains(1)||member.houses.loading!=1)
             throw std::invalid_argument("Owned Process requires two loaded Unit bindings");
-        world_.gates.tick=tick;
+        shared_.tick=tick;
         for(int id:{0,1}){
             const auto& a=member.membership.actors.at(id);
             const auto& d=member.actorDiscovery(id);
@@ -53,19 +57,12 @@ class OwnedUnitProcesses {
             if(d.owner!=inputs_.houseIndex||d.hasTag||a.alternate||movement.actor.bridge79||
                (a.next!=-1&&!member.membership.actors.contains(a.next)))
                 throw std::invalid_argument("Owned Process requires nonbridge House0 Units");
-            auto& gate=world_.gates.objects[id];gate.owner=inputs_.houseIndex;gate.mission=d;gate.next=a.next;
-            world_.objects[id].flags=inputs_.flags;world_.objects[id].crusher=inputs_.crusher;
         }
         for(std::size_t i=0;i<=map_.cells.size();++i){
-            const auto& c=i==map_.cells.size()?map_.fallback:*map_.cells[i];
             const auto& m=member.cellMembership(i);
             const auto valid=[&](int id){return id==-1||member.membership.actors.contains(id);};
             if(!valid(m.head)||!valid(m.alternateHead))
                 throw std::invalid_argument("Owned Process Cell has an unbound resident");
-            auto& gate=world_.gates.cells[int(i)];gate.point={c.input.position.x,c.input.position.y};gate.head=m.head;
-            auto& a=world_.cells[int(i)];a.level=c.input.level;a.ramp=c.input.slope;a.flags=c.input.flags;
-            a.land=c.input.land;a.elevatedHead=m.alternateHead;
-            a.occupation=member.occupation[i].ground;a.elevatedOccupation=member.occupation[i].elevated;
         }
     }
     int identity(const GroundDriveCell& c){
@@ -119,14 +116,16 @@ public:
                    std::bit_cast<std::uint32_t>(services_[0].trackSpeed[i]))
                     throw std::invalid_argument("Owned Process shared type speeds differ");
         }
-        world_.gates.slots=map_.slots;world_.gates.fallbackCell=int(map_.cells.size());
-        world_.gates.houses[inputs_.houseIndex]={inputs_.houseIndex,inputs_.houseAllies};
-        world_.directions={TerrainCellPoint{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1}};
-        for(unsigned i=0;i<12;++i)world_.speedBits[i]=std::bit_cast<std::uint32_t>(services_[0].trackSpeed[i]);
-        world_.gates.fallbackStore=[this](TerrainCellPoint p){member_.world().fallbackStore({p.x,p.y});};
-        world_.trace=[this](char k,int a,int b,int){
+        shared_.houses[inputs_.houseIndex]={inputs_.houseIndex,inputs_.houseAllies};
+        shared_.directions={TerrainCellPoint{0,-1},{1,-1},{1,0},{1,1},{0,1},{-1,1},{-1,0},{-1,-1}};
+        for(unsigned i=0;i<12;++i)shared_.speedBits[i]=std::bit_cast<std::uint32_t>(services_[0].trackSpeed[i]);
+        admissionCells_.resize(map_.cells.size()+1);
+        for(auto& a:admissionActors_){a.flags=inputs_.flags;a.crusher=inputs_.crusher;}
+        admission_=std::make_unique<BorrowedPreparedUnitAdmission>(map_,member_,
+            std::map<int,PreparedAdmissionActorBinding>{{0,{state(0),member_.actorDiscovery(0),admissionActors_[0]}},
+                {1,{state(1),member_.actorDiscovery(1),admissionActors_[1]}}},admissionCells_,shared_,data_,services_[0].squareRoot);
+        admission_->world().trace=[this](char k,int a,int b,int){
             if(k=='L'&&query_)query_('W',{a,b,0});
-            if(k=='F')member_.world().fallbackStore({std::int16_t(a),std::int16_t(b)});
         };
     }
     bool process(int id,int speed,int tick,int timerPadding,
@@ -139,22 +138,16 @@ public:
         auto services=services_.at(std::size_t(id));
         services.admit={};services.reserve={};services.advance.driveStore=driveStore;
         services.markNext=[this,id,tick](auto x,auto y){
-            refresh(tick);const auto& m=state(id).movement;
-            ordinaryUnitNextCell(id,{m.actor.position,m.actor.bridge79},{x,y},1,world_);
+            validateLive(tick);admission_->nextCell(id,{x,y},1);
         };
         GroundDriveAdmissionServices admission;admission.driveStore=driveStore;
-        admission.check=[this,id,tick,&services,&decision](const auto& c,int direction,int level){
-            refresh(tick);UnitAdmissionMotionWorld motion;motion.data=&data_;motion.squareRoot=services.squareRoot;
-            for(int other:{0,1}){
-                const auto& s=state(other);const auto& m=s.movement;auto& a=motion.actors[other];
-                a.position=m.actor.position;a.destination=s.destination;a.head=m.head;a.body=m.body;
-                a.eligibility5a0=m.reached5a0;a.queueHead=s.route[0];a.track=m.track;a.index=m.index;a.shortTrack=0;
-            }
-            const int result=movingUnitAdmission(id,identity(c),direction,level,-1,1,world_,motion);
+        admission.check=[this,id,tick,&decision](const auto& c,int direction,int level){
+            validateLive(tick);
+            const int result=admission_->admit(id,identity(c),direction,level,-1,1);
             if(decision)decision('D',result);return result;
         };
-        const auto gate=[this,id,tick,&decision](auto x,auto y){refresh(tick);
-            const bool result=checkMovementGates(id,{x,y},world_.gates);if(decision)decision('G',result);return result;};
+        const auto gate=[this,id,tick,&decision](auto x,auto y){validateLive(tick);
+            const bool result=admission_->gates(id,{x,y});if(decision)decision('G',result);return result;};
         GroundDriveMovingWaitServices waiting;waiting.duration=inputs_.waitDuration;waiting.temporaryPadding=inputs_.actors.at(id).waitPadding;
         waiting.failedRoute=failedRoute; // Named failed-pathfinder/accessibility/mission services are supplied.
         const auto entry=inputs_.advancePolicy==OwnedUnitAdvancePolicy::ordinaryAdmission?

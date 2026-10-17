@@ -6,7 +6,10 @@ cloned previews remain diagnostics. Moving crossings retain actual tick admissio
 the earlier preview descriptions below document their checkpoint scopes. Process
 comparison also supports explicit original-expectation reuse, and evidence wrapper
 guards follow declared/transitive dependencies instead of unrelated checkout files.
-Production borrowed Scatter ownership/displacement remains pending.
+Production ordinary Process admission now borrows actual mutable owners through
+`BorrowedPreparedUnitAdmission`, with no admission/motion refresh copies. The
+complete Scatter ownership/displacement join remains pending; ordinary0/2/7 and
+runtime Scatter/6 refusals retain their existing scope.
 
 [Complete Process over prepared Scatter owners](BORROWED_PROCESS_SCATTER_1006.md)
 now carries the same actual admission/motion/target/mission/map owners through
@@ -24,13 +27,14 @@ assignment is not movement. Complete two-Process/drawing, full preview isolation
 and SDL displacement acceptance remain open. No new public/generated/lifted
 code or dependency is incorporated, and runtime Scatter/6 remains refused.
 
-`BorrowedPreparedUnitAdmission` is a separate unwired binding over actual
+`BorrowedPreparedUnitAdmission` now serves owned runtime admission over actual
 prepared map/membership and Unit/Drive records. Narrow typed field references
 serve the same admission/gate/next-Cell policies as the legacy value APIs; no
 refresh projection or second algorithm is added. Target pointers resolve at
 consumption, and shared fallback effects forward once before read-only observers.
-Binding makes no world queries. Complete Process composition, discarded previews,
-warm drawing/storage isolation and SDL displacement remain next. See
+Binding makes no world queries. Production ordinary two-Process/warm clone/runtime
+and SDL checks pass; complete Scatter Process, target clone ownership and actual
+SDL displacement remain next. See
 [BORROWED_UNIT_ADMISSION_1006.md](BORROWED_UNIT_ADMISSION_1006.md).
 
 `ProcessTerminalScatterWorld.hpp` joins complete ordinary Process/preparation to
