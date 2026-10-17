@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+`UnitScatterWorld.hpp` now composes the existing Scatter policy through borrowed
+actor/Drive/mission/lifetime views with actual map/floor/layer/permission/level/
+stationary admission and destination algorithms. `ScatterProjection.hpp` adds the
+complete original diagonal projection; `UnitCellDestination.hpp` separately adds
+mission 7 Cell policy. Shared logical Cell identities and fallback forwarding are
+explicit; initial native admission projections remain supplied. This separate
+unwired entry is not the production owned world and adds no runtime movement.
+See [UNIT_SCATTER_WORLD_1006.md](UNIT_SCATTER_WORLD_1006.md).
+
 `FootLayer.hpp` adds an unwired Object/Foot coordinate-layer view with live actor,
 coordinate, floor/global and conditional Cell queries. It reuses `FootCoordinates`,
 `MapFloorHeight` and `MapCoordinateCell` without mirrored actor/map ownership or
