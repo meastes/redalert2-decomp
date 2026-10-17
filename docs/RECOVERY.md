@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Advance admission recovery](ADVANCE_ADMISSION_1006.md) now verifies the separate result7 default
+continuation through complete original Advance. The adapter remains unwired;
+Process and the two-tank runtime retain their guards pending caller/world/SDL
+verification. The opening handoff records current evidence and limitations.
+
 [Owned runtime integration](OWNED_TERRAIN_RUNTIME_1006.md) routes both actual
 actor records through the same SDL-free owner and schedule used by discarded
 previews. The new runner enters runtime.step while original execution retains

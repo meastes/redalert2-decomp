@@ -1,3 +1,115 @@
+# Handoff — original Advance result7 continuation, unwired
+
+The playable baseline remains **two commandable Rhinos in `--owned-demo`**.
+This checkpoint recovers a missing admission branch in a separate, unwired
+`advanceWithOrdinaryAdmission` entry. **Result7 takes Advance's unsigned default
+continuation and keeps the current track; result6 enters different resident effects.**
+No movement algorithm was duplicated. Process and the live shared world retain
+Advance7 refusals until their caller/ownership/preview/drawing joins are verified.
+Base RA2 and Yuri's Revenge remain incomplete. Read
+[ADVANCE_ADMISSION_1006.md](ADVANCE_ADMISSION_1006.md) before continuing.
+
+The fresh original proof and normal/ASan+UBSan/uncached replays match **260 scenarios
+/5,644 complete Advance calls**. Actual Unit admission returns 7:230, 0:17, 2:1; all 230
+result7 calls execute the default continuation and its index store. All returns,
+logged queries/services, **17,336 selected actor stores and 7,747 selected Drive
+stores** match, including later track completion/residual/terminal/inactive state.
+The suite covers all 32 curved transforms and 128 eligible queued directions,
+four incoming native FP modes, signed clock wrap/levels, zero/negative speeds,
+suppression/accumulators, marked bytes, negative coordinates/word truncation,
+shared fallback and all 24 retained queue words. A moving2 comparison and its
+late zero-speed7 override execute actual admission children. This is bounded
+selected-store evidence, not every original machine write or frame fidelity.
+
+The original fixture reuses authored setup and state projection, then calls
+Advance itself. Its disc-profile address 4A0BD0 translates to actual 4A1000 and
+the actual root is counted. Process 4A05F0 and preparation 4A2670 never execute.
+Per-call actor/Drive and complete resident/type/House arena checks supplement
+existing instruction/input/dispatch/stack/register/canary/Cell/slot/fallback
+audits. New expectations are fresh original results; no earlier expected state
+supplies a new result. Original instructions remain unchanged.
+
+The adapter preserves two current-Cell queries before target word lookup,
+signed division before 16-bit truncation, immediate Cell/fallback identity and
+placement/admission/index order. Kind1/Passive0 remains supplied immutable state.
+Native checks verify 0/2/7 continuation and seven other typed result refusals,
+including that refusal follows placement and precedes index increment. Other
+switch codes remain refused even where static table destinations coincide.
+This is not general Passive switching, result6 resident effects or rollback.
+
+**960 Python tests, normal/sanitizer nested admission CTests, 67 normal /66
+sanitizer legacy CTests and a strict C++20 standalone header check pass.**
+Nested checks are not registered in `./test.command`; invoke them separately.
+No application, legacy runner, Process/world/renderer source or runtime file-read
+boundary changed. The existing baseline/light/resident/terrain/owned SDL acceptance
+is retained by unchanged app/source identity; no new SDL acceptance or playable
+capability is claimed. The runtime continues refusing unsupported Advance6/7,
+scatter, nonzero57A/sound and the earlier exclusions.
+
+Current new proof: `private/map-depth-1006/advance-admission-v1/`. Fresh terrain
+source enumeration is `private/map-depth-1006/terrain-runtime-map-v33/`, with both
+replays: all 13,515 Cells /255 slices exactly retain v32's projection. The only
+added runtime source is the unwired admission header. Closing inventory:
+**162 records =158 unchanged +two refreshed terrain +two new Advance records**.
+Audits, logs, closure and next-step notes live under
+`private/map-depth-1006/advance-admission-candidate/`. Never rerun closed finalizers.
+
+The unchanged Mach-O arm64 app SHA256 remains
+`fa9b8b9fc978b9c5c62ed70639ddf767abb481f7ba816ccb26b7812232f41fa5`.
+Only Apple Silicon macOS is tested. This checkpoint is locally verified, not
+independently accepted. The development app remains dynamically linked rather
+than a self-contained package. Private original data, research and receipts
+remain ignored and are not shipped.
+
+Try the current playable baseline and the new headless check:
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either tank; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+build/tools-env/bin/ctest --test-dir build/advance-admission --output-on-failure
+build/tools-env/bin/ctest --test-dir build/advance-admission-sanitize --output-on-failure
+```
+
+The recovery note gives complete nested configure/build and original/replay
+commands. Direct routes, sampled clearance, controls, camera/layer/frame schedule,
+initial records and named mission/pathfinder effects remain supplied policies.
+No general pathfinding, combat, AI, economy, campaign, multiplayer, audio, original
+save compatibility or YR implementation was added.
+
+Fresh Advance generation took 13.052s, native comparison 0.108s and wrapper 15.291s.
+Normal/sanitizer/uncached replay wrappers took 2.153s /4.838s /5.143s, with identical
+source/input/normal-runner/expectations identities and native results in the
+uncached control. Fresh terrain/normal/sanitizer wrappers took 16.966s /6.276s /
+14.364s. Prior inventory verification took 19.834s. These concurrent verification
+costs are not game performance or a controlled speedup; original execution and
+native results were never cached. Build/repair costs were not fully measured.
+Two failed proof attempts are retained: a mistaken negative-speed expectation
+was corrected, and a coordinate-only boundary case now supplies empty lists to
+avoid an unrelated distant-resident bearing guard. No numeric/bearing guard was
+relaxed. A bare-compiler SDK-search failure was corrected by using the existing
+configured compiler wrapper and DEVELOPER_DIR, without system changes.
+
+Both private executable copies remain 4,485,392 bytes /SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The Windows copy already exists; no transfer
+was needed. No workers, new Windows actions, downloads, publication, source-install/
+disc/outpost2 writes, system/Xcode/DRM changes or runtime executable-read expansion
+occurred.
+
+Next: join actual result7 to complete ordinary Process without duplicating its
+kernel; then verify both genuine actors on the production shared world, later
+drawing, discarded preview isolation and an actual SDL interaction before runtime
+adoption. A useful next scenario is actual head-on moving-resident7, distinct
+from the late zero-speed7 covered here. Recover result6/scatter separately.
+Preserve the playable two-tank baseline and explicit unsupported-result refusals.
+The full-game goal remains active.
+
+## Previous checkpoint — two commandable Rhinos
+
 # Handoff — two commandable Rhinos on one owned terrain world
 
 The opt-in **`--owned-demo` now lets either Rhino move, stop, turn its body and
