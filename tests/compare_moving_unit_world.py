@@ -7,6 +7,7 @@ import compare_ground_unit_height as height
 import compare_prepared_drive_state as movement
 import compare_prepared_foot_depth as prepared
 import compare_resident_map_floor as floor
+from original_results import OriginalResults, add_arguments as add_original_arguments
 from compare_original import PATCHED_EXPECTED,write_report
 from compare_terrain_visibility import ROOT
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
@@ -124,7 +125,7 @@ def generate(a,ramps=range(21),owned=True,pilot=False):
   'same_guest_live_movement_and_complete_drawing':True,'no_final_actor_map_or_pose_transfer_between_guests':True,
   'initial_state_routes_speeds_Mark_occupation_mission_camera_house_planes_supplied':True,'startup_cache_lifecycle_runtime_full_frame_excluded':True}
 
-def arguments():
+def arguments(original_cache=False):
  # Keep the earlier complete height profile's input arguments, with explicit
  # additions for actual movement/body data. CLI parsing is defined here rather
  # than inheriting an executing main or silently changing an older profile.
@@ -134,12 +135,14 @@ def arguments():
  p.add_argument('--assets',type=Path,default=ROOT/'private/migration/supplied-ra2-1006/raster/assets');p.add_argument('--palette',type=Path,default=ROOT/'private/migration/supplied-ra2-1006/staging/assets/temperat.pal');p.add_argument('--poses',type=Path,default=ROOT/'private/unit-draw-1006/barrel-v1/expected.json')
  for kind,name in (('terrain','resident-map-v6/expected.json'),('overlay','overlay-reader-owned-v1.json'),('parent','resident-finalization-v1/expected.json'),('floor','resident-floor-v1/expected.json'),('depth','prepared-foot-depth-v1/expected.json'),('input','ground-unit-world-v1/expected.json')):p.add_argument('--'+kind+'-fixture',type=Path,default=ROOT/'private/map-depth-1006'/name)
  p.add_argument('--output',type=Path,default=ROOT/'private/map-depth-1006/moving-unit-world-v1');p.add_argument('--expectations',type=Path);p.add_argument('--report',type=Path);p.add_argument('--pilot',action='store_true')
+ if original_cache:add_original_arguments(p)
  return p.parse_args()
 def native_args(a):return [str(a.native),str(a.raster_data),str(a.render_data),str(a.assets),str(a.palette),str(a.geometry_data),str(a.direction_data),str(a.exe),str(a.pose_data)]
 def main():
- a=arguments();start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ a=arguments(original_cache=True);start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ reuse = OriginalResults(a, current, __file__)
  if a.expectations:
-  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());validate(e,json.loads(receipt.read_text()),fingerprint,current)
+  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());reuse.validate(validate,e,json.loads(receipt.read_text()),fingerprint,current)
   report=private_path(a.report or source.parent/'replay.json',a.exe);check_replay_destination(report,source,receipt);commands,expected,labels=[e[k] for k in ('commands','expected','labels')];metadata=e['evidence'];generation=0
  else:
   dest=private_path(a.output,a.exe)
@@ -157,7 +160,8 @@ def main():
  result={**metadata,'identities':current,'native_sha256':runner,'cases':len(commands),'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
   'evidence_mode':'cached-original-replay' if a.expectations else 'fresh-original','original_instructions_executed':not bool(a.expectations),'original_instructions_modified':False,
   'native_comparison_seconds':elapsed,'original_generation_seconds':generation,'elapsed_seconds':time.monotonic()-start}
+ reuse.annotate(result)
  if not a.expectations:
   source=dest/'expected.json';write_report(a.exe,source,{'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006','commands':commands,'expected':expected,'labels':labels,'evidence':result});fingerprint=hash_file(source)
- result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);print(f'{len(commands):,} moving Unit results / {metadata["movement_ticks"]:,} ticks / {metadata["draws"]:,} complete draws: PASS ({result["evidence_mode"]})')
+ result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);reuse.finish(source,report,validate);print(f'{len(commands):,} moving Unit results / {metadata["movement_ticks"]:,} ticks / {metadata["draws"]:,} complete draws: PASS ({result["evidence_mode"]})')
 if __name__=='__main__':main()

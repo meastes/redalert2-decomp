@@ -1,4 +1,62 @@
-# Handoff — complete ordinary Advance with terminal Cell handling
+# Handoff — original expectation reuse; gameplay checkpoint retained
+
+Verification now supports opt-in reuse of **complete original generations** in
+eight reviewed movement/world drivers. Eligible C++/CMake/runner changes keep the
+original key; every run still executes the current native comparison and native
+guards. Oracle/helper/input/scope/seed/environment changes require fresh originals.
+Cache entries preserve origin bytes and full provenance; corrupt/partial entries
+fail closed and publication is atomic. Default is off. Existing strict replay is
+unchanged and historical receipts cannot be imported. See
+[ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) for scope, commands and limits.
+
+Current gameplay is unchanged: two commandable Rhinos using ordinary Advance0/2/7
+in `--owned-demo`; Scatter/Advance6 remains refused. Complete Process on the same
+actors/Drives/map remains next, followed by production ownership, discarded full
+previews/warm drawing and actual SDL displacement. The closed 200-record gameplay
+receipt below remains historical evidence at `17273d5`; no finalizer was reopened
+or receipt relabeled. No new gameplay recovery, runtime reads or platform claim.
+
+**1,101 Python tests (18 new cache regressions), 67 normal/66 sanitizer CTests and
+`./test.command` pass.** All eight supported CLI interfaces expose the opt-in;
+checked unsupported interfaces retain their old scope. A separate strict legacy
+replay passes without inheriting the origin's cache status. C++/CMake/application
+sources are unchanged; no SDL or gameplay-matrix rerun was needed for this
+infrastructure-only change. Local verification is not independent acceptance.
+
+Pilots with final sources execute fresh original generations, normal hits and sanitizer
+hits with distinct runner hashes. Every hit runs the native comparison. Current
+full source audits pass, and cache-origin bytes remain identical to their original
+receipts. The full Drive-store proof covers 594 sequences /11,026 original calls.
+The bounded shared-world pilot covers 8 commands and 4 complete draws across distinct
+actors and warm shared state, not the full family matrix.
+
+| Pilot | Fresh miss wall | Normal hit wall | Sanitizer hit wall |
+| --- | --- | --- | --- |
+| Full Drive stores | 17.084s | 1.410s | 3.082s |
+| Shared-world pilot | 86.681s | 9.374s | 14.736s |
+
+The final Drive fresh-original control takes 24.503s and reproduces every stream.
+The earlier shared-world fresh-original control takes 93.330s; the final fresh
+streams also match it exactly. That earlier control retains its earlier tool/key
+identity (before the report-label/seed-guard refinement); it was not imported or
+relabeled. Final current-key validation is in
+`private/original-result-reuse-20261017/final/validation.json`; exact commands,
+wall/generation/comparison times, reports and immutable audits are alongside it.
+The initial complete pilot/control pairs remain in the parent directory. Timing
+includes guards and process overhead; scheduling was not controlled. These are
+bounded measured savings, not a project-wide speedup or game performance claim.
+
+The first malformed-entry test expected the wrong exception class and was repaired.
+Review also fixed inherited origin cache labels in strict replay and checked the
+interpreter's actual hash-randomization flag. No original/native algorithm mismatch
+was found. Final Python checks take 2.454s; normal/sanitizer CTests take 0.96s/5.27s.
+Manual review/repair time was not separately measured. Full expensive matrices
+were not all repopulated for tooling; the first miss still pays original-generation
+cost. Original/gameplay fidelity limits and the next Process integration remain
+as recorded below. Only Apple Silicon macOS was exercised. No workers, Windows
+operations, downloads, runtime dependencies, original data/code shipping or push.
+
+## Retained gameplay checkpoint — complete ordinary Advance with terminal Cell handling
 
 The playable baseline remains two commandable Rhinos in `--owned-demo`, using
 ordinary Advance0/2/7. A **separate unwired complete Advance entry** now joins

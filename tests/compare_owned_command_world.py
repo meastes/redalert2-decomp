@@ -11,6 +11,7 @@ import subprocess
 import time
 import compare_owned_unit_processes as processes
 import compare_owned_unit_world as owned
+from original_results import OriginalResults
 from compare_original import PATCHED_EXPECTED, write_report
 from owned_process_events import native as native_events
 from presentation_evidence import ROOT, private_path, hash_file, check_replay_destination
@@ -88,7 +89,7 @@ def generate(args, progress):
 
 
 def main():
-    args = owned.shared.arguments()
+    args = owned.shared.arguments(original_cache=True)
     if args.native == ROOT/'build/native/shared-ground-world-vectors':
         args.native = ROOT/'build/owned-command-world/owned-command-world-vectors'
     if args.output == ROOT/'private/unit-draw-1006/shared-ground-world-v1':
@@ -96,12 +97,13 @@ def main():
     start = time.monotonic()
     current = identities(args)
     runner = hash_file(args.native)
+    reuse = OriginalResults(args, current, __file__)
     if args.expectations:
         source = private_path(args.expectations,args.exe)
         receipt = source.parent/'report.json'
         fingerprint = hash_file(source)
         envelope = json.loads(source.read_text())
-        validate(envelope,json.loads(receipt.read_text()),fingerprint,current)
+        reuse.validate(validate,envelope,json.loads(receipt.read_text()),fingerprint,current)
         report = private_path(args.report or source.parent/'replay.json',args.exe)
         check_replay_destination(report,source,receipt)
         commands, expected, labels = [envelope[key] for key in ('commands','expected','labels')]
@@ -145,6 +147,7 @@ def main():
         'original_instructions_executed': not bool(args.expectations), 'original_instructions_modified': False,
         'original_generation_seconds': generation, 'native_comparison_seconds': comparison,
         'elapsed_seconds': time.monotonic()-start}
+    reuse.annotate(result)
     if not args.expectations:
         source = dest/'expected.json'
         write_report(args.exe,source,{'executable_sha256': PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
@@ -152,6 +155,7 @@ def main():
         fingerprint = hash_file(source)
     result['expectations_sha256'] = fingerprint
     write_report(args.exe,report,result)
+    reuse.finish(source, report, validate)
     print(f'{len(commands)} owned command world results / {metadata["draws"]} complete draws: PASS ({result["evidence_mode"]})')
 
 

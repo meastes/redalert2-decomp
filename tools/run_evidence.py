@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Run an existing evidence driver with guarded invocation-local inspection reuse.
+"""Run an evidence driver with guarded inspection reuse and an immutable audit.
 
 Requires explicit executable and native runner paths. The driver's own original,
 receipt and replay validation stays intact. --uncached provides the same identity
 guards and audit without inspection reuse, for end-to-end comparison.
+Reviewed drivers can separately opt into --original-cache after the driver name.
 """
 import argparse
 import hashlib
@@ -108,8 +109,10 @@ def main():
     finally:
         record = {'passed': passed, 'error': error, 'driver': str(driver),
                   'arguments': args.arguments, 'identities': before,
-                  'inspection_reuse': not args.uncached, 'invocation_local_only': True,
-                  'original_execution_or_result_cache': False, 'cache': reuse.stats,
+                  'inspection_reuse': not args.uncached, 'inspection_invocation_local_only': True,
+                  'invocation_local_only': option(args.arguments, '--original-cache') is None,
+                  'original_execution_or_result_cache': option(args.arguments, '--original-cache') is not None,
+                  'cache': reuse.stats,
                   'elapsed_seconds': time.monotonic() - start,
                   'driver_report': str(report),
                   'driver_report_sha256': hash_file(report) if report.is_file() else None}

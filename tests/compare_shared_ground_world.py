@@ -7,6 +7,7 @@ import compare_moving_unit_world as moving
 import compare_ground_unit_world as ground
 import compare_prepared_foot_depth as prepared
 import compare_resident_map_floor as floor
+from original_results import OriginalResults, add_arguments as add_original_arguments
 from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_shared_ground_world import verify
@@ -117,20 +118,22 @@ def generate(a,pilot=False):
   'initial_actor_Drive_pose_turret_type_House_camera_planes_heap_supplied':True,
   'Process_membership_live_owned_map_runtime_and_frame_excluded':True,'runtime_unwired':True,'pilot':pilot}
 
-def arguments():
+def arguments(original_cache=False):
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--exe',type=Path,required=True);p.add_argument('--native',type=Path,default=ROOT/'build/native/shared-ground-world-vectors')
  p.add_argument('--rules',type=Path,default=ROOT/'private/migration/supplied-ra2-1006/scenery/assets/rules.ini')
  for kind,name in (('raster','raster-data.bin'),('render','render-data.bin'),('geometry','ramp-geometry-data.bin'),('direction','direction-data.bin'),('pose','ramp-pose-data.bin')):p.add_argument('--'+kind+'-data',type=Path,default=ROOT/'private/derived/ra2-1006'/name)
  p.add_argument('--assets',type=Path,default=ROOT/'private/migration/supplied-ra2-1006/raster/assets');p.add_argument('--palette',type=Path,default=ROOT/'private/migration/supplied-ra2-1006/staging/assets/temperat.pal');p.add_argument('--poses',type=Path,default=ROOT/'private/unit-draw-1006/barrel-v1/expected.json')
  for kind,name in (('terrain','resident-map-v6/expected.json'),('overlay','overlay-reader-owned-v1.json'),('parent','resident-finalization-v1/expected.json'),('floor','resident-floor-v1/expected.json'),('depth','prepared-foot-depth-v1/expected.json'),('input','ground-unit-world-v1/expected.json')):p.add_argument('--'+kind+'-fixture',type=Path,default=ROOT/'private/map-depth-1006'/name)
  p.add_argument('--output',type=Path,default=ROOT/'private/unit-draw-1006/shared-ground-world-v1');p.add_argument('--expectations',type=Path);p.add_argument('--report',type=Path);p.add_argument('--pilot',action='store_true')
+ if original_cache:add_original_arguments(p)
  return p.parse_args()
 def native_args(a):return [str(a.native),str(a.raster_data),str(a.render_data),str(a.assets),str(a.palette),str(a.geometry_data),str(a.direction_data),str(a.pose_data)]
 
 def main():
- a=arguments();start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ a=arguments(original_cache=True);start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ reuse = OriginalResults(a, current, __file__)
  if a.expectations:
-  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());validate(e,json.loads(receipt.read_text()),fingerprint,current)
+  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());reuse.validate(validate,e,json.loads(receipt.read_text()),fingerprint,current)
   report=private_path(a.report or source.parent/'replay.json',a.exe);check_replay_destination(report,source,receipt);commands,expected,labels=[e[k] for k in ('commands','expected','labels')];metadata=e['evidence'];generation=0
  else:
   dest=private_path(a.output,a.exe)
@@ -148,7 +151,8 @@ def main():
  result={**metadata,'identities':current,'native_sha256':runner,'cases':len(commands),'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
   'evidence_mode':'cached-original-replay' if a.expectations else 'fresh-original','original_instructions_executed':not bool(a.expectations),'original_instructions_modified':False,
   'native_comparison_seconds':elapsed,'original_generation_seconds':generation,'elapsed_seconds':time.monotonic()-start}
+ reuse.annotate(result)
  if not a.expectations:
   source=dest/'expected.json';write_report(a.exe,source,{'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006','commands':commands,'expected':expected,'labels':labels,'evidence':result});fingerprint=hash_file(source)
- result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);print(f'{len(commands):,} shared ground world results / {metadata["draws"]:,} complete draws: PASS ({result["evidence_mode"]})')
+ result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);reuse.finish(source,report,validate);print(f'{len(commands):,} shared ground world results / {metadata["draws"]:,} complete draws: PASS ({result["evidence_mode"]})')
 if __name__=='__main__':main()

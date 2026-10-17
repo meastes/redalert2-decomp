@@ -51,8 +51,10 @@ note for unrelated work.
 - Keep focused checks while developing and complete applicable verification at
   capability boundaries, including actual SDL input/drawing. Reuse eligible
   identity-checked expectations; do not silently relabel originals or bypass
-  source/runner/input/receipt guards. Fresh changed-source proofs and rebuilt
-  runner replays retain explicit identities. Do not rerun closed finalizers.
+  source/runner/input/receipt guards. Native-only changes may use the reviewed
+  whole-generation protocol in `docs/ORIGINAL_RESULT_REUSE.md`; changed original
+  dependencies require fresh originals. Keep current native and retained original
+  provenance explicit. Do not rerun closed finalizers.
 - Measure overhead before adding caching. Record elapsed/check/repair costs and
   unavailable measurements. Local verification is not independent acceptance.
   Build/run/test entry points: `./build.command`, `./run.command`, `./test.command`;
@@ -354,5 +356,9 @@ note for unrelated work.
 
 Optional guarded inspection reuse is documented in `docs/INSPECTION_REUSE.md`.
 Use `tools/run_evidence.py` with a new private audit and explicit binary/runner
-paths. Reuse only immutable inspections, retain uncached controls and all existing
-identity/receipt checks; never cache original execution or native results.
+paths. That helper reuses immutable inspections only. Separate opt-in whole-original
+generation reuse is documented in `docs/ORIGINAL_RESULT_REUSE.md` for eight reviewed
+drivers. Use `PYTHONHASHSEED=0`, Python `-B`, a new output/audit, and a private store;
+retain fresh-original controls and exact provenance/receipt guards. Do not import
+historical receipts or cache native execution/pass results. Native-produced original
+inputs remain unsupported by that protocol. Closed finalizers stay closed.

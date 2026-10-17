@@ -7,6 +7,7 @@ import pefile
 import compare_owned_command_world as command_world
 import compare_owned_unit_processes as processes
 import compare_owned_unit_world as owned
+from original_results import OriginalResults
 from compare_original import PATCHED_EXPECTED,write_report
 from owned_process_events import original as original_events,native as native_events
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
@@ -232,12 +233,13 @@ def generate(a,progress):
   'all_machine_stores_compared':False,'initial_records_padding_schedules_named_services_supplied':True,'runtime_unwired':True,'pilot':a.pilot}
 
 def main():
- a=owned.shared.arguments()
+ a=owned.shared.arguments(original_cache=True)
  if a.native==ROOT/'build/native/shared-ground-world-vectors':a.native=ROOT/'build/owned-advance-world/owned-advance-world-vectors'
  if a.output==ROOT/'private/unit-draw-1006/shared-ground-world-v1':a.output=ROOT/'private/unit-draw-1006/owned-advance-world-v1'
  start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ reuse = OriginalResults(a, current, __file__)
  if a.expectations:
-  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());validate(e,json.loads(receipt.read_text()),fingerprint,current)
+  source=private_path(a.expectations,a.exe);receipt=source.parent/'report.json';fingerprint=hash_file(source);e=json.loads(source.read_text());reuse.validate(validate,e,json.loads(receipt.read_text()),fingerprint,current)
   report=private_path(a.report or source.parent/'replay.json',a.exe);check_replay_destination(report,source,receipt)
   commands,expected,labels=[e[k] for k in ('commands','expected','labels')];metadata=e['evidence'];generation=0
  else:
@@ -256,8 +258,9 @@ def main():
  result={**metadata,**counts,'identities':current,'native_sha256':runner,'cases':len(commands),'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
   'evidence_mode':'cached-original-replay' if a.expectations else 'fresh-original','original_instructions_executed':not bool(a.expectations),'original_instructions_modified':False,
   'original_generation_seconds':generation,'native_comparison_seconds':elapsed,'elapsed_seconds':time.monotonic()-start}
+ reuse.annotate(result)
  if not a.expectations:
   source=dest/'expected.json';write_report(a.exe,source,{'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006','commands':commands,'expected':expected,'labels':labels,'evidence':result});fingerprint=hash_file(source)
- result['expectations_sha256']=fingerprint;write_report(a.exe,report,result)
+ result['expectations_sha256']=fingerprint;write_report(a.exe,report,result);reuse.finish(source,report,validate)
  print(f'{len(commands)} owned Advance world results / {sum(metadata["process_counts"].values())} original Process calls / {metadata["draws"]} complete draws: PASS ({result["evidence_mode"]})')
 if __name__=='__main__':main()
