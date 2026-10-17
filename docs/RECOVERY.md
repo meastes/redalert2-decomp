@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Complete Process over prepared Scatter owners](BORROWED_PROCESS_SCATTER_1006.md)
+now carries the same actual admission/motion/target/mission/map owners through
+Advance and Process, with address checks before queries and immediate fallback
+association forwarding. Value and borrowed entries share the existing kernels.
+This is an unwired internal checkpoint; original Process1/interleaved drawing,
+production preview isolation and actual SDL displacement remain open. Runtime
+Scatter/6 stays refused. Current evidence and costs belong in HANDOFF.
+
 [Cell/Unit Scatter over prepared owners](BORROWED_CELL_SCATTER_1006.md) uses the
 single existing Cell/Unit/nearby composition with live Drive/target/admission
 references and immediate fallback associations. The 170-sequence proof remains

@@ -5,10 +5,11 @@
 namespace ra2 {
 // Complete ordinary Advance with the actual target/coordinate/clear/return tree.
 // Mission effects remain named supplied services; Process/runtime remain separate.
+template<class Admission,class Motion>
 inline bool advanceWithTerminalScatter(int mover,int speed,double percentage,
     bool suppressSpeed,const GroundDriveAdvanceServices& services,
     const GroundDriveAdvanceAdmissionServices& admission,int heightDivisor,
-    std::uint32_t& scratch,CellUnitScatterView world,const CellUnitScatterInputs& input,
+    std::uint32_t& scratch,BasicCellUnitScatterView<Admission,Motion> world,const CellUnitScatterInputs& input,
     CellNearbySearchInputs nearby,AdvanceTerminalFlags flags,
     AdvanceTerminalServices effects,const GroundStateStore& actorStore={},
     const ScatterWorldTrace& trace={},const NearbyLocationMapTrace& nearbyTrace={},

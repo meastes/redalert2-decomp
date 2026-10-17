@@ -13,11 +13,12 @@ struct ProcessOrdinaryProfile {
 };
 // Separate complete Process composition; no runtime adoption. Every child borrows
 // this same explicit actor/Drive/map/floor. Binding makes no world queries.
+template<class Admission,class Motion>
 inline bool processWithTerminalScatter(int mover,int speed,int timerPadding,int heightDivisor,
     const GroundDriveProcessServices& services,const GroundDriveAdvanceAdmissionServices& admission,
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
     const GroundDriveResidentRetry& retry,const GroundDriveMovingWaitServices& waiting,
-    std::uint32_t& scratch,CellUnitScatterView world,const CellUnitScatterInputs& input,
+    std::uint32_t& scratch,BasicCellUnitScatterView<Admission,Motion> world,const CellUnitScatterInputs& input,
     CellNearbySearchInputs nearby,AdvanceTerminalFlags flags,AdvanceTerminalServices effects,
     ProcessDriveFlags driveFlags,const ProcessOrdinaryProfile& profile,const GroundStateStore& actorStore={},
     const GroundStateStore& rampStore={},const ScatterWorldTrace& trace={},
@@ -30,8 +31,23 @@ inline bool processWithTerminalScatter(int mover,int speed,int timerPadding,int 
     if(gateActor.animation18||gateActor.animation19||view.profile.disabled1bc||view.profile.disabled1c0||
        view.profile.field5c0!=-1||view.profile.field3fc>0||view.profile.timer58c!=-1||view.profile.timer594)
         throw std::invalid_argument("Process preparation requires ordinary unblocked animation/command profile");
-    if(std::size_t(mover)>=world.shortTrack.size()||&driveFlags.shortTrack60!=&world.shortTrack[mover]||driveFlags.shortTrack60)
+    const std::uint8_t* shortTrack=nullptr;
+    if constexpr(requires {world.admission.gates.forwardAssignedFallback;}){
+        if(world.liveMotion && world.liveMotion->actors.contains(mover) && world.shortTrack.empty())
+            shortTrack=&world.liveMotion->actors.at(mover).shortTrack;
+    }else if(std::size_t(mover)<world.shortTrack.size())shortTrack=&world.shortTrack[mover];
+    if(&driveFlags.shortTrack60!=shortTrack||driveFlags.shortTrack60)
         throw std::invalid_argument("Process requires actual borrowed ordinary Drive flag owner");
+    if constexpr(requires {world.admission.gates.forwardAssignedFallback;}){
+        const auto& m=world.liveMotion->actors.at(mover);
+        if(world.liveMotion->data!=&input.driveData||!world.eligibility5a0.empty()||
+           &m.position!=&d.movement.actor.position||&m.destination!=&d.destination||
+           &m.head!=&d.movement.head||&m.body!=&d.movement.body||&m.queueHead!=&d.route[0]||
+           &m.track!=&d.movement.track||&m.index!=&d.movement.index||
+           &m.eligibility5a0!=&d.movement.reached5a0||
+           &world.admission.objects.at(mover).target494!=&a.target494)
+            throw std::invalid_argument("Process requires actual prepared Drive and target owners");
+    }
     if(&v.mission!=&gateActor.mission)
         throw std::invalid_argument("Process split mission owner");
     const auto event=[&](char group,char kind,std::int64_t x=0,std::int64_t y=0,std::int64_t z=0){if(trace)trace(group,kind,x,y,z);};

@@ -9,9 +9,10 @@ namespace ra2 {
 // Only Advance's result-6 dispatch block. The enclosing admission, placement,
 // index continuation and Process are not implemented by this entry. The caller
 // supplies the retained stack word and the separately initialized height divisor.
+template<class Admission,class Motion>
 inline void scatterAdvanceCellOnMap(const Coord& candidate,const Coord& actorLocation,
     const Coord& head,int heightDivisor,std::uint32_t& retainedScratch,
-    CellUnitScatterView v,const CellUnitScatterInputs& input,
+    BasicCellUnitScatterView<Admission,Motion> v,const CellUnitScatterInputs& input,
     CellNearbySearchInputs nearby,const ScatterWorldTrace& trace={},
     const NearbyLocationMapTrace& nearbyTrace={}) {
     if(v.units.empty()||!v.units[0]||heightDivisor<=0||
@@ -22,6 +23,11 @@ inline void scatterAdvanceCellOnMap(const Coord& candidate,const Coord& actorLoc
         if(trace)trace('g',k,a,b,c);
     };
     MapFloorHeightWorld map{first.slots,&first.fallback,[&](MapInputPosition p){
+        if constexpr(requires {v.admission.gates.forwardAssignedFallback;}){
+            if(!v.admission.gates.forwardAssignedFallback)
+                throw std::invalid_argument("Advance Scatter requires prepared fallback associations");
+            v.admission.gates.forwardAssignedFallback({p.x,p.y});
+        }
         if(trace)trace('w','W',std::uint32_t(std::uint16_t(p.x))|
             (std::uint32_t(std::uint16_t(p.y))<<16),0,0);
     }};
