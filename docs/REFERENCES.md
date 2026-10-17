@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Zero-point Unit Scatter](UNIT_NEARBY_SCATTER_1006.md) follows the exact base Unit
+7072D0 -> 5502E0 arguments and actual Cell destination children. Existing recovered
+portable algorithms are composed; no new upstream source/header/generated/lifted
+output, table or dependency is incorporated. Initial associations and named atomic/
+padding boundaries remain supplied. YR/recomp names establish no base behavior.
+
 [Nearby search on shared Cells](NEARBY_LOCATION_MAP_1006.md) follows exact base
 5502E0 and its actual permission/admission/projection children, reusing recovered
 portable algorithms and field models. No new upstream code/header/generated/

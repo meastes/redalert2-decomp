@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+`UnitNearbyScatterWorld.hpp` binds the actual zero-point Unit caller to the shared
+nearby map search and destination effects. `UnitScatterWorld.hpp` holds the common
+composition once, with explicit borrowed type/search inputs; its legacy facade
+retains the zero-point refusal. The new entry shares actual map/fallback/permission
+records and adds no routes, movement, runtime binding or executable reads. See
+[UNIT_NEARBY_SCATTER_1006.md](UNIT_NEARBY_SCATTER_1006.md).
+
 `NearbyLocationMap.hpp` joins the generic `NearbyLocationPolicy.hpp` consumer to
 actual direct permission, rectangle/Cell admission and projection. It borrows one
 map/fallback plus live Cell/occupation/overlay/type/speed and geometry/frame fields.

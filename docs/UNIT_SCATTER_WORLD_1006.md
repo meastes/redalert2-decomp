@@ -1,5 +1,9 @@
 # Unit Scatter with actual world queries and Cell destinations
 
+The later [zero-point Unit caller join](UNIT_NEARBY_SCATTER_1006.md) binds actual
+nearby search through the shared Scatter composition. This note and the legacy
+nonzero facade retain their earlier profile and zero-point refusal.
+
 Current optional-motion/view and reusable-harness refresh is
 `unit-scatter-world-v5`: all 477 commands, labels and outputs remain identical to
 v1, with all three replays. The later
