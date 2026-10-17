@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Idle Process target handling](GROUND_DRIVE_IDLE_TARGET_1006.md) follows exact
+base4A0770 and actual kind/actor Cell/null destination children. Direct Cell words
+and raw mission5 are verified on the supplied base binary, not
+inferred from YR/recomp names. Existing readable algorithms are reused. No new
+upstream code/header/generated/lifted output, data or dependency is incorporated.
+Mission414 effects, heap disposal and initial associations remain supplied.
+
 [Complete Advance terminal joining](ADVANCE_TERMINAL_SCATTER_1006.md) follows the
 exact base4A1000 caller and4A2166 continuation in one original guest. Existing
 readable movement and terminal algorithms are composed with actual coordinate/

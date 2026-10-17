@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Idle target handling](GROUND_DRIVE_IDLE_TARGET_1006.md) now matches 477 scenarios/
+886 original interior executions, including actual null destination children,
+conditional direct Cell words and raw mission5/XYZ predicates. Normal/sanitizer
+replays and a second fresh uncached generation pass. Entry context/initial records,
+mission414 effects and heap disposal remain supplied; complete Process/world/
+preview/SDL integration stays open. The following checkpoints retain their scopes.
+
 [Whole-original-generation reuse](ORIGINAL_RESULT_REUSE.md) now separates original
 provenance from current native implementation identity for eight reviewed drivers.
 Every hit still executes/compares the current native runner and preserves the

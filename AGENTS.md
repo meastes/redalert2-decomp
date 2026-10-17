@@ -62,6 +62,16 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/GROUND_DRIVE_IDLE_TARGET_1006.md`. The separate inactive-track
+  Process interior precedes rotation: actual actor signed /256/word truncation
+  compares direct target Cell words, with conditional Y read. Preserve raw
+  mission5/full XYZ equality, vector count zero versus any nonzero, actual null
+  Unit/Foot/Drive destination and ordered490/494 clears before supplied414.
+  This caller ignores414 AL and returns false on either match; continuation is
+  not a Process return. Complete Process/Advance/world/preview/SDL joins remain
+  open. Current proof/replays and unchanged baseline are in HANDOFF. Reuse the
+  single Process/preparation kernel; keep runtime guards. No workers/runtime reads.
+
 - Read `docs/ADVANCE_TERMINAL_SCATTER_1006.md`. A separate complete ordinary
   Advance now joins result-bearing terminal Cell handling through the single
   movement kernel after actual placement/head/track/index stores. It borrows
