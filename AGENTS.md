@@ -60,6 +60,16 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/ADVANCE_ADMISSION_1006.md`. A separate unwired adapter reuses the
+  complete Advance kernel with actual0/2/7 admission. Result7 takes the unsigned
+  default continuation; result6 enters different resident effects. Preserve
+  repeated current-Cell queries, signed divide before word truncation, immediate
+  fallback identity and placement/admission/index order. Advance-only proof is
+  not Process proof. Complete Process/shared-world/preview/drawing and SDL joins
+  still precede widening the live runtime's Advance7 guard. Keep all other
+  unsupported results and current playable two-tank acceptance intact.
+
+
 - Read `docs/OWNED_TERRAIN_RUNTIME_1006.md`. The opt-in `--owned-demo` now owns
   one stable world, explicit tick/pause/status and immutable clearance; no dummy
   Simulation or mirrored Drive. `OwnedSdlApp` dispatches before legacy Simulation

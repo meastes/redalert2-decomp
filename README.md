@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Advance admission recovery](docs/ADVANCE_ADMISSION_1006.md) now verifies the separate result7 default
+continuation through complete original Advance. The adapter remains unwired;
+Process and the two-tank runtime retain their guards pending caller/world/SDL
+verification. The opening handoff records current evidence and limitations.
+
 Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
 compiler-toolchain limits, a partial inventory and measured verification overhead.
