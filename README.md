@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Zero-point Unit Scatter](docs/UNIT_NEARBY_SCATTER_1006.md) now joins the actual
+nearby search and Cell destination effects on shared actor/Drive/map/fallback
+records. It preserves the borrowed type speed, signed source/alternate bytes and
+frame selection without RNG or mission2 queuing. The separate entry stays unwired;
+Cell dispatch/Advance6/Process/owned-world/full-preview/drawing/SDL joins remain
+open. Current proof totals and limits are in the [handoff](docs/HANDOFF.md).
+
 [Nearby destination search on shared Cells](docs/NEARBY_LOCATION_MAP_1006.md)
 now joins actual permission, rectangle/Cell admission and projection in 327 complete
 original searches. The standalone policy retains all 306 earlier outputs. This

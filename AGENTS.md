@@ -60,6 +60,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/UNIT_NEARBY_SCATTER_1006.md`. Separate unwired zero-point Unit caller
+  now joins actual nearby map search and Cell destinations. Borrow type+5A4; keep
+  signed source /256 then word truncation, retained alternate upper Y bytes, a
+  separate zero target, frame selection with no RNG/sqrt/mission2 queuing, shared
+  map/fallback and all destination/reference/queue/floor effects. The legacy
+  nonzero facade retains its zero-point refusal. Initial records/associations and
+  atomic/padding boundaries stay supplied. Current proofs/replays and inventory
+  are in HANDOFF. Actual zero-point Cell dispatch/Advance6/Process/owned world/
+  full previews/warm drawing/SDL still precede runtime displacement. No workers
+  or runtime executable-read expansion.
+
 - Read `docs/NEARBY_LOCATION_MAP_1006.md`. The complete nearby parent now joins
   actual pointer permission/rectangle/Cell admission/projection/table sqrt on one
   borrowed map/fallback: 327 fresh searches, both replays and uncached control.

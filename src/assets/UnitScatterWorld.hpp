@@ -36,14 +36,17 @@ struct UnitScatterWorldView {
 struct UnsupportedUnitScatter : std::invalid_argument {
     explicit UnsupportedUnitScatter(const char* why):std::invalid_argument(why){}
 };
-// Unwired complete nonzero-point Scatter join. All reads/commands borrow the
+// Internal shared Scatter composition; the explicit search binding distinguishes
+// the legacy nonzero-point entry from the nearby-search caller join.
+// Unwired complete Scatter join. All reads/commands borrow the
 // same movement, mission, lifetime and Cell identities. Initial records and
 // world associations remain supplied; this neither finds routes nor advances.
-inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
+inline void scatterOrdinaryUnitOnMapWithSearch(UnitScatterWorldView v,const Coord& away,
     std::uint8_t ignoreMission,std::uint8_t ignoreDestination,const DirectionData& directions,
     OriginalRandomState& random,std::array<ScatterCellPoint,8> neighbors,int height,int tick,
     int destinationPadding,int destinationDelay,double stopScale,
-    const std::function<std::uint8_t(int,int)>& missionControl,const ScatterWorldTrace& trace={}){
+    const std::function<std::uint8_t(int,int)>& missionControl,const ScatterWorldTrace& trace,
+    const int& type5a4,const auto& nearbySearch){
     const auto event=[&](char group,char k,std::int64_t a=0,std::int64_t b=0,std::int64_t c=0){if(trace)trace(group,k,a,b,c);};
     if(v.slots.size()!=262144||v.admission.gates.slots.size()!=262144||
        &v.unit.mission!=&v.admission.gates.objects.at(v.mover).mission)
@@ -90,11 +93,11 @@ inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
         UnitDiscoveryActor& mission;Facing& body;Coord& position;
         const std::uint8_t& isTrain;const std::uint8_t& field5c8;
         std::uint8_t& field5b9;std::uint8_t& field599;std::uint8_t& bridge79;
-        const void*& destination494;bool& target228;int type5a4;
+        const void*& destination494;bool& target228;const int& type5a4;
     } actor{v.admission.gates.objects.at(v.mover).mission,v.unit.drive.movement.body,
         v.unit.drive.movement.actor.position,v.profile.isTrain,v.profile.field5c8,
         v.extra.field5b9,v.extra.field599,v.unit.drive.movement.actor.bridge79,
-        v.unit.actor.target494,v.extra.target228,1};
+        v.unit.actor.target494,v.extra.target228,type5a4};
     struct Lifetime {std::uint32_t& globalReferences;std::uint32_t& references;};
     struct Inputs {
         const DirectionData& directions;OriginalRandomState& random;Lifetime lifetime;
@@ -140,7 +143,9 @@ inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
         event('w','a',result);return result;
     };
     s.project=[&](Coord p){event('w','P',p.x,p.y,p.z);const auto q=scatterProjectedCell(p,words);event('w','p',q.x,q.y);return ScatterCellPoint{q.x,q.y};};
-    s.pathfinder=[](auto,auto,int,std::uint32_t)->ScatterCellPoint{throw UnsupportedUnitScatter("Zero-point original pathfinder unjoined");};
+    s.pathfinder=[&](auto source,auto close,int speed,std::uint32_t alternate){
+        return nearbySearch(source,close,speed,alternate,words);
+    };
     s.destination=[&](CellView& cell,std::uint8_t flag){
         event('w','S',binding(cell.input).id,flag);
         UnitDestinationServices destination;
@@ -159,4 +164,19 @@ inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
     };
     scatterUnit(actor,away,ignoreMission,ignoreDestination,inputs,s);
 }
+// Retained nonzero-point facade. Its supplied type value is never consumed by a
+// supported call: the zero-point search stays explicitly refused.
+inline void scatterOrdinaryUnitOnMap(UnitScatterWorldView v,const Coord& away,
+    std::uint8_t ignoreMission,std::uint8_t ignoreDestination,const DirectionData& directions,
+    OriginalRandomState& random,std::array<ScatterCellPoint,8> neighbors,int height,int tick,
+    int destinationPadding,int destinationDelay,double stopScale,
+    const std::function<std::uint8_t(int,int)>& missionControl,const ScatterWorldTrace& trace={}){
+    const int unusedType=1;
+    scatterOrdinaryUnitOnMapWithSearch(v,away,ignoreMission,ignoreDestination,directions,
+        random,neighbors,height,tick,destinationPadding,destinationDelay,stopScale,
+        missionControl,trace,unusedType,[](auto,auto,int,std::uint32_t,const auto&)->ScatterCellPoint{
+            throw UnsupportedUnitScatter("Zero-point original nearby search unjoined");
+        });
+}
+
 }

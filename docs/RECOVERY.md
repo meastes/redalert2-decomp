@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Zero-point Unit Scatter](UNIT_NEARBY_SCATTER_1006.md) now executes the complete
+original Unit caller through actual nearby search, permission, rectangle/Cell
+admission, projection and Cell destination effects on shared records. This caller
+selects by frame without RNG, sqrt or mission2 queuing. Fresh proof and all replays
+are recorded in HANDOFF; Cell dispatch/Advance6/Process/runtime joins remain open.
+
 [Nearby search on shared Cells](NEARBY_LOCATION_MAP_1006.md) verifies 327 complete
 original searches with actual permission, rectangle/Cell admission, projection
 and table square root, without decision shims. Four actual retained 24 exits and

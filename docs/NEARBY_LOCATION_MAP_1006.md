@@ -1,5 +1,10 @@
 # Nearby destination search on shared Cells
 
+The later [zero-point Unit caller join](UNIT_NEARBY_SCATTER_1006.md) executes this
+search and actual Cell destination effects. Its separate proof does not promote
+Cell dispatch, Advance6/Process or runtime displacement. This note retains the
+standalone search proof and its original boundary.
+
 `nearbyLocationOnMap` joins complete original nearby destination enumeration and
 selection to actual direct-Cell permission, rectangle/Cell admission, center
 projection and table square root. It borrows one map/slot/fallback owner and live
