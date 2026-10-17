@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Unit Scatter world queries and Cell destinations](UNIT_SCATTER_WORLD_1006.md)
+join the complete nonzero-point parent to actual coordinate/layer/floor/map,
+permission/level/stationary admission/projection and destination children:
+477 sequences / 708 Scatter calls plus 63 direct projections, with all three
+replays. Actual mission 7 retains queue word 0; signed-word projection wrap and
+ignored Z are separately checked. Fresh parent v2 preserves every earlier output. Initial
+records/associations remain supplied. Cell dispatch/Advance6/Process/owned-world/
+preview/drawing/SDL joins and all runtime guards remain open.
+
 [Foot coordinate layer](FOOT_LAYER_1006.md) joins both complete layer roots and
 actual coordinate/floor/map children in 2,296 sequences / 3,643 top-level layer
 calls, plus two sentinel initializers. Raw bridge returns, independent floors,

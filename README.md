@@ -1,5 +1,12 @@
 # Red Alert 2 native reconstruction
 
+[Unit Scatter world queries and Cell destinations](docs/UNIT_SCATTER_WORLD_1006.md)
+now match 477 sequences / 708 complete Scatter calls plus 63 direct projection calls,
+with normal/sanitizer/uncached replays. Actual mission 7 Cell destinations retain
+all 24 queue words. This separate unwired entry installs destinations without route
+search or later movement; Cell dispatch/Advance6/Process/world/preview/SDL joins
+remain open. The playable two-Rhino baseline and runtime guards stay unchanged.
+
 [Foot coordinate-layer recovery](docs/FOOT_LAYER_1006.md) now joins the actual
 coordinate/floor/map children in 2,296 sequences / 3,643 top-level original layer
 calls. This separate unwired dependency preserves raw bridge bytes and ordered

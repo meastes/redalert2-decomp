@@ -58,8 +58,9 @@ struct UnitScatterInputs {
 // Unit Scatter control policy, with explicit unjoined map/coordinate/layer/
 // admission/projection/pathfinder/destination services. Unwired; see recovery
 // note. Ordinary Drive's class id differs from the parent's excluded class.
-inline void scatterUnit(UnitScatterActor& a,const Coord& away,std::uint8_t ignoreMission,
-    std::uint8_t ignoreDestination,UnitScatterInputs& w,UnitScatterServices& s) {
+// Structural views may borrow these same fields; no actor/Drive copy is needed.
+inline void scatterUnit(auto& a,const Coord& away,std::uint8_t ignoreMission,
+    std::uint8_t ignoreDestination,auto& w,auto& s) {
     const auto event=[&](char c,std::int64_t x=0,std::int64_t y=0,std::int64_t z=0){if(s.trace)s.trace(c,x,y,z);};
     const auto mission=[&](){const int m=unitDiscoveryMission(a.mission);event('M',m);return m;};
     if(mission()==0||mission()==6||mission()==16)return;
@@ -69,7 +70,7 @@ inline void scatterUnit(UnitScatterActor& a,const Coord& away,std::uint8_t ignor
     ++w.lifetime.globalReferences;event('C',w.lifetime.globalReferences);
     ++w.lifetime.references;event('I',w.lifetime.references);
     struct Release {
-        UnitScatterDriveLifetime& state;
+        decltype(w.lifetime)& state;
         decltype(event)& observe;
         ~Release(){--state.globalReferences;observe('C',state.globalReferences);--state.references;observe('I',state.references);}
     } release{w.lifetime,event};
@@ -80,7 +81,7 @@ inline void scatterUnit(UnitScatterActor& a,const Coord& away,std::uint8_t ignor
     if(a.destination494&&!ignoreDestination)return;
     if(a.field5c8)return;
     const auto cellOf=[](Coord p){return ScatterCellPoint{std::int16_t(p.x/256),std::int16_t(p.y/256)};};
-    const auto lookup=[&](ScatterCellPoint p)->UnitScatterCell&{
+    const auto lookup=[&](ScatterCellPoint p)->auto&{
         if(!s.lookup)throw std::invalid_argument("Missing Scatter map lookup");return s.lookup(p);};
     const auto destination=[&](ScatterCellPoint p){
         auto& c=lookup(p);if(!s.destination)throw std::invalid_argument("Missing Scatter destination effects");s.destination(c,1);};

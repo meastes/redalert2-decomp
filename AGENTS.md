@@ -60,6 +60,22 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/UNIT_SCATTER_WORLD_1006.md`. A separate unwired nonzero-point Unit
+  Scatter now joins actual coordinates/layer/floors/map/permission/level/stationary
+  admission/projection and Cell destinations on shared logical identities. Borrow
+  actual movement/mission/target/lifetime; keep head+40 distinct from destination+34,
+  inline permission lookup distinct from query548070, repeated actor88 level
+  lookups, shared fallback/cache and scoped observer restoration. Mission 7 Cell
+  bit 0-clear skips queue word 0 clearing; preserve all 24 words. Projection ignores Z,
+  returns raw candidates and keeps signed-word wrap/repeated lookups. Current
+  477 sequences / 708 Scatter + 63 direct projection calls, replays and 180-record
+  inventory are in HANDOFF. Parent v2 freshly retains all v1 outputs. Initial
+  records/associations remain supplied; native admission projections are not the
+  production mutable world. Zero-point pathfinder, mission 16/active targets,
+  owned nonnull disposal and bridge commands stay refused. Actual Cell dispatch,
+  Advance6/Process/owned records/full previews/drawing/SDL still precede runtime
+  Scatter. Keep all guards. No workers or runtime executable-read expansion.
+
 - Read `docs/FOOT_LAYER_1006.md`. Separate unwired complete Object/Foot layer
   roots now join actual secondary/Object coordinates, independent map/Cell floors
   and conditional coordinate lookup. Borrow live actor/map state; preserve signed
@@ -68,9 +84,9 @@ note for unrelated work.
   shared fallback/lazy cache. Drive getter consumes head+40, NOT destination+34.
   Supplied associations/globals/template and diagnostic mutations are not startup
   or gameplay. Current 2,296 sequences / 3,643 layer calls plus two initializer calls,
-  v2 replays and 178-record inventory are in HANDOFF. Actual Scatter consumers/
-  destination mission7/16/pathfinder, Cell dispatch, Advance6/Process/world/preview/
-  drawing/SDL joins remain open. Keep runtime guards. No workers/runtime reads.
+  v2 replays and then-178-record inventory are retained in HANDOFF. The later
+  Scatter world entry above consumes this dependency; its remaining caller/world/
+  preview/drawing/SDL gates stay open. Keep runtime guards. No workers/runtime reads.
 
 - Read `docs/UNIT_DESTINATION_1006.md`. The separate unwired ordinary powered
   Cell/null Unit -> Foot -> Drive destination join executes actual center/floor/

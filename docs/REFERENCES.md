@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Unit Scatter world joining](UNIT_SCATTER_WORLD_1006.md) follows exact base caller
+associations and executes actual nested coordinate/layer/map/admission/projection/
+Cell destination code. Existing portable algorithms are reused; no new upstream
+code/header/generated/lifted output, extracted table or dependency is incorporated.
+The reference/license limits below remain. YR/recomp names do not establish base
+mission 7 behavior, and this isolated proof does not promote runtime Scatter.
+
 [Foot coordinate layer](FOOT_LAYER_1006.md) follows the exact base Unit slot+B8
 and original coordinate/floor/map children. Existing portable algorithms are
 reused; no new upstream source/header/generated/lifted output, extracted table

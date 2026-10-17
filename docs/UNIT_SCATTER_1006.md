@@ -1,5 +1,12 @@
 # Unit Scatter control policy
 
+The later [world/Cell destination join](UNIT_SCATTER_WORLD_1006.md) uses this same
+policy through structural borrowed views. Fresh parent proof
+`private/map-depth-1006/unit-scatter-v2/` retains every v1 command, label and output
+with normal/sanitizer/uncached replays. The world entry is a separate proof with
+actual children; the supplied-service scope of this original parent suite remains
+unchanged. Runtime Scatter/Advance6 stay refused.
+
 `scatterUnit` is an SDL-free, **unwired** recovery of the original Unit Scatter
 parent in the ordinary Drive profile. It joins actual mission/type eligibility,
 Facing, bearing, inclusive RNG, mission queuing and successful Drive interface
