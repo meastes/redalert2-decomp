@@ -1,3 +1,119 @@
+# Handoff — stable shared world and per-actor command ownership
+
+`OwnedUnitWorld.hpp` now owns one stable `TerrainUnitContext`, the exact two
+membership-bound Process records, `OwnedUnitProcesses`, shared immutable Drive/
+numeric owners and separate actor command/turret/wait records. There is no mirrored
+Drive or second map. Actor views retain actual references across Process/drawing;
+constructor association checks make no floor/fallback/Cell queries. Pointer moves
+retain callback addresses. [OWNED_COMMAND_WORLD_1006.md](OWNED_COMMAND_WORLD_1006.md)
+records the API, commands, evidence and limits.
+
+Clones reconstruct map/member/actor/Process bindings and copy logical warm state,
+selection, commands, both wait records and turrets. The owner's Process binding
+replaces copied named external effects with call-scoped services and retains an
+explicit immutable numeric lifetime. Required named services must be explicit;
+reentry is refused before queries and scoped effects are cleared after exceptions.
+A preview clones once and discards its operation. Only typed route/admission
+refusals become domain results; other faults propagate. Operations/schedules must
+act on the supplied clone, not capture live owners. This is a host ownership
+facility, not full command/route/renderer preview acceptance or original policy.
+
+The new canonical fresh distinct-address proof and normal/ASan/UBSan replays match
+**nine scenarios / 1,064 results / 896 original Process calls / 132 complete
+interleaved draws** through this owner: 16,511 selected ordered Process stores,
+5,855 logged queries, 480 decisions/supplied failed-route results and every
+Process return. Complete draws retain 1,056 selected caller stores, both actor
+snapshots, matrices/keys, shared caches/indexes/staging/pool, query hashes and world
+RGB565/depth/alpha outputs. This is not every original machine store. The original
+commands/labels/expected streams equal the earlier two-Process-v3 projection.
+
+Both actors retain actual first-preparation2, narrow Advance2, first/second
+stationary6, wait initialization and failed-route options1/2 coverage. Nonflat
+actor0 draws have four body/current-Cell lags, two positive/four negative heights;
+actor1 has two, one and two. The canonical runner additionally passes 54 association
+refusals, nine unknown-actor refusals, five warm-clone step pairs and two actual
+native Advance6/7 discarded-copy refusals. Result7 supplies a zero-speed shared
+type on an isolated copy. None executes the excluded original aftermath.
+
+Separate native ownership checks pass seven no-query constructor refusals, four
+missing-service refusals, exact/distinct actor references, independent command/
+turret/wait state, warm clone/reclone equality and map/floor/fallback/observer
+isolation, stable pointer moves, throwing-service cleanup and reentry refusal,
+preview result/fault isolation and numeric lifetime after source-owner destruction.
+`turnTurret`/`updateTurret` currently have native ownership evidence only. The
+canonical original stream supplies initial turrets; it does not execute these new
+command methods. Independent turret command/step proof remains a promotion gate.
+
+Current private evidence is `unit-draw-1006/owned-command-world-v1/`: fresh
+`report.json`/`expected.json`, normal and sanitizer replays and an uncached control.
+Audits, logs, new closing/commit state and the next seam note are under
+`unit-draw-1006/owned-command-world-candidate/`. The new dedicated CMake check
+project actually compiles/steps/draws through the owner; it does not execute the
+old owner and relabel its results. Root registration and legacy sources stay
+unchanged. The new checks are separate from `./test.command` until runtime adoption.
+Never rerun this or an older closed finalizer.
+
+The standard rebuild changed normal binary fingerprints despite unchanged
+sources. Build-setting/Debug/explicit-arm64 repair attempts remain documented in
+the private logs; no source or system tool selection changed during those builds.
+All 71 other native replay families now have new runner receipts. Decoder
+identities and the terrain driver's full-source enumeration require fresh proofs:
+`map-depth-1006/sweep-v10`, `map-preparation-v13`, `resident-map-v12` and
+`terrain-runtime-map-v29`, each with both replays and unchanged original output
+projections. The closing inventory is **152 records: 71 unchanged source/runner
+records, 79 refreshed records and two new owner records**. All earlier receipts
+remain intact. New proofs were not relabeled from old originals.
+
+**939 Python tests, 67 normal/66 sanitizer CTests, and one dedicated owner CTest
+in each build pass**, as does strict C++20 standalone-header/immovability checking.
+The rebuilt arm64 app is SHA256
+`5e641de6297084149bcecd0f2c954550a1623b1433aba26cd93203e3f94c3810`.
+Actual host resident/terrain SDL checks pass again: both actor drawings/registry,
+parked inspection/input isolation, occupied-target refusal, active-track stop,
+body/turret turns, empty movement, zero-speed refusal, crossing/ramp/cliff and
+preview isolation retain their bounded scopes. Current private frames were viewed
+after native lossless conversion. These injected SDL checks/frames are not original
+gameplay observations, OS-level pointer acceptance, independent review or full
+frame fidelity. No application source changed and Unit1 stays inspection-only.
+
+Fresh owner generation took 1018.520s; its native
+comparison took 0.326s; wrapper elapsed was
+1039.524s. The identity-equal inspection control takes
+12.508s with reuse / 302.092s
+uncached. These are verification costs during concurrent work, not gameplay
+performance or a project-wide speedup. The 71 relink replays took 41.543s in one
+bounded invocation-local inspection context; four fresh/replay refreshes took
+86.817s. Original execution/results and native comparisons were never cached.
+Earlier CMake/check-fixture/private-coordinator repairs and all build costs are
+not completely measured; no expectations or original exclusions were weakened.
+
+Both supplied engines retain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed
+and matches; no new transfer or Windows action was needed. Proprietary inputs,
+original results, candidates, environments and frames remain ignored. No worker,
+download/installation, source-install/disc/outpost2 write, system/Xcode/DRM change,
+publication or runtime executable-read expansion occurred. Only Apple Silicon
+macOS is tested. Local verification is not independent acceptance. Base RA2 and
+Yuri's Revenge remain incomplete; the full reconstruction goal stays active.
+
+Try `./build.command`, `./test.command`, `./run.command --resident-demo`:
+one commandable mover and one inspection-only parked Unit. For the new unwired
+owner, follow the dedicated normal/sanitizer CMake and original/replay commands in
+[OWNED_COMMAND_WORLD_1006.md](OWNED_COMMAND_WORLD_1006.md). The owner is **not wired
+into the application**. Initial actor/type/House/visibility/heap/camera/planes,
+route/speed/padding and named services remain supplied. Direct routing, clearance,
+selection/picking, controls, target lifetime, layer order and scheduling are
+adapters. Next: independent turret command/step evidence on actual actors, then
+route/stop/body-turn/complete preview integration, selected-actor routing and actual
+SDL move/stop/body/turret/reset/interaction acceptance. **Do not enable Unit1
+commands yet.** Unsupported Advance6/7 aftermath, scatter, nonzero57A/sound and
+all earlier route exclusions remain refusals. Concrete seams are in ignored
+`owned-command-world-candidate/NEXT_TURRET_OWNER.md`.
+
+---
+
 # Handoff — explicit owned two-Process binding
 
 `OwnedUnitProcesses.hpp` is now a public assets/simulation-only binding of two
