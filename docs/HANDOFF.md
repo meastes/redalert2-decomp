@@ -1,5 +1,80 @@
 # Handoff — occupied-area encounter capability in progress
 
+The active capability remains the bounded **two-tank occupied-area encounter**:
+order one tank into the other's area, execute original nearby displacement,
+actually move both tanks and continue independent commands and complete draws
+through ordinary SDL controls. Rejected orders and full preview isolation are
+part of acceptance. This capability is **not yet playable**. The delivered
+runtime remains two commandable Rhinos with ordinary Advance0/2/7.
+
+Complete ordinary Process/Advance now consumes the actual prepared admission,
+motion, target, mission, Cell lists/occupation and map/floor owners through the
+same kernels as the retained value APIs. Process checks actual short-track,
+Drive and target addresses before queries; Advance forwards already-assigned
+fallback associations once before read-only observers. See
+[BORROWED_PROCESS_SCATTER_1006.md](BORROWED_PROCESS_SCATTER_1006.md).
+The entry remains separate/unwired and does not supply routes or movement.
+
+**332 scenarios /339 complete original Process calls** match both current native
+compositions, retaining every old Process command, label and output. The original
+executes 5,253 distinct instructions, all three Advance callers and both preparation
+sites' admissions 0/2/6/7, with 136 dispatches to each separately addressed actor.
+Normal and borrowed-sanitizer replays and a fresh inspection-uncached control pass.
+Canonical: `private/map-depth-1006/borrowed-process-scatter-v1/`.
+The sanitizer replay executes the borrowed sanitizer runner with the identity-pinned
+normal legacy comparison runner; it does not claim full sanitizer legacy Process
+coverage. Exact original Process root evidence remains actor0. Native 0 -> 1 -> 0
+ownership checks are not original Process1 or interleaved complete drawing.
+
+Three directly affected Advance families freshly retain **all 625 prior scenarios**:
+160 isolated result6 block calls and 507 complete Advance calls. Their current
+normal/sanitizer replays pass. No prior commands, labels or outputs change.
+
+All 205 pinned historical receipt/closure hashes remain identical. This is not a
+current full refresh of the old 204-record inventory. Closed finalizers were not
+rerun. Current validation, direct-family commands/costs and historical pins:
+`private/borrowed-process-candidate-20261017/`. Four new Process invocation audits
+are `private/borrowed-process-scatter-{full,control,normal,sanitize}-20261017.audit.json`.
+Local verification is not independent acceptance.
+
+**1,149 Python tests, 67 normal/66 sanitizer root CTests, both standalone CTests
+in each mode and `./test.command` pass.** Nineteen new native ownership/fallback/
+refusal assertions pass in both modes; legacy guards pass too. The rebuilt app
+hash is unchanged from the retained 1,573-frame SDL input/drawing baseline. Its
+trace and inspected arrival PNG hashes are unchanged. There is no new SDL run
+or displacement acceptance, and no original-frame fidelity claim.
+
+Fresh guarded wall/original generation/dual-native comparison is
+259.211s/233.330s/8.074s. Normal and borrowed-sanitizer replays take 32.126s/40.626s
+with no original instructions executed. Fresh uncached control is 264.789s guarded,
+240.128s original generation. The three-family build/fresh/replay sum is 637.871s,
+including 536.985s reported original generation. These bounded costs overlap other
+checks and are not total task wall or game-performance measurements. Root build
+and manual review/repair time are unmeasured. Final read-only receipt/source
+aggregation takes 57.758s without original execution. Early CMake/reference-owner compile
+failures and the earlier 20-scenario pilot remain private and immutable; no
+original/native mismatch was found. The new driver does not opt into whole-
+generation caching. Existing reviewed v2 cache/identity guards stay unchanged.
+
+Next establish genuine original Process0 -> Process1 -> interleaved complete draws
+-> later Process, adopt the production owned composition, then full discarded
+previews and warm renderer values/associations/backing-storage isolation and
+actual SDL displacement. `OwnedUnitProcesses::refresh` still copies the old
+admission projection. `OwnedUnitOrders::finishTick` clears an idle destination
+with an empty queue, so Scatter needs an explicit bounded positive-route phase
+before finalization. Keep that phase supplied, outside recovered roots; it is
+not original pathfinding. Clone Cell/actor targets must be rebound and host
+navigation/turret state must follow the actual actor. Runtime Scatter/6 stays
+refused; destination assignment is not movement.
+
+Build/run/test: `./build.command`, `./run.command --owned-demo`, `./test.command`.
+The new subsystem note gives standalone and exact-original/replay commands.
+Only Apple Silicon macOS is tested. Base RA2, YR and the whole-game goal remain
+incomplete/active. No workers, Windows actions/transfers, downloads, publication,
+runtime executable-read expansion or system/Xcode/DRM changes.
+
+## Previous checkpoint — borrowed Cell and Unit Scatter
+
 The active capability is a bounded **two-tank occupied-area encounter**: order
 one tank into the other's area, execute the original nearby-displacement decision,
 actually move both tanks, and continue independent commands and complete draws

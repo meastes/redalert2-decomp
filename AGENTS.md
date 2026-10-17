@@ -65,6 +65,17 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/BORROWED_PROCESS_SCATTER_1006.md`. Complete ordinary Process/Advance
+  can now borrow actual prepared Cell/Unit/nearby admission, motion and target
+  owners through the same kernels. Short-track, Drive and target addresses are
+  checked before queries; actual map fallback stores forward associations once
+  before read-only observers. The new entry remains unwired. Exact original
+  Process coverage is actor0; native actor1 checks are not original Process1.
+  Genuine Process0 -> Process1 -> interleaved full draws -> later Process,
+  production owned composition/full discarded previews/warm storage isolation
+  and SDL displacement still precede runtime Scatter/6. Positive routing after
+  Scatter remains a supplied adapter. Current receipts/costs are in HANDOFF.
+
 - The active capability milestone is a bounded two-tank occupied-area encounter:
   original nearby-displacement decisions must lead to actual movement, then both
   actors must continue independent commands/state and complete drawing through

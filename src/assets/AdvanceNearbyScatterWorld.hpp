@@ -11,10 +11,11 @@ namespace ra2 {
 // must borrow this same actor/map. Process, production ownership and runtime
 // adoption are deliberately separate. Only the incoming scratch high word is
 // supplied: Advance itself produces the low word before committed movement.
+template<class Admission,class Motion>
 inline bool advanceNearbyScatterWorld(int mover, int speed, double percentage,
     bool suppressSpeed, const GroundDriveAdvanceServices& services,
     const GroundDriveAdvanceAdmissionServices& admission, int heightDivisor,
-    std::uint32_t& scratch, CellUnitScatterView world,
+    std::uint32_t& scratch, BasicCellUnitScatterView<Admission,Motion> world,
     const CellUnitScatterInputs& input, CellNearbySearchInputs nearby,
     const GroundStateStore& actorStore, const ScatterWorldTrace& trace,
     const NearbyLocationMapTrace& nearbyTrace,
@@ -74,10 +75,11 @@ inline bool advanceNearbyScatterWorld(int mover, int speed, double percentage,
     return false;
 }
 // Legacy scope and its entered nonnull-target refusal stay explicit.
+template<class Admission,class Motion>
 inline void advanceWithNearbyScatter(int mover,int speed,double percentage,
     bool suppressSpeed,const GroundDriveAdvanceServices& services,
     const GroundDriveAdvanceAdmissionServices& admission,int heightDivisor,
-    std::uint32_t& scratch,CellUnitScatterView world,const CellUnitScatterInputs& input,
+    std::uint32_t& scratch,BasicCellUnitScatterView<Admission,Motion> world,const CellUnitScatterInputs& input,
     CellNearbySearchInputs nearby,const GroundStateStore& actorStore={},
     const ScatterWorldTrace& trace={},const NearbyLocationMapTrace& nearbyTrace={}) {
     (void)advanceNearbyScatterWorld(mover,speed,percentage,suppressSpeed,services,admission,

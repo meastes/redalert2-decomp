@@ -1,5 +1,8 @@
 #define RA2_ADVANCE_TERMINAL
 #include "assets/ProcessTerminalScatterWorld.hpp"
+#ifdef RA2_BORROWED_PROCESS
+#include "borrowed_cell_scatter_fixture.hpp"
+#endif
 #include "sim/UnitNextCell.hpp"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/AdvanceNearbyScatterWorld.hpp"
@@ -283,17 +286,45 @@ int main(int argc,char** argv){try{
         drive.instancePercentage=std::bit_cast<double>(processPercentage);a.timer530=processRetryTimer;a.timer558=processWaitTimer;drive.movement.reached5a1=processWaitFlag;
         drive.retryStart=771;drive.retryPadding=772;drive.retryRemaining=773;
         MapFloorHeightState floor;floor.planes[0].x=1.;std::array<TerrainCellPoint,128> pool;pool.fill({poolx,pooly});
+        const auto event=[](auto... v){((std::cout<<v<<' '),...);};
 
-        std::vector<UnitScatterWorldView> worlds;worlds.reserve(5);std::array<UnitScatterWorldView*,5> views;
-        for(int i=0;i<5;++i){
+#ifdef RA2_BORROWED_PROCESS
+        test::BorrowedCellScatterFixture fixture(admission,actors,drives,eligibility,shortTracks,
+            cells,bindings,floor,*data,[&](double n){return tableSqrt(render,n);});
+        {
+        auto& admission=fixture.admission->world();auto& slots=fixture.table;
+        const auto& bindings=fixture.cellBindings;
+        struct CellInputs {
+            std::array<MapCellAttributes,10>& values;
+            MapCellInput& operator[](std::size_t i)const{return values.at(i).input;}
+        } cells{fixture.attributes};
+        using View=BorrowedUnitScatterWorldView;
+        constexpr int actorCount=2;
+#else
+        using View=UnitScatterWorldView;
+        constexpr int actorCount=5;
+#endif
+        std::vector<View> worlds;worlds.reserve(actorCount);std::array<View*,actorCount> views;
+        for(int i=0;i<actorCount;++i){
+#ifdef RA2_BORROWED_PROCESS
+            UnitDestinationView unit{fixture.actors[i].destination,drives[i],admission.gates.objects.at(i).mission,global,references[i]};
+#else
             UnitDestinationView unit{actors[i],drives[i],admission.gates.objects.at(i).mission,global,references[i]};
+#endif
             worlds.push_back({unit,profiles[i],extras[i],admission,i,slots,cells[9],bindings,floor,floorHeight,layerHeight,shape,pool});views[i]=&worlds.back();
         }
-        const auto event=[](auto... v){((std::cout<<v<<' '),...);};ScatterWorldTrace trace=event;
+        ScatterWorldTrace trace=event;
+#ifdef RA2_BORROWED_PROCESS
+        BorrowedCellUnitScatterView world{admission,views,std::span(ranks).first<2>(),std::span(typeIds).first<2>(),
+            {},{},types,house194,rule,threshold,&fixture.admission->motion()};
+        auto& shortTrack=fixture.actors[0].shortTrack;
+#else
         CellUnitScatterView world{admission,views,ranks,typeIds,eligibility,shortTracks,types,house194,rule,threshold};
+        auto& shortTrack=shortTracks[0];
+#endif
         const auto cellId=[&](const MapCellInput& c){for(int i=0;i<10;++i)if(&c==&cells[i])return i;throw std::logic_error("Unknown nearby Cell");};
         int overlay=-1,frame=0;NearbyLocationPoint empty{};
-        std::function<NearbyAdmissionCell(const MapCellInput&)> bind=[&](const auto& c){const auto& ac=admission.cells[cellId(c)];return NearbyAdmissionCell{c,ac.occupation,ac.elevatedOccupation,overlay};};
+        std::function<NearbyAdmissionCell(const MapCellInput&)> bind=[&](const auto& c){const auto& ac=admission.cells.at(cellId(c));return NearbyAdmissionCell{c,ac.occupation,ac.elevatedOccupation,overlay};};
         NearbyAdmissionServices nearbyAdmission;nearbyAdmission.speedBits=nearbySpeeds;
         nearbyAdmission.trace=[&](char k,const auto& c,int a,int b,int d,int e,int f,int g,std::uint32_t h){if(k=='C')event('n',k,cellId(c),a,b,d,e,f,g,h);else event('n',k,a);};
         CellNearbySearchInputs nearby{speedTypes,dimension1,frame,empty,bind,nearbyAdmission};
@@ -303,8 +334,14 @@ int main(int argc,char** argv){try{
         };
         for(const auto& action:actions){
             scratch=entryScratch;
-            const Coord point{action[0],action[1],action[2]};admission.gates.tick=action[5];frame=action[5];std::size_t grows=0;
-            CellUnitScatterInputs input{*data,[&](double n){return tableSqrt(render,n);},random,neighbors,paddings,projectHeight,action[5],delay,0.30000001192092896,
+            const Coord point{action[0],action[1],action[2]};
+#ifdef RA2_BORROWED_PROCESS
+            fixture.shared.tick=action[5];
+#else
+            admission.gates.tick=action[5];
+#endif
+            frame=action[5];std::size_t grows=0;
+            CellUnitScatterInputs input{*data,[&](double n){return tableSqrt(render,n);},random,neighbors,std::span(paddings).first<actorCount>(),projectHeight,action[5],delay,0.30000001192092896,
                 [&](int,int off){return off==9?control9:control7;},[&](int){return growth[grows++%growth.size()];},[](int){}};
             if(point!=Coord{}||action[3]!=1||action[4]!=1)throw std::invalid_argument("Advance block requires its actual zero away/flags");
             (void)elevated;(void)cell;
@@ -313,7 +350,11 @@ int main(int argc,char** argv){try{
             event(stock.levelHeight,std::bit_cast<std::uint64_t>(stock.diagonalTilt),std::bit_cast<std::uint64_t>(stock.axisTilt),stock.quadrupleHeight);
             event("directions");for(int i=0;i<8;++i){const auto [x,y]=directionOffset(i);event(x*256,y*256);}
             const auto fallback=[&](MapInputPosition q){
+#ifdef RA2_BORROWED_PROCESS
+                admission.gates.forwardAssignedFallback({q.x,q.y});
+#else
                 cells[9].position=q;admission.gates.cells.at(9).point={q.x,q.y};
+#endif
                 event('w','W',std::uint32_t(std::uint16_t(q.x))|(std::uint32_t(std::uint16_t(q.y))<<16),0,0);
             };
             MapFloorHeightWorld map{slots,&cells[9],fallback};
@@ -334,14 +375,25 @@ int main(int argc,char** argv){try{
             admit.cell=[&](Coord q){return record(coordinate(q));};
             admit.wordCell=[&](std::int16_t x,std::int16_t y){return record(word(x,y));};
             const auto oldTrace=admission.trace;const auto oldGate=admission.gates.trace;const auto oldKind=admission.gates.kindResult;
-            admission.trace=[&](char k,int a,int b,int c){if(k=='L')event('w','L',a,b,0);else if(k=='F')fallback({std::int16_t(a),std::int16_t(b)});else event('a',k,a,b,c);};
+            admission.trace=[&](char k,int a,int b,int c){if(k=='L')event('w','L',a,b,0);else if(k=='F'){
+#ifdef RA2_BORROWED_PROCESS
+                event('w','W',std::uint32_t(std::uint16_t(a))|(std::uint32_t(std::uint16_t(b))<<16),0,0);
+#else
+                fallback({std::int16_t(a),std::int16_t(b)});
+#endif
+            }else event('a',k,a,b,c);};
             admission.gates.trace=[&](char k,int a){if(k!='K')event('a',k,a,0,0);};
             admission.gates.kindResult=[&](int id,int kind){event('a','K',id,kind,0);};
             admit.check=[&](const GroundDriveCell& c,int direction,int level){
                 const int id=cellId(*static_cast<const MapCellInput*>(c.identity));event('w','A',id,direction,level);
+#ifdef RA2_BORROWED_PROCESS
+                const int result=fixture.admission->admit(0,id,direction,level,-1,1);
+#else
                 UnitAdmissionMotionWorld motion;motion.data=data.get();motion.squareRoot=[&](double n){return tableSqrt(render,n);};
                 for(int i=0;i<5;++i){const auto& d=drives[i];motion.actors[i]={d.movement.actor.position,d.destination,d.movement.head,d.movement.body,d.movement.reached5a0,d.route[0],d.movement.track,d.movement.index,shortTracks[i]};admission.objects.at(i).target=actors[i].target494?-2:-1;}
-                const int result=movingUnitAdmission(0,id,direction,level,-1,1,admission,motion);event('w','a',result,0,0);return result;
+                const int result=movingUnitAdmission(0,id,direction,level,-1,1,admission,motion);
+#endif
+                event('w','a',result,0,0);return result;
             };
 #ifdef RA2_ADVANCE_TERMINAL
             const auto effect=[&](const auto& values){if(values[0]>=0){for(int i=0;i<3;++i)terminalFlags[i]=std::uint8_t(values[i]);event('t','E',values[0],values[1],values[2]);}};
@@ -355,7 +407,13 @@ int main(int argc,char** argv){try{
             processServices.cell=admit.cell;processServices.wordCell=admit.wordCell;
             processServices.liveCell=[&](const void* c){return record(*static_cast<const MapCellInput*>(c));};
             processServices.center=[&](const GroundDriveCell& c){event('p','T',c.x,c.y,0);return mapCellCenterHeight(floor,floorHeight,*static_cast<const MapCellInput*>(c.identity));};
-            processServices.markNext=[&](std::int16_t x,std::int16_t y){ordinaryUnitNextCell(0,{drive.movement.actor.position,drive.movement.actor.bridge79},{x,y},1,admission);};
+            processServices.markNext=[&](std::int16_t x,std::int16_t y){
+#ifdef RA2_BORROWED_PROCESS
+                fixture.admission->nextCell(0,{x,y},1);
+#else
+                ordinaryUnitNextCell(0,{drive.movement.actor.position,drive.movement.actor.bridge79},{x,y},1,admission);
+#endif
+            };
             processServices.markOccupation=[&](Coord q){event('p','E',q.x,q.y,q.z);};
             processServices.noRoute=[&]{event('p','B',0,0,0);event('p','J',0,0,0);};
             processServices.squareRoot=input.squareRoot;processServices.uphill=1.;processServices.downhill=1.2;
@@ -363,14 +421,14 @@ int main(int argc,char** argv){try{
             processServices.advance.notify=[&](int n){services.notify(n);effect(terminalNotify);};
             processWaiting.failedRoute=[&](int n){event('p','b',n,0,0);processServices.noRoute();};
             const bool returned=processWithTerminalScatter(0,speed,processPadding,stock.levelHeight,processServices,admit,
-                [&](std::int16_t x,std::int16_t y){return checkMovementGates(0,{x,y},admission.gates);},processRetry,processWaiting,
-                scratch,world,input,nearby,{terminalFlags[0],terminalFlags[1],terminalFlags[2]},effects,{shortTracks[0],processFlag61,processCurve64},{},
+                [&](std::int16_t x,std::int16_t y){return movement_gate_policy::checkMovementGates(0,{x,y},admission.gates);},processRetry,processWaiting,
+                scratch,world,input,nearby,{terminalFlags[0],terminalFlags[1],terminalFlags[2]},effects,{shortTrack,processFlag61,processCurve64},{},
                 [&](int off,int value){event('v','A',off,std::uint32_t(value),0);},
                 [&](int off,int value){event('p','R',off+4,std::uint32_t(value),0);},trace,nearbyTrace,
                 [&](char k,int a,int b,int c){event('t',k,a,b,c);});
             event("process-return",int(returned),int(terminalFlags[0]),int(terminalFlags[1]),int(terminalFlags[2]));
             if(drive.retryStart!=771||drive.retryPadding!=772||drive.retryRemaining!=773)throw std::runtime_error("Process consumed mirrored retry words");
-            event("process-state",int(shortTracks[0]),int(processFlag61),int(processCurve64),drive.ramps.current,drive.ramps.previous,drive.ramps.start,drive.ramps.padding,drive.ramps.remaining,drive.ramps.duration,
+            event("process-state",int(shortTrack),int(processFlag61),int(processCurve64),drive.ramps.current,drive.ramps.previous,drive.ramps.start,drive.ramps.padding,drive.ramps.remaining,drive.ramps.duration,
                 int(drive.wasRotating),int(drive.crossing57b),int(drive.preparation57a),drive.nextX,drive.nextY,std::bit_cast<std::uint64_t>(drive.instancePercentage));
 #else
             advanceWithNearbyScatter(0,speed,percentage,suppress,services,admit,stock.levelHeight,
@@ -381,6 +439,10 @@ int main(int argc,char** argv){try{
             const auto& f=drive.movement.body;
             event("moving",int(drive.movement.actor.marked74),int(drive.movement.reached5a0),f.desired,f.start,f.timerStart,f.duration,f.rate,std::bit_cast<std::uint64_t>(drive.instancePercentage));
         }
+#ifdef RA2_BORROWED_PROCESS
+        }
+        fixture.exportObservations(admission,actors,cells);
+#endif
         int target=0;for(int i=0;i<10;++i)if(a.target494==&cells[i])target=i+1;
         event("state",admission.gates.objects.at(0).mission.queuedA0,int(admission.gates.objects.at(0).mission.queuedA4),global,refs,int(a.forced190),a.field490,target,int(a.suspended598),int(drive.movement.reached5a1),int(a.vectorBuffer!=nullptr),a.vectorCapacity,a.vectorCount,int(a.vectorOwned));
         event(drive.destination.x,drive.destination.y,drive.destination.z);for(auto q:drive.route)event(q);for(auto q:a.timer530)event(q);for(auto q:a.timer558)event(q);
