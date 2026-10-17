@@ -1,3 +1,128 @@
+# Handoff — moving and turning Unit admission
+
+After `368d981`, [MOVING_UNIT_ADMISSION_1006.md](MOVING_UNIT_ADMISSION_1006.md)
+adds a separate simulation entry for actual moving/turning Unit residents inside
+the same complete admission root. **3,666 fresh original scenarios/calls**, normal
+and ASan/UBSan replays pass. The helper remains unwired; the resident demo retains
+one mover and one inspection-only parked tank. Complete base RA2, then Yuri's
+Revenge, remain incomplete. Keep the full-game goal active. No workers.
+
+The unchanged original parent and complete target/Facing/Drive activity, current
+heading, bearing, coordinate, distance and Drive+A4 children execute with explicit
+actor identities. Preserve flags mask4 and target/Facing/Drive short circuits,
+full destination/head sentinels versus head X/Y equality, opposite heading +7FFF,
+rounded direction bins, table bearing and wrapped signed deltas. Distance adds
+(X squared + Z squared) + Y squared before original table sqrt and FTOL's signed
+low dword. Input axis distances511 and512 yield original integer distances510 and
+512. Live eligibility +5A0 precedes kind/result2 promotion; otherwise complete
+ordinary Drive+A4 decides it. False retains the prior list result. Later residents
+and zero/unordered terrain speed still affect the final return.
+
+Actual root returns are 31 code7 /1,039 code2 /41 code6 /2,549 zero /six code5.
+Drive+A4 returns false2,549 /true160; 944 distinct original instructions enter.
+All six selected moving branches and all six added complete children enter.
+The suite covers direction-bin edges, four incoming native FP modes, target/turn/
+head/destination short circuits, ordinary track0..6 descriptor/queue/index/short
+selection, wrapped three-component distance, signed clock boundaries, mixed
+resident list order/self skip and late zero/NaN speed rejection. Original code,
+dispatch/numeric inputs, actor/type/House/Drive/registry/Cell arenas, writes,
+caller registers and stack are audited. No admission callback or patched original
+instruction supplies these decisions. Native runtime state never comes from the
+original result records.
+
+Current proof: `private/map-depth-1006/moving-unit-admission-v3/expected.json`,
+with `report.json`, `native-replay.json` and `sanitize-replay.json` alongside.
+Pilot1 and full v1/v2 retain historical identities; v3 adds22 explicit
+full-vector sentinel and head-X/Y cases requiring actual parent returns. Its
+first3,644 commands/results/labels exactly preserve v2. The first verifier incorrectly
+assumed descriptor0 was all zero; actual tuple(0,0,64,0) requires pinning its zero
+jump field. Native logic already preserved the nonzero matching-index gate.
+Two initial Python fingerprint failures caught missing transitive source entries;
+the source lists were completed, with no receipt guard weakened. No failed run is
+accepted. `moving-admission-run.json` records nine passing integration checks;
+`moving-admission-edge-run.json` records the final fresh proof, both replays
+and Python discovery after the sentinel additions.
+
+Both builds, **900 Python tests /67 normal /66 sanitizer CTests**, both owned-data
+resident checks and actual host SDL resident/terrain regressions pass. Resident
+checks retain distinct draws/registry IDs, parked inspection/input isolation,
+occupied-target refusal, active-track stop, body/turret turns and empty arrival
+at(88.5,101.5). Terrain retains crossing78 updates; ramp44 /29 tilted /one lag /
+23 positive-height samples; cliff Z416/depth-52/153 visible/886 rejected.
+Both current native final frames were viewed after lossless private conversion.
+Injected events/native frames are integration evidence, not original gameplay
+observations, OS-level pointer acceptance or whole-frame fidelity. Only Apple
+Silicon macOS is tested. App arm64 SHA256:
+`10101dd920591542e32adb01183556d63eaeb650ffb21667f105ec732b59c8d6`.
+
+All17 affected legacy families pass their51 checks (fresh original plus normal
+and sanitizer replay), retaining earlier commands/results/labels or map inputs:
+ground-drive-admission-process-v6, ground-drive-gate-process-v9,
+ground-drive-process-v10, prepared-drive-state-v11, ground-drive-resident-process-v5,
+membership-drive-v9, moving-unit-world-v9, shared-ground-world-v3,
+owned-unit-admission-v10, runtime-membership-v9, owned-unit-resident-v4,
+unit-admission-v11, movement-gate-v12, unit-next-cell-v9, terrain-runtime-map-v26,
+shared-unit-stage-v4 and owned-unit-world-v4. The map remains13,515 Cells /255
+source slices. Closing inventory has144 replay records:108 unaffected identities,
+34 refreshed and two new. Receipt/source/link/AST/privacy audit is
+`private/map-depth-1006/moving-admission-closing.json`; rerun it after final docs.
+The current coordinator status is `moving-admission-refresh.json` in that folder.
+
+Measured final fresh CLI17.189s includes15.976s original generation
+and0.320s native comparison; normal/sanitizer replay CLIs1.104s/13.007s.
+Legacy refresh summed per-check intervals7547.406s; concurrent wall4428.118s.
+Native/sanitizer CTest1.544s/5.098s, owned-data2.043s/8.237s,
+resident/terrain SDL1.711s/2.053s. These are verification costs, not gameplay
+performance. Unwrapped build/research/failed-attempt costs remain unavailable.
+Final Python discovery CLI2.410s. The first closing attempt stopped on the older
+terrain receipt's absent instruction-modification flag. The closing audit now
+recognizes only that exact schema with its pinned engine/producer/oracle sources
+and actual audited roots; no public fixture or proof identity was changed.
+The second closing attempt retained the earlier936-instruction assumption.
+A separate fresh diagnostic reproduced all3,666 streams and identified the eight
+additional instructions entered by the22 added sentinel cases. The closing
+audit now requires944 and the unchanged expectations fingerprint; neither
+simulation code nor accepted original results changed for either audit repair.
+The existing duplicate-static-library warning remains; final sanitizer checks
+report no diagnostic. Local verification is not independent acceptance.
+
+Both private engines remain4,485,392 bytes /SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved Windows copy already existed.
+Reference license limits remain recorded in REFERENCES; no upstream/header/
+generated/lifted code, original table or dependency was incorporated. No Windows
+action/transfer, download, source-install/disc/outpost2 write, runtime executable-
+read expansion, system/Xcode/DRM change, worker or publication occurred.
+
+Try `./build.command`, `./test.command`, then `./run.command --resident-demo`.
+The new note gives fresh-original/replay commands. Controls, direct routing/
+clearance, picking, camera, layer ordering and frame scheduling remain supplied.
+Initial motion/type/House/queue/numeric associations are supplied; this helper
+supports only Unit-kind residents and ordinary descriptors0..6, with the existing
+bearing +/-2^20 X/Y delta bound. Runtime moving/rotating residents, nonzero
+Advance and flag-zero scatter remain explicit refusals. Parked1 is not commandable.
+
+Next recover actual result2 preparation callers and nonzero Advance effects,
+then join live moving/turning residents and genuine per-actor Process/queue/
+Facing/turret owners on shared mutable Cells. Prove both original actor addresses,
+ordered Process calls and interleaved complete drawing before second-Unit commands
+and SDL acceptance. A separate private shared-kernel/caller draft now matches163
+scenarios /964 complete original Process ticks, including actual result2 through
+both preparation callers and the narrow non-Passive Advance switch, recursive
+arguments1/1, signed timers,216 ordered wait dword stores and supplied pathfinder
+options1/2. Its separate M protocol retains legacy P/G/A/R boundaries;14 native
+guards include actual Advance6/7 refusals. Earlier clean private default-hook
+checks compare849 native scenarios and nine fresh original streams. These
+exploratory runs are not formal accepted receipts or public/runtime promotion.
+Frozen draft identities, failed attempts, remaining formal proof/replay work and
+the next owned join contract are recorded under
+`private/map-depth-1006/moving-resident-candidate/CONTINUE.md`. General pathfinding, construction/
+cache lifetime/frame scheduling, combat/economy/AI/campaigns/multiplayer/audio/
+saves and Yuri's Revenge remain open.
+
+---
+
 # Handoff — owned movement and interleaved two-Unit drawing
 
 After `840ad80`, [OWNED_UNIT_WORLD_1006.md](OWNED_UNIT_WORLD_1006.md) wires the

@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Moving Unit admission](MOVING_UNIT_ADMISSION_1006.md) follows the existing
+YRpp interface/Unit field naming leads, while exact base parent and child
+execution determines target/Facing/Drive, heading/bearing/distance and +A4
+decisions. Existing license restrictions below remain; no reference code, header,
+lifted output, extracted table or dependency is incorporated. Initial motion
+records and the unjoined Process/runtime boundary remain explicit.
+
 [Owned Process and shared world drawing](OWNED_UNIT_WORLD_1006.md) tests the
 existing ownership hypothesis through live Cells, membership, House, floor and
 fallback state across Process -> two complete draws -> Process. The retained

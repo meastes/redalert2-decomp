@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+Read docs/MOVING_UNIT_ADMISSION_1006.md and the opening handoff. The separate
+movingUnitAdmission entry joins actual target/Facing/Drive activity, rounded
+headings with opposite +7FFF, table bearing, wrapped X/Z/Y distance and complete
+ordinary Drive+A4 predicate to the shared admission root. Keep ordered queries,
+signed FTOL low-dword distance, result2 promotion and late speed rejection.
+Initial motion/type/House/queue/numeric associations remain supplied; helper is
+unwired. Preserve runtime moving-resident/nonzero Advance/scatter refusals until
+actual caller effects and independent actor owners are joined. Current proof,
+replays and regression status are in HANDOFF. No workers or runtime read expansion.
+
 Read docs/OWNED_UNIT_WORLD_1006.md and the opening handoff before continuing.
 OwnedUnitDrawingMap borrows actual mutable Cells, floors and membership fallback;
 binding makes no queries. Keep actor references explicit across platform/render,

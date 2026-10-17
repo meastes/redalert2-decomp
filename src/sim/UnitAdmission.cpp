@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/UnitAdmission.hpp"
+#include "sim/MovingUnitAdmission.hpp"
 #include <algorithm>
 #include <bit>
 #include <stdexcept>
@@ -56,7 +57,7 @@ bool canFire(int id,UnitAdmissionWorld& w){
 bool ability(int id,UnitAdmissionWorld& w){
     event(w,'b',id,17);event(w,'v',id,1);event(w,'v',id,2);return false;
 }
-void validate(int mover,int target,int previous,const UnitAdmissionWorld& w){
+void validate(int mover,int target,int previous,const UnitAdmissionWorld& w,const UnitAdmissionMotionWorld* motion){
     if(w.gates.slots.size()!=262144||!w.cells.contains(w.gates.fallbackCell)||
        !w.cells.contains(target)||(previous!=-1&&!w.cells.contains(previous))||
        !w.objects.contains(mover)||w.gates.objects.at(mover).kind!=1||w.registry.size()>32768)
@@ -68,8 +69,15 @@ void validate(int mover,int target,int previous,const UnitAdmissionWorld& w){
     for(const auto& [id,a]:w.gates.objects){
         if((a.kind!=1&&a.kind!=6)||!w.objects.contains(id)||!w.gates.houses.contains(a.owner)||
            (a.next!=-1&&!w.gates.objects.contains(a.next))||
-           (id!=mover&&w.objects.at(id).target!=-1))
+           (!motion&&id!=mover&&w.objects.at(id).target!=-1))
             throw std::invalid_argument("Unit admission resident outside stationary profile");
+    }
+    if(motion){
+        if(!motion->data||!motion->squareRoot||motion->actors.size()!=w.gates.objects.size())
+            throw std::invalid_argument("Moving admission requires explicit actor and numeric associations");
+        for(const auto& [id,a]:w.gates.objects)
+            if(a.kind!=1||!motion->actors.contains(id))
+                throw std::invalid_argument("Moving admission requires ordinary Unit identities");
     }
 }
 }
@@ -106,8 +114,8 @@ int unitTerrainAdmission(int target,int direction,int& level,std::uint8_t& eleva
     default:return 7;
     }
 }
-int ordinaryUnitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,UnitAdmissionWorld& w){
-    validate(mover,target,previous,w);
+static int unitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,UnitAdmissionWorld& w,const UnitAdmissionMotionWorld* motion){
+    validate(mover,target,previous,w,motion);
     auto& a=w.objects.at(mover);const auto& actor=w.gates.objects.at(mover);const auto& t=w.cells.at(target);
     std::uint8_t elevated=std::uint8_t((t.flags&0x100)&&(level==-1||absolute(sub(level,t.level))>1));
     std::uint8_t occupation=std::uint8_t(t.occupation);bool bit5=(t.occupation&32)!=0;int owner=t.owner;
@@ -140,8 +148,20 @@ int ordinaryUnitAdmission(int mover,int target,int direction,int level,int previ
         }
         if(mission(mover,w)==7&&resident==a.target&&kind(resident,w)==1)return 0;
         if(mission(mover,w)==11&&a.destination==resident)return 7;
-        if(other.flags&4){event(w,'f',resident);event(w,'m',resident);} // Settled Facing/Drive.
+        bool active=false;
+        if(other.flags&4){
+            if(motion){
+                const auto& moving=motion->actors.at(resident);
+                active=other.target!=-1;
+                if(!active){event(w,'f',resident);active=moving.body.rotating(w.gates.tick);}
+                if(!active){event(w,'m',resident);active=admission_detail::isMoving(moving);}
+            }else{event(w,'f',resident);event(w,'m',resident);} // Legacy settled Facing/Drive.
+        }
         if(movementGateAllied(actor.owner,resident,w.gates)){
+            if(active){
+                if(const auto exit=admission_detail::movingResident(mover,resident,result,w,*motion))return *exit;
+                resident=obj.next;continue;
+            }
             if(kind(resident,w)==6)return 7;result=std::max(result,6);
         }else{
             event(w,'X',resident);(void)kind(resident,w); // Actual cast returns self for kinds1/6.
@@ -172,5 +192,11 @@ int ordinaryUnitAdmission(int mover,int target,int direction,int level,int previ
     if(!slot(mover,w))return 7;
     (void)slot(mover,w);
     return a.projectile275?5:7;
+}
+int ordinaryUnitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,UnitAdmissionWorld& w){
+    return unitAdmission(mover,target,direction,level,previous,consult,w,nullptr);
+}
+int movingUnitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,UnitAdmissionWorld& w,const UnitAdmissionMotionWorld& motion){
+    return unitAdmission(mover,target,direction,level,previous,consult,w,&motion);
 }
 }
