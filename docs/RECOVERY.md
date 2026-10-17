@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Owned runtime integration](OWNED_TERRAIN_RUNTIME_1006.md) routes both actual
+actor records through the same SDL-free owner and schedule used by discarded
+previews. The new runner enters runtime.step while original execution retains
+two genuine actor/Drive addresses, complete Process and interleaved drawing.
+Native SDL event/drawing acceptance is separate evidence from recovered original
+routines. Direct routes, clearance, input, frame scheduling and initial records
+remain supplied. Current receipts and limits are in the opening handoff. Older
+unwired/runtime-gate statements below describe their checkpoints.
+
 [Scheduled preview integration](OWNED_SCHEDULED_PREVIEW_1006.md) executes complete
 Process0/Process1 and original-backed finalization on the two genuine actor/Drive
 addresses, with later shared complete drawing. Native warm-state checks separately

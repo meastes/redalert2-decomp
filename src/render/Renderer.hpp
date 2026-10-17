@@ -21,6 +21,7 @@
 #include "render/GroundUnitVoxelWorld.hpp"
 #include "render/DriveBodyPose.hpp"
 #include "render/OwnedUnitDrawScene.hpp"
+#include "render/OwnedUnitDrawFrame.hpp"
 #include "render/SharedGroundUnitVoxelWorld.hpp"
 #include <array>
 namespace ra2 {
@@ -74,10 +75,10 @@ class Renderer {
     void vehicle(const Simulation& sim,PixelPoint at,PixelRect clip);
     void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip);
     void drawVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache);
-    void drawPatchedVehicle(const Simulation&,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache,
+    void drawPatchedVehicle(const Simulation*,int tick,PixelPoint,PixelRect,bool shadows,bool shadowCache,bool voxelCache,
         OwnedUnitDrawScene* scene=nullptr,const OwnedUnitDrawActor* actor=nullptr);
-    void drawDynamic(const Simulation&,bool shadows,bool shadowCache,bool voxelCache,OwnedUnitDrawScene* scene=nullptr);
-    void drawScene(const Simulation&,bool,bool,bool,bool,OwnedUnitDrawScene*);
+    void drawDynamic(const Simulation*,int tick,bool shadows,bool shadowCache,bool voxelCache,OwnedUnitDrawScene* scene=nullptr);
+    void drawScene(const Simulation*,int tick,bool,bool,bool,bool,OwnedUnitDrawScene*);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
     PixelPoint viewportOrigin() const;
@@ -117,10 +118,12 @@ public:
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;
     void center(const Simulation& sim);
+    void center(Coord);
     bool centerScenery(std::size_t index); // Host camera inspection of recorded scenery.
     bool centerProp(std::size_t index); // Cycle the ordinary non-tree props only.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawOwned(const Simulation&,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
+    void drawOwned(OwnedUnitDrawFrame,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     // Nearest projected actor bounds are a temporary host picking policy.
     int hitOwnedActor(const OwnedUnitDrawScene&,double x,double y)const;
     std::span<const UnitScreenEntry> registeredUnits()const{return {unitRegistry_.entries.data(),std::size_t(unitRegistry_.count)};}

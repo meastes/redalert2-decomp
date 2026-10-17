@@ -3,17 +3,21 @@
 The engine is a native C++20 program. SDL3 owns windows, input, frame presentation,
 and the monotonic clock. The first host tested is Ivalice, an Apple Silicon Mac.
 There is no Wine, Rosetta, Windows process, or original-code execution in the app.
-The unwired `OwnedUnitWorld` composition owns the two actual Process records and
-one mutable map. `OwnedUnitOrders` borrows that world for explicit per-actor
-commands; all command/turret/wait state stays on the world. Direct routing and
+The opt-in `OwnedTerrainRuntime` owns one stable `OwnedUnitWorld`, two actual
+Process records and one mutable map, plus explicit tick/pause/status and immutable
+clearance. It introduces no mirrored `Simulation` or `Drive`. SDL input names the
+selected actual actor; rendering borrows explicit frame/scene references. See
+[OWNED_TERRAIN_RUNTIME_1006.md](OWNED_TERRAIN_RUNTIME_1006.md).
+`OwnedUnitOrders` borrows that world for explicit per-actor commands; all command/turret/wait state stays on the world. Direct routing and
 deferred manual turns remain prototype policies. See
 [OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md) for the original command
 boundary. `OwnedUnitSchedule` shares the explicit both-actor Process/finalization
 order between live stepping and discarded `OwnedUnitMovePreview` clones.
 Clearance owns immutable mask bytes and never borrows rendering state. Acceptance
 applies only the live floor/order command, never advanced preview state. See
-[OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md) for isolation and
-the remaining runtime/SDL gates. Scheduling, routes and sampled clearance remain
+[OWNED_SCHEDULED_PREVIEW_1006.md](OWNED_SCHEDULED_PREVIEW_1006.md) for the
+isolation contract. Runtime/SDL acceptance is recorded separately in the
+opening handoff. Scheduling, routes and sampled clearance remain
 supplied policies.
 The native runtime loads the user's local game files without CD authentication,
 mounted-media checks, SafeDisc drivers or the original Windows launcher. Importing
@@ -31,13 +35,13 @@ only (track tables); a new binary needs its own verified data/address profile.
 | Simulation | `ra2_sim`, `src/sim` | Recovered facing, ordinary straight/curved drive, turret arithmetic, ordinary Terrain occupation/Mark/membership, ground placement/removal and layer registration; host-supplied ticks, services, direction queue and logical storage. Standard library only. |
 | Original data | `ra2_assets`, `src/assets` | Read-only MIX archives, INI, LZO/LCW packs, TMP, bounded raw format-1/RLE format-3 SHP, VXL, HVA, palettes, map/rule preparation. Hash-checked executable track tables and separately prepared direction data; OpenSSL, zlib, LZO. |
 | Presentation | `ra2_render`, `src/render` | Recovered flat pose/camera matrices, indexed VXL spans, world/TMP/unit composition, player remaps/shadows/staging, map-light inputs, static-source updates, terrain converter decisions, unit/house light inputs, lit actor keys/cache reuse, flat shadow keys/Foot dispatch and healthy static tree body/shadow draws. Actor/house/pool/zoom adapters; no SDL types or platform APIs. |
-| Platform | `src/platform/SDLApp.cpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
+| Platform | `src/platform/SDLApp.cpp`, `OwnedSdlApp.hpp`, SDL-free `OwnedTerrainRuntime.hpp` | SDL window/input/upload, temporary controls and labels; recovered skirmish policy in SDL-free FramePacer.hpp. |
 | Audio | `src/audio` | Reserved boundary, no implementation or playback in this milestone. |
 | Recovery | `tools/inspect_exe.py`, `tests/compare_*.py` | Hash-gated PE inspection and isolated original-routine comparisons. Python/Unicorn never enter runtime targets. |
 
-Data flows from original files to decoded immutable assets. Map clearance is passed
-to the simulation as a callback. Rendering reads simulation state; it does not
-advance it. Body and turret own independent recovered facing state with the recovered
+Data flows from original files to decoded immutable assets. The owned runtime
+copies an immutable clearance mask; legacy scenarios pass clearance as a callback.
+Rendering reads simulation state; it does not advance it. Body and turret own independent recovered facing state with the recovered
 destination-aware turret update; barrel geometry uses the turret heading. The chosen Rhino has a zero turret-offset override and
 one identity HVA frame per part in this supplied data set.
 
