@@ -24,6 +24,7 @@ ACTOR_WRITES=((0x30,4),(0x74,2),(0x88,12),(0xa0,5),(0x2e0,24),
 DRIVE_WRITES=((0x1c,24),(0x34,49))
 
 class AttachedProcesses(AttachedResident):
+ allowed_advance_results=(0,2)
  def __init__(self,owner):
   self.actor=None;self.process_counts=Counter();self.root_entries=Counter()
   self.admissions=Counter();self.path_options=Counter();self.wait_stores=Counter()
@@ -48,7 +49,7 @@ class AttachedProcesses(AttachedResident):
    result=u.reg_read(UC_X86_REG_EAX)
    if self.phase=='D':
     assert result in (0,2,3,6,7),result
-    if a==0x4a1c9f:assert result in (0,2),('unsupported Advance',result)
+    if a==0x4a1c9f:assert result in self.allowed_advance_results,('unsupported Advance',result)
     self.admissions[(self.actor,a,result)]+=1
    self.event('decision',self.actor,self.phase,hex(a),result)
    self.phase=None

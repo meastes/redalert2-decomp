@@ -60,16 +60,20 @@ note for unrelated work.
 
 ## Active ownership contract
 
-- Read `docs/PROCESS_ADVANCE_ADMISSION_1006.md` and
-  `docs/ADVANCE_ADMISSION_1006.md`. A separate opt-in complete Process entry reuses
-  the shared kernel with actual Advance0/2/7. All three Process callers and
-  nonzero-speed head-on7 now have original proof; this is not production world
-  adoption. Result7 takes the unsigned default continuation, distinct from6.
-  Preserve repeated current-Cell queries, signed division before word truncation,
-  immediate fallback identity, retained queues and ordered placement/admission/
-  index stores. Genuine shared-world/two-Process/drawing, warm discarded preview
-  isolation and actual SDL acceptance still precede widening the live Advance7
-  guard. Preserve the current playable two-tank baseline and all other refusals.
+- Read `docs/OWNED_ADVANCE_WORLD_1006.md`,
+  `docs/PROCESS_ADVANCE_ADMISSION_1006.md` and `docs/ADVANCE_ADMISSION_1006.md`.
+  Explicit `OwnedUnitAdvancePolicy::ordinaryAdmission` now joins actual Advance0/2/7
+  to both genuine actors on the production mutable world, with real target-Cell
+  membership and later complete interleaved drawing. The default stays guarded;
+  invalid policies refuse before queries and clones retain their construction
+  policy. Separate warm discarded-schedule checks retain full source/renderer
+  isolation. They are native policy checks, not original command/finalization or
+  full route/clearance preview proof. Those joins and actual SDL interaction still
+  precede enabling7 in `--owned-demo`. Preserve all legacy defaults/refusals and
+  actual0/2 projections; Advance6/scatter remain refused. Keep the original
+  current-Cell/fallback/query/placement/admission/index order and all queue words.
+  K fixture inputs seed only an initial Drive curve, never actor positions/lists.
+  Current proof/replays, native/guarded SDL checks and limitations are in HANDOFF.
 
 
 - Read `docs/OWNED_TERRAIN_RUNTIME_1006.md`. The opt-in `--owned-demo` now owns
