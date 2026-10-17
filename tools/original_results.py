@@ -23,7 +23,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SUPPORTED = frozenset(('compare_ground_drive_stores', 'compare_moving_unit_world',
     'compare_shared_ground_world', 'compare_owned_unit_world',
     'compare_owned_unit_processes', 'compare_owned_command_world',
-    'compare_owned_advance_world', 'compare_owned_advance_runtime'))
+    'compare_owned_advance_world', 'compare_owned_advance_runtime',
+    'compare_borrowed_process_scatter'))
+# Reviewed comparison-only runner. Neither the generator nor its input producer
+# reads this binary. Preserve it in current identities and during-run guards.
+COMPARISON_ONLY = {'compare_borrowed_process_scatter':
+                   {'legacy_native': 'legacy_native_sha256'}}
 NATIVE_SUFFIXES = ('.cpp', '.hpp', '.h', '.cmake')
 FORMAT = 'ra2-whole-original-generation-v2'
 # Reviewed orchestration context, not an input to any supported original oracle.
@@ -73,6 +78,7 @@ def python_closure(driver, identities, root=ROOT):
     Resolve the project's absolute imports from the same tests/tools roots as
     run_evidence. Dynamic imports are outside this reviewed protocol.
     """
+    root = root.resolve()
     pending = [Path(driver), root/'tools/original_results.py', root/'tools/run_evidence.py',
                root/'tools/inspection_reuse.py', *(root/p for p in source_paths(identities))]
     result = {}
@@ -221,7 +227,9 @@ class OriginalResults:
         if (self.output.exists() or self.store.is_relative_to(self.output) or
                 self.output.is_relative_to(self.store)):
             raise ValueError('Use a new output separate from the original store')
-        self.args = {k: v for k, v in vars(args).items() if k not in (
+        comparison_only = COMPARISON_ONLY.get(self.driver.stem, {})
+        self.comparison_runners = {k: tree_identity(getattr(args, k)) for k in comparison_only}
+        self.args = {k: v for k, v in vars(args).items() if k not in comparison_only and k not in (
             'native', 'output', 'expectations', 'report', 'original_cache', 'original_cache_mode',
             'original_cache_require_hit')}
         self.runner = tree_identity(args.native)
@@ -240,15 +248,21 @@ class OriginalResults:
                              ' (no original execution performed)')
         print('Original result reuse:', self.state, self.key, flush=True)
 
+    def original_identity(self, identities):
+        result = original_identity(identities)
+        for field in COMPARISON_ONLY.get(self.driver.stem, {}).values():
+            result.pop(field, None)
+        return result
+
     def snapshot(self):
         now = time.monotonic()
         inputs = {k: tree_identity(v) if isinstance(v, Path) else v for k, v in self.args.items()}
         # Inspectors/oracles in the supported drawing families also read this
         # explicit retained binary, independent of the supplied target argument.
-        if self.driver.stem != 'compare_ground_drive_stores':
+        if self.driver.stem not in ('compare_ground_drive_stores', 'compare_borrowed_process_scatter'):
             inputs['retained_disc_executable'] = tree_identity(ROOT/'private/disc-allied/game.exe')
         result = {'format': FORMAT, 'driver': str(self.driver.relative_to(ROOT)),
-                'identity': original_identity(self.identity), 'inputs': inputs,
+                'identity': self.original_identity(self.identity), 'inputs': inputs,
                 'python_sources': python_closure(self.driver, self.identity),
                 'runtime': runtime_identity()}
         self.provenance_seconds = getattr(self, 'provenance_seconds', 0.) + time.monotonic()-now
@@ -258,7 +272,8 @@ class OriginalResults:
         if self.enabled and invocation_context() != self.invocation_context:
             raise ValueError('Original invocation context changed during invocation')
         if self.enabled and (self.snapshot() != self.provenance or
-                             tree_identity(Path(self.runner['path'])) != self.runner):
+                             tree_identity(Path(self.runner['path'])) != self.runner or
+                             any(tree_identity(Path(v['path'])) != v for v in self.comparison_runners.values())):
             raise ValueError('Original provenance/current native runner changed during invocation')
 
     def read_entry(self):
@@ -283,7 +298,7 @@ class OriginalResults:
         if (proof.get('original_instructions_executed') is not True or
                 proof.get('original_instructions_modified') is not False or
                 proof.get('original_result_reuse', {}).get('key') != self.key or
-                original_identity(proof['identities']) != original_identity(self.identity)):
+                self.original_identity(proof['identities']) != self.original_identity(self.identity)):
             raise ValueError('Original cache origin identity/execution differs')
         reuse = proof['original_result_reuse']
         if (reuse.get('format') != FORMAT or reuse.get('state') not in ('miss', 'refresh') or

@@ -1,5 +1,67 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Implemented workflow improvements — 2026-10-17
+
+Normal `--owned-demo` movement now uses bounded command validation and a discarded
+command transaction: at most23 route steps, current domain/clearance/reservation
+checks and floor/order effects, **zero predicted Process calls or ticks**.
+Arrival is not required for admission. Full cloned simulations remain diagnostic
+APIs/tests. Actual tick admission and all runtime Scatter/6 refusals remain.
+See [BOUNDED_COMMAND_VALIDATION.md](BOUNDED_COMMAND_VALIDATION.md). Routing,
+footprint sampling and endpoint reservations are supplied policies; this change
+does not recover pathfinding or promise future arrival/tick rollback.
+
+The expensive borrowed complete Process driver now explicitly supports whole-
+generation original-expectation reuse. Both current comparison runners execute
+on every hit, including full normal and full sanitizer legacy comparisons.
+Original provenance still includes executable/oracle/input/environment identities;
+native-produced inputs remain dependencies. The wrapper guards the declared/
+transitive dependency closure (260 sources here) and explicit runners/data rather
+than unrelated checkout files. Legacy drivers without declarations keep their
+conservative source guard. Use the normal reuse command in
+[ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) or the Process note.
+
+One fresh generation matches all **332 scenarios /339 complete original Process
+calls**; every retained command, label and original result is unchanged. The
+preserved root-identity refactor is committed as `caabd63`. This validates its
+default actor0 root only; it adds no original Process1 claim. Normal and sanitizer
+require-hit invocations use the same immutable original generation, execute zero
+original instructions, and compare both current native binaries. Receipts and
+validation: `private/workflow-improvements-20261017/validation.json`.
+
+Guarded fresh/normal-hit/sanitizer-hit wall times are **263.56s/28.47s/44.52s**.
+Fresh original generation is231.188s; native comparisons are8.145s/8.161s/26.036s.
+These are bounded overlapping checks, not a controlled project-wide speedup.
+One normal command validation measures0.001842s, with zero simulated ticks;
+the sanitizer sample is0.060647s. No general input-latency claim follows.
+
+**1,153 Python tests, 67 normal/66 sanitizer root CTests, both standalone runtime
+checks, and `./test.command` pass.** The rebuilt native SDL app passes1,573 actual
+event/drawing frames, including genuine moving-resident Advance7 at tick630 and
+later independent arrivals. Its trace and all58 captured PPMs are byte-identical
+to the retained native baseline; the final arrival PNG was inspected. This is
+native integration, not original-frame fidelity or independent acceptance.
+App SHA256: `5d65b05ac1a6727ed00e5065fc9ec45d8306bf587eb5dbcb91c8bf846898b65f`.
+
+Initial helper-include/path-alias test failures and a too-conservative reservation
+rule were repaired. The first SDL attempt correctly refused the existing moving
+crossing; its12.14s failure and corrected13.54s full run remain private. Root app
+builds take16.54s then11.02s after that repair; final standalone checks take1.40s/
+14.51s normal/sanitizer. Root regression is1.31s, Python9.06s CLI and sanitizer
+root5.06s; final focused evidence aggregation is14.460s. Manual review/repair
+time and total task wall are unavailable. No historical inventory/finalizer was
+refreshed or prior receipt relabeled.
+
+The two-tank occupied-area encounter is still incomplete: production admission
+still refreshes copied projections, runtime Scatter/6 remains guarded, and a
+Scatter destination still needs its supplied positive-route phase. Next join
+the existing borrowed kernels to these actual owners, verify distinct original
+Process identities and displacement, then exercise ordinary SDL commands.
+Do not restore full-journey admission or add another representation/finalization
+series. Build/run/test: `./build.command`, `./run.command --owned-demo`,
+`./test.command`. Only Apple Silicon macOS is tested; the whole-game goal remains
+active. No Windows actions, new runtime reads or external code/dependencies.
+
 ## Approved execution-contract revision — adopted 2026-10-17
 
 The user approved the audit thread's concrete workflow revision. Current
@@ -25,17 +87,13 @@ unsupported-state diagnostics, lifetime safety and necessary protection.
 Routing/scheduling remain supplied. Fidelity, private data and single-owner
 boundaries are unchanged; no workers, Windows actions or runtime-read expansion.
 
-**Policy adoption is implemented; code changes below are still pending.**
-The current application still uses its old copied admission binding and full-
-journey preview. Source-wide `run_evidence.py` guards and the new Process driver's
-lack of whole-generation reuse are also unchanged at this policy checkpoint.
-Four original-observer files have local work in progress to make root actor/Drive
-identities explicit; no proof is running and no new evidence is claimed for them.
-Next integrate production owners/interaction and make only the needed reuse,
-guard and command-boundary changes. Do not perform another broad methodology
-assessment or regenerate unchanged matrices to finalize this internal step.
+This was the policy-only checkpoint. The implemented section above supersedes
+its then-pending command/reuse/guard work and records the root-identity refactor's
+actual verification. Production borrowed ownership/displacement remains pending.
+Do not perform another broad methodology assessment or regenerate unchanged
+matrices to finalize an internal step.
 
-## Delivered implementation and retained evidence
+## Previous checkpoint — borrowed Process implementation and retained evidence
 
 The active capability remains the bounded **two-tank occupied-area encounter**:
 order one tank into the other's area, execute original nearby displacement,

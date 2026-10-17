@@ -16,7 +16,7 @@ The cache dies with that invocation; there is no disk cache or cross-run reuse.
 
 Original routines, original results, fixture construction, native comparisons and
 mutable map/actor state are never cached by the inspection helper. A separate
-explicit whole-generation protocol is now available for eight reviewed drivers;
+explicit whole-generation protocol is now available for nine reviewed drivers;
 see [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md). `--uncached` controls
 inspection reuse only. Inspectors first imported
 after installation may run uncached. This affects performance, not validation.
@@ -25,8 +25,16 @@ and final guards protect their implementation. Do not apply this helper to a
 function with hidden mutable inputs or side effects.
 
 The wrapper requires explicit `--exe` and `--native`. Before and after execution
-it fingerprints both files, every public source/test/tool file, CMake files, and
-the replay expectations/original receipt when present. Existing driver identity,
+it fingerprints both files, explicit secondary runners/derived-data files, and
+the replay expectations/original receipt when present. For drivers declaring
+`SOURCES`, the source guard covers that declaration, transitive local Python
+imports (including imports in functions), and quoted native headers. It records
+`source_guard_scope=driver-dependency-closure-v1` and all guarded hashes in the
+audit. An unrelated checkout edit does not invalidate this invocation. Drivers
+without `SOURCES` retain the conservative `whole-source-legacy` guard. Relevant
+source, input or runner changes during a run still fail; a rebuilt runner is a
+new invocation. Default data dependencies retain the driver's own identity
+checks. Existing driver identity,
 receipt, input, output and runner guards still execute. Changed identities fail
 the wrapper. A separate **new private audit** records those identities, arguments,
 cache statistics, elapsed time and the driver's result hash. It is supplemental

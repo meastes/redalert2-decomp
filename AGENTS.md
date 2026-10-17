@@ -88,9 +88,9 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
   Scatter destinations need a bounded positive-route phase before idle cleanup;
   preserve independent host navigation/turret state and actual actor/Cell targets.
   Existing routing/scheduling remain explicitly supplied, not original pathfinding.
-- Normal command acceptance needs bounded supported-domain/command validation
-  and faithful recovered execution during ticks, not proof of eventual arrival.
-  Inspect the actual call boundary first. Preserve rejection without partial
+- Normal command acceptance now uses bounded supported-domain/command validation
+  in `OwnedUnitMoveCommand.hpp`, and faithful execution during ticks, without
+  proof of eventual arrival. Preserve rejection without partial
   mutation through bounded validation/transaction, explicit unsupported-state
   diagnostics and memory/lifetime correctness. Keep full cloned simulation for
   useful tests/diagnostics; rebind targets/callbacks whenever clones are used.

@@ -98,7 +98,10 @@ once per fresh run and compared with both current borrowed and retained legacy
 native runners. A sanitizer replay executes the current borrowed sanitizer
 runner and the identity-pinned normal legacy runner; it does not claim a full
 sanitizer legacy Process matrix. Inspection reuse has a separate fresh uncached
-control. This new driver does not opt into whole-generation original caching.
+control. Those are the retained checkpoint receipts. The driver now supports
+explicit whole-generation reuse; current commands below select it. See
+[ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) and the opening HANDOFF for
+the new normal and full sanitizer comparison results.
 
 ```sh
 ./build.command
@@ -121,23 +124,27 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
 env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
   build/tools-env/bin/cmake --build build/process-terminal-scatter --parallel 4
 
-# New private paths; fresh originals require authorized Mac-host Unicorn.
-env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONPATH=tools:tests \
+# New private paths; a miss requires authorized Mac-host Unicorn.
+env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
   build/tools-env/bin/python -B tools/run_evidence.py \
   --audit private/borrowed-process-new.audit.json \
   tests/compare_borrowed_process_scatter.py \
   --exe private/official-1006-probe/game.exe \
   --native build/borrowed-process-scatter/borrowed-process-scatter-vectors \
   --legacy-native build/process-terminal-scatter/process-terminal-scatter-vectors \
+  --original-cache private/original-results \
   --output private/map-depth-1006/borrowed-process-new
-# Replay: replace --output with --expectations EXPECTED_JSON --report NEW_JSON.
-# Keep the identity-pinned --legacy-native; --native may be the sanitizer build.
-# Uncached control: put --uncached before the driver; use fresh output/audit paths.
+# Native-only check: add --original-cache-require-hit, choose new output/audit.
+# Both runners may use their sanitizer builds without changing the original key.
+# Fresh control: add --original-cache-mode refresh; new output/audit paths.
+# --uncached before the driver disables inspection reuse only.
+# Strict historical replay: omit --original-cache; replace --output with
+# --expectations EXPECTED_JSON --report NEW_JSON. It retains exact source guards.
 ```
 
 Next establish genuine original Process0 -> Process1 -> interleaved complete
-draws -> later Process over production owners, then full discarded previews and
-warm drawing values/associations/backing-storage isolation, followed by ordinary
+draws -> later Process over production owners, command/fault isolation and
+warm drawing checks, followed by ordinary
 SDL displacement. A Scatter-installed destination needs a bounded positive
 route phase before `OwnedUnitOrders::finishTick` clears an idle empty-queue
 destination. Keep that phase supplied and outside recovered roots; it is not

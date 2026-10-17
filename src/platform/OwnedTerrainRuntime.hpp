@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include "platform/OwnedUnitMovePreview.hpp"
+#include "platform/OwnedUnitMoveCommand.hpp"
 #include "platform/TerrainScenario.hpp"
 #include "assets/UnitMovementRestriction.hpp"
 #include "assets/PreparedData.hpp"
@@ -40,7 +40,7 @@ public:
     bool moving(int id){const auto& s=world_->actor(id).state;return s.movement.driving||s.route.front()!=-1||s.destination!=Coord{};}
     std::optional<OwnedUnitMoveResult> move(int x,int y,bool append=false){
         if(selected()<0)return {};
-        auto result=moveOwnedUnit(*world_,selected(),x,y,append,tick_,stopScale_,policy_,clearance_,calls);
+        auto result=commandOwnedUnitMove(*world_,selected(),x,y,append,stopScale_,policy_.step,clearance_,calls);
         if(result.status==OwnedUnitMoveStatus::accepted)status=append?"WAYPOINT APPENDED":"DIRECT ROUTE ACCEPTED";
         else if(result.status==OwnedUnitMoveStatus::unsupportedAdmission)status="UNSUPPORTED ADVANCE ADMISSION "+std::to_string(result.admission);
         else status="MOVEMENT REFUSED / NO DETOUR SEARCH";

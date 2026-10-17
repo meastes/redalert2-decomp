@@ -7,7 +7,7 @@ import types
 import unittest
 
 from inspection_reuse import InspectionReuse
-from run_evidence import check_identities, input_identities, option, source_identities
+from run_evidence import check_identities, driver_sources, input_identities, option, source_identities
 
 
 class InspectionReuseTests(unittest.TestCase):
@@ -181,6 +181,50 @@ class InspectionReuseTests(unittest.TestCase):
             (root / 'report.json').write_text('changed receipt')
             with self.assertRaises(ValueError):
                 check_identities(before, input_identities(args))
+
+    def test_driver_closure_allows_unrelated_edits_but_guards_consumed_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ('src', 'tools', 'tests'):
+                (root/name).mkdir()
+            files = {'tests/compare_fixture.py': 'import original_fixture\n',
+                     'tests/original_fixture.py': 'def call():\n import helper_fixture\n',
+                     'tools/helper_fixture.py': '# original helper\n',
+                     'src/runner.cpp': '#include "dependency.hpp"\n',
+                     'src/dependency.hpp': '// header\n',
+                     'src/unrelated.cpp': '// unrelated\n',
+                     'CMakeLists.txt': '# unrelated build\n'}
+            for name in ('original_results', 'run_evidence', 'inspection_reuse'):
+                files['tools/'+name+'.py'] = '# infrastructure\n'
+            for name, value in files.items():
+                (root/name).write_text(value)
+            driver = root/'tests/compare_fixture.py'
+            module = types.SimpleNamespace(SOURCES=('src/runner.cpp',))
+            paths = driver_sources(driver, module, root)
+            before = source_identities(root, paths)
+            for name in ('src/unrelated.cpp', 'CMakeLists.txt'):
+                (root/name).write_text('changed unrelated')
+            check_identities(before, source_identities(root, paths))
+            for name in paths:
+                old = (root/name).read_bytes()
+                (root/name).write_bytes(old+b'\n# changed')
+                with self.assertRaises(ValueError):
+                    check_identities(before, source_identities(root, paths))
+                (root/name).write_bytes(old)
+            self.assertIsNone(driver_sources(driver, types.SimpleNamespace(), root))
+
+    def test_secondary_runner_and_explicit_data_guarded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = [Path(directory)/name for name in ('exe', 'native', 'legacy', 'data')]
+            for path in files:
+                path.write_text(path.name)
+            args = [v for pair in zip(('--exe', '--native', '--legacy-native', '--geometry-data'), map(str, files)) for v in pair]
+            before = input_identities(args)
+            for path in files:
+                old = path.read_bytes();path.write_bytes(b'changed')
+                with self.assertRaises(ValueError):
+                    check_identities(before, input_identities(args))
+                path.write_bytes(old)
 
 
 if __name__ == '__main__':
