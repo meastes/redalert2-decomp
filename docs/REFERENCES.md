@@ -1,5 +1,10 @@
 # Public reference workflow
 
+The [bounded method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) consulted
+BFM-decomp's starting/bootstrap wiki pages and compiler-version/Rich metadata
+references. They provide process/toolchain hypotheses; no kit, upstream code,
+compiler or dependency was acquired or incorporated. Existing licenses apply.
+
 [Moving-resident Process](MOVING_RESIDENT_PROCESS_1006.md) follows the existing
 Unit/Drive naming leads and verifies caller effects against the exact base
 executable. YR declarations and recomp output do not establish base behavior.

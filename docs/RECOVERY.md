@@ -1,5 +1,9 @@
 # Recovery evidence — base RA2
 
+The [16 October method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) records
+matching-toolchain limits and actual replay profiling; it changes no evidence
+driver or runtime source. Current delivery status is in the opening handoff.
+
 [MOVING_RESIDENT_PROCESS_1006.md](MOVING_RESIDENT_PROCESS_1006.md) adds a
 separate shared-kernel entry for moving result2 wait/retry, measured failed-route
 options and recursive preparation arguments1/1. The narrow Advance2 rejected

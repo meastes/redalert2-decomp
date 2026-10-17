@@ -1,5 +1,9 @@
 # Red Alert 2 native reconstruction
 
+Current status: [opening handoff](docs/HANDOFF.md). The bounded
+[recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records
+compiler-toolchain limits, a partial inventory and measured verification overhead.
+
 [Moving-resident Process callers](docs/MOVING_RESIDENT_PROCESS_1006.md) now
 match 163 fresh scenarios /964 complete original ticks, with normal and sanitizer
 replays. The separate entry preserves result2 wait/retry and recursive preparation

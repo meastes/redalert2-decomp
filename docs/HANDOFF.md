@@ -1,3 +1,45 @@
+# Current state — recovery-method assessment after `6eac1dc`
+
+The bounded [method assessment](RECOVERY_METHOD_ASSESSMENT_20261016.md) is complete.
+It retains readable portable C++/SDL and exact-original differential verification.
+Matching-original research is unresolved: the supplied target has linker6.0 /
+VC6-family lineage clues, but no compatible legitimate local compiler/runtime was
+found. Five representative methods were selected; no matching compile was attempted.
+No whole-program function denominator or completion percentage is established.
+The partial receipt inventory has420 exact inspected spans /417 start addresses,
+not417 recovered functions.
+
+The actual owned-world replay profile found1,858 PE parser constructions and
+244.024s cumulative parse cost in280.012s profiled wall time; native comparison
+was0.336s. An unprofiled control passed in246.643s. A private invocation-local
+memoization experiment retained identical identities and303 results in11.106s,
+with changed-input/defensive-copy controls. It is assessment-only, not accepted
+proof or adopted caching. The closing assessment record and scripts are under
+`private/recovery-assessment-20261016/`; canonical receipts and runtime are unchanged.
+
+`AGENTS.md` now contains active instructions; its previous1,453-line text is
+preserved verbatim in [AGENTS_CHECKPOINT_HISTORY.md](AGENTS_CHECKPOINT_HISTORY.md).
+Historical scopes stay in their subsystem notes. Read the relevant notes for
+changed code instead of treating every old next step as current work.
+
+Last delivered gameplay/recovery checkpoint remains `6eac1dc`, detailed below:
+163 scenarios /964 complete original Process ticks;909 Python tests and67 normal /
+66 sanitizer CTests, owned-data and actual SDL regressions passed. The moving-
+resident helper is unwired. Try `./build.command`, `./test.command`, then
+`./run.command --resident-demo`: one commandable mover and one inspection-only
+parked Unit. Native tests/frames do not establish whole-frame fidelity.
+
+Next is independent actor0/1 Process/queue/Facing/retry/wait/turret ownership with
+shared membership and complete interleaved drawing at distinct original addresses.
+The private next-join contract is
+`private/map-depth-1006/moving-resident-candidate/NEXT_OWNED_JOIN.md`.
+Keep moving-resident/nonzero Advance/scatter refusals and parked input isolation
+until verified adoption and SDL acceptance. No workers, Windows actions/transfers,
+runtime executable-read expansion or system changes. Base RA2 then YR remain
+incomplete; the full-game goal stays active. Only Apple Silicon macOS is tested.
+
+---
+
 # Handoff — moving-resident Process wait and retry callers
 
 After `02dbe03`, [MOVING_RESIDENT_PROCESS_1006.md](MOVING_RESIDENT_PROCESS_1006.md)
