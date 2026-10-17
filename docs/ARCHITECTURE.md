@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+`GroundDriveIdleTarget.hpp` reconstructs the inactive-track Process interior as a
+separate borrowed dependency. It reuses Unit/Foot/Drive null destination handling;
+actual direct Cell words/raw mission5 predicates and ordered clears stay distinct
+from Advance terminal coordinates/height checks. Mission414 effects remain named
+supplied services. Complete Process/preparation still needs one-kernel joining;
+no runtime or presentation changes follow. See
+[GROUND_DRIVE_IDLE_TARGET_1006.md](GROUND_DRIVE_IDLE_TARGET_1006.md).
+
 Research-only whole-generation reuse now separates original expectations from
 current C++/runner identities in eight reviewed comparison drivers. It changes no
 application subsystem or runtime dependency. Current native comparisons always

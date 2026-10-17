@@ -1,4 +1,49 @@
-# Handoff — original expectation reuse; gameplay checkpoint retained
+# Handoff — idle Process target dependency; runtime unchanged
+
+A separate SDL-free `processOrdinaryIdleTarget` dependency now recovers Process's
+inactive-track target branch **before rotation**. It borrows the actual Unit/Drive/
+mission/queue records and reuses actual null Unit/Foot/Drive destination behavior.
+It distinguishes direct target Cell words from target center/floor and Foot/head
+coordinates, preserves raw mission5/full XYZ equality, negative vector counts,
+ordered490/494 clears and caller-ignored supplied414 AL. Complete Process remains
+next; this is an interior proof, not the enclosing caller or runtime integration.
+Read [GROUND_DRIVE_IDLE_TARGET_1006.md](GROUND_DRIVE_IDLE_TARGET_1006.md).
+
+**477 scenarios /886 original interior executions** match native:534 continuations,
+352 actual AL0 returns,441 actor Cell queries,441/196 conditional target X/Y reads,
+162 actual Unit410 calls (82 full stop chains/80 same-target fast returns) and190
+ordered clear/supplied414 calls. Actual mission effects, heap disposal and initial
+entry/class/record associations remain supplied.328 distinct original instructions
+execute. Original code/tables, arenas/unmodeled fields, ordered events, stack/
+register/canaries and unchanged complete floor/fallback state are audited. This is
+local verification, not independent acceptance or an original-game observation.
+
+Normal and sanitizer replays pass with distinct runner hashes; a second fresh
+generation with inspection reuse disabled retains every command/label/output.
+Canonical: `private/map-depth-1006/ground-drive-idle-target-v1/`. Audits, costs and
+current-source validation: `private/map-depth-1006/idle-process-candidate-20261017/`.
+Guarded fresh/normal/sanitizer/control wall times:1.591s/1.045s/1.582s/2.158s.
+The first failed full audit omitted the inherited supplied heap-import boundary;
+it is retained and the corrected oracle passes at new paths. No algorithm mismatch
+or sanitizer defect was found. Manual review/repair and build wall time are unmeasured.
+
+**1,108 Python tests,15 new native guards per mode,67 normal/66 sanitizer legacy
+CTests, both new standalone CTests and `./test.command` pass.** Existing tracked
+implementation/app sources and prior runners are unchanged; the old200-record
+closure retains its exact hash. No closed finalizer or gameplay matrix was rerun.
+There is no new SDL acceptance/claim for this separate dependency. Only Apple
+Silicon macOS is tested. The supplied binary/hash and provenance caveats below
+remain; no upstream code, runtime reads or dependencies were added.
+
+Playable capability remains two commandable Rhinos using ordinary Advance0/2/7
+in `--owned-demo`. Runtime Scatter/Advance6 stays refused. Next join idle handling
+and result-bearing Advance through the single complete Process/preparation kernel,
+then production ownership -> discarded full previews/warm drawing -> actual SDL
+displacement. The caching improvements below remain available for eight reviewed
+drivers. Base RA2, YR and the full-game goal remain incomplete/active. No workers,
+Windows operations/transfers, downloads, publication or system/Xcode/DRM changes.
+
+## Previous checkpoint — original expectation reuse
 
 Verification now supports opt-in reuse of **complete original generations** in
 eight reviewed movement/world drivers. Eligible C++/CMake/runner changes keep the
