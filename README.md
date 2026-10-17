@@ -1,10 +1,12 @@
 # Red Alert 2 native reconstruction
 
-[Complete Process admission](docs/PROCESS_ADVANCE_ADMISSION_1006.md) now verifies
-actual Advance result7 continuation through all three Process callers, including
-nonzero-speed head-on moving-resident cases. The separate opt-in entry is unwired
-from the production world/runtime pending shared-world, preview, drawing and SDL
-acceptance. The opening handoff records current proof, regressions and limits.
+[Owned-world Advance admission](docs/OWNED_ADVANCE_WORLD_1006.md) now verifies
+result7 on both genuine moving actors with actual shared Cell membership and
+later complete interleaved drawing. An explicit opt-in policy preserves guarded
+defaults. Warm discarded schedule isolation also passes; full command/clearance
+previews and actual SDL interaction still precede live adoption. The playable
+`--owned-demo` keeps its existing guard. Current evidence and limits are in the
+opening handoff.
 
 Current status: [opening handoff](docs/HANDOFF.md). The bounded
 [recovery-method assessment](docs/RECOVERY_METHOD_ASSESSMENT_20261016.md) records

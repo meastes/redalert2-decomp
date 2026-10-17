@@ -1,3 +1,134 @@
+# Handoff — owned-world Advance0/2/7, runtime still guarded
+
+The playable baseline remains **two commandable Rhinos in `--owned-demo`**.
+An explicit `OwnedUnitAdvancePolicy::ordinaryAdmission` now joins the recovered
+Advance0/2/7 entry to both genuine actors on one production mutable world.
+**Actual Cell membership, both real Process records, interleaved complete drawing
+and later movement match the original.** Existing runtime and full command previews
+retain `guarded` defaults. Warm discarded-schedule isolation passes separately;
+full command/finalization/clearance joins and an actual SDL result7 scenario still
+precede live adoption. Advance6/scatter and earlier exclusions remain refused.
+Base RA2 then Yuri's Revenge remain incomplete. Read
+[OWNED_ADVANCE_WORLD_1006.md](OWNED_ADVANCE_WORLD_1006.md).
+
+Fresh original execution and normal/ASan+UBSan/uncached replays match
+**501 results / 336 complete Process calls / 126 complete interleaved draws**
+across seven authored scenarios. Each actual actor executes 168 Process calls.
+Advance returns 0 once, 2 twice and 7 four times. Each actor reaches result7
+twice, retaining the curve and reaching the ordered index store each time.
+All 9,089 selected Process stores, 3,016 logged queries and 1,008 selected drawing
+stores match, along with 122 Mark and 122 recalculation calls. Drawing height
+queries return zero 600 times, negative values 15 times and positive values
+15 times. Coverage uses actual returned values.
+All four shared-world result7 cases return to the ordinary Process caller `4A066B`.
+The other two callers retain the preceding Process-only diagnostic proof;
+this suite does not establish shared-world result7 coverage for those callers.
+
+Normal and sanitizer runners also pass 49 constructor refusals, seven unknown-actor
+refusals, seven warm clone pairs and **24 separate native warm-preview checks**.
+The latter exercise the schedule on discarded clones; they do not establish new
+original command/finalization evidence or full route/clearance preview adoption.
+
+Current canonical proof: `private/unit-draw-1006/owned-advance-world-v1/`.
+Its original instructions execute afresh; the current expected output is never
+derived from the earlier pilot. Normal, sanitizer and uncached reports retain
+their own identities. The pilot and native-only ramp diagnostics remain separate.
+The eight source-affected prior families have fresh original generation and both
+rebuilt replays with unchanged commands/labels/expected projections. Closing
+inventory is **166 records = 148 unchanged + 16 refreshed + two new shared-world**.
+Fresh `terrain-runtime-map-v35` retains 13,515 Cells / 255 slices exactly.
+
+**971 Python tests, 67 normal / 66 sanitizer legacy CTests, eight nested CTest
+invocations, six owned-data checks, a strict C++20 standalone ownership-header
+check and `./test.command` pass.** Twelve affected configured build directories
+and both new runners were rebuilt. The new nested project supplies a vector runner;
+its original/replay comparisons must be invoked separately from `./test.command`.
+
+The rebuilt Mach-O arm64 application's SHA256 is
+`e365da97f7f8a6b5729a4b85a8cb675e27a1f57dcf624f713e821c67b1abc040`.
+Actual SDL baseline/light/resident/terrain checks and the owned demo's 755 frames
+pass, including visual inspection of both moving Rhinos. This is regression
+acceptance of the existing guarded runtime; the new result7 policy is still
+disabled there. No new result7 SDL capability or original UI/frame parity is claimed.
+
+The original fixture retains both actor/Drive addresses and all inherited
+instruction/input/dispatch, actor/Drive/Cell/slot/fallback/type/House arenas,
+registers, stack, canaries and selected-write checks. Its subclass inherits the
+real root call; no actor is copied onto the other's address. Both flat and ramp
+roles start with actual initial Mark. The target list and each genuine Next/member
+location are observed at admission. A role-order control moves the resident out
+before the query and returns 0; the physically consistent head-on cases return7.
+Non-opposite moving-resident controls return2. Initial curve/head/index/credit,
+actor/Drive/type/House/visibility/heap/camera/planes, padding, routes/speeds and
+named mission/pathfinder effects remain supplied inputs.
+
+Native preview checks use eight complete both-actor scheduled ticks on discarded
+clones, accepted/rejected results, a fault after both Process calls, actual typed Advance6
+and guarded-default Advance7 refusals, and actor1 service prevalidation before Process0.
+They preserve full live logical values, associations and warm renderer staging/
+surface/dirty/image/pool/four-index/world state. New original expectations do not
+claim recovery of the preview policy or original finalization in this suite.
+Direct routing, clearance, controls, camera/layer/frame schedule remain supplied.
+
+Both private original copies retain 4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The previously authorized Windows copy is
+already present; no new transfer/action occurred. Original instructions and
+results are never cached. The new driver fingerprints the full quoted-header
+closure across 193 retained native source/header files, adding 25 formerly omitted
+transitive headers; an evidence regression checks that closure.
+
+Try the existing playable baseline:
+
+```sh
+./build.command
+./run.command --owned-demo
+# LMB either Rhino; RMB move; Ctrl-RMB append; Shift-RMB aim;
+# Q/E body; A/D turret; S stop; Space pause; R reset.
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B \
+  -m unittest discover -s tests -p 'test_*.py'
+```
+
+The recovery note supplies the new nested build and exact fresh/replay commands.
+Only Apple Silicon macOS is tested. Local verification is not independent
+acceptance. Dynamic development linking remains; this is not a self-contained
+distributable package. No full-frame, startup or whole-game fidelity follows.
+Private original assets/executables, extracted research/tables, expectations,
+binaries and frames remain ignored and are not shipped. Source installations,
+discs and outpost2 remain read-only. No workers, downloads, publication,
+system/Xcode/DRM changes or runtime executable-read expansion occurred.
+
+Original canonical generation took 1199.443s and native
+comparison 0.873s. Driver wall time was fresh
+1212.046s; normal/sanitizer/uncached replay invocation times were
+11.796s / 17.518s / 284.403s. The eight-family refresh
+took 3458.865s, including its wait for the canonical proof, with at
+most two concurrent original-test processes. The 12 successful affected-build
+invocations total 74.000s. Overlap means these costs must not be added
+as total task time. They are verification costs, not game performance or a
+controlled speedup. Full repair/manual-review time was not measured. The earlier
+pilot predates final preview/header-identity additions and is preserved separately;
+native ramp diagnostics are explicitly not fresh original proof.
+The first read-only closure preflight expected older CTest summary wording.
+Its corrected parser checks every numbered passing result and the actual summary;
+the failed preflight log is preserved. This required no engine change or test rerun.
+
+Closing inventory/validator are private in `owned-advance-candidate/`; previous
+closed receipts/finalizers are preserved. Never rerun their finalizers. This
+checkpoint is locally verified, not independently accepted. The full-game goal
+remains active.
+
+Next: original-backed per-actor commands and finalization on this policy, then
+full discarded route/clearance previews with warm source/renderer isolation.
+Obtain an actual SDL curve-interaction scenario before enabling runtime result7.
+Do not suppress a later legitimate stationary Advance6 refusal to force route acceptance.
+The private `NEXT.md` records the concrete gates. General pathfinding, combat,
+economy, AI, campaigns, multiplayer, audio, original saves and YR remain open.
+
+## Previous checkpoint — result7 through complete Process
+
 # Handoff — original result7 through complete Process, unwired
 
 The playable baseline remains **two commandable Rhinos in `--owned-demo`**.

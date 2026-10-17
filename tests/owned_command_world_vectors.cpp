@@ -15,6 +15,7 @@
 #include "assets/OwnedUnitDrawingMap.hpp"
 #include "assets/OwnedUnitProcesses.hpp"
 #include "platform/OwnedUnitWorld.hpp"
+#include "owned_advance_checks.hpp"
 #include <algorithm>
 #include "platform/TerrainUnitContext.hpp"
 #include "assets/Archive.hpp"
@@ -38,7 +39,8 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 }
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
-    const bool twoProcesses=argc==10&&std::string_view(argv[9])=="--two-processes";
+    const bool advanceAdmission=argc==11&&std::string_view(argv[10])=="--advance-admission";
+    const bool twoProcesses=(argc==10||advanceAdmission)&&std::string_view(argv[9])=="--two-processes";
     if(!twoProcesses)return 2;
     const auto driveData=twoProcesses?readDriveData(readFile(argv[8]),readFile(argv[6])):readDriveData(readFile(argv[8]));
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
@@ -56,8 +58,9 @@ int main(int argc,char** argv){try{
     struct Actor {Coord at;std::uint16_t body=0,turret=0,pitch=0;DriveBodyInputs pose;UnitVoxelActorStage stage;bool ready=false;};
     std::array<Actor,2> actors;SharedUnitVoxelStage state;UnitVoxelWorldTypeIndexes type;
     const OwnedUnitProcessesInputs ownershipInputs{5,1,0,0,8,
-        std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{19,-23},31},OwnedUnitProcessActorInputs{{-29,37},-41}}};
-    int identityGuards=0,warmCloneGuards=0,refusalCloneGuards=0,unknownActorGuards=0;
+        std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{19,-23},31},OwnedUnitProcessActorInputs{{-29,37},-41}},
+        advanceAdmission?OwnedUnitAdvancePolicy::ordinaryAdmission:OwnedUnitAdvancePolicy::guarded};
+    int identityGuards=0,warmCloneGuards=0,refusalCloneGuards=0,unknownActorGuards=0,advancePreviewGuards=0;
     std::unique_ptr<OwnedUnitWorld> world;
     int pm=0,seed=0;bool reset=false;std::unique_ptr<prepared_fixture::Map> map;
     constexpr int w=160,h=144;std::vector<std::uint16_t> colors(w*h),depth(w*h),alpha(w*h);std::vector<Palette16> palettes(53);
@@ -160,7 +163,7 @@ int main(int argc,char** argv){try{
             world=std::make_unique<OwnedUnitWorld>(std::move(initialContext),driveData,
                 OwnedUnitWorldNumerics{immutable,[immutable](double n){return tableSqrt(*immutable,n);}},ownershipInputs,turret0);
             // Rejected associations must not query or mutate the live owners.
-            for(int test=0;test<6;++test){
+            for(int test=0;test<(advanceAdmission?7:6);++test){
                 auto records=std::array<GroundDriveProcessState*,2>{&context->state,&context->parked->state};
                 auto services=std::array<GroundDriveProcessServices,2>{context->services,context->parked->services};
                 if(test==0)records[1]=records[0];
@@ -177,7 +180,9 @@ int main(int argc,char** argv){try{
                 PreparedMembershipMap badMap{binding.cells,test==5?std::span<const int>(alteredSlots):binding.slots,
                     test==4?foreign->fallback:binding.fallback,binding.floor,binding.resident,
                     binding.buffer4,binding.buffer10,binding.width,binding.height,binding.levelHeight};
-                try{OwnedUnitProcesses bad(test==3?foreign->input():badMap,*context->unit,records,services,*driveData,ownershipInputs,
+                auto inputs=ownershipInputs;
+                if(test==6)inputs.advancePolicy=static_cast<OwnedUnitAdvancePolicy>(99);
+                try{OwnedUnitProcesses bad(test==3?foreign->input():badMap,*context->unit,records,services,*driveData,inputs,
                     [&](char,Coord){++queries;});}
                 catch(const std::invalid_argument&){refused=true;}
                 if(!refused||queries)throw std::runtime_error("Owned Process association guard failed");
@@ -201,10 +206,38 @@ int main(int argc,char** argv){try{
                 throw std::invalid_argument("Invalid owned actor1 route/timer input");
             a=next;
             for(int id:{0,1})world->actor(id).wait={0,0,0};
+        }else if(op=='X'){
+            int id=-1,when=0;input>>id>>when;
+            if(!advanceAdmission||!world||!input||id<0||id>1)
+                throw std::invalid_argument("Owned Advance preview initialization required");
+            advancePreviewGuards+=owned_advance_check::check(*world,driveData,light,ownershipInputs,id,when,speed,[&]{
+                std::ostringstream capture;
+                capture<<int(actors[0].stage.staging)<<' '<<int(actors[1].stage.staging)<<' '
+                    <<state.stagingSurface<<' '<<state.image.dirty.x<<' '<<state.image.dirty.y<<' '
+                    <<state.image.dirty.width<<' '<<state.image.dirty.height<<' '<<digest(state.image.pixels)<<' '
+                    <<state.pool.cursor<<' '<<digest(state.pool.bytes)<<' '
+                    <<digestWords(colors)<<' '<<digestWords(depth)<<' '<<digestWords(alpha);
+                for(const auto* index:std::array<const VoxelSnapshotIndex*,4>{&type.lit.parts[0],&type.lit.parts[1],&type.lit.parts[2],&type.shadow}){
+                    capture<<' '<<index->size()<<' '<<index->capacity()<<' '<<index->sorted()<<' '<<index->hotKey().has_value()<<' '<<index->hotKey().value_or(0);
+                    auto diagnostic=*index;
+                    for(auto key:index->keys())capture<<' '<<key<<' '<<diagnostic.find(key).value();
+                }
+                return capture.str();
+            });
+        }else if(op=='K'){
+            // Authored initial Drive inputs only. Initial location and actual
+            // Mark/membership are retained; no Cell list is supplied here.
+            int id=-1,track=-1,index=-1,acc=0,driving=-1;Coord head;
+            input>>id>>head.x>>head.y>>head.z>>track>>index>>acc>>driving;
+            if(!advanceAdmission||!world||!input||id<0||id>1||track<0||track>=64||
+               index<0||index>=128||driving<0||driving>1)
+                throw std::invalid_argument("Invalid initial owned Advance Drive input");
+            auto& v=world->actor(id).state.movement;
+            v.head=head;v.track=track;v.index=index;v.accumulator=acc;v.driving=driving!=0;
         }else if(op=='T'){
             if(twoProcesses){
             int id=-1;input>>id>>tick;if(!context||!world||!input)throw std::invalid_argument("Owned initialization required");
-            if(id==1&&tick==117&&context->parked->state.destination.y==3968){
+            if(!advanceAdmission&&id==1&&tick==117&&context->parked->state.destination.y==3968){
                 const auto capture=[&]{
                     std::ostringstream stream;auto* saved=std::cout.rdbuf(stream.rdbuf());
                     try{snapshot();}catch(...){std::cout.rdbuf(saved);throw;}
@@ -392,6 +425,8 @@ int main(int argc,char** argv){try{
         if(context) snapshot();
         if(!input)throw std::invalid_argument("Incomplete owned world command");input>>std::ws;if(!input.eof())throw std::invalid_argument("Trailing owned world command");std::cout<<'\n';
     }
-    if(twoProcesses)std::cerr<<"Owned world guards: "<<identityGuards<<"; unknown actor: "<<unknownActorGuards
-        <<"; warm clone pairs: "<<warmCloneGuards<<"; actual Advance6/7 clone refusals: "<<refusalCloneGuards<<": PASS\n";
+    if(twoProcesses){std::cerr<<"Owned world guards: "<<identityGuards<<"; unknown actor: "<<unknownActorGuards
+        <<"; warm clone pairs: "<<warmCloneGuards<<"; actual Advance6/7 clone refusals: "<<refusalCloneGuards;
+        if(advanceAdmission)std::cerr<<"; Advance preview checks: "<<advancePreviewGuards;
+        std::cerr<<": PASS\n";}
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

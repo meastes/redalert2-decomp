@@ -1,5 +1,13 @@
 # Complete Process with ordinary Advance admission0/2/7
 
+The subsequent [owned-world proof](OWNED_ADVANCE_WORLD_1006.md) now binds this
+entry explicitly to both genuine actors with actual mutable membership and
+complete interleaved drawing. Native discarded-schedule isolation passes.
+Full command/clearance previews and actual SDL result7 acceptance remain open;
+the live demo retains guarded defaults. The world-unwired statements below
+describe this note's earlier checkpoint. Current receipts are in the opening
+[HANDOFF.md](HANDOFF.md).
+
 `processAdvanceAdmittedOrdinaryGroundDrive` is a separate, opt-in complete
 Process entry. It reuses the existing Process/preparation kernel and
 `advanceWithOrdinaryAdmission`; no movement algorithm is duplicated. Actual

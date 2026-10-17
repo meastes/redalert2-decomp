@@ -17,12 +17,16 @@ struct OwnedUnitProcessActorInputs {
     GroundDriveResidentRetry retry;
     int waitPadding=0;
 };
+// Opt-in only after the enclosing world's membership/preview/drawing evidence.
+// The default retains the existing live Advance6/7 refusals.
+enum class OwnedUnitAdvancePolicy { guarded, ordinaryAdmission };
 struct OwnedUnitProcessesInputs {
     std::uint8_t flags=0,crusher=0;
     int houseIndex=0;
     std::uint32_t houseAllies=0;
     int waitDuration=0;
     std::array<OwnedUnitProcessActorInputs,2> actors;
+    OwnedUnitAdvancePolicy advancePolicy=OwnedUnitAdvancePolicy::guarded;
 };
 // Immovable: shared query callbacks capture this binding. Clone logical records
 // into fresh owners, construct/rebind here, then copy the two wait records.
@@ -88,6 +92,9 @@ public:
         :inputs_(inputs),member_(member),actors_(actors),services_(std::move(services)),map_(map),data_(data),query_(std::move(query)){
         if(inputs_.flags!=5||inputs_.crusher!=1||inputs_.houseIndex!=0||inputs_.houseAllies!=0)
             throw std::invalid_argument("Owned Process supplied profile outside bounded type/House domain");
+        if(inputs_.advancePolicy!=OwnedUnitAdvancePolicy::guarded&&
+           inputs_.advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission)
+            throw std::invalid_argument("Unknown owned Advance admission policy");
         // Check associations before installing callbacks, without any map/floor query.
         const auto shared=member_.world();
         if(member_.membership.actors.size()!=2||!member_.membership.actors.contains(0)||
@@ -150,7 +157,9 @@ public:
             const bool result=checkMovementGates(id,{x,y},world_.gates);if(decision)decision('G',result);return result;};
         GroundDriveMovingWaitServices waiting;waiting.duration=inputs_.waitDuration;waiting.temporaryPadding=inputs_.actors.at(id).waitPadding;
         waiting.failedRoute=failedRoute; // Named failed-pathfinder/accessibility/mission services are supplied.
-        return processMovingResidentOrdinaryGroundDrive(state(id),data_,speed,tick,timerPadding,services,gate,admission,
+        const auto entry=inputs_.advancePolicy==OwnedUnitAdvancePolicy::ordinaryAdmission?
+            processAdvanceAdmittedOrdinaryGroundDrive:processMovingResidentOrdinaryGroundDrive;
+        return entry(state(id),data_,speed,tick,timerPadding,services,gate,admission,
             inputs_.actors.at(id).retry,wait[std::size_t(id)],waiting,actorStore,rampStore);
     }
 };
