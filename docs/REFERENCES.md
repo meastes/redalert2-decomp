@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Complete Advance terminal joining](ADVANCE_TERMINAL_SCATTER_1006.md) follows the
+exact base4A1000 caller and4A2166 continuation in one original guest. Existing
+readable movement and terminal algorithms are composed with actual coordinate/
+floor/mission-getter/clear children. No upstream source/header/generated/lifted
+output, extracted table or dependency is incorporated. Notification/mission
+effects remain explicitly supplied; reference names establish no new behavior.
+
 [Terminal Cell targets and return flow](ADVANCE_TERMINAL_1006.md) follows exact
 base4A2166 and actual Cell410290 versus Foot4CA6F0 dispatch, signed height check,
 target clears and mission getter. Existing recovered portable coordinate/floor/

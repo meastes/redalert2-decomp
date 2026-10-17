@@ -9,7 +9,7 @@ from compare_original import PATCHED_EXPECTED,write_report
 from compare_ground_movement_placement import SOURCES as PLACEMENT_SOURCES
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_ground_drive_advance import verify
-SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveAdvance.hpp','src/sim/GroundDriveAdvance.cpp',
+SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveAdvance.hpp','src/sim/GroundDriveAdvanceResult.hpp','src/sim/GroundDriveAdvance.cpp',
  'tests/ground_drive_advance_vectors.cpp','tests/original_ground_drive_advance.py','tests/compare_ground_drive_advance.py',
  'tools/verify_ground_drive_advance.py','tests/original_movement.py','tests/movement_profiles.py','src/sim/Drive.cpp',
  'src/assets/MovementData.hpp','src/assets/MovementData.cpp','src/assets/PreparedData.hpp','src/assets/PreparedData.cpp',

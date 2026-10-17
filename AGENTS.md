@@ -60,6 +60,19 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/ADVANCE_TERMINAL_SCATTER_1006.md`. A separate complete ordinary
+  Advance now joins result-bearing terminal Cell handling through the single
+  movement kernel after actual placement/head/track/index stores. It borrows
+  the same actors/Drives/Cells/floor/registry and retains all173 old projections.
+  Notification174, mission414 and postCell490 effects remain supplied. Preserve
+  late destination Z/flags, strict wrapped height, duplicate byte63 stores and
+  all queue tails. Legacy void/nearby facades keep their prior scope and target
+  refusal; initial nonzero on-map/zero76/7A and entered child restrictions stay.
+  Current proof/affected-family closure and SDL baseline are in HANDOFF. Complete
+  Process/production mutable ownership/full discarded previews/warm drawing/SDL
+  displacement still precede runtime Scatter/Advance6. No workers/runtime reads.
+  Earlier terminal and nearby entries below retain their checkpoint scopes.
+
 - Read `docs/ADVANCE_TERMINAL_1006.md`. A separate unwired terminal interior
   entry joins actual Cell target/floor, actor Cell words and distinct Foot
   registry/Drive-head coordinates, strict wrapped height check, ordered target/
