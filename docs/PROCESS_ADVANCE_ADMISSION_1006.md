@@ -1,5 +1,12 @@
 # Complete Process with ordinary Advance admission0/2/7
 
+The subsequent [commands/preview/SDL integration](OWNED_ADVANCE_RUNTIME_1006.md)
+now explicitly enables this policy in the bounded SDL runtime after original
+command/finalization, full native preview isolation and actual SDL result7
+acceptance. Low-level defaults stay guarded; Advance6/scatter remain refused.
+The open gates and runtime-guarded statements below describe earlier checkpoints.
+Current receipts and limits are in the opening [HANDOFF.md](HANDOFF.md).
+
 The subsequent [owned-world proof](OWNED_ADVANCE_WORLD_1006.md) now binds this
 entry explicitly to both genuine actors with actual mutable membership and
 complete interleaved drawing. Native discarded-schedule isolation passes.

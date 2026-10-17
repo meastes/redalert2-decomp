@@ -65,7 +65,10 @@ public:
     void step(){step(calls(*world_));}
 };
 
-inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets& assets){
+inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets& assets,
+    OwnedUnitAdvancePolicy advancePolicy=OwnedUnitAdvancePolicy::guarded){
+    if(advancePolicy!=OwnedUnitAdvancePolicy::guarded&&advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission)
+        throw std::invalid_argument("Unknown owned runtime Advance policy");
     if(!assets.preparedTerrain||assets.engineDataSource!=PatchedEngineSha||assets.passive)
         throw std::invalid_argument("Owned runtime requires prepared ordinary base terrain");
     const Ini rules(assets.store.require("rules.ini").text());
@@ -95,8 +98,9 @@ inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets
         unlimboDriveRamp(s.ramps,[&]{(void)v.cell(s.movement.actor.position);return v.cell(s.movement.actor.position).ramp;},0,0);
         v.advance.ground.mark(1);
     }
-    const OwnedUnitProcessesInputs inputs{5,1,0,0,8,
+    OwnedUnitProcessesInputs inputs{5,1,0,0,8,
         std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{0,0},0},OwnedUnitProcessActorInputs{{0,0},0}}};
+    inputs.advancePolicy=advancePolicy;
     auto world=std::make_unique<OwnedUnitWorld>(std::move(context),assets.driveData,
         OwnedUnitWorldNumerics{numeric,[numeric](double n){return tableSqrt(*numeric,n);}},inputs,turret0);
     Bytes allowed(262144,0);

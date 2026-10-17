@@ -1,5 +1,12 @@
 # Owned-world ordinary Advance admission
 
+The subsequent [commands/preview/SDL integration](OWNED_ADVANCE_RUNTIME_1006.md)
+now explicitly enables this policy in the bounded SDL runtime after original
+command/finalization, full native preview isolation and actual SDL result7
+acceptance. Low-level defaults stay guarded; Advance6/scatter remain refused.
+The open gates and runtime-guarded statements below describe earlier checkpoints.
+Current receipts and limits are in the opening [HANDOFF.md](HANDOFF.md).
+
 This checkpoint adds an explicit `OwnedUnitAdvancePolicy::ordinaryAdmission` to
 `OwnedUnitProcessesInputs`. Both actual Process records use the same recovered
 complete Process kernel. Default inputs remain `guarded`; `--owned-demo` and its

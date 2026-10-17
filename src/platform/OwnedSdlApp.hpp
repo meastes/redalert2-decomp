@@ -14,7 +14,9 @@ struct OwnedSdlOptions {
 };
 inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
     constexpr int width=1024,height=720;
-    auto runtime=ownedTerrainRuntime(assets);
+    // Explicit bounded runtime policy; low-level construction defaults remain guarded.
+    const auto makeRuntime=[&]{return ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryAdmission);};
+    auto runtime=makeRuntime();
     Renderer view(assets,width,height,options.playerColor,options.detail);
     view.camera.zoom=2;view.center(runtime->world().actor(0).state.movement.actor.position);
     const auto withScene=[&](auto&& f){
@@ -48,7 +50,7 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
     const auto add=[&](std::string label,std::function<void()> inject={},std::function<void()> verify={},bool advance=false){actions.push_back({std::move(label),std::move(inject),std::move(verify),advance});};
     const auto wait=[&](int n){for(int i=0;i<n;++i)add("advance",{},{},true);};
     std::uint16_t wantedBody=0,wantedTurret=0;Coord stopped{},initial0{},initial1{};
-    int pauseTick=0;std::ofstream trace;
+    int pauseTick=0,curveSeven=0;bool curveChecking=false;std::array<Coord,2> sevenPositions{};std::ofstream trace;
     if(options.smoke){
         std::filesystem::create_directories(options.output);trace.open(options.output/"native-sdl.jsonl");require(bool(trace),"Cannot open SDL trace");
         initial0=position(0);initial1=position(1);
@@ -89,6 +91,32 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         add("aim1",[&]{SDL_SetModState(SDL_KMOD_SHIFT);click(target(93,103),SDL_BUTTON_RIGHT);},[&]{require(runtime->world().actor(1).commands.manualTurret&&!runtime->moving(1)&&!runtime->world().actor(0).commands.manualTurret,"SDL manual aim selected wrong actor");});
         wait(40);
         add("final-reset",[&]{key(SDLK_R);},[&]{require(runtime->tick()==0&&position(0)==initial0&&position(1)==initial1,"Final SDL reset failed");});
+        // Reach the curve from ordinary input: no seeded Drive/head/index or
+        // actor/Cell-list edits. These routes/timings remain supplied policies.
+        const auto setupMove=[&](int id,int x,int y,int ticks){
+            add("curve-select"+std::to_string(id),[&,id]{click(position(id),SDL_BUTTON_LEFT);},selected(id));
+            add("curve-setup-move",[&,id,x,y]{stopped=position(id);click(target(x,y),SDL_BUTTON_RIGHT);},[&,id,x,y]{
+                require(runtime->status=="DIRECT ROUTE ACCEPTED"&&position(id)==stopped&&runtime->world().actor(id).commands.navigationTarget==target(x,y),"SDL curve setup command refused/advanced preview");});
+            wait(ticks);
+            add("curve-setup-arrival",{},[&,id,x,y]{require(!runtime->moving(id)&&position(id)==target(x,y),"SDL curve setup arrival failed");});
+        };
+        setupMove(1,94,101,110);setupMove(0,91,101,137);setupMove(0,91,102,41);
+        setupMove(1,93,101,54);setupMove(1,93,105,122);setupMove(1,94,105,41);
+        add("curve-body0",[&]{click(position(0),SDL_BUTTON_LEFT);key(SDLK_Q);key(SDLK_Q);},selected(0));
+        add("curve-body1",[&]{click(position(1),SDL_BUTTON_LEFT);key(SDLK_Q);key(SDLK_Q);key(SDLK_Q);},selected(1));
+        wait(80);
+        add("curve-ready",[&]{key(SDLK_H);},[&]{require(runtime->tick()==585&&runtime->world().actor(0).state.movement.body.current(585)==16384&&runtime->world().actor(1).state.movement.body.current(585)==57344,"SDL curve body preparation failed");});
+        add("curve-order0",[&]{curveChecking=true;click(position(0),SDL_BUTTON_LEFT);click(target(92,102),SDL_BUTTON_RIGHT);},[&]{require(runtime->selected()==0&&runtime->status=="DIRECT ROUTE ACCEPTED","SDL curve first order refused");});
+        add("curve-waypoint0",[&]{SDL_SetModState(SDL_KMOD_CTRL);click(target(93,103),SDL_BUTTON_RIGHT);},[&]{require(runtime->status=="WAYPOINT APPENDED","SDL curve diagonal waypoint refused");});
+        add("curve-tail0",[&]{SDL_SetModState(SDL_KMOD_CTRL);click(target(93,105),SDL_BUTTON_RIGHT);},[&]{auto a=runtime->world().actor(0);
+            require(runtime->status=="WAYPOINT APPENDED"&&a.state.route[0]==2&&a.state.route[1]==3&&a.state.route[2]==4&&a.state.route[3]==4&&runtime->tick()==585,"SDL curve tail/command-only acceptance failed");});
+        wait(14);
+        add("curve-order1",[&]{click(position(1),SDL_BUTTON_LEFT);click(target(92,103),SDL_BUTTON_RIGHT);},[&]{require(runtime->selected()==1&&runtime->status=="DIRECT ROUTE ACCEPTED","SDL curve resident order refused");});
+        wait(31);
+        add("curve-result7",{},[&]{require(curveSeven==1&&runtime->tick()==630,"SDL never reached actual moving-resident Advance7");});
+        wait(160);
+        add("curve-arrived",{},[&]{require(!runtime->moving(0)&&!runtime->moving(1)&&position(0)==target(93,105)&&position(1)==target(92,103)&&position(0)!=sevenPositions[0]&&position(1)!=sevenPositions[1],"SDL result7 lost later independent movement/arrival");});
+        add("curve-reset",[&]{key(SDLK_R);},[&]{require(runtime->tick()==0&&runtime->selected()==-1&&position(0)==initial0&&position(1)==initial1,"SDL curve reset kept state");});
     }
     while(running){
         Action* action=options.smoke?&actions.at(std::size_t(frame)):nullptr;
@@ -109,7 +137,7 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
             else if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat){
                 const auto k=e.key.key;
                 if(k==SDLK_ESCAPE)running=false;
-                else if(k==SDLK_R){runtime=ownedTerrainRuntime(assets);pacer.reset();view.center(position(0));}
+                else if(k==SDLK_R){runtime=makeRuntime();pacer.reset();view.center(position(0));}
                 else if(k==SDLK_SPACE)runtime->paused=!runtime->paused;
                 else if(k==SDLK_LEFTBRACKET)pacer.setSpeed(std::max(0,pacer.speed()-1));
                 else if(k==SDLK_RIGHTBRACKET)pacer.setSpeed(std::min(6,pacer.speed()+1));
@@ -132,7 +160,34 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         view.camera.x+=(keys[SDL_SCANCODE_RIGHT]-keys[SDL_SCANCODE_LEFT])*pan;view.camera.y+=(keys[SDL_SCANCODE_DOWN]-keys[SDL_SCANCODE_UP])*pan;
         const auto milliseconds=options.smoke?std::uint32_t(frame*96):std::uint32_t(now/1000000);pacer.pause(runtime->paused);
         const bool advanced=pacer.ready(milliseconds)&&(!action||action->advance);
-        if(advanced){pacer.begin(milliseconds);runtime->step();}
+        if(advanced){
+            pacer.begin(milliseconds);
+            if(!options.smoke)runtime->step();
+            else{
+                auto calls=OwnedTerrainRuntime::calls(runtime->world());
+                for(int id:{0,1})calls[std::size_t(id)].decision=[&,id](char kind,int result){
+                    if(kind!='D'||result!=7||!curveChecking)return;
+                    // Read actual consumer-time membership without map/floor
+                    // queries or warming fallback/lazy state for telemetry.
+                    auto& w=runtime->world();const auto& c=w.context();auto a=w.actor(id);
+                    require(a.state.route[0]>=0&&a.state.route[0]<=7,"SDL result7 missing queued target");
+                    const auto [dx,dy]=directionOffset(a.state.route[0]);
+                    const int x=a.state.movement.head.x/256+dx,y=a.state.movement.head.y/256+dy;
+                    require(x>=0&&x<512&&y>=0&&y<512,"SDL result7 target outside map");
+                    const int slot=c.map->slots[std::size_t(y)*512+std::size_t(x)];require(slot>=0,"SDL result7 target was fallback");
+                    bool resident=false;int count=0;
+                    for(int member=c.unit->cellMembership(std::size_t(slot)).head;member!=-1;member=c.unit->membership.actors.at(member).next){
+                        require(member>=0&&member<2&&++count<=2,"SDL result7 target list unbound/cyclic");
+                        const auto p=position(member);require(p.x/256==x&&p.y/256==y,"SDL result7 resident location/list mismatch");
+                        resident|=member==1-id;
+                    }
+                    require(id==0&&x==93&&y==104&&resident&&w.actor(0).state.movement.driving&&w.actor(1).state.movement.driving,"SDL result7 missing genuine moving target resident");
+                    ++curveSeven;sevenPositions={position(0),position(1)};
+                    trace<<"{\"event\":\"actual-Advance7\",\"tick\":"<<runtime->tick()<<",\"actor\":"<<id<<",\"targetX\":"<<x<<",\"targetY\":"<<y<<",\"resident\":"<<1-id<<"}\n";
+                };
+                runtime->step(calls);
+            }
+        }
         if(advanced||action||frame==0||now-lastRender>=16000000){
             lastRender=now;draw();
             if(action){
@@ -156,8 +211,9 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         }
         ++frame;
         if(options.smoke&&std::size_t(frame)==actions.size()){
+            require(curveSeven==1,"SDL result7 acceptance missing");
             require(view.voxelHits>0&&view.shadowHits>0,"SDL shared warm caches never reused");
-            std::cout<<"Owned SDL: "<<frame<<" frames; both selected actors, concurrent movement, stop/deferred body/turret, occupied/future refusal, append/replacement/aim, pause/reset, shared membership/drawing: PASS (native integration only)\n";return 0;
+            std::cout<<"Owned SDL: "<<frame<<" frames; both selected actors, concurrent movement, stop/deferred body/turret, occupied/future refusal, append/replacement/aim, pause/reset, shared membership/drawing, actual Advance7 curve and later arrival: PASS (native integration only)\n";return 0;
         }
         if(!options.smoke)SDL_Delay(std::min(8u,std::max(1u,pacer.sleepHint(milliseconds))));
     }

@@ -1,12 +1,12 @@
 # Recovery evidence — base RA2
 
-[Owned-world Advance admission](OWNED_ADVANCE_WORLD_1006.md) now verifies
-result7 on both genuine moving actors with actual shared Cell membership and
-later complete interleaved drawing. An explicit opt-in policy preserves guarded
-defaults. Warm discarded schedule isolation also passes; full command/clearance
-previews and actual SDL interaction still precede live adoption. The playable
-`--owned-demo` keeps its existing guard. Current evidence and limits are in the
-opening handoff.
+[Commands, full previews and SDL curve admission](OWNED_ADVANCE_RUNTIME_1006.md) now join the
+original result7 continuation to both actual actors in `--owned-demo`. Original
+command/Process/finalization/drawing comparisons and separate warm route/clearance
+isolation checks pass. Actual SDL input reaches a actual result7 interaction with a moving resident on the
+stock map, retains the curve and later arrives. The SDL factory explicitly opts
+in; low-level construction defaults stay guarded. Advance6/scatter remain refused.
+Current evidence and limitations are in the opening handoff.
 
 [Owned runtime integration](OWNED_TERRAIN_RUNTIME_1006.md) routes both actual
 actor records through the same SDL-free owner and schedule used by discarded

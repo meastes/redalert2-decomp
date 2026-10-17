@@ -60,21 +60,25 @@ note for unrelated work.
 
 ## Active ownership contract
 
+- Read `docs/OWNED_ADVANCE_RUNTIME_1006.md`. The bounded SDL factory/reset now
+  explicitly selects ordinaryAdmission after original commands/Process/finalization/
+  drawing proof, full warm route/clearance isolation and actual SDL result7
+  acceptance. Low-level inputs and the factory's optional argument retain guarded
+  defaults. Preserve actual 0/2 projections, all 24 queue words, explicit actor identity,
+  independent commands/turrets/waits and shared map/type/image/pool state. Full
+  previews commit only accepted live floor/order effects; refused/typed6/late
+  blocking/tick-limit/unrelated-fault paths leave source owners and warm renderer
+  values/associations/backing storage unchanged. Telemetry observes actual consumer
+  records without map/floor queries or warming fallback/lazy state. SDL curve
+  acceptance uses ordinary input and movement, no K/position/list edits. K remains
+  an initial diagnostic Drive seed only. Preserve Advance6/scatter and earlier
+  exclusions until their required original caller/world/preview/SDL joins. Current
+  proofs/replays/SDL/totals/limitations are in HANDOFF. No workers/runtime-read expansion.
 - Read `docs/OWNED_ADVANCE_WORLD_1006.md`,
-  `docs/PROCESS_ADVANCE_ADMISSION_1006.md` and `docs/ADVANCE_ADMISSION_1006.md`.
-  Explicit `OwnedUnitAdvancePolicy::ordinaryAdmission` now joins actual Advance0/2/7
-  to both genuine actors on the production mutable world, with real target-Cell
-  membership and later complete interleaved drawing. The default stays guarded;
-  invalid policies refuse before queries and clones retain their construction
-  policy. Separate warm discarded-schedule checks retain full source/renderer
-  isolation. They are native policy checks, not original command/finalization or
-  full route/clearance preview proof. Those joins and actual SDL interaction still
-  precede enabling7 in `--owned-demo`. Preserve all legacy defaults/refusals and
-  actual0/2 projections; Advance6/scatter remain refused. Keep the original
-  current-Cell/fallback/query/placement/admission/index order and all queue words.
-  K fixture inputs seed only an initial Drive curve, never actor positions/lists.
-  Current proof/replays, native/guarded SDL checks and limitations are in HANDOFF.
-
+  `docs/PROCESS_ADVANCE_ADMISSION_1006.md` and `docs/ADVANCE_ADMISSION_1006.md`
+  for the underlying 0/2/7 kernel, true target membership, three separate Process
+  callers and exact current-Cell/fallback/query/placement/admission/index order.
+  Their then-open runtime gates are superseded only in the bounded profile above.
 
 - Read `docs/OWNED_TERRAIN_RUNTIME_1006.md`. The opt-in `--owned-demo` now owns
   one stable world, explicit tick/pause/status and immutable clearance; no dummy

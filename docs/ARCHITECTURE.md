@@ -8,6 +8,10 @@ Process records and one mutable map, plus explicit tick/pause/status and immutab
 clearance. It introduces no mirrored `Simulation` or `Drive`. SDL input names the
 selected actual actor; rendering borrows explicit frame/scene references. See
 [OWNED_TERRAIN_RUNTIME_1006.md](OWNED_TERRAIN_RUNTIME_1006.md).
+The bounded SDL factory explicitly selects ordinary Advance0/2/7 after original
+command/finalization/drawing proof, full discarded-preview isolation and actual
+SDL result7 acceptance; lower-level defaults remain guarded. Advance6/scatter
+remain excluded. See [OWNED_ADVANCE_RUNTIME_1006.md](OWNED_ADVANCE_RUNTIME_1006.md).
 `OwnedUnitOrders` borrows that world for explicit per-actor commands; all command/turret/wait state stays on the world. Direct routing and
 deferred manual turns remain prototype policies. See
 [OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md) for the original command
