@@ -6,6 +6,11 @@ It is intentionally separate from `Simulation` and is not wired into SDL.
 The existing resident demo retains one commandable mover and inspection-only
 Unit1. Base RA2 and Yuri's Revenge remain incomplete.
 
+Per-actor route/stop/pending-body-turn integration is now recorded separately in
+[OWNED_ORDERS_WORLD_1006.md](OWNED_ORDERS_WORLD_1006.md). The command/preview gates
+below describe this owner's earlier construction checkpoint; full scheduled
+preview and runtime/SDL acceptance remain open.
+
 The owner keeps the existing immovable `TerrainUnitContext` at a stable address,
 shared immutable Drive/numeric inputs, persistent per-actor wait records, two
 separate host command records and explicit turret Facings. Actor0's turret is
