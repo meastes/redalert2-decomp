@@ -12,6 +12,36 @@ It never caches native execution or native pass/fail. It is separate from the
 invocation-local immutable inspection cache in [INSPECTION_REUSE.md](INSPECTION_REUSE.md).
 No gameplay, runtime reads, original addresses or recovered algorithms change.
 
+Full-family cache population during the later Process join gives these guarded
+wall measurements. Every normal/sanitizer hit executes its current native
+comparison; original command/label/output streams remain identical to the prior
+family proof.
+
+| Full family | Fresh miss | Normal hit | Sanitizer hit |
+| --- | --- | --- | --- |
+| Moving Unit world | 1,168.187s | 9.304s | 10.916s |
+| Shared ground world | 1,680.606s | 10.374s | 13.633s |
+| Owned command world | 990.793s | 12.760s | 19.114s |
+| Owned Unit processes | 988.848s | 17.699s | 20.184s |
+| Owned Unit world | 852.566s | 12.418s | 18.273s |
+| Owned Advance world | 1,117.969s | 13.591s | 18.586s |
+| Owned Advance runtime | 801.488s | 17.859s | 27.927s |
+
+Receipts and immutable audits:
+`private/map-depth-1006/process-join-candidate-20261017/refresh.json` and the
+corresponding family folders. These compare fresh generation with replay.
+Same-source replay already existed; the new protocol also permits eligible
+native C++/CMake and runner changes while preserving original provenance.
+The first population still pays the full generation cost. These bounded timings
+are not a project-wide speedup or game performance measurement.
+
+The v1 checkpoint has a known cross-command limitation: its full environment
+fingerprint includes `CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX`. These measurements
+are valid within one coordinating command, but a separate Codex command changes
+the key. This was measured before claiming cross-command reuse. A separate
+versioned fix must retain those fields as invocation metadata outside the key
+and prove hits across actual commands; old v1 receipts must remain unchanged.
+
 ## Supported drivers
 
 Eight reviewed `tests/compare_*.py` drivers opt in explicitly:

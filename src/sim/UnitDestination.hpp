@@ -91,6 +91,36 @@ inline void driveDestination(GroundDriveProcessState& d,Coord p,const UnitDestin
     d.destination.y=p.y;store(s,'d',0x38,4,word(p.y));
     d.destination.z=p.z;store(s,'d',0x3c,4,word(p.z));
 }
+// Shared actual ordinary Drive::Move_To guards and stores. Process's idle
+// target branch calls this directly; Foot additionally owns target/timer state.
+inline void moveTo(GroundDriveProcessState& d,Coord point,
+    const UnitDestinationProfile& p,const UnitDestinationInputs& w,const UnitDestinationServices& s){
+    event(s,'m',0,0,0x49fe30);
+    event(s,'b',0x324,0,p.field5c0!=-1||p.field3fc>0);
+    if(p.field5c0==-1&&p.field3fc<=0){
+        int remaining=p.timer594;
+        if(p.timer58c!=-1){
+            const int elapsed=signed32(std::uint32_t(w.tick)-std::uint32_t(p.timer58c));
+            remaining=elapsed>=remaining?0:signed32(std::uint32_t(remaining)-std::uint32_t(elapsed));
+        }
+        event(s,'b',0x328,0,remaining!=0);
+        if(!remaining){
+            event(s,'b',0x1bc,0,p.disabled1bc);
+            if(!p.disabled1bc){
+                event(s,'b',0x1c0,0,p.disabled1c0);
+                if(!p.disabled1c0){
+                    driveDestination(d,point,s);
+                    if(point!=w.empty){
+                        if(!s.cellFlags)throw std::invalid_argument("Missing destination map lookup");
+                        if(s.cellFlags(point)&0x100u)
+                            throw UnsupportedUnitDestination("Destination excludes bridge adjustment");
+                    }
+                }
+            }
+        }
+    }
+}
+
 }
 
 // Complete Foot SetDestination in the ordinary Unit/Drive profile, including
@@ -111,30 +141,7 @@ inline void setOrdinaryFootDestination(UnitDestinationView v,const void* target,
             if(!s.coordinates)throw std::invalid_argument("Missing destination Cell coordinates");
             const Coord point=s.coordinates(target);
             padding=point.y; // output Y aliases the original timer temporary
-            event(s,'m',0,0,0x49fe30);
-            event(s,'b',0x324,0,p.field5c0!=-1||p.field3fc>0);
-            if(p.field5c0==-1&&p.field3fc<=0){
-                int remaining=p.timer594;
-                if(p.timer58c!=-1){
-                    const int elapsed=signed32(std::uint32_t(w.tick)-std::uint32_t(p.timer58c));
-                    remaining=elapsed>=remaining?0:signed32(std::uint32_t(remaining)-std::uint32_t(elapsed));
-                }
-                event(s,'b',0x328,0,remaining!=0);
-                if(!remaining){
-                    event(s,'b',0x1bc,0,p.disabled1bc);
-                    if(!p.disabled1bc){
-                        event(s,'b',0x1c0,0,p.disabled1c0);
-                        if(!p.disabled1c0){
-                            driveDestination(d,point,s);
-                            if(point!=w.empty){
-                                if(!s.cellFlags)throw std::invalid_argument("Missing destination map lookup");
-                                if(s.cellFlags(point)&0x100u)
-                                    throw UnsupportedUnitDestination("Destination excludes bridge adjustment");
-                            }
-                        }
-                    }
-                }
-            }
+            moveTo(d,point,p,w,s);
         }
     }else{
         event(s,'k',0,0,1);event(s,'m',0,0,0x49fef0);

@@ -108,6 +108,29 @@ bool processResidentOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData
 // accepts2 only at the ordinary Unit-kind1/Passive0 rejected-switch boundary.
 // Other nonzero Advance results and flag-zero scatter remain explicit refusals.
 struct GroundDriveMovingWaitState { int start=-1,padding=0,remaining=0; };
+// Joined command/preparation callers borrow the same actual actor timer words.
+// Legacy Process records keep their existing owners and entry scopes.
+struct GroundDriveTimerView { int& start;int& padding;int& remaining; };
+struct GroundDriveProcessResultServices {
+    std::uint8_t& onMap7d;
+    std::uint8_t& flag76;
+    std::uint8_t& flag7a;
+    std::uint8_t& field5b9;
+    std::uint8_t& shortTrack60;
+    std::uint8_t& flag61;
+    std::uint8_t& curve64;
+    GroundDriveTimerView retry;
+    GroundDriveTimerView wait;
+    // Bind actual child algorithms on the same owners, not supplied success.
+    std::function<bool(int,bool)> advance;
+    std::function<bool()> idleTarget;
+    std::function<int()> mission;
+    std::function<bool()> hasTarget;
+    std::function<void()> moveToTarget;
+    std::function<void()> zeroPercentage;
+    std::function<bool()> finishEmptyPreparation;
+    std::function<int()> targetKind;
+};
 struct GroundDriveMovingWaitServices {
     int duration=0,temporaryPadding=0;
     // Supplied failed pathfinder, false accessibility and mission request,
@@ -129,5 +152,14 @@ bool processAdvanceAdmittedOrdinaryGroundDrive(GroundDriveProcessState&,const Dr
     const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
     const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
     GroundDriveMovingWaitState&,const GroundDriveMovingWaitServices&,
+    const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
+// Separate result-bearing caller control through the same Process/preparation
+// kernel. The composition checks ordinary flags325/32D/wake-effect exclusions
+// and binds actual children. Runtime adoption remains a separate gate.
+bool processResultOrdinaryGroundDrive(GroundDriveProcessState&,const DriveData&,int speed,
+    int tick,int timerPadding,const GroundDriveProcessServices&,
+    const std::function<bool(std::int16_t,std::int16_t)>& checkGates,
+    const GroundDriveAdmissionServices&,const GroundDriveResidentRetry&,
+    const GroundDriveMovingWaitServices&,const GroundDriveProcessResultServices&,
     const GroundStateStore& actorStore={},const GroundStateStore& rampStore={});
 }

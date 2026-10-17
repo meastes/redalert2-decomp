@@ -1,4 +1,75 @@
-# Handoff — idle Process target dependency; runtime unchanged
+# Handoff — complete ordinary Process terminal/nearby join; runtime unchanged
+
+A separate SDL-free `processWithTerminalScatter` now joins complete ordinary
+Process/preparation to actual result-bearing Advance, idle/null destination,
+Cell/Unit Scatter and nearby search through one Process/preparation kernel.
+It borrows the same actual actor/Drive/mission/Cell/floor/registry owners and
+actor530/558 timer words. Caller0 consumes nonzero Advance AL as an early false
+return; callers1/2 ignore AL and retain late on-map checks. Named Mark/occupation/
+notification/mission/pathfinder/accessibility/heap/padding effects and initial
+associations remain supplied. Read
+[PROCESS_TERMINAL_SCATTER_1006.md](PROCESS_TERMINAL_SCATTER_1006.md).
+
+**332 scenarios /339 complete original Process calls** match native, executing
+5,253 distinct original instructions. There are174 true/165 false returns,
+42 preparations, actual first/second preparation0/2/6/7, all three Advance
+callers including nonzero AL,136 Advance6 dispatches to each distinct actor and
+272 nearby searches,20 actual null Unit410 calls and3 direct Move_To calls.
+The complete Process root is actor0; this is not yet a complete Process0 ->
+Process1 production join. Healthy400/400, threshold0.5 and each Advance's
+uninitialized frame bytes remain supplied; no dead-stack propagation is claimed.
+Special flag/animation/effect, actor/terrain preparation-target and owned disposal
+paths retain explicit refusals. Other child scopes remain bounded.
+
+Fresh uncached original control reproduces every command/label/output. Current
+normal/sanitizer replays pass with distinct runners. Canonical:
+`private/map-depth-1006/process-terminal-full-v2/`. Current audits, refresh,
+costs, one-shot closure and SDL baseline:
+`private/map-depth-1006/process-join-candidate-20261017/`. The204-record inventory
+retains132 unchanged records, two already accepted current stores cache proofs,
+68 refreshed records across34 affected families (including idle), and two new
+Process records. All old projections and receipt/origin/source/runner identities
+are checked; old receipts and closed finalizers are untouched. Sources and
+runners stayed frozen through verification. Local verification is not independent
+acceptance, an original-game observation or whole-frame/game fidelity.
+
+**1,114 Python tests,71 native guards per mode,67 normal/66 sanitizer root CTests,
+36 affected standalone CTest directories, both new standalone CTests, builds and
+`./test.command` pass.** The rebuilt application passed1,573 actual SDL input/
+drawing frames. Result7 and later arrival PNGs were visually inspected and their
+app/trace/image identities pinned. This rechecks the existing native baseline;
+runtime Scatter/Advance6 remains refused.
+
+Affected-family refresh wall time is5,729.716s, with at most two original-test processes. Aggregate reported original-generation time is10,599.242s; reported native comparisons across fresh/normal/sanitizer take116.697s. Terrain-runtime comparison timing is unavailable. These overlapping totals are not task wall time. There are34 fresh generations,7 v1 misses and14 v1 hits. The read-only closure takes94.294s;38 boundary checks take25.413s, and36 affected build directories take124.993s. Canonical Process generation/comparison takes222.430s/1.580s (236.775s guarded); normal/sanitizer/control guarded wall is 7.689s/9.184s/250.439s. These are verification costs, not game-performance measurements.
+
+The v1 cache's measured hits are within one coordinating command. A read-only
+cross-command check found per-command `CODEX_TOOL_CALL_ID` and sandbox marker
+inside its key. The next infrastructure fix must move those two orchestration
+fields into separately retained invocation metadata and prove separate-command
+hits. Preserve v1 origins; no relabeling/import. This does not invalidate the
+completed original/native streams, but cross-command caching is not yet delivered.
+
+Failed and narrower pilots retain separate source/scope identities. Full-v1
+generated originals but failed actual second-preparation0 coverage; a focused
+13-case repair pilot and full-v2/control pass. `attempt-costs.json` records23
+audited root attempts,14 failed/interrupted, totaling1,187.753s guarded time.
+Fixtures, repeated kind queries, gate trace values, speed association and
+temporary frame boundaries were repaired before final proof. Manual review/
+repair time and some root-build timing are unmeasured. Native screenshots do not
+establish original-frame parity.
+
+Playable capability remains two commandable Rhinos using ordinary Advance0/2/7
+in `./run.command --owned-demo`; build/test entry points remain `./build.command`
+and `./test.command`. Prototype direct routing, clearance, scheduling, controls
+and presentation adapters remain explicit. Next is production mutable ownership,
+then discarded full previews/warm drawing/storage isolation and actual SDL
+displacement. Admission refresh copies cannot serve as shared mutable owners;
+destination assignment is not movement and positive routing remains unjoined.
+Only Apple Silicon macOS is tested. Base RA2, YR and the entire-game goal remain
+incomplete/active. No workers, runtime executable-read expansion, Windows actions,
+downloads, publication or system/Xcode/DRM changes.
+
+## Previous checkpoint — idle Process target dependency
 
 A separate SDL-free `processOrdinaryIdleTarget` dependency now recovers Process's
 inactive-track target branch **before rotation**. It borrows the actual Unit/Drive/

@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Complete ordinary Process with terminal/nearby Scatter](PROCESS_TERMINAL_SCATTER_1006.md)
+matches332 scenarios/339 complete original calls, including all three Advance
+callers, actual first/second preparation0/2/6/7, idle/null destination and direct
+Move_To. Actual actor530/558 words and Drive flags share the same owners as the
+child tree. All three callers execute nonzero AL; only caller0 consumes it as an
+early false return. Fresh uncached control and both runner replays pass. Healthy
+state, per-Advance uninitialized frame bytes, initial associations and named
+effects remain supplied. Production mutable ownership/previews/drawing/SDL remain
+open; runtime Scatter/6 stays refused. The following entries retain their earlier
+checkpoint scopes. HANDOFF identifies the current verification closure.
+
 [Idle target handling](GROUND_DRIVE_IDLE_TARGET_1006.md) now matches 477 scenarios/
 886 original interior executions, including actual null destination children,
 conditional direct Cell words and raw mission5/XYZ predicates. Normal/sanitizer

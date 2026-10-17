@@ -1,5 +1,17 @@
 # Architecture and bounded milestone
 
+`ProcessTerminalScatterWorld.hpp` joins complete ordinary Process/preparation to
+actual result-bearing Advance, idle targets, Cell/Unit Scatter, nearby search
+and destination children on the same borrowed owners. The existing Process and
+preparation kernel has an optional result policy; legacy bindings retain their
+prior scope. Actual actor530/558 timers and Drive60/61/64 flags are borrowed,
+and direct Move_To shares Foot's existing algorithm. Initial records, healthy
+profile, per-Advance frame bytes and named effects remain supplied. This entry
+is unwired; production mutable ownership, full discarded previews/warm drawing
+and SDL displacement still precede runtime Scatter/6. See
+[PROCESS_TERMINAL_SCATTER_1006.md](PROCESS_TERMINAL_SCATTER_1006.md). Earlier entries
+below retain their checkpoint scopes; current receipts belong in HANDOFF.
+
 `GroundDriveIdleTarget.hpp` reconstructs the inactive-track Process interior as a
 separate borrowed dependency. It reuses Unit/Foot/Drive null destination handling;
 actual direct Cell words/raw mission5 predicates and ordered clears stay distinct

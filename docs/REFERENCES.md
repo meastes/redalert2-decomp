@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Complete Process terminal/nearby joining](PROCESS_TERMINAL_SCATTER_1006.md)
+follows exact base4A05F0/4A2670 and the three actual Advance call continuations.
+Existing readable idle, Move_To, movement, destination and map algorithms are
+shared; YR/recomp names provide no base behavior authority. No new upstream
+code/header/generated/lifted output, extracted table or dependency is incorporated.
+Healthy inputs, initial records, temporary frame bytes and named effects remain
+explicit supplied boundaries; no original stack-byte propagation is claimed.
+
 [Idle Process target handling](GROUND_DRIVE_IDLE_TARGET_1006.md) follows exact
 base4A0770 and actual kind/actor Cell/null destination children. Direct Cell words
 and raw mission5 are verified on the supplied base binary, not

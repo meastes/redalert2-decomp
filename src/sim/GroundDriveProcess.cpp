@@ -24,7 +24,8 @@ void consume(GroundDriveProcessState& s,int count,const GroundStateStore& w){
     route(s,23,-1,w);
 }
 // The result-2 extension binds wait state explicitly; legacy entries do not.
-struct MovingWaitBinding { GroundDriveMovingWaitState& state;const GroundDriveMovingWaitServices& services; };
+struct PreparationResult { const GroundDriveProcessResultServices& services;bool output=false; };
+struct MovingWaitBinding { GroundDriveTimerView state;const GroundDriveMovingWaitServices& services; };
 int remaining(int start,int duration,int tick){
     if(start==-1)return duration;
     const int elapsed=signed32(std::uint32_t(tick)-std::uint32_t(start));
@@ -35,17 +36,31 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
     const GroundDriveAdmissionServices* admission,
     const GroundDriveResidentRetry* residentRetry=nullptr,bool preparationFlag=true,
-    MovingWaitBinding* movingWait=nullptr,bool forceSingle=false){
+    MovingWaitBinding* movingWait=nullptr,bool forceSingle=false,
+    PreparationResult* preparationResult=nullptr){
     auto& m=s.movement;
+    const auto timer=preparationResult?preparationResult->services.retry:GroundDriveTimerView{s.retryStart,s.retryPadding,s.retryRemaining};
     const GroundStateStore aw=admission?w:GroundStateStore{},dw=admission?admission->driveStore:GroundStateStore{};
     const auto clearHead=[&]{if(m.head!=Coord{}){
         m.head={};write(dw,0x40,0);write(dw,0x44,0);m.driving=false;write(dw,0x63,0);write(dw,0x48,0);
     }};
-    const auto retry=[&](int word){s.retryStart=tick;s.retryPadding=word;s.retryRemaining=0;
-        write(aw,0x530,tick);write(aw,0x534,word);write(aw,0x538,0);};
-    if(s.route[0]==-1&&!moving(s)){m.head={};m.driving=false;return;}
+    const auto retry=[&](int word){timer.start=tick;write(aw,0x530,tick);
+        timer.padding=word;write(aw,0x534,word);timer.remaining=0;write(aw,0x538,0);};
+    if(s.route[0]==-1&&!moving(s)){
+        if(preparationResult){
+            preparationResult->services.flag61=0;write(dw,0x61,0);clearHead();
+            if(preparationResult->services.mission()==2)preparationResult->output=preparationResult->services.finishEmptyPreparation();
+        }else{m.head={};m.driving=false;}
+        return;
+    }
     if(s.destination==Coord{})return;
+    if(s.route[0]!=-1&&preparationResult&&preparationResult->services.hasTarget()){
+        const auto& child=preparationResult->services;
+        if(child.targetKind()==1||child.targetKind()==15)
+            throw std::invalid_argument("Process preparation actor/terrain target remains unjoined");
+    }
     if(s.route[0]==-1){
+        if(preparationResult&&remaining(timer.start,timer.remaining,tick)!=0)return;
         retry(padding);
         svc.noRoute();return;
     }
@@ -66,7 +81,7 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
             if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
             // Unlike first result 7, no head clear precedes the queue/retry writes.
             route(s,0,-1,aw);retry(residentRetry->firstPadding);
-            prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait);return;
+            prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;
         }
         if(result==2&&movingWait){
             clearHead();
@@ -76,7 +91,7 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
                 wait.padding=movingWait->services.temporaryPadding;write(aw,0x55c,wait.padding);
                 wait.remaining=movingWait->services.duration;write(aw,0x560,wait.remaining);
             }
-            if(remaining(s.retryStart,s.retryRemaining,tick)!=0){
+            if(remaining(timer.start,timer.remaining,tick)!=0){
                 s.preparation57a=0;write(aw,0x57a,0);m.track=-1;write(dw,0x58,-1);return;
             }
             const auto& wait=movingWait->state;
@@ -86,7 +101,7 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
         if(result!=3&&result!=7)throw std::invalid_argument("Ground Process admission result outside 0/3/7 domain");
         if(result==3)(void)gate(cell(next.x),cell(next.y)); // The second gate result is ignored.
         clearHead();
-        if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait);}
+        if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);}
         else{s.preparation57a=0;write(aw,0x57a,0);m.track=-1;write(dw,0x58,-1);}
         return;
     }
@@ -123,6 +138,10 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     // Actual neighbor helper calls the word lookup with wrapped word addition.
     (void)svc.wordCell(std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.x)+nx)),
         std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.y)+ny)));
+    if(preparationResult){
+        preparationResult->services.curve64=0;write(dw,0x64,0);
+        preparationResult->services.shortTrack60=0;write(dw,0x60,0);
+    }
     int track=first*8+second;m.track=track;write(dw,0x58,track);
     if(!data.transitions[std::size_t(track)].rawTrack){track=first*9;m.track=track;write(dw,0x58,track);}
     Coord head=next;const int count=(data.transitions[std::size_t(track)].flags&8)?2:1;
@@ -135,13 +154,13 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
             if(result==6&&residentRetry){
                 if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
                 route(s,0,-1,aw);retry(residentRetry->secondPadding);
-                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait);return;
+                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;
             }
             if(result==2&&movingWait){
-                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,preparationFlag,movingWait,true);return;
+                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,preparationFlag,movingWait,true,preparationResult);return;
             }
             if(result!=3&&result!=7)throw std::invalid_argument("Ground Process second admission outside 0/3/7 domain");
-            if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait);return;}
+            if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;}
             (void)gate(cell(head.x),cell(head.y));route(s,0,-1,aw);m.track=-1;write(dw,0x58,-1);
             head={};
         }
@@ -151,7 +170,7 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     write(w,0x450,signed32(std::uint16_t(s.nextX)|(std::uint32_t(std::uint16_t(s.nextY))<<16)));
     s.preparation57a=0;write(aw,0x57a,0);m.index=0;write(dw,0x5c,0);
     if(admission)clearHead();
-    if(head==Coord{}&&admission){m.track=-1;write(dw,0x58,-1);route(s,0,-1,aw);s.instancePercentage=0.;return;}
+    if(head==Coord{}&&admission){m.track=-1;write(dw,0x58,-1);route(s,0,-1,aw);if(preparationResult)preparationResult->services.zeroPercentage();else s.instancePercentage=0.;return;}
     m.head=head;m.driving=true;m.track=track;
     write(dw,0x63,1);write(dw,0x40,head.x);write(dw,0x44,head.y);write(dw,0x48,head.z);
     (void)svc.cell(head);
@@ -171,7 +190,7 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
     const std::function<bool(std::int16_t,std::int16_t)>& gate,
     const GroundDriveAdmissionServices* admission=nullptr,
     const GroundDriveResidentRetry* residentRetry=nullptr,MovingWaitBinding* movingWait=nullptr,
-    bool advanceDefaultAdmission=false){
+    bool advanceDefaultAdmission=false,const GroundDriveProcessResultServices* result=nullptr){
     if(movingWait&&!movingWait->services.failedRoute)throw std::invalid_argument("Moving resident Process requires explicit failed-route service");
     if(!svc.cell||!svc.wordCell||!svc.liveCell||(!gate&&!svc.reserve)||!svc.markNext||!svc.center||(!admission&&!svc.admit)||!svc.noRoute||!svc.markOccupation||!svc.squareRoot||
        !svc.advance.ground.floor||!svc.advance.ground.mark||!svc.advance.coordinateCell||!svc.advance.wordCell||
@@ -194,26 +213,61 @@ bool process(GroundDriveProcessState& s,const DriveData& data,int speed,
             if(result!=0&&!(movingWait&&result==2))throw UnsupportedGroundAdmission(result);}
         else svc.admit(c,direction,level);
     };
-    const auto advance=[&](bool suppress){
+    const auto advance=[&](bool suppress,int caller){
         if(m.driving&&m.track!=-1)s.instancePercentage=std::clamp(s.percentage,0.,1.);
+        if(result)return result->advance(caller,suppress);
         if(advanceDefaultAdmission){
             const GroundDriveAdvanceAdmissionServices checked{svc.cell,svc.wordCell,admission->check};
             advanceWithOrdinaryAdmission(m,data,speed,s.percentage,tick,suppress,
                 svc.advance,s.route[0],checked,w);
         }else advanceOrdinaryGroundDrive(m,data,speed,s.percentage,tick,suppress,advanceServices,w,s.route[0]);
+        return false;
     };
+    const auto prepareNext=[&]{
+        PreparationResult output{*result};
+        prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,true,movingWait,false,&output);
+        return output.output;
+    };
+    const auto prepareLegacy=[&]{prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,true,movingWait);};
     if(m.track!=-1&&m.driving){
-        advance(false);
-        if(m.track==-1&&(moving(s)||s.route[0]!=-1)){prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,true,movingWait);advance(true);}
-    }else if(m.body.rotating(tick)){s.wasRotating=true;}
-    else{
-        if(s.wasRotating){s.wasRotating=false;svc.advance.notify(0);}
-        if(moving(s)||s.route[0]!=-1){prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,true,movingWait);advance(false);}
+        const bool returned=advance(false,0);
+        if(result&&(returned||!result->onMap7d))return false;
+        if(m.track==-1&&(moving(s)||s.route[0]!=-1)&&(!result||!result->field5b9)){
+            if(result&&result->hasTarget()&&result->targetKind()==15)
+                throw std::invalid_argument("Process post-Advance terrain target remains unjoined");
+            if(result){if(prepareNext()||!result->onMap7d)return false;}else prepareLegacy();
+            (void)advance(true,1);if(result&&!result->onMap7d)return false;
+        }
+    }else{
+        if(result&&result->idleTarget())return false;
+        if(m.body.rotating(tick)){
+            s.wasRotating=true;if(result)write(svc.advance.driveStore,0x62,1);
+        }else{
+            if(s.wasRotating){
+                s.wasRotating=false;if(result)write(svc.advance.driveStore,0x62,0);
+                svc.advance.notify(0);
+                if(result&&(!result->onMap7d||result->flag76||result->flag7a))return false;
+            }
+            bool prepareNeeded=moving(s)||s.route[0]!=-1;
+            if(result){
+                prepareNeeded=false;
+                if(!(result->mission()==5&&!moving(s)) && result->mission()!=16){
+                    if(!moving(s)&&s.route[0]==-1){if(result->hasTarget())result->moveToTarget();}
+                    else prepareNeeded=true;
+                }
+            }
+            if(prepareNeeded){
+                if(result){if(prepareNext()||!result->onMap7d)return false;}else prepareLegacy();
+                (void)advance(false,2);if(result&&!result->onMap7d)return false;
+            }
+        }
     }
     if((m.body.rotating(tick)||(moving(s)&&m.head!=Coord{}&&currentSpeed(speed,s.instancePercentage)>0))&&tick%10==0){
         (void)svc.cell(m.actor.position);(void)svc.cell(m.actor.position);
     }
-    if(s.destination==Coord{}&&m.head==Coord{}&&s.route[0]==-1&&s.instancePercentage>0.)s.instancePercentage=0.;
+    if(s.destination==Coord{}&&m.head==Coord{}&&s.route[0]==-1&&s.instancePercentage>0.){
+        if(result)result->zeroPercentage();else s.instancePercentage=0.;
+    }
     return moving(s);
 }
 }
@@ -223,7 +277,7 @@ bool processAdvanceAdmittedOrdinaryGroundDrive(GroundDriveProcessState& s,const 
     const GroundDriveResidentRetry& retry,GroundDriveMovingWaitState& wait,
     const GroundDriveMovingWaitServices& services,const GroundStateStore& w,const GroundStateStore& rw){
     if(!gate||!admission.check)throw std::invalid_argument("Advance-admitted Process requires gates/admission");
-    MovingWaitBinding binding{wait,services};
+    MovingWaitBinding binding{{wait.start,wait.padding,wait.remaining},services};
     return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry,&binding,true);
 }
 bool processMovingResidentOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
@@ -232,7 +286,7 @@ bool processMovingResidentOrdinaryGroundDrive(GroundDriveProcessState& s,const D
     const GroundDriveResidentRetry& retry,GroundDriveMovingWaitState& wait,
     const GroundDriveMovingWaitServices& services,const GroundStateStore& w,const GroundStateStore& rw){
     if(!gate||!admission.check)throw std::invalid_argument("Moving resident Process requires gates/admission");
-    MovingWaitBinding binding{wait,services};
+    MovingWaitBinding binding{{wait.start,wait.padding,wait.remaining},services};
     return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry,&binding);
 }
 bool processOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
@@ -262,5 +316,16 @@ bool processResidentOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveDa
     if(!gate||!admission.check)
         throw std::invalid_argument("Ground Process requires result-bearing resident admission/gates");
     return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry);
+}
+bool processResultOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData& data,int speed,
+    int tick,int padding,const GroundDriveProcessServices& svc,
+    const std::function<bool(std::int16_t,std::int16_t)>& gate,const GroundDriveAdmissionServices& admission,
+    const GroundDriveResidentRetry& retry,const GroundDriveMovingWaitServices& waiting,
+    const GroundDriveProcessResultServices& result,const GroundStateStore& w,const GroundStateStore& rw){
+    if(!gate||!admission.check||!result.advance||!result.idleTarget||!result.mission||
+       !result.hasTarget||!result.moveToTarget||!result.zeroPercentage||!result.finishEmptyPreparation||!result.targetKind)
+        throw std::invalid_argument("Result Process requires complete explicit child bindings");
+    MovingWaitBinding binding{result.wait,waiting};
+    return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry,&binding,false,&result);
 }
 }
