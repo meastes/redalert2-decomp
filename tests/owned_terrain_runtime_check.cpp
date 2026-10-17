@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/OwnedTerrainRuntime.hpp"
 #include "owned_world_snapshot.hpp"
+#include "owned_command_validation_checks.hpp"
 #include <iostream>
 using namespace ra2;
 namespace {
@@ -31,6 +32,7 @@ int main(int argc,char** argv){try{
     if(argc!=2)return 2;
     GameAssets assets(argv[1],"mp03t4.map");prepareTerrainAssets(assets);prepareStaticScenery(assets);
     auto rt=ownedTerrainRuntime(assets);auto& world=rt->world();const auto initial=owned_check::snapshot(world);
+    owned_command_check::check(world,assets.driveData->stopScale,assets.speed);
     require(!world.context().admission&&&world.actor(0).state!=&world.actor(1).state,"Owned runtime retained legacy admission/actor alias");
     require(!rt->move(88,101)&&owned_check::snapshot(world)==initial,"Unselected command changed world");
     rt->paused=true;rt->step();require(rt->tick()==0&&owned_check::snapshot(world)==initial,"Paused runtime advanced");rt->paused=false;

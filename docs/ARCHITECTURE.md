@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+Normal owned-demo commands now use [bounded command validation](BOUNDED_COMMAND_VALIDATION.md)
+and a discarded command transaction, with zero predicted ticks. Full-journey
+cloned previews remain diagnostics. Moving crossings retain actual tick admission;
+the earlier preview descriptions below document their checkpoint scopes. Process
+comparison also supports explicit original-expectation reuse, and evidence wrapper
+guards follow declared/transitive dependencies instead of unrelated checkout files.
+Production borrowed Scatter ownership/displacement remains pending.
+
 [Complete Process over prepared Scatter owners](BORROWED_PROCESS_SCATTER_1006.md)
 now carries the same actual admission/motion/target/mission/map owners through
 Advance and Process, with address checks before queries and immediate fallback

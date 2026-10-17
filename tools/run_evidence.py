@@ -24,7 +24,9 @@ def hash_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def source_identities(root=ROOT):
+def source_identities(root=ROOT, paths=None):
+    if paths is not None:
+        return {p: hash_file(root / p) for p in sorted(paths)}
     files = {root / 'CMakeLists.txt'}
     for name in ('src', 'tools', 'tests', 'cmake'):
         folder = root / name
@@ -33,6 +35,34 @@ def source_identities(root=ROOT):
                          (path.suffix in ('.cpp', '.hpp', '.h', '.py', '.cmake') or
                           path.name == 'CMakeLists.txt'))
     return {str(path.relative_to(root)): hash_file(path) for path in sorted(files)}
+
+
+def driver_sources(driver, module, root=ROOT):
+    """Guard declared dependencies, transitive local Python and quoted headers.
+
+    The identified runner is already built. Unrelated checkout files are not
+    inputs to this invocation. Older drivers without a source declaration retain
+    the conservative whole-source guard.
+    """
+    if not hasattr(module, 'SOURCES'):
+        return None
+    import re
+    from original_results import python_closure
+    paths = set(module.SOURCES)
+    paths.update(python_closure(driver, {'sources': dict.fromkeys(paths)}, root))
+    pending = [p for p in paths if Path(p).suffix in ('.cpp', '.hpp', '.h')]
+    while pending:
+        path = pending.pop()
+        for name in re.findall(r'^#include "([^"]+)"', (root/path).read_text(), re.M):
+            local = (root/path).parent/name
+            child = local if local.is_file() else root/'src'/name
+            relative = str(child.resolve(strict=True).relative_to(root.resolve()))
+            if relative not in paths:
+                paths.add(relative)
+                pending.append(relative)
+    for path in paths:
+        (root/path).resolve(strict=True).relative_to(root.resolve())
+    return paths
 
 
 def option(arguments, name, required=False):
@@ -52,6 +82,9 @@ def option(arguments, name, required=False):
 
 def input_identities(arguments):
     paths = [option(arguments, name, required=True) for name in ('--exe', '--native')]
+    paths += [p for name in ('--legacy-native', '--direction-data', '--render-data',
+                            '--raster-data', '--geometry-data', '--palette')
+              if (p := option(arguments, name)) is not None]
     expectations = option(arguments, '--expectations')
     if expectations is not None:
         option(arguments, '--report', required=True)
@@ -88,10 +121,14 @@ def main():
         raise ValueError('A new, separate private inspection audit is required')
     if report is None:
         raise ValueError('Use explicit --output or --report for the evidence result')
-    before = {'sources': source_identities(), 'inputs': input_identities(args.arguments)}
+    driver_hash = hash_file(driver)
     module = importlib.import_module(driver.stem)
     if Path(module.__file__).resolve() != driver:
         raise ValueError('Evidence driver import path differs')
+    paths = driver_sources(driver, module)
+    before = {'sources': source_identities(paths=paths), 'inputs': input_identities(args.arguments)}
+    if hash_file(driver) != driver_hash:
+        raise ValueError('Evidence driver changed during import')
     sys.argv = [str(driver), *args.arguments]
     reuse = InspectionReuse()
     passed = False
@@ -101,7 +138,7 @@ def main():
             if not args.uncached:
                 reuse.install_loaded_verifiers(ROOT / 'tools')
             module.main()
-        check_identities(before, {'sources': source_identities(), 'inputs': input_identities(args.arguments)})
+        check_identities(before, {'sources': source_identities(paths=paths), 'inputs': input_identities(args.arguments)})
         passed = True
     except BaseException as failure:
         error = type(failure).__name__ + ': ' + str(failure)
@@ -109,6 +146,7 @@ def main():
     finally:
         record = {'passed': passed, 'error': error, 'driver': str(driver),
                   'arguments': args.arguments, 'identities': before,
+                  'source_guard_scope': 'driver-dependency-closure-v1' if paths is not None else 'whole-source-legacy',
                   'inspection_reuse': not args.uncached, 'inspection_invocation_local_only': True,
                   'invocation_local_only': option(args.arguments, '--original-cache') is None,
                   'original_execution_or_result_cache': option(args.arguments, '--original-cache') is not None,

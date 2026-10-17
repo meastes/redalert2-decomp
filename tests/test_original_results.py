@@ -126,6 +126,35 @@ class OriginalResultsTests(unittest.TestCase):
             reuse.validate(self.validator, e, r, 'hash', self.current)
         self.assertFalse((self.root/'private/cache').exists())
 
+    def test_process_comparison_runner_rebuild_reuses_originals_and_is_guarded(self):
+        self.driver = self.driver.with_name('compare_borrowed_process_scatter.py')
+        self.driver.write_text('def generate():\n import original_fixture\n')
+        legacy = self.runner.with_name('legacy.py');legacy.write_text('legacy-one')
+        first_args = self.args();first_args.legacy_native = legacy
+        initial = dict(self.current, legacy_native_sha256=cache.hash_file(legacy))
+        first, _ = self.run_generation(first_args, initial)
+        legacy.write_text('legacy-two')
+        self.runner.write_text('print("native-two")\n')
+        next_args = self.args();next_args.legacy_native = legacy
+        current = dict(self.current, legacy_native_sha256=cache.hash_file(legacy))
+        current['sources'] = dict(current['sources'], **{'src/movement.cpp': 'rebuilt'})
+        hit, report = self.run_generation(next_args, current)
+        self.assertEqual((first.state, hit.state, self.original_calls), ('miss', 'hit', 1))
+        self.assertEqual(json.loads(report.read_text())['identities'], current)
+        legacy.write_text('changed-during-run')
+        with self.assertRaisesRegex(ValueError, 'runner changed'):
+            hit.check_unchanged()
+
+    def test_process_input_scope_changes_do_not_reuse_originals(self):
+        self.driver = self.driver.with_name('compare_borrowed_process_scatter.py')
+        self.driver.write_text('def generate():\n import original_fixture\n')
+        legacy = self.runner.with_name('legacy.py');legacy.write_text('legacy')
+        for limit in (4, 5):
+            args = self.args();args.legacy_native = legacy;args.pilot_limit = limit
+            reuse, _ = self.run_generation(args)
+            self.assertEqual(reuse.state, 'miss')
+        self.assertEqual(self.original_calls, 2)
+
     def test_cross_invocation_context_keeps_key_and_immutable_origin(self):
         with patch.dict(os.environ, {'CODEX_TOOL_CALL_ID': 'origin-command', 'CODEX_SANDBOX': 'host'}):
             first, _ = self.run_generation()

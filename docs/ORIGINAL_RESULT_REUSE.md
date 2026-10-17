@@ -17,6 +17,42 @@ combine with `refresh`. This execution-policy option does not alter the original
 key. It is useful for predictable native checks in the restricted sandbox.
 V1 entries are historical and unchanged; there is no import or migration.
 
+## Complete Process comparison
+
+`compare_borrowed_process_scatter.py` now supports the same opt-in protocol.
+Its original generator uses authored commands, the exact supplied executable,
+four private derived data identities, and the complete transitive Python oracle/
+inspection closure; it has no native input producer or retained-disc read.
+Both `--native` and `--legacy-native` are comparison-only binaries. Their hashes
+remain in current receipts and during-run guards, but rebuilding either does
+not change the original key. The legacy identity field is excluded only for
+this explicitly reviewed driver. Native-produced input files in other drivers
+remain original dependencies. No prior receipt is imported or relabeled.
+
+Use this normal command with fresh output/audit names; a warm key prints `hit`
+and still runs both current native comparisons and malformed-input guards:
+
+```sh
+DEVELOPER_DIR=/Library/Developer/CommandLineTools \
+PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
+  build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/process-check-new.audit.json \
+  tests/compare_borrowed_process_scatter.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/borrowed-process-scatter/borrowed-process-scatter-vectors \
+  --legacy-native build/process-terminal-scatter/process-terminal-scatter-vectors \
+  --original-cache private/original-results \
+  --output private/process-check-new
+```
+
+Add `--original-cache-require-hit` for a native-only check that refuses a cold
+key. Choose both sanitizer runners for a separate current sanitizer replay.
+Relevant oracle/input/environment changes still cause a miss; there is no
+native-result cache. The wrapper scopes guards to the driver's dependency
+closure; see [INSPECTION_REUSE.md](INSPECTION_REUSE.md). Infrastructure changes
+are themselves conservatively part of the key, so a changed helper pays a first
+generation before reuse. Current measured miss/hits belong in HANDOFF.
+
 ## Separate-command v2 validation
 
 Eight audited invocations pass across four separate real tool commands. Fresh

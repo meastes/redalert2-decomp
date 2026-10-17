@@ -1,5 +1,10 @@
 # Two commandable Units on one owned terrain world
 
+Normal movement acceptance now uses [bounded command validation](BOUNDED_COMMAND_VALIDATION.md),
+with zero future ticks. Full-journey previews described below remain diagnostics;
+their former role as a mandatory runtime command gate is superseded. Current
+SDL/regression receipts and limits belong in the opening HANDOFF.
+
 `--owned-demo` is a bounded two-tank prototype on the supplied `mp03t4.map`.
 Either Rhino can be selected and commanded. The retained `--resident-demo` still
 has one commandable mover and an inspection-only parked tank. Base RA2 and Yuri's
