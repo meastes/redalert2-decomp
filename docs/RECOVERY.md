@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Owned two-Process binding](OWNED_UNIT_PROCESSES_1006.md) now has a canonical
+fresh distinct-address proof and normal/sanitizer replays: 896 original Process
+calls /132 complete interleaved draws on one owned map. Both actors enter actual
+first2/wait/failed-route options, narrow Advance2 and both stationary6 callers.
+Selected ordered stores, all logged queries, returns, complete supported state
+and drawing outputs match; this is not every original machine store or runtime
+adoption. Shared world/command/turret ownership and full preview/SDL acceptance
+remain open; Unit1 stays inspection-only. Current receipts and limits are in
+the opening handoff; the older private-pilot narrative below is historical.
+
 [Selected ordinary Drive stores](GROUND_DRIVE_STORES_1006.md) verifies the
 Advance head/accumulator/track/index/driving stores and corrects the zero-head
 terminal case. A fresh private two-Process trace includes those selected stores

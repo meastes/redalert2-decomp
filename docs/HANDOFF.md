@@ -1,3 +1,91 @@
+# Handoff — explicit owned two-Process binding
+
+`OwnedUnitProcesses.hpp` is now a public assets/simulation-only binding of two
+exact membership-bound Process records and their separate services to one mutable
+map. Its constructor validates shared map/member/slot/fallback identities without
+queries. Both original Units keep their genuine actor/Drive addresses on the same
+guest; no second guest, actor-address substitution or pilot bookkeeping rebinding
+supplies this join. [OWNED_UNIT_PROCESSES_1006.md](OWNED_UNIT_PROCESSES_1006.md)
+records the contract, commands, supplied inputs and remaining integration gates.
+
+The canonical fresh proof and normal/ASan/UBSan replays match **nine scenarios /
+1,064 results / 896 complete original Process calls / 132 complete interleaved
+draws**, including 16,511 selected ordered Process stores, 5,855 logged coordinate/
+floor/word queries, 480 decision/supplied failed-route results and every Process
+return. The complete draws retain another 1,056 selected caller stores plus both
+actor snapshots, matrices/keys, shared caches/indexes/staging/pool, query hashes
+and world RGB565/depth/alpha outputs. This is not every original machine store.
+Initial records and the ticks 100..195 schedule remain supplied.
+
+Actual first-preparation2 occurs 14 times for actor0 and 13 for actor1; each actor
+reaches narrow Advance2 once and first/second stationary6 once each. Six actual
+wait dword stores occur for each actor. Failed-route options 1/2 occur 9/5 times for
+actor0 and 9/4 for actor1. Nonflat draws retain actor0's four body/current-Cell lag,
+two positive and four negative heights; actor1 has two, one and two. Native checks
+pass 54 association refusals, nine unknown-actor refusals, five warm-clone step
+pairs without a decision observer, and two discarded-clone actual Advance6/7
+refusals with live state unchanged. Those native refusals do not execute the
+excluded original aftermath or establish complete runtime preview acceptance.
+
+Current private receipts are `unit-draw-1006/owned-unit-processes-v3/` and refreshed
+`unit-draw-1006/owned-unit-world-v8/`, each with fresh `report.json`, `expected.json`
+and normal/sanitizer replays. Legacy v8 retains all 303 earlier commands/labels/
+expected outputs (210 ticks / 78 draws). V3 retains the full earlier 914-result
+v2 projection, adding the mirrored actor0 following case. V2 remains historical
+against its own source identity, not a current-driver receipt. The new closing
+inventory has **150 replay records: 146 unchanged source/runner records, two
+refreshed owned-world records and two new two-Process records**. The new audit and
+commit state are under `private/unit-draw-1006/owned-unit-processes-candidate/`.
+Do not rerun this or any earlier closed finalizer. No original jobs remain active.
+
+Both vector builds, standalone assets-only header/immovability checks, **935
+Python tests / 67 normal CTests / 66 sanitizer CTests** pass. No existing application
+source, platform/render/CMake source or runtime behavior changed. The arm64 app
+retains SHA256 `814f52598ac7d8a828e04b7644fae885536b4d1c9fb23cf331600ad9bebf1e6f`;
+prior owned-data and actual resident/terrain SDL acceptance below are retained by
+source/app identity, not claimed as new executions. Unit1 remains inspection-only.
+
+Fresh v3 generation took 983.283s; native comparison took 0.358s; wrapper elapsed
+was 999.793s. Legacy fresh generation took 849.312s. They are separate bounded
+verification costs; earlier concurrent runs/repairs are not completely measured.
+A current legacy cached/uncached-inspection control retains equal identities and
+303 outputs: wrapper 11.265s /235.041s, native comparison 0.290s /0.278s during
+concurrent original runs. This is not gameplay performance or a controlled
+project-wide speedup; original execution/results were never cached. The short
+mirrored pilot adds 16 original calls /nine draws separately, not to canonical
+counts. Earlier failed pilots, interrupted return-projection runs and the v2
+coverage gap remain preserved with logs/audits/diagnostics. No expectation was
+weakened or relabeled to pass.
+The first closing attempt found that a direct-clang standalone-header command
+could not locate standard headers. The same header/immovability check passes
+through CMake's `/usr/bin/c++` entry with the existing per-command developer path;
+failed and corrected logs remain private. No source or system toolchain changed.
+
+Both supplied engines retain4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded1.08, supplied1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. The approved private Windows copy already
+existed. No new Windows action/transfer, worker, download/installation, source-
+install/disc/outpost2 write, system/Xcode/DRM change, publication or runtime
+executable-read expansion occurred. Only Apple Silicon macOS is tested. Local
+verification is not independent acceptance. Base RA2 then YR remain incomplete;
+the full-game goal stays active.
+
+Try `./build.command`, `./test.command`, `./run.command --resident-demo`:
+one commandable mover and one inspection-only parked Unit. The new Process
+binding is **not wired into the application**. Initial actor/type/House/visibility/
+heap/camera/planes and named services remain supplied. Routing, clearance,
+selection/picking, controls, layer order and scheduling remain adapters.
+Next: a stable shared world owner with separate command/turret records, complete
+clone/rebind/preview refusal isolation and independent turret command evidence.
+Then selected-actor runtime routing and actual SDL move/stop/body/turret/reset/
+interaction acceptance. **Do not enable Unit1 commands yet.** Read the concrete
+seams in ignored `owned-unit-processes-candidate/NEXT_WORLD_OWNER.md`; two separate
+Simulations would duplicate map ownership. Unsupported Advance6/7, scatter,
+nonzero57A/sound and all earlier route exclusions remain explicit refusals.
+
+---
+
 # Handoff — selected Drive stores and guarded inspection reuse
 
 The ordinary Advance correction and optional selected-store observer are complete.

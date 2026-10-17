@@ -1,4 +1,139 @@
-# Two-Process ownership research — private pilot
+# Explicit owned two-Process binding
+
+The canonical fresh proof and normal/ASan/UBSan replays pass **nine scenarios /
+1,064 results / 896 original Process calls / 132 complete interleaved draws**.
+There are 16,511 selected ordered Process stores, 5,855 logged coordinate/floor/
+word queries, 480 decision/supplied failed-route results and one compared return
+per Process call. Complete drawing checks another 1,056 selected caller stores
+plus the shared pixels, matrices, keys, indexes and pool state. Current receipts
+are `private/unit-draw-1006/owned-unit-processes-v3/`; exact timing, preserved
+projections, regression inventory and delivery state are in [HANDOFF.md](HANDOFF.md).
+
+Actor0/actor1 actually reach first-preparation2 fourteen/thirteen times, narrow
+Advance2 once each and first/second stationary6 once each. Both have six original
+wait dword stores. Failed-route options 1/2 occur 9/5 times for actor0 and 9/4 for
+actor1. Nonflat draws cover lag/positive/negative heights 4/2/4 for actor0 and 2/1/2
+for actor1. Both native builds pass 54 constructor refusals, nine unknown-actor
+refusals, five warm clone step pairs and two actual native Advance6/7 clone
+refusals. These native host checks are not original fault-semantics recovery or
+complete runtime preview acceptance.
+
+`src/assets/OwnedUnitProcesses.hpp` borrows two exact membership-bound
+`GroundDriveProcessState` records and their separate rebound services. It shares
+the actual mutable map, Cells, Next lists, House, occupation, discovery,
+recalculation, floor/fallback and supplied type inputs. The binding is immovable;
+its shared-world callbacks capture it. It has no platform or renderer dependency.
+It does not allocate actors, select one, schedule ticks or enable Unit1 commands.
+Current proof and acceptance status is in the opening [handoff](HANDOFF.md).
+
+The constructor validates both exact actor records, matching shared type speed
+bits, the membership/map pointer table, fallback and every slot association before
+installing callbacks. It performs no coordinate/floor query and warms no lazy
+state. Live admission refreshes the actual membership heads, Next, occupation,
+eligibility, body Facing, queue/head/destination and Drive records of both actors.
+It does not infer activity from the `driving` byte. Unknown actor IDs and malformed
+host associations are explicit native refusals, not recovered original faults.
+
+Per-actor retry inputs and persistent wait records remain separate. Type flags 5,
+Crusher1, House0/allies0, wait duration 8, retry padding 19/-23 and -29/37, wait
+padding 31/-41 and per-call Process padding 7 are supplied at their boundaries.
+The named failed-route service still represents failed pathfinder/accessibility/
+mission effects; it does not implement route finding. Call-local observers are
+optional and are never retained after Process returns.
+
+`original_owned_unit_processes.py` constructs its class-owned extension through
+the overridable movement-fixture factory in `OwnedUnitWorldOracle`. The legacy
+default remains `AttachedResident`. Both Units execute on that same graphics
+guest at their genuine distinct addresses `0x1100000` and `0x4100000`, with their
+distinct Drives. There is no second guest, actor-address substitution or pilot
+`__dict__` rebinding. Both full actor/Drive arenas, immutable inputs, caller stack/
+registers, allowed instructions/writes and selected Advance instruction/offset/
+width checks remain active.
+
+The existing `owned-unit-world-vectors` target has opt-in `--two-processes` mode;
+the legacy argument count and stream remain unchanged. The new canonical driver
+requires fresh preparation/reset/initialization, explicit actor1 route/retry
+inputs and paired Process0 -> Process1 at the same tick before drawing. It
+compares both supported snapshots after every initialization, Process and draw,
+including all 24 queue words and independent retry/wait state. The Process
+projection retains selected ordered actor/Drive/shared stores, all logged
+coordinate/floor/word queries, decisions, supplied failed-route options and one
+terminal return value per call. Complete drawing retains body/part/shadow
+matrices and keys, shared cache/index/staging/pool state, query hashes and world
+RGB565/depth/alpha pixels. This is not every original machine store.
+
+The full scenario definition includes following in both roles, narrow actual Advance2 in both
+roles, both actors entering/leaving a ramp, and stationary first/second result6
+in both roles. Required coverage uses actual original caller returns, stored
+versus current-Cell ramps and positive/negative relative heights, rather than
+scenario names. Each actor must actually initialize wait state and reach both
+supplied failed-route options 1/2; one role cannot stand in for the other.
+Draw-entry/store and Process-entry counts are asserted. Partial
+generation failures save nonaccepted diagnostics; native failures save raw output
+and the complete original diagnostic before comparison. Fresh evidence, source/
+input/runner identities and guarded inspection reuse remain separate from these
+diagnostics.
+
+Native checks reject duplicate/null actor records, differing shared type speed
+bits, mixed map/member tables, a foreign fallback and an altered slot index.
+Warm clones rebind both actors to independent map/member owners, copy logical
+wait state and step both records with no decision observer while the live
+snapshot stays unchanged. Additional discarded clones compute actual native
+Advance admission6/7 and require the corresponding typed unsupported refusal,
+again preserving live state. Those native checks do not execute the excluded
+original Advance6/7 aftermath and do not establish full runtime preview acceptance.
+
+This binding is **not wired into the application**. Independent turret commands,
+the stable shared world owner, full preview/command refusal isolation and selected
+actor runtime/SDL integration remain open. Unit1 stays inspection-only. Initial
+records, type/House/visibility/heap/camera/planes and named services remain
+supplied; routing, clearance, picking, controls, layer scheduling and ticks remain
+host adapters. Full base RA2 then YR remain incomplete.
+
+## Commands for the public binding
+
+```sh
+./build.command
+./test.command
+PYTHONPATH=tools:tests build/tools-env/bin/python -B -m unittest -v \
+  test_owned_unit_processes_evidence test_owned_unit_world_evidence
+
+# Fresh original execution: authorized host Unicorn JIT, NEW private outputs.
+build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/unit-draw-1006/owned-processes-new.audit.json \
+  tests/compare_owned_unit_processes.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/native/owned-unit-world-vectors \
+  --output private/unit-draw-1006/owned-processes-new
+
+# Replay the current canonical stream; use a NEW audit and report each time.
+build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/unit-draw-1006/owned-processes-try.audit.json \
+  tests/compare_owned_unit_processes.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/native/owned-unit-world-vectors \
+  --expectations private/unit-draw-1006/owned-unit-processes-v3/expected.json \
+  --report private/unit-draw-1006/owned-processes-try.json
+# Sanitizer replay: change --native to build/sanitize/owned-unit-world-vectors.
+
+./run.command --resident-demo
+# One commandable mover; Unit1 remains inspection-only.
+```
+
+All proprietary inputs, original streams, receipts, failed/partial diagnostics,
+research and binaries remain ignored. Both private engine copies retain
+4,485,392 bytes / SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Embedded 1.08, supplied 1.006 lineage and reported no-CD provenance remain distinct;
+pristine authenticity is unverified. No upstream/header/generated/lifted code or
+dependency was incorporated. No new Windows action/transfer, worker, download,
+installation, source-install/disc/outpost2 write, system/Xcode/DRM change,
+publication or runtime executable-read expansion occurred. Only Apple Silicon
+macOS is tested.
+
+---
+
+# Two-Process ownership research — historical private pilot
 
 Later [selected Drive-store recovery](GROUND_DRIVE_STORES_1006.md) closes the
 missing observer boundary for head/accumulator/track/index/driving. A separate
