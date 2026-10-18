@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) follows independently
+inspected/executed base6D5E90 and its exact base vtable association. Public names
+supply no behavior; no YR address/header, recomp output or generated/lifted code
+was incorporated. The application adds no executable read.
+
 [Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) follows
 only independently inspected/executed base501B69..501BCF and exact base vtable
 entries. Public names supply no behavior, and no YR address/header, recomp output

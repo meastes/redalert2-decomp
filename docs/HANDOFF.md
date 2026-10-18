@@ -1,5 +1,20 @@
 # Handoff — original Boot Camp recovery
 
+## Techno sight removal — 2026-10-18 UTC
+
+Complete base6D5E90 now preserves actor/owner-country gates, ordered active1E4
+clear, last coordinates/range, low-byte explicit-House selection and the exact
+`54A110` arguments ending in `0,1,1`. Read
+[TECHNO_SIGHT_REMOVAL_1006.md](TECHNO_SIGHT_REMOVAL_1006.md). Fresh evidence has
+96 complete roots and50 supplied reveal-area calls; normal/sanitizer/uncached
+replays have zero misses. Expectation SHA256 is
+`b43b7fa63ef95bb8ae219cdba3341a51ed2679ddec5ce5747a93eb66deda416e`.
+
+The final child argument1 reaches the still-unrecovered increment/removal branch
+of499FC0. Production scheduling remains off. Next recover that branch, then
+compose both sight directions on shared Boot Camp Cells before binding Walk
+arrivalNotification(2). No workers, Windows actions or runtime reads.
+
 ## Infantry argument-2 sight schedule — 2026-10-18 UTC
 
 The exact interior `501B69..501BCF` suffix now preserves the ordered supplied
@@ -13,7 +28,7 @@ expectation SHA256 is
 
 This is an interior proof, not the complete `500AA0` update-position routine.
 All four dispatched children remain separate and production wiring remains off.
-Next recover complete removal `6D5E90` and its visibility-removal child, then
+Complete removal `6D5E90` is now recovered separately; next recover its visibility-removal child, then
 compose repeated arrival state through reveal-area and the shared Boot Camp
 visibility owner before binding `arrivalNotification(2)`. No workers, Windows
 actions or runtime executable-read expansion.

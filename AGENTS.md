@@ -70,11 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TECHNO_SIGHT_REMOVAL_1006.md`. Complete6D5E90 clears active1E4
+  before forwarding last coordinates/range, low-byte selected House and exact
+  arguments through reveal-area with tail0/1/1. The final-argument1 branch of
+  499FC0 remains unjoined; recover it before composing repeated sight or binding
+  arrivalNotification(2). No workers or runtime executable-read expansion.
+
 - Read `docs/INFANTRY_SIGHT_SCHEDULE_1006.md`. Only interior block
   `501B69..501BCF` is joined: supplied `+1D4`, then `+41C` removal, `+418`
   addition and supplied `54A550` with current coordinates/wrapped last-range+3.
   Complete500AA0, all children, entry path and production wiring remain open.
-  Recover complete6D5E90 and its visibility-removal child before binding Walk
+  Complete6D5E90 is recovered separately; recover its visibility-removal child before binding Walk
   `arrivalNotification(2)`; preserve repeated-arrival state and investigate Cell
   crossings separately. No workers or runtime executable-read expansion.
 
