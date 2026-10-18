@@ -3,7 +3,7 @@ import copy,unittest
 import compare_infantry_update_position_effects_e1 as c
 class JoinedInfantryE1Evidence(unittest.TestCase):
  def test_sequences_and_scope(self):
-  rows=list(c.scenarios());self.assertEqual(len(rows),64)
+  rows=list(c.scenarios());self.assertEqual(len(rows),80)
   for _,cmd in rows:c.parse(cmd)
   self.assertIn('src/sim/InfantryPositionEffectsE1.cpp',c.NATIVE)
  def test_guards(self):

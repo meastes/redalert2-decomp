@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) follows
+only independently inspected/executed exact base508530/6C1380 and their exact
+base helpers. Pinned YRpp names `SelectWeapon`, `NeverUse` and `AreaFire` are
+navigation vocabulary; exact base bytes and user-supplied rules establish the
+bounded result. No YR behavior/header/code or generated/lifted implementation
+was incorporated, and the application adds no executable read.
+
 [Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) follow only
 the independently inspected/executed exact base6C2990/548070/47C2C0 bytes and
 actual Boot Camp Cell owners. Pinned YRpp cloak names and Cell field descriptions

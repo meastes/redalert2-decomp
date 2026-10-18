@@ -37,6 +37,16 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         throw std::invalid_argument("Only stock ordinary E1 Walk inputs are currently associated");
     type_.speed5a0=internalSpeed(rules.integer("E1","Speed"));type_.speedType5a4=0; // Explicit supplied Foot type association.
     type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
+    if(rules.get("E1","Primary")!="M60"||rules.get("E1","Secondary")!="Para"||
+       rules.get("E1","ElitePrimary")!="M60E"||rules.get("E1","EliteSecondary")!="ParaE"||
+       rules.integer("E1","TurretCount",0)!=0)
+        throw std::invalid_argument("Only stock E1 weapon-selection inputs are currently associated");
+    auto weapon=[&](InfantryWeaponSelectionWeapon& slot,const std::string& name){
+        if(rules.section(name).empty())throw std::invalid_argument("Missing stock E1 weapon record");
+        slot.identity=&slot;slot.neverUse112=rules.boolean(name,"NeverUse");slot.areaFire126=rules.boolean(name,"AreaFire");
+    };
+    weapon(type_.weaponSelection.weapons[0],"M60");weapon(type_.weaponSelection.weapons[1],"Para");
+    weapon(type_.weaponSelection.eliteWeapons[0],"M60E");weapon(type_.weaponSelection.eliteWeapons[1],"ParaE");
     sightRange_=rules.integer("E1","Sight",-1);
     veteranSight_=hasAbility(rules.get("E1","VeteranAbilities"),"SIGHT");
     eliteSight_=hasAbility(rules.get("E1","EliteAbilities"),"SIGHT");
@@ -185,7 +195,14 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     parent.sight.postSight=[&](Coord,auto,auto,auto){++result.sightPostCalls;};
 
     InfantryPositionEffectsE1Services effects;
-    effects.alternateQuery=[&](const void*){++result.alternateQueries;return 0;};effects.mission=mission;
+    effects.alternateQuery=[&](const void* target){
+        ++result.alternateQueries;InfantryWeaponSelectionServices selection;
+        selection.type=[&]() -> const auto& {++result.alternateTypeQueries;return type_.weaponSelection;};
+        selection.mission=[&]{++result.alternateMissionQueries;return unitDiscoveryMission(a.object.mission);};
+        result.alternateResult=selectInfantryWeaponForNullTarget(
+            {a.state5ac,a.currentTurret10c,a.veterancy118,a.object.kind},target,selection);
+        return result.alternateResult;
+    };effects.mission=mission;
     effects.cellPoint=[&]{++result.effectCellPointQueries;const auto word=[](int value){return std::bit_cast<std::int16_t>(std::uint16_t(value/256));};return TerrainCellPoint{word(a.ground.position.x),word(a.ground.position.y)};};
     effects.cell=[this,&result](TerrainCellPoint point){++result.effectCellQueries;if(result.effectCellQueries>1)++result.mapAssociationCalls;auto& cell=walking_->cellInput(point);
         return InfantryPositionEffectsE1Cell{reinterpret_cast<std::uintptr_t>(&cell),point,cell.flags,0,nullptr};};

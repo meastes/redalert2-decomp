@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp ordinary E1 weapon-selection exit — 2026-10-18 UTC
+
+Complete base508530 ->6C1380 now has a readable normal/elite E1 null-target
+selector. Its64 fresh roots include190 type queries,120 weapon getters,77 normal
+and49 elite slot leaves,16 mission queries and64 kind calls. The accepted proof
+also recovered elite-slot absence falling back to the corresponding normal slot.
+Normal, sanitizer and uncached replays retain64 hits and zero misses; expectation
+SHA256 is `fb6d7dadf7ef9d2d5adf21d06832312f89fe696f67c551830dfcbaa7b89660cd`.
+Read [INFANTRY_WEAPON_SELECTION_E1_1006.md](INFANTRY_WEAPON_SELECTION_E1_1006.md).
+
+The discarded Boot Camp update-position preview now binds the actual GI state,
+veterancy and kind plus four M60/Para normal/elite records under its E1 type
+owner. Stock Para makes three type queries, no selector mission query and returns
+zero. Normal/sanitizer owner checks preserve all live owners. The older complete
+parent receipts retain their supplied508530 identity; next generate a fresh
+complete4C7220/joined500AA0 proof with actual selector, position, map and dirty
+children before any production Cell-crossing schedule. States27..30, positive
+turret count, nonnull-target decisions and combat remain refused. Runtime and
+Objective1 are unchanged. The full normal build,113 normal CTests,112
+SDL-disabled sanitizer CTests and1,340 Python tests pass. A fresh106-tick actual
+host-display SDL regression passes at
+`private/boot-camp-20261018/infantry-weapon-selection-sdl-a2/` and retains
+`objectives_enabled: false`. No workers, Windows actions or runtime reads.
+
 ## Boot Camp position cloak-effect exit — 2026-10-18 UTC
 
 Complete base6C2990 now has a readable coordinate/map/Cell-mask prefix and64
