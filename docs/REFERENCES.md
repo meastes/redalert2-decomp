@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) follows
+only independently inspected/executed base501B69..501BCF and exact base vtable
+entries. Public names supply no behavior, and no YR address/header, recomp output
+or generated/lifted code was incorporated. The application adds no executable
+read; all original execution stays in the private research fixture.
+
 [Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md) uses
 only independently recovered base kernels, the user-supplied mission/map and one
 hash-checked private table extracted from the exact supplied base executable.

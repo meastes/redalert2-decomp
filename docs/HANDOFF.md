@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry argument-2 sight schedule — 2026-10-18 UTC
+
+The exact interior `501B69..501BCF` suffix now preserves the ordered supplied
+`+1D4` mission transition, `+41C(0,0,0,0)` old-sight removal, recovered
+`+418(0,0,0,0)` sight addition boundary and supplied `54A550` post-sight call
+with current coordinates and wrapped `lastSightRange + 3`. Read
+[INFANTRY_SIGHT_SCHEDULE_1006.md](INFANTRY_SIGHT_SCHEDULE_1006.md). Sixty-four
+fresh original blocks and normal/sanitizer/uncached replays have zero misses;
+expectation SHA256 is
+`a3be6f2490ad672d3e1c4216b5688e4ab7c9b40e2a56a14516f60d5f4e3f1931`.
+
+This is an interior proof, not the complete `500AA0` update-position routine.
+All four dispatched children remain separate and production wiring remains off.
+Next recover complete removal `6D5E90` and its visibility-removal child, then
+compose repeated arrival state through reveal-area and the shared Boot Camp
+visibility owner before binding `arrivalNotification(2)`. No workers, Windows
+actions or runtime executable-read expansion.
+
 ## Boot Camp shared visibility ownership — 2026-10-18 UTC
 
 The actual Boot Camp map now owns one shared visibility record per mutable Cell,
