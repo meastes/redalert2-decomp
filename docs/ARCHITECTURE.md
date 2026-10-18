@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Walk head preparation](WALK_HEAD_1006.md) joins actual release/selection/claim,
+mission and overlay-free Cell entry effects on borrowed owners. One transfer
+kernel serves the full ordinary head caller and the arrival's narrower empty
+facade, preserving Object snapshots and borrowed heads. Full queued Process
+preparation/commands, production bindings and ordinary SDL GI walking remain.
+
 [Infantry subcells](INFANTRY_SUBCELL_1006.md) borrow actual Cell occupation words,
 flags and House slots for readable original classification, byte occupation/
 release and ordinary selection. Private order data stays hash-pinned; the offset

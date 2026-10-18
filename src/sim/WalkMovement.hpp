@@ -45,7 +45,8 @@ struct WalkArrivalActor {
 };
 struct WalkArrivalServices {
     // Infantry EC/E8 occupation and174/410/4D0 effects remain named services.
-    // Coordinates are borrowed, as in the original virtual dispatch.
+    // Nonempty head coordinates are borrowed; Object coordinates are snapshots,
+    // as in the actual head helper's virtual dispatch.
     std::function<void(const Coord&)> release,occupy;
     std::function<void(int)> notify;
     std::function<void(int,int)> destination;

@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Walk head preparation](WALK_HEAD_1006.md) follows independently inspected base
+71F590/594770 and actual Infantry/selector/overlay-free476CC0 children. The Cell
+child is entry-effects, not inferred passability. Existing authored subcell,
+RNG and mission kernels are reused; no public/header/generated/lifted game code,
+new extracted data, dependency or application runtime read is added. Public/YR
+names establish no behavior; complete base-root execution supplies the proof.
+
 [Infantry subcells](INFANTRY_SUBCELL_1006.md) follow independently inspected base
 4763D0/4764B0/508410/5084A0, actual483390 initialization and6C7420 House getter.
 Existing YR names establish no base behavior. Authored recovered RNG/numeric

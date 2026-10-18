@@ -1,5 +1,41 @@
 # Handoff — original Boot Camp recovery
 
+## Ordinary Walk head caller — 2026-10-18 UTC
+
+`prepareWalkHead` now joins actual Infantry release/selector/claim, repeated
+mission queries and the actual overlay-free Cell476CC0 entry-effects path on
+borrowed fields and one Cell service. **635 sequences /1,840 complete original
+head roots plus an initializer** match normal/sanitizer and uncached replay.
+Request aliases, saved Object snapshots, late globals, strict wrapped bridge
+height, ordered head/occupation stores and full RNG state are retained. Entered
+nonnull target/building/overlay children refuse; initial records/map/floor/seeding
+remain supplied. **No runtime GI walking or objective transition is delivered.**
+
+Read [WALK_HEAD_1006.md](WALK_HEAD_1006.md) for scope/commands/costs. The shared
+head-transfer kernel also serves the existing arrival's empty-request facade;
+Object coordinates now retain original copy boundaries. The facade's named
+occupation services and scope stay intact. Canonical originals are in
+`private/infantry-walk-20261018/head-fresh-a1/`; `report.json` is original-only,
+`native-comparison.json` records fresh native validation. Current head replays
+report635 hits/zero misses and execute zero originals. ABI/source/input/runner/
+receipt guards remain. Rebuilt prior runners retain4,964 subcell calls,380
+arrivals and624 interpolations in `subcell-replay-*-a2.json`,
+`arrival-replay-*-a4.json`, `movement-replay-*-a5.json`. Four head/four arrival
+guards,69 focused Python tests and six CTests per build pass. Local verification
+is not independent acceptance; no new broad closure or SDL run is claimed.
+
+Fresh proof7.107s (original6.662s); head normal/sanitizer/uncached replay0.367s/
+0.524s/0.659s. Build/check and unavailable task-wall costs are in the note/private
+validation. No original regeneration for native sharing/guard changes, new cache
+framework, workers, Windows actions, downloads, dependencies or runtime reads.
+
+Next join ordinary queued preparation in complete Walk71E220, encountered
+Infantry admission/level/speed and commands on existing production owners, then
+actual SDL walking. Cell476CC0 is entry-effects, not ordinary passability; keep
+its entered effects guarded. Genuine discovery/actions still precede objective
+success. The full-game goal remains active; base RA2/YR remain incomplete.
+Only Apple Silicon macOS is tested.
+
 ## Infantry subcell and occupation dependency — 2026-10-18 UTC
 
 `InfantrySubcell` now recovers classifier, ordinary selector and Infantry
