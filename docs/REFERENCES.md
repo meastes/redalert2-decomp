@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Committed infantry Walk](WALK_MOVEMENT_1006.md) independently locates base
+GUID7A1FA0, constructor71DE00 and actual Walk/Infantry dispatch tables. The pinned
+YRpp Walk/Locomotion declarations supply naming/layout hypotheses only; no
+identified license and no headers/code incorporated. Base unchanged complete
+Process roots establish scoped behavior. Existing authored numeric/placement
+kernels and prepared data are reused without new public/generated/lifted code,
+extracted table, dependency or runtime executable read.
+
 [Boot Camp](BOOT_CAMP.md) consults the existing pinned YRpp
 `b22f1860dd7b100cad57123d4ca5d459b9020d88` paths `TEventClass.h`,
 `TActionClass.h`, `WalkLocomotionClass.h` and `GeneralDefinitions.h` as event/action/

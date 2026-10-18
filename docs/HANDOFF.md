@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Committed infantry Walk dependency — 2026-10-18 UTC
+
+The separate SDL-free `processCommittedWalk` now recovers complete original
+Walk Process paths toward an already selected head at planar distance>=17.
+It borrows actual Foot/Object/Facing fields, uses no tank Drive, and reuses the
+existing numeric/placement/height kernels. **624 original roots** match selected
+ordered stores/services and final state, including616 active interpolations,
+408 crossings and raw moving returns. Named speed/Mark/floor/map/dirty effects,
+initial actor/type/global associations and selected subcell remain supplied.
+Arrival/next-subcell and initial preparation remain explicit refusals. This is
+an internal prerequisite for the first Boot Camp movement lesson, not runtime GI
+walking or an objective transition. The content/selection preview below remains.
+
+Read [WALK_MOVEMENT_1006.md](WALK_MOVEMENT_1006.md) for exact addresses, scope,
+commands and costs. Canonical originals: `private/infantry-walk-20261018/fresh-a1/`;
+strict normal/sanitizer `replay-*-a1.json` run current C++ and zero originals.
+Original/native identities stay separate; source/input/runner/receipt guards
+remain. Four native guards, four Python evidence tests and focused mission/Walk
+CTests pass in both builds. Original ABI/caller/code/table/arena audits pass;
+instructions are unchanged. Fresh1.60s (original1.296s), normal/sanitizer replay
+0.241s/0.346s; build/repair/total wall not separately timed. No unchanged original
+matrix, broad capability closure, SDL rerun or new cache framework is claimed.
+Local verification is not independent acceptance. No new Windows actions,
+downloads, external code/dependencies, workers or runtime reads were added.
+
+Next recover arrival/subcell handling and ordinary Walk preparation on existing
+production owners, then actual SDL infantry movement and genuine discovery/
+action scheduling for the first objective. The full-game goal remains active;
+base RA2/YR remain incomplete. Only Apple Silicon macOS is tested.
+
 ## Boot Camp content and selection checkpoint — 2026-10-18 UTC
 
 `./run.command --boot-camp-preview` now opens original Day 1 terrain/scenery,
