@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Cell visibility mask](CELL_VISIBILITY_MASK_1006.md) adds complete SDL-free
+base6A8D40 primary/secondary mask calculation. It preserves center early returns,
+eight wrapped neighbor lookups, exact directional bits and signed result-table
+selection through the actual map/fallback. The private 256-entry table remains
+explicit startup input and the kernel is not yet joined to production sight.
+
 [Ordinary Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) adds the
 stock-E1 zero-final-argument path through wrappers62FCA0/499FC0. It preserves
 actual Cell lookup, counter/flag/visibility-byte mutation, redraw/discovery

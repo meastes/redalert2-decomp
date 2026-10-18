@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Cell visibility mask](CELL_VISIBILITY_MASK_1006.md) matches128 fresh complete
+base6A8D40 roots with904 actual map548070 calls and98 fallback stores. It covers
+31 center early returns and97 full eight-neighbor paths spanning88 distinct mask
+indices including0/255. Normal/sanitizer/uncached replays retain128 hits and zero
+misses. The private result table remains supplied and production is unchanged.
+
 [Ordinary Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) matches96 fresh
 stock-E1 calls through base62FCA0/499FC0 with actual map548070 and decrement
 child47C840. It covers192 supplied mask outputs,90 redraw/discovery paths,15
