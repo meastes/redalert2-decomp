@@ -41,8 +41,9 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 }
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
+    const bool drawTargets=argc==11&&std::string_view(argv[10])=="--draw-targets";
     const bool advanceAdmission=argc==11&&std::string_view(argv[10])=="--advance-admission";
-    const bool twoProcesses=(argc==10||advanceAdmission)&&std::string_view(argv[9])=="--two-processes";
+    const bool twoProcesses=(argc==10||advanceAdmission||drawTargets)&&std::string_view(argv[9])=="--two-processes";
     if(!twoProcesses)return 2;
     const auto driveData=twoProcesses?readDriveData(readFile(argv[8]),readFile(argv[6])):readDriveData(readFile(argv[8]));
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
@@ -104,6 +105,8 @@ int main(int argc,char** argv){try{
     };
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream input(line);char op=0;input>>op;
+        if(drawTargets&&std::string_view("POIJYD").find(op)==std::string_view::npos)
+            throw std::invalid_argument("Supplied draw-target fixture cannot run movement or commands");
         if(op=='P'){
             reset=false;runtime.reset();world=nullptr;initialContext.reset();context=nullptr;owned.reset();
             map=std::make_unique<prepared_fixture::Map>();map->prepare(input,light);
@@ -277,6 +280,17 @@ int main(int argc,char** argv){try{
             if(target==0)actor.commands.navigationTarget.reset();
             else actor.commands.navigationTarget=target==1?point:world->actor(1-id).state.movement.actor.position;
             world->updateTurret(id,tick);
+        }else if(op=='Y'){
+            int id=-1,x=-2,y=-2;input>>id>>x>>y;
+            if(!drawTargets||!world||id<0||id>1)throw std::invalid_argument("Draw-target initialization mode required");
+            const MapCellInput* target=nullptr;
+            if(x!=-1||y!=-1){
+                if(x<0||y<0||x>=512||y>=512||!(target=owned->table[std::size_t(y)*512+std::size_t(x)]))
+                    throw std::invalid_argument("Supplied draw target requires an existing actual Cell");
+            }
+            // Diagnostic initial-state supply only, never a production command.
+            // Keep the sole real destination field; no mirrored target exists.
+            const_cast<const void*&>(world->movementTargetStorage(id))=target;
         }else if(op=='D'){
 
             if(!map)throw std::invalid_argument("Map must be prepared before Unit draw");
@@ -370,7 +384,8 @@ int main(int argc,char** argv){try{
             s.cell=[&]{const auto p=prepared.unit.location;event({405,unsigned(p.x),unsigned(p.y),unsigned(p.z)});
                 drawMap.coordinate(p);};
             services.metadata={10,8,13,0,1};
-            services.actor494=std::uint32_t(contact);services.contact.firstContact=[&]{return contact!=0;};
+            const OwnedUnitDrawActor drawActor{id,world->actor(id).state,world->actor(id).turret,&world->movementTargetStorage(id)};
+            services.actor494=drawActor.surfaceTarget494();services.contact.firstContact=[&]{return contact!=0;};
             services.contact.contactKind=[]{return 6;};services.contact.contactType1357=[]{return std::uint8_t(1);};
             services.surface=[&](const UnitSurfaceRequest& r){out("surface");rect(r.destination);rect(r.sourceBounds);rect(r.source);rect(r.clip);out(r.blitter,r.depth,r.gradient,r.brightness,r.extra);stage();};
             GroundUnitBodyServices bodyServices;
@@ -398,6 +413,8 @@ int main(int argc,char** argv){try{
             for(int id:{0,1}){const auto& c=world->actor(id).commands;const auto target=c.navigationTarget.value_or(Coord{});
                 out("command-view",id,c.navigationTarget.has_value(),target.x,target.y,target.z,
                     c.pendingBodyTurn.has_value(),c.pendingBodyTurn.value_or(0),c.stopRequested);}
+            if(drawTargets)for(int id:{0,1}){const auto* p=world->movementTarget(id);
+                out("draw-target",id,p?int(p->position.x):-1,p?int(p->position.y):-1);}
         }
         if(!input)throw std::invalid_argument("Incomplete owned world command");input>>std::ws;if(!input.eof())throw std::invalid_argument("Trailing owned world command");std::cout<<'\n';
     }

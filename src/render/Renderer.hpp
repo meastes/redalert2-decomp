@@ -102,6 +102,7 @@ public:
     struct OwnedActorTelemetry {
         int id;Coord location;std::uint16_t body,turret;
         int depth,relativeHeight,storedRamp,cellRamp;
+        bool target494;
     };
     std::vector<OwnedActorTelemetry> ownedDraws;
     Renderer(const GameAssets& assets,int width,int height,const std::string& playerColor="DarkRed",int detail=2);

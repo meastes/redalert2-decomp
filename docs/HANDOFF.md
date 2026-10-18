@@ -1,5 +1,72 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Preserve actual targets through drawing — 2026-10-17
+
+Owned scenes now borrow the actual actor494 destination field from their own
+immovable world. The surface consumer receives its zero/nonzero state without
+narrowing a host pointer. Contact construction remains separately supplied and
+empty. The original shared owned fixture no longer writes actor494 from contact
+mode before its audit; both actors' targets are guarded across binding and the
+complete original call. Earlier ordinary null-target proofs keep their scope.
+See [OWNED_TARGET_DRAWING_1006.md](OWNED_TARGET_DRAWING_1006.md).
+
+Fresh exact-binary drawing proof matches **40 results /24 complete original draws**
+with null, one/both nonnull, distinct/swapped actual Cell targets and subsequent
+clears on distinct owners sharing graphics state. Targets are explicit supplied
+diagnostic setup. **Zero Process roots execute in that proof.** Complete draw
+tokens, actor/Drive preservation, target coordinates, pixel/depth/alpha hashes,
+cache and map/floor/query outputs are checked. The private vector mode refuses
+movement/commands; no production target setter, mirrored world, new algorithm,
+dependency or executable read is added.
+
+The native preparation encounter also draws immediately after resident dispatch,
+before routing; it observes the resident's actual nonnull target at the surface
+binding and preserves both target identities. Existing displacement/arrival,
+independent commands, clone/fault and warm drawing checks pass. This remains
+native integration, **not original Scatter Process1 or SDL displacement proof**.
+
+The changed original fixture receives a fresh ordinary pilot identity:
+**16 Process calls (8 per actor),9 complete draws /29 results**. All commands,
+labels and complete expectations equal the retained earlier pilot. New immutable
+original key: `7f7cc281a825673e024157c054b69cc74f1ae3f0b59bf699eebbe0f9c32f1b22`.
+Current normal/sanitizer require-hit replays take **6.09s/6.27s** and execute zero
+originals. Fresh ordinary wall/generation is125.80s/116.394s. The new drawing
+proof takes228.88s wall /220.276s generation /0.155s native comparison. Its normal
+and sanitizer current-source replays take3.99s/4.44s with zero originals.
+The same normal runner's uncached-inspection control takes265.02s and matches
+all40 results with zero originals; this is a command-pair measurement, not a
+project-wide speedup. Receipt/scope/stream/artifact validation:
+`private/target-drawing-validation-20261017/validation.json`. Exact commands,
+control and accepted receipts are in the subsystem note.
+
+**1,172 Python tests,67 root CTests, normal/sanitizer runtime and encounter checks,
+build/test.command and the actual1,573-frame SDL smoke test pass.** The SDL trace
+and all58 PPMs equal the retained baseline; normal SDL still selects ordinary
+admission0/2/7 with Scatter/6 guarded. App SHA256:
+`743ee17629c0b3c4ecfdb1272a6fad6459b1f36317ff68d1e8bd104507805e74`.
+Build/test.command are22.15s/0.87s; final Python7.95s CLI /6.185s reported.
+Normal/sanitizer dedicated checks take4.05s/47.46s, sanitizer build11.55s and
+SDL13.88s. Initial focused normal build and manual repair/total task wall were
+not measured. Overlapping samples are not additive or a project-wide speedup.
+
+The first new drawing attempt completed original generation but failed the new
+comparison parser on initialization's placement-event prefix. Its true failed
+audit and diagnostic remain private. A focused regression covers the repair;
+every complete draw token is still compared. Acceptance uses a second fresh
+original run, preserving the first diagnostic and earlier receipts. No unchanged
+full matrix, whole inventory or closed finalizer was rerun.
+
+Next join the representative distinct-original Process0 then Process1 Scatter
+interaction and interleaved target-preserving drawing to these same production
+owners, retaining scoped dispatched-actor writes and correct destination410 /
+supplied mission414 services. Then demonstrate displacement through ordinary
+SDL input/drawing before adopting Scatter there. Initial targets in the focused
+drawing proof do not substitute for actual decisions or movement. Build/run/test:
+`./build.command`, `./run.command --owned-demo`, `./test.command`. Only Apple
+Silicon macOS is tested. Local verification is not independent acceptance or
+whole-frame fidelity; base RA2/YR remain incomplete and the full-game goal active.
+No workers, Windows actions, transfers, downloads, publication or system changes.
+
 ## Inspection overhead reduction — 2026-10-17
 
 The evidence wrapper now reuses exact byte histograms across distinct immutable

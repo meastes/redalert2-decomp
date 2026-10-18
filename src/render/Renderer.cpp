@@ -306,6 +306,9 @@ void Renderer::drawPatchedVehicle(const Simulation* sim,int tick,PixelPoint at,P
     // Do not infer tunnel/bridge/cliff fields from the native map representation.
     w.map.cellPredicate=[](const FootDepthCell&){return false;};w.baseDepth=[&]{return flatUnitDepthAdjust(heightScale_,owned?actor.coordinates.z:sim->elevation*104);};
     w.contact.firstContact=[]{return false;};w.contact.contactKind=[]{return 0;};w.contact.contactType1357=[]{return std::uint8_t(0);};
+    // The recovered surface consumer tests only zero/nonzero. Empty contacts
+    // remain supplied, independently of the real movement target's lifetime.
+    w.actor494=owned?owned->surfaceTarget494():0;
     const auto contains=[](const VoxelSnapshotIndex& i,int key){const auto keys=i.keys();return std::find(keys.begin(),keys.end(),key)!=keys.end();};
     c.draw=[&](bool,PixelPoint,PixelRect,int b){
         lastUnitBrightness=b;
@@ -395,7 +398,7 @@ void Renderer::drawPatchedVehicle(const Simulation* sim,int tick,PixelPoint at,P
         {renderWidth_,renderHeight_,colors_,depth_,alpha_,unitConverter().shades});
     if(!beforeShadow.empty())for(std::size_t i=0;i<colors_.size();++i)shadowPixels+=colors_[i]!=beforeShadow[i];
     if(owned)ownedDraws.push_back({owned->id,actor.coordinates,input.bodyHeading,input.turretHeading,
-        lastUnitDepth,lastUnitRelativeHeight,lastUnitStoredRamp,lastUnitCellRamp});
+        lastUnitDepth,lastUnitRelativeHeight,lastUnitStoredRamp,lastUnitCellRamp,w.actor494!=0});
 }
 void Renderer::drawDynamic(const Simulation* sim,int tick,bool shadows,bool useShadowCache,bool useVoxelCache,OwnedUnitDrawScene* scene) {
     const auto origin=viewportOrigin();

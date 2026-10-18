@@ -91,6 +91,11 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
   positive route response per Process, supplied zero close threshold and normal
   SDL Scatter/6 guard until distinct-original interaction/SDL acceptance. Routing,
   the response budget, thresholds and scheduling remain supplied policies.
+- Owned drawing borrows the actual actor494 field. The original fixture must
+  preserve targets before its supplied bindings as well as during the call;
+  never clear/restore them to obtain a draw. Empty contacts remain separately
+  supplied. `OWNED_TARGET_DRAWING_1006.md` is a drawing dependency check, not
+  original Scatter Process1 or SDL displacement acceptance.
 - Normal command acceptance now uses bounded supported-domain/command validation
   in `OwnedUnitMoveCommand.hpp`, and faithful execution during ticks, without
   proof of eventual arrival. Preserve rejection without partial

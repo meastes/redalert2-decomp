@@ -116,6 +116,7 @@ public:
     }
     int selected()const{return selected_;}
     bool hasScatter()const{return processes_->hasScatter();}
+    const void* const& movementTargetStorage(int id)const{checkActor(id);return processes_->movementTargetStorage(id);}
     const MapCellInput* movementTarget(int id)const{checkActor(id);return processes_->movementTarget(id);}
     const MapCellInput* pendingScatterRoute(int id)const{checkActor(id);return processes_->pendingScatterRoute(id);}
     void scatterRouted(int id){checkActor(id);processes_->scatterRouted(id);}

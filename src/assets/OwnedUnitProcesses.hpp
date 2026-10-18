@@ -137,6 +137,7 @@ public:
             admissionActors_,wait,*inputs_.scatter);
     }
     bool hasScatter()const{return bool(scatter_);}
+    const void* const& movementTargetStorage(int id)const{return admissionActors_.at(std::size_t(id)).destination.target494;}
     const MapCellInput* movementTarget(int id)const{return static_cast<const MapCellInput*>(admissionActors_.at(std::size_t(id)).destination.target494);}
     const MapCellInput* pendingScatterRoute(int id)const{return scatter_?scatter_->pendingRoute(id):nullptr;}
     void scatterRouted(int id){if(scatter_)scatter_->routed(id);}
