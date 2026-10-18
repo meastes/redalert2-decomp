@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) now share the
+existing Foot/registry/neighbor/map/House kernels and borrow the same actor/Cell/
+House fields through head/interpolation/arrival. The explicit diagnostic join
+supports result0 continuation; its parity map and movement speed remain supplied.
+No second movement algorithm, production default or runtime read is introduced.
+Production speed/commands, animation/drawing and actual SDL walking remain next.
+
 [Queued infantry Walk](WALK_QUEUED_1006.md) extends the same borrowed movement
 kernel through ordinary result0 preparation, actual head/occupation, subsequent
 interpolation/arrival/Stop and empty-destination idle. The actual level helper

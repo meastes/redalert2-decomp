@@ -1,5 +1,47 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry admission joined to queued Walk — 2026-10-18 UTC
+
+`ordinaryInfantryAdmission` now reuses the actual shared Foot/registry/neighbor/
+map/House kernels, and an explicit queued Walk diagnostic binds it to the same
+actor, Cell occupation/flags/levels and House as head/interpolation/arrival.
+**1,600 standalone sequences /2,660 complete Infantry roots** and **199 joined
+sequences /2,093 complete original Process roots plus three initializers** match.
+No second movement algorithm or application default changed. **The Boot Camp
+preview remains static; no runtime GI walking or objective transition is delivered.**
+
+Read [INFANTRY_ADMISSION_1006.md](INFANTRY_ADMISSION_1006.md) for preserved numeric/
+occupation/registry behavior, refusals, exact commands and costs. Canonical
+original-only receipts are `private/infantry-walk-20261018/admission-fresh-a2/`
+and `walk-admission-fresh-a1/`; their `report.json` files are immutable. Standalone
+`admission-replay-*-a2.json` and joined `walk-admission-replay-*-a1.json` retain
+all outputs with zero original execution. Current rebuilt legacy queued normal/
+sanitizer `queued-replay-*-a2.json` retain all580 sequences /1,557 Process roots.
+ABI/stack/arena/code/table/source/runner/input/receipt guards remain. The81 focused
+Python tests and seven CTests per build pass. Local verification is not independent
+acceptance; no new broad closure or SDL acceptance is claimed.
+
+Standalone actual results0/2/7 preserve signed wrapped early height, distinct
+registry+24/+28, saved/late occupation and zero/NaN speed handling. Other residents,
+overlays, permission/2F4 and hostile weapon children refuse. The complete Process
+join supports result0 continuation only; its diagnostic parity map/floor/speed/
+Mark/notification/destination/reset and initial metadata remain supplied.
+Standalone actual map/fallback coverage does not make this join a production map.
+
+Fresh originals2.540s standalone /7.313s joined. Joined normal/sanitizer/uncached
+replay0.396s/1.256s/1.986s; standalone0.420s/4.922s/0.757s. A failed standalone
+result6 coverage guard is preserved: that result needs the unjoined count3
+resident branch. Its original-side guard repair required fresh a2; subsequent
+native-only changes reused eligible expectations. Costs/unavailable measurements
+and hashes are in the note and private validation records. No new cache framework,
+workers, Windows actions, downloads, dependencies or runtime executable reads.
+
+Next recover ordinary Infantry speed/commands on existing production owners,
+cover encountered nonzero admission continuations, then animation/drawing and
+actual SDL walking. Genuine discovery/actions still precede first-objective
+success. Full-game goal stays active; base RA2/YR remain incomplete. Only Apple
+Silicon macOS is tested. Earlier next steps retain their checkpoint scopes.
+
 ## Ordinary queued Walk Process — 2026-10-18 UTC
 
 `processQueuedWalk` now joins queued result0 preparation, actual head/subcell/

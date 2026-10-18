@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) follow exact
+base503190 dispatch and its actual4C8730/47A130/476AC0/548070/4E5500 children.
+Infantry registry and occupation behavior is verified independently of Unit703040;
+public/YR names establish no base behavior. Existing authored kernels and private
+fixture data are reused, without new public/header/generated/lifted code,
+extracted tables, dependencies or application executable reads.
+
 [Queued infantry Walk](WALK_QUEUED_1006.md) follows independently inspected base
 71E220/5D47D0/5D51E0 and4916D0 initialization, with actual head/Infantry children.
 Base dispatch identifies503190 as Infantry admission; the recovered Unit policy

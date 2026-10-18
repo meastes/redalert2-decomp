@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) match2,660
+complete original Infantry roots and2,093 complete Process roots plus three
+initializers. Standalone actual map/fallback and diagnostic joined parity-map
+coverage retain distinct scopes. Normal/sanitizer/uncached current-native replay
+retains original-only provenance, selected store ordering,24 route words and RNG.
+Other-resident/overlay/permission/hostile children and nonzero Process admission
+continuations refuse. No production GI movement/SDL/objective claim follows.
+
 [Queued infantry Walk](WALK_QUEUED_1006.md) matches580 sequences /1,557 complete
 Process roots plus two initializers with actual head/subcell/occupation and
 level/double-current-Cell children. Current normal/sanitizer/uncached replays
