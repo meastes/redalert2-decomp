@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/WalkHead.hpp"
 #include "sim/InfantryAdmission.hpp"
+#include "sim/InfantrySpeed.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include "assets/InfantrySubcellData.hpp"
 #include "assets/MovementData.hpp"
@@ -58,8 +59,9 @@ void guards(){
 }
 int main(int argc,char** argv){try{
     if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}
-    const bool admissionMode=argc==6&&std::string(argv[5])=="--admission";
-    if(argc!=5&&!admissionMode)throw std::invalid_argument("Queued Walk requires render/raster/direction/subcell data [--admission]");
+    const bool speedMode=argc==6&&std::string(argv[5])=="--speed";
+    const bool admissionMode=speedMode||(argc==6&&std::string(argv[5])=="--admission");
+    if(argc!=5&&!admissionMode)throw std::invalid_argument("Queued Walk requires render/raster/direction/subcell data [--admission|--speed]");
     const auto render=readRenderData(readFile(argv[1]),PatchedEngineSha);
     const auto raster=readRasterData(readFile(argv[2]),PatchedEngineSha);
     const auto direction=readDirectionData(readFile(argv[3]),PatchedEngineSha);
@@ -75,7 +77,13 @@ int main(int argc,char** argv){try{
         // supplied admission service and existing immutable original receipts.
         std::array<std::int64_t,11> options{};
         if(admissionMode)for(auto& x:options)if(!(in>>x))throw std::invalid_argument("Missing joined admission field");
-        std::string extra;if(cmd!=(admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
+        std::array<std::uint64_t,8> speedOptions{};
+        if(speedMode)for(auto& x:speedOptions)if(!(in>>x))throw std::invalid_argument("Missing joined speed field");
+        if(speedMode){
+            if(speedOptions[0]>UINT32_MAX)throw std::invalid_argument("Country speed float bits");
+            for(std::size_t i=4;i<8;++i)if(speedOptions[i]>255)throw std::invalid_argument("Infantry speed flag");
+        }
+        std::string extra;if(cmd!=(speedMode?'V':admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
         if(admissionMode){
             for(auto i:{0,1})if(options[std::size_t(i)]<0||options[std::size_t(i)]>255)throw std::invalid_argument("Admission flag");
             if(options[2]<0||options[2]>8||options[3]<INT32_MIN||options[3]>INT32_MAX||options[4]<0||options[4]>UINT32_MAX)
@@ -162,6 +170,14 @@ int main(int argc,char** argv){try{
             };
         }
         WalkMovementServices services;services.trace=[](auto c,auto x,auto y,auto z){event(c,x,y,z);};services.speed=[&]{return int(v[8]);};
+        const int baseSpeed=int(v[8]);const float countrySpeed=std::bit_cast<float>(std::uint32_t(speedOptions[0]));
+        const double speedMultiplier=std::bit_cast<double>(speedOptions[1]),veterancy=std::bit_cast<double>(speedOptions[2]),veteranBonus=std::bit_cast<double>(speedOptions[3]);
+        const auto speedFlag=std::uint8_t(speedOptions[4]),speedTypeFlag=std::uint8_t(speedOptions[5]),veteranSpeed=std::uint8_t(speedOptions[6]),eliteSpeed=std::uint8_t(speedOptions[7]);
+        InfantrySpeedServices speedServices{
+            [&]{return InfantrySpeedType{baseSpeed,veteranSpeed,eliteSpeed,speedTypeFlag};},
+            [&]()->const float&{return countrySpeed;},[&]()->const double&{return veteranBonus;},
+            [](char k,int x){event(k,x);}};
+        if(speedMode)services.speed=[&]{return infantrySpeed({veterancy,percentage,speedMultiplier,speedFlag},speedServices);};
         services.placement.mark=[](int kind){event('K',kind);};services.placement.floor=[&](Coord p){event('F','s',p.x,p.y,p.z);return int(v[9]);};
         services.lookup=[&](TerrainCellPoint p)->WalkMovementCell&{event('B',p.x,p.y);return cells[std::size_t((p.x^p.y)&1)].movement;};
         services.currentCell=[&](Coord p)->WalkMovementCell&{return lookup(p).movement;};
