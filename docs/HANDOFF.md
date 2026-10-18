@@ -1,5 +1,44 @@
 # Handoff — original Boot Camp recovery
 
+## Walk borrows production Cell fields; Infantry Mark verified — 2026-10-18 UTC
+
+`PreparedWalkMap` now binds live level/flags, coordinate/word lookups, fallback
+and floor cache to the existing `MutableUnitMap`. It owns no map/actor/occupation
+and performs no query during binding. Walk retains one movement kernel; old
+diagnostics now borrow actual `MapCellInput` fields. Cold/fallback/late-field/
+clone/crossing checks pass. **Boot Camp remains static; actual GI ownership,
+membership, animation/drawing, SDL walking and objective transitions remain open.**
+Read [WALK_PRODUCTION_MAP_1006.md](WALK_PRODUCTION_MAP_1006.md) for scope/commands.
+
+Exact base Infantry kind15/type+5A8/nonnull Walk-layer2 dispatch now matches the
+existing Mark kernel: **645 sequences /921 complete original roots**. Canonical
+original-only receipts: `private/infantry-walk-20261018/infantry-mark-fresh-a1/`.
+Normal/sanitizer/uncached replays each have645 hits/zero misses/zero original
+execution. Actual Infantry map insertion/removal and special-event effects,
+initial records and supplied frame resets remain services. This is not the
+Infantry membership or Process join and does not establish E1 initialization.
+
+Current rebuilt `map-*-a1` walking replays retain165 route,580 queued,199 admission,
+121 speed and251 command-Process sequences plus380 arrivals/624 committed roots;
+route uncached control also passes. Unit Mark replays retain all4,263 sequences /
+11,667 roots. Eleven focused CTests per build and103 Python tests pass. No old
+original regeneration, broad closure, SDL rerun or new runtime reads. Local
+verification is not independent acceptance. Attachment retry remains completed.
+
+New Mark originals0.201s; replay drivers0.258s/0.397s/0.592s normal/sanitizer/
+uncached. Walking-family wrapper totals4.576s/8.182s normal/sanitizer; costs overlap.
+Private `map-validation.json` records identities/costs/failure scopes. Initial
+make needed another invocation for the newly generated target; a pre-generation
+test's overstated count floor was corrected. No failed original/native comparison.
+Total build/manual implementation/repair/task-wall costs are unavailable.
+
+Next finish actual GI/E1 ownership and Infantry membership/admission/occupation
+on this map, then encountered retarget/route-failure and animation/drawing/SDL
+walking. Actual discovery/scheduler/actions still precede the first objective
+transition. No workers, Windows actions, dependencies or cache framework.
+Full-game goal stays active; base RA2/YR remain incomplete. Only Apple Silicon
+macOS is tested. Earlier next steps retain checkpoint scopes.
+
 ## Infantry orders joined through Walk route refill — 2026-10-18 UTC
 
 Actual Infantry/Foot commands now join the same Walk kernel through retry wait,

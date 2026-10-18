@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/WalkMovement.hpp"
 #include "assets/MovementData.hpp"
+#include "assets/WalkCellView.hpp"
 #include "assets/PreparedData.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
@@ -54,7 +55,8 @@ int main(int argc,char** argv){try {
         Facing body{std::uint16_t(v[20]),std::uint16_t(v[21]),v[22],v[23],256};
         auto a1=std::uint8_t(v[10]),a2=std::uint8_t(v[11]);double percentage=.375;
         WalkMovementState state{{17,23,31},{v[3],v[4],v[5]},std::uint8_t(v[12]),173,197};
-        WalkMovementCell old{std::int8_t(v[15]),std::uint32_t(v[17])},next{std::int8_t(v[16]),std::uint32_t(v[18])};
+        MapCellInput old,next;old.level=std::int8_t(v[15]);old.flags=std::uint32_t(v[17]);
+        next.level=std::int8_t(v[16]);next.flags=std::uint32_t(v[18]);
         int queries=0;
         WalkMovementServices services;
         services.trace=[](auto c,auto x,auto y,auto z){event(c,x,y,z);};
@@ -66,9 +68,9 @@ int main(int argc,char** argv){try {
             if(kind&&(v[19]&4))ground.position.z=signed32(std::uint32_t(ground.position.z)+11);
         };
         services.placement.floor=[&](Coord p){event('F',p.x,p.y,p.z);return v[13];};
-        services.lookup=[&](TerrainCellPoint p)->WalkMovementCell&{event('B',p.x,p.y);return queries++==0?old:next;};
-        services.currentCell=[&](Coord p)->WalkMovementCell&{event('N',p.x,p.y,p.z);return next;};
-        services.dirty=[&](WalkMovementCell& c){if(&c!=&next)throw std::logic_error("Wrong dirty Cell");event('D');};
+        services.lookup=[&](TerrainCellPoint p)->WalkMovementCellView{event('B',p.x,p.y);return borrowWalkCell(queries++==0?old:next);};
+        services.currentCell=[&](Coord p)->WalkMovementCellView{event('N',p.x,p.y,p.z);return borrowWalkCell(next);};
+        services.dirty=[&](WalkMovementCellView c){if(c.identity!=&next)throw std::logic_error("Wrong dirty Cell");event('D');};
         for(const auto mode:{FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO}) {
             // Each command is run only once; incoming modes vary by tick bits.
             if(mode!=std::array{FE_TONEAREST,FE_DOWNWARD,FE_UPWARD,FE_TOWARDZERO}[std::uint32_t(v[24])&3])continue;

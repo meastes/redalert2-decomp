@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Walk's production map binding](WALK_PRODUCTION_MAP_1006.md) borrows actual
+`MapCellInput` level/flags and the existing `MutableUnitMap` lookups/fallback/
+floor cache, with no copied Cells, extra actor/map or query during binding.
+Diagnostic replays preserve all earlier walking outputs. Actual Infantry/Walk
+Mark dispatch now verifies reuse of the existing Mark kernel; insertion/removal
+effects remain supplied. GI ownership/membership/admission, E1 inputs and drawing/
+SDL still precede walking. The Boot Camp preview remains static.
+
 [Infantry command/Walk route refill](WALK_ROUTE_1006.md) now connects actual
 commands, retry timers, successful supplied route writes and actual arrival
 commands through the existing movement kernel. Borrowed additional state does
