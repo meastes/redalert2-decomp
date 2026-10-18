@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Reveal-area parent — 2026-10-18 UTC
+
+Complete base54A110 now preserves projected center composition, radius clamp/
+trim, current/allied House resolution, circular spread admission, distinct
+primary/height Cell tables, shared fallback ordering, flag40 clears and exact
+fog/ordinary child arguments. Read [REVEAL_AREA_1006.md](REVEAL_AREA_1006.md).
+Fresh private evidence contains48 roots,2,437 distance paths,4,863 Cell
+observations,2,341 flag writes and1,483 supplied effect-child calls; normal/
+sanitizer/uncached replays each retain48 hits/zero misses. Accepted expectation
+SHA256 is `accd92b12358e348337f750a92d1c469b7812715464cfeee3f632b46e8c751a5`.
+
+Runtime-initialized spread/height arrays and projection scale remain supplied,
+as do House predicate and children49A0F0/62FCA0. No shroud, fog or discovery
+counter changes reach production, Techno sight remains unwired and no movement
+substitute was added. Next recover62FCA0/stock-E1 499FC0 through the existing
+568520 discovery projection, then join actual structure membership and ordinary
+SDL sight scheduling. No workers, Windows actions or runtime executable-read
+expansion.
+
 ## Techno sight update — 2026-10-18 UTC
 
 Complete base6D5C30 now preserves exact sight height adjustment, original FP
