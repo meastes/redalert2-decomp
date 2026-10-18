@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Visibility startup tables and projection scale — 2026-10-18 UTC
+
+Complete base5441E0/5461A0 startup construction now has a readable owner for all
+369 spread points,309 height-direction points and11 radius counts. It preserves
+the radius1 order swap, radius11 duplicate and isolated height entry anomaly.
+The fixed projection coefficient reuses exact original6A20E0/6A2170/6A2440
+evidence and is retained by binary64 bits, without copying private lookup tables.
+Read [VISIBILITY_STARTUP_1006.md](VISIBILITY_STARTUP_1006.md). One fresh complete
+sequence compares1,368 values through five audited original calls; normal,
+sanitizer and uncached replays each retain one hit/zero misses. Accepted
+expectation SHA256 is
+`1cc542f84f0b8277bd5bfc848183d67fbe8a32b3c6cd4832431c8757afc6181b`.
+
+The private mask-result table, shared production Cells, structure membership and
+SDL sight scheduling remain unjoined. Next create the shared visibility owner,
+compose mask -> ordinary Cell change ->568520 on actual Boot Camp structure
+membership, then add ordinary SDL sight scheduling. No workers, Windows actions
+or runtime executable-read expansion.
+
 ## Cell visibility mask — 2026-10-18 UTC
 
 Complete base6A8D40 now preserves both primary and secondary center gates,

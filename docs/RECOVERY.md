@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Visibility startup](VISIBILITY_STARTUP_1006.md) matches one fresh complete
+base5441E0/5461A0 construction sequence plus the inherited exact projection
+initializers: five audited original calls and1,368 compared values. Normal,
+sanitizer and uncached replays each retain one hit and zero misses. The native
+owner generates369 spread and309 height points and preserves the stock anomalies;
+production visibility ownership and scheduling remain unjoined.
+
 [Cell visibility mask](CELL_VISIBILITY_MASK_1006.md) matches128 fresh complete
 base6A8D40 roots with904 actual map548070 calls and98 fallback stores. It covers
 31 center early returns and97 full eight-neighbor paths spanning88 distinct mask

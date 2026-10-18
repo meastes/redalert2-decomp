@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Visibility startup](VISIBILITY_STARTUP_1006.md) adds one SDL-free owner for
+base spread/height tables, radius counts and the exact fixed projection scale.
+It generates points from recovered rules while retaining two stock anomalies;
+no extracted or private lookup table is compiled. Production visibility Cells,
+the private mask-result table and sight scheduling remain open.
+
 [Cell visibility mask](CELL_VISIBILITY_MASK_1006.md) adds complete SDL-free
 base6A8D40 primary/secondary mask calculation. It preserves center early returns,
 eight wrapped neighbor lookups, exact directional bits and signed result-table
