@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Infantry subcells](INFANTRY_SUBCELL_1006.md) match409 original sequences with
+4,964 complete classifier/occupation/release/selector roots and one actual
+initializer. Actual House/RNG/numeric children, selected ordered byte/owner
+stores, full RNG state and ABI/caller/code/table/arena guards remain. Current
+normal/sanitizer/uncached replays retain immutable originals with separate native
+identities. Map/floor/initial records/seeding remain supplied; building policy,
+nonempty Walk caller, production/SDL walking and objectives remain unjoined.
+
 [Infantry arrival](WALK_ARRIVAL_1006.md) adds380 complete selected-head original
 Process roots including actual empty-head helper, Stop and Foot/Walk coordinates.
 Current normal/sanitizer replays retain those and all624 earlier interpolation

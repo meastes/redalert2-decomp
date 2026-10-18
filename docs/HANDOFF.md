@@ -1,5 +1,40 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry subcell and occupation dependency — 2026-10-18 UTC
+
+`InfantrySubcell` now recovers classifier, ordinary selector and Infantry
+occupation/release using borrowed Cell words/flags/House slots. **409 original
+sequences /4,964 complete roots plus the actual offset initializer** match normal,
+sanitizer and uncached native replay. Byte writes preserve upper bits; occupy
+and release retain different bridge predicates, late height/House reads and
+ordered owner clearing. Selection keeps negative low-byte alignment, original
+row/RNG order and borrowed-point floor queries. Entered building policy refuses.
+Initial records/map/floor/seeding remain supplied. No production join or runtime
+GI walking/objective transition is delivered; the preview remains static.
+
+Read [INFANTRY_SUBCELL_1006.md](INFANTRY_SUBCELL_1006.md) for scope, addresses,
+commands and costs. Canonical originals: `private/infantry-walk-20261018/subcell-fresh-a1/`;
+`report.json` is an immutable original-only receipt; `native-comparison.json`
+records fresh native validation. `subcell-replay-*-a1.json` retain all outputs
+with zero original execution. The wrapper guards the new private subcell-data
+input; no application runtime reads were added. Six native guards in both builds,
+66 focused Python tests and five mission/Walk/subcell CTests per build pass.
+Current rebuilt Walk runners retain624 interpolation/380 arrival outputs in
+`movement-replay-*-a4.json`/`arrival-replay-*-a3.json`. Prior receipts retain their
+scope; no broad capability closure or SDL rerun is claimed for this internal
+dependency. Local verification is not independent acceptance.
+
+Fresh proof3.67s (original3.301s); normal/sanitizer/uncached replay0.258s/0.472s/
+0.313s. Build/check/repair costs and unavailable wall measurements are in the
+note/private validation. No unchanged original-matrix regeneration, new cache
+framework, workers, downloads, Windows actions or external code/dependencies.
+
+Next join actual nonempty Walk head71F590 and Cell476CC0 admission, then ordinary
+preparation/commands on the existing production owners and actual SDL walking.
+Genuine discovery/actions still precede the first objective. Keep two-tank
+regressions and runtime refusals. The full-game goal remains active; base RA2/YR
+remain incomplete. Only Apple Silicon macOS is tested.
+
 ## Selected-head infantry arrival — 2026-10-18 UTC
 
 `processSelectedWalk` adds actual arrival to the same committed Walk kernel,
