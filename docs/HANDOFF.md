@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp mutable Cell target ownership — 2026-10-18 UTC
+
+Accepted walking orders now retain the selected production mutable-map
+`MapCellInput` in GI `target494`; the old per-GI copied `Coord` owner is removed.
+Identity accepts only actual mutable Cells, and coordinates use recovered Cell
+center/floor handling on that same owner. Read
+[BOOT_CAMP_CELL_TARGET_WORLD_1006.md](BOOT_CAMP_CELL_TARGET_WORLD_1006.md).
+
+Normal/sanitizer owner checks prove all eight accepted starting directions keep
+the exact selected table pointer and center coordinates, preserve it across
+retarget refusal, and clear it on arrival. The rebuilt 106-tick host-display SDL
+smoke passes; receipt is
+`private/boot-camp-20261018/cell-target-sdl-a2/`. No original execution was
+needed for this ownership-only join. The complete update-position/effects chain
+remains unscheduled: establish the Day 1 initializer/caller ownership of resident
+search global `A40958`, then verify actual mutable Cell resident traversal before
+runtime binding. No workers, Windows actions or runtime reads.
+
 ## Joined Infantry update-position and effects — 2026-10-18 UTC
 
 One explicit SDL-free composition now runs complete bounded base500AA0 into

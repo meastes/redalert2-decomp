@@ -81,7 +81,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         bool owner=false;for(const auto& [h,name]:mission.houses)if(lower(name)==lower(d.house)){a.object.mission.owner=h;owner=true;break;}
         if(!owner)throw std::invalid_argument("Missing GI House association");
         const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
-        a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;targets_[id]={};sight_.emplace(id,SightState{});
+        a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;sight_.emplace(id,SightState{});
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
     std::map<int,InfantryWalkBinding> bindings;
@@ -93,8 +93,16 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
     m.services.notify=[](int,int){};m.services.recalculate=[](int,int){};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
     walking_->arrivalNotification=[](int,int){};walking_->dirty=[](int){};walking_->animation=[](int,int,int,int){};
-    walking_->targetIdentity=[this](const void* p){for(const auto& [id,target]:targets_)if(p==&target)return id+1;throw std::invalid_argument("Foreign GI target");};
-    walking_->targetCoordinates=[this](const void* p){for(const auto& [id,target]:targets_)if(p==&target)return target;throw std::invalid_argument("Foreign GI target coordinates");};
+    walking_->targetIdentity=[this](const void* p){
+        for(std::size_t id=0;id<map_->cells.size();++id)
+            if(p==&map_->cells[id].attributes.input)return int(id)+1;
+        throw std::invalid_argument("Foreign GI Cell target");
+    };
+    walking_->targetCoordinates=[this](const void* p){
+        for(auto& cell:map_->cells)if(p==&cell.attributes.input)
+            return mapCellCenterHeight(map_->floor,map_->levelHeight,cell.attributes.input);
+        throw std::invalid_argument("Foreign GI Cell target coordinates");
+    };
     walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
@@ -126,8 +134,9 @@ bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
     const Coord destination{x*256+128,y*256+128,0};
     if(directRoute(id,destination).empty()){
         status="Direct flat route blocked or unsupported (maximum 23 Cells); pathfinding is pending.";return false;}
-    auto& target=targets_.at(id);target=destination;target.z=walking_->membership().walkMap().floor(target);
-    walking_->order(id,&target);status="Walking using original Infantry/Walk algorithms; direct route and presentation remain supplied.";return true;
+    auto target=walking_->membership().walkMap().coordinate(destination);
+    auto& targetOwner=walking_->membership().walkMap().attributes(target).input;
+    walking_->order(id,&targetOwner);status="Walking using original Infantry/Walk algorithms; direct route and presentation remain supplied.";return true;
 }
 bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
