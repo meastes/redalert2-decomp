@@ -1,16 +1,109 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 import struct
 import sys
 import tempfile
 import types
 import unittest
+from unittest.mock import patch
 
 from inspection_reuse import InspectionReuse
 from run_evidence import check_identities, driver_sources, input_identities, option, source_identities
 
 
 class InspectionReuseTests(unittest.TestCase):
+    @contextmanager
+    def histogram_inspector(self, body=None):
+        with tempfile.TemporaryDirectory() as directory:
+            owner = types.ModuleType('verify_histogram_fixture')
+            owner.__file__ = str(Path(directory)/'verify_histogram_fixture.py')
+            exec('def verify(data, salt=0):\n import pefile\n' + (body or
+                 ' counts = pefile.Counter(bytearray(data))\n counts[255] += salt\n return counts\n'),
+                 owner.__dict__)
+            pe = types.ModuleType('pefile')
+            pe.Counter = Counter
+            with patch.dict(sys.modules, {'pefile': pe, owner.__name__: owner}):
+                original = owner.verify
+                with InspectionReuse() as reuse:
+                    reuse.install_loaded_verifiers(directory)
+                    yield reuse, owner, pe
+                self.assertIs(pe.Counter, Counter)
+                self.assertIs(owner.verify, original)
+
+    def test_byte_counts_share_work_without_sharing_mutations(self):
+        with self.histogram_inspector() as (reuse, owner, pe):
+            first = owner.verify(b'aba', 1)
+            first[97] = 999
+            self.assertEqual(owner.verify(b'aba', 2), Counter({97: 2, 98: 1, 255: 2}))
+            changed = Counter(b'changed')
+            changed[255] = 0
+            self.assertEqual(owner.verify(b'changed', 0), changed)
+            self.assertEqual((reuse.stats['byte_histogram_hits'],
+                              reuse.stats['byte_histogram_misses']), (1, 2))
+
+    def test_byte_count_keys_snapshot_mutable_parser_buffers(self):
+        body = (' buffer = bytearray(data)\n first = pefile.Counter(buffer)\n'
+                ' buffer[0] = 99\n second = pefile.Counter(buffer)\n'
+                ' return first, second, pefile.Counter(bytearray(data))\n')
+        with self.histogram_inspector(body) as (reuse, owner, pe):
+            self.assertEqual(owner.verify(b'ab'), (Counter(b'ab'), Counter(b'cb'), Counter(b'ab')))
+            self.assertEqual((reuse.stats['byte_histogram_hits'],
+                              reuse.stats['byte_histogram_misses']), (1, 2))
+
+    def test_noninspection_counter_calls_and_generic_inputs_stay_uncached(self):
+        body = (' pefile.Counter([1, 1, 2])\n pefile.Counter({1: 3})\n'
+                ' pefile.Counter(letters=2)\n return pefile.Counter(data)\n')
+        with self.histogram_inspector(body) as (reuse, owner, pe):
+            self.assertEqual(pe.Counter(bytearray(b'outside')), Counter(b'outside'))
+            self.assertEqual(pe.Counter(a=2), Counter(a=2))
+            self.assertEqual(reuse.stats['byte_histogram_misses'], 0)
+            self.assertEqual(owner.verify(b'ab'), Counter(b'ab'))
+            self.assertEqual(reuse.stats['byte_histogram_misses'], 1)
+            pe.Counter(bytearray(b'ab'))
+            self.assertEqual(reuse.stats['byte_histogram_hits'], 0)
+
+    def test_failed_inspection_restores_counter_scope_and_binding(self):
+        body = ' pefile.Counter(data)\n raise ValueError("inspection failed")\n'
+        with self.assertRaisesRegex(ValueError, 'inspection failed'):
+            with self.histogram_inspector(body) as (reuse, owner, pe):
+                try:
+                    owner.verify(b'ab')
+                except ValueError:
+                    pe.Counter(b'ab')  # Failed inspector no longer enables reuse.
+                    self.assertEqual(reuse.stats['byte_histogram_hits'], 0)
+                    raise
+        self.assertIs(pe.Counter, Counter)
+
+    def test_byte_histograms_end_with_the_invocation(self):
+        for _ in range(2):
+            with self.histogram_inspector() as (reuse, owner, pe):
+                owner.verify(b'ab')
+                self.assertEqual((reuse.stats['byte_histogram_hits'],
+                                  reuse.stats['byte_histogram_misses']), (0, 1))
+
+    def test_unrecognized_pe_counter_binding_is_preserved(self):
+        with self.histogram_inspector() as (reuse, owner, pe):
+            reuse.restore()
+            alternative = lambda data: Counter(data)
+            pe.Counter = alternative
+            reuse.install_loaded_verifiers(Path(owner.__file__).parent)
+            owner.verify(b'ab')
+            self.assertIs(pe.Counter, alternative)
+            self.assertEqual(reuse.stats['byte_histogram_misses'], 0)
+            pe.Counter = Counter
+
+    def test_histogram_control_preserves_verifier_reuse(self):
+        with self.histogram_inspector() as (setup, owner, pe):
+            setup.restore()
+            with InspectionReuse(byte_histograms=False) as reuse:
+                reuse.install_loaded_verifiers(Path(owner.__file__).parent)
+                self.assertIs(pe.Counter, Counter)
+                self.assertEqual(owner.verify(b'ab'), owner.verify(b'ab'))
+                self.assertEqual((reuse.stats['misses'], reuse.stats['hits']), (1, 1))
+                self.assertEqual(reuse.stats['byte_histogram_misses'], 0)
+
     def test_unchanged_hit_changed_binary_and_scalar_miss(self):
         calls = []
         reuse = InspectionReuse()

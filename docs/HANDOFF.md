@@ -1,5 +1,50 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Inspection overhead reduction — 2026-10-17
+
+The evidence wrapper now reuses exact byte histograms across distinct immutable
+verifiers within one invocation. Profiling found66 PE parses and64 repeated byte
+counts in the owned two-Process pilot. Each parser still executes and receives an
+independent mutable Counter. Reuse is limited to installed verifier calls; other
+Counter uses, original execution and native comparisons keep their prior behavior.
+The binding restores on success/failure. Source/input/runner/receipt guards remain.
+See [INSPECTION_REUSE.md](INSPECTION_REUSE.md) for commands and the new
+`--uncached-byte-histograms` scoped control.
+
+Same-current-source warm normal checks take **12.67s with histogram reuse off
+and6.15s on**; the sanitizer replay takes6.38s. Each executes its current native
+runner, matches29 results /16 distinct-actor Process calls /9 complete draws and
+executes zero original instructions. The64 histogram hits share two immutable
+binary snapshots. These are one bounded command pair, not a project-wide speedup.
+
+The changed helper identity correctly requires a new original generation. Its
+fresh host proof takes121.86s wall, including114.521s original generation and
+0.033s native comparison. Current normal/sanitizer native comparisons take
+0.024s/0.401s. All four invocations use new key
+`8a3b8217f2b98f78c2eb4ddaefbaec6be9097f228a1d3f9a738e0318ad8038df`.
+Their complete command/label/expected streams equal the retained earlier pilot;
+the earlier cache entry/receipts remain byte-identical. The first-generation cost
+remains; no old result was imported or relabeled and no unchanged full matrix or
+closed finalizer was rerun. Validation/receipt identities:
+`private/verification-histograms-20261017/validation.json`.
+
+**1,164 Python tests,67 root CTests and50 focused reuse tests pass;**
+`./test.command` takes2.46s and the Python suite9.53s CLI/6.748s reported.
+These overlapping timings are not additive. Manual repair/total task wall remain
+unmeasured. An initial profiled wrapper invocation correctly refused a different
+runtime-path key before original execution; its failed audit is preserved. A
+test expectation needed Python3.9's explicit zero Counter entry; the helper did
+not change to satisfy it. Local verification is not independent acceptance.
+
+No C++ or shipped dependency changed. The application still hashes to
+`3bc8f73afa333a5a05196a27f02058a1d6c9126f413f665ce6992484d37375ac`;
+its preceding SDL acceptance retains its scope and was not rerun for this
+Python-only change. Gameplay delivery and the next distinct-original Scatter
+interaction/SDL displacement work below are unchanged. Normal SDL still guards
+Scatter/6. Build/run/test: `./build.command`, `./run.command --owned-demo`,
+`./test.command`. Only Apple Silicon macOS is tested. Whole-game reconstruction
+remains active; no workers, Windows actions, downloads or runtime reads were added.
+
 ## Production preparation and native resident displacement — 2026-10-17
 
 The diagnostic `ordinaryScatter` production owner now binds the recovered
