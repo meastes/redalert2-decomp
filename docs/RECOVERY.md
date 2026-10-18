@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Walk interface commands and Process](WALK_COMMANDS_1006.md) match942 complete
+command roots and10,040 Process roots with451 command roots/three initializers.
+Actual Infantry guards/reset/projection retain ordered stores and committed heads;
+map/animation/initial records and named Process services stay supplied. Current
+normal/sanitizer/uncached replay and prior walking outputs retain immutable
+original provenance. No Infantry/Foot destination, production/SDL or objective
+transition is inferred from this diagnostic composition.
+
 [Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) match891 complete speed
 roots and3,592 complete Process roots plus three initializers. Actual Foot/House/
 country/type/promotion0/FTOL calls preserve conversion stages, wrapping and late

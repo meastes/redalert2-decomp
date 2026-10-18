@@ -2,6 +2,7 @@
 #include "sim/WalkMovement.hpp"
 #include "sim/WalkHead.hpp"
 #include "sim/WalkHeadTransfer.hpp"
+#include "sim/WalkCommands.hpp"
 #include "sim/GroundMovementPlacement.hpp"
 #include "sim/FootCoordinates.hpp"
 #include "sim/OriginalMath.hpp"
@@ -140,12 +141,8 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
             service.destination(0,1);percentage();clearHead();
             // Actual interface+48 is Stop_Moving71E110, not the immediate-head
             // setter. It clears destination and always resets an empty head.
-            w.destination.x=empty.x;event('L',0x1c,std::uint32_t(w.destination.x));
-            w.destination.y=empty.y;event('L',0x20,std::uint32_t(w.destination.y));
-            w.destination.z=empty.z;event('L',0x24,std::uint32_t(w.destination.z));
-            byte(w.moving34,0x34,0,'L');byte(w.reallyMoving36,0x36,0,'L');
-            if(!service.resetMovement)throw std::invalid_argument("Walk arrival requires movement reset");
-            service.resetMovement();
+            WalkCommandServices commands;commands.resetMovement=service.resetMovement;commands.trace=s.trace;
+            stopWalkMovement(w,commands,empty);
             byte(w.reallyMoving36,0x36,0,'L');
         }
         s.placement.mark(1);
