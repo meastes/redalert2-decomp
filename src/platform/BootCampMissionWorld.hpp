@@ -43,6 +43,12 @@ public:
         std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
         std::uint32_t soundVolumeBits=0;
         bool soundController=false;
+        // Action4 parent/global order is recovered. TeamType association and
+        // child spawning remain supplied.
+        std::size_t createTeamRequests=0;
+        std::string createTeamId;
+        std::int32_t createTeamArgument=-1;
+        std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
     };
     using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:

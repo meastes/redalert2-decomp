@@ -111,7 +111,7 @@ Triggers.
 
 Normal and sanitizer `boot-camp-walk-check` pass this composition on the supplied
 Day1 assets while retaining the walking checks. The application still has no
-ordinary discovery producer and does not show objective progress. Two other
-effects, timer scheduling/firing, original difficulty/House startup and objective
+ordinary discovery producer and does not show objective progress. The remaining
+effect, timer scheduling/firing, original difficulty/House startup and objective
 UI remain supplied or unrecovered. No original observation, full mission or
 whole-game claim follows.
