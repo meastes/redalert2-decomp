@@ -1,5 +1,65 @@
 # Handoff — bounded two-tank displacement
 
+## Complete Cell wall damage/removal dependency — 2026-10-18 UTC
+
+`damageMapWall` now executes complete base475FE0 over the existing wall records,
+reusing actual recursive wall-update and inclusive RNG kernels. It preserves
+signed damage admission, byte wrapping, penultimate-stage recursive damage,
+owner/overlay/data clear order, directions0/6/4/2 updates, pointer expiration and
+eight ordered neighbor decrements. The dirty union subtracts only camera Y in
+this caller. Read [MAP_WALL_DAMAGE_1006.md](MAP_WALL_DAMAGE_1006.md) for recovered
+addresses, commands, supplied service boundaries and retained attempts.
+
+**514 scenarios /624 original damage calls** match current native return values,
+selected Cell states, ordered diagnostic events/stores and selected complete RNG
+state. Coverage includes110 recursive calls,366 removal returns,46 inclusive RNG
+calls,34 draw attempts/four rejection retries, all256 initial damage bytes,
+signed level extremes, disabled state and shared aliases. Seven normal/sanitizer
+guards cover live field binding, entered missing services and late faults with
+the actual preceding mutations retained. Initial records, lookup policy, RNG
+state, bounds/camera, dirty/zone/expiration/recalculation effects remain supplied.
+The original parent/recursive/RNG/wall children execute unchanged; those supplied
+effects are not full production map behavior or exhaustive field-read evidence.
+
+Canonical proof: `private/crushing-consumer-20261018/fresh-a3/` and adjacent audit.
+Strict normal/sanitizer `replay-*-a3.json`/audits run current C++ with zero original
+execution and retain exact source/input/runner/receipt identities. The arm64 app
+rebuild, **68 root CTests and1,206 Python tests pass**. No unchanged original
+matrix, closed finalizer, full-inventory refresh or new SDL run was needed or
+claimed for this unwired parent. Existing two-tank/neighbor SDL baselines retain
+their scope. Local verification is not independent acceptance or frame fidelity.
+
+Unit notification6FE610's branch6FF28A..6FF30B is inspected, including the actual
+475FE0(-1) call and later59F/float32 velocity stores. That enclosing caller,
+sound request, velocity/Unit tick and production mutable map/drawing invalidation
+remain unjoined. Cell damage requires Wall, while its Unit caller tests
+Crushable; preserve both. Ordinary overlay traversal remains guarded, commands
+predict zero future ticks and no new playable crushing interaction is claimed.
+
+Retained a1 refused routing into already inspected42ADD0; a2 refused the original
+consumed argument slot used for scratch. Return-address/caller-tail guards stay.
+An intermediate sanitizer fixture was stale after overlapping compilation/edit;
+both fixtures were rebuilt at unchanged final source bytes and guards passed
+before a3. Logs, aligned inspections, failed attempts and `validation.json` stay
+under `private/crushing-consumer-20261018/`; nothing proprietary is committed.
+
+Measured CLI costs: fresh11.47s (11.058s original); strict normal/sanitizer
+replays0.33s/0.80s; app build13.78s; Python29.84s; `./test.command`1.62s.
+Initial focused builds3.66s/12.02s; final fixture rebuilds1.19s/1.13s. Earlier
+failed proof attempts cost0.49s/0.41s; additional focused build/check logs remain.
+Some work overlapped; costs are not additive or project-wide benchmarks. Manual
+repair and total task wall were not separately measured. Existing original-result
+and import/inspection reuse remain unchanged; native pass/fail is never cached.
+
+Try `./build.command`, `./test.command`, `./run.command --owned-demo` or
+`build/native/map-wall-update-vectors --damage-guards`. Exact original/replay
+commands are in the subsystem note. Next recover the actual Unit notification
+caller and relevant velocity/Unit tick behavior, then bind the removal to actual
+production map/drawing owners before ordinary SDL traversal. Routing, startup,
+controls and scheduling remain supplied. Base RA2/YR and the full-game goal stay
+incomplete; only Apple Silicon macOS is tested. No workers, Windows actions,
+downloads, external code/dependencies, system changes or runtime reads were added.
+
 ## Candidate overlays and crossing crushing marker — 2026-10-18 UTC
 
 The single preparation/Advance kernels now join actual overlay admission,

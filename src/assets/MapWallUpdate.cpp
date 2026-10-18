@@ -73,4 +73,49 @@ void updateMapWall(MapWallCell& center,std::uint8_t skipCenter,const MapWallUpda
         if(removed)for(unsigned i=0;i<8;++i){auto& other=neighbor(c,int(i));put(other,other.neighbors,std::uint8_t(unsigned(other.neighbors)-1),0x122,s);}
     }
 }
+bool damageMapWall(MapWallCell& c,int damage,const MapWallDamageServices& services){
+    if(c.overlay==-1)return false;
+    if(!services.type)throw std::invalid_argument("Wall damage type service unbound");
+    const auto type=services.type(c.overlay);
+    if(!type.wall)return false;
+    if(damage!=-1&&damage<type.strength274&&!services.forceDamage){
+        if(!services.randomRange)throw std::invalid_argument("Wall damage RNG unbound");
+        if(services.randomRange(0,type.strength274)>=damage)return false;
+    }
+    const auto& s=services.update;
+    if(!s.bounds||!s.unite||!s.dirty)throw std::invalid_argument("Wall damage bounds services unbound");
+    const auto shadow=s.bounds(c,1),overlay=s.bounds(c,0);
+    auto dirty=s.unite(overlay,shadow);
+    // Unlike updateMapWall, this caller subtracts only the vertical camera word.
+    dirty.y=sub(dirty.y,s.screenY);s.dirty(dirty);
+    put(c,c.data,std::uint8_t(unsigned(c.data)+16),0x11e,s);
+    const auto neighbor=[&](unsigned facing)->MapWallCell&{
+        if(!s.cell)throw std::invalid_argument("Wall damage Cell lookup unbound");
+        return s.cell(add(c.position,s.directions[facing]));
+    };
+    if(int(c.data>>4)==sub(type.levels270,1)&&type.levels270>2){
+        for(unsigned facing=0;facing<8;facing+=2){
+            auto& other=neighbor(facing);
+            if(other.overlay==-1)continue;
+            const auto otherType=services.type(other.overlay);
+            if(otherType.wall&&other.overlay==c.overlay&&other.data<16)
+                (void)damageMapWall(other,200,services);
+        }
+    }
+    if(damage!=-1&&int(c.data>>4)<type.levels270){
+        if(int(c.data>>4)!=sub(type.levels270,1)||(c.data&15))return false;
+    }
+    if(!s.recalculate||!s.zone||!s.notify||!s.expired)
+        throw std::invalid_argument("Wall damage removal services unbound");
+    put(c,c.owner,-1,0x50,s);put(c,c.overlay,-1,0x44,s);
+    put(c,c.data,std::uint8_t(0),0x11e,s);
+    s.recalculate(c,-1);s.zone(0,c.position);s.zone(2,c.position);s.notify(c.position);
+    for(unsigned facing:{0u,6u,4u,2u})updateMapWall(neighbor(facing),0,s);
+    s.expired(c);
+    for(unsigned facing=0;facing<8;++facing){
+        auto& other=neighbor(facing);
+        put(other,other.neighbors,std::uint8_t(unsigned(other.neighbors)-1),0x122,s);
+    }
+    return true;
+}
 }

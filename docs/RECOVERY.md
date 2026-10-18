@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Cell wall damage](MAP_WALL_DAMAGE_1006.md) matches514 scenarios /624 actual
+original calls, including110 recursive calls, actual inclusive RNG and complete
+wall-update children. Return values, selected Cell stores/events and RNG state
+match normal/sanitizer native execution. Initial records/map/bounds/zone/
+recalculation/expiration services remain supplied; Unit caller/runtime entry is
+excluded. No whole-game or original-frame fidelity follows.
+
 [Candidate overlays and crushing marker](PROCESS_OVERLAY_1006.md) now match 56
 complete actor0 Process roots in both diagnostic compositions, including actual
 overlay admission, candidate byte, direction override and crossing59F/velocity
