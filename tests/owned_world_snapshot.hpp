@@ -58,6 +58,11 @@ inline std::string snapshot(OwnedUnitWorld& world){
          <<c.manualTurret<<c.turretTurning<<c.stopRequested<<' ';
         if(c.navigationTarget)s<<c.navigationTarget->x<<' '<<c.navigationTarget->y<<' '<<c.navigationTarget->z;
         s<<'/'<<c.pendingBodyTurn.value_or(0)<<' '<<c.pendingBodyTurn.has_value()<<';';
+        // Logical target identities, never process-local addresses.
+        for(const auto* target:{world.movementTarget(id),world.pendingScatterRoute(id)}){
+            s<<bool(target)<<' ';
+            if(target)s<<target->position.x<<' '<<target->position.y<<' ';
+        }
     }return s.str();
 }
 }
