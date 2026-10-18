@@ -1,18 +1,24 @@
 # Architecture and bounded milestone
 
+[Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
+compose the complete bounded base500AA0 path with complete base4C7220 and its
+entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter
+requires shared actor field identities and remains SDL-free/unscheduled pending
+initialized resident/global and real Day1 target ownership.
+
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete
 6C2B40 tail. The kernel preserves early state clears, repeated live queries,
 the on-map early return, signed coordinate truncation/wrap and ordered tail map/
-dirty effects behind explicit services. It remains unscheduled pending parent
-composition and initialized resident/target ownership.
+dirty effects behind explicit services. The explicit parent composition above
+is verified; initialized resident/target ownership still gates scheduling.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 pins complete base500AA0 and recovers one complete argument2 path around the
 sight suffix. It preserves repeated mission and Cell-resident queries, target
 kind/coordinates, the second map lookup, locomotor predicate and conditional
-post-update dispatch. Child4C7220 is now recovered separately but not yet composed
-under this parent; initialized Day1 resident association and scheduling stay open.
+post-update dispatch. Child4C7220 is recovered and composed separately above;
+initialized Day1 resident association and scheduling stay open.
 
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes

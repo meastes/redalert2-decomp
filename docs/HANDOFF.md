@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Joined Infantry update-position and effects — 2026-10-18 UTC
+
+One explicit SDL-free composition now runs complete bounded base500AA0 into
+complete base4C7220 and its entered complete6C2B40 tail on shared actor fields.
+Read
+[INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md).
+Fresh proof has64 complete parents/32 entered children and tails/576 actual
+mission queries; normal/sanitizer/uncached replays pass. Expectation SHA256 is
+`556d4ec737b351c349466709d8af950b7eae3372a3d146eb0e536be0831340d3`.
+
+The composition refuses split coordinate/alternate-target/on-map ownership and
+retains the parent no-dispatch return for off-map actors. Sight children,
+alternate query508530, map associations, position child6C2990 and dirty47BB30
+remain supplied. The image-initial resident global and synthetic kind-11 target
+are not original Day1 ownership. Production/SDL stay unchanged; establish those
+startup associations before scheduling. All109 CTests and1,337 project-local
+Python tests pass; the application rebuilds. SDL smoke was not rerun because the
+composition remains outside the runtime. No workers, Windows actions or runtime
+reads.
+
 ## Bounded complete Infantry position effects — 2026-10-18 UTC
 
 Complete base4C7220 argument2 ordinary-E1 handling now joins its entered complete
@@ -15,9 +35,9 @@ The broad proof found and repaired the draft native on-map-zero error: original
 4C7220 returns before the tail. Alternate query508530, position child6C2990, map
 association548070 and dirty47BB30 remain supplied, and initialized resident/global
 plus actual kind-11 target ownership remain unestablished. The kernel is
-unscheduled; Walk arrival/SDL Objective1 are unchanged. Next compose it under
-the recovered500AA0 parent fixture, then establish startup associations before
-production binding. All108 CTests and1,334 project-local Python tests pass; the
+unscheduled; Walk arrival/SDL Objective1 are unchanged. It is now composed under
+the recovered500AA0 fixture above; startup associations still precede production
+binding. All108 CTests and1,334 project-local Python tests pass; the
 application rebuilds. SDL smoke was not rerun because this kernel has no runtime
 binding; the prior walking baseline remains current. No workers, Windows actions
 or runtime reads.

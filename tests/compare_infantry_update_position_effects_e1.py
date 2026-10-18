@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Compare complete joined base500AA0 -> base4C7220 -> base6C2B40."""
+import argparse,json,platform,random,subprocess,sys,time
+from pathlib import Path
+import capstone,pefile,unicorn
+from compare_original import PATCHED_EXPECTED,write_report
+from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
+from original_results import python_closure
+from verify_infantry_update_position_effects_e1 import verify
+NATIVE=('src/sim/InfantryUpdatePositionE1.hpp','src/sim/InfantryUpdatePositionE1.cpp','src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/InfantrySightSchedule.hpp','src/sim/InfantrySightSchedule.cpp','tests/infantry_update_position_effects_e1_vectors.cpp')
+ORIGINAL=('tests/original_infantry_update_position_effects_e1.py','tools/verify_infantry_update_position_effects_e1.py','tests/compare_infantry_update_position_effects_e1.py')
+FLAGS=dict(complete_joined_500AA0_4C7220_6C2B40_path=True,shared_native_actor_field_identities=True,actual_parent_child_and_tail_instructions=True,supplied_sight_alternate_query_map_position_child_and_dirty_boundaries=True,initialized_resident_global_and_Day1_target_ownership=False,production_schedule=False)
+def require(v):
+ if not v:raise ValueError('Joined Infantry E1 evidence/input differs')
+def command(*v):return 'J '+' '.join(map(str,v))
+def parse(c):
+ p=c.split();require(len(p)==12 and p[0]=='J');v=list(map(int,p[1:]));require(all(-2**31<=x<2**31 for x in v[:8]) and v[8] in (0,1) and all(0<=x<=255 for x in v[9:]));return dict(zip(('x','y','z','tx','ty','tz','range','queued','onMap','state59a','state59c'),v))
+def scenarios():
+ rng=random.Random(0x500aa04c);edges=(-2**31,-16777217,-257,-256,-1,0,1,255,256,257,16777216,2**31-1)
+ for i in range(64):
+  xyz=[edges[(i+j*3)%len(edges)] if i<24 else rng.randint(-2**31,2**31-1) for j in range(3)];target=[rng.randint(-2**31,2**31-1) for _ in range(3)]
+  yield 'complete_joined_argument2_parent_effects_tail',command(*xyz,*target,edges[i%len(edges)],-1 if i%3 else 2,i&1,(i*37)&255,(255-i*19)&255)
+def identities(a):
+ paths=python_closure(ROOT/'tests/compare_infantry_update_position_effects_e1.py',{'sources':dict.fromkeys(ORIGINAL)})
+ return dict(original=dict(inspection=verify(a.exe.read_bytes()),sources={p:hash_file(ROOT/p) for p in sorted(paths)},environment=dict(python=sys.version,python_sha256=hash_file(Path(sys.executable).resolve()),machine=platform.machine(),unicorn=unicorn.__version__,capstone=capstone.__version__,pefile=pefile.__version__)),native_sources={p:hash_file(ROOT/p) for p in NATIVE})
+def validate(e,r,f,current):
+ validate_receipt(e,r,f);require(e.get('executable_sha256')==PATCHED_EXPECTED and e.get('profile')=='supplied-ra2-1006' and e['evidence']['identities']['original']==current['original'])
+ for k,v in FLAGS.items():require(e['evidence'].get(k) is v)
+ rows=list(scenarios());require(list(zip(e['labels'],e['commands']))==rows and len(e['expected'])==len(rows))
+ for cmd,row in zip(e['commands'],e['expected']):
+  on=parse(cmd)['onMap'];require(row.count('m')==7+4*on and row.count('C')==3 and all(row.count(k)==1 for k in ('K','T','M','R','A','P','V','L')) and row.count('Q')==row.count('e6')==row.count('G')==row.count('E')==row.count('D')==on and row.count('p')==row.count('B')==2*on and row.count('c')==3*on)
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--exe',type=Path,required=True);p.add_argument('--native',type=Path,default=ROOT/'build/native/infantry-update-position-effects-e1-vectors')
+ for k in ('output','expectations','report'):p.add_argument('--'+k,type=Path)
+ a=p.parse_args();start=time.monotonic();current=identities(a);runner=hash_file(a.native)
+ if a.expectations:
+  require(not a.output and a.report is not None);source=private_path(a.expectations,a.exe);fingerprint=hash_file(source);e=json.loads(source.read_text());validate(e,json.loads((source.parent/'report.json').read_text()),fingerprint,current);commands,labels,expected=[e[k] for k in ('commands','labels','expected')];meta=e['evidence'];generation=0;report=private_path(a.report,a.exe);check_replay_destination(report,source,source.parent/'report.json')
+ else:
+  require(a.output is not None and not a.report);folder=private_path(a.output,a.exe);require(not folder.exists());from original_infantry_update_position_effects_e1 import InfantryUpdatePositionEffectsE1Oracle
+  oracle=InfantryUpdatePositionEffectsE1Oracle(a.exe);commands=[];labels=[];expected=[];now=time.monotonic()
+  for label,cmd in scenarios():commands.append(cmd);labels.append(label);expected.append(oracle.run(parse(cmd)))
+  generation=time.monotonic()-now;entered=sum(parse(c)['onMap'] for c in commands);require(oracle.counts['0x500aa0']==len(commands) and oracle.counts['0x4c7220']==entered and oracle.counts['0x6c2b40']==entered and oracle.counts['mission']==7*len(commands)+4*entered and current==identities(a) and runner==hash_file(a.native))
+  meta=dict(FLAGS,identities=current,cases=len(commands),counts=dict(oracle.counts),ordered_child_stores=['actor+59C=0','actor+59A=0','scratch_A35E24=0'],evidence_mode='fresh-original',original_instructions_executed=True,original_instructions_modified=False,original_generation_seconds=generation,receipt_contains_original_results_only=True)
+  source=folder/'expected.json';write_report(a.exe,source,dict(executable_sha256=PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=commands,labels=labels,expected=expected,evidence=meta));fingerprint=hash_file(source);write_report(a.exe,folder/'report.json',dict(meta,expectations_sha256=fingerprint));report=folder/'native-comparison.json'
+ now=time.monotonic();run=subprocess.run([str(a.native)],input='\n'.join(commands)+'\n',capture_output=True,text=True);report.parent.mkdir(parents=True,exist_ok=True);report.with_suffix('.stdout').write_text(run.stdout);report.with_suffix('.stderr').write_text(run.stderr);require(run.returncode==0);actual=[x.split() for x in run.stdout.splitlines()];require(actual==expected)
+ comparison=time.monotonic()-now;guards=subprocess.run([str(a.native),'--guards'],capture_output=True,text=True,check=True);require('guards PASS' in guards.stdout and current==identities(a) and runner==hash_file(a.native));hits=len(commands) if a.expectations else 0;misses=0 if a.expectations else len(commands)
+ write_report(a.exe,report,dict(meta,identities=current,native_sha256=runner,evidence_mode='cached-original-replay' if a.expectations else 'fresh-original',original_instructions_executed=not bool(a.expectations),original_sequence_reuse_hits=hits,original_sequence_reuse_misses=misses,original_generation_seconds=generation,native_comparison_seconds=comparison,elapsed_seconds=time.monotonic()-start,expectations_sha256=fingerprint));print(len(commands),'joined Infantry E1 sequences PASS; reuse hits/misses',hits,misses)
+if __name__=='__main__':main()
