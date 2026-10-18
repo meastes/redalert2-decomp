@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Committed infantry Walk](WALK_MOVEMENT_1006.md) adds a separate SDL-free
+Process path borrowing actual Foot/Object/Facing records and distinct Walk
+destination/head/bytes. Existing numeric and placement kernels are reused;
+initial subcell and speed/Mark/floor/map/dirty services remain supplied. Arrival,
+ordinary preparation and production/SDL movement are not joined yet.
+
 [Original Boot Camp](BOOT_CAMP.md) is the next integration target. Load the actual
 mission records and infantry into the existing asset/map/production ownership
 boundaries; recover encountered event/action, discovery and infantry behavior

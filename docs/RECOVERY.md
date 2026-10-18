@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Committed infantry Walk](WALK_MOVEMENT_1006.md) matches624 complete original
+Process roots with unchanged numeric/Facing/coordinate/placement/height children,
+selected ordered stores/services and final state. Normal/sanitizer current-native
+replays retain immutable originals and identity/receipt guards. Initial head/
+records and named services remain supplied; arrival, ordinary preparation,
+production infantry movement and Boot Camp objectives remain unjoined.
+
 [Boot Camp](BOOT_CAMP.md) adds925 complete original event6E6050 paths for
 discovery4, selection33, timer13 and scenario seconds47, including24 actual
 House4ED760 lookups. Normal/sanitizer current-native replays retain ABI/input/

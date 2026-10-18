@@ -64,6 +64,11 @@ routine/document counts cannot replace connected progress.
 
 ## Content/selection checkpoint
 
+The subsequent [committed Walk dependency](WALK_MOVEMENT_1006.md) verifies
+624 original Process roots toward an already selected head. It remains unwired;
+arrival/subcell selection and ordinary preparation must precede actual GI
+movement. The content/selection preview's controls and limitations below remain.
+
 The authored `MissionDefinition` reader retains event triples, all six action
 arguments, trigger flags/links, tags/Cell tags, local variable definitions and
 actor prefixes plus all raw fields. Actors sort by numeric key within their
