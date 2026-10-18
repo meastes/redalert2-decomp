@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/InfantryUpdatePositionE1.hpp"
+#include "sim/CellResidentKind6.hpp"
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -20,7 +21,8 @@ void run(std::istream& in){
     s.mission=[&]{++missionCalls;std::cout<<"m 2 ";return 2;};
     s.cell=[&](const Coord& q){++cellCalls;std::cout<<"C "<<q.x<<' '<<q.y<<' '<<q.z<<' ';return std::uintptr_t(q.x==target.x&&q.y==target.y&&q.z==target.z?2:1);};
     s.cellValue=[](std::uintptr_t c){std::cout<<"V "<<c<<" 7 ";return 7;};
-    s.findKind6=[](std::uintptr_t c){std::cout<<"6 "<<c<<' ';return nullptr;};
+    CellResidentKind6State residentState;initializeCellResidentKind6(residentState);const void* residentHead=nullptr;
+    s.findKind6=[&](std::uintptr_t c){std::cout<<"6 "<<c<<' ';return findCellResidentKind6(residentState,{residentHead},{});};
     s.findKind2=[](std::uintptr_t c,bool high){std::cout<<"2 "<<c<<' '<<high<<' ';return nullptr;};
     s.findKind1=[](std::uintptr_t c,bool high){std::cout<<"1 "<<c<<' '<<high<<' ';return nullptr;};
     s.targetKind=[](const void*){std::cout<<"K 11 ";return 11;};

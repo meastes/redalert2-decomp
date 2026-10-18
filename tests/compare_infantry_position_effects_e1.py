@@ -9,10 +9,10 @@ from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,c
 from original_results import python_closure
 from verify_infantry_position_effects_e1 import verify
 
-NATIVE=('src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','tests/infantry_position_effects_e1_vectors.cpp')
+NATIVE=('src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/CellResidentKind6.hpp','src/sim/CellResidentKind6.cpp','tests/infantry_position_effects_e1_vectors.cpp')
 ORIGINAL=('tests/original_infantry_position_effects_e1.py','tools/verify_infantry_position_effects_e1.py','tests/compare_infantry_position_effects_e1.py')
 FLAGS=dict(complete_4C7220_argument2_ordinary_E1_path=True,complete_entered_6C2B40_tail=True,
- actual_mission_coordinate_type_resident_permission_and_active_helpers=True,
+ actual_mission_coordinate_type_initialized_empty_resident_permission_and_active_helpers=True,
  supplied_alternate_query_position_child_map_association_and_dirty_effect=True,
  unsupported_alternate_effect_branches=False,production_position_effect_schedule=False)
 def require(v):

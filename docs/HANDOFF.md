@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Cell resident-search ownership — 2026-10-18 UTC
+
+The initialized base4717B0 kind-6 search now traverses actual Boot Camp mutable
+Cell primary heads and actual GI `kind/Next` fields. The owner rejects foreign
+Cells/list identities, makes no mutation, and proves the starting player GI with
+one kind query and one final `Next` read. Read
+[BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md).
+
+Three affected complete proofs were regenerated with recovered initialized-one
+state and explicit empty resident heads. Their 64-case expectation SHA256 values
+are `e460f8a3fa4a213c4adbc9d8ee3e24779d308c5c3acadfb1667f8fd6a9e072c8`,
+`78354a4a45cd9ccce7919c054511c5060eefef85901cc8c1a37aa194c4822019` and
+`84f7538f92e067126b5fac39d5d2e6bdd89b159436e6babed41b227a43199529`;
+all normal/sanitizer/uncached replays pass. The focused owner checks pass under
+normal and sanitizer builds. The application rebuild, all110 CTests and fresh
+106-tick host-display SDL smoke pass; receipt is
+`private/boot-camp-20261018/resident-search-sdl-a1/`. Complete
+update-position/effects remains unscheduled: next compose it over the actual
+Boot Camp GI/Cell/resident owners
+while retaining named supplied services, then prove refusal isolation before
+movement-driven Objective1. Runtime/SDL remain unchanged here. No workers,
+Windows actions or runtime reads.
+
 ## Scenario-loop Cell kind-6 resident search — 2026-10-18 UTC
 
 The image-initial `A40958` byte is now traced through both direct `5135F0`
@@ -14,10 +37,10 @@ Canonical receipt
 Expectation SHA256 is
 `307a59c2cf63a17b9e540d96ce357ece2789c467fb12c0e0595f3b8dcc8de2b3`;
 normal/sanitizer/uncached replays pass. The selected setter is not complete
-scenario startup. Next bind this state/search to actual Boot Camp mutable Cell
-primary heads and actor kind/Next records, then refresh the affected complete
-parent/composition proofs. Runtime/SDL stay unchanged. No workers, Windows
-actions or runtime reads.
+scenario startup. Its actual Boot Camp owner binding and refreshed affected
+proofs are recorded above. Complete parent composition and production scheduling
+remain open. Runtime/SDL stay unchanged. No workers, Windows actions or runtime
+reads.
 
 ## Boot Camp mutable Cell target ownership — 2026-10-18 UTC
 
@@ -33,9 +56,10 @@ retarget refusal, and clear it on arrival. The rebuilt 106-tick host-display SDL
 smoke passes; receipt is
 `private/boot-camp-20261018/cell-target-sdl-a2/`. No original execution was
 needed for this ownership-only join. The complete update-position/effects chain
-remains unscheduled: establish the Day 1 initializer/caller ownership of resident
-search global `A40958`, then verify actual mutable Cell resident traversal before
-runtime binding. No workers, Windows actions or runtime reads.
+remains unscheduled: the initialized actual mutable Cell resident traversal is
+now established above, and the next gate is composing the complete chain over
+those owners before runtime binding. No workers, Windows actions or runtime
+reads.
 
 ## Joined Infantry update-position and effects — 2026-10-18 UTC
 

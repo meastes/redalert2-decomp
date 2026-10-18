@@ -6,8 +6,9 @@ base `6C2B40..6C2C3E` when the actor is on-map. The readable native composition
 uses the existing `postUpdate(2)` seam and requires the parent and child views to
 share the same coordinates, alternate target and on-map byte.
 
-This is an explicit SDL-free composition fixture. It does not establish original
-Day 1 startup ownership or schedule the chain in `BootCampWalkWorld`.
+This is an explicit SDL-free composition fixture. The initialized resident
+search now has an actual Boot Camp owner, but the complete chain is not yet
+composed over that owner or scheduled in `BootCampWalkWorld`.
 
 ## Joined behavior
 
@@ -48,14 +49,13 @@ Every entered child has the selected ordered stores `+59C = 0`, `+59A = 0`, then
 sanitizer and uncached replays each retain 64 hits and zero misses.
 
 Canonical accepted original-only receipts are under
-`private/boot-camp-20261018/update-position-effects-e1-fresh-a2/`. Expectation
+`private/boot-camp-20261018/update-position-effects-e1-fresh-a3/`. Refreshed expectation
 SHA256 is
-`556d4ec737b351c349466709d8af950b7eae3372a3d146eb0e536be0831340d3`.
-Fresh original generation took 0.058 seconds and native comparison 0.015 seconds;
-cached normal, sanitizer and uncached replays took 0.178, 0.314 and 0.504
-seconds. The superseded `a1` receipt matched native output, but its replay
-validator counted numeric argument tokens as markers; failed audits are retained
-and `a2` has the corrected structural validation identity.
+`84f7538f92e067126b5fac39d5d2e6bdd89b159436e6babed41b227a43199529`.
+Fresh original generation took 0.071 seconds. Normal, sanitizer and uncached
+replays each pass 64/64. The superseded `a1` receipt matched native output, but
+its replay validator counted numeric argument tokens as markers; failed audits
+are retained. Superseded `a2` retains the image-initial-zero resident fixture.
 
 The complete project rebuild, all 109 CTests and all 1,337 project-local Python
 tests pass. The composition has no application binding, so no SDL smoke was
@@ -63,11 +63,13 @@ rerun; the existing rebuilt walking baseline remains current.
 
 Sight transition/removal/addition/post-refresh, alternate query `508530`, parent
 coordinate-map services, child map association `548070`, position child `6C2990`
-and dirty effect `47BB30` retain their named supplied boundaries. The resident
-helper's image-initial zero and the synthetic kind-11 target remain fixture state,
-not initialized Day 1 associations. Production walking and SDL Objective1 remain
-unchanged. Establish those startup/global/target owners before scheduling this
-composition; do not infer them from the successful isolated join.
+and dirty effect `47BB30` retain their named supplied boundaries. The refreshed
+fixture uses recovered initialized-one resident state with explicit empty heads;
+the separate Boot Camp owner proves the actual player-GI head and `kind/Next`.
+The synthetic kind-11 target remains fixture state while Boot Camp orders own an
+actual mutable Cell target. Production walking and SDL Objective1 remain
+unchanged. Compose the chain over the actual actor/Cell/resident owners and prove
+refusal isolation before scheduling it.
 
 ## Reproduce
 
@@ -81,7 +83,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_update_position_effects_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-update-position-effects-e1-vectors \
-  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a2/expected.json \
+  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a3/expected.json \
   --report private/update-position-effects-e1-next.json
 # Use build/sanitize/infantry-update-position-effects-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.

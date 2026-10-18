@@ -46,7 +46,7 @@ class InfantryUpdatePositionE1Oracle(PresentationOracle):
  def run(self,f):
   u=self.u;u.mem_write(ARENA,bytes(SIZE));self.current=(f['x'],f['y'],f['z']);self.target=(f['tx'],f['ty'],f['tz'])
   self.put(ACTOR,0x7a3540);u.mem_write(ACTOR+0x88,pack(*self.current));self.put(ACTOR+0x98,2);self.put(ACTOR+0xa0,f['queued']);self.put(ACTOR+0x494,TARGET);self.put(ACTOR+0x5a8,TYPE);self.put(ACTOR+0x564,LOCOMOTOR);self.put(ACTOR+0x1f4,f['range'])
-  u.mem_write(ACTOR+0x79,bytes([f['bridge']]));u.mem_write(ACTOR+0x7d,bytes([f['onMap']]));self.put(TARGET,0x79db04);self.put(LOCOMOTOR,0x7aead8);u.mem_write(LOCOMOTOR+0x30,b'\1');self.put(CURRENT+0xec,7);self.put(TARGET_CELL+0xec,9);self.put(0xa40958,0)
+  u.mem_write(ACTOR+0x79,bytes([f['bridge']]));u.mem_write(ACTOR+0x7d,bytes([f['onMap']]));self.put(TARGET,0x79db04);self.put(LOCOMOTOR,0x7aead8);u.mem_write(LOCOMOTOR+0x30,b'\1');self.put(CURRENT+0xec,7);self.put(TARGET_CELL+0xec,9);self.put(CURRENT+0xe4,0);self.put(TARGET_CELL+0xe4,0);self.put(0xa40958,1)
   self.trace=[];self.active=True
   try:self.checked_call(START,[2],ACTOR,writes=[],inputs=[(ACTOR,0x600),(TYPE,0xd00),(TARGET,0x100),(LOCOMOTOR,0x100),(CURRENT,0x200),(TARGET_CELL,0x200)])
   finally:self.active=False

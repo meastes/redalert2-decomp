@@ -8,6 +8,7 @@
 #include "sim/WalkHead.hpp"
 #include "sim/WalkRoute.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
+#include "sim/CellResidentKind6.hpp"
 namespace ra2 {
 struct InfantryWalkBinding {
     InfantryWalkState& unit;
@@ -18,6 +19,10 @@ struct InfantryWalkBinding {
     const std::uint8_t& human135;
 };
 using InfantryWalkStore=std::function<void(char,int,int,int,std::uint64_t)>;
+struct InfantryKind6Search {
+    const void* resident=nullptr;
+    int kindQueries=0,nextReads=0;
+};
 // Single production composition. Every kernel borrows the same actors, Next,
 // Cells, occupation, target, queue, timers, House and map/floor/fallback owners.
 // It owns associations/services only; named effects and route finding remain
@@ -121,6 +126,29 @@ public:
     PreparedInfantryWalk(PreparedInfantryWalk&&)=delete;
     PreparedInfantryWalk& operator=(PreparedInfantryWalk&&)=delete;
     PreparedInfantryMembership& membership(){return membership_;}
+    std::uintptr_t cellIdentity(Coord point){
+        return reinterpret_cast<std::uintptr_t>(membership_.walkMap().coordinate(point).identity);
+    }
+    InfantryKind6Search findKind6(std::uintptr_t cellIdentity,const CellResidentKind6State& state){
+        InfantryKind6Search result;if(!state.enabled)return result;
+        const int cell=membership_.cellId(reinterpret_cast<const void*>(cellIdentity));
+        if(cell<0||std::size_t(cell)>=cells_.size())throw std::invalid_argument("Infantry resident Cell outside owner");
+        const int head=cells_[std::size_t(cell)].head;
+        const auto actor=[this](const void* identity)->const InfantryWalkBinding&{
+            for(const auto& [id,binding]:actors_){(void)id;if(identity==&binding.unit)return binding;}
+            throw std::invalid_argument("Foreign Infantry resident actor identity");
+        };
+        const auto identity=[this](int id)->const void*{
+            if(id==-1)return nullptr;
+            const auto found=actors_.find(id);
+            if(found==actors_.end())throw std::invalid_argument("Foreign Infantry resident Next identity");
+            return &found->second.unit;
+        };
+        CellResidentKind6Services services;
+        services.kind=[&](const void* resident){++result.kindQueries;return actor(resident).unit.object.kind;};
+        services.next=[&](const void* resident){++result.nextReads;return identity(actor(resident).unit.object.next);};
+        result.resident=findCellResidentKind6(state,{identity(head)},services);return result;
+    }
     bool commence(int id){return movement_gate_policy::commence(id,admission_.gates);}
     bool mark(int id,int mode){return membership_.mark(id,mode,[this,id](int off,std::uint8_t v){write('A',id,off,1,v);});}
     void order(int id,const void* target,std::uint8_t flag=1){auto& b=actors_.at(id);auto& a=b.unit;const auto& t=b.type;

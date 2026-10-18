@@ -77,6 +77,11 @@ public:
     PreparedWalkMap& walkMap(){return walkMap_;}
     const InfantryMembershipActor& actor(int id)const{return actors_.at(id);}
     int cellId(WalkMovementCellView view){return cellIds_.at(&walkMap_.attributes(view).input);}
+    int cellId(const void* identity)const{
+        const auto found=cellIds_.find(identity);
+        if(found==cellIds_.end())throw std::invalid_argument("Foreign Infantry resident Cell identity");
+        return found->second;
+    }
     MapCellAttributes& attributes(int id){return id==int(map_.cells.size())?map_.fallback:map_.cells.at(std::size_t(id)).attributes;}
     InfantryOccupationCell occupation(WalkMovementCellView view){
         auto& c=walkMap_.attributes(view);auto& extra=cells_[std::size_t(cellIds_.at(&c.input))];

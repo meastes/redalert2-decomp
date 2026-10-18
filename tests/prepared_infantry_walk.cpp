@@ -34,6 +34,18 @@ int main(){try{
     membership.services.visible=[](const Coord&){return 1;};membership.services.recalculate=[](int,int){};
     member.redrawMap=[]{};world.animation=[](int,int,int,int){};
     require(world.mark(0,1)&&world.mark(1,1)&&cells[0].head==0&&cells[2].head==1&&a.object.next==-1&&b.object.next==-1);
+    CellResidentKind6State residentState;const auto cell0=world.cellIdentity(a.ground.position);
+    cells[0].head=99;const auto disabled=world.findKind6(cell0,residentState);
+    require(!disabled.resident&&!disabled.kindQueries&&!disabled.nextReads);cells[0].head=0;
+    initializeCellResidentKind6(residentState);const auto ordinary=world.findKind6(cell0,residentState);
+    require(!ordinary.resident&&ordinary.kindQueries==1&&ordinary.nextReads==1);
+    cells[0].head=99;refuses([&]{(void)world.findKind6(cell0,residentState);});cells[0].head=0;
+    a.object.kind=6;const auto first=world.findKind6(cell0,residentState);
+    require(first.resident==&a&&first.kindQueries==1&&!first.nextReads);a.object.kind=15;
+    a.object.next=1;b.object.kind=6;const auto second=world.findKind6(cell0,residentState);
+    require(second.resident==&b&&second.kindQueries==2&&second.nextReads==1);a.object.next=-1;b.object.kind=15;
+    a.object.next=99;refuses([&]{(void)world.findKind6(cell0,residentState);});a.object.next=-1;
+    refuses([&]{(void)world.findKind6(0x12345678,residentState);});
     require(!cells[0].ground&&!cells[2].ground&&!numeric);
     member.occupy(0,a.ground.position);member.occupy(1,b.ground.position);
     require(cells[0].ground==1&&cells[2].ground==1&&cells[0].groundHouse==3&&numeric==2);

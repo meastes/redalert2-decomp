@@ -5,4 +5,4 @@ import verify_infantry_update_position_e1 as parent
 import verify_infantry_position_effects_e1 as child
 def verify(data):
  return dict(parent=parent.verify(data),child=child.verify(data),
-  scope='Complete bounded base500AA0 ordinary-E1 argument2 path entering actual complete base4C7220 and base6C2B40. Sight, alternate query, map associations, position child and dirty effect retain their separately named supplied boundaries. Initialized resident/global and Day1 target ownership remain supplied; no production schedule.')
+  scope='Complete bounded base500AA0 ordinary-E1 argument2 path entering actual complete base4C7220 and base6C2B40 with verified initialized empty resident search. Sight, alternate query, map associations, position child and dirty effect retain their separately named supplied boundaries. Production resident ownership and scheduling remain separate.')
