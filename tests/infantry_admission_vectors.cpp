@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/InfantryAdmission.hpp"
+#include "sim/FootPermissionOverride.hpp"
+#include "assets/NearbyCellAdmission.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include <cfenv>
 #include <iostream>
@@ -49,7 +51,10 @@ int main(int argc,char** argv){try{
     if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}
     if(argc!=1)throw std::invalid_argument("Unexpected Infantry argument");
     std::string line;while(std::getline(std::cin,line)){
-        std::istringstream in(line);char op=0;in>>op;if(op!='I')throw std::invalid_argument("Infantry input needs I prefix");
+        std::istringstream in(line);char op=0;in>>op;std::array<int,9> permissionOptions{};const bool permissionJoin=op=='P';
+        if(permissionJoin){for(auto& v:permissionOptions)in>>v;if(!in)throw std::invalid_argument("Permission options");
+            for(int i=0;i<4;++i)if(permissionOptions[std::size_t(i)]<0||permissionOptions[std::size_t(i)]>255)throw std::invalid_argument("Permission byte");in>>op;}
+        if(op!='I')throw std::invalid_argument("Infantry input needs I prefix");
         std::array<int,13> options{};for(auto& x:options)if(!(in>>x))throw std::invalid_argument("Infantry options");
         if(options[0]<0||options[0]>255||options[1]<0||options[1]>255)throw std::invalid_argument("Infantry raw flag");
         for(int i=4;i<10;++i)if(options[std::size_t(i)]<-32768||options[std::size_t(i)]>32767)throw std::invalid_argument("Registry origin word");
@@ -88,6 +93,23 @@ int main(int argc,char** argv){try{
         InfantryAdmissionActor actor{flag32d,flag370,options[2],options[3]};
         InfantryAdmissionServices services{[&](int id)->const int&{return options[std::size_t(10+id)];},
             [&](int id){return TerrainCellPoint{std::int16_t(options[std::size_t(4+2*id)]),std::int16_t(options[std::size_t(5+2*id)])};},speeds};
+        std::uint8_t overrideFlag=std::uint8_t(permissionOptions[1]);int teamToken=0;
+        const void* team=permissionOptions[2]?&teamToken:nullptr;
+        if(permissionJoin){
+            const MapPermissionShape shape{permissionOptions[4],permissionOptions[5],permissionOptions[6],permissionOptions[7],permissionOptions[8]};
+            services.permission=[&,shape](int id,std::uint8_t elevation){
+                event('B',id,elevation);const auto& c=w.cells.at(id);const auto& point=w.gates.cells.at(id).point;
+                MapCellInput input;input.position={point.x,point.y};input.level=c.level;input.slope=c.ramp;
+                return nearbyCellPermitted(input,elevation,shape);
+            };
+            services.permissionOverride=[&](int id){
+                event('b',id);FootPermissionOverrideServices override;
+                override.typeTrainAa0=[&]{event('T',id);return std::uint8_t(permissionOptions[0]);};
+                override.mission=[&]{event('M',id);return unitDiscoveryMission(w.gates.objects.at(id).mission);};
+                override.teamPredicate=[&](const void* p){if(p!=team)throw std::invalid_argument("Foreign Team owner");event('q',id,permissionOptions[3]);return std::uint8_t(permissionOptions[3]);};
+                return footPermissionOverride({flag32d,overrideFlag,team},override);
+            };
+        }
         auto borrowed=bindWorld(w);
         const int previousMode=std::fegetround();std::fesetround(w.gates.tick%2?FE_UPWARD:FE_DOWNWARD);
         const int steps=number(in,1,128);

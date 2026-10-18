@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Shared active byte and persistent arrival owners — 2026-10-18 UTC
+
+Boot Camp sight and movement now share actual actor32D. The previous duplicate
+sight field is removed; supplied host startup sets that one byte to1, while
+low-level defaults remain0. Complete Infantry admission now joins direct-Cell
+permission55A740 and Foot override4C8CA0. All66 fresh original roots match native;
+normal/sanitizer/uncached replays pass. The nonnull Team child remains supplied.
+Read [INFANTRY_PERMISSION_1006.md](INFANTRY_PERMISSION_1006.md).
+
+Canonical receipt: `private/boot-camp-20261018/infantry-permission-fresh-a3/`,
+expectation SHA256 `b5bf95ac8f11476be7167f79534fa1ad92437f04bd3bc4cc54cac3bec813061d`.
+The discarded production preview now retains per-actor position fields and shared
+scratch across two actual arrival callbacks, borrows actual bridge/Walk state,
+and restores old sight before adding at the second arrival. It commits nothing.
+Existing1,600 admission sequences and92 Walk journeys retain all original outputs
+on both builds without regenerating originals. Full builds,114 normal CTests,
+113 sanitizer CTests,1,347 Python tests and both private-data owner checks pass.
+Fresh106-tick SDL movement/drawing acceptance is at
+`private/boot-camp-20261018/infantry-permission-sdl-a2/`, objectives still disabled.
+Generation/replay/check costs, commands and supplied boundaries are in the note.
+
+Next recover the actual revealed-Cell position tail: Cell+12C mask0x10 at6C2C09
+enters vtable180 ->6C2440 with current player HouseA35DB4. The preview still
+supplies zero12C, so live arrival must stay disabled until that child and shared
+visibility Cell fields are bound. Then validate real SDL discovery and required
+mission effects before claiming Objective1. This is an internal integration
+prerequisite, not a new playable lesson or full-game completion. No workers,
+Windows actions, downloads or runtime executable-read expansion.
+
 ## Joined original Walk-to-position execution — 2026-10-18 UTC
 
 The new complete `71DFF0 -> 71E220 -> 71F196 -> 500AA0 -> 4C7220 -> 6C2B40`

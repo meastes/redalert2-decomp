@@ -14,11 +14,13 @@ struct InfantryAdmissionServices {
     // Registry+24 is distinct from the existing registry+28 destination.
     std::function<TerrainCellPoint(int)> registryOrigin;
     std::span<const std::uint32_t> speedBits;
+    std::function<bool(int,std::uint8_t)> permission; // Direct Cell55A740, no map lookup.
+    std::function<bool(int)> permissionOverride; // Foot4C8CA0, only after denied permission.
 };
 // Complete ordinary Infantry503190 paths with empty/self-only selected lists
 // and absent overlays. World is the existing admission owner or borrowed view;
 // Foot terrain, registry, neighbor, map/fallback and House helpers stay single.
-// Entered permission, other residents, overlays and hostile-owner weapon queries
+// Unbound permission, other residents, overlays and hostile-owner weapon queries
 // refuse. Initial associations/type/speed table remain supplied.
 template<class World>
 int ordinaryInfantryAdmission(int mover,int target,int direction,int level,int previous,
@@ -49,8 +51,13 @@ int ordinaryInfantryAdmission(int mover,int target,int direction,int level,int p
     if(level!=-1&&(t.flags&0x100u)&&level==int(t.level)+4){
         occupation=std::uint8_t(t.elevatedOccupation);bit5=(t.elevatedOccupation&32u)!=0;owner=t.elevatedOwner;
     }
-    if(actor.flag32d&&!actor.loadingA40774)
-        throw std::invalid_argument("Infantry direct permission/virtual2F4 requires recovery");
+    if(actor.flag32d&&!actor.loadingA40774){
+        if(!services.permission)throw std::invalid_argument("Infantry direct permission requires binding");
+        if(!services.permission(target,1)){
+            if(!services.permissionOverride)throw std::invalid_argument("Infantry permission override requires binding");
+            if(!services.permissionOverride(mover))return 7;
+        }
+    }
     if(!services.overlay)throw std::invalid_argument("Infantry admission requires overlay owner");
     if(services.overlay(target)!=-1)throw std::invalid_argument("Infantry overlay admission requires recovery");
     int resident=elevated?t.elevatedHead:w.gates.cells.at(target).head;

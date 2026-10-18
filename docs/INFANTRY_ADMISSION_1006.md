@@ -1,5 +1,9 @@
 # Infantry admission and queued Walk integration
 
+[Permission recovery](INFANTRY_PERMISSION_1006.md) now supersedes this
+checkpoint's entered-permission refusal only when the direct permission and
+Foot override services are explicitly bound. Legacy unbound callers still refuse.
+
 This removes the supplied result0 admission callback from a separate complete
 queued Walk proof. The same readable Walk kernel now consumes actual Infantry
 admission, then selects/claims its head, interpolates and arrives/Stops on the

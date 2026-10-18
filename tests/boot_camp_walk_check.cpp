@@ -18,6 +18,14 @@ std::string snapshot(const BootCampWalkWorld& world){
            <<a.object.next<<' '<<a.counter53c<<' '<<a.state5ac<<' '<<a.percentage468<<' ';
         for(int x:a.route)out<<x<<' ';for(int x:a.retry530)out<<x<<' ';for(int x:a.wait558)out<<x<<' ';
     }
+    out<<world.positionScratch()<<' ';
+    for(const auto& [id,a]:world.actors()){
+        const auto& p=world.positionState(id);
+        out<<unsigned(a.flag32d)<<' '<<unsigned(a.flag32c)<<' '<<a.team4c4<<' '
+            <<p.alternate228<<' '<<p.effect208<<' '<<p.target34<<' '<<p.mode1b8<<' '<<p.animation418<<' '
+            <<p.footprintX454<<' '<<p.footprintY456<<' '<<unsigned(p.flag77)<<' '<<unsigned(a.object.mission.current373)<<' '
+            <<unsigned(p.state59a)<<' '<<unsigned(p.state59c)<<' ';
+    }
     const auto& map=world.map();const auto& f=map.floor;
     out<<unsigned(f.flags)<<' '<<f.height<<' '<<f.scale<<' '<<map.fallback.input.position.x<<' '<<map.fallback.input.position.y<<' ';
     for(const auto& p:f.planes)out<<p.x<<' '<<p.y<<' '<<p.offset<<' '<<p.limit<<' '<<p.add<<' ';
@@ -158,6 +166,7 @@ int main(int argc,char** argv){try{
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
     require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;
     require(initial==Coord{57*256+192,89*256+192,assets.cell(57,89)->z*104},"Player start differs from map/subcell/floor inputs");
+    require(world.actor(player).flag32d==1,"Supplied active byte must be shared by sight and admission");
     require(world.residentSearchState().enabled==1,"Scenario-loop resident search state must be initialized");
     const auto initialResidents=world.composeKind6ResidentSearch(initial);
     require(!initialResidents.resident&&initialResidents.kindQueries==1&&initialResidents.nextReads==1,
@@ -187,6 +196,15 @@ int main(int argc,char** argv){try{
                 preview.dirtyCell==preview.currentCell&&preview.dirtyPrefixExit==0,
                 "Actual Boot Camp update-position permission-success preview differs");
         require(snapshot(trial)==before,"Discarded update-position preview changed live Walk owners");
+        const auto sequence=trial.composeUpdatePositionPreviewSequence(player,2);
+        require(sequence.size()==2&&sequence[0].initialState59a==0x5a&&sequence[0].initialState59c==0x5c&&
+                sequence[0].initialScratch==0x12345678&&sequence[0].finalState59a==0&&sequence[0].finalState59c==0&&sequence[0].finalScratch==0&&
+                sequence[1].initialState59a==0&&sequence[1].initialState59c==0&&sequence[1].initialScratch==0&&
+                sequence[1].finalState59a==0&&sequence[1].finalState59c==0&&sequence[1].finalScratch==0&&
+                sequence[1].arrivalProcessCalls>sequence[0].arrivalProcessCalls&&sequence[1].sightRemovals==1&&
+                sequence[1].sightReveals==1&&sequence[1].tailActiveStore==trial.actor(player).flag32d,
+                "Repeated actual arrivals reset actor fields or failed shared sight/admission state");
+        require(snapshot(trial)==before,"Discarded arrival sequence changed persistent source owners");
         const auto missionAfter=trial.missionWorld().state();const auto visibilityAfter=trial.visibilityWorld().state();
         require(missionAfter.textRequests==missionBefore.textRequests&&missionAfter.deferred==missionBefore.deferred&&
                 visibilityAfter.revealAreas==visibilityBefore.revealAreas&&visibilityAfter.maskCalls==visibilityBefore.maskCalls,

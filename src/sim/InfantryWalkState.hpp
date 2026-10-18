@@ -25,16 +25,18 @@ struct InfantryWalkState {
     double percentage468=0,multiplier470=1,veterancy118=0;
     const void* target494=nullptr;
     const void* effect25c=nullptr;
+    const void* team4c4=nullptr; // Supplied association; nonnull Team predicate remains unjoined.
     std::uint32_t references=3;
     std::uint8_t redraw75=0,special370=0,eligible5a0=1;
     std::uint8_t onMap7d=1,flag76=0,flag7a=0,field5a1=0,field57a=0,transition57b=0;
-    std::uint8_t flag5c3=0,flag32d=0,disabled204=0,disabled205=0,reset5cc=0,suspended598=0;
+    std::uint8_t flag5c3=0,flag32c=0,flag32d=0,disabled204=0,disabled205=0,reset5cc=0,suspended598=0;
     std::int8_t secondary574=-1;
     InfantryWalkState(){object.kind=15;route.fill(-1);}
 };
 struct InfantryWalkType {
     int speed5a0=0,speedType5a4=0,image598=0;
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
+    std::uint8_t trainAa0=0;
     InfantryWeaponSelectionType weaponSelection;
 };
 struct InfantryWalkGlobals {

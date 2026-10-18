@@ -1,5 +1,11 @@
 # Boot Camp update-position ownership preview
 
+The newer [persistent-owner note](INFANTRY_PERMISSION_1006.md) supersedes the
+local temporary fields below: actor32D is now shared with admission, position
+fields/scratch persist across callbacks, and bridge/Walk are actual owners. The
+preview supports a bounded consecutive-arrival sequence and still commits nothing.
+Cell12C and the newly identified discovery child remain supplied/unjoined.
+
 The complete bounded `500AA0 -> 4C7220` composition now has an explicit
 discarded preview over a disposable Boot Camp owner graph. It copies the
 initialized player GI order state, rebinds the selected target to the

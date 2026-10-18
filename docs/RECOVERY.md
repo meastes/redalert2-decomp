@@ -1,5 +1,8 @@
 # Recovery evidence — base RA2
 
+[Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
+Sixty-six complete503190 roots join actual55A740 and complete4C8CA0/type/mission getters:61 direct permissions,27 overrides and2 supplied Team calls. All normal/sanitizer/uncached replays match. Persistent owner integration and106-tick SDL movement pass separately; live sight and Objective1 remain off.
+
 [Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
 Forty-eight complete original Walk-to-500AA0 roots now execute the full bounded position/sight chain in one guest and match native callback composition. Post-child diagnostic mutations verify late7D/76/7A read prefixes and skipped Mark1. Original instructions are unchanged; named leaves and initialization remain supplied. Normal/sanitizer/uncached replays pass.
 

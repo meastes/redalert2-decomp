@@ -9,6 +9,8 @@
 #include "sim/WalkRoute.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include "sim/CellResidentKind6.hpp"
+#include "sim/FootPermissionOverride.hpp"
+#include "assets/NearbyCellAdmission.hpp"
 namespace ra2 {
 struct InfantryWalkBinding {
     InfantryWalkState& unit;
@@ -186,6 +188,16 @@ public:
             [this,id,&a,&b](WalkMovementCellView c,int d,int l,int zero,int one){
                 if(zero||one!=1)throw std::invalid_argument("Infantry admission argument association");
                 InfantryAdmissionServices s{[this](int c)->const int&{return membership_.attributes(c).overlay;},{},speeds_};
+                s.permission=[this](int cell,std::uint8_t elevation){
+                    return nearbyCellPermitted(membership_.attributes(cell).input,elevation,map_.resident.permission);
+                };
+                s.permissionOverride=[&a,&b,id](int mover){
+                    if(mover!=id)throw std::invalid_argument("Foreign Infantry permission actor");
+                    FootPermissionOverrideServices override;
+                    override.typeTrainAa0=[&b]{return b.type.trainAa0;};
+                    override.mission=[&a]{return unitDiscoveryMission(a.object.mission);};
+                    return footPermissionOverride({a.flag32d,a.flag32c,a.team4c4},override);
+                };
                 return ordinaryInfantryAdmission(id,membership_.cellId(c),d,l,-1,one,admission_,
                     {a.flag32d,a.special370,b.type.speedType5a4,globals_.loading},s);
             },&refill};
