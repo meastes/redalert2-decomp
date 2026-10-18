@@ -7,6 +7,7 @@
 #include "platform/BootCampVisibilityWorld.hpp"
 #include "sim/TechnoSightRemoval.hpp"
 #include "sim/InfantrySightSchedule.hpp"
+#include "sim/InfantryUpdatePositionE1.hpp"
 #include <set>
 namespace ra2 {
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
@@ -53,6 +54,16 @@ class BootCampWalkWorld {
     void removeSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
     void addSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
 public:
+    struct PositionCompositionResult {
+        bool permissionSuccessRefusal=false;
+        std::uintptr_t currentCell=0,targetCell=0;
+        int missionQueries=0,parentCellQueries=0,cellValueQueries=0;
+        int residentSearches=0,kindQueries=0,nextReads=0;
+        int kind2Queries=0,kind1Queries=0,targetKindQueries=0,targetCoordinateQueries=0;
+        int locomotorQueries=0,sightMissionCalls=0,sightRemoveCalls=0,sightAddCalls=0,sightPostCalls=0;
+        int alternateQueries=0,effectCellPointQueries=0,effectCellQueries=0;
+        int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
+    };
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;
     BootCampWalkWorld& operator=(const BootCampWalkWorld&)=delete;
@@ -67,6 +78,7 @@ public:
     int tick()const{return globals_.tick;}
     const CellResidentKind6State& residentSearchState()const{return residentSearch_;}
     InfantryKind6Search composeKind6ResidentSearch(Coord point){return walking_->findKind6(walking_->cellIdentity(point),residentSearch_);}
+    PositionCompositionResult composeUpdatePositionPreview(int id);
     bool player(int id)const;
     bool move(int id,int x,int y,std::string& status);
     bool stop(int id,std::string& status);

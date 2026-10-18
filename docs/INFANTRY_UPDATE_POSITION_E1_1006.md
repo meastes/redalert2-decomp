@@ -78,6 +78,12 @@ supplied kind-2/kind-1, map, alternate-query, position, dirty and locomotor
 services. Prove shared-field identity and refusal isolation before binding
 Cell-crossing notification and running ordinary SDL Objective1 progression.
 
+The discarded composition in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
+binds those actual owners through the first child permission decision. The
+actual Day 1 interior Cell enters the permission-success continuation that this
+bounded child still refuses. Recover that branch before Cell-crossing
+notification; do not schedule the permission-false fixture path instead.
+
 ## Reproduce
 
 ```sh

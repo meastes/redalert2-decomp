@@ -5,6 +5,7 @@
 #include "assets/InfantrySubcellData.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
+#include "assets/MapCellChildren.hpp"
 #include <bit>
 #include <cmath>
 #include <sstream>
@@ -141,6 +142,73 @@ bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
 }
 bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
+BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreview(int id){
+    if(!player(id))throw std::invalid_argument("Boot Camp update-position preview supports only the player GI");
+    auto& a=actors_.at(id);if(!a.target494)throw std::invalid_argument("Boot Camp update-position preview requires an actual Cell target");
+    PositionCompositionResult result;
+    struct SuppliedState {
+        const void* alternate=nullptr;const void* locomotor=nullptr;const void* effect=nullptr;const void* eventTarget=nullptr;
+        std::int32_t mode=0,animation=-1,typeFootprint=0,scratch=0x12345678;
+        std::int16_t footprintX=0,footprintY=0;
+        std::uint8_t bridge=0,typeSpecial=0,flag77=0,active=0,flag373=0,state59a=0x5a,state59c=0x5c;
+        std::uint8_t locomotorOwner=1;
+    } supplied;
+    supplied.locomotor=&supplied.locomotorOwner;
+    const auto resident=[this,&result](std::uintptr_t cell){
+        ++result.residentSearches;const auto found=walking_->findKind6(cell,residentSearch_);
+        result.kindQueries+=found.kindQueries;result.nextReads+=found.nextReads;return found.resident;
+    };
+    const auto mission=[&]{++result.missionQueries;return unitDiscoveryMission(a.object.mission);};
+    InfantryUpdatePositionE1Services parent;
+    parent.mission=mission;
+    parent.cell=[this,&result](const Coord& point){
+        ++result.parentCellQueries;const auto cell=walking_->cellIdentity(point);
+        if(result.parentCellQueries==1)result.currentCell=cell;else if(result.parentCellQueries==2)result.targetCell=cell;
+        return cell;
+    };
+    parent.cellValue=[&](std::uintptr_t){++result.cellValueQueries;return 7;}; // Supplied +EC association.
+    parent.findKind6=resident;
+    parent.findKind2=[&](std::uintptr_t,bool){++result.kind2Queries;return nullptr;};
+    parent.findKind1=[&](std::uintptr_t,bool){++result.kind1Queries;return nullptr;};
+    parent.targetKind=[this,&result](const void* target){
+        ++result.targetKindQueries;const int cell=walking_->membership().cellId(target);
+        if(cell<0||std::size_t(cell)>=map_->cells.size())throw std::invalid_argument("Boot Camp update-position target is not an actual Cell");
+        return 11;
+    };
+    parent.targetCoordinates=[this,&result](const void* target){++result.targetCoordinateQueries;return walking_->targetCoordinates(target);};
+    parent.locomotorPredicate=[&](const void* owner){++result.locomotorQueries;return owner==supplied.locomotor;};
+    parent.sight.missionTransition=[&]{++result.sightMissionCalls;};
+    parent.sight.removeSight=[&](auto,auto,auto,auto){++result.sightRemoveCalls;};
+    parent.sight.addSight=[&](auto,auto,auto,auto){++result.sightAddCalls;};
+    parent.sight.postSight=[&](Coord,auto,auto,auto){++result.sightPostCalls;};
+
+    InfantryPositionEffectsE1Services effects;
+    effects.alternateQuery=[&](const void*){++result.alternateQueries;return 0;};effects.mission=mission;
+    effects.cellPoint=[&]{++result.effectCellPointQueries;const auto word=[](int value){return std::bit_cast<std::int16_t>(std::uint16_t(value/256));};return TerrainCellPoint{word(a.ground.position.x),word(a.ground.position.y)};};
+    effects.cell=[this,&result](TerrainCellPoint point){++result.effectCellQueries;if(result.effectCellQueries>1)++result.mapAssociationCalls;auto& cell=walking_->cellInput(point);
+        return InfantryPositionEffectsE1Cell{reinterpret_cast<std::uintptr_t>(&cell),point,cell.flags,0,nullptr};};
+    effects.findKind6=resident;
+    effects.permission=[this,&result](TerrainCellPoint point,bool high){++result.permissionQueries;
+        return mapCellPermitted({point.x,point.y},high,map_->resident.permission,{map_->table,&map_->fallback.input,{},{}});};
+    effects.positionChild3b8=[&]{++result.positionChildCalls;};
+    effects.dirty=[&](std::uintptr_t){++result.dirtyCalls;};
+    effects.scratchStore=[&](std::int32_t value){++result.scratchStores;supplied.scratch=value;};
+
+    try{
+        updateInfantryPositionE1WithEffects(
+            {a.ground.position,a.object.mission.queuedA0,a.target494,supplied.alternate,supplied.locomotor,
+             sight_.at(id).lastRange1f4,supplied.bridge,a.onMap7d,a.special370,supplied.typeSpecial},
+            {a.ground.position,supplied.alternate,supplied.effect,supplied.eventTarget,supplied.mode,supplied.animation,
+             supplied.footprintX,supplied.footprintY,supplied.bridge,a.onMap7d,supplied.flag77,supplied.active,
+             supplied.flag373,supplied.state59a,supplied.state59c,supplied.typeFootprint},2,parent,effects);
+    }catch(const std::invalid_argument& error){
+        if(std::string(error.what())!="Infantry E1 permitted-position branch unsupported")throw;
+        result.permissionSuccessRefusal=true;
+    }
+    if(!result.permissionSuccessRefusal)throw std::logic_error("Boot Camp update-position preview unexpectedly entered the bounded permission-false tail");
+    if(supplied.state59a||supplied.state59c||supplied.scratch)throw std::logic_error("Boot Camp discarded position preview stores differ");
+    return result;
+}
 void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
     if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
     auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);

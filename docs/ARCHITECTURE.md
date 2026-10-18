@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Boot Camp update-position preview](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md)
+composes the bounded complete parent/child through actual GI, target/current
+Cells, resident lists, mission and map permission in a discarded owner preview.
+The actual interior Cell enters the still-unrecovered permission-success branch,
+so the preview commits nothing and runtime remains unchanged. That continuation
+is now the next binary-recovery boundary.
+
 [Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
 binds the recovered initialized kind-6 search to actual mutable Cell heads and
 actual GI `kind/Next` records. It refuses foreign identities and is exposed as a

@@ -77,6 +77,11 @@ global and actual nonempty Boot Camp owner are proved separately.
 already joined parent/child chain over the actual Boot Camp actor, Cells and
 resident adapter before production scheduling.
 
+The discarded owner preview in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
+performs that join through the first actual permission decision. The Day 1
+interior Cell is permitted, so original continuation beyond the explicit
+permission-success guard must be recovered before this child can be scheduled.
+
 ## Reproduce
 
 ```sh
