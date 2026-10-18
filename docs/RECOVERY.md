@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
+pins complete base71E220 and exact dispatch71F196: argument2 through Infantry
+vtable+174 to500AA0 after Mark0/head transfer and before live +7D/+76/+7A reads.
+The geometric crossing tail has no such dispatch. A scheduled disposable native
+owner reaches the callback once on Process call26 at Cell `(58,89)` with empty
+post-Mark resident probes. This is inspection plus native integration; a joined
+original Walk-to-parent call remains unexecuted.
+
 [Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) matches64
 fresh complete base508530 ->6C1380 calls with190 type queries,120 weapon getters,
 77 normal-slot leaves,49 elite-slot leaves,16 mission queries and64 kind calls.

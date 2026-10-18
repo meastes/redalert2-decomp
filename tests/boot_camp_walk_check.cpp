@@ -168,12 +168,13 @@ int main(int argc,char** argv){try{
         const auto before=snapshot(trial);const auto missionBefore=trial.missionWorld().state();
         const auto visibilityBefore=trial.visibilityWorld().state();
         const auto preview=trial.composeUpdatePositionPreview(player);
-        require(preview.permissionSuccessContinuation&&
-                preview.currentCell==reinterpret_cast<std::uintptr_t>(trial.map().table.at(89*512+57))&&
+        require(preview.permissionSuccessContinuation&&preview.arrivalNotifications==1&&preview.arrivalKind==2&&
+                preview.arrivalProcessCalls==26&&preview.arrivalPosition==Coord{58*256+192,89*256+192,208}&&
+                preview.currentCell==reinterpret_cast<std::uintptr_t>(trial.map().table.at(89*512+58))&&
                 preview.targetCell==reinterpret_cast<std::uintptr_t>(trial.actor(player).target494)&&preview.currentCell!=preview.targetCell&&
                 preview.missionQueries==11&&preview.parentCellQueries==3&&preview.currentCellGetters==3&&
                 preview.currentCellMapQueries==6&&preview.cellValueQueries==1&&
-                preview.residentSearches==3&&preview.kindQueries==2&&preview.nextReads==2&&
+                preview.residentSearches==3&&preview.kindQueries==0&&preview.nextReads==0&&
                 preview.kind2Queries==2&&preview.kind1Queries==2&&preview.targetKindQueries==1&&preview.targetCoordinateQueries==1&&
                 preview.locomotorQueries==1&&preview.sightMissionCalls==1&&preview.sightRemoveCalls==1&&
                 preview.sightAddCalls==1&&preview.sightPostCalls==1&&preview.alternateQueries==1&&
@@ -195,6 +196,10 @@ int main(int argc,char** argv){try{
             require(snapshot(trial)==refusalBefore,"Nonplayer update-position refusal changed live owners");break;
         }
         require(nonplayerRefused,"Nonplayer update-position preview must refuse");
+        BootCampWalkWorld late(assets,mission,source,rules,art);require(late.move(player,59,89,previewStatus),"Late preview guard needs an order");
+        late.step();const auto lateBefore=snapshot(late);bool lateRefused=false;
+        try{(void)late.composeUpdatePositionPreview(player);}catch(const std::invalid_argument&){lateRefused=true;}
+        require(lateRefused&&snapshot(late)==lateBefore,"Non-initial scheduled preview must refuse without mutation");
     }
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);

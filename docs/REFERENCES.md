@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
+uses only the exact supplied base71E220 bytes, Infantry vtable association and
+the existing independently recovered Walk/500AA0 kernels. Public/YR/recomp names
+supply no behavior; the application adds no executable read.
+
 [Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) follows
 only independently inspected/executed exact base508530/6C1380 and their exact
 base helpers. Pinned YRpp names `SelectWeapon`, `NeverUse` and `AreaFire` are

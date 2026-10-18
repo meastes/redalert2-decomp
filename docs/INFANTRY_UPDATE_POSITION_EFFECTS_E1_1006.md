@@ -100,7 +100,7 @@ That owner composition is now present as the discarded preview documented in
 permission calls, observes the local `+32D` store and completes through the
 position/map/dirty boundaries. Live owner isolation passes in normal and
 sanitizer builds. The sight children are now joined on a disposable owner graph;
-production scheduling still requires the exact Cell-crossing call schedule.
+production scheduling still requires a joined original selected-head Walk call.
 
 ## Reproduce
 

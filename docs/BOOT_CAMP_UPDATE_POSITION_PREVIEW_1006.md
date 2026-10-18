@@ -1,11 +1,12 @@
 # Boot Camp update-position ownership preview
 
 The complete bounded `500AA0 -> 4C7220` composition now has an explicit
-discarded preview over a disposable copy of the actual Boot Camp owner graph.
-It copies the player GI state, rebinds the selected target to the corresponding
-clone Cell, and retains the current/target Cells, primary resident lists,
-mission and visibility owners. The preview does not schedule the chain during
-movement and commits none of its mutable effects.
+discarded preview over a disposable Boot Camp owner graph. It copies the
+initialized player GI order state, rebinds the selected target to the
+corresponding clone Cell, and advances actual recovered Walk Process until the
+selected-head notification schedules update-position. Current/target Cells,
+primary resident lists, mission and visibility owners remain shared within the
+clone. The preview commits none of its mutable effects.
 
 ## Composition and ownership
 
@@ -40,13 +41,16 @@ to the disposable graph.
 ## Actual Day 1 result
 
 At the player GI start `(57,89)` with an accepted actual target Cell `(59,89)`,
-the preview observes:
+the disposable Walk reaches its selected head at `(58,89)` on Process call 26
+and dispatches notification kind 2 exactly once. At that callback the preview
+observes:
 
 - 11 actual mission queries;
 - three direct parent Cell lookups, three current-Cell getters, six nested
   current full-coordinate lookups and one supplied Cell-value query;
-- three initialized kind-6 searches, two live GI kind queries and two live
-  final `Next` reads;
+- three initialized kind-6 searches and zero GI kind/`Next` queries: exact
+  arrival order has already executed `Mark(0)`, so current and target primary
+  lists are empty at the callback;
 - two supplied kind-2 and two supplied kind-1 queries;
 - one actual target-owner/kind validation and one actual target-coordinate
   query;
@@ -62,14 +66,14 @@ the preview observes:
   recovered dirty prefix call on the same actual Cell while retaining actor byte
   `+32D = 1`.
 
-The actual Day 1 Cell is permitted. Exact binary inspection and fresh original
+The actual Day 1 Cell `(58,89)` is permitted. Exact binary inspection and fresh original
 differential tests establish that the first successful permission result bypasses
 the vtable `+468` active-placement predicate and joins `4C792B`. In initially
 disabled cases, the entered `6C2B40` tail queries permission again and stores
 actor byte `+32D = 1`. In the actual enabled Day 1 preview it preserves that
 shared byte and skips the conditional second query. Both continue through the
 position child, two map associations and dirty effect.
-The preview reaches that complete bounded continuation on the actual owners.
+The preview reaches that complete bounded continuation on the scheduled clone owners.
 The position Cell's supplied initialized cloak-generator mask is zero, so
 recovered `6C2990` returns before its actor predicate and global traversal.
 The dirty Cell has overlay `-1`, so recovered `47BB30` returns at its first gate
@@ -81,11 +85,11 @@ that live Walk state, mission state, visibility state, Cells, target and time ar
 unchanged. A nonplayer request refuses before any preview work.
 
 The full application rebuild, all 113 normal CTests, all 112 SDL-disabled
-sanitizer CTests and 1,340 Python tests pass. The focused owner check passes
+sanitizer CTests and 1,342 Python tests pass. The focused owner check passes
 under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/sight-children-sdl-a1/`. Its report retains
+`private/boot-camp-20261018/walk-update-position-schedule-sdl-a1/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
 ## Exact evidence, limits and next recovery
@@ -106,12 +110,16 @@ expectation SHA256
 `97469dad5f194049a21234fe09e4f29c355182d4d53c6bc1d6c73489fd77ebf2`.
 It executes all three first sight children in 80 roots and complete post-sight in
 two roots; normal, sanitizer and uncached replays pass. The disposable-owner
-preview is native integration evidence and commits no result.
+preview is scheduled native integration evidence and commits no result. Exact
+producer inspection is recorded at
+`private/boot-camp-20261018/walk-update-position-schedule-a1.json` and in
+`WALK_UPDATE_POSITION_SCHEDULE_1006.md`.
 
-Production Cell-crossing or arrival scheduling still requires exact evidence
-for the calling schedule and any remaining entered parent effects. The entered cloak effect and resident-bearing
-dirty branch remain outside the actual zero-mask/no-overlay Day 1 preview path.
-Runtime walking, SDL Objective 1 and existing sight scheduling remain unchanged.
+Production arrival scheduling still requires a joined original
+`Walk -> 500AA0` root and its post-callback late-byte behavior. The entered cloak
+effect and resident-bearing dirty branch remain outside the actual zero-mask/
+no-overlay Day 1 preview path. Runtime walking, SDL Objective 1 and existing
+sight scheduling remain unchanged.
 
 ## Reproduce
 

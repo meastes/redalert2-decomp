@@ -76,8 +76,9 @@ Cell target. The initialized resident owner and recovered `4C7220` child are now
 composed with this parent over the actual Boot Camp GI in a discarded preview.
 The strengthened joined proof separately replaces this parent receipt's supplied
 coordinate/getter/target boundaries with actual code and actual Cell ownership.
-The sight children are now joined separately; production wiring still requires
-the exact Cell-crossing call schedule.
+The sight children are now joined separately. Exact inspection identifies
+selected-head Walk arrival as the producer; production wiring still requires a
+joined original Walk-to-parent root.
 
 The discarded composition in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
 binds those actual owners through both child permission decisions. The separately
@@ -85,8 +86,8 @@ verified permission-success continuation bypasses the first active-placement
 predicate and stores actor byte `+32D = 1` in the tail before the position/map/
 dirty boundaries. The later joined coordinate proof closes the parent map and
 target-coordinate boundaries. The newer sight-child receipt closes that named
-join. Production Cell-crossing notification remains unscheduled pending the
-exact calling schedule.
+join. Production selected-head notification remains unscheduled pending the
+joined original caller root and its late-byte continuation.
 
 ## Reproduce
 

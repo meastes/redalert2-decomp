@@ -10,6 +10,7 @@
 #include "sim/PositionCloakEffect.hpp"
 #include <bit>
 #include <cmath>
+#include <optional>
 #include <sstream>
 namespace ra2 {
 namespace {
@@ -161,10 +162,25 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     for(std::size_t i=0;i<map_->cells.size();++i)if(sourceActor.target494==&map_->cells[i].attributes.input){targetIndex=i;break;}
     if(targetIndex==map_->cells.size())throw std::invalid_argument("Boot Camp update-position preview target is not an actual Cell");
     BootCampWalkWorld preview(assets_,mission_,source_,rules_,art_);
+    if(globals_.tick!=0||preview.actors_.at(id).ground.position!=sourceActor.ground.position)
+        throw std::invalid_argument("Boot Camp scheduled update-position preview requires the initialized GI tick and position");
     preview.actors_.at(id)=sourceActor;
     preview.actors_.at(id).target494=&preview.map_->cells[targetIndex].attributes.input;
     preview.sight_.at(id)=sight_.at(id);
-    auto result=preview.composeUpdatePositionPreviewOwned(id);
+    preview.globals_.tick=globals_.tick;
+    std::optional<PositionCompositionResult> scheduled;
+    int processCalls=0;
+    preview.walking_->arrivalNotification=[&](int arrived,int kind){
+        if(arrived!=id||kind!=2||scheduled)throw std::logic_error("Boot Camp scheduled update-position dispatch differs");
+        auto result=preview.composeUpdatePositionPreviewOwned(id);
+        result.arrivalNotifications=1;result.arrivalKind=kind;result.arrivalProcessCalls=processCalls;
+        result.arrivalPosition=preview.actors_.at(id).ground.position;scheduled=std::move(result);
+    };
+    while(!scheduled&&processCalls<4096){++processCalls;preview.walking_->process(id);
+        preview.globals_.tick=signed32(std::uint32_t(preview.globals_.tick)+1u);}
+    if(!scheduled)throw std::logic_error("Boot Camp scheduled update-position preview did not reach selected-head arrival");
+    scheduled->arrivalProcessCalls=processCalls;
+    auto result=std::move(*scheduled);
     const auto translate=[this,&preview](std::uintptr_t identity){
         for(std::size_t i=0;i<preview.map_->cells.size();++i)
             if(identity==reinterpret_cast<std::uintptr_t>(&preview.map_->cells[i].attributes.input))

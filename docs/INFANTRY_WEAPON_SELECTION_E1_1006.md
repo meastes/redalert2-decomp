@@ -108,5 +108,6 @@ build/sanitize/boot-camp-walk-check private/official-1006-probe
 ```
 
 That joined proof is now recorded in
-`INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md`. Production scheduling still waits
-for joined parent sight/map ownership and the exact Cell-crossing producer.
+`INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md`. The parent sight/map join and
+exact selected-head producer are now recorded separately; production scheduling
+still waits for a joined original Walk-to-parent root.
