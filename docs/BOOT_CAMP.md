@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered
+Trigger calls to actual Destroy/Object/null Cell/deferred-queue policy. Expiration
+broadcast/drain and production mission associations remain unjoined, as do genuine
+discovery and encountered scheduler/actions. No first-objective transition yet;
+the current playable capability remains GI walking below.
+
 [Trigger callers](MISSION_TRIGGER_1006.md) now recover event registration, timer
 resets and ordered action traversal on borrowed fields. Action effects and Tag
 lifetime remain supplied/unjoined; genuine discovery production/scheduling/actions

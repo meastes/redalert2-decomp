@@ -103,8 +103,13 @@ Borrowed ResetTimers/RegisterEvent/FireActions reuse actual4/13/33/47 events,
 persistence and House lookup. Preserve raw low-byte gates, event32 mask aliasing,
 shared timer/scratch stores, late links/type and continuation after child disable.
 Action effects/initial records/scratch remain supplied; random timer51 refuses.
-Tag lifetime/detachment, genuine discovery/scheduling/actions and ordinary SDL
-objective completion remain next. This internal dependency changes no runtime.
+`docs/MISSION_TAG_1006.md` now joins actual Tag/Trigger Destroy/Object/null Cell/
+deferred-queue policy. Preserve policy1/count1's direct-detachment bypass, late
+links/type, raw persistent upper bytes, wrapped reference counters, queue growth/
+duplicates and cleared executing before notify. RaiseEvent does not set Tag byte34.
+Expiration broadcast/drain and mission owner associations remain supplied/unjoined;
+do not adopt a no-op notifier. Genuine discovery/scheduling/actions and ordinary
+SDL objective completion remain next. These internal dependencies change no runtime.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,

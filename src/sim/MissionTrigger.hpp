@@ -19,7 +19,7 @@ struct MissionTriggerType {
 };
 struct MissionTriggerState {
     MissionTriggerType* const& type;
-    const std::uint8_t& destroyed;
+    std::uint8_t& destroyed;
     const std::uint8_t& enabled;
     MissionEventTimer& timer;
     std::int32_t& timerPadding;

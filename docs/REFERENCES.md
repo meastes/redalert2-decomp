@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Tag callers](MISSION_TAG_1006.md) follow independently inspected/executed base
+6B3DF0/6ED990/5D4430/null47A460 and actual548070. Pinned YRpp TagClass/TagTypeClass
+names supply hypotheses only; no license file was found and no header/code was
+incorporated. Exact base branching distinguishes persistence1/count1 from direct
+detachment. Expiration broadcast/heap/action effects remain named supplied services;
+no public/generated/lifted code, table, dependency or runtime read is added.
+
 [Mission trigger callers](MISSION_TRIGGER_1006.md) use pinned YRpp TriggerClass/
 TEventClass names only; base6ED680/6ED740/6ED830, persistence and House behavior
 are independently inspected/executed. YR field offsets and32-event description

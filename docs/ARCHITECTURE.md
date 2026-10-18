@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Tag dispatch](MISSION_TAG_1006.md) borrows actual Tag/type/Trigger/owner/Cell and
+shared deferred-delete fields over the existing event kernel. Trigger retirement,
+reference counters and queue ordering are verified; expiration broadcasting/drain,
+initial associations and action effects remain supplied/unjoined. No second
+mission simulation or application default changes; the first objective is pending.
+
 [Mission trigger callers](MISSION_TRIGGER_1006.md) borrow owner/type/list/timer/
 mask fields and reuse the bounded event kernel. Complete ResetTimers,
 RegisterEvent and FireActions are verified; action effects/initial associations

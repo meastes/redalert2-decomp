@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Tag caller recovery](MISSION_TAG_1006.md) matches1,010 sequences /1,277 complete
+roots /8,761 selected stores, including actual Trigger Destroy/Object assignment/
+null Cell clearing and word lookup. Normal/sanitizer/uncached replays reuse the
+original-only answers after a native detachment-branch repair. Expiration broadcast,
+allocation/action effects and initial records remain supplied; deferred drain/
+discovery/scheduler/runtime are unjoined. No lesson completion claim follows.
+
 [Trigger caller recovery](MISSION_TRIGGER_1006.md) verifies complete ResetTimers/
 RegisterEvent/FireActions with actual4/13/33/47 event/persistence and House children:
 381 sequences /678 top-level roots /3,504 selected ordered stores. Current normal/
