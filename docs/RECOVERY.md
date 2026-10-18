@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Infantry Walk on production owners](INFANTRY_WALK_WORLD_1006.md) matches92
+sequences /4,061 complete original roots, including3,776 Process calls and33,860
+selected stores across actual map/floor/membership/admission/speed/head claims.
+Normal/sanitizer/uncached replays reuse92 originals with zero misses; native-only
+repairs did not regenerate them. Startup, route and named effects remain supplied.
+Boot Camp remains static; E1/drawing/SDL/discovery/objectives remain open.
+
 [Infantry production membership](INFANTRY_MEMBERSHIP_1006.md) matches285 fresh
 sequences /501 complete original roots through actual Infantry foundation,
 Mark/map/Cell/floor behavior. Both Cell parents explicitly skip Infantry

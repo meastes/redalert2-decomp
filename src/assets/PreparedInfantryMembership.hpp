@@ -11,6 +11,7 @@ struct InfantryMembershipCell {
     int head=-1,alternateHead=-1;
     std::uint32_t ground=0,elevated=0;
     int groundHouse=-1,elevatedHouse=-1;
+    std::int16_t registry=-1;
 };
 struct InfantryMembershipActor {
     ActorGroundState& ground;
@@ -42,8 +43,9 @@ public:
     std::function<void(int,int)> specialEvent;
     PreparedInfantryMembership(MutableUnitMap& map,std::span<InfantryMembershipCell> cells,
         std::map<int,InfantryMembershipActor> actors,UnitFoundationState& foundation,
-        const int& threshold,std::function<double(double)> squareRoot)
-        :map_(map),walkMap_(map),cells_(cells),actors_(std::move(actors)),
+        const int& threshold,std::function<double(double)> squareRoot,
+        std::function<void(MapInputPosition)> assignedFallback={})
+        :map_(map),walkMap_(map,std::move(assignedFallback)),cells_(cells),actors_(std::move(actors)),
          threshold_(threshold),squareRoot_(std::move(squareRoot)),world_{foundation} {
         if(cells_.size()!=map_.cells.size()+1||actors_.empty()||!squareRoot_)
             throw std::invalid_argument("Infantry membership requires actual map, occupation and numeric owners");
@@ -73,6 +75,9 @@ public:
     PreparedInfantryMembership& operator=(PreparedInfantryMembership&&)=delete;
     BorrowedMembershipWorld& world(){return world_;}
     PreparedWalkMap& walkMap(){return walkMap_;}
+    const InfantryMembershipActor& actor(int id)const{return actors_.at(id);}
+    int cellId(WalkMovementCellView view){return cellIds_.at(&walkMap_.attributes(view).input);}
+    MapCellAttributes& attributes(int id){return id==int(map_.cells.size())?map_.fallback:map_.cells.at(std::size_t(id)).attributes;}
     InfantryOccupationCell occupation(WalkMovementCellView view){
         auto& c=walkMap_.attributes(view);auto& extra=cells_[std::size_t(cellIds_.at(&c.input))];
         return {extra.ground,extra.elevated,c.input.flags,extra.groundHouse,extra.elevatedHouse};

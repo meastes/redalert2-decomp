@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry Walk world composition](INFANTRY_WALK_WORLD_1006.md) uses independently
+verified base Infantry/Foot/Walk/Cell/map/floor children on actual borrowed owners.
+Exact-binary full journeys establish the bounded join; no public/YR replacement
+behavior, startup, pathfinding or original gameplay observation is inferred.
+No upstream/header/generated/lifted code, table, dependency or runtime read added.
+
 [Infantry membership](INFANTRY_MEMBERSHIP_1006.md) follows actual base Infantry/
 type/Walk dispatch, separate50A000 foundation and Cell473C7A/473D8E kind15
 occupation bypasses. Shared tank geometry does not establish Infantry effects;

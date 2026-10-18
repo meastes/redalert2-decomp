@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include "sim/WalkMovement.hpp"
+#include "sim/MovementGate.hpp"
+namespace ra2 {
+// Actual mutable Infantry/Foot/Walk records. Startup and type/House association
+// are supplied; this is not an original constructor or a second simulation.
+struct InfantryWalkObject {
+    int kind=15,next=-1;
+    std::uint8_t gate=0,animation18=0,animation19=0;
+    // The actual House owner lives once, beside the mission fields.
+    UnitDiscoveryActor mission;
+    int statusA8=0,lastAC=0,timerStart=0,timerPadding=0,timerRemaining=0;
+};
+struct InfantryWalkState {
+    ActorGroundState ground;
+    Facing body;
+    WalkMovementState walk;
+    InfantryWalkObject object;
+    std::array<std::int32_t,24> route;
+    TerrainCellPoint cell450;
+    int immobilized3fc=0,field490=0,counter53c=0,state5ac=0;
+    std::array<int,3> retry530{-1,0,0},wait558{-1,0,0};
+    double percentage468=0,multiplier470=1,veterancy118=0;
+    const void* target494=nullptr;
+    const void* effect25c=nullptr;
+    std::uint32_t references=3;
+    std::uint8_t redraw75=0,special370=0,eligible5a0=1;
+    std::uint8_t onMap7d=1,flag76=0,flag7a=0,field5a1=0,field57a=0,transition57b=0;
+    std::uint8_t flag5c3=0,flag32d=0,disabled204=0,disabled205=0,reset5cc=0,suspended598=0;
+    std::int8_t secondary574=-1;
+    InfantryWalkState(){object.kind=15;route.fill(-1);}
+};
+struct InfantryWalkType {
+    int speed5a0=0,speedType5a4=0,image598=0;
+    std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
+};
+struct InfantryWalkGlobals {
+    int tick=0,occupationHeight=128,bridgeHeight=416,levelHeight=104;
+    int loading=0,session=1,destinationDelay=8,setPadding=0,commencePadding=0,routePadding=0,orderPadding=0;
+    double routeInterval=.01,projectionScale=1,veteranSpeed=1;
+    std::uint32_t references=7;
+};
+}

@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Infantry Walk composition](INFANTRY_WALK_WORLD_1006.md) now borrows the same
+actual GI/Walk/House/queue/timer records and production map/Cell/fallback/floor
+owners for complete commands, Process, admission, speed, head claims, Mark and
+arrival. It owns associations only; startup, routing and named effects remain
+supplied. Distinct actor/clone/refusal checks and exact-original journeys pass.
+E1 inputs, animation/drawing/SDL and discovery/objectives remain unjoined;
+Boot Camp stays static. Earlier checkpoints below retain their scopes.
+
 [Infantry membership](INFANTRY_MEMBERSHIP_1006.md) now borrows actual actor Mark/
 Next/Walk and production map/Cell owners through shared Mark/list kernels.
 Original Cell parents skip Infantry occupation; Walk head transfer owns those

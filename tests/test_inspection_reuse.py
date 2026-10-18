@@ -319,6 +319,17 @@ class InspectionReuseTests(unittest.TestCase):
                     check_identities(before, input_identities(args))
                 path.write_bytes(old)
 
+    def test_prepared_map_data_identity_is_guarded(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = [Path(directory)/name for name in ('exe', 'native', 'map-data')]
+            for path in files:
+                path.write_text(path.name)
+            args = [v for pair in zip(('--exe', '--native', '--map-data'), map(str, files)) for v in pair]
+            before = input_identities(args)
+            files[-1].write_bytes(b'changed floor planes')
+            with self.assertRaises(ValueError):
+                check_identities(before, input_identities(args))
+
 
 if __name__ == '__main__':
     unittest.main()
