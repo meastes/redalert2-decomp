@@ -1,5 +1,45 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Day 1 GI walking — 2026-10-18 UTC
+
+`./run.command --boot-camp-walk` now selects/moves the actual player GI on the
+original Day1 terrain, with original Infantry/Foot/Walk commands, Process,
+admission/speed, Mark/membership/occupation/floor and arrival on one production
+world. S finishes the committed head; repeated idle commands and pause work.
+**Discovery/actions/objective transitions remain pending.** Read
+[BOOT_CAMP_WALK_1006.md](BOOT_CAMP_WALK_1006.md) for commands, evidence and scope.
+
+New original-only `private/boot-camp-20261018/e1-fresh-a1/` matches10 translated
+flat-map E1-input sequences /995 complete roots. Normal/sanitizer/uncached replays
+retain10 hits/zero misses/zero originals; rebuilt prior world/membership replays
+retain92 /285 sequences without regeneration. Real-map normal/sanitizer integration
+checks cover all eight starting directions, Stop/repeated orders, independent
+GIs, refusal isolation and opt-in terrain policy/default guards. All82 /81 CTests,
+1,266 Python tests and `./test.command` pass. A missing old evidence-manifest
+header was added after the first broad run caught it; failed audits remain.
+
+Actual SDL handler smoke covers106 ticks of select/move/draw/pause/refusal/Stop/
+repeated commands/deselection. Separate screenshot-grounded native input confirms
+selection, movement, pause, Stop and deselection. Both existing two-tank SDL
+regressions pass. Local verification is not independent acceptance or original
+whole-frame/game fidelity. Startup/type/House association, route/clearance,
+visibility/animation/effects,15Hz host schedule and sprite presentation remain
+supplied/approximate. Moving retarget, overlays/bridges/slopes and original
+pathfinding remain refused. Structure markers are not building actors.
+
+Original generation3.968s; replay drivers1.840s/1.381s/5.296s normal/sanitizer/
+uncached. Broad builds30.79s/37.85s, passing Python driver34.85s and GI SDL2.65s.
+The separate GUI attachment reported1152.1632s; subsequent input calls took
+seconds. This is attachment overhead, not original execution. Other repair/total
+wall costs are unavailable; `walk-validation.json` retains identities/costs/failures.
+No old original matrix, cache framework, dependency or runtime read was added.
+
+Next recover genuine discovery and the encountered scheduler/actions for the
+first objective; do not replace discovery with a destination test. Then continue
+Day1's remaining lessons and Day2. No workers/new Windows actions. Full-game goal
+stays active; base RA2/YR remain incomplete. Only Apple Silicon macOS is tested.
+Earlier entries below describe their checkpoint scopes.
+
 ## Complete Infantry Walk on shared owners — 2026-10-18 UTC
 
 Actual Infantry/Foot commands and complete queued Walk Process now join the

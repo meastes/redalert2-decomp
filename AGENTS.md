@@ -85,16 +85,18 @@ or synthesize objective success. A rendered map is only a checkpoint; lessons
 require ordinary SDL interaction and actual mission conditions, completion an
 accepted winning path. No workers or new runtime executable reads.
 
-`--boot-camp-preview` now provides a static original content/selection checkpoint.
-Event4/33/13/47 conditions have bounded original proof; infantry walking, actual
-discovery, scheduler/actions and objective transitions remain the next joins.
-`INFANTRY_WALK_WORLD_1006.md` records complete ordinary commands/queued Process/
-admission/speed/head claims/Mark/floor on the same actual GI/Walk/House/queue/
-timer and production map/Cell owners. Both Cell parents skip Infantry occupation;
-preserve Walk's separate claims. All92 original journeys and native owner/clone/
-refusal checks pass. Startup, route and named effects remain supplied. Real E1
-inputs, encountered retarget/route-failure children, animation/drawing/ordinary
-SDL walking and discovery/scheduler/actions remain before the first objective.
+`--boot-camp-walk` now integrates actual GI/Walk movement on Day1's production
+map through ordinary SDL input. Read `docs/BOOT_CAMP_WALK_1006.md`. Preserve
+independent actors, Stop/committed heads, repeated orders and refusal isolation.
+`PreparedInfantryWalk` keeps one command/Process/admission/speed/Mark/membership/
+occupation/floor kernel. Startup/type/House/route/clearance/named effects,15Hz
+schedule and sprite orientation/phase/palette/layering remain supplied/approximate.
+Moving retarget and entered unsupported branches remain refused. The opt-in map
+policy defers Cell tags and accepts Value-only resource inputs; old defaults and
+tube/other override refusals stay. Original E1-input proofs and actual SDL checks
+are separate; do not infer constructor/animation/frame fidelity. Discovery and
+actual scheduler/actions still precede the first objective. Static preview and
+two-tank modes remain. Current receipts/costs and next integration are in HANDOFF.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,

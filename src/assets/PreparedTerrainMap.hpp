@@ -15,6 +15,10 @@ struct MapRuntimeData {
     MapFloorHeightState floor;
 };
 MapRuntimeData readMapRuntimeData(const Data&);
+struct PreparedTerrainMapPolicy {
+    bool deferCellTags=false;
+    bool resourceValueOverrides=false; // Bounded map Value-only input association.
+};
 // Opt-in host file/record association around verified preparation. Initial
 // fields, primary-image selection, raw overlay placement and empty actor/house
 // registries remain adapters. This does not reconstruct scenario startup.
@@ -39,8 +43,9 @@ public:
     Bytes buffer4,buffer10;
     int width=0,height=0;
     int levelHeight=0,bridgeHeight=0;
+    bool cellTagsDeferred=false; // Explicit host binding; MissionDefinition retains tags, no effects execute.
     double uphill=1,downhill=1.2;
-    PreparedTerrainMap(const AssetStore&,const Ini& map,const MapRuntimeData&,int levelHeight,int bridgeHeight);
+    PreparedTerrainMap(const AssetStore&,const Ini& map,const MapRuntimeData&,int levelHeight,int bridgeHeight,PreparedTerrainMapPolicy policy={});
     PreparedTerrainMap(const PreparedTerrainMap&)=delete;
     PreparedTerrainMap& operator=(const PreparedTerrainMap&)=delete;
     const MapCellAttributes* find(int x,int y) const;

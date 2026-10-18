@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include "assets/GameAssets.hpp"
+#include "assets/MissionDefinition.hpp"
+#include "assets/PreparedInfantryWalk.hpp"
+#include <set>
+namespace ra2 {
+// Bounded Day1 host association/startup and direct-route policy. Original Walk
+// algorithms and mutable owners stay in PreparedInfantryWalk. No mission
+// scheduler/discovery/actions or original startup/pathfinding claim.
+class BootCampWalkWorld {
+    const GameAssets& assets_;
+    const MissionDefinition& mission_;
+    InfantrySubcellData subcells_;
+    WalkMovementNumerics numbers_;
+    InfantryWalkType type_;
+    std::map<int,MovementGateHouse> houses_;
+    struct House {float speed=1;std::uint8_t human=0,control=0;};
+    std::map<int,House> houseInputs_;
+    std::vector<std::optional<UnitAdmissionRegistry>> registry_;
+    std::array<std::uint32_t,108> speeds_{};
+    std::shared_ptr<PreparedTerrainMap> prepared_;
+    std::unique_ptr<MutableUnitMap> map_;
+    std::vector<InfantryMembershipCell> cells_;
+    std::map<int,InfantryWalkState> actors_;
+    std::map<int,std::size_t> definitions_;
+    UnitFoundationState foundation_;
+    InfantryWalkGlobals globals_;
+    OriginalRandomState random_;
+    std::map<int,Coord> targets_;
+    std::set<std::pair<int,int>> blocked_;
+    std::unique_ptr<PreparedInfantryWalk> walking_;
+    bool clear(int x,int y,int level) const;
+    std::vector<int> directRoute(int,Coord) const;
+public:
+    BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
+    BootCampWalkWorld(const BootCampWalkWorld&)=delete;
+    BootCampWalkWorld& operator=(const BootCampWalkWorld&)=delete;
+    const std::map<int,InfantryWalkState>& actors()const{return actors_;}
+    const InfantryWalkState& actor(int id)const{return actors_.at(id);}
+    const MissionActorDefinition& definition(int id)const{return mission_.actors.at(definitions_.at(id));}
+    const MutableUnitMap& map()const{return *map_;}
+    int tick()const{return globals_.tick;}
+    bool player(int id)const;
+    bool move(int id,int x,int y,std::string& status);
+    bool stop(int id,std::string& status);
+    void step();
+};
+}

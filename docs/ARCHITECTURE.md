@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Boot Camp walking](BOOT_CAMP_WALK_1006.md) now owns one SDL-free scenario world
+and binds the existing recovered Infantry/Foot/Walk kernels to five distinct GI
+records and the same production mutable map. SDL input/drawing consume actual
+placement/Facing; no dummy Simulation, mirrored Drive or second locomotor.
+Startup, direct routing/clearance, named effects, scheduling and sprite presentation
+remain supplied/approximate. Discovery/actions/objectives remain unjoined. The
+static preview and both two-tank regressions are retained; older entries below
+keep their checkpoint scopes.
+
 [Infantry Walk composition](INFANTRY_WALK_WORLD_1006.md) now borrows the same
 actual GI/Walk/House/queue/timer records and production map/Cell/fallback/floor
 owners for complete commands, Process, admission, speed, head claims, Mark and
