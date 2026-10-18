@@ -15,6 +15,16 @@ namespace ra2 {
 // mission records are owned but no scheduler/action effects invoke them in play;
 // no original startup/pathfinding claim.
 class BootCampWalkWorld {
+public:
+    // Persistent supplied actor fields not yet consumed by other production
+    // subsystems. Existing placement/on-map/32D fields are borrowed, never copied.
+    struct PositionState {
+        const void* alternate228=nullptr;const void* effect208=nullptr;const void* target34=nullptr;
+        std::int32_t mode1b8=0,animation418=-1;
+        std::int16_t footprintX454=0,footprintY456=0;
+        std::uint8_t flag77=0,state59a=0x5a,state59c=0x5c;
+    };
+private:
     const GameAssets& assets_;
     const MissionDefinition& mission_;
     const Ini& source_;
@@ -33,13 +43,16 @@ class BootCampWalkWorld {
     std::vector<InfantryMembershipCell> cells_;
     std::map<int,InfantryWalkState> actors_;
     struct SightState {
-        std::uint8_t enabled32d=1,ownerCountryFlag1a6=0;
+        std::uint8_t ownerCountryFlag1a6=0;
         std::int8_t heightIncrease378=0;
         std::uint8_t active1e4=0;
         Coord lastCoordinates1e8{};
         std::int32_t lastRange1f4=0;
     };
     std::map<int,SightState> sight_;
+    std::map<int,PositionState> positions_;
+    std::int32_t positionScratch_=0x12345678,positionTypeFootprint_=0;
+    std::uint8_t positionTypeSpecial_=0;
     std::uint8_t veteranSight_=0,eliteSight_=0;
     std::int32_t sightRange_=0,sightHeightDivisor_=104;
     double veteranSightMultiplier_=1.;
@@ -59,6 +72,8 @@ class BootCampWalkWorld {
 public:
     struct PositionCompositionResult {
         bool permissionSuccessContinuation=false;
+        int initialState59a=0,initialState59c=0,finalState59a=0,finalState59c=0;
+        std::int32_t initialScratch=0,finalScratch=0;
         std::uintptr_t currentCell=0,targetCell=0;
         int missionQueries=0,parentCellQueries=0,currentCellGetters=0,currentCellMapQueries=0,cellValueQueries=0;
         int residentSearches=0,kindQueries=0,nextReads=0;
@@ -92,15 +107,18 @@ public:
     BootCampVisibilityWorld& visibilityWorld(){return *visibilityWorld_;}
     const BootCampVisibilityWorld& visibilityWorld()const{return *visibilityWorld_;}
     int tick()const{return globals_.tick;}
+    const PositionState& positionState(int id)const{return positions_.at(id);}
+    std::int32_t positionScratch()const{return positionScratch_;}
     const CellResidentKind6State& residentSearchState()const{return residentSearch_;}
     InfantryKind6Search composeKind6ResidentSearch(Coord point){return walking_->findKind6(walking_->cellIdentity(point),residentSearch_);}
     PositionCompositionResult composeUpdatePositionPreview(int id);
+    std::vector<PositionCompositionResult> composeUpdatePositionPreviewSequence(int id,int notifications);
     bool player(int id)const;
     bool move(int id,int x,int y,std::string& status);
     bool stop(int id,std::string& status);
     void step();
     // Explicit composition seams for verification. Production arrival remains
-    // unwired pending a joined original Walk-to-500AA0 selected-head root.
+    // unwired pending live Cell-field/effect integration and SDL acceptance.
     void composeSight(int id);
     void composePostSight(int id);
     void composeArrivalSight(int id);

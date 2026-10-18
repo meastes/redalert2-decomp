@@ -1,5 +1,8 @@
 # Public reference workflow
 
+[Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
+The permission/Foot override recovery uses exact supplied base503190/55A740/4C8CA0, actual Infantry type/mission dispatch and existing authored direct-Cell geometry. No public/YR/recomp code or behavior was incorporated; no new runtime executable read was added.
+
 [Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
 The joined Walk/position/sight proof uses only independently executed exact supplied base routines and previously authored native kernels. Public/YR/recomp material supplies no behavior or code; no new application executable read was added.
 

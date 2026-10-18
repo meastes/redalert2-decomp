@@ -1,5 +1,8 @@
 # Architecture and bounded milestone
 
+[Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
+Boot Camp sight, position and movement admission now borrow one actor32D. Direct permission/Foot override are joined, and per-actor position fields plus one scratch owner persist across discarded callbacks. Live sight still requires the actual revealed-Cell discovery child and shared visibility fields.
+
 [Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
 The joined native test uses the single Walk movement kernel with complete position/sight composition in its actual callback, sharing actor coordinates and on-map state. It matches48 complete original joined roots and late-exit continuations. This closes the caller proof, while live ownership and Objective1 remain open.
 
