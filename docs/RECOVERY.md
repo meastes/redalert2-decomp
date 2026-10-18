@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Reveal-area parent](REVEAL_AREA_1006.md) matches48 fresh complete base54A110
+roots with actual height projection, table square root and FTOL:2,437 distance
+paths,4,863 Cell observations,2,341 flag40 writes and1,483 supplied visibility
+child calls. Normal/sanitizer/uncached replays retain48 hits and zero misses.
+Runtime-initialized spread arrays/scale, House predicate and visibility children
+remain supplied; production discovery is unchanged.
+
 [Mission Reveal Around Waypoint parent](MISSION_REVEAL_ACTION_1006.md) matches
 nine fresh complete action17 calls and nine supplied child calls. Normal,
 sanitizer and uncached replays each retain nine hits and zero misses. The object

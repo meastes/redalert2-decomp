@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Reveal-area](REVEAL_AREA_1006.md) adds the complete SDL-free base54A110 parent
+below Techno sight. It preserves projected center/radius/House gates, supplied
+spread-table selection, circular admission, distinct Cell tables, shared
+fallback order, actual Cell flag40 mutation and exact fog/ordinary child calls.
+Visibility-effect children and startup spread ownership remain open, so runtime
+discovery and presentation are unchanged.
+
 [Techno sight](TECHNO_SIGHT_1006.md) adds the complete SDL-free base6D5C30
 update above reveal-area54A110. It preserves signed height adjustment, staged FP
 range conversion, live timer/type promotion queries, first-use sight stores and
