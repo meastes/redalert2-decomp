@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
+match64 fresh complete base500AA0 roots, including32 actual complete4C7220 and
+6C2B40 entries in the same guest call. They contain576 actual mission queries,
+192 supplied parent maps and96 supplied child map associations. Normal/sanitizer/
+uncached replays retain64 hits and zero misses. Startup ownership and production
+scheduling remain unverified.
+
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 match64 fresh complete base4C7220 roots and32 entered complete6C2B40 tails with
 256 actual mission calls,64 actual resident searches,64 actual permissions and

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "sim/InfantryPositionEffectsE1.hpp"
 #include "sim/InfantrySightSchedule.hpp"
 #include <cstdint>
 #include <functional>
@@ -36,4 +37,10 @@ struct InfantryUpdatePositionE1Services {
 // and the dispatched post-update child remain explicit refusals/boundaries.
 void updateInfantryPositionE1(InfantryUpdatePositionE1Actor,std::int32_t argument,
     const InfantryUpdatePositionE1Services&);
+
+// Explicit unscheduled composition of the bounded parent and its recovered
+// argument-2 child. Shared actor fields must retain one logical identity.
+void updateInfantryPositionE1WithEffects(InfantryUpdatePositionE1Actor,
+    InfantryPositionEffectsE1Actor,std::int32_t argument,
+    InfantryUpdatePositionE1Services,const InfantryPositionEffectsE1Services&);
 }

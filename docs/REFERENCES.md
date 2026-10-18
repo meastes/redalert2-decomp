@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
+follow only one independently executed base500AA0 -> 4C7220 -> 6C2B40 chain and
+the exact base associations pinned by its two component proofs. Public names
+supply no behavior; no YR address/header, recomp output, generated/lifted code
+or application executable read was added.
+
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 follow only independently inspected/executed base4C7220,6C2B40 and exact base
 vtable/helpers. Public names supply no behavior; no YR address/header, recomp

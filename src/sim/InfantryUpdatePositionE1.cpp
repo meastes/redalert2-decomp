@@ -53,4 +53,18 @@ void updateInfantryPositionE1(InfantryUpdatePositionE1Actor actor,std::int32_t a
         "Infantry E1 update-position locomotor tail branch unsupported");
     if(actor.onMap7d)services.postUpdate(2);
 }
+
+void updateInfantryPositionE1WithEffects(InfantryUpdatePositionE1Actor actor,
+        InfantryPositionEffectsE1Actor effects,std::int32_t argument,
+        InfantryUpdatePositionE1Services services,
+        const InfantryPositionEffectsE1Services& effectServices) {
+    require(&actor.coordinates88==&effects.coordinates88&&
+        &actor.alternateTarget228==&effects.alternateTarget228&&
+        &actor.onMap7d==&effects.onMap7d,
+        "Infantry E1 parent/effects composition requires shared actor fields");
+    services.postUpdate=[effects,&effectServices](std::int32_t childArgument) mutable {
+        applyInfantryPositionEffectsE1(effects,childArgument,effectServices);
+    };
+    updateInfantryPositionE1(actor,argument,services);
+}
 }
