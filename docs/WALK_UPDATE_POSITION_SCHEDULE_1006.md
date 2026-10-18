@@ -1,5 +1,9 @@
 # Walk selected-head update-position schedule
 
+The newer [joined proof](WALK_UPDATE_POSITION_JOIN_1006.md) now executes the
+original caller and complete child together. The inspected/scheduled-preview
+checkpoint below retains its historical scope; live scheduling remains disabled.
+
 The exact production producer for Infantry update-position is now identified.
 It is the selected-head arrival continuation in Walk `Movement_AI 71E220`, not
 the geometric Cell-crossing tail. The application still does not commit the

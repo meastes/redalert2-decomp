@@ -1,5 +1,8 @@
 # Public reference workflow
 
+[Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
+The joined Walk/position/sight proof uses only independently executed exact supplied base routines and previously authored native kernels. Public/YR/recomp material supplies no behavior or code; no new application executable read was added.
+
 [Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
 uses only the exact supplied base71E220 bytes, Infantry vtable association and
 the existing independently recovered Walk/500AA0 kernels. Public/YR/recomp names

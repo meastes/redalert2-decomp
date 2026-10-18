@@ -1,5 +1,8 @@
 # Architecture and bounded milestone
 
+[Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
+The joined native test uses the single Walk movement kernel with complete position/sight composition in its actual callback, sharing actor coordinates and on-map state. It matches48 complete original joined roots and late-exit continuations. This closes the caller proof, while live ownership and Objective1 remain open.
+
 [Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
 pins `71F196` as the sole Walk `+174` dispatch, argument `2`, and Infantry vtable
 target `500AA0`. Mark0/head transfer precede it and live `+7D/+76/+7A` reads

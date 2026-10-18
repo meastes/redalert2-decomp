@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Joined original Walk-to-position execution — 2026-10-18 UTC
+
+The new complete `71DFF0 -> 71E220 -> 71F196 -> 500AA0 -> 4C7220 -> 6C2B40`
+proof now executes the callback and all four sight children in one original guest.
+All48 roots match the native single movement kernel's synchronous complete child
+composition. Actual late reads at71F19F/71F1AA/71F1B5 follow child return; explicit
+post-child diagnostic flag mutations verify each early exit and skipped Mark1.
+Read [WALK_UPDATE_POSITION_JOIN_1006.md](WALK_UPDATE_POSITION_JOIN_1006.md).
+
+Canonical originals: `private/boot-camp-20261018/walk-position-join-fresh-a3/`,
+expectation SHA256 `29a53b5b70ebdc6e61d6c213add8bbe086836808fc8b34dae12f590abdadf31a`.
+Normal/sanitizer/uncached replays pass48/48; the affected standalone parent retains
+all80 old original outputs on normal/sanitizer runners. Fresh generation took3.93s;
+replays took0.50/0.67/7.01s. Full builds,113 normal CTests,112 sanitizer CTests,
+1,345 Python tests and both private-data Boot Camp owner checks pass.
+
+This is an internal integration prerequisite, not a new playable capability.
+Mark/occupation/floor/initial records and reveal/mask/redraw leaves remain supplied.
+Runtime arrival, sight and Objective1 remain disabled; prior scheduled disposable
+preview and SDL baseline retain their scopes. Next move the complete composition
+onto persistent production owners (review per-call preview SuppliedState), validate
+repeated arrivals and ordinary SDL discovery, and complete required mission child
+effects before claiming the first objective. No workers/Windows actions/runtime
+executable-read expansion. Exact commands, costs and limits are in the new note.
+
 ## Exact Walk producer for update-position — 2026-10-18 UTC
 
 Exact inspection pins the production producer to selected-head Walk arrival,
