@@ -5,6 +5,7 @@
 // This binding does not construct actors or schedule ticks.
 #pragma once
 #include "assets/BorrowedPreparedUnitAdmission.hpp"
+#include "assets/OwnedUnitScatter.hpp"
 #include <array>
 #include <memory>
 #include <stdexcept>
@@ -18,7 +19,7 @@ struct OwnedUnitProcessActorInputs {
 };
 // Opt-in only after the enclosing world's membership/preview/drawing evidence.
 // The default retains the existing live Advance6/7 refusals.
-enum class OwnedUnitAdvancePolicy { guarded, ordinaryAdmission };
+enum class OwnedUnitAdvancePolicy { guarded, ordinaryAdmission, ordinaryScatter };
 struct OwnedUnitProcessesInputs {
     std::uint8_t flags=0,crusher=0;
     int houseIndex=0;
@@ -26,6 +27,7 @@ struct OwnedUnitProcessesInputs {
     int waitDuration=0;
     std::array<OwnedUnitProcessActorInputs,2> actors;
     OwnedUnitAdvancePolicy advancePolicy=OwnedUnitAdvancePolicy::guarded;
+    std::shared_ptr<const OwnedUnitScatterInputs> scatter={};
 };
 // Immovable: shared query callbacks capture this binding. Clone logical records
 // into fresh owners, construct/rebind here, then copy the two wait records.
@@ -40,6 +42,7 @@ class OwnedUnitProcesses {
     std::vector<PreparedAdmissionCell> admissionCells_;
     PreparedAdmissionShared shared_;
     std::unique_ptr<BorrowedPreparedUnitAdmission> admission_;
+    std::unique_ptr<OwnedUnitScatter> scatter_;
     PreparedUnitMembership::Query query_;
     GroundDriveProcessState& state(int id){return *actors_.at(std::size_t(id));}
     // Validate the supported profile without refreshing projected gameplay state.
@@ -90,8 +93,11 @@ public:
         if(inputs_.flags!=5||inputs_.crusher!=1||inputs_.houseIndex!=0||inputs_.houseAllies!=0)
             throw std::invalid_argument("Owned Process supplied profile outside bounded type/House domain");
         if(inputs_.advancePolicy!=OwnedUnitAdvancePolicy::guarded&&
-           inputs_.advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission)
+           inputs_.advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission&&
+           inputs_.advancePolicy!=OwnedUnitAdvancePolicy::ordinaryScatter)
             throw std::invalid_argument("Unknown owned Advance admission policy");
+        if((inputs_.advancePolicy==OwnedUnitAdvancePolicy::ordinaryScatter)!=bool(inputs_.scatter))
+            throw std::invalid_argument("Owned Scatter requires its explicit supplied inputs");
         // Check associations before installing callbacks, without any map/floor query.
         const auto shared=member_.world();
         if(member_.membership.actors.size()!=2||!member_.membership.actors.contains(0)||
@@ -127,11 +133,40 @@ public:
         admission_->world().trace=[this](char k,int a,int b,int){
             if(k=='L'&&query_)query_('W',{a,b,0});
         };
+        if(inputs_.scatter)scatter_=std::make_unique<OwnedUnitScatter>(map_,member_,*admission_,actors_,
+            admissionActors_,wait,*inputs_.scatter);
+    }
+    bool hasScatter()const{return bool(scatter_);}
+    const MapCellInput* movementTarget(int id)const{return static_cast<const MapCellInput*>(admissionActors_.at(std::size_t(id)).destination.target494);}
+    const MapCellInput* pendingScatterRoute(int id)const{return scatter_?scatter_->pendingRoute(id):nullptr;}
+    void scatterRouted(int id){if(scatter_)scatter_->routed(id);}
+    void clearTarget(int id){if(scatter_)scatter_->clearTarget(id);}
+    bool scatterRouteAllowed(int x,int y)const{return scatter_&&scatter_->routeAllowed(x,y);}
+    void copyStateFrom(const OwnedUnitProcesses& from){
+        if(inputs_.advancePolicy!=from.inputs_.advancePolicy||inputs_.scatter!=from.inputs_.scatter||
+           admissionCells_.size()!=from.admissionCells_.size())
+            throw std::invalid_argument("Owned Process clone profile differs");
+        wait=from.wait;shared_=from.shared_;
+        std::copy(from.admissionCells_.begin(),from.admissionCells_.end(),admissionCells_.begin());
+        for(int i:{0,1}){
+            const auto* target=from.admissionActors_[i].destination.target494;
+            admissionActors_[i]=from.admissionActors_[i];
+            if(target){
+                const void* rebound=nullptr;
+                for(std::size_t c=0;c<=map_.cells.size();++c){
+                    const auto& src=c==map_.cells.size()?from.map_.fallback:*from.map_.cells[c];
+                    if(target==&src.input){rebound=&(c==map_.cells.size()?map_.fallback:*map_.cells[c]).input;break;}
+                }
+                if(!rebound)throw std::invalid_argument("Owned Process clone target is not an actual Cell");
+                admissionActors_[i].destination.target494=rebound;
+            }
+        }
+        if(scatter_)scatter_->copyStateFrom(*from.scatter_);
     }
     bool process(int id,int speed,int tick,int timerPadding,
         const GroundStateStore& actorStore,const GroundStateStore& rampStore,
         const GroundStateStore& driveStore,const std::function<void(int)>& failedRoute,
-        const std::function<void(char,int)>& decision={}){
+        const std::function<void(char,int)>& decision={},const ScatterWorldTrace& scatterTrace={}){
         if(id!=0&&id!=1)throw std::invalid_argument("Unknown owned Process actor");
         if(!failedRoute)throw std::invalid_argument("Owned Process requires a named failed-route service");
         // These callbacks are local to this synchronous Process call.
@@ -150,6 +185,11 @@ public:
             const bool result=admission_->gates(id,{x,y});if(decision)decision('G',result);return result;};
         GroundDriveMovingWaitServices waiting;waiting.duration=inputs_.waitDuration;waiting.temporaryPadding=inputs_.actors.at(id).waitPadding;
         waiting.failedRoute=failedRoute; // Named failed-pathfinder/accessibility/mission services are supplied.
+        if(scatter_){
+            validateLive(tick);
+            return scatter_->process(id,speed,tick,timerPadding,data_,services,admission,gate,
+                inputs_.actors.at(id).retry,waiting,actorStore,rampStore,scatterTrace);
+        }
         const auto entry=inputs_.advancePolicy==OwnedUnitAdvancePolicy::ordinaryAdmission?
             processAdvanceAdmittedOrdinaryGroundDrive:processMovingResidentOrdinaryGroundDrive;
         return entry(state(id),data_,speed,tick,timerPadding,services,gate,admission,

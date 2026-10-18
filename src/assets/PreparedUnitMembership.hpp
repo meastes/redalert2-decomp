@@ -51,6 +51,7 @@ public:
     const GroundDriveProcessState& actorState(int) const;
     const UnitDiscoveryActor& actorDiscovery(int) const;
     UnitDiscoveryActor& actorDiscovery(int);
+    UnitMarkState& actorMark(int);
     MapFloorHeightWorld world();
     // Coordinate/map roots already stored the physical fallback point before
     // calling their observer. Forward the remaining associations once.

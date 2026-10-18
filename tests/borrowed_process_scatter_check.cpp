@@ -60,6 +60,34 @@ int main(){try{
         check(f.drives[1-i].movement.actor.position==other&&f.actors[1-i].destination.target494==target);
     }
     check(effects==3&&refs[0]==3&&refs[1]==5&&global==7&&scratch==0xabcddcba);
+    // The actual production timer owners replace, rather than synchronize with,
+    // the legacy destination arrays. Poison those arrays and retain both actors.
+    std::array<GroundDriveMovingWaitState,2> waits;
+    std::array<int,2> targetStores{};
+    for(int i:{0,1}){
+        auto& d=f.drives[i];auto& u=units[i].unit;
+        u.retry530.emplace(GroundDriveTimerView{d.retryStart,d.retryPadding,d.retryRemaining});
+        u.wait558.emplace(GroundDriveTimerView{waits[i].start,waits[i].padding,waits[i].remaining});
+        u.targetStore=[&,i](const void* target){check(!target);++targetStores[i];};
+        f.actors[i].destination.timer530=f.actors[i].destination.timer558={-171,391,811};
+        f.actors[i].destination.target494=&f.attributes[i].input;
+        f.actors[i].destination.vectorCount=0;
+        check(!call(i,f.actors[i].shortTrack));
+        check(d.retryStart==100&&d.retryPadding==0&&d.retryRemaining==0&&
+            waits[i].start==100&&waits[i].padding==0&&waits[i].remaining==5);
+        check(f.actors[i].destination.timer530==std::array<int,3>{-171,391,811}&&
+            f.actors[i].destination.timer558==std::array<int,3>{-171,391,811});
+    }
+    check(targetStores==std::array<int,2>{1,1});
+    // Reissuing an identical target is still a command. Queue consumption
+    // alone must never request a fresh supplied route.
+    UnitDestinationServices dest;
+    dest.targetId=[](const void*){return 1;};dest.coordinates=[](const void*){return Coord{384,384,0};};
+    dest.cellFlags=[](Coord){return 0u;};
+    int assigned=0;auto u=units[0].unit;const auto* target=&f.attributes[0].input;
+    u.targetStore=[&](const void* p){check(p==target);++assigned;};
+    for(int n=0;n<2;++n)setOrdinaryFootDestination(u,target,profiles[0],{100,7,5,{},.3},dest);
+    check(assigned==2);
     const int before=queryCount;std::uint8_t copy=0;refuses([&]{call(0,copy);});
     f.actors[0].shortTrack=1;refuses([&]{call(0,f.actors[0].shortTrack);});f.actors[0].shortTrack=0;
     const auto* live=world.liveMotion;world.liveMotion=nullptr;refuses([&]{call(0,f.actors[0].shortTrack);});world.liveMotion=live;

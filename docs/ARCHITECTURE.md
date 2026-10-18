@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Production-owner Scatter integration](OWNED_SCATTER_INTEGRATION_1006.md) now
+binds the existing complete kernels to the actual owners under a diagnostic
+policy, including canonical timers and target-rebound clones. Its native curved
+encounter reroutes the mover itself; the stationary blocker stays put. This does
+not deliver the occupied-area displacement capability or enable SDL Scatter/6.
+Current evidence and remaining original-interaction gates belong in HANDOFF.
+
 Normal owned-demo commands now use [bounded command validation](BOUNDED_COMMAND_VALIDATION.md)
 and a discarded command transaction, with zero predicted ticks. Full-journey
 cloned previews remain diagnostics. Moving crossings retain actual tick admission;

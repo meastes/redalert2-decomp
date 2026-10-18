@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <bit>
 #include <functional>
+#include <optional>
 
 namespace ra2 {
 // Extra Foot/Unit records only. The movement record below is borrowed, never
@@ -31,6 +32,18 @@ struct UnitDestinationView {
     const UnitDiscoveryActor& mission;
     std::uint32_t& globalReferences;
     std::uint32_t& references;
+    // Production already owns these words in its Process/wait records. Bind
+    // those owners directly; legacy fixtures retain their existing arrays.
+    std::optional<GroundDriveTimerView> retry530={},wait558={};
+    // Optional host command notification at the actual target store. This is
+    // metadata only; it must not query or alter the borrowed simulation owners.
+    std::function<void(const void*)> targetStore={};
+    GroundDriveTimerView retryTimer()const{
+        return retry530.value_or(GroundDriveTimerView{actor.timer530[0],actor.timer530[1],actor.timer530[2]});
+    }
+    GroundDriveTimerView waitTimer()const{
+        return wait558.value_or(GroundDriveTimerView{actor.timer558[0],actor.timer558[1],actor.timer558[2]});
+    }
 };
 struct UnitDestinationServices {
     // The joined comparison binds actual Cell center/floor and coordinate-map
@@ -133,6 +146,7 @@ inline void setOrdinaryFootDestination(UnitDestinationView v,const void* target,
     if(p.isTrain||p.effect25c)throw UnsupportedUnitDestination("Destination excludes trains/attached effects");
     a.field490=0;store(s,'a',0x490,4,0);
     a.target494=target;store(s,'a',0x494,4,id(s,target));
+    if(v.targetStore)v.targetStore(target);
     int padding=w.temporaryPadding;
     if(target){
         Interface retained(v,s); // ordinary class differs from Foot's timer-special class
@@ -153,10 +167,10 @@ inline void setOrdinaryFootDestination(UnitDestinationView v,const void* target,
     }
     d.movement.reached5a1=0;store(s,'a',0x5a1,1,0);
     for(auto off:{0x558,0x530}){
-        auto& timer=off==0x558?a.timer558:a.timer530;
-        timer[0]=w.tick;store(s,'a',off,4,word(timer[0]));
-        timer[1]=padding;store(s,'a',off+4,4,word(timer[1]));
-        timer[2]=off==0x558?w.delay:0;store(s,'a',off+8,4,word(timer[2]));
+        auto timer=off==0x558?v.waitTimer():v.retryTimer();
+        timer.start=w.tick;store(s,'a',off,4,word(timer.start));
+        timer.padding=padding;store(s,'a',off+4,4,word(timer.padding));
+        timer.remaining=off==0x558?w.delay:0;store(s,'a',off+8,4,word(timer.remaining));
     }
 }
 

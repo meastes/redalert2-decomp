@@ -32,6 +32,7 @@ struct OwnedUnitWorldCall {
     std::function<void()> postCell, noRoute;
     std::function<void(char,int)> decision;
     PreparedUnitMembership::Query query;
+    ScatterWorldTrace scatter;
 };
 enum class OwnedUnitPreviewStatus { accepted, rejected, unsupportedRoute, unsupportedAdmission };
 struct OwnedUnitPreviewResult {
@@ -89,13 +90,19 @@ public:
             id?*context_->parked->turret:turret0_,commands_[std::size_t(id)],processes_->wait[std::size_t(id)]};
     }
     int selected()const{return selected_;}
+    bool hasScatter()const{return processes_->hasScatter();}
+    const MapCellInput* movementTarget(int id)const{checkActor(id);return processes_->movementTarget(id);}
+    const MapCellInput* pendingScatterRoute(int id)const{checkActor(id);return processes_->pendingScatterRoute(id);}
+    void scatterRouted(int id){checkActor(id);processes_->scatterRouted(id);}
+    void clearMovementTarget(int id){checkActor(id);processes_->clearTarget(id);}
+    bool scatterRouteAllowed(int x,int y)const{return processes_->scatterRouteAllowed(x,y);}
     void select(int id){if(id!=-1)checkActor(id);selected_=id;}
     std::unique_ptr<OwnedUnitWorld> clone()const{
         auto base=context_->clone();
         // TerrainUnitContext is final and its clone preserves its dynamic type.
         std::unique_ptr<TerrainUnitContext> context(static_cast<TerrainUnitContext*>(base.release()));
         auto copy=std::make_unique<OwnedUnitWorld>(std::move(context),data_,numerics_,inputs_,turret0_);
-        copy->commands_=commands_;copy->processes_->wait=processes_->wait;copy->selected_=selected_;
+        copy->commands_=commands_;copy->processes_->copyStateFrom(*processes_);copy->selected_=selected_;
         return copy;
     }
     bool process(int id,int speed,int tick,int timerPadding,const OwnedUnitWorldCall& call){
@@ -109,7 +116,7 @@ public:
             ~Scope(){slot=nullptr;}
         } scope(active_,call);
         return processes_->process(id,speed,tick,timerPadding,call.actorStore,call.rampStore,
-            call.driveStore,call.failedRoute,call.decision);
+            call.driveStore,call.failedRoute,call.decision,call.scatter);
     }
     // The caller supplies command and both-actor scheduling policies on a fresh
     // owner. No preview is committed here; only domain refusals become results.

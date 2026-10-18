@@ -56,6 +56,7 @@ public:
         a.state.destination=destination;
         const auto& cell=mapCoordinateCell(destination,world_.context().unit->world(),262144);
         if(cell.flags&0x100u)throw UnsupportedGroundRoute("Owned orders exclude bridge destinations");
+        world_.clearMovementTarget(id); // Supplied explicit-command target lifetime.
         a.state.route=queue;
         auto& c=a.commands;c.navigationTarget=destination;c.pendingBodyTurn.reset();
         c.manualTurret=false;c.stopRequested=false;
@@ -67,6 +68,7 @@ public:
         // command records are the supplied explicit-command boundary.
         a.state.percentage=std::min(a.state.percentage,stopScale_);
         a.state.destination={};a.state.route.fill(-1);
+        world_.clearMovementTarget(id);
         auto& c=a.commands;c.navigationTarget.reset();c.pendingBodyTurn.reset();c.stopRequested=true;
     }
     void turnBody(int id,int delta,int tick){
@@ -75,6 +77,45 @@ public:
         stop(id);
         if(a.state.movement.driving)a.commands.pendingBodyTurn=wanted;
         else a.state.movement.body.setDesired(wanted,tick);
+    }
+    // Supplied positive routing after a recovered Scatter destination. Run
+    // between Process calls so the displaced actor receives its path before
+    // empty-queue cleanup. Preserve its actual Cell target and destination Z.
+    // This is bounded direct routing, not recovered original pathfinding.
+    void followScatter(int id){
+        const auto* target=world_.pendingScatterRoute(id);
+        if(!target)return;
+        auto a=world_.actor(id);
+        const auto route=directRoute(id,target->position.x,target->position.y);
+        if(!route){
+            if(a.state.movement.actor.position.x/256==target->position.x&&
+               a.state.movement.actor.position.y/256==target->position.y){world_.scatterRouted(id);return;}
+            throw UnsupportedGroundRoute("Scatter destination has no bounded direct route");
+        }
+        Coord at=a.state.movement.driving?a.state.movement.head:a.state.movement.actor.position;
+        const auto sample=[&](Coord from,Coord to){
+            const auto dx=std::int64_t(to.x)-from.x,dy=std::int64_t(to.y)-from.y;
+            const auto count=std::max<std::int64_t>(1,(std::max(std::abs(dx),std::abs(dy))+15)/16);
+            if(count>65)throw UnsupportedGroundRoute("Scatter committed segment outside bounded route domain");
+            for(std::int64_t n=0;n<=count;++n)for(double ox:{-.25,.25})for(double oy:{-.25,.25}){
+                const auto x=std::floor((from.x+dx*double(n)/double(count))/256.+ox);
+                const auto y=std::floor((from.y+dy*double(n)/double(count))/256.+oy);
+                if(x<0||y<0||x>=512||y>=512||!world_.scatterRouteAllowed(int(x),int(y)))
+                    throw UnsupportedGroundRoute("Scatter route leaves immutable clearance domain");
+                const auto* c=world_.context().map->table[std::size_t(y)*512+std::size_t(x)];
+                if(!c||(c->flags&0x100u))throw UnsupportedGroundRoute("Scatter route crosses unsupported Cell");
+            }
+        };
+        sample(a.state.movement.actor.position,at);
+        std::array<int,24> queue;queue.fill(-1);
+        for(std::size_t i=0;i<route->directions.size();++i){
+            const auto [dx,dy]=directionOffset(route->directions[i]);
+            const Coord next{at.x+dx*256,at.y+dy*256,at.z};sample(at,next);at=next;queue[i]=route->directions[i];
+        }
+        a.state.route=queue;
+        a.commands.navigationTarget=a.state.destination;a.commands.pendingBodyTurn.reset();
+        a.commands.manualTurret=false;a.commands.stopRequested=false;
+        world_.scatterRouted(id);
     }
     // Call explicitly after the supplied both-actor Process schedule. Arrival
     // target cleanup precedes automatic turret update; pending body turn follows.

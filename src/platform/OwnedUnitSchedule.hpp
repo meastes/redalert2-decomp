@@ -37,6 +37,7 @@ public:
         for(unsigned id=0;id<2;++id){
             result[id]=world_.process(int(id),in.speed[id],tick,in.timerPadding[id],calls[id]);
             if(afterProcess)afterProcess(int(id),result[id]);
+            for(int displaced:{0,1})orders_.followScatter(displaced);
         }
         for(int id:{0,1})orders_.finishTick(id,tick);
         return result;

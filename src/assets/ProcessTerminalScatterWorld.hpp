@@ -76,8 +76,7 @@ inline bool processWithTerminalScatter(int mover,int speed,int timerPadding,int 
     idle.mission414=effects.mission414;
     auto result=GroundDriveProcessResultServices{flags.onMap7d,flags.flag76,flags.flag7a,view.extra.field5b9,
         driveFlags.shortTrack60,driveFlags.flag61,driveFlags.curve64,
-        {a.timer530[0],a.timer530[1],a.timer530[2]},
-        {a.timer558[0],a.timer558[1],a.timer558[2]}, {},{},{},{},{},{},{},{}};
+        v.retryTimer(),v.waitTimer(), {},{},{},{},{},{},{},{}};
     // Uninitialized Advance frame bytes are an explicit supplied boundary per
     // invocation; only Advance's own low-word/byte stores are recovered here.
     const auto incomingScratch=scratch;

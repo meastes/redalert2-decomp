@@ -1,5 +1,66 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Actual-owner Scatter diagnostic join — 2026-10-17
+
+The existing complete Process/Advance/Cell/Unit/nearby/destination tree now binds
+to the production world's actual owners under explicit `ordinaryScatter`.
+Foot destination and Process share the canonical retry530/wait558 words; legacy
+arrays remain the default for older fixtures. Clones copy logical extras and
+rebind actual Cell targets. A target-store notification requests supplied routes
+only for destination commands, including identical repeats, rather than every
+queue-head change. Positive direct routing runs between the two Process calls.
+See [OWNED_SCATTER_INTEGRATION_1006.md](OWNED_SCATTER_INTEGRATION_1006.md).
+
+This is **diagnostic integration, not a new playable capability**. The SDL app
+still selects ordinary0/2/7 and refuses Scatter/6. Its command reservations remain.
+The native curve2/4/3 reaches one actual Advance6 and one Cell member dispatch,
+then moves actor0 to its recovered nearby destination92,104 and clears its target.
+Actor1 remains at93,104 and later accepts an independent command. The mover
+scatters itself because it occupies the late Drive-head Cell92,103. The earlier
+2/3/4/4 test's empty head correctly dispatched nobody. Candidate, head and target
+were never substituted; no positions or Cell lists were forged to force a pass.
+
+Normal and full ASan/UBSan borrowed/legacy comparisons retain **332 scenarios /
+339 complete original Process calls**, reusing immutable key
+`daf673aba8b5b1f697b98fe435531f2ffb48fcaf347b9ab6e54c2ee4862df011`.
+Both current runners execute on every hit; zero original instructions execute.
+This preserves the earlier actor0 root scope, not original Scatter Process1 or
+a distinct-original interaction. New target-bearing discarded-clone, canonical
+timer and repeated-command checks are native evidence. Initial state, named
+effects, routing, scheduling and other supplied boundaries retain their labels.
+Current receipts and measured costs:
+`private/owned-scatter-runtime-20261017/validation.json`.
+
+**1,153 Python tests, 67 root CTests, normal/sanitizer standalone runtime and
+borrowed/legacy Process checks pass.** The rebuilt SDL app passes its existing
+1,573-frame input/drawing acceptance in13.74s; trace and all58 PPMs match the
+retained native baseline byte-for-byte. This verifies existing SDL behavior,
+not SDL Scatter displacement, original pixels or independent acceptance.
+Normal/sanitizer require-hit wall times are26.36s/43.18s. The app build takes26.32s;
+standalone sanitizer build/check14.28s/40.84s, including the new diagnostic case.
+Native normal runtime CTests take3.46s; Python reports4.482s; root CTests0.54s.
+These overlapping samples are not a project-wide speedup. Manual repair and
+total task wall are unmeasured. No unchanged original matrix or closed finalizer
+was rerun.
+
+Failed encounter attempts remain private. A queue-change heuristic incorrectly
+requested a fresh route after ordinary queue consumption; actual target-store
+tracking repairs it. Early cache attempts correctly refused a different `_`
+environment identity with no original execution. Successful reproduction uses
+`/usr/bin/time -p env ...`, in that order, matching the retained generation's
+launch context. The subsystem note gives exact commands; origins/guards were
+not edited to obtain hits.
+
+Next establish a representative original/native interaction with distinct actual
+Process identities on these owners. Curved self-Scatter does not displace the
+stationary blocker. Inspect/recover the preparation/failed-route Scatter caller
+needed for that case, retaining supplied route policy as a separate boundary.
+Finish new-state clone/refusal coverage and ordinary SDL displacement before
+adopting the diagnostic policy in the application. Build/run/test remain
+`./build.command`, `./run.command --owned-demo`, `./test.command`.
+Only Apple Silicon macOS is tested. Whole-game reconstruction remains active;
+no workers, Windows actions, downloads, publication or runtime-read expansion.
+
 ## Production admission uses actual owners — 2026-10-17
 
 `OwnedUnitProcesses` now binds `BorrowedPreparedUnitAdmission` to the application's

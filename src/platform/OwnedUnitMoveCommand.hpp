@@ -72,8 +72,10 @@ inline OwnedUnitMoveResult validateOwnedUnitMove(const OwnedUnitWorld& source,in
         // Include the requested target independently: supported queues can be
         // exhausted at a different point. Acceptance does not promise arrival.
         if(!footprint(route->destination,route->destination,targetSlots))return false;
-        for(int slot:selected)if(other.contains(slot))return false;
-        for(int slot:targetSlots)if(other.contains(slot)||reservedTarget.contains(slot))return false;
+        if(!copy.hasScatter()){
+            for(int slot:selected)if(other.contains(slot))return false;
+            for(int slot:targetSlots)if(other.contains(slot)||reservedTarget.contains(slot))return false;
+        }
         const auto& services=id?copy.context().parked->services:copy.context().services;
         route->destination.z=services.advance.ground.floor(route->destination);
         orders.order(id,*route);

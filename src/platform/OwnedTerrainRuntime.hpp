@@ -4,6 +4,7 @@
 #include "platform/TerrainScenario.hpp"
 #include "assets/UnitMovementRestriction.hpp"
 #include "assets/PreparedData.hpp"
+#include "assets/MapGeometry.hpp"
 namespace ra2 {
 // Bounded SDL-free two-Unit host. The world is the sole simulation owner; there
 // is no Simulation/Drive mirror. Timing, controls and failed-route effects are
@@ -67,7 +68,8 @@ public:
 
 inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets& assets,
     OwnedUnitAdvancePolicy advancePolicy=OwnedUnitAdvancePolicy::guarded){
-    if(advancePolicy!=OwnedUnitAdvancePolicy::guarded&&advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission)
+    if(advancePolicy!=OwnedUnitAdvancePolicy::guarded&&advancePolicy!=OwnedUnitAdvancePolicy::ordinaryAdmission&&
+       advancePolicy!=OwnedUnitAdvancePolicy::ordinaryScatter)
         throw std::invalid_argument("Unknown owned runtime Advance policy");
     if(!assets.preparedTerrain||assets.engineDataSource!=PatchedEngineSha||assets.passive)
         throw std::invalid_argument("Owned runtime requires prepared ordinary base terrain");
@@ -101,10 +103,24 @@ inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets
     OwnedUnitProcessesInputs inputs{5,1,0,0,8,
         std::array<OwnedUnitProcessActorInputs,2>{OwnedUnitProcessActorInputs{{0,0},0},OwnedUnitProcessActorInputs{{0,0},0}}};
     inputs.advancePolicy=advancePolicy;
-    auto world=std::make_unique<OwnedUnitWorld>(std::move(context),assets.driveData,
-        OwnedUnitWorldNumerics{numeric,[numeric](double n){return tableSqrt(*numeric,n);}},inputs,turret0);
     Bytes allowed(262144,0);
     for(int y=0;y<512;++y)for(int x=0;x<512;++x)allowed[std::size_t(y)*512+std::size_t(x)]=std::uint8_t(terrainCommandCell(assets,x,y));
+    if(advancePolicy==OwnedUnitAdvancePolicy::ordinaryScatter){
+        auto scatter=std::make_shared<OwnedUnitScatterInputs>();
+        scatter->permission=mapPermissionShape({0,0,prepared->width,prepared->height},{0,0,prepared->width,prepared->height});
+        scatter->dimension1=prepared->height;scatter->layerHeight=prepared->levelHeight;scatter->routeMask=allowed;
+        for(unsigned land=0;land<12;++land){
+            for(unsigned speed=0;speed<8;++speed)scatter->landSpeedBits[land*9+speed]=std::bit_cast<std::uint32_t>(prepared->land[land].speed[speed]);
+            // Buildable occupies the ninth dword's low byte; retained upper
+            // bytes are supplied zero. This Track-only caller never reads it.
+            scatter->landSpeedBits[land*9+8]=prepared->land[land].buildable;
+        }
+        scatter->overlays.resize(prepared->overlays.size());
+        for(std::size_t i=0;i<prepared->overlays.size();++i)scatter->overlays[i].wall=prepared->overlays[i].wall;
+        inputs.scatter=std::move(scatter);
+    }
+    auto world=std::make_unique<OwnedUnitWorld>(std::move(context),assets.driveData,
+        OwnedUnitWorldNumerics{numeric,[numeric](double n){return tableSqrt(*numeric,n);}},inputs,turret0);
     return std::make_unique<OwnedTerrainRuntime>(std::move(world),OwnedUnitClearance(allowed),
         OwnedUnitMovePolicy{{{assets.speed,assets.speed},{0,0}},4096},assets.driveData->stopScale);
 }
