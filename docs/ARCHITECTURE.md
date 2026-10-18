@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
+pins complete base500AA0 and recovers one complete argument2 path around the
+sight suffix. It preserves repeated mission and Cell-resident queries, target
+kind/coordinates, the second map lookup, locomotor predicate and conditional
+post-update dispatch. Initialized Day1 resident association and child4C7220 stay
+open, so this path is not yet composed or scheduled in the application.
+
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes
 all four verified children on one GI/shared visibility owner. It is unscheduled:

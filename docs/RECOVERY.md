@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
+matches64 fresh complete base500AA0 parent calls with448 actual mission getters,
+actual empty-resident/type/locomotor helpers and ordered supplied map/target/sight/
+4C7220 boundaries. Normal/sanitizer/uncached replays retain64 hits and zero
+misses. Complete parent range pinning does not claim unentered branch recovery;
+production startup association and scheduling remain open.
+
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 the refreshed movement-gate proof:2,074 results/2,494 original calls including479
 complete594C50 entries, followed by normal/sanitizer replay. Native composition
