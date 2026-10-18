@@ -8,14 +8,15 @@ Day1 discovery objective. It binds supplied mission Tag `043BD15C`, Trigger
 expiration, deferred cleanup and destruction kernels. It is not a second
 simulation or a replacement mission engine.
 
-**Action11 Text Trigger, action19 Play Sound Effect, action21 Play Speech,
-action37 Make Ally, action53 Enable Trigger and action54 Disable Trigger are now
-recovered; the other two encountered effects are not.
+**Action4 Create Team, action11 Text Trigger, action19 Play Sound Effect, action21
+Play Speech, action37 Make Ally, action53 Enable Trigger and action54 Disable
+Trigger are now recovered; Reveal Around Waypoint remains unrecovered.
 The application does not invoke structure discovery and the owner refuses before
-mutation unless an explicit service for those two effects is present. Walking
+mutation unless an explicit service for that remaining effect is present. Walking
 and objective status are unchanged.** The
-native integration check supplies a diagnostic no-effect callback only for kinds
-4 and17; it does not establish their behavior or a playable objective. Read
+native integration check supplies a diagnostic no-effect callback only for kind17;
+it does not establish its behavior or a playable objective. Read
+[MISSION_CREATE_TEAM_ACTION_1006.md](MISSION_CREATE_TEAM_ACTION_1006.md),
 [MISSION_AUDIO_ACTION_1006.md](MISSION_AUDIO_ACTION_1006.md),
 [MISSION_ALLY_ACTION_1006.md](MISSION_ALLY_ACTION_1006.md),
 [MISSION_TEXT_ACTION_1006.md](MISSION_TEXT_ACTION_1006.md) and
@@ -63,10 +64,10 @@ Calling discovery without action effects refuses before any mission mutation.
 With the named diagnostic action callback installed, actual `discoverUnit` invokes
 the recovered Tag event on structure1019675. The recovered Trigger traverses all
 ten actual action records. Kind11 records the Objective1 text request first,
-kind19 records the HealCrate sound-child request, kind37 records mutual
+kind4 records the 0B197B7C TeamType-child request, kind19 records the HealCrate sound-child request, kind37 records mutual
 Other2/player alliance-child requests, kinds53/54 execute through the recovered
-control kernel, kind21 records the Drill Sergeant speech-child request, and the two remaining
-kinds call the diagnostic service. The Objective1 Trigger is
+control kernel, kind21 records the Drill Sergeant speech-child request, and kind17
+calls the diagnostic service. The Objective1 Trigger is
 destroyed and queued, both Object Tag references clear through recovered Tag44
 expiration, and the Tag is queued. Before cleanup, queue order is Trigger then Tag,
 instance count is0, registries are5/5/5/1, controlled enabled bytes are0/1/0/1
@@ -76,7 +77,7 @@ Stable storage records base/free effects; it does not emulate heap deallocation.
 
 Generic kind-38 expiration beyond the recovered Tag recipient remains supplied.
 Initial construction/vtable/heap associations, original scheduler/pulse production,
-House/difficulty startup, structure membership/rendering, two action effects,
+House/difficulty startup, structure membership/rendering, Reveal Around Waypoint,
 timer firing and objective UI/state remain supplied or unrecovered. The test
 callback's false results and absence of those effects are diagnostic inputs, not
 original observations.
@@ -106,7 +107,7 @@ build/native/boot-camp-walk-check private/official-1006-probe
 build/sanitize/boot-camp-walk-check private/official-1006-probe
 ```
 
-Next recover one of the two remaining encountered effects and the actual discovery
+Next recover Reveal Around Waypoint and the actual discovery
 producer/schedule that calls these production records. Bind effects one by one
 with explicit unsupported-action refusal; only then may ordinary SDL movement into
 discovery range advance Objective1. Do not substitute destination arrival or

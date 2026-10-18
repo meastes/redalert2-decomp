@@ -1,5 +1,10 @@
 # Original Boot Camp progression
 
+[Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) now recovers action4's
+wrapping shared-global stores and optional prepared TeamType child. The production
+owner records actual TeamType0B197B7C, but the child does not create or place the
+four GIs. Runtime discovery is absent, so Objective1 still does not advance.
+
 [Mission audio actions](MISSION_AUDIO_ACTION_1006.md) now recover action19 and
 action21 dispatcher arguments. The production owner records actual HealCrate and
 Mis_T1_DrillSearg03 requests, but token-index startup and both audio children/
@@ -22,7 +27,7 @@ is visible and ordinary play still cannot advance Objective1.
 [First-objective production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now
 bind actual Tag043BD15C, Trigger043B011C and its two structure owners inside the
 application walking world. Shared lifetime cleanup is complete in a native
-diagnostic composition. Two action effects and the actual discovery producer/schedule
+diagnostic composition. One action effect and the actual discovery producer/schedule
 remain unjoined, so ordinary play still cannot advance Objective1.
 
 [Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered

@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) follows independently
+inspected/executed base6ADAE0/6AEC7D and the exact dispatch table. Pinned YRpp
+CreateTeam naming is a navigation hypothesis only; YR addresses/behavior are not
+substituted and no unlicensed header/code is incorporated. Exact stores, branch,
+child arguments and return come from the supplied base binary; the actual TeamType
+record comes from the user-supplied mission. No dependency or application runtime
+executable read was added.
+
 [Mission audio actions](MISSION_AUDIO_ACTION_1006.md) follow independently
 inspected/executed base6ADAE0/6AE961/6AEAD3 and the exact dispatch table. Pinned
 YRpp action/Voc/Vox names and signatures are navigation hypotheses only; YR

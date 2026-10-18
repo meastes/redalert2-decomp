@@ -2,6 +2,7 @@
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
+#include "sim/MissionCreateTeamAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
 #include "sim/MissionTriggerControl.hpp"
@@ -134,6 +135,8 @@ struct BootCampMissionWorld::Impl {
     std::string soundToken,speechToken;
     std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
     std::uint32_t soundVolumeBits=0;bool soundController=false;
+    int createTeamIdentity=0;std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
+    std::size_t createTeamRequests=0;std::string createTeamId;std::int32_t createTeamArgument=-1;
 
     std::int32_t deferredCapacity=8,deferredCount=0,deferredGrowth=2;std::uint8_t deferredOwns=1;
     std::array<const void*,8> deferredBacking{};std::span<const void*> deferredSlots{deferredBacking};
@@ -181,6 +184,11 @@ struct BootCampMissionWorld::Impl {
             throw std::invalid_argument("Unsupported Day1 objective text action");
         if(rules.get("AudioVisual","MessageDelay").empty())throw std::invalid_argument("Boot Camp MessageDelay is required");
         messageDelay=rules.number("AudioVisual","MessageDelay");
+        const auto& createDefinition=triggerDefinition.actions[1];
+        if(createDefinition.mode!=1||createDefinition.arguments!=std::array<std::string,6>{"0B197B7C","0","0","0","0","A"}||
+           lower(source.get("0B197B7C","Name"))!="4 gis"||lower(source.get("0B197B7C","House"))!="other2"||
+           std::none_of(source.section("TeamTypes").begin(),source.section("TeamTypes").end(),[](const auto& item){return lower(item.second)=="0b197b7c";}))
+            throw std::invalid_argument("Unsupported Day1 objective Create Team record");
         event=std::make_unique<EventOwner>(4,0);
         actions.reserve(triggerDefinition.actions.size());
         for(const auto& definition:triggerDefinition.actions)actions.push_back(std::make_unique<ActionOwner>(definition));
@@ -227,6 +235,17 @@ struct BootCampMissionWorld::Impl {
                         allyFrom[allyCalls]=houseId(from);allyTo[allyCalls]=houseId(to);allyAnnounce[allyCalls]=announce;++allyCalls;
                     };
                     return std::uint8_t(executeMissionAllyAction(integer(definition.arguments[0]),actionHouse,ally));
+                }
+                if(definition.kind==4) {
+                    if(definition.mode!=1||definition.arguments!=std::array<std::string,6>{"0B197B7C","0","0","0","0","A"})
+                        throw std::invalid_argument("Unsupported Boot Camp Create Team action");
+                    MissionCreateTeamServices team{teamCreationDepth,{}};
+                    team.createTeam=[this,&definition](const void* identity,std::int32_t argument){
+                        if(identity!=&createTeamIdentity)throw std::invalid_argument("Foreign Boot Camp TeamType identity");
+                        ++createTeamRequests;createTeamId=definition.arguments[0];createTeamArgument=argument;
+                        createTeamDepthAtCall=teamCreationDepth;
+                    };
+                    return std::uint8_t(executeMissionCreateTeamAction(&createTeamIdentity,team));
                 }
                 if(definition.kind==19) {
                     if(definition.mode!=7||definition.arguments!=std::array<std::string,6>{"HealCrate","0","0","0","0","A"})
@@ -368,6 +387,9 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.soundPanning=impl_->soundPanning;out.soundVolumeBits=impl_->soundVolumeBits;out.soundController=impl_->soundController;
     out.speechRequests=impl_->speechRequests;out.speechToken=impl_->speechToken;out.speechIndex=impl_->speechIndex;
     out.speechMode=impl_->speechMode;out.speechParameter=impl_->speechParameter;
+    out.createTeamRequests=impl_->createTeamRequests;out.createTeamId=impl_->createTeamId;
+    out.createTeamArgument=impl_->createTeamArgument;out.teamCreationDepth=impl_->teamCreationDepth;
+    out.createTeamDepthAtCall=impl_->createTeamDepthAtCall;
     return out;
 }
 }

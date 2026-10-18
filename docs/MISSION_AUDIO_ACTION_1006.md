@@ -72,11 +72,11 @@ supplied startup boundary, not a recovered loader.
 
 `BootCampMissionWorld` runs both indexes through the recovered parents and
 records their exact child requests. The child callbacks do not play sound or
-speech. Action19 and action21 no longer reach the diagnostic effect callback;
-only kind4 Create Team and kind17 Reveal Around Waypoint remain supplied. The
+speech. Action19 and action21 no longer reach the diagnostic effect callback.
+The later Create Team recovery leaves only kind17 Reveal Around Waypoint supplied. The
 owner still refuses before mutation without that remaining-effects service.
 
 No runtime producer calls discovery and no audio service consumes these requests,
-so ordinary play remains GI walking, Stop and pause. Recover Create Team, Reveal
-Around Waypoint and genuine discovery production/scheduling before Objective1
+so ordinary play remains GI walking, Stop and pause. Recover Reveal Around
+Waypoint and genuine discovery production/scheduling before Objective1
 can advance through ordinary SDL interaction.
