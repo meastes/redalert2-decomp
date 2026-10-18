@@ -42,4 +42,19 @@ struct WalkHeadServices {
 // Unsupported children retain preceding writes; no rollback is promised.
 std::uint8_t prepareWalkHead(WalkMovementState&,WalkHeadActor,const Coord& request,
     const WalkHeadInputs&,const WalkHeadServices&);
+
+// Ordinary queued preparation borrows the same actor, route and Cell owners as
+// selected-head movement. Infantry503190 admission remains a named service;
+// only result0 is joined. No replacement passability/pathfinding is inferred.
+struct WalkQueuedContext {
+    WalkHeadActor actor;
+    const WalkHeadInputs& inputs;
+    const WalkHeadServices& head;
+    std::uint8_t& transition57b;
+    std::function<WalkMovementCell&(const Coord&)> coordinateCell;
+    std::function<int(WalkMovementCell&,int direction,int level,int,int)> admission;
+};
+std::uint8_t processQueuedWalk(WalkMovementState&,WalkMovementActor,
+    const WalkMovementNumerics&,const WalkMovementServices&,WalkArrivalContext&,
+    WalkQueuedContext&,std::int32_t tick);
 }

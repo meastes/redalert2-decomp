@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/WalkMovement.hpp"
+#include "sim/WalkHead.hpp"
 #include "sim/WalkHeadTransfer.hpp"
 #include "sim/GroundMovementPlacement.hpp"
 #include "sim/FootCoordinates.hpp"
@@ -12,7 +13,8 @@ namespace ra2 {
 namespace {
 std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
     const WalkMovementNumerics& n,const WalkMovementServices& s,int tick,
-    int bridgeHeight,Coord empty,WalkArrivalContext* arrival,int levelHeight) {
+    int bridgeHeight,Coord empty,WalkArrivalContext* arrival,int levelHeight,
+    WalkQueuedContext* queued=nullptr) {
     const auto event=[&](char c,std::int64_t x=0,std::int64_t y=0,std::int64_t z=0){if(s.trace)s.trace(c,x,y,z);};
     const auto actorStore=[&](int offset,int value){event('A',offset,std::uint32_t(value));};
     const auto byte=[&](std::uint8_t& target,int offset,std::uint8_t value,char owner){target=value;event(owner,offset,value);};
@@ -24,8 +26,51 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
         return std::int32_t(value);
     };
     byte(w.inProcessing35,0x35,1,'L');
-    if(w.head==empty)throw std::invalid_argument("Walk needs original head/subcell selection");
     OriginalRounding rounding;
+    if(w.head==empty) {
+        if(!queued)throw std::invalid_argument("Walk needs original head/subcell selection");
+        if(w.destination==empty) {
+            if(a.percentage468>0) {
+                event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);
+            }
+        } else {
+            const int direction=arrival->actor.route4d0[0];
+            if(direction==-1)throw std::invalid_argument("Walk route finding/retry requires recovery");
+            if(direction==8)throw std::invalid_argument("Walk special direction requires recovery");
+            const auto [dx,dy]=directionOffset(direction&7);
+            const auto offset=[&](Coord p){return Coord{
+                signed32(std::uint32_t(p.x)+std::uint32_t(dx)*256u),
+                signed32(std::uint32_t(p.y)+std::uint32_t(dy)*256u),p.z};};
+            const auto candidate=offset(a.ground.position);const auto packed=cell(candidate);
+            if(!queued->coordinateCell)throw std::invalid_argument("Walk preparation requires coordinate Cells");
+            const auto rawCandidate=offset(a.ground.position);
+            auto& bridgeCell=queued->coordinateCell(rawCandidate);
+            if(((bridgeCell.flags>>8)&1u)^a.ground.bridge79)
+                byte(queued->transition57b,0x57b,1,'A');
+            // Actual Object current-Cell5D51E0 performs two independent raw
+            // coordinate snapshots/lookups. The first result is discarded.
+            const auto first=a.ground.position;queued->coordinateCell(first);
+            const auto second=a.ground.position;auto& current=queued->coordinateCell(second);
+            const auto bridge=a.ground.bridge79;
+            const int level=int(current.level)+(bridge?4:0);
+            if(!s.lookup||!queued->admission)throw std::invalid_argument("Walk preparation requires Infantry admission");
+            auto& target=s.lookup(packed);
+            if(queued->admission(target,direction,level,0,1)!=0)
+                throw std::invalid_argument("Walk nonzero Infantry admission continuation requires recovery");
+            if(prepareWalkHead(w,queued->actor,candidate,queued->inputs,queued->head)) {
+                byte(w.reallyMoving36,0x36,1,'L');
+                if(!arrival->actor.onMap7d) {
+                    byte(w.inProcessing35,0x35,0,'L');return w.moving34;
+                }
+                const auto point=coordinates();const auto heading=destinationDirection(n.direction,point,w.head);
+                event('T',heading);a.body.setCurrent(heading,tick);
+                event('V',1);a.percentage468=1;actorStore(0x468,0);actorStore(0x46c,0x3ff00000);
+            } else {
+                event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);
+            }
+        }
+        byte(a.field57a,0x57a,0,'A');byte(w.inProcessing35,0x35,0,'L');return w.moving34;
+    }
     byte(w.reallyMoving36,0x36,1,'L');
     const auto from=coordinates();
     const auto dx=signed32(std::uint32_t(from.x)-std::uint32_t(w.head.x));
@@ -54,7 +99,8 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
         };
         // Retain this facade's named occupation services while sharing the
         // actual head-transfer order and Object-coordinate snapshot boundaries.
-        detail::transferWalkHead(w.head,a.ground.position,empty,empty,
+        if(queued)prepareWalkHead(w,queued->actor,empty,queued->inputs,queued->head);
+        else detail::transferWalkHead(w.head,a.ground.position,empty,empty,
             [&](const Coord& p){
                 if(!service.release)throw std::invalid_argument("Walk arrival requires release occupation");
                 service.release(p);
@@ -157,5 +203,13 @@ std::uint8_t processSelectedWalk(WalkMovementState& w,WalkMovementActor a,
     const WalkMovementNumerics& n,const WalkMovementServices& s,WalkArrivalContext& arrival,
     int tick,int bridgeHeight,int levelHeight,Coord empty){
     return processWalkKernel(w,a,n,s,tick,bridgeHeight,empty,&arrival,levelHeight);
+}
+std::uint8_t processQueuedWalk(WalkMovementState& w,WalkMovementActor a,
+    const WalkMovementNumerics& n,const WalkMovementServices& s,WalkArrivalContext& arrival,
+    WalkQueuedContext& queued,int tick){
+    if(&queued.actor.position!=&a.ground.position)
+        throw std::invalid_argument("Walk preparation and movement require the same actor coordinates");
+    return processWalkKernel(w,a,n,s,tick,queued.inputs.bridgeHeight,queued.inputs.empty,
+        &arrival,queued.inputs.levelHeight,&queued);
 }
 }

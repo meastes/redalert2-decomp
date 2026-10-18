@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Queued infantry Walk](WALK_QUEUED_1006.md) follows independently inspected base
+71E220/5D47D0/5D51E0 and4916D0 initialization, with actual head/Infantry children.
+Base dispatch identifies503190 as Infantry admission; the recovered Unit policy
+does not substitute for it. Public/YR names establish no behavior. Existing
+authored kernels/private fixture data are reused without new public/header/
+generated/lifted code, extracted tables, dependency or runtime read.
+
 [Walk head preparation](WALK_HEAD_1006.md) follows independently inspected base
 71F590/594770 and actual Infantry/selector/overlay-free476CC0 children. The Cell
 child is entry-effects, not inferred passability. Existing authored subcell,
