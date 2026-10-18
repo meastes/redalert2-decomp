@@ -1,5 +1,18 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Cell visibility change — 2026-10-18 UTC
+
+Base62FCA0/499FC0 now includes both low-byte-selected counter children: decrement
+47C840 and increment47C8A0. Fresh evidence has192 complete parents,135 decrements,
+57 increments and384 mask calls; normal/sanitizer/uncached replays have zero
+misses. Expectation SHA256 is
+`6a8f763214b30d3d4e25c16130302b001275deda0c934ce53191b1c129b4d2cc`.
+Read [CELL_VISIBILITY_CHANGE_1006.md](CELL_VISIBILITY_CHANGE_1006.md).
+
+The old-sight removal counter dependency is closed. Next compose both Techno
+sight directions through reveal-area on shared Boot Camp Cells. Production
+scheduling remains off. No workers, Windows actions or runtime reads.
+
 ## Techno sight removal — 2026-10-18 UTC
 
 Complete base6D5E90 now preserves actor/owner-country gates, ordered active1E4
@@ -10,8 +23,8 @@ clear, last coordinates/range, low-byte explicit-House selection and the exact
 replays have zero misses. Expectation SHA256 is
 `b43b7fa63ef95bb8ae219cdba3341a51ed2679ddec5ce5747a93eb66deda416e`.
 
-The final child argument1 reaches the still-unrecovered increment/removal branch
-of499FC0. Production scheduling remains off. Next recover that branch, then
+The final child argument1 reaches the separately recovered increment/removal branch
+of499FC0. Production scheduling remains off. Next compose that branch, then
 compose both sight directions on shared Boot Camp Cells before binding Walk
 arrivalNotification(2). No workers, Windows actions or runtime reads.
 
