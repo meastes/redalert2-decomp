@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp first-objective production mission owners — 2026-10-18 UTC
+
+`BootCampWalkWorld` now owns stable mission records for actual Day1 Tag043BD15C,
+Trigger043B011C and structures1019675/1019676. Read
+[BOOT_CAMP_MISSION_WORLD_1006.md](BOOT_CAMP_MISSION_WORLD_1006.md). The owner
+shares the exact four lifetime registries and reuses recovered Unit discovery,
+Trigger/Tag expiration and Trigger-then-Tag cleanup. Actual mission data validates
+persistence0, event4/value0, two Object Tag owners and all ten action records.
+**Action effects and the runtime discovery producer remain unjoined: discovery
+refuses before mutation without an explicit effects service, and walking/objective
+status are unchanged.**
+
+The normal/sanitizer asset checks pass production cold ownership, missing-effects
+refusal, diagnostic discovery through all ten action records, queue order,
+Object detachment and complete shared-registry drain, plus the retained walking
+matrix. Final concurrent bodies took2.15s/1.53s; ten mission CTests per build and
+21 related Python guards pass. The normal SDL application builds; no SDL smoke or
+new original execution was needed for this internal owner composition. Exact
+kernel fidelity continues to rest on the existing original/replay receipts; this
+join is current-native integration, not independent acceptance.
+
+Next recover the encountered action effects for Trigger043B011C and the actual
+discovery producer/schedule, then accept Objective1 through ordinary SDL movement.
+Do not substitute arrival or the diagnostic no-effect callback. No workers,
+Windows actions or runtime executable-read expansion. Full-game goal stays active.
+
 ## Boot Camp Trigger destruction and complete Tag lifetime — 2026-10-18 UTC
 
 Complete Trigger deleting destruction6EDBA0 and Tag pointer-expiration6B4040 now

@@ -81,6 +81,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
+    missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,globals_.tick);
 }
 bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
 bool BootCampWalkWorld::clear(int x,int y,int level)const{

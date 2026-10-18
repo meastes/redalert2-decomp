@@ -622,7 +622,7 @@ target_link_libraries(prepared-drive-state-vectors PRIVATE ra2_render OpenSSL::C
 add_executable(moving-unit-world-vectors tests/moving_unit_world_vectors.cpp)
 target_link_libraries(moving-unit-world-vectors PRIVATE ra2_render OpenSSL::Crypto)
 add_library(ra2_scenarios src/platform/TerrainScenario.cpp src/platform/TerrainRegression.cpp)
-target_sources(ra2_scenarios PRIVATE src/platform/TerrainUnitContext.cpp src/assets/PreparedUnitAdmission.cpp src/platform/BootCampWalkWorld.cpp)
+target_sources(ra2_scenarios PRIVATE src/platform/TerrainUnitContext.cpp src/assets/PreparedUnitAdmission.cpp src/platform/BootCampMissionWorld.cpp src/platform/BootCampWalkWorld.cpp)
 target_link_libraries(ra2_scenarios PUBLIC ra2_render)
 add_executable(boot-camp-walk-check tests/boot_camp_walk_check.cpp)
 target_link_libraries(boot-camp-walk-check PRIVATE ra2_scenarios)
