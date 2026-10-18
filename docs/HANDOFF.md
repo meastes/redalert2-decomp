@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp actual Cell dirty-effect exit — 2026-10-18 UTC
+
+Complete base47BB30 now has a readable five-gate early-return kernel and64 fresh
+exact calls covering overlay/data/slope/flags/primary-head exits. Normal,
+sanitizer and uncached replays pass; expectation SHA256 is
+`4e18a148bf9744b7559acd949a1827637a3fef882e969e190efbb3c507fca52d`.
+Read [CELL_DIRTY_EFFECT_1006.md](CELL_DIRTY_EFFECT_1006.md).
+
+The discarded complete update-position preview binds both tail map associations
+and dirty dispatch to the same actual mutable Cell. The occupied Day1 start Cell
+has overlay `-1`, so47BB30 returns at its first gate before reading the live GI
+resident. Normal/sanitizer owner checks retain full snapshot isolation. The
+resident-bearing dirty branch and position child6C2990 remain supplied;
+Cell-crossing production scheduling and SDL Objective1 remain unchanged. The
+full rebuild, all111 CTests and a fresh106-tick host-display SDL regression pass;
+the SDL receipt is
+`private/boot-camp-20261018/cell-dirty-effect-sdl-a1/` and retains
+`objectives_enabled: false`. No workers, Windows actions or runtime reads.
+
 ## Boot Camp permission-success update-position continuation — 2026-10-18 UTC
 
 Complete bounded500AA0 ->4C7220 ->6C2B40 now includes the actual permission-

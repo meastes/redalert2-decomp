@@ -6,6 +6,7 @@
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "assets/MapCellChildren.hpp"
+#include "sim/CellDirtyEffect.hpp"
 #include <bit>
 #include <cmath>
 #include <sstream>
@@ -191,7 +192,13 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     effects.permission=[this,&result](TerrainCellPoint point,bool high){++result.permissionQueries;
         return mapCellPermitted({point.x,point.y},high,map_->resident.permission,{map_->table,&map_->fallback.input,{},{}});};
     effects.positionChild3b8=[&]{++result.positionChildCalls;};
-    effects.dirty=[&](std::uintptr_t){++result.dirtyCalls;};
+    effects.dirty=[this,&result](std::uintptr_t identity){
+        ++result.dirtyCalls;const int cell=walking_->membership().cellId(reinterpret_cast<const void*>(identity));
+        auto& attributes=walking_->membership().attributes(cell);const auto& resident=cells_.at(std::size_t(cell));
+        result.dirtyCell=identity;
+        result.dirtyPrefixExit=int(applyCellDirtyEffectPrefix({attributes.overlay,attributes.overlayData,
+            attributes.input.slope,attributes.input.flags,resident.head!=-1}));
+    };
     effects.scratchStore=[&](std::int32_t value){++result.scratchStores;supplied.scratch=value;};
 
     updateInfantryPositionE1WithEffects(

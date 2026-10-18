@@ -25,9 +25,11 @@ The coordinate target, current Cell and target Cell remain distinct identities.
 The preview supplies stable local ownership for alternate target, locomotor,
 bridge/type/footprint/effect flags and the two cleared state bytes. Kind-2 and
 kind-1 searches, Cell `+EC`, alternate query, Cell `+12C`/object fields,
-position child, map associations, dirty effect and the state-changing sight
-children remain named supplied boundaries. They operate only on the discarded
-local preview or are observed with counters and cannot mutate the live world.
+position child and the state-changing sight children remain named supplied
+boundaries. The map associations use actual recovered Cell lookup ownership;
+dirty dispatch uses the recovered bounded `47BB30` prefix. They operate only on
+the discarded local preview or are observed with counters and cannot mutate the
+live world.
 
 ## Actual Day 1 result
 
@@ -46,8 +48,9 @@ the preview observes:
 - one supplied alternate query, two actual coordinate-to-Cell-point queries,
   three actual effect Cell bindings and one scratch store;
 - two actual permission queries; and
-- one supplied position child, two supplied map associations, one supplied dirty
-  call and the discarded local actor-byte `+32D = 1` store.
+- one supplied position child, two actual map associations, one recovered dirty
+  prefix call on the same actual Cell and the discarded local actor-byte
+  `+32D = 1` store.
 
 The actual Day 1 Cell is permitted. Exact binary inspection and fresh original
 differential tests establish that the first successful permission result bypasses
@@ -55,17 +58,19 @@ the vtable `+468` active-placement predicate and joins `4C792B`. The entered
 `6C2B40` tail calls permission again; success stores actor byte `+32D = 1`, then
 continues through the position child, two map associations and dirty effect.
 The preview reaches that complete bounded continuation on the actual owners.
+The dirty Cell has overlay `-1`, so recovered `47BB30` returns at its first gate
+before reading the player GI resident.
 
 Its mutable state bytes, active byte and scratch belong to the discarded local
 record. Normal and sanitizer owner checks verify that Walk state, mission state,
 visibility state, Cells, target and time are unchanged. A nonplayer request
 refuses before any preview work.
 
-The full application rebuild and all 110 CTests pass. The focused owner check
+The full application rebuild and all 111 CTests pass. The focused owner check
 passes under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/position-continuation-sdl-a1/`. Its report retains
+`private/boot-camp-20261018/cell-dirty-effect-sdl-a1/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
 ## Exact evidence, limits and next recovery
@@ -83,8 +88,9 @@ local native integration evidence; no result is committed and its supplied
 service values remain explicit.
 
 Production Cell-crossing or arrival scheduling still requires ownership or an
-explicit bounded policy for the position child, map associations, dirty effect
-and state-changing sight children, plus evidence for the calling schedule.
+explicit bounded policy for the position child and state-changing sight
+children, plus evidence for the calling schedule. The resident-bearing dirty
+branch remains outside the actual no-overlay Day 1 path.
 Runtime walking, SDL Objective 1 and existing sight scheduling remain unchanged.
 
 ## Reproduce
