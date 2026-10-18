@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Infantry orders through Walk retry/refill](WALK_ROUTE_1006.md) match165 sequences
+with2,401 complete Process roots,72 initial commands and three initializers.
+Normal/sanitizer/uncached native replays retain immutable original identities,
+selected ordering/timers/queues/RNG; old walking outputs remain. The actual null
+arrival command is joined; routing/map/effects/initial records stay supplied.
+Production GI ownership/drawing/SDL, original pathfinding and objectives remain
+unproved. A stale native clock repair reused saved originals; expanded coverage
+was genuinely regenerated. No gameplay observation or full-game claim follows.
+
 [Ordinary Infantry and shared Foot destinations](INFANTRY_DESTINATION_1006.md)
 match707 complete roots in439 sequences, with actual House/mission/Walk/QI/class
 and ordered target/reference/timer behavior. Coordinates/map/animation and

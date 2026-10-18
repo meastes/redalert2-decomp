@@ -3,6 +3,8 @@
 #include "sim/InfantryAdmission.hpp"
 #include "sim/InfantrySpeed.hpp"
 #include "sim/WalkCommands.hpp"
+#include "sim/WalkRoute.hpp"
+#include "sim/InfantryDestination.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include "assets/InfantrySubcellData.hpp"
 #include "assets/MovementData.hpp"
@@ -23,6 +25,37 @@ struct Cell {
 };
 int add(int a,int b){return signed32(std::uint32_t(a)+std::uint32_t(b));}
 int identity(Coord p){return (p.x/256 ^ p.y/256)&1;}
+void routeGuards(){
+    ActorGroundState ground{{128,128,0}};Facing body;int frozen=0;double percentage=.375;
+    std::uint8_t a=173,b=197,on=1,z=0,transition=0,jump=0;std::int8_t secondary=-1;
+    const void* target=nullptr;WalkMovementState walk{{384,128,0},{},173,0,255};
+    std::array<int,24> route;route.fill(99);route[0]=-1;TerrainCellPoint point;
+    WalkArrivalContext arrival{{route,point,on,z,z,secondary},{}};
+    UnitDiscoveryActor mission;DirectionData direction;InfantrySubcellData subcells;OriginalRandomState random;
+    int house=3,height=104;WalkHeadInputs inputs{subcells,random,house,height,height,height};WalkHeadServices head;
+    WalkQueuedContext queued{{ground.position,mission,target},inputs,head,transition,{},{}};
+    int start=-1,padding=17,remaining=5,counter=23,state=3;double interval=0;
+    WalkRouteContext refill{{start,padding,remaining},counter,state,target,jump,interval,31,
+        []()->int{throw std::logic_error("Disabled timer read the clock");},{}};
+    queued.route=&refill;WalkMovementNumerics n{direction};WalkMovementServices services;
+    WalkMovementActor actor{ground,body,frozen,percentage,a,b};
+    for(int value:{3,6,17,2}){
+        state=value;
+        if(processQueuedWalk(walk,actor,n,services,arrival,queued,0)!=173||walk.inProcessing35||
+            state!=(value==2?2:-1)||walk.reallyMoving36!=255||b!=197||percentage!=.375||counter!=23||route[23]!=99)
+            throw std::logic_error("Retry wait changed unrelated live owners");
+    }
+    refill.clock=[](){return 0;};remaining=-1;start=0;interval=std::numeric_limits<double>::quiet_NaN();
+    refill.findRoute=[](TerrainCellPoint p,int a,int b){if(p!=TerrainCellPoint{1,0}||a||b)throw std::logic_error("Route arguments changed");return std::uint8_t(0);};
+    bool refused=false;try{processQueuedWalk(walk,actor,n,services,arrival,queued,0);}catch(const std::invalid_argument&){refused=true;}
+    if(!refused||remaining||padding!=31||walk.reallyMoving36||counter!=23||route[0]!=-1)
+        throw std::logic_error("Failed route became movement or lost preceding stores");
+    const void* other=nullptr;WalkRouteContext wrong{{start,padding,remaining},counter,state,other,jump,interval,31,refill.clock,refill.findRoute};
+    queued.route=&wrong;start=17;refused=false;
+    try{processQueuedWalk(walk,actor,n,services,arrival,queued,0);}catch(const std::invalid_argument&){refused=true;}
+    if(!refused||start!=17)throw std::logic_error("Different route target owner accepted");
+    std::cout<<"Walk route wait/borrowed-owner/failed-child guards PASS\n";
+}
 void guards(){
     ActorGroundState ground{{192,192,0}};Facing body;int frozen=0;double percent=.375;
     std::uint8_t a=17,b=23,transition=197,on=0,z=0;std::int8_t secondary=-1;
@@ -59,9 +92,10 @@ void guards(){
     std::cout<<"6 queued Walk guards PASS\n";
 }
 int main(int argc,char** argv){try{
-    if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}
+    if(argc==2&&std::string(argv[1])=="--guards"){guards();routeGuards();return 0;}
+    const bool routeMode=argc==6&&std::string(argv[5])=="--route";
     const bool commandMode=argc==6&&std::string(argv[5])=="--commands";
-    const bool speedMode=commandMode||(argc==6&&std::string(argv[5])=="--speed");
+    const bool speedMode=routeMode||commandMode||(argc==6&&std::string(argv[5])=="--speed");
     const bool admissionMode=speedMode||(argc==6&&std::string(argv[5])=="--admission");
     if(argc!=5&&!admissionMode)throw std::invalid_argument("Queued Walk requires render/raster/direction/subcell data [--admission|--speed]");
     const auto render=readRenderData(readFile(argv[1]),PatchedEngineSha);
@@ -87,7 +121,14 @@ int main(int argc,char** argv){try{
         }
         int stopAt=-1;
         if(commandMode&&(!(in>>stopAt)||stopAt<-1||stopAt>=v[7]))throw std::invalid_argument("Queued Walk Stop tick");
-        std::string extra;if(cmd!=(commandMode?'W':speedMode?'V':admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
+        std::array<std::int64_t,12> f{};std::uint64_t intervalBits=0;
+        if(routeMode){
+            if(!(in>>f[0]>>intervalBits))throw std::invalid_argument("Walk route options");
+            for(std::size_t i=1;i<f.size();++i)if(!(in>>f[i])||f[i]<INT32_MIN||f[i]>INT32_MAX)throw std::invalid_argument("Walk route word");
+            if(f[0]<0||f[0]>1||f[7]<1||f[7]>24||f[8]<1||f[8]>255||f[10]<0||f[10]>1||f[11]<0||f[11]>3)
+                throw std::invalid_argument("Walk route supplied-service profile");
+        }
+        std::string extra;if(cmd!=(routeMode?'F':commandMode?'W':speedMode?'V':admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
         if(admissionMode){
             for(auto i:{0,1})if(options[std::size_t(i)]<0||options[std::size_t(i)]>255)throw std::invalid_argument("Admission flag");
             if(options[2]<0||options[2]>8||options[3]<INT32_MIN||options[3]>INT32_MAX||options[4]<0||options[4]>UINT32_MAX)
@@ -192,6 +233,42 @@ int main(int argc,char** argv){try{
         commands.cellFlags=[&](Coord p){event('B',p.x,p.y,p.z);return cells[std::size_t(identity(p))].movement.flags;};
         commands.projectionScale=[&]()->const double&{return projectionScale;};
         commands.resetMovement=[&]{event('X',0,0,0);resetInfantryWalkMovement(resetFlag,[](int k,int a,int b){event('N',k,a,b);},services.trace);};
+        // Explicit proof composition, using the same actor/Walk/route/House and
+        // occupation/admission/speed as every Process below. Nothing is reseeded
+        // after the Infantry command clears route[0].4C3000 stays supplied.
+        std::array<int,3> retry{int(f[1]),int(f[2]),int(f[3])},wait{31,37,41};
+        int counter=int(f[4]),infantryState=int(f[5]),field490=19,session=1,targetIdentity=1;
+        int liveTick=int(f[9]),orderDelay=8;std::uint8_t suspended=0,jumpJet=0,c0d=0,c00=0,human=1,human2=0;
+        std::uint32_t references=3,globalReferences=7;const void* effect=nullptr;
+        double interval=std::bit_cast<double>(intervalBits);
+        WalkRouteContext refill{{retry[0],retry[1],retry[2]},counter,infantryState,target,jumpJet,interval,int(f[6]),
+            [&]{return liveTick;},[&](TerrainCellPoint p,int a,int b){
+                event('f',p.x,p.y,a,b,int(f[8]));
+                for(int i=0;i<f[7];++i){route[std::size_t(i)]=int(v[6]);event('A',0x4d0+4*i,std::uint32_t(v[6]),0);}
+                if(f[7]<24){route[std::size_t(f[7])]=-1;event('A',0x4d0+4*f[7],UINT32_MAX,0);}
+                if(f[11]&2)w.destination={add(int(v[3]),257),add(int(v[4]),-513),add(int(v[5]),7)};
+                return std::uint8_t(f[8]);}};
+        FootDestinationView foot{field490,target,suspended,a1,{retry[0],retry[1],retry[2]},{wait[0],wait[1],wait[2]},{globalReferences,references}};
+        InfantryDestinationActor infantry{foot,route,mission,infantryState,speedFlag,jumpJet,c0d,c00,effect};
+        InfantryDestinationServices destination;
+        destination.house=[&]{return InfantryDestinationHouse{session,human,human2};};
+        destination.foot.trace=[](char k,int a,int b,std::int64_t c){event('d',k,a,b,c);};
+        destination.foot.tick=[&]{return liveTick;};destination.foot.delay=[&]{return orderDelay;};
+        destination.foot.targetId=[&](const void* p){if(p!=&targetIdentity)throw std::invalid_argument("Route target identity");return 1;};
+        destination.foot.coordinates=[&](const void* p){if(p!=&targetIdentity)throw std::invalid_argument("Route coordinate target");
+            event('d','Q',int(v[3]),int(v[4]),int(v[5]));return Coord{int(v[3]),int(v[4]),int(v[5])};};
+        WalkCommandServices destinationCommands=commands;
+        destinationCommands.trace=[](char k,std::int64_t x,std::int64_t y,std::int64_t z){event('d',k,x,y,z);};
+        destinationCommands.cellFlags=[&](Coord p){event('d','B',p.x,p.y,p.z);return cells[std::size_t(identity(p))].movement.flags;};
+        destinationCommands.resetMovement=[&]{event('d','X',0,0,0);resetInfantryWalkMovement(resetFlag,{},destinationCommands.trace);};
+        const auto order=[&](const void* p,int flag){setOrdinaryInfantryDestination(infantry,w,{frozen,disabled204,disabled205},p,std::uint8_t(flag),add(int(f[6]),17),destination,destinationCommands);};
+        if(routeMode){
+            route[0]=-1;q.route=&refill;target=f[10]?&targetIdentity:nullptr;
+            services.trace=[&](auto k,auto x,auto y,auto z){event(k,x,y,z);if(k=='A'&&x==0x530&&(f[11]&1)){liveTick=add(liveTick,13);interval=2.5;}};
+            arrival.services.destination=[&](int a,int b){if(a)throw std::logic_error("Arrival destination must be null");order(nullptr,b);};
+            arrival.services.resetMovement=[&]{event('X',0,0,0);resetInfantryWalkMovement(resetFlag,{},services.trace);};
+            if(f[0]){w.destination={};w.moving34=0;order(&targetIdentity,1);event('O',1,0,0);}
+        }
         const auto mode=std::array{FE_TONEAREST,FE_UPWARD,FE_DOWNWARD,FE_TOWARDZERO}[sequence++%4];std::fesetround(mode);
         if(commandMode){
             // This mode supplies a route as before but issues an actual Walk
@@ -202,7 +279,8 @@ int main(int argc,char** argv){try{
         }
         for(int tick=0;tick<v[7];++tick){
             if(commandMode&&tick==stopAt){stopWalkMovement(w,commands);event('R',1,0,0);}
-            lookups=0;const auto result=processQueuedWalk(w,{ground,body,frozen,percentage,a1,a2},n,services,arrival,q,tick);
+            if(routeMode)liveTick=add(int(f[9]),tick);
+            lookups=0;const auto result=processQueuedWalk(w,{ground,body,frozen,percentage,a1,a2},n,services,arrival,q,routeMode?liveTick:tick);
             if(std::fegetround()!=mode)throw std::logic_error("Queued Walk leaked host FP mode");
             event('R',int(result),'P',ground.position.x,ground.position.y,ground.position.z,w.destination.x,w.destination.y,w.destination.z,w.head.x,w.head.y,w.head.z,
                 int(w.moving34),int(w.inProcessing35),int(w.reallyMoving36),int(ground.marked74),int(ground.bridge79),int(on),int(a2),int(transition),int(a1),std::bit_cast<std::uint64_t>(percentage),
@@ -210,7 +288,10 @@ int main(int argc,char** argv){try{
             for(auto x:route)event(x);
         }
         event('Z');for(const auto& c:cells)event(c.ground,c.elevated,c.movement.flags,c.house,c.elevatedHouse,int(c.movement.level));
-        event("rng",random.next1,random.next2);for(auto word:random.table)event(word);std::cout<<'\n';std::fesetround(saved);
+        event("rng",random.next1,random.next2);for(auto word:random.table)event(word);
+        if(routeMode)event("owners",counter,infantryState,field490,int(target!=nullptr),int(suspended),int(resetFlag),references,globalReferences,
+            retry[0],retry[1],retry[2],wait[0],wait[1],wait[2],liveTick,std::bit_cast<std::uint64_t>(interval));
+        std::cout<<'\n';std::fesetround(saved);
     }
     return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

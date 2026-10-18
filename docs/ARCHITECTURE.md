@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Infantry command/Walk route refill](WALK_ROUTE_1006.md) now connects actual
+commands, retry timers, successful supplied route writes and actual arrival
+commands through the existing movement kernel. Borrowed additional state does
+not introduce another actor/map/simulation. Legacy queued guards remain; failed
+routes/JumpJet/nonzero admission and production E1/map/drawing/SDL remain open.
+Boot Camp is still static; the supplied route provider is not original pathfinding.
+
 [Infantry destinations](INFANTRY_DESTINATION_1006.md) now bind Walk to the same
 borrowed Foot target/reference/timer kernel used by Unit/Drive. The ordinary
 Infantry parent preserves raw House/IsMoving/mission guards and only-head route

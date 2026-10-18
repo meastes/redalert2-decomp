@@ -48,6 +48,12 @@ and actual mutable owners. Do not build a second tutorial simulation, substitute
 tank locomotion for infantry, require a complete generic mission engine, or
 silently skip an entered unsupported action. Keep unsupported behavior explicit.
 
+[Walk route refill](WALK_ROUTE_1006.md) now joins actual Infantry orders through
+retry/refill, the existing full movement kernel and actual arrival commands.
+The route provider remains supplied. Production GI ownership on the mutable map,
+moving retarget/failed-route children, animation/drawing and ordinary SDL walking
+still precede the first lesson; the preview stays static.
+
 [Infantry destinations](INFANTRY_DESTINATION_1006.md) now verify ordinary orders
 through shared Foot into Walk, retaining targets/references/timers and tank
 regressions. The separate proof does not execute Process or initialize E1;
