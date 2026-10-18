@@ -4,10 +4,15 @@
 Run `./build.command`, `./test.command`, then `./run.command --boot-camp-walk`.
 LMB selects the player GI; RMB moves over nearby flat ground; S stops; Space
 pauses. Original Infantry/Foot/Walk movement is verified against isolated original
-routines; startup, direct routes, scheduling and sprite presentation remain
-supplied/approximate. **Discovery/actions/objective transitions are pending.**
+routines. The actual map now also owns shared visibility Cells, the exact private
+mask table and both Objective1 structures; an explicit focused test reaches the
+existing mission owner through recovered mask/change/discovery kernels. Startup,
+direct routes, sight scheduling and sprite presentation remain supplied or
+approximate. **Walking does not automatically invoke sight yet, so objective
+transitions remain pending.**
 The static `--boot-camp-preview` remains available. Commands, evidence and limits
-are in [BOOT_CAMP_WALK_1006](docs/BOOT_CAMP_WALK_1006.md) and [HANDOFF](docs/HANDOFF.md).
+are in [BOOT_CAMP_VISIBILITY_WORLD_1006](docs/BOOT_CAMP_VISIBILITY_WORLD_1006.md),
+[BOOT_CAMP_WALK_1006](docs/BOOT_CAMP_WALK_1006.md) and [HANDOFF](docs/HANDOFF.md).
 Only Apple Silicon macOS is tested; base RA2/YR remain incomplete.
 
 [Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes
@@ -1109,6 +1114,7 @@ cp -n private/disc-allied/multi.mix private/disc-allied/maps01.mix \
 python3 tools/prepare_direction_data.py --exe private/disc-allied/game.exe
 python3 tools/prepare_render_data.py --exe private/disc-allied/game.exe
 python3 tools/prepare_raster_data.py --exe private/disc-allied/game.exe
+python3 tools/prepare_visibility_data.py --exe private/official-1006-probe/game.exe
 ```
 
 `game1.cab` is a standard Microsoft Cabinet containing `ra2.mix` and
@@ -1116,8 +1122,9 @@ python3 tools/prepare_raster_data.py --exe private/disc-allied/game.exe
 `multi.mix` for the default map and the matching `game.exe` for its original drive
 track tables. It handles nested/encrypted MIX indexes itself. The runtime hashes
 and reads the executable as **data only**; it never maps or executes its code.
-Direction and rendering lookup tables are prepared separately under ignored
-`private/derived/`, keeping runtime executable access limited to track data. Use
+Direction, rendering and the supplied-patch visibility mask lookup tables are
+prepared separately under ignored `private/derived/`, keeping runtime executable
+access limited to track data. Use
 `--direction-data`, `--render-data` and `--raster-data` to supply generated files from another
 private location. Preparation refuses
 to write within the source installation. Unknown executable versions fail closed. The supplied executable must remain

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampWalkWorld.hpp"
 #include "assets/PreparedData.hpp"
+#include "assets/VisibilityData.hpp"
 #include "assets/InfantrySubcellData.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
@@ -82,6 +83,8 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick);
+    visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,*map_,*missionWorld_,
+        readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource));
 }
 bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
 bool BootCampWalkWorld::clear(int x,int y,int level)const{
