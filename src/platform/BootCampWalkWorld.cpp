@@ -144,4 +144,10 @@ void BootCampWalkWorld::composeSight(int id){
     updateTechnoSight({sight.enabled32d,sight.ownerCountryFlag1a6,actor.ground.position,actor.veterancy118,
         sight.heightIncrease378,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,update);
 }
+void BootCampWalkWorld::composePostSight(int id){
+    if(!player(id))throw std::invalid_argument("Boot Camp post-sight composition supports only the player GI");
+    const auto& actor=actors_.at(id);const auto& sight=sight_.at(id);
+    visibilityWorld_->refreshPostSight(actor.ground.position,0,
+        signed32(std::uint32_t(sight.lastRange1f4)+3u),0);
+}
 }

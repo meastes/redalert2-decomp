@@ -123,4 +123,16 @@ void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std:
     revealArea(request.coordinates,request.range,const_cast<RevealAreaHouse*>(requested),request.forwarded1,
         request.forwarded2,request.fixed0,request.fixed1,request.fixed2,world,tables,state,services);
 }
+void BootCampVisibilityWorld::refreshPostSight(Coord coordinates,std::int32_t innerRadius,
+        std::int32_t outerRadius,std::uint32_t disabled){
+    CellVisibilityMaskWorld mask{table_,&fallback_};
+    mask.fallbackStore=[this](TerrainCellPoint p){++state_.fallbackStores;state_.fallbackPoint=p;};
+    mask.query=[this](TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
+    PostSightRefreshWorld world{table_,&fallback_};world.fallbackStore=mask.fallbackStore;world.query=mask.query;
+    PostSightRefreshServices services;
+    services.visibilityMask=[this,&mask](TerrainCellPoint point){++state_.maskCalls;return std::uint8_t(cellVisibilityMask(point,false,data_.maskResults,mask));};
+    services.redraw=[this](int id){++state_.redraws;state_.lastCell=id;};
+    ++state_.postSightCalls;
+    refreshPostSightVisibility(coordinates,innerRadius,outerRadius,disabled,world,startup_,services);
+}
 }

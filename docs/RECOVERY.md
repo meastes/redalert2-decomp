@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) matches64 fresh
+complete base54A550 calls with54 calls each to6A2970/77F110,4,582 supplied mask
+calls and4,575 supplied redraw calls. Normal/sanitizer/uncached replays retain64
+hits and zero misses. The explicit Boot Camp seam consumes the separately
+recovered mask on shared Cells; production scheduling remains off.
+
 [Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) reuses
 separately verified complete base `6D5E90`, `6D5C30`, `54A110`, `499FC0`,
 `6A8D40` and `568520` kernels on one native owner. Rebuilt normal, sanitizer
@@ -10,13 +16,15 @@ oracle.
 [Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) matches192
 fresh base62FCA0/499FC0 calls:135 decrement47C840 and57 increment47C8A0 paths
 with384 mask calls. Normal, sanitizer and uncached replays retain192 hits and
-zero misses. Production composition remains open.
+zero misses. Boot Camp sight composition consumes both branches; production
+scheduling remains open.
 
 [Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) matches96 fresh complete
 base6D5E90 calls with50 supplied reveal-area calls. Normal, sanitizer and
 uncached replays retain96 hits and zero misses. Exact active clearing, low-byte
 explicit-House selection and reveal tail0/1/1 are recovered. Final-argument-1
-Cell visibility effects and production scheduling remain open.
+Cell visibility effects are recovered/composed separately; production scheduling
+remains open.
 
 [Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) matches64
 fresh executions of exact interior base501B69..501BCF. Normal, sanitizer and

@@ -69,5 +69,6 @@ public:
     // Explicit composition seam for verification. The production arrival
     // schedule remains unwired until its other children are recovered/bounded.
     void composeSight(int id);
+    void composePostSight(int id);
 };
 }

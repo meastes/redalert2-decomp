@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Complete post-sight visibility refresh — 2026-10-18 UTC
+
+Complete base54A550 now preserves signed radius clamps/slices, both exact height
+projections, wrapped Cell composition, shared fallback, one primary-mask call per
+Cell and ordered changed-mask/+138/redraw effects. Read
+[POST_SIGHT_REFRESH_1006.md](POST_SIGHT_REFRESH_1006.md). Fresh evidence has64
+complete roots,54 calls each to6A2970/77F110,4,582 supplied mask calls and4,575
+supplied redraw calls. Normal/sanitizer/uncached replays retain64 hits/zero misses;
+expectation SHA256 is
+`b8fa6468019b8778cca2053ac9ec268fc856b21484a8ff4561cf580d6288beb4`.
+
+An explicit unscheduled Boot Camp seam reuses the shared visibility Cells,
+startup and recovered mask: stock E1 radius8 visits205 Cells, and `(63,89)` keeps
+counter0 while changing primary mask to254 and redraw byte to1. All106 CTests,
+1,328 Python tests, normal/sanitizer owners, twelve affected exact replays and the
+rebuilt106-tick SDL smoke pass. `step()`, arrival and SDL still do not invoke
+sight. Next recover or bound mission transition594C50, then inspect complete
+500AA0 and Cell-crossing producers before binding arrival argument2. No workers,
+Windows actions or runtime reads.
+
 ## Boot Camp Techno sight composition — 2026-10-18 UTC
 
 Both complete Techno sight directions now compose through reveal-area and the
@@ -10,11 +30,12 @@ until composition, then restores the old-only Cell, decrements the new-only Cell
 discovers both actual structures and fires Objective1 once. Read
 [BOOT_CAMP_SIGHT_WORLD_1006.md](BOOT_CAMP_SIGHT_WORLD_1006.md).
 
-`step()`, arrival and SDL remain unwired. Next recover or explicitly bound the
-supplied `+1D4` mission transition and `54A550` post-sight effect, inspect other
-Cell-crossing sight producers, then bind argument-2 arrival. No workers, Windows
-actions or runtime reads. All105 normal CTests,1,328 Python tests, normal/
-sanitizer owner checks, five normal/sanitizer/uncached exact replays and the
+`step()`, arrival and SDL remain unwired. Complete `54A550` is now recovered and
+composed through an explicit seam; next recover or explicitly bound the supplied
+`+1D4` mission transition, inspect other Cell-crossing sight producers, then bind
+argument-2 arrival. No workers, Windows actions or runtime reads. All105 normal
+CTests,1,328 Python tests, normal/sanitizer owner checks, five normal/sanitizer/
+uncached exact replays and the
 106-tick actual SDL walking smoke pass.
 
 ## Complete Cell visibility change — 2026-10-18 UTC

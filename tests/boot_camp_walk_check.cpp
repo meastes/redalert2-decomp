@@ -129,6 +129,13 @@ int main(int argc,char** argv){try{
         require(first.revealAreas==1&&first.sightAdds==1&&first.sightRemovals==0&&
                 trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,
                 "First Techno sight composition differs");
+        trial.composePostSight(sightActor);const auto post=trial.visibilityWorld().state();
+        require(post.postSightCalls==1&&post.revealAreas==1&&post.maskCalls==first.maskCalls+205&&
+                trial.visibilityWorld().at({57,89}).counter130==-1&&
+                trial.visibilityWorld().at({63,89}).counter130==0&&
+                trial.visibilityWorld().at({63,89}).primary120==254&&
+                trial.visibilityWorld().at({63,89}).redraw138==1,
+                "Post-sight refresh did not reuse shared visibility Cells");
         trial.composeSight(sightActor);const auto repeated=trial.visibilityWorld().state();
         require(repeated.revealAreas==3&&repeated.sightAdds==2&&repeated.sightRemovals==1&&
                 trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,

@@ -49,9 +49,10 @@ Fresh original generation took 0.006 seconds. Final replay elapsed times were
 first restricted attempt produced no receipt because Unicorn could not execute
 there; the accepted `fresh-a2` run used the authorized host JIT context.
 
-This does not recover the complete `500AA0` parent, sight removal `6D5E90`,
-mission transition `594C50`, post-sight `54A550`, visibility removal/increment,
-initial sight state, shroud drawing or redraw presentation. It does not prove
+This does not recover the complete `500AA0` parent, mission transition `594C50`,
+initial sight state, shroud drawing or redraw presentation. Sight removal,
+visibility removal/increment and post-sight `54A550` are now recovered separately
+and composed through explicit unscheduled seams. This proof does not establish
 whether Cell crossings have another sight producer. No production callback is
 wired, so ordinary SDL walking still does not reveal terrain or advance
 Objective1. No Windows action, download, runtime executable read or public/
@@ -74,7 +75,6 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
   --report private/infantry-sight-schedule-next.json
 ```
 
-Next recover complete sight removal `6D5E90` and the exact visibility-removal
-child it selects. Then compose removal/addition through the existing reveal-area,
-visibility and Boot Camp owners. Wire `arrivalNotification(2)` only after the
-dispatched effects and first/repeated-arrival state are supported.
+Next recover or explicitly bound mission transition `594C50`, then inspect the
+complete `500AA0` parent and other Cell-crossing producers. Wire
+`arrivalNotification(2)` only after those entry paths and effects are supported.
