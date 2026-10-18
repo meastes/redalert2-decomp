@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Infantry subcells](INFANTRY_SUBCELL_1006.md) follow independently inspected base
+4763D0/4764B0/508410/5084A0, actual483390 initialization and6C7420 House getter.
+Existing YR names establish no base behavior. Authored recovered RNG/numeric
+policies are reused;36 order bytes stay in ignored hash-pinned prepared data.
+No public header/code, generated/lifted game code or new dependency is copied.
+The reader is fixture-only; no application runtime executable reads are added.
+
 [Infantry arrival](WALK_ARRIVAL_1006.md) follows base71F0D3,71F590,4CA6F0/71DF70
 and the independently verified interface+48 Stop71E110 dispatch. Public/YR names
 do not establish those associations or effects. Existing authored Walk/Foot

@@ -83,7 +83,7 @@ def option(arguments, name, required=False):
 def input_identities(arguments):
     paths = [option(arguments, name, required=True) for name in ('--exe', '--native')]
     paths += [p for name in ('--legacy-native', '--direction-data', '--render-data',
-                            '--raster-data', '--geometry-data', '--palette')
+                            '--raster-data', '--geometry-data', '--palette', '--subcell-data')
               if (p := option(arguments, name)) is not None]
     expectations = option(arguments, '--expectations')
     if expectations is not None:

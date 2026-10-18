@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Infantry subcells](INFANTRY_SUBCELL_1006.md) borrow actual Cell occupation words,
+flags and House slots for readable original classification, byte occupation/
+release and ordinary selection. Private order data stays hash-pinned; the offset
+initializer is recovered code. No new runtime reads or second map are introduced.
+The nonempty Walk caller/Cell admission, production join and SDL walking remain.
+
 [Infantry arrival](WALK_ARRIVAL_1006.md) extends the same Walk kernel through
 borrowed route/Cell/late flags, actual empty-head/Stop/Foot behavior and named
 supplied occupation/notification/destination/reset effects. The earlier facade
