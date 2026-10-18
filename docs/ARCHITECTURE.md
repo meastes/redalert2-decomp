@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) borrows actual
+Object Tag/opaque-link words and composes the existing RaiseEvent with Tag44
+broadcast on shared owners. Persistence1/count1 detaches through the broadcast;
+persistence0 does not decrement twice. The composition retains destroyed Trigger
+then Tag deferred ordering, but owns no queue drain or destructor. Object registry
+association, discovery/scheduling/actions and production mission ownership remain
+supplied/unjoined. Walking and objective state are unchanged.
+
 [Tag expiration](MISSION_TAG_EXPIRATION_1006.md) borrows live globals/recipient
 registry, Cells/map/fallback and distinct map/logic Tag registries. Actual Tag44
 broadcast/map/logic/Cell cleanup and kind/find children are verified. RTTI and

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) matches324 original
+sequences /333 complete Object5D3BD0 roots and selected ordered Tag counter/Object
+reference stores. Normal/sanitizer/uncached replays reuse the immutable originals
+with zero misses. A native shared-owner check composes RaiseEvent, actual Object
+recipient effects and Tag44 map/logic cleanup for persistence0/1. Initial Object
+registry associations remain supplied; queue drain/destruction, discovery,
+scheduling/actions and runtime are unjoined. No lesson completion claim follows.
+
 [Tag expiration](MISSION_TAG_EXPIRATION_1006.md) matches488 original sequences /
 990 complete roots through Tag44 broadcast/map/logic/Cell cleanup and actual
 kind/find children. Normal/sanitizer/uncached replays retain original-only answers

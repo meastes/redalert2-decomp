@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Object Tag expiration and RaiseEvent composition — 2026-10-18 UTC
+
+Tutorial Object recipient5D3BD0 now joins Tag RaiseEvent and the recovered Tag44
+broadcast on shared owners. Read
+[MISSION_TAG_OBJECT_EXPIRATION_1006.md](MISSION_TAG_OBJECT_EXPIRATION_1006.md).
+**Deferred drain/destruction, discovery/scheduling/actions remain unjoined; walking
+and objective status are unchanged.** Initial Object/registry associations stay
+supplied. Preserve independent Object+34 Tag and Object+30 opaque references,
+wrapped decrement-before-clear and the removal word's low-byte splice gate.
+
+Original-only `private/boot-camp-20261018/object-expiration-fresh-a2/{expected,report}.json`
+contains324 sequences /333 complete roots. Normal/sanitizer/uncached
+`object-expiration-replay-*-a1.json` each retain324 hits/zero misses/zero originals.
+The initial57-byte verifier range failed inspection before original execution;
+preserve `object-expiration-fresh-a1.audit.json`. Corrected proof covers59 bytes.
+Six focused CTests per build/15 Python tests pass. Shared-owner checks cover
+persistence1/count1 broadcast detachment, persistence0 no-double-decrement and
+destroyed Trigger then Tag queue order. No broad/SDL rerun. Local checks are not
+independent acceptance.
+
+Original generation0.025s; replay drivers0.157s/0.322s/0.278s normal/sanitizer/
+uncached. Other measured/unavailable costs and identities are in private
+`object-expiration-validation.json`. Next complete deferred drain6ECF10 and actual
+Tag virtual destruction7AC700+20 ->6B42E0 ->6B39F0 on these owners, then genuine
+discovery/building dispatch and encountered scheduling/actions for objective Tag
+043BD15C. Do not infer Tag lifetime from the old Overlay proof. No workers,
+Windows actions or runtime-read expansion. Full-game goal remains active.
+
 ## Boot Camp Tag expiration map/logic cleanup — 2026-10-18 UTC
 
 Borrowed Tag44 generic expiration now joins actual map/logic/Cell cleanup,
