@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) follow
+independently inspected/executed base6ECF10,6B42E0,6B39F0,40FF90 and40CDF0 with
+actual Tag/vector dispatch tables. Pinned YRpp TagClass/TriggerClass names supply
+hypotheses only; their YR addresses and lifetime behavior are not substituted.
+No public/header/generated/lifted code, table, dependency or runtime read was
+incorporated. Trigger destruction and active-session bookkeeping remain open.
+
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) follows independently
 inspected/executed base5D3BD0 and composes already recovered base Tag paths. Public
 class names supply no behavior. No public/header/generated/lifted code, extracted

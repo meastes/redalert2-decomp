@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) borrow the
+actual shared deferred vector, live Tag trigger links and three distinct registries.
+Cleanup removes all inactive duplicates before Release/RTTI/deleting destruction;
+ordinary inactive-session Tag destruction appends remaining triggers, removes one
+Tag per registry, broadcasts twice, destroys its base and frees on low flag bit.
+Trigger destruction/list detachment and active-session Tag bookkeeping remain
+unjoined, so production RaiseEvent queues are not drained. Runtime is unchanged.
+
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) borrows actual
 Object Tag/opaque-link words and composes the existing RaiseEvent with Tag44
 broadcast on shared owners. Persistence1/count1 detaches through the broadcast;

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) match128
+fresh cleanup sequences,96 actual Tag deleting/destructor paths,624 searches and
+1,088 selected ordered stores. Normal/sanitizer/uncached replays reuse immutable
+originals with zero misses. Actual Release/search/base destruction execute; RTTI,
+expiration calls and free are supplied at the original boundary and the native
+guard binds recovered Tag44 broadcast. Active-session bookkeeping and Trigger
+destruction/list detachment remain unjoined; no production drain or lesson follows.
+
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) matches324 original
 sequences /333 complete Object5D3BD0 roots and selected ordered Tag counter/Object
 reference stores. Normal/sanitizer/uncached replays reuse the immutable originals

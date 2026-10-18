@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp deferred cleanup and ordinary Tag destruction — 2026-10-18 UTC
+
+Complete deferred cleanup6ECF10 and ordinary inactive-session Tag deleting
+destruction6B42E0 ->6B39F0 now borrow the existing queue, trigger links and three
+registries. Read [MISSION_TAG_DESTRUCTION_1006.md](MISSION_TAG_DESTRUCTION_1006.md).
+**Trigger destruction/list detachment remains unjoined, so the application's
+Trigger-then-Tag queue is not drained; discovery/scheduling/actions and objectives
+are unchanged.** Active-session Tag bookkeeping, RTTI/free and initial associations
+remain supplied. Preserve all-duplicate queue removal before Release/destruction,
+first-only per-registry removal, both expiration broadcasts and live appended tails.
+
+Original-only `private/boot-camp-20261018/tag-destruction-fresh-a7/{expected,report}.json`
+contains128 sequences /128 cleanup +96 Tag deleting/destructor roots,624 searches
+and1,088 selected stores. Normal/sanitizer/uncached
+`tag-destruction-replay-*-a3.json` each retain128 hits/zero misses/zero originals.
+Seven focused CTests per build/18 Python tests pass. Native guards bind the actual
+recovered Tag44 broadcast and preserve the active-session refusal. No broad/SDL
+rerun. Local checks are not independent acceptance.
+
+Failed fresh-a2/a3 oracle audits remain as calling-convention fixture repairs;
+a5/a6 are valid superseded runner identities. Final original0.077s; replay drivers
+0.142s/0.224s/0.252s normal/sanitizer/uncached. Costs/identities are in private
+`tag-destruction-validation.json`. Next recover Trigger deleting destruction and
+Tag-list detachment, then drain the actual Trigger-then-Tag queue on production
+mission owners before genuine discovery/building dispatch and encountered
+scheduling/actions for Tag043BD15C. No workers/Windows/runtime-read expansion.
+
 ## Boot Camp Object Tag expiration and RaiseEvent composition — 2026-10-18 UTC
 
 Tutorial Object recipient5D3BD0 now joins Tag RaiseEvent and the recovered Tag44

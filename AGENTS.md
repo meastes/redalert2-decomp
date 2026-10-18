@@ -120,6 +120,16 @@ order. Initial Object registry associations and deferred drain/destructor remain
 supplied/unjoined. Genuine discovery/scheduling/actions and ordinary
 SDL objective completion remain next. These internal dependencies change no runtime.
 
+Read `docs/MISSION_TAG_DESTRUCTION_1006.md` before changing deferred cleanup or
+Tag lifetime. Complete6ECF10 removes every inactive duplicate before Release,
+ordered RTTI and deleting destruction, then consumes live appended entries. The
+ordinary inactive-session Tag destructor broadcasts twice, appends remaining live
+trigger links, removes the first Tag from each of three registries, destroys its
+base and frees only for deleting low bit1. Preserve count-before-shift and all
+capacity tails. Active-session bookkeeping and actual Trigger destruction/list
+detachment remain supplied/unjoined; therefore do not drain the production
+Trigger-then-Tag queue or reuse destroyed links yet. Runtime remains unchanged.
+
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
 vacated-Cell entry and independent later commands. Normal `--owned-demo` explicitly
