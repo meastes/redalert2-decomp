@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Ordinary preparation neighbors](PREPARATION_NEIGHBOR_1006.md) now distinguish
+look-ahead validation from traversed Cell validation on the same actual map.
+Noncrushable overlays beyond the destination no longer refuse the200-tick SDL
+encounter. The single Process kernel/lookup order stays; positive Crushable and
+all traversal exclusions remain guarded. No new runtime data reads or owners.
+
 [SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now adopts the existing
 ordinary Scatter/Advance6 profile in normal `--owned-demo` and reset. Actual
 input/drawing acceptance covers resident movement/arrival, vacated-Cell entry and

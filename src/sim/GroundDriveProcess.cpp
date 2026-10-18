@@ -209,8 +209,10 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     const auto [nx,ny]=directionOffset(second);
     const auto liveTarget=svc.liveCell(target.identity);
     // Actual neighbor helper calls the word lookup with wrapped word addition.
-    (void)svc.wordCell(std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.x)+nx)),
-        std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.y)+ny)));
+    const auto neighborX=std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.x)+nx)),
+        neighborY=std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.y)+ny));
+    if(svc.ordinaryNeighbor)svc.ordinaryNeighbor(neighborX,neighborY);
+    else (void)svc.wordCell(neighborX,neighborY);
     if(preparationResult){
         preparationResult->services.curve64=0;write(dw,0x64,0);
         preparationResult->services.shortTrack60=0;write(dw,0x60,0);

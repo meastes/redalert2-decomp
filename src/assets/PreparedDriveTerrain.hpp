@@ -12,7 +12,8 @@ class PreparedDriveTerrain {
 public:
     using Query=std::function<void(char,Coord)>;
     PreparedDriveTerrain(MapFloorHeightState&,int levelHeight,MapFloorHeightWorld,
-        const std::function<void(const MapCellInput&)>& check={},const Query& query={});
+        const std::function<void(const MapCellInput&)>& check={},const Query& query={},
+        const std::function<void(const MapCellInput&)>& ordinaryNeighborCheck={});
     // Bind only terrain children; retain the caller's named mission/Mark and
     // occupation services, land speeds, slope factors and square-root service.
     GroundDriveProcessServices bind(GroundDriveProcessServices) const;
@@ -21,9 +22,10 @@ private:
     int height_;
     MapFloorHeightWorld world_;
     std::function<void(const MapCellInput&)> check_;
+    std::function<void(const MapCellInput&)> ordinaryNeighborCheck_;
     Query query_;
     const MapCellInput& coordinate(Coord) const;
-    const MapCellInput& word(std::int16_t,std::int16_t) const;
+    const MapCellInput& word(std::int16_t,std::int16_t,bool neighbor=false) const;
     GroundDriveCell record(const MapCellInput&) const;
 };
 }

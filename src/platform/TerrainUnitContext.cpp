@@ -17,12 +17,20 @@ TerrainUnitContext::TerrainUnitContext(std::shared_ptr<MutableUnitMap> owned,Gro
     unit->discovery.queuedA0=-1;unit->discovery.queuedA4=255;
     for(auto& c:unit->visibilityCells)c.flags12c=8;
     unit->redrawMap=[this,store]{requestMapRedraw(redraw,0,[&](auto e){if(store)store('t',0,0,e.value);});};
-    const auto check=[this](const MapCellInput& c){
+    const auto check=[this](const MapCellInput& c,bool neighbor){
         const auto* a=map->find(c);
-        if(!a||a->overlay!=-1||c.tube!=-1||c.slope>20||(c.flags&0x100u))
-            throw UnsupportedGroundRoute("Terrain movement refuses missing, overlay, tube or bridge Cells");
+        const bool overlay=a&&a->overlay!=-1;
+        const bool ordinaryOverlay=overlay&&neighbor&&a->overlay>=0&&
+            std::size_t(a->overlay)<map->resident.overlays.size()&&!map->resident.overlays[std::size_t(a->overlay)].flag1FD;
+        if(!a||(overlay&&!ordinaryOverlay)||c.tube!=-1||c.slope>20||(c.flags&0x100u))
+            throw UnsupportedGroundRoute("Terrain movement refuses Cell ("+std::to_string(c.position.x)+","+
+                std::to_string(c.position.y)+"): missing="+std::to_string(!a)+
+                " overlay="+(a?std::to_string(a->overlay):"unknown")+" tube="+std::to_string(c.tube)+
+                " slope="+std::to_string(c.slope)+" flags="+std::to_string(c.flags)+
+                " query="+(neighbor?"ordinary-neighbor":"movement"));
     };
-    terrain_=std::make_unique<PreparedDriveTerrain>(map->floor,map->levelHeight,unit->world(),check,query);
+    terrain_=std::make_unique<PreparedDriveTerrain>(map->floor,map->levelHeight,unit->world(),
+        [check](const auto& c){check(c,false);},query,[check](const auto& c){check(c,true);});
     services=unit->bind(terrain_->bind(supplied_),state,actorStore);
 }
 std::unique_ptr<GroundDriveContext> TerrainUnitContext::clone()const{
