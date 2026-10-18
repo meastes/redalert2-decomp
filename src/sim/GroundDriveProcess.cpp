@@ -41,11 +41,34 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     auto& m=s.movement;
     const auto timer=preparationResult?preparationResult->services.retry:GroundDriveTimerView{s.retryStart,s.retryPadding,s.retryRemaining};
     const GroundStateStore aw=admission?w:GroundStateStore{},dw=admission?admission->driveStore:GroundStateStore{};
-    const auto clearHead=[&]{if(m.head!=Coord{}){
-        m.head={};write(dw,0x40,0);write(dw,0x44,0);m.driving=false;write(dw,0x63,0);write(dw,0x48,0);
+    const auto clearHead=[&](bool byteLast=false){if(m.head!=Coord{}){
+        m.head={};write(dw,0x40,0);write(dw,0x44,0);m.driving=false;
+        if(byteLast){write(dw,0x48,0);write(dw,0x63,0);}else{write(dw,0x63,0);write(dw,0x48,0);}
     }};
     const auto retry=[&](int word){timer.start=tick;write(aw,0x530,tick);
         timer.padding=word;write(aw,0x534,word);timer.remaining=0;write(aw,0x538,0);};
+    const auto* preparation=preparationResult?preparationResult->services.preparation:nullptr;
+    const auto difference=[](int a,int b){return signed32(std::uint32_t(a)-std::uint32_t(b));};
+    const auto magnitude=[](int n){return n<0?signed32(0u-std::uint32_t(n)):n;};
+    const auto close=[&](int order,bool passengers){
+        const double x=difference(m.actor.position.x,s.destination.x),
+            y=difference(m.actor.position.y,s.destination.y),z=difference(m.actor.position.z,s.destination.z);
+        const double squared=order==0?(x*x+y*y)+z*z:order==1?(z*z+y*y)+x*x:(x*x+z*z)+y*y;
+        const double distance=svc.squareRoot(squared);
+        if(!std::isfinite(distance)||distance<0||distance>2147483647.)
+            throw std::invalid_argument("Preparation distance outside finite int32 profile");
+        if(int(distance)>=preparation->closeEnough)return false;
+        if(passengers&&preparation->passengers())return false;
+        if(magnitude(difference(s.destination.z,m.actor.position.z))>=
+            add(preparation->heightDivisor,preparation->heightDivisor))return false;
+        return svc.cell(m.actor.position).land!=10;
+    };
+    const auto elevated=[&](const GroundDriveCell& c){
+        if(!(preparation->flags(c)&0x100u))return std::uint8_t(0);
+        const int savedZ=m.actor.position.z;
+        return std::uint8_t(magnitude(difference(savedZ/preparation->heightDivisor,
+            svc.liveCell(c.identity).level))>2);
+    };
     if(s.route[0]==-1&&!moving(s)){
         if(preparationResult){
             preparationResult->services.flag61=0;write(dw,0x61,0);clearHead();
@@ -62,12 +85,46 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     if(s.route[0]==-1){
         if(preparationResult&&remaining(timer.start,timer.remaining,tick)!=0)return;
         retry(padding);
-        svc.noRoute();return;
+        if(!preparation||!preparation->findRoute()){svc.noRoute();return;}
+        // 4A2F7A..4A32C4: the successful supplied route is consumed by the
+        // original caller before ordinary gate/Facing/preparation below.
+        if(s.route[0]==8)return;
+        if(s.route[0]<0||s.route[0]>7)throw std::invalid_argument("Successful preparation route has no direction");
+        const auto [dx,dy]=directionOffset(s.route[0]&7);
+        const auto x=std::bit_cast<std::int16_t>(std::uint16_t(int(cell(m.actor.position.x))+dx));
+        const auto y=std::bit_cast<std::int16_t>(std::uint16_t(int(cell(m.actor.position.y))+dy));
+        if(preparation->permission(x,y)){
+            (void)svc.cell(m.actor.position);
+            const int level=svc.cell(m.actor.position).level;
+            const int direction=s.route[0];
+            const int result=admission->check(svc.wordCell(x,y),direction,level);
+            if(result==3)(void)gate(x,y);
+            else if(result==6){
+                const auto target=svc.wordCell(x,y);
+                const Coord center{int(x)*256+128,int(y)*256+128,0};
+                const int savedZ=m.actor.position.z;
+                const int floor=svc.advance.ground.floor(center);
+                const int resident=preparation->resident(target,savedZ>add(floor,add(preparation->heightDivisor,preparation->heightDivisor)));
+                if(resident!=-1&&preparation->allied(resident)){
+                    if(close(0,true)){
+                        clearHead(true);(void)preparation->closeTarget();return;
+                    }
+                    preparation->scatter(target,elevated(target));
+                }
+            }
+        }
+        preparation->setCounter();
+        // Do not retain the route across actual Scatter destination stores.
+        if(s.route[0]==8)return;
+        if(s.route[0]<0||s.route[0]>7)throw std::invalid_argument("Preparation continuation route outside domain");
     }
     const int first=s.route[0];const auto [dx,dy]=directionOffset(first);
     const Coord next{add(m.actor.position.x,dx*256),add(m.actor.position.y,dy*256),m.actor.position.z};
     const int currentLevel=svc.cell(m.actor.position).level;
-    (void)svc.cell(next);
+    const auto crossing=svc.cell(next);
+    if(preparation&&(((preparation->flags(crossing)>>8)&1u)^m.actor.bridge79)){
+        s.crossing57b=1;write(aw,0x57b,1);
+    }
     if(gate){if(!gate(cell(next.x),cell(next.y)))return;}
     else svc.reserve(cell(next.x),cell(next.y));
     const auto wanted=std::uint16_t(std::uint32_t(first)<<13);
@@ -78,7 +135,23 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     svc.advance.ground.mark(1);
     if(result){
         if(result==6&&residentRetry){
-            if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
+            if(!preparationFlag){
+                if(!preparation)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
+                if(close(1,false)){
+                    clearHead(true);if(preparation->closeTarget())return;
+                }else{
+                    const auto candidate=svc.wordCell(cell(next.x),cell(next.y));
+                    std::uint8_t upper=0;
+                    if(preparation->flags(candidate)&0x100u){
+                        const int savedZ=m.actor.position.z;
+                        const auto again=svc.wordCell(cell(next.x),cell(next.y));
+                        upper=std::uint8_t(magnitude(difference(savedZ/preparation->heightDivisor,again.level))>2);
+                    }
+                    const auto late=svc.wordCell(cell(next.x),cell(next.y));
+                    preparation->scatter(late,upper);
+                }
+                clearHead();s.preparation57a=0;write(aw,0x57a,0);m.track=-1;write(dw,0x58,-1);return;
+            }
             // Unlike first result 7, no head clear precedes the queue/retry writes.
             route(s,0,-1,aw);retry(residentRetry->firstPadding);
             prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;
@@ -152,17 +225,26 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
         const int result=admission?admission->check(secondCell,second,admissionLevel):(svc.admit(secondCell,second,admissionLevel),0);
         if(result){
             if(result==6&&residentRetry){
-                if(!preparationFlag)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
-                route(s,0,-1,aw);retry(residentRetry->secondPadding);
-                prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;
+                if(!preparationFlag){
+                    if(!preparation)throw std::invalid_argument("Ground Process resident scatter/close-enough outside domain");
+                    if(close(2,false)){
+                        clearHead(true);if(preparation->closeTarget())return;
+                    }else{
+                        const auto candidate=svc.wordCell(cell(head.x),cell(head.y));
+                        preparation->scatter(candidate,elevated(candidate));
+                    }
+                    route(s,0,-1,aw);m.track=-1;write(dw,0x58,-1);head={};
+                }else{
+                    route(s,0,-1,aw);retry(residentRetry->secondPadding);
+                    prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;
+                }
             }
-            if(result==2&&movingWait){
+            else if(result==2&&movingWait){
                 prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,preparationFlag,movingWait,true,preparationResult);return;
             }
-            if(result!=3&&result!=7)throw std::invalid_argument("Ground Process second admission outside 0/3/7 domain");
+            else if(result!=3&&result!=7)throw std::invalid_argument("Ground Process second admission outside 0/3/7 domain");
             if(result==7){route(s,0,-1,aw);retry(padding);prepare(s,data,tick,padding,svc,w,gate,admission,residentRetry,false,movingWait,false,preparationResult);return;}
-            (void)gate(cell(head.x),cell(head.y));route(s,0,-1,aw);m.track=-1;write(dw,0x58,-1);
-            head={};
+            if(result==3){(void)gate(cell(head.x),cell(head.y));route(s,0,-1,aw);m.track=-1;write(dw,0x58,-1);head={};}
         }
         if(!result)consume(s,count,aw);else route(s,23,-1,aw);
     }else consume(s,count,aw);
@@ -325,6 +407,9 @@ bool processResultOrdinaryGroundDrive(GroundDriveProcessState& s,const DriveData
     if(!gate||!admission.check||!result.advance||!result.idleTarget||!result.mission||
        !result.hasTarget||!result.moveToTarget||!result.zeroPercentage||!result.finishEmptyPreparation||!result.targetKind)
         throw std::invalid_argument("Result Process requires complete explicit child bindings");
+    if(const auto* p=result.preparation;p && (p->heightDivisor<=0||!p->findRoute||!p->permission||
+       !p->resident||!p->allied||!p->passengers||!p->flags||!p->scatter||!p->setCounter||!p->closeTarget))
+        throw std::invalid_argument("Preparation requires complete explicit child bindings and height divisor");
     MovingWaitBinding binding{result.wait,waiting};
     return process(s,data,speed,tick,padding,svc,w,rw,gate,&admission,&retry,&binding,false,&result);
 }

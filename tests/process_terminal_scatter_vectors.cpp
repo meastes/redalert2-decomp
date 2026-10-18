@@ -178,6 +178,23 @@ void guards(){
     ProcessOrdinaryProfile special;special.flag325=1;const auto beforePosition=drives[0].movement.actor.position;
     refused=false;try{processWithTerminalScatter(0,0,7,104,ps,admit,[](auto,auto){return true;},retry,wait,scratch,world,input,nearby,flags,effects,{shortTrack[0],process61,process64},special);}catch(const std::invalid_argument&){refused=true;}
     check(refused&&drives[0].movement.actor.position==beforePosition&&refs[0]==3&&refs[1]==5&&global==7);
+    {
+        std::array<std::uint8_t,2> active{1,1};std::array<int,2> next{1,-1};
+        std::array<Coord,2> positions{{{10,10,900},{-246,10,-900}}};
+        int coordinateReads=0;CellClosestResidentServices nearest;
+        nearest.head=[](bool elevated){return elevated?1:0;};nearest.flags=[&](int id){return active.at(id);};
+        nearest.next=[&](int id){return next.at(id);};nearest.coordinates=[&](int id){++coordinateReads;return positions.at(id);};
+        nearest.squareRoot=[](double value){return std::sqrt(value);};nearest.memberLimit=2;
+        check(closestCellResident(0,0,false,-1,nearest)==0&&coordinateReads==2);
+        coordinateReads=0;check(closestCellResident(0,0,false,0,nearest)==1&&coordinateReads==1);
+        active[0]=0;coordinateReads=0;check(closestCellResident(0,0,false,-1,nearest)==1&&coordinateReads==1);
+        check(closestCellResident(0,0,true,-1,nearest)==1);
+        next[1]=0;refused=false;try{(void)closestCellResident(0,0,false,-1,nearest);}catch(const std::invalid_argument&){refused=true;}check(refused);
+        int threshold=0;GroundDrivePreparationServices incomplete{threshold,0,{},{},{},{},{},{},{},{},{}};
+        result.preparation=&incomplete;const int queries=idleCount;
+        refused=false;try{invoke();}catch(const std::invalid_argument&){refused=true;}check(refused&&idleCount==queries);
+        result.preparation=nullptr;
+    }
     std::cout<<checks-legacyChecks<<" Process caller/result/live-flag/refusal checks; ";
     std::cout<<checks<<" complete terminal Advance and legacy ownership/order/refusal checks PASS\n";
 #else
@@ -195,6 +212,14 @@ int main(int argc,char** argv){try{
     const auto stock=stockRampGeometry(render,raster,data->directionsToTargets,geometry);
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char rootTag=take<char>(in);
+        const bool routeJoin=rootTag=='R';int closeEnough=0,routeCounter=0;
+        std::array<int,24> suppliedRoute{};
+        if(routeJoin){
+            closeEnough=take<int>(in);routeCounter=take<int>(in);
+            for(auto& d:suppliedRoute)d=number(in,-1,7);
+            if(suppliedRoute.front()<0||suppliedRoute.back()!=-1)throw std::invalid_argument("Route finder must supply a direction and final sentinel");
+            rootTag=take<char>(in);
+        }
         if(rootTag!='P')throw std::invalid_argument("Expected complete Process input");
         const int processTrack=number(in,-1,63),processPadding=take<int>(in),processRamp=number(in,-1,20),processWasRotating=number(in,0,1);
         const auto processPercentage=take<std::uint64_t>(in);
@@ -420,13 +445,19 @@ int main(int argc,char** argv){try{
             for(int land=0;land<12;++land)processServices.trackSpeed[land]=std::bit_cast<float>(nearbySpeeds[land*9+speedTypes.at(typeIds[0])]);
             processServices.advance.notify=[&](int n){services.notify(n);effect(terminalNotify);};
             processWaiting.failedRoute=[&](int n){event('p','b',n,0,0);processServices.noRoute();};
+            ProcessPreparationInputs preparation{closeEnough,routeCounter,[&]{
+                event('r','F',1,0,0);
+                for(int i=0;i<24;++i){drive.route[i]=suppliedRoute[i];event('r','Q',i,suppliedRoute[i],0);}
+                return true;
+            }};
             const bool returned=processWithTerminalScatter(0,speed,processPadding,stock.levelHeight,processServices,admit,
                 [&](std::int16_t x,std::int16_t y){return movement_gate_policy::checkMovementGates(0,{x,y},admission.gates);},processRetry,processWaiting,
                 scratch,world,input,nearby,{terminalFlags[0],terminalFlags[1],terminalFlags[2]},effects,{shortTrack,processFlag61,processCurve64},{},
                 [&](int off,int value){event('v','A',off,std::uint32_t(value),0);},
                 [&](int off,int value){event('p','R',off+4,std::uint32_t(value),0);},trace,nearbyTrace,
-                [&](char k,int a,int b,int c){event('t',k,a,b,c);});
+                [&](char k,int a,int b,int c){event('t',k,a,b,c);},routeJoin?&preparation:nullptr);
             event("process-return",int(returned),int(terminalFlags[0]),int(terminalFlags[1]),int(terminalFlags[2]));
+            if(routeJoin)event("route-counter",routeCounter);
             if(drive.retryStart!=771||drive.retryPadding!=772||drive.retryRemaining!=773)throw std::runtime_error("Process consumed mirrored retry words");
             event("process-state",int(shortTrack),int(processFlag61),int(processCurve64),drive.ramps.current,drive.ramps.previous,drive.ramps.start,drive.ramps.padding,drive.ramps.remaining,drive.ramps.duration,
                 int(drive.wasRotating),int(drive.crossing57b),int(drive.preparation57a),drive.nextX,drive.nextY,std::bit_cast<std::uint64_t>(drive.instancePercentage));

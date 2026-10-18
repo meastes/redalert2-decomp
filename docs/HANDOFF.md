@@ -1,5 +1,68 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Positive-route preparation Scatter — 2026-10-17
+
+The single Process/preparation kernel now has an optional actual-child binding
+for the successful supplied route-finder continuation and both flag-zero result6
+Scatter sites. It uses the retained candidate Cell, actual resident selection,
+House alliance/floor/nearby/destination children, close handling, actor53C store
+and live queue reload. It does not substitute Advance's late Drive head. See
+[PROCESS_PREPARATION_SCATTER_1006.md](PROCESS_PREPARATION_SCATTER_1006.md).
+
+Fresh exact-binary proof matches **45 complete actor0 Process calls** in both
+current borrowed and legacy compositions. There are77 supplied positive route
+responses,44 actual resident selections and60 actual Cell/Unit dispatches:
+32 success-prelude,16 first flag-zero and12 second flag-zero calls. Both elevation
+flags and all four host FP modes are entered;12 actual actor1 nearby searches
+remain child calls, **not Process1**. Close thresholds/configuration, routes,
+initial records, ordinary type/passenger profile and named effects remain
+supplied. Actor53C is an explicit borrowed input owner. This proves a missing
+caller dependency, not production displacement or original route finding.
+
+The fresh proof retains original instructions and complete arena/write/stack/
+child guards. A current borrowed ASan/UBSan replay plus the identity-pinned normal
+legacy runner matches the same45 expectations with zero original execution.
+The retained **332 scenarios /339 complete Process calls** also pass current
+normal and full sanitizer dual-runner comparisons. Both hit immutable original
+key `daf673aba8b5b1f697b98fe435531f2ffb48fcaf347b9ab6e54c2ee4862df011`;
+neither regenerates originals. All1,157 Python tests,67 root CTests,
+normal/sanitizer borrowed ownership/refusal checks and `./test.command` pass.
+The new native guard cases cover resident ties/ignore/inactive/elevated/cycles and
+incomplete preparation bindings; their scope is not original-list proof.
+
+Receipts/validation: `private/preparation-route-20261017/validation.json`.
+Fresh45-root wall/original-generation/dual-native comparison is
+**17.81s/11.097s/1.361s**. Its borrowed-sanitizer replay takes9.36s wall/3.690s
+native. Retained normal/full-sanitizer require-hit walls are28.42s/50.51s,
+native comparisons7.934s/29.539s. Root app build is28.55s; `./test.command`1.32s
+(67 CTests0.67s), Python11.56s CLI/8.040s reported. Final focused normal builds
+are4.43s/3.06s; sanitizer builds8.55s/4.62s. These overlapping bounded samples
+are not a project-wide speedup. Manual repair and total task wall are unmeasured.
+
+Failed instrumentation/child-boundary attempts and a passing narrower31-case
+proof remain private with their true identities. Differential tests caught the
+mission AL versus separate Process-output distinction and a missing candidate
+crossing57B store. Python regression caught the new transitive native header
+missing from the Advance driver's fingerprint declaration; that declaration is
+repaired. A positive queue-head8 test entered additional original Advance stores;
+the new focused protocol explicitly excludes it rather than bypassing guards.
+
+**Production/SDL do not yet bind the new optional preparation service.** Their
+ordinary0/2/7, reservations and runtime Scatter/6 refusal remain. No new actual
+SDL acceptance is claimed for this internal step; the preceding1,573-frame
+baseline retains its earlier scope. Next bind the bounded supplied positive route
+provider and53C to production owners, including clone ownership/rebinding. Then
+verify distinct-original Process0/Process1 interaction, movement/target/refusal
+isolation, drawing and ordinary SDL displacement before adoption. A destination
+assignment alone is not movement. No unchanged matrix regeneration, inventory
+refresh or closed finalizer was performed.
+
+Build/run/test: `./build.command`, `./run.command --owned-demo`, `./test.command`.
+Exact fresh/replay commands and remaining boundaries are in the subsystem note.
+Only Apple Silicon macOS is tested; local verification is not independent
+acceptance or original-frame fidelity. Whole-game reconstruction remains active.
+No workers, Windows actions, downloads, publication or runtime-read expansion.
+
 ## Actual-owner Scatter diagnostic join — 2026-10-17
 
 The existing complete Process/Advance/Cell/Unit/nearby/destination tree now binds

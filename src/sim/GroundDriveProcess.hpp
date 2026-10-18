@@ -111,6 +111,22 @@ struct GroundDriveMovingWaitState { int start=-1,padding=0,remaining=0; };
 // Joined command/preparation callers borrow the same actual actor timer words.
 // Legacy Process records keep their existing owners and entry scopes.
 struct GroundDriveTimerView { int& start;int& padding;int& remaining; };
+// Optional preparation join. Route finding is supplied; every consumer below
+// binds an actual map/resident/House/Cell algorithm on the same borrowed owners.
+// Absence retains the earlier failed-pathfinder and flag-zero refusals.
+struct GroundDrivePreparationServices {
+    const int& closeEnough;
+    int heightDivisor;
+    std::function<bool()> findRoute;
+    std::function<bool(std::int16_t,std::int16_t)> permission;
+    std::function<int(const GroundDriveCell&,bool)> resident;
+    std::function<bool(int)> allied;
+    std::function<bool()> passengers;
+    std::function<std::uint32_t(const GroundDriveCell&)> flags;
+    std::function<void(const GroundDriveCell&,std::uint8_t)> scatter;
+    std::function<void()> setCounter;
+    std::function<bool()> closeTarget;
+};
 struct GroundDriveProcessResultServices {
     std::uint8_t& onMap7d;
     std::uint8_t& flag76;
@@ -130,6 +146,7 @@ struct GroundDriveProcessResultServices {
     std::function<void()> zeroPercentage;
     std::function<bool()> finishEmptyPreparation;
     std::function<int()> targetKind;
+    const GroundDrivePreparationServices* preparation=nullptr;
 };
 struct GroundDriveMovingWaitServices {
     int duration=0,temporaryPadding=0;
