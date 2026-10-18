@@ -10,7 +10,7 @@ from original_results import python_closure
 from verify_infantry_update_position_e1 import verify,START
 NATIVE=('src/sim/InfantryUpdatePositionE1.hpp','src/sim/InfantryUpdatePositionE1.cpp','src/sim/InfantrySightSchedule.hpp','src/sim/InfantrySightSchedule.cpp','src/sim/CellResidentKind6.hpp','src/sim/CellResidentKind6.cpp','tests/infantry_update_position_e1_vectors.cpp')
 ORIGINAL=('tests/original_infantry_update_position_e1.py','tools/verify_infantry_update_position_e1.py','tests/compare_infantry_update_position_e1.py')
-FLAGS=dict(complete_500AA0_parent_range_pinned=True,complete_bounded_argument2_ordinary_E1_path=True,actual_mission_and_initialized_empty_Cell_resident_helpers=True,ordered_sight_suffix_and_post_tail=True,supplied_map_target_coordinate_sight_and_4C7220_children=True,alternate_parent_branches=False,production_visibility_schedule=False)
+FLAGS=dict(complete_500AA0_parent_range_pinned=True,complete_bounded_argument2_ordinary_E1_path=True,three_independent_current_Cell_service_calls=True,actual_mission_and_initialized_empty_Cell_resident_helpers=True,ordered_sight_suffix_and_post_tail=True,supplied_map_target_coordinate_sight_and_4C7220_children=True,alternate_parent_branches=False,production_visibility_schedule=False)
 def require(v):
  if not v:raise ValueError('Infantry E1 update-position evidence/input differs')
 def command(x,y,z,tx,ty,tz,r,q,b,o):return 'U '+' '.join(map(str,(x,y,z,tx,ty,tz,r,q,b,o)))

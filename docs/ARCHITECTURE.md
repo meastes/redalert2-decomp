@@ -53,10 +53,11 @@ the remaining state-changing child ownership and Cell-crossing schedule.
 compose the complete bounded base500AA0 path with complete base4C7220 and its
 entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter
 requires shared actor field identities. Its fresh full-guest proof also executes
-complete508530/6C1380, actual548070, complete6C2990's zero-mask exit and complete
-47BB30's overlay exit. It remains SDL-free/unscheduled pending the supplied
-parent coordinate-map/sight calls and production schedule. Its discarded Boot
-Camp owner composition is recorded above.
+all three complete5D51E0 current-Cell getters, nine actual548000 full-coordinate
+lookups, actual47BA50/4706C0 target center/floor, complete508530/6C1380,
+actual548070, complete6C2990's zero-mask exit and complete47BB30's overlay exit.
+It remains SDL-free/unscheduled pending the supplied sight calls and production
+schedule. Its discarded Boot Camp owner composition is recorded above.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete

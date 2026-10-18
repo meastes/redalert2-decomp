@@ -21,10 +21,10 @@ generated/lifted code or runtime executable read was added.
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 follow only one independently executed base500AA0 -> 4C7220 -> 6C2B40 chain and
 the exact base associations pinned by its component proofs. The strengthened
-guest also executes exact base508530/6C1380,548070,6C2990 and47BB30 rather than
-using their former services. Public names supply no behavior; no YR address/
-header, recomp output, generated/lifted code or application executable read was
-added.
+guest also executes exact base5D51E0,548000,47BA50/4706C0/77F110,
+508530/6C1380,548070,6C2990 and47BB30 rather than using their former services.
+Public names supply no behavior; no YR address/header, recomp output,
+generated/lifted code or application executable read was added.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 follow only independently inspected/executed base4C7220,6C2B40,508530/6C1380,

@@ -22,12 +22,14 @@ The resident-bearing effect and production schedule remain unverified.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 match80 fresh complete base500AA0 roots, including48 actual complete4C7220 and
-6C2B40 entries in the same guest call. Those48 entered chains also execute
-complete508530/6C1380,192 actual548070 map calls and48 complete6C2990/47BB30
-early-return children over shared owners. They contain752 actual mission queries;
-sixteen permission-success cases store actor32D. Normal/sanitizer/uncached
-replays retain80 hits and zero misses. Parent coordinate-map/sight effects and
-production scheduling remain supplied or unverified.
+6C2B40 entries in the same guest call. All roots execute240 complete5D51E0
+current-Cell getters,720 actual548000 calls and80 actual47BA50/4706C0/77F110
+target-coordinate chains with592 ordered fallback stores. The48 entered chains
+also execute complete508530/6C1380,192 actual548070 map calls and48 complete
+6C2990/47BB30 early-return children over shared owners. They contain752 actual
+mission queries; sixteen permission-success cases store actor32D. Normal,
+sanitizer and uncached-inspection replays retain80 hits and zero misses. Sight
+effects and production scheduling remain supplied or unverified.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 match80 fresh complete base4C7220 roots and48 entered complete6C2B40 tails with

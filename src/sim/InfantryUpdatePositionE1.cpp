@@ -8,12 +8,13 @@ void require(bool value,const char* message){if(!value)throw std::invalid_argume
 }
 void updateInfantryPositionE1(InfantryUpdatePositionE1Actor actor,std::int32_t argument,
         const InfantryUpdatePositionE1Services& services) {
-    require(services.mission&&services.cell&&services.cellValue&&services.findKind6&&
+    require(services.mission&&services.cell&&services.currentCell&&services.cellValue&&services.findKind6&&
         services.findKind2&&services.findKind1&&services.targetKind&&
         services.targetCoordinates&&services.locomotorPredicate&&services.postUpdate,
         "Infantry E1 update-position requires every parent service");
 
     const auto initialCell=services.cell(actor.coordinates88);
+    (void)initialCell;
     require(argument==2,"Infantry E1 update-position supports only argument 2");
     require(services.mission()!=8,"Infantry E1 update-position mission-8 branch unsupported");
     require(services.mission()!=9,"Infantry E1 update-position mission-9 branch unsupported");
@@ -24,11 +25,11 @@ void updateInfantryPositionE1(InfantryUpdatePositionE1Actor actor,std::int32_t a
         "Infantry E1 update-position special mission branch unsupported");
     require(actor.typeSpecialC14==0,"Infantry E1 update-position special type branch unsupported");
 
-    require(services.findKind6(initialCell)==nullptr,
+    require(services.findKind6(services.currentCell())==nullptr,
         "Infantry E1 update-position current kind-6 resident unsupported");
-    require(services.findKind2(initialCell,actor.bridgeLayer79!=0)==nullptr,
+    require(services.findKind2(services.currentCell(),actor.bridgeLayer79!=0)==nullptr,
         "Infantry E1 update-position current kind-2 resident unsupported");
-    require(services.findKind1(initialCell,actor.bridgeLayer79!=0)==nullptr,
+    require(services.findKind1(services.currentCell(),actor.bridgeLayer79!=0)==nullptr,
         "Infantry E1 update-position current kind-1 resident unsupported");
 
     require(actor.target494!=nullptr&&services.targetKind(actor.target494)==11,

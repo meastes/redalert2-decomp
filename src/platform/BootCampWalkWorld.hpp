@@ -57,7 +57,7 @@ public:
     struct PositionCompositionResult {
         bool permissionSuccessContinuation=false;
         std::uintptr_t currentCell=0,targetCell=0;
-        int missionQueries=0,parentCellQueries=0,cellValueQueries=0;
+        int missionQueries=0,parentCellQueries=0,currentCellGetters=0,currentCellMapQueries=0,cellValueQueries=0;
         int residentSearches=0,kindQueries=0,nextReads=0;
         int kind2Queries=0,kind1Queries=0,targetKindQueries=0,targetCoordinateQueries=0;
         int locomotorQueries=0,sightMissionCalls=0,sightRemoveCalls=0,sightAddCalls=0,sightPostCalls=0;
