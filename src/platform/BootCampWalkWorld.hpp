@@ -64,6 +64,8 @@ public:
         int alternateQueries=0,effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
         int tailActiveStore=0;
+        std::uintptr_t dirtyCell=0;
+        int dirtyPrefixExit=-1;
     };
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;

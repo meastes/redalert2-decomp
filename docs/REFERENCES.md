@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) follow only the
+independently inspected/executed exact base47BB30 bytes and actual Boot Camp Cell
+owners. Public names supply no behavior; no YR address/header, recomp output,
+generated/lifted code or runtime executable read was added.
+
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 follow only one independently executed base500AA0 -> 4C7220 -> 6C2B40 chain and
 the exact base associations pinned by its two component proofs. Public names

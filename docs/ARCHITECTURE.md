@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) recover complete
+base47BB30 bytes through its five ordered overlay/data/slope/flags/resident gates.
+The discarded Boot Camp update-position preview binds the actual tail Cell and
+proves its overlay-mismatch return before the live GI resident is read. The
+resident-bearing effect and production Cell-crossing schedule remain open.
+
 [Boot Camp update-position preview](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md)
 composes the bounded complete parent/child through actual GI, target/current
 Cells, resident lists, mission and map permission in a discarded owner preview.

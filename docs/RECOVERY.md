@@ -1,18 +1,24 @@
 # Recovery evidence — base RA2
 
+[Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) match64 fresh
+complete base47BB30 calls across all five ordered exits. Original gate counts are
+64/50/38/25/12; normal/sanitizer/uncached replays retain64 hits and zero misses.
+The actual Boot Camp tail Cell exits on overlay mismatch before resident access.
+The resident-bearing effect and production schedule remain unverified.
+
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
-match64 fresh complete base500AA0 roots, including32 actual complete4C7220 and
-6C2B40 entries in the same guest call. They contain576 actual mission queries,
-192 supplied parent maps and96 supplied child map associations. Normal/sanitizer/
-uncached replays retain64 hits and zero misses. Startup ownership and production
-scheduling remain unverified.
+match80 fresh complete base500AA0 roots, including48 actual complete4C7220 and
+6C2B40 entries in the same guest call. They contain752 actual mission queries,
+240 supplied parent maps and144 child Cell-service calls. Sixteen permission-
+success cases store actor32D. Normal/sanitizer/uncached replays retain80 hits and
+zero misses. Production scheduling remains unverified.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
-match64 fresh complete base4C7220 roots and32 entered complete6C2B40 tails with
-256 actual mission calls,64 actual resident searches,64 actual permissions and
-128 supplied map associations. Normal/sanitizer/uncached replays retain64 hits
-and zero misses. Extreme signed coordinates verify truncation and word wrap;
-production startup ownership and scheduling remain open.
+match80 fresh complete base4C7220 roots and48 entered complete6C2B40 tails with
+320 actual mission calls,80 actual resident searches and96 actual permissions.
+Sixteen permission-success cases bypass active placement and store actor32D.
+Normal/sanitizer/uncached replays retain80 hits and zero misses. Extreme signed
+coordinates verify truncation and word wrap; production scheduling remains open.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 matches64 fresh complete base500AA0 parent calls with448 actual mission getters,
