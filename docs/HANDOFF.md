@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Tag caller and reference retirement — 2026-10-18 UTC
+
+Complete Tag RaiseEvent now joins the existing Trigger/event kernel, actual
+Trigger Destroy, Object assignment/null Cell clear and shared deferred-delete
+queue over borrowed fields. Read [MISSION_TAG_1006.md](MISSION_TAG_1006.md).
+**Expiration broadcasting/drain, discovery/scheduling/actions remain unjoined;
+walking is unchanged and no objective transition is delivered.** Notification,
+heap/action effects, startup/associations/scratch remain supplied; never adopt
+the fixture's no-op expiration service in the application.
+
+Original-only `private/boot-camp-20261018/tag-fresh-a1/{expected,report}.json`
+contains1,010 sequences /1,277 complete roots /8,761 selected ordered stores.
+Current normal/sanitizer/uncached `tag-replay-*-a2.json` each have1,010 hits/zero
+misses/zero originals. First native comparison caught persistence1/count1 skipping
+direct detachment; its failure/audit remain, original-only generation was retained,
+and native repairs reused it. Policy0 still detaches; policy1/other count detaches
+without firing. Preserve late links/policy, raw upper persistent bits, cleared
+executing before notify, unrelated Cell tags/wrapped counters and all queue tails/
+duplicates/growth failures. RaiseEvent does not set Tag destroyed byte34.
+
+Mutable Trigger destroyed reference preserves381 prior sequences /678 roots in
+rebuilt normal/sanitizer replays. Four focused CTests per build/12 Python tests
+pass. No broad/SDL rerun at this internal boundary; local checks are not independent
+acceptance. Originals2.248s; normal/sanitizer/uncached drivers0.217s/0.376s/0.759s;
+other build/repair/total wall costs unavailable. `tag-validation.json` records
+identities/costs/failure scope. No dependency/cache framework/Windows/runtime read.
+
+Next actual expiration/drain and mission owner binding, genuine discovery/building
+dispatch and encountered actions/scheduling for the first objective, then Day1's
+remaining lessons/Day2. Private inspections identify Tag kind44's expiration
+recipient list/map/logic children; see the note. Keep the full goal active; no workers.
+
 ## Boot Camp trigger caller — 2026-10-18 UTC
 
 Borrowed ResetTimers/RegisterEvent/FireActions now join actual event4/13/33/47,
