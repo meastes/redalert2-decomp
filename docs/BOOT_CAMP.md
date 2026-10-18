@@ -68,6 +68,9 @@ The subsequent [committed Walk dependency](WALK_MOVEMENT_1006.md) verifies
 624 original Process roots toward an already selected head. It remains unwired;
 arrival/subcell selection and ordinary preparation must precede actual GI
 movement. The content/selection preview's controls and limitations below remain.
+The later [arrival continuation](WALK_ARRIVAL_1006.md) adds380 original roots
+through the same kernel; actual occupation, nonempty subcell preparation and
+ordinary commands still precede runtime walking and the first objective.
 
 The authored `MissionDefinition` reader retains event triples, all six action
 arguments, trigger flags/links, tags/Cell tags, local variable definitions and
