@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) joins both
+recovered sight directions through reveal-area and one shared visibility/mission
+owner. Per-GI sight fields borrow actual Walk coordinates and veterancy. The
+explicit composition check reaches Objective1, while production scheduling and
+SDL remain unchanged pending the sibling arrival effects and crossing audit.
+
 [Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) includes both
 decrement47C840 and increment47C8A0 under exact low-byte selection. The legacy
 ordinary-reveal facade remains zero-only; runtime scheduling is unchanged.

@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "sim/TerrainOccupation.hpp"
 #include <cstdint>
 #include <functional>
 
 namespace ra2 {
-struct TechnoSightPoint { std::int32_t x=0,y=0,z=0; };
+using TechnoSightPoint=Coord;
 struct TechnoSightActor {
     const std::uint8_t& enabled32d;
     const std::uint8_t& ownerCountryFlag1a6;

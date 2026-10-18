@@ -5,11 +5,11 @@ Run `./build.command`, `./test.command`, then `./run.command --boot-camp-walk`.
 LMB selects the player GI; RMB moves over nearby flat ground; S stops; Space
 pauses. Original Infantry/Foot/Walk movement is verified against isolated original
 routines. The actual map now also owns shared visibility Cells, the exact private
-mask table and both Objective1 structures; an explicit focused test reaches the
-existing mission owner through recovered mask/change/discovery kernels. Startup,
-direct routes, sight scheduling and sprite presentation remain supplied or
-approximate. **Walking does not automatically invoke sight yet, so objective
-transitions remain pending.**
+mask table and both Objective1 structures. Both recovered Techno sight directions
+compose through reveal-area and the existing mission owner on those same Cells;
+repeated and moved-spread checks reach Objective1. Startup, direct routes, sight
+scheduling and sprite presentation remain supplied or approximate. **Walking
+does not automatically invoke sight yet, so objective transitions remain pending.**
 The exact arrival sight-order suffix and complete old-sight removal are now
 recovered, along with both Cell visibility counter branches. Shared-world sight
 composition and the post-sight child remain before production wiring; see

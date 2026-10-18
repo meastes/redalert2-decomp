@@ -5,6 +5,8 @@
 #include "assets/VisibilityData.hpp"
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/CellVisibilityState.hpp"
+#include "sim/RevealArea.hpp"
+#include "sim/TechnoSight.hpp"
 #include "sim/VisibilityStartup.hpp"
 #include <map>
 
@@ -15,7 +17,8 @@ namespace ra2 {
 class BootCampVisibilityWorld {
 public:
     struct State {
-        std::size_t residentCount=0,reveals=0,maskCalls=0,mapQueries=0,fallbackStores=0;
+        std::size_t residentCount=0,reveals=0,revealAreas=0,sightAdds=0,sightRemovals=0;
+        std::size_t maskCalls=0,mapQueries=0,fallbackStores=0;
         std::size_t redraws=0,discoveryParents=0,cellNotifications=0,discoveredResidents=0,refreshes=0;
         int lastCell=-1,lastResident=-1,currentHouse=-1;
         TerrainCellPoint fallbackPoint{};
@@ -28,15 +31,22 @@ private:
     std::vector<CellVisibilityState*> table_;
     CellVisibilityState fallback_;
     std::map<int,Resident> residents_;
+    std::map<int,RevealAreaHouse> houses_;
     BootCampMissionWorld& mission_;
     State state_;
+    int mapOrigin_=0,mapExtent_=0,heightDivisor_=0;
+    std::uint8_t revealByHeight_=0,allyReveal_=0;
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
+    bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
 public:
-    BootCampVisibilityWorld(const MissionDefinition&,const MutableUnitMap&,BootCampMissionWorld&,VisibilityData);
+    BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
+        const MutableUnitMap&,BootCampMissionWorld&,VisibilityData);
     BootCampVisibilityWorld(const BootCampVisibilityWorld&)=delete;
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
+    void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);
+    const void* house(int identity)const;
     int currentHouse()const{return state_.currentHouse;}
     const VisibilityStartup& startup()const{return startup_;}
     const CellVisibilityState& at(TerrainCellPoint point)const;

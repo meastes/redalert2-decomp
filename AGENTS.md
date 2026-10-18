@@ -70,24 +70,34 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BOOT_CAMP_SIGHT_WORLD_1006.md`. Both complete Techno sight
+  directions now compose through reveal-area and the single Boot Camp
+  visibility/mission owner. Per-GI sight fields borrow actual Walk coordinates
+  and veterancy. Repeated sight restores before adding; moved composition
+  restores old-only Cells, decrements new-only Cells and discovers both objective
+  structures once. This remains an explicit unscheduled seam: `step()`, arrival
+  and SDL do not invoke it. Recover or bound supplied `+1D4` and `54A550` and
+  inspect other Cell-crossing sight producers before runtime wiring.
+
 - Read `docs/CELL_VISIBILITY_CHANGE_1006.md`. Complete62FCA0/499FC0 selects
   decrement47C840 or increment47C8A0 from the final argument low byte. Preserve
   `-1->0->1`, wrapping, signed maximum clamp and transition flag20; the legacy
-  ordinary facade stays zero-only. Compose both Techno sight directions next.
+  ordinary facade stays zero-only. The bounded sight composition now consumes
+  both directions; production scheduling remains off.
 
 - Read `docs/TECHNO_SIGHT_REMOVAL_1006.md`. Complete6D5E90 clears active1E4
   before forwarding last coordinates/range, low-byte selected House and exact
   arguments through reveal-area with tail0/1/1. The final-argument1 branch of
-  499FC0 is recovered separately; compose it before repeated sight or binding
-  arrivalNotification(2). No workers or runtime executable-read expansion.
+  499FC0 is recovered separately and now composed on shared Boot Camp Cells.
+  Preserve the remaining schedule boundaries before arrivalNotification(2).
 
 - Read `docs/INFANTRY_SIGHT_SCHEDULE_1006.md`. Only interior block
   `501B69..501BCF` is joined: supplied `+1D4`, then `+41C` removal, `+418`
   addition and supplied `54A550` with current coordinates/wrapped last-range+3.
   Complete500AA0, all children, entry path and production wiring remain open.
-  Complete6D5E90 is recovered separately; recover its visibility-removal child before binding Walk
-  `arrivalNotification(2)`; preserve repeated-arrival state and investigate Cell
-  crossings separately. No workers or runtime executable-read expansion.
+  Both sight children are recovered and composed separately. Recover or bound
+  the two supplied siblings before binding Walk `arrivalNotification(2)` and
+  investigate Cell crossings separately. No workers/runtime-read expansion.
 
 **Near-term priority: original Boot Camp progression.** Deliver Day 1's initial
 map/actors, original instructions, ordinary selection/movement and first actual

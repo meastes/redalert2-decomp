@@ -80,5 +80,6 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
   --report private/techno-sight-removal-next.json
 ```
 
-Next compose both Techno sight directions through reveal-area and the shared
-Boot Camp Cells before binding the arrival schedule.
+The later [Boot Camp sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) joins
+both directions through reveal-area and shared Cells. Runtime scheduling remains
+off pending the sibling arrival effects and Cell-crossing caller audit.

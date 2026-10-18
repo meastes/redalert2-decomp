@@ -9,6 +9,17 @@
 #include <cmath>
 #include <sstream>
 namespace ra2 {
+namespace {
+bool hasAbility(const std::string& value,const char* wanted){
+    std::istringstream in(value);std::string token;
+    while(std::getline(in,token,',')){
+        const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
+        token=token.substr(first,token.find_last_not_of(" \t\r\n")-first+1);
+        if(lower(token)==lower(wanted))return true;
+    }
+    return false;
+}
+}
 BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefinition& mission,
     const Ini& source,const Ini& rules,const Ini& art):assets_(assets),mission_(mission),
     subcells_(readInfantrySubcellData(readFile(preparedDataPath(assets.engineDataSource,"infantry-subcell-data.bin")),assets.engineDataSource)),
@@ -22,6 +33,11 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         throw std::invalid_argument("Only stock ordinary E1 Walk inputs are currently associated");
     type_.speed5a0=internalSpeed(rules.integer("E1","Speed"));type_.speedType5a4=0; // Explicit supplied Foot type association.
     type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
+    sightRange_=rules.integer("E1","Sight",-1);
+    veteranSight_=hasAbility(rules.get("E1","VeteranAbilities"),"SIGHT");
+    eliteSight_=hasAbility(rules.get("E1","EliteAbilities"),"SIGHT");
+    sightHeightDivisor_=104;veteranSightMultiplier_=rules.number("General","VeteranSight",1.);
+    if(sightRange_<=0||!std::isfinite(veteranSightMultiplier_))throw std::invalid_argument("Unsupported E1 sight inputs");
     globals_.routeInterval=rules.number("AI","PathDelay",.01);globals_.veteranSpeed=rules.number("General","VeteranSpeed",1.2);
     prepared_=std::make_shared<PreparedTerrainMap>(assets.store,source,
         readMapRuntimeData(readFile(preparedDataPath(assets.engineDataSource,"map-runtime-data.bin"))),104,416,PreparedTerrainMapPolicy{.deferCellTags=true,.resourceValueOverrides=true});
@@ -65,7 +81,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         bool owner=false;for(const auto& [h,name]:mission.houses)if(lower(name)==lower(d.house)){a.object.mission.owner=h;owner=true;break;}
         if(!owner)throw std::invalid_argument("Missing GI House association");
         const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
-        a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;targets_[id]={};
+        a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;targets_[id]={};sight_.emplace(id,SightState{});
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
     std::map<int,InfantryWalkBinding> bindings;
@@ -83,7 +99,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick);
-    visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,*map_,*missionWorld_,
+    visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source,rules,*map_,*missionWorld_,
         readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource));
 }
 bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
@@ -115,4 +131,17 @@ bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
 }
 bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
+void BootCampWalkWorld::composeSight(int id){
+    if(!player(id))throw std::invalid_argument("Boot Camp sight composition supports only the player GI");
+    auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);
+    TechnoSightRemovalServices removal;removal.revealArea=[this](const TechnoSightRequest& request){visibilityWorld_->revealSight(request);};
+    removeTechnoSight({sight.enabled32d,sight.ownerCountryFlag1a6,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,removal);
+    TechnoSightServices update;
+    update.type=[this]{return TechnoSightType{veteranSight_,eliteSight_,sightRange_};};
+    update.heightDivisor1324=[this]() -> const std::int32_t& {return sightHeightDivisor_;};
+    update.veteranSight5a0=[this]() -> const double& {return veteranSightMultiplier_;};
+    update.revealArea=[this](const TechnoSightRequest& request){visibilityWorld_->revealSight(request);};
+    updateTechnoSight({sight.enabled32d,sight.ownerCountryFlag1a6,actor.ground.position,actor.veterancy118,
+        sight.heightIncrease378,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,update);
+}
 }

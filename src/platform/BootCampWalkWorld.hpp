@@ -5,6 +5,7 @@
 #include "assets/PreparedInfantryWalk.hpp"
 #include "platform/BootCampMissionWorld.hpp"
 #include "platform/BootCampVisibilityWorld.hpp"
+#include "sim/TechnoSightRemoval.hpp"
 #include <set>
 namespace ra2 {
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
@@ -26,6 +27,17 @@ class BootCampWalkWorld {
     std::unique_ptr<MutableUnitMap> map_;
     std::vector<InfantryMembershipCell> cells_;
     std::map<int,InfantryWalkState> actors_;
+    struct SightState {
+        std::uint8_t enabled32d=1,ownerCountryFlag1a6=0;
+        std::int8_t heightIncrease378=0;
+        std::uint8_t active1e4=0;
+        Coord lastCoordinates1e8{};
+        std::int32_t lastRange1f4=0;
+    };
+    std::map<int,SightState> sight_;
+    std::uint8_t veteranSight_=0,eliteSight_=0;
+    std::int32_t sightRange_=0,sightHeightDivisor_=104;
+    double veteranSightMultiplier_=1.;
     std::map<int,std::size_t> definitions_;
     UnitFoundationState foundation_;
     InfantryWalkGlobals globals_;
@@ -54,5 +66,8 @@ public:
     bool move(int id,int x,int y,std::string& status);
     bool stop(int id,std::string& status);
     void step();
+    // Explicit composition seam for verification. The production arrival
+    // schedule remains unwired until its other children are recovered/bounded.
+    void composeSight(int id);
 };
 }
