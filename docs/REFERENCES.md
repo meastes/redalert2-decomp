@@ -1,11 +1,20 @@
 # Public reference workflow
 
+[Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
+follow independently inspected/executed base6EDBA0 and6B4040 plus the already
+recovered base cleanup/Tag destruction roots. Pinned YRpp TriggerClass/TagClass
+names supply hypotheses only; their YR registry layout and lifetime behavior are
+not substituted. The four physical base registries and their shared membership
+come from exact binary evidence. No public/header/generated/lifted code, table,
+dependency or application executable read was incorporated.
+
 [Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) follow
 independently inspected/executed base6ECF10,6B42E0,6B39F0,40FF90 and40CDF0 with
 actual Tag/vector dispatch tables. Pinned YRpp TagClass/TriggerClass names supply
 hypotheses only; their YR addresses and lifetime behavior are not substituted.
 No public/header/generated/lifted code, table, dependency or runtime read was
-incorporated. Trigger destruction and active-session bookkeeping remain open.
+incorporated. The later Trigger-lifetime proof closes Trigger destruction on shared
+test owners; active-session bookkeeping and production ownership remain open.
 
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) follows independently
 inspected/executed base5D3BD0 and composes already recovered base Tag paths. Public
