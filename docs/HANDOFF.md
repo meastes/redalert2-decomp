@@ -1,5 +1,47 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Infantry Walk on shared owners — 2026-10-18 UTC
+
+Actual Infantry/Foot commands and complete queued Walk Process now join the
+same GI/Walk/House/queue/timer and production map/Cell/fallback/floor owners,
+including admission, speed, head claims, Mark, crossings and arrival. No second
+simulation, actor/map copy or application executable read. Read
+[INFANTRY_WALK_WORLD_1006.md](INFANTRY_WALK_WORLD_1006.md) for scope/commands.
+**Boot Camp remains static; runtime GI walking/objectives are not delivered.**
+
+Canonical original-only `world-fresh-a2/{expected,report}.json` under
+`private/infantry-walk-20261018/` contains92 sequences /4,061 complete original
+roots (3,776 Process calls),33,860 selected stores and full RNG/floor/queue state.
+All80 ordinary journeys clear their targets; Stop and late notification cases
+retain original head/flag behavior. Bridge fixtures use coherent height/flags.
+The first incoherent fixture correctly hit an existing unsupported admission
+branch; its audit is retained. No refusal was relaxed. Startup, route provider,
+visibility/notification/recalculation/dirty/animation/atomic services remain supplied.
+
+`world-replay-{normal,sanitize,uncached}-a3.json` each have92 hits/zero misses/
+zero originals. Raw-byte output and fallback-store observer repairs reused those
+answers. Original generation succeeded before the preserved first native failure;
+receipts are not relabeled. Rebuilt membership replays retain285 sequences /501
+roots per build. Native checks cover cold binding, two distinct actors, live
+shared owners, Stop/committed head, clone isolation and entered-child refusals.
+Fourteen focused CTests per build and109 Python tests pass. No broad capability/
+SDL rerun is claimed. Local verification is not independent acceptance.
+
+Original generation15.115s; final replay drivers0.605s/2.467s/4.240s normal/
+sanitizer/uncached. Focused CTest bodies0.23s/1.02s; Python2.016s. Grouped builds
+15.05s/16.36s include the final new-target discovery failure; subsequent check
+builds1.84s/1.79s pass. Costs overlap; earlier build/manual repair/task-wall costs
+are unavailable. `world-validation.json` records identities/costs/failure scopes.
+Wrapper input guards now include existing map-data; no cache framework was added.
+Attachment retry remains completed in the prior static SDL observation receipt.
+
+Next use these owners for real E1 inputs and Boot Camp animation/drawing/ordinary
+SDL walking; recover encountered moving retarget/failed-route children. Actual
+discovery/scheduler/actions still precede the first objective. No workers, Windows
+actions, dependencies or runtime read expansion. Full-game goal remains active;
+base RA2/YR remain incomplete. Only Apple Silicon macOS is tested. Older entries
+below retain their checkpoint scopes.
+
 ## Infantry membership borrows production owners — 2026-10-18 UTC
 
 Actual Infantry Mark/map/Cell now share the existing kernels over borrowed

@@ -1,5 +1,12 @@
 # Original Boot Camp progression
 
+[Infantry Walk on shared owners](INFANTRY_WALK_WORLD_1006.md) now joins complete
+commands/Process/admission/speed/head occupation/Mark/floor on actual GI and
+production map records. Original journey and native ownership checks pass.
+This removes an integration blocker; Boot Camp remains static. Real E1 inputs,
+animation/drawing/ordinary SDL walking and discovery/scheduler/actions remain
+before the first movement objective transition.
+
 [Infantry production membership](INFANTRY_MEMBERSHIP_1006.md) now binds actual
 Mark/Next/Walk/map/Cell owners. The original Cell parents skip Infantry occupation,
 so Walk head claims remain separate. Complete Walk Process/admission/speed on

@@ -88,11 +88,13 @@ accepted winning path. No workers or new runtime executable reads.
 `--boot-camp-preview` now provides a static original content/selection checkpoint.
 Event4/33/13/47 conditions have bounded original proof; infantry walking, actual
 discovery, scheduler/actions and objective transitions remain the next joins.
-`INFANTRY_MEMBERSHIP_1006.md` records borrowed production actor/Walk/Next/Mark/
-Cell/fallback/floor owners and complete original Infantry membership. Both Cell
-parents skip Infantry eligibility/occupation; preserve Walk's separate head
-claims. Complete Walk Process/admission/speed on these owners, GI/E1 inputs,
-animation/drawing and ordinary SDL walking remain unjoined.
+`INFANTRY_WALK_WORLD_1006.md` records complete ordinary commands/queued Process/
+admission/speed/head claims/Mark/floor on the same actual GI/Walk/House/queue/
+timer and production map/Cell owners. Both Cell parents skip Infantry occupation;
+preserve Walk's separate claims. All92 original journeys and native owner/clone/
+refusal checks pass. Startup, route and named effects remain supplied. Real E1
+inputs, encountered retarget/route-failure children, animation/drawing/ordinary
+SDL walking and discovery/scheduler/actions remain before the first objective.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
