@@ -129,6 +129,10 @@ public:
     std::uintptr_t cellIdentity(Coord point){
         return reinterpret_cast<std::uintptr_t>(membership_.walkMap().coordinate(point).identity);
     }
+    MapCellInput& cellInput(TerrainCellPoint point){
+        auto view=membership_.walkMap().word(point);
+        return membership_.walkMap().attributes(view).input;
+    }
     InfantryKind6Search findKind6(std::uintptr_t cellIdentity,const CellResidentKind6State& state){
         InfantryKind6Search result;if(!state.enabled)return result;
         const int cell=membership_.cellId(reinterpret_cast<const void*>(cellIdentity));

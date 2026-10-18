@@ -71,6 +71,14 @@ actual mutable Cell target. Production walking and SDL Objective1 remain
 unchanged. Compose the chain over the actual actor/Cell/resident owners and prove
 refusal isolation before scheduling it.
 
+That owner composition is now present as the discarded preview documented in
+`BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md`. It reaches the actual Day 1
+permission helper, which returns true for the interior Cell and enters a branch
+outside this bounded child path. Live owner isolation passes in normal and
+sanitizer builds. Recover that permission-success continuation before any
+production schedule; the successful isolated permission-false tail does not
+justify runtime binding.
+
 ## Reproduce
 
 ```sh

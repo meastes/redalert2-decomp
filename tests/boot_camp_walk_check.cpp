@@ -162,6 +162,34 @@ int main(int argc,char** argv){try{
     const auto initialResidents=world.composeKind6ResidentSearch(initial);
     require(!initialResidents.resident&&initialResidents.kindQueries==1&&initialResidents.nextReads==1,
             "Initialized kind-6 search must traverse the actual player GI primary-list record");
+    {
+        BootCampWalkWorld trial(assets,mission,source,rules,art);std::string previewStatus;
+        require(trial.move(player,59,89,previewStatus),"Update-position preview requires an actual Cell order");
+        const auto before=snapshot(trial);const auto missionBefore=trial.missionWorld().state();
+        const auto visibilityBefore=trial.visibilityWorld().state();
+        const auto preview=trial.composeUpdatePositionPreview(player);
+        require(preview.permissionSuccessRefusal&&
+                preview.currentCell==reinterpret_cast<std::uintptr_t>(trial.map().table.at(89*512+57))&&
+                preview.targetCell==reinterpret_cast<std::uintptr_t>(trial.actor(player).target494)&&preview.currentCell!=preview.targetCell&&
+                preview.missionQueries==11&&preview.parentCellQueries==3&&preview.cellValueQueries==1&&
+                preview.residentSearches==3&&preview.kindQueries==2&&preview.nextReads==2&&
+                preview.kind2Queries==2&&preview.kind1Queries==2&&preview.targetKindQueries==1&&preview.targetCoordinateQueries==1&&
+                preview.locomotorQueries==1&&preview.sightMissionCalls==1&&preview.sightRemoveCalls==1&&
+                preview.sightAddCalls==1&&preview.sightPostCalls==1&&preview.alternateQueries==1&&
+                preview.effectCellPointQueries==2&&preview.effectCellQueries==1&&preview.permissionQueries==1&&
+                preview.scratchStores==1&&!preview.positionChildCalls&&!preview.mapAssociationCalls&&!preview.dirtyCalls,
+                "Actual Boot Camp update-position permission-success preview differs");
+        require(snapshot(trial)==before,"Discarded update-position preview changed live Walk owners");
+        const auto missionAfter=trial.missionWorld().state();const auto visibilityAfter=trial.visibilityWorld().state();
+        require(missionAfter.textRequests==missionBefore.textRequests&&missionAfter.deferred==missionBefore.deferred&&
+                visibilityAfter.revealAreas==visibilityBefore.revealAreas&&visibilityAfter.maskCalls==visibilityBefore.maskCalls,
+                "Discarded update-position preview changed mission/visibility owners");
+        bool nonplayerRefused=false;for(const auto& [id,actor]:trial.actors())if(id!=player){
+            const auto refusalBefore=snapshot(trial);try{(void)trial.composeUpdatePositionPreview(id);}catch(const std::invalid_argument&){nonplayerRefused=true;}
+            require(snapshot(trial)==refusalBefore,"Nonplayer update-position refusal changed live owners");break;
+        }
+        require(nonplayerRefused,"Nonplayer update-position preview must refuse");
+    }
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);
         require(trial.move(player,57+dx*2,89+dy*2,status),"Every two-Cell starting direction must be usable");++acceptedRoutes;
