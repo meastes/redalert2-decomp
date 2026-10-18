@@ -72,8 +72,13 @@ interleaved complete drawings, actual child counts, balanced interface reference
 the resident's recorded selected destination, target-bearing middle draws and
 exact subsequent XYZ arrival. All declared and transitive Python oracle/verifier
 sources, native sources, supplied inputs, runner, receipt and expectation hashes
-remain guarded. Strict same-source replay executes the current native runner;
-only immutable original expectations are reused. No new cache protocol is added.
+remain guarded. Strict same-source replay retains its current-source checks.
+The driver also supports the existing opt-in
+[whole-original-generation protocol](ORIGINAL_RESULT_REUSE.md): eligible
+native-only changes reuse original expectations while always executing the
+current runner and full comparison. Its original generator does not run a native
+input producer. The retained fixture contributes authored commands only and its
+complete hash remains guarded. No historical origin is imported or relabeled.
 
 ## Reproduction
 
@@ -96,6 +101,7 @@ build/tools-env/bin/ctest --test-dir build/owned-terrain-runtime --output-on-fai
   tests/compare_owned_scatter_world.py \
   --exe private/official-1006-probe/game.exe \
   --native build/owned-terrain-runtime/owned-terrain-runtime-vectors \
+  --original-cache private/original-results \
   --output private/scatter-pair-next
 
 # Reuse accepted originals, while always executing current native code.
@@ -106,8 +112,8 @@ build/tools-env/bin/ctest --test-dir build/owned-terrain-runtime --output-on-fai
   tests/compare_owned_scatter_world.py \
   --exe private/official-1006-probe/game.exe \
   --native build/owned-terrain-runtime/owned-terrain-runtime-vectors \
-  --expectations private/scatter-pair-20261017-a7/expected.json \
-  --report private/scatter-pair-replay-next.json
+  --original-cache private/original-results --original-cache-require-hit \
+  --output private/scatter-pair-replay-next
 # Sanitizer: build/owned-terrain-runtime-sanitize/owned-terrain-runtime-vectors.
 # Add --uncached before the driver for an inspection-only control.
 ```

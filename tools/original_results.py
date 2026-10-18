@@ -24,7 +24,7 @@ SUPPORTED = frozenset(('compare_ground_drive_stores', 'compare_moving_unit_world
     'compare_shared_ground_world', 'compare_owned_unit_world',
     'compare_owned_unit_processes', 'compare_owned_command_world',
     'compare_owned_advance_world', 'compare_owned_advance_runtime',
-    'compare_borrowed_process_scatter'))
+    'compare_borrowed_process_scatter', 'compare_owned_scatter_world'))
 # Reviewed comparison-only runner. Neither the generator nor its input producer
 # reads this binary. Preserve it in current identities and during-run guards.
 COMPARISON_ONLY = {'compare_borrowed_process_scatter':
