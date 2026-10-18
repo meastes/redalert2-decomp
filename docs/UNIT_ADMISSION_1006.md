@@ -1,5 +1,11 @@
 # Ordinary Unit admission and actual terrain/resident decisions
 
+The separate [overlay admission entry](OVERLAY_UNIT_ADMISSION_1006.md) now extends
+the same kernel with actual wall/House/weapon decisions:473 scenarios /481 complete
+original roots and normal/sanitizer replays. Existing ordinary/runtime bindings
+retain their overlay-free scope. Candidate preparation, later effects and runtime
+overlay traversal remain unjoined; admission success is not crushing.
+
 The later [stationary Unit/Process proof](GROUND_DRIVE_RESIDENT_PROCESS_1006.md)
 executes actual resident admission6 through both ordinary Process callers. The
 new entry is unwired; production shared resident membership/drawing remain open.

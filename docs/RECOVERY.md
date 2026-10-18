@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Overlay Unit admission](OVERLAY_UNIT_ADMISSION_1006.md) now compares473 scenarios
+/481 complete original roots, with actual registry/House/weapon decisions and
+normal/sanitizer current-native replays. It extends the existing kernel through
+borrowed fields without enabling production overlay traversal. Candidate byte,
+later movement/destruction and Process/runtime integration remain open.
+
 [Preparation neighbor observations](PREPARATION_NEIGHBOR_1006.md) identify the
 former tick847 refusal as a noncrushable neighbor query beyond the destination.
 The restricted bind now passes alternate-timing actual SDL arrival and a positive

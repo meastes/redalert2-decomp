@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Overlay admission](OVERLAY_UNIT_ADMISSION_1006.md) extends the single Unit
+admission kernel with optional borrowed Cell/type/House/warhead fields. Complete
+original-root and native replay evidence covers wall/Crusher/weapon decisions;
+ordinary production bindings keep their null default and traversal guards.
+Candidate preparation and later movement/destruction effects remain next.
+
 [Ordinary preparation neighbors](PREPARATION_NEIGHBOR_1006.md) now distinguish
 look-ahead validation from traversed Cell validation on the same actual map.
 Noncrushable overlays beyond the destination no longer refuse the200-tick SDL

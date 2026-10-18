@@ -1,5 +1,55 @@
 # Handoff — bounded two-tank displacement
 
+## Complete Unit overlay admission dependency — 2026-10-18 UTC
+
+The separate `overlayUnitAdmission` entry now executes actual overlay/House/wall/
+Crusher/weapon/armor/alliance decisions through the existing single admission
+kernel. Services borrow stable fields; no duplicate algorithm or production
+binding is added. Existing ordinary/runtime defaults and all overlay traversal
+guards remain. This is an internal dependency toward a playable overlay
+interaction, not crushing or a new SDL capability. Read
+[OVERLAY_UNIT_ADMISSION_1006.md](OVERLAY_UNIT_ADMISSION_1006.md) for recovered
+addresses, supplied fields, exact commands and limits.
+
+**473 scenarios /481 complete original Unit roots** match current native query/
+selected-store events and outputs. Required branches and returns0/4/5/6/7 execute.
+Normal and ASan/UBSan replays retain source/binary/input/receipt identities and
+execute current C++ with zero original execution. Tests cover raw flags/control
+bytes, warhead/armor decisions, owner-index wrapping, later resident/speed priority,
+absent overlays, skipped overlay queries and repeated shared fallback. Native
+guards also check live owner changes and entered missing-service refusals. Initial
+records/associations and the prior ordinary unpromoted/stationary profile remain
+supplied. This is not exhaustive original field/store ordering or Process evidence.
+
+Both rebuilt production encounter runners retain **139 results /256 original
+Process roots /6 complete draws**, with require-hit reuse of key
+`9fc6378d845762e6b91a53776b832d5f5e01356d1f3cd68882a99fe12c74f945`.
+Their current native comparisons execute; historical original provenance is not
+relabeled. No unchanged original matrix or closed finalizer reruns. The rebuilt
+arm64 app, **68 root CTests,1,198 Python tests and both dedicated normal/sanitizer
+runtime checks pass**. No SDL rerun is needed or claimed for this unwired entry;
+the delivered positive-neighbor baseline below retains its recorded scope. Local
+verification is not independent acceptance or whole-frame fidelity.
+
+Evidence: `private/overlay-entry-20261018/`, including `fresh-a3/`, strict replay/
+encounter receipts and audits, logs, inspection and `validation.json`. Earlier
+`fresh-a1/` retains its narrower387-call proof at its own identities. The a2 proof
+retains the same473 streams before a final driver whitespace/source refresh.
+Measured CLI costs: fresh2.04s (1.189s original generation); strict normal/sanitizer
+replay0.32s/2.05s; encounter hits13.21s/6.29s; app build26.77s; focused builds10.11s/11.01s;
+dedicated builds14.97s/13.94s and checks13.65s/78.71s; Python24.33s;
+`./test.command`1.02s. Some overlapped; no additive/project-wide speed claim.
+Manual repair and total task wall were not separately measured.
+
+Try `./build.command`, `./test.command`, `./run.command --owned-demo` or
+`build/native/unit-admission-vectors --overlay-guards`. Next recover actual
+preparation candidate-crush and later curve64/actor59F/velocity/destruction effects
+and bind an overlay interaction to production owners before enabling traversal.
+Commands still predict zero future ticks. Direct routing, controls, startup and
+scheduling remain supplied. Base RA2/YR and the full-game goal stay incomplete.
+Only Apple Silicon macOS is tested. No workers, Windows actions/transfers,
+downloads, system changes, external code/dependencies or runtime reads were added.
+
 ## Positive Crushable neighbor during ordinary movement — 2026-10-18 UTC
 
 Normal `--owned-demo` now handles a valid positive Crushable overlay beside a
