@@ -21,14 +21,34 @@ void preparationEncounter(const GameAssets& assets){
     auto& w=rt->world();
     Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(1).state.movement.actor.position);
     const auto stage=[&](int id,int x,int y){
+        const int start=rt->tick();
         rt->select(id);const auto result=rt->move(x,y);
         require(result&&result->status==OwnedUnitMoveStatus::accepted,"Preparation staging command refused");
         int n=0;try{while(rt->moving(id)&&++n<=1024)rt->step();}
         catch(...){std::cerr<<"preparation staging fault actor "<<id<<" target "<<x<<','<<y<<" tick "<<rt->tick()<<'\n';throw;}
         require(n<=1024&&!rt->moving(id),"Preparation staging failed to settle");
+        std::cout<<"Preparation stage actor "<<id<<" -> "<<x<<','<<y<<": "<<rt->tick()-start<<" ticks; tick "<<rt->tick()<<'\n';
     };
     stage(1,94,101);stage(0,91,101);stage(0,91,104);stage(1,93,104);
     draw(view,*rt);
+    rt->select(0);
+    const auto refusedState=owned_check::snapshot(w);const auto refusedPixels=view.pixels;const int refusedTick=rt->tick();
+    int refusals=0;
+    for(const auto [x,y]:{std::pair{-1,104},std::pair{500,500}}){
+        const auto result=rt->move(x,y);
+        require(result&&result->status!=OwnedUnitMoveStatus::accepted&&rt->tick()==refusedTick&&
+            owned_check::snapshot(w)==refusedState&&view.pixels==refusedPixels,
+            "Scatter command-domain refusal changed source owners/time/warm pixels");++refusals;
+    }
+    bool masked=false;
+    for(int y=99;y<=109&&!masked;++y)for(int x=87;x<=98&&!masked;++x){
+        if(!assets.preparedTerrain->find(x,y)||terrainCommandCell(assets,x,y))continue;
+        const auto result=rt->move(x,y);
+        require(result&&result->status!=OwnedUnitMoveStatus::accepted&&rt->tick()==refusedTick&&
+            owned_check::snapshot(w)==refusedState&&view.pixels==refusedPixels,
+            "Scatter command accepted a masked Cell or changed refused state");masked=true;++refusals;
+    }
+    require(masked&&refusals==3,"Scatter command refusal coverage missing");
     const auto resident=w.actor(1).state.movement.actor.position;
     rt->select(0);const auto order=rt->move(94,104);
     require(order&&order->status==OwnedUnitMoveStatus::accepted&&order->ticks==0,
@@ -42,6 +62,8 @@ void preparationEncounter(const GameAssets& assets){
         rt->step(calls,[&](int actor,bool){
             if(actor!=0||!w.pendingScatterRoute(1))return;
             destination=w.actor(1).state.destination;
+            require(w.actor(1).wait.remaining==8&&w.actor(1).state.retryRemaining==0,
+                "Scatter factory lost separate original-backed wait/retry timer inputs");
             draw(view,*rt); // Draw during the target-bearing dispatch, before routing.
             require(view.ownedDraws[1].target494,"Resident target was not passed to the surface consumer");
             const auto before=owned_check::snapshot(w);const auto pixels=view.pixels;

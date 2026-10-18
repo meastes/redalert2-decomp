@@ -109,6 +109,8 @@ inline std::unique_ptr<OwnedTerrainRuntime> ownedTerrainRuntime(const GameAssets
         auto scatter=std::make_shared<OwnedUnitScatterInputs>();
         scatter->permission=mapPermissionShape({0,0,prepared->width,prepared->height},{0,0,prepared->width,prepared->height});
         scatter->dimension1=prepared->height;scatter->layerHeight=prepared->levelHeight;scatter->routeMask=allowed;
+        // Explicit supplied timer input, matching the original-backed encounter.
+        scatter->destinationDelay=inputs.waitDuration;
         for(unsigned land=0;land<12;++land){
             for(unsigned speed=0;speed<8;++speed)scatter->landSpeedBits[land*9+speed]=std::bit_cast<std::uint32_t>(prepared->land[land].speed[speed]);
             // Buildable occupies the ninth dword's low byte; retained upper

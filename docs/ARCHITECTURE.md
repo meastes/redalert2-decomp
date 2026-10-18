@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now adopts the existing
+ordinary Scatter/Advance6 profile in normal `--owned-demo` and reset. Actual
+input/drawing acceptance covers resident movement/arrival, vacated-Cell entry and
+curved self-Scatter on the production owners. The factory supplies wait delay8;
+the optional factory argument remains guarded. Earlier ordinary smoke keeps its
+own profile. Other timings can still enter a refused terrain child; the current
+note records the failed control and next recovery. Original evidence remains
+bounded and distinct from SDL/UI/frame fidelity. Earlier gate descriptions below
+retain their checkpoint scopes.
+
 [Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
 now compares a complete scheduled Process0/Process1 encounter against the actual
 production diagnostic owners, with original-selected destination, exact arrival

@@ -1,5 +1,15 @@
 # Red Alert 2 native reconstruction
 
+[Two-tank resident displacement](docs/OWNED_SCATTER_SDL_1006.md) now works in
+`./run.command --owned-demo`: either Rhino is commandable, and recovered Scatter/
+nearby decisions can move the other tank aside. The bounded SDL check covers
+actual arrival, vacated-Cell entry and later independent commands. Direct routes,
+controls and scheduling remain supplied; some timings still enter unsupported
+terrain and stop the prototype. Build with `./build.command`; reproduce with
+`./run.command --owned-scatter-smoke-test private/try-scatter-sdl`.
+Current evidence and limitations are in [HANDOFF](docs/HANDOFF.md).
+Earlier unwired/guarded entries below describe their checkpoint scopes.
+
 [Admission over actual prepared owners](docs/BORROWED_UNIT_ADMISSION_1006.md)
 now shares one recovered policy with the legacy APIs and observes live mission,
 list, occupation, terrain, Drive and target records without refresh copies.

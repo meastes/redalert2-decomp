@@ -70,11 +70,13 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
-Delivery target: a bounded two-tank occupied-area encounter. One tank enters the
-other's area; original Scatter/nearby decisions cause actual movement; both keep
-independent commands/state and complete drawing through ordinary SDL controls.
-Current playable runtime has two commandable Rhinos using ordinary Advance0/2/7;
-Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
+The bounded two-tank occupied-area encounter now passes ordinary SDL input and
+drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
+vacated-Cell entry and independent later commands. Normal `--owned-demo` explicitly
+adopts ordinary Scatter/Advance0/2/6/7; the optional factory argument remains
+guarded and the ordinary smoke keeps its prior profile. See HANDOFF and
+`OWNED_SCATTER_SDL_1006.md` for current receipts, supplied boundaries and limits.
+Other timings still enter a refused terrain child; this is not general completion.
 
 - Integrate one complete interaction against the actual mutable unit/map owners
   used by the application. Reuse the recovered kernels and borrowed-owner work;
@@ -87,13 +89,15 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
   128 actual Process calls per original actor, exact resident arrival and six
   interleaved complete draws on the production diagnostic owners. Earlier actor0
   proofs retain their scopes. Process event prefixes are not a complete ordered
-  store comparison. Actual ordinary SDL displacement acceptance remains next.
+  store comparison. `OWNED_SCATTER_SDL_1006.md` now records bounded ordinary SDL
+  displacement and self-Scatter acceptance. Preserve both evidence scopes.
 - Production admission now borrows actual owners. Diagnostic preparation also
   binds a synchronous bounded route provider and separate actor53C counters;
   clones rebind callbacks/targets and retain counter ownership. Native resident
   displacement passes; see `OWNED_PREPARATION_RUNTIME_1006.md`. Preserve the one
-  positive route response per Process, supplied zero close threshold and normal
-  SDL Scatter/6 guard until actual SDL interaction acceptance. Routing,
+  positive route response per Process, supplied zero close threshold and explicit
+  destination delay8 (wait558, cleared retry530). Normal SDL now adopts Scatter
+  after actual interaction acceptance; low-level defaults remain guarded. Routing,
   the response budget, thresholds and scheduling remain supplied policies.
 - Owned drawing borrows the actual actor494 field. The original fixture must
   preserve targets before its supplied bindings as well as during the call;
@@ -110,3 +114,8 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
   while integrating. Do not silently invent original command semantics or remove
   guards without replacing their protection. Full-journey preview acceptance is
   superseded; fidelity/private-data/single-owner/honest-scope boundaries remain.
+- Next inspect the exact live terrain query refused by the200-tick staging
+  control in `private/owned-scatter-sdl-20261018/candidate-a1/`, then recover the
+  needed child/profile with original evidence. Do not alter nearby/frame ordering,
+  redirect the selected destination or relax terrain guards to avoid it. The
+  supported SDL scenario's measured staging is not a general arrival guarantee.
