@@ -52,7 +52,7 @@ int main(int argc,char** argv){try{
     const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
-        BootCampMissionWorld trial(missing,source,rules,frame);trial.actionEffects([](const MissionActionDefinition&){return std::uint8_t(0);});
+        BootCampMissionWorld trial(missing,source,rules,frame);
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
@@ -63,27 +63,8 @@ int main(int argc,char** argv){try{
                 "First objective mission owners differ");
         require(initialMission.registryCounts==std::array<std::int32_t,4>{5,6,6,1},"First objective shared registries differ");
         require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
-        bool refusedEffects=false;try{(void)trial.missionWorld().discoverStructure(1019675);}
-        catch(const std::invalid_argument& e){refusedEffects=std::string(e.what()).find("action effects")!=std::string::npos;}
-        const auto refusedState=trial.missionWorld().state();
-        require(refusedEffects&&refusedState.taggedStructures==2&&refusedState.textRequests==0&&refusedState.allyCalls==0&&
-                refusedState.soundRequests==0&&refusedState.speechRequests==0,
-                "Missing action effects must refuse before mission or recovered-request mutation");
-        require(refusedState.createTeamRequests==0&&refusedState.teamCreationDepth==0,
-                "Missing action effects must preserve the Create Team owner");
-        std::vector<int> actions;bool textPrecededEffects=false,revealFollowedTeam=false;
-        trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){
-            if(actions.empty())textPrecededEffects=trial.missionWorld().state().textRequests==1;
-            if(action.kind==17) {
-                const auto state=trial.missionWorld().state();
-                revealFollowedTeam=state.createTeamRequests==1&&state.teamCreationDepth==0&&state.soundRequests==0;
-            }
-            actions.push_back(action.kind);return std::uint8_t(0);
-        });
         require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
         const auto queued=trial.missionWorld().state();
-        require(actions==std::vector<int>({17})&&textPrecededEffects&&revealFollowedTeam,
-                "Recovered text/audio/ally/control actions must bypass supplied effects in original order");
         require(queued.textRequests==1&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
                 queued.suppliedTextColor==1&&queued.textStyle==0x4046&&queued.textDuration==539,
                 "Objective1 text request differs from recovered action11 orchestration");
@@ -99,6 +80,10 @@ int main(int argc,char** argv){try{
         require(queued.createTeamRequests==1&&queued.createTeamId=="0B197B7C"&&queued.createTeamArgument==0&&
                 queued.createTeamDepthAtCall==1&&queued.teamCreationDepth==0,
                 "Objective1 Create Team request differs from recovered action4 orchestration");
+        require(queued.revealRequests==1&&queued.revealWaypoint==6&&queued.revealHouse==6&&queued.revealObject==1019675&&
+                queued.revealTrigger&&queued.revealPackedCell==0x7fff7fffu&&queued.revealCreateTeamRequestsAtCall==1&&
+                queued.revealSoundRequestsAtCall==0,
+                "Objective1 Reveal Around Waypoint request differs from recovered action17 orchestration");
         require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
                 "Discovery must queue destroyed Trigger then detached Tag");
         require(queued.registryCounts==std::array<std::int32_t,4>{5,5,5,1},"Expiration must preserve live controlled Triggers");

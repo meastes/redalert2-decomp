@@ -73,7 +73,7 @@ The production owner does not yet execute `4E5660` behavior. It does not alter
 alliance masks or feed diplomacy into movement, targeting, combat, threat or UI.
 This preserves the verified parent order without substituting a partial child for
 the original side effects. Action37 no longer reaches the diagnostic callback.
-The later Create Team recovery leaves only kind17 Reveal Around Waypoint supplied.
+The later action17 parent recovery leaves its reveal child supplied.
 
 No runtime producer calls discovery, so ordinary play remains GI walking, Stop
 and pause. Next recover another encountered effect and the genuine discovery

@@ -5,7 +5,6 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <functional>
 #include <memory>
 #include <string>
 
@@ -49,8 +48,14 @@ public:
         std::string createTeamId;
         std::int32_t createTeamArgument=-1;
         std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
+        // Action17 parent forwarding is recovered. Waypoint interpretation and
+        // reveal/map changes remain supplied by child6B0670.
+        std::size_t revealRequests=0;
+        std::size_t revealCreateTeamRequestsAtCall=0,revealSoundRequestsAtCall=0;
+        std::int32_t revealWaypoint=-1,revealHouse=-1,revealObject=-1;
+        bool revealTrigger=false;
+        std::uint32_t revealPackedCell=0;
     };
-    using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
@@ -59,7 +64,6 @@ public:
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;
-    void actionEffects(ActionEffects);
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;

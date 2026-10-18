@@ -71,7 +71,7 @@ selector-to-color token1 and key-passthrough localization are explicit supplied
 startup/presentation inputs.
 
 Action11 no longer reaches the diagnostic action callback. The later Create Team
-recovery leaves kind17 Reveal Around Waypoint supplied. The
+recovery now includes action17 parent forwarding; its reveal child remains supplied. The
 owner still refuses before mutation when that
 remaining-effect service is absent. No runtime producer calls discovery, and SDL does not
 draw the request, so ordinary play remains GI walking/Stop/pause without visible

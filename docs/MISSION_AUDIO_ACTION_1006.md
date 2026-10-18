@@ -73,7 +73,7 @@ supplied startup boundary, not a recovered loader.
 `BootCampMissionWorld` runs both indexes through the recovered parents and
 records their exact child requests. The child callbacks do not play sound or
 speech. Action19 and action21 no longer reach the diagnostic effect callback.
-The later Create Team recovery leaves only kind17 Reveal Around Waypoint supplied. The
+The later action17 parent recovery leaves its reveal child supplied. The
 owner still refuses before mutation without that remaining-effects service.
 
 No runtime producer calls discovery and no audio service consumes these requests,

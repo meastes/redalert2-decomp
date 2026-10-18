@@ -1,5 +1,22 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp action17 Reveal Around Waypoint parent — 2026-10-18 UTC
+
+Complete action17 dispatcher orchestration now preserves the inherited object
+byte7D filter, four forwarded arguments and the child result low byte. Read
+[MISSION_REVEAL_ACTION_1006.md](MISSION_REVEAL_ACTION_1006.md). The actual
+Objective1 record now produces one supplied child request for waypoint token6
+with the real bounded owner identities and packed fallback Cell. Child6B0670 and
+all visibility/map/redraw effects remain supplied; no terrain is revealed.
+
+Guarded fresh evidence contains9 complete calls; final normal/sanitizer/uncached
+replays each retain9 hits/zero misses. Production normal/sanitizer checks pass.
+All ten Objective1 action parents are now represented without a diagnostic
+effects callback. Genuine discovery production/scheduling, Create Team/reveal/
+text/audio child effects, timer firing and objective UI remain before ordinary
+SDL Objective1 progress. No workers, Windows actions or runtime executable-read
+expansion.
+
 ## Boot Camp action4 Create Team — 2026-10-18 UTC
 
 Complete action4 dispatcher orchestration now preserves both wrapping shared-
