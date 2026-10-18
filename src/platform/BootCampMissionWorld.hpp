@@ -30,6 +30,12 @@ public:
         std::string textKey;
         std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
         std::uint32_t textDuration=0;
+        // Action37 parent order is recovered. Value13-to-player-House lookup and
+        // the final House child effects remain supplied in this bounded owner.
+        std::size_t allyCalls=0;
+        std::int32_t allyValue=-1;
+        std::array<std::int32_t,2> allyFrom{{-1,-1}},allyTo{{-1,-1}};
+        std::array<std::uint8_t,2> allyAnnounce{};
     };
     using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:

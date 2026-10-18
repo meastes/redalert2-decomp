@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
+#include "sim/MissionAllyAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
 #include "sim/MissionTriggerControl.hpp"
@@ -124,6 +125,10 @@ struct BootCampMissionWorld::Impl {
     std::string textKey;
     std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
     std::uint32_t textDuration=0;
+    std::size_t allyCalls=0;
+    std::int32_t allyValue=-1;
+    std::array<std::int32_t,2> allyFrom{{-1,-1}},allyTo{{-1,-1}};
+    std::array<std::uint8_t,2> allyAnnounce{};
 
     std::int32_t deferredCapacity=8,deferredCount=0,deferredGrowth=2;std::uint8_t deferredOwns=1;
     std::array<const void*,8> deferredBacking{};std::span<const void*> deferredSlots{deferredBacking};
@@ -180,7 +185,7 @@ struct BootCampMissionWorld::Impl {
         tag.first=&trigger->view;
         trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
         trigger->services.resetPadding=[] {throw std::invalid_argument("Objective discovery does not reset a timer");return 0;};
-        trigger->services.executeAction=[this](MissionTriggerAction& action,const void*,const void*,MissionTriggerState&,std::uint32_t&){
+        trigger->services.executeAction=[this](MissionTriggerAction& action,const void* actionHouse,const void*,MissionTriggerState&,std::uint32_t&){
             for(const auto& owner:actions)if(&owner->view==&action) {
                 const auto& definition=owner->definition;
                 if(definition.kind==11) {
@@ -199,6 +204,24 @@ struct BootCampMissionWorld::Impl {
                         textStyle=request.style;textDuration=request.duration;
                     };
                     return std::uint8_t(executeMissionTextAction(definition.arguments[0],alternateTextColor,messageDelay,text));
+                }
+                if(definition.kind==37) {
+                    if(definition.mode!=0||definition.arguments!=std::array<std::string,6>{"13","0","0","0","0","A"})
+                        throw std::invalid_argument("Unsupported Boot Camp Make Ally action");
+                    const auto houseId=[this](const void* identity){
+                        for(const auto& [id,house]:houses)if(identity==&house)return id;
+                        throw std::invalid_argument("Foreign Boot Camp Make Ally House");
+                    };
+                    MissionAllyServices ally;
+                    ally.resolveHouse=[this](std::int32_t value)->const void*{
+                        if(value!=13)throw std::invalid_argument("Unsupported Boot Camp Make Ally lookup");
+                        allyValue=value;return &houses.at(currentHouse);
+                    };
+                    ally.makeAlly=[this,houseId](const void* from,const void* to,std::uint8_t announce){
+                        if(allyCalls>=allyFrom.size())throw std::invalid_argument("Unexpected Boot Camp Make Ally call");
+                        allyFrom[allyCalls]=houseId(from);allyTo[allyCalls]=houseId(to);allyAnnounce[allyCalls]=announce;++allyCalls;
+                    };
+                    return std::uint8_t(executeMissionAllyAction(integer(definition.arguments[0]),actionHouse,ally));
                 }
                 if(definition.kind==53||definition.kind==54) {
                     if(definition.mode!=2)throw std::invalid_argument("Unsupported Boot Camp Trigger control mode");
@@ -313,6 +336,8 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     }
     out.textRequests=impl_->textRequests;out.textKey=impl_->textKey;out.textColorSelector=impl_->textColorSelector;
     out.suppliedTextColor=impl_->suppliedTextColor;out.textStyle=impl_->textStyle;out.textDuration=impl_->textDuration;
+    out.allyCalls=impl_->allyCalls;out.allyValue=impl_->allyValue;out.allyFrom=impl_->allyFrom;
+    out.allyTo=impl_->allyTo;out.allyAnnounce=impl_->allyAnnounce;
     return out;
 }
 }

@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp action37 Make Ally — 2026-10-18 UTC
+
+Complete action37 dispatcher orchestration now preserves the value `-1` bypass,
+signed House lookup, mutual current/resolved call order and announce0 arguments.
+Read [MISSION_ALLY_ACTION_1006.md](MISSION_ALLY_ACTION_1006.md). The actual
+Objective1 value13 now records Other2-to-player then player-to-Other2 requests
+before action21. Value13 association and the large House alliance child remain
+supplied; no alliance mask, targeting, combat, threat, UI or movement behavior is
+claimed. **The request has no player-visible effect and runtime discovery remains
+unjoined.**
+
+Original-only `private/boot-camp-20261018/ally-action-fresh-a2/` contains54
+complete dispatcher calls,45 lookups,90 ordered child calls and9 bypasses.
+Expectation SHA256 is `8e33f830cb28cc9ad5cf35b0a8e1879b9e685f6b4b9d00928a61ef4f5c8afb1c`.
+Normal/sanitizer/uncached replays each retain54 hits/zero misses. Production
+normal/sanitizer checks preserve request order and missing-effects isolation.
+All93 normal CTests,13 mission CTests in each build and30 mission Python guards
+pass; the SDL application builds. SDL smoke was not rerun because runtime
+discovery remains absent. Exact final identities are in ignored
+`ally-action-validation.json`.
+Next recover another of four remaining effects plus genuine discovery production
+and scheduling. No workers, Windows actions or runtime executable-read expansion.
+
 ## Boot Camp action11 Text Trigger — 2026-10-18 UTC
 
 Complete action11 dispatcher orchestration now preserves the unconditional color
@@ -16,13 +39,13 @@ Original-only `private/boot-camp-20261018/text-action-fresh-a3/` contains288
 complete dispatcher calls,216 FTOL/localize/display paths and72 empty-key paths.
 Expectation SHA256 is `878b8fb52bc903e51004002e3d6c030a91c113589a5f83aff0d908de92f68ae8`.
 Normal/sanitizer/uncached replays each retain288 hits/zero misses. Production
-normal/sanitizer checks verify action11 precedes the five remaining supplied
-effects and missing effects refuse before message/mission mutation. The sandbox
+normal/sanitizer checks verify action11 precedes action4 and all later effects;
+missing remaining effects refuse before message/mission mutation. The sandbox
 SIGILL and trace-order repair audits are preserved. All92 normal CTests,12 mission
 CTest cases in each build and27 mission Python guards pass; the SDL application
 builds. No SDL smoke was rerun because the request is not in the player flow.
-Next recover another actual
-effect plus genuine discovery production/scheduling toward visible Objective1
+The newer action37 entry leaves four remaining effects. Recover another plus
+genuine discovery production/scheduling toward visible Objective1
 progress. No workers, Windows actions or runtime executable-read expansion.
 
 ## Boot Camp Trigger enable/disable actions — 2026-10-18 UTC
@@ -33,7 +56,7 @@ stores. Read [MISSION_TRIGGER_CONTROL_1006.md](MISSION_TRIGGER_CONTROL_1006.md).
 The production mission owner adds actual targets0922D5DC/0922D40C/08FABE0C/
 09CA94AC to the shared registries and dispatches those four encountered actions
 without the supplied effect callback. At frame0 Objective1 leaves enabled bytes
-0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other five effects,
+0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other four effects,
 timer scheduling and objective UI remain unjoined; player-visible behavior is
 still GI walking/Stop/pause.**
 
@@ -70,7 +93,7 @@ new original execution was needed for this internal owner composition. Exact
 kernel fidelity continues to rest on the existing original/replay receipts; this
 join is current-native integration, not independent acceptance.
 
-The newer action11 entry above leaves five remaining effects. Recover one and the
+The newer action37 entry above leaves four remaining effects. Recover one and the
 actual
 discovery producer/schedule, then accept Objective1 through ordinary SDL movement.
 Do not substitute arrival or the diagnostic no-effect callback. No workers,

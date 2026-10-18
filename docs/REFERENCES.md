@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Mission Make Ally](MISSION_ALLY_ACTION_1006.md) follows independently inspected
+and executed base6ADAE0/6AE382 with the exact dispatch table. Pinned YRpp names
+`MakeTwoHousesAlly` and `HouseClass::MakeAlly` are navigation hypotheses only;
+YR addresses/behavior are not substituted and no unlicensed header/code is
+incorporated. The branch operands, order and arguments come from the supplied
+base binary; the actual value comes from the user-supplied mission. No new table,
+dependency or application runtime executable read was added.
+
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) follows independently
 inspected/executed base6ADAE0,6AE2FF,77F110 and the exact dispatch table. Public
 action names are a naming hypothesis only. The branch order, x87 conversion,

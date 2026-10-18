@@ -106,8 +106,16 @@ Preserve nonzero permission-byte truth, out-of-range difficulty bypass, null/no-
 match success, live count/backing rereads and enabled-before-timer stores. The
 production difficulty0, timer scratch0, country/House association and initial
 disabled state are supplied startup boundaries. Missing target owners must refuse.
-Ordinary discovery, five other effects, timer scheduling/firing and objective UI
+Ordinary discovery, four other effects, timer scheduling/firing and objective UI
 still precede a playable transition. No workers or runtime executable-read expansion.
+
+Read `docs/MISSION_ALLY_ACTION_1006.md`. Complete action37 preserves signed
+value `-1` bypass, House lookup, current-to-resolved then resolved-to-current calls
+and announce0 arguments. The actual Objective1 value13 records Other2/player
+requests before speech. Value13 association and complete House MakeAlly mutation
+remain supplied; do not claim alliance masks, diplomacy, targeting, combat,
+threat, UI or movement effects. Four other effects and genuine discovery
+scheduling remain before Objective1. No workers or runtime-read expansion.
 
 Read `docs/MISSION_TEXT_ACTION_1006.md`. Complete action11 preserves the color
 child even for an empty key and, for nonempty keys, the exact rules-delay load,
@@ -116,7 +124,7 @@ seven-argument message insertion order. The actual Objective1 request is now
 owned before action4; `.6` yields539. Color-table value, localization payload,
 scenario color startup and final SDL/UI drawing remain supplied. Do not relabel
 the authored CSF reader as recovered localization or call the request visible.
-Five other effects and genuine discovery scheduling remain before Objective1.
+Four other effects and genuine discovery scheduling remain before Objective1.
 No workers or runtime executable-read expansion.
 
 Read `docs/MISSION_TRIGGER_1006.md` before changing mission trigger callers.
@@ -166,8 +174,8 @@ scheduling/actions and runtime are unchanged.
 Read `docs/BOOT_CAMP_MISSION_WORLD_1006.md` before changing the application
 mission owner. `BootCampWalkWorld` now owns actual Tag043BD15C, Trigger043B011C
 and structures1019675/1019676 with four physical lifetime registries and the two
-shared owners. The current native composition uses recovered action11/53/54 plus
-a diagnostic no-effect callback for the five remaining effects to verify
+shared owners. The current native composition uses recovered action11/37/53/54
+plus a diagnostic no-effect callback for the four remaining effects to verify
 discovery, action traversal and complete cleanup. Production
 discovery refuses before mutation without recovered action effects, and no runtime
 producer calls it. Preserve that gate; do not turn arrival or diagnostic callbacks
