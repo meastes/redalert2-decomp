@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) adds the
+exact SDL-free argument-2 interior suffix below update-position500AA0. It orders
+mission transition, sight removal, sight addition and the post-sight map call,
+including four zero arguments and wrapping `lastSightRange + 3`. The complete
+parent and dispatched children remain separate; runtime walking is unchanged.
+
 [Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md) adds
 one application owner for the actual map's visibility Cells, shared fallback,
 exact private mask table and two Objective1 structure residents. A focused call

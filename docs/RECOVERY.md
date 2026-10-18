@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) matches64
+fresh executions of exact interior base501B69..501BCF. Normal, sanitizer and
+uncached replays retain64 hits and zero misses. The proof preserves `+1D4`,
+`+41C`, `+418`, `54A550` order, all-zero sight arguments and wrapping last-range
+plus3. The complete500AA0 parent and dispatched children remain supplied or
+separately recovered; production scheduling stays off.
+
 [Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md)
 composes exact mask6A8D40, ordinary Cell change499FC0 and discovery568520 over
 one application-owned Cell state and the actual Objective1 structure resident.

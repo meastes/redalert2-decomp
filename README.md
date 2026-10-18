@@ -10,6 +10,9 @@ existing mission owner through recovered mask/change/discovery kernels. Startup,
 direct routes, sight scheduling and sprite presentation remain supplied or
 approximate. **Walking does not automatically invoke sight yet, so objective
 transitions remain pending.**
+The exact arrival sight-order suffix is now recovered, but its removal and
+post-sight children must be recovered before production wiring; see
+[INFANTRY_SIGHT_SCHEDULE_1006](docs/INFANTRY_SIGHT_SCHEDULE_1006.md).
 The static `--boot-camp-preview` remains available. Commands, evidence and limits
 are in [BOOT_CAMP_VISIBILITY_WORLD_1006](docs/BOOT_CAMP_VISIBILITY_WORLD_1006.md),
 [BOOT_CAMP_WALK_1006](docs/BOOT_CAMP_WALK_1006.md) and [HANDOFF](docs/HANDOFF.md).

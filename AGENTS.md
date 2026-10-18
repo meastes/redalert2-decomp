@@ -70,6 +70,14 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_SIGHT_SCHEDULE_1006.md`. Only interior block
+  `501B69..501BCF` is joined: supplied `+1D4`, then `+41C` removal, `+418`
+  addition and supplied `54A550` with current coordinates/wrapped last-range+3.
+  Complete500AA0, all children, entry path and production wiring remain open.
+  Recover complete6D5E90 and its visibility-removal child before binding Walk
+  `arrivalNotification(2)`; preserve repeated-arrival state and investigate Cell
+  crossings separately. No workers or runtime executable-read expansion.
+
 **Near-term priority: original Boot Camp progression.** Deliver Day 1's initial
 map/actors, original instructions, ordinary selection/movement and first actual
 objective transition; then its targeting/damage/destruction, engineer/bridge,
