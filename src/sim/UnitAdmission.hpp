@@ -35,6 +35,21 @@ struct UnitAdmissionWorld {
     // Read-only query and selected output-store observer: kind, subject, a, b.
     std::function<void(char,int,int,int)> trace;
 };
+// Borrow stable fields from the selected Cell/type, House and selected weapon.
+// Lookup returns null only for overlay -1. Registry/initial associations remain
+// supplied; callbacks must not manufacture admission results or mutate owners.
+struct UnitAdmissionOverlayView {
+    const std::uint8_t& flag27a;const std::uint8_t& wall;const std::uint8_t& crushable;
+    const int& armor;const int& owner;
+};
+struct UnitAdmissionOverlayHouseView {const std::uint8_t& human134;const std::uint8_t& control135;};
+struct UnitAdmissionOverlayWeaponView {const std::uint8_t& flag144;const std::uint8_t& flag146;};
+struct UnitAdmissionOverlayServices {
+    std::function<std::optional<UnitAdmissionOverlayView>(int)> cell;
+    std::function<UnitAdmissionOverlayHouseView(int)> house;
+    std::function<UnitAdmissionOverlayWeaponView(int)> weapon;
+    const int& overrideA3d298;
+};
 // Complete Foot elevation/ramp decision. A null previous Cell requests the
 // opposite-neighbor lookup, including when direction is -1. Output bytes are
 // retained unless the original writes them. Cells share one fallback identity.
@@ -47,6 +62,10 @@ int unitTerrainAdmission(int target,int direction,int& level,std::uint8_t& eleva
 // are outside this entry's supported domain, not fabricated success callbacks.
 int ordinaryUnitAdmission(int mover,int target,int direction,int level,int previous,
     std::uint8_t consultLocomotor,UnitAdmissionWorld&);
+// Same admission kernel with actual overlay/House/weapon decisions. This does
+// not perform crushing, destruction, destination assignment or movement.
+int overlayUnitAdmission(int mover,int target,int direction,int level,int previous,
+    std::uint8_t consultLocomotor,UnitAdmissionWorld&,const UnitAdmissionOverlayServices&);
 // Shared inputs for the stationary and moving policy; these are supplied views.
 struct UnitAdmissionMotionActor {
     Coord position,destination,head;
@@ -249,7 +268,8 @@ int unitTerrainAdmission(int target,int direction,int& level,std::uint8_t& eleva
     }
 }
 template<class World,class Motion=UnitAdmissionMotionWorld>
-int unitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,World& w,const Motion* motion=nullptr){
+int unitAdmission(int mover,int target,int direction,int level,int previous,std::uint8_t consult,World& w,const Motion* motion=nullptr,
+    const UnitAdmissionOverlayServices* overlays=nullptr){
     validate(mover,target,previous,w,motion);
     auto& a=w.objects.at(mover);const auto& actor=w.gates.objects.at(mover);const auto& t=w.cells.at(target);
     std::uint8_t elevated=std::uint8_t((t.flags&0x100)&&(level==-1||absolute(sub(level,t.level))>1));
@@ -267,6 +287,31 @@ int unitAdmission(int mover,int target,int direction,int level,int previous,std:
     if(level!=-1&&(t.flags&0x100)&&level==int(t.level)+4){occupation=std::uint8_t(t.elevatedOccupation);bit5=(t.elevatedOccupation&32)!=0;owner=t.elevatedOwner;}
     event(w,'l',mover,consult);if(consult)event(w,'d',mover); // Actual Drive +1C returns zero.
     int result=0;
+    if(overlays){
+        if(!overlays->cell)throw std::invalid_argument("Overlay admission requires actual Cell/type lookup");
+        if(const auto overlay=overlays->cell(target)){
+            const auto& o=*overlay;
+            if(o.flag27a){
+                if(!overlays->house)throw std::invalid_argument("Overlay admission requires actual House fields");
+                event(w,'u',actor.owner);const auto h=overlays->house(actor.owner);
+                // 4F52F0 preserves raw human134 when the global is nonzero.
+                const auto controlled=overlays->overrideA3d298?h.human134:std::uint8_t(h.human134||h.control135);
+                if(!controlled&&!overlays->overrideA3d298)return 7;
+            }
+            if(o.wall){
+                if(o.crushable&&(a.crusher||ability(mover,w))){
+                    if(indexAlly(actor.owner,o.owner,w))result=std::max(result,4);
+                }else{
+                    if(!canFire(mover,w))return 7;
+                    (void)slot(mover,w); // Actual second selected-weapon query.
+                    if(!overlays->weapon)throw std::invalid_argument("Overlay admission requires actual weapon fields");
+                    const auto weapon=overlays->weapon(mover);
+                    if(!weapon.flag144&&(!weapon.flag146||o.armor!=6))return 7;
+                    result=std::max(result,indexAlly(actor.owner,o.owner,w)?4:5);
+                }
+            }
+        }
+    }
     int resident=elevated?t.elevatedHead:w.gates.cells.at(target).head;
     std::size_t visits=0;
     while(resident!=-1){
