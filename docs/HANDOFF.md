@@ -1,5 +1,48 @@
 # Handoff — bounded two-tank displacement
 
+## Reduce repeated verification dependency parsing — 2026-10-18 UTC
+
+Verification now reuses parsed Python import names within each process, keyed by
+exact source bytes and filename, with a 512-entry bound. Every dependency check
+still rereads/hashes files and resolves imports against current files. It caches
+no file identities, dependency closures, original execution, native results or
+pass/fail. Same-size/timestamp-preserving edits, newly available/removed imports,
+syntax failures and caller mutation have regression coverage. See
+[ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) for the unchanged commands
+and provenance rules.
+
+Profiling the current encounter found six repeated dependency scans. A separate
+same-source control retains all 300 identities: old scans take 0.464–0.473s each;
+the new first scan takes 0.453s and repeated scans 0.041–0.044s. The complete
+normal require-hit replay takes **4.97s**, versus **8.07s** before this change;
+each executes the current native comparison. These are bounded samples, not a
+project-wide speedup. The instrumented baseline takes 17.66s and is diagnostic,
+not a comparable unprofiled timing.
+
+The changed helper correctly requires a new original key:
+`9fc6378d845762e6b91a53776b832d5f5e01356d1f3cd68882a99fe12c74f945`.
+Only the active encounter is freshly generated; no unchanged family matrix or
+closed finalizer reruns. Fresh generation takes 130.85s CLI /123.424s original
+execution. Its commands/labels/answers equal the retained earlier encounter.
+Existing original origins and application/normal/sanitizer binaries remain
+byte-identical. Current native comparisons and identity/receipt/scope guards
+still run. A deliberate cold require-hit refuses in 3.06s before original/native
+execution or output/store publication. The parser does not change gameplay or
+evidence scope; positive Crushable/curve64 and its continuation remain next.
+
+Fresh, normal and sanitizer comparisons each retain **139 results /256 original
+Process roots /6 complete draws**. Both replays execute zero original code;
+the sanitizer replay takes 5.44s CLI. **1,191 Python tests, 55 focused reuse tests
+and all 67 root CTests pass.** Python takes 9.47s CLI /6.773s reported, focused
+tests 0.87s CLI, and `./test.command` 2.45s. Some checks overlap; costs are not
+additive. Manual repair/total task wall are unmeasured. Private profiles, control,
+fresh/replay receipts and audits, logs and validation are under
+`private/verification-overhead-20261017/`. No C++/CMake/application change or
+dependency was added, so no rebuild/SDL rerun was needed; the delivered gameplay
+and actual SDL baseline below remain current. No other original cache key was
+repopulated for this helper change. Local verification is not independent
+acceptance. Base RA2/YR and the full-game goal remain incomplete.
+
 ## Alternate-timing displacement beside an overlay — 2026-10-18 UTC
 
 The former tick847 terrain refusal is fixed without changing nearby selection,

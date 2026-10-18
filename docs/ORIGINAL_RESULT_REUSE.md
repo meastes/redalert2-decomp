@@ -11,7 +11,20 @@ CODEX variables, remains in the key. Invocation context must stay unchanged
 during each run. Origin and current reports retain their own context hashes;
 missing, malformed or inherited context is refused.
 
-Default remains off. `--original-cache-require-hit` makes a cold key fail before
+Dependency discovery also reuses parsed Python imports within one process.
+`source_imports` retains at most 512 immutable import-name tuples, keyed by exact
+source bytes and diagnostic filename. Every closure check still reads and hashes
+each current file, resolves local imports and discovers newly present/missing
+modules. It does not cache a dependency closure, file hash, file metadata,
+original execution, native execution or pass/fail. Syntax errors are not cached.
+This remains separate from both whole-original-result reuse and binary inspection
+reuse; no new option or runtime dependency is required. A source edit that
+preserves size and timestamps still changes provenance. Changes to this helper
+itself conservatively require a fresh original key, as before; old origins stay
+immutable. Populate only the family needed for current work.
+
+Whole-original-result reuse remains off by default.
+`--original-cache-require-hit` makes a cold key fail before
 original execution or publication. It requires a cache in `use` mode and cannot
 combine with `refresh`. This execution-policy option does not alter the original
 key. It is useful for predictable native checks in the restricted sandbox.
