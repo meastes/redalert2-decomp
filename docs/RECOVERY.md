@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) match891 complete speed
+roots and3,592 complete Process roots plus three initializers. Actual Foot/House/
+country/type/promotion0/FTOL calls preserve conversion stages, wrapping and late
+percentage/flag reads. Normal/sanitizer/uncached replay separates immutable
+originals from current native results; earlier queued/admission outputs remain.
+Initial records and named map/effects stay supplied. No production/SDL walking
+or objective-transition evidence is inferred from this diagnostic composition.
+
 [Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) match2,660
 complete original Infantry roots and2,093 complete Process roots plus three
 initializers. Standalone actual map/fallback and diagnostic joined parity-map

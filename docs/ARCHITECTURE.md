@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) now borrow live actor
+percentage/type/House fields through the same admission/head/movement kernel.
+The readable speed policy preserves original staged conversions and promotion0;
+its explicit diagnostic mode does not alter application defaults or add a second
+simulation. Ordinary commands/type inputs and production map/actor/animation/SDL
+walking remain next; Boot Camp's preview remains static.
+
 [Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) now share the
 existing Foot/registry/neighbor/map/House kernels and borrow the same actor/Cell/
 House fields through head/interpolation/arrival. The explicit diagnostic join

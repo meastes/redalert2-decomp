@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) follow exact base508980,
+4C9B10, actual type/House/promotion0 and77F110 instructions. Base RTTI/dispatch
+identifies InfantryType kind16 and country128 independently of public/YR names.
+The original low32 signed64 conversion and ordered reads are differentially
+verified. No public/header/generated/lifted code, extracted data, dependency or
+runtime executable read is added.
+
 [Infantry admission and queued Walk](INFANTRY_ADMISSION_1006.md) follow exact
 base503190 dispatch and its actual4C8730/47A130/476AC0/548070/4E5500 children.
 Infantry registry and occupation behavior is verified independently of Unit703040;

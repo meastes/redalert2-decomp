@@ -1,5 +1,46 @@
 # Handoff — original Boot Camp recovery
 
+## Original Infantry speed joined to queued Walk — 2026-10-18 UTC
+
+`infantrySpeed` now preserves actual House/country, repeated type/base/promotion0,
+staged64-bit FTOL low-dword conversions, live percentage and raw flag adjustments.
+A separate complete queued Walk diagnostic consumes it with the same actor,
+percentage/type/House/Cells and actual admission/head/interpolation/arrival/Stop.
+**579 sequences /891 complete speed roots** and **121 sequences /3,592 complete
+original Process roots plus three initializers** match. **The Boot Camp preview
+remains static; no runtime GI walking or objective transition is delivered.**
+
+Read [INFANTRY_SPEED_1006.md](INFANTRY_SPEED_1006.md) for scope, original addresses,
+commands, failures and costs. Original-only canonical receipts are
+`private/infantry-walk-20261018/speed-fresh-a2/` and `walk-speed-fresh-a2/`;
+`report.json` remains immutable. Current `speed-replay-*-a1.json` and
+`walk-speed-replay-*-a2.json` match normal/sanitizer/uncached native runs with zero
+original execution. Current rebuilt legacy queued `queued-replay-*-a4.json`
+and admission-only `walk-admission-replay-*-a3.json` retain580/199 sequences.
+The87 focused Python tests and eight mission/Walk/Infantry CTests per build pass.
+Local verification is not independent acceptance; no new broad closure/SDL run.
+
+The complete join executes1,353 actual speed calls,49 bonuses and81 Stops.
+Initial type/country/rules/actor/RNG/queue and parity map/floor/Mark/notification/
+destination/reset stay supplied. Other original FP entry states/exception flags,
+commands/type initialization, production mutable ownership and animation/drawing
+remain unproved. Nonzero admission continuations and existing head/special/route
+refusals remain. No application default, runtime read or second movement algorithm.
+
+Standalone originals0.570s; replay0.136s/0.363s/0.296s. Joined originals12.437s;
+replay0.604s/1.421s/2.846s. The fixture address-mapping failure, initial extra
+native virtual query and earlier successful joined proof remain preserved. The
+native repair reused original answers; adding the input-bit source guard required
+fresh joined a2, whose original streams equal a1. Build/check/unavailable costs
+and hashes are in the note/private validation. No new cache framework, workers,
+Windows actions, downloads, dependencies or runtime executable reads.
+
+Next join ordinary E1 commands/type inputs and production mutable map/actor owners,
+then animation/drawing and actual SDL walking. Genuine discovery/actions still
+precede first-objective success. Full-game goal remains active; base RA2/YR remain
+incomplete. Only Apple Silicon macOS is tested. Earlier next steps retain their
+checkpoint scopes.
+
 ## Infantry admission joined to queued Walk — 2026-10-18 UTC
 
 `ordinaryInfantryAdmission` now reuses the actual shared Foot/registry/neighbor/
