@@ -161,6 +161,12 @@ int main(int argc,char** argv){try{
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);
         require(trial.move(player,57+dx*2,89+dy*2,status),"Every two-Cell starting direction must be usable");++acceptedRoutes;
+        const int targetSlot=(89+dy*2)*512+(57+dx*2);const auto* target=trial.map().table.at(std::size_t(targetSlot));
+        require(target&&trial.actor(player).target494==target&&target->position==MapInputPosition{std::int16_t(57+dx*2),std::int16_t(89+dy*2)},
+                "Accepted route must retain the selected mutable-map Cell identity");
+        require(trial.actor(player).walk.destination.x==(57+dx*2)*256+128&&
+                trial.actor(player).walk.destination.y==(89+dy*2)*256+128,
+                "Accepted Cell target must supply its center coordinates");
         const auto before=snapshot(trial);require(!trial.move(player,57,89,status),"Moving retarget must refuse");
         require(snapshot(trial)==before,"Moving retarget changed live state");
         finish(trial,player);const auto p=trial.actor(player).ground.position;

@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Boot Camp mutable Cell target ownership](BOOT_CAMP_CELL_TARGET_WORLD_1006.md)
+replaces the walking host's copied coordinate target with the selected actual
+mutable-map `MapCellInput`. Target identity and center/floor coordinates now
+share that stable owner, with focused normal/sanitizer and SDL acceptance. The
+bounded Infantry update-position/effects composition remains unscheduled pending
+the separate resident-search startup association.
+
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 compose the complete bounded base500AA0 path with complete base4C7220 and its
 entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter

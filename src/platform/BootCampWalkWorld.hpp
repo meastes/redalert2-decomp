@@ -43,7 +43,6 @@ class BootCampWalkWorld {
     UnitFoundationState foundation_;
     InfantryWalkGlobals globals_;
     OriginalRandomState random_;
-    std::map<int,Coord> targets_;
     std::set<std::pair<int,int>> blocked_;
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
