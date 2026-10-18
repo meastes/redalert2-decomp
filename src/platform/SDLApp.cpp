@@ -5,6 +5,7 @@
 #include "platform/TerrainRegression.hpp"
 #include "platform/TerrainUnitContext.hpp"
 #include "platform/OwnedSdlApp.hpp"
+#include "platform/BootCampPreview.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
 #include <chrono>
@@ -18,13 +19,14 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false,resident=false,residentSmoke=false,owned=false,ownedSmoke=false,ownedScatterSmoke=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false,resident=false,residentSmoke=false,owned=false,ownedSmoke=false,ownedScatterSmoke=false;bool boot=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
-    Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
+    Options o;bool mapSet=false;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
         const std::string arg=argv[i];
         auto value=[&](){if(++i>=argc) throw std::runtime_error("Missing value for "+arg);return std::string(argv[i]);};
-        if(arg=="--raster-data") o.rasterData=value();else if(arg=="--render-data") o.renderData=value();else if(arg=="--direction-data") o.directionData=value();else if(arg=="--data-dir") o.data=value();else if(arg=="--map") o.map=value();else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;else if(arg=="--timing-smoke-test") o.timingSmoke=true;
+        if(arg=="--raster-data") o.rasterData=value();else if(arg=="--render-data") o.renderData=value();else if(arg=="--direction-data") o.directionData=value();else if(arg=="--data-dir") o.data=value();else if(arg=="--map"){o.map=value();mapSet=true;}else if(arg=="--render") o.render=value();else if(arg=="--smoke-test") o.smoke=true;else if(arg=="--timing-smoke-test") o.timingSmoke=true;
+        else if(arg=="--boot-camp-preview")o.boot=true;
         else if(arg=="--player-color") o.playerColor=value();
         else if(arg=="--light-demo") o.lightDemo=true;
         else if(arg=="--crossing-demo") o.crossingDemo=true;
@@ -68,6 +70,7 @@ Options options(int argc,char** argv) {
               <<"--owned-demo enables two commandable Rhinos and bounded resident displacement; G moves selected tank +2 cells.\n"
               <<"--owned-smoke-test PRIVATE_OUTPUT_DIR retains the ordinary two-tank movement/drawing regression.\n"
               <<"--owned-scatter-smoke-test PRIVATE_OUTPUT_DIR checks actual SDL resident displacement and Advance6.\n"
+              <<"--boot-camp-preview loads original Day 1 terrain/briefing and static GIs; no movement/objective actions yet.\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
@@ -77,6 +80,11 @@ Options options(int argc,char** argv) {
               <<"Original assets and recovered drive, timing and destination-bearing routines.\n"
               <<"Rendering, controls and route clearance remain approximate. No audio, combat or pathfinding.\n";std::exit(0);
         } else throw std::runtime_error("Unknown option: "+arg);
+    }
+    if(o.boot) {
+        if(!mapSet)o.map="trn01t.map";
+        if(o.terrain||o.lightDemo||o.crossingDemo||o.smoke||o.timingSmoke)throw std::runtime_error("Run Boot Camp preview separately from other modes");
+        if(o.map!="trn01t.map"&&o.map!="trn02t.map")throw std::runtime_error("Boot Camp preview requires trn01t.map or trn02t.map");
     }
     if(int(o.smoke)+int(o.timingSmoke)+int(o.crossingSmoke)>1) throw std::runtime_error("Choose one smoke-test mode");
     if(o.crossingDemo&&(o.lightDemo||o.smoke||o.timingSmoke))throw std::runtime_error("Run the crossing scenario separately from other demos/tests");
@@ -105,6 +113,7 @@ void terrainMembership(const ra2::Simulation& sim) {
 int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);if(o.terrain)ra2::prepareTerrainAssets(assets);ra2::prepareStaticScenery(assets);
+        if(o.boot)return ra2::runBootCampPreview(assets,o.render);
         if(o.owned)return ra2::runOwnedSdl(assets,{o.speed,o.detail,o.playerColor,o.render,o.ownedSmoke,o.crossingOutput,o.ownedScatterSmoke});
         std::optional<ra2::CrossingScenario> crossing;if(o.crossingDemo)crossing.emplace(assets);
         const auto spawn=crossing?std::pair{86,101}:o.terrain?(o.parked?std::pair{51,72}:std::pair{65,26}):assets.spawn();

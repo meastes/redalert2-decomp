@@ -1,5 +1,16 @@
 # Public reference workflow
 
+[Boot Camp](BOOT_CAMP.md) consults the existing pinned YRpp
+`b22f1860dd7b100cad57123d4ca5d459b9020d88` paths `TEventClass.h`,
+`TActionClass.h`, `WalkLocomotionClass.h` and `GeneralDefinitions.h` as event/action/
+locomotor naming hypotheses. YRpp has no identified license; no headers/code are
+incorporated. Exact supplied base6E6050/4ED760 instructions and differential
+execution establish the four bounded event conditions independently. Mission/CSF
+readers are authored from supplied records, not claimed recovered original loaders.
+Existing licensed SHP/archive/terrain code is reused without new copied public,
+generated/lifted game code, extracted tables or dependencies. Static GI preview
+frames do not establish original animation/drawing or infantry movement.
+
 [Cell wall damage](MAP_WALL_DAMAGE_1006.md) follows the exact base475FE0 parent
 and6FF2F3 caller inspection, using the existing base OverlayTypeInputs levels/
 strength/Wall fields. Pinned YRpp UnitClass/FootClass supplied only navigation

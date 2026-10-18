@@ -1,5 +1,13 @@
 # Red Alert 2 native reconstruction
 
+[Original Boot Camp](docs/BOOT_CAMP.md) is now the next integration target.
+Try `./build.command`, `./test.command`, then `./run.command --boot-camp-preview`
+for Day 1 terrain, localized briefing and selectable static GIs. Day 2 definitions
+parse; its visual preview still refuses unsupported lighting. **Walking and objective transitions are still
+pending**; this is a content preview. Four bounded original event conditions
+match925 exact-binary calls, separately from approximate preview presentation.
+Current commands, evidence and next dependencies are in [HANDOFF](docs/HANDOFF.md).
+
 [Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes
 the alternate200-tick resident-displacement scenario. Preparation's noncrushable
 neighbor lookup is separate from strict traversal guards; general pathfinding

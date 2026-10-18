@@ -1,4 +1,79 @@
-# Handoff — bounded two-tank displacement
+# Handoff — original Boot Camp recovery
+
+## Boot Camp content and selection checkpoint — 2026-10-18 UTC
+
+`./run.command --boot-camp-preview` now opens original Day 1 terrain/scenery,
+localized briefing and five static original GI sprites. The player GI can be
+selected to inspect its tagged selection event. `mission-inspect` parses Day 2;
+its visual preview refuses the existing unsupported INGALITE override profile.
+**Infantry movement and objective transitions are not implemented in this mode.**
+RMB explicitly reports that limit. This is a content/selection checkpoint toward
+the approved first lesson, not delivery of that lesson. The two-tank runtime and
+its existing guards remain. Read [BOOT_CAMP.md](BOOT_CAMP.md) for exact commands,
+original addresses, content identities, receipts and remaining dependencies.
+
+Authored immutable mission/CSF readers preserve ordered event/action fields,
+actor definitions, graph references and repeated localized values. They are not
+recovered original loaders or initialized runtime actors. Three repeated patched
+CSF labels retain all values; ambiguous lookup refuses. Both training mission
+definitions and all text-action labels parse. The preview reuses existing terrain,
+archive, SHP and palette code; `Renderer::drawMap` avoids a dummy tank/Simulation.
+Fixed GI frames/facing, subcells, palette/lighting/layering/picking/camera, structure
+markers and UI remain supplied/approximate. No fog, audio or mission actions.
+
+Complete paths of base6E6050 for discovery4, selection33, activation timer13 and
+scenario seconds47 match **925 original roots**, including24 actual House lookups
+through4ED760. Signed /15, wrapped timer subtraction/comparison, raw pulse
+suppression and the otherwise unused late lookup are retained. Original ABI,
+caller tail and immutable input arenas are audited; instructions are unchanged.
+Initial event/House/timer/global records remain supplied. This is not scheduler,
+selection/discovery production, action or infantry evidence. The preview's House
+service is an explicitly supplied no-op for eligibility inspection.
+
+Canonical proof: `private/boot-camp-20261018/event-fresh-a1/`; strict normal and
+ASan/UBSan `event-replay-*.json`/audits run current C++ and zero originals. Source,
+input, receipt and rebuilt-runner identities were checked again after the broad
+build. Both content checks, **70 root CTests and1,209 Python tests pass**. Actual
+CUA SDL checks cover GI selection/blank clearing, RMB refusal, pan, zoom, Home
+and Escape exit; `sdl-observations.json` identifies the matching runner. Local
+verification is not independent acceptance or whole-frame fidelity.
+The unchanged two-tank initial scene also renders successfully through the
+rebuilt app/shared presentation loop (`two-tank-control.ppm`); no new movement
+or whole-scene original comparison is claimed by that control.
+
+Measured CLI costs: fresh event0.73s (original0.0877s/native0.0199s), normal/
+sanitizer replay0.54s/0.66s; focused build3.49s, preview/content build15.50s,
+content/CSF repair builds3.75s/5.58s, sanitizer focused build4.93s; broad build
+19.21s, full Python39.05s (test body30.08s), `./test.command`1.15s. Concurrent
+content/render samples4.84–5.03s are not additive or controlled benchmarks.
+Retained failures include unavailable PATH cmake, an18-versus17 structure width,
+duplicate CSF handling, a GUI wrapper missing its working directory and the
+Day 2 visual lighting-profile refusal. The first
+attachment reported an anomalous11,581.7s while the launcher had exited; this is
+a tool-reported timeout, not test generation. The authorized retry attached in
+3.62s and actual input passed. Manual repair/total task wall was not separately
+measured. No new cache infrastructure or unchanged original matrix was needed.
+
+Next recover actual infantry walking on the existing production map owners,
+then join selection/action scheduling and genuine discovery for the first
+objective. Day 1's first objective-complete action is tied to discovery4 on
+tagged friendly structures; selection33 starts a separate instruction chain.
+Do not replace either with a waypoint success check. Both maps' NextScenario
+placeholders do not establish Day 1 -> Day 2; recover actual progression later.
+Base RA2/YR and the full-game goal remain incomplete. Only Apple Silicon macOS
+is tested. No workers, Windows actions/transfers, downloads, external code/
+dependencies, system changes or runtime executable-read expansion were added.
+
+## Approved next capability — original Boot Camp
+
+Original Boot Camp Day 1 through its first movement objective now takes priority,
+then targeting/destruction, engineer/bridge, Day 1 completion and actual progression
+to Day 2's deployment/base/economy/GI/Red Team lessons. See [BOOT_CAMP.md](BOOT_CAMP.md).
+This supersedes the movement-only next steps below; the wall-removal checkpoint
+is committed, and further crushing recovery is not a prerequisite without an
+actual tutorial need. Retain the delivered two-tank scenes and checks. No playable
+tutorial or full-game completion is claimed. Existing efficient verification and
+single integration ownership remain; no workers/new Windows actions/runtime reads.
 
 ## Complete Cell wall damage/removal dependency — 2026-10-18 UTC
 

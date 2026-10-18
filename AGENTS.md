@@ -70,6 +70,25 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+**Near-term priority: original Boot Camp progression.** Deliver Day 1's initial
+map/actors, original instructions, ordinary selection/movement and first actual
+objective transition; then its targeting/damage/destruction, engineer/bridge,
+completion and verified progression to Day 2. Day 2 is the second training
+mission: MCV/deployment, power, refinery/economy, barracks/GIs and the original
+Red Team win condition. These are intermediate capabilities, not full-game
+completion. See `docs/BOOT_CAMP.md`. This direction supersedes movement-only
+next-step paragraphs in earlier checkpoints. Retain two-tank scenes/tests as
+regressions. Do not finish the crushing chain unless a lesson actually needs it.
+Every recovery task must identify the tutorial interaction/transition it unblocks.
+Use existing production owners and reusable kernels; do not hardcode a walkthrough
+or synthesize objective success. A rendered map is only a checkpoint; lessons
+require ordinary SDL interaction and actual mission conditions, completion an
+accepted winning path. No workers or new runtime executable reads.
+
+`--boot-camp-preview` now provides a static original content/selection checkpoint.
+Event4/33/13/47 conditions have bounded original proof; infantry walking, actual
+discovery, scheduler/actions and objective transitions remain the next joins.
+
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
 vacated-Cell entry and independent later commands. Normal `--owned-demo` explicitly

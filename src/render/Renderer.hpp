@@ -71,6 +71,7 @@ class Renderer {
     std::array<RampQuaternion,21> rampQuaternions_{};
     std::string playerColor_;
     void terrain();
+    void presentColors();
     const RasterFrame& prepareVehiclePart(const VehiclePart& model,VoxelCache& cache,std::int32_t key,const Matrix& pose,bool useCache);
     void vehicle(const Simulation& sim,PixelPoint at,PixelRect clip);
     void vehicleShadow(const Matrix& model,const Simulation& sim,bool useCache,PixelPoint at,PixelRect clip);
@@ -123,6 +124,7 @@ public:
     bool centerScenery(std::size_t index); // Host camera inspection of recorded scenery.
     bool centerProp(std::size_t index); // Cycle the ordinary non-tree props only.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
+    void drawMap(); // Terrain/scenery inspection, without a dummy actor/Simulation.
     void drawOwned(const Simulation&,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawOwned(OwnedUnitDrawFrame,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     // Nearest projected actor bounds are a temporary host picking policy.
