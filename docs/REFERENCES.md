@@ -1843,3 +1843,9 @@ map, movement and drawing kernels to owned files. No new upstream code or depend
 was incorporated; prior pinned YRpp/recomp naming leads and license boundaries stay
 unchanged. The selected runtime map projection has fresh exact-base execution;
 SDL terrain results are native integration evidence, not original frame fidelity.
+
+# Mission action17 Reveal Around Waypoint parent
+
+[MISSION_REVEAL_ACTION_1006.md](MISSION_REVEAL_ACTION_1006.md) records the exact
+base6AE588 parent, inherited byte7D object filter, four child arguments and low-byte
+return. Child6B0670 and reveal/map effects remain supplied.

@@ -1,11 +1,18 @@
 # Recovery evidence — base RA2
 
+[Mission Reveal Around Waypoint parent](MISSION_REVEAL_ACTION_1006.md) matches
+nine fresh complete action17 calls and nine supplied child calls. Normal,
+sanitizer and uncached replays each retain nine hits and zero misses. The object
+byte7D filter, four forwarded arguments and child low-byte return are recovered;
+child6B0670 and all map/visibility effects remain supplied. Production records
+actual token6 without revealing terrain, so no playable transition follows.
+
 [Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) matches24 fresh complete
 action4 dispatcher calls with12 supplied child calls. Normal/sanitizer/uncached
 replays each retain24 hits and zero misses. Wrapping shared-global stores,
 optional child, argument0 and the late live reread are recovered; TeamType pointer
 construction and child spawning remain supplied. Production records actual
-TeamType0B197B7C but creates no actors. Reveal Around Waypoint, discovery
+TeamType0B197B7C but creates no actors. Reveal Around Waypoint child effects, discovery
 scheduling and UI remain unjoined, so no playable transition follows.
 
 [Mission audio actions](MISSION_AUDIO_ACTION_1006.md) match14 fresh complete
@@ -13,7 +20,7 @@ dispatcher calls: seven action19 sound calls and seven action21 speech calls.
 Normal/sanitizer/uncached replays each retain14 hits and zero misses. Stored
 indexes and fixed child arguments are recovered; token-to-index construction and
 audio children/playback remain supplied. Production records the actual indexes
-292/247 but does not play them. Reveal Around Waypoint, discovery
+292/247 but does not play them. Reveal Around Waypoint child effects, discovery
 scheduling and UI remain unjoined, so no playable transition follows.
 
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) matches54 fresh complete action37
@@ -21,7 +28,7 @@ dispatcher calls with45 House lookups,90 ordered alliance-child calls and9
 value `-1` bypasses. Normal/sanitizer/uncached replays each retain54 hits and zero
 misses. Signed lookup and mutual announce0 order are recovered; House lookup and
 the complete alliance child remain supplied. Production records the actual
-Other2/player request but does not mutate gameplay diplomacy. One effect,
+Other2/player request but does not mutate gameplay diplomacy. Child effects,
 discovery scheduling and UI remain unjoined, so no playable transition follows.
 
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) matches288 fresh complete
@@ -30,7 +37,7 @@ action11 dispatcher calls, including216 actual FTOL/localization/display paths a
 zero misses. Exact orchestration and FP duration conversion are recovered; the
 three named color/localization/message children remain supplied. Production uses
 the actual Objective1 key and `.6` rules delay, producing duration539 before the
-remaining supplied effect. Discovery scheduling and SDL message/objective
+later action parents. Discovery scheduling and SDL message/objective
 presentation remain unjoined, so no playable transition follows.
 
 [Mission Trigger Enable/Disable](MISSION_TRIGGER_CONTROL_1006.md) matches900
@@ -39,7 +46,7 @@ Normal/sanitizer/uncached replays each retain900 original hits and zero misses.
 The exact live registry/Type/difficulty traversal and inherited ResetTimers order
 are recovered. Production composition uses the four actual Objective1 targets;
 difficulty, timer scratch and country/House startup remain explicit supplied
-inputs. Discovery scheduling, the remaining action, timer firing and objective UI
+inputs. Discovery scheduling, child effects, timer firing and objective UI
 remain unjoined, so no playable objective transition follows.
 
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) compose the
@@ -47,7 +54,7 @@ existing exact Unit-discovery and mission-lifetime kernels on actual Day1
 Tag043BD15C, Trigger043B011C and structures1019675/1019676. Normal/sanitizer native
 checks preserve four shared registries, Trigger-then-Tag queue order and complete
 drain. No new original execution occurred; exact behavior remains bounded by the
-existing kernel receipts. Action effects, discovery scheduling and runtime
+existing kernel receipts. Major child effects, discovery scheduling and runtime
 objective progress remain unjoined, so no lesson completion claim follows.
 
 [Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)

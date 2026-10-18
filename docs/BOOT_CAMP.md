@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Mission Reveal Around Waypoint parent](MISSION_REVEAL_ACTION_1006.md) now
+recovers action17's inherited object filter, four child arguments and returned
+low byte. The production owner records actual token6 and live mission identities,
+but the child does not change visibility or the map. Runtime discovery is absent,
+so Objective1 still does not advance.
+
 [Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) now recovers action4's
 wrapping shared-global stores and optional prepared TeamType child. The production
 owner records actual TeamType0B197B7C, but the child does not create or place the
@@ -19,7 +25,7 @@ so gameplay diplomacy and Objective1 still do not advance.
 
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) now recovers action11's
 dispatcher order and exact duration conversion. The production mission owner
-records the actual Objective1 key before the remaining supplied effects; `.6`
+records the actual Objective1 key before the later recovered action parents; `.6`
 produces duration539 under the original FP state. Color/localization/message UI
 children and the genuine discovery producer/schedule remain unjoined, so no text
 is visible and ordinary play still cannot advance Objective1.
@@ -27,8 +33,9 @@ is visible and ordinary play still cannot advance Objective1.
 [First-objective production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now
 bind actual Tag043BD15C, Trigger043B011C and its two structure owners inside the
 application walking world. Shared lifetime cleanup is complete in a native
-diagnostic composition. One action effect and the actual discovery producer/schedule
-remain unjoined, so ordinary play still cannot advance Objective1.
+diagnostic composition. All ten action parents are represented, but their major
+children and the actual discovery producer/schedule remain unjoined, so ordinary
+play still cannot advance Objective1.
 
 [Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered
 Trigger calls to actual Destroy/Object/null Cell/deferred-queue policy. Expiration

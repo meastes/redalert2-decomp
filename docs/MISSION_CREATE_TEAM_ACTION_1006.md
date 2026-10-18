@@ -78,10 +78,10 @@ the prepared action+48 pointer remain supplied startup boundaries.
 `BootCampMissionWorld` runs the identity through the recovered parent. The
 request observes shared counter1 and the final counter returns to zero. The
 child callback records the request only; it does not create four GIs. Action4
-no longer reaches the diagnostic effect callback. Only kind17 Reveal Around
-Waypoint remains supplied, and the owner still refuses before mutation without
-that remaining-effects service.
+no longer reaches the diagnostic effect callback. The later action17 parent
+recovery removes the final diagnostic effect callback; its reveal child remains
+supplied.
 
 No runtime producer calls discovery, so ordinary play remains GI walking, Stop
-and pause. Recover Reveal Around Waypoint plus genuine discovery production and
-scheduling before Objective1 can advance through ordinary SDL interaction.
+and pause. Recover genuine discovery production/scheduling and the relevant child
+effects before Objective1 can advance through ordinary SDL interaction.

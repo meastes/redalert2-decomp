@@ -3,6 +3,7 @@
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
 #include "sim/MissionCreateTeamAction.hpp"
+#include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
 #include "sim/MissionTriggerControl.hpp"
@@ -119,7 +120,6 @@ struct BootCampMissionWorld::Impl {
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     std::map<int,UnitDiscoveryHouse> houses;
     int currentHouse=-1;
-    ActionEffects actionEffects;
     StructureOwner* activeObject=nullptr;
     double messageDelay=0;
     std::uint8_t alternateTextColor=0; // Supplied scenario startup value.
@@ -137,6 +137,9 @@ struct BootCampMissionWorld::Impl {
     std::uint32_t soundVolumeBits=0;bool soundController=false;
     int createTeamIdentity=0;std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
     std::size_t createTeamRequests=0;std::string createTeamId;std::int32_t createTeamArgument=-1;
+    std::size_t revealRequests=0,revealCreateTeamRequestsAtCall=0,revealSoundRequestsAtCall=0;
+    std::int32_t revealWaypoint=-1,revealHouse=-1,revealObject=-1;
+    bool revealTrigger=false;std::uint32_t revealPackedCell=0;
 
     std::int32_t deferredCapacity=8,deferredCount=0,deferredGrowth=2;std::uint8_t deferredOwns=1;
     std::array<const void*,8> deferredBacking{};std::span<const void*> deferredSlots{deferredBacking};
@@ -189,6 +192,9 @@ struct BootCampMissionWorld::Impl {
            lower(source.get("0B197B7C","Name"))!="4 gis"||lower(source.get("0B197B7C","House"))!="other2"||
            std::none_of(source.section("TeamTypes").begin(),source.section("TeamTypes").end(),[](const auto& item){return lower(item.second)=="0b197b7c";}))
             throw std::invalid_argument("Unsupported Day1 objective Create Team record");
+        const auto& revealDefinition=triggerDefinition.actions[2];
+        if(revealDefinition.mode!=0||revealDefinition.arguments!=std::array<std::string,6>{"6","0","0","0","0","G"})
+            throw std::invalid_argument("Unsupported Day1 objective Reveal Around Waypoint record");
         event=std::make_unique<EventOwner>(4,0);
         actions.reserve(triggerDefinition.actions.size());
         for(const auto& definition:triggerDefinition.actions)actions.push_back(std::make_unique<ActionOwner>(definition));
@@ -198,7 +204,7 @@ struct BootCampMissionWorld::Impl {
         tag.first=&trigger->view;
         trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
         trigger->services.resetPadding=[] {throw std::invalid_argument("Objective discovery does not reset a timer");return 0;};
-        trigger->services.executeAction=[this](MissionTriggerAction& action,const void* actionHouse,const void*,MissionTriggerState&,std::uint32_t&){
+        trigger->services.executeAction=[this](MissionTriggerAction& action,const void* actionHouse,const void* actionObject,MissionTriggerState& actionTrigger,std::uint32_t& packedCell){
             for(const auto& owner:actions)if(&owner->view==&action) {
                 const auto& definition=owner->definition;
                 if(definition.kind==11) {
@@ -247,6 +253,21 @@ struct BootCampMissionWorld::Impl {
                     };
                     return std::uint8_t(executeMissionCreateTeamAction(&createTeamIdentity,team));
                 }
+                if(definition.kind==17) {
+                    if(definition.mode!=0||definition.arguments!=std::array<std::string,6>{"6","0","0","0","0","G"})
+                        throw std::invalid_argument("Unsupported Boot Camp Reveal Around Waypoint action");
+                    MissionRevealActionServices reveal;
+                    reveal.revealAroundWaypoint=[this,&action,&definition](const void* actionIdentity,const void* house,const void* object,const void* triggerIdentity,const void* packed){
+                        if(actionIdentity!=&action||object!=activeObject||triggerIdentity!=&trigger->state||!packed)
+                            throw std::invalid_argument("Foreign Boot Camp Reveal Around Waypoint identity");
+                        const auto houseId=[this](const void* identity){for(const auto& [id,item]:houses)if(identity==&item)return id;throw std::invalid_argument("Foreign Boot Camp Reveal House");};
+                        ++revealRequests;revealWaypoint=integer(definition.arguments[0]);revealHouse=houseId(house);
+                        revealObject=activeObject->actorKey;revealTrigger=true;revealPackedCell=*static_cast<const std::uint32_t*>(packed);
+                        revealCreateTeamRequestsAtCall=createTeamRequests;revealSoundRequestsAtCall=soundRequests;
+                        return 1u; // Supplied child result; reveal/map effects remain absent.
+                    };
+                    return executeMissionRevealAroundWaypointAction(&action,actionHouse,{actionObject,1},&actionTrigger,&packedCell,reveal);
+                }
                 if(definition.kind==19) {
                     if(definition.mode!=7||definition.arguments!=std::array<std::string,6>{"HealCrate","0","0","0","0","A"})
                         throw std::invalid_argument("Unsupported Boot Camp sound action");
@@ -276,8 +297,7 @@ struct BootCampMissionWorld::Impl {
                     auto* type=(*found)->trigger->typePointer;
                     return std::uint8_t(setMissionTriggerTypeEnabled(type,definition.kind==53,difficulty,*controlRegistry));
                 }
-                if(!actionEffects)throw std::invalid_argument("Boot Camp objective action effects require recovery");
-                return actionEffects(definition);
+                throw std::invalid_argument("Unsupported Boot Camp objective action");
             }
             throw std::invalid_argument("Foreign Boot Camp objective action");
         };
@@ -350,7 +370,6 @@ struct BootCampMissionWorld::Impl {
         };
     }
     bool discover(int actorKey) {
-        if(!actionEffects)throw std::invalid_argument("Boot Camp objective action effects require recovery");
         if(triggerFreed||tagFreed)throw std::invalid_argument("Boot Camp objective lifetime already retired");
         auto& object=*structures.at(actorKey);if(object.tag!=&tag.view)throw std::invalid_argument("Boot Camp structure has no objective Tag");
         UnitDiscoveryWorld world;world.houses=houses;world.currentHouse=currentHouse;world.mode=0;world.loading=0;world.tagContext=0;
@@ -367,7 +386,6 @@ struct BootCampMissionWorld::Impl {
 
 BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,rules,frame)){}
 BootCampMissionWorld::~BootCampMissionWorld()=default;
-void BootCampMissionWorld::actionEffects(ActionEffects effects){impl_->actionEffects=std::move(effects);}
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
 void BootCampMissionWorld::drainDeferred(){drainMissionDeferredCleanup(*impl_->cleanup);}
 BootCampMissionWorld::State BootCampMissionWorld::state()const{
@@ -390,6 +408,11 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.createTeamRequests=impl_->createTeamRequests;out.createTeamId=impl_->createTeamId;
     out.createTeamArgument=impl_->createTeamArgument;out.teamCreationDepth=impl_->teamCreationDepth;
     out.createTeamDepthAtCall=impl_->createTeamDepthAtCall;
+    out.revealRequests=impl_->revealRequests;out.revealWaypoint=impl_->revealWaypoint;
+    out.revealCreateTeamRequestsAtCall=impl_->revealCreateTeamRequestsAtCall;
+    out.revealSoundRequestsAtCall=impl_->revealSoundRequestsAtCall;
+    out.revealHouse=impl_->revealHouse;out.revealObject=impl_->revealObject;
+    out.revealTrigger=impl_->revealTrigger;out.revealPackedCell=impl_->revealPackedCell;
     return out;
 }
 }

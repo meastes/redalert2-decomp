@@ -1,23 +1,29 @@
 # Architecture and bounded milestone
 
+[Mission Reveal Around Waypoint parent](MISSION_REVEAL_ACTION_1006.md) adds one
+SDL-free action17 kernel with the exact inherited object filter, forwarded call
+arguments and low-byte return. The Boot Camp owner records token6 and actual
+mission identities. Child6B0670 and visibility/map/redraw behavior remain supplied.
+
 [Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) adds one SDL-free
 action4 parent with exact wrapping shared-global stores, optional TeamType child
 and live late reread. The Boot Camp owner records the actual 0B197B7C request at
 counter1. TeamType construction and child spawning remain supplied; no actors are
-created. Reveal Around Waypoint, discovery scheduling and objective UI remain open.
+created. Reveal Around Waypoint parent forwarding is recovered, while its child
+effects, discovery scheduling and objective UI remain open.
 
 [Mission audio actions](MISSION_AUDIO_ACTION_1006.md) add SDL-free action19 and
 action21 dispatcher parents with exact stored indexes and fixed child arguments.
 The Boot Camp owner records actual HealCrate/Mis_T1_DrillSearg03 requests.
 Token-to-index startup and both audio children/playback remain supplied; no
-runtime producer invokes discovery. Reveal Around Waypoint,
+runtime producer invokes discovery. Reveal Around Waypoint child effects,
 discovery scheduling and objective UI remain open.
 
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) adds one SDL-free action37
 dispatcher parent with exact signed-value bypass/lookup and mutual call order.
 The Boot Camp owner records the actual value13 Other2/player request before
 speech. House lookup association and complete alliance mutation remain supplied;
-no gameplay state consumes the request. One encountered effect, discovery
+no gameplay state consumes the request. Child effects, discovery
 scheduling and objective UI remain open.
 
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) adds one SDL-free action11
@@ -25,7 +31,7 @@ kernel for exact dispatcher orchestration and x87-compatible delay conversion.
 The Boot Camp owner consumes the actual Objective1 record and rules delay, then
 records one stable request before action4. Color lookup/token, localization and
 final message/UI insertion remain supplied; discovery has no runtime producer, so
-no player-visible objective progress follows. One other encountered effect,
+no player-visible objective progress follows. Child effects,
 scheduling and objective UI remain open.
 
 [Mission Trigger controls](MISSION_TRIGGER_CONTROL_1006.md) add one SDL-free
@@ -33,14 +39,14 @@ live-registry kernel for exact action53 enable/timer reset and action54 disable.
 The Boot Camp owner holds four actual target Triggers alongside Objective1's
 Trigger in the shared physical registries and dispatches only these recovered
 effects internally. Difficulty0, reset scratch0 and country/House association are
-explicit startup adapters. Discovery production, timer scheduling, the remaining
-effects and objective UI are still absent, so runtime behavior is unchanged.
+explicit startup adapters. Discovery production, timer scheduling, effect children
+and objective UI are still absent, so runtime behavior is unchanged.
 
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now live
 inside the application walking world for the actual first-objective Tag, Trigger
 and two structures. They borrow the recovered discovery/lifetime kernels and four
-shared registries. Missing action effects refuse before mutation, and no runtime
-producer calls discovery yet. A diagnostic native check completes owner cleanup;
+shared registries. All ten action parents are represented, but no runtime producer
+calls discovery yet. A native check completes owner cleanup;
 walking and objective state remain unchanged.
 
 [Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)

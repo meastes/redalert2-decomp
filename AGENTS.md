@@ -106,23 +106,32 @@ Preserve nonzero permission-byte truth, out-of-range difficulty bypass, null/no-
 match success, live count/backing rereads and enabled-before-timer stores. The
 production difficulty0, timer scratch0, country/House association and initial
 disabled state are supplied startup boundaries. Missing target owners must refuse.
-Ordinary discovery, the remaining effect, timer scheduling/firing and objective UI
+Ordinary discovery production, reveal child effects, timer scheduling/firing and objective UI
 still precede a playable transition. No workers or runtime executable-read expansion.
+
+Read `docs/MISSION_REVEAL_ACTION_1006.md`. Complete action17 preserves the
+shared dispatcher's byte7D object filter, action-as-this, all four forwarded
+arguments and the child result low byte. Actual Objective1 token6 records one
+request with the owned action/House/structure/Trigger/packed-Cell identities.
+Child6B0670, token interpretation and visibility/map/redraw effects remain supplied;
+do not claim revealed terrain. All ten Objective1 action parents are represented.
+Genuine discovery production/scheduling and effect children still precede ordinary
+SDL Objective1 progress. No workers or runtime-read expansion.
 
 Read `docs/MISSION_CREATE_TEAM_ACTION_1006.md`. Complete action4 preserves
 wrapping increment, optional prepared TeamType child, argument0, live shared-
 global reread and wrapping decrement. Actual TeamType0B197B7C records one request
 at counter1 and returns to zero. TeamType pointer construction and child6BEC80
 remain supplied; do not claim four-GI allocation, ownership, placement, membership
-or drawing. Reveal Around Waypoint and genuine discovery scheduling still precede
+or drawing. Reveal child effects and genuine discovery scheduling still precede
 Objective1. No workers or runtime-read expansion.
 
 Read `docs/MISSION_AUDIO_ACTION_1006.md`. Complete action19/action21 preserve
 their signed stored indexes, fixed panning/raw float32 volume/null controller and
 fixed mode2/parameter-1 arguments. Actual HealCrate/Mis_T1_DrillSearg03 requests
 use supplied base-list positions292/247. Index construction, both audio children,
-audio state and playback remain supplied; do not claim audible SDL output. Only
-Create Team/Reveal Around Waypoint plus genuine discovery scheduling remain
+audio state and playback remain supplied; do not claim audible SDL output.
+Effect children plus genuine discovery scheduling remain
 before Objective1. No workers or runtime-read expansion.
 
 Read `docs/MISSION_ALLY_ACTION_1006.md`. Complete action37 preserves signed
@@ -140,7 +149,7 @@ seven-argument message insertion order. The actual Objective1 request is now
 owned before action4; `.6` yields539. Color-table value, localization payload,
 scenario color startup and final SDL/UI drawing remain supplied. Do not relabel
 the authored CSF reader as recovered localization or call the request visible.
-The remaining effect and genuine discovery scheduling remain before Objective1.
+The remaining child effects and genuine discovery scheduling remain before Objective1.
 No workers or runtime executable-read expansion.
 
 Read `docs/MISSION_TRIGGER_1006.md` before changing mission trigger callers.
@@ -190,13 +199,12 @@ scheduling/actions and runtime are unchanged.
 Read `docs/BOOT_CAMP_MISSION_WORLD_1006.md` before changing the application
 mission owner. `BootCampWalkWorld` now owns actual Tag043BD15C, Trigger043B011C
 and structures1019675/1019676 with four physical lifetime registries and the two
-shared owners. The current native composition uses recovered action4/11/19/21/37/53/54
-plus a diagnostic no-effect callback for the remaining effect to verify
-discovery, action traversal and complete cleanup. Production
-discovery refuses before mutation without recovered action effects, and no runtime
-producer calls it. Preserve that gate; do not turn arrival or diagnostic callbacks
-into objective progress. Next recover encountered actions and genuine discovery/
-scheduling before SDL Objective1 acceptance.
+shared owners. The current native composition uses recovered parents for all ten
+encountered actions to verify discovery, action traversal and complete cleanup.
+Create Team, reveal, text, audio and alliance child effects remain supplied or
+absent, and no runtime producer calls discovery. Do not turn arrival or recorded
+child requests into objective progress. Next recover genuine discovery/scheduling
+and the required child effects before SDL Objective1 acceptance.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
