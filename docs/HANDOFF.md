@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Ordinary Cell visibility change — 2026-10-18 UTC
+
+The stock-E1 final-argument-zero path through base62FCA0/499FC0 now preserves
+actual map lookup, complete47C840 decrement semantics, both visibility-byte and
+flag updates, redraw/discovery gating, old-bit notification and optional local
+refresh. Read [CELL_VISIBILITY_CHANGE_1006.md](CELL_VISIBILITY_CHANGE_1006.md).
+Fresh private evidence contains96 complete wrapper/parent/map/decrement roots,
+192 supplied mask calculations,90 redraw/discovery calls,15 refresh calls and
+six unchanged returns. Normal/sanitizer/uncached replays each retain96 hits/zero
+misses. Accepted expectation SHA256 is
+`33996ff417f7ec45212e3f6db53e34426966207eb14d2b815a1e8ccf09323483`.
+
+Mask calculator6A8D40, redraw6AADD0, refresh47BE00 and discovery effects below
+568520 remain supplied. The recovered 568520 parent is still a boundary here;
+spread ownership, structure membership and production sight scheduling remain
+unjoined, so SDL discovery is unchanged. Next recover the required stock mask
+calculator branch and verified spread initialization, then compose actual Boot
+Camp structure membership and ordinary movement-driven sight. No workers,
+Windows actions or runtime executable-read expansion.
+
 ## Reveal-area parent — 2026-10-18 UTC
 
 Complete base54A110 now preserves projected center composition, radius clamp/

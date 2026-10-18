@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Ordinary Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) adds the
+stock-E1 zero-final-argument path through wrappers62FCA0/499FC0. It preserves
+actual Cell lookup, counter/flag/visibility-byte mutation, redraw/discovery
+gates and the old-bit notification argument. Visibility-mask calculation,
+redraw/refresh effects and production scheduling remain explicit boundaries.
+
 [Reveal-area](REVEAL_AREA_1006.md) adds the complete SDL-free base54A110 parent
 below Techno sight. It preserves projected center/radius/House gates, supplied
 spread-table selection, circular admission, distinct Cell tables, shared

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Ordinary Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) matches96 fresh
+stock-E1 calls through base62FCA0/499FC0 with actual map548070 and decrement
+child47C840. It covers192 supplied mask outputs,90 redraw/discovery paths,15
+refreshes and six unchanged returns. Normal/sanitizer/uncached replays retain96
+hits and zero misses. Mask/redraw/discovery/refresh children and production
+scheduling remain supplied or unjoined.
+
 [Reveal-area parent](REVEAL_AREA_1006.md) matches48 fresh complete base54A110
 roots with actual height projection, table square root and FTOL:2,437 distance
 paths,4,863 Cell observations,2,341 flag40 writes and1,483 supplied visibility
