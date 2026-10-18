@@ -1,5 +1,20 @@
 # Architecture and bounded milestone
 
+[Original Boot Camp](BOOT_CAMP.md) is the next integration target. Load the actual
+mission records and infantry into the existing asset/map/production ownership
+boundaries; recover encountered event/action, discovery and infantry behavior
+through connected lessons. A static map is a checkpoint, not playable tutorial
+completion. This priority supersedes older movement-only next-step paragraphs;
+keep two-tank regressions and existing guards. No second tutorial simulation or
+full generic mission framework is required before the first lesson.
+
+The first Boot Camp checkpoint adds immutable asset-layer mission/CSF readers,
+an SDL-free bounded event-condition kernel and an explicitly static platform
+preview. `Renderer::drawMap` reuses terrain/scenery without constructing a dummy
+tank/Simulation. Definition records are not mutable actors; the preview owns no
+second simulation. Actual infantry walking, scheduler/actions and discovery must
+join the existing production map/actor ownership before a lesson can advance.
+
 [Cell wall damage](MAP_WALL_DAMAGE_1006.md) extends the existing mutable wall
 records with the actual removal parent, recursive damage and shared wall/RNG
 kernels. Bounds/map/zone/recalculation/expiration remain named supplied services.

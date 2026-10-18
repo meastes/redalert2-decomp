@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Boot Camp](BOOT_CAMP.md) adds925 complete original event6E6050 paths for
+discovery4, selection33, timer13 and scenario seconds47, including24 actual
+House4ED760 lookups. Normal/sanitizer current-native replays retain ABI/input/
+source/runner/receipt guards; no original instructions are patched. This proves
+bounded conditions, not pulse production, discovery, scheduling, actions or
+infantry. Authored mission/CSF readers and the actual SDL content/selection
+preview are separately tested, with presentation approximations explicit. No
+playable tutorial/objective transition or original whole-frame claim follows.
+
 [Cell wall damage](MAP_WALL_DAMAGE_1006.md) matches514 scenarios /624 actual
 original calls, including110 recursive calls, actual inclusive RNG and complete
 wall-update children. Return values, selected Cell stores/events and RNG state

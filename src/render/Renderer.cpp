@@ -489,10 +489,7 @@ void Renderer::drawScene(const Simulation* sim,int tick,bool terrainOcclusion,bo
         const auto origin=viewportOrigin();
         drawVehicle(*sim,{p.x-origin.x,p.y-origin.y},{0,0,renderWidth_,renderHeight_},shadows,useShadowCache,useVoxelCache);
     }
-    for(int y=0;y<height;++y)for(int x=0;x<width;++x) {
-        const int sx=std::min(renderWidth_-1,int(x/camera.zoom)),sy=std::min(renderHeight_-1,int(y/camera.zoom));
-        pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);
-    }
+    presentColors();
     const auto target=scene?(scene->selected>=0?scene->actors[std::size_t(scene->selected)].state.destination:Coord{}):
         (sim->selected&&sim->drive.hasDestination?sim->drive.destination:Coord{});
     if(target!=Coord{}) {
@@ -510,6 +507,16 @@ void Renderer::drawScene(const Simulation* sim,int tick,bool terrainOcclusion,bo
             put(int(at.x)+sx*(r-i),int(at.y-8*camera.zoom)+sy*h);put(int(at.x)+sx*r,int(at.y-8*camera.zoom)+sy*(h-i));
         }
     }
+}
+void Renderer::presentColors() {
+    for(int y=0;y<height;++y)for(int x=0;x<width;++x) {
+        const int sx=std::min(renderWidth_-1,int(x/camera.zoom)),sy=std::min(renderHeight_-1,int(y/camera.zoom));
+        pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);
+    }
+}
+void Renderer::drawMap() {
+    if(!valid_||!(camera==previous_))terrain();
+    colors_=ground_;presentColors();
 }
 int Renderer::hitOwnedActor(const OwnedUnitDrawScene& scene,double x,double y)const{
     double distance=1e30;int selected=-1;
