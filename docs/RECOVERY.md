@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now passes ordinary input,
+complete target-preserving drawing, actual resident arrival, vacated-Cell entry,
+later independent commands and a curved Advance6 self-Scatter case. Normal
+`--owned-demo` explicitly adopts the existing profile; low-level defaults remain
+guarded. This adds native integration evidence, not new original behavior or
+whole-frame fidelity. Rebuilt normal/sanitizer runners replay the original139
+results with current identities. A different staging schedule remains a preserved
+terrain-profile refusal and next recovery task.
+
 The production two-tank Scatter comparator now supports the existing
 [original-result reuse protocol](ORIGINAL_RESULT_REUSE.md) across eligible native
 changes. Fresh and normal/sanitizer replays retain all139 encounter results and

@@ -18,7 +18,7 @@ namespace {
 constexpr int Width=1024,Height=720;
 struct SdlQuit { ~SdlQuit(){SDL_Quit();} };
 void check(bool ok) {if(!ok) throw std::runtime_error(SDL_GetError());}
-struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false,resident=false,residentSmoke=false,owned=false,ownedSmoke=false;int speed=3,detail=2;};
+struct Options {std::filesystem::path data,directionData,renderData,rasterData,crossingOutput;std::string map="mp03t4.map",render,playerColor="DarkRed";bool smoke=false,timingSmoke=false,lightDemo=false,crossingDemo=false,crossingSmoke=false,crossingLight=false,terrain=false,terrainSmoke=false,parked=false,resident=false,residentSmoke=false,owned=false,ownedSmoke=false,ownedScatterSmoke=false;int speed=3,detail=2;};
 Options options(int argc,char** argv) {
     Options o;if(const auto* p=std::getenv("RA2_DATA_DIR")) o.data=p;
     for(int i=1;i<argc;++i) {
@@ -34,6 +34,7 @@ Options options(int argc,char** argv) {
         else if(arg=="--terrain-demo")o.terrain=true;
         else if(arg=="--owned-demo")o.terrain=o.owned=true;
         else if(arg=="--owned-smoke-test"){o.terrain=o.owned=o.ownedSmoke=true;o.crossingOutput=value();}
+        else if(arg=="--owned-scatter-smoke-test"){o.terrain=o.owned=o.ownedSmoke=o.ownedScatterSmoke=true;o.crossingOutput=value();}
         else if(arg=="--resident-demo")o.terrain=o.resident=true;
         else if(arg=="--resident-smoke-test"){o.terrain=o.resident=o.residentSmoke=true;o.crossingOutput=value();}
         else if(arg=="--parked-cliff-demo")o.terrain=o.parked=true;
@@ -64,8 +65,9 @@ Options options(int argc,char** argv) {
               <<"--terrain-smoke-test PRIVATE_OUTPUT_DIR tests SDL crossing, ramp and parked cliff.\n"
               <<"--resident-demo stages a mover and an allied inspection-only parked Rhino; select mover then G.\n"
               <<"--resident-smoke-test PRIVATE_OUTPUT_DIR checks two actors, selection isolation, blocked orders and empty movement.\n"
-              <<"--owned-demo enables commands for either Rhino on one shared mutable map; G moves selected tank +2 cells.\n"
-              <<"--owned-smoke-test PRIVATE_OUTPUT_DIR checks actual SDL two-tank commands, movement and drawing.\n"
+              <<"--owned-demo enables two commandable Rhinos and bounded resident displacement; G moves selected tank +2 cells.\n"
+              <<"--owned-smoke-test PRIVATE_OUTPUT_DIR retains the ordinary two-tank movement/drawing regression.\n"
+              <<"--owned-scatter-smoke-test PRIVATE_OUTPUT_DIR checks actual SDL resident displacement and Advance6.\n"
               <<"--detail 0..2 selects graphics detail, default 2; stock lights require 2.\n"
               <<"RA2_DATA_DIR supplies the data folder when --data-dir is omitted.\n"
               <<"Left click: select. Right click: direct route (up to 23 cells). Ctrl-right click: append waypoint.\n"
@@ -103,7 +105,7 @@ void terrainMembership(const ra2::Simulation& sim) {
 int main(int argc,char** argv) {
     try {
         const auto o=options(argc,argv);ra2::GameAssets assets(o.data,o.map,o.directionData,o.renderData,o.rasterData);if(o.terrain)ra2::prepareTerrainAssets(assets);ra2::prepareStaticScenery(assets);
-        if(o.owned)return ra2::runOwnedSdl(assets,{o.speed,o.detail,o.playerColor,o.render,o.ownedSmoke,o.crossingOutput});
+        if(o.owned)return ra2::runOwnedSdl(assets,{o.speed,o.detail,o.playerColor,o.render,o.ownedSmoke,o.crossingOutput,o.ownedScatterSmoke});
         std::optional<ra2::CrossingScenario> crossing;if(o.crossingDemo)crossing.emplace(assets);
         const auto spawn=crossing?std::pair{86,101}:o.terrain?(o.parked?std::pair{51,72}:std::pair{65,26}):assets.spawn();
         std::cout<<"Verified engine data: "<<assets.engineDataSource<<"; initial temperate archive registration\n";

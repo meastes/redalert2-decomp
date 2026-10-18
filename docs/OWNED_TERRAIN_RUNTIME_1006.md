@@ -1,5 +1,13 @@
 # Two commandable Units on one owned terrain world
 
+[SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now explicitly adopts
+ordinary Scatter/Advance6 in normal owned play/reset after actual acceptance.
+The optional factory argument stays guarded, and ordinary smoke retains its
+previous profile. Destination delay8 is supplied consistently with the original
+encounter. Earlier refusals below retain their checkpoint scopes; other routes/
+timings can still enter unsupported terrain children. See the current note and
+opening handoff for that preserved failure, proof scopes and next recovery.
+
 Normal movement acceptance now uses [bounded command validation](BOUNDED_COMMAND_VALIDATION.md),
 with zero future ticks. Full-journey previews described below remain diagnostics;
 their former role as a mandatory runtime command gate is superseded. Current

@@ -1,4 +1,75 @@
-# Handoff — occupied-area encounter capability in progress
+# Handoff — bounded two-tank displacement
+
+## Ordinary SDL resident displacement — 2026-10-18 UTC
+
+Normal `./run.command --owned-demo` and reset now explicitly select the existing
+`ordinaryScatter` profile on the actual production owners. A real SDL input/
+drawing sequence demonstrates resident displacement and arrival, entry into the
+vacated Cell and later independent commands. A second ordinary curved sequence
+reaches actual Advance6 self-Scatter and arrival. Low-level factory defaults remain
+guarded; `--owned-smoke-test` retains its prior ordinary0/2/7 regression profile.
+See [OWNED_SCATTER_SDL_1006.md](OWNED_SCATTER_SDL_1006.md) for commands, exact
+scenario, evidence boundaries and the remaining terrain refusal.
+
+The final rebuilt arm64 app passes **2,034 SDL frames /56 PPMs**. Resident1 is
+dispatched once at tick497 and actually reaches the selected92,103 Cell,
+XYZ23680,26496,416, clearing its target at tick553. Complete drawing immediately
+after Process0 preserves the target before routing. Actor0 later enters the
+vacated93,104 Cell; actor1 independently moves again and takes body/turret orders.
+Masked input preserves both actors' positions/destinations/all24 queues/commands/
+targets and time. A later reset/curve reaches Advance6 at tick514, dispatches the
+mover itself from the late head Cell, and reaches92,104/clears at tick556.
+Both paths retain distinct membership/resources/poses/targets and warm drawing.
+Pause/resume/reset pass. These are native SDL observations, not original UI/frame
+or pathfinding evidence. Routing, staging, controls and scheduling remain supplied.
+
+The factory now explicitly supplies destination delay8, matching the original-
+backed encounter input: wait558 receives8 and retry530 clears. No recovered
+algorithm changes. Native checks retain target/counter-rebound clone isolation
+and propagated preview faults, and add out-of-domain/overlong/masked command
+refusals preserving the full selected source snapshot and warm pixels. An initial
+new assertion incorrectly expected8 in retry530; the recovered destination
+routine identified the assertion error, which was corrected before acceptance.
+
+The inspected candidate and final app have identical traces and all56 PPMs.
+The retained **1,573-frame ordinary SDL** regression has identical trace/all58
+PPMs to `private/target-drawing-sdl-20261017/`. Final app SHA256:
+`8842d405f5a6ce088193bb6bd89c9cc56bfaeaaf3bb618ab8839be4d3195dbe0`.
+Evidence/logs/validation: `private/owned-scatter-sdl-20261018/` (`final/`,
+`ordinary/`, `original-{normal,sanitize}/`, adjacent audits and `validation.json`).
+Both rebuilt current runners match **139 results /256 original Process roots /
+6 complete draws**, with changed native source/runner identities and **zero
+original execution**. They reuse key
+`c054b09bc8d6f7808eca534940c93e3d4b2a98a1ef7a826ef6ed3c12596269d2`.
+Original origin/checkpoint metadata stays historical and untouched; SDL policy
+comes from current source/receipts. Selected Process snapshots are not a complete
+ordered-store proof. No unchanged original matrix or closed finalizer was rerun.
+
+**1,187 Python tests,67 root CTests and both dedicated normal/sanitizer runtime
+checks pass.** Final build14.74s; dedicated builds7.39s/6.80s and checks7.12s/
+46.75s; final/ordinary SDL17.50s/13.71s; original replays11.98s/8.36s (native
+comparison0.032s/0.491s); Python8.95s CLI /6.381s reported; `./test.command`2.16s.
+Some checks overlap; these costs are not additive or a project-wide speedup.
+Manual repair and total task wall were not separately measured.
+
+**Known remaining failure:** the first SDL attempt used200 ticks per staging
+move. Nearby selected92,105 at tick841; the next live route later entered the
+existing terrain-profile refusal (after the last successful tick846). Its true
+failed log/trace/frames remain in `candidate-a1/`; its binary was not separately
+retained. The accepted scenario uses the measured110/137/95/114 staging waits.
+No terrain guard, original nearby order or destination was changed to force it.
+Other timings/routes can still stop the prototype on unsupported terrain children;
+commands do not guarantee arrival and live prefixes are not rolled back. Next
+identify that exact refused query/Cell and recover its needed child/profile,
+retaining original-selected destinations and all guards until justified.
+
+Try `./build.command`, `./run.command --owned-demo`, or the reproducible input/
+drawing check `./run.command --owned-scatter-smoke-test private/try-scatter-sdl`.
+Only Apple Silicon macOS is tested. Local verification is not independent
+acceptance or whole-frame fidelity. No new runtime executable reads, external
+code/dependencies, workers, Windows actions, downloads or system changes.
+Base RA2/YR and the full-game goal remain incomplete. Older gate descriptions
+below retain their checkpoint scopes.
 
 ## Reuse original encounter results across native changes — 2026-10-17
 
