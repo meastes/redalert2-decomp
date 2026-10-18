@@ -1,5 +1,70 @@
 # Handoff — bounded two-tank displacement
 
+## Candidate overlays and crossing crushing marker — 2026-10-18 UTC
+
+The single preparation/Advance kernels now join actual overlay admission,
+candidate Crushable selection, retained-Cell crossing and actor59F/raw velocity
+stores through optional borrowed fields. Both diagnostic compositions match
+**56 complete original actor0 Process roots**: 112 overlay admissions, 48 candidate
+byte stores, 56 crossing consumers, 24 flag stores, 20 velocity stores and eight
+admission4-to-zero overrides. Type+264 is its index, distinct from Cell+44 and
+animation+26C. Read [PROCESS_OVERLAY_1006.md](PROCESS_OVERLAY_1006.md) for exact
+addresses, commands, supplied boundaries and next integration.
+
+This remains an internal movement dependency. Production defaults and overlay
+traversal guards are unchanged; no destruction or new playable SDL interaction is
+claimed. The newly reached Cell entry supplies overlay27A=0 and refuses nonzero.
+Initial records/associations, route finding, unpromoted ability state and named
+Mark/notification/mission/post-Cell effects remain supplied. The actual repeated
+type query, conditional ability, flag-before-velocity stores and raw float32 bits
+are preserved. A propagated late type fault retains the preceding flag store;
+no rollback or complete Unit tick is claimed. Commands predict zero future ticks.
+
+Canonical proof: `private/candidate-overlay-20261018/fresh-a6/` and adjacent audit.
+Strict normal and ASan/UBSan `replay-*-a6.json`/audits retain current source/binary/
+input/receipt identities and execute current C++ with zero original execution.
+Native guards cover live fields, retained identity, skipped/missing queries,
+raw bits and late faults. The arm64 app rebuild, **68 root CTests, 1,202 Python
+tests, both borrowed checks and both dedicated runtime checks in normal and
+sanitizer builds pass**. No SDL rerun is needed or claimed for this unwired layer;
+the positive-neighbor SDL baseline below retains its scope. Local verification
+is not independent acceptance or whole-frame fidelity.
+
+Both rebuilt production encounter runners also retained139 results /256 original
+Process roots /6 draws using require-hit key
+`9fc6378d845762e6b91a53776b832d5f5e01356d1f3cd68882a99fe12c74f945`.
+Those receipts precede a Python native-source-list registration repair; all
+compiled sources, runners and inputs are unchanged. They keep their actual
+generation identities and are not relabeled as current-key receipts. The private
+validation records this exact metadata-only difference. No unchanged original
+matrix or closed finalizer was rerun. Future reuse must retain genuine guards.
+
+Earlier attempts remain: a1 refused uninspected Cell entry; a2's ability observer
+was too broad; a3 lacked an actual Next-Cell warning event; a4 passed. Broad tests
+then caught nine missing-header dependency checks; one source-set repair left a
+second registration to fix. Final focused74/full1,202 checks pass. The succeeding
+a5/a6 proofs preserve identical commands/labels/answers with fresh source
+identities. No original instructions were patched. Logs, inspections, receipts
+and `validation.json` stay private under `private/candidate-overlay-20261018/`.
+
+Measured CLI costs: final fresh20.53s (17.733s original); normal/sanitizer strict
+replay4.38s/7.20s; encounter hits11.03s/11.51s; app build38.04s; dedicated builds
+24.81s/24.75s and checks9.58s/72.08s; Python25.09s; `./test.command`2.01s;
+borrowed checks0.30s/0.35s. Repairs required additional focused/full checks and
+fresh proof identities; earlier logs are retained. Some work overlapped; samples
+are not additive or project-wide speed claims. Manual repair/total task wall
+were not separately measured. Existing original-result and parsed-import reuse
+remain in place; native results/pass-fail are never cached.
+
+Try `./build.command`, `./test.command`, `./run.command --owned-demo`; diagnostic
+proof/replay commands are in the subsystem note. Next recover destruction and
+the relevant Unit tick, then bind one actual overlay interaction to production
+owners before permitting ordinary SDL traversal. Routing, startup, controls and
+scheduling remain supplied. General pathfinding, combat, base RA2/YR and the
+full-game goal remain incomplete. Only Apple Silicon macOS is tested. No workers,
+Windows actions/transfers, downloads, system changes, external code/dependencies
+or runtime executable-read expansion were added.
+
 ## Complete Unit overlay admission dependency — 2026-10-18 UTC
 
 The separate `overlayUnitAdmission` entry now executes actual overlay/House/wall/

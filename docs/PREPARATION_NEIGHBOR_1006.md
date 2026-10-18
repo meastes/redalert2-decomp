@@ -1,5 +1,11 @@
 # Preparation neighbor queries beside overlays
 
+[PROCESS_OVERLAY_1006.md](PROCESS_OVERLAY_1006.md) records the later separate
+complete actor0 proof for candidate Crushable and the crossing59F/velocity
+consumer. It supersedes those pending-child descriptions only in its diagnostic
+binding; this note's original/SDL neighbor scope and production traversal guards
+remain unchanged. Overlay destruction and ordinary runtime entry stay open.
+
 The two-tank prototype now handles both zero and positive Crushable preparation
 neighbors on the actual map. A positive look-ahead selects the first direction
 and writes curve64=1 through the single Process kernel. It does not permit

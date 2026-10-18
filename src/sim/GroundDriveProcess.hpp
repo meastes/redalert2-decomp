@@ -56,6 +56,9 @@ struct GroundDriveProcessServices {
     // the first direction and stores curve64=1 in the result-bearing join.
     // Absence retains the legacy wordCell validation and overlay-free scope.
     std::function<std::uint8_t(std::int16_t,std::int16_t)> ordinaryNeighbor;
+    // Retained candidate overlay after actual first admission and Mark(1).
+    // Null retains the earlier overlay-free preparation scope.
+    const GroundDrivePreparationOverlayServices* candidateOverlay=nullptr;
 };
 // Complete Process/preparation in the ordinary healthy, Accelerates=0,
 // IsTrain=0, Passive=0, mission=Move, on-map, nonbridge empty-ground profile.

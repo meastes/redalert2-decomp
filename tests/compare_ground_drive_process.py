@@ -11,7 +11,7 @@ from presentation_evidence import private_path,hash_file,validate_receipt,check_
 from verify_ground_drive_process import verify
 SOURCES=tuple(dict.fromkeys((*PLACEMENT_SOURCES,'src/sim/GroundDriveProcess.hpp','src/sim/GroundDriveProcess.cpp',
  'tests/ground_drive_process_vectors.cpp','tests/original_ground_drive_process.py','tests/compare_ground_drive_process.py',
- 'tools/verify_ground_drive_process.py','tests/original_movement.py','tests/movement_profiles.py','src/sim/Drive.cpp','src/sim/GroundDriveAdvance.hpp','src/sim/GroundDriveAdvanceResult.hpp','src/sim/GroundDriveAdvance.cpp','tests/original_ground_drive_advance.py',
+ 'tools/verify_ground_drive_process.py','tests/original_movement.py','tests/movement_profiles.py','src/sim/Drive.cpp','src/sim/GroundDriveAdvance.hpp','src/sim/GroundDriveAdvanceResult.hpp','src/sim/GroundDriveAdvance.cpp','src/sim/GroundDriveOverlay.hpp','tests/original_ground_drive_advance.py',
  'src/assets/MovementData.hpp','src/assets/MovementData.cpp','src/assets/PreparedData.hpp','src/assets/PreparedData.cpp',
  'src/assets/Bytes.hpp','src/assets/MapCoordinateCell.hpp','src/assets/MapCoordinateCell.cpp',
  'src/assets/MapCellChildren.hpp','src/assets/MapCellChildren.cpp','src/assets/RenderData.hpp','src/assets/RenderData.cpp','src/render/Lighting.hpp','src/render/Lighting.cpp')))

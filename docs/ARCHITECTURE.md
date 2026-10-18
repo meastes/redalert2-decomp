@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Candidate overlay Process](PROCESS_OVERLAY_1006.md) now joins actual candidate
+Crushable selection and crossing59F/raw velocity stores through the existing
+preparation/Advance kernels. Optional typed services borrow fields and retain the
+crossed Cell without an extra lookup. Both diagnostic compositions match complete
+original actor0 roots; production defaults and overlay traversal guards remain.
+Destruction, the relevant Unit tick and a production interaction remain next.
+
 [Overlay admission](OVERLAY_UNIT_ADMISSION_1006.md) extends the single Unit
 admission kernel with optional borrowed Cell/type/House/warhead fields. Complete
 original-root and native replay evidence covers wall/Crusher/weapon decisions;
