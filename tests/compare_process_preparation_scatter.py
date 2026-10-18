@@ -12,16 +12,23 @@ SOURCES=tuple(sorted(set((*parent.SOURCES,
  'tests/compare_process_preparation_scatter.py','tests/original_process_preparation_scatter.py',
  'tools/verify_process_preparation_scatter.py','tests/test_process_preparation_scatter_evidence.py'))))
 FLAGS=dict(actual_positive_route_preparation=True,actual_closest_resident=True,
+ actual_Crushable_neighbor=True,overlay_traversal_excluded=True,
  supplied_route_finder=True,complete_Process1_verified=False,production_runtime_enabled=False)
 require=parent.require
-def command(c,route=None,threshold=256,counter=-31):
+def command(c,route=None,threshold=256,counter=-31,neighbor=None):
  route=[2,3,4]+[-1]*21 if route is None else route
- return 'R '+' '.join(map(str,[threshold,counter,*route]))+' '+parent.command(**c)
+ prefix='' if neighbor is None else 'L '+' '.join(map(str,neighbor))+' '
+ return prefix+'R '+' '.join(map(str,[threshold,counter,*route]))+' '+parent.command(**c)
 def parse(cmd):
- parts=cmd.split();require(parts[0]=='R' and len(parts)>27);values=list(map(int,parts[1:27]));c=parent.parse(' '.join(parts[27:]))
+ parts=cmd.split();require(bool(parts));neighbor=None
+ if parts[0]=='L':
+  require(len(parts)>3);neighbor=list(map(int,parts[1:3]));require(0<=neighbor[0]<9 and 0<=neighbor[1]<=255);parts=parts[3:]
+ require(parts[0]=='R' and len(parts)>27);values=list(map(int,parts[1:27]));c=parent.parse(' '.join(parts[27:]))
  require(all(-2147483648<=n<=2147483647 for n in values[:2]))
  require(values[2] in range(8) and values[-1]==-1 and all(-1<=d<=7 for d in values[2:]))
- c.update(close_enough=values[0],route_counter=values[1],supplied_route=values[2:]);return c
+ c.update(close_enough=values[0],route_counter=values[1],supplied_route=values[2:])
+ if neighbor is not None:c['neighbor_overlay']=neighbor
+ return c
 def scenarios():
  def base():
   c=parent.parent.defaults();c.update(process_track=-1,head=[0,0,0],cell=9,position=[12672,12928,0],
@@ -51,6 +58,20 @@ def scenarios():
  for count in (0,3):
   c=base();c['cells'][4][7]=1;c.update(count=count,mission_return=1,initial_target=6,head=[12345,12928,17])
   yield f'close_nonzero_head_order_vector{count}',command(c,threshold=573)
+ directions=((0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1))
+ for first,(dx,dy) in enumerate(directions):
+  for second,(nx,ny) in enumerate(directions):
+   if second==(first+4)%8:continue # The source Cell must remain overlay-free.
+   for flag in (0,1,255):
+    # A zero flag retains second: differing directions enter overlay admission,
+    # outside this complete Process proof. Interior zero controls cover all64.
+    if not flag and second!=first:continue
+    # Cross a Cell boundary during this complete Process call, reaching the
+    # actual absent-overlay bypass of the downstream curve64 consumer.
+    c=base();c.update(speed=255,position=[12928-dx*256,12928-dy*256,0],
+     destination=[12928+nx*256,12928+ny*256,0],desired=first<<13,start=first<<13)
+    yield f'neighbor_{first}_{second}_Crushable{flag}',command(c,
+     route=[first,second]+[-1]*22,neighbor=((ny+1)*3+nx+1,flag))
 def generate(a):
  o=ProcessPreparationScatterOracle(a.exe);commands=[];expected=[];labels=[];per=[]
  for label,cmd in scenarios():
@@ -68,8 +89,12 @@ def validate(e,r,f,current):
  for k,v in FLAGS.items():require(e['evidence'][k] is v and r[k] is v)
  require(e['commands'] and len(e['commands'])==len(e['labels'])==len(e['expected'])==len(e['evidence']['per_case_counts']))
  require(e['evidence']['audited_complete_Process_calls']==len(e['commands']))
- for cmd,row in zip(e['commands'],e['expected']):
-  parse(cmd);require(row.count('route-counter')==row.count('process-return')==1 and row.count('actor')==4)
+ for cmd,row,counts in zip(e['commands'],e['expected'],e['evidence']['per_case_counts']):
+  c=parse(cmd);require(row.count('route-counter')==row.count('process-return')==1 and row.count('actor')==4)
+  if 'neighbor_overlay' in c:
+   require(counts.get('preparation.actual_overlay_neighbor')==1)
+   require(counts.get('preparation.curve64.'+str(int(bool(c['neighbor_overlay'][1]))))==1)
+   require(counts.get('Advance.overlay_absent',0)>0)
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('exe','native','legacy-native'):p.add_argument('--'+name,type=Path,required=True)

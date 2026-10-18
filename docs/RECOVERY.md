@@ -2,9 +2,12 @@
 
 [Preparation neighbor observations](PREPARATION_NEIGHBOR_1006.md) identify the
 former tick847 refusal as a noncrushable neighbor query beyond the destination.
-The restricted bind now passes alternate-timing actual SDL arrival;1,536 isolated
-original interior observations, earlier139-result differential replays and native
-SDL/regression evidence retain distinct scopes. Positive Crushable remains refused.
+The restricted bind now passes alternate-timing actual SDL arrival and a positive
+Crushable approach. In addition to1,536 earlier interior observations,165 complete
+actor0 Process roots match both compositions;120 new roots actually cross a Cell
+boundary and bypass the unjoined crushing consumer on overlay-free traversal.
+Normal/sanitizer reuse retains139 prior encounter results. Native SDL/regression
+evidence remains distinct; overlay traversal/destruction is still refused.
 
 [SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now passes ordinary input,
 complete target-preserving drawing, actual resident arrival, vacated-Cell entry,

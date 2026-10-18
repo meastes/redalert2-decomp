@@ -55,7 +55,8 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
     const auto wait=[&](int n){for(int i=0;i<n;++i)add("advance",{},{},true);};
     std::uint16_t wantedBody=0,wantedTurret=0;Coord stopped{},initial0{},initial1{};
     int pauseTick=0,curveSeven=0;bool curveChecking=false;std::array<Coord,2> sevenPositions{};std::ofstream trace;
-    bool residentChecking=false,selfChecking=false,alternatePassed=false;
+    bool residentChecking=false,selfChecking=false,alternatePassed=false,crushableChecking=false,crushablePassed=false;
+    int crushableStores=0;
     int residentDispatches=0,counterStores=0,residentPendingDraws=0,residentTargetFrames=0,selfSix=0,selfDispatches=0,selfPendingDraws=0;
     Coord residentStart{},residentDestination{},selfResident{},selfDestination{};
     std::array<Coord,2> refusedPositions{},refusedDestinations{};
@@ -220,6 +221,31 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
             "SDL alternate displaced actor lost independent commands");});
         add("alternate-reset",[&]{key(SDLK_R);},[&]{require(runtime->tick()==0&&runtime->selected()==-1&&position(0)==initial0&&position(1)==initial1,
             "SDL alternate reset retained movement");});
+        // The original map has a Crushable overlay at85,103. Approach it from
+        //87,101 to86,102 using ordinary input; never traverse the overlay Cell.
+        setupMove(0,87,101,120);
+        add("crushable-order",[&]{crushableChecking=true;stopped=position(0);click(target(86,102),SDL_BUTTON_RIGHT);},[&]{
+            require(runtime->status=="DIRECT ROUTE ACCEPTED"&&runtime->tick()==120&&position(0)==stopped&&position(1)==initial1,
+                "SDL Crushable approach command refused or predicted movement");});
+        wait(120);
+        add("crushable-arrival",{},[&]{
+            require(crushableStores==1&&!runtime->moving(0)&&!runtime->moving(1)&&position(0)==target(86,102)&&
+                position(1)==initial1&&!runtime->world().movementTarget(0),"SDL positive curve64 approach/arrival/independence failed");
+            crushablePassed=true;crushableChecking=false;
+        });
+        add("crushable-traversal-refusal",[&]{
+            refusalTick=runtime->tick();
+            for(int id:{0,1}){auto a=runtime->world().actor(id);refusedPositions[id]=position(id);refusedDestinations[id]=a.state.destination;
+                refusedQueues[id]=a.state.route;refusedCommands[id]=a.commands;refusedTargets[id]=runtime->world().movementTarget(id);}
+            click(target(85,103),SDL_BUTTON_RIGHT);
+        },[&]{
+            require(runtime->status!="DIRECT ROUTE ACCEPTED"&&runtime->tick()==refusalTick,"SDL accepted overlay traversal or changed time");
+            for(int id:{0,1}){auto a=runtime->world().actor(id);require(position(id)==refusedPositions[id]&&a.state.destination==refusedDestinations[id]&&
+                a.state.route==refusedQueues[id]&&a.commands==refusedCommands[id]&&runtime->world().movementTarget(id)==refusedTargets[id],
+                "SDL overlay traversal refusal changed actor orders/targets/pose");}
+        });
+        add("crushable-reset",[&]{key(SDLK_R);},[&]{require(runtime->tick()==0&&runtime->selected()==-1&&position(0)==initial0&&position(1)==initial1,
+            "SDL Crushable reset retained movement");});
     }
     while(running){
         Action* action=options.smoke?&actions.at(std::size_t(frame)):nullptr;
@@ -269,6 +295,11 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
             else{
                 auto calls=OwnedTerrainRuntime::calls(runtime->world());
                 if(options.scatterSmoke)for(int id:{0,1}){
+                    calls[std::size_t(id)].driveStore=[&,id](int off,int value){
+                        if(!crushableChecking||off!=0x64||value!=1)return;
+                        require(id==0,"SDL Crushable curve store changed the wrong actor");++crushableStores;
+                        trace<<"{\"event\":\"actual-curve64\",\"tick\":"<<runtime->tick()<<",\"actor\":"<<id<<",\"value\":1}\n";
+                    };
                     calls[std::size_t(id)].actorStore=[&,id](int off,int value){
                         if(!residentChecking||off!=0x53c)return;
                         require(id==0&&value==10,"SDL preparation counter changed the wrong owner/value");++counterStores;
@@ -349,10 +380,10 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         }
         ++frame;
         if(options.smoke&&std::size_t(frame)==actions.size()){
-            if(options.scatterSmoke)require(alternatePassed&&residentDispatches==2&&residentPendingDraws==2&&selfSix==1&&selfDispatches==1&&selfPendingDraws==1,"SDL Scatter acceptance missing");
+            if(options.scatterSmoke)require(alternatePassed&&crushablePassed&&crushableStores==1&&residentDispatches==2&&residentPendingDraws==2&&selfSix==1&&selfDispatches==1&&selfPendingDraws==1,"SDL Scatter acceptance missing");
             else require(curveSeven==1,"SDL result7 acceptance missing");
             require(view.voxelHits>0&&view.shadowHits>0,"SDL shared warm caches never reused");
-            if(options.scatterSmoke){std::cout<<"Owned Scatter SDL: "<<frame<<" frames; both resident timing cases and actual arrival, vacated Cell entry, independent later commands, actual Advance6 self-Scatter, target-preserving complete drawing, pause/reset and warm caches: PASS (native integration only)\n";return 0;}
+            if(options.scatterSmoke){std::cout<<"Owned Scatter SDL: "<<frame<<" frames; both resident timing cases and actual arrival, vacated Cell entry, independent later commands, actual Advance6 self-Scatter, positive Crushable approach and overlay traversal refusal, target-preserving complete drawing, pause/reset and warm caches: PASS (native integration only)\n";return 0;}
             std::cout<<"Owned SDL: "<<frame<<" frames; both selected actors, concurrent movement, stop/deferred body/turret, occupied/future refusal, append/replacement/aim, pause/reset, shared membership/drawing, actual Advance7 curve and later arrival: PASS (native integration only)\n";return 0;
         }
         if(!options.smoke)SDL_Delay(std::min(8u,std::max(1u,pacer.sleepHint(milliseconds))));

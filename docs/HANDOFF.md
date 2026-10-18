@@ -1,5 +1,78 @@
 # Handoff — bounded two-tank displacement
 
+## Positive Crushable neighbor during ordinary movement — 2026-10-18 UTC
+
+Normal `--owned-demo` now handles a valid positive Crushable overlay beside a
+route. The single preparation kernel queries with the original second direction,
+then substitutes the first direction, stores normalized curve64=1 and continues
+through actual movement. Terrain binding returns the actual overlay byte from
+the same mutable map; clones rebind it. Legacy void facades retain positive
+refusal. All overlay traversal/admission/destruction exclusions remain. See
+[PREPARATION_NEIGHBOR_1006.md](PREPARATION_NEIGHBOR_1006.md) for exact commands,
+original addresses, supplied boundaries and retained attempts.
+
+Fresh exact-binary comparison matches **165 complete actor0 Process roots** in
+both current borrowed and legacy compositions. The earlier45 inputs/answers/
+labels remain identical. The120 new high-speed inputs reach actual Cell crossing:
+112 actual positive stores, eight zero controls and120 actual absent-overlay
+bypasses of the later curve64 consumer. The original oracle refuses any entered
+overlay consumer; crushing effects are not recovered by this proof. The final
+borrowed ASan/UBSan replay validates the same identities/receipts and executes
+zero original code. Initial records, overlay associations, route queues, named
+effects and speed255 remain supplied; this is neither Process1 nor original UI.
+
+On unchanged `mp03t4.map`, ordinary commands move actor0 from86,101 to87,101,
+then86,102 beside the positive overlay at85,103. Native actual-owner tests record
+one positive store and exact arrival XYZ22144,26240,416 after57 ticks for the
+second move, independent actor1 records, discarded scheduled clone/fault isolation,
+warm drawing and strict overlay-command/lookup refusal. Selected snapshots do
+not expose private curve64/flag61 fields; no exhaustive private-state proof.
+Commands still predict zero future ticks and do not guarantee arrival/rollback.
+
+The final arm64 app passes **3,665 SDL frames /88 PPMs** through ordinary event
+input/drawing. The positive store occurs at tick140 after120 staging ticks;
+arrival is checked at tick240, followed by refused85,103 input and reset. The
+entire prior3,418-frame trace and all81 PPMs are byte-identical. The separate
+1,573-frame ordinary trace/all58 PPMs are also unchanged. New order/arrival frames
+were visually inspected. This establishes native integration, not whole-frame
+fidelity. App SHA256 is recorded in the adjacent private validation receipt.
+
+Current normal/sanitizer encounter replays retain **139 results /256 original
+Process roots /6 complete draws** with hits on key
+`9fc6378d845762e6b91a53776b832d5f5e01356d1f3cd68882a99fe12c74f945` and zero
+original execution. Native comparisons and genuine identities still run;
+historical original metadata is not relabeled. No unchanged matrix or closed
+finalizer is rerun. **1,192 Python tests, all67 root CTests and both dedicated
+normal/sanitizer runtime checks pass.** Local checks are not independent acceptance.
+
+Evidence is under `private/crushable-neighbor-20261018/`: `fresh-a3/` and its
+audit, `replay-sanitize-a3.json`/audit, both `encounter-*` receipts/audits,
+`sdl-host/`, `ordinary/`, logs, inspections and `validation.json`. `fresh-a1`
+correctly refuses the unjoined zero-flag overlay admission. `fresh-a2` matched
+low-speed native answers but its replay failed the crossing-coverage assertion;
+the final inputs deliberately cross within Process. The initial restricted SDL
+attempt has no displays; host-context SDL passes without system changes. These
+failed/narrow attempts keep their true scopes. A preview-conversion attempt lacked
+Pillow; dependency-free lossless conversion provided the inspected previews.
+
+Measured CLI costs: app build27.47s; dedicated normal/sanitizer builds4.75s/19.29s;
+focused sanitizer build16.39s; dedicated checks10.86s/70.92s; final fresh proof52.36s
+(46.642s original)/sanitizer replay21.13s; encounter replays6.35s/6.03s; SDL31.34s/
+ordinary15.05s; final Python27.78s CLI /22.886s reported; `./test.command`5.53s.
+Some checks overlapped; costs are not additive or a project-wide speedup. Earlier
+focused normal builds were9.16s/3.36s; the failed/narrow original attempts cost
+additional time. Manual repair and total task wall were not separately measured.
+
+Try `./build.command`, `./run.command --owned-demo`, `./test.command`, or
+`./run.command --owned-scatter-smoke-test private/try-crushable-NEW`.
+Next recover a bounded overlay-entry/crushing interaction through its actual
+admission, candidate byte and later effects before permitting overlay traversal.
+General pathfinding, combat, original scheduling/UI, base RA2/YR and the full-game
+goal remain incomplete. Direct routing, controls, initial records and scheduling
+remain supplied. Only Apple Silicon macOS is tested. No workers, new Windows
+actions/transfers, downloads, copied code/dependencies, runtime executable reads
+or system changes. Older next-step statements below retain their checkpoint scope.
+
 ## Reduce repeated verification dependency parsing — 2026-10-18 UTC
 
 Verification now reuses parsed Python import names within each process, keyed by

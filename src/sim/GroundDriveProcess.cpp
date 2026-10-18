@@ -211,10 +211,16 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     // Actual neighbor helper calls the word lookup with wrapped word addition.
     const auto neighborX=std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.x)+nx)),
         neighborY=std::bit_cast<std::int16_t>(std::uint16_t(int(liveTarget.y)+ny));
-    if(svc.ordinaryNeighbor)svc.ordinaryNeighbor(neighborX,neighborY);
+    std::uint8_t neighborCrushable=0;
+    if(svc.ordinaryNeighbor)neighborCrushable=svc.ordinaryNeighbor(neighborX,neighborY);
     else (void)svc.wordCell(neighborX,neighborY);
+    if(neighborCrushable){
+        if(!preparationResult)throw std::invalid_argument("Crushable neighbor requires result-bearing preparation");
+        second=first;
+    }
     if(preparationResult){
-        preparationResult->services.curve64=0;write(dw,0x64,0);
+        preparationResult->services.curve64=std::uint8_t(neighborCrushable!=0);
+        write(dw,0x64,preparationResult->services.curve64);
         preparationResult->services.shortTrack60=0;write(dw,0x60,0);
     }
     int track=first*8+second;m.track=track;write(dw,0x58,track);
@@ -222,7 +228,8 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     Coord head=next;const int count=(data.transitions[std::size_t(track)].flags&8)?2:1;
     if(count==2){
         (void)svc.wordCell(cell(next.x),cell(next.y));
-        head.x=add(head.x,nx*256);head.y=add(head.y,ny*256);
+        const auto [headX,headY]=directionOffset(second);
+        head.x=add(head.x,headX*256);head.y=add(head.y,headY*256);
         const auto secondCell=svc.wordCell(cell(head.x),cell(head.y));
         const int result=admission?admission->check(secondCell,second,admissionLevel):(svc.admit(secondCell,second,admissionLevel),0);
         if(result){

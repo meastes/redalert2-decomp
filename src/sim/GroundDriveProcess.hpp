@@ -51,10 +51,11 @@ struct GroundDriveProcessServices {
     std::array<float,12> trackSpeed{};
     double uphill=1.,downhill=1.2;
     // Optional ordinary preparation look-ahead (476AC0 -> overlay+1FD).
-    // This is a query beyond the next Cell, not traversal/admission. The bind
-    // must refuse a crushable overlay until its curve64 branch is joined.
+    // This is a query beyond the next Cell, not traversal/admission. Return the
+    // actual overlay+1FD byte, or zero for an absent overlay. Nonzero selects
+    // the first direction and stores curve64=1 in the result-bearing join.
     // Absence retains the legacy wordCell validation and overlay-free scope.
-    std::function<void(std::int16_t,std::int16_t)> ordinaryNeighbor;
+    std::function<std::uint8_t(std::int16_t,std::int16_t)> ordinaryNeighbor;
 };
 // Complete Process/preparation in the ordinary healthy, Accelerates=0,
 // IsTrain=0, Passive=0, mission=Move, on-map, nonbridge empty-ground profile.

@@ -2,7 +2,11 @@
 
 The later [preparation-neighbor fix](PREPARATION_NEIGHBOR_1006.md) retains the
 first2,034 frames/56 PPMs and appends the formerly failing200-tick control. The
-current3,418-frame/81-PPM smoke reaches92,105 and clears the target at tick884.
+3,418-frame/81-PPM checkpoint reaches92,105 and clears the target at tick884.
+The current3,665-frame/88-PPM extension retains that entire prefix and adds an
+ordinary positive Crushable-neighbor approach87,101 ->86,102 beside85,103,
+actual curve64=1, arrival and strict overlay-command refusal. See that note and
+the opening HANDOFF for current receipts and the original proof's bounded scope.
 The failure/next-step account below describes the earlier checkpoint.
 
 Normal `--owned-demo` now explicitly selects the existing `ordinaryScatter`
