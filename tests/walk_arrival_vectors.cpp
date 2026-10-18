@@ -27,7 +27,16 @@ void guards(){
     on=1;secondary=0;w.head={128,128,0};w.destination={128,128,0};arrival.services.notify=[](int){};
     refused=false;try{processSelectedWalk(w,{g,f,frozen,percent,a,b},n,s,arrival,2,104,104);}catch(const std::invalid_argument&){refused=true;}
     if(!refused||w.inProcessing35!=1||b!=2)throw std::logic_error("Entered indexed Foot query must refuse");
-    std::cout<<"3 Walk arrival guards PASS\n";
+    secondary=-1;w.head={128,128,0};g.position={128,128,0};bool claimed=false;
+    arrival.services.occupy=[&](const Coord& p){
+        if(&p==&g.position)throw std::logic_error("Arrival claim must snapshot Object coordinates");
+        const auto old=p;g.position.z+=77;claimed=true;
+        if(p!=old)throw std::logic_error("Object mutation changed the claimed snapshot");
+    };
+    arrival.services.notify=[&](int){on=0;};
+    processSelectedWalk(w,{g,f,frozen,percent,a,b},n,s,arrival,3,104,104);
+    if(!claimed||g.position.z!=77)throw std::logic_error("Arrival claim snapshot guard did not execute");
+    std::cout<<"4 Walk arrival guards PASS\n";
 }
 int main(int argc,char** argv){try{
     if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}

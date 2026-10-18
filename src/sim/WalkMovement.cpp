@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/WalkMovement.hpp"
+#include "sim/WalkHeadTransfer.hpp"
 #include "sim/GroundMovementPlacement.hpp"
 #include "sim/FootCoordinates.hpp"
 #include "sim/OriginalMath.hpp"
@@ -46,18 +47,23 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
             (std::uint32_t(std::uint16_t(actor.cell450.y))<<16)));
         setActorRelativeHeight(a.ground,0,bridgeHeight,s.placement,actorStore);
         byte(a.field5a1,0x5a1,0,'A');
-        // Actual head helper71F590's empty-point path releases the old head,
-        // clears all three words, then claims the actor's live coordinates.
-        if(!service.release)throw std::invalid_argument("Walk arrival requires release occupation");
-        service.release(w.head==empty?a.ground.position:w.head);
         const auto clearHead=[&]{
             w.head.x=empty.x;event('L',0x28,std::uint32_t(w.head.x));
             w.head.y=empty.y;event('L',0x2c,std::uint32_t(w.head.y));
             w.head.z=empty.z;event('L',0x30,std::uint32_t(w.head.z));
         };
-        clearHead();
-        if(!service.occupy)throw std::invalid_argument("Walk arrival requires claim occupation");
-        service.occupy(a.ground.position);
+        // Retain this facade's named occupation services while sharing the
+        // actual head-transfer order and Object-coordinate snapshot boundaries.
+        detail::transferWalkHead(w.head,a.ground.position,empty,empty,
+            [&](const Coord& p){
+                if(!service.release)throw std::invalid_argument("Walk arrival requires release occupation");
+                service.release(p);
+            },[&](Coord){clearHead();},
+            [](Coord){throw std::logic_error("Empty Walk arrival selected a nonempty request");},
+            [&](const Coord& p){
+                if(!service.occupy)throw std::invalid_argument("Walk arrival requires claim occupation");
+                service.occupy(p);
+            });
         const auto percentage=[&]{event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);};
         if(route[0]==-1)percentage();
         if(!service.notify)throw std::invalid_argument("Walk arrival requires notification174");

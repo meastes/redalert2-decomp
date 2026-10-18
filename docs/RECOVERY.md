@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Walk head preparation](WALK_HEAD_1006.md) matches1,840 complete ordinary roots
+over635 sequences plus an initializer, with actual Infantry/mission/selector/
+RNG and overlay-free Cell entry effects. Saved/copy/alias boundaries, ordered
+head/occupation writes and full RNG state match current normal/sanitizer and
+uncached replays. The same transfer kernel serves the narrower arrival facade;
+all earlier outputs remain. Initial records/map/floor/seeding stay supplied;
+entered target/building/overlay effects, full Process preparation, production/
+SDL walking and objectives remain unjoined.
+
 [Infantry subcells](INFANTRY_SUBCELL_1006.md) match409 original sequences with
 4,964 complete classifier/occupation/release/selector roots and one actual
 initializer. Actual House/RNG/numeric children, selected ordered byte/owner
