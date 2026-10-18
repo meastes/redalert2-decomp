@@ -1,11 +1,17 @@
 # Architecture and bounded milestone
 
+[Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
+the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes
+all four verified children on one GI/shared visibility owner. It is unscheduled:
+complete500AA0 has unjoined effects before and after the suffix, so Walk arrival
+and SDL remain unchanged.
+
 [Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) adds complete
 SDL-free base54A550 over generated visibility spread ownership. It preserves
 radius slicing, two height projections, wrapped Cell lookup and ordered changed
 mask/+138/redraw effects. An explicit Boot Camp seam shares the actual Cell/mask
-owners; production arrival and SDL scheduling remain unchanged pending594C50,
-complete500AA0 and the Cell-crossing caller audit.
+owners; production arrival and SDL scheduling remain unchanged pending complete
+500AA0 and the Cell-crossing caller audit.
 
 [Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) joins both
 recovered sight directions through reveal-area and one shared visibility/mission

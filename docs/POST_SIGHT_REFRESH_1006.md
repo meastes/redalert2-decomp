@@ -90,8 +90,10 @@ are supplied children in the isolated original proof; the Boot Camp composition
 uses the separately recovered mask and records redraw state, while presentation
 of fog/shroud remains open.
 
-Next recover or explicitly bound `594C50`, then inspect complete `500AA0` and
-other Cell-crossing callers before binding `arrivalNotification(2)`. Preserve
+Mission transition `594C50` is now identified with the prior exact Commence
+kernel and composed through the explicit suffix seam. Next recover a bounded
+complete `500AA0` E1 path and inspect other Cell-crossing callers before binding
+`arrivalNotification(2)`. Preserve
 the recovered schedule order: `594C50`, `6D5E90(0,0,0,0)`,
 `6D5C30(0,0,0,0)`, then `54A550(current,0,lastSightRange+3,0)`.
 

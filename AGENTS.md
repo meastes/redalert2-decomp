@@ -70,15 +70,24 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md`. The previously supplied
+  `+1D4` child is the prior complete Mission Commence594C50 kernel:92 bytes/25
+  instructions and479 refreshed original entries. `PreparedInfantryWalk` exposes
+  it on the actual GI records, and an explicit seam composes Commence -> removal
+  -> addition -> post-sight on shared owners. Complete500AA0 inspection finds
+  4,617 bytes/1,441 instructions/182 calls with effects before and after the
+  suffix. Do not bind arrival/SDL until a bounded complete E1 argument2 path and
+  other Cell-crossing producers are verified. No workers/runtime-read expansion.
+
 - Read `docs/POST_SIGHT_REFRESH_1006.md`. Complete54A550 now preserves signed
   radius clamp/slice, both height projections, wrapped Cell composition, direct
   lookup/shared fallback and ordered mask/+138/redraw effects. Its explicit Boot
   Camp seam shares the actual Cells/startup/private mask table and uses recovered
   6A8D40. Stock E1 lastRange+3 produces radius8/205 calls; Cell63,89 proves the
   post-sight mutation without a sight counter. This remains unscheduled: `step()`,
-  arrival and SDL do not call it. Recover or bound594C50, inspect complete500AA0
-  and Cell-crossing producers, then bind the exact argument2 order. No workers or
-  runtime-read expansion.
+  arrival and SDL do not call it. Mission Commence594C50 now composes in the
+  explicit suffix seam; complete500AA0 and Cell-crossing producers remain. No
+  workers/runtime-read expansion.
 
 - Read `docs/BOOT_CAMP_SIGHT_WORLD_1006.md`. Both complete Techno sight
   directions now compose through reveal-area and the single Boot Camp
@@ -86,9 +95,9 @@ an old next-step paragraph into a permanent prerequisite.
   and veterancy. Repeated sight restores before adding; moved composition
   restores old-only Cells, decrements new-only Cells and discovers both objective
   structures once. This remains an explicit unscheduled seam: `step()`, arrival
-  and SDL do not invoke it. `54A550` is now recovered/composed separately;
-  recover or bound supplied `+1D4` and inspect other Cell-crossing sight producers
-  before runtime wiring.
+  and SDL do not invoke it. `54A550` and `+1D4` are now recovered/composed in the
+  explicit suffix seam; inspect complete500AA0 and other Cell-crossing sight
+  producers before runtime wiring.
 
 - Read `docs/CELL_VISIBILITY_CHANGE_1006.md`. Complete62FCA0/499FC0 selects
   decrement47C840 or increment47C8A0 from the final argument low byte. Preserve
@@ -106,10 +115,9 @@ an old next-step paragraph into a permanent prerequisite.
   `501B69..501BCF` is joined: supplied `+1D4`, then `+41C` removal, `+418`
   addition and supplied `54A550` with current coordinates/wrapped last-range+3.
   Complete500AA0, all children, entry path and production wiring remain open.
-  Both sight children and `54A550` are recovered and composed separately. Recover
-  or bound the remaining supplied sibling before binding Walk
-  `arrivalNotification(2)` and investigate Cell crossings separately. No
-  workers/runtime-read expansion.
+  All four children are recovered and compose separately. Recover a bounded
+  complete500AA0 E1 path before binding Walk `arrivalNotification(2)`, and
+  investigate Cell crossings separately. No workers/runtime-read expansion.
 
 **Near-term priority: original Boot Camp progression.** Deliver Day 1's initial
 map/actors, original instructions, ordinary selection/movement and first actual

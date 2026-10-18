@@ -13,14 +13,17 @@ does not automatically invoke sight yet, so objective transitions remain pending
 The exact arrival sight-order suffix and complete old-sight removal are now
 recovered, along with both Cell visibility counter branches. Shared-world sight
 composition now includes the complete post-sight mask refresh as an explicit
-unscheduled seam. The mission-transition child, complete parent/crossing audit
-and production wiring remain; see
+unscheduled seam. The mission-transition child is now identified with the prior
+recovered Commence kernel, and all four suffix children compose explicitly. The
+complete parent/crossing audit and production wiring remain; see
 [INFANTRY_SIGHT_SCHEDULE_1006](docs/INFANTRY_SIGHT_SCHEDULE_1006.md).
 The static `--boot-camp-preview` remains available. Commands, evidence and limits
 are in [BOOT_CAMP_VISIBILITY_WORLD_1006](docs/BOOT_CAMP_VISIBILITY_WORLD_1006.md),
 [BOOT_CAMP_WALK_1006](docs/BOOT_CAMP_WALK_1006.md) and [HANDOFF](docs/HANDOFF.md).
 Exact post-sight behavior and evidence are in
 [POST_SIGHT_REFRESH_1006](docs/POST_SIGHT_REFRESH_1006.md).
+The complete unscheduled suffix composition and500AA0 inspection are in
+[BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006](docs/BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md).
 Only Apple Silicon macOS is tested; base RA2/YR remain incomplete.
 
 [Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes

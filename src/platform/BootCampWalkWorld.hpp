@@ -6,6 +6,7 @@
 #include "platform/BootCampMissionWorld.hpp"
 #include "platform/BootCampVisibilityWorld.hpp"
 #include "sim/TechnoSightRemoval.hpp"
+#include "sim/InfantrySightSchedule.hpp"
 #include <set>
 namespace ra2 {
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
@@ -49,6 +50,8 @@ class BootCampWalkWorld {
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     bool clear(int x,int y,int level) const;
     std::vector<int> directRoute(int,Coord) const;
+    void removeSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
+    void addSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
 public:
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;
@@ -66,9 +69,10 @@ public:
     bool move(int id,int x,int y,std::string& status);
     bool stop(int id,std::string& status);
     void step();
-    // Explicit composition seam for verification. The production arrival
-    // schedule remains unwired until its other children are recovered/bounded.
+    // Explicit composition seams for verification. Production arrival remains
+    // unwired pending the complete500AA0 E1 path and crossing-producer audit.
     void composeSight(int id);
     void composePostSight(int id);
+    void composeArrivalSight(int id);
 };
 }

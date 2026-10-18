@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp arrival sight suffix composition — 2026-10-18 UTC
+
+The previously supplied `+1D4` child is the already recovered complete Mission
+Commence594C50:92 bytes/25 instructions,479 entries in refreshed exact evidence.
+`PreparedInfantryWalk` now exposes that kernel on the actual GI mission/timers,
+and one explicit seam composes Commence -> removal -> addition -> post-sight on
+the shared Boot Camp owners. Read
+[BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md).
+Fresh movement-gate expectation SHA256 is
+`5ef36cc8ba0a6d1446e31b10b373797811e9e1131a8165e172d53f85c6047612`;
+normal/sanitizer replays and owner checks pass.
+
+Complete500AA0 inspection finds4,617 bytes/1,441 instructions/182 calls, with
+substantial argument2 effects before501B69 and another tail after54A550. The
+suffix therefore remains unscheduled; arrival/SDL are unchanged. Next recover a
+bounded complete E1 argument2 path including the post-suffix tail and inspect
+other Cell-crossing producers before wiring runtime. All106 CTests,1,328 Python
+tests and the rebuilt106-tick SDL smoke pass. No workers, Windows actions or
+runtime reads.
+
 ## Complete post-sight visibility refresh — 2026-10-18 UTC
 
 Complete base54A550 now preserves signed radius clamps/slices, both exact height
@@ -16,9 +36,10 @@ startup and recovered mask: stock E1 radius8 visits205 Cells, and `(63,89)` keep
 counter0 while changing primary mask to254 and redraw byte to1. All106 CTests,
 1,328 Python tests, normal/sanitizer owners, twelve affected exact replays and the
 rebuilt106-tick SDL smoke pass. `step()`, arrival and SDL still do not invoke
-sight. Next recover or bound mission transition594C50, then inspect complete
-500AA0 and Cell-crossing producers before binding arrival argument2. No workers,
-Windows actions or runtime reads.
+sight. Mission transition594C50 is now identified with the prior exact Commence
+kernel and composed in the explicit suffix seam. Complete500AA0 and Cell-crossing
+producers remain before arrival argument2. No workers, Windows actions or runtime
+reads.
 
 ## Boot Camp Techno sight composition — 2026-10-18 UTC
 

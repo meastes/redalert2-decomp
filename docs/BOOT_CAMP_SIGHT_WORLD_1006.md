@@ -69,11 +69,12 @@ output directory. After the final mission-owner adjustment, the rebuilt fresh
 
 `composeSight` is not called by `step()`, the arrival callback or SDL. The
 recovered argument-2 arrival suffix also contains a supplied `+1D4` mission
-transition and the now separately recovered `54A550` post-sight effect. The
-latter composes through an explicit shared-owner seam but remains unscheduled.
+transition and the now separately recovered `54A550` post-sight effect. `+1D4`
+is now identified with the prior exact Mission Commence kernel; all four children
+compose through an explicit shared-owner seam but remain unscheduled.
 Initial sight invocation, Cell-crossing sight producers,
 redraw/fog presentation and objective UI/audio/team effects remain open.
 
-Next recover or bound `+1D4` and inspect Cell-crossing callers.
+Next recover a bounded complete500AA0 E1 path and inspect Cell-crossing callers.
 Then bind the complete arrival schedule and accept actual SDL movement-driven
 Objective1 progress.

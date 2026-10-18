@@ -131,11 +131,15 @@ bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
 }
 bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
-void BootCampWalkWorld::composeSight(int id){
-    if(!player(id))throw std::invalid_argument("Boot Camp sight composition supports only the player GI");
+void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
+    if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
     auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);
     TechnoSightRemovalServices removal;removal.revealArea=[this](const TechnoSightRequest& request){visibilityWorld_->revealSight(request);};
     removeTechnoSight({sight.enabled32d,sight.ownerCountryFlag1a6,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,removal);
+}
+void BootCampWalkWorld::addSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
+    if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
+    auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);
     TechnoSightServices update;
     update.type=[this]{return TechnoSightType{veteranSight_,eliteSight_,sightRange_};};
     update.heightDivisor1324=[this]() -> const std::int32_t& {return sightHeightDivisor_;};
@@ -144,10 +148,26 @@ void BootCampWalkWorld::composeSight(int id){
     updateTechnoSight({sight.enabled32d,sight.ownerCountryFlag1a6,actor.ground.position,actor.veterancy118,
         sight.heightIncrease378,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,update);
 }
+void BootCampWalkWorld::composeSight(int id){
+    if(!player(id))throw std::invalid_argument("Boot Camp sight composition supports only the player GI");
+    removeSight(id,0,0,0,0);addSight(id,0,0,0,0);
+}
 void BootCampWalkWorld::composePostSight(int id){
     if(!player(id))throw std::invalid_argument("Boot Camp post-sight composition supports only the player GI");
     const auto& actor=actors_.at(id);const auto& sight=sight_.at(id);
     visibilityWorld_->refreshPostSight(actor.ground.position,0,
         signed32(std::uint32_t(sight.lastRange1f4)+3u),0);
+}
+void BootCampWalkWorld::composeArrivalSight(int id){
+    if(!player(id))throw std::invalid_argument("Boot Camp arrival-sight composition supports only the player GI");
+    auto& actor=actors_.at(id);auto& sight=sight_.at(id);InfantrySightScheduleServices services;
+    services.missionTransition=[this,id]{walking_->commence(id);};
+    services.removeSight=[this,id](auto a,auto b,auto c,auto d){removeSight(id,a,b,c,d);};
+    services.addSight=[this,id](auto a,auto b,auto c,auto d){addSight(id,a,b,c,d);};
+    services.postSight=[this](Coord p,auto inner,std::int32_t outer,auto disabled){
+        if(inner||disabled)throw std::invalid_argument("Boot Camp arrival post-sight supports only exact zero fixed arguments");
+        visibilityWorld_->refreshPostSight(p,0,outer,0);
+    };
+    scheduleInfantryArrivalSight({actor.ground.position,sight.lastRange1f4},services);
 }
 }

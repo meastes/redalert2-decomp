@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
+independently executed base594C50 and the separately verified suffix children.
+Complete500AA0 inspection comes only from the exact supplied base executable.
+No public/YR behavior, header, generated/lifted code or runtime read was added.
+
 [Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) follows independently
 inspected/executed base54A550,6A2970 and77F110 plus exact direct child calls.
 Public naming supplies no behavior; no YR address/header, recomp output or

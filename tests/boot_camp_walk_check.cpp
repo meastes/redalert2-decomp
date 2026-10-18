@@ -125,12 +125,15 @@ int main(int argc,char** argv){try{
         for(const auto& [id,a]:trial.actors())if(trial.player(id)){require(sightActor==-1,"Sight composition requires one player GI");sightActor=id;}
         require(sightActor!=-1,"Sight composition player GI missing");
         const auto initial=trial.missionWorld().state();require(initial.textRequests==0,"Sight composition must start before Objective1");
-        trial.composeSight(sightActor);const auto first=trial.visibilityWorld().state();
-        require(first.revealAreas==1&&first.sightAdds==1&&first.sightRemovals==0&&
+        trial.composeArrivalSight(sightActor);const auto post=trial.visibilityWorld().state();
+        require(post.revealAreas==1&&post.sightAdds==1&&post.sightRemovals==0&&
                 trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,
                 "First Techno sight composition differs");
-        trial.composePostSight(sightActor);const auto post=trial.visibilityWorld().state();
-        require(post.postSightCalls==1&&post.revealAreas==1&&post.maskCalls==first.maskCalls+205&&
+        const auto& commenced=trial.actor(sightActor).object;
+        require(commenced.mission.mission98==5&&commenced.mission.queuedA0==-1&&commenced.statusA8==0&&
+                commenced.lastAC==0&&commenced.timerStart==0&&commenced.timerPadding==0&&commenced.timerRemaining==0,
+                "No-pending Mission Commence changed the actual GI");
+        require(post.postSightCalls==1&&post.maskCalls==383&&
                 trial.visibilityWorld().at({57,89}).counter130==-1&&
                 trial.visibilityWorld().at({63,89}).counter130==0&&
                 trial.visibilityWorld().at({63,89}).primary120==254&&

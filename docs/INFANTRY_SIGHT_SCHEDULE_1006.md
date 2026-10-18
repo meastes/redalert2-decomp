@@ -75,6 +75,8 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
   --report private/infantry-sight-schedule-next.json
 ```
 
-Next recover or explicitly bound mission transition `594C50`, then inspect the
-complete `500AA0` parent and other Cell-crossing producers. Wire
+Mission transition `594C50` is now identified with the already recovered exact
+Commence kernel, and all four children compose through an explicit shared-owner
+seam. Next recover a bounded complete `500AA0` parent path and inspect other
+Cell-crossing producers. Wire
 `arrivalNotification(2)` only after those entry paths and effects are supported.
