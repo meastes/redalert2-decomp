@@ -68,13 +68,13 @@ Normal, sanitizer and uncached replays each pass 80/80. Earlier accepted `a5`
 remains the permission-false/initialized-resident checkpoint; failed `a6`
 records the initially omitted write-audit allowance and is not evidence.
 
-The complete project rebuild and all 111 CTests pass. Normal/sanitizer focused
+The complete project rebuild and all 112 CTests pass. Normal/sanitizer focused
 owner checks and the fresh 106-tick SDL regression are recorded in the Boot Camp
 preview note; production remains unchanged.
 
-This milestone remains unscheduled. The alternate query `508530`, tail child
-`6C2990` and other Day 1 actor/Cell associations remain supplied or uncomposed.
-The actual map associations and bounded dirty-effect early return are composed
+This milestone remains unscheduled. The alternate query `508530` and other Day 1
+actor/Cell associations remain supplied or uncomposed. The bounded position-
+cloak and dirty-effect early returns plus actual map associations are composed
 separately over the Boot Camp Cell. The initialized resident
 global and actual nonempty Boot Camp owner are proved separately.
 `BootCampWalkWorld::step`, arrival and SDL are unchanged. The discarded actual-

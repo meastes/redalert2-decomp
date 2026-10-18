@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp position cloak-effect exit — 2026-10-18 UTC
+
+Complete base6C2990 now has a readable coordinate/map/Cell-mask prefix and64
+fresh exact calls covering its first two ordered exits. The421-byte complete
+range is pinned; normal, sanitizer and uncached replays pass with expectation
+SHA256 `f8fe9eb9a9872ce955a9ed046a3a68178d654cfdc8fc639100c6618566e49f87`.
+Read [POSITION_CLOAK_EFFECT_1006.md](POSITION_CLOAK_EFFECT_1006.md).
+
+The discarded complete update-position preview binds this child to the actual
+current mutable Cell. Its supplied initialized cloak-generator mask is zero, so
+the Day1 preview returns before virtual+280, global object traversal, allocation
+or actor effects. Normal/sanitizer owner checks retain full isolation. The full
+rebuild, all112 CTests and a fresh106-tick host-display SDL regression pass;
+receipt is `private/boot-camp-20261018/position-cloak-effect-sdl-a1/` with
+`objectives_enabled: false`. Exact original cloak-mask startup, the entered
+effect tree, resident-bearing dirty branch and Cell-crossing production schedule
+remain open. No workers, Windows actions or runtime reads.
+
 ## Boot Camp actual Cell dirty-effect exit — 2026-10-18 UTC
 
 Complete base47BB30 now has a readable five-gate early-return kernel and64 fresh
