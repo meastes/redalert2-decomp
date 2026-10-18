@@ -1,5 +1,44 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry orders joined through Walk route refill — 2026-10-18 UTC
+
+Actual Infantry/Foot commands now join the same Walk kernel through retry wait,
+successful supplied route refill, preparation/interpolation and the actual null
+arrival command. **165 sequences /2,401 complete Process roots +72 initial orders
++three initializers** match, including all eight directions and two-Cell refill.
+**The Boot Camp preview remains static; runtime GI walking/objectives are not
+delivered.** Read [WALK_ROUTE_1006.md](WALK_ROUTE_1006.md) for scope and commands.
+
+Canonical original-only receipts: `private/infantry-walk-20261018/route-fresh-a2/`.
+`route-replay-{normal,sanitize,uncached}-a2.json` each have165 hits/zero misses,
+zero original execution. Original timer widths/signed wrapping, staged FTOL,
+53C/post-route/queue order, late Facing clock and all24 tails remain. The named
+4C3000 route provider, coordinates/map/floor/Mark/notification/animation and initial
+records remain supplied. Failed route/JumpJet/special8/nonzero admission and
+moving retarget48C refusals remain. No second simulation, production default,
+new runtime read or pathfinding claim. The new diagnostic House is distinct
+from Infantry timers; old fixtures/receipts remain unchanged.
+
+Current rebuilt normal/sanitizer `route-regression-*-a1` retain all old queued,
+admission/speed/command-Process, arrival and committed movement outputs. Ten
+focused CTests per build and100 Python tests pass. No broad capability/SDL rerun
+or unchanged original matrix. Local verification is not independent acceptance.
+The attachment retry already succeeded; static preview receipt remains
+`private/boot-camp-20261018/sdl-observations.json`.
+
+Original generation11.245s; normal/sanitizer/uncached replays0.407s/1.199s/2.748s.
+The first proof caught a native stale Facing clock; its repair reused original
+answers. Expanded a2 genuinely regenerated after new coverage/arena guards;
+all149 earlier original streams are identical. Costs and failure scopes are in
+the note/private `route-validation.json`. Total build/manual repair/task wall
+measurements are unavailable. No new dependency, Windows action or cache framework.
+
+Next bind real E1 inputs/GI ownership to existing mutable map/borrowed Cell views,
+recover encountered moving retarget/failed routes, then animation/drawing and
+ordinary SDL walking. Discovery/scheduler/actions still precede the first actual
+objective transition. Full-game goal remains active; base RA2/YR remain incomplete.
+Only Apple Silicon macOS is tested. Earlier next steps retain checkpoint scopes.
+
 ## Infantry commands through shared Foot destination — 2026-10-18 UTC
 
 The bounded ordinary Infantry parent now reaches Walk Move_To/Stop through one

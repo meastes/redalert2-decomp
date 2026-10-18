@@ -5,6 +5,7 @@
 #include "sim/UnitDiscovery.hpp"
 
 namespace ra2 {
+struct WalkRouteContext;
 struct WalkHeadActor {
     const Coord& position;
     const UnitDiscoveryActor& mission;
@@ -53,6 +54,9 @@ struct WalkQueuedContext {
     std::uint8_t& transition57b;
     std::function<WalkMovementCell&(const Coord&)> coordinateCell;
     std::function<int(WalkMovementCell&,int direction,int level,int,int)> admission;
+    // Opt-in original retry/refill caller. Legacy queued facades keep refusing
+    // an empty route. The pathfinder itself remains a named supplied service.
+    WalkRouteContext* route=nullptr;
 };
 std::uint8_t processQueuedWalk(WalkMovementState&,WalkMovementActor,
     const WalkMovementNumerics&,const WalkMovementServices&,WalkArrivalContext&,

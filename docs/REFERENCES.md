@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Walk route refill](WALK_ROUTE_1006.md) follows exact base71E28A/71E63F caller
+and independently checked Infantry508730/508AB0 dispatch, plus complete original
+Infantry/Foot orders and Walk Process. Foot4C3000 remains an explicit supplied
+route service; static inspection is not pathfinder recovery. Public/YR names
+establish no behavior. No public/header/generated/lifted code, extracted table,
+dependency or application executable read is incorporated.
+
 [Infantry destinations](INFANTRY_DESTINATION_1006.md) follow exact base501CE0,
 4C8030 and independently inspected Walk QI/GetClassID71FAB0/71F900. The base
 6DD40F reader/key identifiesB44 as JumpJet; public/YR names establish no behavior

@@ -3,6 +3,7 @@
 #include "sim/WalkHead.hpp"
 #include "sim/WalkHeadTransfer.hpp"
 #include "sim/WalkCommands.hpp"
+#include "sim/WalkRoute.hpp"
 #include "sim/GroundMovementPlacement.hpp"
 #include "sim/FootCoordinates.hpp"
 #include "sim/OriginalMath.hpp"
@@ -20,6 +21,7 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
     const auto actorStore=[&](int offset,int value){event('A',offset,std::uint32_t(value));};
     const auto byte=[&](std::uint8_t& target,int offset,std::uint8_t value,char owner){target=value;event(owner,offset,value);};
     const auto coordinates=[&]{event('C');return a.ground.position;};
+    const auto facingTick=[&]{return queued&&queued->route&&queued->route->clock?queued->route->clock():tick;};
     const auto cell=[](Coord p){return TerrainCellPoint{std::int16_t(p.x/256),std::int16_t(p.y/256)};};
     const auto integer=[](double value){
         if(!std::isfinite(value)||value<-2147483648.0||value>=2147483648.0)
@@ -35,8 +37,54 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
                 event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);
             }
         } else {
-            const int direction=arrival->actor.route4d0[0];
-            if(direction==-1)throw std::invalid_argument("Walk route finding/retry requires recovery");
+            auto& route=arrival->actor.route4d0;
+            if(route[0]==-1) {
+                if(!queued->route)throw std::invalid_argument("Walk route finding/retry requires recovery");
+                auto& refill=*queued->route;auto retry=refill.retry530;
+                if(&refill.target494!=&queued->actor.target494)
+                    throw std::invalid_argument("Walk route and head require the same target owner");
+                if(!refill.clock)throw std::invalid_argument("Walk route requires a clock owner");
+                const int start=retry.start;int remaining=retry.remaining;
+                if(start!=-1) {
+                    const int now=refill.clock();
+                    const int elapsed=signed32(std::uint32_t(now)-std::uint32_t(start));
+                    remaining=elapsed>=remaining?0:signed32(std::uint32_t(remaining)-std::uint32_t(elapsed));
+                }
+                if(remaining) {
+                    // Actual Infantry508730 only changes states3/6/17. It
+                    // does not clear57A/reallyMoving/percentage or the timer.
+                    event('u');
+                    if(refill.state5ac==3||refill.state5ac==6||refill.state5ac==17){
+                        refill.state5ac=-1;actorStore(0x5ac,-1);
+                    }
+                    byte(w.inProcessing35,0x35,0,'L');return w.moving34;
+                }
+                // FTOL77F110 consumes signed64 and the caller uses its low32,
+                // including invalid conversions (indefinite64 has low0).
+                const double duration=refill.interval13c8*900.;
+                const int converted=signed32(!std::isfinite(duration)||duration<-0x1p63||duration>=0x1p63?
+                    0u:std::uint32_t(std::int64_t(duration)));
+                const int now=refill.clock(),padding=refill.temporaryPadding;
+                retry.start=now;actorStore(0x530,now);
+                retry.padding=padding;actorStore(0x534,padding);
+                retry.remaining=converted;actorStore(0x538,converted);
+                const auto destination=cell(w.destination);
+                if(!refill.findRoute)throw std::invalid_argument("Walk route provider is unbound");
+                if(!refill.findRoute(destination,0,0)) {
+                    byte(w.reallyMoving36,0x36,0,'L');
+                    throw std::invalid_argument("Walk failed route continuation requires recovery");
+                }
+                refill.counter53c=10;actorStore(0x53c,10);
+                event('p'); // actual Infantry508AB0 ordinary post-route check
+                int count=0;
+                if(refill.target494) {
+                    while(count<24&&route[std::size_t(count)]!=-1&&route[std::size_t(count)]!=8)++count;
+                }
+                if((!refill.target494||count<4)&&refill.jumpJetB44)
+                    throw std::invalid_argument("Walk JumpJet post-route child requires recovery");
+                // Read the queue only after route writes/counter/post-route.
+            }
+            const int direction=route[0];
             if(direction==8)throw std::invalid_argument("Walk special direction requires recovery");
             const auto [dx,dy]=directionOffset(direction&7);
             const auto offset=[&](Coord p){return Coord{
@@ -64,7 +112,7 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
                     byte(w.inProcessing35,0x35,0,'L');return w.moving34;
                 }
                 const auto point=coordinates();const auto heading=destinationDirection(n.direction,point,w.head);
-                event('T',heading);a.body.setCurrent(heading,tick);
+                event('T',heading);a.body.setCurrent(heading,facingTick());
                 event('V',1);a.percentage468=1;actorStore(0x468,0);actorStore(0x46c,0x3ff00000);
             } else {
                 event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);
@@ -155,7 +203,7 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
         byte(a.field5a1,0x5a1,0,'A');
         const auto point=coordinates();
         const auto heading=destinationDirection(n.direction,point,w.head);
-        event('T',heading);a.body.setCurrent(heading,tick);
+        event('T',heading);a.body.setCurrent(heading,facingTick());
         // Actor Cell getter precedes the raw actor-position reread.
         event('Q');const auto before=cell(a.ground.position);
         const auto raw=a.ground.position;
