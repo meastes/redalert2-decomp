@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
+#include "sim/MissionTriggerControl.hpp"
 #include "sim/MissionTriggerDestruction.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include <algorithm>
@@ -17,6 +18,11 @@ namespace ra2 {
 namespace {
 constexpr const char* ObjectiveTag="043bd15c";
 constexpr const char* ObjectiveTrigger="043b011c";
+constexpr std::array<const char*,4> ControlledTriggers{"0922d5dc","0922d40c","08fabe0c","09ca94ac"};
+constexpr std::array<std::int32_t,4> ControlledTimerValues{220,100,85,38};
+constexpr std::array<std::array<std::int32_t,4>,4> ControlledActionKinds{{
+    {{11,55,41,-1}},{{11,55,41,-1}},{{55,21,11,41}},{{11,55,53,53}}
+}};
 std::int32_t integer(const std::string& text) {
     std::int32_t value=0;const auto [end,error]=std::from_chars(text.data(),text.data()+text.size(),value);
     if(error!=std::errc{}||end!=text.data()+text.size())throw std::invalid_argument("Invalid Boot Camp mission integer");
@@ -27,6 +33,10 @@ int houseIndex(const MissionDefinition& mission,const std::string& name) {
         if(value.size()>suffix.size()&&value.ends_with(suffix))value.resize(value.size()-suffix.size());return value;};
     for(const auto& [id,candidate]:mission.houses)if(normalized(candidate)==normalized(name))return id;
     throw std::invalid_argument("Missing Boot Camp mission House association");
+}
+int controlledTriggerHouseIndex(const MissionDefinition& mission,const std::string& name) {
+    if(lower(name)=="americans")return houseIndex(mission,mission.player);
+    return houseIndex(mission,name);
 }
 struct EventOwner {
     std::int32_t kind=0,value=0;MissionTriggerEvent* next=nullptr;MissionTriggerEvent view;
@@ -40,12 +50,42 @@ struct TriggerOwner {
     std::int32_t countryIndex=0;MissionTriggerCountry country;MissionTriggerCountry* countryPointer=nullptr;
     MissionTriggerEvent* eventPointer=nullptr;MissionTriggerAction* actionPointer=nullptr;MissionTriggerType type;
     MissionTriggerType* typePointer=nullptr;std::uint8_t destroyed=0,enabled=1,suppress=0;
+    std::array<std::uint8_t,3> difficultyAllowed{};
     MissionEventTimer timer{};std::int32_t timerPadding=0;std::uint32_t occurred=0;
     MissionTriggerServices services;MissionTriggerState state;MissionTagTrigger* next=nullptr;MissionTagTrigger view;
-    TriggerOwner(std::int32_t house,MissionTriggerEvent* event,MissionTriggerAction* action,const std::int32_t& frame):
+    TriggerOwner(std::int32_t house,MissionTriggerEvent* event,MissionTriggerAction* action,const std::int32_t& frame,
+                 std::uint8_t initialEnabled,std::array<std::uint8_t,3> allowed):
         countryIndex(house),country{countryIndex},countryPointer(&country),eventPointer(event),actionPointer(action),
-        type{countryPointer,eventPointer,actionPointer},typePointer(&type),services{frame,suppress},
+        type{countryPointer,eventPointer,actionPointer},typePointer(&type),enabled(initialEnabled),difficultyAllowed(allowed),services{frame,suppress},
         state{typePointer,destroyed,enabled,timer,timerPadding,occurred},view{state,services,next}{}
+};
+struct ControlledTriggerOwner {
+    const MissionTriggerDefinition& definition;
+    std::vector<std::unique_ptr<EventOwner>> events;
+    std::vector<std::unique_ptr<ActionOwner>> actions;
+    std::unique_ptr<TriggerOwner> trigger;
+    std::unique_ptr<MissionTriggerControlRecord> control;
+    std::int32_t timerScratch=0;
+    ControlledTriggerOwner(const MissionDefinition& mission,const MissionTriggerDefinition& d,
+                           const std::int32_t& frame,std::int32_t expectedTimer,
+                           const std::array<std::int32_t,4>& expectedActions):definition(d) {
+        if(d.linked!="<none>"||d.flags!=std::array<std::int32_t,5>{1,1,1,1,0}||d.events.size()!=1||
+           d.events[0].kind!=13||d.events[0].mode!=0||integer(d.events[0].argument)!=expectedTimer)
+            throw std::invalid_argument("Unsupported Day1 controlled Trigger record");
+        const auto expectedCount=std::size_t(expectedActions[3]<0?3:4);
+        if(d.actions.size()!=expectedCount)throw std::invalid_argument("Unsupported Day1 controlled Trigger actions");
+        for(std::size_t i=0;i<expectedCount;++i)if(d.actions[i].kind!=expectedActions[i])
+            throw std::invalid_argument("Unsupported Day1 controlled Trigger action kind");
+        for(const auto& source:d.events)events.push_back(std::make_unique<EventOwner>(source.kind,integer(source.argument)));
+        for(std::size_t i=0;i+1<events.size();++i)events[i]->next=&events[i+1]->view;
+        for(const auto& source:d.actions)actions.push_back(std::make_unique<ActionOwner>(source));
+        for(std::size_t i=0;i+1<actions.size();++i)actions[i]->next=&actions[i+1]->view;
+        trigger=std::make_unique<TriggerOwner>(controlledTriggerHouseIndex(mission,d.house),&events.front()->view,&actions.front()->view,frame,
+            std::uint8_t(!d.flags[0]),std::array<std::uint8_t,3>{std::uint8_t(d.flags[1]),std::uint8_t(d.flags[2]),std::uint8_t(d.flags[3])});
+        trigger->services.resetPadding=[this]{return timerScratch;};
+        control=std::make_unique<MissionTriggerControlRecord>(MissionTriggerControlRecord{
+            trigger->state,trigger->services,trigger->difficultyAllowed,&trigger->view});
+    }
 };
 struct TagOwner {
     std::int32_t persistence=0,instances=0;std::uint8_t executing=0,destroyed=0;
@@ -66,6 +106,12 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<EventOwner> event;
     std::vector<std::unique_ptr<ActionOwner>> actions;
     std::unique_ptr<TriggerOwner> trigger;
+    std::unique_ptr<MissionTriggerControlRecord> objectiveControl;
+    std::array<std::unique_ptr<ControlledTriggerOwner>,4> controlled;
+    std::int32_t difficulty=0,controlCount=5;
+    std::array<MissionTriggerControlRecord*,5> controlBacking{};
+    std::span<MissionTriggerControlRecord*> controlSlots{controlBacking};
+    std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     std::map<int,UnitDiscoveryHouse> houses;
     int currentHouse=-1;
@@ -77,7 +123,7 @@ struct BootCampMissionWorld::Impl {
     MissionDeferredDelete deferred{deferredCapacity,deferredOwns,deferredCount,deferredGrowth,deferredSlots,{}};
 
     std::array<std::int32_t,4> registryCount{};
-    std::array<std::array<const void*,4>,4> registryBacking{};
+    std::array<std::array<const void*,8>,4> registryBacking{};
     std::array<std::span<const void*>,4> registrySlots{registryBacking[0],registryBacking[1],registryBacking[2],registryBacking[3]};
     std::array<int,4> registryIdentity{};
     std::array<std::unique_ptr<MissionExpirationVector<const void*>>,4> registries;
@@ -117,15 +163,37 @@ struct BootCampMissionWorld::Impl {
         actions.reserve(triggerDefinition.actions.size());
         for(const auto& definition:triggerDefinition.actions)actions.push_back(std::make_unique<ActionOwner>(definition));
         for(std::size_t i=0;i+1<actions.size();++i)actions[i]->next=&actions[i+1]->view;
-        trigger=std::make_unique<TriggerOwner>(houseIndex(mission,triggerDefinition.house),&event->view,&actions.front()->view,frame);
+        trigger=std::make_unique<TriggerOwner>(houseIndex(mission,triggerDefinition.house),&event->view,&actions.front()->view,frame,
+            std::uint8_t(!triggerDefinition.flags[0]),std::array<std::uint8_t,3>{std::uint8_t(triggerDefinition.flags[1]),std::uint8_t(triggerDefinition.flags[2]),std::uint8_t(triggerDefinition.flags[3])});
         tag.first=&trigger->view;
         trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
         trigger->services.resetPadding=[] {throw std::invalid_argument("Objective discovery does not reset a timer");return 0;};
         trigger->services.executeAction=[this](MissionTriggerAction& action,const void*,const void*,MissionTriggerState&,std::uint32_t&){
-            if(!actionEffects)throw std::invalid_argument("Boot Camp objective action effects require recovery");
-            for(const auto& owner:actions)if(&owner->view==&action)return actionEffects(owner->definition);
+            for(const auto& owner:actions)if(&owner->view==&action) {
+                const auto& definition=owner->definition;
+                if(definition.kind==53||definition.kind==54) {
+                    if(definition.mode!=2)throw std::invalid_argument("Unsupported Boot Camp Trigger control mode");
+                    const auto target=lower(definition.arguments[0]);
+                    const auto found=std::find_if(controlled.begin(),controlled.end(),[&](const auto& item){return item&&item->definition.id==target;});
+                    if(found==controlled.end())throw std::invalid_argument("Boot Camp Trigger control target is not owned");
+                    auto* type=(*found)->trigger->typePointer;
+                    return std::uint8_t(setMissionTriggerTypeEnabled(type,definition.kind==53,difficulty,*controlRegistry));
+                }
+                if(!actionEffects)throw std::invalid_argument("Boot Camp objective action effects require recovery");
+                return actionEffects(definition);
+            }
             throw std::invalid_argument("Foreign Boot Camp objective action");
         };
+        for(std::size_t i=0;i<controlled.size();++i) {
+            const auto& definition=mission.triggers.at(ControlledTriggers[i]);
+            controlled[i]=std::make_unique<ControlledTriggerOwner>(mission,definition,frame,ControlledTimerValues[i],ControlledActionKinds[i]);
+            controlled[i]->trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
+        }
+        objectiveControl=std::make_unique<MissionTriggerControlRecord>(MissionTriggerControlRecord{
+            trigger->state,trigger->services,trigger->difficultyAllowed,&trigger->view});
+        controlBacking[0]=objectiveControl.get();
+        for(std::size_t i=0;i<controlled.size();++i)controlBacking[i+1]=controlled[i]->control.get();
+        controlRegistry=std::make_unique<MissionTriggerControlRegistry>(MissionTriggerControlRegistry{controlCount,controlSlots});
         for(const auto& [id,name]:mission.houses) {
             auto& h=houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
@@ -143,9 +211,11 @@ struct BootCampMissionWorld::Impl {
         }
         if(structures.size()!=2||tag.instances!=2)throw std::invalid_argument("Day1 objective structure ownership differs");
 
-        registryBacking[0][0]=&trigger->view;registryCount[0]=1;
-        registryBacking[1][0]=&trigger->view;registryBacking[1][1]=&tag.view;registryCount[1]=2;
-        registryBacking[2][0]=&trigger->view;registryBacking[2][1]=&tag.view;registryCount[2]=2;
+        registryBacking[0][0]=&trigger->view;registryBacking[1][0]=&trigger->view;registryBacking[2][0]=&trigger->view;
+        for(std::size_t i=0;i<controlled.size();++i)for(std::size_t r=0;r<3;++r)registryBacking[r][i+1]=&controlled[i]->trigger->view;
+        registryCount[0]=5;
+        registryBacking[1][5]=&tag.view;registryCount[1]=6;
+        registryBacking[2][5]=&tag.view;registryCount[2]=6;
         registryBacking[3][0]=&tag.view;registryCount[3]=1;
         for(std::size_t i=0;i<registries.size();++i)registries[i]=std::make_unique<MissionExpirationVector<const void*>>(MissionExpirationVector<const void*>{registryCount[i],registrySlots[i],&registryIdentity[i]});
         expiredTag=std::make_unique<MissionTagExpiredAbstract>(MissionTagExpiredAbstract{tag.view,&tag.view,tagLink30});
@@ -207,6 +277,11 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     State out;out.tagInstances=impl_->tag.instances;out.deferred=impl_->deferredCount;out.triggerDestroyed=impl_->trigger->destroyed;
     out.tagFreed=impl_->tagFreed;out.triggerFreed=impl_->triggerFreed;
     out.taggedStructures=std::count_if(impl_->structures.begin(),impl_->structures.end(),[](const auto& item){return item.second->tag!=nullptr;});
-    out.registryCounts=impl_->registryCount;return out;
+    out.registryCounts=impl_->registryCount;
+    for(std::size_t i=0;i<impl_->controlled.size();++i) {
+        const auto& owner=*impl_->controlled[i]->trigger;out.controlledEnabled[i]=owner.enabled;
+        out.controlledTimers[i]=owner.timer;out.controlledPadding[i]=owner.timerPadding;
+    }
+    return out;
 }
 }

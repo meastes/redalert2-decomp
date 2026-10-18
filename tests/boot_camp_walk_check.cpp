@@ -51,23 +51,38 @@ int main(int argc,char** argv){try{
     }
     const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
     {
+        auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
+        BootCampMissionWorld trial(missing,source,frame);trial.actionEffects([](const MissionActionDefinition&){return std::uint8_t(0);});
+        bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
+        catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
+        require(refusedTarget,"Missing Trigger control target must not become no-op success");
+    }
+    {
         BootCampWalkWorld trial(assets,mission,source,rules,art);const auto initialMission=trial.missionWorld().state();
         require(initialMission.tagInstances==2&&initialMission.taggedStructures==2&&initialMission.deferred==0,
                 "First objective mission owners differ");
-        require(initialMission.registryCounts==std::array<std::int32_t,4>{1,2,2,1},"First objective shared registries differ");
+        require(initialMission.registryCounts==std::array<std::int32_t,4>{5,6,6,1},"First objective shared registries differ");
+        require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
         bool refusedEffects=false;try{(void)trial.missionWorld().discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedEffects=std::string(e.what()).find("action effects")!=std::string::npos;}
         require(refusedEffects&&trial.missionWorld().state().taggedStructures==2,"Missing action effects must refuse before mission mutation");
         std::vector<int> actions;trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){actions.push_back(action.kind);return std::uint8_t(0);});
         require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
         const auto queued=trial.missionWorld().state();
-        require(actions==std::vector<int>({11,4,17,19,37,54,53,21,54,53}),"First objective action traversal differs");
+        require(actions==std::vector<int>({11,4,17,19,37,21}),"Recovered Trigger controls must bypass supplied effects");
         require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
                 "Discovery must queue destroyed Trigger then detached Tag");
-        require(queued.registryCounts==std::array<std::int32_t,4>{1,1,1,1},"Expiration must preserve only pre-destruction shared owners");
+        require(queued.registryCounts==std::array<std::int32_t,4>{5,5,5,1},"Expiration must preserve live controlled Triggers");
+        require(queued.controlledEnabled==std::array<std::uint8_t,4>{0,1,0,1},"Objective Trigger controls differ");
+        require(queued.controlledTimers[0].start==-1&&queued.controlledTimers[0].remaining==0&&
+                queued.controlledTimers[1].start==0&&queued.controlledTimers[1].remaining==1500&&
+                queued.controlledTimers[2].start==-1&&queued.controlledTimers[2].remaining==0&&
+                queued.controlledTimers[3].start==0&&queued.controlledTimers[3].remaining==570,
+                "Enabled Trigger timer resets differ");
+        require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
         trial.missionWorld().drainDeferred();const auto drained=trial.missionWorld().state();
         require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
-                drained.registryCounts==std::array<std::int32_t,4>{0,0,0,0},"First objective lifetime did not drain shared owners");
+                drained.registryCounts==std::array<std::int32_t,4>{4,4,4,0},"First objective lifetime did not retain controlled owners");
     }
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
     require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;

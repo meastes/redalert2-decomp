@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Mission Trigger Enable/Disable](MISSION_TRIGGER_CONTROL_1006.md) matches900
+fresh complete action-dispatch calls with333 selected enabled/timer stores.
+Normal/sanitizer/uncached replays each retain900 original hits and zero misses.
+The exact live registry/Type/difficulty traversal and inherited ResetTimers order
+are recovered. Production composition uses the four actual Objective1 targets;
+difficulty, timer scratch and country/House startup remain explicit supplied
+inputs. Discovery scheduling, six other actions, timer firing and objective UI
+remain unjoined, so no playable objective transition follows.
+
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) compose the
 existing exact Unit-discovery and mission-lifetime kernels on actual Day1
 Tag043BD15C, Trigger043B011C and structures1019675/1019676. Normal/sanitizer native

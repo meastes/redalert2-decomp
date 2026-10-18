@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Mission Trigger controls](MISSION_TRIGGER_CONTROL_1006.md) add one SDL-free
+live-registry kernel for exact action53 enable/timer reset and action54 disable.
+The Boot Camp owner holds four actual target Triggers alongside Objective1's
+Trigger in the shared physical registries and dispatches only these recovered
+effects internally. Difficulty0, reset scratch0 and country/House association are
+explicit startup adapters. Discovery production, timer scheduling, six remaining
+effects and objective UI are still absent, so runtime behavior is unchanged.
+
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now live
 inside the application walking world for the actual first-objective Tag, Trigger
 and two structures. They borrow the recovered discovery/lifetime kernels and four

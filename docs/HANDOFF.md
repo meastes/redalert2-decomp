@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Trigger enable/disable actions — 2026-10-18 UTC
+
+Complete action53 Enable Trigger and action54 Disable Trigger now traverse the
+live Trigger registry with exact Type/difficulty gates and ordered enabled/timer
+stores. Read [MISSION_TRIGGER_CONTROL_1006.md](MISSION_TRIGGER_CONTROL_1006.md).
+The production mission owner adds actual targets0922D5DC/0922D40C/08FABE0C/
+09CA94AC to the shared registries and dispatches those four encountered actions
+without the supplied effect callback. At frame0 Objective1 leaves enabled bytes
+0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other six effects,
+timer scheduling and objective UI remain unjoined; player-visible behavior is
+still GI walking/Stop/pause.**
+
+Original-only `private/boot-camp-20261018/trigger-control-fresh-a2/` contains900
+complete dispatcher calls and333 selected stores. Expectation SHA256 is
+`cfcf586f5d4811ba0828e7188fb7aa945455d3ce243957f21f41fafa3a2d8e4c`.
+Normal/sanitizer/uncached replays each retain900 hits/zero misses. The first a1
+fixture failed on an invalid owner sentinel before expectations and is preserved.
+Normal/sanitizer production-owner checks pass and retain the four controlled
+Triggers after Objective1 lifetime drain. Supplied difficulty0, timer scratch0 and
+Americans-to-player-House association are explicit; all represented difficulty
+bytes are nonzero. Next recover an encountered visible effect and the genuine
+discovery producer/schedule toward ordinary SDL Objective1 progress. No workers,
+Windows actions or runtime executable-read expansion. Full-game goal stays active.
+
 ## Boot Camp first-objective production mission owners — 2026-10-18 UTC
 
 `BootCampWalkWorld` now owns stable mission records for actual Day1 Tag043BD15C,
@@ -21,7 +45,7 @@ new original execution was needed for this internal owner composition. Exact
 kernel fidelity continues to rest on the existing original/replay receipts; this
 join is current-native integration, not independent acceptance.
 
-Next recover the encountered action effects for Trigger043B011C and the actual
+Next recover one of the six remaining effects for Trigger043B011C and the actual
 discovery producer/schedule, then accept Objective1 through ordinary SDL movement.
 Do not substitute arrival or the diagnostic no-effect callback. No workers,
 Windows actions or runtime executable-read expansion. Full-game goal stays active.
