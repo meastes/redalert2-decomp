@@ -95,8 +95,20 @@ Moving retarget and entered unsupported branches remain refused. The opt-in map
 policy defers Cell tags and accepts Value-only resource inputs; old defaults and
 tube/other override refusals stay. Original E1-input proofs and actual SDL checks
 are separate; do not infer constructor/animation/frame fidelity. Discovery and
-actual scheduler/actions still precede the first objective. Static preview and
+actual sight scheduling still precede the first objective. Static preview and
 two-tank modes remain. Current receipts/costs and next integration are in HANDOFF.
+
+Read `docs/BOOT_CAMP_VISIBILITY_WORLD_1006.md`. The actual Boot Camp map now
+owns one shared visibility record per mutable Cell, the exact private mask table,
+shared fallback and both Objective1 structure residents. One explicit focused
+call composes mask6A8D40 -> ordinary Cell change499FC0 -> discovery568520 into
+the existing mission owner. Preserve shared logical Cell identity, zero-query
+binding, actual player House refusal, primary/secondary call order, fallback
+effects and synchronous owner lifetime. Initial visibility fields, redraw/
+refresh presentation, closest-resident sqrt and invocation schedule remain
+supplied boundaries. The SDL tick path does not invoke sight; do not substitute
+arrival, host distance or another synthetic trigger. Next recover/bind ordinary
+Techno sight scheduling. No workers or runtime executable-read expansion.
 
 Read `docs/MISSION_TRIGGER_CONTROL_1006.md`. Complete action53/54 now use one
 live Trigger registry kernel with exact target/Type/difficulty traversal, enabled

@@ -4,6 +4,7 @@
 #include "assets/MissionDefinition.hpp"
 #include "assets/PreparedInfantryWalk.hpp"
 #include "platform/BootCampMissionWorld.hpp"
+#include "platform/BootCampVisibilityWorld.hpp"
 #include <set>
 namespace ra2 {
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
@@ -33,6 +34,7 @@ class BootCampWalkWorld {
     std::set<std::pair<int,int>> blocked_;
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
+    std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     bool clear(int x,int y,int level) const;
     std::vector<int> directRoute(int,Coord) const;
 public:
@@ -45,6 +47,8 @@ public:
     const MutableUnitMap& map()const{return *map_;}
     BootCampMissionWorld& missionWorld(){return *missionWorld_;}
     const BootCampMissionWorld& missionWorld()const{return *missionWorld_;}
+    BootCampVisibilityWorld& visibilityWorld(){return *visibilityWorld_;}
+    const BootCampVisibilityWorld& visibilityWorld()const{return *visibilityWorld_;}
     int tick()const{return globals_.tick;}
     bool player(int id)const;
     bool move(int id,int x,int y,std::string& status);

@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp shared visibility ownership — 2026-10-18 UTC
+
+The actual Boot Camp map now owns one shared visibility record per mutable Cell,
+the exact private mask table and both Objective1 structures. One explicit focused
+call composes recovered mask6A8D40 -> ordinary Cell change499FC0 -> resident
+discovery568520 into the existing mission owner. Read
+[BOOT_CAMP_VISIBILITY_WORLD_1006.md](BOOT_CAMP_VISIBILITY_WORLD_1006.md). Cell
+`(70,91)` produces exact shared FE/FE bytes, counter `-1`, low flags18/02, one
+redraw and discovery of actual structure1019675 at `(71,92)`. Foreign Houses
+refuse before queries or mutation. Binding makes no map queries.
+
+The ignored 296-byte prepared artifact has SHA256
+`13b168f8b583febb048b4144aaff207398503bb9470cf89a17693b389abdabb8`
+and retains source/table identities. Rebuilt normal/sanitizer/uncached replays
+retain all128 mask and96 Cell-change expectations with zero misses. All103 normal
+CTest cases, all1,322 project-local Python tests, five focused sanitizer CTests,
+both direct Boot Camp owner checks and both170-frame host-display SDL smoke tests
+pass. Initial visibility fields, redraw/refresh presentation and the invocation
+schedule remain supplied. **The SDL tick path does not invoke sight yet, so player
+walking still does not automatically advance Objective1.** Next recover/bind the
+ordinary Techno sight producer and schedule; do not substitute arrival or host
+distance. No workers, Windows actions or runtime executable-read expansion.
+
 ## Visibility startup tables and projection scale — 2026-10-18 UTC
 
 Complete base5441E0/5461A0 startup construction now has a readable owner for all
@@ -13,11 +36,9 @@ sanitizer and uncached replays each retain one hit/zero misses. Accepted
 expectation SHA256 is
 `1cc542f84f0b8277bd5bfc848183d67fbe8a32b3c6cd4832431c8757afc6181b`.
 
-The private mask-result table, shared production Cells, structure membership and
-SDL sight scheduling remain unjoined. Next create the shared visibility owner,
-compose mask -> ordinary Cell change ->568520 on actual Boot Camp structure
-membership, then add ordinary SDL sight scheduling. No workers, Windows actions
-or runtime executable-read expansion.
+The newer shared visibility-owner entry joins the private mask-result table,
+production Cells and actual structure membership. Ordinary SDL sight scheduling
+remains unjoined. No workers, Windows actions or runtime executable-read expansion.
 
 ## Cell visibility mask — 2026-10-18 UTC
 

@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md) adds
+one application owner for the actual map's visibility Cells, shared fallback,
+exact private mask table and two Objective1 structure residents. A focused call
+composes the recovered mask, ordinary Cell-change and resident-discovery kernels
+directly into the existing mission owner without copied logical Cell state.
+Initial visibility state and redraw/refresh presentation remain adapters. Sight
+has no SDL tick producer yet, so runtime walking does not invoke this path.
+
 [Visibility startup](VISIBILITY_STARTUP_1006.md) adds one SDL-free owner for
 base spread/height tables, radius counts and the exact fixed projection scale.
 It generates points from recovered rules while retaining two stock anomalies;

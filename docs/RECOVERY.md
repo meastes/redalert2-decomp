@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md)
+composes exact mask6A8D40, ordinary Cell change499FC0 and discovery568520 over
+one application-owned Cell state and the actual Objective1 structure resident.
+Rebuilt normal/sanitizer/uncached replays preserve all128 accepted mask and96
+Cell-change cases with zero misses. An explicit focused reveal proves shared
+mutation and mission dispatch; startup fields, presentation and SDL sight
+scheduling remain supplied, so no automatic player-visible transition follows.
+
 [Visibility startup](VISIBILITY_STARTUP_1006.md) matches one fresh complete
 base5441E0/5461A0 construction sequence plus the inherited exact projection
 initializers: five audited original calls and1,368 compared values. Normal,

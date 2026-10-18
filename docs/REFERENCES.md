@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Boot Camp shared visibility ownership](BOOT_CAMP_VISIBILITY_WORLD_1006.md) uses
+only independently recovered base kernels, the user-supplied mission/map and one
+hash-checked private table extracted from the exact supplied base executable.
+No public implementation or YR behavior was incorporated. Pinned reference
+names remain navigation vocabulary only; the ownership and composed effects are
+verified by native state and the existing exact base-oracle receipts.
+
 [Cell visibility discovery](CELL_VISIBILITY_DISCOVERY_1006.md) follows exact
 base568520/471660/5D4E40/4BA410/77F110 instructions and its six exact base callers.
 Pinned YRpp `MapClass` reveal names, `DisplayClass` visibility slots and

@@ -1,16 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include "sim/TerrainOccupation.hpp"
+#include "sim/CellVisibilityState.hpp"
 #include <cstdint>
 #include <functional>
 #include <span>
 
 namespace ra2 {
-struct CellVisibilityMaskCell {
-    TerrainCellPoint point;
-    std::uint32_t flags12c=0,flags140=0;
-    int identity=0;
-};
+using CellVisibilityMaskCell=CellVisibilityState;
 struct CellVisibilityMaskWorld {
     std::span<CellVisibilityMaskCell* const> cells;
     CellVisibilityMaskCell* fallback=nullptr;

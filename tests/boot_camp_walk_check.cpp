@@ -63,7 +63,27 @@ int main(int argc,char** argv){try{
                 "First objective mission owners differ");
         require(initialMission.registryCounts==std::array<std::int32_t,4>{5,6,6,1},"First objective shared registries differ");
         require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
-        require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
+        const auto visibilityInitial=trial.visibilityWorld().state();
+        require(visibilityInitial.residentCount==2&&visibilityInitial.reveals==0&&visibilityInitial.mapQueries==0&&
+                visibilityInitial.currentHouse==trial.visibilityWorld().currentHouse(),
+                "Actual objective structure visibility membership differs");
+        bool refusedVisibilityHouse=false;
+        try{(void)trial.visibilityWorld().reveal({70,91},trial.visibilityWorld().currentHouse()+1);}
+        catch(const std::invalid_argument&){refusedVisibilityHouse=true;}
+        const auto visibilityAfterRefusal=trial.visibilityWorld().state();
+        require(refusedVisibilityHouse&&visibilityAfterRefusal.reveals==visibilityInitial.reveals&&
+                visibilityAfterRefusal.maskCalls==visibilityInitial.maskCalls&&
+                visibilityAfterRefusal.mapQueries==visibilityInitial.mapQueries&&
+                visibilityAfterRefusal.discoveredResidents==visibilityInitial.discoveredResidents,
+                "Unsupported visibility House must refuse before shared state changes");
+        require(trial.visibilityWorld().reveal({70,91},trial.visibilityWorld().currentHouse()),
+                "Ordinary Cell visibility composition must discover the actual objective structure");
+        const auto visibility=trial.visibilityWorld().state();const auto& visibleCell=trial.visibilityWorld().at({70,91});
+        require(visibility.reveals==1&&visibility.maskCalls==2&&visibility.redraws==1&&visibility.discoveryParents==1&&
+                visibility.discoveredResidents==1&&visibility.lastResident==1019675&&visibility.fallbackStores==0&&
+                visibleCell.primary120==254&&visibleCell.secondary121==254&&visibleCell.counter130==-1&&
+                (visibleCell.flags12c&0xffu)==0x18u&&(visibleCell.flags140&0xffu)==2u,
+                "Shared mask/change/discovery state differs");
         const auto queued=trial.missionWorld().state();
         require(queued.textRequests==1&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
                 queued.suppliedTextColor==1&&queued.textStyle==0x4046&&queued.textDuration==539,
