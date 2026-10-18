@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) recover
+complete base6C2990 bytes through actual coordinates, map lookup and Cell+78
+House-bit testing. The discarded Boot Camp preview binds the actual zero-mask
+Cell and exits before the supplied actor predicate/global object effects.
+Nonzero cloak ownership and production Cell-crossing scheduling remain open.
+
 [Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) recover complete
 base47BB30 bytes through its five ordered overlay/data/slope/flags/resident gates.
 The discarded Boot Camp update-position preview binds the actual tail Cell and

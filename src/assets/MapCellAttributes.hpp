@@ -8,6 +8,9 @@ struct MapCellAttributes {
     MapCellInput input{};
     int overlay=-1,passability=0;
     std::uint8_t overlayData=0,extraHeight=0;
+    // Original Cell +0x78. Startup is zero until a recovered cloak-generator
+    // owner changes it; ordinary prepared terrain therefore keeps zero.
+    std::uint32_t cloakedByHouses=0;
 };
 struct MapTileAttributes {
     const MapTileImageInput* image=nullptr;

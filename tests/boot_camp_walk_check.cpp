@@ -178,6 +178,7 @@ int main(int argc,char** argv){try{
                 preview.sightAddCalls==1&&preview.sightPostCalls==1&&preview.alternateQueries==1&&
                 preview.effectCellPointQueries==2&&preview.effectCellQueries==3&&preview.permissionQueries==2&&
                 preview.scratchStores==1&&preview.positionChildCalls==1&&preview.mapAssociationCalls==2&&preview.dirtyCalls==1&&preview.tailActiveStore==1&&
+                preview.positionCell==preview.currentCell&&preview.positionCloakExit==0&&preview.positionCloakPredicateQueries==0&&
                 preview.dirtyCell==preview.currentCell&&preview.dirtyPrefixExit==0,
                 "Actual Boot Camp update-position permission-success preview differs");
         require(snapshot(trial)==before,"Discarded update-position preview changed live Walk owners");

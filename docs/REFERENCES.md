@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) follow only
+the independently inspected/executed exact base6C2990/548070/47C2C0 bytes and
+actual Boot Camp Cell owners. Pinned YRpp cloak names and Cell field descriptions
+are navigation hypotheses only; no YR behavior/header/code or generated/lifted
+implementation was incorporated.
+
 [Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) follow only the
 independently inspected/executed exact base47BB30 bytes and actual Boot Camp Cell
 owners. Public names supply no behavior; no YR address/header, recomp output,

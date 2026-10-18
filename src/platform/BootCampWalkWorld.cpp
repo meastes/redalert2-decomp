@@ -7,6 +7,7 @@
 #include "render/VoxelRaster.hpp"
 #include "assets/MapCellChildren.hpp"
 #include "sim/CellDirtyEffect.hpp"
+#include "sim/PositionCloakEffect.hpp"
 #include <bit>
 #include <cmath>
 #include <sstream>
@@ -191,7 +192,19 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     effects.findKind6=resident;
     effects.permission=[this,&result](TerrainCellPoint point,bool high){++result.permissionQueries;
         return mapCellPermitted({point.x,point.y},high,map_->resident.permission,{map_->table,&map_->fallback.input,{},{}});};
-    effects.positionChild3b8=[&]{++result.positionChildCalls;};
+    effects.positionChild3b8=[this,&result,&a]{
+        ++result.positionChildCalls;
+        PositionCloakEffectServices cloak;
+        cloak.cell=[this,&result](TerrainCellPoint point){
+            auto view=walking_->membership().walkMap().word(point);
+            auto& attributes=walking_->membership().walkMap().attributes(view);
+            result.positionCell=reinterpret_cast<std::uintptr_t>(view.identity);
+            return PositionCloakEffectCell{result.positionCell,point,attributes.cloakedByHouses};
+        };
+        cloak.actorPredicate280=[&result]{++result.positionCloakPredicateQueries;return false;};
+        result.positionCloakExit=int(applyPositionCloakEffectPrefix(
+            {a.ground.position,a.object.mission.owner},cloak));
+    };
     effects.dirty=[this,&result](std::uintptr_t identity){
         ++result.dirtyCalls;const int cell=walking_->membership().cellId(reinterpret_cast<const void*>(identity));
         auto& attributes=walking_->membership().attributes(cell);const auto& resident=cells_.at(std::size_t(cell));

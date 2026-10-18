@@ -59,14 +59,14 @@ SHA256 is
 Normal, sanitizer and uncached replays each pass 80/80. Earlier accepted `a3`
 remains the initialized-resident permission-false checkpoint.
 
-The complete project rebuild and all 111 CTests pass. Normal/sanitizer focused
+The complete project rebuild and all 112 CTests pass. Normal/sanitizer focused
 owner checks and the fresh 106-tick SDL regression are recorded in the Boot Camp
 preview note; production remains unchanged.
 
 Sight transition/removal/addition/post-refresh, alternate query `508530`, parent
-coordinate-map services and position child `6C2990` retain named supplied
-boundaries in this fixture. Actual child map ownership and the bounded `47BB30`
-early-return prefix are composed separately in Boot Camp. The refreshed
+coordinate-map services retain named supplied boundaries in this fixture. Actual
+child map ownership and the bounded `6C2990`/`47BB30` early-return prefixes are
+composed separately in Boot Camp. The refreshed
 fixture uses recovered initialized-one resident state with explicit empty heads;
 the separate Boot Camp owner proves the actual player-GI head and `kind/Next`.
 The synthetic kind-11 target remains fixture state while Boot Camp orders own an

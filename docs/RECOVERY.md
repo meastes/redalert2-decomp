@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) match64
+fresh complete base6C2990 calls with64 actual coordinate/map/Cell-mask queries
+and32 supplied actor-predicate calls. Normal/sanitizer/uncached replays retain64
+hits and zero misses. The actual Boot Camp zero-mask Cell exits before that
+predicate. Original cloak-mask startup, entered effects and scheduling remain
+unverified.
+
 [Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) match64 fresh
 complete base47BB30 calls across all five ordered exits. Original gate counts are
 64/50/38/25/12; normal/sanitizer/uncached replays retain64 hits and zero misses.
