@@ -103,6 +103,7 @@ public:
         }
         admission_.gates.forwardFallback=[this](TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};};
         admission_.gates.fallbackStore=[this](TerrainCellPoint p){fallbackStore(p);};
+        admission_.gates.store=[this](int id,int off,int width,std::uint32_t value){write('A',id,off,width,value);};
         auto& m=membership_.world();m.store=[this](int subject,int off,std::uint32_t v){
             // Legacy subjects overlap on large maps. These recovered field
             // offsets unambiguously distinguish foundation, Next and Cell.
@@ -120,6 +121,7 @@ public:
     PreparedInfantryWalk(PreparedInfantryWalk&&)=delete;
     PreparedInfantryWalk& operator=(PreparedInfantryWalk&&)=delete;
     PreparedInfantryMembership& membership(){return membership_;}
+    bool commence(int id){return movement_gate_policy::commence(id,admission_.gates);}
     bool mark(int id,int mode){return membership_.mark(id,mode,[this,id](int off,std::uint8_t v){write('A',id,off,1,v);});}
     void order(int id,const void* target,std::uint8_t flag=1){auto& b=actors_.at(id);auto& a=b.unit;const auto& t=b.type;
         InfantryDestinationServices s;

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
+the refreshed movement-gate proof:2,074 results/2,494 original calls including479
+complete594C50 entries, followed by normal/sanitizer replay. Native composition
+orders all four separately verified children on shared owners. Complete500AA0 is
+inspection-only, so this is not a whole-parent original proof or runtime binding.
+
 [Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) matches64 fresh
 complete base54A550 calls with54 calls each to6A2970/77F110,4,582 supplied mask
 calls and4,575 supplied redraw calls. Normal/sanitizer/uncached replays retain64

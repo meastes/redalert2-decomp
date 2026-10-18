@@ -65,9 +65,9 @@ void setMission(int id,int requested,World& w){
     a.timerRemaining=0;store(w,id,0xb8,4,0);
 }
 template<class World>
-void commence(int id,World& w){
+bool commence(int id,World& w){
     event(w,'E',id);auto& a=w.objects.at(id);auto& m=a.mission;
-    if(m.queuedA0==-1)return;
+    if(m.queuedA0==-1)return false;
     m.mission98=m.queuedA0;store(w,id,0x98,4,std::uint32_t(m.mission98));
     m.queuedA0=-1;store(w,id,0xa0,4,0xffffffff);
     a.statusA8=0;store(w,id,0xa8,4,0);
@@ -76,6 +76,7 @@ void commence(int id,World& w){
     a.timerRemaining=0;store(w,id,0xb8,4,0);
     a.lastAC=w.tick;store(w,id,0xac,4,std::uint32_t(w.tick));
     m.queuedA4=0;store(w,id,0xa4,1,0);
+    return true;
 }
 template<class World>
 decltype(auto) building(int id,World& w){
