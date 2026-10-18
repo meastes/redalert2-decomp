@@ -2,6 +2,7 @@
 #pragma once
 #include "sim/GroundDriveProcess.hpp"
 #include "sim/UnitDiscovery.hpp"
+#include "sim/FootDestination.hpp"
 #include <algorithm>
 #include <bit>
 #include <functional>
@@ -60,9 +61,7 @@ struct UnitDestinationInputs {
     Coord empty{};
     double stopScale=0.;
 };
-struct UnsupportedUnitDestination : std::invalid_argument {
-    explicit UnsupportedUnitDestination(const char* message):std::invalid_argument(message){}
-};
+using UnsupportedUnitDestination=UnsupportedFootDestination;
 
 namespace unit_destination_detail {
 inline void event(const UnitDestinationServices& s,char c,int a,int b,std::int64_t v){
@@ -77,18 +76,10 @@ inline int id(const UnitDestinationServices& s,const void* p){
 }
 // Actual ordinary successful QI/GetClassID lifetime. Global count changes before
 // the atomic instance count. C++ exception cleanup is native safety only.
-class Interface {
-    UnitDestinationView& v_;const UnitDestinationServices& s_;
+class Interface : public foot_destination_detail::Interface {
 public:
-    Interface(UnitDestinationView& v,const UnitDestinationServices& s):v_(v),s_(s){
-        if(!v.references||v.references>=0x7fffffffu)
-            throw UnsupportedUnitDestination("Destination requires retained ordinary Drive interface");
-        ++v_.globalReferences;event(s_,'C',0,0,v_.globalReferences);
-        ++v_.references;event(s_,'I',0,0,v_.references);
-        event(s_,'G',0,0,0);
-    }
-    ~Interface(){--v_.globalReferences;event(s_,'C',0,0,v_.globalReferences);--v_.references;event(s_,'I',0,0,v_.references);}
-    Interface(const Interface&)=delete;
+    Interface(UnitDestinationView& v,const UnitDestinationServices& s):
+        foot_destination_detail::Interface({v.globalReferences,v.references},s.trace){}
 };
 inline void clearVector(UnitDestinationState& a,const UnitDestinationServices& s){
     a.vectorCount=0;store(s,'a',0x488,4,0);
@@ -144,34 +135,22 @@ inline void setOrdinaryFootDestination(UnitDestinationView v,const void* target,
     using namespace unit_destination_detail;
     auto& a=v.actor;auto& d=v.drive;
     if(p.isTrain||p.effect25c)throw UnsupportedUnitDestination("Destination excludes trains/attached effects");
-    a.field490=0;store(s,'a',0x490,4,0);
-    a.target494=target;store(s,'a',0x494,4,id(s,target));
-    if(v.targetStore)v.targetStore(target);
-    int padding=w.temporaryPadding;
-    if(target){
-        Interface retained(v,s); // ordinary class differs from Foot's timer-special class
-        if(a.suspended598){a.suspended598=0;store(s,'a',0x598,1,0);}
-        else {
-            if(!s.coordinates)throw std::invalid_argument("Missing destination Cell coordinates");
-            const Coord point=s.coordinates(target);
-            padding=point.y; // output Y aliases the original timer temporary
-            moveTo(d,point,p,w,s);
-        }
-    }else{
-        event(s,'k',0,0,1);event(s,'m',0,0,0x49fef0);
+    FootDestinationServices services;
+    services.coordinates=s.coordinates;services.targetId=s.targetId;
+    services.targetStore=v.targetStore;services.trace=s.trace;
+    services.kind=[](){return 1;};services.tick=[&](){return w.tick;};services.delay=[&](){return w.delay;};
+    services.moveTo=[&](Coord point){moveTo(d,point,p,w,s);};
+    services.stop=[&](){
+        event(s,'m',0,0,0x49fef0);
         if(d.movement.head!=w.empty)event(s,'T',0,0,0);
         d.percentage=d.percentage<w.stopScale?d.percentage:w.stopScale;
         store(s,'d',0x50,8,std::bit_cast<std::int64_t>(d.percentage));
         driveDestination(d,w.empty,s);
-        a.target494=nullptr;store(s,'a',0x494,4,0);
-    }
-    d.movement.reached5a1=0;store(s,'a',0x5a1,1,0);
-    for(auto off:{0x558,0x530}){
-        auto timer=off==0x558?v.waitTimer():v.retryTimer();
-        timer.start=w.tick;store(s,'a',off,4,word(timer.start));
-        timer.padding=padding;store(s,'a',off+4,4,word(timer.padding));
-        timer.remaining=off==0x558?w.delay:0;store(s,'a',off+8,4,word(timer.remaining));
-    }
+    };
+    const auto retry=v.retryTimer(),wait=v.waitTimer();
+    setOrdinaryFootDestination({a.field490,a.target494,a.suspended598,d.movement.reached5a1,
+        {retry.start,retry.padding,retry.remaining},{wait.start,wait.padding,wait.remaining},
+        {v.globalReferences,v.references}},target,w.temporaryPadding,services);
 }
 
 // Complete Unit root restricted to ordinary powered Cell/null targets and

@@ -48,6 +48,12 @@ and actual mutable owners. Do not build a second tutorial simulation, substitute
 tank locomotion for infantry, require a complete generic mission engine, or
 silently skip an entered unsupported action. Keep unsupported behavior explicit.
 
+[Infantry destinations](INFANTRY_DESTINATION_1006.md) now verify ordinary orders
+through shared Foot into Walk, retaining targets/references/timers and tank
+regressions. The separate proof does not execute Process or initialize E1;
+moving retarget48C, production ownership/animation/drawing and ordinary SDL
+walking remain joins before the first lesson. The preview stays static.
+
 The [Day 2 reference](https://cnc.fandom.com/wiki/Boot_Camp_-_Day_2) supplies lesson
 context only. Pinned YRpp event/action/Walk declarations supply naming hypotheses;
 no headers/code are incorporated, and base executable/data must establish each

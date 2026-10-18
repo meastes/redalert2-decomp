@@ -1,5 +1,46 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry commands through shared Foot destination — 2026-10-18 UTC
+
+The bounded ordinary Infantry parent now reaches Walk Move_To/Stop through one
+borrowed Foot target/reference/timer kernel, also used by tanks. **439 sequences /
+707 complete original roots** match, retaining late targets, raw movement bytes,
+two independent clock reads and all queue tails. **The Boot Camp preview remains
+static; production GI walking and objective transitions are not delivered.**
+
+Read [INFANTRY_DESTINATION_1006.md](INFANTRY_DESTINATION_1006.md) for addresses,
+exact commands, supplied boundaries and costs. Canonical original-only receipts:
+`private/infantry-walk-20261018/destination-fresh-a2/{expected,report}.json`.
+Current `destination-replay-{normal,sanitize,uncached}-a2.json` each have439 hits,
+zero misses and zero original execution. Actual House/mission/Walk/QI/class/reset
+children execute; target coordinates/map/animation and initial records/scratch
+stay supplied. Moving/non-null parent retarget admission48C, JumpJet, transport
+and effect branches remain explicit refusals. Base reader naming identifiesB44
+as JumpJet; E1 startup/type initialization remains unproved.
+
+Rebuilt tank runners retain all819 prior sequences /1,833 roots in
+`unit-foot-replay-{normal,sanitize,uncached}-a3.json`. The targeted current-native
+adapter independently checks every historical original dependency and preserves
+the old comparator/receipt; no receipt migration or native-result cache.
+Normal/sanitizer builds,79/78 CTests,1,248 Python tests and `./test.command` pass.
+Two dependency manifests now include the new header after a broad Python check
+caught their omission. No unchanged original matrix or SDL rerun was performed;
+local verification is not independent acceptance.
+
+Fresh originals0.931s; normal/sanitizer/uncached replay0.262s/0.552s/0.579s.
+Costs, preserved successful first generation, corrected pre-generation checks and
+failure scopes are in the note/private `destination-validation.json`. No failed
+original/native comparison, new dependency, runtime read, Windows action or cache
+framework. The source/header changes share existing algorithms and borrowed
+fields; application defaults remain unchanged.
+
+Next join these commands and real E1 type/actor/target/timers to Process on the
+existing mutable map, recover encountered moving retarget48C, then animation/draw
+and ordinary SDL walking. Genuine discovery/scheduler/actions still precede the
+first objective transition. Full-game goal remains active; base RA2/YR remain
+incomplete. Only Apple Silicon macOS is tested. Earlier next steps retain their
+checkpoint scopes.
+
 ## Walk interface commands joined to queued Process — 2026-10-18 UTC
 
 `moveWalkTo`, Stop and immediate-head commands now borrow the existing Walk

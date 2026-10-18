@@ -32,6 +32,18 @@ V1 entries are historical and unchanged; there is no import or migration.
 
 ## Production two-tank encounter
 
+The later [Infantry destination join](INFANTRY_DESTINATION_1006.md) also has a
+targeted historical replay adapter, `compare_unit_destination_current.py`.
+It checks all819 old Unit destination sequences using current rebuilt native
+runners while independently matching every original Python/inspection source
+and validating the unchanged mixed-identity receipt against its actual origin.
+Only current C++/header/CMake and runner identities are separate; no native input
+producer exists in that generator. Tests retain original-source, scope and receipt
+refusals. This is an explicit adapter, not a change to the old comparator's strict
+`--expectations` semantics, a general-cache import or a relabeled old receipt.
+Its source guards follow declared/transitive dependencies; exact commands and
+measured normal/sanitizer/uncached controls are in the subsystem note.
+
 `compare_owned_scatter_world.py` uses this protocol for its complete 139-result
 encounter. Its generator executes the Python/original guest from authored
 commands; it never runs a native input producer. The retained owned-Advance

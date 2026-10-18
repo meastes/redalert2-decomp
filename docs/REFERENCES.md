@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Infantry destinations](INFANTRY_DESTINATION_1006.md) follow exact base501CE0,
+4C8030 and independently inspected Walk QI/GetClassID71FAB0/71F900. The base
+6DD40F reader/key identifiesB44 as JumpJet; public/YR names establish no behavior
+or E1 initialization. Existing authored Foot/Walk/Drive kernels are shared and
+complete base roots are differentially verified. No upstream/header/generated/
+lifted code, extracted table, dependency or runtime executable read is added.
+
 [Walk interface commands](WALK_COMMANDS_1006.md) follow independently inspected
 base71E020/71E110/71E1A0 and actual Infantry6D8E80/6D6DF0/6D6E00/508750 children.
 Actual6A29B0/77F110 bridge projection is verified on the supplied base executable;
