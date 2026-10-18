@@ -102,6 +102,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--audit', type=Path, required=True)
     parser.add_argument('--uncached', action='store_true')
+    parser.add_argument('--uncached-byte-histograms', action='store_true',
+                        help='Keep verifier reuse but recount PE bytes, for a scoped control')
     parser.add_argument('driver', type=Path)
     parser.add_argument('arguments', nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -130,7 +132,7 @@ def main():
     if hash_file(driver) != driver_hash:
         raise ValueError('Evidence driver changed during import')
     sys.argv = [str(driver), *args.arguments]
-    reuse = InspectionReuse()
+    reuse = InspectionReuse(byte_histograms=not args.uncached_byte_histograms)
     passed = False
     error = None
     try:
@@ -148,6 +150,7 @@ def main():
                   'arguments': args.arguments, 'identities': before,
                   'source_guard_scope': 'driver-dependency-closure-v1' if paths is not None else 'whole-source-legacy',
                   'inspection_reuse': not args.uncached, 'inspection_invocation_local_only': True,
+                  'byte_histogram_reuse': not (args.uncached or args.uncached_byte_histograms),
                   'invocation_local_only': option(args.arguments, '--original-cache') is None,
                   'original_execution_or_result_cache': option(args.arguments, '--original-cache') is not None,
                   'cache': reuse.stats,
