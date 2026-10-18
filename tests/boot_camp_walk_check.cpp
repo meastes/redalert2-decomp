@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "platform/BootCampWalkWorld.hpp"
+#include "assets/PreparedData.hpp"
+#include <iostream>
+#include <sstream>
+using namespace ra2;
+namespace {
+void require(bool v,const char* message){if(!v)throw std::runtime_error(message);}
+// Inspect consumer-owned state without map/floor queries. Refused controls must
+// not move, clear queues/targets/references, advance time or warm floor state.
+std::string snapshot(const BootCampWalkWorld& world){
+    std::ostringstream out;out.precision(17);out<<world.tick()<<' ';
+    const auto point=[&](Coord p){out<<p.x<<' '<<p.y<<' '<<p.z<<' ';};
+    for(const auto& [id,a]:world.actors()){
+        out<<id<<' ';point(a.ground.position);point(a.walk.destination);point(a.walk.head);
+        out<<unsigned(a.walk.moving34)<<' '<<unsigned(a.walk.reallyMoving36)<<' '<<a.target494<<' '<<a.references<<' '
+           <<a.body.desired<<' '<<a.body.start<<' '<<a.body.timerStart<<' '<<a.body.duration<<' '
+           <<a.object.next<<' '<<a.counter53c<<' '<<a.state5ac<<' '<<a.percentage468<<' ';
+        for(int x:a.route)out<<x<<' ';for(int x:a.retry530)out<<x<<' ';for(int x:a.wait558)out<<x<<' ';
+    }
+    const auto& map=world.map();const auto& f=map.floor;
+    out<<unsigned(f.flags)<<' '<<f.height<<' '<<f.scale<<' '<<map.fallback.input.position.x<<' '<<map.fallback.input.position.y<<' ';
+    for(const auto& p:f.planes)out<<p.x<<' '<<p.y<<' '<<p.offset<<' '<<p.limit<<' '<<p.add<<' ';
+    return out.str();
+}
+void finish(BootCampWalkWorld& world,int id){
+    int ticks=0;while(world.actor(id).walk.moving34&&ticks++<512)world.step();
+    require(!world.actor(id).walk.moving34&&!world.actor(id).target494,"Walk must finish and clear target within bound");
+}
+template<class F>void refused(F action,const char* diagnostic){
+    bool caught=false;try{action();}catch(const std::runtime_error& e){caught=std::string(e.what()).find(diagnostic)!=std::string::npos;}
+    require(caught,"Expected specific terrain policy refusal");
+}
+}
+int main(int argc,char** argv){try{
+    if(argc!=2)throw std::invalid_argument("Supply owned data directory");
+    GameAssets assets(argv[1],"trn01t.map");const auto mapText=assets.store.require(assets.mapName).text();
+    const Ini source(mapText),rules(assets.store.require("rules.ini").text()),art(assets.store.require("art.ini").text());
+    const auto data=readMapRuntimeData(readFile(preparedDataPath(assets.engineDataSource,"map-runtime-data.bin")));
+    refused([&]{PreparedTerrainMap p(assets.store,source,data,104,416);},"attached Cell tags");
+    refused([&]{PreparedTerrainMap p(assets.store,source,data,104,416,{.deferCellTags=true});},"resource overrides");
+    const Ini unsupported(mapText+"\n[Riparius]\nSpread=2\n");
+    refused([&]{PreparedTerrainMap p(assets.store,unsupported,data,104,416,{true,true});},"resource overrides");
+    const Ini tube(mapText+"\n[Tubes]\n0=unrecovered\n");
+    refused([&]{PreparedTerrainMap p(assets.store,tube,data,104,416,{true,true});},"Tubes");
+    {
+        PreparedTerrainMap p(assets.store,source,data,104,416,{true,true});
+        require(p.cellTagsDeferred&&p.resourceTypes.size()==4,"Explicit deferred tags and resource records required");
+        require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
+                "Day1 Value-only inputs must reach shared resource records");
+    }
+    const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
+    int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
+    require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;
+    require(initial==Coord{57*256+192,89*256+192,assets.cell(57,89)->z*104},"Player start differs from map/subcell/floor inputs");
+    std::string status;int acceptedRoutes=0;
+    for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);
+        require(trial.move(player,57+dx*2,89+dy*2,status),"Every two-Cell starting direction must be usable");++acceptedRoutes;
+        const auto before=snapshot(trial);require(!trial.move(player,57,89,status),"Moving retarget must refuse");
+        require(snapshot(trial)==before,"Moving retarget changed live state");
+        finish(trial,player);const auto p=trial.actor(player).ground.position;
+        require(p.x/256==57+dx*2&&p.y/256==89+dy*2,"Accepted route must arrive in selected Cell");
+        require(trial.actor(player).ground.marked74&&trial.actor(player).object.next==-1,"Arrived GI must remain in map membership");
+        for(const auto& [id,a]:world.actors())if(id!=player)require(trial.actor(id).ground.position==a.ground.position,"Other GI placement changed");
+    }
+    const auto before=snapshot(world);
+    for(const auto [x,y]:{std::pair{INT32_MAX,INT32_MIN},std::pair{57,89},std::pair{56,85},std::pair{100,89},std::pair{0,0}}){
+        require(!world.move(player,x,y,status),"Unsupported destination accepted");require(snapshot(world)==before,"Refused destination changed live owners");
+    }
+    for(const auto& [id,a]:world.actors())if(id!=player){
+        require(!world.move(id,70,93,status)&&!world.stop(id,status),"Non-player GI accepted commands");require(snapshot(world)==before,"Non-player command changed live owners");
+    }
+    require(world.move(player,59,89,status),"Stop test needs accepted route");
+    for(int n=0;world.actor(player).walk.head==Coord{}&&n<32;++n)world.step();
+    const auto head=world.actor(player).walk.head;require(head!=Coord{},"Stop test needs actual committed head");
+    require(world.stop(player,status)&&world.actor(player).walk.head==head,"Stop must retain committed head");finish(world,player);
+    require(world.actor(player).ground.position.x/256!=59,"Stop must shorten the route");
+    require(world.move(player,59,89,status),"Idle repeated order must succeed");finish(world,player);
+    require(world.move(player,57,89,status),"Return route must succeed");finish(world,player);
+    require(world.actor(player).ground.position.x/256==57&&world.actor(player).ground.position.y/256==89,"Return route missed starting Cell");
+    std::cout<<"Boot Camp actual GI/map owners: "<<acceptedRoutes<<" starting directions, Stop/repeated orders, refusal isolation and terrain policies PASS\n";
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

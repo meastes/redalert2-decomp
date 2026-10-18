@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "platform/BootCampWalkWorld.hpp"
+#include "assets/PreparedData.hpp"
+#include "assets/InfantrySubcellData.hpp"
+#include "render/Lighting.hpp"
+#include "render/VoxelRaster.hpp"
+#include <bit>
+#include <cmath>
+#include <sstream>
+namespace ra2 {
+BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefinition& mission,
+    const Ini& source,const Ini& rules,const Ini& art):assets_(assets),mission_(mission),
+    subcells_(readInfantrySubcellData(readFile(preparedDataPath(assets.engineDataSource,"infantry-subcell-data.bin")),assets.engineDataSource)),
+    numbers_{assets.driveData->directionsToTargets,0,[&assets](double v){return tableSqrt(assets.renderData,v);},
+        [&assets](double v){return tableSine(assets.rasterData,v);},[&assets](double v){return tableCosine(assets.rasterData,v);}} {
+    if(assets.engineDataSource!=PatchedEngineSha||assets.mapName!="trn01t.map")throw std::invalid_argument("Walking requires supplied base Day1");
+    OriginalRounding rounding;numbers_.radiansPerFacing=assets.driveData->directionsToTargets.pi/-32767.;
+    if(lower(rules.get("E1","Image"))!="gi"||lower(rules.get("E1","Locomotor"))!="{4a582744-9839-11d1-b709-00a024ddafd1}"||
+       !source.section("E1").empty()||!source.section("GI").empty()||!rules.get("E1","SpeedType").empty()||
+       rules.boolean("E1","JumpJet")||rules.integer("E1","Speed",-1)!=4||art.get("GI","Sequence").empty())
+        throw std::invalid_argument("Only stock ordinary E1 Walk inputs are currently associated");
+    type_.speed5a0=internalSpeed(rules.integer("E1","Speed"));type_.speedType5a4=0; // Explicit supplied Foot type association.
+    type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
+    globals_.routeInterval=rules.number("AI","PathDelay",.01);globals_.veteranSpeed=rules.number("General","VeteranSpeed",1.2);
+    prepared_=std::make_shared<PreparedTerrainMap>(assets.store,source,
+        readMapRuntimeData(readFile(preparedDataPath(assets.engineDataSource,"map-runtime-data.bin"))),104,416,PreparedTerrainMapPolicy{.deferCellTags=true,.resourceValueOverrides=true});
+    map_=std::make_unique<MutableUnitMap>(prepared_->unitSeed(),prepared_);cells_.resize(map_->cells.size()+1);
+    for(unsigned l=0;l<12;++l){for(unsigned s=0;s<8;++s)speeds_[l*9+s]=std::bit_cast<std::uint32_t>(prepared_->land[l].speed[s]);
+        speeds_[l*9+8]=prepared_->land[l].buildable;}
+    for(const auto& [id,name]:mission.houses){
+        if(id<0||id>=32)throw std::invalid_argument("Boot Camp House index outside supplied association");
+        std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
+        while(std::getline(names,token,',')){
+            const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
+            token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
+            for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
+        }
+        houses_.emplace(id,MovementGateHouse{id,allies});
+        houseInputs_[id]={1,std::uint8_t(lower(name)==lower(mission.player)),source.boolean(name,"PlayerControl")};
+    }
+    const auto offsets=initialInfantrySubcellOffsets();std::uint32_t seed=0x71e220;
+    random_.next2=103;for(auto& x:random_.table){seed=seed*1664525u+1013904223u;x=seed;}
+    // Seed/record defaults/single-actor-per-Process scheduling are host startup.
+    for(std::size_t i=0;i<mission.actors.size();++i){const auto& d=mission.actors[i];
+        if(d.kind!=MissionActorKind::Infantry||lower(d.type)!="e1"){
+            if(d.kind==MissionActorKind::Structure){
+                // Host rectangular clearance from authored art dimensions;
+                // not recovered building construction or collision membership.
+                const auto image=rules.get(d.type,"Image",d.type),shape=lower(art.get(image,"Foundation"));
+                const auto separator=shape.find('x');
+                if(separator==std::string::npos)throw std::invalid_argument("Unsupported building clearance foundation");
+                std::size_t a=0,b=0;const int width=std::stoi(shape.substr(0,separator),&a),height=std::stoi(shape.substr(separator+1),&b);
+                if(a!=separator||b!=shape.size()-separator-1||width<1||height<1||width>8||height>8)
+                    throw std::invalid_argument("Unsupported building clearance dimensions");
+                for(int x=0;x<width;++x)for(int y=0;y<height;++y)blocked_.emplace(d.x+x,d.y+y);
+            }else for(int x=-1;x<=1;++x)for(int y=-1;y<=1;++y)blocked_.emplace(d.x+x,d.y+y);
+            continue;
+        }
+        if(d.health!=256||d.facing<0||d.facing>255)throw std::invalid_argument("Unsupported Day1 Infantry startup record");
+        const int id=int(i),sub=std::stoi(d.fields.at(5));if(sub<0||sub>=int(offsets.size()))throw std::invalid_argument("Unsupported Infantry subcell");
+        const auto* c=prepared_->find(d.x,d.y);if(!c||c->input.slope||(c->input.flags&0x100u))throw std::invalid_argument("Unsupported initial GI floor");
+        auto& a=actors_[id];a.ground.position={d.x*256+offsets[std::size_t(sub)].x,d.y*256+offsets[std::size_t(sub)].y,c->input.level*104};
+        a.cell450={std::int16_t(d.x),std::int16_t(d.y)};a.body.setCurrent(std::uint16_t(d.facing<<8),0);
+        bool owner=false;for(const auto& [h,name]:mission.houses)if(lower(name)==lower(d.house)){a.object.mission.owner=h;owner=true;break;}
+        if(!owner)throw std::invalid_argument("Missing GI House association");
+        const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
+        a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;targets_[id]={};
+    }
+    for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
+    std::map<int,InfantryWalkBinding> bindings;
+    for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);
+        bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,h.human,h.control});}
+    walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses_,registry_,globals_,subcells_,random_,numbers_,speeds_);
+    auto& membership=walking_->membership();auto& m=membership.world();
+    // Named effects remain supplied, separately from actual list/occupation.
+    m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
+    m.services.notify=[](int,int){};m.services.recalculate=[](int,int){};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
+    walking_->arrivalNotification=[](int,int){};walking_->dirty=[](int){};walking_->animation=[](int,int,int,int){};
+    walking_->targetIdentity=[this](const void* p){for(const auto& [id,target]:targets_)if(p==&target)return id+1;throw std::invalid_argument("Foreign GI target");};
+    walking_->targetCoordinates=[this](const void* p){for(const auto& [id,target]:targets_)if(p==&target)return target;throw std::invalid_argument("Foreign GI target coordinates");};
+    walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
+        if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
+    for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
+}
+bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
+bool BootCampWalkWorld::clear(int x,int y,int level)const{
+    const auto* c=prepared_->find(x,y);if(!c||blocked_.contains({x,y})||c->overlay!=-1||c->input.tube!=-1||c->input.slope||
+        (c->input.flags&0x100u)||c->input.level!=level||c->input.land<0||c->input.land>=12||prepared_->land[unsigned(c->input.land)].speed[0]==0)return false;
+    for(const auto& [id,a]:actors_)if(a.ground.position.x/256==x&&a.ground.position.y/256==y)return false;
+    const double u=(x-y+assets_.map.width-1)*.5,v=(x+y-assets_.map.width-1)*.5;const auto& b=assets_.map.local;
+    return u>=b[0]&&v>=b[1]&&u<b[0]+b[2]&&v<b[1]+b[3];
+}
+std::vector<int> BootCampWalkWorld::directRoute(int id,Coord target)const{
+    const auto& a=actors_.at(id);int x=a.ground.position.x/256,y=a.ground.position.y/256;
+    const auto* c=prepared_->find(x,y);std::vector<int> result;if(!c)return result;
+    const int tx=target.x/256,ty=target.y/256;if(std::max(std::abs(tx-x),std::abs(ty-y))>23)return result;
+    while(x!=tx||y!=ty){const int dx=(tx>x)-(tx<x),dy=(ty>y)-(ty<y);x+=dx;y+=dy;
+        if(!clear(x,y,c->input.level))return {};
+        for(int d=0;d<8;++d)if(directionOffset(d)==std::pair{dx,dy}){result.push_back(d);break;}
+    }return result;
+}
+bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
+    auto& a=actors_.at(id);if(!player(id)){status="Select the player GI.";return false;}
+    if(a.walk.moving34){status="Moving retarget is pending recovery; S stops at the committed subcell.";return false;}
+    if(x<0||x>=512||y<0||y>=512){status="Destination outside map.";return false;}
+    const Coord destination{x*256+128,y*256+128,0};
+    if(directRoute(id,destination).empty()){
+        status="Direct flat route blocked or unsupported (maximum 23 Cells); pathfinding is pending.";return false;}
+    auto& target=targets_.at(id);target=destination;target.z=walking_->membership().walkMap().floor(target);
+    walking_->order(id,&target);status="Walking using original Infantry/Walk algorithms; direct route and presentation remain supplied.";return true;
+}
+bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
+void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
+}

@@ -1,5 +1,14 @@
 # Original Boot Camp progression
 
+[Day1 GI walking](BOOT_CAMP_WALK_1006.md) is now available with
+`./run.command --boot-camp-walk`: select/move/Stop/repeated orders/pause use actual
+Infantry/Walk state on the production map. Original E1-input journeys, real-map
+normal/sanitizer checks and actual SDL input pass. Startup, routing/clearance,
+schedule, effects and sprite presentation remain supplied/approximate.
+**Discovery, actions and objective transitions are still pending.** The first
+movement lesson remains incomplete until actual discovery advances its triggers;
+arrival is not a substitute. Earlier dependency entries below retain their scopes.
+
 [Infantry Walk on shared owners](INFANTRY_WALK_WORLD_1006.md) now joins complete
 commands/Process/admission/speed/head occupation/Mark/floor on actual GI and
 production map records. Original journey and native ownership checks pass.

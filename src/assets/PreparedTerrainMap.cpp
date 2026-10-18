@@ -67,11 +67,12 @@ MapRuntimeData readMapRuntimeData(const Data& data){
     }
     return out;
 }
-PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source,const MapRuntimeData& data,int stockHeight,int bridge)
+PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source,const MapRuntimeData& data,int stockHeight,int bridge,PreparedTerrainMapPolicy policy)
     :initialFloor(data.floor),levelHeight(stockHeight),bridgeHeight(bridge){
     if(stockHeight!=104||bridge!=416)throw std::runtime_error("Prepared terrain requires verified stock geometry");
+    cellTagsDeferred=policy.deferCellTags&&!source.section("CellTags").empty();
     const auto decoded=readMap(source);const auto rulesText=store.require("rules.ini").text();const Ini rules(rulesText),art(store.require("art.ini").text());
-    if(!source.section("Tubes").empty()||!source.section("CellTags").empty())throw std::runtime_error("Tubes/attached Cell tags require further map recovery");
+    if(!source.section("Tubes").empty()||(!policy.deferCellTags&&!source.section("CellTags").empty()))throw std::runtime_error("Tubes/attached Cell tags require further map recovery");
     uphill=rules.number("General","TrackedUphill",1);downhill=rules.number("General","TrackedDownhill",1.2);
     if(!std::isfinite(uphill)||!std::isfinite(downhill)||uphill<0||downhill<0)throw std::runtime_error("Unsupported tracked slope factors");
     const Ini ini(store.require("temperat.ini").text());std::vector<TheaterTileSetInput> sets;std::array<int,16> numbers;
@@ -122,9 +123,15 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     list.numericKey=[](std::string_view key){return std::stoi(std::string(key));};list.allocate=[&]{return &resourceInputs.at(allocated++);};
     list.construction.base=[](auto& t,std::string_view name){t.id=name;};list.construction.constructDebris=[](auto&){};list.construction.clearDebris=[](auto&){};
     list.readIni=[&](ResourceTypeInputs& t){
-        if(!source.section(t.id).empty())throw std::runtime_error("Map resource overrides require further association");
+        const auto& override=source.section(t.id);
+        if(!override.empty()&&(!policy.resourceValueOverrides||override.size()!=1||!override.contains("value")))
+            throw std::runtime_error("Map resource overrides require further association");
         ResourceIniServices s;s.base=[](auto&){return true;};s.overlays=overlayInputs;
-        s.integer=[&](std::string_view name,std::string_view key,int fallback){return rules.integer(std::string(name),std::string(key),fallback);};
+        s.integer=[&](std::string_view name,std::string_view key,int fallback){
+            const auto section=std::string(name),field=std::string(key);
+            const int value=rules.integer(section,field,fallback);
+            return policy.resourceValueOverrides&&key=="Value"?source.integer(section,field,value):value;
+        };
         s.real=[&](std::string_view name,std::string_view key,double fallback){return rules.number(std::string(name),std::string(key),fallback);};
         s.color=[](std::string_view,int fallback){return fallback;}; // Unused by map amount/depth.
         s.debrisText=[](std::string_view){return std::pair{0,std::string{}};};s.copyDebris=[](const auto& v){return v;};

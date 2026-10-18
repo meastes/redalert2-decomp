@@ -1,12 +1,14 @@
 # Red Alert 2 native reconstruction
 
-[Original Boot Camp](docs/BOOT_CAMP.md) is now the next integration target.
-Try `./build.command`, `./test.command`, then `./run.command --boot-camp-preview`
-for Day 1 terrain, localized briefing and selectable static GIs. Day 2 definitions
-parse; its visual preview still refuses unsupported lighting. **Walking and objective transitions are still
-pending**; this is a content preview. Four bounded original event conditions
-match925 exact-binary calls, separately from approximate preview presentation.
-Current commands, evidence and next dependencies are in [HANDOFF](docs/HANDOFF.md).
+[Original Boot Camp](docs/BOOT_CAMP.md) now has a bounded GI walking checkpoint.
+Run `./build.command`, `./test.command`, then `./run.command --boot-camp-walk`.
+LMB selects the player GI; RMB moves over nearby flat ground; S stops; Space
+pauses. Original Infantry/Foot/Walk movement is verified against isolated original
+routines; startup, direct routes, scheduling and sprite presentation remain
+supplied/approximate. **Discovery/actions/objective transitions are pending.**
+The static `--boot-camp-preview` remains available. Commands, evidence and limits
+are in [BOOT_CAMP_WALK_1006](docs/BOOT_CAMP_WALK_1006.md) and [HANDOFF](docs/HANDOFF.md).
+Only Apple Silicon macOS is tested; base RA2/YR remain incomplete.
 
 [Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes
 the alternate200-tick resident-displacement scenario. Preparation's noncrushable

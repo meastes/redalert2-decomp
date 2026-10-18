@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Boot Camp walking](BOOT_CAMP_WALK_1006.md) additionally matches10 E1-input
+sequences /995 complete original roots at speed10/subcell192/level2 using the
+unchanged world oracle. This translated flat fixture proves bounded commands/
+Process movement, not scenario startup, pathfinding, scheduling or drawing.
+Current normal/sanitizer/uncached replays reuse immutable originals; prior world/
+membership outputs and native SDL/tank regressions remain. The actual Day1 GI now
+walks through ordinary SDL input. Startup/route/presentation/effects remain supplied;
+discovery/actions and first objective still require recovery.
+
 [Infantry Walk on production owners](INFANTRY_WALK_WORLD_1006.md) matches92
 sequences /4,061 complete original roots, including3,776 Process calls and33,860
 selected stores across actual map/floor/membership/admission/speed/head claims.

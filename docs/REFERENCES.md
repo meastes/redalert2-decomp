@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Boot Camp walking](BOOT_CAMP_WALK_1006.md) composes independently verified
+base Infantry/Foot/Walk/map algorithms. Original map/rules/art supply private
+inputs; aligned supplied-base Speed conversion is inspected, not full startup
+recovery. The10-sequence E1-input original proof remains separate from native
+SDL observations and approximate sprite presentation. No public/generated/lifted
+code, new dependency or runtime executable read is incorporated.
+
 [Infantry Walk world composition](INFANTRY_WALK_WORLD_1006.md) uses independently
 verified base Infantry/Foot/Walk/Cell/map/floor children on actual borrowed owners.
 Exact-binary full journeys establish the bounded join; no public/YR replacement
