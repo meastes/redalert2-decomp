@@ -122,6 +122,7 @@ Use the analogous Cell-change command from
 `--uncached` before the comparison driver for the inspection control, or select
 the sanitizer runner for the sanitizer replay.
 
-Both Techno sight directions are now composed on this owner. Next recover or
-bound the two sibling arrival effects, inspect other crossing producers and only
+Both Techno sight directions and complete post-sight refresh are now composed on
+this owner through explicit unscheduled seams. Next recover or bound mission
+transition594C50, inspect complete500AA0 and other crossing producers, and only
 then bind the verified schedule to runtime.

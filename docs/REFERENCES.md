@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) follows independently
+inspected/executed base54A550,6A2970 and77F110 plus exact direct child calls.
+Public naming supplies no behavior; no YR address/header, recomp output or
+generated/lifted code was incorporated. The application adds no executable read.
+
 [Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) incorporates
 no public implementation. It composes independently recovered base kernels with
 user-supplied Day1/rules data and the existing private hash-checked visibility

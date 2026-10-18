@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) adds complete
+SDL-free base54A550 over generated visibility spread ownership. It preserves
+radius slicing, two height projections, wrapped Cell lookup and ordered changed
+mask/+138/redraw effects. An explicit Boot Camp seam shares the actual Cell/mask
+owners; production arrival and SDL scheduling remain unchanged pending594C50,
+complete500AA0 and the Cell-crossing caller audit.
+
 [Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) joins both
 recovered sight directions through reveal-area and one shared visibility/mission
 owner. Per-GI sight fields borrow actual Walk coordinates and veterancy. The
@@ -13,7 +20,8 @@ ordinary-reveal facade remains zero-only; runtime scheduling is unchanged.
 [Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) adds complete SDL-free
 base6D5E90. It clears active sight before forwarding last coordinates/range,
 resolved House, caller arguments and tail0/1/1 to reveal-area. The selected
-Cell visibility increment/removal branch remains open, so production is unchanged.
+Cell visibility increment/removal branch is recovered separately; production is
+unchanged because the arrival schedule remains off.
 
 [Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) adds the
 exact SDL-free argument-2 interior suffix below update-position500AA0. It orders

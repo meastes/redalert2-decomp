@@ -6,6 +6,7 @@
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/CellVisibilityState.hpp"
 #include "sim/RevealArea.hpp"
+#include "sim/PostSightRefresh.hpp"
 #include "sim/TechnoSight.hpp"
 #include "sim/VisibilityStartup.hpp"
 #include <map>
@@ -17,7 +18,7 @@ namespace ra2 {
 class BootCampVisibilityWorld {
 public:
     struct State {
-        std::size_t residentCount=0,reveals=0,revealAreas=0,sightAdds=0,sightRemovals=0;
+        std::size_t residentCount=0,reveals=0,revealAreas=0,sightAdds=0,sightRemovals=0,postSightCalls=0;
         std::size_t maskCalls=0,mapQueries=0,fallbackStores=0;
         std::size_t redraws=0,discoveryParents=0,cellNotifications=0,discoveredResidents=0,refreshes=0;
         int lastCell=-1,lastResident=-1,currentHouse=-1;
@@ -46,6 +47,7 @@ public:
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
     void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);
+    void refreshPostSight(Coord,std::int32_t innerRadius,std::int32_t outerRadius,std::uint32_t disabled);
     const void* house(int identity)const;
     int currentHouse()const{return state_.currentHouse;}
     const VisibilityStartup& startup()const{return startup_;}
