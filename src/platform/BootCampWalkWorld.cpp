@@ -178,6 +178,13 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
         if(result.parentCellQueries==1)result.currentCell=cell;else if(result.parentCellQueries==2)result.targetCell=cell;
         return cell;
     };
+    parent.currentCell=[this,&result,&a]{
+        ++result.currentCellGetters;
+        ++result.currentCellMapQueries;const auto first=walking_->cellIdentity(a.ground.position);
+        ++result.currentCellMapQueries;const auto second=walking_->cellIdentity(a.ground.position);
+        if(first!=second||first!=result.currentCell)throw std::logic_error("Boot Camp current-Cell getter identity changed");
+        return second;
+    };
     parent.cellValue=[&](std::uintptr_t){++result.cellValueQueries;return 7;}; // Supplied +EC association.
     parent.findKind6=resident;
     parent.findKind2=[&](std::uintptr_t,bool){++result.kind2Queries;return nullptr;};

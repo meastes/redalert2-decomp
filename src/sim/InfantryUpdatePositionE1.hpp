@@ -21,6 +21,10 @@ struct InfantryUpdatePositionE1Actor {
 struct InfantryUpdatePositionE1Services {
     std::function<std::int32_t()> mission;
     std::function<std::uintptr_t(const Coord&)> cell;
+    // Complete Object current-Cell getter. The original selected path invokes
+    // it independently for each current-Cell resident query; its recovered
+    // implementation performs two coordinate lookups and returns the second.
+    std::function<std::uintptr_t()> currentCell;
     std::function<std::int32_t(std::uintptr_t)> cellValue;
     std::function<const void*(std::uintptr_t)> findKind6;
     std::function<const void*(std::uintptr_t,bool)> findKind2;

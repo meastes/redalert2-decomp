@@ -16,10 +16,11 @@ void run(std::istream& in){
     std::string extra;require(!(in>>extra)&&bridge>=0&&bridge<=1&&onMap>=0&&onMap<=1);
     const void* targetId=&target;const void* alternate=nullptr;const void* locomotor=&range;
     std::uint8_t bridgeByte=std::uint8_t(bridge),onMapByte=std::uint8_t(onMap),special=0,typeSpecial=0;
-    int missionCalls=0,cellCalls=0;
+    int missionCalls=0,cellCalls=0,currentCellCalls=0;
     InfantryUpdatePositionE1Services s;
     s.mission=[&]{++missionCalls;std::cout<<"m 2 ";return 2;};
     s.cell=[&](const Coord& q){++cellCalls;std::cout<<"C "<<q.x<<' '<<q.y<<' '<<q.z<<' ';return std::uintptr_t(q.x==target.x&&q.y==target.y&&q.z==target.z?2:1);};
+    s.currentCell=[&]{++currentCellCalls;return std::uintptr_t(1);};
     s.cellValue=[](std::uintptr_t c){std::cout<<"V "<<c<<" 7 ";return 7;};
     CellResidentKind6State residentState;initializeCellResidentKind6(residentState);const void* residentHead=nullptr;
     s.findKind6=[&](std::uintptr_t c){std::cout<<"6 "<<c<<' ';return findCellResidentKind6(residentState,{residentHead},{});};
@@ -34,7 +35,7 @@ void run(std::istream& in){
     s.sight.postSight=[](Coord q,auto a,std::int32_t r,auto b){std::cout<<"P "<<q.x<<' '<<q.y<<' '<<q.z<<' '<<a<<' '<<r<<' '<<b<<' ';};
     s.postUpdate=[](int k){std::cout<<"U "<<k<<' ';};
     updateInfantryPositionE1({p,queued,targetId,alternate,locomotor,range,bridgeByte,onMapByte,special,typeSpecial},2,s);
-    require(missionCalls==7&&cellCalls==3);std::cout<<'\n';
+    require(missionCalls==7&&cellCalls==3&&currentCellCalls==3);std::cout<<'\n';
 }
 void guards(){
     Coord p{};std::int32_t q=-1,r=0;const void* n=nullptr;std::uint8_t z=0;

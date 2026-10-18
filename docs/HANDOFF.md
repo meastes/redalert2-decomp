@@ -1,5 +1,44 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Boot Camp parent coordinate chain — 2026-10-18 UTC
+
+Fresh complete `500AA0 -> 4C7220 -> 6C2B40` proof now executes all three
+`5D51E0` current-Cell getters, both nested `548000` calls per getter, the three
+direct parent `548000` calls and actual target `47BA50 -> 4706C0 -> 77F110` in
+the same guest. Eighty roots contain 240 complete getters, 720 full-coordinate
+lookups, 80 Cell-center/floor calls, 592 ordered fallback-coordinate stores and
+the retained 48 entered position-effect chains. Target identity is the actual
+Cell registered in the shared table; current, target, table and fallback owners
+remain distinct. Read
+[INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
+and [BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md).
+
+Canonical receipt is
+`private/boot-camp-20261018/update-position-coordinate-children-e1-fresh-a3/`
+with expectation SHA256
+`fd506fc88c32dd1774d80d45466f2c2c62be2b23638e50c3bff82691084e49c4`.
+Normal, sanitizer and uncached-inspection replays pass; scoped audits took about
+0.92, 1.16 and 4.06 seconds. Normal/sanitizer Boot Camp owner checks pass with
+three getters and six nested current-map queries. The earlier `a7` receipt
+retains its supplied parent-coordinate identity; failed `a1`/`a2` attempts are
+diagnostic only and are not replay inputs.
+
+The affected supplied-boundary parent projection was freshly retained at
+`update-position-e1-current-services-fresh-a1` with expectation SHA256
+`f4f6f02d9752f02aed4f2da73980a02e278d4e976e7dc625d19ddd3058b87aa2`;
+all three replays pass. The full rebuild, 113 normal CTests, 112 sanitizer CTests
+and 1,340 Python tests pass. A fresh 106-tick host-display SDL baseline passes at
+`private/boot-camp-20261018/parent-coordinate-children-sdl-a2/` with
+`objectives_enabled: false`.
+
+This closes the named parent coordinate/map boundaries, not the four sight
+children or production scheduling. `594C50`, `6D5E90`, `6D5C30` and `54A550`
+remain supplied in the complete guest. Cell-crossing production, SDL Objective1,
+nonzero cloak effects and resident-bearing dirty effects remain off. Next join
+the already recovered sight children and actual visibility/mission owners into
+this same discarded full preview, preserving refusal isolation, before proving
+the exact crossing producer. No workers, Windows actions or runtime reads.
+
 ## Complete Boot Camp position child chain — 2026-10-18 UTC
 
 Fresh complete `4C7220` and joined `500AA0 -> 4C7220 -> 6C2B40` proofs now

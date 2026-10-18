@@ -22,8 +22,9 @@ For the bounded fixture, `updateInfantryPositionE1` preserves this order:
 1. lookup the actor's current Cell before testing argument 2;
 2. query the live mission five separate times while rejecting missions 8, 9,
    8, 11 and 25;
-3. read type byte `+C14`, then probe the current Cell for kind 6, kind 2 and
-   kind 1 residents, forwarding actor byte `+79` to the latter two probes;
+3. read type byte `+C14`, then invoke the current-Cell getter independently
+   before each kind 6, kind 2 and kind 1 resident probe, forwarding actor byte
+   `+79` to the latter two probes;
 4. require the nonnull target's exact kind 11, obtain its coordinates, lookup
    its Cell, then probe kinds 6, 2 and 1 with elevated-list argument 1 for the
    final two probes;
@@ -53,12 +54,15 @@ Sixty-four fresh complete parent calls vary signed coordinates, signed range,
 queued mission, bridge/list byte and on-map byte. They contain 448 actual mission
 getter calls, 192 supplied coordinate-map calls, 192 supplied current-Cell calls,
 64 target-coordinate calls, one ordered sight suffix per root and 32 supplied
-`4C7220(2)` calls. Normal, sanitizer and uncached replays each retain 64 hits and
-zero misses. The refreshed accepted expectation SHA256 is
-`e460f8a3fa4a213c4adbc9d8ee3e24779d308c5c3acadfb1667f8fd6a9e072c8`.
+`4C7220(2)` calls. Normal, sanitizer and uncached-inspection replays each retain
+64 hits and zero misses. The refreshed accepted expectation SHA256 is
+`f4f6f02d9752f02aed4f2da73980a02e278d4e976e7dc625d19ddd3058b87aa2`.
 
 Canonical original-only receipts are under
-`private/boot-camp-20261018/update-position-e1-fresh-a6/`. Earlier failed `a1`,
+`private/boot-camp-20261018/update-position-e1-current-services-fresh-a1/`.
+This refresh makes the native kernel's three independent current-Cell service
+calls explicit while retaining the parent oracle's supplied child identity.
+Earlier failed `a1`,
 `a2` and `a3` audits are retained: the first corrected a helper boundary, the
 second found the exact Walk locomotor predicate, and the third found a native
 runner-only trailing token after all effects matched. Superseded `a5` retains
@@ -70,19 +74,18 @@ arrival and SDL still do not call the new parent. The exact fixture target is a
 synthetic kind-11 object, while the Boot Camp order now owns an actual mutable
 Cell target. The initialized resident owner and recovered `4C7220` child are now
 composed with this parent over the actual Boot Camp GI in a discarded preview.
-Production wiring still requires ownership of the remaining state-changing
-named services and the Cell-crossing call schedule.
-
-Next recover or explicitly bound the position/map/dirty service ownership and
-the actual Cell-crossing call schedule before running ordinary SDL Objective1
-progression.
+The strengthened joined proof separately replaces this parent receipt's supplied
+coordinate/getter/target boundaries with actual code and actual Cell ownership.
+Production wiring still requires the joined sight children and the Cell-crossing
+call schedule.
 
 The discarded composition in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
 binds those actual owners through both child permission decisions. The separately
 verified permission-success continuation bypasses the first active-placement
 predicate and stores actor byte `+32D = 1` in the tail before the position/map/
-dirty boundaries. Production Cell-crossing notification remains unscheduled
-pending ownership of those state-changing children and the calling schedule.
+dirty boundaries. The later joined coordinate proof closes the parent map and
+target-coordinate boundaries. Production Cell-crossing notification remains
+unscheduled pending joined sight ownership and the calling schedule.
 
 ## Reproduce
 
@@ -96,7 +99,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_update_position_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-update-position-e1-vectors \
-  --expectations private/boot-camp-20261018/update-position-e1-fresh-a6/expected.json \
+  --expectations private/boot-camp-20261018/update-position-e1-current-services-fresh-a1/expected.json \
   --report private/update-position-e1-next.json
 # Use build/sanitize/infantry-update-position-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.

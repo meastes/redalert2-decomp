@@ -171,7 +171,8 @@ int main(int argc,char** argv){try{
         require(preview.permissionSuccessContinuation&&
                 preview.currentCell==reinterpret_cast<std::uintptr_t>(trial.map().table.at(89*512+57))&&
                 preview.targetCell==reinterpret_cast<std::uintptr_t>(trial.actor(player).target494)&&preview.currentCell!=preview.targetCell&&
-                preview.missionQueries==11&&preview.parentCellQueries==3&&preview.cellValueQueries==1&&
+                preview.missionQueries==11&&preview.parentCellQueries==3&&preview.currentCellGetters==3&&
+                preview.currentCellMapQueries==6&&preview.cellValueQueries==1&&
                 preview.residentSearches==3&&preview.kindQueries==2&&preview.nextReads==2&&
                 preview.kind2Queries==2&&preview.kind1Queries==2&&preview.targetKindQueries==1&&preview.targetCoordinateQueries==1&&
                 preview.locomotorQueries==1&&preview.sightMissionCalls==1&&preview.sightRemoveCalls==1&&

@@ -12,7 +12,9 @@ The preview requires an actual player-GI Cell order. It binds:
 
 - parent and child coordinates to the one actual `ActorGroundState::position`;
 - parent target `+494` to the selected mutable-map `MapCellInput`;
-- current and target lookups to actual mutable Cell identities;
+- three direct parent lookups plus three complete current-Cell getter projections
+  to actual mutable Cell identities; every getter performs and retains both
+  recovered full-coordinate queries;
 - all three kind-6 calls to the initialized actual Cell-head/GI `kind/Next`
   adapter;
 - all eleven mission calls to the actual GI mission record;
@@ -37,7 +39,8 @@ At the player GI start `(57,89)` with an accepted actual target Cell `(59,89)`,
 the preview observes:
 
 - 11 actual mission queries;
-- three parent Cell lookups and one supplied Cell-value query;
+- three direct parent Cell lookups, three current-Cell getters, six nested
+  current full-coordinate lookups and one supplied Cell-value query;
 - three initialized kind-6 searches, two live GI kind queries and two live
   final `Next` reads;
 - two supplied kind-2 and two supplied kind-1 queries;
@@ -73,19 +76,20 @@ sanitizer CTests and 1,340 Python tests pass. The focused owner check passes
 under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/complete-position-children-sdl-a1/`. Its report retains
+`private/boot-camp-20261018/parent-coordinate-children-sdl-a2/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
 ## Exact evidence, limits and next recovery
 
 The strengthened child and joined fixtures each execute 80 fresh complete original calls: the
 retained 64-case corpus plus 16 actual-map permission-success cases around Day 1
-Cells `(57..60,89..92)`. Canonical receipts are
+Cells `(57..60,89..92)`. The joined proof now includes the complete parent
+coordinate children and target Cell/floor ownership. Canonical receipts are
 `private/boot-camp-20261018/position-effects-e1-fresh-a10/` and
-`private/boot-camp-20261018/update-position-effects-e1-fresh-a7/`. Their
+`private/boot-camp-20261018/update-position-coordinate-children-e1-fresh-a3/`. Their
 expectation SHA256 values are respectively
 `c21f49f5f4b472ad01991dbe48f7cdaa4e2debec16075d53cdf3b8733300c60a` and
-`0fe122bb4b8390e6efba61e3f595de845c0022bbc388542d6c9d5efd992f8c0f`.
+`fd506fc88c32dd1774d80d45466f2c2c62be2b23638e50c3bff82691084e49c4`.
 Normal, sanitizer and uncached replays pass for both. The actual-owner preview is
 local native integration evidence; no result is committed and its supplied
 service values remain explicit.
