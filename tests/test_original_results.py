@@ -16,6 +16,71 @@ import original_results as cache
 from presentation_evidence import validate_receipt
 
 
+class PythonClosureTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        for folder in ('tests', 'tools'):
+            (self.root/folder).mkdir()
+        for name in ('original_results', 'run_evidence', 'inspection_reuse'):
+            (self.root/f'tools/{name}.py').write_text('# infrastructure\n')
+        self.driver = self.root/'tests/compare_fixture.py'
+        self.driver.write_text('def generate():\n import helper_a\n')
+        (self.root/'tools/helper_a.py').write_text('VALUE = 1\n')
+        cache.source_imports.cache_clear()
+        self.addCleanup(cache.source_imports.cache_clear)
+
+    def closure(self):
+        return cache.python_closure(self.driver, {}, self.root)
+
+    def test_repeated_closure_reuses_parsing_but_not_returned_identities(self):
+        with patch.object(cache.ast, 'parse', wraps=cache.ast.parse) as parse:
+            first = self.closure()
+            calls = parse.call_count
+            self.assertEqual(calls, len(first))
+            first['tools/helper_a.py'] = 'caller mutation'
+            second = self.closure()
+            self.assertEqual(parse.call_count, calls)
+            self.assertEqual(second['tools/helper_a.py'], cache.hash_file(self.root/'tools/helper_a.py'))
+            with patch.object(cache, 'source_imports', cache.source_imports.__wrapped__):
+                self.assertEqual(second, self.closure())
+
+    def test_same_size_timestamp_preserving_edit_rechecks_bytes_and_nested_imports(self):
+        first = self.closure()
+        stat = self.driver.stat()
+        self.driver.write_text('def generate():\n import helper_b\n')
+        os.utime(self.driver, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+        (self.root/'tools/helper_b.py').write_text('from nested import VALUE\n')
+        (self.root/'tools/nested.py').write_text('VALUE = 2\n')
+        second = self.closure()
+        self.assertNotEqual(first['tests/compare_fixture.py'], second['tests/compare_fixture.py'])
+        self.assertNotIn('tools/helper_a.py', second)
+        self.assertIn('tools/helper_b.py', second)
+        self.assertIn('tools/nested.py', second)
+
+    def test_newly_resolvable_import_and_removed_dependency_are_not_cached(self):
+        self.driver.write_text('import optional_helper\n')
+        first = self.closure()
+        helper = self.root/'tools/optional_helper.py'
+        helper.write_text('VALUE = 3\n')
+        self.assertIn('tools/optional_helper.py', self.closure())
+        helper.unlink()
+        self.assertEqual(first, self.closure())
+
+    def test_invalid_source_is_reparsed_with_its_filename_and_recovers(self):
+        self.closure()
+        self.driver.write_text('def broken(\n')
+        with patch.object(cache.ast, 'parse', wraps=cache.ast.parse) as parse:
+            for _ in range(2):
+                with self.assertRaises(SyntaxError) as error:
+                    self.closure()
+                self.assertEqual(error.exception.filename, 'tests/compare_fixture.py')
+            self.assertEqual(parse.call_count, 2)
+        self.driver.write_text('import helper_a\n')
+        self.assertIn('tools/helper_a.py', self.closure())
+
+
 class OriginalResultsTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(dir=cache.ROOT/'build')

@@ -7,6 +7,7 @@ identities. No historical receipt can be imported into this store.
 """
 import ast
 import copy
+from functools import lru_cache
 import hashlib
 import importlib.util
 import json
@@ -72,6 +73,23 @@ def source_paths(value):
                 yield from source_paths(child)
 
 
+@lru_cache(maxsize=512)
+def source_imports(data, filename):
+    """Reuse only immutable parsed imports, never file identities or resolution.
+
+    Exact source bytes are reread by every closure check. Keep the diagnostic
+    filename in the key and return immutable names; failed parses are not cached.
+    This bounded cache lives only in the current Python process.
+    """
+    names = []
+    for node in ast.walk(ast.parse(data.decode(), filename=filename)):
+        if isinstance(node, ast.Import):
+            names.extend(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            names.append(node.module)
+    return tuple(names)
+
+
 def python_closure(driver, identities, root=ROOT):
     """Include imports inside functions and all declared Python helpers/tests.
 
@@ -87,16 +105,14 @@ def python_closure(driver, identities, root=ROOT):
         relative = str(path.relative_to(root))
         if relative in result:
             continue
-        result[relative] = hash_file(path)
-        for node in ast.walk(ast.parse(path.read_text(), filename=relative)):
-            names = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
-                     else [node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
-            for name in names:
-                for folder in ('tests', 'tools'):
-                    local = root/folder/(name.replace('.', '/')+'.py')
-                    if local.is_file():
-                        pending.append(local)
-                        break
+        data = path.read_bytes()
+        result[relative] = hashlib.sha256(data).hexdigest()
+        for name in source_imports(data, relative):
+            for folder in ('tests', 'tools'):
+                local = root/folder/(name.replace('.', '/')+'.py')
+                if local.is_file():
+                    pending.append(local)
+                    break
     return result
 
 

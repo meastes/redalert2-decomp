@@ -27,7 +27,7 @@ binding is left alone. Both caches are research infrastructure only.
 
 Original routines, original results, fixture construction, native comparisons and
 mutable map/actor state are never cached by the inspection helper. A separate
-explicit whole-generation protocol is now available for nine reviewed drivers;
+explicit whole-generation protocol is now available for ten reviewed drivers;
 see [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md). `--uncached` controls
 inspection reuse only, including the histogram helper. Put
 `--uncached-byte-histograms` before the driver to disable only histogram reuse
