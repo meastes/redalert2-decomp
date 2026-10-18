@@ -7,6 +7,7 @@
 #include "sim/InfantryDestination.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include "assets/InfantrySubcellData.hpp"
+#include "assets/WalkCellView.hpp"
 #include "assets/MovementData.hpp"
 #include "assets/PreparedData.hpp"
 #include "render/Lighting.hpp"
@@ -19,7 +20,7 @@
 using namespace ra2;
 template<class... T>void event(T... args){((std::cout<<args<<' '),...);}
 struct Cell {
-    WalkMovementCell movement;std::uint32_t ground,elevated;int house,elevatedHouse,overlay=-1;
+    MapCellInput movement;std::uint32_t ground,elevated;int house,elevatedHouse,overlay=-1;
     TerrainCellPoint point;std::int16_t registry=-1;std::uint8_t ramp=0;int land=0,head=-1,elevatedHead=-1;
     WalkHeadCell view(){return {{ground,elevated,movement.flags,house,elevatedHouse},overlay};}
 };
@@ -62,7 +63,7 @@ void guards(){
     WalkMovementState w{{448,192,0},{},173,197,255};std::array<std::int32_t,24> route;route.fill(-1);route[0]=2;
     TerrainCellPoint cellPoint{};WalkArrivalContext arrival{{route,cellPoint,on,z,z,secondary},{}};
     DirectionData direction;WalkMovementNumerics n{direction,0,[](double x){return std::sqrt(x);}};WalkMovementServices s;
-    Cell cell{{0,0},0,0,3,7};UnitDiscoveryActor mission;mission.mission98=2;const void* target=nullptr;
+    Cell cell{{},0,0,3,7};UnitDiscoveryActor mission;mission.mission98=2;const void* target=nullptr;
     InfantrySubcellData data;OriginalRandomState random;int house=3,height=104;
     WalkHeadInputs inputs{data,random,house,height,height,height};WalkHeadServices hs;
     hs.cell=[&](const Coord&){return cell.view();};hs.floor=[](const Coord&){return 0;};hs.squareRoot=n.squareRoot;
@@ -70,13 +71,13 @@ void guards(){
     WalkMovementActor actor{ground,body,frozen,percent,a,b};
     bool refused=false;try{processCommittedWalk(w,actor,n,s,0,104);}catch(const std::invalid_argument&){refused=true;}
     if(!refused||w.inProcessing35!=1)throw std::logic_error("Legacy empty-head guard changed");
-    int queries=0;q.coordinateCell=[&](const Coord&)->WalkMovementCell&{++queries;return cell.movement;};
-    s.lookup=[&](TerrainCellPoint)->WalkMovementCell&{return cell.movement;};
-    q.admission=[](WalkMovementCell&,int,int,int,int){return 7;};
+    int queries=0;q.coordinateCell=[&](const Coord&)->WalkMovementCellView{++queries;return borrowWalkCell(cell.movement);};
+    s.lookup=[&](TerrainCellPoint)->WalkMovementCellView{return borrowWalkCell(cell.movement);};
+    q.admission=[](WalkMovementCellView,int,int,int,int){return 7;};
     refused=false;try{processQueuedWalk(w,actor,n,s,arrival,q,0);}catch(const std::invalid_argument&){refused=true;}
     if(!refused||queries!=3||w.head!=Coord{}||percent!=.375||transition!=197)
         throw std::logic_error("Nonzero Infantry admission must not become success");
-    q.admission=[](WalkMovementCell&,int,int,int,int){return 0;};
+    q.admission=[](WalkMovementCellView,int,int,int,int){return 0;};
     if(processQueuedWalk(w,actor,n,s,arrival,q,0)!=173||ground.position!=Coord{192,192,0}||w.head!=Coord{448,192,0}||w.inProcessing35||w.reallyMoving36!=1||b!=23||percent!=.375)
         throw std::logic_error("Off-map preparation must skip interpolation, percentage and57A clear");
     for(int dir:{-1,8}) {
@@ -149,7 +150,9 @@ int main(int argc,char** argv){try{
         std::array<std::int32_t,24> route;route[0]=int(v[6]);for(int i=1;i<24;++i)route[std::size_t(i)]=100+i;
         TerrainCellPoint cellPoint{0x5678,0x1234};std::int8_t secondary=-1;
         WalkArrivalContext arrival{{route,cellPoint,on,flag76,flag7a,secondary},{}};
-        std::array<Cell,2> cells{};for(int i=0;i<2;++i){const auto j=std::size_t(21+5*i);cells[std::size_t(i)]={{std::int8_t(v[std::size_t(19+i)]),std::uint32_t(v[j+2])},std::uint32_t(v[j]),std::uint32_t(v[j+1]),int(v[j+3]),int(v[j+4])};}
+        std::array<Cell,2> cells{};for(int i=0;i<2;++i){const auto j=std::size_t(21+5*i);auto& c=cells[std::size_t(i)];
+            c.movement.level=std::int8_t(v[std::size_t(19+i)]);c.movement.flags=std::uint32_t(v[j+2]);
+            c.ground=std::uint32_t(v[j]);c.elevated=std::uint32_t(v[j+1]);c.house=int(v[j+3]);c.elevatedHouse=int(v[j+4]);}
         UnitDiscoveryActor mission;mission.mission98=int(v[32]);mission.queuedA0=int(v[33]);const void* target=nullptr;
         std::map<int,MovementGateHouse> houses{{0,{int(v[31]),0}}};int& house=houses.at(0).index;
         int height=int(v[10]),level=int(v[11]),threshold=int(v[12]);
@@ -179,8 +182,8 @@ int main(int argc,char** argv){try{
         hs.randomDraw=[](std::uint32_t value,const OriginalRandomState& state){event('D',value,state.next1,state.next2);};
         WalkHeadInputs inputs{subcells,random,house,threshold,height,level};
         WalkQueuedContext q{{ground.position,mission,target},inputs,hs,transition,{}, {}};
-        q.coordinateCell=[&](const Coord& p)->WalkMovementCell&{return lookup(p).movement;};
-        q.admission=[&](WalkMovementCell& c,int dir,int l,int zero,int one){event('I',&c==&cells[0].movement?0:1,dir,l,zero,one);return 0;};
+        q.coordinateCell=[&](const Coord& p)->WalkMovementCellView{return borrowWalkCell(lookup(p).movement);};
+        q.admission=[&](WalkMovementCellView c,int dir,int l,int zero,int one){event('I',c.identity==&cells[0].movement?0:1,dir,l,zero,one);return 0;};
         // New metadata has its own diagnostic owners; all existing level,
         // flags, occupation and House fields are borrowed, never refreshed.
         std::vector<int> slots;std::vector<std::optional<UnitAdmissionRegistry>> registries;
@@ -207,8 +210,8 @@ int main(int argc,char** argv){try{
                 [](char k,int id,int a,int b){event(k,id,a,b);}});
             admissionSpeeds.fill(std::uint32_t(options[4]));
             admissionServices={ [&](int id)->const int&{return cells.at(std::size_t(id)).overlay;},{},admissionSpeeds};
-            q.admission=[&](WalkMovementCell& c,int dir,int l,int zero,int one){
-                const int id=&c==&cells[0].movement?0:1;event('I',id,dir,l,zero,one);
+            q.admission=[&](WalkMovementCellView c,int dir,int l,int zero,int one){
+                const int id=c.identity==&cells[0].movement?0:1;event('I',id,dir,l,zero,one);
                 if(zero!=0||one!=1)throw std::invalid_argument("Queued admission argument association");
                 const int result=ordinaryInfantryAdmission(0,id,dir,l,-1,one,*admissionWorld,{flag32d,flag370,speedType,loading},admissionServices);
                 event('a',result,0,0);return result;
@@ -224,9 +227,9 @@ int main(int argc,char** argv){try{
             [](char k,int x){event(k,x);}};
         if(speedMode)services.speed=[&]{return infantrySpeed({veterancy,percentage,speedMultiplier,speedFlag},speedServices);};
         services.placement.mark=[](int kind){event('K',kind);};services.placement.floor=[&](Coord p){event('F','s',p.x,p.y,p.z);return int(v[9]);};
-        services.lookup=[&](TerrainCellPoint p)->WalkMovementCell&{event('B',p.x,p.y);return cells[std::size_t((p.x^p.y)&1)].movement;};
-        services.currentCell=[&](Coord p)->WalkMovementCell&{return lookup(p).movement;};
-        services.dirty=[&](WalkMovementCell& c){event("Dirt",&c==&cells[0].movement?0:1);};
+        services.lookup=[&](TerrainCellPoint p)->WalkMovementCellView{event('B',p.x,p.y);return borrowWalkCell(cells[std::size_t((p.x^p.y)&1)].movement);};
+        services.currentCell=[&](Coord p)->WalkMovementCellView{return borrowWalkCell(lookup(p).movement);};
+        services.dirty=[&](WalkMovementCellView c){event("Dirt",c.identity==&cells[0].movement?0:1);};
         arrival.services.notify=[](int k){event('J',k);};arrival.services.destination=[](int a,int b){event('G',a,b);};arrival.services.resetMovement=[](){event('X');};
         std::uint8_t disabled204=0,disabled205=0,resetFlag=0;double projectionScale=1;
         WalkCommandServices commands;commands.trace=services.trace;

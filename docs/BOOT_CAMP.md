@@ -48,6 +48,12 @@ and actual mutable owners. Do not build a second tutorial simulation, substitute
 tank locomotion for infantry, require a complete generic mission engine, or
 silently skip an entered unsupported action. Keep unsupported behavior explicit.
 
+[Production Walk Cell views](WALK_PRODUCTION_MAP_1006.md) now borrow the existing
+mutable map's actual fields/fallback/floor cache. Infantry/Walk Mark dispatch is
+independently verified against the existing kernel; its membership effects remain
+supplied. GI/E1 ownership, actual Infantry membership and drawing/SDL remain open.
+The preview stays static; this is an internal movement integration dependency.
+
 [Walk route refill](WALK_ROUTE_1006.md) now joins actual Infantry orders through
 retry/refill, the existing full movement kernel and actual arrival commands.
 The route provider remains supplied. Production GI ownership on the mutable map,

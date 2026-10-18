@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Production Walk fields and Infantry Mark](WALK_PRODUCTION_MAP_1006.md) use the
+existing authored map/movement kernels and exact base4C2E60/6C2550/5D4160 with
+independently checked509800 kind15,506950 type and71FAA0 Walk-layer dispatch.
+Unit/YR names do not establish Infantry behavior; complete base original roots
+verify kernel reuse. No public/header/generated/lifted code, extracted table,
+dependency or application executable read is incorporated.
+
 [Walk route refill](WALK_ROUTE_1006.md) follows exact base71E28A/71E63F caller
 and independently checked Infantry508730/508AB0 dispatch, plus complete original
 Infantry/Foot orders and Walk Process. Foot4C3000 remains an explicit supplied

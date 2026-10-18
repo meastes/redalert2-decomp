@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Production Walk Cell views and Infantry Mark](WALK_PRODUCTION_MAP_1006.md)
+retain all earlier walking results through guarded original reuse. Native-only
+binding checks cover live actual map fields, fallback/cache and clones. Separately,
+645 fresh sequences /921 complete original Infantry Mark roots match the existing
+kernel through actual Infantry kind/type and Walk layer dispatch. Map membership
+and special-event effects remain supplied; production GI/SDL/objectives remain
+unjoined. Original and current native identities stay distinct. No original-game
+observation, whole-frame or whole-game claim follows.
+
 [Infantry orders through Walk retry/refill](WALK_ROUTE_1006.md) match165 sequences
 with2,401 complete Process roots,72 initial commands and three initializers.
 Normal/sanitizer/uncached native replays retain immutable original identities,

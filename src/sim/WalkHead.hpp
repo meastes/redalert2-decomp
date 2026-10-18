@@ -52,8 +52,8 @@ struct WalkQueuedContext {
     const WalkHeadInputs& inputs;
     const WalkHeadServices& head;
     std::uint8_t& transition57b;
-    std::function<WalkMovementCell&(const Coord&)> coordinateCell;
-    std::function<int(WalkMovementCell&,int direction,int level,int,int)> admission;
+    std::function<WalkMovementCellView(const Coord&)> coordinateCell;
+    std::function<int(WalkMovementCellView,int direction,int level,int,int)> admission;
     // Opt-in original retry/refill caller. Legacy queued facades keep refusing
     // an empty route. The pathfinder itself remains a named supplied service.
     WalkRouteContext* route=nullptr;

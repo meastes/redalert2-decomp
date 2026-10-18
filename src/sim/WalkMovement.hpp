@@ -19,7 +19,14 @@ struct WalkMovementActor {
     std::uint8_t& field5a1;
     std::uint8_t& field57a;
 };
-struct WalkMovementCell {std::int8_t level=0;std::uint32_t flags=0;};
+// A lookup borrows the actual Cell fields. Copying a view retains those
+// associations across later lookups/services; it never snapshots level/flags.
+// Identity is opaque to the movement kernel and belongs to the binding.
+struct WalkMovementCellView {
+    const std::int8_t& level;
+    const std::uint32_t& flags;
+    const void* identity;
+};
 struct WalkMovementNumerics {
     const DirectionData& direction;
     double radiansPerFacing=0;
@@ -29,9 +36,9 @@ struct WalkMovementNumerics {
 struct WalkMovementServices {
     std::function<std::int32_t()> speed;
     ActorGroundServices placement; // named Mark and map-floor effects
-    std::function<WalkMovementCell&(TerrainCellPoint)> lookup;
-    std::function<WalkMovementCell&(Coord)> currentCell;
-    std::function<void(WalkMovementCell&)> dirty;
+    std::function<WalkMovementCellView(TerrainCellPoint)> lookup;
+    std::function<WalkMovementCellView(Coord)> currentCell;
+    std::function<void(WalkMovementCellView)> dirty;
     // Read-only diagnostic observer; A/L stores and named C/V/S/T/Q/D queries.
     std::function<void(char,std::int64_t,std::int64_t,std::int64_t)> trace;
 };

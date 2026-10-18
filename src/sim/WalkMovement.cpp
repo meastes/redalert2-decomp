@@ -93,17 +93,17 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
             const auto candidate=offset(a.ground.position);const auto packed=cell(candidate);
             if(!queued->coordinateCell)throw std::invalid_argument("Walk preparation requires coordinate Cells");
             const auto rawCandidate=offset(a.ground.position);
-            auto& bridgeCell=queued->coordinateCell(rawCandidate);
+            const auto bridgeCell=queued->coordinateCell(rawCandidate);
             if(((bridgeCell.flags>>8)&1u)^a.ground.bridge79)
                 byte(queued->transition57b,0x57b,1,'A');
             // Actual Object current-Cell5D51E0 performs two independent raw
             // coordinate snapshots/lookups. The first result is discarded.
             const auto first=a.ground.position;queued->coordinateCell(first);
-            const auto second=a.ground.position;auto& current=queued->coordinateCell(second);
+            const auto second=a.ground.position;const auto current=queued->coordinateCell(second);
             const auto bridge=a.ground.bridge79;
             const int level=int(current.level)+(bridge?4:0);
             if(!s.lookup||!queued->admission)throw std::invalid_argument("Walk preparation requires Infantry admission");
-            auto& target=s.lookup(packed);
+            const auto target=s.lookup(packed);
             if(queued->admission(target,direction,level,0,1)!=0)
                 throw std::invalid_argument("Walk nonzero Infantry admission continuation requires recovery");
             if(prepareWalkHead(w,queued->actor,candidate,queued->inputs,queued->head)) {
@@ -218,7 +218,7 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
             s.placement.mark(0);
             setFootLocation(a.ground,next,s.placement,actorStore);
             if(!s.lookup)throw std::invalid_argument("Walk crossing requires map lookup");
-            auto& oldCell=s.lookup(before);auto& newCell=s.lookup(after);
+            const auto oldCell=s.lookup(before);const auto newCell=s.lookup(after);
             if(int(newCell.level)==int(oldCell.level)-4&&(newCell.flags&0x100u))
                 byte(a.ground.bridge79,0x79,1,'A');
             if(!(newCell.flags&0x100u)&&(oldCell.flags&0x100u))
@@ -226,7 +226,7 @@ std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
             setActorRelativeHeight(a.ground,0,bridgeHeight,s.placement,actorStore);
             s.placement.mark(1);
             if(!s.currentCell)throw std::invalid_argument("Walk crossing requires current Cell");
-            auto& current=s.currentCell(a.ground.position);
+            const auto current=s.currentCell(a.ground.position);
             if(!s.dirty)throw std::invalid_argument("Walk crossing requires dirty Cell effect");
             s.dirty(current);
         } else {

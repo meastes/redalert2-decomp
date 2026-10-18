@@ -88,6 +88,9 @@ accepted winning path. No workers or new runtime executable reads.
 `--boot-camp-preview` now provides a static original content/selection checkpoint.
 Event4/33/13/47 conditions have bounded original proof; infantry walking, actual
 discovery, scheduler/actions and objective transitions remain the next joins.
+`WALK_PRODUCTION_MAP_1006.md` records the borrowed production Cell/fallback/floor
+binding and actual Infantry/Walk Mark proof. It owns no extra map/actor; Infantry
+membership effects, GI/E1 ownership and ordinary SDL walking remain unjoined.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
