@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
+matches256 actual Process roots on two distinct original actors and139 selected
+results, including six complete interleaved draws and exact arrival at the
+original-selected nearby destination. This is a supplied flat encounter on the
+same owners as production; it is not original pathfinding, all-Process ordered
+store comparison, whole-frame fidelity or SDL displacement acceptance. Normal
+and sanitizer current-native replays reuse only the immutable original result.
+HANDOFF records current receipts, failed attempts and costs. Earlier entries
+retain their checkpoint scopes; normal SDL Scatter/6 remains guarded.
+
 [Actual-target drawing](OWNED_TARGET_DRAWING_1006.md) separates the live movement
 target from supplied empty contacts. Its focused proof supplies initial targets
 on distinct owners and executes no Process roots; it cannot stand in for original

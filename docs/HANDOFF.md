@@ -1,5 +1,78 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Distinct original resident displacement — 2026-10-17
+
+The production diagnostic `ordinaryScatter` world now matches a representative
+original Process0/Process1 encounter through actual resident displacement and
+interleaved complete drawing. Both original actors retain distinct addresses,
+Drives and ownership on the same guest/map/graphics state. See
+[OWNED_SCATTER_PROCESS_PAIR_1006.md](OWNED_SCATTER_PROCESS_PAIR_1006.md).
+**Normal SDL remains ordinary Advance 0/2/7 with Scatter/6 guarded.** This is an internal
+verification checkpoint, not the completed playable encounter milestone.
+
+On a supplied flat map, ordinary commands send actor0 from Cell (11,12) toward
+(14,12), through actor1 at (13,12). Actual preparation caller 4A32B4 dispatches
+actor1 once; actual Unit/nearby handling chooses (12,11) at tick 112. Its later
+original Process calls reach exactly (3200,2944,0) and clear its actual target through the terminal
+path. The native owner matches **139 results /256 actual Process roots
+(128 per actor) /6 complete draws**. Initial, target-bearing and final draws
+alternate actors0/1. Snapshots compare all 24 queue words, selected actor/Drive/
+wait/turret/command/target state and shared map hashes; every complete drawing
+token is compared. Process event prefixes are diagnostics, **not a complete
+ordered-store comparison**. Direct routes, schedule, initial records, heap/
+atomic/mission services and temporary bytes remain supplied boundaries.
+
+The fresh receipt is `private/scatter-pair-20261017-a7/report.json`; its immutable
+expectations SHA256 is
+`eaba7587f4a8b1557b1989073b50cfb59036e05392b5034a56f433b2b2419304`.
+Fresh wall/generation/native comparison: **138.16s /125.828s /0.210s**.
+Current normal/sanitizer strict replays take **4.98s /5.53s**, with native
+comparisons 0.030s /0.468s and **zero original execution**. Both compare all 139
+results. No new cache framework or native-result cache is added. Source/import/
+input/runner/receipt guards remain; changed original dependencies still require
+a fresh generation. Full commands and limits are in the subsystem note.
+
+The shared original guest's default guards retain the legacy ordinary scope.
+A fresh ordinary pilot gives 16 Process calls /9 draws /29 results, with every
+command/label/output equal to the retained earlier pilot. New original key:
+`62d762b1e333d204671b9ced96caea9d05a09dc4358ba9fcb41d146cf53488d1`.
+Fresh wall/generation is129.39s /114.556s; current normal/sanitizer require-hit
+walls are6.88s /7.30s, with zero originals. Receipts:
+`private/scatter-legacy-{fresh,normal,sanitize}-20261017/`.
+
+Six earlier new-fixture attempts remain failed and unaccepted. They exposed a
+reference-acquisition guard, allocator-service overlap, an incorrectly positive
+moving-wait routing service, an unsupplied separate Drive divisor, the valid
+duplicate terminal driving-byte store and an incorrect second-destination-call
+coverage requirement. No simulation algorithm changed to fit them. The final
+fixture supplies 8529D0=104 from the earlier distinct Drive initializer evidence;
+it does not alias the Cell/shadow global or claim startup recovery. Actual
+terminal stores now satisfy coverage instead of requiring an unexecuted null
+destination call. The completed failed sixth run's diagnostic native comparison
+matched all 139 outputs, but it was not relabeled or accepted; a new fresh run
+produced the final receipt. Final artifact/receipt/stream/guard validation:
+`private/scatter-pair-validation-20261017/validation.json`.
+
+**1,186 Python tests (including 14 focused guard tests), 67 root CTests and
+normal/sanitizer dedicated runtime/encounter checks pass.** Final Python is
+8.86s CLI /6.923s reported; `./test.command` is 2.48s. Dedicated checks measured
+6.43s /47.00s earlier in this continuation; both vector runners were rebuilt.
+Initial build, manual repair and total task wall were not measured. Samples
+overlap and are not additive or a project-wide speedup. No unchanged original
+matrix, whole inventory, closed finalizer or old cache control was rerun.
+
+No application source or policy changed. Its SHA256 remains
+`743ee17629c0b3c4ecfdb1272a6fad6459b1f36317ff68d1e8bd104507805e74`;
+the prior 1,573-frame/58-PPM SDL acceptance retains its ordinary scope and was not
+rerun. Next demonstrate resident displacement through ordinary SDL input and
+complete drawing, with the actual production owners and supported-domain command
+validation, before adopting Scatter there. Preserve target lifetime, clone/fault
+isolation and existing refusals. Build/run/test: `./build.command`,
+`./run.command --owned-demo`, `./test.command`. Only Apple Silicon macOS is
+tested; local verification is not independent acceptance or whole-frame fidelity.
+Base RA2/YR and the full-game goal remain incomplete. No workers, Windows actions,
+transfers, downloads, publication, system changes or runtime reads were added.
+
 ## Preserve actual targets through drawing — 2026-10-17
 
 Owned scenes now borrow the actual actor494 destination field from their own

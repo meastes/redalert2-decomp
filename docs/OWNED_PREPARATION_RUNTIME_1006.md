@@ -1,5 +1,11 @@
 # Preparation Scatter on production owners
 
+The subsequent [distinct original pair](OWNED_SCATTER_PROCESS_PAIR_1006.md) now
+compares both actors through resident displacement and interleaved target-bearing
+drawing in a supplied flat encounter. The earlier unjoined-original statements
+below retain this preparation checkpoint's scope. Actual SDL displacement still
+precedes adoption of Scatter there.
+
 The diagnostic `ordinaryScatter` owner now binds the recovered positive-route
 preparation caller to its actual actors, Drives, Cells and destination tree.
 `OwnedUnitScatter` owns each actor's separate `53C` counter and copies its logical

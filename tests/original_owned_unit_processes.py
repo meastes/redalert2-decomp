@@ -25,21 +25,35 @@ DRIVE_WRITES=((0x1c,24),(0x34,49))
 
 class AttachedProcesses(AttachedResident):
  allowed_advance_results=(0,2)
+ code_ranges=CODE
+ excluded_branches=tuple(x for x in EXCLUDED if x not in (0x70371e,0x703748))
+ unsupported_entries=(0x4a373b,0x4a4234,0x476920,0x4a3ab5)
  def __init__(self,owner):
   self.actor=None;self.process_counts=Counter();self.root_entries=Counter()
   self.admissions=Counter();self.path_options=Counter();self.wait_stores=Counter()
   self.padding=((19,-23,31),(-29,37,-41));self.prepare=[];self.drive_store_sites=Counter()
   super().__init__(owner)
-  self.owner.allowed=sorted(set(self.owner.allowed+[(a,a+n) for a,n in CODE.items()]),reverse=True)
+  self.owner.allowed=sorted(set(self.owner.allowed+[(a,a+n) for a,n in self.code_ranges.items()]),reverse=True)
+ def actor_fields(self,id):return ACTOR_WRITES if self.installing or id==self.actor else ((0x30,4),)
+ def drive_fields(self,id):return DRIVE_WRITES if self.installing or id==self.actor else ()
+ def extra_call_writes(self):return ()
+ def extra_call_inputs(self):return ()
+ def actor_store_guard(self,id,off,n,ip):
+  assert self.installing or id==self.actor or off==0x30,('inactive actor write',id,hex(off))
+  if off in (0x558,0x55c,0x560):
+   assert n==4 and ip=={0x558:0x4a367d,0x55c:0x4a3683,0x560:0x4a3686}[off]
+   self.wait_stores[id]+=1
+ def drive_store_guard(self,id,off,n,ip):
+  assert self.installing or id==self.actor,('inactive Drive write',id,hex(DRIVES[id]+off))
  def observe(self,u,a,n,ctx):
   if not self.active:return
   if a in self.hooks:
    assert self.phase is None,('supplied service inside decision',hex(a))
    return
   # Presentation STOP is not executed by emu_start.
-  assert any(lo<=a and a+n<=lo+size for lo,size in CODE.items()),('uninspected',hex(a),n)
-  assert a not in tuple(x for x in EXCLUDED if x not in (0x70371e,0x703748)),hex(a)
-  assert a not in (0x4a373b,0x4a4234,0x476920,0x4a3ab5),('unsupported',hex(a))
+  assert any(lo<=a and a+n<=lo+size for lo,size in self.code_ranges.items()),('uninspected',hex(a),n)
+  assert a not in self.excluded_branches,hex(a)
+  assert a not in self.unsupported_entries,('unsupported',hex(a))
   self.instructions.add(a)
   sp=u.reg_read(UC_X86_REG_ESP)
   if a==0x4a05f0:
@@ -92,15 +106,12 @@ class AttachedProcesses(AttachedResident):
   for id,p in enumerate(ACTORS):
    if p<=a<p+0x1000:
     off=a-p
-    assert self.installing or id==self.actor or off==0x30,('inactive actor write',id,hex(off))
-    if off in (0x558,0x55c,0x560):
-     assert n==4 and u.reg_read(UC_X86_REG_EIP)=={0x558:0x4a367d,0x55c:0x4a3683,0x560:0x4a3686}[off]
-     self.wait_stores[id]+=1
+    self.actor_store_guard(id,off,n,u.reg_read(UC_X86_REG_EIP))
     self.event('write-actor',id,off,n,v&((1<<(8*n))-1));return
   for id,p in enumerate(DRIVES):
    if p<=a<p+0x100:
-    assert self.installing or id==self.actor,('inactive Drive write',id,hex(a))
     off=a-p;ip=u.reg_read(UC_X86_REG_EIP)
+    self.drive_store_guard(id,off,n,ip)
     if 0x4a1000<=ip<0x4a2649 and off in DRIVE_FIELDS:
      assert STORE_SITES.get(ip)==(off,n),('Uninspected Advance Drive store',hex(ip),off,n)
      self.drive_store_sites[hex(ip)]+=1
@@ -110,8 +121,7 @@ class AttachedProcesses(AttachedResident):
  def call(self,a,args=(),this=LOCO,budget=100000):
   writes=[];arenas=[]
   for id,(p,l) in enumerate(zip(ACTORS,DRIVES)):
-   af=ACTOR_WRITES if self.installing or id==self.actor else ((0x30,4),)
-   lf=DRIVE_WRITES if self.installing or id==self.actor else ()
+   af=self.actor_fields(id);lf=self.drive_fields(id)
    writes.extend((p+off,n) for off,n in af);writes.extend((l+off,n) for off,n in lf)
    arenas.extend(((p,bytes(self.u.mem_read(p,0x1000)),af),(l,bytes(self.u.mem_read(l,0x100)),lf)))
   writes.extend(((HOUSE+0x13c,1),(HOUSE+0x5668,2),(TACTICAL+0xd7d,1),(FALLBACK+0x24,4),
@@ -119,7 +129,8 @@ class AttachedProcesses(AttachedResident):
   writes.extend((p,n) for p,(off,n) in GLOBALS.items())
   for cp in [*[CELLS+i*512 for i in range(self.prepared.count)],FALLBACK]:writes.extend((cp+off,n) for off,n in FIELDS.items())
   writes.extend(((BUFF4,self.prepared.capacity*4),(BUFF10,self.prepared.capacity*10)))
-  immutable=[*CODE.items(),*TABLES.items(),(TYPE,0xc00),(VT,0x600),(RULES,0x2000),*self.owner.map_inputs(),
+  writes.extend(self.extra_call_writes())
+  immutable=[*self.code_ranges.items(),*TABLES.items(),*self.extra_call_inputs(),(TYPE,0xc00),(VT,0x600),(RULES,0x2000),*self.owner.map_inputs(),
    (0x851a70,32),(0x851ac0,64),(0x8661d8,4),(0xa40774,4),(0x850ea0,12*9*4),
    (0xaf8608,21*48),(0xaf6618,21*16),(0x7a04cc,0xb0)]
   immutable=[(p,n) for p,n in immutable if p!=CELLS]
