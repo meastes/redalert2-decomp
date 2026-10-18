@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Scenario-loop Cell kind-6 resident search — 2026-10-18 UTC
+
+The image-initial `A40958` byte is now traced through both direct `5135F0`
+scenario-loop caller sites and its unconditional entry-prefix store of one.
+Complete base4717B0 then preserves enable/empty gates, virtual kind queries,
+ordered primary-list `Next +30` traversal and first-kind6 return. Read
+[CELL_RESIDENT_KIND6_1006.md](CELL_RESIDENT_KIND6_1006.md).
+
+Canonical receipt
+`private/boot-camp-20261018/cell-resident-kind6-fresh-a3/` has64 complete searches,
+40 actual setter stores,133 supplied kind queries and112 actual Next reads.
+Expectation SHA256 is
+`307a59c2cf63a17b9e540d96ce357ece2789c467fb12c0e0595f3b8dcc8de2b3`;
+normal/sanitizer/uncached replays pass. The selected setter is not complete
+scenario startup. Next bind this state/search to actual Boot Camp mutable Cell
+primary heads and actor kind/Next records, then refresh the affected complete
+parent/composition proofs. Runtime/SDL stay unchanged. No workers, Windows
+actions or runtime reads.
+
 ## Boot Camp mutable Cell target ownership — 2026-10-18 UTC
 
 Accepted walking orders now retain the selected production mutable-map
