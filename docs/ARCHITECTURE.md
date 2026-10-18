@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Cell wall damage](MAP_WALL_DAMAGE_1006.md) extends the existing mutable wall
+records with the actual removal parent, recursive damage and shared wall/RNG
+kernels. Bounds/map/zone/recalculation/expiration remain named supplied services.
+The exact-original proof covers the complete Cell root; its Unit notification
+caller, velocity continuation and production/SDL traversal remain unjoined.
+
 [Candidate overlay Process](PROCESS_OVERLAY_1006.md) now joins actual candidate
 Crushable selection and crossing59F/raw velocity stores through the existing
 preparation/Advance kernels. Optional typed services borrow fields and retain the

@@ -51,4 +51,21 @@ struct MapWallUpdateServices {
 // no original image/camera/queue storage, startup or runtime integration claim.
 void updateMapWall(MapWallCell&,std::uint8_t skipCenterOldBounds,
                    const MapWallUpdateServices&);
+struct MapWallDamageType {
+    const std::uint8_t& wall;
+    const int& levels270;
+    const int& strength274;
+};
+struct MapWallDamageServices {
+    const MapWallUpdateServices& update;
+    const int& forceDamage;
+    std::function<MapWallDamageType(int)> type;
+    // Bind the recovered inclusive generator on the actual scenario state.
+    // Equal/disabled/rejection behavior belongs to that shared RNG kernel.
+    std::function<int(int,int)> randomRange;
+};
+// Complete Cell475FE0 parent. Bounds/map/zone/expiration/recalculation remain
+// named services; actual damage, recursion, ordered clears and neighbors execute.
+// This does not join its Unit notification caller or enable runtime traversal.
+bool damageMapWall(MapWallCell&,int damage,const MapWallDamageServices&);
 }

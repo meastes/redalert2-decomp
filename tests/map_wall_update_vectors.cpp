@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/MapWallUpdate.hpp"
 #include "render/Redraw.hpp"
+#include "sim/OriginalRandomRange.hpp"
 #include <openssl/evp.h>
 #include <bit>
 #include <iomanip>
@@ -22,10 +23,42 @@ void occupants(std::istream& in,std::vector<MapWallOccupant>& out,unsigned n){
     if(n>8)throw std::invalid_argument("Wall occupant count");
     out.resize(n);for(auto& o:out)in>>o.kind>>o.health>>o.type;
 }
+void damageGuards(){
+    unsigned count=0;const auto check=[&](bool ok){if(!ok)throw std::runtime_error("Wall damage guard failed");++count;};
+    MapWallCell c;MapWallUpdateServices s;int force=0,levels=4,strength=200,queries=0;std::uint8_t wall=0;
+    MapWallDamageServices d{s,force,[&](int)->MapWallDamageType{++queries;return {wall,levels,strength};},{}};
+    check(!queries);check(!damageMapWall(c,-1,d)&&!queries);
+    c.overlay=203;c.owner=77;check(!damageMapWall(c,-1,d)&&queries==1);
+    wall=1;bool refused=false;
+    try{damageMapWall(c,1,d);}catch(const std::invalid_argument&){refused=true;}
+    check(refused&&c.data==0&&c.owner==77);
+    s.bounds=[](const auto&,unsigned){return MapWallBounds{};};
+    s.unite=[](auto a,auto b){const auto r=unionDirtyBounds({a.x,a.y,a.width,a.height},{b.x,b.y,b.width,b.height});return MapWallBounds{r.x,r.y,r.width,r.height};};
+    s.dirty=[](auto){};
+    check(!damageMapWall(c,200,d)&&c.data==16&&c.overlay==203);
+    refused=false;try{damageMapWall(c,-1,d);}catch(const std::invalid_argument&){refused=true;}
+    check(refused&&c.data==32&&c.overlay==203&&c.owner==77);
+    levels=2;s.recalculate=[](auto&,int){throw std::runtime_error("late-recalculation-fault");};
+    s.zone=[](unsigned,auto){};s.notify=[](auto){};s.expired=[](auto&){};
+    bool fault=false;
+    try{damageMapWall(c,-1,d);}catch(const std::runtime_error& e){fault=std::string(e.what())=="late-recalculation-fault";}
+    check(fault&&c.overlay==-1&&c.owner==-1&&c.data==0);
+    std::cout<<count<<" wall damage live-field/entered-service/late-fault checks PASS\n";
 }
-int main(){try{
+}
+int main(int argc,char** argv){try{
+    if(argc==2&&std::string(argv[1])=="--damage-guards"){damageGuards();return 0;}
+    if(argc!=1)throw std::invalid_argument("Unexpected wall fixture argument");
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char op=0;in>>op;Words events;
+        const bool damageMode=op=='D';int damage=0,levels=0,strength=0,forceDamage=0;
+        unsigned rngSeed=0,rngDisabled=0;OriginalRandomState random;
+        if(damageMode){
+            in>>damage>>levels>>strength>>forceDamage>>rngDisabled>>rngSeed>>op;
+            if(!in||op!='U'||rngDisabled>255)throw std::invalid_argument("Wall damage prefix");
+            random.disabled=std::uint8_t(rngDisabled);random.next1=249;random.next2=103;
+            for(unsigned i=0;i<250;++i)random.table[i]=(rngSeed+i*0x9e3779b9u)^(0x12345678u>>(i%13));
+        }
         const auto event=[&](std::initializer_list<unsigned> v){events.insert(events.end(),v.begin(),v.end());};
         WallConnectionInputs connections;std::vector<MapWallCell> cells;std::vector<std::vector<MapWallOccupant>> nodes;
         const auto id=[&](const MapWallCell& c){const auto i=&c-cells.data();if(i<0||unsigned(i)>=cells.size())throw std::runtime_error("Wall Cell identity");return unsigned(i);};
@@ -80,8 +113,25 @@ int main(){try{
             if(recalc==1)value^=(unsigned(c.overlay)+1)&7;else if(recalc==2)value^=1;else if(recalc==3)value=c.overlay!=-1;
             c.passability=signedWord(value);s.store(c,0x4c,4,value);
         };
-        updateMapWall(cells[0],std::uint8_t(skip),s);
+        bool removed=false;
+        if(damageMode){
+            const MapWallDamageServices d{s,forceDamage,[&](int index){
+                if(index<0||index>=256)throw std::invalid_argument("Wall damage overlay index");
+                return MapWallDamageType{flags[std::size_t(index)],levels,strength};
+            },[&](int first,int second){
+                event({13,unsigned(first),unsigned(second)});
+                return rangedOriginalRandom(random,first,second,[&](auto raw,const auto& state){
+                    event({14,raw,unsigned(state.next1),unsigned(state.next2)});
+                });
+            }};
+            removed=damageMapWall(cells[0],damage,d);
+        }else updateMapWall(cells[0],std::uint8_t(skip),s);
         Words output;for(const auto& c:cells)output.insert(output.end(),{packed(c.position),unsigned(c.overlay),unsigned(c.passability),unsigned(c.owner),c.data,c.neighbors});
+        if(damageMode){
+            Words state{random.disabled,unsigned(random.next1),unsigned(random.next2)};
+            state.insert(state.end(),random.table.begin(),random.table.end());
+            std::cout<<unsigned(removed)<<' '<<digest(state)<<' ';
+        }
         std::cout<<digest(output)<<' '<<digest(events)<<'\n';
     }
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

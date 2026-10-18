@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Cell wall damage](MAP_WALL_DAMAGE_1006.md) follows the exact base475FE0 parent
+and6FF2F3 caller inspection, using the existing base OverlayTypeInputs levels/
+strength/Wall fields. Pinned YRpp UnitClass/FootClass supplied only navigation
+and naming leads; base instructions and differential execution establish behavior.
+Existing authored wall/union/RNG kernels are reused. No upstream/header/generated/
+lifted code, extracted table or dependency is incorporated.
+
 [Candidate overlay Process](PROCESS_OVERLAY_1006.md) follows exact base
 4A352C/4A3575/4A3FCF and4A1A39..4A1AAE. The existing base overlay reader identifies
 type+264 as index, separately from land+268 and Cell animation+26C. YR/recomp names
