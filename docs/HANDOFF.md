@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Cell visibility mask — 2026-10-18 UTC
+
+Complete base6A8D40 now preserves both primary and secondary center gates,
+`-1/-2` early returns, eight wrapped neighbor lookups, exact directional mask
+bits and signed result-table selection through actual map548070. Read
+[CELL_VISIBILITY_MASK_1006.md](CELL_VISIBILITY_MASK_1006.md). Fresh private
+evidence contains128 roots,904 map lookups,98 fallback stores,31 early returns
+and97 full paths spanning88 distinct masks including0/255. Normal/sanitizer/
+uncached replays each retain128 hits/zero misses. Accepted expectation SHA256 is
+`6f26657a53b4d3635ab6ed2873d10298162f25d9297f4befa6b6a61a50c1804b`.
+
+The hash-pinned 256-entry result table remains explicit supplied startup input;
+no extracted table entered Git. This kernel is not yet bound into499FC0 or the
+production world. Next recover verified reveal spread/height-table/scale
+initialization and shared visibility table ownership, then join mask -> Cell
+change ->568520 with actual Boot Camp structure membership and ordinary SDL
+sight scheduling. No workers, Windows actions or runtime executable-read expansion.
+
 ## Ordinary Cell visibility change — 2026-10-18 UTC
 
 The stock-E1 final-argument-zero path through base62FCA0/499FC0 now preserves
