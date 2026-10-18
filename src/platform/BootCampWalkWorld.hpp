@@ -55,7 +55,7 @@ class BootCampWalkWorld {
     void addSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
 public:
     struct PositionCompositionResult {
-        bool permissionSuccessRefusal=false;
+        bool permissionSuccessContinuation=false;
         std::uintptr_t currentCell=0,targetCell=0;
         int missionQueries=0,parentCellQueries=0,cellValueQueries=0;
         int residentSearches=0,kindQueries=0,nextReads=0;
@@ -63,6 +63,7 @@ public:
         int locomotorQueries=0,sightMissionCalls=0,sightRemoveCalls=0,sightAddCalls=0,sightPostCalls=0;
         int alternateQueries=0,effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
+        int tailActiveStore=0;
     };
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;

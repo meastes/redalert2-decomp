@@ -68,21 +68,21 @@ relabeled. Fresh original generation took 0.029 seconds.
 This milestone is intentionally unscheduled. `BootCampWalkWorld::step`, Walk
 arrival and SDL still do not call the new parent. The exact fixture target is a
 synthetic kind-11 object, while the Boot Camp order now owns an actual mutable
-Cell target. The initialized resident owner and recovered `4C7220` child exist
-separately; they are not yet composed with this parent over the actual Boot Camp
-GI and named services. Wiring now would silently skip those ownership checks.
+Cell target. The initialized resident owner and recovered `4C7220` child are now
+composed with this parent over the actual Boot Camp GI in a discarded preview.
+Production wiring still requires ownership of the remaining state-changing
+named services and the Cell-crossing call schedule.
 
-Next compose the complete parent/child/tail chain over the actual Boot Camp GI,
-actual current/target Cells and resident adapter while retaining explicit
-supplied kind-2/kind-1, map, alternate-query, position, dirty and locomotor
-services. Prove shared-field identity and refusal isolation before binding
-Cell-crossing notification and running ordinary SDL Objective1 progression.
+Next recover or explicitly bound the position/map/dirty service ownership and
+the actual Cell-crossing call schedule before running ordinary SDL Objective1
+progression.
 
 The discarded composition in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
-binds those actual owners through the first child permission decision. The
-actual Day 1 interior Cell enters the permission-success continuation that this
-bounded child still refuses. Recover that branch before Cell-crossing
-notification; do not schedule the permission-false fixture path instead.
+binds those actual owners through both child permission decisions. The separately
+verified permission-success continuation bypasses the first active-placement
+predicate and stores actor byte `+32D = 1` in the tail before the position/map/
+dirty boundaries. Production Cell-crossing notification remains unscheduled
+pending ownership of those state-changing children and the calling schedule.
 
 ## Reproduce
 

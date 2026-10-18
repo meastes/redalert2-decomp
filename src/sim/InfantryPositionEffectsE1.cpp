@@ -28,9 +28,8 @@ void applyInfantryPositionEffectsE1(InfantryPositionEffectsE1Actor a,std::int32_
         "Infantry E1 current kind-6 effect unsupported");
     require(a.bridge79==0,"Infantry E1 bridge refresh unsupported");
     if(!a.onMap7d)return;
-    require(!s.permission(s.cellPoint(),true),
-        "Infantry E1 permitted-position branch unsupported");
-    require(a.active32d==0,"Infantry E1 active placement branch unsupported");
+    const bool permitted=s.permission(s.cellPoint(),true);
+    if(!permitted)require(a.active32d==0,"Infantry E1 active placement branch unsupported");
     require(a.flag77==0,"Infantry E1 visible-map refresh unsupported");
     require(a.animation418==-1,"Infantry E1 animation-offset branch unsupported");
 
@@ -41,8 +40,7 @@ void applyInfantryPositionEffectsE1(InfantryPositionEffectsE1Actor a,std::int32_
     const TerrainCellPoint rounded{word(a.coordinates88.x),word(a.coordinates88.y)};
     s.positionChild3b8();
     require(a.target34==nullptr,"Infantry E1 tail target event unsupported");
-    require(a.active32d==0,"Infantry E1 tail active placement branch unsupported");
-    require(!s.permission(rounded,true),"Infantry E1 tail permission branch unsupported");
+    if(!a.active32d&&s.permission(rounded,true))a.active32d=1;
     require(a.flag373==0,"Infantry E1 tail special-map branch unsupported");
     auto first=s.cell(rounded);require((first.flags12c&0x10u)==0,"Infantry E1 tail map flag branch unsupported");
     auto second=s.cell(rounded);s.dirty(second.identity);

@@ -194,19 +194,15 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     effects.dirty=[&](std::uintptr_t){++result.dirtyCalls;};
     effects.scratchStore=[&](std::int32_t value){++result.scratchStores;supplied.scratch=value;};
 
-    try{
-        updateInfantryPositionE1WithEffects(
-            {a.ground.position,a.object.mission.queuedA0,a.target494,supplied.alternate,supplied.locomotor,
-             sight_.at(id).lastRange1f4,supplied.bridge,a.onMap7d,a.special370,supplied.typeSpecial},
-            {a.ground.position,supplied.alternate,supplied.effect,supplied.eventTarget,supplied.mode,supplied.animation,
-             supplied.footprintX,supplied.footprintY,supplied.bridge,a.onMap7d,supplied.flag77,supplied.active,
-             supplied.flag373,supplied.state59a,supplied.state59c,supplied.typeFootprint},2,parent,effects);
-    }catch(const std::invalid_argument& error){
-        if(std::string(error.what())!="Infantry E1 permitted-position branch unsupported")throw;
-        result.permissionSuccessRefusal=true;
-    }
-    if(!result.permissionSuccessRefusal)throw std::logic_error("Boot Camp update-position preview unexpectedly entered the bounded permission-false tail");
-    if(supplied.state59a||supplied.state59c||supplied.scratch)throw std::logic_error("Boot Camp discarded position preview stores differ");
+    updateInfantryPositionE1WithEffects(
+        {a.ground.position,a.object.mission.queuedA0,a.target494,supplied.alternate,supplied.locomotor,
+         sight_.at(id).lastRange1f4,supplied.bridge,a.onMap7d,a.special370,supplied.typeSpecial},
+        {a.ground.position,supplied.alternate,supplied.effect,supplied.eventTarget,supplied.mode,supplied.animation,
+         supplied.footprintX,supplied.footprintY,supplied.bridge,a.onMap7d,supplied.flag77,supplied.active,
+         supplied.flag373,supplied.state59a,supplied.state59c,supplied.typeFootprint},2,parent,effects);
+    result.permissionSuccessContinuation=true;
+    result.tailActiveStore=supplied.active;
+    if(supplied.state59a||supplied.state59c||supplied.scratch||supplied.active!=1)throw std::logic_error("Boot Camp discarded position preview stores differ");
     return result;
 }
 void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){

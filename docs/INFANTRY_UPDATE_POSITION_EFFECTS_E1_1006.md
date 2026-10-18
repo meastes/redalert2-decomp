@@ -7,8 +7,8 @@ uses the existing `postUpdate(2)` seam and requires the parent and child views t
 share the same coordinates, alternate target and on-map byte.
 
 This is an explicit SDL-free composition fixture. The initialized resident
-search now has an actual Boot Camp owner, but the complete chain is not yet
-composed over that owner or scheduled in `BootCampWalkWorld`.
+search and complete chain now have a discarded actual Boot Camp owner preview,
+but remain unscheduled in `BootCampWalkWorld::step`.
 
 ## Joined behavior
 
@@ -29,8 +29,10 @@ parent/child/tail ranges unmodified in one call.
 4. when actor byte `+7D` is set, dispatch exact argument 2 into the recovered
    child on the shared actor, preserving its `+59C`, `+59A`, scratch, mission,
    Cell, permission and resident order;
-5. enter the recovered `6C2B40(2)` tail, including signed `/256` truncation and
-   word wrap, before the two map associations and dirty call.
+5. use the first permission result to run the active-placement predicate on
+   false or bypass it on true, then enter the recovered `6C2B40(2)` tail;
+6. preserve signed `/256` truncation and word wrap, then store `+32D = 1` when
+   the tail permission succeeds before the two map associations and dirty call.
 
 The join does not duplicate actor fields or silently adapt mismatched references.
 Its guard refuses separate coordinate, alternate-target or on-map owners before
@@ -38,28 +40,28 @@ the parent runs.
 
 ## Evidence and limits
 
-Sixty-four fresh complete `500AA0` roots vary signed and extreme source/target
-coordinates, range, queued mission, initial child state bytes and on-map 0/1.
-All 64 execute the complete bounded parent; 32 enter complete `4C7220` and
-complete `6C2B40`. The joined calls contain 576 actual mission queries, 192
-supplied parent coordinate-map calls, 96 supplied child map associations, and
-32 calls each to the supplied alternate query, position child and dirty effect.
+Eighty fresh complete `500AA0` roots retain the prior 64 signed/extreme cases and
+add 16 actual-map permission-success cases around Day 1 Cells
+`(57..60,89..92)`. All 80 execute the complete bounded parent; 48 enter complete
+`4C7220` and `6C2B40`. The joined calls contain 752 actual mission queries, 240
+supplied parent coordinate-map calls and 144 supplied child Cell-service calls,
+including 96 tail map associations. They make 48 calls each to the supplied
+alternate query, position child and dirty effect.
 Every entered child has the selected ordered stores `+59C = 0`, `+59A = 0`, then
-`A35E24 = 0`. Native output matches every complete original trace. Normal,
-sanitizer and uncached replays each retain 64 hits and zero misses.
+`A35E24 = 0`; the 16 permission-success calls also store `+32D = 1`. Native
+output matches every complete original trace. Normal, sanitizer and uncached
+replays each retain 80 hits and zero misses.
 
 Canonical accepted original-only receipts are under
-`private/boot-camp-20261018/update-position-effects-e1-fresh-a3/`. Refreshed expectation
+`private/boot-camp-20261018/update-position-effects-e1-fresh-a4/`. Refreshed expectation
 SHA256 is
-`84f7538f92e067126b5fac39d5d2e6bdd89b159436e6babed41b227a43199529`.
-Fresh original generation took 0.071 seconds. Normal, sanitizer and uncached
-replays each pass 64/64. The superseded `a1` receipt matched native output, but
-its replay validator counted numeric argument tokens as markers; failed audits
-are retained. Superseded `a2` retains the image-initial-zero resident fixture.
+`0ebb79545796ddcb8700b3601f9a3bb42e1633436285e8552f9fbb92f28185fd`.
+Normal, sanitizer and uncached replays each pass 80/80. Earlier accepted `a3`
+remains the initialized-resident permission-false checkpoint.
 
-The complete project rebuild, all 109 CTests and all 1,337 project-local Python
-tests pass. The composition has no application binding, so no SDL smoke was
-rerun; the existing rebuilt walking baseline remains current.
+The complete project rebuild and all 110 CTests pass. Normal/sanitizer focused
+owner checks and the fresh 106-tick SDL regression are recorded in the Boot Camp
+preview note; production remains unchanged.
 
 Sight transition/removal/addition/post-refresh, alternate query `508530`, parent
 coordinate-map services, child map association `548070`, position child `6C2990`
@@ -68,16 +70,16 @@ fixture uses recovered initialized-one resident state with explicit empty heads;
 the separate Boot Camp owner proves the actual player-GI head and `kind/Next`.
 The synthetic kind-11 target remains fixture state while Boot Camp orders own an
 actual mutable Cell target. Production walking and SDL Objective1 remain
-unchanged. Compose the chain over the actual actor/Cell/resident owners and prove
-refusal isolation before scheduling it.
+unchanged. The discarded actual-owner composition and refusal isolation are
+recorded below; remaining child ownership and caller scheduling precede
+production use.
 
 That owner composition is now present as the discarded preview documented in
-`BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md`. It reaches the actual Day 1
-permission helper, which returns true for the interior Cell and enters a branch
-outside this bounded child path. Live owner isolation passes in normal and
-sanitizer builds. Recover that permission-success continuation before any
-production schedule; the successful isolated permission-false tail does not
-justify runtime binding.
+`BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md`. It reaches both actual Day 1
+permission calls, observes the local `+32D` store and completes through the
+position/map/dirty boundaries. Live owner isolation passes in normal and
+sanitizer builds. Production scheduling still requires ownership or a bounded
+policy for those state-changing children and the Cell-crossing call schedule.
 
 ## Reproduce
 
@@ -91,7 +93,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_update_position_effects_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-update-position-effects-e1-vectors \
-  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a3/expected.json \
+  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a4/expected.json \
   --report private/update-position-effects-e1-next.json
 # Use build/sanitize/infantry-update-position-effects-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.
