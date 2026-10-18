@@ -101,8 +101,9 @@ that country to the player House. Action53/54 do not inspect the House. These ar
 startup/caller associations, not recovered original initialization.
 
 The four owners join the same three physical Trigger registries as Objective1's
-Trigger. Discovery now calls the recovered action code for kinds53/54 and calls
-the explicit action-effects service only for kinds11,4,17,19,37 and21. Unknown or
+Trigger. At this checkpoint discovery called recovered kinds53/54 and used the
+explicit action-effects service for kinds11,4,17,19,37 and21. The later
+[action11 recovery](MISSION_TEXT_ACTION_1006.md) removes kind11 from that service. Unknown or
 unowned targets throw. At frame0 the real chain leaves enabled bytes `{0,1,0,1}`
 and timer pairs `{-1,0}`, `{0,1500}`, `{-1,0}`, `{0,570}`. Draining the destroyed
 Objective1 Trigger and Tag retains registry counts4/4/4/0 for the four live target
@@ -110,7 +111,7 @@ Triggers.
 
 Normal and sanitizer `boot-camp-walk-check` pass this composition on the supplied
 Day1 assets while retaining the walking checks. The application still has no
-ordinary discovery producer and does not show objective progress. The six other
+ordinary discovery producer and does not show objective progress. Five other
 effects, timer scheduling/firing, original difficulty/House startup and objective
 UI remain supplied or unrecovered. No original observation, full mission or
 whole-game claim follows.

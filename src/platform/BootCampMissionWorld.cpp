@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
+#include "sim/MissionTextAction.hpp"
 #include "sim/MissionTriggerControl.hpp"
 #include "sim/MissionTriggerDestruction.hpp"
 #include "sim/UnitDiscovery.hpp"
@@ -117,6 +118,12 @@ struct BootCampMissionWorld::Impl {
     int currentHouse=-1;
     ActionEffects actionEffects;
     StructureOwner* activeObject=nullptr;
+    double messageDelay=0;
+    std::uint8_t alternateTextColor=0; // Supplied scenario startup value.
+    std::size_t textRequests=0;
+    std::string textKey;
+    std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
+    std::uint32_t textDuration=0;
 
     std::int32_t deferredCapacity=8,deferredCount=0,deferredGrowth=2;std::uint8_t deferredOwns=1;
     std::array<const void*,8> deferredBacking{};std::span<const void*> deferredSlots{deferredBacking};
@@ -148,7 +155,7 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionDeferredCleanupServices> cleanup;
     bool triggerBase=false,triggerFreed=false,tagBase=false,tagFreed=false;
 
-    Impl(const MissionDefinition& m,const Ini& source,const std::int32_t& f):mission(m),frame(f),
+    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f):mission(m),frame(f),
         triggerDefinition(m.triggers.at(ObjectiveTrigger)),tag(m.tags.at(ObjectiveTag).persistence) {
         const auto& tagDefinition=mission.tags.at(ObjectiveTag);
         if(tagDefinition.trigger!=ObjectiveTrigger||tagDefinition.persistence!=0||triggerDefinition.id!=ObjectiveTrigger||
@@ -159,6 +166,11 @@ struct BootCampMissionWorld::Impl {
         constexpr std::array<std::int32_t,10> actionKinds{11,4,17,19,37,54,53,21,54,53};
         for(std::size_t i=0;i<actionKinds.size();++i)if(triggerDefinition.actions[i].kind!=actionKinds[i])
             throw std::invalid_argument("Unsupported Day1 objective action records");
+        const auto& textDefinition=triggerDefinition.actions.front();
+        if(textDefinition.mode!=4||textDefinition.arguments!=std::array<std::string,6>{"MISSION:Objective1","0","0","0","0","A"})
+            throw std::invalid_argument("Unsupported Day1 objective text action");
+        if(rules.get("AudioVisual","MessageDelay").empty())throw std::invalid_argument("Boot Camp MessageDelay is required");
+        messageDelay=rules.number("AudioVisual","MessageDelay");
         event=std::make_unique<EventOwner>(4,0);
         actions.reserve(triggerDefinition.actions.size());
         for(const auto& definition:triggerDefinition.actions)actions.push_back(std::make_unique<ActionOwner>(definition));
@@ -171,6 +183,23 @@ struct BootCampMissionWorld::Impl {
         trigger->services.executeAction=[this](MissionTriggerAction& action,const void*,const void*,MissionTriggerState&,std::uint32_t&){
             for(const auto& owner:actions)if(&owner->view==&action) {
                 const auto& definition=owner->definition;
+                if(definition.kind==11) {
+                    MissionTextServices text;
+                    text.color=[this](std::int32_t selector){
+                        textColorSelector=selector;
+                        // The 6715D0 color-table child remains supplied. Retain a
+                        // stable token without claiming its original table value.
+                        suppliedTextColor=selector;
+                        return suppliedTextColor;
+                    };
+                    text.localize=[](std::string_view key){return key;};
+                    text.display=[this,&definition](const MissionTextRequest& request){
+                        if(request.text!=definition.arguments[0])throw std::invalid_argument("Supplied Boot Camp localization payload differs");
+                        ++textRequests;textKey=definition.arguments[0];suppliedTextColor=request.color;
+                        textStyle=request.style;textDuration=request.duration;
+                    };
+                    return std::uint8_t(executeMissionTextAction(definition.arguments[0],alternateTextColor,messageDelay,text));
+                }
                 if(definition.kind==53||definition.kind==54) {
                     if(definition.mode!=2)throw std::invalid_argument("Unsupported Boot Camp Trigger control mode");
                     const auto target=lower(definition.arguments[0]);
@@ -268,7 +297,7 @@ struct BootCampMissionWorld::Impl {
     }
 };
 
-BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,frame)){}
+BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,rules,frame)){}
 BootCampMissionWorld::~BootCampMissionWorld()=default;
 void BootCampMissionWorld::actionEffects(ActionEffects effects){impl_->actionEffects=std::move(effects);}
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
@@ -282,6 +311,8 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
         const auto& owner=*impl_->controlled[i]->trigger;out.controlledEnabled[i]=owner.enabled;
         out.controlledTimers[i]=owner.timer;out.controlledPadding[i]=owner.timerPadding;
     }
+    out.textRequests=impl_->textRequests;out.textKey=impl_->textKey;out.textColorSelector=impl_->textColorSelector;
+    out.suppliedTextColor=impl_->suppliedTextColor;out.textStyle=impl_->textStyle;out.textDuration=impl_->textDuration;
     return out;
 }
 }
