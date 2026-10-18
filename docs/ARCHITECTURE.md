@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Infantry membership](INFANTRY_MEMBERSHIP_1006.md) now borrows actual actor Mark/
+Next/Walk and production map/Cell owners through shared Mark/list kernels.
+Original Cell parents skip Infantry occupation; Walk head transfer owns those
+claims. Cold binding, late slot changes, distinct actors and clones are checked.
+Complete Walk Process on these owners, E1 inputs and animation/drawing/SDL remain
+next. This is an internal integration checkpoint; Boot Camp remains static.
+
 [Walk's production map binding](WALK_PRODUCTION_MAP_1006.md) borrows actual
 `MapCellInput` level/flags and the existing `MutableUnitMap` lookups/fallback/
 floor cache, with no copied Cells, extra actor/map or query during binding.

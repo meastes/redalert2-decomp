@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Infantry production membership](INFANTRY_MEMBERSHIP_1006.md) matches285 fresh
+sequences /501 complete original roots through actual Infantry foundation,
+Mark/map/Cell/floor behavior. Both Cell parents explicitly skip Infantry
+eligibility and occupation; Walk owns subcell claims separately. Normal/sanitizer/
+uncached replays retain285 hits/zero misses; tank/Infantry Mark and route outputs
+remain. Visibility/notification/recalculation/initial state remain supplied.
+No production Walk Process, E1 initialization, SDL walking or objective follows.
+
 [Production Walk Cell views and Infantry Mark](WALK_PRODUCTION_MAP_1006.md)
 retain all earlier walking results through guarded original reuse. Native-only
 binding checks cover live actual map fields, fallback/cache and clones. Separately,

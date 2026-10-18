@@ -1,5 +1,43 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry membership borrows production owners — 2026-10-18 UTC
+
+Actual Infantry Mark/map/Cell now share the existing kernels over borrowed
+actor/Walk/Next/Mark bytes and production map/Cell/fallback/floor owners. **Both
+original Cell parents skip Infantry eligibility and occupation; Walk head transfer
+owns its subcell claims.** The first coverage guard caught the mistaken tank
+assumption before comparison; the corrected original proof verifies the bypass.
+Read [INFANTRY_MEMBERSHIP_1006.md](INFANTRY_MEMBERSHIP_1006.md) for commands/scope.
+**Boot Camp remains static; runtime GI walking/objectives are not delivered.**
+
+Canonical original-only `membership-fresh-a2/{expected,report}.json` under
+`private/infantry-walk-20261018/` contains285 sequences /501 complete original
+roots and2,124 selected stores. Normal/sanitizer/uncached replays each have285
+hits/zero misses/zero original execution. Native checks cover cold binding,
+distinct actors, shared occupation owners, late notification/slot reloads,
+saved centers, clone isolation and alias/split-association refusals. Visibility/
+notification/recalculation/initialization remain supplied; no Process join yet.
+
+Rebuilt normal/sanitizer runners retain4,263 Unit Mark,594 Unit membership,
+645 Infantry Mark and165 command/Walk route sequences. Membership v3 was
+correctly rejected for stale oracle identity; current v5 and uncached control
+pass without relaxed guards or original regeneration. Thirteen focused CTests
+per build and109 Python tests pass. No broad capability/SDL rerun or runtime
+read added. Local verification is not independent acceptance. Attachment retry
+remains completed; `private/boot-camp-20261018/sdl-observations.json` retains it.
+
+Fresh originals1.099s; membership replay drivers0.610s/5.475s/1.621s normal/
+sanitizer/uncached. Private `membership-validation.json` records costs, identities
+and preserved coverage/build/invocation failures. Costs overlap; additional full
+build/manual repair/task-wall measurements are unavailable. No new cache framework.
+
+Next connect complete Walk commands/Process/admission/speed/head occupation to
+these same actual owners, then E1 inputs, animation/drawing and ordinary SDL
+walking. Actual discovery/scheduler/actions still precede the first objective.
+No workers, Windows actions or dependencies. Full-game goal remains active;
+base RA2/YR remain incomplete. Only Apple Silicon macOS is tested. Earlier
+checkpoint statements below retain their historical scope.
+
 ## Walk borrows production Cell fields; Infantry Mark verified — 2026-10-18 UTC
 
 `PreparedWalkMap` now binds live level/flags, coordinate/word lookups, fallback
