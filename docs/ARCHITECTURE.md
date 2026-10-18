@@ -1,10 +1,17 @@
 # Architecture and bounded milestone
 
+[Mission audio actions](MISSION_AUDIO_ACTION_1006.md) add SDL-free action19 and
+action21 dispatcher parents with exact stored indexes and fixed child arguments.
+The Boot Camp owner records actual HealCrate/Mis_T1_DrillSearg03 requests.
+Token-to-index startup and both audio children/playback remain supplied; no
+runtime producer invokes discovery. Create Team, Reveal Around Waypoint,
+discovery scheduling and objective UI remain open.
+
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) adds one SDL-free action37
 dispatcher parent with exact signed-value bypass/lookup and mutual call order.
 The Boot Camp owner records the actual value13 Other2/player request before
 speech. House lookup association and complete alliance mutation remain supplied;
-no gameplay state consumes the request. Four encountered effects, discovery
+no gameplay state consumes the request. Two encountered effects, discovery
 scheduling and objective UI remain open.
 
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) adds one SDL-free action11
@@ -12,7 +19,7 @@ kernel for exact dispatcher orchestration and x87-compatible delay conversion.
 The Boot Camp owner consumes the actual Objective1 record and rules delay, then
 records one stable request before action4. Color lookup/token, localization and
 final message/UI insertion remain supplied; discovery has no runtime producer, so
-no player-visible objective progress follows. Four other encountered effects,
+no player-visible objective progress follows. Two other encountered effects,
 scheduling and objective UI remain open.
 
 [Mission Trigger controls](MISSION_TRIGGER_CONTROL_1006.md) add one SDL-free
@@ -20,7 +27,7 @@ live-registry kernel for exact action53 enable/timer reset and action54 disable.
 The Boot Camp owner holds four actual target Triggers alongside Objective1's
 Trigger in the shared physical registries and dispatches only these recovered
 effects internally. Difficulty0, reset scratch0 and country/House association are
-explicit startup adapters. Discovery production, timer scheduling, four remaining
+explicit startup adapters. Discovery production, timer scheduling, two remaining
 effects and objective UI are still absent, so runtime behavior is unchanged.
 
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now live

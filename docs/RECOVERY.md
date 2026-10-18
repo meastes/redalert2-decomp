@@ -1,11 +1,19 @@
 # Recovery evidence — base RA2
 
+[Mission audio actions](MISSION_AUDIO_ACTION_1006.md) match14 fresh complete
+dispatcher calls: seven action19 sound calls and seven action21 speech calls.
+Normal/sanitizer/uncached replays each retain14 hits and zero misses. Stored
+indexes and fixed child arguments are recovered; token-to-index construction and
+audio children/playback remain supplied. Production records the actual indexes
+292/247 but does not play them. Create Team, Reveal Around Waypoint, discovery
+scheduling and UI remain unjoined, so no playable transition follows.
+
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) matches54 fresh complete action37
 dispatcher calls with45 House lookups,90 ordered alliance-child calls and9
 value `-1` bypasses. Normal/sanitizer/uncached replays each retain54 hits and zero
 misses. Signed lookup and mutual announce0 order are recovered; House lookup and
 the complete alliance child remain supplied. Production records the actual
-Other2/player request but does not mutate gameplay diplomacy. Four effects,
+Other2/player request but does not mutate gameplay diplomacy. Two effects,
 discovery scheduling and UI remain unjoined, so no playable transition follows.
 
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) matches288 fresh complete
@@ -14,7 +22,7 @@ action11 dispatcher calls, including216 actual FTOL/localization/display paths a
 zero misses. Exact orchestration and FP duration conversion are recovered; the
 three named color/localization/message children remain supplied. Production uses
 the actual Objective1 key and `.6` rules delay, producing duration539 before the
-remaining four supplied effects. Discovery scheduling and SDL message/objective
+remaining two supplied effects. Discovery scheduling and SDL message/objective
 presentation remain unjoined, so no playable transition follows.
 
 [Mission Trigger Enable/Disable](MISSION_TRIGGER_CONTROL_1006.md) matches900
@@ -23,7 +31,7 @@ Normal/sanitizer/uncached replays each retain900 original hits and zero misses.
 The exact live registry/Type/difficulty traversal and inherited ResetTimers order
 are recovered. Production composition uses the four actual Objective1 targets;
 difficulty, timer scratch and country/House startup remain explicit supplied
-inputs. Discovery scheduling, four other actions, timer firing and objective UI
+inputs. Discovery scheduling, two other actions, timer firing and objective UI
 remain unjoined, so no playable objective transition follows.
 
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) compose the

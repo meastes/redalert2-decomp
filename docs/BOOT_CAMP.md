@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Mission audio actions](MISSION_AUDIO_ACTION_1006.md) now recover action19 and
+action21 dispatcher arguments. The production owner records actual HealCrate and
+Mis_T1_DrillSearg03 requests, but token-index startup and both audio children/
+playback remain supplied. Runtime discovery is absent, so no audio is heard and
+Objective1 still does not advance.
+
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) now recovers action37's signed
 House lookup and mutual announce0 child order. The production mission owner
 records actual Other2/player requests before speech. Value13 association and the
@@ -16,7 +22,7 @@ is visible and ordinary play still cannot advance Objective1.
 [First-objective production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now
 bind actual Tag043BD15C, Trigger043B011C and its two structure owners inside the
 application walking world. Shared lifetime cleanup is complete in a native
-diagnostic composition. Four action effects and the actual discovery producer/schedule
+diagnostic composition. Two action effects and the actual discovery producer/schedule
 remain unjoined, so ordinary play still cannot advance Objective1.
 
 [Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered

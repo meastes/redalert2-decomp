@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/MissionAllyAction.hpp"
+#include "sim/MissionAudioAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
 #include "sim/MissionTriggerControl.hpp"
@@ -129,6 +130,10 @@ struct BootCampMissionWorld::Impl {
     std::int32_t allyValue=-1;
     std::array<std::int32_t,2> allyFrom{{-1,-1}},allyTo{{-1,-1}};
     std::array<std::uint8_t,2> allyAnnounce{};
+    std::size_t soundRequests=0,speechRequests=0;
+    std::string soundToken,speechToken;
+    std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
+    std::uint32_t soundVolumeBits=0;bool soundController=false;
 
     std::int32_t deferredCapacity=8,deferredCount=0,deferredGrowth=2;std::uint8_t deferredOwns=1;
     std::array<const void*,8> deferredBacking{};std::span<const void*> deferredSlots{deferredBacking};
@@ -222,6 +227,27 @@ struct BootCampMissionWorld::Impl {
                         allyFrom[allyCalls]=houseId(from);allyTo[allyCalls]=houseId(to);allyAnnounce[allyCalls]=announce;++allyCalls;
                     };
                     return std::uint8_t(executeMissionAllyAction(integer(definition.arguments[0]),actionHouse,ally));
+                }
+                if(definition.kind==19) {
+                    if(definition.mode!=7||definition.arguments!=std::array<std::string,6>{"HealCrate","0","0","0","0","A"})
+                        throw std::invalid_argument("Unsupported Boot Camp sound action");
+                    MissionAudioServices audio;
+                    audio.playSound=[this,&definition](std::int32_t index,std::int32_t panning,std::uint32_t volume,const void* controller){
+                        ++soundRequests;soundToken=definition.arguments[0];soundIndex=index;soundPanning=panning;
+                        soundVolumeBits=volume;soundController=controller!=nullptr;
+                    };
+                    // Zero-based position in the supplied base sound.ini SoundList.
+                    return std::uint8_t(executeMissionSoundAction(292,audio));
+                }
+                if(definition.kind==21) {
+                    if(definition.mode!=6||definition.arguments!=std::array<std::string,6>{"Mis_T1_DrillSearg03","0","0","0","0","A"})
+                        throw std::invalid_argument("Unsupported Boot Camp speech action");
+                    MissionAudioServices audio;
+                    audio.playSpeech=[this,&definition](std::int32_t index,std::int32_t mode,std::int32_t parameter){
+                        ++speechRequests;speechToken=definition.arguments[0];speechIndex=index;speechMode=mode;speechParameter=parameter;
+                    };
+                    // Zero-based position in the supplied base eva.ini DialogList.
+                    return std::uint8_t(executeMissionSpeechAction(247,audio));
                 }
                 if(definition.kind==53||definition.kind==54) {
                     if(definition.mode!=2)throw std::invalid_argument("Unsupported Boot Camp Trigger control mode");
@@ -338,6 +364,10 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.suppliedTextColor=impl_->suppliedTextColor;out.textStyle=impl_->textStyle;out.textDuration=impl_->textDuration;
     out.allyCalls=impl_->allyCalls;out.allyValue=impl_->allyValue;out.allyFrom=impl_->allyFrom;
     out.allyTo=impl_->allyTo;out.allyAnnounce=impl_->allyAnnounce;
+    out.soundRequests=impl_->soundRequests;out.soundToken=impl_->soundToken;out.soundIndex=impl_->soundIndex;
+    out.soundPanning=impl_->soundPanning;out.soundVolumeBits=impl_->soundVolumeBits;out.soundController=impl_->soundController;
+    out.speechRequests=impl_->speechRequests;out.speechToken=impl_->speechToken;out.speechIndex=impl_->speechIndex;
+    out.speechMode=impl_->speechMode;out.speechParameter=impl_->speechParameter;
     return out;
 }
 }

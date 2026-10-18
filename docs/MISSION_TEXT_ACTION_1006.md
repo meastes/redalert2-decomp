@@ -70,9 +70,9 @@ selector1, style `0x4046` and duration539. Scenario alternate-color byte0,
 selector-to-color token1 and key-passthrough localization are explicit supplied
 startup/presentation inputs.
 
-Action11 no longer reaches the diagnostic action callback. The later action37
-recovery leaves kinds4 Create Team,17 Reveal Around Waypoint,19 Play Sound Effect
-and21 Play Speech supplied. The owner still refuses before mutation when that
+Action11 no longer reaches the diagnostic action callback. The later audio-action
+recovery leaves kinds4 Create Team and17 Reveal Around Waypoint supplied. The
+owner still refuses before mutation when that
 remaining-effects service is absent. No runtime producer calls discovery, and SDL does not
 draw the request, so ordinary play remains GI walking/Stop/pause without visible
 Objective1 progress.

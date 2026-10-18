@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Mission audio actions](MISSION_AUDIO_ACTION_1006.md) follow independently
+inspected/executed base6ADAE0/6AE961/6AEAD3 and the exact dispatch table. Pinned
+YRpp action/Voc/Vox names and signatures are navigation hypotheses only; YR
+addresses/behavior are not substituted and no unlicensed header/code is
+incorporated. Exact operands and arguments come from the supplied base binary;
+actual tokens and supplied indexes come from user-supplied mission/audio lists.
+No dependency or application runtime executable read was added.
+
 [Mission Make Ally](MISSION_ALLY_ACTION_1006.md) follows independently inspected
 and executed base6ADAE0/6AE382 with the exact dispatch table. Pinned YRpp names
 `MakeTwoHousesAlly` and `HouseClass::MakeAlly` are navigation hypotheses only;
