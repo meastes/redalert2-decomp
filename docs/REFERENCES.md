@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) follows independently
+inspected/executed base6ADAE0,6AE2FF,77F110 and the exact dispatch table. Public
+action names are a naming hypothesis only. The branch order, x87 conversion,
+arguments and return come from the supplied base binary; the actual key and delay
+come from user-supplied mission/rules files. No public/header/generated/lifted
+code, table, dependency or application runtime executable read was incorporated.
+
 [Mission Trigger controls](MISSION_TRIGGER_CONTROL_1006.md) follow independently
 inspected/executed base6ADAE0,6AF1EA,6B1F10,6AF217,6EDB60 and6EDB70. Public
 action names are hypotheses only; the base jump table, registry, Type fields,

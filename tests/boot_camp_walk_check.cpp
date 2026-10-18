@@ -52,7 +52,7 @@ int main(int argc,char** argv){try{
     const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
-        BootCampMissionWorld trial(missing,source,frame);trial.actionEffects([](const MissionActionDefinition&){return std::uint8_t(0);});
+        BootCampMissionWorld trial(missing,source,rules,frame);trial.actionEffects([](const MissionActionDefinition&){return std::uint8_t(0);});
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
@@ -65,11 +65,21 @@ int main(int argc,char** argv){try{
         require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
         bool refusedEffects=false;try{(void)trial.missionWorld().discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedEffects=std::string(e.what()).find("action effects")!=std::string::npos;}
-        require(refusedEffects&&trial.missionWorld().state().taggedStructures==2,"Missing action effects must refuse before mission mutation");
-        std::vector<int> actions;trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){actions.push_back(action.kind);return std::uint8_t(0);});
+        const auto refusedState=trial.missionWorld().state();
+        require(refusedEffects&&refusedState.taggedStructures==2&&refusedState.textRequests==0,
+                "Missing action effects must refuse before mission or text-request mutation");
+        std::vector<int> actions;bool textPrecededEffects=false;
+        trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){
+            if(actions.empty())textPrecededEffects=trial.missionWorld().state().textRequests==1;
+            actions.push_back(action.kind);return std::uint8_t(0);
+        });
         require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
         const auto queued=trial.missionWorld().state();
-        require(actions==std::vector<int>({11,4,17,19,37,21}),"Recovered Trigger controls must bypass supplied effects");
+        require(actions==std::vector<int>({4,17,19,37,21})&&textPrecededEffects,
+                "Recovered text/control actions must bypass supplied effects in original order");
+        require(queued.textRequests==1&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
+                queued.suppliedTextColor==1&&queued.textStyle==0x4046&&queued.textDuration==539,
+                "Objective1 text request differs from recovered action11 orchestration");
         require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
                 "Discovery must queue destroyed Trigger then detached Tag");
         require(queued.registryCounts==std::array<std::int32_t,4>{5,5,5,1},"Expiration must preserve live controlled Triggers");

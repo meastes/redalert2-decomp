@@ -1,12 +1,21 @@
 # Recovery evidence — base RA2
 
+[Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) matches288 fresh complete
+action11 dispatcher calls, including216 actual FTOL/localization/display paths and
+72 empty-key returns. Normal/sanitizer/uncached replays each retain288 hits and
+zero misses. Exact orchestration and FP duration conversion are recovered; the
+three named color/localization/message children remain supplied. Production uses
+the actual Objective1 key and `.6` rules delay, producing duration539 before the
+remaining five supplied effects. Discovery scheduling and SDL message/objective
+presentation remain unjoined, so no playable transition follows.
+
 [Mission Trigger Enable/Disable](MISSION_TRIGGER_CONTROL_1006.md) matches900
 fresh complete action-dispatch calls with333 selected enabled/timer stores.
 Normal/sanitizer/uncached replays each retain900 original hits and zero misses.
 The exact live registry/Type/difficulty traversal and inherited ResetTimers order
 are recovered. Production composition uses the four actual Objective1 targets;
 difficulty, timer scratch and country/House startup remain explicit supplied
-inputs. Discovery scheduling, six other actions, timer firing and objective UI
+inputs. Discovery scheduling, five other actions, timer firing and objective UI
 remain unjoined, so no playable objective transition follows.
 
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) compose the

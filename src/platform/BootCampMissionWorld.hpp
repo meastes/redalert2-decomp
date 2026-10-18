@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <string>
 
 namespace ra2 {
 // Stable application-owned records for the first Day1 discovery objective.
@@ -23,13 +24,19 @@ public:
         std::array<std::uint8_t,4> controlledEnabled{};
         std::array<MissionEventTimer,4> controlledTimers{};
         std::array<std::int32_t,4> controlledPadding{};
+        // Action11 orchestration is recovered. The color token and localization
+        // payload remain supplied until their named children are reconstructed.
+        std::size_t textRequests=0;
+        std::string textKey;
+        std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
+        std::uint32_t textDuration=0;
     };
     using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 public:
-    BootCampMissionWorld(const MissionDefinition&,const Ini&,const std::int32_t& frame);
+    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame);
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;

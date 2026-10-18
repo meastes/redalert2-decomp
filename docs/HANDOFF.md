@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp action11 Text Trigger — 2026-10-18 UTC
+
+Complete action11 dispatcher orchestration now preserves the unconditional color
+child, empty-key return, MessageDelay scaling under original FP state, low-EAX
+duration, localization child and seven-argument message insertion. Read
+[MISSION_TEXT_ACTION_1006.md](MISSION_TEXT_ACTION_1006.md). The actual Objective1
+record now emits one owned request before action4: key `MISSION:Objective1`,
+selector/token1, style `0x4046`, duration539. Color lookup, localization payload,
+final message insertion/UI, scenario color startup and discovery scheduling remain
+supplied or unjoined. **The request is not yet visible in SDL; current play remains
+GI walking/Stop/pause.**
+
+Original-only `private/boot-camp-20261018/text-action-fresh-a3/` contains288
+complete dispatcher calls,216 FTOL/localize/display paths and72 empty-key paths.
+Expectation SHA256 is `878b8fb52bc903e51004002e3d6c030a91c113589a5f83aff0d908de92f68ae8`.
+Normal/sanitizer/uncached replays each retain288 hits/zero misses. Production
+normal/sanitizer checks verify action11 precedes the five remaining supplied
+effects and missing effects refuse before message/mission mutation. The sandbox
+SIGILL and trace-order repair audits are preserved. All92 normal CTests,12 mission
+CTest cases in each build and27 mission Python guards pass; the SDL application
+builds. No SDL smoke was rerun because the request is not in the player flow.
+Next recover another actual
+effect plus genuine discovery production/scheduling toward visible Objective1
+progress. No workers, Windows actions or runtime executable-read expansion.
+
 ## Boot Camp Trigger enable/disable actions — 2026-10-18 UTC
 
 Complete action53 Enable Trigger and action54 Disable Trigger now traverse the
@@ -8,7 +33,7 @@ stores. Read [MISSION_TRIGGER_CONTROL_1006.md](MISSION_TRIGGER_CONTROL_1006.md).
 The production mission owner adds actual targets0922D5DC/0922D40C/08FABE0C/
 09CA94AC to the shared registries and dispatches those four encountered actions
 without the supplied effect callback. At frame0 Objective1 leaves enabled bytes
-0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other six effects,
+0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other five effects,
 timer scheduling and objective UI remain unjoined; player-visible behavior is
 still GI walking/Stop/pause.**
 
@@ -45,7 +70,8 @@ new original execution was needed for this internal owner composition. Exact
 kernel fidelity continues to rest on the existing original/replay receipts; this
 join is current-native integration, not independent acceptance.
 
-Next recover one of the six remaining effects for Trigger043B011C and the actual
+The newer action11 entry above leaves five remaining effects. Recover one and the
+actual
 discovery producer/schedule, then accept Objective1 through ordinary SDL movement.
 Do not substitute arrival or the diagnostic no-effect callback. No workers,
 Windows actions or runtime executable-read expansion. Full-game goal stays active.
