@@ -83,13 +83,17 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
   Relevant notes: `BORROWED_PROCESS_SCATTER_1006.md`, `OWNED_TERRAIN_RUNTIME_1006.md`.
 - Establish a representative original/native interaction with distinct actual
   Process identities, relevant refusal/lifetime coverage and ordinary SDL use.
-  Current exact Process proof is actor0; actor1 child calls are not Process1.
+  `OWNED_SCATTER_PROCESS_PAIR_1006.md` now records a supplied flat encounter with
+  128 actual Process calls per original actor, exact resident arrival and six
+  interleaved complete draws on the production diagnostic owners. Earlier actor0
+  proofs retain their scopes. Process event prefixes are not a complete ordered
+  store comparison. Actual ordinary SDL displacement acceptance remains next.
 - Production admission now borrows actual owners. Diagnostic preparation also
   binds a synchronous bounded route provider and separate actor53C counters;
   clones rebind callbacks/targets and retain counter ownership. Native resident
   displacement passes; see `OWNED_PREPARATION_RUNTIME_1006.md`. Preserve the one
   positive route response per Process, supplied zero close threshold and normal
-  SDL Scatter/6 guard until distinct-original interaction/SDL acceptance. Routing,
+  SDL Scatter/6 guard until actual SDL interaction acceptance. Routing,
   the response budget, thresholds and scheduling remain supplied policies.
 - Owned drawing borrows the actual actor494 field. The original fixture must
   preserve targets before its supplied bindings as well as during the call;

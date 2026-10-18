@@ -42,8 +42,9 @@ std::string digest(const std::vector<std::uint32_t>& v){Bytes b(v.size()*4);for(
 #include "prepared_map_fixture.hpp"
 int main(int argc,char** argv){try{
     const bool drawTargets=argc==11&&std::string_view(argv[10])=="--draw-targets";
+    const bool scatterInteraction=argc==11&&std::string_view(argv[10])=="--scatter-interaction";
     const bool advanceAdmission=argc==11&&std::string_view(argv[10])=="--advance-admission";
-    const bool twoProcesses=(argc==10||advanceAdmission||drawTargets)&&std::string_view(argv[9])=="--two-processes";
+    const bool twoProcesses=(argc==10||advanceAdmission||drawTargets||scatterInteraction)&&std::string_view(argv[9])=="--two-processes";
     if(!twoProcesses)return 2;
     const auto driveData=twoProcesses?readDriveData(readFile(argv[8]),readFile(argv[6])):readDriveData(readFile(argv[8]));
     const auto data=readRasterData(readFile(argv[1]),PatchedEngineSha);const auto light=readRenderData(readFile(argv[2]),PatchedEngineSha);
@@ -107,6 +108,8 @@ int main(int argc,char** argv){try{
         std::istringstream input(line);char op=0;input>>op;
         if(drawTargets&&std::string_view("POIJYD").find(op)==std::string_view::npos)
             throw std::invalid_argument("Supplied draw-target fixture cannot run movement or commands");
+        if(scatterInteraction&&std::string_view("POIJHMSBVD").find(op)==std::string_view::npos)
+            throw std::invalid_argument("Scatter interaction requires ordinary commands and scheduled steps");
         if(op=='P'){
             reset=false;runtime.reset();world=nullptr;initialContext.reset();context=nullptr;owned.reset();
             map=std::make_unique<prepared_fixture::Map>();map->prepare(input,light);
@@ -164,6 +167,17 @@ int main(int argc,char** argv){try{
             }
             for(unsigned id=0;id<2;++id){actors[id].turret=std::uint16_t(id?t1:t0);actors[id].pitch=14336;actors[id].ready=true;}
             if(twoProcesses){
+            if(scatterInteraction){
+                auto scatter=std::make_shared<OwnedUnitScatterInputs>();
+                scatter->permission=map->shape;scatter->dimension1=map->height;
+                scatter->layerHeight=map->levelHeight;scatter->destinationDelay=ownershipInputs.waitDuration;
+                scatter->routeMask=Bytes(262144,1);
+                for(unsigned land=0;land<12;++land)scatter->landSpeedBits[land*9+1]=
+                    std::bit_cast<std::uint32_t>(float(numbers[1]*(1.-land/16.)));
+                scatter->overlays.resize(map->overlays.size());
+                for(std::size_t i=0;i<map->overlays.size();++i)scatter->overlays[i].wall=map->overlays[i].wall;
+                ownershipInputs.advancePolicy=OwnedUnitAdvancePolicy::ordinaryScatter;ownershipInputs.scatter=std::move(scatter);
+            }
             auto immutable=std::make_shared<const RenderData>(light);
             Facing turret0;turret0.desired=turret0.start=std::uint16_t(t0);turret0.rate=std::uint16_t(rot*256);
             runtime=std::make_unique<OwnedTerrainRuntime>(std::make_unique<OwnedUnitWorld>(std::move(initialContext),driveData,
@@ -415,6 +429,8 @@ int main(int argc,char** argv){try{
                     c.pendingBodyTurn.has_value(),c.pendingBodyTurn.value_or(0),c.stopRequested);}
             if(drawTargets)for(int id:{0,1}){const auto* p=world->movementTarget(id);
                 out("draw-target",id,p?int(p->position.x):-1,p?int(p->position.y):-1);}
+            if(scatterInteraction)for(int id:{0,1}){const auto* p=world->movementTarget(id);
+                out("scatter-state",id,p?int(p->position.x):-1,p?int(p->position.y):-1,world->preparationCounter(id));}
         }
         if(!input)throw std::invalid_argument("Incomplete owned world command");input>>std::ws;if(!input.eof())throw std::invalid_argument("Trailing owned world command");std::cout<<'\n';
     }

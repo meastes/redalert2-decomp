@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
+composes the existing exact-base Process, preparation, Cell/Unit/nearby,
+destination, terminal and drawing oracles on one shared guest. The production
+comparison uses existing authored recovered C++; no upstream source/header,
+generated/lifted output, extracted table or dependency is incorporated. The
+separate Drive divisor is explicitly supplied from its earlier independent
+initializer evidence, not inferred from YR names or the Cell/shadow globals.
+
 [Cell/Unit Scatter over prepared owners](BORROWED_CELL_SCATTER_1006.md) uses the
 single existing Cell/Unit/nearby composition with live Drive/target/admission
 references and immediate fallback associations. The 170-sequence proof remains

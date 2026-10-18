@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
+now compares a complete scheduled Process0/Process1 encounter against the actual
+production diagnostic owners, with original-selected destination, exact arrival
+and interleaved target-preserving complete drawing. The original guest shares
+map/graphics state and permits dispatched-actor writes only in their actual scope.
+No simulation algorithm or application policy changes. Routing, startup records
+and scheduling remain supplied; normal SDL still guards Scatter/6 pending actual
+input/drawing displacement acceptance. Earlier pending-original descriptions
+below retain their checkpoint scopes.
+
 [Target-preserving drawing](OWNED_TARGET_DRAWING_1006.md) now borrows the actual
 movement target field in owned scenes. The original fixture refuses to clear it
 or repair the empty-contact association before drawing audits. Supplied target
