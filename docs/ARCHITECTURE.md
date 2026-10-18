@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Scenario-loop Cell kind-6 resident search](CELL_RESIDENT_KIND6_1006.md) pins
+both direct game-loop setter callers, translates the selected initialized-one
+store and recovers complete base4717B0 primary-list traversal. It remains
+SDL-free until the update-position composition borrows actual Boot Camp Cell
+heads and actor kind/Next records.
+
 [Boot Camp mutable Cell target ownership](BOOT_CAMP_CELL_TARGET_WORLD_1006.md)
 replaces the walking host's copied coordinate target with the selected actual
 mutable-map `MapCellInput`. Target identity and center/floor coordinates now
