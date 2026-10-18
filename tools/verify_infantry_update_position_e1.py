@@ -5,6 +5,7 @@ import hashlib,struct
 import pefile
 from capstone import Cs,CS_ARCH_X86,CS_MODE_32
 from verify_terrain_visibility import PATCHED_EXPECTED
+from verify_cell_resident_kind6 import verify as verify_resident
 START,END=0x500aa0,0x501ca9
 HELPERS={0x594770:0x12,0x4717b0:0x2f,0x473e30:0x43,0x473e80:0x43,0x47cf80:6,0x71dea0:0xa}
 def verify(data):
@@ -22,4 +23,6 @@ def verify(data):
   b=p.get_data(a-0x400000,n);decoded=list(c.disasm(b,a))
   if sum(i.size for i in decoded)!=n:raise ValueError('Incomplete helper '+hex(a))
   helpers[hex(a)]=dict(bytes=n,sha256=hashlib.sha256(b).hexdigest())
- return dict(range={hex(START):dict(bytes=len(raw),instructions=len(ins),sha256=hashlib.sha256(raw).hexdigest())},helpers=helpers,vtable=hashlib.sha256(p.get_data(vtable-0x400000,0x420)).hexdigest(),scope='Complete base500AA0 with a bounded argument2 ordinary-E1 path: actual mission getter and empty Cell resident helpers, supplied map/target-coordinate/sight/post-update children. Alternate mission/type/resident/locomotor tails remain refused.')
+ return dict(range={hex(START):dict(bytes=len(raw),instructions=len(ins),sha256=hashlib.sha256(raw).hexdigest())},helpers=helpers,
+  resident_search=verify_resident(data),vtable=hashlib.sha256(p.get_data(vtable-0x400000,0x420)).hexdigest(),
+  scope='Complete base500AA0 with a bounded argument2 ordinary-E1 path: actual mission getter and initialized empty Cell kind-6 resident helpers, supplied map/target-coordinate/sight/post-update children. Alternate mission/type/resident/locomotor tails remain refused.')

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/InfantryPositionEffectsE1.hpp"
+#include "sim/CellResidentKind6.hpp"
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -16,7 +17,8 @@ void run(std::istream& in){
  s.mission=[&]{++missions;std::cout<<"m 2 ";return 2;};
  s.cellPoint=[&]{std::cout<<"P "<<x<<' '<<y<<' ';return TerrainCellPoint{std::int16_t(x),std::int16_t(y)};};
  s.cell=[&](TerrainCellPoint q){++cells;std::cout<<"C "<<q.x<<' '<<q.y<<' ';return InfantryPositionEffectsE1Cell{7,q,0,0,nullptr};};
- s.findKind6=[](std::uintptr_t c){std::cout<<"6 "<<c<<' ';return nullptr;};
+ CellResidentKind6State residentState;initializeCellResidentKind6(residentState);const void* residentHead=nullptr;
+ s.findKind6=[&](std::uintptr_t c){std::cout<<"6 "<<c<<' ';return findCellResidentKind6(residentState,{residentHead},{});};
  s.permission=[](TerrainCellPoint q,bool high){std::cout<<"B "<<q.x<<' '<<q.y<<' '<<high<<' ';return false;};
  s.positionChild3b8=[] {std::cout<<"E ";};s.dirty=[](std::uintptr_t c){std::cout<<"D "<<c<<' ';};s.scratchStore=[](int v){std::cout<<"G "<<v<<' ';};
  applyInfantryPositionEffectsE1({p,alt,effect,target,mode,animation,footprint,footprint,bridge,onMap,flag77,active,flag373,stateA,stateC,typeFootprint},2,s);

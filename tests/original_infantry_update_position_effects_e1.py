@@ -43,7 +43,7 @@ class InfantryUpdatePositionEffectsE1Oracle(InfantryUpdatePositionE1Oracle):
   self.put(ACTOR,0x7a3540);u.mem_write(ACTOR+0x88,pack(*self.current));self.put(ACTOR+0x98,2);self.put(ACTOR+0xa0,f['queued']);self.put(ACTOR+0x494,TARGET);self.put(ACTOR+0x5a8,TYPE);self.put(ACTOR+0x564,LOCOMOTOR);self.put(ACTOR+0x1f4,f['range']);self.put(ACTOR+0x418,-1)
   u.mem_write(ACTOR+0x79,b'\0');u.mem_write(ACTOR+0x7d,bytes([f['onMap']]));u.mem_write(ACTOR+0x59a,bytes([f['state59a']]));u.mem_write(ACTOR+0x59c,bytes([f['state59c']]))
   self.put(TARGET,0x79db04);self.put(LOCOMOTOR,0x7aead8);u.mem_write(LOCOMOTOR+0x30,b'\1');self.put(CURRENT+0xec,7);self.put(TARGET_CELL+0xec,9);self.put(TYPE+0x538,0)
-  self.put(0xa40958,0);self.put(0xa35e24,0x12345678);self.put(0xa6fa1c,0x12345678);self.put(0xa40958,0)
+  self.put(CURRENT+0xe4,0);self.put(TARGET_CELL+0xe4,0);self.put(0xa40958,1);self.put(0xa35e24,0x12345678);self.put(0xa6fa1c,0x12345678)
   self.put(0x832618,SLOTS)
   for off in (0xf0,0xf8,0xfc,0x100,0x104):self.put(MAP+off,0)
   qx,qy=word16(f['x']),word16(f['y']);index=qy*512+qx

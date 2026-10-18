@@ -4,7 +4,9 @@ The complete base `500AA0..501CA8` range is pinned, and one complete argument-2
 path is now recovered into readable C++ for the existing translated ordinary-E1
 Walk fixture. This closes the parent orchestration around the previously recovered
 sight suffix. It does not recover every branch in the 4,617-byte parent, its
-large `4C7220` effect child, or original Boot Camp startup.
+large `4C7220` effect child, or original Boot Camp startup. The child is now
+recovered and composed in the separate notes, and the initialized resident
+search now has an explicit Boot Camp owner; this fixture remains unscheduled.
 
 ## Exact path
 
@@ -31,11 +33,12 @@ For the bounded fixture, `updateInfantryPositionE1` preserves this order:
 7. lookup the current Cell again, read its `+EC` value, call the locomotor
    predicate, then call supplied `4C7220(2)` only when actor byte `+7D` is set.
 
-The original helper global used by the three resident searches retains its
-image-initial zero in this fixture, so all resident probes return null. That is
-an exact result for this isolated proof, not evidence that the initialized Day1
-world leaves the global zero. The portable function therefore refuses nonnull
-resident results and every alternate branch rather than inventing their effects.
+The recovered helper global is initialized to one in the refreshed fixture.
+Both entered Cells have explicit null primary heads, so the actual kind-6 helper
+returns before kind or `Next` callbacks. The portable function still refuses
+nonnull resident results and every alternate branch rather than inventing their
+effects. Actual nonempty ownership is proved separately in
+`BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md`.
 
 The four sight calls remain the separately recovered Mission Commence, removal,
 addition and post-sight kernels. The original oracle supplies their dispatch
@@ -51,27 +54,29 @@ queued mission, bridge/list byte and on-map byte. They contain 448 actual missio
 getter calls, 192 supplied coordinate-map calls, 192 supplied current-Cell calls,
 64 target-coordinate calls, one ordered sight suffix per root and 32 supplied
 `4C7220(2)` calls. Normal, sanitizer and uncached replays each retain 64 hits and
-zero misses. The accepted expectation SHA256 is
-`be8f832fe8f015fa747c394e876fa08db57cb51d6f8ec4efc5f46a066dc7e8ef`.
+zero misses. The refreshed accepted expectation SHA256 is
+`e460f8a3fa4a213c4adbc9d8ee3e24779d308c5c3acadfb1667f8fd6a9e072c8`.
 
 Canonical original-only receipts are under
-`private/boot-camp-20261018/update-position-e1-fresh-a5/`. Earlier failed `a1`,
+`private/boot-camp-20261018/update-position-e1-fresh-a6/`. Earlier failed `a1`,
 `a2` and `a3` audits are retained: the first corrected a helper boundary, the
 second found the exact Walk locomotor predicate, and the third found a native
-runner-only trailing token after all effects matched. No original result was
-edited or relabeled.
+runner-only trailing token after all effects matched. Superseded `a5` retains
+the image-initial-zero resident fixture. No original result was edited or
+relabeled. Fresh original generation took 0.029 seconds.
 
 This milestone is intentionally unscheduled. `BootCampWalkWorld::step`, Walk
-arrival and SDL still do not call the new parent. The native target is currently
-a host coordinate owner rather than a recovered kind-11 Cell target object, and
-the production resident-search global/registry association is not established.
-The `4C7220` argument-2 child is a separate large mutable effect routine and is
-still supplied. Wiring now would silently omit those effects.
+arrival and SDL still do not call the new parent. The exact fixture target is a
+synthetic kind-11 object, while the Boot Camp order now owns an actual mutable
+Cell target. The initialized resident owner and recovered `4C7220` child exist
+separately; they are not yet composed with this parent over the actual Boot Camp
+GI and named services. Wiring now would silently skip those ownership checks.
 
-Next recover the bounded ordinary-E1 path through `4C7220(2)` with initialized
-actor state, establish the Day1 resident-search/global association, and compose
-both with actual Walk target identity. Only then bind Cell-crossing notification
-and run ordinary SDL Objective1 progression.
+Next compose the complete parent/child/tail chain over the actual Boot Camp GI,
+actual current/target Cells and resident adapter while retaining explicit
+supplied kind-2/kind-1, map, alternate-query, position, dirty and locomotor
+services. Prove shared-field identity and refusal isolation before binding
+Cell-crossing notification and running ordinary SDL Objective1 progression.
 
 ## Reproduce
 
@@ -85,7 +90,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_update_position_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-update-position-e1-vectors \
-  --expectations private/boot-camp-20261018/update-position-e1-fresh-a5/expected.json \
+  --expectations private/boot-camp-20261018/update-position-e1-fresh-a6/expected.json \
   --report private/update-position-e1-next.json
 # Use build/sanitize/infantry-update-position-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.

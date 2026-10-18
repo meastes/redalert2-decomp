@@ -8,9 +8,9 @@ from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from original_results import python_closure
 from verify_infantry_update_position_effects_e1 import verify
-NATIVE=('src/sim/InfantryUpdatePositionE1.hpp','src/sim/InfantryUpdatePositionE1.cpp','src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/InfantrySightSchedule.hpp','src/sim/InfantrySightSchedule.cpp','tests/infantry_update_position_effects_e1_vectors.cpp')
+NATIVE=('src/sim/InfantryUpdatePositionE1.hpp','src/sim/InfantryUpdatePositionE1.cpp','src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/InfantrySightSchedule.hpp','src/sim/InfantrySightSchedule.cpp','src/sim/CellResidentKind6.hpp','src/sim/CellResidentKind6.cpp','tests/infantry_update_position_effects_e1_vectors.cpp')
 ORIGINAL=('tests/original_infantry_update_position_effects_e1.py','tools/verify_infantry_update_position_effects_e1.py','tests/compare_infantry_update_position_effects_e1.py')
-FLAGS=dict(complete_joined_500AA0_4C7220_6C2B40_path=True,shared_native_actor_field_identities=True,actual_parent_child_and_tail_instructions=True,supplied_sight_alternate_query_map_position_child_and_dirty_boundaries=True,initialized_resident_global_and_Day1_target_ownership=False,production_schedule=False)
+FLAGS=dict(complete_joined_500AA0_4C7220_6C2B40_path=True,shared_native_actor_field_identities=True,actual_parent_child_and_tail_instructions=True,supplied_sight_alternate_query_map_position_child_and_dirty_boundaries=True,initialized_empty_resident_global=True,fixture_Cell_target_ownership=False,production_schedule=False)
 def require(v):
  if not v:raise ValueError('Joined Infantry E1 evidence/input differs')
 def command(*v):return 'J '+' '.join(map(str,v))

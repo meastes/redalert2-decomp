@@ -26,6 +26,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     numbers_{assets.driveData->directionsToTargets,0,[&assets](double v){return tableSqrt(assets.renderData,v);},
         [&assets](double v){return tableSine(assets.rasterData,v);},[&assets](double v){return tableCosine(assets.rasterData,v);}} {
     if(assets.engineDataSource!=PatchedEngineSha||assets.mapName!="trn01t.map")throw std::invalid_argument("Walking requires supplied base Day1");
+    initializeCellResidentKind6(residentSearch_);
     OriginalRounding rounding;numbers_.radiansPerFacing=assets.driveData->directionsToTargets.pi/-32767.;
     if(lower(rules.get("E1","Image"))!="gi"||lower(rules.get("E1","Locomotor"))!="{4a582744-9839-11d1-b709-00a024ddafd1}"||
        !source.section("E1").empty()||!source.section("GI").empty()||!rules.get("E1","SpeedType").empty()||

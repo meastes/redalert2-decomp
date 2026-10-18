@@ -57,12 +57,12 @@ class InfantryPositionEffectsE1Oracle(PresentationOracle):
   self.put(ACTOR+0x418,-1);self.put(ACTOR+0x454,0);u.mem_write(ACTOR+0x79,bytes([0]));u.mem_write(ACTOR+0x7d,bytes([f['onMap']]))
   u.mem_write(ACTOR+0x77,b'\0');u.mem_write(ACTOR+0x32d,b'\0');u.mem_write(ACTOR+0x373,b'\0')
   u.mem_write(ACTOR+0x59a,bytes([f['state59a']]));u.mem_write(ACTOR+0x59c,bytes([f['state59c']]))
-  self.put(CELL+0x140,0);u.mem_write(CELL+0x12c,b'\0');self.put(CELL+0x3c,0)
+  self.put(CELL+0x140,0);u.mem_write(CELL+0x12c,b'\0');self.put(CELL+0x3c,0);self.put(CELL+0xe4,0)
   for off in (0xf0,0xf8,0xfc,0x100,0x104):self.put(MAP+off,0)
   self.put(MAP+0x138,SLOTS);self.put(0x832618,SLOTS)
   qx,qy=word16(f['x']),word16(f['y']);index=qy*512+qx
   if 0<=index<262144:self.put(SLOTS+index*4,CELL)
-  self.put(0xa40958,0);self.put(0xa35e24,0x12345678);self.put(0xa6fa1c,0x12345678)
+  self.put(0xa40958,1);self.put(0xa35e24,0x12345678);self.put(0xa6fa1c,0x12345678)
   self.trace=[];self.stores=[];self.active=True
   try:self.checked_call(0x4c7220,[2],ACTOR,writes=[(ACTOR+0x59a,1),(ACTOR+0x59c,1),(0xa35e24,4),(0xa6fa1c,4)],inputs=[(TYPE,0x600),(CELL,0x200)])
   finally:self.active=False

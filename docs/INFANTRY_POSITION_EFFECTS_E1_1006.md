@@ -3,8 +3,9 @@
 The complete base `4C7220..4C7AB1` range is pinned, and its bounded ordinary-E1
 argument-2 path is recovered together with the entered complete
 `6C2B40..6C2C3E` tail. This closes the large child left supplied by the bounded
-`500AA0` update-position proof. It does not establish original Day 1 startup,
-the initialized resident registry, or production scheduling.
+`500AA0` update-position proof. The initialized resident helper now has an
+explicit Boot Camp owner, but this fixture does not establish complete original
+Day 1 startup or production scheduling.
 
 ## Exact path
 
@@ -55,25 +56,26 @@ cover truncation toward zero and signed-word wrapping. Normal, sanitizer and
 uncached replays each retain 64 hits and zero misses.
 
 Canonical original-only receipts are under
-`private/boot-camp-20261018/position-effects-e1-fresh-a4/`. The accepted
+`private/boot-camp-20261018/position-effects-e1-fresh-a5/`. The refreshed accepted
 expectation SHA256 is
-`58973db1b0231d68eeb80cf4e7240004003b2c696b89a0a5a5d60e843ea6273b`.
-Fresh original generation took 0.028 seconds and native comparison 0.011 seconds;
-cached normal, sanitizer and uncached replays took 0.149, 0.295 and 0.262
-seconds. The first broad sweep found and repaired an unconditional native tail:
-the original returns before `6C2B40` when `+7D` is zero.
+`78354a4a45cd9ccce7919c054511c5060eefef85901cc8c1a37aa194c4822019`.
+Fresh original generation took 0.032 seconds. Normal, sanitizer and uncached
+replays each pass 64/64; their concurrent wall times include contention and are
+not a cache comparison. The first broad sweep found and repaired an
+unconditional native tail: the original returns before `6C2B40` when `+7D` is
+zero. Superseded `a4` retains the image-initial-zero resident fixture.
 
 The complete project rebuild, all 108 CTests and all 1,334 project-local Python
 tests pass. This new kernel has no runtime binding, so no SDL smoke was rerun;
 the prior rebuilt walking baseline remains the applicable runtime receipt.
 
 This milestone remains unscheduled. The alternate query `508530`, tail child
-`6C2990`, map association `548070`, dirty effect `47BB30`, initialized resident
-registry/global and original Day 1 actor/Cell associations remain supplied or
-unestablished. `BootCampWalkWorld::step`, arrival and SDL are unchanged. Next
-compose this kernel as the `postUpdate(2)` service of the recovered `500AA0`
-path on the shared fixture, then establish initialized resident/global and actual
-kind-11 target associations before production scheduling.
+`6C2990`, map association `548070`, dirty effect `47BB30` and other Day 1
+actor/Cell associations remain supplied or uncomposed. The initialized resident
+global and actual nonempty Boot Camp owner are proved separately.
+`BootCampWalkWorld::step`, arrival and SDL are unchanged. Next compose the
+already joined parent/child chain over the actual Boot Camp actor, Cells and
+resident adapter before production scheduling.
 
 ## Reproduce
 
@@ -87,7 +89,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_position_effects_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-position-effects-e1-vectors \
-  --expectations private/boot-camp-20261018/position-effects-e1-fresh-a4/expected.json \
+  --expectations private/boot-camp-20261018/position-effects-e1-fresh-a5/expected.json \
   --report private/position-effects-e1-next.json
 # Use build/sanitize/infantry-position-effects-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.

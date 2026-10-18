@@ -1,37 +1,43 @@
 # Architecture and bounded milestone
 
+[Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
+binds the recovered initialized kind-6 search to actual mutable Cell heads and
+actual GI `kind/Next` records. It refuses foreign identities and is exposed as a
+focused owner seam. The three affected complete proofs now use initialized-one
+state with explicit empty heads. Complete update-position/effects still needs an
+explicit Boot Camp GI/Cell composition before any runtime scheduling.
+
 [Scenario-loop Cell kind-6 resident search](CELL_RESIDENT_KIND6_1006.md) pins
 both direct game-loop setter callers, translates the selected initialized-one
 store and recovers complete base4717B0 primary-list traversal. It remains
-SDL-free until the update-position composition borrows actual Boot Camp Cell
-heads and actor kind/Next records.
+SDL-free; its actual Boot Camp Cell/head/actor owner join is recorded above.
 
 [Boot Camp mutable Cell target ownership](BOOT_CAMP_CELL_TARGET_WORLD_1006.md)
 replaces the walking host's copied coordinate target with the selected actual
 mutable-map `MapCellInput`. Target identity and center/floor coordinates now
 share that stable owner, with focused normal/sanitizer and SDL acceptance. The
 bounded Infantry update-position/effects composition remains unscheduled pending
-the separate resident-search startup association.
+the explicit complete-chain composition over these actual owners.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 compose the complete bounded base500AA0 path with complete base4C7220 and its
 entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter
 requires shared actor field identities and remains SDL-free/unscheduled pending
-initialized resident/global and real Day1 target ownership.
+composition over real Day1 actor/Cell and supplied-service ownership.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete
 6C2B40 tail. The kernel preserves early state clears, repeated live queries,
 the on-map early return, signed coordinate truncation/wrap and ordered tail map/
 dirty effects behind explicit services. The explicit parent composition above
-is verified; initialized resident/target ownership still gates scheduling.
+is verified; actual Boot Camp actor/Cell service composition gates scheduling.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 pins complete base500AA0 and recovers one complete argument2 path around the
 sight suffix. It preserves repeated mission and Cell-resident queries, target
 kind/coordinates, the second map lookup, locomotor predicate and conditional
 post-update dispatch. Child4C7220 is recovered and composed separately above;
-initialized Day1 resident association and scheduling stay open.
+actual Boot Camp parent/child service composition and scheduling stay open.
 
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes

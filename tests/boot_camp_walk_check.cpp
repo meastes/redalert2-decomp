@@ -158,6 +158,10 @@ int main(int argc,char** argv){try{
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
     require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;
     require(initial==Coord{57*256+192,89*256+192,assets.cell(57,89)->z*104},"Player start differs from map/subcell/floor inputs");
+    require(world.residentSearchState().enabled==1,"Scenario-loop resident search state must be initialized");
+    const auto initialResidents=world.composeKind6ResidentSearch(initial);
+    require(!initialResidents.resident&&initialResidents.kindQueries==1&&initialResidents.nextReads==1,
+            "Initialized kind-6 search must traverse the actual player GI primary-list record");
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);
         require(trial.move(player,57+dx*2,89+dy*2,status),"Every two-Cell starting direction must be usable");++acceptedRoutes;

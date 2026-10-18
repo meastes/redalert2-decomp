@@ -5,6 +5,7 @@ import hashlib,struct
 import pefile
 from capstone import Cs,CS_ARCH_X86,CS_MODE_32
 from verify_terrain_visibility import PATCHED_EXPECTED
+from verify_cell_resident_kind6 import verify as verify_resident
 
 RANGES={0x4c7220:0x892,0x6c2b40:0xff}
 HELPERS={0x6c12c0:8,0x506950:7,0x594770:0x12,0x41b320:0x3d,
@@ -38,6 +39,6 @@ def verify(data):
  for off,target in associations:
   if p.get_data(vtable+off-0x400000,4)!=struct.pack('<I',target):
    raise ValueError('Infantry position-effects vtable differs '+hex(off))
- return dict(ranges=ranges,vtable=hashlib.sha256(p.get_data(vtable-0x400000,0x46c)).hexdigest(),
+ return dict(ranges=ranges,resident_search=verify_resident(data),vtable=hashlib.sha256(p.get_data(vtable-0x400000,0x46c)).hexdigest(),
   associations={hex(o):hex(t) for o,t in associations},
-  scope='Complete base4C7220 argument2 ordinary-E1 path and entered base6C2B40 tail. Footprint, mode2, Cell object/edge, bridge, permission-success, active-placement, visible-map, animation and special-map branches remain refused; alternate query, position child, map association and dirty effect remain supplied.')
+  scope='Complete base4C7220 argument2 ordinary-E1 path and entered base6C2B40 tail with initialized empty Cell kind-6 search. Footprint, mode2, Cell object/edge, bridge, permission-success, active-placement, visible-map, animation and special-map branches remain refused; alternate query, position child, map association and dirty effect remain supplied.')

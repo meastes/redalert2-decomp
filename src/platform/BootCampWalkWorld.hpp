@@ -43,6 +43,7 @@ class BootCampWalkWorld {
     UnitFoundationState foundation_;
     InfantryWalkGlobals globals_;
     OriginalRandomState random_;
+    CellResidentKind6State residentSearch_;
     std::set<std::pair<int,int>> blocked_;
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
@@ -64,6 +65,8 @@ public:
     BootCampVisibilityWorld& visibilityWorld(){return *visibilityWorld_;}
     const BootCampVisibilityWorld& visibilityWorld()const{return *visibilityWorld_;}
     int tick()const{return globals_.tick;}
+    const CellResidentKind6State& residentSearchState()const{return residentSearch_;}
+    InfantryKind6Search composeKind6ResidentSearch(Coord point){return walking_->findKind6(walking_->cellIdentity(point),residentSearch_);}
     bool player(int id)const;
     bool move(int id,int x,int y,std::string& status);
     bool stop(int id,std::string& status);
