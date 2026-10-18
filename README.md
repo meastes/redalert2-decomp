@@ -24,6 +24,9 @@ Exact post-sight behavior and evidence are in
 [POST_SIGHT_REFRESH_1006](docs/POST_SIGHT_REFRESH_1006.md).
 The complete unscheduled suffix composition and500AA0 inspection are in
 [BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006](docs/BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md).
+The update-position preview's former guessed-zero Infantry `+2B8` boundary now
+uses the recovered normal/elite E1 null-target selector; see
+[INFANTRY_WEAPON_SELECTION_E1_1006](docs/INFANTRY_WEAPON_SELECTION_E1_1006.md).
 Only Apple Silicon macOS is tested; base RA2/YR remain incomplete.
 
 [Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes

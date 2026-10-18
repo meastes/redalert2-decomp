@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) matches64
+fresh complete base508530 ->6C1380 calls with190 type queries,120 weapon getters,
+77 normal-slot leaves,49 elite-slot leaves,16 mission queries and64 kind calls.
+Normal/sanitizer/uncached replays retain64 hits and zero misses. The Boot Camp
+owner reaches three type queries/no selector mission query/result0 for stock
+Para. Production position scheduling and target-dependent branches remain open.
+
 [Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) match64
 fresh complete base6C2990 calls with64 actual coordinate/map/Cell-mask queries
 and32 supplied actor-predicate calls. Normal/sanitizer/uncached replays retain64

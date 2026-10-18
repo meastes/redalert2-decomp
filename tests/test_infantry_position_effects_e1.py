@@ -3,7 +3,7 @@ import copy,unittest
 import compare_infantry_position_effects_e1 as c
 class InfantryPositionEffectsE1Evidence(unittest.TestCase):
  def test_sequences_and_wrapping(self):
-  rows=list(c.scenarios());self.assertEqual(len(rows),64)
+  rows=list(c.scenarios());self.assertEqual(len(rows),80)
   for _,cmd in rows:c.parse(cmd)
   self.assertEqual(c.cell(-1),0);self.assertEqual(c.cell(-257),-1)
   self.assertEqual(c.cell(8388608),-32768);self.assertEqual(c.cell(-8388608),-32768)

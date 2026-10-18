@@ -176,6 +176,7 @@ int main(int argc,char** argv){try{
                 preview.kind2Queries==2&&preview.kind1Queries==2&&preview.targetKindQueries==1&&preview.targetCoordinateQueries==1&&
                 preview.locomotorQueries==1&&preview.sightMissionCalls==1&&preview.sightRemoveCalls==1&&
                 preview.sightAddCalls==1&&preview.sightPostCalls==1&&preview.alternateQueries==1&&
+                preview.alternateTypeQueries==3&&preview.alternateMissionQueries==0&&preview.alternateResult==0&&
                 preview.effectCellPointQueries==2&&preview.effectCellQueries==3&&preview.permissionQueries==2&&
                 preview.scratchStores==1&&preview.positionChildCalls==1&&preview.mapAssociationCalls==2&&preview.dirtyCalls==1&&preview.tailActiveStore==1&&
                 preview.positionCell==preview.currentCell&&preview.positionCloakExit==0&&preview.positionCloakPredicateQueries==0&&

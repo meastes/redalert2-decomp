@@ -61,7 +61,8 @@ public:
         int residentSearches=0,kindQueries=0,nextReads=0;
         int kind2Queries=0,kind1Queries=0,targetKindQueries=0,targetCoordinateQueries=0;
         int locomotorQueries=0,sightMissionCalls=0,sightRemoveCalls=0,sightAddCalls=0,sightPostCalls=0;
-        int alternateQueries=0,effectCellPointQueries=0,effectCellQueries=0;
+        int alternateQueries=0,alternateTypeQueries=0,alternateMissionQueries=0,alternateResult=-1;
+        int effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
         int tailActiveStore=0;
         std::uintptr_t positionCell=0;

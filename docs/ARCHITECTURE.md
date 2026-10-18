@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) recovers
+complete base508530 and its complete common6C1380 selector through actual type,
+normal/elite slot, mission and Infantry-kind helpers to the null-target exit.
+The Boot Camp preview uses its actual GI and E1 type owner; supplied M60/Para
+rules records replace the prior guessed zero. Deploy states, multiple turrets,
+nonnull targets, combat and production position scheduling remain outside scope.
+
 [Position cloak-effect early returns](POSITION_CLOAK_EFFECT_1006.md) recover
 complete base6C2990 bytes through actual coordinates, map lookup and Cell+78
 House-bit testing. The discarded Boot Camp preview binds the actual zero-mask
