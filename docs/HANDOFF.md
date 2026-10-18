@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Techno sight update — 2026-10-18 UTC
+
+Complete base6D5C30 now preserves exact sight height adjustment, original FP
+range conversion, repeated veteran/elite/type queries, ordered first-use stores
+and all three reveal-area call branches. Read
+[TECHNO_SIGHT_1006.md](TECHNO_SIGHT_1006.md). Fresh private evidence contains96
+complete roots,149 actual Unit type chains,255 timer predicate calls,115 FTOL
+conversions and50 supplied reveal-area calls; normal/sanitizer/uncached replays
+each retain96 hits/zero misses. The accepted expectation SHA256 is
+`fbf196066bdea3a4693435c982feb89fa0ae7463f736a7e079d07658f9daa3ff`.
+
+Reveal-area54A110, Cell visibility mutation, structure membership and production
+sight scheduling remain unjoined, so the application does not invoke this kernel
+and no arrival/distance substitute was added. Next recover the bounded stock-E1
+54A110 branch, then join actual structures and ordinary SDL movement. Action
+children, shroud/fog presentation and objective UI remain open. No workers,
+Windows actions or runtime executable-read expansion.
+
 ## Cell visibility discovery projection — 2026-10-18 UTC
 
 Complete base568520 now projects one changed-visibility Cell through seven
