@@ -26,7 +26,7 @@ class InfantryPositionEffectsE1Oracle(PresentationOracle):
   u.reg_write(UC_X86_REG_EIP,self.word(sp));u.reg_write(UC_X86_REG_ESP,sp+4+n)
  def store(self,u,access,p,n,value,_):
   if not self.active:return
-  if p in (ACTOR+0x59c,ACTOR+0x59a,0xa35e24):
+  if p in (ACTOR+0x59c,ACTOR+0x59a,ACTOR+0x32d,0xa35e24):
    value&=(1<<(8*n))-1;self.stores.append((p,n,value))
    if p==0xa35e24:self.trace.extend(('G',str(value)))
  def code(self,u,a,n,_):
@@ -50,6 +50,7 @@ class InfantryPositionEffectsE1Oracle(PresentationOracle):
   elif a==0x55a660:
    q=self.point(self.word(u.reg_read(UC_X86_REG_ESP)+4));high=self.word(u.reg_read(UC_X86_REG_ESP)+8)&255
    self.trace.extend(('B',*map(str,q),str(high)))
+  elif a==0x4cafe0:self.counts['active']+=1
  def run(self,f):
   u=self.u;u.mem_write(ARENA,bytes(SIZE));u.mem_write(ACTOR,bytes(0x600));u.mem_write(TYPE,bytes(0x600));u.mem_write(CELL,bytes(0x200))
   self.put(ACTOR,0x7a3540);self.put(ACTOR+0x5a8,TYPE);self.put(TYPE,0x7a3a78);self.put(TYPE+0x538,0)
@@ -58,15 +59,16 @@ class InfantryPositionEffectsE1Oracle(PresentationOracle):
   u.mem_write(ACTOR+0x77,b'\0');u.mem_write(ACTOR+0x32d,b'\0');u.mem_write(ACTOR+0x373,b'\0')
   u.mem_write(ACTOR+0x59a,bytes([f['state59a']]));u.mem_write(ACTOR+0x59c,bytes([f['state59c']]))
   self.put(CELL+0x140,0);u.mem_write(CELL+0x12c,b'\0');self.put(CELL+0x3c,0);self.put(CELL+0xe4,0)
-  for off in (0xf0,0xf8,0xfc,0x100,0x104):self.put(MAP+off,0)
+  shape=(56,3,19,50,44) if f['permission'] else (0,0,0,0,0)
+  for off,value in zip((0xf0,0xf8,0xfc,0x100,0x104),shape):self.put(MAP+off,value)
   self.put(MAP+0x138,SLOTS);self.put(0x832618,SLOTS)
   qx,qy=word16(f['x']),word16(f['y']);index=qy*512+qx
   if 0<=index<262144:self.put(SLOTS+index*4,CELL)
   self.put(0xa40958,1);self.put(0xa35e24,0x12345678);self.put(0xa6fa1c,0x12345678)
   self.trace=[];self.stores=[];self.active=True
-  try:self.checked_call(0x4c7220,[2],ACTOR,writes=[(ACTOR+0x59a,1),(ACTOR+0x59c,1),(0xa35e24,4),(0xa6fa1c,4)],inputs=[(TYPE,0x600),(CELL,0x200)])
+  try:self.checked_call(0x4c7220,[2],ACTOR,writes=[(ACTOR+0x59a,1),(ACTOR+0x59c,1),(ACTOR+0x32d,1),(0xa35e24,4),(0xa6fa1c,4)],inputs=[(TYPE,0x600),(CELL,0x200)])
   finally:self.active=False
-  expected=[(ACTOR+0x59c,1,0),(ACTOR+0x59a,1,0),(0xa35e24,4,0)]
+  expected=[(ACTOR+0x59c,1,0),(ACTOR+0x59a,1,0),(0xa35e24,4,0)]+([(ACTOR+0x32d,1,1)] if f['onMap'] and f['permission'] else [])
   if self.stores!=expected:raise AssertionError(('Infantry position-effects stores differ',self.stores))
   if u.mem_read(ACTOR+0x59a,1)!=b'\0' or u.mem_read(ACTOR+0x59c,1)!=b'\0':raise AssertionError('Infantry position-effects state clear differs')
-  return self.trace
+  self.trace.extend(('X',str(self.u.mem_read(ACTOR+0x32d,1)[0])));return self.trace

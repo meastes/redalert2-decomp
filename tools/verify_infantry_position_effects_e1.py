@@ -41,4 +41,4 @@ def verify(data):
    raise ValueError('Infantry position-effects vtable differs '+hex(off))
  return dict(ranges=ranges,resident_search=verify_resident(data),vtable=hashlib.sha256(p.get_data(vtable-0x400000,0x46c)).hexdigest(),
   associations={hex(o):hex(t) for o,t in associations},
-  scope='Complete base4C7220 argument2 ordinary-E1 path and entered base6C2B40 tail with initialized empty Cell kind-6 search. Footprint, mode2, Cell object/edge, bridge, permission-success, active-placement, visible-map, animation and special-map branches remain refused; alternate query, position child, map association and dirty effect remain supplied.')
+  scope='Complete base4C7220 argument2 ordinary-E1 path and entered base6C2B40 tail with initialized empty Cell kind-6 search. The first permission-success path bypasses active-placement and the tail permission-success path stores active32D=1. Footprint, mode2, Cell object/edge, bridge, active-placement early return, visible-map, animation and special-map branches remain refused; alternate query, position child, map association and dirty effect remain supplied.')

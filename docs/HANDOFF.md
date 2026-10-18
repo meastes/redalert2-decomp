@@ -1,25 +1,30 @@
 # Handoff — original Boot Camp recovery
 
-## Actual Boot Camp update-position preview — 2026-10-18 UTC
+## Boot Camp permission-success update-position continuation — 2026-10-18 UTC
 
-The complete bounded500AA0 ->4C7220 composition now has a discarded preview
-over the actual player GI, selected mutable Cell target, current/target Cell
-identities, initialized resident lists, live mission and actual Day1 map
-permission. Read
-[BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md).
+Complete bounded500AA0 ->4C7220 ->6C2B40 now includes the actual permission-
+success continuation. Exact inspection and80-call fresh child/joined proofs show
+that a true first55A660 result bypasses vtable+468, while the tail's true55A660
+result stores actor byte32D=1 before the two map associations and dirty call.
+Read [BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md),
+[INFANTRY_POSITION_EFFECTS_E1_1006.md](INFANTRY_POSITION_EFFECTS_E1_1006.md) and
+[INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md).
 
-At start `(57,89)` targeting `(59,89)`, the preview reaches11 live mission
-queries,3 parent Cell lookups,3 resident searches/2 GI kind+Next pairs and the
-actual permission helper. The Cell is permitted, so it stops at the bounded
-child's explicit permission-success refusal; position child/map associations/
-dirty are not entered. Supplied state-changing children use discarded local
-records. Normal/sanitizer owner checks prove Walk, mission and visibility state
-unchanged, including nonplayer refusal. This is native integration evidence;
-no fresh original execution was needed. The application rebuild, all110 CTests
-and fresh106-tick host-display SDL regression pass; receipt is
-`private/boot-camp-20261018/update-position-preview-sdl-a1/`. Next recover the entered permission-
-success continuation before runtime Cell-crossing/arrival scheduling. Runtime/
-SDL Objective1 remain unchanged. No workers, Windows actions or runtime reads.
+At start `(57,89)` targeting `(59,89)`, the discarded actual-owner preview now
+completes with11 mission queries,3 resident searches,2 permission calls, the
+position child,2 map associations, dirty call and local active32D store. Normal/
+sanitizer owner checks prove Walk, mission and visibility owners unchanged.
+Canonical private receipts are `position-effects-e1-fresh-a7` with expectation
+SHA256 `e76b65abe865e3889f83aabfda9ef0ea8ad73e84004420be091c0902641996d0`
+and `update-position-effects-e1-fresh-a4` with
+`0ebb79545796ddcb8700b3601f9a3bb42e1633436285e8552f9fbb92f28185fd`;
+normal/sanitizer/uncached replays pass. Production scheduling and SDL Objective1
+remain unchanged pending recovery or explicit ownership of the remaining
+state-changing children and a Cell-crossing schedule. The full rebuild, all110
+CTests, normal/sanitizer owner checks and fresh106-tick host-display SDL
+regression pass; the SDL receipt is
+`private/boot-camp-20261018/position-continuation-sdl-a1/` and retains
+`objectives_enabled: false`. No workers, Windows actions or runtime reads.
 
 ## Boot Camp Cell resident-search ownership — 2026-10-18 UTC
 

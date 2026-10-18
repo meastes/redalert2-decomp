@@ -3,16 +3,18 @@
 [Boot Camp update-position preview](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md)
 composes the bounded complete parent/child through actual GI, target/current
 Cells, resident lists, mission and map permission in a discarded owner preview.
-The actual interior Cell enters the still-unrecovered permission-success branch,
-so the preview commits nothing and runtime remains unchanged. That continuation
-is now the next binary-recovery boundary.
+The recovered permission-success path bypasses the first active-placement
+predicate, enters the existing tail, stores local actor byte32D, then reaches
+the position/map/dirty boundaries. The preview commits nothing and runtime
+remains unchanged pending the production Cell-crossing schedule and remaining
+state-changing child ownership.
 
 [Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
 binds the recovered initialized kind-6 search to actual mutable Cell heads and
 actual GI `kind/Next` records. It refuses foreign identities and is exposed as a
 focused owner seam. The three affected complete proofs now use initialized-one
-state with explicit empty heads. Complete update-position/effects still needs an
-explicit Boot Camp GI/Cell composition before any runtime scheduling.
+state with explicit empty heads. The discarded complete update-position/effects
+composition now uses that owner; production scheduling remains separate.
 
 [Scenario-loop Cell kind-6 resident search](CELL_RESIDENT_KIND6_1006.md) pins
 both direct game-loop setter callers, translates the selected initialized-one
@@ -24,13 +26,14 @@ replaces the walking host's copied coordinate target with the selected actual
 mutable-map `MapCellInput`. Target identity and center/floor coordinates now
 share that stable owner, with focused normal/sanitizer and SDL acceptance. The
 bounded Infantry update-position/effects composition remains unscheduled pending
-the explicit complete-chain composition over these actual owners.
+the remaining state-changing child ownership and Cell-crossing schedule.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 compose the complete bounded base500AA0 path with complete base4C7220 and its
 entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter
 requires shared actor field identities and remains SDL-free/unscheduled pending
-composition over real Day1 actor/Cell and supplied-service ownership.
+the remaining supplied-service ownership and production schedule. Its discarded
+Boot Camp owner composition is recorded above.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete

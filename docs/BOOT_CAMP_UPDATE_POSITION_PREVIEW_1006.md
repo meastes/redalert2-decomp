@@ -18,7 +18,7 @@ The preview requires an actual player-GI Cell order. It binds:
 - all eleven mission calls to the actual GI mission record;
 - parent and child on-map fields to the one actual GI byte;
 - target-kind 11 only after validating the actual Cell owner; and
-- the child permission call to recovered `mapCellPermitted` with the actual
+- both child permission calls to recovered `mapCellPermitted` with the actual
   Day 1 permission shape and Cell table.
 
 The coordinate target, current Cell and target Cell remain distinct identities.
@@ -26,8 +26,8 @@ The preview supplies stable local ownership for alternate target, locomotor,
 bridge/type/footprint/effect flags and the two cleared state bytes. Kind-2 and
 kind-1 searches, Cell `+EC`, alternate query, Cell `+12C`/object fields,
 position child, map associations, dirty effect and the state-changing sight
-children remain named supplied boundaries. They are observed with counters and
-cannot mutate the live world.
+children remain named supplied boundaries. They operate only on the discarded
+local preview or are observed with counters and cannot mutate the live world.
 
 ## Actual Day 1 result
 
@@ -44,17 +44,19 @@ the preview observes:
 - one supplied locomotor-owner predicate;
 - one call to each discarded sight boundary;
 - one supplied alternate query, two actual coordinate-to-Cell-point queries,
-  one actual effect Cell binding and one scratch store; and
-- one actual permission query.
+  three actual effect Cell bindings and one scratch store;
+- two actual permission queries; and
+- one supplied position child, two supplied map associations, one supplied dirty
+  call and the discarded local actor-byte `+32D = 1` store.
 
-The actual Day 1 Cell is permitted. The recovered bounded child therefore stops
-at its explicit `Infantry E1 permitted-position branch unsupported` guard. The
-later position child, two map associations and dirty effect are not entered.
-This is new integration evidence that the permission-false tail proved in the
-isolated fixture is not the ordinary interior-Cell production branch.
+The actual Day 1 Cell is permitted. Exact binary inspection and fresh original
+differential tests establish that the first successful permission result bypasses
+the vtable `+468` active-placement predicate and joins `4C792B`. The entered
+`6C2B40` tail calls permission again; success stores actor byte `+32D = 1`, then
+continues through the position child, two map associations and dirty effect.
+The preview reaches that complete bounded continuation on the actual owners.
 
-The preview catches only that exact refusal after all service and identity
-guards pass. Its mutable state bytes and scratch belong to the discarded local
+Its mutable state bytes, active byte and scratch belong to the discarded local
 record. Normal and sanitizer owner checks verify that Walk state, mission state,
 visibility state, Cells, target and time are unchanged. A nonplayer request
 refuses before any preview work.
@@ -63,21 +65,27 @@ The full application rebuild and all 110 CTests pass. The focused owner check
 passes under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/update-position-preview-sdl-a1/`. Its report retains
+`private/boot-camp-20261018/position-continuation-sdl-a1/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
-## Limits and next recovery
+## Exact evidence, limits and next recovery
 
-This is local native integration evidence, not a fresh original execution and
-not independent acceptance. It reuses the separately verified complete parent,
-child, resident and permission kernels. The supplied service values are
-explicit and no result is committed.
+The child and joined fixtures each execute 80 fresh complete original calls: the
+retained 64-case corpus plus 16 actual-map permission-success cases around Day 1
+Cells `(57..60,89..92)`. Canonical receipts are
+`private/boot-camp-20261018/position-effects-e1-fresh-a7/` and
+`private/boot-camp-20261018/update-position-effects-e1-fresh-a4/`. Their
+expectation SHA256 values are respectively
+`e76b65abe865e3889f83aabfda9ef0ea8ad73e84004420be091c0902641996d0` and
+`0ebb79545796ddcb8700b3601f9a3bb42e1633436285e8552f9fbb92f28185fd`.
+Normal, sanitizer and uncached replays pass for both. The actual-owner preview is
+local native integration evidence; no result is committed and its supplied
+service values remain explicit.
 
-Recover the entered permission-success continuation in complete base `4C7220`
-before attempting production Cell-crossing or arrival scheduling. That recovery
-must preserve the current actual owner associations and determine which later
-position, map and dirty effects are reached. Runtime walking, SDL Objective 1
-and existing sight scheduling remain unchanged.
+Production Cell-crossing or arrival scheduling still requires ownership or an
+explicit bounded policy for the position child, map associations, dirty effect
+and state-changing sight children, plus evidence for the calling schedule.
+Runtime walking, SDL Objective 1 and existing sight scheduling remain unchanged.
 
 ## Reproduce
 
