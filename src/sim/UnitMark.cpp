@@ -6,7 +6,7 @@ namespace {
 template<class F>const F& require(const F& f){
     if(!f)throw std::invalid_argument("Reached missing Unit Mark service");return f;
 }
-void redraw(UnitMarkState& a,const UnitMarkServices& s,const UnitMarkStore& store,
+void redraw(FootMarkView a,const UnitMarkServices& s,const UnitMarkStore& store,
             const UnitMarkRedraw& entered) {
     if(entered)entered();
     if(a.needsRedraw)return;
@@ -14,7 +14,7 @@ void redraw(UnitMarkState& a,const UnitMarkServices& s,const UnitMarkStore& stor
     require(s.redrawMap)();
 }
 }
-bool markUnitObject(UnitMarkState& a,int mode,const UnitMarkServices& s,
+bool markFootObject(FootMarkView a,int mode,const UnitMarkServices& s,
                     const UnitMarkStore& store,const UnitMarkRedraw& entered) {
     if(a.limbo)return false;
     if(mode==2) {
@@ -31,21 +31,33 @@ bool markUnitObject(UnitMarkState& a,int mode,const UnitMarkServices& s,
     if(mode==0&&a.onMap){a.onMap=0;if(store)store(0x74,0);return true;}
     return false;
 }
-bool markUnitTechno(UnitMarkState& a,int mode,const UnitMarkServices& s,
+bool markFootTechno(FootMarkView a,int mode,const UnitMarkServices& s,
                     const UnitMarkStore& store,const UnitMarkRedraw& entered) {
-    if(!markUnitObject(a,mode,s,store,entered))return false;
+    if(!markFootObject(a,mode,s,store,entered))return false;
     if(a.special)require(s.specialEvent)(13);
     return true;
 }
-bool markUnitFoot(UnitMarkState& a,int mode,const UnitMarkServices& s,
+bool markFoot(FootMarkView a,int mode,const UnitMarkServices& s,
                   const UnitMarkStore& store,const UnitMarkRedraw& entered) {
     if(mode==2)return true;
-    if(!markUnitTechno(a,mode,s,store,entered))return false;
+    if(!markFootTechno(a,mode,s,store,entered))return false;
     if(require(s.layer)()==2) {
         const auto point=require(s.coordinates)();
         if(mode==0)require(s.remove)(point);
         else if(mode==1||mode==3)require(s.insert)(point);
     }
     return true;
+}
+bool markUnitObject(UnitMarkState& a,int mode,const UnitMarkServices& s,
+    const UnitMarkStore& store,const UnitMarkRedraw& entered){
+    return markFootObject({a.onMap,a.needsRedraw,a.limbo,a.special},mode,s,store,entered);
+}
+bool markUnitTechno(UnitMarkState& a,int mode,const UnitMarkServices& s,
+    const UnitMarkStore& store,const UnitMarkRedraw& entered){
+    return markFootTechno({a.onMap,a.needsRedraw,a.limbo,a.special},mode,s,store,entered);
+}
+bool markUnitFoot(UnitMarkState& a,int mode,const UnitMarkServices& s,
+    const UnitMarkStore& store,const UnitMarkRedraw& entered){
+    return markFoot({a.onMap,a.needsRedraw,a.limbo,a.special},mode,s,store,entered);
 }
 }

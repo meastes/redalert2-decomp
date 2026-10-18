@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Infantry production membership](INFANTRY_MEMBERSHIP_1006.md) now binds actual
+Mark/Next/Walk/map/Cell owners. The original Cell parents skip Infantry occupation,
+so Walk head claims remain separate. Complete Walk Process/admission/speed on
+these owners, real E1 inputs, animation/drawing and SDL walking remain unjoined.
+This internal checkpoint does not advance the static preview or its objectives.
+
 The approved next player capability is Day 1 through its first movement
 objective, followed by the successive lessons through Day 1 and Day 2. The full
 readable base RA2 and later YR reconstruction remains incomplete. This priority

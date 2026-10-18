@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Infantry membership](INFANTRY_MEMBERSHIP_1006.md) follows actual base Infantry/
+type/Walk dispatch, separate50A000 foundation and Cell473C7A/473D8E kind15
+occupation bypasses. Shared tank geometry does not establish Infantry effects;
+complete unchanged base roots verify the split. Existing authored kernels are
+reused; no public/header/generated/lifted code, table, dependency or application
+executable read is incorporated.
+
 [Production Walk fields and Infantry Mark](WALK_PRODUCTION_MAP_1006.md) use the
 existing authored map/movement kernels and exact base4C2E60/6C2550/5D4160 with
 independently checked509800 kind15,506950 type and71FAA0 Walk-layer dispatch.

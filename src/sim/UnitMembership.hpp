@@ -12,6 +12,7 @@ struct UnitMembershipActor {
     Coord position;
     int next=-1;
     std::uint8_t alternate=0,eligible=1,typeMapFlag=1;
+    int kind=1;
 };
 struct UnitMembershipCell {TerrainCellPoint point;int head=-1,alternateHead=-1;};
 // Logical selected stores: actor ids, Cell ids +100, foundation globals 200.
@@ -45,10 +46,5 @@ public:
     void cellRemove(int actor,int cell);
     void mapInsert(int actor,TerrainCellPoint);
     void mapRemove(int actor,TerrainCellPoint);
-private:
-    void mapChange(int,TerrainCellPoint,bool);
-    void occupation(int,bool);
-    void write(int,int,std::uint32_t) const;
-    void event(char,int=0,int=0) const;
 };
 }
