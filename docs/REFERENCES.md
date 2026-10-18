@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Walk interface commands](WALK_COMMANDS_1006.md) follow independently inspected
+base71E020/71E110/71E1A0 and actual Infantry6D8E80/6D6DF0/6D6E00/508750 children.
+Actual6A29B0/77F110 bridge projection is verified on the supplied base executable;
+Drive command guards and public/YR names are not substituted for Walk behavior.
+Existing authored kernels/private data are reused. No upstream/header/generated/
+lifted code, extracted data, dependency or application runtime read is added.
+
 [Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) follow exact base508980,
 4C9B10, actual type/House/promotion0 and77F110 instructions. Base RTTI/dispatch
 identifies InfantryType kind16 and country128 independently of public/YR names.

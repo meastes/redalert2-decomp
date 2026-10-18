@@ -1,5 +1,47 @@
 # Handoff — original Boot Camp recovery
 
+## Walk interface commands joined to queued Process — 2026-10-18 UTC
+
+`moveWalkTo`, Stop and immediate-head commands now borrow the existing Walk
+state; arrival shares the Stop body. Actual Infantry guards/reset and bridge
+projection preserve raw bytes, committed heads, late Z, wrapping and ordered
+stores. **370 sequences /942 complete command roots** and **251 sequences /
+10,040 complete Process roots +451 command roots +three initializers** match.
+**Boot Camp remains static; ordinary Infantry/Foot destination commands,
+production GI walking and objective transitions are not delivered.**
+
+Read [WALK_COMMANDS_1006.md](WALK_COMMANDS_1006.md) for exact addresses, commands,
+evidence, supplied boundaries and costs. Canonical original-only receipts are
+`private/infantry-walk-20261018/commands-fresh-a2/` and
+`command-process-fresh-a1/`; their `report.json` files remain immutable.
+`commands-replay-*-a2.json` and `command-process-replay-*-a1.json` pass normal,
+sanitizer and uncached native replay with370/251 hits, zero misses and zero
+original execution. Rebuilt old normal/sanitizer `queued-replay-*-a5.json`,
+`walk-admission-replay-*-a4.json`, `walk-speed-replay-*-a3.json`,
+`arrival-replay-*-a6.json` and `movement-replay-*-a7.json` retain all prior outputs.
+38 focused Python tests and nine CTests per build pass. Local verification is
+not independent acceptance; no new broad closure/SDL run is claimed.
+
+The join issues251 actual Move_To and200 Stops before/between full Process calls,
+with actual admission/speed/head/occupation/interpolation/arrival. Route, initial
+records/scale and parity map/floor/Mark/notification/destination/Process reset
+remain supplied. Standalone reset executes actual508750; its animation4DC stays
+supplied. Other admission/head/effect/route refusals remain. No application default,
+new runtime read, second movement algorithm or new cache framework.
+
+Original joined generation25.250s; normal/sanitizer/uncached replay0.484s/1.550s/
+2.514s. Standalone timing, old replays, build/check and unavailable costs are in
+the note/private `commands-validation.json`. There were no failed comparisons.
+The preserved first standalone proof was genuinely regenerated after correcting
+its comparator scope description; original streams remain identical. Native-only
+sharing changes reused all eligible prior originals without relabeling receipts.
+
+Next join ordinary E1 Infantry501CE0/Foot4C8030 destination/target/reference/timer
+behavior, production mutable actor/type/map owners, then animation/drawing and
+actual SDL walking. Genuine discovery/actions still precede first-objective
+success. Full-game goal stays active; base RA2/YR remain incomplete. Only Apple
+Silicon macOS is tested. Earlier next steps retain their checkpoint scopes.
+
 ## Original Infantry speed joined to queued Walk — 2026-10-18 UTC
 
 `infantrySpeed` now preserves actual House/country, repeated type/base/promotion0,

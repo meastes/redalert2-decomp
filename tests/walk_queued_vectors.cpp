@@ -2,6 +2,7 @@
 #include "sim/WalkHead.hpp"
 #include "sim/InfantryAdmission.hpp"
 #include "sim/InfantrySpeed.hpp"
+#include "sim/WalkCommands.hpp"
 #include "sim/BorrowedUnitAdmission.hpp"
 #include "assets/InfantrySubcellData.hpp"
 #include "assets/MovementData.hpp"
@@ -59,7 +60,8 @@ void guards(){
 }
 int main(int argc,char** argv){try{
     if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}
-    const bool speedMode=argc==6&&std::string(argv[5])=="--speed";
+    const bool commandMode=argc==6&&std::string(argv[5])=="--commands";
+    const bool speedMode=commandMode||(argc==6&&std::string(argv[5])=="--speed");
     const bool admissionMode=speedMode||(argc==6&&std::string(argv[5])=="--admission");
     if(argc!=5&&!admissionMode)throw std::invalid_argument("Queued Walk requires render/raster/direction/subcell data [--admission|--speed]");
     const auto render=readRenderData(readFile(argv[1]),PatchedEngineSha);
@@ -83,7 +85,9 @@ int main(int argc,char** argv){try{
             if(speedOptions[0]>UINT32_MAX)throw std::invalid_argument("Country speed float bits");
             for(std::size_t i=4;i<8;++i)if(speedOptions[i]>255)throw std::invalid_argument("Infantry speed flag");
         }
-        std::string extra;if(cmd!=(speedMode?'V':admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
+        int stopAt=-1;
+        if(commandMode&&(!(in>>stopAt)||stopAt<-1||stopAt>=v[7]))throw std::invalid_argument("Queued Walk Stop tick");
+        std::string extra;if(cmd!=(commandMode?'W':speedMode?'V':admissionMode?'A':'Q')||in>>extra)throw std::invalid_argument("Queued Walk command");
         if(admissionMode){
             for(auto i:{0,1})if(options[std::size_t(i)]<0||options[std::size_t(i)]>255)throw std::invalid_argument("Admission flag");
             if(options[2]<0||options[2]>8||options[3]<INT32_MIN||options[3]>INT32_MAX||options[4]<0||options[4]>UINT32_MAX)
@@ -183,8 +187,21 @@ int main(int argc,char** argv){try{
         services.currentCell=[&](Coord p)->WalkMovementCell&{return lookup(p).movement;};
         services.dirty=[&](WalkMovementCell& c){event("Dirt",&c==&cells[0].movement?0:1);};
         arrival.services.notify=[](int k){event('J',k);};arrival.services.destination=[](int a,int b){event('G',a,b);};arrival.services.resetMovement=[](){event('X');};
+        std::uint8_t disabled204=0,disabled205=0,resetFlag=0;double projectionScale=1;
+        WalkCommandServices commands;commands.trace=services.trace;
+        commands.cellFlags=[&](Coord p){event('B',p.x,p.y,p.z);return cells[std::size_t(identity(p))].movement.flags;};
+        commands.projectionScale=[&]()->const double&{return projectionScale;};
+        commands.resetMovement=[&]{event('X',0,0,0);resetInfantryWalkMovement(resetFlag,[](int k,int a,int b){event('N',k,a,b);},services.trace);};
         const auto mode=std::array{FE_TONEAREST,FE_UPWARD,FE_DOWNWARD,FE_TOWARDZERO}[sequence++%4];std::fesetround(mode);
+        if(commandMode){
+            // This mode supplies a route as before but issues an actual Walk
+            // interface command instead of seeding the final destination/byte.
+            w.destination={};w.moving34=0;
+            moveWalkTo(w,{frozen,disabled204,disabled205},{int(v[3]),int(v[4]),int(v[5])},commands);
+            event('R',0,0,0);
+        }
         for(int tick=0;tick<v[7];++tick){
+            if(commandMode&&tick==stopAt){stopWalkMovement(w,commands);event('R',1,0,0);}
             lookups=0;const auto result=processQueuedWalk(w,{ground,body,frozen,percentage,a1,a2},n,services,arrival,q,tick);
             if(std::fegetround()!=mode)throw std::logic_error("Queued Walk leaked host FP mode");
             event('R',int(result),'P',ground.position.x,ground.position.y,ground.position.z,w.destination.x,w.destination.y,w.destination.z,w.head.x,w.head.y,w.head.z,

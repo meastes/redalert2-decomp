@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Walk interface commands](WALK_COMMANDS_1006.md) use the existing Walk state and
+share Stop with arrival. A separate queued diagnostic issues actual Move_To/Stop
+before full Process on the same actors/Cells and actual admission/speed/head.
+Infantry/Foot destination, production ownership/drawing and SDL walking remain
+next; no second simulation or application default is introduced.
+
 [Infantry speed and queued Walk](INFANTRY_SPEED_1006.md) now borrow live actor
 percentage/type/House fields through the same admission/head/movement kernel.
 The readable speed policy preserves original staged conversions and promotion0;
