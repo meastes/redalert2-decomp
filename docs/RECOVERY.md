@@ -1,5 +1,8 @@
 # Recovery evidence — base RA2
 
+[Joined Walk update-position proof](WALK_UPDATE_POSITION_JOIN_1006.md).
+Forty-eight complete original Walk-to-500AA0 roots now execute the full bounded position/sight chain in one guest and match native callback composition. Post-child diagnostic mutations verify late7D/76/7A read prefixes and skipped Mark1. Original instructions are unchanged; named leaves and initialization remain supplied. Normal/sanitizer/uncached replays pass.
+
 [Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
 pins complete base71E220 and exact dispatch71F196: argument2 through Infantry
 vtable+174 to500AA0 after Mark0/head transfer and before live +7D/+76/+7A reads.
