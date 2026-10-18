@@ -119,6 +119,62 @@ void preparationEncounter(const GameAssets& assets,int stagingTicks=0){
         <<", mover entered vacated Cell, independent later commands and warm drawing PASS"
         <<" (native integration; no distinct-original interaction or SDL proof)\n";
 }
+void crushableApproach(const GameAssets& assets){
+    auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);auto& w=rt->world();
+    Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(0).state.movement.actor.position);
+    rt->select(0);auto order=rt->move(87,101);
+    require(order&&order->status==OwnedUnitMoveStatus::accepted&&order->ticks==0,"Crushable approach staging refused or predicted ticks");
+    for(int n=0;n<128&&rt->moving(0);++n)rt->step();
+    require(!rt->moving(0)&&w.actor(0).state.movement.actor.position.x/256==87,"Crushable approach staging failed");
+    const auto& map=*w.context().map;const auto* neighbor=map.table[103*512+85];
+    require(neighbor,"Missing original Crushable neighbor");const auto* attributes=map.find(*neighbor);
+    require(attributes&&attributes->overlay>=0&&std::size_t(attributes->overlay)<map.resident.overlays.size()&&
+        map.resident.overlays[attributes->overlay].flag1FD,"Original approach neighbor is not Crushable");
+    const auto other=w.actor(1);const auto resident=other.state.movement.actor.position;
+    const auto otherQueue=other.state.route;const auto otherDestination=other.state.destination;const auto otherCommands=other.commands;
+    const auto otherTurret=other.turret.desired;
+    order=rt->move(86,102);
+    require(order&&order->status==OwnedUnitMoveStatus::accepted&&order->ticks==0,"Crushable approach command refused or predicted ticks");
+    draw(view,*rt);const auto before=owned_check::snapshot(w);const auto pixels=view.pixels;const int start=rt->tick();
+    int previewPositive=0,previewTicks=0;
+    const auto preview=w.preview([&](OwnedUnitWorld& copy){
+        auto calls=OwnedTerrainRuntime::calls(copy);
+        calls[0].driveStore=[&](int off,int value){if(off==0x64&&value==1)++previewPositive;};
+        OwnedUnitSchedule schedule(copy,assets.driveData->stopScale);
+        while(copy.actor(0).state.destination!=Coord{}&&previewTicks<128)
+            schedule.step(start+(++previewTicks),{{assets.speed,assets.speed},{0,0}},calls);
+        return copy.actor(0).state.destination==Coord{}&&previewPositive==1;
+    });
+    require(preview.status==OwnedUnitPreviewStatus::accepted&&previewPositive==1,"Discarded approach did not execute positive curve64");
+    bool fault=false;
+    try{w.preview([&](OwnedUnitWorld& copy){
+        auto calls=OwnedTerrainRuntime::calls(copy);
+        calls[0].driveStore=[](int off,int value){if(off==0x64&&value==1)throw std::runtime_error("curve64 observer fault");};
+        OwnedUnitSchedule schedule(copy,assets.driveData->stopScale);
+        for(int n=1;n<=128;++n)schedule.step(start+n,{{assets.speed,assets.speed},{0,0}},calls);
+        return false;
+    });}catch(const std::runtime_error& e){fault=std::string(e.what())=="curve64 observer fault";}
+    require(fault&&owned_check::snapshot(w)==before&&view.pixels==pixels&&rt->tick()==start,
+        "Discarded curve64 preview hid a fault or changed selected source state/time/warm pixels");
+    draw(view,*rt);require(view.pixels==pixels,"Discarded curve64 preview changed later warm drawing");
+    int positive=0;auto calls=OwnedTerrainRuntime::calls(w);
+    calls[0].driveStore=[&](int off,int value){if(off==0x64&&value==1)++positive;};
+    for(int n=0;n<128&&rt->moving(0);++n){rt->step(calls);if(n%8==0)draw(view,*rt);}
+    require(positive==1&&!rt->moving(0)&&rt->tick()-start==previewTicks&&
+        w.actor(0).state.movement.actor.position==Coord{86*256+128,102*256+128,416}&&!w.movementTarget(0),
+        "Positive curve64 approach did not arrive exactly and clear its target");
+    require(w.actor(1).state.movement.actor.position==resident&&w.actor(1).state.route==otherQueue&&
+        w.actor(1).state.destination==otherDestination&&w.actor(1).commands==otherCommands&&w.actor(1).turret.desired==otherTurret,
+        "Positive curve64 approach changed the other actor's pose/orders/turret");
+    draw(view,*rt);const auto refused=owned_check::snapshot(w);const auto warm=view.pixels;const int tick=rt->tick();
+    order=rt->move(85,103);
+    require(order&&order->status!=OwnedUnitMoveStatus::accepted&&owned_check::snapshot(w)==refused&&rt->tick()==tick,
+        "Approach enabled overlay traversal or mutated refused command state");
+    bool strict=false;try{(void)w.context().services.wordCell(85,103);}catch(const UnsupportedGroundRoute&){strict=true;}
+    draw(view,*rt);require(strict&&view.pixels==warm,"Approach widened strict traversal or changed refused warm drawing");
+    std::cout<<"Crushable approach: one curve64=1, exact86,102 arrival in "<<previewTicks
+        <<" ticks, independent actor1, discarded clone/fault isolation, warm drawing and overlay traversal refusal PASS (native integration)\n";
+}
 void neighborGuards(const GameAssets& assets){
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);auto& w=rt->world();
     auto& context=w.context();auto& map=*context.map;const auto& svc=context.services;
@@ -127,7 +183,7 @@ void neighborGuards(const GameAssets& assets){
     require(cell.overlay==27&&map.resident.overlays.size()>27&&!map.resident.overlays[27].flag1FD,"Changed source overlay fixture");
     const auto before=owned_check::snapshot(w);
     require(bool(svc.ordinaryNeighbor),"Terrain has no distinct preparation-neighbor binding");
-    svc.ordinaryNeighbor(91,106);
+    require(svc.ordinaryNeighbor(91,106)==0,"Noncrushable neighbor returned a positive byte");
     require(owned_check::snapshot(w)==before,"Ordinary neighbor query mutated the live world");
     bool refused=false;
     try{(void)svc.wordCell(91,106);}catch(const UnsupportedGroundRoute& e){
@@ -139,10 +195,16 @@ void neighborGuards(const GameAssets& assets){
     const int original=cell.overlay;int crushable=-1;
     for(std::size_t i=0;i<map.resident.overlays.size();++i)if(map.resident.overlays[i].flag1FD){crushable=int(i);break;}
     require(crushable>=0,"No crushable guard fixture");
-    for(int overlay:{crushable,int(map.resident.overlays.size()),-2}){
+    cell.overlay=crushable;
+    require(svc.ordinaryNeighbor(91,106)==map.resident.overlays[crushable].flag1FD,
+        "Crushable neighbor did not return the actual overlay byte");
+    auto copy=w.clone();cell.overlay=original;
+    require(svc.ordinaryNeighbor(91,106)==0&&copy->context().services.ordinaryNeighbor(91,106)!=0,
+        "Cloned neighbor callback retained the source map/overlay association");
+    for(int overlay:{int(map.resident.overlays.size()),-2}){
         cell.overlay=overlay;refused=false;
         try{svc.ordinaryNeighbor(91,106);}catch(const UnsupportedGroundRoute&){refused=true;}
-        require(refused,"Preparation neighbor accepted crushable or invalid overlay");
+        require(refused,"Preparation neighbor accepted an invalid overlay");
     }
     cell.overlay=original;
     for(int kind=0;kind<3;++kind){
@@ -153,13 +215,14 @@ void neighborGuards(const GameAssets& assets){
         require(refused,"Preparation neighbor widened tube/bridge/ramp domain");
     }
     require(owned_check::snapshot(w)==before,"Neighbor guard diagnostics retained setup or gameplay effects");
-    std::cout<<"Preparation neighbor: noncrushable look-ahead only, unchanged strict traversal and crushable/invalid/tube/bridge/ramp refusals PASS\n";
+    std::cout<<"Preparation neighbor: actual Crushable byte and clone-local binding, unchanged strict traversal and invalid/tube/bridge/ramp refusals PASS\n";
 }
 }
 int main(int argc,char** argv){try{
     if(argc!=2)return 2;
     GameAssets assets(argv[1],"mp03t4.map");prepareTerrainAssets(assets);prepareStaticScenery(assets);
     neighborGuards(assets);
+    crushableApproach(assets);
     preparationEncounter(assets);
     preparationEncounter(assets,200);
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);

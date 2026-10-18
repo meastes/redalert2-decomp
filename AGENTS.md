@@ -77,7 +77,8 @@ adopts ordinary Scatter/Advance0/2/6/7; the optional factory argument remains
 guarded and the ordinary smoke keeps its prior profile. See HANDOFF and
 `OWNED_SCATTER_SDL_1006.md` for current receipts, supplied boundaries and limits.
 The former200-tick terrain refusal is fixed by separate noncrushable neighbor
-validation; positive Crushable and traversal exclusions remain. See
+validation. Positive Crushable now joins the result-bearing Process/overlay-free
+continuation and ordinary SDL approach; overlay traversal exclusions remain. See
 `PREPARATION_NEIGHBOR_1006.md`. This is not general completion.
 
 - Integrate one complete interaction against the actual mutable unit/map owners
@@ -119,6 +120,8 @@ validation; positive Crushable and traversal exclusions remain. See
 - The200-tick control now retains the actual92,105 selection and arrival. Its
   preparation look-ahead91,106 has noncrushable overlay27; ordinary-neighbor
   validation is separate from strict traversal. Preserve the wrapped query/order
-  and entered crushable/invalid/missing/tube/bridge/ramp guards. Next join positive
-  Crushable/curve64 and its affected caller continuation with original evidence.
+  and entered invalid/missing/tube/bridge/ramp guards. Positive Crushable/curve64
+  has165 complete actor0 roots,120 actual crossing bypasses and ordinary SDL
+  acceptance. Candidate-crush/overlay admission, traversal and effects remain
+  unjoined; recover those actual children before permitting overlay entry.
   Do not redirect destinations or claim general arrival from these scenarios.

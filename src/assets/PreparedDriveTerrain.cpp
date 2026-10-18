@@ -6,7 +6,7 @@
 namespace ra2 {
 PreparedDriveTerrain::PreparedDriveTerrain(MapFloorHeightState& floor,int height,MapFloorHeightWorld world,
     const std::function<void(const MapCellInput&)>& check,const Query& query,
-    const std::function<void(const MapCellInput&)>& ordinaryNeighborCheck)
+    const std::function<std::uint8_t(const MapCellInput&)>& ordinaryNeighborCheck)
     :floor_(floor),height_(height),world_(world),check_(check),ordinaryNeighborCheck_(ordinaryNeighborCheck),query_(query){
     if(!world_.fallback||world_.cells.size()!=262144)
         throw std::invalid_argument("Prepared Drive requires the complete shared Cell table and fallback");
@@ -24,12 +24,13 @@ const MapCellInput& PreparedDriveTerrain::coordinate(Coord p) const{
 const MapCellInput& PreparedDriveTerrain::word(std::int16_t x,std::int16_t y,bool neighbor) const{
     if(query_)query_('W',{x,y,0});
     const auto& c=mapAttributeCell({x,y},{world_.cells,world_.fallback,{},world_.fallbackStore});
-    const auto& check=neighbor&&ordinaryNeighborCheck_?ordinaryNeighborCheck_:check_;
-    if(check)check(c);
+    if(!neighbor&&check_)check_(c);
     return c;
 }
 GroundDriveProcessServices PreparedDriveTerrain::bind(GroundDriveProcessServices s) const{
-    if(ordinaryNeighborCheck_)s.ordinaryNeighbor=[this](std::int16_t x,std::int16_t y){(void)word(x,y,true);};
+    if(ordinaryNeighborCheck_)s.ordinaryNeighbor=[this](std::int16_t x,std::int16_t y){
+        return ordinaryNeighborCheck_(word(x,y,true));
+    };
     s.cell=[this](Coord p){return record(coordinate(p));};
     s.wordCell=[this](std::int16_t x,std::int16_t y){return record(word(x,y));};
     s.liveCell=[this](const void* identity){

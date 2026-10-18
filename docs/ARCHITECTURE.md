@@ -3,8 +3,10 @@
 [Ordinary preparation neighbors](PREPARATION_NEIGHBOR_1006.md) now distinguish
 look-ahead validation from traversed Cell validation on the same actual map.
 Noncrushable overlays beyond the destination no longer refuse the200-tick SDL
-encounter. The single Process kernel/lookup order stays; positive Crushable and
-all traversal exclusions remain guarded. No new runtime data reads or owners.
+encounter. Positive Crushable now selects the first direction/curve64=1 through
+the same result-bearing kernel, with full original Process/crossing evidence and
+an ordinary SDL approach on the unchanged map. Legacy void facades retain their
+positive refusal; all overlay traversal exclusions remain. No new data reads/owners.
 
 [SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now adopts the existing
 ordinary Scatter/Advance6 profile in normal `--owned-demo` and reset. Actual

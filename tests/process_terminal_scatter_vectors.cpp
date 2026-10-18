@@ -212,6 +212,12 @@ int main(int argc,char** argv){try{
     const auto stock=stockRampGeometry(render,raster,data->directionsToTargets,geometry);
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char rootTag=take<char>(in);
+        int neighborOverlay=-1,neighborCrushable=0;
+        if(rootTag=='L'){
+            neighborOverlay=number(in,0,8);neighborCrushable=number(in,0,255);
+            rootTag=take<char>(in);
+            if(rootTag!='R')throw std::invalid_argument("Neighbor fixture requires preparation route input");
+        }
         const bool routeJoin=rootTag=='R';int closeEnough=0,routeCounter=0;
         std::array<int,24> suppliedRoute{};
         if(routeJoin){
@@ -430,6 +436,9 @@ int main(int argc,char** argv){try{
             effects.store=[&](char owner,int off,int,std::uint32_t n){event('v',owner=='a'?'A':'L',off,n,0);};
             GroundDriveProcessServices processServices;processServices.advance=services;
             processServices.cell=admit.cell;processServices.wordCell=admit.wordCell;
+            if(neighborOverlay>=0)processServices.ordinaryNeighbor=[&](std::int16_t x,std::int16_t y){
+                return std::uint8_t(cellId(word(x,y))==neighborOverlay?neighborCrushable:0);
+            };
             processServices.liveCell=[&](const void* c){return record(*static_cast<const MapCellInput*>(c));};
             processServices.center=[&](const GroundDriveCell& c){event('p','T',c.x,c.y,0);return mapCellCenterHeight(floor,floorHeight,*static_cast<const MapCellInput*>(c.identity));};
             processServices.markNext=[&](std::int16_t x,std::int16_t y){

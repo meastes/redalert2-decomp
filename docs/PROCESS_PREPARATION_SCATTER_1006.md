@@ -1,5 +1,11 @@
 # Positive-route preparation Scatter
 
+The later [positive neighbor join](PREPARATION_NEIGHBOR_1006.md) extends this
+focused fixture to165 complete roots, retaining the45 earlier streams. Its120
+new cases execute the actual Crushable branch and overlay-free Cell-crossing
+continuation. Production/native SDL acceptance is recorded there separately;
+the older integration gates below describe their checkpoints.
+
 Production binding and its native displacement/clone checks are now recorded in
 [OWNED_PREPARATION_RUNTIME_1006.md](OWNED_PREPARATION_RUNTIME_1006.md). The original
 proof below retains its actor0 scope. Its earlier unjoined production statements

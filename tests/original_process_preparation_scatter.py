@@ -7,18 +7,37 @@ from original_unit_scatter_world import *
 from original_cell_unit_scatter_world import RULES
 from verify_process_preparation_scatter import verify,RANGES,TABLES,EXTRA
 from unicorn.x86_const import *
+OVERLAY_TABLE,OVERLAY_TYPE=ARENA+0x3e800,ARENA+0x3ec00
 
 class ProcessPreparationScatterOracle(ProcessTerminalScatterOracle):
  ranges=RANGES;tables=TABLES;inspection_verify=staticmethod(verify)
  def prepare_join(self,c):
   super().prepare_join(c);self.put(RULES+0x1380,c['close_enough']);self.put(self.root_actor+0x53c,c['route_counter'])
   self.route_resident=None;self.route_scatter=None
+  if 'neighbor_overlay' in c:
+   cell,flag=c['neighbor_overlay'];self.put(CELLS[cell]+0x44,0)
+   self.put(0xa35dec,OVERLAY_TABLE);self.put(OVERLAY_TABLE,OVERLAY_TYPE)
+   self.u.mem_write(OVERLAY_TYPE+0x1fd,bytes([flag]))
+ def checked_call(self,root,args=(),ecx=0,edx=0,**kw):
+  if root==0x4a05f0 and 'neighbor_overlay' in self.c:
+   kw['inputs']=[*kw['inputs'],(0xa35dec,4)]
+  return super().checked_call(root,args,ecx,edx,**kw)
  def event(self,*values):
   super().event(*values)
   if values and values[0]=='process-return':super().event('route-counter',signed(self.word(self.root_actor+0x53c)))
  def code(self,u,a,n,ctx):
   if not self.active or self.geometry_active or self.direction_active or a==STOP:return super().code(u,a,n,ctx)
   sp=u.reg_read(UC_X86_REG_ESP);ecx=u.reg_read(UC_X86_REG_ECX);arg=lambda i:self.word(sp+4+4*i)
+  if a==0x4a1a39:
+   assert self.word(u.reg_read(UC_X86_REG_EBX)+0x44)==0xffffffff,'Overlay traversal is outside neighbor proof'
+   self.counts['Advance.overlay_absent']+=1
+  if a==0x4a1a4e:raise AssertionError('Entered unjoined Advance curve64 overlay consumer')
+  if 'neighbor_overlay' in self.c:
+   if a==0x4a3fb0:
+    assert self.cid(u.reg_read(UC_X86_REG_EAX))==self.c['neighbor_overlay'][0]
+    self.counts['preparation.actual_overlay_neighbor']+=1
+   if a==0x4a3fe3:
+    self.counts['preparation.curve64.'+str(self.byte(self.root_drive+0x64))]+=1
   if self.route_resident==(a,sp):
    self.emit('r','r',self.oid(u.reg_read(UC_X86_REG_EAX)));self.route_resident=None
   if self.route_scatter and self.route_scatter[:2]==(a,sp):
