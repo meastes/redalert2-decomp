@@ -1,5 +1,22 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Techno sight composition — 2026-10-18 UTC
+
+Both complete Techno sight directions now compose through reveal-area and the
+single shared Boot Camp visibility owner. Per-GI sight records borrow actual
+Walk coordinates/veterancy; repeated sight restores old counters before adding
+new Cells. An explicit move from `(57,89)` to `(66,92)` preserves visibility
+until composition, then restores the old-only Cell, decrements the new-only Cell,
+discovers both actual structures and fires Objective1 once. Read
+[BOOT_CAMP_SIGHT_WORLD_1006.md](BOOT_CAMP_SIGHT_WORLD_1006.md).
+
+`step()`, arrival and SDL remain unwired. Next recover or explicitly bound the
+supplied `+1D4` mission transition and `54A550` post-sight effect, inspect other
+Cell-crossing sight producers, then bind argument-2 arrival. No workers, Windows
+actions or runtime reads. All105 normal CTests,1,328 Python tests, normal/
+sanitizer owner checks, five normal/sanitizer/uncached exact replays and the
+106-tick actual SDL walking smoke pass.
+
 ## Complete Cell visibility change — 2026-10-18 UTC
 
 Base62FCA0/499FC0 now includes both low-byte-selected counter children: decrement

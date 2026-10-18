@@ -370,8 +370,7 @@ struct BootCampMissionWorld::Impl {
         };
     }
     bool discover(int actorKey) {
-        if(triggerFreed||tagFreed)throw std::invalid_argument("Boot Camp objective lifetime already retired");
-        auto& object=*structures.at(actorKey);if(object.tag!=&tag.view)throw std::invalid_argument("Boot Camp structure has no objective Tag");
+        auto& object=*structures.at(actorKey);object.discovery.hasTag=object.tag!=nullptr;
         UnitDiscoveryWorld world;world.houses=houses;world.currentHouse=currentHouse;world.mode=0;world.loading=0;world.tagContext=0;
         activeObject=&object;
         world.tagEvent=[this](int context){

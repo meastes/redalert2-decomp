@@ -84,6 +84,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
   --report private/cell-visibility-change-next.json
 ```
 
-Next compose both Techno sight directions through reveal-area and the shared
-Boot Camp Cells, then bind the verified arrival schedule after repeated-arrival
-isolation.
+The later [Boot Camp sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) now
+consumes both branches on shared Cells and verifies repeated-arrival isolation.
+Runtime scheduling remains off pending the sibling arrival effects and crossing
+audit.

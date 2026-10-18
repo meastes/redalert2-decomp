@@ -1,17 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
-#include "sim/TerrainOccupation.hpp"
+#include "sim/CellVisibilityState.hpp"
 #include <cstdint>
 #include <functional>
 #include <span>
 
 namespace ra2 {
-struct RevealAreaCell {
-    TerrainCellPoint point;
-    std::int8_t level11b=0;
-    std::uint32_t flags12c=0,flags140=0;
-    int identity=0;
-};
+using RevealAreaCell=CellVisibilityState;
 struct RevealAreaHouse {
     int identity=0,countryIndex=0;
     std::uint32_t allianceMask=0;

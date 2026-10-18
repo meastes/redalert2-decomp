@@ -110,7 +110,6 @@ Fresh original execution needs the authorized Mac-host JIT context and a new
 private destination. Add `--uncached` before the comparison driver for the
 inspection-reuse control.
 
-Next recover the stock-E1 branch of reveal-area `54A110`, including its actual
-Cell lookup, visibility mutation and call flags. Then join real structure Cell
-membership and let ordinary SDL movement produce sight discovery. Do not invoke
-this kernel from host arrival or distance.
+The later [Boot Camp sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) joins
+this kernel through reveal-area and shared Cells. Runtime scheduling remains off
+pending the sibling arrival effects and Cell-crossing caller audit.

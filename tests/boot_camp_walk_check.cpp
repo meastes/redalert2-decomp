@@ -117,6 +117,33 @@ int main(int argc,char** argv){try{
         trial.missionWorld().drainDeferred();const auto drained=trial.missionWorld().state();
         require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
                 drained.registryCounts==std::array<std::int32_t,4>{4,4,4,0},"First objective lifetime did not retain controlled owners");
+        require(!trial.missionWorld().discoverStructure(1019675),
+                "Repeated discovery after objective cleanup must stop at recovered Unit discovery state");
+    }
+    {
+        BootCampWalkWorld trial(assets,mission,source,rules,art);int sightActor=-1;
+        for(const auto& [id,a]:trial.actors())if(trial.player(id)){require(sightActor==-1,"Sight composition requires one player GI");sightActor=id;}
+        require(sightActor!=-1,"Sight composition player GI missing");
+        const auto initial=trial.missionWorld().state();require(initial.textRequests==0,"Sight composition must start before Objective1");
+        trial.composeSight(sightActor);const auto first=trial.visibilityWorld().state();
+        require(first.revealAreas==1&&first.sightAdds==1&&first.sightRemovals==0&&
+                trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,
+                "First Techno sight composition differs");
+        trial.composeSight(sightActor);const auto repeated=trial.visibilityWorld().state();
+        require(repeated.revealAreas==3&&repeated.sightAdds==2&&repeated.sightRemovals==1&&
+                trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,
+                "Repeated same-position sight did not restore before adding");
+        std::string sightStatus;require(trial.move(sightActor,66,92,sightStatus),"Sight composition route to Objective1 differs");
+        finish(trial,sightActor);
+        require(trial.visibilityWorld().at({57,89}).counter130==-1&&trial.visibilityWorld().at({66,92}).counter130==0&&
+                trial.missionWorld().state().textRequests==0,
+                "Unscheduled walking must not change sight state");
+        trial.composeSight(sightActor);const auto moved=trial.visibilityWorld().state();
+        require(moved.revealAreas==5&&moved.sightAdds==3&&moved.sightRemovals==2&&
+                trial.visibilityWorld().at({57,89}).counter130==0&&trial.visibilityWorld().at({66,92}).counter130==-1,
+                "Moved sight did not restore old-only and decrement new-only Cells");
+        require(trial.missionWorld().state().textRequests==1&&moved.discoveredResidents==2,
+                "Moved Techno sight did not reach actual Objective1 discovery");
     }
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
     require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;

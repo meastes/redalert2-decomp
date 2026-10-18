@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Boot Camp Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) incorporates
+no public implementation. It composes independently recovered base kernels with
+user-supplied Day1/rules data and the existing private hash-checked visibility
+table. YRpp field names remain navigation vocabulary; no YR behavior, header,
+generated/lifted code or new runtime executable read was adopted.
+
 [Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) follows only
 independently inspected/executed base62FCA0/499FC0/47C840/47C8A0/548070. No YR
 behavior, public implementation, generated/lifted code or runtime read was added.

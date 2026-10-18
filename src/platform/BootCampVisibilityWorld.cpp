@@ -5,15 +5,18 @@
 #include "sim/CellVisibilityMask.hpp"
 #include "sim/Facing.hpp"
 #include <cmath>
+#include <sstream>
 #include <stdexcept>
 
 namespace ra2 {
 namespace {
 int slot(TerrainCellPoint point){return signed32(std::uint32_t(std::int32_t(point.y))*512u+std::uint32_t(std::int32_t(point.x)));}
 }
-BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& mission,const MutableUnitMap& map,
-        BootCampMissionWorld& missionWorld,VisibilityData data):startup_(initializeVisibilityStartup()),data_(data),
-        cells_(map.cells.size()),table_(262144,nullptr),mission_(missionWorld){
+BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,
+        const MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data):startup_(initializeVisibilityStartup()),data_(data),
+        cells_(map.cells.size()),table_(262144,nullptr),mission_(missionWorld),mapOrigin_(map.width-1),mapExtent_(map.height),
+        heightDivisor_(map.levelHeight),revealByHeight_(rules.boolean("General","RevealByHeight")),
+        allyReveal_(rules.boolean("General","AllyReveal")){
     if(map.slots.size()!=table_.size())throw std::invalid_argument("Boot Camp visibility requires complete map slots");
     for(std::size_t i=0;i<cells_.size();++i){
         const auto& input=map.cells[i].attributes.input;auto& output=cells_[i];
@@ -21,7 +24,17 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
     }
     for(std::size_t i=0;i<map.slots.size();++i){const int id=map.slots[i];if(id>=0){if(std::size_t(id)>=cells_.size())throw std::invalid_argument("Boot Camp visibility Cell slot differs");table_[i]=&cells_[std::size_t(id)];}}
     fallback_.point={map.fallback.input.position.x,map.fallback.input.position.y};fallback_.level11b=std::int8_t(map.fallback.input.level);fallback_.identity=-1;
-    for(const auto& [id,name]:mission.houses)if(lower(name)==lower(mission.player)){if(state_.currentHouse!=-1)throw std::invalid_argument("Repeated Boot Camp player House");state_.currentHouse=id;}
+    for(const auto& [id,name]:mission.houses){
+        if(id<0||id>=32)throw std::invalid_argument("Boot Camp visibility House outside supplied association");
+        std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
+        while(std::getline(names,token,',')){
+            const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
+            token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
+            for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
+        }
+        houses_.emplace(id,RevealAreaHouse{id,id,allies});
+        if(lower(name)==lower(mission.player)){if(state_.currentHouse!=-1)throw std::invalid_argument("Repeated Boot Camp player House");state_.currentHouse=id;}
+    }
     if(state_.currentHouse==-1)throw std::invalid_argument("Missing Boot Camp player House");
     for(const auto& definition:mission.actors){
         if(definition.kind!=MissionActorKind::Structure||lower(definition.tag)!="043bd15c")continue;
@@ -51,7 +64,7 @@ const CellVisibilityState& BootCampVisibilityWorld::identity(int id)const{
 const CellVisibilityState& BootCampVisibilityWorld::at(TerrainCellPoint point)const{
     const int index=slot(point);if(index<0||index>=int(table_.size())||!table_[std::size_t(index)])throw std::invalid_argument("Missing actual visibility Cell");return *table_[std::size_t(index)];
 }
-bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint32_t refreshRules){
+bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint32_t childArgument,std::uint32_t refreshRules){
     if(house!=state_.currentHouse)
         throw std::invalid_argument("Boot Camp visibility supports only the current player House");
     (void)at(point);
@@ -78,12 +91,36 @@ bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint3
         };
         discovery.discoveredBy=[this](int resident,int h){
             if(h!=state_.currentHouse)throw std::invalid_argument("Visibility discovery House changed during dispatch");
-            ++state_.discoveredResidents;state_.lastResident=resident;
-            if(!mission_.discoverStructure(resident))throw std::invalid_argument("Objective structure discovery was not accepted");
+            if(mission_.discoverStructure(resident)){++state_.discoveredResidents;state_.lastResident=resident;}
         };
         discoverVisibleCellResidents(starting,discoverer,notify,discovery);
     };
     ++state_.reveals;
-    return revealCellForOrdinarySight(point,house,0,world,refreshRules,services);
+    return changeCellVisibility(point,house,childArgument,world,refreshRules,services);
+}
+bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint32_t refreshRules){
+    return change(point,house,0,refreshRules);
+}
+const void* BootCampVisibilityWorld::house(int identity)const{
+    const auto found=houses_.find(identity);if(found==houses_.end())throw std::invalid_argument("Foreign Boot Camp visibility House");return &found->second;
+}
+void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std::uint32_t refreshRules){
+    const auto* requested=static_cast<const RevealAreaHouse*>(request.house);
+    const auto current=houses_.find(state_.currentHouse);
+    if(current==houses_.end()||requested!=&current->second)
+        throw std::invalid_argument("Boot Camp sight composition supports only the current player House");
+    RevealAreaWorld world{mapOrigin_,mapExtent_,table_,table_,&fallback_};
+    world.fallbackStore=[this](char,TerrainCellPoint p){++state_.fallbackStores;state_.fallbackPoint=p;};
+    world.query=[this](char,TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
+    RevealAreaTables tables{startup_.radiusCounts,startup_.offsets,startup_.heightOffsets};
+    RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second)};
+    RevealAreaServices services;
+    services.housePredicate=[](const RevealAreaHouse& a,const RevealAreaHouse& b){return (a.allianceMask&(1u<<unsigned(b.countryIndex&31)))!=0;};
+    services.squareRoot=[](double value){return std::sqrt(value);};
+    services.fogCell=[](TerrainCellPoint,const RevealAreaHouse&){throw std::invalid_argument("Fog child is outside Boot Camp ordinary sight composition");};
+    services.revealCell=[this,refreshRules](TerrainCellPoint point,const RevealAreaHouse& h,std::uint32_t child){(void)change(point,h.identity,child,refreshRules);};
+    ++state_.revealAreas;if(std::uint8_t(request.fixed2))++state_.sightRemovals;else ++state_.sightAdds;
+    revealArea(request.coordinates,request.range,const_cast<RevealAreaHouse*>(requested),request.forwarded1,
+        request.forwarded2,request.fixed0,request.fixed1,request.fixed2,world,tables,state,services);
 }
 }

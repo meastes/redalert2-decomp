@@ -1,11 +1,11 @@
 # Boot Camp shared visibility world
 
-The bounded Boot Camp owner now gives the recovered Cell visibility-mask,
-ordinary visibility-change and resident-discovery kernels one shared mutable
-Cell record and the two actual Objective1 structures. This closes the ownership
-and composition boundary below sight scheduling. The SDL tick path does not call
-the composition yet, so this milestone does not make discovery automatic or add
-a movement-arrival substitute.
+The bounded Boot Camp owner gives the recovered Cell visibility-mask,
+visibility-change and resident-discovery kernels one shared mutable Cell record
+and the two actual Objective1 structures. The later
+[Techno sight composition](BOOT_CAMP_SIGHT_WORLD_1006.md) extends this owner
+through reveal-area in both directions. The SDL tick path still does not schedule
+sight.
 
 ## Exact data and ownership boundary
 
@@ -122,7 +122,6 @@ Use the analogous Cell-change command from
 `--uncached` before the comparison driver for the inspection control, or select
 the sanitizer runner for the sanitizer replay.
 
-Next recover and bind the ordinary Techno sight producer and scheduling policy so
-movement invokes this shared owner at the original time and coordinates. Preserve
-the exact sight coordinates/range/height and first-use state. Do not call
-visibility from destination arrival, host distance or another synthetic trigger.
+Both Techno sight directions are now composed on this owner. Next recover or
+bound the two sibling arrival effects, inspect other crossing producers and only
+then bind the verified schedule to runtime.
