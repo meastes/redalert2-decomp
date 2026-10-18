@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) adds complete SDL-free
+base6D5E90. It clears active sight before forwarding last coordinates/range,
+resolved House, caller arguments and tail0/1/1 to reveal-area. The selected
+Cell visibility increment/removal branch remains open, so production is unchanged.
+
 [Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) adds the
 exact SDL-free argument-2 interior suffix below update-position500AA0. It orders
 mission transition, sight removal, sight addition and the post-sight map call,

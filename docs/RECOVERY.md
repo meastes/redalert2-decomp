@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) matches96 fresh complete
+base6D5E90 calls with50 supplied reveal-area calls. Normal, sanitizer and
+uncached replays retain96 hits and zero misses. Exact active clearing, low-byte
+explicit-House selection and reveal tail0/1/1 are recovered. Final-argument-1
+Cell visibility effects and production scheduling remain open.
+
 [Infantry arrival sight scheduling](INFANTRY_SIGHT_SCHEDULE_1006.md) matches64
 fresh executions of exact interior base501B69..501BCF. Normal, sanitizer and
 uncached replays retain64 hits and zero misses. The proof preserves `+1D4`,
