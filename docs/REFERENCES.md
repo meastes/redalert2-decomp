@@ -20,15 +20,18 @@ generated/lifted code or runtime executable read was added.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 follow only one independently executed base500AA0 -> 4C7220 -> 6C2B40 chain and
-the exact base associations pinned by its two component proofs. Public names
-supply no behavior; no YR address/header, recomp output, generated/lifted code
-or application executable read was added.
+the exact base associations pinned by its component proofs. The strengthened
+guest also executes exact base508530/6C1380,548070,6C2990 and47BB30 rather than
+using their former services. Public names supply no behavior; no YR address/
+header, recomp output, generated/lifted code or application executable read was
+added.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
-follow only independently inspected/executed base4C7220,6C2B40 and exact base
-vtable/helpers. Public names supply no behavior; no YR address/header, recomp
-output or generated/lifted code was incorporated. Original execution stays in
-the private oracle and the application adds no executable read.
+follow only independently inspected/executed base4C7220,6C2B40,508530/6C1380,
+548070,6C2990,47BB30 and exact base vtable/helpers. Public names supply no
+behavior; no YR address/header, recomp output or generated/lifted code was
+incorporated. Original execution stays in the private oracle and the application
+adds no executable read.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 follows only independently inspected/executed base500AA0 and its exact base

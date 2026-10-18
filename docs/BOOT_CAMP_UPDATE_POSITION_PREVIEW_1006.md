@@ -45,7 +45,7 @@ the preview observes:
   query;
 - one supplied locomotor-owner predicate;
 - one call to each discarded sight boundary;
-- one supplied alternate query, two actual coordinate-to-Cell-point queries,
+- one recovered alternate selector, two actual coordinate-to-Cell-point queries,
   three actual effect Cell bindings and one scratch store;
 - two actual permission queries; and
 - one recovered position-prefix call, two actual map associations, one recovered
@@ -68,23 +68,24 @@ record. Normal and sanitizer owner checks verify that Walk state, mission state,
 visibility state, Cells, target and time are unchanged. A nonplayer request
 refuses before any preview work.
 
-The full application rebuild and all 112 CTests pass. The focused owner check
-passes under normal and sanitizer builds. A fresh 106-tick host-display SDL
+The full application rebuild, all 113 normal CTests, all 112 SDL-disabled
+sanitizer CTests and 1,340 Python tests pass. The focused owner check passes
+under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/position-cloak-effect-sdl-a1/`. Its report retains
+`private/boot-camp-20261018/complete-position-children-sdl-a1/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
 ## Exact evidence, limits and next recovery
 
-The child and joined fixtures each execute 80 fresh complete original calls: the
+The strengthened child and joined fixtures each execute 80 fresh complete original calls: the
 retained 64-case corpus plus 16 actual-map permission-success cases around Day 1
 Cells `(57..60,89..92)`. Canonical receipts are
-`private/boot-camp-20261018/position-effects-e1-fresh-a7/` and
-`private/boot-camp-20261018/update-position-effects-e1-fresh-a4/`. Their
+`private/boot-camp-20261018/position-effects-e1-fresh-a10/` and
+`private/boot-camp-20261018/update-position-effects-e1-fresh-a7/`. Their
 expectation SHA256 values are respectively
-`e76b65abe865e3889f83aabfda9ef0ea8ad73e84004420be091c0902641996d0` and
-`0ebb79545796ddcb8700b3601f9a3bb42e1633436285e8552f9fbb92f28185fd`.
+`c21f49f5f4b472ad01991dbe48f7cdaa4e2debec16075d53cdf3b8733300c60a` and
+`0fe122bb4b8390e6efba61e3f595de845c0022bbc388542d6c9d5efd992f8c0f`.
 Normal, sanitizer and uncached replays pass for both. The actual-owner preview is
 local native integration evidence; no result is committed and its supplied
 service values remain explicit.

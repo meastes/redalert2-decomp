@@ -24,9 +24,11 @@ composes the bounded complete parent/child through actual GI, target/current
 Cells, resident lists, mission and map permission in a discarded owner preview.
 The recovered permission-success path bypasses the first active-placement
 predicate, enters the existing tail, stores local actor byte32D, then reaches
-the position/map/dirty boundaries. The preview commits nothing and runtime
-remains unchanged pending the production Cell-crossing schedule and remaining
-state-changing child ownership.
+the recovered selector/map/cloak/dirty children. Fresh complete original proofs
+now execute those four children in the same guest over shared actor/type/House/
+Cell/table/fallback owners. The preview commits nothing and runtime remains
+unchanged pending joined parent sight/map ownership and the exact production
+Cell-crossing schedule.
 
 [Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
 binds the recovered initialized kind-6 search to actual mutable Cell heads and
@@ -50,16 +52,20 @@ the remaining state-changing child ownership and Cell-crossing schedule.
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 compose the complete bounded base500AA0 path with complete base4C7220 and its
 entered base6C2B40 tail through one explicit `postUpdate(2)` seam. The adapter
-requires shared actor field identities and remains SDL-free/unscheduled pending
-the remaining supplied-service ownership and production schedule. Its discarded
-Boot Camp owner composition is recorded above.
+requires shared actor field identities. Its fresh full-guest proof also executes
+complete508530/6C1380, actual548070, complete6C2990's zero-mask exit and complete
+47BB30's overlay exit. It remains SDL-free/unscheduled pending the supplied
+parent coordinate-map/sight calls and production schedule. Its discarded Boot
+Camp owner composition is recorded above.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete
 6C2B40 tail. The kernel preserves early state clears, repeated live queries,
 the on-map early return, signed coordinate truncation/wrap and ordered tail map/
-dirty effects behind explicit services. The explicit parent composition above
-is verified; actual Boot Camp actor/Cell service composition gates scheduling.
+dirty effects behind explicit services. Its strengthened original proof executes
+the selector/map/cloak/dirty children in the same guest and verifies fallback
+ownership. The explicit parent composition above is verified; the remaining
+parent sight/map owner join and crossing schedule gate production.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 pins complete base500AA0 and recovers one complete argument2 path around the

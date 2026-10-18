@@ -43,36 +43,39 @@ the parent runs.
 Eighty fresh complete `500AA0` roots retain the prior 64 signed/extreme cases and
 add 16 actual-map permission-success cases around Day 1 Cells
 `(57..60,89..92)`. All 80 execute the complete bounded parent; 48 enter complete
-`4C7220` and `6C2B40`. The joined calls contain 752 actual mission queries, 240
-supplied parent coordinate-map calls and 144 supplied child Cell-service calls,
-including 96 tail map associations. They make 48 calls each to the supplied
-alternate query, position child and dirty effect.
+`4C7220` and `6C2B40`. Each entered chain also executes complete
+`508530 -> 6C1380`, four actual `548070` calls, complete `6C2990` through its
+Cell-mask exit and complete `47BB30` through its overlay exit. The joined calls
+contain 752 actual mission queries, 48 selectors, 192 actual child map calls and
+48 each of the cloak and dirty children. Parent coordinate-map and sight calls
+remain explicit supplied boundaries.
 Every entered child has the selected ordered stores `+59C = 0`, `+59A = 0`, then
 `A35E24 = 0`; the 16 permission-success calls also store `+32D = 1`. Native
 output matches every complete original trace. Normal, sanitizer and uncached
 replays each retain 80 hits and zero misses.
 
 Canonical accepted original-only receipts are under
-`private/boot-camp-20261018/update-position-effects-e1-fresh-a4/`. Refreshed expectation
+`private/boot-camp-20261018/update-position-effects-e1-fresh-a7/`. Refreshed expectation
 SHA256 is
-`0ebb79545796ddcb8700b3601f9a3bb42e1633436285e8552f9fbb92f28185fd`.
-Normal, sanitizer and uncached replays each pass 80/80. Earlier accepted `a3`
-remains the initialized-resident permission-false checkpoint.
+`0fe122bb4b8390e6efba61e3f595de845c0022bbc388542d6c9d5efd992f8c0f`.
+Normal, sanitizer and uncached replays each pass 80/80. Earlier accepted `a4`
+retains its supplied-child identity. Intermediate `a5`/`a6` runs predate the
+final identity assertions and are not the canonical replay input.
 
-The complete project rebuild and all 112 CTests pass. Normal/sanitizer focused
-owner checks and the fresh 106-tick SDL regression are recorded in the Boot Camp
+The complete project rebuild, all 113 normal CTests, all 112 SDL-disabled
+sanitizer CTests and 1,340 Python tests pass. Normal/sanitizer focused owner
+checks and the fresh 106-tick SDL regression are recorded in the Boot Camp
 preview note; production remains unchanged.
 
-Sight transition/removal/addition/post-refresh, alternate query `508530`, parent
-coordinate-map services retain named supplied boundaries in this fixture. Actual
-child map ownership and the bounded `6C2990`/`47BB30` early-return prefixes are
-composed separately in Boot Camp. The refreshed
+Sight transition/removal/addition/post-refresh and parent coordinate-map services
+retain named supplied boundaries in this fixture. The alternate selector and
+child map/cloak/dirty instructions now execute in this same guest. The refreshed
 fixture uses recovered initialized-one resident state with explicit empty heads;
 the separate Boot Camp owner proves the actual player-GI head and `kind/Next`.
 The synthetic kind-11 target remains fixture state while Boot Camp orders own an
 actual mutable Cell target. Production walking and SDL Objective1 remain
 unchanged. The discarded actual-owner composition and refusal isolation are
-recorded below; remaining child ownership and caller scheduling precede
+recorded below; parent sight/map ownership and caller scheduling precede
 production use.
 
 That owner composition is now present as the discarded preview documented in
@@ -94,7 +97,7 @@ env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
   tests/compare_infantry_update_position_effects_e1.py \
   --exe private/official-1006-probe/game.exe \
   --native build/native/infantry-update-position-effects-e1-vectors \
-  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a4/expected.json \
+  --expectations private/boot-camp-20261018/update-position-effects-e1-fresh-a7/expected.json \
   --report private/update-position-effects-e1-next.json
 # Use build/sanitize/infantry-update-position-effects-e1-vectors for sanitizer replay.
 # Add --uncached for an inspection-cache control. Use new private path names.

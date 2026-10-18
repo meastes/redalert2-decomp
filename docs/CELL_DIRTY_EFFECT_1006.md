@@ -28,6 +28,11 @@ so original `47BB30` returns at the first gate and never reads the resident.
 The preview records the exact Cell identity and `Overlay` exit while preserving
 all live Walk, mission, visibility and Cell state.
 
+The strengthened complete `4C7220` and joined `500AA0` receipts also execute
+this complete range in the same guest as the selector, map and cloak child. Each
+has 48 entered overlay exits. The standalone receipt remains the broader
+five-gate proof.
+
 ## Evidence and limits
 
 Canonical private evidence is
@@ -45,8 +50,8 @@ Stop, repeated order and deselection at
 
 This is recovered behavior plus an actual-owner native composition. It is not
 production scheduling or an observation from a running original game. The
-resident-bearing branch, position child `6C2990`, other supplied update-position
-effects and the Cell-crossing caller schedule remain open. No runtime executable
+resident-bearing branch, parent sight/map effects and the Cell-crossing caller
+schedule remain open. No runtime executable
 read or proprietary data was added.
 
 ## Reproduce

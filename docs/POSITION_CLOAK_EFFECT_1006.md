@@ -48,6 +48,11 @@ returns at the Cell-mask gate without calling the actor predicate. Normal and
 sanitizer owner checks preserve all live Walk, mission, visibility and Cell
 state.
 
+The strengthened complete `4C7220` and joined `500AA0` receipts also execute
+this complete range and its actual map/mask helpers in the same guest as the
+selector and dirty child. Each has 48 entered zero-mask exits. The earlier
+standalone receipt remains the broader two-exit proof.
+
 The complete rebuild and all 112 CTests pass. A fresh 106-tick actual
 host-display SDL regression passes selection, movement, drawing, pause, refusal,
 Stop, repeated order and deselection at

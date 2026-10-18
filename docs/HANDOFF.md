@@ -1,5 +1,41 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Boot Camp position child chain — 2026-10-18 UTC
+
+Fresh complete `4C7220` and joined `500AA0 -> 4C7220 -> 6C2B40` proofs now
+execute the previously supplied `508530` weapon selector, `548070` map lookup,
+`6C2990` position-cloak prefix and `47BB30` Cell-dirty prefix in the same guest.
+The 80-root position proof contains 80 complete selectors, 224 actual map calls
+and 48 each of the cloak and dirty children. The 80-root joined proof has 48
+entered child chains, 48 selectors, 192 actual map calls and 48 each of the cloak
+and dirty children. All use shared actor/type/House/Cell/table/fallback owners;
+fallback snapshots retain the exact `A6FA1C` coordinate write. Read
+[INFANTRY_POSITION_EFFECTS_E1_1006.md](INFANTRY_POSITION_EFFECTS_E1_1006.md) and
+[INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md).
+
+Canonical fresh receipts are `position-effects-e1-fresh-a10` with expectation
+SHA256 `c21f49f5f4b472ad01991dbe48f7cdaa4e2debec16075d53cdf3b8733300c60a`
+and `update-position-effects-e1-fresh-a7` with
+`0fe122bb4b8390e6efba61e3f595de845c0022bbc388542d6c9d5efd992f8c0f`.
+Normal, sanitizer and uncached replays pass. Scoped source manifests reduce the
+audit to each driver's dependency closure. Normal/sanitizer actual-owner checks
+pass. The full rebuild, 113 normal CTests, 112 SDL-disabled sanitizer CTests and
+1,340 Python tests pass. A fresh 106-tick host-display SDL baseline passes at
+`private/boot-camp-20261018/complete-position-children-sdl-a1/` with
+`objectives_enabled: false`. The earlier `a7`/`a4` receipts remain immutable
+evidence for their supplied
+child boundaries; intermediate `a8..a9`/`a5..a6` runs predate the final identity
+assertions and are not the canonical replay inputs.
+
+This closes the four named position-child proof boundaries, not production
+scheduling. The joined fixture still supplies the parent coordinate-map and
+sight-effect calls. Nonzero cloak masks, resident-bearing dirty effects, exact
+Cell-crossing schedule and SDL Objective1 remain off. Next join the already
+recovered sight/map children and actual Boot Camp owners into a discarded full
+preview, prove refusal isolation, then recover or establish the exact crossing
+producer before enabling runtime effects. No workers, Windows actions or runtime
+executable reads.
+
 ## Boot Camp ordinary E1 weapon-selection exit — 2026-10-18 UTC
 
 Complete base508530 ->6C1380 now has a readable normal/elite E1 null-target
