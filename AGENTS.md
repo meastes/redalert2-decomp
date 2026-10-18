@@ -98,6 +98,14 @@ are separate; do not infer constructor/animation/frame fidelity. Discovery and
 actual scheduler/actions still precede the first objective. Static preview and
 two-tank modes remain. Current receipts/costs and next integration are in HANDOFF.
 
+Read `docs/MISSION_TRIGGER_1006.md` before changing mission trigger callers.
+Borrowed ResetTimers/RegisterEvent/FireActions reuse actual4/13/33/47 events,
+persistence and House lookup. Preserve raw low-byte gates, event32 mask aliasing,
+shared timer/scratch stores, late links/type and continuation after child disable.
+Action effects/initial records/scratch remain supplied; random timer51 refuses.
+Tag lifetime/detachment, genuine discovery/scheduling/actions and ordinary SDL
+objective completion remain next. This internal dependency changes no runtime.
+
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
 vacated-Cell entry and independent later commands. Normal `--owned-demo` explicitly

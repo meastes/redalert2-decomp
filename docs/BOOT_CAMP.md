@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Trigger callers](MISSION_TRIGGER_1006.md) now recover event registration, timer
+resets and ordered action traversal on borrowed fields. Action effects and Tag
+lifetime remain supplied/unjoined; genuine discovery production/scheduling/actions
+still precede the first objective. Walking below remains the player capability;
+this internal dependency advances no lesson.
+
 [Day1 GI walking](BOOT_CAMP_WALK_1006.md) is now available with
 `./run.command --boot-camp-walk`: select/move/Stop/repeated orders/pause use actual
 Infantry/Walk state on the production map. Original E1-input journeys, real-map
