@@ -11,7 +11,7 @@ import subprocess
 import time
 import compare_owned_terrain_runtime as runtime
 import compare_owned_orders_world as orders
-from original_results import python_closure
+from original_results import OriginalResults, python_closure
 from compare_original import PATCHED_EXPECTED, write_report
 from presentation_evidence import ROOT, private_path, hash_file, validate_receipt, check_replay_destination
 
@@ -259,14 +259,15 @@ def generate(args, progress):
 
 
 def main():
-    args = runtime.processes.owned.shared.arguments(original_cache=False)
+    args = runtime.processes.owned.shared.arguments(original_cache=True)
     if args.native == ROOT/'build/native/shared-ground-world-vectors':
         args.native = ROOT/'build/owned-terrain-runtime/owned-terrain-runtime-vectors'
     start = time.monotonic(); current = identities(args); runner = hash_file(args.native)
+    reuse = OriginalResults(args, current, __file__)
     if args.expectations:
         source = private_path(args.expectations, args.exe); receipt = source.parent/'report.json'
         fingerprint = hash_file(source); envelope = json.loads(source.read_text())
-        validate(envelope, json.loads(receipt.read_text()), fingerprint, current)
+        reuse.validate(validate, envelope, json.loads(receipt.read_text()), fingerprint, current)
         commands, expected, labels = [envelope[k] for k in ('commands','expected','labels')]
         metadata = envelope['evidence']; generation = 0
         report = private_path(args.report, args.exe); check_replay_destination(report, source, receipt)
@@ -292,6 +293,7 @@ def main():
               'evidence_mode':'cached-original-replay' if args.expectations else 'fresh-original',
               'original_instructions_executed':not bool(args.expectations), 'original_instructions_modified':False,
               'original_generation_seconds':generation, 'native_comparison_seconds':comparison, 'elapsed_seconds':time.monotonic()-start}
+    reuse.annotate(result)
     if not args.expectations:
         source = folder/'expected.json'
         write_report(args.exe, source, {'executable_sha256':PATCHED_EXPECTED,'profile':'supplied-ra2-1006',
@@ -299,6 +301,7 @@ def main():
         fingerprint = hash_file(source)
         validate(json.loads(source.read_text()), {**result, 'expectations_sha256':fingerprint}, fingerprint, current)
     result['expectations_sha256'] = fingerprint; write_report(args.exe, report, result)
+    reuse.finish(source, report, validate)
     print(f'{len(commands)} Scatter interaction results / {metadata["draws"]} complete draws: PASS')
 
 

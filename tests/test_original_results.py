@@ -126,6 +126,37 @@ class OriginalResultsTests(unittest.TestCase):
             reuse.validate(self.validator, e, r, 'hash', self.current)
         self.assertFalse((self.root/'private/cache').exists())
 
+    def test_scatter_nested_native_changes_reuse_but_authored_inputs_invalidate(self):
+        self.driver = self.driver.with_name('compare_owned_scatter_world.py')
+        self.driver.write_text('def generate():\n import original_fixture\n')
+        disc = self.root/'private/disc-allied/game.exe'
+        disc.parent.mkdir(); disc.write_bytes(b'retained disc inspection input')
+        current = {'runtime': copy.deepcopy(self.current), 'authored_inputs_sha256': 'fixture-one',
+                   'python_sources': {'tests/original_fixture.py': 'original-one'}}
+        first, _ = self.run_generation(current=current)
+        frozen = {p.name: p.read_bytes() for p in first.entry.iterdir()}
+        self.runner.write_text('print("scatter-current-native")\n')
+        changed = copy.deepcopy(current)
+        changed['runtime']['sources']['src/movement.cpp'] = 'native-two'
+        required = self.args(); required.original_cache_require_hit = True
+        hit, report = self.run_generation(required, changed)
+        self.assertEqual((first.state, hit.state, self.original_calls), ('miss', 'hit', 1))
+        self.assertEqual(self.native_calls, ['native-one', 'scatter-current-native'])
+        self.assertEqual(json.loads(report.read_text())['identities'], changed)
+        self.assertEqual(frozen, {p.name: p.read_bytes() for p in first.entry.iterdir()})
+        for field in ('authored_inputs_sha256', 'python_sources'):
+            invalid = copy.deepcopy(changed)
+            invalid[field] = 'changed' if field != 'python_sources' else {'tests/original_fixture.py': 'changed'}
+            args = self.args(); args.original_cache_require_hit = True
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'cold key'):
+                cache.OriginalResults(args, invalid, self.driver)
+            self.assertFalse(args.output.exists())
+        disc.write_bytes(b'changed retained disc')
+        args = self.args(); args.original_cache_require_hit = True
+        with self.assertRaisesRegex(ValueError, 'cold key'):
+            cache.OriginalResults(args, changed, self.driver)
+        self.assertEqual(self.original_calls, 1)
+
     def test_process_comparison_runner_rebuild_reuses_originals_and_is_guarded(self):
         self.driver = self.driver.with_name('compare_borrowed_process_scatter.py')
         self.driver.write_text('def generate():\n import original_fixture\n')

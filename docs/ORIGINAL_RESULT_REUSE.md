@@ -17,6 +17,40 @@ combine with `refresh`. This execution-policy option does not alter the original
 key. It is useful for predictable native checks in the restricted sandbox.
 V1 entries are historical and unchanged; there is no import or migration.
 
+## Production two-tank encounter
+
+`compare_owned_scatter_world.py` uses this protocol for its complete 139-result
+encounter. Its generator executes the Python/original guest from authored
+commands; it never runs a native input producer. The retained owned-Advance
+fixture supplies command inputs only; its complete hash stays in the identity.
+The supplied executable, retained disc inspection executable, assets, derived
+data, nested fixtures, transitive Python/oracle sources and environment remain
+original dependencies. Current native sources and runner stay in current receipts
+and during-run guards, but rebuilding them does not require new original answers.
+
+Use a new private output/audit name for each command:
+
+```sh
+env DEVELOPER_DIR=/Library/Developer/CommandLineTools \
+  PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
+  build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/scatter-check-next.audit.json \
+  tests/compare_owned_scatter_world.py \
+  --exe private/official-1006-probe/game.exe \
+  --native build/owned-terrain-runtime/owned-terrain-runtime-vectors \
+  --original-cache private/original-results --original-cache-require-hit \
+  --output private/scatter-check-next
+```
+
+Use `build/owned-terrain-runtime-sanitize/owned-terrain-runtime-vectors` for a
+separate sanitizer replay. A cold key fails before original/native execution or
+output/store publication. Omit `--original-cache-require-hit` to authorize first
+generation in the usual Mac-host JIT context. The first generation is still
+required after genuine original dependency changes. Native comparisons, complete
+stream validation and scope/receipt guards always run on hits. Historical strict
+`--expectations` replay retains its same-source checks. No old receipt is imported.
+Current measured miss/hits and preserved historical artifacts belong in HANDOFF.
+
 ## Complete Process comparison
 
 `compare_borrowed_process_scatter.py` now supports the same opt-in protocol.
@@ -138,7 +172,7 @@ coordinator; they are not represented as cross-command hits or v2 entries.
 
 ## Supported drivers
 
-Eight reviewed `tests/compare_*.py` drivers opt in explicitly:
+Ten reviewed `tests/compare_*.py` drivers opt in explicitly:
 
 - `compare_ground_drive_stores`
 - `compare_moving_unit_world`
@@ -148,6 +182,8 @@ Eight reviewed `tests/compare_*.py` drivers opt in explicitly:
 - `compare_owned_command_world`
 - `compare_owned_advance_world`
 - `compare_owned_advance_runtime`
+- `compare_borrowed_process_scatter`
+- `compare_owned_scatter_world`
 
 The seven expensive world/movement families represent about 75.5% of the previous
 aggregate original-generation cost. This is coverage of a measured workload,

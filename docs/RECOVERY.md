@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+The production two-tank Scatter comparator now supports the existing
+[original-result reuse protocol](ORIGINAL_RESULT_REUSE.md) across eligible native
+changes. Fresh and normal/sanitizer replays retain all139 encounter results and
+complete drawing comparisons; current native execution is never cached. The fresh
+streams equal the earlier accepted proof, whose artifacts stay unchanged. This
+tooling change adds no gameplay fidelity or SDL acceptance. Current timings,
+receipts and cold-cache refusal belong in the opening handoff.
+
 [Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
 matches256 actual Process roots on two distinct original actors and139 selected
 results, including six complete interleaved draws and exact arrival at the

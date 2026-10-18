@@ -1,5 +1,52 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Reuse original encounter results across native changes — 2026-10-17
+
+The production two-tank Scatter comparator now uses the existing opt-in
+whole-original-generation protocol. Native-only source/runner changes can reuse
+eligible original answers while every invocation executes its current native
+comparison and full stream/scope/receipt guards. The generator uses authored
+commands and the Python/original guest, with no native input producer. Its retained
+command fixture, both executable inputs, assets/derived data, transitive Python
+sources and environment remain original dependencies. Strict `--expectations`
+replay retains its same-source checks. No receipt is imported or relabeled.
+See [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) and the updated
+[encounter commands](OWNED_SCATTER_PROCESS_PAIR_1006.md#reproduction).
+
+A fresh origin and separate-command normal/sanitizer require-hit replays each
+match **139 results /256 original Process roots /6 complete draws**. The replays
+execute zero original instructions and use distinct current native runners.
+Fresh/normal/sanitizer wall times: **126.64s /7.38s /7.93s**; original generation
+is116.958s /0 /0, native comparison0.040s /0.027s /0.474s. This measures avoiding
+generation on eligible native changes; the earlier strict same-source replays
+already reused originals. These bounded samples are not a project-wide speedup.
+First generation remains necessary after genuine original dependency changes;
+this reviewed-driver registry addition conservatively changes the shared helper
+identity for other drivers too. Populate new keys only when their work needs it.
+
+New key: `c054b09bc8d6f7808eca534940c93e3d4b2a98a1ef7a826ef6ed3c12596269d2`.
+Receipts/audits: `private/scatter-reuse-{fresh,normal,sanitize}-20261017/` and
+adjacent `.audit.json` files. The fresh command/label/expected streams equal the
+retained a7 proof. Its expectations/receipt/audit and all application/runner
+binaries remain byte-identical. Validation:
+`private/scatter-reuse-validation-20261017/validation.json`. A deliberate cold
+require-hit request refuses in3.93s before original/native execution or output/
+store publication; its failed audit/log remains private at that true scope.
+New regression coverage checks nested native-source/runner reuse, authored-input/
+Python-source/retained-disc invalidation and immutable origins. **65 focused
+tests,1,187 Python tests and67 root CTests pass.** Python takes8.30s CLI /6.823s
+reported; `./test.command` takes2.07s. Cheap broad checks overlap the fresh proof;
+timings are not additive. Manual repair and total task wall were not measured.
+
+This is test-tooling work. No C++/CMake/runtime policy or dependency changed, so no
+application rebuild/SDL rerun or unchanged original matrix/finalizer was needed.
+Application SHA256 remains
+`743ee17629c0b3c4ecfdb1272a6fad6459b1f36317ff68d1e8bd104507805e74`.
+Normal SDL still guards Scatter/6; ordinary input/drawing displacement acceptance
+is still next. The prior playable scope and original evidence limitations below
+remain. Only Apple Silicon macOS is tested; local verification is not independent
+acceptance. The full-game goal remains incomplete.
+
 ## Distinct original resident displacement — 2026-10-17
 
 The production diagnostic `ordinaryScatter` world now matches a representative
