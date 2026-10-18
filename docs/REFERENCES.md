@@ -23,6 +23,9 @@ follow only one independently executed base500AA0 -> 4C7220 -> 6C2B40 chain and
 the exact base associations pinned by its component proofs. The strengthened
 guest also executes exact base5D51E0,548000,47BA50/4706C0/77F110,
 508530/6C1380,548070,6C2990 and47BB30 rather than using their former services.
+The strengthened sight receipt also executes exact base594C50,6D5E90,6D5C30
+and two base54A550 roots; its remaining reveal/mask/redraw leaves retain their
+separately verified boundaries.
 Public names supply no behavior; no YR address/header, recomp output,
 generated/lifted code or application executable read was added.
 

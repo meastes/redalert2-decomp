@@ -23,11 +23,11 @@ resident-bearing effect and production Cell-crossing schedule remain open.
 composes the bounded complete parent/child through actual GI, target/current
 Cells, resident lists, mission and map permission in a discarded owner preview.
 The recovered permission-success path bypasses the first active-placement
-predicate, enters the existing tail, stores local actor byte32D, then reaches
-the recovered selector/map/cloak/dirty children. Fresh complete original proofs
-now execute those four children in the same guest over shared actor/type/House/
-Cell/table/fallback owners. The preview commits nothing and runtime remains
-unchanged pending joined parent sight/map ownership and the exact production
+predicate and reaches the selector/map/cloak/dirty children. Fresh complete
+original proofs execute those children and the sight roots in the same guest
+over shared actor/type/House/Cell/table/fallback owners. The preview runs the
+four native sight children on a disposable shared visibility/mission graph and
+commits nothing. Runtime remains unchanged pending the exact production
 Cell-crossing schedule.
 
 [Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
@@ -56,8 +56,11 @@ requires shared actor field identities. Its fresh full-guest proof also executes
 all three complete5D51E0 current-Cell getters, nine actual548000 full-coordinate
 lookups, actual47BA50/4706C0 target center/floor, complete508530/6C1380,
 actual548070, complete6C2990's zero-mask exit and complete47BB30's overlay exit.
-It remains SDL-free/unscheduled pending the supplied sight calls and production
-schedule. Its discarded Boot Camp owner composition is recorded above.
+The newer [sight-child join](INFANTRY_UPDATE_POSITION_SIGHT_CHILDREN_E1_1006.md)
+executes complete594C50/6D5E90/6D5C30 in all 80 roots and complete54A550 in two,
+while retaining reveal/mask/redraw as explicit leaves. It remains SDL-free and
+unscheduled pending the exact production Cell-crossing schedule. Its discarded
+Boot Camp owner composition is recorded above.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete
@@ -77,9 +80,10 @@ actual Boot Camp parent/child service composition and scheduling stay open.
 
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes
-all four verified children on one GI/shared visibility owner. It is unscheduled:
-complete500AA0 has unjoined effects before and after the suffix, so Walk arrival
-and SDL remain unchanged.
+all four verified children on one GI/shared visibility owner. The complete
+bounded parent now executes these child roots in the joined fixture and on a
+disposable native owner graph. It remains unscheduled pending the exact crossing
+producer, so Walk arrival and SDL remain unchanged.
 
 [Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) adds complete
 SDL-free base54A550 over generated visibility spread ownership. It preserves

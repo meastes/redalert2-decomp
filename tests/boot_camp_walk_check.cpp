@@ -178,7 +178,9 @@ int main(int argc,char** argv){try{
                 preview.locomotorQueries==1&&preview.sightMissionCalls==1&&preview.sightRemoveCalls==1&&
                 preview.sightAddCalls==1&&preview.sightPostCalls==1&&preview.alternateQueries==1&&
                 preview.alternateTypeQueries==3&&preview.alternateMissionQueries==0&&preview.alternateResult==0&&
-                preview.effectCellPointQueries==2&&preview.effectCellQueries==3&&preview.permissionQueries==2&&
+                preview.sightRevealAreas==1&&preview.sightReveals==1&&preview.sightRemovals==0&&
+                preview.sightMaskCalls==383&&preview.sightRedraws==282&&preview.sightFinalRange==5&&preview.sightFinalActive==1&&
+                preview.effectCellPointQueries==2&&preview.effectCellQueries==3&&preview.permissionQueries==1&&
                 preview.scratchStores==1&&preview.positionChildCalls==1&&preview.mapAssociationCalls==2&&preview.dirtyCalls==1&&preview.tailActiveStore==1&&
                 preview.positionCell==preview.currentCell&&preview.positionCloakExit==0&&preview.positionCloakPredicateQueries==0&&
                 preview.dirtyCell==preview.currentCell&&preview.dirtyPrefixExit==0,

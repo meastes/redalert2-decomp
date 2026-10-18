@@ -41,10 +41,10 @@ nonnull resident results and every alternate branch rather than inventing their
 effects. Actual nonempty ownership is proved separately in
 `BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md`.
 
-The four sight calls remain the separately recovered Mission Commence, removal,
-addition and post-sight kernels. The original oracle supplies their dispatch
-boundaries here so this receipt measures parent order without reclassifying the
-separate child proofs. Map lookup, current-Cell lookup, target-coordinate and
+In this parent-only receipt, the four sight calls remain the separately recovered
+Mission Commence, removal, addition and post-sight kernels supplied at their
+dispatch boundaries. The newer joined sight receipt executes those children in
+the complete bounded guest without relabelling this earlier projection. Map lookup, current-Cell lookup, target-coordinate and
 `4C7220` effects are also supplied boundaries. The locomotor predicate and the
 simple mission/resident/type helpers execute original instructions.
 
@@ -76,16 +76,17 @@ Cell target. The initialized resident owner and recovered `4C7220` child are now
 composed with this parent over the actual Boot Camp GI in a discarded preview.
 The strengthened joined proof separately replaces this parent receipt's supplied
 coordinate/getter/target boundaries with actual code and actual Cell ownership.
-Production wiring still requires the joined sight children and the Cell-crossing
-call schedule.
+The sight children are now joined separately; production wiring still requires
+the exact Cell-crossing call schedule.
 
 The discarded composition in `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md` now
 binds those actual owners through both child permission decisions. The separately
 verified permission-success continuation bypasses the first active-placement
 predicate and stores actor byte `+32D = 1` in the tail before the position/map/
 dirty boundaries. The later joined coordinate proof closes the parent map and
-target-coordinate boundaries. Production Cell-crossing notification remains
-unscheduled pending joined sight ownership and the calling schedule.
+target-coordinate boundaries. The newer sight-child receipt closes that named
+join. Production Cell-crossing notification remains unscheduled pending the
+exact calling schedule.
 
 ## Reproduce
 

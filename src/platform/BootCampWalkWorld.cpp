@@ -24,7 +24,7 @@ bool hasAbility(const std::string& value,const char* wanted){
 }
 }
 BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefinition& mission,
-    const Ini& source,const Ini& rules,const Ini& art):assets_(assets),mission_(mission),
+    const Ini& source,const Ini& rules,const Ini& art):assets_(assets),mission_(mission),source_(source),rules_(rules),art_(art),
     subcells_(readInfantrySubcellData(readFile(preparedDataPath(assets.engineDataSource,"infantry-subcell-data.bin")),assets.engineDataSource)),
     numbers_{assets.driveData->directionsToTargets,0,[&assets](double v){return tableSqrt(assets.renderData,v);},
         [&assets](double v){return tableSine(assets.rasterData,v);},[&assets](double v){return tableCosine(assets.rasterData,v);}} {
@@ -156,13 +156,35 @@ bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return f
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
 BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreview(int id){
     if(!player(id))throw std::invalid_argument("Boot Camp update-position preview supports only the player GI");
-    auto& a=actors_.at(id);if(!a.target494)throw std::invalid_argument("Boot Camp update-position preview requires an actual Cell target");
+    const auto& sourceActor=actors_.at(id);if(!sourceActor.target494)throw std::invalid_argument("Boot Camp update-position preview requires an actual Cell target");
+    std::size_t targetIndex=map_->cells.size();
+    for(std::size_t i=0;i<map_->cells.size();++i)if(sourceActor.target494==&map_->cells[i].attributes.input){targetIndex=i;break;}
+    if(targetIndex==map_->cells.size())throw std::invalid_argument("Boot Camp update-position preview target is not an actual Cell");
+    BootCampWalkWorld preview(assets_,mission_,source_,rules_,art_);
+    preview.actors_.at(id)=sourceActor;
+    preview.actors_.at(id).target494=&preview.map_->cells[targetIndex].attributes.input;
+    preview.sight_.at(id)=sight_.at(id);
+    auto result=preview.composeUpdatePositionPreviewOwned(id);
+    const auto translate=[this,&preview](std::uintptr_t identity){
+        for(std::size_t i=0;i<preview.map_->cells.size();++i)
+            if(identity==reinterpret_cast<std::uintptr_t>(&preview.map_->cells[i].attributes.input))
+                return reinterpret_cast<std::uintptr_t>(&map_->cells[i].attributes.input);
+        if(identity==reinterpret_cast<std::uintptr_t>(&preview.map_->fallback.input))
+            return reinterpret_cast<std::uintptr_t>(&map_->fallback.input);
+        throw std::logic_error("Discarded Boot Camp preview returned a foreign Cell identity");
+    };
+    result.currentCell=translate(result.currentCell);result.targetCell=translate(result.targetCell);
+    result.positionCell=translate(result.positionCell);result.dirtyCell=translate(result.dirtyCell);
+    return result;
+}
+BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreviewOwned(int id){
+    auto& a=actors_.at(id);auto& sight=sight_.at(id);
     PositionCompositionResult result;
     struct SuppliedState {
         const void* alternate=nullptr;const void* locomotor=nullptr;const void* effect=nullptr;const void* eventTarget=nullptr;
         std::int32_t mode=0,animation=-1,typeFootprint=0,scratch=0x12345678;
         std::int16_t footprintX=0,footprintY=0;
-        std::uint8_t bridge=0,typeSpecial=0,flag77=0,active=0,flag373=0,state59a=0x5a,state59c=0x5c;
+        std::uint8_t bridge=0,typeSpecial=0,flag77=0,flag373=0,state59a=0x5a,state59c=0x5c;
         std::uint8_t locomotorOwner=1;
     } supplied;
     supplied.locomotor=&supplied.locomotorOwner;
@@ -196,10 +218,14 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     };
     parent.targetCoordinates=[this,&result](const void* target){++result.targetCoordinateQueries;return walking_->targetCoordinates(target);};
     parent.locomotorPredicate=[&](const void* owner){++result.locomotorQueries;return owner==supplied.locomotor;};
-    parent.sight.missionTransition=[&]{++result.sightMissionCalls;};
-    parent.sight.removeSight=[&](auto,auto,auto,auto){++result.sightRemoveCalls;};
-    parent.sight.addSight=[&](auto,auto,auto,auto){++result.sightAddCalls;};
-    parent.sight.postSight=[&](Coord,auto,auto,auto){++result.sightPostCalls;};
+    const auto visibilityBefore=visibilityWorld_->state();
+    parent.sight.missionTransition=[this,id,&result]{++result.sightMissionCalls;(void)walking_->commence(id);};
+    parent.sight.removeSight=[this,id,&result](auto first,auto second,auto explicitOnly,auto explicitHouse){
+        ++result.sightRemoveCalls;removeSight(id,first,second,explicitOnly,explicitHouse);};
+    parent.sight.addSight=[this,id,&result](auto first,auto second,auto explicitOnly,auto explicitHouse){
+        ++result.sightAddCalls;addSight(id,first,second,explicitOnly,explicitHouse);};
+    parent.sight.postSight=[this,&result](Coord coordinates,auto inner,auto outer,auto disabled){
+        ++result.sightPostCalls;visibilityWorld_->refreshPostSight(coordinates,inner,outer,disabled);};
 
     InfantryPositionEffectsE1Services effects;
     effects.alternateQuery=[&](const void* target){
@@ -242,11 +268,18 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
         {a.ground.position,a.object.mission.queuedA0,a.target494,supplied.alternate,supplied.locomotor,
          sight_.at(id).lastRange1f4,supplied.bridge,a.onMap7d,a.special370,supplied.typeSpecial},
         {a.ground.position,supplied.alternate,supplied.effect,supplied.eventTarget,supplied.mode,supplied.animation,
-         supplied.footprintX,supplied.footprintY,supplied.bridge,a.onMap7d,supplied.flag77,supplied.active,
+         supplied.footprintX,supplied.footprintY,supplied.bridge,a.onMap7d,supplied.flag77,sight.enabled32d,
          supplied.flag373,supplied.state59a,supplied.state59c,supplied.typeFootprint},2,parent,effects);
     result.permissionSuccessContinuation=true;
-    result.tailActiveStore=supplied.active;
-    if(supplied.state59a||supplied.state59c||supplied.scratch||supplied.active!=1)throw std::logic_error("Boot Camp discarded position preview stores differ");
+    result.tailActiveStore=sight.enabled32d;
+    const auto visibilityAfter=visibilityWorld_->state();
+    result.sightRevealAreas=int(visibilityAfter.revealAreas-visibilityBefore.revealAreas);
+    result.sightReveals=int(visibilityAfter.sightAdds-visibilityBefore.sightAdds);
+    result.sightRemovals=int(visibilityAfter.sightRemovals-visibilityBefore.sightRemovals);
+    result.sightMaskCalls=int(visibilityAfter.maskCalls-visibilityBefore.maskCalls);
+    result.sightRedraws=int(visibilityAfter.redraws-visibilityBefore.redraws);
+    result.sightFinalRange=sight.lastRange1f4;result.sightFinalActive=sight.active1e4;
+    if(supplied.state59a||supplied.state59c||supplied.scratch||sight.enabled32d!=1)throw std::logic_error("Boot Camp discarded position preview stores differ");
     return result;
 }
 void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){

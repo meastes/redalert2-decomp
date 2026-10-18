@@ -1,10 +1,11 @@
 # Boot Camp update-position ownership preview
 
 The complete bounded `500AA0 -> 4C7220` composition now has an explicit
-discarded preview over the actual Boot Camp player GI, current and target Cells,
-primary resident lists, mission record and map-permission inputs. The preview
-does not schedule the chain during movement and commits none of its mutable
-effects.
+discarded preview over a disposable copy of the actual Boot Camp owner graph.
+It copies the player GI state, rebinds the selected target to the corresponding
+clone Cell, and retains the current/target Cells, primary resident lists,
+mission and visibility owners. The preview does not schedule the chain during
+movement and commits none of its mutable effects.
 
 ## Composition and ownership
 
@@ -20,18 +21,21 @@ The preview requires an actual player-GI Cell order. It binds:
 - all eleven mission calls to the actual GI mission record;
 - parent and child on-map fields to the one actual GI byte;
 - target-kind 11 only after validating the actual Cell owner; and
-- both child permission calls to recovered `mapCellPermitted` with the actual
-  Day 1 permission shape and Cell table.
+- the entered child permission calls to recovered `mapCellPermitted` with the
+  actual Day 1 permission shape and Cell table; and
+- Mission Commence, sight removal, sight addition and post-sight refresh on one
+  cloned GI/mission/visibility owner graph.
 
 The coordinate target, current Cell and target Cell remain distinct identities.
 The preview supplies stable local ownership for alternate target, locomotor,
 bridge/type/footprint/effect flags and the two cleared state bytes. Kind-2 and
-kind-1 searches, Cell `+EC`, alternate query, Cell `+12C`/object fields,
-the state-changing sight children remain named supplied boundaries. The position
-child uses the recovered bounded `6C2990` prefix on the actual current Cell; map
-associations use actual recovered Cell lookup ownership; dirty dispatch uses the
-recovered bounded `47BB30` prefix. They operate only on the discarded local
-preview or are observed with counters and cannot mutate the live world.
+kind-1 searches, Cell `+EC`, alternate query and Cell `+12C`/object fields remain
+named supplied boundaries. The position child uses the recovered bounded
+`6C2990` prefix on the actual current Cell; map associations use actual recovered
+Cell lookup ownership; dirty dispatch uses the recovered bounded `47BB30` prefix.
+The sight children reach the recovered reveal/change/discovery/mask/redraw
+kernels through the clone's shared visibility owner. Every mutation is confined
+to the disposable graph.
 
 ## Actual Day 1 result
 
@@ -47,36 +51,41 @@ the preview observes:
 - one actual target-owner/kind validation and one actual target-coordinate
   query;
 - one supplied locomotor-owner predicate;
-- one call to each discarded sight boundary;
+- one actual call each to Mission Commence, sight removal, sight addition and
+  post-sight refresh, producing one reveal-area add, 383 mask calls, 282 redraws
+  and final sight range 5/active state;
 - one recovered alternate selector, two actual coordinate-to-Cell-point queries,
   three actual effect Cell bindings and one scratch store;
-- two actual permission queries; and
-- one recovered position-prefix call, two actual map associations, one recovered
-  dirty prefix call on the same actual Cell and the discarded local actor-byte
-  `+32D = 1` store.
+- one actual permission query, because the same actor byte `+32D` that enabled
+  sight is already set when the tail reaches its conditional second query; and
+- one recovered position-prefix call, two actual map associations and one
+  recovered dirty prefix call on the same actual Cell while retaining actor byte
+  `+32D = 1`.
 
 The actual Day 1 Cell is permitted. Exact binary inspection and fresh original
 differential tests establish that the first successful permission result bypasses
-the vtable `+468` active-placement predicate and joins `4C792B`. The entered
-`6C2B40` tail calls permission again; success stores actor byte `+32D = 1`, then
-continues through the position child, two map associations and dirty effect.
+the vtable `+468` active-placement predicate and joins `4C792B`. In initially
+disabled cases, the entered `6C2B40` tail queries permission again and stores
+actor byte `+32D = 1`. In the actual enabled Day 1 preview it preserves that
+shared byte and skips the conditional second query. Both continue through the
+position child, two map associations and dirty effect.
 The preview reaches that complete bounded continuation on the actual owners.
 The position Cell's supplied initialized cloak-generator mask is zero, so
 recovered `6C2990` returns before its actor predicate and global traversal.
 The dirty Cell has overlay `-1`, so recovered `47BB30` returns at its first gate
 before reading the player GI resident.
 
-Its mutable state bytes, active byte and scratch belong to the discarded local
-record. Normal and sanitizer owner checks verify that Walk state, mission state,
-visibility state, Cells, target and time are unchanged. A nonplayer request
-refuses before any preview work.
+Its mutable state bytes, mission/timer fields, sight fields, visibility Cells and
+scratch belong to the disposable graph. Normal and sanitizer owner checks verify
+that live Walk state, mission state, visibility state, Cells, target and time are
+unchanged. A nonplayer request refuses before any preview work.
 
 The full application rebuild, all 113 normal CTests, all 112 SDL-disabled
 sanitizer CTests and 1,340 Python tests pass. The focused owner check passes
 under normal and sanitizer builds. A fresh 106-tick host-display SDL
 regression passes selection, movement, drawing, pause, refusal, Stop, repeated
 order and deselection at
-`private/boot-camp-20261018/parent-coordinate-children-sdl-a2/`. Its report retains
+`private/boot-camp-20261018/sight-children-sdl-a1/`. Its report retains
 `objectives_enabled: false`; it proves unchanged runtime behavior only.
 
 ## Exact evidence, limits and next recovery
@@ -90,13 +99,17 @@ coordinate children and target Cell/floor ownership. Canonical receipts are
 expectation SHA256 values are respectively
 `c21f49f5f4b472ad01991dbe48f7cdaa4e2debec16075d53cdf3b8733300c60a` and
 `fd506fc88c32dd1774d80d45466f2c2c62be2b23638e50c3bff82691084e49c4`.
-Normal, sanitizer and uncached replays pass for both. The actual-owner preview is
-local native integration evidence; no result is committed and its supplied
-service values remain explicit.
+Normal, sanitizer and uncached replays pass for both. The newer joined sight
+receipt is
+`private/boot-camp-20261018/update-position-sight-children-e1-fresh-a5/` with
+expectation SHA256
+`97469dad5f194049a21234fe09e4f29c355182d4d53c6bc1d6c73489fd77ebf2`.
+It executes all three first sight children in 80 roots and complete post-sight in
+two roots; normal, sanitizer and uncached replays pass. The disposable-owner
+preview is native integration evidence and commits no result.
 
-Production Cell-crossing or arrival scheduling still requires exact cloak-mask
-startup or an explicit bounded policy, the state-changing sight children and
-evidence for the calling schedule. The entered cloak effect and resident-bearing
+Production Cell-crossing or arrival scheduling still requires exact evidence
+for the calling schedule and any remaining entered parent effects. The entered cloak effect and resident-bearing
 dirty branch remain outside the actual zero-mask/no-overlay Day 1 preview path.
 Runtime walking, SDL Objective 1 and existing sight scheduling remain unchanged.
 

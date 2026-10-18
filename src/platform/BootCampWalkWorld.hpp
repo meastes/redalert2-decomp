@@ -17,6 +17,9 @@ namespace ra2 {
 class BootCampWalkWorld {
     const GameAssets& assets_;
     const MissionDefinition& mission_;
+    const Ini& source_;
+    const Ini& rules_;
+    const Ini& art_;
     InfantrySubcellData subcells_;
     WalkMovementNumerics numbers_;
     InfantryWalkType type_;
@@ -61,6 +64,8 @@ public:
         int residentSearches=0,kindQueries=0,nextReads=0;
         int kind2Queries=0,kind1Queries=0,targetKindQueries=0,targetCoordinateQueries=0;
         int locomotorQueries=0,sightMissionCalls=0,sightRemoveCalls=0,sightAddCalls=0,sightPostCalls=0;
+        int sightRevealAreas=0,sightReveals=0,sightRemovals=0,sightMaskCalls=0,sightRedraws=0;
+        int sightFinalRange=0,sightFinalActive=0;
         int alternateQueries=0,alternateTypeQueries=0,alternateMissionQueries=0,alternateResult=-1;
         int effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
@@ -70,6 +75,9 @@ public:
         std::uintptr_t dirtyCell=0;
         int dirtyPrefixExit=-1;
     };
+private:
+    PositionCompositionResult composeUpdatePositionPreviewOwned(int);
+public:
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;
     BootCampWalkWorld& operator=(const BootCampWalkWorld&)=delete;

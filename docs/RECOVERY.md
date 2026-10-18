@@ -28,8 +28,12 @@ target-coordinate chains with592 ordered fallback stores. The48 entered chains
 also execute complete508530/6C1380,192 actual548070 map calls and48 complete
 6C2990/47BB30 early-return children over shared owners. They contain752 actual
 mission queries; sixteen permission-success cases store actor32D. Normal,
-sanitizer and uncached-inspection replays retain80 hits and zero misses. Sight
-effects and production scheduling remain supplied or unverified.
+sanitizer and uncached-inspection replays retain80 hits and zero misses. The
+newer [sight-child join](INFANTRY_UPDATE_POSITION_SIGHT_CHILDREN_E1_1006.md)
+adds80 complete594C50/6D5E90/6D5C30 roots,2 complete54A550 roots,12 supplied
+reveal calls and490 supplied mask/redraw calls in the same guest. Its normal,
+sanitizer and uncached replays also retain80 hits and zero misses. Production
+scheduling remains unverified.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 match80 fresh complete base4C7220 roots and48 entered complete6C2B40 tails with
