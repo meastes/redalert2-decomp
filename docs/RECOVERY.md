@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Ordinary Infantry and shared Foot destinations](INFANTRY_DESTINATION_1006.md)
+match707 complete roots in439 sequences, with actual House/mission/Walk/QI/class
+and ordered target/reference/timer behavior. Coordinates/map/animation and
+initial records/scratch remain supplied. Rebuilt tank replays retain all819
+historical sequences through the same kernel with independently checked original
+provenance. Normal/sanitizer/uncached replays,79/78 CTests and1,248 Python tests
+pass. Moving parent retarget48C, production E1 ownership/Process/drawing/SDL and
+objective transitions remain unjoined. No gameplay observation or whole-game claim.
+
 [Walk interface commands and Process](WALK_COMMANDS_1006.md) match942 complete
 command roots and10,040 Process roots with451 command roots/three initializers.
 Actual Infantry guards/reset/projection retain ordered stores and committed heads;

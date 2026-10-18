@@ -12,7 +12,7 @@ from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 SOURCES=tuple(dict.fromkeys((*parent.SOURCES,
  'src/sim/BorrowedUnitAdmission.hpp','src/sim/UnitNextCell.hpp','src/sim/UnitNextCell.cpp',
- 'src/sim/UnitDestination.hpp','src/assets/BorrowedPreparedUnitAdmission.hpp',
+ 'src/sim/UnitDestination.hpp','src/sim/FootDestination.hpp','src/assets/BorrowedPreparedUnitAdmission.hpp',
  'src/assets/PreparedUnitMembership.hpp','src/assets/PreparedUnitMembership.cpp',
  'src/sim/GroundDriveProcess.hpp','src/sim/GroundDriveAdvance.hpp','src/sim/GroundDriveOverlay.hpp','src/sim/GroundMovementPlacement.hpp',
  'src/sim/ActorGroundState.hpp','src/sim/UnitMembership.hpp','src/sim/UnitMembership.cpp',

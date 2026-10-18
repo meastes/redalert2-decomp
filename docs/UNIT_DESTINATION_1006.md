@@ -1,5 +1,11 @@
 # Ordinary Unit Cell destination effects
 
+The later [Infantry destination join](INFANTRY_DESTINATION_1006.md) extracts this
+Foot algorithm into a shared borrowed kernel without changing these819 sequences.
+Use its explicit current-native replay adapter for rebuilt runners; the original
+strict comparator and canonical v3 receipt remain unchanged. The scope below
+describes this earlier Unit checkpoint.
+
 `UnitDestination.hpp` adds a separate **unwired** ordinary Unit → Foot → Drive
 destination dependency. It borrows the existing `GroundDriveProcessState`; it
 does not own or mirror another Drive. Unit target references, Drive coordinate

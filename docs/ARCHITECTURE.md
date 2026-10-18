@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Infantry destinations](INFANTRY_DESTINATION_1006.md) now bind Walk to the same
+borrowed Foot target/reference/timer kernel used by Unit/Drive. The ordinary
+Infantry parent preserves raw House/IsMoving/mission guards and only-head route
+clearing. Coordinates/map/animation/initial state remain supplied in its proof;
+moving parent retarget48C refuses. No second movement implementation, actor/map
+owner or application default is introduced. Production E1/Process/drawing and
+SDL walking remain next; the Boot Camp preview is still static.
+
 [Walk interface commands](WALK_COMMANDS_1006.md) use the existing Walk state and
 share Stop with arrival. A separate queued diagnostic issues actual Move_To/Stop
 before full Process on the same actors/Cells and actual admission/speed/head.
