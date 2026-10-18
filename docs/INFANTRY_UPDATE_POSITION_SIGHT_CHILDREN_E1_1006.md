@@ -56,12 +56,14 @@ validator receipts and are not canonical replay inputs.
 ## Discarded Boot Camp preview
 
 `BootCampWalkWorld::composeUpdatePositionPreview` now constructs a disposable
-owner graph, copies the selected GI state, rebinds its actual Cell target into
-the clone, and executes the complete native four-child schedule there. It does
-not mutate and restore the live world. At the stock Day 1 start the clone records
-one reveal-area add, 383 total mask calls across reveal and post-refresh, 282
-redraws, final sight range 5 and active sight. The result's logical Cell
-identities are translated back to the corresponding live owners for inspection.
+owner graph, copies the initialized selected GI/order state, rebinds its actual
+Cell target into the clone, and advances recovered Walk Process until
+selected-head notification kind 2 invokes the complete native four-child
+schedule. For `(57,89) -> (59,89)`, it fires on Process call 26 at Cell
+`(58,89)`. The clone records one reveal-area add, 383 total mask calls across
+reveal and post-refresh, 282 redraws, final sight range 5 and active sight. The
+result's logical Cell identities are translated back to corresponding live
+owners for inspection.
 Normal and sanitizer owner checks prove the live Walk, mission, visibility,
 Cell, target and tick owners remain unchanged.
 
@@ -73,11 +75,11 @@ order and deselection at
 `objectives_enabled: false`; it verifies unchanged runtime behavior rather than
 production sight scheduling.
 
-This is discarded composition and exact original child evidence, not a
-production Cell-crossing schedule. `step()`, Walk arrival and SDL do not invoke
-the parent. Objective 1 remains disabled. The next gate is the exact
-Cell-crossing producer/schedule and any remaining entered parent effects needed
-before committing these mutations to the live world.
+This is discarded scheduled composition and exact original child evidence.
+`step()`, live Walk arrival and SDL do not invoke the parent. Objective 1 remains
+disabled. Exact caller inspection is recorded in
+`WALK_UPDATE_POSITION_SCHEDULE_1006.md`; the next gate is a joined original
+Walk-to-parent root and its post-callback late-byte behavior.
 
 ## Reproduce
 

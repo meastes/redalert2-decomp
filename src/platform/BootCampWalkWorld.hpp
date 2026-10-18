@@ -70,6 +70,8 @@ public:
         int effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
         int tailActiveStore=0;
+        int arrivalNotifications=0,arrivalKind=-1,arrivalProcessCalls=0;
+        Coord arrivalPosition{};
         std::uintptr_t positionCell=0;
         int positionCloakExit=-1,positionCloakPredicateQueries=0;
         std::uintptr_t dirtyCell=0;
@@ -98,7 +100,7 @@ public:
     bool stop(int id,std::string& status);
     void step();
     // Explicit composition seams for verification. Production arrival remains
-    // unwired pending the complete500AA0 E1 path and crossing-producer audit.
+    // unwired pending a joined original Walk-to-500AA0 selected-head root.
     void composeSight(int id);
     void composePostSight(int id);
     void composeArrivalSight(int id);

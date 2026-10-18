@@ -1,5 +1,39 @@
 # Handoff — original Boot Camp recovery
 
+## Exact Walk producer for update-position — 2026-10-18 UTC
+
+Exact inspection pins the production producer to selected-head Walk arrival,
+not the geometric Cell-crossing tail. After `Mark(0)`, route/location/Cell/height
+stores and head transfer, `71F192` pushes `2` and `71F196` calls Infantry vtable
+slot `+174 -> 500AA0`. Only after return does Walk reread actor bytes `+7D/+76/+7A`.
+The separate `71F4ED..71F534` crossing tail calls current-Cell `548000` and dirty
+`47BB30` only. Read
+[WALK_UPDATE_POSITION_SCHEDULE_1006.md](WALK_UPDATE_POSITION_SCHEDULE_1006.md).
+
+Inspection receipt is
+`private/boot-camp-20261018/walk-update-position-schedule-a1.json`. Complete
+`71E220` is 4,967 bytes with SHA256
+`c1d2fff335d910d70882a6f3c51d2fe05255299da2b6a3d764df7778d892f896`;
+the 516-byte selected-head block has SHA256
+`3ca7d638c5674c470f2db49835573349595a77b0fb2250bcb13310121ab672c0`.
+
+The discarded Boot Camp preview now advances actual recovered Walk Process on
+its disposable graph. For `(57,89) -> (59,89)`, callback `2` fires once on call
+26 at `(58,89)`. Because arrival has already executed `Mark(0)`, its three
+kind-6 probes are empty with zero GI kind/Next queries. The complete native
+parent/child result still records one sight add, 383 masks, 282 redraws and final
+range 5/active sight, while all live owners remain unchanged.
+
+The full rebuild, all 113 normal CTests, all 112 SDL-disabled sanitizer CTests
+and 1,342 Python tests pass. A fresh 106-tick host-display SDL regression passes
+at `private/boot-camp-20261018/walk-update-position-schedule-sdl-a1/`; its report
+retains `objectives_enabled: false`.
+
+This is inspected caller evidence and scheduled native composition, not a joined
+original Walk-to-`500AA0` root or live scheduling. Next execute that joined root
+and verify its post-callback late-byte behavior before enabling runtime sight or
+Objective 1. No workers, Windows actions or runtime executable reads.
+
 ## Complete Boot Camp sight children in the joined parent — 2026-10-18 UTC
 
 Fresh complete `500AA0 -> 4C7220 -> 6C2B40` proof now executes complete Mission
@@ -34,11 +68,10 @@ regression passes at
 `private/boot-camp-20261018/sight-children-sdl-a1/`; its report retains
 `objectives_enabled: false` and proves unchanged runtime behavior only.
 
-This closes the named sight-child join, not the production crossing schedule.
-Cell-crossing production and SDL Objective1 remain disabled. Next recover the
-exact crossing producer/schedule and audit any remaining entered parent effects
-before committing the composed mutations to the live world. No workers, Windows
-actions or runtime executable reads.
+This closes the named sight-child join. The newer opening section identifies the
+selected-head caller and schedules the disposable native composition. Live SDL
+Objective1 remains disabled pending one joined original Walk-to-parent root and
+its late-byte behavior. No workers, Windows actions or runtime executable reads.
 
 ## Complete Boot Camp parent coordinate chain — 2026-10-18 UTC
 

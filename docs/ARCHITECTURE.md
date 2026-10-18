@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Walk selected-head update-position schedule](WALK_UPDATE_POSITION_SCHEDULE_1006.md)
+pins `71F196` as the sole Walk `+174` dispatch, argument `2`, and Infantry vtable
+target `500AA0`. Mark0/head transfer precede it and live `+7D/+76/+7A` reads
+follow it. The geometric crossing tail has current-Cell/dirty calls only. The
+discarded Boot Camp owner now advances actual Walk until this service fires and
+then runs the complete native composition at Cell `(58,89)`. Runtime remains
+unchanged pending a joined original Walk-to-parent root.
+
 [Ordinary E1 weapon selection](INFANTRY_WEAPON_SELECTION_E1_1006.md) recovers
 complete base508530 and its complete common6C1380 selector through actual type,
 normal/elite slot, mission and Infantry-kind helpers to the null-target exit.
@@ -11,13 +19,13 @@ nonnull targets, combat and production position scheduling remain outside scope.
 complete base6C2990 bytes through actual coordinates, map lookup and Cell+78
 House-bit testing. The discarded Boot Camp preview binds the actual zero-mask
 Cell and exits before the supplied actor predicate/global object effects.
-Nonzero cloak ownership and production Cell-crossing scheduling remain open.
+Nonzero cloak ownership and the live selected-head caller join remain open.
 
 [Cell dirty-effect early returns](CELL_DIRTY_EFFECT_1006.md) recover complete
 base47BB30 bytes through its five ordered overlay/data/slope/flags/resident gates.
 The discarded Boot Camp update-position preview binds the actual tail Cell and
 proves its overlay-mismatch return before the live GI resident is read. The
-resident-bearing effect and production Cell-crossing schedule remain open.
+resident-bearing effect and the live selected-head caller join remain open.
 
 [Boot Camp update-position preview](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md)
 composes the bounded complete parent/child through actual GI, target/current
@@ -27,8 +35,8 @@ predicate and reaches the selector/map/cloak/dirty children. Fresh complete
 original proofs execute those children and the sight roots in the same guest
 over shared actor/type/House/Cell/table/fallback owners. The preview runs the
 four native sight children on a disposable shared visibility/mission graph and
-commits nothing. Runtime remains unchanged pending the exact production
-Cell-crossing schedule.
+commits nothing. The newer scheduled preview reaches it through actual recovered
+Walk arrival; runtime remains unchanged pending the joined original caller root.
 
 [Boot Camp Cell resident-search ownership](BOOT_CAMP_RESIDENT_SEARCH_WORLD_1006.md)
 binds the recovered initialized kind-6 search to actual mutable Cell heads and
@@ -47,7 +55,7 @@ replaces the walking host's copied coordinate target with the selected actual
 mutable-map `MapCellInput`. Target identity and center/floor coordinates now
 share that stable owner, with focused normal/sanitizer and SDL acceptance. The
 bounded Infantry update-position/effects composition remains unscheduled pending
-the remaining state-changing child ownership and Cell-crossing schedule.
+the joined original selected-head caller root and remaining entered effects.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 compose the complete bounded base500AA0 path with complete base4C7220 and its
@@ -58,9 +66,9 @@ lookups, actual47BA50/4706C0 target center/floor, complete508530/6C1380,
 actual548070, complete6C2990's zero-mask exit and complete47BB30's overlay exit.
 The newer [sight-child join](INFANTRY_UPDATE_POSITION_SIGHT_CHILDREN_E1_1006.md)
 executes complete594C50/6D5E90/6D5C30 in all 80 roots and complete54A550 in two,
-while retaining reveal/mask/redraw as explicit leaves. It remains SDL-free and
-unscheduled pending the exact production Cell-crossing schedule. Its discarded
-Boot Camp owner composition is recorded above.
+while retaining reveal/mask/redraw as explicit leaves. The exact selected-head
+producer and discarded scheduled owner composition are recorded above; a joined
+original caller root still gates live scheduling.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 add complete SDL-free base4C7220 ordinary-E1 handling and its entered complete
@@ -82,8 +90,8 @@ actual Boot Camp parent/child service composition and scheduling stay open.
 the complete Mission Commence kernel through `PreparedInfantryWalk`, then composes
 all four verified children on one GI/shared visibility owner. The complete
 bounded parent now executes these child roots in the joined fixture and on a
-disposable native owner graph. It remains unscheduled pending the exact crossing
-producer, so Walk arrival and SDL remain unchanged.
+disposable native owner graph. The exact Walk producer is now pinned separately;
+Walk arrival and SDL remain unchanged pending the joined original caller root.
 
 [Post-sight visibility refresh](POST_SIGHT_REFRESH_1006.md) adds complete
 SDL-free base54A550 over generated visibility spread ownership. It preserves
