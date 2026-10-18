@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[First-objective production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now
+bind actual Tag043BD15C, Trigger043B011C and its two structure owners inside the
+application walking world. Shared lifetime cleanup is complete in a native
+diagnostic composition. Action effects and the actual discovery producer/schedule
+remain unjoined, so ordinary play still cannot advance Objective1.
+
 [Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered
 Trigger calls to actual Destroy/Object/null Cell/deferred-queue policy. Expiration
 broadcast/drain and production mission associations remain unjoined, as do genuine

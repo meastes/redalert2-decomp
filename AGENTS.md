@@ -142,6 +142,16 @@ owners and the full Trigger-then-Tag cleanup order. Generic kind38 recipients,
 initial associations and production mission owners remain supplied; discovery,
 scheduling/actions and runtime are unchanged.
 
+Read `docs/BOOT_CAMP_MISSION_WORLD_1006.md` before changing the application
+mission owner. `BootCampWalkWorld` now owns actual Tag043BD15C, Trigger043B011C
+and structures1019675/1019676 with four physical lifetime registries and the two
+shared owners. The current native composition uses a diagnostic no-effect action
+callback to verify discovery, action traversal and complete cleanup. Production
+discovery refuses before mutation without recovered action effects, and no runtime
+producer calls it. Preserve that gate; do not turn arrival or diagnostic callbacks
+into objective progress. Next recover encountered actions and genuine discovery/
+scheduling before SDL Objective1 acceptance.
+
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,
 vacated-Cell entry and independent later commands. Normal `--owned-demo` explicitly

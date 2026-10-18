@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) use the
+user-supplied Day1 mission records and independently recovered base kernels. Public
+class names establish no owner association, action behavior or scheduler policy.
+The Other2 spelling association is explicit supplied startup policy. No public/
+header/generated/lifted code, table, dependency or application executable read
+was incorporated.
+
 [Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
 follow independently inspected/executed base6EDBA0 and6B4040 plus the already
 recovered base cleanup/Tag destruction roots. Pinned YRpp TriggerClass/TagClass

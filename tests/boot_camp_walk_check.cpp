@@ -50,6 +50,25 @@ int main(int argc,char** argv){try{
                 "Day1 Value-only inputs must reach shared resource records");
     }
     const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
+    {
+        BootCampWalkWorld trial(assets,mission,source,rules,art);const auto initialMission=trial.missionWorld().state();
+        require(initialMission.tagInstances==2&&initialMission.taggedStructures==2&&initialMission.deferred==0,
+                "First objective mission owners differ");
+        require(initialMission.registryCounts==std::array<std::int32_t,4>{1,2,2,1},"First objective shared registries differ");
+        bool refusedEffects=false;try{(void)trial.missionWorld().discoverStructure(1019675);}
+        catch(const std::invalid_argument& e){refusedEffects=std::string(e.what()).find("action effects")!=std::string::npos;}
+        require(refusedEffects&&trial.missionWorld().state().taggedStructures==2,"Missing action effects must refuse before mission mutation");
+        std::vector<int> actions;trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){actions.push_back(action.kind);return std::uint8_t(0);});
+        require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
+        const auto queued=trial.missionWorld().state();
+        require(actions==std::vector<int>({11,4,17,19,37,54,53,21,54,53}),"First objective action traversal differs");
+        require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
+                "Discovery must queue destroyed Trigger then detached Tag");
+        require(queued.registryCounts==std::array<std::int32_t,4>{1,1,1,1},"Expiration must preserve only pre-destruction shared owners");
+        trial.missionWorld().drainDeferred();const auto drained=trial.missionWorld().state();
+        require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
+                drained.registryCounts==std::array<std::int32_t,4>{0,0,0,0},"First objective lifetime did not drain shared owners");
+    }
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
     require(players==1&&world.actors().size()==5,"Expected one player among five GIs");const auto initial=world.actor(player).ground.position;
     require(initial==Coord{57*256+192,89*256+192,assets.cell(57,89)->z*104},"Player start differs from map/subcell/floor inputs");
@@ -78,5 +97,5 @@ int main(int argc,char** argv){try{
     require(world.move(player,59,89,status),"Idle repeated order must succeed");finish(world,player);
     require(world.move(player,57,89,status),"Return route must succeed");finish(world,player);
     require(world.actor(player).ground.position.x/256==57&&world.actor(player).ground.position.y/256==89,"Return route missed starting Cell");
-    std::cout<<"Boot Camp actual GI/map owners: "<<acceptedRoutes<<" starting directions, Stop/repeated orders, refusal isolation and terrain policies PASS\n";
+    std::cout<<"Boot Camp actual GI/map/first-objective mission owners: "<<acceptedRoutes<<" starting directions, Stop/repeated orders, refusal isolation and terrain policies PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

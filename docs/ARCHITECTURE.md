@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now live
+inside the application walking world for the actual first-objective Tag, Trigger
+and two structures. They borrow the recovered discovery/lifetime kernels and four
+shared registries. Missing action effects refuse before mutation, and no runtime
+producer calls discovery yet. A diagnostic native check completes owner cleanup;
+walking and objective state remain unchanged.
+
 [Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
 borrow the live deferred queue and four physical registries, with two registries
 shared by Trigger and Tag. Complete Trigger destruction and Tag pointer expiration

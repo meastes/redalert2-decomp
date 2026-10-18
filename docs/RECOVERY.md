@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) compose the
+existing exact Unit-discovery and mission-lifetime kernels on actual Day1
+Tag043BD15C, Trigger043B011C and structures1019675/1019676. Normal/sanitizer native
+checks preserve four shared registries, Trigger-then-Tag queue order and complete
+drain. No new original execution occurred; exact behavior remains bounded by the
+existing kernel receipts. Action effects, discovery scheduling and runtime
+objective progress remain unjoined, so no lesson completion claim follows.
+
 [Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
 match256 fresh original sequences /144 complete Tag pointer-expiration calls /112
 complete Trigger deleting destructors, including16 complete combined cleanup paths
