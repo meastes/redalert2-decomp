@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Mission Trigger controls](MISSION_TRIGGER_CONTROL_1006.md) follow independently
+inspected/executed base6ADAE0,6AF1EA,6B1F10,6AF217,6EDB60 and6EDB70. Public
+action names are hypotheses only; the base jump table, registry, Type fields,
+difficulty gates and stores come from the exact supplied binary. Actual target
+records come from the user-supplied Day1 map. No public/header/generated/lifted
+code, table, dependency or application runtime executable read was incorporated.
+
 [Boot Camp production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) use the
 user-supplied Day1 mission records and independently recovered base kernels. Public
 class names establish no owner association, action behavior or scheduler policy.

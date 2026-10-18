@@ -98,6 +98,17 @@ are separate; do not infer constructor/animation/frame fidelity. Discovery and
 actual scheduler/actions still precede the first objective. Static preview and
 two-tank modes remain. Current receipts/costs and next integration are in HANDOFF.
 
+Read `docs/MISSION_TRIGGER_CONTROL_1006.md`. Complete action53/54 now use one
+live Trigger registry kernel with exact target/Type/difficulty traversal, enabled
+store and inherited ResetTimers ordering. Boot Camp owns four actual targets in
+the shared physical registries and dispatches those recovered actions internally.
+Preserve nonzero permission-byte truth, out-of-range difficulty bypass, null/no-
+match success, live count/backing rereads and enabled-before-timer stores. The
+production difficulty0, timer scratch0, country/House association and initial
+disabled state are supplied startup boundaries. Missing target owners must refuse.
+Ordinary discovery, six other effects, timer scheduling/firing and objective UI
+still precede a playable transition. No workers or runtime executable-read expansion.
+
 Read `docs/MISSION_TRIGGER_1006.md` before changing mission trigger callers.
 Borrowed ResetTimers/RegisterEvent/FireActions reuse actual4/13/33/47 events,
 persistence and House lookup. Preserve raw low-byte gates, event32 mask aliasing,

@@ -8,12 +8,13 @@ Day1 discovery objective. It binds supplied mission Tag `043BD15C`, Trigger
 expiration, deferred cleanup and destruction kernels. It is not a second
 simulation or a replacement mission engine.
 
-**The action effects are not recovered. The application does not invoke structure
-discovery and the owner refuses before mutation unless an explicit action-effects
-service is present. Walking and objective status are unchanged.** The native
-integration check supplies a diagnostic no-effect action callback only to exercise
-the completed owner/lifetime composition; it does not establish those actions'
-behavior or a playable objective.
+**Action53 Enable Trigger and action54 Disable Trigger are now recovered; the
+other six encountered effects are not. The application does not invoke structure
+discovery and the owner refuses before mutation unless an explicit service for
+those six effects is present. Walking and objective status are unchanged.** The
+native integration check supplies a diagnostic no-effect callback only for kinds
+11,4,17,19,37 and21; it does not establish their behavior or a playable objective.
+Read [MISSION_TRIGGER_CONTROL_1006.md](MISSION_TRIGGER_CONTROL_1006.md).
 
 ## Scope and ownership
 
@@ -37,6 +38,10 @@ Construction validates the actual supplied Day1 relationships:
   AC0CB0/AC0D48/ABFE48. The native owner retains four physical vectors with the
   middle two shared. The Tag expiration map/logic views also borrow those shared
   vectors instead of copying their values.
+- Four actual action targets `0922D5DC`, `0922D40C`, `08FABE0C` and `09CA94AC`
+  are stable owners in all three Trigger registries. Their timer events and action
+  records come from the supplied map. Difficulty0, timer scratch0, initial disabled
+  state and the `Americans`-to-player-House association remain supplied startup.
 
 The application constructs this owner inside `BootCampWalkWorld`, alongside the
 existing GI and mutable map owners. It does not schedule or synthesize discovery.
@@ -47,24 +52,26 @@ owned records at this bounded join.
 ## Native composition check
 
 `boot-camp-walk-check` first verifies the production owner is cold: two tagged
-structures, Tag instance count2, empty deferred queue and registry counts1/2/2/1.
+structures, Tag instance count2, empty deferred queue and registry counts5/6/6/1.
 Calling discovery without action effects refuses before any mission mutation.
 
 With the named diagnostic action callback installed, actual `discoverUnit` invokes
 the recovered Tag event on structure1019675. The recovered Trigger traverses all
-ten actual action records, destroys and queues itself, clears both Object Tag
-references through recovered Tag44 expiration, and queues the Tag. Before cleanup,
-the queue order is Trigger then Tag, instance count is0 and the four registries are
-1/1/1/1. Recovered deferred cleanup then destroys Trigger first, detaches the Tag's
-FirstTrigger link, destroys the Tag without requeueing the freed Trigger, and drains
-all four registries. Stable storage records base/free effects; it does not emulate
-heap deallocation.
+ten actual action records. Kinds53/54 execute through the recovered control kernel;
+the six remaining kinds call the diagnostic service. The Objective1 Trigger is
+destroyed and queued, both Object Tag references clear through recovered Tag44
+expiration, and the Tag is queued. Before cleanup, queue order is Trigger then Tag,
+instance count is0, registries are5/5/5/1, controlled enabled bytes are0/1/0/1
+and enabled timers hold1500/570 ticks. Recovered cleanup destroys Objective1's
+Trigger then its Tag and leaves the four controlled Triggers in registries4/4/4/0.
+Stable storage records base/free effects; it does not emulate heap deallocation.
 
 Generic kind-38 expiration beyond the recovered Tag recipient remains supplied.
 Initial construction/vtable/heap associations, original scheduler/pulse production,
-House startup, structure membership/rendering, all ten action effects and objective
-UI/state remain supplied or unrecovered. The test callback's false results and
-absence of effects are diagnostic inputs, not original observations.
+House/difficulty startup, structure membership/rendering, six action effects,
+timer firing and objective UI/state remain supplied or unrecovered. The test
+callback's false results and absence of those effects are diagnostic inputs, not
+original observations.
 
 The exact behavior of every reused kernel remains covered by its existing fresh
 original and normal/sanitizer/uncached replay receipts. This new composition is a
@@ -75,9 +82,10 @@ original evidence and is not independent acceptance.
 
 Normal and sanitizer `boot-camp-walk-check` pass on the supplied Day1 assets,
 including the prior eight-direction movement, Stop/repeated orders and refusal
-isolation. Their final concurrent command bodies took2.15s/1.53s. Ten mission
-CTests pass in each build and21 related Python guards pass. The normal SDL
-application build passes with the existing harmless duplicate-library warning.
+isolation. Direct normal/sanitizer checks took1.38s/4.76s; their final incremental
+build-plus-check invocations took2.07s/9.87s. Eleven mission CTests pass in each
+build and24 related Python guards pass. The normal SDL application build took
+1.97s and passes with the existing harmless duplicate-library warning.
 No SDL smoke was rerun because this internal owner is not called by the current
 player flow.
 
@@ -90,9 +98,9 @@ build/native/boot-camp-walk-check private/official-1006-probe
 build/sanitize/boot-camp-walk-check private/official-1006-probe
 ```
 
-Next recover the encountered action effects needed by Trigger043B011C and the
-actual discovery producer/schedule that calls these production records. Bind them
-one by one with explicit unsupported-action refusal; only then may ordinary SDL
-movement into discovery range advance Objective1. Do not substitute destination
-arrival or diagnostic callbacks for original discovery/action behavior. Full base
-RA2/YR remains incomplete.
+Next recover one of the six encountered visible effects and the actual discovery
+producer/schedule that calls these production records. Bind effects one by one
+with explicit unsupported-action refusal; only then may ordinary SDL movement into
+discovery range advance Objective1. Do not substitute destination arrival or
+diagnostic callbacks for original discovery/action behavior. Full base RA2/YR
+remains incomplete.

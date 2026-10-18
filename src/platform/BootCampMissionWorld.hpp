@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MissionDefinition.hpp"
+#include "sim/MissionEvent.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -18,6 +19,10 @@ public:
         bool triggerDestroyed=false,tagFreed=false,triggerFreed=false;
         std::size_t taggedStructures=0;
         std::array<std::int32_t,4> registryCounts{};
+        // 0922D5DC, 0922D40C, 08FABE0C and 09CA94AC, in that order.
+        std::array<std::uint8_t,4> controlledEnabled{};
+        std::array<MissionEventTimer,4> controlledTimers{};
+        std::array<std::int32_t,4> controlledPadding{};
     };
     using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:
