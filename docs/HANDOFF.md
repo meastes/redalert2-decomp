@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Tag expiration map/logic cleanup — 2026-10-18 UTC
+
+Borrowed Tag44 generic expiration now joins actual map/logic/Cell cleanup,
+signed-word lookup/fallback, actual kind and packed-point/pointer searches.
+Read [MISSION_TAG_EXPIRATION_1006.md](MISSION_TAG_EXPIRATION_1006.md). **Recipient
+effects, RaiseEvent composition, drain/destruction, discovery/scheduling/actions
+remain unjoined; walking and objective status are unchanged.** RTTI negative
+association, recipient/map-selection effects and initial records remain supplied.
+
+Original-only `private/boot-camp-20261018/expiration-fresh-a1/{expected,report}.json`
+contains488 sequences /990 top-level roots. Normal/sanitizer/uncached
+`expiration-replay-*-a1.json` each retain488 hits/zero misses/zero originals.
+Preserve full recipient flag, live recipient backing/count, global callback
+rewrites, stored-versus-query Cell points, shared fallback, wrapped counters,
+independent Cell links, first-only map registry removal, all-duplicate logic
+removal and count-before-shift/retained tails. No original/native mismatch.
+
+Five focused CTests per build/12 Python tests pass; existing Tag/Trigger/Event
+sources are unchanged. No broad/SDL rerun at this internal boundary. Local checks
+are not independent acceptance. Originals0.975s; replay drivers0.178s/1.614s/
+0.293s. Builds1.03s/1.49s after configuration; other repair/total-wall costs are
+unavailable. `expiration-validation.json` records identities, costs and the
+pre-configure target-discovery failure. No cache/dependency/Windows/runtime read.
+
+Next actual recipient effects/Tag RaiseEvent and deferred drain/Tag destructor on
+shared mission owners, then genuine discovery/building dispatch and encountered
+actions/scheduling for the first objective. Preserve policy1/count1's bypass;
+never bind fixture no-op recipients into runtime. Full-game goal active; no workers.
+The attachment already succeeded in the retained walking SDL receipt; do not retry.
+
 ## Boot Camp Tag caller and reference retirement — 2026-10-18 UTC
 
 Complete Tag RaiseEvent now joins the existing Trigger/event kernel, actual

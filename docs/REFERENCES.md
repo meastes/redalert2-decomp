@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Tag expiration](MISSION_TAG_EXPIRATION_1006.md) follows independently inspected
+and executed base6ECB90/559D80/53E110/47A340 and actual Tag kind/vector searches.
+Existing public names establish no base behavior. RTTI association and recipient/
+map-selection effects remain named supplied services. No public/header/generated/
+lifted code, extracted data, dependency or application executable read was added.
+
 [Tag callers](MISSION_TAG_1006.md) follow independently inspected/executed base
 6B3DF0/6ED990/5D4430/null47A460 and actual548070. Pinned YRpp TagClass/TagTypeClass
 names supply hypotheses only; no license file was found and no header/code was

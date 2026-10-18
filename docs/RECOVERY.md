@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Tag expiration](MISSION_TAG_EXPIRATION_1006.md) matches488 original sequences /
+990 complete roots through Tag44 broadcast/map/logic/Cell cleanup and actual
+kind/find children. Normal/sanitizer/uncached replays retain original-only answers
+and ordered selected stores/tails. RTTI association, recipient/selection effects
+and initial records stay supplied; RaiseEvent/drain/destructor/discovery/actions/
+runtime remain unjoined. No lesson completion or original-frame claim follows.
+
 [Tag caller recovery](MISSION_TAG_1006.md) matches1,010 sequences /1,277 complete
 roots /8,761 selected stores, including actual Trigger Destroy/Object assignment/
 null Cell clearing and word lookup. Normal/sanitizer/uncached replays reuse the

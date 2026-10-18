@@ -107,7 +107,11 @@ Action effects/initial records/scratch remain supplied; random timer51 refuses.
 deferred-queue policy. Preserve policy1/count1's direct-detachment bypass, late
 links/type, raw persistent upper bytes, wrapped reference counters, queue growth/
 duplicates and cleared executing before notify. RaiseEvent does not set Tag byte34.
-Expiration broadcast/drain and mission owner associations remain supplied/unjoined;
+Read `docs/MISSION_TAG_EXPIRATION_1006.md` for the separate Tag44 broadcast and
+complete map/logic/Cell cleanup. Preserve live recipients, full flag/global order,
+stored-versus-query points, shared fallback, independent Cell links, first-only
+map/all-duplicate logic removal and vector tails. RTTI/recipient/selection effects,
+RaiseEvent composition/drain/destructor and mission owners remain supplied/unjoined;
 do not adopt a no-op notifier. Genuine discovery/scheduling/actions and ordinary
 SDL objective completion remain next. These internal dependencies change no runtime.
 

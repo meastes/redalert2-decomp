@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Tag expiration](MISSION_TAG_EXPIRATION_1006.md) borrows live globals/recipient
+registry, Cells/map/fallback and distinct map/logic Tag registries. Actual Tag44
+broadcast/map/logic/Cell cleanup and kind/find children are verified. RTTI and
+recipient/selection effects remain supplied; RaiseEvent/drain/destructor and
+production mission ownership remain unjoined. Walking/objectives are unchanged.
+
 [Tag dispatch](MISSION_TAG_1006.md) borrows actual Tag/type/Trigger/owner/Cell and
 shared deferred-delete fields over the existing event kernel. Trigger retirement,
 reference counters and queue ordering are verified; expiration broadcasting/drain,
