@@ -66,20 +66,24 @@ int main(int argc,char** argv){try{
         bool refusedEffects=false;try{(void)trial.missionWorld().discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedEffects=std::string(e.what()).find("action effects")!=std::string::npos;}
         const auto refusedState=trial.missionWorld().state();
-        require(refusedEffects&&refusedState.taggedStructures==2&&refusedState.textRequests==0,
-                "Missing action effects must refuse before mission or text-request mutation");
-        std::vector<int> actions;bool textPrecededEffects=false;
+        require(refusedEffects&&refusedState.taggedStructures==2&&refusedState.textRequests==0&&refusedState.allyCalls==0,
+                "Missing action effects must refuse before mission or recovered-request mutation");
+        std::vector<int> actions;bool textPrecededEffects=false,allyPrecededSpeech=false;
         trial.missionWorld().actionEffects([&](const MissionActionDefinition& action){
             if(actions.empty())textPrecededEffects=trial.missionWorld().state().textRequests==1;
+            if(action.kind==21)allyPrecededSpeech=trial.missionWorld().state().allyCalls==2;
             actions.push_back(action.kind);return std::uint8_t(0);
         });
         require(trial.missionWorld().discoverStructure(1019675),"Actual first-objective structure discovery must be accepted");
         const auto queued=trial.missionWorld().state();
-        require(actions==std::vector<int>({4,17,19,37,21})&&textPrecededEffects,
-                "Recovered text/control actions must bypass supplied effects in original order");
+        require(actions==std::vector<int>({4,17,19,21})&&textPrecededEffects&&allyPrecededSpeech,
+                "Recovered text/ally/control actions must bypass supplied effects in original order");
         require(queued.textRequests==1&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
                 queued.suppliedTextColor==1&&queued.textStyle==0x4046&&queued.textDuration==539,
                 "Objective1 text request differs from recovered action11 orchestration");
+        require(queued.allyCalls==2&&queued.allyValue==13&&queued.allyFrom==std::array<std::int32_t,2>{6,0}&&
+                queued.allyTo==std::array<std::int32_t,2>{0,6}&&queued.allyAnnounce==std::array<std::uint8_t,2>{0,0},
+                "Objective1 mutual Make Ally request differs from recovered action37 orchestration");
         require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
                 "Discovery must queue destroyed Trigger then detached Tag");
         require(queued.registryCounts==std::array<std::int32_t,4>{5,5,5,1},"Expiration must preserve live controlled Triggers");

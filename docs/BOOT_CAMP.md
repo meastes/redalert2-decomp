@@ -1,5 +1,11 @@
 # Original Boot Camp progression
 
+[Mission Make Ally](MISSION_ALLY_ACTION_1006.md) now recovers action37's signed
+House lookup and mutual announce0 child order. The production mission owner
+records actual Other2/player requests before speech. Value13 association and the
+complete House alliance child remain supplied, and runtime discovery is absent,
+so gameplay diplomacy and Objective1 still do not advance.
+
 [Mission Text Trigger](MISSION_TEXT_ACTION_1006.md) now recovers action11's
 dispatcher order and exact duration conversion. The production mission owner
 records the actual Objective1 key before the remaining supplied effects; `.6`
@@ -10,7 +16,7 @@ is visible and ordinary play still cannot advance Objective1.
 [First-objective production mission owners](BOOT_CAMP_MISSION_WORLD_1006.md) now
 bind actual Tag043BD15C, Trigger043B011C and its two structure owners inside the
 application walking world. Shared lifetime cleanup is complete in a native
-diagnostic composition. Five action effects and the actual discovery producer/schedule
+diagnostic composition. Four action effects and the actual discovery producer/schedule
 remain unjoined, so ordinary play still cannot advance Objective1.
 
 [Tag dispatch/reference retirement](MISSION_TAG_1006.md) now connects recovered
