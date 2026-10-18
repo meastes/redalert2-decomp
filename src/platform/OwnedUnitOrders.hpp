@@ -6,10 +6,6 @@
 #include <span>
 
 namespace ra2 {
-struct OwnedUnitRoute {
-    Coord destination;
-    std::vector<int> directions;
-};
 // Borrowed, SDL-free command adapter; owns no actor/Drive/map or command state.
 // stopScale is the immutable original constant from the caller's DriveData.
 // Routing, queue replacement, target lifetime and deferred manual turns are
@@ -25,23 +21,8 @@ public:
     // Pure bounded route construction. Coordinates are destination Cell words,
     // not a pathfinder result. No queries, floors or live mutations occur here.
     std::optional<OwnedUnitRoute> directRoute(int id,int x,int y,bool append=false){
-        auto a=world_.actor(id);const auto& s=a.state;
-        if(x<0||y<0||x>=1024||y>=1024)return {};
-        const Coord anchor=s.movement.driving?s.movement.head:s.movement.actor.position;
-        const Coord start=append&&a.commands.navigationTarget?*a.commands.navigationTarget:anchor;
-        OwnedUnitRoute result{cellCenter(x,y),{}};
-        if(append&&a.commands.navigationTarget)
-            for(int d:s.route){if(d==-1)break;result.directions.push_back(d);}
-        // int64 avoids undefined overflow even for an unsupported supplied pose.
-        auto dx=std::int64_t(x)-start.x/256,dy=std::int64_t(y)-start.y/256;
-        const auto distance=std::max(std::abs(dx),std::abs(dy));
-        if(!distance||result.directions.size()+std::uint64_t(distance)>23)return {};
-        while(dx||dy){
-            const int sx=(dx>0)-(dx<0),sy=(dy>0)-(dy<0);
-            for(int d=0;d<8;++d)if(directionOffset(d)==std::pair{sx,sy}){result.directions.push_back(d);break;}
-            dx-=sx;dy-=sy;
-        }
-        return result;
+        auto a=world_.actor(id);
+        return directOwnedUnitRoute(a.state,a.commands.navigationTarget,x,y,append);
     }
     // Healthy/nonbridge Move_To projection, then supplied route/control writes.
     // The caller supplies destination Z and checks domain/clearance on a clone
@@ -86,35 +67,11 @@ public:
         const auto* target=world_.pendingScatterRoute(id);
         if(!target)return;
         auto a=world_.actor(id);
-        const auto route=directRoute(id,target->position.x,target->position.y);
-        if(!route){
+        if(!world_.supplyScatterRoute(id,target->position.x,target->position.y)){
             if(a.state.movement.actor.position.x/256==target->position.x&&
                a.state.movement.actor.position.y/256==target->position.y){world_.scatterRouted(id);return;}
             throw UnsupportedGroundRoute("Scatter destination has no bounded direct route");
         }
-        Coord at=a.state.movement.driving?a.state.movement.head:a.state.movement.actor.position;
-        const auto sample=[&](Coord from,Coord to){
-            const auto dx=std::int64_t(to.x)-from.x,dy=std::int64_t(to.y)-from.y;
-            const auto count=std::max<std::int64_t>(1,(std::max(std::abs(dx),std::abs(dy))+15)/16);
-            if(count>65)throw UnsupportedGroundRoute("Scatter committed segment outside bounded route domain");
-            for(std::int64_t n=0;n<=count;++n)for(double ox:{-.25,.25})for(double oy:{-.25,.25}){
-                const auto x=std::floor((from.x+dx*double(n)/double(count))/256.+ox);
-                const auto y=std::floor((from.y+dy*double(n)/double(count))/256.+oy);
-                if(x<0||y<0||x>=512||y>=512||!world_.scatterRouteAllowed(int(x),int(y)))
-                    throw UnsupportedGroundRoute("Scatter route leaves immutable clearance domain");
-                const auto* c=world_.context().map->table[std::size_t(y)*512+std::size_t(x)];
-                if(!c||(c->flags&0x100u))throw UnsupportedGroundRoute("Scatter route crosses unsupported Cell");
-            }
-        };
-        sample(a.state.movement.actor.position,at);
-        std::array<int,24> queue;queue.fill(-1);
-        for(std::size_t i=0;i<route->directions.size();++i){
-            const auto [dx,dy]=directionOffset(route->directions[i]);
-            const Coord next{at.x+dx*256,at.y+dy*256,at.z};sample(at,next);at=next;queue[i]=route->directions[i];
-        }
-        a.state.route=queue;
-        a.commands.navigationTarget=a.state.destination;a.commands.pendingBodyTurn.reset();
-        a.commands.manualTurret=false;a.commands.stopRequested=false;
         world_.scatterRouted(id);
     }
     // Call explicitly after the supplied both-actor Process schedule. Arrival

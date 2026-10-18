@@ -13,10 +13,81 @@ void draw(Renderer& view,OwnedTerrainRuntime& rt){
     for(int i:{0,1})require(view.ownedDraws[i].id==i&&view.ownedDraws[i].location==w.actor(i).state.movement.actor.position,
         "Scatter drawing inferred another actor position");
 }
+void preparationEncounter(const GameAssets& assets){
+    auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);
+    auto& w=rt->world();
+    Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(1).state.movement.actor.position);
+    const auto stage=[&](int id,int x,int y){
+        rt->select(id);const auto result=rt->move(x,y);
+        require(result&&result->status==OwnedUnitMoveStatus::accepted,"Preparation staging command refused");
+        int n=0;try{while(rt->moving(id)&&++n<=1024)rt->step();}
+        catch(...){std::cerr<<"preparation staging fault actor "<<id<<" target "<<x<<','<<y<<" tick "<<rt->tick()<<'\n';throw;}
+        require(n<=1024&&!rt->moving(id),"Preparation staging failed to settle");
+    };
+    stage(1,94,101);stage(0,91,101);stage(0,91,104);stage(1,93,104);
+    draw(view,*rt);
+    const auto resident=w.actor(1).state.movement.actor.position;
+    rt->select(0);const auto order=rt->move(94,104);
+    require(order&&order->status==OwnedUnitMoveStatus::accepted&&order->ticks==0,
+        "Preparation occupied-area order refused or predicted movement");
+    int dispatch=0,counters=0,clones=0,faults=0;Coord destination{};
+    auto calls=OwnedTerrainRuntime::calls(w);
+    calls[0].actorStore=[&](int off,int value){if(off==0x53c){require(value==10,"Preparation counter value");++counters;}};
+    calls[0].scatter=[&](char group,char kind,auto actor,auto,auto){if(group=='c'&&kind=='S'){
+        require(actor==1,"Preparation dispatched an actor outside actual candidate membership");++dispatch;}};
+    for(int n=0;n<512&&(rt->moving(0)||rt->moving(1));++n){
+        rt->step(calls,[&](int actor,bool){
+            if(actor!=0||!w.pendingScatterRoute(1))return;
+            destination=w.actor(1).state.destination;
+            const auto before=owned_check::snapshot(w);const auto pixels=view.pixels;
+            const auto* target=w.movementTarget(1);auto copy=w.clone();
+            require(copy->preparationCounter(0)==w.preparationCounter(0)&&copy->movementTarget(1)!=target,
+                "Preparation clone lost counter or retained source Cell identity");
+            OwnedUnitOrders(*copy,assets.driveData->stopScale).followScatter(1);
+            // Force the supplied callback at its actual empty-queue consumer on
+            // this discarded diagnostic clone, without modifying the live pose.
+            copy->actor(1).state.route[0]=-1;
+            auto effects=OwnedTerrainRuntime::calls(*copy);
+            copy->process(1,assets.speed,rt->tick(),0,effects[1]);
+            require(copy->preparationCounter(1)==10&&w.preparationCounter(1)==0,
+                "Preparation callback/counter remained bound to source actor");
+            bool fault=false;
+            try{w.preview([&](OwnedUnitWorld& preview){
+                OwnedUnitOrders(preview,assets.driveData->stopScale).followScatter(1);
+                preview.actor(1).state.route[0]=-1;
+                auto bound=OwnedTerrainRuntime::calls(preview);
+                bound[1].actorStore=[](int off,int){if(off==0x53c)throw std::runtime_error("preparation observer fault");};
+                preview.process(1,assets.speed,rt->tick(),0,bound[1]);return true;
+            });}catch(const std::runtime_error& e){fault=std::string(e.what())=="preparation observer fault";}
+            require(fault,"Preparation preview hid an unrelated observer fault");++faults;
+            require(owned_check::snapshot(w)==before&&w.movementTarget(1)==target&&view.pixels==pixels,
+                "Discarded preparation changed source world or warm drawing");++clones;
+        });
+        if(n%8==0)draw(view,*rt);
+    }
+    require(dispatch==1&&counters==2&&clones==1&&faults==1&&w.preparationCounter(0)==10,
+        "Preparation did not retain expected resident dispatch/counter/clone/fault coverage");
+    require(!rt->moving(0)&&!rt->moving(1)&&w.actor(1).state.movement.actor.position!=resident&&
+        w.actor(1).state.movement.actor.position==destination&&!w.movementTarget(1),
+        "Preparation assigned a target without actual resident arrival");
+    stage(0,93,104);const auto arrived0=w.actor(0).state.movement.actor.position;
+    require(arrived0.x==resident.x&&arrived0.y==resident.y,"Mover could not enter vacated resident Cell");
+    stage(1,92,104);
+    require(w.actor(0).state.movement.actor.position==arrived0&&w.actor(1).state.movement.actor.position!=destination,
+        "Displaced actor's later command changed the mover");
+    draw(view,*rt);const auto pixels=view.pixels;draw(view,*rt);
+    require(view.pixels==pixels,"Preparation warm draw changed pixels");
+    std::cout<<"Owned preparation: "<<dispatch<<" actual resident dispatch, "<<counters<<" counter stores, "
+        <<clones<<" discarded callback/target/counter clones, "<<faults
+        <<" propagated preview faults; resident arrived "<<destination.x/256<<','<<destination.y/256
+        <<", mover entered vacated Cell, independent later commands and warm drawing PASS"
+        <<" (native integration; no distinct-original interaction or SDL proof)\n";
+}
 }
 int main(int argc,char** argv){try{
     if(argc!=2)return 2;
     GameAssets assets(argv[1],"mp03t4.map");prepareTerrainAssets(assets);prepareStaticScenery(assets);
+    preparationEncounter(assets);
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);
     auto& w=rt->world();require(w.hasScatter(),"Missing explicit Scatter policy");
     Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(0).state.movement.actor.position);

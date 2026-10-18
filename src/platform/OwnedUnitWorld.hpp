@@ -3,8 +3,33 @@
 #include "assets/OwnedUnitProcesses.hpp"
 #include "platform/TerrainUnitContext.hpp"
 #include "sim/Simulation.hpp"
+#include <cmath>
 
 namespace ra2 {
+struct OwnedUnitRoute {
+    Coord destination;
+    std::vector<int> directions;
+};
+// Supplied bounded host routing, shared by explicit orders and preparation's
+// synchronous route callback. No original pathfinding or world queries.
+inline std::optional<OwnedUnitRoute> directOwnedUnitRoute(const GroundDriveProcessState& s,
+    const std::optional<Coord>& navigationTarget,int x,int y,bool append=false){
+    if(x<0||y<0||x>=1024||y>=1024)return {};
+    const Coord anchor=s.movement.driving?s.movement.head:s.movement.actor.position;
+    const Coord start=append&&navigationTarget?*navigationTarget:anchor;
+    OwnedUnitRoute result{{x*256+128,y*256+128,0},{}};
+    if(append&&navigationTarget)
+        for(int d:s.route){if(d==-1)break;result.directions.push_back(d);}
+    auto dx=std::int64_t(x)-start.x/256,dy=std::int64_t(y)-start.y/256;
+    const auto distance=std::max(std::abs(dx),std::abs(dy));
+    if(!distance||result.directions.size()+std::uint64_t(distance)>23)return {};
+    while(dx||dy){
+        const int sx=(dx>0)-(dx<0),sy=(dy>0)-(dy<0);
+        for(int d=0;d<8;++d)if(directionOffset(d)==std::pair{sx,sy}){result.directions.push_back(d);break;}
+        dx-=sx;dy-=sy;
+    }
+    return result;
+}
 // Host command records, not original mission/pathfinder state. There is no
 // mirrored Drive: Process always consumes the actual membership-bound records.
 struct OwnedUnitCommands {
@@ -96,6 +121,40 @@ public:
     void scatterRouted(int id){checkActor(id);processes_->scatterRouted(id);}
     void clearMovementTarget(int id){checkActor(id);processes_->clearTarget(id);}
     bool scatterRouteAllowed(int x,int y)const{return processes_->scatterRouteAllowed(x,y);}
+    int preparationCounter(int id)const{checkActor(id);return processes_->preparationCounter(id);}
+    // Supplied positive route service, callable inside recursive preparation as
+    // well as between Processes. Validate everything before queue/control writes;
+    // retain the actual Cell target and destination Z, and never run Process here.
+    bool supplyScatterRoute(int id,int x,int y){
+        auto a=actor(id);
+        if(!hasScatter())throw std::logic_error("Positive preparation route requires explicit Scatter policy");
+        const auto route=directOwnedUnitRoute(a.state,{},x,y);
+        if(!route)return false;
+        Coord at=a.state.movement.driving?a.state.movement.head:a.state.movement.actor.position;
+        const auto sample=[&](Coord from,Coord to){
+            const auto dx=std::int64_t(to.x)-from.x,dy=std::int64_t(to.y)-from.y;
+            const auto count=std::max<std::int64_t>(1,(std::max(std::abs(dx),std::abs(dy))+15)/16);
+            if(count>65)throw UnsupportedGroundRoute("Scatter committed segment outside bounded route domain");
+            for(std::int64_t n=0;n<=count;++n)for(double ox:{-.25,.25})for(double oy:{-.25,.25}){
+                const auto cx=std::floor((from.x+dx*double(n)/double(count))/256.+ox);
+                const auto cy=std::floor((from.y+dy*double(n)/double(count))/256.+oy);
+                if(cx<0||cy<0||cx>=512||cy>=512||!scatterRouteAllowed(int(cx),int(cy)))
+                    throw UnsupportedGroundRoute("Scatter route leaves immutable clearance domain");
+                const auto* c=context_->map->table[std::size_t(cy)*512+std::size_t(cx)];
+                if(!c||(c->flags&0x100u))throw UnsupportedGroundRoute("Scatter route crosses unsupported Cell");
+            }
+        };
+        sample(a.state.movement.actor.position,at);
+        std::array<int,24> queue;queue.fill(-1);
+        for(std::size_t i=0;i<route->directions.size();++i){
+            const auto [dx,dy]=directionOffset(route->directions[i]);
+            const Coord next{at.x+dx*256,at.y+dy*256,at.z};sample(at,next);at=next;queue[i]=route->directions[i];
+        }
+        a.state.route=queue;
+        a.commands.navigationTarget=a.state.destination;a.commands.pendingBodyTurn.reset();
+        a.commands.manualTurret=false;a.commands.stopRequested=false;
+        return true;
+    }
     void select(int id){if(id!=-1)checkActor(id);selected_=id;}
     std::unique_ptr<OwnedUnitWorld> clone()const{
         auto base=context_->clone();
@@ -115,8 +174,16 @@ public:
             explicit Scope(const OwnedUnitWorldCall*& s,const OwnedUnitWorldCall& c):slot(s){slot=&c;}
             ~Scope(){slot=nullptr;}
         } scope(active_,call);
+        // The supplied direct router has no detour search. Repeating the same
+        // positive route after a recursive rejection would recurse forever.
+        // Supply at most one positive answer per Process; later requests fail.
+        bool routeAttempted=false;
         return processes_->process(id,speed,tick,timerPadding,call.actorStore,call.rampStore,
-            call.driveStore,call.failedRoute,call.decision,call.scatter);
+            call.driveStore,call.failedRoute,call.decision,call.scatter,[this,id,&routeAttempted]{
+                if(std::exchange(routeAttempted,true))return false;
+                const auto p=actor(id).state.destination;
+                return p!=Coord{}&&supplyScatterRoute(id,p.x/256,p.y/256);
+            });
     }
     // The caller supplies command and both-actor scheduling policies on a fresh
     // owner. No preview is committed here; only domain refusals become results.

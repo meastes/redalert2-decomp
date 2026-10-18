@@ -1,5 +1,10 @@
 # Production-owner Scatter integration in progress
 
+The subsequent [preparation binding](OWNED_PREPARATION_RUNTIME_1006.md) now
+displaces the stationary resident in the native diagnostic scenario. The curved
+self-Scatter case below retains its scope; SDL policy and original interaction
+acceptance remain open.
+
 `OwnedUnitScatter` now binds the existing complete Process/Advance/Cell/Unit/
 nearby/destination kernels to the actual two-actor production owners. This is
 an explicit diagnostic `ordinaryScatter` policy. The SDL application still selects

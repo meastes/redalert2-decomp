@@ -84,10 +84,13 @@ Scatter/6 remains guarded. See HANDOFF for current receipts and limits.
 - Establish a representative original/native interaction with distinct actual
   Process identities, relevant refusal/lifetime coverage and ordinary SDL use.
   Current exact Process proof is actor0; actor1 child calls are not Process1.
-- Replace the production admission refresh copies with current borrowed owners.
-  Scatter destinations need a bounded positive-route phase before idle cleanup;
-  preserve independent host navigation/turret state and actual actor/Cell targets.
-  Existing routing/scheduling remain explicitly supplied, not original pathfinding.
+- Production admission now borrows actual owners. Diagnostic preparation also
+  binds a synchronous bounded route provider and separate actor53C counters;
+  clones rebind callbacks/targets and retain counter ownership. Native resident
+  displacement passes; see `OWNED_PREPARATION_RUNTIME_1006.md`. Preserve the one
+  positive route response per Process, supplied zero close threshold and normal
+  SDL Scatter/6 guard until distinct-original interaction/SDL acceptance. Routing,
+  the response budget, thresholds and scheduling remain supplied policies.
 - Normal command acceptance now uses bounded supported-domain/command validation
   in `OwnedUnitMoveCommand.hpp`, and faithful execution during ticks, without
   proof of eventual arrival. Preserve rejection without partial

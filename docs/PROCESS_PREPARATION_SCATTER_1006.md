@@ -1,5 +1,10 @@
 # Positive-route preparation Scatter
 
+Production binding and its native displacement/clone checks are now recorded in
+[OWNED_PREPARATION_RUNTIME_1006.md](OWNED_PREPARATION_RUNTIME_1006.md). The original
+proof below retains its actor0 scope. Its earlier unjoined production statements
+describe that checkpoint; SDL Scatter adoption and original interaction remain open.
+
 The optional preparation binding now joins the existing complete Process kernel
 to the original successful-route caller and both flag-zero result6 continuations.
 This is an internal dependency for the occupied-area encounter. It does not

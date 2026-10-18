@@ -1,5 +1,68 @@
 # Handoff — occupied-area encounter capability in progress
 
+## Production preparation and native resident displacement — 2026-10-17
+
+The diagnostic `ordinaryScatter` production owner now binds the recovered
+preparation caller to a synchronous supplied route provider and separate actor53C
+counters. Explicit orders and both Scatter route callers share the same direct
+route construction; validation precedes all 24 supplied queue stores. Clone
+callbacks/targets bind their own world and counters. The supplied router returns
+at most one positive route per Process invocation, then supplies failure on a
+recursive request. The direct router, response budget, zero close threshold,
+counter initialization and schedule remain supplied policies. See
+[OWNED_PREPARATION_RUNTIME_1006.md](OWNED_PREPARATION_RUNTIME_1006.md).
+
+The new native scenario uses ordinary commands to stage actor0 at91,104 and
+actor1 at93,104, then orders actor0 toward94,104. Actual candidate-Cell preparation
+dispatches actor1 once; the original nearby kernel chooses92,103 in this supplied
+schedule. Actor1 subsequently moves there and clears its target. Two actor0
+53C=10 stores occur. A later command moves actor0 into the vacated93,104 Cell;
+actor1 then independently moves to92,104. Complete native interleaved draws and
+warm pixels pass. Live positions/membership are never forged. A discarded clone
+deliberately clears its queue head to enter actor1 preparation, proving independent
+counter/callback/target ownership; an injected observer fault propagates without
+changing source snapshots or existing renderer pixels. The old curved self-Scatter
+case still passes. These are native integration findings, **not a new original
+Process0/Process1 Scatter interaction or SDL displacement proof**.
+
+Current normal and ASan/UBSan production Process runners replay the retained
+ordinary two-actor pilot: **16 Process calls,9 complete draws /29 results**.
+Both hit immutable key
+`df8c2f6c84a90b0669fc5e9dee8fc3571fc35b3f327889d65f3a55e545865689`,
+execute current native code and execute zero original instructions. The prior
+45-root preparation proof retains its actor0 scope; its kernel is unchanged.
+No new original proof, unchanged matrix regeneration, inventory refresh or closed
+finalizer is claimed. Current validation/receipts/artifact identities:
+`private/preparation-production-20261017/validation.json`.
+
+**1,157 Python tests,67 root CTests, normal/sanitizer runtime and encounter tests,
+`./build.command` and `./test.command` pass.** The Mac-host SDL check passes
+**1,573 frames**, with its trace and all58 PPMs byte-identical to the retained
+native baseline. Normal SDL still uses `ordinaryAdmission`, reservations and the
+Scatter/6 refusal; this checks its existing scope. App SHA256:
+`3bc8f73afa333a5a05196a27f02058a1d6c9126f413f665ce6992484d37375ac`.
+
+Measured require-hit normal/sanitizer walls are16.52s/18.79s, native comparisons
+0.025s/0.535s. Root build/test.command are25.20s/2.11s. Final focused normal and
+sanitizer builds each take4.52s; their tests take3.39s/50.78s. The sanitizer
+ordinary-runner build takes27.55s. Python takes21.44s CLI/12.112s reported; the
+host SDL run takes20.30s. These overlapping samples are not a project-wide
+speedup. Manual repair and total task wall remain unmeasured. Private failed
+attempts retain clearance refusals, repeated-route recursion, a later command
+causing another encounter, and the sandbox's unavailable-display failure.
+The private validation script initially assumed two incorrect report field/text
+spellings; it was repaired to inspect the actual reports, without altering them.
+
+Next verify a representative distinct-original Process0 then Process1 interaction
+and interleaved drawing on these production owners. Then exercise displacement
+through actual ordinary SDL input/drawing before changing the app's policy.
+Build/run/test remain `./build.command`, `./run.command --owned-demo`,
+`./test.command`; the dedicated encounter and exact replay commands are in the
+subsystem note. Only Apple Silicon macOS is tested. Local verification is not
+independent acceptance or original whole-frame fidelity. Whole-game reconstruction
+remains active. No workers, Windows actions, downloads, publication or runtime
+executable-read expansion.
+
 ## Positive-route preparation Scatter — 2026-10-17
 
 The single Process/preparation kernel now has an optional actual-child binding
