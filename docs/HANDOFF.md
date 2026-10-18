@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp trigger caller — 2026-10-18 UTC
+
+Borrowed ResetTimers/RegisterEvent/FireActions now join actual event4/13/33/47,
+persistence and repeated live House lookups. Preserve raw low-byte gates,
+event32 mask aliasing, shared timer/ordered scratch-padding stores, late type/
+action links and traversal after disable/false actions. Read
+[MISSION_TRIGGER_1006.md](MISSION_TRIGGER_1006.md) for exact scope/commands.
+**Unwired: walking is unchanged and no objective transition is delivered.**
+
+Original-only `private/boot-camp-20261018/trigger-fresh-a1/{expected,report}.json`
+contains381 sequences /678 complete roots and3,504 selected ordered stores.
+Current normal/sanitizer/uncached `trigger-replay-*-a2.json` each retain381 hits/
+zero misses/zero originals, including native-only guard additions. Existing925
+event roots replay in both builds; three focused CTests per build/nine Python
+tests pass. Expectations precede comparison and remain immutable. Action effects,
+initial records/registry and stack scratch remain supplied; random timer51/other
+entered conditions refuse. No broad/SDL rerun for this dependency; walking below
+remains the delivered capability. Local verification is not independent acceptance.
+
+Fresh original0.375s/full driver0.712s; final normal/sanitizer/uncached drivers
+0.187s/0.350s/0.536s. Earlier build/manual repair/total wall costs unavailable.
+Private `trigger-validation.json` records identities/costs and pre-generation
+test-count/range repairs. No original/native mismatch, new cache/dependency,
+runtime read or Windows action.
+
+Next actual Tag6B3DF0 lifetime/deferred destruction/detachment, then genuine
+discovery and encountered action/scheduler effects for the first objective.
+Objective tag043BD15C belongs to drill-sergeant CAARMY04(71,92)/CAARMY01(69,96),
+not nearby Friendly Destroyed structures. Persistence0 cannot skip destruction.
+GI selection uses event33/tag0A71735C. Preserve current movement owners; no
+synthetic objective success. Full-game goal stays active; no workers.
+
 ## Boot Camp Day 1 GI walking — 2026-10-18 UTC
 
 `./run.command --boot-camp-walk` now selects/moves the actual player GI on the

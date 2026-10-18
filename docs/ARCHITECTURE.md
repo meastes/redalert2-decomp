@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Mission trigger callers](MISSION_TRIGGER_1006.md) borrow owner/type/list/timer/
+mask fields and reuse the bounded event kernel. Complete ResetTimers,
+RegisterEvent and FireActions are verified; action effects/initial associations
+remain supplied. No second mission simulation or runtime default is introduced.
+Tag/discovery/scheduler/actions still precede an actual Boot Camp objective.
+
 [Boot Camp walking](BOOT_CAMP_WALK_1006.md) now owns one SDL-free scenario world
 and binds the existing recovered Infantry/Foot/Walk kernels to five distinct GI
 records and the same production mutable map. SDL input/drawing consume actual

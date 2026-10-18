@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Mission trigger callers](MISSION_TRIGGER_1006.md) use pinned YRpp TriggerClass/
+TEventClass names only; base6ED680/6ED740/6ED830, persistence and House behavior
+are independently inspected/executed. YR field offsets and32-event description
+are not substituted for base mask aliasing. No YRpp license file was found;
+no public/header/generated/lifted code, table, dependency or runtime read is
+incorporated. Action dispatch remains an explicitly supplied test service.
+
 [Boot Camp walking](BOOT_CAMP_WALK_1006.md) composes independently verified
 base Infantry/Foot/Walk/map algorithms. Original map/rules/art supply private
 inputs; aligned supplied-base Speed conversion is inspected, not full startup

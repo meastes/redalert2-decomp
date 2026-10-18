@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Trigger caller recovery](MISSION_TRIGGER_1006.md) verifies complete ResetTimers/
+RegisterEvent/FireActions with actual4/13/33/47 event/persistence and House children:
+381 sequences /678 top-level roots /3,504 selected ordered stores. Current normal/
+sanitizer/uncached replays reuse original-only expectations after native guard
+additions. Action effects, initial records and scratch remain supplied. Tag/
+discovery/scheduler/runtime stay unjoined; no lesson/gameplay observation follows.
+
 [Boot Camp walking](BOOT_CAMP_WALK_1006.md) additionally matches10 E1-input
 sequences /995 complete original roots at speed10/subcell192/level2 using the
 unchanged world oracle. This translated flat fixture proves bounded commands/
