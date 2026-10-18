@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
+match64 fresh complete base4C7220 roots and32 entered complete6C2B40 tails with
+256 actual mission calls,64 actual resident searches,64 actual permissions and
+128 supplied map associations. Normal/sanitizer/uncached replays retain64 hits
+and zero misses. Extreme signed coordinates verify truncation and word wrap;
+production startup ownership and scheduling remain open.
+
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 matches64 fresh complete base500AA0 parent calls with448 actual mission getters,
 actual empty-resident/type/locomotor helpers and ordered supplied map/target/sight/

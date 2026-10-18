@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Bounded complete Infantry position effects — 2026-10-18 UTC
+
+Complete base4C7220 argument2 ordinary-E1 handling now joins its entered complete
+6C2B40 tail, preserving ordered state/scratch clears, four live mission queries,
+current Cell/resident/permission gates, signed `/256` truncation with word wrap,
+two tail map associations and dirty dispatch. Read
+[INFANTRY_POSITION_EFFECTS_E1_1006.md](INFANTRY_POSITION_EFFECTS_E1_1006.md).
+Fresh proof has64 roots/32 entered tails; normal/sanitizer/uncached replays pass.
+Expectation SHA256 is
+`58973db1b0231d68eeb80cf4e7240004003b2c696b89a0a5a5d60e843ea6273b`.
+
+The broad proof found and repaired the draft native on-map-zero error: original
+4C7220 returns before the tail. Alternate query508530, position child6C2990, map
+association548070 and dirty47BB30 remain supplied, and initialized resident/global
+plus actual kind-11 target ownership remain unestablished. The kernel is
+unscheduled; Walk arrival/SDL Objective1 are unchanged. Next compose it under
+the recovered500AA0 parent fixture, then establish startup associations before
+production binding. All108 CTests and1,334 project-local Python tests pass; the
+application rebuilds. SDL smoke was not rerun because this kernel has no runtime
+binding; the prior walking baseline remains current. No workers, Windows actions
+or runtime reads.
+
 ## Bounded complete Infantry update-position path — 2026-10-18 UTC
 
 The complete base500AA0 range is pinned and one complete argument2 ordinary-E1

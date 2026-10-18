@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
+follow only independently inspected/executed base4C7220,6C2B40 and exact base
+vtable/helpers. Public names supply no behavior; no YR address/header, recomp
+output or generated/lifted code was incorporated. Original execution stays in
+the private oracle and the application adds no executable read.
+
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 follows only independently inspected/executed base500AA0 and its exact base
 vtable/helpers. Public names supply no behavior; no YR address/header, recomp
