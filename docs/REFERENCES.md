@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Candidate overlay Process](PROCESS_OVERLAY_1006.md) follows exact base
+4A352C/4A3575/4A3FCF and4A1A39..4A1AAE. The existing base overlay reader identifies
+type+264 as index, separately from land+268 and Cell animation+26C. YR/recomp names
+establish no behavior. Existing authored kernels/field models are reused; no new
+public/generated/lifted code, header, extracted table or dependency is incorporated.
+Destruction and production traversal remain unjoined.
+
 [Ordinary preparation neighbor handling](PREPARATION_NEIGHBOR_1006.md) follows
 exact base4A3FA1/476AC0/548070 and actual491620 initialization. The earlier exact
 base INI inspection names overlay+1FD Crushable; YR declarations establish no base

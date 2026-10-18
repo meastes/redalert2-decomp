@@ -195,6 +195,35 @@ void guards(){
         refused=false;try{invoke();}catch(const std::invalid_argument&){refused=true;}check(refused&&idleCount==queries);
         result.preparation=nullptr;
     }
+    {
+        std::uint8_t onMap=1,curve=0,crusher=1,af4=0,crushing=173;
+        int index=0,cellReads=0,typeReads=0;float velocity=std::bit_cast<float>(0x7fc00001u);
+        bool present=true,failAfterFlag=false;const void* retained=&fallback;
+        GroundDriveCrushingServices overlay{onMap,curve,crushing,velocity,
+            [&](const void* c)->std::optional<GroundDriveCrossingOverlay>{
+                check(c==retained);++cellReads;if(!present)return {};return {{index}};
+            },[&]{++typeReads;if(failAfterFlag&&typeReads==2)throw std::runtime_error("late-type-fault");
+                return GroundDriveCrusherType{crusher,af4};},
+            [&]{return unit_admission_policy::ability(0,admission);}};
+        std::vector<int> stores;
+        const GroundStateStore store=[&](int off,int value){
+            if(off==0x59f)check(crushing==value);
+            else check(off==0x28c&&std::bit_cast<std::int32_t>(velocity)==value);
+            stores.push_back(off);
+        };
+        check(!cellReads&&!typeReads);
+        markGroundDriveCrushing(retained,overlay,store);check(cellReads==1&&!typeReads&&stores.empty());
+        curve=255;af4=255;markGroundDriveCrushing(retained,overlay,store);
+        check(crushing==1&&std::bit_cast<std::uint32_t>(velocity)==0xbca3d70au&&stores==std::vector<int>({0x59f,0x28c}));
+        stores.clear();index=-1;crushing=29;velocity=std::bit_cast<float>(0x80000000u);
+        markGroundDriveCrushing(retained,overlay,store);check(stores.empty()&&crushing==29&&std::bit_cast<std::uint32_t>(velocity)==0x80000000u);
+        index=0;crusher=0;auto missing=overlay;missing.ability17={};refused=false;
+        try{markGroundDriveCrushing(retained,missing,store);}catch(const std::invalid_argument&){refused=true;}check(refused&&stores.empty());
+        present=false;markGroundDriveCrushing(retained,missing,store);check(stores.empty());
+        present=true;crusher=1;failAfterFlag=true;typeReads=0;fault=false;
+        try{markGroundDriveCrushing(retained,overlay,store);}catch(const std::runtime_error& e){fault=std::string(e.what())=="late-type-fault";}
+        check(fault&&crushing==1&&stores==std::vector<int>({0x59f})&&std::bit_cast<std::uint32_t>(velocity)==0x80000000u);
+    }
     std::cout<<checks-legacyChecks<<" Process caller/result/live-flag/refusal checks; ";
     std::cout<<checks<<" complete terminal Advance and legacy ownership/order/refusal checks PASS\n";
 #else
@@ -212,6 +241,18 @@ int main(int argc,char** argv){try{
     const auto stock=stockRampGeometry(render,raster,data->directionsToTargets,geometry);
     std::string line;while(std::getline(std::cin,line)){
         std::istringstream in(line);char rootTag=take<char>(in);
+        const bool overlayMode=rootTag=='X';
+        int candidateCell=-1,candidateIndex=0,overlayOwner=-1,typeIndex264=0;
+        std::uint8_t candidateCrushable=0,overlayWall=0,crusherAf4=0,crushing59f=0;
+        float velocity28c=0;
+        if(overlayMode){
+            candidateCell=number(in,0,9);candidateIndex=number(in,0,1);
+            candidateCrushable=std::uint8_t(number(in,0,255));overlayWall=std::uint8_t(number(in,0,255));
+            overlayOwner=take<int>(in);typeIndex264=take<int>(in);crusherAf4=std::uint8_t(number(in,0,255));
+            crushing59f=std::uint8_t(number(in,0,255));velocity28c=std::bit_cast<float>(take<std::uint32_t>(in));
+            rootTag=take<char>(in);
+            if(rootTag!='R')throw std::invalid_argument("Overlay fixture requires preparation route input");
+        }
         int neighborOverlay=-1,neighborCrushable=0;
         if(rootTag=='L'){
             neighborOverlay=number(in,0,8);neighborCrushable=number(in,0,255);
@@ -415,14 +456,25 @@ int main(int argc,char** argv){try{
             }else event('a',k,a,b,c);};
             admission.gates.trace=[&](char k,int a){if(k!='K')event('a',k,a,0,0);};
             admission.gates.kindResult=[&](int id,int kind){event('a','K',id,kind,0);};
+            std::array<int,10> overlayIndexes;overlayIndexes.fill(-1);
+            if(overlayMode)overlayIndexes.at(std::size_t(candidateCell))=candidateIndex;
+            const std::uint8_t zeroByte=0;const int zeroInt=0;
+            UnitAdmissionOverlayServices overlayAdmission{
+                [&](int id)->std::optional<UnitAdmissionOverlayView>{
+                    const auto& index=overlayIndexes.at(std::size_t(id));event('a','o',id,index,0);
+                    if(index==-1)return {};
+                    return {{zeroByte,overlayWall,candidateCrushable,zeroInt,overlayOwner}};
+                },{},{},zeroInt};
             admit.check=[&](const GroundDriveCell& c,int direction,int level){
                 const int id=cellId(*static_cast<const MapCellInput*>(c.identity));event('w','A',id,direction,level);
 #ifdef RA2_BORROWED_PROCESS
-                const int result=fixture.admission->admit(0,id,direction,level,-1,1);
+                const int result=overlayMode?unit_admission_policy::unitAdmission(0,id,direction,level,-1,1,
+                    admission,&fixture.admission->motion(),&overlayAdmission):fixture.admission->admit(0,id,direction,level,-1,1);
 #else
                 UnitAdmissionMotionWorld motion;motion.data=data.get();motion.squareRoot=[&](double n){return tableSqrt(render,n);};
                 for(int i=0;i<5;++i){const auto& d=drives[i];motion.actors[i]={d.movement.actor.position,d.destination,d.movement.head,d.movement.body,d.movement.reached5a0,d.route[0],d.movement.track,d.movement.index,shortTracks[i]};admission.objects.at(i).target=actors[i].target494?-2:-1;}
-                const int result=movingUnitAdmission(0,id,direction,level,-1,1,admission,motion);
+                const int result=overlayMode?unit_admission_policy::unitAdmission(0,id,direction,level,-1,1,
+                    admission,&motion,&overlayAdmission):movingUnitAdmission(0,id,direction,level,-1,1,admission,motion);
 #endif
                 event('w','a',result,0,0);return result;
             };
@@ -435,7 +487,29 @@ int main(int argc,char** argv){try{
             effects.missionQuery=[&](int n){event('t','M',n,0,0);};
             effects.store=[&](char owner,int off,int,std::uint32_t n){event('v',owner=='a'?'A':'L',off,n,0);};
             GroundDriveProcessServices processServices;processServices.advance=services;
+            GroundDrivePreparationOverlayServices candidateOverlay{
+                admission.objects.at(0).crusher,
+                [&](const void* c)->const int&{return overlayIndexes.at(std::size_t(cellId(*static_cast<const MapCellInput*>(c))));},
+                [&](int index)->const std::uint8_t&{
+                    if(index!=candidateIndex)throw std::invalid_argument("Unbound preparation overlay type");
+                    return candidateCrushable;
+                }};
+            GroundDriveCrushingServices crushing{terminalFlags[0],processCurve64,crushing59f,velocity28c,
+                [&](const void* c)->std::optional<GroundDriveCrossingOverlay>{
+                    const int id=cellId(*static_cast<const MapCellInput*>(c));
+                    if(overlayIndexes.at(std::size_t(id))==-1)return {};
+                    return {{typeIndex264}};
+                },[&]{return GroundDriveCrusherType{admission.objects.at(0).crusher,crusherAf4};},
+                [&]{return unit_admission_policy::ability(0,admission);}};
+            if(overlayMode){
+                processServices.candidateOverlay=&candidateOverlay;
+                processServices.advance.crushing=&crushing;
+                processServices.advance.crossingWordCell=[&](std::int16_t x,std::int16_t y)->const void*{return &word(x,y);};
+            }
             processServices.cell=admit.cell;processServices.wordCell=admit.wordCell;
+            if(overlayMode)processServices.ordinaryNeighbor=[&](std::int16_t x,std::int16_t y){
+                return std::uint8_t(cellId(word(x,y))==candidateCell?candidateCrushable:0);
+            };
             if(neighborOverlay>=0)processServices.ordinaryNeighbor=[&](std::int16_t x,std::int16_t y){
                 return std::uint8_t(cellId(word(x,y))==neighborOverlay?neighborCrushable:0);
             };
@@ -467,6 +541,7 @@ int main(int argc,char** argv){try{
                 [&](char k,int a,int b,int c){event('t',k,a,b,c);},routeJoin?&preparation:nullptr);
             event("process-return",int(returned),int(terminalFlags[0]),int(terminalFlags[1]),int(terminalFlags[2]));
             if(routeJoin)event("route-counter",routeCounter);
+            if(overlayMode)event("overlay-state",int(crushing59f),std::bit_cast<std::uint32_t>(velocity28c));
             if(drive.retryStart!=771||drive.retryPadding!=772||drive.retryRemaining!=773)throw std::runtime_error("Process consumed mirrored retry words");
             event("process-state",int(shortTrack),int(processFlag61),int(processCurve64),drive.ramps.current,drive.ramps.previous,drive.ramps.start,drive.ramps.padding,drive.ramps.remaining,drive.ramps.duration,
                 int(drive.wasRotating),int(drive.crossing57b),int(drive.preparation57a),drive.nextX,drive.nextY,std::bit_cast<std::uint64_t>(drive.instancePercentage));

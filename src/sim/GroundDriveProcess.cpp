@@ -131,8 +131,19 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     if(m.body.current(tick)!=wanted){m.body.setDesired(wanted,tick);return;}
     const auto target=svc.wordCell(cell(next.x),cell(next.y));
     svc.advance.ground.mark(0);
-    const int result=admission?admission->check(target,first,currentLevel):(svc.admit(target,first,currentLevel),0);
+    int result=admission?admission->check(target,first,currentLevel):(svc.admit(target,first,currentLevel),0);
     svc.advance.ground.mark(1);
+    bool candidateCrushable=false;
+    if(svc.candidateOverlay){
+        if(!svc.candidateOverlay->index)throw std::invalid_argument("Preparation overlay lookup unbound");
+        const auto& overlay=svc.candidateOverlay->index(target.identity);
+        // The original tests overlay index zero here, not overlay presence.
+        if((result==4||result==5)&&svc.candidateOverlay->crusher&&overlay==0)result=0;
+        if(!result&&overlay!=-1){
+            if(!svc.candidateOverlay->crushable)throw std::invalid_argument("Preparation overlay type unbound");
+            candidateCrushable=svc.candidateOverlay->crushable(overlay)!=0;
+        }
+    }
     if(result){
         if(result==6&&residentRetry){
             if(!preparationFlag){
@@ -214,12 +225,12 @@ void prepare(GroundDriveProcessState& s,const DriveData& data,int tick,int paddi
     std::uint8_t neighborCrushable=0;
     if(svc.ordinaryNeighbor)neighborCrushable=svc.ordinaryNeighbor(neighborX,neighborY);
     else (void)svc.wordCell(neighborX,neighborY);
-    if(neighborCrushable){
+    if(neighborCrushable||candidateCrushable){
         if(!preparationResult)throw std::invalid_argument("Crushable neighbor requires result-bearing preparation");
         second=first;
     }
     if(preparationResult){
-        preparationResult->services.curve64=std::uint8_t(neighborCrushable!=0);
+        preparationResult->services.curve64=std::uint8_t(neighborCrushable!=0||candidateCrushable);
         write(dw,0x64,preparationResult->services.curve64);
         preparationResult->services.shortTrack60=0;write(dw,0x60,0);
     }

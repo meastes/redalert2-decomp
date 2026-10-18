@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Candidate overlays and crushing marker](PROCESS_OVERLAY_1006.md) now match 56
+complete actor0 Process roots in both diagnostic compositions, including actual
+overlay admission, candidate byte, direction override and crossing59F/velocity
+stores. Cell-entry overlay27A=0 and initial records/routes/named effects remain
+supplied. Normal/sanitizer strict replay runs current C++; destruction, complete
+Unit tick and production/SDL traversal remain open. Prior proofs keep their scopes.
+
 [Overlay Unit admission](OVERLAY_UNIT_ADMISSION_1006.md) now compares473 scenarios
 /481 complete original roots, with actual registry/House/weapon decisions and
 normal/sanitizer current-native replays. It extends the existing kernel through

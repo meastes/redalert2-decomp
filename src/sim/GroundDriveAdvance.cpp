@@ -75,8 +75,14 @@ static bool advanceGroundDrive(GroundDriveAdvanceState& s,const DriveData& data,
         }else{
             const auto previous=s.index?point(s.index-1):TrackPoint{s.actor.position.x,s.actor.position.y,0};
             svc.ground.mark(0);setFootLocation(s.actor,next,svc.ground,w);
-            svc.wordCell(cell(previous.x),cell(previous.y));svc.wordCell(cell(next.x),cell(next.y));
+            svc.wordCell(cell(previous.x),cell(previous.y));
+            const void* crossed=nullptr;
+            if(svc.crushing){
+                if(!svc.crossingWordCell)throw std::invalid_argument("Overlay crossing lookup unbound");
+                crossed=svc.crossingWordCell(cell(next.x),cell(next.y));
+            }else svc.wordCell(cell(next.x),cell(next.y));
             svc.ground.mark(1);
+            if(svc.crushing)markGroundDriveCrushing(crossed,*svc.crushing,w);
             const auto saved=s.actor.marked74;s.actor.marked74=0;write(w,0x74,0);
             setActorRelativeHeight(s.actor,0,0,svc.ground,w);
             s.actor.marked74=saved;write(w,0x74,saved);

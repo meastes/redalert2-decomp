@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/GroundMovementPlacement.hpp"
+#include "sim/GroundDriveOverlay.hpp"
 namespace ra2 {
 // State at the complete Advance boundary. Track selection and its head are
 // supplied by the caller; IsTrain=0, no queued route, short track, acceleration, bridge,
@@ -33,6 +34,10 @@ struct GroundDriveAdvanceServices {
     // Separate from actor stores and from preparation's admission observer.
     // An empty observer preserves earlier diagnostic streams.
     GroundStateStore driveStore;
+    // Optional recovered overlay crossing. The lookup replaces the second
+    // ordinary wordCell call, preserving its identity through Mark(1).
+    const GroundDriveCrushingServices* crushing=nullptr;
+    std::function<const void*(std::int16_t,std::int16_t)> crossingWordCell;
 };
 // Complete original Advance in the domain above, with actual Foot/Object/floor
 // placement children. Ordinary residual interpolation does NOT SetHeight.
