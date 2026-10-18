@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Cell visibility discovery projection — 2026-10-18 UTC
+
+Complete base568520 now projects one changed-visibility Cell through seven
+diagonal Cells with exact signed level windows, actual map/fallback identity,
+optional Cell notification, actual closest-primary-resident selection and
+`DiscoveredBy` dispatch. Read
+[CELL_VISIBILITY_DISCOVERY_1006.md](CELL_VISIBILITY_DISCOVERY_1006.md). Fresh
+private evidence contains64 complete roots,164 closest-resident calls and143
+actual coordinate/numeric chains; normal/sanitizer/uncached replays each retain64
+hits/zero misses. The accepted expectation SHA256 is
+`d3ee5f77a008f23f9859d0164db968e25fda8d9cd99d6ac77d05b4683450ed49`.
+
+Exact caller inspection establishes that visibility parents invoke this kernel.
+The ordinary chain begins at Techno sight6D5C30, which calls reveal-area54A110;
+those parents, visibility counters/flags and sight timing are not yet recovered.
+The production Boot Camp world therefore does not invoke the new kernel and no
+arrival/distance substitute was added. Next recover the bounded stock-E1 sight/
+reveal/Cell-visibility path, then join actual structure Cell membership and
+ordinary SDL movement. Action children, shroud/fog presentation and objective UI
+remain open. No workers, Windows actions or runtime executable-read expansion.
+
 ## Boot Camp action17 Reveal Around Waypoint parent — 2026-10-18 UTC
 
 Complete action17 dispatcher orchestration now preserves the inherited object
