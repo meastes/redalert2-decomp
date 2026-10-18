@@ -33,6 +33,10 @@ class SharedGroundWorldOracle(MovingUnitWorldOracle):
  writes=SharedUnitStagingOracle.writes
  def bind_draw_associations(self):
   self.put(self.subject+0xcc,0x2030000);self.put(self.subject+0x1b4,0x2000000)
+ def bind_draw_target(self,contact):
+  # Historical pose-only fixtures supply both fields together. Actual-owner
+  # subclasses override this boundary rather than nulling a live target.
+  self.put(self.subject+0x494,contact);self.put(0x2030000,0x2030100 if contact else 0)
  def reset_shared(self,seed):
   self.begin_unit(seed);self.seed=seed;self.map_mode=self.contact_mode=0
   self.u.mem_write(TYPE,bytes(0xc00));self.u.mem_write(SECOND,bytes(0x10000))
@@ -127,7 +131,7 @@ class SharedGroundWorldOracle(MovingUnitWorldOracle):
   self.height_scale=struct.unpack('<d',struct.pack('<Q',scale))[0]
   self.u.mem_write(0xabe490,struct.pack('<d',self.height_scale));self.put(0xa40d2c,tick)
   self.contact_mode=contact;self.bind_draw_associations()
-  self.put(self.subject+0x494,contact);self.put(0x2030000,0x2030100 if contact else 0)
+  self.bind_draw_target(contact)
   self.put(self.subject+0x430,frame);self.put(0x839a58,gate)
   for off,val in ((0xb48,self.no_shadow),(0xb5b,self.disable_shadow),(0xb5a,disabled)):self.u.mem_write(TYPE+off,bytes([val]))
   for part,off in enumerate((0xb0,0xb8,0xc0)):

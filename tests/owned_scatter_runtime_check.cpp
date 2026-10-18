@@ -6,12 +6,15 @@ using namespace ra2;
 namespace {
 void require(bool value,const char* why){if(!value)throw std::runtime_error(why);}
 void draw(Renderer& view,OwnedTerrainRuntime& rt){
+    const std::array<const void*,2> targets{rt.world().movementTarget(0),rt.world().movementTarget(1)};
     auto& w=rt.world();const auto& c=w.context();OwnedUnitDrawingMap map(*c.map,*c.unit);
-    const std::array<OwnedUnitDrawActor,2> actors{{{0,w.actor(0).state,w.actor(0).turret},{1,w.actor(1).state,w.actor(1).turret}}};
+    const std::array<OwnedUnitDrawActor,2> actors{{{0,w.actor(0).state,w.actor(0).turret,&w.movementTargetStorage(0)},{1,w.actor(1).state,w.actor(1).turret,&w.movementTargetStorage(1)}}};
     OwnedUnitDrawScene scene{map,actors,rt.selected()};view.drawOwned(OwnedUnitDrawFrame{rt.tick()},scene);
     require(view.ownedDraws.size()==2,"Scatter drawing lost an actor");
     for(int i:{0,1})require(view.ownedDraws[i].id==i&&view.ownedDraws[i].location==w.actor(i).state.movement.actor.position,
         "Scatter drawing inferred another actor position");
+    for(int i:{0,1})require(view.ownedDraws[i].target494==bool(targets[i])&&w.movementTarget(i)==targets[i],
+        "Scatter drawing lost, changed or substituted an actual target");
 }
 void preparationEncounter(const GameAssets& assets){
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);
@@ -39,6 +42,8 @@ void preparationEncounter(const GameAssets& assets){
         rt->step(calls,[&](int actor,bool){
             if(actor!=0||!w.pendingScatterRoute(1))return;
             destination=w.actor(1).state.destination;
+            draw(view,*rt); // Draw during the target-bearing dispatch, before routing.
+            require(view.ownedDraws[1].target494,"Resident target was not passed to the surface consumer");
             const auto before=owned_check::snapshot(w);const auto pixels=view.pixels;
             const auto* target=w.movementTarget(1);auto copy=w.clone();
             require(copy->preparationCounter(0)==w.preparationCounter(0)&&copy->movementTarget(1)!=target,

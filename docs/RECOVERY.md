@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Actual-target drawing](OWNED_TARGET_DRAWING_1006.md) separates the live movement
+target from supplied empty contacts. Its focused proof supplies initial targets
+on distinct owners and executes no Process roots; it cannot stand in for original
+Scatter interaction or displacement. Earlier ordinary null-target proofs retain
+their historical scope.
+
 [Positive-route preparation Scatter](PROCESS_PREPARATION_SCATTER_1006.md) adds a
 focused45-root original/native proof for the supplied successful-route caller,
 actual candidate Cell/resident/alliance tree and both flag-zero Scatter sites.

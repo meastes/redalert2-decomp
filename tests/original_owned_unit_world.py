@@ -192,6 +192,15 @@ class OwnedUnitWorldOracle(SharedGroundWorldOracle):
   return result
  def bind_draw_associations(self):
   assert self.get_own(self.subject+0x1b4)==HOUSE and self.get_own(self.subject+0xcc)==CONTACTS
+ def bind_draw_target(self,contact):
+  # actor494 belongs to movement. Empty first-contact is a separate supplied
+  # association, already initialized by reset_shared; drawing may not repair it.
+  assert contact==0 and self.get_own(CONTACTS)==0
+ def draw_shared(self,*args):
+  # Guard before supplied draw binding too, not just the checked original call.
+  targets=[self.get_own(p+0x494) for p in (UNIT,PARKED)]
+  try:return super().draw_shared(*args)
+  finally:assert [self.get_own(p+0x494) for p in (UNIT,PARKED)]==targets
  def get_own(self,p):return struct.unpack('<I',self.u.mem_read(p,4))[0]
  def initialize(self,v,route,numeric,parked,heading,turrets):
   self.reset_shared(0);self.movement.begin(v,route,numeric,parked,heading,turrets)

@@ -19,7 +19,7 @@ void membership(OwnedTerrainRuntime& rt){
 }
 void draw(Renderer& view,OwnedTerrainRuntime& rt){
     auto& world=rt.world();const auto& c=world.context();OwnedUnitDrawingMap map(*c.map,*c.unit);
-    const std::array<OwnedUnitDrawActor,2> actors{{{0,world.actor(0).state,world.actor(0).turret},{1,world.actor(1).state,world.actor(1).turret}}};
+    const std::array<OwnedUnitDrawActor,2> actors{{{0,world.actor(0).state,world.actor(0).turret,&world.movementTargetStorage(0)},{1,world.actor(1).state,world.actor(1).turret,&world.movementTargetStorage(1)}}};
     OwnedUnitDrawScene scene{map,actors,rt.selected()};view.drawOwned(OwnedUnitDrawFrame{rt.tick()},scene);
     require(view.ownedDraws.size()==2&&view.registeredUnits().size()==2,"Owned frame lost a draw/screen identity");
     for(int id:{0,1}){

@@ -21,7 +21,7 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
     view.camera.zoom=2;view.center(runtime->world().actor(0).state.movement.actor.position);
     const auto withScene=[&](auto&& f){
         auto& world=runtime->world();const auto& c=world.context();OwnedUnitDrawingMap map(*c.map,*c.unit);
-        const std::array<OwnedUnitDrawActor,2> actors{{{0,world.actor(0).state,world.actor(0).turret},{1,world.actor(1).state,world.actor(1).turret}}};
+        const std::array<OwnedUnitDrawActor,2> actors{{{0,world.actor(0).state,world.actor(0).turret,&world.movementTargetStorage(0)},{1,world.actor(1).state,world.actor(1).turret,&world.movementTargetStorage(1)}}};
         OwnedUnitDrawScene scene{map,actors,runtime->selected()};return f(scene);
     };
     const auto draw=[&]{withScene([&](auto& scene){view.drawOwned(OwnedUnitDrawFrame{runtime->tick()},scene);});};

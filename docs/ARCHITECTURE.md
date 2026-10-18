@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Target-preserving drawing](OWNED_TARGET_DRAWING_1006.md) now borrows the actual
+movement target field in owned scenes. The original fixture refuses to clear it
+or repair the empty-contact association before drawing audits. Supplied target
+setup/drawing checks remain separate from the pending distinct-original Scatter
+Process0/Process1 interaction and SDL displacement.
+
 [Preparation on production owners](OWNED_PREPARATION_RUNTIME_1006.md) now binds
 the recovered caller with per-actor counter ownership and a clone-local supplied
 route callback. The native encounter displaces the stationary resident and later
