@@ -1,5 +1,68 @@
 # Handoff — bounded two-tank displacement
 
+## Alternate-timing displacement beside an overlay — 2026-10-18 UTC
+
+The former tick847 terrain refusal is fixed without changing nearby selection,
+route timing or traversal guards. Four200-tick staging moves still dispatch
+resident1 at tick841 toward92,105, XYZ23680,27008,416. Preparation's look-ahead
+queries91,106 beyond that destination; overlay27 there is noncrushable. The new
+separate ordinary-neighbor validation permits that query and retains strict
+movement/admission/command checks. Refusals now identify Cell and fields/query.
+See [PREPARATION_NEIGHBOR_1006.md](PREPARATION_NEIGHBOR_1006.md).
+
+The actual SDL sequence reaches the selected destination and clears its target
+at tick884, then the mover enters vacated93,104 and resident1 accepts a later
+independent move. The extended Scatter smoke passes **3,418 frames /81 PPMs**.
+Its entire earlier2,034-frame trace prefix and all56 prior PPMs are byte-identical
+to the retained accepted baseline. The new target-bearing and arrived frames
+were visually inspected. The separate1,573-frame ordinary smoke's trace/all58
+PPMs remain byte-identical to `private/target-drawing-sdl-20261017/`.
+
+Exact-binary original **interior** observations cover1,536 neighbor cases, actual
+476AC0/548070 and actual491620 direction initialization. Noncrushable/absent
+neighbors preserve the second direction and curve64=0 with the supplied zero
+candidate byte. Nonzero Crushable selects the first direction/curve64=1, but
+remains natively refused. This is original-block evidence, not a complete Process
+root or a native differential of the new SDL scenario. Normal/sanitizer current
+native runners separately retain all139 earlier encounter results /256 original
+Process roots /6 complete draws through cache hits with **zero original execution**;
+key `c054b09bc8d6f7808eca534940c93e3d4b2a98a1ef7a826ef6ed3c12596269d2`.
+Original origins/receipts were not relabeled; no unchanged matrix/finalizer reran.
+
+**1,187 Python tests,67 root CTests and both dedicated normal/sanitizer runtime
+checks pass.** Both staging timings retain actual-owner commands/targets,
+discarded clone/counter binding, warm drawing and propagated preview faults.
+New guards preserve strict traversal plus crushable/invalid overlay/tube/bridge/
+ramp refusals. The alternate timing has one preparation counter store; the older
+timing retains two. Two initial native assertions wrongly required two in both;
+those failures remain unaccepted. The original observer's sandbox JIT failure and
+missing-initializer attempt are retained separately; final observations use the
+actual initializer. Debugger launch was unavailable; no debugging/system setting
+was changed. Private evidence: `private/scatter-terrain-20261018/`, including
+`sdl/`, `ordinary/`, `neighbor-original-a3.json`, both original replay/audit pairs,
+logs and `validation.json`. Build app SHA256:
+`f962c4bcd905b82e07083bb2fda3d16f2aaca262aebf106b183846ffc95559a9` (Mach-O arm64).
+
+Measured CLI costs: app build31.80s; dedicated normal/sanitizer builds4.73s/18.24s
+and checks7.92s/66.73s; extended/ordinary SDL29.22s/13.78s; original observation0.43s;
+encounter replays12.29s/10.69s (current native comparisons0.031s/0.537s);
+Python10.43s CLI /7.215s reported; `./test.command`2.22s. Some overlapped; these
+are not additive or a project-wide speedup. Repair/total task wall were not
+separately measured. Initial probe reproduced the refusal in1.91s.
+
+Try `./build.command`, `./run.command --owned-demo`, `./test.command`, or the
+expanded `./run.command --owned-scatter-smoke-test private/try-neighbor-NEW`.
+Next join the positive Crushable/curve64 caller behavior and affected continuation
+with original evidence before permitting that child. Overlay traversal/destruction,
+bridge/tube/special-unit effects and general pathfinding remain refused/unjoined.
+Direct routes, controls, scheduling and initial records remain supplied; commands
+use zero future ticks and do not guarantee arrival or live-prefix rollback.
+Only Apple Silicon macOS is tested. Local verification is not independent
+acceptance or whole-frame fidelity. Base RA2/YR and the full-game goal remain
+incomplete. No workers, Windows actions/transfers, downloads, external code/new
+dependencies, runtime executable reads or system changes. Older failure/gate
+statements below retain their checkpoint scopes.
+
 ## Ordinary SDL resident displacement — 2026-10-18 UTC
 
 Normal `./run.command --owned-demo` and reset now explicitly select the existing

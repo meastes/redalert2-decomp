@@ -55,7 +55,7 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
     const auto wait=[&](int n){for(int i=0;i<n;++i)add("advance",{},{},true);};
     std::uint16_t wantedBody=0,wantedTurret=0;Coord stopped{},initial0{},initial1{};
     int pauseTick=0,curveSeven=0;bool curveChecking=false;std::array<Coord,2> sevenPositions{};std::ofstream trace;
-    bool residentChecking=false,selfChecking=false;
+    bool residentChecking=false,selfChecking=false,alternatePassed=false;
     int residentDispatches=0,counterStores=0,residentPendingDraws=0,residentTargetFrames=0,selfSix=0,selfDispatches=0,selfPendingDraws=0;
     Coord residentStart{},residentDestination{},selfResident{},selfDestination{};
     std::array<Coord,2> refusedPositions{},refusedDestinations{};
@@ -196,6 +196,30 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         setupMove(1,94,104,120);
         add("self-independent",{},[&]{require(position(0)==selfDestination&&position(1)==target(94,104),"SDL self-Scatter lost later independent commands");});
         add("scatter-final-reset",[&]{key(SDLK_R);},[&]{require(runtime->world().hasScatter()&&runtime->tick()==0&&runtime->selected()==-1&&position(0)==initial0&&position(1)==initial1&&!runtime->world().movementTarget(0)&&!runtime->world().movementTarget(1),"SDL final Scatter reset retained targets/state");});
+        // Retain the failed control's four200-tick waits and actual nearby
+        // choice. Preparation queries91,106 beyond destination92,105; that
+        // noncrushable overlay is a look-ahead, never a traversed Cell.
+        setupMove(1,94,101,200);setupMove(0,91,101,200);setupMove(0,91,104,200);setupMove(1,93,104,200);
+        add("alternate-select0",[&]{click(position(0),SDL_BUTTON_LEFT);key(SDLK_H);},selected(0));
+        add("alternate-order",[&]{residentStart=position(1);residentChecking=true;click(target(94,104),SDL_BUTTON_RIGHT);},[&]{
+            require(runtime->tick()==800&&runtime->status=="DIRECT ROUTE ACCEPTED"&&position(1)==residentStart,
+                "SDL alternate timing command/setup changed");});
+        wait(320);
+        add("alternate-arrival",{},[&]{
+            require(residentDispatches==2&&counterStores==3&&residentPendingDraws==2&&residentDestination==Coord{23680,27008,416},
+                "SDL alternate timing changed original nearby choice or dispatch/counter coverage");
+            require(!runtime->moving(0)&&!runtime->moving(1)&&position(1)==residentDestination&&!runtime->world().movementTarget(1),
+                "SDL alternate destination failed actual movement/arrival/target clear");
+            alternatePassed=true;residentChecking=false;
+        });
+        setupMove(0,93,104,120);
+        add("alternate-vacated",{},[&]{require(position(0)==residentStart&&position(1)==residentDestination,
+            "SDL alternate mover failed vacated Cell entry");});
+        setupMove(1,92,104,120);
+        add("alternate-independent",{},[&]{require(position(0)==residentStart&&position(1)==target(92,104),
+            "SDL alternate displaced actor lost independent commands");});
+        add("alternate-reset",[&]{key(SDLK_R);},[&]{require(runtime->tick()==0&&runtime->selected()==-1&&position(0)==initial0&&position(1)==initial1,
+            "SDL alternate reset retained movement");});
     }
     while(running){
         Action* action=options.smoke?&actions.at(std::size_t(frame)):nullptr;
@@ -325,10 +349,10 @@ inline int runOwnedSdl(GameAssets& assets,const OwnedSdlOptions& options){
         }
         ++frame;
         if(options.smoke&&std::size_t(frame)==actions.size()){
-            if(options.scatterSmoke)require(residentDispatches==1&&residentPendingDraws==1&&selfSix==1&&selfDispatches==1&&selfPendingDraws==1,"SDL Scatter acceptance missing");
+            if(options.scatterSmoke)require(alternatePassed&&residentDispatches==2&&residentPendingDraws==2&&selfSix==1&&selfDispatches==1&&selfPendingDraws==1,"SDL Scatter acceptance missing");
             else require(curveSeven==1,"SDL result7 acceptance missing");
             require(view.voxelHits>0&&view.shadowHits>0,"SDL shared warm caches never reused");
-            if(options.scatterSmoke){std::cout<<"Owned Scatter SDL: "<<frame<<" frames; actual resident displacement and arrival, vacated Cell entry, independent later commands, actual Advance6 self-Scatter, target-preserving complete drawing, pause/reset and warm caches: PASS (native integration only)\n";return 0;}
+            if(options.scatterSmoke){std::cout<<"Owned Scatter SDL: "<<frame<<" frames; both resident timing cases and actual arrival, vacated Cell entry, independent later commands, actual Advance6 self-Scatter, target-preserving complete drawing, pause/reset and warm caches: PASS (native integration only)\n";return 0;}
             std::cout<<"Owned SDL: "<<frame<<" frames; both selected actors, concurrent movement, stop/deferred body/turret, occupied/future refusal, append/replacement/aim, pause/reset, shared membership/drawing, actual Advance7 curve and later arrival: PASS (native integration only)\n";return 0;
         }
         if(!options.smoke)SDL_Delay(std::min(8u,std::max(1u,pacer.sleepHint(milliseconds))));

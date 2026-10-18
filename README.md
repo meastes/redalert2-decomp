@@ -1,5 +1,10 @@
 # Red Alert 2 native reconstruction
 
+[Movement beside overlays](docs/PREPARATION_NEIGHBOR_1006.md) now also passes
+the alternate200-tick resident-displacement scenario. Preparation's noncrushable
+neighbor lookup is separate from strict traversal guards; general pathfinding
+and crushable/overlay traversal remain incomplete.
+
 [Two-tank resident displacement](docs/OWNED_SCATTER_SDL_1006.md) now works in
 `./run.command --owned-demo`: either Rhino is commandable, and recovered Scatter/
 nearby decisions can move the other tank aside. The bounded SDL check covers

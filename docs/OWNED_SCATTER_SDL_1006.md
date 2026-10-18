@@ -1,5 +1,10 @@
 # Two-tank resident displacement through SDL
 
+The later [preparation-neighbor fix](PREPARATION_NEIGHBOR_1006.md) retains the
+first2,034 frames/56 PPMs and appends the formerly failing200-tick control. The
+current3,418-frame/81-PPM smoke reaches92,105 and clears the target at tick884.
+The failure/next-step account below describes the earlier checkpoint.
+
 Normal `--owned-demo` now explicitly selects the existing `ordinaryScatter`
 profile on construction and reset. Two actual actors retain their own Drives,
 commands, timers, turrets and drawing resources on one mutable map. There is no

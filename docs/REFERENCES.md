@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Ordinary preparation neighbor handling](PREPARATION_NEIGHBOR_1006.md) follows
+exact base4A3FA1/476AC0/548070 and actual491620 initialization. The earlier exact
+base INI inspection names overlay+1FD Crushable; YR declarations establish no base
+behavior. Existing authored map/overlay models are reused. No public/header/
+generated/lifted code, extracted table or dependency is incorporated.
+
 [Distinct original resident displacement](OWNED_SCATTER_PROCESS_PAIR_1006.md)
 composes the existing exact-base Process, preparation, Cell/Unit/nearby,
 destination, terminal and drawing oracles on one shared guest. The production

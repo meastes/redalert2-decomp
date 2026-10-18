@@ -16,7 +16,7 @@ void draw(Renderer& view,OwnedTerrainRuntime& rt){
     for(int i:{0,1})require(view.ownedDraws[i].target494==bool(targets[i])&&w.movementTarget(i)==targets[i],
         "Scatter drawing lost, changed or substituted an actual target");
 }
-void preparationEncounter(const GameAssets& assets){
+void preparationEncounter(const GameAssets& assets,int stagingTicks=0){
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);
     auto& w=rt->world();
     Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(1).state.movement.actor.position);
@@ -27,6 +27,10 @@ void preparationEncounter(const GameAssets& assets){
         int n=0;try{while(rt->moving(id)&&++n<=1024)rt->step();}
         catch(...){std::cerr<<"preparation staging fault actor "<<id<<" target "<<x<<','<<y<<" tick "<<rt->tick()<<'\n';throw;}
         require(n<=1024&&!rt->moving(id),"Preparation staging failed to settle");
+        if(stagingTicks){
+            require(rt->tick()-start<=stagingTicks,"Preparation staging exceeded fixed timing");
+            while(rt->tick()-start<stagingTicks)rt->step();
+        }
         std::cout<<"Preparation stage actor "<<id<<" -> "<<x<<','<<y<<": "<<rt->tick()-start<<" ticks; tick "<<rt->tick()<<'\n';
     };
     stage(1,94,101);stage(0,91,101);stage(0,91,104);stage(1,93,104);
@@ -92,8 +96,13 @@ void preparationEncounter(const GameAssets& assets){
         });
         if(n%8==0)draw(view,*rt);
     }
-    require(dispatch==1&&counters==2&&clones==1&&faults==1&&w.preparationCounter(0)==10,
+    const bool counterCoverage=counters==(stagingTicks==200?1:2);
+    if(!(dispatch==1&&counterCoverage&&clones==1&&faults==1))std::cerr<<"Preparation coverage at tick "<<rt->tick()
+        <<": dispatch="<<dispatch<<" counters="<<counters<<" clones="<<clones<<" faults="<<faults<<'\n';
+    require(dispatch==1&&counterCoverage&&clones==1&&faults==1&&w.preparationCounter(0)==10,
         "Preparation did not retain expected resident dispatch/counter/clone/fault coverage");
+    if(stagingTicks==200)require(destination==Coord{23680,27008,416},
+        "Alternate timing changed the actual nearby-selected destination");
     require(!rt->moving(0)&&!rt->moving(1)&&w.actor(1).state.movement.actor.position!=resident&&
         w.actor(1).state.movement.actor.position==destination&&!w.movementTarget(1),
         "Preparation assigned a target without actual resident arrival");
@@ -110,11 +119,49 @@ void preparationEncounter(const GameAssets& assets){
         <<", mover entered vacated Cell, independent later commands and warm drawing PASS"
         <<" (native integration; no distinct-original interaction or SDL proof)\n";
 }
+void neighborGuards(const GameAssets& assets){
+    auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);auto& w=rt->world();
+    auto& context=w.context();auto& map=*context.map;const auto& svc=context.services;
+    const auto* input=map.table[106*512+91];require(input,"Missing retained terrain-refusal Cell");
+    auto& cell=map.cells.at(std::size_t(map.slots[106*512+91])).attributes;
+    require(cell.overlay==27&&map.resident.overlays.size()>27&&!map.resident.overlays[27].flag1FD,"Changed source overlay fixture");
+    const auto before=owned_check::snapshot(w);
+    require(bool(svc.ordinaryNeighbor),"Terrain has no distinct preparation-neighbor binding");
+    svc.ordinaryNeighbor(91,106);
+    require(owned_check::snapshot(w)==before,"Ordinary neighbor query mutated the live world");
+    bool refused=false;
+    try{(void)svc.wordCell(91,106);}catch(const UnsupportedGroundRoute& e){
+        refused=std::string(e.what()).find("Cell (91,106):")!=std::string::npos&&
+            std::string(e.what()).find("query=movement")!=std::string::npos;
+    }
+    require(refused&&owned_check::snapshot(w)==before,"Look-ahead support widened traversal or lost refusal identity");
+    // Diagnostic setup only: entered unsupported children keep their guards.
+    const int original=cell.overlay;int crushable=-1;
+    for(std::size_t i=0;i<map.resident.overlays.size();++i)if(map.resident.overlays[i].flag1FD){crushable=int(i);break;}
+    require(crushable>=0,"No crushable guard fixture");
+    for(int overlay:{crushable,int(map.resident.overlays.size()),-2}){
+        cell.overlay=overlay;refused=false;
+        try{svc.ordinaryNeighbor(91,106);}catch(const UnsupportedGroundRoute&){refused=true;}
+        require(refused,"Preparation neighbor accepted crushable or invalid overlay");
+    }
+    cell.overlay=original;
+    for(int kind=0;kind<3;++kind){
+        const auto tube=cell.input.tube;const auto flags=cell.input.flags;const auto slope=cell.input.slope;
+        if(kind==0)cell.input.tube=0;else if(kind==1)cell.input.flags|=0x100u;else cell.input.slope=21;
+        refused=false;try{svc.ordinaryNeighbor(91,106);}catch(const UnsupportedGroundRoute&){refused=true;}
+        cell.input.tube=tube;cell.input.flags=flags;cell.input.slope=slope;
+        require(refused,"Preparation neighbor widened tube/bridge/ramp domain");
+    }
+    require(owned_check::snapshot(w)==before,"Neighbor guard diagnostics retained setup or gameplay effects");
+    std::cout<<"Preparation neighbor: noncrushable look-ahead only, unchanged strict traversal and crushable/invalid/tube/bridge/ramp refusals PASS\n";
+}
 }
 int main(int argc,char** argv){try{
     if(argc!=2)return 2;
     GameAssets assets(argv[1],"mp03t4.map");prepareTerrainAssets(assets);prepareStaticScenery(assets);
+    neighborGuards(assets);
     preparationEncounter(assets);
+    preparationEncounter(assets,200);
     auto rt=ownedTerrainRuntime(assets,OwnedUnitAdvancePolicy::ordinaryScatter);
     auto& w=rt->world();require(w.hasScatter(),"Missing explicit Scatter policy");
     Renderer view(assets,1024,720);view.camera.zoom=2;view.center(w.actor(0).state.movement.actor.position);

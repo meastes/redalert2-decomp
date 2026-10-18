@@ -76,7 +76,9 @@ vacated-Cell entry and independent later commands. Normal `--owned-demo` explici
 adopts ordinary Scatter/Advance0/2/6/7; the optional factory argument remains
 guarded and the ordinary smoke keeps its prior profile. See HANDOFF and
 `OWNED_SCATTER_SDL_1006.md` for current receipts, supplied boundaries and limits.
-Other timings still enter a refused terrain child; this is not general completion.
+The former200-tick terrain refusal is fixed by separate noncrushable neighbor
+validation; positive Crushable and traversal exclusions remain. See
+`PREPARATION_NEIGHBOR_1006.md`. This is not general completion.
 
 - Integrate one complete interaction against the actual mutable unit/map owners
   used by the application. Reuse the recovered kernels and borrowed-owner work;
@@ -114,8 +116,9 @@ Other timings still enter a refused terrain child; this is not general completio
   while integrating. Do not silently invent original command semantics or remove
   guards without replacing their protection. Full-journey preview acceptance is
   superseded; fidelity/private-data/single-owner/honest-scope boundaries remain.
-- Next inspect the exact live terrain query refused by the200-tick staging
-  control in `private/owned-scatter-sdl-20261018/candidate-a1/`, then recover the
-  needed child/profile with original evidence. Do not alter nearby/frame ordering,
-  redirect the selected destination or relax terrain guards to avoid it. The
-  supported SDL scenario's measured staging is not a general arrival guarantee.
+- The200-tick control now retains the actual92,105 selection and arrival. Its
+  preparation look-ahead91,106 has noncrushable overlay27; ordinary-neighbor
+  validation is separate from strict traversal. Preserve the wrapped query/order
+  and entered crushable/invalid/missing/tube/bridge/ramp guards. Next join positive
+  Crushable/curve64 and its affected caller continuation with original evidence.
+  Do not redirect destinations or claim general arrival from these scenarios.

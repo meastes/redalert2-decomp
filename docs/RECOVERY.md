@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Preparation neighbor observations](PREPARATION_NEIGHBOR_1006.md) identify the
+former tick847 refusal as a noncrushable neighbor query beyond the destination.
+The restricted bind now passes alternate-timing actual SDL arrival;1,536 isolated
+original interior observations, earlier139-result differential replays and native
+SDL/regression evidence retain distinct scopes. Positive Crushable remains refused.
+
 [SDL resident displacement](OWNED_SCATTER_SDL_1006.md) now passes ordinary input,
 complete target-preserving drawing, actual resident arrival, vacated-Cell entry,
 later independent commands and a curved Advance6 self-Scatter case. Normal
