@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Queued infantry Walk](WALK_QUEUED_1006.md) extends the same borrowed movement
+kernel through ordinary result0 preparation, actual head/occupation, subsequent
+interpolation/arrival/Stop and empty-destination idle. The actual level helper
+retains both current-Cell lookups. No second actor/map or runtime default change;
+Infantry admission/speed/commands, production and SDL walking remain next.
+
 [Walk head preparation](WALK_HEAD_1006.md) joins actual release/selection/claim,
 mission and overlay-free Cell entry effects on borrowed owners. One transfer
 kernel serves the full ordinary head caller and the arrival's narrower empty

@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Queued infantry Walk](WALK_QUEUED_1006.md) matches580 sequences /1,557 complete
+Process roots plus two initializers with actual head/subcell/occupation and
+level/double-current-Cell children. Current normal/sanitizer/uncached replays
+retain saved original answers after a native guard fixture repair; prior head,
+arrival and movement outputs remain. Admission/speed/named effects/initial
+records stay supplied; route finding, special8, nonzero admission, production/
+SDL walking and objectives remain unjoined. No new original matrix or runtime read.
+
 [Walk head preparation](WALK_HEAD_1006.md) matches1,840 complete ordinary roots
 over635 sequences plus an initializer, with actual Infantry/mission/selector/
 RNG and overlay-free Cell entry effects. Saved/copy/alias boundaries, ordered

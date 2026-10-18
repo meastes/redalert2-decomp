@@ -1,5 +1,41 @@
 # Handoff — original Boot Camp recovery
 
+## Ordinary queued Walk Process — 2026-10-18 UTC
+
+`processQueuedWalk` now joins queued result0 preparation, actual head/subcell/
+occupation, later interpolation and arrival/Stop through the existing movement
+kernel and borrowed owners. **580 sequences /1,557 complete original Process
+roots plus two initializers** match normal/sanitizer/uncached native replay.
+The actual level getter includes two current-Cell lookups and late raw bridge
+consumption; saved candidates/directions, all24 route words, selected ordered
+stores and full RNG state remain. Infantry503190 admission, speed/Mark/map/floor,
+notification/destination/reset and initial records/seeding stay supplied. Route
+finding, special8, nonzero admission and entered head-effect children refuse.
+**No runtime GI walking or objective transition is delivered.**
+
+Read [WALK_QUEUED_1006.md](WALK_QUEUED_1006.md) for scope/commands/costs.
+Canonical originals: `private/infantry-walk-20261018/queued-fresh-a1/`;
+original-only `report.json` is immutable. Current `queued-replay-*-a1.json`
+each report580 hits/zero misses/zero original execution. Six guards,72 focused
+Python tests plus three mission-event tests and seven CTests per build pass.
+Rebuilt earlier runners retain1,840 head calls/380 arrivals/624 interpolations
+in `head-replay-*-a2.json`, `arrival-replay-*-a5.json`,
+`movement-replay-*-a6.json`. Earlier subcell proof stays intact. Local verification
+is not independent acceptance; no new broad closure or SDL run is claimed.
+
+Fresh originals7.801s. The first audit failed on a native guard fixture after
+streams matched; originals were already saved and reused after its correction.
+Normal/sanitizer/uncached replay0.368s/0.578s/1.422s. The failed audit and Python
+module-name retry remain recorded; build/check/unavailable costs are in the note
+and private validation. No original regeneration, new cache framework, workers,
+Windows actions, downloads, dependencies or runtime reads.
+
+Next recover encountered Infantry503190 admission and ordinary speed/commands
+on existing production owners, then actual SDL walking. Cell476CC0 remains
+entry-effects, not passability. Genuine discovery/actions still precede objective
+success. Full-game goal stays active; base RA2/YR remain incomplete. Only Apple
+Silicon macOS is tested. Earlier next-step paragraphs retain their checkpoint scope.
+
 ## Ordinary Walk head caller — 2026-10-18 UTC
 
 `prepareWalkHead` now joins actual Infantry release/selector/claim, repeated
