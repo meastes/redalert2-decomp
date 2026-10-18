@@ -70,10 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/CELL_VISIBILITY_CHANGE_1006.md`. Complete62FCA0/499FC0 selects
+  decrement47C840 or increment47C8A0 from the final argument low byte. Preserve
+  `-1->0->1`, wrapping, signed maximum clamp and transition flag20; the legacy
+  ordinary facade stays zero-only. Compose both Techno sight directions next.
+
 - Read `docs/TECHNO_SIGHT_REMOVAL_1006.md`. Complete6D5E90 clears active1E4
   before forwarding last coordinates/range, low-byte selected House and exact
   arguments through reveal-area with tail0/1/1. The final-argument1 branch of
-  499FC0 remains unjoined; recover it before composing repeated sight or binding
+  499FC0 is recovered separately; compose it before repeated sight or binding
   arrivalNotification(2). No workers or runtime executable-read expansion.
 
 - Read `docs/INFANTRY_SIGHT_SCHEDULE_1006.md`. Only interior block

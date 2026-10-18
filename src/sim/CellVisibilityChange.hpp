@@ -22,9 +22,13 @@ struct CellVisibilityChangeServices {
     std::function<void(char,std::int32_t,std::int32_t,std::int32_t)> trace;
 };
 
-// Base62FCA0 -> base499FC0 with the stock E1 final argument zero. This includes
-// actual base47C840 counter mutation. Map startup, mask calculation, redraw,
-// resident discovery effects and local refresh remain explicit boundaries.
+// Complete base62FCA0 -> base499FC0 with exact low-byte selection between
+// decrement47C840 and increment47C8A0.
+bool changeCellVisibility(TerrainCellPoint,int house,
+    std::uint32_t finalArgument,const CellVisibilityChangeWorld&,
+    std::uint32_t refreshRules,const CellVisibilityChangeServices&);
+
+// Legacy stock-E1 reveal facade retains the final-argument-zero guard.
 bool revealCellForOrdinarySight(TerrainCellPoint,int house,
     std::uint32_t finalArgument,const CellVisibilityChangeWorld&,
     std::uint32_t refreshRules,const CellVisibilityChangeServices&);

@@ -1,5 +1,9 @@
 # Architecture and bounded milestone
 
+[Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) includes both
+decrement47C840 and increment47C8A0 under exact low-byte selection. The legacy
+ordinary-reveal facade remains zero-only; runtime scheduling is unchanged.
+
 [Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) adds complete SDL-free
 base6D5E90. It clears active sight before forwarding last coordinates/range,
 resolved House, caller arguments and tail0/1/1 to reveal-area. The selected

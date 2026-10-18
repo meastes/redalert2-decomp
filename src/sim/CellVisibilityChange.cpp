@@ -37,12 +37,19 @@ void decrementVisibility(CellVisibilityChangeCell& cell,
         event('G',cell.identity,signed32(cell.flags140));
     }
 }
+void incrementVisibility(CellVisibilityChangeCell& cell,
+        const CellVisibilityChangeServices& services) {
+    const auto event=[&](char kind,std::int32_t a=0,std::int32_t b=0,std::int32_t c=0){if(services.trace)services.trace(kind,a,b,c);};
+    const auto old=cell.counter130;
+    if(old==-1){cell.counter130=0;event('C',cell.identity,0);}
+    cell.counter130=signed32(std::uint32_t(cell.counter130)+1u);event('C',cell.identity,cell.counter130);
+    if(cell.counter130>cell.maximum134){cell.counter130=cell.maximum134;event('C',cell.identity,cell.counter130);}
+    if(old<=0&&cell.counter130>0){cell.flags140=(cell.flags140&0xffffff00u)|std::uint8_t(cell.flags140|0x20u);event('G',cell.identity,signed32(cell.flags140));}
 }
-bool revealCellForOrdinarySight(TerrainCellPoint point,int house,
+}
+bool changeCellVisibility(TerrainCellPoint point,int house,
         std::uint32_t finalArgument,const CellVisibilityChangeWorld& world,
         std::uint32_t refreshRules,const CellVisibilityChangeServices& services) {
-    if(finalArgument!=0)
-        throw std::invalid_argument("Cell visibility change increment branch is outside stock E1 profile");
     if(!services.visibilityValue||!services.redraw||!services.discover)
         throw std::invalid_argument("Cell visibility change services are incomplete");
     const auto event=[&](char kind,std::int32_t a=0,std::int32_t b=0,std::int32_t c=0){
@@ -55,7 +62,7 @@ bool revealCellForOrdinarySight(TerrainCellPoint point,int house,
     cell.flags140=(oldFlags140&0xffffff00u)|
         std::uint8_t((oldFlags140&0xffu&0xbfu)|2u);
     event('G',cell.identity,signed32(cell.flags140));
-    decrementVisibility(cell,services);
+    if(std::uint8_t(finalArgument))incrementVisibility(cell,services);else decrementVisibility(cell,services);
     bool changed=notify;
     const auto primary=services.visibilityValue(point,false);event('V',0,primary);
     if(primary!=cell.primary120){cell.primary120=primary;changed=true;event('P',cell.identity,primary);}
@@ -75,5 +82,11 @@ bool revealCellForOrdinarySight(TerrainCellPoint point,int house,
         services.refresh(cell.identity);
     }
     return changed;
+}
+bool revealCellForOrdinarySight(TerrainCellPoint point,int house,
+        std::uint32_t finalArgument,const CellVisibilityChangeWorld& world,
+        std::uint32_t refreshRules,const CellVisibilityChangeServices& services) {
+    if(finalArgument!=0)throw std::invalid_argument("Ordinary sight reveal requires final argument zero");
+    return changeCellVisibility(point,house,finalArgument,world,refreshRules,services);
 }
 }

@@ -1,5 +1,9 @@
 # Public reference workflow
 
+[Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) follows only
+independently inspected/executed base62FCA0/499FC0/47C840/47C8A0/548070. No YR
+behavior, public implementation, generated/lifted code or runtime read was added.
+
 [Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) follows independently
 inspected/executed base6D5E90 and its exact base vtable association. Public names
 supply no behavior; no YR address/header, recomp output or generated/lifted code

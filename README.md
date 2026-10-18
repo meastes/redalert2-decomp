@@ -11,8 +11,8 @@ direct routes, sight scheduling and sprite presentation remain supplied or
 approximate. **Walking does not automatically invoke sight yet, so objective
 transitions remain pending.**
 The exact arrival sight-order suffix and complete old-sight removal are now
-recovered, but the visibility increment branch and post-sight child remain
-before production wiring; see
+recovered, along with both Cell visibility counter branches. Shared-world sight
+composition and the post-sight child remain before production wiring; see
 [INFANTRY_SIGHT_SCHEDULE_1006](docs/INFANTRY_SIGHT_SCHEDULE_1006.md).
 The static `--boot-camp-preview` remains available. Commands, evidence and limits
 are in [BOOT_CAMP_VISIBILITY_WORLD_1006](docs/BOOT_CAMP_VISIBILITY_WORLD_1006.md),

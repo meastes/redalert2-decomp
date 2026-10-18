@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Complete Cell visibility change](CELL_VISIBILITY_CHANGE_1006.md) matches192
+fresh base62FCA0/499FC0 calls:135 decrement47C840 and57 increment47C8A0 paths
+with384 mask calls. Normal, sanitizer and uncached replays retain192 hits and
+zero misses. Production composition remains open.
+
 [Techno sight removal](TECHNO_SIGHT_REMOVAL_1006.md) matches96 fresh complete
 base6D5E90 calls with50 supplied reveal-area calls. Normal, sanitizer and
 uncached replays retain96 hits and zero misses. Exact active clearing, low-byte

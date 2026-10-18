@@ -10,24 +10,24 @@ from original_results import python_closure
 from verify_cell_visibility_change import verify
 NATIVE=('src/sim/CellVisibilityChange.hpp','src/sim/CellVisibilityChange.cpp','tests/cell_visibility_change_vectors.cpp')
 ORIGINAL=('tests/original_cell_visibility_change.py','tools/verify_cell_visibility_change.py','tools/verify_terrain_visibility.py','tests/compare_cell_visibility_change.py')
-FLAGS=dict(complete_wrapper_62FCA0_and_parent_499FC0=True,actual_map_lookup_and_counter_decrement_47C840=True,stock_E1_final_argument_zero=True,visibility_mask_redraw_discovery_and_refresh_children_supplied=True,production_visibility_schedule=False)
+FLAGS=dict(complete_wrapper_62FCA0_and_parent_499FC0=True,actual_map_lookup_counter_decrement_47C840_and_increment_47C8A0=True,low_byte_final_argument_selection=True,visibility_mask_redraw_discovery_and_refresh_children_supplied=True,production_visibility_schedule=False)
 KEYS=('x','y','present','primary','secondary','flags12c','counter','maximum','flags140','primaryValue','secondaryValue','house','refreshRules','finalArgument')
 def require(v):
  if not v:raise ValueError('Cell visibility change evidence/input differs')
 def command(v):return 'C '+' '.join(str(v[k]) for k in KEYS)
 def parse(cmd):
- p=cmd.split();require(len(p)==15 and p[0]=='C');v=dict(zip(KEYS,map(int,p[1:])));require(-32768<=v['x']<=32767 and -32768<=v['y']<=32767 and v['present'] in (0,1) and all(0<=v[k]<256 for k in ('primary','secondary','primaryValue','secondaryValue')) and all(0<=v[k]<2**32 for k in ('flags12c','flags140','refreshRules','finalArgument')) and -2**31<=v['counter']<2**31 and -2**31<=v['maximum']<2**31 and -2**31<=v['house']<2**31 and v['finalArgument']==0);return v
+ p=cmd.split();require(len(p)==15 and p[0]=='C');v=dict(zip(KEYS,map(int,p[1:])));require(-32768<=v['x']<=32767 and -32768<=v['y']<=32767 and v['present'] in (0,1) and all(0<=v[k]<256 for k in ('primary','secondary','primaryValue','secondaryValue')) and all(0<=v[k]<2**32 for k in ('flags12c','flags140','refreshRules','finalArgument')) and -2**31<=v['counter']<2**31 and -2**31<=v['maximum']<2**31 and -2**31<=v['house']<2**31);return v
 def scenarios():
  rng=random.Random(0x499fc0)
  counters=(1,0,-1,2,17,-2147483648,2147483647)
- for case in range(96):
+ for case in range(192):
   x=13+(case%9);y=17+(case%7);primary=(case*17)&255;secondary=(case*29)&255
-  v=dict(x=x,y=y,present=0 if case%11==0 else 1,primary=primary,secondary=secondary,flags12c=(0xa5a50000|((case*5)&255)),counter=counters[case%len(counters)],maximum=(case%5)-2,flags140=(0x5a5a0000|((case*13)&255)),primaryValue=primary if case%4==0 else ((case*31)&255),secondaryValue=secondary if case%5==0 else ((case*43)&255),house=-200+case,refreshRules=0x1000 if case%3==0 else 0,finalArgument=0)
+  v=dict(x=x,y=y,present=0 if case%11==0 else 1,primary=primary,secondary=secondary,flags12c=(0xa5a50000|((case*5)&255)),counter=counters[case%len(counters)],maximum=(case%9)-4,flags140=(0x5a5a0000|((case*13)&255)),primaryValue=primary if case%4==0 else ((case*31)&255),secondaryValue=secondary if case%5==0 else ((case*43)&255),house=-200+case,refreshRules=0x1000 if case%3==0 else 0,finalArgument=0 if case<96 else (1,0x100,0x101,0xffffff00,0xffffffff)[case%5])
   if case%13==0:v['primaryValue']=255
   if case%17==0:v['secondaryValue']=255
   if case>=90:
    v['flags12c']|=8;v['flags140']|=2;v['primaryValue']=v['primary'];v['secondaryValue']=v['secondary']
-  yield 'stock_E1_counter_flags_visibility_bytes_discovery_and_refresh',command(v)
+  yield 'both_counter_branches_flags_visibility_bytes_discovery_and_refresh',command(v)
 def identities(a):
  paths=python_closure(ROOT/'tests/compare_cell_visibility_change.py',{'sources':dict.fromkeys(ORIGINAL)})
  return dict(original=dict(inspection=verify(a.exe.read_bytes()),sources={p:hash_file(ROOT/p) for p in sorted(paths)},environment=dict(python=sys.version,python_sha256=hash_file(Path(sys.executable).resolve()),machine=platform.machine(),unicorn=unicorn.__version__,capstone=capstone.__version__,pefile=pefile.__version__)),native_sources={p:hash_file(ROOT/p) for p in NATIVE})
@@ -46,7 +46,7 @@ def main():
   require(a.output is not None and not a.report);folder=private_path(a.output,a.exe);require(not folder.exists());from original_cell_visibility_change import CellVisibilityChangeOracle
   oracle=CellVisibilityChangeOracle(a.exe);commands=[];labels=[];expected=[];now=time.monotonic()
   for label,cmd in scenarios():commands.append(cmd);labels.append(label);expected.append(oracle.run(parse(cmd)))
-  generation=time.monotonic()-now;require(oracle.counts['0x62fca0']==len(commands) and oracle.counts['0x499fc0']==len(commands) and oracle.counts['0x47c840']==len(commands) and current==identities(a) and runner==hash_file(a.native))
+  generation=time.monotonic()-now;require(oracle.counts['0x62fca0']==len(commands) and oracle.counts['0x499fc0']==len(commands) and oracle.counts['0x47c840']>0 and oracle.counts['0x47c8a0']>0 and oracle.counts['0x47c840']+oracle.counts['0x47c8a0']==len(commands) and current==identities(a) and runner==hash_file(a.native))
   meta=dict(FLAGS,identities=current,cases=len(commands),counts=dict(oracle.counts),audited_original_calls=oracle.audit_calls,evidence_mode='fresh-original',original_instructions_executed=True,original_instructions_modified=False,original_generation_seconds=generation,receipt_contains_original_results_only=True)
   source=folder/'expected.json';write_report(a.exe,source,dict(executable_sha256=PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=commands,labels=labels,expected=expected,evidence=meta));fingerprint=hash_file(source);write_report(a.exe,folder/'report.json',dict(meta,expectations_sha256=fingerprint));report=folder/'native-comparison.json'
  now=time.monotonic();run=subprocess.run([str(a.native)],input='\n'.join(commands)+'\n',capture_output=True,text=True);report.parent.mkdir(parents=True,exist_ok=True);report.with_suffix('.stdout').write_text(run.stdout);report.with_suffix('.stderr').write_text(run.stderr);require(run.returncode==0);actual=[x.split() for x in run.stdout.splitlines()];require(len(actual)==len(expected))
