@@ -35,6 +35,23 @@ struct WalkMovementServices {
     // Read-only diagnostic observer; A/L stores and named C/V/S/T/Q/D queries.
     std::function<void(char,std::int64_t,std::int64_t,std::int64_t)> trace;
 };
+struct WalkArrivalActor {
+    std::array<std::int32_t,24>& route4d0;
+    TerrainCellPoint& cell450;
+    std::uint8_t& onMap7d;
+    std::uint8_t& flag76;
+    std::uint8_t& flag7a;
+    const std::int8_t& secondaryIndex574;
+};
+struct WalkArrivalServices {
+    // Infantry EC/E8 occupation and174/410/4D0 effects remain named services.
+    // Coordinates are borrowed, as in the original virtual dispatch.
+    std::function<void(const Coord&)> release,occupy;
+    std::function<void(int)> notify;
+    std::function<void(int,int)> destination;
+    std::function<void()> resetMovement;
+};
+struct WalkArrivalContext {WalkArrivalActor actor;WalkArrivalServices services;};
 // Complete Walk Process71DFF0 -> Movement_AI71E220 paths with a nonempty head
 // at planar distance >=17. Arrival, selecting the next subcell and initial
 // routing remain explicit refusals; this is not yet runtime infantry walking.
@@ -42,4 +59,10 @@ struct WalkMovementServices {
 std::uint8_t processCommittedWalk(WalkMovementState&,WalkMovementActor,
     const WalkMovementNumerics&,const WalkMovementServices&,std::int32_t tick,
     std::int32_t bridgeHeight,Coord empty={});
+// Same kernel, adding the actual selected-head arrival continuation. Only the
+// ordinary negative secondary-index Foot-coordinate profile is joined here.
+// Initial routing/choosing a nonempty next subcell remain refused.
+std::uint8_t processSelectedWalk(WalkMovementState&,WalkMovementActor,
+    const WalkMovementNumerics&,const WalkMovementServices&,WalkArrivalContext&,
+    std::int32_t tick,std::int32_t bridgeHeight,std::int32_t levelHeight,Coord empty={});
 }

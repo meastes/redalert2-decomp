@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/WalkMovement.hpp"
 #include "sim/GroundMovementPlacement.hpp"
+#include "sim/FootCoordinates.hpp"
 #include "sim/OriginalMath.hpp"
 #include <cmath>
 #include <limits>
 #include <stdexcept>
 
 namespace ra2 {
-std::uint8_t processCommittedWalk(WalkMovementState& w,WalkMovementActor a,
+namespace {
+std::uint8_t processWalkKernel(WalkMovementState& w,WalkMovementActor a,
     const WalkMovementNumerics& n,const WalkMovementServices& s,int tick,
-    int bridgeHeight,Coord empty) {
+    int bridgeHeight,Coord empty,WalkArrivalContext* arrival,int levelHeight) {
     const auto event=[&](char c,std::int64_t x=0,std::int64_t y=0,std::int64_t z=0){if(s.trace)s.trace(c,x,y,z);};
     const auto actorStore=[&](int offset,int value){event('A',offset,std::uint32_t(value));};
     const auto byte=[&](std::uint8_t& target,int offset,std::uint8_t value,char owner){target=value;event(owner,offset,value);};
@@ -29,9 +31,74 @@ std::uint8_t processCommittedWalk(WalkMovementState& w,WalkMovementActor a,
     const auto dy=signed32(std::uint32_t(from.y)-std::uint32_t(w.head.y));
     if(std::abs(std::int64_t(dx))>(1<<20)||std::abs(std::int64_t(dy))>(1<<20)||!n.squareRoot)
         throw std::invalid_argument("Walk distance outside recovered domain/services");
-    if(integer(n.squareRoot(double(dx)*dx+double(dy)*dy))<17)
-        throw std::invalid_argument("Walk arrival/next-subcell handling requires recovery");
-    if(a.immobilized3fc>0)byte(w.reallyMoving36,0x36,0,'L');
+    if(integer(n.squareRoot(double(dx)*dx+double(dy)*dy))<17) {
+        if(!arrival)throw std::invalid_argument("Walk arrival/next-subcell handling requires recovery");
+        auto& actor=arrival->actor;auto& service=arrival->services;
+        if(!s.placement.mark)throw std::invalid_argument("Walk arrival requires Mark");
+        s.placement.mark(0);
+        auto& route=actor.route4d0;
+        if(route[0]==-1){route[1]=-1;actorStore(0x4d4,-1);}
+        for(int i=0;i<23;++i){route[i]=route[i+1];actorStore(0x4d0+4*i,route[i]);}
+        route[23]=-1;actorStore(0x52c,-1);
+        setFootLocation(a.ground,w.head,s.placement,actorStore);
+        actor.cell450=cell(w.head);
+        actorStore(0x450,signed32(std::uint32_t(std::uint16_t(actor.cell450.x))|
+            (std::uint32_t(std::uint16_t(actor.cell450.y))<<16)));
+        setActorRelativeHeight(a.ground,0,bridgeHeight,s.placement,actorStore);
+        byte(a.field5a1,0x5a1,0,'A');
+        // Actual head helper71F590's empty-point path releases the old head,
+        // clears all three words, then claims the actor's live coordinates.
+        if(!service.release)throw std::invalid_argument("Walk arrival requires release occupation");
+        service.release(w.head==empty?a.ground.position:w.head);
+        const auto clearHead=[&]{
+            w.head.x=empty.x;event('L',0x28,std::uint32_t(w.head.x));
+            w.head.y=empty.y;event('L',0x2c,std::uint32_t(w.head.y));
+            w.head.z=empty.z;event('L',0x30,std::uint32_t(w.head.z));
+        };
+        clearHead();
+        if(!service.occupy)throw std::invalid_argument("Walk arrival requires claim occupation");
+        service.occupy(a.ground.position);
+        const auto percentage=[&]{event('V',0);a.percentage468=0;actorStore(0x468,0);actorStore(0x46c,0);};
+        if(route[0]==-1)percentage();
+        if(!service.notify)throw std::invalid_argument("Walk arrival requires notification174");
+        service.notify(2);
+        // These late raw bytes may be changed by notification. The original
+        // early exits skip both the final Mark(1) and the57A clear.
+        if(!actor.onMap7d||actor.flag76||actor.flag7a){
+            byte(w.inProcessing35,0x35,0,'L');return w.moving34;
+        }
+        bool complete=w.destination==empty;
+        if(!complete) {
+            const auto secondary=[&]{
+                event('P');
+                if(actor.secondaryIndex574>=0)throw std::invalid_argument("Walk arrival indexed Foot coordinates require binding");
+                return footSecondaryCoordinates(actor.secondaryIndex574,{},
+                    {[&]{return w.head==empty?a.ground.position:w.head;},coordinates});
+            };
+            if(cell(secondary())==cell(w.destination)) {
+                const auto point=secondary();
+                auto difference=signed32(std::uint32_t(point.z)-std::uint32_t(w.destination.z));
+                if(difference<0)difference=signed32(0u-std::uint32_t(difference));
+                const auto threshold=signed32(std::uint32_t(levelHeight)*2u);
+                complete=difference<threshold;
+            }
+        }
+        if(complete) {
+            if(!service.destination)throw std::invalid_argument("Walk arrival requires destination410");
+            service.destination(0,1);percentage();clearHead();
+            // Actual interface+48 is Stop_Moving71E110, not the immediate-head
+            // setter. It clears destination and always resets an empty head.
+            w.destination.x=empty.x;event('L',0x1c,std::uint32_t(w.destination.x));
+            w.destination.y=empty.y;event('L',0x20,std::uint32_t(w.destination.y));
+            w.destination.z=empty.z;event('L',0x24,std::uint32_t(w.destination.z));
+            byte(w.moving34,0x34,0,'L');byte(w.reallyMoving36,0x36,0,'L');
+            if(!service.resetMovement)throw std::invalid_argument("Walk arrival requires movement reset");
+            service.resetMovement();
+            byte(w.reallyMoving36,0x36,0,'L');
+        }
+        s.placement.mark(1);
+    }
+    else if(a.immobilized3fc>0)byte(w.reallyMoving36,0x36,0,'L');
     else {
         event('V',1);a.percentage468=1;actorStore(0x468,0);actorStore(0x46c,0x3ff00000);
         if(!s.speed)throw std::invalid_argument("Walk speed service required");
@@ -74,5 +141,15 @@ std::uint8_t processCommittedWalk(WalkMovementState& w,WalkMovementActor a,
     }
     byte(a.field57a,0x57a,0,'A');byte(w.inProcessing35,0x35,0,'L');
     return w.moving34; // Original returns the raw Is_Moving byte, not really36.
+}
+}
+std::uint8_t processCommittedWalk(WalkMovementState& w,WalkMovementActor a,
+    const WalkMovementNumerics& n,const WalkMovementServices& s,int tick,int bridgeHeight,Coord empty){
+    return processWalkKernel(w,a,n,s,tick,bridgeHeight,empty,nullptr,0);
+}
+std::uint8_t processSelectedWalk(WalkMovementState& w,WalkMovementActor a,
+    const WalkMovementNumerics& n,const WalkMovementServices& s,WalkArrivalContext& arrival,
+    int tick,int bridgeHeight,int levelHeight,Coord empty){
+    return processWalkKernel(w,a,n,s,tick,bridgeHeight,empty,&arrival,levelHeight);
 }
 }

@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Selected-head infantry arrival — 2026-10-18 UTC
+
+`processSelectedWalk` adds actual arrival to the same committed Walk kernel,
+borrowing the24-word route,450 Cell words, late7D/76/7A flags and signed574 index.
+It preserves the queue shift/duplicate clears, placement/head release/claim,
+notification-before-late-guards, strict wrapped height and actual Stop behavior.
+**380 complete original roots** match (375 arrivals/five interpolation controls,
+223 completion/Stop paths). Infantry occupation, notification/destination/reset
+effects and initial state remain supplied. Indexed Foot queries refuse when
+entered; initial/next nonempty head preparation and ordinary commands remain
+unjoined. **The preview still has no runtime GI movement/objective transition.**
+
+Read [WALK_ARRIVAL_1006.md](WALK_ARRIVAL_1006.md) for scope/addresses/commands.
+Canonical originals: `private/infantry-walk-20261018/arrival-fresh-a1/`; final
+current normal/sanitizer arrival `arrival-replay-*-a2.json` and earlier movement
+`movement-replay-*-a3.json` retain380+624 outputs with zero original execution.
+Actual helper/Stop/Foot/numeric/setter instructions and ABI/caller/code/table/
+arena guards remain. Three arrival/four movement guards, seven Walk evidence
+tests and four focused mission/Walk CTests pass in both builds. No new broad
+capability closure or SDL run is claimed for this unwired layer; existing
+content/selection and two-tank checks retain their scope. Local verification is
+not independent acceptance. Fresh1.40s (original1.082s); replay/build/check costs,
+the make regeneration retry and unavailable wall/repair measurements are in the
+note/private validation. No new original matrix, cache framework, runtime reads,
+external code/dependencies, workers, downloads or Windows actions were added.
+
+Next recover actual nonempty subcell selection and infantry occupation on the
+existing map owners, then ordinary Walk preparation/commands and actual SDL
+walking. Genuine discovery/action scheduling still precedes the first objective;
+do not synthesize waypoint success. Full-game goal remains active; base RA2/YR
+remain incomplete. Only Apple Silicon macOS is tested.
+
 ## Committed infantry Walk dependency — 2026-10-18 UTC
 
 The separate SDL-free `processCommittedWalk` now recovers complete original

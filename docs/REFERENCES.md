@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry arrival](WALK_ARRIVAL_1006.md) follows base71F0D3,71F590,4CA6F0/71DF70
+and the independently verified interface+48 Stop71E110 dispatch. Public/YR names
+do not establish those associations or effects. Existing authored Walk/Foot
+kernels are reused; no new upstream code/header, generated/lifted game code,
+extracted table, dependency or runtime read is incorporated.
+
 [Committed infantry Walk](WALK_MOVEMENT_1006.md) independently locates base
 GUID7A1FA0, constructor71DE00 and actual Walk/Infantry dispatch tables. The pinned
 YRpp Walk/Locomotion declarations supply naming/layout hypotheses only; no

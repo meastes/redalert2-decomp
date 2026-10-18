@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Infantry arrival](WALK_ARRIVAL_1006.md) extends the same Walk kernel through
+borrowed route/Cell/late flags, actual empty-head/Stop/Foot behavior and named
+supplied occupation/notification/destination/reset effects. The earlier facade
+retains its arrival refusal. Nonempty subcell preparation and production/SDL
+walking remain unjoined; no second tutorial simulation is introduced.
+
 [Committed infantry Walk](WALK_MOVEMENT_1006.md) adds a separate SDL-free
 Process path borrowing actual Foot/Object/Facing records and distinct Walk
 destination/head/bytes. Existing numeric and placement kernels are reused;

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Infantry arrival](WALK_ARRIVAL_1006.md) adds380 complete selected-head original
+Process roots including actual empty-head helper, Stop and Foot/Walk coordinates.
+Current normal/sanitizer replays retain those and all624 earlier interpolation
+outputs. Queue/late-byte/wrapped-height/store order is scoped; occupation and
+notification/destination/reset services remain supplied. This is not production
+infantry walking or tutorial objective evidence.
+
 [Committed infantry Walk](WALK_MOVEMENT_1006.md) matches624 complete original
 Process roots with unchanged numeric/Facing/coordinate/placement/height children,
 selected ordered stores/services and final state. Normal/sanitizer current-native
