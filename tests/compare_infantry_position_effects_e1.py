@@ -9,12 +9,13 @@ from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,c
 from original_results import python_closure
 from verify_infantry_position_effects_e1 import verify
 
-NATIVE=('src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/CellResidentKind6.hpp','src/sim/CellResidentKind6.cpp','tests/infantry_position_effects_e1_vectors.cpp')
+NATIVE=('src/sim/InfantryPositionEffectsE1.hpp','src/sim/InfantryPositionEffectsE1.cpp','src/sim/CellResidentKind6.hpp','src/sim/CellResidentKind6.cpp','src/sim/InfantryWeaponSelection.hpp','src/sim/InfantryWeaponSelection.cpp','src/sim/PositionCloakEffect.hpp','src/sim/PositionCloakEffect.cpp','src/sim/CellDirtyEffect.hpp','src/sim/CellDirtyEffect.cpp','tests/infantry_position_effects_e1_vectors.cpp')
 ORIGINAL=('tests/original_infantry_position_effects_e1.py','tools/verify_infantry_position_effects_e1.py','tests/compare_infantry_position_effects_e1.py')
+SOURCES=(*NATIVE,*ORIGINAL,'tests/test_infantry_position_effects_e1.py','tools/run_evidence.py','CMakeLists.txt')
 FLAGS=dict(complete_4C7220_argument2_ordinary_E1_path=True,complete_entered_6C2B40_tail=True,
  actual_mission_coordinate_type_initialized_empty_resident_permission_and_active_helpers=True,
  permission_success_continuation_and_tail_active_store=True,
- supplied_alternate_query_position_child_map_association_and_dirty_effect=True,
+ actual_null_target_weapon_selector_map_position_cloak_and_dirty_early_exits=True,
  unsupported_alternate_effect_branches=False,production_position_effect_schedule=False)
 def require(v):
  if not v:raise ValueError('Infantry E1 position-effects evidence/input differs')
@@ -38,7 +39,7 @@ def validate(e,r,f,current):
  for k,v in FLAGS.items():require(e['evidence'].get(k) is v)
  rows=list(scenarios());require(list(zip(e['labels'],e['commands']))==rows and len(e['expected'])==len(rows))
  for cmd,row in zip(e['commands'],e['expected']):
-  f=parse(cmd);on=f['onMap'];require(row.count('m')==4 and row.count('Q')==row.count('6')==1 and row.count('E')==row.count('D')==on and row.count('P')==1+on and row.count('B')==2*on and row.count('C')==1+2*on and row[-2:]==['X',str(on*f['permission'])])
+  f=parse(cmd);on=f['onMap'];require(row.count('m')==4 and row.count('Q')==row.count('6')==1 and row.count('E')==row.count('D')==on and row.count('P')==1+on and row.count('B')==2*on and row.count('C')==1+3*on and row[-2:]==['X',str(on*f['permission'])])
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--exe',type=Path,required=True);p.add_argument('--native',type=Path,default=ROOT/'build/native/infantry-position-effects-e1-vectors')
  for k in ('output','expectations','report'):p.add_argument('--'+k,type=Path)
@@ -49,7 +50,7 @@ def main():
   require(a.output is not None and not a.report);folder=private_path(a.output,a.exe);require(not folder.exists());from original_infantry_position_effects_e1 import InfantryPositionEffectsE1Oracle
   oracle=InfantryPositionEffectsE1Oracle(a.exe);commands=[];labels=[];expected=[];now=time.monotonic()
   for label,cmd in scenarios():commands.append(cmd);labels.append(label);expected.append(oracle.run(parse(cmd)))
-  generation=time.monotonic()-now;entered=sum(parse(c)['onMap'] for c in commands);permitted=sum(parse(c)['permission'] for c in commands);require(oracle.counts['0x4c7220']==len(commands) and oracle.counts['0x6c2b40']==entered and oracle.counts['mission']==4*len(commands) and oracle.counts['active']==entered-permitted and current==identities(a) and runner==hash_file(a.native))
+  generation=time.monotonic()-now;entered=sum(parse(c)['onMap'] for c in commands);permitted=sum(parse(c)['permission'] for c in commands);require(oracle.counts['0x4c7220']==len(commands) and oracle.counts['0x6c2b40']==entered and oracle.counts['0x508530']==len(commands) and oracle.counts['0x6c1380']==len(commands) and oracle.counts['0x6c2990']==entered and oracle.counts['0x47bb30']==entered and oracle.counts['map']==len(commands)+3*entered and oracle.counts['type']==4*len(commands) and oracle.counts['selector_type']==3*len(commands) and oracle.counts['selector_weapon']==2*len(commands) and oracle.counts['mission']==4*len(commands) and oracle.counts['active']==entered-permitted and current==identities(a) and runner==hash_file(a.native))
   meta=dict(FLAGS,identities=current,cases=len(commands),counts=dict(oracle.counts),ordered_stores=['actor+59C=0','actor+59A=0','scratch_A35E24=0'],evidence_mode='fresh-original',original_instructions_executed=True,original_instructions_modified=False,original_generation_seconds=generation,receipt_contains_original_results_only=True)
   source=folder/'expected.json';write_report(a.exe,source,dict(executable_sha256=PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=commands,labels=labels,expected=expected,evidence=meta));fingerprint=hash_file(source);write_report(a.exe,folder/'report.json',dict(meta,expectations_sha256=fingerprint));report=folder/'native-comparison.json'
  now=time.monotonic();run=subprocess.run([str(a.native)],input='\n'.join(commands)+'\n',capture_output=True,text=True);report.parent.mkdir(parents=True,exist_ok=True);report.with_suffix('.stdout').write_text(run.stdout);report.with_suffix('.stderr').write_text(run.stderr);require(run.returncode==0);actual=[x.split() for x in run.stdout.splitlines()];require(actual==expected)

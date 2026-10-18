@@ -22,17 +22,21 @@ The resident-bearing effect and production schedule remain unverified.
 
 [Joined Infantry update-position and effects](INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md)
 match80 fresh complete base500AA0 roots, including48 actual complete4C7220 and
-6C2B40 entries in the same guest call. They contain752 actual mission queries,
-240 supplied parent maps and144 child Cell-service calls. Sixteen permission-
-success cases store actor32D. Normal/sanitizer/uncached replays retain80 hits and
-zero misses. Production scheduling remains unverified.
+6C2B40 entries in the same guest call. Those48 entered chains also execute
+complete508530/6C1380,192 actual548070 map calls and48 complete6C2990/47BB30
+early-return children over shared owners. They contain752 actual mission queries;
+sixteen permission-success cases store actor32D. Normal/sanitizer/uncached
+replays retain80 hits and zero misses. Parent coordinate-map/sight effects and
+production scheduling remain supplied or unverified.
 
 [Infantry argument-2 position effects](INFANTRY_POSITION_EFFECTS_E1_1006.md)
 match80 fresh complete base4C7220 roots and48 entered complete6C2B40 tails with
-320 actual mission calls,80 actual resident searches and96 actual permissions.
-Sixteen permission-success cases bypass active placement and store actor32D.
-Normal/sanitizer/uncached replays retain80 hits and zero misses. Extreme signed
-coordinates verify truncation and word wrap; production scheduling remains open.
+80 complete508530/6C1380 selectors,320 actual mission calls,80 actual resident
+searches,96 actual permissions,224 actual548070 map calls and48 complete
+6C2990/47BB30 early-return children. Sixteen permission-success cases bypass
+active placement and store actor32D. Normal/sanitizer/uncached replays retain80
+hits and zero misses. Extreme signed coordinates verify truncation, word wrap and
+shared fallback writes; production scheduling remains open.
 
 [Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
 matches64 fresh complete base500AA0 parent calls with448 actual mission getters,

@@ -68,10 +68,9 @@ mission queries and 64 kind calls. Normal, sanitizer and uncached replays retain
 E1 type owner. The discarded update-position preview passes the actual GI
 `state5AC`, veterancy and kind. Stock Para reaches three type queries, no selector
 mission query and result zero. Normal and sanitizer owner checks retain all live
-Walk, mission, visibility and Cell state. The older complete `4C7220` and joined
-`500AA0` receipts still identify `508530` as their supplied boundary; this
-milestone separately verifies and composes that child rather than relabeling
-those immutable originals.
+Walk, mission, visibility and Cell state. The strengthened complete `4C7220` and
+joined `500AA0` receipts now execute `508530` in the same guest. Their older
+receipts retain the supplied-boundary identity under which they were generated.
 
 The full normal build, all 113 normal CTests, all 112 SDL-disabled sanitizer
 CTests and 1,340 project-local Python tests pass. A fresh 106-tick actual
@@ -108,6 +107,6 @@ build/sanitize/boot-camp-walk-check private/official-1006-probe
 ./run.command --boot-camp-walk-smoke-test private/boot-camp-weapon-selection-next
 ```
 
-Next replace the old supplied selector, position, map and dirty boundaries in a
-fresh complete `4C7220`/joined `500AA0` proof. Production scheduling still waits
-for that joined proof and ownership of every entered state-changing branch.
+That joined proof is now recorded in
+`INFANTRY_UPDATE_POSITION_EFFECTS_E1_1006.md`. Production scheduling still waits
+for joined parent sight/map ownership and the exact Cell-crossing producer.
