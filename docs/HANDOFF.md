@@ -1,5 +1,45 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Boot Camp sight children in the joined parent — 2026-10-18 UTC
+
+Fresh complete `500AA0 -> 4C7220 -> 6C2B40` proof now executes complete Mission
+Commence `594C50`, sight removal `6D5E90` and sight addition `6D5C30` in all 80
+roots. Two Day 1 shaped roots also execute complete post-sight `54A550`; the
+other 78 retain that one call as an explicit supplied boundary. Actor byte
+`+32D` is shared between sight gating and the later tail. Reveal-area, mask and
+redraw leaves remain supplied at the same boundaries as their separate complete
+proofs. Read
+[INFANTRY_UPDATE_POSITION_SIGHT_CHILDREN_E1_1006.md](INFANTRY_UPDATE_POSITION_SIGHT_CHILDREN_E1_1006.md)
+and [BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md](BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md).
+
+Canonical receipt is
+`private/boot-camp-20261018/update-position-sight-children-e1-fresh-a5/` with
+expectation SHA256
+`97469dad5f194049a21234fe09e4f29c355182d4d53c6bc1d6c73489fd77ebf2`.
+It contains 80 calls each to the first three children, 2 complete post-sight
+roots, 12 supplied reveal calls and 490 supplied mask/redraw calls. Normal,
+sanitizer and uncached-inspection replays pass 80/80. Fresh generation took
+about 0.40 seconds; the three replays took about 0.51, 0.94 and 4.27 seconds.
+
+The discarded Boot Camp preview now runs all four native children on a complete
+disposable owner graph with the selected GI and Cell target rebound into it. At
+the Day 1 start it records one sight add, 383 shared visibility mask calls, 282
+redraws and final range 5/active sight while leaving every live Walk, mission,
+visibility, Cell, target and tick owner unchanged. Normal and sanitizer owner
+checks pass.
+
+The full application rebuild, all 113 normal CTests, all 112 SDL-disabled
+sanitizer CTests and 1,340 Python tests pass. A fresh 106-tick host-display SDL
+regression passes at
+`private/boot-camp-20261018/sight-children-sdl-a1/`; its report retains
+`objectives_enabled: false` and proves unchanged runtime behavior only.
+
+This closes the named sight-child join, not the production crossing schedule.
+Cell-crossing production and SDL Objective1 remain disabled. Next recover the
+exact crossing producer/schedule and audit any remaining entered parent effects
+before committing the composed mutations to the live world. No workers, Windows
+actions or runtime executable reads.
+
 ## Complete Boot Camp parent coordinate chain — 2026-10-18 UTC
 
 Fresh complete `500AA0 -> 4C7220 -> 6C2B40` proof now executes all three
@@ -31,13 +71,10 @@ and 1,340 Python tests pass. A fresh 106-tick host-display SDL baseline passes a
 `private/boot-camp-20261018/parent-coordinate-children-sdl-a2/` with
 `objectives_enabled: false`.
 
-This closes the named parent coordinate/map boundaries, not the four sight
-children or production scheduling. `594C50`, `6D5E90`, `6D5C30` and `54A550`
-remain supplied in the complete guest. Cell-crossing production, SDL Objective1,
-nonzero cloak effects and resident-bearing dirty effects remain off. Next join
-the already recovered sight children and actual visibility/mission owners into
-this same discarded full preview, preserving refusal isolation, before proving
-the exact crossing producer. No workers, Windows actions or runtime reads.
+This closed the named parent coordinate/map boundaries at that checkpoint. The
+newer opening section joins the sight children and disposable visibility/mission
+owners. Cell-crossing production, SDL Objective1, nonzero cloak effects and
+resident-bearing dirty effects remain off pending the exact crossing producer.
 
 ## Complete Boot Camp position child chain — 2026-10-18 UTC
 
