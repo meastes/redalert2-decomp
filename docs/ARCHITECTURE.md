@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Positive-route preparation Scatter](PROCESS_PREPARATION_SCATTER_1006.md) now
+joins the original candidate-Cell/resident/alliance/close/Scatter continuation
+through the same Process kernel and optional borrowed services. The route result
+and queue remain supplied. The45-root proof is actor0; actor1 children are not
+Process1. Production binding and SDL displacement remain next; ordinary0/2/7 and
+the runtime Scatter/6 guard retain their existing scope.
+
 [Production-owner Scatter integration](OWNED_SCATTER_INTEGRATION_1006.md) now
 binds the existing complete kernels to the actual owners under a diagnostic
 policy, including canonical timers and target-rebound clones. Its native curved

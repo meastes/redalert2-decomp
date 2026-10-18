@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Positive-route preparation Scatter](PROCESS_PREPARATION_SCATTER_1006.md) adds a
+focused45-root original/native proof for the supplied successful-route caller,
+actual candidate Cell/resident/alliance tree and both flag-zero Scatter sites.
+It preserves the single Process kernel and earlier retained projections. It does
+not recover route finding, prove Process1 or enable production/SDL displacement.
+
 [Complete Process over prepared Scatter owners](BORROWED_PROCESS_SCATTER_1006.md)
 now carries the same actual admission/motion/target/mission/map owners through
 Advance and Process, with address checks before queries and immediate fallback

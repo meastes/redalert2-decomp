@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/AdvanceTerminalScatterWorld.hpp"
 #include "sim/GroundDriveIdleTarget.hpp"
+#include "sim/CellClosestResident.hpp"
 
 namespace ra2 {
 // Ordinary Process profile exclusions. Values/initial associations are supplied;
@@ -10,6 +11,13 @@ struct ProcessDriveFlags { std::uint8_t& shortTrack60;std::uint8_t& flag61;std::
 struct ProcessOrdinaryProfile {
     std::uint8_t flag325=0,flag32d=0;
     bool wakeType=false,effect238=false;
+};
+struct ProcessPreparationInputs {
+    const int& closeEnough;
+    int& counter53c;
+    // Named supplied pathfinder result/queue output. The caller consumes the
+    // actual queue after this callback; it must not run a second Process.
+    std::function<bool()> findRoute;
 };
 // Separate complete Process composition; no runtime adoption. Every child borrows
 // this same explicit actor/Drive/map/floor. Binding makes no world queries.
@@ -22,7 +30,8 @@ inline bool processWithTerminalScatter(int mover,int speed,int timerPadding,int 
     CellNearbySearchInputs nearby,AdvanceTerminalFlags flags,AdvanceTerminalServices effects,
     ProcessDriveFlags driveFlags,const ProcessOrdinaryProfile& profile,const GroundStateStore& actorStore={},
     const GroundStateStore& rampStore={},const ScatterWorldTrace& trace={},
-    const NearbyLocationMapTrace& nearbyTrace={},const AdvanceTerminalTrace& terminalTrace={}) {
+    const NearbyLocationMapTrace& nearbyTrace={},const AdvanceTerminalTrace& terminalTrace={},
+    const ProcessPreparationInputs* preparation=nullptr) {
     if(mover<0||std::size_t(mover)>=world.units.size()||!world.units[mover]||
        world.units[mover]->mover!=mover||heightDivisor<=0||profile.flag325||profile.flag32d||profile.wakeType||profile.effect238)
         throw std::invalid_argument("Process requires explicit ordinary actor/effect profile");
@@ -108,6 +117,61 @@ inline bool processWithTerminalScatter(int mover,int speed,int timerPadding,int 
         if(!effects.mission414)throw std::invalid_argument("Process preparation mission effect unbound");
         return effects.mission414(0,1)!=0;
     };
+    std::optional<GroundDrivePreparationServices> prepared;
+    if(preparation){
+        if(!preparation->findRoute||view.profile.isTrain)
+            throw std::invalid_argument("Preparation requires an explicit route service and ordinary type");
+        prepared.emplace(GroundDrivePreparationServices{preparation->closeEnough,heightDivisor,
+            preparation->findRoute,{},{},{},{},{},{},{},{}});
+        auto& p=*prepared;
+        const auto fallback=[&](MapInputPosition q){
+            if constexpr(requires {world.admission.gates.forwardAssignedFallback;})
+                world.admission.gates.forwardAssignedFallback({q.x,q.y});
+            else{
+                const auto id=binding(&view.fallback).id;
+                world.admission.gates.cells.at(id).point={q.x,q.y};
+            }
+            event('w','W',std::uint32_t(std::uint16_t(q.x))|(std::uint32_t(std::uint16_t(q.y))<<16));
+        };
+        // Own the callbacks in the optional service; do not capture temporary
+        // local closures by reference after leaving this binding block.
+        p.permission=[&,fallback](std::int16_t x,std::int16_t y){
+            event('w','N',x,y);MapAttributeLookup map{view.slots,&view.fallback,{},fallback};
+            const bool permitted=mapCellPermitted({x,y},true,view.permission,map);
+            event('w','n',permitted);return permitted;
+        };
+        p.resident=[&](const GroundDriveCell& cell,bool elevated){
+            const int id=binding(cell.identity).id;event('r','R',id,elevated,-1);
+            CellClosestResidentServices s;
+            s.head=[&](bool upper){return upper?world.admission.cells.at(id).elevatedHead:world.admission.gates.cells.at(id).head;};
+            s.flags=[&](int actor){return std::uint8_t(world.admission.objects.at(actor).flags);};
+            s.next=[&](int actor){return int(world.admission.gates.objects.at(actor).next);};
+            s.coordinates=[&](int actor){
+                if(actor<0||std::size_t(actor)>=world.units.size()||!world.units[actor])
+                    throw std::invalid_argument("Preparation resident lacks an actual coordinate owner");
+                const auto at=world.units[actor]->unit.drive.movement.actor.position;
+                event('r','P',actor,at.x,at.y);event('r','p',actor,at.z);return at;
+            };
+            s.squareRoot=services.squareRoot;s.memberLimit=world.admission.gates.objects.size();
+            const int found=closestCellResident(0,0,elevated,-1,s);event('r','r',found);return found;
+        };
+        p.allied=[&](int actor){return movement_gate_policy::movementGateAllied(gateActor.owner,actor,world.admission.gates);};
+        p.passengers=[&]{return view.profile.passengerCount>0&&view.profile.passenger0;};
+        p.flags=[&](const GroundDriveCell& c){return binding(c.identity).cell->flags;};
+        p.scatter=[&](const GroundDriveCell& c,std::uint8_t elevated){
+            const int id=binding(c.identity).id;event('r','S',id,elevated);
+            scatterCellUnitsWithNearbyOnMap(id,{},1,1,elevated,world,input,nearby,trace,nearbyTrace);
+        };
+        p.setCounter=[&]{preparation->counter53c=10;if(actorStore)actorStore(0x53c,10);};
+        p.closeTarget=[&]{
+            if(a.vectorCount==0){setOrdinaryUnitDestination(v,nullptr,1,view.profile,command,destination);return false;}
+            a.field490=0;event('d','a',0x490,4,0);a.target494=nullptr;event('d','a',0x494,4,0);
+            if(v.targetStore)v.targetStore(nullptr);
+            if(!effects.mission414)throw std::invalid_argument("Preparation mission effect unbound");
+            return effects.mission414(0,1)!=0;
+        };
+        result.preparation=&p;
+    }
     auto joined=services;
     joined.noRoute=[&]{services.noRoute();setOrdinaryUnitDestination(v,nullptr,1,view.profile,command,destination);};
     auto joinedWaiting=waiting;
