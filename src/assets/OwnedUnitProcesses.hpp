@@ -142,6 +142,7 @@ public:
     void scatterRouted(int id){if(scatter_)scatter_->routed(id);}
     void clearTarget(int id){if(scatter_)scatter_->clearTarget(id);}
     bool scatterRouteAllowed(int x,int y)const{return scatter_&&scatter_->routeAllowed(x,y);}
+    int preparationCounter(int id)const{return scatter_?scatter_->preparationCounter(id):0;}
     void copyStateFrom(const OwnedUnitProcesses& from){
         if(inputs_.advancePolicy!=from.inputs_.advancePolicy||inputs_.scatter!=from.inputs_.scatter||
            admissionCells_.size()!=from.admissionCells_.size())
@@ -166,7 +167,8 @@ public:
     bool process(int id,int speed,int tick,int timerPadding,
         const GroundStateStore& actorStore,const GroundStateStore& rampStore,
         const GroundStateStore& driveStore,const std::function<void(int)>& failedRoute,
-        const std::function<void(char,int)>& decision={},const ScatterWorldTrace& scatterTrace={}){
+        const std::function<void(char,int)>& decision={},const ScatterWorldTrace& scatterTrace={},
+        const std::function<bool()>& findRoute={}){
         if(id!=0&&id!=1)throw std::invalid_argument("Unknown owned Process actor");
         if(!failedRoute)throw std::invalid_argument("Owned Process requires a named failed-route service");
         // These callbacks are local to this synchronous Process call.
@@ -188,7 +190,7 @@ public:
         if(scatter_){
             validateLive(tick);
             return scatter_->process(id,speed,tick,timerPadding,data_,services,admission,gate,
-                inputs_.actors.at(id).retry,waiting,actorStore,rampStore,scatterTrace);
+                inputs_.actors.at(id).retry,waiting,actorStore,rampStore,scatterTrace,findRoute);
         }
         const auto entry=inputs_.advancePolicy==OwnedUnitAdvancePolicy::ordinaryAdmission?
             processAdvanceAdmittedOrdinaryGroundDrive:processMovingResidentOrdinaryGroundDrive;

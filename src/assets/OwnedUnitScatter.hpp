@@ -10,6 +10,8 @@ namespace ra2 {
 struct OwnedUnitScatterInputs {
     MapPermissionShape permission;
     int dimension1=0,layerHeight=104,destinationDelay=0;
+    // Authored bounded close threshold; not recovered rules initialization.
+    int closeEnough=0;
     std::array<std::uint32_t,108> landSpeedBits{};
     std::vector<OverlayTypeInputs> overlays;
     std::vector<std::uint8_t> routeMask;
@@ -46,6 +48,7 @@ class OwnedUnitScatter {
     std::array<std::unique_ptr<BorrowedUnitScatterWorldView>,2> units_;
     std::array<BorrowedUnitScatterWorldView*,2> views_{};
     std::array<bool,2> pendingRoutes_{};
+    std::array<int,2> counter53c_{};
     int cellId(const MapCellInput* p)const{
         for(const auto& c:cells_)if(c.cell==p)return c.id;
         throw std::invalid_argument("Owned Scatter requires an actual bound Cell target");
@@ -90,6 +93,7 @@ public:
         return p;
     }
     void routed(int id){pendingRoutes_.at(std::size_t(id))=false;}
+    int preparationCounter(int id)const{return counter53c_.at(std::size_t(id));}
     void clearTarget(int id){actors_.at(std::size_t(id)).destination.target494=nullptr;routed(id);}
     bool routeAllowed(int x,int y)const{
         return x>=0&&y>=0&&x<512&&y<512&&inputs_.routeMask[std::size_t(y)*512+std::size_t(x)];
@@ -99,13 +103,13 @@ public:
     void copyStateFrom(const OwnedUnitScatter& from){
         extras_=from.extras_;flag76_=from.flag76_;flag7a_=from.flag7a_;flag61_=from.flag61_;curve64_=from.curve64_;
         references_=from.references_;globalReferences_=from.globalReferences_;veterancy_=from.veterancy_;
-        random_=from.random_;pendingRoutes_=from.pendingRoutes_;frame_=from.frame_;
+        random_=from.random_;pendingRoutes_=from.pendingRoutes_;frame_=from.frame_;counter53c_=from.counter53c_;
     }
     bool process(int id,int speed,int tick,int timerPadding,const DriveData& data,
         const GroundDriveProcessServices& services,const GroundDriveAdmissionServices& admission,
         const std::function<bool(std::int16_t,std::int16_t)>& gate,const GroundDriveResidentRetry& retry,
         const GroundDriveMovingWaitServices& waiting,const GroundStateStore& actorStore,
-        const GroundStateStore& rampStore,const ScatterWorldTrace& trace={}){
+        const GroundStateStore& rampStore,const ScatterWorldTrace& trace={},const std::function<bool()>& findRoute={}){
         frame_=tick;
         BorrowedCellUnitScatterView world{admission_.world(),views_,veterancy_,types_,{},{},typeRecords_,houses_,
             rules1431_,rules10b4_,&admission_.motion()};
@@ -127,9 +131,11 @@ public:
         };
         const GroundDriveAdvanceAdmissionServices advanceAdmission{services.cell,services.wordCell,admission.check};
         std::uint32_t scratch=0; // Supplied unused incoming frame high word.
+        const ProcessPreparationInputs preparation{inputs_.closeEnough,counter53c_[id],findRoute};
         const bool result=processWithTerminalScatter(id,speed,timerPadding,floorHeight_,services,advanceAdmission,
             gate,retry,waiting,scratch,world,input,nearby,{member_.actorMark(id).onMap,flag76_[id],flag7a_[id]},
-            effects,{actors_[id].shortTrack,flag61_[id],curve64_[id]},{},actorStore,rampStore,trace);
+            effects,{actors_[id].shortTrack,flag61_[id],curve64_[id]},{},actorStore,rampStore,trace,{},{},
+            findRoute?&preparation:nullptr);
         return result;
     }
 };

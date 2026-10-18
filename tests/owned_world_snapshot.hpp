@@ -53,7 +53,7 @@ inline std::string snapshot(const TerrainUnitContext& c){
 inline std::string snapshot(OwnedUnitWorld& world){
     std::ostringstream s;s<<snapshot(world.context())<<world.selected()<<' ';
     for(int id:{0,1}){auto a=world.actor(id);const auto& t=a.turret;const auto& c=a.commands;
-        s<<t.desired<<' '<<t.start<<' '<<t.timerStart<<' '<<t.duration<<' '<<t.rate<<' '
+        s<<world.preparationCounter(id)<<' '<<t.desired<<' '<<t.start<<' '<<t.timerStart<<' '<<t.duration<<' '<<t.rate<<' '
          <<a.wait.start<<' '<<a.wait.padding<<' '<<a.wait.remaining<<' '
          <<c.manualTurret<<c.turretTurning<<c.stopRequested<<' ';
         if(c.navigationTarget)s<<c.navigationTarget->x<<' '<<c.navigationTarget->y<<' '<<c.navigationTarget->z;

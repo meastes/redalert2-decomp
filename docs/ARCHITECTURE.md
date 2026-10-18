@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Preparation on production owners](OWNED_PREPARATION_RUNTIME_1006.md) now binds
+the recovered caller with per-actor counter ownership and a clone-local supplied
+route callback. The native encounter displaces the stationary resident and later
+commands enter its vacated Cell. Routing/threshold/budget remain supplied; distinct
+original interaction and SDL displacement proof still precede runtime adoption.
+
 [Positive-route preparation Scatter](PROCESS_PREPARATION_SCATTER_1006.md) now
 joins the original candidate-Cell/resident/alliance/close/Scatter continuation
 through the same Process kernel and optional borrowed services. The route result
