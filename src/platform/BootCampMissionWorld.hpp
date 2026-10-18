@@ -36,6 +36,13 @@ public:
         std::int32_t allyValue=-1;
         std::array<std::int32_t,2> allyFrom{{-1,-1}},allyTo{{-1,-1}};
         std::array<std::uint8_t,2> allyAnnounce{};
+        // Action19/21 parent arguments are recovered. Token-to-index startup
+        // association and both audio children/playback remain supplied.
+        std::size_t soundRequests=0,speechRequests=0;
+        std::string soundToken,speechToken;
+        std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
+        std::uint32_t soundVolumeBits=0;
+        bool soundController=false;
     };
     using ActionEffects=std::function<std::uint8_t(const MissionActionDefinition&)>;
 private:

@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp action19 sound and action21 speech — 2026-10-18 UTC
+
+Complete action19/action21 dispatcher orchestration now preserves signed stored
+indexes, all fixed child arguments and unconditional true returns. Read
+[MISSION_AUDIO_ACTION_1006.md](MISSION_AUDIO_ACTION_1006.md). Actual Objective1
+tokens now record sound index292 with panning8192/float32 volume1/null controller
+and speech index247 with mode2/parameter-1. Token indexes and both audio children
+remain supplied; no playback or player-visible audio is claimed.
+
+Original-only `private/boot-camp-20261018/audio-action-fresh-a2/` contains14
+complete dispatcher calls, seven per branch. Expectation SHA256 is
+`ae07d5676de5128a03ae0e3301a298e3c68a0b6c57cc6ff6e1574f1927460128`.
+Normal/sanitizer/uncached replays each retain14 hits/zero misses. Production
+normal/sanitizer checks preserve both requests and missing-effects isolation.
+All94 normal CTests,14 mission CTests in each build and33 mission Python guards
+pass; the SDL application builds. SDL smoke was not rerun because runtime
+discovery and audio playback remain absent. Exact final identities are in ignored
+`audio-action-validation.json`.
+Create Team and Reveal Around Waypoint plus genuine discovery production and
+scheduling remain before Objective1. No workers, Windows actions or runtime
+executable-read expansion.
+
 ## Boot Camp action37 Make Ally — 2026-10-18 UTC
 
 Complete action37 dispatcher orchestration now preserves the value `-1` bypass,
@@ -20,7 +42,7 @@ All93 normal CTests,13 mission CTests in each build and30 mission Python guards
 pass; the SDL application builds. SDL smoke was not rerun because runtime
 discovery remains absent. Exact final identities are in ignored
 `ally-action-validation.json`.
-Next recover another of four remaining effects plus genuine discovery production
+The newer audio-action entry leaves two remaining effects. Recover one plus genuine discovery production
 and scheduling. No workers, Windows actions or runtime executable-read expansion.
 
 ## Boot Camp action11 Text Trigger — 2026-10-18 UTC
@@ -44,7 +66,7 @@ missing remaining effects refuse before message/mission mutation. The sandbox
 SIGILL and trace-order repair audits are preserved. All92 normal CTests,12 mission
 CTest cases in each build and27 mission Python guards pass; the SDL application
 builds. No SDL smoke was rerun because the request is not in the player flow.
-The newer action37 entry leaves four remaining effects. Recover another plus
+The newer audio-action entry leaves two remaining effects. Recover another plus
 genuine discovery production/scheduling toward visible Objective1
 progress. No workers, Windows actions or runtime executable-read expansion.
 
@@ -56,7 +78,7 @@ stores. Read [MISSION_TRIGGER_CONTROL_1006.md](MISSION_TRIGGER_CONTROL_1006.md).
 The production mission owner adds actual targets0922D5DC/0922D40C/08FABE0C/
 09CA94AC to the shared registries and dispatches those four encountered actions
 without the supplied effect callback. At frame0 Objective1 leaves enabled bytes
-0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other four effects,
+0/1/0/1 and enabled timers1500/570. **Ordinary discovery, the other two effects,
 timer scheduling and objective UI remain unjoined; player-visible behavior is
 still GI walking/Stop/pause.**
 
@@ -93,7 +115,7 @@ new original execution was needed for this internal owner composition. Exact
 kernel fidelity continues to rest on the existing original/replay receipts; this
 join is current-native integration, not independent acceptance.
 
-The newer action37 entry above leaves four remaining effects. Recover one and the
+The newer audio-action entry above leaves two remaining effects. Recover one and the
 actual
 discovery producer/schedule, then accept Objective1 through ordinary SDL movement.
 Do not substitute arrival or the diagnostic no-effect callback. No workers,
