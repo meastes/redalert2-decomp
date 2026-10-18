@@ -1,12 +1,21 @@
 # Architecture and bounded milestone
 
+[Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
+borrow the live deferred queue and four physical registries, with two registries
+shared by Trigger and Tag. Complete Trigger destruction and Tag pointer expiration
+join the existing cleanup/Tag destruction kernels; a shared-owner check drains the
+destroyed Trigger then Tag without reusing its link. Generic kind-38 recipients
+beyond Tag and production mission ownership remain supplied/unjoined. Discovery,
+actions, objectives and runtime are unchanged.
+
 [Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) borrow the
 actual shared deferred vector, live Tag trigger links and three distinct registries.
 Cleanup removes all inactive duplicates before Release/RTTI/deleting destruction;
 ordinary inactive-session Tag destruction appends remaining triggers, removes one
 Tag per registry, broadcasts twice, destroys its base and frees on low flag bit.
-Trigger destruction/list detachment and active-session Tag bookkeeping remain
-unjoined, so production RaiseEvent queues are not drained. Runtime is unchanged.
+The later Trigger-lifetime composition above closes destruction/list detachment on
+shared test owners. Active-session Tag bookkeeping and production ownership remain
+unjoined, so application RaiseEvent queues are not drained. Runtime is unchanged.
 
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) borrows actual
 Object Tag/opaque-link words and composes the existing RaiseEvent with Tag44

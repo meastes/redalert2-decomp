@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp Trigger destruction and complete Tag lifetime — 2026-10-18 UTC
+
+Complete Trigger deleting destruction6EDBA0 and Tag pointer-expiration6B4040 now
+join the existing deferred cleanup and ordinary Tag destructor on four physical
+registries. Read
+[MISSION_TRIGGER_DESTRUCTION_1006.md](MISSION_TRIGGER_DESTRUCTION_1006.md).
+Trigger uses registries A40AA0/AC0CB0/AC0D48; Tag uses
+AC0CB0/AC0D48/ABFE48, so two are shared. The combined shared-owner check drains a
+destroyed Trigger before its Tag, detaches FirstTrigger and does not requeue the
+freed Trigger. **Production mission owners, discovery/scheduling/actions and
+objectives remain unjoined; walking and objective status are unchanged.** Generic
+kind-38 expiration beyond the recovered Tag recipient remains supplied.
+
+Original-only `private/boot-camp-20261018/trigger-destruction-fresh-a1/` contains
+256 sequences /144 pointer-expiration +112 Trigger-destructor roots, including16
+complete combined cleanup paths, and1,136 selected stores. Normal/sanitizer/
+uncached `trigger-destruction-replay-*-a1.json` each retain256 hits/zero misses/
+zero originals. Nine focused mission CTests per build/21 Python tests pass. No
+broad/SDL rerun. Local checks are not independent acceptance.
+
+Original generation0.086s; replay drivers0.164s/0.247s/0.521s and comparisons
+0.007s/0.053s/0.007s normal/sanitizer/uncached. Final focused costs and identities
+are in private `trigger-destruction-validation.json`. Next bind the complete
+lifetime chain to production mission owners, then genuine discovery/building
+dispatch and encountered scheduler/action effects for objective Tag043BD15C. No
+workers/Windows/runtime-read expansion. Full-game goal remains active.
+
 ## Boot Camp deferred cleanup and ordinary Tag destruction — 2026-10-18 UTC
 
 Complete deferred cleanup6ECF10 and ordinary inactive-session Tag deleting

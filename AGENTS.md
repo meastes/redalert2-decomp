@@ -126,9 +126,21 @@ ordered RTTI and deleting destruction, then consumes live appended entries. The
 ordinary inactive-session Tag destructor broadcasts twice, appends remaining live
 trigger links, removes the first Tag from each of three registries, destroys its
 base and frees only for deleting low bit1. Preserve count-before-shift and all
-capacity tails. Active-session bookkeeping and actual Trigger destruction/list
-detachment remain supplied/unjoined; therefore do not drain the production
-Trigger-then-Tag queue or reuse destroyed links yet. Runtime remains unchanged.
+capacity tails. The newer Trigger-destruction note below supersedes that former
+unjoined gate on shared test owners. Active-session bookkeeping and production
+mission ownership remain supplied; do not drain an application queue until those
+owners are bound. Runtime remains unchanged.
+
+Read `docs/MISSION_TRIGGER_DESTRUCTION_1006.md` before changing Trigger/Tag
+lifetime composition. Complete6EDBA0 broadcasts removal1, removes the first
+Trigger from each registry, destroys its base and frees only for deleting low
+bit1. Complete6B4040 clears matching Type, replaces matching FirstTrigger with the
+expired Trigger's live link, then schedules the Tag whenever Type is null; its
+removed argument is ignored. There are four physical registries: Trigger uses
+A40AA0/AC0CB0/AC0D48 and Tag uses AC0CB0/AC0D48/ABFE48. Preserve the two shared
+owners and the full Trigger-then-Tag cleanup order. Generic kind38 recipients,
+initial associations and production mission owners remain supplied; discovery,
+scheduling/actions and runtime are unchanged.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and
 drawing: original Scatter/nearby decisions cause actual resident movement/arrival,

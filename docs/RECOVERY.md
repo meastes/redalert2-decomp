@@ -1,12 +1,22 @@
 # Recovery evidence — base RA2
 
+[Trigger destruction and complete Tag lifetime](MISSION_TRIGGER_DESTRUCTION_1006.md)
+match256 fresh original sequences /144 complete Tag pointer-expiration calls /112
+complete Trigger deleting destructors, including16 complete combined cleanup paths
+and1,136 selected ordered stores. Normal/sanitizer/uncached replays reuse immutable
+originals with zero misses. Four physical registries and the two actual shared
+Trigger/Tag owners are retained. Generic kind-38 recipients beyond Tag, initial
+associations and production mission owners remain supplied; discovery/actions/
+runtime are unjoined and no lesson completion claim follows.
+
 [Deferred cleanup and Tag destruction](MISSION_TAG_DESTRUCTION_1006.md) match128
 fresh cleanup sequences,96 actual Tag deleting/destructor paths,624 searches and
 1,088 selected ordered stores. Normal/sanitizer/uncached replays reuse immutable
 originals with zero misses. Actual Release/search/base destruction execute; RTTI,
 expiration calls and free are supplied at the original boundary and the native
-guard binds recovered Tag44 broadcast. Active-session bookkeeping and Trigger
-destruction/list detachment remain unjoined; no production drain or lesson follows.
+guard binds recovered Tag44 broadcast. The later Trigger-lifetime proof closes
+destruction/list detachment on shared test owners; active-session bookkeeping and
+production ownership remain unjoined, so no production drain or lesson follows.
 
 [Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) matches324 original
 sequences /333 complete Object5D3BD0 roots and selected ordered Tag counter/Object
