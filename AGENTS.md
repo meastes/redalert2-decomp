@@ -111,8 +111,13 @@ Read `docs/MISSION_TAG_EXPIRATION_1006.md` for the separate Tag44 broadcast and
 complete map/logic/Cell cleanup. Preserve live recipients, full flag/global order,
 stored-versus-query points, shared fallback, independent Cell links, first-only
 map/all-duplicate logic removal and vector tails. RTTI/recipient/selection effects,
-RaiseEvent composition/drain/destructor and mission owners remain supplied/unjoined;
-do not adopt a no-op notifier. Genuine discovery/scheduling/actions and ordinary
+mission owners remain supplied; do not adopt a no-op notifier. Read
+`docs/MISSION_TAG_OBJECT_EXPIRATION_1006.md` for the actual Object recipient and
+RaiseEvent composition. Preserve independent Object+34/+30 references, wrapped
+decrement-before-clear, low-byte removal splice, persistence1/count1 broadcast
+detachment, persistence0 no-double-decrement and destroyed Trigger then Tag queue
+order. Initial Object registry associations and deferred drain/destructor remain
+supplied/unjoined. Genuine discovery/scheduling/actions and ordinary
 SDL objective completion remain next. These internal dependencies change no runtime.
 
 The bounded two-tank occupied-area encounter now passes ordinary SDL input and

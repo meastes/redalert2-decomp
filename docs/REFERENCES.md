@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Object Tag expiration](MISSION_TAG_OBJECT_EXPIRATION_1006.md) follows independently
+inspected/executed base5D3BD0 and composes already recovered base Tag paths. Public
+class names supply no behavior. No public/header/generated/lifted code, extracted
+data, dependency or application executable read was added. Object registry/startup,
+deferred Tag lifetime, discovery and action scheduling remain supplied/unjoined.
+
 [Tag expiration](MISSION_TAG_EXPIRATION_1006.md) follows independently inspected
 and executed base6ECB90/559D80/53E110/47A340 and actual Tag kind/vector searches.
 Existing public names establish no base behavior. RTTI association and recipient/
