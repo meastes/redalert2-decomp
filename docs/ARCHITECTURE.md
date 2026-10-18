@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Techno sight](TECHNO_SIGHT_1006.md) adds the complete SDL-free base6D5C30
+update above reveal-area54A110. It preserves signed height adjustment, staged FP
+range conversion, live timer/type promotion queries, first-use sight stores and
+the exact four-argument/House mapping into the supplied child. Reveal-area,
+visibility mutation and production scheduling remain open, so runtime discovery
+is unchanged and has no synthetic movement trigger.
+
 [Cell visibility discovery](CELL_VISIBILITY_DISCOVERY_1006.md) adds the SDL-free
 base568520 projection used after Cell visibility changes. It preserves seven
 diagonal Cells, signed level windows, actual map/fallback identity and the existing
