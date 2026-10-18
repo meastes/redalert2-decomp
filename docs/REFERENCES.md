@@ -1,5 +1,13 @@
 # Public reference workflow
 
+[Cell visibility discovery](CELL_VISIBILITY_DISCOVERY_1006.md) follows exact
+base568520/471660/5D4E40/4BA410/77F110 instructions and its six exact base callers.
+Pinned YRpp `MapClass` reveal names, `DisplayClass` visibility slots and
+`ObjectClass::DiscoveredBy` supply navigation hypotheses only. YR addresses and
+behavior are not substituted, and no YRpp header/code or generated/lifted code is
+incorporated. Techno sight and reveal-area relationships are currently inspected
+leads rather than recovered behavior.
+
 [Mission Create Team](MISSION_CREATE_TEAM_ACTION_1006.md) follows independently
 inspected/executed base6ADAE0/6AEC7D and the exact dispatch table. Pinned YRpp
 CreateTeam naming is a navigation hypothesis only; YR addresses/behavior are not

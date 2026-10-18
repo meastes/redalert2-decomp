@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Cell visibility discovery](CELL_VISIBILITY_DISCOVERY_1006.md) adds the SDL-free
+base568520 projection used after Cell visibility changes. It preserves seven
+diagonal Cells, signed level windows, actual map/fallback identity and the existing
+closest-resident algorithm before a supplied `DiscoveredBy` effect. Exact callers
+place it below Techno sight6D5C30, reveal-area54A110 and the Cell visibility
+parents. Those parents and production structure membership remain open, so the
+runtime does not synthesize discovery from movement distance or arrival.
+
 [Mission Reveal Around Waypoint parent](MISSION_REVEAL_ACTION_1006.md) adds one
 SDL-free action17 kernel with the exact inherited object filter, forwarded call
 arguments and low-byte return. The Boot Camp owner records token6 and actual
