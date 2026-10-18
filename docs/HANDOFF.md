@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Bounded complete Infantry update-position path — 2026-10-18 UTC
+
+The complete base500AA0 range is pinned and one complete argument2 ordinary-E1
+path is recovered through repeated mission/type/current+target Cell probes, the
+four-child sight suffix, second map lookup, locomotor predicate and conditional
+`4C7220(2)` dispatch. Read
+[INFANTRY_UPDATE_POSITION_E1_1006.md](INFANTRY_UPDATE_POSITION_E1_1006.md).
+Fresh proof has64 roots/448 actual mission getters; normal/sanitizer/uncached
+replays pass. Expectation SHA256 is
+`be8f832fe8f015fa747c394e876fa08db57cb51d6f8ec4efc5f46a066dc7e8ef`.
+
+This translated fixture retains image-initial-zero resident search, supplied map/
+target-coordinate/sight boundaries and supplied large child4C7220. It is not
+original Day1 startup and remains unscheduled. Next recover bounded4C7220(2),
+establish initialized resident/global and actual Cell target associations, then
+compose and bind ordinary crossing notification. Runtime/SDL Objective1 remain
+unchanged. No workers, Windows actions or runtime reads.
+
 ## Boot Camp arrival sight suffix composition — 2026-10-18 UTC
 
 The previously supplied `+1D4` child is the already recovered complete Mission

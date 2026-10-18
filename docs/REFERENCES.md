@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry update-position ordinary E1 path](INFANTRY_UPDATE_POSITION_E1_1006.md)
+follows only independently inspected/executed base500AA0 and its exact base
+vtable/helpers. Public names supply no behavior; no YR address/header, recomp
+output or generated/lifted code was incorporated. Original execution stays in
+the private oracle and the application adds no executable read.
+
 [Boot Camp arrival sight suffix](BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md) reuses
 independently executed base594C50 and the separately verified suffix children.
 Complete500AA0 inspection comes only from the exact supplied base executable.
