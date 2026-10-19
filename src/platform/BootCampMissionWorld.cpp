@@ -9,6 +9,7 @@
 #include "sim/MissionTriggerControl.hpp"
 #include "sim/MissionTriggerDestruction.hpp"
 #include "sim/UnitDiscovery.hpp"
+#include "sim/BuildingDiscovery.hpp"
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -99,6 +100,10 @@ struct TagOwner {
 };
 struct StructureOwner {
     int actorKey=0,house=0;MissionTagState* tag=nullptr;const void* link30=nullptr;
+    // Supplied startup association from the numeric rules declaration. Original
+    // BuildingType registry construction/INI order is not yet reconstructed.
+    std::int32_t typeIndexB90=-1,radioCount=0;
+    std::vector<std::uintptr_t> radioLinks;
     UnitDiscoveryActor discovery{};std::unique_ptr<MissionTagExpirationRecipient> recipient;
 };
 }
@@ -321,6 +326,12 @@ struct BootCampMissionWorld::Impl {
             if(lower(definition.type)!=(first?"caarmy04":"caarmy01")||definition.x!=(first?71:69)||definition.y!=(first?92:96)||definition.health!=256)
                 throw std::invalid_argument("Unexpected first-objective structure record");
             auto owner=std::make_unique<StructureOwner>();owner->actorKey=definition.key;owner->house=houseIndex(mission,definition.house);
+            bool foundType=false;
+            for(const auto& [index,name]:rules.section("BuildingTypes"))if(lower(name)==lower(definition.type)){
+                if(foundType)throw std::invalid_argument("Repeated supplied objective BuildingType");
+                owner->typeIndexB90=integer(index);foundType=true;
+            }
+            if(!foundType)throw std::invalid_argument("Missing supplied objective BuildingType");
             owner->discovery.owner=owner->house;owner->discovery.mission98=-1;owner->discovery.queuedA0=-1;owner->discovery.hasTag=true;
             (void)setMissionObjectTag({owner->tag,owner.get()},&tag.view);
             structures.emplace(owner->actorKey,std::move(owner));
@@ -376,7 +387,11 @@ struct BootCampMissionWorld::Impl {
             MissionTagOwner owner{activeObject->tag,activeObject};
             (void)raiseMissionTagEventWithExpiration(tag.view,{4,activeObject,std::uint32_t(context),0,nullptr},&owner,emptyCell,*tagServices,*expiration);
         };
-        try {const bool result=discoverUnit(object.discovery,discovery.currentHouse,discovery);activeObject=nullptr;discovery.tagEvent={};return result;}
+        BuildingDiscoveryServices services;
+        services.typeIndexB90=[&object]{return object.typeIndexB90;};
+        services.radioLinks=[&object]{return buildingHasRadioLinks(object.radioCount,object.radioLinks);};
+        // No activation stub: entered4426D0 remains an explicit refusal.
+        try {const bool result=discoverBuilding(object.discovery,discovery.currentHouse,discovery,services);activeObject=nullptr;discovery.tagEvent={};return result;}
         catch(...) {activeObject=nullptr;discovery.tagEvent={};throw;}
 
     }

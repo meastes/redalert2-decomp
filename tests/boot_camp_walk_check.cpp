@@ -37,7 +37,7 @@ std::string snapshot(const BootCampWalkWorld& world){
         out<<cell.attributes.input.flags<<' ';visibility(world.visibilityWorld().at({p.x,p.y}));}
     out<<map.fallback.input.flags<<' ';visibility(world.visibilityWorld().fallback());
     for(const auto& [id,h]:world.missionWorld().houses())out<<id<<' '<<unsigned(h.human134)<<' '<<unsigned(h.control135)<<' '
-        <<unsigned(h.discovered13c)<<' '<<unsigned(h.field13d)<<' '<<unsigned(h.field5668)<<' '<<unsigned(h.field5669)<<' ';
+        <<unsigned(h.discovered13c)<<' '<<unsigned(h.field13d)<<' '<<unsigned(h.field5668)<<' '<<unsigned(h.field5669)<<' '<<h.buildingType1b4<<' '<<unsigned(h.building18d)<<' '<<unsigned(h.building144)<<' ';
     return out.str();
 }
 void finish(BootCampWalkWorld& world,int id){
@@ -125,6 +125,14 @@ int main(int argc,char** argv){try{
                 "Primary/secondary predicates must read revealed shared Cell flags");
         for(const auto& [id,identity]:houseOwners)require(&trial.missionWorld().house(id)==identity,
                 "Structure discovery must preserve House addresses borrowed by movement and actions");
+        int suppliedBuildingType=-1,buildingOwner=-1;
+        for(const auto& [index,name]:rules.section("BuildingTypes"))if(lower(name)=="caarmy04")suppliedBuildingType=std::stoi(index);
+        for(const auto& actor:mission.actors)if(actor.key==1019675)
+            for(const auto& [id,name]:mission.houses)if(lower(name)==lower(actor.house))buildingOwner=id;
+        const auto& buildingHouse=trial.missionWorld().house(buildingOwner);
+        require(suppliedBuildingType>=0&&buildingHouse.buildingType1b4==suppliedBuildingType&&
+                buildingHouse.building18d==1&&buildingHouse.building144==1,
+                "Building override must write the same stable House owner after common discovery");
         const auto visibility=trial.visibilityWorld().state();const auto& visibleCell=trial.visibilityWorld().at({70,91});
         require(visibility.reveals==1&&visibility.maskCalls==2&&visibility.redraws==1&&visibility.discoveryParents==1&&
                 visibility.discoveredResidents==1&&visibility.lastResident==1019675&&visibility.fallbackStores==0&&
