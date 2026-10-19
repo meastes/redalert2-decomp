@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) join independently
+inspected/executed exact-base typed overrides and stock Tag coordinate virtual.
+No public/YR/recomp source, dependency or runtime read was added. Next stock
+service inspection remains research, not completed recovery or runtime adoption.
+
 [Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) follows independently
 inspected/executed exact-base typed roots and stock vtable/kind associations.
 Building kind6 and Tag kind44 are base-derived. No public/YR/recomp implementation,

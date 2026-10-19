@@ -39,6 +39,9 @@ struct MissionFootTagExpirationServices {
     std::function<void(const void*)> clear1B0;
     std::function<Coord(const void*)> coordinates48;
     std::function<const void*(TerrainCellPoint)> cell548070;
+    // Optional non-mutating observation of the actual Mission getter entry.
+    // This must not change fields, run gameplay services or bind other owners.
+    std::function<void()> missionRead;
 };
 inline void eraseAllMissionExpiration(MissionExpirationVector<const void*>& v,
         const void* subject,const MissionTagStore& store={}) {
@@ -73,6 +76,7 @@ inline void expireMissionFootTag(MissionFootTagExpiration f,
     if(f.destination494==subject.identity) {
         // The constructed Tag profile has flags14 bit0 clear, so the original
         // Object coordinate/Cell-discovery child is not entered even on removed0.
+        if(s.missionRead)s.missionRead();
         const auto mission=f.techno.mission98==-1?f.queuedMissionA0:f.techno.mission98;
         bool retain=false;
         if(mission==8) {
@@ -158,5 +162,28 @@ inline void expireMissionBuildingTag(MissionBuildingTagExpiration b,
     if(b.type418==subject.identity)clear(b.type418,0x418);
     for(std::size_t i=0;i<3;++i)if(b.links4C0[i]==subject.identity)clear(b.links4C0[i],0x4c0+std::int64_t(i)*4);
     eraseMissionExpiration(b.links53C,findMissionExpiration(b.links53C,subject.identity),store);
+}
+// Stable borrowed recipient bindings for the existing generic Tag broadcaster.
+// No field is read while binding. Owners, subject and flag storage must outlive
+// the binding. Rebind on clones; copying callbacks does not clone their owners.
+inline MissionTagExpirationRecipient bindMissionInfantryTagExpiration(
+        MissionFootTagExpiration actor,const MissionTagExpiredAbstract& expired,
+        const std::uint8_t& flags14,MissionTechnoTagExpirationServices techno,
+        MissionFootTagExpirationServices foot,const MissionTagStore& store={}) {
+    return {actor.techno.radio.object.identity,
+        [actor,&expired,&flags14,techno,foot,store](MissionTagState& subject,std::uint32_t removed) mutable {
+            if(&subject!=&expired.tag)throw std::invalid_argument("Infantry expiration Tag association differs");
+            expireMissionInfantryTag(actor,expired,flags14,removed,techno,foot,store);
+        }};
+}
+inline MissionTagExpirationRecipient bindMissionBuildingTagExpiration(
+        MissionBuildingTagExpiration actor,const MissionTagExpiredAbstract& expired,
+        const std::uint8_t& flags14,MissionTechnoTagExpirationServices techno,
+        MissionBuildingTagExpirationServices building,const MissionTagStore& store={}) {
+    return {actor.techno.radio.object.identity,
+        [actor,&expired,&flags14,techno,building,store](MissionTagState& subject,std::uint32_t removed) mutable {
+            if(&subject!=&expired.tag)throw std::invalid_argument("Building expiration Tag association differs");
+            expireMissionBuildingTag(actor,expired,flags14,removed,techno,building,store);
+        }};
 }
 }
