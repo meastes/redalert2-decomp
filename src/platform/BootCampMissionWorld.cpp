@@ -11,6 +11,7 @@
 #include "sim/MissionTriggerDestruction.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingDiscovery.hpp"
+#include "sim/WaypointTaggedDiscovery.hpp"
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -328,6 +329,8 @@ struct BootCampMissionWorld::Impl {
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
         }
         discovery.currentHouse=houseIndex(mission,mission.player);
+        // Supplied AC0148/ABFE28 startup association: packed empty Cell, not force.
+        discovery.tagContext=std::bit_cast<std::int32_t>(emptyCell);
         for(const auto& definition:mission.actors)if(definition.kind==MissionActorKind::Structure&&definition.tag==ObjectiveTag) {
             if(definition.key!=1019675&&definition.key!=1019676)throw std::invalid_argument("Unexpected first-objective structure identity");
             const bool first=definition.key==1019675;
@@ -527,17 +530,15 @@ struct BootCampMissionWorld::Impl {
     bool discover(int actorKey) {
         auto& object=*structures.at(actorKey);object.discovery.hasTag=object.tag!=nullptr;
         activeObject=&object;
-        discovery.tagEvent=[this](int context){
-            if(!activeObject||context!=0)throw std::invalid_argument("Boot Camp discovery context differs");
-            MissionTagOwner owner{activeObject->tag,activeObject};
-            (void)raiseMissionTagEventWithExpiration(tag.view,{4,activeObject,std::uint32_t(context),0,nullptr},&owner,emptyCell,*tagServices,*expiration);
-        };
+        if(std::uint32_t(discovery.tagContext)!=emptyCell){activeObject=nullptr;
+            throw std::invalid_argument("Boot Camp discovery requires its supplied empty Cell association");}
         BuildingDiscoveryServices services;
         services.typeIndexB90=[&object]{return object.typeIndexB90;};
         services.radioLinks=[&object]{return buildingHasRadioLinks(object.radioCount,object.radioLinks);};
         // No activation stub: entered4426D0 remains an explicit refusal.
-        try {const bool result=discoverBuilding(object.discovery,discovery.currentHouse,discovery,services);activeObject=nullptr;discovery.tagEvent={};return result;}
-        catch(...) {activeObject=nullptr;discovery.tagEvent={};throw;}
+        const WaypointTaggedDiscoveryBinding binding{{actorKey,&object.discovery,&services},object.tag,&object};
+        try {const bool result=discoverWaypointTaggedResident(actorKey,discovery.currentHouse,discovery,std::span(&binding,1),*tagServices);activeObject=nullptr;return result;}
+        catch(...) {activeObject=nullptr;throw;}
 
     }
 };

@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) composes independently
+inspected/executed exact-base discovery/Tag/Trigger/event/queue kernels. Packed-
+location argument follows base instructions, not public naming. No public/YR/
+recomp code, dependency or runtime executable-read expansion was added.
+
 [Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) composes exact-base
 waypoint/visibility/mixed-coordinate/Unit/Building kernels. Original foundation
 spans stay private research inputs. No public/YR/recomp implementation, dependency

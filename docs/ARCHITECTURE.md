@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) joins actual Tag/Trigger/
+event/retirement around supplied action/expiration leaves. Production structure
+discovery adopts the same scoped bridge: packed location is separate from force0.
+Empty-location startup remains supplied; full waypoint/reveal adoption stays open.
+
 [Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) borrows existing
 resident/House state to dispatch actual Unit/Building discovery after actual mixed
 coordinates through waypoint visibility. No actor/House copies or new scheduler.
