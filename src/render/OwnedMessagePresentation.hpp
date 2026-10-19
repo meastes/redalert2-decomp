@@ -2,9 +2,11 @@
 #pragma once
 #include "assets/GameFont.hpp"
 #include "render/MessageListDrawing.hpp"
+#include "render/SurfaceFill.hpp"
 #include "sim/MessageExpiry.hpp"
 #include <memory>
 namespace ra2 {
+enum class MessageFillPolicy {requestsOnly,softwareDisplay};
 // Supplied host startup/surface policy. This is not the original global/UI setup.
 struct MessagePresentationConfig {
     std::int32_t surfaceWidth=0,surfaceHeight=0;
@@ -14,13 +16,14 @@ struct MessagePresentationConfig {
     std::uint32_t clockStart=0xffffffff,clockAccumulated=0;
     std::vector<HsvColor> colors;
     FontTextColors packing;
+    MessageFillPolicy fillPolicy=MessageFillPolicy::requestsOnly;
 };
 struct MessageSoundRequest {std::int32_t sound;std::uint32_t flags;float volume;std::uint32_t extra;};
 struct MessageFillRequest {FontTextBox box;std::uint32_t value;};
 struct MessageLineRequest {std::int32_t x,y,bottom;std::uint32_t color,alpha;};
 // Stable SDL-free composition owner. Shared font is immutable; every mutable
 // record, link, focus, callback and pixel backing belongs to this instance.
-// Fill/line/audio requests are recorded only, explicitly NOT rasterized/played.
+// Fill uses an explicit surface policy; line/audio requests are recorded only.
 class OwnedMessagePresentation {
     friend struct MessagePresentationInspection; // Test-only source mutation snapshots.
     std::shared_ptr<const GameFont> asset_;
@@ -69,13 +72,20 @@ class OwnedMessagePresentation {
         draw_={colors_,std::int32_t(colors_.size()),&font_,&surface_,config_.drawSound};
         blit_={1,&font_,&surface_,config_.packing};
         text_.refreshIme=[this]{text_.composition.clear();text_.compositionLength=0;text_.compositionCursor=0;};
-        text_.fill=[this](const auto& b,auto v){fills_.push_back({b,v});};
+        text_.fill=[this](const auto& b,auto v){
+            fills_.push_back({b,v});
+            if(config_.fillPolicy==MessageFillPolicy::softwareDisplay){
+                FillSurface surface;surface.width=config_.surfaceWidth;surface.height=config_.surfaceHeight;surface.words=pixels_;
+                fillDisplaySoftwareRect(surface,{b.x,b.y,b.width,b.height},v);
+            }
+        };
         text_.line=[this](auto x,auto y,auto b,auto c,auto a){lines_.push_back({x,y,b,c,a});};
     }
 public:
     OwnedMessagePresentation(std::shared_ptr<const GameFont> asset,MessagePresentationConfig config)
         :asset_(std::move(asset)),config_(std::move(config)){
         require(bool(asset_)&&config_.surfaceWidth>0&&config_.surfaceHeight>0);
+        require(config_.fillPolicy==MessageFillPolicy::requestsOnly||config_.fillPolicy==MessageFillPolicy::softwareDisplay);
         const auto count=std::uint64_t(config_.surfaceWidth)*std::uint64_t(config_.surfaceHeight);
         require(count<=32*1024*1024&&config_.colors.size()<=65536);
         pixels_.resize(std::size_t(count));

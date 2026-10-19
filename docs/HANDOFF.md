@@ -1,5 +1,44 @@
 # Handoff — original Boot Camp recovery
 
+## Actual software fill joins owned objective messages — 2026-10-19 UTC
+
+Actual action11/localization/insertion/lifecycle/list/node/text now reaches
+4AB4F0/4AB520's hardware-enable0 software path and7743C0 on the shared canvas.
+All123 original sequences match after every action, including749 actual fills;
+108 sequences change canvas pixels versus the prior requests-only profile.
+Read [SOFTWARE_MESSAGE_1006.md](SOFTWARE_MESSAGE_1006.md).
+
+The native owner has an explicit requests-only/softwareDisplay policy; Boot Camp
+selects softwareDisplay. Byte stores update numeric16-bit canvas words without
+host-endian aliasing or per-fill canvas copies. Warm/source-destruction/refused-
+draw checks cover both policies; private-data mission/full-world tests verify
+actual black fills, unrelated pixel retention and unchanged warm source/renderer.
+Cursor lines/audio and startup layout/color/clock associations remain supplied.
+
+Both full builds,130 normal/129 sanitizer CTests and1,413 Python tests pass.
+Both private-data Boot Camp owner checks pass. Actual rebuilt SDL passes106 ticks
+and message preview isolation; arrival image inspected. Receipt explicitly keeps
+visible objective text/objectives disabled: `software-message-sdl-a2/`.
+Canonical `software-message-fresh-a1/expected.json` SHA256:
+`1ce2f978f9f13ee8a686a077e06fec1babd271bddfcf00cd20c1af74c0390920`.
+
+Adding the new header to the old source manifest required fresh prior-profile123
+expectations, all outputs unchanged: `mission-message-fill-dependency-refresh-a1/`,
+SHA256 `121a744d92f3525116e9b9cb0f8e69a4cc5777cc8ff601e0fca3c2c5bf0f9338`.
+Both123 families and earlier751 fills retain normal/sanitizer/uncached hits with
+zero misses. Historical receipts stay immutable. Exact commands, identities,
+costs and retained scopes are in `software-message-receipt-a1.json`.
+
+Surface constructor/default/current fragments are inspected only; shared fixture
+interface/descriptor/hardware byte/lock/unlock and initial records are supplied.
+No DirectDraw startup/device/hardware path, new runtime read or original execution
+in the application. Local verification is not independent acceptance or visible SDL text.
+
+Next ordinary SDL message clock/update/drawing and canvas composition, then visible
+objective-text acceptance from actual mission logic/ordinary input. Live sight/
+arrival and remaining effects still gate Objective1; both games remain incomplete,
+goal active. No workers, Windows actions/transfers or downloads.
+
 ## Verified software surface fill — 2026-10-19 UTC
 
 A separate render dependency now recovers complete base774390/7743C0 over

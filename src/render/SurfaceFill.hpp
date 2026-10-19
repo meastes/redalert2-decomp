@@ -29,6 +29,9 @@ struct FillSurface {
     std::int32_t width=0,height=0,bytesPerPixel=2,lockLevel=0;
     std::span<std::uint8_t> storage;
     std::uint32_t bufferOffset=0;
+    // Optional numeric word backing for the font canvas; preserves little-endian
+    // raster semantics on any host without aliasing a uint16_t allocation.
+    std::span<std::uint16_t> words;
 };
 using FillStoreTrace=std::function<void(std::uint32_t,unsigned,std::uint32_t)>;
 // Complete7743C0 over ordinary 1/2-byte BSurface virtuals. Other pixel formats
@@ -36,6 +39,7 @@ using FillStoreTrace=std::function<void(std::uint32_t,unsigned,std::uint32_t)>;
 inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect& fill,
         std::uint32_t color,const FillStoreTrace& trace={}){
     if(s.bytesPerPixel!=1&&s.bytesPerPixel!=2)throw std::invalid_argument("Surface fill pixel format");
+    if(!s.storage.empty()&&!s.words.empty())throw std::invalid_argument("Ambiguous surface fill backing");
     if(fill[2]<=0||fill[3]<=0)return false;
     const FillRect bounds={0,0,s.width,s.height};
     const auto clipped=intersectFillRect(clip,bounds);
@@ -48,8 +52,13 @@ inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect
     // This owner requires a nonnull backing allocation. Offset zero is valid.
     const auto alignment=at%4;
     const auto store=[&](std::uint32_t p,unsigned n,std::uint32_t value){
-        if(std::uint64_t(p)+n>s.storage.size())throw std::invalid_argument("Surface fill backing bounds");
-        for(unsigned i=0;i<n;++i)s.storage[p+i]=std::uint8_t(value>>(8*i));
+        const auto bytes=s.words.empty()?std::uint64_t(s.storage.size()):std::uint64_t(s.words.size())*2;
+        if(std::uint64_t(p)+n>bytes)throw std::invalid_argument("Surface fill backing bounds");
+        for(unsigned i=0;i<n;++i){
+            const auto byte=std::uint8_t(value>>(8*i));
+            if(s.words.empty())s.storage[p+i]=byte;
+            else {const auto at=p+i,shift=(at&1)*8;auto& word=s.words[at/2];word=std::uint16_t((word&~(255u<<shift))|(std::uint32_t(byte)<<shift));}
+        }
         if(trace)trace(p,n,value);
     };
     for(std::int32_t y=0;y<r[3];++y){
@@ -79,5 +88,11 @@ inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect
 inline bool fillSurfaceRect(FillSurface& s,const FillRect& rect,std::uint32_t color,
         const FillStoreTrace& trace={}){
     return fillSurfaceRectEx(s,rect,{0,0,s.width,s.height},color,trace);
+}
+// Complete4AB4F0 and4AB520's nonnull-surface/hardware-enable-byte-zero profile.
+// Its clip/fill order differs from774390. DirectDraw/device recovery is excluded.
+inline bool fillDisplaySoftwareRect(FillSurface& s,const FillRect& rect,std::uint32_t color,
+        const FillStoreTrace& trace={}){
+    return fillSurfaceRectEx(s,{0,0,s.width,s.height},rect,color,trace);
 }
 }

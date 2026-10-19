@@ -141,9 +141,15 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     require(initial->messages().list().head&&initial->messages().list().head->flags==0xc046u&&
             initial->messages().list().head->identifier==0&&!live->messages().list().head,
             "Objective callback must insert only into its owned clone list");
+    require(initial->messages().config().fillPolicy==MessageFillPolicy::softwareDisplay,"Boot Camp must explicitly select verified software fill");
+    std::vector<std::uint16_t> canvas(initial->messages().pixels().size(),0x1234);initial->messages().replacePixels(canvas);
     initial->messages().setMilliseconds(128);initial->messages().draw();
     require(!initial->messages().fills().empty()&&std::any_of(initial->messages().pixels().begin(),initial->messages().pixels().end(),[](auto v){return v!=0;}),
             "Actual objective payload must draw stock-font pixels in the cloned canvas");
+    const auto background=initial->messages().fills().front().box;
+    require(background.x>=0&&background.y>=0&&background.x<1024&&background.y<720&&
+            initial->messages().pixels()[std::size_t(background.y)*1024+background.x]==0&&
+            initial->messages().pixels().back()==0x1234,"Recovered objective background must fill the clone canvas and retain unrelated pixels");
     require(queued.textRequests==1&&queued.textPayload==strings->text("MISSION:Objective1")&&queued.textPayload!=queued.textKey&&queued.deferred==2&&queued.taggedStructures==0&&
             queued.controlledTimers[1].start==cloneFrame&&queued.controlledTimers[3].start==cloneFrame,
             "Cloned callbacks must use the clone's frame and mission owners");
