@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Map-derived scenario flags on the existing sight owner — 2026-10-20 UTC
+
+Read [SCENARIO_SPECIAL_FLAGS_1006.md](SCENARIO_SPECIAL_FLAGS_1006.md).
+Complete68B320/68B5A0 identify/init/load the scenario SpecialFlags word, including
+FogOfWar bit1000. Both supplied training maps explicitly disable that key.
+BootCampVisibilityWorld now owns it in the existing scenario bytes; default
+Cell/sight/waypoint changes read it late rather than receiving fixed0. Explicit
+diagnostic snapshots stay available. Actual mutable Cell requests, source
+isolation, warm clones and source destruction pass; refresh child remains supplied.
+The initial unmanaged word0, absent registry and session0/override0 are supplied
+portable startup policies, not a full scenario constructor/loader recovery.
+
+613 complete original sequences (273 initializers/343 readers/3920 GetBool
+probes) pass. Normal/sanitizer replays each reuse613 with zero misses. Standard201
+and ASan/UBSan200 CTests, test.command, eight focused Python tests and both rebuilt
+actual Boot Camp owner profiles pass. Original generation.304s, fresh outer
+audit.836s, normal replay outer.743s, native CTest13.33s/sanitizer17.68s.
+Exact hashes/replay commands/costs/unmeasured costs:
+`private/boot-camp-20261020/scenario-flags-receipt-a1.json`.
+The unchanged late-read/fixed-snapshot proofs retain their previous scopes;
+no unchanged originals were regenerated. No new SDL acceptance, runtime sight
+scheduling, executable read, Windows/system action or public implementation.
+
+Next finish actually entered position/membership effects and complete Walk/
+Cell-crossing producers, then viewport/queue consumption and required mission
+children before ordinary SDL Objective1. The prior scenario-flag unknown/default0
+wording below is superseded for this map-bound first dword. The actual maps'
+FogOfWar=no removes this local-refresh dependency for ordinary training sight;
+enabled profiles still need47BE00/47BE60. Neither requests nor these isolated
+proofs establish live objective progress, independent acceptance or full-game
+completion. Only Apple Silicon macOS is tested; both games remain incomplete.
+
 ## Preserve late scenario reads before live sight binding — 2026-10-20 UTC
 
 Read [CELL_VISIBILITY_LIVE_FLAGS_1006.md](CELL_VISIBILITY_LIVE_FLAGS_1006.md).

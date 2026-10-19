@@ -1,5 +1,11 @@
 # Boot Camp shared visibility world
 
+The subsequent [SpecialFlags recovery](SCENARIO_SPECIAL_FLAGS_1006.md) binds
+default Cell/sight/waypoint calls to the existing scenario first dword. Its
+FogOfWar bit is loaded from the actual map and is disabled in both training maps.
+Explicit snapshot overrides and supplied local-refresh effect boundaries remain;
+no tick/arrival/SDL sight scheduling or objective transition is enabled.
+
 The bounded Boot Camp owner gives the recovered Cell visibility-mask,
 visibility-change and resident-discovery kernels one shared mutable Cell record
 and the two actual Objective1 structures. The later

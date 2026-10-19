@@ -1,5 +1,12 @@
 # Late scenario flags in Cell visibility change
 
+Subsequent [SpecialFlags recovery](SCENARIO_SPECIAL_FLAGS_1006.md) identifies
+the first dword, loads it into the existing scenario owner and binds default
+Cell/sight/waypoint callers to this late getter. FogOfWar is bit1000; both
+training maps explicitly disable it. Earlier fixed-snapshot receipts and startup
+limitations below retain their historical scopes. Full scenario startup, entered
+local-refresh children and live sight scheduling remain incomplete.
+
 `changeCellVisibilityWithLiveRefreshFlags` preserves the complete499FC0 parent's
 late read of globalA3D290 and its first dword. This removes a snapshot assumption
 before binding genuine Boot Camp sight/discovery to callbacks that can change
