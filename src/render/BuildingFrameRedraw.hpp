@@ -19,6 +19,15 @@ struct BuildingFrameRegistry {
     std::function<std::int32_t()> count;
     std::function<BuildingFrameFields(std::int32_t)> at;
 };
+// Shared wrapped projection used by inlined6AA180 and complete6A29D0.
+PixelPoint frameWorldPosition(Coord,double heightScale);
+struct TacticalProjectionServices {
+    std::function<PixelPoint()> origin;
+    std::function<void(int,int)> store;
+};
+// Complete6A29D0, including four ordered output stores and margin result.
+bool projectTacticalFrame(Coord,PixelPoint& output,double heightScale,
+    const std::int32_t& width,const std::int32_t& height,const TacticalProjectionServices&);
 // Complete6AA180, before frame phase dispatch. Projection is wrapped32 and
 // inclusive at all four edges. The first accepted building returns immediately.
 bool buildingRedrawInFrame(PixelPoint origin,PixelRect viewport,double heightScale,

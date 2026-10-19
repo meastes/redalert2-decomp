@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_FRAME_INVALIDATION_1006.md` before frame consumers. Complete
+  6AA090/450DD0/6A29D0 now composes existing dirty-region kernels on an explicit
+  Renderer/Structure-owner seam.525 joined original cases pass. Cache keys/stores,
+  late registry/origin/offset reads and registration-before-clear are recovered;
+  Type45E290 image bounds, allocation/startup and registry association remain
+  supplied. Missing Type bounds refuse on a cache miss. Persistent dirty regions
+  remain unconsumed; do not schedule clears or sight from this seam. Next actual
+  Type image bounds/required static-frame children and complete entered frame
+  paths under0/1/map/2 before runtime consumption. No workers/runtime-read expansion.
+
 - Read `docs/BOOT_CAMP_ARRIVAL_SIGHT_SUFFIX_1006.md`. The previously supplied
   `+1D4` child is the prior complete Mission Commence594C50 kernel:92 bytes/25
   instructions and479 refreshed original entries. `PreparedInfantryWalk` exposes
