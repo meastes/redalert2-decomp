@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[RGB/aligned text](FONT_ALIGNMENT_1006.md) follows independently inspected/
+executed exact-base caller/setter/text/metric/glyph/color instructions. No public/
+YR/recomp code, extracted payload, new dependency or runtime executable read was
+incorporated. Initial font/surface/packing/default associations remain supplied.
+
 [Text drawing](FONT_TEXT_1006.md) follows only independently executed exact
 base text/color/glyph/metric/surface-binding instructions and private GAME.FNT.
 Public/YR/recomp material contributes no behavior or code. No extracted payload,

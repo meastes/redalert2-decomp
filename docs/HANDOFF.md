@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Complete RGB/alignment caller — 2026-10-19 UTC
+
+Complete5FE1B0 now joins actual measurement, clipping/rectangle/color setters and
+complete surface/text/glyph/color kernels. All810 original calls match pixels,
+returns, both distinct font records and explicit/default surface identities.
+Preserve signed wrapped offsets/truncating halves, box-width measurement, saved
+pen/sizes versus late clip X/Y, inclusive X+width/Y+height and persistent selected
+font color/clip. Read [FONT_ALIGNMENT_1006.md](FONT_ALIGNMENT_1006.md). Canonical
+`private/boot-camp-20261018/font-alignment-fresh-a1/expected.json` SHA256:
+`8009af3f3449124ac8a86b5f2a9fb21bee38c20ed86e66a48fc8da9005dab5fe`.
+Fresh comparison and normal/sanitizer/uncached replays pass; each replay retains
+810 hits/zero misses. Both rebuilt text runners retain278 prior sequences each.
+
+Both full builds,124 normal/123 sanitizer CTests and1,391 Python tests pass.
+Application/owner/older font/metric/list/expiry/glyph runner hashes remain unchanged;
+closed evidence and SDL retain scope without rerunning. Initial/default/font/
+surface/color/packing records and named surface/SetRect services remain supplied.
+Diagnostic late box/service changes are not gameplay observations. No runtime
+executable read or new cache was added. Local verification is not independent
+acceptance. This remains unwired; no production message or visible-text SDL claim.
+
+Next recover600830 scratch/copy/fitting/scroll/segments through this actual caller,
+then6F1620 admission/color/typewriter. Production font/list/expiry/drawing owners,
+warm discarded previews and ordinary SDL text acceptance still precede visible
+objectives. Live sight/arrival and remaining mission effects still gate Objective1.
+Both full games remain incomplete; goal active. No workers, Windows actions/
+transfers or downloads.
+
 ## Complete text-to-pixels and surface join — 2026-10-18 UTC
 
 Complete431CC0 now joins the actual glyph, measurement and63CF20 color kernels;
