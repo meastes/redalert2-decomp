@@ -93,5 +93,11 @@ public:
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;
+    // Host ownership adapter, not a recovered game algorithm. Reconstructs all
+    // views/services against new owners, copies warm values and remaps every
+    // internal pointer (including unused registry/deferred tails). Definitions
+    // retain their caller-owned immutable lifetime; Ini inputs are owned copies.
+    // The frame must outlive the clone; in-progress dispatch is refused.
+    std::unique_ptr<BootCampMissionWorld> clone(const std::int32_t& frame) const;
 };
 }
