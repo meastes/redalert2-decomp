@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
+match1,621 original sequences/2,571 roots, retaining all871 prior typed rows.
+Actual null-target/pending/availability/getter chains preserve late callbacks and
+ordered stores. Terminal effects/nonnull targets/waypoint/production remain open.
+
 [Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) match108 original
 roots through7 broadcasts/119 Infantry/119 Building inherited callbacks. Actual
 stock Tag410260 coordinates correct an earlier supplied association. A4 native
