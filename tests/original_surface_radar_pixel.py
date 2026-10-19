@@ -11,6 +11,7 @@ SHIFTS=[(11,3,0,3,5,2),(10,3,0,3,5,3),(31,31,33,-1,-32,40)]
 SCALES=[1.,.5,2.,.75,-1.,2.**-149,3.]
 def signed(v):return v if v<2**31 else v-2**32
 class SurfaceRadarPixelOracle(PresentationOracle):
+ context=CONTEXT
  def __init__(self,exe):
   self.inspection=verify(exe.read_bytes());super().__init__(exe,allow_patched=True);self.u.mem_map(ARENA,SIZE);self.active=False;self.counts=Counter();self.u.hook_add(UC_HOOK_CODE,self.code);self.u.hook_add(UC_HOOK_MEM_WRITE,self.write)
  def va(self,a):return a
@@ -30,17 +31,17 @@ class SurfaceRadarPixelOracle(PresentationOracle):
   if self.changed or f[31]!=stage:return
   self.changed=True;m=f[32];point=self.pointaddr
   if m&1:self.change(point,1);self.change(point+4,1)
-  if m&2:self.change(CONTEXT+0x1218,SURF+0x100)
-  if m&4:self.change(CONTEXT+0x121c,SURF)
+  if m&2:self.change(self.context+0x1218,SURF+0x100)
+  if m&4:self.change(self.context+0x121c,SURF)
   if m&8:self.change(0xb263d8,0 if self.word(0xb263d8) else 1)
   if m&16:self.change(ENTRIES,ACTORS[2]);self.change(ENTRIES+4,self.word(point));self.change(ENTRIES+8,self.word(point+4))
   if m&32:self.change(0xa35db4,HOUSES[2])
   if m&64:
-   for i,v in enumerate((100,100,0,0)):self.change(CONTEXT+0x1208+i*4,v)
+   for i,v in enumerate((100,100,0,0)):self.change(self.context+0x1208+i*4,v)
   if m&128:self.change(ACTORS[0]+0x13c,-1);self.change(ACTORS[0]+0x144,3)
   if m&256:
    for i,v in enumerate(SHIFTS[2]):self.change(0x852fb8+i*4,v)
-  if m&512:self.change(CONTEXT+0x1498,2147483647);self.change(CONTEXT+0x149c,-2147483648)
+  if m&512:self.change(self.context+0x1498,2147483647);self.change(self.context+0x149c,-2147483648)
   if m&1024:self.change(HOLDER,ROOTS[1])
   if m&2048:self.change(SURF,TABLES[1])
   if m&4096:self.change(ACTORS[0]+0x1b4,HOUSES[2])
@@ -56,8 +57,8 @@ class SurfaceRadarPixelOracle(PresentationOracle):
   u.reg_write(UC_X86_REG_EIP,self.word(sp))
  def write(self,u,access,p,n,value,_):
   if not self.active or not ARENA<=p<ARENA+SIZE:return
-  assert CONTEXT+0x1208<=p<CONTEXT+0x1218 and n==4,('Unexpected radar parent write',hex(p),n)
-  v=value&0xffffffff;self.expected[p-ARENA:p-ARENA+4]=struct.pack('<I',v);self.emit('D',(p-CONTEXT-0x1208)//4,signed(v))
+  assert self.context+0x1208<=p<self.context+0x1218 and n==4,('Unexpected radar parent write',hex(p),n)
+  v=value&0xffffffff;self.expected[p-ARENA:p-ARENA+4]=struct.pack('<I',v);self.emit('D',(p-self.context-0x1208)//4,signed(v))
  def code(self,u,a,n,_):
   if not self.active or a==STOP:return
   sp=u.reg_read(UC_X86_REG_ESP);ecx=u.reg_read(UC_X86_REG_ECX);f=self.f
@@ -91,9 +92,9 @@ class SurfaceRadarPixelOracle(PresentationOracle):
   self.globals.update({0x852fb8+i*4:v&0xffffffff for i,v in enumerate(SHIFTS[f[24]])})
   for p,v in self.globals.items():self.put(p,v)
   for i,v in enumerate((f[4],f[5],123,456)):self.put(POINT+i*4,v)
-  for i,v in enumerate(f[25:29]):self.put(CONTEXT+0x1208+i*4,v)
-  for off,v in ((0x1218,SURF),(0x121c,SURF+0x100),(0x1254,HOLDER),(0x148c,f[7]),(0x1494,f[8]),(0x1498,f[29]),(0x149c,f[30])):self.put(CONTEXT+off,v)
-  u.mem_write(CONTEXT+0x1484,struct.pack('<f',SCALES[f[6]]));self.put(HOLDER,ROOTS[0]);self.put(SCHEME+0x330,0x1234);self.put(RULES+0x90,f[22])
+  for i,v in enumerate(f[25:29]):self.put(self.context+0x1208+i*4,v)
+  for off,v in ((0x1218,SURF),(0x121c,SURF+0x100),(0x1254,HOLDER),(0x148c,f[7]),(0x1494,f[8]),(0x1498,f[29]),(0x149c,f[30])):self.put(self.context+off,v)
+  u.mem_write(self.context+0x1484,struct.pack('<f',SCALES[f[6]]));self.put(HOLDER,ROOTS[0]);self.put(SCHEME+0x330,0x1234);self.put(RULES+0x90,f[22])
   for i,(w,h) in enumerate(((f[2],f[3]),(5,2))):
    for off,v in ((0,TABLES[i]),(4,w),(8,h)):self.put(SURF+i*0x100+off,v)
    for off,v in ((0x78,0x411290),(0x7c,0x4112c0),(0x80,0x4112d0),(0x28,SERVICE+0x30+i*0x10),(0x24,SERVICE+0x50+i*0x10)):self.put(TABLES[i]+off,v)
@@ -114,11 +115,11 @@ class SurfaceRadarPixelOracle(PresentationOracle):
   # previous Unicorn call's private stack contents.
   if f[0]:u.mem_write(STACK-0x20,bytes(16))
   self.expected=bytearray(u.mem_read(ARENA,SIZE));self.trace=[];self.changed=False;self.pending={};self.pointaddr=POINT;self.mapaddr=None;self.active=True
-  try:self.checked_call(0x634030 if f[0] else 0x632000,[] if f[0] else [POINT],CONTEXT,writes=[(CONTEXT+0x1208,16)],inputs=[*RANGES.items(),(0x79dd80,4),(0x79a728,8),(0x7ebfc4,10)])
+  try:self.checked_call(0x634030 if f[0] else 0x632000,[] if f[0] else [POINT],self.context,writes=[(self.context+0x1208,16)],inputs=[*RANGES.items(),(0x79dd80,4),(0x79a728,8),(0x7ebfc4,10)])
   finally:self.active=False
   assert not self.pending and bytes(u.mem_read(ARENA,SIZE))==self.expected and all(self.word(p)==v for p,v in self.globals.items())
-  self.emit('R',self.hid(self.word(0xa35db4)),signed(self.word(0xb263d8)),self.sid(self.word(CONTEXT+0x1218)),self.sid(self.word(CONTEXT+0x121c)),int(self.word(HOLDER)==ROOTS[1]),int(self.changed),int(self.word(SURF)==TABLES[1]))
-  self.emit(*[signed(self.word(self.pointaddr+i*4)) for i in range(4)],*[signed(self.word(CONTEXT+0x1208+i*4)) for i in range(4)],signed(self.word(CONTEXT+0x1498)),signed(self.word(CONTEXT+0x149c)),self.word(SCHEME+0x330),*[signed(self.word(0x852fb8+i*4)) for i in range(6)])
+  self.emit('R',self.hid(self.word(0xa35db4)),signed(self.word(0xb263d8)),self.sid(self.word(self.context+0x1218)),self.sid(self.word(self.context+0x121c)),int(self.word(HOLDER)==ROOTS[1]),int(self.changed),int(self.word(SURF)==TABLES[1]))
+  self.emit(*[signed(self.word(self.pointaddr+i*4)) for i in range(4)],*[signed(self.word(self.context+0x1208+i*4)) for i in range(4)],signed(self.word(self.context+0x1498)),signed(self.word(self.context+0x149c)),self.word(SCHEME+0x330),*[signed(self.word(0x852fb8+i*4)) for i in range(6)])
   self.emit(*[self.hid(self.word(a+0x1b4)) for a in ACTORS])
   for a in ACTORS:self.emit(signed(self.word(a+0x13c)),signed(self.word(a+0x144)))
   for i in range(3):p=ENTRIES+i*16;self.emit(self.aid(self.word(p)),signed(self.word(p+4)),signed(self.word(p+8)))

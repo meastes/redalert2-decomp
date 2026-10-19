@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Stock coverage writers reach complete nonzero radar — 2026-10-19 UTC
+
+Complete6C83F0/6C86F0 now call actual634030/nonzero632000 on one shared
+Map/Cell/House/actor/surface world. Actual stock30C/type80->84/Owner3C and
+House/height/map children remain joined. Coverage writes the same12C/13C owners
+that discovery reads; terrain140 remains distinct. Binding makes no queries,
+checks shared reference owners and restores all three replaced services.
+Read [COVERAGE_RADAR_1006.md](COVERAGE_RADAR_1006.md).
+
+All404 fresh sequences match, including284 actual refreshes,3,408 pixel/floor/
+discovery/write calls,2,115 reads,84 Building/82 Infantry permissions and60 stock
+coverage type queries. Fresh frozen-source legacy radar retains all2,835 prior
+commands/labels/outputs exactly. Twenty Python checks, four focused CTests/profile
+and12 guarded normal/sanitizer/uncached family replays pass. Original28.138s/
+native.066s; legacy originals102.320s/native.264s. Measured configs7.592/8.525s,
+pre-stock builds7.682/7.543s; final stock build elapsed/task/repair wall unavailable.
+Initial original harness omitted post-refresh coverage continuation classification;
+repaired with failed audit retained. A first legacy run matched outputs but its
+outer guard rejected concurrent conditional fixture edits; separate frozen-source
+freshA2 is accepted. Earlier244-case supplied-child proofs remain historical.
+Receipt: `private/boot-camp-20261019/coverage-radar-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next join zero/nonzero refresh on common stock actor/House/scheme/surface owners,
+then stock surface startup, production mutable coverage/count ownership, complete
+warm discarded previews and House-map scan. Zero-mode coverage refresh explicitly
+refuses after preceding stores; no rollback claim. Initial records/associations,
+redraw and the unentered Building-power branch remain supplied/open. Keep runtime
+coverage/image refusal. Diplomacy/action37, ordinary SDL Objective1 and both games
+remain incomplete; goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Stock actor/House/scheme children below complete nonzero radar — 2026-10-19 UTC
 
 Actual stock type80->84/Owner3C, local4F52B0/object-alliance4E5580, C0/CC,

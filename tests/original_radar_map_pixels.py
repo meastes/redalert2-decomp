@@ -11,6 +11,10 @@ from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_ESP
 PLANES=0x7d27e8
 class RadarMapPixelsOracle(RadarDiscoveryPixelsOracle):
  def __init__(self,exe):verify(exe.read_bytes());super().__init__(exe);self.lazyStores=0
+ def prepare_map(self):pass
+ def audit_map(self,before,fallback):
+  assert bytes(self.u.mem_read(CELL,0x10000))==before
+  after=bytearray(self.u.mem_read(FALLBACK,0x148));after[0x24:0x28]=fallback[0x24:0x28];assert bytes(after)==fallback
  def checked_call(self,root,args=(),ecx=0,**kw):
   divisor,flags,count=self.discoveryFixture;current,lazy,*fields=self.floorFixture;u=self.u
   u.mem_write(CELL,b'\xa5'*0x10000);u.mem_write(SLOTS,bytes(0x100000));u.mem_write(FALLBACK,b'\xa5'*0x148);self.put(MAP+0x138,SLOTS);self.put(MAP+0x13c,262144);self.put(0xa6fc30,divisor);u.mem_write(0x851a7c,struct.pack('<hh',1,1))
@@ -18,14 +22,14 @@ class RadarMapPixelsOracle(RadarDiscoveryPixelsOracle):
   for i,(p,(slot,x,y,flag,value)) in enumerate(zip(CELLS,[(0,3,4,flags,count),(513,1,1,0,1),(1026,-1,0,8,-1),(-1,-7,5,flags,count)])):
    self.put(p+0x24,(x&65535)|((y&65535)<<16));self.put(p+0x12c,flag);self.put(p+0x140,0);self.put(p+0x13c,value);u.mem_write(p+0x11b,bytes([fields[2*i]&255,fields[2*i+1]]))
    if slot!=-1:self.put(SLOTS+4*slot,p)
+  self.prepare_map()
   before=bytes(u.mem_read(CELL,0x10000));fallback=bytes(u.mem_read(FALLBACK,0x148))
   kw['writes']=[*kw.get('writes',()),(FALLBACK+0x24,4),(0x850bb8,1),(0x850ba8,8),(0x850bd0,8),(PLANES,800)]
   kw['inputs']=[*kw.get('inputs',()),*FLOOR.items(),(SLOTS,0x100000),(MAP+0x138,8),(0xa6fc30,4),(0x851a7c,4)]
   # Invoke pixel preparation without the older discovery fixture reinitializing
   # the same Cell arena. Its discovery hooks still execute unchanged children.
   SurfaceRadarPixelsOracle.checked_call(self,root,args,ecx,**kw)
-  assert bytes(u.mem_read(CELL,0x10000))==before
-  after=bytearray(u.mem_read(FALLBACK,0x148));after[0x24:0x28]=fallback[0x24:0x28];assert bytes(after)==fallback
+  self.audit_map(before,fallback)
  def write(self,u,access,p,n,v,ctx):
   if self.active and (p in (0x850bb8,0x850ba8,0x850bac,0x850bd0,0x850bd4) or PLANES<=p<PLANES+800):
    assert (p==0x850bb8 and n==1) or (p!=0x850bb8 and n in (4,8) and p%4==0);self.lazyStores+=1;return

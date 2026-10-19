@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Coverage/radar composition](COVERAGE_RADAR_1006.md) now joins stock coverage
+writers through actual nonzero refresh/drawing on shared mutable12C/13C Cell
+owners, keeping terrain140 distinct. All404 fresh sequences, unchanged2,835 old
+radar projections and12 guarded family replays pass. Zero-mode coverage refresh,
+startup/production/warm/scan adoption and redraw remain open. No runtime read,
+public implementation or dependency was added.
+
 [Stock radar actor composition](RADAR_ACTORS_1006.md) now joins actual stock
 Infantry/Building type/Owner/local/alliance/C0/CC and scheme/CRT children beneath
 complete nonzero radar with shared actual map/surface owners. All2,835 fresh

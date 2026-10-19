@@ -14,6 +14,10 @@
 #include <bit>
 #endif
 #endif
+#ifdef RA2_COVERAGE_RADAR
+#include "platform/CoverageRadar.hpp"
+#include "sim/RevealArea.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 using namespace ra2;
@@ -27,7 +31,11 @@ void run(std::istream& in){
  #ifdef RA2_RADAR_DISCOVERY
  #ifdef RA2_RADAR_MAP
  #ifdef RA2_RADAR_ACTORS
+#ifdef RA2_COVERAGE_RADAR
+ need(bool(in>>op)&&op=='C');
+#else
  need(bool(in>>op)&&op=='A');
+#endif
 #else
  need(bool(in>>op)&&op=='M');
 #endif
@@ -57,6 +65,15 @@ void run(std::istream& in){
  std::array<std::int64_t,9> actorFields{};for(auto& v:actorFields)need(bool(in>>v));
  need(actorFields[0]>=INT32_MIN&&actorFields[0]<=INT32_MAX&&actorFields[1]>=0&&actorFields[1]<8&&actorFields[2]>=0&&actorFields[2]<4&&actorFields[3]>=0&&actorFields[3]<=UINT32_MAX&&actorFields[4]>=0&&actorFields[4]<4&&actorFields[5]>=0&&actorFields[5]<16&&actorFields[6]>=0&&actorFields[6]<2&&actorFields[7]>=0&&actorFields[7]<3&&actorFields[8]>=0&&actorFields[8]<64&&(actorFields[7]==0||!(actorFields[8]&1))&&(actorFields[7]!=0||!(actorFields[8]&8)));
 #endif
+#ifdef RA2_COVERAGE_RADAR
+ std::array<std::int64_t,13> coverageFields{};for(auto& v:coverageFields)need(bool(in>>v));
+ need(coverageFields[0]>=0&&coverageFields[0]<2&&coverageFields[1]>=0&&coverageFields[1]<=255&&coverageFields[2]>=-3&&coverageFields[2]<=2&&coverageFields[3]>=-3&&coverageFields[3]<=2&&coverageFields[4]>=0&&coverageFields[4]<=255);
+ for(int i=5;i<=7;++i)need(coverageFields[i]>=INT32_MIN&&coverageFields[i]<=INT32_MAX);
+ for(int i=8;i<=9;++i)need(coverageFields[i]>=0&&coverageFields[i]<=255);
+ for(int i=10;i<12;++i)need(coverageFields[i]>=INT32_MIN&&coverageFields[i]<=INT32_MAX);
+ need(coverageFields[12]>=0&&coverageFields[12]<3);
+ need(f[0]==1&&f[9]!=0&&f[31]==0&&actorFields[5]==0&&actorFields[8]==0);
+#endif
  std::string tail;need(!(in>>tail));
  for(int i=0;i<33;++i)need(f[i]>=INT32_MIN&&f[i]<=((i==23)?std::int64_t(UINT32_MAX):INT32_MAX));
  need(f[0]>=0&&f[0]<=1&&f[1]>=-1&&f[1]<3&&f[2]>=-2&&f[2]<=8&&f[3]>=-2&&f[3]<=8&&f[6]>=0&&f[6]<7&&f[10]>=0&&f[10]<=255&&f[11]>=0&&f[11]<=255&&f[12]>=-1&&f[12]<=3&&f[13]>=0&&f[13]<=3&&f[18]>=-1&&f[18]<3&&f[22]!=0&&f[24]>=0&&f[24]<3&&f[31]>=0&&f[31]<=12&&f[32]>=0&&f[32]<65536&&(!f[0]||f[9]!=0));for(int i=14;i<=17;++i)need(f[i]>=0&&f[i]<8);
@@ -71,6 +88,9 @@ void run(std::istream& in){
  for(int k=0;k<2;++k){tables[k].rect78=[&](auto& s,auto& r){auto* out=refreshSurfaceRect(s,r);std::cout<<"G "<<sid(s)<<' '<<s.width<<' '<<s.height<<' ';mutate(1);return out;};tables[k].width7C=refreshSurfaceWidth;tables[k].height80=refreshSurfaceHeight;}
  RadarPixelVirtuals pixelTables[2];for(int k=0;k<2;++k){pixelTables[k].get28=[&,k](auto& s,auto& p){std::cout<<"V "<<k<<' '<<sid(s)<<' '<<p[0]<<' '<<p[1]<<' '<<f[23]<<' ';mutate(11);return std::uint32_t(f[23]);};pixelTables[k].set24=[&,k](auto& s,auto& p,auto color){std::cout<<"W "<<k<<' '<<sid(s)<<' '<<p[0]<<' '<<p[1]<<' '<<color<<' ';mutate(12);};}
  auto discovery=[&](RadarMapPoint& p,int which){liveMap=&p;const auto value=std::uint8_t(f[which==1?10:11]);std::cout<<(which==1?"H ":"I ")<<p.x<<' '<<p.y<<' '<<p.z<<' '<<unsigned(value)<<' ';mutate(which==1?3:4);return value;};
+#ifdef RA2_COVERAGE_RADAR
+ bool coverageRadarDrew=false;
+#endif
  RadarPixelServices s{current,mode,first,second,scale,ox,oy,screenX,screenY,dirty,buckets,shifts,frame,
  [&](auto* t)->const RadarPixelVirtuals&{need(t==&tables[0]||t==&tables[1]);return pixelTables[t==&tables[1]];},
  [&](auto& p){liveMap=&p;std::cout<<"F "<<p.x<<' '<<p.y<<' '<<p.z<<' ';mutate(2);return -37;},[&](auto& p){return discovery(p,1);},[&](auto& p){return discovery(p,2);},
@@ -82,7 +102,11 @@ void run(std::istream& in){
  [&](const void* p){const auto h=hid(p);return std::array<std::uint8_t,3>{std::uint8_t(19+h*77),std::uint8_t(37+h*33),std::uint8_t(251-h*61)};},
  [&](auto category){need(category==1);std::cout<<"S ";mutate(10);return &scheme;},
  [&](const void* p)->RadarPixelTimer{const auto a=aid(p);return {starts[a],remaining[a]};},[&]{std::cout<<"B "<<f[22]<<' ';return std::int32_t(f[22]);},
- [&](auto at,auto value){std::cout<<"D "<<at<<' '<<value<<' ';}};
+ [&](auto at,auto value){
+#ifdef RA2_COVERAGE_RADAR
+ coverageRadarDrew=true;
+#endif
+ std::cout<<"D "<<at<<' '<<value<<' ';}};
 #ifdef RA2_RADAR_SURFACE_PIXELS
  Bytes pixelStorage[2]={Bytes(2048),Bytes(2048)};std::int32_t pixelLocks[2]={pixelDepth,pixelDepth},pixelFormats[2]={pixelBpp,3-pixelBpp};
  for(int k=0;k<2;++k)for(unsigned i=0;i<2048;++i)pixelStorage[k][i]=std::uint8_t(i*29+0x34+k*37);
@@ -122,8 +146,16 @@ void run(std::istream& in){
 #ifdef RA2_RADAR_ACTORS
 #include "radar_actor_pixels_fixture.inc"
 #endif
+#ifdef RA2_COVERAGE_RADAR
+#include "coverage_radar_fixture.inc"
+#else
  if(f[0]){SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("zero-mode parent unsupported");},[&](auto& p){point=p;refreshRadarPixel(point,s);p=point;}};refreshSurfaces(refresh,scratch);}else refreshRadarPixel(point,s);
- std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(auto v:point)std::cout<<v<<' ';for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<' ';
+#endif
+ std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(unsigned i=0;i<point.size();++i){
+#ifdef RA2_COVERAGE_RADAR
+ if(i>=2)continue;
+#endif
+ std::cout<<point[i]<<' ';}for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<' ';
 #ifdef RA2_RADAR_SURFACE_PIXELS
  std::cout<<"Z "<<pixelLocks[0]<<' '<<pixelLocks[1]<<' '<<assetSha256(Data(pixelStorage[0]))<<' '<<assetSha256(Data(pixelStorage[1]))<<' ';
 #endif
@@ -141,6 +173,10 @@ void run(std::istream& in){
  for(int i=0;i<3;++i)std::cout<<int(actorKinds[i]==RadarColorActorKind::building)<<' '<<unsigned(actorFlags[i])<<' '<<hid(alternates[i])<<' ';
  for(int i=0;i<3;++i)std::cout<<houseIndexes[i]<<' '<<houseAllies[i]<<' '<<unsigned(humanFlags[i])<<' '<<unsigned(controlFlags[i])<<' ';
  for(int i=0;i<3;++i)std::cout<<(schemeNames[i]=="LightGrey")<<' '<<schemeCategories[i]<<' '<<schemeRecords[i]->index330<<' ';
+#endif
+#ifdef RA2_COVERAGE_RADAR
+ std::cout<<"Q "<<unsigned(activeCoverage)<<' '<<coverageRange<<' ';for(auto b:coverageHouseDirty)std::cout<<unsigned(b)<<' ';
+ for(int i=0;i<4;++i)std::cout<<std::bit_cast<std::int32_t>(flags12c[i])<<' '<<coverage130[i]<<' '<<coverage134[i]<<' '<<counts[i]<<' ';
 #endif
  std::cout<<'\n';
 }
@@ -173,6 +209,9 @@ void guards(){
 #endif
 #ifdef RA2_RADAR_ACTORS
 #include "radar_actor_pixels_guards.inc"
+#endif
+#ifdef RA2_COVERAGE_RADAR
+#include "coverage_radar_guards.inc"
 #endif
  std::cout<<"surface radar pixel guards PASS\n";
 }
