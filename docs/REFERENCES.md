@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Mixed production House sight](BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md) binds the actual
+seven GI/Building owners through recovered sight/reveal/visibility/post-sight.
+Fresh changed-binding scan proofs retain every prior projection; stock virtuals
+are independently hash-pinned. Registry/type startup and image effects retain
+supplied/refused scope. Shared mutable House aliases and MakeAlly/action37/live
+scheduling remain open; no public code or runtime read was added.
+
 [Complete MakeAlly caller](HOUSE_MAKE_ALLY_1006.md) composes actual eligibility,
 score update, tokens/resolution/cast/sort and the stock Techno null-target path.
 Map/grid/notification/UI/redraw and virtual leaves remain supplied in this proof;

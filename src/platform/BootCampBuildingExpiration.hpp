@@ -9,6 +9,10 @@ namespace ra2 {
 struct BootCampBuildingExpirationType {
     std::int32_t indexB90=-1,strengthA0=0,countC6C=0;
     std::uint8_t flag1217=0,flag11FE=0,flag1206=0;
+    std::int32_t sight530=0;
+    std::uint8_t veteranSight271=0,eliteSight283=0;
+    // Meanings and stock initialization not recovered; zero startup supplied.
+    std::uint8_t flag534=0,flagADD=0;
 };
 // Values only: copying this record does not copy any bound callbacks or views.
 struct BootCampBuildingExpirationState {

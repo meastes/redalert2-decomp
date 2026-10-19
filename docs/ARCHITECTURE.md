@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Mixed production House sight](BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md) binds the actual
+seven GI/Building owners through recovered sight/reveal/visibility/post-sight.
+Fresh changed-binding scan proofs retain every prior projection; stock virtuals
+are independently hash-pinned. Registry/type startup and image effects retain
+supplied/refused scope. Shared mutable House aliases and MakeAlly/action37/live
+scheduling remain open; no public code or runtime read was added.
+
 [Owned sight Houses](BOOT_CAMP_SIGHT_HOUSES_1006.md) validate production pointer
 membership before recovered reveal-area mask/predicate/rules selection. Warm
 clones retain independent House/Cell lifetimes. Separate movement/discovery House

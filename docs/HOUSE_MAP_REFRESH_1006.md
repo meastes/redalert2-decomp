@@ -1,5 +1,11 @@
 # House map sight refresh scans
 
+The later [production mixed sight join](BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md) uses
+pure live Owner/current-House getters alongside pointer-field bindings. Its fresh
+1,238-sequence proof retains every original projection below. The explicit
+production seam reaches actual GI/Building sight/visibility/post-sight owners;
+mutable diplomacy and ordinary scheduling remain unjoined.
+
 Separate SDL-free `HouseMapRefresh.hpp` implements the complete `49E000` sight
 removal and `49DE00` sight addition scans called by MakeAlly. It borrows one live
 actor registry, per-actor flags/Owner/position/range, current House and rules flag.

@@ -6,11 +6,20 @@
 #include <functional>
 #include <span>
 #include <stdexcept>
+#include <utility>
 namespace ra2 {
+// Logical Owner handles may be resolved live without mirroring a pointer field.
+// The getter is a pure binding: it must not issue gameplay or map queries.
+struct HouseMapRefreshOwner {
+    std::function<const void*()> get;
+    HouseMapRefreshOwner(const void* const& p):get([&p]{return p;}){}
+    HouseMapRefreshOwner(std::function<const void*()> f):get(std::move(f)){}
+    operator const void*()const {if(!get)throw std::invalid_argument("Missing House Owner binding");return get();}
+};
 struct HouseMapRefreshActor {
     const std::uint8_t& flag76;
     const std::uint8_t& sight373;
-    const void* const& owner1B4;
+    HouseMapRefreshOwner owner1B4;
     const std::int32_t& range1F4;
     const std::int32_t& x88;const std::int32_t& y8C;const std::int32_t& z90;
 };
@@ -18,7 +27,7 @@ struct HouseMapRefreshType {const std::uint8_t& flag534;const std::uint8_t& flag
 struct HouseMapRefreshWorld {
     const std::int32_t& count;
     const std::span<const void*>& actors;
-    const void* const& currentHouse;
+    HouseMapRefreshOwner currentHouse;
     const std::uint8_t& alliedVision142B;
     // Pure borrowed views; named virtual callbacks may change their owners.
     std::function<HouseMapRefreshActor(const void*)> actor;

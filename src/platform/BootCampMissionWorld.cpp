@@ -106,6 +106,7 @@ struct StructureOwner {
     // BuildingType registry construction/INI order is not yet reconstructed.
     BootCampBuildingExpiration expiration;
     BootCampMissionWorld::StructureResidentState resident;
+    BootCampMissionWorld::StructureSightState sight;
     UnitDiscoveryActor discovery{};std::unique_ptr<MissionTagExpirationRecipient> recipient;
 };
 }
@@ -374,6 +375,12 @@ struct BootCampMissionWorld::Impl {
                 if(!foundType)throw std::invalid_argument("Missing supplied objective BuildingType");
                 type->strengthA0=integer(rules.get(definition.type,"Strength"));
                 if(type->strengthA0<=0)throw std::invalid_argument("Unsupported objective Building Strength");
+                type->sight530=rules.integer(definition.type,"Sight",0);
+                if(type->sight530<0)throw std::invalid_argument("Unsupported objective Building Sight");
+                // These stock objective types have no promoted sight abilities.
+                // Do not silently admit an override without its ability loader.
+                if(!rules.get(definition.type,"VeteranAbilities").empty()||!rules.get(definition.type,"EliteAbilities").empty())
+                    throw std::invalid_argument("Unbound objective Building promoted abilities");
             }
             // Full authored health256 is admitted; original scenario construction
             // and the remaining zero-valued startup fields are not recovered.
@@ -494,7 +501,7 @@ struct BootCampMissionWorld::Impl {
         out.tag.typePointer=pointer(tag.typePointer);out.tag.first=pointer(tag.first);
         for(const auto& [id,a]:structures){auto& b=*out.structures.at(id);
             b.actorKey=a->actorKey;b.house=a->house;b.tag=pointer(a->tag);
-            b.resident=a->resident;b.discovery=a->discovery;
+            b.resident=a->resident;b.discovery=a->discovery;b.sight=a->sight;
             b.expiration.state=a->expiration.state;
             b.expiration.state.remapPointers([&](const void* p){return pointer(p);});
         }
@@ -599,6 +606,14 @@ BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(
     auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
     return {&a,r.position88,r.next,r.flags14,r.alternate79,r.eligible5a0,r.typeMapFlag205,r.width,r.height};
 }
+BootCampMissionWorld::StructureSight BootCampMissionWorld::structureSight(int key){
+    auto& a=*impl_->structures.at(key);
+    return {&a,a.resident.position88,a.discovery,a.sight};
+}
+const BootCampBuildingExpirationType& BootCampMissionWorld::structureSightType(int key)const{
+    return impl_->buildingType(impl_->structures.at(key)->expiration.state.type418);
+}
+const BootCampMissionWorld::StructureSightState& BootCampMissionWorld::structureSightState(int key)const{return impl_->structures.at(key)->sight;}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
     impl_->waypointReveal=std::move(reveal);
@@ -617,6 +632,8 @@ const BootCampMissionWorld::StructureResidentState& BootCampMissionWorld::struct
 const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{return impl_->discovery.houses;}
 UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
 const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}
+const int& BootCampMissionWorld::discoveryMode()const{return impl_->discovery.mode;}
+const int& BootCampMissionWorld::currentHouse()const{return impl_->discovery.currentHouse;}
 bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor){
     if(actor.hasTag)throw std::invalid_argument("Boot Camp Infantry discovery requires coherent null Tag");
     return discoverUnit(actor,impl_->discovery.currentHouse,impl_->discovery);

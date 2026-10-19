@@ -26,7 +26,7 @@ void run(std::istream& in){
  for(auto& h:houses){h.index=take<int>(in);h.f134=byte(in);h.f135=byte(in);h.allies=take<std::uint32_t>(in);}
  for(auto& t:types){t.f534=byte(in);t.fADD=byte(in);}
  for(auto& a:actors){a.f76=byte(in);a.sight=byte(in);a.owner=hp(take<int>(in));require(a.owner);a.type=take<int>(in);require(a.type>=1&&a.type<=3);for(auto& k:a.kinds)k=take<int>(in);a.range=take<int>(in);a.x=take<int>(in);a.y=take<int>(in);a.z=take<int>(in);}
- std::string extra;require(!(in>>extra));std::span<const void*> registry=slots;const void* currentHouse=hp(current);HouseMapRefreshWorld w{count,registry,currentHouse,rule};
+ std::string extra;require(!(in>>extra));std::span<const void*> registry=slots;const void* currentHouse=hp(current);HouseMapRefreshWorld w{count,registry,HouseMapRefreshOwner{std::function<const void*()>([&]{return currentHouse;})},rule};
  bool changed=false;const auto mutate=[&](int id,int service){
   if(changed)return;const bool entered=(mutation==1||mutation==2||mutation==6)?service==44:mutation==3?(service==1048||service==1052):mutation==4?service==128:mutation==5?service==0:mutation==7?(service==940||service==944):false;
   if(!entered)return;changed=true;auto& a=actors[std::size_t(id-1)];
@@ -38,7 +38,7 @@ void run(std::istream& in){
   if(mutation==6){a.owner=hp(2);houses[1].allies^=0xffffffffu;houses[1].f134=0;houses[1].f135=1;rule=1;mode=0;currentHouse=hp(1);}
   if(mutation==7){auto& next=actors[std::size_t(id%3)];next.f76=255;next.owner=hp(3);registry=alternate;count=4;}
  };
- w.actor=[&](const void* p){const auto& a=actors[std::size_t(aid(p)-1)];return HouseMapRefreshActor{a.f76,a.sight,a.owner,a.range,a.x,a.y,a.z};};
+ w.actor=[&](const void* p){const auto& a=actors[std::size_t(aid(p)-1)];return HouseMapRefreshActor{a.f76,a.sight,HouseMapRefreshOwner{std::function<const void*()>([&a]{return a.owner;})},a.range,a.x,a.y,a.z};};
  w.localHouse=[&](const void* p){const int id=hid(p);std::cout<<" H "<<id;if(mode)return unitOwnerTypeVisible(mode,0,0,p==currentHouse);require(id);const auto& h=houses[std::size_t(id-1)];return unitOwnerTypeVisible(mode,h.f134,h.f135,p==currentHouse);};
  w.allied=[&](const void* p,const void* q){const int id=hid(p),other=hid(q);std::cout<<" A "<<id<<' '<<other;if(!q)return unitOwnerAlliedToCurrent(false,false,0,0,0);require(id);const auto& h=houses[std::size_t(id-1)];return unitOwnerAlliedToCurrent(true,p==q,h.index,houses[std::size_t(other-1)].index,h.allies);};
  w.kind2C=[&](const void* p){const int id=aid(p);auto& a=actors[std::size_t(id-1)];const int result=a.kinds[std::size_t(std::min(a.calls++,2))];std::cout<<" K "<<id<<' '<<result;mutate(id,44);return result;};

@@ -75,6 +75,7 @@ public:
     void refreshPostSight(Coord,std::int32_t innerRadius,std::int32_t outerRadius,std::uint32_t disabled);
     const void* house(int identity)const;
     int currentHouse()const{return state_.currentHouse;}
+    const std::uint8_t& alliedVision()const{return allyReveal_;}
     const VisibilityStartup& startup()const{return startup_;}
     const CellVisibilityState& at(TerrainCellPoint point)const;
     const CellVisibilityState& fallback()const{return fallback_;}

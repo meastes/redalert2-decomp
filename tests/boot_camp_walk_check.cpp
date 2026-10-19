@@ -16,6 +16,10 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static auto& sightRegistry(BootCampWalkWorld& w){return w.sightRegistry_;}
+    static auto& sightTypeADD(BootCampWalkWorld& w){return w.sightTypeADD_;}
+    static auto& actorSight(BootCampWalkWorld& w,int id){return w.sight_.at(id);}
+    static auto& actorMutable(BootCampWalkWorld& w,int id){return w.actors_.at(id);}
     static auto& sightHouse(BootCampWalkWorld& w,int id){return w.visibilityWorld_->houses_.at(id);}
     static auto& allyReveal(BootCampWalkWorld& w){return w.visibilityWorld_->allyReveal_;}
     static std::uint8_t& waypointDisabled(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHouses_.at(w.visibilityWorld_->state_.currentHouse).disabled188;}
@@ -31,6 +35,9 @@ struct BootCampWalkWorldInspection {
         };
         value(w.type_);value(w.speeds_);value(w.subcells_);value(w.foundation_);value(w.globals_);value(w.random_);
         value(w.residentSearch_);value(w.positionScratch_);value(w.positionTypeFootprint_);value(w.positionTypeSpecial_);
+        value(w.sightType534_);value(w.sightTypeADD_);value(w.sightCount_);
+        value(w.sightRegistry_.data());value(w.sightRegistry_.capacity());for(auto p:w.sightRegistry_)value(p);
+        value(w.sightSlots_.data());value(w.sightSlots_.size());
         value(w.veteranSight_);value(w.eliteSight_);value(w.sightRange_);value(w.sightHeightDivisor_);value(w.veteranSightMultiplier_);
         for(const auto& [id,a]:w.actors_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.houses_){value(id);value(&a);value(a);}
@@ -64,7 +71,11 @@ struct BootCampWalkWorldInspection {
         for(const auto& [id,h]:visibility.waypointHouses_){value(id);value(&h);value(h.disabled188);}
         value(v.maskCalls);value(v.mapQueries);value(v.fallbackStores);value(v.redraws);value(v.discoveryParents);value(v.cellNotifications);
         value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
-        for(int key:{1019675,1019676})value(w.missionWorld().structureExpirationState(key));
+        for(int key:{1019675,1019676}){
+            value(w.missionWorld().structureExpirationState(key));value(w.missionWorld().structureSightState(key));
+            const auto a=w.missionWorld_->structureSight(key);value(w.missionWorld_->structureSightType(key));value(a.discovery);
+        }
+        value(w.missionWorld_->discoveryMode());value(w.missionWorld_->currentHouse());
         return result+MessagePresentationInspection::snapshot(w.missionWorld().messages());
     }
 };
@@ -421,6 +432,84 @@ int main(int argc,char** argv){try{
         require(fork->visibilityWorld().at({57,89}).counter130==counter-1,
                 "Cloned allied sight removal must continue after source destruction");
         std::cout<<"Owned sight Houses: mask/predicate/rules/nonallied/foreign/warm clone/source destruction PASS\n";
+    }
+
+    {
+        auto trial=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);int player=-1;
+        for(const auto& [id,a]:trial->actors()){
+            if(trial->player(id))player=id;
+            else BootCampWalkWorldInspection::actorMutable(*trial,id).flag76=1;
+        }
+        require(player>=0&&BootCampWalkWorldInspection::sightRegistry(*trial).size()==7,
+                "Mixed sight registry must contain five actual GIs and two actual Buildings");
+        const int current=trial->visibilityWorld().currentHouse();
+        BootCampWalkWorldInspection::actorMutable(*trial,player).object.mission.current373=1;
+        for(int key:{1019675,1019676}){
+            auto a=trial->missionWorld().structureSight(key);
+            require(a.identity==trial->missionWorld().structureResident(key).identity&&
+                    &a.position==&trial->missionWorld().structureResident(key).position88&&
+                    &a.discovery==&trial->missionWorld().inspectStructureExpiration(key).actor,
+                    "Map sight must borrow the actual Building coordinate/discovery owner");
+            a.discovery.owner=current;a.discovery.current373=1;
+        }
+        const auto before=trial->visibilityWorld().state();
+        trial->composeHouseMapSight(true);
+        require(BootCampWalkWorldInspection::actorSight(*trial,player).active1e4==1&&
+                trial->missionWorld().structureSightState(1019675).sight.active1e4==1&&
+                trial->missionWorld().structureSightState(1019676).sight.active1e4==1&&
+                trial->visibilityWorld().state().postSightCalls==before.postSightCalls+3,
+                "Mixed addition must update actual GI/Building sight and post-sight on shared Cells");
+        const auto warm=snapshot(*trial);auto fork=trial->clone();
+        require(snapshot(*trial)==warm,"Mixed warm clone must not mutate source owners");
+        const auto& liveRegistry=BootCampWalkWorldInspection::sightRegistry(*trial);
+        const auto& clonedRegistry=BootCampWalkWorldInspection::sightRegistry(*fork);
+        require(liveRegistry.size()==clonedRegistry.size(),"Mixed registry clone size differs");
+        for(std::size_t i=0;i<liveRegistry.size();++i)require(liveRegistry[i]!=clonedRegistry[i],
+                "Every mixed registry actor must remap to its distinct cloned owner");
+        fork->composeHouseMapSight(false,1);
+        require(BootCampWalkWorldInspection::actorSight(*fork,player).active1e4==0&&
+                fork->missionWorld().structureSightState(1019675).sight.active1e4==1&&snapshot(*trial)==warm,
+                "Skip-Building removal must leave both Building and source sight owners unchanged");
+        fork->composeHouseMapSight(false);
+        require(fork->missionWorld().structureSightState(1019675).sight.active1e4==0&&
+                fork->missionWorld().structureSightState(1019676).sight.active1e4==0&&
+                fork->visibilityWorld().state().postSightCalls==before.postSightCalls+3,
+                "Complete removal must not schedule post-sight");
+        trial.reset();fork->composeHouseMapSight(true);
+        require(fork->missionWorld().structureSightState(1019675).sight.active1e4==1,
+                "Mixed sight must continue after source destruction");
+        // The actual type is shared with expiration. A supplied forced-sight
+        // byte selects explicit current House; an image effect stays refused.
+        auto building=fork->missionWorld().structureSight(1019675);
+        auto& t=const_cast<BootCampBuildingExpirationType&>(fork->missionWorld().structureSightType(1019675));
+        building.discovery.owner=current==0?6:0;
+        fork->missionWorld().house(building.discovery.owner).human134=0;
+        fork->missionWorld().house(building.discovery.owner).control135=0;
+        BootCampWalkWorldInspection::allyReveal(*fork)=0;t.flag534=1;
+        const auto forcedBefore=fork->visibilityWorld().state();fork->composeHouseMapSight(true,0,-2147483647-1);
+        require(fork->visibilityWorld().state().sightAdds>forcedBefore.sightAdds&&
+                fork->visibilityWorld().state().postSightCalls>forcedBefore.postSightCalls,
+                "Forced Building sight must reach actual current-House visibility");
+        const auto source=snapshot(*fork);auto refused=fork->clone();
+        BootCampWalkWorldInspection::sightTypeADD(*refused)=1;bool caught=false;
+        try{refused->composeHouseMapSight(false);}catch(const std::invalid_argument& e){caught=std::string(e.what()).find("image effect")!=std::string::npos;}
+        require(caught&&snapshot(*fork)==source,"Entered image effect must refuse on clone without source mutation");
+        auto inactive=fork->clone();
+        inactive->missionWorld().structureSight(1019675).fields.flag76=1;
+        auto expiration=inactive->missionWorld().inspectStructureExpiration(1019675);
+        int foreignType=0;expiration.fields.type418=&foreignType;
+        inactive->composeHouseMapSight(false);
+        caught=false;try{(void)inactive->missionWorld().structureSightType(1019675);}
+        catch(const std::invalid_argument&){caught=true;}
+        require(caught&&snapshot(*fork)==source,"Flag76 skip must not eagerly resolve a Building type");
+        auto& registry=BootCampWalkWorldInspection::sightRegistry(*fork);
+        const auto* first=registry[0];registry[0]=nullptr;auto nullable=fork->clone();
+        require(!BootCampWalkWorldInspection::sightRegistry(*nullable)[0],"Null registry slots must retain their position on clone");
+        registry[0]=first;
+        int foreign=0;BootCampWalkWorldInspection::sightRegistry(*fork)[0]=&foreign;caught=false;
+        try{(void)fork->clone();}catch(const std::invalid_argument&){caught=true;}
+        require(caught,"Foreign registry actor must refuse cloning");
+        std::cout<<"Mixed House sight: actual GI/Building owners, skip/removal/forced addition, warm clones/refusal/source destruction PASS\n";
     }
 
     {
