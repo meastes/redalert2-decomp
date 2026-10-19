@@ -99,6 +99,7 @@ class Renderer {
     void drawScene(const Simulation*,int tick,bool,bool,bool,bool,OwnedUnitDrawScene*);
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
+    std::int32_t frameDepthLock_=0; // Supplied stock surface lock owner for the existing depth plane.
     PixelPoint viewportOrigin() const;
 public:
     CellRedrawView cellRedrawView()const;
@@ -115,6 +116,15 @@ public:
         const std::function<void(const PixelRect&)>& depth,
         const std::function<bool()>& terrainPresent,
         const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
+    // Same parent with recovered7761C0 bound to this renderer's depth plane.
+    void prepareFrameRegions(const CellRedrawQueue&,const std::function<Coord(int)>&,
+        std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
+        const std::function<bool()>& terrainPresent,
+        const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
+    void refreshFrameDepth(PixelRect,const FillStoreTrace& stores={});
+    std::span<const std::uint16_t> frameDepthPlane()const{return depth_;}
+    std::int32_t frameDepthLockLevel()const{return frameDepthLock_;}
+    std::size_t frameDepthRefreshCalls=0; // Native inspection telemetry, not original scheduling.
     // Recovered6A29D0 output, including its false-result output coordinates.
     PixelPoint projectFrameCoordinates(Coord)const;
     const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,

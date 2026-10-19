@@ -1,5 +1,9 @@
 # Frame region preparation on shared queues
 
+Current native composition now binds recovered depth7761C0; see
+[FRAME_DEPTH_REFRESH_1006.md](FRAME_DEPTH_REFRESH_1006.md). The403 original caller
+answers below retain their supplied-depth scope. Terrain and scheduling remain open.
+
 Complete6A33F0 now prepares the Renderer’s existing dirty-region queue and visits
 the actual Boot Camp Cell queue through an explicit synchronous seam. It translates
 and clips regions, removes empty entries in reverse order, requests depth refresh

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
 #include "render/FrameRegionPreparation.hpp"
+#include "render/FrameDepthRefresh.hpp"
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
@@ -141,6 +142,24 @@ void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::funct
     s.center475d60=center;s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};
     s.depth7761c0=depth;s.terrainPresent=present;s.terrain4754b0=terrain;
     ra2::prepareFrameRegions(tacticalViewport_.originX,tacticalViewport_.originY,viewport,full,dx,dy,clip,s);
+}
+void Renderer::refreshFrameDepth(PixelRect r,const FillStoreTrace& stores){
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=depth_.size()||depth_.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Frame depth plane not prepared");
+    ++frameDepthRefreshCalls;
+    // Supplied zero scroll/startup association. Borrow the current depth vector,
+    // actual raster width and one persistent lock field; no parallel surface.
+    const std::uint32_t offset=0,begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
+    const std::int32_t bpp=2;
+    const auto surface=[&]{return SurfacePixelView{renderWidth_,frameDepthLock_,bpp,buffer,{},depth_,true};};
+    FrameDepthServices s;s.lock5c=[&](int x,int y){return lockSurfacePixels(surface(),x,y);};
+    s.unlock60=[&]{unlockSurfacePixels(surface());};
+    ra2::refreshFrameDepth({offset,begin,end,extent,renderWidth_,{{},depth_}},r,s,stores);
+}
+void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
+        std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
+        const std::function<bool()>& present,const std::function<void(int,PixelPoint,const PixelRect&)>& terrain){
+    prepareFrameRegions(cells,center,full,dx,dy,clip,[this](const PixelRect& r){refreshFrameDepth(r);},present,terrain);
 }
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{

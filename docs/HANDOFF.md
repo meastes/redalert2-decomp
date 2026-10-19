@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Original frame depth refresh — 2026-10-19
+
+Read [FRAME_DEPTH_REFRESH_1006.md](FRAME_DEPTH_REFRESH_1006.md).
+Complete7761C0(371B/133 instructions, including the late block after its first
+return) now uses actual stock lock/unlock/format/pitch/width and preserves live
+surface14, unlock-before-write, single-wrap32 offsets, bit1 prefixes and omitted
+one-word tails.607 original sequences compare10,207 ordered depth stores,
+1,214 lock stores and full backing. The explicit6A33F0 overload now borrows the
+existing Renderer depth vector/raster width and one persistent stock lock field.
+Actual-owner checks require changed depth pixels and visible non-full Building
+draws on that retained plane, with original Cell/region/source/clone protection.
+The separate403 original parent answers retain their supplied-child scope.
+Surface/startup/zero-scroll association remains supplied; terrain4754B0/52C230 and
+complete entered6A45A0 remain open. No frame/sight/arrival/Objective1 scheduling.
+
+Normal/sanitizer each reuse4,581 original answers/zero misses;218/217 CTests,
+20 Python guards, both actual owners and SDL256ticks pass. Horizontal GI captures
+retain prior hashes. Generation.315s; builds62.90/60.39s, owners9.21/81.80s,
+SDL6.86s; concurrent costs nonadditive. Initial stack-observer fixture rejection
+remains failed at its real scope; no behavioral mismatch. Receipt:
+`private/frame-depth-refresh-receipt-a1.json`. Local validation is not independent
+acceptance. Next recover4754B0 with actual52C230/tile/image/converter/pixel owners,
+then remaining entered6A45A0 under0/1/map-callback/2. No isolated queue-reset tail
+or phase3 substitute. Genuine sight/arrival and mission action gates stay separate.
+Only Apple Silicon macOS tested; both games incomplete. Existing walking:
+`./run.command --boot-camp-walk`. No workers/runtime-read expansion or Windows/
+transfer/download/system/Xcode/DRM action.
+
 ## Original frame region preparation — 2026-10-19
 
 Read [FRAME_REGION_PREPARATION_1006.md](FRAME_REGION_PREPARATION_1006.md).
