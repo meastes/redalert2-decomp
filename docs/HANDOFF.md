@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Complete MakeEnemy caller — 2026-10-19 UTC
+
+Separate complete4E5A70 now composes actual score/enemy updates and numeric
+conversion, including the out-of-line speech tail. Preserve score-before-alliance,
+full mask120 clear, reciprocal initiator-mask destination, late grid/UI fields
+and conditional redraw. Map/grid/UI/speech/startup remain supplied; notification/
+production/action37 joins remain open. Read [HOUSE_MAKE_ENEMY_1006.md](HOUSE_MAKE_ENEMY_1006.md).
+
+All2,159 fresh original parents match, including3,696 score calls,882 numeric
+calls and7 tail entries. Both builds,6 focused CTests per profile,24 Python tests
+and15 guarded replays pass. App/owner hashes retain prior SDL scope; no new GUI/
+objective claim. Originals2.472s/native0.064s; configurations12.517s/12.962s and
+builds2.079s/1.254s. Repair/task-wall unavailable. No original comparison failure,
+whole inventory/cache/closed finalizer rerun. Receipt:
+`private/boot-camp-20261018/make-enemy-receipt-a1.json`.
+
+Next join notification to actual MakeAlly/MakeEnemy on shared owners, then bind
+production grid/map/redraw/type/image effects before action37 adoption. Team/
+audio/scheduling/UI/ordinary SDL Objective1 remain open. Both games incomplete;
+goal active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Complete alliance notification parent — 2026-10-19 UTC
 
 Separate complete4EC5E0 now traverses borrowed live House owners, stores191 and

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Complete MakeEnemy](HOUSE_MAKE_ENEMY_1006.md) recovers4E5A70 including its
+out-of-line speech tail, actual score updates and numeric conversion. All2,159
+fresh original parents match ordered stores/effects, including full mask120 clear
+and reciprocal initiator-mask destination. Map/grid/UI/speech/startup remain
+supplied; notification/production/action37 integration stays open.
+
 [Alliance notification](HOUSE_ALLIANCE_NOTIFICATION_1006.md) recovers complete
 4EC5E0 traversal/store/call ordering over borrowed live Houses. All1,102 fresh
 original parents match, including session low-byte and late registry mutations.
