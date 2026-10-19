@@ -7,17 +7,32 @@
 #ifdef RA2_SURFACE_COPY_MARK_PIXELS
 #include "render/SurfaceRefreshPixels.hpp"
 #endif
+#ifdef RA2_STOCK_RADAR_COLORS
+#include "render/ActorRadarColor.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 #include <string>
 using namespace ra2;
 namespace {
 void need(bool v){if(!v)throw std::invalid_argument("Mark fixture domain");}
-struct House{int index;};struct Actor{House* owner;};
+struct House{int index;
+#ifdef RA2_STOCK_RADAR_COLORS
+ std::int32_t index30=0;std::uint32_t allies=0;
+#endif
+};struct Actor{House* owner;
+#ifdef RA2_STOCK_RADAR_COLORS
+ std::uint8_t byte170=0;const void* alternate=nullptr;RadarColorActorKind kind=RadarColorActorKind::infantry;
+#endif
+};
 void run(std::istream& in){
  char op=0;std::array<std::int32_t,14> f{};
 #ifdef RA2_SURFACE_MARK_PIXELS
+#ifdef RA2_STOCK_RADAR_COLORS
+ need(bool(in>>op)&&op=='V');
+#else
  need(bool(in>>op)&&op=='X');
+#endif
 #else
  need(bool(in>>op)&&op=='M');
 #endif
@@ -26,12 +41,22 @@ void run(std::istream& in){
  int pixelBpp=0;std::uint32_t pixelOffset=0;std::int32_t pixelLock=0;
  need(bool(in>>pixelBpp>>pixelOffset>>pixelLock));need((pixelBpp==1||pixelBpp==2)&&pixelOffset>=256&&pixelOffset<=259);
 #endif
+#ifdef RA2_STOCK_RADAR_COLORS
+ int radarCurrentId=0,radarAlternateId=0,radarPattern=0,radarMutation=0;std::uint32_t radarMask=0;
+ need(bool(in>>radarCurrentId>>radarAlternateId>>radarPattern>>radarMask>>radarMutation));
+ need(radarCurrentId>=-1&&radarCurrentId<=2&&radarAlternateId>=-1&&radarAlternateId<=2&&radarPattern>=0&&radarPattern<=3&&radarMutation>=0&&radarMutation<=15);
+#endif
  std::string tail;need(!(in>>tail));
  need(f[0]>=0&&f[0]<=1&&f[3]>=-1&&f[3]<=4&&f[4]>=0&&f[4]<=255&&f[5]>=0&&f[5]<=1&&f[6]>=0&&f[6]<=2&&f[7]>=0&&f[7]<=9&&f[8]>=0&&f[8]<=511&&f[9]>=0&&f[9]<=4&&f[10]>=-1&&f[10]<=4&&f[11]>=0&&f[11]<=255&&f[12]>=0&&f[12]<=7&&f[13]>=0&&f[13]<=2);
  need((f[1]>=-16&&f[1]<=16)||f[1]==2147483647);need(f[2]>=-16&&f[2]<=16);
  House houses[3]={{0},{1},{2}};Actor actors[4];for(auto& a:actors)a.owner=&houses[f[13]];
  auto aid=[&](const void* p){for(int i=0;i<4;++i)if(p==&actors[i])return i;throw std::invalid_argument("Foreign actor");};
  auto hid=[&](const void* p){if(!p)return -1;for(int i=0;i<3;++i)if(p==&houses[i])return i;throw std::invalid_argument("Foreign House");};
+#ifdef RA2_STOCK_RADAR_COLORS
+ const void* radarCurrent=radarCurrentId<0?nullptr:&houses[radarCurrentId];bool radarChanged=false;
+ for(int i=0;i<3;++i){houses[i].index30=i;houses[i].allies=radarMask;}
+ for(int i=0;i<4;++i){actors[i].byte170=std::uint8_t(f[4]);actors[i].alternate=radarAlternateId<0?nullptr:&houses[radarAlternateId];actors[i].kind=(radarPattern==1||(radarPattern>=2&&((i+radarPattern)&1)))?RadarColorActorKind::building:RadarColorActorKind::infantry;}
+#endif
  SurfaceMarkEntry entries[16];for(int i=0;i<16;++i)entries[i]={&actors[i%4],i%7,0,0xabc000u+unsigned(i)};
  entries[0].x=0;entries[1].x=1;entries[2].x=0;entries[3].x=2;entries[3].y=1;
  if(f[9]==1){entries[0].x=-1;entries[1].x=-8;}if(f[9]==2){entries[0].x=2147483647;entries[0].y=1;}if(f[9]==3)for(int i=0;i<4;++i)entries[i].x=0,entries[i].y=0;
@@ -82,6 +107,11 @@ void run(std::istream& in){
  };
  for(int id=0;id<2;++id)copyOwners[id].observe=[&,id](char kind,auto,auto){if(kind=='R')std::cout<<"G "<<id<<' '<<surfaces[id].width<<' '<<surfaces[id].height<<' ';};
  SurfaceCopyServices copyServices{[&](RefreshSurface& surface)->CopySurface&{return copyOwners[sid(surface)];}};
+#ifdef RA2_STOCK_RADAR_COLORS
+ RadarColorWorld radar{radarCurrent,[&](const void* p)->RadarColorActor{auto& a=actors[aid(p)];return {a.kind,a.byte170,[&a]{return a.owner;},[&a]{return a.alternate;}};},[&](const void* p)->RadarColorHouse{const auto id=hid(p);need(id>=0);return {houses[id].index30,houses[id].allies};},[&](const void* p,const void* owner,const void* current,bool result){const auto id=aid(p);std::cout<<"J "<<id<<' '<<hid(owner)<<' '<<hid(current)<<' '<<result<<' ';if(radarChanged||!radarMutation)return;radarChanged=true;if(radarMutation&1)actors[id].owner=&houses[2];if(radarMutation&2)radarCurrent=&houses[2];if(radarMutation&4)actors[id].alternate=&houses[2];if(radarMutation&8){houses[2].index30=-1;houses[0].allies^=0xffffffff;}}};
+ ActorRadarColorProbes radarProbes{[&](const void* p,std::uint8_t result){ccs=0;std::cout<<"A "<<aid(p)<<' '<<unsigned(result)<<' ';mutate(4);},[&](const void* p,std::uint32_t argument,const void* result){++ccs;std::cout<<"O "<<aid(p)<<' '<<argument<<' '<<hid(result)<<' ';mutate(ccs%2?5:6);}};
+ ActorRadarColorBinding radarBinding(marks,radar,radarProbes);
+#endif
 #endif
 #endif
 #ifdef RA2_SURFACE_COPY_MARK_PIXELS
@@ -100,6 +130,9 @@ void run(std::istream& in){
  for(auto& c:colors)std::cout<<(c.palette30C==&palettes[1])<<' '<<c.index330<<' ';
 #ifdef RA2_SURFACE_MARK_PIXELS
  std::cout<<"Z "<<lockDepths[0]<<' '<<lockDepths[1]<<' '<<assetSha256(Data(pixels[0]))<<' '<<assetSha256(Data(pixels[1]))<<' ';
+#endif
+#ifdef RA2_STOCK_RADAR_COLORS
+ std::cout<<"Y "<<hid(radarCurrent)<<' '<<radarChanged<<' ';for(auto& a:actors)std::cout<<(a.kind==RadarColorActorKind::building)<<' '<<unsigned(a.byte170)<<' '<<hid(a.alternate)<<' ';for(auto& h:houses)std::cout<<h.index30<<' '<<h.allies<<' ';
 #endif
  std::cout<<'\n';
 }

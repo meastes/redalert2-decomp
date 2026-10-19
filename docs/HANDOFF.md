@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Stock actor radar colors below complete refresh — 2026-10-19 UTC
+
+Actual shared41B410 C0, Infantry509270/Building41B2E0 CC and reused4E5540
+alliance now join the complete zero-mode copy/mark/pixel refresh on distinct
+borrowed actor/House records. Preserve alliance-before-low-byte-argument, late
+Owner/alternate/current rereads and Building's null return. Binding makes no queries
+and restores on faults. Read [ACTOR_RADAR_COLOR_1006.md](ACTOR_RADAR_COLOR_1006.md).
+
+All4,224 isolated and1,334 composed sequences match, including859 complete
+refresh parents and6,416 pixel writes. Thirty-three Python checks, eight focused
+CTests/profile and24 guarded replays pass. Original1.032s/48.666s, native.037s/.091s;
+final configs7.077s/8.614s, builds4.069s/7.858s. Other costs private; task/repair
+wall and extra first native rebuild unavailable. JoinedA1 failed trace validation
+because alliance/height shared H; diagnostic tag J and regression fixed it, freshA2
+passed. Failed audit retained; no accepted result or comparison mismatch fromA1.
+Receipt: `private/boot-camp-20261019/actor-radar-color-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual663D30 registry/name/category resolver; current inspection only.
+Nonzero632000/stock surface startup, coverage/redraw/power, production/warm/scan
+and diplomacy/action37 remain open. Ordinary SDL Objective1 and both games remain
+incomplete; goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Complete zero-mode refresh with copy and mark pixels — 2026-10-19 UTC
 
 A single scoped binding now joins actual634030 -> copy8/clip/stock lock/transfers
