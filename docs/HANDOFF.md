@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Complete message font metrics — 2026-10-18 UTC
+
+Readable SDL-free measurement4314B0, width wrapper431690 and fitting431710 now
+match6,177 fresh original sequences, with no replaced children. Preserve UTF-16
+units, actual index/byte reads, fallback, CR/LF/tab/space behavior, signed wrapped
+dimensions, rewind/count order and optional-output aliases. Read
+[MESSAGE_FONT_METRICS_1006.md](MESSAGE_FONT_METRICS_1006.md).
+Canonical `private/boot-camp-20261018/message-font-fresh-a1/expected.json` SHA256:
+`768b874820b9ea8fa989355a58f84b05cd4fa28ae84aa93c66b483687f458067`.
+Normal/sanitizer/uncached replays retain6,177 hits/zero misses each.
+
+Full builds,119 normal/118 sanitizer CTests and1,367 Python tests pass. Application
+and both owner-check binaries are hash-identical to the prior37d7bb9 receipt;
+its SDL/owner evidence retains its original scope and was not rerun. This is an
+unwired layout dependency, not a visible objective message or completed lesson.
+Initial font/indices/widths remain supplied; stock GAME.FNT resolution/hash and
+loader candidates are recorded for the next join. Faulting tab division and the
+host traversal bound explicitly refuse. No runtime executable read was added.
+
+Next recover stock font loading/owners and full message insertion storage/list/
+lifetime/recursive continuation, then the actual metric caller and drawing join.
+Live sight/objective scheduling remain disabled. Commands, exact scopes, costs
+and private receipt paths are in the note. Local verification is not independent
+acceptance. Both full games remain incomplete; goal active. No workers, Windows
+actions, downloads or runtime-read expansion.
+
 ## Color and joined text lookup — 2026-10-18 UTC
 
 Boot Camp requests now use recovered complete6715D0 and the private hash-pinned

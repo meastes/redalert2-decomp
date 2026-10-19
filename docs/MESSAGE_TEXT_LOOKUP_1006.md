@@ -1,5 +1,9 @@
 # Objective text color and joined localization
 
+The later [font metrics dependency](MESSAGE_FONT_METRICS_1006.md) verifies complete
+original text measurement/fitting but remains unwired pending font loading and
+message storage/list ownership. The text-action receipt below is unchanged.
+
 Boot Camp's recorded first-objective request now has its original color-table
 result as well as the user's CSF payload. This advances the actual text effect
 needed for the first lesson; it does not display a message or enable live sight/

@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Message font metrics](MESSAGE_FONT_METRICS_1006.md) use only independently
+inspected/executed exact-base4314B0/431690/431710 and supplied fixture records.
+No public/YR/recomp or copied CRT source, font payload or new dependency was
+incorporated. GAME.FNT remains user-supplied private data; no runtime executable
+read was added.
+
 [Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) uses only exact-base
 6715D0 and independently executed dispatcher/localization/CRT instructions.
 The extracted color bytes remain private prepared data. No public/YR/recomp/CRT

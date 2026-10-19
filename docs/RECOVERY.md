@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Message font metrics](MESSAGE_FONT_METRICS_1006.md) match6,177 original sequences
+through complete4314B0/431690/431710 with actual word-index/byte-width reads and
+no replaced children. Signed dimensions/tabs, word retreat, UTF-16 units and
+ordered aliased outputs are verified; font loading/startup and message insertion/
+drawing remain unjoined. Normal/sanitizer/uncached replays each have zero misses.
+
 [Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) matches4,096 complete
 color roots plus720 complete action11 roots through actual color and, on nonempty
 keys, duration/localization/CRT children. Only message insertion is replaced in
