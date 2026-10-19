@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Building discovery override](BUILDING_DISCOVERY_1006.md) recovers complete
+base448FE0/common6C2440/radio636F10 over the same House owners. All816 original
+sequences match; activation and startup type/radio associations remain supplied.
+The objective adapter now uses the wrapper. Shared residents, warm previews and
+live sight remain open. No public/YR code or runtime executable read was added.
+
 [Shared Boot Camp discovery owners](BOOT_CAMP_SHARED_DISCOVERY_1006.md) bind
 sight Cell140 directly to terrain, read actual visibility12C, and retain one
 persistent House table for movement and mission discovery. Discarded Process26/52

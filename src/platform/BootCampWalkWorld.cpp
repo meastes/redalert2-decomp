@@ -175,7 +175,7 @@ std::vector<BootCampWalkWorld::PositionCompositionResult> BootCampWalkWorld::com
         throw std::invalid_argument("Boot Camp scheduled update-position preview requires the initialized GI tick and position");
     if(visibilityWorld_->state().mapQueries||missionWorld_->state().tagInstances!=2||missionWorld_->state().deferred)
         throw std::invalid_argument("Boot Camp scheduled preview requires initialized visibility and mission owners");
-    const auto houseWords=[](const UnitDiscoveryHouse& h){return std::tuple{h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669};};
+    const auto houseWords=[](const UnitDiscoveryHouse& h){return std::tuple{h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669,h.buildingType1b4,h.building18d,h.building144};};
     for(const auto& [house,h]:missionWorld_->houses())if(houseWords(h)!=houseWords(preview.missionWorld_->house(house)))
         throw std::invalid_argument("Boot Camp scheduled preview requires initialized discovery Houses");
     preview.actors_.at(id)=sourceActor;

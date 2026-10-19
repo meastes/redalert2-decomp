@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Building discovery override — 2026-10-18 UTC
+
+Objective structures now call actual Building448FE0 around common6C2440 and
+radio636F10, retaining repeated queries, late Owner/House writes and explicit
+activation refusal. Read [BUILDING_DISCOVERY_1006.md](BUILDING_DISCOVERY_1006.md).
+816 original sequences /3,984 complete roots match normal/sanitizer/uncached
+replays; canonical `private/boot-camp-20261018/building-discovery-fresh-a2/expected.json`
+SHA256 `69f6b2b4c8d5a9e4da096994d35f70d9042a3886632409ad897a6cb10d7bc405`.
+Activation4426D0 and Tag mutations remain supplied diagnostic leaves. Production
+neutral structures do not enter activation; their startup type index/radio state
+remain supplied. House snapshots and initialized-preview guards include the new
+fields. No Building construction or original registry initialization claim follows.
+
+Both builds pass115 normal/114 sanitizer CTests,1,351 Python tests and both owner
+checks. The affected common family is freshly identity-checked at
+`building-common-fresh-a1/`, with all884 old projections unchanged. Both runners
+retain440 position/sight original outputs. Actual106-tick SDL movement/drawing
+acceptance is `building-sdl-a1/`; arrival image inspected, objectives disabled.
+Local identity receipt: `building-owner-receipt-a1.json` (not original evidence
+or independent acceptance). Commands, costs and limitations are in the note.
+
+Next recover Building coordinate444080, then join visibility resident traversal
+with actual mutable membership/Next. Complete warm/discarded ownership, entered
+effects and ordinary SDL discovery still precede live arrival/sight/Objective1.
+No workers, Windows actions, downloads or runtime executable-read expansion.
+
 ## Shared visibility flags and discovery Houses — 2026-10-18 UTC
 
 The initialized discarded arrival preview now uses actual Cell12C and shared

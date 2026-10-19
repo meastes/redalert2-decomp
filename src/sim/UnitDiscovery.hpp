@@ -6,6 +6,9 @@
 namespace ra2 {
 struct UnitDiscoveryHouse {
     std::uint8_t human134=0,control135=0,discovered13c=0,field13d=0,field5668=0,field5669=0;
+    // Building448FE0 writes these same House owners after common discovery.
+    std::int32_t buildingType1b4=-1;
+    std::uint8_t building18d=0,building144=0;
 };
 struct UnitDiscoveryActor {
     std::uint8_t field372=0,current373=0,other374=0,queuedA4=0;
