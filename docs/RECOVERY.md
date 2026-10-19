@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Stock software copy](SURFACE_COPY_1006.md) now joins actual copy/clip/locks/
+blitters/CRT transfers to the zero-mode refresh parent on shared borrowed owners,
+with zero alpha/depth planes. All3,804 standalone/642 parent fresh calls and24
+guarded family replays pass. Mark finish/stock startup/production adoption stay
+open. No public implementation/dependency or runtime read was added.
+
 [Linked surface clipping](SURFACE_CLIP_1006.md) recovers complete775190 with
 actual41FDF0 intersections in a separate unwired helper. All4,625 fresh roots
 and12 guarded replays pass, including ordered failed-call writes and signed wrap.
