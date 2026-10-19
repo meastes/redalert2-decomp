@@ -87,18 +87,19 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
             for(int j=1;j<=s.count;++j){char suffix[32];std::snprintf(suffix,sizeof(suffix),"%02d.tem",j);filenames.push_back(prefix+suffix);}}
         sets.push_back(s);if(s.count==-1)break;
     }
-    theater=prepareTheaterTileInputs(numbers,sets);images.resize(theater.types.size());tiles.resize(images.size());
+    theater=prepareTheaterTileInputs(numbers,sets);tileImages.resize(theater.types.size());tiles.resize(tileImages.size());
+    for(std::size_t i=0;i<tileImages.size();++i)tileImages[i].filename=filenames.at(i);
     // Primary-image selection remains supplied. Only source-referenced images
     // and the original default tile are resident; no RNG/alternate substitution.
-    const auto load=[&](unsigned n){if(n>=images.size())throw std::runtime_error("Map tile outside prepared theater");
-        if(!tiles[n].image){images[n]=prepareTileImage(store.require(filenames[n])).image;tiles[n].image=&images[n];}};
+    const auto load=[&](unsigned n){if(n>=tileImages.size())throw std::runtime_error("Map tile outside prepared theater");
+        if(!tiles[n].image){auto& type=tileImages[n];type.image=store.require(type.filename);type.prepared=prepareTileImage(*type.image);tiles[n].image=&type.prepared->image;}};
     load(0);for(const auto& c:decoded.cells)if(c.tile!=65535&&c.tile!=0xffffffffu)load(c.tile);
     LandCharacteristicServices landServices;
     landServices.hasSection=[&](unsigned i){if(rules.section(landSections[i]).empty())throw std::runtime_error("Missing stock land section");return true;};
     landServices.readSpeed=[&](unsigned i,LandSpeed s,double fallback){return rules.number(landSections[i],landSpeedKeys[unsigned(s)],fallback);};
     landServices.readBuildable=[&](unsigned i,std::uint8_t fallback){return rules.boolean(landSections[i],"Buildable",fallback);};
     loadLandCharacteristics(land,landServices);
-    const auto rows=declaredList(rules,rulesText,"OverlayTypes");std::vector<OverlayTypeInputs> overlayInputs(rows.size());
+    const auto rows=declaredList(rules,rulesText,"OverlayTypes");overlayInputs.resize(rows.size());
     OverlayTypeRegistry registry;registry.slots.resize(rows.size());OverlayConstructionServices construction;
     construction.base=[](auto& t,std::string_view name){t.id=name;t.imageName=name;};
     for(std::size_t i=0;i<rows.size();++i){

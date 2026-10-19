@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Overlay header colors and retained TMP owners — 2026-10-19 UTC
+
+Complete5DD000 now joins471760/4712C0/631250/630B70 on existing borrowed owners,
+including primary/fallback image queries, signed-count/unsigned-frame comparison,
+wrapped addressing and the entered127..138/147..158 R,B,G branch. Actual initialized
+5DD150 executes; demand loading and actual animation-class binding remain open.
+Read [OVERLAY_RADAR_COLOR_1006.md](OVERLAY_RADAR_COLOR_1006.md).
+
+All366 standalone/398 composed sequences pass (526 Cell roots,288 actual overlays,
+64 terrain/32 projection joins). Normal/sanitizer/uncached-inspection replays each
+report366/398 hits and zero misses; earlier254 color and254 resident-color answers
+remain unchanged on both rebuilt profiles. Fifteen Python checks,398 joined input
+checks and six CTests/profile pass. Fresh original/native.050/.019s and3.596/.043s;
+normal replay.181/.256s. Receipt:
+`private/boot-camp-20261020/overlay-color-receipt-a1.json`.
+
+PreparedTerrainMap now retains raw TMP Data/prepared metadata on existing
+TileSweepType owners and keeps its constructed/INI overlay records. Actual Day1
+checks compare retained bytes to source files and preserve metadata identity,
+movement, clones/source destruction and mission ownership:3.676s normal/36.893s
+sanitizer. Initial builds failed on a missing direct header; A2 repairs it. App
+rebuilt, with no new SDL input/drawing acceptance or radar adoption. Earlier app
+receipts stay historical; native-only ownership checks are not startup fidelity.
+
+Next bind retained overlay files/animation provenance and recovered resource
+classification on actual map/type owners, and recover entered image-loading
+children. Then join630A00 startup/native storage/relevant first-DSurface semantics
+before production House/coverage/actor/SDL. Primary-only variants/default0 and
+brightness remain supplied. Live arrival/sight, ordinary first Objective1, base
+RA2 and YR remain incomplete. Goal active; no workers, Windows actions, transfers,
+downloads, system changes or runtime executable-read expansion.
+
 ## Resident search joins radar terrain colors — 2026-10-19 UTC
 
 Complete471760 now borrows the existing scenario gate/kind/Next services and both

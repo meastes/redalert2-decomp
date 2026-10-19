@@ -7,6 +7,8 @@
 #include "assets/TheaterTileInputs.hpp"
 #include "assets/PreparedDriveTerrain.hpp"
 #include "assets/MutableUnitMap.hpp"
+#include "assets/TileSweep.hpp"
+#include "assets/OverlayTypeInputs.hpp"
 #include <memory>
 namespace ra2 {
 struct MapRuntimeData {
@@ -28,10 +30,13 @@ public:
     std::vector<int> lightingLevels; // Captured at original pre-recalculation lighting call.
     std::vector<MapCellInput*> table;
     std::vector<int> slots;
-    std::vector<MapTileImageInput> images;
+    // Canonical immutable file bytes plus prepared metadata on existing type owners.
+    // Primary-only association/variants=1 remain supplied, as before.
+    std::vector<TileSweepType> tileImages;
     std::vector<MapTileAttributes> tiles;
     std::vector<std::string> filenames;
     std::vector<MapOverlayType> overlays;
+    std::vector<OverlayTypeInputs> overlayInputs; // Retain constructed/INI fields and names; image handles remain unbound.
     std::array<LandCharacteristic,12> land{};
     TheaterTileInputs theater;
     MapFloorHeightState initialFloor;

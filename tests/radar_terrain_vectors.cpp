@@ -10,17 +10,17 @@ void need(bool v){if(!v)throw std::invalid_argument("Radar terrain fixture domai
 std::uint64_t digest(std::span<const std::uint8_t> b){std::uint64_t h=14695981039346656037ull;for(auto v:b){h^=v;h*=1099511628211ull;}return h;}
 void run(std::istream& in){
  char op;int joined,width,origin,minimum,sw,sh,seed,hole,count;FillRect region;
- need(bool(in>>op>>joined>>width>>origin>>minimum>>sw>>sh>>region[0]>>region[1]>>region[2]>>region[3]>>seed>>hole>>count)&&(op=='T'||op=='C')&&(joined==0||joined==1)&&width>=2&&width<=8&&origin>=-32&&origin<=32&&minimum>=-64&&minimum<=64&&sw>=1&&sw<=32&&sh>=1&&sh<=32&&region[0]>=0&&region[1]>=0&&region[2]>=0&&region[3]>=0&&region[0]+region[2]<=sw&&region[1]+region[3]<=sh&&seed>=0&&seed<=255&&count>=0&&count<=64&&hole>=-1&&hole<count);
+ need(bool(in>>op>>joined>>width>>origin>>minimum>>sw>>sh>>region[0]>>region[1]>>region[2]>>region[3]>>seed>>hole>>count)&&(op=='T'||op=='C'||op=='B')&&(joined==0||joined==1)&&width>=2&&width<=8&&origin>=-32&&origin<=32&&minimum>=-64&&minimum<=64&&sw>=1&&sw<=32&&sh>=1&&sh<=32&&region[0]>=0&&region[1]>=0&&region[2]>=0&&region[3]>=0&&region[0]+region[2]<=sw&&region[1]+region[3]<=sh&&seed>=0&&seed<=255&&count>=0&&count<=64&&hole>=-1&&hole<count);
  std::vector<int> slots(512*512,-1);std::vector<MapCellAttributes> cells(count);std::vector<bool> seen(slots.size(),false);
  for(int i=0;i<count;++i){int slot,x,y;need(bool(in>>slot>>x>>y)&&slot>=0&&slot<512*512&&!seen[slot]&&x>=-32768&&x<=32767&&y>=-32768&&y<=32767);seen[slot]=true;cells[i].input.position={std::int16_t(x),std::int16_t(y)};if(i!=hole)slots[slot]=i;}
- CellColorProfile profile;if(op=='C')profile.read(in);CellColorFixture cellColors(profile,seed);if(op=='C')for(auto& c:cells)cellColors.initialize(c);
+ CellColorProfile profile;if(op!='T')profile.read(in);CellColorFixture cellColors(profile,seed);cellColors.recoveredOverlay=op=='B';if(op!='T')for(auto& c:cells)cellColors.initialize(c);
  std::string tail;need(!(in>>tail));
  std::vector<std::uint8_t> rgb(3072,0xa5),pixels(32768,0xa5),bits(4096,0xa5);
  for(int i=0;i<sw*sh*3;++i)rgb[i]=std::uint8_t(i*29+seed);
  std::span<std::uint8_t> colors=rgb,bitmap=bits;TileSweepCursor cursor{};FillRect source{0,0,sw,sh},out{9,8,7,6};
  RadarTerrainServices terrain;
  terrain.position=[&](int id)->const MapInputPosition&{need(id>=0&&id<count);return cells[id].input.position;};
- terrain.colors4712C0=[&](int id,RadarRGB& a,RadarRGB& b){std::cout<<"Q "<<id<<' ';if(op=='C'){cellColors.colors(cells[id],a,b,[&](auto& target,auto off,auto n,auto v){std::cout<<"F "<<(&target==&a?1:2)<<' '<<off<<' '<<n<<' '<<v<<' ';});return;}for(int k=0;k<3;++k){a[k]=std::uint8_t(id*37+seed+k*29);b[k]=std::uint8_t(id*53+seed+101+k*17);}};
+ terrain.colors4712C0=[&](int id,RadarRGB& a,RadarRGB& b){std::cout<<"Q "<<id<<' ';if(op!='T'){cellColors.colors(cells[id],a,b,[&](auto& target,auto off,auto n,auto v){std::cout<<"F "<<(&target==&a?1:2)<<' '<<off<<' '<<n<<' '<<v<<' ';});return;}for(int k=0;k<3;++k){a[k]=std::uint8_t(id*37+seed+k*29);b[k]=std::uint8_t(id*53+seed+101+k*17);}};
  terrain.visit=[](auto id,const auto& c){std::cout<<"V "<<id<<' '<<c.x<<' '<<c.y<<' '<<c.remaining<<' '<<c.index<<' ';};
  terrain.store=[](auto at,auto n,auto v){std::cout<<"C "<<at<<' '<<n<<' '<<v<<' ';};
  const auto update=[&]{std::cout<<"U ";updateRadarTerrain(source,region,{width,origin,minimum,cursor,slots,colors},terrain);};
