@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Scheme resolution](SCHEME_RESOLVER_1006.md) now joins actual663D30 and reused
+locale-zero string comparison beneath complete stock actor/copy/mark/pixel
+refresh on the same live registry/scheme owners. All2,352 isolated/1,454 composed
+sequences and30 guarded family replays pass. Startup/nonzero632000/production
+remain open; no public code/dependency or runtime executable read was added.
+
 [Stock actor radar colors](ACTOR_RADAR_COLOR_1006.md) now joins actual Infantry/
 Building C0/CC and the reused alliance predicate below complete copy/mark/pixel
 refresh on distinct borrowed actors/Houses. All4,224 isolated/1,334 composed

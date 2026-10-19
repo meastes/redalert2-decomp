@@ -1044,3 +1044,15 @@ target_link_libraries(stock-radar-refresh-vectors PRIVATE ra2_render OpenSSL::Cr
 if(BUILD_TESTING)
   add_test(NAME stock-radar-refresh-domain COMMAND stock-radar-refresh-vectors --guards)
 endif()
+
+add_executable(scheme-resolver-vectors tests/scheme_resolver_vectors.cpp)
+target_link_libraries(scheme-resolver-vectors PRIVATE ra2_render)
+if(BUILD_TESTING)
+  add_test(NAME scheme-resolver-domain COMMAND scheme-resolver-vectors --guards)
+endif()
+
+add_executable(resolved-radar-refresh-vectors tests/resolved_radar_refresh_vectors.cpp)
+target_link_libraries(resolved-radar-refresh-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME resolved-radar-refresh-domain COMMAND resolved-radar-refresh-vectors --guards)
+endif()

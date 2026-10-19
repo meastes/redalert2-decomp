@@ -9,6 +9,9 @@
 #endif
 #ifdef RA2_STOCK_RADAR_COLORS
 #include "render/ActorRadarColor.hpp"
+#ifdef RA2_SCHEME_RESOLVER
+#include "render/SchemeResolver.hpp"
+#endif
 #endif
 #include <iostream>
 #include <sstream>
@@ -29,7 +32,11 @@ void run(std::istream& in){
  char op=0;std::array<std::int32_t,14> f{};
 #ifdef RA2_SURFACE_MARK_PIXELS
 #ifdef RA2_STOCK_RADAR_COLORS
+ #ifdef RA2_SCHEME_RESOLVER
+ need(bool(in>>op)&&op=='L');
+#else
  need(bool(in>>op)&&op=='V');
+#endif
 #else
  need(bool(in>>op)&&op=='X');
 #endif
@@ -45,6 +52,9 @@ void run(std::istream& in){
  int radarCurrentId=0,radarAlternateId=0,radarPattern=0,radarMutation=0;std::uint32_t radarMask=0;
  need(bool(in>>radarCurrentId>>radarAlternateId>>radarPattern>>radarMask>>radarMutation));
  need(radarCurrentId>=-1&&radarCurrentId<=2&&radarAlternateId>=-1&&radarAlternateId<=2&&radarPattern>=0&&radarPattern<=3&&radarMutation>=0&&radarMutation<=15);
+#endif
+#ifdef RA2_SCHEME_RESOLVER
+ int resolverPattern=0,resolverAt=0,resolverMask=0;need(bool(in>>resolverPattern>>resolverAt>>resolverMask));need(resolverPattern>=0&&resolverPattern<=1&&resolverAt>=0&&resolverAt<3&&resolverMask>=0&&resolverMask<64);need((resolverAt==0||!(resolverMask&1))&&(resolverAt!=0||!(resolverMask&8)));
 #endif
  std::string tail;need(!(in>>tail));
  need(f[0]>=0&&f[0]<=1&&f[3]>=-1&&f[3]<=4&&f[4]>=0&&f[4]<=255&&f[5]>=0&&f[5]<=1&&f[6]>=0&&f[6]<=2&&f[7]>=0&&f[7]<=9&&f[8]>=0&&f[8]<=511&&f[9]>=0&&f[9]<=4&&f[10]>=-1&&f[10]<=4&&f[11]>=0&&f[11]<=255&&f[12]>=0&&f[12]<=7&&f[13]>=0&&f[13]<=2);
@@ -111,6 +121,13 @@ void run(std::istream& in){
  RadarColorWorld radar{radarCurrent,[&](const void* p)->RadarColorActor{auto& a=actors[aid(p)];return {a.kind,a.byte170,[&a]{return a.owner;},[&a]{return a.alternate;}};},[&](const void* p)->RadarColorHouse{const auto id=hid(p);need(id>=0);return {houses[id].index30,houses[id].allies};},[&](const void* p,const void* owner,const void* current,bool result){const auto id=aid(p);std::cout<<"J "<<id<<' '<<hid(owner)<<' '<<hid(current)<<' '<<result<<' ';if(radarChanged||!radarMutation)return;radarChanged=true;if(radarMutation&1)actors[id].owner=&houses[2];if(radarMutation&2)radarCurrent=&houses[2];if(radarMutation&4)actors[id].alternate=&houses[2];if(radarMutation&8){houses[2].index30=-1;houses[0].allies^=0xffffffff;}}};
  ActorRadarColorProbes radarProbes{[&](const void* p,std::uint8_t result){ccs=0;std::cout<<"A "<<aid(p)<<' '<<unsigned(result)<<' ';mutate(4);},[&](const void* p,std::uint32_t argument,const void* result){++ccs;std::cout<<"O "<<aid(p)<<' '<<argument<<' '<<hid(result)<<' ';mutate(ccs%2?5:6);}};
  ActorRadarColorBinding radarBinding(marks,radar,radarProbes);
+#ifdef RA2_SCHEME_RESOLVER
+ std::array<std::string_view,3> schemeNames={"LightGrey",resolverPattern?"Other":"LightGrey","LightGrey"};std::array<std::int32_t,3> schemeCategories={0,1,1};std::int32_t schemeCount=3;std::uint32_t schemeLocale=0;bool resolverChanged=false;
+ auto colorId=[&](const SurfaceMarkScheme* p){for(int i=0;i<3;++i)if(p==&colors[i])return i;throw std::invalid_argument("Foreign resolved scheme");};
+ auto resolverMutate=[&](int stage,std::uint32_t at){const auto bits=stage==1?(resolverMask&7):((resolverMask>>3)&7);if(resolverChanged||!bits||at!=std::uint32_t(resolverAt))return;resolverChanged=true;if(bits&1)registry=registries[1];if(bits&2)schemeCategories[1]=-1;if(bits&4)schemeNames[1]="Other";};
+ SchemeResolverWorld schemeWorld{registry,schemeCount,schemeLocale,[&](auto p){return schemeNames[colorId(p)];},[&](auto p){return schemeCategories[colorId(p)];},[&](auto at,auto p,int cmp){std::cout<<"T "<<at<<' '<<colorId(p)<<' '<<cmp<<' ';resolverMutate(1,at);},[&](auto at,auto p,auto category){std::cout<<"U "<<at<<' '<<colorId(p)<<' '<<category<<' ';resolverMutate(2,at);}};
+ std::function<void(const SurfaceMarkScheme*)> resolved=[&](auto p){std::cout<<"K "<<colorId(p)<<' ';mutate(7);};SchemeResolverBinding resolverBinding(marks,schemeWorld,"LightGrey",resolved);
+#endif
 #endif
 #endif
 #endif
@@ -133,6 +150,9 @@ void run(std::istream& in){
 #endif
 #ifdef RA2_STOCK_RADAR_COLORS
  std::cout<<"Y "<<hid(radarCurrent)<<' '<<radarChanged<<' ';for(auto& a:actors)std::cout<<(a.kind==RadarColorActorKind::building)<<' '<<unsigned(a.byte170)<<' '<<hid(a.alternate)<<' ';for(auto& h:houses)std::cout<<h.index30<<' '<<h.allies<<' ';
+#endif
+#ifdef RA2_SCHEME_RESOLVER
+ std::cout<<"Q "<<schemeCount<<' '<<resolverChanged<<' ';for(auto name:schemeNames)std::cout<<(name=="LightGrey")<<' ';for(auto category:schemeCategories)std::cout<<category<<' ';
 #endif
  std::cout<<'\n';
 }

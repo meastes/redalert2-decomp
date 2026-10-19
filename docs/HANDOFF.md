@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Scheme resolver below complete stock refresh — 2026-10-19 UTC
+
+Actual663D30 and reused locale-zero781F20 now join the single stock actor/copy/
+mark/pixel refresh on the same borrowed registry/scheme/palette owners. Preserve
+post-comparison registry reload, late category/count, saved-registry return/next
+iteration and null/nonpositive-count behavior. Binding makes no queries and restores
+on faults. Read [SCHEME_RESOLVER_1006.md](SCHEME_RESOLVER_1006.md).
+
+All2,352 isolated and1,454 composed sequences match, including919 complete
+parents,2,739 actual resolver calls and7,016 pixel writes. Forty-two Python checks,
+ten focused CTests/profile and30 guarded replays pass. Original1.398s/57.798s,
+native.037s/.100s; final configs2.632s/9.618s, builds9.243s/10.895s. Other costs
+private; task/repair wall and failed preflightA1 elapsed unavailable. JoinedA1
+preflight/fresh proof rejected an invalid authored scheme fixture; valid-registry
+constraints and names corrected, preflight/freshA2 pass. Failure retained; no native
+algorithm repair, acceptedA1 comparison or substituted fallback.
+Receipt: `private/boot-camp-20261019/scheme-resolver-receipt-a1.json`.
+App/owner hashes retain earlier106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next nonzero632000: preliminary private inspection shows632000..63249C ret4
+and existing floor/discovery/House children plus surface virtuals. Reuse recovered
+children after checking caller contexts; inspection is not a proof. Stock surface
+startup/association, coverage/redraw/power, production/warm/scan and diplomacy/
+action37 remain open. Ordinary SDL Objective1 and both games remain incomplete;
+goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Stock actor radar colors below complete refresh — 2026-10-19 UTC
 
 Actual shared41B410 C0, Infantry509270/Building41B2E0 CC and reused4E5540
