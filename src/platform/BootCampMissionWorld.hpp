@@ -57,6 +57,7 @@ public:
         std::uint8_t flag76=0,enabled32d=1,onMap7d=1;
         std::int16_t cell454=0,cell456=0; // Supplied unused stock Building fields.
         std::int32_t frameE0=0,stage42c=0,frame4ec=0,frame4f0=0; // Supplied drawing startup.
+        std::uint8_t image5b4=0; // Supplied startup; recovered image68 selector reads it.
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         std::int32_t radarTimerStart13c=-1,radarTimerRemaining144=0; // Supplied startup.
@@ -84,6 +85,9 @@ public:
     void drawStructureOrdinary(int actorKey,PixelPoint&,PixelRect&,const double& threshold1368,const double& threshold1370,const BuildingOrdinaryServices&);
     // Explicit unscheduled composition. Names/flags/theater/rules are supplied
     // startup; existing read-only AssetStore/SHP decoding and host heap services.
+    const void* structureImageFromAssets(int actorKey,const AssetStore&,const std::int32_t& theater,double rulesTiming);
+    void drawStructureOrdinaryFromAssets(int actorKey,PixelPoint&,PixelRect&,const double& threshold1368,
+        const double& threshold1370,const AssetStore&,const std::int32_t& theater,double rulesTiming,BuildingOrdinaryServices);
     PixelRect structureTypeImageBoundsFromAssets(int actorKey,const AssetStore&,
         const std::int32_t& theater,double rulesTiming);
     const std::uint8_t& structureRadarTypeFlag(const void* type)const;

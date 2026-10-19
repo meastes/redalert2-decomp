@@ -2275,6 +2275,42 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual Building frame selector: shared image sequence/Type/mission/health and override priority, unordered damage/wrapping, warm clone PASS (startup supplied; drawing unscheduled)\n";
     }
     {
+        // Actual image68 selects and demand-loads on cold existing Type owners.
+        {
+            auto cold=world.clone();auto& mission=cold->missionWorld();int theater=0;
+            for(int key:{1019675,1019676}){
+                auto actor=mission.structureSight(key);auto& image=mission.structureTypeImageState(key);
+                image.demand13e0=1;image.primary13eb=key==1019675?"ctarmy04.shp":"ctarmy01.shp";
+                image.demand13e1=1;image.secondaryBf4=key==1019675?"ctarmy04":"ctarmy01";
+                actor.fields.stage42c=0;actor.fields.image5b4=255;
+                const auto* secondary=mission.structureImageFromAssets(key,assets.store,theater,.6);
+                require(secondary&&!image.primaryA4&&mission.structureSightType(key).imageBacking.size()==1&&image.countC90>0,
+                    "Zero stage must short-circuit flag and demand-load only the actual secondary Type image");
+                actor.fields.stage42c=-1;actor.fields.image5b4=128;
+                const auto* primary=mission.structureImageFromAssets(key,assets.store,theater,.6);
+                require(primary&&primary==image.primaryA4&&primary!=secondary&&mission.structureSightType(key).imageBacking.size()==2,
+                    "Raw nonzero stage/flag must demand-load the same owner's primary image");
+                actor.fields.image5b4=0;
+                require(mission.structureImageFromAssets(key,assets.store,theater,.6)==secondary&&mission.structureSightType(key).imageBacking.size()==2,
+                    "Zero flag must select the resident secondary without duplicate host allocation");
+            }
+            auto warm=cold->clone();const auto* retained=mission.structureSightType(1019675).imageBounds.secondaryB98;cold.reset();
+            require(warm->missionWorld().structureImageFromAssets(1019675,assets.store,theater,.6)==retained,
+                "Selection must rebind clone owners and retain actual immutable backing after source destruction");
+            auto& cloned=warm->missionWorld();
+            auto& expiration=const_cast<BootCampBuildingExpirationState&>(cloned.structureExpirationState(1019675));
+            const auto* savedType=expiration.type418;expiration.type418=cloned.structureExpirationState(1019676).type418;
+            require(cloned.structureImageFromAssets(1019675,assets.store,theater,.6)==cloned.structureSightType(1019676).imageBounds.secondaryB98,
+                "Selection must resolve the live actor Type association rather than a cached original Type");
+            expiration.type418=nullptr;bool refused=false;
+            try{(void)cloned.structureImageFromAssets(1019675,assets.store,theater,.6);}catch(const std::invalid_argument&){refused=true;}
+            require(refused,"Foreign actual image Type must refuse");expiration.type418=savedType;
+            auto missing=world.clone();auto& im=missing->missionWorld().structureTypeImageState(1019675);
+            im.demand13e1=1;im.secondaryBf4="ZZNOTPRESENT";
+            require(!missing->missionWorld().structureImageFromAssets(1019675,assets.store,theater,.6)&&
+                    missing->missionWorld().structureSightType(1019675).imageBacking.empty(),
+                "Missing actual first/fallback image must return null without creating backing");
+        }
         const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
         double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;
         for(int key:{1019675,1019676}){
@@ -2312,7 +2348,9 @@ int main(int argc,char** argv){try{
                 return frame.buildingBounds(raw,cache,[&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});},
                 [&,mission,s](int key,PixelRect clip,int force,int special)mutable{
                     auto entered=s;entered.bounds124=[&,mission,key]{auto a=mission->structureSight(key);return frame.buildingBounds(a.position,a.fields.renderBounds,
-                        [&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});};entered.ordinary10c=[&,mission,key](PixelPoint& p,PixelRect& r){mission->drawStructureOrdinary(key,p,r,threshold,alternate,services(owner,key));};
+                        [&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});};entered.ordinary10c=[&,mission,key](PixelPoint& p,PixelRect& r){
+                        auto children=services(owner,key);children.image68={};children.imageCount={};
+                        mission->drawStructureOrdinaryFromAssets(key,p,r,threshold,alternate,assets.store,theater,.6,std::move(children));};
                     PixelRect viewport{0,0,1024,720};require(mission->drawStructureIfVisible(key,clip,viewport,force,special,entered),"Actual ordinary visibility composition must enter");
                 });};
         frame.center(trial->missionWorld().structureSight(1019675).position);
@@ -2328,6 +2366,9 @@ int main(int argc,char** argv){try{
         auto missing=services(*trial,1019675);missing.draw6d1510={};bool refused=false;
         try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,missing);}catch(const std::invalid_argument&){refused=true;}
         require(refused,"Entered missing pixel child must refuse");
+        auto assetCompeting=services(*trial,1019675);refused=false;
+        try{trial->missionWorld().drawStructureOrdinaryFromAssets(1019675,p,clip,threshold,alternate,assets.store,theater,.6,assetCompeting);}catch(const std::invalid_argument&){refused=true;}
+        require(refused,"Actual asset ordinary composition must reject competing image callbacks");
         auto competing=services(*trial,1019675);competing.height1b8=[]{return 123;};refused=false;
         try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,competing);}catch(const std::invalid_argument&){refused=true;}
         require(refused,"Competing ordinary height owner must refuse");
@@ -2346,7 +2387,7 @@ int main(int argc,char** argv){try{
         scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
-        std::cout<<"Actual Building ordinary parent: static/visibility -> existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (image/Cell/final pixel children supplied; unscheduled)\n";
+        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 and existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (Cell/final pixel children supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

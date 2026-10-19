@@ -2,6 +2,7 @@
 #include "platform/BootCampMissionWorld.hpp"
 #include "assets/Archive.hpp"
 #include "render/BuildingFrameRedraw.hpp"
+#include "render/BuildingImageSelection.hpp"
 #include "platform/MissionMessagePresentation.hpp"
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
@@ -27,6 +28,34 @@
 
 namespace ra2 {
 namespace {
+// Synchronous host adapter shared by demand selection and Type bounds. It owns
+// no extra image cache: immutable backing stays on the existing Type owner.
+struct BuildingAssetImages {
+    BootCampBuildingExpirationType& type;
+    const AssetStore& assets;
+    double rulesTiming;
+    std::array<std::string,2> files;
+    BuildingImageServices io;
+    ShpBoundsView resolve(const void* p)const{
+        if(!p)return {};
+        for(const auto& backing:type.imageBacking)if(backing.get()==p)return shpBoundsView(*backing);
+        throw std::invalid_argument("Unowned Building SHP identity");
+    }
+    BuildingAssetImages(BootCampBuildingExpirationType& t,const AssetStore& a,double timing):type(t),assets(a),rulesTiming(timing){
+        io.construct=[this](int slot,const std::string& name){files.at(slot)=name;};
+        io.cache=[](int,int){}; // Supplied host policy, not original File code.
+        io.load=[this](int slot)->const void*{
+            auto bytes=assets.find(files.at(slot));if(!bytes)return nullptr;
+            auto image=std::make_shared<const ShpImage>(readShp(*bytes));const auto* p=image.get();
+            type.imageBacking.push_back(std::move(image));return p;
+        };
+        io.finish=[this](int slot,int phase){if(phase==2)files.at(slot).clear();};
+        io.frameCount=[this](const void* p){return resolve(p).count();};
+        io.timing1178=[this]{return rulesTiming;};
+    }
+    BuildingAssetImages(const BuildingAssetImages&)=delete;
+    BuildingAssetImages& operator=(const BuildingAssetImages&)=delete;
+};
 constexpr const char* ObjectiveTag="043bd15c";
 constexpr const char* ObjectiveTrigger="043b011c";
 constexpr std::array<const char*,4> ControlledTriggers{"0922d5dc","0922d40c","08fabe0c","09ca94ac"};
@@ -209,6 +238,10 @@ struct BootCampMissionWorld::Impl {
     }
     MissionExpirationPointerView residentNext(StructureOwner& a){
         return {[this,&a]{return residentIdentity(a.resident.next);},[this,&a](const void* p){a.resident.next=residentId(p);}};
+    }
+    BootCampBuildingExpirationType& buildingType(const void* p){
+        for(auto& [name,type]:buildingTypes)if(type.get()==p)return *type;
+        throw std::invalid_argument("Foreign BuildingType identity");
     }
     const BootCampBuildingExpirationType& buildingType(const void* p)const{
         for(const auto& [name,t]:buildingTypes)if(p==t.get())return *t;
@@ -691,29 +724,40 @@ void BootCampMissionWorld::drawStructureOrdinary(int key,PixelPoint& point,Pixel
     s.height1b8=[&]{return a.resident.position88.z;};
     drawBuildingOrdinary(point,clip,s);
 }
+const void* BootCampMissionWorld::structureImageFromAssets(int key,const AssetStore& assets,
+        const std::int32_t& theater,double rulesTiming){
+    auto& a=*impl_->structures.at(key);
+    return buildingImageSelection({[&]{return a.sight.stage42c;},[&]{return a.sight.image5b4;},[&]{
+        auto& type=impl_->buildingType(a.expiration.state.type418);
+        return BuildingImageSelectionType{[&type,&assets,rulesTiming]{
+            BuildingAssetImages loader(type,assets,rulesTiming);return ensureBuildingPrimaryImage(type.images,loader.io);
+        },[&type,&assets,&theater,rulesTiming]{
+            BuildingAssetImages loader(type,assets,rulesTiming);return ensureBuildingSecondaryImage(type.images,type.imageBounds,theater,loader.io);
+        }};
+    }});
+}
+void BootCampMissionWorld::drawStructureOrdinaryFromAssets(int key,PixelPoint& point,PixelRect& clip,
+        const double& threshold,const double& alternate,const AssetStore& assets,
+        const std::int32_t& theater,double rulesTiming,BuildingOrdinaryServices children){
+    if(children.image68||children.imageCount)throw std::invalid_argument("Building ordinary competing asset image service");
+    children.image68=[&]{return structureImageFromAssets(key,assets,theater,rulesTiming);};
+    children.imageCount=[&](const void* image){
+        // The saved image can precede a late Type change. Read its header by
+        // identity, without inventing another actor-Type query here.
+        for(const auto& [name,type]:impl_->buildingTypes)
+            for(const auto& backing:type->imageBacking)if(backing.get()==image)return shpBoundsView(*backing).count();
+        throw std::invalid_argument("Unowned Building ordinary image count");
+    };
+    drawStructureOrdinary(key,point,clip,threshold,alternate,children);
+}
 PixelRect BootCampMissionWorld::structureTypeImageBoundsFromAssets(int key,const AssetStore& assets,
         const std::int32_t& theater,double rulesTiming){
     const auto* identity=impl_->structures.at(key)->expiration.state.type418;
     BootCampBuildingExpirationType* type=nullptr;
     for(auto& [name,candidate]:impl_->buildingTypes)if(candidate.get()==identity)type=candidate.get();
     if(!type)throw std::invalid_argument("Foreign BuildingType image owner");
-    auto resolve=[&](const void* p)->ShpBoundsView{
-        if(!p)return {};
-        for(const auto& backing:type->imageBacking)if(backing.get()==p)return shpBoundsView(*backing);
-        throw std::invalid_argument("Unowned Building SHP identity");
-    };
-    std::array<std::string,2> files;
-    BuildingImageServices io;
-    io.construct=[&](int slot,const std::string& name){files.at(slot)=name;};
-    io.cache=[](int,int){}; // Explicit host cache override; not original File code.
-    io.load=[&](int slot)->const void*{
-        auto bytes=assets.find(files.at(slot));if(!bytes)return nullptr;
-        auto image=std::make_shared<const ShpImage>(readShp(*bytes));const auto* p=image.get();
-        type->imageBacking.push_back(std::move(image));return p;
-    };
-    io.finish=[&](int slot,int phase){if(phase==2)files.at(slot).clear();};
-    io.frameCount=[&](const void* p){return resolve(p).count();};
-    io.timing1178=[&]{return rulesTiming;};
+    BuildingAssetImages loader(*type,assets,rulesTiming);auto& io=loader.io;
+    auto resolve=[&](const void* p){return loader.resolve(p);};
     BuildingTypeBoundsServices bounds;
     bounds.primary9c=[&]{return resolve(ensureBuildingPrimaryImage(type->images,io));};
     bounds.secondaryC0=[&]{return resolve(ensureBuildingSecondaryImage(type->images,type->imageBounds,theater,io));};

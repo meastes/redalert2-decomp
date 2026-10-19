@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Actual Building image selection](BUILDING_IMAGE_SELECTION_1006.md) joins
+complete44C5A0 to existing demand getters on the same Structure/Type/image owners.
+639 original sequences verify tail dispatch and short-circuit reads. Explicit
+static/visibility/ordinary composition now uses actual asset selection; host I/O/
+startup and final pixels remain supplied/open. No production frame/sight/arrival
+or Objective1 schedule is enabled;212/211 current-native CTests and SDL pass.
+
+
 [Complete ordinary Building drawing](BUILDING_ORDINARY_DRAW_1006.md) recovers
 43A5E0 with actual packed-Cell/planar/height/FTOL children against932 original
 sequences. Static/visibility/ordinary parents compose on existing owners, retaining
