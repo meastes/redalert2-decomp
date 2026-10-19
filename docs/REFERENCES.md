@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) uses independently
+inspected/executed exact-base caller/getters/reveal/numeric children. Static table
+alias is base-derived, not a YR assumption. No public/recomp source/dependency or
+runtime executable-read expansion was added.
+
 [Scenario waypoint](SCENARIO_WAYPOINT_1006.md) follows exact-base663180 and its
 independently recovered6B0670 caller. No public/YR/recomp source, dependency or
 runtime executable read was added; native scenario storage is explicit host glue.

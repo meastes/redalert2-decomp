@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) matches96 original
+sequences through both reveal passes and numeric children. Exact8324E0+138/global
+832618 alias corrected a failed fixture. Shared flag/fallback traces match; final
+visibility/discovery children remain supplied. Prior48 replays/SDL baseline pass.
+
 [Scenario waypoint](SCENARIO_WAYPOINT_1006.md) matches40 complete original getters
 including partial aliases and1,334 caller roots with the actual getter. New/prior
 families retain replays and29 older binaries are unchanged. Scenario startup,

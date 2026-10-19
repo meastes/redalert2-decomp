@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Actual waypoint/map/reveal-area composition — 2026-10-19 UTC
+
+Separate complete6B0670 now joins actual663180/548070/54A110 and numeric children
+on shared Cells/fallback. All96 original sequences match. Fixed map8324E0+138
+aliases global832618: preserve one table. A1's separated-table fixture failed;
+A2 corrects and guards the alias. Read [MISSION_WAYPOINT_AREA_1006.md](MISSION_WAYPOINT_AREA_1006.md).
+Final visibility children/startup associations remain supplied; production
+reveal child still records. No live terrain reveal/objective claim.
+
+Both builds/final target rebuilds,133 normal/132 sanitizer CTests,1,422 Python
+tests and both private-data owner checks pass. New96 and prior48 area cases pass
+normal/sanitizer/uncached replays, zero misses. Scoped inventory retains28 unchanged
+and seven new/rebuilt records. Rebuilt actual106-tick SDL baseline passes; arrival
+image inspected. Live objectives remain disabled; injected-clone text is diagnostic.
+Private receipt: `private/boot-camp-20261018/waypoint-area-receipt-a2.json`.
+Next actual visibility/change/mask/discovery effects on the same owners, then
+production action17/warm isolation and remaining ordinary objective gates.
+Both games incomplete; goal active. No workers/Windows actions/runtime-read expansion.
+
 ## Actual waypoint getter joins reveal caller — 2026-10-19 UTC
 
 Complete663180 now joins complete6B0670 in a separate unwired proof. All1,374
