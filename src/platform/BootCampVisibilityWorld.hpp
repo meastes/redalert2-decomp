@@ -86,6 +86,7 @@ public:
         const std::int32_t& originY,const std::function<void()>&);
     const CellRedrawQueue& redrawQueue()const{return redrawQueue_;}
     TerrainCellPoint redrawCellPoint(int id)const{return identity(id).point;}
+    Coord redrawCellCenter(int id); // Same actual Cell/floor owner as redraw production.
     // Object Mark and Cell redraw share one actual Tactical+D7D owner.
     void requestMapRedraw();
     std::uint32_t scenarioFlags() const; // Live first dword of the existing scenario owner.

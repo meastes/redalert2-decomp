@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
+#include "render/FrameRegionPreparation.hpp"
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
@@ -127,6 +128,19 @@ void Renderer::requestBuildingDraws(const CellRedrawQueue& cells,const std::func
     s.dirtyAt=[this](int i){return frameDirtyRegions_.slots.at(std::size_t(i)).bounds;};
     s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};s.scan6a9f60=scan;
     requestBuildingRedraw(tacticalViewport_.originX,tacticalViewport_.originY,viewport,first,second,full,s);
+}
+void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
+        std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
+        const std::function<void(const PixelRect&)>& depth,const std::function<bool()>& present,
+        const std::function<void(int,PixelPoint,const PixelRect&)>& terrain){
+    const auto view=cellRedrawView();const PixelRect viewport{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
+    FrameRegionServices s;s.dirtyCount=[this]{return frameDirtyRegions_.count;};
+    s.setDirtyCount=[this](int n){frameDirtyRegions_.count=n;};
+    s.dirtyBacking=[this]{return std::span<DirtyRegion>(frameDirtyRegions_.slots);};
+    s.cellCount=[&]{return cells.countE0;};s.cellAt=[&](int i){return cells.cells.at(std::size_t(i));};
+    s.center475d60=center;s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};
+    s.depth7761c0=depth;s.terrainPresent=present;s.terrain4754b0=terrain;
+    ra2::prepareFrameRegions(tacticalViewport_.originX,tacticalViewport_.originY,viewport,full,dx,dy,clip,s);
 }
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{

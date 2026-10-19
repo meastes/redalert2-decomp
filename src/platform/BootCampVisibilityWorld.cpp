@@ -112,6 +112,11 @@ const CellVisibilityState& BootCampVisibilityWorld::identity(int id)const{
 const CellVisibilityState& BootCampVisibilityWorld::at(TerrainCellPoint point)const{
     const int index=slot(point);if(index<0||index>=int(table_.size())||!table_[std::size_t(index)])throw std::invalid_argument("Missing actual visibility Cell");return *table_[std::size_t(index)];
 }
+Coord BootCampVisibilityWorld::redrawCellCenter(int id){
+    (void)identity(id); // Refuse foreign identities before touching map backing.
+    const auto& input=id==-1?map_.fallback.input:map_.cells.at(std::size_t(id)).attributes.input;
+    return mapCellCenterHeight(map_.floor,map_.levelHeight,input);
+}
 void BootCampVisibilityWorld::redrawCell(int id){
     ++state_.redraws;state_.lastCell=id;
     if(redrawEffect_)redrawEffect_(id); // Otherwise retain the explicit supplied recorder boundary.

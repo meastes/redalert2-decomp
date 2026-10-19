@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Frame region preparation](FRAME_REGION_PREPARATION_1006.md) now recovers complete
+6A33F0 on the actual Renderer regions/Boot Camp Cell queue.403 original sequences
+verify local clipping, reverse live removal and late Cell traversal; the native
+owner seam reaches the retained Building pixel path.3,974 original hits/zero misses
+per build,217/216 CTests and SDL pass. Depth7761C0/terrain4754B0 effects and complete
+entered6A45A0 remain open. No production frame/sight/arrival/Objective1 scheduling
+or isolated queue-reset tail; only Apple Silicon macOS tested, both games incomplete.
+
 [Building redraw requests](BUILDING_REDRAW_REQUESTS_1006.md) now recover complete
 6A4100 with live Cell count and saved reverse dirty count/live backing.383 original
 calls plus the actual Cell/region -> Building/Techno/depth-pixel composition pass;

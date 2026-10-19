@@ -2557,8 +2557,39 @@ int main(int argc,char** argv){try{
                 ++cellRequests;require(requestClone->visibilityWorld().redrawCellPoint(id)==warm->visibilityWorld().redrawCellPoint(id),"Cloned request Cell values differ");
                 return requestClone->visibilityWorld().redrawCellPoint(id);},{},{},256,[](auto,const auto&,const auto&){});
             require(cellRequests==queued.countE0,"Low-byte-zero request must still traverse the actual cloned Cell queue");
+            int centers=0,terrainCalls=0,depthRequests=0;
+            const auto center=[&](int id){++centers;return warm->visibilityWorld().redrawCellCenter(id);};
+            const auto cloneCenter=requestClone->visibilityWorld().redrawCellCenter(requestClone->visibilityWorld().redrawQueue().cells[0]);
+            require(cloneCenter==warm->visibilityWorld().redrawCellCenter(queued.cells[0]),"Cloned center query must resolve its own actual Cell/floor owner");
+            bool foreignCenter=false;try{(void)warm->visibilityWorld().redrawCellCenter(INT32_MAX);}catch(const std::invalid_argument&){foreignCenter=true;}
+            require(foreignCenter,"Frame center must refuse a foreign Cell identity");
+            const auto depth=[&](const PixelRect& r){++depthRequests;require(r.width>0&&r.height>0,"Only positive regions may request depth refresh");};
+            const auto terrain=[&](int id,PixelPoint point,const PixelRect& clip){
+                ++terrainCalls;(void)warm->visibilityWorld().redrawCellPoint(id);(void)point;
+                require(&clip==&logical,"Frame Cell draw must retain caller clip identity");};
+            frame.prepareFrameRegions(warm->visibilityWorld().redrawQueue(),center,1,0,0,logical,depth,[]{return true;},terrain);
+            require(centers==0&&terrainCalls==0&&depthRequests==0&&frame.frameDirtyRegions().count==regions.count,
+                "Full-byte frame preparation must skip regions and Cells without resetting either queue");
+            frame.prepareFrameRegions(warm->visibilityWorld().redrawQueue(),center,256,0,0,logical,depth,[]{return true;},terrain);
+            require(centers==queued.countE0&&terrainCalls==queued.countE0&&depthRequests>0&&depthRequests==frame.frameDirtyRegions().count,
+                "Actual region preparation must clip the same dirty owner and visit actual queued Cells");
+            const auto& prepared=frame.frameDirtyRegions();
+            for(int i=0;i<prepared.count;++i){const auto r=prepared.slots.at(std::size_t(i)).bounds;
+                require(r.x>=0&&r.y>=0&&r.width>0&&r.height>0&&r.x+r.width<=logical.width&&r.y+r.height<=logical.height,
+                    "Actual prepared regions must be viewport-local intersections");}
+            const auto writesBefore=actualDepthPixels;frame.drawMap();
+            frame.requestBuildingDraws(warm->visibilityWorld().redrawQueue(),[&](int id){return warm->visibilityWorld().redrawCellPoint(id);},{},{},0,
+                [&](std::uint8_t force,const PixelRect& r,const PixelRect& c){scanStaticBuildings(r,c,force,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));});
+            require(actualDepthPixels>writesBefore,"Prepared shared region owner must feed the existing visible Building draw chain");
+            const auto tail=frame.frameDirtyRegions().slots.back();
+            frame.prepareFrameRegions(warm->visibilityWorld().redrawQueue(),center,0,logical.width+65536,0,logical,depth,[]{return false;},{});
+            const auto last=frame.frameDirtyRegions().slots.back();
+            require(frame.frameDirtyRegions().count==0&&tail.bounds.x==last.bounds.x&&tail.bounds.y==last.bounds.y&&tail.bounds.width==last.bounds.width&&tail.bounds.height==last.bounds.height&&tail.flag==last.flag&&
+                    warm->visibilityWorld().redrawQueue().countE0==queued.countE0&&warm->visibilityWorld().redrawQueue().cells==queued.cells&&snapshot(world)==before,
+                "Frame preparation must remove offscreen regions through count/shift policy, retain capacity tails and preserve actual Cells/source");
+
         }
-        std::cout<<"Actual Building requests: shared Cell/dirty queues -> static/visibility/ordinary -> Techno -> selected converter/depth pixels, retained queues and warm binding PASS (startup/invocation supplied; unscheduled)\n";
+        std::cout<<"Actual Building requests/region preparation: shared Cell/dirty queues -> static/visibility/ordinary -> Techno -> selected converter/depth pixels, retained queues and warm binding PASS (startup/invocation supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();
