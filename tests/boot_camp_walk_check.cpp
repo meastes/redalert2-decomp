@@ -45,6 +45,88 @@ std::string snapshot(const BootCampWalkWorld& world){
     }
     return out.str();
 }
+// Compare every public mission value; timer records deliberately remain plain
+// recovered structs without ownership-adapter operators in the simulation core.
+bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMissionWorld::State& b){
+    if(std::tie(
+           a.tagInstances,a.deferred,a.triggerDestroyed,a.tagFreed,a.triggerFreed,
+           a.taggedStructures,a.registryCounts,a.controlledEnabled,a.controlledPadding,a.textRequests,
+           a.textKey,a.textColorSelector,a.suppliedTextColor,a.textStyle,a.textDuration,
+           a.allyCalls,a.allyValue,a.allyFrom,a.allyTo,a.allyAnnounce,
+           a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
+           a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
+           a.soundController,a.createTeamRequests,a.createTeamId,a.createTeamArgument,a.teamCreationDepth,
+           a.createTeamDepthAtCall,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
+           a.revealHouse,a.revealObject,a.revealTrigger,a.revealPackedCell)!=
+       std::tie(
+           b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
+           b.taggedStructures,b.registryCounts,b.controlledEnabled,b.controlledPadding,b.textRequests,
+           b.textKey,b.textColorSelector,b.suppliedTextColor,b.textStyle,b.textDuration,
+           b.allyCalls,b.allyValue,b.allyFrom,b.allyTo,b.allyAnnounce,
+           b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
+           b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
+           b.soundController,b.createTeamRequests,b.createTeamId,b.createTeamArgument,b.teamCreationDepth,
+           b.createTeamDepthAtCall,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
+           b.revealHouse,b.revealObject,b.revealTrigger,b.revealPackedCell))return false;
+    for(std::size_t i=0;i<a.controlledTimers.size();++i)
+        if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
+    return true;
+}
+void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules){
+    int sourceFrame=17,cloneFrame=321;
+    auto live=[&]{
+        const Ini localSource=source,localRules=rules;
+        return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame);
+    }(); // Cloning must not depend on constructor-only Ini argument lifetimes.
+    auto resident=live->structureResident(1019675);
+    resident.position88={1234,5678,9};resident.next=1019676;resident.width=3;resident.height=2;
+    const auto savedResident=live->structureResidentState(1019675);
+    auto initial=live->clone(cloneFrame);
+    require(sameMissionState(initial->state(),live->state()),"Initial mission clone must preserve every public value");
+    require(initial->structureResidentState(1019675)==savedResident&&
+            initial->structureResident(1019675).identity!=resident.identity,
+            "Clone must preserve resident values with independent stable identities");
+    for(const auto& [id,h]:live->houses())require(&h!=&initial->house(id),"Clone must own independent Houses");
+    const auto liveBefore=live->state();
+    require(initial->discoverStructure(1019675),"Initial clone must execute discovery on its own Tag/action graph");
+    const auto queued=initial->state();
+    require(queued.textRequests==1&&queued.deferred==2&&queued.taggedStructures==0&&
+            queued.controlledTimers[1].start==cloneFrame&&queued.controlledTimers[3].start==cloneFrame,
+            "Cloned callbacks must use the clone's frame and mission owners");
+    require(sameMissionState(live->state(),liveBefore)&&live->structureResidentState(1019675)==savedResident,
+            "Clone discovery must not mutate source mission or residents");
+    for(const auto& [id,h]:live->houses())require(!h.discovered13c&&h.buildingType1b4==-1,
+            "Clone discovery must not write source Houses");
+    auto pending=initial->clone(sourceFrame);
+    require(sameMissionState(pending->state(),queued),"Warm clone must retain queued cleanup/action/timer values");
+    for(const auto& [id,h]:initial->houses()){
+        const auto& other=pending->house(id);
+        require(std::tie(h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669,h.buildingType1b4,h.building18d,h.building144)==
+                std::tie(other.human134,other.control135,other.discovered13c,other.field13d,other.field5668,other.field5669,other.buildingType1b4,other.building18d,other.building144),
+                "Warm clone must preserve all discovery House fields");
+    }
+    initial.reset(); // A stale callback, recipient or deferred pointer now fails under ASan.
+    pending->drainDeferred();
+    const auto drained=pending->state();
+    require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
+            drained.registryCounts==std::array<std::int32_t,4>{4,4,4,0},
+            "Warm clone cleanup must use remapped deferred/expiration/registry identities");
+    require(sameMissionState(live->state(),liveBefore),"Clone cleanup must not drain the source");
+    auto cleaned=pending->clone(cloneFrame);pending.reset();
+    require(sameMissionState(cleaned->state(),drained),"After-cleanup clone must retain full warm state");
+    cleaned->drainDeferred();
+    require(!cleaned->discoverStructure(1019675)&&sameMissionState(cleaned->state(),drained),
+            "After-cleanup clone must preserve discovery and avoid duplicate actions");
+    // Exercise the second Building and fresh callbacks after destroying source.
+    auto survivor=live->clone(cloneFrame);live.reset();
+    require(survivor->discoverStructure(1019676),"Clone must survive destruction of source owners");
+    survivor->drainDeferred();
+    require(survivor->state().tagFreed&&survivor->state().revealObject==1019676,
+            "Second Building must retain the clone's active identity and cleanup recipients");
+    survivor->structureResident(1019675).next=-1;
+    require(cleaned->structureResidentState(1019675)==savedResident,"Resident clone mutation must remain isolated");
+    std::cout<<"Warm mission clones: initial/queued/drained, independent frame/Houses/residents, source-destruction continuation PASS\n";
+}
 void finish(BootCampWalkWorld& world,int id){
     int ticks=0;while(world.actor(id).walk.moving34&&ticks++<512)world.step();
     require(!world.actor(id).walk.moving34&&!world.actor(id).target494,"Walk must finish and clear target within bound");
@@ -71,7 +153,7 @@ int main(int argc,char** argv){try{
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
                 "Day1 Value-only inputs must reach shared resource records");
     }
-    const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
+    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules);BootCampWalkWorld world(assets,mission,source,rules,art);
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -94,6 +176,12 @@ int main(int argc,char** argv){try{
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
+        const auto failed=trial.state();bool refusedClone=false;
+        try{(void)trial.clone(frame);}catch(const std::invalid_argument& e){
+            refusedClone=std::string(e.what()).find("in-progress")!=std::string::npos;
+        }
+        require(refusedClone&&sameMissionState(trial.state(),failed),
+                "Interrupted Tag dispatch must refuse cloning without mutating the source");
     }
     {
         BootCampWalkWorld trial(assets,mission,source,rules,art);const auto initialMission=trial.missionWorld().state();

@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Warm mission owner clone — 2026-10-18 UTC
+
+`BootCampMissionWorld::clone(frame)` now reconstructs independent callbacks/views,
+copies warm mission/House/Building state and remaps all pointer backing/tails.
+Initial, queued-deletion and drained clones continue after source destruction,
+including separate-frame timers and both Building identities. Read
+[BOOT_CAMP_MISSION_CLONE_1006.md](BOOT_CAMP_MISSION_CLONE_1006.md).
+This is a host ownership adapter; it is not new original-algorithm evidence and
+is not yet joined into the initialized-only Walk preview.
+
+Full builds, 116 normal/115 sanitizer CTests, 1,353 Python tests and both owner
+checks pass. Both rebuilt runners retain 1,850 coordinate/discovery original
+sequences with zero misses through guarded expectation replay. Actual 106-tick
+SDL baseline passes at `private/boot-camp-20261018/mission-clone-sdl-a1/`, arrival
+image inspected, objectives disabled. Private receipt:
+`mission-clone-receipt-a1.json` (local verification, not independent acceptance).
+Exact commands, source identities, costs and limitations are in the note.
+
+Next compose full warm Cells/fallback, GIs/Walk/membership, visibility and renderer
+isolation with the new mission owner. Keep initialized-preview guards until that
+composition is verified. Entered caller/effects and ordinary SDL discovery still
+precede live sight/arrival/Objective1. Both full games remain incomplete; goal
+active. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Shared resident owners and Building coordinates — 2026-10-18 UTC
 
 Visibility now borrows actual Infantry membership heads and GI/Building Next,

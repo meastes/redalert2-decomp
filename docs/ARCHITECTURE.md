@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Warm Boot Camp mission clones](BOOT_CAMP_MISSION_CLONE_1006.md) rebind all
+services/views and remap warm House/Building/Trigger/Tag/deferred ownership.
+Source-destruction continuation passes normal/sanitizer checks. This is an
+unwired host adapter, not original-algorithm evidence; full warm world/renderer
+composition and live sight/arrival remain open.
+
 [Shared resident owners and Building coordinates](BOOT_CAMP_RESIDENT_OWNERS_1006.md)
 bind visibility to actual movement heads/Next/flag14 and stable mission Building
 owners. Complete444080/type helpers/mixed closest/full568520 coordinate chains

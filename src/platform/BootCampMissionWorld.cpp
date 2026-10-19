@@ -111,6 +111,8 @@ struct StructureOwner {
 
 struct BootCampMissionWorld::Impl {
     const MissionDefinition& mission;
+    const Ini source;
+    const Ini rules;
     const std::int32_t& frame;
     const MissionTriggerDefinition& triggerDefinition;
     TagOwner tag;
@@ -176,7 +178,7 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionDeferredCleanupServices> cleanup;
     bool triggerBase=false,triggerFreed=false,tagBase=false,tagFreed=false;
 
-    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f):mission(m),frame(f),
+    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f):mission(m),source(source),rules(rules),frame(f),
         triggerDefinition(m.triggers.at(ObjectiveTrigger)),tag(m.tags.at(ObjectiveTag).persistence) {
         const auto& tagDefinition=mission.tags.at(ObjectiveTag);
         if(tagDefinition.trigger!=ObjectiveTrigger||tagDefinition.persistence!=0||triggerDefinition.id!=ObjectiveTrigger||
@@ -380,6 +382,143 @@ struct BootCampMissionWorld::Impl {
             throw std::invalid_argument("Foreign Boot Camp deferred mission record");
         };
     }
+    void copyWarmTo(Impl& out) const {
+        if(activeObject||tag.executing||discovery.tagEvent)
+            throw std::invalid_argument("Cannot clone an in-progress Boot Camp mission dispatch");
+        // Never copy a reference view or std::function. The fresh constructor
+        // has already bound each of those to out and its independent frame.
+        std::map<const void*,void*> identities;
+        const auto bind=[&](const auto* from,auto* to){
+            if(!identities.emplace(from,to).second)
+                throw std::logic_error("Duplicate Boot Camp mission clone identity");
+        };
+        const auto pointer=[&]<class T>(T* from)->T*{
+            if(!from)return nullptr;
+            const auto found=identities.find(from);
+            if(found==identities.end())throw std::invalid_argument("Foreign Boot Camp mission clone pointer");
+            return static_cast<T*>(found->second);
+        };
+        const auto bindTrigger=[&](const TriggerOwner& a,TriggerOwner& b){
+            bind(&a.country,&b.country);bind(&a.type,&b.type);
+            bind(&a.state,&b.state);bind(&a.view,&b.view);
+        };
+        bind(&tag.type,&out.tag.type);bind(&tag.view,&out.tag.view);
+        bind(&event->view,&out.event->view);bindTrigger(*trigger,*out.trigger);
+        bind(objectiveControl.get(),out.objectiveControl.get());
+        for(std::size_t i=0;i<actions.size();++i)bind(&actions[i]->view,&out.actions.at(i)->view);
+        for(std::size_t i=0;i<controlled.size();++i){
+            const auto& a=*controlled[i];auto& b=*out.controlled[i];
+            bindTrigger(*a.trigger,*b.trigger);bind(a.control.get(),b.control.get());
+            for(std::size_t j=0;j<a.events.size();++j)bind(&a.events[j]->view,&b.events.at(j)->view);
+            for(std::size_t j=0;j<a.actions.size();++j)bind(&a.actions[j]->view,&b.actions.at(j)->view);
+        }
+        for(const auto& [id,house]:discovery.houses)bind(&house,&out.discovery.houses.at(id));
+        for(const auto& [id,a]:structures){
+            auto& b=*out.structures.at(id);bind(a.get(),&b);bind(a->recipient.get(),b.recipient.get());
+        }
+        bind(&createTeamIdentity,&out.createTeamIdentity);
+        bind(&recipientIdentity,&out.recipientIdentity);bind(&pointIdentity,&out.pointIdentity);
+        bind(&fallbackIdentity,&out.fallbackIdentity);
+        for(std::size_t i=0;i<registryIdentity.size();++i)bind(&registryIdentity[i],&out.registryIdentity[i]);
+        const auto copyTrigger=[&](const TriggerOwner& a,TriggerOwner& b){
+            b.countryIndex=a.countryIndex;b.countryPointer=pointer(a.countryPointer);
+            b.eventPointer=pointer(a.eventPointer);b.actionPointer=pointer(a.actionPointer);
+            b.typePointer=pointer(a.typePointer);b.next=pointer(a.next);
+            b.destroyed=a.destroyed;b.enabled=a.enabled;b.suppress=a.suppress;
+            b.difficultyAllowed=a.difficultyAllowed;b.timer=a.timer;
+            b.timerPadding=a.timerPadding;b.occurred=a.occurred;
+        };
+        const auto copyEvent=[&](const EventOwner& a,EventOwner& b){b.kind=a.kind;b.value=a.value;b.next=pointer(a.next);};
+        copyEvent(*event,*out.event);copyTrigger(*trigger,*out.trigger);
+        for(std::size_t i=0;i<actions.size();++i)out.actions[i]->next=pointer(actions[i]->next);
+        for(std::size_t i=0;i<controlled.size();++i){
+            const auto& a=*controlled[i];auto& b=*out.controlled[i];
+            copyTrigger(*a.trigger,*b.trigger);b.timerScratch=a.timerScratch;
+            for(std::size_t j=0;j<a.events.size();++j)copyEvent(*a.events[j],*b.events[j]);
+            for(std::size_t j=0;j<a.actions.size();++j)b.actions[j]->next=pointer(a.actions[j]->next);
+        }
+        out.tag.persistence=tag.persistence;out.tag.instances=tag.instances;
+        out.tag.executing=tag.executing;out.tag.destroyed=tag.destroyed;
+        out.tag.typePointer=pointer(tag.typePointer);out.tag.first=pointer(tag.first);
+        for(const auto& [id,a]:structures){auto& b=*out.structures.at(id);
+            b.actorKey=a->actorKey;b.house=a->house;b.tag=pointer(a->tag);b.link30=pointer(a->link30);
+            b.typeIndexB90=a->typeIndexB90;b.radioCount=a->radioCount;b.radioLinks=a->radioLinks;
+            b.resident=a->resident;b.discovery=a->discovery;
+            // This owner never binds radio interfaces; do not preserve opaque
+            // external addresses if a future startup path introduces them.
+            if(std::any_of(b.radioLinks.begin(),b.radioLinks.end(),[](auto p){return p!=0;}))
+                throw std::invalid_argument("Boot Camp clone radio interfaces require owned bindings");
+        }
+        for(const auto& [id,h]:discovery.houses)out.discovery.houses.at(id)=h;
+        out.discovery.currentHouse=discovery.currentHouse;out.discovery.mode=discovery.mode;
+        out.discovery.loading=discovery.loading;out.discovery.tagContext=discovery.tagContext;
+        if(discovery.store||discovery.trace)
+            throw std::invalid_argument("Boot Camp clone cannot copy external discovery observers");
+        out.difficulty=difficulty;
+        out.controlCount=controlCount;
+        out.messageDelay=messageDelay;
+        out.alternateTextColor=alternateTextColor;
+        out.textRequests=textRequests;
+        out.textKey=textKey;
+        out.textColorSelector=textColorSelector;
+        out.suppliedTextColor=suppliedTextColor;
+        out.textStyle=textStyle;
+        out.textDuration=textDuration;
+        out.allyCalls=allyCalls;
+        out.allyValue=allyValue;
+        out.allyFrom=allyFrom;
+        out.allyTo=allyTo;
+        out.allyAnnounce=allyAnnounce;
+        out.soundRequests=soundRequests;
+        out.speechRequests=speechRequests;
+        out.soundToken=soundToken;
+        out.speechToken=speechToken;
+        out.soundIndex=soundIndex;
+        out.soundPanning=soundPanning;
+        out.speechIndex=speechIndex;
+        out.speechMode=speechMode;
+        out.speechParameter=speechParameter;
+        out.soundVolumeBits=soundVolumeBits;
+        out.soundController=soundController;
+        out.teamCreationDepth=teamCreationDepth;
+        out.createTeamDepthAtCall=createTeamDepthAtCall;
+        out.createTeamRequests=createTeamRequests;
+        out.createTeamId=createTeamId;
+        out.createTeamArgument=createTeamArgument;
+        out.revealRequests=revealRequests;
+        out.revealCreateTeamRequestsAtCall=revealCreateTeamRequestsAtCall;
+        out.revealSoundRequestsAtCall=revealSoundRequestsAtCall;
+        out.revealWaypoint=revealWaypoint;
+        out.revealHouse=revealHouse;
+        out.revealObject=revealObject;
+        out.revealTrigger=revealTrigger;
+        out.revealPackedCell=revealPackedCell;
+        out.deferredCapacity=deferredCapacity;
+        out.deferredCount=deferredCount;
+        out.deferredGrowth=deferredGrowth;
+        out.deferredOwns=deferredOwns;
+        out.registryCount=registryCount;
+        out.recipientCount=recipientCount;
+        out.pointCount=pointCount;
+        out.pointBacking=pointBacking;
+        out.fallbackPoint=fallbackPoint;
+        out.emptyCell=emptyCell;
+        out.sessionActive=sessionActive;
+        out.triggerBase=triggerBase;
+        out.triggerFreed=triggerFreed;
+        out.tagBase=tagBase;
+        out.tagFreed=tagFreed;
+        // Copy full backing arrays, not merely active prefixes: erase helpers
+        // retain tails which later diagnostics and operations may still inspect.
+        for(std::size_t i=0;i<deferredBacking.size();++i)out.deferredBacking[i]=pointer(deferredBacking[i]);
+        for(std::size_t r=0;r<registryBacking.size();++r)
+            for(std::size_t i=0;i<registryBacking[r].size();++i)out.registryBacking[r][i]=pointer(registryBacking[r][i]);
+        for(std::size_t i=0;i<controlBacking.size();++i)out.controlBacking[i]=pointer(controlBacking[i]);
+        for(std::size_t i=0;i<recipientBacking.size();++i)out.recipientBacking[i]=pointer(recipientBacking[i]);
+        out.tagLink30=pointer(tagLink30);out.fallbackTag=pointer(fallbackTag);
+        out.fallback2c=pointer(fallback2c);out.fallback30=pointer(fallback30);out.fallbackContent=pointer(fallbackContent);
+        out.global680=pointer(global680);out.global684=pointer(global684);
+    }
     bool discover(int actorKey) {
         auto& object=*structures.at(actorKey);object.discovery.hasTag=object.tag!=nullptr;
         activeObject=&object;
@@ -399,6 +538,11 @@ struct BootCampMissionWorld::Impl {
 };
 
 BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,rules,frame)){}
+std::unique_ptr<BootCampMissionWorld> BootCampMissionWorld::clone(const std::int32_t& frame)const{
+    auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame);
+    impl_->copyWarmTo(*result->impl_);
+    return result;
+}
 BootCampMissionWorld::~BootCampMissionWorld()=default;
 BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(int actorKey){
     auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
