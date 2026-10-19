@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_TYPE_BOUNDS_1006.md` for complete45E290, signed SHP frame
+  access, union/centering, release45E920 and Type cache integration.369 original
+  cases include both Objective1 image headers. Existing Type/Building owners and
+  Renderer dirty queue compose explicitly; image getters/demand loading, heap,
+  startup and stock association remain supplied. No scheduling or original
+  Building drawing claim. Preserve wrapped32 frame displacement before backing
+  resolution and release's saved-before-getter/current-identity ordering. Next
+  actual image-getter/static-frame children and complete frame paths before clears.
+  No workers/runtime-read expansion; tutorial acceptance remains the target.
+
 - Read `docs/BUILDING_FRAME_INVALIDATION_1006.md` before frame consumers. Complete
   6AA090/450DD0/6A29D0 now composes existing dirty-region kernels on an explicit
   Renderer/Structure-owner seam.525 joined original cases pass. Cache keys/stores,

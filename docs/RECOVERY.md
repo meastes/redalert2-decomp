@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Building Type image bounds](BUILDING_TYPE_BOUNDS_1006.md) executes complete
+45E290/45E920/45ED50/42BCD0/45EFE0 against369 original cases, including both
+Objective1 SHP headers. Wrapped frame addresses, signed metadata, release/union/
+centering and cache stores match. Both profiles reuse894 Type/invalidation answers.
+Actual Type/Building/Renderer owners compose explicitly; demand image loading,
+startup and runtime frame/sight/objective scheduling remain open.
+
 [Building frame invalidation](BUILDING_FRAME_INVALIDATION_1006.md) executes
 complete6AA090/450DD0/6A29D0/actual coordinate/RTTI/FTOL and existing dirty-region
 children unmodified in525 joined original cases. Both profiles reuse18,350 new/

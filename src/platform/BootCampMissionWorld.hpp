@@ -71,6 +71,7 @@ public:
     };
     StructureSight structureSight(int actorKey);
     const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
+    PixelRect structureTypeImageBounds(int actorKey,const BuildingTypeBoundsServices&);
     const std::uint8_t& structureRadarTypeFlag(const void* type)const;
     const StructureSightState& structureSightState(int actorKey)const;
     // Synchronous borrowed view; obtain a fresh view from each clone. Current

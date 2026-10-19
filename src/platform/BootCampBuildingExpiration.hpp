@@ -2,11 +2,13 @@
 #pragma once
 #include "sim/MissionBuildingTarget.hpp"
 #include "sim/UnitDiscovery.hpp"
+#include "render/BuildingTypeBounds.hpp"
 #include <array>
 #include <memory>
 namespace ra2 {
 // Supplied bounded startup records, not a recovered BuildingType constructor.
 struct BootCampBuildingExpirationType {
+    BuildingTypeBoundsState imageBounds; // Supplied initial cache/image associations.
     std::int32_t indexB90=-1,strengthA0=0,countC6C=0;
     std::uint8_t flag1217=0,flag11FE=0,flag1206=0;
     std::int32_t sight530=0;

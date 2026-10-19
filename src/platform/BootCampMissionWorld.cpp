@@ -644,6 +644,12 @@ const BootCampBuildingExpirationType& BootCampMissionWorld::structureSightType(i
 const std::uint8_t& BootCampMissionWorld::structureRadarTypeFlag(const void* type)const{
     return impl_->buildingType(type).radarFlag1ff;
 }
+PixelRect BootCampMissionWorld::structureTypeImageBounds(int key,const BuildingTypeBoundsServices& services){
+    const auto* identity=impl_->structures.at(key)->expiration.state.type418;
+    for(auto& [name,type]:impl_->buildingTypes)if(type.get()==identity)
+        return buildingTypeBounds(type->imageBounds,{},services); // Supplied zero sentinel/startup.
+    throw std::invalid_argument("Foreign BuildingType bounds owner");
+}
 const BootCampMissionWorld::StructureSightState& BootCampMissionWorld::structureSightState(int key)const{return impl_->structures.at(key)->sight;}
 BuildingFrameRegistry BootCampMissionWorld::buildingFrameRegistry(){
     auto* owner=impl_.get();

@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Building Type bounds from original image headers — 2026-10-19
+
+Read [BUILDING_TYPE_BOUNDS_1006.md](BUILDING_TYPE_BOUNDS_1006.md).
+Complete45E290/45E920/45ED50/42BCD0 plus existing45EFE0 now match369 original
+cases:355 synthetic and14 actual Objective1 SHP header cases. Signed metadata,
+wrapped frame addressing, union/centering, saved release decision, late auxiliary
+identity and ordered cache/free stores are verified. A first native failure caught
+INT_MIN*24 wrapping to frame0; its failed receipt is retained. The corrected
+current profiles pass. Image getters458CE0/45E790 and heap remain explicit services;
+original demand loading/startup/image association and frame scheduling are open.
+
+Existing BuildingTypes own the cache. Actual original-image metadata now composes
+through independent Type/Building caches into the Renderer dirty queue. Warm
+clone/source-destruction and camera misses preserve Type cache hits without image
+getters. Stock Temperate file associations and secondary/aux absence are supplied;
+no original Building drawing or whole-frame claim. Both profiles explicitly reuse
+369 new +525 existing invalidation answers:894 hits/zero misses each. Input producer
+runs fresh each time; exact emitted headers are original dependencies, current
+producer/native/asset identities recorded separately. No native verdict is cached.
+
+Normal/sanitizer owners,206/205 CTests, eight Python guards, test.command and
+SDL256ticks pass; horizontal captures match the previously inspected frames.
+Evidence/hashes/costs: `private/type-bounds-receipt-a1.json`. Original generation
+.170s, native build54.82s, sanitizer build40.34s, owner11.81/70.29s, SDL5.62s;
+manual/repair/total wall unavailable and concurrent costs nonadditive. Local
+verification is not independent acceptance. Only Apple Silicon macOS tested.
+
+Next actual loaded/demand Type image getters and required static-frame children
+under complete entered6A45A0 with0/1/map/2 dispatch before any queue clears. Live
+sight/arrival/Objective1 remain off; both games incomplete and full goal active.
+No workers/runtime-read expansion/download/Windows/system/Xcode/DRM changes.
+
 ## Building frame invalidation on actual owners — 2026-10-19
 
 Read [BUILDING_FRAME_INVALIDATION_1006.md](BUILDING_FRAME_INVALIDATION_1006.md).
