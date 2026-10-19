@@ -7,6 +7,8 @@
 #include "sim/MapVisibility.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include "render/UnitTypeVisibility.hpp"
+#include "render/RadarMap.hpp"
+#include "render/RadarRefresh.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -123,6 +125,37 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
     };
     ++state_.reveals;
     return changeCellVisibility(point,house,childArgument,world,refreshRules,services);
+}
+CellVisibilityState& BootCampVisibilityWorld::radarCell(const MapCellInput& input){
+    if(&input==&map_.fallback.input)return fallback_;
+    // Reuse the map's canonical pointer/slot validation; stored coordinates do
+    // not promote a foreign Cell into this world. No visibility query here.
+    if(!map_.find(input))throw std::invalid_argument("Foreign Boot Camp radar Cell");
+    const int id=map_.slots.at(std::size_t(slot({input.position.x,input.position.y})));
+    auto& cell=cells_.at(std::size_t(id));
+    if(&cell.flags140!=&input.flags)throw std::invalid_argument("Split Boot Camp radar terrain flags");
+    return cell;
+}
+void BootCampVisibilityWorld::refreshRadar(SurfaceRefreshServices& refresh,RadarPixelServices& radar,
+        SurfaceRefreshScratch& scratch,const RadarRefreshBinding& association){
+    if(!association.binds(refresh,radar)||radar.currentHouseA35DB4!=house(state_.currentHouse))
+        throw std::invalid_argument("Boot Camp radar refresh needs shared services and actual player House");
+    MapFloorHeightWorld floor{map_.table,&map_.fallback.input,{}};
+    floor.fallbackStore=[this](MapInputPosition p){
+        fallback_.point={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=fallback_.point;
+    };
+    RadarMapWorld world{floor,[this](const MapCellInput& input){
+        const auto& c=radarCell(input);return RadarMapDiscoveryFields{c.flags12c,c.count13c};
+    }};
+    world.query=[this](char,TerrainCellPoint p){
+        ++state_.mapQueries;const int at=slot(p);
+        state_.lastCell=at>=0&&at<int(map_.slots.size())?map_.slots[std::size_t(at)]:-1;
+    };
+    // Same independent stock divisor/mode/override association used by visible().
+    // Primary/count predicates do not consume the secondary mode shortcut.
+    const MapVisibilityState state{visibilityHeightDivisor_,0,0,mission_.house(state_.currentHouse).field13d};
+    RadarMapBinding binding(radar,map_.floor,map_.levelHeight,state,world);
+    refreshSurfaces(refresh,scratch);
 }
 bool BootCampVisibilityWorld::visible(Coord coordinates,bool secondary){
     MapVisibilityWorld world;world.direction3={1,1}; // Independently verified491620 direction3, not spread order.

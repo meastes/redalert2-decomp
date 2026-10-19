@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Actual Boot Camp radar map binding](RADAR_DEVICE_REFRESH_1006.md) now scopes
+shared refresh over the mutable map's actual floor cache/table/fallback and
+visibility12C/13C fields, with terrain140 borrowed independently. Cell13C has
+supplied zero startup and survives warm clones. Full-buffer native checks observe
+live fields, fallback synchronization, source destruction and current-House
+refusal. Actor buckets remain empty here; coverage callers, marker associations
+and live sight/SDL scheduling remain open. No runtime executable read was added.
+
 [Device-aware shared refresh](RADAR_DEVICE_REFRESH_1006.md) now retains the actual
 first-surface device copy and uses receiver device virtuals for inherited pixels.
 RadarStorage lends stable borrowed adapters, its actual surface/scale fields and

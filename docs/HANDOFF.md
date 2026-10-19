@@ -1,5 +1,39 @@
 # Handoff — original Boot Camp recovery
 
+## Actual Boot Camp map/visibility in radar refresh — 2026-10-19 UTC
+
+`BootCampVisibilityWorld::refreshRadar` now binds the recovered floor/discovery
+kernels to the actual mutable map, existing lazy cache, canonical Cells/fallback,
+visibility12C/new independent13C and borrowed terrain140. It requires the existing
+shared refresh association and actual player House. Warm clones retain13C and
+source destruction rebinds correctly. Isolation snapshots now include every
+visibility Cell/fallback field. Read the opening section of
+[RADAR_DEVICE_REFRESH_1006.md](RADAR_DEVICE_REFRESH_1006.md).
+
+Actual Day1 full-buffer checks exercise ordinary/hidden/dim terrain using real
+map/floor/discovery code, with no supplied floor/discovery answer called. Fallback
+point/telemetry, actor/mission retention, foreign-House refusal before map queries
+and source isolation pass. Actor buckets are empty in this check; the earlier
+controlled-marker test retains its separate scope. No production coverage caller,
+actor-marker generation or live sight/SDL scheduling was added.
+
+Normal/sanitizer each replay1,260 original sequences with zero misses:940 shared
+coverage-refresh,192 Cell changes and128 masks. These retain separate kernel
+scopes; the actual-map join has native integration evidence.192 normal/191
+sanitizer CTests,14 Python checks and both actual-world checks pass. Builds
+25.786/31.866s, CTest wall2.174/17.125s, owner checks3.923/43.914s. Sanitizer
+Cell-change/mask replays took25.403/26.219s including current native checks;
+original generation was zero. Current hashes/full commands/costs:
+`private/boot-camp-20261020/radar-map-owner-a1/receipt.json`.
+No build/test/comparison failure; exploratory build/edit/task wall was unmeasured.
+
+Next bind actual actor/House marker/type/color/timer/palette owners and coverage
+callers to the same storage/map/refresh. Initial13C remains supplied zero; its
+original writers and scheduling remain open. This closes a real map association
+needed for radar effects before movement-driven tutorial sight; it does not
+advance Objective1. No workers/Windows actions/new runtime reads. Goal active;
+base RA2/YR remain incomplete. Local verification is not independent acceptance.
+
 ## Device-aware refresh on the actual radar storage — 2026-10-19 UTC
 
 Shared refresh now explicitly retains recovered device copy8 and uses actual
