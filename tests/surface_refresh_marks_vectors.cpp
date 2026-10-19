@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "render/SurfaceRefreshMarks.hpp"
+#include <iostream>
+#include <sstream>
+#include <string>
+using namespace ra2;
+namespace {
+void need(bool v){if(!v)throw std::invalid_argument("Mark fixture domain");}
+struct House{int index;};struct Actor{House* owner;};
+void run(std::istream& in){
+ char op=0;std::array<std::int32_t,14> f{};need(bool(in>>op)&&op=='M');for(auto& v:f)need(bool(in>>v));std::string tail;need(!(in>>tail));
+ need(f[0]>=0&&f[0]<=1&&f[3]>=-1&&f[3]<=4&&f[4]>=0&&f[4]<=255&&f[5]>=0&&f[5]<=1&&f[6]>=0&&f[6]<=2&&f[7]>=0&&f[7]<=9&&f[8]>=0&&f[8]<=511&&f[9]>=0&&f[9]<=4&&f[10]>=-1&&f[10]<=4&&f[11]>=0&&f[11]<=255&&f[12]>=0&&f[12]<=7&&f[13]>=0&&f[13]<=2);
+ need((f[1]>=-16&&f[1]<=16)||f[1]==2147483647);need(f[2]>=-16&&f[2]<=16);
+ House houses[3]={{0},{1},{2}};Actor actors[4];for(auto& a:actors)a.owner=&houses[f[13]];
+ auto aid=[&](const void* p){for(int i=0;i<4;++i)if(p==&actors[i])return i;throw std::invalid_argument("Foreign actor");};
+ auto hid=[&](const void* p){if(!p)return -1;for(int i=0;i<3;++i)if(p==&houses[i])return i;throw std::invalid_argument("Foreign House");};
+ SurfaceMarkEntry entries[16];for(int i=0;i<16;++i)entries[i]={&actors[i%4],i%7,0,0xabc000u+unsigned(i)};
+ entries[0].x=0;entries[1].x=1;entries[2].x=0;entries[3].x=2;entries[3].y=1;
+ if(f[9]==1){entries[0].x=-1;entries[1].x=-8;}if(f[9]==2){entries[0].x=2147483647;entries[0].y=1;}if(f[9]==3)for(int i=0;i<4;++i)entries[i].x=0,entries[i].y=0;
+ if(f[9]==4){entries[0].x=-7;entries[0].y=-1;}
+ auto eid=[&](const SurfaceMarkEntry& e){for(int i=0;i<16;++i)if(&e==&entries[i])return i;throw std::invalid_argument("Foreign entry");};
+ SurfaceMarkBuckets roots[2];for(auto& root:roots)for(auto& b:root)b={{},0};
+ roots[0][0]={{entries,4},f[10]};roots[0][1]={{entries+8,2},2};roots[0][255]={{entries+10,1},1};
+ roots[1][0]={{entries+4,4},f[10]};roots[1][1]={{entries+11,2},2};roots[1][255]={{entries+13,2},2};
+ auto* buckets=&roots[0];std::array<std::uint8_t,64> backing[2];backing[0].fill(std::uint8_t(f[11]));backing[1].fill(std::uint8_t(f[11]^0xa5));
+ SurfaceMarkBitmap maps[2]={{backing[0],16},{backing[1],16}};auto* bitmap=&maps[0];
+ std::array<std::uint8_t,32> colorData[2];for(int k=0;k<2;++k)for(int i=0;i<32;++i)colorData[k][i]=std::uint8_t(i*17+k*41+3);
+ SurfaceMarkPalette palettes[2]={{f[3],colorData[0]},{1,colorData[1]}};SurfaceMarkScheme colors[3]={{&palettes[0],unsigned(f[12])},{&palettes[1],3},{&palettes[0],5}};
+ std::array<const SurfaceMarkScheme*,3> registries[2]={{{&colors[0],&colors[1],&colors[2]}},{{&colors[2],&colors[1],&colors[0]}}};std::span<const SurfaceMarkScheme*> registry=registries[0];
+ RefreshSurfaceVirtuals table;RefreshSurface surfaces[2]={{&table,f[1],f[2]},{&table,5,2}};auto* first=&surfaces[0];auto* second=&surfaces[1];
+ auto sid=[&](RefreshSurface& a){need(&a==&surfaces[0]||&a==&surfaces[1]);return &a==&surfaces[1]?1:0;};
+ int widths=0,ccs=0;bool changed=false;
+ auto mutate=[&](int stage){if(changed||f[7]!=stage)return;changed=true;auto mask=f[8];
+  if(mask&1)first=&surfaces[1];if(mask&2)buckets=&roots[1];if(mask&4)roots[0][0].entries={entries+4,4};
+  if(mask&8){entries[0].actor=&actors[3];entries[0].x=7;entries[0].y=1;}
+  if(mask&16)bitmap=&maps[1];if(mask&32)registry=registries[1];if(mask&64)actors[0].owner=&houses[2];
+  if(mask&128){colors[0].palette30C=&palettes[1];colors[0].index330=2;}if(mask&256)roots[0][0].count=1;
+ };
+ table.height80=[&](auto& a){auto v=refreshSurfaceHeight(a);std::cout<<"H "<<sid(a)<<' '<<v<<' ';mutate(1);return v;};
+ table.width7C=[&](auto& a){auto v=refreshSurfaceWidth(a);std::cout<<"W "<<sid(a)<<' '<<v<<' ';mutate(++widths==1?2:3);return v;};
+ table.rect78=[&](auto& a,auto& r){auto* out=refreshSurfaceRect(a,r);std::cout<<"G "<<sid(a)<<' '<<a.width<<' '<<a.height<<' ';return out;};
+ table.copy8=[&](auto& a,auto* dst,auto* src,auto* rect,auto z,auto one){std::cout<<"C "<<sid(a)<<' ';for(auto n:*dst)std::cout<<n<<' ';std::cout<<sid(*src)<<' ';for(auto n:*rect)std::cout<<n<<' ';std::cout<<z<<' '<<one<<' ';mutate(9);};
+ SurfaceMarkServices marks{first,buckets,bitmap,registry,
+  [&](const void* p)->const void*{return actors[aid(p)].owner;},[&](const void* p){return houses[hid(p)].index;},
+  [&](const void* p){ccs=0;std::cout<<"A "<<aid(p)<<' '<<f[4]<<' ';mutate(4);return std::uint8_t(f[4]);},
+  [&](const void* p,std::uint32_t zero)->const void*{need(zero==0);const void* h=++ccs%2? (f[5]?&houses[1]:nullptr):&houses[f[6]];std::cout<<"O "<<aid(p)<<' '<<zero<<' '<<hid(h)<<' ';mutate(ccs%2?5:6);return h;},
+  [&](std::uint32_t one){need(one==1);std::cout<<"D 1 1 ";mutate(7);return &colors[1];},
+  [&](auto& a,auto& e,std::uint32_t color){std::cout<<"P "<<sid(a)<<' '<<eid(e)<<' '<<e.x<<' '<<e.y<<' '<<color<<' ';mutate(8);},
+  [&](const auto& b,std::size_t p,unsigned n,std::uint32_t v){std::cout<<"B "<<(&b==&maps[1])<<' '<<p<<' '<<n<<' '<<v<<' ';}};
+ if(f[0]){int mode=0;SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("unjoined finish");},{}};SurfaceRefreshMarksBinding binding(refresh,marks);refreshSurfaces(refresh,scratch);}
+ else refreshSurfaceMarks(marks);
+ std::cout<<"R "<<sid(*first)<<' '<<(bitmap==&maps[1])<<' '<<(buckets==&roots[1])<<' '<<(registry.data()==registries[1].data())<<' '<<changed<<' ';
+ for(auto& b:backing)for(auto v:b)std::cout<<unsigned(v)<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';
+ for(auto& a:actors)std::cout<<hid(a.owner)<<' ';std::cout<<roots[0][0].count<<' '<<eid(roots[0][0].entries[0])<<' ';
+ for(auto& c:colors)std::cout<<(c.palette30C==&palettes[1])<<' '<<c.index330<<' ';std::cout<<'\n';
+}
+void guards(){
+ RefreshSurfaceVirtuals table;RefreshSurface surface{&table,1,1};RefreshSurface* first=&surface;SurfaceMarkBuckets buckets{};SurfaceMarkBuckets* root=&buckets;std::array<std::uint8_t,8> bytes{};SurfaceMarkBitmap bitmap{bytes,0};SurfaceMarkBitmap* map=&bitmap;std::span<const SurfaceMarkScheme*> registry;int calls=0;
+ SurfaceMarkServices marks{first,root,map,registry,{},{},{},{},{},{},{}};table.height80=refreshSurfaceHeight;table.width7C=refreshSurfaceWidth;
+ refreshSurfaceMarks(marks);need(bytes[0]==0);
+ SurfaceRefreshServices refresh{calls,first,first,[&]{++calls;},{}};
+ {SurfaceRefreshMarksBinding bind(refresh,marks);need(calls==0);refresh.finish6324A0();need(calls==0);}refresh.finish6324A0();need(calls==1);
+ surface.width=2147483647;surface.height=1;bool refused=false;try{refreshSurfaceMarks(marks);}catch(const std::invalid_argument&){refused=true;}need(refused);
+ surface.width=1;root=nullptr;refused=false;try{refreshSurfaceMarks(marks);}catch(const std::invalid_argument&){refused=true;}need(refused);
+ root=&buckets;table.height80=[](auto&)->std::int32_t{throw std::runtime_error("unrelated");};bool propagated=false;try{SurfaceRefreshMarksBinding bind(refresh,marks);refresh.finish6324A0();}catch(const std::runtime_error&){propagated=true;}need(propagated);refresh.finish6324A0();need(calls==2);
+ std::cout<<"surface refresh marks guards PASS\n";
+}
+}
+int main(int argc,char** argv){try{if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}need(argc==1);std::string line;while(std::getline(std::cin,line)){std::istringstream in(line);run(in);}return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
