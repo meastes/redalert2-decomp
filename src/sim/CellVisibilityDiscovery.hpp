@@ -7,6 +7,7 @@
 
 namespace ra2 {
 struct CellVisibilityDiscoveryServices {
+    // Initial scan point and later selected-Cell notification point are distinct reads.
     std::function<TerrainCellPoint(int)> point;
     // Return the actual Cell identity, including one shared fallback identity.
     // The callback owns the original lookup/fallback-coordinate side effect.

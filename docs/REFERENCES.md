@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) composes independently
+inspected/executed exact-base waypoint/visibility/discovery/resident/coordinate
+kernels. No public/YR/recomp code, dependency or runtime executable-read expansion.
+Initial resident associations and object DiscoveredBy effects remain supplied.
+
 [Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) composes independently
 inspected/executed exact-base waypoint/area/counter/mask kernels. Startup mask
 results are synthetic guarded inputs. No public/YR/recomp source, new dependency

@@ -1,5 +1,11 @@
 # Cell visibility discovery projection
 
+Current follow-up: [MISSION_WAYPOINT_DISCOVERY_1006.md](MISSION_WAYPOINT_DISCOVERY_1006.md)
+joins the actual waypoint/visibility caller and corrects notification to read the
+selected Cell+24 independently of the scan point. All64 original projections
+below remain through current normal/sanitizer/uncached replays. The historical
+unjoined statements below describe this earlier checkpoint.
+
 Base `0x568520` now has a readable SDL-free implementation of the object
 discovery projection that follows a Cell visibility change. It is a dependency
 of the first Boot Camp objective, but it is deliberately not a destination or
