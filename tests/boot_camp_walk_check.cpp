@@ -2321,19 +2321,22 @@ int main(int argc,char** argv){try{
         }
         auto services=[&](BootCampWalkWorld& owner,int key){
             auto* mission=&owner.missionWorld();BuildingOrdinaryServices s;
-            // Image68 and Cell-height query remain explicit supplied child services.
+            // Low-level diagnostic image service; Cell lighting borrows the actual map/renderer owners.
             s.image68=[mission,key]{return mission->structureSightType(key).imageBounds.secondaryB98;};
             s.imageCount=[mission,key](const void* p){const auto& t=mission->structureSightType(key);
                 for(const auto& image:t.imageBacking)if(image.get()==p)return std::int16_t(image->frames.size());
                 throw std::invalid_argument("Foreign actual Building image");};
-            s.global85029c=[]{return 123;};s.cellHeight548070=[](std::uint32_t){return std::int16_t(4);};
+            s.global85029c=[]{return 123;};s.cellLight548070=[&owner,&frame](std::uint32_t packed){
+                return owner.visibilityWorld().buildingAmbient(packed,[&frame](const CellVisibilityState& c){return frame.buildingAmbient(c.identity,c.point);});};
             s.projectHeight6a2970=[](int z){return projectVisibilityHeight(z,.125);};
             s.draw6d1510=[&,mission,key](const BuildingSpriteRequest& r){
                 const auto raw=mission->structureResidentState(key).position88;
                 const bool auxiliary=r.tail[0]==0;
+                const auto packed=buildingDrawCell(raw);const auto& cell=owner.visibilityWorld().at({std::bit_cast<std::int16_t>(std::uint16_t(packed)),std::bit_cast<std::int16_t>(std::uint16_t(packed>>16))});
+                const int ambient=frame.buildingAmbient(cell.identity,cell.point);
                 require(r.image==mission->structureSightType(key).imageBounds.secondaryB98&&r.frame==1&&
                         r.zero==0&&r.flags==256&&r.adjust==-(auxiliary?1:0)-projectVisibilityHeight(raw.z,.125)&&
-                        r.tail[0]==(auxiliary?0:2)&&r.tail[1]==1&&r.tail[2]==4&&r.tail[3]==(auxiliary?0:123)&&r.tail[4]==0&&r.tail[7]==0,
+                        r.tail[0]==(auxiliary?0:2)&&r.tail[1]==1&&r.tail[2]==ambient&&r.tail[3]==(auxiliary?0:123)&&r.tail[4]==0&&r.tail[7]==0,
                         "Actual ordinary parent must retain loaded-image/frame/height and all pending draw words");
                 if(auxiliary)require(r.point.x==71&&r.point.y==72&&r.clip.height==99,
                         "Auxiliary draw must retain the main child's point/clip mutations");
@@ -2363,6 +2366,24 @@ int main(int argc,char** argv){try{
         trial->missionWorld().structureSight(1019675).fields.stage42c=1;draws.clear();
         trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,services(*trial,1019675));
         require(draws==std::vector<int>({1019675,1019675}),"Shared auxiliary11CC and actual stage must cause the second ordinary layer");
+        // Signed ambient remains live on the existing renderer light record.
+        const auto raw=trial->missionWorld().structureResidentState(1019675).position88;
+        const auto* source=assets.cell(raw.x/256,raw.y/256);require(source,"Actual Building light source Cell must exist");
+        auto& light=const_cast<CellLight&>(frame.lightingAt(*source));const auto savedAmbient=light.ambient;
+        light.ambient=-32768;draws.clear();
+        trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,services(*trial,1019675));
+        require(draws==std::vector<int>({1019675,1019675}),"Both ordinary layers must read the live signed Cell10A owner");light.ambient=savedAmbient;
+        const auto packedFallback=std::uint32_t(0x80008000);
+        int fallbackCalls=0;
+        require(trial->visibilityWorld().buildingAmbient(packedFallback,[&](const CellVisibilityState& c){
+            ++fallbackCalls;require(c.identity==-1&&c.point==TerrainCellPoint{-32768,-32768},"Ambient fallback resolver must receive the actual mutated shared fallback");return std::int16_t(-123);
+        })==-123&&fallbackCalls==1,"Explicit fallback ambient must follow the actual548070 fallback store");
+        bool fallbackRefused=false;
+        try{(void)trial->visibilityWorld().buildingAmbient(packedFallback,[&](const CellVisibilityState& c){return frame.buildingAmbient(c.identity,c.point);});}catch(const std::invalid_argument&){fallbackRefused=true;}
+        require(fallbackRefused,"Unowned renderer fallback ambient must refuse instead of inventing a light value");
+        const auto beforeMissing=trial->visibilityWorld().state().mapQueries;bool lightRefused=false;
+        try{(void)trial->visibilityWorld().buildingAmbient(packedFallback,{});}catch(const std::invalid_argument&){lightRefused=true;}
+        require(lightRefused&&trial->visibilityWorld().state().mapQueries==beforeMissing,"Missing ambient owner must refuse before map mutation");
         auto missing=services(*trial,1019675);missing.draw6d1510={};bool refused=false;
         try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,missing);}catch(const std::invalid_argument&){refused=true;}
         require(refused,"Entered missing pixel child must refuse");
@@ -2387,7 +2408,7 @@ int main(int argc,char** argv){try{
         scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
-        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 and existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (Cell/final pixel children supplied; unscheduled)\n";
+        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 and existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

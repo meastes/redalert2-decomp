@@ -8,6 +8,7 @@
 #include "sim/MapVisibility.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include "render/UnitTypeVisibility.hpp"
+#include "render/BuildingCellLight.hpp"
 #include "render/RadarMap.hpp"
 #include "render/RadarRefresh.hpp"
 #include "render/RadarStorage.hpp"
@@ -206,6 +207,10 @@ void BootCampVisibilityWorld::refreshRadar(SurfaceRefreshServices& refresh,Radar
 std::uint32_t BootCampVisibilityWorld::scenarioFlags()const{
     std::uint32_t flags=0;for(unsigned i=0;i<4;++i)flags|=std::uint32_t(scenario_.at(i))<<(8*i);
     return flags;
+}
+std::int16_t BootCampVisibilityWorld::buildingAmbient(std::uint32_t packedCell,
+        const std::function<std::int16_t(const CellVisibilityState&)>& ambient){
+    return buildingCellLight(packedCell,revealWorld(),ambient);
 }
 bool BootCampVisibilityWorld::visible(Coord coordinates,bool secondary){
     MapVisibilityWorld world;world.direction3={1,1}; // Independently verified491620 direction3, not spread order.

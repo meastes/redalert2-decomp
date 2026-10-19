@@ -135,6 +135,9 @@ public:
     std::size_t lightUpdates() const {return lightUpdates_;}
     void setPlayerColor(const std::string&);
     const std::string& playerColor() const {return playerColor_;}
+    // Existing CellLight::ambient is the signed Cell10A input, not terrain height.
+    // Registry-to-light index association is checked; fallback is not fabricated.
+    std::int16_t buildingAmbient(int cellIdentity,TerrainCellPoint storedPoint)const;
     const CellLight& lightingAt(const MapCell&) const;
     int unitBrightnessAt(const MapCell&) const;
     const UnitLightConverter& unitConverter() const {return houseUnitConverter(houseConverters_,houseScheme_);}

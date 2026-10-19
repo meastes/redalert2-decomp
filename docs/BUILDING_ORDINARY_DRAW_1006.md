@@ -1,5 +1,10 @@
 # Complete ordinary Building drawing parent
 
+[Building Cell lighting](BUILDING_CELL_LIGHT_1006.md) supersedes the earlier
+Cell-height label below:10A is signed ambient. The actual shared-map lookup and
+renderer light owner now compose explicitly; final pixels/scheduling remain open.
+
+
 Complete43A5E0 now composes explicitly beneath static traversal and visibility
 on the existing Boot Camp Structure/Type/image/frame/health/mission/coordinate
 owners. All four returns and the construction-timer, body, auxiliary and alternate

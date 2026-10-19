@@ -46,7 +46,7 @@ int main(int argc,char**){try{
   s.global85029c=[&]{event(1,4,0x85029c,f[24]);return int(f[24]);};
   s.frame43be20=[&]{const int call=frameCalls++;const int value=f[26+std::min(call,2)];event(3,12,call,value);if(call==0)mutate(4);return value;};
   s.imageCount=[&](const void*){return std::int16_t(count);};
-  s.cellHeight548070=[&](std::uint32_t cell){event(3,13,word(cell));mutate(5);return std::int16_t(cellHeight);};
+  s.cellLight548070=[&](std::uint32_t cell){event(3,13,word(cell));mutate(5);return std::int16_t(cellHeight);};
   s.height1b8=[&]{event(3,14);mutate(6);return z;};s.projectHeight6a2970=[&](int value){return projectVisibilityHeight(value,std::bit_cast<double>(fp[3]));};
   s.draw6d1510=[&](const BuildingSpriteRequest& r){need(&r.point==&point&&&r.clip==&clip);const std::array<int,15> args{id(r.image),r.frame,101,102,r.zero,r.flags,r.adjust,r.tail[0],r.tail[1],r.tail[2],r.tail[3],r.tail[4],r.tail[5],r.tail[6],r.tail[7]};for(int i=0;i<15;++i)event(4,i,args[i]);
    const std::array<int,6> values{point.x,point.y,clip.x,clip.y,clip.width,clip.height};for(int i=0;i<6;++i)event(7,i,values[i]);if(drawCalls++==0)mutate(7);};

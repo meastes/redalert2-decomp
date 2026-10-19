@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Building Cell ambient](BUILDING_CELL_LIGHT_1006.md) joins actual548070 beneath
+complete43A5E0 on the shared Boot Camp table/fallback and existing Renderer light
+records.1,004 original sequences preserve aliases, fallback stores and signed10A.
+The former Cell-height label is corrected;10A is ambient. No new numeric cache,
+Building pixels, frame/sight/arrival or Objective1 schedule is enabled. Unowned
+fallback lighting refuses;213/212 CTests and existing SDL interaction pass.
+
+
 [Actual Building image selection](BUILDING_IMAGE_SELECTION_1006.md) joins
 complete44C5A0 to existing demand getters on the same Structure/Type/image owners.
 639 original sequences verify tail dispatch and short-circuit reads. Explicit
