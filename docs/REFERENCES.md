@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Found-label localization](STRING_LOOKUP_1006.md) uses independently inspected
+and executed supplied-base6F9EC0/782025/781F20 bytes and the existing authored CSF
+reader. No public/YR/recomp implementation, copied CRT source, extracted lookup
+table or new dependency was incorporated. No runtime executable read was added.
+
 [Shared resident owners and Building coordinates](BOOT_CAMP_RESIDENT_OWNERS_1006.md)
 bind visibility to actual movement heads/Next/flag14 and stable mission Building
 owners. Complete444080/type helpers/mixed closest/full568520 coordinate chains

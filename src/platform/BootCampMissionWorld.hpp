@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MissionDefinition.hpp"
+#include "assets/PreparedStringLookup.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
@@ -45,10 +46,10 @@ public:
         std::array<std::uint8_t,4> controlledEnabled{};
         std::array<MissionEventTimer,4> controlledTimers{};
         std::array<std::int32_t,4> controlledPadding{};
-        // Action11 orchestration is recovered. The color token and localization
-        // payload remain supplied until their named children are reconstructed.
+        // Action11 and found-label lookup are recovered. CSF loading/UTF-8,
+        // color tokens and message-list insertion/presentation remain supplied.
         std::size_t textRequests=0;
-        std::string textKey;
+        std::string textKey,textPayload;
         std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
         std::uint32_t textDuration=0;
         // Action37 parent order is recovered. Value13-to-player-House lookup and
@@ -82,7 +83,7 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 public:
-    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame);
+    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup>);
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;

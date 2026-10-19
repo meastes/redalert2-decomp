@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Found-label localization — 2026-10-18 UTC
+
+Objective requests now carry text from the user's `ra2.csf` through recovered
+base6F9EC0 found/no-label handling, complete CRT search and locale-zero comparison.
+Ordered dword output/index/slot aliasing matches3,224 fresh original sequences;
+normal/sanitizer/uncached replays retain3,224 hits and zero misses each. Read
+[STRING_LOOKUP_1006.md](STRING_LOOKUP_1006.md) for scope, exact commands and costs.
+Canonical `private/boot-camp-20261018/string-lookup-fresh-a2/expected.json` SHA256:
+`72713588435f46e60ca125f99b4d825628e04ef1fc34c985e47e3c8a235a6193`.
+
+The immutable prepared CSF owner survives warm mission clones; recorded payloads
+are copied independently. CSF decoding/slot setup/UTF-8 remain supplied; missing
+fallback and nonzero CRT locale refuse/unjoined. Color and message-list display
+remain supplied. No whole dispatcher/display-chain proof or visible objective
+completion follows from the separate lookup proof/native owner composition.
+
+Full builds,117 normal/116 sanitizer CTests,1,358 Python tests and both private
+owner checks pass. Both current runners retain4,638 old sequences across10
+affected families. Actual106-tick SDL input/drawing passes; arrival image
+inspected, objectives disabled. Private logs/receipt/commands are under
+`private/boot-camp-20261018/string-lookup-*`. Local verification is not independent
+acceptance. The failed fresh-a1 cdecl harness audit remains preserved.
+
+Next recover color/message-list effects and their entered caller composition,
+then ordinary SDL objective presentation. Remaining mission effects and live
+arrival/sight scheduling still gate Objective1. Both full games remain incomplete;
+goal active. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Warm discarded Walk world previews — 2026-10-18 UTC
 
 The arrival preview now clones warm actors/Walk/Cell membership, map/floor/buffers,

@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Found-label localization](STRING_LOOKUP_1006.md) matches3,224 fresh sequences
+through actual base6F9EC0/782025/781F20, retaining early output clearing,
+lower-middle duplicate selection, unsigned ASCII folding and repeated index
+reads after aliasing stores. Normal/sanitizer/uncached replays match. The original
+loader, missing fallback, nonzero locale and full message insertion remain open;
+Boot Camp consumes CSF text through a supplied immutable UTF-8 association.
+
 [Warm discarded Boot Camp previews](BOOT_CAMP_WARM_PREVIEW_1006.md) now clone
 actual warm Walk/Cell/map/visibility/House/mission owners and rebuild all bindings.
 Discarded arrival discovery/Tag writes, source-destruction continuation and warm

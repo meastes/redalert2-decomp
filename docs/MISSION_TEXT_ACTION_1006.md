@@ -1,5 +1,11 @@
 # Mission action11 Text Trigger recovery
 
+The later [found-label lookup](STRING_LOOKUP_1006.md) supersedes the supplied
+key-passthrough localization below in the Boot Camp owner. It has a separate
+3,224-sequence original proof and immutable user-CSF association; this historical
+288-sequence dispatcher proof retains its supplied localization child. Color,
+message-list insertion and live objective display remain open.
+
 The complete base dispatcher branch `6AE2FF..6AE381` now has a readable SDL-free
 implementation. It preserves the color-child call for empty keys and, for
 nonempty keys, the rules delay load, `* 900.0` under the original toward-zero FP
