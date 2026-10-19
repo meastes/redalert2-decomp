@@ -29,6 +29,15 @@ std::string snapshot(const BootCampWalkWorld& world){
     const auto& map=world.map();const auto& f=map.floor;
     out<<unsigned(f.flags)<<' '<<f.height<<' '<<f.scale<<' '<<map.fallback.input.position.x<<' '<<map.fallback.input.position.y<<' ';
     for(const auto& p:f.planes)out<<p.x<<' '<<p.y<<' '<<p.offset<<' '<<p.limit<<' '<<p.add<<' ';
+    const auto visibility=[&](const CellVisibilityState& c){
+        out<<c.point.x<<' '<<c.point.y<<' '<<unsigned(c.primary120)<<' '<<unsigned(c.secondary121)<<' '
+           <<c.flags12c<<' '<<c.flags140<<' '<<c.counter130<<' '<<c.maximum134<<' '<<unsigned(c.redraw138)<<' ';
+    };
+    for(const auto& cell:map.cells){const auto& p=cell.attributes.input.position;
+        out<<cell.attributes.input.flags<<' ';visibility(world.visibilityWorld().at({p.x,p.y}));}
+    out<<map.fallback.input.flags<<' ';visibility(world.visibilityWorld().fallback());
+    for(const auto& [id,h]:world.missionWorld().houses())out<<id<<' '<<unsigned(h.human134)<<' '<<unsigned(h.control135)<<' '
+        <<unsigned(h.discovered13c)<<' '<<unsigned(h.field13d)<<' '<<unsigned(h.field5668)<<' '<<unsigned(h.field5669)<<' ';
     return out.str();
 }
 void finish(BootCampWalkWorld& world,int id){
@@ -58,6 +67,22 @@ int main(int argc,char** argv){try{
                 "Day1 Value-only inputs must reach shared resource records");
     }
     const auto mission=readMissionDefinition(source);BootCampWalkWorld world(assets,mission,source,rules,art);
+    for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
+        require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
+                "Every production visibility Cell must borrow actual terrain flags140");}
+    require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
+            "Fallback visibility flags must borrow the shared fallback Cell");
+    {
+        BootCampWalkWorld fallback(assets,mission,source,rules,art);
+        require(!fallback.map().table.at(0),"Stock Day1 fallback diagnostic requires missing origin");
+        const auto initial=fallback.visibilityWorld().state();
+        require(fallback.visibilityWorld().visible({0,0,104},false),"Odd-height primary fallback predicate differs");
+        const auto after=fallback.visibilityWorld().state();const auto p=fallback.map().fallback.input.position;
+        require(after.mapQueries==initial.mapQueries+2&&after.fallbackStores==initial.fallbackStores+2&&
+                p.x==0&&p.y==0&&fallback.visibilityWorld().fallback().point==TerrainCellPoint{0,0},
+                "Visibility neighbor misses must immediately forward both shared fallback assignments");
+    }
+
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
         BootCampMissionWorld trial(missing,source,rules,frame);
@@ -71,6 +96,8 @@ int main(int argc,char** argv){try{
                 "First objective mission owners differ");
         require(initialMission.registryCounts==std::array<std::int32_t,4>{5,6,6,1},"First objective shared registries differ");
         require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
+        std::map<int,const UnitDiscoveryHouse*> houseOwners;
+        for(const auto& [id,h]:trial.missionWorld().houses())houseOwners[id]=&h;
         const auto visibilityInitial=trial.visibilityWorld().state();
         require(visibilityInitial.residentCount==2&&visibilityInitial.reveals==0&&visibilityInitial.mapQueries==0&&
                 visibilityInitial.currentHouse==trial.visibilityWorld().currentHouse(),
@@ -86,6 +113,18 @@ int main(int argc,char** argv){try{
                 "Unsupported visibility House must refuse before shared state changes");
         require(trial.visibilityWorld().reveal({70,91},trial.visibilityWorld().currentHouse()),
                 "Ordinary Cell visibility composition must discover the actual objective structure");
+        const auto& sharedVisibility=trial.visibilityWorld().at({70,91});
+        require(&sharedVisibility.flags140==&trial.map().table.at(91*512+70)->flags,
+                "Sight and movement must share the actual Cell140 word");
+        const auto terrainBefore=trial.map().table.at(91*512+70)->flags;
+        CellVisibilityState snapshotCell=sharedVisibility;snapshotCell.flags140^=0x80000000u;
+        require(&snapshotCell.flags140!=&sharedVisibility.flags140&&trial.map().table.at(91*512+70)->flags==terrainBefore,
+                "A copied visibility snapshot must not retain its source flag binding");
+        require(!trial.visibilityWorld().visible({70*256+128,91*256+128,0},false)&&
+                !trial.visibilityWorld().visible({70*256+128,91*256+128,0},true),
+                "Primary/secondary predicates must read revealed shared Cell flags");
+        for(const auto& [id,identity]:houseOwners)require(&trial.missionWorld().house(id)==identity,
+                "Structure discovery must preserve House addresses borrowed by movement and actions");
         const auto visibility=trial.visibilityWorld().state();const auto& visibleCell=trial.visibilityWorld().at({70,91});
         require(visibility.reveals==1&&visibility.maskCalls==2&&visibility.redraws==1&&visibility.discoveryParents==1&&
                 visibility.discoveredResidents==1&&visibility.lastResident==1019675&&visibility.fallbackStores==0&&
@@ -190,6 +229,8 @@ int main(int argc,char** argv){try{
                 preview.alternateTypeQueries==3&&preview.alternateMissionQueries==0&&preview.alternateResult==0&&
                 preview.sightRevealAreas==1&&preview.sightReveals==1&&preview.sightRemovals==0&&
                 preview.sightMaskCalls==383&&preview.sightRedraws==282&&preview.sightFinalRange==5&&preview.sightFinalActive==1&&
+                preview.discoveryCalls==1&&preview.initialDiscovered==0&&preview.finalDiscovered==1&&
+                preview.finalOwner5668==1&&preview.finalOwner5669==1&&preview.finalOwner13c==1&&
                 preview.effectCellPointQueries==2&&preview.effectCellQueries==3&&preview.permissionQueries==1&&
                 preview.scratchStores==1&&preview.positionChildCalls==1&&preview.mapAssociationCalls==2&&preview.dirtyCalls==1&&preview.tailActiveStore==1&&
                 preview.positionCell==preview.currentCell&&preview.positionCloakExit==0&&preview.positionCloakPredicateQueries==0&&
@@ -202,9 +243,15 @@ int main(int argc,char** argv){try{
                 sequence[1].initialState59a==0&&sequence[1].initialState59c==0&&sequence[1].initialScratch==0&&
                 sequence[1].finalState59a==0&&sequence[1].finalState59c==0&&sequence[1].finalScratch==0&&
                 sequence[1].arrivalProcessCalls>sequence[0].arrivalProcessCalls&&sequence[1].sightRemovals==1&&
+                sequence[0].discoveryCalls==1&&sequence[0].finalDiscovered==1&&
+                sequence[1].initialDiscovered==1&&sequence[1].finalDiscovered==1&&sequence[1].discoveryCalls==0&&
+                sequence[1].effectCellQueries==2&&sequence[1].mapAssociationCalls==1&&
                 sequence[1].sightReveals==1&&sequence[1].tailActiveStore==trial.actor(player).flag32d,
                 "Repeated actual arrivals reset actor fields or failed shared sight/admission state");
         require(snapshot(trial)==before,"Discarded arrival sequence changed persistent source owners");
+        std::cout<<"Discarded shared discovery: arrival calls="<<sequence[0].arrivalProcessCalls<<','<<sequence[1].arrivalProcessCalls
+                 <<" discovery="<<sequence[0].discoveryCalls<<','<<sequence[1].discoveryCalls
+                 <<" Cell queries="<<sequence[0].effectCellQueries<<','<<sequence[1].effectCellQueries<<" source isolation PASS\n";
         const auto missionAfter=trial.missionWorld().state();const auto visibilityAfter=trial.visibilityWorld().state();
         require(missionAfter.textRequests==missionBefore.textRequests&&missionAfter.deferred==missionBefore.deferred&&
                 visibilityAfter.revealAreas==visibilityBefore.revealAreas&&visibilityAfter.maskCalls==visibilityBefore.maskCalls,
@@ -214,6 +261,10 @@ int main(int argc,char** argv){try{
             require(snapshot(trial)==refusalBefore,"Nonplayer update-position refusal changed live owners");break;
         }
         require(nonplayerRefused,"Nonplayer update-position preview must refuse");
+        BootCampWalkWorld warmed(assets,mission,source,rules,art);require(warmed.move(player,59,89,previewStatus),"Warm visibility preview guard needs an order");
+        warmed.composeSight(player);const auto warmBefore=snapshot(warmed);bool warmRefused=false;
+        try{(void)warmed.composeUpdatePositionPreview(player);}catch(const std::invalid_argument&){warmRefused=true;}
+        require(warmRefused&&snapshot(warmed)==warmBefore,"Initialized-only preview must refuse warmed visibility without mutation");
         BootCampWalkWorld late(assets,mission,source,rules,art);require(late.move(player,59,89,previewStatus),"Late preview guard needs an order");
         late.step();const auto lateBefore=snapshot(late);bool lateRefused=false;
         try{(void)late.composeUpdatePositionPreview(player);}catch(const std::invalid_argument&){lateRefused=true;}

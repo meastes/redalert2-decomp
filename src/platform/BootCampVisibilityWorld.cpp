@@ -4,6 +4,7 @@
 #include "sim/CellVisibilityDiscovery.hpp"
 #include "sim/CellVisibilityMask.hpp"
 #include "sim/Facing.hpp"
+#include "sim/MapVisibility.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -13,11 +14,13 @@ namespace {
 int slot(TerrainCellPoint point){return signed32(std::uint32_t(std::int32_t(point.y))*512u+std::uint32_t(std::int32_t(point.x)));}
 }
 BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,
-        const MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data):startup_(initializeVisibilityStartup()),data_(data),
-        cells_(map.cells.size()),table_(262144,nullptr),mission_(missionWorld),mapOrigin_(map.width-1),mapExtent_(map.height),
+        MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data):map_(map),startup_(initializeVisibilityStartup()),data_(data),
+        table_(262144,nullptr),fallback_(map.fallback.input.flags),mission_(missionWorld),mapOrigin_(map.width-1),mapExtent_(map.height),
         heightDivisor_(map.levelHeight),revealByHeight_(rules.boolean("General","RevealByHeight")),
         allyReveal_(rules.boolean("General","AllyReveal")){
     if(map.slots.size()!=table_.size())throw std::invalid_argument("Boot Camp visibility requires complete map slots");
+    cells_.reserve(map.cells.size());
+    for(auto& cell:map.cells)cells_.emplace_back(cell.attributes.input.flags);
     for(std::size_t i=0;i<cells_.size();++i){
         const auto& input=map.cells[i].attributes.input;auto& output=cells_[i];
         output.point={input.position.x,input.position.y};output.level11b=std::int8_t(input.level);output.identity=int(i);
@@ -55,7 +58,7 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
 CellVisibilityState& BootCampVisibilityWorld::cell(TerrainCellPoint point){
     const int index=slot(point);CellVisibilityState* found=nullptr;
     if(index>=0&&index<int(table_.size()))found=table_[std::size_t(index)];
-    if(!found){fallback_.point=point;++state_.fallbackStores;state_.fallbackPoint=point;found=&fallback_;}
+    if(!found){map_.fallback.input.position={point.x,point.y};fallback_.point=point;++state_.fallbackStores;state_.fallbackPoint=point;found=&fallback_;}
     ++state_.mapQueries;state_.lastCell=found->identity;return *found;
 }
 const CellVisibilityState& BootCampVisibilityWorld::identity(int id)const{
@@ -69,7 +72,7 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
         throw std::invalid_argument("Boot Camp visibility supports only the current player House");
     (void)at(point);
     CellVisibilityMaskWorld mask{table_,&fallback_};
-    mask.fallbackStore=[this](TerrainCellPoint p){++state_.fallbackStores;state_.fallbackPoint=p;};
+    mask.fallbackStore=[this](TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
     mask.query=[this](TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
     CellVisibilityChangeWorld world{table_,&fallback_};
     world.fallbackStore=mask.fallbackStore;world.query=mask.query;
@@ -98,6 +101,12 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
     ++state_.reveals;
     return changeCellVisibility(point,house,childArgument,world,refreshRules,services);
 }
+bool BootCampVisibilityWorld::visible(Coord coordinates,bool secondary){
+    MapVisibilityWorld world;world.direction3={1,1}; // Independently verified491620 direction3, not spread order.
+    world.borrowedCell=[this](TerrainCellPoint point){const auto& c=cell(point);return MapVisibilityCell{c.point,c.flags12c,c.flags140};};
+    MapVisibilityState state{visibilityHeightDivisor_,0,0,mission_.house(state_.currentHouse).field13d}; // Mode/override remain supplied.
+    return secondary?mapSecondaryVisibility(coordinates,state,world):mapPrimaryVisibility(coordinates,state,world);
+}
 bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint32_t refreshRules){
     return change(point,house,0,refreshRules);
 }
@@ -110,7 +119,7 @@ void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std:
     if(current==houses_.end()||requested!=&current->second)
         throw std::invalid_argument("Boot Camp sight composition supports only the current player House");
     RevealAreaWorld world{mapOrigin_,mapExtent_,table_,table_,&fallback_};
-    world.fallbackStore=[this](char,TerrainCellPoint p){++state_.fallbackStores;state_.fallbackPoint=p;};
+    world.fallbackStore=[this](char,TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
     world.query=[this](char,TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
     RevealAreaTables tables{startup_.radiusCounts,startup_.offsets,startup_.heightOffsets};
     RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second)};
@@ -126,7 +135,7 @@ void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std:
 void BootCampVisibilityWorld::refreshPostSight(Coord coordinates,std::int32_t innerRadius,
         std::int32_t outerRadius,std::uint32_t disabled){
     CellVisibilityMaskWorld mask{table_,&fallback_};
-    mask.fallbackStore=[this](TerrainCellPoint p){++state_.fallbackStores;state_.fallbackPoint=p;};
+    mask.fallbackStore=[this](TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
     mask.query=[this](TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
     PostSightRefreshWorld world{table_,&fallback_};world.fallbackStore=mask.fallbackStore;world.query=mask.query;
     PostSightRefreshServices services;

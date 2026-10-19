@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Shared visibility flags and discovery Houses — 2026-10-18 UTC
+
+The initialized discarded arrival preview now uses actual Cell12C and shared
+Cell140/terrain flags plus stable discovery Houses borrowed by movement and
+mission actions. Actual GI arrivals at Process26/52 discover once, retain373,
+and reduce position Cell queries3 ->2. Full source actor/Cell/visibility/fallback/
+House snapshots remain unchanged. Warm visibility/changed House previews refuse
+explicitly; this is not a general warm clone. Read
+[BOOT_CAMP_SHARED_DISCOVERY_1006.md](BOOT_CAMP_SHARED_DISCOVERY_1006.md).
+
+Canonical affected predicate proof:
+`private/boot-camp-20261018/shared-visibility-discovery-fresh-a1/`, expectation
+SHA256 `4e691930d663d08b710fd9c12580ed9f1363fc26abd4a3a1de2df25acb7ce81d`.
+All884 refreshed original results pass on both table/borrowed native paths;
+commands/labels/outputs retain the prior v3 projection. Normal/sanitizer/uncached
+replays pass. Both builds retain872 unchanged mask/change/reveal/post/position/
+sight results. Full builds,114 normal CTests,113 sanitizer CTests,1,349 Python
+tests and both final owner checks pass. Final106-tick actual SDL input/drawing
+acceptance and inspected arrival image are at `shared-visibility-sdl-a2/`.
+Local identity receipt is `shared-visibility-owner-receipt-a1.json`; it is not
+original evidence or independent acceptance. Exact commands/costs are in the note.
+
+Next join visibility resident traversal with actual mutable membership/Next:
+its two objective-structure associations and GI membership heads remain separate.
+Then complete warm/discarded ownership, required entered effects and ordinary
+SDL discovery before live scheduling. Arrival/sight/Objective1 remain disabled.
+Mission action requests are not completed text/audio/reveal/alliance/team effects.
+No workers, Windows actions, downloads or runtime executable-read expansion.
+
 ## Infantry revealed-Cell discovery join — 2026-10-18 UTC
 
 Complete `4C7220 -> 6C2B40` now joins the existing discovery algorithm through

@@ -118,8 +118,7 @@ struct BootCampMissionWorld::Impl {
     std::span<MissionTriggerControlRecord*> controlSlots{controlBacking};
     std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
-    std::map<int,UnitDiscoveryHouse> houses;
-    int currentHouse=-1;
+    UnitDiscoveryWorld discovery;
     StructureOwner* activeObject=nullptr;
     double messageDelay=0;
     std::uint8_t alternateTextColor=0; // Supplied scenario startup value.
@@ -202,7 +201,7 @@ struct BootCampMissionWorld::Impl {
         trigger=std::make_unique<TriggerOwner>(houseIndex(mission,triggerDefinition.house),&event->view,&actions.front()->view,frame,
             std::uint8_t(!triggerDefinition.flags[0]),std::array<std::uint8_t,3>{std::uint8_t(triggerDefinition.flags[1]),std::uint8_t(triggerDefinition.flags[2]),std::uint8_t(triggerDefinition.flags[3])});
         tag.first=&trigger->view;
-        trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
+        trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &discovery.houses.at(id);};
         trigger->services.resetPadding=[] {throw std::invalid_argument("Objective discovery does not reset a timer");return 0;};
         trigger->services.executeAction=[this](MissionTriggerAction& action,const void* actionHouse,const void* actionObject,MissionTriggerState& actionTrigger,std::uint32_t& packedCell){
             for(const auto& owner:actions)if(&owner->view==&action) {
@@ -228,13 +227,13 @@ struct BootCampMissionWorld::Impl {
                     if(definition.mode!=0||definition.arguments!=std::array<std::string,6>{"13","0","0","0","0","A"})
                         throw std::invalid_argument("Unsupported Boot Camp Make Ally action");
                     const auto houseId=[this](const void* identity){
-                        for(const auto& [id,house]:houses)if(identity==&house)return id;
+                        for(const auto& [id,house]:discovery.houses)if(identity==&house)return id;
                         throw std::invalid_argument("Foreign Boot Camp Make Ally House");
                     };
                     MissionAllyServices ally;
                     ally.resolveHouse=[this](std::int32_t value)->const void*{
                         if(value!=13)throw std::invalid_argument("Unsupported Boot Camp Make Ally lookup");
-                        allyValue=value;return &houses.at(currentHouse);
+                        allyValue=value;return &discovery.houses.at(discovery.currentHouse);
                     };
                     ally.makeAlly=[this,houseId](const void* from,const void* to,std::uint8_t announce){
                         if(allyCalls>=allyFrom.size())throw std::invalid_argument("Unexpected Boot Camp Make Ally call");
@@ -260,7 +259,7 @@ struct BootCampMissionWorld::Impl {
                     reveal.revealAroundWaypoint=[this,&action,&definition](const void* actionIdentity,const void* house,const void* object,const void* triggerIdentity,const void* packed){
                         if(actionIdentity!=&action||object!=activeObject||triggerIdentity!=&trigger->state||!packed)
                             throw std::invalid_argument("Foreign Boot Camp Reveal Around Waypoint identity");
-                        const auto houseId=[this](const void* identity){for(const auto& [id,item]:houses)if(identity==&item)return id;throw std::invalid_argument("Foreign Boot Camp Reveal House");};
+                        const auto houseId=[this](const void* identity){for(const auto& [id,item]:discovery.houses)if(identity==&item)return id;throw std::invalid_argument("Foreign Boot Camp Reveal House");};
                         ++revealRequests;revealWaypoint=integer(definition.arguments[0]);revealHouse=houseId(house);
                         revealObject=activeObject->actorKey;revealTrigger=true;revealPackedCell=*static_cast<const std::uint32_t*>(packed);
                         revealCreateTeamRequestsAtCall=createTeamRequests;revealSoundRequestsAtCall=soundRequests;
@@ -304,7 +303,7 @@ struct BootCampMissionWorld::Impl {
         for(std::size_t i=0;i<controlled.size();++i) {
             const auto& definition=mission.triggers.at(ControlledTriggers[i]);
             controlled[i]=std::make_unique<ControlledTriggerOwner>(mission,definition,frame,ControlledTimerValues[i],ControlledActionKinds[i]);
-            controlled[i]->trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &houses.at(id);};
+            controlled[i]->trigger->services.resolveHouse=[this](std::int32_t id)->const void*{return &discovery.houses.at(id);};
         }
         objectiveControl=std::make_unique<MissionTriggerControlRecord>(MissionTriggerControlRecord{
             trigger->state,trigger->services,trigger->difficultyAllowed,&trigger->view});
@@ -312,10 +311,10 @@ struct BootCampMissionWorld::Impl {
         for(std::size_t i=0;i<controlled.size();++i)controlBacking[i+1]=controlled[i]->control.get();
         controlRegistry=std::make_unique<MissionTriggerControlRegistry>(MissionTriggerControlRegistry{controlCount,controlSlots});
         for(const auto& [id,name]:mission.houses) {
-            auto& h=houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
+            auto& h=discovery.houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
         }
-        currentHouse=houseIndex(mission,mission.player);
+        discovery.currentHouse=houseIndex(mission,mission.player);
         for(const auto& definition:mission.actors)if(definition.kind==MissionActorKind::Structure&&definition.tag==ObjectiveTag) {
             if(definition.key!=1019675&&definition.key!=1019676)throw std::invalid_argument("Unexpected first-objective structure identity");
             const bool first=definition.key==1019675;
@@ -371,20 +370,27 @@ struct BootCampMissionWorld::Impl {
     }
     bool discover(int actorKey) {
         auto& object=*structures.at(actorKey);object.discovery.hasTag=object.tag!=nullptr;
-        UnitDiscoveryWorld world;world.houses=houses;world.currentHouse=currentHouse;world.mode=0;world.loading=0;world.tagContext=0;
         activeObject=&object;
-        world.tagEvent=[this](int context){
+        discovery.tagEvent=[this](int context){
             if(!activeObject||context!=0)throw std::invalid_argument("Boot Camp discovery context differs");
             MissionTagOwner owner{activeObject->tag,activeObject};
             (void)raiseMissionTagEventWithExpiration(tag.view,{4,activeObject,std::uint32_t(context),0,nullptr},&owner,emptyCell,*tagServices,*expiration);
         };
-        try {const bool result=discoverUnit(object.discovery,currentHouse,world);houses=std::move(world.houses);activeObject=nullptr;return result;}
-        catch(...) {houses=std::move(world.houses);activeObject=nullptr;throw;}
+        try {const bool result=discoverUnit(object.discovery,discovery.currentHouse,discovery);activeObject=nullptr;discovery.tagEvent={};return result;}
+        catch(...) {activeObject=nullptr;discovery.tagEvent={};throw;}
+
     }
 };
 
 BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,rules,frame)){}
 BootCampMissionWorld::~BootCampMissionWorld()=default;
+const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{return impl_->discovery.houses;}
+UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
+const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}
+bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor){
+    if(actor.hasTag||impl_->activeObject)throw std::invalid_argument("Boot Camp Infantry discovery requires coherent null Tag and no active structure event");
+    return discoverUnit(actor,impl_->discovery.currentHouse,impl_->discovery);
+}
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
 void BootCampMissionWorld::drainDeferred(){drainMissionDeferredCleanup(*impl_->cleanup);}
 BootCampMissionWorld::State BootCampMissionWorld::state()const{

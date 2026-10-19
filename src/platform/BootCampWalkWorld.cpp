@@ -12,6 +12,7 @@
 #include <cmath>
 #include <optional>
 #include <sstream>
+#include <tuple>
 namespace ra2 {
 namespace {
 bool hasAbility(const std::string& value,const char* wanted){
@@ -68,7 +69,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
             for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
         }
         houses_.emplace(id,MovementGateHouse{id,allies});
-        houseInputs_[id]={1,std::uint8_t(lower(name)==lower(mission.player)),source.boolean(name,"PlayerControl")};
+        houseInputs_[id]={1};
     }
     const auto offsets=initialInfantrySubcellOffsets();std::uint32_t seed=0x71e220;
     random_.next2=103;for(auto& x:random_.table){seed=seed*1664525u+1013904223u;x=seed;}
@@ -101,9 +102,10 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         a.flag32d=1; // Supplied startup byte shared by sight, position and admission.
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
+    missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick);
     std::map<int,InfantryWalkBinding> bindings;
-    for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);
-        bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,h.human,h.control});}
+    for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);auto& discoveryHouse=missionWorld_->house(owner);
+        bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
     walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses_,registry_,globals_,subcells_,random_,numbers_,speeds_);
     auto& membership=walking_->membership();auto& m=membership.world();
     // Named effects remain supplied, separately from actual list/occupation.
@@ -123,9 +125,10 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
-    missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick);
     visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source,rules,*map_,*missionWorld_,
         readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource));
+    m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
+    m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
 }
 bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
 bool BootCampWalkWorld::clear(int x,int y,int level)const{
@@ -170,6 +173,11 @@ std::vector<BootCampWalkWorld::PositionCompositionResult> BootCampWalkWorld::com
     BootCampWalkWorld preview(assets_,mission_,source_,rules_,art_);
     if(globals_.tick!=0||preview.actors_.at(id).ground.position!=sourceActor.ground.position)
         throw std::invalid_argument("Boot Camp scheduled update-position preview requires the initialized GI tick and position");
+    if(visibilityWorld_->state().mapQueries||missionWorld_->state().tagInstances!=2||missionWorld_->state().deferred)
+        throw std::invalid_argument("Boot Camp scheduled preview requires initialized visibility and mission owners");
+    const auto houseWords=[](const UnitDiscoveryHouse& h){return std::tuple{h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669};};
+    for(const auto& [house,h]:missionWorld_->houses())if(houseWords(h)!=houseWords(preview.missionWorld_->house(house)))
+        throw std::invalid_argument("Boot Camp scheduled preview requires initialized discovery Houses");
     preview.actors_.at(id)=sourceActor;
     preview.actors_.at(id).target494=&preview.map_->cells[targetIndex].attributes.input;
     preview.sight_.at(id)=sight_.at(id);
@@ -204,6 +212,7 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     auto& a=actors_.at(id);auto& sight=sight_.at(id);
     PositionCompositionResult result;
     auto& position=positions_.at(id);
+    result.initialDiscovered=a.object.mission.current373;
     result.initialState59a=position.state59a;result.initialState59c=position.state59c;result.initialScratch=positionScratch_;
     const void* locomotor=&a.walk; // Stable actual Walk owner, not a token or a copied record.
     const auto resident=[this,&result](std::uintptr_t cell){
@@ -256,7 +265,7 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     };effects.mission=mission;
     effects.cellPoint=[&]{++result.effectCellPointQueries;const auto word=[](int value){return std::bit_cast<std::int16_t>(std::uint16_t(value/256));};return TerrainCellPoint{word(a.ground.position.x),word(a.ground.position.y)};};
     effects.cell=[this,&result](TerrainCellPoint point){++result.effectCellQueries;if(result.effectCellQueries>1)++result.mapAssociationCalls;auto& cell=walking_->cellInput(point);
-        return InfantryPositionEffectsE1Cell{reinterpret_cast<std::uintptr_t>(&cell),point,cell.flags,0,nullptr};};
+        return InfantryPositionEffectsE1Cell{reinterpret_cast<std::uintptr_t>(&cell),point,cell.flags,std::uint8_t(visibilityWorld_->at(point).flags12c),nullptr};};
     effects.findKind6=resident;
     effects.permission=[this,&result](TerrainCellPoint point,bool high){++result.permissionQueries;
         return mapCellPermitted({point.x,point.y},high,map_->resident.permission,{map_->table,&map_->fallback.input,{},{}});};
@@ -280,6 +289,10 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
         result.dirtyPrefixExit=int(applyCellDirtyEffectPrefix({attributes.overlay,attributes.overlayData,
             attributes.input.slope,attributes.input.flags,resident.head!=-1}));
     };
+    effects.discover=[this,&result,&a,&position]{
+        if(position.target34||a.object.mission.hasTag)throw std::invalid_argument("Boot Camp position discovery requires actual null actor34/Tag");
+        ++result.discoveryCalls;(void)missionWorld_->discoverInfantry(a.object.mission);
+    };
     effects.scratchStore=[&](std::int32_t value){++result.scratchStores;positionScratch_=value;};
 
     updateInfantryPositionE1WithEffects(
@@ -289,7 +302,9 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
          position.footprintX454,position.footprintY456,a.ground.bridge79,a.onMap7d,position.flag77,a.flag32d,
          a.object.mission.current373,position.state59a,position.state59c,positionTypeFootprint_},2,parent,effects);
     result.permissionSuccessContinuation=true;
-    result.tailActiveStore=a.flag32d;
+    result.tailActiveStore=a.flag32d;result.finalDiscovered=a.object.mission.current373;
+    const auto& house=missionWorld_->house(a.object.mission.owner);
+    result.finalOwner5668=house.field5668;result.finalOwner5669=house.field5669;result.finalOwner13c=house.discovered13c;
     result.finalState59a=position.state59a;result.finalState59c=position.state59c;result.finalScratch=positionScratch_;
     const auto visibilityAfter=visibilityWorld_->state();
     result.sightRevealAreas=int(visibilityAfter.revealAreas-visibilityBefore.revealAreas);

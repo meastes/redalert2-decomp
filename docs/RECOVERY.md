@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Shared Boot Camp discovery owners](BOOT_CAMP_SHARED_DISCOVERY_1006.md) bind
+sight Cell140 directly to terrain, read actual visibility12C, and retain one
+persistent House table for movement and mission discovery. Discarded Process26/52
+arrivals discover once without source mutation. Both visibility lookup paths
+match884 original results; shared residents, warm clones and live sight remain
+open. No public/YR code or runtime executable read was added.
+
 [Infantry revealed-Cell discovery](INFANTRY_POSITION_DISCOVERY_1006.md) joins
 complete position effects to the existing discovery kernel using verified base
 Infantry dispatch. All360 original roots and normal/sanitizer/uncached replays
