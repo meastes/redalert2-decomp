@@ -1,5 +1,10 @@
 # Actor registration and Building radar footprints
 
+The subsequent [complete placement parent](RADAR_ACTOR_PLACEMENT_1006.md)
+now composes these callers on the actual owners. Its2F8 permission/status and
+visibility effect children remain open; the final next-caller paragraph below
+records this note's earlier inspection checkpoint.
+
 `RadarActorMarkers.hpp` recovers complete Infantry6D74D0/6D7500/6D7530,
 Building451800/451860/4518C0 and the shared complete6328D0 footprint selector.
 `BootCampRadarActors::updateMarker` explicitly composes these callers with the

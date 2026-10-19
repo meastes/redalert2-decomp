@@ -1,5 +1,46 @@
 # Handoff — original Boot Camp recovery
 
+## Complete actor radar placement parent — 2026-10-19 UTC
+
+Complete677-byte6D8120 now preserves the separate2F8 status-word output,
+initial visibility/373 store, Building argument-low-byte saved point, screen
+bounds and clamped reprojection, live removal/registration and late flash timer.
+Read [RADAR_ACTOR_PLACEMENT_1006.md](RADAR_ACTOR_PLACEMENT_1006.md).
+The actual Boot Camp seam lends existing coordinates/discovery/flags/markers/
+House/frame fields and joins the shared primary visibility predicate, recovered
+projection and complete marker callers into actual drawing/retirement. Building
+574 has supplied-1 startup; virtual48 coordinate association remains supplied.
+
+596 original parent sequences match with explicitly supplied child probes;
+permission/status algorithms and63B5B0 effects are not proven by this corpus.
+Native actual-GI placement -> drawing -> controlled coordinate change -> old
+removal/new registration -> timer dirty -> refusal/retirement passes, along with
+Building argument0/256 footprint handling and foreign/source isolation. Supplied
+permission0/1/status0, geometry, origins, divisor and startup stay explicit.
+This is unscheduled: it does not invoke actor discovery events or advance
+ordinary Objective1, and no tick/arrival/SDL callback adopts it.
+
+196 normal/195 ASan+UBSan CTests,46 focused Python checks, `./test.command`
+and both actual-owner profiles pass. Each profile explicitly reuses
+596+396+334+271+940+3,804=6,341 original sequences with zero misses.
+New original generation.395s; standard native test driver3.693s, sanitizer CTest
+18.880s, actual owners5.150/46.624s. Final source/binary hashes, commands and
+per-check costs: `private/boot-camp-20261020/actor-placement-receipt-a1.json`.
+Build/config/inspection/edit/preflight/total turn wall uninstrumented; concurrent
+costs are not additive. No comparison/build/check failure, unchanged original
+regeneration, workers, new runtime reads, Windows/system actions or dependency.
+Native-only refusal guards and a stronger actual-drawing check reused originals;
+both builds finished before changing that owner test. Local verification is not
+independent acceptance; only Apple Silicon macOS is tested.
+
+Next recover/join complete stock2F8 permission (Infantry6D7A10, Building452220),
+its actual status production,63B5B0 effects and the1AC/direct55A740 association.
+The direct55A740 algorithm already exists; caller identity still needs proving.
+Those permission routines are inspected, not implemented. Keep complete E1
+position/sight and other Cell-crossing prerequisites before runtime wiring. Do
+not turn the explicit visibility query or marker entry into objective progress.
+Base RA2, Yuri's Revenge and the full goal remain incomplete.
+
 ## Actual actor registration and Building footprint callers — 2026-10-19 UTC
 
 Complete6D74D0/6D7500/6D7530,451800/451860/4518C0 and6328D0 now compose
