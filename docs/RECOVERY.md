@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) matches96 original
+sequences through9,550 Cell changes/19,100 masks, ordered stores and full mutable
+Cell projections. Entry-mode capture corrects a retained oracle trace failure.
+Final replays pass;35 prior binaries retain scope. Discovery leaves remain supplied.
+
 [Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) matches96 original
 sequences through both reveal passes and numeric children. Exact8324E0+138/global
 832618 alias corrected a failed fixture. Shared flag/fallback traces match; final
