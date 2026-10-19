@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Radar resource colors](RADAR_RESOURCE_COLOR_1006.md) now join complete5DC0B0
+below the existing Cell/terrain/projection chain and bind canonical prepared
+TMP/overlay/image/resource owners.958 original sequences match, normal/sanitizer
+replays pass, and actual Day1 prepared/mutable-world checks observe live overlay
+changes without seed/mission/Walk mutation. Startup/cache/animation/variant/
+brightness policies remain explicit; production scheduling and SDL radar adoption
+stay open. No simulation or runtime executable-read expansion was introduced.
+
 [Nonlazy overlay startup](OVERLAY_STARTUP_1006.md) now recovers complete5D7630
 on the existing overlay type/image/owned records, with explicit native cache/file
 and lifetime services.588 original sequences/1,512 roots and current normal/

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/MapOverlay.hpp"
+#include "assets/OverlayTypeInputs.hpp"
 #include <bit>
 #include <cmath>
 #include <stdexcept>
@@ -23,6 +24,11 @@ int classifyMapOverlay(int overlay,const MapOverlayType* type,std::span<const Ma
     }
     if(missing)missing(overlay);
     return 0;
+}
+int classifyOverlayResource(int overlay,const OverlayTypeInputs* type,std::span<const MapResourceType> resources,
+    const std::function<void(int)>& missing){
+    MapOverlayType selected;if(overlay!=-1&&type)selected.tiberium=type->tiberium;
+    return classifyMapOverlay(overlay,type?&selected:nullptr,resources,missing);
 }
 int overlayCellPassability(const MapCellInput& cell,bool permitted,const MapOverlayType* overlay,
     std::span<const float> speeds){

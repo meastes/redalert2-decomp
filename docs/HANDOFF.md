@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Radar resource classification on shared Day1 owners — 2026-10-19 UTC
+
+Complete5DC0B0 now joins the original Cell/resident/overlay/demand/terrain/
+projection chain. The new prepared asset binding borrows canonical TMP/overlay/
+Data/resource owners. Actual prepared ore/rock/bridge checks and the actual
+BootCampWalkWorld mutable Cell query (overlay removal/restoration without seed
+mutation) pass. Read [RADAR_RESOURCE_COLOR_1006.md](RADAR_RESOURCE_COLOR_1006.md).
+
+All958 original sequences/814 classifiers/1,310 Cell roots match. Normal/sanitizer/
+uncached replays each report958 hits/zero misses; earlier398 demand answers remain
+unchanged on both rebuilt profiles.21 Python tests and12 CTests/profile pass;
+actual owner checks include all eight GI directions. A1's native assertion expected
+resource0; actual TIB2_01 uses stored index2. The test is repaired; original answers
+were unchanged. Fresh original/native13.490/.059s; normal/sanitizer drivers.524/
+1.279s. Final actual owner checks:4.173s normal/36.920s sanitizer. Costs/hashes:
+`private/boot-camp-20261020/radar-resource-receipt-a1.json`.
+Separate build/edit/repair/task costs unavailable. App rebuilt; no new SDL scope.
+
+Next compose630A00 aliased startup/native backing/first-DSurface semantics before
+production House/coverage/actor/SDL. Animation owners still refuse where unbound.
+Primary-only/default0/brightness/startup/cache policies remain supplied. Shared
+Boot Camp prepared assets must not acquire clone-preview writes without explicit
+ownership/isolation work. Live arrival/sight, ordinary Objective1, base RA2 and YR
+remain incomplete. Goal active; no workers, Windows actions/transfers, downloads,
+system changes or runtime executable-read expansion.
+
 ## GI horizontal backward-walking fix — 2026-10-19 UTC
 
 Corrected BootCampPreview Ready/Walk direction mapping: observed GI frames use
@@ -15,12 +41,11 @@ Private evidence: `private/boot-camp-20261019-facing/`. A first sandboxed launch
 failed before display initialization; display-authorized SDL runA2 passes. No
 original rendering/whole-frame fidelity or new mission progress claim follows.
 
-The resource/radar binding work was interrupted by this user-reported bug and
-is intentionally preserved uncommitted: MapOverlay shared type classifier,
-OverlayMapResources delegation and new render/PreparedRadarAssets.hpp. Those
-bindings have no current runtime caller and are not verified or complete yet.
-Resume their original/native composition and actual owner tests before adoption.
-The preceding overlay-startup milestone remains committed at e9339c7. Goal active;
+At this checkpoint the resource/radar binding work was interrupted by the
+user-reported bug. The newer opening above records its subsequent verification;
+the existing OverlayMapResources placement adapter remains unchanged. These
+bindings still have no current application producer. The preceding
+overlay-startup milestone remains committed at e9339c7. Goal active;
 ordinary Objective1/base RA2/YR remain incomplete. No workers or new runtime reads.
 
 ## Nonlazy overlay startup on actual image owners — 2026-10-19 UTC

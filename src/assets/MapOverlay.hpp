@@ -3,6 +3,7 @@
 #include "assets/MapCellChildren.hpp"
 
 namespace ra2 {
+struct OverlayTypeInputs;
 // Selected base-engine fields, not a copy of the original object layout.
 // Default/INI/registry construction is deliberately outside this boundary.
 struct MapOverlayType {
@@ -15,6 +16,10 @@ struct MapResourceType {
 // Complete classifier: signed wrapped range endpoints and first matching record.
 // An unmatched resource-marked overlay logs and returns zero, not -1.
 int classifyMapOverlay(int overlay,const MapOverlayType*,std::span<const MapResourceType>,
+    const std::function<void(int)>& missing={});
+// Same recovered classifier, borrowing field279 from the canonical image/type
+// owner rather than a separately initialized map-type projection.
+int classifyOverlayResource(int overlay,const OverlayTypeInputs*,std::span<const MapResourceType>,
     const std::function<void(int)>& missing={});
 // Complete passability root restricted to no occupants. Permission runs first;
 // supplied Wheel speeds are used for both overlay and ordinary Cell land.
