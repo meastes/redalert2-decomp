@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Shared radar terrain](RADAR_MAP_1006.md) now joins actual floor/Cell cache and
+both discovery queries beneath complete nonzero radar drawing on one canonical
+Cell/table/fallback world. All2,619 fresh sequences and15 guarded family replays
+pass. Other actor/House/resolver effects/startup/production stay supplied or open;
+no runtime executable read or public implementation was added.
+
 [Shared radar discovery](RADAR_DISCOVERY_1006.md) now joins actual568140/568280,
 neighbor and map lookup below632000/nonzero634030 alongside actual stock pixels,
 using one borrowed Cell/table/fallback world. All1,031 isolated/2,409 composed
