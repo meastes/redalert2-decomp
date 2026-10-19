@@ -21,6 +21,8 @@ struct DeviceSurfacePixelServices {
     std::function<void(std::uintptr_t,std::uint32_t)> unlock;
     std::function<void(unsigned,unsigned,std::uint32_t)> objectStore,descriptorStore;
     std::function<std::uint32_t()> pitch74,bytes70;
+    std::function<void(std::int32_t,std::int32_t)> lockEntry;
+    std::function<void()> unlockEntry;
 };
 inline std::uint32_t lockDeviceSurfacePixels(DeviceSurfacePixelView,
     std::int32_t,std::int32_t,const DeviceSurfacePixelServices&,unsigned=0);
@@ -51,6 +53,7 @@ inline bool recover(DeviceSurfacePixelView s,const DeviceSurfacePixelServices& p
 inline std::uint32_t lockDeviceSurfacePixels(DeviceSurfacePixelView s,
         std::int32_t x,std::int32_t y,const DeviceSurfacePixelServices& p,unsigned depth){
     using namespace device_pixel_detail;device_pixel_detail::depth(depth);
+    if(p.lockEntry)p.lockEntry(x,y);
     if(!p.enabled851CB0&&!p.enabledA40D28)return 0;
     if(!recover(s,p,depth)||x<0||y<0)return 0;
     if(s.lockC==0){
@@ -76,6 +79,7 @@ inline std::uint32_t lockDeviceSurfacePixels(DeviceSurfacePixelView s,
 inline bool unlockDeviceSurfacePixels(DeviceSurfacePixelView s,
         const DeviceSurfacePixelServices& p,unsigned depth){
     using namespace device_pixel_detail;device_pixel_detail::depth(depth);
+    if(p.unlockEntry)p.unlockEntry();
     if(p.enabled851CB0||p.enabledA40D28)(void)recover(s,p,depth);
     if(s.lockC<=0)return false;
     const auto left=fillSub(s.lockC,1);storeLock(s,left,p);

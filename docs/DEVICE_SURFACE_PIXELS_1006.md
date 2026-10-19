@@ -1,5 +1,10 @@
 # Device-surface locks and inherited pixels
 
+Update: [software-source device copying](DEVICE_SURFACE_COPY_1006.md) now binds
+first RadarStorage.copy8 to the actual terrain owner using recovered device locks.
+Earlier copy-unbound statements below retain their historical scope.632700 and
+production scheduling remain open.
+
 Boot Camp Objective1's action37 House sight/radar refresh needs the first radar
 surface to support its actual device contract. `DeviceSurfacePixels.hpp` recovers
 complete4AAC80 Lock,4AAE40 Unlock and4AAC60/4AAC70 metadata getters. The existing

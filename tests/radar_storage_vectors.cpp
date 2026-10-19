@@ -27,7 +27,7 @@ void guards(){
  RadarStorage storage({11,3,0,3,5,2});int x=0,y=0;RefreshRect r{17,19,0,1};storage.initialize(r,x,y,{},{});need(r==RefreshRect{17,19,0,1}&&!storage.first()&&!storage.second());
  r={0,0,3,2};bool refused=false;try{storage.initialize(r,x,y,{},[]{});}catch(const std::invalid_argument&){refused=true;}need(refused&&!storage.first());
  r={0,0,3,2};storage.initialize(r,x,y,[](auto&,auto&,auto rgb){std::fill(rgb.begin(),rgb.end(),91);},[]{});
- need(storage.first()!=storage.second()&&storage.first()->table!=storage.second()->table&&!storage.first()->table->copy8&&storage.displayBytes()==2&&storage.displayVideo()==0);
+ need(storage.first()!=storage.second()&&storage.first()->table!=storage.second()->table&&bool(storage.first()->table->copy8)&&storage.displayBytes()==2&&storage.displayVideo()==0);
  auto before=std::vector<std::uint8_t>(storage.terrainPixels().begin(),storage.terrainPixels().end());
  r={5,6,0,1};storage.initialize(r,x,y,{},{});need(std::equal(before.begin(),before.end(),storage.terrainPixels().begin()));
  std::cout<<"radar storage guards PASS\n";

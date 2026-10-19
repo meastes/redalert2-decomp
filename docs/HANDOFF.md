@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Actual device copy on the native radar owner — 2026-10-19 UTC
+
+Complete4AAF80 and the complete4AAFD0 software-source path now call actual774F00/
+clip/blitters with destination device locks. First RadarStorage.copy8 borrows the
+actual first/second fields and backing. The actual mutable Day1 check copies the
+full terrain image exactly, reads it back through device pixels, and preserves
+terrain/mission/Walk/visibility owners. Read
+[DEVICE_SURFACE_COPY_1006.md](DEVICE_SURFACE_COPY_1006.md).
+
+All390 original sequences match. Normal/sanitizer/inspection-uncached replays each
+reuse390 originals; both rebuilt profiles retain477 locks/335 pixels/3,804 copies/
+642 refresh-copy/950 copy-mark/940 coverage-refresh/8 startup answers.191 normal/
+190 sanitizer CTests,28 Python checks and both actual-map owner checks pass.
+Fresh original/native.992/.022s; CTests5.55/17.02s. No test/proof failure.
+Hashes/reports/cost limits: `private/boot-camp-20261020/device-copy-receipt-a1.json`.
+No unchanged original matrix or SDL ceremony was rerun.
+
+Next recover632700 bucket initialization and bind actual House/coverage/actor
+refresh before scheduling mission effects. Hardware-source copying refuses;
+native OS/initialization and alpha/depth-zero policy remain supplied. No SDL radar
+or ordinary Objective1 progress yet. Goal active; base RA2/YR remain incomplete.
+No runtime-read expansion/workers/Windows actions.
+
 ## Device locks and inherited pixels on native radar storage — 2026-10-19 UTC
 
 Complete4AAC80/4AAE40 and metadata getters now compose with inherited774220/

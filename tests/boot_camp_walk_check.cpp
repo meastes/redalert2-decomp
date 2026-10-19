@@ -565,6 +565,19 @@ int main(int argc,char** argv){try{
         require(storage.setDisplayPixel(1,2,0)&&storage.getDisplayPixel(1,2)==0,
                 "Device unlock must permit fresh locking and exact restoration");
         std::cout<<"Production mutable radar device pixels: borrowed first backing/read/write/unlock and terrain/world isolation PASS\n";
+        RefreshRect sourceRect{},destinationRect{};
+        refreshSurfaceRect(*storage.second(),sourceRect);refreshSurfaceRect(*storage.first(),destinationRect);
+        storage.first()->table->copy8(*storage.first(),&destinationRect,storage.second(),&sourceRect,0,255);
+        require(storage.displayPixels().data()==display&&
+                storage.displayPixels().size()==storage.terrainPixels().size()&&
+                std::equal(storage.displayPixels().begin(),storage.displayPixels().end(),storage.terrainPixels().begin())&&
+                std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin())&&snapshot(world)==before,
+                "Actual first device copy8 must copy the owned terrain without mutating source/world owners");
+        require(storage.getDisplayPixel(1,2)==std::uint32_t(storage.terrainPixels()[std::size_t(storage.first()->width)*4+2])+
+                (std::uint32_t(storage.terrainPixels()[std::size_t(storage.first()->width)*4+3])<<8),
+                "Copied display must retain actual device readback/unlock behavior");
+        std::cout<<"Production mutable radar device copy: actual first table/terrain source/backing/world isolation PASS\n";
         std::cout<<"Production mutable radar storage: whole-map Cell edit -> RGB -> pixels -> restore, shared assets/mission/Walk isolation PASS\n";
     }
     require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
