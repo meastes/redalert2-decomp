@@ -2312,7 +2312,7 @@ int main(int argc,char** argv){try{
                 "Missing actual first/fallback image must return null without creating backing");
         }
         const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
-        double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;
+        double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;std::size_t actualBuildingPixels=0;
         for(int key:{1019675,1019676}){
             auto& mission=trial->missionWorld();auto actor=mission.structureSight(key);auto& im=mission.structureTypeImageState(key);
             im.demand13e0=1;im.primary13eb=key==1019675?"ctarmy04.shp":"ctarmy01.shp";im.demand13e1=1;im.secondaryBf4=key==1019675?"ctarmy04":"ctarmy01";
@@ -2362,6 +2362,19 @@ int main(int argc,char** argv){try{
                 };
                 mission->drawStructureSprite(key,r,sprite);
                 require(blits==2,"Actual ordinary Building must compose through the full sprite parent to main/shadow requests");
+                // Explicit native pixel composition: optional depth image is
+                // supplied null; the ordinary parent's original global remains open.
+                auto pixelRequest=r;pixelRequest.tail[3]=0;
+                sprite.converter1cc=[&frame]{return static_cast<const void*>(&frame.unitConverter());};
+                std::size_t pixelCalls=0;frame.drawMap();
+                sprite.draw49eea0=[&](const TechnoSpriteBlit& b){
+                    const ShpImage* image=nullptr;
+                    for(const auto& backing:mission->structureSightType(key).imageBacking)if(backing.get()==b.image)image=backing.get();
+                    require(image,"Pixel composition must resolve the saved actual SHP owner");
+                    actualBuildingPixels+=frame.drawBuildingSpritePixels(*image,b).visible;++pixelCalls;
+                };
+                mission->drawStructureSprite(key,pixelRequest,sprite);
+                require(pixelCalls==2,"Actual Building sprite must reach the shared renderer color/depth planes");
                 draws.push_back(key);r.point={71,72};r.clip.height=99;
             };return s;
         };
@@ -2441,6 +2454,7 @@ int main(int argc,char** argv){try{
         scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
+        require(actualBuildingPixels>0,"Actual Building sprite composition must write visible pixels, not only empty requests");
         std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 -> complete Techno sprite main/shadow requests on existing loaded-image/Type/frame/mission/coordinate owners, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
     }
     {

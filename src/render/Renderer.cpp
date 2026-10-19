@@ -561,9 +561,18 @@ void Renderer::presentColors() {
         pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);
     }
 }
+BlitStats Renderer::drawBuildingSpritePixels(const ShpImage& image,const TechnoSpriteBlit& b){
+    if(b.image!=&image||b.surface!=this||b.converter!=&unitConverter())
+        throw std::invalid_argument("Building sprite image/surface/converter association unsupported");
+    if(b.zero||b.tail[0])
+        throw std::invalid_argument("Building sprite optional-depth profile unsupported");
+    const auto stats=blitOrdinarySpriteFrame(image,{b.frame,b.flags,b.zAdjust,b.gradient,b.brightness},
+        b.point,b.clip,unitConverter().shades,renderWidth_,renderHeight_,colors_,depth_,alpha_);
+    presentColors();return stats;
+}
 void Renderer::drawMap() {
     if(!valid_||!(camera==previous_))terrain();
-    colors_=ground_;presentColors();
+    colors_=ground_;depth_=groundDepth_;alpha_=groundAlpha_;presentColors();
 }
 int Renderer::hitOwnedActor(const OwnedUnitDrawScene& scene,double x,double y)const{
     double distance=1e30;int selected=-1;

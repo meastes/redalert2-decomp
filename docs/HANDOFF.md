@@ -1,5 +1,42 @@
 # Handoff — original Boot Camp recovery
 
+## Ordinary Building pixels on shared renderer planes — 2026-10-19
+
+Read [BUILDING_SPRITE_PIXELS_1006.md](BUILDING_SPRITE_PIXELS_1006.md).
+384 original raw/RLE wrapper calls verify6E00/6E01, body gradients0/2, shadow0,
+clipping/alpha/light/depth and null optional depth image with nonzero frame/198/446
+offsets. The extra2000 flag retains the same selected pixel paths; gradient0
+changes depth progression without changing a body into shadow. One shared pixel
+kernel now serves the strict old terrain facade and the explicit Building path.
+Renderer borrows the same selected converter and color/depth/alpha planes; map
+inspection initializes those planes from its existing ground owner. Actual
+static/visibility/ordinary/6D1510 composition writes visible loaded-SHP pixels,
+including auxiliary gradient0 and clone/source lifetime. No parallel buffer/cache.
+
+Normal/sanitizer each reuse384 new +420 scenery +808 prop answers:1,612 hits/zero
+misses, always current native. The scoped historical adapter checks every captured
+export byte and original Python/mapping/fixture input, retaining historical
+exporter provenance instead of requiring its old native binary.214/213 CTests,
+11 Python guards, both actual owners and SDL256ticks pass. Horizontal GI captures
+match prior inspected captures byte-for-byte. Initial all-zero-tail owner guard
+refusals, one diagnostic compile failure and its stale-binary run remain rejected
+at their true scope. Zero/nonzero-tail original pixel answers agree; no original/
+native mismatch. Receipt: `private/building-pixels-receipt-a1.json`.
+Generation4.651s; final builds37.40s/40.75s, owners5.23s/77.53s, SDL7.07s.
+Concurrent costs nonadditive; other costs/unavailable measurements in receipt.
+Local validation is not independent acceptance.
+
+Next join actual converter state/selection (including49EEA0's17C flag store) and
+optional depth-image backing/children. The native pixel kernel currently has no
+17C writer; do not call matching pixels complete converter/wrapper state parity.
+Nonnull optional image/foreign converter/surface refuse; unused frame/offset
+words with null image are preserved. Startup/reset/presentation and mode/House/
+timer/Cell services remain supplied. Other frame/partner/animation454/special
+43ABD0 children, live sight/arrival and Objective1 stay open and unscheduled.
+No workers/runtime-read expansion, Windows/system/Xcode/DRM action or public
+implementation/dependency. Both games incomplete; only Apple Silicon macOS tested.
+
+
 ## Shared Techno sprite parent on Building owners — 2026-10-19
 
 Read [TECHNO_SPRITE_DRAW_1006.md](TECHNO_SPRITE_DRAW_1006.md).

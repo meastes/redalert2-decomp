@@ -14,6 +14,7 @@
 #include "render/ShadowCache.hpp"
 #include "render/VoxelCache.hpp"
 #include "render/Scenery.hpp"
+#include "render/TechnoSpriteDraw.hpp"
 #include "render/StaticTerrainTraversal.hpp"
 #include "render/DynamicTraversal.hpp"
 #include "render/TacticalViewport.hpp"
@@ -149,6 +150,9 @@ public:
     bool centerProp(std::size_t index); // Cycle the ordinary non-tree props only.
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawMap(); // Terrain/scenery inspection, without a dummy actor/Simulation.
+    // Explicit unscheduled ordinary SHP pixels on this renderer's current planes.
+    // Supplied converter/surface association; null optional depth image; unused frame/offset words retained.
+    BlitStats drawBuildingSpritePixels(const ShpImage&,const TechnoSpriteBlit&);
     void drawOwned(const Simulation&,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawOwned(OwnedUnitDrawFrame,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     // Nearest projected actor bounds are a temporary host picking policy.

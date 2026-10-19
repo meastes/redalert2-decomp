@@ -1,5 +1,16 @@
 # Guarded reuse of complete original generations (v2)
 
+The [Building pixel profile](BUILDING_SPRITE_PIXELS_1006.md) adds the scoped
+`compare_scenery_current.py` adapter for420 scenery/808 prop original answers.
+Every original Python/mapping/render/asset/synthetic input and receipt is checked.
+The captured exported bytes, rather than a rerun of the old exporter executable,
+are the original inputs; all are independently hash-matched. Historical exporter
+provenance stays unchanged in the origin. Current runner/source identity is
+separate in reports/audits; missing or changed bytes refuse. Normal/sanitizer each
+report1,228 historical hits/zero misses and always run current native. No receipt
+migration, native verdict caching or unchanged original regeneration occurs.
+
+
 The [GI Mark redraw binding](BOOT_CAMP_MARK_REDRAW_1006.md) extends the existing
 `compare_membership_current.py` adapter with `--family redraw` for17,272 historical
 redraw results. It keeps the original receipt/inspection/Python dependencies

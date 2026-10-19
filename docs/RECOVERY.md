@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Ordinary Building pixels](BUILDING_SPRITE_PIXELS_1006.md) extend the shared raw/
+RLE kernel for6E00/6E01 and body gradient0 with384 original surface comparisons.
+Explicit actual Structure/Type/SHP -> Renderer composition now writes visible
+pixels on existing planes; startup/reset/converter association remain supplied.
+Converter17C state and optional depth images are open; no production frame/sight/
+arrival/Objective1 schedule. Normal/sanitizer reuse1,612 new/retained answers;
+214/213 CTests and SDL pass. This is not complete wrapper-state or frame fidelity.
+
+
 [Shared Techno sprites](TECHNO_SPRITE_DRAW_1006.md) recover complete6D1510 with
 actual Building brightness/byte predicates/Type getter and height/FTOL children
 against832 original sequences. Explicit static/visibility/ordinary composition

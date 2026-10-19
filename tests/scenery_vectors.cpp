@@ -62,13 +62,13 @@ int main(int argc,char** argv) {
         } else if(op=="P") {
             int frames,h,light;std::cin>>frames>>h>>light;
             for(const auto& i:ra2::staticTerrainDrawInputs(frames,h,std::int16_t(light)))std::cout<<i.frame<<' '<<i.flags<<' '<<i.zAdjust<<' '<<i.gradient<<' '<<i.brightness<<' ';
-        } else if(op=="B"||op=="I"||op=="F") {
+        } else if(op=="B"||op=="I"||op=="F"||op=="G") {
             std::string path;int w,h,frame,gradient,z,brightness,flags;ra2::PixelPoint at;ra2::PixelRect clip;
             std::cin>>path>>w>>h>>frame>>at.x>>at.y>>clip.x>>clip.y>>clip.width>>clip.height>>flags>>z>>gradient>>brightness;
             std::vector<std::uint16_t> colors(std::size_t(w)*h),depth(colors.size()),alpha(colors.size());
             for(auto* plane:{&colors,&depth,&alpha})for(auto& v:*plane)std::cin>>v;
             std::vector<ra2::Palette16> palettes;
-            if(op=="B"||op=="F") {
+            if(op=="B"||op=="F"||op=="G") {
                 palettes.resize(53);for(auto& row:palettes)for(auto& v:row)std::cin>>v;
             } else {
                 std::string pal;int shades;std::array<int,3> tint;std::cin>>pal>>tint[0]>>tint[1]>>tint[2]>>shades;
@@ -78,6 +78,7 @@ int main(int argc,char** argv) {
             const auto image=ra2::readShp(ra2::readFile(path));
             if(op=="F")for(const auto& input:ra2::staticTerrainDrawInputs(int(image.frames.size()),z,std::int16_t(brightness)))
                 ra2::blitTerrainFrame(image,input,at,clip,palettes,w,h,colors,depth,alpha);
+            else if(op=="G")ra2::blitOrdinarySpriteFrame(image,{frame,flags,z,gradient,brightness},at,clip,palettes,w,h,colors,depth,alpha);
             else ra2::blitTerrainFrame(image,{frame,flags,z,gradient,brightness},at,clip,palettes,w,h,colors,depth,alpha);
             std::cout<<hash(words(colors))<<' '<<hash(words(depth));
         } else if(op=="L") {
