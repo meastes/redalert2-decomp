@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/MissionDefinition.hpp"
 #include "sim/MissionEvent.hpp"
+#include "sim/UnitDiscovery.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -64,6 +65,10 @@ public:
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;
+    const std::map<int,UnitDiscoveryHouse>& houses()const;
+    UnitDiscoveryHouse& house(int);
+    const UnitDiscoveryHouse& house(int)const;
+    bool discoverInfantry(UnitDiscoveryActor&);
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;

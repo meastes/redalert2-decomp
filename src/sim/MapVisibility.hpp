@@ -18,6 +18,10 @@ struct MapVisibilityWorld {
     std::function<void(char,TerrainCellPoint)> query;
     std::function<void(const MapVisibilityCell&,int)> neighbor;
     std::function<void(TerrainCellPoint)> fallbackStore;
+    // Optional actual Cell owner lookup. Returns fields consumed immediately by
+    // the predicate; no persistent mirror/table is needed. It performs the same
+    // fallback assignment as a table lookup and must not substitute permission.
+    std::function<MapVisibilityCell(TerrainCellPoint)> borrowedCell;
 };
 // Complete base predicates, including height projection and actual direction-3
 // neighbor lookup. Flag names remain numeric; these do not implement fog drawing.

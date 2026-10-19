@@ -26,6 +26,7 @@ public:
     };
 private:
     struct Resident {int actorKey=0,next=-1;std::uint8_t flags14=1;Coord coordinates;};
+    MutableUnitMap& map_;
     VisibilityStartup startup_;
     VisibilityData data_;
     std::vector<CellVisibilityState> cells_;
@@ -36,15 +37,17 @@ private:
     BootCampMissionWorld& mission_;
     State state_;
     int mapOrigin_=0,mapExtent_=0,heightDivisor_=0;
+    int visibilityHeightDivisor_=104; // Separate verified5440D0 stock value, not a global alias.
     std::uint8_t revealByHeight_=0,allyReveal_=0;
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
 public:
     BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
-        const MutableUnitMap&,BootCampMissionWorld&,VisibilityData);
+        MutableUnitMap&,BootCampMissionWorld&,VisibilityData);
     BootCampVisibilityWorld(const BootCampVisibilityWorld&)=delete;
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
+    bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
     void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);
     void refreshPostSight(Coord,std::int32_t innerRadius,std::int32_t outerRadius,std::uint32_t disabled);
@@ -52,6 +55,7 @@ public:
     int currentHouse()const{return state_.currentHouse;}
     const VisibilityStartup& startup()const{return startup_;}
     const CellVisibilityState& at(TerrainCellPoint point)const;
+    const CellVisibilityState& fallback()const{return fallback_;}
     State state()const{return state_;}
 };
 }

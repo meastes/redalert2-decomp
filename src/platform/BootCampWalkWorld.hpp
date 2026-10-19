@@ -34,7 +34,7 @@ private:
     WalkMovementNumerics numbers_;
     InfantryWalkType type_;
     std::map<int,MovementGateHouse> houses_;
-    struct House {float speed=1;std::uint8_t human=0,control=0;};
+    struct House {float speed=1;};
     std::map<int,House> houseInputs_;
     std::vector<std::optional<UnitAdmissionRegistry>> registry_;
     std::array<std::uint32_t,108> speeds_{};
@@ -62,8 +62,8 @@ private:
     OriginalRandomState random_;
     CellResidentKind6State residentSearch_;
     std::set<std::pair<int,int>> blocked_;
-    std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
+    std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     bool clear(int x,int y,int level) const;
     std::vector<int> directRoute(int,Coord) const;
@@ -84,7 +84,8 @@ public:
         int alternateQueries=0,alternateTypeQueries=0,alternateMissionQueries=0,alternateResult=-1;
         int effectCellPointQueries=0,effectCellQueries=0;
         int permissionQueries=0,scratchStores=0,positionChildCalls=0,mapAssociationCalls=0,dirtyCalls=0;
-        int tailActiveStore=0;
+        int tailActiveStore=0,discoveryCalls=0,initialDiscovered=0,finalDiscovered=0;
+        std::uint8_t finalOwner5668=0,finalOwner5669=0,finalOwner13c=0;
         int arrivalNotifications=0,arrivalKind=-1,arrivalProcessCalls=0;
         Coord arrivalPosition{};
         std::uintptr_t positionCell=0;

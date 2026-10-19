@@ -59,8 +59,28 @@ int main(int argc,char** argv){try{
             w.query=[](char k,TerrainCellPoint p){event(k,int(p.x),int(p.y));};
             w.neighbor=[&](const auto& c,int d){event('n',int(&c-cells.data()),d);};
             w.fallbackStore=[](TerrainCellPoint p){event('f',int(p.x),int(p.y));};
-            const bool result=secondary?mapSecondaryVisibility(p,s,w):mapPrimaryVisibility(p,s,w);
-            event('R',int(result),int(cells[3].point.x),int(cells[3].point.y));
+            // Both production borrowed lookup and legacy table lookup must
+            // match the same original trace, including stored-point neighbor
+            // identity and fallback assignments. Reset logical state between.
+            const auto initial=cells;std::ostringstream tableTrace,borrowedTrace;
+            auto* originalOutput=std::cout.rdbuf(tableTrace.rdbuf());
+            try {
+                const bool result=secondary?mapSecondaryVisibility(p,s,w):mapPrimaryVisibility(p,s,w);
+                event('R',int(result),int(cells[3].point.x),int(cells[3].point.y));
+                cells=initial;int selected=-1;
+                w.borrowedCell=[&](TerrainCellPoint point){
+                    const int slot=int(point.y)*512+int(point.x);auto* cell=slot>=0&&slot<262144?table[std::size_t(slot)]:nullptr;
+                    if(!cell){cells[3].point=point;w.fallbackStore(point);cell=&cells[3];}
+                    selected=int(cell-cells.data());return *cell;
+                };
+                w.neighbor=[&](const auto&,int d){event('n',selected,d);};
+                std::cout.rdbuf(borrowedTrace.rdbuf());
+                const bool resultBorrowed=secondary?mapSecondaryVisibility(p,s,w):mapPrimaryVisibility(p,s,w);
+                event('R',int(resultBorrowed),int(cells[3].point.x),int(cells[3].point.y));
+                std::cout.rdbuf(originalOutput);
+            }catch(...){std::cout.rdbuf(originalOutput);throw;}
+            if(tableTrace.str()!=borrowedTrace.str())throw std::runtime_error("Borrowed visibility lookup changed original table behavior");
+            std::cout<<tableTrace.str();
         }else if(op=='H'){
             int mode=0;in>>mode;UnitDiscoveryHouse h;h.human134=std::uint8_t(readByte(in));h.control135=std::uint8_t(readByte(in));
             event(unsigned(discoveryHouseControlled(h,mode)));

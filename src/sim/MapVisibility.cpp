@@ -6,7 +6,8 @@
 namespace ra2 {
 namespace {
 std::int16_t word(std::uint32_t v){return std::bit_cast<std::int16_t>(std::uint16_t(v));}
-MapVisibilityCell& lookup(TerrainCellPoint p,const MapVisibilityWorld& w,char kind){
+MapVisibilityCell& lookup(TerrainCellPoint p,const MapVisibilityWorld& w,char kind,MapVisibilityCell& scratch){
+    if(w.borrowedCell){if(w.query)w.query(kind,p);scratch=w.borrowedCell(p);return scratch;}
     if(w.cells.size()!=262144||!w.fallback)throw std::invalid_argument("Visibility requires complete table and shared fallback");
     if(w.query)w.query(kind,p);
     const int index=int(p.y)*512+int(p.x);
@@ -24,13 +25,14 @@ bool query(Coord p,const MapVisibilityState& s,const MapVisibilityWorld& w,bool 
     const int shift=q/2+int(odd);
     const TerrainCellPoint point{word(std::uint32_t(p.x/256)-std::uint32_t(shift)),
                                  word(std::uint32_t(p.y/256)-std::uint32_t(shift))};
-    auto* cell=&lookup(point,w,'i');
+    MapVisibilityCell scratch;
+    auto* cell=&lookup(point,w,'i',scratch);
     const auto blocked=[&](const MapVisibilityCell& c){return secondary?(c.flags140&2)!=0:(c.flags12c&8)!=0;};
     if(odd&&!blocked(*cell)){
         if(w.neighbor)w.neighbor(*cell,3);
         const TerrainCellPoint next{word(std::uint32_t(int(cell->point.x))+std::uint32_t(int(w.direction3.x))),
                                     word(std::uint32_t(int(cell->point.y))+std::uint32_t(int(w.direction3.y)))};
-        cell=&lookup(next,w,'w');
+        cell=&lookup(next,w,'w',scratch);
     }
     return !blocked(*cell);
 }
