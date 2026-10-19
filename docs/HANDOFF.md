@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Stock Techno Cell coverage parents — 2026-10-19 UTC
+
+Complete6C83F0/6C86F0 now implement stock virtual3AC/3B0 Cell counters/flags in a
+separate unwired kernel. Preserve repeated distinct Owner/current-House/map queries,
+late range, saved coordinates, signed division/word wrap, strict wrapped square
+comparison, separate flag stores and final House188/refresh/redraw ordering.
+Read [TECHNO_COVERAGE_1006.md](TECHNO_COVERAGE_1006.md).
+
+All252 fresh original parents match ordered events/stores/final records. Four
+Python checks, both focused CTests and three final guarded replays pass. Original
+1.489s/native0.029s; final builds0.909s/0.803s. Failed preflight/configuration/build
+attempts remain private; no comparison mismatch. App/owner hashes retain the prior
+106-tick SDL baseline; no GUI rerun/runtime change. Receipt:
+`private/boot-camp-20261019/coverage-receipt-a1.json`.
+
+Named virtual/House/height/map/refresh/redraw children and initialization remain
+supplied. The native traversal bound is explicit, not a clamp/rollback. Next join
+actual House/height/map children and entered permission/type/634030, then production
+owners/warm clones/scan caller before removing runtime refusal. Diplomacy/action37/
+ordinary SDL Objective1 and both games remain incomplete; goal active. No workers,
+Windows actions, downloads or runtime executable-read expansion.
+
 ## Production House threat-grid ownership — 2026-10-19 UTC
 
 Explicit unscheduled `composeHouseThreatGrid` now borrows the existing seven
