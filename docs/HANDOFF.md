@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Stock software copy and refresh parent join — 2026-10-19 UTC
+
+Actual774F00/434AE0/434B40 zero-alpha/depth transfers now reuse the single775190
+clip helper and shared stock lock/pitch/unlock with all four blitters and actual
+CRT overlap movement. Explicit stock copy8 binding joins634030 zero mode on the
+same geometry/pixel/lock owners; finish6324A0 remains supplied here. Preserve first
+flag low-byte selection (second unused), same-surface double locks, failure cleanup,
+row source width, repeated pitch queries and forward transparent reverse wrappers.
+Read [SURFACE_COPY_1006.md](SURFACE_COPY_1006.md).
+
+All3,804 standalone/642 complete parent fresh calls match. Fresh shared-lock
+pixel300/mark950 retain all earlier results. Thirty-one Python checks, eight focused
+CTests/profile and24 guarded replays pass. Original copy10.960s/parent1.677s;
+native.199s/.047s; final configs6.823s/9.155s, builds3.741s/3.499s. Other costs
+private; task/repair wall unavailable. Copy A1 caught mistaken flag-number hypothesis;
+corrected native selection/cases then fresh A2 passed, failure retained. CRT span
+preflight boundaries corrected before original execution. Final hash-only gradient
+inspection metadata has fresh copyA3/parentA2 proofs and replays. Receipt:
+`private/boot-camp-20261019/surface-copy-receipt-a1.json`. App/owner hashes retain
+prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next combine actual copy and actual6324A0/pixels in one refresh on shared owners.
+Existing mark proofs still use supplied copy8. ActorC0/CC/resolver/nonzero632000/
+original surface startup, coverage/redraw/power and production/warm/scan joins
+remain open. Ordinary SDL Objective1 and both games incomplete; goal active.
+No workers/Windows/downloads/runtime-read expansion.
+
 ## Linked surface clipping — 2026-10-19 UTC
 
 Complete775190 now has one separate rendering helper, reusing actual41FDF0

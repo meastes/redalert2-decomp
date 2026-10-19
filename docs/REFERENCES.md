@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Stock software copy](SURFACE_COPY_1006.md) now joins actual copy/clip/locks/
+blitters/CRT transfers to the zero-mode refresh parent on shared borrowed owners,
+with zero alpha/depth planes. All3,804 standalone/642 parent fresh calls and24
+guarded family replays pass. Mark finish/stock startup/production adoption stay
+open. No public implementation/dependency or runtime read was added.
+
 [Stock surface pixels](SURFACE_PIXEL_1006.md) now joins actual774220/lock/format/
 pitch/width/unlock below the single mark/refresh kernels on shared surface fields.
 All300 standalone and950 joined fresh sequences match pixels/lock stores, including
