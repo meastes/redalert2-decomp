@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Resident search joins radar terrain colors — 2026-10-19 UTC
+
+Complete471760 now borrows the existing scenario gate/kind/Next services and both
+Cell list heads, preserving low-byte list selection, full signed kind, exact
+returned identity and match-before-Next order. It composes beneath complete4712C0,
+631250 and630B70. Read [CELL_RESIDENT_SEARCH_1006.md](CELL_RESIDENT_SEARCH_1006.md).
+
+All288 standalone and254 composed sequences pass (350 joined searches,48 terrain/
+24 projection joins); normal/sanitizer/uncached replays each report288/254 hits
+and zero misses. Earlier254 supplied-resident color answers remain unchanged on
+both rebuilt profiles. Five Python checks and five CTests/profile pass. Fresh
+original/native costs.032/.018s and2.207/.041s; normal replay wall.178/.254s.
+Build/edit/task/repair costs unavailable. Receipt:
+`private/boot-camp-20261020/resident-search-receipt-a1.json`.
+No runtime/GUI adoption; authored lists/kind/type/image/brightness and remaining
+color leaves retain their supplied scopes. Earlier app evidence stays unchanged.
+
+Actual Day1 owner inspection finds7,659 Cells/214 tile indexes/225 overlays and
+no current flag100. Next retain raw TMP file provenance on existing prepared tile
+owners, bind recovered resource classification and recover the entered5DD000
+image/color branches; overlay families on this map require that child. Then join
+actual630A00 startup/native storage/relevant first-DSurface semantics before
+production House/coverage/actor and SDL integration. Do not turn native input
+inspection into original startup evidence. Live arrival/sight and first ordinary
+SDL Objective1 remain incomplete, as do both games. Goal active. No workers,
+Windows actions, transfers, downloads, system changes or runtime-read expansion.
+
 ## Cell radar colors join terrain and projection — 2026-10-19 UTC
 
 Complete4712C0 now borrows existing MapCellAttributes/TileSweepType/Data
