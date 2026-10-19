@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) matches
+242 original shared-state sequences, including570 ordinary list calls,582 gadget
+traversals and1,115 node draws. Low-byte force, post-draw live Next, slot reuse and
+ordered late diagnostic mutations are verified. Production owners/UI remain open.
+
 [Message node drawing](MESSAGE_NODE_DRAWING_1006.md) matches371 original
 sequences /567 complete6F1620 roots with actual admission/font/HSV/focus/text
 children and original vtable. Signed timing, conditional clipping, saved versus
