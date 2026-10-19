@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[House alliance prerequisites](HOUSE_ALLIANCE_1006.md) follow independently
+fingerprinted/executed exact-base routines. No public/YR/recomp implementation,
+dependency or runtime executable read was added. CRT comparison remains a named
+supplied child; complete mutation/production joins remain open.
+
 [Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
 Production waypoint ownership uses authored storage/bindings over existing
 independently verified exact-base kernels. No public/YR/recomp implementation,

@@ -900,3 +900,9 @@ target_link_libraries(mission-waypoint-building-services-vectors PRIVATE ra2_sim
 if(BUILD_TESTING)
   add_test(NAME mission-waypoint-building-services-domain COMMAND mission-waypoint-building-services-vectors --guards)
 endif()
+
+add_executable(house-alliance-vectors tests/house_alliance_vectors.cpp)
+target_link_libraries(house-alliance-vectors PRIVATE ra2_sim)
+if(BUILD_TESTING)
+  add_test(NAME house-alliance-domain COMMAND house-alliance-vectors --guards)
+endif()

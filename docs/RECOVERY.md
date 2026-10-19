@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[House alliance prerequisites](HOUSE_ALLIANCE_1006.md) match 1,305 fresh
+original sequences through complete eligibility, House lookup and country finder.
+All raw byte values, wrapped shifts, duplicate slots and late callback mutations
+are covered. Comparison semantics and initial owners remain supplied; no complete
+MakeAlly, production diplomacy or ordinary objective claim follows.
+
 [Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
 Production action17 composes the previously original-verified kernels on actual
 world owners. Native warm/disabled/undefined/nested/lifetime/isolation checks and

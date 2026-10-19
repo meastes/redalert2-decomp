@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[House alliance prerequisites](HOUSE_ALLIANCE_1006.md) add separate complete
+nonnull eligibility, House resolver and country ordinal kernels on borrowed live
+House/type/registry fields. Named string comparison and initial associations stay
+supplied. Full MakeAlly mutation and production diplomacy adoption remain open.
+
 [Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
 Production action17 binds actual two-pass waypoint/map/reveal/visibility/resident
 effects to shared world records. Nested discovery scopes the outer Building;
