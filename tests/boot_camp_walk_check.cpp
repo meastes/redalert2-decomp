@@ -325,6 +325,32 @@ void buildingOwnerCheck(const MissionDefinition& mission,const Ini& source,const
 }
 void revealOwnerCheck(const GameAssets& assets,const MissionDefinition& mission,const Ini& source,const Ini& rules,const Ini& art){
     const auto make=[&]{return std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);};
+    {
+        auto original=make();
+        require(original->visibilityWorld().scenarioFlags()==0x8080u&&
+                !source.boolean("SpecialFlags","FogOfWar",1),
+                "Actual Day1 SpecialFlags must load map FogOfWar=no into scenario first dword");
+        const auto unchanged=snapshot(*original);auto changed=original->clone();
+        auto& bytes=BootCampWalkWorldInspection::scenario(*changed);bytes[1]|=0x10;
+        require(changed->visibilityWorld().scenarioFlags()==0x9080u&&snapshot(*original)==unchanged,
+                "Warm scenario first word must remain independent of source");
+        auto survivor=changed->clone();changed.reset();
+        const auto before=survivor->visibilityWorld().state().refreshes;
+        require(survivor->visibilityWorld().reveal({57,89},survivor->visibilityWorld().currentHouse())&&
+                survivor->visibilityWorld().state().refreshes==before+1,
+                "Default actual Cell change must read cloned live scenario flags, not fixed zero");
+        const auto explicitBefore=survivor->visibilityWorld().state().refreshes;
+        (void)survivor->visibilityWorld().reveal({58,89},survivor->visibilityWorld().currentHouse(),0);
+        require(survivor->visibilityWorld().state().refreshes==explicitBefore&&snapshot(*original)==unchanged,
+                "Explicit diagnostic snapshot must stay separate and preserve source");
+        original.reset();auto warm=survivor->clone();survivor.reset();
+        const auto warmBefore=warm->visibilityWorld().state().refreshes;
+        (void)warm->visibilityWorld().reveal({59,89},warm->visibilityWorld().currentHouse());
+        require(warm->visibilityWorld().scenarioFlags()==0x9080u&&
+                warm->visibilityWorld().state().refreshes==warmBefore+1,
+                "Live scenario binding must survive source destruction and warm cloning");
+        std::cout<<"Actual scenario flags: map FogOfWar, live default/explicit snapshot, warm clone/source destruction PASS (refresh child supplied)\n";
+    }
     auto live=make();const auto before=snapshot(*live);auto fork=live->clone();
     require(scenarioWaypoint(BootCampWalkWorldInspection::scenario(*fork),6)==TerrainCellPoint{71,95}&&
             BootCampWalkWorldInspection::radius(*fork)==9&&BootCampWalkWorldInspection::heightScale(*fork)==104&&

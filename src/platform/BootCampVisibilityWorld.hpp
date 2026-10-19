@@ -13,6 +13,7 @@
 #include "sim/VisibilityStartup.hpp"
 #include "sim/MissionWaypointReveal.hpp"
 #include <map>
+#include <optional>
 
 namespace ra2 {
 struct SurfaceRefreshServices;struct RadarPixelServices;struct SurfaceRefreshScratch;
@@ -54,7 +55,7 @@ private:
     MissionWaypointRevealRules waypointRules_;
     std::int32_t waypointHeightScale_=104;
     RevealAreaWorld revealWorld();
-    void applyRevealArea(const TechnoSightRequest&,bool sight,std::uint32_t refreshRules);
+    void applyRevealArea(const TechnoSightRequest&,bool sight,std::optional<std::uint32_t> refreshRules);
 
     int mapOrigin_=0,mapExtent_=0,heightDivisor_=0;
     int visibilityHeightDivisor_=104; // Separate verified5440D0 stock value, not a global alias.
@@ -64,7 +65,7 @@ private:
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
     CellVisibilityState& radarCell(const MapCellInput&);
-    bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
+    bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::optional<std::uint32_t> refreshRules);
 public:
     BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
         MutableUnitMap&,BootCampMissionWorld&,VisibilityData,
@@ -84,10 +85,11 @@ public:
     void withRadarNotifications(RadarStorage&,const std::int32_t& originX,
         const std::int32_t& originY,const std::function<void()>&);
     const CellRedrawQueue& redrawQueue()const{return redrawQueue_;}
+    std::uint32_t scenarioFlags() const; // Live first dword of the existing scenario owner.
     bool visible(Coord,bool secondary);
-    bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
+    bool reveal(TerrainCellPoint,int house,std::optional<std::uint32_t> refreshRules=std::nullopt);
     std::uint8_t revealWaypoint(std::int32_t);
-    void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);
+    void revealSight(const TechnoSightRequest&,std::optional<std::uint32_t> refreshRules=std::nullopt);
     void refreshPostSight(Coord,std::int32_t innerRadius,std::int32_t outerRadius,std::uint32_t disabled);
     const void* house(int identity)const;
     int currentHouse()const{return state_.currentHouse;}

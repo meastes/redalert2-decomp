@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Scenario SpecialFlags](SCENARIO_SPECIAL_FLAGS_1006.md) now initialize/load via
+complete68B320/68B5A0 on the existing scenario bytes. Default Cell/sight/waypoint
+changes read the live word; diagnostic snapshots remain explicit.613 original
+sequences verify parent order/low bits/session gates with supplied registry/INI
+children. Both training maps set FogOfWar=no, disabling the local47BE00 gate.
+Incoming unmanaged bits/registry absence/session association remain supplied;
+full startup and runtime sight/objective scheduling remain incomplete.
+
 [Late scenario flags](CELL_VISIBILITY_LIVE_FLAGS_1006.md) now have an explicit
 complete Cell-parent API that rereads the owning association after discovery,
 preserving both entry/live Cell gates.578 original parents verify child mutation

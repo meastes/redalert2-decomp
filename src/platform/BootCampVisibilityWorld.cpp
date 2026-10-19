@@ -1,3 +1,4 @@
+#include "sim/ScenarioSpecialFlags.hpp"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampVisibilityWorld.hpp"
 #include "sim/CellVisibilityChange.hpp"
@@ -48,6 +49,16 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
     waypointRules_.range54c=rules.integer("General","RevealTriggerRadius");
     if(waypointRules_.range54c<0)throw std::invalid_argument("Negative supplied reveal radius");
     scenario_.resize(0x632+4*702,0xff);
+    // The containing allocation/constructor and session association stay supplied.
+    // Registry absence is an explicit portable policy, never a host registry read.
+    std::uint32_t flags=0;
+    ScenarioFlagRegistryServices flagRegistry;
+    flagRegistry.open=[](std::uint32_t&){return 2;};
+    initializeScenarioSpecialFlags(flags,flagRegistry);
+    readScenarioSpecialFlags(flags,0,0,[&source](std::string_view key,std::uint32_t fallback){
+        return source.boolean("SpecialFlags",std::string(key),std::uint8_t(fallback));
+    });
+    for(unsigned i=0;i<4;++i)scenario_[i]=std::uint8_t(flags>>(8*i));
     for(const auto& [key,value]:source.section("Waypoints")){
         std::size_t a=0,b=0;const int index=std::stoi(key,&a),packed=std::stoi(value,&b);
         if(a!=key.size()||b!=value.size()||index<0||index>=702||packed<0||packed%1000>=512||packed/1000>=512||!suppliedWaypoints_.emplace(index,true).second)
@@ -126,7 +137,7 @@ void BootCampVisibilityWorld::withRadarNotifications(RadarStorage& storage,
     try{operation();}catch(...){radarNotificationEffect_={};throw;}
     radarNotificationEffect_={};
 }
-bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint32_t childArgument,std::uint32_t refreshRules){
+bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint32_t childArgument,std::optional<std::uint32_t> refreshRules){
     if(house!=state_.currentHouse)
         throw std::invalid_argument("Boot Camp visibility supports only the current player House");
     (void)at(point);
@@ -154,7 +165,8 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
         discoverVisibleCellResidents(starting,discoverer,notify,discovery);
     };
     ++state_.reveals;
-    return changeCellVisibility(point,house,childArgument,world,refreshRules,services);
+    return changeCellVisibilityWithLiveRefreshFlags(point,house,childArgument,world,
+        [this,refreshRules]{return refreshRules?*refreshRules:scenarioFlags();},services);
 }
 CellVisibilityState& BootCampVisibilityWorld::radarCell(const MapCellInput& input){
     if(&input==&map_.fallback.input)return fallback_;
@@ -187,13 +199,17 @@ void BootCampVisibilityWorld::refreshRadar(SurfaceRefreshServices& refresh,Radar
     RadarMapBinding binding(radar,map_.floor,map_.levelHeight,state,world);
     refreshSurfaces(refresh,scratch);
 }
+std::uint32_t BootCampVisibilityWorld::scenarioFlags()const{
+    std::uint32_t flags=0;for(unsigned i=0;i<4;++i)flags|=std::uint32_t(scenario_.at(i))<<(8*i);
+    return flags;
+}
 bool BootCampVisibilityWorld::visible(Coord coordinates,bool secondary){
     MapVisibilityWorld world;world.direction3={1,1}; // Independently verified491620 direction3, not spread order.
     world.borrowedCell=[this](TerrainCellPoint point){const auto& c=cell(point);return MapVisibilityCell{c.point,c.flags12c,c.flags140};};
     MapVisibilityState state{visibilityHeightDivisor_,0,0,mission_.house(state_.currentHouse).field13d}; // Mode/override remain supplied.
     return secondary?mapSecondaryVisibility(coordinates,state,world):mapPrimaryVisibility(coordinates,state,world);
 }
-bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint32_t refreshRules){
+bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::optional<std::uint32_t> refreshRules){
     return change(point,house,0,refreshRules);
 }
 const void* BootCampVisibilityWorld::house(int identity)const{
@@ -205,7 +221,7 @@ RevealAreaWorld BootCampVisibilityWorld::revealWorld(){
     world.query=[this](char,TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
     return world;
 }
-void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std::uint32_t refreshRules){applyRevealArea(request,true,refreshRules);}
+void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std::optional<std::uint32_t> refreshRules){applyRevealArea(request,true,refreshRules);}
 std::uint8_t BootCampVisibilityWorld::revealWaypoint(std::int32_t index){
     auto* current=&waypointHouses_.at(state_.currentHouse);auto* rules=&waypointRules_;
     MissionWaypointRevealWorld globals{current,rules,waypointHeightScale_};
@@ -219,11 +235,11 @@ std::uint8_t BootCampVisibilityWorld::revealWaypoint(std::int32_t index){
     services.reveal=[this](Coord p,std::int32_t range,MissionWaypointRevealHouse* h,auto a,auto b,auto c,auto d,auto e){
         if(h!=&waypointHouses_.at(state_.currentHouse))throw std::invalid_argument("Foreign waypoint House");
         ++state_.waypointAreaCalls;
-        applyRevealArea({p,range,house(state_.currentHouse),a,b,c,d,e},false,0);
+        applyRevealArea({p,range,house(state_.currentHouse),a,b,c,d,e},false,std::nullopt);
     };
     ++state_.waypointReveals;return revealMissionWaypoint(index,globals,services);
 }
-void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,bool sight,std::uint32_t refreshRules){
+void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,bool sight,std::optional<std::uint32_t> refreshRules){
     const auto* requested=static_cast<const RevealAreaHouse*>(request.house);
     const auto current=mission_.houses().find(state_.currentHouse);
     // Validate by address before dereferencing. A House from another world (even

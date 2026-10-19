@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Scenario SpecialFlags](SCENARIO_SPECIAL_FLAGS_1006.md) identify FogOfWar bit1000
+through complete68B320/68B5A0.613 original sequences verify273 initializers/343
+readers with supplied registry/GetBool children. Actual Boot Camp scenario bytes
+now feed the late Cell getter; both supplied training maps explicitly disable
+FogOfWar. Constructor/allocation/global association outside these parents remains
+inspected/supplied, not complete startup. No live sight/objective or original-game
+observation claim follows; only Apple Silicon macOS is tested.
+
 [Late scenario flags](CELL_VISIBILITY_LIVE_FLAGS_1006.md) now verify complete
 499FC0 with redraw/discovery mutations of globalA3D290, its first dword and the
 live Cell140 gate.578 original parents match the new explicit late-getter API;
