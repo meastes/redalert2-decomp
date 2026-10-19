@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## House grid with actual stock actor threat — 2026-10-19 UTC
+
+Separate scoped `HouseActorThreat` now joins complete4F3420/54E370 to actual
+stock6D3E50/4532F0/type/kind children on shared borrowed owners. Preserve existing
+single kernels, saved type/null bypass and all grid/Owner/ordered-store behavior.
+Object Cell1A4 and initial records remain supplied; no production scheduling.
+Read [HOUSE_ACTOR_THREAT_1006.md](HOUSE_ACTOR_THREAT_1006.md).
+
+All743 fresh grid roots match, including1,814 actual stock threat calls. Both
+targeted builds,4 focused CTests/profile,16 Python tests and12 guarded replays pass.
+Application/owner hashes retain the previous106-tick SDL scope; no GUI rerun or
+new objective claim. Originals28.098s/native0.055s; configurations8.281s/10.636s,
+builds1.733s/1.599s. Other check costs private; repair/task wall unavailable.
+No comparison failure/cache/whole inventory/closed finalizer rerun. Receipt:
+`private/boot-camp-20261018/grid-actor-receipt-a1.json`.
+
+Next join actual Object current-Cell/repeated map lookups on shared map/fallback,
+then production grid/table ownership and remaining map/redraw/type/image effects
+before diplomacy/action37. Startup/session/Team/audio/scheduling/UI/ordinary SDL
+Objective1 remain open; both games incomplete and goal active. No workers/Windows
+actions/runtime executable-read expansion.
+
 ## Stock actor threat on owned Boot Camp records — 2026-10-19 UTC
 
 Complete6D3E50/4532F0 now execute with actual stock type/kind/getter children in

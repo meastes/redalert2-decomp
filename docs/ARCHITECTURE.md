@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[House grid with stock actor threat](HOUSE_ACTOR_THREAT_1006.md) now joins
+complete4F3420/54E370 to actual6D3E50/4532F0 and stock type/kind children on the
+same borrowed owners. All743 fresh grid roots and12 guarded replays match.
+Object Cell1A4/startup remain supplied; actual map, production grid/table ownership
+and diplomacy/action37 adoption remain open. No runtime read or SDL change.
+
 [Stock actor threat](TECHNO_THREAT_1006.md) recovers complete6D3E50/4532F0 with
 actual stock type/kind getters, then borrows shared GI type and actual Building
 fields through an unscheduled production seam. All3,053 original sequences match;
