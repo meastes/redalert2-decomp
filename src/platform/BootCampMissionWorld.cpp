@@ -750,6 +750,26 @@ void BootCampMissionWorld::drawStructureOrdinaryFromAssets(int key,PixelPoint& p
     };
     drawStructureOrdinary(key,point,clip,threshold,alternate,children);
 }
+const void* BootCampMissionWorld::structureSpriteConverter(int key,SpriteConverterSelectionServices s)const{
+    if(s.type80||s.owner1b4||s.schemesB8c||s.index15f40||s.houseCC||s.currentHouseA35db4)
+        throw std::invalid_argument("Building sprite selector competing owner service");
+    const auto& a=*impl_->structures.at(key);
+    s.type80=[&]{return a.expiration.state.type418;};
+    s.owner1b4=[&]()->const void*{return a.discovery.owner==-1?nullptr:&impl_->discovery.houses.at(a.discovery.owner);};
+    s.schemesB8c=[&](const void* p)->const void*{
+        const auto table=impl_->buildingType(p).spriteSchemeTableB8c;
+        if(table)throw std::invalid_argument("Building sprite Type scheme table backing unbound");
+        return table;
+    };
+    s.index15f40=[&](const void* p){
+        for(const auto& [id,h]:impl_->discovery.houses)if(p==&h)return h.radarScheme15f40;
+        throw std::invalid_argument("Building sprite selector foreign/null House");
+    };
+    s.currentHouseA35db4=[&]()->const void*{return &impl_->discovery.houses.at(impl_->discovery.currentHouse);};
+    // Actual Building41B2E0 returns null, ret4. No alternate owner fabricated.
+    s.houseCC=[](std::int32_t arg)->const void*{if(arg!=1)throw std::invalid_argument("Building CC argument");return nullptr;};
+    return selectSpriteConverter(s);
+}
 void BootCampMissionWorld::drawStructureSprite(int key,const BuildingSpriteRequest& request,TechnoSpriteServices s){
     if(s.kind2c||s.building1386||s.typeB48||s.coordinates48||s.height1b8||s.predicate1bc||s.predicate1c0||
             s.predicateC0||s.brightness3f8||s.image||s.objectC8||s.houseCC||s.objectKind2c)

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "render/SpriteConverterSelection.hpp"
 #include "assets/GameAssets.hpp"
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
@@ -141,6 +142,8 @@ public:
     std::int16_t buildingAmbient(int cellIdentity,TerrainCellPoint storedPoint)const;
     const CellLight& lightingAt(const MapCell&) const;
     int unitBrightnessAt(const MapCell&) const;
+    // Supplied asset scheme -> existing converter association, no new palette cache.
+    SpriteConverterSelectionServices spriteConverterSelectionServices()const;
     const UnitLightConverter& unitConverter() const {return houseUnitConverter(houseConverters_,houseScheme_);}
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;

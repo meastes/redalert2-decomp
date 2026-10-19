@@ -561,12 +561,31 @@ void Renderer::presentColors() {
         pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);
     }
 }
+SpriteConverterSelectionServices Renderer::spriteConverterSelectionServices()const{
+    SpriteConverterSelectionServices s;
+    s.globalBackingAB6EFC=[this]()->const void*{return &assets_.playerColors;};
+    s.schemeAtOffset=[this](const void* backing,std::uint32_t offset)->const void*{
+        const auto index=offset/4;
+        if(offset%4||backing!=&assets_.playerColors||index>=assets_.playerColors.size())
+            throw std::invalid_argument("Sprite scheme outside supplied renderer backing");
+        auto it=assets_.playerColors.begin();std::advance(it,index);return &*it;
+    };
+    s.converter30c=[this](const void* scheme)->const void*{
+        std::size_t index=0;for(const auto& entry:assets_.playerColors){
+            if(scheme==&entry)return &houseConverters_.at(index);++index;
+        }
+        throw std::invalid_argument("Foreign renderer sprite scheme");
+    };
+    return s;
+}
 BlitStats Renderer::drawBuildingSpritePixels(const ShpImage& image,const TechnoSpriteBlit& b){
-    if(b.image!=&image||b.surface!=this||b.converter!=&unitConverter())
+    if(b.image!=&image||b.surface!=this)
         throw std::invalid_argument("Building sprite image/surface/converter association unsupported");
     if(b.zero||b.tail[0])
         throw std::invalid_argument("Building sprite optional-depth profile unsupported");
-    auto& converter=houseConverters_.at(houseScheme_);
+    auto selected=std::find_if(houseConverters_.begin(),houseConverters_.end(),[&](const auto& c){return b.converter==&c;});
+    if(selected==houseConverters_.end())throw std::invalid_argument("Building sprite foreign renderer converter");
+    auto& converter=*selected;
     const auto stats=blitConvertedSpriteFrame({converter.field17c,converter.shades,{}},&image,
         {b.frame,b.flags,b.zAdjust,b.gradient,b.brightness},b.point,b.clip,
         renderWidth_,renderHeight_,colors_,depth_,alpha_);
