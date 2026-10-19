@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Complete message surface consumer — 2026-10-19 UTC
+
+Complete600830 now joins actual CRT scratch/copy, fitting/width and the single
+aligned text/pixel composition. All348 original calls match all2048 scratch units,
+scroll, box, font, pixels and ordered projected events. Preserve caret validation,
+forced final NUL, masking, five-unit scrolling, adjusted signed segment counts,
+background height saved before width measurement, per-segment reveal/box stores,
+composition cursor splitting and late suppression clearing. Read
+[MESSAGE_TEXT_1006.md](MESSAGE_TEXT_1006.md). Canonical expectations:
+`private/boot-camp-20261018/message-consumer-fresh-a1/expected.json`, SHA256
+`06385084c1cea9deeae8da837415e4bb4284413d222d9ebeefc0ce89504727c1`.
+
+Normal/sanitizer/uncached replays retain348 hits/zero misses; both rebuilt text
+runners retain810 alignment and278 prior text cases each. Both full builds,
+124 normal/123 sanitizer CTests and1,395 Python tests pass; final native review
+preserves the saved background-height load and passes focused checks/replays.
+Application and12 other runners remain hash-identical; closed proofs/SDL retain
+scope without rerunning. Initial records and named nonzero IME refresh/fill/line/
+surface/SetRect services remain supplied. Actual zero-context IME update executes
+in16 cases; nonzero conversion/fill/cursor rasterization remain unrecovered. No
+new runtime executable read/cache or production visible-text SDL claim follows.
+Local verification is not independent acceptance.
+
+Next recover6F1620 admission/color/typewriter through this actual consumer, then
+stable production font/list/expiry/drawing owners, warm discarded previews and
+ordinary SDL visible objectives. The application still records objective requests
+only. Live sight/arrival and remaining mission effects still gate Objective1.
+Both full games remain incomplete; goal active. No workers, Windows actions/
+transfers or downloads.
+
 ## Complete RGB/alignment caller — 2026-10-19 UTC
 
 Complete5FE1B0 now joins actual measurement, clipping/rectangle/color setters and

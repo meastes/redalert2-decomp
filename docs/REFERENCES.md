@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Message surface consumer](MESSAGE_TEXT_1006.md) follows independently inspected/
+executed exact-base600830, CRT/probe and existing text instructions. No public/YR/
+recomp/CRT source, extracted payload, new dependency or runtime executable read
+was incorporated. Nonzero IME/fill/line services remain supplied boundaries.
+
 [RGB/aligned text](FONT_ALIGNMENT_1006.md) follows independently inspected/
 executed exact-base caller/setter/text/metric/glyph/color instructions. No public/
 YR/recomp code, extracted payload, new dependency or runtime executable read was

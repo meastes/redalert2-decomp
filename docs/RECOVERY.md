@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Message surface consumer](MESSAGE_TEXT_1006.md) matches348 complete original
+600830 roots through actual CRT/probe/fit/width/alignment/text/glyph children.
+Scratch/scroll/segment/box/pixel state is verified. Actual zero-context IME runs;
+nonzero refresh/fill/line leaves remain supplied. Node/production UI stay open.
+
 [RGB/aligned text](FONT_ALIGNMENT_1006.md) matches810 complete original
 caller roots with actual measurement/setters/text/glyph/color/binding. Signed
 wrapped alignment, default selection and late clip X/Y are verified. Initial
