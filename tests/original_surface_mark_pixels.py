@@ -15,7 +15,7 @@ class SurfaceMarkPixelsOracle(SurfaceRefreshMarksOracle):
    for off,v in ((12,lock),(16,bpp if i==0 else 3-bpp),(20,PIXELS[i]+offset)):self.change(SURF+i*0x100+off,v)
    data=bytes((j*29+0x34+i*37)&255 for j in range(2048));self.u.mem_write(PIXELS[i],data);self.expected[PIXELS[i]-ARENA:PIXELS[i]-ARENA+2048]=data
   for off,a in {0x24:0x774220,0x5c:0x411370,0x60:0x4112f0,0x70:0x4113b0,0x74:0x4113c0}.items():self.change(VT+off,a)
-  kw['writes']=[*kw.get('writes',()),*[(SURF+i*0x100+12,4) for i in (0,1)],*[(p,2048) for p in PIXELS]];kw['inputs']=RANGES.items();super().checked_call(root,args,ecx,**kw)
+  kw['writes']=[*kw.get('writes',()),*[(SURF+i*0x100+12,4) for i in (0,1)],*[(p,2048) for p in PIXELS]];kw['inputs']=[*kw.get('inputs',()),*RANGES.items()];super().checked_call(root,args,ecx,**kw)
  def write(self,u,access,p,n,value,ctx):
   if self.active:
    who=next((i for i in (0,1) if p==SURF+i*0x100+12),None)
