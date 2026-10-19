@@ -11,6 +11,7 @@
 #include "render/RadarMap.hpp"
 #include "render/RadarRefresh.hpp"
 #include "render/RadarStorage.hpp"
+#include "render/Redraw.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -113,6 +114,9 @@ const CellVisibilityState& BootCampVisibilityWorld::at(TerrainCellPoint point)co
 void BootCampVisibilityWorld::redrawCell(int id){
     ++state_.redraws;state_.lastCell=id;
     if(redrawEffect_)redrawEffect_(id); // Otherwise retain the explicit supplied recorder boundary.
+}
+void BootCampVisibilityWorld::requestMapRedraw(){
+    requestMapRedrawZero(&redrawQueue_.dirtyD7D);
 }
 void BootCampVisibilityWorld::withCellRedraw(const std::int32_t& frame,const CellRedrawView& view,
         const std::function<void()>& operation){

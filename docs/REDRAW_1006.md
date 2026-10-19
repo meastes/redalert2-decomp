@@ -1,5 +1,11 @@
 # Supplied RA2 1.006 redraw requests and dirty regions
 
+The later [GI Mark binding](BOOT_CAMP_MARK_REDRAW_1006.md) now uses the argument-
+zero request on the actual shared Tactical owner. Use its explicit current-native
+reuse command after native-only edits; the historical driver's mixed source
+guard below intentionally retains its original scope. Frame consumers/clearing
+remain unjoined. The older unwired wording below describes its checkpoint.
+
 October 14, 2026, following actor checkpoint `796af52`. **17,272 fresh original/
 native results**, normal and ASan/UBSan replays pass. These are redraw request and
 queue kernels; caller/frame scheduling and runtime integration remain open. The

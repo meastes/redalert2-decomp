@@ -142,10 +142,11 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     m.services.liveVisibilityGate=[this]{return missionWorld_->discoveryMode();};
     m.services.liveNotificationArgument=[this]{return missionWorld_->currentHouse();};
     m.services.notify=[this](int id,int house){(void)missionWorld_->discoverInfantry(actors_.at(id).object.mission,house);};
-    m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
+    m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};
+    membership.redrawMap=[this]{visibilityWorld_->requestMapRedraw();};membership.specialEvent=[](int,int){};
     walking_->arrivalNotification=[](int,int){};
     walking_->dirty=[this](int cell){(void)dirtyCell(cell);};
-    walking_->animation=[](int,int,int,int){};
+    walking_->animation=[](int,int,int,int){throw std::invalid_argument("Boot Camp Infantry animation4DC effect unjoined");};
     walking_->targetIdentity=[this](const void* p){
         for(std::size_t id=0;id<map_->cells.size();++id)
             if(p==&map_->cells[id].attributes.input)return int(id)+1;
@@ -158,13 +159,15 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     };
     walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
-    if(initialize)for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     auto residents=[this](int cell){return residentServices(cell);};
     auto discovered=[this](int actor,int house){return discoverResident(actor,house);};
     if(visibilitySource)visibilityWorld_=visibilitySource->clone(*map_,*missionWorld_,residents,discovered,numbers_.squareRoot);
     else visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source_,rules_,*map_,*missionWorld_,
         readVisibilityData(readFile(preparedDataPath(assets_.engineDataSource,"visibility-data.bin")),assets_.engineDataSource),
         actors_.size()+2,residents,discovered,numbers_.squareRoot);
+    // Visibility construction does not query residents. Keep startup's supplied
+    // visibility services until after Mark, but give its redraw the actual owner.
+    if(initialize)for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     missionWorld_->bindWaypointReveal([this](std::int32_t index){return visibilityWorld_->revealWaypoint(index);});
     sightRegistry_.clear();
     // Scenario order is a supplied bounded association, not original logic-list

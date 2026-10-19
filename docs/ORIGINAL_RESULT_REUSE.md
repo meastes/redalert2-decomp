@@ -1,5 +1,11 @@
 # Guarded reuse of complete original generations (v2)
 
+The [GI Mark redraw binding](BOOT_CAMP_MARK_REDRAW_1006.md) extends the existing
+`compare_membership_current.py` adapter with `--family redraw` for17,272 historical
+redraw results. It keeps the original receipt/inspection/Python dependencies
+unchanged, records current native identities separately and executes all current
+native commands. It does not treat old native pass/fail as reusable evidence.
+
 The [Infantry recalculation](INFANTRY_RECALCULATION_1006.md) work extends the
 existing `compare_membership_current.py` adapter with `--family resident` for
 784 historical resident-Cell sequences. Original inspection/listed Python sources

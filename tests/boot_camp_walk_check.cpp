@@ -24,6 +24,38 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static void markRedrawBindingCheck(BootCampWalkWorld& w,int id){
+        auto& member=w.walking_->membership();auto& actor=w.actors_.at(id);
+        auto& queue=w.visibilityWorld_->redrawQueue_;
+        const auto prior=w.missionWorld_->state();const auto count=queue.countE0;
+        const auto bound=member.redrawMap;int requests=0;
+        member.redrawMap=[&]{
+            if(actor.redraw75!=1)throw std::runtime_error("Mark must store actual actor redraw before Tactical request");
+            ++requests;bound();
+        };
+        queue.dirtyD7D=0;actor.redraw75=0;member.mark(id,0);member.mark(id,1);
+        if(requests!=1||queue.dirtyD7D!=1||queue.countE0!=count)
+            throw std::runtime_error("Mark must dirty shared Tactical without inventing Cell queue entries");
+        queue.dirtyD7D=0;actor.redraw75=0x81;member.mark(id,0);member.mark(id,1);
+        if(requests!=1||queue.dirtyD7D||actor.redraw75!=0x81)
+            throw std::runtime_error("Nonzero raw redraw byte must suppress map request");
+        actor.redraw75=0;member.mark(id,0);member.mark(id,1);
+        if(requests!=2||queue.dirtyD7D!=1)throw std::runtime_error("Cleared actor redraw must issue another shared request");
+        member.redrawMap=bound;
+        auto warm=w.clone();queue.dirtyD7D=0;warm->visibilityWorld_->redrawQueue_.dirtyD7D=0;
+        warm->actors_.at(id).redraw75=0;warm->walking_->mark(id,0);warm->walking_->mark(id,1);
+        if(queue.dirtyD7D||warm->visibilityWorld_->redrawQueue_.dirtyD7D!=1)
+            throw std::runtime_error("Warm Mark redraw binding leaked into source Tactical");
+        auto survivor=warm->clone();warm.reset();survivor->visibilityWorld_->redrawQueue_.dirtyD7D=0;
+        survivor->actors_.at(id).redraw75=0;survivor->walking_->mark(id,0);survivor->walking_->mark(id,1);
+        if(survivor->visibilityWorld_->redrawQueue_.dirtyD7D!=1)
+            throw std::runtime_error("Mark redraw lost Tactical after source destruction");
+        if(w.missionWorld_->state().textRequests!=prior.textRequests||w.missionWorld_->state().triggerDestroyed!=prior.triggerDestroyed)
+            throw std::runtime_error("Map redraw must not manufacture Objective1");
+        actor.walk.moving34=1;actor.walk.head={};actor.reset5cc=1;bool refused=false;
+        try{w.walking_->order(id,nullptr);}catch(const std::invalid_argument& e){refused=std::string(e.what()).find("animation4DC effect unjoined")!=std::string::npos;}
+        if(!refused||actor.reset5cc)throw std::runtime_error("Entered unsupported animation must refuse after original reset store");
+    }
     static void dirtyBindingCheck(BootCampWalkWorld& w,int actor){
         auto& membership=w.walking_->membership();
         const int cell=membership.cellId(membership.walkMap().coordinate(w.actor(actor).ground.position));
@@ -618,6 +650,8 @@ int main(int argc,char** argv){try{
     auto invalidColors=readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin"));
     {auto bytes=*invalidColors.storage;bytes.back()^=1;bool refused=false;try{(void)readMessageColorData(Data(std::move(bytes)),assets.engineDataSource);}catch(const std::runtime_error&){refused=true;}require(refused,"Changed message-color bytes must refuse");}
     const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);buildingOwnerCheck(mission,source,rules,strings,colors,assets);revealOwnerCheck(assets,mission,source,rules,art);BootCampWalkWorld world(assets,mission,source,rules,art);
+    require(world.visibilityWorld().redrawQueue().dirtyD7D==1&&world.visibilityWorld().redrawQueue().countE0==0,
+        "Startup GI Mark must dirty actual Tactical without queuing Cells");
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -1914,6 +1948,12 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual GI membership discovery: live mode/House, Cell gates, repeated notify, source isolation/destruction and no synthetic objective PASS\n";
     }
     std::string status;int acceptedRoutes=0;
+    {
+        const auto before=snapshot(world);auto redraw=world.clone();
+        BootCampWalkWorldInspection::markRedrawBindingCheck(*redraw,player);
+        require(snapshot(world)==before,"Actual Mark redraw checks changed source owners");
+        std::cout<<"Actual GI Mark redraw: shared Tactical, actor-before-map order, raw gate/repeat, warm/source-destruction isolation and animation refusal PASS\n";
+    }
     {
         const auto before=snapshot(world);auto dirty=world.clone();
         BootCampWalkWorldInspection::dirtyBindingCheck(*dirty,player);

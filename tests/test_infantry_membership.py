@@ -32,6 +32,19 @@ class InfantryMembershipEvidence(unittest.TestCase):
   current['sources']['src/assets/ResidentCellPreparation.cpp']='new';replay.validate(old,e,r,'receipt',current)
   current['sources']['tests/original_resident_cell.py']='changed'
   with self.assertRaises(ValueError):replay.validate(old,e,r,'receipt',current)
+ def test_redraw_replay_keeps_original_dependencies_and_receipt(self):
+  old=replay.redraw
+  origin=dict(inspection='exact',sources={'src/render/Redraw.cpp':'old','tests/original_redraw.py':'original','tests/compare_redraw.py':'generator'})
+  meta=dict(identities=origin,evidence_mode='fresh-original')
+  e=dict(executable_sha256=old.PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=['M 0 0 0 1 0 0'],expected=[['result']],labels=['redraw'],evidence=meta)
+  r=dict(meta,expectations_sha256='receipt');current=copy.deepcopy(origin)
+  current['sources']['src/render/Redraw.cpp']='borrowed-current';replay.validate(old,e,r,'receipt',current)
+  for key in ('tests/original_redraw.py','tests/compare_redraw.py'):
+   bad=copy.deepcopy(current);bad['sources'][key]='changed'
+   with self.assertRaises(ValueError):replay.validate(old,e,r,'receipt',bad)
+  bad=copy.deepcopy(current);bad['inspection']='other'
+  with self.assertRaises(ValueError):replay.validate(old,e,r,'receipt',bad)
+  with self.assertRaises(ValueError):replay.validate(old,e,r,'wrong',current)
  def test_old_receipt_and_all_original_dependencies_remain_checked(self):
   old=replay.mark;identity=dict(inspection='base',sources={'src/sim/UnitMark.cpp':'old','tests/original_unit_mark.py':'original'})
   e=dict(executable_sha256=old.PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=[old.command()],expected=[['S']],labels=['test'],

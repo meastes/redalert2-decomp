@@ -85,6 +85,8 @@ public:
     void withRadarNotifications(RadarStorage&,const std::int32_t& originX,
         const std::int32_t& originY,const std::function<void()>&);
     const CellRedrawQueue& redrawQueue()const{return redrawQueue_;}
+    // Object Mark and Cell redraw share one actual Tactical+D7D owner.
+    void requestMapRedraw();
     std::uint32_t scenarioFlags() const; // Live first dword of the existing scenario owner.
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::optional<std::uint32_t> refreshRules=std::nullopt);
