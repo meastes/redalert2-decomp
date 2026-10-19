@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "render/SpriteConverterSelection.hpp"
+#include "assets/BuildingDepthImage.hpp"
 #include "assets/GameAssets.hpp"
 #include "sim/Simulation.hpp"
 #include "render/Lighting.hpp"
@@ -45,6 +46,8 @@ class Renderer {
     std::map<std::array<int,3>,std::vector<Palette16>> terrainPalettes_;
     std::vector<UnitLightConverter> houseConverters_;
     std::size_t houseScheme_=0;
+    BuildingDepthImageState buildingDepthState_;
+    std::shared_ptr<const ShpImage> buildingDepthImage_; // One explicit shared depth-image owner.
     int extraUnitLight_=0;
     MapLightSettings lightSettings_;
     std::vector<CellLight> mapLights_;
@@ -144,6 +147,9 @@ public:
     int unitBrightnessAt(const MapCell&) const;
     // Supplied asset scheme -> existing converter association, no new palette cache.
     SpriteConverterSelectionServices spriteConverterSelectionServices()const;
+    // Explicit preparation only; optional-depth drawing remains refused.
+    std::shared_ptr<const ShpImage> prepareBuildingDepthImage();
+    const ShpImage* buildingDepthImage()const{return buildingDepthImage_.get();}
     const UnitLightConverter& unitConverter() const {return houseUnitConverter(houseConverters_,houseScheme_);}
     Point project(double x,double y,double z=0) const;
     Position unproject(double x,double y,double z) const;

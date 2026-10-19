@@ -6,6 +6,7 @@
 #include "sim/BuildingCoordinates.hpp"
 #include <new>
 #include "assets/PreparedData.hpp"
+#include "assets/BuildingDepthImage.hpp"
 #include "render/RampGeometry.hpp"
 #include "render/VoxelRampShadow.hpp"
 #include "render/UnitBaseDepth.hpp"
@@ -560,6 +561,11 @@ void Renderer::presentColors() {
         const int sx=std::min(renderWidth_-1,int(x/camera.zoom)),sy=std::min(renderHeight_-1,int(y/camera.zoom));
         pixels[std::size_t(y)*width+x]=expand565(colors_[std::size_t(sy)*renderWidth_+sx]);
     }
+}
+std::shared_ptr<const ShpImage> Renderer::prepareBuildingDepthImage(){
+    buildingDepthImage_.reset();
+    auto image=std::make_shared<const ShpImage>(loadBuildingDepthImage(assets_.store,buildingDepthState_));
+    buildingDepthImage_=std::move(image);return buildingDepthImage_;
 }
 SpriteConverterSelectionServices Renderer::spriteConverterSelectionServices()const{
     SpriteConverterSelectionServices s;
