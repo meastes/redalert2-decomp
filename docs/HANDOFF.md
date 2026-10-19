@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Shared message lifecycle and ordinary list drawing — 2026-10-19 UTC
+
+Complete4CF260 for ordinary text-node chains and5B5B30's editor-byte0 path now
+join actual insertion/expiry/node/text pixels over the same research list/slots/
+focus/font/surface. All242 original sequences match snapshots after every action
+and the ordered trace:641 insertion,208 expiry,570 ordinary list,582 gadget and
+1,115 node calls. Preserve low-byte force once, ignored draw returns and live Next
+after each draw, including refusal. Nonzero editor and arbitrary gadget profiles
+stay outside scope. Read [MESSAGE_LIST_DRAWING_1006.md](MESSAGE_LIST_DRAWING_1006.md).
+Canonical `private/boot-camp-20261018/message-pipeline-fresh-a1/expected.json`:
+`9b8cbd77b94617f429cc1b1f63f181272c9e446ebf3c2940e1461859eecee7ce`.
+
+Normal/sanitizer/uncached replays retain242 hits/zero misses each. Both builds,
+126 normal/125 sanitizer CTests and1,403 Python tests pass. Application and16
+prior runners are hash-identical; closed evidence/SDL retain scope. Fresh driver
+27.129s versus replay0.288/2.794/2.494s; private receipt records identities/costs.
+Heap/time/audio/surface/IME/fill/line and initial records remain supplied. Text
+pixels are actual, fill/line requests traced only. Diagnostic link/head/eligibility
+mutations are not gameplay observations. No new cache/dependency/runtime read.
+Local verification is not independent acceptance or visible-objective SDL.
+
+Next stable production message/font/surface ownership, warm discarded previews
+and source-destruction checks, then required fill/line raster recovery or explicit
+adapter scope and ordinary SDL visible text. Editor/input branches stay separate.
+The application still records objective requests only. Live sight/arrival and
+remaining effects still gate Objective1; both games remain incomplete, goal active.
+No workers, Windows actions/transfers or downloads.
+
 ## Complete message node drawing — 2026-10-19 UTC
 
 Complete6F1620 now joins actual4CF240 admission,497A50 font,4FF050 HSV,

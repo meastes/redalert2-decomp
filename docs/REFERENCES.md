@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) uses
+independently inspected/executed exact-base list/gadget/insertion/expiry/node/text
+instructions and constructor-associated original tables. No public/YR/CRT/lifted
+code, extracted payload, new dependency or runtime executable read was added.
+
 [Message node drawing](MESSAGE_NODE_DRAWING_1006.md) uses independently
 inspected/executed exact-base node/admission/font/focus/HSV/text instructions and
 constructor-associated original vtable. Existing authored HSV is reused and

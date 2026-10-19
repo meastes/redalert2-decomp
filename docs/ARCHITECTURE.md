@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) joins
+insertion/expiry/ordinary5B5B30/complete text-chain4CF260/node/text pixels on the
+same research owners. All242 original sequences match after every action. Editor
+paths, production ownership, warm clones and visible-text SDL remain open.
+
 [Message node drawing](MESSAGE_NODE_DRAWING_1006.md) joins complete6F1620
 admission/font/HSV/focus/typewriter to actual text pixels over existing node/slot/
 focus records. All371 sequences /567 original calls match. List traversal,
