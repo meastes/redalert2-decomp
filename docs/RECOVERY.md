@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Infantry revealed-Cell discovery](INFANTRY_POSITION_DISCOVERY_1006.md) joins
+complete position effects to the existing discovery kernel using verified base
+Infantry dispatch. All360 original roots and normal/sanitizer/uncached replays
+match; actual373 controls lookup skipping. Shared live visibility/House ownership
+and runtime sight remain open. No public/YR code or runtime read was added.
+
 [Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
 Sixty-six complete503190 roots join actual55A740 and complete4C8CA0/type/mission getters:61 direct permissions,27 overrides and2 supplied Team calls. All normal/sanitizer/uncached replays match. Persistent owner integration and106-tick SDL movement pass separately; live sight and Objective1 remain off.
 

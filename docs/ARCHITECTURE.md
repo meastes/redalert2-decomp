@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Infantry revealed-Cell discovery](INFANTRY_POSITION_DISCOVERY_1006.md) joins
+complete position effects to the existing discovery kernel using verified base
+Infantry dispatch. All360 original roots and normal/sanitizer/uncached replays
+match; actual373 controls lookup skipping. Shared live visibility/House ownership
+and runtime sight remain open. No public/YR code or runtime read was added.
+
 [Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
 Boot Camp sight, position and movement admission now borrow one actor32D. Direct permission/Foot override are joined, and per-actor position fields plus one scratch owner persist across discarded callbacks. Live sight still requires the actual revealed-Cell discovery child and shared visibility fields.
 

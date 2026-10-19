@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Infantry revealed-Cell discovery](INFANTRY_POSITION_DISCOVERY_1006.md) joins
+complete position effects to the existing discovery kernel using verified base
+Infantry dispatch. All360 original roots and normal/sanitizer/uncached replays
+match; actual373 controls lookup skipping. Shared live visibility/House ownership
+and runtime sight remain open. No public/YR code or runtime read was added.
+
 [Infantry permission and persistent owners](INFANTRY_PERMISSION_1006.md).
 The permission/Foot override recovery uses exact supplied base503190/55A740/4C8CA0, actual Infantry type/mission dispatch and existing authored direct-Cell geometry. No public/YR/recomp code or behavior was incorporated; no new runtime executable read was added.
 
