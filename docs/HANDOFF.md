@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Preserve late scenario reads before live sight binding — 2026-10-20 UTC
+
+Read [CELL_VISIBILITY_LIVE_FLAGS_1006.md](CELL_VISIBILITY_LIVE_FLAGS_1006.md).
+Complete499FC0 rereads globalA3D290/first dword after redraw/discovery and both
+entry/live Cell gates. The new explicit getter preserves mutation and pointer
+replacement; the existing scalar API/application still supply fixed snapshots.
+578 original parents pass, including224 late loads/112 refresh probes. Both
+profiles explicitly reuse578 new +192 unchanged originals with770 hits/zero
+misses each. Standard200/ASan+UBSan199 CTests, test.command, seven focused Python
+checks and both rebuilt actual Boot Camp owner checks pass. Local verification
+is not independent acceptance; no new SDL/runtime/Windows/executable-read work.
+
+The new driver's declared dependency guard reduces fresh outer audit89.936s
+to1.710s; original generation.830s, standard CTest17.71s/sanitizer49.42s.
+A1 passed under a broader immutable checkout guard and is preserved separately;
+the guard correction changes driver identity, so canonical originals are A2.
+One Python case-count assertion was corrected (1154 ->578); no scenario/result
+changed. Exact commands, source/input/result hashes, replay/audit costs and
+unmeasured build/owner/repair costs:
+`private/boot-camp-20261020/cell-live-flags-receipt-a2.json`.
+
+Next establish actual scenario flag startup/update/lifetime and remaining
+position/membership effects before live arrival/Cell-crossing sight, then join
+viewport/queues and required mission children for ordinary Objective1. This
+supersedes the local-refresh-first wording immediately below: the current
+supplied default0 never enters47BE00/47BE60. Do not expand an unentered branch
+merely to finish a callback list or assume that supplied0 proves original startup.
+No live objective transition or whole-game completion is claimed.
+
 ## Visibility notification joins actual radar dirty owners — 2026-10-20 UTC
 
 Complete430-byte6328F0 now preserves edge-Cell widths, wrapped clipping,

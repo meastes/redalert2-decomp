@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Late scenario flags](CELL_VISIBILITY_LIVE_FLAGS_1006.md) now have an explicit
+complete Cell-parent API that rereads the owning association after discovery,
+preserving both entry/live Cell gates.578 original parents verify child mutation
+and pointer replacement. Existing scalar callers retain supplied snapshots;
+actual scenario startup/lifetime and live sight scheduling remain unjoined.
+The default0 sight profile does not enter local refresh and cannot establish
+whether the original tutorial needs that branch.
+
 [Visibility radar notification](RADAR_CELL_NOTIFICATION_1006.md) now joins
 complete6328F0 to the existing actual first/RGB/scale/bitmap/dirty queue via an
 explicit synchronous visibility scope.672 isolated original parents execute

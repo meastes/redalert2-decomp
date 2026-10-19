@@ -47,9 +47,10 @@ void incrementVisibility(CellVisibilityChangeCell& cell,
     if(old<=0&&cell.counter130>0){cell.flags140=(cell.flags140&0xffffff00u)|std::uint8_t(cell.flags140|0x20u);event('G',cell.identity,signed32(cell.flags140));}
 }
 }
-bool changeCellVisibility(TerrainCellPoint point,int house,
+bool changeCellVisibilityWithLiveRefreshFlags(TerrainCellPoint point,int house,
         std::uint32_t finalArgument,const CellVisibilityChangeWorld& world,
-        std::uint32_t refreshRules,const CellVisibilityChangeServices& services) {
+        const std::function<std::uint32_t()>& scenarioFlags,
+        const CellVisibilityChangeServices& services) {
     if(!services.visibilityValue||!services.redraw||!services.discover)
         throw std::invalid_argument("Cell visibility change services are incomplete");
     const auto event=[&](char kind,std::int32_t a=0,std::int32_t b=0,std::int32_t c=0){
@@ -77,11 +78,20 @@ bool changeCellVisibility(TerrainCellPoint point,int house,
         event('G',cell.identity,signed32(cell.flags140));
     }
     if(changed){services.redraw(cell.identity);services.discover(cell.identity,house,notify);}
-    if((cell.flags140&2u)&&oldBit1Clear&&(refreshRules&0x1000u)) {
-        if(!services.refresh)throw std::invalid_argument("Cell visibility change refresh service required");
-        services.refresh(cell.identity);
+    if((cell.flags140&2u)&&oldBit1Clear) {
+        if(!scenarioFlags)throw std::invalid_argument("Cell visibility change live scenario flags required");
+        if(scenarioFlags()&0x1000u) {
+            if(!services.refresh)throw std::invalid_argument("Cell visibility change refresh service required");
+            services.refresh(cell.identity);
+        }
     }
     return changed;
+}
+bool changeCellVisibility(TerrainCellPoint point,int house,
+        std::uint32_t finalArgument,const CellVisibilityChangeWorld& world,
+        std::uint32_t refreshRules,const CellVisibilityChangeServices& services) {
+    return changeCellVisibilityWithLiveRefreshFlags(point,house,finalArgument,world,
+        [refreshRules]{return refreshRules;},services);
 }
 bool revealCellForOrdinarySight(TerrainCellPoint point,int house,
         std::uint32_t finalArgument,const CellVisibilityChangeWorld& world,

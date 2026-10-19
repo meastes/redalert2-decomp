@@ -28,6 +28,14 @@ bool changeCellVisibility(TerrainCellPoint,int house,
     std::uint32_t finalArgument,const CellVisibilityChangeWorld&,
     std::uint32_t refreshRules,const CellVisibilityChangeServices&);
 
+// The original dereferences global A3D290 only after redraw/discovery and the
+// live Cell140/entry-bit gates. The getter must reread that association, not a
+// saved pointer or value. The scalar facade above supplies a fixed snapshot.
+bool changeCellVisibilityWithLiveRefreshFlags(TerrainCellPoint,int house,
+    std::uint32_t finalArgument,const CellVisibilityChangeWorld&,
+    const std::function<std::uint32_t()>& scenarioFlags,
+    const CellVisibilityChangeServices&);
+
 // Legacy stock-E1 reveal facade retains the final-argument-zero guard.
 bool revealCellForOrdinarySight(TerrainCellPoint,int house,
     std::uint32_t finalArgument,const CellVisibilityChangeWorld&,
