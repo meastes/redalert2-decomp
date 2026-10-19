@@ -1159,6 +1159,12 @@ if(BUILD_TESTING)
   add_test(NAME radar-marker-placement-domain COMMAND radar-marker-placement-vectors --guards)
 endif()
 
+add_executable(radar-actor-permission-vectors tests/radar_actor_permission_vectors.cpp src/render/UnitTypeVisibility.cpp)
+target_include_directories(radar-actor-permission-vectors PRIVATE src)
+if(BUILD_TESTING)
+  add_test(NAME radar-actor-permission-domain COMMAND radar-actor-permission-vectors --guards)
+endif()
+
 add_executable(radar-actor-placement-vectors tests/radar_actor_placement_vectors.cpp)
 target_include_directories(radar-actor-placement-vectors PRIVATE src)
 if(BUILD_TESTING)

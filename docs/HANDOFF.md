@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry and Building radar permission — 2026-10-20 UTC
+
+Complete Infantry6D7A10 and Building452220 now compose on actual actor/type/
+House/visibility owners through `placeMarkerWithPermission`. Local gates retain
+status; nonlocal branches preserve promotion, height, visibility, directed
+alliance and status-store order. Building virtual48 now reuses the recovered
+center-coordinate kernel; foundation startup remains supplied. Read
+[RADAR_ACTOR_PERMISSION_1006.md](RADAR_ACTOR_PERMISSION_1006.md).
+
+635 original sequences match complete parents and stock local/alliance/veterancy
+leaves, with height/2FC/visibility/dimensions as supplied probes. Actual owner
+permission -> placement -> drawing/retirement and status-request composition
+pass.197 normal/196 ASan+UBSan CTests,49 focused Python tests, `./test.command`
+and both actual-owner profiles pass. Each profile reuses6,976 original sequences,
+zero misses; current native always executes. New original generation.334s;
+standard tests3.946s, sanitizer CTest18.481s, owners2.766/48.780s. Exact commands,
+hashes and costs: `private/boot-camp-20261020/actor-permission-receipt-a1.json`.
+Build/config/inspection/edit/preflight/total wall uninstrumented; concurrent costs
+are not additive. No comparison/build/check failure or new runtime reads.
+
+This seam remains unscheduled; no SDL objective progress is claimed. Height1B0,
+per-House Cell7C words beneath2FC,63B5B0 effects and startup remain open. Before
+expanding those nonlocal services, determine which are actually entered by the
+bounded player-GI E1 path and finish its required position/Cell-crossing effects.
+Do not substitute global counter130 or primary flags for Cell7C words. No SDL
+ceremony was repeated for unscheduled services. Only Apple Silicon macOS tested;
+local verification is not independent acceptance. Base RA2 and YR remain incomplete.
+
 ## Complete actor radar placement parent — 2026-10-19 UTC
 
 Complete677-byte6D8120 now preserves the separate2F8 status-word output,

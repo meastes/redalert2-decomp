@@ -1003,6 +1003,80 @@ int main(int argc,char** argv){try{
                         catch(const std::invalid_argument&){refused=true;}require(refused,"Placement must refuse a foreign actor before field mutation");
                     });
                     require(snapshot(world)==before,"Complete explicit placement must preserve source world");
+                    operate(*markerWarm,[&](const auto&,auto& callers,const auto& draw){
+                        auto& actor=BootCampWalkWorldInspection::actorMutable(*markerWarm,gi);
+                        auto& type=BootCampWalkWorldInspection::walkType(*markerWarm);
+                        auto& position=BootCampWalkWorldInspection::positionMutable(*markerWarm,gi);
+                        auto& player=markerWarm->missionWorld().house(playerHouse);
+                        auto& other=markerWarm->missionWorld().house(enemyHouse);
+                        player.human134=1;player.control135=0;player.indexAlliance.countryIndex=0;player.indexAlliance.allianceMask=0;
+                        other.human134=0;other.control135=0;other.indexAlliance.countryIndex=1;other.indexAlliance.allianceMask=0;
+                        actor.object.mission.owner=playerHouse;actor.object.mission.current373=1;actor.radar325=0;
+                        actor.radarTimerRemaining144=0;actor.object.flags14=1;
+                        type.radarAA6=type.radarAA7=type.radarVeteran277=type.radarElite289=0;
+                        const std::uint32_t session=0;int status=0x12345;
+                        require(callers.markerPermission(&actor,status,session)&&status==0x12345,
+                                "Actual local GI permission must preserve the supplied status word and need no unentered children");
+                        actor.radar325=255;type.radarAA7=255;
+                        require(!callers.markerPermission(&actor,status,session),"Actual325 must precede typeAA7 bypass");
+                        actor.radar325=0;actor.object.mission.current373=0;
+                        require(callers.markerPermission(&actor,status,session),"ActualAA7 must bypass local discovery gating");
+                        type.radarAA7=0;require(!callers.markerPermission(&actor,status,session),"Actual local undiscovered GI must refuse");
+                        type.radarAA6=255;actor.radar325=128;
+                        auto flagsClone=markerWarm->clone();
+                        require(BootCampWalkWorldInspection::walkType(*flagsClone).radarAA6==255&&flagsClone->actor(gi).radar325==128,
+                                "Warm actual clones must retain type/actor permission fields");
+                        type.radarAA6=0;actor.radar325=0;actor.object.mission.current373=1;
+                        const int loading=0,originX=map.width-1,originY=minimum;
+                        const auto projection=RadarMarkerProjectionFields{storage.scaleOwner(),originX,originY,storage.first()->width,storage.first()->height};
+                        RadarActorPlacementServices placement;RadarPermissionServices children;
+                        placement.project631BA0=[&](auto p,auto clamp){RadarShapePoint out{},input{p.x,p.y};projectRadarMarker(out,input,clamp,projection);return out;};
+                        placement.rectangle78=[&]{RefreshRect out{};return *storage.first()->table->rect78(*storage.first(),out);};
+                        std::vector<std::pair<int,std::uint32_t>> visibilityRequests;
+                        placement.visibility63B5B0=[&](auto mode,auto packed){visibilityRequests.emplace_back(mode,packed);};
+                        callers.placeMarkerWithPermission(storage,&actor,1,loading,session,children,placement);
+                        require(actor.radarRegistered37b==1&&visibilityRequests.empty(),"Actual local permission must register without inventing status effects");
+                        draw();require(storage.getDisplayPixel(actor.radarX1a0,actor.radarY1a4)==0x1234,
+                                "Recovered actual local permission must compose through complete placement into drawing");
+                        actor.radar325=255;callers.placeMarkerWithPermission(storage,&actor,1,loading,session,children,placement);
+                        require(actor.radarRegistered37b==0,"Actual325 refusal must remove the parent-generated marker");
+                        actor.radar325=0;actor.object.mission.owner=enemyHouse;actor.object.mission.current373=1;
+                        actor.veterancy118=0;position.mode1b8=0;
+                        std::uint32_t eligible=1;int heightCalls=0,eligibleCalls=0;std::vector<int> statuses;
+                        children.height1B0=[&]{++heightCalls;return -21;};
+                        children.eligible2FC=[&]{++eligibleCalls;return eligible;};
+                        children.statusStore=[&](auto value){statuses.push_back(value);};
+                        status=0;require(callers.markerPermission(&actor,status,session,children)&&status==2&&heightCalls==1&&eligibleCalls==1,
+                                "Actual nonlocal GI must produce recovered status2 through explicit height/2FC boundaries");
+                        callers.placeMarkerWithPermission(storage,&actor,1,loading,session,children,placement);
+                        const auto point=actor.ground.position;
+                        const auto packed=std::uint32_t(std::uint16_t(point.x/256))|(std::uint32_t(std::uint16_t(point.y/256))<<16);
+                        require(actor.radarRegistered37b==1&&visibilityRequests.size()==1&&visibilityRequests[0]==std::pair<int,std::uint32_t>{5,packed},
+                                "Actual recovered GI status must reach the complete parent's supplied visibility-effect boundary");
+                        eligible=256;callers.placeMarkerWithPermission(storage,&actor,1,loading,session,children,placement);
+                        require(actor.radarRegistered37b==0&&visibilityRequests.size()==1,
+                                "2FC low-byte refusal must remove the marker without a new visibility-effect request");
+                        if(argc==4){
+                            auto building=markerWarm->missionWorld().structureSight(1019675);
+                            building.discovery.owner=enemyHouse;building.discovery.current373=1;
+                            building.fields.radarMode1b8=2;building.fields.radar5b7=0;building.fields.radar5bd=0;
+                            building.fields.radarX1a0=4;building.fields.radarY1a4=3;building.fields.radarTimerRemaining144=0;
+                            auto& t=const_cast<BootCampBuildingExpirationType&>(markerWarm->missionWorld().structureSightType(1019675));
+                            t.radarAA6=t.radarAA7=0;eligible=1;const auto oldHeightCalls=heightCalls;
+                            status=0;require(callers.markerPermission(building.identity,status,session,children)&&status==1&&heightCalls==oldHeightCalls,
+                                    "Actual Building must produce status1 from its own dimensions/mode/flags without Infantry height");
+                            callers.placeMarkerWithPermission(storage,building.identity,0,loading,session,children,placement);
+                            require(building.fields.radarRegistered37b==1&&visibilityRequests.size()==2,
+                                    "Actual Building permission must register its shared footprint and forward status effects");
+                            eligible=0;callers.placeMarkerWithPermission(storage,building.identity,0,loading,session,children,placement);
+                            require(building.fields.radarRegistered37b==0,"Actual Building2FC refusal must retire its footprint");
+                        }
+                        actor.object.mission.owner=playerHouse;
+                        bool refused=false;try{callers.markerPermission(&world.actor(gi),status,session,children);}
+                        catch(const std::invalid_argument&){refused=true;}require(refused,"Permission must refuse foreign actor identities");
+                    });
+                    require(snapshot(world)==before,"Actual recovered permission/placement must preserve source world");
+                    std::cout<<"Actual Infantry/Building2F8: local/type/discovery gates, status2/1 -> complete placement/drawing/retirement PASS (height/2FC and visibility effects supplied; unscheduled)\n";
                     std::cout<<"Complete actual actor radar placement -> visibility/projection/registration/removal/dirty owners PASS (supplied permission/status/screen policy; unscheduled)\n";
                     std::cout<<"Actual marker callers: GI registration/dirty/removal and shared Building footprint services PASS (supplied type index/startup; footprints require private dimensions)\n";
                     std::cout<<"Actual GI/Building radar markers: owned insertion/removal -> both refresh branches, clamp/bypass, tails and explicit warm rebinding PASS\n";

@@ -1,5 +1,9 @@
 # Complete actor radar placement parent
 
+The subsequent [permission recovery](RADAR_ACTOR_PERMISSION_1006.md) supersedes
+the permission next-step below and replaces the supplied choice in the explicit
+joined seam. Other effect and scheduling boundaries remain.
+
 `RadarActorPlacement.hpp` recovers the complete677-byte6D8120..6D83C4 parent.
 `BootCampRadarActors::placeMarker` explicitly composes it on the existing actual
 GI/Building fields, shared map visibility predicate, original marker projection,

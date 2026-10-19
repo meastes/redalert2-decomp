@@ -33,7 +33,7 @@ struct InfantryWalkState {
     std::uint8_t flag5c3=0,flag32c=0,flag32d=0,disabled204=0,disabled205=0,reset5cc=0,suspended598=0;
     std::int8_t secondary574=-1;
     // Persistent supplied radar startup, on this same Infantry owner.
-    std::uint8_t byte170=0;
+    std::uint8_t byte170=0,radar325=0; //325 startup supplied.
     int alternateHouse410=-1,radarTimerStart13c=-1,radarTimerRemaining144=0;
     std::uint8_t radarRegistered37b=0; // Supplied startup; recovered marker writers.
     std::int32_t radarX1a0=0,radarY1a4=0; // Supplied initial marker coordinates.
@@ -44,6 +44,7 @@ struct InfantryWalkType {
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
     std::uint8_t trainAa0=0;
     InfantryWeaponSelectionType weaponSelection;
+    std::uint8_t radarAA6=0,radarAA7=0,radarVeteran277=0,radarElite289=0; // Supplied type startup.
     std::uint8_t radarFlag1ff=0; // Supplied type startup; no inferred semantic name.
 };
 struct InfantryWalkGlobals {

@@ -49,6 +49,8 @@ public:
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         std::int32_t radarTimerStart13c=-1,radarTimerRemaining144=0; // Supplied startup.
+        std::int32_t radarMode1b8=0; // Supplied startup; distinct from Mission98.
+        std::uint8_t radar5bd=0,radar5b7=0; // Supplied numeric field startup.
         std::int8_t radarSecondary574=-1; // Supplied stock-field startup; writer pending.
         std::uint8_t radarRegistered37b=0; // Supplied startup; recovered marker writers.
         std::int32_t radarX1a0=0,radarY1a4=0; // Supplied marker startup.

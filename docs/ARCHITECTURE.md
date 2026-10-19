@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Infantry/Building radar permission](RADAR_ACTOR_PERMISSION_1006.md) now joins
+complete6D7A10/452220 to actual actor/type/House/visibility owners and complete
+placement.635 parent sequences use stock House/veterancy leaves and supplied
+height/2FC/visibility/dimension probes. Both current profiles reuse6,976 original
+sequences with zero misses; actual local drawing/retirement and nonlocal status
+requests pass. Startup, entered height/2FC and63B5B0 effects remain supplied or
+unjoined. This explicit seam stays unscheduled; no objective progress is claimed.
+
 [Complete actor placement parent](RADAR_ACTOR_PLACEMENT_1006.md) now joins
 6D8120 to actual existing visibility/coordinate/marker/House/frame owners in an
 explicit seam.596 isolated parent cases use supplied child probes; actual

@@ -15,6 +15,7 @@ struct BootCampBuildingExpirationType {
     // Meanings and stock initialization not recovered; zero startup supplied.
     std::uint8_t flag534=0,flagADD=0;
     std::int32_t radarFootprintC78=0; // Supplied index; original type loader pending.
+    std::uint8_t radarAA6=0,radarAA7=0,radarVeteran277=0,radarElite289=0; // Supplied common type startup.
     std::uint8_t radarFlag1ff=0; // Supplied type startup.
 };
 // Values only: copying this record does not copy any bound callbacks or views.
