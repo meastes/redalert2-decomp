@@ -2597,6 +2597,36 @@ int main(int argc,char** argv){try{
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();
+        Renderer cellFrame(assets,320,240,"Gold");cellFrame.center(scoped->actor(player).ground.position);cellFrame.drawMap();
+        const int id=BootCampWalkWorldInspection::requestActualViewportCell(*scoped,player,cellFrame.cellRedrawView());
+        const auto savedQueue=scoped->visibilityWorld().redrawQueue();
+        const auto colors=std::vector<std::uint16_t>(cellFrame.frameColorPlane().begin(),cellFrame.frameColorPlane().end());
+        const auto alpha=std::vector<std::uint16_t>(cellFrame.frameAlphaPlane().begin(),cellFrame.frameAlphaPlane().end());
+        const auto depth=std::vector<std::uint16_t>(cellFrame.frameDepthPlane().begin(),cellFrame.frameDepthPlane().end());
+        const auto view=cellFrame.cellRedrawView();PixelRect clip{0,0,view.viewportWidth,view.viewportHeight};
+        std::size_t stores=0;int calls=0;
+        auto terrain=[&](int cell,PixelPoint p,const PixelRect& r){++calls;
+            cellFrame.refreshCellTerrainDepth(cell,scoped->visibilityWorld().redrawCellPoint(cell),scoped->visibilityWorld().redrawCellLevel(cell),p,r,
+                [&](auto,auto n,auto value){++stores;require(n==2&&value==65535,"Terrain pass must store depth words only");});};
+        cellFrame.prepareFrameRegions(scoped->visibilityWorld().redrawQueue(),[&](int cell){return scoped->visibilityWorld().redrawCellCenter(cell);},
+            0,0,0,clip,[]{return true;},terrain);
+        std::size_t changed=0;for(std::size_t i=0;i<depth.size();++i)if(depth[i]!=cellFrame.frameDepthPlane()[i]){
+            ++changed;require(cellFrame.frameDepthPlane()[i]==65535,"Terrain pass modified a depth word incorrectly");}
+        require(calls==savedQueue.countE0&&stores==900&&changed>0&&cellFrame.frameDepthRefreshCalls==0,
+            "Actual queued GI Cell must reach depth-only diamond without rectangular refresh or drawMap restoration");
+        require(std::equal(colors.begin(),colors.end(),cellFrame.frameColorPlane().begin())&&std::equal(alpha.begin(),alpha.end(),cellFrame.frameAlphaPlane().begin())&&
+            cellFrame.terrainDepthReferences()==1&&cellFrame.terrainColorLock()==0&&cellFrame.terrainAlphaLock()==0&&cellFrame.frameDepthLockLevel()==0,
+            "Terrain depth must preserve color/alpha planes and restore actual retained cache/stock locks");
+        auto clone=scoped->clone();require(clone->visibilityWorld().redrawCellLevel(id)==scoped->visibilityWorld().redrawCellLevel(id),"Clone terrain must bind its own Cell level");
+        bool foreign=false;try{cellFrame.refreshCellTerrainDepth(INT32_MAX,{},0,{},clip);}catch(const std::invalid_argument&){foreign=true;}
+        bool wrong=false;try{cellFrame.refreshCellTerrainDepth(id,{0,0},0,{},clip);}catch(const std::invalid_argument&){wrong=true;}
+        require(foreign&&wrong&&scoped->visibilityWorld().redrawQueue().countE0==savedQueue.countE0&&
+            scoped->visibilityWorld().redrawQueue().cells==savedQueue.cells&&snapshot(world)==before,
+            "Terrain depth must refuse foreign Cell bindings and preserve actual queues/source owners");
+        std::cout<<"Actual Cell depth pass: queued GI ->4754B0 entered TMP depth diamond, existing planes/cache/locks, retained queue/source PASS (startup supplied; unscheduled)\n";
+    }
+    {
+        const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");
             matrixViewport.camera={317,-923,1};

@@ -90,7 +90,7 @@ std::vector<TileImage> readTmp(const Data& d) {
         const auto ex=d.i32(p+20)-d.i32(p),ey=d.i32(p+24)-d.i32(p+4);
         const auto ew=d.i32(p+28),eh=d.i32(p+32);const bool extra=(d.u32(p+36)&1)!=0;
         if(extra && (ew<0||eh<0||ew>2048||eh>2048||std::abs(std::int64_t(ex))>2048||std::abs(std::int64_t(ey))>2048)) throw std::runtime_error("Invalid TMP extra bounds");
-        auto& t=out[i];t.x=extra?std::min(0,ex):0;t.y=extra?std::min(0,ey):0;
+        auto& t=out[i];t.flags=d.u32(p+36);t.x=extra?std::min(0,ex):0;t.y=extra?std::min(0,ey):0;
         t.width=(extra?std::max(60,ex+ew):60)-t.x;t.height=(extra?std::max(30,ey+eh):30)-t.y;
         t.terrain=d.u8(p+41);t.ramp=d.u8(p+42);t.pixels.resize(t.width*t.height);t.depth.resize(t.pixels.size());t.coverage.resize(t.pixels.size());
         std::size_t cursor=p+52;

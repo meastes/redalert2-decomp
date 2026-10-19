@@ -1,5 +1,10 @@
 # RA2 1.006 world, TMP and unit composition migration
 
+[Queued Cell terrain depth](FRAME_TERRAIN_DEPTH_1006.md) separately verifies the
+special depth-only flag used by4754B0. Its317 roots/82,870 ordered stores and
+actual Renderer integration do not expand the historical ordinary-color proof
+below into whole52C230 scratch-state or frame fidelity.
+
 October 14, 2026. Ivalice / Apple Silicon macOS. This extends the voxel checkpoint
 `3aff17d`. [BASELINE_1006.md](BASELINE_1006.md) records the supplied-patch lineage
 and completed private Windows transfer; neither was repeated here.

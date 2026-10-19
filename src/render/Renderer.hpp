@@ -100,6 +100,7 @@ class Renderer {
     double heightScale_=0;
     int renderWidth_=0,renderHeight_=0;
     std::int32_t frameDepthLock_=0; // Supplied stock surface lock owner for the existing depth plane.
+    std::int32_t terrainColorLock_=0,terrainAlphaLock_=0,terrainDepthReferences_=1;
     PixelPoint viewportOrigin() const;
 public:
     CellRedrawView cellRedrawView()const;
@@ -122,6 +123,15 @@ public:
         const std::function<bool()>& terrainPresent,
         const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
     void refreshFrameDepth(PixelRect,const FillStoreTrace& stores={});
+    // Explicit4754B0 fixed depth-only profile on the existing raster/Cell light
+    // owners. First template/converter/retained cache association supplied.
+    void refreshCellTerrainDepth(int identity,TerrainCellPoint,std::int8_t level,
+        PixelPoint,const PixelRect&,const FillStoreTrace& stores={});
+    std::int32_t terrainDepthReferences()const{return terrainDepthReferences_;}
+    std::int32_t terrainColorLock()const{return terrainColorLock_;}
+    std::int32_t terrainAlphaLock()const{return terrainAlphaLock_;}
+    std::span<const std::uint16_t> frameColorPlane()const{return colors_;}
+    std::span<const std::uint16_t> frameAlphaPlane()const{return alpha_;}
     std::span<const std::uint16_t> frameDepthPlane()const{return depth_;}
     std::int32_t frameDepthLockLevel()const{return frameDepthLock_;}
     std::size_t frameDepthRefreshCalls=0; // Native inspection telemetry, not original scheduling.

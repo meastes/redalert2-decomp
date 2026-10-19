@@ -117,6 +117,10 @@ Coord BootCampVisibilityWorld::redrawCellCenter(int id){
     const auto& input=id==-1?map_.fallback.input:map_.cells.at(std::size_t(id)).attributes.input;
     return mapCellCenterHeight(map_.floor,map_.levelHeight,input);
 }
+std::int8_t BootCampVisibilityWorld::redrawCellLevel(int id)const{
+    (void)identity(id);
+    return id==-1?map_.fallback.input.level:map_.cells.at(std::size_t(id)).attributes.input.level;
+}
 void BootCampVisibilityWorld::redrawCell(int id){
     ++state_.redraws;state_.lastCell=id;
     if(redrawEffect_)redrawEffect_(id); // Otherwise retain the explicit supplied recorder boundary.

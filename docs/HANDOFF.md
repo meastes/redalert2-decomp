@@ -1,5 +1,38 @@
 # Handoff — original Boot Camp recovery
 
+## Queued Cell terrain depth — 2026-10-19
+
+Read [FRAME_TERRAIN_DEPTH_1006.md](FRAME_TERRAIN_DEPTH_1006.md).
+The entered4754B0 ->52C230 profile clears a terrain diamond in the existing depth
+plane; it does not repaint terrain colors.317 complete original caller roots
+compare82,870 ordered stores, both fast/wrapped branches, stock surface methods,
+both actual plane-address helpers and retained cache acquire/release. The actual
+queued GI Cell reaches900 stores through explicit6A33F0 on existing Renderer
+planes, preserving color/alpha/locks/cache/queues/source and clone bindings.
+Subtile flags are parsed from the actual TMP. First template/converter/cache/
+startup associations and unused scratch state remain supplied/excluded. The old
+403 original parent answers retain supplied-child provenance, not a nested proof.
+No production frame/sight/arrival/Objective1 scheduling or queue reset.
+
+Normal/sanitizer each reuse4,898 original answers/zero misses plus424 historical
+composition answers, always current native.219/218 CTests,24 Python guards, both
+owners and SDL256ticks pass; horizontal GI captures retain their prior hashes.
+Generation12.399s; builds45.677/105.311s, owners14.994/85.929s, SDL7.139s;
+concurrent costs nonadditive. New replay1.246/1.015s. Failed observer/odd-scroll
+fixture audits remain rejected at their true scope; original lazy scratch now
+warms once. Initial builds/first owner/manual repair/total wall time unmeasured.
+Receipt:`private/terrain-depth-receipt-a1.json`. Local verification is not
+independent acceptance. Exact guarded reuse/build/run/test commands are in the
+subsystem note; unchanged originals were not regenerated.
+
+Next complete the remaining entered6A45A0 children and original
+0/1/map-callback/2 composition on these same owners before production frame/reset
+wiring. Genuine sight/arrival and mission effect gates remain separate. Existing
+GI walking:`./run.command --boot-camp-walk` (relaunch to use the rebuilt app).
+Only Apple Silicon macOS tested; both games incomplete; goal remains active.
+No workers/runtime-read expansion or Windows/transfer/download/system/Xcode/DRM
+change, public code/dependency or proprietary shipment.
+
 ## Original frame depth refresh — 2026-10-19
 
 Read [FRAME_DEPTH_REFRESH_1006.md](FRAME_DEPTH_REFRESH_1006.md).
