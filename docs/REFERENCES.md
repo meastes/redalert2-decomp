@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Stock font ownership](GAME_FONT_1006.md) uses independently inspected/executed
+exact-base loader/fallback and actual metric consumers over private user-supplied
+GAME.FNT. No public/YR/recomp/CRT source, extracted payload, new dependency or
+runtime executable read was incorporated.
+
 [Message font metrics](MESSAGE_FONT_METRICS_1006.md) use only independently
 inspected/executed exact-base4314B0/431690/431710 and supplied fixture records.
 No public/YR/recomp or copied CRT source, font payload or new dependency was

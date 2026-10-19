@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Stock font ownership](GAME_FONT_1006.md) matches52 complete successful ordinary
+fonT constructor/loader/fallback sequences plus actual metric consumers. File/heap/
+SetRect/untouched allocation fill are supplied; alternate format/failure/destructor/
+startup remain unproved. Normal/sanitizer/uncached replays match with zero misses.
+
 [Message font metrics](MESSAGE_FONT_METRICS_1006.md) match6,177 original sequences
 through complete4314B0/431690/431710 with actual word-index/byte-width reads and
 no replaced children. Signed dimensions/tabs, word retreat, UTF-16 units and
