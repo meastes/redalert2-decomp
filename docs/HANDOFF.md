@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Device locks and inherited pixels on native radar storage — 2026-10-19 UTC
+
+Complete4AAC80/4AAE40 and metadata getters now compose with inherited774220/
+7741D0 on the existing first RadarStorage owner. BSurface facades share the same
+pixel kernels and retain stock software locks. Actual Day1 write/read/relock checks
+preserve terrain/mission/Walk/visibility owners. Read
+[DEVICE_SURFACE_PIXELS_1006.md](DEVICE_SURFACE_PIXELS_1006.md).
+
+All477 direct/335 inherited original sequences match; both profiles and uncached
+inspection replays explicitly reuse originals. Prior300 writer/300 reader/8 startup/
+950 copy-mark/940 coverage-refresh sequences pass on both rebuilt profiles.
+30 Python tests,190 normal/189 sanitizer CTests and both actual-world checks pass.
+Original generation.280/.378s; CTests2.52/13.64s. Other costs/unavailable times,
+hashes and failed attempts: `private/boot-camp-20261020/device-pixels-receipt-a1.json`.
+The inherited first attempt exposed an original invalid-address failure after
+recursive Lock failure; valid-backing tests and a native refusal test distinguish
+that fault. An obsolete radar-pixel origin correctly refused reuse; matching current
+coverage/refresh originals replay instead. No source/receipt guard bypass occurred.
+
+Next recover first-device copy4AAF80/4AAFD0 and finish632700, then join production
+House/coverage effects. Native OS policy/initialization remain supplied; no live
+radar scheduling or SDL Objective1 progress. No runtime-read expansion/workers/
+Windows actions. Both games remain incomplete; goal active.
+
 ## Joined radar startup on native storage and actual Day1 Cells — 2026-10-19 UTC
 
 `RadarStorage` now composes complete630A00 -> aliased630B70 ->4AA4A0 on shared
