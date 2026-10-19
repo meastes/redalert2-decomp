@@ -40,8 +40,26 @@ template<class T> inline void eraseMissionExpiration(MissionExpirationVector<T>&
         count=v.count;
     }
 }
+// Borrow either the original packed logical word or the same two Cell words
+// used by visibility. No aliasing cast, endian dependency or mirrored coordinate.
+class MissionExpirationPointView {
+    std::uint32_t* packed_=nullptr;
+    std::int16_t* x_=nullptr;
+    std::int16_t* y_=nullptr;
+public:
+    MissionExpirationPointView(std::uint32_t& packed):packed_(&packed){}
+    MissionExpirationPointView(std::int16_t& x,std::int16_t& y):x_(&x),y_(&y){}
+    operator std::uint32_t()const{
+        return packed_?*packed_:std::uint32_t(std::uint16_t(*x_))|(std::uint32_t(std::uint16_t(*y_))<<16);
+    }
+    MissionExpirationPointView& operator=(std::uint32_t value){
+        if(packed_)*packed_=value;
+        else{*x_=std::bit_cast<std::int16_t>(std::uint16_t(value));*y_=std::bit_cast<std::int16_t>(std::uint16_t(value>>16));}
+        return *this;
+    }
+};
 struct MissionExpirationCell {
-    std::uint32_t& point;
+    MissionExpirationPointView point;
     MissionTagState*& tag;
     const void*& link2C;
     const void*& link30;
@@ -74,7 +92,7 @@ inline void expireMissionCellTag(MissionExpirationCell& cell,MissionTagState& ta
                                  MissionExpirationVector<std::uint32_t>& points,const MissionTagStore& store={}) {
     if(cell.tag==&tag) {
         clearMissionCellTag(cell.tag,store);
-        eraseMissionExpiration(points,findMissionExpiration(points,cell.point),store);
+        eraseMissionExpiration(points,findMissionExpiration(points,std::uint32_t(cell.point)),store);
     }
     if(cell.link2C==&tag){cell.link2C=nullptr;if(store)store(cell.identity,0x2c,0,nullptr);}
     if(cell.link30==&tag){cell.link30=nullptr;if(store)store(cell.identity,0x30,0,nullptr);}
@@ -87,7 +105,7 @@ inline void expireMissionMapTag(MissionTagState& tag,MissionTagExpirationMap& ma
         auto& cell=missionExpirationCell(missionExpirationSlot(points,i),map);
         if(cell.tag==&tag) {
             clearMissionCellTag(cell.tag,map.store);
-            eraseMissionExpiration(points,findMissionExpiration(points,cell.point),map.store);
+            eraseMissionExpiration(points,findMissionExpiration(points,std::uint32_t(cell.point)),map.store);
             --i;
         }
     }

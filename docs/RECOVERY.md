@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) matches108 original
+sequences through7 generic broadcasts/238 base-Object callbacks and map/logic/
+Cell cleanup. Actual stock Infantry/Building overrides are inspected only.
+Final guarded replays retain original-only A3 expectations after fixture repair.
+Live objectives and typed callback fidelity remain open.
+
 [Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) matches108 original roots
 through15 Tag/12 RegisterEvent/8 FireActions/7 Trigger destructions, detachment and
 ordered shared queue writes. It verifies AC0148 as packed location, not force.

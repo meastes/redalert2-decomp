@@ -80,6 +80,13 @@ void run(std::istream& in) {
     for(auto p:recipientBuffer)std::cout<<id(p)<<' ';for(auto p:alternate)std::cout<<id(p)<<' ';std::cout<<'\n';
 }
 void guards(){
+    std::uint32_t packedPoint=0x8001ffffu;std::int16_t wordX=-1,wordY=-32767;
+    MissionExpirationPointView packedView{packedPoint},wordsView{wordX,wordY};
+    require(std::uint32_t(packedView)==std::uint32_t(wordsView));
+    wordsView=0x7fff8000u;require(wordX==-32768&&wordY==32767);
+    wordX=123;wordY=-2;require(std::uint32_t(wordsView)==0xfffe007bu);
+    packedView=std::uint32_t(wordsView);require(packedPoint==0xfffe007bu);
+
     int count=1,identity=0;std::array<const void*,1> backing{&identity};std::span<const void*> slots=backing;
     MissionExpirationVector<const void*> v{count,slots,&v};bool refused=false;
     try{(void)missionExpirationSlot(v,1);}catch(const std::invalid_argument&){refused=true;}require(refused&&count==1);

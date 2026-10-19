@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) binds existing generic/
+map/logic/Cell/Object kernels to the same mutable discovery owners. A borrowed
+point view shares signed Cell words without aliasing or mirrors. Base-Object
+recipient association is supplied; actual typed override chains remain unjoined.
+
 [Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) joins actual Tag/Trigger/
 event/retirement around supplied action/expiration leaves. Production structure
 discovery adopts the same scoped bridge: packed location is separate from force0.

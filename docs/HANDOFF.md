@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint Tag expiration with explicit base-Object recipients — 2026-10-19 UTC
+
+Separate waypoint/discovery/Tag chain now joins actual generic/map/logic/Cell
+expiration and supplied base-Object recipient dispatch. All108 original sequences
+match, including7 broadcasts and238 Object callbacks. Shared visibility Cell
+coordinates and resident Next/Tag owners remain live. Read
+[MISSION_WAYPOINT_EXPIRATION_1006.md](MISSION_WAYPOINT_EXPIRATION_1006.md).
+Stock Infantry/Building+28 overrides have additional layers: inspected only.
+Current production Object-prefix recipients remain supplied; typed callback
+recovery is a gate before live objectives. No production reveal adoption here.
+
+Both builds,138 normal/137 sanitizer CTests,1,437 Python tests and both private-data
+owner checks pass. Final new108/prior108 Tag/488 expiration/324 Object sequences
+pass normal/sanitizer/uncached replays.48 prior runners unchanged; rebuilt app/
+owner checks pass actual106-tick SDL; arrival inspected. Live objectives disabled.
+A1/A2 oracle failures and A3 fixture observer failure are retained; saved A3
+original-only expectations match repaired A4 runners. Receipt:
+`private/boot-camp-20261018/waypoint-expiration-receipt-a4.json`.
+Next typed expiration/mission effects, production reveal/full warm isolation,
+then remaining ordinary objective gates. Both games incomplete; goal active.
+No workers/Windows actions/runtime-read expansion.
+
 ## Waypoint discovery reaches actual Tag/Trigger dispatch — 2026-10-19 UTC
 
 Separate chain now joins actual discovery ->6B3DF0/Trigger/events/actions traversal/
