@@ -105,6 +105,15 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
     missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick);
+    for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
+        auto a=missionWorld_->structureResident(d.key);const auto size=structureSizes.at(d.key);
+        const auto* input=map_->table.at(std::size_t(d.y*512+d.x));
+        if(!input)throw std::invalid_argument("Objective structure outside actual resident Cells");
+        a.position88={d.x*256+128,d.y*256+128,int(input->level)*map_->levelHeight};a.width=size.first;a.height=size.second;
+    }
+    bindWorld(true);
+}
+void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource){
     std::map<int,InfantryWalkBinding> bindings;
     for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);auto& discoveryHouse=missionWorld_->house(owner);
         bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
@@ -112,15 +121,14 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     auto& membership=walking_->membership();auto& m=membership.world();
     // Supplied anchor-Cell placement of the two objective structures. The
     // records/Next belong to the same mission owner, not a visibility copy.
-    for(const auto& d:mission.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
-        auto a=missionWorld_->structureResident(d.key);const auto size=structureSizes.at(d.key);
+    for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
+        auto a=missionWorld_->structureResident(d.key);
         const int index=d.y*512+d.x;
         if(index<0||std::size_t(index)>=map_->slots.size()||map_->slots[std::size_t(index)]<0)
             throw std::invalid_argument("Objective structure outside actual resident Cells");
-        const int cellId=map_->slots[std::size_t(index)];const auto& input=map_->cells.at(std::size_t(cellId)).attributes.input;
-        a.position88={d.x*256+128,d.y*256+128,int(input.level)*map_->levelHeight};a.width=size.first;a.height=size.second;
+        const int cellId=map_->slots[std::size_t(index)];
         walking_->registerBuildingResident(d.key,a.identity,{a.position88,a.next,a.alternate79,a.eligible5a0,a.typeMapFlag205,6});
-        auto& head=cells_.at(std::size_t(cellId)).head;a.next=head;head=d.key;
+        if(initialize){auto& head=cells_.at(std::size_t(cellId)).head;a.next=head;head=d.key;}
     }
     // Named effects remain supplied, separately from actual list/occupation.
     m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
@@ -138,13 +146,73 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     };
     walking_->route=[this](int id,TerrainCellPoint point,int,int){auto& a=actors_.at(id);const auto route=directRoute(id,{point.x*256+128,point.y*256+128,0});
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
-    for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
-    visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source,rules,*map_,*missionWorld_,
-        readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource),
-        actors_.size()+2,[this](int cell){return residentServices(cell);},
-        [this](int actor,int house){return discoverResident(actor,house);});
+    if(initialize)for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
+    auto residents=[this](int cell){return residentServices(cell);};
+    auto discovered=[this](int actor,int house){return discoverResident(actor,house);};
+    if(visibilitySource)visibilityWorld_=visibilitySource->clone(*map_,*missionWorld_,residents,discovered);
+    else visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source_,rules_,*map_,*missionWorld_,
+        readVisibilityData(readFile(preparedDataPath(assets_.engineDataSource,"visibility-data.bin")),assets_.engineDataSource),
+        actors_.size()+2,residents,discovered);
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
+}
+std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
+    // A snapshot must not silently canonicalize split source associations or
+    // discard source observers. These bindings are fixed in the bounded owner.
+    const auto& lookup=map_->resident.world;
+    if(map_->table.size()!=map_->slots.size()||map_->attributes.size()!=map_->cells.size()||
+       lookup.cells.data()!=map_->table.data()||lookup.cells.size()!=map_->table.size()||
+       lookup.fallback!=&map_->fallback.input||lookup.query||lookup.fallbackStore)
+        throw std::invalid_argument("Boot Camp preview requires canonical map associations and unbound observers");
+    for(std::size_t i=0;i<map_->cells.size();++i)if(map_->attributes[i]!=&map_->cells[i].attributes)
+        throw std::invalid_argument("Boot Camp preview has split map attribute associations");
+    for(std::size_t i=0;i<map_->slots.size();++i){const int cell=map_->slots[i];
+        if(cell< -1||cell>=int(map_->cells.size())||
+           map_->table[i]!=(cell<0?nullptr:&map_->cells[std::size_t(cell)].attributes.input))
+            throw std::invalid_argument("Boot Camp preview has split map slot associations");
+    }
+    auto out=std::make_unique<BootCampWalkWorld>(assets_,mission_,source_,rules_,art_);
+    // Discard the fresh startup bindings before replacing any borrowed owners.
+    out->visibilityWorld_.reset();out->walking_.reset();out->missionWorld_.reset();
+    out->map_=map_->clone();out->missionWorld_=missionWorld_->clone(out->globals_.tick);
+    out->prepared_=prepared_; // Immutable terrain/type backing, never a mutable Cell owner.
+    out->cells_=cells_;out->actors_=actors_;out->sight_=sight_;out->positions_=positions_;
+    out->houses_=houses_;out->houseInputs_=houseInputs_;out->registry_=registry_;
+    out->type_=type_;out->speeds_=speeds_;out->subcells_=subcells_;
+    out->foundation_=foundation_;out->globals_=globals_;out->random_=random_;
+    out->residentSearch_=residentSearch_;out->blocked_=blocked_;out->definitions_=definitions_;
+    out->positionScratch_=positionScratch_;out->positionTypeFootprint_=positionTypeFootprint_;
+    out->positionTypeSpecial_=positionTypeSpecial_;out->veteranSight_=veteranSight_;out->eliteSight_=eliteSight_;
+    out->sightRange_=sightRange_;out->sightHeightDivisor_=sightHeightDivisor_;
+    out->veteranSightMultiplier_=veteranSightMultiplier_;
+    // Numeric services remain the fresh immutable-asset bindings. No source
+    // std::function is copied, including services nested in walking/visibility.
+    out->numbers_.radiansPerFacing=numbers_.radiansPerFacing;
+    const auto weapon=[](const auto& from,auto& to){
+        if(from.identity!=&from)throw std::invalid_argument("Foreign Boot Camp preview weapon identity");
+        to.identity=&to;
+    };
+    for(std::size_t i=0;i<type_.weaponSelection.weapons.size();++i){
+        weapon(type_.weaponSelection.weapons[i],out->type_.weaponSelection.weapons[i]);
+        weapon(type_.weaponSelection.eliteWeapons[i],out->type_.weaponSelection.eliteWeapons[i]);
+    }
+    const auto cell=[&](const void* target)->const void*{
+        if(!target)return nullptr;
+        for(std::size_t i=0;i<map_->cells.size();++i)if(target==&map_->cells[i].attributes.input)
+            return &out->map_->cells[i].attributes.input;
+        if(target==&map_->fallback.input)return &out->map_->fallback.input;
+        throw std::invalid_argument("Foreign Boot Camp preview Cell target");
+    };
+    for(auto& [id,a]:out->actors_){
+        if(a.walk.inProcessing35||a.effect25c||a.team4c4)
+            throw std::invalid_argument("Boot Camp preview requires idle dispatch and owned effect/Team bindings");
+        a.target494=cell(a.target494);
+        const auto& p=out->positions_.at(id);
+        if(p.alternate228||p.effect208||p.target34)
+            throw std::invalid_argument("Boot Camp preview position pointer requires an owned binding");
+    }
+    out->bindWorld(false,visibilityWorld_.get());
+    return out;
 }
 int BootCampWalkWorld::residentHead(TerrainCellPoint point,bool elevated)const{
     const int slot=int(point.y)*512+int(point.x);
@@ -211,29 +279,7 @@ std::vector<BootCampWalkWorld::PositionCompositionResult> BootCampWalkWorld::com
     std::size_t targetIndex=map_->cells.size();
     for(std::size_t i=0;i<map_->cells.size();++i)if(sourceActor.target494==&map_->cells[i].attributes.input){targetIndex=i;break;}
     if(targetIndex==map_->cells.size())throw std::invalid_argument("Boot Camp update-position preview target is not an actual Cell");
-    BootCampWalkWorld preview(assets_,mission_,source_,rules_,art_);
-    if(globals_.tick!=0||preview.actors_.at(id).ground.position!=sourceActor.ground.position)
-        throw std::invalid_argument("Boot Camp scheduled update-position preview requires the initialized GI tick and position");
-    if(visibilityWorld_->state().mapQueries||missionWorld_->state().tagInstances!=2||missionWorld_->state().deferred)
-        throw std::invalid_argument("Boot Camp scheduled preview requires initialized visibility and mission owners");
-    const auto houseWords=[](const UnitDiscoveryHouse& h){return std::tuple{h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669,h.buildingType1b4,h.building18d,h.building144};};
-    for(const auto& [house,h]:missionWorld_->houses())if(houseWords(h)!=houseWords(preview.missionWorld_->house(house)))
-        throw std::invalid_argument("Boot Camp scheduled preview requires initialized discovery Houses");
-    for(std::size_t i=0;i<cells_.size();++i)if(cells_[i].head!=preview.cells_[i].head||cells_[i].alternateHead!=preview.cells_[i].alternateHead)
-        throw std::invalid_argument("Boot Camp scheduled preview requires initialized resident heads");
-    for(const auto& [actor,a]:actors_){const auto& initial=preview.actors_.at(actor);
-        if(a.object.kind!=initial.object.kind||a.object.next!=initial.object.next||a.object.flags14!=initial.object.flags14||a.ground.position!=initial.ground.position)
-            throw std::invalid_argument("Boot Camp scheduled preview requires initialized resident actors");
-    }
-    for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
-        if(missionWorld_->structureResidentState(d.key)!=preview.missionWorld_->structureResidentState(d.key))
-            throw std::invalid_argument("Boot Camp scheduled preview requires initialized Building residents");
-    }
-    preview.actors_.at(id)=sourceActor;
-    preview.actors_.at(id).target494=&preview.map_->cells[targetIndex].attributes.input;
-    preview.sight_.at(id)=sight_.at(id);
-    preview.positions_.at(id)=positions_.at(id);preview.positionScratch_=positionScratch_;
-    preview.globals_.tick=globals_.tick;
+    auto owner=clone();auto& preview=*owner;
     std::vector<PositionCompositionResult> scheduled;
     int processCalls=0;
     preview.walking_->arrivalNotification=[&](int arrived,int kind){
@@ -353,6 +399,8 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
          position.footprintX454,position.footprintY456,a.ground.bridge79,a.onMap7d,position.flag77,a.flag32d,
          a.object.mission.current373,position.state59a,position.state59c,positionTypeFootprint_},2,parent,effects);
     result.permissionSuccessContinuation=true;
+    const auto missionAfter=missionWorld_->state();result.finalMissionTextRequests=missionAfter.textRequests;
+    result.finalMissionDeferred=missionAfter.deferred;result.finalMissionTagInstances=missionAfter.tagInstances;
     result.tailActiveStore=a.flag32d;result.finalDiscovered=a.object.mission.current373;
     const auto& house=missionWorld_->house(a.object.mission.owner);
     result.finalOwner5668=house.field5668;result.finalOwner5669=house.field5669;result.finalOwner13c=house.discovered13c;

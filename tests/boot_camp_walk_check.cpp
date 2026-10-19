@@ -1,8 +1,52 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampWalkWorld.hpp"
 #include "assets/PreparedData.hpp"
+#include "render/Renderer.hpp"
+#include <type_traits>
 #include <iostream>
 #include <sstream>
+namespace ra2 {
+// Observe existing backing/value state without invoking a map/floor service.
+// Byte snapshots below detect source mutation only; they are not portable
+// serialization, original layouts, or clone-value comparisons across addresses.
+struct BootCampWalkWorldInspection {
+    static std::string snapshot(const BootCampWalkWorld& w){
+        std::string result;
+        const auto value=[&]<class T>(const T& v){
+            static_assert(std::is_trivially_copyable_v<T>);
+            result.append(reinterpret_cast<const char*>(&v),sizeof(v));
+        };
+        value(w.type_);value(w.speeds_);value(w.subcells_);value(w.foundation_);value(w.globals_);value(w.random_);
+        value(w.residentSearch_);value(w.positionScratch_);value(w.positionTypeFootprint_);value(w.positionTypeSpecial_);
+        value(w.veteranSight_);value(w.eliteSight_);value(w.sightRange_);value(w.sightHeightDivisor_);value(w.veteranSightMultiplier_);
+        for(const auto& [id,a]:w.actors_){value(id);value(&a);value(a);}
+        for(const auto& [id,a]:w.houses_){value(id);value(&a);value(a);}
+        for(const auto& [id,a]:w.houseInputs_){value(id);value(&a);value(a);}
+        for(const auto& [id,a]:w.sight_){value(id);value(&a);value(a);}
+        for(const auto& [id,a]:w.positions_){value(id);value(&a);value(a);}
+        value(w.cells_.data());value(w.cells_.capacity());for(const auto& c:w.cells_)value(c);
+        value(w.registry_.data());value(w.registry_.capacity());for(const auto& r:w.registry_)value(r);
+        for(const auto& p:w.blocked_){value(p.first);value(p.second);}
+        for(const auto& [id,index]:w.definitions_){value(id);value(index);}
+        const auto& m=*w.map_;value(&m);value(m.floor);value(m.fallback);
+        const auto& r=m.resident;value(r.lat);value(r.directions);value(r.permission);value(r.tubeCount);value(r.cliffMode);value(r.fallback);
+        const auto span=[&](const auto& v){value(v.data());value(v.size());for(const auto& x:v)value(x);};
+        span(r.tiles);span(r.landMap);span(r.overlays);span(r.resources);span(r.wheelSpeeds);
+        value(m.cells.data());value(m.cells.capacity());for(const auto& c:m.cells)value(c);
+        value(m.attributes.data());for(auto p:m.attributes)value(p);
+        value(m.table.data());for(auto p:m.table)value(p);
+        value(m.slots.data());for(auto p:m.slots)value(p);
+        value(m.buffer4.data());value(m.buffer4.capacity());for(auto p:m.buffer4)value(p);
+        value(m.buffer10.data());value(m.buffer10.capacity());for(auto p:m.buffer10)value(p);
+        value(m.width);value(m.height);value(m.levelHeight);
+        const auto v=w.visibilityWorld_->state();
+        value(v.residentCount);value(v.reveals);value(v.revealAreas);value(v.sightAdds);value(v.sightRemovals);value(v.postSightCalls);
+        value(v.maskCalls);value(v.mapQueries);value(v.fallbackStores);value(v.redraws);value(v.discoveryParents);value(v.cellNotifications);
+        value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
+        return result;
+    }
+};
+}
 using namespace ra2;
 namespace {
 void require(bool v,const char* message){if(!v)throw std::runtime_error(message);}
@@ -31,7 +75,8 @@ std::string snapshot(const BootCampWalkWorld& world){
     for(const auto& p:f.planes)out<<p.x<<' '<<p.y<<' '<<p.offset<<' '<<p.limit<<' '<<p.add<<' ';
     const auto visibility=[&](const CellVisibilityState& c){
         out<<c.point.x<<' '<<c.point.y<<' '<<unsigned(c.primary120)<<' '<<unsigned(c.secondary121)<<' '
-           <<c.flags12c<<' '<<c.flags140<<' '<<c.counter130<<' '<<c.maximum134<<' '<<unsigned(c.redraw138)<<' ';
+           <<c.flags12c<<' '<<c.flags140<<' '<<c.counter130<<' '<<c.maximum134<<' '<<unsigned(c.redraw138)<<' '
+           <<c.identity<<' '<<int(c.level11b)<<' '<<c.primaryResident<<' '<<c.elevatedResident<<' ';
     };
     for(const auto& cell:map.cells){const auto& p=cell.attributes.input.position;
         out<<cell.attributes.input.flags<<' ';visibility(world.visibilityWorld().at({p.x,p.y}));
@@ -43,7 +88,7 @@ std::string snapshot(const BootCampWalkWorld& world){
         point(a.position88);out<<a.next<<' '<<a.width<<' '<<a.height<<' '<<unsigned(a.flags14)<<' '
             <<unsigned(a.alternate79)<<' '<<unsigned(a.eligible5a0)<<' '<<unsigned(a.typeMapFlag205)<<' ';
     }
-    return out.str();
+    return out.str()+BootCampWalkWorldInspection::snapshot(world);
 }
 // Compare every public mission value; timer records deliberately remain plain
 // recovered structs without ownership-adapter operators in the simulation core.
@@ -138,7 +183,7 @@ template<class F>void refused(F action,const char* diagnostic){
 }
 int main(int argc,char** argv){try{
     if(argc!=2)throw std::invalid_argument("Supply owned data directory");
-    GameAssets assets(argv[1],"trn01t.map");const auto mapText=assets.store.require(assets.mapName).text();
+    GameAssets assets(argv[1],"trn01t.map");prepareStaticScenery(assets);const auto mapText=assets.store.require(assets.mapName).text();
     const Ini source(mapText),rules(assets.store.require("rules.ini").text()),art(assets.store.require("art.ini").text());
     const auto data=readMapRuntimeData(readFile(preparedDataPath(assets.engineDataSource,"map-runtime-data.bin")));
     refused([&]{PreparedTerrainMap p(assets.store,source,data,104,416);},"attached Cell tags");
@@ -333,9 +378,9 @@ int main(int argc,char** argv){try{
         const auto before=snapshot(trial);const auto missionBefore=trial.missionWorld().state();
         const auto visibilityBefore=trial.visibilityWorld().state();
         auto changedBuilding=trial.missionWorld().structureResident(1019675);changedBuilding.flags14=0;
-        const auto changedBefore=snapshot(trial);bool residentRefused=false;
-        try{(void)trial.composeUpdatePositionPreview(player);}catch(const std::invalid_argument& e){residentRefused=std::string(e.what()).find("Building residents")!=std::string::npos;}
-        require(residentRefused&&snapshot(trial)==changedBefore,"Initialized preview must refuse changed Building residents without mutation");
+        const auto changedBefore=snapshot(trial);
+        require(trial.composeUpdatePositionPreview(player).arrivalProcessCalls==26&&snapshot(trial)==changedBefore,
+                "Warm preview must preserve changed Building residents without mutating the source");
         changedBuilding.flags14=1;require(snapshot(trial)==before,"Restored Building diagnostic must retain all source owners");
         const auto preview=trial.composeUpdatePositionPreview(player);
         require(preview.permissionSuccessContinuation&&preview.arrivalNotifications==1&&preview.arrivalKind==2&&
@@ -383,14 +428,87 @@ int main(int argc,char** argv){try{
             require(snapshot(trial)==refusalBefore,"Nonplayer update-position refusal changed live owners");break;
         }
         require(nonplayerRefused,"Nonplayer update-position preview must refuse");
-        BootCampWalkWorld warmed(assets,mission,source,rules,art);require(warmed.move(player,59,89,previewStatus),"Warm visibility preview guard needs an order");
-        warmed.composeSight(player);const auto warmBefore=snapshot(warmed);bool warmRefused=false;
-        try{(void)warmed.composeUpdatePositionPreview(player);}catch(const std::invalid_argument&){warmRefused=true;}
-        require(warmRefused&&snapshot(warmed)==warmBefore,"Initialized-only preview must refuse warmed visibility without mutation");
-        BootCampWalkWorld late(assets,mission,source,rules,art);require(late.move(player,59,89,previewStatus),"Late preview guard needs an order");
-        late.step();const auto lateBefore=snapshot(late);bool lateRefused=false;
-        try{(void)late.composeUpdatePositionPreview(player);}catch(const std::invalid_argument&){lateRefused=true;}
-        require(lateRefused&&snapshot(late)==lateBefore,"Non-initial scheduled preview must refuse without mutation");
+        BootCampWalkWorld warmed(assets,mission,source,rules,art);require(warmed.move(player,59,89,previewStatus),"Warm visibility preview needs an order");
+        warmed.composeSight(player);for(int n=0;n<7;++n)warmed.step();
+        (void)warmed.visibilityWorld().visible({0,0,104},false); // Warm shared fallback too.
+        const auto warmBefore=snapshot(warmed);const auto warmMission=warmed.missionWorld().state();
+        const auto warm=warmed.composeUpdatePositionPreview(player);
+        require(warm.arrivalProcessCalls==19&&warm.initialDiscovered==1&&warm.discoveryCalls==0&&warm.sightRemovals==1&&
+                warm.arrivalPosition==preview.arrivalPosition&&snapshot(warmed)==warmBefore&&sameMissionState(warmed.missionWorld().state(),warmMission),
+                "Warm moving preview must retain sight/mission/route/frame/fallback values and source owners");
+        auto fork=warmed.clone();
+        require(fork->actor(player).target494!=warmed.actor(player).target494&&
+                fork->actor(player).target494==fork->map().table.at(89*512+59)&&fork->tick()==warmed.tick(),
+                "Warm clone must remap the target and retain the frame");
+        for(const auto& c:fork->map().cells){const auto& input=c.attributes.input;
+            require(&fork->visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
+                    "Cloned visibility flags must borrow cloned terrain Cells");}
+        require(&fork->visibilityWorld().fallback().flags140==&fork->map().fallback.input.flags,
+                "Cloned fallback visibility must borrow the cloned terrain word");
+        require(fork->map().buffer4.data()!=warmed.map().buffer4.data()&&fork->map().buffer10.data()!=warmed.map().buffer10.data()&&
+                fork->map().buffer4==warmed.map().buffer4&&fork->map().buffer10==warmed.map().buffer10,
+                "Warm clone must own separate map buffers with retained values");
+        for(const auto& [id,a]:warmed.actors())require(&a!=&fork->actor(id)&&a.route==fork->actor(id).route&&
+                a.ground.position==fork->actor(id).ground.position&&a.walk.head==fork->actor(id).walk.head&&
+                a.body.current(warmed.tick())==fork->actor(id).body.current(fork->tick()),
+                "All GI records must retain independent warm actor/route/pose ownership");
+        finish(*fork,player);require(snapshot(warmed)==warmBefore,"Clone movement must not mutate source memberships or floor caches");
+        finish(warmed,player);require(warmed.move(player,61,89,previewStatus),"Moved warm world needs a later order");
+        warmed.composeArrivalSight(player);const auto movedBefore=snapshot(warmed);
+        const auto moved=warmed.composeUpdatePositionPreviewSequence(player,2);
+        require(moved.size()==2&&moved[0].arrivalPosition.x/256==60&&moved[1].arrivalPosition.x/256==61&&snapshot(warmed)==movedBefore,
+                "Warm preview must retain moved source position, actual heads and later route");
+        const auto failureBefore=snapshot(trial);bool boundRefused=false;
+        try{(void)trial.composeUpdatePositionPreviewSequence(player,3);}catch(const std::logic_error& e){
+            boundRefused=std::string(e.what()).find("did not reach")!=std::string::npos;
+        }
+        require(boundRefused&&snapshot(trial)==failureBefore,"Exhausted arrival preview must discard all Process and sight writes");
+        int unowned=0;auto& diagnostic=const_cast<InfantryWalkState&>(trial.actor(player));diagnostic.team4c4=&unowned;
+        const auto unsupportedBefore=snapshot(trial);bool unsupportedRefused=false;
+        try{(void)trial.clone();}catch(const std::invalid_argument& e){unsupportedRefused=std::string(e.what()).find("Team")!=std::string::npos;}
+        require(unsupportedRefused&&snapshot(trial)==unsupportedBefore,"Unowned pointer clone refusal must preserve the source");diagnostic.team4c4=nullptr;
+        auto& mapDiagnostic=const_cast<MutableUnitMap&>(trial.map());
+        const auto mapSlot=std::size_t(89*512+58);auto* savedCell=mapDiagnostic.table.at(mapSlot);mapDiagnostic.table.at(mapSlot)=nullptr;
+        const auto splitBefore=snapshot(trial);bool splitRefused=false;
+        try{(void)trial.clone();}catch(const std::invalid_argument& e){splitRefused=std::string(e.what()).find("associations")!=std::string::npos;}
+        require(splitRefused&&snapshot(trial)==splitBefore,"Split source map must refuse without silently reconstructing different associations");
+        mapDiagnostic.table.at(mapSlot)=savedCell;
+        int observerCalls=0;mapDiagnostic.resident.world.query=[&](MapInputPosition){++observerCalls;};
+        bool observerRefused=false;try{(void)trial.clone();}catch(const std::invalid_argument& e){observerRefused=std::string(e.what()).find("observers")!=std::string::npos;}
+        require(observerRefused&&!observerCalls,"External map observer must refuse without querying the source");mapDiagnostic.resident.world.query={};
+        // Exercise warm source destruction with deferred mission cleanup, full
+        // movement, resident traversal and another clone after cleanup.
+        auto disposable=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);
+        require(disposable->move(player,59,89,previewStatus),"Source-destruction clone needs an order");
+        disposable->composeSight(player);disposable->step();
+        require(disposable->missionWorld().discoverStructure(1019675),"Queued mission clone needs discovery");
+        auto survivor=disposable->clone();disposable.reset();survivor->missionWorld().drainDeferred();
+        finish(*survivor,player);survivor->composeArrivalSight(player);
+        require(survivor->missionWorld().state().textRequests==1&&survivor->missionWorld().state().tagFreed,
+                "Warm world must survive source destruction with remapped cleanup and discovery callbacks");
+        auto drained=survivor->clone();survivor.reset();
+        require(drained->move(player,61,89,previewStatus),"Drained warm clone needs a later order");
+        const auto drainedBefore=snapshot(*drained);(void)drained->composeUpdatePositionPreview(player);
+        require(snapshot(*drained)==drainedBefore,"Drained warm clone must retain discarded preview isolation");
+        BootCampWalkWorld near(assets,mission,source,rules,art);
+        require(near.move(player,66,92,previewStatus),"Objective approach needs a supported route");finish(near,player);
+        require(near.move(player,68,92,previewStatus),"Objective preview needs a later supported order");
+        const auto nearBefore=snapshot(near);const auto nearMission=near.missionWorld().state();
+        const auto objective=near.composeUpdatePositionPreview(player);
+        require(nearMission.textRequests==0&&objective.finalMissionTextRequests==1&&objective.finalMissionDeferred==2&&
+                objective.finalMissionTagInstances==0&&snapshot(near)==nearBefore&&sameMissionState(near.missionWorld().state(),nearMission),
+                "Actual arrival sight must execute and discard cloned discovery/Tag/action/cleanup writes");
+        std::cout<<"Discarded warm objective arrival: text requests="<<objective.finalMissionTextRequests<<" deferred="<<objective.finalMissionDeferred<<" source unchanged\n";
+        Renderer renderer(assets,320,240,"Gold");renderer.center(trial.actor(player).ground.position);renderer.drawMap();renderer.drawMap();
+        const auto pixels=renderer.pixels;const auto* pixelBacking=renderer.pixels.data();const auto camera=renderer.camera;
+        const auto rendering=std::tuple{renderer.terrainRejections,renderer.sceneryPixels,renderer.sceneryShadowPixels,renderer.shadowBuilds,renderer.shadowHits,renderer.voxelBuilds,renderer.voxelHits};
+        const auto beforeDrawing=snapshot(trial);(void)trial.composeUpdatePositionPreviewSequence(player,2);
+        require(snapshot(trial)==beforeDrawing&&renderer.pixels==pixels&&renderer.pixels.data()==pixelBacking&&renderer.camera==camera&&
+                rendering==std::tuple{renderer.terrainRejections,renderer.sceneryPixels,renderer.sceneryShadowPixels,renderer.shadowBuilds,renderer.shadowHits,renderer.voxelBuilds,renderer.voxelHits},
+                "Discarded preview must preserve warm renderer values and backing");
+        renderer.drawMap();require(renderer.pixels==pixels,"Warm renderer redraw after preview must retain the baseline output");
+        std::cout<<"Warm Walk/visibility/mission clones: moved/warm/fallback/queued/drained/source-destruction/bounded refusal/renderer isolation PASS\n";
+
     }
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);

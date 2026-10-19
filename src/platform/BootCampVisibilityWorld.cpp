@@ -45,6 +45,30 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
     if(state_.currentHouse==-1)throw std::invalid_argument("Missing Boot Camp player House");
     state_.residentCount=residentCount;state_.fallbackPoint=fallback_.point;
 }
+BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& from,MutableUnitMap& map,
+        BootCampMissionWorld& mission,std::function<CellClosestResidentServices(int)> residents,
+        std::function<bool(int,int)> discovered):map_(map),startup_(from.startup_),data_(from.data_),
+        table_(from.table_.size(),nullptr),fallback_(map.fallback.input.flags),residents_(std::move(residents)),
+        discoveredBy_(std::move(discovered)),houses_(from.houses_),mission_(mission),state_(from.state_),
+        mapOrigin_(from.mapOrigin_),mapExtent_(from.mapExtent_),heightDivisor_(from.heightDivisor_),
+        visibilityHeightDivisor_(from.visibilityHeightDivisor_),revealByHeight_(from.revealByHeight_),allyReveal_(from.allyReveal_){
+    if(&map==&from.map_||&mission==&from.mission_||!residents_||!discoveredBy_||
+       map.slots!=from.map_.slots||map.cells.size()!=from.cells_.size()||map.width!=from.map_.width||
+       map.height!=from.map_.height||map.levelHeight!=from.map_.levelHeight)
+        throw std::invalid_argument("Boot Camp visibility clone requires independent matching map/mission owners");
+    cells_.reserve(from.cells_.size());
+    for(std::size_t i=0;i<from.cells_.size();++i){
+        cells_.emplace_back(map.cells[i].attributes.input.flags);cells_.back()=from.cells_[i];
+    }
+    fallback_=from.fallback_;
+    for(std::size_t i=0;i<map.slots.size();++i){const int id=map.slots[i];
+        if(id>=0)table_[i]=&cells_.at(std::size_t(id));
+    }
+}
+std::unique_ptr<BootCampVisibilityWorld> BootCampVisibilityWorld::clone(MutableUnitMap& map,BootCampMissionWorld& mission,
+        std::function<CellClosestResidentServices(int)> residents,std::function<bool(int,int)> discovered)const{
+    return std::unique_ptr<BootCampVisibilityWorld>(new BootCampVisibilityWorld(*this,map,mission,std::move(residents),std::move(discovered)));
+}
 CellVisibilityState& BootCampVisibilityWorld::cell(TerrainCellPoint point){
     const int index=slot(point);CellVisibilityState* found=nullptr;
     if(index>=0&&index<int(table_.size()))found=table_[std::size_t(index)];
