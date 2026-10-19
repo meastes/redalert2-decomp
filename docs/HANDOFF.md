@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Cell radar colors join terrain and projection — 2026-10-19 UTC
+
+Complete4712C0 now borrows existing MapCellAttributes/TileSweepType/Data
+owners and composes through631250/630B70 on the same Cells/RGB. It preserves
+resident/flag precedence, overlay/animation/resource branches, actual initialized
+variant selection, alternate links, image helpers,63CDF0/FTOL scaling and ordered
+output stores/aliasing. Authored TMP/animation/scale inputs replace authored output
+triples;471760/5DD000/5DC0B0/52B560 leaves remain supplied. Read
+[CELL_RADAR_COLOR_1006.md](CELL_RADAR_COLOR_1006.md).
+
+All254 sequences pass, including350 color roots,48 terrain joins (24 projection),
+62 selectors,132 scales and480 RGB/480 projected pixel stores. Ten Python checks,
+three CTests/profile and four rounding modes pass. Normal/sanitizer/uncached
+replays each report254 hits/zero misses; old88 terrain answers remain unchanged
+on both rebuilt runners. Fresh original2.206s/native.050s; replay wall
+.662/.657/1.478s. Initial build/edit/task/repair costs unavailable. Receipt:
+`private/boot-camp-20261020/cell-color-receipt-a1.json`.
+App/owner hashes retain prior SDL scope; no asset-color or GUI adoption claim.
+
+Tutorial purpose remains Objective1 action37's real alliance/House sight/radar
+effects. Next bind/recover required resident/overlay/resource/loading children on
+actual Boot Camp map/tile/overlay owners, then actual630A00 startup with aliased
+projection/native storage and relevant first DSurface semantics before production
+House/coverage/actor/SDL integration. Do not treat authored inputs as asset
+provenance. Ordinary first-objective transition, live arrival/sight and both games
+remain incomplete; goal active. No workers, Windows actions, transfers, downloads,
+system changes or runtime executable-read expansion.
+
 ## Radar terrain traversal joins projection — 2026-10-19 UTC
 
 Complete631250 now borrows the same map cursor/slots/Cell positions and RGB1238
