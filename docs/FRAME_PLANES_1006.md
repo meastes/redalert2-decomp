@@ -1,5 +1,10 @@
 # Existing frame depth and alpha clear/scroll
 
+The shared region kernel now also recovers complete alpha4110B0; see
+[FRAME_TERRAIN_REQUESTS_1006.md](FRAME_TERRAIN_REQUESTS_1006.md). Original depth
+and plane proofs below retain their independent scope and are replayed against
+current native; no frame scheduling follows from the explicit composition.
+
 Complete775D60/410C50 and776160/411050 now share one readable native plane
 kernel on the Renderer’s existing depth and alpha backing. These are entered
 children of6A45A0: full stationary initialization clears depth then alpha, and

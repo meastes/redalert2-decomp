@@ -1,5 +1,43 @@
 # Handoff — original Boot Camp recovery
 
+## Queued terrain requests and alpha refresh — 2026-10-19
+
+Read [FRAME_TERRAIN_REQUESTS_1006.md](FRAME_TERRAIN_REQUESTS_1006.md).
+Complete6A3EF0 now borrows actual Cell/dirty owners, and complete4110B0 refreshes
+the retained Renderer alpha plane/offset/lock.507 original caller sequences pin
+forward/live dirty traversal even for full redraw, late flags/backing, empty
+requests and noncommutative wrapped-intersection order.607 independent alpha
+sequences compare10,274 pixel stores/1,214 lock stores with actual stock children.
+The projection bound now includes all signed16 Cell centers. Native actual-owner
+composition passes; its explicit flag1 input uses existing6A3020 registration.
+Ordinary flag1 production, height/startup and terrain475520/animation41F1C0/
+rectangle6A7820 effects retain their supplied scope. The caller proof’s alpha
+child is supplied; separate alpha proof and native composition are not a nested
+original whole-frame proof. No production frame/sight/arrival/Objective1 schedule,
+surface swap or queue reset is enabled.
+
+Normal/sanitizer each reuse8,567 original answers/zero misses plus424 historical
+composition answers, always current native.222/221 CTests,39 Python guards, both
+repaired actual owners and rebuilt SDL256ticks pass; horizontal GI hashes retain
+their prior values. Original generation.322s/.551s; initial full builds60.674s/
+63.610s; native owner/app repair27.878s; sanitizer owner build18.833s followed by
+missing SDL target failure and3.358s owner-only confirmation. Owners9.664s/80.102s;
+final tests8.082s/22.951s; SDL6.508s; concurrent costs nonadditive. Initial focused
+builds, manual inspection/repair and total wall time unmeasured. Three failed
+caller-native audits, first owner’s incorrect flag assumption and fixture/build
+command failures remain recorded; valid original answers were reused unchanged.
+Receipt:`private/frame-terrain-requests-receipt-a1.json`. Local verification is
+not independent acceptance; exact commands are in the subsystem note.
+
+Next recover entered475520/41F1C0/6A7820 effects and remaining phase1 drawing
+parents, then actual0/1/map-callback/2 composition on these same owners before
+production frame/reset wiring. Genuine sight/arrival and mission effects remain
+separate gates to the first Boot Camp objective. Existing walking:
+`./run.command --boot-camp-walk`; relaunch the rebuilt app.
+Only Apple Silicon macOS tested; both games incomplete; goal remains active.
+No workers/runtime-read expansion or Windows/transfer/download/system/Xcode/DRM
+change, public authored code/dependency or proprietary shipment.
+
 ## Existing depth/alpha clear and scroll — 2026-10-19
 
 Read [FRAME_PLANES_1006.md](FRAME_PLANES_1006.md). Complete775D60/410C50 and

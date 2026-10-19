@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Queued terrain requests and alpha refresh](FRAME_TERRAIN_REQUESTS_1006.md) now
+recover complete6A3EF0 and4110B0.507 caller roots preserve forward/live dirty
+traversal even for full redraw, late flags/backing, empty requests and wrapped
+intersection operand order;607 alpha sequences compare10,274 pixel stores and
+1,214 lock stores. The explicit actual-owner seam uses existing queues/planes;
+terrain/animation/rectangular drawing children remain required supplied services.
+The shared projection bound includes signed16 Cell centers. No production frame/
+sight/arrival/Objective1 schedule, queue reset or surface swap is enabled.
+
 [Frame depth/alpha planes](FRAME_PLANES_1006.md) now recover complete clear and
 scroll children on the existing Renderer vectors/locks.1,804 original roots
 compare26,215 ordered pixels and6,869 field stores. Shared span/fill kernels retain

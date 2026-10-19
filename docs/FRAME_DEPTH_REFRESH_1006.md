@@ -1,5 +1,10 @@
 # Depth refresh on the existing frame plane
 
+The shared region kernel now also recovers complete alpha4110B0; see
+[FRAME_TERRAIN_REQUESTS_1006.md](FRAME_TERRAIN_REQUESTS_1006.md). Original depth
+and plane proofs below retain their independent scope and are replayed against
+current native; no frame scheduling follows from the explicit composition.
+
 The explicit [plane clear/scroll seam](FRAME_PLANES_1006.md) now owns persistent
 Renderer depth/alpha offsets and bases; this consumer borrows those fields.
 The original answers below retain their recorded field/input provenance; the

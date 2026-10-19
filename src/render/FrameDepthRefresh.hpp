@@ -44,8 +44,8 @@ inline void fillFrameDepthSpan(SurfacePixelBacking plane,std::uint32_t at,std::u
 // Complete7761C0, including its late block after the first return. Offsets are
 // relative to one nonnull backing allocation; null/fault compatibility refuses.
 // Traces are observational. No clipping, queue clearing or frame scheduling.
-inline void refreshFrameDepth(FrameDepthView v,PixelRect r,const FrameDepthServices& s,
-        const FillStoreTrace& stores={},const FrameDepthReadTrace& reads={}){
+inline void refreshFramePlaneRegion(FrameDepthView v,PixelRect r,const FrameDepthServices& s,
+        std::uint16_t clearColor,const FillStoreTrace& stores={},const FrameDepthReadTrace& reads={}){
     if(!s.lock5c)throw std::invalid_argument("Frame depth lock unbound");
     const auto locked=s.lock5c(r.x,r.y);
     if(!s.unlock60)throw std::invalid_argument("Frame depth unlock unbound");
@@ -59,7 +59,7 @@ inline void refreshFrameDepth(FrameDepthView v,PixelRect r,const FrameDepthServi
     if(r.width<0||r.width>1048576||r.height>1048576||std::uint64_t(r.width)*std::uint32_t(r.height)>67108864)
         throw std::invalid_argument("Frame depth extent exceeds execution bound");
     if(!v.plane.storage.empty()&&!v.plane.words.empty())throw std::invalid_argument("Ambiguous frame depth backing");
-    const auto span=[&](std::uint32_t at,std::uint32_t count){fillFrameDepthSpan(v.plane,at,count,65535,stores);};
+    const auto span=[&](std::uint32_t at,std::uint32_t count){fillFrameDepthSpan(v.plane,at,count,clearColor,stores);};
     for(int row=0;row<r.height;++row){
         if(p+std::uint32_t(r.width)*2>=end){
             const auto first=(end-p)>>1;
@@ -71,5 +71,15 @@ inline void refreshFrameDepth(FrameDepthView v,PixelRect r,const FrameDepthServi
         end=read(0x1c,v.end1c);
         if(p>=end)p-=read(0x20,v.bytes20);
     }
+}
+// Complete7761C0 and4110B0 share control flow; both original entry points are
+// tested independently. Keep the recovered alpha sentinel separate from depth.
+inline void refreshFrameDepth(FrameDepthView v,PixelRect r,const FrameDepthServices& s,
+        const FillStoreTrace& stores={},const FrameDepthReadTrace& reads={}){
+    refreshFramePlaneRegion(v,r,s,65535,stores,reads);
+}
+inline void refreshFrameAlpha(FrameDepthView v,PixelRect r,const FrameDepthServices& s,
+        const FillStoreTrace& stores={},const FrameDepthReadTrace& reads={}){
+    refreshFramePlaneRegion(v,r,s,127,stores,reads);
 }
 }

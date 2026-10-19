@@ -127,6 +127,15 @@ public:
         const std::function<bool()>& terrainPresent,
         const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
     void refreshFrameDepth(PixelRect,const FillStoreTrace& stores={});
+    void refreshFrameAlpha(PixelRect,const FillStoreTrace& stores={});
+    // Explicit6A3EF0; alpha uses the retained plane. Other entered draw children
+    // are required services until recovered; no frame/sight/arrival scheduling.
+    void requestTerrainDraws(const CellRedrawQueue&,const std::function<Coord(int)>& center,
+        const PixelRect& first,const PixelRect& second,const PixelRect& clip,std::int32_t full,
+        const std::function<bool()>& terrainPresent,
+        const std::function<void(int,PixelPoint,const PixelRect&)>& terrain,
+        const std::function<void(PixelPoint,const PixelRect&)>& animation,
+        const std::function<void(const PixelRect&)>& rectangle,const FillStoreTrace& stores={});
     // Explicit stationary-full and scrolling children of6A45A0; no dispatcher,
     // surface swap, queue clearing or runtime camera-scroll scheduling.
     void clearFramePlanes(const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores={});
@@ -152,6 +161,8 @@ public:
     const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,
         const std::function<PixelRect()>& typeBounds)const;
     void invalidateBuildings(PixelRect, const PixelPoint& screenOffset,const FrameInvalidationRegistry&);
+    // Explicit recovered6A3020 on this same owner; invocation/startup supplied.
+    void registerFrameDirtyRegion(PixelRect,std::uint8_t flag);
     const DirtyRegionQueue& frameDirtyRegions()const{return frameDirtyRegions_;}
     const TacticalViewportState& tacticalViewport()const{(void)viewportOrigin();return tacticalViewport_;}
     int width,height;
