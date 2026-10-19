@@ -10,7 +10,7 @@ from compare_unit_membership import SOURCES as MEMBERSHIP_SOURCES
 from presentation_evidence import private_path,hash_file,validate_receipt,check_replay_destination
 from verify_unit_discovery import verify
 SOURCES=tuple(dict.fromkeys((*GEOMETRY_SOURCES,*MEMBERSHIP_SOURCES,
- 'src/sim/MapVisibility.hpp','src/sim/MapVisibility.cpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp',
+ 'src/sim/HouseIndexAlliance.hpp','src/sim/MapVisibility.hpp','src/sim/MapVisibility.cpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp',
  'tests/unit_discovery_vectors.cpp','tests/original_unit_discovery.py','tests/compare_unit_discovery.py','tools/verify_unit_discovery.py')))
 DHEADER=[0,0,17,0,0,0,0,0,14,-1,255,0,0]
 HOUSES=[[0,0,7,0,8,9],[1,0,10,0,11,12]]

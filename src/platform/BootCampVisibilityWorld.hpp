@@ -37,7 +37,6 @@ private:
     CellVisibilityState fallback_;
     std::function<CellClosestResidentServices(int)> residents_;
     std::function<bool(int,int)> discoveredBy_;
-    std::map<int,RevealAreaHouse> houses_;
     BootCampMissionWorld& mission_;
     State state_;
     std::function<double(double)> squareRoot_;

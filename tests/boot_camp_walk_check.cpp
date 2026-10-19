@@ -16,11 +16,19 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static auto movementHouse(const BootCampWalkWorld& w,int id){return w.walking_->admission_.gates.houses.at(id);}
+    static bool movementAllied(BootCampWalkWorld& w,int house,int actor){return movement_gate_policy::movementGateAllied(house,actor,w.walking_->admission_.gates);}
+    static void checkWalkHouseAliases(const BootCampWalkWorld& w){
+        for(const auto& [id,b]:w.walking_->actors_){const auto& h=w.missionWorld_->house(b.unit.object.mission.owner);
+            if(&b.houseIndex!=&h.indexAlliance.countryIndex||&b.human134!=&h.human134||&b.human135!=&h.control135)
+                throw std::runtime_error("Walk binding split its actual House fields");
+        }
+    }
     static auto& sightRegistry(BootCampWalkWorld& w){return w.sightRegistry_;}
     static auto& sightTypeADD(BootCampWalkWorld& w){return w.sightTypeADD_;}
     static auto& actorSight(BootCampWalkWorld& w,int id){return w.sight_.at(id);}
     static auto& actorMutable(BootCampWalkWorld& w,int id){return w.actors_.at(id);}
-    static auto& sightHouse(BootCampWalkWorld& w,int id){return w.visibilityWorld_->houses_.at(id);}
+    static auto& sightHouse(BootCampWalkWorld& w,int id){return w.missionWorld_->house(id).indexAlliance;}
     static auto& allyReveal(BootCampWalkWorld& w){return w.visibilityWorld_->allyReveal_;}
     static std::uint8_t& waypointDisabled(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHouses_.at(w.visibilityWorld_->state_.currentHouse).disabled188;}
     static auto& scenario(BootCampWalkWorld& w){return w.visibilityWorld_->scenario_;}
@@ -40,7 +48,6 @@ struct BootCampWalkWorldInspection {
         value(w.sightSlots_.data());value(w.sightSlots_.size());
         value(w.veteranSight_);value(w.eliteSight_);value(w.sightRange_);value(w.sightHeightDivisor_);value(w.veteranSightMultiplier_);
         for(const auto& [id,a]:w.actors_){value(id);value(&a);value(a);}
-        for(const auto& [id,a]:w.houses_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.houseInputs_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.sight_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.positions_){value(id);value(&a);value(a);}
@@ -64,7 +71,7 @@ struct BootCampWalkWorldInspection {
         value(v.waypointReveals);value(v.waypointAreaCalls);
         const auto& visibility=*w.visibilityWorld_;
         value(visibility.revealByHeight_);value(visibility.allyReveal_);
-        for(const auto& [id,h]:visibility.houses_){value(id);value(&h);value(h);}
+        for(const auto& [id,h]:w.missionWorld_->houses()){value(id);value(&h);value(h);}
         value(visibility.waypointRules_);value(visibility.waypointHeightScale_);
         value(visibility.scenario_.data());value(visibility.scenario_.capacity());for(auto byte:visibility.scenario_)value(byte);
         for(const auto& [id,defined]:visibility.suppliedWaypoints_){value(id);value(defined);}
@@ -432,6 +439,48 @@ int main(int argc,char** argv){try{
         require(fork->visibilityWorld().at({57,89}).counter130==counter-1,
                 "Cloned allied sight removal must continue after source destruction");
         std::cout<<"Owned sight Houses: mask/predicate/rules/nonallied/foreign/warm clone/source destruction PASS\n";
+    }
+
+    {
+        auto trial=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);int player=-1,other=-1;
+        for(const auto& [id,a]:trial->actors())if(trial->player(id))player=id;
+        require(player>=0,"Shared House check needs the actual player");
+        const int playerHouse=trial->actor(player).object.mission.owner;
+        for(const auto& [id,a]:trial->actors())if(a.object.mission.owner!=playerHouse){other=a.object.mission.owner;break;}
+        require(other>=0,"Shared House check needs another actual actor Owner");
+        BootCampWalkWorldInspection::checkWalkHouseAliases(*trial);
+        for(const auto& [id,h]:trial->missionWorld().houses()){
+            const auto movement=BootCampWalkWorldInspection::movementHouse(*trial,id);
+            require(&movement.index==&h.indexAlliance.countryIndex&&&movement.allies==&h.indexAlliance.allianceMask&&
+                    trial->visibilityWorld().house(id)==&h.indexAlliance,
+                    "Movement and sight must borrow one index/alliance owner beside discovery flags");
+        }
+        auto& h=trial->missionWorld().house(other);h.indexAlliance.countryIndex=other;h.indexAlliance.allianceMask=0;
+        require(!BootCampWalkWorldInspection::movementAllied(*trial,other,player),"Zero shared mask must not admit a distinct Owner");
+        const auto before=trial->visibilityWorld().state();
+        trial->visibilityWorld().revealSight({{57*256,89*256,0},1,&h.indexAlliance});
+        require(trial->visibilityWorld().state().mapQueries==before.mapQueries,"Nonallied shared House must not query sight Cells");
+        h.indexAlliance.allianceMask=1u<<unsigned(playerHouse&31);
+        require(BootCampWalkWorldInspection::movementAllied(*trial,other,player),"Shared mask mutation must reach actual movement alliance");
+        trial->visibilityWorld().revealSight({{57*256,89*256,0},1,&h.indexAlliance});
+        require(trial->visibilityWorld().state().reveals>before.reveals,"The same mask store must reach actual sight Cells");
+        h.indexAlliance.countryIndex=trial->missionWorld().house(playerHouse).indexAlliance.countryIndex;
+        h.indexAlliance.allianceMask=0;
+        require(BootCampWalkWorldInspection::movementAllied(*trial,other,player),"Shared equal index must reach movement without a mask");
+        h.control135=1;const auto warm=snapshot(*trial);auto fork=trial->clone();
+        BootCampWalkWorldInspection::checkWalkHouseAliases(*fork);
+        auto& cloned=fork->missionWorld().house(other);const auto fields=BootCampWalkWorldInspection::movementHouse(*fork,other);
+        require(&cloned!=&h&&&fields.index==&cloned.indexAlliance.countryIndex&&
+                &fields.allies==&cloned.indexAlliance.allianceMask&&fork->visibilityWorld().house(other)==&cloned.indexAlliance&&
+                cloned.indexAlliance.countryIndex==h.indexAlliance.countryIndex&&cloned.indexAlliance.allianceMask==h.indexAlliance.allianceMask&&
+                cloned.control135==h.control135,"Warm clone must retain values and rebind every House consumer");
+        cloned.indexAlliance.countryIndex=other;cloned.indexAlliance.allianceMask=0;cloned.control135=0;
+        require(!BootCampWalkWorldInspection::movementAllied(*fork,other,player)&&snapshot(*trial)==warm,
+                "Cloned House mutation must reach its movement consumer without source writes");
+        trial.reset();cloned.indexAlliance.allianceMask=1u<<unsigned(playerHouse&31);
+        require(BootCampWalkWorldInspection::movementAllied(*fork,other,player),"Borrowed House fields must survive source destruction");
+        fork->visibilityWorld().revealSight({{57*256,89*256,0},1,&cloned.indexAlliance});
+        std::cout<<"Shared House owners: exact index/mask/flags aliases, live movement/sight changes, warm clone/source destruction PASS\n";
     }
 
     {

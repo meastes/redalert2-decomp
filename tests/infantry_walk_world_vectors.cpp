@@ -65,12 +65,15 @@ int main(int argc,char** argv){try{
         actor.counter53c=19;actor.field490=19;actor.wait558={31,37,41};
         InfantryWalkType type;type.speed5a0=v[1];type.image598=17;
         InfantryWalkGlobals globals;globals.session=0;globals.routePadding=0x12345678;globals.orderPadding=0x12345689;
-        std::map<int,MovementGateHouse> houses{{0,{0,1}}};float country=1;std::uint8_t human=1,other=0;
+        UnitDiscoveryHouse house;house.indexAlliance={0,0,1};house.human134=1;float country=1;
+        AdmissionHouses houses{[&house](int id){if(id!=0)throw std::invalid_argument("Foreign Walk House");
+                return AdmissionHouseView{house.indexAlliance.countryIndex,house.indexAlliance.allianceMask};},
+            [](int id){return id==0;}};
         std::vector<std::optional<UnitAdmissionRegistry>> registry;std::array<std::uint32_t,108> speeds;speeds.fill(std::bit_cast<std::uint32_t>(1.f));
         OriginalRandomState random{0,0,103,{}};std::uint32_t seed=0x71e220;
         for(auto& x:random.table){seed=seed*1664525u+1013904223u;x=seed;}
         UnitFoundationState foundation;
-        PreparedInfantryWalk world(map,cells,{{0,{actor,type,houses.at(0).index,country,human,other}}},foundation,houses,registry,globals,subcells,random,numbers,speeds);
+        PreparedInfantryWalk world(map,cells,{{0,{actor,type,house.indexAlliance.countryIndex,country,house.human134,house.control135}}},foundation,houses,registry,globals,subcells,random,numbers,speeds);
         if(map.floor.flags||cells[12].head!=-1||actor.ground.marked74)throw std::logic_error("Walk binding warmed source owners");
         world.store=[](char k,int id,int off,int width,std::uint64_t value){event('W',k,id,off,width,value);};
         auto& membership=world.membership();auto& m=membership.world();

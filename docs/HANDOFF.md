@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Shared production House ownership — 2026-10-19 UTC
+
+Movement, discovery and visibility now borrow one mission House's index/mask/flags.
+Pure admission getters and exact visibility subobject pointers replace copied
+movement/visibility Houses. Warm clones rebind all consumers independently.
+Read [BOOT_CAMP_SHARED_HOUSES_1006.md](BOOT_CAMP_SHARED_HOUSES_1006.md).
+
+Six fresh affected original families retain all prior projections; all30 guarded
+normal/sanitizer/uncached replays pass. Normal148/148 and sanitizer147/147 CTests,
+dedicated borrowed checks, both owner checks and50 Python tests pass. Actual SDL
+walking106 ticks and owned Scatter3,665 frames retain bounded acceptance. This is
+an ownership integration over verified kernels, not a new original whole-chain
+proof or independent acceptance. Original initialization/layout remain supplied.
+
+Receipt: `private/boot-camp-20261018/shared-house-receipt-a1.json`. Original
+execution totals26.423s; sanitizer build36.008s; CTests10.67s/10.26s. Other costs
+are recorded privately; normal initial build/SDL/repair/task-wall unavailable.
+Missing fingerprint entries and stale identity refusals were repaired with fresh
+proofs, never bypassed; failed attempts retained. No new caching or whole inventory/
+closed finalizer rerun.
+
+Next bind threat-grid/map/redraw/entered notification and required type/image
+effects, then adopt MakeAlly/action37. Team/audio/scheduling/UI/ordinary SDL
+Objective1 acceptance remain open. Both games and Objective1 incomplete; goal
+active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Mixed production House sight scan — 2026-10-19 UTC
 
 Complete49E000/49DE00 now compose actual GI/Building sight/removal/reveal/Cell

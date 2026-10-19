@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include "sim/HouseIndexAlliance.hpp"
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -9,6 +10,9 @@ struct UnitDiscoveryHouse {
     // Building448FE0 writes these same House owners after common discovery.
     std::int32_t buildingType1b4=-1;
     std::uint8_t building18d=0,building144=0;
+    // One production House owns these fields alongside its discovery flags.
+    // Standalone discovery fixtures need no index/alliance initialization.
+    HouseIndexAlliance indexAlliance;
 };
 struct UnitDiscoveryActor {
     std::uint8_t field372=0,current373=0,other374=0,queuedA4=0;

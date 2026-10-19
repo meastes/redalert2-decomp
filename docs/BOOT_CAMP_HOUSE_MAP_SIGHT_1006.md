@@ -1,5 +1,9 @@
 # Production mixed House map sight scans
 
+The later [shared House integration](BOOT_CAMP_SHARED_HOUSES_1006.md) supersedes
+the separate movement/visibility House ownership described at this checkpoint.
+Its remaining effect/scheduling gates still apply.
+
 The explicit `BootCampWalkWorld::composeHouseMapSight` seam now calls complete
 49E000 removal /49DE00 addition over the five existing GIs and two existing
 objective Buildings. It reaches actual Techno sight/removal, reveal-area,

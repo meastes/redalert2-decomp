@@ -34,7 +34,6 @@ private:
     InfantrySubcellData subcells_;
     WalkMovementNumerics numbers_;
     InfantryWalkType type_;
-    std::map<int,MovementGateHouse> houses_;
     struct House {float speed=1;};
     std::map<int,House> houseInputs_;
     std::vector<std::optional<UnitAdmissionRegistry>> registry_;

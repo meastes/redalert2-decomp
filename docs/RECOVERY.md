@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Shared production Houses](BOOT_CAMP_SHARED_HOUSES_1006.md) now place the
+movement/sight index and alliance mask beside discovery flags on one mission
+owner. Pure borrowed getters and exact subobject pointers remove copied Houses;
+warm clones rebind independently. Six fresh affected original proofs retain prior
+outputs and30 guarded replays pass. Initialization/layout and remaining MakeAlly
+side effects stay supplied/unjoined; no live diplomacy/objective completion claim.
+
 [Mixed production House sight](BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md) binds the actual
 seven GI/Building owners through recovered sight/reveal/visibility/post-sight.
 Fresh changed-binding scan proofs retain every prior projection; stock virtuals
