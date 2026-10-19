@@ -2188,6 +2188,64 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual Building static scan: shared forward owners, original SHP/type/body bounds, required draw refusal, hidden/bypass/raw force, clear-after-child and warm source destruction PASS (drawing child/startup supplied; unscheduled)\n";
     }
     {
+        const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        const std::int32_t theater=0;const PixelRect viewport{0,0,683,480};
+        for(int key:{1019675,1019676}){
+            auto& image=trial->missionWorld().structureTypeImageState(key);
+            image.primary13eb=key==1019675?"CTARMY04.SHP":"CTARMY01.SHP";image.demand13e0=128;
+            auto a=trial->missionWorld().structureSight(key);a.fields.redraw75=128;a.fields.marked74=1;a.fields.flag76=0;a.fields.radar5b7=0;
+        }
+        frame.center(trial->missionWorld().structureSight(1019675).position);
+        std::vector<int> draws;std::uint8_t bypass=0;
+        auto services=[&](BootCampWalkWorld& owner,int key,bool supplyDraw){auto* mission=&owner.missionWorld();BuildingVisibilityServices s;
+            s.bypass=[&]{return bypass;};s.contextPresent=[]{return true;};
+            s.bounds124=[&,mission,key]{auto a=mission->structureSight(key);return frame.buildingBounds(a.position,a.fields.renderBounds,
+                [&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});};
+            s.project6a29d0=[&](Coord p){return frame.projectFrameCoordinates(p);};
+            if(supplyDraw)s.ordinary10c=[&,mission,key](PixelPoint& p,PixelRect& r){
+                auto a=mission->structureSight(key);const auto expected=frame.projectFrameCoordinates(buildingRenderCoordinates(a.position));
+                require(p==expected&&r.x==0&&r.y==0&&r.width==683&&r.height==480&&a.fields.redraw75==0,
+                        "Actual parent must use the same raw coordinate/projection, clip and cleared redraw before ordinary child");
+                draws.push_back(key);a.fields.redraw75=255;r={21,22,23,24};
+            };
+            return s;
+        };
+        auto bind=[&](BootCampWalkWorld& owner){auto* mission=&owner.missionWorld();
+            return mission->buildingStaticRegistry([&,mission](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                return frame.buildingBounds(raw,cache,[&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});
+            },[&,mission](int key,PixelRect clip,int force,int special){
+                require(mission->drawStructureIfVisible(key,clip,viewport,force,special,services(owner,key,true)),
+                        "Actual static traversal must enter complete Building parent before ordinary drawing request");
+            });
+        };
+        const auto cells=trial->visibilityWorld().redrawQueue().countE0;const auto regions=frame.frameDirtyRegions().count;
+        scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[&]{return bypass;},bind(*trial));
+        require(draws==std::vector<int>({1019675,1019676})&&!trial->missionWorld().structureSightState(1019675).redraw75&&
+                !trial->missionWorld().structureSightState(1019676).redraw75,
+                "Shared static/visibility parents must preserve forward identity and outer clear after child redraw mutation");
+        auto& flags=trial->missionWorld().structureSight(1019675).fields;
+        PixelRect clip=viewport;const auto gated=snapshot(*trial);
+        require(!trial->missionWorld().drawStructureIfVisible(1019675,clip,viewport,256,0,services(*trial,1019675,false))&&snapshot(*trial)==gated,
+                "Force256 low byte zero/redraw0 must return before modifying actual owners");
+        flags.marked74=0;flags.flag76=128;flags.redraw75=255;
+        require(!trial->missionWorld().drawStructureIfVisible(1019675,clip,viewport,1,0,services(*trial,1019675,false))&&flags.redraw75==255,
+                "Actual marked/flag gates must retain redraw on early rejection");
+        flags.marked74=1;flags.flag76=0;flags.radar5b7=128;
+        require(trial->missionWorld().drawStructureIfVisible(1019675,clip,viewport,1,1,services(*trial,1019675,false))&&!flags.redraw75&&draws.size()==2,
+                "Special hidden Building must return success without inventing a special drawing request");
+        flags.radar5b7=0;flags.redraw75=128;bool refused=false;
+        try{trial->missionWorld().drawStructureIfVisible(1019675,clip,viewport,1,0,services(*trial,1019675,false));}
+        catch(const std::invalid_argument&){refused=true;}
+        require(refused&&!flags.redraw75,"Missing ordinary drawing must refuse after the recovered parent clear");
+        auto warm=trial->clone();trial.reset();draws.clear();bypass=255;
+        for(int key:{1019675,1019676}){auto a=warm->missionWorld().structureSight(key);a.fields.marked74=0;a.fields.flag76=255;a.fields.redraw75=0;}
+        scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[&]{return bypass;},bind(*warm));
+        require(draws==std::vector<int>({1019675,1019676})&&!warm->missionWorld().structureSightState(1019675).redraw75&&
+                warm->visibilityWorld().redrawQueue().countE0==cells&&frame.frameDirtyRegions().count==regions&&snapshot(world)==before,
+                "Actual bypass/cloned image backing and freshly bound parents must survive source destruction without scheduling queues/objectives");
+        std::cout<<"Actual Building visibility parent: static traversal -> shared flags/SHP/type/body bounds -> actual coordinate/projection -> required ordinary child, low-byte gates/special hidden/clear ordering and warm clone PASS (final pixels/startup supplied; unscheduled)\n";
+    }
+    {
         const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");

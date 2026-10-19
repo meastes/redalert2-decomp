@@ -12,6 +12,7 @@
 #include "render/BuildingRenderBounds.hpp"
 #include "render/FrameInvalidation.hpp"
 #include "render/BuildingStaticScan.hpp"
+#include "render/BuildingVisibility.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -93,6 +94,10 @@ public:
     BuildingStaticRegistry buildingStaticRegistry(
         std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)>,
         std::function<void(int,PixelRect,std::int32_t,std::int32_t)>);
+    // Binds actual flags and coordinate getter; coordinate service must be empty.
+    // Bounds/projection and entered final drawing remain explicit services.
+    bool drawStructureIfVisible(int actorKey,PixelRect&,const PixelRect& viewport,
+        std::int32_t force,std::int32_t special,BuildingVisibilityServices);
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.
     void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);

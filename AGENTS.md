@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_VISIBILITY_1006.md`. Complete43A200 with actual coordinate/
+  projection/intersection/FTOL now composes beneath static scan on existing
+  Structure/Type/Renderer owners. Preserve low-byte gates, early clear, mutable
+  clip/viewport alias, saved offset/late adjustment, ignored projection boolean,
+  hidden special success and separate outer clear. Both profiles reuse544 answers.
+  Final ordinary43A5E0/special43ABD0 drawing and startup remain supplied; next
+  complete entered ordinary drawing, remaining static children and complete
+  entered6A45A0 under0/1/map/2 dispatch. No pixels/runtime scheduling/objectives,
+  workers or executable-read expansion is implied by request tests.
+
+
 - Read `docs/BUILDING_STATIC_SCAN_1006.md`. Complete6A9F60/intersection/RTTI now
   compose on existing Structure registry/5B7/redraw and Type/Renderer bounds.
   Preserve forward live registry, saved offset/late separate clip copy, raw32

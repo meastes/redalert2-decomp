@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Complete Building drawing eligibility parent — 2026-10-19
+
+Read [BUILDING_VISIBILITY_1006.md](BUILDING_VISIBILITY_1006.md).
+Complete43A200 and actual453C70/6A29D0/intersection/FTOL match544 original
+sequences. Preserve short-circuit raw gates, low-byte arguments, clear-before-clip,
+ordered mutable clip stores/viewport alias, saved bounds offset/late adjustment,
+ignored projection boolean, hidden special success and child mutations. The
+explicit actual-owner seam now composes static scan -> parent -> raw coordinate/
+Renderer projection -> required ordinary request. Outer clear remains separate.
+Final10C43A5E0/47043ABD0 drawing, startup and host services remain supplied.
+No original Building pixels or runtime frame/sight/arrival/Objective1 is enabled.
+
+Both final profiles reuse544 answers/zero misses; fresh-a2 removes an unrelated
+static verifier dependency, and A1 retains its valid older scope.209/208 CTests,
+eight Python guards, normal/sanitizer owners, test.command and SDL256ticks pass.
+Horizontal captures are byte-identical to previously inspected frames. Evidence/
+costs: `private/building-visibility-receipt-a1.json`. Native initial/integration
+build19.58/21.92s, sanitizer43.55s, normal owner13.75s, SDL5.75s; other/unavailable
+costs in receipt, concurrent costs nonadditive. Local verification is not
+independent acceptance; only Apple Silicon macOS tested.
+
+Next complete entered ordinary43A5E0 drawing on these owners, remaining static
+children including6A4100 and complete entered6A45A0 under0/1/map/2 dispatch before
+queue clears/runtime wiring. Special43ABD0 is separate. Context dumps are inspected
+leads, not complete child proofs. Both games incomplete/full goal active; no
+workers/runtime-read expansion/Windows/system/Xcode/DRM actions.
+
 ## Static Building traversal on existing owners — 2026-10-19
 
 Read [BUILDING_STATIC_SCAN_1006.md](BUILDING_STATIC_SCAN_1006.md).
