@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Radar terrain traversal joins projection — 2026-10-19 UTC
+
+Complete631250 now borrows the same map cursor/slots/Cell positions and RGB1238
+storage as630B70. It reuses actual iterator/reset/intersection kernels and retains
+signed-word coordinates, saved wrapped offset/stride, late RGB storage and ordered
+left/right/two-pixel writes. Per-Cell4712C0 colors remain explicitly supplied.
+Read [RADAR_TERRAIN_1006.md](RADAR_TERRAIN_1006.md).
+
+All88 original roots pass (44 standalone/44 projection joins),598 iterator calls,
+342 intersections,664 RGB/871 projected pixel stores and186 supplied color calls.
+Seven focused Python checks and two CTests/profile pass; final normal/sanitizer/
+uncached replays each report88 hits/zero misses. Fresh original2.823s/native.029s;
+replay wall.451/.685/1.243s. Build/edit/task/repair costs unavailable. Native-only
+refusal improvements reused originals. Receipt:
+`private/boot-camp-20261020/terrain-receipt-a1.json`.
+App/owner hashes retain prior SDL scope; no runtime/GUI adoption or asset-color claim.
+
+Tutorial purpose remains Objective1 action37's real alliance/House sight/radar
+effects. Next recover actual4712C0 Cell/tile/image/overlay color selection, then
+join actual630A00 startup with aliased projection/native storage and relevant first
+DSurface semantics before production House/coverage/actor and SDL integration.
+Do not substitute authored colors for tile provenance. Ordinary first-objective
+transition, live arrival/sight and both games remain incomplete; goal active.
+No workers, new Windows actions, transfers, downloads or runtime-read expansion.
+
 ## Radar projection and resampling — 2026-10-19 UTC
 
 Complete630B70 now has a readable portable projection/resampling path on borrowed
