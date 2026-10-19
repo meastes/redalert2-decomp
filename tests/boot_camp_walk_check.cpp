@@ -8,6 +8,8 @@
 #include "render/MessageFrame.hpp"
 #include "render/GiSpriteDirection.hpp"
 #include "render/PreparedRadarAssets.hpp"
+#include "render/RadarStorage.hpp"
+#include "render/RadarTerrain.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include <type_traits>
@@ -455,6 +457,45 @@ int main(int argc,char** argv){try{
         try{cellRadarColors(oreCell,clear,first,second,radar);}catch(const std::invalid_argument&){refused=true;}
         p.overlayInputs.at(127).cellAnim=animation;require(refused,"Unbound actual animation owner must refuse");
         std::cout<<"Actual Day1 radar assets: canonical ore/bridge/rock Cells, shared type flags/resource fallback and animation refusal PASS\n";
+        // Explicit native integration only: full-map projection geometry,
+        // brightness/clear/resident policy and final callback are supplied.
+        // Startup must retain both translated inputs and final LAT references.
+        // Raw references alone missed the LAT-selected Rmpfx10.tem.
+        for(const auto& c:p.cells){const auto tile=c.attributes.input.tile;if(tile==65535)continue;
+            const auto& t=p.tileImages.at(tile);
+            require(t.image&&t.prepared&&p.tiles.at(tile).image==&t.prepared->image,
+                    "Final map references must use canonical resident TMP metadata");
+        }
+        require(p.tileImages.at(519).filename=="Rmpfx10.tem"&&p.tileImages.at(519).image,
+                "Day1 LAT-selected tile519 must retain its actual file bytes");
+        RadarStorage storage({11,3,0,3,5,2});TileSweepCursor cursor{};
+        const int origin=0,minimum=p.width+1;int visits=0,finished=0;
+        RadarTerrainServices terrain;
+        terrain.position=[&](int id)->const MapInputPosition&{return p.cells.at(id).attributes.input.position;};
+        terrain.colors4712C0=[&](int id,RadarRGB& a,RadarRGB& b){++visits;
+            const auto& cell=p.cells.at(id).attributes;
+            try{cellRadarColors(cell,clear,a,b,radar);}catch(const std::exception& error){
+                throw std::runtime_error("Day1 radar Cell "+std::to_string(id)+" tile "+std::to_string(cell.input.tile)+
+                    " sub "+std::to_string(cell.input.subTile)+" overlay "+std::to_string(cell.overlay)+": "+error.what());
+            }
+        };
+        const auto populate=[&](auto& source,auto& region,std::span<std::uint8_t> rgb){
+            require(&source==&region,"Actual Day1 startup must preserve source/region alias");
+            updateRadarTerrain(source,region,{p.width,origin,minimum,cursor,p.slots,rgb},terrain);
+        };
+        RefreshRect rectangle{0,0,p.width*2,p.height*2};
+        storage.initialize(rectangle,origin,origin,populate,[&]{++finished;});
+        require(visits==int(p.cells.size())&&finished==1&&storage.first()!=storage.second()&&
+                storage.first()->table!=storage.second()->table&&storage.displayBytes()==2&&
+                storage.terrainPixels().size()==std::size_t(rectangle[2]*rectangle[3]*2),
+                "Actual Day1 startup must compose every Cell onto owned surfaces with distinct kinds");
+        const auto pixels=std::vector<std::uint8_t>(storage.terrainPixels().begin(),storage.terrainPixels().end());
+        rectangle={0,0,p.width*2,p.height*2};storage.initialize(rectangle,origin,origin,populate,[&]{++finished;});
+        require(finished==2&&visits==2*int(p.cells.size())&&
+                std::equal(pixels.begin(),pixels.end(),storage.terrainPixels().begin())&&
+                std::all_of(storage.displayPixels().begin(),storage.displayPixels().end(),[](auto b){return b==0;}),
+                "Actual Day1 rebuild must retain terrain output while replacing/clearing owned resources");
+        std::cout<<"Actual Day1 radar storage: full-map colors/aliased projection/device initializer/rebuild PASS\n";
     }
     const auto strings=std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf"));
     const auto colors=readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource);
@@ -466,6 +507,10 @@ int main(int argc,char** argv){try{
                 "Every production visibility Cell must borrow actual terrain flags140");}
     {
         auto& prepared=BootCampWalkWorldInspection::radarPrepared(world);CellRadarColorServices radar;
+        // Explicit startup on the unique source before any clone exists. Queries
+        // below consume warmed immutable images; discarded previews never load.
+        prepared.initializeOverlayImage(assets.store,83,0);
+        prepared.initializeOverlayImage(assets.store,168,0);
         bindPreparedRadarAssets(radar,prepared,assets.store,0);
         radar.resident471760=[](auto,auto){return false;};radar.theaterScale=[] {return 1.0f;};const int clear=0;
         std::size_t id=0;while(id<world.map().cells.size()&&world.map().cells[id].attributes.overlay!=127)++id;
@@ -484,6 +529,31 @@ int main(int argc,char** argv){try{
         require(first==RadarRGB{170,170,130}&&second==first&&snapshot(world)==before,
                 "Restored radar query must preserve actual mission/Walk/visibility state");
         std::cout<<"Production mutable radar Cell: shared prepared assets, live overlay removal/restoration and owner isolation PASS\n";
+        RadarStorage storage({11,3,0,3,5,2});TileSweepCursor cursor{};
+        const auto& map=world.map();const int origin=0,minimum=map.width+1;
+        RadarTerrainServices terrain;
+        terrain.position=[&](int key)->const MapInputPosition&{return map.cells.at(key).attributes.input.position;};
+        terrain.colors4712C0=[&](int key,RadarRGB& a,RadarRGB& b){cellRadarColors(map.cells.at(key).attributes,clear,a,b,radar);};
+        const auto rebuild=[&]{
+            RefreshRect rectangle{0,0,map.width*2,map.height*2};
+            storage.initialize(rectangle,origin,origin,[&](auto& source,auto& region,std::span<std::uint8_t> rgb){
+                updateRadarTerrain(source,region,{map.width,origin,minimum,cursor,map.slots,rgb},terrain);
+            },[]{});
+        };
+        rebuild();const auto originalRGB=std::vector<std::uint8_t>(storage.terrainRGB().begin(),storage.terrainRGB().end());
+        const auto originalPixels=std::vector<std::uint8_t>(storage.terrainPixels().begin(),storage.terrainPixels().end());
+        const auto rockImage=prepared.overlayInputs.at(168).image,bridgeImage=prepared.overlayInputs.at(83).image;
+        cell.overlay=-1;rebuild();
+        require(!std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin())&&
+                !std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                prepared.cells.at(id).attributes.overlay==127,
+                "Whole-map radar startup must observe actual mutable Cell edits through to projected pixels");
+        cell.overlay=overlay;rebuild();
+        require(std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin())&&
+                std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&snapshot(world)==before&&
+                prepared.overlayInputs.at(168).image==rockImage&&prepared.overlayInputs.at(83).image==bridgeImage,
+                "Restored production map must rebuild identical pixels without mission or warmed asset mutation");
+        std::cout<<"Production mutable radar storage: whole-map Cell edit -> RGB -> pixels -> restore, shared assets/mission/Walk isolation PASS\n";
     }
     require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
             "Fallback visibility flags must borrow the shared fallback Cell");

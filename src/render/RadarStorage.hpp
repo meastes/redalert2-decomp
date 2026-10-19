@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include "render/RadarSurfaceStartup.hpp"
+#include "render/RadarProjection.hpp"
+#include "render/SurfaceStartup.hpp"
+#include "render/SurfacePixel.hpp"
+#include <initializer_list>
+#include <memory>
+#include <utility>
+#include <vector>
+
+namespace ra2 {
+// Native storage for the recovered radar startup/projection kernels. The first
+// is a device-surface adapter, the second the ordinary software surface. Device
+// allocation/description/clear/destruction are platform policy, not recovered
+// DirectDraw behavior. No device copy/lock virtuals are silently installed.
+class RadarStorage {
+public:
+    using Trace=std::function<void(char,std::initializer_list<std::int64_t>)>;
+    using Colors=std::function<void(RefreshRect&,RefreshRect&,std::span<std::uint8_t>)>;
+private:
+    struct Surface {
+        RefreshSurface geometry{};
+        std::int32_t lock=0,bpp=2;
+        std::uint32_t offset=0;
+        std::vector<std::uint8_t> pixels;
+        std::array<std::uint32_t,27> descriptor{};
+        std::uint8_t flag=0,video=0;
+        std::uint32_t deviceBytes=0;
+        std::uintptr_t device=0;
+        std::span<std::uint32_t> description;
+    };
+    RefreshSurfaceVirtuals firstTable_,secondTable_;
+    std::unique_ptr<Surface> firstOwner_,secondOwner_;
+    RefreshSurface *first_=nullptr,*second_=nullptr;
+    std::vector<std::uint8_t> rgbOwner_,bitmapOwner_;
+    std::span<std::uint8_t> rgb_,bitmap_;
+    std::int32_t rgbWidth_=0,rgbHeight_=0;
+    float scale_=0;
+    const std::array<std::int32_t,6> shifts_;
+    Trace trace_;
+    void event(char k,std::initializer_list<std::int64_t> v={})const{if(trace_)trace_(k,v);}
+    static std::size_t extent(std::int32_t w,std::int32_t h,unsigned bytes){
+        if(w<=0||h<=0||std::uint64_t(w)*std::uint64_t(h)*bytes>16*1024*1024)
+            throw std::invalid_argument("Native radar storage geometry");
+        return std::size_t(w)*std::size_t(h)*bytes;
+    }
+    SurfacePixelView secondView(){
+        if(!secondOwner_||second_!=&secondOwner_->geometry)throw std::invalid_argument("Native radar second owner");
+        auto& s=*secondOwner_;return {s.geometry.width,s.lock,s.bpp,s.offset,s.pixels,{},true};
+    }
+public:
+    explicit RadarStorage(std::array<std::int32_t,6> shifts,Trace trace={})
+        :shifts_(shifts),trace_(std::move(trace)){
+        const auto width=[this](RefreshSurface& s){event('W',{s.width});return refreshSurfaceWidth(s);};
+        const auto height=[this](RefreshSurface& s){event('H',{s.height});return refreshSurfaceHeight(s);};
+        firstTable_.width7C=secondTable_.width7C=width;
+        firstTable_.height80=secondTable_.height80=height;
+        firstTable_.rect78=secondTable_.rect78=refreshSurfaceRect;
+    }
+    RadarStorage(const RadarStorage&)=delete;
+    RadarStorage& operator=(const RadarStorage&)=delete;
+    RadarStorage(RadarStorage&&)=delete;
+    RadarStorage& operator=(RadarStorage&&)=delete;
+    std::span<const std::uint8_t> terrainRGB()const{return rgb_;}
+    std::span<const std::uint8_t> terrainPixels()const{return secondOwner_?std::span<const std::uint8_t>(secondOwner_->pixels):std::span<const std::uint8_t>{};}
+    std::span<const std::uint8_t> displayPixels()const{return firstOwner_?std::span<const std::uint8_t>(firstOwner_->pixels):std::span<const std::uint8_t>{};}
+    std::span<const std::uint8_t> bitmap()const{return bitmap_;}
+    RefreshSurface* first()const{return first_;}
+    RefreshSurface* second()const{return second_;}
+    float scale()const{return scale_;}
+    std::int32_t colorWidth()const{return rgbWidth_;}
+    std::int32_t colorHeight()const{return rgbHeight_;}
+    std::uint32_t displayBytes()const{return firstOwner_?firstOwner_->deviceBytes:0;}
+    std::uint8_t displayVideo()const{return firstOwner_?firstOwner_->video:0;}
+    // Geometry and startup policy belong to the caller. Colors must fill the
+    // same live RGB span; finish632700 remains explicit and must be supplied.
+    void initialize(RefreshRect& rectangle,const std::int32_t& originX,
+            const std::int32_t& originY,const Colors& colors,
+            const std::function<void()>& finish,std::uint8_t forcedSystem=0){
+        const void* colorPointer=rgb_.empty()?nullptr:rgb_.data();
+        const void* bitmapPointer=bitmap_.empty()?nullptr:bitmap_.data();
+        RadarSurfaceStartupServices startup;
+        startup.store=[this](auto off,auto v){event('M',{off,v});};
+        startup.destroy=[this](auto* p,auto flag){
+            if(flag!=1)throw std::invalid_argument("Native radar deleting flag");
+            if(secondOwner_&&p==&secondOwner_->geometry){event('X',{2,flag});secondOwner_.reset();}
+            else if(firstOwner_&&p==&firstOwner_->geometry){event('X',{1,flag});firstOwner_.reset();}
+            else throw std::invalid_argument("Native radar destruction owner");
+        };
+        startup.release=[&](auto p){
+            if(p==colorPointer){event('F',{3});rgb_={};rgbOwner_.clear();}
+            else if(p==bitmapPointer){event('F',{4});bitmap_={};bitmapOwner_.clear();}
+            else throw std::invalid_argument("Native radar release owner");
+        };
+        startup.buildSecond=[&](auto& out,auto& source,auto& region,auto update){
+            if(&source!=&region||&source!=&rectangle)throw std::invalid_argument("Native radar startup alias");
+            RadarProjectionServices projection;
+            projection.mapStore=[this](auto o,auto v){event('M',{o,v});};
+            projection.bufferStore=[this](auto k,auto at,auto n,auto v){event(k,{at,n,v});};
+            projection.allocate=[this](auto n){
+                event('A',{n});auto& owner=rgb_.empty()?rgbOwner_:bitmapOwner_;
+                owner.assign(n,0xa5);return std::span<std::uint8_t>(owner);
+            };
+            projection.colors631250=[&](auto& a,auto& b){
+                if(!colors)throw std::invalid_argument("Native radar terrain colors unbound");
+                event('U');colors(a,b,rgb_);
+            };
+            projection.createSecond=[this](auto w,auto h){
+                secondOwner_=std::make_unique<Surface>();auto& s=*secondOwner_;
+                s.geometry={&secondTable_,w,h};
+                const auto put=[this](auto o,auto n,auto v){event('S',{o,n,v});};
+                put(8,4,std::uint32_t(h));put(4,4,std::uint32_t(w));put(12,4,0);put(0,4,2);put(16,4,2);
+                put(20,4,0);put(24,4,std::uint32_t(w)*std::uint32_t(h)*2);put(28,1,0);
+                event('A',{std::uint32_t(w)*std::uint32_t(h)*2});s.pixels.assign(extent(w,h,2),0xa5);
+                put(20,4,1);put(28,1,1);put(0,4,3);return &s.geometry;
+            };
+            projection.clear=[this](auto&,auto color){event('Z',{color});std::fill(secondOwner_->pixels.begin(),secondOwner_->pixels.end(),0);};
+            projection.lock=[this](auto&,auto x,auto y){
+                event('K',{x,y});const auto at=lockSurfacePixels(secondView(),x,y,
+                    [this]{return secondTable_.width7C(*second_);},[this](auto v){event('S',{12,4,std::uint32_t(v)});});
+                if(!at||*at)throw std::invalid_argument("Native radar projection lock address");
+                return std::span<std::uint8_t>(secondOwner_->pixels);
+            };
+            projection.unlock=[this](auto&){event('N');unlockSurfacePixels(secondView(),[this](auto v){event('S',{12,4,std::uint32_t(v)});});};
+            buildRadarProjection(out,source,region,update,{second_,rgb_,rgbWidth_,rgbHeight_,bitmap_,scale_,shifts_},projection);
+        };
+        startup.allocateFirst=[this](auto n){
+            if(n!=36)throw std::invalid_argument("Native radar device object extent");
+            event('A',{n});firstOwner_=std::make_unique<Surface>();firstOwner_->geometry.table=&firstTable_;return &firstOwner_->geometry;
+        };
+        startup.initializeFirst=[&](auto* p,auto w,auto h,auto video){
+            auto& s=*firstOwner_;
+            struct Borrowed {
+                std::int32_t &width4,&height8,&lockC;
+                std::uint32_t &bytes10,&offset14;
+                std::uint8_t &flag18,&video19;
+                std::uintptr_t& surface1C;
+                std::span<std::uint32_t>& descriptor20;
+            } record{s.geometry.width,s.geometry.height,s.lock,s.deviceBytes,s.offset,s.flag,s.video,s.device,s.description};
+            SurfaceStartupServices backend;
+            backend.objectStore=[this](auto o,auto n,auto v){event('O',{o,n,v});};
+            backend.descriptorStore=[this](auto o,auto n,auto v){event('D',{o,n,v});};
+            backend.allocate=[&](auto n){if(n!=108)throw std::invalid_argument("Native radar descriptor extent");event('A',{n});return std::span<std::uint32_t>(s.descriptor);};
+            backend.create=[&](auto d,auto& device){
+                event('C',{d[0],d[1],d[2],d[3],d[26]});s.pixels.assign(extent(w,h,2),0xa5);device=1;event('O',{28,4,1});
+            };
+            backend.describe=[&](auto,auto d){
+                event('G',{1});d[21]=16;event('D',{84,4,16});d[26]=0x2040;event('D',{104,4,0x2040});
+            };
+            initializeDeviceSurface(record,w,h,video,forcedSystem,backend);return p;
+        };
+        startup.clear=[this](auto&,auto color){event('L',{color});std::fill(firstOwner_->pixels.begin(),firstOwner_->pixels.end(),0);};
+        startup.finish632700=[&]{if(!finish)throw std::invalid_argument("Native radar startup finish unbound");event('Z');finish();};
+        initializeRadarSurfaces({first_,second_,colorPointer,bitmapPointer,rectangle,originX,originY},startup);
+    }
+};
+}
