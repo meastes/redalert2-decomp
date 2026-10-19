@@ -29,7 +29,7 @@ int main(int argc,char** argv){try{
   if(f[3]<-128||f[3]>127||f[5]<0||f[5]>2||f[20]<0||f[20]>5||f[21]<1||f[21]>2||f[22]<1||f[22]>2||f[2]<-64||f[2]>62)return 2;
   std::uint8_t active=std::uint8_t(f[1]);auto range=f[2],x=f[10],y=f[11],z=f[12];int handles[2]{};const auto hp=[&](int id)->const void*{return id?&handles[id-1]:nullptr;};const auto hid=[&](const void* p){return p==hp(1)?1:p==hp(2)?2:0;};const void* current=hp(f[5]);int owner=f[21];
   std::array<std::uint8_t,2> d{std::uint8_t(f[8]),std::uint8_t(f[8]^1)},b{std::uint8_t(f[9]),std::uint8_t(f[9]^1)},tail{255,254};
-  std::array<std::array<std::int32_t,4>,3> cells{};for(auto& c:cells)c={f[15],f[16],f[17],f[18]};int last=0,queries=0,heights=0;bool changed=false;
+  std::array<std::uint32_t,3> flags{};flags.fill(std::uint32_t(f[15]));std::array<std::array<std::int32_t,4>,3> cells{};for(auto& c:cells)c={f[15],f[16],f[17],f[18]};int last=0,queries=0,heights=0;bool changed=false;
   const auto mutate=[&](int leaf){if(changed||f[20]!=leaf)return;changed=true;if(leaf==1){active=255;range=1;x=65535;y=-65535;z=728;}if(leaf==2){range=7;}if(leaf==3){range=2;x=17;y=19;z=999;current=hp(2);}if(leaf==4){owner=2;current=hp(2);}if(leaf==5){current=hp(2);}};
   TechnoCoverageServices s{current};
   s.allowed30C=[&]{std::cout<<"E P "<<f[4]<<' ';mutate(1);return std::uint8_t(f[4]);};
@@ -39,11 +39,11 @@ int main(int argc,char** argv){try{
   s.localHouse=[&](const void* p){auto result=std::uint8_t(f[6]^(hid(p)==2));std::cout<<"E L "<<hid(p)<<' '<<int(result)<<' ';return result;};
   s.allied=[&](const void* p,const void* q){std::cout<<"E B "<<hid(p)<<' '<<hid(q)<<' '<<f[7]<<' ';return std::uint8_t(f[7]);};
   s.house=[&](const void* p){int id=hid(p);if(!id)throw std::invalid_argument("null House");return TechnoCoverageHouse{d[id-1],b[id-1],tail[id-1]};};
-  s.cell=[&](auto cx,auto cy){last=f[19]?queries++%3:0;std::cout<<"E C "<<cx<<' '<<cy<<' '<<last<<' ';mutate(5);auto& c=cells[last];return TechnoCoverageCell{c[0],c[1],c[2],c[3]};};
+  s.cell=[&](auto cx,auto cy){last=f[19]?queries++%3:0;std::cout<<"E C "<<cx<<' '<<cy<<' '<<last<<' ';mutate(5);auto& c=cells[last];return TechnoCoverageCell{flags[last],c[1],c[2],c[3]};};
   s.refresh634030=[]{std::cout<<"E F ";};s.redraw4E09A0=[](int v){std::cout<<"E D "<<v<<' ';};
   s.store=[&](char kind,int offset,int value){std::cout<<"W "<<kind<<' '<<(kind=='C'?last:kind=='H'?hid(current):0)<<' '<<offset<<' '<<value<<' ';};
   changeTechnoCoverage(bool(f[0]),{active,range,x,y,z},s);
-  std::cout<<"R "<<int(active)<<' '<<range<<' '<<x<<' '<<y<<' '<<z<<' '<<hid(current)<<' '<<owner<<' '<<int(tail[0])<<' '<<int(tail[1])<<' '<<int(changed)<<' ';for(const auto& c:cells)for(auto n:c)std::cout<<n<<' ';std::cout<<'\n';
+  std::cout<<"R "<<int(active)<<' '<<range<<' '<<x<<' '<<y<<' '<<z<<' '<<hid(current)<<' '<<owner<<' '<<int(tail[0])<<' '<<int(tail[1])<<' '<<int(changed)<<' ';for(std::size_t i=0;i<cells.size();++i){std::cout<<signed32(flags[i])<<' ';for(int j=1;j<4;++j)std::cout<<cells[i][j]<<' ';}std::cout<<'\n';
  }
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

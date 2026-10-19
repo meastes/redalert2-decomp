@@ -12,7 +12,7 @@ struct TechnoCoverageActor {
     const std::int32_t& x88;const std::int32_t& y8C;const std::int32_t& z90;
 };
 struct TechnoCoverageHouse {const std::uint8_t& flag13D;const std::uint8_t& flag566A;std::uint8_t& flag188;};
-struct TechnoCoverageCell {std::int32_t& flags12C;std::int32_t& count130;std::int32_t& count134;std::int32_t& count13C;};
+struct TechnoCoverageCell {std::uint32_t& flags12C;std::int32_t& count130;std::int32_t& count134;std::int32_t& count13C;};
 struct TechnoCoverageServices {
     const void* const& currentHouse;
     std::function<std::uint8_t()> allowed30C;
@@ -58,8 +58,8 @@ inline void changeTechnoCoverage(bool addition,TechnoCoverageActor a,const Techn
     };
     const auto lookup=[&](std::int16_t cx,std::int16_t cy){need(bool(s.cell));return s.cell(cx,cy);};
     const auto write=[&](TechnoCoverageCell c,int offset,std::int32_t value){
-        auto& dest=offset==0x12c?c.flags12C:offset==0x130?c.count130:offset==0x134?c.count134:c.count13C;
-        dest=value;stored('C',offset,value);
+        if(offset==0x12c)c.flags12C=std::uint32_t(value);
+        else {auto& dest=offset==0x130?c.count130:offset==0x134?c.count134:c.count13C;dest=value;}stored('C',offset,value);
     };
     for(auto dx=start;dx<end;++dx)for(auto dy=start;dy<end;++dy){
         if(signed32(square(dx)+square(dy))>=limit)continue;
