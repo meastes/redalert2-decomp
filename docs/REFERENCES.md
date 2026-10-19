@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Text drawing](FONT_TEXT_1006.md) follows only independently executed exact
+base text/color/glyph/metric/surface-binding instructions and private GAME.FNT.
+Public/YR/recomp material contributes no behavior or code. No extracted payload,
+new dependency or runtime executable read was incorporated.
+
 [Glyph drawing](FONT_GLYPH_1006.md) uses only independently inspected/executed
 exact-base glyph/intersection instructions and private user-supplied GAME.FNT.
 No public/YR/recomp code, extracted payload, new dependency or runtime executable

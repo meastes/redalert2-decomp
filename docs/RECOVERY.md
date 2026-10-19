@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Text drawing](FONT_TEXT_1006.md) matches278 complete original sequences
+through actual glyph/measurement/color/intersection and surface caller roots.
+Saved originals retain a corrected shortened-reveal scratch-alias result after
+native repair. Named surface/SetRect/initial records remain supplied; no UI claim.
+
 [Glyph drawing](FONT_GLYPH_1006.md) matches363 complete base4318E0 roots
 and173 actual432000 children, including stock GAME.FNT pixels, clipping, fallback
 color XOR and signed tabs. Ordered reads/writes and untouched surface/arena are
