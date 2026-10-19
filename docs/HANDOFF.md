@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint reveal reaches actual counters and masks — 2026-10-19 UTC
+
+Separate waypoint/area composition now joins actual62FCA0/499FC0/both counters/
+6A8D40 over the same Cells/fallback. All96 original sequences match, including
+9,550 visibility changes,19,100 masks and both4,775-call counter paths. Preserve
+mask-neighbor fallback rewrites before discovery. Read [MISSION_WAYPOINT_VISIBILITY_1006.md](MISSION_WAYPOINT_VISIBILITY_1006.md).
+Redraw/discovery/refresh callbacks and initial associations remain supplied;
+production reveal child still records. No live objective/terrain acceptance.
+
+Both full/final target builds,134 normal/133 sanitizer CTests and1,425 Python
+tests pass. Final normal/sanitizer/uncached96-case replays retain zero misses.
+35 prior app/runner/check binaries are unchanged, retaining closed original/owner/
+SDL scopes. A1's consumed-stack trace error is retained; A2 captures entry mode.
+Final runner guards/replays have explicit a3 identities. Private receipt:
+`private/boot-camp-20261018/waypoint-visibility-receipt-a3.json`.
+Next actual discovery/resident/DiscoveredBy and shared-owner/warm preview joins,
+then production action17/remaining effects/ordinary objective acceptance.
+Both games incomplete; goal active. No workers/Windows actions/runtime-read expansion.
+
 ## Actual waypoint/map/reveal-area composition — 2026-10-19 UTC
 
 Separate complete6B0670 now joins actual663180/548070/54A110 and numeric children

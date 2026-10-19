@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) composes independently
+inspected/executed exact-base waypoint/area/counter/mask kernels. Startup mask
+results are synthetic guarded inputs. No public/YR/recomp source, new dependency
+or runtime executable read was added.
+
 [Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) uses independently
 inspected/executed exact-base caller/getters/reveal/numeric children. Static table
 alias is base-derived, not a YR assumption. No public/recomp source/dependency or

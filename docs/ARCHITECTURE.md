@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) joins actual counter
+changes and primary/secondary masks on one borrowed table/fallback through both
+reveal passes. Redraw/discovery/refresh and startup stay supplied; production
+mission adoption and warm-preview validation remain open. Runtime is unchanged.
+
 [Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) composes actual getters
 and reveal-area over one fixed-map table/shared fallback. House associations and
 final visibility children remain supplied. Production action17/ordinary objective
