@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Glyph drawing](FONT_GLYPH_1006.md) uses only independently inspected/executed
+exact-base glyph/intersection instructions and private user-supplied GAME.FNT.
+No public/YR/recomp code, extracted payload, new dependency or runtime executable
+read was incorporated. Text/message callers retain separate unproved scopes.
+
 [Message expiry/update](MESSAGE_EXPIRY_1006.md) uses only independently
 inspected/executed exact-base expiry, insertion and shared children. Drawing
 addresses are navigation candidates only. No public/YR/recomp/CRT source, lifted
