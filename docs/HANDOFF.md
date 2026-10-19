@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Building animation-frame selection — 2026-10-19
+
+Read [BUILDING_ANIMATION_FRAME_1006.md](BUILDING_ANIMATION_FRAME_1006.md).
+Complete43BE20 plus actual5D4540/594770 match758 original sequences, including
+ordered reads, priority overrides, retained frame/late Type/stage/Rules, unordered
+damage and wrapped sequence arithmetic. The explicit existing Structure/Type
+query reuses image C8C/C90/1351/137C, actual health/strength and mission owners.
+Startup/animation writers remain supplied; no original Building pixels, frame/
+sight/arrival scheduling or Objective1 is enabled. Both games remain incomplete.
+
+Final normal/sanitizer each reuse758 answers/zero misses; a separately rebuilt
+visibility regression reuses544/zero misses. The first native read-order failure
+is retained; its original answers remain valid and were reused after the fix.
+210 normal/209 sanitizer CTests, eight focused Python guards, actual owner and
+SDL256tick regressions pass. Horizontal captures match the preceding inspected
+frames byte-for-byte. Evidence/costs: `private/building-animation-frame-receipt-a1.json`.
+Generation.154s, final native build25.41s, sanitizer40.56s, normal owner6.60s,
+SDL7.76s; other/unavailable costs in receipt. Concurrent costs are nonadditive.
+Local verification is not independent acceptance; only Apple Silicon macOS tested.
+
+Next complete ordinary43A5E0 on these owners using this query. Complete inspected
+span is1,505B/479 instructions through43ABBE, with four returns; not a recovery
+claim. Critical ABI correction:548070 ret4 consumes one packed-Cell pointer, not
+six words;5D4800 returns actor90 and consumes no arguments. Five then three pushes
+remain for final6D1510, whose ret3C consumes15 arguments, not seven. Preserve these
+pending words and exact image/point/clip identities when building its oracle.
+Private inspected spans: `private/building-animation-frame-inspect-a1/`.
+Remaining static/frame children include6A4100/complete entered6A45A0 under0/1/map/2.
+No isolated queue reset, workers/runtime reads/Windows/system/Xcode/DRM changes.
+
+
 ## Complete Building drawing eligibility parent — 2026-10-19
 
 Read [BUILDING_VISIBILITY_1006.md](BUILDING_VISIBILITY_1006.md).

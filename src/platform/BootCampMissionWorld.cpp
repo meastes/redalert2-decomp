@@ -656,6 +656,16 @@ BuildingImageState& BootCampMissionWorld::structureTypeImageState(int key){
     for(auto& [name,type]:impl_->buildingTypes)if(type.get()==identity)return type->images;
     throw std::invalid_argument("Foreign BuildingType image owner");
 }
+std::int32_t BootCampMissionWorld::structureAnimationFrame(int key,const double& threshold,const double& alternate)const{
+    const auto& a=*impl_->structures.at(key);const auto& f=a.sight;
+    BuildingFrameServices s;
+    s.type=[&]{const auto& t=impl_->buildingType(a.expiration.state.type418);return BuildingFrameType{t.images,t.frameSelection};};
+    s.mission16c=[&]{return unitDiscoveryMission(a.discovery);};
+    s.healthRatio5d4540=[&]{return missionExpirationHealthRatio(a.expiration.state.health6C,[&]()->const std::int32_t&{
+        return impl_->buildingType(a.expiration.state.type418).strengthA0;});};
+    s.threshold1368=[&]{return threshold;};s.threshold1370=[&]{return alternate;};
+    return buildingAnimationFrame({f.frameE0,f.stage42c,f.frame4ec,f.frame4f0,f.field564},s);
+}
 PixelRect BootCampMissionWorld::structureTypeImageBoundsFromAssets(int key,const AssetStore& assets,
         const std::int32_t& theater,double rulesTiming){
     const auto* identity=impl_->structures.at(key)->expiration.state.type418;

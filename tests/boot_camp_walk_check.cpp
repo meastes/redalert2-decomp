@@ -221,7 +221,7 @@ struct BootCampWalkWorldInspection {
         for(int key:{1019675,1019676}){
             value(w.missionWorld().structureExpirationState(key));value(w.missionWorld().structureSightState(key));
             const auto a=w.missionWorld_->structureSight(key);const auto& t=w.missionWorld_->structureSightType(key);value(a.discovery);
-            value(t.imageBounds);value(t.indexB90);value(t.strengthA0);value(t.countC6C);
+            value(t.imageBounds);value(t.frameSelection);value(t.indexB90);value(t.strengthA0);value(t.countC6C);
             value(t.flag1217);value(t.flag11FE);value(t.flag1206);value(t.sight530);value(t.threat598);
             value(t.veteranSight271);value(t.eliteSight283);value(t.flag534);value(t.flagADD);value(t.radarFootprintC78);
             value(t.radarAA6);value(t.radarAA7);value(t.radarVeteran277);value(t.radarElite289);value(t.radarFlag1ff);
@@ -2244,6 +2244,35 @@ int main(int argc,char** argv){try{
                 warm->visibilityWorld().redrawQueue().countE0==cells&&frame.frameDirtyRegions().count==regions&&snapshot(world)==before,
                 "Actual bypass/cloned image backing and freshly bound parents must survive source destruction without scheduling queues/objectives");
         std::cout<<"Actual Building visibility parent: static traversal -> shared flags/SHP/type/body bounds -> actual coordinate/projection -> required ordinary child, low-byte gates/special hidden/clear ordering and warm clone PASS (final pixels/startup supplied; unscheduled)\n";
+    }
+    {
+        const auto before=snapshot(world);auto trial=world.clone();double threshold=.5,alternate=.25;
+        auto& mission=trial->missionWorld();auto a=mission.structureSight(1019675);
+        auto& type=const_cast<BootCampBuildingExpirationType&>(mission.structureSightType(1019675));
+        a.fields.frameE0=7;type.images.startC8c=3;type.images.countC90=6;
+        a.discovery.mission98=0;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==7,"Actual frame must borrow E0");
+        type.images.flag1351=128;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==1,"Actual Type reverse sequence must borrow existing image C8C/C90");
+        a.discovery.mission98=-1;a.discovery.queuedA0=19;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==7,"Actual mission fallback19 must reverse the retained frame again");
+        a.fields.stage42c=1;a.fields.frame4ec=31;a.fields.frame4f0=37;
+        type.frameSelection.flag1359=128;type.frameSelection.flag135a=255;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==31,"First original frame override must win");
+        type.frameSelection.flag1359=0;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==37,"Second original frame override must borrow actual4F0");
+        type.frameSelection.flag135a=0;type.images.flag1351=0;type.frameSelection.flag121e=255;
+        type.strengthA0=0; // Actual health/strength path, including original unordered0/0.
+        // Set health through its existing lifetime owner; no drawing health mirror.
+        auto& expiration=const_cast<BootCampBuildingExpirationState&>(mission.structureExpirationState(1019675));
+        expiration.health6C=0;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==1,"Unordered actual health ratio must enter original alternate branch");
+        type.frameSelection.flag121e=0;type.images.flag1351=128;type.images.count137c=INT32_MAX;
+        require(mission.structureAnimationFrame(1019675,threshold,alternate)==INT32_MIN,"Actual damaged count+1 must wrap");
+        auto warm=trial->clone();trial.reset();
+        require(warm->missionWorld().structureAnimationFrame(1019675,threshold,alternate)==INT32_MIN&&snapshot(world)==before,
+                "Frame query must rebind cloned Type/health/mission owners after source destruction and leave source isolated");
+        std::cout<<"Actual Building frame selector: shared image sequence/Type/mission/health and override priority, unordered damage/wrapping, warm clone PASS (startup supplied; drawing unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

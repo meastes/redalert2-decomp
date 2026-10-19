@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_ANIMATION_FRAME_1006.md` before ordinary Building drawing.
+  Complete43BE20/actual health-ratio/mission match758 original cases and bind an
+  explicit existing Structure/Type/image/health/mission query. Preserve saved E0,
+  late Type/stage/Rules, raw override priority, unordered comparisons and wrapping.
+  Startup/writers remain supplied; no drawing/frame/sight/Objective1 scheduling.
+  Complete43A5E0 is inspected only:1,505B/479 instructions/four returns.548070
+  consumes one stack argument,5D4800 none; five+three pending words become part
+  of6D1510's15 arguments (ret3C). Do not use a seven-argument draw stub or pop
+  pending words at those getters. Next recover complete entered ordinary drawing
+  on these same owners; no workers/runtime reads/Windows actions.
+
 - Read `docs/BUILDING_VISIBILITY_1006.md`. Complete43A200 with actual coordinate/
   projection/intersection/FTOL now composes beneath static scan on existing
   Structure/Type/Renderer owners. Preserve low-byte gates, early clear, mutable
