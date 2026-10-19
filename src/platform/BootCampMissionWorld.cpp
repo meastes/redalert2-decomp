@@ -101,11 +101,10 @@ struct TagOwner {
     explicit TagOwner(std::int32_t policy):persistence(policy),type{persistence},typePointer(&type),view{typePointer,first,instances,executing}{}
 };
 struct StructureOwner {
-    int actorKey=0,house=0;MissionTagState* tag=nullptr;const void* link30=nullptr;
+    int actorKey=0,house=0;MissionTagState* tag=nullptr;
     // Supplied startup association from the numeric rules declaration. Original
     // BuildingType registry construction/INI order is not yet reconstructed.
-    std::int32_t typeIndexB90=-1,radioCount=0;
-    std::vector<std::uintptr_t> radioLinks;
+    BootCampBuildingExpiration expiration;
     BootCampMissionWorld::StructureResidentState resident;
     UnitDiscoveryActor discovery{};std::unique_ptr<MissionTagExpirationRecipient> recipient;
 };
@@ -132,6 +131,12 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     UnitDiscoveryWorld discovery;
+    std::map<std::string,std::unique_ptr<BootCampBuildingExpirationType>> buildingTypes;
+    std::function<const void*(int)> externalResident;
+    std::function<int(const void*)> externalResidentId;
+    std::int32_t expirationSession=0,expirationRetryPadding=0;
+    const std::uint8_t expirationTagFlags=0; // Actual Tag profile, supplied startup.
+
     StructureOwner* activeObject=nullptr;
     double messageDelay=0;
     std::uint8_t alternateTextColor=0; // Supplied scenario startup value.
@@ -183,6 +188,26 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionDeferredCleanupServices> cleanup;
     bool triggerBase=false,triggerFreed=false,tagBase=false,tagFreed=false;
 
+    const void* residentIdentity(int id)const {
+        if(id==-1)return nullptr;
+        if(id==-2)return &tag.view; // Diagnostic Abstract link, never an admitted resident.
+        const auto found=structures.find(id);if(found!=structures.end())return found->second.get();
+        if(externalResident)return externalResident(id);
+        throw std::invalid_argument("Foreign Boot Camp resident identity");
+    }
+    int residentId(const void* p)const {
+        if(!p)return -1;if(p==&tag.view)return -2;
+        for(const auto& [id,a]:structures)if(p==a.get())return id;
+        if(externalResidentId)return externalResidentId(p);
+        throw std::invalid_argument("Foreign Boot Camp resident pointer");
+    }
+    MissionExpirationPointerView residentNext(StructureOwner& a){
+        return {[this,&a]{return residentIdentity(a.resident.next);},[this,&a](const void* p){a.resident.next=residentId(p);}};
+    }
+    const BootCampBuildingExpirationType& buildingType(const void* p)const{
+        for(const auto& [name,t]:buildingTypes)if(p==t.get())return *t;
+        throw std::invalid_argument("Foreign Boot Camp BuildingType");
+    }
     Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f,std::shared_ptr<const PreparedStringLookup> s,const MessageColorTable& c,std::unique_ptr<OwnedMessagePresentation> presentation):mission(m),source(source),rules(rules),strings(std::move(s)),colors(c),messages(std::move(presentation)),frame(f),
         triggerDefinition(m.triggers.at(ObjectiveTrigger)),tag(m.tags.at(ObjectiveTag).persistence) {
         if(!messages)throw std::invalid_argument("Boot Camp mission requires owned messages");
@@ -337,12 +362,20 @@ struct BootCampMissionWorld::Impl {
             if(lower(definition.type)!=(first?"caarmy04":"caarmy01")||definition.x!=(first?71:69)||definition.y!=(first?92:96)||definition.health!=256)
                 throw std::invalid_argument("Unexpected first-objective structure record");
             auto owner=std::make_unique<StructureOwner>();owner->actorKey=definition.key;owner->house=houseIndex(mission,definition.house);
-            bool foundType=false;
-            for(const auto& [index,name]:rules.section("BuildingTypes"))if(lower(name)==lower(definition.type)){
-                if(foundType)throw std::invalid_argument("Repeated supplied objective BuildingType");
-                owner->typeIndexB90=integer(index);foundType=true;
+            const auto typeName=lower(definition.type);auto& type=buildingTypes[typeName];
+            if(!type){
+                type=std::make_unique<BootCampBuildingExpirationType>();bool foundType=false;
+                for(const auto& [index,name]:rules.section("BuildingTypes"))if(lower(name)==typeName){
+                    if(foundType)throw std::invalid_argument("Repeated supplied objective BuildingType");
+                    type->indexB90=integer(index);foundType=true;
+                }
+                if(!foundType)throw std::invalid_argument("Missing supplied objective BuildingType");
+                type->strengthA0=integer(rules.get(definition.type,"Strength"));
+                if(type->strengthA0<=0)throw std::invalid_argument("Unsupported objective Building Strength");
             }
-            if(!foundType)throw std::invalid_argument("Missing supplied objective BuildingType");
+            // Full authored health256 is admitted; original scenario construction
+            // and the remaining zero-valued startup fields are not recovered.
+            owner->expiration.state.type418=type.get();owner->expiration.state.health6C=type->strengthA0;
             owner->discovery.owner=owner->house;owner->discovery.mission98=-1;owner->discovery.queuedA0=-1;owner->discovery.hasTag=true;
             (void)setMissionObjectTag({owner->tag,owner.get()},&tag.view);
             structures.emplace(owner->actorKey,std::move(owner));
@@ -358,8 +391,16 @@ struct BootCampMissionWorld::Impl {
         for(std::size_t i=0;i<registries.size();++i)registries[i]=std::make_unique<MissionExpirationVector<const void*>>(MissionExpirationVector<const void*>{registryCount[i],registrySlots[i],&registryIdentity[i]});
         expiredTag=std::make_unique<MissionTagExpiredAbstract>(MissionTagExpiredAbstract{tag.view,&tag.view,tagLink30});
         for(auto& [key,owner]:structures) {
-            MissionTagObjectReferences references{owner->tag,owner->link30,owner.get()};
-            owner->recipient=std::make_unique<MissionTagExpirationRecipient>(bindMissionTagObjectExpiration(references,*expiredTag));
+            auto* actor=owner.get();
+            MissionExpirationOwnerView house{[this,actor]()->const void*{return actor->discovery.owner==-1?nullptr:&discovery.houses.at(actor->discovery.owner);},
+                [this,actor](const void* p){if(!p){actor->discovery.owner=-1;return;}for(auto& [id,h]:discovery.houses)if(p==&h){actor->discovery.owner=id;return;}throw std::invalid_argument("Foreign expiration House");}};
+            auto next=[this](const void* p)->MissionExpirationPointerView{
+                if(p==&tag.view)return tagLink30;
+                for(auto& [id,a]:structures)if(p==a.get())return residentNext(*a);
+                throw std::invalid_argument("Unowned expiration passenger Next");
+            };
+            owner->recipient=std::make_unique<MissionTagExpirationRecipient>(owner->expiration.bind(actor,owner->tag,residentNext(*owner),owner->discovery,house,*expiredTag,
+                expirationTagFlags,frame,expirationSession,expirationRetryPadding,next,[this](const void* p)->const BootCampBuildingExpirationType&{return buildingType(p);}));
             recipientBacking[std::size_t(recipientCount++)]=owner->recipient.get();
         }
         recipients=std::make_unique<MissionExpirationVector<MissionTagExpirationRecipient*>>(MissionExpirationVector<MissionTagExpirationRecipient*>{recipientCount,recipientSlots,&recipientIdentity});
@@ -421,6 +462,7 @@ struct BootCampMissionWorld::Impl {
             for(std::size_t j=0;j<a.actions.size();++j)bind(&a.actions[j]->view,&b.actions.at(j)->view);
         }
         for(const auto& [id,house]:discovery.houses)bind(&house,&out.discovery.houses.at(id));
+        for(const auto& [name,t]:buildingTypes)bind(t.get(),out.buildingTypes.at(name).get());
         for(const auto& [id,a]:structures){
             auto& b=*out.structures.at(id);bind(a.get(),&b);bind(a->recipient.get(),b.recipient.get());
         }
@@ -449,15 +491,14 @@ struct BootCampMissionWorld::Impl {
         out.tag.executing=tag.executing;out.tag.destroyed=tag.destroyed;
         out.tag.typePointer=pointer(tag.typePointer);out.tag.first=pointer(tag.first);
         for(const auto& [id,a]:structures){auto& b=*out.structures.at(id);
-            b.actorKey=a->actorKey;b.house=a->house;b.tag=pointer(a->tag);b.link30=pointer(a->link30);
-            b.typeIndexB90=a->typeIndexB90;b.radioCount=a->radioCount;b.radioLinks=a->radioLinks;
+            b.actorKey=a->actorKey;b.house=a->house;b.tag=pointer(a->tag);
             b.resident=a->resident;b.discovery=a->discovery;
-            // This owner never binds radio interfaces; do not preserve opaque
-            // external addresses if a future startup path introduces them.
-            if(std::any_of(b.radioLinks.begin(),b.radioLinks.end(),[](auto p){return p!=0;}))
-                throw std::invalid_argument("Boot Camp clone radio interfaces require owned bindings");
+            b.expiration.state=a->expiration.state;
+            b.expiration.state.remapPointers([&](const void* p){return pointer(p);});
         }
+        for(const auto& [name,t]:buildingTypes)*out.buildingTypes.at(name)=*t;
         for(const auto& [id,h]:discovery.houses)out.discovery.houses.at(id)=h;
+        out.expirationSession=expirationSession;out.expirationRetryPadding=expirationRetryPadding;
         out.discovery.currentHouse=discovery.currentHouse;out.discovery.mode=discovery.mode;
         out.discovery.loading=discovery.loading;out.discovery.tagContext=discovery.tagContext;
         if(discovery.store||discovery.trace)
@@ -533,8 +574,8 @@ struct BootCampMissionWorld::Impl {
         if(std::uint32_t(discovery.tagContext)!=emptyCell){activeObject=nullptr;
             throw std::invalid_argument("Boot Camp discovery requires its supplied empty Cell association");}
         BuildingDiscoveryServices services;
-        services.typeIndexB90=[&object]{return object.typeIndexB90;};
-        services.radioLinks=[&object]{return buildingHasRadioLinks(object.radioCount,object.radioLinks);};
+        services.typeIndexB90=[this,&object]{return buildingType(object.expiration.state.type418).indexB90;};
+        services.radioLinks=[&object]{return buildingHasRadioPointerLinks(object.expiration.state.counts[0],std::span<const void* const>(object.expiration.state.backing[0]));};
         // No activation stub: entered4426D0 remains an explicit refusal.
         const WaypointTaggedDiscoveryBinding binding{{actorKey,&object.discovery,&services},object.tag,&object};
         try {const bool result=discoverWaypointTaggedResident(actorKey,discovery.currentHouse,discovery,std::span(&binding,1),*tagServices);activeObject=nullptr;return result;}
@@ -556,6 +597,14 @@ BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(
     auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
     return {&a,r.position88,r.next,r.flags14,r.alternate79,r.eligible5a0,r.typeMapFlag205,r.width,r.height};
 }
+void BootCampMissionWorld::bindResidentIdentities(std::function<const void*(int)> resolve,std::function<int(const void*)> identify){
+    if(!resolve||!identify)throw std::invalid_argument("Missing resident identity bindings");
+    impl_->externalResident=std::move(resolve);impl_->externalResidentId=std::move(identify);
+}
+BootCampMissionWorld::StructureExpirationInspection BootCampMissionWorld::inspectStructureExpiration(int key){
+    auto& a=*impl_->structures.at(key);return {&a,&impl_->tag.view,impl_->tagLink30,a.discovery,a.expiration.state};
+}
+const BootCampBuildingExpirationState& BootCampMissionWorld::structureExpirationState(int key)const{return impl_->structures.at(key)->expiration.state;}
 const BootCampMissionWorld::StructureResidentState& BootCampMissionWorld::structureResidentState(int actorKey)const{
     return impl_->structures.at(actorKey)->resident;
 }

@@ -7,6 +7,7 @@ namespace ra2 {
 // Initial radio vector ownership/count are supplied. Invalid positive storage
 // is refused only when its first missing element would be read.
 bool buildingHasRadioLinks(std::int32_t count,std::span<const std::uintptr_t>);
+bool buildingHasRadioPointerLinks(std::int32_t count,std::span<const void* const>);
 struct BuildingDiscoveryServices {
     std::function<std::int32_t()> typeIndexB90;
     std::function<bool()> radioLinks;

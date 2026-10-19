@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
+Production Building ownership composes existing independently recovered exact-base
+kernels with authored host storage and logical identity views. No public/YR/recomp
+code, dependency or runtime executable read was added. Startup and named terminal
+effects retain supplied/refused boundaries.
+
 [Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) reuse
 independently fingerprinted exact-base kernels and vtable associations. No public/
 YR/recomp code, dependency or runtime executable read was added. Terminal child

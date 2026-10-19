@@ -2,13 +2,17 @@
 #include "sim/BuildingDiscovery.hpp"
 #include <stdexcept>
 namespace ra2 {
-bool buildingHasRadioLinks(std::int32_t count,std::span<const std::uintptr_t> links){
+namespace {
+template<class T> bool radioLinks(std::int32_t count,std::span<T> links){
     for(std::int32_t i=0;i<count;++i){
         if(std::size_t(i)>=links.size())throw std::invalid_argument("Building radio count exceeds bound storage");
         if(links[std::size_t(i)])return true;
     }
     return false;
 }
+}
+bool buildingHasRadioLinks(std::int32_t count,std::span<const std::uintptr_t> links){return radioLinks(count,links);}
+bool buildingHasRadioPointerLinks(std::int32_t count,std::span<const void* const> links){return radioLinks(count,links);}
 bool discoverBuilding(UnitDiscoveryActor& actor,int discoverer,UnitDiscoveryWorld& world,
         const BuildingDiscoveryServices& s){
     if(!discoverUnit(actor,discoverer,world))return false;

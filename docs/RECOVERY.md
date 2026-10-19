@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
+Production Building ownership passes normal/sanitizer warm-isolation, lifetime,
+Next/radio/target/pending/tail/refusal checks.33 guarded affected-family replays
+retain saved original results. Rebuilt SDL retains106-tick walking scope; this is
+not new original allocation/startup or objective-completion evidence.
+
 [Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) compose
 exact-base stock null-target/pending/availability/getter kernels into the shared
 waypoint/Tag recipient chain. Five diagnostic modes exercise live service-driven

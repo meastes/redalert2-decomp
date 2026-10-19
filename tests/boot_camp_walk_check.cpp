@@ -6,6 +6,7 @@
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
 #include "render/MessageFrame.hpp"
+#include "sim/BuildingDiscovery.hpp"
 #include <type_traits>
 #include <iostream>
 #include <sstream>
@@ -47,6 +48,7 @@ struct BootCampWalkWorldInspection {
         value(v.residentCount);value(v.reveals);value(v.revealAreas);value(v.sightAdds);value(v.sightRemovals);value(v.postSightCalls);
         value(v.maskCalls);value(v.mapQueries);value(v.fallbackStores);value(v.redraws);value(v.discoveryParents);value(v.cellNotifications);
         value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
+        for(int key:{1019675,1019676})value(w.missionWorld().structureExpirationState(key));
         return result+MessagePresentationInspection::snapshot(w.missionWorld().messages());
     }
 };
@@ -197,6 +199,57 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     require(cleaned->structureResidentState(1019675)==savedResident,"Resident clone mutation must remain isolated");
     std::cout<<"Warm mission clones: initial/queued/drained, independent frame/Houses/residents, source-destruction continuation PASS\n";
 }
+// Host ownership evidence only; the algorithms have separate original receipts.
+void buildingOwnerCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules,
+        std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors,const GameAssets& assets){
+    int frame=17,cloneFrame=23;
+    const auto make=[&]{return std::make_unique<BootCampMissionWorld>(mission,source,rules,frame,strings,colors,makeBootCampMessages(assets));};
+    auto live=make();auto a=live->inspectStructureExpiration(1019675),b=live->inspectStructureExpiration(1019676);
+    a.fields.target228=a.tagIdentity;a.fields.pending9C=19;a.actor.queuedA4=7;
+    a.fields.byte404=9;a.fields.word310=42;a.fields.link438=a.tagIdentity;
+    // Object Next and passenger splice must update the actual resident word.
+    live->structureResident(1019675).next=-2;a.expiredNext=nullptr;
+    a.fields.headFC=b.identity;live->structureResident(1019676).next=-2;
+    a.fields.counts={2,2,2,2,2};
+    for(auto& slots:a.fields.backing){slots[0]=a.tagIdentity;slots[1]=b.identity;slots[7]=a.tagIdentity;}
+    a.fields.links25C[7]=a.tagIdentity;a.fields.links4C0[2]=a.tagIdentity;
+    // Inactive tails, House index0, and type pointers all require clone remapping.
+    a.fields.backing[4][6]=&live->house(0);
+    const auto saved=a.fields;const auto residentA=live->structureResidentState(1019675);
+    auto fork=live->clone(cloneFrame);auto c=fork->inspectStructureExpiration(1019675),d=fork->inspectStructureExpiration(1019676);
+    require(c.identity!=a.identity&&c.fields.type418!=a.fields.type418&&c.fields.backing[4][6]==&fork->house(0)&&
+            c.fields.backing[0][7]==c.tagIdentity&&c.fields.headFC==d.identity&&c.expiredNext==nullptr,
+            "Building clone must remap types, House0, Tag, head and inactive tails");
+    require(fork->discoverStructure(1019676),"Typed production recipients must execute during discovery");
+    require(c.fields.target228==nullptr&&c.fields.pending9C==-1&&c.actor.mission98==19&&c.actor.queuedA4==0&&
+            c.fields.byte404==0&&c.fields.word310==0&&c.fields.link438==nullptr&&c.fields.links25C[7]==nullptr&&c.fields.links4C0[2]==nullptr,
+            "Actual Building target/pending and inherited typed fields must clear");
+    require(fork->structureResidentState(1019675).next==-1&&fork->structureResidentState(1019676).next==-1,
+            "Object splice and middle passenger splice must store through shared logical Next");
+    require(c.fields.counts==std::array<std::int32_t,5>{2,1,1,1,1}&&c.fields.backing[0][0]==nullptr&&
+            c.fields.backing[0][1]==d.identity&&c.fields.backing[0][7]==c.tagIdentity&&
+            c.fields.backing[4][0]==d.identity&&c.fields.backing[4][1]==d.identity&&c.fields.backing[4][7]==c.tagIdentity&&
+            buildingHasRadioPointerLinks(c.fields.counts[0],std::span<const void* const>(c.fields.backing[0])),
+            "Radio clearing and vector erases must share counts/backing and retain unused tails");
+    require(a.fields==saved&&live->structureResidentState(1019675)==residentA&&a.actor.queuedA4==7,
+            "Typed clone expiration must not mutate source records");
+    live.reset();fork->drainDeferred();auto survivor=fork->clone(frame);fork.reset();survivor->drainDeferred();
+    require(survivor->state().tagFreed,"Typed warm cleanup must survive source destruction");
+    auto foreign=make();int alien=0;auto f=foreign->inspectStructureExpiration(1019675);f.fields.backing[3][7]=&alien;
+    const auto bad=f.fields;bool refused=false;try{(void)foreign->clone(cloneFrame);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&f.fields==bad,"Foreign inactive tail must refuse clone and preserve source");
+    // These are partial-write refusals, not rollback or recovered child effects.
+    for(int mode=0;mode<3;++mode){auto trial=make();auto t=trial->inspectStructureExpiration(1019675);
+        t.fields.link438=t.tagIdentity;
+        if(mode==0)t.fields.service208=t.identity;
+        if(mode==1){t.fields.target228=t.tagIdentity;t.fields.timer150=11;}
+        if(mode==2)t.fields.link474=t.tagIdentity;
+        bool caught=false;try{trial->discoverStructure(1019675);}catch(const std::invalid_argument&){caught=true;}
+        require(caught&&trial->state().taggedStructures==1,"Entered unbound effects must refuse after Object stores");
+        if(mode==2)require(t.fields.link438==nullptr,"Animation refusal must retain earlier Building stores");
+    }
+    std::cout<<"Typed Building owners: target/pending/Next/radio/tails/warm clone/source destruction/refusals PASS\n";
+}
 void finish(BootCampWalkWorld& world,int id){
     int ticks=0;while(world.actor(id).walk.moving34&&ticks++<512)world.step();
     require(!world.actor(id).walk.moving34&&!world.actor(id).target494,"Walk must finish and clear target within bound");
@@ -227,7 +280,7 @@ int main(int argc,char** argv){try{
     const auto colors=readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource);
     auto invalidColors=readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin"));
     {auto bytes=*invalidColors.storage;bytes.back()^=1;bool refused=false;try{(void)readMessageColorData(Data(std::move(bytes)),assets.engineDataSource);}catch(const std::runtime_error&){refused=true;}require(refused,"Changed message-color bytes must refuse");}
-    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);BootCampWalkWorld world(assets,mission,source,rules,art);
+    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);buildingOwnerCheck(mission,source,rules,strings,colors,assets);BootCampWalkWorld world(assets,mission,source,rules,art);
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -511,7 +564,9 @@ int main(int argc,char** argv){try{
         require(disposable->move(player,59,89,previewStatus),"Source-destruction clone needs an order");
         disposable->composeSight(player);disposable->step();
         require(disposable->missionWorld().discoverStructure(1019675),"Queued mission clone needs discovery");
+        disposable->missionWorld().structureResident(1019675).next=player;
         auto survivor=disposable->clone();disposable.reset();survivor->missionWorld().drainDeferred();
+        require(survivor->missionWorld().structureResidentState(1019675).next==player,"Walk clone must rebind external GI identity resolution");
         finish(*survivor,player);survivor->composeArrivalSight(player);
         require(survivor->missionWorld().state().textRequests==1&&survivor->missionWorld().state().tagFreed,
                 "Warm world must survive source destruction with remapped cleanup and discovery callbacks");
@@ -522,6 +577,9 @@ int main(int argc,char** argv){try{
         BootCampWalkWorld near(assets,mission,source,rules,art);
         require(near.move(player,66,92,previewStatus),"Objective approach needs a supported route");finish(near,player);
         require(near.move(player,68,92,previewStatus),"Objective preview needs a later supported order");
+        auto building=near.missionWorld().inspectStructureExpiration(1019675);
+        building.fields.target228=building.tagIdentity;building.fields.pending9C=19;building.actor.queuedA4=7;
+        building.fields.byte404=9;building.fields.word310=42;building.fields.backing[4][7]=building.tagIdentity;
         const auto nearBefore=snapshot(near);const auto nearMission=near.missionWorld().state();
         const auto objective=near.composeUpdatePositionPreview(player);
         require(nearMission.textRequests==0&&objective.finalMissionTextRequests==1&&objective.finalMissionMessageLines>0&&objective.finalMissionDeferred==2&&

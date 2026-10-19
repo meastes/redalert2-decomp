@@ -121,6 +121,7 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);auto& discoveryHouse=missionWorld_->house(owner);
         bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
     walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses_,registry_,globals_,subcells_,random_,numbers_,speeds_);
+    missionWorld_->bindResidentIdentities([this](int id)->const void*{return &actors_.at(id);},[this](const void* p){for(const auto& [id,a]:actors_)if(p==&a)return id;throw std::invalid_argument("Foreign Walk resident pointer");});
     auto& membership=walking_->membership();auto& m=membership.world();
     // Supplied anchor-Cell placement of the two objective structures. The
     // records/Next belong to the same mission owner, not a visibility copy.

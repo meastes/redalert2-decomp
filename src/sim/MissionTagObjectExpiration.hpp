@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/MissionTagExpiration.hpp"
+#include "sim/MissionExpirationPointerView.hpp"
 
 namespace ra2 {
 // Object5D3BD0's two independent references. Tag ownership uses the typed field;
 // link30 is an opaque Abstract pointer chain and must not alias the Tag pointer.
 struct MissionTagObjectReferences {
     MissionTagState*& tag;
-    const void*& link30;
+    MissionExpirationPointerView link30;
     const void* identity;
 };
 struct MissionTagExpiredAbstract {

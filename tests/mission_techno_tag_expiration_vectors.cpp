@@ -69,6 +69,15 @@ void guards(){
  int a=1,b=2;head=&a;bool refused=false;try{unlinkMissionExpirationChain(chain,&b);}catch(const std::invalid_argument&){refused=true;}require(refused&&head==&a);
  chain.next=[&](const void*)->const void*&{return head;};chain.traversalLimit=2;refused=false;try{unlinkMissionExpirationChain(chain,&b);}catch(const std::invalid_argument&){refused=true;}require(refused&&head==&a);
  const void* left=&a;const void* right=&b;expireMissionControlTag({left,right,&a},&b);require(left==&a&&right==&b);expireMissionControlTag({left,right,&a},&a);require(!left&&!right);
+ // A copied accessor borrows the same logical field. Copy assignment of a
+ // view rebinds; explicit pointer conversion is required for a splice store.
+ std::array<int,3> ids{1,2,3};int nextA=2,nextB=3,nextC=0;
+ const auto resolve=[&](int n)->const void*{return n?&ids.at(std::size_t(n-1)):nullptr;};
+ const auto view=[&](int& n){return MissionExpirationPointerView{[&,p=&n]{return resolve(*p);},[&,p=&n](const void* v){*p=0;for(int i=0;i<3;++i)if(v==&ids[i])*p=i+1;}};};
+ auto borrowed=view(nextA);auto copied=borrowed;copied=resolve(3);require(nextA==3);nextA=2;
+ head=resolve(1);MissionExpirationChain logical{head,&head,[&](const void* p){return view(p==resolve(1)?nextA:p==resolve(2)?nextB:nextC);},4};
+ unlinkMissionExpirationChain(logical,resolve(2));require(nextA==3&&nextB==3&&head==resolve(1));
+ unlinkMissionExpirationChain(logical,resolve(1));require(head==resolve(3)&&nextA==3);
  std::cout<<"Techno Tag guards PASS\n";
 }
 }
