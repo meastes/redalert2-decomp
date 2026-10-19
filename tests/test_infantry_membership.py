@@ -23,6 +23,15 @@ class InfantryMembershipEvidence(unittest.TestCase):
    with self.assertRaises(ValueError):d.validate(e,r,f,current)
   bad=copy.deepcopy(e);bad['evidence']['actual_Walk_Process_join']=True
   with self.assertRaises(ValueError):d.validate(bad,dict(bad['evidence'],expectations_sha256='receipt'),'receipt',identity)
+ def test_resident_replay_checks_original_and_separates_native(self):
+  old=replay.resident;command=old.cases()[0][1]
+  origin=dict(inspection='base',sources={'src/assets/ResidentCellPreparation.cpp':'old','tests/original_resident_cell.py':'original'})
+  meta=dict(identities=origin,evidence_mode='fresh-original')
+  e=dict(executable_sha256=old.PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=[command],expected=[['state','events']],labels=['resident'],evidence=meta)
+  r=dict(meta,expectations_sha256='receipt');current=copy.deepcopy(origin)
+  current['sources']['src/assets/ResidentCellPreparation.cpp']='new';replay.validate(old,e,r,'receipt',current)
+  current['sources']['tests/original_resident_cell.py']='changed'
+  with self.assertRaises(ValueError):replay.validate(old,e,r,'receipt',current)
  def test_old_receipt_and_all_original_dependencies_remain_checked(self):
   old=replay.mark;identity=dict(inspection='base',sources={'src/sim/UnitMark.cpp':'old','tests/original_unit_mark.py':'original'})
   e=dict(executable_sha256=old.PATCHED_EXPECTED,profile='supplied-ra2-1006',commands=[old.command()],expected=[['S']],labels=['test'],

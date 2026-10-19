@@ -31,7 +31,7 @@ int main(int argc,char** argv){try{
         std::array<float,11> speeds;for(auto& v:speeds){std::uint64_t bits=0;in>>bits;if(!in||bits>0xffffffff)throw std::invalid_argument("Invalid occupied Cell speed bits");v=std::bit_cast<float>(std::uint32_t(bits));}
         in>>w.theater>>result>>w.head>>count;if(!in||count<0||count>8||w.head<-1||w.head>=count)throw std::invalid_argument("Invalid occupied Cell list");
         for(int i=0;i<count;++i){auto& a=w.actors[i];in>>a.kind>>a.next;a.type1359=std::uint8_t(byte(in));a.type135a=std::uint8_t(byte(in));a.house142=std::uint8_t(byte(in));in>>a.mission>>a.terrain278>>a.terrain27c;
-            if(!in||(a.kind!=1&&a.kind!=6&&a.kind!=36)||a.next<-1||a.next>=count)throw std::invalid_argument("Invalid occupied Cell actor");}
+            if(!in||(a.kind!=1&&a.kind!=6&&a.kind!=15&&a.kind!=36)||a.next<-1||a.next>=count)throw std::invalid_argument("Invalid occupied Cell actor");}
         in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing occupied Cell fixture");
         std::vector<MapCellInput*> table(262144);table[std::size_t(slot)]=&c;MapCellInput fallback;
         const MapAttributeLookup lookup{table,&fallback};

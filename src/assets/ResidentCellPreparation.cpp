@@ -36,6 +36,8 @@ void recalculateResidentCell(MapCellAttributes& cell,int levelOverride,
                 throw std::invalid_argument("Missing resident Cell passability overlay");
             type=&input.overlays[std::size_t(state.overlay)];
         }
+        if(services.occupiedPassability)
+            return services.occupiedPassability(cell,permitted,type);
         const int result=overlayCellPassability(state.input,permitted,type,input.wheelSpeeds);
         // The original child stores Cell +0x4C before returning to its parent.
         cell.passability=result;

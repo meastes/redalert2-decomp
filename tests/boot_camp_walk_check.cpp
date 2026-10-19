@@ -24,6 +24,10 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static void saltRecalculationBuffers(BootCampWalkWorld& w,MapInputPosition p){
+        auto& m=*w.map_;const int slot=mapAttributeBufferIndex(p,m.width,m.height,int(m.buffer4.size()/4));
+        m.buffer4[slot*4]=0xfe;m.buffer4[slot*4+1]=0xfe;m.buffer10[slot*10+8]=0xfe;
+    }
     static auto& radarPrepared(BootCampWalkWorld& w){return *w.prepared_;}
     static auto& radarCell(BootCampWalkWorld& w,std::size_t id){return w.map_->cells.at(id).attributes;}
     static auto& threatType(BootCampWalkWorld& w){return w.threat598_;}
@@ -1844,6 +1848,8 @@ int main(int argc,char** argv){try{
         require(trial.actor(player).walk.destination.x==(57+dx*2)*256+128&&
                 trial.actor(player).walk.destination.y==(89+dy*2)*256+128,
                 "Accepted Cell target must supply its center coordinates");
+        BootCampWalkWorldInspection::saltRecalculationBuffers(trial,{57,89});
+        BootCampWalkWorldInspection::saltRecalculationBuffers(trial,target->position);
         const auto before=snapshot(trial);require(!trial.move(player,57,89,status),"Moving retarget must refuse");
         require(snapshot(trial)==before,"Moving retarget changed live state");
         finish(trial,player);const auto p=trial.actor(player).ground.position;
@@ -1853,6 +1859,15 @@ int main(int argc,char** argv){try{
         require(giSpriteDirection(trial.actor(player).body.current(trial.tick()))==spriteDirections[std::size_t(d)],
                 "Actual GI movement must select the sprite facing along its screen direction");
         require(p.x/256==57+dx*2&&p.y/256==89+dy*2,"Accepted route must arrive in selected Cell");
+        for(const auto point:{MapInputPosition{57,89},target->position}){
+            const auto& actual=trial.map();const auto* input=actual.table.at(std::size_t(int(point.y)*512+point.x));
+            const int slot=mapAttributeBufferIndex(point,actual.width,actual.height,int(actual.buffer4.size()/4));
+            const auto* attributes=actual.find(*input);
+            require(attributes&&actual.buffer4[slot*4]==attributes->passability&&
+                    actual.buffer4[slot*4+1]==std::uint8_t(input->level)&&actual.buffer10[slot*10+8]==std::uint8_t(input->level),
+                    "Actual GI Mark removal/arrival must replace salted records in the existing map buffers");
+        }
+
         require(trial.actor(player).ground.marked74&&trial.actor(player).object.next==-1,"Arrived GI must remain in map membership");
         require(trial.residentHead({57,89})!=player&&
                 trial.residentHead({std::int16_t(p.x/256),std::int16_t(p.y/256)})==player&&

@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Actual Infantry recalculation](INFANTRY_RECALCULATION_1006.md) now replaces
+Boot Camp's supplied callback with the existing complete Cell/LAT/resource/
+permission/passability chain on actual Cell/list/buffer owners.160 new isolated
+original passability cases verify kind15/default Next and mixed lists; both
+profiles explicitly reuse these and784 unchanged resident-Cell answers. Stronger
+actual eight-direction owner checks and SDL256tick movement pass. Unbound
+resident kind/type effects refuse; startup/notification/arrival/sight scheduling
+and ordinary Objective1 remain incomplete. No runtime executable-read expansion.
+
+
 [Scenario SpecialFlags](SCENARIO_SPECIAL_FLAGS_1006.md) now initialize/load via
 complete68B320/68B5A0 on the existing scenario bytes. Default Cell/sight/waypoint
 changes read the live word; diagnostic snapshots remain explicit.613 original
