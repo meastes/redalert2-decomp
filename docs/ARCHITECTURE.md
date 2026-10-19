@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Native message frames](MESSAGE_FRAME_1006.md) now compose only actual fill/glyph
+stores over terrain with supplied wall-clock expiry/draw scheduling. Warm clones
+remain isolated. An injected diagnostic clone displays stock objective text in
+SDL; live sight/arrival/actions and ordinary objective acceptance remain open.
+
 [Software mission messages](SOFTWARE_MESSAGE_1006.md) join actual display
 software-fill dispatch to the single raster and owned16-bit canvas. Boot Camp
 explicitly adopts the software policy; warm clone/source isolation passes.

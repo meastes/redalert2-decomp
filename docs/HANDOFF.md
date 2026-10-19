@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Native message frames and diagnostic visible text — 2026-10-19 UTC
+
+Boot Camp now runs actual message expiry/drawing each SDL frame using a supplied
+wall clock and forwards only actual RGB565 glyph/fill stores into ARGB terrain.
+Untouched terrain retains its RGB8 values; expired stale canvas is not copied.
+Timing continues while Walk is paused: explicit host policy, not recovered cadence.
+Read [MESSAGE_FRAME_1006.md](MESSAGE_FRAME_1006.md).
+
+Both settled builds,130 normal/129 sanitizer CTests and both private-data owner
+checks pass. Both123-case message families retain normal/sanitizer/uncached
+original-expectation replays with zero misses.18 older runners are unchanged;
+prior1,413 Python tests retain scope, with no changed Python source/test.
+Actual106-tick SDL baseline passes. An isolated diagnostic mission clone displays
+stock “Objective 1 Complete” via injected discovery and supplied4000ms:468 glyph/
+1,121 fill stores. Image inspected; source mission stays untouched. Receipt:
+`private/boot-camp-20261018/message-frame-receipt-a1.json`.
+
+This is diagnostic presentation acceptance, NOT ordinary objective completion.
+Live sight/arrival/actions remain disabled; original full-frame order, pause,
+startup geometry/color/audio and RGB expansion retain supplied scope. No new
+runtime read/dependency/cache/Windows action. Local checks are not independent
+acceptance. Next live arrival/sight/effect joins, clock sampling before producers,
+and ordinary SDL objective transition. Both games incomplete; goal active.
+
 ## Actual software fill joins owned objective messages — 2026-10-19 UTC
 
 Actual action11/localization/insertion/lifecycle/list/node/text now reaches

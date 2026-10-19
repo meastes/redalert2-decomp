@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Native message frames](MESSAGE_FRAME_1006.md) retain both123-case original
+message families through identity-checked replays;18 older runners are unchanged.
+Native frame/expiry/isolation checks and actual diagnostic SDL text pass. Host
+cadence/composition and injected discovery are not original full-frame evidence
+or ordinary objective completion.
+
 [Software mission messages](SOFTWARE_MESSAGE_1006.md) match123 original
 shared action11-to-pixel sequences with749 actual4AB4F0/4AB520/7743C0 fills.
 The prior requests-only123 proof refreshed with unchanged outputs; both families

@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Native message frames](MESSAGE_FRAME_1006.md) use authored host composition
+over existing recovered kernels. Exact-base fixed-receiver update/draw call sites
+are inspected only; full cadence remains supplied. No public/YR/recomp code,
+new dependency or runtime executable read was added.
+
 [Software mission messages](SOFTWARE_MESSAGE_1006.md) follow independently
 inspected/executed exact-base display-fill/message instructions. Constructor/
 default/current fragments are inspected only; shared platform bindings remain

@@ -44,6 +44,7 @@ class OwnedMessagePresentation {
     std::vector<MessageSoundRequest> sounds_;
     std::vector<MessageFillRequest> fills_;
     std::vector<MessageLineRequest> lines_;
+    const FillStoreTrace* fillObserver_=nullptr; // Borrowed only within draw().
     static void require(bool v){if(!v)throw std::invalid_argument("Message presentation ownership/domain differs");}
     std::size_t index(const MessageNode* p)const {
         for(std::size_t i=0;i<nodes_.size();++i)if(nodes_[i].get()==p)return i;
@@ -76,7 +77,8 @@ class OwnedMessagePresentation {
             fills_.push_back({b,v});
             if(config_.fillPolicy==MessageFillPolicy::softwareDisplay){
                 FillSurface surface;surface.width=config_.surfaceWidth;surface.height=config_.surfaceHeight;surface.words=pixels_;
-                fillDisplaySoftwareRect(surface,{b.x,b.y,b.width,b.height},v);
+                if(fillObserver_)fillDisplaySoftwareRect(surface,{b.x,b.y,b.width,b.height},v,*fillObserver_);
+                else fillDisplaySoftwareRect(surface,{b.x,b.y,b.width,b.height},v);
             }
         };
         text_.line=[this](auto x,auto y,auto b,auto c,auto a){lines_.push_back({x,y,b,c,a});};
@@ -104,6 +106,7 @@ public:
     OwnedMessagePresentation(OwnedMessagePresentation&&)=delete;
     OwnedMessagePresentation& operator=(OwnedMessagePresentation&&)=delete;
     std::unique_ptr<OwnedMessagePresentation> clone()const {
+        require(!fillObserver_); // Never clone a stack-bound observer mid-draw.
         auto out=std::make_unique<OwnedMessagePresentation>(asset_,config_);
         out->pixels_=pixels_;out->list_=list_;out->globals_=globals_;out->font_=font_;
         if(!font_.surface.empty()){
@@ -124,7 +127,12 @@ public:
     }
     const MessageNode* insert(const MessageInsertRequest& request){return insertMessage(list_,globals_,services_,request);}
     bool expire(){return expireMessages(list_,globals_,services_);}
-    void draw(){drawOrdinaryMessageList(list_,globals_,draw_,services_,blit_,text_);}
+    void draw(const FontGlyphTrace& trace={},const FillStoreTrace& fillTrace={}){
+        require(!fillObserver_);fillObserver_=&fillTrace;
+        try{drawOrdinaryMessageList(list_,globals_,draw_,services_,blit_,text_,trace);}
+        catch(...){fillObserver_=nullptr;throw;}
+        fillObserver_=nullptr;
+    }
     void setMilliseconds(std::uint32_t value){milliseconds_=value;}
     void focus(const MessageNode* node){auto* owned=node?nodes_.at(index(node)).get():nullptr;if(owned)require(!owned->destroyed);globals_.focused[2]=owned;}
     void replacePixels(std::span<const std::uint16_t> source){require(source.size()==pixels_.size());std::copy(source.begin(),source.end(),pixels_.begin());}
