@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Radar startup policy](SURFACE_STARTUP_1006.md) now distinguishes the original
+first DSurface from second BSurface. Complete4AA4A0 initialization is recovered
+behind explicit native platform services;160 original cases and normal/sanitizer
+replays pass. Actual allocation/projection callers and backend ownership remain
+open. Earlier two-software-surface compositions retain supplied association scope;
+no runtime/SDL adoption or Windows dependency was introduced.
+
 [Coverage with both refresh branches](COVERAGE_RADAR_REFRESH_1006.md) now joins
 stock add/remove parents to actual zero copy/marks/pixels and nonzero drawing on
 shared mutable owners, with exact binding association and legacy refusal retained.
