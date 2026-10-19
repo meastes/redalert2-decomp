@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Surface refresh parent and geometry getters — 2026-10-19 UTC
+
+Complete634030 now preserves both branches, saved/late surface/table identities,
+returned rectangle aliases, five copy arguments and signed Y-outer/X-inner traversal.
+Actual stock rect/width/height getters execute; copy8/632000/6324A0 effects and
+initial context/geometry/mode/scratch remain supplied. Read
+[SURFACE_REFRESH_1006.md](SURFACE_REFRESH_1006.md).
+
+All1,012 fresh original parents match. Eleven Python checks, three focused CTests
+per profile and nine guarded family replays pass. Original.514s/native.029s;
+CMake configure+generate15.1s/16.2s, both-profile fixture preflight.247s. Other check
+costs private; build/process/repair/task wall unavailable. Older fill receipt was
+correctly refused for changed source identity; eligible a3 then replayed to new
+report, with successes retained. No comparison mismatch. App/owner hashes retain
+previous106-tick SDL scope; no runtime change/GUI rerun. Receipt:
+`private/boot-camp-20261019/surface-refresh-receipt-a1.json`.
+
+Next recover entered6324A0/632000 and actual surface copy/associations, then join
+refresh/redraw and required House power to coverage. Production13C/House/actor
+owners/startup, warm clones and scan caller still precede runtime image adoption.
+Diplomacy/action37, ordinary SDL Objective1 and both games remain incomplete;
+goal active. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Stock coverage permission/type/Owner virtuals — 2026-10-19 UTC
 
 Separate stock binding now joins actual Infantry/Building30C,80->84 and3C to the

@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Surface refresh](SURFACE_REFRESH_1006.md) now recovers both complete634030
+branches and actual stock geometry getters in a separate unwired rendering kernel.
+All1,012 fresh original parents match saved/late surfaces, table slots, rectangle
+identities and traversal; nine guarded replays pass. Copy/pixel/finish effects,
+initialization and coverage/production adoption remain open. Runtime refusal stays;
+no public code/dependency or runtime executable-read expansion was added.
+
 [Stock coverage virtuals](STOCK_TECHNO_COVERAGE_1006.md) now join actual stock
 permission/type/Owner children, reusing complete Building availability. All960
 fresh parents match and nine guarded replays pass. Power/refresh/redraw services,
