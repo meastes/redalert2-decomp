@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) follows independently
+inspected/executed exact-base typed roots and stock vtable/kind associations.
+Building kind6 and Tag kind44 are base-derived. No public/YR/recomp implementation,
+dependency or runtime read was added; named deeper effects remain supplied.
+
 [Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) follows
 independently inspected/executed exact-base parent and child routines. No public/
 YR/recomp implementation, dependency or runtime read was added. Offset-based

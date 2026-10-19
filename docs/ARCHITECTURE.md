@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) borrows the same
+inherited owners plus Foot/Infantry/Building fields and independent backings.
+Actual map/coordinates/Mission/kind/health-ratio children retain late reads and
+ordered stores. Named deeper effects and production/waypoint adoption stay open.
+
 [Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) borrows
 Object references, live Radio slots, passenger links, Techno fields and independent
 vectors to execute the shared parent chain. Named deeper services remain supplied;
