@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Complete nonzero radar pixel and refresh caller — 2026-10-19 UTC
+
+Complete632000 and actual634030 nonzero caller now match projection/FTOL,
+bucket admission, color/flash control, saved-table/late-receiver calls and ordered
+dirty stores. Preserve independent mode rereads, retained list count/backing,
+single CC/raw scheme index, byte/word shifts and asymmetric dirty+2 extension.
+Read [SURFACE_RADAR_PIXEL_1006.md](SURFACE_RADAR_PIXEL_1006.md).
+
+All2,409 sequences match:1,020 complete callers/13,629 actual632000 entries and
+26,488 actual FTOL calls. Thirteen Python checks, three focused CTests/profile
+and nine guarded replays pass. Original15.702s/native.090s; initial configs7.765s/
+9.628s, builds3.359s/2.700s. Other costs private; extra guard-only rebuild/task/
+repair wall unavailable. A1 compared mismatched uninitialized caller scratch word;
+explicit original zero seed matches native supplied scratch, freshA2 passes. A1
+original expectations/audit/stdout retained, not relabeled. No algorithm repair.
+Receipt: `private/boot-camp-20261019/surface-radar-pixel-receipt-a1.json`.
+App/owner hashes retain earlier106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual child composition:568280 and stock get28=7741D0 need fresh complete
+proofs; preliminary private `radar-pixel-children-inspection-a1.txt` only. Reuse
+existing floor/discovery/local/allied/type/C0/CC/resolver/set24 on shared owners
+after verifying call contexts. These child effects/initial records remain supplied
+in the new parent proof. Stock surface startup, coverage/redraw/power, production/
+warm/scan and diplomacy/action37 remain open. Ordinary SDL Objective1 and both games
+remain incomplete; goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Scheme resolver below complete stock refresh — 2026-10-19 UTC
 
 Actual663D30 and reused locale-zero781F20 now join the single stock actor/copy/
