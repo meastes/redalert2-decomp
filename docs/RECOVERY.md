@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[RGB/aligned text](FONT_ALIGNMENT_1006.md) matches810 complete original
+caller roots with actual measurement/setters/text/glyph/color/binding. Signed
+wrapped alignment, default selection and late clip X/Y are verified. Initial
+records and surface/SetRect leaves remain supplied; no production/UI claim.
+
 [Text drawing](FONT_TEXT_1006.md) matches278 complete original sequences
 through actual glyph/measurement/color/intersection and surface caller roots.
 Saved originals retain a corrected shortened-reveal scratch-alias result after
