@@ -22,10 +22,11 @@ It does not infer an address displacement or YR equivalence.
 
 Ordinary flags6E00/6E01 retain the extra2000 bit. In this bounded profile it
 selects the same body/shadow raw/RLE blitters as4E00/4E01. The original wrapper
-still stores its input flags on converter17C; matching pixels alone do not recover
-that converter field, its consumers, construction or lifetime. Native pixel
-composition currently has no equivalent17C state writer. This remains a boundary
-before claiming a complete converter/wrapper state transition or scheduling it.
+stores argument6, the ordinary fixed zero word, on converter17C. Earlier wording
+here incorrectly identified it as drawing flags. The subsequent
+[converter-word proof](SPRITE_CONVERTER_WORD_1006.md) verifies that store and joins
+it on the selected native converter. This pixel-only checkpoint's receipts stay
+unchanged; consumers, construction, lifetime and actual selection remain open.
 
 Gradient0 is not a synonym for shadow. A body can use it while retaining normal
 alpha/light color lookup. Its depth starts from the wrapped16 value32768 minus

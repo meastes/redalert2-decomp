@@ -566,8 +566,10 @@ BlitStats Renderer::drawBuildingSpritePixels(const ShpImage& image,const TechnoS
         throw std::invalid_argument("Building sprite image/surface/converter association unsupported");
     if(b.zero||b.tail[0])
         throw std::invalid_argument("Building sprite optional-depth profile unsupported");
-    const auto stats=blitOrdinarySpriteFrame(image,{b.frame,b.flags,b.zAdjust,b.gradient,b.brightness},
-        b.point,b.clip,unitConverter().shades,renderWidth_,renderHeight_,colors_,depth_,alpha_);
+    auto& converter=houseConverters_.at(houseScheme_);
+    const auto stats=blitConvertedSpriteFrame({converter.field17c,converter.shades,{}},&image,
+        {b.frame,b.flags,b.zAdjust,b.gradient,b.brightness},b.point,b.clip,
+        renderWidth_,renderHeight_,colors_,depth_,alpha_);
     presentColors();return stats;
 }
 void Renderer::drawMap() {

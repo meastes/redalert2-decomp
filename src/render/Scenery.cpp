@@ -68,6 +68,14 @@ BlitStats blitOrdinarySpriteFrame(const ShpImage& image,const TerrainDrawInputs&
     }
     return stats;
 }
+BlitStats blitConvertedSpriteFrame(SpriteConverterFields converter,const ShpImage* image,
+        const TerrainDrawInputs& input,PixelPoint at,PixelRect clip,int width,int height,
+        std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,const std::vector<std::uint16_t>& alpha){
+    if(!image)return {};
+    converter.field17c=0; // Ordinary49EEA0 argument6 is zero, not the flags argument5.
+    if(converter.stored)converter.stored();
+    return blitOrdinarySpriteFrame(*image,input,at,clip,converter.palettes,width,height,colors,depth,alpha);
+}
 BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,PixelPoint at,PixelRect clip,
                        const std::vector<Palette16>& palettes,int width,int height,
                        std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,

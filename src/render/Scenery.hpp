@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/Shp.hpp"
 #include "render/Composition.hpp"
+#include <functional>
 namespace ra2 {
 class GameAssets;
 struct TerrainLifeServices;
@@ -18,6 +19,18 @@ BlitStats blitOrdinarySpriteFrame(const ShpImage&,const TerrainDrawInputs&,Pixel
                        const std::vector<Palette16>& palettes,int width,int height,
                        std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,
                        const std::vector<std::uint16_t>& alpha);
+// Borrowed converter state; observer is diagnostics only and runs after the
+// actual store, before pixel dispatch. No converter/cache is allocated here.
+struct SpriteConverterFields {
+    std::int32_t& field17c;
+    const std::vector<Palette16>& palettes;
+    std::function<void()> stored;
+};
+//49EEA0 null-image return and ordinary fixed-zero word store, then the verified ordinary
+// valid-image pixel profile. Other wrapper/converter effects remain separate.
+BlitStats blitConvertedSpriteFrame(SpriteConverterFields,const ShpImage*,const TerrainDrawInputs&,
+    PixelPoint,PixelRect,int width,int height,std::vector<std::uint16_t>& colors,
+    std::vector<std::uint16_t>& depth,const std::vector<std::uint16_t>& alpha);
 BlitStats blitTerrainFrame(const ShpImage&,const TerrainDrawInputs&,PixelPoint location,PixelRect clip,
                        const std::vector<Palette16>& palettes,int width,int height,
                        std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,

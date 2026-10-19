@@ -1355,3 +1355,6 @@ target_link_libraries(techno-sprite-vectors PRIVATE ra2_render)
 if(BUILD_TESTING)
   add_test(NAME techno-sprite-domain COMMAND techno-sprite-vectors --guards)
 endif()
+
+add_executable(sprite-converter-vectors tests/sprite_converter_vectors.cpp)
+target_link_libraries(sprite-converter-vectors PRIVATE ra2_render)

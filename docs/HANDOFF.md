@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Ordinary converter word correction — 2026-10-19
+
+Read [SPRITE_CONVERTER_WORD_1006.md](SPRITE_CONVERTER_WORD_1006.md).
+The original49EEA0 store to converter17C takes argument6, the ordinary fixed zero
+word, not argument5's drawing flags. Earlier flag-store wording was incorrect.
+The selected Renderer converter now owns this state beside its existing palettes.
+Null image returns before the store; nonnull fully clipped draws still store zero.
+288 original sequences/1,152 complete calls verify672 stores across two converters,
+including ordered receiver/value and current color/depth planes. Broader17C meaning,
+nonzero argument6, construction/lifetime and actual selection remain open.
+
+Normal/sanitizer each reuse288 new +1,612 retained answers:1,900 hits/zero misses,
+always current native.214/213 CTests,11 Python guards, both actual-owner checks
+and SDL256ticks pass. Horizontal captures retain prior inspected hashes. The
+initial wrong flags assignment and subsequent stale-binary attempt remain failed;
+valid original answers were reused after rebuilding. Receipt:
+`private/sprite-converter-word-receipt-a1.json`. Final builds41.19s/31.34s,
+owners8.48s/87.77s, SDL6.98s; concurrent costs nonadditive. Local verification
+is not independent acceptance. Next recover actual converter selection1CC/6D1480
+and optional depth-image owners/children. Frame/sight/arrival/Objective1 scheduling
+stays off; startup/presentation and other named children remain supplied/open.
+No workers/runtime-read expansion or Windows/system/Xcode/DRM changes.
+Both games incomplete; only Apple Silicon macOS tested.
+
+
 ## Ordinary Building pixels on shared renderer planes — 2026-10-19
 
 Read [BUILDING_SPRITE_PIXELS_1006.md](BUILDING_SPRITE_PIXELS_1006.md).
@@ -26,9 +51,9 @@ Generation4.651s; final builds37.40s/40.75s, owners5.23s/77.53s, SDL7.07s.
 Concurrent costs nonadditive; other costs/unavailable measurements in receipt.
 Local validation is not independent acceptance.
 
-Next join actual converter state/selection (including49EEA0's17C flag store) and
-optional depth-image backing/children. The native pixel kernel currently has no
-17C writer; do not call matching pixels complete converter/wrapper state parity.
+This checkpoint's17C flag-store interpretation is corrected above. The new
+ordinary word writer closes that bounded state gap; actual converter selection
+and optional depth-image backing/children remain open.
 Nonnull optional image/foreign converter/surface refuse; unused frame/offset
 words with null image are preserved. Startup/reset/presentation and mode/House/
 timer/Cell services remain supplied. Other frame/partner/animation454/special

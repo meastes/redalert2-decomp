@@ -2371,7 +2371,9 @@ int main(int argc,char** argv){try{
                     const ShpImage* image=nullptr;
                     for(const auto& backing:mission->structureSightType(key).imageBacking)if(backing.get()==b.image)image=backing.get();
                     require(image,"Pixel composition must resolve the saved actual SHP owner");
+                    const_cast<UnitLightConverter&>(frame.unitConverter()).field17c=-2147483647;
                     actualBuildingPixels+=frame.drawBuildingSpritePixels(*image,b).visible;++pixelCalls;
+                    require(frame.unitConverter().field17c==b.zero,"Actual selected converter must retain each wrapper fixed-word store");
                 };
                 mission->drawStructureSprite(key,pixelRequest,sprite);
                 require(pixelCalls==2,"Actual Building sprite must reach the shared renderer color/depth planes");

@@ -1,10 +1,35 @@
 # Architecture and bounded milestone
 
+## Ordinary converter word correction — 2026-10-19
+
+Read [SPRITE_CONVERTER_WORD_1006.md](SPRITE_CONVERTER_WORD_1006.md).
+The original49EEA0 store to converter17C takes argument6, the ordinary fixed zero
+word, not argument5's drawing flags. Earlier flag-store wording was incorrect.
+The selected Renderer converter now owns this state beside its existing palettes.
+Null image returns before the store; nonnull fully clipped draws still store zero.
+288 original sequences/1,152 complete calls verify672 stores across two converters,
+including ordered receiver/value and current color/depth planes. Broader17C meaning,
+nonzero argument6, construction/lifetime and actual selection remain open.
+
+Normal/sanitizer each reuse288 new +1,612 retained answers:1,900 hits/zero misses,
+always current native.214/213 CTests,11 Python guards, both actual-owner checks
+and SDL256ticks pass. Horizontal captures retain prior inspected hashes. The
+initial wrong flags assignment and subsequent stale-binary attempt remain failed;
+valid original answers were reused after rebuilding. Receipt:
+`private/sprite-converter-word-receipt-a1.json`. Final builds41.19s/31.34s,
+owners8.48s/87.77s, SDL6.98s; concurrent costs nonadditive. Local verification
+is not independent acceptance. Next recover actual converter selection1CC/6D1480
+and optional depth-image owners/children. Frame/sight/arrival/Objective1 scheduling
+stays off; startup/presentation and other named children remain supplied/open.
+No workers/runtime-read expansion or Windows/system/Xcode/DRM changes.
+Both games incomplete; only Apple Silicon macOS tested.
+
+
 [Ordinary Building pixels](BUILDING_SPRITE_PIXELS_1006.md) extend the shared raw/
 RLE kernel for6E00/6E01 and body gradient0 with384 original surface comparisons.
 Explicit actual Structure/Type/SHP -> Renderer composition now writes visible
 pixels on existing planes; startup/reset/converter association remain supplied.
-Converter17C state and optional depth images are open; no production frame/sight/
+The ordinary17C word store is now recovered above; selection and optional depth images remain open; no production frame/sight/
 arrival/Objective1 schedule. Normal/sanitizer reuse1,612 new/retained answers;
 214/213 CTests and SDL pass. This is not complete wrapper-state or frame fidelity.
 
