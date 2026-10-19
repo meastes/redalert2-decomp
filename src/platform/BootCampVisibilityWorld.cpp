@@ -64,6 +64,8 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& 
         discoveredBy_(std::move(discovered)),mission_(mission),state_(from.state_),
         mapOrigin_(from.mapOrigin_),mapExtent_(from.mapExtent_),heightDivisor_(from.heightDivisor_),
         visibilityHeightDivisor_(from.visibilityHeightDivisor_),revealByHeight_(from.revealByHeight_),allyReveal_(from.allyReveal_){
+    if(from.redrawEffect_)throw std::invalid_argument("Cannot clone active Cell redraw scope");
+    redrawQueue_=from.redrawQueue_;
     squareRoot_=std::move(squareRoot);
     if(&map==&from.map_||&mission==&from.mission_||!residents_||!discoveredBy_||!squareRoot_||
        map.slots!=from.map_.slots||map.cells.size()!=from.cells_.size()||map.width!=from.map_.width||
@@ -96,6 +98,24 @@ const CellVisibilityState& BootCampVisibilityWorld::identity(int id)const{
 const CellVisibilityState& BootCampVisibilityWorld::at(TerrainCellPoint point)const{
     const int index=slot(point);if(index<0||index>=int(table_.size())||!table_[std::size_t(index)])throw std::invalid_argument("Missing actual visibility Cell");return *table_[std::size_t(index)];
 }
+void BootCampVisibilityWorld::redrawCell(int id){
+    ++state_.redraws;state_.lastCell=id;
+    if(redrawEffect_)redrawEffect_(id); // Otherwise retain the explicit supplied recorder boundary.
+}
+void BootCampVisibilityWorld::withCellRedraw(const std::int32_t& frame,const CellRedrawView& view,
+        const std::function<void()>& operation){
+    if(redrawEffect_||!operation)throw std::invalid_argument("Invalid/nested Cell redraw scope");
+    redrawEffect_=[this,&frame,&view](int id){
+        auto& cell=id==-1?fallback_:cells_.at(std::size_t(id));
+        auto& input=id==-1?map_.fallback.input:map_.cells.at(std::size_t(id)).attributes.input;
+        CellRedrawServices services;
+        services.center475D60=[this,&input]{return mapCellCenterHeight(map_.floor,map_.levelHeight,input);};
+        services.height6A2970=[this](auto z){return projectVisibilityHeight(z,startup_.heightProjectionScale);};
+        requestCellRedraw({id,cell.redrawFrame5c,cell.flags12c,cell.redraw138},frame,view,redrawQueue_,services);
+    };
+    try{operation();}catch(...){redrawEffect_={};throw;}
+    redrawEffect_={};
+}
 bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint32_t childArgument,std::uint32_t refreshRules){
     if(house!=state_.currentHouse)
         throw std::invalid_argument("Boot Camp visibility supports only the current player House");
@@ -107,7 +127,7 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
     world.fallbackStore=mask.fallbackStore;world.query=mask.query;
     CellVisibilityChangeServices services;
     services.visibilityValue=[this,&mask](TerrainCellPoint p,bool mode){++state_.maskCalls;return std::uint8_t(cellVisibilityMask(p,mode,data_.maskResults,mask));};
-    services.redraw=[this](int id){++state_.redraws;state_.lastCell=id;};
+    services.redraw=[this](int id){redrawCell(id);};
     services.refresh=[this](int id){++state_.refreshes;state_.lastCell=id;};
     services.discover=[this](int starting,int discoverer,bool notify){
         ++state_.discoveryParents;
@@ -223,7 +243,7 @@ void BootCampVisibilityWorld::refreshPostSight(Coord coordinates,std::int32_t in
     PostSightRefreshWorld world{table_,&fallback_};world.fallbackStore=mask.fallbackStore;world.query=mask.query;
     PostSightRefreshServices services;
     services.visibilityMask=[this,&mask](TerrainCellPoint point){++state_.maskCalls;return std::uint8_t(cellVisibilityMask(point,false,data_.maskResults,mask));};
-    services.redraw=[this](int id){++state_.redraws;state_.lastCell=id;};
+    services.redraw=[this](int id){redrawCell(id);};
     ++state_.postSightCalls;
     refreshPostSightVisibility(coordinates,innerRadius,outerRadius,disabled,world,startup_,services);
 }

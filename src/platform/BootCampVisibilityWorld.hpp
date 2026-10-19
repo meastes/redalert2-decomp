@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "assets/MissionDefinition.hpp"
+#include "render/CellRedraw.hpp"
 #include "assets/MutableUnitMap.hpp"
 #include "assets/VisibilityData.hpp"
 #include "platform/BootCampMissionWorld.hpp"
@@ -41,6 +42,9 @@ private:
     std::function<bool(int,int)> discoveredBy_;
     BootCampMissionWorld& mission_;
     State state_;
+    CellRedrawQueue redrawQueue_;
+    std::function<void(int)> redrawEffect_; // Synchronous scoped binding; never cloned.
+    void redrawCell(int);
     std::function<double(double)> squareRoot_;
     // Authored scenario/rules startup, distinct from the reveal-area divisor.
     std::vector<std::uint8_t> scenario_;
@@ -73,6 +77,10 @@ public:
     // Explicit unscheduled refresh on this world's actual map/floor/visibility.
     // The caller must already bind shared surfaces/actors through association.
     void refreshRadar(SurfaceRefreshServices&,RadarPixelServices&,SurfaceRefreshScratch&,const RadarRefreshBinding&);
+    // Explicit viewport association for existing sight/waypoint/post-sight calls.
+    // Queue and frame5C persist; scope is synchronous and cannot be nested/cloned.
+    void withCellRedraw(const std::int32_t& frame,const CellRedrawView&,const std::function<void()>&);
+    const CellRedrawQueue& redrawQueue()const{return redrawQueue_;}
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
     std::uint8_t revealWaypoint(std::int32_t);
