@@ -67,4 +67,19 @@ inline bool setSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
     unlockSurfacePixels(s,locks);
     return true;
 }
+// Complete7741D0 with the same stock lock/format/pitch/width/unlock chain.
+// Capture the value before unlock, and retain the increment on a null lock.
+inline std::uint32_t getSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
+        const std::function<std::int32_t()>& width7C={},const PixelLockTrace& locks={}){
+    if(!s.storage.empty()&&!s.words.empty())throw std::invalid_argument("Ambiguous pixel backing");
+    const auto address=lockSurfacePixels(s,x,y,width7C,locks);
+    if(!address)return 0;
+    const auto at=*address,n=s.bytes10==2?2u:1u;
+    const auto count=s.words.empty()?std::uint64_t(s.storage.size()):std::uint64_t(s.words.size())*2;
+    if(std::uint64_t(at)+n>count)throw std::invalid_argument("Pixel read outside backing");
+    std::uint32_t value=0;
+    for(unsigned i=0;i<n;++i){const auto p=at+i;const auto byte=s.words.empty()?s.storage[p]:std::uint8_t(s.words[p/2]>>(8*(p&1)));value|=std::uint32_t(byte)<<(8*i);}
+    unlockSurfacePixels(s,locks);return value;
+}
+
 }

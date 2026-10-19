@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Stock radar surface reads/writes](RADAR_SURFACE_PIXELS_1006.md) now joins
+actual7741D0/774220/shared stock lock children beneath complete632000/nonzero
+634030, borrowing the same surface fields/backing. All300 isolated/2,409 composed
+sequences and30 guarded family replays pass. Other child effects/startup/production
+remain supplied or open; no public code/dependency or runtime read was added.
+
 [Nonzero radar pixels](SURFACE_RADAR_PIXEL_1006.md) now recovers complete632000
 and verifies its634030 caller, including53-bit projection/FTOL, actor/color/flash
 control, saved pixel table and ordered dirty stores. All2,409 sequences and nine

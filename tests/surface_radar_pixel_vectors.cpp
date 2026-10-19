@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/SurfaceRadarPixel.hpp"
+#ifdef RA2_RADAR_SURFACE_PIXELS
+#include "render/RadarSurfacePixels.hpp"
+#include "assets/PreparedData.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 using namespace ra2;
@@ -8,7 +12,17 @@ void need(bool v){if(!v)throw std::invalid_argument("Radar pixel fixture domain"
 const std::array<float,7> scales={1,.5f,2,.75f,-1,0x1p-149f,3};
 const std::array<std::array<std::int32_t,6>,3> shiftValues={{{11,3,0,3,5,2},{10,3,0,3,5,3},{31,31,33,-1,-32,40}}};
 void run(std::istream& in){
- char op;std::array<std::int64_t,33> f{};need(bool(in>>op)&&op=='R');for(auto& v:f)need(bool(in>>v));std::string tail;need(!(in>>tail));
+ char op;std::array<std::int64_t,33> f{};
+#ifdef RA2_RADAR_SURFACE_PIXELS
+ need(bool(in>>op)&&op=='J');
+#else
+ need(bool(in>>op)&&op=='R');
+#endif
+ for(auto& v:f)need(bool(in>>v));
+#ifdef RA2_RADAR_SURFACE_PIXELS
+ int pixelBpp=0;std::uint32_t pixelOffset=0;std::int32_t pixelDepth=0;need(bool(in>>pixelBpp>>pixelOffset>>pixelDepth));need((pixelBpp==1||pixelBpp==2)&&pixelOffset>=256&&pixelOffset<=259);
+#endif
+ std::string tail;need(!(in>>tail));
  for(int i=0;i<33;++i)need(f[i]>=INT32_MIN&&f[i]<=((i==23)?std::int64_t(UINT32_MAX):INT32_MAX));
  need(f[0]>=0&&f[0]<=1&&f[1]>=-1&&f[1]<3&&f[2]>=-2&&f[2]<=8&&f[3]>=-2&&f[3]<=8&&f[6]>=0&&f[6]<7&&f[10]>=0&&f[10]<=255&&f[11]>=0&&f[11]<=255&&f[12]>=-1&&f[12]<=3&&f[13]>=0&&f[13]<=3&&f[18]>=-1&&f[18]<3&&f[22]!=0&&f[24]>=0&&f[24]<3&&f[31]>=0&&f[31]<=12&&f[32]>=0&&f[32]<65536&&(!f[0]||f[9]!=0));for(int i=14;i<=17;++i)need(f[i]>=0&&f[i]<8);
  int houses[3]={0,1,2},actors[3]={0,1,2};const void* owners[3]={&houses[0],&houses[1],&houses[2]};const void* current=f[1]<0?nullptr:&houses[f[1]];
@@ -34,12 +48,33 @@ void run(std::istream& in){
  [&](auto category){need(category==1);std::cout<<"S ";mutate(10);return &scheme;},
  [&](const void* p)->RadarPixelTimer{const auto a=aid(p);return {starts[a],remaining[a]};},[&]{std::cout<<"B "<<f[22]<<' ';return std::int32_t(f[22]);},
  [&](auto at,auto value){std::cout<<"D "<<at<<' '<<value<<' ';}};
+#ifdef RA2_RADAR_SURFACE_PIXELS
+ Bytes pixelStorage[2]={Bytes(2048),Bytes(2048)};std::int32_t pixelLocks[2]={pixelDepth,pixelDepth},pixelFormats[2]={pixelBpp,3-pixelBpp};
+ for(int k=0;k<2;++k)for(unsigned i=0;i<2048;++i)pixelStorage[k][i]=std::uint8_t(i*29+0x34+k*37);
+ std::array<const RefreshSurfaceVirtuals*,2> stockTables{&tables[0],&tables[1]};
+ RadarSurfacePixelWorld pixelWorld{stockTables,[&](RefreshSurface& a)->SurfacePixelView{const auto id=sid(a);return {a.width,pixelLocks[id],pixelFormats[id],pixelOffset,pixelStorage[id],{},true};},
+ [&](char kind,const auto* table,auto& a,auto& p,auto color){const auto id=table==&tables[1]?1:0;need(table==&tables[id]);std::cout<<kind<<' '<<id<<' '<<sid(a)<<' '<<p[0]<<' '<<p[1]<<' '<<color<<' ';mutate(kind=='V'?11:12);},
+ [&](auto value){std::cout<<"E "<<value<<' ';},[&](auto& a,auto p,auto n,auto value){std::cout<<"N "<<sid(a)<<' '<<p<<' '<<n<<' '<<value<<' ';},[&](auto& a,auto depth){std::cout<<"K "<<sid(a)<<' '<<depth<<' ';}};
+ RadarSurfacePixelsBinding pixelBinding(s,pixelWorld);
+#endif
  if(f[0]){SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("zero-mode parent unsupported");},[&](auto& p){point=p;refreshRadarPixel(point,s);p=point;}};refreshSurfaces(refresh,scratch);}else refreshRadarPixel(point,s);
- std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(auto v:point)std::cout<<v<<' ';for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<'\n';
+ std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(auto v:point)std::cout<<v<<' ';for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<' ';
+#ifdef RA2_RADAR_SURFACE_PIXELS
+ std::cout<<"Z "<<pixelLocks[0]<<' '<<pixelLocks[1]<<' '<<assetSha256(Data(pixelStorage[0]))<<' '<<assetSha256(Data(pixelStorage[1]))<<' ';
+#endif
+ std::cout<<'\n';
 }
 void guards(){
  const auto old=std::fegetround();need(std::fesetround(FE_UPWARD)==0);auto p=projectRadarPoint(1,2,1,0,0);need(p.x==640&&p.y==384&&std::fegetround()==FE_UPWARD);bool refused=false;try{projectRadarPoint(0,0,0,0,0);}catch(const std::invalid_argument&){refused=true;}need(refused&&std::fegetround()==FE_UPWARD);std::fesetround(old);
  const void* current=nullptr;std::int32_t mode=0,zero=0;float scale=0;RefreshSurface* surface=nullptr;SurfaceMarkBuckets* buckets=nullptr;RefreshRect dirty{1,2,3,4},point{};std::array<std::int32_t,6> shifts{};RadarPixelServices s{current,mode,surface,surface,scale,zero,zero,zero,zero,dirty,buckets,shifts,zero,{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}};refreshRadarPixel(point,s);need(dirty==RefreshRect({1,2,3,4}));
+#ifdef RA2_RADAR_SURFACE_PIXELS
+ RefreshSurfaceVirtuals table;table.width7C=refreshSurfaceWidth;RefreshSurface a{&table,2,2};std::array<std::uint8_t,8> bytes{0x34,0x12};std::int32_t depth=0,bpp=2;std::uint32_t offset=0;int views=0,restored=0;
+ RadarPixelVirtuals previous{[&](auto&,auto&){++restored;return 7u;},[&](auto&,auto&,auto){++restored;}};s.pixels=[&](auto*)->const RadarPixelVirtuals&{return previous;};
+ std::array<const RefreshSurfaceVirtuals*,1> identities{&table};RadarSurfacePixelWorld world{identities,[&](auto& receiver)->SurfacePixelView{++views;return {receiver.width,depth,bpp,offset,bytes,{},true};},{},{},{},{}};RefreshRect origin{},next{1,0,0,0};
+ {RadarSurfacePixelsBinding bind(s,world);need(views==0);need(s.pixels(&table).get28(a,origin)==0x1234&&depth==0);s.pixels(&table).set24(a,next,0xabcd);need(bytes[2]==0xcd&&bytes[3]==0xab&&depth==0);}
+ need(s.pixels(&table).get28(a,origin)==7&&restored==1);
+ table.width7C=[](auto&)->std::int32_t{throw std::runtime_error("width fault");};bool propagated=false;try{RadarSurfacePixelsBinding bind(s,world);s.pixels(&table).get28(a,origin);}catch(const std::runtime_error&){propagated=true;}need(propagated&&depth==1);need(s.pixels(&table).get28(a,origin)==7&&restored==2);
+#endif
  std::cout<<"surface radar pixel guards PASS\n";
 }
 }
