@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Verified software surface fill — 2026-10-19 UTC
+
+A separate render dependency now recovers complete base774390/7743C0 over
+ordinary nonnull1/2-byte BSurface allocations. All751 fresh original calls match
+return low byte, full backing, ordered byte/word/dword stores and lock depth;
+normal/sanitizer/uncached replays retain751 hits/zero misses each. Preserve wrapped
+signed clipping, clip-relative translation, initial alignment across odd pitches
+and full-color OR in aligned paired stores. Read [SURFACE_FILL_1006.md](SURFACE_FILL_1006.md).
+
+Both full builds and129 normal/128 sanitizer CTests pass. All23 prior app/message/
+owner runners are hash-identical, retaining closed proof/SDL baseline scope.
+All1,410 Python tests pass. Private `surface-fill-receipt-a1.json` records
+source/runner identities and costs. Canonical `surface-fill-fresh-a3/expected.json` SHA256:
+`d7aa3ff5ab72ee549925745aac0b776c487bd2c037c7441e2145e74577a2804f`.
+A1/A2 remain preserved; A3 follows verifier/driver cleanup with identical original outputs.
+
+Initial geometry/allocation/pixels are supplied; null locks/other formats/custom
+virtuals/fault parity remain excluded. Exact-base DSurface has different fill
+slots; its software fallback calls this routine, an inspected but unverified
+wrapper. Actual message-surface association remains open. No runtime read/source
+change or newly visible text/SDL claim follows. Local verification is not
+independent acceptance. Message fill/line/sound leaves retain their prior scope.
+
+Next resolve the message surface wrapper/association or explicitly label a native
+software-surface policy, join actual fill to messages with warm isolation, then
+ordinary SDL timing/update/drawing and visible objective text. Live sight/arrival/
+remaining effects still gate Objective1; both games remain incomplete, goal active.
+No workers, Windows actions/transfers or downloads.
+
 ## Boot Camp owns actual objective messages — 2026-10-19 UTC
 
 The bounded mission now requires an owned message presentation. Its actual

@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Software surface fill](SURFACE_FILL_1006.md) adds a separate render kernel for
+ordinary1/2-byte BSurface rectangle fill, preserving wrapped clipping and exact
+aligned store behavior. All751 original calls match. Message surface association,
+fill integration and visible SDL remain open; runtime owners are unchanged.
+
 [Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) now require actual
 message state in mission/world composition and warm clones. Native objective
 insertion/drawing/expiry/source-destruction and full renderer isolation pass.
