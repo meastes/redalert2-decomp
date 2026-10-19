@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Overlay demand images](OVERLAY_IMAGE_1006.md) now recover complete5DD150 and
+5D7BD0 below the shared radar-color chain.280 standalone/398 composed original
+sequences and normal/sanitizer replays pass. The prepared map has an explicit
+actual-file demand query on canonical overlay owners and corrected supplied
+art-name flags; actual Day1 normal/sanitizer ownership/movement checks pass.
+Nonlazy startup/animation/IO, resource binding, radar startup/storage/production
+and SDL remain open. No new runtime executable reads or scheduling were added.
+
 [Overlay header colors](OVERLAY_RADAR_COLOR_1006.md) now join complete5DD000
 under resident/Cell colors/terrain/projection with actual initialized primary
 getter and explicit alternate/image boundaries.366 standalone/398 composed cases

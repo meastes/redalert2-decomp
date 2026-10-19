@@ -9,6 +9,7 @@
 #include "assets/MutableUnitMap.hpp"
 #include "assets/TileSweep.hpp"
 #include "assets/OverlayTypeInputs.hpp"
+#include "assets/OverlayImage.hpp"
 #include <memory>
 namespace ra2 {
 struct MapRuntimeData {
@@ -36,7 +37,9 @@ public:
     std::vector<MapTileAttributes> tiles;
     std::vector<std::string> filenames;
     std::vector<MapOverlayType> overlays;
-    std::vector<OverlayTypeInputs> overlayInputs; // Retain constructed/INI fields and names; image handles remain unbound.
+    std::vector<OverlayTypeInputs> overlayInputs; // Retain constructed/INI fields and names.
+    std::vector<std::optional<Data>> overlayImages;
+    std::vector<std::uint8_t> overlayImageOwned;
     std::array<LandCharacteristic,12> land{};
     TheaterTileInputs theater;
     MapFloorHeightState initialFloor;
@@ -55,6 +58,8 @@ public:
     PreparedTerrainMap& operator=(const PreparedTerrainMap&)=delete;
     const MapCellAttributes* find(int x,int y) const;
     UnitMapSeed unitSeed() const;
+    // Explicit demand query only; does not synthesize nonlazy startup images.
+    OverlayImageResult demandOverlayImage(const AssetStore&,int type,int requestedTheater);
 };
 // Each simulation/preview/drawing context owns its lazy floor/fallback state.
 // Immutable canonical Cells/images remain shared, with stable pointer identity.

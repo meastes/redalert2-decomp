@@ -14,6 +14,7 @@ struct OverlayTypeInputs {
     std::string id,imageName;
     int index=-1,land=0,damageLevels=1,strength=1,armor=0;
     std::uint32_t cellAnim=0,image=0;
+    std::uint8_t newTheater=0; // Selected base ObjectType art field207; construction/INI association separate.
     std::uint8_t theater=0,crushable=0,radarInvisible=0,selectable=0,
         insignificant=0,flag205=0;
     std::uint8_t wall=0,tiberium=0,crate=0,crateTrigger=0,noUseTileLandType=1,
