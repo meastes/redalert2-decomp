@@ -1008,3 +1008,9 @@ target_link_libraries(surface-mark-pixels-vectors PRIVATE ra2_render OpenSSL::Cr
 if(BUILD_TESTING)
   add_test(NAME surface-mark-pixels-domain COMMAND surface-mark-pixels-vectors --guards)
 endif()
+
+add_executable(surface-clip-vectors tests/surface_clip_vectors.cpp)
+target_link_libraries(surface-clip-vectors PRIVATE ra2_render)
+if(BUILD_TESTING)
+  add_test(NAME surface-clip-domain COMMAND surface-clip-vectors --guards)
+endif()

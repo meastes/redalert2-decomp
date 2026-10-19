@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Linked surface clipping](SURFACE_CLIP_1006.md) recovers complete775190 with
+actual41FDF0 intersections in a separate unwired helper. All4,625 fresh roots
+and12 guarded replays pass, including ordered failed-call writes and signed wrap.
+Copy/lock/transfer/production adoption remains open; no runtime read added.
+
 [Stock surface pixels](SURFACE_PIXEL_1006.md) now joins actual774220/lock/format/
 pitch/width/unlock below the single mark/refresh kernels on shared surface fields.
 All300 standalone and950 joined fresh sequences match pixels/lock stores, including

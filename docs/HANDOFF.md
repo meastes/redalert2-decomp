@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Linked surface clipping — 2026-10-19 UTC
+
+Complete775190 now has one separate rendering helper, reusing actual41FDF0
+intersection. Equal-size clipping retains correspondence and ignores bounds
+origins; unequal-size intersections keep original argument order. Preserve wrapped
+signed arithmetic, failed-call writes and store order. Four distinct records are
+the explicit scope; aliases refuse. Read [SURFACE_CLIP_1006.md](SURFACE_CLIP_1006.md).
+
+All4,625 fresh original roots/3,966 actual children match. Fifteen Python checks,
+four focused CTests/profile and12 guarded replays pass; earlier fill/pixel/mark
+outputs retained. Original.723s/native.069s; configs7.896s/8.845s and builds2.028s/
+1.891s. A1 sandbox JIT exit132 yielded no proof; A2 passed, then source-description
+correction required fresh A3. No comparison mismatch/algorithm repair. Receipt:
+`private/boot-camp-20261019/surface-clip-receipt-a1.json`. No runtime change/GUI
+rerun; unchanged app/owner hashes retain earlier106-tick SDL scope.
+
+Next join774F00 copy dispatch and434AE0/434B40/7753B0 actual lock/transfers through
+this helper. Alpha/depth/CRT overlap scope needs proof; copy8 remains supplied in
+refresh. Surface association/startup/actor/resolver/nonzero632000 and production
+coverage joins remain open. Ordinary SDL Objective1 and both games incomplete;
+goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Stock pixel writer below mark/refresh parent — 2026-10-19 UTC
 
 Actual774220 with stock lock/format/pitch/width/unlock now joins6324A0 and zero-mode
