@@ -1056,3 +1056,9 @@ target_link_libraries(resolved-radar-refresh-vectors PRIVATE ra2_render OpenSSL:
 if(BUILD_TESTING)
   add_test(NAME resolved-radar-refresh-domain COMMAND resolved-radar-refresh-vectors --guards)
 endif()
+
+add_executable(surface-radar-pixel-vectors tests/surface_radar_pixel_vectors.cpp)
+target_link_libraries(surface-radar-pixel-vectors PRIVATE ra2_render)
+if(BUILD_TESTING)
+  add_test(NAME surface-radar-pixel-domain COMMAND surface-radar-pixel-vectors --guards)
+endif()

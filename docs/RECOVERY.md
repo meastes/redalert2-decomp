@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Nonzero radar pixels](SURFACE_RADAR_PIXEL_1006.md) now recovers complete632000
+and verifies its634030 caller, including53-bit projection/FTOL, actor/color/flash
+control, saved pixel table and ordered dirty stores. All2,409 sequences and nine
+guarded family replays pass. Named child effects/startup/production remain supplied
+or open; no public code/dependency or runtime executable read was added.
+
 [Scheme resolution](SCHEME_RESOLVER_1006.md) now joins actual663D30 and reused
 locale-zero string comparison beneath complete stock actor/copy/mark/pixel
 refresh on the same live registry/scheme owners. All2,352 isolated/1,454 composed
