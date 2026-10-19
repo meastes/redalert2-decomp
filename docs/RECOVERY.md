@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) add full native
+mission/world ownership and source-isolation evidence, with actual objective
+nodes/pixels and expiry. Rebuilt wrappers retain123 original expectations; SDL
+retains the106-tick baseline without enabling visible text/live objectives.
+
 [Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) matches123
 original shared sequences through270 action11 and749 node/consumer calls, with
 actual color/found lookup/insertion and fixed global list receiver. The prior242

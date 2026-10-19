@@ -97,7 +97,7 @@ public:
         std::uintptr_t dirtyCell=0;
         int dirtyPrefixExit=-1;
         // Discarded owner diagnostics: requests are not completed game effects.
-        std::size_t finalMissionTextRequests=0;
+        std::size_t finalMissionTextRequests=0,finalMissionMessageLines=0;
         std::int32_t finalMissionDeferred=0,finalMissionTagInstances=0;
     };
 private:

@@ -13,6 +13,7 @@
 #include <string>
 
 namespace ra2 {
+class OwnedMessagePresentation;
 // Stable application-owned records for the first Day1 discovery objective.
 // Construction binds supplied mission definitions to recovered mission kernels;
 // it does not recover scenario startup or execute unrecovered action effects.
@@ -48,7 +49,7 @@ public:
         std::array<MissionEventTimer,4> controlledTimers{};
         std::array<std::int32_t,4> controlledPadding{};
         // Action11, color and found-label lookup are recovered. CSF loading/
-        // UTF-8 and message-list insertion/presentation remain supplied.
+        // UTF-8/layout/startup remain supplied; insertion uses the owned list.
         std::size_t textRequests=0;
         std::string textKey,textPayload;
         std::int32_t textColorSelector=0,textColor=0,textStyle=0;
@@ -84,7 +85,7 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 public:
-    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup>,const MessageColorTable&);
+    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup>,const MessageColorTable&,std::unique_ptr<OwnedMessagePresentation>);
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;
@@ -95,6 +96,8 @@ public:
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;
+    OwnedMessagePresentation& messages();
+    const OwnedMessagePresentation& messages()const;
     // Host ownership adapter, not a recovered game algorithm. Reconstructs all
     // views/services against new owners, copies warm values and remaps every
     // internal pointer (including unused registry/deferred tails). Definitions

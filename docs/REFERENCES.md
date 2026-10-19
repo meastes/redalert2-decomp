@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) use authored
+ownership/startup glue over verified kernels and legitimate user font/rules data.
+Temporary LightGrey/geometry/clock/audio associations are explicit. No public/YR/
+recomp code, new dependency or executable-read expansion was added.
+
 [Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) composes
 independently inspected/executed exact-base action11/color/search/insertion/
 lifecycle/text. UTF-8 conversion is authored host glue. No public/YR/recomp/CRT
