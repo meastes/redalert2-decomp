@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[House grid with actual Object Cell/map children](HOUSE_ACTOR_THREAT_CELLS_1006.md)
+now joins the stock threat/grid composition to both actual5D51E0/548000 lookups
+on shared map/fallback records. All806 fresh grid roots match, including786 Cell
+getters/1,572 map calls. Startup/associations/probes stay supplied; production grid/
+table ownership and diplomacy/action37 remain open. No runtime read or SDL change.
+
 [House grid with stock actor threat](HOUSE_ACTOR_THREAT_1006.md) now joins
 complete4F3420/54E370 to actual6D3E50/4532F0 and stock type/kind children on the
 same borrowed owners. All743 fresh grid roots and12 guarded replays match.

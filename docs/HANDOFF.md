@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## House grid with actual Object Cell/map children — 2026-10-19 UTC
+
+Separate complete grid/stock threat composition now joins actual Object current-
+Cell5D51E0 and both548000 lookups. Preserve copied coordinates twice, discarded
+first result, live count/backing and immediate shared fallback word stores.
+Stock virtual children execute; initial records/associations and diagnostic
+mutations stay supplied. Read [HOUSE_ACTOR_THREAT_CELLS_1006.md](HOUSE_ACTOR_THREAT_CELLS_1006.md).
+
+All806 fresh grid roots match, with786 actual Cell getters/1,572 map calls.
+Both targeted builds,6 focused CTests/profile,35 Python tests and21 guarded replays
+pass. App/owner hashes retain previous106-tick SDL scope; no new GUI/objective
+claim. Originals34.511s/native0.087s; final builds1.096s/1.006s. Other check costs
+private; repair/task wall unavailable. Trace guard preflight repaired before
+original execution; no original/native mismatch. No cache/whole inventory/closed
+finalizer rerun. Receipt: `private/boot-camp-20261018/grid-map-receipt-a1.json`.
+
+Next bind production House/grid/actor/map owners with explicit private table
+lifetimes and full warm clone isolation, then remaining map/redraw/type/image
+effects before diplomacy/action37. Startup/session/Team/audio/scheduling/UI/
+ordinary SDL Objective1 remain open; both games incomplete and goal active.
+No workers/Windows actions/runtime executable-read expansion.
+
 ## House grid with actual stock actor threat — 2026-10-19 UTC
 
 Separate scoped `HouseActorThreat` now joins complete4F3420/54E370 to actual
