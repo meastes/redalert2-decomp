@@ -809,3 +809,9 @@ target_link_libraries(mission-message-vectors PRIVATE ra2_render OpenSSL::Crypto
 if(BUILD_TESTING)
   add_test(NAME mission-message-domain COMMAND mission-message-vectors --guards)
 endif()
+
+add_executable(surface-fill-vectors tests/surface_fill_vectors.cpp)
+target_link_libraries(surface-fill-vectors PRIVATE ra2_assets OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME surface-fill-domain COMMAND surface-fill-vectors --guards)
+endif()

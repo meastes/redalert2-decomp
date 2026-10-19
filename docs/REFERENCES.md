@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Software surface fill](SURFACE_FILL_1006.md) uses pinned unlicensed YRpp
+`Surface.h` for naming/slot hypotheses only. Exact-base RTTI/vtable/instruction
+inspection and751 original calls establish the separate BSurface kernel.
+DSurface fallback is inspected only. No header/public/generated code was copied,
+no dependency or runtime executable read added; message association stays open.
+
 [Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) use authored
 ownership/startup glue over verified kernels and legitimate user font/rules data.
 Temporary LightGrey/geometry/clock/audio associations are explicit. No public/YR/

@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Software surface fill](SURFACE_FILL_1006.md) matches751 complete original
+rectangle fills through actual BSurface bounds/pitch/lock/unlock and clipping
+children. Full backing and ordered stores match on all initial alignments.
+DSurface fallback is inspected only; message integration/UI remain open.
+
 [Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) add full native
 mission/world ownership and source-isolation evidence, with actual objective
 nodes/pixels and expiry. Rebuilt wrappers retain123 original expectations; SDL
