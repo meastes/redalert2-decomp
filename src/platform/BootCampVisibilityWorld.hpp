@@ -16,7 +16,7 @@
 
 namespace ra2 {
 struct SurfaceRefreshServices;struct RadarPixelServices;struct SurfaceRefreshScratch;
-class RadarRefreshBinding;
+class RadarRefreshBinding;class RadarStorage;
 // Bounded shared owner for actual Day1 Cells and the two objective structures.
 // It composes recovered mask/change/discovery kernels. Initial visibility bytes,
 // redraw/refresh effects and invocation scheduling remain explicit adapters.
@@ -45,6 +45,7 @@ private:
     CellRedrawQueue redrawQueue_;
     std::function<void(int)> redrawEffect_; // Synchronous scoped binding; never cloned.
     void redrawCell(int);
+    std::function<void(TerrainCellPoint)> radarNotificationEffect_; // Scoped, never cloned.
     std::function<double(double)> squareRoot_;
     // Authored scenario/rules startup, distinct from the reveal-area divisor.
     std::vector<std::uint8_t> scenario_;
@@ -80,6 +81,8 @@ public:
     // Explicit viewport association for existing sight/waypoint/post-sight calls.
     // Queue and frame5C persist; scope is synchronous and cannot be nested/cloned.
     void withCellRedraw(const std::int32_t& frame,const CellRedrawView&,const std::function<void()>&);
+    void withRadarNotifications(RadarStorage&,const std::int32_t& originX,
+        const std::int32_t& originY,const std::function<void()>&);
     const CellRedrawQueue& redrawQueue()const{return redrawQueue_;}
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);

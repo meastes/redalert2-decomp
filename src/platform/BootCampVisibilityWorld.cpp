@@ -9,6 +9,7 @@
 #include "render/UnitTypeVisibility.hpp"
 #include "render/RadarMap.hpp"
 #include "render/RadarRefresh.hpp"
+#include "render/RadarStorage.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -64,7 +65,7 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& 
         discoveredBy_(std::move(discovered)),mission_(mission),state_(from.state_),
         mapOrigin_(from.mapOrigin_),mapExtent_(from.mapExtent_),heightDivisor_(from.heightDivisor_),
         visibilityHeightDivisor_(from.visibilityHeightDivisor_),revealByHeight_(from.revealByHeight_),allyReveal_(from.allyReveal_){
-    if(from.redrawEffect_)throw std::invalid_argument("Cannot clone active Cell redraw scope");
+    if(from.redrawEffect_||from.radarNotificationEffect_)throw std::invalid_argument("Cannot clone active Cell redraw scope");
     redrawQueue_=from.redrawQueue_;
     squareRoot_=std::move(squareRoot);
     if(&map==&from.map_||&mission==&from.mission_||!residents_||!discoveredBy_||!squareRoot_||
@@ -116,6 +117,15 @@ void BootCampVisibilityWorld::withCellRedraw(const std::int32_t& frame,const Cel
     try{operation();}catch(...){redrawEffect_={};throw;}
     redrawEffect_={};
 }
+void BootCampVisibilityWorld::withRadarNotifications(RadarStorage& storage,
+        const std::int32_t& originX,const std::int32_t& originY,const std::function<void()>& operation){
+    if(radarNotificationEffect_||!operation)throw std::invalid_argument("Invalid/nested radar notification scope");
+    radarNotificationEffect_=[this,&storage,&originX,&originY](TerrainCellPoint point){
+        storage.notifyCell(point,map_.width,originX,originY);
+    };
+    try{operation();}catch(...){radarNotificationEffect_={};throw;}
+    radarNotificationEffect_={};
+}
 bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint32_t childArgument,std::uint32_t refreshRules){
     if(house!=state_.currentHouse)
         throw std::invalid_argument("Boot Camp visibility supports only the current player House");
@@ -135,7 +145,7 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
         discovery.point=[this](int id){return identity(id).point;};
         discovery.cellAt=[this](TerrainCellPoint p){return cell(p).identity;};
         discovery.level=[this](int id){return identity(id).level11b;};
-        discovery.notifyCell=[this](TerrainCellPoint){++state_.cellNotifications;};
+        discovery.notifyCell=[this](TerrainCellPoint p){++state_.cellNotifications;if(radarNotificationEffect_)radarNotificationEffect_(p);};
         discovery.residents=[this](int cellId){return residents_(cellId);};
         discovery.discoveredBy=[this](int resident,int h){
             if(h!=state_.currentHouse)throw std::invalid_argument("Visibility discovery House changed during dispatch");

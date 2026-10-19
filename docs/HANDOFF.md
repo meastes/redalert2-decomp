@@ -1,5 +1,41 @@
 # Handoff — original Boot Camp recovery
 
+## Visibility notification joins actual radar dirty owners — 2026-10-20 UTC
+
+Complete430-byte6328F0 now preserves edge-Cell widths, wrapped clipping,
+query-both-dimensions-before-empty, four scale loads/actual FTOL semantics and
+row-major dirty-point dispatch.672 original calls execute the complete parent,
+41FDF0 and77F110 with supplied surface getters/dirty child probes. Read
+[RADAR_CELL_NOTIFICATION_1006.md](RADAR_CELL_NOTIFICATION_1006.md).
+`RadarStorage::notifyCell` uses the existing first/RGB/scale/bitmap/1258 owners;
+a synchronous actual visibility scope joins568520 notification to it. One actual
+arrival-sight call now composes both complete Cell redraw and radar notification.
+Actual bitmap/queue, duplicate suppression, source isolation/destruction, warm
+rebinding, nested/active-clone refusal and exception cleanup pass.
+
+199 normal/198 ASan+UBSan CTests, `./test.command`, eight focused Python tests
+and both rebuilt actual-owner profiles pass. Each profile explicitly reuses
+672 notification +349 redraw +271 coordinate/dirty +192 visibility change +64
+post-sight =1,548 original sequences with zero misses. Original generation.205s;
+standard tests3.538s, sanitizer CTest24.113s, owners3.432/50.487s. Notification
+replay.567/.519s; change29.156/5.924s; post4.623/.652s; focused Python.095s.
+Exact commands, all replay costs and hashes:
+`private/boot-camp-20261020/cell-notify-receipt-a1.json`. Build/config/inspection/
+edit/preflight/total wall uninstrumented; concurrent costs not additive. Fresha1
+failed span inspection before original execution; corrected canonicala2 passes.
+No build/comparison/native-check failure, unchanged original regeneration or SDL
+ceremony for these unscheduled services.
+
+Origin/startup/platform associations remain supplied; default calls outside the
+scope retain their recorder. No new runtime sight/arrival/SDL adoption or visible
+fog/objective progress is claimed. Next finish the actually entered47BE00/47BE60
+local refresh effects and remaining position/membership effects, then join
+viewport/queue consumption and required mission children before ordinary SDL
+Objective1. Do not expand an unentered branch just to complete a service list.
+No new runtime executable read, workers or Windows/system action. Both games
+remain incomplete; only Apple Silicon macOS tested; local validation is not
+independent acceptance.
+
 ## Complete sight Cell redraw on shared Boot Camp owners — 2026-10-20 UTC
 
 Complete424-byte6AADD0 now preserves loading/frame/flag gates, frame-before-

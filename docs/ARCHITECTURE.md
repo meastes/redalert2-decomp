@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Visibility radar notification](RADAR_CELL_NOTIFICATION_1006.md) now joins
+complete6328F0 to the existing actual first/RGB/scale/bitmap/dirty queue via an
+explicit synchronous visibility scope.672 isolated original parents execute
+actual intersection/FTOL with supplied dimensions/dirty probes. Actual arrival
+composes it with Cell redraw; duplicates, warm rebinding, exceptions and source
+isolation pass. Startup/origin/platform and queue consumers remain supplied or
+unjoined; runtime sight/arrival and ordinary SDL Objective1 remain off.
+
 [Complete sight Cell redraw](CELL_REDRAW_1006.md) now preserves6AADD0 queue/
 frame/clipping/store behavior.349 isolated original parents use explicit center/
 height probes. Actual Boot Camp change/post-sight callbacks compose it inside a

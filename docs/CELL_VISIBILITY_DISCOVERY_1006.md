@@ -1,5 +1,9 @@
 # Cell visibility discovery projection
 
+The subsequent [radar notification recovery](RADAR_CELL_NOTIFICATION_1006.md)
+joins6328F0 to the existing dirty queue in an explicit actual-owner scope and
+composes with Cell redraw. Isolated earlier receipts retain their stated scopes.
+
 Current follow-up: [MISSION_WAYPOINT_DISCOVERY_1006.md](MISSION_WAYPOINT_DISCOVERY_1006.md)
 joins the actual waypoint/visibility caller and corrects notification to read the
 selected Cell+24 independently of the scan point. All64 original projections
