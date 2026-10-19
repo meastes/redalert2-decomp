@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Stock surface pixels](SURFACE_PIXEL_1006.md) now joins actual774220/lock/format/
+pitch/width/unlock below the single mark/refresh kernels on shared surface fields.
+All300 standalone and950 joined fresh sequences match pixels/lock stores, including
+56 null-lock returns and4,484 joined writes. Twelve guarded replays pass. Surface
+association/startup/copy/actor/resolver effects and production adoption remain open;
+no runtime source or executable-read expansion was added.
+
 [Surface refresh marks](SURFACE_REFRESH_MARKS_1006.md) now joins complete6324A0
 bitmap clearing/bucket admission/actor-color control to the existing zero-mode
 refresh parent. All950 fresh sequences match, including475 parent joins; nine

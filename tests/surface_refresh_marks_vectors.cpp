@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/SurfaceRefreshMarks.hpp"
+#ifdef RA2_SURFACE_MARK_PIXELS
+#include "render/SurfaceMarkPixels.hpp"
+#include "assets/PreparedData.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -8,7 +12,18 @@ namespace {
 void need(bool v){if(!v)throw std::invalid_argument("Mark fixture domain");}
 struct House{int index;};struct Actor{House* owner;};
 void run(std::istream& in){
- char op=0;std::array<std::int32_t,14> f{};need(bool(in>>op)&&op=='M');for(auto& v:f)need(bool(in>>v));std::string tail;need(!(in>>tail));
+ char op=0;std::array<std::int32_t,14> f{};
+#ifdef RA2_SURFACE_MARK_PIXELS
+ need(bool(in>>op)&&op=='X');
+#else
+ need(bool(in>>op)&&op=='M');
+#endif
+ for(auto& v:f)need(bool(in>>v));
+#ifdef RA2_SURFACE_MARK_PIXELS
+ int pixelBpp=0;std::uint32_t pixelOffset=0;std::int32_t pixelLock=0;
+ need(bool(in>>pixelBpp>>pixelOffset>>pixelLock));need((pixelBpp==1||pixelBpp==2)&&pixelOffset>=256&&pixelOffset<=259);
+#endif
+ std::string tail;need(!(in>>tail));
  need(f[0]>=0&&f[0]<=1&&f[3]>=-1&&f[3]<=4&&f[4]>=0&&f[4]<=255&&f[5]>=0&&f[5]<=1&&f[6]>=0&&f[6]<=2&&f[7]>=0&&f[7]<=9&&f[8]>=0&&f[8]<=511&&f[9]>=0&&f[9]<=4&&f[10]>=-1&&f[10]<=4&&f[11]>=0&&f[11]<=255&&f[12]>=0&&f[12]<=7&&f[13]>=0&&f[13]<=2);
  need((f[1]>=-16&&f[1]<=16)||f[1]==2147483647);need(f[2]>=-16&&f[2]<=16);
  House houses[3]={{0},{1},{2}};Actor actors[4];for(auto& a:actors)a.owner=&houses[f[13]];
@@ -47,12 +62,26 @@ void run(std::istream& in){
   [&](std::uint32_t one){need(one==1);std::cout<<"D 1 1 ";mutate(7);return &colors[1];},
   [&](auto& a,auto& e,std::uint32_t color){std::cout<<"P "<<sid(a)<<' '<<eid(e)<<' '<<e.x<<' '<<e.y<<' '<<color<<' ';mutate(8);},
   [&](const auto& b,std::size_t p,unsigned n,std::uint32_t v){std::cout<<"B "<<(&b==&maps[1])<<' '<<p<<' '<<n<<' '<<v<<' ';}};
+#ifdef RA2_SURFACE_MARK_PIXELS
+ Bytes pixels[2]={Bytes(2048),Bytes(2048)};std::int32_t lockDepths[2]={pixelLock,pixelLock},bpps[2]={pixelBpp,3-pixelBpp};
+ for(int k=0;k<2;++k)for(unsigned i=0;i<pixels[k].size();++i)pixels[k][i]=std::uint8_t(i*29+0x34+k*37);
+ SurfaceMarkPixelServices pixelServices{
+  [&](RefreshSurface& a)->SurfacePixelView{const auto id=sid(a);return {a.width,lockDepths[id],bpps[id],pixelOffset,pixels[id],{},true};},
+  marks.pixel24,
+  [&](auto& a,auto p,auto n,auto value){std::cout<<"S "<<sid(a)<<' '<<p<<' '<<n<<' '<<value<<' ';},
+  [&](auto& a,auto depth){std::cout<<"L "<<sid(a)<<' '<<depth<<' ';}};
+ SurfaceMarkPixelsBinding pixelBinding(marks,pixelServices);
+#endif
  if(f[0]){int mode=0;SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("unjoined finish");},{}};SurfaceRefreshMarksBinding binding(refresh,marks);refreshSurfaces(refresh,scratch);}
  else refreshSurfaceMarks(marks);
  std::cout<<"R "<<sid(*first)<<' '<<(bitmap==&maps[1])<<' '<<(buckets==&roots[1])<<' '<<(registry.data()==registries[1].data())<<' '<<changed<<' ';
  for(auto& b:backing)for(auto v:b)std::cout<<unsigned(v)<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';
  for(auto& a:actors)std::cout<<hid(a.owner)<<' ';std::cout<<roots[0][0].count<<' '<<eid(roots[0][0].entries[0])<<' ';
- for(auto& c:colors)std::cout<<(c.palette30C==&palettes[1])<<' '<<c.index330<<' ';std::cout<<'\n';
+ for(auto& c:colors)std::cout<<(c.palette30C==&palettes[1])<<' '<<c.index330<<' ';
+#ifdef RA2_SURFACE_MARK_PIXELS
+ std::cout<<"Z "<<lockDepths[0]<<' '<<lockDepths[1]<<' '<<assetSha256(Data(pixels[0]))<<' '<<assetSha256(Data(pixels[1]))<<' ';
+#endif
+ std::cout<<'\n';
 }
 void guards(){
  RefreshSurfaceVirtuals table;RefreshSurface surface{&table,1,1};RefreshSurface* first=&surface;SurfaceMarkBuckets buckets{};SurfaceMarkBuckets* root=&buckets;std::array<std::uint8_t,8> bytes{};SurfaceMarkBitmap bitmap{bytes,0};SurfaceMarkBitmap* map=&bitmap;std::span<const SurfaceMarkScheme*> registry;int calls=0;
@@ -63,6 +92,11 @@ void guards(){
  surface.width=2147483647;surface.height=1;bool refused=false;try{refreshSurfaceMarks(marks);}catch(const std::invalid_argument&){refused=true;}need(refused);
  surface.width=1;root=nullptr;refused=false;try{refreshSurfaceMarks(marks);}catch(const std::invalid_argument&){refused=true;}need(refused);
  root=&buckets;table.height80=[](auto&)->std::int32_t{throw std::runtime_error("unrelated");};bool propagated=false;try{SurfaceRefreshMarksBinding bind(refresh,marks);refresh.finish6324A0();}catch(const std::runtime_error&){propagated=true;}need(propagated);refresh.finish6324A0();need(calls==2);
+#ifdef RA2_SURFACE_MARK_PIXELS
+ int queries=0;SurfaceMarkEntry entry{nullptr,0,0,0};marks.pixel24=[&](auto&,auto&,auto){++calls;};
+ SurfaceMarkPixelServices pixelServices{[&](auto&)->SurfacePixelView{++queries;throw std::runtime_error("view fault");},{},{},{}};
+ propagated=false;try{SurfaceMarkPixelsBinding bind(marks,pixelServices);need(queries==0);marks.pixel24(surface,entry,0);}catch(const std::runtime_error&){propagated=true;}need(propagated&&queries==1);marks.pixel24(surface,entry,0);need(calls==3);
+#endif
  std::cout<<"surface refresh marks guards PASS\n";
 }
 }
