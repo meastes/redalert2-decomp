@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Building animation frames](BUILDING_ANIMATION_FRAME_1006.md) recover complete
+43BE20 with actual health-ratio/mission children against758 original sequences.
+An explicit query borrows existing Structure/Type/image/health/mission owners,
+preserving priority, late fields, unordered damage and wrapped sequence arithmetic.
+Startup/writers and ordinary drawing remain open; no frame/sight/arrival schedule
+or Objective1 is enabled. Complete inspected43A5E0 requires15-argument final draw
+ABI; pending pushes across Cell/height getters are not consumed by those children.
+
+
 [Complete Building eligibility](BUILDING_VISIBILITY_1006.md) recovers43A200
 with actual coordinate/projection/intersection/FTOL against544 original cases.
 Static traversal composes on existing Structure flags/Type/body caches/Renderer

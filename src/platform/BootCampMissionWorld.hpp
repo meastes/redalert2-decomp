@@ -56,6 +56,7 @@ public:
         std::uint8_t marked74=1,redraw75=0;
         std::uint8_t flag76=0,enabled32d=1,onMap7d=1;
         std::int16_t cell454=0,cell456=0; // Supplied unused stock Building fields.
+        std::int32_t frameE0=0,stage42c=0,frame4ec=0,frame4f0=0; // Supplied drawing startup.
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         std::int32_t radarTimerStart13c=-1,radarTimerRemaining144=0; // Supplied startup.
@@ -76,6 +77,8 @@ public:
     const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
     PixelRect structureTypeImageBounds(int actorKey,const BuildingTypeBoundsServices&);
     BuildingImageState& structureTypeImageState(int actorKey);
+    // Explicit complete43BE20 on the existing Structure/Type/health/mission owners.
+    std::int32_t structureAnimationFrame(int actorKey,const double& threshold1368,const double& threshold1370)const;
     // Explicit unscheduled composition. Names/flags/theater/rules are supplied
     // startup; existing read-only AssetStore/SHP decoding and host heap services.
     PixelRect structureTypeImageBoundsFromAssets(int actorKey,const AssetStore&,
