@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
+use independently fingerprinted/executed exact-base routines and stock vtable
+associations. No public/YR/recomp code, dependency or runtime read was added.
+Named terminal effects stay supplied; no production or live-objective adoption.
+
 [Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) join independently
 inspected/executed exact-base typed overrides and stock Tag coordinate virtual.
 No public/YR/recomp source, dependency or runtime read was added. Next stock

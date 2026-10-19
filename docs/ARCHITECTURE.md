@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
+borrow the same actor/pending/target/vector count/type/Owner fields for actual
+stock null-target, availability, permission and mission restore/getter entries.
+Terminal effects remain supplied; waypoint and production adoption stay open.
+
 [Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) bind actual Infantry/
 Building expiration to the existing broadcast and discovery chain. A live Owner
 view bridges logical House handles without mirrors; radio/Mission/Next/Cell fields

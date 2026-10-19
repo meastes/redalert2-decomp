@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Building expiration stock target and pending services — 2026-10-19 UTC
+
+Separate Building expiration now joins actual stock null-target440450/6C9AF0,
+availability450360, permission6C5070, pending594D80/6CD880 and type/disguise/query/
+pending getters on borrowed actor/vector/type/Owner fields. All1,621 original
+sequences/2,571 roots match; all871 prior typed token projections remain exact.
+Read [MISSION_BUILDING_EXPIRATION_SERVICES_1006.md](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md).
+Nonnull target handling is excluded. House power/service/weapon/release and earlier
+named effects/startup remain supplied. Waypoint/production adoption remains open;
+live objectives stay disabled.
+
+Both builds,142 normal/141 sanitizer CTests and1,449 Python tests pass. New1,621/
+prior871 families pass normal/sanitizer/uncached replays.67 prior tracked app/owner/
+runner binaries are unchanged;2 new runners have explicit identities. Prior
+106-tick SDL scope retained by identity; no new GUI acceptance or closed finalizer
+rerun. Fresh originals4.077s; CTest suite1.83s/10.90s, Python31.330s (outer process
+37.716s). No cache added; build/repair/total task-wall costs unavailable. Receipt:
+`private/boot-camp-20261018/building-services-receipt-a2.json`.
+Next join these actual services into typed waypoint recipients, then remaining
+required effects, production recipient/reveal owners, full warm isolation and
+ordinary SDL objective gates. Both games and Boot Camp Objective1 incomplete;
+goal active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Waypoint discovery with typed expiration recipients — 2026-10-19 UTC
 
 Separate complete waypoint/discovery/Tag broadcast now reaches actual Infantry/
