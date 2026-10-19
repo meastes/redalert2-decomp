@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint visibility reaches actual Unit/Building discovery — 2026-10-19 UTC
+
+Separate waypoint chain now joins mixed original coordinate virtuals and actual
+common6C2440/Building448FE0/radio636F10. All96 original sequences match, including
+169 common discovery calls/73 Building roots,3 QueueMission calls and one supplied
+Tag-driven Owner mutation followed by late reads. Read
+[MISSION_WAYPOINT_OBJECTS_1006.md](MISSION_WAYPOINT_OBJECTS_1006.md).
+Tag/activation/notification/redraw/refresh and startup remain supplied. No activation
+entered this joined proof. Production waypoint reveal still records; objectives disabled.
+
+Both full builds,136 normal/135 sanitizer CTests and1,431 Python tests pass.
+New96/prior96 discovery/816 Building/1,034 coordinate cases retain all three replay
+controls, zero misses. App and both owner checks are hash-identical, preserving
+prior106-tick SDL/warm-owner scope; no new GUI acceptance is claimed. Receipt:
+`private/boot-camp-20261018/waypoint-objects-receipt-a1.json`.
+Next actual Tag/Trigger/mission join, production reveal owners/full warm isolation,
+then remaining ordinary objective gates. Both games incomplete; goal active.
+No workers/Windows actions/runtime-read expansion.
+
 ## Waypoint reveal reaches actual Cell discovery — 2026-10-19 UTC
 
 Separate waypoint visibility now reaches actual568520/471660/5D4E40 on shared
