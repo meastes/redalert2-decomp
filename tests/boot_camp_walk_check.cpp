@@ -7,6 +7,7 @@
 #include "render/Renderer.hpp"
 #include "render/MessageFrame.hpp"
 #include "sim/BuildingDiscovery.hpp"
+#include "sim/ScenarioWaypoint.hpp"
 #include <type_traits>
 #include <iostream>
 #include <sstream>
@@ -15,6 +16,11 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static std::uint8_t& waypointDisabled(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHouses_.at(w.visibilityWorld_->state_.currentHouse).disabled188;}
+    static auto& scenario(BootCampWalkWorld& w){return w.visibilityWorld_->scenario_;}
+    static auto& radius(BootCampWalkWorld& w){return w.visibilityWorld_->waypointRules_.range54c;}
+    static auto& heightScale(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHeightScale_;}
+
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
         const auto value=[&]<class T>(const T& v){
@@ -46,6 +52,12 @@ struct BootCampWalkWorldInspection {
         value(m.width);value(m.height);value(m.levelHeight);
         const auto v=w.visibilityWorld_->state();
         value(v.residentCount);value(v.reveals);value(v.revealAreas);value(v.sightAdds);value(v.sightRemovals);value(v.postSightCalls);
+        value(v.waypointReveals);value(v.waypointAreaCalls);
+        const auto& visibility=*w.visibilityWorld_;
+        value(visibility.waypointRules_);value(visibility.waypointHeightScale_);
+        value(visibility.scenario_.data());value(visibility.scenario_.capacity());for(auto byte:visibility.scenario_)value(byte);
+        for(const auto& [id,defined]:visibility.suppliedWaypoints_){value(id);value(defined);}
+        for(const auto& [id,h]:visibility.waypointHouses_){value(id);value(&h);value(h.disabled188);}
         value(v.maskCalls);value(v.mapQueries);value(v.fallbackStores);value(v.redraws);value(v.discoveryParents);value(v.cellNotifications);
         value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
         for(int key:{1019675,1019676})value(w.missionWorld().structureExpirationState(key));
@@ -96,6 +108,9 @@ std::string snapshot(const BootCampWalkWorld& world){
     }
     return out.str()+BootCampWalkWorldInspection::snapshot(world);
 }
+// Standalone mission tests deliberately supply a recording leaf; production
+// Walk binds the actual cloned visibility owner instead. Never copy callbacks.
+void bindInspectionReveal(BootCampMissionWorld& world){world.bindWaypointReveal([](std::int32_t n){if(n!=6)throw std::invalid_argument("Inspection waypoint");return std::uint8_t(1);});}
 // Compare every public mission value; timer records deliberately remain plain
 // recovered structs without ownership-adapter operators in the simulation core.
 bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMissionWorld::State& b){
@@ -129,10 +144,11 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
         const Ini localSource=source,localRules=rules;
         return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame,strings,colors,makeBootCampMessages(assets));
     }(); // Cloning must not depend on constructor-only Ini argument lifetimes.
+    bindInspectionReveal(*live);
     auto resident=live->structureResident(1019675);
     resident.position88={1234,5678,9};resident.next=1019676;resident.width=3;resident.height=2;
     const auto savedResident=live->structureResidentState(1019675);
-    auto initial=live->clone(cloneFrame);
+    auto initial=live->clone(cloneFrame);bindInspectionReveal(*initial);
     require(sameMissionState(initial->state(),live->state()),"Initial mission clone must preserve every public value");
     require(initial->structureResidentState(1019675)==savedResident&&
             initial->structureResident(1019675).identity!=resident.identity,
@@ -161,7 +177,7 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     for(const auto& [id,h]:live->houses())require(!h.discovered13c&&h.buildingType1b4==-1,
             "Clone discovery must not write source Houses");
     require(MessagePresentationInspection::snapshot(live->messages())==liveMessagesBefore,"Cloned objective drawing changed live message owners");
-    auto pending=initial->clone(sourceFrame);
+    auto pending=initial->clone(sourceFrame);bindInspectionReveal(*pending);
     require(pending->messages().pixels().data()!=initial->messages().pixels().data()&&
             std::equal(pending->messages().pixels().begin(),pending->messages().pixels().end(),initial->messages().pixels().begin())&&
             pending->messages().list().head!=initial->messages().list().head&&pending->messages().asset()==initial->messages().asset(),
@@ -189,7 +205,7 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     require(!cleaned->discoverStructure(1019675)&&sameMissionState(cleaned->state(),drained),
             "After-cleanup clone must preserve discovery and avoid duplicate actions");
     // Exercise the second Building and fresh callbacks after destroying source.
-    auto survivor=live->clone(cloneFrame);live.reset();
+    auto survivor=live->clone(cloneFrame);bindInspectionReveal(*survivor);live.reset();
     require(survivor->discoverStructure(1019676),"Clone must survive destruction of source owners");
     survivor->messages().setMilliseconds(256);survivor->messages().draw();
     survivor->drainDeferred();
@@ -203,7 +219,13 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
 void buildingOwnerCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules,
         std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors,const GameAssets& assets){
     int frame=17,cloneFrame=23;
-    const auto make=[&]{return std::make_unique<BootCampMissionWorld>(mission,source,rules,frame,strings,colors,makeBootCampMessages(assets));};
+    const auto make=[&]{auto out=std::make_unique<BootCampMissionWorld>(mission,source,rules,frame,strings,colors,makeBootCampMessages(assets));bindInspectionReveal(*out);return out;};
+    auto missing=std::make_unique<BootCampMissionWorld>(mission,source,rules,frame,strings,colors,makeBootCampMessages(assets));
+    int sourceCalls=0;missing->bindWaypointReveal([&](std::int32_t){++sourceCalls;return std::uint8_t(1);});
+    auto unbound=missing->clone(cloneFrame);bool unboundRefused=false;
+    try{unbound->discoverStructure(1019675);}catch(const std::invalid_argument& e){unboundRefused=std::string(e.what()).find("reveal owner is unbound")!=std::string::npos;}
+    require(unboundRefused&&!sourceCalls&&missing->state().textRequests==0&&unbound->state().textRequests==1,
+            "Mission clones must refuse missing reveal binding after prior actions, never copy source callbacks");
     auto live=make();auto a=live->inspectStructureExpiration(1019675),b=live->inspectStructureExpiration(1019676);
     a.fields.target228=a.tagIdentity;a.fields.pending9C=19;a.actor.queuedA4=7;
     a.fields.byte404=9;a.fields.word310=42;a.fields.link438=a.tagIdentity;
@@ -216,7 +238,7 @@ void buildingOwnerCheck(const MissionDefinition& mission,const Ini& source,const
     // Inactive tails, House index0, and type pointers all require clone remapping.
     a.fields.backing[4][6]=&live->house(0);
     const auto saved=a.fields;const auto residentA=live->structureResidentState(1019675);
-    auto fork=live->clone(cloneFrame);auto c=fork->inspectStructureExpiration(1019675),d=fork->inspectStructureExpiration(1019676);
+    auto fork=live->clone(cloneFrame);bindInspectionReveal(*fork);auto c=fork->inspectStructureExpiration(1019675),d=fork->inspectStructureExpiration(1019676);
     require(c.identity!=a.identity&&c.fields.type418!=a.fields.type418&&c.fields.backing[4][6]==&fork->house(0)&&
             c.fields.backing[0][7]==c.tagIdentity&&c.fields.headFC==d.identity&&c.expiredNext==nullptr,
             "Building clone must remap types, House0, Tag, head and inactive tails");
@@ -250,6 +272,47 @@ void buildingOwnerCheck(const MissionDefinition& mission,const Ini& source,const
     }
     std::cout<<"Typed Building owners: target/pending/Next/radio/tails/warm clone/source destruction/refusals PASS\n";
 }
+void revealOwnerCheck(const GameAssets& assets,const MissionDefinition& mission,const Ini& source,const Ini& rules,const Ini& art){
+    const auto make=[&]{return std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);};
+    auto live=make();const auto before=snapshot(*live);auto fork=live->clone();
+    require(scenarioWaypoint(BootCampWalkWorldInspection::scenario(*fork),6)==TerrainCellPoint{71,95}&&
+            BootCampWalkWorldInspection::radius(*fork)==9&&BootCampWalkWorldInspection::heightScale(*fork)==104&&
+            BootCampWalkWorldInspection::scenario(*fork).data()!=BootCampWalkWorldInspection::scenario(*live).data(),
+            "Waypoint startup must own packed scenario records, radius and separate supplied scale");
+    require(fork->missionWorld().discoverStructure(1019675),"Production action17 must reach actual waypoint owner");
+    const auto v=fork->visibilityWorld().state();const auto m=fork->missionWorld().state();
+    require(v.waypointReveals==1&&v.waypointAreaCalls==2&&v.revealAreas==2&&v.reveals>0&&v.maskCalls==2*v.reveals&&
+            !v.sightAdds&&!v.sightRemovals&&v.discoveredResidents>=2&&m.textRequests==1&&m.revealRequests==1&&
+            m.revealObject==1019675&&m.revealHouse==6&&m.deferred==2&&m.tagInstances==0&&snapshot(*live)==before,
+            "Actual two-pass reveal must nest resident discovery once, retain outer object, and isolate source");
+    require((fork->visibilityWorld().at({71,95}).flags140&2u)&&!(live->visibilityWorld().at({71,95}).flags140&2u),
+            "Production reveal must mutate actual Cell flags in the cloned map");
+    // Diagnostic warm scenario/rule/scale changes must survive cloning; no
+    // original startup or gameplay observation is implied by these inputs.
+    auto& bytes=BootCampWalkWorldInspection::scenario(*fork);const std::uint32_t packed=57u|(89u<<16);
+    for(unsigned i=0;i<4;++i)bytes[0x632+6*4+i]=std::uint8_t(packed>>(i*8));
+    BootCampWalkWorldInspection::radius(*fork)=2;BootCampWalkWorldInspection::heightScale(*fork)=0;
+    auto survivor=fork->clone();fork.reset();survivor->missionWorld().drainDeferred();
+    require(survivor->visibilityWorld().revealWaypoint(6)==1&&survivor->visibilityWorld().state().waypointAreaCalls==4&&
+            survivor->missionWorld().state().textRequests==1&&BootCampWalkWorldInspection::radius(*survivor)==2&&
+            BootCampWalkWorldInspection::heightScale(*survivor)==0&&(survivor->visibilityWorld().at({57,89}).flags140&2u)&&snapshot(*live)==before,
+            "Warm waypoint/mission bindings must survive source destruction without duplicate actions");
+    // Disabled House admission must precede undefined waypoint and every map query.
+    auto disabled=live->clone();BootCampWalkWorldInspection::waypointDisabled(*disabled)=255;
+    const auto d0=disabled->visibilityWorld().state();require(disabled->visibilityWorld().revealWaypoint(-999)==1,"Disabled waypoint must bypass its getter");
+    const auto d1=disabled->visibilityWorld().state();
+    require(d1.waypointReveals==d0.waypointReveals+1&&d1.waypointAreaCalls==d0.waypointAreaCalls&&d1.mapQueries==d0.mapQueries&&
+            d1.reveals==d0.reveals&&disabled->missionWorld().state().textRequests==0&&snapshot(*live)==before,
+            "Disabled entry must not touch map/mission owners");
+    auto disabledClone=disabled->clone();disabled.reset();
+    require(disabledClone->visibilityWorld().revealWaypoint(-999)==1&&BootCampWalkWorldInspection::waypointDisabled(*live)==0,
+            "Warm disabled byte must be cloned independently");
+    auto undefined=live->clone();const auto u0=undefined->visibilityWorld().state();bool refused=false;
+    try{(void)undefined->visibilityWorld().revealWaypoint(701);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&undefined->visibilityWorld().state().mapQueries==u0.mapQueries&&snapshot(*live)==before,
+            "Undefined scenario waypoint must refuse without map access or source mutation");
+    std::cout<<"Production waypoint owners: two passes/shared map/nested discovery/warm clone/disabled/undefined/source destruction PASS\n";
+}
 void finish(BootCampWalkWorld& world,int id){
     int ticks=0;while(world.actor(id).walk.moving34&&ticks++<512)world.step();
     require(!world.actor(id).walk.moving34&&!world.actor(id).target494,"Walk must finish and clear target within bound");
@@ -280,7 +343,7 @@ int main(int argc,char** argv){try{
     const auto colors=readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource);
     auto invalidColors=readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin"));
     {auto bytes=*invalidColors.storage;bytes.back()^=1;bool refused=false;try{(void)readMessageColorData(Data(std::move(bytes)),assets.engineDataSource);}catch(const std::runtime_error&){refused=true;}require(refused,"Changed message-color bytes must refuse");}
-    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);buildingOwnerCheck(mission,source,rules,strings,colors,assets);BootCampWalkWorld world(assets,mission,source,rules,art);
+    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);buildingOwnerCheck(mission,source,rules,strings,colors,assets);revealOwnerCheck(assets,mission,source,rules,art);BootCampWalkWorld world(assets,mission,source,rules,art);
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -299,7 +362,7 @@ int main(int argc,char** argv){try{
 
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
-        BootCampMissionWorld trial(missing,source,rules,frame,strings,colors,makeBootCampMessages(assets));
+        BootCampMissionWorld trial(missing,source,rules,frame,strings,colors,makeBootCampMessages(assets));bindInspectionReveal(trial);
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
@@ -368,10 +431,12 @@ int main(int argc,char** argv){try{
                 buildingHouse.building18d==1&&buildingHouse.building144==1,
                 "Building override must write the same stable House owner after common discovery");
         const auto visibility=trial.visibilityWorld().state();const auto& visibleCell=trial.visibilityWorld().at({70,91});
-        require(visibility.reveals==1&&visibility.maskCalls==2&&visibility.redraws==1&&visibility.discoveryParents==1&&
-                visibility.discoveredResidents==1&&visibility.lastResident==1019675&&visibility.fallbackStores==0&&
-                visibleCell.primary120==254&&visibleCell.secondary121==254&&visibleCell.counter130==-1&&
-                (visibleCell.flags12c&0xffu)==0x18u&&(visibleCell.flags140&0xffu)==2u,
+        std::cout<<"Shared reveal state: roots="<<visibility.waypointReveals<<" areas="<<visibility.revealAreas<<" Cells="<<visibility.reveals<<" masks="<<visibility.maskCalls<<" redraws="<<visibility.redraws<<" discovery="<<visibility.discoveryParents<<" residents="<<visibility.discoveredResidents<<" last="<<visibility.lastResident<<" fallback="<<visibility.fallbackStores<<" primary="<<int(visibleCell.primary120)<<" secondary="<<int(visibleCell.secondary121)<<" counter="<<visibleCell.counter130<<" flags12c="<<visibleCell.flags12c<<" flags140="<<visibleCell.flags140<<'\n';
+        require(visibility.waypointReveals==1&&visibility.waypointAreaCalls==2&&visibility.revealAreas==2&&
+                visibility.reveals==507&&visibility.maskCalls==1014&&visibility.redraws==483&&visibility.discoveryParents==483&&
+                visibility.discoveredResidents==6&&visibility.lastResident==1019675&&visibility.fallbackStores==0&&
+                visibleCell.primary120==255&&visibleCell.secondary121==255&&visibleCell.counter130==-1&&
+                (visibleCell.flags12c&0xffu)==0x18u&&(visibleCell.flags140&0xffu)==3u,
                 "Shared mask/change/discovery state differs");
         const auto queued=trial.missionWorld().state();
         require(queued.textRequests==1&&queued.textPayload==strings->text("MISSION:Objective1")&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
@@ -438,12 +503,12 @@ int main(int argc,char** argv){try{
                 trial.missionWorld().state().textRequests==0,
                 "Unscheduled walking must not change sight state");
         trial.composeSight(sightActor);const auto moved=trial.visibilityWorld().state();
-        require(moved.revealAreas==5&&moved.sightAdds==3&&moved.sightRemovals==2&&
+        require(moved.revealAreas==7&&moved.sightAdds==3&&moved.sightRemovals==2&&
                 trial.visibilityWorld().at({57,89}).counter130==0&&trial.visibilityWorld().at({66,92}).counter130==-1,
                 "Moved sight did not restore old-only and decrement new-only Cells");
         std::cout<<"Shared resident sight: text="<<trial.missionWorld().state().textRequests<<" discoveries="<<moved.discoveredResidents<<" initial="<<post.discoveredResidents<<" last="<<moved.lastResident<<'\n';
-        require(trial.missionWorld().state().textRequests==1&&moved.discoveredResidents==5&&post.discoveredResidents==1&&
-                std::count_if(trial.actors().begin(),trial.actors().end(),[](const auto& item){return item.second.object.mission.current373!=0;})==3,
+        require(trial.missionWorld().state().textRequests==1&&moved.discoveredResidents==7&&moved.waypointReveals==1&&moved.waypointAreaCalls==2&&post.discoveredResidents==1&&
+                std::count_if(trial.actors().begin(),trial.actors().end(),[](const auto& item){return item.second.object.mission.current373!=0;})==5,
                 "Moved Techno sight did not reach actual Objective1 discovery");
     }
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
@@ -590,7 +655,8 @@ int main(int argc,char** argv){try{
         const auto pixels=renderer.pixels;const auto* pixelBacking=renderer.pixels.data();const auto camera=renderer.camera;
         const auto rendering=std::tuple{renderer.terrainRejections,renderer.sceneryPixels,renderer.sceneryShadowPixels,renderer.shadowBuilds,renderer.shadowHits,renderer.voxelBuilds,renderer.voxelHits};
         const auto beforeDrawing=snapshot(trial);(void)trial.composeUpdatePositionPreviewSequence(player,2);
-        require(snapshot(trial)==beforeDrawing&&renderer.pixels==pixels&&renderer.pixels.data()==pixelBacking&&renderer.camera==camera&&
+        const auto warmObjective=near.composeUpdatePositionPreview(player);
+        require(warmObjective.finalMissionTextRequests==1&&snapshot(near)==nearBefore&&snapshot(trial)==beforeDrawing&&renderer.pixels==pixels&&renderer.pixels.data()==pixelBacking&&renderer.camera==camera&&
                 rendering==std::tuple{renderer.terrainRejections,renderer.sceneryPixels,renderer.sceneryShadowPixels,renderer.shadowBuilds,renderer.shadowHits,renderer.voxelBuilds,renderer.voxelHits},
                 "Discarded preview must preserve warm renderer values and backing");
         renderer.drawMap();require(renderer.pixels==pixels,"Warm renderer redraw after preview must retain the baseline output");

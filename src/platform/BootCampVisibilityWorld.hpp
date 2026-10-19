@@ -10,6 +10,7 @@
 #include "sim/PostSightRefresh.hpp"
 #include "sim/TechnoSight.hpp"
 #include "sim/VisibilityStartup.hpp"
+#include "sim/MissionWaypointReveal.hpp"
 #include <map>
 
 namespace ra2 {
@@ -17,9 +18,11 @@ namespace ra2 {
 // It composes recovered mask/change/discovery kernels. Initial visibility bytes,
 // redraw/refresh effects and invocation scheduling remain explicit adapters.
 class BootCampVisibilityWorld {
+    friend struct BootCampWalkWorldInspection;
 public:
     struct State {
         std::size_t residentCount=0,reveals=0,revealAreas=0,sightAdds=0,sightRemovals=0,postSightCalls=0;
+        std::size_t waypointReveals=0,waypointAreaCalls=0;
         std::size_t maskCalls=0,mapQueries=0,fallbackStores=0;
         std::size_t redraws=0,discoveryParents=0,cellNotifications=0,discoveredResidents=0,refreshes=0;
         int lastCell=-1,lastResident=-1,currentHouse=-1;
@@ -37,11 +40,21 @@ private:
     std::map<int,RevealAreaHouse> houses_;
     BootCampMissionWorld& mission_;
     State state_;
+    std::function<double(double)> squareRoot_;
+    // Authored scenario/rules startup, distinct from the reveal-area divisor.
+    std::vector<std::uint8_t> scenario_;
+    std::map<int,bool> suppliedWaypoints_;
+    std::map<int,MissionWaypointRevealHouse> waypointHouses_;
+    MissionWaypointRevealRules waypointRules_;
+    std::int32_t waypointHeightScale_=104;
+    RevealAreaWorld revealWorld();
+    void applyRevealArea(const TechnoSightRequest&,bool sight,std::uint32_t refreshRules);
+
     int mapOrigin_=0,mapExtent_=0,heightDivisor_=0;
     int visibilityHeightDivisor_=104; // Separate verified5440D0 stock value, not a global alias.
     std::uint8_t revealByHeight_=0,allyReveal_=0;
     BootCampVisibilityWorld(const BootCampVisibilityWorld&,MutableUnitMap&,BootCampMissionWorld&,
-        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>);
+        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>,std::function<double(double)>);
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
@@ -49,14 +62,15 @@ public:
     BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
         MutableUnitMap&,BootCampMissionWorld&,VisibilityData,
         std::size_t residentCount,std::function<CellClosestResidentServices(int)>,
-        std::function<bool(int,int)> discoveredBy);
+        std::function<bool(int,int)> discoveredBy,std::function<double(double)> squareRoot);
     BootCampVisibilityWorld(const BootCampVisibilityWorld&)=delete;
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
     // Value snapshot with fresh borrowed terrain flags and resident callbacks.
     std::unique_ptr<BootCampVisibilityWorld> clone(MutableUnitMap&,BootCampMissionWorld&,
-        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>) const;
+        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>,std::function<double(double)>) const;
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
+    std::uint8_t revealWaypoint(std::int32_t);
     void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);
     void refreshPostSight(Coord,std::int32_t innerRadius,std::int32_t outerRadius,std::uint32_t disabled);
     const void* house(int identity)const;

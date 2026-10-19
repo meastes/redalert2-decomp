@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Production waypoint reveal and nested discovery — 2026-10-19 UTC
+
+Production action17 now reaches actual packed waypoint getter, two complete
+reveal-area passes, shared Cell visibility/masks and actual resident discovery.
+Nested Building/Infantry discovery preserves the outer action context; clones
+rebind to independent scenario/rules/House/map owners. Missing reveal bindings
+refuse instead of returning recording success. Read
+[BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md).
+Startup/terminal effects remain supplied or refused. Live objectives disabled;
+Team spawning/alliance mutation/audio/scheduling/UI still precede Objective1.
+
+Both full builds,143 normal/142 sanitizer CTests,1,452 Python tests and both
+private-data owner checks pass, including final native-only warm-renderer
+objective-preview strengthening. All9 guarded original-result replays pass;
+68 prior research runners unchanged, app/2 owner identities rebuilt. Actual SDL
+106-tick walking regression and arrival inspection pass. No original whole-chain,
+ordinary objective or whole-frame claim. Receipt:
+`private/boot-camp-20261018/production-reveal-receipt-a2.json`.
+Next actual House lookup/MakeAlly children on shared owners, then remaining Team/
+audio/production/full warm/ordinary SDL objective gates. Both games incomplete;
+goal active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Production Boot Camp Building expiration owners — 2026-10-19 UTC
 
 Both production objective Buildings now use actual Radio/Techno/Building Tag
