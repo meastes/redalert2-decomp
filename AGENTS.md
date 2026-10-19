@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/FRAME_TERRAIN_DEPTH_1006.md`. The entered4754B0/52C230 profile
+  clears depth diamonds, not terrain colors.317 original roots compare82,870
+  ordered stores with actual stock plane/cache children. Actual queued GI Cells
+  now reach900 stores on existing Renderer planes through the explicit6A33F0
+  seam. First template/converter/cache/startup and unused scratch remain supplied/
+  excluded. Complete entered6A45A0, frame/sight/arrival/Objective1 scheduling and
+  lesson effects remain open. Do not enable isolated queue resets or scheduling.
+
+
 - Read `docs/BUILDING_ORDINARY_DRAW_1006.md`. Complete43A5E0 plus actual
   packed-Cell/planar/height/FTOL children match932 original cases. Existing owners
   compose static/visibility/ordinary parents with the separately recovered frame/

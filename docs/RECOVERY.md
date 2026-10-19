@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Queued Cell terrain depth](FRAME_TERRAIN_DEPTH_1006.md) now binds the entered
+4754B0 ->52C230 depth-only profile to the existing Renderer planes and actual
+Boot Camp Cells.317 original roots compare82,870 ordered depth-word stores,
+stock depth/alpha address helpers and retained-cache lifetime. Actual queued GI
+integration requires900 stores, changed depth and unchanged color/alpha/queues.
+First template/converter/cache/startup associations and unused scratch state
+remain supplied/excluded. Remaining entered6A45A0, frame/sight/arrival/Objective1
+scheduling and lesson effects remain open; no queue reset or production wiring.
+
+
 [Frame depth refresh](FRAME_DEPTH_REFRESH_1006.md) now recovers complete7761C0
 including its late block, actual stock surface children, single-wrap arithmetic
 and omitted short-span tail.607 original sequences compare ordered stores and

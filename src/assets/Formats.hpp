@@ -32,6 +32,7 @@ struct TileImage {
     int width=0,height=0,x=0,y=0;
     std::uint8_t terrain=0,ramp=0;
     Bytes pixels,depth,coverage,basePixels,baseDepth,extraPixels,extraDepth;
+    std::uint32_t flags=0; // Resident subtile flags at +24hex, retained from input.
 };
 std::vector<TileImage> readTmp(const Data& data);
 struct MapCell { int x=0,y=0; std::uint32_t tile=0; std::uint8_t sub=0,z=0; };

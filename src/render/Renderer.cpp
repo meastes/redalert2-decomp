@@ -2,6 +2,7 @@
 #include "render/Renderer.hpp"
 #include "render/FrameRegionPreparation.hpp"
 #include "render/FrameDepthRefresh.hpp"
+#include "render/TerrainDepthPass.hpp"
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
@@ -160,6 +161,41 @@ void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::funct
         std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
         const std::function<bool()>& present,const std::function<void(int,PixelPoint,const PixelRect&)>& terrain){
     prepareFrameRegions(cells,center,full,dx,dy,clip,[this](const PixelRect& r){refreshFrameDepth(r);},present,terrain);
+}
+void Renderer::refreshCellTerrainDepth(int identity,TerrainCellPoint point,std::int8_t level,
+        PixelPoint screen,const PixelRect& clip,const FillStoreTrace& stores){
+    if(identity<0||std::size_t(identity)>=assets_.map.cells.size())
+        throw std::invalid_argument("Terrain depth Cell owner unbound");
+    const auto& cell=assets_.map.cells.at(std::size_t(identity));
+    if(cell.x!=point.x||cell.y!=point.y||std::int8_t(cell.z)!=level)
+        throw std::invalid_argument("Terrain depth Cell association differs");
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=depth_.size()||
+        colors_.size()!=depth_.size()||alpha_.size()!=depth_.size()||depth_.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Terrain depth planes not prepared");
+    const auto image=assets_.tiles.find(0);
+    if(image==assets_.tiles.end()||image->second.empty()||image->second.front().basePixels.empty()||!(image->second.front().flags&2))
+        throw std::invalid_argument("Terrain depth first resident template unbound");
+    const auto& light=mapLights_.at(std::size_t(identity));
+    const auto brightness=std::bit_cast<std::int16_t>(std::uint16_t(light.terrain));
+    (void)brightness; // Forwarded signed Cell10C; this profile's stores ignore shade/depth base.
+    const auto& palettes=terrainPalettes(light.tint);
+    if(palettes.empty()||terrainDepthReferences_==0)throw std::invalid_argument("Terrain retained converter association unbound");
+    const std::uint32_t offset=0,begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
+    const std::int32_t bpp=2;
+    const auto surface=[&](int i){return SurfacePixelView{renderWidth_,i==0?terrainColorLock_:i==1?frameDepthLock_:terrainAlphaLock_,
+        bpp,buffer,{},i==0?std::span<std::uint16_t>(colors_):i==1?std::span<std::uint16_t>(depth_):std::span<std::uint16_t>(alpha_),true};};
+    FrameDepthView depth{offset,begin,end,extent,renderWidth_,{{},depth_}},alpha{offset,begin,end,extent,renderWidth_,{{},alpha_}};
+    TerrainDepthServices s;
+    s.acquire41e3e0=[&]{retainTerrainDepthAlpha(terrainDepthReferences_);};
+    s.release41e510=[&]{releaseTerrainDepthAlpha(terrainDepthReferences_);};
+    s.bytes70=[&]{return bpp;};s.header9c=[&]{return !image->second.front().basePixels.empty();};
+    s.pitch74=[&]{return surfacePixelPitch(surface(0));};s.lock5c=[&](int x,int y){return lockSurfacePixels(surface(0),x,y);};
+    s.unlock60=[&]{unlockSurfacePixels(surface(0));};
+    const auto address=[&](int i,PixelPoint p){FrameDepthServices s;
+        s.lock5c=[&](int x,int y){return lockSurfacePixels(surface(i),x,y);};s.unlock60=[&]{unlockSurfacePixels(surface(i));};
+        return framePlaneAddress(i==1?depth:alpha,p,s);};
+    s.depth776340=[&](PixelPoint p){return address(1,p);};s.alpha411230=[&](PixelPoint p){return address(2,p);};
+    drawTerrainDepth(depth,screen,clip,0,image->second.front().flags,true,s,stores);
 }
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{
