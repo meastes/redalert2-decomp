@@ -35,13 +35,8 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
     fallback_.point={map.fallback.input.position.x,map.fallback.input.position.y};fallback_.level11b=std::int8_t(map.fallback.input.level);fallback_.identity=-1;
     for(const auto& [id,name]:mission.houses){
         if(id<0||id>=32)throw std::invalid_argument("Boot Camp visibility House outside supplied association");
-        std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
-        while(std::getline(names,token,',')){
-            const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
-            token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
-            for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
-        }
-        houses_.emplace(id,RevealAreaHouse{id,id,allies});
+        if(mission_.house(id).indexAlliance.identity!=id)
+            throw std::invalid_argument("Boot Camp visibility House association differs");
         if(lower(name)==lower(mission.player)){if(state_.currentHouse!=-1)throw std::invalid_argument("Repeated Boot Camp player House");state_.currentHouse=id;}
     }
     if(state_.currentHouse==-1)throw std::invalid_argument("Missing Boot Camp player House");
@@ -57,14 +52,14 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
         const auto word=std::uint32_t(packed%1000)|(std::uint32_t(packed/1000)<<16);
         for(unsigned i=0;i<4;++i)scenario_[0x632+std::size_t(index)*4+i]=std::uint8_t(word>>(i*8));
     }
-    for(const auto& [id,h]:houses_)waypointHouses_.emplace(id,MissionWaypointRevealHouse{});
+    for(const auto& [id,h]:mission_.houses())waypointHouses_.emplace(id,MissionWaypointRevealHouse{});
     state_.residentCount=residentCount;state_.fallbackPoint=fallback_.point;
 }
 BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& from,MutableUnitMap& map,
         BootCampMissionWorld& mission,std::function<CellClosestResidentServices(int)> residents,
         std::function<bool(int,int)> discovered,std::function<double(double)> squareRoot):map_(map),startup_(from.startup_),data_(from.data_),
         table_(from.table_.size(),nullptr),fallback_(map.fallback.input.flags),residents_(std::move(residents)),
-        discoveredBy_(std::move(discovered)),houses_(from.houses_),mission_(mission),state_(from.state_),
+        discoveredBy_(std::move(discovered)),mission_(mission),state_(from.state_),
         mapOrigin_(from.mapOrigin_),mapExtent_(from.mapExtent_),heightDivisor_(from.heightDivisor_),
         visibilityHeightDivisor_(from.visibilityHeightDivisor_),revealByHeight_(from.revealByHeight_),allyReveal_(from.allyReveal_){
     squareRoot_=std::move(squareRoot);
@@ -139,7 +134,7 @@ bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint3
     return change(point,house,0,refreshRules);
 }
 const void* BootCampVisibilityWorld::house(int identity)const{
-    const auto found=houses_.find(identity);if(found==houses_.end())throw std::invalid_argument("Foreign Boot Camp visibility House");return &found->second;
+    const auto found=mission_.houses().find(identity);if(found==mission_.houses().end())throw std::invalid_argument("Foreign Boot Camp visibility House");return &found->second.indexAlliance;
 }
 RevealAreaWorld BootCampVisibilityWorld::revealWorld(){
     RevealAreaWorld world{mapOrigin_,mapExtent_,table_,table_,&fallback_};
@@ -167,15 +162,15 @@ std::uint8_t BootCampVisibilityWorld::revealWaypoint(std::int32_t index){
 }
 void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,bool sight,std::uint32_t refreshRules){
     const auto* requested=static_cast<const RevealAreaHouse*>(request.house);
-    const auto current=houses_.find(state_.currentHouse);
+    const auto current=mission_.houses().find(state_.currentHouse);
     // Validate by address before dereferencing. A House from another world (even
     // with the same logical identity) must never reach this world's Cells.
-    bool owned=false;for(const auto& [id,h]:houses_)if(requested==&h){owned=true;break;}
-    if(current==houses_.end()||!owned)
+    bool owned=false;for(const auto& [id,h]:mission_.houses())if(requested==&h.indexAlliance){owned=true;break;}
+    if(current==mission_.houses().end()||!owned)
         throw std::invalid_argument("Boot Camp sight composition requires an owned House");
     const auto world=revealWorld();
     RevealAreaTables tables{startup_.radiusCounts,startup_.offsets,startup_.heightOffsets};
-    RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second)};
+    RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second.indexAlliance)};
     RevealAreaServices services;
     services.housePredicate=[](const RevealAreaHouse& a,const RevealAreaHouse& b){
         return unitOwnerAlliedToCurrent(true,&a==&b,a.countryIndex,b.countryIndex,a.allianceMask);

@@ -38,8 +38,23 @@ struct AdmissionMotionView {
     const std::uint8_t& eligibility5a0;
     const int& queueHead;const int& track;const int& index;const std::uint8_t& shortTrack;
 };
+struct AdmissionHouseView {const int& index;const std::uint32_t& allies;};
+// Non-owning logical House lookup. The callbacks only borrow fields; they may
+// not query gameplay or synchronize copies. Owners outlive every binding.
+class AdmissionHouses {
+    std::function<AdmissionHouseView(int)> at_;
+    std::function<bool(int)> contains_;
+public:
+    AdmissionHouses(const std::map<int,MovementGateHouse>& owners)
+        :at_([&owners](int id){const auto& h=owners.at(id);return AdmissionHouseView{h.index,h.allies};}),
+         contains_([&owners](int id){return owners.contains(id);}){}
+    AdmissionHouses(std::function<AdmissionHouseView(int)> at,std::function<bool(int)> contains)
+        :at_(std::move(at)),contains_(std::move(contains)){}
+    AdmissionHouseView at(int id)const {if(!at_)throw std::invalid_argument("Missing borrowed House lookup");return at_(id);}
+    bool contains(int id)const {if(!contains_)throw std::invalid_argument("Missing borrowed House membership");return contains_(id);}
+};
 struct BorrowedMovementGateWorld {
-    const std::map<int,MovementGateHouse>& houses;
+    AdmissionHouses houses;
     std::map<int,AdmissionGateObjectView> objects;
     std::map<int,AdmissionGateCellView> cells;
     std::span<const int> slots;

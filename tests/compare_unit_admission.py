@@ -7,7 +7,7 @@ from compare_original import PATCHED_EXPECTED,write_report
 from presentation_evidence import ROOT,private_path,hash_file,validate_receipt,check_replay_destination
 from verify_unit_admission import verify
 SOURCES=('src/sim/UnitAdmission.hpp','src/sim/UnitAdmission.cpp','src/sim/MovingUnitAdmission.hpp','src/sim/MovingUnitAdmission.cpp','src/sim/MovementGate.hpp','src/sim/MovementGate.cpp',
- 'src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp','src/sim/TerrainOccupation.hpp','src/sim/Drive.hpp',
+ 'src/sim/HouseIndexAlliance.hpp','src/sim/UnitDiscovery.hpp','src/sim/UnitDiscovery.cpp','src/sim/TerrainOccupation.hpp','src/sim/Drive.hpp',
  'src/sim/Facing.hpp','src/sim/Targeting.hpp','src/sim/Targeting.cpp','src/sim/OriginalMath.hpp',
  'tests/unit_admission_vectors.cpp','tests/original_unit_admission.py',
  'tests/compare_unit_admission.py','tools/verify_unit_admission.py','tests/test_unit_admission_evidence.py',

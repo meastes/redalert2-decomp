@@ -12,7 +12,9 @@ void event(char k,int a=0,int b=0,int c=0){std::cout<<k<<' '<<a<<' '<<b<<' '<<c<
 int number(std::istream& in,int lo,int hi){int n=0;in>>n;if(!in||n<lo||n>hi)throw std::invalid_argument("Invalid admission input");return n;}
 std::uint32_t bits(std::istream& in){std::uint64_t n=0;in>>n;if(!in||n>0xffffffff)throw std::invalid_argument("Invalid admission bits");return std::uint32_t(n);}
 BorrowedUnitAdmissionWorld bindWorld(UnitAdmissionWorld& w){
-    BorrowedMovementGateWorld gates{w.gates.houses,{},{},w.gates.slots,w.gates.fallbackCell,w.gates.tick,w.gates.setPadding,w.gates.commencePadding};
+    AdmissionHouses houses{[&w](int id){const auto& h=w.gates.houses.at(id);return AdmissionHouseView{h.index,h.allies};},
+        [&w](int id){return w.gates.houses.contains(id);}};
+    BorrowedMovementGateWorld gates{houses,{},{},w.gates.slots,w.gates.fallbackCell,w.gates.tick,w.gates.setPadding,w.gates.commencePadding};
     for(auto& [id,g]:w.gates.objects)gates.objects.emplace(id,AdmissionGateObjectView{g.kind,g.next,g.owner,g.gate,g.animation18,g.animation19,g.mission,g.statusA8,g.lastAC,g.timerStart,g.timerPadding,g.timerRemaining});
     std::map<int,AdmissionCellView> cells;
     for(auto& [id,c]:w.cells){auto& g=w.gates.cells.at(id);

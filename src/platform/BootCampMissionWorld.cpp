@@ -17,6 +17,7 @@
 #include <charconv>
 #include <map>
 #include <span>
+#include <sstream>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
@@ -355,6 +356,14 @@ struct BootCampMissionWorld::Impl {
         for(const auto& [id,name]:mission.houses) {
             auto& h=discovery.houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
+            if(id<0||id>=32)throw std::invalid_argument("Boot Camp House index outside supplied association");
+            std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
+            while(std::getline(names,token,',')){
+                const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
+                token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
+                for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
+            }
+            h.indexAlliance={id,id,allies};
         }
         discovery.currentHouse=houseIndex(mission,mission.player);
         // Supplied AC0148/ABFE28 startup association: packed empty Cell, not force.

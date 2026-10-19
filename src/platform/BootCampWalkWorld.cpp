@@ -66,13 +66,6 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         speeds_[l*9+8]=prepared_->land[l].buildable;}
     for(const auto& [id,name]:mission.houses){
         if(id<0||id>=32)throw std::invalid_argument("Boot Camp House index outside supplied association");
-        std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
-        while(std::getline(names,token,',')){
-            const auto first=token.find_first_not_of(" \t\r\n");if(first==std::string::npos)continue;
-            token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
-            for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
-        }
-        houses_.emplace(id,MovementGateHouse{id,allies});
         houseInputs_[id]={1};
     }
     std::map<int,std::pair<int,int>> structureSizes;
@@ -121,8 +114,11 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
 void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource){
     std::map<int,InfantryWalkBinding> bindings;
     for(auto& [id,a]:actors_){const int owner=a.object.mission.owner;auto& h=houseInputs_.at(owner);auto& discoveryHouse=missionWorld_->house(owner);
-        bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
-    walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses_,registry_,globals_,subcells_,random_,numbers_,speeds_);
+        bindings.emplace(id,InfantryWalkBinding{a,type_,missionWorld_->house(owner).indexAlliance.countryIndex,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
+    AdmissionHouses houses{[this](int id){const auto& h=missionWorld_->house(id).indexAlliance;
+            return AdmissionHouseView{h.countryIndex,h.allianceMask};},
+        [this](int id){return missionWorld_->houses().contains(id);}};
+    walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses,registry_,globals_,subcells_,random_,numbers_,speeds_);
     missionWorld_->bindResidentIdentities([this](int id)->const void*{return &actors_.at(id);},[this](const void* p){for(const auto& [id,a]:actors_)if(p==&a)return id;throw std::invalid_argument("Foreign Walk resident pointer");});
     auto& membership=walking_->membership();auto& m=membership.world();
     // Supplied anchor-Cell placement of the two objective structures. The
@@ -193,7 +189,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     out->map_=map_->clone();out->missionWorld_=missionWorld_->clone(out->globals_.tick);
     out->prepared_=prepared_; // Immutable terrain/type backing, never a mutable Cell owner.
     out->cells_=cells_;out->actors_=actors_;out->sight_=sight_;out->positions_=positions_;
-    out->houses_=houses_;out->houseInputs_=houseInputs_;out->registry_=registry_;
+    out->houseInputs_=houseInputs_;out->registry_=registry_;
     out->type_=type_;out->speeds_=speeds_;out->subcells_=subcells_;
     out->foundation_=foundation_;out->globals_=globals_;out->random_=random_;
     out->residentSearch_=residentSearch_;out->blocked_=blocked_;out->definitions_=definitions_;

@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/CellVisibilityState.hpp"
+#include "sim/HouseIndexAlliance.hpp"
 #include <cstdint>
 #include <functional>
 #include <span>
 
 namespace ra2 {
 using RevealAreaCell=CellVisibilityState;
-struct RevealAreaHouse {
-    int identity=0,countryIndex=0;
-    std::uint32_t allianceMask=0;
-};
+using RevealAreaHouse=HouseIndexAlliance;
 struct RevealAreaWorld {
     int mapOriginF0=0,mapExtentF4=0;
     std::span<RevealAreaCell* const> primaryCells,secondaryCells;

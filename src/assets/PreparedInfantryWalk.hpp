@@ -30,6 +30,7 @@ struct InfantryKind6Search {
 // It owns associations/services only; named effects and route finding remain
 // supplied. All backing storage must remain stable for this binding's lifetime.
 class PreparedInfantryWalk {
+    friend struct BootCampWalkWorldInspection; // Borrowed identity regression checks only.
     MutableUnitMap& map_;
     std::span<InfantryMembershipCell> cells_;
     std::map<int,InfantryWalkBinding> actors_;
@@ -88,7 +89,7 @@ public:
     std::function<int(const void*)> targetIdentity;
     PreparedInfantryWalk(MutableUnitMap& map,std::span<InfantryMembershipCell> cells,
         std::map<int,InfantryWalkBinding> actors,UnitFoundationState& foundation,
-        const std::map<int,MovementGateHouse>& houses,
+        AdmissionHouses houses,
         const std::vector<std::optional<UnitAdmissionRegistry>>& registry,
         InfantryWalkGlobals& globals,const InfantrySubcellData& subcells,OriginalRandomState& random,
         const WalkMovementNumerics& numbers,const std::array<std::uint32_t,108>& speeds)
