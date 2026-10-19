@@ -17,8 +17,11 @@ void store(DirtyRegionQueue& q,int i,DirtyRegion value,const RedrawTrace& trace)
     for(int n=0;n<5;++n)event(trace,'s',words[n],i,n);
 }
 }
+void requestMapRedrawZero(std::uint8_t* tactical,const RedrawTrace& trace){
+    if(tactical){*tactical=1;event(trace,'t',1);}
+}
 void requestMapRedraw(RedrawState& state,int mode,const RedrawTrace& trace){
-    if(state.tacticalPresent){state.tactical=1;event(trace,'t',1);}
+    requestMapRedrawZero(state.tacticalPresent?&state.tactical:nullptr,trace);
     if(mode){
         if(state.mapMode!=2){state.mapMode=mode;event(trace,'m',mode);}
         state.counter=std::uint8_t(state.counter+1);event(trace,'c',state.counter);

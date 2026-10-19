@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[GI Mark redraw](BOOT_CAMP_MARK_REDRAW_1006.md) now uses complete4E09A0 argument0
+on the actual existing Tactical+D7D owner shared with Cell redraw. Current normal/
+sanitizer profiles reuse17,272 redraw and879 membership sequences with zero
+misses. Live order/raw gate/repeat/clone checks pass; separate original proofs
+retain their scopes. Animation no-op now refuses; tested supplied-zero gates
+do not enter it. Frame clearing/consumption and live sight/objectives remain open.
+
 [GI crossing dirty](CELL_DIRTY_EFFECT_1006.md) now uses the recovered47BB30
 gates on actual mutable Cell/resident owners during ordinary Walk crossings.
 Both profiles reuse64 original child answers with zero misses; actual owner,

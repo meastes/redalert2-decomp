@@ -12,6 +12,9 @@ struct RedrawState {
 };
 struct RedrawEvent {char kind;int index,field,value;};
 using RedrawTrace=std::function<void(RedrawEvent)>;
+// Complete4E09A0 argument-zero path, borrowing the existing Tactical+D7D.
+// A null Tactical pointer causes no write. No map mode/counter is read here.
+void requestMapRedrawZero(std::uint8_t* tactical,const RedrawTrace& trace={});
 void requestMapRedraw(RedrawState&,int mode,const RedrawTrace& trace={});
 void requestObjectRedraw(std::uint8_t& needsRedraw,RedrawState&,const RedrawTrace& trace={});
 

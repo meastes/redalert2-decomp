@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[GI Mark redraw](BOOT_CAMP_MARK_REDRAW_1006.md) now borrows the existing
+Cell redraw queue's Tactical+D7D for complete4E09A0 argument0. Startup visibility
+remains supplied; no duplicated owner or frame-clear policy. Both profiles reuse
+18,151 separate-scope original redraw/membership cases. Actual owner/cloning and
+SDL checks pass; animation refuses if entered. Current zero-gate walking does not
+need that unrecovered effect. Viewport/queue consumption, sight/arrival and
+ordinary Objective1 remain incomplete.
+
 [GI crossing dirty](CELL_DIRTY_EFFECT_1006.md) now binds the existing47BB30
 early-return kernel to actual Cell attributes/primary residents in production
 Walk crossings and discarded arrival previews. Eight-direction live-owner,

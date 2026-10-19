@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## GI Mark redraw shares actual Tactical state — 2026-10-19
+
+Read [BOOT_CAMP_MARK_REDRAW_1006.md](BOOT_CAMP_MARK_REDRAW_1006.md). GI Mark now
+uses recovered4E09A0 argument0 on the existing Cell redraw queue's Tactical+D7D.
+Visibility construction precedes startup Mark while startup visibility remains
+supplied. No duplicate redraw owner or invented frame-clear policy. Animation
+4DC now explicitly refuses; current supplied-zero gates remain unentered in
+ordinary walking/Stop/repeat journeys. Forced Stop/reset preserves its preceding
+5CC clear before refusal. Original504740/animation recovery remains open, but is
+not a dependency of the tested zero-gate path.
+
+Both profiles reuse17,272 redraw +285 Infantry +594 Unit membership sequences,
+18,151 hits/zero misses each. Original and current native identities remain
+separate through the existing adapter's new `--family redraw`; no unchanged
+original regeneration. Actual startup/order/raw gate/repeat/clone/source-
+destruction owner checks and SDL256tick movement pass. Regression results,
+costs/hashes/logs/limitations: `private/gi-mark-redraw-receipt-a1.json`.
+
+Next actual viewport/queue consumers and remaining entered movement/sight/
+mission effects before ordinary SDL Objective1. Arrival/sight remain off;
+no whole-game, whole-frame or independent acceptance claim. No workers,
+runtime-read expansion or Windows/system actions. Only Apple Silicon macOS is
+tested. Base RA2 and YR remain incomplete; goal active.
+
 ## Live GI Cell-crossing dirty callback — 2026-10-19
 
 Read [CELL_DIRTY_EFFECT_1006.md](CELL_DIRTY_EFFECT_1006.md). Ordinary GI crossings
