@@ -1,5 +1,38 @@
 # Handoff — original Boot Camp recovery
 
+## Shared Techno sprite parent on Building owners — 2026-10-19
+
+Read [TECHNO_SPRITE_DRAW_1006.md](TECHNO_SPRITE_DRAW_1006.md).
+Complete6D1510(1,979B/602 instructions/both mode tables) now composes beneath
+ordinary43A5E0 on the actual Structure/Type/SHP owners.832 original sequences
+join actual Building brightness4521B0, byte204/205/170 predicates, Type80->84/418
+and height/FTOL children. Preserve saved shadow/converter, signed metadata,
+unsigned frame check, inclusive dirty union, local point/shared clip and late
+shadow frame/height/flag reads. Building brightness has its own signed1500 rule;
+it is not the existing Unit effect. No duplicate actor/image cache or runtime
+executable read. Foundation48 reuses444080; changed supplied Type association
+refuses. Actual Building null C8/CC branch refuses instead of fabricated owners.
+
+Normal/sanitizer each reuse832 new +1,004 unchanged answers:1,836 hits/zero
+misses, always current native.214/213 CTests,16 Python guards, actual owner
+composition through main/shadow requests and SDL256ticks pass. Both horizontal
+GI captures inspected and byte-identical to the prior captures. Clone/source
+lifetime, signed ambient/liveD8 and missing/competing-service checks pass.
+Generation1.206s; final native build39.09s, owners8.74s/77.45s, SDL7.93s.
+Receipt: `private/techno-sprite-receipt-a1.json`; earlier784 supplied-brightness
+answers/failures retain their scope. Concurrent costs are nonadditive; unavailable
+measurements are explicit. Local validation is not independent acceptance.
+
+Next inspect/recover the entered49EEA0 Building profile on these same owners:
+6E00/6E01 (extra2000) and auxiliary gradient0 cannot simply use/mask the existing
+4E00/4E01 scenery API. Final pixels, mode/converter/House/timer/status/Cell children,
+partner/timer, animation454/special43ABD0 and remaining frame consumption stay
+open. Startup and foundation associations remain supplied. No production frame,
+sight, arrival or Objective1 schedule was enabled. No workers, new runtime read,
+Windows/system/Xcode/DRM action or public dependency. Only Apple Silicon macOS
+tested; both games incomplete. Commands and evidence boundaries in the note.
+
+
 ## Actual Building Cell ambient — 2026-10-19
 
 Read [BUILDING_CELL_LIGHT_1006.md](BUILDING_CELL_LIGHT_1006.md).

@@ -750,6 +750,34 @@ void BootCampMissionWorld::drawStructureOrdinaryFromAssets(int key,PixelPoint& p
     };
     drawStructureOrdinary(key,point,clip,threshold,alternate,children);
 }
+void BootCampMissionWorld::drawStructureSprite(int key,const BuildingSpriteRequest& request,TechnoSpriteServices s){
+    if(s.kind2c||s.building1386||s.typeB48||s.coordinates48||s.height1b8||s.predicate1bc||s.predicate1c0||
+            s.predicateC0||s.brightness3f8||s.image||s.objectC8||s.houseCC||s.objectKind2c)
+        throw std::invalid_argument("Building sprite competing owner service");
+    auto& a=*impl_->structures.at(key);const auto* foundationType=a.expiration.state.type418;
+    s.kind2c=[]{return 6;};
+    s.building1386=[&]{return impl_->buildingType(a.expiration.state.type418).ordinaryDraw.flag1386;};
+    s.typeB48=[&]{return impl_->buildingType(a.expiration.state.type418).ordinaryDraw.flagB48;};
+    s.coordinates48=[&]{
+        const auto foundation=[&]{if(a.expiration.state.type418!=foundationType)
+            throw std::invalid_argument("Building sprite foundation Type association changed");};
+        return buildingCoordinates({[&](std::uint8_t extra){foundation();if(extra)throw std::invalid_argument("Building sprite extra foundation unsupported");return a.resident.height;},
+            [&]{foundation();return a.resident.width;},[&]{return a.resident.position88;}});
+    };
+    s.height1b8=[&]{return a.resident.position88.z;};
+    s.predicate1bc=[&]{return a.sight.sprite204;};s.predicate1c0=[&]{return a.sight.sprite205;};
+    s.predicateC0=[&]{return missionTargetDisguisedC0(a.expiration.state.byte170);};
+    s.brightness3f8=[&](std::int32_t light){return buildingSpriteBrightness(a.sight.spriteD8,light);};
+    s.image=[&](const void* image){
+        for(const auto& [name,type]:impl_->buildingTypes)
+            for(const auto& backing:type->imageBacking)if(backing.get()==image)return shpBoundsView(*backing);
+        throw std::invalid_argument("Unowned Building sprite image");
+    };
+    // Actual Building C8/CC return null. The parent's entered null-object RTTI
+    // path has no supported owner; do not substitute a fabricated Object/House.
+    s.objectC8=[](std::int32_t)->const void*{throw std::invalid_argument("Building sprite owner-predicate false path unsupported");};
+    drawTechnoSprite({a.sight.sprite1bc,a.sight.sprite5bb,a.sight.sprite37c},request,s);
+}
 PixelRect BootCampMissionWorld::structureTypeImageBoundsFromAssets(int key,const AssetStore& assets,
         const std::int32_t& theater,double rulesTiming){
     const auto* identity=impl_->structures.at(key)->expiration.state.type418;

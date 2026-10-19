@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Shared Techno sprites](TECHNO_SPRITE_DRAW_1006.md) recover complete6D1510 with
+actual Building brightness/byte predicates/Type getter and height/FTOL children
+against832 original sequences. Explicit static/visibility/ordinary composition
+now emits main/shadow requests from existing Structure/Type/SHP owners; final
+49EEA0 pixels and other named children remain supplied/open.214/213 CTests,
+actual owners and SDL pass; frame/sight/arrival/Objective1 remain unscheduled.
+Building flags6E00/6E01 and auxiliary gradient0 require an independently verified
+extension of the bounded scenery wrapper before pixel adoption.
+
+
 [Building Cell ambient](BUILDING_CELL_LIGHT_1006.md) joins actual548070 beneath
 complete43A5E0 on the shared Boot Camp table/fallback and existing Renderer light
 records.1,004 original sequences preserve aliases, fallback stores and signed10A.
