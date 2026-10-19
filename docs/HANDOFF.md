@@ -1,5 +1,38 @@
 # Handoff — original Boot Camp recovery
 
+## Actual Building image selection — 2026-10-19
+
+Read [BUILDING_IMAGE_SELECTION_1006.md](BUILDING_IMAGE_SELECTION_1006.md).
+Complete44C5A0(48B/12 instructions/two tail jumps) now joins actual458CE0/45E790
+and transform/timing children against639 original sequences/675 dispatcher calls.
+Preserve zero-stage short-circuit, raw5B4 truth, late Type418/exact receiver and
+child result. The explicit asset-aware ordinary entry binds the selector and SHP
+header access on existing Structure/Type/backing owners; no duplicate image cache.
+The same synchronous host adapter now serves bounds and selection. Low-level
+supplied-child tests retain their scope; final requests are not pixels.
+
+Final normal/sanitizer each reuse639 new +614 unchanged getter answers:1,253
+separate-scope hits/zero misses, always current native.212/211 CTests,12 Python
+guards, normal/sanitizer owners and SDL256ticks pass. Cold loads, live Type,
+missing files, clone/source destruction and competing callback refusals pass.
+Horizontal captures are byte-identical to the preceding inspected frames.
+Local checks are not independent acceptance; only Apple Silicon macOS tested.
+Receipt/costs: `private/building-image-selection-receipt-a1.json`.
+Original generation.251s; final normal build34.52s, sanitizer build32.64s plus9.62s
+up-to-date confirmation; final normal owner4.65s, sanitizer76.14s, SDL5.97s.
+Concurrent costs are nonadditive. First owner-accessor compile failure and the
+pre-run missing-binary launch are recorded; no original/native mismatch occurred.
+
+Supplied5B4 startup/names/demand/theater/Rules and host file/heap/decoder/cache
+policy remain. Cell548070/10A, partner/timer effects, animation454, final6D1510,
+special43ABD0 and other static/frame children remain before frame consumption.
+The548070 lookup kernel already exists in RevealArea; inspect/reuse it on actual
+Cell owners rather than creating another map. Next bind its height read and
+recover complete entered6D1510. No frame/sight/arrival/Objective1 schedule, new
+runtime executable read, Windows/system/Xcode/DRM action or public dependency.
+Both games remain incomplete. Build/run/replay commands are in the subsystem note.
+
+
 ## Complete ordinary Building draw parent — 2026-10-19
 
 Read [BUILDING_ORDINARY_DRAW_1006.md](BUILDING_ORDINARY_DRAW_1006.md).
