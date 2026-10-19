@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Target references and exact registry sorting — 2026-10-19 UTC
+
+Separate complete6B54A0/6B5910/40DC20 now borrow actual token/object/registry
+owners and run the original781D46/781E9A/781EE8 sort with41BA10 comparison.
+All1,279 fresh original sequences/3,107 roots match, including75,954 actual
+comparator calls. Read [TARGET_REFERENCE_1006.md](TARGET_REFERENCE_1006.md).
+Preserve cache-before-sort, selected duplicate identity, zero-count bypass,
+cache-before-cast, padding and saved result identities across late callbacks.
+Kind/secondary-ID effects and initial associations remain supplied. This unblocks
+MakeAlly's target scan dependency; production action37 remains request-only.
+
+Both builds,147 normal/146 sanitizer CTests,16 focused Python tests and12
+new/prior House normal/sanitizer/uncached replays pass. Normal app and Boot Camp
+owner retain prior hashes/106-tick SDL walking scope; no new GUI/objective claim.
+Sanitizer common targets rebuilt; broad current-native checks pass. No whole
+inventory refresh or closed finalizer rerun. Canonical original expectations:
+`target-reference-fresh-a1/expected.json`. Focused receipt:
+`private/boot-camp-20261018/target-reference-receipt-a1.json`.
+
+Fresh originals5.305s/native comparison0.129s; sanitizer build76.915s. Normal
+full-build, repair and task-wall costs unavailable. Exact replay/regression costs
+and guarded name-collision attempts remain private. No caching added. Next compose
+the actual MakeAlly target scan/stock setters and parent/House/map/threat/sight
+effects on shared production owners, then Team/audio/scheduling/UI and ordinary
+SDL objective acceptance. Live objectives disabled; both games/Objective1 remain
+incomplete and goal active. No workers/Windows actions/runtime-read expansion.
+
 ## House map sight removal/addition scans — 2026-10-19 UTC
 
 Separate complete49E000/49DE00 now borrow live registry/actor/House/type/rules

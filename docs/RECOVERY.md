@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Target references](TARGET_REFERENCE_1006.md) match1,279 fresh original
+sequences/3,107 roots, including75,954 actual comparator calls. Exact duplicate
+ordering, cache-before-sort, padding and late callback projections are verified.
+Virtual effects/initial owners stay supplied; no production/objective claim.
+
 [House map sight scans](HOUSE_MAP_REFRESH_1006.md) match1,238 fresh original
 roots, including actual local/alliance House children and ordered supplied sight/
 type/image/post-sight callbacks. Saved counts, live backing/Owner/type/point/radius

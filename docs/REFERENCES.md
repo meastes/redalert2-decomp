@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Target references](TARGET_REFERENCE_1006.md) follow independently fingerprinted
+and executed exact-base roots, compiled sort and cast tables. No public/YR/recomp
+source or dependency was incorporated. Named virtual effects remain supplied;
+no runtime executable-read expansion or production adoption was added.
+
 [House map sight scans](HOUSE_MAP_REFRESH_1006.md) follow independently
 fingerprinted/executed exact-base scans and reuse existing recovered scalar House
 kernels. No public/YR/recomp source, dependency or runtime executable read was
