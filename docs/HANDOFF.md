@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Stock GetPixel and actual nonzero radar pixels — 2026-10-19 UTC
+
+Actual7741D0 GetPixel now reuses the single stock lock/format/pitch/width/unlock
+chain, retaining saved result/null depth. A scoped table binding joins actual
+reads/writes beneath632000/634030 on the same borrowed pixel/lock/format/width
+owners. Preserve saved table/late receiver and point copies after entry probes.
+Read [RADAR_SURFACE_PIXELS_1006.md](RADAR_SURFACE_PIXELS_1006.md).
+
+All300 isolated/2,409 composed sequences match, including10,258 actual reads/
+13,244 writes/23,502 lock-unlock pairs. Forty-two Python checks, ten focused
+CTests/profile and30 guarded replays pass. Original.073s/20.482s, native.014s/.117s;
+final configs2.349s/2.496s, builds11.902s/10.669s. Other costs private; task/repair
+wall and standalone native preflight elapsed unavailable. Initial adapted reader
+unit test retained writer's invalid-result2 assumption; corrected65536 before
+original proofs. No build/original/comparison failure. Receipt:
+`private/boot-camp-20261019/radar-surface-pixels-receipt-a1.json`.
+App/owner hashes retain earlier106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual568280 and shared floor/discovery/House/type/actor/resolver composition.
+Those named effects and initial records remain supplied in this pixel join. Existing
+568280 inspection is preliminary, not a proof. Stock surface startup/association,
+coverage/redraw/power, production/warm/scan and diplomacy/action37 remain open.
+Ordinary SDL Objective1 and both games remain incomplete; goal active.
+No workers/Windows/downloads/runtime-read expansion.
+
 ## Complete nonzero radar pixel and refresh caller — 2026-10-19 UTC
 
 Complete632000 and actual634030 nonzero caller now match projection/FTOL,
