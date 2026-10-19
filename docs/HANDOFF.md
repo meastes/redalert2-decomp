@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## House alliance eligibility and registry prerequisites — 2026-10-19 UTC
+
+Separate complete nonnull CanMakeAlly4EC4E0, House lookup4ED760 and country
+ordinal finder67AF90 now borrow live House/type/registry fields. All1,305 fresh
+original sequences match, including wrapped alliance shifts, Civilian ordinal
+versus countryB8, duplicate slots, all raw byte values and late callback changes.
+Read [HOUSE_ALLIANCE_1006.md](HOUSE_ALLIANCE_1006.md). Named781F20 comparison,
+initial owners/associations remain supplied. Complete MakeAlly4E5660 mutation
+and production diplomacy remain unjoined; action37 still records requests.
+
+Both full builds,144 normal/143 sanitizer CTests and1,456 Python tests pass.
+New/prior action37 normal/sanitizer/uncached replays pass. Broad sanitizer rebuild
+changes35 tracked identities;31 saved-original sanitizer family replays pass,
+with4 remaining binaries covered by CTest/private owner checks.36 tracked native
+identities retain their prior receipts, including app and native owner.2 new
+House runners have explicit identities. Prior106-tick SDL walking acceptance is
+retained by app identity; no new GUI/ordinary objective or whole-chain claim.
+Final receipt: `private/boot-camp-20261018/house-alliance-receipt-a1.json`.
+
+Fresh originals0.432s; sanitizer rebuild77.522s; CTest invocations1.882s/9.997s,
+Python outer37.762s. Native build/repair/total task-wall costs unavailable; broad
+sanitizer rebuild cause not established. No cache added or closed finalizer rerun.
+Next recover entered MakeAlly map/threat/target effects, then shared production
+House ownership/full warm isolation/Team/audio/scheduling/UI/ordinary SDL objective
+acceptance. Both games and Boot Camp Objective1 incomplete; goal active.
+No workers/Windows actions/runtime executable-read expansion.
+
 ## Production waypoint reveal and nested discovery — 2026-10-19 UTC
 
 Production action17 now reaches actual packed waypoint getter, two complete
