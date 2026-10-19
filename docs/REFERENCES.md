@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) follows
+independently inspected/executed exact-base parent and child routines. No public/
+YR/recomp implementation, dependency or runtime read was added. Offset-based
+virtual/service names remain explicit supplied boundaries, not public behavior.
+
 [Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) composes exact-base
 kernels and checks stock typed expiration vtable targets independently. Those
 overrides are inspected only; explicit base-Object fixture association remains

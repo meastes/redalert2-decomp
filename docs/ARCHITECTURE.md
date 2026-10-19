@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) borrows
+Object references, live Radio slots, passenger links, Techno fields and independent
+vectors to execute the shared parent chain. Named deeper services remain supplied;
+stock typed overrides and production recipient/reveal adoption are still open.
+
 [Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) binds existing generic/
 map/logic/Cell/Object kernels to the same mutable discovery owners. A borrowed
 point view shares signed Cell words without aliasing or mirrors. Base-Object

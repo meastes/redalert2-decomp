@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Shared Radio/Techno Tag-expiration parents — 2026-10-19 UTC
+
+Separate complete Radio636BA0/Techno6D2D10 now join actual Object prefix,
+passenger unlink/control cleanup/search on borrowed mutable owners. All448
+original sequences/634 roots match, including late service-driven owner/frame/
+backing changes. Read [MISSION_TECHNO_TAG_EXPIRATION_1006.md](MISSION_TECHNO_TAG_EXPIRATION_1006.md).
+This nonnull Tag/flags14 bit0-clear profile retains named virtual/RNG/deeper
+service/startup/padding boundaries. Foot/Infantry/Building overrides and waypoint
+recipient adoption remain open. Production/live objectives unchanged and disabled.
+
+Both builds,139 normal/138 sanitizer CTests and1,440 Python tests pass. Final
+normal/sanitizer/uncached448-case replays pass.61 tracked old binaries, including
+app and owner checks, are hash-identical, retaining their prior original/owner/
+106-tick SDL scope. No new GUI acceptance or closed finalizer rerun. Receipt:
+`private/boot-camp-20261018/techno-expiration-receipt-a4.json`.
+Next Foot4C8460/typed override continuations and their shared recipient join,
+then production reveal/full warm isolation/ordinary objective gates. Both games
+incomplete; goal active. No workers/Windows actions/runtime-read expansion.
+
 ## Waypoint Tag expiration with explicit base-Object recipients — 2026-10-19 UTC
 
 Separate waypoint/discovery/Tag chain now joins actual generic/map/logic/Cell
