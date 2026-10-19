@@ -11,8 +11,8 @@ from verify_message_pipeline import verify,RANGES,RAW,TABLES,GLOBALS
 from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_EDX,UC_X86_REG_ESI,UC_X86_REG_ESP
 RULES=EXTRA+0x74000;COLORTABLE=ARENA+0x9000;COLORS=ARENA+0xa000
 class MessagePipelineOracle(MessageNodeOracle):
- def __init__(self,exe):
-  super().__init__(exe);self.inspection=verify(exe.read_bytes());self.u.mem_map(EXTRA,EXTRA_SIZE)
+ def __init__(self,exe,list_address=LIST):
+  super().__init__(exe);self.list_address=list_address;self.inspection=verify(exe.read_bytes());self.u.mem_map(EXTRA,EXTRA_SIZE)
  def ident(self,p):
   if not p:return 0
   assert NODES<=p<NODES+256*0x100 and (p-NODES)%0x100==0,('Unknown pipeline node',hex(p));return (p-NODES)//0x100+1
@@ -23,7 +23,7 @@ class MessagePipelineOracle(MessageNodeOracle):
   if not self.drawing or not self.current or not self.f['pipelineMutation']&bit or self.used&bit:return
   self.used|=bit
   if bit in (1,2):self.put(self.current+4,self.node(3) if self.allocated>=3 else 0)
-  if bit==4 and self.allocated:self.put(LIST,self.node(self.allocated))
+  if bit==4 and self.allocated:self.put(self.list_address,self.node(self.allocated))
   if bit==8:self.put(0x839980,0xffffffff);self.put(0x839988,101);self.put(self.current+0x24,1)
   if bit==16 and self.allocated:self.put(0x865ff8,self.node(self.allocated));self.u.mem_write(self.node(self.allocated)+0x1c,b'\1');self.u.mem_write(self.node(self.allocated)+0x40,b'\0')
  def code(self,u,a,n,ctx):
@@ -49,11 +49,11 @@ class MessagePipelineOracle(MessageNodeOracle):
    return
   super().code(u,a,n,ctx)
  def snapshot(self):
-  u=self.u;out=['H',self.ident(self.word(LIST)),'U',*struct.unpack('<14H',u.mem_read(LIST+0x1480,28)),'B',digest(bytes(u.mem_read(LIST+0x2c8,14*324))),'G',*[self.ident(self.word(0x865ff0+i*4)) for i in range(3)],'N',self.allocated]
+  u=self.u;out=['H',self.ident(self.word(self.list_address)),'U',*struct.unpack('<14H',u.mem_read(self.list_address+0x1480,28)),'B',digest(bytes(u.mem_read(self.list_address+0x2c8,14*324))),'G',*[self.ident(self.word(0x865ff0+i*4)) for i in range(3)],'N',self.allocated]
   for i in range(self.allocated):
-   p=self.node(i+1);b=bytes(u.mem_read(p,76));w=lambda off:struct.unpack_from('<I',b,off)[0];text=w(0x30);slot=(text-LIST-0x2c8)//324 if LIST+0x2c8<=text<LIST+0x1480 and (text-LIST-0x2c8)%324==0 else -1
+   p=self.node(i+1);b=bytes(u.mem_read(p,76));w=lambda off:struct.unpack_from('<I',b,off)[0];text=w(0x30);slot=(text-self.list_address-0x2c8)//324 if self.list_address+0x2c8<=text<self.list_address+0x1480 and (text-self.list_address-0x2c8)%324==0 else -1
    out.extend(['O',i+1,self.ident(w(4)),self.ident(w(8)),*[signed(w(o)) for o in (12,16,20,24)],*b[28:32],*[w(o) for o in (32,36,40,44)],slot,signed(w(52)),signed(w(56)),w(60),b[64],b[65],struct.unpack_from('<H',b,66)[0],w(68),w(72),int(w(0)==0x7a18b4)])
-  out.extend(['L',*[signed(self.word(LIST+o)) for o in (4,8,0x2c4,0x14,0xc)],*u.mem_read(LIST+0x19,2),signed(self.word(0xa3d298)),*u.mem_read(0xa3f208,2),self.word(0x839980),self.word(0x839988),signed(self.word(RULES+0x5cc)),int(bool(self.word(0x84e9e8)))])
+  out.extend(['L',*[signed(self.word(self.list_address+o)) for o in (4,8,0x2c4,0x14,0xc)],*u.mem_read(self.list_address+0x19,2),signed(self.word(0xa3d298)),*u.mem_read(0xa3f208,2),self.word(0x839980),self.word(0x839988),signed(self.word(RULES+0x5cc)),int(bool(self.word(0x84e9e8)))])
   out.extend(['S',struct.unpack('<H',u.mem_read(FONT+36,2))[0],signed(self.word(FONT+16)),signed(self.word(FONT+32)),int(bool(self.word(FONT+12))),*struct.unpack('<4i',u.mem_read(FONT+48,16)),int(bool(u.mem_read(FONT+65,1)[0])),'P',digest(bytes(u.mem_read(SURFACE,1536))),'I',signed(self.word(0xb263ec)),signed(self.word(0xb263f0)),signed(self.word(0xb263f4)),signed(self.word(0xa763ec))])
   return digest(' '.join(map(str,out)).encode())
  def run(self,f):
@@ -66,36 +66,39 @@ class MessagePipelineOracle(MessageNodeOracle):
   for a,v in zip(GLOBALS,f['shifts']):self.put(a,v)
   for a,v in ((0x839958,SURFACEOBJ),(0x84e9e8,FONT if f['fontPresent'] else 0),(0x84e9d0,0)):self.put(a,v)
   u.mem_write(0xa40d28,bytes([f['enabled']]));u.mem_write(0xab6849,bytes(f['target']));u.mem_write(TEXT+f['offset'],f['text']+b'\0\0');u.mem_write(SURFACE,struct.pack('<768H',*((i*29+0x1234)&65535 for i in range(768))));u.mem_write(BOX,struct.pack('<4i',*f['box']));self.put(VT+0x14,STUB+96);self.put(0x839d4c,0);self.put(0x83995c,SURFACEOBJ)
-  self.put(LIST,0)
-  for off,value in ((4,f['listX']),(8,f['listY']),(0xc,f['capacity']),(0x14,f['lineStep']),(0x2c4,f['listWidth'])):self.put(LIST+off,value)
-  u.mem_write(LIST+0x19,b'\0\0');u.mem_write(LIST+0x1480,struct.pack('<14H',*[0x101]*14))
+  self.put(self.list_address,0)
+  for off,value in ((4,f['listX']),(8,f['listY']),(0xc,f['capacity']),(0x14,f['lineStep']),(0x2c4,f['listWidth'])):self.put(self.list_address+off,value)
+  u.mem_write(self.list_address+0x19,b'\0\0');u.mem_write(self.list_address+0x1480,struct.pack('<14H',*[0x101]*14))
   for a,v in ((0x839980,f['start']),(0x839988,f['accum']),(0xa3d298,f['mode']),(0x79a524,STUB+112),(0x839848,RULES),(RULES+0x5cc,-7),(RULES+0x5e4,-9),(0xab6efc,COLORTABLE),(0xab6f08,f['colorCount']),(0xb263e4,0),(0xb263ec,2),(0xb263f0,1),(0xb263f4,0),(0xa76150,0),(0xa7338c,0x789abc),(0xa763ec,0)):self.put(a,v)
   u.mem_write(0xa3f208,bytes((f['mode3'],f['mode4'])));u.mem_write(0x865ff0,b'\0'*12);u.mem_write(0xb261a8,b'a\0b\0\0\0')
   for i,hsv in enumerate(((0,255,255),(137,211,239))):self.put(COLORTABLE+i*4,0 if f['missing']&(1<<i) else COLORS+i*0x400);u.mem_write(COLORS+i*0x400+0x308,bytes(hsv))
+  self.initialize_extra(f)
   self.trace=bytearray();self.active=True;result=['R',str(len(f['actions']))]
-  writes=[(FONT+12,8),(FONT+32,6),(FONT+48,16),(FONT+65,1),(SURFACE,1536),(LIST,4),(LIST+0x2c8,14*324),(LIST+0x1480,28),(0x865ff0,12),(0xb261a8,2),(0xb263ec,4),(0xb263f0,4),(0xa763ec,4),*[(NODES+i*256,76) for i in range(256)]]
+  writes=[(FONT+12,8),(FONT+32,6),(FONT+48,16),(FONT+65,1),(SURFACE,1536),(self.list_address,4),(self.list_address+0x2c8,14*324),(self.list_address+0x1480,28),(0x865ff0,12),(0xb261a8,2),(0xb263ec,4),(0xb263f0,4),(0xa763ec,4),*[(NODES+i*256,76) for i in range(256)]]
   inputs=[*RANGES.items(),*TABLES.items(),(0x79a4a8,4),*[(a,4) for a in GLOBALS],(0xab6849,3),(0xa40d28,1),(0x839958,4),(0x83995c,4),(0x84e9e8,4),(0x84e9d0,4),(0x839d4c,2),(0xb263e4,4),(0xb263f4,4),(0xa76150,4),(0xa7338c,4),(0x79a524,4),(0x839848,4),(0xab6efc,4),(0xab6f08,4),(RULES,0x600),(0xa3d298,4),(0xa3f208,2)]
   if f['pipelineMutation']&8:writes.extend([(0x839980,4),(0x839988,4)])
   else:inputs.extend([(0x839980,4),(0x839988,4)])
+  inputs.extend(self.extra_inputs())
   try:
    for op,*values in f['actions']:
     returned=0
     if op=='I':
      prefix,body,lifetime,color,flags,silent=values;u.mem_write(PREFIX,(prefix or b'')+b'\0\0');u.mem_write(BODY,body+b'\0\0')
-    before=[bytes(u.mem_read(p,n)) for p,n in ((ARENA,SIZE),(EXTRA,EXTRA_SIZE))]
-    if op=='I':self.checked_call(0x5b4da0,[0 if prefix is None else PREFIX,0x81234567,BODY,color,flags,lifetime,silent],LIST,writes=writes,inputs=inputs);returned=self.ident(u.reg_read(UC_X86_REG_EAX))
-    elif op=='E':self.checked_call(0x5b5610,ecx=LIST,writes=writes,inputs=inputs);returned=u.reg_read(UC_X86_REG_EAX)
+    self.prepare_action(op,values)
+    before=[bytes(u.mem_read(p,n)) for p,n in self.guarded_regions()]
+    if op=='I':self.checked_call(0x5b4da0,[0 if prefix is None else PREFIX,0x81234567,BODY,color,flags,lifetime,silent],self.list_address,writes=writes,inputs=inputs);returned=self.ident(u.reg_read(UC_X86_REG_EAX))
+    elif op=='E':self.checked_call(0x5b5610,ecx=self.list_address,writes=writes,inputs=inputs);returned=u.reg_read(UC_X86_REG_EAX)
     elif op in ('D','G'):
      self.drawing=True;self.current=0
-     if op=='D':assert not u.mem_read(LIST+0x19,1)[0];self.checked_call(0x5b5b30,ecx=LIST,writes=writes,inputs=inputs)
-     else:self.checked_call(0x4cf260,values,self.word(LIST),writes=writes,inputs=inputs)
+     if op=='D':assert not u.mem_read(self.list_address+0x19,1)[0];self.checked_call(0x5b5b30,ecx=self.list_address,writes=writes,inputs=inputs)
+     else:self.checked_call(0x4cf260,values,self.word(self.list_address),writes=writes,inputs=inputs)
      self.drawing=False;self.current=0
     elif op=='F':self.put(0x865ff8,self.node(values[0]))
     elif op=='H':
      i,dirty,hidden,typewriter,reveal,lastTime,scroll=values;p=self.node(i);assert p and self.word(p)==0x7adccc;u.mem_write(p+0x1c,bytes([dirty]));u.mem_write(p+0x40,bytes((hidden,typewriter)));self.put(p+0x44,reveal);self.put(p+0x48,lastTime);self.put(p+0x3c,scroll)
     elif op=='T':self.milliseconds,self.timeStep=values;self.clock=0
-    else:raise ValueError('Unknown pipeline action')
-    for (base,size),old in zip(((ARENA,SIZE),(EXTRA,EXTRA_SIZE)),before):
+    else:returned=self.additional_action(op,values,writes,inputs)
+    for (base,size),old in zip(self.guarded_regions(),before):
      after=bytearray(u.mem_read(base,size))
      for p,n in writes:
       if base<=p<p+n<=base+size:after[p-base:p-base+n]=old[p-base:p-base+n]
@@ -103,3 +106,10 @@ class MessagePipelineOracle(MessageNodeOracle):
     result.extend((str(returned),self.snapshot()))
    return result+['T',digest(self.trace)]
   finally:self.active=False
+
+ def initialize_extra(self,f):pass
+ def extra_inputs(self):return []
+ def guarded_regions(self):return ((ARENA,SIZE),(EXTRA,EXTRA_SIZE))
+ def additional_action(self,op,values,writes,inputs):raise ValueError('Unknown pipeline action')
+
+ def prepare_action(self,op,values):pass

@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) composes
+independently inspected/executed exact-base action11/color/search/insertion/
+lifecycle/text. UTF-8 conversion is authored host glue. No public/YR/recomp/CRT
+source, new dependency or runtime executable-read expansion was incorporated.
+
 [Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) is authored
 host ownership/clone glue over existing recovered kernels. No public/YR/recomp
 code, new dependency, extracted tracked content or executable-read expansion.

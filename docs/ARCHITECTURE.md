@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) joins actual
+action11/color/localization through insertion/lifecycle/text pixels on the stable
+native message owner. All123 original sequences match. UTF-8 association remains
+supplied; full Boot Camp mission/world previews and visible SDL remain open.
+
 [Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) owns the
 actual message/list/slot/focus/font/surface records and rebinds warm clones onto
 independent mutable storage, sharing only immutable font data. Normal/sanitizer
