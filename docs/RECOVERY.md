@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Owned sight Houses](BOOT_CAMP_SIGHT_HOUSES_1006.md) validate production pointer
+membership before recovered reveal-area mask/predicate/rules selection. Warm
+clones retain independent House/Cell lifetimes. Separate movement/discovery House
+records and complete MakeAlly effects/action37 adoption remain open.
+
 [Complete MakeAlly caller](HOUSE_MAKE_ALLY_1006.md) composes actual eligibility,
 score update, tokens/resolution/cast/sort and the stock Techno null-target path.
 Map/grid/notification/UI/redraw and virtual leaves remain supplied in this proof;

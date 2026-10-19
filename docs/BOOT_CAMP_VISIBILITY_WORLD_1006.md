@@ -46,7 +46,10 @@ Initial primary/secondary bytes, flags and counter are a supplied zero-state
 startup adapter. Resident active flags, list linkage and coordinate association
 are also supplied from the actual mission placements and shared Cells. The actual
 player House association comes from the mission.
-Other Houses refuse before any visibility state changes. Redraw, local refresh
+The direct Cell reveal interface refuses other Houses before visibility changes.
+The later [owned sight House selection](BOOT_CAMP_SIGHT_HOUSES_1006.md) admits
+owned noncurrent Houses at the upper reveal-area boundary, preserving recovered
+mask/predicate/rules resolution and rejecting foreign addresses. Redraw, local refresh
 and Cell notification are counted named effects; no renderer or UI behavior is
 claimed. Closest-resident square root remains supplied through `std::sqrt`.
 Each relevant Cell has one resident, so this bounded discovery result does not

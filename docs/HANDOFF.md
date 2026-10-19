@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Owned sight House resolution — 2026-10-19 UTC
+
+Production reveal-area now validates any owned sight House address before work,
+then uses the recovered mask/predicate/rules selection on shared visibility Cells.
+The predicate reuses actual4E5540 scalar behavior, including equal country index.
+Null/foreign/cross-world/destroyed-source pointers refuse; warm clone add/remove
+continues independently. Direct Cell reveal remains current-player-only. Read
+[BOOT_CAMP_SIGHT_HOUSES_1006.md](BOOT_CAMP_SIGHT_HOUSES_1006.md).
+
+Normal/sanitizer owner checks,2 focused CTests each,6 guarded retained-original
+replays (48 reveal-area /1,238 House scans per profile) and rebuilt106-tick SDL
+walking acceptance pass. No new whole-chain original proof or objective claim.
+Private receipt: `private/boot-camp-20261018/sight-house-receipt-a1.json`.
+Owner checks3.093s/32.091s and CTests0.185s/0.763s before the final refusal-test
+strengthening; final owner timings are recorded separately. Build/SDL/repair/task
+wall costs unavailable. No cache, closed finalizer or whole inventory rerun.
+
+Next bind mixed actual GI/Building sight/type owners and their stock virtuals to
+House map scans; unify mutable House aliases and grid/map/redraw/notification
+effects before action37 adoption. Team/audio/scheduling/UI/ordinary SDL objective
+acceptance remain open. Both games/Objective1 incomplete; goal active. No workers,
+Windows actions or runtime executable-read expansion.
+
 ## Complete MakeAlly caller with target clearing — 2026-10-19 UTC
 
 Complete4E5660 now composes existing actual eligibility, score update, target

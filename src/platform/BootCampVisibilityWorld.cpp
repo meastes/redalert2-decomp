@@ -6,6 +6,7 @@
 #include "sim/Facing.hpp"
 #include "sim/MapVisibility.hpp"
 #include "sim/ScenarioWaypoint.hpp"
+#include "render/UnitTypeVisibility.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -167,13 +168,18 @@ std::uint8_t BootCampVisibilityWorld::revealWaypoint(std::int32_t index){
 void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,bool sight,std::uint32_t refreshRules){
     const auto* requested=static_cast<const RevealAreaHouse*>(request.house);
     const auto current=houses_.find(state_.currentHouse);
-    if(current==houses_.end()||requested!=&current->second)
-        throw std::invalid_argument("Boot Camp sight composition supports only the current player House");
+    // Validate by address before dereferencing. A House from another world (even
+    // with the same logical identity) must never reach this world's Cells.
+    bool owned=false;for(const auto& [id,h]:houses_)if(requested==&h){owned=true;break;}
+    if(current==houses_.end()||!owned)
+        throw std::invalid_argument("Boot Camp sight composition requires an owned House");
     const auto world=revealWorld();
     RevealAreaTables tables{startup_.radiusCounts,startup_.offsets,startup_.heightOffsets};
     RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second)};
     RevealAreaServices services;
-    services.housePredicate=[](const RevealAreaHouse& a,const RevealAreaHouse& b){return (a.allianceMask&(1u<<unsigned(b.countryIndex&31)))!=0;};
+    services.housePredicate=[](const RevealAreaHouse& a,const RevealAreaHouse& b){
+        return unitOwnerAlliedToCurrent(true,&a==&b,a.countryIndex,b.countryIndex,a.allianceMask);
+    };
     services.squareRoot=squareRoot_;
     services.fogCell=[](TerrainCellPoint,const RevealAreaHouse&){throw std::invalid_argument("Fog child is outside Boot Camp ordinary sight composition");};
     services.revealCell=[this,refreshRules](TerrainCellPoint point,const RevealAreaHouse& h,std::uint32_t child){(void)change(point,h.identity,child,refreshRules);};
