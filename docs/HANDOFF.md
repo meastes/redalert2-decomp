@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Shared terrain floor below radar discovery/drawing — 2026-10-19 UTC
+
+Actual55A280/4706C0 and both discovery queries now share one canonical terrain
+Cell table/fallback below632000/nonzero634030 and actual stock surface pixels.
+The scoped binding borrows actual position/level/ramp/flags and separate count/
+flags140 plus the shared lazy floor cache; it keeps no second Cell table or
+persistent mirrors. Preserve distinct full-signed floor versus word-projected
+discovery indexes and immediate fallback writes. Read [RADAR_MAP_1006.md](RADAR_MAP_1006.md).
+
+All2,619 fresh composed sequences match, including1,230 complete refresh callers,
+15,764 actual floor calls,30,100 discovery calls,3,000 neighbor/word lookups and
+234,027 audited lazy stores. Twenty-three Python checks, five focused CTests/
+profile and15 guarded normal/sanitizer/uncached replays pass. Original53.709s,
+native.255s; final config9.503/8.309s, builds6.483/6.341s. Other costs private;
+task/repair wall unavailable. No build/original/comparison failure. Receipt:
+`private/boot-camp-20261019/radar-map-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual House/local/alliance/type/C0/CC/resolver composition on shared actor/
+House/registry owners. Those effects and initial records/template/associations
+remain supplied here. Count producers/stock surface startup/coverage/redraw/
+power/production warm/scan and diplomacy/action37 remain open. Ordinary SDL
+Objective1 and both games remain incomplete; goal active. No workers/Windows/
+downloads/runtime-read expansion.
+
 ## Shared radar discovery beneath complete pixel drawing — 2026-10-19 UTC
 
 Actual568280 signed count13C visibility now reuses the single height/map/neighbor

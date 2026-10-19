@@ -6,6 +6,10 @@
 #endif
 #ifdef RA2_RADAR_DISCOVERY
 #include "render/RadarDiscovery.hpp"
+#ifdef RA2_RADAR_MAP
+#include "render/RadarMap.hpp"
+#include <bit>
+#endif
 #endif
 #include <iostream>
 #include <sstream>
@@ -18,7 +22,11 @@ void run(std::istream& in){
  char op;std::array<std::int64_t,33> f{};
 #ifdef RA2_RADAR_SURFACE_PIXELS
  #ifdef RA2_RADAR_DISCOVERY
+ #ifdef RA2_RADAR_MAP
+ need(bool(in>>op)&&op=='M');
+#else
  need(bool(in>>op)&&op=='U');
+#endif
 #else
  need(bool(in>>op)&&op=='J');
 #endif
@@ -31,6 +39,12 @@ void run(std::istream& in){
 #endif
 #ifdef RA2_RADAR_DISCOVERY
  std::int32_t discoveryDivisor=0,discoveryCount=0;std::uint32_t discoveryFlags=0;need(bool(in>>discoveryDivisor>>discoveryFlags>>discoveryCount)&&discoveryDivisor!=0&&discoveryDivisor!=-1);
+#endif
+#ifdef RA2_RADAR_MAP
+ std::int32_t levelHeight=0,alternateHeight=0;int floorFlags=0,heightSwapAt=0;std::array<int,8> cellFloorFields{};
+ need(bool(in>>levelHeight>>floorFlags)&&floorFlags>=0&&floorFlags<=255);
+ for(unsigned i=0;i<8;++i){need(bool(in>>cellFloorFields[i]));need(i%2?(cellFloorFields[i]>=0&&cellFloorFields[i]<=20):(cellFloorFields[i]>=-128&&cellFloorFields[i]<=127));}
+ need(bool(in>>heightSwapAt>>alternateHeight)&&heightSwapAt>=0&&heightSwapAt<=8);
 #endif
  std::string tail;need(!(in>>tail));
  for(int i=0;i<33;++i)need(f[i]>=INT32_MIN&&f[i]<=((i==23)?std::int64_t(UINT32_MAX):INT32_MAX));
@@ -68,6 +82,24 @@ void run(std::istream& in){
  RadarSurfacePixelsBinding pixelBinding(s,pixelWorld);
 #endif
 #ifdef RA2_RADAR_DISCOVERY
+#ifdef RA2_RADAR_MAP
+ std::array<MapCellInput,4> terrain;std::array<std::uint32_t,4> flags140{0,2,0,0};std::array<std::int32_t,4> counts{discoveryCount,1,-1,discoveryCount};
+ const std::array<MapInputPosition,4> mapPoints{{{3,4},{1,1},{-1,0},{-7,5}}};
+ for(unsigned i=0;i<4;++i){terrain[i].position=mapPoints[i];terrain[i].flags=i==1?0:i==2?8:discoveryFlags;terrain[i].level=std::int8_t(cellFloorFields[2*i]);terrain[i].slope=std::uint8_t(cellFloorFields[2*i+1]);}
+ std::vector<MapCellInput*> mapSlots(262144,nullptr);mapSlots[0]=&terrain[0];mapSlots[513]=&terrain[1];mapSlots[1026]=&terrain[2];
+ MapFloorHeightState floorState;floorState.flags=std::uint8_t(floorFlags);floorState.height=73;floorState.scale=.25;floorState.planes[0].x=1;
+ MapFloorHeightWorld floorWorld{mapSlots,&terrain[3],[](auto p){std::cout<<"f "<<p.x<<' '<<p.y<<' ';}};
+ MapVisibilityState visibilityState{discoveryDivisor,7,9,1};
+ RadarMapWorld radarMap{floorWorld,[&](const auto& cell)->RadarMapDiscoveryFields{const auto id=&cell-terrain.data();need(id>=0&&id<4);return {flags140[id],counts[id]};},
+ [](char k,TerrainCellPoint p){std::cout<<k<<' '<<p.x<<' '<<p.y<<' ';},
+ [](const auto& cell,int direction){std::cout<<"n "<<cell.point.x<<' '<<cell.point.y<<' '<<direction<<' ';},
+ [](const auto& cell){std::cout<<"c "<<cell.point.x<<' '<<cell.point.y<<' '<<cell.count13c<<' ';}};
+ int floorCalls=0;
+ RadarMapBinding mapBinding(s,floorState,levelHeight,visibilityState,radarMap,
+ [&](auto& p){liveMap=&p;std::cout<<"F "<<p.x<<' '<<p.y<<' '<<p.z<<' ';mutate(2);if(++floorCalls==heightSwapAt){levelHeight=alternateHeight;std::cout<<"g "<<levelHeight<<' ';}},
+ [](auto value){std::cout<<"t "<<value<<' ';},
+ [&](auto& p,bool count,auto value){liveMap=&p;std::cout<<(count?"I ":"H ")<<p.x<<' '<<p.y<<' '<<p.z<<' '<<unsigned(value)<<' ';mutate(count?4:3);});
+#else
  std::array<MapVisibilityCell,4> mapCells{{{{3,4},discoveryFlags,0,discoveryCount},{{1,1},0,2,1},{{-1,0},8,0,-1},{{-7,5},discoveryFlags,0,discoveryCount}}};
  std::vector<MapVisibilityCell*> mapSlots(262144,nullptr);mapSlots[0]=&mapCells[0];mapSlots[513]=&mapCells[1];mapSlots[1026]=&mapCells[2];
  MapVisibilityState visibilityState{discoveryDivisor,7,9,1};MapVisibilityWorld visibilityWorld{mapSlots,&mapCells[3],{1,1}};
@@ -75,13 +107,20 @@ void run(std::istream& in){
  visibilityWorld.neighbor=[&](const auto& c,int d){std::cout<<"n "<<(&c-mapCells.data())<<' '<<d<<' ';};visibilityWorld.countRead=[&](const auto& c){std::cout<<"c "<<(&c-mapCells.data())<<' '<<c.count13c<<' ';};
  RadarDiscoveryBinding discoveryBinding(s,visibilityState,visibilityWorld,[&](auto& p,bool count,auto value){liveMap=&p;std::cout<<(count?"I ":"H ")<<p.x<<' '<<p.y<<' '<<p.z<<' '<<unsigned(value)<<' ';mutate(count?4:3);});
 #endif
+#endif
  if(f[0]){SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("zero-mode parent unsupported");},[&](auto& p){point=p;refreshRadarPixel(point,s);p=point;}};refreshSurfaces(refresh,scratch);}else refreshRadarPixel(point,s);
  std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(auto v:point)std::cout<<v<<' ';for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<' ';
 #ifdef RA2_RADAR_SURFACE_PIXELS
  std::cout<<"Z "<<pixelLocks[0]<<' '<<pixelLocks[1]<<' '<<assetSha256(Data(pixelStorage[0]))<<' '<<assetSha256(Data(pixelStorage[1]))<<' ';
 #endif
 #ifdef RA2_RADAR_DISCOVERY
+#ifdef RA2_RADAR_MAP
+ std::cout<<"Y "<<terrain[3].position.x<<' '<<terrain[3].position.y<<' ';
+ Bytes lazyBytes{floorState.flags};const auto scalar=[&](double value){auto bits=std::bit_cast<std::uint64_t>(value);for(unsigned j=0;j<8;++j)lazyBytes.push_back(std::uint8_t(bits>>(j*8)));};scalar(floorState.height);scalar(floorState.scale);for(const auto& p:floorState.planes)for(double v:{p.x,p.y,p.offset,p.limit,p.add})scalar(v);
+ std::cout<<"O "<<levelHeight<<' '<<assetSha256(Data(lazyBytes))<<' ';
+#else
  std::cout<<"Y "<<mapCells[3].point.x<<' '<<mapCells[3].point.y<<' ';
+#endif
 #endif
  std::cout<<'\n';
 }
@@ -93,6 +132,16 @@ void guards(){
  {RadarDiscoveryBinding bind(s,discoveryState,discoveryWorld);need(queries==0);need(s.discovery568140(mapPoint)==1&&s.discovery568280(mapPoint)==1);fallback.count13c=0;need(s.discovery568280(mapPoint)==0);}
  need(s.discovery568140(mapPoint)==7&&s.discovery568280(mapPoint)==7&&restoredDiscovery==2);
  bool discoveryFault=false;try{RadarDiscoveryBinding bind(s,discoveryState,discoveryWorld);discoveryState.heightDivisor=0;s.discovery568280(mapPoint);}catch(const std::invalid_argument&){discoveryFault=true;}need(discoveryFault&&s.discovery568280(mapPoint)==7&&restoredDiscovery==3);
+#endif
+#ifdef RA2_RADAR_MAP
+ std::array<MapCellInput,2> terrain;terrain[0].position={4,5};terrain[0].level=2;terrain[1].position={-7,5};terrain[1].level=1;
+ std::vector<MapCellInput*> terrainSlots(262144,nullptr);terrainSlots[0]=&terrain[0];int fieldReads=0;std::uint32_t flags140=0;std::int32_t count=1,currentHeight=104;
+ MapFloorHeightWorld floorWorld{terrainSlots,&terrain[1],{}};MapFloorHeightState floorState;floorState.planes[0].x=1;
+ RadarMapWorld radarWorld{floorWorld,[&](const auto&)->RadarMapDiscoveryFields{++fieldReads;return {flags140,count};}};
+ discoveryState.heightDivisor=104;int oldFloorCalls=0;s.floor55A280=[&](auto&){++oldFloorCalls;return -37;};
+ {RadarMapBinding bind(s,floorState,currentHeight,discoveryState,radarWorld);need(fieldReads==0&&floorState.flags==0);mapPoint={0,0,0};need(s.floor55A280(mapPoint)==208&&floorState.flags==7);mapPoint={-1,-257,0};need(s.floor55A280(mapPoint)==104&&terrain[1].position==MapInputPosition({0,-1}));mapPoint.z=104;need(s.discovery568280(mapPoint)==1&&terrain[1].position==MapInputPosition({0,-1}));}
+ need(s.floor55A280(mapPoint)==-37&&oldFloorCalls==1&&s.discovery568280(mapPoint)==7);
+ bool floorFault=false;terrain[1].slope=21;try{RadarMapBinding bind(s,floorState,currentHeight,discoveryState,radarWorld);s.floor55A280(mapPoint);}catch(const std::invalid_argument&){floorFault=true;}need(floorFault&&s.floor55A280(mapPoint)==-37&&oldFloorCalls==2&&s.discovery568280(mapPoint)==7);
 #endif
 #ifdef RA2_RADAR_SURFACE_PIXELS
  RefreshSurfaceVirtuals table;table.width7C=refreshSurfaceWidth;RefreshSurface a{&table,2,2};std::array<std::uint8_t,8> bytes{0x34,0x12};std::int32_t depth=0,bpp=2;std::uint32_t offset=0;int views=0,restored=0;
