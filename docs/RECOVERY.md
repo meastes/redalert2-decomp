@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Message node drawing](MESSAGE_NODE_DRAWING_1006.md) matches371 original
+sequences /567 complete6F1620 roots with actual admission/font/HSV/focus/text
+children and original vtable. Signed timing, conditional clipping, saved versus
+late reads and both font records are verified; production UI remains open.
+
 [Message surface consumer](MESSAGE_TEXT_1006.md) matches348 complete original
 600830 roots through actual CRT/probe/fit/width/alignment/text/glyph children.
 Scratch/scroll/segment/box/pixel state is verified. Actual zero-context IME runs;

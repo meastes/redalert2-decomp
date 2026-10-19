@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Message node drawing](MESSAGE_NODE_DRAWING_1006.md) uses independently
+inspected/executed exact-base node/admission/font/focus/HSV/text instructions and
+constructor-associated original vtable. Existing authored HSV is reused and
+verified inside the caller. No public/YR/CRT/lifted code or new dependency/read.
+
 [Message surface consumer](MESSAGE_TEXT_1006.md) follows independently inspected/
 executed exact-base600830, CRT/probe and existing text instructions. No public/YR/
 recomp/CRT source, extracted payload, new dependency or runtime executable read

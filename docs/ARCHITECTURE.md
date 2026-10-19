@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Message node drawing](MESSAGE_NODE_DRAWING_1006.md) joins complete6F1620
+admission/font/HSV/focus/typewriter to actual text pixels over existing node/slot/
+focus records. All371 sequences /567 original calls match. List traversal,
+production ownership and SDL visible text remain open.
+
 [Message surface consumer](MESSAGE_TEXT_1006.md) joins complete600830 scratch,
 copy/splice/mask, fitting/scrolling and segment control to actual aligned text and
 pixels. All348 original calls match. IME/fill/cursor leaves and initial records
