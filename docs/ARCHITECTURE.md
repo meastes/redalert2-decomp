@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Complete software refresh pixels](SURFACE_REFRESH_PIXELS_1006.md) now joins
+actual copying then actual mark/pixel rebuilding in one zero-mode parent, using
+the same borrowed geometry/pixels/locks. All950 fresh sequences (475 parents)
+and27 guarded replays pass. Actor/resolver/startup/production remain supplied or
+open; no public implementation/dependency or runtime read was added.
+
 [Stock software copy](SURFACE_COPY_1006.md) now joins actual copy/clip/locks/
 blitters/CRT transfers to the zero-mode refresh parent on shared borrowed owners,
 with zero alpha/depth planes. All3,804 standalone/642 parent fresh calls and24

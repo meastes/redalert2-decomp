@@ -1026,3 +1026,9 @@ target_link_libraries(surface-refresh-copy-vectors PRIVATE ra2_render OpenSSL::C
 if(BUILD_TESTING)
   add_test(NAME surface-refresh-copy-domain COMMAND surface-refresh-copy-vectors --guards)
 endif()
+
+add_executable(surface-copy-mark-pixels-vectors tests/surface_copy_mark_pixels_vectors.cpp)
+target_link_libraries(surface-copy-mark-pixels-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME surface-copy-mark-pixels-domain COMMAND surface-copy-mark-pixels-vectors --guards)
+endif()

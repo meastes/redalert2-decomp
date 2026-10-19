@@ -4,6 +4,9 @@
 #include "render/SurfaceMarkPixels.hpp"
 #include "assets/PreparedData.hpp"
 #endif
+#ifdef RA2_SURFACE_COPY_MARK_PIXELS
+#include "render/SurfaceRefreshPixels.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -70,10 +73,27 @@ void run(std::istream& in){
   marks.pixel24,
   [&](auto& a,auto p,auto n,auto value){std::cout<<"S "<<sid(a)<<' '<<p<<' '<<n<<' '<<value<<' ';},
   [&](auto& a,auto depth){std::cout<<"L "<<sid(a)<<' '<<depth<<' ';}};
+#ifndef RA2_SURFACE_COPY_MARK_PIXELS
  SurfaceMarkPixelsBinding pixelBinding(marks,pixelServices);
+#else
+ CopySurface copyOwners[2]={
+  {surfaces[0],pixelServices.view(surfaces[0]),{},[&](auto p,auto n,auto v){pixelServices.store(surfaces[0],p,n,v);},[&](auto d){pixelServices.locks(surfaces[0],d);},[&]{return table.width7C(surfaces[0]);}},
+  {surfaces[1],pixelServices.view(surfaces[1]),{},[&](auto p,auto n,auto v){pixelServices.store(surfaces[1],p,n,v);},[&](auto d){pixelServices.locks(surfaces[1],d);},[&]{return table.width7C(surfaces[1]);}}
+ };
+ for(int id=0;id<2;++id)copyOwners[id].observe=[&,id](char kind,auto,auto){if(kind=='R')std::cout<<"G "<<id<<' '<<surfaces[id].width<<' '<<surfaces[id].height<<' ';};
+ SurfaceCopyServices copyServices{[&](RefreshSurface& surface)->CopySurface&{return copyOwners[sid(surface)];}};
 #endif
+#endif
+#ifdef RA2_SURFACE_COPY_MARK_PIXELS
+ int mode=0;SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("unjoined finish");},{}};
+ const auto probe=table.copy8;SurfaceRefreshPixelsBinding binding(table,refresh,marks,copyServices,marks.pixel24);
+ const auto actual=table.copy8;
+ table.copy8=[probe,actual](auto& d,auto* dr,auto* source,auto* sr,auto firstFlag,auto secondFlag){probe(d,dr,source,sr,firstFlag,secondFlag);actual(d,dr,source,sr,firstFlag,secondFlag);};
+ if(f[0])refreshSurfaces(refresh,scratch);else refreshSurfaceMarks(marks);
+#else
  if(f[0]){int mode=0;SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("unjoined finish");},{}};SurfaceRefreshMarksBinding binding(refresh,marks);refreshSurfaces(refresh,scratch);}
  else refreshSurfaceMarks(marks);
+#endif
  std::cout<<"R "<<sid(*first)<<' '<<(bitmap==&maps[1])<<' '<<(buckets==&roots[1])<<' '<<(registry.data()==registries[1].data())<<' '<<changed<<' ';
  for(auto& b:backing)for(auto v:b)std::cout<<unsigned(v)<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';
  for(auto& a:actors)std::cout<<hid(a.owner)<<' ';std::cout<<roots[0][0].count<<' '<<eid(roots[0][0].entries[0])<<' ';
@@ -96,6 +116,14 @@ void guards(){
  int queries=0;SurfaceMarkEntry entry{nullptr,0,0,0};marks.pixel24=[&](auto&,auto&,auto){++calls;};
  SurfaceMarkPixelServices pixelServices{[&](auto&)->SurfacePixelView{++queries;throw std::runtime_error("view fault");},{},{},{}};
  propagated=false;try{SurfaceMarkPixelsBinding bind(marks,pixelServices);need(queries==0);marks.pixel24(surface,entry,0);}catch(const std::runtime_error&){propagated=true;}need(propagated&&queries==1);marks.pixel24(surface,entry,0);need(calls==3);
+#endif
+#ifdef RA2_SURFACE_COPY_MARK_PIXELS
+ std::int32_t lock=0,bpp=2;std::uint32_t offset=0;CopySurface record{surface,{surface.width,lock,bpp,offset,bytes,{},true},{},{},{},{}};
+ int resolutions=0,restored=0;SurfaceCopyServices owners{[&](auto& receiver)->CopySurface&{need(&receiver==&surface);++resolutions;return record;}};
+ table.copy8=[&](auto&,auto*,auto*,auto*,auto,auto){++restored;};marks.pixel24=[&](auto&,auto&,auto){++restored;};refresh.finish6324A0=[&]{++restored;};
+ FillRect rect{0,0,1,1};SurfaceMarkEntry point{nullptr,0,0,0};propagated=false;
+ try{SurfaceRefreshPixelsBinding bind(table,refresh,marks,owners);need(resolutions==0);table.copy8(surface,&rect,&surface,&rect,0,1);marks.pixel24(surface,point,0x1234);need(bytes[0]==0x34&&bytes[1]==0x12&&lock==0);refresh.finish6324A0();}catch(const std::runtime_error&){propagated=true;}
+ need(propagated&&resolutions>0);table.copy8(surface,&rect,&surface,&rect,0,1);marks.pixel24(surface,point,0);refresh.finish6324A0();need(restored==3);
 #endif
  std::cout<<"surface refresh marks guards PASS\n";
 }

@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Complete zero-mode refresh with copy and mark pixels — 2026-10-19 UTC
+
+A single scoped binding now joins actual634030 -> copy8/clip/stock lock/transfers
+->6324A0 ->774220 on the same borrowed geometry/pixels/locks. Copy width queries
+use the actual stock getter and occur before mark admission. Bindings make no
+queries and restore on faults. Read [SURFACE_REFRESH_PIXELS_1006.md](SURFACE_REFRESH_PIXELS_1006.md).
+
+All950 fresh sequences match, including475 complete parents,475 actual copy8/
+468 transfers and4,493 actual mark writes. Thirty-five Python checks, nine focused
+CTests/profile and27 guarded replays pass. Fresh prior supplied-copy marks retain
+all950 outputs after strengthening inherited input guards. Original21.379s/native
+.068s; prior mark14.479s/.064s; configs7.259s/10.790s, builds7.538s/7.638s. Other
+costs private; task/repair wall unavailable. No build/proof/comparison failure.
+Receipt: `private/boot-camp-20261019/surface-copy-mark-pixels-receipt-a1.json`.
+App/owner hashes retain earlier106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual actor C0/CC and663D30. Preliminary inspection shows shared41B410 C0
+but distinct Infantry509270/Building41B2E0 CC; these remain unproved, as does the
+resolver. Preserve independent actor/type/House identities. Nonzero632000/stock
+surface startup, coverage/redraw/power, production/warm/scan and diplomacy/action37
+remain open. Ordinary SDL Objective1 and both games incomplete; goal active.
+No workers/Windows/downloads/runtime-read expansion.
+
 ## Stock software copy and refresh parent join — 2026-10-19 UTC
 
 Actual774F00/434AE0/434B40 zero-alpha/depth transfers now reuse the single775190

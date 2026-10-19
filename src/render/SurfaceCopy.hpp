@@ -12,6 +12,8 @@ struct CopySurface {
     std::function<void(char,std::int32_t,std::int32_t)> observe;
     FillStoreTrace stores;
     PixelLockTrace locks;
+    // Optional actual stock getter binding, including caller diagnostic probes.
+    std::function<std::int32_t()> width7C;
 };
 inline void copyObserve(CopySurface& s,char kind,std::int32_t x=0,std::int32_t y=0){
     if(s.observe)s.observe(kind,x,y);
@@ -21,7 +23,7 @@ inline RefreshRect copySurfaceRect(CopySurface& s){
 }
 inline std::int32_t copySurfaceBpp(CopySurface& s){copyObserve(s,'B');return s.pixels.bytes10;}
 inline std::uint32_t copySurfacePitch(CopySurface& s){
-    copyObserve(s,'P');return surfacePixelPitch(s.pixels,[&]{copyObserve(s,'W');return refreshSurfaceWidth(s.geometry);});
+    copyObserve(s,'P');return surfacePixelPitch(s.pixels,[&]{copyObserve(s,'W');return s.width7C?s.width7C():refreshSurfaceWidth(s.geometry);});
 }
 inline std::optional<std::uint32_t> copySurfaceLock(CopySurface& s,std::int32_t x,std::int32_t y){
     copyObserve(s,'K',x,y);
