@@ -24,6 +24,46 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static void dirtyBindingCheck(BootCampWalkWorld& w,int actor){
+        auto& membership=w.walking_->membership();
+        const int cell=membership.cellId(membership.walkMap().coordinate(w.actor(actor).ground.position));
+        const auto check=[&](int id){
+            auto& attributes=membership.attributes(id);auto& resident=w.cells_.at(std::size_t(id));
+            const auto saved=attributes;const auto savedResident=resident;
+            attributes.overlay=-1;attributes.overlayData=48;attributes.input.slope=0;attributes.input.flags=0;resident.head=actor;
+            if(w.dirtyCell(id)!=CellDirtyEffectExit::Overlay)throw std::runtime_error("Dirty binding lost actual overlay");
+            attributes.overlay=126;attributes.overlayData=47;
+            if(w.dirtyCell(id)!=CellDirtyEffectExit::OverlayData)throw std::runtime_error("Dirty binding lost actual overlay data");
+            attributes.overlayData=48;attributes.input.slope=1;
+            if(w.dirtyCell(id)!=CellDirtyEffectExit::Slope)throw std::runtime_error("Dirty binding lost actual slope");
+            attributes.input.slope=0;attributes.input.flags=0x20000;
+            if(w.dirtyCell(id)!=CellDirtyEffectExit::Flags)throw std::runtime_error("Dirty binding lost actual flags");
+            attributes.input.flags=0;resident.head=-1;
+            if(w.dirtyCell(id)!=CellDirtyEffectExit::Empty)throw std::runtime_error("Dirty binding lost actual primary resident");
+            resident.head=actor;bool refused=false;
+            try{w.walking_->dirty(id);}catch(const std::invalid_argument&){refused=true;}
+            if(!refused)throw std::runtime_error("Production dirty callback silently accepted unrecovered resident effect");
+            attributes=saved;resident=savedResident;
+        };
+        check(cell);check(int(w.map_->cells.size())); // Shared fallback has its own actual resident record.
+        auto warm=w.clone();
+        auto& source=membership.attributes(cell);const auto saved=source;
+        source.overlay=126;source.overlayData=48;source.input.slope=0;source.input.flags=0;
+        warm->walking_->dirty(cell); // Must not consult the now-refusing source Cell.
+        source=saved;
+        auto survivor=warm->clone();warm.reset();survivor->walking_->dirty(cell);
+    }
+    static void observeCrossingDirty(BootCampWalkWorld& w,int actor,int& calls){
+        const auto bound=w.walking_->dirty;
+        w.walking_->dirty=[&w,actor,&calls,bound](int cell){
+            auto& membership=w.walking_->membership();
+            const auto position=w.actor(actor).ground.position;
+            const int expected=membership.cellId(membership.walkMap().coordinate(position));
+            if(cell!=expected||w.residentHead({std::int16_t(position.x/256),std::int16_t(position.y/256)})!=actor)
+                throw std::runtime_error("Crossing dirty must use current actual Cell after insertion");
+            bound(cell);++calls;
+        };
+    }
     static void saltRecalculationBuffers(BootCampWalkWorld& w,MapInputPosition p){
         auto& m=*w.map_;const int slot=mapAttributeBufferIndex(p,m.width,m.height,int(m.buffer4.size()/4));
         m.buffer4[slot*4]=0xfe;m.buffer4[slot*4+1]=0xfe;m.buffer10[slot*10+8]=0xfe;
@@ -1874,7 +1914,14 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual GI membership discovery: live mode/House, Cell gates, repeated notify, source isolation/destruction and no synthetic objective PASS\n";
     }
     std::string status;int acceptedRoutes=0;
+    {
+        const auto before=snapshot(world);auto dirty=world.clone();
+        BootCampWalkWorldInspection::dirtyBindingCheck(*dirty,player);
+        require(snapshot(world)==before,"Actual dirty binding checks changed source owners");
+        std::cout<<"Actual crossing dirty: live Cell/fallback fields, resident refusal, clone/source-destruction isolation PASS\n";
+    }
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);
+        int dirtyCalls=0;BootCampWalkWorldInspection::observeCrossingDirty(trial,player,dirtyCalls);
         require(trial.move(player,57+dx*2,89+dy*2,status),"Every two-Cell starting direction must be usable");++acceptedRoutes;
         const int targetSlot=(89+dy*2)*512+(57+dx*2);const auto* target=trial.map().table.at(std::size_t(targetSlot));
         require(target&&trial.actor(player).target494==target&&target->position==MapInputPosition{std::int16_t(57+dx*2),std::int16_t(89+dy*2)},
@@ -1887,6 +1934,7 @@ int main(int argc,char** argv){try{
         const auto before=snapshot(trial);require(!trial.move(player,57,89,status),"Moving retarget must refuse");
         require(snapshot(trial)==before,"Moving retarget changed live state");
         finish(trial,player);const auto p=trial.actor(player).ground.position;
+        require(dirtyCalls>0,"Actual GI journey must invoke recovered dirty callback at Cell crossings");
         // Independent image observation: GI Ready/Walk directions are screen
         // N,NW,W,SW,S,SE,E,NE. Real route1 moves right; route5 moves left.
         constexpr std::array<unsigned,8> spriteDirections{7,6,5,4,3,2,1,0};
