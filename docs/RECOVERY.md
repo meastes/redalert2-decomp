@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) match108 original
+roots through7 broadcasts/119 Infantry/119 Building inherited callbacks. Actual
+stock Tag410260 coordinates correct an earlier supplied association. A4 native
+trace repair reuses guarded A3 originals; named effects/production remain open.
+
 [Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) matches871 original
 sequences/1,071 roots through complete Foot/Infantry/Building Tag-profile entries
 and actual inherited/numeric/map children.448 old parent projections remain exact.

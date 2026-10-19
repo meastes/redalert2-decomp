@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint discovery with typed expiration recipients — 2026-10-19 UTC
+
+Separate complete waypoint/discovery/Tag broadcast now reaches actual Infantry/
+Foot/Building inherited expiration on shared mutable actors/radio/Owner/Mission/
+Next/Cells/fallback. All108 original sequences match, including7 broadcasts with
+119 Infantry/119 Building recipients. Read
+[MISSION_WAYPOINT_TYPED_1006.md](MISSION_WAYPOINT_TYPED_1006.md).
+Stock Tag coordinates are actual410260 global-word copies, not Object positions.
+Named deeper effects/startup remain supplied; production recipients/reveal and
+live objectives remain unjoined/disabled.
+
+Both builds,141 normal/140 sanitizer CTests and1,446 Python tests pass. Final
+new108/prior448 Techno/871 typed families pass normal/sanitizer/uncached replays.
+61 prior binaries retain app/owner/106-tick SDL scope;4 expiration runners rebuild,
+2 new joined runners have explicit identities. No new GUI acceptance or closed
+finalizer rerun. A1 association/A2 coverage/A3 observer failures remain distinct;
+A4 native repair reuses saved A3 originals. Receipt:
+`private/boot-camp-20261018/waypoint-typed-receipt-a4.json`.
+Next required stock getter/target effects, production Building recipients, reveal/
+full warm isolation/ordinary SDL objective gates. Both games incomplete; goal
+active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Typed Foot/Infantry/Building Tag expiration — 2026-10-19 UTC
 
 Separate complete Foot4C8460/Infantry501CB0/Building449E40 now join the actual

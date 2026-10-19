@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint typed recipients](MISSION_WAYPOINT_TYPED_1006.md) bind actual Infantry/
+Building expiration to the existing broadcast and discovery chain. A live Owner
+view bridges logical House handles without mirrors; radio/Mission/Next/Cell fields
+share owners. Stock Tag coordinates copy global words. Production stays unjoined.
+
 [Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) borrows the same
 inherited owners plus Foot/Infantry/Building fields and independent backings.
 Actual map/coordinates/Mission/kind/health-ratio children retain late reads and

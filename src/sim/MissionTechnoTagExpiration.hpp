@@ -4,6 +4,23 @@
 #include <array>
 
 namespace ra2 {
+// Borrow either a pointer field or a caller's live logical identity field. The
+// latter maps handles without a mirrored Owner. Accessors must only read/write
+// that field; they must not perform gameplay queries or invoke observers.
+class MissionExpirationOwnerView {
+    std::function<const void*()> read_;
+    std::function<void(const void*)> write_;
+public:
+    MissionExpirationOwnerView(const void*& owner)
+        :read_([&owner]{return owner;}),write_([&owner](const void* p){owner=p;}){}
+    MissionExpirationOwnerView(std::function<const void*()> read,
+                               std::function<void(const void*)> write)
+        :read_(std::move(read)),write_(std::move(write)) {
+        if(!read_||!write_)throw std::invalid_argument("Expiration Owner requires live field access");
+    }
+    operator const void*()const{return read_();}
+    MissionExpirationOwnerView& operator=(const void* value){write_(value);return *this;}
+};
 struct MissionRadioTagExpiration {
     MissionTagObjectReferences object;
     MissionExpirationVector<const void*>& connections;
@@ -65,7 +82,7 @@ struct MissionTechnoTagExpiration {
     MissionExpirationChain passengers;
     const void*& link108;
     const void*& link1B0;
-    const void*& owner1B4;
+    MissionExpirationOwnerView owner1B4;
     const void*& service208;
     const void*& link20C;
     const void*& target228;
@@ -157,7 +174,8 @@ inline void expireMissionTechnoTag(MissionTechnoTagExpiration t,
     }
     if(t.target22C==subject.identity)clear(t.target22C,0x22c);
     if(t.owner1B4==subject.identity) {
-        clear(t.owner1B4,0x1b4);t.byte372=0;if(store)store(id,0x372,0,nullptr);
+        t.owner1B4=nullptr;if(store)store(id,0x1b4,0,nullptr);
+        t.byte372=0;if(store)store(id,0x372,0,nullptr);
     }
     requireMissionExpirationService(s.predicateC0);
     if(s.predicateC0()) {
