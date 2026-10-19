@@ -48,6 +48,7 @@ public:
         std::int16_t cell454=0,cell456=0; // Supplied unused stock Building fields.
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
+        std::int32_t radarTimerStart13c=-1,radarTimerRemaining144=0; // Supplied startup.
         bool operator==(const StructureSightState&)const=default;
     };
     struct StructureSight {
@@ -58,6 +59,7 @@ public:
     };
     StructureSight structureSight(int actorKey);
     const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
+    const std::uint8_t& structureRadarTypeFlag(const void* type)const;
     const StructureSightState& structureSightState(int actorKey)const;
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.

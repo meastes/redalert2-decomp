@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Actual Boot Camp radar actor services](RADAR_DEVICE_REFRESH_1006.md) now borrow
+live GI/Building/type/House/timer fields through the existing stock actor kernels,
+shared actual map and device-backed storage. Both refresh branches handle mixed
+markers and actual ownership/alliance/color/timer changes in the owner check.
+Startup, marker placement, palettes/flash divisor and scheduling remain explicit
+boundaries. No runtime executable read, SDL radar or live sight adoption was added.
+
 [Actual Boot Camp radar map binding](RADAR_DEVICE_REFRESH_1006.md) now scopes
 shared refresh over the mutable map's actual floor cache/table/fallback and
 visibility12C/13C fields, with terrain140 borrowed independently. Cell13C has

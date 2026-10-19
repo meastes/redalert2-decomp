@@ -15,6 +15,7 @@ namespace ra2 {
 // mission records are owned but no scheduler/action effects invoke them in play;
 // no original startup/pathfinding claim.
 class BootCampWalkWorld {
+    friend class BootCampRadarActors; // Pure borrowed render views on these owners.
     friend struct BootCampWalkWorldInspection; // Private-data ownership regression checks only.
 public:
     // Persistent supplied actor fields not yet consumed by other production
@@ -120,6 +121,7 @@ public:
     BootCampVisibilityWorld& visibilityWorld(){return *visibilityWorld_;}
     const BootCampVisibilityWorld& visibilityWorld()const{return *visibilityWorld_;}
     int tick()const{return globals_.tick;}
+    const int& tickOwner()const{return globals_.tick;}
     int residentHead(TerrainCellPoint,bool elevated=false)const;
     int composeClosestResident(Coord cellPoint,int x=0,int y=0,bool elevated=false,int ignore=-1){
         const auto identity=walking_->cellIdentity(cellPoint);

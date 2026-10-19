@@ -1,5 +1,13 @@
 # Stock actors, Houses and schemes in nonzero radar drawing
 
+The actual-owner integration now lives in
+[Boot Camp radar refresh](RADAR_DEVICE_REFRESH_1006.md). Its scoped adapter borrows
+actual GI/Building/type/House/timer fields and uses the shared map/device storage.
+Marker placement, palettes/startup, coverage callers and scheduling remain open.
+The2,835-row origin below retains its historical scope; current replay correctly
+refuses its changed oracle identities. The newer940-row coverage/refresh origin
+provides matching current stock-child expectations; no old receipt is relabeled.
+
 `RadarActorsBinding` joins stock Infantry/Building type80->84, Owner3C, local
 House4F52B0, object alliance4E5580, C0/CC, House RGB, timer fields and actual
 663D30/locale-zero781F20 resolution beneath complete632000/nonzero634030.
@@ -139,16 +147,18 @@ content enters Git. No new license notice or runtime executable read was added.
 ./run.command --boot-camp-walk
 # This runtime does not adopt the new recovery composition.
 DEVELOPER_DIR=/Library/Developer/CommandLineTools build/tools-env/bin/cmake \
-  --build build/native --target radar-actor-pixels-vectors
+  --build build/native --target coverage-radar-refresh-vectors boot-camp-walk-check
 PYTHONHASHSEED=0 PYTHONPATH=tools:tests build/tools-env/bin/python -B tools/run_evidence.py \
-  --audit private/boot-camp-20261019/radar-actor-replay-new.audit.json \
-  tests/compare_radar_actor_pixels.py --exe private/official-1006-probe/game.exe \
-  --native build/native/radar-actor-pixels-vectors \
-  --expectations private/boot-camp-20261019/radar-actor-pixels-fresh-a2/expected.json \
-  --report private/boot-camp-20261019/radar-actor-replay-new.json
+  --audit private/NEW-RADAR-ACTORS.audit.json \
+  tests/compare_coverage_radar_refresh.py --exe private/official-1006-probe/game.exe \
+  --native build/native/coverage-radar-refresh-vectors \
+  --expectations private/boot-camp-20261019/coverage-radar-refresh-fresh-a1/expected.json \
+  --report private/NEW-RADAR-ACTORS.json
 ```
 
-Use new destinations. For fresh original execution replace `--expectations` and
+This current command compares940 coverage/refresh sequences with stock actor
+children and reports actual reuse hits/misses; it does not replay the historical
+2,835-row corpus. Use new destinations. For fresh original execution replace `--expectations` and
 `--report` with `--output private/boot-camp-20261019/NEW`; it requires host JIT
 permission. Sanitizer replay uses `build/sanitize/radar-actor-pixels-vectors`;
 `--uncached` before the comparison script disables inspection reuse. Original

@@ -14,6 +14,7 @@ struct BootCampBuildingExpirationType {
     std::uint8_t veteranSight271=0,eliteSight283=0;
     // Meanings and stock initialization not recovered; zero startup supplied.
     std::uint8_t flag534=0,flagADD=0;
+    std::uint8_t radarFlag1ff=0; // Supplied type startup.
 };
 // Values only: copying this record does not copy any bound callbacks or views.
 struct BootCampBuildingExpirationState {
