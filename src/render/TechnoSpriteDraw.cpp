@@ -87,11 +87,11 @@ void drawTechnoSprite(const TechnoSpriteFields& a,const BuildingSpriteRequest& r
     brightness=need(s.brightness3f8)(brightness);
     if(need(s.predicate32c)())brightness=need(s.status6d86f0)(brightness);
     if(std::uint32_t(mode)>4u)return;
-    const auto blit=[&](int frame,int f,int z,int gradient,int light,std::array<int,4> tail){
+    const auto blit=[&](int frame,int f,int z,int gradient,int light,std::array<int,4> tail,const void* auxiliary=nullptr){
         const auto* surface=need(s.surface83995c)();
-        need(s.draw49eea0)({r.image,frame,point,r.clip,f,0,z,gradient,light,tail,converter,surface});
+        need(s.draw49eea0)({r.image,frame,point,r.clip,f,0,z,gradient,light,tail,converter,surface,auxiliary});
     };
-    blit(r.frame,flags|0x600,sub(adjust,2),r.tail[0],brightness,{r.tail[3],r.tail[4],r.tail[5],r.tail[6]});
+    blit(r.frame,flags|0x600,sub(adjust,2),r.tail[0],brightness,{r.tail[3],r.tail[4],r.tail[5],r.tail[6]},r.auxiliaryImage);
     if((mode==0||mode==1)&&shadow){
         const int z=sub(-4,height());if(byte(0x37c,a.flag37c))point.y=sub(point.y,14);
         auto image=need(s.image)(r.image);const int frame=add(int(need(image.count)())/2,r.frame);

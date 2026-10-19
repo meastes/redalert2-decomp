@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Original sprite auxiliary depth pixels — 2026-10-19
+
+Read [SPRITE_DEPTH_PIXELS_1006.md](SPRITE_DEPTH_PIXELS_1006.md).
+The shared raw/RLE kernel now consumes Renderer-owned normalized BUILDNGZ through
+an explicit Building -> Techno -> Renderer host identity, separate from diagnostic
+32-bit words.480 complete original wrapper calls verify signed8 depth subtraction,
+auxiliary row-phase bypass, raw intersection-only behavior, left-skip zero-run
+excess, invalid frames and clipping;48 calls use actual normalized asset bytes.
+Encoded SHP row boundaries are retained to reproduce that skip effect. Actual
+Boot Camp owners preserve null-depth drawing and add visible depth-bound body /
+null-depth shadow drawing, including missing/foreign/contradictory refusals.
+
+The accepted auxiliary profile is raw format1 with nonnegative adjusted origins;
+negative origins and compressed auxiliary backing refuse. File/heap/cache/decoder,
+startup/global-token association and invocation remain supplied. No production
+frame/sight/arrival/Objective1 schedule is enabled. Both games remain incomplete;
+only Apple Silicon macOS is tested. Existing walking: `./run.command --boot-camp-walk`.
+Normal/sanitizer each replay6,032 original answers with zero misses;215/214 CTests,
+23 Python guards, both actual owners, four exact profile refusals and SDL256ticks
+pass. Horizontal GI captures retain prior hashes. Generation6.187s; final builds
+53.07s/53.84s, owners8.88s/81.79s, SDL7.06s; concurrent costs nonadditive. Initial
+JIT/display sandbox failures, a reference-member test compile failure and an ad hoc
+refusal-check indexing mistake remain rejected at their true scopes. No pixel
+mismatch. Receipt: `private/sprite-depth-pixels-receipt-a1.json`.
+Local validation is not independent acceptance. Next
+finish the remaining original Building frame children/owner binding before
+scheduling pixels; retain genuine sight/arrival and lesson effects as separate
+requirements. No workers, runtime-read expansion or Windows/system/Xcode/DRM action.
+
+
 ## Original Building depth-image owner — 2026-10-19
 
 Read [BUILDING_DEPTH_IMAGE_1006.md](BUILDING_DEPTH_IMAGE_1006.md).

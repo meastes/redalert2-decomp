@@ -147,7 +147,7 @@ public:
     int unitBrightnessAt(const MapCell&) const;
     // Supplied asset scheme -> existing converter association, no new palette cache.
     SpriteConverterSelectionServices spriteConverterSelectionServices()const;
-    // Explicit preparation only; optional-depth drawing remains refused.
+    // Explicit preparation only; no constructor or SDL-frame scheduling.
     std::shared_ptr<const ShpImage> prepareBuildingDepthImage();
     const ShpImage* buildingDepthImage()const{return buildingDepthImage_.get();}
     const UnitLightConverter& unitConverter() const {return houseUnitConverter(houseConverters_,houseScheme_);}
@@ -160,7 +160,7 @@ public:
     void draw(const Simulation& sim,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawMap(); // Terrain/scenery inspection, without a dummy actor/Simulation.
     // Explicit unscheduled ordinary SHP pixels on this renderer's current planes.
-    // Supplied converter/surface association; null optional depth image; unused frame/offset words retained.
+    // Supplied converter/surface association; optional depth borrows this renderer owner.
     BlitStats drawBuildingSpritePixels(const ShpImage&,const TechnoSpriteBlit&);
     void drawOwned(const Simulation&,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
     void drawOwned(OwnedUnitDrawFrame,OwnedUnitDrawScene&,bool terrainOcclusion=true,bool shadows=true,bool useShadowCache=true,bool useVoxelCache=true);
