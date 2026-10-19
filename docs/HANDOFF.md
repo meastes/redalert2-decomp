@@ -1,5 +1,21 @@
 # Handoff — original Boot Camp recovery
 
+## Verified waypoint reveal child — 2026-10-19 UTC
+
+Separate unwired complete6B0670 now matches1,327 original roots: repeated Cell
+flags/level queries, signed height/word wrapping and two reveal calls with late
+rules/House/scale reloads. Read [MISSION_WAYPOINT_REVEAL_1006.md](MISSION_WAYPOINT_REVEAL_1006.md).
+Waypoint/map/reveal-area children and initial owners remain supplied in this proof;
+production action17 still records its child. No terrain reveal/live objective claim.
+
+Both builds,131 normal/130 sanitizer CTests and1,416 Python tests pass. Normal/
+sanitizer/uncached replays retain1,327 hits/zero misses.27 prior runners/application/
+checks are hash-identical; closed original/owner/SDL scopes remain unchanged.
+Private receipt: `private/boot-camp-20261018/waypoint-reveal-receipt-a1.json`.
+Next actual waypoint/reveal-area/visibility owner joins and warm preview isolation,
+then remaining effects/live arrival/ordinary objective acceptance. No workers,
+Windows actions/downloads/runtime-read expansion. Both games incomplete; goal active.
+
 ## Native message frames and diagnostic visible text — 2026-10-19 UTC
 
 Boot Camp now runs actual message expiry/drawing each SDL frame using a supplied

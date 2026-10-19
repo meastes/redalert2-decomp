@@ -1,5 +1,9 @@
 # Architecture and bounded milestone
 
+[Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) adds separate SDL-free complete
+6B0670 orchestration over supplied waypoint/Cell/reveal services, retaining repeated
+queries and late globals. Production action17/visibility integration remains open.
+
 [Native message frames](MESSAGE_FRAME_1006.md) now compose only actual fill/glyph
 stores over terrain with supplied wall-clock expiry/draw scheduling. Warm clones
 remain isolated. An injected diagnostic clone displays stock objective text in
