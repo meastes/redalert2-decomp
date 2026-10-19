@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Actor marker buckets](RADAR_MARKER_BUCKETS_1006.md) now recover complete631910/
+631AF0 with stock vectors, geometry/kinds, dirty production and reused overlap
+movement. RadarStorage owns the same buckets used by drawing; actual GI/Building/
+House fields feed explicit insertion/removal -> both actual-map/device refresh
+branches. Startup/coordinates/palettes and retire/rebind policy stay explicit;
+complete footprint/placement callers and live sight/SDL scheduling remain open.
+
 [Marker coordinates and dirty points](RADAR_MARKER_PLACEMENT_1006.md) now recover
 complete631BA0/632620 using the existing point vector/getters/FTOL. RadarStorage
 owns one1258 queue/14D5 flag and explicitly borrows its refresh surface/bitmap;

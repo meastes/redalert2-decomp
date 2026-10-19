@@ -49,6 +49,7 @@ public:
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         std::int32_t radarTimerStart13c=-1,radarTimerRemaining144=0; // Supplied startup.
+        std::int32_t radarX1a0=0,radarY1a4=0; // Supplied marker startup.
         bool operator==(const StructureSightState&)const=default;
     };
     struct StructureSight {

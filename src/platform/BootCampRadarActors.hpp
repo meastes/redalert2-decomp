@@ -2,6 +2,7 @@
 #pragma once
 #include "platform/BootCampWalkWorld.hpp"
 #include "render/RadarActors.hpp"
+#include "render/RadarMarkerBuckets.hpp"
 namespace ra2 {
 // Scoped host association, not a second actor/House simulation. All consumed
 // fields belong to the existing Walk/Structure/type/mission House owners.
@@ -72,6 +73,17 @@ public:
         savedIndex_=std::move(marks_.houseIndex15F40);marks_.houseIndex15F40=std::move(index);
     }
     const RadarPixelActorWorld& world()const{return actors_;}
+    // Pure borrowed associations for explicit marker operations. Stock kind2C
+    // is constant15/6; clamped1A0/1A4 remain on the actual actor owners.
+    RadarMarkerBucketServices markerServices(){
+        RadarMarkerBucketServices s;
+        s.kind2C=[this](auto p){const auto id=owner_.sightActorId(p);return owner_.actors_.contains(id)?15:6;};
+        s.owner1B4=[this](auto p){return actorOwner(owner_.sightActorId(p));};
+        s.position=[this](auto p){const auto id=owner_.sightActorId(p);
+            if(owner_.actors_.contains(id)){auto& a=owner_.actors_.at(id);return RadarMarkerPosition{a.radarX1a0,a.radarY1a4};}
+            auto& a=owner_.missionWorld_->structureSight(id).fields;return RadarMarkerPosition{a.radarX1a0,a.radarY1a4};
+        };return s;
+    }
     ~BootCampRadarActors(){marks_.houseIndex15F40=std::move(savedIndex_);}
     BootCampRadarActors(const BootCampRadarActors&)=delete;
     BootCampRadarActors& operator=(const BootCampRadarActors&)=delete;

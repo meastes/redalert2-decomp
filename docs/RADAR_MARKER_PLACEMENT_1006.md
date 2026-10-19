@@ -1,5 +1,9 @@
 # Radar marker coordinates and dirty-point production
 
+The next layer is now joined in [actor marker buckets](RADAR_MARKER_BUCKETS_1006.md):
+complete631910/631AF0 use the same dirty queue and actual-owner drawing buckets.
+Complete actor footprint/placement callers and production scheduling remain open.
+
 `RadarMarkerPlacement.hpp` recovers complete631BA0 and632620 on the supplied
 base executable:4,485,392 bytes, SHA256
 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
@@ -82,13 +86,12 @@ facing recheck remains a separate successful actual SDL observation.
 
 ## Next joined producer
 
-Inspect/recover complete631910 insertion and631AF0 removal on the same actor
-buckets and dirty queue. Insertion has player-owned prepend versus other-owned
-append and different count-store order. Its fourth entry word stores the actor
-identity again; it must not be treated as numeric padding. Retain offscreen
-Building rejection, non-Building clamp/actor1A0/1A4 stores, duplicate bypass,
-failed-growth refresh and inactive tails. Resolve actual stock16-byte vector
-resize/find and CRT move children before claiming complete composition.
+Complete631910 insertion and631AF0 removal, stock16-byte vector resize/find and
+CRT movement are now joined; see the newer actor-marker note above. Preserve
+player prepend/other append order, repeated actor trailer, offscreen Building
+rejection, clamped1A0/1A4 stores, duplicate bypass and failed-growth refresh.
+Next recover the actual actor registration/footprint/placement callers on these
+same owners before production scheduling.
 
 Hash-checked static direct-call inspection finds631910 at451845/6D74E7 and631AF0
 at4518A5/6D7517. Coordinate helper callers include42DE5A/6C487C/6D81AD/6D82E2.

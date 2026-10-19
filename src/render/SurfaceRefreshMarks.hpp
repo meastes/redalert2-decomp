@@ -8,9 +8,15 @@ namespace ra2 {
 struct SurfaceMarkEntry {
     const void* actor;
     std::int32_t x,y;
-    std::uint32_t padding;
+    // Logical original fourth word. Marker producers repeat the actor identity;
+    // older drawing fixtures may retain an uninterpreted numeric sentinel here.
+    std::uintptr_t trailer;
 };
-struct SurfaceMarkBucket { std::span<SurfaceMarkEntry> entries;std::int32_t count; };
+struct SurfaceMarkBucket {
+    std::span<SurfaceMarkEntry> entries;
+    std::int32_t count=0,capacity=0,growth=10;
+    std::uint8_t valid=1,owns=0;
+};
 using SurfaceMarkBuckets=std::array<SurfaceMarkBucket,256>;
 struct SurfaceMarkBitmap { std::span<std::uint8_t> bytes;std::size_t origin; };
 struct SurfaceMarkPalette { std::int32_t format4;std::span<const std::uint8_t> data174; };

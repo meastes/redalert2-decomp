@@ -832,6 +832,82 @@ int main(int argc,char** argv){try{
                         warm->actor(gi).radarTimerRemaining144==2&&warm->actor(gi).alternateHouse410==playerHouse&&
                         warm->missionWorld().house(playerHouse).radarColor55e9==std::array<std::uint8_t,3>{248,128,64}&&snapshot(world)==before,
                         "Warm actor/House/type/timer state must survive source destruction without source mutation");
+                {
+                    // Same storage-owned buckets for production of entries and
+                    // both existing drawing branches. Coordinates remain explicit;
+                    // no actor footprint or frame/sight scheduler is supplied here.
+                    const auto operate=[&](BootCampWalkWorld& owner,const auto& operation){
+                        current=owner.visibilityWorld().house(owner.missionWorld().currentHouse());
+                        RadarPixelServices activePixels{current,mode,storage.firstOwner(),storage.secondOwner(),storage.scaleOwner(),
+                            zero,zero,zero,zero,dirty,storage.markerBucketsOwner(),shifts,owner.tickOwner()};
+                        activePixels.flashDivisor90=[] {return 1;};
+                        SurfaceMarkServices activeMarks{storage.firstOwner(),storage.markerBucketsOwner(),bitmap,actualRegistry};
+                        SurfaceRefreshServices activeRefresh{mode,storage.firstOwner(),storage.secondOwner(),{}, {}};
+                        BootCampRadarActors borrowed(owner,activePixels,activeMarks,actualResolver);
+                        const auto markerServices=borrowed.markerServices();operation(markerServices);
+                        RadarRefreshBinding shared(activeRefresh,activeMarks,activePixels,borrowed.world(),tables,owners,{},policy);
+                        owner.visibilityWorld().refreshRadar(activeRefresh,activePixels,scratch,shared);
+                    };
+                    auto& a=BootCampWalkWorldInspection::actorMutable(*warm,gi);a.byte170=0;a.radarTimerRemaining144=0;
+                    const auto* playerIdentity=&warm->actor(gi);const auto* enemyIdentity=&warm->actor(enemy);
+                    const auto* buildingIdentity=warm->missionWorld().structureResident(1019675).identity;
+                    const auto selectedBucket=radarMarkerBucket(4,3);mode=0;
+                    operate(*warm,[&](const auto& service){
+                        const auto p=service.position(playerIdentity);
+                        require(&p.x1A0==&a.radarX1a0&&&p.y1A4==&a.radarY1a4,
+                                "Marker position must borrow actual GI fields");
+                        storage.insertMarker(enemyIdentity,4,3,current,service);
+                        storage.insertMarker(playerIdentity,4,3,current,service);
+                        storage.insertMarker(playerIdentity,4,3,current,service);
+                        const auto& b=(*storage.markerBucketsOwner())[selectedBucket];
+                        require(b.count==2&&b.entries[0].actor==playerIdentity&&b.entries[1].actor==enemyIdentity&&
+                                b.entries[0].trailer==reinterpret_cast<std::uintptr_t>(playerIdentity),
+                                "Actual player insertion must prepend, duplicate must bypass and trailer must retain actor identity");
+                    });
+                    require(storage.getDisplayPixel(4,3)==0x1234,"Generated owned buckets must feed actual zero-mode drawing");
+                    mode=1;operate(*warm,[](const auto&){});
+                    require(storage.getDisplayPixel(4,3)==0xfc08,"Generated owned buckets must feed actual nonzero drawing");
+                    mode=0;operate(*warm,[&](const auto& service){
+                        storage.removeMarker(playerIdentity,4,3,current,service);
+                        const auto& b=(*storage.markerBucketsOwner())[selectedBucket];
+                        require(b.count==1&&b.entries[0].actor==enemyIdentity&&b.entries[1].actor==enemyIdentity,
+                                "Actual removal must shift resident identity and retain inactive tail");
+                    });
+                    require(storage.getDisplayPixel(4,3)==0xbeef,"Removing player marker must expose actual nonplayer marker");
+                    operate(*warm,[&](const auto& service){
+                        storage.removeMarker(enemyIdentity,4,3,current,service);
+                        storage.removeMarker(enemyIdentity,4,3,current,service);
+                    });
+                    const auto location=std::size_t(storage.first()->width*3+4)*2;
+                    require(storage.getDisplayPixel(4,3)==std::uint32_t(storage.terrainPixels()[location])+
+                            (std::uint32_t(storage.terrainPixels()[location+1])<<8),
+                            "Removing final generated marker must restore actual terrain through refresh");
+                    operate(*warm,[&](const auto& service){
+                        const auto beforeBuilding=warm->missionWorld().structureSightState(1019675);
+                        storage.insertMarker(buildingIdentity,-1,2,current,service);
+                        storage.insertMarker(playerIdentity,-1,2,current,service);
+                        require(a.radarX1a0==0&&a.radarY1a4==2&&
+                                warm->missionWorld().structureSightState(1019675)==beforeBuilding&&
+                                (*storage.markerBucketsOwner())[radarMarkerBucket(0,2)].count==1,
+                                "Actual Building offscreen bypass and GI clamped stores must stay distinct");
+                        bool rejected=false;try{storage.insertMarker(&world.actor(gi),-1,2,current,service);}catch(const std::invalid_argument&){rejected=true;}
+                        require(rejected,"Foreign marker actor must refuse before clamped writes");
+                    });
+                    require(storage.getDisplayPixel(0,2)==0x1234,"Clamped actual GI marker must draw from the owned bucket");
+                    auto markerWarm=warm->clone();
+                    require(markerWarm->actor(gi).radarX1a0==0&&markerWarm->actor(gi).radarY1a4==2,
+                            "Warm actual GI clones must retain recovered clamped field values");
+                    // Explicitly retire active borrowed identities before their
+                    // owner dies, then produce entries for the surviving clone.
+                    operate(*warm,[&](const auto& service){storage.removeMarker(playerIdentity,0,2,current,service);});
+                    warm.reset();
+                    operate(*markerWarm,[&](const auto& service){storage.insertMarker(&markerWarm->actor(gi),4,3,current,service);});
+                    require((*storage.markerBucketsOwner())[selectedBucket].entries[0].actor==&markerWarm->actor(gi)&&
+                            storage.getDisplayPixel(4,3)==0x1234&&snapshot(world)==before,
+                            "Explicit retired/rebound markers must survive old owner destruction without source mutation");
+                    operate(*markerWarm,[&](const auto& service){storage.removeMarker(&markerWarm->actor(gi),4,3,current,service);});
+                    std::cout<<"Actual GI/Building radar markers: owned insertion/removal -> both refresh branches, clamp/bypass, tails and explicit warm rebinding PASS\n";
+                }
                 current=&world;
                 std::cout<<"Actual Boot Camp radar actors: mixed GI/Building, live Owner/alternate/type/alliance/color/scheme/timer, warm source destruction PASS (controlled marker placement/palettes)\n";
             }
@@ -851,19 +927,20 @@ int main(int argc,char** argv){try{
                     "Actual Day1 GI projection must fall on the owned radar surface");
             const auto originalDisplay=std::vector<std::uint8_t>(storage.displayPixels().begin(),storage.displayPixels().end());
             std::fill(storage.markBitmap().bytes.begin(),storage.markBitmap().bytes.end(),0);
+            const auto priorCount=storage.dirtyPoints().size();
             storage.queueDirtyPoint(point);storage.queueDirtyPoint(point);
-            require(storage.dirtyPoints().size()==1&&storage.dirtyPoints()[0].x==point.x&&
-                    storage.dirtyPoints()[0].y==point.y&&storage.dirtyFlag()==1,
+            require(storage.dirtyPoints().size()==priorCount+1&&storage.dirtyPoints()[priorCount].x==point.x&&
+                    storage.dirtyPoints()[priorCount].y==point.y&&storage.dirtyFlag()==1,
                     "Actual radar storage must retain one queue entry for a duplicate GI point");
             const auto bit=std::size_t(point.y*storage.first()->width+point.x);
             require((storage.bitmap()[bit/8]&(1u<<(bit&7)))!=0,
                     "Dirty producer and refresh must borrow the same bitmap bytes");
             for(int x=0;x<12;++x)storage.queueDirtyPoint({x,0});
-            require(storage.dirtyPoints().size()==13&&storage.dirtyPoints()[0].x==point.x&&
-                    storage.dirtyPoints()[12].x==11&&storage.dirtyPoints()[12].y==0,
+            require(storage.dirtyPoints().size()==priorCount+13&&storage.dirtyPoints()[priorCount].x==point.x&&
+                    storage.dirtyPoints()[priorCount+12].x==11&&storage.dirtyPoints()[priorCount+12].y==0,
                     "Actual dirty queue growth must retain its GI entry and ordered later points");
             storage.queueDirtyPoint({-1,0});storage.queueDirtyPoint({storage.first()->width,0});
-            require(storage.dirtyPoints().size()==13&&snapshot(world)==before&&
+            require(storage.dirtyPoints().size()==priorCount+13&&snapshot(world)==before&&
                     std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
                     std::equal(originalDisplay.begin(),originalDisplay.end(),storage.displayPixels().begin()),
                     "Explicit dirty requests must preserve mission/Walk/visibility and both pixel owners");

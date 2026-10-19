@@ -1,5 +1,44 @@
 # Handoff — original Boot Camp recovery
 
+## Original marker buckets on actual radar/actor owners — 2026-10-19 UTC
+
+Complete631910/631AF0 now compose stock marker resize/find/clear, rectangle/kinds,
+dirty-point production and reused CRT overlap movement. RadarStorage owns the
+same256 buckets used by both refresh modes; the Boot Camp adapter lends actual
+GI/Building/House/clamped1A0/1A4 fields. Read
+[RADAR_MARKER_BUCKETS_1006.md](RADAR_MARKER_BUCKETS_1006.md).
+
+Actual Day1 checks now insert/prepend/append/duplicate/remove through these
+owners into both drawing branches, expose the underlying nonplayer marker and
+restore terrain after final removal. Clamp stores, Building offscreen bypass,
+foreign refusal, inactive tails and explicit retire-before-destroy/clone rebinding
+pass. Coordinates/geometry/colors/palettes/startup remain controlled. No live
+marker placement, queue consumer, sight/arrival/SDL scheduling or Objective1
+adoption occurred. New1A0/1A4 fields have explicitly supplied zero startup.
+
+334 sequences/763 complete top-level original calls match. Both rebuilt profiles
+reuse334 new,271 helper,940 coverage/refresh and3,804 surface-copy expectations:
+5,349 hits/profile, zero misses.194 normal/193 sanitizer CTests,20 Python checks
+and both final owner profiles pass. New original generation1.159s; broad builds
+31.099/39.961s, CTest driver5.954/14.796s, repair builds10.156/10.010s, final
+owners4.168/45.210s. Initial owner checks failed an obsolete empty-queue assertion;
+both running profiles finished before repairing the test to retain prior entries.
+The passing A1 CTests keep their scope. A receipt assembly initially named a
+nonexistent headless-profile SDL binary, then hashed the actual runners/native
+SDL app. Failed logs/costs remain; no original regeneration or guard bypass.
+Other configuration/inspection/edit/preflight/total wall costs unavailable;
+concurrent durations are not additive. Current hashes/evidence/costs/failures:
+`private/boot-camp-20261020/marker-buckets-receipt-a1.json`.
+
+Next recover/join stock6D74D0/6D7500/6D7530 registration/removal/dirty callers
+with37B, and Building451800/451860/4518C0's live footprint vectors/typeC78
+selection. Complete placement6D8120..6D83C4 still needs its actual permission,
+discovery/screen/timer/registration dependencies before production scheduling.
+These callers are inspected, not yet differentially verified. Continue on the
+same owners; do not synthesize discovery or objective progress. No workers,
+Windows actions, runtime executable reads or SDL ceremony. Local verification is
+not independent acceptance. Goal active; ordinary Objective1/base RA2/YR incomplete.
+
 ## Radar coordinate and dirty-point producers — 2026-10-19 UTC
 
 Complete631BA0/632620 now recover world-coordinate projection and bitmap/point-
