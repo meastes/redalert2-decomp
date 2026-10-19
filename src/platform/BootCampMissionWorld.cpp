@@ -713,6 +713,19 @@ FrameInvalidationRegistry BootCampMissionWorld::buildingInvalidationRegistry(
         },{}};
     }};
 }
+BuildingStaticRegistry BootCampMissionWorld::buildingStaticRegistry(
+        std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)> bounds,
+        std::function<void(int,PixelRect,std::int32_t,std::int32_t)> draw){
+    const auto frame=buildingInvalidationRegistry(std::move(bounds));auto* owner=impl_.get();
+    return {frame.count,[owner,frame,draw](std::int32_t index){
+        auto object=frame.at(index);auto entry=owner->structures.begin();std::advance(entry,index);
+        const int key=entry->first;auto* a=entry->second.get();
+        return BuildingStaticObject{std::move(object),a->sight.radar5b7,[draw,key](PixelRect clip,int force,int zero){
+            if(!draw)throw std::invalid_argument("Building static drawing provider unbound");
+            draw(key,clip,force,zero);
+        }};
+    }};
+}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
     impl_->waypointReveal=std::move(reveal);

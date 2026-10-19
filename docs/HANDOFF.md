@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Static Building traversal on existing owners — 2026-10-19
+
+Read [BUILDING_STATIC_SCAN_1006.md](BUILDING_STATIC_SCAN_1006.md).
+Complete6A9F60 and actual intersection/RTTI match400 original sequences. Forward
+live registry, hidden5B7/bypass gate, saved pre-bounds offset, late separate clip
+copy, raw32 force and clear-after-draw order are preserved. The same actual
+Structure registry/5B7/redraw and Renderer/Type/body bounds are borrowed. Missing
+drawing refuses; native owners verify requests, repeated/raw gates and clone/
+source destruction while retaining Cell/frame queues. Bounds/drawing services in
+the original proof and startup/host services remain supplied. No Building pixels,
+frame/sight/arrival schedule or Objective1 progress is enabled.
+
+Both final profiles reuse400 answers/zero misses against rebuilt native runners.
+Final fresh-a2 adds explicit original stack-copy/mutation guards; fresh-a1 retains
+its prior valid scope.208/207 CTests,12 Python evidence tests, normal/sanitizer
+owners, test.command and SDL256ticks pass. Horizontal captures are byte-identical
+to previously inspected frames. Evidence/costs: `private/building-static-receipt-a1.json`.
+Generation.152s; native initial/integration builds21.97/22.40s, sanitizer45.58s,
+normal owner7.49s, SDL8.41s; other/unavailable costs in receipt, concurrent costs
+nonadditive. Local verification is not independent acceptance.
+
+Next complete Building+FC43A200 and entered ordinary10C drawing, remaining static
+children including6A4100 and complete entered6A45A0 under0/1/map/2 dispatch before
+queue clearing/runtime wiring. FC context is inspected only. Both games remain
+incomplete/full goal active; only Apple Silicon macOS tested. No workers/runtime
+read expansion/Windows/system/Xcode/DRM actions.
+
 ## Building demand images on existing Types — 2026-10-19
 
 Read [BUILDING_IMAGE_GETTERS_1006.md](BUILDING_IMAGE_GETTERS_1006.md).

@@ -2141,6 +2141,53 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual Building demand getters: original assets -> primary/theater secondary -> animation/type/body cache/dirty queue, transient release and warm clone/source destruction PASS (file services/startup supplied; unscheduled)\n";
     }
     {
+        const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        const std::int32_t theater=0;
+        for(int key:{1019675,1019676}){
+            auto& image=trial->missionWorld().structureTypeImageState(key);
+            image.primary13eb=key==1019675?"CTARMY04.SHP":"CTARMY01.SHP";image.demand13e0=128;
+            auto a=trial->missionWorld().structureSight(key);a.fields.redraw75=128;a.fields.radar5b7=0;
+        }
+        frame.center(trial->missionWorld().structureSight(1019675).position);
+        std::vector<int> calls;bool mutateDraw=false;const PixelRect viewport{0,0,683,480};
+        auto bind=[&](BootCampWalkWorld& owner,bool supplyDraw){auto* mission=&owner.missionWorld();
+            std::function<void(int,PixelRect,int,int)> draw;
+            if(supplyDraw)draw=[&,mission](int key,PixelRect r,int force,int zero){
+                require(r.x==viewport.x&&r.y==viewport.y&&r.width==viewport.width&&r.height==viewport.height&&force==256&&zero==0,
+                        "Building static must forward copied clip/full force/zero to required child");
+                require(mission->structureSightState(key).redraw75==128||mutateDraw,
+                        "Static drawing child must see original live redraw before clear");
+                calls.push_back(key);if(mutateDraw)mission->structureSight(key).fields.redraw75=255;
+            };
+            return mission->buildingStaticRegistry([&,mission](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                return frame.buildingBounds(raw,cache,[&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});
+            },draw);
+        };
+        const auto cellCount=trial->visibilityWorld().redrawQueue().countE0;
+        const auto dirtyCount=frame.frameDirtyRegions().count;
+        bool refused=false;try{scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[]{return std::uint8_t(0);},bind(*trial,false));}
+        catch(const std::invalid_argument&){refused=true;}
+        require(refused&&trial->missionWorld().structureSightState(1019675).redraw75==128,
+                "Missing actual Building drawing service must refuse without clearing actor redraw");
+        scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[]{return std::uint8_t(0);},bind(*trial,true));
+        require(calls==std::vector<int>({1019675,1019676})&&!trial->missionWorld().structureSightState(1019675).redraw75&&
+                !trial->missionWorld().structureSightState(1019676).redraw75,
+                "Static Building pass must use forward actual registry and clear each actor after drawing service");
+        calls.clear();mutateDraw=true;
+        trial->missionWorld().structureSight(1019675).fields.radar5b7=128;
+        scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[]{return std::uint8_t(0);},bind(*trial,true));
+        require(calls==std::vector<int>({1019676})&&!trial->missionWorld().structureSightState(1019676).redraw75,
+                "Nonzero hidden byte must skip only that Building, and redraw0 must not suppress later drawing");
+        auto warm=trial->clone();trial.reset();calls.clear();
+        scanStaticBuildings(viewport,viewport,256,[]{return PixelPoint{};},[]{return std::uint8_t(255);},bind(*warm,true));
+        require(calls==std::vector<int>({1019675,1019676})&&!warm->missionWorld().structureSightState(1019675).redraw75&&
+                !warm->missionWorld().structureSightState(1019676).redraw75,
+                "Raw hidden bypass and post-child clear must retain actual owners on warm clone after source destruction");
+        require(warm->visibilityWorld().redrawQueue().countE0==cellCount&&frame.frameDirtyRegions().count==dirtyCount&&snapshot(world)==before,
+                "Explicit Building scan must retain Cell/frame queues and source mission owners");
+        std::cout<<"Actual Building static scan: shared forward owners, original SHP/type/body bounds, required draw refusal, hidden/bypass/raw force, clear-after-child and warm source destruction PASS (drawing child/startup supplied; unscheduled)\n";
+    }
+    {
         const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");
