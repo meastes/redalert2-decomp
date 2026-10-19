@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Message insertion](MESSAGE_LIST_1006.md) uses independently inspected/executed
+exact-base insertion/metric/CRT/text/gadget/link/destructor/clock-conversion roots.
+No public/YR/recomp/CRT source, generated/lifted code, new dependency or runtime
+executable read was incorporated. Original material remains private.
+
 [Stock font ownership](GAME_FONT_1006.md) uses independently inspected/executed
 exact-base loader/fallback and actual metric consumers over private user-supplied
 GAME.FNT. No public/YR/recomp/CRT source, extracted payload, new dependency or

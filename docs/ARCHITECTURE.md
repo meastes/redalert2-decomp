@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Message insertion](MESSAGE_LIST_1006.md) recovers complete ordinary5B4DA0 over
+SDL-free logical list/node/slot/global records and explicit heap/clock/audio leaves.
+All450 original sequences match actual metric/CRT/constructor/link children. It
+remains unwired pending expiry/drawing, caller composition and production owners.
+
 [Stock font ownership](GAME_FONT_1006.md) binds immutable ordinary fonT header/
 indices/glyph/fallback records to existing metrics. Successful loader/fallback and
 actual consumers match52 original sequences. This dependency remains unwired;

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Message insertion](MESSAGE_LIST_1006.md) matches450 complete ordinary original
+sequences including actual metric/CRT/constructor/link/destructor/clock conversion.
+Partial slot clearing, recursion, focus cleanup and diagnostic late reads are
+verified. Initial records and heap/timeGetTime/audio leaves remain supplied;
+raw-store/heap parity, expiry/drawing and production composition remain open.
+
 [Stock font ownership](GAME_FONT_1006.md) matches52 complete successful ordinary
 fonT constructor/loader/fallback sequences plus actual metric consumers. File/heap/
 SetRect/untouched allocation fill are supplied; alternate format/failure/destructor/
