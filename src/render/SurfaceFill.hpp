@@ -33,10 +33,21 @@ struct FillSurface {
     // raster semantics on any host without aliasing a uint16_t allocation.
     std::span<std::uint16_t> words;
 };
+// Synchronous borrowed form for existing pixel/lock/geometry owners.
+struct FillSurfaceView {
+    const std::int32_t& width;
+    const std::int32_t& height;
+    const std::int32_t& bytesPerPixel;
+    std::int32_t& lockLevel;
+    std::span<std::uint8_t> storage;
+    const std::uint32_t& bufferOffset;
+    std::span<std::uint16_t> words;
+};
+inline FillSurfaceView fillSurfaceView(FillSurface& s){return {s.width,s.height,s.bytesPerPixel,s.lockLevel,s.storage,s.bufferOffset,s.words};}
 using FillStoreTrace=std::function<void(std::uint32_t,unsigned,std::uint32_t)>;
 // Complete7743C0 over ordinary 1/2-byte BSurface virtuals. Other pixel formats
 // and unsafe backing offsets refuse rather than emulate invalid memory accesses.
-inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect& fill,
+inline bool fillSurfaceRectExThrough(FillSurfaceView s,const FillRect& clip,const FillRect& fill,
         std::uint32_t color,const FillStoreTrace& trace={}){
     if(s.bytesPerPixel!=1&&s.bytesPerPixel!=2)throw std::invalid_argument("Surface fill pixel format");
     if(!s.storage.empty()&&!s.words.empty())throw std::invalid_argument("Ambiguous surface fill backing");
@@ -82,6 +93,14 @@ inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect
         at+=pitch;
     }
     s.lockLevel=fillSub(s.lockLevel,1);return true;
+}
+inline bool fillSurfaceRectEx(FillSurface& s,const FillRect& clip,const FillRect& fill,
+        std::uint32_t color,const FillStoreTrace& trace={}){
+    return fillSurfaceRectExThrough(fillSurfaceView(s),clip,fill,color,trace);
+}
+inline bool fillSurfaceRectThrough(FillSurfaceView s,const FillRect& rect,std::uint32_t color,
+        const FillStoreTrace& trace={}){
+    return fillSurfaceRectExThrough(s,rect,{0,0,s.width,s.height},color,trace);
 }
 // Complete774390: obtains bounds, then calls the extended fill with requested
 // rectangle as clip and bounds as fill. Preserve this seemingly reversed order.

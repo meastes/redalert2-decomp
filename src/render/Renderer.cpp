@@ -3,6 +3,7 @@
 #include "render/FrameRegionPreparation.hpp"
 #include "render/FrameDepthRefresh.hpp"
 #include "render/TerrainDepthPass.hpp"
+#include "render/FramePlane.hpp"
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
@@ -148,14 +149,15 @@ void Renderer::refreshFrameDepth(PixelRect r,const FillStoreTrace& stores){
     if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=depth_.size()||depth_.size()>UINT32_MAX/2)
         throw std::invalid_argument("Frame depth plane not prepared");
     ++frameDepthRefreshCalls;
-    // Supplied zero scroll/startup association. Borrow the current depth vector,
+    // Supplied allocation/startup; explicit recovered scrolling owns its offset.
+    // Borrow the current depth vector,
     // actual raster width and one persistent lock field; no parallel surface.
-    const std::uint32_t offset=0,begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
+    const std::uint32_t begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
     const std::int32_t bpp=2;
     const auto surface=[&]{return SurfacePixelView{renderWidth_,frameDepthLock_,bpp,buffer,{},depth_,true};};
     FrameDepthServices s;s.lock5c=[&](int x,int y){return lockSurfacePixels(surface(),x,y);};
     s.unlock60=[&]{unlockSurfacePixels(surface());};
-    ra2::refreshFrameDepth({offset,begin,end,extent,renderWidth_,{{},depth_}},r,s,stores);
+    ra2::refreshFrameDepth({frameDepthOffset_,begin,end,extent,renderWidth_,{{},depth_}},r,s,stores);
 }
 void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
         std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
@@ -180,11 +182,11 @@ void Renderer::refreshCellTerrainDepth(int identity,TerrainCellPoint point,std::
     (void)brightness; // Forwarded signed Cell10C; this profile's stores ignore shade/depth base.
     const auto& palettes=terrainPalettes(light.tint);
     if(palettes.empty()||terrainDepthReferences_==0)throw std::invalid_argument("Terrain retained converter association unbound");
-    const std::uint32_t offset=0,begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
+    const std::uint32_t begin=0,end=std::uint32_t(depth_.size()*2),extent=end,buffer=0;
     const std::int32_t bpp=2;
     const auto surface=[&](int i){return SurfacePixelView{renderWidth_,i==0?terrainColorLock_:i==1?frameDepthLock_:terrainAlphaLock_,
         bpp,buffer,{},i==0?std::span<std::uint16_t>(colors_):i==1?std::span<std::uint16_t>(depth_):std::span<std::uint16_t>(alpha_),true};};
-    FrameDepthView depth{offset,begin,end,extent,renderWidth_,{{},depth_}},alpha{offset,begin,end,extent,renderWidth_,{{},alpha_}};
+    FrameDepthView depth{frameDepthOffset_,begin,end,extent,renderWidth_,{{},depth_}},alpha{frameAlphaOffset_,begin,end,extent,renderWidth_,{{},alpha_}};
     TerrainDepthServices s;
     s.acquire41e3e0=[&]{retainTerrainDepthAlpha(terrainDepthReferences_);};
     s.release41e510=[&]{releaseTerrainDepthAlpha(terrainDepthReferences_);};
@@ -196,6 +198,27 @@ void Renderer::refreshCellTerrainDepth(int identity,TerrainCellPoint point,std::
         return framePlaneAddress(i==1?depth:alpha,p,s);};
     s.depth776340=[&](PixelPoint p){return address(1,p);};s.alpha411230=[&](PixelPoint p){return address(2,p);};
     drawTerrainDepth(depth,screen,clip,0,image->second.front().flags,true,s,stores);
+}
+void Renderer::modifyFramePlane(bool alpha,bool clear,PixelPoint delta,
+        const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores){
+    auto& plane=alpha?alpha_:depth_;auto& lock=alpha?terrainAlphaLock_:frameDepthLock_;
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=plane.size()||plane.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Frame plane not prepared");
+    const std::uint32_t begin=0,end=std::uint32_t(plane.size()*2),extent=end;const int bpp=2;
+    FramePlaneView v{alpha?frameAlphaOffset_:frameDepthOffset_,begin,end,extent,
+        alpha?frameAlphaBase_:frameDepthBase_,renderWidth_,renderHeight_,{{},plane}};
+    const auto pixels=[&](auto p,auto n,auto value){if(stores)stores(alpha,p,n,value);};
+    const auto fill=[&](FillRect r,std::uint32_t value){
+        (void)fillSurfaceRectThrough({renderWidth_,renderHeight_,bpp,lock,{},begin,plane},r,value,pixels);
+    };
+    if(clear)clearFramePlane(v,alpha?127u:65535u,fill);
+    else scrollFramePlane(v,delta.x,delta.y,alpha?127u:65535u,fill,pixels);
+}
+void Renderer::clearFramePlanes(const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores){
+    modifyFramePlane(false,true,{},stores);modifyFramePlane(true,true,{},stores);
+}
+void Renderer::scrollFramePlanes(PixelPoint delta,const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores){
+    modifyFramePlane(false,false,delta,stores);modifyFramePlane(true,false,delta,stores);
 }
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{

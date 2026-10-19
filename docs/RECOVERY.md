@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Frame depth/alpha planes](FRAME_PLANES_1006.md) now recover complete clear and
+scroll children on the existing Renderer vectors/locks.1,804 original roots
+compare26,215 ordered pixels and6,869 field stores. Shared span/fill kernels retain
+short-span omissions, single wraps, low-word colors and fallback offset retention.
+Existing depth refresh/Cell depth consume the same persistent offsets. Complete
+entered6A45A0 and nonzero-state drawing consumers remain open; no frame/sight/
+arrival/Objective1 schedule, surface swap or queue reset is enabled.
+
+
 [Queued Cell terrain depth](FRAME_TERRAIN_DEPTH_1006.md) now binds the entered
 4754B0 ->52C230 depth-only profile to the existing Renderer planes and actual
 Boot Camp Cells.317 original roots compare82,870 ordered depth-word stores,

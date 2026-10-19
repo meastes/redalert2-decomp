@@ -2617,13 +2617,34 @@ int main(int argc,char** argv){try{
         require(std::equal(colors.begin(),colors.end(),cellFrame.frameColorPlane().begin())&&std::equal(alpha.begin(),alpha.end(),cellFrame.frameAlphaPlane().begin())&&
             cellFrame.terrainDepthReferences()==1&&cellFrame.terrainColorLock()==0&&cellFrame.terrainAlphaLock()==0&&cellFrame.frameDepthLockLevel()==0,
             "Terrain depth must preserve color/alpha planes and restore actual retained cache/stock locks");
+        const auto beforeScroll=std::vector<std::uint16_t>(cellFrame.frameDepthPlane().begin(),cellFrame.frameDepthPlane().end());
+        bool sawAlpha=false;std::array<std::size_t,2> planeStores{};
+        const auto planeTrace=[&](bool alpha,std::uint32_t,unsigned n,std::uint32_t value){
+            require(alpha||!sawAlpha,"Frame plane operations must keep depth before alpha");sawAlpha|=alpha;++planeStores[alpha];
+            require(n==2||n==4,"Frame planes must use word/dword stores");
+            require(value==(alpha?(n==2?127u:0x007f007fu):(n==2?65535u:UINT32_MAX)),"Frame plane store color differs");
+        };
+        cellFrame.scrollFramePlanes({1,1},planeTrace);
+        const auto offset=std::uint32_t(2*(view.viewportWidth+1));
+        std::size_t scrollChanged=0;for(std::size_t i=0;i<beforeScroll.size();++i)scrollChanged+=beforeScroll[i]!=cellFrame.frameDepthPlane()[i];
+        require(planeStores[0]>0&&planeStores[1]>0&&scrollChanged>0&&cellFrame.frameDepthOffset()==offset&&cellFrame.frameAlphaOffset()==offset&&
+            cellFrame.frameDepthBase()==32767&&cellFrame.frameAlphaBase()==32767,"Actual scroll must mutate existing planes and both persistent offsets/bases");
+        sawAlpha=false;planeStores={};cellFrame.clearFramePlanes(planeTrace);
+        require(std::all_of(cellFrame.frameDepthPlane().begin(),cellFrame.frameDepthPlane().end(),[](auto p){return p==65535;})&&
+            std::all_of(cellFrame.frameAlphaPlane().begin(),cellFrame.frameAlphaPlane().end(),[](auto p){return p==127;})&&
+            cellFrame.frameDepthOffset()==offset&&cellFrame.frameAlphaOffset()==offset&&cellFrame.frameDepthBase()==32767&&cellFrame.frameAlphaBase()==32767,
+            "Complete full clear must fill both existing planes while retaining recovered scroll state");
+        std::optional<std::uint32_t> refreshed;
+        cellFrame.refreshFrameDepth({0,0,2,1},[&](auto p,auto,auto){if(!refreshed)refreshed=p;});
+        require(refreshed==offset&&cellFrame.frameDepthLockLevel()==0&&cellFrame.terrainAlphaLock()==0&&
+            std::equal(colors.begin(),colors.end(),cellFrame.frameColorPlane().begin()),"Existing refresh must use the same live depth offset and leave color/locks intact");
         auto clone=scoped->clone();require(clone->visibilityWorld().redrawCellLevel(id)==scoped->visibilityWorld().redrawCellLevel(id),"Clone terrain must bind its own Cell level");
         bool foreign=false;try{cellFrame.refreshCellTerrainDepth(INT32_MAX,{},0,{},clip);}catch(const std::invalid_argument&){foreign=true;}
         bool wrong=false;try{cellFrame.refreshCellTerrainDepth(id,{0,0},0,{},clip);}catch(const std::invalid_argument&){wrong=true;}
         require(foreign&&wrong&&scoped->visibilityWorld().redrawQueue().countE0==savedQueue.countE0&&
             scoped->visibilityWorld().redrawQueue().cells==savedQueue.cells&&snapshot(world)==before,
             "Terrain depth must refuse foreign Cell bindings and preserve actual queues/source owners");
-        std::cout<<"Actual Cell depth pass: queued GI ->4754B0 entered TMP depth diamond, existing planes/cache/locks, retained queue/source PASS (startup supplied; unscheduled)\n";
+        std::cout<<"Actual Cell depth pass: queued GI ->4754B0 entered TMP depth diamond, existing planes/cache/locks plus complete clear/scroll state, retained queue/source PASS (startup supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

@@ -1,5 +1,11 @@
 # Depth refresh on the existing frame plane
 
+The explicit [plane clear/scroll seam](FRAME_PLANES_1006.md) now owns persistent
+Renderer depth/alpha offsets and bases; this consumer borrows those fields.
+The original answers below retain their recorded field/input provenance; the
+former actual-owner association started at zero scroll. Production frame
+scheduling and other nonzero-scroll consumers remain open.
+
 Complete7761C0 now refreshes the Renderer’s existing depth vector beneath the
 explicit6A33F0 region-preparation seam. This removes another entered frame child
 needed to present the original Boot Camp structures after genuine redraw requests.
