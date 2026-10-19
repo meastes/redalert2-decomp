@@ -15,7 +15,7 @@ std::string snapshot(const BootCampWalkWorld& world){
         out<<id<<' ';point(a.ground.position);point(a.walk.destination);point(a.walk.head);
         out<<unsigned(a.walk.moving34)<<' '<<unsigned(a.walk.reallyMoving36)<<' '<<a.target494<<' '<<a.references<<' '
            <<a.body.desired<<' '<<a.body.start<<' '<<a.body.timerStart<<' '<<a.body.duration<<' '
-           <<a.object.next<<' '<<a.counter53c<<' '<<a.state5ac<<' '<<a.percentage468<<' ';
+           <<a.object.next<<' '<<unsigned(a.object.flags14)<<' '<<a.counter53c<<' '<<a.state5ac<<' '<<a.percentage468<<' ';
         for(int x:a.route)out<<x<<' ';for(int x:a.retry530)out<<x<<' ';for(int x:a.wait558)out<<x<<' ';
     }
     out<<world.positionScratch()<<' ';
@@ -34,10 +34,15 @@ std::string snapshot(const BootCampWalkWorld& world){
            <<c.flags12c<<' '<<c.flags140<<' '<<c.counter130<<' '<<c.maximum134<<' '<<unsigned(c.redraw138)<<' ';
     };
     for(const auto& cell:map.cells){const auto& p=cell.attributes.input.position;
-        out<<cell.attributes.input.flags<<' ';visibility(world.visibilityWorld().at({p.x,p.y}));}
+        out<<cell.attributes.input.flags<<' ';visibility(world.visibilityWorld().at({p.x,p.y}));
+        out<<world.residentHead({p.x,p.y})<<' '<<world.residentHead({p.x,p.y},true)<<' ';}
     out<<map.fallback.input.flags<<' ';visibility(world.visibilityWorld().fallback());
     for(const auto& [id,h]:world.missionWorld().houses())out<<id<<' '<<unsigned(h.human134)<<' '<<unsigned(h.control135)<<' '
         <<unsigned(h.discovered13c)<<' '<<unsigned(h.field13d)<<' '<<unsigned(h.field5668)<<' '<<unsigned(h.field5669)<<' '<<h.buildingType1b4<<' '<<unsigned(h.building18d)<<' '<<unsigned(h.building144)<<' ';
+    for(int key:{1019675,1019676}){const auto& a=world.missionWorld().structureResidentState(key);
+        point(a.position88);out<<a.next<<' '<<a.width<<' '<<a.height<<' '<<unsigned(a.flags14)<<' '
+            <<unsigned(a.alternate79)<<' '<<unsigned(a.eligible5a0)<<' '<<unsigned(a.typeMapFlag205)<<' ';
+    }
     return out.str();
 }
 void finish(BootCampWalkWorld& world,int id){
@@ -98,8 +103,22 @@ int main(int argc,char** argv){try{
         require(initialMission.controlledEnabled==std::array<std::uint8_t,4>{0,0,0,0},"Controlled Triggers must begin disabled");
         std::map<int,const UnitDiscoveryHouse*> houseOwners;
         for(const auto& [id,h]:trial.missionWorld().houses())houseOwners[id]=&h;
+        auto building=trial.missionWorld().structureResident(1019675);
+        const auto originalBuilding=trial.missionWorld().structureResidentState(1019675);
+        require(trial.residentHead({71,92})==1019675&&trial.composeKind6ResidentSearch(building.position88).resident==building.identity,
+                "Kind6 search must return the same actual Building owner from the movement head");
+        require(trial.composeClosestResident(building.position88)==1019675,
+                "Visibility must traverse the actual movement head");
+        building.flags14=0;require(trial.composeClosestResident(building.position88)==-1,
+                "Visibility must read actual Building flag14");building.flags14=originalBuilding.flags14;
+        require(trial.missionWorld().structureResidentState(1019675)==originalBuilding,
+                "Read-only resident searches must preserve the Building owner");
+        const int giId=trial.actors().begin()->first;const auto& gi=trial.actor(giId);
+        require(trial.residentHead({std::int16_t(gi.ground.position.x/256),std::int16_t(gi.ground.position.y/256)})==giId&&
+                trial.composeClosestResident(gi.ground.position)==giId,
+                "Visibility must read the actual GI membership list");
         const auto visibilityInitial=trial.visibilityWorld().state();
-        require(visibilityInitial.residentCount==2&&visibilityInitial.reveals==0&&visibilityInitial.mapQueries==0&&
+        require(visibilityInitial.residentCount==trial.actors().size()+2&&visibilityInitial.reveals==0&&visibilityInitial.mapQueries==0&&
                 visibilityInitial.currentHouse==trial.visibilityWorld().currentHouse(),
                 "Actual objective structure visibility membership differs");
         bool refusedVisibilityHouse=false;
@@ -207,7 +226,9 @@ int main(int argc,char** argv){try{
         require(moved.revealAreas==5&&moved.sightAdds==3&&moved.sightRemovals==2&&
                 trial.visibilityWorld().at({57,89}).counter130==0&&trial.visibilityWorld().at({66,92}).counter130==-1,
                 "Moved sight did not restore old-only and decrement new-only Cells");
-        require(trial.missionWorld().state().textRequests==1&&moved.discoveredResidents==2,
+        std::cout<<"Shared resident sight: text="<<trial.missionWorld().state().textRequests<<" discoveries="<<moved.discoveredResidents<<" initial="<<post.discoveredResidents<<" last="<<moved.lastResident<<'\n';
+        require(trial.missionWorld().state().textRequests==1&&moved.discoveredResidents==5&&post.discoveredResidents==1&&
+                std::count_if(trial.actors().begin(),trial.actors().end(),[](const auto& item){return item.second.object.mission.current373!=0;})==3,
                 "Moved Techno sight did not reach actual Objective1 discovery");
     }
     int player=-1,players=0;for(const auto& [id,a]:world.actors())if(world.player(id)){player=id;++players;}
@@ -223,6 +244,11 @@ int main(int argc,char** argv){try{
         require(trial.move(player,59,89,previewStatus),"Update-position preview requires an actual Cell order");
         const auto before=snapshot(trial);const auto missionBefore=trial.missionWorld().state();
         const auto visibilityBefore=trial.visibilityWorld().state();
+        auto changedBuilding=trial.missionWorld().structureResident(1019675);changedBuilding.flags14=0;
+        const auto changedBefore=snapshot(trial);bool residentRefused=false;
+        try{(void)trial.composeUpdatePositionPreview(player);}catch(const std::invalid_argument& e){residentRefused=std::string(e.what()).find("Building residents")!=std::string::npos;}
+        require(residentRefused&&snapshot(trial)==changedBefore,"Initialized preview must refuse changed Building residents without mutation");
+        changedBuilding.flags14=1;require(snapshot(trial)==before,"Restored Building diagnostic must retain all source owners");
         const auto preview=trial.composeUpdatePositionPreview(player);
         require(preview.permissionSuccessContinuation&&preview.arrivalNotifications==1&&preview.arrivalKind==2&&
                 preview.arrivalProcessCalls==26&&preview.arrivalPosition==Coord{58*256+192,89*256+192,208}&&
@@ -292,6 +318,10 @@ int main(int argc,char** argv){try{
         finish(trial,player);const auto p=trial.actor(player).ground.position;
         require(p.x/256==57+dx*2&&p.y/256==89+dy*2,"Accepted route must arrive in selected Cell");
         require(trial.actor(player).ground.marked74&&trial.actor(player).object.next==-1,"Arrived GI must remain in map membership");
+        require(trial.residentHead({57,89})!=player&&
+                trial.residentHead({std::int16_t(p.x/256),std::int16_t(p.y/256)})==player&&
+                trial.composeClosestResident(p)==player,
+                "Visibility must follow actual old-head removal and new-head placement after ordinary movement");
         for(const auto& [id,a]:world.actors())if(id!=player)require(trial.actor(id).ground.position==a.ground.position,"Other GI placement changed");
     }
     const auto before=snapshot(world);

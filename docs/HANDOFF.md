@@ -1,5 +1,40 @@
 # Handoff — original Boot Camp recovery
 
+## Shared resident owners and Building coordinates — 2026-10-18 UTC
+
+Visibility now borrows actual Infantry membership heads and GI/Building Next,
+flag14 and coordinates. The same two stable mission Structure owners supply
+kind6 identity/discovery; no dummy Building Walk/Drive/admission object was added.
+Complete Building444080/type458930/458940 and mixed closest471660/full568520
+coordinate chains match1,034 original cases. Read
+[BOOT_CAMP_RESIDENT_OWNERS_1006.md](BOOT_CAMP_RESIDENT_OWNERS_1006.md).
+
+Canonical original receipt:
+`private/boot-camp-20261018/building-coordinate-fresh-a2/expected.json`, SHA256
+`a93d841b71b5b5f00dbaed6af4c48a63717a9fd7053f20ad1f36a93fbc371972`.
+Normal/sanitizer/uncached replays pass; both rebuilt runners retain2,500 old
+affected-family sequences. Discovery180 remains supplied in this
+coordinate-chain proof. Existing discovery proofs retain their distinct scope.
+Art dimensions/raw88/anchor placement/startup flags remain supplied; no original
+Building constructor/foundation-enum association or full map resident claim.
+
+Native owner checks see live GI old-head removal/new-head placement in all eight
+movement directions, passive Building predecessors and first/later kind6 hits.
+Explicit sight now discovers three GIs plus the two Buildings, retaining one
+objective text request. Initialized discarded arrivals retain Process26/52,
+discovery1/0 and queries3/2 without source mutation; changed Building residents
+refuse. Full builds,116 normal/115 sanitizer CTests,1,353 Python tests and both
+final owner checks pass. Actual106-tick SDL baseline: `resident-owner-sdl-a2/`,
+arrival image inspected, objectives disabled. Local identity receipt:
+`resident-owner-receipt-a1.json` (not original evidence or independent acceptance).
+Exact original/replay commands, receipts and costs are in the note.
+
+Next complete warm/discarded ownership for the shared resident/Cell/House/mission/
+Tag graph and renderer isolation, then required entered caller/effects and ordinary
+SDL discovery before live sight/arrival scheduling. Mission action requests are
+not their text/audio/reveal/alliance/team effects. Objective1 and both full games
+remain incomplete. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Building discovery override — 2026-10-18 UTC
 
 Objective structures now call actual Building448FE0 around common6C2440 and

@@ -65,6 +65,8 @@ private:
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
+    CellClosestResidentServices residentServices(int cellId);
+    bool discoverResident(int,int house);
     bool clear(int x,int y,int level) const;
     std::vector<int> directRoute(int,Coord) const;
     void removeSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
@@ -108,6 +110,13 @@ public:
     BootCampVisibilityWorld& visibilityWorld(){return *visibilityWorld_;}
     const BootCampVisibilityWorld& visibilityWorld()const{return *visibilityWorld_;}
     int tick()const{return globals_.tick;}
+    int residentHead(TerrainCellPoint,bool elevated=false)const;
+    int composeClosestResident(Coord cellPoint,int x=0,int y=0,bool elevated=false,int ignore=-1){
+        const auto identity=walking_->cellIdentity(cellPoint);
+        const int cell=walking_->membership().cellId(reinterpret_cast<const void*>(identity));
+        return closestCellResident(x,y,elevated,ignore,residentServices(cell==int(map_->cells.size())?-1:cell));
+    }
+
     const PositionState& positionState(int id)const{return positions_.at(id);}
     std::int32_t positionScratch()const{return positionScratch_;}
     const CellResidentKind6State& residentSearchState()const{return residentSearch_;}
