@@ -17,7 +17,7 @@ struct OccupiedCellPassabilityWorld {
     std::function<void(int,int)> kindQuery;
     std::function<void(int)> store;
 };
-// Complete passability for stable lists of actual Unit/Building/Terrain kinds.
+// Complete passability for stable lists of actual Unit/Infantry/Building/Terrain kinds.
 // Permission is obtained by the caller through the recovered map predicate.
 // Alternate Cell +0xE8 members are not visited by the original root.
 void updateOccupiedCellPassability(int& destination,const MapCellInput&,bool permitted,

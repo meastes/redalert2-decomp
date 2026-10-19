@@ -72,5 +72,31 @@ int main(){try{
     refuses([&]{PreparedInfantryMembership bad(map,cells,{{0,a.view()},{1,a.view()}},foundation,threshold,squareRoot);});
     InfantryMembershipActor wrong{a.ground,a.walk,a.next,a.eligible,a.typeMap,{b.ground.marked74,a.redraw,a.limbo,a.special},a.house,a.owner,a.image};
     refuses([&]{PreparedInfantryMembership bad(map,cells,{{0,wrong}},foundation,threshold,squareRoot);});
+    // Recalculation must consume the current actual primary list and write
+    // only the selected buffer bytes. No copied empty-occupant shortcut.
+    map.cells[0].attributes.input.position={0,0};map.resident.permission={-1,-1,0,2,2};
+    std::array<float,11> fast;fast.fill(1.f);map.resident.wheelSpeeds=fast;
+    cells[0].head=0;a.next=1;b.next=-1;
+    auto& attribute=map.cells[0].attributes;attribute.passability=17;attribute.input.level=0;
+    std::fill(map.buffer4.begin(),map.buffer4.end(),0xa5);std::fill(map.buffer10.begin(),map.buffer10.end(),0x5a);
+    int passStores=0;ResidentCellServices observed;
+    observed.passabilityStore=[&](int value){++passStores;require(value==0&&attribute.passability==0&&cells[0].head==0&&a.next==1);};
+    member.recalculate(0,-1,observed);require(passStores==1&&attribute.passability==0);
+    for(std::size_t i=0;i<map.buffer4.size();++i)require(map.buffer4[i]==(i<2?0:0xa5));
+    for(std::size_t i=0;i<map.buffer10.size();++i)require(map.buffer10[i]==(i==8?0:0x5a));
+    // A changed live Next must be seen, and a cycle must refuse. Permission's
+    // early return still bypasses that cycle, matching the complete original.
+    b.next=0;refuses([&]{member.recalculate(0,-1);});
+    map.resident.permission={};member.recalculate(0,-1);require(attribute.passability==7&&map.buffer4[0]==7);
+    map.resident.permission={-1,-1,0,2,2};b.next=-1;
+    w.actors.at(0).kind=6;refuses([&]{member.recalculate(0,-1);});w.actors.at(0).kind=15;
+    // Fallback root returns without touching its passability or buffer tails.
+    const auto saved4=map.buffer4,saved10=map.buffer10;map.fallback.passability=93;
+    member.recalculate(2,-1);require(map.fallback.passability==93&&map.buffer4==saved4&&map.buffer10==saved10);
+    // Warm clone recalculates its own buffers/list/Cell and keeps source bytes.
+    auto recalculatedClone=map.clone();auto recalcCells=cells;Actor recalcA=a,recalcB=b;UnitFoundationState recalcFoundation=foundation;
+    PreparedInfantryMembership recalculatedMember(*recalculatedClone,recalcCells,{{0,recalcA.view()},{1,recalcB.view()}},recalcFoundation,threshold,squareRoot);
+    recalculatedMember.recalculate(0,-1);require(recalculatedClone->buffer4[0]==0&&map.buffer4==saved4&&map.buffer10==saved10);
+    std::cout<<"Actual Infantry recalculation: live primary list, ordered buffer bytes/tails, fallback, cycles, kind refusal and warm clone PASS\n";
     std::cout<<"Prepared Infantry membership, occupation separation, late owners, clones and refusal guards PASS\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

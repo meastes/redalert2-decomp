@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Actual Infantry recalculation](INFANTRY_RECALCULATION_1006.md) now replaces
+Boot Camp's supplied callback with the existing complete Cell/LAT/resource/
+permission/passability chain on actual Cell/list/buffer owners.160 new isolated
+original passability cases verify kind15/default Next and mixed lists; both
+profiles explicitly reuse these and784 unchanged resident-Cell answers. Stronger
+actual eight-direction owner checks and SDL256tick movement pass. Unbound
+resident kind/type effects refuse; startup/notification/arrival/sight scheduling
+and ordinary Objective1 remain incomplete. No runtime executable-read expansion.
+
+
 [Scenario SpecialFlags](SCENARIO_SPECIAL_FLAGS_1006.md) identify FogOfWar bit1000
 through complete68B320/68B5A0.613 original sequences verify273 initializers/343
 readers with supplied registry/GetBool children. Actual Boot Camp scenario bytes

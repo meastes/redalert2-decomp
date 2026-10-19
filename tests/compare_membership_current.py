@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Current-native replay of historical Unit Mark/membership original receipts.
+"""Current-native replay of historical Unit Mark/membership/resident-Cell original receipts.
 
 These Python generators have no native input producer. Preserve the old full
 receipt/validator and independently check every current original dependency;
@@ -10,10 +10,11 @@ import argparse,json,subprocess,time
 from pathlib import Path
 import compare_unit_mark as mark
 import compare_unit_membership as membership
+import compare_resident_cell as resident
 from presentation_evidence import ROOT,hash_file,private_path,check_replay_destination
 from compare_original import write_report
-FAMILIES={'mark':mark,'membership':membership}
-SOURCES=tuple(sorted(set((*mark.SOURCES,*membership.SOURCES,'src/sim/MembershipPolicy.hpp',
+FAMILIES={'mark':mark,'membership':membership,'resident':resident}
+SOURCES=tuple(sorted(set((*mark.SOURCES,*membership.SOURCES,*resident.SOURCES,'src/sim/MembershipPolicy.hpp',
  'tests/compare_membership_current.py','tests/test_infantry_membership.py','tools/run_evidence.py','CMakeLists.txt'))))
 def native_source(p):return Path(p).suffix in ('.cpp','.hpp') or Path(p).name=='CMakeLists.txt'
 def require(v):
@@ -42,7 +43,10 @@ def main():
  require(proc.returncode==0);actual=[r.split() for r in proc.stdout.splitlines()];require(len(actual)==len(e['expected']))
  for i,(got,want) in enumerate(zip(actual,e['expected'])):
   if got!=want:raise AssertionError((a.family,i,e['labels'][i],got,want))
- guards=subprocess.run([str(a.native),'--guards'],capture_output=True,text=True,check=True);require('PASS' in guards.stdout)
+ if a.family=='resident':
+  guard=subprocess.run([str(a.native)],input='K 0\n',capture_output=True,text=True);require(guard.returncode!=0 and bool(guard.stderr.strip()))
+ else:
+  guards=subprocess.run([str(a.native),'--guards'],capture_output=True,text=True,check=True);require('PASS' in guards.stdout)
  elapsed=time.monotonic()-now
  require(snapshot==old.identities(a) and current['sources']['src/sim/MembershipPolicy.hpp']==hash_file(ROOT/'src/sim/MembershipPolicy.hpp'))
  require(current['build_source_sha256']==hash_file(ROOT/'CMakeLists.txt'))

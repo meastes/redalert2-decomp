@@ -11,7 +11,7 @@ void updateOccupiedCellPassability(int& destination,const MapCellInput& cell,boo
     while(id!=-1){
         if(++visits>world.actors.size())throw std::invalid_argument("Cyclic occupied Cell list outside native domain");
         const auto& a=world.actors.at(id);
-        if(a.kind!=1&&a.kind!=6&&a.kind!=36)throw std::invalid_argument("Unverified passability occupant kind");
+        if(a.kind!=1&&a.kind!=6&&a.kind!=15&&a.kind!=36)throw std::invalid_argument("Unverified passability occupant kind");
         if(world.kindQuery)world.kindQuery(id,a.kind);
         if(a.kind==6){
             if(a.type135a){if(a.house142){write(6);return;}}

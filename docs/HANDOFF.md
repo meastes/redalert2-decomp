@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Actual GI Cell recalculation during movement — 2026-10-20 UTC
+
+Read [INFANTRY_RECALCULATION_1006.md](INFANTRY_RECALCULATION_1006.md).
+Boot Camp Mark now binds the recovered Cell/LAT/resource/permission/passability
+chain to its actual late-reloaded Cell, current primary GI list and existing
+four-/ten-byte buffers. Actual Infantry kind15 follows Next;160 new complete
+original passability cases match. Each current normal/sanitizer profile explicitly
+reuses160 new +784 resident-Cell +285 Infantry membership cases,1,229 hits/zero
+misses. The membership proof retains supplied recalculation services. The older
+occupied proof retains its historical scope; its changed Python dependency was
+not relabeled. The Infantry adapter refuses queried unbound resident kinds.
+
+Broad201 normal/200 sanitizer CTests, test.command,12 focused Python checks and
+both strengthened owner profiles pass. Actual eight-direction GI journeys replace
+salted departure/destination records; buffer tails/fallback/list/refusal/clone
+checks pass. Actual SDL smoke passes256ticks, including right/left facing captures
+both inspected. Original generation.130s, fresh outer1.235s, CTest2.50/15.53s.
+One fixed-span compile error was repaired before acceptance. Full costs/hashes/
+commands/limitations: subsystem note and
+`private/boot-camp-20261020/infantry-recalc-receipt-a1.json`.
+
+This removes a supplied movement callback; it is not a complete original
+Boot Camp movement/sight proof or independent acceptance. No sight/objective
+scheduling, worker, Windows/system action or runtime executable read was added.
+Next establish membership visibility-gate/notification-argument ownership and
+bind recovered Infantry discovery6C2440, then remaining entered movement effects
+before arrival/crossing sight, viewport/queues and actual SDL Objective1.
+Only Apple Silicon macOS is tested; base RA2 and YR remain incomplete. Goal active.
+
+
 ## Map-derived scenario flags on the existing sight owner — 2026-10-20 UTC
 
 Read [SCENARIO_SPECIAL_FLAGS_1006.md](SCENARIO_SPECIAL_FLAGS_1006.md).

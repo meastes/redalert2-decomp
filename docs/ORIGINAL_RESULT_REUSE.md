@@ -1,5 +1,17 @@
 # Guarded reuse of complete original generations (v2)
 
+The [Infantry recalculation](INFANTRY_RECALCULATION_1006.md) work extends the
+existing `compare_membership_current.py` adapter with `--family resident` for
+784 historical resident-Cell sequences. Original inspection/listed Python sources
+and the immutable old receipt stay checked; current native sources/runner are
+separate. No original generation or native input producer is involved. Normal/
+sanitizer commands explicitly select `--expectations` and report784 hits/zero
+misses. The new160-case Infantry passability comparator likewise separates full
+transitive Python/environment provenance from current native identities. Exact
+commands and bounded scope are in the subsystem note. These are explicit receipt
+replays, not imports into the whole-generation cache or cached native verdicts.
+
+
 Format v2 supports reuse across separate Codex tool commands. Exactly
 `CODEX_TOOL_CALL_ID` and `CODEX_SANDBOX` are kept as hashed invocation metadata
 outside the original key. The supported Python generators/oracles/verifiers do

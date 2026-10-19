@@ -4,6 +4,7 @@
 #include "sim/BorrowedMembership.hpp"
 #include "sim/InfantrySubcell.hpp"
 #include "sim/UnitMark.hpp"
+#include "assets/OccupiedCellPassability.hpp"
 namespace ra2 {
 // Additional actual Cell fields absent from terrain preparation. One enclosing
 // world owns these records; admission/head/Mark must borrow the same instances.
@@ -26,9 +27,11 @@ struct InfantryMembershipActor {
 };
 // Ordinary Infantry/Walk binding on the existing mutable terrain map. No dummy
 // Drive or copied actor/Cell/occupation. Initial associations, visibility,
-// notification, recalculation and special-event effects remain supplied.
+// notification and special-event effects remain supplied. Recalculation can
+// explicitly borrow the same map buffers and current Infantry primary lists.
 class PreparedInfantryMembership {
     MutableUnitMap& map_;
+    std::function<void(MapInputPosition)> assignedFallback_;
     PreparedWalkMap walkMap_;
     std::span<InfantryMembershipCell> cells_;
     std::map<int,InfantryMembershipActor> actors_;
@@ -45,7 +48,7 @@ public:
         std::map<int,InfantryMembershipActor> actors,UnitFoundationState& foundation,
         const int& threshold,std::function<double(double)> squareRoot,
         std::function<void(MapInputPosition)> assignedFallback={})
-        :map_(map),walkMap_(map,std::move(assignedFallback)),cells_(cells),actors_(std::move(actors)),
+        :map_(map),assignedFallback_(std::move(assignedFallback)),walkMap_(map,assignedFallback_),cells_(cells),actors_(std::move(actors)),
          threshold_(threshold),squareRoot_(std::move(squareRoot)),world_{foundation} {
         if(cells_.size()!=map_.cells.size()+1||actors_.empty()||!squareRoot_)
             throw std::invalid_argument("Infantry membership requires actual map, occupation and numeric owners");
@@ -83,6 +86,28 @@ public:
         return found->second;
     }
     MapCellAttributes& attributes(int id){return id==int(map_.cells.size())?map_.fallback:map_.cells.at(std::size_t(id)).attributes;}
+    // Complete recovered Cell/LAT/permission/passability chain on the actual
+    // late-reloaded identity. Building/Terrain child records remain unbound in
+    // this Infantry adapter and refuse only if their kind is actually queried.
+    void recalculate(int id,int level,const ResidentCellServices& observers={}){
+        auto& c=attributes(id);
+        if(map_.buffer4.empty()||map_.buffer4.size()%4||map_.buffer10.size()/10!=map_.buffer4.size()/4||map_.buffer10.size()%10)
+            throw std::invalid_argument("Infantry recalculation requires complete shared map buffers");
+        auto inputs=map_.resident;inputs.fallback=id==int(map_.cells.size());
+        inputs.world={map_.table,&map_.fallback.input,map_.resident.world.query,assignedFallback_};
+        auto services=observers;
+        if(services.occupiedPassability)throw std::invalid_argument("Infantry recalculation owns its actual-list passability child");
+        services.occupiedPassability=[&](MapCellAttributes& cell,bool permitted,const MapOverlayType* overlay){
+            OccupiedCellPassabilityWorld occupants;occupants.head=cells_[std::size_t(id)].head;
+            for(const auto& [actor,a]:world_.actors){auto& view=occupants.actors[actor];view.kind=a.kind;view.next=a.next;}
+            occupants.kindQuery=[](int,int kind){if(kind!=15)throw std::invalid_argument("Infantry recalculation needs resident type/House children for this kind");};
+            occupants.store=observers.passabilityStore;
+            updateOccupiedCellPassability(cell.passability,cell.input,permitted,overlay,inputs.wheelSpeeds,occupants);
+            return cell.passability;
+        };
+        const int slot=mapAttributeBufferIndex(c.input.position,map_.width,map_.height,int(map_.buffer4.size()/4));
+        recalculateResidentCell(c,level,std::span<std::uint8_t,4>{map_.buffer4.data()+slot*4,4},std::span<std::uint8_t,10>{map_.buffer10.data()+slot*10,10},inputs,services);
+    }
     InfantryOccupationCell occupation(WalkMovementCellView view){
         auto& c=walkMap_.attributes(view);auto& extra=cells_[std::size_t(cellIds_.at(&c.input))];
         return {extra.ground,extra.elevated,c.input.flags,extra.groundHouse,extra.elevatedHouse};
