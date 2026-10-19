@@ -1,5 +1,8 @@
 # Infantry and Building radar permission/status
 
+See [subsequent event inspection](RADAR_PLACEMENT_EVENT_1006.md) for the corrected
+63B5B0 name and local-player dependency boundary; constructor effects remain open.
+
 `RadarActorPermission.hpp` recovers complete Infantry6D7A10..6D7BF5 and
 Building452220..452388. `BootCampRadarActors::markerPermission` borrows existing
 actor/type/House/visibility owners; `placeMarkerWithPermission` joins the result

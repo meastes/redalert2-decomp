@@ -24,7 +24,9 @@ struct RadarActorPlacementServices {
     // The single argument addresses a status word initialized to0, not x/y.
     std::function<std::uint32_t(std::int32_t&)> permission2F8;
     std::function<RefreshRect()> rectangle78;
-    std::function<void(std::int32_t,std::uint32_t)> visibility63B5B0;
+    // Inspected event-list proximity/allocation parent; not a Cell visibility setter.
+    // Constructor effects remain unjoined. The placement caller ignores its AL.
+    std::function<void(std::int32_t,std::uint32_t)> radarEvent63B5B0;
     std::function<const void*(std::int32_t)> cell1AC;
     std::function<std::uint32_t(const void*)> permitted55A740;
     std::function<void()> remove424,insert420,dirty428;
@@ -48,9 +50,9 @@ inline void placeActorRadar(std::uint32_t argument,RadarActorPlacementFields a,
     auto permission=std::uint8_t(s.permission2F8(status));
     need(bool(s.rectangle78));const auto rect=s.rectangle78();
     if(status&&permission&&(!(a.flags14&4u)||a.secondary574<0)){
-        need(bool(s.visibility63B5B0));
+        need(bool(s.radarEvent63B5B0));
         const auto x=std::uint16_t(a.coordinates88.x/256),y=std::uint16_t(a.coordinates88.y/256);
-        s.visibility63B5B0(5,std::uint32_t(x)|(std::uint32_t(y)<<16));
+        s.radarEvent63B5B0(5,std::uint32_t(x)|(std::uint32_t(y)<<16));
     }
     if((point.x<rect[0]||point.x>=fillAdd(rect[0],rect[2])||
             point.y<rect[1]||point.y>=fillAdd(rect[1],rect[3]))&&permission){
