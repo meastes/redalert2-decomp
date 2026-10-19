@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Cell radar colors](CELL_RADAR_COLOR_1006.md) now recover complete4712C0
+and compose actual initialized variant/image/scale helpers through terrain and
+projection on shared Cell/RGB owners. All254 original sequences/current replays
+match; old88 terrain answers remain unchanged. Resident/overlay/resource/loading
+leaves and initial asset/type/brightness inputs remain supplied. Actual Boot Camp
+asset provenance, startup/storage/production House integration and SDL stay open.
+
 [Radar terrain traversal](RADAR_TERRAIN_1006.md) now joins complete631250
 under630B70 on the same Map/cursor/RGB backing, reusing the recovered iterator
 and intersection. All88 original roots and normal/sanitizer replays match.
