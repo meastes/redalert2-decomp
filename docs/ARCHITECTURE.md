@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Coverage with both refresh branches](COVERAGE_RADAR_REFRESH_1006.md) now joins
+stock add/remove parents to actual zero copy/marks/pixels and nonzero drawing on
+shared mutable owners, with exact binding association and legacy refusal retained.
+All940 fresh sequences, unchanged132 prior radar outputs and15 guarded family
+replays pass. Stock startup, production/warm/House-map scan and SDL adoption remain
+open. No runtime executable read or dependency was added.
+
 [Both radar refresh branches](RADAR_REFRESH_1006.md) now share canonical stock
 software copy/read/write owners and live actor/House/scheme services across
 zero/nonzero sequences. All132 fresh sequences, unchanged2,835/404 prior proofs

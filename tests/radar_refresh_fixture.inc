@@ -19,4 +19,7 @@ SurfaceRefreshServices refresh{mode,first,second,{},{}};SurfaceRefreshScratch sc
 RadarRefreshProbes refreshProbes{pixelWorld.before,pixelWorld.readResult,[&](auto& surface,auto& entry,auto color){std::cout<<"P "<<sid(surface)<<' '<<(&entry-entries)<<' '<<entry.x<<' '<<entry.y<<' '<<color<<' ';}};
 RadarRefreshBinding shared(refresh,marks,s,actorWorld,sharedTables,sharedSurfaces,refreshProbes);
 for(int k=0;k<2;++k){const auto copy=tables[k].copy8;tables[k].copy8=[&,copy](auto& target,auto* dr,auto* source,auto* sr,auto a,auto b){std::cout<<"copy "<<sid(target)<<' ';for(auto v:*dr)std::cout<<v<<' ';std::cout<<sid(*source)<<' ';for(auto v:*sr)std::cout<<v<<' ';std::cout<<a<<' '<<b<<' ';copy(target,dr,source,sr,a,b);};}
+#ifndef RA2_REFRESH_SETUP_ONLY
 for(int stage=0;stage<refreshFields[1];++stage){mode=refreshFields[0]^stage;std::cout<<"step "<<mode<<' ';refreshSurfaces(refresh,scratch);}
+
+#endif

@@ -26,6 +26,17 @@ const auto allowed=coverage.allowed30C;const auto rangeGetter=coverage.typeRange
 coverage.allowed30C=[&]{const auto result=allowed();std::cout<<"p "<<unsigned(result)<<' ';return result;};
 coverage.typeRangeADE=[&]{const auto result=rangeGetter();std::cout<<"a "<<int(result)<<' ';return result;};
 coverage.owner3C=[&]{const auto result=ownerGetter();std::cout<<"o "<<hid(result)<<' ';return result;};
+#ifdef RA2_COVERAGE_RADAR_REFRESH
+#define RA2_REFRESH_SETUP_ONLY
+#include "radar_refresh_fixture.inc"
+#undef RA2_REFRESH_SETUP_ONLY
+CoverageRadarWorld coverageWorld{radarMap,[&](MapCellInput& c){const auto i=&c-terrain.data();need(i>=0&&i<4);return TechnoCoverageCell{flags12c[i],coverage130[i],coverage134[i],counts[i]};},[](auto p){std::cout<<"w "<<p.x<<' '<<p.y<<' ';}};
+for(int stage=0;stage<refreshFields[1];++stage){
+ mode=refreshFields[0]^stage;std::cout<<"step "<<mode<<' ';
+ CoverageRadarRefreshBinding bind(coverage,refresh,s,coverageWorld,scratch,shared);
+ changeTechnoCoverage(bool(coverageFields[0])^(stage!=0),{activeCoverage,coverageRange,coveragePosition[0],coveragePosition[1],coveragePosition[2]},coverage);
+}
+#else
 SurfaceRefreshScratch coverageScratch{};
 SurfaceRefreshServices coverageRefresh{mode,first,second,{}, {}};
 CoverageRadarWorld coverageWorld{radarMap,[&](MapCellInput& c){const auto i=&c-terrain.data();need(i>=0&&i<4);return TechnoCoverageCell{flags12c[i],coverage130[i],coverage134[i],counts[i]};},[](auto p){std::cout<<"w "<<p.x<<' '<<p.y<<' ';}};
@@ -35,3 +46,5 @@ CoverageRadarWorld coverageWorld{radarMap,[&](MapCellInput& c){const auto i=&c-t
 // Coverage early exits leave the caller's original point untouched.
 if(coverageRadarDrew)
  point=coverageScratch.source;
+
+#endif
