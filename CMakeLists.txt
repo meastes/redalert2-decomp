@@ -1098,3 +1098,9 @@ target_link_libraries(radar-actor-pixels-vectors PRIVATE ra2_render OpenSSL::Cry
 if(BUILD_TESTING)
   add_test(NAME radar-actor-pixels-domain COMMAND radar-actor-pixels-vectors --guards)
 endif()
+
+add_executable(coverage-radar-vectors tests/coverage_radar_vectors.cpp)
+target_link_libraries(coverage-radar-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME coverage-radar-domain COMMAND coverage-radar-vectors --guards)
+endif()
