@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint/map/reveal-area](MISSION_WAYPOINT_AREA_1006.md) composes actual getters
+and reveal-area over one fixed-map table/shared fallback. House associations and
+final visibility children remain supplied. Production action17/ordinary objective
+integration stays open; the rebuilt SDL baseline remains unchanged in scope.
+
 [Scenario waypoint](SCENARIO_WAYPOINT_1006.md) adds the actual663180 getter and
 joins it to the separate reveal caller over supplied scenario bytes. Wrapped
 indexing/output aliasing are retained. Actual map/reveal/visibility ownership and

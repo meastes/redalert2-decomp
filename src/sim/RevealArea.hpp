@@ -36,6 +36,10 @@ struct RevealAreaServices {
     std::function<void(char,std::int32_t,std::int32_t,std::int32_t)> trace;
 };
 
+// Complete548070 pointer lookup over the same primary table/fallback used by
+// reveal-area. 'P' telemetry identifies this caller's separate map query.
+RevealAreaCell& revealAreaMapCell(TerrainCellPoint,const RevealAreaWorld&);
+
 // Complete base54A110 parent around supplied House predicate and visibility
 // children. Startup CellSpread arrays/scale and all owners are explicit inputs.
 void revealArea(Coord,std::int32_t range,RevealAreaHouse*,std::uint32_t trimMode4,

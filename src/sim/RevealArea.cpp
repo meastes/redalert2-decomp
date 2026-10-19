@@ -34,6 +34,10 @@ RevealAreaCell& lookup(TerrainCellPoint p,std::span<RevealAreaCell* const> cells
     return *result;
 }
 }
+RevealAreaCell& revealAreaMapCell(TerrainCellPoint point,const RevealAreaWorld& world){
+    if(!world.fallback)throw std::invalid_argument("Waypoint map requires fallback");
+    return lookup(point,world.primaryCells,*world.fallback,'P',world);
+}
 void revealArea(Coord coordinates,std::int32_t range,RevealAreaHouse* house,
         std::uint32_t trimMode4,std::uint32_t,std::uint32_t fogMode6,
         std::uint32_t heightCheck7,std::uint32_t childArgument8,
