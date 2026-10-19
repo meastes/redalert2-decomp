@@ -4,6 +4,8 @@
 #include "render/RadarActors.hpp"
 #include "render/RadarActorMarkers.hpp"
 #include "render/RadarActorPlacement.hpp"
+#include "render/RadarActorPermission.hpp"
+#include "sim/BuildingCoordinates.hpp"
 #include "render/RadarStorage.hpp"
 namespace ra2 {
 // Scoped host association, not a second actor/House simulation. All consumed
@@ -107,6 +109,42 @@ public:
         if(owner_.actors_.contains(id))infantryRadarMarker(op,p,fields,services);
         else buildingRadarMarker(op,p,fields,services);
     }
+    // Complete2F8 on actual fields. Height1B0 and2FC remain explicit entered
+    // child boundaries; never substitute a host distance or primary visibility.
+    bool markerPermission(const void* p,std::int32_t& status,const std::uint32_t& sessionFlags,
+            RadarPermissionServices services={}){
+        const auto id=owner_.sightActorId(p);const std::uint8_t unused=0;
+        auto fields=[&]()->RadarPermissionActor{
+            if(owner_.actors_.contains(id)){const auto& a=owner_.actors_.at(id);
+                return {a.ground.position,a.radar325,a.object.mission.current373,a.veterancy118,
+                    owner_.positions_.at(id).mode1b8,unused,unused};}
+            const auto a=owner_.missionWorld_->structureSight(id);const auto& f=a.fields;
+            return {a.position,unused,a.discovery.current373,f.veterancy118,f.radarMode1b8,f.radar5bd,f.radar5b7};
+        }();
+        services.type80=[&]()->RadarPermissionType{
+            if(owner_.actors_.contains(id)){const auto& t=owner_.type_;
+                return {t.radarAA6,t.radarAA7,t.radarVeteran277,t.radarElite289};}
+            const auto& t=owner_.missionWorld_->structureSightType(id);
+            return {t.radarAA6,t.radarAA7,t.radarVeteran277,t.radarElite289};
+        };
+        services.owner1B4=[&]{return actorOwner(id);};
+        services.local4F52B0=pixels_.local4F52B0;
+        services.allied4E5540=[&](auto self,auto other){return radarColorAllied(self,other,colors_);};
+        services.primary568140=[&](auto point){return std::uint32_t(owner_.visibilityWorld_->visible(point,false));};
+        services.secondary5683C0=[&](auto point){return std::uint32_t(owner_.visibilityWorld_->visible(point,true));};
+        services.foundationHeight458940=[&](auto arg){if(arg)throw std::invalid_argument("Permission height argument must be zero");
+            return owner_.missionWorld_->structureResident(id).height;};
+        services.foundationWidth458930=[&]{return owner_.missionWorld_->structureResident(id).width;};
+        const RadarPermissionWorld world{pixels_.modeB263D8,sessionFlags,colors_.currentA35DB4};
+        return owner_.actors_.contains(id)?infantryRadarPermission(status,fields,world,services):
+            buildingRadarPermission(status,fields,world,services);
+    }
+    void placeMarkerWithPermission(RadarStorage& storage,const void* p,std::uint32_t argument,
+            const std::int32_t& loading,const std::uint32_t& sessionFlags,
+            RadarPermissionServices permission,RadarActorPlacementServices placement){
+        placement.permission2F8=[&](auto& status){return std::uint32_t(markerPermission(p,status,sessionFlags,permission));};
+        placeMarker(storage,p,argument,loading,std::move(placement));
+    }
     // Explicit complete parent seam, never called by Walk/arrival/SDL. The
     // permission/status, screen and remaining child boundaries must be supplied.
     void placeMarker(RadarStorage& storage,const void* p,std::uint32_t argument,
@@ -121,9 +159,14 @@ public:
             return {resident.position88,sight.discovery.current373,{a.radarX1a0,a.radarY1a4,a.radarRegistered37b},
                 resident.flags14,a.radarSecondary574,[this,id]{return actorOwner(id);},a.radarTimerStart13c,a.radarTimerRemaining144};
         }();
-        // Direct48-to-owned-coordinate association remains supplied; the query
-        // itself is the existing actual map visibility predicate when bound.
-        services.coordinates48=[&]{return fields.coordinates88;};
+        // Stock Building48 uses the existing recovered foundation-center kernel;
+        // dimension initialization/type-table association remains supplied.
+        services.coordinates48=[&]{
+            if(owner_.actors_.contains(id))return fields.coordinates88;
+            const auto building=owner_.missionWorld_->structureResident(id);
+            return buildingCoordinates({[building](auto arg){if(arg)throw std::invalid_argument("Building48 height argument");return building.height;},
+                [building]{return building.width;},[building]{return building.position88;}});
+        };
         services.discovery568140=[&](auto point){
             return std::uint32_t(owner_.visibilityWorld_->visible(point,false));
         };
