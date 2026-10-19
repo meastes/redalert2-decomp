@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Building redraw requests](BUILDING_REDRAW_REQUESTS_1006.md) now recover complete
+6A4100 with live Cell count and saved reverse dirty count/live backing.383 original
+calls plus the actual Cell/region -> Building/Techno/depth-pixel composition pass;
+3,571 original hits/zero misses per current build,216/215 CTests and SDL pass.
+The same production owners retain their queues. Complete entered6A45A0 and actual
+frame/sight/arrival/Objective1 scheduling remain open; no queue reset is enabled.
+
+
 ## Original sprite auxiliary depth pixels — 2026-10-19
 
 Read [SPRITE_DEPTH_PIXELS_1006.md](SPRITE_DEPTH_PIXELS_1006.md).
