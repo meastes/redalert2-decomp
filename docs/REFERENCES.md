@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Stock actor radar colors](ACTOR_RADAR_COLOR_1006.md) now joins actual Infantry/
+Building C0/CC and the reused alliance predicate below complete copy/mark/pixel
+refresh on distinct borrowed actors/Houses. All4,224 isolated/1,334 composed
+sequences match;24 guarded family replays pass. Resolver/startup/production remain
+supplied or open; no public code/dependency or runtime executable read was added.
+
 [Complete software refresh pixels](SURFACE_REFRESH_PIXELS_1006.md) now joins
 actual copying then actual mark/pixel rebuilding in one zero-mode parent, using
 the same borrowed geometry/pixels/locks. All950 fresh sequences (475 parents)

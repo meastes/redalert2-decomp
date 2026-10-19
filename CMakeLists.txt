@@ -1032,3 +1032,15 @@ target_link_libraries(surface-copy-mark-pixels-vectors PRIVATE ra2_render OpenSS
 if(BUILD_TESTING)
   add_test(NAME surface-copy-mark-pixels-domain COMMAND surface-copy-mark-pixels-vectors --guards)
 endif()
+
+add_executable(actor-radar-color-vectors tests/actor_radar_color_vectors.cpp)
+target_link_libraries(actor-radar-color-vectors PRIVATE ra2_render)
+if(BUILD_TESTING)
+  add_test(NAME actor-radar-color-domain COMMAND actor-radar-color-vectors --guards)
+endif()
+
+add_executable(stock-radar-refresh-vectors tests/stock_radar_refresh_vectors.cpp)
+target_link_libraries(stock-radar-refresh-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME stock-radar-refresh-domain COMMAND stock-radar-refresh-vectors --guards)
+endif()
