@@ -1,5 +1,42 @@
 # Handoff — original Boot Camp recovery
 
+## Actual GI/Building/House radar marker services — 2026-10-19 UTC
+
+`BootCampRadarActors` now binds existing stock actor/color/alliance/type/timer/
+scheme kernels to actual GI/Building/type/mission House owners and actual Walk
+clock, then composes with the shared actual map/device refresh. Building170 is
+reused from expiration/mission-target state; other required fields have persistent
+storage on their existing owners with explicitly supplied startup. Read the
+opening section of [RADAR_DEVICE_REFRESH_1006.md](RADAR_DEVICE_REFRESH_1006.md).
+
+Actual Day1 checks cover both refresh branches, live Owner/alternate/type/index/
+RGB, directed alliance differences, Building CC-null/resolver, palette versus raw
+index, timer phase change after real Walk step, field aliases, unentered invalid
+Building type, foreign identities, callback restoration and warm source-destruction
+rebinding. Three marker positions, bucket membership, palettes/colors/indexes,
+startup, diagnostic mutations and flash divisor1 remain controlled inputs. This
+is actual-owner integration, not recovered marker placement or an SDL radar.
+
+192 normal/191 sanitizer CTests,12 Python checks and both owner profiles pass.
+Normal/sanitizer each match940 current coverage/refresh original sequences with
+zero misses, including stock actor children. The obsolete2,835-row actor origin
+correctly refuses changed oracle-source identities (original_radar_map_pixels.py,
+original_surface_radar_pixel.py). Failed audit/log retained; no guard bypass,
+receipt relabeling or unchanged original regeneration. A system-Python identity
+inspection lacked Capstone; the existing tools environment completed inspection.
+Current source/binary hashes/commands/costs/failures:
+`private/boot-camp-20261020/radar-actors-owner-a1/receipt.json`.
+Builds32.403/38.165s, CTest wall2.737/16.746s, owners3.907/45.627s; original generation0.
+Exploratory builds/edit/preflight/task wall were not measured. Local verification
+is not independent acceptance; no unchanged SDL ceremony was repeated.
+
+Next recover/join original marker placement and coverage callers using this same
+storage/map/actor/House integration. Original startup/palette/flash-divisor and
+remaining complete caller/late-byte/scheduling boundaries must stay explicit.
+Walking/arrival/live sight and ordinary Objective1 remain unchanged/incomplete.
+No workers/Windows actions/new runtime executable reads. Goal active; base RA2
+and YR remain incomplete.
+
 ## Actual Boot Camp map/visibility in radar refresh — 2026-10-19 UTC
 
 `BootCampVisibilityWorld::refreshRadar` now binds the recovered floor/discovery

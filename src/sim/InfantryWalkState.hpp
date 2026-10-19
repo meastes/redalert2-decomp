@@ -32,6 +32,9 @@ struct InfantryWalkState {
     std::uint8_t onMap7d=1,flag76=0,flag7a=0,field5a1=0,field57a=0,transition57b=0;
     std::uint8_t flag5c3=0,flag32c=0,flag32d=0,disabled204=0,disabled205=0,reset5cc=0,suspended598=0;
     std::int8_t secondary574=-1;
+    // Persistent supplied radar startup, on this same Infantry owner.
+    std::uint8_t byte170=0;
+    int alternateHouse410=-1,radarTimerStart13c=-1,radarTimerRemaining144=0;
     InfantryWalkState(){object.kind=15;route.fill(-1);}
 };
 struct InfantryWalkType {
@@ -39,6 +42,7 @@ struct InfantryWalkType {
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
     std::uint8_t trainAa0=0;
     InfantryWeaponSelectionType weaponSelection;
+    std::uint8_t radarFlag1ff=0; // Supplied type startup; no inferred semantic name.
 };
 struct InfantryWalkGlobals {
     int tick=0,occupationHeight=128,bridgeHeight=416,levelHeight=104;

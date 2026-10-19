@@ -640,6 +640,9 @@ BootCampMissionWorld::StructureSight BootCampMissionWorld::structureSight(int ke
 const BootCampBuildingExpirationType& BootCampMissionWorld::structureSightType(int key)const{
     return impl_->buildingType(impl_->structures.at(key)->expiration.state.type418);
 }
+const std::uint8_t& BootCampMissionWorld::structureRadarTypeFlag(const void* type)const{
+    return impl_->buildingType(type).radarFlag1ff;
+}
 const BootCampMissionWorld::StructureSightState& BootCampMissionWorld::structureSightState(int key)const{return impl_->structures.at(key)->sight;}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");

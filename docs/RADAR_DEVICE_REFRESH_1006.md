@@ -1,5 +1,71 @@
 # Shared refresh on native device-backed radar storage
 
+## Actual Boot Camp actor/House marker services — 2026-10-19 UTC
+
+`BootCampRadarActors` now scopes the existing stock RadarActorsBinding over
+actual GIs, the two existing Buildings, their existing type owners, and the
+mission's shared Houses. It supplies pure borrowed views, not actor/House copies.
+Construct it before RadarRefreshBinding, pass its `world()` into that binding,
+and destroy the refresh binding first. All owners, schemes, palettes and probes
+must outlive entered calls. The adapter owns its probe callbacks, so default or
+temporary probe arguments do not dangle. Copy/move is disabled.
+
+Owner queries read the actual GI mission Owner or Building discovery Owner each
+time. Infantry alternate410 is an owned logical House handle, remapped by its
+stable key rather than a cached pointer. Houses use the existing index/alliance,
+human/control and current-House identities. New House RGB55E9 and scheme15F40
+fields live beside those same fields. Infantry170, timer13C/144 and type1FF have
+persistent fields on their existing owners. Building170 reuses the expiration/
+mission-target field; its timer belongs to the existing Structure state and
+its type1FF to the actual BuildingType. Type flag resolution checks the returned
+owned type, without querying unrelated Buildings' type fields.
+
+These new fields have explicitly supplied zero startup, alternate=-1 and timer
+start=-1/remaining0. No original constructor, INI-to-color/palette association or
+writer is recovered by adding storage. The adapter requires the actual Walk tick
+reference and checks the actual player House at binding. House scheme lookup and
+all actor callbacks restore on scope exit/fault; earlier bitmap/pixel effects
+are not rolled back. Foreign actors, Houses and types refuse without accepting
+equal-looking values or dereferencing foreign memory. Public/recomp/YR code,
+new runtime executable reads and new dependencies were not introduced.
+
+The actual Day1 owner test now draws mixed GI/Building markers through both
+complete refresh branches with the actual map/discovery/floor/device storage.
+It checks palette-backed zero-mode output, packed House RGB nonzero output,
+live Owner/alternate170/410, distinct directed alliance masks, type1FF filtering,
+Building CC-null and shared LightGrey resolver, raw scheme index versus palette
+pixel, timer flash and a phase change after the actual Walk clock advances.
+An invalid type on an unentered Building must not affect drawing. Alias checks
+cover the actual House fields, Infantry type/timer, Building timer and reused170.
+Warm clones preserve the new values; fresh bindings on the clone draw after
+source destruction and the source world stays unchanged. Constructor probes,
+callback restoration and foreign-identity checks retain their separate scopes.
+
+Marker positions, the three-entry bucket population, palette/scheme records,
+RGB/index values, test alliance mutations and flash divisor1 are controlled test
+inputs. This is actual-owner rendering integration, not recovered marker
+placement, scenario palette startup, coverage scheduling or an SDL radar. Walking,
+arrival and ordinary Objective1 remain unchanged. This closes actor-child ownership
+needed by radar refresh before genuine tutorial sight/effects scheduling.
+
+The historical2,835-row actor origin correctly refused replay because
+`original_radar_map_pixels.py` and `original_surface_radar_pixel.py` no longer match
+its recorded original source identities. Its failed audit is preserved; no old
+receipt was relabeled, guard bypassed or unchanged matrix regenerated. The later
+current940-row coverage/refresh origin includes the stock actor/color/alliance/
+resolver children and both refresh branches, and is explicitly reused on rebuilt
+normal/sanitizer runners. Those are existing separate original kernel scopes;
+the new Day1 owner join has native integration evidence, not a fresh original
+whole-world proof. Costs, commands, hashes and failures are recorded under
+`private/boot-camp-20261020/radar-actors-owner-a1/`.
+
+Next recover/join actual marker placement and coverage callers on this same map,
+storage and actor/House owners; preserve supplied startup/palette boundaries and
+complete remaining original caller/late-byte work before live sight/arrival wiring.
+Base RA2/YR and ordinary Boot Camp Objective1 remain incomplete. Local verification
+is not independent acceptance.
+
+
 ## Actual Boot Camp map/visibility binding — 2026-10-19 UTC
 
 `BootCampVisibilityWorld::refreshRadar` now scopes the existing recovered

@@ -10,6 +10,7 @@
 #include "render/PreparedRadarAssets.hpp"
 #include "render/RadarStorage.hpp"
 #include "render/RadarRefresh.hpp"
+#include "platform/BootCampRadarActors.hpp"
 #include "render/RadarTerrain.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
@@ -37,6 +38,7 @@ struct BootCampWalkWorldInspection {
     }
     static auto& sightRegistry(BootCampWalkWorld& w){return w.sightRegistry_;}
     static auto& sightTypeADD(BootCampWalkWorld& w){return w.sightTypeADD_;}
+    static auto& walkType(BootCampWalkWorld& w){return w.type_;}
     static auto& visibilityCells(BootCampWalkWorld& w){return w.visibilityWorld_->cells_;}
     static auto& visibilityFallback(BootCampWalkWorld& w){return w.visibilityWorld_->fallback_;}
     static auto& actorSight(BootCampWalkWorld& w,int id){return w.sight_.at(id);}
@@ -726,6 +728,112 @@ int main(int argc,char** argv){try{
                         "Foreign player House must refuse before map queries");
                 require(snapshot(world)==before,"Actual radar refresh on warm owners mutated source world");
                 std::cout<<"Actual Boot Camp radar map refresh: shared floor/12C/13C/140/fallback, warm clone/source destruction PASS (empty actor buckets)\n";
+            }
+            {
+                auto actual=world.clone();int gi=-1,enemy=-1;
+                for(const auto& [id,a]:actual->actors())if(actual->player(id))gi=id;else enemy=id;
+                require(gi>=0&&enemy>=0,"Actual radar marker check needs player/nonplayer GIs");
+                const int playerHouse=actual->missionWorld().currentHouse();
+                const int enemyHouse=actual->actor(enemy).object.mission.owner;
+                auto& playerFields=actual->missionWorld().house(playerHouse);
+                auto& enemyFields=actual->missionWorld().house(enemyHouse);
+                require(playerHouse!=enemyHouse&&playerFields.indexAlliance.countryIndex>=0&&playerFields.indexAlliance.countryIndex<32,
+                        "Actual radar marker check needs distinct bounded House indexes");
+                for(const auto& [id,h]:actual->missionWorld().houses()){
+                    auto& fields=actual->missionWorld().house(id);fields.radarColor55e9={32,64,248};fields.radarScheme15f40=1;
+                }
+                playerFields.radarColor55e9={248,128,64};playerFields.radarScheme15f40=0;
+                enemyFields.indexAlliance.countryIndex=(playerFields.indexAlliance.countryIndex+1)%32;
+                enemyFields.indexAlliance.allianceMask=0;playerFields.indexAlliance.allianceMask=0;
+                for(auto& c:BootCampWalkWorldInspection::visibilityCells(*actual)){c.flags12c=8;c.count13c=0;}
+                auto& fallback=BootCampWalkWorldInspection::visibilityFallback(*actual);fallback.flags12c=8;fallback.count13c=0;
+                std::array<std::uint8_t,4> alternateBytes{0,0,0xef,0xbe};
+                SurfaceMarkPalette alternatePalette{2,alternateBytes};SurfaceMarkScheme alternateScheme{&alternatePalette,1};
+                std::array<const SurfaceMarkScheme*,2> schemes{&scheme,&alternateScheme};
+                std::span<const SurfaceMarkScheme*> actualRegistry=schemes;
+                const std::int32_t actualCount=2;
+                SchemeResolverWorld actualResolver{actualRegistry,actualCount,locale,
+                    [&](auto* p){return p==&alternateScheme?std::string_view("LightGrey"):std::string_view("Other");},
+                    [](auto*){return 1;},{},{}};
+                SurfaceMarkBuckets actualBuckets{};auto* actualBucketPointer=&actualBuckets;
+                std::array<SurfaceMarkEntry,3> entries{};
+                const auto render=[&](BootCampWalkWorld& owner){
+                    current=owner.visibilityWorld().house(owner.missionWorld().currentHouse());
+                    entries={SurfaceMarkEntry{&owner.actor(gi),1,2,0},SurfaceMarkEntry{&owner.actor(enemy),2,2,0},
+                        SurfaceMarkEntry{owner.missionWorld().structureResident(1019675).identity,3,2,0}};
+                    for(auto& bucket:actualBuckets)bucket={};
+                    for(auto& entry:entries)actualBuckets[(std::uint32_t(entry.x)-std::uint32_t(entry.y)*5u)&255u]={{&entry,1},1};
+                    RadarPixelServices activePixels{current,mode,storage.firstOwner(),storage.secondOwner(),storage.scaleOwner(),
+                        zero,zero,zero,zero,dirty,actualBucketPointer,shifts,owner.tickOwner()};
+                    activePixels.flashDivisor90=[] {return 1;}; // Explicit supplied flash-divisor association.
+                    SurfaceMarkServices activeMarks{storage.firstOwner(),actualBucketPointer,bitmap,actualRegistry};
+                    SurfaceRefreshServices activeRefresh{mode,storage.firstOwner(),storage.secondOwner(),{}, {}};
+                    int typeCalls=0;RadarPixelActorProbes probes;probes.type=[&](auto,auto){++typeCalls;};
+                    {
+                        BootCampRadarActors borrowed(owner,activePixels,activeMarks,actualResolver,probes);
+                        require(typeCalls==0,"Actual actor binding queried type during construction");
+                        const auto& h=owner.missionWorld().house(playerHouse);
+                        require(&borrowed.world().house(current).flag134==&h.human134&&
+                                &borrowed.world().house(current).color55E9==&h.radarColor55e9&&
+                                &borrowed.world().timer(&owner.actor(gi)).start13C==&owner.actor(gi).radarTimerStart13c&&
+                                borrowed.world().type(&owner.actor(gi))==&BootCampWalkWorldInspection::walkType(owner)&&
+                                &borrowed.world().timer(entries[2].actor).start13C==&owner.missionWorld().structureSightState(1019675).radarTimerStart13c&&
+                                &borrowed.world().colors.actor(entries[2].actor).byte170==&owner.missionWorld().structureExpirationState(1019675).byte170,
+                                "Radar fields must borrow the actual House/Infantry/type owners");
+                        RadarRefreshBinding shared(activeRefresh,activeMarks,activePixels,borrowed.world(),tables,owners,{},policy);
+                        owner.visibilityWorld().refreshRadar(activeRefresh,activePixels,scratch,shared);
+                        bool rejected=false;try{(void)activePixels.owner1B4(&world.actor(gi));}catch(const std::invalid_argument&){rejected=true;}
+                        require(rejected,"Foreign radar actor must refuse without dereferencing it");
+                        rejected=false;try{(void)borrowed.world().typeByte1FF(reinterpret_cast<const void*>(1));}catch(const std::invalid_argument&){rejected=true;}
+                        require(rejected,"Foreign radar type must refuse without dereferencing it");
+                        rejected=false;try{(void)borrowed.world().house(world.visibilityWorld().house(playerHouse));}catch(const std::invalid_argument&){rejected=true;}
+                        require(rejected,"Foreign radar House must refuse without accepting equal field values");
+                    }
+                    require(!activePixels.actorC0&&!activeMarks.houseIndex15F40&&!activeRefresh.pixel632000,
+                            "Actual actor bindings must restore callbacks");
+                };
+                mode=0;render(*actual);
+                require(storage.getDisplayPixel(1,2)==0x1234&&storage.getDisplayPixel(2,2)==0xbeef,
+                        "Zero refresh must read actual House scheme indexes and palettes");
+                mode=1;render(*actual);
+                require(storage.getDisplayPixel(1,2)==0xfc08&&storage.getDisplayPixel(2,2)==0x221f,
+                        "Nonzero refresh must pack actual player/nonplayer House colors");
+                auto unrelated=actual->missionWorld().inspectStructureExpiration(1019676);
+                const auto unrelatedType=unrelated.fields.type418;unrelated.fields.type418=reinterpret_cast<const void*>(1);
+                render(*actual);unrelated.fields.type418=unrelatedType;
+                require(storage.getDisplayPixel(1,2)==0xfc08,"An unentered Building type must not become a radar dependency");
+                auto& playerActor=BootCampWalkWorldInspection::actorMutable(*actual,gi);
+                playerActor.object.mission.owner=enemyHouse;render(*actual);
+                require(storage.getDisplayPixel(1,2)==0x221f,"Radar Owner must observe the actual live Infantry House field");
+                playerActor.byte170=1;playerActor.alternateHouse410=playerHouse;render(*actual);
+                require(storage.getDisplayPixel(1,2)==0xfc08,"Infantry CC must select actual alternate House after nonallied test");
+                auto& type=BootCampWalkWorldInspection::walkType(*actual);type.radarFlag1ff=1;render(*actual);
+                const auto at=std::size_t(storage.first()->width)*4+2;
+                const auto terrainPixel=std::uint32_t(storage.terrainPixels()[at])|(std::uint32_t(storage.terrainPixels()[at+1])<<8);
+                require(storage.getDisplayPixel(1,2)==terrainPixel,"Actual type1FF must reject a nonallied Owner before alternate color");
+                enemyFields.indexAlliance.allianceMask=1u<<unsigned(playerFields.indexAlliance.countryIndex);render(*actual);
+                require(storage.getDisplayPixel(1,2)==terrainPixel,"Owner-to-current alliance must not replace the current-to-Owner type filter");
+                playerFields.indexAlliance.allianceMask=1u<<unsigned(enemyFields.indexAlliance.countryIndex);render(*actual);
+                require(storage.getDisplayPixel(1,2)==0x221f,"Actual alliance mutation must permit the type-filtered actor and select its Owner");
+                type.radarFlag1ff=0;playerActor.object.mission.owner=playerHouse;playerActor.byte170=0;
+                playerActor.radarTimerStart13c=-1;playerActor.radarTimerRemaining144=2;render(*actual);
+                require(storage.getDisplayPixel(1,2)==0x03f7,"Actual timer/current Owner must invert the flashing color");
+                playerActor.radarTimerStart13c=actual->tick();render(*actual);
+                require(storage.getDisplayPixel(1,2)==0x03f7,"Actual running timer must initially retain its flash phase");
+                actual->step();render(*actual);
+                require(storage.getDisplayPixel(1,2)==0xfc08,"Actual Walk frame advancement must change the running timer flash phase");
+                playerActor.radarTimerStart13c=-1;render(*actual);
+                auto building=actual->missionWorld().inspectStructureExpiration(1019675);building.fields.byte170=1;render(*actual);
+                require(storage.getDisplayPixel(3,2)==1,"Actual Building CC null must enter the shared LightGrey resolver");
+                mode=0;render(*actual);require(storage.getDisplayPixel(3,2)==0xbeef,
+                        "Actual Building zero-mode fallback must use resolved palette rather than raw scheme index");
+                auto warm=actual->clone();actual.reset();mode=1;render(*warm);
+                require(storage.getDisplayPixel(1,2)==0x03f7&&storage.getDisplayPixel(3,2)==1&&
+                        warm->actor(gi).radarTimerRemaining144==2&&warm->actor(gi).alternateHouse410==playerHouse&&
+                        warm->missionWorld().house(playerHouse).radarColor55e9==std::array<std::uint8_t,3>{248,128,64}&&snapshot(world)==before,
+                        "Warm actor/House/type/timer state must survive source destruction without source mutation");
+                current=&world;
+                std::cout<<"Actual Boot Camp radar actors: mixed GI/Building, live Owner/alternate/type/alliance/color/scheme/timer, warm source destruction PASS (controlled marker placement/palettes)\n";
             }
             std::cout<<"Production mutable radar refresh storage: device copy/mark/terrain/hidden/dim branches PASS (diagnostic House/map/mark services)\n";
         }

@@ -2,6 +2,7 @@
 #pragma once
 #include "sim/HouseIndexAlliance.hpp"
 #include <cstdint>
+#include <array>
 #include <functional>
 #include <map>
 namespace ra2 {
@@ -13,6 +14,9 @@ struct UnitDiscoveryHouse {
     // One production House owns these fields alongside its discovery flags.
     // Standalone discovery fixtures need no index/alliance initialization.
     HouseIndexAlliance indexAlliance;
+    // Shared House fields; color/palette startup remains supplied, not recovered.
+    std::array<std::uint8_t,3> radarColor55e9{};
+    std::int32_t radarScheme15f40=0;
 };
 struct UnitDiscoveryActor {
     std::uint8_t field372=0,current373=0,other374=0,queuedA4=0;
