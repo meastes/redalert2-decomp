@@ -1,5 +1,39 @@
 # Handoff — original Boot Camp recovery
 
+## Complete message node drawing — 2026-10-19 UTC
+
+Complete6F1620 now joins actual4CF240 admission,497A50 font,4FF050 HSV,
+4CF630 focus and the single600830/text/pixel composition over existing node/slot/
+focus records. All371 original sequences /567 complete node calls match returns,
+both fonts, node/association state, pixels and ordered projected events. Preserve
+hidden-before-dirty, clearing dirty before color admission, signed index0 fallback,
+negative-width repeated queries, height rejection only after right clipping,
+saved font/pen/RGB/length versus late text/focus/reveal, raw wrapped time delta
+before >>4, signed sound equality and unchanged-count sound. The consumer borrows
+actual node3C unsigned storage without a mirror. Read
+[MESSAGE_NODE_DRAWING_1006.md](MESSAGE_NODE_DRAWING_1006.md). Canonical:
+`private/boot-camp-20261018/message-node-fresh-a3/expected.json`, SHA256
+`a037d6de3f8964ecb657bef6eecf4656db79d62c8c39df8c1178d9690f56631a`.
+
+The final fixture uses actual constructor-associated vtable7ADCCC: draw6C is
+6F1620, focus58 is4CF630. Normal/sanitizer/uncached replays retain371 hits/zero
+misses. Both rebuilt text runners retain348 consumer/810 alignment/278 text cases.
+Both builds,125 normal/124 sanitizer CTests and1,399 Python tests pass; final
+fixture/vtable scope changes also pass focused guards and fresh/replay checks.
+Application and12 other runners remain hash-identical; closed proofs/SDL retain
+scope without rerunning. Initial records and named time/audio/surface/IME/fill/
+cursor/SetRect leaves remain supplied. Diagnostic mutations are not live game
+observations. No runtime executable read, dependency or cache was added. Local
+verification is not independent acceptance; no production visible-text SDL claim.
+
+Next join ordinary list/gadget traversal (5B5B30 -> head2C/4CF260 -> node6C),
+shared insertion/expiry/drawing original sequences, stable production message/
+font/surface ownership, warm discarded previews and ordinary SDL visible text.
+Editor/input branches remain separate. The application still records objective
+requests only. Live sight/arrival and remaining effects still gate Objective1;
+both full games remain incomplete and the goal stays active. No workers, Windows
+actions/transfers or downloads.
+
 ## Complete message surface consumer — 2026-10-19 UTC
 
 Complete600830 now joins actual CRT scratch/copy, fitting/width and the single

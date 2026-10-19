@@ -3,6 +3,7 @@
 #include "render/FontAlignment.hpp"
 #include <algorithm>
 #include <string>
+#include <type_traits>
 namespace ra2 {
 // Live IME globals and named platform/surface leaves. Refresh does not supply a
 // layout/drawing answer. A zero platform context clears text/length/cursor but
@@ -33,11 +34,13 @@ inline std::int32_t messageTextLength(std::u16string_view text){
 // Complete600830 control/arithmetic over a bounded 2048-unit scratch owner,
 // actual prefix fitting and actual aligned text-to-pixels. Original incidental
 // EAX bits are unused by the node caller and deliberately not projected.
+template<class ScrollWord> requires (std::is_same_v<ScrollWord,std::int32_t>||std::is_same_v<ScrollWord,std::uint32_t>)
 inline void drawMessageText(const FontBlitContext& context,const FontSurfaceServices& surface,
         FontTextBox& box,const std::u16string_view* text,std::int32_t caret,FontGlyphState& font,
-        std::uint32_t rgb,std::int32_t& scroll,bool ime,bool mask,bool background,
+        std::uint32_t rgb,ScrollWord& scroll,bool ime,bool mask,bool background,
         std::int32_t reveal,MessageTextServices& services,const FontGlyphTrace& trace={}){
     const auto add=messageFontAdd,sub=messageFontSub;
+    const auto readScroll=[&]{return std::bit_cast<std::int32_t>(std::uint32_t(scroll));};
     const std::u16string_view source=text?*text:std::u16string_view{};
     if(caret<0||caret>messageTextLength(source))caret=0;
     std::int32_t composition=0,extra=0;
@@ -57,24 +60,24 @@ inline void drawMessageText(const FontBlitContext& context,const FontSurfaceServ
     if(mask)for(std::int32_t i=0;i<length;++i)scratch[std::size_t(i)]=u'*';
     if(trace)for(std::uint32_t i=0;i<scratch.size();++i)trace('s',i,scratch[i]);
     const auto cursor=extra||composition?add(services.compositionCursor,caret):caret;
-    if(cursor<add(scroll,5))scroll=cursor>=5?sub(cursor,5):0;
+    if(cursor<add(readScroll(),5))scroll=cursor>=5?sub(cursor,5):0;
     const auto suffix=[&](std::int32_t offset){
         if(offset<0||offset>=2048)throw std::invalid_argument("Message scratch pointer bound");
         return std::u16string_view(scratch.data()+offset,scratch.size()-std::size_t(offset));
     };
     const MessageFontMetrics metrics={font.primary,font.fallback.empty()?nullptr:font.fallback.data(),font.lineHeight,font.tab,font.spacing};
-    while(scroll<length){
-        const auto current=scroll;const auto tail=suffix(current);
+    while(readScroll()<length){
+        const auto current=readScroll();const auto tail=suffix(current);
         const auto fit=fitMessageFont(metrics,&tail,sub(box.width,5),0,0);
         if(trace)trace('f',std::uint32_t(current),std::uint32_t(fit));
         if(fit>=sub(cursor,current))break;
         scroll=add(current,1);
     }
-    auto delta=sub(caret,scroll);const auto prefix=std::max(delta,0);
+    auto delta=sub(caret,readScroll());const auto prefix=std::max(delta,0);
     auto middle=composition;
     if(delta<0){delta=add(delta,composition);middle=std::max(delta,0);}
     auto last=sub(sub(length,composition),caret);if(delta<0)last=add(last,delta);last=std::max(last,0);
-    auto position=scroll;
+    auto position=readScroll();
     if(background){
         const auto backgroundHeight=add(box.height,2);
         const auto tail=suffix(position);const auto width=messageFontWidth(metrics,&tail,0);
@@ -90,7 +93,7 @@ inline void drawMessageText(const FontBlitContext& context,const FontSurfaceServ
     if(prefix)segment(prefix,rgb);
     std::int32_t cursorX=-1;
     if(middle){
-        const auto offset=sub(cursor,add(scroll,prefix));auto remainder=-1;
+        const auto offset=sub(cursor,add(readScroll(),prefix));auto remainder=-1;
         if(offset>=0&&offset<=middle){remainder=sub(middle,offset);middle=sub(middle,remainder);}
         if(middle>0)segment(middle,services.highlightRgb);
         if(remainder>=0){cursorX=box.x;if(remainder)segment(remainder,services.highlightRgb);}
