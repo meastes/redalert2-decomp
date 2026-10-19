@@ -1129,6 +1129,43 @@ int main(int argc,char** argv){try{
                     "Explicit dirty requests must preserve mission/Walk/visibility and both pixel owners");
             std::cout<<"Actual GI radar coordinates/dirty queue: shared bitmap, duplicates/growth/refusal/owner isolation PASS (explicit unscheduled producer)\n";
         }
+        {
+            auto notified=world.clone();int gi=-1;
+            for(const auto& [id,a]:notified->actors())if(notified->player(id))gi=id;
+            require(gi>=0,"Radar notification requires actual player GI");
+            const int originX=map.width-1;const auto pixels=std::vector<std::uint8_t>(storage.displayPixels().begin(),storage.displayPixels().end());
+            std::fill(storage.markBitmap().bytes.begin(),storage.markBitmap().bytes.end(),0); // Controlled test setup, not startup recovery.
+            const auto prior=storage.dirtyPoints().size();
+            auto& visibility=notified->visibilityWorld();CellRedrawView view;
+            view.viewportX=-10000000;view.viewportWidth=20000000;view.viewportHeight=20000000;view.originB4=-10000000;
+            visibility.withRadarNotifications(storage,originX,minimum,[&]{
+                visibility.withCellRedraw(notified->tickOwner(),view,[&]{notified->composeArrivalSight(gi);});
+            });
+            require(visibility.state().cellNotifications>0&&storage.dirtyPoints().size()>prior&&
+                    visibility.redrawQueue().countE0>0,"Actual sight/change/discovery must join both Cell redraw and radar dirty owners");
+            for(std::size_t n=prior;n<storage.dirtyPoints().size();++n){const auto p=storage.dirtyPoints()[n];
+                const auto bit=std::size_t(p.y*storage.first()->width+p.x);
+                require(p.x>=0&&p.y>=0&&p.x<storage.first()->width&&p.y<storage.first()->height&&
+                        (storage.bitmap()[bit/8]&(1u<<(bit&7))),"Every notification point must use the actual shared bitmap");
+            }
+            storage.notifyCell({57,89},notified->map().width,originX,minimum);const auto once=storage.dirtyPoints().size();
+            storage.notifyCell({57,89},notified->map().width,originX,minimum);
+            require(storage.dirtyPoints().size()==once,"Repeated Cell notifications must reuse bitmap duplicate suppression");
+            bool nested=false,cloned=false;
+            visibility.withRadarNotifications(storage,originX,minimum,[&]{
+                try{visibility.withRadarNotifications(storage,originX,minimum,[]{});}catch(const std::invalid_argument&){nested=true;}
+                try{auto invalid=notified->clone();}catch(const std::invalid_argument&){cloned=true;}
+            });
+            require(nested&&cloned,"Active radar notification scopes must not escape through nesting or clone callbacks");
+            bool thrown=false;try{visibility.withRadarNotifications(storage,originX,minimum,[]{throw std::runtime_error("probe");});}
+            catch(const std::runtime_error&){thrown=true;}
+            require(thrown,"Notification exception probe missing");
+            auto warm=notified->clone();notified.reset();
+            warm->visibilityWorld().withRadarNotifications(storage,originX,minimum,[&]{warm->composeSight(gi);});
+            require(snapshot(world)==before&&std::equal(pixels.begin(),pixels.end(),storage.displayPixels().begin()),
+                    "Notification scope cleanup/warm rebinding must preserve source world and not pretend to draw pixels");
+            std::cout<<"Actual arrival radar notification: shared Cell -> projection/bitmap/dirty queue, redraw composition, duplicates/scope/warm/source-destruction PASS\n";
+        }
         if(argc==4){
             std::vector<std::vector<std::pair<int,int>>> expected;
             for(const auto& bucket:storage.shapeBuckets()){

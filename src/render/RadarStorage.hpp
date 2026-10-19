@@ -10,6 +10,7 @@
 #include "render/SurfaceRefreshMarks.hpp"
 #include "render/RadarMarkerPlacement.hpp"
 #include "render/RadarMarkerBuckets.hpp"
+#include "render/RadarCellNotification.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -178,6 +179,11 @@ public:
     std::uint8_t dirtyFlag()const{return dirty_;}
     // Explicit operation on the same surface/bitmap owners used by refresh.
     // Does not place an actor or arrange a future SDL/frame callback.
+    void notifyCell(TerrainCellPoint point,const std::int32_t& mapWidth,
+            const std::int32_t& originX,const std::int32_t& originY){
+        notifyRadarCell(point,{first_,mapWidth,originX,originY,rgbWidth_,rgbHeight_,scale_},
+            {[this](const auto& p){queueDirtyPoint(p);}});
+    }
     template<class Point=RadarShapePoint>
     void queueDirtyPoint(const Point& point){
         auto* bitmap=&markBitmap_;RadarDirtyServices services;

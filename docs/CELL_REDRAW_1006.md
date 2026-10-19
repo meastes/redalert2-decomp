@@ -1,5 +1,9 @@
 # Sight Cell redraw queue
 
+The subsequent [radar notification recovery](RADAR_CELL_NOTIFICATION_1006.md)
+joins6328F0 to the existing dirty queue in an explicit actual-owner scope and
+composes with Cell redraw. Isolated earlier receipts retain their stated scopes.
+
 Complete `6AADD0..6AAF77` now has a readable implementation in
 `render/CellRedraw.hpp`. The explicit Boot Camp sight composition can bind it
 through `BootCampVisibilityWorld::withCellRedraw` to the existing actual Cells,
