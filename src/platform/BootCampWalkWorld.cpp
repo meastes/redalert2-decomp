@@ -71,6 +71,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         houses_.emplace(id,MovementGateHouse{id,allies});
         houseInputs_[id]={1};
     }
+    std::map<int,std::pair<int,int>> structureSizes;
     const auto offsets=initialInfantrySubcellOffsets();std::uint32_t seed=0x71e220;
     random_.next2=103;for(auto& x:random_.table){seed=seed*1664525u+1013904223u;x=seed;}
     // Seed/record defaults/single-actor-per-Process scheduling are host startup.
@@ -85,6 +86,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
                 std::size_t a=0,b=0;const int width=std::stoi(shape.substr(0,separator),&a),height=std::stoi(shape.substr(separator+1),&b);
                 if(a!=separator||b!=shape.size()-separator-1||width<1||height<1||width>8||height>8)
                     throw std::invalid_argument("Unsupported building clearance dimensions");
+                structureSizes.emplace(d.key,std::pair{width,height});
                 for(int x=0;x<width;++x)for(int y=0;y<height;++y)blocked_.emplace(d.x+x,d.y+y);
             }else for(int x=-1;x<=1;++x)for(int y=-1;y<=1;++y)blocked_.emplace(d.x+x,d.y+y);
             continue;
@@ -108,6 +110,18 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         bindings.emplace(id,InfantryWalkBinding{a,type_,houses_.at(owner).index,h.speed,discoveryHouse.human134,discoveryHouse.control135});}
     walking_=std::make_unique<PreparedInfantryWalk>(*map_,cells_,std::move(bindings),foundation_,houses_,registry_,globals_,subcells_,random_,numbers_,speeds_);
     auto& membership=walking_->membership();auto& m=membership.world();
+    // Supplied anchor-Cell placement of the two objective structures. The
+    // records/Next belong to the same mission owner, not a visibility copy.
+    for(const auto& d:mission.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
+        auto a=missionWorld_->structureResident(d.key);const auto size=structureSizes.at(d.key);
+        const int index=d.y*512+d.x;
+        if(index<0||std::size_t(index)>=map_->slots.size()||map_->slots[std::size_t(index)]<0)
+            throw std::invalid_argument("Objective structure outside actual resident Cells");
+        const int cellId=map_->slots[std::size_t(index)];const auto& input=map_->cells.at(std::size_t(cellId)).attributes.input;
+        a.position88={d.x*256+128,d.y*256+128,int(input.level)*map_->levelHeight};a.width=size.first;a.height=size.second;
+        walking_->registerBuildingResident(d.key,a.identity,{a.position88,a.next,a.alternate79,a.eligible5a0,a.typeMapFlag205,6});
+        auto& head=cells_.at(std::size_t(cellId)).head;a.next=head;head=d.key;
+    }
     // Named effects remain supplied, separately from actual list/occupation.
     m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
     m.services.notify=[](int,int){};m.services.recalculate=[](int,int){};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
@@ -126,9 +140,36 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(route.empty())return std::uint8_t(0);a.route.fill(-1);std::copy(route.begin(),route.end(),a.route.begin());return std::uint8_t(1);};
     for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source,rules,*map_,*missionWorld_,
-        readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource));
+        readVisibilityData(readFile(preparedDataPath(assets.engineDataSource,"visibility-data.bin")),assets.engineDataSource),
+        actors_.size()+2,[this](int cell){return residentServices(cell);},
+        [this](int actor,int house){return discoverResident(actor,house);});
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
+}
+int BootCampWalkWorld::residentHead(TerrainCellPoint point,bool elevated)const{
+    const int slot=int(point.y)*512+int(point.x);
+    int cell=int(map_->cells.size());
+    if(slot>=0&&std::size_t(slot)<map_->slots.size()&&map_->slots[std::size_t(slot)]>=0)cell=map_->slots[std::size_t(slot)];
+    const auto& c=cells_.at(std::size_t(cell));return elevated?c.alternateHead:c.head;
+}
+CellClosestResidentServices BootCampWalkWorld::residentServices(int cellId){
+    const int cell=cellId==-1?int(map_->cells.size()):cellId;
+    if(cell<0||std::size_t(cell)>=cells_.size())throw std::invalid_argument("Foreign visibility membership Cell");
+    CellClosestResidentServices out;
+    out.head=[this,cell](bool elevated){const auto& c=cells_.at(std::size_t(cell));return elevated?c.alternateHead:c.head;};
+    out.flags=[this](int id){const auto a=actors_.find(id);return a==actors_.end()?missionWorld_->structureResident(id).flags14:a->second.object.flags14;};
+    out.next=[this](int id){const auto a=actors_.find(id);return a==actors_.end()?missionWorld_->structureResident(id).next:a->second.object.next;};
+    out.coordinates=[this](int id){const auto a=actors_.find(id);if(a!=actors_.end())return a->second.ground.position;
+        auto building=missionWorld_->structureResident(id);
+        return buildingCoordinates({[building](auto arg){if(arg)throw std::logic_error("Building coordinate height must receive zero");return building.height;},
+            [building]{return building.width;},[building]{return building.position88;}});
+    };
+    out.squareRoot=[](double value){return std::sqrt(value);};out.memberLimit=actors_.size()+2;return out;
+}
+bool BootCampWalkWorld::discoverResident(int id,int house){
+    if(house!=visibilityWorld_->currentHouse())throw std::invalid_argument("Foreign resident discovery House");
+    const auto a=actors_.find(id);
+    return a==actors_.end()?missionWorld_->discoverStructure(id):missionWorld_->discoverInfantry(a->second.object.mission);
 }
 bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
 bool BootCampWalkWorld::clear(int x,int y,int level)const{
@@ -178,6 +219,16 @@ std::vector<BootCampWalkWorld::PositionCompositionResult> BootCampWalkWorld::com
     const auto houseWords=[](const UnitDiscoveryHouse& h){return std::tuple{h.human134,h.control135,h.discovered13c,h.field13d,h.field5668,h.field5669,h.buildingType1b4,h.building18d,h.building144};};
     for(const auto& [house,h]:missionWorld_->houses())if(houseWords(h)!=houseWords(preview.missionWorld_->house(house)))
         throw std::invalid_argument("Boot Camp scheduled preview requires initialized discovery Houses");
+    for(std::size_t i=0;i<cells_.size();++i)if(cells_[i].head!=preview.cells_[i].head||cells_[i].alternateHead!=preview.cells_[i].alternateHead)
+        throw std::invalid_argument("Boot Camp scheduled preview requires initialized resident heads");
+    for(const auto& [actor,a]:actors_){const auto& initial=preview.actors_.at(actor);
+        if(a.object.kind!=initial.object.kind||a.object.next!=initial.object.next||a.object.flags14!=initial.object.flags14||a.ground.position!=initial.ground.position)
+            throw std::invalid_argument("Boot Camp scheduled preview requires initialized resident actors");
+    }
+    for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
+        if(missionWorld_->structureResidentState(d.key)!=preview.missionWorld_->structureResidentState(d.key))
+            throw std::invalid_argument("Boot Camp scheduled preview requires initialized Building residents");
+    }
     preview.actors_.at(id)=sourceActor;
     preview.actors_.at(id).target494=&preview.map_->cells[targetIndex].attributes.input;
     preview.sight_.at(id)=sight_.at(id);

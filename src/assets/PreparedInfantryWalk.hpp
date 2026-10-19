@@ -42,6 +42,7 @@ class PreparedInfantryWalk {
     std::array<TerrainCellPoint,8> directions_;
     PreparedInfantryMembership membership_;
     BorrowedUnitAdmissionWorld admission_;
+    std::map<int,const void*> otherResidents_;
     static std::map<int,InfantryMembershipActor> membershipActors(const std::map<int,InfantryWalkBinding>& actors){
         std::map<int,InfantryMembershipActor> result;
         for(const auto& [id,b]:actors){auto& a=b.unit;
@@ -128,6 +129,19 @@ public:
     PreparedInfantryWalk(PreparedInfantryWalk&&)=delete;
     PreparedInfantryWalk& operator=(PreparedInfantryWalk&&)=delete;
     PreparedInfantryMembership& membership(){return membership_;}
+    // Only a passive kind6 resident binding, never a Walk/Drive or admission
+    // object. Actual membership predecessor traversal borrows its live Next.
+    void registerBuildingResident(int id,const void* identity,MembershipActorView view){
+        auto& world=membership_.world();
+        if(id<0||!identity||view.kind!=6||world.actors.contains(id))
+            throw std::invalid_argument("Invalid distinct Building resident binding");
+        for(const auto& [key,b]:actors_)if(identity==&b.unit||&view.next==&b.unit.object.next||&view.position==&b.unit.ground.position)
+            throw std::invalid_argument("Building resident aliases Infantry");
+        for(const auto& [key,p]:otherResidents_)if(p==identity||&world.actors.at(key).next==&view.next||&world.actors.at(key).position==&view.position)
+            throw std::invalid_argument("Repeated Building resident identity or Next");
+        world.actors.emplace(id,view);otherResidents_.emplace(id,identity);
+    }
+
     std::uintptr_t cellIdentity(Coord point){
         return reinterpret_cast<std::uintptr_t>(membership_.walkMap().coordinate(point).identity);
     }
@@ -140,19 +154,23 @@ public:
         const int cell=membership_.cellId(reinterpret_cast<const void*>(cellIdentity));
         if(cell<0||std::size_t(cell)>=cells_.size())throw std::invalid_argument("Infantry resident Cell outside owner");
         const int head=cells_[std::size_t(cell)].head;
-        const auto actor=[this](const void* identity)->const InfantryWalkBinding&{
-            for(const auto& [id,binding]:actors_){(void)id;if(identity==&binding.unit)return binding;}
+        const auto idOf=[this](const void* identity){
+            for(const auto& [id,b]:actors_)if(identity==&b.unit)return id;
+            for(const auto& [id,p]:otherResidents_)if(identity==p)return id;
             throw std::invalid_argument("Foreign Infantry resident actor identity");
         };
         const auto identity=[this](int id)->const void*{
             if(id==-1)return nullptr;
             const auto found=actors_.find(id);
-            if(found==actors_.end())throw std::invalid_argument("Foreign Infantry resident Next identity");
-            return &found->second.unit;
+            if(found!=actors_.end())return &found->second.unit;
+            const auto other=otherResidents_.find(id);
+            if(other!=otherResidents_.end())return other->second;
+            throw std::invalid_argument("Foreign Infantry resident Next identity");
         };
         CellResidentKind6Services services;
-        services.kind=[&](const void* resident){++result.kindQueries;return actor(resident).unit.object.kind;};
-        services.next=[&](const void* resident){++result.nextReads;return identity(actor(resident).unit.object.next);};
+        services.kind=[&](const void* resident){++result.kindQueries;const int id=idOf(resident);
+            const auto own=actors_.find(id);return own==actors_.end()?membership_.world().actors.at(id).kind:own->second.unit.object.kind;};
+        services.next=[&](const void* resident){++result.nextReads;return identity(membership_.world().actors.at(idOf(resident)).next);};
         result.resident=findCellResidentKind6(state,{identity(head)},services);return result;
     }
     bool commence(int id){return movement_gate_policy::commence(id,admission_.gates);}

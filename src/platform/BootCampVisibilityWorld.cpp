@@ -14,10 +14,14 @@ namespace {
 int slot(TerrainCellPoint point){return signed32(std::uint32_t(std::int32_t(point.y))*512u+std::uint32_t(std::int32_t(point.x)));}
 }
 BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,
-        MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data):map_(map),startup_(initializeVisibilityStartup()),data_(data),
+        MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data,
+        std::size_t residentCount,std::function<CellClosestResidentServices(int)> residents,
+        std::function<bool(int,int)> discoveredBy):map_(map),startup_(initializeVisibilityStartup()),data_(data),
         table_(262144,nullptr),fallback_(map.fallback.input.flags),mission_(missionWorld),mapOrigin_(map.width-1),mapExtent_(map.height),
         heightDivisor_(map.levelHeight),revealByHeight_(rules.boolean("General","RevealByHeight")),
         allyReveal_(rules.boolean("General","AllyReveal")){
+    if(!residents||!discoveredBy||!residentCount)throw std::invalid_argument("Visibility needs actual shared residents");
+    residents_=std::move(residents);discoveredBy_=std::move(discoveredBy);
     if(map.slots.size()!=table_.size())throw std::invalid_argument("Boot Camp visibility requires complete map slots");
     cells_.reserve(map.cells.size());
     for(auto& cell:map.cells)cells_.emplace_back(cell.attributes.input.flags);
@@ -39,21 +43,7 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
         if(lower(name)==lower(mission.player)){if(state_.currentHouse!=-1)throw std::invalid_argument("Repeated Boot Camp player House");state_.currentHouse=id;}
     }
     if(state_.currentHouse==-1)throw std::invalid_argument("Missing Boot Camp player House");
-    for(const auto& definition:mission.actors){
-        if(definition.kind!=MissionActorKind::Structure||lower(definition.tag)!="043bd15c")continue;
-        if(definition.key!=1019675&&definition.key!=1019676)throw std::invalid_argument("Unexpected visibility objective structure");
-        const TerrainCellPoint point{std::int16_t(definition.x),std::int16_t(definition.y)};
-        const int index=slot(point);
-        if(index<0||index>=int(table_.size())||!table_[std::size_t(index)])
-            throw std::invalid_argument("Objective structure outside actual visibility Cells");
-        auto& owner=*table_[std::size_t(index)];
-        const auto inserted=residents_.emplace(definition.key,Resident{definition.key,owner.primaryResident,1,
-            {definition.x*256+128,definition.y*256+128,int(owner.level11b)*map.levelHeight}});
-        if(!inserted.second)throw std::invalid_argument("Repeated visibility objective structure");
-        owner.primaryResident=definition.key;
-    }
-    if(residents_.size()!=2)throw std::invalid_argument("Boot Camp visibility requires two objective structures");
-    state_.residentCount=residents_.size();state_.fallbackPoint=fallback_.point;
+    state_.residentCount=residentCount;state_.fallbackPoint=fallback_.point;
 }
 CellVisibilityState& BootCampVisibilityWorld::cell(TerrainCellPoint point){
     const int index=slot(point);CellVisibilityState* found=nullptr;
@@ -87,14 +77,10 @@ bool BootCampVisibilityWorld::change(TerrainCellPoint point,int house,std::uint3
         discovery.cellAt=[this](TerrainCellPoint p){return cell(p).identity;};
         discovery.level=[this](int id){return identity(id).level11b;};
         discovery.notifyCell=[this](TerrainCellPoint){++state_.cellNotifications;};
-        discovery.residents=[this](int cellId){
-            CellClosestResidentServices out;out.head=[this,cellId](bool elevated){const auto& c=identity(cellId);return elevated?c.elevatedResident:c.primaryResident;};
-            out.flags=[this](int id){return residents_.at(id).flags14;};out.next=[this](int id){return residents_.at(id).next;};
-            out.coordinates=[this](int id){return residents_.at(id).coordinates;};out.squareRoot=[](double value){return std::sqrt(value);};out.memberLimit=residents_.size();return out;
-        };
+        discovery.residents=[this](int cellId){return residents_(cellId);};
         discovery.discoveredBy=[this](int resident,int h){
             if(h!=state_.currentHouse)throw std::invalid_argument("Visibility discovery House changed during dispatch");
-            if(mission_.discoverStructure(resident)){++state_.discoveredResidents;state_.lastResident=resident;}
+            if(discoveredBy_(resident,h)){++state_.discoveredResidents;state_.lastResident=resident;}
         };
         discoverVisibleCellResidents(starting,discoverer,notify,discovery);
     };

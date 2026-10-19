@@ -104,6 +104,7 @@ struct StructureOwner {
     // BuildingType registry construction/INI order is not yet reconstructed.
     std::int32_t typeIndexB90=-1,radioCount=0;
     std::vector<std::uintptr_t> radioLinks;
+    BootCampMissionWorld::StructureResidentState resident;
     UnitDiscoveryActor discovery{};std::unique_ptr<MissionTagExpirationRecipient> recipient;
 };
 }
@@ -399,6 +400,13 @@ struct BootCampMissionWorld::Impl {
 
 BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame):impl_(std::make_unique<Impl>(mission,source,rules,frame)){}
 BootCampMissionWorld::~BootCampMissionWorld()=default;
+BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(int actorKey){
+    auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
+    return {&a,r.position88,r.next,r.flags14,r.alternate79,r.eligible5a0,r.typeMapFlag205,r.width,r.height};
+}
+const BootCampMissionWorld::StructureResidentState& BootCampMissionWorld::structureResidentState(int actorKey)const{
+    return impl_->structures.at(actorKey)->resident;
+}
 const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{return impl_->discovery.houses;}
 UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
 const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}

@@ -18,6 +18,8 @@ public:
     std::uint32_t& flags140;
     int identity=0;
     std::int8_t level11b=0;
+    // Standalone table fixtures only. The Boot Camp composition obtains heads
+    // from its actual InfantryMembershipCell owner through resident services.
     int primaryResident=-1,elevatedResident=-1;
     // Standalone recovery fixtures own flags140; the production view borrows
     // the actual terrain Cell word. Copies are value snapshots, never aliases.

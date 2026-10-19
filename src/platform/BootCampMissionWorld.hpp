@@ -3,6 +3,7 @@
 #include "assets/MissionDefinition.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
+#include "sim/BuildingCoordinates.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -15,6 +16,26 @@ namespace ra2 {
 // it does not recover scenario startup or execute unrecovered action effects.
 class BootCampMissionWorld {
 public:
+    // References into the actual stable Structure owner. Startup values and
+    // foundation dimensions are supplied; no Building constructor is implied.
+    struct StructureResident {
+        const void* identity;
+        Coord& position88;
+        int& next;
+        std::uint8_t& flags14;
+        const std::uint8_t& alternate79;
+        const std::uint8_t& eligible5a0;
+        const std::uint8_t& typeMapFlag205;
+        int& width;
+        int& height;
+    };
+    struct StructureResidentState {
+        Coord position88{};int next=-1,width=0,height=0;
+        std::uint8_t flags14=1,alternate79=0,eligible5a0=0,typeMapFlag205=0;
+        bool operator==(const StructureResidentState&)const=default;
+    };
+    StructureResident structureResident(int actorKey);
+    const StructureResidentState& structureResidentState(int actorKey)const;
     struct State {
         std::int32_t tagInstances=0,deferred=0;
         bool triggerDestroyed=false,tagFreed=false,triggerFreed=false;

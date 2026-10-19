@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Shared resident owners and Building coordinates](BOOT_CAMP_RESIDENT_OWNERS_1006.md)
+bind visibility to actual movement heads/Next/flag14 and stable mission Building
+owners. Complete444080/type helpers/mixed closest/full568520 coordinate chains
+match1,034 original cases; discovery effects and startup associations retain their
+separate scopes. Warm clones/live scheduling remain open. No public/YR code or
+runtime executable read was added.
+
 [Building discovery override](BUILDING_DISCOVERY_1006.md) recovers complete
 base448FE0/common6C2440/radio636F10 over the same House owners. All816 original
 sequences match; activation and startup type/radio associations remain supplied.

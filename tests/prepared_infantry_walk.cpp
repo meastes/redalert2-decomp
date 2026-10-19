@@ -46,6 +46,24 @@ int main(){try{
     require(second.resident==&b&&second.kindQueries==2&&second.nextReads==1);a.object.next=-1;b.object.kind=15;
     a.object.next=99;refuses([&]{(void)world.findKind6(cell0,residentState);});a.object.next=-1;
     refuses([&]{(void)world.findKind6(0x12345678,residentState);});
+    // A real kind6 owner supplies only actor fields/identity. It has no Walk,
+    // Drive, command state or admission object. Binding performs no queries.
+    Coord buildingPosition{128,128,0};int buildingNext=0,buildingIdentity=0;
+    std::uint8_t alternate=0,eligible=0,mapFlag=0;
+    const auto buildingView=[&]{return MembershipActorView{buildingPosition,buildingNext,alternate,eligible,mapFlag,6};};
+    world.registerBuildingResident(100,&buildingIdentity,buildingView());
+    refuses([&]{world.registerBuildingResident(100,&buildingIdentity,buildingView());});
+    refuses([&]{world.registerBuildingResident(101,&a,buildingView());});
+    cells[0].head=100;
+    const auto buildingHead=world.findKind6(cell0,residentState);
+    require(buildingHead.resident==&buildingIdentity&&buildingHead.kindQueries==1&&!buildingHead.nextReads);
+    membership.cellRemove(0,0);require(cells[0].head==100&&buildingNext==-1&&a.object.next==-1);
+    membership.cellInsert(0,0);require(cells[0].head==0&&a.object.next==100&&buildingNext==-1);
+    const auto behind=world.findKind6(cell0,residentState);
+    require(behind.resident==&buildingIdentity&&behind.kindQueries==2&&behind.nextReads==1);
+    membership.cellRemove(0,0);require(cells[0].head==100&&a.object.next==-1);
+    refuses([&]{membership.cellInsert(100,0);});
+    cells[0].head=0;
     require(!cells[0].ground&&!cells[2].ground&&!numeric);
     member.occupy(0,a.ground.position);member.occupy(1,b.ground.position);
     require(cells[0].ground==1&&cells[2].ground==1&&cells[0].groundHouse==3&&numeric==2);

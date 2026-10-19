@@ -9,6 +9,7 @@ namespace ra2 {
 struct InfantryWalkObject {
     int kind=15,next=-1;
     std::uint8_t gate=0,animation18=0,animation19=0;
+    std::uint8_t flags14=1; // Supplied startup; distinct from onMap/active32D.
     // The actual House owner lives once, beside the mission fields.
     UnitDiscoveryActor mission;
     int statusA8=0,lastAC=0,timerStart=0,timerPadding=0,timerRemaining=0;

@@ -5,6 +5,7 @@
 #include "assets/VisibilityData.hpp"
 #include "platform/BootCampMissionWorld.hpp"
 #include "sim/CellVisibilityState.hpp"
+#include "sim/CellClosestResident.hpp"
 #include "sim/RevealArea.hpp"
 #include "sim/PostSightRefresh.hpp"
 #include "sim/TechnoSight.hpp"
@@ -25,14 +26,14 @@ public:
         TerrainCellPoint fallbackPoint{};
     };
 private:
-    struct Resident {int actorKey=0,next=-1;std::uint8_t flags14=1;Coord coordinates;};
     MutableUnitMap& map_;
     VisibilityStartup startup_;
     VisibilityData data_;
     std::vector<CellVisibilityState> cells_;
     std::vector<CellVisibilityState*> table_;
     CellVisibilityState fallback_;
-    std::map<int,Resident> residents_;
+    std::function<CellClosestResidentServices(int)> residents_;
+    std::function<bool(int,int)> discoveredBy_;
     std::map<int,RevealAreaHouse> houses_;
     BootCampMissionWorld& mission_;
     State state_;
@@ -44,7 +45,9 @@ private:
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
 public:
     BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
-        MutableUnitMap&,BootCampMissionWorld&,VisibilityData);
+        MutableUnitMap&,BootCampMissionWorld&,VisibilityData,
+        std::size_t residentCount,std::function<CellClosestResidentServices(int)>,
+        std::function<bool(int,int)> discoveredBy);
     BootCampVisibilityWorld(const BootCampVisibilityWorld&)=delete;
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
     bool visible(Coord,bool secondary);
