@@ -24,7 +24,7 @@ void drawBuildingOrdinary(PixelPoint& point,PixelRect& clip,const BuildingOrdina
     const auto damaged=[&]{const auto ratio=need(s.healthRatio5d4540)();return !(ratio>need(s.threshold1368)());};
     const auto height=[&]{return need(s.projectHeight6a2970)(need(s.height1b8)());};
     const auto light=[&](std::uint32_t cell,bool includeType){
-        int v=need(s.cellHeight548070)(cell);read(1,0x10a,v);
+        int v=need(s.cellLight548070)(cell);read(1,0x10a,v);
         if(includeType)v=add(v,tr(0x11fc,type().fields.offset11fc));return v;
     };
     const auto draw=[&](const void* image,int frame,int adjust,int mode,int lighting,int global,PixelPoint offset){

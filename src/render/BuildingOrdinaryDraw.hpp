@@ -42,7 +42,7 @@ struct BuildingOrdinaryServices {
     std::function<std::int32_t()> foundationHeight458940,foundationWidth458930;
     std::function<std::int32_t()> global85029c,frame43be20,height1b8;
     std::function<std::int16_t(const void*)> imageCount;
-    std::function<std::int16_t(std::uint32_t)> cellHeight548070;
+    std::function<std::int16_t(std::uint32_t)> cellLight548070;
     std::function<std::int32_t(std::int32_t)> projectHeight6a2970;
     std::function<void(const BuildingSpriteRequest&)> draw6d1510;
     std::function<void(int,int,int)> read; // subject0 Type,1 actor,2 image.

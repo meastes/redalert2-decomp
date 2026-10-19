@@ -11,6 +11,7 @@
 #include "render/UnitBaseDepth.hpp"
 #include "render/TacticalViewportMatrix.hpp"
 #include <algorithm>
+#include <bit>
 #include <cmath>
 #include <fstream>
 #include <numeric>
@@ -72,6 +73,14 @@ void Renderer::setPlayerColor(const std::string& name) {
     if(it==assets_.playerColors.end())throw std::invalid_argument("Unknown rules player color: "+name);
     houseScheme_=std::size_t(std::distance(assets_.playerColors.begin(),it));
     playerColor_=color;
+}
+std::int16_t Renderer::buildingAmbient(int identity,TerrainCellPoint point)const{
+    if(identity<0||std::size_t(identity)>=assets_.map.cells.size())
+        throw std::invalid_argument("Unbound Building fallback ambient owner");
+    const auto& source=assets_.map.cells[std::size_t(identity)];
+    if(source.x!=point.x||source.y!=point.y)
+        throw std::invalid_argument("Building Cell/light owner association differs");
+    return std::bit_cast<std::int16_t>(std::uint16_t(mapLights_.at(std::size_t(identity)).ambient));
 }
 const CellLight& Renderer::lightingAt(const MapCell& c) const {return mapLights_.at(assets_.cellIndex.at({c.x,c.y}));}
 int Renderer::unitBrightnessAt(const MapCell& c) const {return ordinaryUnitBrightness(std::int16_t(lightingAt(c).ambient),extraUnitLight_);}

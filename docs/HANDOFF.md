@@ -1,5 +1,40 @@
 # Handoff — original Boot Camp recovery
 
+## Actual Building Cell ambient — 2026-10-19
+
+Read [BUILDING_CELL_LIGHT_1006.md](BUILDING_CELL_LIGHT_1006.md).
+Complete43A5E0 now joins actual548070(56B/18 instructions) against1,004 original
+sequences/1,140 lookups. Preserve linear signed-word indexing, exact aliased Cell,
+shared fallback24 store, signed10A read and late Type11FC.10A is ambient light,
+not height: the old callback/document label was wrong; numeric behavior was
+already lighting. It is now cellLight548070. The existing RevealArea lookup and
+actual Boot Camp table/fallback feed the existing Renderer mapLights_ owner.
+No duplicate Cell/light cache. Renderer index/stored-point association is checked;
+unowned fallback light refuses after the actual fallback store, never fabricates
+brightness. Other entered-child/refusal boundaries remain.
+
+Normal/sanitizer each reuse1,004 new +932 unchanged parent answers:1,936 hits/zero
+misses, always current native.213/212 CTests,16 Python guards, actual owners and
+SDL256ticks pass. Signed live ambient-32768, aliases/holes/repeated fallback,
+missing-service refusal, main/auxiliary, clone/source destruction and source/
+Cell-queue isolation pass. Horizontal frames match prior inspected captures.
+Initial native fixture placement compile and manual byte-pin transcription
+failures are preserved at their actual scope; no original/native mismatch.
+Receipt: `private/building-cell-light-receipt-a1.json`. Generation1.79s; final
+integrated native build15.75s/sanitizer42.74s, owners5.69s/75.39s, SDL9.60s.
+Focused guard rebuild/replays and other costs/unavailable measurements are in the
+receipt. Concurrent costs are nonadditive; local checks are not independent
+acceptance. Only Apple Silicon macOS tested; both games remain incomplete.
+
+Next recover complete entered6D1510 and its actual children on these same owners.
+The previous private inspection remains1,979B/602 instructions/five-entry table;
+its null-image early return does not recover final drawing. Partner/timer,
+animation454/special43ABD0, remaining static/frame children and production frame/
+sight/arrival/Objective1 remain open. Scenario/lighting/source/startup/renderer
+association boundaries remain supplied. No runtime read expansion, workers,
+Windows/system/Xcode/DRM actions or public dependency. Commands in subsystem note.
+
+
 ## Actual Building image selection — 2026-10-19
 
 Read [BUILDING_IMAGE_SELECTION_1006.md](BUILDING_IMAGE_SELECTION_1006.md).

@@ -88,6 +88,10 @@ public:
     // Object Mark and Cell redraw share one actual Tactical+D7D owner.
     void requestMapRedraw();
     std::uint32_t scenarioFlags() const; // Live first dword of the existing scenario owner.
+    // Explicit ordinary Building query over the existing table/shared fallback.
+    // Numeric light state is borrowed from the receiving renderer, not copied.
+    std::int16_t buildingAmbient(std::uint32_t packedCell,
+        const std::function<std::int16_t(const CellVisibilityState&)>&);
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::optional<std::uint32_t> refreshRules=std::nullopt);
     std::uint8_t revealWaypoint(std::int32_t);
