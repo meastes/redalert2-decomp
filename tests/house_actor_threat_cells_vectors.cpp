@@ -41,7 +41,7 @@ void run(std::istream& in){
  std::string extra;require(!(in>>extra));
  std::span<const void*> registry=slots;std::span<HouseThreatScore> entries=scores;HouseThreatWorld w{mode,registryCount,registry,{ix,iy},offsets,shifts};
  w.house=[&](const void* p){auto& h=houses.at(std::size_t(hid(p)-1));return HouseThreatHouse{p,h.index,h.field,h.f134,h.f135,h.allies,h.enemy,count,entries,h.grid};};
- w.actor=[&](const void* p){const auto& a=actors.at(std::size_t(aid(p)-1));return HouseThreatActor{a.f76,a.f7D,a.owner,{a.x,a.y}};};
+ w.actor=[&](const void* p){const auto& a=actors.at(std::size_t(aid(p)-1));return HouseThreatActor{a.f76,a.f7D,HouseThreatOwner{std::function<const void*()>([&a]{return a.owner;})},{a.x,a.y}};};
  const auto enter=[&](const void* p,int address){std::cout<<" E "<<aid(p)<<' '<<address;};
  w.threat2A0=[](const void*)->int{throw std::logic_error("Unjoined actor threat");};
  w.kind2C=[&](const void* p){const auto& a=actors[std::size_t(aid(p)-1)];enter(p,a.kinds[0]==6?0x453c40:0x509800);return a.kinds[0];};

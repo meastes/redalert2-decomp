@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Production House threat-grid owners](BOOT_CAMP_HOUSE_THREAT_OWNERS_1006.md)
+now bind actual GI/Building/House/map fields through an explicit unscheduled grid
+entry, with independent warm grid/score clones and remapped House identities.
+Fresh806/1,214 proofs retain prior projections; rebuilt106-tick SDL walking passes.
+Initialization/table/rule/454/7D writer associations stay supplied; remaining
+map/image/redraw/session effects and production diplomacy/action37 remain open.
+
 [House grid with actual Object Cell/map children](HOUSE_ACTOR_THREAT_CELLS_1006.md)
 now joins the stock threat/grid composition to both actual5D51E0/548000 lookups
 on shared map/fallback records. All806 fresh grid roots match, including786 Cell

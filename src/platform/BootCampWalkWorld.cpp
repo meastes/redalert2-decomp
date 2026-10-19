@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
+#include "sim/HouseActorThreatCells.hpp"
+#include "assets/MapCoordinateCell.hpp"
 #include "platform/BootCampWalkWorld.hpp"
 #include "platform/BootCampMessages.hpp"
 #include "assets/PreparedData.hpp"
@@ -500,6 +502,45 @@ std::int32_t BootCampWalkWorld::composeActorThreat(int id,const std::int32_t& ru
         if(p!=&type)throw std::invalid_argument("Foreign Boot Camp Building threat type");return type.threat598;
     };
     return technoThreat(field564,rulesBE8,services);
+}
+void BootCampWalkWorld::composeHouseThreatGrid(int houseId,std::span<const std::int32_t,18> tables,const std::int32_t& rulesBE8,TerrainCellPoint invalidCell){
+    // Validate the requested owner before any grid clear or map query.
+    const auto current=visibilityWorld_->house(houseId);
+    if(!current)throw std::invalid_argument("Missing Boot Camp threat House");
+    const auto houseKey=[this](const void* p){
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h.indexAlliance)return id;
+        throw std::invalid_argument("Foreign Boot Camp threat House");
+    };
+    HouseThreatWorld grid{missionWorld_->discoveryMode(),sightCount_,sightSlots_,{invalidCell.x,invalidCell.y},tables.first<9>(),tables.last<9>()};
+    grid.house=[this,houseKey](const void* p){
+        const int id=houseKey(p);auto& h=missionWorld_->house(id);auto& state=missionWorld_->houseThreat(id);
+        return HouseThreatHouse{p,h.indexAlliance.countryIndex,h.field13d,h.human134,h.control135,h.indexAlliance.allianceMask,
+            state.enemy54F0,state.count5504,state.slots,state.grid};
+    };
+    grid.actor=[this](const void* p)->HouseThreatActor{
+        const int id=sightActorId(p);
+        const auto owner=[this,id]()->const void*{
+            const int key=actors_.contains(id)?actors_.at(id).object.mission.owner:missionWorld_->structureSight(id).discovery.owner;
+            return key==-1?nullptr:visibilityWorld_->house(key);
+        };
+        if(actors_.contains(id)){const auto& a=actors_.at(id);const auto& position=positions_.at(id);
+            return {a.flag76,a.onMap7d,HouseThreatOwner{std::function<const void*()>(owner)},{position.footprintX454,position.footprintY456}};}
+        const auto& a=missionWorld_->structureSightState(id);
+        return {a.flag76,a.onMap7d,HouseThreatOwner{std::function<const void*()>(owner)},{a.cell454,a.cell456}};
+    };
+    grid.threat2A0=[this,&rulesBE8](const void* p){return composeActorThreat(sightActorId(p),rulesBE8);};
+    grid.kind2C=[this](const void* p){return actors_.contains(sightActorId(p))?15:6;};
+    HouseActorThreatCellServices cells;
+    cells.position88=[this](const void* p)->const Coord&{
+        const int id=sightActorId(p);return actors_.contains(id)?actors_.at(id).ground.position:missionWorld_->structureSight(id).position;
+    };
+    cells.coordinateCell=[this](Coord point){
+        // Borrow actual mutable table/Cells and forward misses to its one fallback.
+        MapFloorHeightWorld world{map_->table,&map_->fallback.input,{}};
+        const auto& cell=mapCoordinateCell(point,world,int(map_->table.size()));
+        return HouseThreatCell{cell.position.x,cell.position.y};
+    };
+    HouseActorThreatCells binding(grid,cells);rebuildHouseThreatGrid(current,grid);
 }
 void BootCampWalkWorld::composeHouseMapSight(bool addition,std::uint8_t skipBuildings,std::int32_t argument){
     const auto houseId=[this](const void* p){

@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Production House threat-grid ownership — 2026-10-19 UTC
+
+Explicit unscheduled `composeHouseThreatGrid` now borrows the existing seven
+GI/Building, canonical House and mutable map/Cell/fallback owners. Independent
+House grid/score storage clones all words/tails and remaps every House identity.
+Late Owner getter makes no query; GI454 stays actual supplied storage, not current
+coordinates. Tables/rules/invalid words are borrowed explicit inputs; no runtime
+read or scheduling added. Read [BOOT_CAMP_HOUSE_THREAT_OWNERS_1006.md](BOOT_CAMP_HOUSE_THREAT_OWNERS_1006.md).
+
+Fresh806 joined and1,214 parent proofs retain all prior projections. Both full
+builds,154 normal/153 sanitizer CTests, both owner checks,48 Python tests and27
+final guarded replays pass. Rebuilt106-tick SDL walking passes with objectives
+still disabled. Origins36.684s/12.603s; builds17.188s/16.754s; CTests1.99s/10.84s;
+sanitizer owner39.726s. Other costs private; normal owner/SDL/repair/task wall
+unavailable. Missing replay filename and sandbox display attempts preserved and
+corrected without rerunning successes. No original/native comparison mismatch,
+cache/whole inventory/closed finalizer rerun. Receipt:
+`private/boot-camp-20261018/owned-grid-receipt-a1.json`.
+
+Next recover/bind remaining map scan image/type and redraw/UI/session services,
+then join actual score/grid/map into production diplomacy/action37. Startup/score
+population/454/Building7D writers and Team/audio/scheduling/UI/ordinary SDL
+Objective1 remain open. Both games incomplete; goal active. No workers/Windows
+actions/runtime executable-read expansion.
+
 ## House grid with actual Object Cell/map children — 2026-10-19 UTC
 
 Separate complete grid/stock threat composition now joins actual Object current-

@@ -6,6 +6,7 @@
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
+#include "sim/HouseThreat.hpp"
 #include "platform/BootCampBuildingExpiration.hpp"
 #include "platform/BootCampSightState.hpp"
 #include <array>
@@ -43,7 +44,8 @@ public:
     const StructureResidentState& structureResidentState(int actorKey)const;
     struct StructureSightState {
         BootCampSightState sight;
-        std::uint8_t flag76=0,enabled32d=1;
+        std::uint8_t flag76=0,enabled32d=1,onMap7d=1;
+        std::int16_t cell454=0,cell456=0; // Supplied unused stock Building fields.
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         bool operator==(const StructureSightState&)const=default;
@@ -124,6 +126,19 @@ public:
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;
+    // Stable authored storage associated with the canonical mission House.
+    // Startup, score allocation/population and original heap layout are supplied.
+    struct HouseThreatState {
+        std::array<std::int32_t,0x4204> grid{};
+        std::int32_t enemy54F0=-1,count5504=0;
+        std::vector<HouseThreatScore> scores;
+        std::span<HouseThreatScore> slots;
+        HouseThreatState()=default;
+        HouseThreatState(const HouseThreatState&)=delete;
+        HouseThreatState& operator=(const HouseThreatState&)=delete;
+    };
+    HouseThreatState& houseThreat(int);
+    const HouseThreatState& houseThreat(int)const;
     const std::map<int,UnitDiscoveryHouse>& houses()const;
     UnitDiscoveryHouse& house(int);
     const UnitDiscoveryHouse& house(int)const;

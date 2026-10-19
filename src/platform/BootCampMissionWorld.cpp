@@ -133,6 +133,7 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     UnitDiscoveryWorld discovery;
+    std::map<int,HouseThreatState> threatHouses;
     std::map<std::string,std::unique_ptr<BootCampBuildingExpirationType>> buildingTypes;
     std::function<const void*(int)> externalResident;
     std::function<int(const void*)> externalResidentId;
@@ -363,7 +364,7 @@ struct BootCampMissionWorld::Impl {
                 token=lower(token.substr(first,token.find_last_not_of(" \t\r\n")-first+1));
                 for(const auto& [other,otherName]:mission.houses)if(token==lower(otherName))allies|=1u<<unsigned(other);
             }
-            h.indexAlliance={id,id,allies};
+            h.indexAlliance={id,id,allies};threatHouses.try_emplace(id);
         }
         discovery.currentHouse=houseIndex(mission,mission.player);
         // Supplied AC0148/ABFE28 startup association: packed empty Cell, not force.
@@ -517,6 +518,22 @@ struct BootCampMissionWorld::Impl {
         }
         for(const auto& [name,t]:buildingTypes)*out.buildingTypes.at(name)=*t;
         for(const auto& [id,h]:discovery.houses)out.discovery.houses.at(id)=h;
+        for(const auto& [id,state]:threatHouses){
+            if(state.slots.data()!=state.scores.data()||state.slots.size()!=state.scores.size())
+                throw std::invalid_argument("Foreign Boot Camp House score backing");
+            auto& target=out.threatHouses.at(id);target.grid=state.grid;
+            target.enemy54F0=state.enemy54F0;target.count5504=state.count5504;
+            target.scores.clear();target.scores.reserve(state.scores.size());
+            for(const auto& entry:state.scores){
+                const void* identity=nullptr;
+                if(entry.house){
+                    bool found=false;for(const auto& [other,h]:discovery.houses)if(entry.house==&h.indexAlliance){identity=&out.discovery.houses.at(other).indexAlliance;found=true;break;}
+                    if(!found)throw std::invalid_argument("Foreign Boot Camp House score identity");
+                }
+                target.scores.push_back({identity,entry.value});
+            }
+            target.slots=target.scores;
+        }
         out.expirationSession=expirationSession;out.expirationRetryPadding=expirationRetryPadding;
         out.discovery.currentHouse=discovery.currentHouse;out.discovery.mode=discovery.mode;
         out.discovery.loading=discovery.loading;out.discovery.tagContext=discovery.tagContext;
@@ -639,6 +656,8 @@ const BootCampBuildingExpirationState& BootCampMissionWorld::structureExpiration
 const BootCampMissionWorld::StructureResidentState& BootCampMissionWorld::structureResidentState(int actorKey)const{
     return impl_->structures.at(actorKey)->resident;
 }
+BootCampMissionWorld::HouseThreatState& BootCampMissionWorld::houseThreat(int id){return impl_->threatHouses.at(id);}
+const BootCampMissionWorld::HouseThreatState& BootCampMissionWorld::houseThreat(int id)const{return impl_->threatHouses.at(id);}
 const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{return impl_->discovery.houses;}
 UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
 const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}

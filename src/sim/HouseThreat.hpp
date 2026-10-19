@@ -7,6 +7,7 @@
 #include <functional>
 #include <span>
 #include <stdexcept>
+#include <utility>
 namespace ra2 {
 struct HouseThreatCell {const std::int16_t& x;const std::int16_t& y;};
 struct HouseThreatScore {const void* house;std::int32_t value;};
@@ -22,10 +23,18 @@ struct HouseThreatHouse {
     const std::span<HouseThreatScore>& scores54F8;
     std::span<std::int32_t> grid56D0;
 };
+// Resolve logical Owner handles at the original late read without mirroring a
+// pointer. Getters only map existing fields/identities; they make no queries.
+struct HouseThreatOwner {
+    std::function<const void*()> get;
+    HouseThreatOwner(const void* const& p):get([&p]{return p;}){}
+    HouseThreatOwner(std::function<const void*()> f):get(std::move(f)){}
+    operator const void*()const{if(!get)throw std::invalid_argument("Missing threat Owner binding");return get();}
+};
 struct HouseThreatActor {
     const std::uint8_t& flag76;
     const std::uint8_t& flag7D;
-    const void* const& owner1B4;
+    HouseThreatOwner owner1B4;
     HouseThreatCell cell454;
 };
 struct HouseThreatWorld {
@@ -98,7 +107,7 @@ inline void rebuildHouseThreatGrid(const void* current,const HouseThreatWorld& w
         if(w.kind2C(p)==15||w.kind2C(p)==1||w.kind2C(p)==2){
             if(actor.cell454.x==w.invalidCell.x&&actor.cell454.y==w.invalidCell.y)continue;
             cell=projectHouseThreatCell(actor.cell454);
-            const auto owner=actor.owner1B4;
+            const void* owner=actor.owner1B4;
             if(owner==current)continue;
             const auto filter=w.mode?self.flag134:std::uint8_t(bool(self.flag134||self.flag135));
             if(filter&&owner){

@@ -145,6 +145,9 @@ public:
     // Complete map scan over the seven currently owned Techno actors. Registry
     // association/startup are supplied; runtime/MakeAlly do not schedule it yet.
     std::int32_t composeActorThreat(int actorId,const std::int32_t& rulesBE8);
+    // Explicit unscheduled grid composition; caller borrows private research
+    // stencil inputs for this call only. No executable or file read is added.
+    void composeHouseThreatGrid(int houseId,std::span<const std::int32_t,18> tables,const std::int32_t& rulesBE8,TerrainCellPoint invalidCell);
     void composeHouseMapSight(bool addition,std::uint8_t skipBuildings=0,std::int32_t argument=0);
 };
 }
