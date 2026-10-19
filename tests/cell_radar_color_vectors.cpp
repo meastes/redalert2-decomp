@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "radar_cell_color_fixture.hpp"
 void run(std::istream& in){
- char op;int seed,alias;if(!(in>>op>>seed>>alias)||op!='K'||seed<0||seed>255||alias<0||alias>1)throw std::invalid_argument("Cell color fixture prefix");
+ char op;int seed,alias;if(!(in>>op>>seed>>alias)||(op!='K'&&op!='L')||seed<0||seed>255||alias<0||alias>1)throw std::invalid_argument("Cell color fixture prefix");
  CellColorProfile profile;profile.read(in);std::string tail;if(in>>tail)throw std::invalid_argument("Trailing color input");
- CellColorFixture fixture(profile,seed);ra2::MapCellAttributes cell;cell.input.position={1,3};fixture.initialize(cell);
+ CellColorFixture fixture(profile,seed);fixture.recoveredOverlay=op=='L';ra2::MapCellAttributes cell;cell.input.position={1,3};fixture.initialize(cell);
  ra2::RadarRGB a{9,8,7},b{6,5,4};fixture.colors(cell,a,alias?a:b,[&](auto& target,auto off,auto n,auto v){std::cout<<"F "<<(&target==&a?1:2)<<' '<<off<<' '<<n<<' '<<v<<' ';});
  std::cout<<"R ";for(auto v:a)std::cout<<unsigned(v)<<' ';for(auto v:b)std::cout<<unsigned(v)<<' ';for(auto& t:fixture.types)std::cout<<int(bool(t.image))<<' ';std::cout<<'\n';
 }

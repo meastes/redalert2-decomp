@@ -376,6 +376,20 @@ int main(int argc,char** argv){try{
     {
         PreparedTerrainMap p(assets.store,source,data,104,416,{true,true});
         require(p.cellTagsDeferred&&p.resourceTypes.size()==4,"Explicit deferred tags and resource records required");
+        require(p.tileImages.size()==p.tiles.size()&&p.tileImages.size()==p.filenames.size(),"Canonical tile sources must share the prepared type indexes");
+        unsigned residentImages=0;
+        for(std::size_t i=0;i<p.tiles.size();++i){const auto& type=p.tileImages[i];
+            require(type.filename==p.filenames[i],"Tile filename provenance changed");
+            if(p.tiles[i].image){
+                ++residentImages;require(type.image.has_value()&&type.prepared.has_value()&&p.tiles[i].image==&type.prepared->image,
+                    "Resident Cell metadata must borrow its retained source type");
+                const auto file=assets.store.require(type.filename);
+                require(type.image->size==file.size&&std::equal(file.ptr(),file.ptr()+file.size,type.image->ptr()),"Retained TMP bytes differ from source installation");
+            }else require(!type.image&&!type.prepared,"Unreferenced primary files must remain absent");
+        }
+        require(residentImages>1&&p.overlayInputs.size()==p.overlays.size(),"Stock map source ownership incomplete");
+        for(std::size_t i=0;i<p.overlays.size();++i)require(p.overlayInputs[i].index==int(i)&&p.overlayInputs[i].tiberium==p.overlays[i].tiberium,
+            "Retained overlay registry must preserve actual type/index association");
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
                 "Day1 Value-only inputs must reach shared resource records");
     }

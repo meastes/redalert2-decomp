@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "render/CellRadarColor.hpp"
+#include "render/OverlayRadarColor.hpp"
 #include "sim/CellResidentSearch.hpp"
 #include <iostream>
 #include <sstream>
@@ -12,7 +13,7 @@ struct CellColorProfile {
  }
 };
 struct CellColorFixture {
- CellColorProfile p;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
+ CellColorProfile p;bool recoveredOverlay=false;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
  ra2::TileVariantCache cache;ra2::TileVariantTables tables;
  CellColorFixture(CellColorProfile profile,int value):p(profile),seed(value),types(8){
   cache.initialized=1;cache.large.fill(p.raw);tables.small.fill(p.raw);
@@ -43,7 +44,13 @@ struct CellColorFixture {
   };
   services.overlay279=[&](int){return std::uint8_t(p.mode&1);};
   services.overlayAlternate26C=[&](int)->const ra2::Data*{return p.mode&2?&animation:nullptr;};
-  services.overlay5DD000=[&](int id,std::uint32_t data){std::cout<<"O "<<id<<' '<<data<<' ';return ra2::RadarRGB{std::uint8_t(seed+id*13+data*29),std::uint8_t(seed+id*13+data*29+7),std::uint8_t(seed+id*13+data*29+14)};};
+  services.overlay5DD000=[&](int id,std::uint32_t data){std::cout<<"O "<<id<<' '<<data<<' ';
+   if(recoveredOverlay){
+    ra2::OverlayTypeInputs type;type.index=id;type.cellAnim=(p.mode&2)?17u:0u;
+    ra2::OverlayRadarColorServices image;image.primaryImage=[&]()->const ra2::Data*{return p.lazy?nullptr:&animation;};image.animationImage=[&](auto handle)->const ra2::Data*{if(handle!=17)throw std::invalid_argument("Overlay animation owner");return &animation;};
+    ra2::RadarRGB color{};ra2::overlayRadarColor(type,data,color,image);return color;
+   }
+   return ra2::RadarRGB{std::uint8_t(seed+id*13+data*29),std::uint8_t(seed+id*13+data*29+7),std::uint8_t(seed+id*13+data*29+14)};};
   services.resource5DC0B0=[&](int id){std::cout<<"E "<<id<<' ';return p.resource;};
   services.theaterScale=[&]{return std::bit_cast<float>(p.scale);};
   services.store=stores;ra2::cellRadarColors(c,clear,a,b,services);

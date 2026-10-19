@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Overlay header colors](OVERLAY_RADAR_COLOR_1006.md) now join complete5DD000
+under resident/Cell colors/terrain/projection with actual initialized primary
+getter and explicit alternate/image boundaries.366 standalone/398 composed cases
+pass current normal/sanitizer replays. PreparedTerrainMap retains immutable TMP
+Data/prepared metadata on canonical TileSweepType owners plus its constructed
+OverlayTypeInputs. Actual Day1 normal/sanitizer ownership/movement checks pass.
+Overlay file/animation loading, startup/storage/production and SDL remain open;
+no runtime executable read or radar scheduling was added.
+
 [Resident search in radar colors](CELL_RESIDENT_SEARCH_1006.md) now joins
 complete471760 beneath4712C0/631250/630B70, using existing borrowed gate/list/query
 owners.288 standalone/254 composed original sequences and rebuilt normal/sanitizer
