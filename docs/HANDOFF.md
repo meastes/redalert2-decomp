@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Original Building depth-image owner — 2026-10-19
+
+Read [BUILDING_DEPTH_IMAGE_1006.md](BUILDING_DEPTH_IMAGE_1006.md).
+Complete458510(229B/76 instructions) preserves old free/clear, saved file size/
+destruction, allocation publication before cached source, late destination reload,
+whole-file word/tail copy and signed16 first-canvas nonzero byte subtraction41hex
+with wrapping.390 original calls include six actual BUILDNGZ.SHP cases. Renderer
+now owns raw backing and a decoded immutable view; explicit preparation/reload
+matches the original payload hash and leaves archived source bytes unchanged.
+File/heap/cache/decoder/startup remain supplied; nonnull depth-image pixels and
+frame/sight/arrival/Objective1 scheduling remain refused/open.
+
+Normal/sanitizer each replay390 new +3,934 retained answers:4,324 hits/zero misses,
+always current native.215/214 CTests,12 Python guards, both actual-owner checks
+and SDL256ticks pass. Horizontal captures retain prior inspected hashes. Initial
+filename-length verifier and byte-store audit masking failures remain rejected at
+their true scope; no original/native mismatch. Receipt:
+`private/building-depth-image-receipt-a1.json`. Generation5.962s; builds59.52s/
+59.73s, owners10.81s/81.02s, SDL6.15s; concurrent costs nonadditive. Local validation
+is not independent acceptance. Next reuse41FDF0 intersection and recover/bind the
+auxiliary surface/depth-span consumption, with an explicit native identity instead
+of truncating a64-bit pointer into the current diagnostic int32 tail. No workers,
+runtime-read expansion, Windows/system/Xcode/DRM action or public dependency.
+Both games incomplete; only Apple Silicon macOS tested. Existing walking:
+`./run.command --boot-camp-walk`.
+
+
 ## Actual sprite converter selection — 2026-10-19
 
 Read [SPRITE_CONVERTER_SELECTION_1006.md](SPRITE_CONVERTER_SELECTION_1006.md).

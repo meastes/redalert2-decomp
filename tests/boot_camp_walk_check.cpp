@@ -2312,6 +2312,24 @@ int main(int argc,char** argv){try{
                 "Missing actual first/fallback image must return null without creating backing");
         }
         const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        {
+            const auto input=assets.store.require("BUILDNGZ.SHP");
+            require(assetSha256(input)=="f91653da1f2c4b8e823a7db6ffb5e4c0fc003a9e74eef920adcad2feec739490",
+                "Depth image proof requires the exact supplied original asset");
+            require(!frame.buildingDepthImage(),"Depth-image startup stays explicitly empty");
+            auto first=frame.prepareBuildingDepthImage();
+            require(first&&first->width==396&&first->height==477&&first->frames.size()==1&&first->frames[0].format==1,
+                "Actual depth image must retain its raw canvas/frame metadata");
+            // Hash derives from original458510 memory, not from this native loader.
+            const auto expected="c83c79123de049c0fd63de84ba74c0f29965638754b1f46104747fc7376e4397";
+            require(assetSha256(Data(first->frames[0].pixels))==expected,"Actual depth payload must match original initializer bytes");
+            auto second=frame.prepareBuildingDepthImage();
+            require(first!=second&&frame.buildingDepthImage()==second.get()&&
+                    assetSha256(Data(second->frames[0].pixels))==expected&&assetSha256(Data(first->frames[0].pixels))==expected,
+                "Reinitialization must replace the shared owner while retained immutable views remain valid");
+            require(assetSha256(input)=="f91653da1f2c4b8e823a7db6ffb5e4c0fc003a9e74eef920adcad2feec739490",
+                "Original archived depth-image bytes must remain unchanged");
+        }
         double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;std::size_t actualBuildingPixels=0;
         // Supplied scheme startup on the actual existing House. Recovering the
         // original scenario color loader remains separate from selection.
