@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Radar terrain traversal](RADAR_TERRAIN_1006.md) now joins complete631250
+under630B70 on the same Map/cursor/RGB backing, reusing the recovered iterator
+and intersection. All88 original roots and normal/sanitizer replays match.
+Per-Cell4712C0 colors remain supplied; actual tile/overlay color selection,
+startup/native storage/production House integration and SDL adoption remain open.
+
 [Radar projection](RADAR_PROJECTION_1006.md) now expresses complete630B70
 resampling on borrowed map/surface fields with exact FP spills, ordered storage
 writes and stock lock helpers. All70 original roots and current normal/sanitizer
