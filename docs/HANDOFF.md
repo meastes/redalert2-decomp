@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Joined notification and diplomacy — 2026-10-19 UTC
+
+Separate `HouseDiplomacy` now binds actual notification/MakeAlly/MakeEnemy on the
+same borrowed House/type/score/actor/target registry owners. Fresh per-entry tokens
+and scoped callback restoration retain caller lifetimes. Map/grid/UI/session/
+virtual effects and startup remain supplied; production/action37 stay unjoined.
+Read [HOUSE_DIPLOMACY_1006.md](HOUSE_DIPLOMACY_1006.md).
+
+All522 fresh original roots match, with427 notification,3,419 MakeAlly/1,705
+MakeEnemy and3,148 score calls, including child-driven House count/backing changes.
+Both builds,7 focused CTests per profile,28 Python tests and18 guarded replays
+pass; rebuilt legacy MakeAlly retains all1,058 projections. App/owner hashes retain
+prior SDL scope; no new GUI/objective claim. A2 originals8.565s/native0.083s;
+final builds3.051s/2.413s. Other costs private; repair/task-wall unavailable.
+Passing A1 preserved at earlier scope; no original mismatch, cache/whole inventory/
+closed finalizer rerun. Receipt: `private/boot-camp-20261018/diplomacy-receipt-a1.json`.
+
+Next bind production grid/map/redraw and required type/image effects, then adopt
+actual action37 calls. Startup/session/Team/audio/scheduling/UI/ordinary SDL
+Objective1 remain open; both games incomplete and goal active. No workers/Windows
+actions/runtime executable-read expansion.
+
 ## Complete MakeEnemy caller — 2026-10-19 UTC
 
 Separate complete4E5A70 now composes actual score/enemy updates and numeric
