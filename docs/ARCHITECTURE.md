@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) replace the Boot Camp
+color token with recovered signed-byte lookup over private prepared data. The
+same-guest action11/color/duration/localization/CRT proof matches4,816 sequences;
+message-list insertion/display and live objective scheduling remain open.
+
 [Found-label localization](STRING_LOOKUP_1006.md) now resolves Boot Camp request
 payloads from an immutable prepared CSF owner shared by warm clones. Readable
 base lookup/CRT search/comparison match3,224 original sequences, including ordered

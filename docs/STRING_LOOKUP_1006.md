@@ -1,5 +1,10 @@
 # Found-label localization lookup
 
+The later [action11/color/localization join](MESSAGE_TEXT_LOOKUP_1006.md) adds
+same-guest caller evidence and replaces the Boot Camp color token with the actual
+private-table result. The standalone lookup receipt below retains its scope.
+Message insertion/display and live objective progression remain open.
+
 Boot Camp objective requests now resolve their key through a readable recovered
 lookup and carry text decoded from the user's `ra2.csf`. This unblocks the text
 payload needed for the first objective's eventual message display. Requests are

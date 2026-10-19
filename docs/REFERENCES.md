@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) uses only exact-base
+6715D0 and independently executed dispatcher/localization/CRT instructions.
+The extracted color bytes remain private prepared data. No public/YR/recomp/CRT
+source, lifted code, new dependency or runtime executable read was incorporated.
+
 [Found-label localization](STRING_LOOKUP_1006.md) uses independently inspected
 and executed supplied-base6F9EC0/782025/781F20 bytes and the existing authored CSF
 reader. No public/YR/recomp implementation, copied CRT source, extracted lookup

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) matches4,096 complete
+color roots plus720 complete action11 roots through actual color and, on nonempty
+keys, duration/localization/CRT children. Only message insertion is replaced in
+the joined proof. Normal/sanitizer/uncached replays match; initial fixture tables/
+registry/startup remain supplied. Production consumes a private hash-pinned table.
+
 [Found-label localization](STRING_LOOKUP_1006.md) matches3,224 fresh sequences
 through actual base6F9EC0/782025/781F20, retaining early output clearing,
 lower-middle duplicate selection, unsigned ASCII folding and repeated index
