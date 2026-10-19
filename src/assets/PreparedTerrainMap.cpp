@@ -147,6 +147,11 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     if(raw.size()==count*11)raw.insert(raw.end(),4,255);
     const Data stream(raw);const auto term=stream.u32(count*11);
     loadIsoMapCellInputs(raw,table,initialFallback.input,{std::bit_cast<std::int16_t>(std::uint16_t(term)),std::bit_cast<std::int16_t>(std::uint16_t(term>>16))},{-1,-1},theater.shifts);
+    // The recovered map reader applies theater shifts to the stored tile index.
+    // Resident metadata and radar must resolve that final index, not only the
+    // raw IsoMap references loaded above. This is still explicit host startup;
+    // it does not reproduce the original type/usage/alternate loading schedule.
+    for(const auto& c:cells)if(c.attributes.input.tile!=65535)load(c.attributes.input.tile);
     const auto indexes=overlayStream(source,"OverlayPack",255),values=overlayStream(source,"OverlayDataPack",0);
     for(auto& c:cells){const auto& p=c.attributes.input.position;const auto slot=std::size_t(p.y)*512+std::size_t(p.x);
         const auto index=indexes[slot];if(index!=255){if(index>=overlays.size())throw std::runtime_error("Overlay index outside stock registry");c.attributes.overlay=index;}
@@ -164,6 +169,11 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     lightingLevels.resize(cells.size());
     MapFinalizationServices services;services.initializeLighting=[&](int id){lightingLevels[std::size_t(id)]=cells[std::size_t(id)].attributes.input.level;}; // Renderer owns light/converter records.
     finalizeResidentMap(input,cells,initialFallback,buffer4,buffer10,services);
+    // LAT may select a different tile during finalization (Day1 selects
+    // Rmpfx10.tem). Preserve the recovered saved-old-type recalculation order;
+    // install the final references for subsequent consumers without recalculating
+    // the Cells or replaying startup. The host residency schedule is supplied.
+    for(const auto& c:cells)if(c.attributes.input.tile!=65535)load(c.attributes.input.tile);
 }
 OverlayImageResult PreparedTerrainMap::demandOverlayImage(const AssetStore& store,int id,int requestedTheater){
     if(id<0||std::size_t(id)>=overlayInputs.size())throw std::invalid_argument("Overlay image type outside registry");

@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Joined radar startup on native storage and actual Day1 Cells — 2026-10-19 UTC
+
+`RadarStorage` now composes complete630A00 -> aliased630B70 ->4AA4A0 on shared
+geometry/RGB/bitmap/scale and distinct device-first/software-second surfaces.
+Eight original sequences/12 complete roots match all ordered stores and backing
+digests. Actual prepared and mutable BootCampWalkWorld maps pass full terrain
+startup/rebuild; changing one actual ore Cell changes RGB/projected pixels, then
+restoration reproduces them without sampled mission/Walk/visibility mutation.
+Read [RADAR_STORAGE_1006.md](RADAR_STORAGE_1006.md).
+
+Full-map checks exposed missing LAT-selected tile519/Rmpfx10.tem. PreparedTerrainMap
+now retains translated inputs before finalization and final LAT references after
+it, through the existing loader; it does not rerun Cell recalculation or alter its
+saved-old-type ordering. Residency/startup remains supplied. Explicit overlay image
+startup occurs on the source before clones, with no discarded-preview asset writes.
+
+Normal/sanitizer/inspection-uncached replays each reuse8 original sequences and run
+current native. Prior304 startup/70 projection/10 E1/92 world sequences replay on
+both rebuilt profiles.189 normal/188 sanitizer CTests and12 Python tests pass;
+actual owner checks6.105/42.183s, broad CTests3.650/18.959s. Fresh originals89.306s.
+Rebuilt SDL smoke passes256ticks, including horizontal GI draws, both inspected.
+Current hashes/costs/failures: `private/boot-camp-20261020/storage-receipt-a1.json`;
+SDL: `private/boot-camp-20261020/storage-sdl-a1/`. Separate edit/build/repair/task
+and SDL wall costs unavailable. Earlier failed attempts retain their true scopes.
+
+Next implement/verify the relevant native first-device copy/lock contract and
+finish632700 before production House/coverage/actor refresh integration. Do not
+install BSurface virtuals on the device owner to bypass that distinction. Terrain
+geometry/brightness/resident/startup/platform policies remain supplied. The radar
+service is unscheduled; ordinary SDL Objective1, live sight/arrival, base RA2 and
+YR remain incomplete. No new runtime executable reads/workers/Windows actions.
+
 ## Radar resource classification on shared Day1 owners — 2026-10-19 UTC
 
 Complete5DC0B0 now joins the original Cell/resident/overlay/demand/terrain/

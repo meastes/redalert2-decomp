@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Joined radar storage](RADAR_STORAGE_1006.md) now composes startup/projection/device
+initialization with aliased rectangle owners and distinct first/second surface
+kinds. Eight original sequences/12 roots match; actual Day1 full-map and mutable
+Cell rebuild checks pass. The prepared loader now retains final LAT-selected TMPs.
+Native platform/terrain-startup policy remains supplied; first-device copy/lock,
+finish632700, production coverage and SDL radar scheduling remain open.
+
 [Radar resource colors](RADAR_RESOURCE_COLOR_1006.md) now join complete5DC0B0
 below the existing Cell/terrain/projection chain and bind canonical prepared
 TMP/overlay/image/resource owners.958 original sequences match, normal/sanitizer

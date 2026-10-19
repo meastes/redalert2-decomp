@@ -15,7 +15,7 @@ struct RadarSurfaceStartupFields {
 struct RadarSurfaceStartupServices {
     std::function<void(RefreshSurface*,std::uint32_t)> destroy;
     std::function<void(const void*)> release;
-    // Complete630B70 is not yet recovered: both rectangle arguments alias.
+    // Bind complete630B70 on the same owners; both rectangle arguments alias.
     std::function<void(RefreshRect&,RefreshRect&,RefreshRect&,std::uint8_t)> buildSecond;
     std::function<RefreshSurface*(std::uint32_t)> allocateFirst;
     std::function<RefreshSurface*(RefreshSurface*,std::int32_t,std::int32_t,std::uint8_t)> initializeFirst;
