@@ -15,7 +15,7 @@ struct FontGlyphState {
     const MessageFontGlyphs* primary=nullptr;
     std::span<const std::uint8_t> fallback;
     std::span<std::uint16_t> surface;
-    std::int32_t rows=0,pitch=0,rowBytes=0,origin=0,tab=64,spacing=1;
+    std::int32_t rows=0,pitch=0,rowBytes=0,origin=0,tab=64,spacing=1,lineHeight=0;
     std::uint16_t color=0;
     FontRect clip{};
     bool clipping=false;

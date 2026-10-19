@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Text drawing](FONT_TEXT_1006.md) joins complete431CC0 to actual glyphs,
+metrics, color adjustment and complete surface binding/unbinding/wrapper. All278
+original sequences match pixels and projected owners. Production messages and
+SDL text stay unwired pending their upper callers and ownership checks.
+
 [Glyph drawing](FONT_GLYPH_1006.md) adds complete render-layer4318E0 and actual
 inclusive intersection432000 over borrowed font records and a 16-bit surface.
 All363 original calls match ordered reads/stores and complete surface values.

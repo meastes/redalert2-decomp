@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Complete text-to-pixels and surface join — 2026-10-18 UTC
+
+Complete431CC0 now joins the actual glyph, measurement and63CF20 color kernels;
+complete4320B0/432150/432350 bind/draw/unbind on the same borrowed font and surface
+records. All278 original sequences match pixels, returns, projected font state
+and ordered raster/service events. Preserve UTF-16/CR/LF/limit behavior, saved
+color/last-eight fade, NEXT-unit suffix measurement and late surface-service/clip
+order. Read [FONT_TEXT_1006.md](FONT_TEXT_1006.md). Canonical original results:
+`private/boot-camp-20261018/font-text-fresh-a2/expected.json`, SHA256
+`bcf11a01ef6936365badde659948120e0eba8bd8ec9b2479fb43d4cfb05bd8c2`.
+Fresh-a2 completed original generation but exposed a native scratch-slot error;
+its failed comparison/audit remain. Native-only repair then passes all278 saved
+results on normal/sanitizer/uncached replays, zero misses. Fresh-a1's wrapper
+fixture argument-order failure is also retained; no failures were relabeled.
+
+Both builds,124 normal/123 sanitizer CTests and1,387 Python tests pass. Both rebuilt
+glyph runners retain363 prior cases each. Application, owner and older font/
+metric/list/expiry runner hashes are unchanged; prior evidence and SDL retain
+scope without rerunning. Initial font/colors/shift/surface records and named
+surface/SetRect services remain supplied. No runtime executable read or new cache
+was added. This remains unwired: no production message drawing or visible-text
+SDL acceptance. Local verification is not independent acceptance.
+
+Next recover complete5FE1B0 RGB conversion/measurement/alignment/clip setters and
+join actual432350, then600830 and6F1620. Production font/list/expiry/drawing
+owners, warm discarded previews and ordinary SDL text acceptance still precede
+visible objectives. Live sight/arrival and remaining mission effects still gate
+Objective1. Both full games remain incomplete; goal active. No workers, Windows
+actions/transfers or downloads.
+
 ## Complete glyph raster — 2026-10-18 UTC
 
 Complete render-layer `4318E0` now joins actual inclusive `432000` over borrowed
