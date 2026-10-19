@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Scenario waypoint](SCENARIO_WAYPOINT_1006.md) matches40 complete original getters
+including partial aliases and1,334 caller roots with the actual getter. New/prior
+families retain replays and29 older binaries are unchanged. Scenario startup,
+map/reveal children and live objective progression remain supplied/unjoined.
+
 [Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) matches1,327 complete original
 roots and ordered child traces, including signed height and replaced late globals.
 Waypoint/map/reveal children remain supplied. Both replay controls pass; prior

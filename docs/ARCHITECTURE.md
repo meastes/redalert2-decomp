@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Scenario waypoint](SCENARIO_WAYPOINT_1006.md) adds the actual663180 getter and
+joins it to the separate reveal caller over supplied scenario bytes. Wrapped
+indexing/output aliasing are retained. Actual map/reveal/visibility ownership and
+production action17 remain open; runtime behavior is unchanged.
+
 [Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) adds separate SDL-free complete
 6B0670 orchestration over supplied waypoint/Cell/reveal services, retaining repeated
 queries and late globals. Production action17/visibility integration remains open.

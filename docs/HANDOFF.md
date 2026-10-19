@@ -1,5 +1,22 @@
 # Handoff — original Boot Camp recovery
 
+## Actual waypoint getter joins reveal caller — 2026-10-19 UTC
+
+Complete663180 now joins complete6B0670 in a separate unwired proof. All1,374
+original sequences match, including40 direct getters with partial output aliases
+and1,334 reveal callers. Preserve wrapped indexing, unaligned read-before-write
+and exact output identity. Read [SCENARIO_WAYPOINT_1006.md](SCENARIO_WAYPOINT_1006.md).
+Scenario initialization and548070/54A110 services remain supplied; production
+reveal action still records its child. No terrain reveal/live objective claim.
+
+Both builds,132 normal/131 sanitizer CTests and1,419 Python tests pass. New1,374
+and prior1,327 cases retain normal/sanitizer/uncached replays with zero misses.
+29 older application/runners/checks are hash-identical; closed SDL/owner/original
+scopes stay retained. Private receipt: `private/boot-camp-20261018/waypoint-lookup-receipt-a1.json`.
+Next shared map/House/scenario/reveal-area/visibility joins and warm preview
+isolation, then other mission effects/ordinary discovery acceptance. Both games
+incomplete; goal active. No workers/Windows actions/downloads/runtime reads.
+
 ## Verified waypoint reveal child — 2026-10-19 UTC
 
 Separate unwired complete6B0670 now matches1,327 original roots: repeated Cell
