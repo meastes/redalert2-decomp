@@ -60,6 +60,8 @@ public:
     UnitMapSeed unitSeed() const;
     // Explicit demand query only; does not synthesize nonlazy startup images.
     OverlayImageResult demandOverlayImage(const AssetStore&,int type,int requestedTheater);
+    // Explicit complete5D7630 policy; original caller/scheduling remains unbound.
+    void initializeOverlayImage(const AssetStore&,int type,int requestedTheater);
 };
 // Each simulation/preview/drawing context owns its lazy floor/fallback state.
 // Immutable canonical Cells/images remain shared, with stable pointer identity.

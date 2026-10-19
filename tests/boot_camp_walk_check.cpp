@@ -399,6 +399,19 @@ int main(int argc,char** argv){try{
         const auto again=p.demandOverlayImage(assets.store,83,2);require(again.data&&again.data->storage==bridgeImage.data->storage&&again.handle==bridgeImage.handle,
             "Resident image query must retain its cached identity even when supplied theater changes");
         require(!p.demandOverlayImage(assets.store,168,0).data&&!p.overlayImages.at(168),"Nonlazy startup remains unbound");
+        p.initializeOverlayImage(assets.store,168,0);const auto rockFile=assets.store.require("SROCK01.TEM");
+        require(p.overlayInputs.at(168).image==169&&p.overlayImages.at(168)&&p.overlayImageOwned.at(168)==0,
+            "Explicit rock startup must use its canonical non-owned image record");
+        const auto& rock=*p.overlayImages.at(168);
+        require(rock.size==rockFile.size&&std::equal(rock.ptr(),rock.ptr()+rock.size,rockFile.ptr()),"Rock startup differs from supplied file");
+        const int rockMaximum=std::max(8,std::max(int(std::bit_cast<std::int16_t>(rock.u16(2))),int(std::bit_cast<std::int16_t>(rock.u16(4)))));
+        require(p.overlayInputs.at(168).imageMaximum==rockMaximum,"Rock startup must derive its signed header maximum");
+        const auto rockAgain=p.demandOverlayImage(assets.store,168,2);
+        require(rockAgain.data&&rockAgain.data->storage==rock.storage&&p.overlayImageOwned.at(168)==0,"Demand getter must borrow the startup image unchanged");
+        p.initializeOverlayImage(assets.store,83,0);
+        require(p.overlayInputs.at(83).image==84&&p.overlayImages.at(83)&&p.overlayImageOwned.at(83)==0&&
+            p.overlayImages.at(83)->size==bridgeFile.size&&std::equal(bridgeFile.ptr(),bridgeFile.ptr()+bridgeFile.size,p.overlayImages.at(83)->ptr()),
+            "Explicit startup must replace the owned demand image on the same bridge type");
         for(std::size_t i=0;i<p.overlays.size();++i)require(p.overlayInputs[i].index==int(i)&&p.overlayInputs[i].tiberium==p.overlays[i].tiberium,
             "Retained overlay registry must preserve actual type/index association");
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,

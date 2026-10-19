@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/Bytes.hpp"
 #include "assets/OverlayTypeInputs.hpp"
+#include <algorithm>
 #include <array>
 #include <optional>
 
@@ -25,6 +26,44 @@ struct OverlayImageServices {
     std::function<void()> finish;
     std::function<void(unsigned,unsigned,std::uint32_t)> store;
 };
+struct OverlayStartupServices {
+    std::function<void(std::uint32_t)> release;
+    std::function<OverlayImageResult(const std::string&)> cachedImage;
+    std::function<void(unsigned,unsigned,std::uint32_t)> store;
+};
+// Complete5D7630 policy. Portable cache/release services replace original IO and
+// heap storage. Calling this explicitly does not recover the startup schedule.
+inline void initializeOverlayImage(OverlayTypeInputs& type,
+        std::optional<Data>& resident,std::uint8_t& owned,int theater,
+        const OverlayStartupServices& services){
+    if(bool(type.image)!=bool(resident))throw std::invalid_argument("Overlay startup handle/data mismatch");
+    if(type.imageName.empty()||type.imageName.size()>24||type.imageName.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")!=std::string::npos)
+        throw std::invalid_argument("Overlay startup name outside supported domain");
+    if(theater< -1||theater>2||(type.theater&&theater<0))throw std::invalid_argument("Unsupported overlay startup theater");
+    if(!services.cachedImage||(owned&&type.image&&!services.release))throw std::invalid_argument("Overlay startup service unbound");
+    const auto store=[&](unsigned off,unsigned n,std::uint32_t v){if(services.store)services.store(off,n,v);};
+    if(type.alternateArctic&&theater==1&&!owned){
+        if(!type.arcticInUse){
+            type.imageName=(type.imageName+"A").substr(0,24);
+            // Original fixed field copy: six dwords then the terminating byte.
+            std::array<std::uint8_t,25> bytes{};std::copy(type.imageName.begin(),type.imageName.end(),bytes.begin());
+            for(unsigned i=0;i<24;i+=4)store(0x1c8+i,4,std::uint32_t(bytes[i])|(std::uint32_t(bytes[i+1])<<8)|(std::uint32_t(bytes[i+2])<<16)|(std::uint32_t(bytes[i+3])<<24));
+            store(0x1e0,1,0);type.arcticInUse=1;store(0x1e2,1,1);
+        }
+    }else{type.arcticInUse=0;store(0x1e2,1,0);}
+    std::string filename=type.imageName+".SHP";
+    if(type.theater){constexpr std::array<const char*,3> extensions{"TEM","SNO","URB"};filename=type.imageName+"."+extensions[std::size_t(theater)];}
+    else if(type.newTheater)applyObjectNewTheater(filename,theater);
+    if(owned&&type.image)services.release(type.image);
+    type.image=0;resident.reset();store(0xa4,4,0);owned=0;store(0xa8,1,0);
+    auto result=services.cachedImage(filename);
+    if(bool(result.handle)!=bool(result.data))throw std::invalid_argument("Overlay startup cache handle/data mismatch");
+    type.image=result.handle;resident=std::move(result.data);store(0xa4,4,type.image);
+    if(resident){
+        const auto width=std::bit_cast<std::int16_t>(resident->u16(2)),height=std::bit_cast<std::int16_t>(resident->u16(4));
+        type.imageMaximum=std::max(8,std::max(int(width),int(height)));store(0x1bc,4,std::uint32_t(type.imageMaximum));
+    }
+}
 // Complete5DD150 policy, supported image names/base theaters and known filename
 // branches. Original neither-Theater-nor-NewTheater demand paths use an
 // uninitialized stack filename and are refused. Construction/file/cache/heap
