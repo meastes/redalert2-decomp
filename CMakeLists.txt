@@ -1116,3 +1116,9 @@ target_link_libraries(coverage-radar-refresh-vectors PRIVATE ra2_render OpenSSL:
 if(BUILD_TESTING)
   add_test(NAME coverage-radar-refresh-domain COMMAND coverage-radar-refresh-vectors --guards)
 endif()
+
+add_executable(surface-startup-vectors tests/surface_startup_vectors.cpp)
+target_include_directories(surface-startup-vectors PRIVATE src)
+if(BUILD_TESTING)
+  add_test(NAME surface-startup-domain COMMAND surface-startup-vectors --guards)
+endif()

@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Actual radar surface kinds and device startup policy — 2026-10-19 UTC
+
+Next tutorial interaction remains Boot Camp Objective1: action37's real alliance
+change needs shared House sight/coverage and radar refresh effects. Startup
+inspection now distinguishes first1218 DSurface (630A00 ->4AA4A0) from second121C
+BSurface (630B70 inline initialization ->4382C0). Earlier two-BSurface copy/pixel
+proofs retain their supplied-association scope; they are not startup evidence.
+Read [SURFACE_STARTUP_1006.md](SURFACE_STARTUP_1006.md).
+
+Complete253-byte4AA4A0 now has a readable native policy behind explicit allocation,
+creation and description services. All160 original roots match ordered stores,
+arguments, final fields and descriptor words;128 creations/85 descriptions remain
+supplied leaves. Preserve caps overwrite, raw-byte tests, ignored device return
+codes, null output handling and unsigned bit-count wrapping. No Windows device
+implementation or runtime adoption is added. Three Python checks, normal/sanitizer
+CTest and three160-hit/zero-miss original replays pass. Fresh originals.068s,
+native.018s; replay wall.232/.310/.344s. Sanitizer config9.185s/build.588s.
+Initial normal build/inspection/edit/task/repair costs unavailable. Receipt:
+`private/boot-camp-20261020/surface-startup-receipt-a1.json`.
+No unchanged original generation or broad internal-layer ceremony was rerun.
+
+Next connect actual radar allocation/projection caller and a native storage
+backend to shared coverage/radar owners, then entered House-map/action37 effects
+and ordinary SDL Objective1 acceptance. Recover the caller actually needed by
+that interaction; do not reconstruct DirectDraw or treat old preview paragraphs
+as permanent prerequisites. Initial records/platform services/schedule remain
+supplied; live arrival/sight/Objective1 and both games remain incomplete. Existing
+app/owner hashes retain prior SDL scope; no new GUI capability is claimed.
+No workers, Windows actions, transfers, downloads, system changes or runtime reads.
+
 ## Stock coverage joins both radar refresh branches — 2026-10-19 UTC
 
 Complete stock6C83F0 add/6C86F0 remove now joins both actual634030 branches
