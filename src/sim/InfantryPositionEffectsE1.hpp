@@ -40,6 +40,9 @@ struct InfantryPositionEffectsE1Services {
     std::function<void()> positionChild3b8;
     std::function<void(std::uintptr_t)> dirty;
     std::function<void(std::int32_t)> scratchStore;
+    // Optional complete discovery dispatch; reads current House at the call.
+    // Required only for an undiscovered actor entering revealed Cell bit0x10.
+    std::function<void()> discover;
 };
 
 // Bounded ordinary E1 argument-2 path through4C7220 and its6C2B40 tail.

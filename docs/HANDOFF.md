@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Infantry revealed-Cell discovery join — 2026-10-18 UTC
+
+Complete `4C7220 -> 6C2B40` now joins the existing discovery algorithm through
+independently verified Infantry vtable180/16C/1D0. All360 fresh original roots
+match, including36 discovery entries and6 actual Mission14 -> queued15 calls.
+Nonzero actor373 skips the first tail map lookup but preserves late dirty lookup;
+the native composition shares the discovery actor's actual373 byte.
+Read [INFANTRY_POSITION_DISCOVERY_1006.md](INFANTRY_POSITION_DISCOVERY_1006.md).
+
+Canonical receipt: `private/boot-camp-20261018/position-discovery-fresh-a3/`,
+expectation SHA256 `865f0eb8c9c12b166dbf8ef488d6bfc6bd8d43364667456707f39930c74f3d86`.
+Normal/sanitizer/uncached replays pass. All208 prior position/sight/Walk roots
+retain unchanged expectations on both rebuilt runners. Full builds,114 normal
+CTests,113 sanitizer CTests,1,349 Python tests and both private-data owner checks
+pass. Fresh106-tick SDL movement/drawing acceptance and inspected arrival image
+are at `position-discovery-sdl-a1/`; objectives remain disabled. Costs and exact
+commands are in the subsystem note. This is local verification, not independent
+acceptance or a new playable objective.
+
+Next join shared Cell12C/140 and House ownership across Walk/visibility/mission,
+coherently bind actor34/Tag presence, then verify repeated discarded arrival and
+ordinary SDL discovery. Existing preview still supplies zero12C and live arrival
+is off. Membership visibility still requires actual-field binding. Required
+mission action effects remain open; recorded requests are not completed effects.
+No workers, Windows actions, downloads or runtime executable-read expansion.
+
 ## Shared active byte and persistent arrival owners — 2026-10-18 UTC
 
 Boot Camp sight and movement now share actual actor32D. The previous duplicate
