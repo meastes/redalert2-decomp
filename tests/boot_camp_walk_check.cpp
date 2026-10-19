@@ -844,7 +844,7 @@ int main(int argc,char** argv){try{
                         SurfaceMarkServices activeMarks{storage.firstOwner(),storage.markerBucketsOwner(),bitmap,actualRegistry};
                         SurfaceRefreshServices activeRefresh{mode,storage.firstOwner(),storage.secondOwner(),{}, {}};
                         BootCampRadarActors borrowed(owner,activePixels,activeMarks,actualResolver);
-                        const auto markerServices=borrowed.markerServices();operation(markerServices);
+                        const auto markerServices=borrowed.markerServices();operation(markerServices,borrowed);
                         RadarRefreshBinding shared(activeRefresh,activeMarks,activePixels,borrowed.world(),tables,owners,{},policy);
                         owner.visibilityWorld().refreshRadar(activeRefresh,activePixels,scratch,shared);
                     };
@@ -852,7 +852,7 @@ int main(int argc,char** argv){try{
                     const auto* playerIdentity=&warm->actor(gi);const auto* enemyIdentity=&warm->actor(enemy);
                     const auto* buildingIdentity=warm->missionWorld().structureResident(1019675).identity;
                     const auto selectedBucket=radarMarkerBucket(4,3);mode=0;
-                    operate(*warm,[&](const auto& service){
+                    operate(*warm,[&](const auto& service,auto&){
                         const auto p=service.position(playerIdentity);
                         require(&p.x1A0==&a.radarX1a0&&&p.y1A4==&a.radarY1a4,
                                 "Marker position must borrow actual GI fields");
@@ -865,16 +865,16 @@ int main(int argc,char** argv){try{
                                 "Actual player insertion must prepend, duplicate must bypass and trailer must retain actor identity");
                     });
                     require(storage.getDisplayPixel(4,3)==0x1234,"Generated owned buckets must feed actual zero-mode drawing");
-                    mode=1;operate(*warm,[](const auto&){});
+                    mode=1;operate(*warm,[](const auto&,auto&){});
                     require(storage.getDisplayPixel(4,3)==0xfc08,"Generated owned buckets must feed actual nonzero drawing");
-                    mode=0;operate(*warm,[&](const auto& service){
+                    mode=0;operate(*warm,[&](const auto& service,auto&){
                         storage.removeMarker(playerIdentity,4,3,current,service);
                         const auto& b=(*storage.markerBucketsOwner())[selectedBucket];
                         require(b.count==1&&b.entries[0].actor==enemyIdentity&&b.entries[1].actor==enemyIdentity,
                                 "Actual removal must shift resident identity and retain inactive tail");
                     });
                     require(storage.getDisplayPixel(4,3)==0xbeef,"Removing player marker must expose actual nonplayer marker");
-                    operate(*warm,[&](const auto& service){
+                    operate(*warm,[&](const auto& service,auto&){
                         storage.removeMarker(enemyIdentity,4,3,current,service);
                         storage.removeMarker(enemyIdentity,4,3,current,service);
                     });
@@ -882,7 +882,7 @@ int main(int argc,char** argv){try{
                     require(storage.getDisplayPixel(4,3)==std::uint32_t(storage.terrainPixels()[location])+
                             (std::uint32_t(storage.terrainPixels()[location+1])<<8),
                             "Removing final generated marker must restore actual terrain through refresh");
-                    operate(*warm,[&](const auto& service){
+                    operate(*warm,[&](const auto& service,auto&){
                         const auto beforeBuilding=warm->missionWorld().structureSightState(1019675);
                         storage.insertMarker(buildingIdentity,-1,2,current,service);
                         storage.insertMarker(playerIdentity,-1,2,current,service);
@@ -899,13 +899,55 @@ int main(int argc,char** argv){try{
                             "Warm actual GI clones must retain recovered clamped field values");
                     // Explicitly retire active borrowed identities before their
                     // owner dies, then produce entries for the surviving clone.
-                    operate(*warm,[&](const auto& service){storage.removeMarker(playerIdentity,0,2,current,service);});
+                    operate(*warm,[&](const auto& service,auto&){storage.removeMarker(playerIdentity,0,2,current,service);});
                     warm.reset();
-                    operate(*markerWarm,[&](const auto& service){storage.insertMarker(&markerWarm->actor(gi),4,3,current,service);});
+                    operate(*markerWarm,[&](const auto& service,auto&){storage.insertMarker(&markerWarm->actor(gi),4,3,current,service);});
                     require((*storage.markerBucketsOwner())[selectedBucket].entries[0].actor==&markerWarm->actor(gi)&&
                             storage.getDisplayPixel(4,3)==0x1234&&snapshot(world)==before,
                             "Explicit retired/rebound markers must survive old owner destruction without source mutation");
-                    operate(*markerWarm,[&](const auto& service){storage.removeMarker(&markerWarm->actor(gi),4,3,current,service);});
+                    operate(*markerWarm,[&](const auto& service,auto&){storage.removeMarker(&markerWarm->actor(gi),4,3,current,service);});
+                    operate(*markerWarm,[&](const auto&,auto& callers){
+                        auto& fields=BootCampWalkWorldInspection::actorMutable(*markerWarm,gi);
+                        fields.radarX1a0=4;fields.radarY1a4=3;
+                        callers.updateMarker(storage,&fields,RadarActorMarkerOperation::insert);
+                        require(fields.radarRegistered37b==1&&(*storage.markerBucketsOwner())[selectedBucket].count==1,
+                                "Complete actual Infantry caller must register after owned insertion");
+                    });
+                    require(storage.getDisplayPixel(4,3)==0x1234,"Actual Infantry registration caller must feed existing drawing");
+                    auto registeredClone=markerWarm->clone();
+                    require(registeredClone->actor(gi).radarRegistered37b==1,"Warm clones retain actual registration state");
+                    operate(*markerWarm,[&](const auto&,auto& callers){
+                        callers.updateMarker(storage,&markerWarm->actor(gi),RadarActorMarkerOperation::dirty);
+                        callers.updateMarker(storage,&markerWarm->actor(gi),RadarActorMarkerOperation::remove);
+                        require(markerWarm->actor(gi).radarRegistered37b==0&&(*storage.markerBucketsOwner())[selectedBucket].count==0,
+                                "Actual Infantry dirty/removal callers must retire shared markers");
+                        if(argc==4){
+                            const auto resident=markerWarm->missionWorld().structureResident(1019675).identity;
+                            auto& building=markerWarm->missionWorld().structureSight(1019675).fields;
+                            building.radarX1a0=4;building.radarY1a4=3;
+                            const auto index=markerWarm->missionWorld().structureSightType(1019675).radarFootprintC78;
+                            const auto& footprint=radarActorFootprint(storage.shapeBuckets(),index);
+                            require(footprint.count>0,"Private-dimension initialized footprint must be nonempty");
+                            callers.updateMarker(storage,resident,RadarActorMarkerOperation::insert);
+                            require(building.radarRegistered37b==1,"Actual Building caller must set registration after footprint iteration");
+                            for(int j=0;j<footprint.count;++j){const auto point=footprint.items[std::size_t(j)];
+                                const auto x=fillAdd(4,point.x),y=fillAdd(3,point.y);
+                                if(x>=0&&x<storage.first()->width&&y>=0&&y<storage.first()->height)
+                                    require(findRadarMarker((*storage.markerBucketsOwner())[radarMarkerBucket(x,y)],resident,x,y)>=0,
+                                            "Every entered actual footprint point must reach the shared marker buckets");
+                            }
+                            callers.updateMarker(storage,resident,RadarActorMarkerOperation::dirty);
+                            callers.updateMarker(storage,resident,RadarActorMarkerOperation::remove);
+                            require(building.radarRegistered37b==0,"Actual Building removal caller must clear registration");
+                            for(const auto& bucket:*storage.markerBucketsOwner())for(int j=0;j<bucket.count;++j)
+                                require(bucket.entries[std::size_t(j)].actor!=resident,"Building removal must retire every actual footprint identity");
+                        }
+                        bool refused=false;try{callers.updateMarker(storage,&world.actor(gi),RadarActorMarkerOperation::insert);}
+                        catch(const std::invalid_argument&){refused=true;}
+                        require(refused,"Actual caller adapter must refuse foreign identities");
+                    });
+                    require(snapshot(world)==before,"Actual marker callers must preserve source-world isolation");
+                    std::cout<<"Actual marker callers: GI registration/dirty/removal and shared Building footprint services PASS (supplied type index/startup; footprints require private dimensions)\n";
                     std::cout<<"Actual GI/Building radar markers: owned insertion/removal -> both refresh branches, clamp/bypass, tails and explicit warm rebinding PASS\n";
                 }
                 current=&world;

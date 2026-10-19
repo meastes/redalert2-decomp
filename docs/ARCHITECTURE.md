@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Actor registration/footprint callers](RADAR_ACTOR_MARKERS_1006.md) now join
+six complete GI/Building wrappers and6328D0 to existing actor/shape/bucket/dirty
+owners.396 caller sequences with supplied effect probes match; both rebuilt
+profiles reuse5,745 separate-scope original expectations with zero misses.
+Late37B writes and dirty-point alias/local distinctions remain; startup/typeC78
+selection are supplied. Actual owner/drawing/footprint/refusal checks pass;
+complete6D8120 placement and live sight/SDL scheduling remain open.
+
 [Actor marker buckets](RADAR_MARKER_BUCKETS_1006.md) now recover complete631910/
 631AF0 with stock vectors, geometry/kinds, dirty production and reused overlap
 movement. RadarStorage owns the same buckets used by drawing; actual GI/Building/

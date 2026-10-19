@@ -1,5 +1,40 @@
 # Handoff — original Boot Camp recovery
 
+## Actual actor registration and Building footprint callers — 2026-10-19 UTC
+
+Complete6D74D0/6D7500/6D7530,451800/451860/4518C0 and6328D0 now compose
+through `BootCampRadarActors::updateMarker` onto the actual GI/Building owners
+and RadarStorage's existing footprint/bucket/dirty owners. Read
+[RADAR_ACTOR_MARKERS_1006.md](RADAR_ACTOR_MARKERS_1006.md). Preserve late37B
+stores, actual Infantry dirty-point references, Building local dirty points,
+live count/backing/coordinates and saved footprint selection.37B zero startup
+and Building typeC78 index0 remain supplied; its original loader is pending.
+
+396 original sequences match complete caller/selector instructions with supplied
+marker/dirty child probes; those effects retain separate prior proofs. Actual
+GI caller -> existing drawing/dirty/removal, warm registration retention,
+Building private-dimension footprint insertion/removal, foreign refusal and source
+isolation pass. Cloned registration does not automatically clone marker buckets.
+195 normal/194 sanitizer CTests,43 focused Python checks, `./test.command` and
+both actual-owner profiles pass. Both profiles reuse396+334+271+940+3,804=5,745
+original sequences with zero misses. New generation.120s; final CTest drivers
+2.922/16.852s, owners5.039/45.253s. Other measured checks/source/binary identities:
+`private/boot-camp-20261020/actor-markers-receipt-a1.json`. Builds/config/edits/
+preflight/total wall uninstrumented; concurrent durations are not additive.
+
+The sandboxed original preflight ended SIGILL132 before publishing expectations;
+the approved JIT retry passed. A later native alias guard reused all originals.
+No comparison failure or changed original matrix. The standard test entry point
+also reran cheap normal CTests while checking its Python scripts. No SDL ceremony
+was repeated for these unscheduled callers. Local verification is not independent
+acceptance. No workers, Windows actions, downloads, new runtime reads or dependency.
+
+Next finish complete6D8120..6D83C4 placement: stock2F8 permission, discovery,
+screen/on-map/secondary574/63B5B0, out-of-screen1AC/55A740 and late timer/flash
+children. Keep complete E1 position/sight and other Cell-crossing requirements
+before production scheduling. These explicit calls do not discover structures or
+advance ordinary Objective1; base RA2/YR and the full goal remain incomplete.
+
 ## Original marker buckets on actual radar/actor owners — 2026-10-19 UTC
 
 Complete631910/631AF0 now compose stock marker resize/find/clear, rectangle/kinds,

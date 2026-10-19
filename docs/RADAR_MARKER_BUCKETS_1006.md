@@ -1,5 +1,10 @@
 # Actor radar marker insertion and removal
 
+The subsequent [actor caller composition](RADAR_ACTOR_MARKERS_1006.md) now
+recovers the six registration/removal/dirty wrappers and6328D0 on these same
+owners. The final next-caller section below records the earlier inspection;
+complete6D8120 placement and scheduling still remain open.
+
 `RadarMarkerBuckets.hpp` joins complete631910/631AF0 to stock dynamic marker
 vector634E40/634F50/634BC0, rectangle411290, Infantry/Building kind509800/453C40,
 dirty632620/point resize and the existing CRT783290 transfer algorithm. The actual

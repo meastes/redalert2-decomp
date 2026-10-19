@@ -2,7 +2,8 @@
 #pragma once
 #include "platform/BootCampWalkWorld.hpp"
 #include "render/RadarActors.hpp"
-#include "render/RadarMarkerBuckets.hpp"
+#include "render/RadarActorMarkers.hpp"
+#include "render/RadarStorage.hpp"
 namespace ra2 {
 // Scoped host association, not a second actor/House simulation. All consumed
 // fields belong to the existing Walk/Structure/type/mission House owners.
@@ -83,6 +84,26 @@ public:
             if(owner_.actors_.contains(id)){auto& a=owner_.actors_.at(id);return RadarMarkerPosition{a.radarX1a0,a.radarY1a4};}
             auto& a=owner_.missionWorld_->structureSight(id).fields;return RadarMarkerPosition{a.radarX1a0,a.radarY1a4};
         };return s;
+    }
+    // Explicit complete caller composition, with synchronous actual-owner lifetime.
+    void updateMarker(RadarStorage& storage,const void* p,RadarActorMarkerOperation op){
+        const auto id=owner_.sightActorId(p);
+        auto fields=[&]()->RadarActorMarkerFields{
+            if(owner_.actors_.contains(id)){auto& a=owner_.actors_.at(id);
+                return {a.radarX1a0,a.radarY1a4,a.radarRegistered37b};}
+            auto& a=owner_.missionWorld_->structureSight(id).fields;
+            return {a.radarX1a0,a.radarY1a4,a.radarRegistered37b};
+        }();
+        const auto markers=markerServices();RadarActorMarkerServices services;
+        services.insert631910=[&](auto actor,auto x,auto y){storage.insertMarker(actor,x,y,colors_.currentA35DB4,markers);};
+        services.remove631AF0=[&](auto actor,auto x,auto y){storage.removeMarker(actor,x,y,colors_.currentA35DB4,markers);};
+        services.dirty632620=[&](auto point){storage.queueDirtyPoint(point);};
+        services.shape6328D0=[&](auto actor)->const RadarShapeVector&{
+            const auto key=owner_.sightActorId(actor);
+            return radarActorFootprint(storage.shapeBuckets(),owner_.missionWorld_->structureSightType(key).radarFootprintC78);
+        };
+        if(owner_.actors_.contains(id))infantryRadarMarker(op,p,fields,services);
+        else buildingRadarMarker(op,p,fields,services);
     }
     ~BootCampRadarActors(){marks_.houseIndex15F40=std::move(savedIndex_);}
     BootCampRadarActors(const BootCampRadarActors&)=delete;

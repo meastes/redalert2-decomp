@@ -178,7 +178,8 @@ public:
     std::uint8_t dirtyFlag()const{return dirty_;}
     // Explicit operation on the same surface/bitmap owners used by refresh.
     // Does not place an actor or arrange a future SDL/frame callback.
-    void queueDirtyPoint(const RadarShapePoint& point){
+    template<class Point=RadarShapePoint>
+    void queueDirtyPoint(const Point& point){
         auto* bitmap=&markBitmap_;RadarDirtyServices services;
         services.vector.allocate=[this](auto bytes)->std::span<RadarShapePoint>{
             if(!bytes||bytes%8||bytes>8*1048576)throw std::invalid_argument("Native radar dirty allocation bound");
