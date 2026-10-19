@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) matches448
+original sequences/634 roots, including actual Object/unlink/control/search,
+ordered timer stores and late owner/frame/backing/service reads. Its nonnull
+Tag/flags14 bit0-clear scope retains supplied virtual/RNG/deeper children.
+Foot/Infantry/Building and production adoption remain unjoined.
+
 [Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) matches108 original
 sequences through7 generic broadcasts/238 base-Object callbacks and map/logic/
 Cell cleanup. Actual stock Infantry/Building overrides are inspected only.
