@@ -12,7 +12,7 @@ void discoverVisibleCellResidents(int startingCell,int house,bool notify,
     for(int upper=1;upper<15;upper+=2){
         const int cell=s.cellAt(point),cellLevel=s.level(cell);
         if(cellLevel>=upper-2&&cellLevel<=upper){
-            if(notify)s.notifyCell(point);
+            if(notify)s.notifyCell(s.point(cell));
             const int resident=closestCellResident(0,0,false,-1,s.residents(cell));
             if(resident!=-1)s.discoveredBy(resident,house);
         }

@@ -20,8 +20,8 @@ void run(std::istream& in){
  for(int i=0;i<7;++i)points[std::size_t(i)]={std::int16_t(sx+i),std::int16_t(sy+i)};points[8]=points[0];
  const auto object=[](int cell,int member){return cell*2+member;};
  CellVisibilityDiscoveryServices s;
- s.point=[&](int cell){require(cell==8);return points[8];};
- s.cellAt=[&](TerrainCellPoint p){const int i=int(p.x)-sx;require(i>=0&&i<7&&int(p.y)-sy==i);const int id=r[std::size_t(i)].present?i:7;out.push_back("C");out.push_back(std::to_string(p.x));out.push_back(std::to_string(p.y));out.push_back(std::to_string(id));return id;};
+ s.point=[&](int cell){return points.at(std::size_t(cell));};
+ s.cellAt=[&](TerrainCellPoint p){const int i=int(p.x)-sx;require(i>=0&&i<7&&int(p.y)-sy==i);const int id=r[std::size_t(i)].present?i:7;if(id==7)points[7]=p;out.push_back("C");out.push_back(std::to_string(p.x));out.push_back(std::to_string(p.y));out.push_back(std::to_string(id));return id;};
  s.level=[&](int cell){out.push_back("L");out.push_back(std::to_string(cell));out.push_back(std::to_string(r.at(std::size_t(cell)).level));return std::int8_t(r.at(std::size_t(cell)).level);};
  s.residents=[&](int cell){const auto& q=r.at(std::size_t(cell));std::vector<int> members;for(int m=0;m<2;++m)if(q.members&(1<<m))members.push_back(m);for(int m=0;m<2;++m){active[std::size_t(cell)][std::size_t(m)]=std::uint8_t((q.active>>m)&1);next[std::size_t(cell)][std::size_t(m)]=-1;}for(std::size_t i=1;i<members.size();++i)next[std::size_t(cell)][std::size_t(members[i-1])]=object(cell,members[i]);
   CellClosestResidentServices n;n.head=[&,cell,members](bool elevated){require(!elevated);return members.empty()?-1:object(cell,members.front());};n.flags=[&,cell](int id){require(id/2==cell);return active[std::size_t(cell)][std::size_t(id%2)];};n.next=[&,cell](int id){require(id/2==cell);return next[std::size_t(cell)][std::size_t(id%2)];};n.coordinates=[&,cell](int id){require(id/2==cell);const auto& z=r.at(std::size_t(cell));out.push_back("P");out.push_back(std::to_string(id));return Coord{id%2?z.bx:z.ax,id%2?z.by:z.ay,0};};n.squareRoot=[](double v){return std::sqrt(v);};n.memberLimit=2;return n;};

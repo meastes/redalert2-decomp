@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) joins actual Cell
+discovery/resident/coordinates to the existing single visibility chain using one
+borrowed map/fallback and explicit registry. Notification reads selected Cell+24.
+Object discovery effects and production action17/warm adoption remain open.
+
 [Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) joins actual counter
 changes and primary/secondary masks on one borrowed table/fallback through both
 reveal passes. Redraw/discovery/refresh and startup stay supplied; production

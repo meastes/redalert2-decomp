@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) matches96 original
+sequences through1,604 actual discovery roots/1,715 closest selections. Aliased
+stored Cell coordinates expose and verify the notification-point correction.
+Prior64 discovery/1,034 coordinate/96 visibility replays and rebuilt SDL pass.
+DiscoveredBy effects remain supplied; no ordinary objective completion claim.
+
 [Waypoint visibility](MISSION_WAYPOINT_VISIBILITY_1006.md) matches96 original
 sequences through9,550 Cell changes/19,100 masks, ordered stores and full mutable
 Cell projections. Entry-mode capture corrects a retained oracle trace failure.

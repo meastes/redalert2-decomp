@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint reveal reaches actual Cell discovery — 2026-10-19 UTC
+
+Separate waypoint visibility now reaches actual568520/471660/5D4E40 on shared
+Cells/residents/fallback. All96 original sequences match:1,604 discovery roots,
+1,715 closest-resident calls and171 coordinate children. Notification uses the
+selected Cell point, correcting the earlier scan-point substitution. All64 old
+discovery projections remain. Read [MISSION_WAYPOINT_DISCOVERY_1006.md](MISSION_WAYPOINT_DISCOVERY_1006.md).
+Notification/DiscoveredBy/redraw/refresh and startup remain supplied; production
+reveal still records. No ordinary Objective1 completion claim.
+
+Both full builds,135 normal/134 sanitizer CTests,1,428 Python tests and both
+private-data owner checks pass. New/prior discovery/coordinate/visibility families
+pass normal/sanitizer/uncached replays. Rebuilt106-tick SDL baseline passes; image
+inspected. Live objectives disabled; injected-clone text remains diagnostic.
+Receipt: `private/boot-camp-20261018/waypoint-discovery-receipt-a1.json`.
+Next actual object/Building discovery effects, production reveal/warm isolation,
+then remaining ordinary objective gates. Both games incomplete; goal active.
+No workers/Windows actions/runtime-read expansion.
+
 ## Waypoint reveal reaches actual counters and masks — 2026-10-19 UTC
 
 Separate waypoint/area composition now joins actual62FCA0/499FC0/both counters/
