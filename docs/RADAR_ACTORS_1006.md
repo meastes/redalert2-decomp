@@ -1,5 +1,9 @@
 # Stock actors, Houses and schemes in nonzero radar drawing
 
+[Marker placement work](RADAR_MARKER_PLACEMENT_1006.md) now recovers coordinate
+and dirty-point helpers on the same actual storage. Actor bucket insertion/
+removal, footprint production and live scheduling remain open.
+
 The actual-owner integration now lives in
 [Boot Camp radar refresh](RADAR_DEVICE_REFRESH_1006.md). Its scoped adapter borrows
 actual GI/Building/type/House/timer fields and uses the shared map/device storage.

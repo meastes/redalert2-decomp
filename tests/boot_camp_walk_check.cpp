@@ -837,6 +837,38 @@ int main(int argc,char** argv){try{
             }
             std::cout<<"Production mutable radar refresh storage: device copy/mark/terrain/hidden/dim branches PASS (diagnostic House/map/mark services)\n";
         }
+        {
+            // Actual GI coordinates and existing storage, with explicit startup
+            // geometry and a controlled clear bitmap. This does not populate
+            // actor buckets or invoke a discovery/frame scheduling producer.
+            int gi=-1;for(const auto& [actorId,a]:world.actors())if(world.player(actorId))gi=actorId;
+            require(gi>=0,"Radar coordinate check needs actual player GI");
+            const auto& position=world.actor(gi).ground.position;
+            const auto offset=map.width-1;
+            RadarShapePoint point{},input{position.x,position.y};
+            projectRadarMarker(point,input,0,{storage.scaleOwner(),offset,minimum,storage.first()->width,storage.first()->height});
+            require(point.x>=0&&point.y>=0&&point.x<storage.first()->width&&point.y<storage.first()->height,
+                    "Actual Day1 GI projection must fall on the owned radar surface");
+            const auto originalDisplay=std::vector<std::uint8_t>(storage.displayPixels().begin(),storage.displayPixels().end());
+            std::fill(storage.markBitmap().bytes.begin(),storage.markBitmap().bytes.end(),0);
+            storage.queueDirtyPoint(point);storage.queueDirtyPoint(point);
+            require(storage.dirtyPoints().size()==1&&storage.dirtyPoints()[0].x==point.x&&
+                    storage.dirtyPoints()[0].y==point.y&&storage.dirtyFlag()==1,
+                    "Actual radar storage must retain one queue entry for a duplicate GI point");
+            const auto bit=std::size_t(point.y*storage.first()->width+point.x);
+            require((storage.bitmap()[bit/8]&(1u<<(bit&7)))!=0,
+                    "Dirty producer and refresh must borrow the same bitmap bytes");
+            for(int x=0;x<12;++x)storage.queueDirtyPoint({x,0});
+            require(storage.dirtyPoints().size()==13&&storage.dirtyPoints()[0].x==point.x&&
+                    storage.dirtyPoints()[12].x==11&&storage.dirtyPoints()[12].y==0,
+                    "Actual dirty queue growth must retain its GI entry and ordered later points");
+            storage.queueDirtyPoint({-1,0});storage.queueDirtyPoint({storage.first()->width,0});
+            require(storage.dirtyPoints().size()==13&&snapshot(world)==before&&
+                    std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                    std::equal(originalDisplay.begin(),originalDisplay.end(),storage.displayPixels().begin()),
+                    "Explicit dirty requests must preserve mission/Walk/visibility and both pixel owners");
+            std::cout<<"Actual GI radar coordinates/dirty queue: shared bitmap, duplicates/growth/refusal/owner isolation PASS (explicit unscheduled producer)\n";
+        }
         if(argc==4){
             std::vector<std::vector<std::pair<int,int>>> expected;
             for(const auto& bucket:storage.shapeBuckets()){

@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Marker coordinates and dirty points](RADAR_MARKER_PLACEMENT_1006.md) now recover
+complete631BA0/632620 using the existing point vector/getters/FTOL. RadarStorage
+owns one1258 queue/14D5 flag and explicitly borrows its refresh surface/bitmap;
+actual GI coordinates/duplicate/growth/isolation checks pass. Actor buckets,
+footprint production, queue consumption and scheduling remain open. This adds no
+runtime executable read or live SDL radar/sight adoption.
+
 [Actual Boot Camp radar actor services](RADAR_DEVICE_REFRESH_1006.md) now borrow
 live GI/Building/type/House/timer fields through the existing stock actor kernels,
 shared actual map and device-backed storage. Both refresh branches handle mixed
