@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Stock pixel writer below mark/refresh parent — 2026-10-19 UTC
+
+Actual774220 with stock lock/format/pitch/width/unlock now joins6324A0 and zero-mode
+634030 on the same width fields and independent pixel/lock owners. Preserve no
+clipping, wrapped addresses/depth, saved buffer/late format, exactly2 word/otherwise
+byte and null-lock no-unlock. Association/startup/copy/C0/CC/663D30 remain supplied.
+Read [SURFACE_PIXEL_1006.md](SURFACE_PIXEL_1006.md).
+
+All300 standalone/950 joined fresh sequences match, including56 null locks and
+4,484 joined pixel writes. Nineteen Python checks, five focused CTests/profile and
+12 guarded family replays pass; rebuilt old marks retain950 outputs. Original
+.081s/13.616s, native.015s/.058s; configs7.344s/9.000s, builds4.901s/4.679s. Other
+costs private; repair/task wall unavailable. Joined A1 pending-return guard caught
+missing oracle handling at nested width return4113C8; arena/globals matched. Only
+oracle bookkeeping repaired, then complete fresh A2; failure retained, no comparison
+mismatch. App/owner hashes retain prior106-tick SDL scope; no runtime change/GUI
+rerun. Receipt: `private/boot-camp-20261019/surface-pixels-receipt-a1.json`.
+
+Next recover actual copy8/surface association, actor/resolver and nonzero632000,
+then coverage refresh/redraw/power joins. Explicit software association does not
+prove original radar construction. Production13C/House/actor/refresh owners,
+startup/warm previews and scan caller still precede runtime image adoption.
+Diplomacy/action37, ordinary SDL Objective1 and both games remain incomplete;
+goal active. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Surface refresh bitmap/actor marks and parent join — 2026-10-19 UTC
 
 Complete6324A0 now joins634030 zero mode on the same borrowed surface/bitmap/
