@@ -139,7 +139,10 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     // Cell recalculation joins actual lists/buffers. Other named effects and
     // startup visibility remain supplied until the visibility owner exists.
     m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
-    m.services.notify=[](int,int){};m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
+    m.services.liveVisibilityGate=[this]{return missionWorld_->discoveryMode();};
+    m.services.liveNotificationArgument=[this]{return missionWorld_->currentHouse();};
+    m.services.notify=[this](int id,int house){(void)missionWorld_->discoverInfantry(actors_.at(id).object.mission,house);};
+    m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
     walking_->arrivalNotification=[](int,int){};walking_->dirty=[](int){};walking_->animation=[](int,int,int,int){};
     walking_->targetIdentity=[this](const void* p){
         for(std::size_t id=0;id<map_->cells.size();++id)

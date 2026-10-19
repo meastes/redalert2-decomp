@@ -72,6 +72,23 @@ int main(){try{
     refuses([&]{PreparedInfantryMembership bad(map,cells,{{0,a.view()},{1,a.view()}},foundation,threshold,squareRoot);});
     InfantryMembershipActor wrong{a.ground,a.walk,a.next,a.eligible,a.typeMap,{b.ground.marked74,a.redraw,a.limbo,a.special},a.house,a.owner,a.image};
     refuses([&]{PreparedInfantryMembership bad(map,cells,{{0,wrong}},foundation,threshold,squareRoot);});
+    // Original473C58 reads the mode after visibility;473C61 loads the House
+    // only on the notify path. Scalar diagnostic fields must not shadow owners.
+    int liveGate=0,liveHouse=3,gateReads=0,houseReads=0,notifications=0;
+    w.services.visibilityGate=0;w.services.notificationArgument=-777;
+    w.services.liveVisibilityGate=[&]{++gateReads;return liveGate;};
+    w.services.liveNotificationArgument=[&]{++houseReads;return liveHouse;};
+    w.services.visible=[&](const Coord&){liveGate=-1;liveHouse=9;return 1;};
+    w.services.notify=[&](int id,int house){require(id==0&&house==liveHouse);++notifications;};
+    cells[0].head=-1;a.next=-1;w.cellInsert(0,0);
+    require(gateReads==1&&houseReads==1&&notifications==1);
+    liveGate=0;w.services.visibilityGate=-1;w.services.visible=[](const Coord&){return 1;};
+    cells[0].head=-1;a.next=-1;w.cellInsert(0,0);
+    require(gateReads==2&&houseReads==1&&notifications==1);
+    w.services.visible=[](const Coord&){return 0;};w.services.visibleSecondary=[](const Coord&){return 0;};liveHouse=7;
+    cells[0].head=-1;a.next=-1;w.cellInsert(0,0);
+    require(gateReads==2&&houseReads==2&&notifications==2);
+    w.services.liveVisibilityGate={};w.services.liveNotificationArgument={};
     // Recalculation must consume the current actual primary list and write
     // only the selected buffer bytes. No copied empty-occupant shortcut.
     map.cells[0].attributes.input.position={0,0};map.resident.permission={-1,-1,0,2,2};

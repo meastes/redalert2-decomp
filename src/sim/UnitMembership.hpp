@@ -26,6 +26,9 @@ struct UnitMembershipServices {
     std::function<void(int,const Coord&,bool)> occupation;
     std::function<void(int,int)> recalculate;
     int visibilityGate=0,notificationArgument=0;
+    // Optional live global associations. The gate is queried only after a
+    // successful visibility predicate; the argument only when notifying.
+    std::function<int()> liveVisibilityGate,liveNotificationArgument;
 };
 // Unit kind 1, nonnull UnitType, nonnull Drive (layer 2), stock single-Cell
 // foundation. Construction and the visibility/notification/recalculation services

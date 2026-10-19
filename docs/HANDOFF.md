@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## GI membership now uses actual discovery — 2026-10-20 UTC
+
+Read [INFANTRY_MEMBERSHIP_DISCOVERY_1006.md](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md).
+The Cell parent reads sessionA3D298 after visibility and HouseA35DB4 only when
+notifying. Optional live getters now bind those reads to the existing mission
+owner; actual Infantry notification reaches recovered6C2440 on the real GI/
+House records. Actual visibility also shares the session mode. Initial mode0,
+current-player/startup visibility and override0 remain supplied boundaries.
+GI membership discovery is conditional production behavior; arrival174/500AA0,
+add/remove-sight and ordinary structure/objective discovery remain off.
+
+142 new joined original sequences/562 roots (+11 stock numeric roots) match
+current native, including248 discovery/45 QueueMission entries. Both profiles
+explicitly reuse142 new +285 Infantry +594 Unit membership sequences:1,021 hits/
+zero misses. These remain separate scopes, with recalculation supplied in the
+new original fixture. Exact original dispatch/load instructions are inspected;
+callback-driven live-global mutation is native-only coverage. Strong actual
+GI/House/Cell-gate/repeat/warm-clone/source-destruction/no-synthetic-objective
+checks pass. Broad201 normal/200 sanitizer CTests, test.command,12 focused Python
+tests and actual SDL256tick walking/facing pass. Local checks are not independent
+acceptance. Costs/identities/commands/limitations: subsystem note and
+`private/boot-camp-20261020/infantry-discovery-receipt-a1.json`.
+
+Next finish actually entered Mark/redraw, Walk animation and crossing dirty
+children, then complete movement-producer/sight, viewport/queues and required
+mission effects for ordinary SDL Objective1. No workers, new runtime executable
+reads, Windows/system actions or full-game completion. Only Apple Silicon macOS
+is tested; the original base RA2 then YR goal remains active.
+
+
 ## Actual GI Cell recalculation during movement — 2026-10-20 UTC
 
 Read [INFANTRY_RECALCULATION_1006.md](INFANTRY_RECALCULATION_1006.md).

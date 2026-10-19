@@ -667,8 +667,13 @@ const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_-
 const int& BootCampMissionWorld::discoveryMode()const{return impl_->discovery.mode;}
 const int& BootCampMissionWorld::currentHouse()const{return impl_->discovery.currentHouse;}
 bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor){
+    return discoverInfantry(actor,impl_->discovery.currentHouse);
+}
+bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor,int discoverer){
     if(actor.hasTag)throw std::invalid_argument("Boot Camp Infantry discovery requires coherent null Tag");
-    return discoverUnit(actor,impl_->discovery.currentHouse,impl_->discovery);
+    if(discoverer!=-1&&!impl_->discovery.houses.contains(discoverer))
+        throw std::invalid_argument("Foreign Infantry discovery House");
+    return discoverUnit(actor,discoverer,impl_->discovery);
 }
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
 void BootCampMissionWorld::drainDeferred(){drainMissionDeferredCleanup(*impl_->cleanup);}

@@ -152,6 +152,7 @@ public:
     const int& discoveryMode()const;
     const int& currentHouse()const;
     bool discoverInfantry(UnitDiscoveryActor&);
+    bool discoverInfantry(UnitDiscoveryActor&,int discoverer);
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;

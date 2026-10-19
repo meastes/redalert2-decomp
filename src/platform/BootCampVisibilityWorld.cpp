@@ -206,7 +206,7 @@ std::uint32_t BootCampVisibilityWorld::scenarioFlags()const{
 bool BootCampVisibilityWorld::visible(Coord coordinates,bool secondary){
     MapVisibilityWorld world;world.direction3={1,1}; // Independently verified491620 direction3, not spread order.
     world.borrowedCell=[this](TerrainCellPoint point){const auto& c=cell(point);return MapVisibilityCell{c.point,c.flags12c,c.flags140};};
-    MapVisibilityState state{visibilityHeightDivisor_,0,0,mission_.house(state_.currentHouse).field13d}; // Mode/override remain supplied.
+    MapVisibilityState state{visibilityHeightDivisor_,mission_.discoveryMode(),0,mission_.house(state_.currentHouse).field13d}; // Override remains supplied.
     return secondary?mapSecondaryVisibility(coordinates,state,world):mapPrimaryVisibility(coordinates,state,world);
 }
 bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::optional<std::uint32_t> refreshRules){

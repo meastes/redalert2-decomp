@@ -1,5 +1,12 @@
 # Infantry Mark and membership on production map owners
 
+The later [membership discovery join](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md)
+replaces the application's GI notification no-op under the original Cell gate.
+Its new142-case proof uses actual visibility/discovery; the285-case checkpoint
+below retains its supplied children and original scope. Actual recalculation is
+joined separately; arrival/sight/objective progression remain incomplete.
+
+
 This removes a map/list integration blocker for Boot Camp Day 1 GI walking.
 `PreparedInfantryMembership` borrows the existing `MutableUnitMap`, actual
 actor coordinates/Mark bytes/Walk/Next records and caller-owned Cell heads,
