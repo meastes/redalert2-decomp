@@ -43,7 +43,8 @@ struct RadarDirtyServices {
 };
 // Complete632620 with the stock5B1B00 resize child. First set the bitmap bit;
 // failed/disabled growth still sets dirty, and a later retry sees that bit.
-inline void queueRadarDirtyPoint(const RadarShapePoint& point,RadarDirtyFields s,
+template<class Point=RadarShapePoint>
+inline void queueRadarDirtyPoint(const Point& point,RadarDirtyFields s,
         const RadarDirtyServices& services){
     const auto width=[&]{auto* p=s.first1218;
         if(!p||!p->table||!p->table->width7C)throw std::invalid_argument("Radar dirty width owner");

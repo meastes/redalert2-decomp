@@ -35,6 +35,7 @@ struct InfantryWalkState {
     // Persistent supplied radar startup, on this same Infantry owner.
     std::uint8_t byte170=0;
     int alternateHouse410=-1,radarTimerStart13c=-1,radarTimerRemaining144=0;
+    std::uint8_t radarRegistered37b=0; // Supplied startup; recovered marker writers.
     std::int32_t radarX1a0=0,radarY1a4=0; // Supplied initial marker coordinates.
     InfantryWalkState(){object.kind=15;route.fill(-1);}
 };

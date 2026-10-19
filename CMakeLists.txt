@@ -1159,6 +1159,12 @@ if(BUILD_TESTING)
   add_test(NAME radar-marker-placement-domain COMMAND radar-marker-placement-vectors --guards)
 endif()
 
+add_executable(radar-actor-markers-vectors tests/radar_actor_markers_vectors.cpp)
+target_include_directories(radar-actor-markers-vectors PRIVATE src)
+if(BUILD_TESTING)
+  add_test(NAME radar-actor-markers-domain COMMAND radar-actor-markers-vectors --guards)
+endif()
+
 add_executable(radar-marker-buckets-vectors tests/radar_marker_buckets_vectors.cpp)
 target_include_directories(radar-marker-buckets-vectors PRIVATE src)
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
