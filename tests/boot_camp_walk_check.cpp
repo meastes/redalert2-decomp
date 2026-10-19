@@ -2340,6 +2340,28 @@ int main(int argc,char** argv){try{
                         "Actual ordinary parent must retain loaded-image/frame/height and all pending draw words");
                 if(auxiliary)require(r.point.x==71&&r.point.y==72&&r.clip.height==99,
                         "Auxiliary draw must retain the main child's point/clip mutations");
+                TechnoSpriteServices sprite;int blits=0;
+                sprite.shadow7d88d5=[]{return std::uint8_t(1);};sprite.mode64=[](int a,int b){require(a==0&&b==0,"Actual sprite mode ABI");return 0;};
+                sprite.converter1cc=[mission]{return static_cast<const void*>(mission);};
+                sprite.currentHouseA35db4=[mission]{return static_cast<const void*>(mission);};
+                sprite.ownerPredicate3d4=[](const void*){return std::uint8_t(1);};
+                sprite.ownedHousePredicate4f52b0=[]{return std::uint8_t(0);};sprite.predicate32c=[]{return std::uint8_t(0);};
+                sprite.project6a2970=[](int z){return projectVisibilityHeight(z,.125);};
+                sprite.surface83995c=[&frame]{return static_cast<const void*>(&frame);};
+                sprite.draw49eea0=[&](const TechnoSpriteBlit& b){
+                    const auto& t=mission->structureSightType(key);const auto& fields=mission->structureSightState(key);
+                    const int expectedLight=buildingSpriteBrightness(fields.spriteD8,r.tail[2]);
+                    int count=-1;for(const auto& image:t.imageBacking)if(image.get()==r.image)count=int(image->frames.size());
+                    require(count>=0,"Actual sprite image must remain owned");
+                    require(b.image==r.image&&b.converter==mission&&b.surface==&frame&&&b.point!=&r.point&&&b.clip==&r.clip&&
+                            b.zero==0&&b.flags==(blits?0x6e01:0x6e00)&&b.frame==(blits?r.frame+count/2:r.frame)&&
+                            b.zAdjust==(blits?-4-projectVisibilityHeight(raw.z,.125):r.adjust-2)&&
+                            b.gradient==(blits?0:r.tail[0])&&b.brightness==(blits?1000:expectedLight),
+                            "Actual sprite must preserve loaded SHP, saved converter, main/shadow frames and full wrapper arguments");
+                    ++blits;
+                };
+                mission->drawStructureSprite(key,r,sprite);
+                require(blits==2,"Actual ordinary Building must compose through the full sprite parent to main/shadow requests");
                 draws.push_back(key);r.point={71,72};r.clip.height=99;
             };return s;
         };
@@ -2370,6 +2392,7 @@ int main(int argc,char** argv){try{
         const auto raw=trial->missionWorld().structureResidentState(1019675).position88;
         const auto* source=assets.cell(raw.x/256,raw.y/256);require(source,"Actual Building light source Cell must exist");
         auto& light=const_cast<CellLight&>(frame.lightingAt(*source));const auto savedAmbient=light.ambient;
+        trial->missionWorld().structureSight(1019675).fields.spriteD8=2;
         light.ambient=-32768;draws.clear();
         trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,services(*trial,1019675));
         require(draws==std::vector<int>({1019675,1019675}),"Both ordinary layers must read the live signed Cell10A owner");light.ambient=savedAmbient;
@@ -2384,6 +2407,16 @@ int main(int argc,char** argv){try{
         const auto beforeMissing=trial->visibilityWorld().state().mapQueries;bool lightRefused=false;
         try{(void)trial->visibilityWorld().buildingAmbient(packedFallback,{});}catch(const std::invalid_argument&){lightRefused=true;}
         require(lightRefused&&trial->visibilityWorld().state().mapQueries==beforeMissing,"Missing ambient owner must refuse before map mutation");
+        {
+            BuildingSpriteRequest nullRequest{nullptr,0,p,clip};
+            trial->missionWorld().drawStructureSprite(1019675,nullRequest,{});
+            auto competingSprite=TechnoSpriteServices{};competingSprite.brightness3f8=[](int v){return v;};bool rejected=false;
+            try{trial->missionWorld().drawStructureSprite(1019675,nullRequest,competingSprite);}catch(const std::invalid_argument&){rejected=true;}
+            require(rejected,"Actual sprite must reject competing brightness ownership even on a null-image request");
+            nullRequest.image=trial->missionWorld().structureSightType(1019675).imageBounds.secondaryB98;rejected=false;
+            try{trial->missionWorld().drawStructureSprite(1019675,nullRequest,{});}catch(const std::invalid_argument&){rejected=true;}
+            require(rejected,"Actual sprite must refuse entered missing services instead of fabricating pixels");
+        }
         auto missing=services(*trial,1019675);missing.draw6d1510={};bool refused=false;
         try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,missing);}catch(const std::invalid_argument&){refused=true;}
         require(refused,"Entered missing pixel child must refuse");
@@ -2408,7 +2441,7 @@ int main(int argc,char** argv){try{
         scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
-        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 and existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
+        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 -> complete Techno sprite main/shadow requests on existing loaded-image/Type/frame/mission/coordinate owners, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

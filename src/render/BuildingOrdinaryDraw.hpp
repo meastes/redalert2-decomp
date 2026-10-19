@@ -5,6 +5,7 @@
 namespace ra2 {
 struct BuildingOrdinaryTypeState {
     std::uint8_t flag1385=0;
+    std::uint8_t flag1386=0,flagB48=0; // Supplied Type startup;6D1510 reads these live.
     std::int32_t adjust11d4=0;
     PixelPoint offset11e4{};
     std::int16_t offset11fc=0;
