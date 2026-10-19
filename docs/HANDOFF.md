@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Surface refresh bitmap/actor marks and parent join — 2026-10-19 UTC
+
+Complete6324A0 now joins634030 zero mode on the same borrowed surface/bitmap/
+bucket/entry/actor/House/scheme/palette owners. Preserve wrapped signed clear/bit
+arithmetic, saved bucket count/backing, late entries/registry, duplicate admission,
+repeated CC and late pixel point. Copy8/C0/CC/663D30/pixel24 and initialization
+remain supplied. Read [SURFACE_REFRESH_MARKS_1006.md](SURFACE_REFRESH_MARKS_1006.md).
+
+All950 fresh sequences match, including475 complete parent joins. Fifteen Python
+checks, four focused CTests/profile and nine guarded family replays pass. Original
+11.277s/native.051s; configs9.461s/9.007s, builds4.197s/3.309s. Other check costs
+private; preflight/repair/task wall unavailable. Temporary preflight variable
+shadowing caused a row-count failure, corrected/captured before original execution;
+no runtime/oracle repair or comparison mismatch. App/owner hashes retain previous
+106-tick SDL scope; no runtime change/GUI rerun. Receipt:
+`private/boot-camp-20261019/surface-marks-receipt-a1.json`.
+
+Next recover actual pixel24/copy8 and actor/resolver effects plus nonzero632000,
+then coverage refresh/redraw/power joins. BSurface774220 entry through first return
+is inspected only, not a complete proof. Production13C/House/actor/refresh owners,
+startup/warm clones and scan caller still precede runtime image adoption.
+Diplomacy/action37, ordinary SDL Objective1 and both games remain incomplete;
+goal active. No workers, Windows actions, downloads or runtime-read expansion.
+
 ## Surface refresh parent and geometry getters — 2026-10-19 UTC
 
 Complete634030 now preserves both branches, saved/late surface/table identities,

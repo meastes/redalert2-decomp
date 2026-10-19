@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Surface refresh marks](SURFACE_REFRESH_MARKS_1006.md) now joins complete6324A0
+bitmap clearing/bucket admission/actor-color control to the existing zero-mode
+refresh parent. All950 fresh sequences match, including475 parent joins; nine
+guarded replays pass. Actor virtuals/resolver/copy/pixel effects and initialization
+remain supplied; coverage/production adoption stays open. No runtime read added.
+
 [Surface refresh](SURFACE_REFRESH_1006.md) now recovers both complete634030
 branches and actual stock geometry getters in a separate unwired rendering kernel.
 All1,012 fresh original parents match saved/late surfaces, table slots, rectangle
