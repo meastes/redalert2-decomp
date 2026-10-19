@@ -24,6 +24,15 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static int requestActualViewportCell(BootCampWalkWorld& w,int actor,const CellRedrawView& view){
+        auto& membership=w.walking_->membership();
+        const int id=membership.cellId(membership.walkMap().coordinate(w.actor(actor).ground.position));
+        auto& visibility=*w.visibilityWorld_;auto& cell=visibility.cells_.at(std::size_t(id));
+        cell.flags12c|=8u;cell.redraw138=1;
+        visibility.withCellRedraw(w.tickOwner(),view,[&]{visibility.redrawCell(id);});
+        if(cell.redrawFrame5c!=w.tick())throw std::runtime_error("Actual viewport redraw must stamp actual Cell even when clipped");
+        return id;
+    }
     static void markRedrawBindingCheck(BootCampWalkWorld& w,int id){
         auto& member=w.walking_->membership();auto& actor=w.actors_.at(id);
         auto& queue=w.visibilityWorld_->redrawQueue_;
@@ -1948,6 +1957,25 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual GI membership discovery: live mode/House, Cell gates, repeated notify, source isolation/destruction and no synthetic objective PASS\n";
     }
     std::string status;int acceptedRoutes=0;
+    {
+        const auto before=snapshot(world);auto scoped=world.clone();
+        Renderer viewport(assets,321,241,"Gold");viewport.center(scoped->actor(player).ground.position);viewport.camera.zoom=1.5;
+        const auto view=viewport.cellRedrawView();const auto& state=viewport.tacticalViewport();
+        require(view.viewportWidth==214&&view.viewportHeight==161&&state.columns==5&&state.rows==14&&
+                view.originB0==int(std::lround(viewport.camera.x))-107&&view.originB4==int(std::lround(viewport.camera.y))-80,
+                "Actual renderer must use recovered viewport origin/dimension producer");
+        const int id=BootCampWalkWorldInspection::requestActualViewportCell(*scoped,player,view);
+        const auto& queue=scoped->visibilityWorld().redrawQueue();
+        require(queue.countE0==1&&queue.cells[0]==id,"Actual camera viewport must queue the actual centered GI Cell");
+        viewport.camera.x+=100000;viewport.camera.y+=100000;scoped->step();
+        (void)BootCampWalkWorldInspection::requestActualViewportCell(*scoped,player,viewport.cellRedrawView());
+        require(queue.countE0==1,"Offscreen camera viewport must preserve queue while stamping the Cell");
+        viewport.center(scoped->actor(player).ground.position);viewport.camera.zoom=2;scoped->step();
+        (void)BootCampWalkWorldInspection::requestActualViewportCell(*scoped,player,viewport.cellRedrawView());
+        require(queue.countE0==2&&queue.cells[1]==id&&viewport.cellRedrawView().viewportWidth==161&&snapshot(world)==before,
+                "Camera return/zoom must refresh actual viewport and retain prior queue without source mutation");
+        std::cout<<"Actual camera viewport -> shared Cell redraw: center/pan/zoom, clipping/frame stamps, retained queue and source isolation PASS (inverse matrix supplied)\n";
+    }
     {
         const auto before=snapshot(world);auto redraw=world.clone();
         BootCampWalkWorldInspection::markRedrawBindingCheck(*redraw,player);
