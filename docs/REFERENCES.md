@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Stock actor threat](TECHNO_THREAT_1006.md) recovers complete6D3E50/4532F0 with
+actual stock type/kind getters, then borrows shared GI type and actual Building
+fields through an unscheduled production seam. All3,053 original sequences match;
+owner/clone checks and rebuilt SDL walking pass. Type initialization/564 writer/
+rule association stay supplied; grid/diplomacy/action37 integration remains open.
+
 [Joined diplomacy](HOUSE_DIPLOMACY_1006.md) composes actual notification,
 MakeAlly and MakeEnemy on shared borrowed owners with per-entry scratch and
 scoped callback restoration. All522 fresh roots match, including live House
