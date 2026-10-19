@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[House threat dependencies](HOUSE_THREAT_1006.md) add complete grid rebuild,
+score/enemy update and signed Cell projection on borrowed live owners. Original
+tables enter research commands only; virtual services/startup remain supplied.
+MakeAlly parent, shared production House ownership and live diplomacy stay open.
+
 [House alliance prerequisites](HOUSE_ALLIANCE_1006.md) add separate complete
 nonnull eligibility, House resolver and country ordinal kernels on borrowed live
 House/type/registry fields. Named string comparison and initial associations stay

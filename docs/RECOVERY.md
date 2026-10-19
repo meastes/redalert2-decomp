@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[House threat dependencies](HOUSE_THREAT_1006.md) match1,214 fresh original
+sequences across grid rebuild, score/enemy selection and Cell projection. Actual
+reverse traversal, repeated virtual queries, late owners, wrapped additions,
+zero-clamping and highest-score ties are covered. Named virtual leaves and initial
+associations remain supplied; no parent/production/ordinary objective claim.
+
 [House alliance prerequisites](HOUSE_ALLIANCE_1006.md) match 1,305 fresh
 original sequences through complete eligibility, House lookup and country finder.
 All raw byte values, wrapped shifts, duplicate slots and late callback mutations

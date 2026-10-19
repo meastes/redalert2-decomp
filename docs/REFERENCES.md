@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[House threat dependencies](HOUSE_THREAT_1006.md) follow independently
+fingerprinted/executed exact-base routines. Original stencil tables stay private
+and enter research-only command inputs. No public/YR/recomp code, dependency or
+runtime executable read was added; named virtual leaves remain supplied.
+
 [House alliance prerequisites](HOUSE_ALLIANCE_1006.md) follow independently
 fingerprinted/executed exact-base routines. No public/YR/recomp implementation,
 dependency or runtime executable read was added. CRT comparison remains a named
