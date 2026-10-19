@@ -96,7 +96,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
     if(std::tie(
            a.tagInstances,a.deferred,a.triggerDestroyed,a.tagFreed,a.triggerFreed,
            a.taggedStructures,a.registryCounts,a.controlledEnabled,a.controlledPadding,a.textRequests,
-           a.textKey,a.textColorSelector,a.suppliedTextColor,a.textStyle,a.textDuration,
+           a.textKey,a.textPayload,a.textColorSelector,a.suppliedTextColor,a.textStyle,a.textDuration,
            a.allyCalls,a.allyValue,a.allyFrom,a.allyTo,a.allyAnnounce,
            a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
            a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
@@ -106,7 +106,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
        std::tie(
            b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
            b.taggedStructures,b.registryCounts,b.controlledEnabled,b.controlledPadding,b.textRequests,
-           b.textKey,b.textColorSelector,b.suppliedTextColor,b.textStyle,b.textDuration,
+           b.textKey,b.textPayload,b.textColorSelector,b.suppliedTextColor,b.textStyle,b.textDuration,
            b.allyCalls,b.allyValue,b.allyFrom,b.allyTo,b.allyAnnounce,
            b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
            b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
@@ -117,11 +117,11 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
     return true;
 }
-void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules){
+void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules,std::shared_ptr<const PreparedStringLookup> strings){
     int sourceFrame=17,cloneFrame=321;
     auto live=[&]{
         const Ini localSource=source,localRules=rules;
-        return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame);
+        return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame,strings);
     }(); // Cloning must not depend on constructor-only Ini argument lifetimes.
     auto resident=live->structureResident(1019675);
     resident.position88={1234,5678,9};resident.next=1019676;resident.width=3;resident.height=2;
@@ -135,7 +135,7 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     const auto liveBefore=live->state();
     require(initial->discoverStructure(1019675),"Initial clone must execute discovery on its own Tag/action graph");
     const auto queued=initial->state();
-    require(queued.textRequests==1&&queued.deferred==2&&queued.taggedStructures==0&&
+    require(queued.textRequests==1&&queued.textPayload==strings->text("MISSION:Objective1")&&queued.textPayload!=queued.textKey&&queued.deferred==2&&queued.taggedStructures==0&&
             queued.controlledTimers[1].start==cloneFrame&&queued.controlledTimers[3].start==cloneFrame,
             "Cloned callbacks must use the clone's frame and mission owners");
     require(sameMissionState(live->state(),liveBefore)&&live->structureResidentState(1019675)==savedResident,
@@ -198,7 +198,8 @@ int main(int argc,char** argv){try{
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
                 "Day1 Value-only inputs must reach shared resource records");
     }
-    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules);BootCampWalkWorld world(assets,mission,source,rules,art);
+    const auto strings=std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf"));
+    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings);BootCampWalkWorld world(assets,mission,source,rules,art);
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -217,7 +218,7 @@ int main(int argc,char** argv){try{
 
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
-        BootCampMissionWorld trial(missing,source,rules,frame);
+        BootCampMissionWorld trial(missing,source,rules,frame,strings);
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
@@ -292,7 +293,7 @@ int main(int argc,char** argv){try{
                 (visibleCell.flags12c&0xffu)==0x18u&&(visibleCell.flags140&0xffu)==2u,
                 "Shared mask/change/discovery state differs");
         const auto queued=trial.missionWorld().state();
-        require(queued.textRequests==1&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
+        require(queued.textRequests==1&&queued.textPayload==strings->text("MISSION:Objective1")&&queued.textKey=="MISSION:Objective1"&&queued.textColorSelector==1&&
                 queued.suppliedTextColor==1&&queued.textStyle==0x4046&&queued.textDuration==539,
                 "Objective1 text request differs from recovered action11 orchestration");
         require(queued.allyCalls==2&&queued.allyValue==13&&queued.allyFrom==std::array<std::int32_t,2>{6,0}&&

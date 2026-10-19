@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Found-label localization](STRING_LOOKUP_1006.md) now resolves Boot Camp request
+payloads from an immutable prepared CSF owner shared by warm clones. Readable
+base lookup/CRT search/comparison match3,224 original sequences, including ordered
+output aliasing. Loader/UTF-8, color and message-list presentation retain supplied
+scope; missing fallback/nonzero locale and live objective display remain open.
+
 [Warm discarded Boot Camp previews](BOOT_CAMP_WARM_PREVIEW_1006.md) now clone
 actual warm Walk/Cell/map/visibility/House/mission owners and rebuild all bindings.
 Discarded arrival discovery/Tag writes, source-destruction continuation and warm

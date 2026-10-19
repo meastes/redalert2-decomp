@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/MissionDefinition.hpp"
 #include "assets/StringTable.hpp"
+#include "assets/PreparedStringLookup.hpp"
 #include <iostream>
 using namespace ra2;
 namespace {
@@ -28,12 +29,16 @@ int main(){try {
     rejects([&]{(void)readMissionDefinition(Ini("[Basic]\nNewINIFormat=3\n"));});
     auto table=readStringTable(Data(csf(u"Hello \u00e9 \U0001f680",true)));
     require(localizedText(table,"TEST")=="Hello \xc3\xa9 \xf0\x9f\x9a\x80"&&table.at("test")[0].extra=="tag");
+    const PreparedStringLookup prepared(Data(csf(u"Hello \u00e9 \U0001f680",true)));
+    require(prepared.text("tEsT")==localizedText(table,"TEST"));
+    rejects([&]{(void)prepared.text("Missing");});
     rejects([&]{(void)localizedText(table,"Missing");});
     for(const std::u16string text:{std::u16string{char16_t(0xd800)},std::u16string{char16_t(0xdc00)},std::u16string{char16_t(0xd800),u'a'}})
         rejects([&]{(void)readStringTable(Data(csf(text)));});
     const auto valid=csf(u"Hello");
     auto duplicate=valid;duplicate[8]=2;duplicate[12]=2;duplicate.insert(duplicate.end(),valid.begin()+24,valid.end());
     const auto repeated=readStringTable(Data(duplicate));require(repeated.at("test").size()==2);rejects([&]{(void)localizedText(repeated,"Test");});
+    const PreparedStringLookup ambiguous{Data(duplicate)};rejects([&]{(void)ambiguous.text("TEST");});
     for(std::size_t length=0;length<valid.size();++length)rejects([&]{(void)readStringTable(Data(Bytes(valid.begin(),valid.begin()+length)));});
     auto trailing=valid;trailing.push_back(0);rejects([&]{(void)readStringTable(Data(trailing));});
     std::cout<<"Mission content, graph references, UTF-8/surrogate and truncation checks PASS\n";return 0;
