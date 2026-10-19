@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) borrows existing
+resident/House state to dispatch actual Unit/Building discovery after actual mixed
+coordinates through waypoint visibility. No actor/House copies or new scheduler.
+Tag/activation effects and production reveal/warm adoption remain open.
+
 [Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) joins actual Cell
 discovery/resident/coordinates to the existing single visibility chain using one
 borrowed map/fallback and explicit registry. Notification reads selected Cell+24.

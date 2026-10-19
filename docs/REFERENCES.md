@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) composes exact-base
+waypoint/visibility/mixed-coordinate/Unit/Building kernels. Original foundation
+spans stay private research inputs. No public/YR/recomp implementation, dependency
+or runtime executable-read expansion was added; Tag/activation remain supplied.
+
 [Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) composes independently
 inspected/executed exact-base waypoint/visibility/discovery/resident/coordinate
 kernels. No public/YR/recomp code, dependency or runtime executable-read expansion.

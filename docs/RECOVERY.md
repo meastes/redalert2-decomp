@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) matches96 original
+sequences through mixed coordinates and169 common/73 Building discovery roots.
+Shared actor/House stores, repeated refusals,3 QueueMission calls and one supplied
+Tag Owner mutation match. Actual Tag/mission and production adoption remain open.
+
 [Waypoint discovery](MISSION_WAYPOINT_DISCOVERY_1006.md) matches96 original
 sequences through1,604 actual discovery roots/1,715 closest selections. Aliased
 stored Cell coordinates expose and verify the notification-point correction.
