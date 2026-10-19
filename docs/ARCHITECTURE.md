@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Message surface consumer](MESSAGE_TEXT_1006.md) joins complete600830 scratch,
+copy/splice/mask, fitting/scrolling and segment control to actual aligned text and
+pixels. All348 original calls match. IME/fill/cursor leaves and initial records
+retain supplied scope; node/production ownership and visible-text SDL stay open.
+
 [RGB/aligned text](FONT_ALIGNMENT_1006.md) adds complete5FE1B0 through
 actual measurement, setters and the single surface/text/glyph composition. All810
 original calls match pixels and distinct font/surface records. Upper message
