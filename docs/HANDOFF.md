@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Waypoint discovery reaches actual Tag/Trigger dispatch — 2026-10-19 UTC
+
+Separate chain now joins actual discovery ->6B3DF0/Trigger/events/actions traversal/
+retirement/detachment on shared owners. All108 original sequences match, including
+15 Tag roots,8 FireActions,7 Trigger destructions and3 supplied action Owner changes.
+Read [MISSION_WAYPOINT_TAG_1006.md](MISSION_WAYPOINT_TAG_1006.md).
+AC0148 is packed location, NOT force. Boot Camp adopts the verified bridge with
+its supplied empty-Cell association and force0. Action effects/expiration and
+startup retain separate scopes; production waypoint child still records.
+
+Both full builds,137 normal/136 sanitizer CTests,1,434 Python tests and both
+private-data warm-owner checks pass. New108/prior96 object/1,010 Tag sequences
+retain normal/sanitizer/uncached replays.44 prior runners unchanged; rebuilt app/
+owner checks have fresh identities. Actual106-tick SDL passes; arrival inspected.
+Live objectives disabled; injected-clone text remains diagnostic. Receipt:
+`private/boot-camp-20261018/waypoint-tag-receipt-a1.json`.
+Next actual expiration/mission effects, production reveal owners/full warm isolation,
+then remaining ordinary objective gates. Both games incomplete; goal active.
+No workers/Windows actions/runtime-read expansion.
+
 ## Waypoint visibility reaches actual Unit/Building discovery — 2026-10-19 UTC
 
 Separate waypoint chain now joins mixed original coordinate virtuals and actual

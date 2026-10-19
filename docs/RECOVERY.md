@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) matches108 original roots
+through15 Tag/12 RegisterEvent/8 FireActions/7 Trigger destructions, detachment and
+ordered shared queue writes. It verifies AC0148 as packed location, not force.
+Production bridge/warm owners/SDL pass; actual expiration/actions remain unjoined.
+
 [Waypoint object discovery](MISSION_WAYPOINT_OBJECTS_1006.md) matches96 original
 sequences through mixed coordinates and169 common/73 Building discovery roots.
 Shared actor/House stores, repeated refusals,3 QueueMission calls and one supplied
