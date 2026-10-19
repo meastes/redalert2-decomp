@@ -9,6 +9,7 @@
 #include "render/RadarShapeBuckets.hpp"
 #include "render/SurfaceRefreshMarks.hpp"
 #include "render/RadarMarkerPlacement.hpp"
+#include "render/RadarMarkerBuckets.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -53,6 +54,9 @@ private:
     RadarShapeVector dirtyPoints_;
     std::uint8_t dirty_=0;
     std::vector<std::unique_ptr<RadarShapePoint[]>> dirtyAllocations_;
+    SurfaceMarkBuckets markerBuckets_{};
+    SurfaceMarkBuckets* markerBucketOwner_=&markerBuckets_;
+    std::vector<std::unique_ptr<SurfaceMarkEntry[]>> markerAllocations_;
     void event(char k,std::initializer_list<std::int64_t> v={})const{if(trace_)trace_(k,v);}
     static std::size_t extent(std::int32_t w,std::int32_t h,unsigned bytes){
         if(w<=0||h<=0||std::uint64_t(w)*std::uint64_t(h)*bytes>16*1024*1024)
@@ -136,6 +140,36 @@ public:
     RefreshSurface* const& firstOwner()const{return first_;}
     RefreshSurface* const& secondOwner()const{return second_;}
     SurfaceMarkBitmap& markBitmap(){return markBitmap_;}
+    SurfaceMarkBuckets* const& markerBucketsOwner()const{return markerBucketOwner_;}
+    RadarMarkerBucketServices markerServices(RadarMarkerBucketServices s){
+        s.vector=[this](unsigned index){
+            if(index>=256)throw std::invalid_argument("Native radar marker bucket index");
+            RadarMarkerVectorServices services;
+            services.allocate=[this](auto bytes)->std::span<SurfaceMarkEntry>{
+                if(!bytes||bytes%16||bytes>4096*16)throw std::invalid_argument("Native radar marker allocation bound");
+                auto data=std::make_unique<SurfaceMarkEntry[]>(bytes/16);
+                auto view=std::span<SurfaceMarkEntry>(data.get(),bytes/16);
+                markerAllocations_.push_back(std::move(data));return view;
+            };
+            services.release=[this](auto entries){
+                const auto it=std::find_if(markerAllocations_.begin(),markerAllocations_.end(),
+                    [&](const auto& p){return p.get()==entries.data();});
+                if(it==markerAllocations_.end())throw std::invalid_argument("Native radar marker allocation identity");
+                markerAllocations_.erase(it);
+            };return services;
+        };
+        s.queue632620=[this](auto point){queueDirtyPoint(point);};return s;
+    }
+    void insertMarker(const void* actor,std::int32_t x,std::int32_t y,const void* const& current,
+            const RadarMarkerBucketServices& actors){
+        const auto s=markerServices(actors);
+        insertRadarMarker(actor,x,y,{first_,markerBucketOwner_,current,dirty_},s);
+    }
+    void removeMarker(const void* actor,std::int32_t x,std::int32_t y,const void* const& current,
+            const RadarMarkerBucketServices& actors){
+        const auto s=markerServices(actors);
+        removeRadarMarker(actor,x,y,{first_,markerBucketOwner_,current,dirty_},s);
+    }
     std::span<const RadarShapePoint> dirtyPoints()const{
         if(dirtyPoints_.count<0||std::size_t(dirtyPoints_.count)>dirtyPoints_.items.size())
             throw std::invalid_argument("Native radar dirty queue count");

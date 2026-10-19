@@ -62,10 +62,10 @@ inline bool copySameBacking(const CopySurface& a,const CopySurface& b){
 // Recovered783290 data movement: destination alignment bytes, ordered dwords,
 // remaining bytes. Backward only for overlapping higher destination addresses.
 // Offsets carry original allocation alignment, independent of host allocation.
-inline void copySurfaceOverlapBytes(CopySurface& d,std::uint32_t dst,
-        CopySurface& s,std::uint32_t src,std::uint32_t count){
-    const auto move=[&](auto to,auto from,unsigned n){copyPixelStore(d,to,n,copyPixelRead(s,from,n));};
-    if(copySameBacking(d,s)&&dst>src&&dst<src+count){
+template<class Transfer>
+inline void transferSurfaceOverlapBytes(bool sameBacking,std::uint32_t dst,
+        std::uint32_t src,std::uint32_t count,const Transfer& move){
+    if(sameBacking&&dst>src&&dst<src+count){
         dst+=count;src+=count;
         auto prefix=count<4?count:dst%4;
         for(std::uint32_t i=0;i<prefix;++i){move(--dst,--src,1);--count;}
@@ -77,6 +77,11 @@ inline void copySurfaceOverlapBytes(CopySurface& d,std::uint32_t dst,
         while(count>=4){move(dst,src,4);dst+=4;src+=4;count-=4;}
         while(count){move(dst++,src++,1);--count;}
     }
+}
+inline void copySurfaceOverlapBytes(CopySurface& d,std::uint32_t dst,
+        CopySurface& s,std::uint32_t src,std::uint32_t count){
+    transferSurfaceOverlapBytes(copySameBacking(d,s),dst,src,count,
+        [&](auto to,auto from,unsigned n){copyPixelStore(d,to,n,copyPixelRead(s,from,n));});
 }
 enum class SurfaceCopyBlitter { transparentByte,transparentWord,opaqueByte,opaqueWord };
 // Complete selected stock blitters. The reverse transparent entries forward to

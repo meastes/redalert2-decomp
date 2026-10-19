@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Actor marker buckets](RADAR_MARKER_BUCKETS_1006.md) join complete631910/631AF0
+and stock children to the actual radar/GI/Building/House owners.334 sequences/763
+top-level original calls match; actual generated buckets feed both drawing modes.
+Both profiles retain5,349 original expectations with zero misses. Complete actor
+footprint/placement/scheduling remain open; no live radar adoption is inferred.
+
 [Marker coordinates/dirty points](RADAR_MARKER_PLACEMENT_1006.md) recover complete
 631BA0/632620 and compose stock getters/resize/FTOL.271 sequences/498 roots match;
 both native profiles replay271 new and940 existing expectations with zero misses.
