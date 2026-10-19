@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Radar startup caller joins device initialization — 2026-10-19 UTC
+
+Complete630A00 now calls the same recovered4AA4A0 policy on existing refresh
+geometry owners. It preserves saved deletion receivers, rectangle Y-before-X
+clears, buffer release order, aliased projection rectangles, width/height query
+order, late width/origin reads, signed wrapped centering and height-before-width
+constructor arguments. Native initializer fields can borrow actual geometry;
+there is no copied surface-width/height record. Read
+[RADAR_SURFACE_STARTUP_1006.md](RADAR_SURFACE_STARTUP_1006.md).
+
+All304 fresh original roots match:132 early exits,172 complete initializer calls,
+688 actual stock getters and all ordered parent/child stores. Three guarded joined
+replays each report304 hits/zero misses; rebuilt normal/sanitizer standalone
+initializer replays retain all160 prior answers without original regeneration.
+Five Python checks and two CTests/profile pass. Fresh generation.225s/native.023s;
+joined replay wall.412/.357/.808s. Sanitizer config8.954s/build1.393s; initial
+normal/inspection/edit/task/repair wall unavailable. A1's176 passing outputs are
+exactly retained in A2, which appends entered cases for all16 old-resource masks.
+Receipt: `private/boot-camp-20261020/radar-startup-receipt-a1.json`.
+App/owner hashes retain prior SDL scope; no new runtime/GUI acceptance is claimed.
+
+Tutorial interaction remains the first objective's action37 alliance effect.
+Next recover actual630B70 projection/build and bind native storage with relevant
+DSurface pixel/lock semantics, then connect shared production coverage/House/actor
+owners and the entered action37 chain. Projection, destruction/allocation/device,
+clear and finish services remain supplied; no whole-startup or DirectDraw claim.
+Live arrival/sight/Objective1 and both games remain incomplete; goal active.
+No workers, Windows actions, downloads, transfers or runtime executable reads.
+
 ## Actual radar surface kinds and device startup policy — 2026-10-19 UTC
 
 Next tutorial interaction remains Boot Camp Objective1: action37's real alliance

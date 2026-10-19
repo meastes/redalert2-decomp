@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Radar startup caller](RADAR_SURFACE_STARTUP_1006.md) now joins complete630A00
+and4AA4A0 with actual stock geometry getters and borrowed existing surface fields.
+All304 original roots and current normal/sanitizer replays match; old160 initializer
+answers remain eligible and unchanged. Projection630B70, native storage/backend
+and production coverage/House/action37 integration remain open. No runtime adoption
+or new dependency was introduced.
+
 [Radar startup policy](SURFACE_STARTUP_1006.md) now distinguishes the original
 first DSurface from second BSurface. Complete4AA4A0 initialization is recovered
 behind explicit native platform services;160 original cases and normal/sanitizer
