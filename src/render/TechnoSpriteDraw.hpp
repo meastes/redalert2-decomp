@@ -21,6 +21,7 @@ struct TechnoSpriteBlit {
     std::array<std::int32_t,4> tail{};
     const void* converter;
     const void* surface;
+    const void* auxiliaryImage=nullptr;
 };
 struct TechnoSpriteServices {
     std::function<std::uint8_t()> shadow7d88d5;

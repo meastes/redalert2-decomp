@@ -587,14 +587,16 @@ SpriteConverterSelectionServices Renderer::spriteConverterSelectionServices()con
 BlitStats Renderer::drawBuildingSpritePixels(const ShpImage& image,const TechnoSpriteBlit& b){
     if(b.image!=&image||b.surface!=this)
         throw std::invalid_argument("Building sprite image/surface/converter association unsupported");
-    if(b.zero||b.tail[0])
+    if(b.zero||bool(b.tail[0])!=bool(b.auxiliaryImage)||
+       (b.auxiliaryImage&&b.auxiliaryImage!=buildingDepthImage_.get()))
         throw std::invalid_argument("Building sprite optional-depth profile unsupported");
     auto selected=std::find_if(houseConverters_.begin(),houseConverters_.end(),[&](const auto& c){return b.converter==&c;});
     if(selected==houseConverters_.end())throw std::invalid_argument("Building sprite foreign renderer converter");
     auto& converter=*selected;
     const auto stats=blitConvertedSpriteFrame({converter.field17c,converter.shades,{}},&image,
         {b.frame,b.flags,b.zAdjust,b.gradient,b.brightness},b.point,b.clip,
-        renderWidth_,renderHeight_,colors_,depth_,alpha_);
+        renderWidth_,renderHeight_,colors_,depth_,alpha_,
+        {b.auxiliaryImage?buildingDepthImage_.get():nullptr,b.tail[1],{b.tail[2],b.tail[3]}});
     presentColors();return stats;
 }
 void Renderer::drawMap() {

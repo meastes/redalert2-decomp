@@ -1,5 +1,28 @@
 # Recovery evidence — base RA2
 
+## Original sprite auxiliary depth pixels — 2026-10-19
+
+Read [SPRITE_DEPTH_PIXELS_1006.md](SPRITE_DEPTH_PIXELS_1006.md).
+The shared raw/RLE kernel now consumes Renderer-owned normalized BUILDNGZ through
+an explicit Building -> Techno -> Renderer host identity, separate from diagnostic
+32-bit words.480 complete original wrapper calls verify signed8 depth subtraction,
+auxiliary row-phase bypass, raw intersection-only behavior, left-skip zero-run
+excess, invalid frames and clipping;48 calls use actual normalized asset bytes.
+Encoded SHP row boundaries are retained to reproduce that skip effect. Actual
+Boot Camp owners preserve null-depth drawing and add visible depth-bound body /
+null-depth shadow drawing, including missing/foreign/contradictory refusals.
+
+The accepted auxiliary profile is raw format1 with nonnegative adjusted origins;
+negative origins and compressed auxiliary backing refuse. File/heap/cache/decoder,
+startup/global-token association and invocation remain supplied. No production
+frame/sight/arrival/Objective1 schedule is enabled. Both games remain incomplete;
+only Apple Silicon macOS is tested. Existing walking: `./run.command --boot-camp-walk`.
+Current validation/costs and private receipt follow in the subsystem note. Next
+finish the remaining original Building frame children/owner binding before
+scheduling pixels; retain genuine sight/arrival and lesson effects as separate
+requirements. No workers, runtime-read expansion or Windows/system/Xcode/DRM action.
+
+
 ## Original Building depth-image owner — 2026-10-19
 
 Read [BUILDING_DEPTH_IMAGE_1006.md](BUILDING_DEPTH_IMAGE_1006.md).

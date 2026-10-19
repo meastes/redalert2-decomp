@@ -1,5 +1,8 @@
 # Original Building depth-image preparation
 
+The later [auxiliary pixel integration](SPRITE_DEPTH_PIXELS_1006.md) supersedes
+this checkpoint's nonnull-pixel refusal. Its original preparation evidence remains unchanged.
+
 Complete458510 now prepares BUILDNGZ.SHP on an explicit Renderer-owned resource.
 This is a dependency of the original Building drawing path needed for Boot Camp
 presentation/discovery/Objective1. It does not yet enable nonnull optional-depth

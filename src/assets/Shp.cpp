@@ -28,6 +28,7 @@ ShpImage readShp(const Data& d) {
                 const auto length=d.u16(p);
                 if(length<2)throw std::runtime_error("Invalid SHP row length");
                 d.check(p,length);const auto end=p+length;p+=2;int x=0;
+                f.rleRows.emplace_back(d.ptr(p,end-p),d.ptr(end,0));
                 while(p<end) {
                     const auto value=d.u8(p++);
                     if(value) {

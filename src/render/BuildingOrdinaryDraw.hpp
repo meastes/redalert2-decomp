@@ -26,6 +26,9 @@ struct BuildingSpriteRequest {
     // The eight pending words across548070/1B8 are final draw arguments8..15.
     // Preserve values without assigning unverified semantic names.
     std::array<std::int32_t,8> tail{};
+    // Native binding supplied by the owning composition. The diagnostic global
+    // word remains independent; never encode a host pointer into that word.
+    const void* auxiliaryImage=nullptr;
 };
 struct BuildingOrdinaryServices {
     std::function<std::uint32_t()> cell1a0;

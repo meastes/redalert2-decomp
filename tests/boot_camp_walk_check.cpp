@@ -2330,7 +2330,7 @@ int main(int argc,char** argv){try{
             require(assetSha256(input)=="f91653da1f2c4b8e823a7db6ffb5e4c0fc003a9e74eef920adcad2feec739490",
                 "Original archived depth-image bytes must remain unchanged");
         }
-        double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;std::size_t actualBuildingPixels=0;
+        double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;std::size_t actualBuildingPixels=0,actualDepthPixels=0;
         // Supplied scheme startup on the actual existing House. Recovering the
         // original scenario color loader remains separate from selection.
         const int goldScheme=int(std::distance(assets.playerColors.begin(),assets.playerColors.find("gold")));
@@ -2402,8 +2402,8 @@ int main(int argc,char** argv){try{
                 };
                 mission->drawStructureSprite(key,r,sprite);
                 require(blits==2,"Actual ordinary Building must compose through the full sprite parent to main/shadow requests");
-                // Explicit native pixel composition: optional depth image is
-                // supplied null; the ordinary parent's original global remains open.
+                // First preserve the null-depth regression, then explicitly bind
+                // the actual renderer resource to the original global token.
                 auto pixelRequest=r;pixelRequest.tail[3]=0;
                 sprite.converter1cc=[&frame,mission,key]{
                     auto selection=frame.spriteConverterSelectionServices();
@@ -2418,11 +2418,30 @@ int main(int argc,char** argv){try{
                     const auto* selected=static_cast<const UnitLightConverter*>(b.converter);
                     require(selected,"Actual selector must return a renderer converter");
                     const_cast<UnitLightConverter*>(selected)->field17c=-2147483647;
-                    actualBuildingPixels+=frame.drawBuildingSpritePixels(*image,b).visible;++pixelCalls;
+                    if(b.auxiliaryImage){
+                        require(b.auxiliaryImage==frame.buildingDepthImage()&&b.tail[0]==123,
+                            "Native auxiliary identity must accompany the unchanged diagnostic word");
+                        for(int variant=0;variant<3;++variant){
+                            auto bad=b;
+                            if(variant==0)bad.auxiliaryImage=&frame;
+                            if(variant==1)bad.auxiliaryImage=nullptr;
+                            if(variant==2)bad.tail[0]=0;
+                            bool refused=false;try{frame.drawBuildingSpritePixels(*image,bad);}catch(const std::invalid_argument&){refused=true;}
+                            require(refused,"Foreign/missing/contradictory auxiliary binding must refuse");
+                        }
+                    }else require(!b.tail[0],"Shadow and null-depth body must retain null binding");
+                    const auto visible=frame.drawBuildingSpritePixels(*image,b).visible;
+                    actualBuildingPixels+=visible;if(b.auxiliaryImage)actualDepthPixels+=visible;++pixelCalls;
                     require(selected->field17c==b.zero,"Actual selected converter must retain each wrapper fixed-word store");
                 };
                 mission->drawStructureSprite(key,pixelRequest,sprite);
                 require(pixelCalls==2,"Actual Building sprite must reach the shared renderer color/depth planes");
+                if(r.tail[3]){
+                    pixelRequest.tail[3]=r.tail[3];pixelRequest.auxiliaryImage=frame.buildingDepthImage();
+                    frame.drawMap();pixelCalls=0;
+                    mission->drawStructureSprite(key,pixelRequest,sprite);
+                    require(pixelCalls==2,"Actual depth-bound Building must retain main/shadow traversal");
+                }
                 draws.push_back(key);r.point={71,72};r.clip.height=99;
             };return s;
         };
@@ -2502,7 +2521,7 @@ int main(int argc,char** argv){try{
         scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
-        require(actualBuildingPixels>0,"Actual Building sprite composition must write visible pixels, not only empty requests");
+        require(actualBuildingPixels>0&&actualDepthPixels>0,"Actual Building sprite and depth-bound body must write visible pixels, not only empty requests");
         std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 -> complete Techno sprite main/shadow requests on existing loaded-image/Type/frame/mission/coordinate owners, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
     }
     {
