@@ -10,6 +10,7 @@ from unicorn.x86_const import UC_X86_REG_EAX,UC_X86_REG_ECX,UC_X86_REG_ESP
 EXTRA=0x3a00000;BITMAP=EXTRA+0x1000;PALETTES=[EXTRA+0x2000,EXTRA+0x2400];DATA=[EXTRA+0x10000,EXTRA+0x20000]
 class RadarRefreshOracle(RadarActorPixelsOracle):
  def __init__(self,exe):verify(exe.read_bytes());super().__init__(exe);self.u.mem_map(EXTRA,0x40000)
+ def prepared_root(self,root,stage):return root
  def execute_prepared(self,root,args=(),ecx=0,**kw):
   start,stages,format,indexPattern,seed=self.refreshFixture;u=self.u
   for t in TABLES:self.change(t+8,0x774f00)
@@ -25,7 +26,7 @@ class RadarRefreshOracle(RadarActorPixelsOracle):
   kw['inputs']=[*kw.get('inputs',()),*COPY.items(),*MARK.items(),(0x8315b4,4),(0x839c6c,4),*[(a,len(v)*4) for a,v in TABLE_DATA.items()],*DATA_RANGES.items()]
   for stage in range(stages):
    mode=start^stage;self.change(0xb263d8,mode);self.emit('step',mode);self.zeroPhase=not bool(mode)
-   PresentationOracle.checked_call(self,root,args,ecx,**kw)
+   PresentationOracle.checked_call(self,self.prepared_root(root,stage),args,ecx,**kw)
   assert bytes(u.mem_read(EXTRA,0x40000))==self.extraExpected
  def write(self,u,access,p,n,value,ctx):
   if self.active:

@@ -16,6 +16,7 @@ struct RadarRefreshProbes {
 // install RadarActorsBinding on radar with this same actor world before entry.
 class RadarRefreshBinding {
     SurfaceRefreshServices& refresh_;
+    RadarPixelServices& radar_;
     SurfaceMarkServices& marks_;
     decltype(SurfaceRefreshServices::pixel632000) pixel_;
     decltype(SurfaceMarkServices::owner1B4) owner_;
@@ -36,7 +37,7 @@ public:
     RadarRefreshBinding(SurfaceRefreshServices& refresh,SurfaceMarkServices& marks,
             RadarPixelServices& radar,const RadarPixelActorWorld& actors,
             std::span<RefreshSurfaceVirtuals* const> tables,const SurfaceCopyServices& surfaces,
-            const RadarRefreshProbes& probes={}):refresh_(refresh),marks_(marks){
+            const RadarRefreshProbes& probes={}):refresh_(refresh),radar_(radar),marks_(marks){
         if(&refresh.first1218!=&radar.first1218||&refresh.second121C!=&radar.second121C||
            &refresh.modeB263D8!=&radar.modeB263D8||&marks.first1218!=&radar.first1218||
            &marks.buckets1254!=&radar.buckets1254||
@@ -66,6 +67,9 @@ public:
         house_=std::move(marks_.actorCC);resolve_=std::move(marks_.resolve663D30);
         refresh_.pixel632000=std::move(pixel);marks_.owner1B4=std::move(owner);marks_.actorC0=std::move(flag);
         marks_.actorCC=std::move(house);marks_.resolve663D30=std::move(resolve);
+    }
+    bool binds(const SurfaceRefreshServices& refresh,const RadarPixelServices& radar)const noexcept{
+        return &refresh_==&refresh&&&radar_==&radar;
     }
     ~RadarRefreshBinding(){refresh_.pixel632000=std::move(pixel_);marks_.owner1B4=std::move(owner_);marks_.actorC0=std::move(flag_);marks_.actorCC=std::move(house_);marks_.resolve663D30=std::move(resolve_);}
     RadarRefreshBinding(const RadarRefreshBinding&)=delete;

@@ -35,7 +35,11 @@ void run(std::istream& in){
  #ifdef RA2_RADAR_MAP
  #ifdef RA2_RADAR_ACTORS
 #ifdef RA2_COVERAGE_RADAR
+#ifdef RA2_COVERAGE_RADAR_REFRESH
+ need(bool(in>>op)&&op=='F');
+#else
  need(bool(in>>op)&&op=='C');
+#endif
 #else
 #ifdef RA2_RADAR_REFRESH
  need(bool(in>>op)&&op=='X');
@@ -237,6 +241,9 @@ void guards(){
 #endif
 #ifdef RA2_RADAR_REFRESH
 #include "radar_refresh_guards.inc"
+#endif
+#ifdef RA2_COVERAGE_RADAR_REFRESH
+#include "coverage_radar_refresh_guards.inc"
 #endif
  std::cout<<"surface radar pixel guards PASS\n";
 }

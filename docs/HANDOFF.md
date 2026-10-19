@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Stock coverage joins both radar refresh branches — 2026-10-19 UTC
+
+Complete stock6C83F0 add/6C86F0 remove now joins both actual634030 branches
+through `CoverageRadarRefreshBinding`: zero copy→marks/palette/pixels and nonzero
+632000 on the same Cell/counter/actor/House/scheme/software surface owners.
+Exact service association is required; construction queries nothing and callbacks
+restore on normal exit/faults. Legacy zero-mode coverage refusal remains intact.
+Read [COVERAGE_RADAR_REFRESH_1006.md](COVERAGE_RADAR_REFRESH_1006.md).
+
+All940 fresh sequences match1,428 separately guarded coverage calls (702 add,
+726 remove),856 refreshes (428/branch),428 copies/mark rebuilds,1,257 mark pixel
+calls and5,136 nonzero pixel/floor/discovery/write calls (3,432 reads). Alternating
+operations/modes retain state. Fresh132 radar sequences retain all old commands/
+labels/outputs exactly. Thirty-three Python checks, five CTests/profile and15
+guarded normal/sanitizer/uncached replays pass, including eligible prior2,835
+actor,404 coverage and1,454 resolved-refresh expectations. No old originals were
+rerun where their guarded expectations remained eligible.
+
+New original146.120s/native.179s; prior132 original20.764s/native.044s.
+Config8.061/8.685s, build12.675/10.801s; Python9.501s, CTests.313/.566s.
+Initial costs/task/repair wall unavailable; no failed original proof accepted.
+Receipt: `private/boot-camp-20261019/coverage-radar-refresh-receipt-a1.json`.
+App/owner hashes retain earlier106-tick SDL evidence; no runtime/GUI adoption or
+rerun. Initial records/associations/schedule, zero alpha/depth, Building power
+scope and redraw remain supplied. Local verification is not independent acceptance.
+
+Next recover stock surface startup, then production mutable coverage/actor/House
+ownership, full warm discarded previews and House-map caller integration before
+runtime radar/image adoption and actual SDL acceptance. Diplomacy/action37,
+ordinary SDL Objective1 and both games remain incomplete; goal active. No workers,
+Windows actions, transfers, downloads, system changes or runtime-read expansion.
+
 ## Both complete radar refresh branches share owners — 2026-10-19 UTC
 
 Complete634030 now joins actual zero-mode copy→marks/palette/pixels and actual
