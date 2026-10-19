@@ -666,6 +666,31 @@ std::int32_t BootCampMissionWorld::structureAnimationFrame(int key,const double&
     s.threshold1368=[&]{return threshold;};s.threshold1370=[&]{return alternate;};
     return buildingAnimationFrame({f.frameE0,f.stage42c,f.frame4ec,f.frame4f0,f.field564},s);
 }
+void BootCampMissionWorld::drawStructureOrdinary(int key,PixelPoint& point,PixelRect& clip,
+        const double& threshold,const double& alternate,const BuildingOrdinaryServices& children){
+    if(children.cell1a0||children.kind2c||children.mission16c||children.type||children.stage42c||children.animation454||
+            children.healthRatio5d4540||children.threshold1368||children.foundationHeight458940||children.foundationWidth458930||
+            children.frame43be20||children.height1b8)
+        throw std::invalid_argument("Building ordinary competing owner service");
+    auto& a=*impl_->structures.at(key);auto s=children;const auto* foundationType=a.expiration.state.type418;
+    s.cell1a0=[&]{return buildingDrawCell(a.resident.position88);};
+    s.kind2c=[]{return 6;};
+    s.mission16c=[&]{return unitDiscoveryMission(a.discovery);};
+    s.type=[&]{const auto& t=impl_->buildingType(a.expiration.state.type418);return BuildingOrdinaryType{t.ordinaryDraw,t.images,t.imageBounds};};
+    s.stage42c=[&]{return a.sight.stage42c;};
+    // Original454 animation-pointer association overlaps the old supplied
+    // Cell-word view. No fabricated array: entered activation still refuses.
+    s.healthRatio5d4540=[&]{return missionExpirationHealthRatio(a.expiration.state.health6C,[&]()->const std::int32_t&{
+        return impl_->buildingType(a.expiration.state.type418).strengthA0;});};
+    s.threshold1368=[&]{return threshold;};
+    const auto foundation=[&]{if(a.expiration.state.type418!=foundationType)
+        throw std::invalid_argument("Building ordinary foundation Type association changed");};
+    s.foundationHeight458940=[&]{foundation();return a.resident.height;};
+    s.foundationWidth458930=[&]{foundation();return a.resident.width;};
+    s.frame43be20=[&]{return structureAnimationFrame(key,threshold,alternate);};
+    s.height1b8=[&]{return a.resident.position88.z;};
+    drawBuildingOrdinary(point,clip,s);
+}
 PixelRect BootCampMissionWorld::structureTypeImageBoundsFromAssets(int key,const AssetStore& assets,
         const std::int32_t& theater,double rulesTiming){
     const auto* identity=impl_->structures.at(key)->expiration.state.type418;

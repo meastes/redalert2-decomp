@@ -1,5 +1,46 @@
 # Handoff — original Boot Camp recovery
 
+## Complete ordinary Building draw parent — 2026-10-19
+
+Read [BUILDING_ORDINARY_DRAW_1006.md](BUILDING_ORDINARY_DRAW_1006.md).
+Complete43A5E0(1,505B/479 instructions/four returns) plus actual packed-Cell/
+planar/height/FTOL children match932 original sequences. Preserve priority/raw
+fields, saved versus late Type/image/Rules/global, signed metadata, animation17D
+stores, child point/clip mutations and all15 final draw arguments. Existing owners
+compose static -> visibility -> ordinary requests with actual loaded images and
+separately recovered frame/health/mission kernels. There is no Building pixel or
+runtime frame/sight/arrival/Objective1 schedule. Both games remain incomplete.
+
+Image68, partner/timer, Cell-height lookup, final6D1510 and startup remain supplied.
+Actual454 animation association remains unjoined and refuses; no fabricated18
+owners. Supplied resident foundation dimensions now refuse a changed Type
+association before stale reuse. No competing owner callback is accepted. Clone/
+source destruction and main-to-auxiliary point/clip writes pass on shared owners.
+The first owner compile/value-reference and first dangling-bounds-provider failure
+are preserved; the repaired test uses the actual Renderer/Type/body bounds cache.
+Original/native comparisons have no mismatch; local checks are not independent
+acceptance. Only Apple Silicon macOS tested.
+
+Final normal/sanitizer each reuse932 ordinary +553 frame +544 visibility answers:
+2,029 separate-scope hits/zero misses, always current native.211/210 CTests,
+12 Python guards, normal/sanitizer owners and SDL256ticks pass. Horizontal captures
+are byte-identical to the previous inspected frames. Evidence/costs:
+`private/building-ordinary-receipt-a1.json`. Original generation1.23s, final native
+build49.58s and sanitizer28.54s (concurrent/nonadditive), final normal owner4.15s,
+SDL9.62s. Prior/repair/replay/sanitizer-owner costs and unavailable measurements
+are recorded in the receipt; no unchanged original matrix was regenerated.
+
+Next bind actual image68/44C5A0 to the existing demand getters, Cell10A lookup and
+complete entered6D1510 final drawing on these owners. Its null-image return is not
+the whole pixel routine. Inspected next-child spans:44C5A0=48B/12 instructions
+with tail dispatch,6D1510=1,979B/602 instructions through ret3C plus its separate
+five-entry jump table. These are inspections, not child proofs; saved privately
+in `private/building-ordinary-next-20261019-inspect-a1/`. Special43ABD0 remains
+separate. Remaining static/frame6A4100/complete entered6A45A0 under0/1/map/2 still
+precede queue clearing/runtime wiring. No workers/runtime reads/Windows/system/
+Xcode/DRM changes; no isolated reset/sight/arrival/Objective1 scheduling.
+
+
 ## Building animation-frame selection — 2026-10-19
 
 Read [BUILDING_ANIMATION_FRAME_1006.md](BUILDING_ANIMATION_FRAME_1006.md).

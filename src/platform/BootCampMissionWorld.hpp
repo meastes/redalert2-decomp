@@ -79,6 +79,9 @@ public:
     BuildingImageState& structureTypeImageState(int actorKey);
     // Explicit complete43BE20 on the existing Structure/Type/health/mission owners.
     std::int32_t structureAnimationFrame(int actorKey,const double& threshold1368,const double& threshold1370)const;
+    // Required child effects/image/pixel services remain explicit; borrows actual
+    // Type/stage/Cell-coordinate/health/mission/frame/foundation/height owners.
+    void drawStructureOrdinary(int actorKey,PixelPoint&,PixelRect&,const double& threshold1368,const double& threshold1370,const BuildingOrdinaryServices&);
     // Explicit unscheduled composition. Names/flags/theater/rules are supplied
     // startup; existing read-only AssetStore/SHP decoding and host heap services.
     PixelRect structureTypeImageBoundsFromAssets(int actorKey,const AssetStore&,

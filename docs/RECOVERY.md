@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Complete ordinary Building drawing](BUILDING_ORDINARY_DRAW_1006.md) recovers
+43A5E0 with actual packed-Cell/planar/height/FTOL children against932 original
+sequences. Static/visibility/ordinary parents compose on existing owners, retaining
+all15 draw arguments, child mutations and shared image/frame/health/mission state.
+Image/partner/timer/Cell/final pixel children and startup remain supplied; no
+pixels/frame/sight/arrival/Objective1 schedule is enabled. Animation454 and changed
+Type-to-foundation associations refuse until their actual bindings are recovered.
+
+
 [Building animation frames](BUILDING_ANIMATION_FRAME_1006.md) recover complete
 43BE20 with actual health-ratio/mission children against758 original sequences.
 An explicit query borrows existing Structure/Type/image/health/mission owners,

@@ -5,6 +5,7 @@
 #include "render/BuildingTypeBounds.hpp"
 #include "render/BuildingImage.hpp"
 #include "render/BuildingFrame.hpp"
+#include "render/BuildingOrdinaryDraw.hpp"
 #include <array>
 #include <memory>
 #include <vector>
@@ -12,6 +13,7 @@ namespace ra2 {
 // Supplied bounded startup records, not a recovered BuildingType constructor.
 struct BootCampBuildingExpirationType {
     BuildingTypeBoundsState imageBounds; // Supplied initial cache/image associations.
+    BuildingOrdinaryTypeState ordinaryDraw; // Supplied drawing startup/associations.
     BuildingFrameTypeState frameSelection; // Supplied startup, no schedule/writer claim.
     BuildingImageState images; // Supplied names/demand flags, recovered lazy getters.
     // Host resource ownership, not the original file/heap implementation. Shared

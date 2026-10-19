@@ -20,6 +20,8 @@ struct BuildingFrameRegistry {
     std::function<BuildingFrameFields(std::int32_t)> at;
 };
 // Shared wrapped projection used by inlined6AA180 and complete6A29D0.
+// Complete6A2870 wrapped planar projection, also shared by frameWorldPosition.
+PixelPoint projectTacticalPlanar(PixelPoint);
 PixelPoint frameWorldPosition(Coord,double heightScale);
 struct TacticalProjectionServices {
     std::function<PixelPoint()> origin;
