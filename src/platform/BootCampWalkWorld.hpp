@@ -43,18 +43,16 @@ private:
     std::unique_ptr<MutableUnitMap> map_;
     std::vector<InfantryMembershipCell> cells_;
     std::map<int,InfantryWalkState> actors_;
-    struct SightState {
-        std::uint8_t ownerCountryFlag1a6=0;
-        std::int8_t heightIncrease378=0;
-        std::uint8_t active1e4=0;
-        Coord lastCoordinates1e8{};
-        std::int32_t lastRange1f4=0;
-    };
+    using SightState=BootCampSightState;
     std::map<int,SightState> sight_;
+    std::vector<const void*> sightRegistry_;
+    std::span<const void*> sightSlots_;
+    std::int32_t sightCount_=0;
     std::map<int,PositionState> positions_;
     std::int32_t positionScratch_=0x12345678,positionTypeFootprint_=0;
     std::uint8_t positionTypeSpecial_=0;
     std::uint8_t veteranSight_=0,eliteSight_=0;
+    std::uint8_t sightType534_=0,sightTypeADD_=0; // Supplied zero startup, not recovered type defaults.
     std::int32_t sightRange_=0,sightHeightDivisor_=104;
     double veteranSightMultiplier_=1.;
     std::map<int,std::size_t> definitions_;
@@ -73,6 +71,10 @@ private:
     std::vector<int> directRoute(int,Coord) const;
     void removeSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
     void addSight(int,std::uint32_t,std::uint32_t,std::uint32_t,std::uint32_t);
+    int sightActorId(const void*)const;
+    TechnoSightActor sightActor(int);
+    TechnoSightType sightType(int);
+    void dispatchSight(int,int,std::uint32_t,std::uint32_t,std::uint32_t,const void*);
 public:
     struct PositionCompositionResult {
         bool permissionSuccessContinuation=false;
@@ -140,5 +142,8 @@ public:
     void composeSight(int id);
     void composePostSight(int id);
     void composeArrivalSight(int id);
+    // Complete map scan over the seven currently owned Techno actors. Registry
+    // association/startup are supplied; runtime/MakeAlly do not schedule it yet.
+    void composeHouseMapSight(bool addition,std::uint8_t skipBuildings=0,std::int32_t argument=0);
 };
 }

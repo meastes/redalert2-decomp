@@ -10,6 +10,8 @@
 #include "assets/MapCellChildren.hpp"
 #include "sim/CellDirtyEffect.hpp"
 #include "sim/PositionCloakEffect.hpp"
+#include "sim/HouseMapRefresh.hpp"
+#include "render/UnitTypeVisibility.hpp"
 #include <bit>
 #include <cmath>
 #include <optional>
@@ -158,6 +160,15 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
         readVisibilityData(readFile(preparedDataPath(assets_.engineDataSource,"visibility-data.bin")),assets_.engineDataSource),
         actors_.size()+2,residents,discovered,numbers_.squareRoot);
     missionWorld_->bindWaypointReveal([this](std::int32_t index){return visibilityWorld_->revealWaypoint(index);});
+    sightRegistry_.clear();
+    // Scenario order is a supplied bounded association, not original logic-list
+    // construction. Only currently owned actors enter this explicit registry.
+    for(std::size_t i=0;i<mission_.actors.size();++i){const auto& d=mission_.actors[i];
+        if(actors_.contains(int(i)))sightRegistry_.push_back(&actors_.at(int(i)));
+        else if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c")
+            sightRegistry_.push_back(missionWorld_->structureResident(d.key).identity);
+    }
+    sightSlots_=sightRegistry_;sightCount_=std::int32_t(sightRegistry_.size());
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
 }
@@ -189,6 +200,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     out->positionScratch_=positionScratch_;out->positionTypeFootprint_=positionTypeFootprint_;
     out->positionTypeSpecial_=positionTypeSpecial_;out->veteranSight_=veteranSight_;out->eliteSight_=eliteSight_;
     out->sightRange_=sightRange_;out->sightHeightDivisor_=sightHeightDivisor_;
+    out->sightType534_=sightType534_;out->sightTypeADD_=sightTypeADD_;
     out->veteranSightMultiplier_=veteranSightMultiplier_;
     // Numeric services remain the fresh immutable-asset bindings. No source
     // std::function is copied, including services nested in walking/visibility.
@@ -217,6 +229,15 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
             throw std::invalid_argument("Boot Camp preview position pointer requires an owned binding");
     }
     out->bindWorld(false,visibilityWorld_.get());
+    if(sightSlots_.data()!=sightRegistry_.data()||sightSlots_.size()!=sightRegistry_.size())
+        throw std::invalid_argument("Foreign Boot Camp sight registry backing");
+    out->sightRegistry_.clear();
+    for(const auto* p:sightRegistry_){
+        if(!p){out->sightRegistry_.push_back(nullptr);continue;}
+        const int id=sightActorId(p);
+        out->sightRegistry_.push_back(actors_.contains(id)?static_cast<const void*>(&out->actors_.at(id)):out->missionWorld_->structureResident(id).identity);
+    }
+    out->sightSlots_=out->sightRegistry_;out->sightCount_=sightCount_;
     return out;
 }
 int BootCampWalkWorld::residentHead(TerrainCellPoint point,bool elevated)const{
@@ -421,22 +442,83 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     if(position.state59a||position.state59c||positionScratch_||a.flag32d!=1)throw std::logic_error("Boot Camp discarded position preview stores differ");
     return result;
 }
+int BootCampWalkWorld::sightActorId(const void* p)const{
+    for(const auto& [id,a]:actors_)if(p==&a)return id;
+    for(int id:{1019675,1019676})if(p==missionWorld_->structureResident(id).identity)return id;
+    throw std::invalid_argument("Foreign Boot Camp sight actor");
+}
+TechnoSightActor BootCampWalkWorld::sightActor(int id){
+    if(actors_.contains(id)){
+        auto& a=actors_.at(id);auto& s=sight_.at(id);
+        return {a.flag32d,s.ownerCountryFlag1a6,a.ground.position,a.veterancy118,s.heightIncrease378,
+            s.active1e4,s.lastCoordinates1e8,s.lastRange1f4,
+            a.flag32d&&!s.ownerCountryFlag1a6?visibilityWorld_->house(a.object.mission.owner):nullptr};
+    }
+    auto a=missionWorld_->structureSight(id);auto& s=a.fields.sight;
+    return {a.fields.enabled32d,s.ownerCountryFlag1a6,a.position,a.fields.veterancy118,s.heightIncrease378,
+        s.active1e4,s.lastCoordinates1e8,s.lastRange1f4,
+        a.fields.enabled32d&&!s.ownerCountryFlag1a6?visibilityWorld_->house(a.discovery.owner):nullptr};
+}
+TechnoSightType BootCampWalkWorld::sightType(int id){
+    if(actors_.contains(id))return {veteranSight_,eliteSight_,sightRange_};
+    const auto& t=missionWorld_->structureSightType(id);return {t.veteranSight271,t.eliteSight283,t.sight530};
+}
+void BootCampWalkWorld::dispatchSight(int id,int slot,std::uint32_t first,std::uint32_t second,
+        std::uint32_t explicitOnly,const void* explicitHouse){
+    const auto actor=sightActor(id);
+    if(slot==0x41c){
+        TechnoSightRemovalServices removal;removal.revealArea=[this](const TechnoSightRequest& r){visibilityWorld_->revealSight(r);};
+        removeTechnoSight({actor.enabled32d,actor.ownerCountryFlag1a6,actor.sightActive1e4,
+            actor.lastSightCoordinates1e8,actor.lastSightRange1f4,actor.owner},first,second,explicitOnly,explicitHouse,removal);
+    }else if(slot==0x418){
+        TechnoSightServices update;update.type=[this,id]{return sightType(id);};
+        update.heightDivisor1324=[this]()->const std::int32_t&{return sightHeightDivisor_;};
+        update.veteranSight5a0=[this]()->const double&{return veteranSightMultiplier_;};
+        update.revealArea=[this](const TechnoSightRequest& r){visibilityWorld_->revealSight(r);};
+        updateTechnoSight(actor,first,second,explicitOnly,explicitHouse,update);
+    }else throw std::invalid_argument("Unknown stock sight slot");
+}
 void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
     if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
-    auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);
-    TechnoSightRemovalServices removal;removal.revealArea=[this](const TechnoSightRequest& request){visibilityWorld_->revealSight(request);};
-    removeTechnoSight({actor.flag32d,sight.ownerCountryFlag1a6,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,removal);
+    dispatchSight(id,0x41c,0,0,0,nullptr);
 }
 void BootCampWalkWorld::addSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
     if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
-    auto& actor=actors_.at(id);auto& sight=sight_.at(id);const auto owner=visibilityWorld_->house(actor.object.mission.owner);
-    TechnoSightServices update;
-    update.type=[this]{return TechnoSightType{veteranSight_,eliteSight_,sightRange_};};
-    update.heightDivisor1324=[this]() -> const std::int32_t& {return sightHeightDivisor_;};
-    update.veteranSight5a0=[this]() -> const double& {return veteranSightMultiplier_;};
-    update.revealArea=[this](const TechnoSightRequest& request){visibilityWorld_->revealSight(request);};
-    updateTechnoSight({actor.flag32d,sight.ownerCountryFlag1a6,actor.ground.position,actor.veterancy118,
-        sight.heightIncrease378,sight.active1e4,sight.lastCoordinates1e8,sight.lastRange1f4,owner},0,0,0,nullptr,update);
+    dispatchSight(id,0x418,0,0,0,nullptr);
+}
+void BootCampWalkWorld::composeHouseMapSight(bool addition,std::uint8_t skipBuildings,std::int32_t argument){
+    const auto houseId=[this](const void* p){
+        for(const auto& [id,h]:missionWorld_->houses())if(p==visibilityWorld_->house(id))return id;
+        throw std::invalid_argument("Foreign Boot Camp map-sight House");
+    };
+    const auto current=[this]()->const void*{return visibilityWorld_->house(missionWorld_->currentHouse());};
+    HouseMapRefreshWorld world{sightCount_,sightSlots_,HouseMapRefreshOwner{std::function<const void*()>(current)},visibilityWorld_->alliedVision()};
+    world.actor=[this](const void* p)->HouseMapRefreshActor{
+        const int id=sightActorId(p);
+        const auto owner=[this,id]()->const void*{
+            const int h=actors_.contains(id)?actors_.at(id).object.mission.owner:missionWorld_->structureSight(id).discovery.owner;
+            return visibilityWorld_->house(h);
+        };
+        if(actors_.contains(id)){const auto& a=actors_.at(id);const auto& s=sight_.at(id);const auto& point=a.ground.position;
+            return {a.flag76,a.object.mission.current373,HouseMapRefreshOwner{std::function<const void*()>(owner)},s.lastRange1f4,point.x,point.y,point.z};}
+        const auto a=missionWorld_->structureSight(id);const auto& point=a.position;
+        return {a.fields.flag76,a.discovery.current373,HouseMapRefreshOwner{std::function<const void*()>(owner)},a.fields.sight.lastRange1f4,point.x,point.y,point.z};
+    };
+    world.localHouse=[this,houseId,current](const void* p){const auto& h=missionWorld_->house(houseId(p));
+        return unitOwnerTypeVisible(missionWorld_->discoveryMode(),h.human134,h.control135,p==current());};
+    world.allied=[houseId,this](const void* p,const void* q){
+        (void)houseId(p);(void)houseId(q);const auto& a=*static_cast<const RevealAreaHouse*>(p);const auto& b=*static_cast<const RevealAreaHouse*>(q);
+        return unitOwnerAlliedToCurrent(true,p==q,a.countryIndex,b.countryIndex,a.allianceMask);
+    };
+    world.kind2C=[this](const void* p){return actors_.contains(sightActorId(p))?15:6;};
+    world.type80=[this](const void* p)->HouseMapRefreshType{
+        const int id=sightActorId(p);if(actors_.contains(id))return {sightType534_,sightTypeADD_};
+        const auto& t=missionWorld_->structureSightType(id);return {t.flag534,t.flagADD};
+    };
+    world.sight=[this](const void* p,int slot,int a,int b,int c,const void* h){dispatchSight(sightActorId(p),slot,std::uint32_t(a),std::uint32_t(b),std::uint32_t(c),h);};
+    world.image=[](const void*,int){throw std::invalid_argument("Boot Camp map-sight image effect is unbound");};
+    world.postSight=[this](std::array<std::int32_t,3> p,int inner,int outer,std::uint32_t disabled){visibilityWorld_->refreshPostSight({p[0],p[1],p[2]},inner,outer,disabled);};
+    refreshHouseMapSight(addition,skipBuildings,argument,world);
 }
 void BootCampWalkWorld::composeSight(int id){
     if(!player(id))throw std::invalid_argument("Boot Camp sight composition supports only the player GI");

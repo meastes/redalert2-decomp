@@ -7,6 +7,7 @@
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
 #include "platform/BootCampBuildingExpiration.hpp"
+#include "platform/BootCampSightState.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -40,6 +41,21 @@ public:
     };
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;
+    struct StructureSightState {
+        BootCampSightState sight;
+        std::uint8_t flag76=0,enabled32d=1;
+        double veterancy118=0.;
+        bool operator==(const StructureSightState&)const=default;
+    };
+    struct StructureSight {
+        const void* identity;
+        Coord& position;
+        UnitDiscoveryActor& discovery;
+        StructureSightState& fields;
+    };
+    StructureSight structureSight(int actorKey);
+    const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
+    const StructureSightState& structureSightState(int actorKey)const;
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.
     void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);
@@ -110,6 +126,8 @@ public:
     const std::map<int,UnitDiscoveryHouse>& houses()const;
     UnitDiscoveryHouse& house(int);
     const UnitDiscoveryHouse& house(int)const;
+    const int& discoveryMode()const;
+    const int& currentHouse()const;
     bool discoverInfantry(UnitDiscoveryActor&);
     bool discoverStructure(int actorKey);
     void drainDeferred();

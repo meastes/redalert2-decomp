@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Mixed production House sight scan — 2026-10-19 UTC
+
+Complete49E000/49DE00 now compose actual GI/Building sight/removal/reveal/Cell
+visibility/discovery/post-sight on the seven current production owners through
+an explicit unscheduled seam. Building coordinates/discovery/type are borrowed
+from existing stable records; warm clones remap the actual mixed registry. Live
+Owner/current-House bindings make no queries. Read
+[BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md](BOOT_CAMP_HOUSE_MAP_SIGHT_1006.md).
+
+All1,238 fresh original scan sequences match and retain every prior projection.
+Normal/sanitizer owner checks,5 CTests each,13 Python tests,15 guarded replays
+and rebuilt106-tick SDL walking pass. Original sight/image/post-sight effects in
+the scan proof remain supplied; production ownership has native checks, not a
+new original whole-chain claim. Type534/ADD/startup/registry order remain supplied;
+entered image effects refuse. Legacy arrival guards remain. No live scheduling,
+MakeAlly/action37/objective completion claim follows.
+
+Receipt: `private/boot-camp-20261018/mixed-sight-receipt-a1.json`. Fresh original
+execution0.639s/native comparison0.043s; other measured checks in private receipts.
+Build/SDL/repair/task-wall costs unavailable. First Python invocation named a
+nonexistent module; corrected focused tests pass and the failed log is preserved.
+No caching, whole inventory or closed finalizer rerun.
+
+Next unify House aliases across movement/discovery/visibility, bind grid/map/
+redraw/notification and required type/image effects, then adopt action37.
+Team/audio/scheduling/UI/ordinary SDL objective acceptance stay open. Both games
+and Objective1 remain incomplete; goal active. No workers/Windows actions/runtime
+executable-read expansion.
+
 ## Owned sight House resolution — 2026-10-19 UTC
 
 Production reveal-area now validates any owned sight House address before work,
