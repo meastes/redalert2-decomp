@@ -2,8 +2,12 @@
 
 `MissionTagObjectExpiration.hpp` recovers the complete base Object expiration
 callback for a Tag subject and composes it with the existing Tag RaiseEvent and
-Tag44 broadcast on shared owners. Tutorial units and structures inherit this
-Object callback. The composition closes the persistence1/count1 case where
+Tag44 broadcast on shared owners. Actual typed Infantry/Building callbacks inherit
+this Object prefix through additional overrides; those complete chains are not
+established by this proof.
+See [the later waypoint join](MISSION_WAYPOINT_EXPIRATION_1006.md) for the verified
+vtable targets and explicit base-Object recipient scope. The composition closes
+the persistence1/count1 case where
 RaiseEvent deliberately skips direct owner detachment: the later Object registry
 broadcast clears that owner exactly once. **Deferred queue drain and actual Tag
 destruction remain unjoined. Discovery, scheduling, action effects and objective

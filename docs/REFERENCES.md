@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint expiration](MISSION_WAYPOINT_EXPIRATION_1006.md) composes exact-base
+kernels and checks stock typed expiration vtable targets independently. Those
+overrides are inspected only; explicit base-Object fixture association remains
+supplied. No public/YR/recomp source, dependency or runtime read was added.
+
 [Waypoint Tag dispatch](MISSION_WAYPOINT_TAG_1006.md) composes independently
 inspected/executed exact-base discovery/Tag/Trigger/event/queue kernels. Packed-
 location argument follows base instructions, not public naming. No public/YR/
