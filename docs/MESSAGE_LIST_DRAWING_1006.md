@@ -33,9 +33,11 @@ outside it. Do not label this complete general5B5B30 recovery.
 
 ## Shared original evidence
 
-Canonical expectations:
-`private/boot-camp-20261018/message-pipeline-fresh-a1/expected.json`, SHA256
-`9b8cbd77b94617f429cc1b1f63f181272c9e446ebf3c2940e1461859eecee7ce`.
+Current canonical expectations after explicit receiver/extension hooks:
+`private/boot-camp-20261018/message-pipeline-refresh-a2/expected.json`, SHA256
+`8c9d763305fbb5a6f5263264c413b601af78f80d3d6e2b189ea7ee864a8fde6e`.
+Every command/projected output equals the historical fresh-a1 receipt. The
+identities are separate; see [MISSION_MESSAGE_PRESENTATION_1006.md](MISSION_MESSAGE_PRESENTATION_1006.md).
 Fresh execution has641 insertions,208 expiry updates,570 ordinary list calls,
 582 gadget traversals (including nested calls) and1,115 node draws. These reach
 879 actual message consumers/alignment/surface/text chains and1,759 actual glyph
@@ -97,7 +99,7 @@ env PYTHONHASHSEED=0 PYTHONPATH=tools:tests \
   --exe private/official-1006-probe/game.exe \
   --native build/native/message-pipeline-vectors \
   --font-file private/boot-camp-20261018/game-font-research-a1.bin \
-  --expectations private/boot-camp-20261018/message-pipeline-fresh-a1/expected.json \
+  --expectations private/boot-camp-20261018/message-pipeline-refresh-a2/expected.json \
   --report private/message-pipeline-next.json
 
 ./run.command --boot-camp-walk

@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Mission text through owned insertion/pixels — 2026-10-19 UTC
+
+Actual action11/color/found localization/x87 now joins actual insertion/lifecycle/
+ordinary drawing through the original fixed A3DC70 list. Native uses the stable
+message owner and `insertMissionMessage`: null prefix/identifier0, signed color,
+flags4046, raw signed lifetime bits and silent0. UTF-8->UTF-16 remains an explicit
+host adapter. All123 original sequences match after every action:270 action11,
+458 insertion,186 expiry,375 list,749 node/consumer and2,118 glyph calls. Read
+[MISSION_MESSAGE_PRESENTATION_1006.md](MISSION_MESSAGE_PRESENTATION_1006.md).
+Canonical `private/boot-camp-20261018/mission-message-fresh-a1/expected.json`:
+`8b545d4edbe24e46533e49690468ae4f35035b0ac8b90183463baa7d3872b883`.
+
+The shared fixture's receiver/guard hooks required a fresh242-sequence proof:
+`message-pipeline-refresh-a2/expected.json`, SHA256
+`8c9d763305fbb5a6f5263264c413b601af78f80d3d6e2b189ea7ee864a8fde6e`.
+All prior outputs are identical; earlier receipts remain unchanged. Both sets
+pass normal/sanitizer/uncached replays, zero misses. Both builds,128 normal/127
+sanitizer CTests and1,407 Python tests pass. Application and20 prior runners
+are hash-identical, retaining closed proof/SDL scopes. New fresh driver33.354s,
+prior refresh27.246s; private receipt records remaining identities/costs.
+Initial records and named services remain supplied; fill requests are traced,
+not rasterized. Local verification is not independent acceptance or visible SDL.
+
+Next adopt messages in Boot Camp mission ownership and full warm world/renderer
+previews, then required fill/line raster or explicit adapter scope and ordinary
+SDL objective text. The application still records requests only. Live sight/
+arrival and remaining effects still gate Objective1; both games remain incomplete,
+goal active. No workers, runtime-read expansion, Windows actions/transfers or downloads.
+
 ## Stable message presentation owner — 2026-10-19 UTC
 
 `OwnedMessagePresentation` now composes the recovered lifecycle/drawing kernels

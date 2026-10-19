@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) matches123
+original shared sequences through270 action11 and749 node/consumer calls, with
+actual color/found lookup/insertion and fixed global list receiver. The prior242
+proof was freshly refreshed with identical outputs; no production UI claim.
+
 [Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) adds host
 ownership/lifetime/isolation evidence with synthetic and stock font inputs,
 including partially bound refused draws and source-destruction continuation.
