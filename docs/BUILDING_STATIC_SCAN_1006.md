@@ -1,5 +1,8 @@
 # Static Building drawing traversal
 
+The later [Building request caller](BUILDING_REDRAW_REQUESTS_1006.md) now verifies
+and composes6A4100. This scan checkpoint retains its separate original proof.
+
 Complete6A9F60 now scans the existing Boot Camp Structures using their shared
 Type/Building bounds and immutable loaded SHP backing. This is the Building
 traversal called by static frame child6A4100, needed for original Building drawing

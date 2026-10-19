@@ -1367,3 +1367,9 @@ target_link_libraries(building-depth-image-vectors PRIVATE ra2_assets OpenSSL::C
 if(BUILD_TESTING)
   add_test(NAME building-depth-image-domain COMMAND building-depth-image-vectors --guards)
 endif()
+
+add_executable(building-redraw-requests-vectors tests/building_redraw_requests_vectors.cpp)
+target_link_libraries(building-redraw-requests-vectors PRIVATE ra2_render)
+if(BUILD_TESTING)
+  add_test(NAME building-redraw-requests-domain COMMAND building-redraw-requests-vectors --guards)
+endif()

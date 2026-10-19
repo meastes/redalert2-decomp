@@ -22,6 +22,7 @@
 #include "render/TacticalViewport.hpp"
 #include "render/CellRedraw.hpp"
 #include "render/BuildingFrameRedraw.hpp"
+#include "render/BuildingRedrawRequests.hpp"
 #include "render/BuildingRenderBounds.hpp"
 #include "render/FrameInvalidation.hpp"
 #include "render/Redraw.hpp"
@@ -103,6 +104,10 @@ public:
     CellRedrawView cellRedrawView()const;
     // Explicit frame dependency query; not a scheduled frame/reset operation.
     bool buildingRedrawPending(PixelRect,const BuildingFrameRegistry&)const;
+    // Explicit6A4100 producer on the existing Cell/region owners. The scan
+    // callback composes the existing Building registry; no queue clearing.
+    void requestBuildingDraws(const CellRedrawQueue&,const std::function<TerrainCellPoint(int)>&,
+        const PixelRect& first,const PixelRect& second,std::int32_t full,const StaticRedrawScan&)const;
     // Recovered6A29D0 output, including its false-result output coordinates.
     PixelPoint projectFrameCoordinates(Coord)const;
     const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,

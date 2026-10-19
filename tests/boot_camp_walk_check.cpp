@@ -2522,7 +2522,43 @@ int main(int argc,char** argv){try{
         require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
                 "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
         require(actualBuildingPixels>0&&actualDepthPixels>0,"Actual Building sprite and depth-bound body must write visible pixels, not only empty requests");
-        std::cout<<"Actual Building ordinary parent: static/visibility -> recovered image68 -> complete Techno sprite main/shadow requests on existing loaded-image/Type/frame/mission/coordinate owners, missing/competing-child refusal and warm clone PASS (final pixel child supplied; unscheduled)\n";
+        {
+            // Queue an actual GI Cell through the already recovered redraw
+            // producer, then consume requests against the existing Building
+            // registry and renderer. This is explicit and does not drain queues.
+            frame.center(warm->actor(player).ground.position);
+            (void)BootCampWalkWorldInspection::requestActualViewportCell(*warm,player,frame.cellRedrawView());
+            frame.center(warm->missionWorld().structureSight(1019675).position);
+            const auto view=frame.cellRedrawView();const PixelRect logical{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
+            for(int key:{1019675,1019676})warm->missionWorld().structureSight(key).fields.redraw75=128;
+            auto invalidation=warm->missionWorld().buildingInvalidationRegistry([&](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                return frame.buildingBounds(raw,cache,[&,key]{return warm->missionWorld().structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});});
+            frame.invalidateBuildings(logical,{},invalidation);
+            const auto queued=warm->visibilityWorld().redrawQueue();const auto regions=frame.frameDirtyRegions();
+            require(queued.countE0>0&&regions.count>0,"Actual request composition must borrow populated Cell and dirty-region queues");
+            const auto pixelsBefore=actualDepthPixels;draws.clear();frame.drawMap();int requests=0,aliases=0;
+            frame.requestBuildingDraws(warm->visibilityWorld().redrawQueue(),[&](int id){return warm->visibilityWorld().redrawCellPoint(id);},{},{},1,
+                [&](std::uint8_t force,const PixelRect& r,const PixelRect& clip){
+                    ++requests;aliases+=&r==&clip;require(force==1,"Actual Building request must force the shared scan");
+                    scanStaticBuildings(r,clip,force,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
+                });
+            require(requests>=queued.countE0+1&&aliases==1&&actualDepthPixels>pixelsBefore&&!draws.empty(),
+                "Actual request producer must reach visible depth-bound Building pixels and retain one aliased full request");
+            const auto& retained=warm->visibilityWorld().redrawQueue();
+            require(retained.countE0==queued.countE0&&retained.cells==queued.cells&&retained.dirtyD7D==queued.dirtyD7D&&
+                    frame.frameDirtyRegions().count==regions.count&&frame.frameDirtyRegions().slots.size()==regions.slots.size()&&snapshot(world)==before,
+                "Building request consumption must preserve source owners, Cell queue and dirty-region count/capacity");
+            for(std::size_t i=0;i<regions.slots.size();++i){const auto& a=regions.slots[i];const auto& b=frame.frameDirtyRegions().slots[i];
+                require(a.bounds.x==b.bounds.x&&a.bounds.y==b.bounds.y&&a.bounds.width==b.bounds.width&&a.bounds.height==b.bounds.height&&a.flag==b.flag,
+                    "Building requests must retain every dirty-region slot and unused tail");}
+            // A fresh synchronous resolver must borrow the warm clone's Cells.
+            auto requestClone=warm->clone();int cellRequests=0;
+            frame.requestBuildingDraws(requestClone->visibilityWorld().redrawQueue(),[&](int id){
+                ++cellRequests;require(requestClone->visibilityWorld().redrawCellPoint(id)==warm->visibilityWorld().redrawCellPoint(id),"Cloned request Cell values differ");
+                return requestClone->visibilityWorld().redrawCellPoint(id);},{},{},256,[](auto,const auto&,const auto&){});
+            require(cellRequests==queued.countE0,"Low-byte-zero request must still traverse the actual cloned Cell queue");
+        }
+        std::cout<<"Actual Building requests: shared Cell/dirty queues -> static/visibility/ordinary -> Techno -> selected converter/depth pixels, retained queues and warm binding PASS (startup/invocation supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Original Building redraw requests — 2026-10-19
+
+Read [BUILDING_REDRAW_REQUESTS_1006.md](BUILDING_REDRAW_REQUESTS_1006.md).
+Complete6A4100(582B/187 instructions) now borrows the actual Cell count/identities,
+Tactical origin and Renderer dirty regions, preserving live Cell count, saved
+reverse dirty count/live backing, wrapped projection/clipping and argument aliasing.
+383 original calls verify the caller with actual coordinate/projection/intersection
+children and supplied scan. The explicit actual-owner composition reaches visible
+Building depth pixels through the existing registry/visibility/ordinary/Techno/
+converter path and retains all queue slots/counts/tails; clones resolve their own
+Cells. No new representation/cache, queue drain or production frame/sight/arrival/
+Objective1 schedule. Startup/bypass/mode/camera viewport and named leaves remain
+supplied.800 Cells/128 dirty regions and existing projection domain stay bounded.
+
+Normal/sanitizer each replay3,571 original answers with zero misses;216/215 CTests,
+12 Python guards, both actual owners and SDL256ticks pass. Horizontal captures
+retain prior hashes. Generation.392s; builds68.05s/67.93s, owners9.99s/79.82s,
+SDL8.15s; concurrent costs nonadditive. Initial global-viewport pointer audit and
+copied Python guard-key mistakes remain fixture/test failures, not behavioral
+mismatches. Receipt: `private/building-redraw-requests-receipt-a1.json`.
+Local validation is not independent acceptance. Next complete entered6A45A0 under
+the original0/1/map-callback/2 protocol before runtime queue clearing. Both games
+remain incomplete; only Apple Silicon macOS tested. `./run.command --boot-camp-walk`.
+No workers, runtime-read expansion or Windows/system/Xcode/DRM action.
+
+
 ## Original sprite auxiliary depth pixels — 2026-10-19
 
 Read [SPRITE_DEPTH_PIXELS_1006.md](SPRITE_DEPTH_PIXELS_1006.md).

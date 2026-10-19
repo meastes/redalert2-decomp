@@ -116,6 +116,18 @@ CellRedrawView Renderer::cellRedrawView()const{
 bool Renderer::buildingRedrawPending(PixelRect viewport,const BuildingFrameRegistry& buildings)const{
     return buildingRedrawInFrame(viewportOrigin(),viewport,heightScale_,buildings);
 }
+void Renderer::requestBuildingDraws(const CellRedrawQueue& cells,const std::function<TerrainCellPoint(int)>& point,
+        const PixelRect& first,const PixelRect& second,std::int32_t full,const StaticRedrawScan& scan)const{
+    const auto view=cellRedrawView();
+    const PixelRect viewport{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
+    BuildingRedrawRequestServices s;
+    s.cellCount=[&]{return cells.countE0;};
+    s.cellAt=[&](int i){if(!point)throw std::invalid_argument("Building redraw Cell owner unbound");return point(cells.cells.at(std::size_t(i)));};
+    s.dirtyCount=[this]{return frameDirtyRegions_.count;};
+    s.dirtyAt=[this](int i){return frameDirtyRegions_.slots.at(std::size_t(i)).bounds;};
+    s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};s.scan6a9f60=scan;
+    requestBuildingRedraw(tacticalViewport_.originX,tacticalViewport_.originY,viewport,first,second,full,s);
+}
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{
     return buildingRenderBounds(cache,{[raw]{return buildingRenderCoordinates(raw);},
