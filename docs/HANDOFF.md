@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Overlay demand loading and actual bridge owner — 2026-10-19 UTC
+
+Complete5DD150/5D7BD0 now preserve cache/zero-demand decisions, theater precedence,
+NewTheater names, failed retry, image-before-owned stores and file cleanup order.
+They compose below overlay/Cell colors/resident/terrain/projection. Explicit
+PreparedTerrainMap demand query reads actual LOBRDG10.TEM on type83's canonical
+owner and retains cache identity. Corrected the supplied art association to use
+resolved Image names (TIB2_01 -> TIB01) for Theater/NewTheater. Complete base parent
+is inspection only. Read [OVERLAY_IMAGE_1006.md](OVERLAY_IMAGE_1006.md).
+
+All280 standalone/398 composed sequences pass (728 loader roots/248 loads;
+80 nested loads/160 image stores). Normal/sanitizer/uncached-inspection replays
+report280/398 hits and zero misses. Earlier366 standalone/398 joined overlay
+answers remain unchanged in both rebuilt profiles. Seventeen Python checks and
+ten CTests/profile pass. Actual Day1 normal/sanitizer checks pass in3.793/40.374s.
+Fresh original/native.086/.019s and4.730/.046s; normal replay.185/.322s. Costs/
+unavailable measurements: `private/boot-camp-20261020/overlay-image-receipt-a2.json`.
+App rebuilt; prior SDL receipts retain their historical hashes, no new GUI scope.
+
+Next recover/bind nonlazy overlay theater/NewTheater image startup and entered
+animation owners, then recovered resource classification on actual Cells/types.
+Do not treat host file binding as original startup/IO proof. Then630A00 aliased
+startup/native storage/first-DSurface before production House/coverage/actor/SDL.
+Neither-flag demand filenames refuse (uninitialized original stack); nonlazy
+startup, primary variants/default0/brightness remain explicit boundaries. Live
+arrival/sight, ordinary Objective1, base RA2 and YR remain incomplete. Goal active;
+no workers, Windows actions, transfers, downloads, system changes or runtime-read
+expansion.
+
 ## Overlay header colors and retained TMP owners — 2026-10-19 UTC
 
 Complete5DD000 now joins471760/4712C0/631250/630B70 on existing borrowed owners,

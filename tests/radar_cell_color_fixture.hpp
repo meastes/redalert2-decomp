@@ -2,6 +2,7 @@
 #pragma once
 #include "render/CellRadarColor.hpp"
 #include "render/OverlayRadarColor.hpp"
+#include "assets/OverlayImage.hpp"
 #include "sim/CellResidentSearch.hpp"
 #include <iostream>
 #include <sstream>
@@ -13,12 +14,13 @@ struct CellColorProfile {
  }
 };
 struct CellColorFixture {
- CellColorProfile p;bool recoveredOverlay=false;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
+ CellColorProfile p;bool recoveredOverlay=false,recoveredDemand=false;ra2::OverlayTypeInputs demandType;std::optional<ra2::Data> demandImage;std::uint8_t demandOwned=0;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
  ra2::TileVariantCache cache;ra2::TileVariantTables tables;
  CellColorFixture(CellColorProfile profile,int value):p(profile),seed(value),types(8){
   cache.initialized=1;cache.large.fill(p.raw);tables.small.fill(p.raw);
   ra2::Bytes bytes(104,0);bytes[6]=std::uint8_t(p.frames);bytes[7]=std::uint8_t(p.frames>>8);
   for(int i=0;i<4;++i)for(int k=0;k<3;++k)bytes[20+i*24+k]=std::uint8_t(seed+i*23+k*19);animation=ra2::Data(std::move(bytes));
+  demandType.imageName="LOBRDG10";demandType.theater=1;demandType.demandLoad=1;demandType.image=p.lazy?0u:1u;if(!p.lazy)demandImage=animation;
   for(int i=0;i<8;++i){types[i].next=i+1;types[i].variants=p.variants;types[i].lazy=std::uint8_t(p.lazy);if(!p.lazy)types[i].image=makeImage(i);}
  }
  ra2::Data makeImage(int id){
@@ -46,8 +48,11 @@ struct CellColorFixture {
   services.overlayAlternate26C=[&](int)->const ra2::Data*{return p.mode&2?&animation:nullptr;};
   services.overlay5DD000=[&](int id,std::uint32_t data){std::cout<<"O "<<id<<' '<<data<<' ';
    if(recoveredOverlay){
-    ra2::OverlayTypeInputs type;type.index=id;type.cellAnim=(p.mode&2)?17u:0u;
-    ra2::OverlayRadarColorServices image;image.primaryImage=[&]()->const ra2::Data*{return p.lazy?nullptr:&animation;};image.animationImage=[&](auto handle)->const ra2::Data*{if(handle!=17)throw std::invalid_argument("Overlay animation owner");return &animation;};
+    ra2::OverlayTypeInputs suppliedType;auto& type=recoveredDemand?demandType:suppliedType;type.index=id;type.cellAnim=(p.mode&2)?17u:0u;
+    ra2::OverlayRadarColorServices image;image.primaryImage=[&]()->const ra2::Data*{if(recoveredDemand){
+     int theater=0;ra2::OverlayImageServices file;file.load=[&](const auto& filename){if(filename!="LOBRDG10.TEM")throw std::invalid_argument("Demand filename");std::cout<<"G 1 G 2 ";return ra2::OverlayImageResult{2,animation};};file.finish=[] {std::cout<<"G 3 G 4 ";};file.store=[](auto off,auto n,auto v){std::cout<<"X "<<off<<' '<<n<<' '<<v<<' ';};
+     (void)ra2::ensureOverlayImage(demandType,demandImage,demandOwned,theater,file);return demandImage?&*demandImage:nullptr;
+    }return p.lazy?nullptr:&animation;};image.animationImage=[&](auto handle)->const ra2::Data*{if(handle!=17)throw std::invalid_argument("Overlay animation owner");return &animation;};
     ra2::RadarRGB color{};ra2::overlayRadarColor(type,data,color,image);return color;
    }
    return ra2::RadarRGB{std::uint8_t(seed+id*13+data*29),std::uint8_t(seed+id*13+data*29+7),std::uint8_t(seed+id*13+data*29+14)};};

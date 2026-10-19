@@ -99,7 +99,7 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     landServices.readSpeed=[&](unsigned i,LandSpeed s,double fallback){return rules.number(landSections[i],landSpeedKeys[unsigned(s)],fallback);};
     landServices.readBuildable=[&](unsigned i,std::uint8_t fallback){return rules.boolean(landSections[i],"Buildable",fallback);};
     loadLandCharacteristics(land,landServices);
-    const auto rows=declaredList(rules,rulesText,"OverlayTypes");overlayInputs.resize(rows.size());
+    const auto rows=declaredList(rules,rulesText,"OverlayTypes");overlayInputs.resize(rows.size());overlayImages.resize(rows.size());overlayImageOwned.resize(rows.size());
     OverlayTypeRegistry registry;registry.slots.resize(rows.size());OverlayConstructionServices construction;
     construction.base=[](auto& t,std::string_view name){t.id=name;t.imageName=name;};
     for(std::size_t i=0;i<rows.size();++i){
@@ -107,7 +107,7 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
         if(!source.section(name).empty())throw std::runtime_error("Map overlay type overrides require further association");
         auto& t=overlayInputs[i];constructOverlayType(t,name,registry,construction);
         OverlayIniServices read;
-        read.base=[&](auto& v){v.crushable=rules.boolean(v.id,"Crushable");v.theater=art.boolean(v.id,"Theater");v.imageName=rules.get(v.id,"Image",v.id);return true;};
+        read.base=[&](auto& v){v.crushable=rules.boolean(v.id,"Crushable");v.imageName=rules.get(v.id,"Image",v.id);v.theater=art.boolean(v.imageName,"Theater");v.newTheater=art.boolean(v.imageName,"NewTheater");return true;};
         read.integer=[&](bool a,std::string_view name,std::string_view key,int fallback){
             if(key=="Land"){const auto value=rules.get(std::string(name),"Land");return value.empty()?fallback:landValue(value);}
             return (a?art:rules).integer(std::string(name),std::string(key),fallback);
@@ -164,6 +164,13 @@ PreparedTerrainMap::PreparedTerrainMap(const AssetStore& store,const Ini& source
     lightingLevels.resize(cells.size());
     MapFinalizationServices services;services.initializeLighting=[&](int id){lightingLevels[std::size_t(id)]=cells[std::size_t(id)].attributes.input.level;}; // Renderer owns light/converter records.
     finalizeResidentMap(input,cells,initialFallback,buffer4,buffer10,services);
+}
+OverlayImageResult PreparedTerrainMap::demandOverlayImage(const AssetStore& store,int id,int requestedTheater){
+    if(id<0||std::size_t(id)>=overlayInputs.size())throw std::invalid_argument("Overlay image type outside registry");
+    OverlayImageServices services;
+    services.load=[&](const std::string& filename){auto data=store.find(filename);return OverlayImageResult{data?std::uint32_t(id+1):0u,std::move(data)};};
+    services.finish=[]{}; // Host immutable Data/RAII replaces temporary original file objects.
+    return ensureOverlayImage(overlayInputs[std::size_t(id)],overlayImages[std::size_t(id)],overlayImageOwned[std::size_t(id)],requestedTheater,services);
 }
 UnitMapSeed PreparedTerrainMap::unitSeed()const{return {cells,slots,initialFallback,initialFloor,membershipResident,buffer4,buffer10,width,height,levelHeight};}
 const MapCellAttributes* PreparedTerrainMap::find(int x,int y) const{

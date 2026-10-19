@@ -388,6 +388,17 @@ int main(int argc,char** argv){try{
             }else require(!type.image&&!type.prepared,"Unreferenced primary files must remain absent");
         }
         require(residentImages>1&&p.overlayInputs.size()==p.overlays.size(),"Stock map source ownership incomplete");
+        require(p.overlayInputs.at(127).imageName=="TIB01"&&p.overlayInputs.at(127).theater&&p.overlayInputs.at(83).demandLoad&&p.overlayInputs.at(83).theater,
+            "Theater fields must use the resolved art image name");
+        require(!p.overlayImages.at(83)&&!p.overlayInputs.at(83).image,"Demand image must begin unbound");
+        const auto bridgeImage=p.demandOverlayImage(assets.store,83,0);const auto bridgeFile=assets.store.require("LOBRDG10.TEM");
+        require(bridgeImage.handle==84&&bridgeImage.data&&bridgeImage.data->storage==p.overlayImages.at(83)->storage&&p.overlayImageOwned.at(83)==1,
+            "Actual bridge demand image must use its canonical overlay owner");
+        require(bridgeImage.data->size==bridgeFile.size&&std::equal(bridgeFile.ptr(),bridgeFile.ptr()+bridgeFile.size,bridgeImage.data->ptr()),
+            "Demand image differs from user-supplied bridge file");
+        const auto again=p.demandOverlayImage(assets.store,83,2);require(again.data&&again.data->storage==bridgeImage.data->storage&&again.handle==bridgeImage.handle,
+            "Resident image query must retain its cached identity even when supplied theater changes");
+        require(!p.demandOverlayImage(assets.store,168,0).data&&!p.overlayImages.at(168),"Nonlazy startup remains unbound");
         for(std::size_t i=0;i<p.overlays.size();++i)require(p.overlayInputs[i].index==int(i)&&p.overlayInputs[i].tiberium==p.overlays[i].tiberium,
             "Retained overlay registry must preserve actual type/index association");
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
