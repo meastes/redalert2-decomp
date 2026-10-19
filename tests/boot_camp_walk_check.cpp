@@ -2039,6 +2039,44 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual Building invalidation: shared cache/flags, missing Type refusal, camera/position misses, queue containment/retention and warm source destruction PASS (Type bounds/startup supplied; unscheduled)\n";
     }
     {
+        const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        // Supplied stock Temperate image associations, not recovered theater/
+        // demand loading. Metadata is compared with actual original routines by
+        // compare_building_type_bounds.py using building-type-assets output.
+        std::array<ShpImage,2> images{readShp(assets.store.require("ctarmy04.shp")),readShp(assets.store.require("ctarmy01.shp"))};
+        std::array<int,2> imageCalls{};bool supplyImages=true;
+        auto bind=[&](BootCampWalkWorld& owner){auto* mission=&owner.missionWorld();
+            return mission->buildingInvalidationRegistry([&,mission](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                const int index=key==1019675?0:key==1019676?1:-1;require(index>=0,"Foreign actual Type image identity");
+                return frame.buildingBounds(raw,cache,[&,mission,key,index]{
+                    BuildingTypeBoundsServices services;
+                    if(supplyImages){services.primary9c=[&,index]{++imageCalls[index];return shpBoundsView(images[index]);};services.secondaryC0=[]{return ShpBoundsView{};};}
+                    return mission->structureTypeImageBounds(key,services);
+                });
+            });};
+        auto first=trial->missionWorld().structureSight(1019675),second=trial->missionWorld().structureSight(1019676);
+        frame.center(first.position);first.fields.redraw75=1;second.fields.redraw75=128;
+        frame.invalidateBuildings({0,0,683,480},{},bind(*trial));
+        require(!first.fields.redraw75&&!second.fields.redraw75&&imageCalls==std::array<int,2>{1,1}&&frame.frameDirtyRegions().count>0,
+                "Actual original-image Type bounds must compose into existing cache/dirty owners");
+        const auto typeFirst=trial->missionWorld().structureSightType(1019675).imageBounds.bounds11ec;
+        const auto typeSecond=trial->missionWorld().structureSightType(1019676).imageBounds.bounds11ec;
+        require(typeFirst.width>0&&typeFirst.height>0&&typeSecond.width>0&&typeSecond.height>0&&typeFirst.width!=typeSecond.width&&
+                first.fields.renderBounds.bounds50c.width==typeFirst.width&&second.fields.renderBounds.bounds50c.width==typeSecond.width,
+                "Independent actual Type caches must retain the corresponding original image geometry");
+        auto warm=trial->clone();trial.reset();supplyImages=false;frame.camera.x+=10;
+        warm->missionWorld().structureSight(1019675).fields.redraw75=255;
+        warm->missionWorld().structureSight(1019676).fields.redraw75=255;
+        frame.invalidateBuildings({0,0,683,480},{},bind(*warm));
+        require(!warm->missionWorld().structureSightState(1019675).redraw75&&!warm->missionWorld().structureSightState(1019676).redraw75&&
+                imageCalls==std::array<int,2>{1,1}&&warm->missionWorld().structureSightType(1019675).imageBounds.bounds11ec.width==typeFirst.width,
+                "Warm actual Type caches must survive source destruction and body-cache misses without image getters");
+        require(snapshot(world)==before&&world.missionWorld().structureSightType(1019675).imageBounds.bounds11ec.width==0&&
+                world.missionWorld().structureSightType(1019676).imageBounds.bounds11ec.width==0,
+                "Original-image bounds integration must retain source Type/mission owners");
+        std::cout<<"Actual Building Type bounds: original SHP metadata -> independent Type/body caches -> persistent dirty queue, warm clone/source destruction PASS (image loading/startup supplied; unscheduled)\n";
+    }
+    {
         const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");

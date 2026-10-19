@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Building Type bounds](BUILDING_TYPE_BOUNDS_1006.md) recovers complete45E290
+and frame/release children using signed SHP metadata and shared union arithmetic.
+369 original cases include both Objective1 images. Existing Type/Building caches
+and Renderer dirty queue compose explicitly; image loading/startup remain supplied
+and frame/sight/objective scheduling remains off.
+
 [Building invalidation](BUILDING_FRAME_INVALIDATION_1006.md) joins complete
 6AA090/450DD0/6A29D0 and existing dirty-region kernels.525 original cases verify
 cache/projection/registry/queue ordering. Existing Structure owners hold caches;
