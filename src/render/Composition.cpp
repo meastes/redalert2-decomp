@@ -15,7 +15,9 @@ int heightPixels(double scale,int height) {
     OriginalRounding rounding;return int((height*scale+(height>=728?1:0))+0.5);
 }
 PixelPoint worldPixels(double scale,Coord location) {
-    if(std::abs(std::int64_t(location.x))>1048576||std::abs(std::int64_t(location.y))>1048576)throw std::invalid_argument("World projection outside bounded profile");
+    // All signed16 Cell centers fit here, including their half-Cell addition.
+    // At this bound both original32-bit horizontal products/sums remain exact.
+    if(std::abs(std::int64_t(location.x))>8388608||std::abs(std::int64_t(location.y))>8388608)throw std::invalid_argument("World projection outside bounded profile");
     return {(location.x*30-location.y*30)/256,(location.x*15+location.y*15)/256-heightPixels(scale,location.z)};
 }
 int flatUnitDepthAdjust(double scale,int height){return -heightPixels(scale,height)-1;}

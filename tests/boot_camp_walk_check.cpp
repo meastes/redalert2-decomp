@@ -2585,6 +2585,41 @@ int main(int argc,char** argv){try{
             frame.requestBuildingDraws(warm->visibilityWorld().redrawQueue(),[&](int id){return warm->visibilityWorld().redrawCellPoint(id);},{},{},0,
                 [&](std::uint8_t force,const PixelRect& r,const PixelRect& c){scanStaticBuildings(r,c,force,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));});
             require(actualDepthPixels>writesBefore,"Prepared shared region owner must feed the existing visible Building draw chain");
+            // Explicit original6A3EF0 consumes these same retained queues. Only
+            // alpha4110B0 is bound to pixels; other draw children record requests.
+            // Building invalidation correctly produced flag0. Supply one flag1
+            // request through the recovered registration kernel on this owner;
+            // its ordinary frame/camera producer remains outside this proof.
+            frame.registerFrameDirtyRegion({2,3,8,4},1);
+            const auto retainedRegions=frame.frameDirtyRegions();
+            const auto retainedColors=std::vector<std::uint16_t>(frame.frameColorPlane().begin(),frame.frameColorPlane().end());
+            const auto retainedDepth=std::vector<std::uint16_t>(frame.frameDepthPlane().begin(),frame.frameDepthPlane().end());
+            int terrainRequests=0,animationRequests=0,rectangleRequests=0;std::size_t alphaStores=0;
+            int flagged=0;for(int i=0;i<retainedRegions.count;++i)flagged+=bool(retainedRegions.slots.at(std::size_t(i)).flag);
+            require(flagged>0,"Actual prepared dirty queue must contain a flagged alpha region");
+            const auto alphaTrace=[&](auto at,auto n,auto value){++alphaStores;
+                require(n==2||n==4,"Alpha refresh must use word/dword stores");
+                require(value==(n==2?127u:0x007f007fu),"Alpha refresh must retain the original sentinel");
+                require(std::uint64_t(at)+n<=frame.frameAlphaPlane().size()*2,"Alpha store must use retained backing");};
+            const auto terrainDraw=[&](int id,PixelPoint,const PixelRect& r){++terrainRequests;
+                (void)warm->visibilityWorld().redrawCellPoint(id);require(&r==&logical,"Terrain caller clip identity differs");};
+            const auto animation=[&](PixelPoint,const PixelRect& r){++animationRequests;require(&r==&logical,"Animation caller clip identity differs");};
+            frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,256,[]{return true;},terrainDraw,animation,
+                [&](const PixelRect&){++rectangleRequests;},alphaTrace);
+            require(terrainRequests==queued.countE0&&animationRequests==queued.countE0&&rectangleRequests==flagged&&alphaStores>0,
+                "Actual terrain caller must visit Cells then flagged regions and write its existing alpha plane");
+            terrainRequests=animationRequests=rectangleRequests=0;alphaStores=0;
+            frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,1,[]{return true;},terrainDraw,animation,
+                [&](const PixelRect&){++rectangleRequests;},alphaTrace);
+            require(!terrainRequests&&!animationRequests&&rectangleRequests==flagged+1&&alphaStores>0,
+                "Full terrain redraw must still refresh flagged dirty regions after its viewport request");
+            require(frame.frameDirtyRegions().count==retainedRegions.count&&frame.frameDirtyRegions().slots.size()==retainedRegions.slots.size()&&
+                std::equal(retainedColors.begin(),retainedColors.end(),frame.frameColorPlane().begin())&&
+                std::equal(retainedDepth.begin(),retainedDepth.end(),frame.frameDepthPlane().begin())&&frame.terrainAlphaLock()==0,
+                "Explicit terrain requests must retain colors/depth, dirty owners and actual alpha lock");
+            for(std::size_t i=0;i<retainedRegions.slots.size();++i){const auto& a=retainedRegions.slots[i];const auto& b=frame.frameDirtyRegions().slots[i];
+                require(a.bounds.x==b.bounds.x&&a.bounds.y==b.bounds.y&&a.bounds.width==b.bounds.width&&a.bounds.height==b.bounds.height&&a.flag==b.flag,
+                    "Terrain caller must preserve every actual dirty slot and capacity tail");}
             const auto tail=frame.frameDirtyRegions().slots.back();
             frame.prepareFrameRegions(warm->visibilityWorld().redrawQueue(),center,0,logical.width+65536,0,logical,[]{return false;},{});
             const auto last=frame.frameDirtyRegions().slots.back();
@@ -2638,6 +2673,9 @@ int main(int argc,char** argv){try{
         cellFrame.refreshFrameDepth({0,0,2,1},[&](auto p,auto,auto){if(!refreshed)refreshed=p;});
         require(refreshed==offset&&cellFrame.frameDepthLockLevel()==0&&cellFrame.terrainAlphaLock()==0&&
             std::equal(colors.begin(),colors.end(),cellFrame.frameColorPlane().begin()),"Existing refresh must use the same live depth offset and leave color/locks intact");
+        std::optional<std::uint32_t> alphaRefreshed;
+        cellFrame.refreshFrameAlpha({0,0,2,1},[&](auto at,auto,auto){if(!alphaRefreshed)alphaRefreshed=at;});
+        require(alphaRefreshed==offset&&cellFrame.terrainAlphaLock()==0,"Alpha refresh must consume the same retained nonzero scroll offset");
         auto clone=scoped->clone();require(clone->visibilityWorld().redrawCellLevel(id)==scoped->visibilityWorld().redrawCellLevel(id),"Clone terrain must bind its own Cell level");
         bool foreign=false;try{cellFrame.refreshCellTerrainDepth(INT32_MAX,{},0,{},clip);}catch(const std::invalid_argument&){foreign=true;}
         bool wrong=false;try{cellFrame.refreshCellTerrainDepth(id,{0,0},0,{},clip);}catch(const std::invalid_argument&){wrong=true;}

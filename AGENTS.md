@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/FRAME_TERRAIN_REQUESTS_1006.md`. Complete6A3EF0 now borrows actual
+  Cell/dirty owners; complete4110B0 writes the retained alpha plane/offset/lock.
+  Preserve full-redraw dirty traversal, live forward count, saved/late backing,
+  flag after intersection, forwarded empty results and noncommutative wrapped
+  clip operand order.507 caller and607 alpha original sequences pass separately;
+  the actual native seam composes both. Height/startup and terrain475520/
+  animation41F1C0/rectangle6A7820 children retain their explicit supplied scope.
+  Complete entered6A45A0 and other drawing consumers remain open; no production
+  frame/sight/arrival/Objective1 wiring, queue reset, surface swap or runtime-read
+  expansion follows from this checkpoint. No workers.
+
 - Read `docs/FRAME_PLANES_1006.md`. Complete775D60/410C50 scrolling and
   776160/411050 clearing use one kernel over actual Renderer planes/locks.
   1,804 original roots compare26,215 pixel and6,869 offset/base stores. Preserve

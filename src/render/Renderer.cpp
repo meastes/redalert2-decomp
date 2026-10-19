@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
 #include "render/FrameRegionPreparation.hpp"
+#include "render/FrameTerrainRequests.hpp"
 #include "render/FrameDepthRefresh.hpp"
 #include "render/TerrainDepthPass.hpp"
 #include "render/FramePlane.hpp"
@@ -132,6 +133,30 @@ void Renderer::requestBuildingDraws(const CellRedrawQueue& cells,const std::func
     s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};s.scan6a9f60=scan;
     requestBuildingRedraw(tacticalViewport_.originX,tacticalViewport_.originY,viewport,first,second,full,s);
 }
+void Renderer::requestTerrainDraws(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
+        const PixelRect& first,const PixelRect& second,const PixelRect& clip,std::int32_t full,
+        const std::function<bool()>& present,const std::function<void(int,PixelPoint,const PixelRect&)>& terrain,
+        const std::function<void(PixelPoint,const PixelRect&)>& animation,
+        const std::function<void(const PixelRect&)>& rectangle,const FillStoreTrace& stores){
+    const auto view=cellRedrawView();const PixelRect viewport{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
+    FrameTerrainServices s;s.cellCount=[&]{return cells.countE0;};
+    s.cellAt=[&](int i){return cells.cells.at(std::size_t(i));};s.center475d60=center;
+    s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};
+    s.dirtyCount=[this]{return frameDirtyRegions_.count;};
+    s.dirtyBacking=[this]{return std::span<DirtyRegion>(frameDirtyRegions_.slots);};
+    s.terrainPresent=present;s.terrain475520=terrain;s.animation41f1c0=animation;s.rectangle6a7820=rectangle;
+    s.alpha4110b0=[&](const PixelRect& r){refreshFrameAlpha(r,stores);};
+    requestFrameTerrain(tacticalViewport_.originX,tacticalViewport_.originY,viewport,first,second,clip,full,s);
+}
+void Renderer::refreshFrameAlpha(PixelRect r,const FillStoreTrace& stores){
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=alpha_.size()||alpha_.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Frame alpha plane not prepared");
+    const std::uint32_t begin=0,end=std::uint32_t(alpha_.size()*2),extent=end,buffer=0;const std::int32_t bpp=2;
+    const auto surface=[&]{return SurfacePixelView{renderWidth_,terrainAlphaLock_,bpp,buffer,{},alpha_,true};};
+    FrameDepthServices s;s.lock5c=[&](int x,int y){return lockSurfacePixels(surface(),x,y);};
+    s.unlock60=[&]{unlockSurfacePixels(surface());};
+    ra2::refreshFrameAlpha({frameAlphaOffset_,begin,end,extent,renderWidth_,{{},alpha_}},r,s,stores);
+}
 void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
         std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
         const std::function<void(const PixelRect&)>& depth,const std::function<bool()>& present,
@@ -231,11 +256,12 @@ PixelPoint Renderer::projectFrameCoordinates(Coord p)const{
         {[this]{return viewportOrigin();},{}});return out;
 }
 void Renderer::invalidateBuildings(PixelRect requested,const PixelPoint& screenOffset,const FrameInvalidationRegistry& objects){
-    invalidateFrameBuildings(requested,screenOffset,objects,[this](PixelRect bounds,std::uint8_t flag){
-        registerDirtyRegion(frameDirtyRegions_,{bounds,flag},[](DirtyRegionQueue& queue,int capacity){
-            try{queue.slots.resize(std::size_t(capacity));return true;}
-            catch(const std::bad_alloc&){return false;}
-        });
+    invalidateFrameBuildings(requested,screenOffset,objects,[this](PixelRect bounds,std::uint8_t flag){registerFrameDirtyRegion(bounds,flag);});
+}
+void Renderer::registerFrameDirtyRegion(PixelRect bounds,std::uint8_t flag){
+    registerDirtyRegion(frameDirtyRegions_,{bounds,flag},[](DirtyRegionQueue& queue,int capacity){
+        try{queue.slots.resize(std::size_t(capacity));return true;}
+        catch(const std::bad_alloc&){return false;}
     });
 }
 Point Renderer::project(double x,double y,double z) const {
