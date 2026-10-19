@@ -3,6 +3,7 @@
 #include "platform/BootCampWalkWorld.hpp"
 #include "render/OwnedMessagePresentation.hpp"
 #include "render/MessageFrame.hpp"
+#include "render/GiSpriteDirection.hpp"
 #include <fstream>
 #include "assets/MissionDefinition.hpp"
 #include "assets/StringTable.hpp"
@@ -24,10 +25,12 @@ struct PreviewSprite {std::size_t actor;ShpImage image;Palette palette;int ready
 // frame orientation/phase, depth, palette and shadows are not recovered drawing.
 void sprite(Renderer& view,const PreviewSprite& sp,const MissionActorDefinition& actor,const GameAssets& assets,const BootCampWalkWorld* world=nullptr) {
     const auto* cell=assets.cell(actor.x,actor.y);if(!cell)throw std::invalid_argument("Mission infantry outside map");
-    Coord position{actor.x*256+128,actor.y*256+128,cell->z*104};int index=sp.ready;
+    Coord position{actor.x*256+128,actor.y*256+128,cell->z*104};
+    auto facing=giSpriteDirection(std::uint16_t(std::uint32_t(actor.facing)<<8));
+    int index=sp.ready+int(facing)*sp.readyStride;
     if(world){const auto& a=world->actor(int(sp.actor));position=a.ground.position;
-        const int facing=((unsigned(a.body.current(world->tick()))+4096u)>>13)&7u;
-        index+=facing*sp.readyStride;
+        facing=giSpriteDirection(a.body.current(world->tick()));
+        index=sp.ready+int(facing)*sp.readyStride;
         if(a.walk.reallyMoving36&&a.walk.head!=Coord{})index=sp.walkStart+facing*sp.walkStride+(world->tick()/2)%sp.walkCount;
     }
     const auto at=view.project(position.x/256.,position.y/256.,position.z/104.);const auto& image=sp.image;const auto& frame=image.frames.at(std::size_t(index));
@@ -94,6 +97,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
     bool running=true,paused=false;auto lastStep=SDL_GetTicks();int smokeStage=0,frames=0,player=-1,pausedTick=0;Coord start{},pausedAt{},savedDestination{},arrival{},stopped{};
     std::unique_ptr<BootCampWalkWorld> diagnosticMessageWorld;
     bool diagnosticMessagePresented=false;MessageFrameResult diagnosticFrame;
+    bool eastFacingDrawn=false,westFacingDrawn=false;
     std::array<int,24> savedQueue{};int previewSourceTick=-1,previewProcessCalls=-1,previewDiscoveryCalls=-1;
     for(const auto& sp:sprites)if(lower(mission.actors[sp.actor].house)==lower(mission.player)){player=int(sp.actor);break;}
     if(!smokeOutput.empty()){
@@ -169,7 +173,22 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                 pushMouse(SDL_BUTTON_LEFT,{20,500});smokeStage=9;
             }else if(smokeStage==9){
                 if(selected!=-1)throw std::runtime_error("SDL blank selection retained GI");
-                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"owned_message_preview_isolation\": true,\n  \"visible_objective_text\": false,\n  \"objectives_enabled\": false\n}\n";
+                pushMouse(SDL_BUTTON_LEFT,project(std::size_t(player)));smokeStage=10;
+            }else if(smokeStage==10&&selected==player){
+                clickCell(start.x/256+2,start.y/256-2);smokeStage=11;
+            }else if(smokeStage==11&&!world->actor(player).walk.moving34){
+                const auto p=position(std::size_t(player));
+                if(p.x/256!=start.x/256+2||p.y/256!=start.y/256-2||!eastFacingDrawn)
+                    throw std::runtime_error("SDL horizontal rightward movement/drawing missing");
+                clickCell(start.x/256,start.y/256);smokeStage=12;
+            }else if(smokeStage==12&&!world->actor(player).walk.moving34){
+                const auto p=position(std::size_t(player));
+                if(p.x/256!=start.x/256||p.y/256!=start.y/256||!westFacingDrawn)
+                    throw std::runtime_error("SDL horizontal leftward movement/drawing missing");
+                pushMouse(SDL_BUTTON_LEFT,{20,500});smokeStage=13;
+            }else if(smokeStage==13){
+                if(selected!=-1)throw std::runtime_error("SDL final deselection retained GI");
+                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"horizontal_right_frame6_and_left_frame2_drawn\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"owned_message_preview_isolation\": true,\n  \"visible_objective_text\": false,\n  \"objectives_enabled\": false\n}\n";
                 receipt.close();
                 // Keep the baseline receipt's visible_objective_text:false as
                 // its LIVE-gameplay scope; this separate receipt names exactly
@@ -228,6 +247,11 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
         if(world&&!paused&&(!smokeOutput.empty()||SDL_GetTicks()-lastStep>=67)){world->step();lastStep=SDL_GetTicks();}
         messageMilliseconds=std::uint32_t(SDL_GetTicks());
         const auto messageFrame=draw(diagnosticMessageWorld?&diagnosticMessageWorld->missionWorld().messages():nullptr);
+        if(!smokeOutput.empty()&&(smokeStage==11||smokeStage==12)&&world->actor(player).walk.reallyMoving36){
+            const auto direction=giSpriteDirection(world->actor(player).body.current(world->tick()));
+            if(smokeStage==11&&direction==6&&!eastFacingDrawn){view.writePpm((smokeOutput/"walking-right.ppm").string());eastFacingDrawn=true;}
+            if(smokeStage==12&&direction==2&&!westFacingDrawn){view.writePpm((smokeOutput/"walking-left.ppm").string());westFacingDrawn=true;}
+        }
         if(diagnosticMessageWorld){diagnosticFrame=messageFrame;view.writePpm((smokeOutput/"diagnostic-objective.ppm").string());}
         check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),view.width*4));check(SDL_RenderTexture(target.get(),texture.get(),nullptr,nullptr));
         // Building/UI stand-ins are not actors, discovery producers or actions.

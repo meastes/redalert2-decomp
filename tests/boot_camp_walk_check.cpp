@@ -6,6 +6,7 @@
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
 #include "render/MessageFrame.hpp"
+#include "render/GiSpriteDirection.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include <type_traits>
@@ -1031,6 +1032,11 @@ int main(int argc,char** argv){try{
         const auto before=snapshot(trial);require(!trial.move(player,57,89,status),"Moving retarget must refuse");
         require(snapshot(trial)==before,"Moving retarget changed live state");
         finish(trial,player);const auto p=trial.actor(player).ground.position;
+        // Independent image observation: GI Ready/Walk directions are screen
+        // N,NW,W,SW,S,SE,E,NE. Real route1 moves right; route5 moves left.
+        constexpr std::array<unsigned,8> spriteDirections{7,6,5,4,3,2,1,0};
+        require(giSpriteDirection(trial.actor(player).body.current(trial.tick()))==spriteDirections[std::size_t(d)],
+                "Actual GI movement must select the sprite facing along its screen direction");
         require(p.x/256==57+dx*2&&p.y/256==89+dy*2,"Accepted route must arrive in selected Cell");
         require(trial.actor(player).ground.marked74&&trial.actor(player).object.next==-1,"Arrived GI must remain in map membership");
         require(trial.residentHead({57,89})!=player&&

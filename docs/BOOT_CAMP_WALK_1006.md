@@ -8,6 +8,12 @@ records retain independent state and placement. **Discovery, mission actions and
 objective transitions are not enabled.** This removes the movement integration
 blocker for the first lesson; it does not complete that lesson.
 
+GI facing correction: [GI_SPRITE_FACING.md](GI_SPRITE_FACING.md) fixes the
+map-facing to screen-sprite direction mismatch, including horizontal travel.
+Ready/Walk now use the observed GI image ordering; phase and original drawing
+remain supplied. The actual-map eight-direction checks and expanded horizontal
+SDL regression pass.
+
 ## Ownership and supplied boundaries
 
 `BootCampWalkWorld` is an SDL-free scenario association in `ra2_scenarios`.

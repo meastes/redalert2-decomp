@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## GI horizontal backward-walking fix — 2026-10-19 UTC
+
+Corrected BootCampPreview Ready/Walk direction mapping: observed GI frames use
+screen N,NW,W,SW,S,SE,E,NE; simulation facing starts at map north/screen NE and
+increases clockwise. Both live and static preview now translate with7-sector.
+No recovered simulation/facing/movement arithmetic changed. Quantization/phase/
+palette/layering remain supplied. Read [GI_SPRITE_FACING.md](GI_SPRITE_FACING.md).
+
+Normal/sanitizer actual-map checks pass all eight journeys with sprite-facing
+assertions. Extended actual SDL smoke passes256 ticks, including horizontal
+rightward sprite6 and leftward sprite2 draws; both captured frames inspected.
+Private evidence: `private/boot-camp-20261019-facing/`. A first sandboxed launch
+failed before display initialization; display-authorized SDL runA2 passes. No
+original rendering/whole-frame fidelity or new mission progress claim follows.
+
+The resource/radar binding work was interrupted by this user-reported bug and
+is intentionally preserved uncommitted: MapOverlay shared type classifier,
+OverlayMapResources delegation and new render/PreparedRadarAssets.hpp. Those
+bindings have no current runtime caller and are not verified or complete yet.
+Resume their original/native composition and actual owner tests before adoption.
+The preceding overlay-startup milestone remains committed at e9339c7. Goal active;
+ordinary Objective1/base RA2/YR remain incomplete. No workers or new runtime reads.
+
 ## Nonlazy overlay startup on actual image owners — 2026-10-19 UTC
 
 Complete5D7630 now preserves Arctic naming/flags, Theater/NewTheater precedence,
