@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) bind
+stock target/availability/pending/getter kernels to the shared typed recipient
+actor, Owner, Mission/queue and vector-count fields. Terminal effects remain
+supplied. Production Object-prefix recipients/reveal are still separate gates.
+
 [Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
 borrow the same actor/pending/target/vector count/type/Owner fields for actual
 stock null-target, availability, permission and mission restore/getter entries.

@@ -894,3 +894,9 @@ target_link_libraries(mission-building-expiration-services-vectors PRIVATE ra2_s
 if(BUILD_TESTING)
   add_test(NAME mission-building-expiration-services-domain COMMAND mission-building-expiration-services-vectors --guards)
 endif()
+
+add_executable(mission-waypoint-building-services-vectors tests/mission_waypoint_building_services_vectors.cpp)
+target_link_libraries(mission-waypoint-building-services-vectors PRIVATE ra2_sim)
+if(BUILD_TESTING)
+  add_test(NAME mission-waypoint-building-services-domain COMMAND mission-waypoint-building-services-vectors --guards)
+endif()

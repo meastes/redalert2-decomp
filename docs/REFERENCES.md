@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) reuse
+independently fingerprinted exact-base kernels and vtable associations. No public/
+YR/recomp code, dependency or runtime executable read was added. Terminal child
+effects and startup associations retain their explicit supplied boundaries.
+
 [Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
 use independently fingerprinted/executed exact-base routines and stock vtable
 associations. No public/YR/recomp code, dependency or runtime read was added.

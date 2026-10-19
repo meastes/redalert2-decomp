@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) compose
+exact-base stock null-target/pending/availability/getter kernels into the shared
+waypoint/Tag recipient chain. Five diagnostic modes exercise live service-driven
+changes. Production adoption and ordinary SDL objective gates remain open.
+
 [Building expiration services](MISSION_BUILDING_EXPIRATION_SERVICES_1006.md)
 match1,621 original sequences/2,571 roots, retaining all871 prior typed rows.
 Actual null-target/pending/availability/getter chains preserve late callbacks and
