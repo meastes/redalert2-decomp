@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Actual camera viewport producer — 2026-10-19
+
+Read [TACTICAL_VIEWPORT_1006.md](TACTICAL_VIEWPORT_1006.md). Complete6A9170
+now supplies Renderer origin and `cellRedrawView` through the existing camera.
+636 original parents with actual FTOL verify wrapped stores/float32 inputs,
+low32 conversion and late dimensions; inverse591380 remains a supplied probe.
+Both profiles reuse636 new +349 unchanged Cell redraw answers,985 hits/zero
+misses each. Actual camera -> GI Cell/queue center/pan/zoom/clipping/frame-stamp/
+retained-entry/source-isolation checks and SDL256ticks pass.202 normal/201
+sanitizer CTests, test.command and four Python guards pass. One test-field typo
+was repaired. Costs/hashes/logs: `private/tactical-viewport-receipt-a1.json`.
+
+The Renderer still supplies planar inverse, camera quantization/zoom and update
+cadence. Actual frame parent6A45A0 is inspected only: static call6A4D5C, countE0
+clear6A4DFA, dynamic call6A4EED and D7D clear6A5264 have distinct ordering.
+Next pin its dispatch/arguments and recover a complete entered ordinary path
+on existing owners before binding queue clears. No invented tail-only reset.
+Live sight/arrival/Objective1 remain off. No workers/new runtime reads or
+Windows/system actions; only Apple Silicon macOS tested. Both games incomplete;
+goal active.
+
 ## GI Mark redraw shares actual Tactical state — 2026-10-19
 
 Read [BOOT_CAMP_MARK_REDRAW_1006.md](BOOT_CAMP_MARK_REDRAW_1006.md). GI Mark now

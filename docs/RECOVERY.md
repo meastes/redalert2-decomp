@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Complete viewport6A9170](TACTICAL_VIEWPORT_1006.md) now executes on the existing
+renderer camera path.636 fresh original parents with actual FTOL and supplied
+inverse probe match; both profiles reuse636 +349 unchanged Cell-redraw cases.
+Actual camera/Cell queue composition and SDL pass.6A45A0 reset/caller locations
+are inspected only; frame consumer, original matrix and live objectives remain
+incomplete. No runtime executable-read expansion.
+
 [GI Mark redraw](BOOT_CAMP_MARK_REDRAW_1006.md) now uses complete4E09A0 argument0
 on the actual existing Tactical+D7D owner shared with Cell redraw. Current normal/
 sanitizer profiles reuse17,272 redraw and879 membership sequences with zero

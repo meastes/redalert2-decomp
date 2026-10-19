@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Tactical viewport](TACTICAL_VIEWPORT_1006.md) now recovers complete6A9170 on
+the existing Renderer camera/origin path and exposes that same Cell redraw view.
+636 original parents verify actual FTOL/float32/wrapping/late dimensions; inverse
+matrix remains supplied. Actual camera/Cell/queue checks and SDL walking pass.
+Frame consumption/reset is inspected but unjoined; sight/Objective1 remain off.
+
 [GI Mark redraw](BOOT_CAMP_MARK_REDRAW_1006.md) now borrows the existing
 Cell redraw queue's Tactical+D7D for complete4E09A0 argument0. Startup visibility
 remains supplied; no duplicated owner or frame-clear policy. Both profiles reuse

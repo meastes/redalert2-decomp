@@ -16,6 +16,8 @@
 #include "render/Scenery.hpp"
 #include "render/StaticTerrainTraversal.hpp"
 #include "render/DynamicTraversal.hpp"
+#include "render/TacticalViewport.hpp"
+#include "render/CellRedraw.hpp"
 #include "render/UnitVisibility.hpp"
 #include "render/UnitCallerWorld.hpp"
 #include "render/GroundUnitVoxelWorld.hpp"
@@ -47,6 +49,8 @@ class Renderer {
     const std::vector<Palette16>& terrainPalettes(std::array<int,3> tint);
     Camera previous_{};
     bool valid_=false;
+    mutable TacticalViewportState tacticalViewport_;
+    mutable int tacticalWidth_=-1,tacticalHeight_=-1;
     std::map<int,TerrainMarkState> sceneryDrawStates_;
     TerrainMarkState unitDrawState_{1,1,0}; // Healthy one-actor host lifetime.
     VoxelCache body_,turret_,barrel_;
@@ -84,6 +88,8 @@ class Renderer {
     int renderWidth_=0,renderHeight_=0;
     PixelPoint viewportOrigin() const;
 public:
+    CellRedrawView cellRedrawView()const;
+    const TacticalViewportState& tacticalViewport()const{(void)viewportOrigin();return tacticalViewport_;}
     int width,height;
     Camera camera;
     std::vector<std::uint32_t> pixels;

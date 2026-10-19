@@ -1,5 +1,11 @@
 # Sight Cell redraw queue
 
+The later [viewport recovery](TACTICAL_VIEWPORT_1006.md) now provides the actual
+Renderer camera origin/logical dimensions through complete6A9170, with a supplied
+inverse-matrix child. Its explicit actual-world composition tests camera pan/zoom
+against this same Cell queue. Frame consumption/reset and live sight remain off;
+the older diagnostic-viewport-only wording below retains its checkpoint scope.
+
 The subsequent [radar notification recovery](RADAR_CELL_NOTIFICATION_1006.md)
 joins6328F0 to the existing dirty queue in an explicit actual-owner scope and
 composes with Cell redraw. Isolated earlier receipts retain their stated scopes.

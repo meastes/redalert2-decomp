@@ -84,7 +84,22 @@ const std::vector<Palette16>& Renderer::terrainPalettes(std::array<int,3> tint) 
 }
 PixelPoint Renderer::viewportOrigin() const {
     const int w=int(std::ceil(width/camera.zoom)),h=int(std::ceil(height/camera.zoom));
-    return {int(std::lround(camera.x))-w/2,int(std::lround(camera.y))-h/2};
+    const int x=int(std::lround(camera.x)),y=int(std::lround(camera.y));
+    if(tacticalWidth_!=w||tacticalHeight_!=h||tacticalViewport_.centerX!=x||tacticalViewport_.centerY!=y){
+        tacticalViewport_.centerX=x;tacticalViewport_.centerY=y;
+        // Supplied planar inverse, retained as a named boundary. Original
+        // matrix construction/591380 is not recovered by the viewport parent.
+        updateTacticalViewport(tacticalViewport_,w,h,[](TacticalViewportVector p){
+            return TacticalViewportVector{float((double(p.x)/60.+double(p.y)/30.)*256.),
+                float((double(p.y)/30.-double(p.x)/60.)*256.),p.z};
+        });
+        tacticalWidth_=w;tacticalHeight_=h;
+    }
+    return {tacticalViewport_.originX,tacticalViewport_.originY};
+}
+CellRedrawView Renderer::cellRedrawView()const{
+    const auto origin=viewportOrigin();
+    return {0,origin.x,origin.y,0,0,tacticalWidth_,tacticalHeight_};
 }
 Point Renderer::project(double x,double y,double z) const {
     const auto p=worldPixels(heightScale_,{int(std::llround(x*256)),int(std::llround(y*256)),int(std::llround(z*104))});
