@@ -14,6 +14,7 @@ public:
     std::uint8_t primary120=0,secondary121=0;
     std::uint32_t flags12c=0;
     std::int32_t counter130=0,maximum134=0;
+    std::int32_t count13c=0; // Independent radar coverage counter; supplied zero startup.
     std::uint8_t redraw138=0;
     std::uint32_t& flags140;
     int identity=0;
@@ -33,7 +34,7 @@ public:
     CellVisibilityState& operator=(const CellVisibilityState& other){
         if(this==&other)return *this;
         point=other.point;primary120=other.primary120;secondary121=other.secondary121;
-        flags12c=other.flags12c;counter130=other.counter130;maximum134=other.maximum134;
+        flags12c=other.flags12c;counter130=other.counter130;maximum134=other.maximum134;count13c=other.count13c;
         redraw138=other.redraw138;flags140=other.flags140;identity=other.identity;
         level11b=other.level11b;primaryResident=other.primaryResident;elevatedResident=other.elevatedResident;
         return *this;

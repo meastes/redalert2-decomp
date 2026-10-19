@@ -37,6 +37,8 @@ struct BootCampWalkWorldInspection {
     }
     static auto& sightRegistry(BootCampWalkWorld& w){return w.sightRegistry_;}
     static auto& sightTypeADD(BootCampWalkWorld& w){return w.sightTypeADD_;}
+    static auto& visibilityCells(BootCampWalkWorld& w){return w.visibilityWorld_->cells_;}
+    static auto& visibilityFallback(BootCampWalkWorld& w){return w.visibilityWorld_->fallback_;}
     static auto& actorSight(BootCampWalkWorld& w,int id){return w.sight_.at(id);}
     static auto& actorMutable(BootCampWalkWorld& w,int id){return w.actors_.at(id);}
     static auto& sightHouse(BootCampWalkWorld& w,int id){return w.missionWorld_->house(id).indexAlliance;}
@@ -82,6 +84,12 @@ struct BootCampWalkWorldInspection {
         value(v.waypointReveals);value(v.waypointAreaCalls);
         const auto& visibility=*w.visibilityWorld_;
         value(visibility.revealByHeight_);value(visibility.allyReveal_);
+        const auto visibilityCell=[&](const CellVisibilityState& c){
+            value(c.point);value(c.primary120);value(c.secondary121);value(c.flags12c);
+            value(c.counter130);value(c.maximum134);value(c.count13c);value(c.redraw138);
+            value(c.flags140);value(c.identity);value(c.level11b);value(c.primaryResident);value(c.elevatedResident);
+        };
+        for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
         for(const auto& [id,h]:w.missionWorld_->houses()){value(id);value(&h);value(h);}
         for(const auto& [id,h]:w.missionWorld_->houses()){
             const auto& state=w.missionWorld_->houseThreat(id);
@@ -667,6 +675,58 @@ int main(int argc,char** argv){try{
             RefreshSurface foreign{tables[0],1,1};bool foreignRefused=false;
             try{(void)storage.copyOwner(foreign);}catch(const std::invalid_argument&){foreignRefused=true;}
             require(foreignRefused,"Radar storage accepted foreign geometry");
+            {
+                auto actual=world.clone();
+                current=actual->visibilityWorld().house(actual->missionWorld().currentHouse());
+                const auto setup=[&](BootCampWalkWorld& owner,std::uint32_t flags,int coverage){
+                    for(auto& c:BootCampWalkWorldInspection::visibilityCells(owner)){c.flags12c=flags;c.count13c=coverage;}
+                    auto& c=BootCampWalkWorldInspection::visibilityFallback(owner);c.flags12c=flags;c.count13c=coverage;
+                };
+                const auto actorBytes=[](const BootCampWalkWorld& owner){
+                    std::string bytes;for(const auto& [id,a]:owner.actors()){
+                        bytes.append(reinterpret_cast<const char*>(&a),sizeof(a));
+                    }return bytes;
+                };
+                const auto actorBefore=actorBytes(*actual);
+                const auto missionBefore=actual->missionWorld().state();
+                const auto diagnosticCalls=floorCalls;mode=1;
+                RadarRefreshBinding binding(refresh,marks,pixels,actors,tables,owners,{},policy);
+                setup(*actual,8,0);
+                actual->visibilityWorld().refreshRadar(refresh,pixels,scratch,binding);
+                require(matchesTerrain()&&floorCalls==diagnosticCalls,
+                        "Actual map refresh must replace supplied floor/discovery answers");
+                setup(*actual,0,0);
+                actual->visibilityWorld().refreshRadar(refresh,pixels,scratch,binding);
+                require(std::all_of(storage.displayPixels().begin(),storage.displayPixels().end(),[](auto v){return v==0;}),
+                        "Actual Cell12C must control radar discovery independently of terrain140");
+                setup(*actual,8,1);
+                actual->visibilityWorld().refreshRadar(refresh,pixels,scratch,binding);
+                for(std::size_t i=0;i<storage.terrainPixels().size();i+=2){
+                    const auto source=std::uint32_t(storage.terrainPixels()[i])|(std::uint32_t(storage.terrainPixels()[i+1])<<8);
+                    const auto output=std::uint32_t(storage.displayPixels()[i])|(std::uint32_t(storage.displayPixels()[i+1])<<8);
+                    require(output==darkenRadarPixel(source,shifts),"Actual Cell13C must select dim terrain");
+                }
+                const auto& fallback=actual->visibilityWorld().fallback();
+                require(fallback.point==actual->visibilityWorld().state().fallbackPoint&&
+                        fallback.point.x==actual->map().fallback.input.position.x&&fallback.point.y==actual->map().fallback.input.position.y&&
+                        actual->visibilityWorld().state().fallbackStores>0&&
+                        actorBytes(*actual)==actorBefore&&actual->missionWorld().state().textRequests==missionBefore.textRequests,
+                        "Actual radar map must share fallback and preserve actor/mission state");
+                auto warm=actual->clone();
+                require(warm->visibilityWorld().at({57,89}).count13c==1&&warm->visibilityWorld().fallback().count13c==1,
+                        "Warm visibility clones must preserve independent13C counters");
+                current=warm->visibilityWorld().house(warm->missionWorld().currentHouse());actual.reset();
+                warm->visibilityWorld().refreshRadar(refresh,pixels,scratch,binding);
+                require(warm->visibilityWorld().at({57,89}).count13c==1&&actorBytes(*warm)==actorBefore,
+                        "Radar map bindings must survive source destruction on warm owners");
+                const auto stateBefore=warm->visibilityWorld().state();
+                current=&world;bool rejected=false;
+                try{warm->visibilityWorld().refreshRadar(refresh,pixels,scratch,binding);}catch(const std::invalid_argument&){rejected=true;}
+                require(rejected&&warm->visibilityWorld().state().mapQueries==stateBefore.mapQueries,
+                        "Foreign player House must refuse before map queries");
+                require(snapshot(world)==before,"Actual radar refresh on warm owners mutated source world");
+                std::cout<<"Actual Boot Camp radar map refresh: shared floor/12C/13C/140/fallback, warm clone/source destruction PASS (empty actor buckets)\n";
+            }
             std::cout<<"Production mutable radar refresh storage: device copy/mark/terrain/hidden/dim branches PASS (diagnostic House/map/mark services)\n";
         }
         if(argc==4){

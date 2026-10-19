@@ -1,5 +1,55 @@
 # Shared refresh on native device-backed radar storage
 
+## Actual Boot Camp map/visibility binding — 2026-10-19 UTC
+
+`BootCampVisibilityWorld::refreshRadar` now scopes the existing recovered
+RadarMapBinding over the actual MutableUnitMap table, fallback, level-height and
+lazy floor cache, and the existing CellVisibilityState fields. The caller must
+already own a RadarRefreshBinding on those exact refresh/radar service objects
+and select the actual current player House identity. Foreign associations refuse
+before drawing/map effects. The method is explicit and unscheduled; neither
+walking, arrival, a visibility change nor SDL calls it automatically.
+
+The shared Cell owner now has independent `count13c`, with supplied zero startup;
+it is not aliased to `counter130` or `maximum134`. Copy/assignment and warm world
+clones preserve it. Flags12C/count13C come from the existing visibility Cell;
+flags140/position/height/ramp come from its actual terrain Cell. Pure field
+resolution reuses MutableUnitMap's canonical slot/pointer validation and verifies
+the terrain-flag alias. A foreign or split Cell refuses instead of introducing a
+mirror. Missing terrain/discovery lookups update the same mutable fallback
+position and synchronize its visibility point and diagnostic bookkeeping.
+Floor queries use the map's existing lazy cache, including its legitimate writes.
+No cache or fallback effects are discarded on return/fault.
+
+The actual Day1 owner check now refreshes device-backed RadarStorage with real
+floor and discovery children, with no supplied floor/discovery answer executing.
+Diagnostic changes to the actual shared12C and independent13C fields select
+ordinary, hidden and dim output over the full image. The test checks exact
+fallback point agreement, warm clones with nonzero13C, source destruction,
+foreign player-House refusal before queries and no source-world mutation. World
+snapshots now include every visibility Cell and fallback field, closing an older
+isolation-check omission. Actor/mission state is retained during these draws.
+
+This new test has empty actor buckets. Actor marker generation/type/color/timer/
+House palette associations, coverage callers, initial13C writers and production
+scheduling are still open. Current-House selection is an explicit checked host
+association, not recovered original startup/global ownership. The earlier
+controlled map-service test below keeps its narrower evidence scope. Full image
+buffer checks do not establish original whole-frame fidelity.
+
+The unchanged coverage/refresh, ordinary Cell change and mask original-only
+expectations are explicitly reused against both rebuilt profiles. They verify
+their existing kernels separately; this new actual-owner join has native
+integration evidence, not a fresh original whole-world proof. Current commands,
+hashes, costs and any failed attempts are recorded under
+`private/boot-camp-20261020/radar-map-owner-a1/`. No original answers were
+regenerated and no unchanged SDL check was repeated. This closes the actual map/
+visibility association needed by radar/coverage effects before genuine Boot Camp
+sight scheduling; it does not advance Objective1. Next join actual actor/House
+marker owners and coverage callers using this same storage and map binding.
+Base RA2/YR remain incomplete. Local verification is not independent acceptance.
+
+
 The shared refresh binding now retains the recovered first-surface device copy8
 when explicitly requested, and inherited GetPixel/SetPixel use the actual
 receiver's device lock/format/unlock callbacks. Software records retain their
@@ -78,13 +128,28 @@ PYTHONHASHSEED=0 PYTHONPATH=tools:tests build/tools-env/bin/python -B tools/run_
   --report private/NEW-DEVICE-REFRESH.json
 ```
 
+Actual-map integration also replays the unchanged shared Cell kernels:
+
+```sh
+PYTHONHASHSEED=0 PYTHONPATH=tools:tests build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/NEW-RADAR-VISIBILITY.audit.json tests/compare_cell_visibility_change.py \
+  --exe private/official-1006-probe/game.exe --native build/native/cell-visibility-change-vectors \
+  --expectations private/boot-camp-20261018/cell-visibility-both-fresh-a1/expected.json \
+  --report private/NEW-RADAR-VISIBILITY.json
+PYTHONHASHSEED=0 PYTHONPATH=tools:tests build/tools-env/bin/python -B tools/run_evidence.py \
+  --audit private/NEW-RADAR-MASK.audit.json tests/compare_cell_visibility_mask.py \
+  --exe private/official-1006-probe/game.exe --native build/native/cell-visibility-mask-vectors \
+  --expectations private/boot-camp-20261018/cell-visibility-mask-fresh-a1/expected.json \
+  --report private/NEW-RADAR-MASK.json
+```
+
 Use new report/audit destinations. The comparison explicitly reports reuse hits
 and misses and runs current native output/guards. Substitute the sanitizer runner
 for its separate replay. Other exact family commands, costs, hashes and failures
 are retained in `private/boot-camp-20261020/device-refresh-a1/` and its receipt.
 No new original JIT/Windows action or runtime executable read is needed.
 
-Next bind actual mutable House/coverage/actor and canonical Cell/floor/discovery
-owners to this same storage and recovered refresh, then verify that composition
-before scheduling effects. Do not replace missing producers with synthetic
+Next finish actual actor/House marker associations and coverage callers using
+this same storage, recovered refresh and actual map binding, then verify the
+composition before scheduling effects. Do not replace missing producers with synthetic
 objective success or arrival-distance checks. Base RA2 and YR remain incomplete.

@@ -14,6 +14,8 @@
 #include <map>
 
 namespace ra2 {
+struct SurfaceRefreshServices;struct RadarPixelServices;struct SurfaceRefreshScratch;
+class RadarRefreshBinding;
 // Bounded shared owner for actual Day1 Cells and the two objective structures.
 // It composes recovered mask/change/discovery kernels. Initial visibility bytes,
 // redraw/refresh effects and invocation scheduling remain explicit adapters.
@@ -56,6 +58,7 @@ private:
         std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>,std::function<double(double)>);
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
+    CellVisibilityState& radarCell(const MapCellInput&);
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
 public:
     BootCampVisibilityWorld(const MissionDefinition&,const Ini& mapIni,const Ini& rules,
@@ -67,6 +70,9 @@ public:
     // Value snapshot with fresh borrowed terrain flags and resident callbacks.
     std::unique_ptr<BootCampVisibilityWorld> clone(MutableUnitMap&,BootCampMissionWorld&,
         std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>,std::function<double(double)>) const;
+    // Explicit unscheduled refresh on this world's actual map/floor/visibility.
+    // The caller must already bind shared surfaces/actors through association.
+    void refreshRadar(SurfaceRefreshServices&,RadarPixelServices&,SurfaceRefreshScratch&,const RadarRefreshBinding&);
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
     std::uint8_t revealWaypoint(std::int32_t);
