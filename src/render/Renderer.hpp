@@ -108,6 +108,13 @@ public:
     // callback composes the existing Building registry; no queue clearing.
     void requestBuildingDraws(const CellRedrawQueue&,const std::function<TerrainCellPoint(int)>&,
         const PixelRect& first,const PixelRect& second,std::int32_t full,const StaticRedrawScan&)const;
+    // Explicit6A33F0 on the same mutable regions; depth/terrain children remain
+    // named services until recovered. This never clears the Cell queue.
+    void prepareFrameRegions(const CellRedrawQueue&,const std::function<Coord(int)>&,
+        std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
+        const std::function<void(const PixelRect&)>& depth,
+        const std::function<bool()>& terrainPresent,
+        const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
     // Recovered6A29D0 output, including its false-result output coordinates.
     PixelPoint projectFrameCoordinates(Coord)const;
     const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,

@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Original frame region preparation — 2026-10-19
+
+Read [FRAME_REGION_PREPARATION_1006.md](FRAME_REGION_PREPARATION_1006.md).
+Complete6A33F0(626B/188 instructions) now borrows the same Renderer dirty-region
+and actual Boot Camp Cell queues. It preserves wrapped local clipping, saved
+reverse index/live backing, stored empty result before live count/decrement/shift,
+flags/capacity tails, height-before-zero-Z projection and late Cell slot/count.
+403 original sequences match ordered effects with actual coordinate/rectangle
+children; height/depth/terrain effects remain named supplied services in that proof.
+Actual native center queries reuse the canonical map/Cell/floor owner. The explicit
+owner composition prepares regions, reaches existing visible Building depth pixels
+and exercises empty removal without a Cell reset or source/clone interference.
+Depth and terrain callbacks record requests; this does not implement those effects.
+No production frame/sight/arrival/Objective1 scheduling or isolated reset tail.
+
+Normal/sanitizer each replay3,974 unchanged original answers with zero misses;
+217/216 CTests,16 Python guards and SDL256ticks pass. Horizontal captures retain
+prior hashes. Both actual-owner checks pass, including the strengthened positive-region draw
+with full redraw disabled. Receipt: `private/frame-region-preparation-receipt-a1.json`.
+Original generation1.529s; final builds41.39/24.80s, owners5.37/77.87s, SDL5.92s.
+Earlier measured builds/owner checks remain in the receipt; concurrent costs
+are nonadditive. Manual inspection/repair and total milestone wall time unmeasured.
+Only Apple Silicon macOS tested; both games remain incomplete. Existing walking:
+`./run.command --boot-camp-walk`. Next recover7761C0 depth and4754B0 terrain effects,
+then the remaining complete entered6A45A0 children in0/1/map-callback/2 order.
+Genuine sight/arrival and mission action gates remain separate. No workers,
+runtime-read expansion, Windows/transfer/download/system/Xcode/DRM action.
+Local validation is not independent acceptance.
+
 ## Original Building redraw requests — 2026-10-19
 
 Read [BUILDING_REDRAW_REQUESTS_1006.md](BUILDING_REDRAW_REQUESTS_1006.md).
