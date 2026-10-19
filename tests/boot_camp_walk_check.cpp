@@ -220,7 +220,18 @@ struct BootCampWalkWorldInspection {
         value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
         for(int key:{1019675,1019676}){
             value(w.missionWorld().structureExpirationState(key));value(w.missionWorld().structureSightState(key));
-            const auto a=w.missionWorld_->structureSight(key);value(w.missionWorld_->structureSightType(key));value(a.discovery);
+            const auto a=w.missionWorld_->structureSight(key);const auto& t=w.missionWorld_->structureSightType(key);value(a.discovery);
+            value(t.imageBounds);value(t.indexB90);value(t.strengthA0);value(t.countC6C);
+            value(t.flag1217);value(t.flag11FE);value(t.flag1206);value(t.sight530);value(t.threat598);
+            value(t.veteranSight271);value(t.eliteSight283);value(t.flag534);value(t.flagADD);value(t.radarFootprintC78);
+            value(t.radarAA6);value(t.radarAA7);value(t.radarVeteran277);value(t.radarElite289);value(t.radarFlag1ff);
+            const auto& i=t.images;value(i.primaryA4);value(i.ownedA8);value(i.demand13e0);value(i.demand13e1);value(i.flag1351);
+            value(i.count137c);value(i.startC8c);value(i.countC90);value(i.durationC94);
+            value(i.primary13eb.size());result+=i.primary13eb;value(i.secondaryBf4.size());result+=i.secondaryBf4;
+            value(t.imageBacking.size());for(const auto& image:t.imageBacking){
+                value(image.get());value(image->width);value(image->height);value(image->frames.size());
+                for(const auto& f:image->frames){value(f.x);value(f.y);value(f.width);value(f.height);value(f.format);span(f.pixels);}
+            }
         }
         value(w.missionWorld_->discoveryMode());value(w.missionWorld_->currentHouse());
         return result+MessagePresentationInspection::snapshot(w.missionWorld().messages());
@@ -2075,6 +2086,59 @@ int main(int argc,char** argv){try{
                 world.missionWorld().structureSightType(1019676).imageBounds.bounds11ec.width==0,
                 "Original-image bounds integration must retain source Type/mission owners");
         std::cout<<"Actual Building Type bounds: original SHP metadata -> independent Type/body caches -> persistent dirty queue, warm clone/source destruction PASS (image loading/startup supplied; unscheduled)\n";
+    }
+    {
+        const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        const std::int32_t theater=0; // Supplied stock scenario/type startup.
+        for(int key:{1019675,1019676}){
+            auto& image=trial->missionWorld().structureTypeImageState(key);
+            image.primary13eb=key==1019675?"CTARMY04.SHP":"CTARMY01.SHP";
+            image.secondaryBf4=key==1019675?"CAARMY04":"CAARMY01";
+            image.demand13e0=128;image.demand13e1=255;
+        }
+        auto& releaseType=const_cast<BootCampBuildingExpirationType&>(trial->missionWorld().structureSightType(1019675));
+        releaseType.imageBounds.release13e2=128;
+        auto bind=[&](BootCampWalkWorld& owner){auto* mission=&owner.missionWorld();
+            return mission->buildingInvalidationRegistry([&,mission](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                return frame.buildingBounds(raw,cache,[&,mission,key]{
+                    return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);
+                });
+            });};
+        frame.center(trial->missionWorld().structureSight(1019675).position);
+        for(int key:{1019675,1019676})trial->missionWorld().structureSight(key).fields.redraw75=128;
+        frame.invalidateBuildings({0,0,683,480},{},bind(*trial));
+        const auto& first=trial->missionWorld().structureSightType(1019675);
+        const auto& second=trial->missionWorld().structureSightType(1019676);
+        require(first.images.primaryA4&&second.images.primaryA4&&first.images.primaryA4!=second.images.primaryA4&&
+                first.images.ownedA8==1&&second.images.ownedA8==1&&first.imageBacking.size()==1&&second.imageBacking.size()==2&&
+                !first.imageBounds.secondaryB98&&!first.imageBounds.flagB9c&&second.imageBounds.secondaryB98&&second.imageBounds.flagB9c==1&&
+                first.images.startC8c==0&&first.images.countC90==3&&first.images.durationC94==179&&
+                first.imageBounds.bounds11ec.width>0&&second.imageBounds.bounds11ec.width>0&&frame.frameDirtyRegions().count>0,
+                "Actual demand getters must load separate primary/theater secondary identities, time animation and release transient secondary");
+        const auto* primary=first.images.primaryA4;const auto* secondary=second.imageBounds.secondaryB98;
+        auto warm=trial->clone();trial.reset();
+        auto& warmType=const_cast<BootCampBuildingExpirationType&>(warm->missionWorld().structureSightType(1019675));
+        warmType.imageBounds.bounds11ec={}; // Force Type miss, retain the actual shared loaded backing.
+        const auto refreshed=warm->missionWorld().structureTypeImageBoundsFromAssets(1019675,assets.store,theater,.6);
+        require(refreshed.width>0&&warmType.images.primaryA4==primary&&warmType.imageBacking.size()==1&&
+                warm->missionWorld().structureSightType(1019676).imageBounds.secondaryB98==secondary,
+                "Warm cloned Type must keep loaded primary valid after source destruction and release only its own transient secondary");
+        frame.camera.x+=10;
+        for(int key:{1019675,1019676})warm->missionWorld().structureSight(key).fields.redraw75=255;
+        frame.invalidateBuildings({0,0,683,480},{},bind(*warm));
+        require(!warm->missionWorld().structureSightState(1019675).redraw75&&warmType.imageBacking.size()==1&&
+                warm->missionWorld().structureSightType(1019676).imageBacking.size()==2,
+                "Camera/body cache miss must retain warm Type resources");
+        auto missing=world.clone();auto& absent=missing->missionWorld().structureTypeImageState(1019675);
+        absent.demand13e0=1;absent.primary13eb="zz_missing.shp";
+        const auto empty=missing->missionWorld().structureTypeImageBoundsFromAssets(1019675,assets.store,theater,.6);
+        require(!empty.width&&!empty.height&&!absent.primaryA4&&
+                missing->missionWorld().structureSightType(1019675).imageBacking.empty(),
+                "Absent original/generic files must return empty without invented SHP content");
+        require(snapshot(world)==before&&!world.missionWorld().structureSightType(1019675).images.primaryA4&&
+                world.missionWorld().structureSightType(1019675).imageBacking.empty(),
+                "Explicit demand-loading checks must retain source mission/type owners");
+        std::cout<<"Actual Building demand getters: original assets -> primary/theater secondary -> animation/type/body cache/dirty queue, transient release and warm clone/source destruction PASS (file services/startup supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

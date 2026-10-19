@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Building demand images](BUILDING_IMAGE_GETTERS_1006.md) now recover complete
+458CE0/45E790 and transform/timing children against614 original cases. Existing
+Types own image state and clone-safe immutable SHP backing; explicit read-only
+loading composes into Type/Building caches and Renderer dirty regions. File/CRT/
+heap/decoder/startup remain supplied; original frame drawing, live sight/arrival
+and Objective1 stay unscheduled. Both profiles reuse1,508 separate-scope answers.
+
 [Building Type image bounds](BUILDING_TYPE_BOUNDS_1006.md) executes complete
 45E290/45E920/45ED50/42BCD0/45EFE0 against369 original cases, including both
 Objective1 SHP headers. Wrapped frame addresses, signed metadata, release/union/

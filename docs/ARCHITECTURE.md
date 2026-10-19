@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Building demand images](BUILDING_IMAGE_GETTERS_1006.md) now recover complete
+458CE0/45E790 and transform/timing children against614 original cases. Existing
+Types own image state and clone-safe immutable SHP backing; explicit read-only
+loading composes into Type/Building caches and Renderer dirty regions. File/CRT/
+heap/decoder/startup remain supplied; original frame drawing, live sight/arrival
+and Objective1 stay unscheduled. Both profiles reuse1,508 separate-scope answers.
+
 [Building Type bounds](BUILDING_TYPE_BOUNDS_1006.md) recovers complete45E290
 and frame/release children using signed SHP metadata and shared union arithmetic.
 369 original cases include both Objective1 images. Existing Type/Building caches

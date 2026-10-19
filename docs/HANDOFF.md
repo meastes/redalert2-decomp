@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Building demand images on existing Types — 2026-10-19
+
+Read [BUILDING_IMAGE_GETTERS_1006.md](BUILDING_IMAGE_GETTERS_1006.md).
+Complete458CE0/45E790/5D7BD0/5D7C20/FTOL now match614 original cases, preserving
+lazy gates, primary-versus-secondary store/cleanup order, fallback/live fields,
+signed count/wrapped override and FP timing. Actual Type owners compose read-only
+SHP loading through both caches into the Renderer queue. Shared immutable image
+backing survives clones/source destruction; transient secondary release removes
+only the receiving world's host ownership. File/CRT/heap services, decoder,
+names/flags/theater/rules/cache startup remain supplied. An unterminated primary
+fallback refuses. No original Building drawing or runtime scheduling is enabled.
+
+Both final profiles reuse614 getter +369 Type +525 invalidation answers:1,508
+hits/zero misses each. Separate original proof scopes remain separate; actual
+owner composition is native validation.207/206 CTests, eight Python guards,
+test.command, normal/sanitizer owners and SDL256ticks pass. Horizontal captures
+are byte-identical to previously inspected frames. Evidence/costs/failures:
+`private/building-image-receipt-a1.json`; original generation.208s, normal owner
+6.81s, final incremental native build17.34s, sanitizer build44.35s, SDL5.48s.
+Other costs/unavailable measurements are recorded there; concurrent times are
+nonadditive. Local verification is not independent acceptance.
+
+Next required static-frame children on these owners under complete entered6A45A0
+and inspected0/1/map/2 dispatch before queue clears. Live sight/arrival/Objective1
+remain off. Both games incomplete/full goal active; only Apple Silicon macOS
+is tested. No workers/runtime-read expansion/Windows/system/Xcode/DRM actions.
+
 ## Building Type bounds from original image headers — 2026-10-19
 
 Read [BUILDING_TYPE_BOUNDS_1006.md](BUILDING_TYPE_BOUNDS_1006.md).
