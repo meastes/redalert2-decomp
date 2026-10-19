@@ -1,5 +1,13 @@
 # Complete Cell visibility change
 
+The subsequent [late scenario flag recovery](CELL_VISIBILITY_LIVE_FLAGS_1006.md)
+adds an explicit getter that rereads globalA3D290 and its first dword after
+redraw/discovery and both Cell gates.578 complete original parents cover child
+mutation/pointer replacement. The scalar API and existing application callers
+retain their supplied snapshots; neither their default0 nor the `refreshRules`
+name establishes the original scenario value/meaning. Earlier receipts below
+prove their fixed-input domain. Live scheduling remains off.
+
 The subsequent [Cell redraw recovery](CELL_REDRAW_1006.md) replaces the supplied
 6AADD0 child inside an explicit actual-owner viewport scope. Isolated parent
 receipts below retain their original supplied-child scope; runtime stays off.

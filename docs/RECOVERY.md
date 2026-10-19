@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Late scenario flags](CELL_VISIBILITY_LIVE_FLAGS_1006.md) now verify complete
+499FC0 with redraw/discovery mutations of globalA3D290, its first dword and the
+live Cell140 gate.578 original parents match the new explicit late-getter API;
+the existing192 fixed-input expectations remain unchanged. Actual scenario
+startup/update sources remain unknown and existing application snapshots remain
+supplied. This does not establish an entered local-refresh path or live mission
+progress; no new runtime executable read or original-game observation is claimed.
+
 [Visibility radar notification](RADAR_CELL_NOTIFICATION_1006.md) now joins
 complete6328F0 to the existing actual first/RGB/scale/bitmap/dirty queue via an
 explicit synchronous visibility scope.672 isolated original parents execute
