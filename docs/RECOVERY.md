@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Complete MakeAlly caller](HOUSE_MAKE_ALLY_1006.md) composes actual eligibility,
+score update, tokens/resolution/cast/sort and the stock Techno null-target path.
+Map/grid/notification/UI/redraw and virtual leaves remain supplied in this proof;
+shared production effects and action37 adoption remain open.
+
 [Target references](TARGET_REFERENCE_1006.md) match1,279 fresh original
 sequences/3,107 roots, including75,954 actual comparator calls. Exact duplicate
 ordering, cache-before-sort, padding and late callback projections are verified.

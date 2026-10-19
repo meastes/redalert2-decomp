@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Complete MakeAlly caller](HOUSE_MAKE_ALLY_1006.md) composes actual eligibility,
+score update, tokens/resolution/cast/sort and the stock Techno null-target path.
+Map/grid/notification/UI/redraw and virtual leaves remain supplied in this proof;
+shared production effects and action37 adoption remain open.
+
 [Target references](TARGET_REFERENCE_1006.md) add complete token construction,
 registry/cache resolution, Techno cast and the original compiled sort algorithm
 specialized to logical entries. All owners are borrowed; virtual kind/ID effects
