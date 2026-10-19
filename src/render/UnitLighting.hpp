@@ -11,7 +11,10 @@ UnitLightCell unitLightCell(int x,int y);
 // unnamed cell flag/predicate branch without assigning it invented semantics.
 int ordinaryUnitBrightness(std::int16_t ambient,int extra,std::uint32_t cellFlags=0,bool predicate=false);
 int unitBrightnessEffect(int brightness,std::uint32_t actorFlags);
-struct UnitLightConverter { std::vector<Palette16> shades; };
+struct UnitLightConverter {
+    std::vector<Palette16> shades;
+    std::int32_t field17c=0; // Supplied startup;49EEA0 writes the fixed wrapper word.
+};
 // Ordinary ColorScheme initialization: neutral RGB, 53 rows, affected mask with
 // entries 240..254 excluded. Local source tints are not converter inputs.
 UnitLightConverter unitLightConverter(const RasterData&,const RenderData&,const Palette&,HsvColor);
