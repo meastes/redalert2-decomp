@@ -121,6 +121,9 @@ the control. Prior eligibility/lookup replay names are
 `house-alliance-fresh-a1/expected.json` with `house-alliance-vectors`.
 No original/native execution caching or closed finalizer rerun was added.
 
+The later [map sight scans](HOUSE_MAP_REFRESH_1006.md) recover complete removal/
+addition traversal separately, with named effect leaves still supplied.
+
 Next join these actual dependencies into complete MakeAlly, recovering its map
 services and per-Techno target/reference clearing, then shared production House
 ownership/full warm preview isolation/Team/audio/scheduling/UI and ordinary SDL

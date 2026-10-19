@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[House map sight scans](HOUSE_MAP_REFRESH_1006.md) match1,238 fresh original
+roots, including actual local/alliance House children and ordered supplied sight/
+type/image/post-sight callbacks. Saved counts, live backing/Owner/type/point/radius
+and separate addition/removal branches retain exact projections. Effects/startup
+remain supplied; no MakeAlly/production/ordinary objective claim follows.
+
 [House threat dependencies](HOUSE_THREAT_1006.md) match1,214 fresh original
 sequences across grid rebuild, score/enemy selection and Cell projection. Actual
 reverse traversal, repeated virtual queries, late owners, wrapped additions,

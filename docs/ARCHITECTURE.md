@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[House map sight scans](HOUSE_MAP_REFRESH_1006.md) add complete removal/addition
+registry traversal with actual existing scalar House kernels. The SDL-free loop
+borrows live actor/type/House/rules fields; virtual/post-sight effects remain
+supplied. Complete MakeAlly/production diplomacy and shared effect joins stay open.
+
 [House threat dependencies](HOUSE_THREAT_1006.md) add complete grid rebuild,
 score/enemy update and signed Cell projection on borrowed live owners. Original
 tables enter research commands only; virtual services/startup remain supplied.

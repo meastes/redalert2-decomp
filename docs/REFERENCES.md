@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[House map sight scans](HOUSE_MAP_REFRESH_1006.md) follow independently
+fingerprinted/executed exact-base scans and reuse existing recovered scalar House
+kernels. No public/YR/recomp source, dependency or runtime executable read was
+added. Virtual/post-sight effects and initial associations remain supplied.
+
 [House threat dependencies](HOUSE_THREAT_1006.md) follow independently
 fingerprinted/executed exact-base routines. Original stencil tables stay private
 and enter research-only command inputs. No public/YR/recomp code, dependency or

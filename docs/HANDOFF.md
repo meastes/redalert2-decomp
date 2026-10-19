@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## House map sight removal/addition scans — 2026-10-19 UTC
+
+Separate complete49E000/49DE00 now borrow live registry/actor/House/type/rules
+fields and execute existing recovered local/alliance House predicates. All1,238
+fresh original roots match, including3,781 actual4F52B0/1,185 actual4E5540 calls.
+Read [HOUSE_MAP_REFRESH_1006.md](HOUSE_MAP_REFRESH_1006.md). Keep saved count/live
+backing, separate kind/type queries, returned type identity, late Owner/rules/
+current House, distinct sight/image slots, copied late point and wrapped radius.
+Virtual kind/type/sight/image and54A550 effects plus startup remain supplied.
+The simulation loop has no render/SDL dependency; the test binding reuses the
+unchanged scalar House implementations rather than duplicating their policy.
+
+Both full builds,146 normal/145 sanitizer CTests,1,464 Python tests and9 guarded
+new/prior House normal/sanitizer/uncached replays pass. All75 prior tracked
+binaries retain identity;2 new runners are explicit. Prior owner/106-tick SDL
+walking acceptance retains its recorded scope by identity; no new GUI/original
+whole-chain/ordinary objective claim. Canonical originals:
+`house-map-refresh-fresh-a1/expected.json`. Receipt:
+`private/boot-camp-20261018/house-map-refresh-receipt-a1.json`.
+
+Native/sanitizer full build invocations11.854s/12.552s; fresh originals0.607s;
+CTest invocations1.593s/9.965s; Python outer35.462s. Repair and total task-wall
+costs unavailable. No cache added or closed finalizer rerun. Next recover
+per-Techno target/reference handling, then compose actual MakeAlly/House/map/
+threat/sight effects on shared production owners/full warm previews and continue
+Team/audio/scheduling/UI/ordinary SDL objective acceptance. Action37 remains
+request-only; live objectives disabled. Both games/Objective1 incomplete; goal
+active. No workers/Windows changes/runtime executable-read expansion.
+
 ## House threat grid and score/enemy dependencies — 2026-10-19 UTC
 
 Separate complete4F3420 rebuild/4EEBA0 score-enemy/54E370 projection now borrow
