@@ -114,6 +114,7 @@ struct BootCampMissionWorld::Impl {
     const Ini source;
     const Ini rules;
     std::shared_ptr<const PreparedStringLookup> strings;
+    const MessageColorTable colors;
     const std::int32_t& frame;
     const MissionTriggerDefinition& triggerDefinition;
     TagOwner tag;
@@ -133,7 +134,7 @@ struct BootCampMissionWorld::Impl {
     std::uint8_t alternateTextColor=0; // Supplied scenario startup value.
     std::size_t textRequests=0;
     std::string textKey,textPayload;
-    std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
+    std::int32_t textColorSelector=0,textColor=0,textStyle=0;
     std::uint32_t textDuration=0;
     std::size_t allyCalls=0;
     std::int32_t allyValue=-1;
@@ -179,7 +180,7 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionDeferredCleanupServices> cleanup;
     bool triggerBase=false,triggerFreed=false,tagBase=false,tagFreed=false;
 
-    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f,std::shared_ptr<const PreparedStringLookup> s):mission(m),source(source),rules(rules),strings(std::move(s)),frame(f),
+    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f,std::shared_ptr<const PreparedStringLookup> s,const MessageColorTable& c):mission(m),source(source),rules(rules),strings(std::move(s)),colors(c),frame(f),
         triggerDefinition(m.triggers.at(ObjectiveTrigger)),tag(m.tags.at(ObjectiveTag).persistence) {
         if(!strings)throw std::invalid_argument("Boot Camp mission requires supplied CSF lookup owners");
         const auto& tagDefinition=mission.tags.at(ObjectiveTag);
@@ -220,15 +221,13 @@ struct BootCampMissionWorld::Impl {
                     MissionTextServices text;
                     text.color=[this](std::int32_t selector){
                         textColorSelector=selector;
-                        // The 6715D0 color-table child remains supplied. Retain a
-                        // stable token without claiming its original table value.
-                        suppliedTextColor=selector;
-                        return suppliedTextColor;
+                        textColor=messageColor(selector,colors);
+                        return textColor;
                     };
                     text.localize=[this](std::string_view key)->std::string_view{return strings->text(key);};
                     text.display=[this,&definition](const MissionTextRequest& request){
                         if(request.text!=strings->text(definition.arguments[0]))throw std::invalid_argument("Supplied Boot Camp localization payload differs");
-                        ++textRequests;textKey=definition.arguments[0];textPayload=request.text;suppliedTextColor=request.color;
+                        ++textRequests;textKey=definition.arguments[0];textPayload=request.text;textColor=request.color;
                         textStyle=request.style;textDuration=request.duration;
                     };
                     return std::uint8_t(executeMissionTextAction(definition.arguments[0],alternateTextColor,messageDelay,text));
@@ -463,7 +462,7 @@ struct BootCampMissionWorld::Impl {
         out.textRequests=textRequests;
         out.textKey=textKey;out.textPayload=textPayload;
         out.textColorSelector=textColorSelector;
-        out.suppliedTextColor=suppliedTextColor;
+        out.textColor=textColor;
         out.textStyle=textStyle;
         out.textDuration=textDuration;
         out.allyCalls=allyCalls;
@@ -539,9 +538,9 @@ struct BootCampMissionWorld::Impl {
     }
 };
 
-BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup> strings):impl_(std::make_unique<Impl>(mission,source,rules,frame,std::move(strings))){}
+BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors):impl_(std::make_unique<Impl>(mission,source,rules,frame,std::move(strings),colors)){}
 std::unique_ptr<BootCampMissionWorld> BootCampMissionWorld::clone(const std::int32_t& frame)const{
-    auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame,impl_->strings);
+    auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame,impl_->strings,impl_->colors);
     impl_->copyWarmTo(*result->impl_);
     return result;
 }
@@ -572,7 +571,7 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
         out.controlledTimers[i]=owner.timer;out.controlledPadding[i]=owner.timerPadding;
     }
     out.textRequests=impl_->textRequests;out.textKey=impl_->textKey;out.textPayload=impl_->textPayload;out.textColorSelector=impl_->textColorSelector;
-    out.suppliedTextColor=impl_->suppliedTextColor;out.textStyle=impl_->textStyle;out.textDuration=impl_->textDuration;
+    out.textColor=impl_->textColor;out.textStyle=impl_->textStyle;out.textDuration=impl_->textDuration;
     out.allyCalls=impl_->allyCalls;out.allyValue=impl_->allyValue;out.allyFrom=impl_->allyFrom;
     out.allyTo=impl_->allyTo;out.allyAnnounce=impl_->allyAnnounce;
     out.soundRequests=impl_->soundRequests;out.soundToken=impl_->soundToken;out.soundIndex=impl_->soundIndex;

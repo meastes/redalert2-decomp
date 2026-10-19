@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/MissionDefinition.hpp"
 #include "assets/PreparedStringLookup.hpp"
+#include "sim/MessageColor.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
@@ -46,11 +47,11 @@ public:
         std::array<std::uint8_t,4> controlledEnabled{};
         std::array<MissionEventTimer,4> controlledTimers{};
         std::array<std::int32_t,4> controlledPadding{};
-        // Action11 and found-label lookup are recovered. CSF loading/UTF-8,
-        // color tokens and message-list insertion/presentation remain supplied.
+        // Action11, color and found-label lookup are recovered. CSF loading/
+        // UTF-8 and message-list insertion/presentation remain supplied.
         std::size_t textRequests=0;
         std::string textKey,textPayload;
-        std::int32_t textColorSelector=0,suppliedTextColor=0,textStyle=0;
+        std::int32_t textColorSelector=0,textColor=0,textStyle=0;
         std::uint32_t textDuration=0;
         // Action37 parent order is recovered. Value13-to-player-House lookup and
         // the final House child effects remain supplied in this bounded owner.
@@ -83,7 +84,7 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 public:
-    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup>);
+    BootCampMissionWorld(const MissionDefinition&,const Ini& map,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup>,const MessageColorTable&);
     ~BootCampMissionWorld();
     BootCampMissionWorld(const BootCampMissionWorld&)=delete;
     BootCampMissionWorld& operator=(const BootCampMissionWorld&)=delete;

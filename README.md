@@ -2,6 +2,9 @@
 
 [Original Boot Camp](docs/BOOT_CAMP.md) now has a bounded GI walking checkpoint.
 Run `./build.command`, `./test.command`, then `./run.command --boot-camp-walk`.
+The current workspace has the private message-color data prepared. For a fresh
+setup with the exact supplied base target, run the preparation command in
+[objective text lookup](docs/MESSAGE_TEXT_LOOKUP_1006.md) before starting Boot Camp.
 LMB selects the player GI; RMB moves over nearby flat ground; S stops; Space
 pauses. Original Infantry/Foot/Walk movement is verified against isolated original
 routines. The actual map now also owns shared visibility Cells, the exact private

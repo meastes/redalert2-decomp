@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## Color and joined text lookup — 2026-10-18 UTC
+
+Boot Camp requests now use recovered complete6715D0 and the private hash-pinned
+stock color table. A new same-guest proof joins complete action11 to actual color,
+duration, localization and CRT search/comparison. All4,816 fresh sequences match,
+including720 complete action11 calls. Normal/sanitizer/uncached replays retain
+4,816 hits/zero misses each; both current runners retain3,512 prior lookup/action
+sequences. Read [MESSAGE_TEXT_LOOKUP_1006.md](MESSAGE_TEXT_LOOKUP_1006.md).
+Canonical `private/boot-camp-20261018/message-text-fresh-a2/expected.json` SHA256:
+`eadaf5acb6730402a7d05b58608a2f72e5afafe0dd7cde97762342bd437a0676`.
+
+The copied color token is replaced by the actual signed-byte lookup result.
+Warm clones preserve their immutable table and independent request values.
+Prepared private `message-color-data.bin` is required; preparation/run/test and
+exact evidence commands are in the note. No runtime executable read was added.
+CSF loading/UTF-8/startup remain supplied; message insertion/display, missing
+localization fallback and nonzero locale remain outside this proof.
+
+Full builds,118 normal/117 sanitizer CTests,1,363 Python tests, both private owner
+checks and actual106-tick SDL input/drawing pass; arrival image inspected.
+Live objectives remain disabled. Private logs/command manifest/receipt are under
+`private/boot-camp-20261018/message-text-*`. Failed first replay audits are retained;
+the repaired driver regenerated fresh-a2, without relabeling original results.
+Costs/limits are in the note; local verification is not independent acceptance.
+
+Next recover actual message-list insertion/font/wrapping/lifetime and its drawing
+consumer. Remaining mission effects and live scheduling still gate Objective1.
+Both full games remain incomplete; goal active. No workers, Windows actions,
+downloads or runtime-read expansion.
+
 ## Found-label localization — 2026-10-18 UTC
 
 Objective requests now carry text from the user's `ra2.csf` through recovered

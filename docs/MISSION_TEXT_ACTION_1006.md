@@ -1,5 +1,10 @@
 # Mission action11 Text Trigger recovery
 
+The later [color/localization join](MESSAGE_TEXT_LOOKUP_1006.md) verifies complete
+action11 with actual color/duration/lookup/CRT children in one original guest.
+Production color now uses the exact private table. Message insertion/display
+remain supplied; the historical dispatcher-only receipt below is unchanged.
+
 The later [found-label lookup](STRING_LOOKUP_1006.md) supersedes the supplied
 key-passthrough localization below in the Boot Camp owner. It has a separate
 3,224-sequence original proof and immutable user-CSF association; this historical

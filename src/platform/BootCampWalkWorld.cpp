@@ -3,6 +3,7 @@
 #include "assets/PreparedData.hpp"
 #include "assets/VisibilityData.hpp"
 #include "assets/InfantrySubcellData.hpp"
+#include "assets/MessageColorData.hpp"
 #include "render/Lighting.hpp"
 #include "render/VoxelRaster.hpp"
 #include "assets/MapCellChildren.hpp"
@@ -104,7 +105,8 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         a.flag32d=1; // Supplied startup byte shared by sight, position and admission.
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
-    missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick,std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf")));
+    missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick,std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf")),
+        readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource));
     for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
         auto a=missionWorld_->structureResident(d.key);const auto size=structureSizes.at(d.key);
         const auto* input=map_->table.at(std::size_t(d.y*512+d.x));
