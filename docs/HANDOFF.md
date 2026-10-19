@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Both complete radar refresh branches share owners — 2026-10-19 UTC
+
+Complete634030 now joins actual zero-mode copy→marks/palette/pixels and actual
+nonzero632000 on the same stock software surface/pixel/lock, actor/House/scheme
+and bucket owners. Mark15F40 stays distinct from alliance30. Construction makes
+no queries; reference-owner checks and scoped restoration retain existing fault/
+refusal behavior. Read [RADAR_REFRESH_1006.md](RADAR_REFRESH_1006.md).
+
+All132 fresh sequences match216 actual refreshes (108/branch),108 copies/mark
+rebuilds,270 mark pixel calls and1,296 nonzero pixel entries (1,008 floor/discovery/
+write paths,741 reads). Both mode orders retain actual state across calls. Fresh
+legacy actor2,835/coverage404 proofs exactly retain prior commands/labels/outputs.
+Twenty-nine Python checks, five focused CTests/profile and15 guarded normal/
+sanitizer/uncached family replays pass. New original19.611s/native.041s; legacy
+original100.665/27.758s, native.259/.065s. Final config7.475/8.145s and builds
+6.928/8.365s. Initial Python case-count assertion228→132 was fixed before originals.
+OriginalA1 required-child guard caught absent type-flag/object-alliance coverage;
+A2 adds those cases and passes without weakening the guard. Failed audit retained;
+task/repair wall and early costs unavailable. Receipt:
+`private/boot-camp-20261019/radar-refresh-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next join the actual coverage caller to zero-mode refresh through this shared
+composition; preserve the old CoverageRadarBinding zero-mode refusal until that
+separate entry is proved. Then stock surface startup, production mutable counters/
+actor/House ownership, full warm discarded previews and House-map scan precede
+runtime coverage/image adoption and actual SDL acceptance. Initial records/
+associations/schedule, Building power and redraw remain supplied/open. Diplomacy/
+action37, ordinary SDL Objective1 and both games remain incomplete; goal active.
+No workers/Windows/downloads/runtime executable-read expansion.
+
 ## Stock coverage writers reach complete nonzero radar — 2026-10-19 UTC
 
 Complete6C83F0/6C86F0 now call actual634030/nonzero632000 on one shared

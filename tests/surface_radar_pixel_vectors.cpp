@@ -18,6 +18,9 @@
 #include "platform/CoverageRadar.hpp"
 #include "sim/RevealArea.hpp"
 #endif
+#ifdef RA2_RADAR_REFRESH
+#include "render/RadarRefresh.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 using namespace ra2;
@@ -34,7 +37,11 @@ void run(std::istream& in){
 #ifdef RA2_COVERAGE_RADAR
  need(bool(in>>op)&&op=='C');
 #else
+#ifdef RA2_RADAR_REFRESH
+ need(bool(in>>op)&&op=='X');
+#else
  need(bool(in>>op)&&op=='A');
+#endif
 #endif
 #else
  need(bool(in>>op)&&op=='M');
@@ -73,6 +80,11 @@ void run(std::istream& in){
  for(int i=10;i<12;++i)need(coverageFields[i]>=INT32_MIN&&coverageFields[i]<=INT32_MAX);
  need(coverageFields[12]>=0&&coverageFields[12]<3);
  need(f[0]==1&&f[9]!=0&&f[31]==0&&actorFields[5]==0&&actorFields[8]==0);
+#endif
+#ifdef RA2_RADAR_REFRESH
+ std::array<int,5> refreshFields{};for(auto& v:refreshFields)need(bool(in>>v));
+ need(refreshFields[0]>=0&&refreshFields[0]<2&&refreshFields[1]>=1&&refreshFields[1]<=2&&refreshFields[2]>=0&&refreshFields[2]<=2&&refreshFields[3]>=0&&refreshFields[3]<=1&&refreshFields[4]>=0&&refreshFields[4]<=255);
+ need(f[0]==1&&f[2]>=1&&f[2]<=5&&f[3]>=1&&f[3]<=3&&f[31]==0&&actorFields[5]==0&&actorFields[8]==0);
 #endif
  std::string tail;need(!(in>>tail));
  for(int i=0;i<33;++i)need(f[i]>=INT32_MIN&&f[i]<=((i==23)?std::int64_t(UINT32_MAX):INT32_MAX));
@@ -149,9 +161,16 @@ void run(std::istream& in){
 #ifdef RA2_COVERAGE_RADAR
 #include "coverage_radar_fixture.inc"
 #else
+#ifdef RA2_RADAR_REFRESH
+#include "radar_refresh_fixture.inc"
+#else
  if(f[0]){SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("zero-mode parent unsupported");},[&](auto& p){point=p;refreshRadarPixel(point,s);p=point;}};refreshSurfaces(refresh,scratch);}else refreshRadarPixel(point,s);
 #endif
+#endif
  std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(unsigned i=0;i<point.size();++i){
+#ifdef RA2_RADAR_REFRESH
+ continue;
+#endif
 #ifdef RA2_COVERAGE_RADAR
  if(i>=2)continue;
 #endif
@@ -177,6 +196,9 @@ void run(std::istream& in){
 #ifdef RA2_COVERAGE_RADAR
  std::cout<<"Q "<<unsigned(activeCoverage)<<' '<<coverageRange<<' ';for(auto b:coverageHouseDirty)std::cout<<unsigned(b)<<' ';
  for(int i=0;i<4;++i)std::cout<<std::bit_cast<std::int32_t>(flags12c[i])<<' '<<coverage130[i]<<' '<<coverage134[i]<<' '<<counts[i]<<' ';
+#endif
+#ifdef RA2_RADAR_REFRESH
+ std::cout<<"U ";for(auto b:refreshBitmapBytes)std::cout<<unsigned(b)<<' ';
 #endif
  std::cout<<'\n';
 }
@@ -212,6 +234,9 @@ void guards(){
 #endif
 #ifdef RA2_COVERAGE_RADAR
 #include "coverage_radar_guards.inc"
+#endif
+#ifdef RA2_RADAR_REFRESH
+#include "radar_refresh_guards.inc"
 #endif
  std::cout<<"surface radar pixel guards PASS\n";
 }
