@@ -2,6 +2,7 @@
 #include "platform/BootCampPreview.hpp"
 #include "platform/BootCampWalkWorld.hpp"
 #include "render/OwnedMessagePresentation.hpp"
+#include "render/MessageFrame.hpp"
 #include <fstream>
 #include "assets/MissionDefinition.hpp"
 #include "assets/StringTable.hpp"
@@ -76,7 +77,13 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
         if(world)return world->actor(int(id)).ground.position;
         return Coord{a.x*256+128,a.y*256+128,assets.cell(a.x,a.y)->z*104};};
     const auto project=[&](std::size_t id){const auto p=position(id);return view.project(p.x/256.,p.y/256.,p.z/104.);};
-    auto draw=[&]{view.drawMap();for(const auto& sp:sprites)sprite(view,sp,mission.actors[sp.actor],assets,world.get());};
+    std::uint32_t messageMilliseconds=0;
+    auto draw=[&](OwnedMessagePresentation* diagnostic=nullptr){
+        view.drawMap();for(const auto& sp:sprites)sprite(view,sp,mission.actors[sp.actor],assets,world.get());
+        if(diagnostic)return composeMessageFrame(*diagnostic,view.pixels,view.width,view.height,4000);
+        if(world)return composeMessageFrame(world->missionWorld().messages(),view.pixels,view.width,view.height,messageMilliseconds);
+        return MessageFrameResult{};
+    };
     draw();
     std::cout<<"Boot Camp content preview: "<<assets.mapName<<"; "<<mission.triggers.size()<<" original triggers, "<<sprites.size()<<(walking?" walking GI records (supplied startup/route/presentation)":" static GI sprites")<<". No mission actions execute.\n";
     if(!renderPath.empty()){view.writePpm(renderPath);return 0;}
@@ -85,6 +92,8 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
     std::unique_ptr<SDL_Renderer,RendererDelete> target(SDL_CreateRenderer(window.get(),nullptr));check(bool(target));
     std::unique_ptr<SDL_Texture,TextureDelete> texture(SDL_CreateTexture(target.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,view.width,view.height));check(bool(texture));
     bool running=true,paused=false;auto lastStep=SDL_GetTicks();int smokeStage=0,frames=0,player=-1,pausedTick=0;Coord start{},pausedAt{},savedDestination{},arrival{},stopped{};
+    std::unique_ptr<BootCampWalkWorld> diagnosticMessageWorld;
+    bool diagnosticMessagePresented=false;MessageFrameResult diagnosticFrame;
     std::array<int,24> savedQueue{};int previewSourceTick=-1,previewProcessCalls=-1,previewDiscoveryCalls=-1;
     for(const auto& sp:sprites)if(lower(mission.actors[sp.actor].house)==lower(mission.player)){player=int(sp.actor);break;}
     if(!smokeOutput.empty()){
@@ -134,7 +143,20 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                    std::tuple{messages.sounds().size(),messages.fills().size(),messages.lines().size()}!=messageRequests||
                    !discarded.arrivalNotifications||discarded.arrivalProcessCalls<1)
                     throw std::runtime_error("Discarded warm SDL arrival preview changed live world or renderer");
-                pushKey(SDLK_SPACE);smokeStage=5;
+                // Explicit presentation diagnostic only. Discovery is injected
+                // into an isolated mission clone, never ordinary live gameplay.
+                diagnosticMessageWorld=world->clone();auto& diagnostic=diagnosticMessageWorld->missionWorld();
+                diagnostic.messages().setMilliseconds(0);
+                if(!diagnostic.discoverStructure(1019675)||!diagnostic.messages().list().head||diagnostic.state().textPayload.empty())
+                    throw std::runtime_error("Diagnostic mission clone did not produce actual objective text");
+                composeMessageFrame(diagnostic.messages(),view.pixels,view.width,view.height,0);
+                smokeStage=40;
+            }else if(smokeStage==40){
+                if(!diagnosticMessagePresented||!diagnosticFrame.glyphStores||!diagnosticFrame.fillStores||
+                   world->tick()!=pausedTick||position(std::size_t(player))!=pausedAt||
+                   world->missionWorld().state().textRequests||world->missionWorld().messages().list().head)
+                    throw std::runtime_error("SDL diagnostic message presentation changed live mission/Walk state");
+                diagnosticMessageWorld.reset();pushKey(SDLK_SPACE);smokeStage=5;
             }else if(smokeStage==5&&!world->actor(player).walk.moving34){
                 const auto p=position(std::size_t(player));if(p.x/256!=start.x/256+2||p.y/256!=start.y/256)throw std::runtime_error("SDL GI did not reach clicked Cell");
                 arrival=p;view.writePpm((smokeOutput/"arrival.ppm").string());clickCell(start.x/256,start.y/256);smokeStage=6;
@@ -148,7 +170,15 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             }else if(smokeStage==9){
                 if(selected!=-1)throw std::runtime_error("SDL blank selection retained GI");
                 std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"owned_message_preview_isolation\": true,\n  \"visible_objective_text\": false,\n  \"objectives_enabled\": false\n}\n";
-                if(!receipt)throw std::runtime_error("Could not write walking SDL receipt");
+                receipt.close();
+                // Keep the baseline receipt's visible_objective_text:false as
+                // its LIVE-gameplay scope; this separate receipt names exactly
+                // what the isolated diagnostic displayed.
+                std::ofstream diagnosticReceipt(smokeOutput/"message-presentation.json");
+                diagnosticReceipt<<"{\n  \"isolated_mission_clone\": true,\n  \"discovery_injected\": true,\n  \"clock_milliseconds_supplied\": 4000,\n  \"actual_sdl_texture_presented\": "<<std::boolalpha<<diagnosticMessagePresented
+                    <<",\n  \"glyph_stores\": "<<diagnosticFrame.glyphStores<<",\n  \"fill_stores\": "<<diagnosticFrame.fillStores
+                    <<",\n  \"pixel_stores\": "<<diagnosticFrame.pixelStores<<",\n  \"live_objective_progression\": false,\n  \"original_frame_fidelity\": false\n}\n";
+                if(!receipt||!diagnosticReceipt)throw std::runtime_error("Could not write walking SDL receipt");
                 std::cout<<"Boot Camp SDL selection/move/drawing/pause/refusal/Stop/repeated order/deselection PASS\n";running=false;
             }
             if(++frames>512)throw std::runtime_error("SDL walking check exceeded frame bound");
@@ -196,7 +226,10 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             }
         }
         if(world&&!paused&&(!smokeOutput.empty()||SDL_GetTicks()-lastStep>=67)){world->step();lastStep=SDL_GetTicks();}
-        draw();check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),view.width*4));check(SDL_RenderTexture(target.get(),texture.get(),nullptr,nullptr));
+        messageMilliseconds=std::uint32_t(SDL_GetTicks());
+        const auto messageFrame=draw(diagnosticMessageWorld?&diagnosticMessageWorld->missionWorld().messages():nullptr);
+        if(diagnosticMessageWorld){diagnosticFrame=messageFrame;view.writePpm((smokeOutput/"diagnostic-objective.ppm").string());}
+        check(SDL_UpdateTexture(texture.get(),nullptr,view.pixels.data(),view.width*4));check(SDL_RenderTexture(target.get(),texture.get(),nullptr,nullptr));
         // Building/UI stand-ins are not actors, discovery producers or actions.
         check(SDL_SetRenderDrawColor(target.get(),80,150,210,255));
         for(const auto& actor:mission.actors)if(actor.kind==MissionActorKind::Structure) {
@@ -209,10 +242,10 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             check(SDL_SetRenderDrawColor(target.get(),100,255,100,255));SDL_FRect box{float(p.x-18),float(p.y-32),36,44};check(SDL_RenderRect(target.get(),&box));
         }
         check(SDL_SetRenderDrawColor(target.get(),12,18,24,255));SDL_FRect top{0,0,1024,92},bottom{0,642,1024,78};check(SDL_RenderFillRect(target.get(),&top));check(SDL_RenderFillRect(target.get(),&bottom));
-        check(SDL_SetRenderDrawColor(target.get(),235,240,245,255));text(target.get(),12,10,walking?"BOOT CAMP WALKING CHECKPOINT - direct routes; objective transitions are pending":"BOOT CAMP CONTENT PREVIEW - tutorial movement and objectives are not available yet");
+        check(SDL_SetRenderDrawColor(target.get(),235,240,245,255));text(target.get(),12,10,diagnosticMessageWorld?"DIAGNOSTIC MISSION CLONE - injected discovery; live objectives remain disabled":walking?"BOOT CAMP WALKING CHECKPOINT - direct routes; objective transitions are pending":"BOOT CAMP CONTENT PREVIEW - tutorial movement and objectives are not available yet");
         text(target.get(),12,28,localizedText(strings,mission.briefing));text(target.get(),12,650,status);
         text(target.get(),12,686,walking?"Supplied startup/route/15Hz schedule; approximate animation/palette/layering. No fog, audio or mission actions.":"Static GI frames and building markers; approximate placement/palette/layering. No fog, audio or mission actions.");
-        check(SDL_RenderPresent(target.get()));SDL_Delay(16);
+        check(SDL_RenderPresent(target.get()));if(diagnosticMessageWorld)diagnosticMessagePresented=true;SDL_Delay(16);
     }
     return 0;
 }

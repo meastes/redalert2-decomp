@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/OwnedMessagePresentation.hpp"
+#include "render/MessageFrame.hpp"
+#include "message_presentation_inspection.hpp"
 #include <iostream>
 #include <sstream>
 #include <type_traits>
@@ -94,10 +96,37 @@ void refusedDrawClone(){
     try{r->draw();}catch(const std::runtime_error& e){refused=std::string(e.what())=="Truncated or invalid asset range";}require(refused);
     MessageNode foreign;refused=false;try{r->focus(&foreign);}catch(const std::invalid_argument&){refused=true;}require(refused);
 }
+void frameCheck(const std::shared_ptr<const GameFont>& font){
+    auto c=config();c.fillPolicy=MessageFillPolicy::softwareDisplay;
+    auto p=std::make_unique<OwnedMessagePresentation>(font,c);
+    const std::vector<std::uint32_t> terrain(160*96,0xff123456);auto frame=terrain;
+    require(!composeMessageFrame(*p,frame,160,96,0).pixelStores&&frame==terrain);
+    require(insert(*p,u"ab X",1,true));
+    const auto drawn=composeMessageFrame(*p,frame,160,96,16); // Strict expiry equality retains.
+    require(!drawn.expired&&drawn.glyphStores&&drawn.fillStores&&frame.back()==terrain.back());
+    require(std::any_of(frame.begin(),frame.end(),[](auto v){return v==0xff000000;}));
+    require(std::any_of(frame.begin(),frame.end(),[](auto v){return v!=0xff000000&&v!=0xff123456;}));
+    const auto warm=MessagePresentationInspection::snapshot(*p);auto preview=p->clone();auto discarded=terrain;
+    require(composeMessageFrame(*preview,discarded,160,96,32).expired);
+    require(discarded==terrain&&MessagePresentationInspection::snapshot(*p)==warm);
+    frame=terrain;require(composeMessageFrame(*p,frame,160,96,32).expired&&frame==terrain);
+    require(insert(*p,u"X ab",-1,true));p->focus(p->list().head);
+    const auto before=MessagePresentationInspection::snapshot(*p);bool refused=false;
+    try{composeMessageFrame(*p,frame,160,96,1000);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&MessagePresentationInspection::snapshot(*p)==before&&frame==terrain);p->focus(nullptr);
+    // A failed observer must never survive its stack frame or enter a clone.
+    bool failed=false;try{p->draw([](char kind,auto,auto){if(kind=='W')throw std::runtime_error("observer failure");});}
+    catch(const std::runtime_error& e){failed=std::string(e.what())=="observer failure";}require(failed);
+    auto survivor=p->clone();p.reset();frame=terrain;
+    require(composeMessageFrame(*survivor,frame,160,96,256).glyphStores&&frame!=terrain);
+    const auto valid=MessagePresentationInspection::snapshot(*survivor);refused=false;
+    try{composeMessageFrame(*survivor,frame,159,96,1000);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&MessagePresentationInspection::snapshot(*survivor)==valid);
+}
 }
 int main(int argc,char** argv){try{
     require(argc==1||argc==2);auto font=std::make_shared<const GameFont>(argc==2?readFile(argv[1]):synthetic());
-    run(font,MessageFillPolicy::requestsOnly);run(std::move(font),MessageFillPolicy::softwareDisplay);refusedDrawClone();
+    frameCheck(font);run(font,MessageFillPolicy::requestsOnly);run(std::move(font),MessageFillPolicy::softwareDisplay);refusedDrawClone();
     bool refused=false;try{OwnedMessagePresentation bad(nullptr,config());}catch(const std::invalid_argument&){refused=true;}require(refused);
     auto c=config();c.surfaceWidth=0;refused=false;try{OwnedMessagePresentation bad(std::make_shared<const GameFont>(synthetic()),c);}catch(const std::invalid_argument&){refused=true;}require(refused);
     std::cout<<"Owned message warm clone/source destruction/isolation PASS\n";return 0;

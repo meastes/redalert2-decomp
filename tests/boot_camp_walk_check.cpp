@@ -5,6 +5,7 @@
 #include "assets/PreparedData.hpp"
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
+#include "render/MessageFrame.hpp"
 #include <type_traits>
 #include <iostream>
 #include <sstream>
@@ -544,13 +545,17 @@ int main(int argc,char** argv){try{
         require(messageFork->missionWorld().messages().list().head!=messageOwner.list().head&&
                 messageFork->missionWorld().messages().pixels().data()!=messageOwner.pixels().data(),
                 "Full world clone must remap warm message ownership");
-        messageFork->missionWorld().messages().setMilliseconds(256);messageFork->missionWorld().messages().draw();
+        std::vector<std::uint32_t> messageFrame(1024*720,0xff123456);
+        const auto composed=composeMessageFrame(messageFork->missionWorld().messages(),messageFrame,1024,720,256);
+        require(composed.glyphStores&&composed.fillStores&&messageFrame.back()==0xff123456,
+                "Full world message composition must forward actual writes and retain unrelated ARGB pixels");
         (void)messageFork->composeUpdatePositionPreviewSequence(player,2);
         messageFork->missionWorld().messages().setMilliseconds(100000);messageFork->missionWorld().messages().expire();
         require(snapshot(*messageWorld)==messageBefore&&renderer.pixels==pixels&&renderer.pixels.data()==pixelBacking&&renderer.camera==camera,
                 "Discarded full message/arrival preview changed warm live world or renderer");
         auto messageSurvivor=messageWorld->clone();messageWorld.reset();
-        messageSurvivor->missionWorld().messages().setMilliseconds(256);messageSurvivor->missionWorld().messages().draw();
+        require(composeMessageFrame(messageSurvivor->missionWorld().messages(),messageFrame,1024,720,256).glyphStores,
+                "Message frame composition must continue after source world destruction");
         (void)messageSurvivor->composeUpdatePositionPreviewSequence(player,2);messageSurvivor->missionWorld().drainDeferred();
         std::cout<<"Warm full world objective messages: insertion/drawing/expiry/discard/source-destruction PASS\n";
         std::cout<<"Warm Walk/visibility/mission clones: moved/warm/fallback/queued/drained/source-destruction/bounded refusal/renderer isolation PASS\n";
