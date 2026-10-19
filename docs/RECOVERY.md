@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Frame depth refresh](FRAME_DEPTH_REFRESH_1006.md) now recovers complete7761C0
+including its late block, actual stock surface children, single-wrap arithmetic
+and omitted short-span tail.607 original sequences compare ordered stores and
+full backing. The actual6A33F0 seam now clears the existing Renderer depth plane
+before Building requests without restoring it. Terrain4754B0/52C230 and remaining
+entered6A45A0 children remain open; frame/sight/arrival/Objective1 stay unscheduled.
+
 [Frame region preparation](FRAME_REGION_PREPARATION_1006.md) now recovers complete
 6A33F0 on the actual Renderer regions/Boot Camp Cell queue.403 original sequences
 verify local clipping, reverse live removal and late Cell traversal; the native
