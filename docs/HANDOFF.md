@@ -1,5 +1,28 @@
 # Handoff — original Boot Camp recovery
 
+## Complete alliance notification parent — 2026-10-19 UTC
+
+Separate complete4EC5E0 now traverses borrowed live House owners, stores191 and
+issues ordered MakeAlly/MakeEnemy requests with announce0. Preserve cached rule
+before session AL, mode-dependent134/135, null/13D skips, self/duplicate pairs and
+live count/backing after calls. Recursive children/session effects remain supplied;
+this entry is unscheduled and unjoined to production/action37. Read
+[HOUSE_ALLIANCE_NOTIFICATION_1006.md](HOUSE_ALLIANCE_NOTIFICATION_1006.md).
+
+All1,102 fresh original parent sequences match, including996 supplied session,
+496 MakeAlly and308 MakeEnemy calls. Both targeted builds,5 normal/5 sanitizer
+focused CTests,20 Python tests and12 guarded new/prior replays pass. App/Boot Camp
+owner hashes retain prior shared-House SDL scope; no new GUI/objective claim.
+Originals0.245s/native0.027s; other measured checks in private validation records.
+First builds needed CMake configuration; initial build/configuration/repair/task
+wall costs unavailable. No whole inventory/cache/closed finalizer rerun.
+Receipt: `private/boot-camp-20261018/alliance-notify-receipt-a1.json`.
+
+Next recover MakeEnemy4E5A70 and its entered children, then compose recursive
+diplomacy and shared grid/map/redraw/type/image effects before action37 adoption.
+Team/audio/scheduling/UI/ordinary SDL Objective1 remain open; both games incomplete
+and goal active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Shared production House ownership — 2026-10-19 UTC
 
 Movement, discovery and visibility now borrow one mission House's index/mask/flags.

@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Alliance notification](HOUSE_ALLIANCE_NOTIFICATION_1006.md) recovers complete
+4EC5E0 traversal/store/call ordering over borrowed live Houses. All1,102 fresh
+original parents match, including session low-byte and late registry mutations.
+Recursive MakeAlly/MakeEnemy and session effects remain supplied; production/
+action37 adoption stays open. No public code, dependency or runtime read added.
+
 [Shared production Houses](BOOT_CAMP_SHARED_HOUSES_1006.md) now place the
 movement/sight index and alliance mask beside discovery flags on one mission
 owner. Pure borrowed getters and exact subobject pointers remove copied Houses;
