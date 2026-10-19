@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Stock font ownership — 2026-10-18 UTC
+
+Successful ordinary fonT constructor/loader/fallback and actual metric consumers
+now match52 fresh original sequences, including the user's stock GAME.FNT and
+synthetic dimensions/index/fallback cases. Read [GAME_FONT_1006.md](GAME_FONT_1006.md).
+Canonical `private/boot-camp-20261018/game-font-fresh-a1/expected.json` SHA256:
+`9469f5c21b91ba57633b44c8f523cd10f8db38a557383072665b5cbcb8704596`.
+Normal/sanitizer/uncached replays each retain52 hits/zero misses; both metric
+runners retain all6,177 prior sequences. File/heap/SetRect/untouched fill remain
+supplied. Alternate FoNt, failures, destruction and global startup stay open.
+
+Both builds,120 normal/119 sanitizer CTests and1,371 Python tests pass. Application
+and both owner-check binaries remain identical to the7e01e4b receipt; prior SDL
+evidence is retained without rerunning. Font ownership remains unwired; no
+visible objective or live sight follows. Commands/costs/limits/private receipt
+are in the note. Local verification is not independent acceptance.
+
+Next recover complete message insertion5B4DA0 buffers/list/lifetime/recursive
+continuation, then actual metric caller and glyph drawing. Live arrival/sight
+and remaining effects still gate Objective1. Both games remain incomplete; goal
+active. No workers, Windows actions, downloads or runtime executable-read expansion.
+
 ## Complete message font metrics — 2026-10-18 UTC
 
 Readable SDL-free measurement4314B0, width wrapper431690 and fitting431710 now

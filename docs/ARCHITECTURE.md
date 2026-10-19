@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Stock font ownership](GAME_FONT_1006.md) binds immutable ordinary fonT header/
+indices/glyph/fallback records to existing metrics. Successful loader/fallback and
+actual consumers match52 original sequences. This dependency remains unwired;
+insertion/drawing and live objective scheduling remain open.
+
 [Message font metrics](MESSAGE_FONT_METRICS_1006.md) add complete SDL-free
 measurement/width/prefix-fit algorithms over borrowed font index/glyph data.
 All6,177 original sequences match; actual font loading, message insertion/list/
