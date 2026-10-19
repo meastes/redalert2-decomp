@@ -22,6 +22,7 @@ struct MessageLineRequest {std::int32_t x,y,bottom;std::uint32_t color,alpha;};
 // record, link, focus, callback and pixel backing belongs to this instance.
 // Fill/line/audio requests are recorded only, explicitly NOT rasterized/played.
 class OwnedMessagePresentation {
+    friend struct MessagePresentationInspection; // Test-only source mutation snapshots.
     std::shared_ptr<const GameFont> asset_;
     MessagePresentationConfig config_;
     MessageList list_;

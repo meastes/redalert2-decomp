@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampWalkWorld.hpp"
+#include "platform/BootCampMessages.hpp"
 #include "assets/PreparedData.hpp"
 #include "assets/VisibilityData.hpp"
 #include "assets/InfantrySubcellData.hpp"
@@ -106,7 +107,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
     missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick,std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf")),
-        readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource));
+        readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource),makeBootCampMessages(assets));
     for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"){
         auto a=missionWorld_->structureResident(d.key);const auto size=structureSizes.at(d.key);
         const auto* input=map_->table.at(std::size_t(d.y*512+d.x));
@@ -402,6 +403,7 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
          a.object.mission.current373,position.state59a,position.state59c,positionTypeFootprint_},2,parent,effects);
     result.permissionSuccessContinuation=true;
     const auto missionAfter=missionWorld_->state();result.finalMissionTextRequests=missionAfter.textRequests;
+    for(auto* node=missionWorld_->messages().list().head;node;node=node->next)++result.finalMissionMessageLines;
     result.finalMissionDeferred=missionAfter.deferred;result.finalMissionTagInstances=missionAfter.tagInstances;
     result.tailActiveStore=a.flag32d;result.finalDiscovered=a.object.mission.current373;
     const auto& house=missionWorld_->house(a.object.mission.owner);

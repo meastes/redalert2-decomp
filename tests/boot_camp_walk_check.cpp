@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampWalkWorld.hpp"
+#include "platform/BootCampMessages.hpp"
+#include "message_presentation_inspection.hpp"
 #include "assets/PreparedData.hpp"
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
@@ -44,7 +46,7 @@ struct BootCampWalkWorldInspection {
         value(v.residentCount);value(v.reveals);value(v.revealAreas);value(v.sightAdds);value(v.sightRemovals);value(v.postSightCalls);
         value(v.maskCalls);value(v.mapQueries);value(v.fallbackStores);value(v.redraws);value(v.discoveryParents);value(v.cellNotifications);
         value(v.discoveredResidents);value(v.refreshes);value(v.lastCell);value(v.lastResident);value(v.currentHouse);value(v.fallbackPoint);
-        return result;
+        return result+MessagePresentationInspection::snapshot(w.missionWorld().messages());
     }
 };
 }
@@ -118,11 +120,11 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
     return true;
 }
-void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors){
+void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const Ini& rules,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors,const GameAssets& assets){
     int sourceFrame=17,cloneFrame=321;
     auto live=[&]{
         const Ini localSource=source,localRules=rules;
-        return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame,strings,colors);
+        return std::make_unique<BootCampMissionWorld>(mission,localSource,localRules,sourceFrame,strings,colors,makeBootCampMessages(assets));
     }(); // Cloning must not depend on constructor-only Ini argument lifetimes.
     auto resident=live->structureResident(1019675);
     resident.position88={1234,5678,9};resident.next=1019676;resident.width=3;resident.height=2;
@@ -133,9 +135,15 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
             initial->structureResident(1019675).identity!=resident.identity,
             "Clone must preserve resident values with independent stable identities");
     for(const auto& [id,h]:live->houses())require(&h!=&initial->house(id),"Clone must own independent Houses");
-    const auto liveBefore=live->state();
+    const auto liveBefore=live->state();const auto liveMessagesBefore=MessagePresentationInspection::snapshot(live->messages());
     require(initial->discoverStructure(1019675),"Initial clone must execute discovery on its own Tag/action graph");
     const auto queued=initial->state();
+    require(initial->messages().list().head&&initial->messages().list().head->flags==0xc046u&&
+            initial->messages().list().head->identifier==0&&!live->messages().list().head,
+            "Objective callback must insert only into its owned clone list");
+    initial->messages().setMilliseconds(128);initial->messages().draw();
+    require(!initial->messages().fills().empty()&&std::any_of(initial->messages().pixels().begin(),initial->messages().pixels().end(),[](auto v){return v!=0;}),
+            "Actual objective payload must draw stock-font pixels in the cloned canvas");
     require(queued.textRequests==1&&queued.textPayload==strings->text("MISSION:Objective1")&&queued.textPayload!=queued.textKey&&queued.deferred==2&&queued.taggedStructures==0&&
             queued.controlledTimers[1].start==cloneFrame&&queued.controlledTimers[3].start==cloneFrame,
             "Cloned callbacks must use the clone's frame and mission owners");
@@ -143,7 +151,12 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
             "Clone discovery must not mutate source mission or residents");
     for(const auto& [id,h]:live->houses())require(!h.discovered13c&&h.buildingType1b4==-1,
             "Clone discovery must not write source Houses");
+    require(MessagePresentationInspection::snapshot(live->messages())==liveMessagesBefore,"Cloned objective drawing changed live message owners");
     auto pending=initial->clone(sourceFrame);
+    require(pending->messages().pixels().data()!=initial->messages().pixels().data()&&
+            std::equal(pending->messages().pixels().begin(),pending->messages().pixels().end(),initial->messages().pixels().begin())&&
+            pending->messages().list().head!=initial->messages().list().head&&pending->messages().asset()==initial->messages().asset(),
+            "Warm mission clone needs independent message nodes/pixels and shared immutable glyphs");
     require(sameMissionState(pending->state(),queued),"Warm clone must retain queued cleanup/action/timer values");
     for(const auto& [id,h]:initial->houses()){
         const auto& other=pending->house(id);
@@ -152,6 +165,7 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
                 "Warm clone must preserve all discovery House fields");
     }
     initial.reset(); // A stale callback, recipient or deferred pointer now fails under ASan.
+    pending->messages().setMilliseconds(256);pending->messages().draw();
     pending->drainDeferred();
     const auto drained=pending->state();
     require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
@@ -160,12 +174,15 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     require(sameMissionState(live->state(),liveBefore),"Clone cleanup must not drain the source");
     auto cleaned=pending->clone(cloneFrame);pending.reset();
     require(sameMissionState(cleaned->state(),drained),"After-cleanup clone must retain full warm state");
+    cleaned->messages().setMilliseconds(100000);require(cleaned->messages().expire()&&!cleaned->messages().list().head,"Cloned objective lifetime must expire on its own explicit clock");
+    cleaned->messages().draw();
     cleaned->drainDeferred();
     require(!cleaned->discoverStructure(1019675)&&sameMissionState(cleaned->state(),drained),
             "After-cleanup clone must preserve discovery and avoid duplicate actions");
     // Exercise the second Building and fresh callbacks after destroying source.
     auto survivor=live->clone(cloneFrame);live.reset();
     require(survivor->discoverStructure(1019676),"Clone must survive destruction of source owners");
+    survivor->messages().setMilliseconds(256);survivor->messages().draw();
     survivor->drainDeferred();
     require(survivor->state().tagFreed&&survivor->state().revealObject==1019676,
             "Second Building must retain the clone's active identity and cleanup recipients");
@@ -203,7 +220,7 @@ int main(int argc,char** argv){try{
     const auto colors=readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource);
     auto invalidColors=readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin"));
     {auto bytes=*invalidColors.storage;bytes.back()^=1;bool refused=false;try{(void)readMessageColorData(Data(std::move(bytes)),assets.engineDataSource);}catch(const std::runtime_error&){refused=true;}require(refused,"Changed message-color bytes must refuse");}
-    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors);BootCampWalkWorld world(assets,mission,source,rules,art);
+    const auto mission=readMissionDefinition(source);missionCloneCheck(mission,source,rules,strings,colors,assets);BootCampWalkWorld world(assets,mission,source,rules,art);
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
@@ -222,7 +239,7 @@ int main(int argc,char** argv){try{
 
     {
         auto missing=mission;missing.triggers.at("043b011c").actions[5].arguments[0]="missing-target";int frame=0;
-        BootCampMissionWorld trial(missing,source,rules,frame,strings,colors);
+        BootCampMissionWorld trial(missing,source,rules,frame,strings,colors,makeBootCampMessages(assets));
         bool refusedTarget=false;try{(void)trial.discoverStructure(1019675);}
         catch(const std::invalid_argument& e){refusedTarget=std::string(e.what()).find("not owned")!=std::string::npos;}
         require(refusedTarget,"Missing Trigger control target must not become no-op success");
@@ -500,7 +517,7 @@ int main(int argc,char** argv){try{
         require(near.move(player,68,92,previewStatus),"Objective preview needs a later supported order");
         const auto nearBefore=snapshot(near);const auto nearMission=near.missionWorld().state();
         const auto objective=near.composeUpdatePositionPreview(player);
-        require(nearMission.textRequests==0&&objective.finalMissionTextRequests==1&&objective.finalMissionDeferred==2&&
+        require(nearMission.textRequests==0&&objective.finalMissionTextRequests==1&&objective.finalMissionMessageLines>0&&objective.finalMissionDeferred==2&&
                 objective.finalMissionTagInstances==0&&snapshot(near)==nearBefore&&sameMissionState(near.missionWorld().state(),nearMission),
                 "Actual arrival sight must execute and discard cloned discovery/Tag/action/cleanup writes");
         std::cout<<"Discarded warm objective arrival: text requests="<<objective.finalMissionTextRequests<<" deferred="<<objective.finalMissionDeferred<<" source unchanged\n";
@@ -512,6 +529,24 @@ int main(int argc,char** argv){try{
                 rendering==std::tuple{renderer.terrainRejections,renderer.sceneryPixels,renderer.sceneryShadowPixels,renderer.shadowBuilds,renderer.shadowHits,renderer.voxelBuilds,renderer.voxelHits},
                 "Discarded preview must preserve warm renderer values and backing");
         renderer.drawMap();require(renderer.pixels==pixels,"Warm renderer redraw after preview must retain the baseline output");
+        // Compose objective discovery on an owned full world, warm its actual
+        // message canvas, then discard arrival/drawing/expiry in another clone.
+        auto messageWorld=trial.clone();messageWorld->missionWorld().discoverStructure(1019675);
+        auto& messageOwner=messageWorld->missionWorld().messages();messageOwner.setMilliseconds(128);messageOwner.draw();
+        require(messageOwner.list().head&&!messageOwner.fills().empty(),"Full world must own actual objective messages");
+        const auto messageBefore=snapshot(*messageWorld);auto messageFork=messageWorld->clone();
+        require(messageFork->missionWorld().messages().list().head!=messageOwner.list().head&&
+                messageFork->missionWorld().messages().pixels().data()!=messageOwner.pixels().data(),
+                "Full world clone must remap warm message ownership");
+        messageFork->missionWorld().messages().setMilliseconds(256);messageFork->missionWorld().messages().draw();
+        (void)messageFork->composeUpdatePositionPreviewSequence(player,2);
+        messageFork->missionWorld().messages().setMilliseconds(100000);messageFork->missionWorld().messages().expire();
+        require(snapshot(*messageWorld)==messageBefore&&renderer.pixels==pixels&&renderer.pixels.data()==pixelBacking&&renderer.camera==camera,
+                "Discarded full message/arrival preview changed warm live world or renderer");
+        auto messageSurvivor=messageWorld->clone();messageWorld.reset();
+        messageSurvivor->missionWorld().messages().setMilliseconds(256);messageSurvivor->missionWorld().messages().draw();
+        (void)messageSurvivor->composeUpdatePositionPreviewSequence(player,2);messageSurvivor->missionWorld().drainDeferred();
+        std::cout<<"Warm full world objective messages: insertion/drawing/expiry/discard/source-destruction PASS\n";
         std::cout<<"Warm Walk/visibility/mission clones: moved/warm/fallback/queued/drained/source-destruction/bounded refusal/renderer isolation PASS\n";
 
     }

@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Boot Camp message owners](BOOT_CAMP_MESSAGE_OWNERS_1006.md) now require actual
+message state in mission/world composition and warm clones. Native objective
+insertion/drawing/expiry/source-destruction and full renderer isolation pass.
+Actual SDL baseline is retained; visible objective text and live scheduling remain open.
+
 [Mission text presentation](MISSION_MESSAGE_PRESENTATION_1006.md) joins actual
 action11/color/localization through insertion/lifecycle/text pixels on the stable
 native message owner. All123 original sequences match. UTF-8 association remains

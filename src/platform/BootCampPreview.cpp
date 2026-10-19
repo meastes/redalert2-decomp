@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampPreview.hpp"
 #include "platform/BootCampWalkWorld.hpp"
+#include "render/OwnedMessagePresentation.hpp"
 #include <fstream>
 #include "assets/MissionDefinition.hpp"
 #include "assets/StringTable.hpp"
@@ -114,6 +115,12 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                 // deliberately unchanged; only this smoke path invokes it.
                 const auto pixels=view.pixels;const auto* backing=view.pixels.data();const auto camera=view.camera;
                 const auto visibility=world->visibilityWorld().state();const auto missionState=world->missionWorld().state();
+                const auto& messages=world->missionWorld().messages();
+                const std::vector<std::uint16_t> messagePixels(messages.pixels().begin(),messages.pixels().end());
+                const auto* messageBacking=messages.pixels().data();const auto messageSlots=messages.list().text;const auto messageAvailable=messages.list().available;
+                const auto* messageHead=messages.list().head;const auto messageNodes=messages.allocatedNodes();
+                const auto messageFont=std::tuple{messages.font().color,messages.font().pitch,messages.font().origin,messages.font().clip,messages.font().clipping};
+                const auto messageRequests=std::tuple{messages.sounds().size(),messages.fills().size(),messages.lines().size()};
                 previewSourceTick=world->tick();const auto discarded=world->composeUpdatePositionPreview(player);
                 previewProcessCalls=discarded.arrivalProcessCalls;previewDiscoveryCalls=discarded.discoveryCalls;
                 if(world->tick()!=previewSourceTick||position(std::size_t(player))!=pausedAt||
@@ -121,6 +128,10 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                    view.pixels!=pixels||view.pixels.data()!=backing||view.camera!=camera||
                    world->visibilityWorld().state().mapQueries!=visibility.mapQueries||
                    world->missionWorld().state().textRequests!=missionState.textRequests||
+                   messages.pixels().data()!=messageBacking||!std::equal(messagePixels.begin(),messagePixels.end(),messages.pixels().begin())||
+                   messages.list().text!=messageSlots||messages.list().available!=messageAvailable||messages.list().head!=messageHead||messages.allocatedNodes()!=messageNodes||
+                   std::tuple{messages.font().color,messages.font().pitch,messages.font().origin,messages.font().clip,messages.font().clipping}!=messageFont||
+                   std::tuple{messages.sounds().size(),messages.fills().size(),messages.lines().size()}!=messageRequests||
                    !discarded.arrivalNotifications||discarded.arrivalProcessCalls<1)
                     throw std::runtime_error("Discarded warm SDL arrival preview changed live world or renderer");
                 pushKey(SDLK_SPACE);smokeStage=5;
@@ -136,7 +147,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                 pushMouse(SDL_BUTTON_LEFT,{20,500});smokeStage=9;
             }else if(smokeStage==9){
                 if(selected!=-1)throw std::runtime_error("SDL blank selection retained GI");
-                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"objectives_enabled\": false\n}\n";
+                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"owned_message_preview_isolation\": true,\n  \"visible_objective_text\": false,\n  \"objectives_enabled\": false\n}\n";
                 if(!receipt)throw std::runtime_error("Could not write walking SDL receipt");
                 std::cout<<"Boot Camp SDL selection/move/drawing/pause/refusal/Stop/repeated order/deselection PASS\n";running=false;
             }

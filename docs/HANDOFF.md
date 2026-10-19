@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Boot Camp owns actual objective messages — 2026-10-19 UTC
+
+The bounded mission now requires an owned message presentation. Its actual
+text callback inserts via the verified adapter; warm mission/world clones retain
+independent nodes/slots/focus/font/canvas/clock/requests and fresh callbacks.
+Private-data checks now draw actual objective payloads, expire clone messages,
+retain full warm source/renderer snapshots and continue after source destruction.
+Discarded arrival reports actual message lines as well as request/deferred counts.
+Read [BOOT_CAMP_MESSAGE_OWNERS_1006.md](BOOT_CAMP_MESSAGE_OWNERS_1006.md).
+
+Both full builds,128 normal/127 sanitizer CTests and both private-data owner
+checks pass. Prior1,407 Python tests retain scope; no Python source/test changed.
+Both rebuilt mission-message runners retain123 original expectations on normal/
+sanitizer/uncached replays, zero misses. Sixteen older runners are hash-identical.
+The rebuilt app passes the106-tick actual SDL baseline and explicit message
+preview isolation: `private/boot-camp-20261018/boot-camp-messages-sdl-a2/`.
+Arrival image inspected; receipt says visible objective text/objectives disabled.
+Private receipt records identities/costs, including retained startup/display failures.
+
+Startup geometry/style/clock/audio/color associations remain supplied. The
+factory uses user GAME.FNT and LightGrey for all nine temporary color slots;
+it does not recover original scheme ordering. Fill/line/sound requests remain
+recorded only. No new runtime executable read/cache/dependency or original whole-
+chain proof. Local verification is not independent acceptance or visible SDL text.
+
+Next entered surface fill/line raster or explicit temporary adapter, ordinary
+SDL message timing/update/drawing and visible objective-text acceptance. Preserve
+warm preview isolation. Live sight/arrival and remaining effects still gate
+Objective1; both games remain incomplete, goal active. No workers, Windows
+actions/transfers or downloads.
+
 ## Mission text through owned insertion/pixels — 2026-10-19 UTC
 
 Actual action11/color/found localization/x87 now joins actual insertion/lifecycle/

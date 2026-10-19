@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
+#include "platform/MissionMessagePresentation.hpp"
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
 #include "sim/MissionCreateTeamAction.hpp"
@@ -115,6 +116,7 @@ struct BootCampMissionWorld::Impl {
     const Ini rules;
     std::shared_ptr<const PreparedStringLookup> strings;
     const MessageColorTable colors;
+    std::unique_ptr<OwnedMessagePresentation> messages;
     const std::int32_t& frame;
     const MissionTriggerDefinition& triggerDefinition;
     TagOwner tag;
@@ -180,8 +182,9 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionDeferredCleanupServices> cleanup;
     bool triggerBase=false,triggerFreed=false,tagBase=false,tagFreed=false;
 
-    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f,std::shared_ptr<const PreparedStringLookup> s,const MessageColorTable& c):mission(m),source(source),rules(rules),strings(std::move(s)),colors(c),frame(f),
+    Impl(const MissionDefinition& m,const Ini& source,const Ini& rules,const std::int32_t& f,std::shared_ptr<const PreparedStringLookup> s,const MessageColorTable& c,std::unique_ptr<OwnedMessagePresentation> presentation):mission(m),source(source),rules(rules),strings(std::move(s)),colors(c),messages(std::move(presentation)),frame(f),
         triggerDefinition(m.triggers.at(ObjectiveTrigger)),tag(m.tags.at(ObjectiveTag).persistence) {
+        if(!messages)throw std::invalid_argument("Boot Camp mission requires owned messages");
         if(!strings)throw std::invalid_argument("Boot Camp mission requires supplied CSF lookup owners");
         const auto& tagDefinition=mission.tags.at(ObjectiveTag);
         if(tagDefinition.trigger!=ObjectiveTrigger||tagDefinition.persistence!=0||triggerDefinition.id!=ObjectiveTrigger||
@@ -227,6 +230,7 @@ struct BootCampMissionWorld::Impl {
                     text.localize=[this](std::string_view key)->std::string_view{return strings->text(key);};
                     text.display=[this,&definition](const MissionTextRequest& request){
                         if(request.text!=strings->text(definition.arguments[0]))throw std::invalid_argument("Supplied Boot Camp localization payload differs");
+                        insertMissionMessage(*messages,request);
                         ++textRequests;textKey=definition.arguments[0];textPayload=request.text;textColor=request.color;
                         textStyle=request.style;textDuration=request.duration;
                     };
@@ -538,13 +542,15 @@ struct BootCampMissionWorld::Impl {
     }
 };
 
-BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors):impl_(std::make_unique<Impl>(mission,source,rules,frame,std::move(strings),colors)){}
+BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors,std::unique_ptr<OwnedMessagePresentation> messages):impl_(std::make_unique<Impl>(mission,source,rules,frame,std::move(strings),colors,std::move(messages))){}
 std::unique_ptr<BootCampMissionWorld> BootCampMissionWorld::clone(const std::int32_t& frame)const{
-    auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame,impl_->strings,impl_->colors);
+    auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame,impl_->strings,impl_->colors,impl_->messages->clone());
     impl_->copyWarmTo(*result->impl_);
     return result;
 }
 BootCampMissionWorld::~BootCampMissionWorld()=default;
+OwnedMessagePresentation& BootCampMissionWorld::messages(){return *impl_->messages;}
+const OwnedMessagePresentation& BootCampMissionWorld::messages()const{return *impl_->messages;}
 BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(int actorKey){
     auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
     return {&a,r.position88,r.next,r.flags14,r.alternate79,r.eligible5a0,r.typeMapFlag205,r.width,r.height};
