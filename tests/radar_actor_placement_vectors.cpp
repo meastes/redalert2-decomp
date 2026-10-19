@@ -17,7 +17,7 @@ void run(std::istream& in){
  s.project631BA0=[&](auto p,auto clamp){int a=px,b=py;if(clamp){a=std::min(std::max(a,0),15);b=std::min(std::max(b,0),11);}std::cout<<"P "<<unsigned(clamp)<<' '<<p.x<<' '<<p.y<<' '<<p.z<<' '<<a<<' '<<b<<' ';return RadarShapePoint{a,b};};
  s.permission2F8=[&](auto& v){need(v==0);v=status;std::cout<<"E "<<status<<' '<<permission<<' ';if(mutation==1){coords={-65537,65535,312};std::cout<<"M 1 ";}return unsigned(permission);};
  s.rectangle78=[&]{std::cout<<"G ";if(mutation==2){registered=0;std::cout<<"M 2 ";}return RefreshRect{0,0,16,12};};
- s.visibility63B5B0=[](auto mode,auto point){need(mode==5);std::cout<<"B "<<point<<' ';};
+ s.radarEvent63B5B0=[](auto mode,auto point){need(mode==5);std::cout<<"B "<<point<<' ';};
  s.cell1AC=[&](auto n)->const void*{need(n==1);std::cout<<"C 1 ";return &cell;};
  s.permitted55A740=[&](auto p){need(p==&cell);std::cout<<"U "<<allowed<<' ';return unsigned(allowed);};
  s.insert420=[&]{std::cout<<"I "<<x<<' '<<y<<' '<<unsigned(registered)<<' ';registered=1;

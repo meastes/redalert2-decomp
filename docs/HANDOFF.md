@@ -1,5 +1,18 @@
 # Handoff — original Boot Camp recovery
 
+## Placement event inspection and local-player boundary — 2026-10-20 UTC
+
+[Placement event inspection](RADAR_PLACEMENT_EVENT_1006.md) corrects the
+misleading visibility63B5B0 callback name to radarEvent63B5B0. The complete
+inspected parent tests record proximity and allocates/constructs a record;
+constructor effects remain unverified. This is not evidence of a direct Cell
+visibility setter. Recovered local2F8 preserves zero placement status, so local
+GI placement bypasses this event and nonlocal height/Cell7C children. A new
+actual-owner test installs throwing height/2FC probes to check that boundary.
+Do not generalize it to enemy structures or all sight-touched actors. Next trace
+those actual caller effects/identities toward Boot Camp arrival integration.
+Runtime sight and ordinary SDL Objective1 remain off; both games incomplete.
+
 ## Infantry and Building radar permission — 2026-10-20 UTC
 
 Complete Infantry6D7A10 and Building452220 now compose on actual actor/type/

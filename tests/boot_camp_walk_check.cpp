@@ -1017,6 +1017,15 @@ int main(int argc,char** argv){try{
                         const std::uint32_t session=0;int status=0x12345;
                         require(callers.markerPermission(&actor,status,session)&&status==0x12345,
                                 "Actual local GI permission must preserve the supplied status word and need no unentered children");
+                        // The actual local player branch must not pull in nonlocal
+                        // height/Cell7C/visibility dependencies even in mode2/elite.
+                        RadarPermissionServices unentered;
+                        unentered.height1B0=[]() -> std::int32_t {throw std::logic_error("Local permission queried height");};
+                        unentered.eligible2FC=[]() -> std::uint32_t {throw std::logic_error("Local permission queried Cell7C");};
+                        actor.veterancy118=2.;position.mode1b8=2;
+                        require(callers.markerPermission(&actor,status,session,unentered)&&status==0x12345,
+                                "Actual local GI permission must bypass height/2FC and preserve status even in mode2/elite");
+                        actor.veterancy118=0.;position.mode1b8=0;
                         actor.radar325=255;type.radarAA7=255;
                         require(!callers.markerPermission(&actor,status,session),"Actual325 must precede typeAA7 bypass");
                         actor.radar325=0;actor.object.mission.current373=0;
@@ -1033,7 +1042,7 @@ int main(int argc,char** argv){try{
                         placement.project631BA0=[&](auto p,auto clamp){RadarShapePoint out{},input{p.x,p.y};projectRadarMarker(out,input,clamp,projection);return out;};
                         placement.rectangle78=[&]{RefreshRect out{};return *storage.first()->table->rect78(*storage.first(),out);};
                         std::vector<std::pair<int,std::uint32_t>> visibilityRequests;
-                        placement.visibility63B5B0=[&](auto mode,auto packed){visibilityRequests.emplace_back(mode,packed);};
+                        placement.radarEvent63B5B0=[&](auto mode,auto packed){visibilityRequests.emplace_back(mode,packed);};
                         callers.placeMarkerWithPermission(storage,&actor,1,loading,session,children,placement);
                         require(actor.radarRegistered37b==1&&visibilityRequests.empty(),"Actual local permission must register without inventing status effects");
                         draw();require(storage.getDisplayPixel(actor.radarX1a0,actor.radarY1a4)==0x1234,

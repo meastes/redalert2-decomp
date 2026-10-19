@@ -1,5 +1,8 @@
 # Complete actor radar placement parent
 
+See [subsequent event inspection](RADAR_PLACEMENT_EVENT_1006.md) for the corrected
+63B5B0 name and local-player dependency boundary; constructor effects remain open.
+
 The subsequent [permission recovery](RADAR_ACTOR_PERMISSION_1006.md) supersedes
 the permission next-step below and replaces the supplied choice in the explicit
 joined seam. Other effect and scheduling boundaries remain.
