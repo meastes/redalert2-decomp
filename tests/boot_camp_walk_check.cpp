@@ -7,6 +7,7 @@
 #include "render/Renderer.hpp"
 #include "render/MessageFrame.hpp"
 #include "render/GiSpriteDirection.hpp"
+#include "render/PreparedRadarAssets.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include <type_traits>
@@ -19,6 +20,8 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static auto& radarPrepared(BootCampWalkWorld& w){return *w.prepared_;}
+    static auto& radarCell(BootCampWalkWorld& w,std::size_t id){return w.map_->cells.at(id).attributes;}
     static auto& threatType(BootCampWalkWorld& w){return w.threat598_;}
     static auto& positionMutable(BootCampWalkWorld& w,int id){return w.positions_.at(id);}
     static auto movementHouse(const BootCampWalkWorld& w,int id){return w.walking_->admission_.gates.houses.at(id);}
@@ -417,6 +420,41 @@ int main(int argc,char** argv){try{
             "Retained overlay registry must preserve actual type/index association");
         require(p.resourceTypes[0].value==50&&p.resourceTypes[1].value==100&&p.resourceTypes[2].value==50&&p.resourceTypes[3].value==50,
                 "Day1 Value-only inputs must reach shared resource records");
+        CellRadarColorServices radar;int missing=0;
+        bindPreparedRadarAssets(radar,p,assets.store,0,[&](int){++missing;});
+        // Supplied empty resident query/brightness/clearTile; asset callbacks
+        // borrow the existing actual type, Data and resource records.
+        radar.resident471760=[](auto,auto){return false;};radar.theaterScale=[] {return 1.0f;};const int clear=0;
+        const auto actualCell=[&](int overlay)->const MapCellAttributes&{
+            for(const auto& c:p.cells)if(c.attributes.overlay==overlay&&!(c.attributes.input.flags&0x100))return c.attributes;
+            throw std::runtime_error("Day1 radar asset Cell missing");
+        };
+        require(p.resourceTypes.at(2).index==2&&p.resourceTypes.at(2).imageIndex==127&&
+                radar.resource5DC0B0(127)==2&&radar.resource5DC0B0(168)==-1&&radar.resource5DC0B0(-1)==-1&&!missing,
+                "Actual ore/rock classification must use the retained type/resource registries");
+        RadarRGB first{},second{};const auto& oreCell=actualCell(127);
+        require(&radar.type(radar.primary(oreCell.input.tile))==&p.tileImages.at(oreCell.input.tile),"Radar must borrow the canonical TMP type");
+        cellRadarColors(oreCell,clear,first,second,radar);
+        require(first==RadarRGB{170,170,130}&&second==first,"Actual Day1 ore must use recovered resource fallback color");
+        cellRadarColors(actualCell(83),clear,first,second,radar);
+        require(first==RadarRGB{bridgeFile.u8(44),bridgeFile.u8(45),bridgeFile.u8(46)}&&second==first,
+                "Actual bridge Cell must select frame1 from its retained image");
+        const auto& rockCell=actualCell(168);cellRadarColors(rockCell,clear,first,second,radar);
+        const auto rockFrame=std::size_t(rockCell.overlayData);RadarRGB rockColor{};
+        if(rockFrame<std::uint32_t(std::int32_t(std::bit_cast<std::int16_t>(rock.u16(6)))))
+            rockColor={rock.u8(20+24*rockFrame),rock.u8(21+24*rockFrame),rock.u8(22+24*rockFrame)};
+        require(first==rockColor&&second==first,"Actual rock Cell must use its supplied frame header");
+        const auto flag=p.overlayInputs.at(127).tiberium;p.overlayInputs.at(127).tiberium=0;
+        require(!radar.overlay279(127)&&radar.resource5DC0B0(127)==-1,"Radar and classifier must read the same live type flag");
+        p.overlayInputs.at(127).tiberium=flag;
+        auto resources=std::move(p.resourceTypes);p.resourceTypes.clear();
+        cellRadarColors(oreCell,clear,first,second,radar);
+        require(missing==1&&first==RadarRGB{170,170,130}&&second==first,"Missing resource must log and retain zero-result resource color");
+        p.resourceTypes=std::move(resources);
+        bool refused=false;const auto animation=p.overlayInputs.at(127).cellAnim;p.overlayInputs.at(127).cellAnim=17;
+        try{cellRadarColors(oreCell,clear,first,second,radar);}catch(const std::invalid_argument&){refused=true;}
+        p.overlayInputs.at(127).cellAnim=animation;require(refused,"Unbound actual animation owner must refuse");
+        std::cout<<"Actual Day1 radar assets: canonical ore/bridge/rock Cells, shared type flags/resource fallback and animation refusal PASS\n";
     }
     const auto strings=std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf"));
     const auto colors=readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource);
@@ -426,6 +464,27 @@ int main(int argc,char** argv){try{
     for(const auto& cell:world.map().cells){const auto& input=cell.attributes.input;
         require(&world.visibilityWorld().at({input.position.x,input.position.y}).flags140==&input.flags,
                 "Every production visibility Cell must borrow actual terrain flags140");}
+    {
+        auto& prepared=BootCampWalkWorldInspection::radarPrepared(world);CellRadarColorServices radar;
+        bindPreparedRadarAssets(radar,prepared,assets.store,0);
+        radar.resident471760=[](auto,auto){return false;};radar.theaterScale=[] {return 1.0f;};const int clear=0;
+        std::size_t id=0;while(id<world.map().cells.size()&&world.map().cells[id].attributes.overlay!=127)++id;
+        require(id<world.map().cells.size(),"Mutable Day1 resource Cell missing");
+        auto& cell=BootCampWalkWorldInspection::radarCell(world,id);
+        require(&cell!=&prepared.cells.at(id).attributes&&cell.overlay==prepared.cells.at(id).attributes.overlay,
+                "Radar integration must read the application's mutable Cell rather than its initial seed");
+        const auto before=snapshot(world);RadarRGB first{},second{};
+        cellRadarColors(cell,clear,first,second,radar);
+        require(first==RadarRGB{170,170,130}&&second==first,"Mutable Day1 Cell must reach actual resource types");
+        const auto overlay=cell.overlay;cell.overlay=-1;
+        cellRadarColors(cell,clear,first,second,radar);
+        require(first!=RadarRGB{170,170,130}&&second==first&&prepared.cells.at(id).attributes.overlay==127,
+                "Radar must observe live Cell overlay changes without reading or mutating the initial seed");
+        cell.overlay=overlay;cellRadarColors(cell,clear,first,second,radar);
+        require(first==RadarRGB{170,170,130}&&second==first&&snapshot(world)==before,
+                "Restored radar query must preserve actual mission/Walk/visibility state");
+        std::cout<<"Production mutable radar Cell: shared prepared assets, live overlay removal/restoration and owner isolation PASS\n";
+    }
     require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
             "Fallback visibility flags must borrow the shared fallback Cell");
     {

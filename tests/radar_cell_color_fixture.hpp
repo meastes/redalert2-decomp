@@ -3,6 +3,7 @@
 #include "render/CellRadarColor.hpp"
 #include "render/OverlayRadarColor.hpp"
 #include "assets/OverlayImage.hpp"
+#include "assets/MapOverlay.hpp"
 #include "sim/CellResidentSearch.hpp"
 #include <iostream>
 #include <sstream>
@@ -14,14 +15,20 @@ struct CellColorProfile {
  }
 };
 struct CellColorFixture {
- CellColorProfile p;bool recoveredOverlay=false,recoveredDemand=false;ra2::OverlayTypeInputs demandType;std::optional<ra2::Data> demandImage;std::uint8_t demandOwned=0;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
+ CellColorProfile p;bool recoveredOverlay=false,recoveredDemand=false,recoveredResource=false;ra2::OverlayTypeInputs demandType;std::optional<ra2::Data> demandImage;std::uint8_t demandOwned=0;int seed,clear=1;std::vector<ra2::TileSweepType> types;ra2::Data animation;
+ std::vector<ra2::MapResourceType> resources;
  ra2::TileVariantCache cache;ra2::TileVariantTables tables;
  CellColorFixture(CellColorProfile profile,int value):p(profile),seed(value),types(8){
   cache.initialized=1;cache.large.fill(p.raw);tables.small.fill(p.raw);
   ra2::Bytes bytes(104,0);bytes[6]=std::uint8_t(p.frames);bytes[7]=std::uint8_t(p.frames>>8);
   for(int i=0;i<4;++i)for(int k=0;k<3;++k)bytes[20+i*24+k]=std::uint8_t(seed+i*23+k*19);animation=ra2::Data(std::move(bytes));
   demandType.imageName="LOBRDG10";demandType.theater=1;demandType.demandLoad=1;demandType.image=p.lazy?0u:1u;if(!p.lazy)demandImage=animation;
+  demandType.tiberium=std::uint8_t(p.mode&1);
   for(int i=0;i<8;++i){types[i].next=i+1;types[i].variants=p.variants;types[i].lazy=std::uint8_t(p.lazy);if(!p.lazy)types[i].image=makeImage(i);}
+ }
+ void readResources(std::istream& in){
+  int count;if(!(in>>count)||count<0||count>8)throw std::invalid_argument("Radar resource registry count");resources.resize(std::size_t(count));
+  for(auto& r:resources)if(!(in>>r.index>>r.imageIndex>>r.numImages>>r.numSlopes>>r.numFrames>>r.value))throw std::invalid_argument("Radar resource record");
  }
  ra2::Data makeImage(int id){
   ra2::Bytes bytes(288,0);const auto put=[&](int at,std::uint32_t v){for(int k=0;k<4;++k)bytes[at+k]=std::uint8_t(v>>(k*8));};
@@ -44,7 +51,7 @@ struct CellColorFixture {
    auto& t=types[tile];if(cell.subTile&&!t.image&&t.lazy)services.load52B560(tile);
    ra2::TileVariantImage dimensions{4,1};return ra2::selectTileVariant(cache,tables,cell.position.x,cell.position.y,cell.subTile,variants,t.image?&dimensions:nullptr,{});
   };
-  services.overlay279=[&](int){return std::uint8_t(p.mode&1);};
+  services.overlay279=[&](int){return recoveredResource?demandType.tiberium:std::uint8_t(p.mode&1);};
   services.overlayAlternate26C=[&](int)->const ra2::Data*{return p.mode&2?&animation:nullptr;};
   services.overlay5DD000=[&](int id,std::uint32_t data){std::cout<<"O "<<id<<' '<<data<<' ';
    if(recoveredOverlay){
@@ -56,7 +63,9 @@ struct CellColorFixture {
     ra2::RadarRGB color{};ra2::overlayRadarColor(type,data,color,image);return color;
    }
    return ra2::RadarRGB{std::uint8_t(seed+id*13+data*29),std::uint8_t(seed+id*13+data*29+7),std::uint8_t(seed+id*13+data*29+14)};};
-  services.resource5DC0B0=[&](int id){std::cout<<"E "<<id<<' ';return p.resource;};
+  services.resource5DC0B0=[&](int id){std::cout<<"E "<<id<<' ';
+   if(recoveredResource){const auto result=ra2::classifyOverlayResource(id,&demandType,resources,[](int missing){std::cout<<"Z "<<missing<<' ';});std::cout<<"Y "<<std::uint32_t(result)<<' ';return result;}
+   return p.resource;};
   services.theaterScale=[&]{return std::bit_cast<float>(p.scale);};
   services.store=stores;ra2::cellRadarColors(c,clear,a,b,services);
  }
