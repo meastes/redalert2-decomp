@@ -11,6 +11,7 @@
 #include "platform/BootCampSightState.hpp"
 #include "render/BuildingRenderBounds.hpp"
 #include "render/FrameInvalidation.hpp"
+#include "render/BuildingStaticScan.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -87,6 +88,11 @@ public:
     // require supplied Type image bounds on a cache miss. Rebind after cloning.
     FrameInvalidationRegistry buildingInvalidationRegistry(
         std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)>);
+    // Shares registry, redraw and bounds with invalidation. Drawing remains an
+    // explicit required service until Building+FC is recovered; no scheduling.
+    BuildingStaticRegistry buildingStaticRegistry(
+        std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)>,
+        std::function<void(int,PixelRect,std::int32_t,std::int32_t)>);
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.
     void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);

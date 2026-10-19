@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_STATIC_SCAN_1006.md`. Complete6A9F60/intersection/RTTI now
+  compose on existing Structure registry/5B7/redraw and Type/Renderer bounds.
+  Preserve forward live registry, saved offset/late separate clip copy, raw32
+  force and clear after drawing child. Missing drawing refuses; request-only
+  tests are not pixels. Both profiles reuse400 answers/zero misses. Next complete
+  Building+FC43A200/entered ordinary10C drawing, remaining static children and
+  complete entered6A45A0 under0/1/map/2 dispatch. Startup/drawing remain supplied;
+  no isolated reset, live sight/arrival/Objective1, workers or runtime-read expansion.
+
+
 - Read `docs/BUILDING_IMAGE_GETTERS_1006.md`. Complete458CE0/45E790 and actual
   theater/generic/FTOL children now compose on existing Type image/bounds owners
   with clone-safe shared immutable SHP backing and transient secondary release.

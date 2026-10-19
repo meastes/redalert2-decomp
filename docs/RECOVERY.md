@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Static Building traversal](BUILDING_STATIC_SCAN_1006.md) now recovers complete
+6A9F60/intersection/RTTI against400 original sequences and binds existing
+Structure/Renderer/Type bounds owners explicitly. Forward live registry, shared
+5B7/redraw, late clip copy/raw force and clear-after-child order are preserved.
+Final drawing/startup remain supplied; frame/sight/arrival/Objective1 remain off.
+
 [Building demand images](BUILDING_IMAGE_GETTERS_1006.md) now recover complete
 458CE0/45E790 and transform/timing children against614 original cases. Existing
 Types own image state and clone-safe immutable SHP backing; explicit read-only
