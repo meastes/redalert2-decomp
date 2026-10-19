@@ -28,6 +28,9 @@ void run(std::istream& s,std::shared_ptr<const GameFont> font){
     require(take<char>(s)=='W');MessagePresentationConfig c;c.surfaceWidth=32;c.surfaceHeight=24;c.x=1;c.y=1;c.lineStep=5;
     c.maximumLines=take<std::int32_t>(s);c.width=take<std::int32_t>(s);c.mode=take<std::int32_t>(s);c.mode3=take<unsigned>(s);c.mode4=take<unsigned>(s);c.clockStart=take<std::uint32_t>(s);c.clockAccumulated=take<std::uint32_t>(s);auto ms=take<std::uint32_t>(s);
     c.insertSound=-7;c.drawSound=-9;c.colors={{0,255,255},{137,211,239}};c.packing={{11,3,0,3,5,2},{255,255,255}};
+#ifdef RA2_MESSAGE_SOFTWARE_FILL
+    c.fillPolicy=MessageFillPolicy::softwareDisplay;
+#endif
     MessageColorTable table;for(auto& v:table){auto n=take<int>(s);require(n>=-128&&n<=127);v=std::int8_t(n);}
     auto n=take<unsigned>(s);require(n<=16);std::vector<std::string> keys,payloads;std::vector<StringLookupLabel> labels;std::vector<std::uint32_t> words;keys.reserve(n);payloads.reserve(n);
     for(unsigned i=0;i<n;++i){keys.push_back(decode(take<std::string>(s)));auto index=take<unsigned>(s);require(index<n);labels.push_back({keys.back(),index});payloads.push_back(decode(take<std::string>(s)));words.push_back(i);}

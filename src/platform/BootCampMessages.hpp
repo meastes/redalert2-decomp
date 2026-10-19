@@ -10,6 +10,7 @@ inline std::unique_ptr<OwnedMessagePresentation> makeBootCampMessages(const Game
     MessagePresentationConfig c;c.surfaceWidth=1024;c.surfaceHeight=720;
     c.x=12;c.y=96;c.width=1000;c.maximumLines=6;c.lineStep=font->metrics().lineHeight;
     c.mode=0;c.clockStart=0;c.insertSound=-1;c.drawSound=-1;
+    c.fillPolicy=MessageFillPolicy::softwareDisplay; // Explicit native software surface, not DirectDraw startup.
     c.colors.assign(9,assets.playerColors.at("lightgrey")); // Explicit temporary association, not original scheme order.
     c.packing={{11,3,0,3,5,2},{255,255,255}};
     return std::make_unique<OwnedMessagePresentation>(std::move(font),std::move(c));

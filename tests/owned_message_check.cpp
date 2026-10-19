@@ -39,15 +39,17 @@ std::string state(const OwnedMessagePresentation& o){
     for(const auto& r:o.lines())s<<"C"<<r.x<<','<<r.y<<','<<r.bottom<<','<<r.color<<','<<r.alpha;
     return s.str();
 }
-void run(std::shared_ptr<const GameFont> font){
+void run(std::shared_ptr<const GameFont> font,MessageFillPolicy policy){
     static_assert(!std::is_move_constructible_v<OwnedMessagePresentation>);
-    auto source=std::make_unique<OwnedMessagePresentation>(font,config());
+    auto c=config();c.fillPolicy=policy;
+    auto source=std::make_unique<OwnedMessagePresentation>(font,c);
     std::vector<std::uint16_t> backing(160*96,0x1234);source->replacePixels(backing);
     source->setMilliseconds(16);const auto* first=insert(*source,u"ab X",1);require(first);
     {std::u16string temporary=u"X ab";require(insert(*source,temporary,-1));}
     source->focus(first);source->draw();
     require(!source->fills().empty()&&!source->sounds().empty()&&!source->lines().empty());
     require(std::any_of(source->pixels().begin(),source->pixels().end(),[](auto v){return v!=0x1234;}));
+    if(policy==MessageFillPolicy::softwareDisplay)require(std::any_of(source->pixels().begin(),source->pixels().end(),[](auto v){return v==0;}));
     const auto saved=state(*source);auto preview=source->clone();
     require(state(*preview)==saved&&preview->pixels().data()!=source->pixels().data());
     require(preview->asset()==source->asset());
@@ -79,7 +81,8 @@ void run(std::shared_ptr<const GameFont> font){
 void refusedDrawClone(){
     // Deliberately enter the existing glyph byte-backing refusal after surface binding.
     // The failed clone owns its partial state; no rollback is asserted.
-    auto p=std::make_unique<OwnedMessagePresentation>(std::make_shared<const GameFont>(synthetic(3,100,false)),config());
+    auto c=config();c.fillPolicy=MessageFillPolicy::softwareDisplay;
+    auto p=std::make_unique<OwnedMessagePresentation>(std::make_shared<const GameFont>(synthetic(3,100,false)),c);
     require(insert(*p,u"a",-1,true));bool refused=false;
     try{p->draw();}catch(const std::runtime_error& e){refused=std::string(e.what())=="Truncated or invalid asset range";}require(refused);
     require(p->font().surface.data()==p->pixels().data());
@@ -94,7 +97,7 @@ void refusedDrawClone(){
 }
 int main(int argc,char** argv){try{
     require(argc==1||argc==2);auto font=std::make_shared<const GameFont>(argc==2?readFile(argv[1]):synthetic());
-    run(std::move(font));refusedDrawClone();
+    run(font,MessageFillPolicy::requestsOnly);run(std::move(font),MessageFillPolicy::softwareDisplay);refusedDrawClone();
     bool refused=false;try{OwnedMessagePresentation bad(nullptr,config());}catch(const std::invalid_argument&){refused=true;}require(refused);
     auto c=config();c.surfaceWidth=0;refused=false;try{OwnedMessagePresentation bad(std::make_shared<const GameFont>(synthetic()),c);}catch(const std::invalid_argument&){refused=true;}require(refused);
     std::cout<<"Owned message warm clone/source destruction/isolation PASS\n";return 0;

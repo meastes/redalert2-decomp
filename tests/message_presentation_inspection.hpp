@@ -18,7 +18,7 @@ struct MessagePresentationInspection {
         value(p.text_.compositionLength);value(p.text_.compositionCursor);value(p.text_.extra);value(p.text_.highlightRgb);value(p.text_.cursorRgb);value(p.text_.cursorSuppression);
         span(p.sounds_);value(p.sounds_.capacity());span(p.fills_);value(p.fills_.capacity());span(p.lines_);value(p.lines_.capacity());
         const auto& c=p.config_;value(c.surfaceWidth);value(c.surfaceHeight);value(c.x);value(c.y);value(c.width);value(c.maximumLines);value(c.lineStep);
-        value(c.mode);value(c.insertSound);value(c.drawSound);value(c.mode3);value(c.mode4);value(c.heapFill);value(c.clockStart);value(c.clockAccumulated);span(c.colors);value(c.colors.capacity());value(c.packing);
+        value(c.mode);value(c.insertSound);value(c.drawSound);value(c.mode3);value(c.mode4);value(c.heapFill);value(c.clockStart);value(c.clockAccumulated);span(c.colors);value(c.colors.capacity());value(c.packing);value(c.fillPolicy);
         return out;
     }
 };

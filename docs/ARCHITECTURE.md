@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Software mission messages](SOFTWARE_MESSAGE_1006.md) join actual display
+software-fill dispatch to the single raster and owned16-bit canvas. Boot Camp
+explicitly adopts the software policy; warm clone/source isolation passes.
+All123 original sequences match. Live SDL composition/objectives remain open.
+
 [Software surface fill](SURFACE_FILL_1006.md) adds a separate render kernel for
 ordinary1/2-byte BSurface rectangle fill, preserving wrapped clipping and exact
 aligned store behavior. All751 original calls match. Message surface association,

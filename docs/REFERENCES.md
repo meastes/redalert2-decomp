@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Software mission messages](SOFTWARE_MESSAGE_1006.md) follow independently
+inspected/executed exact-base display-fill/message instructions. Constructor/
+default/current fragments are inspected only; shared platform bindings remain
+supplied. No public/YR/recomp code, new dependency or runtime read was added.
+
 [Software surface fill](SURFACE_FILL_1006.md) uses pinned unlicensed YRpp
 `Surface.h` for naming/slot hypotheses only. Exact-base RTTI/vtable/instruction
 inspection and751 original calls establish the separate BSurface kernel.

@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Software mission messages](SOFTWARE_MESSAGE_1006.md) match123 original
+shared action11-to-pixel sequences with749 actual4AB4F0/4AB520/7743C0 fills.
+The prior requests-only123 proof refreshed with unchanged outputs; both families
+and751 raster cases pass identity-checked replays. SDL retains baseline scope.
+
 [Software surface fill](SURFACE_FILL_1006.md) matches751 complete original
 rectangle fills through actual BSurface bounds/pitch/lock/unlock and clipping
 children. Full backing and ordered stores match on all initial alignments.
