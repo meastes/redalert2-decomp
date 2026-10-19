@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Radar shape initialization on the actual storage owner — 2026-10-19 UTC
+
+Complete632700,5B16E0 Clear and5B1B00 Resize(null external) now initialize the22
+footprint point vectors in RadarStorage using its actual scale. These differ from
+the256 actor-mark buckets. The explicit Day1 startup check uses a hash-checked
+private dimension export; repeated initialization preserves ordered points and
+terrain/device/mission/Walk/visibility owners. Read
+[RADAR_SHAPE_BUCKETS_1006.md](RADAR_SHAPE_BUCKETS_1006.md).
+
+All260 original sequences match (102 complete initializers). Original generation
+7.909s; normal/sanitizer/uncached replays each reuse260 results with zero misses;
+rebuilt startup replays retain8 results/profile.192 normal/191 sanitizer CTests,
+10 Python tests and both actual-world checks pass. Current builds16.819/15.770s;
+owner checks4.631/38.185s. Full costs/hashes/scopes:
+`private/boot-camp-20261020/radar-shapes-receipt-a1.json`. A1 originals/native rows
+completed before a wrong native guard expected4 instead of5 points; the assertion
+was repaired and original-only answers reused, preserving A1's failed audit.
+The nonspecial minimum is2, not0; preflight corrected this before original runs.
+Private export first refused a destination inside the source directory, then wrote
+outside it. No source installation write or guard bypass occurred.
+
+Next join device-aware shared refresh and actual mutable House/coverage/actor
+owners. Keep recovered first-surface device virtuals and private dimension data
+provenance; the app acquires no new executable/file reads. Research export is
+explicit test input, not automatic runtime setup. Live sight/arrival and ordinary
+SDL Objective1 remain off/incomplete. Goal active; base RA2 and YR incomplete.
+No workers, Windows actions or runtime executable-read expansion.
+
 ## Actual device copy on the native radar owner — 2026-10-19 UTC
 
 Complete4AAF80 and the complete4AAFD0 software-source path now call actual774F00/

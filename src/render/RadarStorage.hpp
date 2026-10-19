@@ -6,6 +6,7 @@
 #include "render/SurfacePixel.hpp"
 #include "render/DeviceSurfacePixels.hpp"
 #include "render/DeviceSurfaceCopy.hpp"
+#include "render/RadarShapeBuckets.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -42,6 +43,7 @@ private:
     float scale_=0;
     const std::array<std::int32_t,6> shifts_;
     Trace trace_;
+    NativeRadarShapeBuckets shapes_;
     void event(char k,std::initializer_list<std::int64_t> v={})const{if(trace_)trace_(k,v);}
     static std::size_t extent(std::int32_t w,std::int32_t h,unsigned bytes){
         if(w<=0||h<=0||std::uint64_t(w)*std::uint64_t(h)*bytes>16*1024*1024)
@@ -141,6 +143,10 @@ public:
         (void)firstView();
         return getSurfacePixelThrough({firstOwner_->pixels,{}},x,y,firstPixels());
     }
+    void initializeShapeBuckets(const RadarShapeDimensions& widths,const RadarShapeDimensions& heights){
+        shapes_.initialize(scale_,widths,heights);
+    }
+    std::span<const RadarShapeVector,22> shapeBuckets()const{return shapes_.buckets();}
     // Geometry and startup policy belong to the caller. Colors must fill the
     // same live RGB span; finish632700 remains explicit and must be supplied.
     void initialize(RefreshRect& rectangle,const std::int32_t& originX,

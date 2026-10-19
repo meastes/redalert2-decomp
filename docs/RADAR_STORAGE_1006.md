@@ -1,5 +1,10 @@
 # Joined radar startup and native storage
 
+Update: [632700 shape initialization](RADAR_SHAPE_BUCKETS_1006.md) now fills22
+owned point vectors through the existing finish seam on this owner's actual scale,
+with caller-supplied private dimensions. Earlier finish-unrecovered statements
+below retain their historical checkpoint scope. Production association remains open.
+
 Update: [software-source device copying](DEVICE_SURFACE_COPY_1006.md) now binds
 first RadarStorage.copy8 to the actual terrain owner using recovered device locks.
 Earlier copy-unbound statements below retain their historical scope.632700 and

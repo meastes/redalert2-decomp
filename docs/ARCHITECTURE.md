@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Radar shape initialization](RADAR_SHAPE_BUCKETS_1006.md) now recovers632700 and
+stock vector Clear/Resize(null external), retaining22 footprint point vectors in
+the actual RadarStorage owner.260 original sequences and current profile replays
+match; actual Day1 private-dimension startup/rebuild isolation passes. Dimension
+export is explicit research/test input; production refresh/House/actor association
+and sight/arrival scheduling remain open. No runtime executable-read expansion.
+
 [Device copy](DEVICE_SURFACE_COPY_1006.md) now joins complete4AAF80/software-source
 4AAFD0 to the shared copy/clip/blitter kernels with actual device locks and binds
 first RadarStorage.copy8 to its terrain source.390 original sequences and rebuilt

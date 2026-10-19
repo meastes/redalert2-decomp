@@ -362,9 +362,17 @@ template<class F>void refused(F action,const char* diagnostic){
 }
 }
 int main(int argc,char** argv){try{
-    if(argc!=2&&argc!=3)throw std::invalid_argument("Supply owned data directory and optional private threat tables");
+    if(argc<2||argc>4)throw std::invalid_argument("Supply owned data directory, optional threat tables (or -), and optional private radar dimensions");
+    const bool privateThreat=argc>=3&&std::string(argv[2])!="-";
+    RadarShapeDimensions radarWidths{},radarHeights{};
+    if(argc==4){
+        const auto dimensions=readFile(argv[3]);
+        if(dimensions.size!=176||assetSha256(dimensions)!="a6d13a225bbbb52f1178acf67175788d24784bc167317fed350c45ac76d6422e")
+            throw std::invalid_argument("Private radar dimension data differs");
+        for(unsigned i=0;i<22;++i){radarWidths[i]=dimensions.i32(i*4);radarHeights[i]=dimensions.i32(88+i*4);}
+    }
     std::array<std::int32_t,18> threatTables{}; // Authored zero-offset/shift ownership fixture by default.
-    if(argc==3){
+    if(privateThreat){
         std::ifstream in(argv[2]);std::string sourceHash,extra;in>>sourceHash;
         if(sourceHash!=PatchedEngineSha)throw std::invalid_argument("Private threat table source differs");
         for(auto& v:threatTables)if(!(in>>v))throw std::invalid_argument("Missing private threat stencil");
@@ -538,7 +546,7 @@ int main(int argc,char** argv){try{
             RefreshRect rectangle{0,0,map.width*2,map.height*2};
             storage.initialize(rectangle,origin,origin,[&](auto& source,auto& region,std::span<std::uint8_t> rgb){
                 updateRadarTerrain(source,region,{map.width,origin,minimum,cursor,map.slots,rgb},terrain);
-            },[]{});
+            },[&]{if(argc==4)storage.initializeShapeBuckets(radarWidths,radarHeights);});
         };
         rebuild();const auto originalRGB=std::vector<std::uint8_t>(storage.terrainRGB().begin(),storage.terrainRGB().end());
         const auto originalPixels=std::vector<std::uint8_t>(storage.terrainPixels().begin(),storage.terrainPixels().end());
@@ -578,6 +586,25 @@ int main(int argc,char** argv){try{
                 (std::uint32_t(storage.terrainPixels()[std::size_t(storage.first()->width)*4+3])<<8),
                 "Copied display must retain actual device readback/unlock behavior");
         std::cout<<"Production mutable radar device copy: actual first table/terrain source/backing/world isolation PASS\n";
+        if(argc==4){
+            std::vector<std::vector<std::pair<int,int>>> expected;
+            for(const auto& bucket:storage.shapeBuckets()){
+                require(bucket.count>0&&bucket.count<=bucket.capacity&&std::size_t(bucket.count)<=bucket.items.size()&&bucket.valid==1&&bucket.owns==1,
+                        "Actual startup must initialize every private-dimension shape on owned backing");
+                expected.emplace_back();for(int i=0;i<bucket.count;++i)expected.back().emplace_back(bucket.items[std::size_t(i)].x,bucket.items[std::size_t(i)].y);
+            }
+            const auto displayBefore=std::vector<std::uint8_t>(storage.displayPixels().begin(),storage.displayPixels().end());
+            storage.initializeShapeBuckets(radarWidths,radarHeights);
+            for(unsigned i=0;i<22;++i){const auto& bucket=storage.shapeBuckets()[i];
+                require(std::size_t(bucket.count)==expected[i].size(),"Repeated actual shape initialization changed count");
+                for(int j=0;j<bucket.count;++j)require(expected[i][std::size_t(j)]==std::pair{bucket.items[std::size_t(j)].x,bucket.items[std::size_t(j)].y},"Repeated actual shape initialization changed ordered points");
+            }
+            require(snapshot(world)==before&&std::equal(displayBefore.begin(),displayBefore.end(),storage.displayPixels().begin())&&
+                    std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                    std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin()),
+                    "Actual shape storage must preserve device/terrain and mission/Walk/visibility state");
+            std::cout<<"Production mutable radar shapes: actual startup scale/private dimensions/22 owned vectors/rebuild/world isolation PASS\n";
+        }
         std::cout<<"Production mutable radar storage: whole-map Cell edit -> RGB -> pixels -> restore, shared assets/mission/Walk isolation PASS\n";
     }
     require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
@@ -667,7 +694,7 @@ int main(int argc,char** argv){try{
         require(caught&&snapshot(*cloned)==foreignBefore,"Foreign score identity must refuse clone without source changes");
         clonedState.scores[0].house=pointer;live.reset();rebuild(*cloned);
         require(positive(clonedState.grid)&&clonedState.scores[0].house==&cloned->missionWorld().house(other).indexAlliance,"Grid and score owners must survive source destruction");
-        std::cout<<"Owned House grid: live actor/House/map fields, score tails, warm isolation/source destruction PASS ("<<(argc==3?"private original stencil":"authored ownership stencil")<<")\n";
+        std::cout<<"Owned House grid: live actor/House/map fields, score tails, warm isolation/source destruction PASS ("<<(privateThreat?"private original stencil":"authored ownership stencil")<<")\n";
     }
 
     {
