@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "render/CellRadarColor.hpp"
+#include "sim/CellResidentSearch.hpp"
 #include <iostream>
 #include <sstream>
 struct CellColorProfile {
@@ -28,7 +29,10 @@ struct CellColorFixture {
  void initialize(ra2::MapCellAttributes& c){c.input.flags=p.flags;c.input.tile=p.tile;c.input.subTile=std::uint8_t(p.sub);c.overlay=p.overlay;c.overlayData=std::uint8_t(p.data);}
  void colors(ra2::MapCellAttributes& c,ra2::RadarRGB& a,ra2::RadarRGB& b,const std::function<void(ra2::RadarRGB&,unsigned,unsigned,std::uint32_t)>& stores={}){
   ra2::CellRadarColorServices services;
-  services.resident471760=[&](auto kind,auto use){std::cout<<"D "<<kind<<' '<<unsigned(use)<<' ';return p.resident!=0;};
+  services.resident471760=[&](auto kind,auto use){std::cout<<"D "<<kind<<' '<<unsigned(use)<<' ';
+   const void* primary=p.resident?static_cast<const void*>(&p):nullptr;const void* secondary=nullptr;
+   ra2::CellResidentKind6Services resident;resident.kind=[&](const void* owner){if(owner!=&p)throw std::invalid_argument("Resident owner");return 36;};
+   return ra2::findCellResident({1},{primary,secondary},kind,use,resident)!=nullptr;};
   services.primary=[](int id){if(id<0||id>1)throw std::invalid_argument("Primary index");return id;};
   services.type=[&](int id)->ra2::TileSweepType&{if(id<0||id>=8)throw std::invalid_argument("Alternate index");return types[id];};
   services.load52B560=[&](int id){std::cout<<"L "<<id<<' ';types[id].image=makeImage(id);};

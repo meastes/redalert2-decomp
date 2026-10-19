@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Resident search in radar colors](CELL_RESIDENT_SEARCH_1006.md) now joins
+complete471760 beneath4712C0/631250/630B70, using existing borrowed gate/list/query
+owners.288 standalone/254 composed original sequences and rebuilt normal/sanitizer
+replays pass; earlier254 supplied-resident answers remain unchanged. Actual asset
+provenance/overlay color/startup/storage/production and SDL remain open. No runtime
+or executable-read change was made.
+
 [Cell radar colors](CELL_RADAR_COLOR_1006.md) now recover complete4712C0
 and compose actual initialized variant/image/scale helpers through terrain and
 projection on shared Cell/RGB owners. All254 original sequences/current replays
