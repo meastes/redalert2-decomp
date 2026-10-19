@@ -7,6 +7,7 @@
 #include "render/DeviceSurfacePixels.hpp"
 #include "render/DeviceSurfaceCopy.hpp"
 #include "render/RadarShapeBuckets.hpp"
+#include "render/SurfaceRefreshMarks.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -36,6 +37,8 @@ private:
     };
     RefreshSurfaceVirtuals firstTable_,secondTable_;
     std::unique_ptr<Surface> firstOwner_,secondOwner_;
+    std::unique_ptr<CopySurface> firstCopy_,secondCopy_;
+    SurfaceMarkBitmap markBitmap_{{},0};
     RefreshSurface *first_=nullptr,*second_=nullptr;
     std::vector<std::uint8_t> rgbOwner_,bitmapOwner_;
     std::span<std::uint8_t> rgb_,bitmap_;
@@ -92,16 +95,8 @@ private:
     }
     bool copyFromTerrain(const RefreshRect& destination,const RefreshRect& source,
             std::uint32_t first,std::uint32_t second){
-        auto device=firstView();auto software=secondView();auto& s=*firstOwner_;
-        // C++ permits access through the corresponding signed integer type.
-        // Borrow the actual format bits; no mirrored BSurface format is used.
-        const auto& signedBytes=reinterpret_cast<const std::int32_t&>(s.deviceBytes);
-        CopySurface dest{s.geometry,{s.geometry.width,s.lock,signedBytes,s.offset,s.pixels,{},true},{},{},{},{}};
-        dest.bytes70=[this]{return std::bit_cast<std::int32_t>(firstOwner_->deviceBytes);};
-        dest.pitch74=[this]{return firstOwner_->description[4];};
-        dest.lock5C=[this](auto x,auto y){return firstPixels().lock(x,y);};
-        dest.unlock60=[this]{firstPixels().unlock();};
-        CopySurface origin{secondOwner_->geometry,software,{},{},{},{}};
+        auto device=firstView();
+        auto& dest=copyOwner(*first_);auto& origin=copyOwner(*second_);
         DeviceSurfaceCopyServices services{firstBackend(),[](CopySurface&){return std::uint8_t(0);}};
         return copyDeviceSurface(dest,device,destination,origin,source,first,second,services);
     }
@@ -131,6 +126,33 @@ public:
     RefreshSurface* first()const{return first_;}
     RefreshSurface* second()const{return second_;}
     float scale()const{return scale_;}
+    const float& scaleOwner()const{return scale_;}
+    RefreshSurface* const& firstOwner()const{return first_;}
+    RefreshSurface* const& secondOwner()const{return second_;}
+    SurfaceMarkBitmap& markBitmap(){return markBitmap_;}
+    // Stable borrowed adapters, invalidated before startup replaces an owner.
+    // Resolve only during entered operations; construction of a binding is pure.
+    CopySurface& copyOwner(RefreshSurface& receiver){
+        if(&receiver==first_&&first_){
+            (void)firstView();
+            if(!firstCopy_){auto& s=*firstOwner_;
+                const auto& bytes=reinterpret_cast<const std::int32_t&>(s.deviceBytes);
+                firstCopy_=std::make_unique<CopySurface>(CopySurface{s.geometry,
+                    {s.geometry.width,s.lock,bytes,s.offset,s.pixels,{},true},{},{},{},{}});
+                firstCopy_->bytes70=[this]{return std::bit_cast<std::int32_t>(firstOwner_->deviceBytes);};
+                firstCopy_->pitch74=[this]{return firstOwner_->description[4];};
+                firstCopy_->lock5C=[this](auto x,auto y){return firstPixels().lock(x,y);};
+                firstCopy_->unlock60=[this]{firstPixels().unlock();};
+            }
+            return *firstCopy_;
+        }
+        if(&receiver==second_&&second_){
+            if(!secondCopy_)secondCopy_=std::make_unique<CopySurface>(CopySurface{
+                secondOwner_->geometry,secondView(),{},{},{},{}});
+            return *secondCopy_;
+        }
+        throw std::invalid_argument("Foreign native radar copy owner");
+    }
     std::int32_t colorWidth()const{return rgbWidth_;}
     std::int32_t colorHeight()const{return rgbHeight_;}
     std::uint32_t displayBytes()const{return firstOwner_?firstOwner_->deviceBytes:0;}
@@ -158,13 +180,13 @@ public:
         startup.store=[this](auto off,auto v){event('M',{off,v});};
         startup.destroy=[this](auto* p,auto flag){
             if(flag!=1)throw std::invalid_argument("Native radar deleting flag");
-            if(secondOwner_&&p==&secondOwner_->geometry){event('X',{2,flag});secondOwner_.reset();}
-            else if(firstOwner_&&p==&firstOwner_->geometry){event('X',{1,flag});firstOwner_.reset();}
+            if(secondOwner_&&p==&secondOwner_->geometry){event('X',{2,flag});secondCopy_.reset();secondOwner_.reset();}
+            else if(firstOwner_&&p==&firstOwner_->geometry){event('X',{1,flag});firstCopy_.reset();firstOwner_.reset();}
             else throw std::invalid_argument("Native radar destruction owner");
         };
         startup.release=[&](auto p){
             if(p==colorPointer){event('F',{3});rgb_={};rgbOwner_.clear();}
-            else if(p==bitmapPointer){event('F',{4});bitmap_={};bitmapOwner_.clear();}
+            else if(p==bitmapPointer){event('F',{4});bitmap_={};markBitmap_.bytes={};bitmapOwner_.clear();}
             else throw std::invalid_argument("Native radar release owner");
         };
         startup.buildSecond=[&](auto& out,auto& source,auto& region,auto update){
@@ -181,7 +203,7 @@ public:
                 event('U');colors(a,b,rgb_);
             };
             projection.createSecond=[this](auto w,auto h){
-                secondOwner_=std::make_unique<Surface>();auto& s=*secondOwner_;
+                secondCopy_.reset();secondOwner_=std::make_unique<Surface>();auto& s=*secondOwner_;
                 s.geometry={&secondTable_,w,h};
                 const auto put=[this](auto o,auto n,auto v){event('S',{o,n,v});};
                 put(8,4,std::uint32_t(h));put(4,4,std::uint32_t(w));put(12,4,0);put(0,4,2);put(16,4,2);
@@ -201,7 +223,7 @@ public:
         };
         startup.allocateFirst=[this](auto n){
             if(n!=36)throw std::invalid_argument("Native radar device object extent");
-            event('A',{n});firstOwner_=std::make_unique<Surface>();firstOwner_->geometry.table=&firstTable_;return &firstOwner_->geometry;
+            event('A',{n});firstCopy_.reset();firstOwner_=std::make_unique<Surface>();firstOwner_->geometry.table=&firstTable_;return &firstOwner_->geometry;
         };
         startup.initializeFirst=[&](auto* p,auto w,auto h,auto video){
             auto& s=*firstOwner_;
@@ -225,8 +247,9 @@ public:
             initializeDeviceSurface(record,w,h,video,forcedSystem,backend);return p;
         };
         startup.clear=[this](auto&,auto color){event('L',{color});std::fill(firstOwner_->pixels.begin(),firstOwner_->pixels.end(),0);};
-        startup.finish632700=[&]{if(!finish)throw std::invalid_argument("Native radar startup finish unbound");event('Z');finish();};
+        startup.finish632700=[&]{markBitmap_.bytes=bitmap_;if(!finish)throw std::invalid_argument("Native radar startup finish unbound");event('Z');finish();};
         initializeRadarSurfaces({first_,second_,colorPointer,bitmapPointer,rectangle,originX,originY},startup);
+        markBitmap_.bytes=bitmap_;
     }
 };
 }

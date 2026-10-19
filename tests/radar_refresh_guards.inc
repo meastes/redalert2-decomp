@@ -20,5 +20,28 @@ try{RadarRefreshBinding bind(refresh,marks,s,actors,tables,owners);refreshSurfac
 std::span<const SurfaceMarkScheme*> foreignRegistry;SurfaceMarkServices foreign{surface,buckets,bitmapRef,foreignRegistry,{},{},{},{},{},{},{}};
 bool refused=false;try{RadarRefreshBinding bind(refresh,foreign,s,actors,tables,owners);}catch(const std::invalid_argument&){refused=true;}need(refused);
 std::array<RefreshSurfaceVirtuals*,2> duplicate{&sharedTable,&sharedTable};refused=false;try{RadarRefreshBinding bind(refresh,marks,s,actors,duplicate,owners);}catch(const std::invalid_argument&){refused=true;}need(refused);
+// Retaining a device copy is explicit, including absent-entry refusal. Pixel
+// virtuals resolve the actual receiver even when the saved table differs.
+sharedTable.width7C=refreshSurfaceWidth;
+RadarRefreshSurfacePolicy retain{[](auto*){return true;}};
+const auto oldCopy=sharedTable.copy8;sharedTable.copy8={};refused=false;
+try{RadarRefreshBinding bind(refresh,marks,s,actors,tables,owners,{},retain);}catch(const std::invalid_argument&){refused=true;}
+need(refused&&!sharedTable.copy8);sharedTable.copy8=oldCopy;
+int locks=0,unlocks=0,formats=0;bool nullLock=false;
+sharedOwner.lock5C=[&](auto x,auto y)->std::optional<std::uint32_t>{++locks;need(x==0&&y==0);if(nullLock)return {};return 0;};
+sharedOwner.bytes70=[&]{++formats;return 2;};sharedOwner.unlock60=[&]{++unlocks;};
+RefreshRect pixelPoint{};
+{
+    RadarRefreshBinding bind(refresh,marks,s,actors,tables,owners,{},retain);
+    const auto beforeCalls=restoredCalls;mode=0;refreshSurfaces(refresh,scratch);
+    need(restoredCalls==beforeCalls+1&&locks==0); // Retained copy, empty marks.
+    s.pixels(&sharedTable).set24(sharedSurface,pixelPoint,0xabcd);
+    need(s.pixels(&sharedTable).get28(sharedSurface,pixelPoint)==0xabcd&&locks==2&&unlocks==2&&formats==2&&sharedDepth==0);
+    nullLock=true;s.pixels(&sharedTable).set24(sharedSurface,pixelPoint,0);
+    need(s.pixels(&sharedTable).get28(sharedSurface,pixelPoint)==0&&locks==4&&unlocks==2&&formats==2&&pixelsBacking[0]==0xcd);
+    nullLock=false;sharedOwner.unlock60={};refused=false;
+    try{s.pixels(&sharedTable).get28(sharedSurface,pixelPoint);}catch(const std::invalid_argument&){refused=true;}
+    need(refused&&locks==4); // Incomplete alternate services refuse before entry.
+}
 surface=savedSurface;buckets=savedBuckets;
 }

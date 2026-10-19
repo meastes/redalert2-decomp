@@ -9,6 +9,7 @@
 #include "render/GiSpriteDirection.hpp"
 #include "render/PreparedRadarAssets.hpp"
 #include "render/RadarStorage.hpp"
+#include "render/RadarRefresh.hpp"
 #include "render/RadarTerrain.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
@@ -586,6 +587,88 @@ int main(int argc,char** argv){try{
                 (std::uint32_t(storage.terrainPixels()[std::size_t(storage.first()->width)*4+3])<<8),
                 "Copied display must retain actual device readback/unlock behavior");
         std::cout<<"Production mutable radar device copy: actual first table/terrain source/backing/world isolation PASS\n";
+        {
+            // Surface integration on the actual mutable Day1 terrain storage.
+            // House/map/discovery/actor-mark inputs here are explicit diagnostic
+            // services, not recovered production associations or scheduling.
+            std::int32_t mode=0,zero=0,count=0;std::uint32_t locale=0;
+            const void* current=&world;
+            SurfaceMarkBuckets bucketStorage{};auto* buckets=&bucketStorage;
+            auto* bitmap=&storage.markBitmap();
+            std::array<std::uint8_t,2> paletteBytes{0x34,0x12};
+            SurfaceMarkPalette palette{2,paletteBytes};SurfaceMarkScheme scheme{&palette,0};
+            std::array<const SurfaceMarkScheme*,1> schemeSlots{&scheme};
+            std::span<const SurfaceMarkScheme*> registry=schemeSlots;
+            RadarColorWorld colors{current,{},{},{}};
+            SchemeResolverWorld resolver{registry,count,locale,{},{},{},{}};
+            RadarPixelActorWorld actors{colors,zero,resolver,{},{},{},{}};
+            RefreshRect dirty{};
+            const std::array<std::int32_t,6> shifts{11,3,0,3,5,2};
+            RadarPixelServices pixels{current,mode,storage.firstOwner(),storage.secondOwner(),storage.scaleOwner(),
+                zero,zero,zero,zero,dirty,buckets,shifts,zero};
+            bool hidden=false,dim=false;int floorCalls=0;
+            pixels.floor55A280=[&](auto&){++floorCalls;return 0;};
+            pixels.discovery568140=[&](auto&){return std::uint8_t(hidden);};
+            pixels.discovery568280=[&](auto&){return std::uint8_t(dim);};
+            pixels.owner1B4=[&](auto){return current;};pixels.actorC0=[](auto){return std::uint8_t(0);};
+            SurfaceMarkServices marks{storage.firstOwner(),buckets,bitmap,registry};
+            marks.houseIndex15F40=[](auto){return 0;};
+            SurfaceRefreshServices refresh{mode,storage.firstOwner(),storage.secondOwner(),{}, {}};
+            SurfaceCopyServices owners{[&](auto& receiver)->CopySurface&{return storage.copyOwner(receiver);}};
+            std::array<RefreshSurfaceVirtuals*,2> tables{storage.first()->table,storage.second()->table};
+            RadarRefreshSurfacePolicy policy{[&](auto* table){return table==tables[0];}};
+            auto& device=storage.copyOwner(*storage.first());const auto lock=device.lock5C;
+            int deviceLocks=0;device.lock5C=[&](auto x,auto y){++deviceLocks;return lock(x,y);};
+            const auto matchesTerrain=[&]{return std::equal(storage.displayPixels().begin(),storage.displayPixels().end(),storage.terrainPixels().begin());};
+            SurfaceRefreshScratch scratch{};
+            {
+                RadarRefreshBinding binding(refresh,marks,pixels,actors,tables,owners,{},policy);
+                require(deviceLocks==0&&floorCalls==0,"Refresh construction queried device/map owners");
+                refreshSurfaces(refresh,scratch);
+                require(matchesTerrain()&&deviceLocks==1&&floorCalls==0,
+                        "Zero refresh must retain the actual device copy and mark bitmap backing");
+                // A controlled marker on the actual GI identity must use the
+                // same device writer after copying, never a software lock.
+                const auto gi=world.actors().begin()->first;
+                SurfaceMarkEntry entry{&world.actor(gi),1,2,0};
+                bucketStorage[0]={{&entry,1},1};
+                refreshSurfaces(refresh,scratch);
+                require(deviceLocks==3&&storage.getDisplayPixel(1,2)==0x1234&&bitmap->bytes.data()==storage.bitmap().data(),
+                        "Copy then mark must use actual device pixels and startup bitmap");
+                bucketStorage[0]={};mode=1;deviceLocks=0;
+                refreshSurfaces(refresh,scratch);
+                const auto area=storage.first()->width*storage.first()->height;
+                require(matchesTerrain()&&deviceLocks==area&&floorCalls==area,
+                        "Nonzero refresh must read terrain and write every actual device pixel");
+                hidden=true;deviceLocks=0;refreshSurfaces(refresh,scratch);
+                require(deviceLocks==area&&std::all_of(storage.displayPixels().begin(),storage.displayPixels().end(),[](auto v){return v==0;}),
+                        "Hidden refresh must clear display through actual device locks");
+                dim=true;deviceLocks=0;refreshSurfaces(refresh,scratch);
+                for(std::size_t i=0;i<storage.terrainPixels().size();i+=2){
+                    const auto source=std::uint32_t(storage.terrainPixels()[i])|(std::uint32_t(storage.terrainPixels()[i+1])<<8);
+                    const auto actual=std::uint32_t(storage.displayPixels()[i])|(std::uint32_t(storage.displayPixels()[i+1])<<8);
+                    require(actual==darkenRadarPixel(source,shifts),"Dim refresh must use actual terrain/device backings");
+                }
+                require(deviceLocks==area,"Dim refresh bypassed device locks");
+                mode=0;refreshSurfaces(refresh,scratch);require(matchesTerrain(),"Repeated zero refresh failed after nonzero branches");
+            }
+            device.lock5C=lock;
+            require(!refresh.pixel632000&&!marks.pixel24&&!storage.second()->table->copy8&&
+                    std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                    std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin())&&snapshot(world)==before,
+                    "Scoped refresh must restore callbacks and preserve terrain/mission/Walk/visibility owners");
+            storage.first()->table->copy8(*storage.first(),&destinationRect,storage.second(),&sourceRect,0,1);
+            require(matchesTerrain(),"Scoped refresh replaced the native device copy");
+            rebuild();refreshSurfaceRect(*storage.first(),destinationRect);refreshSurfaceRect(*storage.second(),sourceRect);
+            storage.first()->table->copy8(*storage.first(),&destinationRect,storage.second(),&sourceRect,0,1);
+            require(matchesTerrain()&&storage.markBitmap().bytes.data()==storage.bitmap().data()&&
+                    &storage.copyOwner(*storage.first()).pixels.width4==&storage.first()->width&&snapshot(world)==before,
+                    "Startup after entered refresh must replace borrowed adapters before destroying backing");
+            RefreshSurface foreign{tables[0],1,1};bool foreignRefused=false;
+            try{(void)storage.copyOwner(foreign);}catch(const std::invalid_argument&){foreignRefused=true;}
+            require(foreignRefused,"Radar storage accepted foreign geometry");
+            std::cout<<"Production mutable radar refresh storage: device copy/mark/terrain/hidden/dim branches PASS (diagnostic House/map/mark services)\n";
+        }
         if(argc==4){
             std::vector<std::vector<std::pair<int,int>>> expected;
             for(const auto& bucket:storage.shapeBuckets()){

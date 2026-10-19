@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Device-aware shared refresh](RADAR_DEVICE_REFRESH_1006.md) now retains the actual
+first-surface device copy and uses receiver device virtuals for inherited pixels.
+RadarStorage lends stable borrowed adapters, its actual surface/scale fields and
+startup bitmap. Both refresh branches pass on actual Day1 terrain storage with
+diagnostic House/map/mark services and rebuild/lifetime coverage. Production
+House/coverage/actor/Cell association and live sight scheduling remain open; no
+runtime executable-read expansion or SDL radar was added.
+
 [Radar shape initialization](RADAR_SHAPE_BUCKETS_1006.md) now recovers632700 and
 stock vector Clear/Resize(null external), retaining22 footprint point vectors in
 the actual RadarStorage owner.260 original sequences and current profile replays
