@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Target references](TARGET_REFERENCE_1006.md) add complete token construction,
+registry/cache resolution, Techno cast and the original compiled sort algorithm
+specialized to logical entries. All owners are borrowed; virtual kind/ID effects
+and startup remain supplied. MakeAlly/production diplomacy stay unjoined.
+
 [House map sight scans](HOUSE_MAP_REFRESH_1006.md) add complete removal/addition
 registry traversal with actual existing scalar House kernels. The SDL-free loop
 borrows live actor/type/House/rules fields; virtual/post-sight effects remain
