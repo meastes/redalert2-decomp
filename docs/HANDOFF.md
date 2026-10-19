@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Building frame invalidation on actual owners — 2026-10-19
+
+Read [BUILDING_FRAME_INVALIDATION_1006.md](BUILDING_FRAME_INVALIDATION_1006.md).
+Complete6AA090 ->450DD0/actual453C70/6A29D0/FTOL -> existing6A3020 now matches
+525 joined original cases.439 supplied Type-service calls,451 cache entries,
+535 projection entries and196 dirty-registration entries preserve ordered stores,
+late registry/origin/offset reads, strict overlap, capacity tails and clear-after-
+refused-allocation. The cache lives on existing Objective1 Structures; the existing
+Renderer owns the persistent dirty-region queue. Missing Type image bounds
+refuse on a cache miss; Type45E290/image bounds, allocation/startup and registry
+association remain supplied. Normal/sanitizer actual-owner checks cover camera,
+position, raw gates, cache/queue reuse and warm clone/source destruction.
+
+Both comparison profiles reuse525 new +553 predicate +17,272 dirty-region answers:
+18,350 hits/zero misses each.205/204 normal/sanitizer CTests, eight Python guards,
+test.command and SDL256ticks pass; both horizontal frames inspected. Receipts,
+source/binary hashes, costs and two failed fixture attempts are preserved in
+`private/frame-invalidation-receipt-a1.json` and the note. Original generation
+.415s; measured first incremental build32.10s, CTests2.14/15.89s, sanitizer owner
+63.61s, SDL5.61s. Final allocation-refusal adapter rebuild/rechecks are also in
+that receipt; unmeasured costs remain unavailable, concurrent times nonadditive.
+
+This remains explicit/unscheduled; no frame queue clearing, arrival/sight or
+Objective1 progress is enabled. Next Type45E290's actual SHP image bounds and
+required static-frame children, then complete entered6A45A0 paths under the
+inspected0/1/map/2 protocol before scheduling any clears. No isolated reset tail,
+workers, runtime-read expansion or Windows/system actions. Both games incomplete;
+full goal remains active. Only Apple Silicon macOS tested.
+
 ## Live Building frame predicate — 2026-10-19
 
 Read [BUILDING_FRAME_REDRAW_1006.md](BUILDING_FRAME_REDRAW_1006.md).

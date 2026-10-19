@@ -19,6 +19,9 @@
 #include "render/TacticalViewport.hpp"
 #include "render/CellRedraw.hpp"
 #include "render/BuildingFrameRedraw.hpp"
+#include "render/BuildingRenderBounds.hpp"
+#include "render/FrameInvalidation.hpp"
+#include "render/Redraw.hpp"
 #include "render/UnitVisibility.hpp"
 #include "render/UnitCallerWorld.hpp"
 #include "render/GroundUnitVoxelWorld.hpp"
@@ -50,6 +53,9 @@ class Renderer {
     const std::vector<Palette16>& terrainPalettes(std::array<int,3> tint);
     Camera previous_{};
     bool valid_=false;
+    // Explicit unscheduled frame owner. Host growth/startup supplied; retain
+    // entries until a complete original frame consumer is bound.
+    DirtyRegionQueue frameDirtyRegions_{{},0,10,true};
     mutable TacticalViewportState tacticalViewport_;
     mutable int tacticalWidth_=-1,tacticalHeight_=-1;
     std::map<int,TerrainMarkState> sceneryDrawStates_;
@@ -92,6 +98,10 @@ public:
     CellRedrawView cellRedrawView()const;
     // Explicit frame dependency query; not a scheduled frame/reset operation.
     bool buildingRedrawPending(PixelRect,const BuildingFrameRegistry&)const;
+    const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,
+        const std::function<PixelRect()>& typeBounds)const;
+    void invalidateBuildings(PixelRect, const PixelPoint& screenOffset,const FrameInvalidationRegistry&);
+    const DirtyRegionQueue& frameDirtyRegions()const{return frameDirtyRegions_;}
     const TacticalViewportState& tacticalViewport()const{(void)viewportOrigin();return tacticalViewport_;}
     int width,height;
     Camera camera;

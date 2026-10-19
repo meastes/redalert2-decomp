@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Building frame invalidation](BUILDING_FRAME_INVALIDATION_1006.md) executes
+complete6AA090/450DD0/6A29D0/actual coordinate/RTTI/FTOL and existing dirty-region
+children unmodified in525 joined original cases. Both profiles reuse18,350 new/
+unchanged answers with zero misses. Actual Structure/Renderer owners pass bounded
+cache/queue/clone checks. Type45E290 image bounds/allocation/startup remain supplied;
+this is explicit/unscheduled and does not prove full frame or tutorial completion.
+
 [Building frame predicate](BUILDING_FRAME_REDRAW_1006.md) now executes complete
 6AA180/453C70/FTOL against553 original cases and borrows actual Renderer/Structure
 owners explicitly.492 Building+A8 entries distinguish raw88-minus128 from the

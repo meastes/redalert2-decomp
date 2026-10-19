@@ -3,6 +3,8 @@
 #include "render/ShadowKeys.hpp"
 #include "render/StaticRedraw.hpp"
 #include "sim/FootCoordinates.hpp"
+#include "sim/BuildingCoordinates.hpp"
+#include <new>
 #include "assets/PreparedData.hpp"
 #include "render/RampGeometry.hpp"
 #include "render/VoxelRampShadow.hpp"
@@ -103,6 +105,22 @@ CellRedrawView Renderer::cellRedrawView()const{
 }
 bool Renderer::buildingRedrawPending(PixelRect viewport,const BuildingFrameRegistry& buildings)const{
     return buildingRedrawInFrame(viewportOrigin(),viewport,heightScale_,buildings);
+}
+const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
+        const std::function<PixelRect()>& typeBounds)const{
+    return buildingRenderBounds(cache,{[raw]{return buildingRenderCoordinates(raw);},
+        [this]{return viewportOrigin();},[this](Coord p){
+            PixelPoint out;(void)projectTacticalFrame(p,out,heightScale_,tacticalWidth_,tacticalHeight_,
+                {[this]{return viewportOrigin();},{}});return out;
+        },typeBounds,{}});
+}
+void Renderer::invalidateBuildings(PixelRect requested,const PixelPoint& screenOffset,const FrameInvalidationRegistry& objects){
+    invalidateFrameBuildings(requested,screenOffset,objects,[this](PixelRect bounds,std::uint8_t flag){
+        registerDirtyRegion(frameDirtyRegions_,{bounds,flag},[](DirtyRegionQueue& queue,int capacity){
+            try{queue.slots.resize(std::size_t(capacity));return true;}
+            catch(const std::bad_alloc&){return false;}
+        });
+    });
 }
 Point Renderer::project(double x,double y,double z) const {
     const auto p=worldPixels(heightScale_,{int(std::llround(x*256)),int(std::llround(y*256)),int(std::llround(z*104))});

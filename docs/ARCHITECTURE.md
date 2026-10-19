@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Building invalidation](BUILDING_FRAME_INVALIDATION_1006.md) joins complete
+6AA090/450DD0/6A29D0 and existing dirty-region kernels.525 original cases verify
+cache/projection/registry/queue ordering. Existing Structure owners hold caches;
+Renderer owns one persistent explicit dirty queue. Type image bounds and startup/
+allocation remain supplied, missing bounds refuse, and runtime frame/sight/
+Objective1 scheduling remains off.
+
 [Building frame redraw](BUILDING_FRAME_REDRAW_1006.md) now recovers complete
 6AA180/actual Building+A8/FTOL on an explicit existing Renderer/Structure-owner
 query.553 original decisions verify live scan order and wrapped inclusive bounds;

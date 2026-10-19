@@ -9,6 +9,8 @@
 #include "sim/HouseThreat.hpp"
 #include "platform/BootCampBuildingExpiration.hpp"
 #include "platform/BootCampSightState.hpp"
+#include "render/BuildingRenderBounds.hpp"
+#include "render/FrameInvalidation.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -44,6 +46,7 @@ public:
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;
     struct StructureSightState {
+        BuildingRenderBoundsState renderBounds; // Supplied initial cache on this existing owner.
         BootCampSightState sight;
         // Supplied startup on the existing Structure owner, not a constructor
         // proof. Frame predicate reads these; no new writer/schedule is implied.
@@ -73,6 +76,10 @@ public:
     // Synchronous borrowed view; obtain a fresh view from each clone. Current
     // map-key registry order/association remains supplied startup.
     BuildingFrameRegistry buildingFrameRegistry();
+    // Explicit synchronous view; provider must borrow the same Renderer and
+    // require supplied Type image bounds on a cache miss. Rebind after cloning.
+    FrameInvalidationRegistry buildingInvalidationRegistry(
+        std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)>);
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.
     void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);

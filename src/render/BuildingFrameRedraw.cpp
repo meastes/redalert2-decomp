@@ -15,6 +15,24 @@ std::int32_t lowFTOL(double v){
         std::bit_cast<std::int32_t>(std::uint32_t(std::int64_t(v)));
 }
 }
+PixelPoint frameWorldPosition(Coord p,double scale){
+    if(!std::isfinite(scale)||scale<=0||scale>1)throw std::invalid_argument("Frame height scale outside tested domain");
+    OriginalRounding rounding;
+    const auto x=add(mul(p.x,60)/2,mul(p.y,std::uint32_t(-60))/2)/256;
+    const auto y=add(mul(p.x,30)/2,mul(p.y,30)/2)/256;
+    const auto height=lowFTOL((double(p.z)*scale+(p.z>=728?1:0))+0.5);
+    return {x,sub(y,height)};
+}
+bool projectTacticalFrame(Coord p,PixelPoint& out,double scale,const std::int32_t& width,
+        const std::int32_t& height,const TacticalProjectionServices& services){
+    const auto world=frameWorldPosition(p,scale);
+    const auto store=[&](int offset,int& field,int value){field=value;if(services.store)services.store(offset,value);};
+    store(0,out.x,world.x);store(4,out.y,world.y);
+    if(!services.origin)throw std::invalid_argument("Tactical frame origin unbound");
+    const auto origin=services.origin();
+    store(0,out.x,sub(out.x,origin.x));store(4,out.y,sub(out.y,origin.y));
+    return out.x>=-360&&out.x<=add(width,360)&&out.y>=-180&&out.y<=add(height,180);
+}
 bool buildingRedrawInFrame(PixelPoint origin,PixelRect viewport,double scale,const BuildingFrameRegistry& registry){
     if(!registry.count)throw std::invalid_argument("Building frame count unbound");
     if(!std::isfinite(scale)||scale<=0||scale>1)throw std::invalid_argument("Building frame height scale outside tested domain");
@@ -31,13 +49,8 @@ bool buildingRedrawInFrame(PixelPoint origin,PixelRect viewport,double scale,con
         if(read(0x7d,a.onMap7d)&&read(0x75,a.redraw75)&&read(0x74,a.marked74)){
             if(!a.coordinatesA8)throw std::invalid_argument("Building frame coordinate child unbound");
             const auto p=a.coordinatesA8();
-            const auto x=add(mul(p.x,60)/2,mul(p.y,std::uint32_t(-60))/2)/256;
-            const auto y=add(mul(p.x,30)/2,mul(p.y,30)/2)/256;
-            // Original53-bit arithmetic then FTOL low EAX. Height>=728 adds
-            // one before0.5. No clamping or float32 store is introduced here.
-            const auto height=lowFTOL((double(p.z)*scale+(p.z>=728?1:0))+0.5);
-            const auto screenY=sub(y,height);
-            if(x>=left&&x<=right&&screenY>=top&&screenY<=bottom)return true;
+            const auto projected=frameWorldPosition(p,scale);
+            if(projected.x>=left&&projected.x<=right&&projected.y>=top&&projected.y<=bottom)return true;
         }
         index=add(index,1);
     }while(index<registry.count());

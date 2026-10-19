@@ -654,6 +654,18 @@ BuildingFrameRegistry BootCampMissionWorld::buildingFrameRegistry(){
             [a]{return buildingRenderCoordinates(a->resident.position88);},{}};
     }};
 }
+FrameInvalidationRegistry BootCampMissionWorld::buildingInvalidationRegistry(
+        std::function<const PixelRect&(int,Coord,BuildingRenderBoundsState&)> bounds){
+    auto* owner=impl_.get();
+    return {[owner]{return std::int32_t(owner->structures.size());},[owner,bounds](std::int32_t index){
+        if(index<0||std::size_t(index)>=owner->structures.size())throw std::invalid_argument("Foreign Building invalidation slot");
+        auto entry=owner->structures.begin();std::advance(entry,index);auto* a=entry->second.get();const auto key=entry->first;
+        return FrameInvalidationObject{[]{return 6;},a->sight.redraw75,[a,key,bounds]()->const PixelRect&{
+            if(!bounds)throw std::invalid_argument("Building invalidation bounds provider unbound");
+            return bounds(key,a->resident.position88,a->sight.renderBounds);
+        },{}};
+    }};
+}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
     impl_->waypointReveal=std::move(reveal);

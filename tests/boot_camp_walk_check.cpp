@@ -1992,6 +1992,53 @@ int main(int argc,char** argv){try{
         std::cout<<"Actual Building frame predicate: live structure flags/coordinates, camera clipping, warm clone/source destruction, unchanged queues and source isolation PASS (startup/registry supplied; unscheduled)\n";
     }
     {
+        const auto before=snapshot(world);const auto sourceFields=world.missionWorld().structureSightState(1019675);
+        auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        auto first=trial->missionWorld().structureSight(1019675);frame.center(first.position);
+        const auto cellCount=trial->visibilityWorld().redrawQueue().countE0;
+        const auto cellDirty=trial->visibilityWorld().redrawQueue().dirtyD7D;
+        int typeCalls=0;bool supplyType=false;
+        auto bind=[&](BootCampWalkWorld& owner){return owner.missionWorld().buildingInvalidationRegistry(
+            [&](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                require(key==1019675||key==1019676,"Foreign actual Building bounds identity");
+                std::function<PixelRect()> type;
+                if(supplyType)type=[&]{++typeCalls;return PixelRect{-16,-20,32,40};};
+                return frame.buildingBounds(raw,cache,type);
+            });};
+        first.fields.redraw75=0x80;first.fields.onMap7d=0;first.fields.marked74=0;
+        const auto initialCache=first.fields.renderBounds;
+        bool refused=false;try{frame.invalidateBuildings({0,0,683,480},{},bind(*trial));}catch(const std::invalid_argument&){refused=true;}
+        require(refused&&first.fields.redraw75==0x80&&first.fields.renderBounds==initialCache&&frame.frameDirtyRegions().count==0,
+                "Missing actual Building Type bounds must refuse a miss without invented bounds/clear");
+        supplyType=true;frame.invalidateBuildings({0,0,683,480},{},bind(*trial));
+        require(!first.fields.redraw75&&typeCalls==1&&frame.frameDirtyRegions().count==1,
+                "Actual invalidation must ignore7D/74, register bounds then clear75");
+        const auto cached=first.fields.renderBounds;const auto queued=frame.frameDirtyRegions().slots[0];
+        require(queued.flag==0&&queued.bounds.x==cached.bounds50c.x&&queued.bounds.y==cached.bounds50c.y&&
+                queued.bounds.width==32&&queued.bounds.height==40&&cached.coordinates51c==buildingRenderCoordinates(first.position),
+                "Actual cache and dirty queue must use raw-minus128 coordinates and relative supplied Type bounds");
+        first.fields.redraw75=255;supplyType=false;
+        frame.invalidateBuildings({0,0,683,480},{5000,5000},bind(*trial));
+        require(first.fields.redraw75==255&&typeCalls==1&&first.fields.renderBounds==cached,
+                "Translated overlap rejection must retain redraw and reuse cache without Type child");
+        auto warm=trial->clone();trial.reset();
+        frame.invalidateBuildings({0,0,683,480},{},bind(*warm));
+        require(!warm->missionWorld().structureSightState(1019675).redraw75&&frame.frameDirtyRegions().count==1&&typeCalls==1,
+                "Warm actual cache must survive source destruction and retained queue containment");
+        auto live=warm->missionWorld().structureSight(1019675);live.fields.redraw75=1;frame.camera.x+=10;
+        supplyType=true;frame.invalidateBuildings({0,0,683,480},{},bind(*warm));
+        require(!live.fields.redraw75&&typeCalls==2&&live.fields.renderBounds.origin528!=cached.origin528,
+                "Actual camera change must invalidate the same Building cache key");
+        live.position.x+=256;live.fields.redraw75=1;
+        frame.invalidateBuildings({0,0,683,480},{},bind(*warm));
+        require(!live.fields.redraw75&&typeCalls==3&&live.fields.renderBounds.coordinates51c==buildingRenderCoordinates(live.position),
+                "Live actual position must invalidate bounds and update the same owner");
+        require(warm->visibilityWorld().redrawQueue().countE0==cellCount&&warm->visibilityWorld().redrawQueue().dirtyD7D==cellDirty&&
+                snapshot(world)==before&&world.missionWorld().structureSightState(1019675)==sourceFields,
+                "Explicit Building invalidation must retain Cell queues, mission state and source owners");
+        std::cout<<"Actual Building invalidation: shared cache/flags, missing Type refusal, camera/position misses, queue containment/retention and warm source destruction PASS (Type bounds/startup supplied; unscheduled)\n";
+    }
+    {
         const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");
