@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
+Production objective Buildings now own typed expiration backings/types and bind
+stock target/pending services to actual discovery Mission/Owner/radio and logical
+resident Next fields. Clones rebind views and remap all tails; foreign pointers
+refuse. Production reveal and ordinary objective acceptance remain open.
+
 [Waypoint Building services](MISSION_WAYPOINT_BUILDING_SERVICES_1006.md) bind
 stock target/availability/pending/getter kernels to the shared typed recipient
 actor, Owner, Mission/queue and vector-count fields. Terminal effects remain

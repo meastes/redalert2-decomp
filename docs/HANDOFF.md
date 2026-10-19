@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Production Boot Camp Building expiration owners — 2026-10-19 UTC
+
+Both production objective Buildings now use actual Radio/Techno/Building Tag
+expiration and stock target/pending services, sharing discovery Mission/Owner/
+radio/type and actual resident Next owners. Warm clones remap every known pointer
+and backing tail; full previews discard typed writes. Read
+[BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md).
+Startup/terminal effects remain supplied or explicitly refused; reveal is still
+request-only and live objectives disabled. Both games and Objective1 incomplete.
+
+Both full builds,143 normal/142 sanitizer CTests,1,452 Python tests and both
+private-data owner checks pass. All33 affected-family normal/sanitizer/uncached
+replays pass with zero misses and no original execution.44 prior binaries unchanged,
+27 rebuilt identities explicit. Actual rebuilt SDL106-tick walking regression and
+arrival inspection pass; no ordinary objective or whole-frame claim. Receipt:
+`private/boot-camp-20261018/production-building-receipt-a1.json`.
+Next actual reveal production visibility/map/resident ownership, remaining entered
+effects, full warm isolation and ordinary SDL objective gates. No workers/Windows
+actions/runtime executable-read expansion. Goal active.
+
 ## Waypoint recipients with stock Building services — 2026-10-19 UTC
 
 Separate complete waypoint/discovery/Tag/broadcast now joins actual Building

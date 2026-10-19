@@ -6,6 +6,7 @@
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
+#include "platform/BootCampBuildingExpiration.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -39,6 +40,20 @@ public:
     };
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;
+    // Pure logical identity bindings supplied by the containing Walk world.
+    // Clones rebind them; callbacks may only map existing fields/identities.
+    void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);
+    struct StructureExpirationInspection {
+        const void* identity;
+        const void* tagIdentity;
+        const void*& expiredNext;
+        UnitDiscoveryActor& actor;
+        BootCampBuildingExpirationState& fields;
+    };
+    // Diagnostic ownership access, never an ordinary SDL command or startup proof.
+    StructureExpirationInspection inspectStructureExpiration(int actorKey);
+    const BootCampBuildingExpirationState& structureExpirationState(int actorKey)const;
+
     struct State {
         std::int32_t tagInstances=0,deferred=0;
         bool triggerDestroyed=false,tagFreed=false,triggerFreed=false;

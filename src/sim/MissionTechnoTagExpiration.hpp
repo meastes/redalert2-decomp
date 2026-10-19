@@ -7,20 +7,7 @@ namespace ra2 {
 // Borrow either a pointer field or a caller's live logical identity field. The
 // latter maps handles without a mirrored Owner. Accessors must only read/write
 // that field; they must not perform gameplay queries or invoke observers.
-class MissionExpirationOwnerView {
-    std::function<const void*()> read_;
-    std::function<void(const void*)> write_;
-public:
-    MissionExpirationOwnerView(const void*& owner)
-        :read_([&owner]{return owner;}),write_([&owner](const void* p){owner=p;}){}
-    MissionExpirationOwnerView(std::function<const void*()> read,
-                               std::function<void(const void*)> write)
-        :read_(std::move(read)),write_(std::move(write)) {
-        if(!read_||!write_)throw std::invalid_argument("Expiration Owner requires live field access");
-    }
-    operator const void*()const{return read_();}
-    MissionExpirationOwnerView& operator=(const void* value){write_(value);return *this;}
-};
+using MissionExpirationOwnerView=MissionExpirationPointerView;
 struct MissionRadioTagExpiration {
     MissionTagObjectReferences object;
     MissionExpirationVector<const void*>& connections;
@@ -41,7 +28,7 @@ struct MissionExpirationChain {
     const void*& head;
     const void* identity;
     // Borrow the actual Abstract+30 links, including the expired record's link.
-    std::function<const void*&(const void*)> next;
+    std::function<MissionExpirationPointerView(const void*)> next;
     std::size_t traversalLimit;
 };
 // Complete468A70. Unlink the first matching node; do not clear its own Next.
@@ -55,9 +42,9 @@ inline void unlinkMissionExpirationChain(MissionExpirationChain chain,const void
     auto* node=chain.head;std::size_t visits=0;
     for(;;) {
         if(++visits>chain.traversalLimit)throw std::invalid_argument("Expiration chain exceeds supplied bound");
-        auto* next=chain.next(node);if(!next)return;
+        const void* next=chain.next(node);if(!next)return;
         if(next==subject) {
-            auto& link=chain.next(node);link=chain.next(subject);
+            auto link=chain.next(node);link=static_cast<const void*>(chain.next(subject));
             if(store)store(node,0x30,0,link);return;
         }
         node=next;
