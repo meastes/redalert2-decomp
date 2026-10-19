@@ -3,6 +3,7 @@
 #include "platform/BootCampWalkWorld.hpp"
 #include "render/RadarActors.hpp"
 #include "render/RadarActorMarkers.hpp"
+#include "render/RadarActorPlacement.hpp"
 #include "render/RadarStorage.hpp"
 namespace ra2 {
 // Scoped host association, not a second actor/House simulation. All consumed
@@ -10,6 +11,7 @@ namespace ra2 {
 // Marker placement, palettes and original startup remain caller boundaries.
 class BootCampRadarActors {
     BootCampWalkWorld& owner_;
+    RadarPixelServices& pixels_;
     SurfaceMarkServices& marks_;
     RadarPixelActorProbes probes_;
     RadarColorWorld colors_;
@@ -58,7 +60,7 @@ class BootCampRadarActors {
 public:
     BootCampRadarActors(BootCampWalkWorld& owner,RadarPixelServices& pixels,
             SurfaceMarkServices& marks,const SchemeResolverWorld& schemes,
-            const RadarPixelActorProbes& probes={}):owner_(owner),marks_(marks),probes_(probes),
+            const RadarPixelActorProbes& probes={}):owner_(owner),pixels_(pixels),marks_(marks),probes_(probes),
         colors_{pixels.currentHouseA35DB4,[this](auto p){return actor(p);},[this](auto p){
             const auto& h=house(p);return RadarColorHouse{h.indexAlliance.countryIndex,h.indexAlliance.allianceMask};
         },{}},
@@ -104,6 +106,33 @@ public:
         };
         if(owner_.actors_.contains(id))infantryRadarMarker(op,p,fields,services);
         else buildingRadarMarker(op,p,fields,services);
+    }
+    // Explicit complete parent seam, never called by Walk/arrival/SDL. The
+    // permission/status, screen and remaining child boundaries must be supplied.
+    void placeMarker(RadarStorage& storage,const void* p,std::uint32_t argument,
+            const std::int32_t& loading,RadarActorPlacementServices services){
+        const auto id=owner_.sightActorId(p);
+        auto fields=[&]()->RadarActorPlacementFields{
+            if(owner_.actors_.contains(id)){auto& a=owner_.actors_.at(id);
+                return {a.ground.position,a.object.mission.current373,{a.radarX1a0,a.radarY1a4,a.radarRegistered37b},
+                    a.object.flags14,a.secondary574,[this,id]{return actorOwner(id);},a.radarTimerStart13c,a.radarTimerRemaining144};}
+            auto resident=owner_.missionWorld_->structureResident(id);
+            auto sight=owner_.missionWorld_->structureSight(id);auto& a=sight.fields;
+            return {resident.position88,sight.discovery.current373,{a.radarX1a0,a.radarY1a4,a.radarRegistered37b},
+                resident.flags14,a.radarSecondary574,[this,id]{return actorOwner(id);},a.radarTimerStart13c,a.radarTimerRemaining144};
+        }();
+        // Direct48-to-owned-coordinate association remains supplied; the query
+        // itself is the existing actual map visibility predicate when bound.
+        services.coordinates48=[&]{return fields.coordinates88;};
+        services.discovery568140=[&](auto point){
+            return std::uint32_t(owner_.visibilityWorld_->visible(point,false));
+        };
+        services.kind2C=[&]{return owner_.actors_.contains(id)?15:6;};
+        services.remove424=[&]{updateMarker(storage,p,RadarActorMarkerOperation::remove);};
+        services.insert420=[&]{updateMarker(storage,p,RadarActorMarkerOperation::insert);};
+        services.dirty428=[&]{updateMarker(storage,p,RadarActorMarkerOperation::dirty);};
+        services.flashDivisor90=pixels_.flashDivisor90;
+        placeActorRadar(argument,fields,{loading,owner_.globals_.tick,colors_.currentA35DB4},services);
     }
     ~BootCampRadarActors(){marks_.houseIndex15F40=std::move(savedIndex_);}
     BootCampRadarActors(const BootCampRadarActors&)=delete;

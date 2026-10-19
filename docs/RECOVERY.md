@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Complete actor placement parent](RADAR_ACTOR_PLACEMENT_1006.md) now joins
+6D8120 to actual existing visibility/coordinate/marker/House/frame owners in an
+explicit seam.596 isolated parent cases use supplied child probes; actual
+projection/registration/drawing/removal/dirty composition passes. Both current
+profiles reuse6,341 original sequences.2F8 permission/status and63B5B0/caller
+Cell effects remain open; no tick/arrival/SDL or objective scheduling is added.
+
 [Actor registration/footprint callers](RADAR_ACTOR_MARKERS_1006.md) now join
 six complete GI/Building wrappers and6328D0 to existing actor/shape/bucket/dirty
 owners.396 caller sequences with supplied effect probes match; both rebuilt
