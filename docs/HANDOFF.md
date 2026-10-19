@@ -1,5 +1,39 @@
 # Handoff — original Boot Camp recovery
 
+## Radar coordinate and dirty-point producers — 2026-10-19 UTC
+
+Complete631BA0/632620 now recover world-coordinate projection and bitmap/point-
+queue production, using the existing stock resize/getter/FTOL kernels. The actual
+Day1 check projects the actual GI coordinates and queues on RadarStorage's same
+first surface/mark bitmap, retaining duplicates/growth/order and source-owner
+isolation. Read [RADAR_MARKER_PLACEMENT_1006.md](RADAR_MARKER_PLACEMENT_1006.md).
+Geometry/initial bitmap clear and native allocation/startup are explicit inputs;
+actor buckets, footprint production, queue consumption and scheduling remain open.
+
+271 sequences/498 complete original roots match. Normal/sanitizer each replay
+271 new plus940 matching coverage/refresh expectations with zero misses.193 normal/
+192 sanitizer CTests,17 Python checks and both actual owner profiles pass. New
+original generation.091s; broad builds15.947/28.369s; CTest driver8.253/14.889s;
+owners6.420/46.396s. No build/proof/test failure. Configuration/exploration/edits/
+preflight/total task wall unmeasured; concurrent costs are not additive. Current
+hashes/costs/artifacts: `private/boot-camp-20261020/marker-helpers-receipt-a1.json`.
+Local verification is not independent acceptance. No unchanged original matrix
+was regenerated or SDL ceremony repeated for these unscheduled helpers.
+
+Next join complete631910 insertion/631AF0 removal and their stock16-byte vector
+resize/find/move children to these same owners. Retain player prepend/other append
+ordering, offscreen Building bypass, actor1A0/1A4 clamp stores, duplicate bypass,
+failed-growth refresh, tails and the fourth entry word's repeated actor identity.
+Actual callers451845/6D74E7 and4518A5/6D7517 are inspected only. Do not substitute
+these explicit helpers for live sight/discovery or objective scheduling.
+
+The preceding GI bug turn rebuilt/rechecked the already committed3306d92 facing
+fix: eight-direction owner checks and actual256-tick horizontal SDL smoke pass;
+both captures inspected. Fresh evidence: `private/gi-facing-recheck-20261019-a2/`.
+No additional facing source edit was necessary. No workers, Windows actions,
+new dependencies or runtime executable reads. Goal active; base RA2/YR and
+ordinary Objective1 remain incomplete.
+
 ## Actual GI/Building/House radar marker services — 2026-10-19 UTC
 
 `BootCampRadarActors` now binds existing stock actor/color/alliance/type/timer/

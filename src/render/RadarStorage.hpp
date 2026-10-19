@@ -8,6 +8,7 @@
 #include "render/DeviceSurfaceCopy.hpp"
 #include "render/RadarShapeBuckets.hpp"
 #include "render/SurfaceRefreshMarks.hpp"
+#include "render/RadarMarkerPlacement.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -47,6 +48,11 @@ private:
     const std::array<std::int32_t,6> shifts_;
     Trace trace_;
     NativeRadarShapeBuckets shapes_;
+    // Supplied native startup for the existing Map1258 point queue and14D5.
+    // Queue consumption and original constructor/scheduling are not inferred.
+    RadarShapeVector dirtyPoints_;
+    std::uint8_t dirty_=0;
+    std::vector<std::unique_ptr<RadarShapePoint[]>> dirtyAllocations_;
     void event(char k,std::initializer_list<std::int64_t> v={})const{if(trace_)trace_(k,v);}
     static std::size_t extent(std::int32_t w,std::int32_t h,unsigned bytes){
         if(w<=0||h<=0||std::uint64_t(w)*std::uint64_t(h)*bytes>16*1024*1024)
@@ -130,6 +136,30 @@ public:
     RefreshSurface* const& firstOwner()const{return first_;}
     RefreshSurface* const& secondOwner()const{return second_;}
     SurfaceMarkBitmap& markBitmap(){return markBitmap_;}
+    std::span<const RadarShapePoint> dirtyPoints()const{
+        if(dirtyPoints_.count<0||std::size_t(dirtyPoints_.count)>dirtyPoints_.items.size())
+            throw std::invalid_argument("Native radar dirty queue count");
+        return dirtyPoints_.items.first(std::size_t(dirtyPoints_.count));
+    }
+    std::uint8_t dirtyFlag()const{return dirty_;}
+    // Explicit operation on the same surface/bitmap owners used by refresh.
+    // Does not place an actor or arrange a future SDL/frame callback.
+    void queueDirtyPoint(const RadarShapePoint& point){
+        auto* bitmap=&markBitmap_;RadarDirtyServices services;
+        services.vector.allocate=[this](auto bytes)->std::span<RadarShapePoint>{
+            if(!bytes||bytes%8||bytes>8*1048576)throw std::invalid_argument("Native radar dirty allocation bound");
+            auto data=std::make_unique<RadarShapePoint[]>(bytes/8);
+            auto span=std::span<RadarShapePoint>(data.get(),bytes/8);
+            dirtyAllocations_.push_back(std::move(data));return span;
+        };
+        services.vector.release=[this](auto points){
+            const auto it=std::find_if(dirtyAllocations_.begin(),dirtyAllocations_.end(),
+                [&](const auto& p){return p.get()==points.data();});
+            if(it==dirtyAllocations_.end())throw std::invalid_argument("Native radar dirty allocation identity");
+            dirtyAllocations_.erase(it);
+        };
+        queueRadarDirtyPoint(point,{first_,bitmap,dirtyPoints_,dirty_},services);
+    }
     // Stable borrowed adapters, invalidated before startup replaces an owner.
     // Resolve only during entered operations; construction of a binding is pure.
     CopySurface& copyOwner(RefreshSurface& receiver){

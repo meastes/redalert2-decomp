@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Marker coordinates/dirty points](RADAR_MARKER_PLACEMENT_1006.md) recover complete
+631BA0/632620 and compose stock getters/resize/FTOL.271 sequences/498 roots match;
+both native profiles replay271 new and940 existing expectations with zero misses.
+Actual GI/radar-storage integration retains explicit startup/geometry boundaries;
+actor buckets, queue consumer and production scheduling remain open.
+
 [Stock radar actor composition](RADAR_ACTORS_1006.md) now joins actual stock
 Infantry/Building type/Owner/local/alliance/C0/CC and scheme/CRT children beneath
 complete nonzero radar with shared actual map/surface owners. All2,835 fresh
