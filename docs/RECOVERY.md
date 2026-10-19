@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Stock Techno Cell coverage](TECHNO_COVERAGE_1006.md) now recovers complete
+virtual3AC/3B0 parents with ordered Cell counters/flags and repeated late queries.
+All252 fresh parents and normal/sanitizer/uncached replays match. Named children
+and initialization remain supplied; production scan/runtime refusal stays.
+No public code/dependency or runtime executable-read expansion was added.
+
 [Production House threat-grid owners](BOOT_CAMP_HOUSE_THREAT_OWNERS_1006.md)
 now bind actual GI/Building/House/map fields through an explicit unscheduled grid
 entry, with independent warm grid/score clones and remapped House identities.
