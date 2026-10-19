@@ -109,10 +109,12 @@ bool Renderer::buildingRedrawPending(PixelRect viewport,const BuildingFrameRegis
 const PixelRect& Renderer::buildingBounds(Coord raw,BuildingRenderBoundsState& cache,
         const std::function<PixelRect()>& typeBounds)const{
     return buildingRenderBounds(cache,{[raw]{return buildingRenderCoordinates(raw);},
-        [this]{return viewportOrigin();},[this](Coord p){
-            PixelPoint out;(void)projectTacticalFrame(p,out,heightScale_,tacticalWidth_,tacticalHeight_,
-                {[this]{return viewportOrigin();},{}});return out;
-        },typeBounds,{}});
+        [this]{return viewportOrigin();},[this](Coord p){return projectFrameCoordinates(p);},typeBounds,{}});
+}
+PixelPoint Renderer::projectFrameCoordinates(Coord p)const{
+    (void)viewportOrigin(); // Refresh actual camera-derived origin/dimensions.
+    PixelPoint out;(void)projectTacticalFrame(p,out,heightScale_,tacticalWidth_,tacticalHeight_,
+        {[this]{return viewportOrigin();},{}});return out;
 }
 void Renderer::invalidateBuildings(PixelRect requested,const PixelPoint& screenOffset,const FrameInvalidationRegistry& objects){
     invalidateFrameBuildings(requested,screenOffset,objects,[this](PixelRect bounds,std::uint8_t flag){

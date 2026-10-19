@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Complete Building eligibility](BUILDING_VISIBILITY_1006.md) recovers43A200
+with actual coordinate/projection/intersection/FTOL against544 original cases.
+Static traversal composes on existing Structure flags/Type/body caches/Renderer
+projection, preserving low-byte gates, mutable clip, late viewport and separate
+parent/outer clears. Final drawing/startup remain supplied; no Building pixels,
+frame/sight/arrival schedule or Objective1 is enabled.
+
 [Static Building traversal](BUILDING_STATIC_SCAN_1006.md) now recovers complete
 6A9F60/intersection/RTTI against400 original sequences and binds existing
 Structure/Renderer/Type bounds owners explicitly. Forward live registry, shared

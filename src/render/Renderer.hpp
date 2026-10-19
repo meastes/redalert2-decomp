@@ -98,6 +98,8 @@ public:
     CellRedrawView cellRedrawView()const;
     // Explicit frame dependency query; not a scheduled frame/reset operation.
     bool buildingRedrawPending(PixelRect,const BuildingFrameRegistry&)const;
+    // Recovered6A29D0 output, including its false-result output coordinates.
+    PixelPoint projectFrameCoordinates(Coord)const;
     const PixelRect& buildingBounds(Coord raw,BuildingRenderBoundsState&,
         const std::function<PixelRect()>& typeBounds)const;
     void invalidateBuildings(PixelRect, const PixelPoint& screenOffset,const FrameInvalidationRegistry&);

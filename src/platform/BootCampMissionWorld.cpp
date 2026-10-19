@@ -726,6 +726,14 @@ BuildingStaticRegistry BootCampMissionWorld::buildingStaticRegistry(
         }};
     }};
 }
+bool BootCampMissionWorld::drawStructureIfVisible(int key,PixelRect& clip,const PixelRect& viewport,
+        std::int32_t force,std::int32_t special,BuildingVisibilityServices services){
+    if(services.coordinatesA8)throw std::invalid_argument("Building visibility must borrow its actual coordinate owner");
+    auto* a=impl_->structures.at(key).get();auto& fields=a->sight;
+    services.coordinatesA8=[a]{return buildingRenderCoordinates(a->resident.position88);};
+    return drawBuildingIfVisible({fields.marked74,fields.redraw75,fields.flag76,fields.radar5b7},
+        clip,viewport,force,special,services);
+}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
     impl_->waypointReveal=std::move(reveal);
