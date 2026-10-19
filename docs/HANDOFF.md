@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Complete ordinary message insertion — 2026-10-18 UTC
+
+Complete5B4DA0 now joins actual metrics/CRT/text/gadget/link/destructor/clock
+conversion in readable SDL-free code. All450 fresh original sequences match,
+including20 diagnostic saved/late-read cases. Preserve14 fixed slots, partial
+0xA2-byte clearing, insertion-only bit15, single-head eviction, focus associations,
+all untouched padding, recursive silent continuation and original return identity.
+Read [MESSAGE_LIST_1006.md](MESSAGE_LIST_1006.md). Canonical
+`private/boot-camp-20261018/message-list-fresh-a2/expected.json` SHA256:
+`6c4b1e45d35b548b52cf26b8c47dcdb88c7341f3b7cd2ae88759f21985b6f302`.
+Normal/sanitizer/uncached replays each retain450 hits/zero misses. Initial records
+and heap/timeGetTime/audio leaves remain supplied; raw-store/heap parity and
+stock-loader/dispatcher joins are not claimed. Native fault/work refusals retain
+partial effects; no rollback claim. Failed fresh-a1 native fixture comparison and
+its repaired replay remain preserved without relabeling originals.
+
+Both full builds,121 normal/120 sanitizer CTests and1,375 Python tests pass;
+affected Python tests rerun after diagnostic expansion. Application/owner and
+older font/metric binaries remain unchanged; earlier SDL evidence retains scope.
+This remains unwired; no visible objective, expiry polling or glyph drawing yet.
+Commands, costs and local receipt are in the note. Local verification is not
+independent acceptance. No runtime executable read was added.
+
+Next recover expiry/update and actual glyph drawing, then action11/font/insertion
+composition, production owners/warm discarded previews and SDL text acceptance.
+Live sight/arrival and remaining effects still gate Objective1. Both full games
+remain incomplete; goal active. No workers, Windows actions or downloads.
+
 ## Stock font ownership — 2026-10-18 UTC
 
 Successful ordinary fonT constructor/loader/fallback and actual metric consumers
