@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/BUILDING_IMAGE_GETTERS_1006.md`. Complete458CE0/45E790 and actual
+  theater/generic/FTOL children now compose on existing Type image/bounds owners
+  with clone-safe shared immutable SHP backing and transient secondary release.
+  File/CRT/heap/decoder/names/flags/theater/rules startup remain supplied. Both
+  profiles reuse614 getter +369 Type +525 invalidation answers. Preserve distinct
+  primary/secondary cleanup/store order and signed/FP animation timing. Next
+  required static-frame children under complete entered6A45A0 and0/1/map/2 dispatch;
+  no isolated reset scheduling, live sight/arrival/Objective1, workers or runtime
+  executable-read expansion.
+
 - Read `docs/BUILDING_TYPE_BOUNDS_1006.md` for complete45E290, signed SHP frame
   access, union/centering, release45E920 and Type cache integration.369 original
   cases include both Objective1 image headers. Existing Type/Building owners and

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
+#include "assets/Archive.hpp"
 #include "render/BuildingFrameRedraw.hpp"
 #include "platform/MissionMessagePresentation.hpp"
 #include "sim/MissionAllyAction.hpp"
@@ -649,6 +650,46 @@ PixelRect BootCampMissionWorld::structureTypeImageBounds(int key,const BuildingT
     for(auto& [name,type]:impl_->buildingTypes)if(type.get()==identity)
         return buildingTypeBounds(type->imageBounds,{},services); // Supplied zero sentinel/startup.
     throw std::invalid_argument("Foreign BuildingType bounds owner");
+}
+BuildingImageState& BootCampMissionWorld::structureTypeImageState(int key){
+    const auto* identity=impl_->structures.at(key)->expiration.state.type418;
+    for(auto& [name,type]:impl_->buildingTypes)if(type.get()==identity)return type->images;
+    throw std::invalid_argument("Foreign BuildingType image owner");
+}
+PixelRect BootCampMissionWorld::structureTypeImageBoundsFromAssets(int key,const AssetStore& assets,
+        const std::int32_t& theater,double rulesTiming){
+    const auto* identity=impl_->structures.at(key)->expiration.state.type418;
+    BootCampBuildingExpirationType* type=nullptr;
+    for(auto& [name,candidate]:impl_->buildingTypes)if(candidate.get()==identity)type=candidate.get();
+    if(!type)throw std::invalid_argument("Foreign BuildingType image owner");
+    auto resolve=[&](const void* p)->ShpBoundsView{
+        if(!p)return {};
+        for(const auto& backing:type->imageBacking)if(backing.get()==p)return shpBoundsView(*backing);
+        throw std::invalid_argument("Unowned Building SHP identity");
+    };
+    std::array<std::string,2> files;
+    BuildingImageServices io;
+    io.construct=[&](int slot,const std::string& name){files.at(slot)=name;};
+    io.cache=[](int,int){}; // Explicit host cache override; not original File code.
+    io.load=[&](int slot)->const void*{
+        auto bytes=assets.find(files.at(slot));if(!bytes)return nullptr;
+        auto image=std::make_shared<const ShpImage>(readShp(*bytes));const auto* p=image.get();
+        type->imageBacking.push_back(std::move(image));return p;
+    };
+    io.finish=[&](int slot,int phase){if(phase==2)files.at(slot).clear();};
+    io.frameCount=[&](const void* p){return resolve(p).count();};
+    io.timing1178=[&]{return rulesTiming;};
+    BuildingTypeBoundsServices bounds;
+    bounds.primary9c=[&]{return resolve(ensureBuildingPrimaryImage(type->images,io));};
+    bounds.secondaryC0=[&]{return resolve(ensureBuildingSecondaryImage(type->images,type->imageBounds,theater,io));};
+    bounds.auxiliary=resolve;
+    bounds.freeImage=[&](const void* p){
+        auto& backing=type->imageBacking;
+        const auto entry=std::find_if(backing.begin(),backing.end(),[&](const auto& v){return v.get()==p;});
+        if(entry==backing.end())throw std::invalid_argument("Unowned Building SHP release");
+        backing.erase(entry); // Clone references retain their own shared backing.
+    };
+    return buildingTypeBounds(type->imageBounds,{},bounds);
 }
 const BootCampMissionWorld::StructureSightState& BootCampMissionWorld::structureSightState(int key)const{return impl_->structures.at(key)->sight;}
 BuildingFrameRegistry BootCampMissionWorld::buildingFrameRegistry(){

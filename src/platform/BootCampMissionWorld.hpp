@@ -18,6 +18,7 @@
 #include <string>
 
 namespace ra2 {
+class AssetStore;
 class OwnedMessagePresentation;
 struct BuildingFrameRegistry;
 // Stable application-owned records for the first Day1 discovery objective.
@@ -72,6 +73,11 @@ public:
     StructureSight structureSight(int actorKey);
     const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
     PixelRect structureTypeImageBounds(int actorKey,const BuildingTypeBoundsServices&);
+    BuildingImageState& structureTypeImageState(int actorKey);
+    // Explicit unscheduled composition. Names/flags/theater/rules are supplied
+    // startup; existing read-only AssetStore/SHP decoding and host heap services.
+    PixelRect structureTypeImageBoundsFromAssets(int actorKey,const AssetStore&,
+        const std::int32_t& theater,double rulesTiming);
     const std::uint8_t& structureRadarTypeFlag(const void* type)const;
     const StructureSightState& structureSightState(int actorKey)const;
     // Synchronous borrowed view; obtain a fresh view from each clone. Current

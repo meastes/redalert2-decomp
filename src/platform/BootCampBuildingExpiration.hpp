@@ -3,12 +3,18 @@
 #include "sim/MissionBuildingTarget.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "render/BuildingTypeBounds.hpp"
+#include "render/BuildingImage.hpp"
 #include <array>
 #include <memory>
+#include <vector>
 namespace ra2 {
 // Supplied bounded startup records, not a recovered BuildingType constructor.
 struct BootCampBuildingExpirationType {
     BuildingTypeBoundsState imageBounds; // Supplied initial cache/image associations.
+    BuildingImageState images; // Supplied names/demand flags, recovered lazy getters.
+    // Host resource ownership, not the original file/heap implementation. Shared
+    // immutable backing keeps opaque image identities valid across world clones.
+    std::vector<std::shared_ptr<const ShpImage>> imageBacking;
     std::int32_t indexB90=-1,strengthA0=0,countC6C=0;
     std::uint8_t flag1217=0,flag11FE=0,flag1206=0;
     std::int32_t sight530=0;
