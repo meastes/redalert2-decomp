@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
+Production waypoint ownership uses authored storage/bindings over existing
+independently verified exact-base kernels. No public/YR/recomp implementation,
+dependency or runtime executable read was added. Scenario/rules/House startup
+and remaining terminal effects retain explicit supplied/refused scope.
+
 [Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
 Production Building ownership composes existing independently recovered exact-base
 kernels with authored host storage and logical identity views. No public/YR/recomp

@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
+Production action17 binds actual two-pass waypoint/map/reveal/visibility/resident
+effects to shared world records. Nested discovery scopes the outer Building;
+clones recreate callbacks over independent scenario/rules/House/map owners.
+Standalone unbound reveal refuses. Live scheduling/objectives remain disabled.
+
 [Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
 Production objective Buildings now own typed expiration backings/types and bind
 stock target/pending services to actual discovery Mission/Owner/radio and logical

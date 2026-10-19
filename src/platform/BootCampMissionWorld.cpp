@@ -134,6 +134,7 @@ struct BootCampMissionWorld::Impl {
     std::map<std::string,std::unique_ptr<BootCampBuildingExpirationType>> buildingTypes;
     std::function<const void*(int)> externalResident;
     std::function<int(const void*)> externalResidentId;
+    std::function<std::uint8_t(std::int32_t)> waypointReveal;
     std::int32_t expirationSession=0,expirationRetryPadding=0;
     const std::uint8_t expirationTagFlags=0; // Actual Tag profile, supplied startup.
 
@@ -302,7 +303,8 @@ struct BootCampMissionWorld::Impl {
                         ++revealRequests;revealWaypoint=integer(definition.arguments[0]);revealHouse=houseId(house);
                         revealObject=activeObject->actorKey;revealTrigger=true;revealPackedCell=*static_cast<const std::uint32_t*>(packed);
                         revealCreateTeamRequestsAtCall=createTeamRequests;revealSoundRequestsAtCall=soundRequests;
-                        return 1u; // Supplied child result; reveal/map effects remain absent.
+                        if(!waypointReveal)throw std::invalid_argument("Boot Camp waypoint reveal owner is unbound");
+                        return std::uint32_t(waypointReveal(revealWaypoint));
                     };
                     return executeMissionRevealAroundWaypointAction(&action,actionHouse,{actionObject,1},&actionTrigger,&packedCell,reveal);
                 }
@@ -570,16 +572,16 @@ struct BootCampMissionWorld::Impl {
     }
     bool discover(int actorKey) {
         auto& object=*structures.at(actorKey);object.discovery.hasTag=object.tag!=nullptr;
-        activeObject=&object;
-        if(std::uint32_t(discovery.tagContext)!=emptyCell){activeObject=nullptr;
+        auto* previousObject=activeObject;activeObject=&object;
+        if(std::uint32_t(discovery.tagContext)!=emptyCell){activeObject=previousObject;
             throw std::invalid_argument("Boot Camp discovery requires its supplied empty Cell association");}
         BuildingDiscoveryServices services;
         services.typeIndexB90=[this,&object]{return buildingType(object.expiration.state.type418).indexB90;};
         services.radioLinks=[&object]{return buildingHasRadioPointerLinks(object.expiration.state.counts[0],std::span<const void* const>(object.expiration.state.backing[0]));};
         // No activation stub: entered4426D0 remains an explicit refusal.
         const WaypointTaggedDiscoveryBinding binding{{actorKey,&object.discovery,&services},object.tag,&object};
-        try {const bool result=discoverWaypointTaggedResident(actorKey,discovery.currentHouse,discovery,std::span(&binding,1),*tagServices);activeObject=nullptr;return result;}
-        catch(...) {activeObject=nullptr;throw;}
+        try {const bool result=discoverWaypointTaggedResident(actorKey,discovery.currentHouse,discovery,std::span(&binding,1),*tagServices);activeObject=previousObject;return result;}
+        catch(...) {activeObject=previousObject;throw;}
 
     }
 };
@@ -597,6 +599,10 @@ BootCampMissionWorld::StructureResident BootCampMissionWorld::structureResident(
     auto& a=*impl_->structures.at(actorKey);auto& r=a.resident;
     return {&a,r.position88,r.next,r.flags14,r.alternate79,r.eligible5a0,r.typeMapFlag205,r.width,r.height};
 }
+void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
+    if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
+    impl_->waypointReveal=std::move(reveal);
+}
 void BootCampMissionWorld::bindResidentIdentities(std::function<const void*(int)> resolve,std::function<int(const void*)> identify){
     if(!resolve||!identify)throw std::invalid_argument("Missing resident identity bindings");
     impl_->externalResident=std::move(resolve);impl_->externalResidentId=std::move(identify);
@@ -612,7 +618,7 @@ const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{retu
 UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
 const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}
 bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor){
-    if(actor.hasTag||impl_->activeObject)throw std::invalid_argument("Boot Camp Infantry discovery requires coherent null Tag and no active structure event");
+    if(actor.hasTag)throw std::invalid_argument("Boot Camp Infantry discovery requires coherent null Tag");
     return discoverUnit(actor,impl_->discovery.currentHouse,impl_->discovery);
 }
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}

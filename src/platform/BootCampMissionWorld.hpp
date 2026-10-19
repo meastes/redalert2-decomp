@@ -54,6 +54,9 @@ public:
     StructureExpirationInspection inspectStructureExpiration(int actorKey);
     const BootCampBuildingExpirationState& structureExpirationState(int actorKey)const;
 
+    // The containing Walk world supplies the actual visibility owner. Clones
+    // never copy this callback; standalone inspection must bind its own leaf.
+    void bindWaypointReveal(std::function<std::uint8_t(std::int32_t)>);
     struct State {
         std::int32_t tagInstances=0,deferred=0;
         bool triggerDestroyed=false,tagFreed=false,triggerFreed=false;
@@ -88,8 +91,8 @@ public:
         std::string createTeamId;
         std::int32_t createTeamArgument=-1;
         std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
-        // Action17 parent forwarding is recovered. Waypoint interpretation and
-        // reveal/map changes remain supplied by child6B0670.
+        // Action17 forwarding is recovered. The containing Walk world binds
+        // actual waypoint/map/visibility; standalone owners require a leaf.
         std::size_t revealRequests=0;
         std::size_t revealCreateTeamRequestsAtCall=0,revealSoundRequestsAtCall=0;
         std::int32_t revealWaypoint=-1,revealHouse=-1,revealObject=-1;

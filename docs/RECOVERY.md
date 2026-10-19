@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Production waypoint reveal](BOOT_CAMP_WAYPOINT_REVEAL_OWNERS_1006.md)
+Production action17 composes the previously original-verified kernels on actual
+world owners. Native warm/disabled/undefined/nested/lifetime/isolation checks and
+9 guarded replays pass;68 research runners retain identity. Actual SDL retains
+walking scope, not ordinary objective completion or a new original whole-chain proof.
+
 [Production Building expiration owners](BOOT_CAMP_BUILDING_EXPIRATION_OWNERS_1006.md)
 Production Building ownership passes normal/sanitizer warm-isolation, lifetime,
 Next/radio/target/pending/tail/refusal checks.33 guarded affected-family replays

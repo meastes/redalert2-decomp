@@ -153,10 +153,11 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     if(initialize)for(auto& [id,a]:actors_){walking_->mark(id,1);membership.occupy(id,a.ground.position);}
     auto residents=[this](int cell){return residentServices(cell);};
     auto discovered=[this](int actor,int house){return discoverResident(actor,house);};
-    if(visibilitySource)visibilityWorld_=visibilitySource->clone(*map_,*missionWorld_,residents,discovered);
+    if(visibilitySource)visibilityWorld_=visibilitySource->clone(*map_,*missionWorld_,residents,discovered,numbers_.squareRoot);
     else visibilityWorld_=std::make_unique<BootCampVisibilityWorld>(mission_,source_,rules_,*map_,*missionWorld_,
         readVisibilityData(readFile(preparedDataPath(assets_.engineDataSource,"visibility-data.bin")),assets_.engineDataSource),
-        actors_.size()+2,residents,discovered);
+        actors_.size()+2,residents,discovered,numbers_.squareRoot);
+    missionWorld_->bindWaypointReveal([this](std::int32_t index){return visibilityWorld_->revealWaypoint(index);});
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
 }

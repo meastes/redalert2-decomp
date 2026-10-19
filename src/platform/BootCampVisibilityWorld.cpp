@@ -5,6 +5,7 @@
 #include "sim/CellVisibilityMask.hpp"
 #include "sim/Facing.hpp"
 #include "sim/MapVisibility.hpp"
+#include "sim/ScenarioWaypoint.hpp"
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -16,12 +17,12 @@ int slot(TerrainCellPoint point){return signed32(std::uint32_t(std::int32_t(poin
 BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,
         MutableUnitMap& map,BootCampMissionWorld& missionWorld,VisibilityData data,
         std::size_t residentCount,std::function<CellClosestResidentServices(int)> residents,
-        std::function<bool(int,int)> discoveredBy):map_(map),startup_(initializeVisibilityStartup()),data_(data),
+        std::function<bool(int,int)> discoveredBy,std::function<double(double)> squareRoot):map_(map),startup_(initializeVisibilityStartup()),data_(data),
         table_(262144,nullptr),fallback_(map.fallback.input.flags),mission_(missionWorld),mapOrigin_(map.width-1),mapExtent_(map.height),
         heightDivisor_(map.levelHeight),revealByHeight_(rules.boolean("General","RevealByHeight")),
         allyReveal_(rules.boolean("General","AllyReveal")){
-    if(!residents||!discoveredBy||!residentCount)throw std::invalid_argument("Visibility needs actual shared residents");
-    residents_=std::move(residents);discoveredBy_=std::move(discoveredBy);
+    if(!residents||!discoveredBy||!squareRoot||!residentCount)throw std::invalid_argument("Visibility needs actual shared residents");
+    residents_=std::move(residents);discoveredBy_=std::move(discoveredBy);squareRoot_=std::move(squareRoot);
     if(map.slots.size()!=table_.size())throw std::invalid_argument("Boot Camp visibility requires complete map slots");
     cells_.reserve(map.cells.size());
     for(auto& cell:map.cells)cells_.emplace_back(cell.attributes.input.flags);
@@ -43,19 +44,35 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const MissionDefinition& missio
         if(lower(name)==lower(mission.player)){if(state_.currentHouse!=-1)throw std::invalid_argument("Repeated Boot Camp player House");state_.currentHouse=id;}
     }
     if(state_.currentHouse==-1)throw std::invalid_argument("Missing Boot Camp player House");
+    // Bounded content-to-scenario association, not original INI/startup recovery.
+    if(rules.get("General","RevealTriggerRadius").empty())throw std::invalid_argument("Missing reveal radius");
+    waypointRules_.range54c=rules.integer("General","RevealTriggerRadius");
+    if(waypointRules_.range54c<0)throw std::invalid_argument("Negative supplied reveal radius");
+    scenario_.resize(0x632+4*702,0xff);
+    for(const auto& [key,value]:source.section("Waypoints")){
+        std::size_t a=0,b=0;const int index=std::stoi(key,&a),packed=std::stoi(value,&b);
+        if(a!=key.size()||b!=value.size()||index<0||index>=702||packed<0||packed%1000>=512||packed/1000>=512||!suppliedWaypoints_.emplace(index,true).second)
+            throw std::invalid_argument("Unsupported supplied waypoint record");
+        const auto word=std::uint32_t(packed%1000)|(std::uint32_t(packed/1000)<<16);
+        for(unsigned i=0;i<4;++i)scenario_[0x632+std::size_t(index)*4+i]=std::uint8_t(word>>(i*8));
+    }
+    for(const auto& [id,h]:houses_)waypointHouses_.emplace(id,MissionWaypointRevealHouse{});
     state_.residentCount=residentCount;state_.fallbackPoint=fallback_.point;
 }
 BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& from,MutableUnitMap& map,
         BootCampMissionWorld& mission,std::function<CellClosestResidentServices(int)> residents,
-        std::function<bool(int,int)> discovered):map_(map),startup_(from.startup_),data_(from.data_),
+        std::function<bool(int,int)> discovered,std::function<double(double)> squareRoot):map_(map),startup_(from.startup_),data_(from.data_),
         table_(from.table_.size(),nullptr),fallback_(map.fallback.input.flags),residents_(std::move(residents)),
         discoveredBy_(std::move(discovered)),houses_(from.houses_),mission_(mission),state_(from.state_),
         mapOrigin_(from.mapOrigin_),mapExtent_(from.mapExtent_),heightDivisor_(from.heightDivisor_),
         visibilityHeightDivisor_(from.visibilityHeightDivisor_),revealByHeight_(from.revealByHeight_),allyReveal_(from.allyReveal_){
-    if(&map==&from.map_||&mission==&from.mission_||!residents_||!discoveredBy_||
+    squareRoot_=std::move(squareRoot);
+    if(&map==&from.map_||&mission==&from.mission_||!residents_||!discoveredBy_||!squareRoot_||
        map.slots!=from.map_.slots||map.cells.size()!=from.cells_.size()||map.width!=from.map_.width||
        map.height!=from.map_.height||map.levelHeight!=from.map_.levelHeight)
         throw std::invalid_argument("Boot Camp visibility clone requires independent matching map/mission owners");
+    scenario_=from.scenario_;suppliedWaypoints_=from.suppliedWaypoints_;waypointHouses_=from.waypointHouses_;
+    waypointRules_=from.waypointRules_;waypointHeightScale_=from.waypointHeightScale_;
     cells_.reserve(from.cells_.size());
     for(std::size_t i=0;i<from.cells_.size();++i){
         cells_.emplace_back(map.cells[i].attributes.input.flags);cells_.back()=from.cells_[i];
@@ -66,8 +83,8 @@ BootCampVisibilityWorld::BootCampVisibilityWorld(const BootCampVisibilityWorld& 
     }
 }
 std::unique_ptr<BootCampVisibilityWorld> BootCampVisibilityWorld::clone(MutableUnitMap& map,BootCampMissionWorld& mission,
-        std::function<CellClosestResidentServices(int)> residents,std::function<bool(int,int)> discovered)const{
-    return std::unique_ptr<BootCampVisibilityWorld>(new BootCampVisibilityWorld(*this,map,mission,std::move(residents),std::move(discovered)));
+        std::function<CellClosestResidentServices(int)> residents,std::function<bool(int,int)> discovered,std::function<double(double)> squareRoot)const{
+    return std::unique_ptr<BootCampVisibilityWorld>(new BootCampVisibilityWorld(*this,map,mission,std::move(residents),std::move(discovered),std::move(squareRoot)));
 }
 CellVisibilityState& BootCampVisibilityWorld::cell(TerrainCellPoint point){
     const int index=slot(point);CellVisibilityState* found=nullptr;
@@ -123,22 +140,44 @@ bool BootCampVisibilityWorld::reveal(TerrainCellPoint point,int house,std::uint3
 const void* BootCampVisibilityWorld::house(int identity)const{
     const auto found=houses_.find(identity);if(found==houses_.end())throw std::invalid_argument("Foreign Boot Camp visibility House");return &found->second;
 }
-void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std::uint32_t refreshRules){
+RevealAreaWorld BootCampVisibilityWorld::revealWorld(){
+    RevealAreaWorld world{mapOrigin_,mapExtent_,table_,table_,&fallback_};
+    world.fallbackStore=[this](char,TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
+    world.query=[this](char,TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
+    return world;
+}
+void BootCampVisibilityWorld::revealSight(const TechnoSightRequest& request,std::uint32_t refreshRules){applyRevealArea(request,true,refreshRules);}
+std::uint8_t BootCampVisibilityWorld::revealWaypoint(std::int32_t index){
+    auto* current=&waypointHouses_.at(state_.currentHouse);auto* rules=&waypointRules_;
+    MissionWaypointRevealWorld globals{current,rules,waypointHeightScale_};
+    MissionWaypointRevealServices services;
+    services.waypoint=[this](std::int32_t n){
+        if(!suppliedWaypoints_.contains(n))throw std::invalid_argument("Undefined supplied waypoint");
+        return scenarioWaypoint(scenario_,n);
+    };
+    const auto world=revealWorld();
+    services.cell=[&world](TerrainCellPoint point){const auto& c=revealAreaMapCell(point,world);return MissionWaypointRevealCell{c.flags140,c.level11b};};
+    services.reveal=[this](Coord p,std::int32_t range,MissionWaypointRevealHouse* h,auto a,auto b,auto c,auto d,auto e){
+        if(h!=&waypointHouses_.at(state_.currentHouse))throw std::invalid_argument("Foreign waypoint House");
+        ++state_.waypointAreaCalls;
+        applyRevealArea({p,range,house(state_.currentHouse),a,b,c,d,e},false,0);
+    };
+    ++state_.waypointReveals;return revealMissionWaypoint(index,globals,services);
+}
+void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,bool sight,std::uint32_t refreshRules){
     const auto* requested=static_cast<const RevealAreaHouse*>(request.house);
     const auto current=houses_.find(state_.currentHouse);
     if(current==houses_.end()||requested!=&current->second)
         throw std::invalid_argument("Boot Camp sight composition supports only the current player House");
-    RevealAreaWorld world{mapOrigin_,mapExtent_,table_,table_,&fallback_};
-    world.fallbackStore=[this](char,TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
-    world.query=[this](char,TerrainCellPoint,int id){++state_.mapQueries;state_.lastCell=id;};
+    const auto world=revealWorld();
     RevealAreaTables tables{startup_.radiusCounts,startup_.offsets,startup_.heightOffsets};
     RevealAreaState state{heightDivisor_,startup_.heightProjectionScale,revealByHeight_,allyReveal_,const_cast<RevealAreaHouse*>(&current->second)};
     RevealAreaServices services;
     services.housePredicate=[](const RevealAreaHouse& a,const RevealAreaHouse& b){return (a.allianceMask&(1u<<unsigned(b.countryIndex&31)))!=0;};
-    services.squareRoot=[](double value){return std::sqrt(value);};
+    services.squareRoot=squareRoot_;
     services.fogCell=[](TerrainCellPoint,const RevealAreaHouse&){throw std::invalid_argument("Fog child is outside Boot Camp ordinary sight composition");};
     services.revealCell=[this,refreshRules](TerrainCellPoint point,const RevealAreaHouse& h,std::uint32_t child){(void)change(point,h.identity,child,refreshRules);};
-    ++state_.revealAreas;if(std::uint8_t(request.fixed2))++state_.sightRemovals;else ++state_.sightAdds;
+    ++state_.revealAreas;if(sight){if(std::uint8_t(request.fixed2))++state_.sightRemovals;else ++state_.sightAdds;}
     revealArea(request.coordinates,request.range,const_cast<RevealAreaHouse*>(requested),request.forwarded1,
         request.forwarded2,request.fixed0,request.fixed1,request.fixed2,world,tables,state,services);
 }
