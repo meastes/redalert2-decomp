@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Radar projection](RADAR_PROJECTION_1006.md) now expresses complete630B70
+resampling on borrowed map/surface fields with exact FP spills, ordered storage
+writes and stock lock helpers. All70 original roots and current normal/sanitizer
+replays match. Terrain RGB631250, platform allocation/clear, actual startup alias
+composition and production storage/House/action37 integration remain open. The
+native factory is expressed in the fixture; no runtime/SDL adoption was added.
+
 [Radar startup caller](RADAR_SURFACE_STARTUP_1006.md) now joins complete630A00
 and4AA4A0 with actual stock geometry getters and borrowed existing surface fields.
 All304 original roots and current normal/sanitizer replays match; old160 initializer

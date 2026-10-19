@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Radar projection and resampling — 2026-10-19 UTC
+
+Complete630B70 now has a readable portable projection/resampling path on borrowed
+map/surface fields, retaining53-bit toward-zero operations, float32 spills,
+area-overlap weighting, channel packing, ordered duplicate RGB clears, pixel
+stores and bitmap initialization. Actual4382C0/FTOL/stock lock/getters/unlock run
+in the original proof; the native fixture expresses the BSurface factory stores.
+Allocation/clear and631250 terrain RGB generation remain explicit supplied services.
+Read [RADAR_PROJECTION_1006.md](RADAR_PROJECTION_1006.md).
+
+All70 original roots match79,518 pixel/41,562 RGB/1,271 bitmap stores and188
+getters. Three Python checks, focused normal/sanitizer CTests, seven refusal
+profiles and four caller-rounding modes pass. Final normal/sanitizer/uncached
+replays each report70 hits/zero misses. Fresh original57.155s/native.061s;
+replay wall.515/.673/1.235s. Initial build/edit/task/repair costs unavailable.
+Canonical originals: `private/boot-camp-20261020/projection-fresh-a1/expected.json`.
+Receipt: `private/boot-camp-20261020/projection-receipt-a1.json`.
+Earlier failed harness/audit attempts retain their real scopes; none was accepted.
+App/owner hashes retain prior SDL evidence; no runtime adoption/GUI claim.
+
+Tutorial purpose remains Objective1 action37's actual alliance/House sight and
+radar effects. Next recover631250 terrain RGB generation and join actual630A00
+startup with aliased source/region and native storage, including relevant first
+DSurface pixel/lock semantics; then connect production coverage/House/actor owners.
+The first SDL objective transition, live arrival/sight and both games remain
+incomplete. Do not rerun unchanged original matrices or adopt supplied color/
+factory services as production fidelity. No workers, Windows actions, downloads,
+transfers, system changes or runtime executable-read expansion. Goal active.
+
 ## Radar startup caller joins device initialization — 2026-10-19 UTC
 
 Complete630A00 now calls the same recovered4AA4A0 policy on existing refresh
