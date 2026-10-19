@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Complete sight Cell redraw](CELL_REDRAW_1006.md) now preserves6AADD0 queue/
+frame/clipping/store behavior.349 isolated original parents use explicit center/
+height probes. Actual Boot Camp change/post-sight callbacks compose it inside a
+synchronous viewport scope, with shared Cells/tick/floor and persistent cloneable
+queue/frame fields. Runtime scheduling, queue consumption and viewport/startup
+association remain open or supplied; no SDL Objective1 progress is claimed.
+
 [Infantry/Building radar permission](RADAR_ACTOR_PERMISSION_1006.md) now joins
 complete6D7A10/452220 to actual actor/type/House/visibility owners and complete
 placement.635 parent sequences use stock House/veterancy leaves and supplied

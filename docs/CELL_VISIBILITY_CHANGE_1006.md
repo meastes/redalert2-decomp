@@ -1,5 +1,9 @@
 # Complete Cell visibility change
 
+The subsequent [Cell redraw recovery](CELL_REDRAW_1006.md) replaces the supplied
+6AADD0 child inside an explicit actual-owner viewport scope. Isolated parent
+receipts below retain their original supplied-child scope; runtime stays off.
+
 Both counter paths through base `62FCA0 -> 499FC0` now have a readable SDL-free
 implementation. The parent performs actual map lookup, Cell mutations, mask
 queries and effect dispatch. The legacy ordinary-reveal facade retains its

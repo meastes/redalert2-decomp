@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Complete sight Cell redraw on shared Boot Camp owners — 2026-10-20 UTC
+
+Complete424-byte6AADD0 now preserves loading/frame/flag gates, frame-before-
+projection/clipping, wrapped integer projection, height argument0, inclusive
+screen edges,799-entry insertion threshold and saturated-path138/D7D stores.
+Read [CELL_REDRAW_1006.md](CELL_REDRAW_1006.md).349 original parents match with
+supplied center/height probes. Actual sight/change/post-sight callbacks can now
+bind the complete kernel in one synchronous explicit viewport scope, borrowing
+actual Cells, tick, floor and existing height projection. The visibility owner
+owns one persistent queue; Cell5C and full queue/tails survive warm clones.
+Actual arrival composition, same-frame suppression, source isolation/destruction
+and nested-scope/active-clone refusals pass on current owners.
+
+198 normal/197 ASan+UBSan CTests, `./test.command`, four focused Python tests
+and both rebuilt actual-owner checks pass. Each profile explicitly reuses
+349 redraw +192 visibility-change +64 post-sight =605 original sequences,
+zero misses. Original generation.766s; standard tests4.694s, sanitizer CTest
+28.901s, owners6.122/58.067s. Redraw replay.692/.641s; change33.514/13.109s;
+post26.884/.725s; focused Python.159s. No comparison/build/check failure.
+Commands/hashes/costs: `private/boot-camp-20261020/cell-redraw-receipt-a1.json`.
+Unmeasured build/config/inspection/edit/preflight/total wall; concurrent costs
+not additive. Preflighta1 ran the previous binary during build completion and
+proves no new coverage; preflighta2/final profiles run the rebuilt check. No
+unchanged original regeneration or SDL ceremony for this unscheduled service.
+
+No runtime arrival/tick/SDL adoption or queue consumption/reset is added. Viewport,
+loading and initial fields remain supplied; calls outside the explicit scope
+retain the supplied recorder. This removes an entered redraw-effect dependency,
+not the remaining local refresh47BE00/notification/nonlocal actor effects or
+ordinary Objective1 acceptance. Base RA2 and YR remain incomplete. Only Apple
+Silicon macOS tested; local verification is not independent acceptance.
+
 ## Placement event inspection and local-player boundary — 2026-10-20 UTC
 
 [Placement event inspection](RADAR_PLACEMENT_EVENT_1006.md) corrects the

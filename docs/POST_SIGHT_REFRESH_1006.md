@@ -1,5 +1,9 @@
 # Post-sight visibility refresh
 
+The subsequent [Cell redraw recovery](CELL_REDRAW_1006.md) replaces the supplied
+6AADD0 child inside an explicit actual-owner viewport scope. Isolated parent
+receipts below retain their original supplied-child scope; runtime stays off.
+
 Complete base `54A550..54A711` now has a readable SDL-free implementation. It
 recomputes primary visibility masks over the exact requested spread slice,
 stores changed masks, marks Cell byte `+138`, and requests redraw. A separate

@@ -56,6 +56,7 @@ struct BootCampWalkWorldInspection {
             static_assert(std::is_trivially_copyable_v<T>);
             result.append(reinterpret_cast<const char*>(&v),sizeof(v));
         };
+        value(w.visibilityWorld_->redrawQueue_);
         value(w.type_);value(w.speeds_);value(w.subcells_);value(w.foundation_);value(w.globals_);value(w.random_);
         value(w.residentSearch_);value(w.positionScratch_);value(w.positionTypeFootprint_);value(w.positionTypeSpecial_);
         value(w.sightType534_);value(w.sightTypeADD_);value(w.sightCount_);
@@ -89,7 +90,7 @@ struct BootCampWalkWorldInspection {
         const auto visibilityCell=[&](const CellVisibilityState& c){
             value(c.point);value(c.primary120);value(c.secondary121);value(c.flags12c);
             value(c.counter130);value(c.maximum134);value(c.count13c);value(c.redraw138);
-            value(c.flags140);value(c.identity);value(c.level11b);value(c.primaryResident);value(c.elevatedResident);
+            value(c.redrawFrame5c);value(c.flags140);value(c.identity);value(c.level11b);value(c.primaryResident);value(c.elevatedResident);
         };
         for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
         for(const auto& [id,h]:w.missionWorld_->houses()){value(id);value(&h);value(h);}
@@ -1537,6 +1538,34 @@ int main(int argc,char** argv){try{
         for(const auto& [id,a]:trial.actors())if(trial.player(id)){require(sightActor==-1,"Sight composition requires one player GI");sightActor=id;}
         require(sightActor!=-1,"Sight composition player GI missing");
         const auto initial=trial.missionWorld().state();require(initial.textRequests==0,"Sight composition must start before Objective1");
+        {
+            auto redrawWorld=trial.clone();const auto beforeRedraw=snapshot(trial);
+            CellRedrawView view;view.viewportX=-10000000;view.viewportWidth=20000000;
+            view.viewportHeight=20000000;view.originB4=-10000000; // Supplied diagnostic geometry.
+            auto& visibility=redrawWorld->visibilityWorld();
+            visibility.withCellRedraw(redrawWorld->tickOwner(),view,[&]{redrawWorld->composeArrivalSight(sightActor);});
+            const auto queue=visibility.redrawQueue();
+            require(queue.countE0>0&&queue.countE0<799&&queue.dirtyD7D==1,
+                    "Actual arrival sight must queue actual Cells through complete redraw in an explicit viewport scope");
+            for(int n=0;n<queue.countE0;++n){const auto id=queue.cells[std::size_t(n)];
+                require(id>=0&&BootCampWalkWorldInspection::visibilityCells(*redrawWorld).at(std::size_t(id)).redrawFrame5c==redrawWorld->tick(),
+                        "Queued redraw identities must belong to actual shared Cells stamped at the actual frame");
+            }
+            auto warm=redrawWorld->clone();require(warm->visibilityWorld().redrawQueue().cells==queue.cells&&
+                warm->visibilityWorld().redrawQueue().countE0==queue.countE0,"Warm clone must retain redraw queue and capacity tails");
+            visibility.withCellRedraw(redrawWorld->tickOwner(),view,[&]{redrawWorld->composePostSight(sightActor);});
+            require(visibility.redrawQueue().countE0==queue.countE0,"Same-frame post-sight must not duplicate queued Cells");
+            bool nested=false,activeClone=false;
+            visibility.withCellRedraw(redrawWorld->tickOwner(),view,[&]{
+                try{visibility.withCellRedraw(redrawWorld->tickOwner(),view,[]{});}catch(const std::invalid_argument&){nested=true;}
+                try{auto invalid=redrawWorld->clone();}catch(const std::invalid_argument&){activeClone=true;}
+            });
+            require(nested&&activeClone,"Nested scopes and clones during redraw must refuse without retaining callback aliases");
+            redrawWorld.reset();
+            warm->visibilityWorld().withCellRedraw(warm->tickOwner(),view,[&]{warm->composePostSight(sightActor);});
+            require(snapshot(trial)==beforeRedraw,"Composed redraw and clone continuation must preserve source world");
+            std::cout<<"Actual arrival Cell redraw: shared frames/queue, same-frame suppression, warm/source-destruction/scoped refusal PASS\n";
+        }
         trial.composeArrivalSight(sightActor);const auto post=trial.visibilityWorld().state();
         require(post.revealAreas==1&&post.sightAdds==1&&post.sightRemovals==0&&
                 trial.visibilityWorld().at({57,89}).counter130==-1&&trial.missionWorld().state().textRequests==0,
