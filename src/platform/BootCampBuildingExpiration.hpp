@@ -19,6 +19,7 @@ struct BootCampBuildingExpirationType {
     // Host resource ownership, not the original file/heap implementation. Shared
     // immutable backing keeps opaque image identities valid across world clones.
     std::vector<std::shared_ptr<const ShpImage>> imageBacking;
+    const void* spriteSchemeTableB8c=nullptr; // Supplied null startup; nonnull owner not yet bound.
     std::int32_t indexB90=-1,strengthA0=0,countC6C=0;
     std::uint8_t flag1217=0,flag11FE=0,flag1206=0;
     std::int32_t sight530=0;

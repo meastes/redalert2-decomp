@@ -1,5 +1,33 @@
 # Recovery evidence — base RA2
 
+## Actual sprite converter selection — 2026-10-19
+
+Read [SPRITE_CONVERTER_SELECTION_1006.md](SPRITE_CONVERTER_SELECTION_1006.md).
+Complete6D1480(138B/46 instructions) preserves saved owner index, Type override,
+current-House predicate, repeated CC(1), late globals and wrapped32 scaled offsets.
+2,430 original cases compare real field/call order and final identities, including
+24 large/negative index aliases. The explicit Building composition now selects
+from actual Type/House owners into the Renderer’s existing schemes/converters,
+then writes the selected converter17C through the shared pixel path. No new cache.
+Nonnull Type override backing refuses on the actual owner; its startup is supplied
+null. Generic valid override/alternate-House branches are separately verified.
+Registry construction, owner predicate and optional depth-image owner remain open.
+
+Normal/sanitizer each replay2,430 selector +288 converter +832 sprite parent +384
+pixel answers:3,934 hits/zero misses, always current native.214/213 CTests,12 Python
+guards, both actual-owner/warm-clone checks and SDL256ticks pass. Horizontal GI
+captures retain prior inspected hashes. Initial invalid-address fixture attempts,
+unconfigured target and pixel command setup errors remain failures at their
+actual scopes; no original/native mismatch. Final generation.567s; builds62.18s/
+43.24s, owners7.40s/81.63s, SDL7.40s; concurrent costs nonadditive. Receipt:
+`private/sprite-converter-selection-receipt-a1.json`. Local validation is not
+independent acceptance. Next recover optional depth-image85029C backing/children;
+Type override owner/loader and other frame children remain open. No frame/sight/
+arrival/Objective1 schedule, runtime-read expansion, worker, Windows/system/Xcode/
+DRM action or public dependency. Both games incomplete; only Apple Silicon macOS
+tested. Existing ordinary GI walking remains available via `./run.command --boot-camp-walk`.
+
+
 ## Ordinary converter word correction — 2026-10-19
 
 Read [SPRITE_CONVERTER_WORD_1006.md](SPRITE_CONVERTER_WORD_1006.md).

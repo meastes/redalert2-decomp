@@ -1358,3 +1358,6 @@ endif()
 
 add_executable(sprite-converter-vectors tests/sprite_converter_vectors.cpp)
 target_link_libraries(sprite-converter-vectors PRIVATE ra2_render)
+
+add_executable(sprite-selection-vectors tests/sprite_selection_vectors.cpp)
+target_link_libraries(sprite-selection-vectors PRIVATE ra2_render)

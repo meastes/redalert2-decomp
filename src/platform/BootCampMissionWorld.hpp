@@ -14,6 +14,7 @@
 #include "render/BuildingStaticScan.hpp"
 #include "render/BuildingVisibility.hpp"
 #include "render/TechnoSpriteDraw.hpp"
+#include "render/SpriteConverterSelection.hpp"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -94,6 +95,9 @@ public:
     // Explicit6D1510 on the same Structure/Type/SHP owners. Entered converter,
     // timer, House and final wrapper children remain required services.
     void drawStructureSprite(int actorKey,const BuildingSpriteRequest&,TechnoSpriteServices);
+    // Explicit selector on actual Type/House fields; external schemes and owner
+    // predicate remain borrowed. Nonnull Type override backing is unbound.
+    const void* structureSpriteConverter(int actorKey,SpriteConverterSelectionServices)const;
     PixelRect structureTypeImageBoundsFromAssets(int actorKey,const AssetStore&,
         const std::int32_t& theater,double rulesTiming);
     const std::uint8_t& structureRadarTypeFlag(const void* type)const;

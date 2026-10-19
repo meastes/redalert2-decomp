@@ -2313,6 +2313,28 @@ int main(int argc,char** argv){try{
         }
         const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
         double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;std::size_t actualBuildingPixels=0;
+        // Supplied scheme startup on the actual existing House. Recovering the
+        // original scenario color loader remains separate from selection.
+        const int goldScheme=int(std::distance(assets.playerColors.begin(),assets.playerColors.find("gold")));
+        for(const auto& [id,h]:trial->missionWorld().houses())trial->missionWorld().house(id).radarScheme15f40=goldScheme;
+        {
+            auto& mission=trial->missionWorld();auto actor=mission.structureSight(1019675);
+            auto select=[&]{auto s=frame.spriteConverterSelectionServices();s.ownerPredicate3d4=[](const void*){return std::uint8_t(128);};return mission.structureSpriteConverter(1019675,s);};
+            require(select()==&frame.unitConverter(),"Actual owner scheme must select existing Gold converter");
+            auto& h=mission.house(actor.discovery.owner);h.radarScheme15f40=0;
+            auto table=frame.spriteConverterSelectionServices();
+            require(select()==table.converter30c(table.schemeAtOffset(table.globalBackingAB6EFC(),0)),"Live House scheme change must select existing renderer slot");
+            h.radarScheme15f40=goldScheme;
+            auto refuse=[&](auto action){bool refused=false;try{action();}catch(const std::invalid_argument&){refused=true;}require(refused,"Actual converter selection must refuse missing/foreign backing");};
+            refuse([&]{mission.structureSpriteConverter(1019675,{});});
+            auto competing=frame.spriteConverterSelectionServices();competing.type80=[]{return nullptr;};
+            refuse([&]{mission.structureSpriteConverter(1019675,competing);});
+            const int owner=actor.discovery.owner;actor.discovery.owner=-1;refuse(select);actor.discovery.owner=owner;
+            h.radarScheme15f40=-1;refuse(select);h.radarScheme15f40=goldScheme;
+            auto& type=const_cast<BootCampBuildingExpirationType&>(mission.structureSightType(1019675));
+            type.spriteSchemeTableB8c=&frame;refuse(select);type.spriteSchemeTableB8c=nullptr;
+            require(select()==&frame.unitConverter(),"Selection refusal must preserve actual owner fields after restoration");
+        }
         for(int key:{1019675,1019676}){
             auto& mission=trial->missionWorld();auto actor=mission.structureSight(key);auto& im=mission.structureTypeImageState(key);
             im.demand13e0=1;im.primary13eb=key==1019675?"ctarmy04.shp":"ctarmy01.shp";im.demand13e1=1;im.secondaryBf4=key==1019675?"ctarmy04":"ctarmy01";
@@ -2365,15 +2387,21 @@ int main(int argc,char** argv){try{
                 // Explicit native pixel composition: optional depth image is
                 // supplied null; the ordinary parent's original global remains open.
                 auto pixelRequest=r;pixelRequest.tail[3]=0;
-                sprite.converter1cc=[&frame]{return static_cast<const void*>(&frame.unitConverter());};
+                sprite.converter1cc=[&frame,mission,key]{
+                    auto selection=frame.spriteConverterSelectionServices();
+                    selection.ownerPredicate3d4=[](const void*){return std::uint8_t(1);};
+                    return mission->structureSpriteConverter(key,selection);
+                };
                 std::size_t pixelCalls=0;frame.drawMap();
                 sprite.draw49eea0=[&](const TechnoSpriteBlit& b){
                     const ShpImage* image=nullptr;
                     for(const auto& backing:mission->structureSightType(key).imageBacking)if(backing.get()==b.image)image=backing.get();
                     require(image,"Pixel composition must resolve the saved actual SHP owner");
-                    const_cast<UnitLightConverter&>(frame.unitConverter()).field17c=-2147483647;
+                    const auto* selected=static_cast<const UnitLightConverter*>(b.converter);
+                    require(selected,"Actual selector must return a renderer converter");
+                    const_cast<UnitLightConverter*>(selected)->field17c=-2147483647;
                     actualBuildingPixels+=frame.drawBuildingSpritePixels(*image,b).visible;++pixelCalls;
-                    require(frame.unitConverter().field17c==b.zero,"Actual selected converter must retain each wrapper fixed-word store");
+                    require(selected->field17c==b.zero,"Actual selected converter must retain each wrapper fixed-word store");
                 };
                 mission->drawStructureSprite(key,pixelRequest,sprite);
                 require(pixelCalls==2,"Actual Building sprite must reach the shared renderer color/depth planes");
