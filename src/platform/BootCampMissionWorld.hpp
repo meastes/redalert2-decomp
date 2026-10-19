@@ -44,6 +44,7 @@ public:
     struct StructureSightState {
         BootCampSightState sight;
         std::uint8_t flag76=0,enabled32d=1;
+        std::int32_t field564=0; // Supplied startup; original writer not recovered.
         double veterancy118=0.;
         bool operator==(const StructureSightState&)const=default;
     };

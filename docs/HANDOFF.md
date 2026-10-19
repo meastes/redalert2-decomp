@@ -1,5 +1,27 @@
 # Handoff — original Boot Camp recovery
 
+## Stock actor threat on owned Boot Camp records — 2026-10-19 UTC
+
+Complete6D3E50/4532F0 now execute with actual stock type/kind/getter children in
+original proofs. An explicit unscheduled production seam borrows shared GI type598
+and actual Building type/564, with warm clone isolation. Preserve saved type,
+null bypass, signed positive564 and wrapped second-getter/rulesBE8 product.
+Type key/startup/564 writer and rule association remain supplied. Read
+[TECHNO_THREAT_1006.md](TECHNO_THREAT_1006.md).
+
+All3,053 fresh original sequences match. Both full builds,152 normal/151 sanitizer
+CTests, both owner checks,45 Python tests,24 guarded replays and rebuilt106-tick
+SDL walking pass. Grid/diplomacy/action37 remain unjoined; objectives disabled.
+Originals0.282s/native0.025s; builds13.689s/15.832s, CTests1.92s/14.85s. Other
+costs private; SDL/repair/task-wall unavailable. Mistyped Python module corrected,
+failed log preserved. No cache/whole inventory/closed finalizer rerun. Receipt:
+`private/boot-camp-20261018/actor-threat-receipt-a1.json`.
+
+Next join grid rebuild to actual threat/actor/House/map owners and original tables,
+then map/redraw/type/image effects before action37. Startup/session/Team/audio/
+scheduling/UI/ordinary SDL Objective1 remain open; both games incomplete and goal
+active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Joined notification and diplomacy — 2026-10-19 UTC
 
 Separate `HouseDiplomacy` now binds actual notification/MakeAlly/MakeEnemy on the

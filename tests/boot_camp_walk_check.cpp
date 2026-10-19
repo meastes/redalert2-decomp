@@ -16,6 +16,7 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static auto& threatType(BootCampWalkWorld& w){return w.threat598_;}
     static auto movementHouse(const BootCampWalkWorld& w,int id){return w.walking_->admission_.gates.houses.at(id);}
     static bool movementAllied(BootCampWalkWorld& w,int house,int actor){return movement_gate_policy::movementGateAllied(house,actor,w.walking_->admission_.gates);}
     static void checkWalkHouseAliases(const BootCampWalkWorld& w){
@@ -46,7 +47,7 @@ struct BootCampWalkWorldInspection {
         value(w.sightType534_);value(w.sightTypeADD_);value(w.sightCount_);
         value(w.sightRegistry_.data());value(w.sightRegistry_.capacity());for(auto p:w.sightRegistry_)value(p);
         value(w.sightSlots_.data());value(w.sightSlots_.size());
-        value(w.veteranSight_);value(w.eliteSight_);value(w.sightRange_);value(w.sightHeightDivisor_);value(w.veteranSightMultiplier_);
+        value(w.threat598_);value(w.veteranSight_);value(w.eliteSight_);value(w.sightRange_);value(w.sightHeightDivisor_);value(w.veteranSightMultiplier_);
         for(const auto& [id,a]:w.actors_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.houseInputs_){value(id);value(&a);value(a);}
         for(const auto& [id,a]:w.sight_){value(id);value(&a);value(a);}
@@ -380,6 +381,31 @@ int main(int argc,char** argv){try{
         require(after.mapQueries==initial.mapQueries+2&&after.fallbackStores==initial.fallbackStores+2&&
                 p.x==0&&p.y==0&&fallback.visibilityWorld().fallback().point==TerrainCellPoint{0,0},
                 "Visibility neighbor misses must immediately forward both shared fallback assignments");
+    }
+
+    {
+        auto sourceWorld=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);
+        std::vector<int> infantry;for(const auto& [id,a]:sourceWorld->actors())infantry.push_back(id);
+        require(infantry.size()>=2,"Threat binding needs distinct actual GIs");
+        const int building=1019675;std::int32_t multiplier=2;
+        auto& type=BootCampWalkWorldInspection::threatType(*sourceWorld);type=-37;
+        require(sourceWorld->composeActorThreat(infantry[0],multiplier)==-37&&sourceWorld->composeActorThreat(infantry[1],multiplier)==-37,
+            "Threat must consume the shared live Infantry type value");
+        auto& state=sourceWorld->missionWorld().structureSight(building).fields;state.field564=INT32_MAX;
+        require(sourceWorld->composeActorThreat(building,multiplier)==-2,"Building threat must multiply actual owned564 with wrapping");
+        multiplier=-1;require(sourceWorld->composeActorThreat(building,multiplier)==-INT32_MAX,"Threat must consume the live supplied rule");
+        state.field564=0;
+        require(sourceWorld->composeActorThreat(building,multiplier)==sourceWorld->missionWorld().structureSightType(building).threat598,
+            "Nonpositive Building564 must consume its actual shared type");
+        state.field564=3;const auto before=snapshot(*sourceWorld);auto cloned=sourceWorld->clone();
+        require(snapshot(*sourceWorld)==before&&cloned->composeActorThreat(infantry[0],multiplier)==-37&&cloned->composeActorThreat(building,multiplier)==-3,
+            "Warm clone must preserve threat fields without source writes");
+        BootCampWalkWorldInspection::threatType(*cloned)=19;cloned->missionWorld().structureSight(building).fields.field564=7;
+        require(snapshot(*sourceWorld)==before&&sourceWorld->composeActorThreat(infantry[0],multiplier)==-37,
+            "Cloned threat fields must remain independent");
+        sourceWorld.reset();require(cloned->composeActorThreat(infantry[0],multiplier)==19&&cloned->composeActorThreat(building,multiplier)==-7,
+            "Threat bindings must survive source destruction");
+        std::cout<<"Owned actor threat: shared GI type, actual Building564/type, wrap, clone/source destruction PASS\n";
     }
 
     {

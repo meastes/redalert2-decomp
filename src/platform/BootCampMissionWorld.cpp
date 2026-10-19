@@ -384,6 +384,7 @@ struct BootCampMissionWorld::Impl {
                 if(!foundType)throw std::invalid_argument("Missing supplied objective BuildingType");
                 type->strengthA0=integer(rules.get(definition.type,"Strength"));
                 if(type->strengthA0<=0)throw std::invalid_argument("Unsupported objective Building Strength");
+                type->threat598=rules.integer(definition.type,"ThreatPosed",0);
                 type->sight530=rules.integer(definition.type,"Sight",0);
                 if(type->sight530<0)throw std::invalid_argument("Unsupported objective Building Sight");
                 // These stock objective types have no promoted sight abilities.

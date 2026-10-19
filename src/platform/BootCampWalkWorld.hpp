@@ -51,6 +51,7 @@ private:
     std::int32_t positionScratch_=0x12345678,positionTypeFootprint_=0;
     std::uint8_t positionTypeSpecial_=0;
     std::uint8_t veteranSight_=0,eliteSight_=0;
+    std::int32_t threat598_=0; // Supplied ThreatPosed association, not recovered INI initialization.
     std::uint8_t sightType534_=0,sightTypeADD_=0; // Supplied zero startup, not recovered type defaults.
     std::int32_t sightRange_=0,sightHeightDivisor_=104;
     double veteranSightMultiplier_=1.;
@@ -143,6 +144,7 @@ public:
     void composeArrivalSight(int id);
     // Complete map scan over the seven currently owned Techno actors. Registry
     // association/startup are supplied; runtime/MakeAlly do not schedule it yet.
+    std::int32_t composeActorThreat(int actorId,const std::int32_t& rulesBE8);
     void composeHouseMapSight(bool addition,std::uint8_t skipBuildings=0,std::int32_t argument=0);
 };
 }

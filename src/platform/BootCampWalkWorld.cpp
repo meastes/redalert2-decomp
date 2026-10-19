@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "sim/TechnoThreat.hpp"
 #include "platform/BootCampWalkWorld.hpp"
 #include "platform/BootCampMessages.hpp"
 #include "assets/PreparedData.hpp"
@@ -53,6 +54,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     };
     weapon(type_.weaponSelection.weapons[0],"M60");weapon(type_.weaponSelection.weapons[1],"Para");
     weapon(type_.weaponSelection.eliteWeapons[0],"M60E");weapon(type_.weaponSelection.eliteWeapons[1],"ParaE");
+    threat598_=rules.integer("E1","ThreatPosed",0);
     sightRange_=rules.integer("E1","Sight",-1);
     veteranSight_=hasAbility(rules.get("E1","VeteranAbilities"),"SIGHT");
     eliteSight_=hasAbility(rules.get("E1","EliteAbilities"),"SIGHT");
@@ -196,6 +198,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     out->positionScratch_=positionScratch_;out->positionTypeFootprint_=positionTypeFootprint_;
     out->positionTypeSpecial_=positionTypeSpecial_;out->veteranSight_=veteranSight_;out->eliteSight_=eliteSight_;
     out->sightRange_=sightRange_;out->sightHeightDivisor_=sightHeightDivisor_;
+    out->threat598_=threat598_;
     out->sightType534_=sightType534_;out->sightTypeADD_=sightTypeADD_;
     out->veteranSightMultiplier_=veteranSightMultiplier_;
     // Numeric services remain the fresh immutable-asset bindings. No source
@@ -481,6 +484,22 @@ void BootCampWalkWorld::removeSight(int id,std::uint32_t a,std::uint32_t b,std::
 void BootCampWalkWorld::addSight(int id,std::uint32_t a,std::uint32_t b,std::uint32_t c,std::uint32_t d){
     if(a||b||c||d)throw std::invalid_argument("Boot Camp arrival sight supports only exact zero child arguments");
     dispatchSight(id,0x418,0,0,0,nullptr);
+}
+std::int32_t BootCampWalkWorld::composeActorThreat(int id,const std::int32_t& rulesBE8){
+    const bool infantry=actors_.contains(id);
+    const std::int32_t unused564=0; // This field is never entered for stock Infantry kind15.
+    const auto& field564=infantry?unused564:missionWorld_->structureSight(id).fields.field564;
+    TechnoThreatServices services;
+    services.type80=[this,id,infantry]()->const void*{
+        return infantry?static_cast<const void*>(&threat598_):&missionWorld_->structureSightType(id);
+    };
+    services.kind2C=[infantry]{return infantry?15:6;};
+    services.value598=[this,id,infantry](const void* p)->const std::int32_t&{
+        if(infantry){if(p!=&threat598_)throw std::invalid_argument("Foreign Boot Camp Infantry threat type");return threat598_;}
+        const auto& type=missionWorld_->structureSightType(id);
+        if(p!=&type)throw std::invalid_argument("Foreign Boot Camp Building threat type");return type.threat598;
+    };
+    return technoThreat(field564,rulesBE8,services);
 }
 void BootCampWalkWorld::composeHouseMapSight(bool addition,std::uint8_t skipBuildings,std::int32_t argument){
     const auto houseId=[this](const void* p){
