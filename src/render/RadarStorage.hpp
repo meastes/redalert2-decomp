@@ -4,6 +4,7 @@
 #include "render/RadarProjection.hpp"
 #include "render/SurfaceStartup.hpp"
 #include "render/SurfacePixel.hpp"
+#include "render/DeviceSurfacePixels.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -13,7 +14,8 @@ namespace ra2 {
 // Native storage for the recovered radar startup/projection kernels. The first
 // is a device-surface adapter, the second the ordinary software surface. Device
 // allocation/description/clear/destruction are platform policy, not recovered
-// DirectDraw behavior. No device copy/lock virtuals are silently installed.
+// DirectDraw behavior. Device pixels use recovered device locks, not BSurface
+// locks. Device copy remains unbound.
 class RadarStorage {
 public:
     using Trace=std::function<void(char,std::initializer_list<std::int64_t>)>;
@@ -49,6 +51,42 @@ private:
         if(!secondOwner_||second_!=&secondOwner_->geometry)throw std::invalid_argument("Native radar second owner");
         auto& s=*secondOwner_;return {s.geometry.width,s.lock,s.bpp,s.offset,s.pixels,{},true};
     }
+    static constexpr std::uint32_t displayAddress=0x10000;
+    const std::uint8_t deviceEnabled_=1,secondaryEnabled_=0;
+    DeviceSurfacePixelView firstView(){
+        if(!firstOwner_||first_!=&firstOwner_->geometry)
+            throw std::invalid_argument("Native radar first owner");
+        auto& s=*firstOwner_;
+        return {s.lock,s.deviceBytes,s.offset,s.video,s.device,s.description};
+    }
+    DeviceSurfacePixelServices firstBackend(){
+        DeviceSurfacePixelServices p{deviceEnabled_,secondaryEnabled_};
+        p.lost=[](auto){return 0u;}; // Native memory cannot be lost to DirectDraw.
+        p.lock=[this](auto device,auto descriptor,auto flags){
+            if(device!=firstOwner_->device||flags!=1)
+                throw std::invalid_argument("Native radar device lock");
+            descriptor[4]=std::uint32_t(firstOwner_->geometry.width)*2;
+            descriptor[9]=displayAddress;descriptor[21]=16;descriptor[26]=0x2040;
+            return 0u;
+        };
+        p.unlock=[this](auto device,auto address){
+            if(device!=firstOwner_->device||address!=displayAddress)
+                throw std::invalid_argument("Native radar device unlock");
+        };
+        return p;
+    }
+    SurfacePixelServices firstPixels(){
+        SurfacePixelServices p;
+        p.lock=[this](auto x,auto y)->std::optional<std::uint32_t>{
+            const auto address=lockDeviceSurfacePixels(firstView(),x,y,firstBackend());
+            if(!address)return {};
+            if(address<displayAddress)throw std::invalid_argument("Native radar pixel address");
+            return address-displayAddress;
+        };
+        p.bytes70=[this]{return std::bit_cast<std::int32_t>(firstOwner_->deviceBytes);};
+        p.unlock=[this]{(void)unlockDeviceSurfacePixels(firstView(),firstBackend());};
+        return p;
+    }
 public:
     explicit RadarStorage(std::array<std::int32_t,6> shifts,Trace trace={})
         :shifts_(shifts),trace_(std::move(trace)){
@@ -73,6 +111,14 @@ public:
     std::int32_t colorHeight()const{return rgbHeight_;}
     std::uint32_t displayBytes()const{return firstOwner_?firstOwner_->deviceBytes:0;}
     std::uint8_t displayVideo()const{return firstOwner_?firstOwner_->video:0;}
+    bool setDisplayPixel(std::int32_t x,std::int32_t y,std::uint32_t color){
+        (void)firstView();
+        return setSurfacePixelThrough({firstOwner_->pixels,{}},x,y,color,firstPixels());
+    }
+    std::uint32_t getDisplayPixel(std::int32_t x,std::int32_t y){
+        (void)firstView();
+        return getSurfacePixelThrough({firstOwner_->pixels,{}},x,y,firstPixels());
+    }
     // Geometry and startup policy belong to the caller. Colors must fill the
     // same live RGB span; finish632700 remains explicit and must be supplied.
     void initialize(RefreshRect& rectangle,const std::int32_t& originX,

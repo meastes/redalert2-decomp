@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Device surface pixels](DEVICE_SURFACE_PIXELS_1006.md) now compose recovered
+Lock/Unlock/getters with the single inherited pixel kernels on RadarStorage's
+existing first backing.477 direct/335 inherited sequences and both-profile replays
+match; actual Day1 pixel/world isolation checks pass. Native platform services are
+supplied; copy/finish632700 and production scheduling remain open.
+
 [Joined radar storage](RADAR_STORAGE_1006.md) now composes startup/projection/device
 initialization with aliased rectangle owners and distinct first/second surface
 kinds. Eight original sequences/12 roots match; actual Day1 full-map and mutable

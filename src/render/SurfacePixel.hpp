@@ -44,17 +44,26 @@ inline std::optional<std::uint32_t> lockSurfacePixels(SurfacePixelView s,
 inline void unlockSurfacePixels(SurfacePixelView s,const PixelLockTrace& locks={}){
     s.lockC=fillSub(s.lockC,1);if(locks)locks(s.lockC);
 }
-// Complete774220 on ordinary411370/4113B0/4113C0/4112F0 stock children.
-// width7C may compose the actual refresh getter on the same stable receiver.
-// Trace callbacks are observers, not gameplay queries or mutations.
-inline bool setSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
-        std::uint32_t color,const FillStoreTrace& trace={},
-        const std::function<std::int32_t()>& width7C={},const PixelLockTrace& locks={}){
+struct SurfacePixelBacking {
+    std::span<std::uint8_t> storage;
+    std::span<std::uint16_t> words;
+};
+struct SurfacePixelServices {
+    std::function<std::optional<std::uint32_t>(std::int32_t,std::int32_t)> lock;
+    std::function<std::int32_t()> bytes70;
+    std::function<void()> unlock;
+};
+// Complete774220 on explicit surface virtuals. Lock normalizes a nonnull logical
+// address to a backing offset; offset0 is valid, unlike an original null pointer.
+inline bool setSurfacePixelThrough(SurfacePixelBacking s,std::int32_t x,std::int32_t y,
+        std::uint32_t color,const SurfacePixelServices& services,const FillStoreTrace& trace={}){
     if(!s.storage.empty()&&!s.words.empty())throw std::invalid_argument("Ambiguous pixel backing");
-    const auto address=lockSurfacePixels(s,x,y,width7C,locks);
+    if(!services.lock)throw std::invalid_argument("Missing pixel lock");
+    const auto address=services.lock(x,y);
     if(!address)return false; // Original null return skips bpp/store/unlock.
     const auto at=*address;
-    const auto n=s.bytes10==2?2u:1u;
+    if(!services.bytes70)throw std::invalid_argument("Missing pixel format");
+    const auto n=services.bytes70()==2?2u:1u;
     const auto count=s.words.empty()?std::uint64_t(s.storage.size()):std::uint64_t(s.words.size())*2;
     if(std::uint64_t(at)+n>count)throw std::invalid_argument("Pixel outside backing");
     const auto value=color&(n==2?65535u:255u);
@@ -64,22 +73,40 @@ inline bool setSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
         else {const auto shift=(p&1)*8;auto& word=s.words[p/2];word=std::uint16_t((word&~(255u<<shift))|(std::uint32_t(byte)<<shift));}
     }
     if(trace)trace(at,n,value);
-    unlockSurfacePixels(s,locks);
+    if(!services.unlock)throw std::invalid_argument("Missing pixel unlock");services.unlock();
     return true;
 }
-// Complete7741D0 with the same stock lock/format/pitch/width/unlock chain.
-// Capture the value before unlock, and retain the increment on a null lock.
-inline std::uint32_t getSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
-        const std::function<std::int32_t()>& width7C={},const PixelLockTrace& locks={}){
+// Complete7741D0 on the same virtual contract. Capture before Unlock.
+inline std::uint32_t getSurfacePixelThrough(SurfacePixelBacking s,std::int32_t x,std::int32_t y,
+        const SurfacePixelServices& services){
     if(!s.storage.empty()&&!s.words.empty())throw std::invalid_argument("Ambiguous pixel backing");
-    const auto address=lockSurfacePixels(s,x,y,width7C,locks);
+    if(!services.lock)throw std::invalid_argument("Missing pixel lock");
+    const auto address=services.lock(x,y);
     if(!address)return 0;
-    const auto at=*address,n=s.bytes10==2?2u:1u;
+    if(!services.bytes70)throw std::invalid_argument("Missing pixel format");
+    const auto at=*address,n=services.bytes70()==2?2u:1u;
     const auto count=s.words.empty()?std::uint64_t(s.storage.size()):std::uint64_t(s.words.size())*2;
     if(std::uint64_t(at)+n>count)throw std::invalid_argument("Pixel read outside backing");
     std::uint32_t value=0;
     for(unsigned i=0;i<n;++i){const auto p=at+i;const auto byte=s.words.empty()?s.storage[p]:std::uint8_t(s.words[p/2]>>(8*(p&1)));value|=std::uint32_t(byte)<<(8*i);}
-    unlockSurfacePixels(s,locks);return value;
+    if(!services.unlock)throw std::invalid_argument("Missing pixel unlock");services.unlock();return value;
+}
+// Ordinary BSurface facade retains the same stock lock/format/pitch/width/unlock
+// chain and supplied allocation association; no second pixel writer/reader.
+inline bool setSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
+        std::uint32_t color,const FillStoreTrace& trace={},
+        const std::function<std::int32_t()>& width7C={},const PixelLockTrace& locks={}){
+    SurfacePixelServices services;
+    services.lock=[&](auto a,auto b){return lockSurfacePixels(s,a,b,width7C,locks);};
+    services.bytes70=[&]{return s.bytes10;};services.unlock=[&]{unlockSurfacePixels(s,locks);};
+    return setSurfacePixelThrough({s.storage,s.words},x,y,color,services,trace);
+}
+inline std::uint32_t getSurfacePixel(SurfacePixelView s,std::int32_t x,std::int32_t y,
+        const std::function<std::int32_t()>& width7C={},const PixelLockTrace& locks={}){
+    SurfacePixelServices services;
+    services.lock=[&](auto a,auto b){return lockSurfacePixels(s,a,b,width7C,locks);};
+    services.bytes70=[&]{return s.bytes10;};services.unlock=[&]{unlockSurfacePixels(s,locks);};
+    return getSurfacePixelThrough({s.storage,s.words},x,y,services);
 }
 
 }

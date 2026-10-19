@@ -1,5 +1,10 @@
 # Joined radar startup and native storage
 
+Update: [device locks and inherited pixels](DEVICE_SURFACE_PIXELS_1006.md) now
+bind the actual first owner through explicit display read/write entry points.
+Earlier lock-unbound statements below describe the startup checkpoint's scope.
+Copy and finish632700 remain open; production scheduling is unchanged.
+
 Boot Camp Objective1's action37 alliance/House sight refresh needs initialized
 radar surfaces. `RadarStorage` now composes complete630A00 with complete630B70
 and4AA4A0 on one set of map fields, spans, rectangle and surface owners. It is an

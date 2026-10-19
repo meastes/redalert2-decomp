@@ -553,6 +553,18 @@ int main(int argc,char** argv){try{
                 std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&snapshot(world)==before&&
                 prepared.overlayInputs.at(168).image==rockImage&&prepared.overlayInputs.at(83).image==bridgeImage,
                 "Restored production map must rebuild identical pixels without mission or warmed asset mutation");
+        const auto display=storage.displayPixels().data();
+        require(storage.setDisplayPixel(1,2,0xdead1234)&&storage.getDisplayPixel(1,2)==0x1234&&
+                storage.displayPixels().data()==display&&
+                storage.displayPixels()[std::size_t(storage.first()->width)*4+2]==0x34&&
+                storage.displayPixels()[std::size_t(storage.first()->width)*4+3]==0x12&&
+                !storage.setDisplayPixel(-1,2,0xffff)&&storage.getDisplayPixel(-1,2)==0&&
+                std::equal(originalPixels.begin(),originalPixels.end(),storage.terrainPixels().begin())&&
+                std::equal(originalRGB.begin(),originalRGB.end(),storage.terrainRGB().begin())&&snapshot(world)==before,
+                "Device pixels must use the first backing and retain terrain/mission/Walk/visibility owners");
+        require(storage.setDisplayPixel(1,2,0)&&storage.getDisplayPixel(1,2)==0,
+                "Device unlock must permit fresh locking and exact restoration");
+        std::cout<<"Production mutable radar device pixels: borrowed first backing/read/write/unlock and terrain/world isolation PASS\n";
         std::cout<<"Production mutable radar storage: whole-map Cell edit -> RGB -> pixels -> restore, shared assets/mission/Walk isolation PASS\n";
     }
     require(&world.visibilityWorld().fallback().flags140==&world.map().fallback.input.flags,
