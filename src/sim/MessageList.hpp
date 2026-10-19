@@ -62,7 +62,7 @@ inline void clearFocus(MessageNode& node,MessageListGlobals& g){
 }
 // Actual4CF170 ->539110 ordinary text-node removal, then6F17F0 destruction.
 inline MessageNode* detach(MessageNode& node,MessageListGlobals& g){
-    clearFocus(node,g);auto* tail=last(&node);auto* head=first(&node);
+    clearFocus(node,g);auto* head=first(&node);auto* tail=last(&node);
     if(node.previous)node.previous->next=node.next;
     if(node.next)node.next->previous=node.previous;
     node.previous=nullptr;node.next=nullptr;
@@ -71,10 +71,14 @@ inline MessageNode* detach(MessageNode& node,MessageListGlobals& g){
 inline void destroy(MessageNode& node,MessageListGlobals& g,const MessageListServices& s){
     if(!s.release)throw std::invalid_argument("Message node release service required");
     clearFocus(node,g);for(unsigned i=0;i<2;++i)if(g.focused[i]==&node)g.focused[i]=nullptr;
-    // The base destructor's link removal also executes for detached/new nodes.
+    // The base destructor traverses first then last before unlinking, even
+    // for detached/new nodes. Its computed replacement head is discarded.
+    auto* head=first(&node);auto* tail=last(&node);
     if(node.previous)node.previous->next=node.next;
     if(node.next)node.next->previous=node.previous;
-    node.previous=nullptr;node.next=nullptr;node.destroyed=true;s.release(&node);
+    node.previous=nullptr;node.next=nullptr;
+    if(head==&node&&tail!=&node)first(tail);
+    node.destroyed=true;s.release(&node);
 }
 inline void construct(MessageNode& p,MessageList& list,int color,std::uint32_t flags){
     p.y=list.y;p.x=list.x;p.height=1;p.width=1;p.next=nullptr;p.previous=nullptr;

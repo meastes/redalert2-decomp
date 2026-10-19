@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Message expiry/update](MESSAGE_EXPIRY_1006.md) adds complete ordinary `5B5610`
+over the same mutable insertion/list/node/slot/focus owners. All 606 original
+sequences match, including insert/update composition. Strict signed timing,
+saved-next continuation and conditional relayout remain SDL-free and unwired.
+
 [Message insertion](MESSAGE_LIST_1006.md) recovers complete ordinary5B4DA0 over
 SDL-free logical list/node/slot/global records and explicit heap/clock/audio leaves.
 All450 original sequences match actual metric/CRT/constructor/link children. It

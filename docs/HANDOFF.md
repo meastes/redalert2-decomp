@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Complete ordinary message expiry/update — 2026-10-18 UTC
+
+Complete `5B5610` now shares actual mutable insertion/list/node/slot/focus owners
+and the existing destruction kernel. All 606 fresh original sequences match,
+including joined insert/update sequences and diagnostic late clock/expiry/head/
+release changes. Preserve zero-expiry bypass, strict signed comparison, equality,
+saved accumulated/late start/expiry reads, saved-next continuation and relayout
+only after removal. Read [MESSAGE_EXPIRY_1006.md](MESSAGE_EXPIRY_1006.md).
+Canonical `private/boot-camp-20261018/message-expiry-fresh-a1/expected.json` SHA256:
+`04ac820949db175bf5555ef38b995f04c57fe1e1bd63d3dc97a87d3510d6fb32`.
+Normal/sanitizer/uncached replays retain 606 hits/zero misses each. Shared first/
+last traversal order is corrected from inspection; both rebuilt insertion runners
+retain all 450 prior projections without regenerating originals.
+
+Both builds, 122 normal/121 sanitizer CTests and 1,379 Python tests pass. Application/
+owner and older font/metric binaries remain unchanged; prior SDL evidence retains
+scope without rerunning. Initial records and heap/timeGetTime/audio leaves remain
+supplied. No raw-store/heap parity or original frame schedule follows. This remains
+unwired: no visible objective, production expiry polling or glyph drawing yet.
+Commands, costs and local receipt are in the note. Local checks are not independent
+acceptance. No runtime executable read was added.
+
+Next recover actual `6F1620` drawing admission/color/clipping/typewriter and its
+surface/glyph consumer, then caller/font/list composition, production ownership/
+warm discarded previews and SDL text acceptance. Live sight/arrival and remaining
+effects still gate Objective1. Both full games remain incomplete; goal active.
+No workers, Windows actions or downloads.
+
 ## Complete ordinary message insertion — 2026-10-18 UTC
 
 Complete5B4DA0 now joins actual metrics/CRT/text/gadget/link/destructor/clock
