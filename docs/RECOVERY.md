@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Warm discarded Boot Camp previews](BOOT_CAMP_WARM_PREVIEW_1006.md) now clone
+actual warm Walk/Cell/map/visibility/House/mission owners and rebuild all bindings.
+Discarded arrival discovery/Tag writes, source-destruction continuation and warm
+SDL/framebuffer isolation pass. This is host ownership evidence; original caller/
+effect joins and live sight/arrival/Objective1 remain open.
+
 [Warm Boot Camp mission clones](BOOT_CAMP_MISSION_CLONE_1006.md) rebind all
 services/views and remap warm House/Building/Trigger/Tag/deferred ownership.
 Source-destruction continuation passes normal/sanitizer checks. This is an

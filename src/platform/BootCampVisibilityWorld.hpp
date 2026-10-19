@@ -40,6 +40,8 @@ private:
     int mapOrigin_=0,mapExtent_=0,heightDivisor_=0;
     int visibilityHeightDivisor_=104; // Separate verified5440D0 stock value, not a global alias.
     std::uint8_t revealByHeight_=0,allyReveal_=0;
+    BootCampVisibilityWorld(const BootCampVisibilityWorld&,MutableUnitMap&,BootCampMissionWorld&,
+        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>);
     CellVisibilityState& cell(TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::uint32_t refreshRules);
@@ -50,6 +52,9 @@ public:
         std::function<bool(int,int)> discoveredBy);
     BootCampVisibilityWorld(const BootCampVisibilityWorld&)=delete;
     BootCampVisibilityWorld& operator=(const BootCampVisibilityWorld&)=delete;
+    // Value snapshot with fresh borrowed terrain flags and resident callbacks.
+    std::unique_ptr<BootCampVisibilityWorld> clone(MutableUnitMap&,BootCampMissionWorld&,
+        std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>) const;
     bool visible(Coord,bool secondary);
     bool reveal(TerrainCellPoint,int house,std::uint32_t refreshRules=0);
     void revealSight(const TechnoSightRequest&,std::uint32_t refreshRules=0);

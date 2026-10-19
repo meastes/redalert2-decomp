@@ -84,7 +84,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
     std::unique_ptr<SDL_Renderer,RendererDelete> target(SDL_CreateRenderer(window.get(),nullptr));check(bool(target));
     std::unique_ptr<SDL_Texture,TextureDelete> texture(SDL_CreateTexture(target.get(),SDL_PIXELFORMAT_ARGB8888,SDL_TEXTUREACCESS_STREAMING,view.width,view.height));check(bool(texture));
     bool running=true,paused=false;auto lastStep=SDL_GetTicks();int smokeStage=0,frames=0,player=-1,pausedTick=0;Coord start{},pausedAt{},savedDestination{},arrival{},stopped{};
-    std::array<int,24> savedQueue{};
+    std::array<int,24> savedQueue{};int previewSourceTick=-1,previewProcessCalls=-1,previewDiscoveryCalls=-1;
     for(const auto& sp:sprites)if(lower(mission.actors[sp.actor].house)==lower(mission.player)){player=int(sp.actor);break;}
     if(!smokeOutput.empty()){
         if(!world||player<0)throw std::invalid_argument("Walking SDL check needs a player GI");
@@ -109,6 +109,20 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             }else if(smokeStage==4){
                 if(world->tick()!=pausedTick||position(std::size_t(player))!=pausedAt||world->actor(player).walk.destination!=savedDestination||world->actor(player).route!=savedQueue)
                     throw std::runtime_error("SDL refused moving retarget changed GI");
+                // Exercise the discarded warm snapshot while ordinary SDL
+                // input has paused a real committed head. Live scheduling is
+                // deliberately unchanged; only this smoke path invokes it.
+                const auto pixels=view.pixels;const auto* backing=view.pixels.data();const auto camera=view.camera;
+                const auto visibility=world->visibilityWorld().state();const auto missionState=world->missionWorld().state();
+                previewSourceTick=world->tick();const auto discarded=world->composeUpdatePositionPreview(player);
+                previewProcessCalls=discarded.arrivalProcessCalls;previewDiscoveryCalls=discarded.discoveryCalls;
+                if(world->tick()!=previewSourceTick||position(std::size_t(player))!=pausedAt||
+                   world->actor(player).walk.destination!=savedDestination||world->actor(player).route!=savedQueue||
+                   view.pixels!=pixels||view.pixels.data()!=backing||view.camera!=camera||
+                   world->visibilityWorld().state().mapQueries!=visibility.mapQueries||
+                   world->missionWorld().state().textRequests!=missionState.textRequests||
+                   !discarded.arrivalNotifications||discarded.arrivalProcessCalls<1)
+                    throw std::runtime_error("Discarded warm SDL arrival preview changed live world or renderer");
                 pushKey(SDLK_SPACE);smokeStage=5;
             }else if(smokeStage==5&&!world->actor(player).walk.moving34){
                 const auto p=position(std::size_t(player));if(p.x/256!=start.x/256+2||p.y/256!=start.y/256)throw std::runtime_error("SDL GI did not reach clicked Cell");
@@ -122,7 +136,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
                 pushMouse(SDL_BUTTON_LEFT,{20,500});smokeStage=9;
             }else if(smokeStage==9){
                 if(selected!=-1)throw std::runtime_error("SDL blank selection retained GI");
-                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"objectives_enabled\": false\n}\n";
+                std::ofstream receipt(smokeOutput/"report.json");receipt<<"{\n  \"actual_sdl_selection_and_move\": true,\n  \"pause_and_retained_moving_retarget_refusal\": true,\n  \"committed_head_Stop_and_repeated_orders\": true,\n  \"blank_click_deselection\": true,\n  \"ticks\": "<<world->tick()<<",\n  \"start\": ["<<start.x<<','<<start.y<<','<<start.z<<"],\n  \"arrival\": ["<<arrival.x<<','<<arrival.y<<','<<arrival.z<<"],\n  \"stopped\": ["<<stopped.x<<','<<stopped.y<<','<<stopped.z<<"],\n  \"original_fidelity_from_this_smoke\": false,\n  \"startup_route_presentation_and_schedule_supplied\": true,\n  \"discarded_warm_arrival_preview\": true,\n  \"preview_source_tick\": "<<previewSourceTick<<",\n  \"preview_remaining_process_calls\": "<<previewProcessCalls<<",\n  \"preview_discovery_calls\": "<<previewDiscoveryCalls<<",\n  \"objectives_enabled\": false\n}\n";
                 if(!receipt)throw std::runtime_error("Could not write walking SDL receipt");
                 std::cout<<"Boot Camp SDL selection/move/drawing/pause/refusal/Stop/repeated order/deselection PASS\n";running=false;
             }

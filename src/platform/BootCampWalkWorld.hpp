@@ -15,6 +15,7 @@ namespace ra2 {
 // mission records are owned but no scheduler/action effects invoke them in play;
 // no original startup/pathfinding claim.
 class BootCampWalkWorld {
+    friend struct BootCampWalkWorldInspection; // Private-data ownership regression checks only.
 public:
     // Persistent supplied actor fields not yet consumed by other production
     // subsystems. Existing placement/on-map/32D fields are borrowed, never copied.
@@ -65,6 +66,7 @@ private:
     std::unique_ptr<BootCampMissionWorld> missionWorld_;
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
+    void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
     CellClosestResidentServices residentServices(int cellId);
     bool discoverResident(int,int house);
     bool clear(int x,int y,int level) const;
@@ -94,6 +96,9 @@ public:
         int positionCloakExit=-1,positionCloakPredicateQueries=0;
         std::uintptr_t dirtyCell=0;
         int dirtyPrefixExit=-1;
+        // Discarded owner diagnostics: requests are not completed game effects.
+        std::size_t finalMissionTextRequests=0;
+        std::int32_t finalMissionDeferred=0,finalMissionTagInstances=0;
     };
 private:
     PositionCompositionResult composeUpdatePositionPreviewOwned(int);
@@ -101,6 +106,9 @@ public:
     BootCampWalkWorld(const GameAssets&,const MissionDefinition&,const Ini& map,const Ini& rules,const Ini& art);
     BootCampWalkWorld(const BootCampWalkWorld&)=delete;
     BootCampWalkWorld& operator=(const BootCampWalkWorld&)=delete;
+    // Independent warm host snapshot; caller-owned immutable inputs outlive both.
+    // Rebuilds all bindings and refuses unsupported external pointer owners.
+    std::unique_ptr<BootCampWalkWorld> clone() const;
     const std::map<int,InfantryWalkState>& actors()const{return actors_;}
     const InfantryWalkState& actor(int id)const{return actors_.at(id);}
     const MissionActorDefinition& definition(int id)const{return mission_.actors.at(definitions_.at(id));}

@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Warm discarded Walk world previews — 2026-10-18 UTC
+
+The arrival preview now clones warm actors/Walk/Cell membership, map/floor/buffers,
+visibility/fallback, Houses and mission/Tag state with fresh callback bindings.
+Moved worlds, active sight and queued/drained cleanup survive source destruction;
+source snapshots and warm map/scenery/framebuffer drawing remain unchanged.
+Read [BOOT_CAMP_WARM_PREVIEW_1006.md](BOOT_CAMP_WARM_PREVIEW_1006.md).
+The initialized-only preview guards are superseded in this bounded owner; explicit
+foreign-owner/active-dispatch/split-association and algorithm refusals remain.
+
+Discarded actual arrival sight near the Buildings records one objective text
+request and two deferred deletions, without live mission mutation. This is native
+ownership/composition evidence, not a new joined original proof or completed
+mission effects. Live sight/arrival/Objective1 remain disabled.
+
+Both full builds,116 normal/115 sanitizer CTests,1,353 Python tests and both final
+owner checks pass. Both rebuilt runners retain4,350 old affected-family sequences
+with zero misses. Actual106-tick SDL input/drawing now includes a discarded warm
+arrival at source tick2 (25 remaining Process calls), preserving live state and
+framebuffer; arrival image inspected. Private receipts:
+`private/boot-camp-20261018/warm-world-sdl-a1/` and `warm-world-receipt-a1.json`.
+Local verification is not independent acceptance. Exact commands/scopes/costs and
+remaining approximations are in the note.
+
+Next verify required entered original caller/effect chains and complete the real
+mission action effects, then ordinary SDL discovery before live scheduling.
+Both full games remain incomplete; goal active. No workers, Windows actions,
+downloads or runtime-read expansion.
+
 ## Warm mission owner clone — 2026-10-18 UTC
 
 `BootCampMissionWorld::clone(frame)` now reconstructs independent callbacks/views,
