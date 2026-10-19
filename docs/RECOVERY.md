@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Typed Tag expiration](MISSION_TYPED_TAG_EXPIRATION_1006.md) matches871 original
+sequences/1,071 roots through complete Foot/Infantry/Building Tag-profile entries
+and actual inherited/numeric/map children.448 old parent projections remain exact.
+Named child effects/startup remain supplied; no waypoint/production adoption.
+
 [Radio/Techno Tag expiration](MISSION_TECHNO_TAG_EXPIRATION_1006.md) matches448
 original sequences/634 roots, including actual Object/unlink/control/search,
 ordered timer stores and late owner/frame/backing/service reads. Its nonnull

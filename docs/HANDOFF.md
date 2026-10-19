@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Typed Foot/Infantry/Building Tag expiration — 2026-10-19 UTC
+
+Separate complete Foot4C8460/Infantry501CB0/Building449E40 now join the actual
+inherited chain, Mission/kind/coordinate/map/ratio/secondary-Tag-kind children.
+All871 original sequences/1,071 roots match. Read
+[MISSION_TYPED_TAG_EXPIRATION_1006.md](MISSION_TYPED_TAG_EXPIRATION_1006.md).
+Nonnull Tag/flags14 bit0-clear; nested virtual/6D6E50/84 association/animation and
+earlier named effects remain supplied. Actual Tag kind44 excludes Building's
+kind4 factory branch. Waypoint typed recipient/production adoption remains open.
+
+Both builds,140 normal/139 sanitizer CTests and1,443 Python tests pass. Final
+normal/sanitizer/uncached871-case replays pass;448 old parent projections remain
+exact.63 prior binaries, including app/owner checks, are hash-identical, retaining
+the prior106-tick SDL scope. No new GUI acceptance or closed finalizer rerun.
+Receipt: `private/boot-camp-20261018/typed-expiration-receipt-a3.json`.
+Next shared typed waypoint recipients, required named effects, production reveal/
+full warm isolation/ordinary SDL objective gates. Live objectives disabled;
+both games incomplete; goal active. No workers/Windows actions/runtime reads.
+
 ## Shared Radio/Techno Tag-expiration parents — 2026-10-19 UTC
 
 Separate complete Radio636BA0/Techno6D2D10 now join actual Object prefix,
