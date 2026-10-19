@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Nonlazy overlay startup on actual image owners — 2026-10-19 UTC
+
+Complete5D7630 now preserves Arctic naming/flags, Theater/NewTheater precedence,
+release/clear/cache/store order and signed image-dimension maximum on the existing
+overlay owners. Its explicit PreparedTerrainMap entry point reads actual Day1
+SROCK01.TEM and replaces the prior owned LOBRDG10.TEM demand image on the same
+types. Startup caller/scheduling, original cache/IO and animation owners remain
+open. Read [OVERLAY_STARTUP_1006.md](OVERLAY_STARTUP_1006.md).
+
+All588 original sequences/1,512 roots match; normal/sanitizer/uncached inspection
+replays report588 hits/zero misses. Earlier280 demand/398 joined/366 overlay
+answers replay unchanged on both rebuilt profiles. Nineteen Python tests and
+11 CTests/profile pass. Actual Day1 normal/sanitizer owner checks pass in4.270/
+41.212s. Fresh generation/native.228/.026s; normal/sanitizer reuse driver.197/.338s.
+Receipt: `private/boot-camp-20261020/overlay-startup-receipt-a1.json`. Separate
+inspection/edit/build/task costs unavailable. App rebuilt; no new SDL acceptance.
+
+Next bind the existing recovered resource classifier to actual Cell/type/resource
+owners, resolve entered animation ownership, then join630A00 startup/native
+storage/first-DSurface semantics before production House/coverage/actor/SDL. Do not
+infer original startup scheduling or cache semantics from the host file adapter.
+Live arrival/sight, ordinary Objective1, base RA2 and YR remain incomplete. Goal
+active; no workers, Windows actions, transfers, downloads, system changes or
+runtime executable-read expansion.
+
 ## Overlay demand loading and actual bridge owner — 2026-10-19 UTC
 
 Complete5DD150/5D7BD0 now preserve cache/zero-demand decisions, theater precedence,

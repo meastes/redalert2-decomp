@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Nonlazy overlay startup](OVERLAY_STARTUP_1006.md) now recovers complete5D7630
+on the existing overlay type/image/owned records, with explicit native cache/file
+and lifetime services.588 original sequences/1,512 roots and current normal/
+sanitizer replays pass; actual Day1 rock/bridge bindings and prior comparisons
+remain verified at their separate scopes. Startup scheduling/original cache/IO,
+animation/resource binding and radar production/SDL remain open. No runtime
+executable-read expansion or new gameplay scheduling was added.
+
 [Overlay demand images](OVERLAY_IMAGE_1006.md) now recover complete5DD150 and
 5D7BD0 below the shared radar-color chain.280 standalone/398 composed original
 sequences and normal/sanitizer replays pass. The prepared map has an explicit

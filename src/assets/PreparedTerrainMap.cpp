@@ -172,6 +172,13 @@ OverlayImageResult PreparedTerrainMap::demandOverlayImage(const AssetStore& stor
     services.finish=[]{}; // Host immutable Data/RAII replaces temporary original file objects.
     return ensureOverlayImage(overlayInputs[std::size_t(id)],overlayImages[std::size_t(id)],overlayImageOwned[std::size_t(id)],requestedTheater,services);
 }
+void PreparedTerrainMap::initializeOverlayImage(const AssetStore& store,int id,int requestedTheater){
+    if(id<0||std::size_t(id)>=overlayInputs.size())throw std::invalid_argument("Overlay startup type outside registry");
+    OverlayStartupServices services;
+    services.release=[](std::uint32_t){}; // Immutable Data is released by native shared ownership below.
+    services.cachedImage=[&](const std::string& filename){auto data=store.find(filename);return OverlayImageResult{data?std::uint32_t(id+1):0u,std::move(data)};};
+    ra2::initializeOverlayImage(overlayInputs[std::size_t(id)],overlayImages[std::size_t(id)],overlayImageOwned[std::size_t(id)],requestedTheater,services);
+}
 UnitMapSeed PreparedTerrainMap::unitSeed()const{return {cells,slots,initialFallback,initialFloor,membershipResident,buffer4,buffer10,width,height,levelHeight};}
 const MapCellAttributes* PreparedTerrainMap::find(int x,int y) const{
     if(x<0||y<0||x>=512||y>=512)return nullptr;const auto i=slots[std::size_t(y)*512+std::size_t(x)];
