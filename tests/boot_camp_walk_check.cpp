@@ -16,6 +16,8 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static auto& sightHouse(BootCampWalkWorld& w,int id){return w.visibilityWorld_->houses_.at(id);}
+    static auto& allyReveal(BootCampWalkWorld& w){return w.visibilityWorld_->allyReveal_;}
     static std::uint8_t& waypointDisabled(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHouses_.at(w.visibilityWorld_->state_.currentHouse).disabled188;}
     static auto& scenario(BootCampWalkWorld& w){return w.visibilityWorld_->scenario_;}
     static auto& radius(BootCampWalkWorld& w){return w.visibilityWorld_->waypointRules_.range54c;}
@@ -54,6 +56,8 @@ struct BootCampWalkWorldInspection {
         value(v.residentCount);value(v.reveals);value(v.revealAreas);value(v.sightAdds);value(v.sightRemovals);value(v.postSightCalls);
         value(v.waypointReveals);value(v.waypointAreaCalls);
         const auto& visibility=*w.visibilityWorld_;
+        value(visibility.revealByHeight_);value(visibility.allyReveal_);
+        for(const auto& [id,h]:visibility.houses_){value(id);value(&h);value(h);}
         value(visibility.waypointRules_);value(visibility.waypointHeightScale_);
         value(visibility.scenario_.data());value(visibility.scenario_.capacity());for(auto byte:visibility.scenario_)value(byte);
         for(const auto& [id,defined]:visibility.suppliedWaypoints_){value(id);value(defined);}
@@ -358,6 +362,65 @@ int main(int argc,char** argv){try{
         require(after.mapQueries==initial.mapQueries+2&&after.fallbackStores==initial.fallbackStores+2&&
                 p.x==0&&p.y==0&&fallback.visibilityWorld().fallback().point==TerrainCellPoint{0,0},
                 "Visibility neighbor misses must immediately forward both shared fallback assignments");
+    }
+
+    {
+        auto trial=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);
+        const int current=trial->visibilityWorld().currentHouse();int other=-1;
+        for(const auto& [id,h]:trial->missionWorld().houses())if(id!=current){other=id;break;}
+        require(other>=0,"Sight House test needs a distinct owned House");
+        auto& h=BootCampWalkWorldInspection::sightHouse(*trial,other);
+        h.allianceMask=0;h.countryIndex=other;
+        // Negative radius would refuse after House selection if ownership were
+        // validated too late. Foreign pointers must refuse before any work.
+        RevealAreaHouse foreign{current,current,~0u};
+        const auto refusal=snapshot(*trial);
+        for(const void* p:{static_cast<const void*>(nullptr),static_cast<const void*>(&foreign)}){
+            bool caught=false;try{trial->visibilityWorld().revealSight({{57*256,89*256,0},-1,p});}
+            catch(const std::invalid_argument& e){caught=std::string(e.what()).find("owned House")!=std::string::npos;}
+            require(caught&&snapshot(*trial)==refusal,"Foreign/null sight House must refuse without warming owners");
+        }
+        const auto before=trial->visibilityWorld().state();
+        const auto counter=trial->visibilityWorld().at({57,89}).counter130;
+        trial->visibilityWorld().revealSight({{57*256,89*256,0},1,trial->visibilityWorld().house(other)});
+        const auto noAlliance=trial->visibilityWorld().state();
+        require(noAlliance.revealAreas==before.revealAreas+1&&noAlliance.sightAdds==before.sightAdds+1&&
+                noAlliance.mapQueries==before.mapQueries&&noAlliance.reveals==before.reveals&&
+                trial->visibilityWorld().at({57,89}).counter130==counter,
+                "Owned nonallied sight must return before Cell queries/effects");
+        // Equal country indices pass actual4E5540 even with a zero mask; the
+        // reveal parent still requires rules142B on this predicate branch.
+        h.countryIndex=BootCampWalkWorldInspection::sightHouse(*trial,current).countryIndex;
+        BootCampWalkWorldInspection::allyReveal(*trial)=0;
+        trial->visibilityWorld().revealSight({{57*256,89*256,0},1,trial->visibilityWorld().house(other)});
+        require(trial->visibilityWorld().state().reveals==before.reveals,
+                "Equal-country sight must retain the late rules142B gate");
+        BootCampWalkWorldInspection::allyReveal(*trial)=1;
+        trial->visibilityWorld().revealSight({{57*256,89*256,0},1,trial->visibilityWorld().house(other)});
+        require(trial->visibilityWorld().at({57,89}).counter130==counter-1,
+                "Equal-country predicate sight must resolve to the actual current House");
+        h.countryIndex=other;h.allianceMask=1u<<unsigned(current&31);
+        BootCampWalkWorldInspection::allyReveal(*trial)=0;
+        const auto warm=snapshot(*trial);auto fork=trial->clone();
+        require(fork->visibilityWorld().house(other)!=trial->visibilityWorld().house(other),
+                "Warm clone must own a distinct sight House");
+        const auto forkBefore=snapshot(*fork);
+        bool caught=false;try{fork->visibilityWorld().revealSight({{57*256,89*256,0},1,trial->visibilityWorld().house(other)});}
+        catch(const std::invalid_argument&){caught=true;}
+        require(caught&&snapshot(*trial)==warm&&snapshot(*fork)==forkBefore,
+                "Cross-world sight House must refuse without source or destination mutation");
+        fork->visibilityWorld().revealSight({{57*256,89*256,0},1,fork->visibilityWorld().house(other)});
+        require(fork->visibilityWorld().at({57,89}).counter130==counter-2&&snapshot(*trial)==warm&&snapshot(*fork)!=forkBefore,
+                "Mask alliance must bypass rules142B using only cloned visibility owners");
+        const auto* stale=trial->visibilityWorld().house(other);trial.reset();
+        const auto afterDestroy=snapshot(*fork);
+        caught=false;try{fork->visibilityWorld().revealSight({{57*256,89*256,0},1,stale});}
+        catch(const std::invalid_argument&){caught=true;}
+        require(caught&&snapshot(*fork)==afterDestroy,"Destroyed-source House must refuse without dereference or mutation");
+        fork->visibilityWorld().revealSight({{57*256,89*256,0},1,fork->visibilityWorld().house(other),0,0,0,1,1});
+        require(fork->visibilityWorld().at({57,89}).counter130==counter-1,
+                "Cloned allied sight removal must continue after source destruction");
+        std::cout<<"Owned sight Houses: mask/predicate/rules/nonallied/foreign/warm clone/source destruction PASS\n";
     }
 
     {
