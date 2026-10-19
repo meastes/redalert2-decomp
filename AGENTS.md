@@ -70,16 +70,20 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
-- Read `docs/BUILDING_ANIMATION_FRAME_1006.md` before ordinary Building drawing.
-  Complete43BE20/actual health-ratio/mission match758 original cases and bind an
-  explicit existing Structure/Type/image/health/mission query. Preserve saved E0,
-  late Type/stage/Rules, raw override priority, unordered comparisons and wrapping.
-  Startup/writers remain supplied; no drawing/frame/sight/Objective1 scheduling.
-  Complete43A5E0 is inspected only:1,505B/479 instructions/four returns.548070
-  consumes one stack argument,5D4800 none; five+three pending words become part
-  of6D1510's15 arguments (ret3C). Do not use a seven-argument draw stub or pop
-  pending words at those getters. Next recover complete entered ordinary drawing
-  on these same owners; no workers/runtime reads/Windows actions.
+- Read `docs/BUILDING_ORDINARY_DRAW_1006.md`. Complete43A5E0 plus actual
+  packed-Cell/planar/height/FTOL children match932 original cases. Existing owners
+  compose static/visibility/ordinary parents with the separately recovered frame/
+  mission/health kernels. Preserve all four returns, raw gates, late Type/image/
+  Rules fields, animation17D stores, signed metadata, child mutations and all15
+  final draw arguments. Image68/partner/timer/Cell-height/final6D1510 and startup
+  remain supplied; no pixels/frame/sight/arrival/Objective1 scheduling. Actual454
+  animation association remains unjoined and refuses; do not fabricate18 owners.
+  Resident foundation dimensions remain supplied and a changed Type association
+  refuses before reusing them. Next recover actual44C5A0 demand-image dispatch,
+  Cell10A and complete entered6D1510 on these owners. Special43ABD0 stays separate.
+  Private inspected next-child spans are not proofs. No workers/runtime reads/
+  Windows/system/Xcode/DRM changes. Frame43BE20 details remain in
+  `docs/BUILDING_ANIMATION_FRAME_1006.md`.
 
 - Read `docs/BUILDING_VISIBILITY_1006.md`. Complete43A200 with actual coordinate/
   projection/intersection/FTOL now composes beneath static scan on existing

@@ -221,7 +221,7 @@ struct BootCampWalkWorldInspection {
         for(int key:{1019675,1019676}){
             value(w.missionWorld().structureExpirationState(key));value(w.missionWorld().structureSightState(key));
             const auto a=w.missionWorld_->structureSight(key);const auto& t=w.missionWorld_->structureSightType(key);value(a.discovery);
-            value(t.imageBounds);value(t.frameSelection);value(t.indexB90);value(t.strengthA0);value(t.countC6C);
+            value(t.imageBounds);value(t.ordinaryDraw);value(t.frameSelection);value(t.indexB90);value(t.strengthA0);value(t.countC6C);
             value(t.flag1217);value(t.flag11FE);value(t.flag1206);value(t.sight530);value(t.threat598);
             value(t.veteranSight271);value(t.eliteSight283);value(t.flag534);value(t.flagADD);value(t.radarFootprintC78);
             value(t.radarAA6);value(t.radarAA7);value(t.radarVeteran277);value(t.radarElite289);value(t.radarFlag1ff);
@@ -2273,6 +2273,80 @@ int main(int argc,char** argv){try{
         require(warm->missionWorld().structureAnimationFrame(1019675,threshold,alternate)==INT32_MIN&&snapshot(world)==before,
                 "Frame query must rebind cloned Type/health/mission owners after source destruction and leave source isolated");
         std::cout<<"Actual Building frame selector: shared image sequence/Type/mission/health and override priority, unordered damage/wrapping, warm clone PASS (startup supplied; drawing unscheduled)\n";
+    }
+    {
+        const auto before=snapshot(world);auto trial=world.clone();Renderer frame(assets,1024,720,"Gold");
+        double threshold=.5,alternate=.25;int theater=0;std::vector<int> draws;
+        for(int key:{1019675,1019676}){
+            auto& mission=trial->missionWorld();auto actor=mission.structureSight(key);auto& im=mission.structureTypeImageState(key);
+            im.demand13e0=1;im.primary13eb=key==1019675?"ctarmy04.shp":"ctarmy01.shp";im.demand13e1=1;im.secondaryBf4=key==1019675?"ctarmy04":"ctarmy01";
+            (void)mission.structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);
+            actor.discovery.mission98=0;actor.fields.frameE0=1;actor.fields.stage42c=0;
+        }
+        auto services=[&](BootCampWalkWorld& owner,int key){
+            auto* mission=&owner.missionWorld();BuildingOrdinaryServices s;
+            // Image68 and Cell-height query remain explicit supplied child services.
+            s.image68=[mission,key]{return mission->structureSightType(key).imageBounds.secondaryB98;};
+            s.imageCount=[mission,key](const void* p){const auto& t=mission->structureSightType(key);
+                for(const auto& image:t.imageBacking)if(image.get()==p)return std::int16_t(image->frames.size());
+                throw std::invalid_argument("Foreign actual Building image");};
+            s.global85029c=[]{return 123;};s.cellHeight548070=[](std::uint32_t){return std::int16_t(4);};
+            s.projectHeight6a2970=[](int z){return projectVisibilityHeight(z,.125);};
+            s.draw6d1510=[&,mission,key](const BuildingSpriteRequest& r){
+                const auto raw=mission->structureResidentState(key).position88;
+                const bool auxiliary=r.tail[0]==0;
+                require(r.image==mission->structureSightType(key).imageBounds.secondaryB98&&r.frame==1&&
+                        r.zero==0&&r.flags==256&&r.adjust==-(auxiliary?1:0)-projectVisibilityHeight(raw.z,.125)&&
+                        r.tail[0]==(auxiliary?0:2)&&r.tail[1]==1&&r.tail[2]==4&&r.tail[3]==(auxiliary?0:123)&&r.tail[4]==0&&r.tail[7]==0,
+                        "Actual ordinary parent must retain loaded-image/frame/height and all pending draw words");
+                if(auxiliary)require(r.point.x==71&&r.point.y==72&&r.clip.height==99,
+                        "Auxiliary draw must retain the main child's point/clip mutations");
+                draws.push_back(key);r.point={71,72};r.clip.height=99;
+            };return s;
+        };
+        auto bind=[&](BootCampWalkWorld& owner){auto* mission=&owner.missionWorld();BuildingVisibilityServices s;
+            s.bypass=[]{return std::uint8_t(1);};
+
+            s.project6a29d0=[&](Coord p){return frame.projectFrameCoordinates(p);};
+            return mission->buildingStaticRegistry([&,mission](int key,Coord raw,BuildingRenderBoundsState& cache)->const PixelRect&{
+                return frame.buildingBounds(raw,cache,[&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});},
+                [&,mission,s](int key,PixelRect clip,int force,int special)mutable{
+                    auto entered=s;entered.bounds124=[&,mission,key]{auto a=mission->structureSight(key);return frame.buildingBounds(a.position,a.fields.renderBounds,
+                        [&,mission,key]{return mission->structureTypeImageBoundsFromAssets(key,assets.store,theater,.6);});};entered.ordinary10c=[&,mission,key](PixelPoint& p,PixelRect& r){mission->drawStructureOrdinary(key,p,r,threshold,alternate,services(owner,key));};
+                    PixelRect viewport{0,0,1024,720};require(mission->drawStructureIfVisible(key,clip,viewport,force,special,entered),"Actual ordinary visibility composition must enter");
+                });};
+        frame.center(trial->missionWorld().structureSight(1019675).position);
+        PixelRect viewport{0,0,1024,720};const auto cellQueue=trial->visibilityWorld().redrawQueue().countE0;
+        scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*trial));
+        require(draws==std::vector<int>({1019675,1019676}),"Both actual loaded Building owners must traverse static/visibility/ordinary parents in order");
+        PixelPoint p{};PixelRect clip=viewport;
+        auto& firstType=const_cast<BootCampBuildingExpirationType&>(trial->missionWorld().structureSightType(1019675));
+        firstType.imageBounds.auxiliary11cc=firstType.imageBounds.secondaryB98;
+        trial->missionWorld().structureSight(1019675).fields.stage42c=1;draws.clear();
+        trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,services(*trial,1019675));
+        require(draws==std::vector<int>({1019675,1019675}),"Shared auxiliary11CC and actual stage must cause the second ordinary layer");
+        auto missing=services(*trial,1019675);missing.draw6d1510={};bool refused=false;
+        try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,missing);}catch(const std::invalid_argument&){refused=true;}
+        require(refused,"Entered missing pixel child must refuse");
+        auto competing=services(*trial,1019675);competing.height1b8=[]{return 123;};refused=false;
+        try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,competing);}catch(const std::invalid_argument&){refused=true;}
+        require(refused,"Competing ordinary height owner must refuse");
+        auto& expiration=const_cast<BootCampBuildingExpirationState&>(trial->missionWorld().structureExpirationState(1019675));
+        const auto* originalType=expiration.type418;const auto* replacementType=trial->missionWorld().structureExpirationState(1019676).type418;
+        auto changed=services(*trial,1019675);const auto imageGetter=changed.image68;
+        changed.image68=[&]{const auto* image=imageGetter();expiration.type418=replacementType;return image;};refused=false;
+        try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,changed);}catch(const std::invalid_argument&){refused=true;}
+        require(refused,"Unjoined late Type-to-foundation mapping must refuse rather than reuse stale resident dimensions");
+        expiration.type418=originalType;
+        auto actor=trial->missionWorld().structureSight(1019675);actor.fields.stage42c=0;actor.discovery.mission98=19;refused=false;
+        try{trial->missionWorld().drawStructureOrdinary(1019675,p,clip,threshold,alternate,services(*trial,1019675));}catch(const std::invalid_argument&){refused=true;}
+        require(refused,"Unjoined actual454 animation association must refuse instead of fabricating animation owners");
+        actor.fields.stage42c=1;actor.discovery.mission98=0;
+        auto warm=trial->clone();trial.reset();draws.clear();
+        scanStaticBuildings(viewport,viewport,1,[]{return PixelPoint{};},[]{return std::uint8_t(1);},bind(*warm));
+        require(draws==std::vector<int>({1019675,1019675,1019676})&&warm->visibilityWorld().redrawQueue().countE0==cellQueue&&snapshot(world)==before,
+                "Ordinary composition must rebind cloned image/Type/frame/coordinate owners and preserve source/queues after source destruction");
+        std::cout<<"Actual Building ordinary parent: static/visibility -> existing loaded-image/Type/frame/mission/coordinate owners -> exact draw requests, missing/competing-child refusal and warm clone PASS (image/Cell/final pixel children supplied; unscheduled)\n";
     }
     {
         const auto before=snapshot(world);auto scoped=world.clone();

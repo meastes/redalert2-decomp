@@ -1,5 +1,11 @@
 # Complete Building visibility/drawing parent
 
+Follow-on: [complete ordinary43A5E0](BUILDING_ORDINARY_DRAW_1006.md) now composes
+on the same owners with required child services. Its separate original proof does
+not turn the earlier frame/eligibility proofs into a combined original draw or
+pixel claim. Final6D1510, image/Cell children and runtime scheduling remain open.
+
+
 Complete Building+FC43A200 now composes explicitly beneath static traversal
 6A9F60 on the existing Boot Camp Structures, using their actual flags, raw
 coordinates, Type/image/Building caches and Renderer projection. This is the

@@ -15,13 +15,16 @@ std::int32_t lowFTOL(double v){
         std::bit_cast<std::int32_t>(std::uint32_t(std::int64_t(v)));
 }
 }
+PixelPoint projectTacticalPlanar(PixelPoint p){
+    return {add(mul(p.x,60)/2,mul(p.y,std::uint32_t(-60))/2)/256,
+        add(mul(p.x,30)/2,mul(p.y,30)/2)/256};
+}
 PixelPoint frameWorldPosition(Coord p,double scale){
     if(!std::isfinite(scale)||scale<=0||scale>1)throw std::invalid_argument("Frame height scale outside tested domain");
     OriginalRounding rounding;
-    const auto x=add(mul(p.x,60)/2,mul(p.y,std::uint32_t(-60))/2)/256;
-    const auto y=add(mul(p.x,30)/2,mul(p.y,30)/2)/256;
+    const auto planar=projectTacticalPlanar({p.x,p.y});
     const auto height=lowFTOL((double(p.z)*scale+(p.z>=728?1:0))+0.5);
-    return {x,sub(y,height)};
+    return {planar.x,sub(planar.y,height)};
 }
 bool projectTacticalFrame(Coord p,PixelPoint& out,double scale,const std::int32_t& width,
         const std::int32_t& height,const TacticalProjectionServices& services){

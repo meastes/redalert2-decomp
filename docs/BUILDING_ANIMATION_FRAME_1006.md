@@ -1,5 +1,11 @@
 # Building animation-frame selection on existing owners
 
+Follow-on: [complete ordinary43A5E0](BUILDING_ORDINARY_DRAW_1006.md) now composes
+on the same owners with required child services. Its separate original proof does
+not turn the earlier frame/eligibility proofs into a combined original draw or
+pixel claim. Final6D1510, image/Cell children and runtime scheduling remain open.
+
+
 Complete43BE20 now selects a Building frame on the actual Boot Camp Structure,
 Type, image-sequence, mission and health owners. This is a required child of
 ordinary43A5E0 drawing, which must precede frame consumption and live Boot Camp
