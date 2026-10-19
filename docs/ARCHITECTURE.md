@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[GI crossing dirty](CELL_DIRTY_EFFECT_1006.md) now binds the existing47BB30
+early-return kernel to actual Cell attributes/primary residents in production
+Walk crossings and discarded arrival previews. Eight-direction live-owner,
+fallback/refusal/clone checks and SDL walking pass. Both profiles reuse64 original
+child expectations; this is not a combined original journey proof. Resident-effect
+logic, animation/redraw, live sight and ordinary Objective1 remain incomplete.
+
 [Infantry membership discovery](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md) now binds
 late mode/House reads and actual6C2440 to Boot Camp's existing GI/mission owners.
 142 new joined original sequences verify Infantry Mark/map/Cell visibility and

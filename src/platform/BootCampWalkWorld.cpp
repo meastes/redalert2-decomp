@@ -143,7 +143,9 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     m.services.liveNotificationArgument=[this]{return missionWorld_->currentHouse();};
     m.services.notify=[this](int id,int house){(void)missionWorld_->discoverInfantry(actors_.at(id).object.mission,house);};
     m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};membership.redrawMap=[]{};membership.specialEvent=[](int,int){};
-    walking_->arrivalNotification=[](int,int){};walking_->dirty=[](int){};walking_->animation=[](int,int,int,int){};
+    walking_->arrivalNotification=[](int,int){};
+    walking_->dirty=[this](int cell){(void)dirtyCell(cell);};
+    walking_->animation=[](int,int,int,int){};
     walking_->targetIdentity=[this](const void* p){
         for(std::size_t id=0;id<map_->cells.size();++id)
             if(p==&map_->cells[id].attributes.input)return int(id)+1;
@@ -175,6 +177,11 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     sightSlots_=sightRegistry_;sightCount_=std::int32_t(sightRegistry_.size());
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
+}
+CellDirtyEffectExit BootCampWalkWorld::dirtyCell(int cell){
+    const auto& attributes=walking_->membership().attributes(cell);
+    return applyCellDirtyEffectPrefix({attributes.overlay,attributes.overlayData,
+        attributes.input.slope,attributes.input.flags,cells_.at(std::size_t(cell)).head!=-1});
 }
 std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     // A snapshot must not silently canonicalize split source associations or
@@ -412,10 +419,8 @@ BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePos
     };
     effects.dirty=[this,&result](std::uintptr_t identity){
         ++result.dirtyCalls;const int cell=walking_->membership().cellId(reinterpret_cast<const void*>(identity));
-        auto& attributes=walking_->membership().attributes(cell);const auto& resident=cells_.at(std::size_t(cell));
         result.dirtyCell=identity;
-        result.dirtyPrefixExit=int(applyCellDirtyEffectPrefix({attributes.overlay,attributes.overlayData,
-            attributes.input.slope,attributes.input.flags,resident.head!=-1}));
+        result.dirtyPrefixExit=int(dirtyCell(cell));
     };
     effects.discover=[this,&result,&a,&position]{
         if(position.target34||a.object.mission.hasTag)throw std::invalid_argument("Boot Camp position discovery requires actual null actor34/Tag");

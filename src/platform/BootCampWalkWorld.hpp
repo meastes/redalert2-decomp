@@ -8,6 +8,7 @@
 #include "sim/TechnoSightRemoval.hpp"
 #include "sim/InfantrySightSchedule.hpp"
 #include "sim/InfantryUpdatePositionE1.hpp"
+#include "sim/CellDirtyEffect.hpp"
 #include <set>
 namespace ra2 {
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
@@ -66,6 +67,7 @@ private:
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
+    CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);
     bool discoverResident(int,int house);
     bool clear(int x,int y,int level) const;

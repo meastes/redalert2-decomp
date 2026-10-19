@@ -1,5 +1,45 @@
 # Cell dirty-effect ordered early returns
 
+## Live GI crossing binding — 2026-10-19
+
+Boot Camp now binds `PreparedInfantryWalk::dirty` to this existing kernel on
+the actual mutable Cell attributes and primary resident record. The recovered
+Walk crossing parent already performs removal, placement, height update,
+insertion and current-Cell lookup before the callback. It now executes the
+recovered dirty gates instead of a supplied no-op. The discarded arrival preview
+uses the same private adapter. Shared fallback identity and clone rebinding are
+retained; no duplicate Cell representation or new executable read is introduced.
+This removes one movement dependency before live sight/Objective1 integration.
+
+Current normal and ASan/UBSan owner checks verify the live overlay/data/slope/
+flags/resident fields, all five exits, explicit refusal of the unrecovered
+resident effect, fallback, clone isolation and source destruction. All eight
+actual two-Cell GI journeys require a dirty callback on the current Cell after
+actual GI insertion. These are native integration checks. The existing complete
+Walk-parent original proof intercepts the dirty child; the separate64-case
+dirty proof checks that child. Neither is a combined original Boot Camp proof.
+Both current native profiles explicitly reuse all64 original answers with zero
+misses; no unchanged original answers were regenerated.
+
+The actual256-tick SDL smoke passes with objectives still disabled, including
+rightward/leftward walking, Stop and repeated orders. Both horizontal captures
+were inspected. The first sandboxed SDL attempt failed before display creation;
+the display-authorized retry passed. Animation selection/phase, redraw scheduling,
+arrival/sight and Objective1 remain incomplete; this callback does not discover
+structures or synthesize progress. The old unscheduled wording below describes
+the earlier checkpoint, superseded only for this live crossing callback.
+
+Current logs, costs and hashes: `private/gi-crossing-dirty-receipt-a1.json`.
+Use the replay commands below with reports named `private/gi-crossing-dirty-...`.
+Actual-owner checks:
+
+```sh
+build/native/boot-camp-walk-check private/official-1006-probe
+build/sanitize/boot-camp-walk-check private/official-1006-probe
+./run.command --boot-camp-walk
+./run.command --boot-camp-walk-smoke-test private/gi-crossing-dirty-sdl-new
+```
+
 Complete base `47BB30..47BC7A` is pinned, with all five ordered early-return
 paths translated into `applyCellDirtyEffectPrefix`. This closes the dirty call
 reached by the ordinary Boot Camp update-position tail for its actual Cell. It
@@ -60,7 +100,7 @@ read or proprietary data was added.
 ./build.command
 ./test.command
 
-env DEVELOPER_DIR=/Library/Developer/CommandLineTools PYTHONHASHSEED=0 \
+env DEVELOPER_DIR="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}" PYTHONHASHSEED=0 \
   PYTHONPATH=tools:tests build/tools-env/bin/python -B tools/run_evidence.py \
   --audit private/cell-dirty-effect-next.audit.json \
   tests/compare_cell_dirty_effect.py \

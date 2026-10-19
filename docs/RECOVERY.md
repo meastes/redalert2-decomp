@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[GI crossing dirty](CELL_DIRTY_EFFECT_1006.md) now uses the recovered47BB30
+gates on actual mutable Cell/resident owners during ordinary Walk crossings.
+Both profiles reuse64 original child answers with zero misses; actual owner,
+fallback/refusal/clone and SDL checks pass. Separate Walk-parent and child proofs
+retain their scopes; no combined original Boot Camp or resident-effect recovery
+claim. Arrival/sight/objectives remain unscheduled.
+
 [Infantry membership discovery](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md) now binds
 late mode/House reads and actual6C2440 to Boot Camp's existing GI/mission owners.
 142 new joined original sequences verify Infantry Mark/map/Cell visibility and

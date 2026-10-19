@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Live GI Cell-crossing dirty callback — 2026-10-19
+
+Read [CELL_DIRTY_EFFECT_1006.md](CELL_DIRTY_EFFECT_1006.md). Ordinary GI crossings
+now call recovered47BB30 gates on the existing actual Cell/resident owner after
+insertion/current-Cell lookup. Arrival preview shares the same adapter. All five
+exits, fallback, live-field changes, explicit resident-effect refusal, warm
+rebinding/source destruction and eight actual movement directions pass normal/
+sanitizer checks. Both profiles explicitly reuse64 child expectations with zero
+misses; no new original answers or combined original journey claim. Actual SDL
+walking passes256ticks; both horizontal frames were inspected. Broad current
+native regression passes. Costs/hashes/logs: `private/gi-crossing-dirty-receipt-a1.json`.
+
+Next finish entered animation/Mark-redraw effects, then movement-producer/sight,
+viewport/queues and required mission effects for ordinary SDL Objective1.
+Arrival/sight remain unscheduled; no objective, whole-game or independent
+acceptance claim. Only Apple Silicon macOS is tested. No workers/runtime-read
+expansion/Windows/system actions. Base RA2 and YR remain incomplete; goal active.
+
 ## GI membership now uses actual discovery — 2026-10-20 UTC
 
 Read [INFANTRY_MEMBERSHIP_DISCOVERY_1006.md](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md).
