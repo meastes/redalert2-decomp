@@ -14,6 +14,10 @@ class SurfaceRadarPixelOracle(PresentationOracle):
  context=CONTEXT
  def __init__(self,exe):
   self.inspection=verify(exe.read_bytes());super().__init__(exe,allow_patched=True);self.u.mem_map(ARENA,SIZE);self.active=False;self.counts=Counter();self.u.hook_add(UC_HOOK_CODE,self.code);self.u.hook_add(UC_HOOK_MEM_WRITE,self.write)
+ def execute_prepared(self,root,args=(),ecx=0,**kw):
+  PresentationOracle.checked_call(self,root,args,ecx,**kw)
+ def checked_call(self,root,args=(),ecx=0,**kw):
+  self.execute_prepared(root,args,ecx,**kw)
  def va(self,a):return a
  def word(self,p):return int.from_bytes(self.u.mem_read(p,4),'little')
  def put(self,p,v):super().put(p,v)

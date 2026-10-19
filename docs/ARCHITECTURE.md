@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Both radar refresh branches](RADAR_REFRESH_1006.md) now share canonical stock
+software copy/read/write owners and live actor/House/scheme services across
+zero/nonzero sequences. All132 fresh sequences, unchanged2,835/404 prior proofs
+and15 guarded family replays pass. Coverage's zero-mode caller, stock startup,
+production/warm/scan and SDL adoption remain open; no runtime read or dependency
+was added.
+
 [Coverage/radar composition](COVERAGE_RADAR_1006.md) now joins stock coverage
 writers through actual nonzero refresh/drawing on shared mutable12C/13C Cell
 owners, keeping terrain140 distinct. All404 fresh sequences, unchanged2,835 old
