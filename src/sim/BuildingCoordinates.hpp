@@ -18,4 +18,7 @@ struct BuildingCoordinateServices {
 // original wrapped32 arithmetic. Coordinates are returned by value; initial
 // records/type/foundation association are supplied, not recovered construction.
 Coord buildingCoordinates(const BuildingCoordinateServices&);
+// Complete Building virtual+A8/453C70: raw88 minus128 in X/Y, wrapped32.
+// Distinct from the foundation-center getter444080 above.
+Coord buildingRenderCoordinates(Coord);
 }

@@ -17,6 +17,7 @@
 
 namespace ra2 {
 class OwnedMessagePresentation;
+struct BuildingFrameRegistry;
 // Stable application-owned records for the first Day1 discovery objective.
 // Construction binds supplied mission definitions to recovered mission kernels;
 // it does not recover scenario startup or execute unrecovered action effects.
@@ -44,6 +45,9 @@ public:
     const StructureResidentState& structureResidentState(int actorKey)const;
     struct StructureSightState {
         BootCampSightState sight;
+        // Supplied startup on the existing Structure owner, not a constructor
+        // proof. Frame predicate reads these; no new writer/schedule is implied.
+        std::uint8_t marked74=1,redraw75=0;
         std::uint8_t flag76=0,enabled32d=1,onMap7d=1;
         std::int16_t cell454=0,cell456=0; // Supplied unused stock Building fields.
         std::int32_t field564=0; // Supplied startup; original writer not recovered.
@@ -66,6 +70,9 @@ public:
     const BootCampBuildingExpirationType& structureSightType(int actorKey)const;
     const std::uint8_t& structureRadarTypeFlag(const void* type)const;
     const StructureSightState& structureSightState(int actorKey)const;
+    // Synchronous borrowed view; obtain a fresh view from each clone. Current
+    // map-key registry order/association remains supplied startup.
+    BuildingFrameRegistry buildingFrameRegistry();
     // Pure logical identity bindings supplied by the containing Walk world.
     // Clones rebind them; callbacks may only map existing fields/identities.
     void bindResidentIdentities(std::function<const void*(int)>,std::function<int(const void*)>);

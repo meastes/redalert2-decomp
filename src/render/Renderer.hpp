@@ -18,6 +18,7 @@
 #include "render/DynamicTraversal.hpp"
 #include "render/TacticalViewport.hpp"
 #include "render/CellRedraw.hpp"
+#include "render/BuildingFrameRedraw.hpp"
 #include "render/UnitVisibility.hpp"
 #include "render/UnitCallerWorld.hpp"
 #include "render/GroundUnitVoxelWorld.hpp"
@@ -89,6 +90,8 @@ class Renderer {
     PixelPoint viewportOrigin() const;
 public:
     CellRedrawView cellRedrawView()const;
+    // Explicit frame dependency query; not a scheduled frame/reset operation.
+    bool buildingRedrawPending(PixelRect,const BuildingFrameRegistry&)const;
     const TacticalViewportState& tacticalViewport()const{(void)viewportOrigin();return tacticalViewport_;}
     int width,height;
     Camera camera;

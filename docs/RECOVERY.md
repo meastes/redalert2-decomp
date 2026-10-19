@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Building frame predicate](BUILDING_FRAME_REDRAW_1006.md) now executes complete
+6AA180/453C70/FTOL against553 original cases and borrows actual Renderer/Structure
+owners explicitly.492 Building+A8 entries distinguish raw88-minus128 from the
+foundation-center getter. Both profiles reuse553 new +1,034 unchanged answers;
+startup/registry and runtime frame/sight/objective scheduling remain open.
+
 [Viewport with actual transform](TACTICAL_VIEWPORT_MATRIX_1006.md) composes
 complete6A9170/591380/77F110 on the Renderer viewport using the existing affine
 kernel.688 joined original parents verify ordered stores and float32 input/output;
