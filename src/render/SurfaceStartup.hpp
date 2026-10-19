@@ -23,7 +23,9 @@ struct SurfaceStartupServices {
 };
 // Complete base4AA4A0 policy. Allocation/device calls remain explicit platform
 // services; this does not implement DirectDraw or claim radar caller startup.
-inline void initializeDeviceSurface(DeviceSurfaceStartup& s,std::int32_t width,
+// Record may borrow geometry fields from an existing RefreshSurface owner.
+template<class Record>
+inline void initializeDeviceSurface(Record& s,std::int32_t width,
         std::int32_t height,std::uint8_t requestedVideo,const std::uint8_t& forcedSystem,
         const SurfaceStartupServices& services){
     const auto object=[&](unsigned off,unsigned n,std::uint32_t v){if(services.objectStore)services.objectStore(off,n,v);};
