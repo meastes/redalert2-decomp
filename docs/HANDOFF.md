@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Complete MakeAlly caller with target clearing — 2026-10-19 UTC
+
+Complete4E5660 now composes existing actual eligibility, score update, target
+construction/resolution/cast/sort and Techno null-target clear/weapon wrapper.
+All1,058 fresh complete original parents match, including131,229 comparator,
+1,323 null-clear and410 numeric conversion calls. Read
+[HOUSE_MAKE_ALLY_1006.md](HOUSE_MAKE_ALLY_1006.md). Preserve mask-before-grid,
+wrapping duplicate-score cancellation, live logic count/backing, both target
+resolutions, saved/late Owner checks, exact clear/attachment stores and late
+notice/speech decisions. Map/grid/notification/UI/redraw and named virtual effects
+remain supplied leaves; this is not a complete-effects or production join.
+
+Both targeted builds,5 normal/5 sanitizer focused CTests,19 focused Python tests
+and15 guarded new/prior normal/sanitizer/uncached replays pass. App/normal Boot
+Camp owner hashes retain prior106-tick SDL walking scope; no new GUI/objective
+claim. No whole inventory/closed finalizer rerun. Canonical original answers:
+`house-make-ally-fresh-a2/expected.json`; receipt:
+`private/boot-camp-20261018/house-make-ally-receipt-a1.json`.
+
+Final targeted builds1.928s/1.472s; A2 originals24.892s/native0.209s. Earlier
+passing A1 and the missing-configured-target attempt remain private. Repair/task-
+wall costs unavailable; per-command timing retained. No caching added. Next bind
+actual map scans/grid/redraw/sight effects on shared Boot Camp House/actor/map
+owners, recover entered notification recursion, then adopt action37's two actual
+calls. Team/audio/scheduling/UI and ordinary SDL objective acceptance stay open.
+Action37 remains request-only, live objectives disabled; both games/Objective1
+incomplete and goal active. No workers/Windows actions/runtime-read expansion.
+
 ## Target references and exact registry sorting — 2026-10-19 UTC
 
 Separate complete6B54A0/6B5910/40DC20 now borrow actual token/object/registry
