@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Message font metrics](MESSAGE_FONT_METRICS_1006.md) add complete SDL-free
+measurement/width/prefix-fit algorithms over borrowed font index/glyph data.
+All6,177 original sequences match; actual font loading, message insertion/list/
+lifetime and drawing remain unjoined. The application binary is unchanged.
+
 [Color and joined localization](MESSAGE_TEXT_LOOKUP_1006.md) replace the Boot Camp
 color token with recovered signed-byte lookup over private prepared data. The
 same-guest action11/color/duration/localization/CRT proof matches4,816 sequences;
