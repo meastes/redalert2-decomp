@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Message expiry/update](MESSAGE_EXPIRY_1006.md) matches 606 original sequences
+through complete `5B5610` and actual insertion/metric/CRT/node/link/destruction/
+clock-conversion children. Zero/equality/signed/wrapped clocks, late expiry/head
+reads and saved-next continuation are verified; initial records and heap/time API
+leaves remain supplied. Production scheduling and drawing remain open.
+
 [Message insertion](MESSAGE_LIST_1006.md) matches450 complete ordinary original
 sequences including actual metric/CRT/constructor/link/destructor/clock conversion.
 Partial slot clearing, recursion, focus cleanup and diagnostic late reads are

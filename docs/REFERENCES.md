@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Message expiry/update](MESSAGE_EXPIRY_1006.md) uses only independently
+inspected/executed exact-base expiry, insertion and shared children. Drawing
+addresses are navigation candidates only. No public/YR/recomp/CRT source, lifted
+code, new dependency or runtime executable read was incorporated.
+
 [Message insertion](MESSAGE_LIST_1006.md) uses independently inspected/executed
 exact-base insertion/metric/CRT/text/gadget/link/destructor/clock-conversion roots.
 No public/YR/recomp/CRT source, generated/lifted code, new dependency or runtime
