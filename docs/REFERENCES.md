@@ -1,5 +1,9 @@
 # Public reference workflow
 
+[Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) follows exact-base6B0670
+inspection/execution. No public/YR/recomp implementation, dependency or runtime
+executable read was added. Its three child services retain supplied scope.
+
 [Native message frames](MESSAGE_FRAME_1006.md) use authored host composition
 over existing recovered kernels. Exact-base fixed-receiver update/draw call sites
 are inspected only; full cadence remains supplied. No public/YR/recomp code,

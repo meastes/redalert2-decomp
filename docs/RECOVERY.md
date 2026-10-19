@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) matches1,327 complete original
+roots and ordered child traces, including signed height and replaced late globals.
+Waypoint/map/reveal children remain supplied. Both replay controls pass; prior
+application/runners are unchanged. No original whole-chain or live objective claim.
+
 [Native message frames](MESSAGE_FRAME_1006.md) retain both123-case original
 message families through identity-checked replays;18 older runners are unchanged.
 Native frame/expiry/isolation checks and actual diagnostic SDL text pass. Host

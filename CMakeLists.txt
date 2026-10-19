@@ -822,3 +822,9 @@ target_link_libraries(software-message-vectors PRIVATE ra2_render OpenSSL::Crypt
 if(BUILD_TESTING)
   add_test(NAME software-message-domain COMMAND software-message-vectors --guards)
 endif()
+
+add_executable(mission-waypoint-reveal-vectors tests/mission_waypoint_reveal_vectors.cpp)
+target_link_libraries(mission-waypoint-reveal-vectors PRIVATE ra2_sim)
+if(BUILD_TESTING)
+  add_test(NAME mission-waypoint-reveal-domain COMMAND mission-waypoint-reveal-vectors --guards)
+endif()
