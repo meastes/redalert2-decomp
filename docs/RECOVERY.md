@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Glyph drawing](FONT_GLYPH_1006.md) matches363 complete base4318E0 roots
+and173 actual432000 children, including stock GAME.FNT pixels, clipping, fallback
+color XOR and signed tabs. Ordered reads/writes and untouched surface/arena are
+guarded. SetRect/initial associations remain supplied; production UI stays open.
+
 [Message expiry/update](MESSAGE_EXPIRY_1006.md) matches 606 original sequences
 through complete `5B5610` and actual insertion/metric/CRT/node/link/destruction/
 clock-conversion children. Zero/equality/signed/wrapped clocks, late expiry/head

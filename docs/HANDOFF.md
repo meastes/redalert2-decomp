@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## Complete glyph raster — 2026-10-18 UTC
+
+Complete render-layer `4318E0` now joins actual inclusive `432000` over borrowed
+font/index/fallback records and a 16-bit surface. All363 original calls match
+return X, ordered reads/pixel stores and full surface backing, including private
+GAME.FNT glyphs, zero-byte/zero-width behavior, clipping, fallback color XOR and
+signed wrapped tabs. Read [FONT_GLYPH_1006.md](FONT_GLYPH_1006.md). Canonical
+`private/boot-camp-20261018/font-glyph-fresh-a1/expected.json` SHA256:
+`30e38137331308f0fe776eb10fa62397c099deb41c48357e0df58fd8dff2b6d6`.
+Normal/sanitizer/uncached replays retain363 hits/zero misses each. Initial font/
+surface/clip/spacing associations and SetRect remain supplied. Stock loader has
+separate prior evidence; text/message callers and production UI remain unwired.
+
+Both builds,123 normal/122 sanitizer CTests and1,383 Python tests pass. Sanitizer
+reconfiguration rebuilt older runners; font52/metrics6,177/insertion450/expiry606
+replays retain all7,285 prior sequences without regenerating originals. The
+application and normal owner/font/metric/message runners are unchanged; existing
+SDL evidence retains scope, with no visible-text SDL acceptance. The rebuilt
+sanitizer owner is checked separately in the private receipt. Local verification
+is not independent acceptance. No runtime executable read or new cache was added.
+
+Next join complete text431CC0 and surface4320B0/432150/432350 to this single
+kernel, then RGB/alignment5FE1B0, consumer600830 and node6F1620. Complete excerpts
+are private `message-drawing-*`; the431850 excerpt begins mid-instruction and is
+not an entry. Production owners/warm discarded previews/SDL visible objectives,
+live sight/arrival and remaining mission effects still gate Objective1. Both
+full games remain incomplete; goal active. No workers, Windows actions or downloads.
+
 ## Complete ordinary message expiry/update — 2026-10-18 UTC
 
 Complete `5B5610` now shares actual mutable insertion/list/node/slot/focus owners

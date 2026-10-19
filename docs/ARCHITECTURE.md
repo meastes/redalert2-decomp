@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Glyph drawing](FONT_GLYPH_1006.md) adds complete render-layer4318E0 and actual
+inclusive intersection432000 over borrowed font records and a 16-bit surface.
+All363 original calls match ordered reads/stores and complete surface values.
+It remains unwired pending text/surface/message callers and production SDL text.
+
 [Message expiry/update](MESSAGE_EXPIRY_1006.md) adds complete ordinary `5B5610`
 over the same mutable insertion/list/node/slot/focus owners. All 606 original
 sequences match, including insert/update composition. Strict signed timing,
