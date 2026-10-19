@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Stock coverage permission/type/Owner virtuals — 2026-10-19 UTC
+
+Separate stock binding now joins actual Infantry/Building30C,80->84 and3C to the
+existing coverage/House/height/map composition. Infantry add permission is false;
+Building reuses complete450360 availability with late type/count/Owner reads.
+No-query binding restores callbacks on unwind. Read
+[STOCK_TECHNO_COVERAGE_1006.md](STOCK_TECHNO_COVERAGE_1006.md).
+
+All960 fresh original parents match, including385 actual Building availability
+and16,210 actual Owner getters. Twelve Python tests, four focused CTests/profile
+and nine guarded family replays pass. Original10.063s/native.092s; configurations
+6.836s/7.789s, final builds1.976s/3.176s. Other costs private; repair/task wall
+unavailable. Owner-view fixture compile failure preserved/repaired before original
+execution; no comparison mismatch. App/owner hashes retain prior106-tick SDL scope;
+no runtime change/GUI rerun. Receipt:
+`private/boot-camp-20261019/coverage-stock-receipt-a1.json`.
+
+Power4E8330 and final634030/redraw services, initial/type/permission associations
+and production13C owners remain supplied/open. Next recover both634030 surface
+branches/children, then terminal/power joins and production owners/warm clones/
+map-scan caller before removing runtime refusal. Diplomacy/action37 and ordinary
+SDL Objective1 remain open; both games incomplete and goal active. No workers,
+Windows actions, downloads or runtime executable-read expansion.
+
 ## Coverage with actual House/height/map children — 2026-10-19 UTC
 
 Separate scoped coverage composition now joins actual4F52B0/4E5540, height6A2970/

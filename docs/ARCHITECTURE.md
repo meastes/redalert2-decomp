@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Stock coverage virtuals](STOCK_TECHNO_COVERAGE_1006.md) now join actual stock
+permission/type/Owner children, reusing complete Building availability. All960
+fresh parents match and nine guarded replays pass. Power/refresh/redraw services,
+startup and production adoption remain open; runtime refusal stays. No public
+code/dependency or runtime executable-read expansion was added.
+
 [Coverage House/height/map composition](TECHNO_COVERAGE_WORLD_1006.md) now
 joins actual scalar House decisions, height/FTOL and packed Cell lookup on shared
 borrowed owners/fallback. Fresh378 joined/252 parent/48 reveal proofs retain prior
