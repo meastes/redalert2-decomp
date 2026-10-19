@@ -1,5 +1,12 @@
 # Boot Camp Day 1 walking checkpoint
 
+The later [membership discovery binding](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md)
+replaces the GI notification no-op on actual owners under the Cell parent's
+original predicate. The broad "discovery not enabled" wording below remains
+historical for structure/sight/objective progression; conditional GI membership
+discovery now executes. Arrival/sight scheduling and ordinary objectives remain off.
+
+
 `./run.command --boot-camp-walk` now selects and moves the player GI on the
 original Day 1 map using the existing recovered Infantry/Foot/Walk algorithms.
 RMB issues a bounded direct route, S stops after the committed head, and Space

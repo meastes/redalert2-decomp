@@ -4,6 +4,8 @@
 #include "assets/PreparedData.hpp"
 #include "render/Lighting.hpp"
 #include "render/Redraw.hpp"
+#include "sim/UnitDiscovery.hpp"
+#include "sim/MapVisibility.hpp"
 #include <openssl/evp.h>
 #include <bit>
 #include <cmath>
@@ -32,9 +34,22 @@ int main(int argc,char** argv){try{
     if(argc!=2)throw std::invalid_argument("Infantry membership requires prepared render data");
     const auto render=readRenderData(readFile(argv[1]),PatchedEngineSha);
     std::string line;while(std::getline(std::cin,line)){
-        std::istringstream in(line);char op=0;std::array<int,9> h;in>>op;for(auto& n:h)in>>n;
+        std::istringstream in(line);char op=0;std::array<int,9> h;in>>op;const bool joined=op=='D';
+        std::array<std::uint32_t,4> visibilityFlags{};UnitDiscoveryWorld discovery;UnitDiscoveryActor discovered;MapVisibilityState visibilityState;
+        if(joined){
+            for(auto& flags:visibilityFlags){std::uint64_t v=0;in>>v;if(!in||v>UINT32_MAX)throw std::invalid_argument("Infantry visibility flags");flags=std::uint32_t(v);}
+            for(int i=0;i<2;++i){int human=0,control=0;in>>human>>control;if(!in||human<0||human>255||control<0||control>255)throw std::invalid_argument("Infantry discovery House");discovery.houses[i].human134=std::uint8_t(human);discovery.houses[i].control135=std::uint8_t(control);}
+            int h13d=0,b372=0,b373=0,b374=0;in>>h13d>>visibilityState.overrideValue>>discovered.owner>>discovered.mission98>>discovered.queuedA0>>b372>>b373>>b374;
+            for(int v:{h13d,b372,b373,b374})if(v<0||v>255)throw std::invalid_argument("Infantry discovery byte");
+            if(!in||discovered.owner<0||discovered.owner>1)throw std::invalid_argument("Infantry discovery owner");
+            visibilityState.heightDivisor=104;visibilityState.currentHouse13d=std::uint8_t(h13d);
+            discovered.field372=std::uint8_t(b372);discovered.current373=std::uint8_t(b373);discovered.other374=std::uint8_t(b374);discovered.queuedA4=255;discovery.loading=1;
+        }
+        for(auto& n:h)in>>n;
         const auto byte=[](int v){return v>=0&&v<=255;};const auto id=[](int v){return v>=-1&&v<=3;};
-        if(!in||op!='U'||!byte(h[0])||!byte(h[1])||!byte(h[2])||h[8]<0||h[8]>7)throw std::invalid_argument("Infantry membership header");
+        if(!in||(op!='U'&&!joined)||!byte(h[0])||!byte(h[1])||!byte(h[2])||h[8]<0||h[8]>7)throw std::invalid_argument("Infantry membership header");
+        if(joined&&(h[6]<0||h[6]>1||h[8]))throw std::invalid_argument("Infantry joined current House/mutation");
+        discovery.currentHouse=h[6];discovery.mode=h[3];visibilityState.mode=h[3];
         std::array<MapFinalizationCell,3> prepared{};MapCellAttributes fallback;
         std::array<InfantryMembershipCell,4> extra;
         for(int i=0;i<4;++i){int level=0,ramp=0,head=0,alt=0;std::uint64_t flags=0,g=0,e=0;
@@ -76,6 +91,22 @@ int main(int argc,char** argv){try{
                 if(h[8]&6){const int slot=72*512+51;map.slots[slot]=(h[8]&4)?-1:2;map.table[slot]=(h[8]&4)?nullptr:&map.cells[2].attributes.input;}
             }
         };
+        MapVisibilityWorld visibility;
+        visibility.direction3={1,1};visibility.query=[](char k,TerrainCellPoint p){event(k,int(p.x),int(p.y));};
+        visibility.borrowedCell=[&](TerrainCellPoint p){
+            auto& input=mapAttributeCell({p.x,p.y},{map.table,&map.fallback.input,{},[&](MapInputPosition q){event('W',103,0x24,4,std::uint16_t(q.x)|(std::uint32_t(std::uint16_t(q.y))<<16));}});
+            const int id=member.cellId(&input);
+            return MapVisibilityCell{{input.position.x,input.position.y},visibilityFlags[std::size_t(id)],input.flags};
+        };
+        visibility.neighbor=[&](const MapVisibilityCell& c,int d){int id=3;for(int i=0;i<3;++i)if(c.point==TerrainCellPoint{std::int16_t(51+i),72})id=i;event('n',id,d);};
+        if(joined){
+            w.services.liveVisibilityGate=[&]{return discovery.mode;};
+            w.services.liveNotificationArgument=[&]{return discovery.currentHouse;};
+            w.services.visible=[&](const Coord& p){event('V',0,p.x,p.y,p.z);return int(mapPrimaryVisibility(p,visibilityState,visibility));};
+            w.services.visibleSecondary=[&](const Coord& p){event('V',1,p.x,p.y,p.z);return int(mapSecondaryVisibility(p,visibilityState,visibility));};
+            discovery.trace=[](char k,int v){event(k,v);};discovery.store=[](int subject,int offset,std::uint32_t value){event('w',subject,offset,value);};
+            w.services.notify=[&](int actor,int arg){event('N',actor,arg);if(actor!=0)throw std::invalid_argument("Unsupported Infantry discovery actor");discoverUnit(discovered,arg,discovery);};
+        }
         w.services.recalculate=[](int cell,int arg){event('R',cell,arg);};
         member.occupationStore=[&](InfantryOccupationCell c,int off,int width,std::uint32_t v){
             for(int i=0;i<4;++i)if(&c.ground==&extra[std::size_t(i)].ground){store(100+i,off,width,v);return;}
@@ -92,6 +123,8 @@ int main(int argc,char** argv){try{
             event('S',accepted,unsigned(actors[0].ground.marked74),unsigned(actors[0].redraw),unsigned(redraw.tactical));
             for(const auto& c:extra)event(c.head,c.alternateHead,c.ground,c.elevated,c.groundHouse,c.elevatedHouse);
             for(const auto& a:actors)event(a.next);event(digest(map.floor,map.fallback.input.position));
+            if(joined){event('X',unsigned(discovered.current373),unsigned(discovered.other374),discovered.queuedA0,unsigned(discovered.queuedA4));for(int i=0;i<2;++i){const auto& house=discovery.houses.at(i);event(unsigned(house.discovered13c),unsigned(house.field5668),unsigned(house.field5669));}}
+
         }
         in>>std::ws;if(!in.eof())throw std::invalid_argument("Trailing Infantry membership fixture");std::cout<<'\n';
     }

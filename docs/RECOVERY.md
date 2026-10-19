@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Infantry membership discovery](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md) now binds
+late mode/House reads and actual6C2440 to Boot Camp's existing GI/mission owners.
+142 new joined original sequences verify Infantry Mark/map/Cell visibility and
+discovery with supplied recalculation/startup; both current profiles reuse those
+plus285 Infantry/594 Unit membership sequences. Actual gates/repetition/clones
+and SDL walking pass. This conditional GI producer does not schedule arrival/
+sight or discover Objective1 structures. Startup/presentation remain bounded.
+
+
 [Actual Infantry recalculation](INFANTRY_RECALCULATION_1006.md) now replaces
 Boot Camp's supplied callback with the existing complete Cell/LAT/resource/
 permission/passability chain on actual Cell/list/buffer owners.160 new isolated

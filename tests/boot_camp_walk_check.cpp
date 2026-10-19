@@ -28,6 +28,32 @@ struct BootCampWalkWorldInspection {
         auto& m=*w.map_;const int slot=mapAttributeBufferIndex(p,m.width,m.height,int(m.buffer4.size()/4));
         m.buffer4[slot*4]=0xfe;m.buffer4[slot*4+1]=0xfe;m.buffer10[slot*10+8]=0xfe;
     }
+    static void membershipDiscoveryCheck(BootCampWalkWorld& w,int id){
+        auto& member=w.walking_->membership();auto& services=member.world().services;
+        auto& actor=w.actors_.at(id);auto& discovered=actor.object.mission;
+        const auto prior=w.missionWorld_->state();const int house=w.missionWorld_->currentHouse();
+        if(!services.liveVisibilityGate||!services.liveNotificationArgument||services.liveVisibilityGate()!=w.missionWorld_->discoveryMode()||services.liveNotificationArgument()!=house)
+            throw std::runtime_error("Membership must borrow actual mission mode/House");
+        services.visibilityGate=-1;services.notificationArgument=-777; // Poison unused diagnostic snapshots.
+        const auto notify=services.notify;int calls=0;
+        services.notify=[&](int actor,int argument){if(actor!=id||argument!=house)throw std::runtime_error("Membership notification lost actual actor/House");++calls;notify(actor,argument);};
+        const auto setVisible=[&](bool value){
+            for(std::size_t i=0;i<w.map_->cells.size();++i){auto& c=w.visibilityWorld_->cells_.at(i);c.flags12c=(c.flags12c&~8u)|(value?0:8);auto& flags=w.map_->cells[i].attributes.input.flags;flags=(flags&~2u)|(value?0:2);}
+            w.visibilityWorld_->fallback_.flags12c=(w.visibilityWorld_->fallback_.flags12c&~8u)|(value?0:8);
+            w.map_->fallback.input.flags=(w.map_->fallback.input.flags&~2u)|(value?0:2);
+        };
+        discovered.current373=0;setVisible(false);member.mark(id,0);member.mark(id,1);
+        auto& owner=w.missionWorld_->house(discovered.owner);
+        if(calls!=1||!discovered.current373||!owner.field5668||!owner.field5669||!owner.discovered13c)
+            throw std::runtime_error("Actual membership must discover the actual GI and House");
+        member.mark(id,0);member.mark(id,1);
+        if(calls!=2||!discovered.current373)throw std::runtime_error("Repeated original notify must keep discovery idempotent");
+        discovered.current373=0;setVisible(true);member.mark(id,0);member.mark(id,1);
+        if(calls!=2||discovered.current373)throw std::runtime_error("Actual session zero and visible Cell must bypass notification despite poisoned snapshots");
+        services.notify=notify;
+        if(w.missionWorld_->state().textRequests!=prior.textRequests||w.missionWorld_->state().triggerDestroyed!=prior.triggerDestroyed)
+            throw std::runtime_error("Null-Tag Infantry discovery must not manufacture Objective1");
+    }
     static auto& radarPrepared(BootCampWalkWorld& w){return *w.prepared_;}
     static auto& radarCell(BootCampWalkWorld& w,std::size_t id){return w.map_->cells.at(id).attributes;}
     static auto& threatType(BootCampWalkWorld& w){return w.threat598_;}
@@ -1838,6 +1864,14 @@ int main(int argc,char** argv){try{
         std::cout<<"Warm full world objective messages: insertion/drawing/expiry/discard/source-destruction PASS\n";
         std::cout<<"Warm Walk/visibility/mission clones: moved/warm/fallback/queued/drained/source-destruction/bounded refusal/renderer isolation PASS\n";
 
+    }
+    {
+        const auto source=snapshot(world);auto discovery=world.clone();
+        BootCampWalkWorldInspection::membershipDiscoveryCheck(*discovery,player);
+        require(snapshot(world)==source,"Actual membership discovery clone changed source owners");
+        auto survivor=discovery->clone();discovery.reset();
+        BootCampWalkWorldInspection::membershipDiscoveryCheck(*survivor,player);
+        std::cout<<"Actual GI membership discovery: live mode/House, Cell gates, repeated notify, source isolation/destruction and no synthetic objective PASS\n";
     }
     std::string status;int acceptedRoutes=0;
     for(int d=0;d<8;++d){const auto [dx,dy]=directionOffset(d);BootCampWalkWorld trial(assets,mission,source,rules,art);

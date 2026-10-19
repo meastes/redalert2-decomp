@@ -47,8 +47,8 @@ template<class World>void cellInsert(int id,int cellId,World& w){
     };
     const bool first=(require(w.services.visible)(center())&255)!=0;
     const bool second=first?false:(require(w.services.visibleSecondary)(center())&255)!=0;
-    if((!first&&!second)||w.services.visibilityGate!=0)
-        require(w.services.notify)(id,w.services.notificationArgument);
+    if((!first&&!second)||(w.services.liveVisibilityGate?w.services.liveVisibilityGate():w.services.visibilityGate)!=0)
+        require(w.services.notify)(id,w.services.liveNotificationArgument?w.services.liveNotificationArgument():w.services.notificationArgument);
     occupation(id,true,w);
 }
 template<class World>void cellRemove(int id,int cellId,World& w){
