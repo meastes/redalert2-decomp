@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Viewport with actual transform](TACTICAL_VIEWPORT_MATRIX_1006.md) composes
+complete6A9170/591380/77F110 on the Renderer viewport using the existing affine
+kernel.688 joined original parents verify ordered stores and float32 input/output;
+both profiles reuse688 new +636 old parent/probe answers. Camera-matrix inputs
+remain supplied. Complete4E0B30 phase protocol is inspected only; frame reset,
+live sight and ordinary Objective1 remain unjoined. No runtime read expansion.
+
 [Complete viewport6A9170](TACTICAL_VIEWPORT_1006.md) now executes on the existing
 renderer camera path.636 fresh original parents with actual FTOL and supplied
 inverse probe match; both profiles reuse636 +349 unchanged Cell-redraw cases.

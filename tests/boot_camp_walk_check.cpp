@@ -1959,6 +1959,17 @@ int main(int argc,char** argv){try{
     std::string status;int acceptedRoutes=0;
     {
         const auto before=snapshot(world);auto scoped=world.clone();
+        {
+            Renderer matrixViewport(assets,1024,720,"Gold");
+            matrixViewport.camera={317,-923,1};
+            const auto& projected=matrixViewport.tacticalViewport();
+            // Joined original6A9170 -> 591380 -> FTOL with these supplied
+            // planar coefficients gives these six fields. Original matrix
+            // initialization is not established by this composition check.
+            require(projected.originX==-195&&projected.originY==-1283&&
+                    projected.cellX==-48&&projected.cellY==-39&&projected.columns==19&&projected.rows==52,
+                    "Actual renderer must compose recovered affine transform below viewport producer");
+        }
         Renderer viewport(assets,321,241,"Gold");viewport.center(scoped->actor(player).ground.position);viewport.camera.zoom=1.5;
         const auto view=viewport.cellRedrawView();const auto& state=viewport.tacticalViewport();
         require(view.viewportWidth==214&&view.viewportHeight==161&&state.columns==5&&state.rows==14&&

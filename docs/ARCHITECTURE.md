@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Viewport matrix composition](TACTICAL_VIEWPORT_MATRIX_1006.md) now reuses the
+existing affine kernel under complete6A9170 on the actual Renderer viewport.
+688 joined original parents match; matrix coefficients/startup remain supplied.
+Actual owner/SDL checks pass. Complete4E0B30 inspection identifies the0/1/map/2
+frame protocol, but the frame consumer/reset and live sight/objectives remain open.
+
 [Tactical viewport](TACTICAL_VIEWPORT_1006.md) now recovers complete6A9170 on
 the existing Renderer camera/origin path and exposes that same Cell redraw view.
 636 original parents verify actual FTOL/float32/wrapping/late dimensions; inverse

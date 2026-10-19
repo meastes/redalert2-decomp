@@ -1,5 +1,9 @@
 # Tactical viewport producer on the actual renderer camera
 
+Later production update: [matrix composition](TACTICAL_VIEWPORT_MATRIX_1006.md)
+joins the existing recovered591380 kernel. The636 parent/probe cases below
+retain their original scope and unchanged expectations.
+
 Complete base6A9170 now produces the renderer's viewport origin and the Cell
 redraw view. This removes the supplied origin arithmetic between Boot Camp's
 camera and its recovered sight/Cell redraw path, before live Day1 sight and
