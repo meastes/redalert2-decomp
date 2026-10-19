@@ -1092,3 +1092,9 @@ target_link_libraries(radar-map-pixels-vectors PRIVATE ra2_render OpenSSL::Crypt
 if(BUILD_TESTING)
   add_test(NAME radar-map-pixels-domain COMMAND radar-map-pixels-vectors --guards)
 endif()
+
+add_executable(radar-actor-pixels-vectors tests/radar_actor_pixels_vectors.cpp)
+target_link_libraries(radar-actor-pixels-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME radar-actor-pixels-domain COMMAND radar-actor-pixels-vectors --guards)
+endif()

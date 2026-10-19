@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Stock radar actor composition](RADAR_ACTORS_1006.md) now joins actual stock
+Infantry/Building type/Owner/local/alliance/C0/CC and scheme/CRT children beneath
+complete nonzero radar with shared actual map/surface owners. All2,835 fresh
+sequences and24 guarded family replays pass. Corrected terrain140 versus borrowed
+12C association before runtime adoption. Startup/coverage/production remain open;
+no public implementation/dependency/runtime executable read was added.
+
 [Shared radar terrain](RADAR_MAP_1006.md) now joins actual floor/Cell cache and
 both discovery queries beneath complete nonzero radar drawing on one canonical
 Cell/table/fallback world. All2,619 fresh sequences and15 guarded family replays

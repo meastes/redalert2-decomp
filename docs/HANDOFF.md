@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Stock actor/House/scheme children below complete nonzero radar — 2026-10-19 UTC
+
+Actual stock type80->84/Owner3C, local4F52B0/object-alliance4E5580, C0/CC,
+House RGB/timers and663D30/locale-zero781F20 now join actual floor/discovery/
+map/pixels below632000/nonzero634030. All share the actual actor/House/type/
+registry owners; binding makes no queries and restores all nine services.
+Read [RADAR_ACTORS_1006.md](RADAR_ACTORS_1006.md).
+
+Corrected the prior RadarMap field association: terrain MapCellInput.flags is140,
+not12C;12C/count13C now come from separate borrowed owners. A regression makes
+12C and140 disagree. Earlier synthetic consumed-field proofs did not establish
+production association; no runtime adopted it. Original A1 passed before the fix;
+its identities remain historical. Separate final rebuilt freshA2 is current.
+
+All2,835 sequences match, including1,446 complete refresh callers,18,356 floor
+calls,35,284 discovery calls,1,708 type calls,414 object alliances,1,672 C0,
+764 CC,368 resolvers and612 CRT comparisons. Thirty-three Python checks, eight
+focused CTests/profile and24 guarded family replays pass. Original102.710s/
+native.271s; last configs10.444/8.746s, final builds8.878/2.999s. Earlier costs
+private; task/repair wall unavailable. Initial build duplicate guard-local failure
+was fixed with local scope before originals. No output mismatch accepted. Receipt:
+`private/boot-camp-20261019/radar-actor-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next complete zero/nonzero refresh and coverage/count-writer composition on shared
+owners, then stock surface startup/production warm/scan. Existing Techno coverage
+already recovers count writers; their integration remains open. Initial actor/
+House/type/registry/template/association records, other stock classes, redraw/
+power, diplomacy/action37 and ordinary SDL Objective1 remain incomplete. Both
+games remain incomplete; goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Shared terrain floor below radar discovery/drawing — 2026-10-19 UTC
 
 Actual55A280/4706C0 and both discovery queries now share one canonical terrain

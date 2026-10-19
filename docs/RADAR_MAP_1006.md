@@ -4,9 +4,18 @@
 568140/568280 discovery queries below632000 and its nonzero634030 caller.
 Actual stock surface reads/writes/locks remain joined. The binding borrows one
 canonical `MapFloorHeightWorld` table/fallback, the actual `MapCellInput` position,
-level, ramp and flags12C, separate flags140/count13C references, and one shared
+level, ramp and flags140, separate flags12C/count13C references, and one shared
 lazy floor cache. It owns only callbacks; there is no second Cell table or
 persistent terrain/visibility mirror. It remains unwired to gameplay.
+
+The subsequent actor composition corrected an association error in this initial
+binding: `MapCellInput::flags` is Cell140, not12C (see the selected constructor
+projection in `original_map_cell_inputs.py`). Its original synthetic consumed-field
+proof passed, but that did not establish the intended production field binding.
+The current API borrows12C separately and takes140 from terrain, with a regression
+that deliberately makes them disagree. The later actor receipt records rebuilt
+old-domain replays and a fresh complete composed proof; the earlier receipt remains
+historical. No runtime adopted the incorrect association.
 
 ## Evidence boundary
 
@@ -23,7 +32,7 @@ index and the live map table count. The binding requires the complete262144-slot
 world used by discovery. Discovery separately projects signed height and word
 coordinates before combined indexing. Neither is replaced by the other's lookup.
 Both immediately update the same canonical fallback position. A pure field view
-provides independent flags140/count13C from the selected terrain owner; flags12C
+provides independent flags12C/count13C from the selected Cell owner; flags140
 comes directly from its actual terrain record. Neighbor3 uses the selected
 stored point, including a preceding fallback write, with word wrapping.
 

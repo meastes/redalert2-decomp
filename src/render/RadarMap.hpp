@@ -5,7 +5,7 @@
 #include <optional>
 namespace ra2 {
 struct RadarMapDiscoveryFields {
-    const std::uint32_t& flags140;
+    const std::uint32_t& flags12C;
     const std::int32_t& count13C;
 };
 struct RadarMapWorld {
@@ -46,7 +46,7 @@ public:
                 if(world.floor.fallbackStore)world.floor.fallbackStore(cell->position);
             }
             const auto fields=world.discoveryFields(*cell);
-            return MapVisibilityCell{{cell->position.x,cell->position.y},cell->flags,fields.flags140,fields.count13C};
+            return MapVisibilityCell{{cell->position.x,cell->position.y},fields.flags12C,cell->flags,fields.count13C};
         };
         decltype(savedFloor_) floor=[&floorState,&currentHeight,&world,beforeFloor,floorResult](RadarMapPoint& p){
             if(beforeFloor)beforeFloor(p);
