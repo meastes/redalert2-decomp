@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Viewport now composes the existing affine kernel — 2026-10-19
+
+Read [TACTICAL_VIEWPORT_MATRIX_1006.md](TACTICAL_VIEWPORT_MATRIX_1006.md).
+The actual Renderer viewport reuses existing591380/voxelTransform below complete
+6A9170; matrix coefficients/startup/camera cadence remain supplied.688 unmodified
+joined original parents compare ordered stores and float32 transform input/output;
+both profiles reuse688 new +636 unchanged parent/probe answers,1,324 hits/zero
+misses each. Actual Renderer six-field/camera/GI Cell queue checks, normal/
+sanitizer owners,203/202 CTests, eight Python tests, test.command and SDL256ticks
+pass. Both horizontal captures inspected. Evidence/costs/limits:
+`private/viewport-matrix-receipt-a1.json`.
+
+Complete caller4E0B30 inspection now pins phases0 ->1 -> map virtual40 ->2,
+late surface/Tactical loads, byte-only writes to forwarded stack words, UI/message
+children and surface restoration. One vtable association is pinned. This is
+inspection only; frame6A45A0 and entered children still need complete execution/
+recovery before runtime queue clearing. Do not use phase3 or an isolated reset
+tail as the ordinary frame protocol. No new runtime executable reads/workers/
+Windows/system action. Live sight/arrival/Objective1 remain off. Both games
+incomplete; full goal active. Only Apple Silicon macOS tested.
+
 ## Actual camera viewport producer — 2026-10-19
 
 Read [TACTICAL_VIEWPORT_1006.md](TACTICAL_VIEWPORT_1006.md). Complete6A9170

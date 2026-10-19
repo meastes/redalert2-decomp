@@ -7,6 +7,7 @@
 #include "render/RampGeometry.hpp"
 #include "render/VoxelRampShadow.hpp"
 #include "render/UnitBaseDepth.hpp"
+#include "render/TacticalViewportMatrix.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -87,12 +88,11 @@ PixelPoint Renderer::viewportOrigin() const {
     const int x=int(std::lround(camera.x)),y=int(std::lround(camera.y));
     if(tacticalWidth_!=w||tacticalHeight_!=h||tacticalViewport_.centerX!=x||tacticalViewport_.centerY!=y){
         tacticalViewport_.centerX=x;tacticalViewport_.centerY=y;
-        // Supplied planar inverse, retained as a named boundary. Original
-        // matrix construction/591380 is not recovered by the viewport parent.
-        updateTacticalViewport(tacticalViewport_,w,h,[](TacticalViewportVector p){
-            return TacticalViewportVector{float((double(p.x)/60.+double(p.y)/30.)*256.),
-                float((double(p.y)/30.-double(p.x)/60.)*256.),p.z};
-        });
+        // Supplied planar inverse coefficients. Transform591380 reuses the
+        // recovered point kernel; original matrix initialization remains open.
+        const Matrix inverse={256.f/60.f,256.f/30.f,0,0,
+            -256.f/60.f,256.f/30.f,0,0,0,0,1,0};
+        updateTacticalViewportMatrix(tacticalViewport_,w,h,inverse);
         tacticalWidth_=w;tacticalHeight_=h;
     }
     return {tacticalViewport_.originX,tacticalViewport_.originY};
