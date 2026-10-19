@@ -21,7 +21,7 @@ std::array<TerrainDrawInputs,2> staticTerrainDrawInputs(int frames,int height,st
     if(frames!=2||height<-65536||height>65536)throw std::invalid_argument("Only healthy static two-frame terrain is recovered");
     return {{{0,0x4e00,-height-12,2,light},{frames/2,0x4e01,-height-3,0,1000}}};
 }
-BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,PixelPoint at,PixelRect clip,
+BlitStats blitOrdinarySpriteFrame(const ShpImage& image,const TerrainDrawInputs& input,PixelPoint at,PixelRect clip,
                        const std::vector<Palette16>& palettes,int width,int height,
                        std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,
                        const std::vector<std::uint16_t>& alpha) {
@@ -29,8 +29,9 @@ BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,
         throw std::invalid_argument("Invalid terrain blit planes");
     for(int v:{at.x,at.y,clip.x,clip.y,clip.width,clip.height,input.zAdjust})
         if(std::abs(std::int64_t(v))>1048576)throw std::invalid_argument("Terrain blit outside bounded profile");
-    const bool shadow=input.flags==0x4e01&&input.gradient==0;
-    if(!shadow&&(input.flags!=0x4e00||input.gradient!=2))throw std::invalid_argument("Unsupported terrain blitter");
+    const bool shadow=(input.flags==0x4e01||input.flags==0x6e01)&&input.gradient==0;
+    const bool body=(input.flags==0x4e00||input.flags==0x6e00)&&(input.gradient==0||input.gradient==2);
+    if(!shadow&&!body)throw std::invalid_argument("Unsupported ordinary sprite blitter");
     const auto& f=image.frames.at(std::size_t(input.frame));
     if(f.format!=1&&f.format!=3)throw std::invalid_argument("Unsupported terrain frame format");
     if(image.width<1||image.height<1||image.width>4096||image.height>4096||f.x<0||f.y<0||f.width<0||f.height<0||
@@ -49,9 +50,9 @@ BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,
     // RLE drawing uses the original crop and advances through clipped top rows.
     const int remaining=f.format==1?bottom-top:f.height-(top-at.y);
     const int base=int(std::uint16_t(f.format==1?32768-remaining-top+1:32768-f.height-at.y+1))+input.zAdjust;
-    int candidate=shadow?int(std::uint16_t(32768-top))+input.zAdjust:(base/3)*3-remaining/3;
+    int candidate=input.gradient==0?int(std::uint16_t(32768-top))+input.zAdjust:(base/3)*3-remaining/3;
     int remainder=3-remaining%3;
-    if(!shadow&&remainder==3){remainder=0;++candidate;}
+    if(input.gradient==2&&remainder==3){remainder=0;++candidate;}
     for(int y=top;y<bottom;++y) {
         for(int x=left;x<right;++x) {
             const auto src=std::size_t(y-at.y)*f.width+x-at.x,dest=std::size_t(y)*width+x;
@@ -62,9 +63,18 @@ BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,
                 depth[dest]=std::uint16_t(candidate);++stats.visible;
             } else ++stats.rejected;
         }
-        if(shadow)--candidate;
+        if(input.gradient==0)--candidate;
         else if(++remainder>=3){++candidate;remainder-=3;}
     }
     return stats;
 }
+BlitStats blitTerrainFrame(const ShpImage& image,const TerrainDrawInputs& input,PixelPoint at,PixelRect clip,
+                       const std::vector<Palette16>& palettes,int width,int height,
+                       std::vector<std::uint16_t>& colors,std::vector<std::uint16_t>& depth,
+                       const std::vector<std::uint16_t>& alpha) {
+    if(!((input.flags==0x4e00&&input.gradient==2)||(input.flags==0x4e01&&input.gradient==0)))
+        throw std::invalid_argument("Unsupported terrain blitter");
+    return blitOrdinarySpriteFrame(image,input,at,clip,palettes,width,height,colors,depth,alpha);
+}
+
 }
