@@ -11,12 +11,15 @@
 #include <type_traits>
 #include <iostream>
 #include <sstream>
+#include <fstream>
+#include <algorithm>
 namespace ra2 {
 // Observe existing backing/value state without invoking a map/floor service.
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
     static auto& threatType(BootCampWalkWorld& w){return w.threat598_;}
+    static auto& positionMutable(BootCampWalkWorld& w,int id){return w.positions_.at(id);}
     static auto movementHouse(const BootCampWalkWorld& w,int id){return w.walking_->admission_.gates.houses.at(id);}
     static bool movementAllied(BootCampWalkWorld& w,int house,int actor){return movement_gate_policy::movementGateAllied(house,actor,w.walking_->admission_.gates);}
     static void checkWalkHouseAliases(const BootCampWalkWorld& w){
@@ -73,6 +76,13 @@ struct BootCampWalkWorldInspection {
         const auto& visibility=*w.visibilityWorld_;
         value(visibility.revealByHeight_);value(visibility.allyReveal_);
         for(const auto& [id,h]:w.missionWorld_->houses()){value(id);value(&h);value(h);}
+        for(const auto& [id,h]:w.missionWorld_->houses()){
+            const auto& state=w.missionWorld_->houseThreat(id);
+            value(&state);value(state.grid.data());result.append(reinterpret_cast<const char*>(state.grid.data()),sizeof(state.grid));
+            value(state.enemy54F0);value(state.count5504);value(state.scores.data());value(state.scores.capacity());
+            for(const auto& entry:state.scores){value(entry.house);value(entry.value);}
+            value(state.slots.data());value(state.slots.size());
+        }
         value(visibility.waypointRules_);value(visibility.waypointHeightScale_);
         value(visibility.scenario_.data());value(visibility.scenario_.capacity());for(auto byte:visibility.scenario_)value(byte);
         for(const auto& [id,defined]:visibility.suppliedWaypoints_){value(id);value(defined);}
@@ -346,7 +356,14 @@ template<class F>void refused(F action,const char* diagnostic){
 }
 }
 int main(int argc,char** argv){try{
-    if(argc!=2)throw std::invalid_argument("Supply owned data directory");
+    if(argc!=2&&argc!=3)throw std::invalid_argument("Supply owned data directory and optional private threat tables");
+    std::array<std::int32_t,18> threatTables{}; // Authored zero-offset/shift ownership fixture by default.
+    if(argc==3){
+        std::ifstream in(argv[2]);std::string sourceHash,extra;in>>sourceHash;
+        if(sourceHash!=PatchedEngineSha)throw std::invalid_argument("Private threat table source differs");
+        for(auto& v:threatTables)if(!(in>>v))throw std::invalid_argument("Missing private threat stencil");
+        if(in>>extra)throw std::invalid_argument("Trailing private threat stencil data");
+    }
     GameAssets assets(argv[1],"trn01t.map");prepareStaticScenery(assets);const auto mapText=assets.store.require(assets.mapName).text();
     const Ini source(mapText),rules(assets.store.require("rules.ini").text()),art(assets.store.require("art.ini").text());
     const auto data=readMapRuntimeData(readFile(preparedDataPath(assets.engineDataSource,"map-runtime-data.bin")));
@@ -406,6 +423,58 @@ int main(int argc,char** argv){try{
         sourceWorld.reset();require(cloned->composeActorThreat(infantry[0],multiplier)==19&&cloned->composeActorThreat(building,multiplier)==-7,
             "Threat bindings must survive source destruction");
         std::cout<<"Owned actor threat: shared GI type, actual Building564/type, wrap, clone/source destruction PASS\n";
+    }
+
+    {
+        auto live=std::make_unique<BootCampWalkWorld>(assets,mission,source,rules,art);
+        const int self=live->missionWorld().currentHouse();int other=-1;
+        for(const auto& [id,h]:live->missionWorld().houses())if(id!=self){other=id;break;}
+        require(other>=0,"Grid checks need distinct actual House owners");
+        const int gi=live->actors().begin()->first,building=1019675;
+        for(const auto& [id,a]:live->actors())BootCampWalkWorldInspection::actorMutable(*live,id).flag76=1;
+        for(int id:{1019675,1019676})live->missionWorld().structureSight(id).fields.flag76=1;
+        auto& a=BootCampWalkWorldInspection::actorMutable(*live,gi);a.flag76=0;a.onMap7d=1;a.object.mission.owner=other;
+        auto& point=BootCampWalkWorldInspection::positionMutable(*live,gi);point.footprintX454=128;point.footprintY456=128;
+        BootCampWalkWorldInspection::threatType(*live)=19;
+        auto& house=live->missionWorld().house(self);house.human134=0;house.control135=0;house.indexAlliance.allianceMask=0;
+        auto& state=live->missionWorld().houseThreat(self);const auto unrelated=live->missionWorld().houseThreat(other).grid;
+        std::int32_t rule=2;const TerrainCellPoint invalid{-32768,-32768};
+        const auto rebuild=[&](BootCampWalkWorld& w){w.composeHouseThreatGrid(self,threatTables,rule,invalid);};
+        const auto positive=[](const auto& grid){return std::any_of(grid.begin(),grid.end(),[](auto n){return n>0;});};
+        rebuild(*live);const auto stored=state.grid;
+        require(positive(stored)&&live->missionWorld().houseThreat(other).grid==unrelated,"Grid must write only the selected actual House");
+        a.ground.position.x+=256;rebuild(*live);require(state.grid==stored,"GI grid must use actual454, not copied current coordinates");
+        point.footprintX454+=16;rebuild(*live);require(state.grid!=stored,"Grid must borrow live stored Cell words");
+        a.object.mission.owner=self;rebuild(*live);require(!positive(state.grid),"Late exact Owner identity must exclude GI");
+        a.object.mission.owner=other;house.human134=1;house.indexAlliance.allianceMask=1u<<unsigned(live->missionWorld().house(other).indexAlliance.countryIndex);
+        rebuild(*live);require(!positive(state.grid),"Grid filter must borrow the shared House mask");
+        house.indexAlliance.allianceMask=0;rebuild(*live);require(positive(state.grid),"Changed shared alliance mask must reach the grid");
+        a.flag76=1;auto structure=live->missionWorld().structureSight(building);structure.fields.flag76=0;structure.fields.onMap7d=1;structure.fields.field564=11;
+        structure.discovery.owner=self;rebuild(*live);require(positive(state.grid),"Building map branch must bypass exact Owner exclusion");
+        const auto buildingGrid=state.grid;structure.position.z+=12345;rebuild(*live);require(state.grid==buildingGrid,"Building Cell lookup must ignore forwarded Z");
+        structure.fields.onMap7d=0;rebuild(*live);require(!positive(state.grid),"Grid must borrow actual Building7D");
+        structure.fields.onMap7d=1;rule=-1;rebuild(*live);require(!positive(state.grid),"Negative wrapped Building threat must not enter map branch");
+        rule=2;rebuild(*live);
+        state.enemy54F0=37;state.count5504=1;state.scores={{&live->missionWorld().house(other).indexAlliance,17},{nullptr,-3},{&house.indexAlliance,99}};state.slots=state.scores;
+        auto& mutableMap=const_cast<MutableUnitMap&>(live->map());mutableMap.fallback.input.position={7,8};
+        const auto before=snapshot(*live);auto cloned=live->clone();
+        require(snapshot(*live)==before&&cloned->missionWorld().houseThreat(self).grid==state.grid&&cloned->missionWorld().houseThreat(self).grid.data()!=state.grid.data(),"Warm grid clone must preserve values with independent backing");
+        auto& clonedState=cloned->missionWorld().houseThreat(self);
+        require(clonedState.enemy54F0==37&&clonedState.count5504==1&&clonedState.scores.size()==3&&clonedState.scores[0].house==&cloned->missionWorld().house(other).indexAlliance&&clonedState.scores[1].house==nullptr&&clonedState.scores[2].house==&cloned->missionWorld().house(self).indexAlliance&&clonedState.scores[2].value==99,"Clone must remap every score identity and retain uncounted tails");
+        cloned->missionWorld().structureResident(building).position88={-256,-256,321};
+        const auto floorBefore=std::string(reinterpret_cast<const char*>(&cloned->map().floor),sizeof(MapFloorHeightState));
+        rebuild(*cloned);
+        require(snapshot(*live)==before&&cloned->map().fallback.input.position==MapInputPosition{-1,-1}&&positive(clonedState.grid),"Discarded grid rebuild must use only clone map/fallback/House owners");
+        require(std::string(reinterpret_cast<const char*>(&cloned->map().floor),sizeof(MapFloorHeightState))==floorBefore,"Coordinate grid lookup must not warm a floor cache");
+        const auto invalidBefore=snapshot(*cloned);bool caught=false;
+        try{cloned->composeHouseThreatGrid(-999,threatTables,rule,invalid);}catch(const std::exception&){caught=true;}
+        require(caught&&snapshot(*cloned)==invalidBefore,"Foreign House must refuse before clearing or querying");
+        const auto pointer=clonedState.scores[0].house;int foreign=0;clonedState.scores[0].house=&foreign;
+        const auto foreignBefore=snapshot(*cloned);caught=false;try{auto refusedClone=cloned->clone();}catch(const std::invalid_argument&){caught=true;}
+        require(caught&&snapshot(*cloned)==foreignBefore,"Foreign score identity must refuse clone without source changes");
+        clonedState.scores[0].house=pointer;live.reset();rebuild(*cloned);
+        require(positive(clonedState.grid)&&clonedState.scores[0].house==&cloned->missionWorld().house(other).indexAlliance,"Grid and score owners must survive source destruction");
+        std::cout<<"Owned House grid: live actor/House/map fields, score tails, warm isolation/source destruction PASS ("<<(argc==3?"private original stencil":"authored ownership stencil")<<")\n";
     }
 
     {
