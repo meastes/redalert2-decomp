@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Device copy](DEVICE_SURFACE_COPY_1006.md) now joins complete4AAF80/software-source
+4AAFD0 to the shared copy/clip/blitter kernels with actual device locks and binds
+first RadarStorage.copy8 to its terrain source.390 original sequences and rebuilt
+normal/sanitizer replays match; actual Day1 full-buffer copy/isolation passes.
+Hardware sources refuse; finish632700 and production scheduling remain open.
+
 [Device surface pixels](DEVICE_SURFACE_PIXELS_1006.md) now compose recovered
 Lock/Unlock/getters with the single inherited pixel kernels on RadarStorage's
 existing first backing.477 direct/335 inherited sequences and both-profile replays

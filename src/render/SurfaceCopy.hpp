@@ -14,6 +14,12 @@ struct CopySurface {
     PixelLockTrace locks;
     // Optional actual stock getter binding, including caller diagnostic probes.
     std::function<std::int32_t()> width7C;
+    // Explicit alternate virtuals for the actual device-surface receiver.
+    // Empty callbacks retain the original software-surface chain.
+    std::function<std::int32_t()> bytes70;
+    std::function<std::uint32_t()> pitch74;
+    std::function<std::optional<std::uint32_t>(std::int32_t,std::int32_t)> lock5C;
+    std::function<void()> unlock60;
 };
 inline void copyObserve(CopySurface& s,char kind,std::int32_t x=0,std::int32_t y=0){
     if(s.observe)s.observe(kind,x,y);
@@ -21,15 +27,15 @@ inline void copyObserve(CopySurface& s,char kind,std::int32_t x=0,std::int32_t y
 inline RefreshRect copySurfaceRect(CopySurface& s){
     copyObserve(s,'R');RefreshRect r;refreshSurfaceRect(s.geometry,r);return r;
 }
-inline std::int32_t copySurfaceBpp(CopySurface& s){copyObserve(s,'B');return s.pixels.bytes10;}
+inline std::int32_t copySurfaceBpp(CopySurface& s){copyObserve(s,'B');return s.bytes70?s.bytes70():s.pixels.bytes10;}
 inline std::uint32_t copySurfacePitch(CopySurface& s){
-    copyObserve(s,'P');return surfacePixelPitch(s.pixels,[&]{copyObserve(s,'W');return s.width7C?s.width7C():refreshSurfaceWidth(s.geometry);});
+    copyObserve(s,'P');if(s.pitch74)return s.pitch74();return surfacePixelPitch(s.pixels,[&]{copyObserve(s,'W');return s.width7C?s.width7C():refreshSurfaceWidth(s.geometry);});
 }
 inline std::optional<std::uint32_t> copySurfaceLock(CopySurface& s,std::int32_t x,std::int32_t y){
-    copyObserve(s,'K',x,y);
+    copyObserve(s,'K',x,y);if(s.lock5C)return s.lock5C(x,y);
     return lockSurfacePixels(s.pixels,x,y,{},s.locks,[&]{return copySurfaceBpp(s);},[&]{return copySurfacePitch(s);});
 }
-inline void copySurfaceUnlock(CopySurface& s){copyObserve(s,'U');unlockSurfacePixels(s.pixels,s.locks);}
+inline void copySurfaceUnlock(CopySurface& s){copyObserve(s,'U');if(s.unlock60)s.unlock60();else unlockSurfacePixels(s.pixels,s.locks);}
 inline void validateCopySurface(const CopySurface& s){
     if(&s.geometry.width!=&s.pixels.width4)throw std::invalid_argument("Copy surface width association");
     if(!s.pixels.storage.empty()&&!s.pixels.words.empty())throw std::invalid_argument("Ambiguous copy backing");

@@ -1141,6 +1141,12 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
   target_compile_options(radar-storage-vectors PRIVATE -ffp-contract=off -frounding-math)
 endif()
 
+add_executable(device-surface-copy-vectors tests/device_surface_copy_vectors.cpp)
+target_include_directories(device-surface-copy-vectors PRIVATE src)
+if(BUILD_TESTING)
+  add_test(NAME device-surface-copy-domain COMMAND device-surface-copy-vectors --guards)
+endif()
+
 add_executable(device-surface-pixels-vectors tests/device_surface_pixels_vectors.cpp)
 target_include_directories(device-surface-pixels-vectors PRIVATE src)
 if(BUILD_TESTING)

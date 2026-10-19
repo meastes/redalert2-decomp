@@ -5,6 +5,7 @@
 #include "render/SurfaceStartup.hpp"
 #include "render/SurfacePixel.hpp"
 #include "render/DeviceSurfacePixels.hpp"
+#include "render/DeviceSurfaceCopy.hpp"
 #include <initializer_list>
 #include <memory>
 #include <utility>
@@ -15,7 +16,7 @@ namespace ra2 {
 // is a device-surface adapter, the second the ordinary software surface. Device
 // allocation/description/clear/destruction are platform policy, not recovered
 // DirectDraw behavior. Device pixels use recovered device locks, not BSurface
-// locks. Device copy remains unbound.
+// locks. Copies from the owned software terrain use the recovered fallback.
 class RadarStorage {
 public:
     using Trace=std::function<void(char,std::initializer_list<std::int64_t>)>;
@@ -87,6 +88,21 @@ private:
         p.unlock=[this]{(void)unlockDeviceSurfacePixels(firstView(),firstBackend());};
         return p;
     }
+    bool copyFromTerrain(const RefreshRect& destination,const RefreshRect& source,
+            std::uint32_t first,std::uint32_t second){
+        auto device=firstView();auto software=secondView();auto& s=*firstOwner_;
+        // C++ permits access through the corresponding signed integer type.
+        // Borrow the actual format bits; no mirrored BSurface format is used.
+        const auto& signedBytes=reinterpret_cast<const std::int32_t&>(s.deviceBytes);
+        CopySurface dest{s.geometry,{s.geometry.width,s.lock,signedBytes,s.offset,s.pixels,{},true},{},{},{},{}};
+        dest.bytes70=[this]{return std::bit_cast<std::int32_t>(firstOwner_->deviceBytes);};
+        dest.pitch74=[this]{return firstOwner_->description[4];};
+        dest.lock5C=[this](auto x,auto y){return firstPixels().lock(x,y);};
+        dest.unlock60=[this]{firstPixels().unlock();};
+        CopySurface origin{secondOwner_->geometry,software,{},{},{},{}};
+        DeviceSurfaceCopyServices services{firstBackend(),[](CopySurface&){return std::uint8_t(0);}};
+        return copyDeviceSurface(dest,device,destination,origin,source,first,second,services);
+    }
 public:
     explicit RadarStorage(std::array<std::int32_t,6> shifts,Trace trace={})
         :shifts_(shifts),trace_(std::move(trace)){
@@ -95,6 +111,12 @@ public:
         firstTable_.width7C=secondTable_.width7C=width;
         firstTable_.height80=secondTable_.height80=height;
         firstTable_.rect78=secondTable_.rect78=refreshSurfaceRect;
+        firstTable_.copy8=[this](RefreshSurface& d,RefreshRect* dr,RefreshSurface* source,
+                RefreshRect* sr,std::uint32_t first,std::uint32_t second){
+            if(&d!=first_||source!=second_||!dr||!sr)
+                throw std::invalid_argument("Native radar device copy owner");
+            (void)copyFromTerrain(*dr,*sr,first,second);
+        };
     }
     RadarStorage(const RadarStorage&)=delete;
     RadarStorage& operator=(const RadarStorage&)=delete;

@@ -1,5 +1,10 @@
 # Joined radar startup and native storage
 
+Update: [software-source device copying](DEVICE_SURFACE_COPY_1006.md) now binds
+first RadarStorage.copy8 to the actual terrain owner using recovered device locks.
+Earlier copy-unbound statements below retain their historical scope.632700 and
+production scheduling remain open.
+
 Update: [device locks and inherited pixels](DEVICE_SURFACE_PIXELS_1006.md) now
 bind the actual first owner through explicit display read/write entry points.
 Earlier lock-unbound statements below describe the startup checkpoint's scope.
