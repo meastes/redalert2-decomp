@@ -101,6 +101,10 @@ class Renderer {
     int renderWidth_=0,renderHeight_=0;
     std::int32_t frameDepthLock_=0; // Supplied stock surface lock owner for the existing depth plane.
     std::int32_t terrainColorLock_=0,terrainAlphaLock_=0,terrainDepthReferences_=1;
+    std::uint32_t frameDepthOffset_=0,frameAlphaOffset_=0;
+    std::int32_t frameDepthBase_=32768,frameAlphaBase_=32768;
+    void modifyFramePlane(bool alpha,bool clear,PixelPoint delta,
+        const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>&);
     PixelPoint viewportOrigin() const;
 public:
     CellRedrawView cellRedrawView()const;
@@ -123,6 +127,14 @@ public:
         const std::function<bool()>& terrainPresent,
         const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
     void refreshFrameDepth(PixelRect,const FillStoreTrace& stores={});
+    // Explicit stationary-full and scrolling children of6A45A0; no dispatcher,
+    // surface swap, queue clearing or runtime camera-scroll scheduling.
+    void clearFramePlanes(const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores={});
+    void scrollFramePlanes(PixelPoint delta,const std::function<void(bool,std::uint32_t,unsigned,std::uint32_t)>& stores={});
+    std::uint32_t frameDepthOffset()const{return frameDepthOffset_;}
+    std::uint32_t frameAlphaOffset()const{return frameAlphaOffset_;}
+    std::int32_t frameDepthBase()const{return frameDepthBase_;}
+    std::int32_t frameAlphaBase()const{return frameAlphaBase_;}
     // Explicit4754B0 fixed depth-only profile on the existing raster/Cell light
     // owners. First template/converter/retained cache association supplied.
     void refreshCellTerrainDepth(int identity,TerrainCellPoint,std::int8_t level,

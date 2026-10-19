@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/FRAME_PLANES_1006.md`. Complete775D60/410C50 scrolling and
+  776160/411050 clearing use one kernel over actual Renderer planes/locks.
+  1,804 original roots compare26,215 pixel and6,869 offset/base stores. Preserve
+  signed division, single wraps, dimension-equality entry, fallback retaining
+  offset, masked colors, base wrapping and unprefixed one-word omissions. Shared
+  fill/span kernels retain prior proofs. Explicit refresh/Cell depth borrow the
+  same persistent offsets. Other nonzero-state draw consumers and complete
+  entered6A45A0 remain open. No production camera/frame/sight/arrival/Objective1
+  schedule, surface swap or queue reset; startup/allocation remain supplied.
+
+
 - Read `docs/FRAME_TERRAIN_DEPTH_1006.md`. The entered4754B0/52C230 profile
   clears depth diamonds, not terrain colors.317 original roots compare82,870
   ordered stores with actual stock plane/cache children. Actual queued GI Cells

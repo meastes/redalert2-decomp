@@ -1,5 +1,11 @@
 # Queued Cell terrain depth pass
 
+The explicit [plane clear/scroll seam](FRAME_PLANES_1006.md) now owns persistent
+Renderer depth/alpha offsets and bases; this consumer borrows those fields.
+The original answers below retain their recorded field/input provenance; the
+former actual-owner association started at zero scroll. Production frame
+scheduling and other nonzero-scroll consumers remain open.
+
 This entered frame child clears a clipped terrain diamond on the existing
 Renderer depth plane. It is a dependency of phase1 region preparation before
 Building draws, needed to present Boot Camp structures under the original frame

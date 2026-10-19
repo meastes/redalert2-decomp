@@ -18,6 +18,29 @@ struct FrameDepthServices {
     std::function<void()> unlock60;
 };
 using FrameDepthReadTrace=std::function<void(int,std::uint32_t)>;
+// Shared original bit1 prefix/pairs/conditional-tail span. Unprefixed one-word
+// spans write nothing. Color truncation is retained for the scrolling caller.
+inline void fillFrameDepthSpan(SurfacePixelBacking plane,std::uint32_t at,std::uint32_t count,
+        std::uint32_t color,const FillStoreTrace& stores={}){
+    if(!plane.storage.empty()&&!plane.words.empty())throw std::invalid_argument("Ambiguous frame span backing");
+    const auto store=[&](std::uint32_t at,unsigned n){
+        const auto size=plane.words.empty()?std::uint64_t(plane.storage.size()):std::uint64_t(plane.words.size())*2;
+        if(std::uint64_t(at)+n>size)throw std::invalid_argument("Frame depth store exceeds backing");
+        for(unsigned i=0;i<n;++i){const auto k=at+i;
+            if(plane.words.empty())plane.storage[k]=std::uint8_t(color>>(8*(i&1)));
+            else {const auto shift=8*(k&1);auto& word=plane.words[k/2];word=std::uint16_t((word&~(255u<<shift))|(std::uint32_t(std::uint8_t(color>>(8*(i&1))))<<shift));}
+        }
+        if(stores)stores(at,n,n==4?((color&65535u)*0x10001u):(color&65535u));
+    };
+
+    if(count>1048576)throw std::invalid_argument("Frame depth span exceeds execution bound");
+    if((at&2)&&count){store(at,2);at+=2;--count;}
+    const auto pairs=count/2;
+    for(std::uint32_t i=0;i<pairs;++i){store(at,4);at+=4;}
+    // Original initializes the tail pointer to null and only sets it after
+    // rep-stosd. An unprefixed one-word span therefore writes nothing.
+    if((count&1)&&pairs)store(at,2);
+}
 // Complete7761C0, including its late block after the first return. Offsets are
 // relative to one nonnull backing allocation; null/fault compatibility refuses.
 // Traces are observational. No clipping, queue clearing or frame scheduling.
@@ -36,24 +59,7 @@ inline void refreshFrameDepth(FrameDepthView v,PixelRect r,const FrameDepthServi
     if(r.width<0||r.width>1048576||r.height>1048576||std::uint64_t(r.width)*std::uint32_t(r.height)>67108864)
         throw std::invalid_argument("Frame depth extent exceeds execution bound");
     if(!v.plane.storage.empty()&&!v.plane.words.empty())throw std::invalid_argument("Ambiguous frame depth backing");
-    const auto store=[&](std::uint32_t at,unsigned n){
-        const auto size=v.plane.words.empty()?std::uint64_t(v.plane.storage.size()):std::uint64_t(v.plane.words.size())*2;
-        if(std::uint64_t(at)+n>size)throw std::invalid_argument("Frame depth store exceeds backing");
-        for(unsigned i=0;i<n;++i){const auto k=at+i;
-            if(v.plane.words.empty())v.plane.storage[k]=255;
-            else v.plane.words[k/2]|=std::uint16_t(255u<<(8*(k&1)));
-        }
-        if(stores)stores(at,n,n==4?UINT32_MAX:65535u);
-    };
-    const auto span=[&](std::uint32_t at,std::uint32_t count){
-        if(count>1048576)throw std::invalid_argument("Frame depth span exceeds execution bound");
-        if((at&2)&&count){store(at,2);at+=2;--count;}
-        const auto pairs=count/2;
-        for(std::uint32_t i=0;i<pairs;++i){store(at,4);at+=4;}
-        // Original initializes the tail pointer to null and only sets it after
-        // rep-stosd. An unprefixed one-word span therefore writes nothing.
-        if((count&1)&&pairs)store(at,2);
-    };
+    const auto span=[&](std::uint32_t at,std::uint32_t count){fillFrameDepthSpan(v.plane,at,count,65535,stores);};
     for(int row=0;row<r.height;++row){
         if(p+std::uint32_t(r.width)*2>=end){
             const auto first=(end-p)>>1;

@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## Existing depth/alpha clear and scroll — 2026-10-19
+
+Read [FRAME_PLANES_1006.md](FRAME_PLANES_1006.md). Complete775D60/410C50 and
+776160/411050 now borrow the Renderer’s existing depth/alpha planes and locks.
+1,804 complete original roots compare26,215 ordered pixel stores and6,869
+offset/base stores with actual stock fill children. Preserve single wraps,
+signed division, short-span omissions, low-word colors and oversized-scroll
+offset retention. Shared fill/span kernels also retain their previous proofs.
+Actual queued-GI integration scrolls/clears these planes, preserves scroll state
+through full clear and uses it in subsequent depth refresh. No production frame/
+sight/arrival/Objective1 schedule, surface swap or queue reset is enabled.
+Startup associations remain supplied; other draw children do not yet all consume
+nonzero offset/base state. This is not camera or objective acceptance.
+
+Normal/sanitizer each reuse7,453 original answers/zero misses plus424 historical
+composition answers, always current native.220/219 CTests,31 Python guards, both
+actual owners and SDL256ticks pass; horizontal GI hashes remain unchanged.
+Generation1.866s; builds83.398/80.598s; owners10.699/84.709s; SDL7.430s;
+plane replay1.558/.847s. Concurrent costs nonadditive; initial focused build,
+manual inspection/repair and total wall time unmeasured. No failed original
+generation in this milestone. Receipt:`private/frame-plane-receipt-a1.json`.
+Local verification is not independent acceptance; exact commands are in the note.
+
+Next complete remaining entered6A45A0 children and actual0/1/map-callback/2
+composition on these same owners, including nonzero-state drawing consumers,
+before frame/reset wiring. Genuine sight/arrival and lesson effects remain
+separate gates to the first Boot Camp objective. Try existing GI walking with
+`./run.command --boot-camp-walk`; relaunch to use the rebuilt app.
+Only Apple Silicon macOS tested; both games incomplete; goal remains active.
+No workers/runtime-read expansion or Windows/transfer/download/system/Xcode/DRM
+change, public code/dependency or proprietary shipment.
+
 ## Queued Cell terrain depth — 2026-10-19
 
 Read [FRAME_TERRAIN_DEPTH_1006.md](FRAME_TERRAIN_DEPTH_1006.md).
