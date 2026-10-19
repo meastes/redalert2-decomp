@@ -11,7 +11,11 @@ struct RadarRefreshProbes {
     decltype(RadarSurfacePixelWorld::readResult) read;
     decltype(SurfaceMarkPixelServices::enter) mark;
 };
-// Both634030 branches borrow one set of software surfaces and stock actor/
+struct RadarRefreshSurfacePolicy {
+    // Pure table metadata; retain an already installed recovered device copy8.
+    std::function<bool(const RefreshSurfaceVirtuals*)> retainCopy;
+};
+// Both634030 branches borrow one set of surfaces and stock actor/
 // scheme services. Initial associations and geometry remain supplied. Callers
 // install RadarActorsBinding on radar with this same actor world before entry.
 class RadarRefreshBinding {
@@ -37,7 +41,7 @@ public:
     RadarRefreshBinding(SurfaceRefreshServices& refresh,SurfaceMarkServices& marks,
             RadarPixelServices& radar,const RadarPixelActorWorld& actors,
             std::span<RefreshSurfaceVirtuals* const> tables,const SurfaceCopyServices& surfaces,
-            const RadarRefreshProbes& probes={}):refresh_(refresh),radar_(radar),marks_(marks){
+            const RadarRefreshProbes& probes={},const RadarRefreshSurfacePolicy& policy={}):refresh_(refresh),radar_(radar),marks_(marks){
         if(&refresh.first1218!=&radar.first1218||&refresh.second121C!=&radar.second121C||
            &refresh.modeB263D8!=&radar.modeB263D8||&marks.first1218!=&radar.first1218||
            &marks.buckets1254!=&radar.buckets1254||
@@ -48,6 +52,12 @@ public:
             if(!tables[i])throw std::invalid_argument("Null shared radar table");
             for(unsigned j=0;j<i;++j)if(tables[i]==tables[j])throw std::invalid_argument("Duplicate shared radar table");
         }
+        std::vector<bool> retain;
+        for(const auto* table:tables){
+            const bool keep=policy.retainCopy&&policy.retainCopy(table);
+            if(keep&&!table->copy8)throw std::invalid_argument("Missing retained radar copy8");
+            retain.push_back(keep);
+        }
         // Prepare all replacements before installation. Forward to the live
         // stock actor bindings; never retain a copied actor/color service state.
         decltype(pixel_) pixel=[&radar](auto& point){refreshRadarPixel(point,radar);};
@@ -57,12 +67,13 @@ public:
         decltype(resolve_) resolve=[&radar](auto category){if(!radar.resolve663D30)throw std::invalid_argument("Missing radar resolver");return radar.resolve663D30(category);};
         world_.stockTables={tables.data(),tables.size()};
         world_.view=[&surfaces](auto& surface){return surfaceOwner(surfaces,surface).pixels;};
+        world_.access=[&surfaces](auto& surface){return copySurfacePixelAccess(surfaceOwner(surfaces,surface));};
         world_.before=probes.pixel;world_.readResult=probes.read;
         world_.store=[&surfaces](auto& surface,auto at,auto n,auto value){auto& s=surfaceOwner(surfaces,surface);if(s.stores)s.stores(at,n,value);};
         world_.locks=[&surfaces](auto& surface,auto depth){auto& s=surfaceOwner(surfaces,surface);if(s.locks)s.locks(depth);};
         pixels_.emplace(radar,world_);
-        zero_.emplace(*tables[0],refresh,marks,surfaces,probes.mark);
-        for(unsigned i=1;i<tables.size();++i)copies_.push_back(std::make_unique<SurfaceCopyBinding>(*tables[i],surfaces));
+        zero_.emplace(*tables[0],refresh,marks,surfaces,probes.mark,retain[0]);
+        for(unsigned i=1;i<tables.size();++i)if(!retain[i])copies_.push_back(std::make_unique<SurfaceCopyBinding>(*tables[i],surfaces));
         pixel_=std::move(refresh_.pixel632000);owner_=std::move(marks_.owner1B4);flag_=std::move(marks_.actorC0);
         house_=std::move(marks_.actorCC);resolve_=std::move(marks_.resolve663D30);
         refresh_.pixel632000=std::move(pixel);marks_.owner1B4=std::move(owner);marks_.actorC0=std::move(flag);

@@ -9,8 +9,10 @@ struct SurfaceMarkPixelServices {
     std::function<void(RefreshSurface&,SurfaceMarkEntry&,std::uint32_t)> enter;
     std::function<void(RefreshSurface&,std::uint32_t,unsigned,std::uint32_t)> store;
     std::function<void(RefreshSurface&,std::int32_t)> locks;
+    std::function<std::optional<SurfacePixelServices>(RefreshSurface&)> access;
 };
-// Separate stock BSurface virtual24 association; construction makes no queries.
+// Inherited virtual24 uses the actual receiver lock/format/unlock services,
+// retaining the stock BSurface facade when none are supplied. No queries on bind.
 class SurfaceMarkPixelsBinding {
     SurfaceMarkServices& target_;
     decltype(SurfaceMarkServices::pixel24) saved_;
@@ -26,7 +28,9 @@ public:
             };
             const auto store=[&](auto p,auto n,auto v){if(s.store)s.store(surface,p,n,v);};
             const auto locks=[&](auto depth){if(s.locks)s.locks(surface,depth);};
-            (void)setSurfacePixel(view,point.x,point.y,color,store,width,locks);
+            const auto access=s.access?s.access(surface):std::nullopt;
+            if(access)(void)setSurfacePixelThrough({view.storage,view.words},point.x,point.y,color,*access,store);
+            else (void)setSurfacePixel(view,point.x,point.y,color,store,width,locks);
         };
         saved_=std::move(target_.pixel24);target_.pixel24=std::move(replacement);
     }

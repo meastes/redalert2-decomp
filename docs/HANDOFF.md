@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Device-aware refresh on the actual radar storage — 2026-10-19 UTC
+
+Shared refresh now explicitly retains recovered device copy8 and uses actual
+receiver lock/format/unlock for inherited pixels. RadarStorage lends stable
+CopySurface adapters, actual surface/scale references and startup bitmap backing;
+startup invalidates adapters before destroying/replacing surfaces. Actual Day1
+checks enter both634030 branches, copy then one controlled GI marker, ordinary/
+hidden/dim terrain, callback restoration, rebuild and world isolation. Read
+[RADAR_DEVICE_REFRESH_1006.md](RADAR_DEVICE_REFRESH_1006.md).
+
+Normal/sanitizer replays each match3,100 reused original sequences with zero
+misses (940 coverage-refresh/950 copy-mark/390 device-copy/477 locks/335 inherited
+pixels/8 startup). These retain separate scopes; the new actual-storage join is
+native validation with diagnostic House/floor/discovery/mark services, not a fresh
+original composition proof.192 normal/191 sanitizer CTests and both actual-world
+checks pass. Builds13.523/15.563s, CTest wall3.104/13.178s, owner3.578/39.489s.
+Costs/hashes/reports: `private/boot-camp-20261020/device-refresh-a1/receipt.json`.
+An initial replay command named a nonexistent driver and stopped before comparison;
+its failure is preserved and corrected commands use fresh report/audit names.
+No original answers regenerated, native results cached or SDL acceptance repeated.
+
+Next bind actual mutable House/coverage/actor and canonical Cell/floor/discovery
+owners to this same recovered refresh and storage. This removes the software-only
+surface barrier on the coverage/sight path; it does not schedule live sight or
+advance Objective1. No new runtime reads/workers/Windows actions. Goal active;
+base RA2 and YR remain incomplete. Local verification is not independent acceptance.
+
 ## Radar shape initialization on the actual storage owner — 2026-10-19 UTC
 
 Complete632700,5B16E0 Clear and5B1B00 Resize(null external) now initialize the22

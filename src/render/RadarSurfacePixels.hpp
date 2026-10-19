@@ -11,6 +11,7 @@ struct RadarSurfacePixelWorld {
     std::function<void(std::uint32_t)> readResult;
     std::function<void(RefreshSurface&,std::uint32_t,unsigned,std::uint32_t)> store;
     std::function<void(RefreshSurface&,std::int32_t)> locks;
+    std::function<std::optional<SurfacePixelServices>(RefreshSurface&)> access;
 };
 // Explicit stock table associations. Every read/write resolves the same borrowed
 // allocation, width, format and lock fields; no second pixel copy or query on bind.
@@ -30,12 +31,19 @@ public:
             RadarPixelVirtuals calls;
             calls.get28=[&world,table,view,width](RefreshSurface& surface,RefreshRect& point){
                 if(world.before)world.before('V',table,surface,point,0);
-                const auto result=getSurfacePixel(view(surface),point[0],point[1],[&]{return width(surface);},[&](auto depth){if(world.locks)world.locks(surface,depth);});
+                const auto v=view(surface);
+                const auto access=world.access?world.access(surface):std::nullopt;
+                const auto result=access?getSurfacePixelThrough({v.storage,v.words},point[0],point[1],*access):
+                    getSurfacePixel(v,point[0],point[1],[&]{return width(surface);},[&](auto depth){if(world.locks)world.locks(surface,depth);});
                 if(world.readResult)world.readResult(result);return result;
             };
             calls.set24=[&world,table,view,width](RefreshSurface& surface,RefreshRect& point,std::uint32_t color){
                 if(world.before)world.before('W',table,surface,point,color);
-                setSurfacePixel(view(surface),point[0],point[1],color,[&](auto p,auto n,auto value){if(world.store)world.store(surface,p,n,value);},[&]{return width(surface);},[&](auto depth){if(world.locks)world.locks(surface,depth);});
+                const auto v=view(surface);
+                const auto access=world.access?world.access(surface):std::nullopt;
+                const auto store=[&](auto p,auto n,auto value){if(world.store)world.store(surface,p,n,value);};
+                if(access)setSurfacePixelThrough({v.storage,v.words},point[0],point[1],color,*access,store);
+                else setSurfacePixel(v,point[0],point[1],color,store,[&]{return width(surface);},[&](auto depth){if(world.locks)world.locks(surface,depth);});
             };
             entries_.push_back({table,std::move(calls)});
         }

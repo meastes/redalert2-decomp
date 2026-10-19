@@ -2,13 +2,16 @@
 #pragma once
 #include "render/SurfaceCopyBinding.hpp"
 #include "render/SurfaceMarkPixels.hpp"
+#include <memory>
 namespace ra2 {
-// One explicit software association for zero-mode copy -> mark rebuild -> pixel
+// One explicit surface association for zero-mode copy -> mark rebuild -> pixel
 // writes. All data comes from the same stable CopySurface records; no pixel or
-// geometry mirror is accepted. Startup and actor color services stay supplied.
+// geometry mirror is accepted. An explicit policy can retain device copy8;
+// pixel entry points then borrow that receiver's alternate virtuals.
+// Startup and actor color services stay supplied.
 class SurfaceRefreshPixelsBinding {
     SurfaceMarkPixelServices pixelServices_;
-    SurfaceCopyBinding copy_;
+    std::unique_ptr<SurfaceCopyBinding> copy_;
     SurfaceMarkPixelsBinding pixels_;
     SurfaceRefreshMarksBinding finish_;
     static CopySurface& owner(const SurfaceCopyServices& services,RefreshSurface& surface){
@@ -26,7 +29,8 @@ class SurfaceRefreshPixelsBinding {
             },
             [&services](auto& surface,auto depth){
                 auto& record=owner(services,surface);if(record.locks)record.locks(depth);
-            }
+            },
+            [&services](auto& surface){return copySurfacePixelAccess(owner(services,surface));}
         };
     }
 public:
@@ -34,9 +38,11 @@ public:
     // The optional entry probe is diagnostic; no supplied pixel writer is called.
     SurfaceRefreshPixelsBinding(RefreshSurfaceVirtuals& table,SurfaceRefreshServices& refresh,
             SurfaceMarkServices& marks,const SurfaceCopyServices& services,
-            decltype(SurfaceMarkPixelServices::enter) enter={}):
-        pixelServices_(pixelServices(services,std::move(enter))),copy_(table,services),
-        pixels_(marks,pixelServices_),finish_(refresh,marks){}
+            decltype(SurfaceMarkPixelServices::enter) enter={},bool retainCopy=false):
+        pixelServices_(pixelServices(services,std::move(enter))),copy_(retainCopy?nullptr:std::make_unique<SurfaceCopyBinding>(table,services)),
+        pixels_(marks,pixelServices_),finish_(refresh,marks){
+        if(retainCopy&&!table.copy8)throw std::invalid_argument("Missing retained refresh copy8");
+    }
     SurfaceRefreshPixelsBinding(const SurfaceRefreshPixelsBinding&)=delete;
     SurfaceRefreshPixelsBinding& operator=(const SurfaceRefreshPixelsBinding&)=delete;
     SurfaceRefreshPixelsBinding(SurfaceRefreshPixelsBinding&&)=delete;
