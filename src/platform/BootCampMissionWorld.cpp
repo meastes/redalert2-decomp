@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampMissionWorld.hpp"
+#include "render/BuildingFrameRedraw.hpp"
 #include "platform/MissionMessagePresentation.hpp"
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
@@ -644,6 +645,15 @@ const std::uint8_t& BootCampMissionWorld::structureRadarTypeFlag(const void* typ
     return impl_->buildingType(type).radarFlag1ff;
 }
 const BootCampMissionWorld::StructureSightState& BootCampMissionWorld::structureSightState(int key)const{return impl_->structures.at(key)->sight;}
+BuildingFrameRegistry BootCampMissionWorld::buildingFrameRegistry(){
+    auto* owner=impl_.get();
+    return {[owner]{return std::int32_t(owner->structures.size());},[owner](std::int32_t index){
+        if(index<0||std::size_t(index)>=owner->structures.size())throw std::invalid_argument("Foreign Building frame registry slot");
+        auto entry=owner->structures.begin();std::advance(entry,index);auto* a=entry->second.get();
+        return BuildingFrameFields{a->sight.onMap7d,a->sight.redraw75,a->sight.marked74,
+            [a]{return buildingRenderCoordinates(a->resident.position88);},{}};
+    }};
+}
 void BootCampMissionWorld::bindWaypointReveal(std::function<std::uint8_t(std::int32_t)> reveal){
     if(!reveal)throw std::invalid_argument("Missing Boot Camp waypoint reveal owner");
     impl_->waypointReveal=std::move(reveal);

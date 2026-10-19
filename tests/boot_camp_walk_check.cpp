@@ -1958,6 +1958,40 @@ int main(int argc,char** argv){try{
     }
     std::string status;int acceptedRoutes=0;
     {
+        const auto before=snapshot(world);
+        const auto sourceFields=world.missionWorld().structureSightState(1019675);
+        auto trial=world.clone();auto& mission=trial->missionWorld();
+        Renderer frameView(assets,1024,720,"Gold");
+        auto first=mission.structureSight(1019675),second=mission.structureSight(1019676);
+        frameView.center(first.position);const PixelRect bounds{0,0,683,480};
+        const auto count=trial->visibilityWorld().redrawQueue().countE0;
+        const auto dirty=trial->visibilityWorld().redrawQueue().dirtyD7D;
+        require(!frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),
+                "Supplied clean actual structures must not request frame redraw");
+        first.fields.redraw75=0x80;
+        require(frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),
+                "Dirty actual objective structure must be found through recovered Building+A8");
+        first.fields.marked74=0;
+        require(!frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),"Unmarked actual structure must be skipped");
+        first.fields.marked74=1;first.fields.onMap7d=0;
+        require(!frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),"Off-map actual structure must be skipped");
+        second.fields.redraw75=2;frameView.center(second.position);
+        require(frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),"Second actual structure must be scanned after refused first");
+        frameView.camera.x+=100000;frameView.camera.y+=100000;
+        require(!frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),"Actual camera pan must clip pending structure");
+        frameView.center(second.position);const auto position=second.position;
+        second.position.x+=1000000;
+        require(!frameView.buildingRedrawPending(bounds,mission.buildingFrameRegistry()),"Frame query must borrow current actual structure coordinates");
+        second.position=position;
+        auto warm=trial->clone();trial.reset();
+        require(frameView.buildingRedrawPending(bounds,warm->missionWorld().buildingFrameRegistry()),
+                "Fresh registry view on a warm clone must survive source destruction");
+        require(warm->visibilityWorld().redrawQueue().countE0==count&&warm->visibilityWorld().redrawQueue().dirtyD7D==dirty&&
+                snapshot(world)==before&&world.missionWorld().structureSightState(1019675)==sourceFields,
+                "Building frame query must not reset queues, trigger objectives or mutate source owners");
+        std::cout<<"Actual Building frame predicate: live structure flags/coordinates, camera clipping, warm clone/source destruction, unchanged queues and source isolation PASS (startup/registry supplied; unscheduled)\n";
+    }
+    {
         const auto before=snapshot(world);auto scoped=world.clone();
         {
             Renderer matrixViewport(assets,1024,720,"Gold");

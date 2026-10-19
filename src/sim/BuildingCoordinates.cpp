@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/BuildingCoordinates.hpp"
 #include <stdexcept>
+#include <bit>
 namespace ra2 {
+Coord buildingRenderCoordinates(Coord p){
+    p.x=std::bit_cast<std::int32_t>(std::uint32_t(p.x)-128u);
+    p.y=std::bit_cast<std::int32_t>(std::uint32_t(p.y)-128u);
+    return p;
+}
 std::int32_t buildingFoundationWidth(std::int32_t index,std::span<const std::int32_t> table){
     if(index<0||std::size_t(index)>=table.size())throw std::invalid_argument("Building foundation index outside supplied table");
     return table[std::size_t(index)];

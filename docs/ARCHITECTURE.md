@@ -1,5 +1,11 @@
 # Architecture and bounded milestone
 
+[Building frame redraw](BUILDING_FRAME_REDRAW_1006.md) now recovers complete
+6AA180/actual Building+A8/FTOL on an explicit existing Renderer/Structure-owner
+query.553 original decisions verify live scan order and wrapped inclusive bounds;
+actual clones/camera/fields pass. Startup/registry remain supplied; complete
+frame consumption and live sight/objectives remain unjoined.
+
 [Viewport matrix composition](TACTICAL_VIEWPORT_MATRIX_1006.md) now reuses the
 existing affine kernel under complete6A9170 on the actual Renderer viewport.
 688 joined original parents match; matrix coefficients/startup remain supplied.

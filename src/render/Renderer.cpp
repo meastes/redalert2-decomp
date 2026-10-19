@@ -101,6 +101,9 @@ CellRedrawView Renderer::cellRedrawView()const{
     const auto origin=viewportOrigin();
     return {0,origin.x,origin.y,0,0,tacticalWidth_,tacticalHeight_};
 }
+bool Renderer::buildingRedrawPending(PixelRect viewport,const BuildingFrameRegistry& buildings)const{
+    return buildingRedrawInFrame(viewportOrigin(),viewport,heightScale_,buildings);
+}
 Point Renderer::project(double x,double y,double z) const {
     const auto p=worldPixels(heightScale_,{int(std::llround(x*256)),int(std::llround(y*256)),int(std::llround(z*104))});
     const auto origin=viewportOrigin();return {(p.x-origin.x)*camera.zoom,(p.y-origin.y)*camera.zoom};

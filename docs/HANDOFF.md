@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Live Building frame predicate — 2026-10-19
+
+Read [BUILDING_FRAME_REDRAW_1006.md](BUILDING_FRAME_REDRAW_1006.md).
+Complete6AA180 and actual453C70/FTOL now match553 original calls, including492
+Building+A8 entries. Ordered raw gates/live count/backing, inclusive wrapped
+projection/height thresholds and saved-origin behavior are verified. This getter
+is raw88 minus128, distinct from foundation-center444080. Existing Renderer and
+actual Objective1 Structure owners expose an explicit borrowed query; supplied
+marked74/redraw75 startup and registry association remain. Actual flags/position/
+camera/clone/source-destruction checks retain queues and mission state.
+
+Both profiles reuse553 new +1,034 unchanged coordinate/closest/discovery answers,
+1,587 hits/zero misses each.204/203 CTests, six Python tests, test.command, owner
+checks and SDL256ticks pass. Evidence/costs: `private/building-frame-receipt-a1.json`.
+The query remains unscheduled. Next complete entered6A45A0 phase0/1/map/2 paths
+and required children, including6AA090 invalidation using existing6A3020, before
+queue clears. Live sight/arrival/Objective1 remain off. No workers/runtime-read
+expansion/Windows/system actions. Both games incomplete; full goal active.
+
 ## Viewport now composes the existing affine kernel — 2026-10-19
 
 Read [TACTICAL_VIEWPORT_MATRIX_1006.md](TACTICAL_VIEWPORT_MATRIX_1006.md).
