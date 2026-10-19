@@ -797,3 +797,9 @@ target_link_libraries(message-pipeline-vectors PRIVATE ra2_render OpenSSL::Crypt
 if(BUILD_TESTING)
   add_test(NAME message-pipeline-domain COMMAND message-pipeline-vectors --guards)
 endif()
+
+add_executable(owned-message-check tests/owned_message_check.cpp)
+target_link_libraries(owned-message-check PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME owned-message-isolation COMMAND owned-message-check)
+endif()

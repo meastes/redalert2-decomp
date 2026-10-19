@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Stable message presentation owner — 2026-10-19 UTC
+
+`OwnedMessagePresentation` now composes the recovered lifecycle/drawing kernels
+on stable owned nodes/list/slots/focus/clock/font/IME/16-bit canvas. Immutable
+`GameFont` is shared. Warm clones remap all links/focus, rebuild every callback/
+metric/color/surface binding and retain independent pixels, including a partially
+bound surface after an entered draw refusal. Synthetic and stock GAME.FNT pass
+normal/sanitizer discarded-mutation, pool reuse, source-destruction and sole-owner
+continuations. Read [OWNED_MESSAGE_PRESENTATION_1006.md](OWNED_MESSAGE_PRESENTATION_1006.md).
+
+Both builds/final focused rebuilds and127 normal/126 sanitizer CTests pass.
+Prior1,403 Python tests retain scope; no Python source/test changed. Application
+and18 prior runners are hash-identical, preserving closed proof/SDL scope. Private
+`owned-message-receipt-a1.json` records identities/commands/costs and retained
+failed-fixture logs. This is host ownership evidence, not a fresh original proof.
+Initial geometry/style/heap/clock/surface are supplied; fill/line/sound requests
+are recorded only. No cache/dependency/runtime-read expansion or SDL text claim.
+
+Next join actual action11/localization/color through insertion/lifecycle on this
+owner; include messages in full warm discarded mission/world/renderer previews.
+Then resolve fill/line raster or label adapter scope and verify ordinary SDL
+visible objectives. The application still records objective requests only.
+Live sight/arrival and remaining effects still gate Objective1; both games remain
+incomplete, goal active. No workers, Windows actions/transfers or downloads.
+
 ## Shared message lifecycle and ordinary list drawing — 2026-10-19 UTC
 
 Complete4CF260 for ordinary text-node chains and5B5B30's editor-byte0 path now

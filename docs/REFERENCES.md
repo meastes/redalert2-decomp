@@ -1,5 +1,10 @@
 # Public reference workflow
 
+[Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) is authored
+host ownership/clone glue over existing recovered kernels. No public/YR/recomp
+code, new dependency, extracted tracked content or executable-read expansion.
+Its native lifetime checks are distinct from original-algorithm evidence.
+
 [Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) uses
 independently inspected/executed exact-base list/gadget/insertion/expiry/node/text
 instructions and constructor-associated original tables. No public/YR/CRT/lifted

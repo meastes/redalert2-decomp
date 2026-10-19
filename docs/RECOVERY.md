@@ -1,5 +1,10 @@
 # Recovery evidence — base RA2
 
+[Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) adds host
+ownership/lifetime/isolation evidence with synthetic and stock font inputs,
+including partially bound refused draws and source-destruction continuation.
+Recovered kernels and prior original receipts remain unchanged; no UI claim.
+
 [Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) matches
 242 original shared-state sequences, including570 ordinary list calls,582 gadget
 traversals and1,115 node draws. Low-byte force, post-draw live Next, slot reuse and

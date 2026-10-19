@@ -1,5 +1,10 @@
 # Architecture and bounded milestone
 
+[Stable message presentation](OWNED_MESSAGE_PRESENTATION_1006.md) owns the
+actual message/list/slot/focus/font/surface records and rebinds warm clones onto
+independent mutable storage, sharing only immutable font data. Normal/sanitizer
+source-destruction and isolation pass; mission/world/SDL adoption stays open.
+
 [Shared message lifecycle/list drawing](MESSAGE_LIST_DRAWING_1006.md) joins
 insertion/expiry/ordinary5B5B30/complete text-chain4CF260/node/text pixels on the
 same research owners. All242 original sequences match after every action. Editor
