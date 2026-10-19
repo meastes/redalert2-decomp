@@ -1,5 +1,9 @@
 # Public reference workflow
 
+[Scenario waypoint](SCENARIO_WAYPOINT_1006.md) follows exact-base663180 and its
+independently recovered6B0670 caller. No public/YR/recomp source, dependency or
+runtime executable read was added; native scenario storage is explicit host glue.
+
 [Waypoint reveal](MISSION_WAYPOINT_REVEAL_1006.md) follows exact-base6B0670
 inspection/execution. No public/YR/recomp implementation, dependency or runtime
 executable read was added. Its three child services retain supplied scope.
