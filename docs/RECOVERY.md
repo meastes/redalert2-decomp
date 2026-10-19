@@ -1,5 +1,11 @@
 # Recovery evidence — base RA2
 
+[Joined diplomacy](HOUSE_DIPLOMACY_1006.md) composes actual notification,
+MakeAlly and MakeEnemy on shared borrowed owners with per-entry scratch and
+scoped callback restoration. All522 fresh roots match, including live House
+registry growth/shrink/replacement between actual calls. Session/map/grid/UI/
+virtual effects and startup remain supplied; production/action37 stay open.
+
 [Complete MakeEnemy](HOUSE_MAKE_ENEMY_1006.md) recovers4E5A70 including its
 out-of-line speech tail, actual score updates and numeric conversion. All2,159
 fresh original parents match ordered stores/effects, including full mask120 clear

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/HouseMakeAlly.hpp"
 #include "sim/MissionBuildingTarget.hpp"
+#ifdef RA2_DIPLOMACY_JOIN
+#include "sim/HouseDiplomacy.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -10,9 +13,17 @@ void require(bool b){if(!b)throw std::invalid_argument("House MakeAlly fixture o
 template<class T>T take(std::istream& in){T v{};require(bool(in>>v));return v;}
 std::uint8_t byte(std::istream& in){int v=take<int>(in);require(v>=0&&v<=255);return std::uint8_t(v);}
 struct Type{int country=0,parent=0,comparison=0,color=0;std::uint8_t passive=0;std::string name;};
-struct House{int index=0,enemy=0,count=0;const void* type=nullptr;std::uint8_t field=0,f134=0,f135=0;std::uint32_t allies=0,mask=0;std::array<HouseThreatScore,4> scores;std::span<HouseThreatScore> entries=scores;};
+struct House{int index=0,enemy=0,count=0;const void* type=nullptr;std::uint8_t field=0,f134=0,f135=0;
+#ifdef RA2_DIPLOMACY_JOIN
+std::uint8_t f191=53;
+#endif
+std::uint32_t allies=0,mask=0;std::array<HouseThreatScore,4> scores;std::span<HouseThreatScore> entries=scores;};
 struct Actor{int kind=0,id=0,country=0,word310=0,weaponIndex=0,permission=0;std::int16_t x=0,y=0;std::uint8_t flag76=0,byte404=0;const void* owner=nullptr;const void* target=nullptr;const void* service=nullptr;const void* attached=nullptr;};
 void run(std::istream& in){
+#ifdef RA2_DIPLOMACY_JOIN
+ const int root=take<int>(in);auto rule111D=byte(in);const int sessionPresent=take<int>(in);auto sessionResult=take<std::uint32_t>(in);
+ require(root>=0&&root<=2&&(sessionPresent==0||sessionPresent==1));
+#endif
  require(take<char>(in)=='B');const int current=take<int>(in),target=take<int>(in);auto announce=byte(in);int mode=take<int>(in),unrestricted=take<int>(in),houseCount=take<int>(in),typeCount=take<int>(in),actorCount=take<int>(in),actorBacking=take<int>(in),currentID=take<int>(in),quiet=take<int>(in);auto rule=byte(in);auto delay=std::bit_cast<double>(take<std::uint64_t>(in));int mutation=take<int>(in);
  require(current>=1&&current<=5&&target>=1&&target<=5&&houseCount>=-2&&houseCount<=8&&typeCount>=-2&&typeCount<=4&&actorCount>=-2&&actorCount<=8&&actorBacking>=1&&actorBacking<=2&&currentID>=1&&currentID<=5&&mutation>=0&&mutation<=15);
  std::array<Type,4> types;std::array<House,5> houses;std::array<Actor,4> actors;std::array<const void*,8> hs{},as{},alt{};std::array<const void*,4> ts{};std::array<TargetRegistryEntry,32> primary,alternate;
@@ -32,12 +43,23 @@ void run(std::istream& in){
  int registryCount=take<int>(in);auto sorted=byte(in);int backing=take<int>(in),cacheBacking=take<int>(in),cacheIndex=take<int>(in);const void* fallback=ap(take<int>(in));require(registryCount>=0&&registryCount<=32&&backing>=1&&backing<=2&&cacheBacking>=0&&cacheBacking<=2&&cacheIndex>=0&&cacheIndex<32);
  TargetReference scratch;scratch.value=take<int>(in);scratch.tag=byte(in);for(auto& p:scratch.padding)p=byte(in);std::string extra;require(!(in>>extra));
  std::span<const void*> housesSpan=hs,typesSpan=ts,actorsSpan=actorBacking==1?std::span(as):std::span(alt);std::span<TargetRegistryEntry> registry=backing==1?std::span(primary):std::span(alternate);TargetRegistryEntry* cached=cacheBacking==0?nullptr:cacheBacking==1?&primary[std::size_t(cacheIndex)]:&alternate[std::size_t(cacheIndex)];const void* currentHouse=hp(currentID);
+#ifdef RA2_DIPLOMACY_JOIN
+ std::array<const void*,8> alternateHouses{hp(5),hp(4),hp(3),hp(2),hp(1),hp(5),hp(4),hp(3)};
+#endif
  bool changed=false;int phase=0;const void* sourceActor=nullptr;auto& self=houses[std::size_t(current-1)];auto& other=houses[std::size_t(target-1)];
  const auto event=[&](int service,int a=0,std::int64_t b=0){std::cout<<" E "<<service<<' '<<a<<' '<<b<<' '<<self.allies<<' '<<self.mask;};
  const auto mutate=[&](int service,int id){
   if(changed||!mutation)return;const int wanted[]={0,1,2,44,56,16,44,60,10,848,240,5,6,3,0x781f20,60};if(service!=wanted[mutation]||(mutation==6&&phase!=1))return;changed=true;
-  if(mutation==1){other.index=-33;mode=4;unrestricted=0;actorsSpan=alt;actorCount=8;registry=alternate;registryCount=32;sorted=0;}
-  if(mutation==2){self.count=3;self.scores[0]={hp(target),INT32_MIN};self.scores[1]={hp(target),7};self.scores[2]={hp(5),99};}
+  if(mutation==1){
+#ifdef RA2_DIPLOMACY_JOIN
+ houseCount=8;housesSpan=alternateHouses;
+#endif
+ other.index=-33;mode=4;unrestricted=0;actorsSpan=alt;actorCount=8;registry=alternate;registryCount=32;sorted=0;}
+  if(mutation==2){
+#ifdef RA2_DIPLOMACY_JOIN
+ houseCount=3;housesSpan=alternateHouses;
+#endif
+ self.count=3;self.scores[0]={hp(target),INT32_MIN};self.scores[1]={hp(target),7};self.scores[2]={hp(5),99};}
   if(mutation==3){auto& a=actors.at(std::size_t(id-1));a.kind=0;a.flag76=255;actorsSpan=alt;actorCount=8;}
   if(mutation==4){self.index=houseThreatAdd(actors.at(std::size_t(id-1)).country,1);actors.at(std::size_t(id-1)).target=ap(4);}
   if(mutation==5)scratch.tag=0;
@@ -75,7 +97,23 @@ void run(std::istream& in){
  };
  int localized=0,text=0;w.localizeNotice=[&]()->const void*{event(4);mutate(4,0);return &localized;};w.formatNotice=[&](const void* source,const void* a,const void* b)->const void*{require(source==&localized);event(5,hid(a),hid(b));mutate(5,0);return &text;};
  w.colorC0=[&](const void* p){return types.at(std::size_t(tid(p)-1)).color;};w.displayNotice=[&](const void* p,int color,std::uint32_t duration){require(p==&text);event(6,color,duration);mutate(6,0);};w.speech=[&](std::uint32_t key){event(7,int(key));mutate(7,0);};w.redraw0=[&](){event(8);mutate(8,0);};
+#ifdef RA2_DIPLOMACY_JOIN
+ const void* session=sessionPresent?&localized:nullptr;
+ HouseAllianceNotificationWorld notification{rule111D,session,mode,houseCount,housesSpan};
+ notification.house=[&](const void* p){auto& h=house(p);return HouseAllianceNotificationFields{h.field,h.f134,h.f135,h.f191};};
+ notification.session4=[&](const void* p){require(p==&localized);event(17,0,sessionResult);return sessionResult;};
+ notification.stored191=[&](const void* p,auto value){event(0x191,hid(p),value);};
+ HouseMakeEnemyWorld enemy{threat,unrestricted,currentHouse};
+ enemy.house=[&](const void* p){auto& h=house(p);return HouseMakeEnemyFields{h.index,h.type,h.f134,h.f135,h.allies,h.mask};};
+ enemy.passive1A6=[&](const void* p){return types.at(std::size_t(tid(p)-1)).passive;};
+ enemy.colorC0=w.colorC0;enemy.delay1128=[&](){return delay;};enemy.mapSight=w.mapSight;enemy.rebuildGrid=w.rebuildGrid;
+ enemy.localize=w.localizeNotice;enemy.format=w.formatNotice;enemy.display=w.displayNotice;enemy.redraw0=w.redraw0;enemy.speech=w.speech;
+ HouseDiplomacy diplomacy(notification,w,enemy,[]{return TargetReference{};});
+ diplomacy.entered=[&](char kind,const void* a,const void* b){std::cout<<" J "<<kind<<' '<<hid(a)<<' '<<hid(b);};
+ if(root==0)diplomacy.notify();else if(root==1)diplomacy.makeAlly(hp(current),hp(target),announce,scratch);else diplomacy.makeEnemy(hp(current),hp(target),announce);
+#else
  makeHouseAlly(hp(current),hp(target),announce,scratch,w);
+#endif
  int cb=0,ci=0;if(cached){for(int i=0;i<32;++i){if(cached==&primary[std::size_t(i)]){cb=1;ci=i;}if(cached==&alternate[std::size_t(i)]){cb=2;ci=i;}}require(cb);}
  std::cout<<" R 0 F "<<mode<<' '<<unrestricted<<' '<<actorCount<<' '<<(actorsSpan.data()==as.data()?1:2)<<' '<<hid(currentHouse)<<' '<<quiet<<' '<<unsigned(rule)<<' '<<std::bit_cast<std::uint64_t>(delay)<<' '<<changed<<' '<<phase<<' '<<registryCount<<' '<<unsigned(sorted)<<' '<<(registry.data()==primary.data()?1:2)<<' '<<cb<<' '<<ci<<' '<<aid(fallback);
  std::cout<<' '<<scratch.value<<' '<<unsigned(scratch.tag);for(auto p:scratch.padding)std::cout<<' '<<unsigned(p);
@@ -83,11 +121,33 @@ void run(std::istream& in){
  for(auto& t:types)std::cout<<' '<<t.country<<' '<<t.parent<<' '<<unsigned(t.passive)<<' '<<t.comparison<<' '<<t.color;
  for(auto& h:houses)for(auto& e:h.scores)std::cout<<' '<<hid(e.house)<<' '<<e.value;
  for(auto& a:actors)std::cout<<' '<<a.kind<<' '<<a.id<<' '<<a.x<<' '<<a.y<<' '<<unsigned(a.flag76)<<' '<<a.country<<' '<<hid(a.owner)<<' '<<aid(a.target)<<' '<<unsigned(a.byte404)<<' '<<a.word310<<' '<<bool(a.service)<<' '<<aid(a.attached)<<' '<<a.weaponIndex<<' '<<a.permission;
- for(auto* entries:{&primary,&alternate})for(auto& e:*entries)std::cout<<' '<<e.key<<' '<<aid(e.object);std::cout<<'\n';
+ for(auto* entries:{&primary,&alternate})for(auto& e:*entries)std::cout<<' '<<e.key<<' '<<aid(e.object);
+#ifdef RA2_DIPLOMACY_JOIN
+ std::cout<<" D "<<unsigned(rule111D)<<' '<<bool(session)<<' '<<sessionResult;
+ for(auto& h:houses)std::cout<<' '<<unsigned(h.f191);
+ std::cout<<' '<<houseCount<<' '<<(housesSpan.data()==alternateHouses.data());
+#endif
+ std::cout<<'\n';
 }
 void guards(){
  bool caught=false;try{requireHouseMakeAllyService(std::function<void()>{});}catch(const std::invalid_argument&){caught=true;}require(caught);
- require(missionTextDuration(.6)==539);std::cout<<"House MakeAlly guards PASS\n";
+ require(missionTextDuration(.6)==539);
+#ifdef RA2_DIPLOMACY_JOIN
+ static_assert(!std::is_move_constructible_v<HouseDiplomacy> && !std::is_copy_constructible_v<HouseDiplomacy>);
+ int zero=0;std::uint8_t byte0=0;std::int16_t word0=0;const void* null=nullptr;std::span<const void*> slots;
+ std::span<TargetRegistryEntry> entries;TargetRegistryEntry* cached=nullptr;std::array<int,9> table{};
+ HouseAllianceWorld alliance{zero,zero,zero,slots,zero,slots};HouseThreatWorld threat{zero,zero,slots,{word0,word0},table,table};
+ TargetReferenceWorld targets{zero,entries,byte0,cached,null};HouseMakeAllyWorld ally{alliance,threat,targets,zero,slots,null,zero};
+ HouseMakeEnemyWorld enemy{threat,zero,null};HouseAllianceNotificationWorld notification{byte0,null,zero,zero,slots};
+ int restored=0;ally.allianceNotification=[&]{restored|=1;};notification.makeAlly=[&](auto,auto,auto){restored|=2;};notification.makeEnemy=[&](auto,auto,auto){restored|=4;};
+ {HouseDiplomacy scope(notification,ally,enemy,[]{return TargetReference{};});scope.notify();}
+ ally.allianceNotification();notification.makeAlly(nullptr,nullptr,0);notification.makeEnemy(nullptr,nullptr,0);require(restored==7);
+ caught=false;try{HouseDiplomacy scope(notification,ally,enemy,{});}catch(const std::invalid_argument&){caught=true;}require(caught);
+ restored=0;ally.allianceNotification();notification.makeAlly(nullptr,nullptr,0);notification.makeEnemy(nullptr,nullptr,0);require(restored==7);
+ caught=false;try{HouseDiplomacy scope(notification,ally,enemy,[]{return TargetReference{};});null=&zero;scope.notify();}catch(const std::invalid_argument&){caught=true;}null=nullptr;require(caught);
+ restored=0;ally.allianceNotification();notification.makeAlly(nullptr,nullptr,0);notification.makeEnemy(nullptr,nullptr,0);require(restored==7);
+#endif
+ std::cout<<"House MakeAlly guards PASS\n";
 }
 }
 int main(int argc,char** argv){try{if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}require(argc==1);std::string line;while(std::getline(std::cin,line)){std::istringstream in(line);run(in);}return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
