@@ -1,5 +1,12 @@
 # Public reference workflow
 
+[Coverage House/height/map composition](TECHNO_COVERAGE_WORLD_1006.md) now
+joins actual scalar House decisions, height/FTOL and packed Cell lookup on shared
+borrowed owners/fallback. Fresh378 joined/252 parent/48 reveal proofs retain prior
+outputs. Full builds/owner checks,156/155 CTests and rebuilt106-tick SDL pass.
+Virtual/refresh effects, input initialization and production coverage remain open.
+No public code/dependency or runtime executable-read expansion was added.
+
 [Stock Techno Cell coverage](TECHNO_COVERAGE_1006.md) now recovers complete
 virtual3AC/3B0 parents with ordered Cell counters/flags and repeated late queries.
 All252 fresh parents and normal/sanitizer/uncached replays match. Named children

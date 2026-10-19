@@ -34,6 +34,9 @@ struct RevealAreaServices {
     std::function<void(char,std::int32_t,std::int32_t,std::int32_t)> trace;
 };
 
+// Complete6A2970 height projection with explicit borrowed scale.
+std::int32_t projectVisibilityHeight(std::int32_t z,double scale);
+
 // Complete548070 pointer lookup over the same primary table/fallback used by
 // reveal-area. 'P' telemetry identifies this caller's separate map query.
 RevealAreaCell& revealAreaMapCell(TerrainCellPoint,const RevealAreaWorld&);

@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Coverage with actual House/height/map children — 2026-10-19 UTC
+
+Separate scoped coverage composition now joins actual4F52B0/4E5540, height6A2970/
+77F110 and packed map548070 on shared borrowed House/Cell/fallback owners. The
+single coverage kernel retains ordered queries/stores; no-query binding restores
+callbacks on unwind. Nonzero-mode/local and null/equal alliance bypasses avoid
+unneeded House views. Read [TECHNO_COVERAGE_WORLD_1006.md](TECHNO_COVERAGE_WORLD_1006.md).
+
+All378 fresh joined/252 parent/48 reveal roots match; prior legacy and joined
+projections are retained. Both full builds,156 normal/155 sanitizer CTests, both
+owner checks,26 Python checks and nine final guarded replays pass. Rebuilt106-tick
+SDL walking passes with objectives/text disabled. Original3.323s/1.303s/1.346s;
+full builds19.514s/27.441s, owner4.923s/40.055s, CTest wrappers.826s/14.403s,
+SDL5.253s. Remaining costs private; repair/task wall unavailable. Preflight count
+and BSS/file-table assumptions failed before original execution; preserved and
+corrected. Mode-view correction received a fresh proof; no comparison mismatch.
+Receipt: `private/boot-camp-20261019/coverage-world-receipt-a1.json`.
+
+Scale .125 is authored numeric input, not original BSS startup. Permission/type/
+Owner virtuals and634030/redraw remain supplied. Production13C ownership/startup,
+full warm clones and scan caller still precede removing Boot Camp image refusal.
+Next recover entered virtual/refresh dependencies, then shared production coverage
+and diplomacy/action37. Ordinary SDL Objective1 and both games remain incomplete;
+goal active. No workers/Windows actions/runtime executable-read expansion.
+
 ## Stock Techno Cell coverage parents — 2026-10-19 UTC
 
 Complete6C83F0/6C86F0 now implement stock virtual3AC/3B0 Cell counters/flags in a

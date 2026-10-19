@@ -16,12 +16,6 @@ std::int32_t integer(double value){
     if(!std::isfinite(value)||value<-limit||value>=limit)return 0;
     return signed32(std::uint32_t(std::uint64_t(std::int64_t(value))));
 }
-std::int32_t projectedHeight(std::int32_t z,double scale){
-    volatile double a=double(z)*scale;
-    volatile double b=a+double(z>=728);
-    volatile double c=b+.5;
-    return integer(c);
-}
 std::int32_t add(std::int32_t a,std::int32_t b){return signed32(std::uint32_t(a)+std::uint32_t(b));}
 RevealAreaCell& lookup(TerrainCellPoint p,std::span<RevealAreaCell* const> cells,
         RevealAreaCell& fallback,char kind,const RevealAreaWorld& world){
@@ -33,6 +27,13 @@ RevealAreaCell& lookup(TerrainCellPoint p,std::span<RevealAreaCell* const> cells
     if(world.query)world.query(kind,p,result->identity);
     return *result;
 }
+}
+std::int32_t projectVisibilityHeight(std::int32_t z,double scale){
+    OriginalRounding rounding;
+    volatile double a=double(z)*scale;
+    volatile double b=a+double(z>=728);
+    volatile double c=b+.5;
+    return integer(c);
 }
 RevealAreaCell& revealAreaMapCell(TerrainCellPoint point,const RevealAreaWorld& world){
     if(!world.fallback)throw std::invalid_argument("Waypoint map requires fallback");
@@ -49,7 +50,7 @@ void revealArea(Coord coordinates,std::int32_t range,RevealAreaHouse* house,
     if(tables.counts.size()<11)throw std::invalid_argument("Reveal area requires radius counts");
     OriginalRounding rounding;
     const auto event=[&](char k,int a=0,int b=0,int c=0){if(services.trace)services.trace(k,a,b,c);};
-    const auto height=[&]{const auto v=projectedHeight(coordinates.z,state.heightProjectionScale);event('H',v);return v;};
+    const auto height=[&]{const auto v=projectVisibilityHeight(coordinates.z,state.heightProjectionScale);event('H',v);return v;};
     const auto heightQuotient=coordinates.z/state.heightDivisor;
     const auto shift1=signed32(0u-std::uint32_t(height()/30));
     const auto adjustedX=add(coordinates.x,signed32(std::uint32_t(shift1)*256u));
