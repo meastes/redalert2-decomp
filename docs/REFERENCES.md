@@ -1,5 +1,11 @@
 # Public reference workflow
 
+[Shared radar discovery](RADAR_DISCOVERY_1006.md) now joins actual568140/568280,
+neighbor and map lookup below632000/nonzero634030 alongside actual stock pixels,
+using one borrowed Cell/table/fallback world. All1,031 isolated/2,409 composed
+sequences, fresh old-domain projections and18 guarded replays pass. Floor/other
+named effects/startup/production remain supplied or open; no runtime read added.
+
 [Stock radar surface reads/writes](RADAR_SURFACE_PIXELS_1006.md) now joins
 actual7741D0/774220/shared stock lock children beneath complete632000/nonzero
 634030, borrowing the same surface fields/backing. All300 isolated/2,409 composed
