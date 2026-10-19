@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## House threat grid and score/enemy dependencies — 2026-10-19 UTC
+
+Separate complete4F3420 rebuild/4EEBA0 score-enemy/54E370 projection now borrow
+actual live House/actor/registry/vector/grid fields. All1,214 fresh original
+sequences match:481 grid/477 score/256 direct projection roots. Read
+[HOUSE_THREAT_1006.md](HOUSE_THREAT_1006.md). Preserve reverse saved count/live
+backing, repeated kind queries, late flags/Owner, saved threat, wrapped add with
+negative-to-zero clamp, every matching score and first strict highest selection.
+Virtual2A0/2C/1A4, initial associations and production ownership remain supplied.
+Original stencil data enters private research commands only; no runtime reads.
+
+Both full builds,145 normal/144 sanitizer CTests,1,460 final Python tests and6
+canonical new/prior House normal/sanitizer/uncached replays pass. All73 prior
+tracked binaries retain identity;2 new runners are explicit. Existing native
+owner and106-tick SDL walking acceptance retain their prior scope by identity;
+no new GUI/original whole-chain/ordinary objective claim. Canonical originals:
+`house-threat-fresh-a3/expected.json`. Earlier a1/a2 remain private; final a3 adds
+explicit highest-score ties/raw13D selection coverage. Final receipt:
+`private/boot-camp-20261018/house-threat-receipt-a1.json`.
+
+Native/sanitizer full build invocations13.722s/19.932s; final fresh originals
+11.710s; CTest invocations1.542s/10.335s; final Python outer36.500s. Earlier
+passing original/check attempts and all identities/costs remain private. Repair
+and total task-wall costs unavailable. No cache added or closed finalizer rerun.
+Next complete MakeAlly parent/map services/per-Techno target/reference clearing,
+then shared production House ownership/full warm previews/Team/audio/scheduling/
+UI and ordinary SDL objective acceptance. Action37 remains request-only. Both
+games and Boot Camp Objective1 incomplete; goal active. No workers/Windows
+changes/runtime executable-read expansion.
+
 ## House alliance eligibility and registry prerequisites — 2026-10-19 UTC
 
 Separate complete nonnull CanMakeAlly4EC4E0, House lookup4ED760 and country

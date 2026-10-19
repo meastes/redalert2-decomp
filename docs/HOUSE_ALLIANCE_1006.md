@@ -96,6 +96,10 @@ private data configuration. There is no new player-facing alliance command.
 
 ## Remaining MakeAlly work
 
+The later [House threat recovery](HOUSE_THREAT_1006.md) implements complete
+4F3420/4EEBA0 and their actual projection separately. MakeAlly/production adoption
+remain open; the inspection checkpoint below explains their original context.
+
 Inspection of `4E5660` shows eligibility followed by map services, mask changes,
 threat-grid rebuilding (`4F3420`), threat/enemy updates (`4EEBA0`), per-Techno target
 clearing and mode-dependent messages/audio. Those children are inspected only or
