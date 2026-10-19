@@ -4,6 +4,9 @@
 #include "render/RadarSurfacePixels.hpp"
 #include "assets/PreparedData.hpp"
 #endif
+#ifdef RA2_RADAR_DISCOVERY
+#include "render/RadarDiscovery.hpp"
+#endif
 #include <iostream>
 #include <sstream>
 using namespace ra2;
@@ -14,13 +17,20 @@ const std::array<std::array<std::int32_t,6>,3> shiftValues={{{11,3,0,3,5,2},{10,
 void run(std::istream& in){
  char op;std::array<std::int64_t,33> f{};
 #ifdef RA2_RADAR_SURFACE_PIXELS
+ #ifdef RA2_RADAR_DISCOVERY
+ need(bool(in>>op)&&op=='U');
+#else
  need(bool(in>>op)&&op=='J');
+#endif
 #else
  need(bool(in>>op)&&op=='R');
 #endif
  for(auto& v:f)need(bool(in>>v));
 #ifdef RA2_RADAR_SURFACE_PIXELS
  int pixelBpp=0;std::uint32_t pixelOffset=0;std::int32_t pixelDepth=0;need(bool(in>>pixelBpp>>pixelOffset>>pixelDepth));need((pixelBpp==1||pixelBpp==2)&&pixelOffset>=256&&pixelOffset<=259);
+#endif
+#ifdef RA2_RADAR_DISCOVERY
+ std::int32_t discoveryDivisor=0,discoveryCount=0;std::uint32_t discoveryFlags=0;need(bool(in>>discoveryDivisor>>discoveryFlags>>discoveryCount)&&discoveryDivisor!=0&&discoveryDivisor!=-1);
 #endif
  std::string tail;need(!(in>>tail));
  for(int i=0;i<33;++i)need(f[i]>=INT32_MIN&&f[i]<=((i==23)?std::int64_t(UINT32_MAX):INT32_MAX));
@@ -57,16 +67,33 @@ void run(std::istream& in){
  [&](auto value){std::cout<<"E "<<value<<' ';},[&](auto& a,auto p,auto n,auto value){std::cout<<"N "<<sid(a)<<' '<<p<<' '<<n<<' '<<value<<' ';},[&](auto& a,auto depth){std::cout<<"K "<<sid(a)<<' '<<depth<<' ';}};
  RadarSurfacePixelsBinding pixelBinding(s,pixelWorld);
 #endif
+#ifdef RA2_RADAR_DISCOVERY
+ std::array<MapVisibilityCell,4> mapCells{{{{3,4},discoveryFlags,0,discoveryCount},{{1,1},0,2,1},{{-1,0},8,0,-1},{{-7,5},discoveryFlags,0,discoveryCount}}};
+ std::vector<MapVisibilityCell*> mapSlots(262144,nullptr);mapSlots[0]=&mapCells[0];mapSlots[513]=&mapCells[1];mapSlots[1026]=&mapCells[2];
+ MapVisibilityState visibilityState{discoveryDivisor,7,9,1};MapVisibilityWorld visibilityWorld{mapSlots,&mapCells[3],{1,1}};
+ visibilityWorld.query=[](char k,TerrainCellPoint p){std::cout<<k<<' '<<p.x<<' '<<p.y<<' ';};visibilityWorld.fallbackStore=[](auto p){std::cout<<"f "<<p.x<<' '<<p.y<<' ';};
+ visibilityWorld.neighbor=[&](const auto& c,int d){std::cout<<"n "<<(&c-mapCells.data())<<' '<<d<<' ';};visibilityWorld.countRead=[&](const auto& c){std::cout<<"c "<<(&c-mapCells.data())<<' '<<c.count13c<<' ';};
+ RadarDiscoveryBinding discoveryBinding(s,visibilityState,visibilityWorld,[&](auto& p,bool count,auto value){liveMap=&p;std::cout<<(count?"I ":"H ")<<p.x<<' '<<p.y<<' '<<p.z<<' '<<unsigned(value)<<' ';mutate(count?4:3);});
+#endif
  if(f[0]){SurfaceRefreshScratch scratch{};SurfaceRefreshServices refresh{mode,first,second,[]{throw std::logic_error("zero-mode parent unsupported");},[&](auto& p){point=p;refreshRadarPixel(point,s);p=point;}};refreshSurfaces(refresh,scratch);}else refreshRadarPixel(point,s);
  std::cout<<"R "<<hid(current)<<' '<<mode<<' '<<sid(*first)<<' '<<sid(*second)<<' '<<(buckets==&roots[1])<<' '<<changed<<' '<<(surfaces[0].table==&tables[1])<<' ';for(auto v:point)std::cout<<v<<' ';for(auto v:dirty)std::cout<<v<<' ';std::cout<<screenX<<' '<<screenY<<' '<<scheme.index330<<' ';for(auto v:shifts)std::cout<<v<<' ';for(auto p:owners)std::cout<<hid(p)<<' ';for(int i=0;i<3;++i)std::cout<<starts[i]<<' '<<remaining[i]<<' ';for(auto& e:entries)std::cout<<aid(e.actor)<<' '<<e.x<<' '<<e.y<<' ';std::cout<<roots[0][0].count<<' ';
 #ifdef RA2_RADAR_SURFACE_PIXELS
  std::cout<<"Z "<<pixelLocks[0]<<' '<<pixelLocks[1]<<' '<<assetSha256(Data(pixelStorage[0]))<<' '<<assetSha256(Data(pixelStorage[1]))<<' ';
+#endif
+#ifdef RA2_RADAR_DISCOVERY
+ std::cout<<"Y "<<mapCells[3].point.x<<' '<<mapCells[3].point.y<<' ';
 #endif
  std::cout<<'\n';
 }
 void guards(){
  const auto old=std::fegetround();need(std::fesetround(FE_UPWARD)==0);auto p=projectRadarPoint(1,2,1,0,0);need(p.x==640&&p.y==384&&std::fegetround()==FE_UPWARD);bool refused=false;try{projectRadarPoint(0,0,0,0,0);}catch(const std::invalid_argument&){refused=true;}need(refused&&std::fegetround()==FE_UPWARD);std::fesetround(old);
  const void* current=nullptr;std::int32_t mode=0,zero=0;float scale=0;RefreshSurface* surface=nullptr;SurfaceMarkBuckets* buckets=nullptr;RefreshRect dirty{1,2,3,4},point{};std::array<std::int32_t,6> shifts{};RadarPixelServices s{current,mode,surface,surface,scale,zero,zero,zero,zero,dirty,buckets,shifts,zero,{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}};refreshRadarPixel(point,s);need(dirty==RefreshRect({1,2,3,4}));
+#ifdef RA2_RADAR_DISCOVERY
+ MapVisibilityCell fallback{{0,0},0,0,1};std::vector<MapVisibilityCell*> cells(262144,nullptr);MapVisibilityWorld discoveryWorld{cells,&fallback,{1,1}};MapVisibilityState discoveryState{104};int queries=0,restoredDiscovery=0;discoveryWorld.query=[&](auto,auto){++queries;};s.discovery568140=[&](auto&){++restoredDiscovery;return std::uint8_t(7);};s.discovery568280=s.discovery568140;RadarMapPoint mapPoint{};
+ {RadarDiscoveryBinding bind(s,discoveryState,discoveryWorld);need(queries==0);need(s.discovery568140(mapPoint)==1&&s.discovery568280(mapPoint)==1);fallback.count13c=0;need(s.discovery568280(mapPoint)==0);}
+ need(s.discovery568140(mapPoint)==7&&s.discovery568280(mapPoint)==7&&restoredDiscovery==2);
+ bool discoveryFault=false;try{RadarDiscoveryBinding bind(s,discoveryState,discoveryWorld);discoveryState.heightDivisor=0;s.discovery568280(mapPoint);}catch(const std::invalid_argument&){discoveryFault=true;}need(discoveryFault&&s.discovery568280(mapPoint)==7&&restoredDiscovery==3);
+#endif
 #ifdef RA2_RADAR_SURFACE_PIXELS
  RefreshSurfaceVirtuals table;table.width7C=refreshSurfaceWidth;RefreshSurface a{&table,2,2};std::array<std::uint8_t,8> bytes{0x34,0x12};std::int32_t depth=0,bpp=2;std::uint32_t offset=0;int views=0,restored=0;
  RadarPixelVirtuals previous{[&](auto&,auto&){++restored;return 7u;},[&](auto&,auto&,auto){++restored;}};s.pixels=[&](auto*)->const RadarPixelVirtuals&{return previous;};

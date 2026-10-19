@@ -1074,3 +1074,15 @@ target_link_libraries(surface-radar-pixels-vectors PRIVATE ra2_render OpenSSL::C
 if(BUILD_TESTING)
   add_test(NAME surface-radar-pixels-domain COMMAND surface-radar-pixels-vectors --guards)
 endif()
+
+add_executable(radar-discovery-vectors tests/radar_discovery_vectors.cpp)
+target_link_libraries(radar-discovery-vectors PRIVATE ra2_sim)
+if(BUILD_TESTING)
+  add_test(NAME radar-discovery-domain COMMAND radar-discovery-vectors --guards)
+endif()
+
+add_executable(radar-discovery-pixels-vectors tests/radar_discovery_pixels_vectors.cpp)
+target_link_libraries(radar-discovery-pixels-vectors PRIVATE ra2_render OpenSSL::Crypto)
+if(BUILD_TESTING)
+  add_test(NAME radar-discovery-pixels-domain COMMAND radar-discovery-pixels-vectors --guards)
+endif()

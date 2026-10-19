@@ -1,5 +1,31 @@
 # Handoff — original Boot Camp recovery
 
+## Shared radar discovery beneath complete pixel drawing — 2026-10-19 UTC
+
+Actual568280 signed count13C visibility now reuses the single height/map/neighbor
+kernel. Scoped binding joins both568140/568280 below632000/nonzero634030, with
+actual stock surface pixels and one borrowed table/Cell/fallback world. Preserve
+independent flags/counts, signed projection, odd-path early rejection and stored
+neighbor coordinates. Read [RADAR_DISCOVERY_1006.md](RADAR_DISCOVERY_1006.md).
+
+All1,031 isolated/2,409 composed sequences pass, including25,052 actual discovery
+calls and1,020 complete refresh callers. Fresh884-result old Unit and560-sequence
+membership proofs exactly retain their previous commands/labels/results. Twenty-
+eight Python checks, six focused CTests/profile and18 guarded replays pass.
+Original.593/28.871/.926/14.896s; native.040/.168/.034/.095s. Final config2.567/
+3.026s, build5.140/5.158s. Other costs private; task/repair wall unavailable.
+JoinedA1 matched outputs but final source guard rejected concurrent native cleanup;
+separate rebuilt freshA2 passed. First validation harness named two missing Python
+modules; corrected A2 passed. No accepted mismatch/build failure. Receipt:
+`private/boot-camp-20261019/radar-discovery-receipt-a1.json`.
+App/owner hashes retain prior106-tick SDL scope; no runtime/GUI adoption or rerun.
+
+Next actual floor and remaining House/type/actor/resolver composition on shared
+owners. Those effects, initial records/counts/divisor/direction remain supplied
+here. Count producers/stock surface startup/coverage/redraw/power/production warm/
+scan and diplomacy/action37 remain open. Ordinary SDL Objective1 and both games
+remain incomplete; goal active. No workers/Windows/downloads/runtime-read expansion.
+
 ## Stock GetPixel and actual nonzero radar pixels — 2026-10-19 UTC
 
 Actual7741D0 GetPixel now reuses the single stock lock/format/pitch/width/unlock
