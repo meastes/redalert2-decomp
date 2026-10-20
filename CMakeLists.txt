@@ -1608,3 +1608,8 @@ target_sources(ra2_assets PRIVATE src/assets/IniRecords.cpp)
 add_executable(ini-record-vectors tests/ini_record_vectors.cpp)
 target_link_libraries(ini-record-vectors PRIVATE ra2_assets)
 add_test(NAME ini-record-domain COMMAND ini-record-vectors --guards)
+
+target_sources(ra2_assets PRIVATE src/assets/IniIndexStorage.cpp)
+add_executable(ini-index-vectors tests/ini_index_vectors.cpp)
+target_link_libraries(ini-index-vectors PRIVATE ra2_assets)
+add_test(NAME ini-index-domain COMMAND ini-index-vectors --guards)

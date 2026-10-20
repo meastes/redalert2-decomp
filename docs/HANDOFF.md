@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Original INI indexes — 2026-10-20
+
+[INI index construction/growth](INI_INDEX_1006.md) now adds complete510CE0/
+510D00/5111D0/510DD0/510E70/511150/510FF0 and rechecks existing511090/511280
+on shared typed fields, with1,456 original sequences. Preserve wrapped32 byte/
+slot arithmetic, saved/late count/backing/input reads, key-before-value stores,
+late free/capacity and hot-clear-before-sorted. Heap/CRT sorting remain supplied;
+merge/removal/parser/startup remain unjoined. Native composition joins records/
+key index and actual grown Section fields/existing lookup. Normal/sanitizer each
+pass14 focused CTests and replay6,201 originals, all hits/zero misses/current
+native;46 Python tests pass. Next complete entered5109B0/510850/510A60 lifetime,
+then complete merge50E5F0/inline removal and parser50BC30 before persistent
+scenario/observer/Rules/FP and exhausted teardown. No live objectives/workers/
+runtime-read growth or new playability; both games/full goal remain incomplete.
+
+Canonical:private/ini-construction-20261020/index-fresh-a1/expected.json.
+Receipt:private/ini-index-receipt-a1.json. Exact commands/hashes/costs and the
+preflight endpoint repair are in the note. Actual destructor associations are
+inspected only; b1 candidates are superseded by aligned b2 leads.
+
+
 ## Original linked INI records — 2026-10-20
 
 [Linked INI records](INI_RECORDS_1006.md) now recovers complete40E160/40E180/

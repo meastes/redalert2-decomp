@@ -1,5 +1,9 @@
 # Original INI enumeration and section index
 
+[INI_INDEX_1006.md](INI_INDEX_1006.md) adds actual Section reserve/contains and
+key-index construction/append/lookup, separately rechecking existing Section
+value/find. Typed fields/backing are shared; merge/parser/startup stay unjoined.
+
 [INI_RECORDS_1006.md](INI_RECORDS_1006.md) now recovers node/list/entry
 construction and insertion on these same mutable links. The current native
 observer composition uses those kernels; its index/head/count projection and
