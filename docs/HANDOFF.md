@@ -1,5 +1,48 @@
 # Handoff — original Boot Camp recovery
 
+## Alpha-animation drawing — 2026-10-19
+
+Read [ALPHA_ANIMATION_1006.md](ALPHA_ANIMATION_1006.md). Complete41F1C0/41F5E0
+and forced table41F950 now draw nonempty borrowed records on the retained Renderer
+alpha plane.199 original roots compare348,442 ordered word stores,694 locks,
+48 supplied Type/cache effects and all65,537 initializer stores. Preserve the
+point pass's required cache/nonzero-expired skip versus rectangle lazy caching/
+expired drawing, saved physical slot before live backing reread, requested-right/
+bottom crop, viewport subtraction differences and pre-frame-crop mask origin/gap.
+Both raw byte and numeric-word alpha backing match. Actual6A3EF0 Cell callbacks
+and6A7820 tails compose through these effects with a nonempty diagnostic record
+associated with actual structure1019675. Its synthetic image/mask/bounds/Type
+association remains supplied; this is not original AlphaImage startup or a nested
+original frame proof. No production frame/sight/arrival/Objective1 schedule,
+surface swap or queue reset is enabled.
+
+Normal/sanitizer each replay12,466 original answers/zero misses plus424 historical
+composition answers, always current native.225/224 CTests,59 Python guards, both
+actual owners and SDL256ticks pass. Horizontal GI hashes remain unchanged.
+Original root generation16.332s excludes initial original table warmup; builds
+55.897/58.616s; owners8.928/85.976s; new replays.147/1.005s; test entry points
+10.404/33.897s; Python4.213s; SDL7.019s; composition4.874/6.516s. Concurrent costs
+are nonadditive. Initial/repair/focused builds, original warmup, failed attempts,
+manual inspection/repair and total wall time unmeasured. Initial reference-view
+assignment/build and py_compile cache-write failures, unmapped service fixture,
+out-of-plane viewport fixtures and first complete native crop mismatch remain
+recorded. Valid original answers were retained and reused after native repair.
+Receipt:`private/alpha-animation-receipt-a1.json`; detailed costs and audited
+reports:`private/alpha-animation-20261019/validation/`. Local verification is not
+independent acceptance; exact comparison/reuse commands are in the note.
+
+Next recover actual AlphaImage construction/registration and startup/cache/image
+associations on these borrowed owners, lazy cleanup41F110, expiration41F0F0 and
+complete deleting destruction41F9C0 across registries83C648/AC0D60. Inspected
+constructor leads41EBE0/41ED70 and registry initializer41EB60 are private leads,
+not executed recovery. Do not supply an empty registry to bypass startup. Then
+finish remaining phase1 effects and actual0/1/map-callback/2 composition before
+production frame/reset wiring. Genuine sight/arrival/mission-effect gates remain
+before ordinary Objective1. Existing walking:`./run.command --boot-camp-walk`;
+relaunch the rebuilt app. Only Apple Silicon macOS tested; both games incomplete;
+goal stays active. No workers/runtime-read expansion, Windows/transfer/download/
+system/Xcode/DRM change, public code/dependency or proprietary shipment.
+
 ## Rectangular visibility traversal — 2026-10-19
 
 Read [RECTANGULAR_VISIBILITY_1006.md](RECTANGULAR_VISIBILITY_1006.md).

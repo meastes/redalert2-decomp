@@ -2609,7 +2609,29 @@ int main(int argc,char** argv){try{
                     require(n==2,"Visibility raster must write alpha words");++visibilityPixels;
                 });
             };
-            const auto animation=[&](PixelPoint,const PixelRect& r){++animationRequests;require(&r==&logical,"Animation caller clip identity differs");};
+            // Nonempty diagnostic AlphaImage association on the actual structure
+            // identity and retained Renderer alpha plane. Original construction,
+            // Type+AC loading, bounds/startup and mask association remain supplied.
+            Bytes animationImage(32+60*30,63);std::fill_n(animationImage.begin(),32,0);
+            animationImage[6]=1;animationImage[12]=60;animationImage[14]=30;animationImage[28]=32;
+            std::array<std::uint8_t,1800> animationMask{};
+            for(std::size_t i=0;i<animationMask.size();++i)animationMask[i]=(i%3==0)?0x20:0;
+            AlphaAnimationRecord animationRecord{warm->missionWorld().structureResident(1019675).identity,{},animationImage,0};
+            std::array<AlphaAnimationRecord*,1> animationSlots{&animationRecord};
+            AlphaAnimationServices animationServices;
+            animationServices.count=[]{return 1;};animationServices.backing=[&]{return std::span<AlphaAnimationRecord*>(animationSlots);};
+            animationServices.tileMask=animationMask;int imageQueries=0;std::size_t animationPixels=0;
+            animationServices.typeImage84=[&](const void* associated){
+                require(associated==warm->missionWorld().structureResident(1019675).identity,"Animation must retain actual associated structure identity");
+                ++imageQueries;return std::span<const std::uint8_t>(animationImage);};
+            frame.initializeAlphaAnimationTable();
+            const auto anchorAnimation=[&](PixelPoint p){const auto v=frame.cellRedrawView();
+                animationRecord.bounds28={v.originB0+p.x-v.viewportX,v.originB4+p.y-v.viewportY,60,30};};
+            const auto animationTrace=[&](auto at,auto n,auto){require(n==2&&std::uint64_t(at)+n<=frame.frameAlphaPlane().size()*2,"Animation must use retained alpha words");++animationPixels;};
+            const auto animation=[&](PixelPoint p,const PixelRect& r){
+                ++animationRequests;require(&r==&logical,"Animation caller clip identity differs");anchorAnimation(p);
+                frame.drawAlphaAnimations(true,p,r,animationServices,animationTrace);
+            };
             frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,256,[]{return true;},terrainDraw,animation,
                 [&](const PixelRect&){++rectangleRequests;},alphaTrace);
             require(terrainRequests==queued.countE0&&animationRequests==queued.countE0&&rectangleRequests==flagged&&alphaStores>0,
@@ -2629,6 +2651,11 @@ int main(int argc,char** argv){try{
                 [&](auto,auto,auto){++fogPixels;});
             require(fogPixels>0&&fogWorld->visibilityWorld().state().maskCalls==fogState.maskCalls+2&&snapshot(*warm)==warmBeforeFog,
                 "Explicit fog-enabled clone must use its own Cell masks and shared alpha effect without mutating its source owner");
+            require(animationPixels>0&&!imageQueries,"Actual queued point animation must draw a nonempty cached registry without a Type query");
+            // Rectangle pass independently resolves the supplied Type child and
+            // deliberately draws an expired record; point pass did not expire it.
+            animationRecord.image38={};animationRecord.expired3c=128;anchorAnimation({2,3});
+            const auto previousAnimationPixels=animationPixels;
             terrainRequests=animationRequests=rectangleRequests=0;alphaStores=0;
             std::size_t rectanglePixels=0;int rectangleAnimationRequests=0;
             const auto beforeRectangleMasks=warm->visibilityWorld().state().maskCalls;
@@ -2636,11 +2663,14 @@ int main(int argc,char** argv){try{
                 [&](const PixelRect& rectangle){
                     ++rectangleRequests;
                     warm->visibilityWorld().drawVisibilityRectangle(frame,rectangle,[]{return true;},
-                        [&](const PixelRect& tail){++rectangleAnimationRequests;require(&tail==&rectangle,"Rectangle animation must retain request identity");},
+                        [&](const PixelRect& tail){++rectangleAnimationRequests;require(&tail==&rectangle,"Rectangle animation must retain request identity");
+                            frame.drawAlphaAnimations(false,{},tail,animationServices,animationTrace);},
                         [&](auto,auto n,auto){require(n==2,"Rectangle drawing must write alpha words");++rectanglePixels;});
                 },alphaTrace);
             require(!terrainRequests&&!animationRequests&&rectangleRequests==flagged+1&&alphaStores>0,
                 "Full terrain redraw must still refresh flagged dirty regions after its viewport request");
+            require(animationPixels>previousAnimationPixels&&imageQueries==1&&!animationRecord.image38.empty(),
+                "Actual full/dirty rectangle animation must lazily cache once and draw expired records on retained alpha");
             require(rectanglePixels>0&&rectangleAnimationRequests==rectangleRequests&&
                 warm->visibilityWorld().state().maskCalls>beforeRectangleMasks,
                 "Full/dirty rectangle traversal must reach actual shared Cell masks and alpha pixels, then request each animation tail");

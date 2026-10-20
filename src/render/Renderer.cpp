@@ -179,6 +179,21 @@ void Renderer::drawVisibilityMask(bool fog,const PixelPoint& point,const PixelRe
     s.address411230=[&](PixelPoint p){return framePlaneAddress(view(),p,address);};
     drawVisibilityRaster(fog,visibilityRasterCache_,point,clip,frame,s,stores);
 }
+void Renderer::drawAlphaAnimations(bool pointPass,const PixelPoint& point,const PixelRect& clip,
+        AlphaAnimationServices s,const FillStoreTrace& stores){
+    if(!alphaCombination_.initialized)throw std::invalid_argument("Alpha animation table startup unbound");
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=alpha_.size()||alpha_.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Animation alpha plane not prepared");
+    const std::uint32_t begin=0,end=std::uint32_t(alpha_.size()*2),extent=end,buffer=0;const std::int32_t bpp=2;
+    const auto surface=[&]{return SurfacePixelView{renderWidth_,terrainAlphaLock_,bpp,buffer,{},alpha_,true};};
+    const auto view=[&]{return FrameDepthView{frameAlphaOffset_,begin,end,extent,renderWidth_,{{},alpha_}};};
+    FrameDepthServices address;address.lock5c=[&](int x,int y){return lockSurfacePixels(surface(),x,y);};
+    address.unlock60=[&]{unlockSurfacePixels(surface());};
+    s.origin=[&]{return PixelPoint{tacticalViewport_.originX,tacticalViewport_.originY};};
+    s.viewport=[&]{const auto v=cellRedrawView();return PixelPoint{v.viewportX,v.viewportY};};
+    s.alpha=view;s.address411230=[&](PixelPoint p){return framePlaneAddress(view(),p,address);};
+    ra2::drawAlphaAnimations(pointPass,point,clip,alphaCombination_,s,stores);
+}
 void Renderer::drawVisibilityRectangle(const PixelRect& requested,RectangularVisibilityServices s){
     const auto view=cellRedrawView();const PixelRect viewport{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
     s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};

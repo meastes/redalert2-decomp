@@ -1,5 +1,16 @@
 # Architecture and bounded milestone
 
+[Alpha-animation drawing](ALPHA_ANIMATION_1006.md) now recovers complete
+41F1C0/41F5E0 and forced table41F950.199 original roots compare348,442 ordered
+alpha stores,694 locks,48 Type/cache effects and all65,537 initializer stores.
+Point/rectangle cache, expiration, crop and viewport differences are preserved.
+Actual queued Boot Camp callbacks use the retained Renderer alpha plane with a
+nonempty diagnostic record tied to actual structure1019675; its image/mask/
+bounds/Type association remains explicitly supplied. Construction/registration,
+image startup, lazy cleanup/expiration/destruction and remaining phase1 effects
+precede production frame wiring. No frame/sight/arrival/Objective1 scheduling,
+surface swap or queue reset; no nested-original whole-frame claim.
+
 [Rectangular visibility traversal](RECTANGULAR_VISIBILITY_1006.md) now recovers
 complete6A7820 with actual affine/FTOL/projection/intersection children and binds
 it to the same actual Boot Camp Cell/mask and Renderer alpha owners.1,068 original
