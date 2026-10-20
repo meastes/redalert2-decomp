@@ -1585,3 +1585,11 @@ add_executable(team-observer-definitions-vectors tests/team_observer_definitions
 target_link_libraries(team-observer-definitions-vectors PRIVATE ra2_assets)
 add_test(NAME team-observer-definitions-domain COMMAND team-observer-definitions-vectors --guards)
 add_test(NAME team-observer-definitions-composition COMMAND team-observer-definitions-vectors --composition)
+
+target_sources(ra2_assets PRIVATE src/assets/IniEnumeration.cpp)
+add_executable(ini-enumeration-vectors tests/ini_enumeration_vectors.cpp)
+target_link_libraries(ini-enumeration-vectors PRIVATE ra2_assets)
+add_test(NAME ini-enumeration-domain COMMAND ini-enumeration-vectors --guards)
+add_executable(ini-observer-composition tests/ini_observer_composition.cpp)
+target_link_libraries(ini-observer-composition PRIVATE ra2_assets)
+add_test(NAME ini-observer-composition COMMAND ini-observer-composition)

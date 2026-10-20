@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Original INI enumeration — 2026-10-20
+
+Read [INI_ENUMERATION_1006.md](INI_ENUMERATION_1006.md). Complete count50CB00,
+key50CE00, hot511260, find511280 and borrowed-value511090 now have818 original
+sequences with actual zero-state493FC0/494190 CRC. Preserve shared count/cache/
+index and linked nodes, raw bytes/no case folding/padding, signed index search,
+qsort-clear-hot-before-sorted stores, repeated late lookup and wrapped decrement.
+CRT qsort and decoded index/list/text/startup remain supplied/unjoined. Native
+composition feeds linked zeta/alpha order into the actual observer caller; it is
+separate from original parent/child evidence and from actual scenario startup.
+Normal/sanitizer each pass10 focused CTests and replay3,750 originals, all hits/
+zero misses/current native;34 Python tests pass. Fresh-a2 generation.637s;
+focused builds9.655/8.365s. The failed pre-write-hook mutation attempt, exact
+commands/hashes/costs and supplied scopes are in the note. Canonical:
+private/ini-enumeration-20261020/fresh-a2/expected.json. Receipt:
+private/ini-enumeration-receipt-a1.json. No broad SDL rerun for this unwired layer;
+local verification is not independent acceptance or new playability.
+Next recover actual INI text/index/list construction and duplicate/replacement
+behavior before persistent observer/Type/Rules/FP owners, entered Tag/base
+lifetime children and exhausted tick8. Do not assume sorted-map order or an
+empty original registry. AC0C18/Neuron startup and transferred-GI movement6BA990
+remain open before genuine Team/arrival/sight/SDL objectives. No workers/runtime
+executable-read growth; base RA2/YR and the full goal remain incomplete.
+
+
 ## Team observer definition enumeration — 2026-10-20
 
 Read [TEAM_OBSERVER_DEFINITIONS_1006.md](TEAM_OBSERVER_DEFINITIONS_1006.md).
