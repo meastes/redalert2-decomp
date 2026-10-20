@@ -25,15 +25,20 @@ authorized resume.
 
 The one-time pass covers823 existing sources, no new recovery credit.
 [Source navigation](RECOVERED_SOURCE_INDEX.md) groups supported offsets, equality,
-search and persistence operations by purpose. Source filenames remain stable;
-function/symbol names are descriptive.789 one-line word helpers use four bounded
+search and persistence operations by purpose. The later bounded
+[filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) moves those same 823 files
+to descriptive actual filenames under supported purpose directories, preserving
+every source byte. Canonical manifest paths are authoritative; the index
+supplements the tree. Function/symbol names are unchanged by the moves.789 one-line word helpers use four bounded
 shared storage views with unique per-address owner classes retained.34 COM
 serializers now use SavePersistableCollection_ADDRESS names, including00658940.
 Remaining game/class identities are explicitly unknown. See
 [scope, deferrals and verification](ACCEPTED_SOURCE_CATCHUP_20261020.md).
 All other5,957 source files, original evidence and matching coverage are unchanged.
-The fresh full build matches all target bytes in 282.520s; receipt
-`build/catchup-fresh/build-receipt.json`.35 tool tests pass. The goal remains
+The later filename correction fresh build matches all target bytes in281.267s;
+receipt `build/named-paths-fresh/build-receipt.json`, SHA256
+`a00888781d3bf29d62f2b58936a3d8f79219097f0dfeecd03eed231b710723c8`.
+39 focused tool tests and three actual generator checks pass. The goal remains
 paused and unchanged; this pass assigns no further recovery or permanent cleanup.
 
 ## Ownership and accepted state
@@ -182,7 +187,8 @@ already under examination. Each family retains supported purpose, meaningful
 function/symbol/parameter/local names, observed layouts/interfaces and important
 unknowns. Name an understood operation even if its concrete game class or original
 developer name is unknown; preserve stable address provenance. The earlier f63b6362 naming guidance is now implemented as
-`SavePersistableCollection_00658940`; the bounded catch-up preserves its original
+`SavePersistableCollection_00658940` in the actual descriptive persistence filename;
+the bounded catch-up preserves its original
 ABI, numeric bindings and failure/reload quirks. The source index supplies current
 navigation without claiming the concrete game collection is understood.
 

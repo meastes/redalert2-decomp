@@ -9,22 +9,12 @@ import re
 from pathlib import Path
 
 from coff import Coff
+from source_paths import source_path
 from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def source_path(repository, value):
-    path = Path(value)
-    require(not path.is_absolute() and path.as_posix() == value and '..' not in path.parts,
-            'Noncanonical source path')
-    require(len(path.parts) == 3 and path.parts[:2] == ('src', 'recovered') and path.suffix == '.cpp',
-            'Source outside canonical tree')
-    resolved = (repository / path).resolve()
-    require(resolved.is_relative_to((repository / 'src/recovered').resolve()), 'Source escapes tree')
-    return resolved
 
 
 def validate_headers(repository, catalog):
@@ -89,7 +79,11 @@ def validate_catalog(repository, catalog):
         require(row['full_extent_bytes'] == row['body_bytes'] + row['padding_bytes'], 'Extent size differs')
         require(row['entry'] not in entries and row['source'] not in paths and row['source_order'] not in orders,
                 'Duplicate canonical entry/source/order')
-        require(row['source'] == 'src/recovered/%08x.cpp' % va, 'Noncanonical source name')
+        if row.get('semantic_name'):
+            require(Path(row['source']).stem == row['semantic_name'] and
+                    len(Path(row['source']).parts) > 3 and
+                    row['semantic_name'].endswith('_%08x' % va),
+                    'Understood operation requires descriptive filename and purpose directory')
         require(row['population'] in ids, 'Missing bound population')
         require(row['options'] in [['/O2', '/Ob2', '/G5', '/Gy'],
                                   ['/O1', '/Ob2', '/G5', '/Gy'],

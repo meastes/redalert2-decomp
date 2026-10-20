@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools/original_target'))
 
 HERE = Path(__file__).resolve().parent
 GENERATOR = HERE / 'generate_word_storage_family.py'
@@ -55,13 +58,18 @@ class ReadableGeneratorTests(unittest.TestCase):
                          '_base_dispatch_'+key:0x403000, '_derived_dispatch_'+key:0x403040})])
         self.plan_path = self.work / 'plan.json'
         self.plan_path.write_text(json.dumps(self.plan))
+        self.canonical_source='src/recovered/storage/InitializeStorage_00401000.cpp'
+        (self.repo/'manifests').mkdir()
+        self.catalog_path=self.repo/'manifests/original_target.json'
+        self.catalog_path.write_text(json.dumps(dict(target=self.plan['target'],
+            regions=[dict(entry=self.entry,source=self.canonical_source)])))
 
     def generate(self, output):
         return generator.render_family(self.repo, self.plan_path, self.template,
                                        self.exe, self.bindings, output)
 
     def test_manual_canonical_comments_and_names_survive_regeneration(self):
-        canonical = self.repo / 'src/recovered/00401000.cpp'
+        canonical = self.repo / self.canonical_source
         canonical.parent.mkdir(parents=True)
         canonical.write_text('// Hand-edited context must survive.\nclass ManuallyNamedStorage {};\n')
         before = canonical.read_bytes()
@@ -70,8 +78,16 @@ class ReadableGeneratorTests(unittest.TestCase):
         self.generate(first)
         self.generate(second)
         self.assertEqual(canonical.read_bytes(), before)
-        self.assertEqual((first/'00401000.cpp').read_bytes(), (second/'00401000.cpp').read_bytes())
-        self.assertNotEqual(canonical.read_bytes(), (first/'00401000.cpp').read_bytes())
+        self.assertEqual((first/self.canonical_source).read_bytes(), (second/self.canonical_source).read_bytes())
+        self.assertNotEqual(canonical.read_bytes(), (first/self.canonical_source).read_bytes())
+
+    def test_unsafe_canonical_mapping_refuses_before_output(self):
+        for source in ['../outside.cpp','/outside.cpp','src/recovered/../../outside.cpp']:
+            catalog=json.loads(self.catalog_path.read_bytes());catalog['regions'][0]['source']=source
+            self.catalog_path.write_text(json.dumps(catalog))
+            output=self.repo/'private/rejected-path'
+            with self.subTest(source=source),self.assertRaises(ValueError):self.generate(output)
+            self.assertFalse(output.exists())
 
     def test_canonical_or_existing_output_refuses(self):
         for output in [self.repo/'src/recovered/new', self.work]:

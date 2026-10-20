@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from source_paths import source_path
 
 APPROVED_STATUS = 'independent-original-freeze-approved-for-bounded-source-modeling'
 
@@ -56,9 +57,14 @@ def render_family(repository, plan_path, template_path, executable, evidence_pat
             'Held entries differ; do not generate refused source')
     require(set(ready) == {row['entry'] for row in plan['regions']}, 'Planned source entries differ')
     require(len({row['entry'] for row in plan['regions']}) == len(plan['regions']), 'Duplicate source entries')
+    catalog = json.loads((repository / 'manifests/original_target.json').read_bytes())
+    require(catalog['target'] == plan['target'], 'Wrong canonical target')
+    current = {row['entry']: row for row in catalog['regions']}
     sources = []
     for row in plan['regions']:
         entry = row['entry']
+        canonical = current[entry]
+        source_path(repository, canonical['source'])
         fact = ready[entry]
         require(row['body_bytes'] == fact['body_bytes'] == 93 and row['padding_bytes'] == fact['padding_bytes'] == 3,
                 'Unsupported family extent')
@@ -71,13 +77,14 @@ def render_family(repository, plan_path, template_path, executable, evidence_pat
         require(row['references'] == expected_references, 'Original field/call bindings differ')
         source = template.replace('@ENTRY@', key).replace('@TARGET_SHA256@', plan['target']['sha256']).encode('utf-8')
         require(digest(source) == row['source_sha256'], 'Rendered source differs from frozen readable family')
-        sources.append((row, source))
+        sources.append((dict(row, canonical_source=canonical['source']), source))
     # Every original/model check precedes output creation. Canonical files are
     # neither consulted as templates nor opened for writing.
     output.mkdir(parents=True, exist_ok=False)
     candidates = []
     for row, source in sources:
-        path = output / ('%08x.cpp' % row['entry'])
+        path = output / row['canonical_source']
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(source)
         candidates.append(dict(row, source=str(path), source_sha256=digest(source)))
     manifest = dict(schema='ra2-readable-candidate-family-v1', target=plan['target'],

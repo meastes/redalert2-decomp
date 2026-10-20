@@ -71,8 +71,36 @@ class CanonicalBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Uncatalogued'):validate_catalog(self.root,self.catalog([self.row()]))
 
     def test_path_escape_refuses(self):
-        for path in ['../outside.cpp','src/recovered/../../../outside.cpp','/src/recovered/a.cpp','src//recovered/a.cpp']:
+        for path in ['../outside.cpp','src/recovered/../../../outside.cpp','/src/recovered/a.cpp','src//recovered/a.cpp',
+                     'src/recovered/family/../a.cpp','src/recovered/./a.cpp',
+                     'src/recovered/family/evil\\name.cpp','src/recovered/family/a.h']:
             with self.subTest(path=path),self.assertRaises(ValueError):source_path(self.root,path)
+
+    def test_nested_descriptive_catalog_path_is_authoritative(self):
+        row=self.row();row['semantic_name']='KnownOperation_00401000'
+        row['source']='src/recovered/purpose/KnownOperation_00401000.cpp'
+        nested=self.root/row['source'];nested.parent.mkdir();self.source.rename(nested)
+        validate_catalog(self.root,self.catalog([row]))
+        self.assertEqual(source_path(self.root,row['source']),nested.resolve())
+        row['semantic_name']='DifferentOperation_00401000'
+        with self.assertRaisesRegex(ValueError,'descriptive filename'):
+            validate_catalog(self.root,self.catalog([row]))
+
+    def test_source_symlink_escape_refuses(self):
+        outside=self.root/'outside.cpp';outside.write_text('void outside() {}')
+        alias=self.source.parent/'alias.cpp';alias.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError,'escapes tree'):
+            source_path(self.root,'src/recovered/alias.cpp')
+        directory=self.source.parent/'escape';directory.symlink_to(self.root,target_is_directory=True)
+        with self.assertRaisesRegex(ValueError,'escapes tree'):
+            source_path(self.root,'src/recovered/escape/outside.cpp')
+
+    def test_duplicate_mapping_and_missing_source_refuse(self):
+        first=self.row();second=dict(first,entry=0x402000,source_order=1)
+        with self.assertRaisesRegex(ValueError,'Duplicate'):
+            validate_catalog(self.root,self.catalog([first,second]))
+        self.source.unlink()
+        with self.assertRaises(FileNotFoundError):validate_catalog(self.root,self.catalog([first]))
 
     def test_overlap_and_duplicate_order_refuse(self):
         first=self.row();second=dict(first,entry=0x401001,source='src/recovered/00401001.cpp')

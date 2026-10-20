@@ -61,3 +61,9 @@ exact byte coverage and formatting alone do not establish that endpoint. See the
 The [one-time accepted-source catch-up](docs/ACCEPTED_SOURCE_CATCHUP_20261020.md)
 names823 operations and expands789 one-line sources, with zero new-byte credit.
 The fresh complete build still matches every target byte; the goal remains paused.
+
+Understood operations use descriptive actual filenames with address suffixes in
+conservative purpose/family directories; unknown/discovery files may remain
+address-only. The [source index](docs/RECOVERED_SOURCE_INDEX.md) supplements that
+tree. [823 byte-identical moves](docs/ACCEPTED_SOURCE_PATHS_20261020.md) and their
+canonical mappings preserve existing coverage, options and bindings.

@@ -238,7 +238,7 @@ def main():
     destination.mkdir(parents=True,exist_ok=False)
     # Pin authored tools and source catalog at build start. Verify again at end.
     inputs=[args.manifest,REPOSITORY/'manifests/toolchain.json',
-            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','verify_manifest.py','coff.py']]]
+            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','source_paths.py','verify_manifest.py','coff.py']]]
     fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
     compiled=compile_sources(config,catalog,destination)
     manifest=audit.verify_fresh(destination,compiled)

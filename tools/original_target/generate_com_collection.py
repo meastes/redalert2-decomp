@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+from source_paths import source_path
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_REPOSITORY = HERE.parents[1]
@@ -36,6 +37,7 @@ def main():
     planned = []
     for frozen in plan['regions']:
         row = current[frozen['entry']]
+        source_path(repository, row['source'])
         if (row['source'] != frozen['source'] or row['body_bytes'] != 127 or
             row['padding_bytes'] != 1 or row['population'] != 'population-26' or
             set(row['references'].values()) != {0x7afcd0, 0x79a5e8}):
@@ -51,7 +53,7 @@ def main():
     # Read-only snapshots show manual canonical work; they never seed destructive edits.
     observed = {}
     for row in planned:
-        source = repository / row['source']
+        source = source_path(repository, row['source'])
         observed[row['source']] = digest(source)
     output.mkdir(parents=True, exist_ok=False)
     shared = output / 'src/shared/com_collection.hpp'

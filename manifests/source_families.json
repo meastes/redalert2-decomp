@@ -5,7 +5,7 @@
     "size": 4485392
   },
   "canonical_manifest": "manifests/original_target.json",
-  "canonical_manifest_sha256": "db0b903d25769facdb723f8576a08798b6f900c9a11f0649bc23bb343cdde5ab",
+  "canonical_manifest_sha256": "9d8d89599d0145261bda506182b09e07715365d1d2b1be93d470263fb022eddc",
   "scope": "823 sources changed by bounded already-accepted catch-up; no recovery credit. Current symbol/source/hash truth is canonical manifest.",
   "families": [
     {
@@ -17,7 +17,7 @@
         "entry": "0x0040b210",
         "function": "GetGuardedScaledOffset_0040b210",
         "symbol": "?GetGuardedScaledOffset_0040b210@WordOffset_40b210@@QBEII@Z",
-        "source": "src/recovered/0040b210.cpp"
+        "source": "src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp"
       },
       "member_entries": [
         "0x0040b210",
@@ -372,7 +372,7 @@
         "entry": "0x0040b610",
         "function": "EqualWordSequences_0040b610",
         "symbol": "?EqualWordSequences_0040b610@Loop_40b610@@QBE_NABV1@@Z",
-        "source": "src/recovered/0040b610.cpp"
+        "source": "src/recovered/word_sequences/EqualWordSequences_0040b610.cpp"
       },
       "member_entries": [
         "0x0040b610",
@@ -550,7 +550,7 @@
         "entry": "0x0040b730",
         "function": "FindFirstWordIndexGuarded_0040b730",
         "symbol": "?FindFirstWordIndexGuarded_0040b730@Loop_40b730@@QBEHABI@Z",
-        "source": "src/recovered/0040b730.cpp"
+        "source": "src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp"
       },
       "member_entries": [
         "0x0040b730",
@@ -878,7 +878,7 @@
         "entry": "0x00658940",
         "function": "SavePersistableCollection_00658940",
         "symbol": "@SavePersistableCollection_00658940@8",
-        "source": "src/recovered/00658940.cpp"
+        "source": "src/recovered/persistence/SavePersistableCollection_00658940.cpp"
       },
       "member_entries": [
         "0x006580c0",

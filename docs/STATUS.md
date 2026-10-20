@@ -13,7 +13,7 @@ owners update it with accepted evidence, not every speculative inventory change.
 | Separate frozen NOP padding | 57,623 bytes |
 | Remaining original `.text` scaffold | 3,494,820 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Bounded catch-up: fresh6,780 tracked sources/40 groups, complete packaged file exact in 282.520s |
+| Source reproduction/build | Descriptive-path correction: fresh6,780 tracked sources/40 groups, complete packaged file exact in 281.267s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
@@ -120,7 +120,26 @@ and unresolved field roles remain unknown. All5,957 other sources are unchanged.
 Zero recovered-byte credit; all prior interval/body/padding/scaffold accounting,
 options and numeric reference bindings are preserved.35 synthetic tool tests,
 focused823 complete extents/actual bindings and one fresh full build pass.
-Current receipt: `build/catchup-fresh/build-receipt.json`, **282.520s**,
+Catch-up receipt: `build/catchup-fresh/build-receipt.json`, **282.520s**,
 SHA256 `3827f2cd5cca62713f91da77e94fa10e63557899bc386ee7bfe842cf6157b28a`. Regeneration preserved canonical manual comments and named sources.
 Goal is still paused and its condition unchanged. This catch-up creates no permanent
 cleanup lane or further recovery assignment.
+
+## Descriptive actual source paths
+
+[Bounded correction](ACCEPTED_SOURCE_PATHS_20261020.md): exactly823 byte-identical
+source moves into `address_offsets/`, `word_sequences/` and `persistence/`, using
+descriptive operation filenames with address suffixes. No wrappers or copies at
+old paths; all5,957 other sources unchanged. Canonical paths drive build and all
+three family generators; the index supplements the actual source tree. Compiler
+populations/options/order, bindings, coverage and source hashes remain unchanged.
+Historical receipts stay unchanged, with a separate tracked old/new-path ledger.
+
+39 focused tests and actual three-generator regeneration/manual-preservation
+checks pass. Single fresh complete build: `build/named-paths-fresh/build-receipt.json`,
+**281.267s**, receipt SHA256
+`a00888781d3bf29d62f2b58936a3d8f79219097f0dfeecd03eed231b710723c8`.
+All4,485,392 packaged bytes match the target SHA256. Raw linker output differs
+at7,606,784 bytes; four payloads and3,127,748 zero-tail bytes checked before
+original metadata retention. Independent bounded review and limits are recorded
+in the correction note. Zero new recovery; goal remains paused and unchanged.
