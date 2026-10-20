@@ -65,6 +65,7 @@ private:
     BootCampVisibilityWorld(const BootCampVisibilityWorld&,MutableUnitMap&,BootCampMissionWorld&,
         std::function<CellClosestResidentServices(int)>,std::function<bool(int,int)>,std::function<double(double)>);
     CellVisibilityState& cell(TerrainCellPoint);
+    CellVisibilityState& cellAtIndex(std::int32_t,TerrainCellPoint);
     const CellVisibilityState& identity(int) const;
     CellVisibilityState& radarCell(const MapCellInput&);
     bool change(TerrainCellPoint,int house,std::uint32_t childArgument,std::optional<std::uint32_t> refreshRules);
@@ -97,6 +98,8 @@ public:
     // Explicit only: does not produce discovery, schedule a frame or clear queues.
     void drawCellVisibility(int identity,const PixelPoint&,const PixelRect&,Renderer&,
         const FillStoreTrace& stores={});
+    void drawVisibilityRectangle(Renderer&,const PixelRect&,const std::function<bool()>& terrainPresent,
+        const std::function<void(const PixelRect&)>& animation,const FillStoreTrace& stores={});
     // Explicit ordinary Building query over the existing table/shared fallback.
     // Numeric light state is borrowed from the receiving renderer, not copied.
     std::int16_t buildingAmbient(std::uint32_t packedCell,

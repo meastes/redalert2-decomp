@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampVisibilityWorld.hpp"
 #include "render/Renderer.hpp"
+#include "assets/MapOverlayLoading.hpp"
 #include "sim/CellVisibilityChange.hpp"
 #include "sim/CellVisibilityDiscovery.hpp"
 #include "sim/CellVisibilityMask.hpp"
@@ -102,7 +103,10 @@ std::unique_ptr<BootCampVisibilityWorld> BootCampVisibilityWorld::clone(MutableU
     return std::unique_ptr<BootCampVisibilityWorld>(new BootCampVisibilityWorld(*this,map,mission,std::move(residents),std::move(discovered),std::move(squareRoot)));
 }
 CellVisibilityState& BootCampVisibilityWorld::cell(TerrainCellPoint point){
-    const int index=slot(point);CellVisibilityState* found=nullptr;
+    return cellAtIndex(slot(point),point);
+}
+CellVisibilityState& BootCampVisibilityWorld::cellAtIndex(std::int32_t index,TerrainCellPoint point){
+    CellVisibilityState* found=nullptr;
     if(index>=0&&index<int(table_.size()))found=table_[std::size_t(index)];
     if(!found){map_.fallback.input.position={point.x,point.y};fallback_.point=point;++state_.fallbackStores;state_.fallbackPoint=point;found=&fallback_;}
     ++state_.mapQueries;state_.lastCell=found->identity;return *found;
@@ -279,6 +283,21 @@ void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,
     ++state_.revealAreas;if(sight){if(std::uint8_t(request.fixed2))++state_.sightRemovals;else ++state_.sightAdds;}
     revealArea(request.coordinates,request.range,const_cast<RevealAreaHouse*>(requested),request.forwarded1,
         request.forwarded2,request.fixed0,request.fixed1,request.fixed2,world,tables,state,services);
+}
+void BootCampVisibilityWorld::drawVisibilityRectangle(Renderer& renderer,const PixelRect& requested,
+        const std::function<bool()>& present,const std::function<void(const PixelRect&)>& animation,const FillStoreTrace& stores){
+    RectangularVisibilityServices s;
+    s.coordinateCell548000=[this](Coord p){
+        const auto x=p.x/256,y=p.y/256;
+        return cellAtIndex(signed32(std::uint32_t(y)*512u+std::uint32_t(x)),
+            {std::bit_cast<std::int16_t>(std::uint16_t(x)),std::bit_cast<std::int16_t>(std::uint16_t(y))}).point;
+    };
+    s.terrainPresent=present;
+    s.permitted54aab0=[this](TerrainCellPoint p){return std::uint8_t(overlayMapPositionPermitted({p.x,p.y},map_.width,map_.height));};
+    s.cell548070=[this](TerrainCellPoint p){return cell(p).identity;};
+    s.draw475520=[&](int id,const PixelPoint& p,const PixelRect& clip){drawCellVisibility(id,p,clip,renderer,stores);};
+    s.animation41f5e0=animation;
+    renderer.drawVisibilityRectangle(requested,std::move(s));
 }
 void BootCampVisibilityWorld::drawCellVisibility(int id,const PixelPoint& point,const PixelRect& clip,
         Renderer& renderer,const FillStoreTrace& stores){

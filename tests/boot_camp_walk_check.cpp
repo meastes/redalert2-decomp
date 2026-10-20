@@ -2630,10 +2630,20 @@ int main(int argc,char** argv){try{
             require(fogPixels>0&&fogWorld->visibilityWorld().state().maskCalls==fogState.maskCalls+2&&snapshot(*warm)==warmBeforeFog,
                 "Explicit fog-enabled clone must use its own Cell masks and shared alpha effect without mutating its source owner");
             terrainRequests=animationRequests=rectangleRequests=0;alphaStores=0;
+            std::size_t rectanglePixels=0;int rectangleAnimationRequests=0;
+            const auto beforeRectangleMasks=warm->visibilityWorld().state().maskCalls;
             frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,1,[]{return true;},terrainDraw,animation,
-                [&](const PixelRect&){++rectangleRequests;},alphaTrace);
+                [&](const PixelRect& rectangle){
+                    ++rectangleRequests;
+                    warm->visibilityWorld().drawVisibilityRectangle(frame,rectangle,[]{return true;},
+                        [&](const PixelRect& tail){++rectangleAnimationRequests;require(&tail==&rectangle,"Rectangle animation must retain request identity");},
+                        [&](auto,auto n,auto){require(n==2,"Rectangle drawing must write alpha words");++rectanglePixels;});
+                },alphaTrace);
             require(!terrainRequests&&!animationRequests&&rectangleRequests==flagged+1&&alphaStores>0,
                 "Full terrain redraw must still refresh flagged dirty regions after its viewport request");
+            require(rectanglePixels>0&&rectangleAnimationRequests==rectangleRequests&&
+                warm->visibilityWorld().state().maskCalls>beforeRectangleMasks,
+                "Full/dirty rectangle traversal must reach actual shared Cell masks and alpha pixels, then request each animation tail");
             require(frame.frameDirtyRegions().count==retainedRegions.count&&frame.frameDirtyRegions().slots.size()==retainedRegions.slots.size()&&
                 std::equal(retainedColors.begin(),retainedColors.end(),frame.frameColorPlane().begin())&&
                 std::equal(retainedDepth.begin(),retainedDepth.end(),frame.frameDepthPlane().begin())&&frame.terrainAlphaLock()==0,
