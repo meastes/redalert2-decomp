@@ -52,6 +52,15 @@ relaunch the rebuilt app. Only Apple Silicon macOS tested; both games incomplete
 goal active. No workers/runtime-read expansion, Windows/transfer/download/system/
 Xcode/DRM change, public authored code/dependency or proprietary shipment.
 
+Lifecycle delivery commit:`e206bf3`; its ignored receipt confirms clean delivery
+and current source/audit/binary identities, including38 retained runners and both
+composition binaries. Follow-up aligned inspection pins complete5D3890 (824bytes/
+265instructions), initializer41EB60 and shutdown41EBA0. The subsystem note records
+the producer's independent Type/image queries, signed centering, redraw even after
+allocation failure and shutdown's retained count. These are inspection findings,
+not new executed proofs. Next bind/test the actual producer and startup association;
+do not infer those effects from the diagnostic constructor sequence.
+
 ## Alpha-animation drawing — 2026-10-19
 
 Read [ALPHA_ANIMATION_1006.md](ALPHA_ANIMATION_1006.md). Complete41F1C0/41F5E0
