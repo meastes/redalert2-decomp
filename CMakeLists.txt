@@ -1468,3 +1468,7 @@ add_test(NAME team-membership-domain COMMAND team-membership-vectors --guards)
 add_executable(team-recruitment-vectors tests/team_recruitment_vectors.cpp)
 target_include_directories(team-recruitment-vectors PRIVATE src)
 add_test(NAME team-recruitment-domain COMMAND team-recruitment-vectors --guards)
+
+add_executable(team-readiness-vectors tests/team_readiness_vectors.cpp)
+target_include_directories(team-readiness-vectors PRIVATE src)
+add_test(NAME team-readiness-domain COMMAND team-readiness-vectors --guards)

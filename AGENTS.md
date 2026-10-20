@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TEAM_READINESS_1006.md`. Complete readiness6B8BB0/sum6B6B30 and
+Script cursor/query children now have562 original sequences and explicit actual
+Team/Script owner composition. Map-to-Type initialization and TypeAB/A7 remain
+supplied; destruction refuses unbound children. Empty/partial/full recruitment and
+clone/source-destruction isolation pass. Numeric Script values imply no effects.
+Next recover bounded complete Team AI6B7AD0, including pre-ready6BA1A0 and entered
+children/dispatch before scheduling. No hardcoded fill loop or runtime-read expansion.
+
+
 - Read `docs/TEAM_RECRUITMENT_1006.md`. Complete6B91C0 kind16 paths select
   existing GIs with original group/distance/admission order, ordinary E1 null
   target clear and AddMember.202 original sequences verify the parent/actual

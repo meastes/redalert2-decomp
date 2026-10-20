@@ -66,8 +66,10 @@ Team parent through shared physical registries. Its actual loading0 ->1 call
 bypasses limits, allocates156 bytes and enters6B7430(Type,House,0). The constructor
 then constructs actual Tag6B3870/Trigger6ED220 and Script668730 children.
 Complete admission6B8DC0 is now verified and bound read-only. Next recover
-bounded complete Team AI6B7AD0 and its6B8BB0/6B6B30 and entered Script
-children before scheduling. Recruiting caller6B91C0 kind16, ordinary target clear,
+bounded complete Team AI6B7AD0 and its entered continuation/Script dispatch children before scheduling.
+[Readiness6B8BB0/sum6B6B30 and Script cursor/query routines](TEAM_READINESS_1006.md)
+now have original comparisons and explicit actual-owner composition;
+6BA1A0 remains entered even on the pre-ready return path. Recruiting caller6B91C0 kind16, ordinary target clear,
 AddMember6B8CC0 and normal anchoring now have original comparisons and explicit
 actual-owner composition.
 The supplied map already has four Other2 GIs matching the TaskForce; the original

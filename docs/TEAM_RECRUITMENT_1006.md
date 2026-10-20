@@ -1,5 +1,9 @@
 # Choosing existing infantry for the first tutorial Team
 
+Successor: [readiness and Script cursor/query recovery](TEAM_READINESS_1006.md)
+now verifies/binds those children on actual owners. Complete Team AI6B7AD0,
+including entered pre-ready6BA1A0 and Script dispatch, remains unscheduled.
+
 The explicit actual-owner seam now runs original candidate selection before
 clearing the chosen GI's target state and calling the existing AddMember kernel.
 Repeated diagnostic calls recruit the four preplaced Other2 GIs and exclude the
