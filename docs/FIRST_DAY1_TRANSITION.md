@@ -1,0 +1,81 @@
+# Current target: the first authentic Day 1 transition
+
+Current priority, confirmed by the user through the side conversation on
+2026-10-19: connect ordinary SDL selection/movement to the first original Day1
+objective transition. The full readable base RA2, then YR goal is unchanged.
+Progress is a connected player capability or a concrete demonstrated blocker
+closed; routine/test counts support those claims. No workers, new Windows actions,
+asset transfers, downloads, system/DRM changes or runtime executable reads.
+
+## What already connects in verification
+
+The live game supports GI selection, movement, Stop, repeated orders and pause.
+Its arrival callback remains a no-op. A joined original proof already executes
+Walk -> complete bounded500AA0 -> position effects -> removal/addition/post-sight.
+Disposable actual-world arrivals run that chain with persistent GI/sight fields
+and shared Cells/mission owners. They discover the first structures, traverse the
+actual first-objective Tag/Trigger, insert an owned localized message, reveal the
+actual waypoint and perform deferred cleanup. The preview deliberately commits
+nothing. Action11/message drawing and action17/waypoint reveal must not be listed
+as wholly missing. Selection currently reports event33 eligibility; it does not
+run an original mission scheduler.
+
+Relevant current evidence: `WALK_UPDATE_POSITION_JOIN_1006.md`,
+`INFANTRY_PERMISSION_1006.md`, `BOOT_CAMP_UPDATE_POSITION_PREVIEW_1006.md`,
+`MESSAGE_FRAME_1006.md` and the actual preview checks in
+`tests/boot_camp_walk_check.cpp`. Older overview claims that complete500AA0 is
+entirely unexecuted are superseded for this bounded argument2 path, not for all
+missions/targets/branches.
+
+## Demonstrated blockers
+
+1. **Persistent arrival/sight integration.** Bind the supported complete path to
+   the actual GI/Cell owners; review the current supplied Cell+EC, empty kind1/2,
+   locomotor/position/dirty and command-domain boundaries. Preserve repeated
+   arrivals, Stop, refusals, clone lifetimes and action effects. An arrival is not
+   itself an objective event. The demonstrated route reaches the first structure
+   through genuine sight/discovery in the disposable preview.
+2. **Entered first-objective child effects.** Action4's actual TeamType0B197B7C
+   needs Team construction, four E1 members, placement, membership and script
+   behavior. Action37 still needs the complete recovered alliance mutation joined
+   to actual House/grid/map/target owners. Sound/speech remain requests without
+   playback; an explicitly labeled platform audio adapter may be used without
+   claiming original mixer behavior. Do not count constructor/alliance/audio
+   request records as successful effects.
+3. **Initial instructions and mission scheduling.** The current owner covers the
+   discovery Trigger and four controlled timers, not the whole map. Timed and
+   selection-triggered actions must use original conditions/order. Deliver the
+   first transition with the initial instruction flow; do not hardcode a guided
+   walkthrough or report event33 eligibility as firing it.
+4. **Entered presentation/frame ownership.** Preserve actual dirty requests and
+   safe queue consumption/lifetimes. Establish what the admitted lesson invokes
+   before expanding full general rendering recovery. Existing supplied native
+   startup/platform/presentation adapters are permitted with explicit labels;
+   they do not license replacing original gameplay decisions or inventing success.
+
+## Next concrete action and scope discipline
+
+[Team factory recovery](TEAM_CREATION_1006.md) proves complete action4 ->6BEC80
+on one shared loading global. For the actual counter0 ->1 call, the original
+bypasses both limit branches and requests156 bytes then6B7430(Type,House,0).
+The owned action now follows this factory; the constructor remains supplied and
+creates no Team/members. Next inspect/recover that actually entered constructor
+and its required Script/TaskForce/member producers. Do not expand unrelated
+house-count/max-team behavior merely because it exists in the general factory.
+
+Preserve existing alpha recovery as reusable work. Inspection finds AlphaImage
+keys on lamp types in supplied rules, so neither a missing per-actor key nor a
+native screenshot proves an empty original registry. No explicit AlphaImage
+request has been demonstrated on the placed first-lesson actor types. General
+nonempty alpha startup/lifetime therefore is **not a blanket prerequisite** to
+this lesson; require evidence that the admitted path enters it before expanding
+that investigation. Never adopt an invented empty registry as startup evidence.
+
+Time-box investigations that expand away from these four blockers. At the end of
+an inspection pass, either identify its demonstrated lesson call/condition and
+implement the needed effect, or record the lead and return to the live chain.
+Keep useful checks running on immutable inputs; preserve failed attempts and
+reuse unchanged original answers. No full inventory/finalizer refresh merely to
+complete an internal layer. Local tests are not independent acceptance. Acceptance
+is ordinary SDL interaction, actual original conditions and visible consequences;
+no promised date or completion percentage follows from bounded proofs.

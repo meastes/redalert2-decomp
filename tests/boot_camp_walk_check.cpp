@@ -297,7 +297,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
            a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
            a.soundController,a.createTeamRequests,a.createTeamId,a.createTeamArgument,a.teamCreationDepth,
-           a.createTeamDepthAtCall,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
+           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
            a.revealHouse,a.revealObject,a.revealTrigger,a.revealPackedCell)!=
        std::tie(
            b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
@@ -307,7 +307,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
            b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
            b.soundController,b.createTeamRequests,b.createTeamId,b.createTeamArgument,b.teamCreationDepth,
-           b.createTeamDepthAtCall,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
+           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
            b.revealHouse,b.revealObject,b.revealTrigger,b.revealPackedCell))return false;
     for(std::size_t i=0;i<a.controlledTimers.size();++i)
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
@@ -1699,7 +1699,7 @@ int main(int argc,char** argv){try{
         require(queued.speechRequests==1&&queued.speechToken=="Mis_T1_DrillSearg03"&&queued.speechIndex==247&&
                 queued.speechMode==2&&queued.speechParameter==-1,
                 "Objective1 speech request differs from recovered action21 orchestration");
-        require(queued.createTeamRequests==1&&queued.createTeamId=="0B197B7C"&&queued.createTeamArgument==0&&
+        require(queued.createTeamFactoryCalls==1&&queued.createTeamAllocations==1&&queued.createTeamRequests==1&&queued.createTeamId=="0B197B7C"&&queued.createTeamArgument==0&&
                 queued.createTeamDepthAtCall==1&&queued.teamCreationDepth==0,
                 "Objective1 Create Team request differs from recovered action4 orchestration");
         require(queued.revealRequests==1&&queued.revealWaypoint==6&&queued.revealHouse==6&&queued.revealObject==1019675&&

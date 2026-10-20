@@ -7,6 +7,7 @@
 #include "sim/MissionAllyAction.hpp"
 #include "sim/MissionAudioAction.hpp"
 #include "sim/MissionCreateTeamAction.hpp"
+#include "sim/TeamCreation.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
@@ -188,7 +189,9 @@ struct BootCampMissionWorld::Impl {
     std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
     std::uint32_t soundVolumeBits=0;bool soundController=false;
     int createTeamIdentity=0;std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
-    std::size_t createTeamRequests=0;std::string createTeamId;std::int32_t createTeamArgument=-1;
+    std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
+    std::array<std::uint8_t,156> createTeamStorage{};
+    std::string createTeamId;std::int32_t createTeamArgument=-1;
     std::size_t revealRequests=0,revealCreateTeamRequestsAtCall=0,revealSoundRequestsAtCall=0;
     std::int32_t revealWaypoint=-1,revealHouse=-1,revealObject=-1;
     bool revealTrigger=false;std::uint32_t revealPackedCell=0;
@@ -325,8 +328,28 @@ struct BootCampMissionWorld::Impl {
                     MissionCreateTeamServices team{teamCreationDepth,{}};
                     team.createTeam=[this,&definition](const void* identity,std::int32_t argument){
                         if(identity!=&createTeamIdentity)throw std::invalid_argument("Foreign Boot Camp TeamType identity");
-                        ++createTeamRequests;createTeamId=definition.arguments[0];createTeamArgument=argument;
-                        createTeamDepthAtCall=teamCreationDepth;
+                        if(argument)throw std::invalid_argument("Unsupported Boot Camp explicit Team House");
+                        ++createTeamFactoryCalls;
+                        // Supplied map-to-Type/House association. No Team constructor
+                        // or member placement is implied by the retained storage.
+                        const auto* house=&discovery.houses.at(houseIndex(mission,this->source.get("0B197B7C","House")));
+                        const auto maximum=this->source.integer("0B197B7C","Max",-1);const std::int32_t count=0;
+                        const auto name=this->source.get("0B197B7C","Name");const std::int32_t sessionMode=0;
+                        TeamCreationServices factory{teamCreationDepth,sessionMode};
+                        factory.logBegin=[]{};factory.logName=[](auto){}; // Diagnostic logging host adapter.
+                        factory.houseCount4f35f0=[](auto,auto)->std::int32_t{throw std::invalid_argument("Boot Camp Team House count branch unbound");};
+                        factory.allocate=[this](std::uint32_t size)->void*{
+                            if(size!=createTeamStorage.size())throw std::invalid_argument("Team allocation size differs");
+                            ++createTeamAllocations;return createTeamStorage.data();
+                        };
+                        factory.construct6b7430=[this,&definition,house](void* record,const void* type,const void* owner,std::int32_t zero)->const void*{
+                            if(record!=createTeamStorage.data()||type!=&createTeamIdentity||owner!=house||zero)
+                                throw std::invalid_argument("Boot Camp Team constructor arguments differ");
+                            ++createTeamRequests;createTeamId=definition.arguments[0];createTeamArgument=zero;
+                            createTeamDepthAtCall=teamCreationDepth;
+                            return record; // Explicit supplied child; no Team/member construction yet.
+                        };
+                        (void)createTeamFromType({identity,house,maximum,count,name},nullptr,factory);
                     };
                     return std::uint8_t(executeMissionCreateTeamAction(&createTeamIdentity,team));
                 }
@@ -603,6 +626,7 @@ struct BootCampMissionWorld::Impl {
         out.teamCreationDepth=teamCreationDepth;
         out.createTeamDepthAtCall=createTeamDepthAtCall;
         out.createTeamRequests=createTeamRequests;
+        out.createTeamFactoryCalls=createTeamFactoryCalls;out.createTeamAllocations=createTeamAllocations;
         out.createTeamId=createTeamId;
         out.createTeamArgument=createTeamArgument;
         out.revealRequests=revealRequests;
@@ -911,6 +935,7 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.soundPanning=impl_->soundPanning;out.soundVolumeBits=impl_->soundVolumeBits;out.soundController=impl_->soundController;
     out.speechRequests=impl_->speechRequests;out.speechToken=impl_->speechToken;out.speechIndex=impl_->speechIndex;
     out.speechMode=impl_->speechMode;out.speechParameter=impl_->speechParameter;
+    out.createTeamFactoryCalls=impl_->createTeamFactoryCalls;out.createTeamAllocations=impl_->createTeamAllocations;
     out.createTeamRequests=impl_->createTeamRequests;out.createTeamId=impl_->createTeamId;
     out.createTeamArgument=impl_->createTeamArgument;out.teamCreationDepth=impl_->teamCreationDepth;
     out.createTeamDepthAtCall=impl_->createTeamDepthAtCall;

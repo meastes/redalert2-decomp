@@ -1,5 +1,35 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: Team factory — 2026-10-19
+
+The current player-facing target is [the first authentic Day1 transition](FIRST_DAY1_TRANSITION.md).
+Existing native startup/platform/presentation adapters may remain explicitly
+supplied; expanding general rendering recovery requires an entered lesson path.
+The live SDL arrival callback is still unscheduled. Disposable actual-owner
+previews already join bounded Walk/arrival/sight/discovery to the Objective1
+Tag/actions, owned text, waypoint reveal and cleanup. They commit no mission
+progress. The four current blockers are persistent arrival/sight, entered action
+effects, initial instruction scheduling and demonstrated frame/queue ownership.
+
+[Team creation](TEAM_CREATION_1006.md) now verifies complete6BEC80 and its actual
+action4 caller, and binds that factory to the existing mission owner. The actual
+loading0 ->1 path bypasses both Team limits, allocates156 bytes and requests
+6B7430(Type,House,0). The constructor remains a supplied diagnostic callback:
+**no Team, four GIs, placement or script execution is created yet**. Next recover
+the entered6B7430 constructor and its actual member producers. General Team-limit
+branches and AlphaImage startup are not blanket lesson prerequisites.
+
+Validation:228 native/227 sanitizer CTests, seven focused Python guards, both
+actual-owner checks and SDL256ticks pass. Each build reuses382 factory/joined
+answers plus24 legacy action4 answers with zero misses, always executing current
+native. GI horizontal captures match the earlier inspected facing correction.
+No new playable transition or independent acceptance is claimed. Exact commands,
+measured costs and failed build attempts are in the Team note; ignored evidence:
+`private/team-creation-20261019/`, delivery receipt:
+`private/team-creation-receipt-a1.json`. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch an existing app.
+Only Apple Silicon macOS tested; both games incomplete and goal active.
+
 ## Object placement and AlphaImage producer — 2026-10-19
 
 Read [OBJECT_UNLIMBO_1006.md](OBJECT_UNLIMBO_1006.md). Complete5D3890 parent paths

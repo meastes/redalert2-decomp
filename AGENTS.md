@@ -216,6 +216,14 @@ an old next-step paragraph into a permanent prerequisite.
   complete500AA0 E1 path before binding Walk `arrivalNotification(2)`, and
   investigate Cell crossings separately. No workers/runtime-read expansion.
 
+Read `docs/FIRST_DAY1_TRANSITION.md` for the current demonstrated blockers and
+user-confirmed scope discipline. Require evidence that the admitted tutorial path
+enters a branch before making its full general recovery a prerequisite; preserve
+permitted, explicitly labeled startup/platform/presentation adapters and do not
+synthesize mission success. Time-box expanding investigations and return to the
+connected first transition. Existing alpha recovery is retained, not a blanket
+startup prerequisite without an entered lesson call.
+
 **Near-term priority: original Boot Camp progression.** Deliver Day 1's initial
 map/actors, original instructions, ordinary selection/movement and first actual
 objective transition; then its targeting/damage/destruction, engineer/bridge,
