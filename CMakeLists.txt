@@ -1593,3 +1593,8 @@ add_test(NAME ini-enumeration-domain COMMAND ini-enumeration-vectors --guards)
 add_executable(ini-observer-composition tests/ini_observer_composition.cpp)
 target_link_libraries(ini-observer-composition PRIVATE ra2_assets)
 add_test(NAME ini-observer-composition COMMAND ini-observer-composition)
+
+target_sources(ra2_assets PRIVATE src/assets/IniInput.cpp)
+add_executable(ini-input-vectors tests/ini_input_vectors.cpp)
+target_link_libraries(ini-input-vectors PRIVATE ra2_assets)
+add_test(NAME ini-input-domain COMMAND ini-input-vectors --guards)

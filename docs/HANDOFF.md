@@ -1,5 +1,24 @@
 # Handoff — original Boot Camp recovery
 
+## Original INI byte and line input — 2026-10-20
+
+[Original INI input](INI_INPUT_1006.md) now has306 original sequences for complete
+639670/494760/69B0A0, including actual buffered-pipe composition. Preserve whole-
+line consumption at capacity, CR removal, embedded NULs, raw EOF aliases/double
+terminator and saved/late pipe fields with ordered stores. Upstream reads/CRT
+memcpy and parser/owner/startup remain supplied or unjoined. Normal/sanitizer each
+pass11 focused CTests and replay4,056 originals, all hits/zero misses/current
+native;37 Python tests pass. Next entered buffer/list/index construction and
+merge/replacement children, then actual parser before persistent observer/Rules/
+FP ownership and exhausted teardown. No live objectives/workers/runtime reads or
+new playability. Both games/full reconstruction remain incomplete.
+
+Canonical:private/ini-construction-20261020/input-fresh-a2/expected.json.
+Receipt:private/ini-input-receipt-a1.json. Exact commands/hashes/costs and the
+retained failed fixture attempt are in the subsystem note. No broad SDL rerun
+for this unwired dependency; local verification is not independent acceptance.
+
+
 ## Original INI enumeration — 2026-10-20
 
 Read [INI_ENUMERATION_1006.md](INI_ENUMERATION_1006.md). Complete count50CB00,
