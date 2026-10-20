@@ -17,10 +17,10 @@ Frozen executable: `inputs/game.exe` beneath that root.
 
 ## Current accepted state
 
-The user-started goal has accepted [batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md):
-2,399 matched source intervals / 55,509 body bytes / 18,428 padding bytes. Its
-eight-population fresh source rebuild and independent artifact/source review are
-recorded there. The initial baseline below is preserved, not the latest state.
+The user-started goal has accepted [batch A2](ORIGINAL_TARGET_BATCH_20261020_A2.md):
+4,045 matched source intervals / 99,605 body bytes / 38,159 padding bytes. Its
+fresh FP population reproductions, complete composition and independent artifact/
+source review are recorded there; [A1](ORIGINAL_TARGET_BATCH_20261020_A1.md) is preserved. The initial baseline below is preserved, not the latest state.
 
 ## Immutable initial baseline
 

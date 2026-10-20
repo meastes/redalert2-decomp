@@ -14,16 +14,16 @@ define implementation boundaries.
 
 ## Current verified recovery
 
-The private source rebuild integrates **2,399 nonoverlapping matched source
-regions / 55,509 body bytes**, plus 18,428 frozen NOP padding bytes. The complete
+The private source rebuild integrates **4,045 nonoverlapping matched source
+regions / 99,605 body bytes**, plus 38,159 frozen NOP padding bytes. The complete
 packaged output matches all **4,485,392 bytes** and the expected SHA256.
 This still uses mostly original-byte scaffolding. Original headers, file padding
 and overlay are explicitly retained; raw linker output differs structurally.
 Region counts are not independently confirmed function counts. Types, function
 boundaries and game/library classification remain partly unresolved.
 
-The [accepted A1 batch](docs/ORIGINAL_TARGET_BATCH_20261020_A1.md) records the
-fresh source build, independent review and full-file ledger. See
+The [accepted A2 batch](docs/ORIGINAL_TARGET_BATCH_20261020_A2.md) records the
+source reproductions, independent review and full-file ledger. See
 [toolchain setup](docs/ORIGINAL_TARGET_BUILD.md) for the preserved initial baseline.
 All proprietary inputs/generated recovery artifacts stay ignored and private.
 
