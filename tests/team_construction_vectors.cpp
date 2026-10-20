@@ -19,7 +19,7 @@ int main(int argc,char** argv){try{
    }};
   registerConstructedTeam(projection,&target,s);
   if(count!=1||actualBacking[0]!=&target)throw std::runtime_error("Team append did not borrow actual backing");
-  r.tag70=&target;r.value54=1;refused=false;
+  r.tag70=&target;r.value54=&target;refused=false;
   try{expireConstructedTeamTag(r,&target,1);}catch(const std::invalid_argument&){refused=true;}
   if(!refused||r.tag70!=&target)throw std::runtime_error("Unsupported populated Team expiry mutated state");
   r.value54=0;expireConstructedTeamTag(r,&target,257);
@@ -77,7 +77,7 @@ int main(int argc,char** argv){try{
   }
   std::cout<<trace.str()<<"F "<<pid(result)<<' '<<mutated<<' '<<std::uint32_t(frame)<<' '<<empty<<' '<<std::uint32_t(count)<<' '<<std::uint32_t(count2)<<' '<<houseCount<<' ';
   for(int i=0;i<5;++i){std::cout<<std::uint32_t(counts[i])<<' '<<std::uint32_t(capacities[i])<<' '<<unsigned(allocated[i])<<' '<<(slots[i].data()==alt[i].data())<<' ';for(auto* p:slots[i])std::cout<<pid(p)<<' ';}
-  std::cout<<std::uint32_t(r.index10)<<' '<<unsigned(r.flags14)<<' '<<r.value18<<' '<<r.value1C<<' '<<unsigned(r.byte20)<<' '<<pid(r.type24?r.type24->identity:nullptr)<<' '<<pid(r.script28)<<' '<<pid(r.house2C?r.house2C->identity:nullptr)<<' '<<r.value30<<' '<<pid(r.cell34)<<' '<<r.value38<<' '<<r.value3C<<' '<<r.value40<<' '<<r.argument44<<' '<<r.value48<<' '<<r.value4C<<' '<<r.timer50<<' '<<r.value54<<' '<<r.timer58<<' '<<r.value60<<' '<<r.timer64<<' '<<r.value6C<<' '<<pid(r.tag70)<<' ';
+  std::cout<<std::uint32_t(r.index10)<<' '<<unsigned(r.flags14)<<' '<<r.value18<<' '<<r.value1C<<' '<<unsigned(r.byte20)<<' '<<pid(r.type24?r.type24->identity:nullptr)<<' '<<pid(r.script28)<<' '<<pid(r.house2C?r.house2C->identity:nullptr)<<' '<<r.value30<<' '<<pid(r.cell34)<<' '<<pid(r.value38)<<' '<<r.value3C<<' '<<r.value40<<' '<<r.argument44<<' '<<r.value48<<' '<<r.value4C<<' '<<r.timer50<<' '<<pid(r.value54)<<' '<<r.timer58<<' '<<r.value60<<' '<<r.timer64<<' '<<r.value6C<<' '<<pid(r.tag70)<<' ';
   for(auto b:r.flags74)std::cout<<unsigned(b)<<' ';for(auto n:r.values84)std::cout<<n<<' ';std::cout<<'\n';
  }
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

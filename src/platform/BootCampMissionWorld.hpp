@@ -22,6 +22,7 @@
 #include <string>
 
 namespace ra2 {
+struct TeamMembershipType;struct TeamMemberFoot;struct TeamMembershipServices;struct TeamConstructionRecord;
 struct TeamAdmissionFoot;struct TeamAdmissionServices;
 class AssetStore;
 class OwnedMessagePresentation;
@@ -52,6 +53,10 @@ public:
     // Explicit read-only admission against the constructed objective Team.
     // Type/TaskForce association and child services retain their supplied scope.
     bool canAdmitObjectiveFoot(TeamAdmissionFoot,const void* e1Type,std::int32_t& slot,const TeamAdmissionServices&)const;
+    bool addObjectiveTeamMember(TeamMemberFoot,const TeamMembershipServices&,const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>&);
+    const void* objectiveTeamIdentity()const;
+    MissionTagState* objectiveTeamTag()const;
+    std::array<const void*,3> objectiveTeamLinks()const;
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;
     struct StructureSightState {
@@ -170,6 +175,9 @@ public:
         // Action4, Team and Tag/Trigger/Script construction are recovered.
         // Type startup and member production remain supplied.
         std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
+        std::uint32_t teamMemberCount=0,teamThreat=0;
+        std::array<std::uint32_t,6> teamTaskCounts{};
+        std::int32_t teamTagInstances=0;
         bool teamConstructed=false;std::int32_t teamTypeCount=0;
         bool teamTagConstructed=false,teamTriggerConstructed=false,teamScriptConstructed=false,teamTagTriggerBound=false;
         bool teamTriggerControlBound=false;std::int32_t triggerControlCount=0;
@@ -225,6 +233,6 @@ public:
     // internal pointer (including unused registry/deferred tails). Definitions
     // retain their caller-owned immutable lifetime; Ini inputs are owned copies.
     // The frame must outlive the clone; in-progress dispatch is refused.
-    std::unique_ptr<BootCampMissionWorld> clone(const std::int32_t& frame) const;
+    std::unique_ptr<BootCampMissionWorld> clone(const std::int32_t& frame,std::function<const void*(const void*)> externalRemap={}) const;
 };
 }

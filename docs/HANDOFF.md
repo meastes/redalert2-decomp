@@ -1,5 +1,43 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual GI Team membership — 2026-10-19
+
+Read [TEAM_MEMBERSHIP_1006.md](TEAM_MEMBERSHIP_1006.md). Complete AddMember6B8CC0
+now composes group/Tag and normal-script anchoring on the actual first-objective
+Team and existing Other2 GIs.237 original sequences/245 roots compare ordered
+writes, child requests and final state. Admission/unlink/virtual/map queries remain
+supplied in that proof; actual native composition uses existing admission,
+Infantry permission, threat and map kernels. Script10 and nonempty targets refuse.
+Four explicit additions preserve prepend/leader/group-2/recruitability/counts/Tags.
+Clones retain stable actor nodes and rebind Team/Tag/member/Cell identities across
+source destruction; populated Team survives Objective1 cleanup independently.
+
+This is diagnostic membership, not automatic recruitment, script/owner transfer
+or a player-visible objective transition. Live SDL arrival/sight/objectives remain
+off. Next verify recruiting caller6B91C0 and Team-AI scheduling; do not hardcode
+four AddMember calls. The short blocker list in FIRST_DAY1_TRANSITION remains
+authoritative. Native startup, Type fields and presentation remain supplied.
+
+232 native/231 sanitizer CTests,16 focused Python guards, actual owners and the
+256-tick desktop SDL smoke pass. Both builds reuse237 membership+330 admission+
+291 child-construction+386 Team-construction+10 E1 movement sequences:1,254 hits,
+zero misses per build. Original origins retain separate scopes; current native
+always runs. SDL retains right-frame6/left-frame2 and objectives disabled. Local
+verification is not independent acceptance or a whole recruitment/startup proof.
+
+Final original generation.181s; normal build35.241s; sanitizer configure11.588s/
+build23.152s; initial actual owners9.317/84.125s; suites8.536/24.992s; Python.409s;
+SDL7.999s. Stronger clone-anchor/member-link assertions then rebuild/recheck only
+the actual owner targets. Stronger clone assertions: focused target builds14.196/12.391s and owner checks5.699/83.732s. Exact costs are in the note/validation logs. Concurrent
+costs are nonadditive. Earlier integration/focused builds, repair/inspection and
+total wall time were not measured. Failed compile, reversed ordered clears and
+clone-identity attempts are retained at their true scope. Logs/commands/audits:
+`private/team-membership-20261019/`; receipt:`private/team-membership-receipt-a1.json`.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Only Apple Silicon macOS tested; both games incomplete,
+goal active. No workers, new runtime reads, Windows/transfers/downloads/system/
+Xcode/DRM actions.
+
 ## First Day 1 transition: admission of existing GIs — 2026-10-19
 
 Read [TEAM_ADMISSION_1006.md](TEAM_ADMISSION_1006.md). Complete6B8DC0 now checks

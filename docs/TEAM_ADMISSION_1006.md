@@ -1,5 +1,9 @@
 # Admission of existing infantry to the first tutorial Team
 
+Successor: [Team membership](TEAM_MEMBERSHIP_1006.md) now binds AddMember and
+normal-script anchoring explicitly to actual GI/Team owners. Candidate selection
+and scheduling remain unjoined; the admission proof below keeps its own scope.
+
 The first-objective Team can now run complete base6B8DC0 admission against the
 actual GI, House and Team records through an explicit read-only seam. This is the
 eligibility child of AddMember/recruitment, not membership itself. Neither

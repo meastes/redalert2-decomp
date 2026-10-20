@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
 #include "sim/TeamAdmission.hpp"
+#include "sim/TeamMembership.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/HouseActorThreatCells.hpp"
 #include "assets/MapCoordinateCell.hpp"
@@ -208,9 +209,17 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     auto out=std::make_unique<BootCampWalkWorld>(assets_,mission_,source_,rules_,art_);
     // Discard the fresh startup bindings before replacing any borrowed owners.
     out->visibilityWorld_.reset();out->walking_.reset();out->missionWorld_.reset();
-    out->map_=map_->clone();out->missionWorld_=missionWorld_->clone(out->globals_.tick);
+    out->map_=map_->clone();out->actors_=actors_;
+    const auto external=[&](const void* p)->const void*{
+        for(const auto& [id,a]:actors_)if(p==&a)return &out->actors_.at(id);
+        for(std::size_t i=0;i<map_->cells.size();++i)if(p==&map_->cells[i].attributes.input)return &out->map_->cells[i].attributes.input;
+        if(p==&map_->fallback.input)return &out->map_->fallback.input;
+        return nullptr;
+    };
+    out->missionWorld_=missionWorld_->clone(out->globals_.tick,external);
     out->prepared_=prepared_; // Immutable terrain/type backing, never a mutable Cell owner.
-    out->cells_=cells_;out->actors_=actors_;out->sight_=sight_;out->positions_=positions_;
+    // Keep the actor nodes stable after the mission clone borrows their addresses.
+    out->cells_=cells_;out->sight_=sight_;out->positions_=positions_;
     out->houseInputs_=houseInputs_;out->registry_=registry_;
     out->type_=type_;out->speeds_=speeds_;out->subcells_=subcells_;
     out->foundation_=foundation_;out->globals_=globals_;out->random_=random_;
@@ -240,8 +249,17 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
         throw std::invalid_argument("Foreign Boot Camp preview Cell target");
     };
     for(auto& [id,a]:out->actors_){
-        if(a.walk.inProcessing35||a.effect25c||a.team4c4)
+        if(a.walk.inProcessing35||a.effect25c)
             throw std::invalid_argument("Boot Camp preview requires idle dispatch and owned effect/Team bindings");
+        if(a.team4c4){
+            if(a.team4c4!=missionWorld_->objectiveTeamIdentity())throw std::invalid_argument("Foreign cloned GI Team");
+            a.team4c4=out->missionWorld_->objectiveTeamIdentity();
+        }
+        if(a.teamNext4c8){const auto* mapped=external(a.teamNext4c8);if(!mapped)throw std::invalid_argument("Foreign cloned Team member link");a.teamNext4c8=mapped;}
+        if(a.objectTag34){
+            if(a.objectTag34!=missionWorld_->objectiveTeamTag())throw std::invalid_argument("Foreign cloned GI Tag");
+            a.objectTag34=out->missionWorld_->objectiveTeamTag();
+        }
         a.target494=cell(a.target494);
         const auto& p=out->positions_.at(id);
         if(p.alternate228||p.effect208||p.target34)
@@ -333,6 +351,39 @@ bool BootCampWalkWorld::canAdmitToObjectiveTeam(int id,std::int32_t& slot)const{
         throw std::invalid_argument("Existing GI Team priority requires an actual bound owner");
     };
     return missionWorld_->canAdmitObjectiveFoot(foot,&type_,slot,services);
+}
+bool BootCampWalkWorld::addToObjectiveTeam(int id){
+    auto& a=actors_.at(id);if(a.object.kind!=15)throw std::invalid_argument("Actual E1 membership required");
+    TeamMemberFoot foot{&a,a.team4c4,a.teamNext4c8,a.teamLeader579,a.teamGroup1ac,a.recruitable37a,a.objectTag34};
+    TeamMembershipServices services;
+    services.admission6B8DC0=[&](TeamMemberFoot&,std::int32_t& slot){return std::uint32_t(canAdmitToObjectiveTeam(id,slot));};
+    services.remove6B8FB0=[](const void*,auto&,int,std::uint32_t){throw std::invalid_argument("Existing Team member unlink unjoined");};
+    services.threat2A0=[&](auto&){
+        TechnoThreatServices t{[&]()->const void*{return &type_;},[&]{return a.object.kind;},[&](const void*)->const std::int32_t&{return threat598_;}};
+        const std::int32_t zero=0;return technoThreat(zero,zero,t);
+    };
+    const bool added=missionWorld_->addObjectiveTeamMember(foot,services,
+        [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);});
+    a.object.mission.hasTag=bool(a.objectTag34);return added;
+}
+void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,TeamMembershipType& type){
+    if(team.value40)throw std::invalid_argument("Nonempty Team target association unjoined");
+    const auto actor=[&](const void* p)->const InfantryWalkState&{
+        for(const auto& [id,a]:actors_)if(p==&a)return a;throw std::invalid_argument("Foreign actual Team member");
+    };
+    const auto actorId=[&](const void* p){for(const auto& [id,a]:actors_)if(p==&a)return id;throw std::invalid_argument("Foreign actual Team permission member");};
+    TeamAnchorServices services{globals_.loading,actors_.size()};
+    services.type24=[&]()->auto&{return type;};
+    services.script668870=[&](const void* script){if(!script||missionWorld_->state().teamScriptCursor!=-1)throw std::invalid_argument("Entered Team Script lookup unjoined");return -1;};
+    services.foot=[&](const void* p){const auto& a=actor(p);return TeamAnchorFoot{p,a.teamNext4c8,a.onMap7d,a.health6c,a.flag76,a.teamLeader579,a.flag32d,a.ground.position};};
+    services.kind2C=[&](const void* p){return actor(p).object.kind;};
+    services.type80Count52C=[](const void*){return 0;}; // Supplied E1 Type field startup.
+    services.distance5D4DA0=[](const void*,std::uint32_t target){if(target)throw std::invalid_argument("Nonempty Team distance target unjoined");return 0;}; // Inspected original null-target branch.
+    services.map548000=[&](Coord p)->const void*{return walking_->membership().walkMap().coordinate(p).identity;};
+    services.permission194=[&](const void* member,const void* cell,int direction,int level,int previous,int consult){
+        return walking_->admission(actorId(member),cell,direction,level,previous,consult);
+    };
+    selectTeamMemberAnchor(team,services);
 }
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
 BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreview(int id){

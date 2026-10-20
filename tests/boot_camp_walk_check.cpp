@@ -297,7 +297,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
            a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
            a.soundController,a.createTeamRequests,a.createTeamId,a.createTeamArgument,a.teamCreationDepth,
-           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.teamTagConstructed,a.teamTriggerConstructed,a.teamScriptConstructed,a.teamTagTriggerBound,a.teamTriggerEnabled,a.teamScriptCount,a.teamScriptCursor,a.teamTriggerControlBound,a.triggerControlCount,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
+           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamMemberCount,a.teamThreat,a.teamTaskCounts,a.teamTagInstances,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.teamTagConstructed,a.teamTriggerConstructed,a.teamScriptConstructed,a.teamTagTriggerBound,a.teamTriggerEnabled,a.teamScriptCount,a.teamScriptCursor,a.teamTriggerControlBound,a.triggerControlCount,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
            a.revealHouse,a.revealObject,a.revealTrigger,a.revealPackedCell)!=
        std::tie(
            b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
@@ -307,7 +307,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
            b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
            b.soundController,b.createTeamRequests,b.createTeamId,b.createTeamArgument,b.teamCreationDepth,
-           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.teamTagConstructed,b.teamTriggerConstructed,b.teamScriptConstructed,b.teamTagTriggerBound,b.teamTriggerEnabled,b.teamScriptCount,b.teamScriptCursor,b.teamTriggerControlBound,b.triggerControlCount,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
+           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamMemberCount,b.teamThreat,b.teamTaskCounts,b.teamTagInstances,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.teamTagConstructed,b.teamTriggerConstructed,b.teamScriptConstructed,b.teamTagTriggerBound,b.teamTriggerEnabled,b.teamScriptCount,b.teamScriptCursor,b.teamTriggerControlBound,b.triggerControlCount,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
            b.revealHouse,b.revealObject,b.revealTrigger,b.revealPackedCell))return false;
     for(std::size_t i=0;i<a.controlledTimers.size();++i)
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
@@ -1737,6 +1737,41 @@ int main(int argc,char** argv){try{
                 queued.controlledTimers[3].start==0&&queued.controlledTimers[3].remaining==570,
                 "Enabled Trigger timer resets differ");
         require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
+        {
+            std::vector<int> members;for(const auto& [id,a]:trial.actors())if(!trial.player(id))members.push_back(id);
+            for(std::size_t i=0;i<members.size();++i){
+                const auto id=members[i];require(trial.addToObjectiveTeam(id),"Actual GI must join the constructed Team");
+                const auto& a=trial.actor(id);
+                require(a.team4c4==trial.missionWorld().objectiveTeamIdentity()&&a.objectTag34==trial.missionWorld().objectiveTeamTag()&&
+                    a.teamGroup1ac==-2&&a.teamLeader579==std::uint8_t(i==0)&&a.recruitable37a==0&&a.object.mission.hasTag,
+                    "Actual membership must preserve Team/Tag/group/leader/recruitability effects");
+                require(a.teamNext4c8==(i?static_cast<const void*>(&trial.actor(members[i-1])):nullptr),"Actual Team list must prepend members");
+            }
+            const auto memberState=trial.missionWorld().state();const auto links=trial.missionWorld().objectiveTeamLinks();
+            require(memberState.teamMemberCount==4&&memberState.teamTaskCounts[0]==4&&memberState.teamTagInstances==4&&
+                links[0]==&trial.actor(members.back())&&links[1]&&links[2]==&trial.actor(members.front()),
+                "Actual Team must own four members and the first leader anchor");
+            const auto before=snapshot(trial);
+            for(const auto& [id,a]:trial.actors())require(!trial.addToObjectiveTeam(id),"Repeated/member or foreign House addition must refuse");
+            require(snapshot(trial)==before,"Refused repeated membership must not mutate actual owners");
+            auto dying=trial.clone();auto survivor=dying->clone();dying.reset();
+            const auto copied=survivor->missionWorld().objectiveTeamLinks();
+            require(copied[0]==&survivor->actor(members.back())&&copied[2]==&survivor->actor(members.front()),
+                "Team clone must rebind actual member and anchor identities after source destruction");
+            const void* expectedAnchor=nullptr;
+            for(auto id:members)if(links[1]==&trial.actor(id))expectedAnchor=&survivor->actor(id);
+            for(std::size_t i=0;i<trial.map().cells.size();++i)
+                if(links[1]==&trial.map().cells[i].attributes.input)expectedAnchor=&survivor->map().cells[i].attributes.input;
+            if(links[1]==&trial.map().fallback.input)expectedAnchor=&survivor->map().fallback.input;
+            require(expectedAnchor&&copied[1]==expectedAnchor&&copied[1]!=links[1],"Cloned Team anchor must borrow its own member or Cell");
+            for(std::size_t i=0;i<members.size();++i){const auto& a=survivor->actor(members[i]);require(a.team4c4==survivor->missionWorld().objectiveTeamIdentity()&&
+                a.objectTag34==survivor->missionWorld().objectiveTeamTag()&&
+                a.teamNext4c8==(i?static_cast<const void*>(&survivor->actor(members[i-1])):nullptr),
+                "Cloned GI membership/Tag/next must borrow cloned owners");}
+            survivor->missionWorld().drainDeferred();
+            require(survivor->missionWorld().state().teamMemberCount==4&&survivor->missionWorld().state().teamTagInstances==4&&snapshot(trial)==before,
+                "Populated Team must survive original Objective1 cleanup independently");
+        }
         trial.missionWorld().drainDeferred();const auto drained=trial.missionWorld().state();
         require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
                 drained.teamTriggerControlBound&&drained.triggerControlCount==5&&drained.registryCounts==std::array<std::int32_t,4>{5,7,6,1},"First objective lifetime did not retain controlled owners");

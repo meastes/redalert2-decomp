@@ -3,6 +3,7 @@
 #include "sim/InfantryWeaponSelection.hpp"
 #include "sim/WalkMovement.hpp"
 #include "sim/MovementGate.hpp"
+#include "sim/MissionTag.hpp"
 namespace ra2 {
 // Actual mutable Infantry/Foot/Walk records. Startup and type/House association
 // are supplied; this is not an original constructor or a second simulation.
@@ -26,6 +27,9 @@ struct InfantryWalkState {
     double percentage468=0,multiplier470=1,veterancy118=0;
     const void* target494=nullptr;
     const void* effect25c=nullptr;
+    const void* teamNext4c8=nullptr;
+    MissionTagState* objectTag34=nullptr;
+    std::int32_t teamGroup1ac=-1;std::uint8_t teamLeader579=0;
     const void* team4c4=nullptr; // Supplied association; nonnull Team predicate remains unjoined.
     // Supplied full-health/recruitability/radio startup on this actual owner.
     // Team admission borrows them; original Infantry construction remains open.
