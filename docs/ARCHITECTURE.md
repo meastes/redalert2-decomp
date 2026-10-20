@@ -1,5 +1,16 @@
 # Architecture and bounded milestone
 
+[Alpha-animation lifetime](ALPHA_LIFECYCLE_1006.md) now joins complete associated/
+default construction, base initialization, expiration, lazy cleanup and derived/
+base deleting destruction on the same record/Renderer table and both physical
+registries.1,081 original sequences compare18,600 ordered field/registry/interface
+stores,196,611 table stores and actual base/search children. Type/heap resize/free
+remain supplied. The actual Boot Camp test now constructs -> draws -> expires ->
+cleans the same nonempty record; scenario/Type/image/bounds/mask/free associations
+remain supplied. Global registry/factory startup and actual Object/loop producers
+still precede frame wiring. No frame/sight/arrival/Objective1 scheduling, surface
+swap or queue reset; no nested-original frame or heap-lifetime claim.
+
 [Alpha-animation drawing](ALPHA_ANIMATION_1006.md) now recovers complete
 41F1C0/41F5E0 and forced table41F950.199 original roots compare348,442 ordered
 alpha stores,694 locks,48 Type/cache effects and all65,537 initializer stores.

@@ -43,6 +43,7 @@ struct Camera {
     double x=0,y=0,zoom=1.5;
     bool operator==(const Camera&) const = default;
 };
+struct AlphaAnimationLifecycleServices;
 class Renderer {
     const GameAssets& assets_;
     std::vector<std::uint16_t> ground_,groundDepth_,groundAlpha_,colors_,depth_,alpha_;
@@ -142,6 +143,9 @@ public:
     // Explicit startup/drawing seams; registry, Type/cache associations and tile
     // mask are required borrowed inputs. No empty-registry startup substitution.
     void initializeAlphaAnimationTable(){initializeAlphaCombination(alphaCombination_);}
+    AlphaAnimationRecord* constructAlphaAnimation(AlphaAnimationRecord&,const void* associated,
+        std::int32_t x,std::int32_t y,bool defaultConstructor,const AlphaAnimationLifecycleServices&);
+    void cleanupAlphaAnimations(const AlphaAnimationLifecycleServices&);
     void drawAlphaAnimations(bool pointPass,const PixelPoint&,const PixelRect&,AlphaAnimationServices,const FillStoreTrace& stores={});
     // Explicit6A3EF0; alpha uses the retained plane. Other entered draw children
     // are required services until recovered; no frame/sight/arrival scheduling.

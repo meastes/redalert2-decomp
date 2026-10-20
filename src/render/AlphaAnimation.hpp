@@ -23,6 +23,13 @@ struct AlphaAnimationRecord {
     PixelRect bounds28{};
     std::span<const std::uint8_t> image38;
     std::uint8_t expired3c=0;
+    // Abstract base fields consumed by complete40FF10 construction. These are
+    // not an emulated object layout or host vtable addresses.
+    std::int32_t index10=-1;
+    std::uint8_t flags14=0;
+    std::uint32_t value18=0,value1c=0;
+    std::uint8_t byte20=0;
+    bool derivedInterfaces=true; // Typed virtual20 dispatch after interface projection.
 };
 // Borrow live physical slots, including their lifetime across the Type query.
 // A Type child may replace the registry backing. Its saved old slot must remain
