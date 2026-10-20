@@ -82,3 +82,11 @@ meet the navigable, meaningfully named source criteria in
 [the process](ORIGINAL_TARGET_PROCESS.md): unresolved behavior/coverage is not merely
 a naming uncertainty, while unknown original names or every field's game role are
 not themselves completion gates.
+
+Positive emitted-output accounting may explicitly classify a reviewed implicit
+compiler helper that the build physically omits. A closed population policy pins
+its provenance, complete section/metadata/alias/reference topology and complete
+object structure; unknown output still refuses. This changes no original-image
+coverage classification or source/library completion criterion. Original helper
+bytes remain scaffold unless separately recovered with their own evidence. See
+[build enforcement and discard receipts](ORIGINAL_TARGET_BUILD.md#explicitly-discarded-compiler-output).

@@ -21,6 +21,15 @@ OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
            ['/O1', '/Ob2', '/G5', '/Gy']]
 
 
+def trial_options(population):
+    options = population.get('compiler_trial_options', OPTIONS)
+    require(isinstance(options, list) and options and
+            all(isinstance(o, list) and o in OPTIONS for o in options) and
+            len({tuple(o) for o in options}) == len(options),
+            'Compiler trial options must be a nonempty unique subset of recorded options')
+    return options
+
+
 def check_population(audit, population):
     inventory_path = population['inventory']
     inventory = {int(r['entry'], 16): r for r in
@@ -91,6 +100,7 @@ def compile_population(manifest_path, output, config):
     population = json.loads(manifest_path.read_bytes())
     require(population['executable_sha256'] == TARGET_SHA256, 'Wrong population target')
     audit = Audit(REPOSITORY, config['executable']); check_population(audit, population)
+    selected_options = trial_options(population)
     catalog = json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes())
     headers = validate_headers(REPOSITORY, catalog)
     for candidate in population['candidates']:
@@ -101,12 +111,12 @@ def compile_population(manifest_path, output, config):
     tools = check_toolchain(config, json.loads((REPOSITORY/'manifests/toolchain.json').read_bytes()))
     dependencies = {str(p.relative_to(REPOSITORY)): sha(p.read_bytes()) for p in
                     [Path(__file__), *[Path(__file__).with_name(n) for n in
-                     ['build.py', 'canonical.py', 'source_paths.py', 'verify_manifest.py', 'coff.py']]]}
+                     ['build.py', 'canonical.py', 'source_paths.py', 'verify_manifest.py', 'coff.py', 'compiler_output.py']]]}
     output.mkdir(parents=True)
     source = output / 'candidates.cpp'
     source.write_bytes(b'\n'.join(audit.read(c['source']) for c in population['candidates']))
     commands = []; objects = []
-    for variant, options in enumerate(OPTIONS):
+    for variant, options in enumerate(selected_options):
         directory = output / str(variant); directory.mkdir(); obj = directory/'candidates.obj'; objects.append(obj)
         args = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3', *options,
                 '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(source)]
@@ -115,7 +125,7 @@ def compile_population(manifest_path, output, config):
                      '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%']
     command = wine_command(config, output, commands + ['exit /b 0'], 'compile-candidates')
     comparison_start = time.monotonic(); results = []; chosen = {}
-    for variant, (obj, options) in enumerate(zip(objects, OPTIONS)):
+    for variant, (obj, options) in enumerate(zip(objects, selected_options)):
         rc = int((obj.parent/'returncode.txt').read_text().strip())
         if rc or not obj.exists():
             results.append(dict(variant=variant, status='batch-compile-failed', returncode=rc)); continue
@@ -126,6 +136,7 @@ def compile_population(manifest_path, output, config):
     report = dict(manifest=str(manifest_path), manifest_sha256=sha(manifest_path.read_bytes()),
                   source=str(source), source_sha256=sha(source.read_bytes()), results=results,
                   counts=dict(Counter(r['status'] for r in results)), unique_extent_exact=len(chosen),
+                  trial_options=selected_options,
                   compiler=tools, command=command, authored_dependencies=dependencies,
                   comparison_seconds=time.monotonic()-comparison_start)
     report_path=output/'report.json';write_json(report_path, report)
@@ -146,7 +157,7 @@ def compile_population(manifest_path, output, config):
     acceptance_path=output/'accepted.json';write_json(acceptance_path, acceptance)
     # Preliminary equality is never sufficient: recheck every selected row with
     # the complete existing V4 provenance, section-coverage and operand verifier.
-    if accepted: write_json(output/'strict-verification.json', Audit(REPOSITORY, config['executable']).audit(acceptance_path))
+    if accepted: write_json(output/'strict-verification.json', audit.audit(acceptance_path))
     for path, data in audit.blobs.items(): require(path.read_bytes() == data, 'Candidate input changed during compilation')
     for name, digest in dependencies.items(): require(sha((REPOSITORY/name).read_bytes()) == digest, 'Candidate tool drift')
     require(validate_headers(REPOSITORY, catalog) == headers, 'Candidate header drift')

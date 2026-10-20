@@ -158,3 +158,33 @@ historically inspected font/message path without adopting native service APIs.
 The larger drawing parent006F1620, HSV conversion and flag-refresh helpers remain
 unrecovered after bounded attempts. [A13](ORIGINAL_TARGET_BATCH_20261020_A13.md)
 records strict coverage separately from these source relationships and failures.
+
+## Typed element-array construction (A14)
+
+[ConstructElementStorage0042D4A0](../src/recovered/containers/ConstructElementStorage_0042d4a0.cpp)
+and five related constructors use [observed owner/element declarations](../src/shared/array_element_storage_views.hpp).
+Each installs its actual dispatch identity, records signed count and backing,
+sets the unknown byte at `+0x0c` to one, then constructs elements in supplied
+storage or newly allocated storage. Ownership at `+0x0d` records the allocation
+branch even on null allocation; zero count skips allocation. The types preserve
+4/8-byte uninitialized elements, mixed 8-byte elements with untouched padding,
+and three separately written zero bytes. Actual original class names and the
+unknown flag's meaning remain unresolved; matching offsets do not merge owners.
+
+The allocator binds original `782017`; its implementation remains unrecovered.
+VC6 emits an unused vector-construction iterator as well. Its complete original
+48-byte identity and metadata-only references justify explicit prelink omission,
+with zero source/library/image credit; original `40AED0` stays scaffold.
+[Batch A14](ORIGINAL_TARGET_BATCH_20261020_A14.md) separates constructor matches,
+source relationships, discarded output, unsuccessful Cell models and costs.
+
+Eleven further [array constructors](../src/recovered/containers/ConstructArrayStorageExtension_0042b620.cpp)
+use [separate observed extension declarations](../src/shared/array_extension_ordinary_views.hpp).
+They include byte/word scalar storage, untouched 16-byte elements, mixed 16-byte
+initialization, and five base/final dispatch construction sequences with observed
+`+0x10 = 0` and `+0x14 = 10` tail stores. Distinct per-address base projections
+express those sequences without merging concrete original owner identities.
+Three unused view hypotheses remain in that header but emit no main bodies and
+earn zero credit. Three induction-pointer-anchor misses remain closed; four
+count-cookie constructors remain refused because their objects emit additional
+unresolved destructor helpers. Matching their main regions does not accept them.

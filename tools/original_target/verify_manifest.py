@@ -12,6 +12,7 @@ import time
 import capstone
 import pefile
 from coff import Coff
+from compiler_output import classify
 
 TARGET_SHA256 = 'e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f'
 TARGET_BYTES = 4485392
@@ -92,6 +93,17 @@ class Audit:
         # every nonempty allocatable code section must belong to this frozen population.
         return candidates, by_entry, by_gap, cases, manifest['original_manifest_sha256']
 
+    def compiler_output(self, owner, candidates, case, coff, inventory, gaps):
+        manifest = self.document(owner)
+        population = self.document(manifest['original_manifest'])
+        if population.get('compiler_output_policy') is None: return []
+        report = self.document(manifest['report'])
+        from canonical import dependency_headers
+        return classify(self, coff, population.get('compiler_output_policy'),
+                        list(candidates.values()), case['options'], report['compiler']['compiler'],
+                        population['inventory_sha256'], population['gap_inventory_sha256'],
+                        dependency_headers(self, list(candidates.values())), (inventory, gaps))
+
     def audit(self, manifest_path):
         manifest = self.document(manifest_path)
         require(manifest.get('executable_sha256') == TARGET_SHA256, 'Manifest executable identity differs')
@@ -144,6 +156,11 @@ class Audit:
                 for c in candidates.values():
                     symbol, section, first, last = coff.function(c['symbol_prefix'])
                     mapped.setdefault(symbol['section'], []).append((first, last))
+                discarded = self.compiler_output(owner, candidates, case, coff, inventory, gaps)
+                if not hasattr(self, 'discarded_outputs'): self.discarded_outputs = {}
+                self.discarded_outputs[str(obj_path)] = discarded
+                for component in discarded:
+                    mapped.setdefault(component['section_index'], []).append((component['first'], component['last']))
                 for index, section in enumerate(coff.sections, 1):
                     if not section['size']:
                         continue
@@ -209,7 +226,8 @@ class Audit:
         totals = dict(matched_source_regions=len(result), body_bytes=sum(r['body_bytes'] for r in result), padding_bytes=sum(r['padding_bytes'] for r in result), full_extent_bytes=sum(r['full_extent_bytes'] for r in result))
         for field, reported in [('body_bytes', 'body_bytes'), ('padding_bytes', 'frozen_padding_bytes'), ('full_extent_bytes', 'full_extent_bytes')]:
             require(totals[field] == manifest[reported], 'Manifest total differs: ' + field)
-        return dict(status='verified-exact-intervals-and-provenance', manifest=str(self.path(manifest_path)), manifest_sha256=self.sha(self.read(manifest_path)), executable_sha256=TARGET_SHA256, **totals, source_function_boundaries_certified=False, regions=result)
+        return dict(status='verified-exact-intervals-and-provenance', manifest=str(self.path(manifest_path)), manifest_sha256=self.sha(self.read(manifest_path)), executable_sha256=TARGET_SHA256, **totals, source_function_boundaries_certified=False, regions=result,
+                    discarded_compiler_output=getattr(self, 'discarded_outputs', {}))
 
 
 def main():

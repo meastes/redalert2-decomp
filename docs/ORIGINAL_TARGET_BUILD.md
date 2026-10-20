@@ -217,3 +217,40 @@ recorded in private `owner-a13-integration/render-commands.json` and
 [The batch note](ORIGINAL_TARGET_BATCH_20261020_A13.md) records bounds, failures,
 reviewed actual COFF and packaging/ledger limitations. No candidate search matrix
 is run during ordinary `./build.command` reproduction.
+
+## Explicitly discarded compiler output
+
+The reviewed A14 array-construction population opts into
+`manifests/a14_array_compiler_output.json`. This closed policy pins the ordered
+source hashes, actual recursive shared-header dependencies, compiler/options,
+frozen original inventories and complete parsed object structure. All section
+contents/flags, symbol/auxiliary identities and relocation targets are pinned;
+physical file storage must partition completely. Only the COFF timestamp and
+sole source-file debug pathname (and consequent offsets/indices) are normalized.
+Unsupported header/line states, duplicates, extra output, changed references or
+unknown helper variants refuse the proof. Populations without this explicit
+policy retain the previous all-game-section coverage requirement.
+
+The sole classified output is VC6's implicit vector-constructor iterator, whose
+complete 48-byte section matches independently bounded original `40AED0` (42 body
+plus six NOP bytes). Its only incoming reference is validated associated FPO
+metadata; every runtime/alias/data/root reference still refuses. The 34-byte
+variant is unapproved. `compiler_output.py` supplies accounting, not source or
+library recognition and not a claim about ordinary linker dead stripping.
+
+`discarded-output-receipt.json` proves that only the verified game-section
+selectors enter the freshly generated placement object and records its hash plus
+the actual two link inputs. Raw compiler objects are never linked. Every original
+comparison and the complete packaged-file check remain required. The discarded
+helper earns zero body/padding/library/source credit; original `40AED0` remains
+scaffold. A changed source population or object structure requires a separate
+reviewed policy, rather than inheriting this allowance by symbol name.
+
+The separate eleven-source extension uses
+`manifests/a14_array_extension_compiler_output.json`, with its own ordered sources,
+header, coherent gap inventory and complete object fingerprint. It identifies the
+same48-byte helper under a separately reviewed group; the original six-source
+allowance does not transfer automatically. `compiler_trial_options` can restrict a
+frozen candidate manifest to a nonempty unique subset of the three already
+supported option lists. This supports recorded-G5 aggregate reproduction without
+repeating other options; no new flags or code-generation search is introduced.

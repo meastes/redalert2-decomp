@@ -41,3 +41,16 @@ class CandidateComparisonTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class RecordedTrialOptions(unittest.TestCase):
+    def test_subset_and_default(self):
+        from compile_candidates import OPTIONS, trial_options
+        self.assertEqual(trial_options({}), OPTIONS)
+        self.assertEqual(trial_options({'compiler_trial_options': [OPTIONS[0]]}), [OPTIONS[0]])
+
+    def test_new_empty_duplicate_and_nonlist_options_refuse(self):
+        from compile_candidates import OPTIONS, trial_options
+        for value in [[], None, 'O2', [OPTIONS[0], OPTIONS[0]], [['/O2']], [tuple(OPTIONS[0])]]:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                trial_options({'compiler_trial_options': value})

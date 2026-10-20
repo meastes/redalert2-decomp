@@ -97,3 +97,10 @@ options and symbol/reference bindings. Portability and enhancements remain later
 The full-phase criteria in [the process](ORIGINAL_TARGET_PROCESS.md) distinguish
 maintainable source from anonymous matching coverage without demanding unknowable
 original names or perfect field knowledge.
+
+A closed, explicitly reviewed compiler-output policy can account an implicit
+unreferenced helper as discarded build output. The verifier still accounts every
+emitted section, and the placement container proves physical omission before
+linking. This earns zero original-image/source/library credit and leaves the
+original helper as scaffold. All game-region and complete-file comparisons remain
+unchanged; see [build details](ORIGINAL_TARGET_BUILD.md#explicitly-discarded-compiler-output).
