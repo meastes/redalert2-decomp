@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Team construction](TEAM_CONSTRUCTION_1006.md) now initializes a stable record
+on the actual first-objective mission owner, through five physical registries
+including its existing shared/recipient owners.386 original sequences verify
+complete6B7430 with actual base and the constructed-domain6B9590 path. Shared
+cleanup and independent clones pass. Tag/Script child objects and members remain
+supplied/absent; no live arrival/sight/Objective1 scheduling. The map already has
+four matching Other2 GIs: verify recruitment before requiring allocation.
+Current validation/costs and next entered children are in the note/handoff.
+
 [First Day1 transition](FIRST_DAY1_TRANSITION.md) is the immediate capability
 priority. Complete [Team factory6BEC80](TEAM_CREATION_1006.md) now composes with
 action4 and the existing mission owner.382 original roots verify factory and

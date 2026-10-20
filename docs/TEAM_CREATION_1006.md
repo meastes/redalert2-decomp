@@ -1,5 +1,9 @@
 # TeamType factory on the first-objective action path
 
+Successor: [TEAM_CONSTRUCTION_1006.md](TEAM_CONSTRUCTION_1006.md) now binds the
+complete constructor parent to the actual mission owner. The factory origin
+below keeps its supplied-constructor evidence scope; it is not relabeled.
+
 This work addresses the demonstrated first-objective Create Team blocker in
 [FIRST_DAY1_TRANSITION.md](FIRST_DAY1_TRANSITION.md). It recovers the complete
 6BEC80 factory and joins it to the actual action4 caller in original and native

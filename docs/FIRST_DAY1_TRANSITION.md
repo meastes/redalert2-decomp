@@ -36,11 +36,13 @@ missions/targets/branches.
    itself an objective event. The demonstrated route reaches the first structure
    through genuine sight/discovery in the disposable preview.
 2. **Entered first-objective child effects.** Action4's actual TeamType0B197B7C
-   needs Team construction, four E1 members, placement, membership and script
-   behavior. Action37 still needs the complete recovered alliance mutation joined
+   now initializes its Team parent on the actual shared owners. It still needs
+   real Tag/Script children, membership and script behavior. The map already has
+   four Other2 E1s; verify recruitment before requiring new allocation/placement.
+   Action37 still needs the complete recovered alliance mutation joined
    to actual House/grid/map/target owners. Sound/speech remain requests without
    playback; an explicitly labeled platform audio adapter may be used without
-   claiming original mixer behavior. Do not count constructor/alliance/audio
+   claiming original mixer behavior. Do not count Tag/Script/alliance/audio
    request records as successful effects.
 3. **Initial instructions and mission scheduling.** The current owner covers the
    discovery Trigger and four controlled timers, not the whole map. Timed and
@@ -55,13 +57,16 @@ missions/targets/branches.
 
 ## Next concrete action and scope discipline
 
-[Team factory recovery](TEAM_CREATION_1006.md) proves complete action4 ->6BEC80
-on one shared loading global. For the actual counter0 ->1 call, the original
-bypasses both limit branches and requests156 bytes then6B7430(Type,House,0).
-The owned action now follows this factory; the constructor remains supplied and
-creates no Team/members. Next inspect/recover that actually entered constructor
-and its required Script/TaskForce/member producers. Do not expand unrelated
-house-count/max-team behavior merely because it exists in the general factory.
+[Team factory recovery](TEAM_CREATION_1006.md) and
+[Team construction](TEAM_CONSTRUCTION_1006.md) now initialize the actual mission
+Team parent through shared physical registries. Its actual loading0 ->1 call
+bypasses limits, allocates156 bytes and enters6B7430(Type,House,0). The constructor
+then requests Tag6B3870 and Script668730, which remain supplied request adapters.
+Next finish those entered children and trace the actual membership producer.
+The supplied map already has four Other2 GIs matching the TaskForce; recruitment
+is the current hypothesis, not a recovered fact. Neither parent spawns Infantry.
+Do not hardcode four new units or expand general team-count behavior merely
+because it exists in the factory.
 
 Preserve existing alpha recovery as reusable work. Inspection finds AlphaImage
 keys on lamp types in supplied rules, so neither a missing per-actor key nor a

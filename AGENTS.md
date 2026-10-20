@@ -70,6 +70,14 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TEAM_CONSTRUCTION_1006.md`. The actual first-objective mission owner
+now runs the recovered factory and Team constructor with shared AC0CB0/recipient
+AC0C58 registries and constructed-domain Tag expiration. Tag/Script children remain
+request adapters; no members or live objective scheduling. The map already has
+four Other2 E1s matching this TaskForce: verify recruitment, do not require or
+hardcode new spawns. Next follow entered Tag/Trigger/Script/member producers.
+Current scope and short blocker list: `docs/FIRST_DAY1_TRANSITION.md`.
+
 - Read `docs/FRAME_TERRAIN_REQUESTS_1006.md`. Complete6A3EF0 now borrows actual
   Cell/dirty owners; complete4110B0 writes the retained alpha plane/offset/lock.
   Preserve full-redraw dirty traversal, live forward count, saved/late backing,
