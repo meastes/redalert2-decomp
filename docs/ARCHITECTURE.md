@@ -1,5 +1,13 @@
 # Architecture and bounded milestone
 
+[Actual Foot Team expiration](TEAM_FOOT_OWNERS_1006.md) now composes an explicit
+unscheduled broadcast on all eight native map Foot identities. GI fields/counts
+are borrowed; passive map Tags have supplied metadata/counts and unjoined Trigger
+chains. SHAD and CMIN are Unit-class; COW is Infantry. Registry/Neuron/startup and
+entered named children retain their limits. Actual exhausted teardown/live
+objectives remain unjoined; next observer and lifetime children, then scheduling.
+
+
 [Vehicle Team expiration](TEAM_VEHICLE_EXPIRATION_1006.md) now adds complete
 Unit707E90/Aircraft41ADB0 over the shared Foot cleanup, with708 original sequences.
 Derived Type5B0/5B4 and5AC remain distinct from Infantry5A8. All eight map Foot

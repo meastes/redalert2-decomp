@@ -131,6 +131,26 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(d.kind!=MissionActorKind::Infantry||lower(d.type)!="e1"){
             if(d.kind!=MissionActorKind::Structure){
                 auto& foot=passiveFeet_[int(i)];footRegistry_.push_back(&foot);
+                bool found=false;for(const auto& [h,name]:mission.houses)if(lower(name)==lower(d.house)){foot.mission.owner=h;found=true;break;}
+                if(!found||d.health!=256)throw std::invalid_argument("Passive Foot startup outside full-health owner scope");
+                if(!d.tag.empty()&&lower(d.tag)!="none"&&lower(d.tag)!="<none>"){
+                    auto& tag=passiveTags_[lower(d.tag)];
+                    if(!tag){tag=std::make_unique<BootCampFootTagOwner>();tag->persistence=mission.tags.at(lower(d.tag)).persistence;
+                        for(const auto& actor:mission.actors)if(lower(actor.tag)==lower(d.tag))++tag->instances;}
+                    foot.tag34=&tag->view;foot.mission.hasTag=true;
+                }
+                const auto mission=lower(d.mission);
+                foot.mission.mission98=-1;
+                for(std::size_t m=0;m<missionControlNames.size();++m)if(lower(std::string(missionControlNames[m]))==mission)foot.mission.mission98=int(m);
+                if(foot.mission.mission98==-1)throw std::invalid_argument("Passive Foot mission startup unbound");
+                foot.kind=d.kind==MissionActorKind::Infantry?15:1;
+                if(foot.kind==1){bool foundType=false;for(const auto& [key,value]:rules.section("VehicleTypes"))if(lower(value)==lower(d.type))foundType=true;
+                    if(!foundType)throw std::invalid_argument("Passive Units entry lacks supplied VehicleTypes association");}
+                foot.health6C=rules.integer(d.type,"Strength",-1);
+                if(foot.health6C<=0)throw std::invalid_argument("Missing passive Foot health startup");
+                auto& type=passiveTypes_[lower(d.type)];auto& expiration=footExpirations_[int(i)];
+                if(d.kind==MissionActorKind::Infantry)expiration.passiveType5A8=&type;
+                else expiration.derivedType=&type;
             }
             if(d.kind==MissionActorKind::Structure){
                 // Host rectangular clearance from authored art dimensions;
@@ -155,7 +175,7 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(!owner)throw std::invalid_argument("Missing GI House association");
         const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
         a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;sight_.emplace(id,SightState{});
-        positions_.emplace(id,PositionState{});footRegistry_.push_back(&a);
+        positions_.emplace(id,PositionState{});footExpirations_.emplace(id,BootCampFootExpirationState{});footRegistry_.push_back(&a);
         a.health6c=rules.integer("E1","Strength",-1); // Supplied full-health map256 association.
         if(a.health6c<=0)throw std::invalid_argument("Missing GI full-health association");
         a.flag32d=1; // Supplied startup byte shared by sight, position and admission.
@@ -239,6 +259,107 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     sightSlots_=sightRegistry_;sightCount_=std::int32_t(sightRegistry_.size());
     m.services.visible=[this](const Coord& p){return visibilityWorld_->visible(p,false);};
     m.services.visibleSecondary=[this](const Coord& p){return visibilityWorld_->visible(p,true);};
+    // Distinct AC0C18 projection over all currently owned map Foot records.
+    // Startup order/no other constructed recipient kinds is supplied host scope,
+    // not a claim about original scenario or Neuron construction.
+    teamFootRecipients_.clear();teamFootBacking_.clear();
+    for(std::size_t i=0;i<mission_.actors.size();++i)if(actors_.contains(int(i))||passiveFeet_.contains(int(i))){
+        const int id=int(i);const void* identity=actors_.contains(id)?static_cast<const void*>(&actors_.at(id)):&passiveFeet_.at(id);
+        auto& recipient=teamFootRecipients_[id];recipient={identity,[this,id](const MissionTeamExpiredAbstract& team,std::uint32_t removed){expireFootRecipient(id,team,removed);}};
+        teamFootBacking_.push_back(&recipient);
+    }
+    teamFootSlots_=teamFootBacking_;teamFootCount_=std::int32_t(teamFootBacking_.size());
+
+}
+const void* BootCampWalkWorld::expirationResident(int id)const{
+    if(id==-1)return nullptr;
+    if(actors_.contains(id))return &actors_.at(id);
+    if(passiveFeet_.contains(id))return &passiveFeet_.at(id);
+    return missionWorld_->structureResident(id).identity;
+}
+int BootCampWalkWorld::expirationResidentId(const void* p)const{
+    if(!p)return -1;
+    for(const auto& [id,a]:actors_)if(p==&a)return id;
+    for(const auto& [id,a]:passiveFeet_)if(p==&a)return id;
+    for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"&&p==missionWorld_->structureResident(d.key).identity)return d.key;
+    throw std::invalid_argument("Foreign Foot expiration Next identity");
+}
+MissionExpirationPointerView BootCampWalkWorld::expirationNext30(const void* p){
+    for(auto& [id,a]:actors_)if(p==&a)return {[this,&a]{return expirationResident(a.object.next);},[this,&a](const void* value){a.object.next=expirationResidentId(value);}};
+    for(auto& [id,a]:passiveFeet_)if(p==&a)return a.next30;
+    if(p==missionWorld_->objectiveTeamIdentity())return missionWorld_->objectiveTeamSuccessor30();
+    throw std::invalid_argument("Foot expiration passenger Next owner unbound");
+}
+void BootCampWalkWorld::expireFootRecipient(int id,const MissionTeamExpiredAbstract& subject,std::uint32_t removed){
+    if(subject.identity!=missionWorld_->objectiveTeamIdentity())throw std::invalid_argument("Foreign actual Foot expiration Team");
+    const bool gi=actors_.contains(id);auto& r=footExpirations_.at(id);
+    auto* a=gi?&actors_.at(id):nullptr;auto* p=gi?nullptr:&passiveFeet_.at(id);
+    const void* identity=gi?static_cast<const void*>(a):p;
+    if(teamFootRecipients_.at(id).identity!=identity)throw std::invalid_argument("Split actual Team expiration recipient identity");
+    auto& mission=gi?a->object.mission:p->mission;
+    auto& tag=gi?a->objectTag34:p->tag34;
+    auto& countRadio=gi?a->radioCountD0:p->radioCountD0;
+    auto& radioBacking=gi?a->radioLinksCC:p->radioCC;
+    auto& count4AC=gi?a->resumeCount4ac:p->count4AC;
+    auto& count488=gi?a->resumePending488:p->count488;
+    std::array<std::span<const void*>,6> spans{radioBacking,r.backing[0],r.backing[1],r.backing[2],r.backing[3],r.backing[4]};
+    std::array<MissionExpirationVector<const void*>,6> vectors{{{countRadio,spans[0],&countRadio},
+        {r.counts[0],spans[1],&r.counts[0]},{r.counts[1],spans[2],&r.counts[1]},
+        {r.counts[2],spans[3],&r.counts[2]},{count4AC,spans[4],&count4AC},{count488,spans[5],&count488}}};
+    MissionExpirationOwnerView house{[this,&mission]()->const void*{return mission.owner==-1?nullptr:&missionWorld_->house(mission.owner);},
+        [this,&mission](const void* value){if(!value){mission.owner=-1;return;}for(const auto& [id,h]:missionWorld_->houses())if(value==&h){mission.owner=id;return;}throw std::invalid_argument("Foreign Foot expiration House");}};
+    MissionRadioTagExpiration radio{{tag,expirationNext30(identity),identity},vectors[0]};
+    MissionExpirationChain chain{r.headFC,&r.headFC,[this](const void* value){return expirationNext30(value);},footRegistry_.size()+1};
+    auto& field1B0=gi?a->field1b0:p->field1B0;
+    auto& target228=gi?positions_.at(id).alternate228:p->target228;
+    auto& target22C=gi?a->teamTarget22c:p->target22C;
+    auto& attached25C=gi?a->effect25c:p->effect25C;
+    MissionTechnoTagExpiration techno{radio,chain,r.link108,field1B0,house,
+        gi?positions_.at(id).effect208:p->service208,r.link20C,target228,target22C,r.control230,r.service238,r.link23C,
+        {attached25C,r.links260},r.link27C,r.link384,r.link3F8,r.timer148,r.timer14C,r.timer150,mission.mission98,
+        gi?a->object.statusA8:p->statusA8,mission.field372,r.byte5BA,vectors[1],vectors[2],vectors[3]};
+    auto& numeric490=gi?a->field490:p->numeric490;
+    MissionExpirationZeroField field490{numeric490};
+    // Existing GI Type association is shared by Walk/radar/resume. It is never
+    // mirrored into a second pointer. A matching foreign Team-as-Type refuses.
+    MissionExpirationPointerView type=gi?MissionExpirationPointerView{
+        [this]()->const void*{return &type_;},[](const void*){throw std::invalid_argument("GI Type association mutation unbound");}}:
+        MissionExpirationPointerView{r.passiveType5A8};
+    MissionFootTagExpiration foot{techno,gi?a->team4c4:p->team4C4,r.slave580,
+        gi?a->teamNext4c8:p->next4C8,gi?a->teamLink498:p->link498,field490,
+        gi?a->target494:p->target494,r.destination4BC,r.cell4B8,type,mission.queuedA0,vectors[4],vectors[5]};
+    MissionTechnoTagExpirationServices services{globals_.tick,missionWorld_->expirationSessionA40774(),footExpirationScratch_};
+    if(gi)services.setTarget370=[&,id](const void* target){
+        if(target)throw std::invalid_argument("Nonnull Infantry expiration target unbound");
+        clearInfantryRecruitTarget(positions_.at(id).alternate228,a->state5ac,a->route[0],a->targetFlag404,a->targetFlag57e);
+    };
+    // Target pending/resume, disguised CC and service effects remain absent;
+    // entering them refuses instead of replacing a complete child with no-op.
+    services.predicateC0=[&]{return missionTargetDisguisedC0(gi?a->byte170:p->byte170);};
+    const int kind=gi?a->object.kind:p->kind;
+    if(kind!=15&&kind!=1&&kind!=2)throw std::invalid_argument("Actual Foot expiration kind outside recovered recipient domain");
+    services.kind2C=[kind]{return kind;};
+    if(kind==2)services.queryCC=[](std::int32_t n){return missionBuildingQueryCC(std::uint32_t(n));};
+    MissionFootTagExpirationServices children{footExpirationGlobalA40D04_};
+    children.clear1B0=[&](const void* value){setTechnoField1B0(identity,field1B0,value);};
+    children.record=[&](const void* value)->MissionExpirationRecord{
+        // Actual positive record/coordinate/slave-manager associations remain
+        // guarded. The Team must not be queried through a Foot record layout.
+        if(value!=subject.identity)throw std::invalid_argument("Foot expiration record association unbound");
+        throw std::invalid_argument("Team-as-Foot record layout is not a valid association");
+    };
+    //4C8 is a Foot list link. A Team cannot be its successor-owner record.
+    // Exact Team-subject kernel allows that synthetic fixture, actual owners
+    // refuse it rather than reading a Team with a fabricated Foot layout.
+    if(foot.link4C8==subject.identity&&std::uint8_t(removed))
+        throw std::invalid_argument("Actual Team cannot occupy a Foot next4C8 association");
+    if(kind==15)expireMissionInfantryTag(foot,subject,missionWorld_->objectiveTeamFlags14(),removed,services,children);
+    else if(kind==1)expireMissionUnitTag({foot,r.derivedType,r.derived5AC},subject,missionWorld_->objectiveTeamFlags14(),removed,services,children);
+    else expireMissionAircraftTag({foot,r.derivedType,r.derived5AC},subject,missionWorld_->objectiveTeamFlags14(),removed,services,children);
+}
+void BootCampWalkWorld::composeObjectiveTeamExpiration(std::uint32_t removed){
+    MissionExpirationVector<TeamExpirationRecipient*> recipients{teamFootCount_,teamFootSlots_,&teamFootRegistryIdentity_};
+    missionWorld_->expireObjectiveTeam(recipients,removed);
 }
 CellDirtyEffectExit BootCampWalkWorld::dirtyCell(int cell){
     const auto& attributes=walking_->membership().attributes(cell);
@@ -265,7 +386,12 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     auto out=std::make_unique<BootCampWalkWorld>(assets_,mission_,source_,rules_,art_);
     // Discard the fresh startup bindings before replacing any borrowed owners.
     out->visibilityWorld_.reset();out->walking_.reset();out->missionWorld_.reset();
-    out->map_=map_->clone();out->actors_=actors_;out->passiveFeet_=passiveFeet_;
+    out->map_=map_->clone();out->actors_=actors_;out->passiveFeet_=passiveFeet_;out->passiveTypes_=passiveTypes_;
+    if(out->passiveTags_.size()!=passiveTags_.size())throw std::invalid_argument("Passive map Tag association mismatch");
+    for(const auto& [name,tag]:passiveTags_){
+        if(tag->typePointer!=&tag->type||tag->first)throw std::invalid_argument("Passive map Tag Trigger/type association unbound");
+        auto& copy=*out->passiveTags_.at(name);copy.persistence=tag->persistence;copy.instances=tag->instances;copy.executing=tag->executing;
+    }
     const auto external=[&](const void* p)->const void*{
         for(const auto& [id,a]:actors_)if(p==&a)return &out->actors_.at(id);
         for(const auto& [id,a]:passiveFeet_)if(p==&a)return &out->passiveFeet_.at(id);
@@ -278,7 +404,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     // Keep the actor nodes stable after the mission clone borrows their addresses.
     out->cells_=cells_;out->sight_=sight_;out->positions_=positions_;
     out->houseInputs_=houseInputs_;out->registry_=registry_;
-    out->missionControl_=missionControl_;
+    out->missionControl_=missionControl_;out->footExpirationGlobalA40D04_=footExpirationGlobalA40D04_;out->footExpirationScratch_=footExpirationScratch_;
     out->type_=type_;out->speeds_=speeds_;out->subcells_=subcells_;
     out->foundation_=foundation_;out->globals_=globals_;out->random_=random_;
     out->residentSearch_=residentSearch_;out->blocked_=blocked_;out->definitions_=definitions_;
@@ -306,6 +432,18 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
         if(target==&map_->fallback.input)return &out->map_->fallback.input;
         throw std::invalid_argument("Foreign Boot Camp preview Cell target");
     };
+    const auto expirationPointer=[&](const void* p)->const void*{
+        if(!p)return nullptr;if(const auto mapped=external(p))return mapped;
+        if(p==&type_)return &out->type_;
+        if(p==missionWorld_->objectiveTeamIdentity())return out->missionWorld_->objectiveTeamIdentity();
+        if(p==missionWorld_->objectiveTeamTag())return out->missionWorld_->objectiveTeamTag();
+        for(const auto& [name,t]:passiveTypes_)if(p==&t)return &out->passiveTypes_.at(name);
+        for(const auto& [name,t]:passiveTags_)if(p==&t->view)return &out->passiveTags_.at(name)->view;
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h)return &out->missionWorld_->house(id);
+        for(const auto& d:mission_.actors)if(d.kind==MissionActorKind::Structure&&lower(d.tag)=="043bd15c"&&p==missionWorld_->structureResident(d.key).identity)
+            return out->missionWorld_->structureResident(d.key).identity;
+        throw std::invalid_argument("Foreign cloned Foot expiration reference");
+    };
     for(auto& [id,a]:out->actors_){
         if(a.walk.inProcessing35||a.effect25c||a.transport588||a.controller408)
             throw std::invalid_argument("Boot Camp preview requires idle dispatch and owned effect/Team bindings");
@@ -318,9 +456,14 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
             if(a.objectTag34!=missionWorld_->objectiveTeamTag())throw std::invalid_argument("Foreign cloned GI Tag");
             a.objectTag34=out->missionWorld_->objectiveTeamTag();
         }
-        if(a.field1b0){const auto* mapped=external(a.field1b0);if(!mapped)throw std::invalid_argument("Foreign cloned GI field1B0");a.field1b0=mapped;}
-        if(a.teamLink498){const auto* mapped=external(a.teamLink498);if(!mapped)throw std::invalid_argument("Foreign cloned GI link498");a.teamLink498=mapped;}
-        if(a.teamTarget22c){const auto* mapped=external(a.teamTarget22c);if(!mapped)throw std::invalid_argument("Foreign cloned GI target22C");a.teamTarget22c=mapped;}
+        const auto reference=[&](const void* value,const char* error)->const void*{
+            if(!value)return nullptr;if(const auto mapped=external(value))return mapped;
+            if(value==missionWorld_->objectiveTeamIdentity())return out->missionWorld_->objectiveTeamIdentity();
+            throw std::invalid_argument(error);
+        };
+        a.field1b0=reference(a.field1b0,"Foreign cloned GI field1B0");
+        a.teamLink498=reference(a.teamLink498,"Foreign cloned GI link498");
+        a.teamTarget22c=reference(a.teamTarget22c,"Foreign cloned GI target22C");
         a.target494=cell(a.target494);
         auto& p=out->positions_.at(id);
         if(p.alternate228){const auto mapped=external(p.alternate228);if(!mapped)throw std::invalid_argument("Foreign cloned Foot reference228");p.alternate228=mapped;}
@@ -330,9 +473,32 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     for(auto& [id,a]:out->passiveFeet_)if(a.target228){
         const auto mapped=external(a.target228);if(!mapped)throw std::invalid_argument("Foreign cloned passive Foot reference228");a.target228=mapped;
     }
+    out->footExpirations_=footExpirations_;
+    for(auto& [id,state]:out->footExpirations_)state.remapPointers(expirationPointer);
+    for(auto& [id,a]:out->passiveFeet_){
+        a.next30=expirationPointer(a.next30);a.tag34=static_cast<MissionTagState*>(const_cast<void*>(expirationPointer(a.tag34)));
+        for(auto* p:std::array{&a.field1B0,&a.target22C,&a.effect25C,&a.team4C4,&a.next4C8,&a.link498,&a.target494,&a.service208})*p=expirationPointer(*p);
+        for(auto& p:a.radioCC)p=expirationPointer(p);
+    }
+    for(auto& [id,a]:out->actors_)for(auto& p:a.radioLinksCC)p=expirationPointer(p);
     out->footRegistry_.clear();out->footCount_=footCount_;
     for(const auto p:footRegistry_){const auto mapped=external(p);if(!mapped)throw std::invalid_argument("Foreign cloned Foot registry identity");out->footRegistry_.push_back(mapped);}
     out->bindWorld(false,visibilityWorld_.get());
+    if(teamFootSlots_.data()!=teamFootBacking_.data()||teamFootSlots_.size()!=teamFootBacking_.size())
+        throw std::invalid_argument("Foreign Team expiration registry backing");
+    out->teamFootBacking_.clear();out->teamFootCount_=teamFootCount_;
+    for(const auto* recipient:teamFootBacking_){
+        if(!recipient){out->teamFootBacking_.push_back(nullptr);continue;}
+        bool found=false;for(const auto& [id,r]:teamFootRecipients_)if(recipient==&r){
+            if(!r.expired)throw std::invalid_argument("Unbound cloned Team expiration recipient");
+            if(r.identity!=(actors_.contains(id)?static_cast<const void*>(&actors_.at(id)):&passiveFeet_.at(id)))
+                throw std::invalid_argument("Split Team expiration recipient identity");
+            out->teamFootBacking_.push_back(&out->teamFootRecipients_.at(id));found=true;break;
+        }
+        if(!found)throw std::invalid_argument("Foreign cloned Team expiration recipient");
+    }
+    out->teamFootSlots_=out->teamFootBacking_;
+
     if(sightSlots_.data()!=sightRegistry_.data()||sightSlots_.size()!=sightRegistry_.size())
         throw std::invalid_argument("Foreign Boot Camp sight registry backing");
     out->sightRegistry_.clear();

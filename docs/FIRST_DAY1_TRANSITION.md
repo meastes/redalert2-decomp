@@ -1,5 +1,13 @@
 # Current target: the first authentic Day 1 transition
 
+[Actual Foot expiration](TEAM_FOOT_OWNERS_1006.md) now joins Team34 broadcast
+to all eight existing map Foot records through an explicit unscheduled seam.
+Shared GI/House/Walk/Tag/radio/vector owners and clone lifetimes pass native
+checks; startup/registry/Neuron and passive Tag Trigger chains remain unjoined.
+Next observer A3D264 and entered Tag/base lifetime children before actual complete
+exhaustion, transferred-GI movement and live first-objective scheduling.
+
+
 [Team member removal](TEAM_MEMBER_REMOVAL_1006.md) now unlinks all four handed-over
 GIs using the complete6B8FB0 kernel on actual owners. Native checks retain player/
 Tag/Guard, TaskForce/threat/list changes and clone lifetimes; one released GI

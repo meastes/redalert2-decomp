@@ -1,5 +1,11 @@
 # Team expiration and Foot recipients — supplied base
 
+The later [actual Foot owner composition](TEAM_FOOT_OWNERS_1006.md) now binds
+all eight native map Foot identities through an explicit unscheduled broadcast.
+Its supplied registry/startup/Tag scope is separate from the original proofs
+below. Team destruction/eighth tick/live objectives still remain guarded.
+
+
 `TeamExpiration.hpp` recovers complete6ECB90's non-AbstractType Team34 path.
 A distinct `MissionTeamExpiredAbstract` now also instantiates the existing
 Object/Radio/Techno/Foot/Infantry pointer-cleanup kernels. A Team is never cast

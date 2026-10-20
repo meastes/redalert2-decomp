@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_FOOT_OWNERS_1006.md`. Explicit unscheduled Team34 broadcast
+  now borrows all eight native map Foot owners, sharing actual GI/Walk/House/
+  mission/Tag/radio/count fields. CMIN/SHAD are Unit-class, COW is Infantry.
+  Passive Tags retain supplied metadata/counts; Trigger chains/construction and
+  AC0C18/Neuron/startup remain open. Preserve zero-only actual Team30 resolution,
+  separate A40774/A3D298/A40D04/scratch owners, scalar490 and split weapon fields.
+  Next actual A3D264 observers/entered Tag/base lifetime children before complete
+  exhausted tick8/movement/scheduling. No partial clone adoption, no-op children,
+  live objectives, workers or runtime executable-read growth.
+
+
 - Read `docs/TEAM_VEHICLE_EXPIRATION_1006.md`. Complete Unit707E90/Aircraft41ADB0
   now have708 original sequences/1,436 complete calls over shared Foot cleanup.
   Preserve late distinct5B0/5B4 then5AC clears regardless of removal low byte.

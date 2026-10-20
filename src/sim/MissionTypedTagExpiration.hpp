@@ -16,17 +16,26 @@ struct MissionExpirationRecord {
     const void* const& next4C8;
     const void* const& recipient588;
 };
+// This algorithm only writes zero to490. Borrow its actual numeric word or a
+// legacy fixture pointer without inventing a pointer interpretation of the word.
+class MissionExpirationZeroField {
+    std::function<void()> clear_;
+public:
+    MissionExpirationZeroField(std::int32_t& word):clear_([&word]{word=0;}){}
+    MissionExpirationZeroField(const void*& pointer):clear_([&pointer]{pointer=nullptr;}){}
+    void operator=(std::nullptr_t){clear_();}
+};
 struct MissionFootTagExpiration {
     MissionTechnoTagExpiration techno;
     const void*& link4C4;
     const void*& team580;
     const void*& link4C8;
     const void*& link498;
-    const void*& destination490;
+    MissionExpirationZeroField destination490;
     const void*& destination494;
     const void*& destination4BC;
     const void*& cell4B8;
-    const void*& type5A8;
+    MissionExpirationPointerView type5A8;
     const std::int32_t& queuedMissionA0;
     MissionExpirationVector<const void*>& links4A0;
     MissionExpirationVector<const void*>& links47C;
@@ -57,7 +66,7 @@ template<class Subject> inline void expireMissionFootTag(MissionFootTagExpiratio
         const MissionFootTagExpirationServices& s,const MissionTagStore& store={}) {
     expireMissionTechnoTag(f.techno,subject,subjectFlags14,removed,technoServices,store);
     const auto actor=f.techno.radio.object.identity;
-    const auto clear=[&](const void*& link,std::int64_t offset){link=nullptr;if(store)store(actor,offset,0,nullptr);};
+    const auto clear=[&](auto& link,std::int64_t offset){link=nullptr;if(store)store(actor,offset,0,nullptr);};
     const auto record=[&](const void* p){requireMissionExpirationService(s.record);return s.record(p);};
     if(f.link4C4==subject.identity)clear(f.link4C4,0x4c4);
     if(f.team580==subject.identity) {

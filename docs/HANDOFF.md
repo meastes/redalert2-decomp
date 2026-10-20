@@ -1,5 +1,34 @@
 # Handoff — original Boot Camp recovery
 
+## Actual Foot owners for Team expiration — 2026-10-20
+
+Read [TEAM_FOOT_OWNERS_1006.md](TEAM_FOOT_OWNERS_1006.md). An explicit unscheduled
+broadcast now composes Team34 expiration on all eight existing native map Foot
+owners, sharing GI/Walk/House/Tag/radio/mission fields and actual vector counts.
+CMIN and SHAD are both Unit-class; COW is Infantry. The passive actors retain
+three authored Tag identities with supplied metadata/counts; their Trigger chains
+and original construction remain unjoined. Distinct AC0C18 order/membership,
+absent native Neuron association, other startup and named children retain their
+explicit supplied/guarded boundaries. No teardown/tick8/live objective is enabled.
+
+Current native checks cover seeded borrowed fields, low-byte/repeated calls,
+reverse registry clone/source destruction, preserved Tags/tails/numeric fields
+and ordered refusal. Original expectation provenance remains separate: both
+profiles explicitly replay3,577 old sequences, all hits/zero misses, with no
+unchanged-original regeneration.256 normal/255 sanitizer CTests,19 Python tests,
+both owners and256-tick SDL pass. Builds34.734/31.402s, owners7.996/118.499s;
+Other measured/unmeasured costs and prior failed scopes are in the note and
+private/team-foot-binding-20261020/validation-a5/. Only Apple Silicon
+macOS is tested; local validation is not independent acceptance or whole-game
+fidelity. Next actual observer A3D264 callbacks and entered Tag/base lifetime
+children, then complete exhausted teardown/movement before genuine scheduling.
+Private41DFB0/41E070 inspection finds FP weight/clamp/counter effects, not no-ops;
+that lead remains unproved. Receipt:private/team-foot-binding-receipt-a1.json.
+Original AC0C18/Neuron associations remain open; do not infer an empty original
+registry from the bounded native owners. No workers/runtime executable-read growth.
+Both games and the full reconstruction goal remain incomplete.
+
+
 ## Vehicle recipients of Team expiration — 2026-10-20
 
 Read [TEAM_VEHICLE_EXPIRATION_1006.md](TEAM_VEHICLE_EXPIRATION_1006.md).

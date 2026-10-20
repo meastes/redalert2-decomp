@@ -20,7 +20,7 @@ struct MissionTagExpiredAbstract {
 // the actual Team+30 owner; no temporary MissionTagState or Tag count exists.
 struct MissionTeamExpiredAbstract {
     const void* identity;
-    const void* const& link30;
+    MissionExpirationPointerView link30;
 };
 inline void expireMissionTagObjectReferences(MissionTagObjectReferences object,
         const MissionTeamExpiredAbstract& expired,std::uint32_t removed,
@@ -28,7 +28,7 @@ inline void expireMissionTagObjectReferences(MissionTagObjectReferences object,
     if(!expired.identity||static_cast<const void*>(object.tag)==expired.identity)
         throw std::invalid_argument("Team expiration cannot alias an Object Tag");
     if(std::uint8_t(removed)&&object.link30==expired.identity) {
-        object.link30=expired.link30;
+        object.link30=static_cast<const void*>(expired.link30);
         if(store)store(object.identity,0x30,0,expired.link30);
     }
 }
@@ -44,7 +44,7 @@ inline void expireMissionTagObjectReferences(MissionTagObjectReferences object,
         object.tag=nullptr;if(store)store(object.identity,0x34,0,nullptr);
     }
     if(std::uint8_t(removed)&&object.link30==expired.identity&&expired.identity) {
-        object.link30=expired.link30;
+        object.link30=static_cast<const void*>(expired.link30);
         if(store)store(object.identity,0x30,0,expired.link30);
     }
 }

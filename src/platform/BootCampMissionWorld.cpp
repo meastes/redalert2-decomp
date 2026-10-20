@@ -1327,6 +1327,23 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
     services.continuation6BA1A0=[&]{continueUntargetedTeam(w.createdTeam);};
     tickRecruitingTeam(w.createdTeam,services);
 }
+const std::int32_t& BootCampMissionWorld::expirationSessionA40774()const{return impl_->expirationSession;}
+const std::uint8_t& BootCampMissionWorld::objectiveTeamFlags14()const{return impl_->createdTeam.flags14;}
+MissionExpirationPointerView BootCampMissionWorld::objectiveTeamSuccessor30(){
+    return {[this]()->const void*{
+        if(impl_->createdTeam.value30)throw std::invalid_argument("Nonnull actual Team30 identity remains unbound");
+        return nullptr;
+    },[](const void*){throw std::invalid_argument("Actual Team30 pointer writer remains unbound");}};
+}
+void BootCampMissionWorld::expireObjectiveTeam(MissionExpirationVector<TeamExpirationRecipient*>& recipients,std::uint32_t removed){
+    auto& w=*impl_;if(!w.teamConstructed)throw std::invalid_argument("Actual expiration requires constructed Team");
+    MissionTeamExpiredAbstract subject{&w.createdTeam,objectiveTeamSuccessor30()};
+    TeamExpirationServices services{w.global680,w.global684,recipients,{},{},{}};
+    services.abstractType=[&](const void* p){if(p!=&w.createdTeam)throw std::invalid_argument("Foreign Team RTTI identity");return false;};
+    // Selection clearing remains absent. Entering it refuses, after the original
+    // preceding stores, rather than silently substituting an empty UI effect.
+    broadcastTeamExpiration(subject,w.createdTeam.flags14,removed,services);
+}
 bool BootCampMissionWorld::removeObjectiveTeamMember(const void* member,const void* e1Type,const TeamRemovalServices& input){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!e1Type)
