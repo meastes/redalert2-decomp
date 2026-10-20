@@ -108,6 +108,9 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     // Seed/record defaults/single-actor-per-Process scheduling are host startup.
     for(std::size_t i=0;i<mission.actors.size();++i){const auto& d=mission.actors[i];
         if(d.kind!=MissionActorKind::Infantry||lower(d.type)!="e1"){
+            if(d.kind!=MissionActorKind::Structure){
+                auto& foot=passiveFeet_[int(i)];footRegistry_.push_back(&foot);
+            }
             if(d.kind==MissionActorKind::Structure){
                 // Host rectangular clearance from authored art dimensions;
                 // not recovered building construction or collision membership.
@@ -131,11 +134,12 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         if(!owner)throw std::invalid_argument("Missing GI House association");
         const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
         a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;sight_.emplace(id,SightState{});
-        positions_.emplace(id,PositionState{});
+        positions_.emplace(id,PositionState{});footRegistry_.push_back(&a);
         a.health6c=rules.integer("E1","Strength",-1); // Supplied full-health map256 association.
         if(a.health6c<=0)throw std::invalid_argument("Missing GI full-health association");
         a.flag32d=1; // Supplied startup byte shared by sight, position and admission.
     }
+    footCount_=std::int32_t(footRegistry_.size());
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
     missionWorld_=std::make_unique<BootCampMissionWorld>(mission_,source,rules,globals_.tick,std::make_shared<PreparedStringLookup>(assets.store.require("ra2.csf")),
         readMessageColorData(readFile(preparedDataPath(assets.engineDataSource,"message-color-data.bin")),assets.engineDataSource),makeBootCampMessages(assets));
@@ -236,9 +240,10 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     auto out=std::make_unique<BootCampWalkWorld>(assets_,mission_,source_,rules_,art_);
     // Discard the fresh startup bindings before replacing any borrowed owners.
     out->visibilityWorld_.reset();out->walking_.reset();out->missionWorld_.reset();
-    out->map_=map_->clone();out->actors_=actors_;
+    out->map_=map_->clone();out->actors_=actors_;out->passiveFeet_=passiveFeet_;
     const auto external=[&](const void* p)->const void*{
         for(const auto& [id,a]:actors_)if(p==&a)return &out->actors_.at(id);
+        for(const auto& [id,a]:passiveFeet_)if(p==&a)return &out->passiveFeet_.at(id);
         for(std::size_t i=0;i<map_->cells.size();++i)if(p==&map_->cells[i].attributes.input)return &out->map_->cells[i].attributes.input;
         if(p==&map_->fallback.input)return &out->map_->fallback.input;
         return nullptr;
@@ -289,10 +294,16 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
         }
         if(a.field1b0){const auto* mapped=external(a.field1b0);if(!mapped)throw std::invalid_argument("Foreign cloned GI field1B0");a.field1b0=mapped;}
         a.target494=cell(a.target494);
-        const auto& p=out->positions_.at(id);
-        if(p.alternate228||p.effect208||p.target34)
+        auto& p=out->positions_.at(id);
+        if(p.alternate228){const auto mapped=external(p.alternate228);if(!mapped)throw std::invalid_argument("Foreign cloned Foot reference228");p.alternate228=mapped;}
+        if(p.effect208||p.target34)
             throw std::invalid_argument("Boot Camp preview position pointer requires an owned binding");
     }
+    for(auto& [id,a]:out->passiveFeet_)if(a.target228){
+        const auto mapped=external(a.target228);if(!mapped)throw std::invalid_argument("Foreign cloned passive Foot reference228");a.target228=mapped;
+    }
+    out->footRegistry_.clear();out->footCount_=footCount_;
+    for(const auto p:footRegistry_){const auto mapped=external(p);if(!mapped)throw std::invalid_argument("Foreign cloned Foot registry identity");out->footRegistry_.push_back(mapped);}
     out->bindWorld(false,visibilityWorld_.get());
     if(sightSlots_.data()!=sightRegistry_.data()||sightSlots_.size()!=sightRegistry_.size())
         throw std::invalid_argument("Foreign Boot Camp sight registry backing");
@@ -406,7 +417,7 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     services.foot=[&](const void* p){const auto& a=actor(p);return TeamAnchorFoot{p,a.teamNext4c8,a.onMap7d,a.health6c,a.flag76,a.teamLeader579,a.flag32d,a.ground.position};};
     services.kind2C=[&](const void* p){return actor(p).object.kind;};
     services.type80Count52C=[](const void*){return 0;}; // Supplied E1 Type field startup.
-    services.distance5D4DA0=[](const void*,std::uint32_t target){if(target)throw std::invalid_argument("Nonempty Team distance target unjoined");return 0;}; // Inspected original null-target branch.
+    services.distance5D4DA0=[](const void*,const void* target){if(target)throw std::invalid_argument("Nonempty Team distance target unjoined");return 0;}; // Inspected original null-target branch.
     services.map548000=[&](Coord p)->const void*{return walking_->membership().walkMap().coordinate(p).identity;};
     services.permission194=[&](const void* member,const void* cell,int direction,int level,int previous,int consult){
         return walking_->admission(actorId(member),cell,direction,level,previous,consult);
@@ -503,13 +514,33 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
     services.kind2C=[&]{return a.object.kind;};
     services.country38=[&]{return missionWorld_->house(a.object.mission.owner).indexAlliance.countryIndex;};
     services.draw11C=[&](std::int32_t mode){walking_->mark(id,mode);};
-    services.clearReferences6D7C80=[](){throw std::invalid_argument("House transfer reference cleanup6D7C80 remains unjoined");};
-    // Later services are deliberately unbound. The original prefix must reach
-    // reference cleanup after its first actual Mark, before owner/threat stores.
+    services.clearReferences6D7C80=[&]{clearReferencesOwned(&a);};
+    services.coordinate548000=[](Coord)->const void*{throw std::invalid_argument("House transfer map/threat effects remain unjoined");};
+    // Later effects remain unbound. Mark3 can itself refuse at tagged discovery
+    // after insertion; otherwise it completes before the explicit map/threat
+    // boundary. No partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));
     },{},{},{}});
+}
+void BootCampWalkWorld::clearReferencesOwned(const void* subject){
+    TechnoReferenceCleanupServices services{footCount_,missionWorld_->referenceCleanupTeamCount()};
+    services.footSlot=[&](int i)->const void*{
+        if(i<0||std::size_t(i)>=footRegistry_.size())throw std::invalid_argument("Reference cleanup outside owned Foot backing");
+        const auto p=footRegistry_[i];
+        for(const auto& [id,a]:actors_)if(p==&a)return p;
+        for(const auto& [id,a]:passiveFeet_)if(p==&a)return p;
+        throw std::invalid_argument("Reference cleanup foreign Foot slot");
+    };
+    services.target228=[&](const void* p)->const void*{
+        for(const auto& [id,a]:actors_)if(p==&a)return positions_.at(id).alternate228;
+        for(const auto& [id,a]:passiveFeet_)if(p==&a)return a.target228;
+        throw std::invalid_argument("Reference cleanup foreign Foot reference");
+    };
+    services.action1E0=[](const void*){throw std::invalid_argument("Reference cleanup matching Foot1E0 effects remain unjoined");};
+    missionWorld_->bindReferenceCleanupTeams(services);
+    clearTechnoReferences(subject,services);
 }
 bool BootCampWalkWorld::regroupObjectiveTeam(TeamConstructionRecord& team){
     // Supplied stock Rules initialization. Exact key/field loads are inspected,

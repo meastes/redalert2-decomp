@@ -22,7 +22,8 @@ struct TeamConstructionRecord {
     std::uint32_t value30=0;
     const void* cell34=nullptr;
     const void* value38=nullptr;
-    std::uint32_t value3C=0,value40=0,argument44=0,value48=0,value4C=0;
+    const void* value3C=nullptr;const void* value40=nullptr;
+    std::uint32_t argument44=0,value48=0,value4C=0;
     const void* value54=nullptr;
     std::uint32_t timer50=0,timer58=0,value60=0,timer64=0,value6C=0;
     const void* tag70=nullptr;

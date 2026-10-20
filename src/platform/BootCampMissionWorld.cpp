@@ -870,6 +870,7 @@ struct BootCampMissionWorld::Impl {
         out.teamTagType=pointer(teamTagType);out.teamScriptType=pointer(teamScriptType);
         out.teamTagChildRequests=teamTagChildRequests;out.teamScriptChildRequests=teamScriptChildRequests;
         out.createdTeam=createdTeam;
+        out.createdTeam.value3C=pointer(createdTeam.value3C);out.createdTeam.value40=pointer(createdTeam.value40);
         out.createdTeam.type24=pointer(createdTeam.type24);out.createdTeam.house2C=pointer(createdTeam.house2C);
         out.createdTeam.tag70=pointer(createdTeam.tag70);out.createdTeam.script28=pointer(createdTeam.script28);
         out.createdTeam.cell34=pointer(createdTeam.cell34);
@@ -1206,6 +1207,15 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
     };
     return canAdmitTeamFoot(team,foot,slot,bound);
 }
+void BootCampMissionWorld::bindReferenceCleanupTeams(TechnoReferenceCleanupServices& services){
+    services.teamSlot=[this](std::int32_t index){
+        const auto& slots=impl_->teamRegistrySlots[0];
+        if(index<0||std::size_t(index)>=slots.size()||slots[index]!=&impl_->createdTeam||!impl_->teamConstructed)
+            throw std::invalid_argument("Reference cleanup requires owned Team registry slot");
+        auto& t=impl_->createdTeam;return TechnoReferenceTeam{&t,t.value3C,t.value40};
+    };
+}
+const std::int32_t& BootCampMissionWorld::referenceCleanupTeamCount()const{return impl_->teamRegistryCount[0];}
 const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
 void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor,

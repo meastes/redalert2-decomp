@@ -43,7 +43,7 @@ void run(std::istream& in){
  anchor.kind2C=[&](const void* p){event(2,5,pid(p),f[21]);return f[21];};
  anchor.weighted46C=[&](const void* p){event(2,7,pid(p),f[20]);return std::uint32_t(f[20]);};
  anchor.type80Count52C=typeCount52C;anchor.type80FlagADA=[&](const void* p){(void)typeCount52C(p);return std::uint8_t(f[27]);};
- anchor.distance5D4DA0=[](const void*,std::uint32_t target){require(target==0);return 0;};
+ anchor.distance5D4DA0=[](const void*,const void* target){require(target==0);return 0;};
  anchor.map548000=[&](Coord p)->const void*{event(2,8,p.x,p.y,p.z);mutate(4);return &cell;};
  anchor.permission194=[&](const void* p,const void* c,int d,int l,int prev,int consult){require(c==&cell);event(2,9,pid(p),pid(c),d,l);event(2,10,prev,consult,f[28]);return f[28];};anchor.store=store;
  TeamMembershipServices services;services.type24=[&]()->auto&{return type;};services.store=store;

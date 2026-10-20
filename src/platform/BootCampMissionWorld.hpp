@@ -3,6 +3,7 @@
 #include "assets/MissionDefinition.hpp"
 #include "assets/PreparedStringLookup.hpp"
 #include "sim/MessageColor.hpp"
+#include "sim/TechnoReferenceCleanup.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
@@ -69,6 +70,9 @@ public:
     bool resetObjectiveTeamScript();
     bool advanceObjectiveTeamScript();
     bool objectiveTeamScriptHasCurrent()const;
+    // Borrow actual866178 registry and Team fields synchronously; rebind on clones.
+    const std::int32_t& referenceCleanupTeamCount()const;
+    void bindReferenceCleanupTeams(TechnoReferenceCleanupServices&);
     const void* objectiveTeamIdentity()const;
     MissionTagState* objectiveTeamTag()const;
     // Explicit null-attacker48/29 composition on the actual constructed Team Tag.

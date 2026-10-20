@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[House-transfer reference cleanup](TECHNO_REFERENCE_CLEANUP_1006.md) now has760
+complete original6D7C80 comparisons with supplied Foot children. Actual native
+composition scans all eight map Foot owners and clears the existing Team3C/40
+fields. Mark3 completes before recruitment, then map/threat refuses; after the
+sixth Team tick, Mark3 inserts the GI but refuses at existing tagged Infantry
+discovery before recalculation completes. Neither path changes ownership or
+adopts its partial clone. Registry/actor startup remains supplied; matching Foot
+references refuse unrecovered1E0 effects. Script20, live Team/arrival/sight and
+SDL objective scheduling remain off. No workers/runtime executable reads.
+
 [Country identities and transfer ledger](HOUSE_COUNTRY_LEDGER_1006.md) now
 verify592 original constructor calls for the registration suffix only. Persistent
 mission-owned country Types assign B8 independently of House30 and share cost114.

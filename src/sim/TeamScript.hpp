@@ -54,7 +54,7 @@ inline void tickTeamScript50(TeamConstructionRecord& team,const TeamScriptServic
         }
         if(!requireTeamAdmission(s.hasCurrent668940)())throw std::invalid_argument("Exhausted Team Script destruction unjoined");
         clearInitialTeamTarget(team,s.store);team.value40=0;teamConstructionStore(s,&team,0x40);
-    }else if(!team.value40){team.value40=team.value3C;teamConstructionStore(s,&team,0x40,team.value40);}
+    }else if(!team.value40){team.value40=team.value3C;teamConstructionStore(s,&team,0x40,0,team.value40);}
     const auto action=requireTeamAdmission(s.current668870)();
     if(action.action!=50)throw std::invalid_argument("Team Script command effect unjoined");
     if(newCommand){

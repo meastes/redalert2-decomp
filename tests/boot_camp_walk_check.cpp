@@ -224,28 +224,65 @@ struct BootCampWalkWorldInspection {
             throw std::runtime_error("Cost did not borrow distinct actual House fields");
         const auto before=snapshot(*survivor);
         if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView())||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
+        if(survivor->footCount_!=8||survivor->footRegistry_.size()!=8||survivor->passiveFeet_.size()!=3)
+            throw std::runtime_error("Reference cleanup must own all eight actual Foot records");
+        const auto teamRefs=[](BootCampWalkWorld& w){
+            TechnoReferenceCleanupServices s{w.footCount_,w.missionWorld_->referenceCleanupTeamCount()};
+            w.missionWorld_->bindReferenceCleanupTeams(s);return s.teamSlot(0);
+        };
+        const bool hasTeam=survivor->missionWorld_->referenceCleanupTeamCount()!=0;
+        if(hasTeam){auto t=teamRefs(*survivor);t.target3C=&a;t.target40=&a;}
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
-        bool refused=false;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer reference cleanup6D7C80 remains unjoined";}
+        bool refused=false;std::string transferBoundary;
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==(hasTeam?"Boot Camp Infantry discovery requires coherent null Tag":"House transfer map/threat effects remain unjoined");}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
-           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||a.ground.marked74||
+           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||!a.ground.marked74||
            nextCounts.active5440.at(index)!=nextActive+1u||nextCounts.count234!=nextTotal+1u||nextCounts.historyA70.at(index)!=nextHistory+1u||
            nextHouse.transferValue5418!=50u||nextHouse.transfersFrom5310.at(oldIndex)!=0||survivor->missionWorld_->house(old).lastCountry53B8!=nextCountry||
            survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
-            throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope");
-        const auto absent=[&](BootCampWalkWorld& w){
-            auto& world=w.walking_->membership().world();
+            throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope: "+transferBoundary+" marked="+std::to_string(a.ground.marked74)+" owner="+std::to_string(a.object.mission.owner));
+        const auto occurrences=[&](BootCampWalkWorld& w){
+            auto& world=w.walking_->membership().world();int count=0;
             for(const auto& cell:w.cells_)for(int head:{cell.head,cell.alternateHead}){
                 std::size_t visits=0;
                 for(int p=head;p!=-1;p=world.actors.at(p).next){
-                    if(p==gi||++visits>world.actors.size())return false;
+                    if(++visits>world.actors.size())throw std::runtime_error("Cyclic actual Cell list");
+                    if(p==gi)++count;
                 }
-            }return true;
+            }return count;
         };
-        if(!absent(*survivor))throw std::runtime_error("Transfer Mark0 left GI in actual Cell lists");
+        if(occurrences(*survivor)!=1)throw std::runtime_error("Transfer Mark3 did not reinsert GI exactly once");
+        if(hasTeam){auto t=teamRefs(*survivor);if(t.target3C||t.target40)throw std::runtime_error("Reference cleanup did not clear actual Team targets");}
+        // Clone/rebind real references before exercising the explicitly guarded
+        // matching-Foot child. Passive map actors must participate as well.
+        auto references=source.clone();
+        for(auto& [id,p]:references->passiveFeet_)p.target228=&references->actors_.at(gi);
+        references->positions_.begin()->second.alternate228=&references->actors_.at(gi);
+        if(hasTeam){auto t=teamRefs(*references);t.target3C=&references->actors_.at(gi);t.target40=&references->passiveFeet_.begin()->second;}
+        auto copied=references->clone();references.reset();
+        for(auto& [id,p]:copied->passiveFeet_)if(p.target228!=&copied->actors_.at(gi))throw std::runtime_error("Passive Foot clone lost target identity");
+        if(copied->positions_.begin()->second.alternate228!=&copied->actors_.at(gi))throw std::runtime_error("GI reference clone lost identity");
+        if(hasTeam){auto t=teamRefs(*copied);if(t.target3C!=&copied->actors_.at(gi)||t.target40!=&copied->passiveFeet_.begin()->second)throw std::runtime_error("Team clone lost actual target identity");}
+        for(auto& [id,p]:copied->passiveFeet_)p.target228=nullptr;
+        copied->positions_.begin()->second.alternate228=nullptr;
+        for(const auto foot:copied->footRegistry_){
+            const void** field=nullptr;
+            for(auto& [id,a]:copied->actors_)if(foot==&a)field=&copied->positions_.at(id).alternate228;
+            for(auto& [id,a]:copied->passiveFeet_)if(foot==&a)field=&a.target228;
+            if(!field)throw std::runtime_error("Missing actual Foot field");
+            *field=&copied->actors_.at(gi);bool guarded=false;
+            try{copied->clearReferencesOwned(&copied->actors_.at(gi));}catch(const std::invalid_argument& e){guarded=std::string(e.what())=="Reference cleanup matching Foot1E0 effects remain unjoined";}
+            if(!guarded||*field!=&copied->actors_.at(gi))throw std::runtime_error("Matching Foot child must refuse without clearing");
+            *field=nullptr;
+        }
+        copied->passiveFeet_.begin()->second.target228=&source;bool foreignRefused=false;
+        try{copied->clone();}catch(const std::invalid_argument&){foreignRefused=true;}
+        if(!foreignRefused)throw std::runtime_error("Foreign passive Foot reference must refuse clone");
+        copied->passiveFeet_.begin()->second.target228=nullptr;
+        if(hasTeam){auto t=teamRefs(*copied);t.target40=&source;foreignRefused=false;try{copied->clone();}catch(const std::invalid_argument&){foreignRefused=true;}if(!foreignRefused)throw std::runtime_error("Foreign Team target must refuse clone");}
         auto later=survivor->clone();survivor.reset();
-        if(later->actors_.at(gi).ground.marked74||!absent(*later))throw std::runtime_error("Partial transfer Mark lost removal after clone/source destruction");
+        if(!later->actors_.at(gi).ground.marked74||occurrences(*later)!=1)throw std::runtime_error("Partial transfer lost Mark3 after clone/source destruction");
         if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
         auto* ownedCountry=later->missionWorld_->house(old).countryType34;
@@ -260,7 +297,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/Mark0 removal -> reference-cleanup refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/Mark3 insertion -> tagged-discovery or map/threat refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
