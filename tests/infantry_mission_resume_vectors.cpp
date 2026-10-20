@@ -17,7 +17,9 @@ void run(std::istream& in){
  FootMissionResumeServices fs;
  fs.store=[&](int off,int,int v){event(1,off,v);};
  fs.techno6d48f0=[&](const void* p,std::uint32_t arg){need(!p&&arg==std::uint32_t(f[8]));event(3);resumeTechnoMission(ts);};
- fs.absentPiggyback454c70=[&]{event(7);};
+ fs.queryPiggyback454c70=[&]()->const void*{event(7);return nullptr;};
+ fs.predicate14=[](const void*)->std::uint32_t{need(false);return 0;};
+ fs.release8=[](const void*){need(false);};
  fs.percentage4c8=[&](int x,int y){need(!x&&!y);event(8);};
  InfantryMissionResumeServices s;
  s.foot4c6f10=[&](const void* p,std::uint32_t arg)->std::uint32_t{

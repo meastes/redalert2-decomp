@@ -33,7 +33,7 @@ struct InfantryWalkState {
     // Supplied ordinary resume startup, on the actual Foot owner. The59D writer
     // is recovered; its later clearing/constructor and destination vector are not.
     std::uint8_t resume59d=0,resume577=0;
-    std::int32_t resumePending488=0,resumeSpecial4b4=-1;
+    std::int32_t resumePending488=0,resumeSpecial4b4=-1,resumeCount4ac=0;
     std::uint32_t valueD8=0; // Supplied startup; Script50 stores the raw argument.
     const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;

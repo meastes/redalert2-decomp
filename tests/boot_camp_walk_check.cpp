@@ -257,9 +257,17 @@ struct BootCampWalkWorldInspection {
         const auto threatSlot=projectHouseThreatCell({threatCell.position.x,threatCell.position.y});
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;std::string transferBoundary;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="Foot resume Walk piggyback query remains unjoined";}
+        const auto referenceCount=a.references,globalReferences=survivor->globals_.references;
+        a.percentage468=.625;
+        const auto expectedResumeBoundary=a.object.mission.mission98==5?
+            "House transfer radar removal remains unjoined":"Infantry resume mission control remains unjoined";
+        if(a.object.mission.mission98!=5&&a.object.mission.mission98!=12)
+            throw std::runtime_error("Transfer fixture entered an unverified startup mission");
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==expectedResumeBoundary;}
         if(a.resume59d!=1||source.actors_.at(gi).resume59d!=0)
             throw std::runtime_error("Foot resume59D store lost actual GI or source isolation");
+        if(a.percentage468!=0||a.references!=referenceCount||survivor->globals_.references!=globalReferences)
+            throw std::runtime_error("Foot resume lost actual percentage or retained Walk reference lifetime");
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
            a.object.mission.owner!=next||a.object.mission.field372!=1||a.accounting324!=1||a.threat400!=std::uint32_t(survivor->threat598_)||!a.ground.marked74||
@@ -377,12 +385,16 @@ struct BootCampWalkWorldInspection {
         try{later->infantryCost(&later->type_,&later->missionWorld_->house(old));}catch(const std::invalid_argument&){costRefused=true;}
         later->missionWorld_->house(old).countryType34=ownedCountry;
         if(!countryRefused||!costRefused)throw std::runtime_error("Foreign country Type must refuse cloning/cost");
+        later->actors_.at(gi).walk.piggyback38=&source;bool piggybackRefused=false;
+        try{later->clone();}catch(const std::invalid_argument& e){piggybackRefused=std::string(e.what())=="Boot Camp Walk retained locomotor clone remains unjoined";}
+        later->actors_.at(gi).walk.piggyback38=nullptr;
+        if(!piggybackRefused)throw std::runtime_error("Unowned Walk retained locomotor must refuse cloning");
         later->actors_.at(gi).controller408=&source;bool controllerRefused=false;
         try{later->clone();}catch(const std::invalid_argument&){controllerRefused=true;}
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio -> sight414 refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio/actual Walk query/percentage/late Release/empty refill -> mission-control or radar refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;

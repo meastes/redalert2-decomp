@@ -1521,3 +1521,7 @@ add_test(NAME cell-threat-change-domain COMMAND cell-threat-change-vectors --gua
 add_executable(infantry-mission-resume-vectors tests/infantry_mission_resume_vectors.cpp)
 target_include_directories(infantry-mission-resume-vectors PRIVATE src)
 add_test(NAME infantry-mission-resume-domain COMMAND infantry-mission-resume-vectors --guards)
+
+add_executable(walk-mission-resume-vectors tests/walk_mission_resume_vectors.cpp)
+target_include_directories(walk-mission-resume-vectors PRIVATE src)
+add_test(NAME walk-mission-resume-domain COMMAND walk-mission-resume-vectors --guards)

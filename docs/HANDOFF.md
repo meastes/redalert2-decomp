@@ -1,5 +1,82 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual Walk mission resume — 2026-10-20
+
+Read [WALK_MISSION_RESUME_1006.md](WALK_MISSION_RESUME_1006.md).
+The discarded actual-GI transfer now completes ordinary Foot4C6F10 with actual
+Walk IPiggyback query/predicate, percentage zero and delayed local Release, then
+actual494/4AC empty refill in503C00. Its next entered guard is mission-control;
+raw Guard5 bypasses that lookup and reaches guarded radar removal. No partial
+clone is adopted or live Script20/Team/arrival/sight/SDL objective scheduled.
+This supersedes the Walk-query guard in the earlier checkpoint below.
+
+The same existing Walk/global/instance owners now implement454C70 ->71FE90/
+71FAB0/53D2B0 acquisition and71FEE0/71FDF0/53D270 Release, preserving global
+before instance and keeping the local through percentage4C2DF0. Native zero
+percentage keeps two ordered dword stores, not a new arithmetic model. Complete
+71FBA0 queries moving34, then retained38 and existing inProcessing35. Interface
+Walk+18 relative+1D is+35, not+45; no duplicate processing flag remains.38 and
+4AC startup are supplied null/zero. Positive unstacking, retained ownership,
+nonnull vector effects,577/animation418/retained1B0 and special29/controller408
+branches remain guarded. Nonnull38 cloning refuses instead of copying unowned
+references. Native refusal cleanup releases the acquired local; this is safety
+at unsupported boundaries, not original exception-behavior recovery.
+
+4,356 fresh original sequences verify actual query/predicate/reference/percentage
+code and bounded Foot/complete Infantry parents, plus direct positive/negative
+predicate results. They cover every moving byte, raw processing flags, retained
+pointer truth, signed/wrapped counters, reentry, mission choices and three ordered
+lifetime/store diagnostics. Actual4C8B00 empty/present-target branches now execute.
+Atomic APIs, startup, mission-control/ability/queue and unrelated effects remain
+supplied. Positive predicate tests do not prove Foot unstacking. Original code,
+immutable inputs, arena and caller ABI are guarded. Actual-world tests before/
+after recruitment separately verify percentage zero, restored reference counts,
+59D, real Team/Tag, warm clone/source destruction, nonnull38 refusal and source
+isolation. Recruited-Team new routing6BA990 remains guarded; never clear the Team
+or infer general recruited-GI commands from the committed-head checks.
+
+Final checks pass:247 normal/246 sanitizer CTests,31 focused Python tests, both
+actual-world checks and256-tick desktop SDL. Horizontal right6/left2 selection/
+movement/drawing, pause, Stop, repeated orders and refusals retain their accepted
+scope. Every build explicitly replays27,299 original sequences with all hits/
+zero misses:4,356 actual Walk resume +1,930 earlier absent-interface resume +
+21,013 unchanged threat/transfer/accounting/discovery/Walk/E1/membership/redraw.
+Current native always executes; no native pass/fail caching, unchanged original
+regeneration, inventory refresh or closed-finalizer rerun. This is a recruitment
+dependency checkpoint, not a new playable tutorial transition. Local verification
+is not independent acceptance or whole-frame fidelity.
+
+Final native build19.054s, sanitizer66.531s, CTests7.012/8.214s, actual owners
+42.078/106.037s, Python2.120s, SDL12.343s; replay drivers.359-6.186s. Fresh original
+generation4.553s (4,356 misses), native comparison.108s. Costs are concurrent/
+nonadditive. Initial incremental/configure/repair builds, preflights, manual
+inspection/edit/review and total wall time were not separately measured.
+Fresh-a1 caught an oracle child-span instrumentation guard that admitted only
+entry addresses; fixed to cover full inspected spans. Fresh-a2 then exposed the
+incorrect+45 interpretation and corresponding fixture input: corrected both to
+existing Walk35 and generated a genuinely new origin. These failed attempts
+retain their original scopes; no instructions were patched or receipts relabeled.
+Owner preflight-a2 advanced to the previously unbound mission-control callback;
+that boundary now has an explicit refusal. All final comparisons/checks pass.
+
+Canonical origin `private/walk-resume-20261020/fresh-a3/expected.json`, SHA256
+`8df064f129428114c311a2eba3cf880dc2d3c2d7b00020ddc629c180687034d3`.
+Commands/costs/audits: `private/walk-resume-20261020/validate.py`, `validation-a1/`;
+receipt `private/walk-mission-resume-receipt-a1.json`. Exact supported reuse
+commands are in the subsystem note. Earlier absent-interface originals remain
+unchanged and retain that separate scope. Next recover/bind actual mission-control
+inputs and entered503C00 children, then existing radar424/420 owners and wrapper
+before Script20 House lookup/scheduling, initial instructions and first ordinary
+SDL objective acceptance. Do not supply a zero table to manufacture progression.
+
+Executable e6418111/4,485,392 bytes retains embedded1.08 versus supplied1.006/
+reported no-CD lineage and unverified pristine authenticity. No workers, Windows
+actions/transfers, downloads, public authored code/dependencies, system/Xcode/DRM
+changes or new runtime executable reads. Only Apple Silicon macOS is tested;
+sanitizer SDL app is not built. Both games remain incomplete; goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: Infantry mission resume — 2026-10-20
 
 Read [INFANTRY_MISSION_RESUME_1006.md](INFANTRY_MISSION_RESUME_1006.md).
