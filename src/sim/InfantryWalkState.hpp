@@ -28,6 +28,7 @@ struct InfantryWalkState {
     const void* target494=nullptr;
     const void* effect25c=nullptr;
     const void* field1b0=nullptr; // Supplied startup; complete6D6E50 setter.
+    std::uint8_t accounting324=1,accounting5c1=0; // Supplied map startup.
     std::uint32_t valueD8=0; // Supplied startup; Script50 stores the raw argument.
     const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;
@@ -54,6 +55,7 @@ struct InfantryWalkState {
 };
 struct InfantryWalkType {
     int speed5a0=0,speedType5a4=0,image598=0;
+    std::int32_t accountingIndex=0;std::uint8_t accounting202=0; // Supplied Type startup.
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
     std::uint8_t trainAa0=0;
     // Supplied stock zero startup; entered special resident paths refuse.

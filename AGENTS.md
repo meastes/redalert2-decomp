@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/HOUSE_INFANTRY_ACCOUNTING_1006.md`. Four complete E1 House
+  bookkeeping paths now use actual counter/history/kind children and shared GI/
+  Type/House owners.1,136 original sequences verify live query/store/resize order.
+  Map/Type/resize/startup remain supplied. This does not transfer ownership;
+  complete6CD940/4CA7D0/Script20 and their remaining entered children stay guarded.
+  Reuse these kernels and the existing4ED760 resolver on the same owners; do not
+  substitute accounting diagnostics for the full transfer. No live scheduling,
+  workers or runtime executable-read expansion.
+
+
 - Read `docs/TEAM_SCRIPT_1006.md`. The sixth explicit Team tick now executes
   the actual Script50/70 on the four recruited GIs.585 original active6B7AD0
   sequences verify advance/current/has-current,1B0 setter, initial-null Team

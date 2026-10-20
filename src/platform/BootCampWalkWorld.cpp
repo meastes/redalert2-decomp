@@ -52,6 +52,13 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
        !source.section("E1").empty()||!source.section("GI").empty()||!rules.get("E1","SpeedType").empty()||
        rules.boolean("E1","JumpJet")||rules.integer("E1","Speed",-1)!=4||art.get("GI","Sequence").empty())
         throw std::invalid_argument("Only stock ordinary E1 Walk inputs are currently associated");
+    bool accountingType=false;
+    for(const auto& [index,name]:rules.section("InfantryTypes"))if(lower(name)=="e1"){
+        if(accountingType)throw std::invalid_argument("Repeated E1 InfantryType index");
+        type_.accountingIndex=std::stoi(index);accountingType=true;
+    }
+    if(!accountingType||type_.accountingIndex<0||type_.accountingIndex>=512)
+        throw std::invalid_argument("Missing bounded E1 InfantryType index");
     type_.speed5a0=internalSpeed(rules.integer("E1","Speed"));type_.speedType5a4=0; // Explicit supplied Foot type association.
     type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
     if(rules.get("E1","Primary")!="M60"||rules.get("E1","Secondary")!="Para"||

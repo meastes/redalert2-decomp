@@ -475,6 +475,23 @@ struct BootCampMissionWorld::Impl {
             }
             h.indexAlliance={id,id,allies};threatHouses.try_emplace(id);
         }
+        // Supplied map-to-House bookkeeping startup, not original constructors.
+        // Seed the same owners used by discovery, Team and future transfer.
+        std::map<std::string,int> infantryIndexes;int infantryCapacity=0;
+        for(const auto& [index,name]:rules.section("InfantryTypes")){
+            const int i=integer(index);if(i<0||i>=512)throw std::invalid_argument("InfantryType accounting outside bounded backing");
+            if(!infantryIndexes.emplace(lower(name),i).second)throw std::invalid_argument("Duplicate InfantryType accounting name");
+            infantryCapacity=std::max(infantryCapacity,i+1);
+        }
+        for(auto& [id,house]:discovery.houses){
+            auto& counts=house.infantryAccounting;counts.activeCapacity=counts.registeredCapacity=infantryCapacity;
+            counts.active5440.resize(std::size_t(infantryCapacity));counts.registered5480.resize(std::size_t(infantryCapacity));
+        }
+        for(const auto& actor:mission.actors)if(actor.kind==MissionActorKind::Infantry){
+            const auto found=infantryIndexes.find(lower(actor.type));if(found==infantryIndexes.end())throw std::invalid_argument("Missing map InfantryType accounting");
+            auto& counts=discovery.houses.at(houseIndex(mission,actor.house)).infantryAccounting;const auto i=std::size_t(found->second);
+            ++counts.count234;++counts.active5440.at(i);++counts.registered5480.at(i);++counts.historyA70.at(i);
+        }
         discovery.currentHouse=houseIndex(mission,mission.player);
         // Supplied AC0148/ABFE28 startup association: packed empty Cell, not force.
         discovery.tagContext=std::bit_cast<std::int32_t>(emptyCell);

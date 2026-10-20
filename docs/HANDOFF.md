@@ -1,5 +1,47 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: shared Infantry House accounting — 2026-10-19
+
+Read [HOUSE_INFANTRY_ACCOUNTING_1006.md](HOUSE_INFANTRY_ACCOUNTING_1006.md).
+The next Script20/13 transfer now has recovered complete-to-return E1 paths
+through4ED440/4ED610/4EA800/4EA970 and actual491C50/491CB0/70C490/509800 children.
+1,136 original sequences preserve raw gates, wrapped totals, late queries,
+resize low-byte failure, backing replacement and independent history updates.
+Map67C150, Type80/40, resize allocation and initial associations remain supplied.
+No transfer parent, ownership change, seventh Team tick or live objective is
+claimed. Reuse existing4ED760; next recover bounded complete6CD940/4CA7D0 and
+its remaining entered cleanup/map/threat/refresh children before command20.
+
+Actual mission Houses now own the counters/history beside existing discovery/
+Team owners; actual GI/Type fields bind the kernels in a disposable native check.
+Removal/addition, original owner remaining unchanged, independent warm clones,
+source destruction and source/player isolation pass. Map/type/count initialization,
+324/5C1/202 and allocation remain explicitly supplied. No diagnostic becomes an
+alternative transfer algorithm. step()/SDL still schedule no Team AI, arrival
+sight or objective completion. FIRST_DAY1_TRANSITION's remaining requirements
+apply; ordinary GI controls and the horizontal fix remain.
+
+238 native/237 sanitizer CTests,43 Python guards, both actual-owner checks and
+256-tick desktop SDL pass. Each current build replays4,932 original sequences:
+1,136 new accounting plus prior3,796, all hits/zero misses with native always run.
+The old66 permission origin remains excluded at its existing identity mismatch.
+Original generation.550s; native build48.601s; sanitizer configure17.012s/
+build50.770s; owners7.081/92.233s; CTests10.523/7.335s; new Python.221s;
+new accounting replay1.197/.498s; SDL12.655s. Prior replays.264-2.917s including
+E1 Walk1.652/1.245s. Concurrent costs are nonadditive. Initial configure/focused
+build, prior39 Python guards, inspection/repair and total wall time unmeasured.
+An initial inspection guard caught a two-byte-short counter range before original
+generation; complete ret4 is included. No original failure bypass, unchanged
+original regeneration, receipt relabeling or running-input change. Final commands/
+logs/costs: `private/team-house-20261019/validation-a1/`; origin `fresh-a1/`;
+receipt `private/house-infantry-accounting-receipt-a1.json`. Local verification
+only, not independent acceptance, original startup, complete transfer or game/
+whole-frame fidelity. Both games remain incomplete; goal active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Apple Silicon macOS only tested. No workers, new runtime
+executable reads, Windows actions/transfers, downloads, system/Xcode/DRM changes
+or tracked proprietary files. Sanitizer SDL app is not built.
+
 ## First Day 1 transition: sixth Team tick executes Script50 — 2026-10-19
 
 Read [TEAM_SCRIPT_1006.md](TEAM_SCRIPT_1006.md). The sixth explicit Team tick now

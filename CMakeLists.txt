@@ -1483,3 +1483,7 @@ add_executable(team-cohesion-vectors tests/team_cohesion_vectors.cpp)
 target_link_libraries(team-cohesion-vectors PRIVATE ra2_sim)
 add_test(NAME team-script-domain COMMAND team-script-vectors --guards)
 add_test(NAME team-cohesion-domain COMMAND team-cohesion-vectors --guards)
+
+add_executable(house-infantry-accounting-vectors tests/house_infantry_accounting_vectors.cpp)
+target_include_directories(house-infantry-accounting-vectors PRIVATE src)
+add_test(NAME house-infantry-accounting-domain COMMAND house-infantry-accounting-vectors --guards)
