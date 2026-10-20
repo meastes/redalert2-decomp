@@ -1,23 +1,23 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A8 are accepted; the goal remains active. Full decompilation and the later
+Batches A1–A9 are accepted; the goal remains active. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 6,661; not independently verified original functions |
-| C++-compiled matched body bytes | 204,282 |
-| Separate frozen NOP padding | 56,687 bytes |
-| Remaining original `.text` scaffold | 3,508,836 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 6,705; not independently verified original functions |
+| C++-compiled matched body bytes | 208,822 |
+| Separate frozen NOP padding | 56,947 bytes |
+| Remaining original `.text` scaffold | 3,504,036 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Unchanged A7 plus freshly rebuilt initializer/virtual-loop populations; final composition exact in 37.611s |
+| Source reproduction/build | Unchanged A8 plus freshly rebuilt append/registry populations; final composition exact in 38.584s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `3b46136`; adaptation deferred |
 
-[Batch A8](ORIGINAL_TARGET_BATCH_20261020_A8.md) identifies the latest accepted
+[Batch A9](ORIGINAL_TARGET_BATCH_20261020_A9.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
 [Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md),
 [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md),
@@ -25,7 +25,8 @@ manifest, source-reproduction commands, costs and independent review.
 [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md) and
 [A5](ORIGINAL_TARGET_BATCH_20261020_A5.md) and
 [A6](ORIGINAL_TARGET_BATCH_20261020_A6.md) and
-[A7](ORIGINAL_TARGET_BATCH_20261020_A7.md) remain preserved. The full-file ledger
+[A7](ORIGINAL_TARGET_BATCH_20261020_A7.md) and
+[A8](ORIGINAL_TARGET_BATCH_20261020_A8.md) remain preserved. The full-file ledger
 accounts for every file byte while preserving unresolved categories.
 [Build setup](ORIGINAL_TARGET_BUILD.md) retains the initial baseline and tools. [Handoff](HANDOFF.md) defines next work;
 [process](ORIGINAL_TARGET_PROCESS.md) defines the completion boundary.
@@ -60,3 +61,9 @@ variation and four signed failure checks/reloads are preserved. Two unsupported
 initializer endpoints remain refused. The full 541-byte pow archive identity
 (including the prior 25-byte wrapper) is separate evidence with zero source credit,
 no library exception and no ledger reclassification.
+
+A9 combines source work by both medium workers: 24 append and 20 live registry
+lookup/allocation intervals. Owner independently reviewed all accepted source;
+original gap refinements were independently reviewed by the other worker. Three
+cached lookup candidates remain zero accepted after two bounded attempts. Larger
+nonleaf initialization/control-flow models are next; usage efficiency is unmeasured.
