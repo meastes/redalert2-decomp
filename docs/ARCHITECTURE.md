@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Actual GI transfer radar](INFANTRY_TRANSFER_RADAR_1006.md) now composes
+existing424/420 marker callers and buckets on the discarded GI/House/Walk owners.
+Two real identities prove removal then new-local prepend, registration and dirty
+point deduplication; entries are retired before clone destruction. The complete
+base reaches the explicit Infantry query54 guard. Wrapper height/packed-Cell and
+Script20 lookup/scheduling remain next; no partial clone adoption or live
+Team/arrival/sight/SDL objective scheduling is enabled. Original proofs retain
+their separate supplied-child scopes. No workers/runtime executable-read expansion.
+
+
 [GI ability and queued resume](INFANTRY_RESUME_ABILITY_1006.md) now bind actual
 veterancy118, saved Type27C/28E and DefaultToGuardAreaB00 beneath503C00 on the
 existing owners.3,320 original sequences join actual promotion/Type/QueueMission

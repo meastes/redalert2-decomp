@@ -1,5 +1,63 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual GI transfer radar tail — 2026-10-20
+
+Read [INFANTRY_TRANSFER_RADAR_1006.md](INFANTRY_TRANSFER_RADAR_1006.md).
+Committed the prior actual ability/queued-resume work as `df5d436`. The next
+integration now composes existing complete radar424/420 and bucket kernels
+beneath the discarded actual-GI House transfer. It borrows actual RadarStorage,
+Walk/House fields and the same marker adapter used by drawing. The bounded base
+now reaches the explicit Infantry-wrapper query54 guard. No partial clone is
+adopted; Script20/Team scheduling, arrival/sight and SDL Objective1 remain off.
+
+Actual-owner checks seed two real identities at one radar point and verify
+removal then new-local prepend, no duplicate/lost peer, registration37B=1 and
+one retained deduplicated dirty point. Both entries are retired before the
+clone's destruction. Existing accounting, threat, actual Walk/mission-control/
+ability/queue, Team Tag, source-isolation and warm-clone checks remain. Altered
+promotion/default-area/mission-control clones also reach query54. A static
+synchronous overload borrows existing marker fields without requiring a pixel-
+drawing context; the existing drawing adapter delegates to that same path.
+
+This is native integration, not a new original-composed full transfer proof.
+Separate original expectations retain their scopes:616 transfer parent/wrapper
+with supplied radar/query children;396 marker callers with supplied bucket
+children;334 buckets plus prior resume/Walk/mission/threat/accounting/discovery/
+redraw proofs. Both profiles replay32,377 distinct sequences, all hits/zero
+misses, always executing current native. No unchanged original regeneration,
+new runtime read, cached native verdict or inventory/finalizer rerun.
+
+249 normal/248 sanitizer CTests,39 focused Python checks and actual desktop
+SDL pass. SDL retains256 ticks, right6/left2 horizontal facing, selection/movement,
+Stop/repeated orders/pause/refusal/drawing; objectives_enabled remains false.
+Both complete actual-owner checks pass. Only arm64 macOS is tested; sanitizer
+SDL app is not built. Local verification is not independent acceptance and
+supplied startup/routing/scheduling/presentation remain explicit boundaries.
+
+Initial measured builds25.897/35.499s, CTests3.488/6.678s, actual owner checks
+38.745/115.821s, Python1.878s and SDL12.620s. These overlap and are not additive.
+A failed6.978s actual-owner attempt expected two extra dirty entries; correcting
+that assertion preserved the recovered deduplication algorithm and original
+expectations. Initial uninstrumented build, editing/review and total wall time
+were not measured. Final diagnostic-label/comment/format changes were followed
+by rebuilt actual-owner checks: builds35.996/42.109s, owners39.754/118.178s;
+exact costs are in the private receipt.
+No algorithm/input change required a second original matrix or SDL ceremony.
+
+Commands/results/costs: `private/transfer-radar-20261020/validate.py`,
+`validation-a1/` and `private/transfer-radar-receipt-a1.json`.
+Next complete/bind wrapper query54:4CCE70 ->5D5410, actual1B0/5D4810 relative
+height and existing1A0/41B320 ->454. The private wrapper-inspection.txt records
+both5D5410 returns and complete5D4810 but is inspection only. Preserve late
+floor/Z/bridge/threshold reads and wrapped signed arithmetic; do not substitute
+a grounded constant. Then Script20 House lookup/scheduling before ordinary
+first-objective acceptance. No workers or runtime executable-read expansion.
+Exact base e6418111/4,485,392 bytes retains the embedded1.08 versus supplied1.006/
+reported no-CD provenance and unverified pristine authenticity distinctions.
+Both games remain incomplete and the full reconstruction goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: actual ability and queued GI resume — 2026-10-20
 
 Read [INFANTRY_RESUME_ABILITY_1006.md](INFANTRY_RESUME_ABILITY_1006.md).

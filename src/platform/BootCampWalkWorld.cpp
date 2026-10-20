@@ -17,6 +17,7 @@
 #include "sim/HouseActorThreatCells.hpp"
 #include "assets/MapCoordinateCell.hpp"
 #include "platform/BootCampWalkWorld.hpp"
+#include "platform/BootCampRadarActors.hpp"
 #include "platform/BootCampMessages.hpp"
 #include "assets/PreparedData.hpp"
 #include "assets/VisibilityData.hpp"
@@ -459,9 +460,10 @@ std::uint32_t BootCampWalkWorld::infantryCost(const void* type,const void* house
     };
     return technoTypeCost(type,house,s);
 }
-bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView mapNotification,std::span<const std::int32_t,18> tables){
+bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarStorage& radar,std::span<const std::int32_t,18> tables){
     // This method is private and used only on a discarded diagnostic clone.
     // Never call from Team command20, step or SDL before entered children join.
+    const auto mapNotification=radar.notificationView();
     auto& a=actors_.at(id);auto& old=missionWorld_->house(a.object.mission.owner);
     auto& next=missionWorld_->house(nextHouse);const void* local=&missionWorld_->house(missionWorld_->currentHouse());
     TechnoHouseTransferActor actor{&a,a.flag76,a.object.flags14,a.ground.position,a.threat400,a.object.mission.field372,
@@ -619,13 +621,14 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
             a.target494,a.team4c4},first,second,resume);
     };
-    services.sight424=[]{throw std::invalid_argument("House transfer radar removal remains unjoined");};
-    // Owner and registration now use actual new House fields. Later radio/sight/
-    // wrapper effects remain guarded. No disposable partial clone is adopted.
+    services.sight424=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::remove);};
+    services.sight420=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::insert);};
+    // Complete base now includes actual radar removal/insertion. The entered
+    // wrapper query remains guarded. No disposable partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));
-    },{},{},{}});
+    },[]{throw std::invalid_argument("Infantry transfer query54 remains unjoined");return 0u;},{},{}});
 }
 void BootCampWalkWorld::clearReferencesOwned(const void* subject){
     TechnoReferenceCleanupServices services{footCount_,missionWorld_->referenceCleanupTeamCount()};
