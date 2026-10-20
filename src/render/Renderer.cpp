@@ -157,6 +157,24 @@ void Renderer::refreshFrameAlpha(PixelRect r,const FillStoreTrace& stores){
     s.unlock60=[&]{unlockSurfacePixels(surface());};
     ra2::refreshFrameAlpha({frameAlphaOffset_,begin,end,extent,renderWidth_,{{},alpha_}},r,s,stores);
 }
+void Renderer::drawVisibilityMask(bool fog,const PixelPoint& point,const PixelRect& clip,std::int32_t frame,
+        const std::function<std::uint32_t()>& scenarioFlags,const FillStoreTrace& stores){
+    if(renderWidth_<=0||renderHeight_<=0||std::uint64_t(renderWidth_)*std::uint32_t(renderHeight_)!=alpha_.size()||alpha_.size()>UINT32_MAX/2)
+        throw std::invalid_argument("Visibility alpha plane not prepared");
+    const std::uint32_t begin=0,end=std::uint32_t(alpha_.size()*2),extent=end,buffer=0;const std::int32_t bpp=2;
+    const auto surface=[&]{return SurfacePixelView{renderWidth_,terrainAlphaLock_,bpp,buffer,{},alpha_,true};};
+    const auto view=[&]{return FrameDepthView{frameAlphaOffset_,begin,end,extent,renderWidth_,{{},alpha_}};};
+    FrameDepthServices address;address.lock5c=[&](int x,int y){return lockSurfacePixels(surface(),x,y);};
+    address.unlock60=[&]{unlockSurfacePixels(surface());};
+    VisibilityRasterServices s;
+    s.load5956c0=[&](std::string_view name){
+        auto key=std::string(name);auto it=visibilityRasterImages_.find(key);
+        if(it==visibilityRasterImages_.end())it=visibilityRasterImages_.emplace(key,assets_.store.require(key)).first;
+        return std::span<const std::uint8_t>(it->second.ptr(),it->second.size);};
+    s.scenarioFlags=scenarioFlags;s.alpha=view;s.viewportY=[&]{return cellRedrawView().viewportY;};
+    s.address411230=[&](PixelPoint p){return framePlaneAddress(view(),p,address);};
+    drawVisibilityRaster(fog,visibilityRasterCache_,point,clip,frame,s,stores);
+}
 void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
         std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,
         const std::function<void(const PixelRect&)>& depth,const std::function<bool()>& present,

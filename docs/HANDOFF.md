@@ -1,5 +1,43 @@
 # Handoff — original Boot Camp recovery
 
+## Cell shroud/fog alpha drawing — 2026-10-19
+
+Read [CELL_VISIBILITY_DRAW_1006.md](CELL_VISIBILITY_DRAW_1006.md).
+Complete475520/474260/474510 now compose on the actual queued Boot Camp Cells
+and existing Renderer alpha plane through an explicit unscheduled seam.1,180
+original roots execute both raster effects and stock alpha addressing, comparing
+284,169 pixel stores/2,236 lock stores/1,088 Cell byte stores.288 probes use all48
+populated frames from the user's hash-checked SHROUD/FOG files. Preserve lazy flag
+publication, signed low-byte frame translation, independent secondary store/fog
+gates, fast-vs-wrapped transparency and shroud's entered-empty-clip do/while.
+Mask/loader are supplied in this original proof; separate128 original mask answers
+and actual native owner composition retain their own scope. This is not a nested
+original6A3EF0/whole-frame proof. Startup/cache/loader associations and bounded
+fault/geometry exclusions remain explicit. Day1 fog stays disabled; a separate
+clone supplies bit1000 and a screen point to test that effect. No production
+frame/sight/arrival/Objective1 schedule, surface swap or queue reset is enabled.
+
+Normal/sanitizer each replay9,875 originals/zero misses plus424 historical
+composition answers, always current native.223/222 CTests,43 Python guards, both
+actual owners and rebuilt SDL256ticks pass. Horizontal GI hashes remain unchanged.
+Original generation16.003s; full builds31.146/50.602s; owners7.724/79.871s;
+new native replay.640/1.278s; test entry points3.675/18.505s; Python2.865s;
+SDL5.971s; composition4.317/5.560s. Concurrent costs are nonadditive. Initial
+failed/focused builds, owner repair builds, manual inspection/repair and total
+wall time were not measured. Initial missing-include/verifier-span errors and
+failed native empty-clip comparison remain recorded; valid originals were reused
+unchanged after native repair. Receipt:`private/cell-visibility-draw-receipt-a1.json`.
+Local verification is not independent acceptance; exact commands are in the note.
+
+Next recover animation41F1C0/rectangular6A7820 and remaining entered phase1 effects,
+then actual0/1/map-callback/2 on these same owners before production frame/reset
+wiring. Preserve genuine sight/arrival scheduling and mission-effect gates to
+Boot Camp Objective1. Try existing walking with `./run.command --boot-camp-walk`;
+relaunch the rebuilt app. The new alpha seam is not scheduled in that mode.
+Only Apple Silicon macOS tested; both games incomplete; goal remains active.
+No workers/runtime-read expansion or Windows/transfer/download/system/Xcode/DRM
+change, public authored code/dependency or proprietary shipment.
+
 ## Queued terrain requests and alpha refresh — 2026-10-19
 
 Read [FRAME_TERRAIN_REQUESTS_1006.md](FRAME_TERRAIN_REQUESTS_1006.md).

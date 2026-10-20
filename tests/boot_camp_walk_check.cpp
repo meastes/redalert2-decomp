@@ -2601,13 +2601,34 @@ int main(int argc,char** argv){try{
                 require(n==2||n==4,"Alpha refresh must use word/dword stores");
                 require(value==(n==2?127u:0x007f007fu),"Alpha refresh must retain the original sentinel");
                 require(std::uint64_t(at)+n<=frame.frameAlphaPlane().size()*2,"Alpha store must use retained backing");};
-            const auto terrainDraw=[&](int id,PixelPoint,const PixelRect& r){++terrainRequests;
-                (void)warm->visibilityWorld().redrawCellPoint(id);require(&r==&logical,"Terrain caller clip identity differs");};
+            std::size_t visibilityPixels=0;
+            const auto visibilityBefore=warm->visibilityWorld().state();
+            const auto terrainDraw=[&](int id,PixelPoint p,const PixelRect& r){
+                ++terrainRequests;require(&r==&logical,"Terrain caller clip identity differs");
+                warm->visibilityWorld().drawCellVisibility(id,p,r,frame,[&](auto,auto n,auto){
+                    require(n==2,"Visibility raster must write alpha words");++visibilityPixels;
+                });
+            };
             const auto animation=[&](PixelPoint,const PixelRect& r){++animationRequests;require(&r==&logical,"Animation caller clip identity differs");};
             frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,256,[]{return true;},terrainDraw,animation,
                 [&](const PixelRect&){++rectangleRequests;},alphaTrace);
             require(terrainRequests==queued.countE0&&animationRequests==queued.countE0&&rectangleRequests==flagged&&alphaStores>0,
                 "Actual terrain caller must visit Cells then flagged regions and write its existing alpha plane");
+            const auto visibilityAfter=warm->visibilityWorld().state();
+            require(visibilityPixels>0&&visibilityAfter.maskCalls==visibilityBefore.maskCalls+2*queued.countE0&&
+                visibilityAfter.discoveryParents==visibilityBefore.discoveryParents&&visibilityAfter.discoveredResidents==visibilityBefore.discoveredResidents,
+                "Actual queued Cell drawing must borrow both masks and write existing alpha without discovery or objective production");
+            bool foreignVisibility=false;try{warm->visibilityWorld().drawCellVisibility(INT32_MAX,{},logical,frame);}catch(const std::invalid_argument&){foreignVisibility=true;}
+            require(foreignVisibility,"Cell visibility drawing must refuse foreign identities");
+            // Fog is disabled in Day1 startup. Supply that separate flag only
+            // on a clone to exercise both actual raster owners synchronously.
+            auto fogWorld=warm->clone();const auto warmBeforeFog=snapshot(*warm);
+            BootCampWalkWorldInspection::scenario(*fogWorld).at(1)|=0x10;
+            std::size_t fogPixels=0;const auto fogState=fogWorld->visibilityWorld().state();
+            fogWorld->visibilityWorld().drawCellVisibility(queued.cells[0],{20,20},logical,frame,
+                [&](auto,auto,auto){++fogPixels;});
+            require(fogPixels>0&&fogWorld->visibilityWorld().state().maskCalls==fogState.maskCalls+2&&snapshot(*warm)==warmBeforeFog,
+                "Explicit fog-enabled clone must use its own Cell masks and shared alpha effect without mutating its source owner");
             terrainRequests=animationRequests=rectangleRequests=0;alphaStores=0;
             frame.requestTerrainDraws(warm->visibilityWorld().redrawQueue(),center,{},{},logical,1,[]{return true;},terrainDraw,animation,
                 [&](const PixelRect&){++rectangleRequests;},alphaTrace);

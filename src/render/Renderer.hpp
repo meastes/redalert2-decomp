@@ -33,6 +33,7 @@
 #include "render/OwnedUnitDrawScene.hpp"
 #include "render/OwnedUnitDrawFrame.hpp"
 #include "render/SharedGroundUnitVoxelWorld.hpp"
+#include "render/CellVisibilityDraw.hpp"
 #include <array>
 namespace ra2 {
 struct Point { double x=0,y=0; };
@@ -49,6 +50,8 @@ class Renderer {
     std::size_t houseScheme_=0;
     BuildingDepthImageState buildingDepthState_;
     std::shared_ptr<const ShpImage> buildingDepthImage_; // One explicit shared depth-image owner.
+    VisibilityRasterCache visibilityRasterCache_;
+    std::map<std::string,Data> visibilityRasterImages_;
     int extraUnitLight_=0;
     MapLightSettings lightSettings_;
     std::vector<CellLight> mapLights_;
@@ -128,6 +131,10 @@ public:
         const std::function<void(int,PixelPoint,const PixelRect&)>& terrain);
     void refreshFrameDepth(PixelRect,const FillStoreTrace& stores={});
     void refreshFrameAlpha(PixelRect,const FillStoreTrace& stores={});
+    // Explicit475520 child effects on the existing alpha plane. Scheduling,
+    // asset-loader internals and startup associations remain separate.
+    void drawVisibilityMask(bool fog,const PixelPoint&,const PixelRect&,std::int32_t frame,
+        const std::function<std::uint32_t()>& scenarioFlags,const FillStoreTrace& stores={});
     // Explicit6A3EF0; alpha uses the retained plane. Other entered draw children
     // are required services until recovered; no frame/sight/arrival scheduling.
     void requestTerrainDraws(const CellRedrawQueue&,const std::function<Coord(int)>& center,

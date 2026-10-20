@@ -1,6 +1,7 @@
 #include "sim/ScenarioSpecialFlags.hpp"
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "platform/BootCampVisibilityWorld.hpp"
+#include "render/Renderer.hpp"
 #include "sim/CellVisibilityChange.hpp"
 #include "sim/CellVisibilityDiscovery.hpp"
 #include "sim/CellVisibilityMask.hpp"
@@ -278,6 +279,20 @@ void BootCampVisibilityWorld::applyRevealArea(const TechnoSightRequest& request,
     ++state_.revealAreas;if(sight){if(std::uint8_t(request.fixed2))++state_.sightRemovals;else ++state_.sightAdds;}
     revealArea(request.coordinates,request.range,const_cast<RevealAreaHouse*>(requested),request.forwarded1,
         request.forwarded2,request.fixed0,request.fixed1,request.fixed2,world,tables,state,services);
+}
+void BootCampVisibilityWorld::drawCellVisibility(int id,const PixelPoint& point,const PixelRect& clip,
+        Renderer& renderer,const FillStoreTrace& stores){
+    // Validate logical identity before selecting the existing mutable owner.
+    auto& selected=const_cast<CellVisibilityState&>(identity(id));
+    CellVisibilityMaskWorld mask{table_,&fallback_};
+    mask.fallbackStore=[this](TerrainCellPoint p){map_.fallback.input.position={p.x,p.y};++state_.fallbackStores;state_.fallbackPoint=p;};
+    mask.query=[this](TerrainCellPoint,int cellId){++state_.mapQueries;state_.lastCell=cellId;};
+    CellVisibilityDrawServices s;
+    s.mask6a8d40=[&](const TerrainCellPoint& p,bool secondary){++state_.maskCalls;return cellVisibilityMask(p,secondary,data_.maskResults,mask);};
+    s.scenarioFlags=[this]{return scenarioFlags();};s.house13d=[this]{return mission_.house(state_.currentHouse).field13d;};
+    s.shroud474260=[&](const PixelPoint& p,const PixelRect& r,int frame){renderer.drawVisibilityMask(false,p,r,frame,s.scenarioFlags,stores);};
+    s.fog474510=[&](const PixelPoint& p,const PixelRect& r,int frame){renderer.drawVisibilityMask(true,p,r,frame,s.scenarioFlags,stores);};
+    ra2::drawCellVisibility(selected,point,clip,s);
 }
 void BootCampVisibilityWorld::refreshPostSight(Coord coordinates,std::int32_t innerRadius,
         std::int32_t outerRadius,std::uint32_t disabled){
