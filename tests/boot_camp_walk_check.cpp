@@ -201,6 +201,14 @@ struct BootCampWalkWorldInspection {
         for(const auto& [id,a]:warm->actors_)if(!warm->player(id)){gi=id;break;}
         if(gi<0)throw std::runtime_error("Transfer needs actual Other GI");
         auto survivor=warm->clone();warm.reset();auto& a=survivor->actors_.at(gi);
+        if(survivor->missionControl_[12].bytes[5]||survivor->missionControl_[12].bytes[7]||
+           missionControlIndex(survivor->missionControl_[12])!=12||
+           survivor->missionControl_[12].bytes!=source.missionControl_[12].bytes)
+            throw std::runtime_error("Actual Return mission-control startup/clone differs");
+        auto separate=survivor->clone();separate->missionControl_[12].bytes[5]=255;
+        if(survivor->missionControl_[12].bytes[5]||source.missionControl_[12].bytes[5])
+            throw std::runtime_error("Mission-control clone shares mutable storage");
+        separate.reset();
         const int old=a.object.mission.owner,next=survivor->missionWorld_->currentHouse(),index=survivor->type_.accountingIndex;
         auto& accounting=survivor->missionWorld_->house(old).infantryAccounting;
         const auto registered=accounting.registered5480.at(index),active=accounting.active5440.at(index),total=accounting.count234;
@@ -259,8 +267,18 @@ struct BootCampWalkWorldInspection {
         bool refused=false;std::string transferBoundary;
         const auto referenceCount=a.references,globalReferences=survivor->globals_.references;
         a.percentage468=.625;
+        if(a.object.mission.mission98==12){
+            auto gated=survivor->clone();gated->missionControl_[12].bytes[5]=255;
+            RadarStorage gatedRadar({11,3,0,3,5,2});gatedRadar.supplyNotificationMode(2,1);
+            std::string boundary;
+            try{gated->attemptHouseTransferOwned(gi,next,gatedRadar.notificationView(),tables);}
+            catch(const std::invalid_argument& e){boundary=e.what();}
+            if(boundary!="House transfer radar removal remains unjoined"||
+               survivor->missionControl_[12].bytes[5]||source.missionControl_[12].bytes[5])
+                throw std::runtime_error("Resume did not consume the actual independent mission-control table: "+boundary);
+        }
         const auto expectedResumeBoundary=a.object.mission.mission98==5?
-            "House transfer radar removal remains unjoined":"Infantry resume mission control remains unjoined";
+            "House transfer radar removal remains unjoined":"Infantry resume ability16 remains unjoined";
         if(a.object.mission.mission98!=5&&a.object.mission.mission98!=12)
             throw std::runtime_error("Transfer fixture entered an unverified startup mission");
         try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==expectedResumeBoundary;}

@@ -1,5 +1,83 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: persistent mission-control data — 2026-10-20
+
+Read [MISSION_CONTROL_1006.md](MISSION_CONTROL_1006.md). Actual GI resume now
+reads its live Zombie/Paralyzed flags from one persistent30-record mission-control
+table. Team admission uses the same table's Recruitable byte, replacing supplied
+Guard/Return permissions. Existing complete House control borrows the current
+House/mode. Discarded Return12 transfers reach the named ability16 guard;
+Guard5 still bypasses those queries and reaches radar removal. No partial clone
+is adopted and no live Script20/Team/arrival/sight/SDL objective scheduling is
+introduced. This supersedes the mission-control guard in the checkpoint below.
+
+Complete594DD0/4D4520 construct records/the table with exact defaults and ordered
+stores while retaining padding. Complete594E30 rereads live indices/defaults for
+six flags and both rates. AARate equal-zero AND unordered copy the live Rate;
+two words load before ordered copy stores. Complete594E10/594DB0/5950D0 preserve
+name/-1/recruitability and wrapped addressing. Native addresses outside the owned
+table and signaling-NaN returns refuse. The6524F2 Rules loop is inspected only;
+INI children and general Rules/map startup/layering remain supplied. Nonempty
+map overrides refuse. The authored INI reader retains empty section headers.
+The existing world owns and copies the table; there is no new runtime executable
+read, surrogate GI, locomotor or parallel mission state.
+
+1,028 original sequences verify complete named kernels with supplied INI-result
+services, raw flags, every mission name, wrapped aliases, signed zero/subnormal/
+infinity/quiet-NaN rates, untouched padding and five explicit live mutations.
+Original instruction bytes/constant inputs/arena/ordered stores/caller ABI are
+guarded. These are separate from prior parent proofs, not an original-composed
+full transfer. Actual-world checks before/after recruitment separately verify
+stock Return fields, warm clones/source isolation and live table consumption:
+setting a discarded clone's Zombie flag255 skips ability16 and reaches radar
+removal. No altered flag is adopted by play; Team/Tag associations stay real.
+
+Final validation passes248 normal/247 sanitizer CTests,35 focused Python tests,
+both actual-world checks and256-tick actual desktop SDL. Selection/movement,
+Stop/repeated orders, pause/refusal/deselection and drawing retain their existing
+scope. Each build replays28,327 distinct original sequences, all hits/zero misses:
+1,028 current table sequences plus27,299 prior Walk/resume/threat/transfer/
+accounting/discovery/E1/membership/redraw sequences. Current native always runs.
+No cached native verdict, whole-game or new playable objective claim is made.
+Local verification is not independent acceptance.
+
+Final builds29.849/35.188s, CTests3.286/8.270s, actual owners37.031/113.421s,
+Python2.018s and desktop SDL11.648s. New original generation.566s; final table
+replay drivers.574/.812s with native comparison separately recorded in reports.
+The initial table driver used legacy whole-source guards and cost18.168/18.472s;
+its missing SOURCES declaration is fixed to the actual dependency closure. Earlier
+preflight builds60.419/14.450s and the first sanitizer build74.179s; final repair
+builds are above. Costs overlap and are not additive. Manual inspection/edit/
+review, initial configure/vector builds and total wall time were not separately
+measured.
+
+Failed attempts remain private with their actual scopes: fresh-a1's truncated
+RET range, fresh-a2's memory-hook high bits on byte stores, and fresh-a3's replay
+metadata tuple/int-key JSON mismatch. Fresh-a3/a4 native comparisons passed their
+own then-current scopes. Fresh-a5 is the new canonical origin after adding the
+scoped dependency declaration; nothing was relabeled. Restricted SDL exposed no
+displays; that failed attempt remains in validation-a2, and actual permitted
+Mac desktop acceptance is separate in desktop-a1.
+
+Canonical `private/mission-control-20261020/fresh-a5/expected.json`, SHA256
+`f4d773b41df1bf8c82ed8c963e275cb566ec323d91c15e4490a624499624b6e5`.
+Commands/costs: `private/mission-control-20261020/validate.py`, validation-a2,
+desktop.py and desktop-a1. Final table replays use
+`final-mission-control-{native,sanitize}.json`; initial validation-a2 table
+replays retain their pre-declaration original scope. Receipt:
+`private/mission-control-receipt-a1.json`. Exact replay commands are in the note.
+
+Next recover/bind entered ability16/TypeB00 in503C00, then existing radar424/420
+and wrapper owners before Script20 House lookup/scheduling, initial instructions
+and the first ordinary SDL objective transition. Preserve guarded House194 and
+other nonstock paths. Executable e6418111/4,485,392 bytes retains embedded1.08
+versus supplied1.006/reported no-CD lineage and unverified pristine authenticity.
+Only Apple Silicon macOS is tested; sanitizer SDL app is not built. No workers,
+Windows actions/transfers, downloads, system/Xcode/DRM changes or runtime read
+expansion. Both games remain incomplete; the full goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: actual Walk mission resume — 2026-10-20
 
 Read [WALK_MISSION_RESUME_1006.md](WALK_MISSION_RESUME_1006.md).

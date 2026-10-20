@@ -26,10 +26,11 @@ Ini::Ini(const std::string& text) {
     std::istringstream input(text);std::string line,section;
     while(std::getline(input,line)) {
         line=trim(line.substr(0,line.find(';')));if(line.empty()) continue;
-        if(line.front()=='[') {auto e=line.find(']');if(e==std::string::npos) throw std::runtime_error("Malformed INI section");section=lower(trim(line.substr(1,e-1)));}
+        if(line.front()=='[') {auto e=line.find(']');if(e==std::string::npos) throw std::runtime_error("Malformed INI section");section=lower(trim(line.substr(1,e-1)));sections_.try_emplace(section);}
         else if(auto p=line.find('=');p!=std::string::npos) sections_[section][lower(trim(line.substr(0,p)))]=trim(line.substr(p+1));
     }
 }
+bool Ini::hasSection(const std::string& name) const {return sections_.contains(lower(name));}
 const Section& Ini::section(const std::string& name) const {
     static const Section empty;auto it=sections_.find(lower(name));return it==sections_.end()?empty:it->second;
 }

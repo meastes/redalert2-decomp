@@ -6,6 +6,7 @@
 #include "platform/BootCampMissionWorld.hpp"
 #include "platform/BootCampVisibilityWorld.hpp"
 #include "sim/TechnoSightRemoval.hpp"
+#include "sim/MissionControl.hpp"
 #include "sim/InfantrySightSchedule.hpp"
 #include "sim/InfantryUpdatePositionE1.hpp"
 #include "sim/CellDirtyEffect.hpp"
@@ -37,6 +38,7 @@ private:
     InfantrySubcellData subcells_;
     WalkMovementNumerics numbers_;
     InfantryWalkType type_;
+    MissionControlTable missionControl_; // Persistent table; INI parsing/layer startup supplied.
     struct House {float speed=1;};
     std::map<int,House> houseInputs_;
     std::vector<std::optional<UnitAdmissionRegistry>> registry_;
