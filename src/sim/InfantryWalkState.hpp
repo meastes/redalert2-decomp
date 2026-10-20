@@ -30,6 +30,10 @@ struct InfantryWalkState {
     const void* field1b0=nullptr; // Supplied startup; complete6D6E50 setter.
     std::uint8_t accounting324=1,accounting5c1=0; // Supplied map startup.
     std::uint32_t threat400=0;const void* controller408=nullptr; // Supplied startup; transfer null-controller path only.
+    // Supplied ordinary resume startup, on the actual Foot owner. The59D writer
+    // is recovered; its later clearing/constructor and destination vector are not.
+    std::uint8_t resume59d=0,resume577=0;
+    std::int32_t resumePending488=0,resumeSpecial4b4=-1;
     std::uint32_t valueD8=0; // Supplied startup; Script50 stores the raw argument.
     const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;

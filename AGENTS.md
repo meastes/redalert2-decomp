@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_MISSION_RESUME_1006.md`. Complete503C00/6D48F0 and
+  bounded4C6F10 now compose on the discarded actual GI through59D=1 and the
+  non29/null408 Techno path, then refuse the actual Walk piggyback query. The
+  1,930 original parent-decision cases supply E_NOINTERFACE/null-local; actual
+  Walk exposes a nonnull interface. Recover its query/predicate/delayed Release
+  before binding; do not adopt that fixture as stock Walk behavior. Persistent
+  startup fields remain supplied. No partial clone adoption or live Script20/
+  Team/arrival/SDL objective scheduling. This supersedes the blanket414 guard.
+
 Read `docs/INFANTRY_HOUSE_REBIND_1006.md`. Walk/membership House index/speed/
 control refs now rebind at actual owner1B4; selection/temporary palettes follow
 current ownership. Discarded actual transfer completes new threat/registration/

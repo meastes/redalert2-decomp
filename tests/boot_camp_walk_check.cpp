@@ -257,7 +257,9 @@ struct BootCampWalkWorldInspection {
         const auto threatSlot=projectHouseThreatCell({threatCell.position.x,threatCell.position.y});
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;std::string transferBoundary;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer sight414 effects remain unjoined";}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="Foot resume Walk piggyback query remains unjoined";}
+        if(a.resume59d!=1||source.actors_.at(gi).resume59d!=0)
+            throw std::runtime_error("Foot resume59D store lost actual GI or source isolation");
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
            a.object.mission.owner!=next||a.object.mission.field372!=1||a.accounting324!=1||a.threat400!=std::uint32_t(survivor->threat598_)||!a.ground.marked74||
