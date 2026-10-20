@@ -1,0 +1,2 @@
+class Loop_5b3920 { unsigned int reserved; unsigned int* items; int count; public: bool get(const Loop_5b3920& other) const; };
+bool Loop_5b3920::get(const Loop_5b3920& other) const { if(count == other.count) { for(int index=0;index<count;++index) if(items[index] != other.items[index]) return false; return true; } return false; }

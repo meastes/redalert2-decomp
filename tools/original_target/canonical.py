@@ -1,0 +1,139 @@
+"""Canonical tracked-source input validation and fresh-object V4 acceptance.
+
+Historical manifests remain evidence only. Runtime inputs are the catalog, its
+tracked sources, pinned private boundary inventories, and the supplied executable.
+"""
+import hashlib
+import json
+from pathlib import Path
+
+from coff import Coff
+from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def source_path(repository, value):
+    path = Path(value)
+    require(not path.is_absolute() and path.as_posix() == value and '..' not in path.parts,
+            'Noncanonical source path')
+    require(len(path.parts) == 3 and path.parts[:2] == ('src', 'recovered') and path.suffix == '.cpp',
+            'Source outside canonical tree')
+    resolved = (repository / path).resolve()
+    require(resolved.is_relative_to((repository / 'src/recovered').resolve()), 'Source escapes tree')
+    return resolved
+
+
+def validate_catalog(repository, catalog):
+    require(catalog['schema'] == 'ra2-canonical-source-v1', 'Unsupported catalog')
+    require(catalog['target'] == dict(size=TARGET_BYTES, sha256=TARGET_SHA256), 'Wrong catalog target')
+    ids = [p['id'] for p in catalog['populations']]
+    require(len(ids) == len(set(ids)), 'Duplicate populations')
+    entries, paths, orders = set(), set(), set()
+    cursor = 0
+    for row in sorted(catalog['regions'], key=lambda r: r['entry']):
+        va = row['entry']
+        require(va >= cursor and row['body_bytes'] > 0 and 0 <= row['padding_bytes'] <= 15,
+                'Overlapping/invalid canonical extent')
+        require(row['full_extent_bytes'] == row['body_bytes'] + row['padding_bytes'], 'Extent size differs')
+        require(row['entry'] not in entries and row['source'] not in paths and row['source_order'] not in orders,
+                'Duplicate canonical entry/source/order')
+        require(row['source'] == 'src/recovered/%08x.cpp' % va, 'Noncanonical source name')
+        require(row['population'] in ids, 'Missing bound population')
+        require(row['options'] in [['/O2', '/Ob2', '/G5', '/Gy'],
+                                  ['/O1', '/Ob2', '/G5', '/Gy'],
+                                  ['/O2', '/Ob2', '/G6', '/Gy']], 'Unsupported accepted options')
+        require(sha(source_path(repository, row['source']).read_bytes()) == row['source_sha256'], 'Source hash drift')
+        entries.add(va); paths.add(row['source']); orders.add(row['source_order'])
+        cursor = va + row['full_extent_bytes']
+    require(bool(entries), 'Empty canonical source catalog')
+    require(paths == {p.relative_to(repository).as_posix() for p in (repository/'src/recovered').rglob('*.cpp')},
+            'Uncatalogued/missing canonical sources')
+
+
+class CanonicalAudit(Audit):
+    """Supply V4 with canonical rows and private independently frozen bounds.
+
+    The inherited verifier retains all decoding, section-coverage, reference,
+    common-symbol, operand-boundary and full-extent checks. No candidate search,
+    historical object, aggregate source, report, or ignored Python is executed.
+    """
+    def __init__(self, repository, catalog, config):
+        super().__init__(repository, config['executable'])
+        validate_catalog(repository, catalog)
+        self.catalog = catalog
+        self.bounds = {}
+        self.groups = {}
+        for population in catalog['populations']:
+            pid = population['id']
+            inputs = config['populations'][pid]
+            inventory = self.read(inputs['inventory'], population['inventory_sha256'])
+            gaps = self.read(inputs['gaps'], population['gaps_sha256'])
+            inv_rows = [json.loads(line) for line in inventory.splitlines() if line.strip()]
+            gap_rows = [json.loads(line) for line in gaps.splitlines() if line.strip()]
+            inv = {int(r['entry'], 16): r for r in inv_rows}
+            gap = {int(r['start'], 16): r for r in gap_rows}
+            require(len(inv) == len(inv_rows) and len(gap) == len(gap_rows), 'Duplicate original boundary rows')
+            self.bounds[pid] = (inv, gap)
+
+    def population(self, manifest):
+        key = manifest['canonical_compile_group']
+        rows = self.groups[key]
+        pid = rows[0]['population']
+        inventory, gaps = self.bounds[pid]
+        candidates, cases = {}, {}
+        for row in rows:
+            body = self.original(row['entry'], row['body_bytes'])
+            pad = self.original(row['entry'] + row['body_bytes'], row['padding_bytes']) if row['padding_bytes'] else b''
+            require(sha(pad) == row['padding_sha256'], 'Frozen padding hash differs')
+            candidate = dict(row, original_inventory_row=inventory[row['entry']],
+                             region_bytes=row['full_extent_bytes'], region_sha256=row['full_extent_sha256'],
+                             padding_hex=pad.hex(), padding_provenance=gaps.get(row['entry']+len(body)) if pad else row['padding_provenance'])
+            candidates[row['method']] = candidate
+            cases[(row['method'], row['variant'])] = dict(row, status='extent-exact')
+        return candidates, inventory, gaps, cases, key
+
+    def verify_fresh(self, destination, compiled_groups):
+        # Full-file equality can hide omitted source behind original scaffold.
+        # Require the complete canonical plan before any object is accepted.
+        expected = {}
+        for row in sorted(self.catalog['regions'], key=lambda r: r['source_order']):
+            expected.setdefault((row['population'], tuple(row['options'])), []).append(row)
+        require([rows for rows, _ in compiled_groups] == list(expected.values()),
+                'Fresh compile groups differ from complete canonical source plan')
+        runtime = []
+        for index, (rows, object_path) in enumerate(compiled_groups):
+            data = object_path.read_bytes()
+            object_hash = sha(data)
+            coff = Coff(data)
+            key = 'fresh-%03d' % index
+            group_manifest = destination / (key + '.json')
+            group_manifest.write_text(json.dumps(dict(canonical_compile_group=key)))
+            group = []
+            for canonical in rows:
+                symbol, section, start, end = coff.function(canonical['symbol_prefix'])
+                bound, gaps = self.bounds[canonical['population']]
+                pad = self.original(canonical['entry']+canonical['body_bytes'], canonical['padding_bytes']) if canonical['padding_bytes'] else b''
+                # Empty padding provenance has multiple historical representations;
+                # absence is canonical here, consistently passed to candidate and row.
+                provenance = gaps.get(canonical['entry']+canonical['body_bytes']) if pad else None
+                row = dict(canonical, object=str(object_path), object_sha256=object_hash,
+                           variant=0, original_bound=bound[canonical['entry']], padding_hex=pad.hex(),
+                           padding_provenance=provenance, accepted_batch_manifest=str(group_manifest),
+                           section_index=symbol['section'], section_start=start, section_end=end,
+                           raw_section_sha256=sha(section['data'][start:end]))
+                require(row['symbol'] == symbol['name'], 'Fresh symbol differs')
+                group.append(row)
+            self.groups[key] = group
+            runtime.extend(group)
+        manifest = dict(executable_sha256=TARGET_SHA256, accepted=runtime,
+                        matched_source_regions=len(runtime), body_bytes=sum(r['body_bytes'] for r in runtime),
+                        frozen_padding_bytes=sum(r['padding_bytes'] for r in runtime),
+                        full_extent_bytes=sum(r['full_extent_bytes'] for r in runtime))
+        path = destination/'fresh-accepted.json'
+        path.write_text(json.dumps(manifest, indent=2)+'\n')
+        result = self.audit(path)
+        (destination/'fresh-verification.json').write_text(json.dumps(result, indent=2)+'\n')
+        return manifest

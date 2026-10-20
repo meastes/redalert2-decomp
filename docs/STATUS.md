@@ -1,7 +1,7 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A10 are accepted; the goal remains active. Full decompilation and the later
+Batches A1–A10 are accepted; the goal is currently paused. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
@@ -13,9 +13,9 @@ owners update it with accepted evidence, not every speculative inventory change.
 | Separate frozen NOP padding | 57,572 bytes |
 | Remaining original `.text` scaffold | 3,496,452 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Unchanged A9 plus freshly rebuilt nonleaf initializer/factory populations; final composition exact in 44.156s |
+| Source reproduction/build | A10 historical composition exact in 44.156s; migration fresh tracked-source build recorded below |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
-| Native phase | Preserved at `3b46136`; adaptation deferred |
+| Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
 [Batch A10](ORIGINAL_TARGET_BATCH_20261020_A10.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
@@ -73,3 +73,19 @@ A10 adds one larger nonleaf initializer and 57 factory-like wrappers. A coherent
 seeded-only original CFG repair precedes all factory source; 15 unresolved entries
 remain excluded. Three larger unique models failed bounded source attempts and
 remain zero accepted. Body bytes, padding, library identity and scaffold stay separate.
+
+## Canonical source migration
+
+All 6,763 accepted source files (2,318,875 source-file bytes) are tracked under
+root `src/recovered/`, preserving each A10 source SHA256. No new recovery credit.
+The canonical manifest contains no original instruction-byte hex or timestamped
+machine paths. All 2,968 declared native moves retain exact file contents/modes;
+`manifests/native_archive.json` records their original paths and hashes. Private
+source experiments/manifests/receipts remain unchanged. Active fresh build uses
+tracked authored tooling and canonical source; no ignored Python execution.
+See [migration verification](ORIGINAL_TARGET_MIGRATION_20261020.md).
+
+Migration final fresh build: **6,763 tracked sources**, 39 accepted-only compiler
+groups, all 4,485,392 packaged bytes exact at target SHA256, **300.992s**.
+Receipt: `build/migration-final-a10/build-receipt.json`. Source/extent accounting
+unchanged; all 2,968 native moves preserve contents/modes. Tool suite:25 tests.

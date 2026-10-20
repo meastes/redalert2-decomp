@@ -1,0 +1,3 @@
+extern "C" unsigned char vtable_4fa800[]; extern "C" void __cdecl release_buffer_4fa800(void*); extern "C" void __cdecl release_object_4fa800(void*);
+class Leaf_4fa800 { public: void* get(unsigned int flags); };
+void* Leaf_4fa800::get(unsigned int flags) { unsigned int pointer = *(unsigned int*)((char*)this + 4); *(unsigned int*)this=(unsigned int)vtable_4fa800; if(pointer && *(unsigned char*)((char*)this + 13)){ release_buffer_4fa800((void*)pointer); *(unsigned int*)((char*)this + 4)=0; } *(unsigned char*)((char*)this + 13)=0; *(unsigned int*)((char*)this + 8)=0; if(flags & 1) release_object_4fa800(this); return this; }

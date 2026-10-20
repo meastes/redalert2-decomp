@@ -29,8 +29,12 @@ scaffolding with exact compiler-output C/C++ in bulk.
    headers/layout differ; this is not recovery of all original linker metadata.
 
 [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md) records exact existing paths,
-commands, hashes, section boundaries and limitations. Keep generated recovery,
-compiler files, original data and all binaries under ignored private/build paths.
+commands, hashes, section boundaries and limitations. Keep canonical accepted C/C++ under tracked root `src/recovered/`, with
+`manifests/original_target.json` recording source hashes, options, references and
+frozen boundary identities. `tools/original_target/build.py` compiles these files
+fresh; its acceptance adapter reuses the tracked V4 verifier. Private input paths
+come from local configuration. Compiler files, original data/byte scaffolding,
+experiments and all binaries remain under ignored private/build paths.
 Shared declarations/symbols and canonical build/state changes have one owner.
 Workers use separate private outputs; no concurrent mutation of frozen inputs.
 
@@ -45,5 +49,11 @@ VM/emulator, mounted-media authentication or Windows-launcher runtime dependency
 is authorized for the shipped game. No OpenRA gameplay or general-purpose engine.
 
 The exact previous architecture and its native acceptance policies are retained
-in [ARCHITECTURE_NATIVE_20261020.md](ARCHITECTURE_NATIVE_20261020.md). Historical
+in [ARCHITECTURE_NATIVE_20261020.md](../historical/native-reconstruction/docs/ARCHITECTURE_NATIVE_20261020.md). Historical
 subsystem notes remain evidence at their stated scope, not current work orders.
+
+The preserved native project is self-contained at
+`historical/native-reconstruction/`, including CMake, source, tools, tests, scripts,
+notices and native documents. The root CMake target invokes the active original
+build and does not configure SDL. Historical private inputs/build caches remain
+in place; relocation is not native validation.

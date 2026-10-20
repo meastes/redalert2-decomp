@@ -66,9 +66,10 @@ large coordination framework. No new chats or persistent supervisors by default.
 - Original installations/discs/media and `outpost2-native` remain read-only; no
   builds/tests in that sibling. Require legitimate files; ask for missing paths.
   Proprietary executables/assets, compiler/media files, extracted data, dumps,
-  disassembly, generated recovered source/assembly, environments, logs and build
-  artifacts stay ignored under `private/` or `build/`. Track process/tool code only
-  after checking it contains no proprietary payload; never stage private data.
+  disassembly, original-byte assembly scaffolding, experiments, environments, logs
+  and build artifacts stay ignored under `private/` or `build/`. Canonical accepted
+  recovered C/C++ is tracked under root `src/`; active authored tools/tests and
+  byte-free manifests are tracked. Never stage proprietary inputs or build outputs.
 - Do not insert instruction arrays or original inline assembly into C candidates
   and count them as recovered source. Original-byte scaffolding, original data,
   justified handwritten assembly and identified library code have separate ledgers.
@@ -109,3 +110,16 @@ continuation. Honor `DEVELOPER_DIR`; use the existing local Mac toolchain/bottle
 Do not message, stop, alter another chat's goal or claim its formal release.
 Before shared writes verify HEAD/status and concurrent ownership; preserve work
 and report actual conflicts instead of overwriting unexpected changes.
+
+## Canonical repository layout (2026-10-20 migration)
+
+Root `src/recovered/` is the accepted source of truth. Root tools, tests, manifests,
+build entrypoints and active docs belong to original-target recovery. The complete
+prior native project is preserved under `historical/native-reconstruction/`.
+Frozen private experiments/manifests/receipts remain unchanged; record relocation
+mappings separately. Fresh compilation must consume tracked root sources using
+the accepted recorded options; never build ignored copies while calling root
+source canonical. Use `./build.command` with configurable private inputs; essential
+authored logic must resolve from tracked files. Do not rerun candidate-search
+matrices just for relocation. The recovery goal is currently paused; migration
+does not resume it or authorize new recovery work.

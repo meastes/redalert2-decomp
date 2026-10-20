@@ -1,5 +1,7 @@
 # Original-target batch A1 — 2026-10-20
 
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+
 The user activated the sustained recovery goal after process commit `73b48f5`.
 This accepted batch advances that goal; full decompilation remains incomplete.
 The existing chat owns build/integration; two medium workers performed source

@@ -3,7 +3,7 @@
 Use [process/completion](ORIGINAL_TARGET_PROCESS.md) and
 [build/provenance](ORIGINAL_TARGET_BUILD.md). This active policy supersedes the
 native-feature-per-batch workflow preserved in
-[RECOVERY_NATIVE_20261020.md](RECOVERY_NATIVE_20261020.md).
+[RECOVERY_NATIVE_20261020.md](../historical/native-reconstruction/docs/RECOVERY_NATIVE_20261020.md).
 
 ## Input and hypothesis boundaries
 
@@ -48,7 +48,7 @@ Freeze shared inputs of running proofs, including native-produced inputs if any;
 allow useful checks to finish. Reuse original evidence only when executable,
 inputs, oracle and actual environment dependencies match. Never cache the current
 candidate verdict instead of running changed code. The historical native reuse
-policy remains in [ORIGINAL_RESULT_REUSE.md](ORIGINAL_RESULT_REUSE.md) for later
+policy remains in [ORIGINAL_RESULT_REUSE.md](../historical/native-reconstruction/docs/ORIGINAL_RESULT_REUSE.md) for later
 native work; its native acceptance gates do not apply to this recovery phase.
 
 Each batch records attempted population, exact source regions/body bytes/padding,
@@ -63,5 +63,8 @@ unchanged original/native matrices, native-owner adaptations or broad SDL tests
 merely to accept a source batch. No original game was launched for the baseline;
 no gameplay/whole-frame/Windows/Linux/native-port claim follows from byte matching.
 
-Reference/license rules remain in [REFERENCES.md](REFERENCES.md). All proprietary
-inputs, extracted data, disassembly, generated recovery and evidence remain private.
+Reference/license rules remain in [REFERENCES.md](REFERENCES.md). Canonical accepted recovered C/C++ is tracked in root `src/recovered/`; its
+byte-free manifest is authoritative for fresh builds. Proprietary inputs,
+extracted data, disassembly, original-byte scaffolding, failed experiments, bulky
+evidence and all binaries remain private. Frozen historical source/receipts are
+unchanged; relocation mappings and hashes are recorded separately.

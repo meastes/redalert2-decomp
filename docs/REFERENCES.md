@@ -13,21 +13,22 @@ original/lifted/generated game code, original data or proprietary toolchains.
 The retained reference record reported no YRpp license file; naming leads are
 not authorization to incorporate its authored header code.
 
-The user-approved private original-target build may contain generated recovered
-C/C++, explicit original assembly/byte scaffolding and original data for research.
-This supersedes older blanket generated-code exclusions for that private build;
+The user-approved layout tracks canonical accepted recovered C/C++ under root
+`src/`. Explicit original assembly/byte scaffolding, original data, proprietary
+toolchains and experimental candidates remain ignored private research inputs.
+This supersedes older blanket exclusions of canonical recovered source;
 it does not authorize publication or adopting an upstream lifted runtime as the
 final native engine. No OpenRA gameplay or general Win32/CPU compatibility runtime.
 
 Source media/installations and sibling projects stay read-only. Use legitimate
 user-supplied compiler/game files and existing local tools. Routine continuation
 authorizes no downloads, Windows actions, license acceptance, system/global tool
-changes or publication. Extracted media contents and generated recovery artifacts
-stay ignored under `private/` or `build/`. Do not run upstream installers/setup
+changes or publication. Extracted media contents, byte scaffolding, experimental recovery artifacts and
+build outputs stay ignored under `private/` or `build/`. Do not run upstream installers/setup
 against the user's source installation.
 
 Pinned historical reference/license observations and previous native evidence are
-preserved exactly in [REFERENCES_NATIVE_20261020.md](REFERENCES_NATIVE_20261020.md).
+preserved exactly in [REFERENCES_NATIVE_20261020.md](../historical/native-reconstruction/docs/REFERENCES_NATIVE_20261020.md).
 Those observations may be stale: inspect the exact pinned license before reuse;
 their former workflow, platform claims and next-step directives are not active
 recovery instructions. Current architecture/phase authority is
