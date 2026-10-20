@@ -1,5 +1,52 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual fifth Team tick completes — 2026-10-19
+
+Read [INFANTRY_RESIDENT_ADMISSION_1006.md](INFANTRY_RESIDENT_ADMISSION_1006.md).
+The demonstrated activation blocker is closed: ordinary friendly E1 admission
+now counts actual stationary residents and preserves repeated mission/kind/House/
+Walk queries and the occupation tail.518 complete original calls match, including
+mixed raw moving bytes, elevated lists and the actual anchor argument profile.
+The actual caller selects mover1/Cell `(71,94)`/resident3; admission returns0,
+then the fifth explicit Team tick completes activation and near regroup, queues
+Guard5 for four existing Other2 GIs and clears their destinations/routes. Player/
+source independence, cloned activation and lifetime after source destruction pass.
+Null transport and zero special Type startup remain supplied. Unsupported
+transport/special/demolition/hostile/other-kind/overlay paths remain guarded.
+
+Default explicit tick now supports this fifth tick; the temporary activation
+boolean is gone. The next active-Script tick refuses before mutation. step()/SDL
+still schedule no Team AI, arrival sight or objective completion. Next recover
+entered active Script advancement/target-clear and command50, then command20's
+House/member effects on these same owners. Other FIRST_DAY1_TRANSITION blockers
+remain. No synthetic success or hardcoded fill loop.
+
+236 normal/235 sanitizer CTests,36 Python guards, both actual-owner checks and
+256-tick desktop SDL pass. Each current build replays3,211 relevant original
+sequences with zero misses; native always runs. This includes518 new resident,
+the prior Team families and10 E1 Walk. The old66-case permission receipt is
+excluded: a pre-existing transitive compare_unit_admission.py identity mismatch
+correctly refuses strict replay. It is preserved, not relabeled or regenerated.
+The new matrix includes direct permission followed by the actual resident path.
+SDL retains right6/left2, ordinary selection/movement/Stop/repeated orders/pause
+and disabled objectives. This is local verification, not independent acceptance,
+original startup, full nested-original activation or whole-frame/game fidelity.
+
+Final original generation1.994s; replay.501/2.161s; native build13.533s;
+sanitizer configure15.550s/build19.999s; owners4.646/88.549s; CTest2.102/6.185s;
+Python.342s; E1 replay.942/2.546s. Concurrent costs are nonadditive. Initial/focused
+and repair builds, successful SDL, inspection/repair and total wall time are
+unmeasured. Prior485/486 origins and failed attempts remain at their true scopes:
+sandbox JIT/display restrictions, wrong fixture keyword, nested receipt guard
+repair, unavailable old origin and the missing guard-fixture resident. Final
+logs/costs/commands: `private/infantry-resident-20261019/validation-a1/`;
+original `fresh-a5/`; receipt `private/infantry-resident-receipt-a1.json`.
+No running proof inputs were changed. See subsystem note for exact reuse commands.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Apple Silicon macOS only tested; both games incomplete,
+goal active. No workers, new runtime executable reads, Windows actions/transfers,
+downloads, system/Xcode/DRM changes or proprietary tracked files.
+
 ## First Day 1 transition: regroup recovered; actual activation anchor blocked — 2026-10-19
 
 Read [TEAM_COHESION_1006.md](TEAM_COHESION_1006.md). Complete6B9F40 now has a

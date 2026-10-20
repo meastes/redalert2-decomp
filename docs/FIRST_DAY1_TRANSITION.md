@@ -27,6 +27,11 @@ Relevant current evidence: `WALK_UPDATE_POSITION_JOIN_1006.md`,
 entirely unexecuted are superseded for this bounded argument2 path, not for all
 missions/targets/branches.
 
+The actual Team now completes four recruitment ticks followed by activation and
+near regroup through friendly Infantry resident admission. See
+[INFANTRY_RESIDENT_ADMISSION_1006.md](INFANTRY_RESIDENT_ADMISSION_1006.md).
+Active Script advancement/command50/20 effects still precede scheduling it.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to

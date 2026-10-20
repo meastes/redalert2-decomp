@@ -15,9 +15,49 @@ struct InfantryAdmissionServices {
     std::function<TerrainCellPoint(int)> registryOrigin;
     std::span<const std::uint32_t> speedBits;
     std::function<bool(int,std::uint8_t)> permission; // Direct Cell55A740, no map lookup.
+    // Optional resident continuation on the same logical identities; returns a
+    // terminal admission result, or increments the stationary Infantry count.
+    std::function<std::optional<int>(int,int,int&)> resident;
     std::function<bool(int)> permissionOverride; // Foot4C8CA0, only after denied permission.
 };
-// Complete ordinary Infantry503190 paths with empty/self-only selected lists
+// Borrowed ordinary E1 resident path50345B..5038CB. The admitted domain has
+// no transport, C10/C11 special missions or C14 demolition; unsupported entered
+// branches refuse after preceding queries. Startup values are supplied separately.
+struct InfantryResidentServices {
+    const void* const& transport588;
+    const std::uint8_t& typeC10;
+    const std::uint8_t& typeC11;
+    const std::uint8_t& typeC14;
+    std::function<bool(int,int)> ally4E5580;
+    std::function<std::uint8_t(int)> moving10;
+};
+template<class World>
+std::optional<int> ordinaryInfantryResident(int mover,int resident,int& stationary,
+        World& w,const InfantryResidentServices& s){
+    using namespace unit_admission_policy;
+    if(s.transport588)throw std::invalid_argument("Infantry transport resident admission unjoined");
+    // Preserve repeated virtual queries, including live results after children.
+    const auto unsupported=[] {throw std::invalid_argument("Infantry special mission resident admission unjoined");};
+    if(mission(mover,w)==7)unsupported();
+    if(mission(mover,w)==8)unsupported();
+    if(mission(mover,w)==9)unsupported();
+    if(mission(mover,w)==17&&s.typeC10)unsupported();
+    const bool special=mission(mover,w)==11||mission(mover,w)==25||mission(mover,w)==5;
+    if(special&&s.typeC11)unsupported();
+    if(mission(mover,w)==11)throw std::invalid_argument("Infantry mission11 destination resident admission unjoined");
+    if(s.typeC14)throw std::invalid_argument("Infantry demolition resident admission unjoined");
+    if(kind(resident,w)!=15)throw std::invalid_argument("Infantry non-Infantry resident admission unjoined");
+    if(mission(mover,w)==7)unsupported();
+    if(!s.ally4E5580||!s.ally4E5580(mover,resident))
+        throw std::invalid_argument("Infantry hostile resident admission unjoined");
+    // Original switch includes Infantry kind15 ->5038A3. Other kinds are not
+    // generalized from it. Is_Moving consumes the raw low byte.
+    if(kind(resident,w)!=15)throw std::invalid_argument("Infantry changed resident kind unjoined");
+    if(!s.moving10)throw std::invalid_argument("Infantry resident Walk getter unbound");
+    if(!s.moving10(resident))++stationary;
+    return std::nullopt;
+}
+// Complete ordinary Infantry503190 paths with explicitly bound selected lists
 // and absent overlays. World is the existing admission owner or borrowed view;
 // Foot terrain, registry, neighbor, map/fallback and House helpers stay single.
 // Unbound permission, other residents, overlays and hostile-owner weapon queries
@@ -61,10 +101,13 @@ int ordinaryInfantryAdmission(int mover,int target,int direction,int level,int p
     if(!services.overlay)throw std::invalid_argument("Infantry admission requires overlay owner");
     if(services.overlay(target)!=-1)throw std::invalid_argument("Infantry overlay admission requires recovery");
     int resident=elevated?t.elevatedHead:w.gates.cells.at(target).head;
-    int count=0;
+    int count=0;std::size_t visits=0;
     while(resident!=-1){
-        if(resident!=mover)throw std::invalid_argument("Infantry resident admission requires recovery");
-        if(++count>1)throw std::invalid_argument("Cyclic Infantry admission self list");
+        if(++visits>w.gates.objects.size())throw std::invalid_argument("Cyclic Infantry admission list");
+        if(resident!=mover){
+            if(!services.resident)throw std::invalid_argument("Infantry resident admission requires recovery");
+            if(auto result=services.resident(mover,resident,count))return *result;
+        }
         resident=w.gates.objects.at(resident).next;
     }
     if(!actor.flag370&&!elevated){
@@ -78,7 +121,7 @@ int ordinaryInfantryAdmission(int mover,int target,int direction,int level,int p
     if(owner!=-1){
         if(!indexAlly(w.gates.objects.at(mover).owner,owner,w))
             throw std::invalid_argument("Infantry hostile occupation weapon query requires recovery");
-        if((occupation&0x1cu)==0x1cu)return 2; // actual count0; count3's result6 needs the resident join
+        if((occupation&0x1cu)==0x1cu)return count==3?6:2;
     }else if((occupation&0x1cu)==0x1cu)return 7;
     return 0;
 }

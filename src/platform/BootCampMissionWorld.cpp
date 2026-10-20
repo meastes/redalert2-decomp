@@ -1154,7 +1154,7 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor,
         const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member,
         const std::function<const void*(const void*)>& next,const std::function<void(const void*,std::uint8_t)>& leader,
-        const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion,bool attemptActivation){
+        const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
         throw std::invalid_argument("Actual Team AI owner required");
@@ -1172,7 +1172,6 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
     const auto group=w.source.integer("0B197B7C","Group",-1),taskGroup=w.source.integer(taskId,"Group",-1);
     const std::uint8_t zero=0;TeamMembershipType type{group,&taskGroup,zero,zero,zero};
     if(t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)){
-        if(!attemptActivation)throw std::invalid_argument("Actual activation anchor resident path unjoined");
         if(t.flags74[14]||!t.flags74[6])throw std::invalid_argument("Actual activation timer/unchanged7A path unjoined");
         TeamActivationServices activation{std::size_t(t.value48)};
         activation.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};

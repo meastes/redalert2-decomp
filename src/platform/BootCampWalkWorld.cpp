@@ -253,7 +253,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
         throw std::invalid_argument("Foreign Boot Camp preview Cell target");
     };
     for(auto& [id,a]:out->actors_){
-        if(a.walk.inProcessing35||a.effect25c)
+        if(a.walk.inProcessing35||a.effect25c||a.transport588)
             throw std::invalid_argument("Boot Camp preview requires idle dispatch and owned effect/Team bindings");
         if(a.team4c4){
             if(a.team4c4!=missionWorld_->objectiveTeamIdentity())throw std::invalid_argument("Foreign cloned GI Team");
@@ -418,7 +418,7 @@ bool BootCampWalkWorld::regroupObjectiveTeam(TeamConstructionRecord& team){
     return regroupTeamMembers(team,services);
 }
 bool BootCampWalkWorld::regroupObjectiveTeam(){return missionWorld_->regroupObjectiveTeam([&](TeamConstructionRecord& team){return regroupObjectiveTeam(team);});}
-void BootCampWalkWorld::tickObjectiveTeamRecruitment(bool attemptActivation){
+void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
     missionWorld_->tickObjectiveTeamRecruitment(
         [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);},
         [&](std::int32_t slot){(void)recruitObjectiveTeamSlot(slot);},
@@ -431,7 +431,7 @@ void BootCampWalkWorld::tickObjectiveTeamRecruitment(bool attemptActivation){
         },[&](const void* p,std::uint8_t value){
             for(auto& [id,a]:actors_)if(p==&a){a.teamLeader579=value;return;}
             throw std::invalid_argument("Foreign actual activation leader");
-        },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));},attemptActivation);
+        },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));});
 }
 bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
     const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};
