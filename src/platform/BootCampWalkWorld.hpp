@@ -134,7 +134,9 @@ public:
     bool canAdmitToObjectiveTeam(int id,std::int32_t& slot)const;
     bool addToObjectiveTeam(int id); // Explicit composition, never step()/SDL.
     bool regroupObjectiveTeam(); // Explicit borrowed-owner child check.
-    void tickObjectiveTeamRecruitment(); // Explicit bounded recruitment/activation/Script50 tick, unscheduled.
+    // Explicit bounded recruitment/activation/Script50/20 tick, unscheduled.
+    // Transfer requires borrowed radar and all18 threat-table inputs.
+    void tickObjectiveTeamRecruitment(RadarStorage* radar=nullptr,std::span<const std::int32_t> threatTables={});
     bool recruitObjectiveTeamSlot(std::int32_t slot); // Original candidate choice; unscheduled.
     bool regroupObjectiveTeam(TeamConstructionRecord&);
     void selectObjectiveTeamAnchor(TeamConstructionRecord&,TeamMembershipType&);

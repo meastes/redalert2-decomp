@@ -49,14 +49,21 @@ inline HouseAllianceType houseAllianceType(const HouseAllianceWorld& w,const voi
     return w.type(p);
 }
 // Complete4ED760. Save count and backing once, return the first matching typeB8.
-inline const void* findHouseAllianceCountry(std::int32_t country,const HouseAllianceWorld& w){
-    const auto count=w.houseCount;if(count<=0)return nullptr;
-    const auto slots=w.houses;
+template<class Country>
+inline const void* findHouseAllianceCountry(std::int32_t country,const std::int32_t& liveCount,
+        const std::span<const void*>& liveSlots,const Country& countryB8){
+    const auto count=liveCount;if(count<=0)return nullptr;
+    const auto slots=liveSlots;
     for(std::int32_t i=0;i<count;++i){
         const auto p=houseAllianceSlot(slots,i);
-        if(houseAllianceType(w,houseAllianceRecord(w,p).type34).countryB8==country)return p;
+        if(countryB8(p)==country)return p;
     }
     return nullptr;
+}
+inline const void* findHouseAllianceCountry(std::int32_t country,const HouseAllianceWorld& w){
+    return findHouseAllianceCountry(country,w.houseCount,w.houses,[&](const void* p){
+        return houseAllianceType(w,houseAllianceRecord(w,p).type34).countryB8;
+    });
 }
 // Complete67AF90 around named781F20. Return slot ordinal, not the typeB8 value.
 // The comparison may replace the live count/backing before the next iteration.

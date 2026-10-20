@@ -1,5 +1,10 @@
 # First tutorial Team Script command
 
+Successor [Team command20](TEAM_COMMAND20_1006.md) now joins the seventh explicit
+tick and actual four-GI transfer. The command20 refusal described below is the
+retained no-context guard; live scheduling remains disabled. Historical evidence
+keeps its original command50 scope.
+
 Successor [Infantry House accounting](HOUSE_INFANTRY_ACCOUNTING_1006.md) now
 recovers four entered bookkeeping paths and binds shared native owners. The
 transfer parent and remaining entered children are still unjoined; command20 and

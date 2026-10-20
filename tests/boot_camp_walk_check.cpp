@@ -2101,6 +2101,56 @@ int main(int argc,char** argv){try{
             try{survivor->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
             require(refused&&snapshot(*survivor)==full&&sameMissionState(survivor->missionWorld().state(),fullMission),
                 "Unjoined command20 tick must refuse before mutation after source destruction");
+            // Seventh tick remains explicit and uses the existing real radar and
+            // transfer owners. The stencil is supplied diagnostic alias data.
+            const std::array<std::int32_t,18> transferTables{};
+            auto transferred=survivor->clone();
+            RadarStorage transferRadar({11,3,0,3,5,2});transferRadar.supplyNotificationMode(2,1);
+            {RefreshRect rect{0,0,80,60};const std::int32_t zero=0;
+             transferRadar.initialize(rect,zero,zero,[](auto&,auto&,auto bytes){std::fill(bytes.begin(),bytes.end(),0);},[]{});}
+            bool badContext=false;try{transferred->tickObjectiveTeamRecruitment(&transferRadar,{});}
+            catch(const std::invalid_argument&){badContext=true;}
+            require(badContext&&transferred->missionWorld().state().teamScriptCursor==0,
+                "Missing transfer inputs must refuse before Script advancement");
+            const auto teamIdentity=transferred->missionWorld().objectiveTeamIdentity();
+            const auto* teamTag=transferred->missionWorld().objectiveTeamTag();
+            const auto teamLinks=transferred->missionWorld().objectiveTeamLinks();
+            std::vector<int> changed;int oldHouse=-1;
+            for(const auto& [id,a]:transferred->actors())if(a.team4c4==teamIdentity){changed.push_back(id);oldHouse=a.object.mission.owner;}
+            require(changed.size()==4,"Script20 needs the four actual recruited members");
+            const int playerHouse=transferred->missionWorld().currentHouse();
+            const auto oldCounts=transferred->missionWorld().house(oldHouse).infantryAccounting;
+            const auto newCounts=transferred->missionWorld().house(playerHouse).infantryAccounting;
+            const auto requestCount=transferred->missionWorld().state().createTeamRequests;
+            transferred->tickObjectiveTeamRecruitment(&transferRadar,transferTables);
+            const auto afterTransfer=transferred->missionWorld().state();
+            require(afterTransfer.teamScriptCursor==1&&afterTransfer.teamFlags[12]==1&&afterTransfer.teamMemberCount==4&&
+                transferred->missionWorld().objectiveTeamLinks()==teamLinks&&afterTransfer.createTeamRequests==requestCount,
+                "Seventh actual tick must complete command20 on the same Team/Script/member chain");
+            for(int id:changed){const auto& a=transferred->actor(id);
+                require(transferred->player(id)&&a.object.mission.owner==playerHouse&&a.team4c4==teamIdentity&&
+                    a.objectTag34==teamTag&&a.valueD8==70&&!a.field1b0&&a.object.mission.queuedA0==5&&a.resume59d==1&&a.accounting324==1,
+                    "Command20 must transfer every actual GI, retaining Team/Tag/Script50 and queued Guard");
+                BootCampRadarActors::updateMarker(*transferred,transferRadar,&a,RadarActorMarkerOperation::remove);
+            }
+            for(const auto& bucket:*transferRadar.markerBucketsOwner())require(bucket.count==0,
+                "Retire all transfer radar identities before destroying or cloning owners");
+            require(transferred->missionWorld().house(oldHouse).infantryAccounting.count234==oldCounts.count234-4u&&
+                transferred->missionWorld().house(playerHouse).infantryAccounting.count234==newCounts.count234+4u,
+                "Command20 must use actual House accounting for all four GIs");
+            BootCampWalkWorldInspection::checkWalkHouseAliases(*transferred);
+            require(snapshot(*survivor)==full&&sameMissionState(survivor->missionWorld().state(),fullMission),
+                "Explicit Team20 composition must preserve source owners");
+            auto afterClone=transferred->clone();transferred.reset();
+            BootCampWalkWorldInspection::checkWalkHouseAliases(*afterClone);
+            for(int id:changed)require(afterClone->player(id)&&afterClone->actor(id).team4c4==afterClone->missionWorld().objectiveTeamIdentity()&&
+                afterClone->actor(id).objectTag34==afterClone->missionWorld().objectiveTeamTag(),
+                "Transferred Team/Tag/House identities must survive source destruction");
+            const auto exhausted=snapshot(*afterClone);const auto exhaustedMission=afterClone->missionWorld().state();refused=false;
+            try{afterClone->tickObjectiveTeamRecruitment(&transferRadar,transferTables);}catch(const std::invalid_argument&){refused=true;}
+            require(refused&&snapshot(*afterClone)==exhausted&&sameMissionState(afterClone->missionWorld().state(),exhaustedMission),
+                "Exhausted actual Script must refuse before mutation");
+            std::cout<<"Actual Team seventh tick: country13 lookup, four GI transfers, shared owners and lifetime PASS (explicit unscheduled seam)\n";
             require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
                 "Diagnostic Team AI must preserve source owner and disabled live objectives");
         }

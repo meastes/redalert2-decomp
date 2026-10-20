@@ -16,6 +16,7 @@
 #include "sim/TeamRecruitmentSchedule.hpp"
 #include "sim/TeamCohesion.hpp"
 #include "sim/TeamScript.hpp"
+#include "sim/HouseAlliance.hpp"
 #include "sim/MissionScriptState.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
@@ -1260,7 +1261,8 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member,
         const std::function<const void*(const void*)>& next,const std::function<void(const void*,std::uint8_t)>& leader,
         const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion,
-        const std::function<void(const void*)>& clearField1B0,const std::function<void(const void*,std::uint32_t)>& fieldD8){
+        const std::function<void(const void*)>& clearField1B0,const std::function<void(const void*,std::uint32_t)>& fieldD8,
+        const std::function<TeamScriptServices::Transfer(const void*)>& transfer){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
         throw std::invalid_argument("Actual Team AI owner required");
@@ -1281,7 +1283,7 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         // Read-only supported-domain preflight; execution below uses the actual
         // original Script children in order. No speculative original stores.
         const auto candidate=t.flags74[12]?nextObjectiveTeamScriptAction():objectiveTeamScriptAction();
-        if(candidate.action!=50||t.flags74[14]||t.flags74[6]||t.flags74[7]||!t.value54)
+        if((candidate.action!=50&&(candidate.action!=20||!transfer))||t.flags74[14]||t.flags74[6]||t.flags74[7]||!t.value54)
             throw std::invalid_argument("Actual active Team Script path unjoined");
         TeamScriptServices script{std::size_t(t.value48),zero,zero}; // Supplied TypeAB/EC startup.
         script.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};
@@ -1291,7 +1293,14 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         script.hasCurrent668940=[&]{return objectiveTeamScriptHasCurrent();};
         script.current668870=[&]{return objectiveTeamScriptAction();};
         script.clear6D6E50=clearField1B0;script.valueD8=fieldD8;
-        tickTeamScript50(w.createdTeam,script);return;
+        script.member378=transfer;
+        script.house4ED760=[&](std::int32_t country){
+            return findHouseAllianceCountry(country,w.houseCount,w.houseSlots,[&](const void* p){
+                for(const auto& [id,h]:w.discovery.houses)if(p==&h)return countryType(id).countryB8;
+                throw std::invalid_argument("Foreign actual Script House lookup record");
+            });
+        };
+        tickTeamScript(w.createdTeam,script);return;
     }
     if(t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)){
         if(t.flags74[14]||!t.flags74[6])throw std::invalid_argument("Actual activation timer/unchanged7A path unjoined");

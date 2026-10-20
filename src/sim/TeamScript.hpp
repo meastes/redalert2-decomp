@@ -28,11 +28,15 @@ struct TeamScriptServices {
     std::function<void(const void*)> clear6D6E50;
     std::function<void(const void*,std::uint32_t)> valueD8;
     MissionTagStore store;
+    std::function<const void*(std::int32_t)> house4ED760;
+    // Pure vtable association: capture the current method before House lookup.
+    using Transfer=std::function<std::uint32_t(const void*,std::uint32_t)>;
+    std::function<Transfer(const void*)> member378;
 };
-// Complete-to-return6B7AD0 active, ready, unblocked command50 paths. The original
+// Complete-to-return6B7AD0 active, ready, unblocked command50/20 paths. The original
 // prefix and Script/target/field stores run in order. Child exceptions can follow
 // original stores; callers may preflight the admitted domain before mutation.
-inline void tickTeamScript50(TeamConstructionRecord& team,const TeamScriptServices& s){
+inline void tickTeamScript(TeamConstructionRecord& team,const TeamScriptServices& s){
     if(!team.flags74[11]||team.flags74[14])throw std::invalid_argument("Team Script requires active timer-free Team");
     if(team.flags74[9]&&!requireTeamAdmission(s.readiness6B8BB0)())return;
     if(team.flags74[6])throw std::invalid_argument("Active Team restoration6B88B0 unjoined");
@@ -56,6 +60,18 @@ inline void tickTeamScript50(TeamConstructionRecord& team,const TeamScriptServic
         clearInitialTeamTarget(team,s.store);team.value40=0;teamConstructionStore(s,&team,0x40);
     }else if(!team.value40){team.value40=team.value3C;teamConstructionStore(s,&team,0x40,0,team.value40);}
     const auto action=requireTeamAdmission(s.current668870)();
+    if(action.action==20){
+        std::size_t visits=0;
+        for(auto* cursor=team.value54;cursor;){
+            if(++visits>s.memberLimit)throw std::invalid_argument("Team Script requires finite owned transfer members");
+            const auto next=requireTeamAdmission(s.next4C8)(cursor);
+            const auto transfer=requireTeamAdmission(s.member378)(cursor);
+            const auto house=requireTeamAdmission(s.house4ED760)(action.argument);
+            (void)requireTeamAdmission(transfer)(house,1);
+            cursor=next;
+        }
+        put(0x80,1);return;
+    }
     if(action.action!=50)throw std::invalid_argument("Team Script command effect unjoined");
     if(newCommand){
         std::size_t visits=0;
@@ -67,4 +83,6 @@ inline void tickTeamScript50(TeamConstructionRecord& team,const TeamScriptServic
         put(0x80,1);
     }
 }
+// Retained entry point for existing command50 callers and original replays.
+inline void tickTeamScript50(TeamConstructionRecord& team,const TeamScriptServices& s){tickTeamScript(team,s);}
 }

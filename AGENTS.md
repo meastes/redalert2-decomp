@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_COMMAND20_1006.md`. The seventh explicit tick now executes20/13
+  on all four actual GIs using existing House lookup/transfer/radar owners.
+  Preserve saved next/method before lookup, ignored child result and live later
+  lookups.588 original parent/lookup sequences have supplied transfer/anchor
+  effects; native owner composition is separate. No-context and exhausted-Script
+  calls refuse before stores. Next exhausted-Script Team teardown/member unlinking, then verify
+  transferred-GI movement (including entered6BA990) before genuine scheduling. No live
+  Team/arrival/sight/SDL objectives, clone adoption, workers or runtime-read growth.
+  This supersedes older command20-unjoined statements below, retaining their
+  historical evidence scopes.
+
 - Read `docs/INFANTRY_TRANSFER_WRAPPER_1006.md`. The discarded actual-GI transfer
   now returns true through the bounded ordinary wrapper, including actual54/1B0
   and existing1A0 ->454. Preserve distinct threshold/map-floor globals, late Z/

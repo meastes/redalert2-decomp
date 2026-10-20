@@ -463,7 +463,7 @@ std::uint32_t BootCampWalkWorld::infantryCost(const void* type,const void* house
 }
 bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarStorage& radar,std::span<const std::int32_t,18> tables){
     // This method is private and used only on a discarded diagnostic clone.
-    // Never call from Team command20, step or SDL before entered children join.
+    // Also bound by the explicit unscheduled Team20 seam; never step()/SDL.
     const auto mapNotification=radar.notificationView();
     auto& a=actors_.at(id);auto& old=missionWorld_->house(a.object.mission.owner);
     auto& next=missionWorld_->house(nextHouse);const void* local=&missionWorld_->house(missionWorld_->currentHouse());
@@ -691,7 +691,20 @@ bool BootCampWalkWorld::regroupObjectiveTeam(TeamConstructionRecord& team){
     return regroupTeamMembers(team,services);
 }
 bool BootCampWalkWorld::regroupObjectiveTeam(){return missionWorld_->regroupObjectiveTeam([&](TeamConstructionRecord& team){return regroupObjectiveTeam(team);});}
-void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
+void BootCampWalkWorld::tickObjectiveTeamRecruitment(RadarStorage* radar,std::span<const std::int32_t> threatTables){
+    if((radar&&threatTables.size()!=18)||(!radar&&!threatTables.empty()))
+        throw std::invalid_argument("Actual Script transfer requires radar and18 threat inputs");
+    std::function<TeamScriptServices::Transfer(const void*)> transfer;
+    if(radar)transfer=[&](const void* p)->TeamScriptServices::Transfer{
+        int actor=-1;for(const auto& [id,a]:actors_)if(p==&a){actor=id;break;}
+        if(actor<0)throw std::invalid_argument("Foreign actual Script transfer member");
+        return [&,actor](const void* house,std::uint32_t arg)->std::uint32_t{
+            if(arg!=1)throw std::invalid_argument("Actual Script transfer requires literal1");
+            for(const auto& [id,h]:missionWorld_->houses())if(house==&h)
+                return std::uint32_t(attemptHouseTransferOwned(actor,id,*radar,threatTables.first<18>()));
+            throw std::invalid_argument("Actual Script transfer requires owned nonnull House");
+        };
+    };
     missionWorld_->tickObjectiveTeamRecruitment(
         [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);},
         [&](std::int32_t slot){(void)recruitObjectiveTeamSlot(slot);},
@@ -706,7 +719,7 @@ void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
             throw std::invalid_argument("Foreign actual activation leader");
         },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));},
         [&](const void* p){for(auto& [id,a]:actors_)if(p==&a){setTechnoField1B0(p,a.field1b0,nullptr);return;}throw std::invalid_argument("Foreign actual Script field1B0 member");},
-        [&](const void* p,std::uint32_t value){for(auto& [id,a]:actors_)if(p==&a){a.valueD8=value;return;}throw std::invalid_argument("Foreign actual Script D8 member");});
+        [&](const void* p,std::uint32_t value){for(auto& [id,a]:actors_)if(p==&a){a.valueD8=value;return;}throw std::invalid_argument("Foreign actual Script D8 member");},transfer);
 }
 bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
     const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};

@@ -3,6 +3,7 @@
 #include "assets/MissionDefinition.hpp"
 #include "assets/PreparedStringLookup.hpp"
 #include "sim/MessageColor.hpp"
+#include "sim/TeamScript.hpp"
 #include "sim/TechnoReferenceCleanup.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
@@ -63,7 +64,8 @@ public:
         const std::function<void(std::int32_t)>&,const std::function<std::uint32_t(const void*)>&,
         const std::function<const void*(const void*)>&,const std::function<void(const void*,std::uint8_t)>&,
         const std::function<std::uint32_t(TeamConstructionRecord&)>&,
-        const std::function<void(const void*)>&,const std::function<void(const void*,std::uint32_t)>&);
+        const std::function<void(const void*)>&,const std::function<void(const void*,std::uint32_t)>&,
+        const std::function<TeamScriptServices::Transfer(const void*)>& transfer={});
     bool regroupObjectiveTeam(const std::function<bool(TeamConstructionRecord&)>&);
     bool refreshObjectiveTeamReadiness(); // Explicit dependency seam, no Team AI schedule.
     MissionScriptAction objectiveTeamScriptAction(const void* expectedScript=nullptr)const;

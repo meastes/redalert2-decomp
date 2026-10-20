@@ -1,5 +1,17 @@
 # Current target: the first authentic Day 1 transition
 
+[Team command20](TEAM_COMMAND20_1006.md) now composes signed country13 lookup
+and all four actual GI House transfers on existing Team/Script/GI/Walk/radar
+owners in the explicit seventh-tick seam.588 original parent/lookup sequences
+retain supplied anchor/transfer effects; actual-world composition has separate
+native evidence. Preserve saved next/method before lookup, ignored transfer
+result and live subsequent lookups. Missing radar/threat context and exhausted
+Script refuse before mutation. No live Team/arrival/sight/SDL objective scheduling
+or clone adoption. Next complete exhausted-Script Team teardown/member unlinking, then verify
+transferred-GI movement (including entered6BA990) before genuine scheduling. No workers or new
+runtime executable reads. Earlier checkpoint sections retain historical scope.
+
+
 [Complete GI transfer wrapper](INFANTRY_TRANSFER_WRAPPER_1006.md) now composes
 actual ground54/relative-height1B0 and existing packed-Cell1A0 ->454 on the same
 GI/map/Walk/House owners. The discarded ordinary transfer returns true; stock
