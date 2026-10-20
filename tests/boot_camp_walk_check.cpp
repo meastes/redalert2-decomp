@@ -194,6 +194,7 @@ struct BootCampWalkWorldInspection {
         std::cout<<"Actual GI/House Infantry accounting: remove/add, independent clones, source destruction PASS (map child and startup supplied; no ownership transfer)\n";
     }
     static void houseTransferBoundaryCheck(BootCampWalkWorld& source){
+        const std::array<std::int32_t,18> tables{}; // Authored alias stencil: native ownership fixture only.
         auto warm=source.clone();int gi=-1;
         for(const auto& [id,a]:warm->actors_)if(!warm->player(id)){gi=id;break;}
         if(gi<0)throw std::runtime_error("Transfer needs actual Other GI");
@@ -224,7 +225,7 @@ struct BootCampWalkWorldInspection {
            survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(next))!=400u)
             throw std::runtime_error("Cost did not borrow distinct actual House fields");
         const auto before=snapshot(*survivor);
-        if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView())||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
+        if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView(),tables)||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
         if(survivor->footCount_!=8||survivor->footRegistry_.size()!=8||survivor->passiveFeet_.size()!=3)
             throw std::runtime_error("Reference cleanup must own all eight actual Foot records");
         const auto teamRefs=[](BootCampWalkWorld& w){
@@ -242,9 +243,19 @@ struct BootCampWalkWorldInspection {
             survivor->missionWorld_->house(old).field5668=129;
             survivor->missionWorld_->house(old).field5669=130;
         }
+        // Diagnostic inputs on the same canonical Houses/grids. The alias stencil
+        // subtracts598 nine times at the actual coordinate-projected Cell.
+        a.threat400=598;
+        for(const auto& [key,h]:survivor->missionWorld_->houses()){
+            survivor->missionWorld_->house(key).indexAlliance.allianceMask=0;
+            survivor->missionWorld_->houseThreat(key).grid.fill(1000);
+        }
+        MapFloorHeightWorld threatMap{survivor->map_->table,&survivor->map_->fallback.input,{}};
+        const auto& threatCell=mapCoordinateCell(a.ground.position,threatMap,int(survivor->map_->table.size()));
+        const auto threatSlot=projectHouseThreatCell({threatCell.position.x,threatCell.position.y});
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;std::string transferBoundary;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer map/threat effects remain unjoined";}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer Walk House bindings remain unjoined";}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
            a.object.mission.owner!=old||a.accounting324!=1||a.threat400||!a.ground.marked74||
@@ -252,6 +263,13 @@ struct BootCampWalkWorldInspection {
            nextHouse.transferValue5418!=50u||nextHouse.transfersFrom5310.at(oldIndex)!=0||survivor->missionWorld_->house(old).lastCountry53B8!=nextCountry||
            survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
             throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope: "+transferBoundary+" marked="+std::to_string(a.ground.marked74)+" owner="+std::to_string(a.object.mission.owner));
+        for(const auto& [key,h]:survivor->missionWorld_->houses()){
+            const auto& grid=survivor->missionWorld_->houseThreat(key).grid;
+            for(int slot=0;slot<int(grid.size());++slot){
+                const int expected=slot==threatSlot&&h.indexAlliance.countryIndex!=oldIndex?0:1000;
+                if(grid[slot]!=expected)throw std::runtime_error("Transfer did not update actual shared House grid");
+            }
+        }
         const auto occurrences=[&](BootCampWalkWorld& w){
             auto& world=w.walking_->membership().world();int count=0;
             for(const auto& cell:w.cells_)for(int head:{cell.head,cell.alternateHead}){
@@ -311,6 +329,15 @@ struct BootCampWalkWorldInspection {
         if(!later->actors_.at(gi).ground.marked74||occurrences(*later)!=1)throw std::runtime_error("Partial transfer lost Mark3 after clone/source destruction");
         if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
+        // A subsequent call after source destruction must traverse clone-owned
+        // registry slots and grids, with no synchronization or transient mirror.
+        std::int16_t tx=0,ty=0;
+        later->missionWorld_->changeCellThreat({tx,ty},oldIndex,1,tables);
+        for(const auto& [key,h]:later->missionWorld_->houses()){
+            if(later->missionWorld_->houseThreat(key).grid[131]!=(h.indexAlliance.countryIndex==oldIndex?1000:1009))
+                throw std::runtime_error("Warm Cell threat registry retained source Houses");
+            if(source.missionWorld_->houseThreat(key).grid[131])throw std::runtime_error("Cell threat mutated source grid");
+        }
         auto* ownedCountry=later->missionWorld_->house(old).countryType34;
         later->missionWorld_->house(old).countryType34=source.missionWorld_->house(old).countryType34;
         bool countryRefused=false,costRefused=false;
@@ -323,7 +350,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery -> map/threat refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat -> Walk House-binding refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;

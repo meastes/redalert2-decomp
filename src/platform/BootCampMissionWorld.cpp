@@ -181,6 +181,10 @@ struct BootCampMissionWorld::Impl {
     std::int32_t countryCount=0,countryCapacity=64,countryIncrement=10;
     std::uint8_t countryAllocated=1; // Supplied bounded registry startup.
     std::map<int,HouseThreatState> threatHouses;
+    // Persistent physical House slots. Numeric scenario order/count are supplied startup.
+    std::vector<const void*> houseBacking;
+    std::span<const void*> houseSlots;
+    std::int32_t houseCount=0;
     std::map<std::string,std::unique_ptr<BootCampBuildingExpirationType>> buildingTypes;
     std::function<const void*(int)> externalResident;
     std::function<int(const void*)> externalResidentId;
@@ -499,6 +503,8 @@ struct BootCampMissionWorld::Impl {
             }
             h.indexAlliance={id,id,allies};threatHouses.try_emplace(id);
         }
+        for(const auto& [id,h]:discovery.houses)houseBacking.push_back(&h);
+        houseSlots=houseBacking;houseCount=std::int32_t(houseBacking.size());
         // Supplied map-to-House bookkeeping startup, not original constructors.
         // Seed the same owners used by discovery, Team and future transfer.
         std::map<std::string,int> infantryIndexes;int infantryCapacity=0;
@@ -801,6 +807,15 @@ struct BootCampMissionWorld::Impl {
         out.countryCount=countryCount;out.countryCapacity=countryCapacity;
         out.countryAllocated=countryAllocated;out.countryIncrement=countryIncrement;
         for(std::size_t i=0;i<countryBacking.size();++i)out.countryBacking[i]=pointer(countryBacking[i]);
+        if(houseSlots.data()!=houseBacking.data()||houseSlots.size()!=houseBacking.size())
+            throw std::invalid_argument("Foreign Boot Camp House registry backing");
+        out.houseBacking.clear();out.houseBacking.reserve(houseBacking.size());
+        for(auto p:houseBacking){
+            if(p){bool known=false;for(const auto& [id,h]:discovery.houses)if(p==&h){known=true;break;}
+                if(!known)throw std::invalid_argument("Foreign Boot Camp House registry identity");}
+            out.houseBacking.push_back(pointer(p));
+        }
+        out.houseSlots=out.houseBacking;out.houseCount=houseCount;
         for(const auto& [id,h]:discovery.houses){
             auto& copied=out.discovery.houses.at(id);copied=h;copied.countryType34=pointer(h.countryType34);
         }
@@ -1149,6 +1164,16 @@ BootCampMissionWorld::StructureExpirationInspection BootCampMissionWorld::inspec
 const BootCampBuildingExpirationState& BootCampMissionWorld::structureExpirationState(int key)const{return impl_->structures.at(key)->expiration.state;}
 const BootCampMissionWorld::StructureResidentState& BootCampMissionWorld::structureResidentState(int actorKey)const{
     return impl_->structures.at(actorKey)->resident;
+}
+void BootCampMissionWorld::changeCellThreat(HouseThreatCell cell,std::int32_t owner,std::int32_t delta,std::span<const std::int32_t,18> tables){
+    CellThreatWorld world{impl_->discovery.mode,impl_->houseCount,impl_->houseSlots,tables.first<9>(),tables.last<9>(),{}, {}};
+    world.house=[this](const void* p)->HouseThreatHouse{
+        for(auto& [id,h]:impl_->discovery.houses)if(p==&h){auto& state=impl_->threatHouses.at(id);
+            return {p,h.indexAlliance.countryIndex,h.field13d,h.human134,h.control135,h.indexAlliance.allianceMask,
+                state.enemy54F0,state.count5504,state.slots,state.grid};}
+        throw std::invalid_argument("Foreign Boot Camp Cell threat House");
+    };
+    ra2::changeCellThreat(cell,owner,delta,world);
 }
 BootCampMissionWorld::HouseThreatState& BootCampMissionWorld::houseThreat(int id){return impl_->threatHouses.at(id);}
 const BootCampMissionWorld::HouseThreatState& BootCampMissionWorld::houseThreat(int id)const{return impl_->threatHouses.at(id);}

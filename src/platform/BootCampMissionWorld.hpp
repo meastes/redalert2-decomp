@@ -8,6 +8,7 @@
 #include "sim/UnitDiscovery.hpp"
 #include "sim/BuildingCoordinates.hpp"
 #include "sim/HouseThreat.hpp"
+#include "sim/CellThreatChange.hpp"
 #include "platform/BootCampBuildingExpiration.hpp"
 #include "platform/BootCampSightState.hpp"
 #include "render/BuildingRenderBounds.hpp"
@@ -237,6 +238,8 @@ public:
         HouseThreatState(const HouseThreatState&)=delete;
         HouseThreatState& operator=(const HouseThreatState&)=delete;
     };
+    // Explicit unscheduled476B20 composition; stencil lifetime is one call.
+    void changeCellThreat(HouseThreatCell,std::int32_t owner,std::int32_t delta,std::span<const std::int32_t,18>);
     HouseThreatState& houseThreat(int);
     const HouseThreatState& houseThreat(int)const;
     const std::map<int,UnitDiscoveryHouse>& houses()const;

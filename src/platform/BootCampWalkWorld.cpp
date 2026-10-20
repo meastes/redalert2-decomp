@@ -438,14 +438,15 @@ std::uint32_t BootCampWalkWorld::infantryCost(const void* type,const void* house
     };
     return technoTypeCost(type,house,s);
 }
-bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView mapNotification){
+bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView mapNotification,std::span<const std::int32_t,18> tables){
     // This method is private and used only on a discarded diagnostic clone.
     // Never call from Team command20, step or SDL before entered children join.
     auto& a=actors_.at(id);auto& old=missionWorld_->house(a.object.mission.owner);
     auto& next=missionWorld_->house(nextHouse);const void* local=&missionWorld_->house(missionWorld_->currentHouse());
     TechnoHouseTransferActor actor{&a,a.flag76,a.object.flags14,a.ground.position,a.threat400,a.object.mission.field372,
         [&]()->const void*{return &missionWorld_->house(a.object.mission.owner);},
-        [&](const void* p){if(p!=&next)throw std::invalid_argument("Foreign transfer House");a.object.mission.owner=nextHouse;}};
+        [&](const void* p){if(p!=&next)throw std::invalid_argument("Foreign transfer House");
+            throw std::invalid_argument("House transfer Walk House bindings remain unjoined");}};
     TechnoHouseTransferServices services{local};
     services.clear370=[&](const void* p){
         if(p)throw std::invalid_argument("Transfer clear target must be null");
@@ -517,9 +518,20 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
     services.country38=[&]{return missionWorld_->house(a.object.mission.owner).indexAlliance.countryIndex;};
     services.draw11C=[&](std::int32_t mode){walking_->mark(id,mode);};
     services.clearReferences6D7C80=[&]{clearReferencesOwned(&a);};
-    services.coordinate548000=[](Coord)->const void*{throw std::invalid_argument("House transfer map/threat effects remain unjoined");};
-    // Later effects remain unbound. Mark3 now composes actual tagged discovery
-    // before the explicit map/threat boundary. No partial clone is adopted.
+    services.coordinate548000=[&](Coord point)->const void*{
+        MapFloorHeightWorld world{map_->table,&map_->fallback.input,{}};
+        return &mapCoordinateCell(point,world,int(map_->table.size()));
+    };
+    services.threat476B20=[&](const void* p,std::int32_t owner,std::uint32_t delta){
+        // Resolve only actual map Cell identities, including the shared fallback.
+        const MapCellInput* cell=nullptr;
+        if(p==&map_->fallback.input)cell=&map_->fallback.input;
+        for(const auto& item:map_->cells)if(p==&item.attributes.input){cell=&item.attributes.input;break;}
+        if(!cell)throw std::invalid_argument("Foreign transfer Cell threat identity");
+        missionWorld_->changeCellThreat({cell->position.x,cell->position.y},owner,std::bit_cast<std::int32_t>(delta),tables);
+    };
+    // Ownership refuses before mutation until Walk House fields are rebindable.
+    // Later registration/sight/wrapper effects remain unbound; no clone adoption.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

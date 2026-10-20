@@ -70,6 +70,21 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/CELL_THREAT_CHANGE_1006.md`.1,204 original comparisons verify complete
+476B20/4E5DC0/4E5500/4F52F0 with existing54E370. Preserve saved Cell projection,
+live forward House count/backing, index/control/alliance order, wrapped INT_MIN,
+masked arithmetic shifts and arithmetic-before-clamp stores. Actual discarded
+transfer now borrows map/Cell/House/grid owners, resets400 and refuses before
+owner1B4: Walk index/speed/human/control refs still borrow startup House. Persistent
+House registry slots/count clone-remap; startup/order/stencil remain supplied.
+Native alias-stencil ownership checks are separate from original stock/alias
+kernel proof and earlier616 supplied-child transfer answers. Next rebind Walk/
+membership House fields and audit selection/palette before ownership, then later
+threat/registration/sight/wrapper children and Script20 lookup. No live scheduling,
+workers, Windows actions or runtime executable-read expansion.
+This supersedes the older map/threat refusal below.
+
+
 Read `docs/TAGGED_INFANTRY_DISCOVERY_1006.md`.398 original two-call E1 sequences
 compose complete6C2440 with actual Tag/Trigger/event7 mismatch, Mission/House
 children and selected stores. Membership now borrows actual GI objectTag34 and

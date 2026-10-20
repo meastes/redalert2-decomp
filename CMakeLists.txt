@@ -1513,3 +1513,7 @@ add_test(NAME techno-reference-cleanup-domain COMMAND techno-reference-cleanup-v
 add_executable(tagged-infantry-discovery-vectors tests/tagged_infantry_discovery_vectors.cpp)
 target_link_libraries(tagged-infantry-discovery-vectors PRIVATE ra2_sim)
 add_test(NAME tagged-infantry-discovery-domain COMMAND tagged-infantry-discovery-vectors --guards)
+
+add_executable(cell-threat-change-vectors tests/cell_threat_change_vectors.cpp)
+target_include_directories(cell-threat-change-vectors PRIVATE src)
+add_test(NAME cell-threat-change-domain COMMAND cell-threat-change-vectors --guards)
