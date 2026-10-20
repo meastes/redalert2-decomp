@@ -21,8 +21,10 @@ struct TeamConstructionRecord {
     TeamConstructionHouse* house2C=nullptr;
     std::uint32_t value30=0;
     const void* cell34=nullptr;
-    std::uint32_t value38=0,value3C=0,value40=0,argument44=0,value48=0,value4C=0;
-    std::uint32_t timer50=0,value54=0,timer58=0,value60=0,timer64=0,value6C=0;
+    const void* value38=nullptr;
+    std::uint32_t value3C=0,value40=0,argument44=0,value48=0,value4C=0;
+    const void* value54=nullptr;
+    std::uint32_t timer50=0,timer58=0,value60=0,timer64=0,value6C=0;
     const void* tag70=nullptr;
     std::array<std::uint8_t,16> flags74{};
     std::array<std::uint32_t,6> values84{};

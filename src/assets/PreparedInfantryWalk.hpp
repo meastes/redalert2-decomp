@@ -80,6 +80,22 @@ class PreparedInfantryWalk {
             {globals_.references,a.references}};
     }
 public:
+    int admission(int id,const void* c,int d,int l,int previous,int consult){
+        auto& b=actors_.at(id);auto& a=b.unit;
+        InfantryAdmissionServices s{[this](int c)->const int&{return membership_.attributes(c).overlay;},{},speeds_};
+        s.permission=[this](int cell,std::uint8_t elevation){
+            return nearbyCellPermitted(membership_.attributes(cell).input,elevation,map_.resident.permission);
+        };
+        s.permissionOverride=[&a,&b,id](int mover){
+            if(mover!=id)throw std::invalid_argument("Foreign Infantry permission actor");
+            FootPermissionOverrideServices override;
+            override.typeTrainAa0=[&b]{return b.type.trainAa0;};
+            override.mission=[&a]{return unitDiscoveryMission(a.object.mission);};
+            return footPermissionOverride({a.flag32d,a.flag32c,a.team4c4},override);
+        };
+        return ordinaryInfantryAdmission(id,membership_.cellId(c),d,l,previous,consult,admission_,
+            {a.flag32d,a.special370,b.type.speedType5a4,globals_.loading},s);
+    }
     InfantryWalkStore store;
     std::function<void(int,int)> arrivalNotification;
     std::function<void(int,int,int,int)> animation;
@@ -206,19 +222,7 @@ public:
             [this](const Coord& p){return membership_.walkMap().coordinate(p);},
             [this,id,&a,&b](WalkMovementCellView c,int d,int l,int zero,int one){
                 if(zero||one!=1)throw std::invalid_argument("Infantry admission argument association");
-                InfantryAdmissionServices s{[this](int c)->const int&{return membership_.attributes(c).overlay;},{},speeds_};
-                s.permission=[this](int cell,std::uint8_t elevation){
-                    return nearbyCellPermitted(membership_.attributes(cell).input,elevation,map_.resident.permission);
-                };
-                s.permissionOverride=[&a,&b,id](int mover){
-                    if(mover!=id)throw std::invalid_argument("Foreign Infantry permission actor");
-                    FootPermissionOverrideServices override;
-                    override.typeTrainAa0=[&b]{return b.type.trainAa0;};
-                    override.mission=[&a]{return unitDiscoveryMission(a.object.mission);};
-                    return footPermissionOverride({a.flag32d,a.flag32c,a.team4c4},override);
-                };
-                return ordinaryInfantryAdmission(id,membership_.cellId(c),d,l,-1,one,admission_,
-                    {a.flag32d,a.special370,b.type.speedType5a4,globals_.loading},s);
+                return admission(id,c.identity,d,l,-1,one);
             },&refill};
         WalkMovementServices movement;movement.trace=movementTrace(id);
         movement.speed=[this,&a,&b]{

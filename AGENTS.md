@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_MEMBERSHIP_1006.md`. Complete AddMember6B8CC0/group/Tag and
+  normal-script6B9610 anchoring now compose explicitly on actual existing GI/Team
+  owners.237 original sequences verify parent/children with supplied admission,
+  unlink and virtual/map services; Script10 and nonempty distance targets refuse.
+  Preserve prepend order, first-only leader, wrapped counts/threat, group-2,
+  live Tag/Type rereads,38-before34 clears and permission-nonzero anchor override.
+  Clones keep actor nodes stable and rebind member/Tag/Team/Cell identities;
+  populated Team Tag cleanup retains members. No runtime recruitment/sight/
+  objective schedule. Next verify caller6B91C0 and Team-AI scheduling before
+  automatic AddMember, then script/owner transfer. No workers/runtime-read expansion.
+
 - Read `docs/TEAM_ADMISSION_1006.md`. Complete6B8DC0 now runs through an
   explicit read-only seam on actual GI/House/Team fields.330 original roots
   retain raw-byte gates, independent mission queries, signed priority/counts,

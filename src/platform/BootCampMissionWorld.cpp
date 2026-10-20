@@ -10,6 +10,7 @@
 #include "sim/TeamCreation.hpp"
 #include "sim/TeamConstruction.hpp"
 #include "sim/TeamAdmission.hpp"
+#include "sim/TeamMembership.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
@@ -525,7 +526,7 @@ struct BootCampMissionWorld::Impl {
         }
         teamRecipient.identity=&createdTeam;
         teamRecipient.expired=[this](MissionTagState& subject,std::uint32_t removed){
-            expireConstructedTeamTag(createdTeam,&subject,removed);
+            expireMemberTeamTag(createdTeam,&subject,removed,{});
         };
         recipients=std::make_unique<MissionExpirationVector<MissionTagExpirationRecipient*>>(MissionExpirationVector<MissionTagExpirationRecipient*>{recipientCount,recipientSlots,&recipientIdentity});
         points=std::make_unique<MissionExpirationVector<std::uint32_t>>(MissionExpirationVector<std::uint32_t>{pointCount,pointSlots,&pointIdentity});
@@ -651,7 +652,7 @@ struct BootCampMissionWorld::Impl {
         constructTeam(createdTeam,&teamType,&teamHouse,0,services);teamConstructed=true;
     }
 
-    void copyWarmTo(Impl& out) const {
+    void copyWarmTo(Impl& out,const std::function<const void*(const void*)>& externalRemap) const {
         if(activeObject||tag.executing||discovery.tagEvent)
             throw std::invalid_argument("Cannot clone an in-progress Boot Camp mission dispatch");
         // Never copy a reference view or std::function. The fresh constructor
@@ -664,7 +665,10 @@ struct BootCampMissionWorld::Impl {
         const auto pointer=[&]<class T>(T* from)->T*{
             if(!from)return nullptr;
             const auto found=identities.find(from);
-            if(found==identities.end())throw std::invalid_argument("Foreign Boot Camp mission clone pointer");
+            if(found==identities.end()){
+                if(externalRemap)if(const auto* mapped=externalRemap(from))return static_cast<T*>(const_cast<void*>(mapped));
+                throw std::invalid_argument("Foreign Boot Camp mission clone pointer");
+            }
             return static_cast<T*>(found->second);
         };
         const auto bindTrigger=[&](const TriggerOwner& a,TriggerOwner& b){
@@ -796,6 +800,7 @@ struct BootCampMissionWorld::Impl {
         out.createdTeam.type24=pointer(createdTeam.type24);out.createdTeam.house2C=pointer(createdTeam.house2C);
         out.createdTeam.tag70=pointer(createdTeam.tag70);out.createdTeam.script28=pointer(createdTeam.script28);
         out.createdTeam.cell34=pointer(createdTeam.cell34);
+        out.createdTeam.value38=pointer(createdTeam.value38);out.createdTeam.value54=pointer(createdTeam.value54);
         out.teamRegistryCount=teamRegistryCount;
         for(std::size_t r=0;r<teamRegistryBacking.size();++r)
             for(std::size_t i=0;i<teamRegistryBacking[r].size();++i)out.teamRegistryBacking[r][i]=pointer(teamRegistryBacking[r][i]);
@@ -851,9 +856,9 @@ struct BootCampMissionWorld::Impl {
 };
 
 BootCampMissionWorld::BootCampMissionWorld(const MissionDefinition& mission,const Ini& source,const Ini& rules,const std::int32_t& frame,std::shared_ptr<const PreparedStringLookup> strings,const MessageColorTable& colors,std::unique_ptr<OwnedMessagePresentation> messages):impl_(std::make_unique<Impl>(mission,source,rules,frame,std::move(strings),colors,std::move(messages))){}
-std::unique_ptr<BootCampMissionWorld> BootCampMissionWorld::clone(const std::int32_t& frame)const{
+std::unique_ptr<BootCampMissionWorld> BootCampMissionWorld::clone(const std::int32_t& frame,std::function<const void*(const void*)> externalRemap)const{
     auto result=std::make_unique<BootCampMissionWorld>(impl_->mission,impl_->source,impl_->rules,frame,impl_->strings,impl_->colors,impl_->messages->clone());
-    impl_->copyWarmTo(*result->impl_);
+    impl_->copyWarmTo(*result->impl_,externalRemap);
     return result;
 }
 BootCampMissionWorld::~BootCampMissionWorld()=default;
@@ -1121,6 +1126,25 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
     };
     return canAdmitTeamFoot(team,foot,slot,bound);
 }
+const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
+MissionTagState* BootCampMissionWorld::objectiveTeamTag()const{return &impl_->teamTag->view;}
+std::array<const void*,3> BootCampMissionWorld::objectiveTeamLinks()const{
+    return {impl_->createdTeam.value54,impl_->createdTeam.cell34,impl_->createdTeam.value38};
+}
+bool BootCampMissionWorld::addObjectiveTeamMember(TeamMemberFoot foot,const TeamMembershipServices& input,const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor){
+    auto& w=*impl_;if(!w.teamConstructed||!w.teamTagConstructed)throw std::invalid_argument("Actual Team children required for membership");
+    const auto group=w.source.integer("0B197B7C","Group",-1);
+    const auto taskGroup=w.source.integer(w.source.get("0B197B7C","TaskForce"),"Group",-1);
+    const std::uint8_t b3=0,ed=0,a7=0; // Supplied original-Type startup associations.
+    TeamMembershipType type{group,&taskGroup,b3,ed,a7};auto services=input;
+    services.type24=[&]()->auto&{if(w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Foreign live Team Type");return type;};
+    services.setTag5D4430=[&](TeamMemberFoot& member,const void* tag){
+        if(tag!=&w.teamTag->view)throw std::invalid_argument("Unbound Team Tag owner");
+        (void)setMissionObjectTag({member.tag34,member.identity},&w.teamTag->view);
+    };
+    services.anchor6B9610=[&]{if(!anchor)throw std::invalid_argument("Actual Team anchor unbound");anchor(w.createdTeam,type);};
+    return addTeamMember(w.createdTeam,&foot,services);
+}
 BootCampMissionWorld::State BootCampMissionWorld::state()const{
     State out;out.tagInstances=impl_->tag.instances;out.deferred=impl_->deferredCount;out.triggerDestroyed=impl_->trigger->destroyed;
     out.tagFreed=impl_->tagFreed;out.triggerFreed=impl_->triggerFreed;
@@ -1146,6 +1170,8 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.triggerControlCount=impl_->controlRegistry->count;
     if(impl_->teamTriggerConstructed)for(std::int32_t i=0;i<impl_->controlRegistry->count;++i)
         if(&missionTriggerControlSlot(*impl_->controlRegistry,i)==impl_->teamTriggerControl.get())out.teamTriggerControlBound=true;
+    out.teamMemberCount=impl_->createdTeam.value48;out.teamThreat=impl_->createdTeam.value4C;
+    out.teamTaskCounts=impl_->createdTeam.values84;out.teamTagInstances=impl_->teamTag->instances;
     out.teamConstructed=impl_->teamConstructed;out.teamTypeCount=impl_->teamTypeCount;
     out.teamTagChildRequests=impl_->teamTagChildRequests;out.teamScriptChildRequests=impl_->teamScriptChildRequests;
     out.teamRegistryCounts={impl_->teamRegistryCount[0],impl_->recipientCount,impl_->teamRegistryCount[1],impl_->teamRegistryCount[2]};

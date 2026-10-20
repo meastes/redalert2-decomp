@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Team membership](TEAM_MEMBERSHIP_1006.md) now adds the actual preplaced GIs to
+an explicitly invoked first-objective Team through complete AddMember6B8CC0,
+group/Tag children and the normal-script anchor path.237 original sequences
+compare ordered writes/requests/final state with supplied admission/unlink and
+virtual/map services. Actual native composition uses the existing admission,
+Infantry permission and map owners. Clone/source-destruction and populated Tag
+cleanup are covered; startup/Type adapters remain supplied. This is unscheduled
+membership, not recovered candidate selection, owner transfer or SDL objectives.
+Next verify recruiting caller6B91C0 and Team-AI scheduling, then script/transfer.
+No hardcoded spawns or new runtime executable reads. Exact scopes/costs: note.
+
 [Team admission](TEAM_ADMISSION_1006.md) now recovers complete6B8DC0 and binds
 an explicit read-only check to actual GI/House/constructed-Team owners.330 original
 roots retain ordered live children/output stores and signed count/priority rules;
