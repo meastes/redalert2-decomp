@@ -32,6 +32,11 @@ near regroup through friendly Infantry resident admission. See
 [INFANTRY_RESIDENT_ADMISSION_1006.md](INFANTRY_RESIDENT_ADMISSION_1006.md).
 Active Script advancement/command50/20 effects still precede scheduling it.
 
+The sixth explicit Team tick now executes original Script50/70 through Script
+advancement, member1B0 clear and raw memberD8 stores. Command20/13 remains guarded
+before mutation; its House/member effects precede scheduling. See
+[TEAM_SCRIPT_1006.md](TEAM_SCRIPT_1006.md).
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to

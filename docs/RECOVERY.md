@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Team Script50](TEAM_SCRIPT_1006.md) now executes the first actual50/70 entry
+on the existing four tutorial GIs at the sixth explicit AI tick.585 original
+complete-to-return active6B7AD0 sequences verify Script advancement, member1B0
+clear, null Team target stores, raw memberD8 writes and complete80. Anchor remains
+supplied in that parent proof; native integration reuses the actual prior owner
+kernels. Startup/Type/invocation remain supplied. Seventh-tick command20 still
+refuses before mutation; recover its actual lookup and House/member effects next.
+No live AI/arrival/sight/objective scheduling or runtime executable-read expansion.
+
+
 [Friendly Infantry admission](INFANTRY_RESIDENT_ADMISSION_1006.md) now closes
 actual activation's other-GI anchor blocker.518 complete original503190 calls
 verify ordinary friendly E1 lists, mission/kind/House/Walk queries, stationary

@@ -15,6 +15,7 @@
 #include "sim/TeamReadiness.hpp"
 #include "sim/TeamRecruitmentSchedule.hpp"
 #include "sim/TeamCohesion.hpp"
+#include "sim/TeamScript.hpp"
 #include "sim/MissionScriptState.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
@@ -1154,7 +1155,8 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor,
         const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member,
         const std::function<const void*(const void*)>& next,const std::function<void(const void*,std::uint8_t)>& leader,
-        const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion){
+        const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion,
+        const std::function<void(const void*)>& clearField1B0,const std::function<void(const void*,std::uint32_t)>& fieldD8){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
         throw std::invalid_argument("Actual Team AI owner required");
@@ -1164,13 +1166,29 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         entries.push_back({integer(text.substr(0,comma)),nullptr});
     }
     const auto count=std::int32_t(entries.size());TeamAdmissionTaskForce task{count,entries};
-    // Active Script dispatch remains refused before writes. Pending full
-    // initial Teams now enter the separately verified activation/regroup path.
+    // Preflight the entered supported state before writes. Script50 and
+    // pending-full activation execute through their separately verified paths.
     const auto& t=w.createdTeam;
-    if(t.flags74[11]||t.flags74[5]||t.flags74[3]||t.value3C||t.value40)
+    if((!t.flags74[11]&&(t.flags74[5]||t.flags74[3]))||t.value3C||t.value40)
         throw std::invalid_argument("Actual Team AI activation/target path unjoined");
     const auto group=w.source.integer("0B197B7C","Group",-1),taskGroup=w.source.integer(taskId,"Group",-1);
     const std::uint8_t zero=0;TeamMembershipType type{group,&taskGroup,zero,zero,zero};
+    if(t.flags74[11]){
+        // Read-only supported-domain preflight; execution below uses the actual
+        // original Script children in order. No speculative original stores.
+        const auto candidate=t.flags74[12]?nextObjectiveTeamScriptAction():objectiveTeamScriptAction();
+        if(candidate.action!=50||t.flags74[14]||t.flags74[6]||t.flags74[7]||!t.value54)
+            throw std::invalid_argument("Actual active Team Script path unjoined");
+        TeamScriptServices script{std::size_t(t.value48),zero,zero}; // Supplied TypeAB/EC startup.
+        script.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};
+        script.anchor6B9610=[&]{if(!anchor)throw std::invalid_argument("Actual Script anchor unbound");anchor(w.createdTeam,type);};
+        script.member1C0=member;script.next4C8=next;
+        script.advance668920=[&]{(void)advanceObjectiveTeamScript();};
+        script.hasCurrent668940=[&]{return objectiveTeamScriptHasCurrent();};
+        script.current668870=[&]{return objectiveTeamScriptAction();};
+        script.clear6D6E50=clearField1B0;script.valueD8=fieldD8;
+        tickTeamScript50(w.createdTeam,script);return;
+    }
     if(t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)){
         if(t.flags74[14]||!t.flags74[6])throw std::invalid_argument("Actual activation timer/unchanged7A path unjoined");
         TeamActivationServices activation{std::size_t(t.value48)};
