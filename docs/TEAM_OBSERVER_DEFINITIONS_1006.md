@@ -130,7 +130,9 @@ validation-a1/. Receipt:private/team-observer-definitions-receipt-a1.json.
 
 ## Next binding requirements
 
-Actual INI enumeration order must be recovered before scenario binding: the
+[Original count/key/index/cache lookup](INI_ENUMERATION_1006.md) now has818
+sequences and separate native linked-order observer composition. Its decoded
+text/index/list producer remains open before scenario binding: the
 current native `Ini::section()` is a sorted std::map and is not evidence of the
 original index order. Inspect complete50CB00/50CE00 and their actual INI index/
 cache children, reusing existing CRC493FC0 where appropriate. The retained

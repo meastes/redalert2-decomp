@@ -1,5 +1,17 @@
 # Team exhaustion destructor — supplied base
 
+[Original INI enumeration](INI_ENUMERATION_1006.md) now has818 sequences for
+complete50CB00/50CE00/511260/511280/511090 with actual zero-state CRC493FC0/
+494190. Count/cache/index fields and linked key nodes remain shared; sorting
+CRCs does not sort linked entry names. Preserve signed comparisons, raw sorted
+byte, repeated late lookups, borrowed fallback and wrapped negative-index walks.
+CRT qsort/text/index/list construction and startup remain supplied/unjoined.
+Separate native composition feeds linked zeta/alpha order into observer loading.
+Next actual INI text/index/list producers before persistent scenario/Rules/FP
+binding, lifetime children and exhausted teardown. No live objectives/workers/
+runtime executable-read growth is enabled.
+
+
 [Observer definition enumeration](TEAM_OBSERVER_DEFINITIONS_1006.md) now has390
 original sequences for complete41D540 with actual locale-zero comparison.
 Separate native composition joins existing constructors/parser on shared records.
