@@ -6,6 +6,7 @@
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
 #include "render/AlphaAnimationLifecycle.hpp"
+#include "render/ObjectAlphaPlacement.hpp"
 #include "render/MessageFrame.hpp"
 #include "render/GiSpriteDirection.hpp"
 #include "render/PreparedRadarAssets.hpp"
@@ -2611,8 +2612,8 @@ int main(int argc,char** argv){try{
                 });
             };
             // Nonempty diagnostic AlphaImage association on the actual structure
-            // identity and retained Renderer alpha plane. Original construction,
-            // Type+AC loading, bounds/startup and mask association remain supplied.
+            // identity and retained Renderer alpha plane. Type+AC asset loading,
+            // object startup and mask association remain supplied.
             Bytes animationImage(32+60*30,63);std::fill_n(animationImage.begin(),32,0);
             animationImage[2]=60;animationImage[4]=30;animationImage[6]=1;animationImage[12]=60;animationImage[14]=30;animationImage[28]=32;
             std::array<std::uint8_t,1800> animationMask{};
@@ -2633,10 +2634,25 @@ int main(int argc,char** argv){try{
                 require(associated==warm->missionWorld().structureResident(1019675).identity,"Animation must retain actual associated structure identity");
                 ++imageQueries;return std::span<const std::uint8_t>(animationImage);};
             lifecycle.typeImage84=animationServices.typeImage84;
-            auto* constructed=frame.constructAlphaAnimation(animationRecord,warm->missionWorld().structureResident(1019675).identity,17,-23,false,lifecycle);
+            const auto associatedResident=warm->missionWorld().structureResident(1019675);
+            std::int32_t alphaLoading=1;int allocations=0;AlphaAnimationRecord* constructed=nullptr;
+            ObjectAlphaPlacementServices placement{alphaLoading};
+            placement.coordinates48=[&](const void* identity){require(identity==associatedResident.identity,"Alpha producer must borrow actual structure coordinates");return associatedResident.position88;};
+            placement.project6a29d0=[&](Coord p){return frame.projectFrameCoordinates(p);};
+            placement.tacticalOrigin=[&]{const auto v=frame.cellRedrawView();return PixelPoint{v.originB0,v.originB4};};
+            placement.image84=animationServices.typeImage84;
+            placement.allocate=[&](std::uint32_t size){require(size==64,"Alpha producer allocation size differs");++allocations;return &animationRecord;};
+            placement.construct=[&](auto& record,const void* identity,int x,int y){constructed=frame.constructAlphaAnimation(record,identity,x,y,false,lifecycle);};
+            placement.register6a3020=[&](auto,auto){throw std::runtime_error("Loading alpha placement must not enqueue a redraw");};
+            placeObjectAlpha(associatedResident.identity,placement);
+            const auto projectedAlpha=frame.projectFrameCoordinates(associatedResident.position88);
+            const auto alphaOrigin=placement.tacticalOrigin();
+            require(allocations==1&&animationRecord.bounds28.x==fillSub(fillAdd(projectedAlpha.x,alphaOrigin.x),30)&&
+                animationRecord.bounds28.y==fillSub(fillAdd(projectedAlpha.y,alphaOrigin.y),15),
+                "Alpha producer must center the original whole canvas on the actual shared coordinate/projection owners");
             require(constructed==&animationRecord&&animationCount==1&&genericCount==1&&animationSlots[0]==constructed&&genericSlots[0]==constructed&&
-                animationRecord.bounds28.width==60&&animationRecord.bounds28.height==30&&animationRecord.flags14==248&&imageQueries==1,
-                "Recovered constructor must initialize the cached image/canvas and register one shared record before lazy table startup");
+                animationRecord.bounds28.width==60&&animationRecord.bounds28.height==30&&animationRecord.flags14==248&&imageQueries==2,
+                "Recovered placement/constructor must retain independent image queries and register one shared record before lazy table startup");
             const auto anchorAnimation=[&](PixelPoint p){const auto v=frame.cellRedrawView();
                 animationRecord.bounds28={v.originB0+p.x-v.viewportX,v.originB4+p.y-v.viewportY,60,30};};
             const auto animationTrace=[&](auto at,auto n,auto){require(n==2&&std::uint64_t(at)+n<=frame.frameAlphaPlane().size()*2,"Animation must use retained alpha words");++animationPixels;};
@@ -2663,7 +2679,7 @@ int main(int argc,char** argv){try{
                 [&](auto,auto,auto){++fogPixels;});
             require(fogPixels>0&&fogWorld->visibilityWorld().state().maskCalls==fogState.maskCalls+2&&snapshot(*warm)==warmBeforeFog,
                 "Explicit fog-enabled clone must use its own Cell masks and shared alpha effect without mutating its source owner");
-            require(animationPixels>0&&imageQueries==1,"Actual queued point animation must draw its constructed cached registry without another Type query");
+            require(animationPixels>0&&imageQueries==2,"Actual queued point animation must draw its constructed cached registry without another Type query");
             // Rectangle pass independently resolves the supplied Type child and
             // deliberately draws an expired record; point pass did not expire it.
             animationRecord.image38={};animationRecord.expired3c=128;anchorAnimation({2,3});
@@ -2681,7 +2697,7 @@ int main(int argc,char** argv){try{
                 },alphaTrace);
             require(!terrainRequests&&!animationRequests&&rectangleRequests==flagged+1&&alphaStores>0,
                 "Full terrain redraw must still refresh flagged dirty regions after its viewport request");
-            require(animationPixels>previousAnimationPixels&&imageQueries==2&&!animationRecord.image38.empty(),
+            require(animationPixels>previousAnimationPixels&&imageQueries==3&&!animationRecord.image38.empty(),
                 "Actual full/dirty rectangle animation must lazily cache once and draw expired records on retained alpha");
             require(rectanglePixels>0&&rectangleAnimationRequests==rectangleRequests&&
                 warm->visibilityWorld().state().maskCalls>beforeRectangleMasks,
