@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Team observer construction](TEAM_OBSERVER_CONSTRUCTION_1006.md) now shares
+complete41C5C0/410580/existing40FF10, primary-Type setter and registry initializer
+with473 original sequences. Base registry registration precedes derived fields
+and observer registration; owned doubles/counters feed the existing weight view.
+CRT/resize/atexit and scenario observer/Rules/FP startup remain supplied/unjoined.
+Next actual definition loading/Team Type association before complete teardown,
+exhausted tick8, transferred-GI control and genuine objective scheduling.
+
+
 [Team observer weight callbacks](TEAM_OBSERVER_WEIGHT_1006.md) now express complete
 41DFB0/41E070 with580 original sequences/900 calls in a bounded finite53-bit FP
 profile. Caller rounding is preserved; actual observer/Rules/FP startup remains

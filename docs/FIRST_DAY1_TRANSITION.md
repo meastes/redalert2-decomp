@@ -1,5 +1,14 @@
 # Current target: the first authentic Day 1 transition
 
+[Team observer construction](TEAM_OBSERVER_CONSTRUCTION_1006.md) now shares
+complete41C5C0/410580/existing40FF10, primary-Type setter and registry initializer
+with473 original sequences. Base registry registration precedes derived fields
+and observer registration; owned doubles/counters feed the existing weight view.
+CRT/resize/atexit and scenario observer/Rules/FP startup remain supplied/unjoined.
+Next actual definition loading/Team Type association before complete teardown,
+exhausted tick8, transferred-GI control and genuine objective scheduling.
+
+
 [Actual Foot expiration](TEAM_FOOT_OWNERS_1006.md) now joins Team34 broadcast
 to all eight existing map Foot records through an explicit unscheduled seam.
 Shared GI/House/Walk/Tag/radio/vector owners and clone lifetimes pass native

@@ -1,5 +1,12 @@
 # Team exhaustion destructor — supplied base
 
+[Observer construction](TEAM_OBSERVER_CONSTRUCTION_1006.md) now has473 original
+sequences including actual AbstractType/Abstract parents, primary-Type setter,
+registry initialization and constructed weight callbacks. The parent destruction
+proof still supplies notifications: scenario enumeration/loading/Type association,
+Rules/caller FP state and actual lifetime binding remain open.
+
+
 The [observer arithmetic checkpoint](TEAM_OBSERVER_WEIGHT_1006.md) separately
 verifies complete41DFB0/41E070 in a bounded finite53-bit FP profile. Original
 observer construction/association, Rules and actual caller FP state remain open;

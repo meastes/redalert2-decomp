@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Team observer construction — 2026-10-20
+
+Read [TEAM_OBSERVER_CONSTRUCTION_1006.md](TEAM_OBSERVER_CONSTRUCTION_1006.md).
+Complete41C5C0/410580/existing40FF10, primary-Team setter41DF90 and registry
+initializer4D2D90 now have473 original sequences. Constructed records share their
+weight fields with the existing callback kernel. Preserve baseA40928 registration
+before derived initialization/A3D260 append, split double initialization, late
+name/backing/count reads and low-byte resize truth. CRT/resize/atexit and scenario
+startup remain supplied. No actual observer/Rules/FP association, exhausted tick8,
+Team teardown or live objectives are enabled; no new visible capability is claimed.
+
+Normal/sanitizer each pass5 focused CTests and explicitly replay2,170 sequences,
+all hits/zero misses/current native;25 Python tests pass. Fresh generation.477s,
+focused builds2.721/3.278s; exact scope/commands/hashes/costs are in the note.
+Canonical:private/team-observer-construction-20261020/fresh-a1/expected.json.
+Receipt:private/team-observer-construction-receipt-a1.json. No broad world/SDL
+rerun for this unwired layer; local validation is not independent acceptance.
+Next complete enumeration41D540/per-record41D7E0/actual Team Type lookup and
+persistent observer/Rules/FP binding, then entered Tag/base lifetime children,
+exhaustion and transferred-GI movement before genuine scheduling. These loader
+entries are inspected only; AC0C18/Neuron startup remains open. No workers or
+runtime executable-read growth. Both games/full reconstruction remain incomplete.
+
+
 ## Team observer arithmetic — 2026-10-20
 
 Read [TEAM_OBSERVER_WEIGHT_1006.md](TEAM_OBSERVER_WEIGHT_1006.md). Complete
