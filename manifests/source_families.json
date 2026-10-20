@@ -5,8 +5,8 @@
     "size": 4485392
   },
   "canonical_manifest": "manifests/original_target.json",
-  "canonical_manifest_sha256": "9d8d89599d0145261bda506182b09e07715365d1d2b1be93d470263fb022eddc",
-  "scope": "823 sources changed by bounded already-accepted catch-up; no recovery credit. Current symbol/source/hash truth is canonical manifest.",
+  "canonical_manifest_sha256": "d046b40dd06ae90eaca2c1cf0ddadeb581723f08358251512ba727461a67347b",
+  "scope": "Supported operation families and connected declarations, including historical823-source catch-up and A12storage copies/message helpers. Canonical catalog owns current sources/symbols/hashes; counts are not certified original functions.",
   "families": [
     {
       "id": "guarded-scaled-offset",
@@ -926,9 +926,118 @@
       "unknowns": [
         "Concrete game collection unknown; failed save skips Release; Release result remains signed status"
       ]
+    },
+    {
+      "id": "word-storage-copy",
+      "purpose": "Initialize a word-storage wrapper by copying another",
+      "source_count": 17,
+      "population": "population-29",
+      "representative": {
+        "entry": "0x0046ce20",
+        "function": "CopyWordStorage_0046ce20",
+        "symbol": "?CopyWordStorage_0046ce20@WordStorage_0046d1f0@@QAEPAV1@ABV1@@Z",
+        "source": "src/recovered/word_storage/CopyWordStorage_0046ce20.cpp"
+      },
+      "member_entries": [
+        "0x0046cbf0",
+        "0x0046ce20",
+        "0x004f6f30",
+        "0x004fb410",
+        "0x004fb4a0",
+        "0x004fb530",
+        "0x0050b7d0",
+        "0x0058eed0",
+        "0x005a62d0",
+        "0x00654570",
+        "0x00654600",
+        "0x00654690",
+        "0x00654720",
+        "0x006547b0",
+        "0x00654840",
+        "0x006548d0",
+        "0x006df9e0"
+      ],
+      "shared_header": "src/shared/word_storage_layout.hpp",
+      "paired_initializers": [
+        {
+          "copy": "0x0046ce20",
+          "initializer": "0x0046d1f0",
+          "source": "src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp"
+        },
+        {
+          "copy": "0x004f6f30",
+          "initializer": "0x006c03e0",
+          "source": "src/recovered/word_storage/InitializeWordStorage_006c03e0.cpp"
+        },
+        {
+          "copy": "0x004fb4a0",
+          "initializer": "0x004faa90",
+          "source": "src/recovered/word_storage/InitializeWordStorage_004faa90.cpp"
+        },
+        {
+          "copy": "0x004fb530",
+          "initializer": "0x004fae60",
+          "source": "src/recovered/word_storage/InitializeWordStorage_004fae60.cpp"
+        },
+        {
+          "copy": "0x006547b0",
+          "initializer": "0x0058e170",
+          "source": "src/recovered/word_storage/InitializeWordStorage_0058e170.cpp"
+        },
+        {
+          "copy": "0x00654840",
+          "initializer": "0x00653340",
+          "source": "src/recovered/word_storage/InitializeWordStorage_00653340.cpp"
+        },
+        {
+          "copy": "0x006548d0",
+          "initializer": "0x004fb230",
+          "source": "src/recovered/word_storage/InitializeWordStorage_004fb230.cpp"
+        }
+      ],
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A12.md",
+        "historical/native-reconstruction/docs/TERRAIN_LIFECYCLE_1006.md"
+      ],
+      "key_data": [
+        "Explicit original dispatch identities; common16-byte owned-storage prefix and24-byte view; exact paired base/derived table identities for seven construction/copy interfaces"
+      ],
+      "interactions": "Static base-table slot dispatch reaches eleven actual clear children (nine recovered; two original boundary holds); allocator782017 remains bound external code. Seven copies and existing initializers are methods on shared class declarations.",
+      "unknowns": [
+        "Original concrete game classes and fields0c/10/14 remain qualified; shared offsets alone do not unify the other ten owners; no full class lifetime recovery."
+      ]
+    },
+    {
+      "id": "message-gadget-helpers",
+      "purpose": "Message gadget draw admission and focus",
+      "source_count": 2,
+      "population": "population-30",
+      "representative": {
+        "entry": "0x004cf240",
+        "function": "AdmitDirtyOrForcedDraw_004cf240",
+        "symbol": "?AdmitDirtyOrForcedDraw_004cf240@GadgetState_004cefe0@@QAEHI@Z",
+        "source": "src/recovered/gadgets/AdmitDirtyOrForcedDraw_004cf240.cpp"
+      },
+      "member_entries": [
+        "0x004cf240",
+        "0x004cf630"
+      ],
+      "shared_header": "src/shared/message_gadget_layout.hpp",
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A12.md",
+        "historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md",
+        "historical/native-reconstruction/docs/SHADOW_COLOR_1006.md"
+      ],
+      "key_data": [
+        "Gadget dirty byte1c; original force is32-bit; focus global865ff8; observed0x24-byte gadget and0x4c-byte message-node layout"
+      ],
+      "interactions": "Actual6F1620 calls admission4CF240, focus4CF630 and HSV4FF050. Only admission/focus source bodies accepted; shared construction declarations express inspected ABI, not implemented constructors.",
+      "unknowns": [
+        "Gadget/message initializer source bodies remain mismatched; full class and drawing caller are unrecovered. HSV277-byte source model and unsupported gap remain excluded."
+      ]
     }
   ],
   "accepted_reference_map_edges_into_selected": 0,
-  "caller_limit": "No accepted-source reference map edges currently target these823 entries; original caller/data references remain frozen evidence, not an assertion that original callers do not exist.",
-  "unchanged_sources": 5957
+  "caller_limit": "Canonical source bindings are a partial map. Original frozen caller/data references remain evidence; unlisted callers are not absent from the original program.",
+  "unindexed_sources": 5957
 }

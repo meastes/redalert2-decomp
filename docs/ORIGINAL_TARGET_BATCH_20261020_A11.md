@@ -51,7 +51,7 @@ The source preserves both quirks, the escaping count local, the live item backin
 reload and the queried pointer reload after the import. It adds no cleanup or
 const/restrict assumptions.
 
-New [0046d1f0.cpp](../src/recovered/0046d1f0.cpp) demonstrates the new family minimum:
+New [0046d1f0.cpp](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp) demonstrates the new family minimum:
 multiline code, address/purpose/unknown notes, meaningful `requested_capacity` and
 `supplied_storage` names, explicit wrapping and ownership quirks, and unresolved
 fields named by offsets. It is not represented as an identified original class.

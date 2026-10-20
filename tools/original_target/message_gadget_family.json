@@ -1,0 +1,48 @@
+{
+  "schema": "ra2-readable-message-gadget-plan-v1",
+  "target": {
+    "sha256": "e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f",
+    "size": 4485392
+  },
+  "shared_header": {
+    "path": "src/shared/message_gadget_layout.hpp",
+    "sha256": "a7ef02d19db9a7bb21058ebe6ffd11df53600ffb0b749dfc04dc2cc94ce3bc1b"
+  },
+  "evidence_sha256": {
+    "original_facts": "e658c48719158e827c9ed2687bacd7ec042ea6cd56d7d27a30cbce03d96bed98",
+    "peer_source_review": "bf8a7366e9d918a99e4be6e2ddbb1246274303d6c35228d702cb44783821ddea"
+  },
+  "regions": [
+    {
+      "entry": 5042752,
+      "proposed_source": "src/recovered/gadgets/AdmitDirtyOrForcedDraw_004cf240.cpp",
+      "source_sha256": "3744961b3dab0017c973b50407c90f8794a7bec2b57786f568badedfd5d24397",
+      "symbol_prefix": "?AdmitDirtyOrForcedDraw_004cf240@GadgetState_004cefe0@@",
+      "references": {},
+      "body_bytes": 32,
+      "body_sha256": "9f00b7fe5aa9b6c0b87e3794015d779fcabf3b3e510f3695974d4d47713aedea",
+      "region_bytes": 32,
+      "region_sha256": "9f00b7fe5aa9b6c0b87e3794015d779fcabf3b3e510f3695974d4d47713aedea",
+      "template": "AdmitDirtyOrForcedDraw_004cf240.cpp.in"
+    },
+    {
+      "entry": 5043760,
+      "proposed_source": "src/recovered/messages/IsFocusedMessageNode_004cf630.cpp",
+      "source_sha256": "28e9a083aebae5185fdb86a9f1d994b4056d3f8c0c532099eaac7f43d27ec6e1",
+      "symbol_prefix": "?IsFocusedMessageNode_004cf630@MessageNode_006f15c0@@",
+      "references": {
+        "_focused_message_node_004cf630": 8806392
+      },
+      "body_bytes": 14,
+      "body_sha256": "b73fb0ce2a642090c63e80753937aae01e4c95d8d08e5bfb4802a42d89f606b5",
+      "region_bytes": 16,
+      "region_sha256": "06d09f02456865da5cf2a468c71c2438163e55c34a81af68069f18e899a09eda",
+      "template": "IsFocusedMessageNode_004cf630.cpp.in"
+    }
+  ],
+  "limits": [
+    "Only admission32 and focus14+2NOP have accepted source credit.",
+    "Shared Gadget/MessageNode layout and initialization declarations are observed connections; initializer bodies remain unrecovered in this minimum subset.",
+    "No full class or HSV recovery claim."
+  ]
+}

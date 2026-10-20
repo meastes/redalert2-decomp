@@ -1,8 +1,9 @@
 # Recovered source by supported purpose
 
 This index navigates understood operations without assigning unverified concrete
-game classes. The bounded catch-up changes **823 already-accepted sources**;
-matching coverage is unchanged. All 823 now have descriptive actual filenames
+game classes. The completed catch-up changed **823 already-accepted sources**
+without changing matching coverage. Later A12adds19new regions and connected
+declarations, described below. Those original823have descriptive actual filenames
 with stable address suffixes under `address_offsets/`, `word_sequences/` and
 `persistence/`. This index and the [family map](../manifests/source_families.json)
 supplement the purpose directories in the actual source tree. The [canonical manifest](../manifests/original_target.json)
@@ -77,7 +78,7 @@ enough to name even though the original developer/class names are unknown.
 
 The 17 A11 [word-storage initializers](ORIGINAL_TARGET_BATCH_20261020_A11.md), for
 example `WordStorage_0046d1f0::initialize` in
-[0046d1f0.cpp](../src/recovered/0046d1f0.cpp), are linked here without source changes
+[0046d1f0.cpp](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp), are linked here without source changes
 in this pass. They preserve wrapped allocation sizing, supplied-storage selection,
 ownership-on-null-result and dispatch-store order. Unknown fields at `0x0c`,
 `0x10` and `0x14` remain explicit; no class/API identity is invented.
@@ -92,3 +93,34 @@ The [filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) records byte-identi
 moves and current build verification. The [catch-up record](ACCEPTED_SOURCE_CATCHUP_20261020.md) reports prior source changes,
 regeneration/compile checks and limits. This is a finite navigation/source-quality
 improvement, not a claim that the remaining program or game architecture is understood.
+
+## Connected word-storage construction and copying (A12)
+
+Seventeen new [copy methods](../src/recovered/word_storage/CopyWordStorage_0046ce20.cpp)
+use the [shared16/24-byte layouts and class declarations](../src/shared/word_storage_layout.hpp).
+Seven construction/copy pairs share both original base and derived tables;
+for example, [initialization0046D1F0](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp)
+and copying0046CE20 are now declared on one owner class. The other ten copy
+owners remain separate; equal offsets do not establish original class identity.
+The family map lists all seven pairs and canonical paths.
+
+Copying binds the original static base-table clear slot and allocator, preserves
+self-copy writes before the comparison, signed copy bounds, wrapped allocation
+sizes, live source/backing reads, unknown tail words and final dispatch identity.
+Nine actual clear children already have accepted sources; two A6 boundary
+refusals remain original scaffold. Historical capacity/ownership vocabulary is
+reused at its exact-target scope, without importing native callback APIs or
+claiming the unknown tail meanings. See [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md)
+for exact matching, source connections, costs and gaps as separate results.
+
+## Connected message/gadget helpers (A12)
+
+[Draw admission004CF240](../src/recovered/gadgets/AdmitDirtyOrForcedDraw_004cf240.cpp)
+and [focus004CF630](../src/recovered/messages/IsFocusedMessageNode_004cf630.cpp)
+now use the [same observed gadget/message declarations](../src/shared/message_gadget_layout.hpp).
+The exact-target historical6F1620 caller uses both and HSV4FF050. The declarations
+record the actual base projection and inspected constructor ABI; the constructor
+source bodies remain unmatched, and no complete class/draw/HSV claim follows.
+Admission consumes raw32 force or the dirty byte, clears dirty only on success,
+and returns full32 truth. Focus compares this with the live global owner word.
+See [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) for historical proof reuse and limits.

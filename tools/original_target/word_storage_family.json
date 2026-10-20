@@ -356,5 +356,6 @@
       ]
     }
   ],
-  "role_caveats": "storage/capacity/owns_storage inferred; unknown0c/10/14 remain unknown; allocator/API/class/table bodies unidentified"
+  "role_caveats": "storage/capacity/owns_storage inferred; unknown0c/10/14 remain unknown; allocator/API/class/table bodies unidentified",
+  "shared_template_sha256": "418ec4838f3ad221cea593c7cb14cef71f0f5cc81dc56543e3511d74cc44c28c"
 }

@@ -1,7 +1,7 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A11 advance it; **the full goal is active and incomplete**.
+Batches A1–A12 advance it; **the full goal is active and incomplete**.
 The user resumed recovery after the completed filename correction `f0f7e6f1`.
 The live goal is authoritative; pause statements below describe earlier completed scopes.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
@@ -39,8 +39,8 @@ All other5,957 source files, original evidence and matching coverage are unchang
 The later filename correction fresh build matches all target bytes in281.267s;
 receipt `build/named-paths-fresh/build-receipt.json`, SHA256
 `a00888781d3bf29d62f2b58936a3d8f79219097f0dfeecd03eed231b710723c8`.
-39 focused tool tests and three actual generator checks pass. The goal remains
-paused and unchanged; this pass assigns no further recovery or permanent cleanup.
+39 focused tool tests and three actual generator checks passed. At that checkpoint
+the goal stayed paused; that finite pass assigned no further recovery or cleanup.
 
 ## Ownership and accepted state
 
@@ -50,20 +50,24 @@ source/review in isolated private outputs/frozen inputs; owner also medium.
 Rotate author-independent review through owner/peer. Native work remains at
 `3b46136`; no other chat's goal changed or formal release claimed.
 
-Latest [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md): **6,780 canonical tracked
-source regions /217,362 body bytes /57,623 frozen NOP padding bytes**.17 new
-readable storage initializers add1,581 body bytes;34 existing serializers share
-one documented COM layout and named IID/import bindings (zero new-byte credit).
-Concrete class identities and fields0c/10/14 remain unresolved. Preserve signed
-Release/error cleanup quirks, aliases/live reloads and zero-capacity/ownership
-behavior. Original target, raw-linker differences and phase limits remain as below.
-**3,494,820 logical `.text` bytes remain original scaffold.**
+Latest [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md): **6,799 canonical regions /
+219,720 body bytes /57,761 frozen padding bytes /3,492,324 logical `.text`
+scaffold bytes**. New19regions add2,358body/138padding.17copy methods share observed
+storage layouts; seven initializer/copy pairs now share class declarations and
+explicit original table/clear associations. Seven existing initializer source
+paths/declarations change with zero new credit. Two message helpers use shared
+observed gadget/node declarations; constructor bodies and HSV remain unmatched.
+Concrete game-class identities/uncertain fields remain qualified.
 
-Fresh accepted-only combined build:40 groups, all6,780 sources, complete supplied
-4,485,392 bytes exact at target SHA256. Receipt:
-`build/quality-a11-fresh/build-receipt.json`. Root source and shared header hashes
-are authoritative. Both tracked family generators write candidates only; manual
-comments survived actual root regeneration.32 synthetic tests pass.
+Fresh accepted-only combined build:42groups, all6,799tracked sources, complete
+4,485,392packaged bytes exact at target SHA256 in288.830s. Receipt:
+`build/recovery-a12-fresh/build-receipt.json`, SHA256
+`f00d3ce0441d1557968a59862145193b23ad663525d8bfa7699c553d3bcd5c9b`.
+59focused tests pass. Copy/initializer/message generators preserve canonical
+manual edits; historical proofs and experiments remain unchanged. Current source
+ledger overlays the frozenA10partition, includesA11/A12source, and retains
+unknown/conflict/archive labels with zero new library exceptions. See A12 for
+measured costs, exact independent review and source/build limits.
 
 ## Immutable A10 evidence (preserved)
 
@@ -171,7 +175,7 @@ groups, all 4,485,392 packaged bytes exact at target SHA256, **300.992s**.
 Receipt: `build/migration-final-a10/build-receipt.json`. Source/extent accounting
 unchanged; all 2,968 native moves preserve contents/modes. Tool suite:25 tests.
 
-## Continuation after A11
+## Historical continuation agreement after A11
 
 The bounded readability checkpoint is complete; the sustained goal remains paused
 and no lifecycle change was made. Both existing workers remain medium. Future
@@ -181,7 +185,7 @@ body/padding/scaffold separately from semantic/shared-layout progress. No new
 worker/pilot/native test lane. Follow the existing larger-opportunity evidence
 when recovery is resumed; do not reopen closed A10 misses or the held6f8a80.
 
-## Agreed semantic recovery procedure for a later resume
+## Historical semantic agreement before the current resume
 
 Capture understanding while original instructions, callers, callees and data are
 already under examination. Each family retains supported purpose, meaningful
@@ -280,3 +284,29 @@ Report matching body/padding/scaffold separately from actual reused knowledge,
 shared types/interfaces, connected calls and remaining architecture gaps. An
 exact original connected image alone is not coherent source architecture or a
 mechanical future port. No additional architecture lane, quota or gameplay gate.
+
+## A12 accepted result and next connected work
+
+Both existing lanes completed bounded delivery/review. The full goal remains
+active; no pause/replacement/other-chat lifecycle change. The above pre-integration
+A12 assignments are historical checkpoint records, superseded by this result.
+
+- Storage:17copies accepted and seven initializer/copy declarations joined in
+  code. Nine actual clear children remain separately accepted; two A6original
+  conflicts stay held. Do not rerun their closed matrices. Next connect an
+  evidenced caller/access/lifetime sibling using the exact table/owner map and
+  relevant historical lifecycle proofs; equal field offsets alone are insufficient.
+- Message: admission4CF240/focus4CF630 accepted. Shared classes retain inspected
+  base/construction signatures, but4CEFE0/6F15C0bodies remain unmatched. A next
+  fresh constructor/member-initializer model is grounded in original self return,
+  table stores and direct base call; review emitted constructor ABI, bindings and
+  all code/data before adoption. Existing generic-method/volatile/option tuning
+  is closed.6F1620is the historical actual drawing caller of these helpers and
+  HSV4FF050; its implementation and HSVgap remain open, not new fake services.
+- Owner721CC0first/corrected models and7219C0gap split remain held. Retain all
+  source/compile failures and the uncompiled v5-envelope alternative. No more
+  option matrices merely to finish this checkpoint.
+
+Use current historical-first/connected-source process, productive broad sweeps
+and the same two medium workers with rotating review. Native tests/porting remain
+later; architecture progress and matched body/padding/scaffold stay separate.

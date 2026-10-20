@@ -118,5 +118,47 @@ class ReadableGeneratorTests(unittest.TestCase):
                 path.write_bytes(before)
 
 
+    def enable_shared_variant(self):
+        header='src/shared/word_storage_layout.hpp'
+        path=self.repo/header;path.parent.mkdir(parents=True);path.write_text('// Shared fixture.\n')
+        catalog=json.loads(self.catalog_path.read_bytes())
+        catalog['regions'][0]['shared_declaration_header']=header
+        catalog['headers']=[dict(path=header,sha256=sha(path.read_bytes()))]
+        self.catalog_path.write_text(json.dumps(catalog))
+        shared=self.template.with_name('word_storage_shared.cpp.in')
+        shared.write_text('#include "shared/word_storage_layout.hpp"\n// Shared @ENTRY@ @TARGET_SHA256@\n')
+        self.plan['shared_template_sha256']=sha(shared.read_bytes())
+        self.plan_path.write_text(json.dumps(self.plan))
+        return path,shared
+
+    def test_shared_variant_preserves_original_pin_and_manual_canonical(self):
+        header,shared=self.enable_shared_variant()
+        canonical=self.repo/self.canonical_source;canonical.parent.mkdir(parents=True)
+        canonical.write_text('// Manual shared class context.\n')
+        before=canonical.read_bytes();output=self.repo/'private/shared'
+        receipt=self.generate(output)
+        expected=shared.read_text().replace('@ENTRY@','00401000').replace('@TARGET_SHA256@',self.plan['target']['sha256']).encode()
+        self.assertEqual((output/self.canonical_source).read_bytes(),expected)
+        self.assertEqual(canonical.read_bytes(),before)
+        self.assertEqual((output/'src/shared/word_storage_layout.hpp').read_bytes(),header.read_bytes())
+        self.assertEqual(receipt['candidates'][0]['source_sha256'],sha(expected))
+        self.assertEqual(receipt['observed_canonical_sha256'][self.canonical_source],sha(before))
+
+    def test_shared_variant_cannot_bypass_original_source_hash(self):
+        self.enable_shared_variant()
+        self.plan['regions'][0]['source_sha256']='wrong'
+        self.plan_path.write_text(json.dumps(self.plan))
+        output=self.repo/'private/refused'
+        with self.assertRaisesRegex(ValueError,'frozen readable family'):self.generate(output)
+        self.assertFalse(output.exists())
+
+    def test_shared_variant_or_header_drift_refuses_before_output(self):
+        header,shared=self.enable_shared_variant()
+        for path in [header,shared]:
+            before=path.read_bytes();path.write_bytes(before+b'changed')
+            output=self.repo/'private/refused'
+            with self.assertRaisesRegex(ValueError,'hash drift'):self.generate(output)
+            self.assertFalse(output.exists());path.write_bytes(before)
+
 if __name__ == '__main__':
     unittest.main()

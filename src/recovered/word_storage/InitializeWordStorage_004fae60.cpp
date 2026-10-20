@@ -7,22 +7,7 @@ extern "C" void* __cdecl allocate_storage_004fae60(unsigned int byte_count);
 extern "C" unsigned char base_dispatch_004fae60[];
 extern "C" unsigned char derived_dispatch_004fae60[];
 
-class WordStorage_004fae60 {
-    unsigned char* dispatch_table;
-    unsigned int* storage;
-    unsigned int capacity;
-    unsigned char unknown_0x0c;
-    unsigned char owns_storage;
-    // Bytes 0x0e..0x0f are alignment padding and are not written.
-    unsigned int unknown_0x10;
-    unsigned int unknown_0x14;
-
-public:
-    WordStorage_004fae60* initialize(unsigned int requested_capacity,
-                                unsigned int* supplied_storage);
-};
-
-typedef char WordStorage_004fae60_size_check[(sizeof(WordStorage_004fae60) == 24) ? 1 : -1];
+#include "shared/word_storage_layout.hpp"
 
 WordStorage_004fae60* WordStorage_004fae60::initialize(
     unsigned int requested_capacity,

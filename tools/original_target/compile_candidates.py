@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Compile a frozen new-source population; retain misses and strictly audit matches.
+
+This does not install candidates or alter the canonical catalog. Original bounds,
+padding and references must be reviewed independently before invoking it.
+"""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import struct
+import time
+
+from build import check_toolchain, wine_command, win, write_json
+from canonical import sha, validate_headers, validate_includes
+from coff import Coff
+from verify_manifest import Audit, require, TARGET_SHA256
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
+           ['/O1', '/Ob2', '/G5', '/Gy']]
+
+
+def check_population(audit, population):
+    inventory_path = population['inventory']
+    inventory = {int(r['entry'], 16): r for r in
+                 map(json.loads, audit.read(inventory_path, population['inventory_sha256']).splitlines())}
+    gap_path = audit.path(inventory_path).parent / 'unassigned-executable.jsonl'
+    gaps = {int(r['start'], 16): r for r in
+            map(json.loads, audit.read(gap_path, population['gap_inventory_sha256']).splitlines())}
+    rows = population['candidates']
+    require(rows and len({r['entry'] for r in rows}) == len(rows) and
+            len({r['method'] for r in rows}) == len(rows), 'Empty/duplicate candidate population')
+    cursor = 0
+    for row in sorted(rows, key=lambda r: r['entry']):
+        va = row['entry']; bound = inventory.get(va)
+        require(bound == row['original_inventory_row'] and bound['contiguous'] and
+                len(bound['ranges']) == 1 and bound['entry_references'], 'Unsupported independent bound')
+        span = bound['ranges'][0]
+        require(int(span['start'], 16) == va and
+                int(span['end_inclusive'], 16) + 1 - va == row['body_bytes'], 'Original body extent differs')
+        body = audit.original(va, row['body_bytes'])
+        require(body == bytes.fromhex(span['bytes_hex']) and sha(body) == row['body_sha256'], 'Original body drift')
+        pad = bytes.fromhex(row['padding_hex'])
+        require(not pad or (len(pad) <= 15 and pad == b'\x90' * len(pad) and
+                row['padding_provenance'] == gaps.get(va + len(body)) and
+                gaps[va + len(body)]['length'] == len(pad)), 'Unsupported independent padding')
+        require(va >= cursor and row['region_bytes'] == len(body) + len(pad) and
+                audit.original(va, row['region_bytes']) == body + pad and
+                sha(body + pad) == row['region_sha256'], 'Original full region/overlap differs')
+        audit.read(row['source'], row['source_sha256'])
+        cursor = va + row['region_bytes']
+
+
+def compare_candidate(audit, coff, candidate, obj, options, variant):
+    row = dict(method=candidate['method'], variant=variant, options=options,
+               source=candidate['source'], source_sha256=candidate['source_sha256'],
+               object=str(obj), object_sha256=sha(obj.read_bytes()))
+    try:
+        symbol, section, start, end = coff.function(candidate['symbol_prefix'])
+        raw = section['data'][start:end]; actual = bytearray(raw); bindings = []
+        for offset, symbol_index, kind in section['relocs']:
+            if not start <= offset < end: continue
+            offset -= start; target_symbol = coff.symbols[symbol_index]
+            matches = [value for name, value in candidate.get('references', {}).items()
+                       if target_symbol['name'] == name or
+                       name.startswith('?') and target_symbol['name'].startswith(name)]
+            require(len(matches) == 1 and kind in (6, 20) and offset + 4 <= len(actual),
+                    'Unsupported/unbound/cross-extent relocation')
+            target = matches[0]; addend = struct.unpack_from('<I', actual, offset)[0]
+            resolved = (target + addend - (candidate['entry'] + offset + 4 if kind == 20 else 0)) & 0xffffffff
+            struct.pack_into('<I', actual, offset, resolved)
+            bindings.append(dict(offset=offset, kind=kind, symbol=target_symbol['name'],
+                                 target=target, addend=addend, resolved=resolved))
+        expected = audit.original(candidate['entry'], candidate['region_bytes'])
+        row.update(status='extent-exact' if bytes(actual) == expected else 'mismatch',
+                   actual_bytes=len(actual), expected_bytes=len(expected),
+                   differing_bytes=sum(a != b for a, b in zip(actual, expected)) + abs(len(actual)-len(expected)),
+                   symbol=symbol['name'], section_index=symbol['section'], section_start=start, section_end=end,
+                   relocations=bindings, raw_section_sha256=sha(raw), actual_sha256=sha(actual))
+    except ValueError as error:
+        row.update(status='comparison-refused', reason=str(error))
+    return row
+
+
+def compile_population(manifest_path, output, config):
+    started = time.monotonic(); output = Path(output).resolve()
+    require(not output.exists() and any(output.is_relative_to(REPOSITORY / name) and
+            output != REPOSITORY / name for name in ('private', 'build')), 'Output must be new ignored directory')
+    manifest_path = Path(manifest_path).resolve()
+    population = json.loads(manifest_path.read_bytes())
+    require(population['executable_sha256'] == TARGET_SHA256, 'Wrong population target')
+    audit = Audit(REPOSITORY, config['executable']); check_population(audit, population)
+    catalog = json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes())
+    headers = validate_headers(REPOSITORY, catalog)
+    for candidate in population['candidates']:
+        validate_includes(audit.read(candidate['source']), headers)
+        require(not any(r['entry'] < candidate['entry'] + candidate['region_bytes'] and
+                        candidate['entry'] < r['entry'] + r['full_extent_bytes']
+                        for r in catalog['regions']), 'Candidate overlaps accepted source')
+    tools = check_toolchain(config, json.loads((REPOSITORY/'manifests/toolchain.json').read_bytes()))
+    dependencies = {str(p.relative_to(REPOSITORY)): sha(p.read_bytes()) for p in
+                    [Path(__file__), *[Path(__file__).with_name(n) for n in
+                     ['build.py', 'canonical.py', 'source_paths.py', 'verify_manifest.py', 'coff.py']]]}
+    output.mkdir(parents=True)
+    source = output / 'candidates.cpp'
+    source.write_bytes(b'\n'.join(audit.read(c['source']) for c in population['candidates']))
+    commands = []; objects = []
+    for variant, options in enumerate(OPTIONS):
+        directory = output / str(variant); directory.mkdir(); obj = directory/'candidates.obj'; objects.append(obj)
+        args = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3', *options,
+                '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(source)]
+        commands += ['"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '+' '.join('"'+x+'"' for x in args) +
+                     ' >"'+win(directory/'compiler.log')+'" 2>&1',
+                     '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%']
+    command = wine_command(config, output, commands + ['exit /b 0'], 'compile-candidates')
+    comparison_start = time.monotonic(); results = []; chosen = {}
+    for variant, (obj, options) in enumerate(zip(objects, OPTIONS)):
+        rc = int((obj.parent/'returncode.txt').read_text().strip())
+        if rc or not obj.exists():
+            results.append(dict(variant=variant, status='batch-compile-failed', returncode=rc)); continue
+        coff = Coff(obj.read_bytes())
+        for candidate in population['candidates']:
+            result = compare_candidate(audit, coff, candidate, obj, options, variant); results.append(result)
+            if result['status'] == 'extent-exact': chosen.setdefault(candidate['method'], result)
+    report = dict(manifest=str(manifest_path), manifest_sha256=sha(manifest_path.read_bytes()),
+                  source=str(source), source_sha256=sha(source.read_bytes()), results=results,
+                  counts=dict(Counter(r['status'] for r in results)), unique_extent_exact=len(chosen),
+                  compiler=tools, command=command, authored_dependencies=dependencies,
+                  comparison_seconds=time.monotonic()-comparison_start)
+    report_path=output/'report.json';write_json(report_path, report)
+    accepted = []
+    for candidate in population['candidates']:
+        result = chosen.get(candidate['method'])
+        if result is None: continue
+        accepted.append(dict(candidate, **{k:v for k,v in result.items() if k not in candidate},
+                             original_bound=candidate['original_inventory_row'],
+                             body_sha256=candidate['body_sha256'], padding_bytes=len(bytes.fromhex(candidate['padding_hex'])),
+                             full_extent_bytes=candidate['region_bytes'], full_extent_sha256=candidate['region_sha256']))
+    acceptance = dict(executable_sha256=TARGET_SHA256, original_manifest=str(manifest_path),
+                      original_manifest_sha256=report['manifest_sha256'], report=str(report_path),
+                      report_sha256=sha(report_path.read_bytes()), accepted=accepted,
+                      matched_source_regions=len(accepted), body_bytes=sum(r['body_bytes'] for r in accepted),
+                      frozen_padding_bytes=sum(r['padding_bytes'] for r in accepted),
+                      full_extent_bytes=sum(r['full_extent_bytes'] for r in accepted))
+    acceptance_path=output/'accepted.json';write_json(acceptance_path, acceptance)
+    # Preliminary equality is never sufficient: recheck every selected row with
+    # the complete existing V4 provenance, section-coverage and operand verifier.
+    if accepted: write_json(output/'strict-verification.json', Audit(REPOSITORY, config['executable']).audit(acceptance_path))
+    for path, data in audit.blobs.items(): require(path.read_bytes() == data, 'Candidate input changed during compilation')
+    for name, digest in dependencies.items(): require(sha((REPOSITORY/name).read_bytes()) == digest, 'Candidate tool drift')
+    require(validate_headers(REPOSITORY, catalog) == headers, 'Candidate header drift')
+    receipt = dict(status='strict-candidates-only-not-canonical', accepted=len(accepted),
+                   body_bytes=acceptance['body_bytes'], padding_bytes=acceptance['frozen_padding_bytes'],
+                   counts=report['counts'], seconds=time.monotonic()-started, accepted_manifest=str(acceptance_path))
+    write_json(output/'candidate-receipt.json', receipt)
+    return receipt
+
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--config', type=Path, default=REPOSITORY/'private/original-target.local.json')
+    args=parser.parse_args()
+    print(json.dumps(compile_population(args.manifest, args.output, json.loads(args.config.read_bytes()))))
