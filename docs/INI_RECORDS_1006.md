@@ -1,5 +1,9 @@
 # Original linked INI records
 
+[INI_INDEX_1006.md](INI_INDEX_1006.md) now recovers the entered index
+construction/growth/lookup dependency on these typed record pointers. Complete
+merge/removal, actual Entry/Section destruction and parser remain unjoined.
+
 `src/assets/IniRecords.cpp` recovers complete node construction40E160,
 insertion40E180, node scalar cleanup40E1D0, base-list construction490E80,
 entry-list construction510BB0, list scalar cleanup510C20 and entry construction
