@@ -1,5 +1,71 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: reference cleanup — 2026-10-20
+
+Read [TECHNO_REFERENCE_CLEANUP_1006.md](TECHNO_REFERENCE_CLEANUP_1006.md).
+Complete6D7C80 now has760 original comparisons. Fixed reverse bounds, live
+backing, saved Foot identity, late target/kind/mission, ordered aircraftA8/5BA
+and independent Team3C/40 clears are preserved. Foot1E0/kind/370 children remain
+supplied services in that parent proof; matching actual Foot references still
+refuse unrecovered1E0 effects. No full original transfer composition claim.
+
+Actual transfer cleanup now uses all eight actual map Foot references: five GIs,
+cow, miner and helicopter. Passive references are persistent owned fields, not
+transient scan mirrors. Their null228 startup and registry order are supplied.
+Team3C/40 now hold native identities and borrow the existing866178 registry.
+Clones rebind retained slots and targets, reject foreign pointers and survive
+source destruction. Prior Team original expectations remain unchanged/reusable.
+
+The discarded actual-owner diagnostic now completes Mark0/reference cleanup,
+including real Team target clears, and enters Mark3. Before recruitment Mark3
+completes and explicit map/threat lookup refuses. After the sixth real Team tick,
+Mark3 sets marked74 and inserts the GI once but actual Cell visibility dispatch
+reaches **"Boot Camp Infantry discovery requires coherent null Tag"**. That
+existing guard is retained: post-recruitment Mark3/recalculation is incomplete.
+No Tag is cleared to force success. Both branches preserve old ownership and
+source isolation; no partly completed clone is adopted by the app. The eighth
+Foot is not omitted and matching Foot children are not replaced with no-ops.
+
+Next bind actual tagged Infantry discovery using the existing common/Tag kernels,
+then remaining map/threat/owner/registration/sight/wrapper effects and actual
+Script20 lookup. Audit/rebind Walk's startup House index/human/speed inputs before
+owner1B4 changes. Live Team AI, arrival/sight and SDL objective scheduling remain
+off. Initial instructions and ordinary first-objective acceptance still apply;
+see FIRST_DAY1_TRANSITION. Both games remain incomplete; full goal stays active.
+
+Final validation passes:243 normal/242 sanitizer CTests,61 Python evidence
+guards, both actual-world owner checks and256-tick desktop SDL. Every current
+normal/sanitizer comparison reuses25,797 original sequences with zero misses:
+new760 cleanup plus prior25,037. Native always reruns; no native pass/fail cache
+and no unchanged original regeneration. Earlier66 permission answers retain their
+prior mismatch/exclusion. GI horizontal right6/left2 drawing remains accepted.
+Local verification is not independent acceptance, complete transfer or frame/game
+fidelity. Passive actor construction, registry/startup and route/presentation
+boundaries remain supplied.
+
+Generation.342s; initial native comparison.078s; cleanup replay.390/.638s;
+final owners32.714/102.256s; final CTests3.075/6.415s; Infantry4.117/6.890s;
+redraw.713/.875s; Python1.954s; final SDL11.432s. Other replays.277-3.898s.
+Measured native build9.169s, follow-up13.206s and final9.126s; sanitizer
+configure11.305/build24.245/follow-up20.934s. Initial/native diagnostic builds,
+inspection/edit/review and total wall time were not measured; costs overlap.
+The13.206s build's path was reused by final9.126s, so its separate log is no
+longer retained. Initial owner attempts19.948/42.692s failed because the test
+incorrectly expected post-recruitment Mark3 to reach map/threat; a diagnostic
+attempt retained the exact earlier tagged-discovery refusal. Final tests preserve
+that guard and its partial insertion scope. No failed result is relabeled; original
+cleanup answers were unchanged. Earlier SDL11.246s retains its earlier scope.
+
+Exact original pin remains e6418111/4,485,392 bytes with separate embedded1.08,
+supplied1.006/no-CD lineage and unverified pristine authenticity qualifications.
+No workers, new runtime executable reads, Windows actions/transfers, downloads,
+system/Xcode/DRM changes, public authored code/dependencies or tracked proprietary
+content. Only Apple Silicon macOS is tested; sanitizer SDL app is not built.
+Run `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+The subsystem note gives exact supported expectation-reuse commands. Private
+checks/original origin are under `private/transfer-references-20261019/`;
+receipt `private/techno-reference-cleanup-receipt-a1.json`.
+
 ## First Day 1 transition: country identity, ledger and first Mark — 2026-10-19
 
 Read [HOUSE_COUNTRY_LEDGER_1006.md](HOUSE_COUNTRY_LEDGER_1006.md). Actual

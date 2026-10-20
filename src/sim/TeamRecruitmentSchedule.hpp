@@ -22,7 +22,7 @@ inline void continueUntargetedTeam(TeamConstructionRecord& team,const MissionTag
     if(!team.value54)return;
     if(team.value40||team.value3C)throw std::invalid_argument("Team member continuation target path unjoined");
     team.value40=team.value3C;
-    if(store)store(&team,0x40,team.value40,nullptr);
+    if(store)store(&team,0x40,0,team.value40);
 }
 // Complete-to-return6B7AD0 initial pre-ready path, including its continuation.
 // Script activation/active-team/empty expiration paths remain explicit refusals.

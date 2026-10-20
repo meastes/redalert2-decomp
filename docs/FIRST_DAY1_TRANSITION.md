@@ -55,6 +55,16 @@ and ledger. Registration is original-derived/compared; list/INI/startup policy
 remains supplied. Draw/reference cleanup and the transfer tail still precede
 actual command20 or seventh Team tick; no live progression is enabled.
 
+[House-transfer reference cleanup](TECHNO_REFERENCE_CLEANUP_1006.md) now has760
+complete original6D7C80 comparisons with supplied Foot children. Actual native
+composition scans all eight map Foot owners and clears the existing Team3C/40
+fields. Mark3 completes before recruitment, then map/threat refuses; after the
+sixth Team tick, Mark3 inserts the GI but refuses at existing tagged Infantry
+discovery before recalculation completes. Neither path changes ownership or
+adopts its partial clone. Registry/actor startup remains supplied; matching Foot
+references refuse unrecovered1E0 effects. Script20, live Team/arrival/sight and
+SDL objective scheduling remain off. No workers/runtime executable reads.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to

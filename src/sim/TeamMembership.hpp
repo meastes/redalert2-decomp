@@ -85,7 +85,7 @@ struct TeamAnchorServices {
     std::function<std::uint32_t(const void*)> weighted46C;
     std::function<std::int32_t(const void*)> type80Count52C;
     std::function<std::uint8_t(const void*)> type80FlagADA;
-    std::function<std::int32_t(const void*,std::uint32_t)> distance5D4DA0;
+    std::function<std::int32_t(const void*,const void*)> distance5D4DA0;
     std::function<const void*(Coord)> map548000;
     std::function<std::int32_t(const void*,const void*,int,int,int,int)> permission194;
     MissionTagStore store;

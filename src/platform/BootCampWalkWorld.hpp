@@ -51,6 +51,13 @@ private:
     std::span<const void*> sightSlots_;
     std::int32_t sightCount_=0;
     std::map<int,PositionState> positions_;
+    // Supplied null228 startup on map Foot actors without a Walk owner. These
+    // persistent fields participate in reference cleanup, not movement or sight.
+    struct PassiveFootReferences {const void* target228=nullptr;};
+    std::map<int,PassiveFootReferences> passiveFeet_;
+    std::vector<const void*> footRegistry_;
+    std::int32_t footCount_=0;
+    void clearReferencesOwned(const void*);
     std::int32_t positionScratch_=0x12345678,positionTypeFootprint_=0;
     std::uint8_t positionTypeSpecial_=0;
     std::uint8_t veteranSight_=0,eliteSight_=0;
@@ -69,7 +76,7 @@ private:
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
     std::uint32_t infantryCost(const void* type,const void* house)const;
-    // Discarded clone only. Completes ledger/accounting/Mark, refuses reference cleanup.
+    // Discarded clone only. Completes ledger/accounting/cleanup, enters Mark3; refuses discovery/map effects.
     bool attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);

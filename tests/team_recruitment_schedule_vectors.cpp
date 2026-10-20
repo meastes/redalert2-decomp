@@ -10,7 +10,7 @@ void run(std::istream& in){
  TeamConstructionRecord t;int foot=0,anchor=0;std::uint8_t blocked=f[19];
  t.value48=std::uint32_t(f[0]);t.value54=f[1]?&foot:nullptr;t.cell34=f[2]?&anchor:nullptr;t.value38=f[2]?&foot:nullptr;
  t.flags74[9]=f[3];t.flags74[4]=f[4];t.flags74[6]=f[5];t.flags74[7]=f[6];t.flags74[14]=f[7];
- t.timer64=std::uint32_t(f[8]);t.value6C=std::uint32_t(f[9]);t.timer50=std::uint32_t(f[10]);t.value3C=std::uint32_t(f[23]);
+ t.timer64=std::uint32_t(f[8]);t.value6C=std::uint32_t(f[9]);t.timer50=std::uint32_t(f[10]);t.value3C=reinterpret_cast<const void*>(std::uintptr_t(std::uint32_t(f[23])));
  t.values84.fill(std::uint32_t(f[14]));std::array<TeamAdmissionEntry,6> entries{};
  for(int i=0;i<6;++i)entries[i]={f[15],nullptr};int count=f[13];TeamAdmissionTaskForce task{count,entries};
  std::uint8_t zero=0;TeamReadinessType type{zero,zero,task};UnitDiscoveryHouse house;house.human134=f[16];house.control135=f[17];
@@ -30,11 +30,11 @@ void run(std::istream& in){
  s.member1C0=[&](const void* p){require(p==&foot);++memberCalls;event(5);return blocked;};
  s.continuation6BA1A0=[&]{event(6);continueUntargetedTeam(t,store);};
  if(f[22]){s.continuation6BA1A0();}else tickRecruitingTeam(t,s);
- for(auto v:trace)std::cout<<v<<' ';std::cout<<"F "<<t.value48<<' '<<bool(t.value54)<<' '<<bool(t.cell34)<<' '<<bool(t.value38)<<' '<<t.value40<<' '<<anchorCalls<<' '<<recruitCalls<<' '<<memberCalls<<' '<<destroyed<<' '<<count<<' ';
+ for(auto v:trace)std::cout<<v<<' ';std::cout<<"F "<<t.value48<<' '<<bool(t.value54)<<' '<<bool(t.cell34)<<' '<<bool(t.value38)<<' '<<std::uintptr_t(t.value40)<<' '<<anchorCalls<<' '<<recruitCalls<<' '<<memberCalls<<' '<<destroyed<<' '<<count<<' ';
  for(auto x:t.flags74)std::cout<<unsigned(x)<<' ';for(auto x:t.values84)std::cout<<x<<' ';std::cout<<'\n';
 }
 void guards(){
- TeamConstructionRecord t;int foot=0;t.value3C=1;continueUntargetedTeam(t);t.value54=&foot;
+ TeamConstructionRecord t;int foot=0;t.value3C=reinterpret_cast<const void*>(std::uintptr_t(1));continueUntargetedTeam(t);t.value54=&foot;
  bool refused=false;try{continueUntargetedTeam(t);}catch(const std::invalid_argument&){refused=true;}require(refused&&t.value40==0);
  const int zero=0;TeamRecruitmentScheduleServices s{zero,zero,zero};t.flags74[11]=1;refused=false;
  try{tickRecruitingTeam(t,s);}catch(const std::invalid_argument&){refused=true;}require(refused);

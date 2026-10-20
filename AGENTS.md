@@ -70,6 +70,21 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TECHNO_REFERENCE_CLEANUP_1006.md`.760 original complete6D7C80 calls
+verify reverse fixed bounds/live backing, saved Foot/late target/kind/mission
+and ordered aircraft/Team clears. Foot children remain supplied in that proof.
+Actual native transfer scans all eight map Foot owners, clears actual Team3C/40,
+then enters Mark3: before recruitment map/threat refuses; after sixth-tick Team
+recruitment, insertion occurs but existing tagged Infantry discovery refuses
+before Mark3 recalculation completes. Preserve this guard and partial-clone scope.
+Matching Foot228 references refuse unrecovered1E0; no no-op substitute. Team3C/40
+are native identities; clone/rebind them, all passive Foot228 and registry slots.
+Startup/null228/order remains supplied. Next bind actual tagged Infantry discovery
+using existing kernels, remaining map/threat/owner/registration/sight/wrapper
+children and Script20 lookup before scheduling. Audit Walk House bindings before
+owner1B4 changes. No workers/runtime executable reads.
+
+
 Read `docs/HOUSE_COUNTRY_LEDGER_1006.md`.592 complete original constructor calls
 verify only4F9298..4F9345 registration, not its native prefix/INI/startup. Mission
 owns one country Type registry; House34, cost114 and ledgerB8 share actual Types.
