@@ -5,6 +5,7 @@
 #include "assets/PreparedData.hpp"
 #include "assets/MessageColorData.hpp"
 #include "render/Renderer.hpp"
+#include "render/AlphaAnimationLifecycle.hpp"
 #include "render/MessageFrame.hpp"
 #include "render/GiSpriteDirection.hpp"
 #include "render/PreparedRadarAssets.hpp"
@@ -2613,18 +2614,29 @@ int main(int argc,char** argv){try{
             // identity and retained Renderer alpha plane. Original construction,
             // Type+AC loading, bounds/startup and mask association remain supplied.
             Bytes animationImage(32+60*30,63);std::fill_n(animationImage.begin(),32,0);
-            animationImage[6]=1;animationImage[12]=60;animationImage[14]=30;animationImage[28]=32;
+            animationImage[2]=60;animationImage[4]=30;animationImage[6]=1;animationImage[12]=60;animationImage[14]=30;animationImage[28]=32;
             std::array<std::uint8_t,1800> animationMask{};
             for(std::size_t i=0;i<animationMask.size();++i)animationMask[i]=(i%3==0)?0x20:0;
-            AlphaAnimationRecord animationRecord{warm->missionWorld().structureResident(1019675).identity,{},animationImage,0};
-            std::array<AlphaAnimationRecord*,1> animationSlots{&animationRecord};
+            AlphaAnimationRecord animationRecord;animationRecord.flags14=255;
+            std::array<AlphaAnimationRecord*,1> animationSlots{};std::span<AlphaAnimationRecord*> animationBacking=animationSlots;
+            std::array<const void*,1> genericSlots{};std::span<const void*> genericBacking=genericSlots;
+            int animationCount=0,genericCount=0,animationCapacity=1,genericCapacity=1,animationGrow=0,genericGrow=0,animationFrees=0;
+            std::uint8_t animationAllocated=0,genericAllocated=0;
+            AlphaAnimationRegistryView<AlphaAnimationRecord*> animationRegistry{{animationCount,animationBacking,&animationCount},animationCapacity,animationAllocated,animationGrow,{}};
+            AlphaAnimationRegistryView<const void*> genericRegistry{{genericCount,genericBacking,&genericCount},genericCapacity,genericAllocated,genericGrow,{}};
+            AlphaAnimationLifecycleServices lifecycle{animationRegistry,genericRegistry,{},{},{},{},{}};
+            lifecycle.freeRecord=[&](auto& record){require(&record==&animationRecord,"Cleanup must delete the constructed record identity");++animationFrees;};
             AlphaAnimationServices animationServices;
-            animationServices.count=[]{return 1;};animationServices.backing=[&]{return std::span<AlphaAnimationRecord*>(animationSlots);};
+            animationServices.count=[&]{return animationCount;};animationServices.backing=[&]{return animationBacking;};
             animationServices.tileMask=animationMask;int imageQueries=0;std::size_t animationPixels=0;
             animationServices.typeImage84=[&](const void* associated){
                 require(associated==warm->missionWorld().structureResident(1019675).identity,"Animation must retain actual associated structure identity");
                 ++imageQueries;return std::span<const std::uint8_t>(animationImage);};
-            frame.initializeAlphaAnimationTable();
+            lifecycle.typeImage84=animationServices.typeImage84;
+            auto* constructed=frame.constructAlphaAnimation(animationRecord,warm->missionWorld().structureResident(1019675).identity,17,-23,false,lifecycle);
+            require(constructed==&animationRecord&&animationCount==1&&genericCount==1&&animationSlots[0]==constructed&&genericSlots[0]==constructed&&
+                animationRecord.bounds28.width==60&&animationRecord.bounds28.height==30&&animationRecord.flags14==248&&imageQueries==1,
+                "Recovered constructor must initialize the cached image/canvas and register one shared record before lazy table startup");
             const auto anchorAnimation=[&](PixelPoint p){const auto v=frame.cellRedrawView();
                 animationRecord.bounds28={v.originB0+p.x-v.viewportX,v.originB4+p.y-v.viewportY,60,30};};
             const auto animationTrace=[&](auto at,auto n,auto){require(n==2&&std::uint64_t(at)+n<=frame.frameAlphaPlane().size()*2,"Animation must use retained alpha words");++animationPixels;};
@@ -2651,7 +2663,7 @@ int main(int argc,char** argv){try{
                 [&](auto,auto,auto){++fogPixels;});
             require(fogPixels>0&&fogWorld->visibilityWorld().state().maskCalls==fogState.maskCalls+2&&snapshot(*warm)==warmBeforeFog,
                 "Explicit fog-enabled clone must use its own Cell masks and shared alpha effect without mutating its source owner");
-            require(animationPixels>0&&!imageQueries,"Actual queued point animation must draw a nonempty cached registry without a Type query");
+            require(animationPixels>0&&imageQueries==1,"Actual queued point animation must draw its constructed cached registry without another Type query");
             // Rectangle pass independently resolves the supplied Type child and
             // deliberately draws an expired record; point pass did not expire it.
             animationRecord.image38={};animationRecord.expired3c=128;anchorAnimation({2,3});
@@ -2669,11 +2681,16 @@ int main(int argc,char** argv){try{
                 },alphaTrace);
             require(!terrainRequests&&!animationRequests&&rectangleRequests==flagged+1&&alphaStores>0,
                 "Full terrain redraw must still refresh flagged dirty regions after its viewport request");
-            require(animationPixels>previousAnimationPixels&&imageQueries==1&&!animationRecord.image38.empty(),
+            require(animationPixels>previousAnimationPixels&&imageQueries==2&&!animationRecord.image38.empty(),
                 "Actual full/dirty rectangle animation must lazily cache once and draw expired records on retained alpha");
             require(rectanglePixels>0&&rectangleAnimationRequests==rectangleRequests&&
                 warm->visibilityWorld().state().maskCalls>beforeRectangleMasks,
                 "Full/dirty rectangle traversal must reach actual shared Cell masks and alpha pixels, then request each animation tail");
+            expireAlphaAnimation(animationRecord,warm->missionWorld().structureResident(1019675).identity,0);
+            require(animationRecord.expired3c==1,"Actual associated expiration must publish the expired byte");
+            frame.cleanupAlphaAnimations(lifecycle);
+            require(animationCount==0&&genericCount==0&&animationFrees==1&&animationSlots[0]==&animationRecord&&genericSlots[0]==&animationRecord,
+                "Recovered cleanup must remove this same drawing record from both physical registries before free, retaining capacity tails");
             require(frame.frameDirtyRegions().count==retainedRegions.count&&frame.frameDirtyRegions().slots.size()==retainedRegions.slots.size()&&
                 std::equal(retainedColors.begin(),retainedColors.end(),frame.frameColorPlane().begin())&&
                 std::equal(retainedDepth.begin(),retainedDepth.end(),frame.frameDepthPlane().begin())&&frame.terrainAlphaLock()==0,

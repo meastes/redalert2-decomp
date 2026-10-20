@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "render/Renderer.hpp"
+#include "render/AlphaAnimationLifecycle.hpp"
 #include "render/FrameRegionPreparation.hpp"
 #include "render/FrameTerrainRequests.hpp"
 #include "render/FrameDepthRefresh.hpp"
@@ -178,6 +179,14 @@ void Renderer::drawVisibilityMask(bool fog,const PixelPoint& point,const PixelRe
     s.scenarioFlags=scenarioFlags;s.alpha=view;s.viewportY=[&]{return cellRedrawView().viewportY;};
     s.address411230=[&](PixelPoint p){return framePlaneAddress(view(),p,address);};
     drawVisibilityRaster(fog,visibilityRasterCache_,point,clip,frame,s,stores);
+}
+AlphaAnimationRecord* Renderer::constructAlphaAnimation(AlphaAnimationRecord& r,const void* associated,
+        std::int32_t x,std::int32_t y,bool defaultConstructor,const AlphaAnimationLifecycleServices& s){
+    return ra2::constructAlphaAnimation(r,alphaCombination_,associated,x,y,defaultConstructor,s);
+}
+void Renderer::cleanupAlphaAnimations(const AlphaAnimationLifecycleServices& s){
+    ra2::cleanupAlphaAnimations(alphaCombination_,s.primary.entries,
+        [&](AlphaAnimationRecord& r,std::uint32_t deleting){deleteAlphaAnimation(r,deleting,s);},s.store);
 }
 void Renderer::drawAlphaAnimations(bool pointPass,const PixelPoint& point,const PixelRect& clip,
         AlphaAnimationServices s,const FillStoreTrace& stores){

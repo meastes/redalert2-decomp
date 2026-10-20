@@ -1,5 +1,57 @@
 # Handoff — original Boot Camp recovery
 
+## Alpha-animation construction and lifetime — 2026-10-19
+
+Read [ALPHA_LIFECYCLE_1006.md](ALPHA_LIFECYCLE_1006.md). Complete41EBE0/41ED70,
+base40FF10/40FF90, expiration41F0F0, lazy cleanup41F110 and derived/base deleting
+41F9C0/410340 now share the drawing record/Renderer table and both physical
+registries83C648/AC0D60.1,081 original sequences/1,117 roots compare18,600 ordered
+field/registry/interface stores,196,611 table stores,305 supplied Type queries,
+316 supplied resize requests and289 supplied frees, with actual base/search
+children. Preserve signed whole-SHP canvas dimensions, flags+14's low-three-bit
+mask, independent append/growth skips, raw low-byte resize results, count-before-
+slot/shift order, saved reverse extent/live backing reload after deleting,
+first-only removals/retained tails and changed virtual20 after base destruction.
+Type lookup, heap resize/free and initial associations remain supplied. Retained
+free fixtures establish parent dispatch/control, not a valid duplicate-free heap.
+
+The actual Boot Camp test constructs -> queued point/rectangle draws -> associated
+expiration -> shared-registry cleanup on the same record, Renderer table and alpha
+plane. Its actual structure1019675 identity is preserved; image/mask/placement/
+Type/heap associations remain diagnostic supplied inputs. No production frame/
+cleanup/sight/arrival/Objective1 schedule, surface swap or queue reset is enabled.
+
+Coverage per build retains13,547 original answers/zero misses plus424 historical
+composition answers, always current native.226/225 CTests,63 Python guards, both
+actual owners and SDL256ticks pass; horizontal GI hashes unchanged. Final store-
+order repair reruns affected1,081 native comparisons/actual owners/SDL and test
+suites. Other standalone source/binary identities remain unchanged; their executed
+proofs are retained without new receipts or claims of new runs. Original
+14.410s; first validation builds51.163/54.663s, final repair builds41.835/39.471s;
+final owners8.793/81.377s; final new native replays.122/.814s; final tests7.562/
+23.686s; Python4.150s; final SDL6.860s; earlier composition7.012/6.325s. Concurrent
+costs are nonadditive. Initial/focused/pre-validation repair builds, failed original
+generation, manual inspection/repair and total wall time unmeasured. Failed initial
+uninspected base-virtual child, native fixture's copied backing-identity array and
+final aggregate bounds publication issue are documented. Original answers were
+not regenerated for native repairs. Receipt:`private/alpha-lifecycle-receipt-a1.json`;
+all per-phase costs/audits:`private/alpha-lifecycle-20261019/validation/`.
+Local verification is not independent acceptance; exact commands are in the note.
+
+Next recover actual AlphaImage global registry/factory/scenario startup and
+Type+AC asset association, then its original Object Unlimbo producer before
+adopting these effects. Byte-scan/inspection leads:5D3A9C ->41EBE0 within known
+Object Unlimbo5D3890,53DEE2 ->41F110 in a larger update caller,69836C ->41ED70 in
+loading. Registry initializer41EB60 and caller windows are inspected leads, not
+executed proofs. Preserve actual masks/heap/generic registry ownership/shutdown
+boundaries; do not substitute an empty registry as scene-startup evidence. Finish
+remaining phase1 and actual0/1/map-callback/2 composition on these owners before
+production frame/reset wiring. Genuine sight/arrival/mission-effect gates still
+precede ordinary Objective1. Try existing walking:`./run.command --boot-camp-walk`;
+relaunch the rebuilt app. Only Apple Silicon macOS tested; both games incomplete;
+goal active. No workers/runtime-read expansion, Windows/transfer/download/system/
+Xcode/DRM change, public authored code/dependency or proprietary shipment.
+
 ## Alpha-animation drawing — 2026-10-19
 
 Read [ALPHA_ANIMATION_1006.md](ALPHA_ANIMATION_1006.md). Complete41F1C0/41F5E0
