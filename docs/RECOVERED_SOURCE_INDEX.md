@@ -2,8 +2,7 @@
 
 This index navigates understood operations without assigning unverified concrete
 game classes. The completed catch-up changed **823 already-accepted sources**
-without changing matching coverage. Later A12adds19new regions and connected
-declarations, described below. Those original823have descriptive actual filenames
+without changing matching coverage. Later A12 adds19 regions and A13 adds7 connected regions, described below. Those original823have descriptive actual filenames
 with stable address suffixes under `address_offsets/`, `word_sequences/` and
 `persistence/`. This index and the [family map](../manifests/source_families.json)
 supplement the purpose directories in the actual source tree. The [canonical manifest](../manifests/original_target.json)
@@ -120,7 +119,42 @@ and [focus004CF630](../src/recovered/messages/IsFocusedMessageNode_004cf630.cpp)
 now use the [same observed gadget/message declarations](../src/shared/message_gadget_layout.hpp).
 The exact-target historical6F1620 caller uses both and HSV4FF050. The declarations
 record the actual base projection and inspected constructor ABI; the constructor
-source bodies remain unmatched, and no complete class/draw/HSV claim follows.
+source bodies were unmatched at A12; A13 below adds them. No complete class/draw/HSV claim follows.
 Admission consumes raw32 force or the dirty byte, clears dirty only on success,
 and returns full32 truth. Focus compares this with the live global owner word.
 See [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) for historical proof reuse and limits.
+
+## Connected construction, links and font state (A13)
+
+[The gadget constructor](../src/recovered/gadgets/ConstructGadgetState_004cefe0.cpp)
+and [message constructor](../src/recovered/messages/ConstructMessageNode_006f15c0.cpp)
+are actual C++ constructors on the existing shared classes. The derived constructor
+calls the recovered base constructor on the same receiver, then installs the node
+dispatch table. The node's `+0x30` is a UTF-16 text pointer, as passed directly to
+wide length and drawing children; the earlier native adapter's integer slot is
+not the original representation. The obsolete failed `Initialize...` method
+prototypes have been removed. Padding at base `+0x1f` and node `+0x42/43` remains
+untouched; insertion, rather than construction, supplies style bit15.
+
+[Link insertion005390A0](../src/recovered/links/InsertAfterAndFindFirst_005390a0.cpp)
+uses an observed [12-byte link prefix](../src/shared/link_prefix_layout.hpp), also
+named by the gadget's next/previous pointer fields. It inserts the receiver after
+the argument, repairs the following node's previous link if present, then calls
+dynamic slot18 and returns its actual result. This prefix view establishes no new
+concrete-class inheritance. Endpoint traversal source remains unmatched.
+[Nonzero argument dispatch004CF220](../src/recovered/gadgets/DispatchNonzeroArgument_004cf220.cpp)
+marks the gadget dirty and calls slot78 only for a nonzero first argument; it
+retains a second unused stack argument and returns full-width truth.
+
+The [font state view](../src/shared/font_message_views.hpp) supplies the observed
+line height, packed color, clip rectangle and raw clipping byte.
+[Color exchange00431430](../src/recovered/fonts/ExchangeFontColor_00431430.cpp)
+and [clipping exchange00431450](../src/recovered/fonts/ExchangeFontClippingFlag_00431450.cpp)
+return the prior raw word/byte. [RGB interpolation0063CF20](../src/recovered/colors/BlendRgbTowardTarget_0063cf20.cpp)
+uses the factor's low byte, signed division by256 toward zero, and ordered channel
+reads/stores, including alias-sensitive access. These operations connect the
+historically inspected font/message path without adopting native service APIs.
+
+The larger drawing parent006F1620, HSV conversion and flag-refresh helpers remain
+unrecovered after bounded attempts. [A13](ORIGINAL_TARGET_BATCH_20261020_A13.md)
+records strict coverage separately from these source relationships and failures.

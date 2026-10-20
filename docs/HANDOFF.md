@@ -1,7 +1,7 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A12 advance it; **the full goal is active and incomplete**.
+Batches A1–A13 advance it; **the full goal is active and incomplete**.
 The user resumed recovery after the completed filename correction `f0f7e6f1`.
 The live goal is authoritative; pause statements below describe earlier completed scopes.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
@@ -50,24 +50,41 @@ source/review in isolated private outputs/frozen inputs; owner also medium.
 Rotate author-independent review through owner/peer. Native work remains at
 `3b46136`; no other chat's goal changed or formal release claimed.
 
-Latest [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md): **6,799 canonical regions /
-219,720 body bytes /57,761 frozen padding bytes /3,492,324 logical `.text`
-scaffold bytes**. New19regions add2,358body/138padding.17copy methods share observed
-storage layouts; seven initializer/copy pairs now share class declarations and
-explicit original table/clear associations. Seven existing initializer source
-paths/declarations change with zero new credit. Two message helpers use shared
-observed gadget/node declarations; constructor bodies and HSV remain unmatched.
-Concrete game-class identities/uncertain fields remain qualified.
+Latest [A13](ORIGINAL_TARGET_BATCH_20261020_A13.md): **6,806 canonical regions /
+220,115 body bytes /57,782 frozen padding bytes /3,491,908 logical `.text`
+scaffold bytes**. Seven new regions add395body/21padding: real gadget/node
+constructors, three font/color helpers, link insertion and nonzero-argument
+dispatch. Constructors now share an actual recovered base call. Node30 is an
+original UTF16 pointer; next/previous name the bounded link prefix without adding
+inheritance. Existing admission/focus body source remains unchanged. Larger draw,
+endpoint traversals and flag-refresh methods remain closed mismatches; HSV is
+still unrecovered. Concrete game-class identities and unknown fields stay qualified.
 
-Fresh accepted-only combined build:42groups, all6,799tracked sources, complete
-4,485,392packaged bytes exact at target SHA256 in288.830s. Receipt:
-`build/recovery-a12-fresh/build-receipt.json`, SHA256
-`f00d3ce0441d1557968a59862145193b23ad663525d8bfa7699c553d3bcd5c9b`.
-59focused tests pass. Copy/initializer/message generators preserve canonical
-manual edits; historical proofs and experiments remain unchanged. Current source
-ledger overlays the frozenA10partition, includesA11/A12source, and retains
-unknown/conflict/archive labels with zero new library exceptions. See A12 for
-measured costs, exact independent review and source/build limits.
+Fresh accepted-only combined build:46groups, all6,806tracked sources, complete
+4,485,392packaged bytes exact at target SHA256 in324.306s. Receipt:
+`build/recovery-a13-fresh/build-receipt.json`, SHA256
+`3a9a2f1ad2ee258b881d6ba9d75ebc628118adff33e6188411d74a8dce5f71f3`.
+61focused tool tests and actual5message/3font/1link regenerations pass. Final ledger
+SHA256`bafbb84170b7b2a4031e393a47ec013981186aaee6dceb6bcbee2fc011bf817b`
+retains all prior archive/unknown/conflict labels with zero new library exceptions.
+Independent actual-object/placement/payload/file/ledger artifact review passes,
+SHA256`6ffc8dbd354858ebb87786056135a657c0b501b98169b8384dbdfdee7469e7a5`;
+reviewer did not rerun compiler/linker. See A13 for measured failures/repair,
+original/historical scope and review limits.
+
+## Current next work
+
+Use the same two medium workers; owner remains medium. Constructor worker owns
+original-only A14 recurring49f640/675600 readiness and genuinely same-family siblings
+in `private/original-target-20261020/recovery-a14-constructors/`. Coverage worker owns
+larger Cell470f10 and connected40ff10/40ffd0 readiness in `recovery-a14-cell-construction/`,
+consulting historical map-cell inputs/geometry proofs. Freeze exact ABI/layout/
+callers/callees/coherent bounds and check priors before new source trials.
+Prepared font width/fitting360body evidence is held pending padding confidence;
+next entries lack incoming references. Measurement4314b0's43-byte gap contains
+referenced jump/dispatch data and LEA alignment, not source padding. Do not reopen
+closed A13 drawing/traversal/flag recipes or older holds. No new worker/chat/automation
+or lifecycle change is implied; the existing sustained goal remains active.
 
 ## Immutable A10 evidence (preserved)
 
@@ -127,7 +144,7 @@ artifacts but no measured saving (16.652s candidate / 15.564s control), so was n
 adopted: `build/integrator-index-a6/final-evidence.json`. No optimization source
 credit. Native code/proofs retain their contents under the historical project.
 
-## Historical paused backlog (superseded by active A12 assignments)
+## Historical paused backlog (superseded by active A13/A14 assignments)
 
 Both existing medium review lanes completed the bounded accepted-source catch-up
 and its reviews. No further recovery assignment is created by that pass. On a later resume, verify actual agents/
@@ -223,7 +240,7 @@ Latest source-only maintenance proof: `build/named-paths-fresh/build-receipt.jso
 Matching coverage remains A11's6,780regions/217,362body/57,623padding. The completed
 one-time catch-up is not a new recovered-byte batch or a recurring obligation.
 
-## Active A12 work
+## Historical A12 assignments
 
 Recovery resumed from clean `f0f7e6f1`; exact target rehashed before address use.
 Two existing medium workers own isolated private sequence/copy and conversion
@@ -285,7 +302,7 @@ shared types/interfaces, connected calls and remaining architecture gaps. An
 exact original connected image alone is not coherent source architecture or a
 mechanical future port. No additional architecture lane, quota or gameplay gate.
 
-## A12 accepted result and next connected work
+## Historical A12 accepted result and next connected work
 
 Both existing lanes completed bounded delivery/review. The full goal remains
 active; no pause/replacement/other-chat lifecycle change. The above pre-integration
