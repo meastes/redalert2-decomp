@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TECHNO_TYPE_COST_1006.md`. Complete6DAD30/4F5960 now has950 original
+sequences with actual E1 kind/base/FTOL. Both notification and transfer cost calls
+borrow actual Type/House fields; float32 store, late base query and signed64 low
+word behavior are preserved. Rules/country startup remains supplied. The private
+actual-owner diagnostic now refuses at post-cost House effects, before5418/active/
+5310/53B8/draw/cleanup/threat/owner mutation. Do not infer countryB8 from House30.
+No Team20, live arrival/sight/SDL/objective scheduling or new runtime reads.
+
+
 - Read `docs/TECHNO_NULL_NOTIFICATION_1006.md`. Complete-to-return6CED90 null-
   attacker E1 now has390 original sequences with actual Tag/Trigger/event7
   mismatch and6331A0/6331E0 map children. Type/cost and startup remain supplied.
