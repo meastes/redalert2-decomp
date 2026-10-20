@@ -1,5 +1,54 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: sixth Team tick executes Script50 — 2026-10-19
+
+Read [TEAM_SCRIPT_1006.md](TEAM_SCRIPT_1006.md). The sixth explicit Team tick now
+advances to the actual first Script50/70, clears member1B0 through complete6D6E50,
+clears the initial null Team target through6B79E0, writes each live memberD8 and
+sets complete80.585 original complete-to-return active6B7AD0 calls compare ordered
+stores/queries with actual readiness/sum, E1205 and Script advance/current/has-
+current children. Anchor is supplied in that parent proof. The native composition
+separately reuses the actual previous anchor/GI/Cell/Script owners. A supplied-
+startup six-tick diagnostic and seeded owner regression both pass; source/player,
+cloned1B0 identities and survival after source destruction remain independent.
+StartupD8/1B0, TypeAB/EC and invocation schedule remain supplied. No meaning for
+rawD8=70 beyond the recovered field effects is invented.
+
+The seventh actual command20/13 tick refuses before mutation; step()/SDL still
+schedule no Team AI, arrival sight or objective completion. Next recover4ED760
+with ECX13, then E1 virtual378(House,1). The pushed1 belongs to the member call,
+not the lookup. Fresh inspection leads are
+`private/team-script-20261019/inspection/next-house-lookup.txt` and
+`next-member-house.txt`:4CA7D0 enters6CD940 then may update454. No House effect is
+yet recovered from those windows. Retain FIRST_DAY1_TRANSITION's arrival/sight,
+initial instructions/scheduling and remaining action effects. No synthetic success.
+
+237 normal/236 sanitizer CTests,39 Python guards, both actual-owner checks and
+256-tick desktop SDL pass. Each current build replays3,796 relevant original
+sequences:585 new Script plus prior Team/resident/E1 families, all hits/zero
+misses; native always runs. Old66 permission origin remains excluded at its
+previously documented identity mismatch. SDL retains right6/left2, ordinary
+controls and objectives disabled. This is local verification, not independent
+acceptance, original startup, full nested-original activation/Script or game/
+whole-frame fidelity. Both games remain incomplete and the goal stays active.
+
+Original generation.547s; Script replay.541/.456s; native build28.828s;
+sanitizer configure26.975s/build21.059s; owners6.755/88.936s; Python.553s;
+E1 replay1.628/2.621s; SDL5.571s. First CTests2.308/6.158s; final guard registration
+14.964/17.452s and237/236 CTests3.733/3.894s. Registration changes no runtime or
+comparison binary, so owner/SDL/original comparisons were retained. Concurrent
+costs are nonadditive. Initial/focused builds/configure, supplied-startup six-tick
+diagnostic, manual inspection/repair and total wall time are unmeasured. The
+initial owner-test build's out-of-scope player local was repaired; failed and
+prior logs retain their scopes. Originals generated once; no unchanged original
+matrix regeneration or running-input change. Exact commands/costs/audits:
+`private/team-script-20261019/validation-a1/`; origin `fresh-a1/`; receipt
+`private/team-script-receipt-a1.json`. Sanitizer SDL app is not built.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Apple Silicon macOS only tested. No workers, new runtime
+executable reads, Windows actions/transfers, downloads, system/Xcode/DRM changes
+or proprietary tracked files.
+
 ## First Day 1 transition: actual fifth Team tick completes — 2026-10-19
 
 Read [INFANTRY_RESIDENT_ADMISSION_1006.md](INFANTRY_RESIDENT_ADMISSION_1006.md).

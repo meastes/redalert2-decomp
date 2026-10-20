@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_SCRIPT_1006.md`. The sixth explicit Team tick now executes
+  the actual Script50/70 on the four recruited GIs.585 original active6B7AD0
+  sequences verify advance/current/has-current,1B0 setter, initial-null Team
+  target stores and rawD8/complete80 order. Actual anchor/Script/GI owners compose;
+  startup/Type/invocation remain supplied. Seventh-tick20/13 still refuses before
+  mutation. Next recover4ED760 and actual E1 virtual378 House/member effects.
+  No live scheduling, workers or runtime executable-read expansion.
+
+
 - Read `docs/INFANTRY_RESIDENT_ADMISSION_1006.md`. Complete ordinary friendly
   E1 resident admission503190 now joins actual Team activation.518 original
   calls retain repeated mission/kind/House/Walk queries, stationary count and

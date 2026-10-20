@@ -1477,6 +1477,9 @@ add_executable(team-recruitment-schedule-vectors tests/team_recruitment_schedule
 target_link_libraries(team-recruitment-schedule-vectors PRIVATE ra2_sim)
 add_test(NAME team-recruitment-schedule-domain COMMAND team-recruitment-schedule-vectors --guards)
 
+add_executable(team-script-vectors tests/team_script_vectors.cpp)
+target_link_libraries(team-script-vectors PRIVATE ra2_sim)
 add_executable(team-cohesion-vectors tests/team_cohesion_vectors.cpp)
 target_link_libraries(team-cohesion-vectors PRIVATE ra2_sim)
+add_test(NAME team-script-domain COMMAND team-script-vectors --guards)
 add_test(NAME team-cohesion-domain COMMAND team-cohesion-vectors --guards)

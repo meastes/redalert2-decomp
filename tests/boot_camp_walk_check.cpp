@@ -260,7 +260,7 @@ std::string snapshot(const BootCampWalkWorld& world){
     for(const auto& [id,a]:world.actors()){
         const auto& p=world.positionState(id);
         out<<unsigned(a.flag32d)<<' '<<unsigned(a.flag32c)<<' '<<a.team4c4<<' '
-            <<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
+            <<a.field1b0<<' '<<a.valueD8<<' '<<a.transport588<<' '<<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
             <<unsigned(a.recruitable37a)<<' '<<unsigned(a.targetFlag404)<<' '<<unsigned(a.targetFlag57e)<<' '
             <<p.alternate228<<' '<<p.effect208<<' '<<p.target34<<' '<<p.mode1b8<<' '<<p.animation418<<' '
             <<p.footprintX454<<' '<<p.footprintY456<<' '<<unsigned(p.flag77)<<' '<<unsigned(a.object.mission.current373)<<' '
@@ -1767,11 +1767,27 @@ int main(int argc,char** argv){try{
                 "Actual fifth tick must activate and finish near regroup through resident admission");
             for(const auto& [id,a]:activated->actors())if(!activated->player(id))require(a.teamLeader579==1&&!a.target494&&a.route[0]==-1&&a.object.mission.queuedA0==5,
                 "Activated actual GIs must retain shared members and Guard destinations");
-            auto survivor=activated->clone();activated.reset();
+            const auto beforeCommand=snapshot(*scheduled);
+            int commandPlayer=-1;for(const auto& [id,a]:scheduled->actors())if(scheduled->player(id))commandPlayer=id;
+            require(commandPlayer>=0,"Script ownership fixture needs actual player");
+            // A nonnull owned field1B0 exercises the setter, separately from
+            // supplied null startup. Clone it through actual member identity.
+            for(const auto& [id,a]:activated->actors())if(!activated->player(id)){
+                auto& field=const_cast<InfantryWalkState&>(activated->actor(id));field.field1b0=&activated->actor(commandPlayer);field.valueD8=0xdeadbeefu;
+            }
+            auto command=activated->clone();activated.reset();
+            for(const auto& [id,a]:command->actors())if(!command->player(id))require(a.field1b0==&command->actor(commandPlayer),"Script field1B0 must rebind actual cloned identity");
+            command->tickObjectiveTeamRecruitment();
+            require(command->missionWorld().state().teamScriptCursor==0&&command->missionWorld().state().teamFlags[12]==1,
+                "Actual sixth tick must advance and finish original Script50");
+            for(const auto& [id,a]:command->actors())require(command->player(id)?a.valueD8==0:(a.valueD8==70&&!a.field1b0&&a.team4c4==command->missionWorld().objectiveTeamIdentity()),
+                "Script50 must write raw70 and clear1B0 on actual Team members, preserving player");
+            require(snapshot(*scheduled)==beforeCommand,"Executing a clone Script command must preserve recruited source");
+            auto survivor=command->clone();command.reset();
             const auto full=snapshot(*survivor);const auto fullMission=survivor->missionWorld().state();bool refused=false;
             try{survivor->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
             require(refused&&snapshot(*survivor)==full&&sameMissionState(survivor->missionWorld().state(),fullMission),
-                "Unjoined active Script tick must refuse before mutating cloned owners after source destruction");
+                "Unjoined command20 tick must refuse before mutation after source destruction");
             require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
                 "Diagnostic Team AI must preserve source owner and disabled live objectives");
         }
@@ -2032,6 +2048,9 @@ int main(int argc,char** argv){try{
         try{(void)trial.clone();}catch(const std::invalid_argument&){transportRefused=true;}
         require(transportRefused&&diagnostic.transport588==&unowned&&snapshot(trial)==transportBefore,
                 "Unsupported transport clone must preserve original ownership");diagnostic.transport588=nullptr;
+        diagnostic.field1b0=&unowned;const auto fieldBefore=snapshot(trial);bool fieldRefused=false;
+        try{(void)trial.clone();}catch(const std::invalid_argument& error){fieldRefused=std::string(error.what()).find("field1B0")!=std::string::npos;}
+        require(fieldRefused&&snapshot(trial)==fieldBefore,"Unknown1B0 pointer must refuse without source mutation");diagnostic.field1b0=nullptr;
         auto& mapDiagnostic=const_cast<MutableUnitMap&>(trial.map());
         const auto mapSlot=std::size_t(89*512+58);auto* savedCell=mapDiagnostic.table.at(mapSlot);mapDiagnostic.table.at(mapSlot)=nullptr;
         const auto splitBefore=snapshot(trial);bool splitRefused=false;

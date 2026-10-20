@@ -1,5 +1,9 @@
 # Friendly Infantry admission and the actual Team activation tick
 
+Successor: [TEAM_SCRIPT_1006.md](TEAM_SCRIPT_1006.md) now completes the sixth
+explicit tick's50/70 command. The earlier sixth-tick refusal below is historical;
+command20 at the seventh tick is the current guard.
+
 This closes the demonstrated anchor blocker for the first Day1 objective Team.
 The fifth explicit Team-AI tick now completes activation and near regroup on the
 four actual Other2 GIs. It queues Guard5 and clears their destinations/routes.

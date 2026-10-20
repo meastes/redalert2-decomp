@@ -2,6 +2,7 @@
 #include "sim/TechnoThreat.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamCohesion.hpp"
+#include "sim/TeamScript.hpp"
 #include "assets/MapWallOwner.hpp"
 #include "sim/TeamMembership.hpp"
 #include "sim/TeamRecruitment.hpp"
@@ -264,6 +265,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
             if(a.objectTag34!=missionWorld_->objectiveTeamTag())throw std::invalid_argument("Foreign cloned GI Tag");
             a.objectTag34=out->missionWorld_->objectiveTeamTag();
         }
+        if(a.field1b0){const auto* mapped=external(a.field1b0);if(!mapped)throw std::invalid_argument("Foreign cloned GI field1B0");a.field1b0=mapped;}
         a.target494=cell(a.target494);
         const auto& p=out->positions_.at(id);
         if(p.alternate228||p.effect208||p.target34)
@@ -431,7 +433,9 @@ void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
         },[&](const void* p,std::uint8_t value){
             for(auto& [id,a]:actors_)if(p==&a){a.teamLeader579=value;return;}
             throw std::invalid_argument("Foreign actual activation leader");
-        },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));});
+        },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));},
+        [&](const void* p){for(auto& [id,a]:actors_)if(p==&a){setTechnoField1B0(p,a.field1b0,nullptr);return;}throw std::invalid_argument("Foreign actual Script field1B0 member");},
+        [&](const void* p,std::uint32_t value){for(auto& [id,a]:actors_)if(p==&a){a.valueD8=value;return;}throw std::invalid_argument("Foreign actual Script D8 member");});
 }
 bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
     const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};

@@ -27,6 +27,8 @@ struct InfantryWalkState {
     double percentage468=0,multiplier470=1,veterancy118=0;
     const void* target494=nullptr;
     const void* effect25c=nullptr;
+    const void* field1b0=nullptr; // Supplied startup; complete6D6E50 setter.
+    std::uint32_t valueD8=0; // Supplied startup; Script50 stores the raw argument.
     const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;
     MissionTagState* objectTag34=nullptr;
