@@ -1,5 +1,17 @@
 # Infantry mission resume during tutorial recruitment
 
+[Actual Walk mission resume](WALK_MISSION_RESUME_1006.md) now joins the
+nonnull IPiggyback query/predicate, zero percentage and delayed Release on the
+existing GI/Walk/reference owners. Empty4C8B00 refill uses actual494/4AC; nonzero
+count still refuses. The predicate borrows existing moving34/inProcessing35,
+not an invented+45 field.4,356 original sequences verify these bounded children
+and parents with supplied atomic/unrelated effects. Discarded actual transfers
+now reach mission-control (raw Guard5 skips to radar removal); no partial clone
+is adopted or live Script20/Team/arrival/SDL objective scheduled. Retained38
+startup is supplied null, positive unstacking/ownership remain unjoined and
+nonnull38 cloning refuses. Next actual mission-control/entered503C00 children,
+then existing radar/wrapper owners before live tutorial progress.
+
 The first Day1 Team must transfer its existing GIs to the player through Script20.
 `InfantryMissionResume.hpp` reconstructs complete503C00, the actual E1 virtual414,
 and complete6D48F0. The discarded actual-GI transfer now enters4C6F10, stores

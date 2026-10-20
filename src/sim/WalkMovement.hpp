@@ -9,6 +9,9 @@ namespace ra2 {
 struct WalkMovementState {
     Coord destination,head;
     std::uint8_t moving34=0,inProcessing35=0,reallyMoving36=0;
+    // Supplied ordinary startup; borrowed by the recovered IPiggyback predicate.
+    // Nonnull retained locomotor ownership/unstacking remains guarded.
+    const void* piggyback38=nullptr;
 };
 // Borrow the same Foot/Object fields used by placement, never mirror a Drive.
 struct WalkMovementActor {

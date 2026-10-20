@@ -2,6 +2,7 @@
 #include "sim/TechnoThreat.hpp"
 #include "sim/TechnoHouseTransfer.hpp"
 #include "sim/InfantryMissionResume.hpp"
+#include "sim/WalkMissionResume.hpp"
 #include "sim/TechnoNullNotification.hpp"
 #include "sim/TechnoTypeCost.hpp"
 #include "sim/TeamAdmission.hpp"
@@ -240,6 +241,8 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
            map_->table[i]!=(cell<0?nullptr:&map_->cells[std::size_t(cell)].attributes.input))
             throw std::invalid_argument("Boot Camp preview has split map slot associations");
     }
+    for(const auto& [id,a]:actors_)if(a.walk.piggyback38)
+        throw std::invalid_argument("Boot Camp Walk retained locomotor clone remains unjoined");
     auto out=std::make_unique<BootCampWalkWorld>(assets_,mission_,source_,rules_,art_);
     // Discard the fresh startup bindings before replacing any borrowed owners.
     out->visibilityWorld_.reset();out->walking_.reset();out->missionWorld_.reset();
@@ -561,14 +564,13 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
                 };
                 (void)resumeTechnoMission(techno);
             };
-            foot.absentPiggyback454c70=[]{
-                throw std::invalid_argument("Foot resume Walk piggyback query remains unjoined");
+            foot.percentage4c8=[&](int lo,int hi){
+                if(lo||hi)throw std::invalid_argument("Foot resume requires positive-zero percentage");
+                zeroFootResumePercentage(a.percentage468);
             };
-            // The percentage and subsequent parent children remain unbound until
-            // the actual nonnull Walk query/lifetime path is recovered. No null
-            // locomotor or cleared1B0/Team surrogate is supplied here.
-            return resumeOrdinaryFootMission({a.resume59d,a.resume577,a.resumePending488,
-                a.object.mission.mission98,a.object.statusA8,positions_.at(id).animation418,a.field1b0},p,arg,foot);
+            return resumeWalkFootMission({a.resume59d,a.resume577,a.resumePending488,
+                a.object.mission.mission98,a.object.statusA8,positions_.at(id).animation418,a.field1b0},
+                a.walk,{globals_.references,a.references},p,arg,foot);
         };
         resume.special438=[&]{return std::uint32_t(a.resumeSpecial4b4!=-1);};
         resume.mission16c=[&]{return std::uint32_t(unitDiscoveryMission(a.object.mission));};
@@ -576,9 +578,14 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
             if(flag)throw std::invalid_argument("Resume QueueMission flag differs");
             queueUnitDiscoveryMission(a.object.mission,mission);
         };
+        resume.refill4c8b00=[&]{refillEmptyFootResumeDestination(a.target494,a.resumeCount4ac);};
+        resume.missionControl=[](int)->std::uint8_t{
+            throw std::invalid_argument("Infantry resume mission control remains unjoined");
+        };
         (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
             a.target494,a.team4c4},first,second,resume);
     };
+    services.sight424=[]{throw std::invalid_argument("House transfer radar removal remains unjoined");};
     // Owner and registration now use actual new House fields. Later radio/sight/
     // wrapper effects remain guarded. No disposable partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){

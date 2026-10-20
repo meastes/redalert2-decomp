@@ -1,5 +1,17 @@
 # Current target: the first authentic Day 1 transition
 
+[Actual Walk mission resume](WALK_MISSION_RESUME_1006.md) now joins the
+nonnull IPiggyback query/predicate, zero percentage and delayed Release on the
+existing GI/Walk/reference owners. Empty4C8B00 refill uses actual494/4AC; nonzero
+count still refuses. The predicate borrows existing moving34/inProcessing35,
+not an invented+45 field.4,356 original sequences verify these bounded children
+and parents with supplied atomic/unrelated effects. Discarded actual transfers
+now reach mission-control (raw Guard5 skips to radar removal); no partial clone
+is adopted or live Script20/Team/arrival/SDL objective scheduled. Retained38
+startup is supplied null, positive unstacking/ownership remain unjoined and
+nonnull38 cloning refuses. Next actual mission-control/entered503C00 children,
+then existing radar/wrapper owners before live tutorial progress.
+
 [Infantry mission resume](INFANTRY_MISSION_RESUME_1006.md) now reconstructs
 complete503C00/6D48F0 and a bounded4C6F10 path with supplied E_NOINTERFACE
 locomotor semantics. The discarded actual-GI transfer stores its actual59D and

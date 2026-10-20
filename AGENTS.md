@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/WALK_MISSION_RESUME_1006.md`. Actual Walk nonnull query/predicate,
+  zero percentage and late Release now compose on the real GI/Walk/reference
+  owners, followed by actual494/4AC empty refill. Predicate71FBA0 borrows existing
+  moving34/inProcessing35; relative+1D from Walk+18 is+35, not+45.4,356 original
+  sequences retain supplied atomic/unrelated children. Discarded transfer next
+  refuses mission-control (raw5 bypasses to radar removal). No partial adoption
+  or live Script20/Team/arrival/SDL objectives. Pointer38 startup is supplied null;
+  positive unstack/ownership remains guarded, nonnull38 cloning refuses. Next
+  actual mission-control/entered503C00 children, then existing radar/wrapper.
+
 - Read `docs/INFANTRY_MISSION_RESUME_1006.md`. Complete503C00/6D48F0 and
   bounded4C6F10 now compose on the discarded actual GI through59D=1 and the
   non29/null408 Techno path, then refuse the actual Walk piggyback query. The

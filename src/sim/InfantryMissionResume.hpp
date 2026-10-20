@@ -26,6 +26,12 @@ struct InfantryMissionResumeServices {
     std::function<std::uint32_t(int)> ability6d7910;
     std::function<void(int,int)> queue1d0;
 };
+// Complete4C8B00 early-return profiles. A present494 bypasses the vector;
+// otherwise the exact count4AC zero test applies (negative is not empty here).
+inline void refillEmptyFootResumeDestination(const void* const& target494,const std::int32_t& count4ac){
+    if(target494)return;
+    if(count4ac!=0)throw std::invalid_argument("Infantry resume nonempty destination vector remains unjoined");
+}
 // Complete503C00. Named children are separate evidence boundaries. Preserve
 // repeated virtual getters and late actor reads across each child invocation.
 inline std::uint8_t resumeInfantryMission(InfantryMissionResumeActor a,
@@ -89,16 +95,18 @@ struct FootMissionResumeActor {
 };
 struct FootMissionResumeServices {
     std::function<void(const void*,std::uint32_t)> techno6d48f0;
-    // Only454C70 returning E_NOINTERFACE with a null local is supported here.
-    // Actual Walk supplies a nonnull IPiggyback and must remain guarded until
-    // its query, predicate and delayed Release lifetime are joined.
-    std::function<void()> absentPiggyback454c70;
+    // Query returns a retained logical interface; the parent releases it after
+    // its later effects. Null represents the separate E_NOINTERFACE profile.
+    std::function<const void*()> queryPiggyback454c70;
+    std::function<std::uint32_t(const void*)> predicate14;
+    std::function<void(const void*)> release8;
     std::function<void(int,int)> percentage4c8;
     std::function<void(int,int,std::uint32_t)> store;
 };
 // Complete-to-return4C6F10 for the bounded ordinary E1 domain: no577 effect,
 // pending destination vector, entered418 animation or retained1B0; supplied
-// query454C70 yields E_NOINTERFACE/null, not the actual stock Walk interface.
+// query454C70 yields either E_NOINTERFACE/null or a nonnull interface whose
+// predicate low byte is false. Positive unstacking remains guarded.
 // Refuse at the entered child after preceding original stores, never clear
 // real targets/Team/locomotor state to manufacture this supported profile.
 inline std::uint8_t resumeOrdinaryFootMission(FootMissionResumeActor a,
@@ -107,12 +115,22 @@ inline std::uint8_t resumeOrdinaryFootMission(FootMissionResumeActor a,
     a.entered59d=1;if(s.store)s.store(0x59d,1,1);
     requireResume(s.techno6d48f0)(first,second);
     if(a.flag577)throw std::invalid_argument("Foot resume577 effect remains unjoined");
-    requireResume(s.absentPiggyback454c70)();
-    if(a.pending488>0)throw std::invalid_argument("Foot resume488 destination vector remains unjoined");
-    if(!(a.mission98==25&&a.statusA8)&&a.animation418!=-1&&std::uint8_t(second))
-        throw std::invalid_argument("Foot resume418 animation remains unjoined");
-    if(a.field1b0)throw std::invalid_argument("Foot resume retained1B0 destination remains unjoined");
-    requireResume(s.percentage4c8)(0,0);
+    requireResume(s.predicate14);requireResume(s.release8);
+    const auto local=requireResume(s.queryPiggyback454c70)();
+    try{
+        if(local&&std::uint8_t(s.predicate14(local)))
+            throw std::invalid_argument("Foot resume piggyback end remains unjoined");
+        if(a.pending488>0)throw std::invalid_argument("Foot resume488 destination vector remains unjoined");
+        if(!(a.mission98==25&&a.statusA8)&&a.animation418!=-1&&std::uint8_t(second))
+            throw std::invalid_argument("Foot resume418 animation remains unjoined");
+        if(a.field1b0)throw std::invalid_argument("Foot resume retained1B0 destination remains unjoined");
+        requireResume(s.percentage4c8)(0,0);
+    }catch(...){
+        // Native refusal cleanup; not an assertion of original exception behavior.
+        if(local)s.release8(local);
+        throw;
+    }
+    if(local)s.release8(local);
     return 0;
 }
 }
