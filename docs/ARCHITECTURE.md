@@ -1,5 +1,16 @@
 # Architecture and bounded milestone
 
+[Object placement](OBJECT_UNLIMBO_1006.md) now recovers complete5D3890 paths
+without entered radial creation, including its inline AlphaImage producer.624
+original roots compare1,052 ordered byte stores and all supplied child requests.
+The actual Boot Camp alpha diagnostic uses existing structure coordinates and
+Renderer projection/origin before the same construction/drawing/expiration/cleanup
+chain. Child services and Type/image/mask/heap/startup/reanchoring remain supplied;
+no complete production Object/Mark binding or nested-original frame proof. Actual
+registry/Type-image/scenario/heap associations remain before runtime adoption.
+No production startup/frame/sight/arrival/Objective1 scheduling, queue reset or
+surface swap; radial creation refuses. Only Apple Silicon macOS tested.
+
 [Alpha-animation lifetime](ALPHA_LIFECYCLE_1006.md) now joins complete associated/
 default construction, base initialization, expiration, lazy cleanup and derived/
 base deleting destruction on the same record/Renderer table and both physical

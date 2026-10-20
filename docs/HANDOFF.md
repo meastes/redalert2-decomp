@@ -1,5 +1,52 @@
 # Handoff — original Boot Camp recovery
 
+## Object placement and AlphaImage producer — 2026-10-19
+
+Read [OBJECT_UNLIMBO_1006.md](OBJECT_UNLIMBO_1006.md). Complete5D3890 parent paths
+without entered radial creation now preserve entry/permission gates, ordered
+limbo/redraw stores, Type adjustment, low-byte Mark/restoration, live active/layer/
+logic gates and inline AlphaImage production.624 original roots match1,052 direct
+byte stores and ordered child requests, including independent Type/image queries,
+signed whole-canvas centering, wrapped origins, allocation failure and late loading/
+redraw dimensions. All called children are supplied in this parent proof; earlier
+constructor/projection proofs remain separate. No nested-original startup claim.
+
+The actual Boot Camp diagnostic uses structure1019675's actual coordinates and
+Renderer projection/origin to create the same alpha record, then retains queued
+point/rectangle drawing, expiration and shared-registry cleanup. Type/image/mask/
+stack allocation/free, loading1 and subsequent per-Cell drawing reanchoring remain
+supplied. The complete parent is not bound to production Object/Mark owners. No
+production startup/frame/cleanup/sight/arrival/Objective1 schedule, surface swap or
+queue reset is enabled. Existing walking remains unchanged.
+
+227 native/226 sanitizer CTests,67 Python guards, both actual owners and SDL256ticks
+pass. Each build replays624 new plus1,081 lifecycle original answers with zero
+misses and current native.38 earlier runner/code identities and both composition
+binaries are unchanged; two retained reports include the whole CMake file whose
+only change appends this unrelated target/test after byte-identical prior content.
+Retained proofs are not new verdicts or relabelled receipts. Horizontal left/right
+GI capture hashes remain unchanged. Local verification is not independent acceptance.
+
+Final original generation.206s; builds27.749/29.118s; actual owners13.189/82.101s;
+new native comparisons.020/.141s; test entry points8.548/24.094s; Python4.780s;
+actual desktop SDL6.919s. Concurrent costs are nonadditive. Initial focused build,
+first failed original attempt, manual inspection/repair and total wall time were
+not measured. Initial oracle auxiliary-interface ABI failure is preserved; corrected
+593-root origin and expanded624-root origin are separate. Sandbox SDL enumeration
+failed in9.098s; fresh host-desktop attempt passed. Exact commands, costs, original
+provenance and audits:`private/object-unlimbo-20261019/`; delivery receipt:
+`private/object-unlimbo-receipt-a1.json`.
+
+Next recover actual global registry initializer/shutdown and generic registry
+startup, Type+AC asset/scenario associations and heap ownership before adopting
+creation. Then finish remaining phase1 and original0/1/map-callback/2 on existing
+owners before production frame/reset wiring. Genuine sight/arrival/mission-effect
+gates still precede ordinary Objective1. Do not replace missing startup with an
+empty registry. Radial-indicator creation remains explicitly refused. Try existing
+walking:`./run.command --boot-camp-walk`; only Apple Silicon macOS tested. Both
+games incomplete; goal active. No workers/runtime-read expansion, Windows/transfer/
+download/system/Xcode/DRM change, new dependency or proprietary shipment.
+
 ## Alpha-animation construction and lifetime — 2026-10-19
 
 Read [ALPHA_LIFECYCLE_1006.md](ALPHA_LIFECYCLE_1006.md). Complete41EBE0/41ED70,
