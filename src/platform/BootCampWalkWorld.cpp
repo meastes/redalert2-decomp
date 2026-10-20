@@ -3,6 +3,7 @@
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamMembership.hpp"
 #include "sim/TeamRecruitment.hpp"
+#include "sim/MissionScriptState.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/HouseActorThreatCells.hpp"
 #include "assets/MapCoordinateCell.hpp"
@@ -375,7 +376,7 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     const auto actorId=[&](const void* p){for(const auto& [id,a]:actors_)if(p==&a)return id;throw std::invalid_argument("Foreign actual Team permission member");};
     TeamAnchorServices services{globals_.loading,actors_.size()};
     services.type24=[&]()->auto&{return type;};
-    services.script668870=[&](const void* script){if(!script||missionWorld_->state().teamScriptCursor!=-1)throw std::invalid_argument("Entered Team Script lookup unjoined");return -1;};
+    services.script668870=[&](const void* script){return missionWorld_->objectiveTeamScriptAction(script).action;};
     services.foot=[&](const void* p){const auto& a=actor(p);return TeamAnchorFoot{p,a.teamNext4c8,a.onMap7d,a.health6c,a.flag76,a.teamLeader579,a.flag32d,a.ground.position};};
     services.kind2C=[&](const void* p){return actor(p).object.kind;};
     services.type80Count52C=[](const void*){return 0;}; // Supplied E1 Type field startup.

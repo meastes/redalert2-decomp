@@ -16,6 +16,7 @@
 #include "render/RadarTerrain.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
+#include "sim/MissionScriptState.hpp"
 #include <type_traits>
 #include <iostream>
 #include <sstream>
@@ -299,7 +300,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
            a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
            a.soundController,a.createTeamRequests,a.createTeamId,a.createTeamArgument,a.teamCreationDepth,
-           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamMemberCount,a.teamThreat,a.teamTaskCounts,a.teamTagInstances,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.teamTagConstructed,a.teamTriggerConstructed,a.teamScriptConstructed,a.teamTagTriggerBound,a.teamTriggerEnabled,a.teamScriptCount,a.teamScriptCursor,a.teamTriggerControlBound,a.triggerControlCount,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
+           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamMemberCount,a.teamThreat,a.teamTaskCounts,a.teamTagInstances,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.teamTagConstructed,a.teamTriggerConstructed,a.teamScriptConstructed,a.teamTagTriggerBound,a.teamTriggerEnabled,a.teamScriptCount,a.teamScriptCursor,a.teamFlags,a.teamScriptActionCount,a.teamTriggerControlBound,a.triggerControlCount,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
            a.revealHouse,a.revealObject,a.revealTrigger,a.revealPackedCell)!=
        std::tie(
            b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
@@ -309,7 +310,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
            b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
            b.soundController,b.createTeamRequests,b.createTeamId,b.createTeamArgument,b.teamCreationDepth,
-           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamMemberCount,b.teamThreat,b.teamTaskCounts,b.teamTagInstances,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.teamTagConstructed,b.teamTriggerConstructed,b.teamScriptConstructed,b.teamTagTriggerBound,b.teamTriggerEnabled,b.teamScriptCount,b.teamScriptCursor,b.teamTriggerControlBound,b.triggerControlCount,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
+           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamMemberCount,b.teamThreat,b.teamTaskCounts,b.teamTagInstances,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.teamTagConstructed,b.teamTriggerConstructed,b.teamScriptConstructed,b.teamTagTriggerBound,b.teamTriggerEnabled,b.teamScriptCount,b.teamScriptCursor,b.teamFlags,b.teamScriptActionCount,b.teamTriggerControlBound,b.triggerControlCount,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
            b.revealHouse,b.revealObject,b.revealTrigger,b.revealPackedCell))return false;
     for(std::size_t i=0;i<a.controlledTimers.size();++i)
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
@@ -1741,10 +1742,34 @@ int main(int argc,char** argv){try{
         require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
         {
             const auto untouched=snapshot(trial);auto recruitment=trial.clone();
+            auto& mission=recruitment->missionWorld();
+            require(mission.state().teamScriptActionCount==2&&!mission.objectiveTeamScriptHasCurrent()&&
+                mission.objectiveTeamScriptAction().action==-1&&mission.nextObjectiveTeamScriptAction().action==50&&
+                mission.nextObjectiveTeamScriptAction().argument==70,"Actual Script must retain initial cursor and numeric commands");
+            require(mission.refreshObjectiveTeamReadiness(),"New empty Team readiness must survive");
+            const auto empty=mission.state().teamFlags;
+            require(empty[6]==1&&empty[5]==0&&empty[2]==0&&empty[9]==1&&empty[10]==0,
+                "Empty Team must retain original readiness gates without clearing pending refresh");
+            require(mission.resetObjectiveTeamScript()&&mission.advanceObjectiveTeamScript()&&
+                mission.objectiveTeamScriptHasCurrent()&&mission.objectiveTeamScriptAction().action==50&&
+                mission.objectiveTeamScriptAction().argument==70,"Actual Script first cursor differs");
+            auto intermediate=recruitment->clone();auto scriptClone=intermediate->clone();intermediate.reset();
+            auto& copiedScript=scriptClone->missionWorld();
+            require(copiedScript.objectiveTeamScriptAction().action==50&&copiedScript.advanceObjectiveTeamScript()&&
+                copiedScript.objectiveTeamScriptAction().action==20&&copiedScript.objectiveTeamScriptAction().argument==13&&
+                mission.state().teamScriptCursor==0,"Script clone must rebind backing and advance independently after source destruction");
+            require(!copiedScript.advanceObjectiveTeamScript()&&!copiedScript.objectiveTeamScriptHasCurrent()&&
+                copiedScript.resetObjectiveTeamScript()&&copiedScript.state().teamScriptCursor==-1&&mission.state().teamScriptCursor==0,
+                "Exhaustion/reset must preserve independent actual Script owners");
             std::size_t recruited=0;
             while(recruitment->recruitObjectiveTeamSlot(0)){
                 require(++recruited<=recruitment->actors().size(),"Original candidate recruitment failed to converge");
                 require(recruitment->missionWorld().state().teamMemberCount==recruited,"Selected candidate must join the same actual Team");
+                require(mission.refreshObjectiveTeamReadiness(),"Populated actual Team must survive readiness refresh");
+                const auto flags=mission.state().teamFlags;
+                require(flags[5]==std::uint8_t(recruited==4)&&flags[4]==std::uint8_t(recruited==4)&&
+                    flags[6]==std::uint8_t(recruited!=4)&&flags[9]==0&&flags[10]==0&&
+                    (recruited!=4||flags[7]==1),"Actual partial/full readiness flags differ");
             }
             require(recruited==4&&recruitment->missionWorld().state().teamTaskCounts[0]==4&&snapshot(trial)==untouched,
                 "Original candidate scan must recruit four existing Other2 GIs without source mutation");

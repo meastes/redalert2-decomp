@@ -12,6 +12,8 @@
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamMembership.hpp"
 #include "sim/TeamRecruitment.hpp"
+#include "sim/TeamReadiness.hpp"
+#include "sim/MissionScriptState.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
@@ -214,6 +216,8 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionTriggerConstructionView> teamTriggerConstruction;
     std::unique_ptr<MissionTagConstructionType> teamTagConstructionType;
     MissionScriptConstructionRecord teamScript;
+    std::vector<MissionScriptAction> teamScriptActions;
+    std::int32_t teamScriptActionCount=0;
     bool teamTagConstructed=false,teamTriggerConstructed=false,teamScriptConstructed=false;
     std::int32_t scriptCount=0,scriptCapacity=8,scriptIncrement=10;std::uint8_t scriptAllocated=1;
     std::array<const void*,8> scriptBacking{};std::span<const void*> scriptSlots{scriptBacking};
@@ -585,6 +589,22 @@ struct BootCampMissionWorld::Impl {
         teamTriggerConstruction=std::make_unique<MissionTriggerConstructionView>(MissionTriggerConstructionView{teamTrigger->base,teamTrigger->view,teamTrigger->typePointer,teamTrigger->next});
         teamTagConstructionType=std::make_unique<MissionTagConstructionType>(MissionTagConstructionType{&teamTag->type,teamFirstType});
         teamTagType=&teamTag->type;
+        // Supplied map-to-ScriptType startup, separate from recovered cursor algorithms.
+        for(std::size_t i=0;i<source.section("07B0C37C").size();++i){
+            const auto entry=source.get("07B0C37C",std::to_string(i));if(entry.empty())break;
+            const auto comma=entry.find(',');if(comma==std::string::npos)throw std::invalid_argument("Malformed actual Team Script entry");
+            teamScriptActions.push_back({integer(entry.substr(0,comma)),integer(entry.substr(comma+1))});
+        }
+        if(teamScriptActions.empty())throw std::invalid_argument("Actual Team Script commands required");
+        teamScriptActionCount=std::int32_t(teamScriptActions.size());
+    }
+    MissionScriptTypeState scriptTypeState(const void* identity)const{
+        if(identity!=&teamScriptTypeIdentity)throw std::invalid_argument("Foreign actual Script Type");
+        return {teamScriptActionCount,teamScriptActions};
+    }
+    void requireObjectiveScript(const void* expected=nullptr)const{
+        if(!teamConstructed||!teamScriptConstructed||createdTeam.script28!=&teamScript||(expected&&expected!=&teamScript))
+            throw std::invalid_argument("Actual objective Script owner required");
     }
     void constructObjectiveTeam(const void* house){
         if(teamConstructed)throw std::invalid_argument("Repeated Objective1 Team construction unsupported");
@@ -791,6 +811,7 @@ struct BootCampMissionWorld::Impl {
         for(std::size_t i=0;i<teamActions.size();++i)out.teamActions[i]->next=pointer(teamActions[i]->next);
         out.teamTriggerPermissions=teamTriggerPermissions;out.teamTriggerNext=pointer(teamTriggerNext);out.teamFirstType=pointer(teamFirstType);
         out.teamScript=teamScript;out.teamScript.type24=pointer(teamScript.type24);
+        out.teamScriptActions=teamScriptActions;out.teamScriptActionCount=teamScriptActionCount;
         out.scriptCount=scriptCount;out.scriptCapacity=scriptCapacity;out.scriptAllocated=scriptAllocated;out.scriptIncrement=scriptIncrement;
         for(std::size_t i=0;i<scriptBacking.size();++i)out.scriptBacking[i]=pointer(scriptBacking[i]);
         out.teamConstructed=teamConstructed;out.teamTypeCount=teamTypeCount;out.teamHouseFlag=teamHouseFlag;
@@ -1121,13 +1142,42 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
             if(!w.createdTeam.house2C)throw std::invalid_argument("Unbound live Team House");return w.createdTeam.house2C->identity;},w.createdTeam.values84};
     auto bound=services;
     if(!bound.script668870)bound.script668870=[&](const void* script){
-        if(script!=&w.teamScript||!w.teamScriptConstructed||w.teamScript.cursor2C!=-1)
-            throw std::invalid_argument("Objective Team Script cursor lookup unjoined");
-        return -1; // Inspected668870 cursor-1 branch; interpretation/advance unjoined.
+        w.requireObjectiveScript(script);
+        return currentMissionScriptAction(w.teamScript,[&](const void* type){return w.scriptTypeState(type);}).action;
     };
     return canAdmitTeamFoot(team,foot,slot,bound);
 }
 const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
+bool BootCampMissionWorld::refreshObjectiveTeamReadiness(){
+    auto& w=*impl_;if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Actual readiness Team required");
+    std::vector<TeamAdmissionEntry> entries;const auto taskId=w.source.get("0B197B7C","TaskForce");
+    for(int i=0;i<6;++i){const auto entry=w.source.get(taskId,std::to_string(i));if(entry.empty())break;
+        const auto comma=entry.find(',');if(comma==std::string::npos)throw std::invalid_argument("Malformed actual TaskForce count");
+        entries.push_back({integer(entry.substr(0,comma)),nullptr});
+    }
+    const auto count=std::int32_t(entries.size());TeamAdmissionTaskForce task{count,entries};
+    const std::uint8_t ab=0,a7=0;TeamReadinessType type{ab,a7,task}; // Supplied original-Type startup fields.
+    TeamReadinessServices services{{},{},{},{},{},w.emptyCell,{}};
+    services.type24=[&]()->auto&{return type;};
+    // Scenario Tag866164 notification and Team deleting destructor are not bound.
+    // Their entered paths refuse rather than adopting empty recipients/no-op free.
+    return refreshTeamReadiness(w.createdTeam,services);
+}
+MissionScriptAction BootCampMissionWorld::objectiveTeamScriptAction(const void* expected)const{
+    const auto& w=*impl_;w.requireObjectiveScript(expected);
+    return currentMissionScriptAction(w.teamScript,[&](const void* type){return w.scriptTypeState(type);});
+}
+MissionScriptAction BootCampMissionWorld::nextObjectiveTeamScriptAction()const{
+    const auto& w=*impl_;w.requireObjectiveScript();
+    return nextMissionScriptAction(w.teamScript,[&](const void* type){return w.scriptTypeState(type);});
+}
+bool BootCampMissionWorld::resetObjectiveTeamScript(){impl_->requireObjectiveScript();return resetMissionScript(impl_->teamScript);}
+bool BootCampMissionWorld::advanceObjectiveTeamScript(){
+    auto& w=*impl_;w.requireObjectiveScript();return advanceMissionScript(w.teamScript,[&](const void* type){return w.scriptTypeState(type);});
+}
+bool BootCampMissionWorld::objectiveTeamScriptHasCurrent()const{
+    const auto& w=*impl_;w.requireObjectiveScript();return missionScriptHasCurrent(w.teamScript,[&](const void* type){return w.scriptTypeState(type);});
+}
 bool BootCampMissionWorld::recruitObjectiveInfantrySlot(std::int32_t slot,const TeamRecruitmentServices& input){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||slot<0||slot>=6)
@@ -1194,6 +1244,7 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
         if(&missionTriggerControlSlot(*impl_->controlRegistry,i)==impl_->teamTriggerControl.get())out.teamTriggerControlBound=true;
     out.teamMemberCount=impl_->createdTeam.value48;out.teamThreat=impl_->createdTeam.value4C;
     out.teamTaskCounts=impl_->createdTeam.values84;out.teamTagInstances=impl_->teamTag->instances;
+    out.teamFlags=impl_->createdTeam.flags74;out.teamScriptActionCount=impl_->teamScriptActionCount;
     out.teamConstructed=impl_->teamConstructed;out.teamTypeCount=impl_->teamTypeCount;
     out.teamTagChildRequests=impl_->teamTagChildRequests;out.teamScriptChildRequests=impl_->teamScriptChildRequests;
     out.teamRegistryCounts={impl_->teamRegistryCount[0],impl_->recipientCount,impl_->teamRegistryCount[1],impl_->teamRegistryCount[2]};

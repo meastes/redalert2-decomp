@@ -25,6 +25,7 @@ namespace ra2 {
 struct TeamMembershipType;struct TeamMemberFoot;struct TeamMembershipServices;struct TeamConstructionRecord;
 struct TeamAdmissionFoot;struct TeamAdmissionServices;
 struct TeamRecruitmentServices;
+struct MissionScriptAction;
 class AssetStore;
 class OwnedMessagePresentation;
 struct BuildingFrameRegistry;
@@ -56,6 +57,12 @@ public:
     bool canAdmitObjectiveFoot(TeamAdmissionFoot,const void* e1Type,std::int32_t& slot,const TeamAdmissionServices&)const;
     bool addObjectiveTeamMember(TeamMemberFoot,const TeamMembershipServices&,const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>&);
     bool recruitObjectiveInfantrySlot(std::int32_t,const TeamRecruitmentServices&);
+    bool refreshObjectiveTeamReadiness(); // Explicit dependency seam, no Team AI schedule.
+    MissionScriptAction objectiveTeamScriptAction(const void* expectedScript=nullptr)const;
+    MissionScriptAction nextObjectiveTeamScriptAction()const;
+    bool resetObjectiveTeamScript();
+    bool advanceObjectiveTeamScript();
+    bool objectiveTeamScriptHasCurrent()const;
     const void* objectiveTeamIdentity()const;
     MissionTagState* objectiveTeamTag()const;
     std::array<const void*,3> objectiveTeamLinks()const;
@@ -179,6 +186,8 @@ public:
         std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
         std::uint32_t teamMemberCount=0,teamThreat=0;
         std::array<std::uint32_t,6> teamTaskCounts{};
+        std::array<std::uint8_t,16> teamFlags{};
+        std::int32_t teamScriptActionCount=0;
         std::int32_t teamTagInstances=0;
         bool teamConstructed=false;std::int32_t teamTypeCount=0;
         bool teamTagConstructed=false,teamTriggerConstructed=false,teamScriptConstructed=false,teamTagTriggerBound=false;

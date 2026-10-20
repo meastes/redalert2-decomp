@@ -1,5 +1,16 @@
 # Architecture and bounded milestone
 
+[Team readiness and Script state](TEAM_READINESS_1006.md) now bind complete
+6B8BB0/6B6B30 and Script current/next/reset/advance/has-current algorithms to the
+actual first-objective Team/Script.562 original sequences compare ordered stores,
+child requests and results; Tag notification/destruction remain supplied in that
+proof. Actual-owner checks cover empty/partial/full recruitment and independent
+Script clones after source destruction. Map-to-Type initialization and TypeAB/A7
+remain supplied; numeric commands imply no dispatch/transfer effects. This remains
+unscheduled. Next recover bounded complete Team AI6B7AD0, including entered
+6BA1A0 continuation and its actual children before runtime adoption. No workers,
+new runtime reads or hardcoded fill loop. Exact scopes/commands/costs: note/handoff.
+
 [Infantry recruitment](TEAM_RECRUITMENT_1006.md) now selects an existing GI through
 complete-to-return6B91C0 kind16 paths, actual group/XY distance and ordinary E1
 null-target clear, then composes the recovered admission/AddMember on actual
