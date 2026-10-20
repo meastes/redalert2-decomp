@@ -1,26 +1,26 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A9 advance it; **the full goal remains active and incomplete**.
+Batches A1–A10 advance it; **the full goal remains active and incomplete**.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
 
-## Ownership and current accepted state
+## Ownership and accepted state
 
 This chat (`01a1594a-44a8-7b41-ae16-ebf829044e71`) owns build, shared declarations,
-acceptance/integration and canonical state. Use up to two medium source/review
-workers in isolated private outputs/frozen inputs; owner also medium. Both workers
-may recover source, rotating author-independent review through owner/peer. Native
-work remains at `3b46136`. No other chat's goal changed/formal release claimed.
+acceptance/integration and canonical state. Up to two medium workers recover
+source/review in isolated private outputs/frozen inputs; owner also medium.
+Rotate author-independent review through owner/peer. Native work remains at
+`3b46136`; no other chat's goal changed or formal release claimed.
 
-Latest [A9](ORIGINAL_TARGET_BATCH_20261020_A9.md): **6,705 nonoverlapping matched
-source intervals /208,822 C++ body bytes /56,947 frozen NOP padding bytes**.
-Adds24 append and20 live registry lookup/allocation intervals /4,540 body bytes.
-Packaged all **4,485,392 supplied bytes** match SHA256
+Latest [A10](ORIGINAL_TARGET_BATCH_20261020_A10.md): **6,763 nonoverlapping
+matched source intervals /215,781 C++ body bytes /57,572 frozen NOP padding bytes**.
+Adds58 intervals /6,959 body bytes:281-byte nonleaf initializer plus57 factory-like
+wrappers. Packaged all **4,485,392 supplied bytes** match SHA256
 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
-Raw linker output differs; retained original headers/padding/overlay are explicit.
-**3,504,036 logical `.text` bytes remain original scaffold**, not all code.
+Raw linker output differs; retained headers/padding/overlay are explicit.
+**3,496,452 logical `.text` bytes remain original scaffold**, not all code.
 Intervals are not certified original functions or whole-game percentages. Most
 source recovery and substantial classification/types/ABI work remain.
 
@@ -28,44 +28,50 @@ source recovery and substantial classification/types/ABI work remain.
 
 Private root: `private/original-target-20261020/`.
 
-- Final manifest: `build/goal-a9-fresh-composed/accepted.json`, SHA256
-  `fb1066b858c2e00b64ee88631cad6d1ef04f3a8a7e8ec34e23236e82c2ac30b6`.
-  Exact four-component union, composition38.584s; unchanged A8 plus fresh24/5/15.
-- Parent fresh source/full-reference runs:
-  `build/rebuild-1792518321077809000/` (append24,13.741s),
-  `build/rebuild-1792518462795685000/` (registry5 from21-source attempt,13.764s),
-  `build/rebuild-1792518645773993000/` (refined15,13.084s).
-- Accepted source bodies independently reviewed by owner:
-  `owner-review-a9/{append24-source-review.json,registry21-source-review.json}`,
-  V4 provenance checks and refined15 source/body identity+membership receipt.
-- Original registry gap freeze: `owner-original-registry-gap-a9/`; baseline
-  functions unchanged; gapSHA
-  `0f8a82bfa5e2e54019d4f8b45d9f5ceb890fdacadc4588ae674ba3627d879abb`.
-  Other-worker independent original review:
-  `goal-recovery-append24-a9/peer-registry-gap-review/receipt.json`, SHA256
-  `240e04a273bff5bfbe3fffb8f8e8ffb0152989046578494933a9fec97653e830`.
-  Twenty ready incl initial5,15 original splits,131-byte bodies unchanged,
- 13 NOP each;41def0 remains refused. Unknown suffixes/computed refs stay uncertain.
-- Final mappings/union/actual artifacts/ledger inspected in
-  `goal-coverage-a9/REVIEW_A9_FINAL.md`, `HANDOFF_A9_FINAL.md` and JSON reports.
-  All6,705 transferred sections/bindings, four linked payloads,3,127,748 zero-tail
-  bytes and packaged file pass. Registry source author performed artifact/ledger
-  checks; independent source review owner, original-gap owner+other-worker review
-  are separate roles. Reviewer did not rerun compiler/linker; owner did.
-- Ledger: `goal-coverage-a9/final-source-ledger-a9/partition.jsonl`, SHA256
-  `dc068ca158bc71968dccdbf3bb1fec222e5e54036794f0b014d4e362922c08f8`:
-  72,419 ranges cover every file byte. Existing8,245 archive-identity bytes remain
-  scaffold, zero source credit/library exceptions;16 instruction/data-conflict
-  and9 body-without-instruction bytes unresolved. Prior virtual/category evidence,
-  A5 helper sidecar and A8 pow541text/12data classification-only sidecar remain.
-- Failed lookup3: `goal-recovery-lookup3-a9/final-evidence.json`, SHA256
-  `f79f076e197880178a1472451340b0ea4914b862cd462e416ab7d0f8c6b19b7f`.
-  Two source attempts/24 variants/zero accepted, no more tuning; full208 size but
- 57 differing best bytes. Initial registry16 misses preserved before new proof.
-- `build/goal-a9-fresh-composed/checkpoint-cost-scope.json`:603.675s first source
-  generation-completion UTC to composition receiptmtime UTC,4,540 body bytes.
-  Includes concurrent development/reviews/repair/wait/integration; excludes earlier
-  prep/final artifact review/docs. No whole-turn/compiler/token-efficiency claim.
+- Final manifest: `build/goal-a10-fresh-composed/accepted.json`, SHA256
+  `429cc0e10efac56a089c0ba31234c0d9f917768a2fd9c26c138b162b05939d01`.
+  Exact A9+fresh initializer+fresh factory union; composition44.156s.
+- Owner fresh source/full references:
+  `build/rebuild-1792519158948628000/` (initializer281,12.976s),
+  `build/rebuild-1792519723683373000/` (factory57,13.835s).
+- Initializer281 first-source match, independent owner layout/all42-store/global-
+  read/ABI proof and V4 checks in `owner-review-a10/`. Factory57 independent
+  complete source/actual operand/CFG/ABI/refs review in
+  `goal-coverage-a10/independent-factory57-source-review.json`, strict/fresh mapping
+  reports. Caller ctor variants include one dataABD408+zero; preserve actual args,
+  not a universal zero-argument/all-zero model. No helper/data implementation credit.
+- Coherent original seeded factory repair:
+  `goal-recovery-factory-a10/seeded-factory-cfg-v1/` functionsSHA
+  `5b41afa1757ff1a04d1bdf4723b42ae7795b7f46488a650b0b3e3786cdca48e0`,
+  gapSHA `76d1285f957de8fadd2cd3da1a2b1a99abfff8862513c9f58798826b8a4a1757`.
+  All16,331 rows retained,57 bodies extended by original reachable CFG evidence;
+  old993,622 gap bytes=new989,956+3,666 newly classified instruction bytes.
+  Owner original discovery, peer independent exclusions/freeze, owner recheck/
+  approval before source: `owner-factory-original-a10/`,
+  `goal-recovery-factory-a10/review-receipt.json` and freeze files. No baseline
+  body/gap mixing or candidate/compiler bounds. Fifteen entries remain unchanged:
+  one initial refusal,14 affected by22 unresolved raw words into added code.
+  NOP refs zero; computed refs still uncertain. All raw details/failures preserved.
+- Final strict union/actual sections/bindings/payloads/zero tails/file and ledger:
+  `goal-coverage-a10/REVIEW_A10_FINAL.md`, `HANDOFF_A10_FINAL.md` and JSONs.
+  All6,763 actual transferred sections/bindings, four logical payloads and
+  3,127,748 zero-tail bytes pass. Reviewer did not execute linker; owner did.
+- Ledger: `goal-coverage-a10/final-source-ledger-a10/partition.jsonl`, SHA256
+  `132557bde488bc47ea967741a875ba0914235a902746348e878ad2871cf716db`:
+  72,420 ranges cover every file byte. Existing8,245 archive identity bytes remain
+  scaffold, zero source credit/library exceptions. Sixteen instruction/data-conflict
+  and nine body-without-instruction bytes unresolved. Prior virtual/category,
+  A5 helper sidecar and A8 pow541text/12data identity evidence remain intact.
+- Failed bounded larger models:732ea0,4c2930,5feb60; each first source plus one
+  correction/four standard options,zero accepted. Final evidence in
+  `goal-recovery-nonleaf-init-a10/`, `goal-recovery-foot-init-a10/`,
+  `goal-recovery-raster-a10/`. No further tuning/guessed bindings/tail adoption.
+  Raster425 body itself mismatched; separate7-NOP gap/end5fed10 lacks entryrefs,
+  including scoped raw call/pointer search. Keep both failure scopes distinct.
+- `build/goal-a10-fresh-composed/checkpoint-cost-scope.json`:774.676s first source
+  generation-completion UTC to composition receiptmtime UTC,6,959 new body bytes.
+  Includes model failures/repair/original review/wait/integration; excludes earlier
+  prep/final review/docs. No whole-turn/compiler/token-efficiency claim.
 
 Tracked COFF reader stays A5 indexed SHA256
 `71a08ef7b773681db733dfae265d763056435a10012d01c735bcc04a812228e8`;
@@ -76,41 +82,42 @@ artifacts but no measured saving (16.652s candidate / 15.564s control), so was n
 adopted: `build/integrator-index-a6/final-evidence.json`. No optimization source
 credit. Native code/proofs remain unchanged.
 
-## Live state and next ready work
+## Live state and next useful work
 
-Both medium workers completed A9 and report no active jobs. Verify actual agents/
-command handles; do not restart live commands due to observation expiry. No
-supervisor/automation exists. User throughput adjustments in the process note:
-prioritize likely accepted body bytes per elapsed effort, larger/less repetitive
-source models alongside useful sweeps, rotating independent review, combine small
-families and cap four completed pending components overall/two per worker.
-Do not micro-optimize builds without a measured material bottleneck.
+Both medium workers completed A10 and report no running jobs. Verify actual agents/
+command handles; never restart a live command due to observation expiry. No
+supervisor/automation exists. User throughput policy: likely accepted body bytes
+per elapsed effort, larger/less repetitive models alongside productive sweeps,
+rotate independent review, combine small families, cap four completed pending
+components overall/two per worker. No build micro-optimization without material
+measured bottleneck. Preserve real manual/repair/elapsed cost limits.
 
-1. Larger scoped original opportunities: `owner-large-opportunities-a9/`.
-   Frozen baseline200–1600-byte candidates, no FP/SEH in screen, bounded calls/
-   branches;226 hypotheses, not acceptance or a source-completion denominator.
-   Initial nonleaf field/call models:498a50(281),732ea0(548),4c2930(816).
-   Inspect actual original CFG/ABI/refs/extents and old miss evidence, then ordinary
-   C++ for ordered mixed-width stores plus real base/embedded initializer calls.
-   Temporary names/types remain qualified; declared children earn no body credit.
-   Learn reusable transforms and sweep related larger routines; keep repair bounded.
-2. Missing-ref investigation `goal-coverage-a9/investigate_missing_refs.py` remains
-   unfinished after EXTERNAL-address failure; seeded664998->6684f0 call is a verified
-   lead only. Existing append61b640/6684f0 and15 lookup hypotheses remain held;
-   do not fabricate refs or promote incomplete discovery into automatic eligibility.
-3. Seeded factory72 bodies ending at allocator782017 are truncated by incorrect
-   non-return metadata; no full source until independently versioned original
-   CFG/body/gap repair and independent review. Complete refcount73 is a possible
-   later sweep, lower priority than larger productive models. No source there yet.
-4. Preserve registry41def0 refusal, A8 two constructor refusals, A7 five destructor
-   refusals, A6 thirteen cleanup/four copy misses, A2 41 FP, A3 seven loops,
-   A4 37 and A5 18 misses. Resize35 remains zero accepted across recorded recipes.
-   No masks, prefix/tail acceptance, compiler-derived bounds or hidden exceptions.
-5. Freshly compile changed populations, combine with unchanged accepted state and
-   check every file byte. Preserve actual population ownership; never compile a
-   union as one source population. Overlay ledger, retain failures and real costs.
+1. Use learned nonleaf typed-layout and member-call models for fresh related
+   algorithms; do not resume three closed A10 misses. Larger opportunity evidence:
+   `owner-large-opportunities-a9/{opportunities.jsonl,linear-mixed-init-candidates.json}`.
+   These are original-only hypotheses, not measured source readiness/denominators.
+   New varied table/arithmetic7219c0(310 bytes) and packed converter4ff050(277)
+   are potential control-flow/width models. Original widths/shifts/memory aliases,
+   CFG/call ABI/refs/extents must be inspected before source.
+2. Candidate families in existing A6 rank (check actual prior miss evidence):17 copy-like136-byte
+   methods (e.g46cbf0, static vtable-slot callback needs precise ABI/model), and18
+   derived initializer93-byte methods (e.g46d1f0) extend prior state/allocate models.
+   Freeze actual original fields/calls/gaps; don't infer member-call targets from
+   a static vtable slot, normalize types or trim missing tails. These can accompany
+   larger unique experiments; prioritize body yield over count.
+3. Keep all15 factory original conflicts uncompiled. Older missing-ref investigation
+   `goal-coverage-a9/investigate_missing_refs.py` remains unfinished; seeded
+   664998->6684f0 call is only a corroborated lead. Append61b640/6684f0 and15 lookup
+   hypotheses remain held. Do not invent refs or promote partial discovery.
+4. Preserve A9 registry41def0 refusal/lookup3zero yield, A8 two constructor refusals,
+   A7 five destructor refusals, A6 thirteen cleanup/four copy misses, A2 41 FP,
+   A3 seven loops, A4 37 and A5 18 misses. Resize35 remains zero accepted across
+   recorded recipes. No masks/prefixes/trim/compiler-derived bounds/hidden exceptions.
+5. Freshly compile changed populations, compose with unchanged accepted state and
+   check every byte. Preserve actual population ownership; never compile a union
+   as one source population. Overlay ledger and retain provenance/costs/failures.
 
-Commands in A1–A9 notes. Native arm64/SDL adaptation is later. Routine continuation
+Commands in A1–A10 notes. Native arm64/SDL adaptation is later. Routine continuation
 allows no downloads, Windows actions/messages/transfers, global system/tool/license
-changes, publication or other chat lifecycle changes. Do not mark the goal complete
-at a batch, empty queue or original-byte reassembly.
+changes, publication or other chat lifecycle changes. Do not mark goal complete at
+a batch, empty queue or original-byte reassembly.
