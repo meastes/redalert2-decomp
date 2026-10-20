@@ -1,5 +1,26 @@
 # Handoff — original Boot Camp recovery
 
+## Team observer definition loading — 2026-10-20
+
+Read [TEAM_OBSERVER_LOADING_1006.md](TEAM_OBSERVER_LOADING_1006.md).
+Complete41D7E0/6BF260/6B7140 plus actual trim/FTOL/locale-zero comparison now
+have372 original sequences. Preserve23-byte identifiers, condition scanning
+across token NULs inside bounded scratch, unsigned low32 weight conversion,
+partial/optional stores and live repeated TaskForce queries. INI/CRT numeric/
+other lookup and scenario/Rules/FP startup remain supplied or unjoined.
+Normal/sanitizer each pass6 focused CTests and replay2,542 original sequences,
+all hits/zero misses/current native;28 Python tests pass. Generation2.326s;
+focused builds2.203/5.595s. Failed attempts, exact commands/hashes/costs and scope
+are in the note. Canonical:private/team-observer-loading-20261020/fresh-a2/expected.json.
+Receipt:private/team-observer-loading-receipt-a1.json. No broad SDL rerun for this
+unwired dependency; local verification is not independent acceptance or a new
+playable capability. Next complete enumeration41D540 and persistent observer/
+Type/Rules/FP association, entered Tag/base lifetime children, exhausted tick8
+and transferred-GI movement including6BA990 before genuine scheduling. Unsafe
+mode1/null-record loader domain must refuse. AC0C18/Neuron startup remains open.
+No workers/runtime executable-read growth; both games/full goal remain incomplete.
+
+
 ## Team observer construction — 2026-10-20
 
 Read [TEAM_OBSERVER_CONSTRUCTION_1006.md](TEAM_OBSERVER_CONSTRUCTION_1006.md).

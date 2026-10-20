@@ -1574,3 +1574,8 @@ target_sources(ra2_sim PRIVATE src/sim/TeamObserverConstruction.cpp)
 add_executable(team-observer-construction-vectors tests/team_observer_construction_vectors.cpp)
 target_link_libraries(team-observer-construction-vectors PRIVATE ra2_sim)
 add_test(NAME team-observer-construction-domain COMMAND team-observer-construction-vectors --guards)
+
+target_sources(ra2_assets PRIVATE src/assets/TeamObserverInputs.cpp)
+add_executable(team-observer-loading-vectors tests/team_observer_loading_vectors.cpp)
+target_link_libraries(team-observer-loading-vectors PRIVATE ra2_assets)
+add_test(NAME team-observer-loading-domain COMMAND team-observer-loading-vectors --guards)

@@ -1,5 +1,16 @@
 # Current target: the first authentic Day 1 transition
 
+[Team observer definition loading](TEAM_OBSERVER_LOADING_1006.md) now has372
+original sequences for complete41D7E0 with actual Team lookup/TaskForce scan,
+trim/FTOL and locale-zero comparison. Asset parsing and SDL-free Type queries
+share existing observer fields. Preserve23-byte identifier payload, mutable-token
+hex scanning, unsigned low-word weights, ordered partial stores and live repeated
+TaskForce queries. INI/CRT numeric/other lookups and scenario/Rules/FP startup
+remain supplied or unjoined. Next complete enumeration41D540 and persistent
+association, then lifetime children/exhausted teardown/movement before scheduling.
+No live gameplay, workers or runtime executable-read growth follows from this.
+
+
 [Team observer construction](TEAM_OBSERVER_CONSTRUCTION_1006.md) now shares
 complete41C5C0/410580/existing40FF10, primary-Type setter and registry initializer
 with473 original sequences. Base registry registration precedes derived fields
