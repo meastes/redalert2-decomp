@@ -36,8 +36,8 @@ missions/targets/branches.
    itself an objective event. The demonstrated route reaches the first structure
    through genuine sight/discovery in the disposable preview.
 2. **Entered first-objective child effects.** Action4's actual TeamType0B197B7C
-   now initializes its Team parent on the actual shared owners. It still needs
-   real Tag/Script children, membership and script behavior. The map already has
+   now initializes its Team parent on the actual shared owners. [Its Tag/Trigger/Script constructors](MISSION_CONSTRUCTION_1006.md) now
+   use actual shared owners. It still needs membership and script behavior. The map already has
    four Other2 E1s; verify recruitment before requiring new allocation/placement.
    Action37 still needs the complete recovered alliance mutation joined
    to actual House/grid/map/target owners. Sound/speech remain requests without
@@ -61,8 +61,8 @@ missions/targets/branches.
 [Team construction](TEAM_CONSTRUCTION_1006.md) now initialize the actual mission
 Team parent through shared physical registries. Its actual loading0 ->1 call
 bypasses limits, allocates156 bytes and enters6B7430(Type,House,0). The constructor
-then requests Tag6B3870 and Script668730, which remain supplied request adapters.
-Next finish those entered children and trace the actual membership producer.
+then constructs actual Tag6B3870/Trigger6ED220 and Script668730 children.
+Next verify admission6B8DC0/AddMember6B8CC0 and trace the actual recruiting caller.
 The supplied map already has four Other2 GIs matching the TaskForce; recruitment
 is the current hypothesis, not a recovered fact. Neither parent spawns Infantry.
 Do not hardcode four new units or expand general team-count behavior merely

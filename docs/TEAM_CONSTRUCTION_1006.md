@@ -1,5 +1,9 @@
 # Team construction on the first Day 1 objective
 
+Successor: [MISSION_CONSTRUCTION_1006.md](MISSION_CONSTRUCTION_1006.md) now
+constructs the real Tag/Trigger/Script children on the same owners. The supplied
+child scope of this note's original expectations remains unchanged.
+
 The first objective's action4 now calls the recovered factory and complete Team
 constructor on the existing mission owner. It initializes a stable Team record,
 appends through five physical registries and increments its actual Type count.

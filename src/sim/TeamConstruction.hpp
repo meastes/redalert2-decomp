@@ -51,13 +51,13 @@ struct TeamConstructionServices {
     std::function<void(TeamConstructionRecord&,unsigned)> projectInterfaces;
     MissionTagStore store;
 };
-inline void teamConstructionStore(const TeamConstructionServices& s,const void* owner,
+template<class Services> inline void teamConstructionStore(const Services& s,const void* owner,
         std::int64_t offset,std::uint32_t value=0,const void* pointer=nullptr){
     if(s.store)s.store(owner,offset,value,pointer);
 }
 // Complete40FF10 fields and projection order, also recovered for AlphaImage.
 // This simulation representation does not depend on render records or SDL.
-inline void constructTeamAbstractBase(TeamConstructionRecord& r,const TeamConstructionServices& s){
+template<class Record,class Services> inline void constructTeamAbstractBase(Record& r,const Services& s){
     if(s.projectInterfaces)s.projectInterfaces(r,2);
     r.value18=0;teamConstructionStore(s,&r,0x18);
     r.value1C=0;teamConstructionStore(s,&r,0x1c);
@@ -67,7 +67,7 @@ inline void constructTeamAbstractBase(TeamConstructionRecord& r,const TeamConstr
     if(s.projectInterfaces)s.projectInterfaces(r,1);
     r.flags14=flags;teamConstructionStore(s,&r,0x14,flags);
 }
-inline void registerConstructedTeam(TeamConstructionRegistry& v,const void* p,const TeamConstructionServices& s){
+template<class Services> inline void registerConstructedTeam(TeamConstructionRegistry& v,const void* p,const Services& s){
     if(v.entries.count>=v.capacity){
         if(!v.allocated&&v.capacity)return;
         if(v.increment<=0)return;

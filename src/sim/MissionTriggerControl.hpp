@@ -14,9 +14,18 @@ struct MissionTriggerControlRecord {
 struct MissionTriggerControlRegistry {
     std::int32_t& count;
     std::span<MissionTriggerControlRecord*>& slots;
+    // Optional typed projection from the actual live Trigger registry. It must
+    // borrow that owner's slot on every query, including after removal/shifting.
+    std::function<MissionTriggerControlRecord*(std::int32_t)> resolveSlot;
 };
 using MissionTriggerControlStore=std::function<void(const void*,std::int32_t,std::uint32_t)>;
 inline MissionTriggerControlRecord& missionTriggerControlSlot(const MissionTriggerControlRegistry& registry,std::int32_t index) {
+    if(registry.resolveSlot){
+        if(index<0)throw std::invalid_argument("Negative Mission Trigger registry slot");
+        auto* record=registry.resolveSlot(index);
+        if(!record)throw std::invalid_argument("Unbound actual Mission Trigger control record");
+        return *record;
+    }
     if(index<0||std::size_t(index)>=registry.slots.size()||!registry.slots[std::size_t(index)])
         throw std::invalid_argument("Mission Trigger control registry outside native backing");
     return *registry.slots[std::size_t(index)];

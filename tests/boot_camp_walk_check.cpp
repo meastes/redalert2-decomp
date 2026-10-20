@@ -297,7 +297,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            a.soundRequests,a.speechRequests,a.soundToken,a.speechToken,a.soundIndex,
            a.soundPanning,a.speechIndex,a.speechMode,a.speechParameter,a.soundVolumeBits,
            a.soundController,a.createTeamRequests,a.createTeamId,a.createTeamArgument,a.teamCreationDepth,
-           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
+           a.createTeamDepthAtCall,a.createTeamFactoryCalls,a.createTeamAllocations,a.teamConstructed,a.teamTypeCount,a.teamTagChildRequests,a.teamScriptChildRequests,a.teamRegistryCounts,a.teamTagConstructed,a.teamTriggerConstructed,a.teamScriptConstructed,a.teamTagTriggerBound,a.teamTriggerEnabled,a.teamScriptCount,a.teamScriptCursor,a.teamTriggerControlBound,a.triggerControlCount,a.revealRequests,a.revealCreateTeamRequestsAtCall,a.revealSoundRequestsAtCall,a.revealWaypoint,
            a.revealHouse,a.revealObject,a.revealTrigger,a.revealPackedCell)!=
        std::tie(
            b.tagInstances,b.deferred,b.triggerDestroyed,b.tagFreed,b.triggerFreed,
@@ -307,7 +307,7 @@ bool sameMissionState(const BootCampMissionWorld::State& a,const BootCampMission
            b.soundRequests,b.speechRequests,b.soundToken,b.speechToken,b.soundIndex,
            b.soundPanning,b.speechIndex,b.speechMode,b.speechParameter,b.soundVolumeBits,
            b.soundController,b.createTeamRequests,b.createTeamId,b.createTeamArgument,b.teamCreationDepth,
-           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
+           b.createTeamDepthAtCall,b.createTeamFactoryCalls,b.createTeamAllocations,b.teamConstructed,b.teamTypeCount,b.teamTagChildRequests,b.teamScriptChildRequests,b.teamRegistryCounts,b.teamTagConstructed,b.teamTriggerConstructed,b.teamScriptConstructed,b.teamTagTriggerBound,b.teamTriggerEnabled,b.teamScriptCount,b.teamScriptCursor,b.teamTriggerControlBound,b.triggerControlCount,b.revealRequests,b.revealCreateTeamRequestsAtCall,b.revealSoundRequestsAtCall,b.revealWaypoint,
            b.revealHouse,b.revealObject,b.revealTrigger,b.revealPackedCell))return false;
     for(std::size_t i=0;i<a.controlledTimers.size();++i)
         if(a.controlledTimers[i].start!=b.controlledTimers[i].start||a.controlledTimers[i].remaining!=b.controlledTimers[i].remaining)return false;
@@ -369,7 +369,7 @@ void missionCloneCheck(const MissionDefinition& mission,const Ini& source,const 
     pending->drainDeferred();
     const auto drained=pending->state();
     require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
-            drained.registryCounts==std::array<std::int32_t,4>{4,5,4,0},
+            drained.teamTriggerControlBound&&drained.triggerControlCount==5&&drained.registryCounts==std::array<std::int32_t,4>{5,7,6,1},
             "Warm clone cleanup must use remapped deferred/expiration/registry identities");
     require(sameMissionState(live->state(),liveBefore),"Clone cleanup must not drain the source");
     auto cleaned=pending->clone(cloneFrame);pending.reset();
@@ -1705,13 +1705,16 @@ int main(int argc,char** argv){try{
         require(queued.teamConstructed&&queued.teamTypeCount==1&&queued.teamTagChildRequests==1&&queued.teamScriptChildRequests==1&&
                 queued.teamRegistryCounts==std::array<std::int32_t,4>{1,3,1,1},
                 "Objective1 Team constructor must retain shared owners and supplied child requests");
+        require(queued.teamTagConstructed&&queued.teamTriggerConstructed&&queued.teamScriptConstructed&&queued.teamTagTriggerBound&&
+                queued.teamTriggerControlBound&&queued.triggerControlCount==6&&queued.teamTriggerEnabled&&queued.teamScriptCount==1&&queued.teamScriptCursor==-1,
+                "Objective1 child constructors must produce the actual linked Tag/Trigger and initial Script");
         require(queued.revealRequests==1&&queued.revealWaypoint==6&&queued.revealHouse==6&&queued.revealObject==1019675&&
                 queued.revealTrigger&&queued.revealPackedCell==0x7fff7fffu&&queued.revealCreateTeamRequestsAtCall==1&&
                 queued.revealSoundRequestsAtCall==0,
                 "Objective1 Reveal Around Waypoint request differs from recovered action17 orchestration");
         require(queued.triggerDestroyed&&queued.deferred==2&&queued.tagInstances==0&&queued.taggedStructures==0,
                 "Discovery must queue destroyed Trigger then detached Tag");
-        require(queued.registryCounts==std::array<std::int32_t,4>{5,6,5,1},"Expiration must preserve live controlled Triggers");
+        require(queued.registryCounts==std::array<std::int32_t,4>{6,8,7,2},"Expiration must preserve live controlled Triggers");
         require(queued.controlledEnabled==std::array<std::uint8_t,4>{0,1,0,1},"Objective Trigger controls differ");
         require(queued.controlledTimers[0].start==-1&&queued.controlledTimers[0].remaining==0&&
                 queued.controlledTimers[1].start==0&&queued.controlledTimers[1].remaining==1500&&
@@ -1721,7 +1724,7 @@ int main(int argc,char** argv){try{
         require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
         trial.missionWorld().drainDeferred();const auto drained=trial.missionWorld().state();
         require(drained.deferred==0&&drained.triggerFreed&&drained.tagFreed&&
-                drained.registryCounts==std::array<std::int32_t,4>{4,5,4,0},"First objective lifetime did not retain controlled owners");
+                drained.teamTriggerControlBound&&drained.triggerControlCount==5&&drained.registryCounts==std::array<std::int32_t,4>{5,7,6,1},"First objective lifetime did not retain controlled owners");
         require(!trial.missionWorld().discoverStructure(1019675),
                 "Repeated discovery after objective cleanup must stop at recovered Unit discovery state");
     }
