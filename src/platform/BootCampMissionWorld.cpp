@@ -13,6 +13,7 @@
 #include "sim/TeamMembership.hpp"
 #include "sim/TeamRecruitment.hpp"
 #include "sim/TeamReadiness.hpp"
+#include "sim/TeamRecruitmentSchedule.hpp"
 #include "sim/MissionScriptState.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
@@ -1148,6 +1149,40 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
     return canAdmitTeamFoot(team,foot,slot,bound);
 }
 const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
+void BootCampMissionWorld::tickObjectiveTeamRecruitment(
+        const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor,
+        const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member){
+    auto& w=*impl_;
+    if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
+        throw std::invalid_argument("Actual Team AI owner required");
+    std::vector<TeamAdmissionEntry> entries;const auto taskId=w.source.get("0B197B7C","TaskForce");
+    for(int i=0;i<6;++i){const auto text=w.source.get(taskId,std::to_string(i));if(text.empty())break;
+        const auto comma=text.find(',');if(comma==std::string::npos)throw std::invalid_argument("Malformed actual Team AI TaskForce");
+        entries.push_back({integer(text.substr(0,comma)),nullptr});
+    }
+    const auto count=std::int32_t(entries.size());TeamAdmissionTaskForce task{count,entries};
+    // Guard the admitted production-owner seam before writes: the next tick
+    // after filling enters activation/Script dispatch, which is not joined yet.
+    const auto& t=w.createdTeam;
+    if(t.flags74[11]||t.flags74[5]||t.flags74[3]||t.value3C||t.value40||
+       (t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)))
+        throw std::invalid_argument("Actual Team AI activation/target path unjoined");
+    const auto group=w.source.integer("0B197B7C","Group",-1),taskGroup=w.source.integer(taskId,"Group",-1);
+    const std::uint8_t zero=0;TeamMembershipType type{group,&taskGroup,zero,zero,zero};
+    const int timeout=0; // Unentered supplied scratch: current scenario mode0 bypasses empty timeout.
+    TeamRecruitmentScheduleServices services{w.frame,w.discovery.mode,timeout};
+    services.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};
+    services.anchor6B9610=[&]{if(!anchor)throw std::invalid_argument("Actual Team AI anchor unbound");anchor(w.createdTeam,type);};
+    services.house4F52F0=[&]()->std::uint32_t{
+        for(const auto& [id,house]:w.discovery.houses)if(w.createdTeam.house2C->identity==&house)
+            return discoveryHouseControlled(house,w.discovery.mode);
+        throw std::invalid_argument("Foreign actual Team AI House");
+    };
+    services.taskForceDC=[&]{if(w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Foreign actual Team AI Type");return task;};
+    services.recruit6B91C0=recruit;services.member1C0=member;
+    services.continuation6BA1A0=[&]{continueUntargetedTeam(w.createdTeam);};
+    tickRecruitingTeam(w.createdTeam,services);
+}
 bool BootCampMissionWorld::refreshObjectiveTeamReadiness(){
     auto& w=*impl_;if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Actual readiness Team required");
     std::vector<TeamAdmissionEntry> entries;const auto taskId=w.source.get("0B197B7C","TaskForce");

@@ -119,6 +119,7 @@ public:
     // Explicit read-only Team admission seam; never called by step()/SDL.
     bool canAdmitToObjectiveTeam(int id,std::int32_t& slot)const;
     bool addToObjectiveTeam(int id); // Explicit composition, never step()/SDL.
+    void tickObjectiveTeamRecruitment(); // Explicit original pre-ready AI tick, unscheduled.
     bool recruitObjectiveTeamSlot(std::int32_t slot); // Original candidate choice; unscheduled.
     void selectObjectiveTeamAnchor(TeamConstructionRecord&,TeamMembershipType&);
     const MissionActorDefinition& definition(int id)const{return mission_.actors.at(definitions_.at(id));}

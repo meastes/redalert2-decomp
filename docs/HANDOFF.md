@@ -1,5 +1,55 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: original initial Team AI ticks — 2026-10-19
+
+Read [TEAM_RECRUITMENT_SCHEDULE_1006.md](TEAM_RECRUITMENT_SCHEDULE_1006.md).
+Complete-to-return6B7AD0 initial/pre-ready paths now compose actual readiness/sum,
+House4F52F0, E1 virtual1C0/byte205 and null-target6BA1A0 continuation.369 original
+sequences compare ordered stores/queries/final fields; anchor/selector/destruction
+remain supplied child services in that parent proof. Native composition separately
+uses existing recovered anchor/recruitment/admission/member kernels on actual
+GI/map/House/Team owners. Four explicit AI ticks recruit four existing Other2 GIs,
+one per underfilled slot per tick; the player stays independent. Pending refresh,
+cursor-1, cloned/source-destruction isolation and fifth-tick activation refusal
+before mutation pass. No runtime tick/SDL objective producer was enabled.
+
+Next recover the actual fifth-tick activation path and6B9F40/entered children,
+then Script dispatch/effects. Exact inspection leads are in
+`private/team-ai-recruit-20261019/inspection/next-anchor-ready.txt` and
+`next-activation.txt`. Dispatch50 writes memberD8 on the new-command path;
+dispatch20 calls4ED760 then member virtual378. These are inspection, not recovered
+command effects. Actual new Team targets3C/40 are null:6BA1A0 copies zero and
+returns before6BA600. The prior broad6BA600 prerequisite is superseded for this
+initial null-target path only; nonnull range/command paths still refuse. Preserve
+FIRST_DAY1_TRANSITION's remaining arrival/sight, initial scheduling and action
+child-effect blockers. No hardcoded full-Team fill loop or synthetic success.
+
+235 normal/234 ASan/UBSan CTests,28 focused Python guards, both actual-owner checks
+and256-tick desktop SDL pass. Each current build reuses369 schedule+562 readiness+
+202 recruitment+237 membership+330 admission+291 child construction+386 Team
+construction+10 E1 Walk original sequences:2,387 hits/zero misses. Native always
+runs; original origins retain separate scopes. SDL retains right-frame6/left-frame2,
+selection/movement/Stop/repeated orders/pause and disabled objectives. Startup,
+Type/registry/global associations and scenario mode remain supplied; timeout
+scratch is unentered on actual mode0. This is local verification, not independent
+acceptance, original startup or a complete nested-original Team-AI proof.
+
+Original generation.232s; normal build13.845s; sanitizer configure19.283s/
+build18.187s; owners6.207/87.397s; CTest1.965/6.690s; Python.534s; SDL5.795s.
+Schedule replay.617/.394s, other audited replay.276-.424s, E1 replay1.849/1.360s.
+Concurrent costs are nonadditive. Initial/focused builds/configure/owner check,
+manual inspection/repair and total wall time are unmeasured. Initial target build
+needed CMake regeneration; a borrowed reference view could not be assigned and
+was changed to optional re-emplacement. The first oracle attempt lacked an exact
+address override; it produced no original origin. Failed attempt logs are retained
+at their true scope. Final originals were generated once and reused thereafter.
+Logs/commands/audits/costs: `private/team-ai-recruit-20261019/validation/`;
+receipt: `private/team-ai-recruit-receipt-a1.json`. Sanitizer SDL app is not built.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Only Apple Silicon macOS tested; both games incomplete,
+goal active. No workers, new runtime reads, Windows actions/transfers, downloads,
+system/Xcode/DRM changes or proprietary tracked files.
+
 ## First Day 1 transition: Team readiness and Script state — 2026-10-19
 
 Read [TEAM_READINESS_1006.md](TEAM_READINESS_1006.md). Complete readiness6B8BB0,
