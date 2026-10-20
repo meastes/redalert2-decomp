@@ -183,3 +183,40 @@ Private inputs are explicitly configured and pinned; active tools must not execu
 ignored authored scripts. Source hash, complete extent, reference, extra-section,
 logical-payload, zero-tail and whole-file checks remain mandatory. A fresh local
 build is local validation, not independent final-phase acceptance.
+
+## Source quality and shared declarations
+
+The ordinary batch acceptance record includes a source-quality check: conventional
+multiline formatting; evidence-backed parameter/local names; original-address
+provenance; supported purpose and important unknown assumptions. Unresolved
+semantics stay explicitly unknown, for example `unknown_0x0D`. Describe recovered
+behavior without inventing original class or subsystem identities. Preserve widths,
+alias-sensitive accesses, call/write order and known quirks during cleanup.
+
+Both medium workers own the readability and algorithm explanation of their
+recoveries. Improve generators/templates for whole families. Reserve a modest,
+bounded portion of normal work for high-impact shared definitions while keeping
+bulk recovery dominant. There is no permanent cleanup lane, extra pilot, separate
+per-function ceremony or unrelated native validation requirement.
+
+Canonical root source includes manual naming/type/comment improvements. Generation
+writes fresh ignored candidates for review; it never silently overwrites accepted
+source. Existing manifests/symbol mappings carry identity and reference changes.
+Verify that manual improvements survive the actual regeneration workflow. Promote
+only deliberately reviewed changes and retain old experiments/receipts unchanged.
+
+Consolidate demonstrated layouts, signatures and interfaces in `src/shared/`
+headers progressively. The owner reconciles shared definitions proposed by disjoint
+workers. Pin headers in the canonical manifest and validate the include closure;
+compile and strictly verify affected source and actual symbol/reference bindings.
+Do not force consolidation across compiler settings/populations or erase uncertain
+field/type/address mappings. Named subsystem organization follows demonstrated
+relationships; address-named files remain useful during discovery.
+
+Report exact match accounting separately from semantic and maintainability progress:
+a family using one documented shared layout is concrete progress; formatting,
+naming and reorganization add zero recovered bytes. Keep remaining duplicated
+layouts, uncertain types/names and organization debt visible under the existing
+readable-source full-phase completion criteria. The first ordinary checkpoint
+applies this to one accepted family and one newly recovered family, beginning with
+formatting and shared declarations rather than a whole-tree cleanup.

@@ -30,7 +30,7 @@ Configuration keys:
 | `populations` | Map each catalog population ID to absolute `inventory` and `gaps` JSONL input paths |
 
 Compiler/linker components are pinned by `manifests/toolchain.json`. Each of the
-27 frozen independent original inventory/gap pairs is pinned by catalog hashes.
+28 frozen independent original inventory/gap pairs is pinned by catalog hashes.
 These private files contain original analysis/byte evidence; no ignored authored
 Python is loaded. A fresh checkout needs these legitimate private inputs, existing
 tools/bottle and Python dependencies supplied explicitly. It does not need old
@@ -52,7 +52,7 @@ configure using a Python with the listed dependencies, then build target
 `original-target` or `check-inputs`. Root entrypoints do not configure SDL.
 
 The accepted-only compiler groups preserve historical population, recorded options
-and relative source order: 39 groups for A10, one recorded option per source.
+and relative source order: 39 groups for A10 and40 for A11, one recorded option per source.
 Base flags are `/nologo /c /TP /Zp4 /GX- /GR- /W3`; accepted options are in the
 catalog. No misses or four-option candidate searches run during reproduction.
 Compiler/linker sessions share the configured lock and sanitized environment;
@@ -72,12 +72,46 @@ tails, then retains original headers/file padding/overlay. Every packaged byte
 must match the supplied target. Raw linker equality is reported separately.
 Outputs and command/cost/dependency receipts remain in ignored root `build/`.
 Failures preserve their actual outputs/logs and require a new build destination.
-Current TMP/TEMP command setup assumes build paths without CMD metacharacters
-such as `&`; the migration used ordinary paths. A quoting repair is pending
-the next build-tool change and does not affect this reproduction.
+TMP/TEMP assignments use quoted CMD syntax; the following source-quality
+checkpoint also validates that repair with the shared-header build changes.
 No original game launch, full decompilation, native-port or playability claim.
 
 [Migration evidence](ORIGINAL_TARGET_MIGRATION_20261020.md) records the fresh
 tracked-source reproduction. Native build entrypoints are preserved separately
 under `historical/native-reconstruction/`; old root native caches are stale after
 the move and were not tested during this migration.
+
+## Shared headers and candidate regeneration
+
+The canonical catalog may declare `headers: [{"path": "src/shared/name.hpp",
+"sha256": "..."}]`. Header hashes and completeness are checked with source
+hashes, and quoted includes must resolve to declared tracked headers beneath
+`src/`. The compiler includes root `src/`; implicit private/SDK headers and computed
+includes are not part of this workflow. Shared declaration changes receive normal
+strict compiler/reference/full-extent checks. Do not move functions across accepted
+compiler populations/settings merely to share files.
+
+Family generation writes fresh candidates under ignored private/build paths.
+Canonical manual edits remain authoritative until explicit reviewed promotion.
+A generation test must demonstrate that current canonical comments/names/types
+survive regeneration. This is part of normal batch acceptance, not a new pilot.
+
+Concrete candidate commands for the first readability checkpoint:
+
+```sh
+python3 -B tools/original_target/generate_com_collection.py \
+  --output private/my-com-candidates
+python3 -B tools/original_target/generate_word_storage_family.py \
+  --repository . \
+  --plan tools/original_target/word_storage_family.json \
+  --template tools/original_target/templates/word_storage.cpp.in \
+  --exe /path/to/legitimate/game.exe \
+  --evidence-inputs /path/to/private/evidence-inputs.json \
+  --output private/my-storage-candidates
+```
+
+The word-storage evidence map binds the plan's `functions`, `gaps`, `facts` and
+`peer_review` IDs to private immutable paths. All are hash-pinned; the exact
+independent-approval status/counts/held entry must match. The plan/template carry
+no original-byte payload or machine-specific paths. These commands do not compile
+or promote candidates. A11 records the actual regeneration/manual-edit proofs.

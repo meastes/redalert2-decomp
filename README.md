@@ -3,9 +3,9 @@
 The active project reconstructs readable C/C++ for the exact user-supplied base
 RA2 executable before a later native Mac adaptation. It is incomplete.
 
-Root `src/recovered/` contains **6,763 accepted source files**, preserving their
-A10 hashes. They compile to **215,781 matched body bytes** plus **57,572 frozen
-NOP padding bytes**. Another **3,496,452 logical `.text` bytes remain original
+Root `src/recovered/` contains **6,780 accepted source files**, retaining the A10
+baseline and reviewed A11 improvements. They compile to **217,362 matched body
+bytes** plus **57,623 frozen NOP padding bytes**. Another **3,494,820 logical `.text` bytes remain original
 scaffolding**, with unresolved code/data/library classification. These are
 matched intervals, not certified original functions or a playable-game claim.
 
@@ -44,3 +44,8 @@ Exact output still relies on substantial original-byte scaffolding.
 The recovery goal is paused. The migration does not resume it. Native adaptation
 and Yuri's Revenge remain later work. See [provenance](THIRD_PARTY.md); this local
 migration grants no rights to proprietary material and publishes nothing.
+
+[A11](docs/ORIGINAL_TARGET_BATCH_20261020_A11.md) makes34 serializers share a
+documented COM layout and adds17 readable initializers. Candidate regeneration
+preserves manual canonical edits. Semantic understanding and source-organization
+debt remain separate from exact output.

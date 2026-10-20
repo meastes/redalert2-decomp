@@ -5,6 +5,7 @@ tracked sources, pinned private boundary inventories, and the supplied executabl
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from coff import Coff
@@ -26,9 +27,57 @@ def source_path(repository, value):
     return resolved
 
 
+def validate_headers(repository, catalog):
+    headers = catalog.get('headers', [])
+    paths, blobs = set(), {}
+    for header in headers:
+        value = header['path']
+        path = Path(value)
+        require(not path.is_absolute() and path.as_posix() == value and '..' not in path.parts,
+                'Noncanonical header path')
+        require(path.parts[:2] == ('src', 'shared') and path.suffix in ('.h', '.hpp'),
+                'Header outside canonical shared tree')
+        resolved = (repository / path).resolve()
+        require(resolved.is_relative_to((repository / 'src/shared').resolve()), 'Header escapes tree')
+        require(value not in paths, 'Duplicate canonical header')
+        data = resolved.read_bytes()
+        require(sha(data) == header['sha256'], 'Header hash drift')
+        paths.add(value)
+        blobs[path.relative_to('src').as_posix()] = data
+    actual = {p.relative_to(repository).as_posix() for p in (repository/'src/shared').rglob('*')
+              if p.is_file() and p.suffix in ('.h', '.hpp')}
+    require(paths == actual, 'Uncatalogued/missing shared header')
+    return blobs
+
+
+def validate_includes(data, headers):
+    # Apply preprocessing character/line/comment phases before recognizing
+    # directives, so comments or continuations cannot hide a dependency.
+    text = data.decode()
+    for old, new in [('??=', '#'), ('??/', chr(92)), ('??\'', '^'), ('??(', '['),
+                     ('??)', ']'), ('??!', '|'), ('??<', '{'), ('??>', '}'), ('??-', '~')]:
+        text = text.replace(old, new)
+    text = re.sub(r'\\\r?\n', '', text)
+    tokens = r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|/\*.*?\*/|//[^\n]*'
+    text = re.sub(tokens, lambda m: (' ' + '\n' * m[0].count('\n'))
+                  if m[0].startswith(('/*', '//')) else m[0], text, flags=re.S)
+    text = re.sub(r'^(\s*)%:', r'\1#', text, flags=re.M)
+    for line in text.splitlines():
+        directive = re.match(r'^\s*#\s*(\w+)', line)
+        if not directive: continue
+        name = directive[1]
+        require(name not in ('import', 'using') and
+                not (name == 'pragma' and 'include_alias' in line), 'Untracked compiler dependency directive')
+        if name.startswith('include'):
+            match = re.fullmatch(r'\s*#\s*include\s+"([^"\n]+)"\s*', line)
+            require(match is not None and match[1] in headers, 'Untracked/noncanonical include dependency')
+
+
 def validate_catalog(repository, catalog):
     require(catalog['schema'] == 'ra2-canonical-source-v1', 'Unsupported catalog')
     require(catalog['target'] == dict(size=TARGET_BYTES, sha256=TARGET_SHA256), 'Wrong catalog target')
+    headers = validate_headers(repository, catalog)
+    for data in headers.values(): validate_includes(data, headers)
     ids = [p['id'] for p in catalog['populations']]
     require(len(ids) == len(set(ids)), 'Duplicate populations')
     entries, paths, orders = set(), set(), set()
@@ -45,7 +94,9 @@ def validate_catalog(repository, catalog):
         require(row['options'] in [['/O2', '/Ob2', '/G5', '/Gy'],
                                   ['/O1', '/Ob2', '/G5', '/Gy'],
                                   ['/O2', '/Ob2', '/G6', '/Gy']], 'Unsupported accepted options')
-        require(sha(source_path(repository, row['source']).read_bytes()) == row['source_sha256'], 'Source hash drift')
+        data = source_path(repository, row['source']).read_bytes()
+        require(sha(data) == row['source_sha256'], 'Source hash drift')
+        validate_includes(data, headers)
         entries.add(va); paths.add(row['source']); orders.add(row['source_order'])
         cursor = va + row['full_extent_bytes']
     require(bool(entries), 'Empty canonical source catalog')

@@ -45,7 +45,7 @@ def wine_command(config, directory, lines, name):
     script = directory/(name+'.cmd')
     temporary = directory/'tmp'; temporary.mkdir(exist_ok=True)
     text = ['@echo off', 'set CL=', 'set _CL_=', 'set LINK=', 'set INCLUDE=', 'set LIB=',
-            'set TMP='+win(temporary), 'set TEMP='+win(temporary)] + lines + ['exit /b %errorlevel%']
+            'set "TMP='+win(temporary)+'"', 'set "TEMP='+win(temporary)+'"'] + lines + ['exit /b %errorlevel%']
     script.write_bytes(('\r\n'.join(text)+'\r\n').encode())
     env = dict(os.environ)
     for key in ['CL','_CL_','LINK','INCLUDE','LIB','WINEPREFIX','CX_BOTTLE','CX_INITIALIZED']:
@@ -89,7 +89,7 @@ def compile_sources(config, catalog, destination):
         source = directory/'accepted.cpp'
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
         obj = directory/'accepted.obj'
-        args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/Fo'+win(obj),win(source)]
+        args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
         line = '"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '+' '.join('"'+a+'"' for a in args)
         receipt = wine_command(config, directory, [line], 'compile')
         receipt.update(population=population, options=list(options), source_sha256=sha(source.read_bytes()),
@@ -249,6 +249,7 @@ def main():
     from canonical import validate_catalog
     validate_catalog(REPOSITORY,catalog)
     report.update(canonical_manifest_sha256=sha(args.manifest.read_bytes()),tracked_sources=len(catalog['regions']),
+                  tracked_headers=catalog.get('headers', []),
                   body_bytes=manifest['body_bytes'],padding_bytes=manifest['frozen_padding_bytes'],
                   toolchain=tools,authored_dependencies=fingerprints,seconds=time.monotonic()-started,
                   compile_policy='Fresh accepted-only sources; historical population/option groups, no candidate-search matrices')

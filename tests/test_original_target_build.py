@@ -6,12 +6,13 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from types import SimpleNamespace
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools/original_target'))
 import capstone
-from canonical import CanonicalAudit, sha, source_path, validate_catalog
-from build import check_tail, write_coff
+from canonical import CanonicalAudit, sha, source_path, validate_catalog, validate_includes
+from build import check_tail, write_coff, wine_command, win
 from coff import Coff
 from verify_manifest import TARGET_SHA256, TARGET_BYTES
 
@@ -80,6 +81,23 @@ class CanonicalBuildTests(unittest.TestCase):
         second['entry']=first['entry']
         with self.assertRaises(ValueError):validate_catalog(self.root,self.catalog([first,second]))
 
+    def test_shared_header_hash_and_closure(self):
+        directory=self.root/'src/shared';directory.mkdir()
+        header=directory/'layout.hpp';header.write_text('#ifndef SHARED_LAYOUT\n#define SHARED_LAYOUT\nstruct Layout { int count; };\n#endif\n')
+        self.source.write_text('#include "shared/layout.hpp"\nvoid fixture() {}\n')
+        catalog=self.catalog([self.row()]);catalog['headers']=[dict(path='src/shared/layout.hpp',sha256=sha(header.read_bytes()))]
+        validate_catalog(self.root,catalog)
+        header.write_text('changed')
+        with self.assertRaisesRegex(ValueError,'Header hash drift'):validate_catalog(self.root,catalog)
+
+    def test_hidden_private_and_computed_includes_refuse(self):
+        for data in [b'#include "../../private/input.h"',b'#include <windows.h>',b'#include HEADER',
+                     b'#/**/include "private.h"',b'#inc\\\nlude "private.h"',b'%:include "private.h"',
+                     b'??=include "private.h"',b'#pragma include_alias("shared/x.hpp", "private.h")',
+                     b'#import "private.tlb"']:
+            with self.subTest(data=data),self.assertRaises(ValueError):validate_includes(data,{'shared/x.hpp':b''})
+        validate_includes(b'/* #include "absent.h" */\n#include "shared/x.hpp" // retained comment',{'shared/x.hpp':b''})
+
     def test_complete_fresh_extent_passes(self):
         result=self.verify(self.row(),b'\xc3',synthetic_object(b'\xc3'))
         self.assertEqual(result['matched_source_regions'],1)
@@ -124,6 +142,15 @@ class CanonicalBuildTests(unittest.TestCase):
                        [([row],None),([second],None)]]:
             with self.subTest(groups=groups),self.assertRaisesRegex(ValueError,'complete canonical source plan'):
                 audit.verify_fresh(self.root,groups)
+
+    def test_windows_temp_assignment_quotes_metacharacters(self):
+        directory=self.root/'build&name';directory.mkdir()
+        config=dict(bottle=str(self.root/'bottle'),wine='/unused/wine',lock=str(self.root/'lock'))
+        with patch('build.run',return_value=dict(returncode=0,seconds=0)):
+            wine_command(config,directory,['rem synthetic'],'quoted-temp')
+        text=(directory/'quoted-temp.cmd').read_text()
+        self.assertIn('set "TMP='+win(directory/'tmp')+'"',text)
+        self.assertIn('set "TEMP='+win(directory/'tmp')+'"',text)
 
     def test_virtual_tail_requires_complete_zero_backing(self):
         check_tail(bytes(8),8)

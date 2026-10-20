@@ -113,6 +113,10 @@
     "population-27": {
       "inventory": "/path/to/population-27/functions.jsonl",
       "gaps": "/path/to/population-27/unassigned-executable.jsonl"
+    },
+    "population-28": {
+      "inventory": "/path/to/population-28/functions.jsonl",
+      "gaps": "/path/to/population-28/unassigned-executable.jsonl"
     }
   }
 }

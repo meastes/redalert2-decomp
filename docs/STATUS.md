@@ -1,23 +1,23 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A10 are accepted; the goal is currently paused. Full decompilation and the later
+Batches A1–A11 are accepted; the goal is currently paused. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 6,763; not independently verified original functions |
-| C++-compiled matched body bytes | 215,781 |
-| Separate frozen NOP padding | 57,572 bytes |
-| Remaining original `.text` scaffold | 3,496,452 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 6,780; not independently verified original functions |
+| C++-compiled matched body bytes | 217,362 |
+| Separate frozen NOP padding | 57,623 bytes |
+| Remaining original `.text` scaffold | 3,494,820 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | A10 historical composition exact in 44.156s; migration fresh tracked-source build recorded below |
+| Source reproduction/build | A11: fresh6,780 tracked sources/40 groups, complete packaged file exact in 290.264s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
-[Batch A10](ORIGINAL_TARGET_BATCH_20261020_A10.md) identifies the latest accepted
+[Batch A11](ORIGINAL_TARGET_BATCH_20261020_A11.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
 [Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md),
 [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md),
@@ -27,7 +27,8 @@ manifest, source-reproduction commands, costs and independent review.
 [A6](ORIGINAL_TARGET_BATCH_20261020_A6.md) and
 [A7](ORIGINAL_TARGET_BATCH_20261020_A7.md) and
 [A8](ORIGINAL_TARGET_BATCH_20261020_A8.md) and
-[A9](ORIGINAL_TARGET_BATCH_20261020_A9.md) remain preserved. The full-file ledger
+[A9](ORIGINAL_TARGET_BATCH_20261020_A9.md) and
+[A10](ORIGINAL_TARGET_BATCH_20261020_A10.md) remain preserved. The full-file ledger
 accounts for every file byte while preserving unresolved categories.
 [Build setup](ORIGINAL_TARGET_BUILD.md) retains the initial baseline and tools. [Handoff](HANDOFF.md) defines next work;
 [process](ORIGINAL_TARGET_PROCESS.md) defines the completion boundary.
@@ -89,3 +90,20 @@ Migration final fresh build: **6,763 tracked sources**, 39 accepted-only compile
 groups, all 4,485,392 packaged bytes exact at target SHA256, **300.992s**.
 Receipt: `build/migration-final-a10/build-receipt.json`. Source/extent accounting
 unchanged; all 2,968 native moves preserve contents/modes. Tool suite:25 tests.
+
+## A11 readable-source checkpoint
+
+17 new readable initializers add1,581 body bytes and51 padding bytes.34 previously
+accepted serializers now use one documented shared COM header; that cleanup
+earns zero recovered bytes. Named IID/import roles are evidenced, concrete class
+identities and remaining initializer fields stay unknown. Most source still has
+formatting/layout/type/organization debt. Both family generators preserve manual
+canonical edits by writing new review candidates only.32 tool tests pass.
+
+Fresh complete receipt: `build/quality-a11-fresh/build-receipt.json`,
+SHA256 `2de48e86b50bfa2bd13b6507b816d50b21f883aaa45e493bf3c3f8d805b12bb2`.
+All4,485,392 packaged bytes match target SHA256; raw linker output remains
+7,606,784 bytes and differs, with retained metadata and3,127,748 zero-tail bytes
+explicitly checked. Duration 290.264s includes input validation through
+packaging, not total source/review/model effort. Goal remains paused; no native
+port/playability/full-decompilation claim.
