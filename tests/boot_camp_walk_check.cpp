@@ -28,6 +28,100 @@ namespace ra2 {
 // Byte snapshots below detect source mutation only; they are not portable
 // serialization, original layouts, or clone-value comparisons across addresses.
 struct BootCampWalkWorldInspection {
+    static void teamFootExpirationCheck(BootCampWalkWorld& source){
+        if(!source.missionWorld_->objectiveTeamIdentity())throw std::runtime_error("Team expiration needs the actual constructed Team");
+        const auto sourceFields=source.footExpirations_;
+        const auto originalState=source.missionWorld_->state();
+        const auto prepare=[&]{
+            auto w=source.clone();
+            std::vector<int> members;for(auto& [id,a]:w->actors_)if(a.team4c4)members.push_back(id);
+            for(int id:members)if(!w->removeFromObjectiveTeam(id))throw std::runtime_error("Expiration fixture must unlink actual members first");
+            const auto team=w->missionWorld_->objectiveTeamIdentity();const void* other=&w->actors_.begin()->second;
+            for(auto& [id,r]:w->footExpirations_){
+                r.headFC=team;r.link108=team;r.link20C=team;r.link23C=team;r.link27C=team;r.link384=team;r.link3F8=team;
+                r.links260.fill(team);r.links260[3]=other;
+                r.counts={5,5,4};
+                r.backing[0]={other,team,other,team,nullptr,other,team,other};
+                r.backing[1]={team,other,team,nullptr,other,other,nullptr,team};
+                r.backing[2]={team,other,team,nullptr,other,other,nullptr,team};
+                r.backing[3]={team,other,team,nullptr,team,other,team,other};
+                r.backing[4]={team,other,team,nullptr,team,other,team,other};
+                if(w->actors_.contains(id)){auto& a=w->actors_.at(id);a.teamTarget22c=team;a.teamLink498=team;a.field1b0=team;
+                    a.radioCountD0=3;a.radioLinksCC={team,other,team};a.resumeCount4ac=5;a.resumePending488=5;
+                }else{auto& a=w->passiveFeet_.at(id);a.target22C=team;a.link498=team;a.field1B0=team;
+                    a.radioCountD0=3;a.radioCC={team,other,team};a.count4AC=5;a.count488=5;
+                    if(a.kind==1)r.derived5AC=team;
+                }
+            }
+            // Noncanonical registry order is retained through cloning, separately
+            // from the Foot228 cleanup registry and source map definition order.
+            std::reverse(w->teamFootBacking_.begin(),w->teamFootBacking_.end());
+            return w;
+        };
+        for(auto removed:{0u,256u,1u,257u}){
+            auto seed=prepare();auto w=seed->clone();seed.reset();
+            if(w->teamFootCount_!=8||w->teamFootRecipients_.size()!=8||w->passiveTags_.size()!=3)
+                throw std::runtime_error("Team broadcast must retain eight Foot recipients and three authored passive Tags");
+            for(std::size_t i=0;i<w->teamFootBacking_.size();++i)
+                if(w->teamFootBacking_[i]->identity!=w->footRegistry_.at(7-i))throw std::runtime_error("Team registry clone lost order/actual actor identities");
+            std::map<int,MissionTagState*> tags;std::map<int,int> tagCounts;
+            for(auto& [id,a]:w->actors_){tags[id]=a.objectTag34;if(a.objectTag34)tagCounts[id]=a.objectTag34->instances;}
+            int infantry=0,units=0;for(auto& [id,a]:w->passiveFeet_){tags[id]=a.tag34;tagCounts[id]=a.tag34->instances;
+                if(a.kind==15)++infantry;else if(a.kind==1)++units;
+                if(!a.tag34||a.tag34==w->missionWorld_->objectiveTeamTag()||!a.mission.hasTag)
+                    throw std::runtime_error("Passive actors require their distinct real authored map Tags");
+            }
+            if(infantry!=1||units!=2)throw std::runtime_error("Cow is Infantry; CMIN/SHAD are both Unit-class recipients");
+            for(auto& [id,a]:w->actors_)a.effect25c=w->missionWorld_->objectiveTeamIdentity();
+            for(auto& [id,a]:w->passiveFeet_)a.effect25C=w->missionWorld_->objectiveTeamIdentity();
+            auto& gi=w->actors_.begin()->second;gi.target494=w->missionWorld_->objectiveTeamIdentity();gi.field490=73;gi.state5ac=29;
+            auto& passive=w->passiveFeet_.begin()->second;passive.target494=w->missionWorld_->objectiveTeamIdentity();passive.numeric490=-7;
+            const auto state=w->missionWorld_->state();w->composeObjectiveTeamExpiration(removed);
+            for(const auto& [id,r]:w->footExpirations_){
+                const bool low=std::uint8_t(removed)!=0;
+                if(r.link108||r.link20C||r.link23C||r.link27C||r.link384||r.headFC!=(low?nullptr:w->missionWorld_->objectiveTeamIdentity())||
+                   r.link3F8!=(low?nullptr:w->missionWorld_->objectiveTeamIdentity())||r.counts!=std::array<std::int32_t,3>{4,4,3})
+                    throw std::runtime_error("Actual Foot inherited reference/vector fields are not shared");
+                for(int i=0;i<7;++i)if(r.links260[i]!=(i==3?static_cast<const void*>(&w->actors_.begin()->second):nullptr))
+                    throw std::runtime_error("Split weapon fields must clear actual owners without mirroring");
+                if(r.backing[3][0]!=&w->actors_.begin()->second||r.backing[3][1]!=nullptr||r.backing[3][4]!=w->missionWorld_->objectiveTeamIdentity())
+                    throw std::runtime_error("Foot vectors must retain unused original tails");
+                auto* tag=tags.at(id);if(tag&&tag->instances!=tagCounts.at(id))throw std::runtime_error("Team expiration must preserve real Tag counts");
+                if(w->actors_.contains(id)){const auto& a=w->actors_.at(id);
+                    if(a.effect25c||a.field1b0||a.teamTarget22c||a.teamLink498||a.resumeCount4ac!=2||a.resumePending488!=2||a.radioCountD0!=3||a.objectTag34!=tag||
+                        a.radioLinksCC[0]!=(low?nullptr:w->missionWorld_->objectiveTeamIdentity())||a.radioLinksCC[2]!=(low?nullptr:w->missionWorld_->objectiveTeamIdentity()))
+                        throw std::runtime_error("GI expiration must borrow existing mission/Foot/radio owners");
+                }else{const auto& a=w->passiveFeet_.at(id);
+                    if(a.effect25C||a.field1B0||a.target22C||a.link498||a.count4AC!=2||a.count488!=2||a.radioCountD0!=3||a.tag34!=tag||r.derived5AC)
+                        throw std::runtime_error("Passive expiration must use actual Unit/Infantry fields and retain Tags");
+                    const auto type=&w->passiveTypes_.at(lower(w->mission_.actors.at(std::size_t(id)).type));
+                    if((a.kind==15?r.passiveType5A8:r.derivedType)!=type)throw std::runtime_error("Passive Type identity must survive clone/expiration");
+                }
+            }
+            if(gi.target494||gi.field490||gi.state5ac!=29||passive.target494||passive.numeric490||
+                w->missionWorld_->state().teamMemberCount!=state.teamMemberCount||!w->missionWorld_->state().teamConstructed)
+                throw std::runtime_error("Broadcast clears borrowed numeric490/494 but does not pretend to destroy Team");
+            // Low-byte-zero retains FC/3F8/radio; a second real removal must
+            // clear them with the same persistent backing/count owners.
+            if(!std::uint8_t(removed)){w->composeObjectiveTeamExpiration(1);for(const auto& [id,r]:w->footExpirations_)if(r.headFC||r.link3F8)throw std::runtime_error("Repeated actual expiration lost retained fields");}
+        }
+        auto guarded=prepare();const auto id=guarded->actors_.begin()->first;
+        guarded->actors_.at(id).byte170=1;bool refused=false;
+        try{guarded->composeObjectiveTeamExpiration();}catch(const std::invalid_argument&){refused=true;}
+        if(!refused||guarded->footExpirations_.at(id).link23C||!guarded->footExpirations_.at(id).link27C)
+            throw std::runtime_error("Entered unbound CC must refuse after earlier stores and before later clears");
+        int foreign=0;guarded->footExpirations_.at(id).link108=&foreign;refused=false;
+        try{(void)guarded->clone();}catch(const std::invalid_argument&){refused=true;}
+        if(!refused)throw std::runtime_error("Foreign Foot expiration clone pointer must refuse");
+        auto split=prepare();const int first=split->teamFootRecipients_.rbegin()->first;
+        const auto beforeSplit=split->footExpirations_.at(first);split->teamFootRecipients_.at(first).identity=&foreign;refused=false;
+        try{split->composeObjectiveTeamExpiration();}catch(const std::invalid_argument&){refused=true;}
+        if(!refused||split->footExpirations_.at(first)!=beforeSplit)throw std::runtime_error("Split recipient identity must refuse before its actor stores");
+        if(source.footExpirations_!=sourceFields||source.missionWorld_->state().teamMemberCount!=originalState.teamMemberCount||
+            source.missionWorld_->state().teamScriptCursor!=originalState.teamScriptCursor)
+            throw std::runtime_error("Discarded Team expiration diagnostics changed source owners");
+        std::cout<<"Actual Team expiration: eight Foot owners, authored passive Tags, CMIN/SHAD Unit dispatch, reverse-registry clone/lifetime, low-byte/radio/vector/numeric fields and refusal ordering PASS (explicit unscheduled broadcast; teardown remains guarded)\n";
+    }
     static int requestActualViewportCell(BootCampWalkWorld& w,int actor,const CellRedrawView& view){
         auto& membership=w.walking_->membership();
         const int id=membership.cellId(membership.walkMap().coordinate(w.actor(actor).ground.position));
@@ -2146,6 +2240,7 @@ int main(int argc,char** argv){try{
             for(int id:changed)require(afterClone->player(id)&&afterClone->actor(id).team4c4==afterClone->missionWorld().objectiveTeamIdentity()&&
                 afterClone->actor(id).objectTag34==afterClone->missionWorld().objectiveTeamTag(),
                 "Transferred Team/Tag/House identities must survive source destruction");
+            BootCampWalkWorldInspection::teamFootExpirationCheck(*afterClone);
             const auto exhausted=snapshot(*afterClone);const auto exhaustedMission=afterClone->missionWorld().state();refused=false;
             try{afterClone->tickObjectiveTeamRecruitment(&transferRadar,transferTables);}catch(const std::invalid_argument&){refused=true;}
             require(refused&&snapshot(*afterClone)==exhausted&&sameMissionState(afterClone->missionWorld().state(),exhaustedMission),

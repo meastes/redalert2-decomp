@@ -5,6 +5,7 @@
 #include "sim/MessageColor.hpp"
 #include "sim/TeamScript.hpp"
 #include "sim/TeamMemberRemoval.hpp"
+#include "sim/TeamExpiration.hpp"
 #include "sim/TechnoReferenceCleanup.hpp"
 #include "sim/MissionEvent.hpp"
 #include "sim/UnitDiscovery.hpp"
@@ -67,6 +68,10 @@ public:
         const std::function<std::uint32_t(TeamConstructionRecord&)>&,
         const std::function<void(const void*)>&,const std::function<void(const void*,std::uint32_t)>&,
         const std::function<TeamScriptServices::Transfer(const void*)>& transfer={});
+    void expireObjectiveTeam(MissionExpirationVector<TeamExpirationRecipient*>&,std::uint32_t);
+    MissionExpirationPointerView objectiveTeamSuccessor30();
+    const std::uint8_t& objectiveTeamFlags14()const;
+    const std::int32_t& expirationSessionA40774()const;
     bool removeObjectiveTeamMember(const void*,const void* e1Type,const TeamRemovalServices&);
     bool regroupObjectiveTeam(const std::function<bool(TeamConstructionRecord&)>&);
     bool refreshObjectiveTeamReadiness(); // Explicit dependency seam, no Team AI schedule.

@@ -10,6 +10,8 @@
 #include "sim/InfantrySightSchedule.hpp"
 #include "sim/InfantryUpdatePositionE1.hpp"
 #include "sim/CellDirtyEffect.hpp"
+#include "platform/BootCampFootExpiration.hpp"
+#include "sim/TeamExpiration.hpp"
 #include "render/RadarMapNotification.hpp"
 #include <set>
 namespace ra2 {
@@ -56,10 +58,31 @@ private:
     std::map<int,PositionState> positions_;
     // Supplied null228 startup on map Foot actors without a Walk owner. These
     // persistent fields participate in reference cleanup, not movement or sight.
-    struct PassiveFootReferences {const void* target228=nullptr;};
+    struct PassiveFootReferences {
+        const void* target228=nullptr;const void* next30=nullptr;
+        MissionTagState* tag34=nullptr;UnitDiscoveryActor mission;
+        const void* field1B0=nullptr;const void* target22C=nullptr;const void* effect25C=nullptr;const void* service208=nullptr;
+        const void* team4C4=nullptr;const void* next4C8=nullptr;const void* link498=nullptr;const void* target494=nullptr;
+        std::int32_t kind=0,numeric490=0,statusA8=0,radioCountD0=0,count4AC=0,count488=0,health6C=0;
+        std::array<const void*,8> radioCC{};std::uint8_t byte170=0;
+    };
     std::map<int,PassiveFootReferences> passiveFeet_;
     std::vector<const void*> footRegistry_;
     std::int32_t footCount_=0;
+    std::map<int,BootCampFootExpirationState> footExpirations_;
+    std::map<std::string,std::unique_ptr<BootCampFootTagOwner>> passiveTags_;
+    std::map<std::string,std::uint8_t> passiveTypes_; // Supplied TypeC08 startup.
+    std::map<int,TeamExpirationRecipient> teamFootRecipients_;
+    std::vector<TeamExpirationRecipient*> teamFootBacking_;
+    std::span<TeamExpirationRecipient*> teamFootSlots_;
+    std::int32_t teamFootCount_=0;int teamFootRegistryIdentity_=0;
+    std::int32_t footExpirationScratch_=0; // Supplied caller-local input; distinct from movement padding.
+    std::uint8_t footExpirationGlobalA40D04_=0; // Distinct supplied startup.
+    void expireFootRecipient(int,const MissionTeamExpiredAbstract&,std::uint32_t);
+    MissionExpirationPointerView expirationNext30(const void*);
+    const void* expirationResident(int)const;
+    int expirationResidentId(const void*)const;
+
     void clearReferencesOwned(const void*);
     std::int32_t positionScratch_=0x12345678,positionTypeFootprint_=0;
     std::uint8_t positionTypeSpecial_=0;
@@ -135,6 +158,8 @@ public:
     bool canAdmitToObjectiveTeam(int id,std::int32_t& slot)const;
     bool addToObjectiveTeam(int id); // Explicit composition, never step()/SDL.
     bool regroupObjectiveTeam(); // Explicit borrowed-owner child check.
+    // Explicit whole existing-map-Foot broadcast; does not destroy/unlink Team.
+    void composeObjectiveTeamExpiration(std::uint32_t removed=1);
     bool removeFromObjectiveTeam(int id); // Explicit complete unlink, unscheduled.
     // Explicit bounded recruitment/activation/Script50/20 tick, unscheduled.
     // Transfer requires borrowed radar and all18 threat-table inputs.

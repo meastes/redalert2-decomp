@@ -65,6 +65,17 @@ inline std::uint8_t expireMissionControlTag(MissionExpirationControl control,con
     }
     return 1;
 }
+// Borrows contiguous legacy fixtures or an existing first field plus seven
+// independently owned trailing fields. No pointer values are copied/synchronized.
+class MissionExpirationWeaponFields {
+    std::span<const void*> all_,tail_;const void** first_=nullptr;
+public:
+    MissionExpirationWeaponFields(std::span<const void*> fields):all_(fields){}
+    template<std::size_t N>MissionExpirationWeaponFields(std::array<const void*,N>& fields):all_(fields){}
+    MissionExpirationWeaponFields(const void*& first,std::span<const void*> tail):tail_(tail),first_(&first){}
+    std::size_t size()const{return first_?1+tail_.size():all_.size();}
+    const void*& operator[](std::size_t index)const{return first_?(index?tail_[index-1]:*first_):all_[index];}
+};
 struct MissionTechnoTagExpiration {
     MissionRadioTagExpiration radio;
     MissionExpirationChain passengers;
@@ -78,7 +89,7 @@ struct MissionTechnoTagExpiration {
     const void*& control230;
     const void*& service238;
     const void*& link23C;
-    std::span<const void*> links25C; // Exactly eight live fields.
+    MissionExpirationWeaponFields links25C; // Exactly eight live fields.
     const void*& link27C;
     const void*& link384;
     const void*& link3F8;
