@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Team member removal](TEAM_MEMBER_REMOVAL_1006.md) now unlinks all four handed-over
+GIs using the complete6B8FB0 kernel on actual owners. Native checks retain player/
+Tag/Guard, TaskForce/threat/list changes and clone lifetimes; one released GI
+finishes a neighboring-Cell production move.465 original parent sequences have
+supplied named children. Team destruction/eighth tick and live SDL objectives
+remain guarded; next complete the actual exhaustion destructor and its other
+entered children. No workers/runtime executable-read expansion.
+
+
 [Team command20](TEAM_COMMAND20_1006.md) now composes signed country13 lookup
 and all four actual GI House transfers on existing Team/Script/GI/Walk/radar
 owners in the explicit seventh-tick seam.588 original parent/lookup sequences

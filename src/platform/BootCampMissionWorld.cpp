@@ -1327,6 +1327,25 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
     services.continuation6BA1A0=[&]{continueUntargetedTeam(w.createdTeam);};
     tickRecruitingTeam(w.createdTeam,services);
 }
+bool BootCampMissionWorld::removeObjectiveTeamMember(const void* member,const void* e1Type,const TeamRemovalServices& input){
+    auto& w=*impl_;
+    if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!e1Type)
+        throw std::invalid_argument("Actual removal requires constructed Team and E1 Type");
+    std::array<const void*,6> entries{};std::int32_t count=0;
+    const auto task=w.source.get("0B197B7C","TaskForce");
+    for(int i=0;i<6;++i){const auto text=w.source.get(task,std::to_string(i));if(text.empty())break;
+        const auto comma=text.find(',');
+        if(comma==std::string::npos||lower(text.substr(comma+1))!="e1")throw std::invalid_argument("Actual removal supports owned E1 TaskForce entries");
+        entries[std::size_t(count++)]=e1Type;
+    }
+    auto services=input;
+    services.task=[&]()->std::optional<TeamRemovalTask>{
+        if(!w.createdTeam.type24)return {};
+        if(w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Foreign actual removal Type");
+        return TeamRemovalTask{count,entries};
+    };
+    return removeTeamMember(w.createdTeam,member,-1,0,services);
+}
 bool BootCampMissionWorld::regroupObjectiveTeam(const std::function<bool(TeamConstructionRecord&)>& regroup){
     if(!impl_->teamConstructed||!regroup)throw std::invalid_argument("Actual regroup Team/child required");
     return regroup(impl_->createdTeam);

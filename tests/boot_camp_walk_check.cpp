@@ -2150,6 +2150,44 @@ int main(int argc,char** argv){try{
             try{afterClone->tickObjectiveTeamRecruitment(&transferRadar,transferTables);}catch(const std::invalid_argument&){refused=true;}
             require(refused&&snapshot(*afterClone)==exhausted&&sameMissionState(afterClone->missionWorld().state(),exhaustedMission),
                 "Exhausted actual Script must refuse before mutation");
+            // Original removal mutates the real chain, slots, threat and mission
+            // fields. It is not a substitute for the still-unjoined destructor.
+            auto removalSeed=afterClone->clone();
+            for(int id:changed){auto& a=BootCampWalkWorldInspection::actorMutable(*removalSeed,id);
+                a.mission9c=123;a.teamLink498=&removalSeed->actor(commandPlayer);a.teamTarget22c=&removalSeed->actor(commandPlayer);}
+            auto removal=removalSeed->clone();removalSeed.reset();
+            const auto beforeRemoval=removal->missionWorld().state();const auto oldTagInstances=beforeRemoval.teamTagInstances;
+            const std::array<int,4> removalOrder{changed[1],changed[3],changed[0],changed[2]};
+            std::uint32_t countLeft=4,threatLeft=beforeRemoval.teamThreat;
+            for(int id:removalOrder){
+                require(removal->actor(id).teamLink498==&removal->actor(commandPlayer)&&removal->actor(id).teamTarget22c==&removal->actor(commandPlayer),
+                    "Removal's new actual fields must rebind after source destruction");
+                require(removal->removeFromObjectiveTeam(id),"Actual Team member removal must succeed");--countLeft;
+                threatLeft-=std::uint32_t(BootCampWalkWorldInspection::threatType(*removal));
+                const auto& a=removal->actor(id);const auto state=removal->missionWorld().state();
+                require(!a.team4c4&&!a.teamNext4c8&&a.teamFlag5a2==1&&a.mission9c==-1&&!a.teamLink498&&!a.teamTarget22c&&
+                    a.objectTag34==removal->missionWorld().objectiveTeamTag()&&removal->player(id)&&a.valueD8==70&&a.object.mission.queuedA0==5&&
+                    state.teamMemberCount==countLeft&&state.teamTaskCounts[0]==countLeft&&state.teamThreat==threatLeft&&state.teamTagInstances==oldTagInstances,
+                    "Actual unlink must preserve player/Tag/Guard and adjust each shared Team count and threat");
+            }
+            require(!removal->missionWorld().objectiveTeamLinks()[0]&&removal->missionWorld().state().teamConstructed&&
+                removal->missionWorld().state().teamScriptCursor==1&&snapshot(*afterClone)==exhausted&&
+                sameMissionState(afterClone->missionWorld().state(),exhaustedMission),
+                "Explicit member removal must preserve source and not pretend to destroy Team/finish Script");
+            auto removedClone=removal->clone();removal.reset();BootCampWalkWorldInspection::checkWalkHouseAliases(*removedClone);
+            for(int id:changed)require(!removedClone->actor(id).team4c4&&removedClone->player(id)&&
+                removedClone->actor(id).objectTag34==removedClone->missionWorld().objectiveTeamTag(),
+                "Removed actual members must clone with retained House/Tag and no stale Team links");
+            const int released=changed[1];const auto from=terrainCellPoint(removedClone->actor(released).ground.position);
+            std::string releasedStatus;
+            if(!removedClone->move(released,from.x+1,from.y,releasedStatus))
+                throw std::runtime_error("Released actual GI production order refused at "+std::to_string(from.x)+","+std::to_string(from.y)+": "+releasedStatus);
+            finish(*removedClone,released);
+            const auto arrived=terrainCellPoint(removedClone->actor(released).ground.position);
+            require(arrived.x==from.x+1&&arrived.y==from.y&&!removedClone->actor(released).team4c4&&
+                removedClone->actor(released).objectTag34==removedClone->missionWorld().objectiveTeamTag(),
+                "Released actual player GI must finish an ordinary production move retaining its Tag");
+            std::cout<<"Actual Team RemoveMember: four handed-over GIs, TaskForce/threat/list/mission fields, retained player Tag and lifetime PASS (unscheduled; Team destruction remains guarded)\n";
             std::cout<<"Actual Team seventh tick: country13 lookup, four GI transfers, shared owners and lifetime PASS (explicit unscheduled seam)\n";
             require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
                 "Diagnostic Team AI must preserve source owner and disabled live objectives");

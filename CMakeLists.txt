@@ -1541,3 +1541,7 @@ add_test(NAME infantry-transfer-wrapper-domain COMMAND infantry-transfer-wrapper
 add_executable(team-command20-vectors tests/team_command20_vectors.cpp)
 target_include_directories(team-command20-vectors PRIVATE src)
 add_test(NAME team-command20-domain COMMAND team-command20-vectors --guards)
+
+add_executable(team-member-removal-vectors tests/team_member_removal_vectors.cpp)
+target_link_libraries(team-member-removal-vectors PRIVATE ra2_sim)
+add_test(NAME team-member-removal-domain COMMAND team-member-removal-vectors --guards)

@@ -319,6 +319,8 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
             a.objectTag34=out->missionWorld_->objectiveTeamTag();
         }
         if(a.field1b0){const auto* mapped=external(a.field1b0);if(!mapped)throw std::invalid_argument("Foreign cloned GI field1B0");a.field1b0=mapped;}
+        if(a.teamLink498){const auto* mapped=external(a.teamLink498);if(!mapped)throw std::invalid_argument("Foreign cloned GI link498");a.teamLink498=mapped;}
+        if(a.teamTarget22c){const auto* mapped=external(a.teamTarget22c);if(!mapped)throw std::invalid_argument("Foreign cloned GI target22C");a.teamTarget22c=mapped;}
         a.target494=cell(a.target494);
         auto& p=out->positions_.at(id);
         if(p.alternate228){const auto mapped=external(p.alternate228);if(!mapped)throw std::invalid_argument("Foreign cloned Foot reference228");p.alternate228=mapped;}
@@ -429,6 +431,23 @@ bool BootCampWalkWorld::addToObjectiveTeam(int id){
     const bool added=missionWorld_->addObjectiveTeamMember(foot,services,
         [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);});
     a.object.mission.hasTag=bool(a.objectTag34);return added;
+}
+bool BootCampWalkWorld::removeFromObjectiveTeam(int id){
+    const auto idOf=[&](const void* p){for(const auto& [key,a]:actors_)if(p==&a)return key;throw std::invalid_argument("Foreign actual Team removal member");};
+    TeamRemovalServices services{globals_.loading,actors_.size()};
+    services.foot=[&](const void* p){auto& a=actors_.at(idOf(p));return TeamRemovalFoot{p,a.team4c4,a.teamNext4c8,a.teamFlag5a2,
+        a.mission9c,a.teamLink498,a.teamTarget22c,a.teamLeader579,a.onMap7d,a.flag37d,a.flag76};};
+    services.tag34=[&](const void* p)->const void*{return actors_.at(idOf(p)).objectTag34;};
+    services.house1B4=[&](const void* p)->const void*{return &missionWorld_->house(actors_.at(idOf(p)).object.mission.owner);};
+    services.controlled4F52F0=[&](const void* p){
+        for(const auto& [key,h]:missionWorld_->houses())if(p==&h)return std::uint32_t(discoveryHouseControlled(h,missionWorld_->discoveryMode()));
+        throw std::invalid_argument("Foreign actual Team removal House");
+    };
+    services.clearTag5D4430=[&](const void* p){auto& a=actors_.at(idOf(p));setMissionObjectTag({a.objectTag34,p},nullptr);a.object.mission.hasTag=bool(a.objectTag34);};
+    services.type84=[&](const void* p)->const void*{(void)idOf(p);return &type_;}; // Supplied E1 Type association.
+    services.threat2A0=[&](const void* p){const std::int32_t unused=0;return std::uint32_t(composeActorThreat(idOf(p),unused));};
+    services.resume414=[&](const void* p,const void* first,std::uint32_t second){resumeInfantryOwned(idOf(p),first,second);};
+    return missionWorld_->removeObjectiveTeamMember(&actors_.at(id),&type_,services);
 }
 void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,TeamMembershipType& type){
     if(team.value40)throw std::invalid_argument("Nonempty Team target association unjoined");
@@ -567,7 +586,31 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarStor
         withHouseInfantryAccounting(next.infantryAccounting,&next,[&](auto& owner){addRegisteredHouseInfantry(owner,member);});
     };
     services.radio636E10=[&](std::int32_t slot){return houseTransferRadioSlot(a.radioLinksCC,slot);};
-    services.sight414=[&](const void* first,std::uint32_t second){
+    services.sight414=[&](const void* first,std::uint32_t second){resumeInfantryOwned(id,first,second);};
+    services.sight424=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::remove);};
+    services.sight420=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::insert);};
+    // Complete bounded wrapper borrows actual ground/floor/packed-Cell fields.
+    // This discarded diagnostic is not adopted by Team, arrival or SDL.
+    return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
+        if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
+        return std::uint32_t(transferTechnoHouse(actor,p,services));
+    },[&]{
+        return std::uint32_t(objectAboveGround(a.ground.marked74,globals_.levelHeight,[&]{
+            return relativeObjectGroundHeight(a.ground,globals_.bridgeHeight,[&](Coord p){
+                return walking_->membership().walkMap().floor(p);
+            });
+        }));
+    },[&]{
+        const auto p=terrainCellPoint(a.ground.position);
+        return std::uint32_t(std::uint16_t(p.x))|(std::uint32_t(std::uint16_t(p.y))<<16);
+    },[&](std::uint32_t value){
+        auto& p=positions_.at(id);
+        p.footprintX454=std::bit_cast<std::int16_t>(std::uint16_t(value));
+        p.footprintY456=std::bit_cast<std::int16_t>(std::uint16_t(value>>16));
+    }});
+}
+void BootCampWalkWorld::resumeInfantryOwned(int id,const void* first,std::uint32_t second){
+    auto& a=actors_.at(id);
         InfantryMissionResumeServices resume;
         resume.foot4c6f10=[&](const void* p,std::uint32_t arg){
             FootMissionResumeServices foot;
@@ -621,28 +664,6 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarStor
         };
         (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
             a.target494,a.team4c4},first,second,resume);
-    };
-    services.sight424=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::remove);};
-    services.sight420=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::insert);};
-    // Complete bounded wrapper borrows actual ground/floor/packed-Cell fields.
-    // This discarded diagnostic is not adopted by Team, arrival or SDL.
-    return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
-        if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
-        return std::uint32_t(transferTechnoHouse(actor,p,services));
-    },[&]{
-        return std::uint32_t(objectAboveGround(a.ground.marked74,globals_.levelHeight,[&]{
-            return relativeObjectGroundHeight(a.ground,globals_.bridgeHeight,[&](Coord p){
-                return walking_->membership().walkMap().floor(p);
-            });
-        }));
-    },[&]{
-        const auto p=terrainCellPoint(a.ground.position);
-        return std::uint32_t(std::uint16_t(p.x))|(std::uint32_t(std::uint16_t(p.y))<<16);
-    },[&](std::uint32_t value){
-        auto& p=positions_.at(id);
-        p.footprintX454=std::bit_cast<std::int16_t>(std::uint16_t(value));
-        p.footprintY456=std::bit_cast<std::int16_t>(std::uint16_t(value>>16));
-    }});
 }
 void BootCampWalkWorld::clearReferencesOwned(const void* subject){
     TechnoReferenceCleanupServices services{footCount_,missionWorld_->referenceCleanupTeamCount()};
