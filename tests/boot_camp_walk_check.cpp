@@ -204,25 +204,36 @@ struct BootCampWalkWorldInspection {
         const auto originalTeamRequests=survivor->missionWorld_->state().createTeamRequests;
         RadarStorage radar({11,3,0,3,5,2});radar.supplyNotificationMode(2,1);
         const auto oldStat=survivor->missionWorld_->house(old).notification5360,sourceStat=source.missionWorld_->house(old).notification5360;
+        const auto base=survivor->type_.baseCost550;
+        if(base!=200||survivor->infantryCost(&survivor->type_,nullptr)!=200u||
+           survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(old))!=200u)
+            throw std::runtime_error("Actual E1 cost startup differs");
+        // Diagnostic mutation on the same persistent owner, not a replacement
+        // callback: exercise float32 product/truncation and current-House reads.
+        survivor->missionWorld_->house(old).countryCostInfantry114=.33333334f;
+        survivor->missionWorld_->house(next).countryCostInfantry114=2.f;
+        if(survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(old))!=66u||
+           survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(next))!=400u)
+            throw std::runtime_error("Cost did not borrow distinct actual House fields");
         const auto before=snapshot(*survivor);
         if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView())||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer post-notification Type/cost effects remain unjoined";}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer post-cost House effects remain unjoined";}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active||accounting.count234!=total||
            a.object.mission.owner!=old||a.accounting324!=1||a.threat400||
            survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
             throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope");
         auto later=survivor->clone();survivor.reset();
-        if(later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
+        if(later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
         later->actors_.at(gi).controller408=&source;bool controllerRefused=false;
         try{later->clone();}catch(const std::invalid_argument&){controllerRefused=true;}
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
-        if(source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
+        if(source.missionWorld_->house(old).countryCostInfantry114!=1.f||source.missionWorld_->house(next).countryCostInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: clear/destination/controller/registered removal -> notification/Tag mismatch/House stat/shared radar -> post-notification refusal, unchanged owner, clone/source isolation PASS (unscheduled; sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/Tag/House stat/shared radar -> recovered Type cost -> post-cost House refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
@@ -269,7 +280,7 @@ struct BootCampWalkWorldInspection {
         for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
         for(const auto& [id,h]:w.missionWorld_->houses()){
             value(id);value(&h);value(h.human134);value(h.control135);value(h.discovered13c);value(h.field13d);value(h.field5668);value(h.field5669);
-            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);value(h.notification5360);
+            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);value(h.notification5360);value(h.countryCostInfantry114);
             const auto& c=h.infantryAccounting;value(c.count234);value(c.activeCapacity);value(c.registeredCapacity);value(c.historyCount1270);value(c.historyA70);
             value(c.active5440.data());value(c.active5440.size());value(c.active5440.capacity());for(auto v:c.active5440)value(v);
             value(c.registered5480.data());value(c.registered5480.size());value(c.registered5480.capacity());for(auto v:c.registered5480)value(v);

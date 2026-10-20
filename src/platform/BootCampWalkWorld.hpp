@@ -68,7 +68,8 @@ private:
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
-    // Discarded-clone diagnostic only. Enters original notification then refuses before unjoined transfer cost/effects.
+    std::uint32_t infantryCost(const void* type,const void* house)const;
+    // Discarded-clone diagnostic only. Completes notification/cost, then refuses before unjoined House effects.
     bool attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);

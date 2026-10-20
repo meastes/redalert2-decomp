@@ -55,6 +55,7 @@ struct InfantryWalkState {
     InfantryWalkState(){object.kind=15;route.fill(-1);}
 };
 struct InfantryWalkType {
+    std::int32_t baseCost550=0; // Supplied Rules startup; recovered virtualAC read.
     int speed5a0=0,speedType5a4=0,image598=0;
     std::int32_t accountingIndex=0;std::uint8_t accounting202=0; // Supplied Type startup.
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;

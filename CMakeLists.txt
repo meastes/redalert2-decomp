@@ -1495,3 +1495,9 @@ add_test(NAME techno-house-transfer-domain COMMAND techno-house-transfer-vectors
 add_executable(techno-null-notification-vectors tests/techno_null_notification_vectors.cpp)
 target_include_directories(techno-null-notification-vectors PRIVATE src)
 add_test(NAME techno-null-notification-domain COMMAND techno-null-notification-vectors --guards)
+
+# Original cost arithmetic uses the simulation target's strict FP compilation.
+target_sources(ra2_sim PRIVATE src/sim/TechnoTypeCost.cpp)
+add_executable(techno-type-cost-vectors tests/techno_type_cost_vectors.cpp)
+target_link_libraries(techno-type-cost-vectors PRIVATE ra2_sim)
+add_test(NAME techno-type-cost-domain COMMAND techno-type-cost-vectors --guards)

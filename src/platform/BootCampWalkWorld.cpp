@@ -2,6 +2,7 @@
 #include "sim/TechnoThreat.hpp"
 #include "sim/TechnoHouseTransfer.hpp"
 #include "sim/TechnoNullNotification.hpp"
+#include "sim/TechnoTypeCost.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamCohesion.hpp"
 #include "sim/TeamScript.hpp"
@@ -62,6 +63,18 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     if(!accountingType||type_.accountingIndex<0||type_.accountingIndex>=512)
         throw std::invalid_argument("Missing bounded E1 InfantryType index");
     type_.speed5a0=internalSpeed(rules.integer("E1","Speed"));type_.speedType5a4=0; // Explicit supplied Foot type association.
+    type_.baseCost550=rules.integer("E1","Cost",-1);
+    if(type_.baseCost550<0)throw std::invalid_argument("Missing supplied stock E1 cost");
+    // This scene supplies country114=1. General country initialization and
+    // inheritance remain unjoined; refuse entered overrides rather than ignore.
+    for(const auto& [id,name]:mission.houses){
+        const auto country=source.get(name,"Country");
+        const auto parent=source.get(country,"ParentCountry",rules.get(country,"ParentCountry"));
+        if(country.empty())throw std::invalid_argument("Missing supplied House country for cost");
+        for(const auto& section:{country,parent})if(!section.empty()&&
+            (!source.get(section,"CostInfantryMult").empty()||!rules.get(section,"CostInfantryMult").empty()))
+            throw std::invalid_argument("Nonstock country cost startup requires recovery");
+    }
     type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
     if(rules.get("E1","Primary")!="M60"||rules.get("E1","Secondary")!="Para"||
        rules.get("E1","ElitePrimary")!="M60E"||rules.get("E1","EliteSecondary")!="ParaE"||
@@ -400,6 +413,18 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     };
     selectTeamMemberAnchor(team,services);
 }
+std::uint32_t BootCampWalkWorld::infantryCost(const void* type,const void* house)const{
+    if(type!=&type_)throw std::invalid_argument("Cost requires actual E1 Type");
+    TechnoTypeCostServices s;
+    s.kind2C=[&](const void* p){if(p!=&type_)throw std::invalid_argument("Foreign cost Type kind");return 16;};
+    s.baseCostAC=[&](const void* p){if(p!=&type_)throw std::invalid_argument("Foreign cost Type base");return type_.baseCost550;};
+    s.countryFactor=[&](const void* p,std::int64_t off){
+        if(off!=0x114)throw std::invalid_argument("Only E1 country cost field is owned");
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h)return h.countryCostInfantry114;
+        throw std::invalid_argument("Cost requires actual mission House");
+    };
+    return technoTypeCost(type,house,s);
+}
 bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView mapNotification){
     // This method is private and used only on a discarded diagnostic clone.
     // Never call from Team command20, step or SDL before entered children join.
@@ -437,10 +462,7 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         children.cost84=[&](const void* type,const void* house){
             if(type!=&type_||house!=&missionWorld_->house(a.object.mission.owner))
                 throw std::invalid_argument("Notification lost actual Type/House identity");
-            // Supplied Rules association; complete Type cost84 remains unjoined.
-            const auto cost=rules_.integer("E1","Cost",-1);
-            if(cost<0)throw std::invalid_argument("Missing supplied stock E1 cost");
-            return std::uint32_t(cost);
+            return infantryCost(type,house);
         };
         children.kind2C=[&]{return a.object.kind;};
         children.raiseTag=[&](const void* tag,int pulse,const void* actor,std::uint32_t location){
@@ -455,9 +477,13 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         children.map6331E0=[&](auto argument){requestRadarMapNotification(mapNotification,argument);};
         notifyTechnoNullAttacker(member,children);
     };
-    services.type80=[]()->const void*{throw std::invalid_argument("House transfer post-notification Type/cost effects remain unjoined");};
+    services.type80=[&]()->const void*{return &type_;};
+    services.cost84=[&](const void* type,const void* house){return infantryCost(type,house);};
+    services.house=[](const void*)->TechnoHouseTransferHouse{
+        throw std::invalid_argument("House transfer post-cost House effects remain unjoined");
+    };
     // Later services are deliberately unbound. The original prefix must reach
-    // the post-notification boundary before any owner/threat/active stores.
+    // the post-cost boundary before any owner/threat/active stores.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

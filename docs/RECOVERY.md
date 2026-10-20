@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Infantry Type cost](TECHNO_TYPE_COST_1006.md) now reconstructs complete6DAD30/
+4F5960 with actual E1 base/kind/FTOL and950 original sequences. Notification and
+transfer queries borrow the existing GI Type/mission House owners; original
+float32 store, late base query, toward-zero signed64 conversion/lowword remain.
+Rules/country startup is supplied. Actual transfer diagnostic now refuses at the
+post-cost House ledger boundary before ownership/active/threat stores. No Team20,
+arrival/sight/SDL/objective scheduling or runtime executable-read expansion.
+
+
 [Null-attacker GI notification](TECHNO_NULL_NOTIFICATION_1006.md) now reconstructs
 complete-to-return6CED90 E1 with390 original sequences through actual Tag/Trigger/
 event7 mismatch and map mode/latch children. Explicit actual-owner transfer

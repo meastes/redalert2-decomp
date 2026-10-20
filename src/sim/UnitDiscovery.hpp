@@ -16,6 +16,9 @@ struct UnitDiscoveryHouse {
     // Standalone discovery fixtures need no index/alliance initialization.
     HouseIndexAlliance indexAlliance;
     std::uint32_t notification5360=0; // Supplied startup; recovered null-attacker increment.
+    // Supplied stock country114 value. Country construction/inheritance is not
+    // recovered; do not confuse this multiplier with the House index30.
+    float countryCostInfantry114=1.f;
     HouseInfantryAccountingState infantryAccounting; // Supplied map startup; recovered mutation kernels.
     // Shared House fields; color/palette startup remains supplied, not recovered.
     std::array<std::uint8_t,3> radarColor55e9{};

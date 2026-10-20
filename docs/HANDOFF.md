@@ -1,5 +1,62 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: recovered GI Type cost — 2026-10-19
+
+Read [TECHNO_TYPE_COST_1006.md](TECHNO_TYPE_COST_1006.md). Complete6DAD30/4F5960
+now has950 original sequences with actual E1 kind50AF60/base6DACE0 and FTOL77F110.
+Null House bypass, country kind/speed dispatch, float32 multiplier store before
+late base read,53-bit toward-zero product and signed64 conversion's lowword are
+preserved. Invalid/overflow conversion gives0, not signed32 saturation. Other-kind
+getter/startup and original-game FP exception/status equivalence remain outside
+this proof. Exact executable remains e6418111/4,485,392 bytes with the separate
+embedded1.08/supplied1.006/no-CD provenance qualifications below.
+
+Both actual-owner notification and transfer cost calls now borrow the existing
+InfantryWalkType base550 and mission House country114 fields. Rules Cost200 and
+country multiplier1 startup remain supplied; explicit country/parent cost
+multipliers refuse in this stock scene. Diagnostic mutations verify distinct
+House costs66/400 and warm clone/source destruction. Country construction/
+inheritance/shared Country-type identity remain unjoined; do not infer TypeB8
+from House index30. The discarded transfer now refuses at **post-cost House
+effects**, before5418/active/5310/53B8/draw/cleanup/threat/owner stores. Existing
+notification and registered-removal effects retain their original order.
+
+Next bind those ledger fields and proper TypeB8 association, reuse already
+recovered active accounting at its original place, then join entered draw/
+reference cleanup/threat/registration/sight and actual Script20 country lookup.
+No seventh Team tick, live Team AI, arrival/sight/SDL or objective scheduling is
+enabled. FIRST_DAY1_TRANSITION.md still governs initial instruction flow and
+ordinary objective acceptance. This closes a demonstrated dependency, not a new
+playable transition. Existing GI movement and right6/left2 sprite fix remain.
+
+Current native verification:241 normal/240 sanitizer CTests and53 Python guards
+pass. Both builds replay6,888 original sequences (950 cost + prior5,938), all
+hits/zero misses; native always executes. Old66 permission origin retains its
+prior mismatch/exclusion. Both actual-owner checks and the256-tick desktop SDL input/drawing smoke pass.
+Ordinary selection/movement/Stop/repeated orders and supplied sprite orientation
+remain intact. No whole-game, original startup, physical
+FP status, independent acceptance or frame fidelity claim.
+
+One immutable cost original generation took.230s. The first comparison failed at
+a signaling-NaN float-store bit: extra native widening quieted it. Native repair
+removed that round trip; supported native-a2 replay used all950 saved originals
+and passed. Failed `fresh-a1.audit.json` remains unchanged. No original answer
+regeneration, cached native verdict, receipt relabeling or running-input edit.
+Actual-owner checks34.162/97.120s. Native/sanitizer builds37.805/42.123s; sanitizer configure22.615s; cost replays
+.464/.440s; CTests4.122/7.049s; Python1.097s; desktop SDL11.150s. Prior replays
+.290-3.474s. Initial inspection/configure/focused builds/repair and total wall
+cost unmeasured; concurrent costs nonadditive.
+
+Commands, logs, audits/reports and measured costs:
+`private/techno-cost-20261019/validation-a1/`; original `fresh-a1/`;
+receipt `private/techno-type-cost-receipt-a1.json`. Subsystem note has explicit
+`--expectations` reproduction. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch a running app.
+Only Apple Silicon macOS tested; sanitizer SDL app not built. Both games remain
+incomplete and goal stays active. No workers, runtime executable reads, Windows
+work/transfers, downloads, system/Xcode/DRM changes or tracked proprietary files.
+
+
 ## First Day 1 transition: null-attacker GI notification — 2026-10-19
 
 Read [TECHNO_NULL_NOTIFICATION_1006.md](TECHNO_NULL_NOTIFICATION_1006.md).

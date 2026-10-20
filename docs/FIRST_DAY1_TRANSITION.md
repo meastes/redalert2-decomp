@@ -42,6 +42,12 @@ entered E1 bookkeeping paths with actual counter children and shared native
 owners. Complete6CD940/4CA7D0 and command20 transfer still require their remaining
 entered children; no owner change, scheduling or objective completion is claimed.
 
+[Type cost](TECHNO_TYPE_COST_1006.md) now closes both notification/transfer cost
+queries with the actual Type/House owners and original float32/FTOL behavior.
+Rules/country startup remains supplied. The discarded transfer diagnostic stops
+next at destination House ledger ownership, before active accounting/draw/cleanup/
+threat/owner mutation. This does not enable command20 or the seventh Team tick.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to
