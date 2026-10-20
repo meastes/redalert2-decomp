@@ -13,6 +13,7 @@
 #include "render/RadarMapNotification.hpp"
 #include <set>
 namespace ra2 {
+class RadarStorage;
 // Bounded Day1 host association/startup and direct-route policy. Original Walk
 // algorithms and mutable owners stay in PreparedInfantryWalk. First-objective
 // mission records are owned but no scheduler/action effects invoke them in play;
@@ -78,8 +79,8 @@ private:
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
     std::uint32_t infantryCost(const void* type,const void* house)const;
-    // Discarded clone only. Completes ledger/accounting/cleanup, enters Mark3; refuses discovery/map effects.
-    bool attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView,std::span<const std::int32_t,18>);
+    // Discarded clone only. Completes the bounded base including radar; wrapper query54 refuses.
+    bool attemptHouseTransferOwned(int id,int nextHouse,RadarStorage&,std::span<const std::int32_t,18>);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);
     bool discoverResident(int,int house);

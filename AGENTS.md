@@ -70,6 +70,13 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_TRANSFER_RADAR_1006.md`. The discarded actual-GI transfer
+  now composes existing radar424/420 on the actual RadarStorage/actor/House owners
+  and reaches the wrapper query54 guard. Preserve shared buckets, new-local prepend,
+  dirty-point deduplication and retire-before-owner-destruction. Next complete
+  query54/1B0 and existing1A0/454, then Script20 lookup/scheduling. No partial clone
+  adoption, live Team/arrival/sight/SDL objective scheduling or runtime-read expansion.
+
 - Read `docs/INFANTRY_RESUME_ABILITY_1006.md`. Actual GI resume now binds existing
   veterancy118, saved Type27C/28E and B00 fields through complete6D7910/promotion
   predicates.3,320 original sequences join actual Type and QueueMission children
