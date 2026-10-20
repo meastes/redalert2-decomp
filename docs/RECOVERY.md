@@ -1,5 +1,12 @@
 # Recovery evidence — base RA2
 
+[Team observer weight callbacks](TEAM_OBSERVER_WEIGHT_1006.md) now express complete
+41DFB0/41E070 with580 original sequences/900 calls in a bounded finite53-bit FP
+profile. Caller rounding is preserved; actual observer/Rules/FP startup remains
+unjoined. This internal layer does not enable Team teardown/tick8/objectives.
+Next actual observer association and lifetime children before exhausted adoption.
+
+
 [Team expiration](TEAM_EXPIRATION_1006.md) now has267 complete Team34
 broadcast sequences and228 distinct-Team Foot/Infantry sequences. The same
 pointer-cleanup kernels retain real Tags without representing a Team as a Tag.

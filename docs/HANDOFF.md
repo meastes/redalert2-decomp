@@ -1,5 +1,29 @@
 # Handoff — original Boot Camp recovery
 
+## Team observer arithmetic — 2026-10-20
+
+Read [TEAM_OBSERVER_WEIGHT_1006.md](TEAM_OBSERVER_WEIGHT_1006.md). Complete
+41DFB0/41E070 now have580 original/native sequences/900 complete callbacks with
+no supplied arithmetic children. Borrowed weight/bounds/counters retain separate
+success/failure corrections, binary64 operation order, split clamp writes, late104
+and saved108 wrapping. The bounded finite53-bit profile tests nearest/toward-zero;
+actual caller FP state, observer/Rules startup and A3D264 associations stay unjoined.
+NaN/exponent-edge/other FP domains refuse. No live teardown/tick8/objective change.
+
+Normal/sanitizer each pass3 focused CTests and replay1,311 originals, all hits/zero
+misses/current native;22 Python tests pass. Fresh generation.131s, focused builds
+1.654/2.181s; exact commands/hashes/costs/prior a1 scope are in the note. Canonical:
+private/team-observers-20261020/fresh-a2/expected.json. Receipt:
+private/team-observer-weight-receipt-a1.json. No broad owner/SDL rerun for this
+unwired internal dependency. Local validation is not independent acceptance.
+Private constructor41C5C0/TypeDC setter41DF90/registry4D2D90 inspections are
+leads only; see the subsystem note. Next actual observers/construction/Rules/FP
+association and entered Tag/base
+lifetime children before complete exhausted teardown, transferred-GI movement
+and genuine scheduling. AC0C18/Neuron startup remains open. No workers/runtime
+executable-read growth; both games and full goal remain incomplete.
+
+
 ## Actual Foot owners for Team expiration — 2026-10-20
 
 Read [TEAM_FOOT_OWNERS_1006.md](TEAM_FOOT_OWNERS_1006.md). An explicit unscheduled

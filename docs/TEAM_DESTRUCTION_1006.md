@@ -1,5 +1,12 @@
 # Team exhaustion destructor — supplied base
 
+The [observer arithmetic checkpoint](TEAM_OBSERVER_WEIGHT_1006.md) separately
+verifies complete41DFB0/41E070 in a bounded finite53-bit FP profile. Original
+observer construction/association, Rules and actual caller FP state remain open;
+the parent proof below retains its supplied observer-child scope. No actual-world
+teardown or exhausted tick8 is enabled by the child proof.
+
+
 `TeamDestruction.hpp` now expresses complete6B7770 and deleting wrapper6BE740
 as portable C++ over borrowed Team/Type/House fields and explicit child services.
 266 original sequences match all selected ordered stores, calls and final state.
