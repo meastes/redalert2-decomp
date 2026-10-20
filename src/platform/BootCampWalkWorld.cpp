@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
 #include "sim/TechnoHouseTransfer.hpp"
+#include "sim/TechnoNullNotification.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamCohesion.hpp"
 #include "sim/TeamScript.hpp"
@@ -399,7 +400,7 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     };
     selectTeamMemberAnchor(team,services);
 }
-bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse){
+bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapNotificationView mapNotification){
     // This method is private and used only on a discarded diagnostic clone.
     // Never call from Team command20, step or SDL before entered children join.
     auto& a=actors_.at(id);auto& old=missionWorld_->house(a.object.mission.owner);
@@ -426,9 +427,37 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse){
             });
         });
     };
-    services.notifyDC=[](const void*){throw std::invalid_argument("House transfer notification6CED90 remains unjoined");};
+    services.notifyDC=[&](const void* attacker){
+        if(attacker)throw std::invalid_argument("Only null-attacker Infantry notification is recovered");
+        TechnoNullNotificationActor member{&a,a.onMap7d,[&]()->const void*{return a.objectTag34;},
+            [&]()->const void*{return &missionWorld_->house(a.object.mission.owner);}};
+        const std::uint32_t empty=0x7fff7fff; // Existing mission's supplied empty-Cell association.
+        TechnoNullNotificationServices children{empty};
+        children.type80=[&]()->const void*{return &type_;};
+        children.cost84=[&](const void* type,const void* house){
+            if(type!=&type_||house!=&missionWorld_->house(a.object.mission.owner))
+                throw std::invalid_argument("Notification lost actual Type/House identity");
+            // Supplied Rules association; complete Type cost84 remains unjoined.
+            const auto cost=rules_.integer("E1","Cost",-1);
+            if(cost<0)throw std::invalid_argument("Missing supplied stock E1 cost");
+            return std::uint32_t(cost);
+        };
+        children.kind2C=[&]{return a.object.kind;};
+        children.raiseTag=[&](const void* tag,int pulse,const void* actor,std::uint32_t location){
+            if(tag!=a.objectTag34||actor!=&a)throw std::invalid_argument("Notification lost actual GI Tag");
+            missionWorld_->notifyInfantryTag(a.objectTag34,actor,pulse,location);
+        };
+        children.house5360=[&](const void* p)->std::uint32_t&{
+            for(const auto& [id,house]:missionWorld_->houses())if(p==&house)return missionWorld_->house(id).notification5360;
+            throw std::invalid_argument("Notification lost actual old House");
+        };
+        children.map6331A0=[&]{return std::uint32_t(radarMapNotificationMode(mapNotification));};
+        children.map6331E0=[&](auto argument){requestRadarMapNotification(mapNotification,argument);};
+        notifyTechnoNullAttacker(member,children);
+    };
+    services.type80=[]()->const void*{throw std::invalid_argument("House transfer post-notification Type/cost effects remain unjoined");};
     // Later services are deliberately unbound. The original prefix must reach
-    // the actual notification boundary before any owner/threat/active stores.
+    // the post-notification boundary before any owner/threat/active stores.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

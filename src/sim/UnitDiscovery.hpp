@@ -15,6 +15,7 @@ struct UnitDiscoveryHouse {
     // One production House owns these fields alongside its discovery flags.
     // Standalone discovery fixtures need no index/alliance initialization.
     HouseIndexAlliance indexAlliance;
+    std::uint32_t notification5360=0; // Supplied startup; recovered null-attacker increment.
     HouseInfantryAccountingState infantryAccounting; // Supplied map startup; recovered mutation kernels.
     // Shared House fields; color/palette startup remains supplied, not recovered.
     std::array<std::uint8_t,3> radarColor55e9{};

@@ -201,25 +201,28 @@ struct BootCampWalkWorldInspection {
         auto& accounting=survivor->missionWorld_->house(old).infantryAccounting;
         const auto registered=accounting.registered5480.at(index),active=accounting.active5440.at(index),total=accounting.count234;
         const auto nextRegistered=survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index);
+        const auto originalTeamRequests=survivor->missionWorld_->state().createTeamRequests;
+        RadarStorage radar({11,3,0,3,5,2});radar.supplyNotificationMode(2,1);
+        const auto oldStat=survivor->missionWorld_->house(old).notification5360,sourceStat=source.missionWorld_->house(old).notification5360;
         const auto before=snapshot(*survivor);
-        if(survivor->attemptHouseTransferOwned(gi,old)||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
+        if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView())||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;
-        try{survivor->attemptHouseTransferOwned(gi,next);}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer notification6CED90 remains unjoined";}
-        if(!refused||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer post-notification Type/cost effects remain unjoined";}
+        if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active||accounting.count234!=total||
            a.object.mission.owner!=old||a.accounting324!=1||a.threat400||
-           survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests)
+           survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
             throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope");
         auto later=survivor->clone();survivor.reset();
-        if(later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
+        if(later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
         later->actors_.at(gi).controller408=&source;bool controllerRefused=false;
         try{later->clone();}catch(const std::invalid_argument&){controllerRefused=true;}
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
-        if(source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
+        if(source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: clear/destination/null controller/registered removal -> explicit6CED90 refusal, unchanged owner, clone/source isolation PASS (unscheduled; sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: clear/destination/controller/registered removal -> notification/Tag mismatch/House stat/shared radar -> post-notification refusal, unchanged owner, clone/source isolation PASS (unscheduled; sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
@@ -266,7 +269,7 @@ struct BootCampWalkWorldInspection {
         for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
         for(const auto& [id,h]:w.missionWorld_->houses()){
             value(id);value(&h);value(h.human134);value(h.control135);value(h.discovered13c);value(h.field13d);value(h.field5668);value(h.field5669);
-            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);
+            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);value(h.notification5360);
             const auto& c=h.infantryAccounting;value(c.count234);value(c.activeCapacity);value(c.registeredCapacity);value(c.historyCount1270);value(c.historyA70);
             value(c.active5440.data());value(c.active5440.size());value(c.active5440.capacity());for(auto v:c.active5440)value(v);
             value(c.registered5480.data());value(c.registered5480.size());value(c.registered5480.capacity());for(auto v:c.registered5480)value(v);
@@ -1847,6 +1850,7 @@ int main(int argc,char** argv){try{
             command->tickObjectiveTeamRecruitment();
             require(command->missionWorld().state().teamScriptCursor==0&&command->missionWorld().state().teamFlags[12]==1,
                 "Actual sixth tick must advance and finish original Script50");
+            BootCampWalkWorldInspection::houseTransferBoundaryCheck(*command);
             for(const auto& [id,a]:command->actors())require(command->player(id)?a.valueD8==0:(a.valueD8==70&&!a.field1b0&&a.team4c4==command->missionWorld().objectiveTeamIdentity()),
                 "Script50 must write raw70 and clear1B0 on actual Team members, preserving player");
             require(snapshot(*scheduled)==beforeCommand,"Executing a clone Script command must preserve recruited source");

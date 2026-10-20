@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Null-attacker GI notification](TECHNO_NULL_NOTIFICATION_1006.md) now reconstructs
+complete-to-return6CED90 E1 with390 original sequences through actual Tag/Trigger/
+event7 mismatch and map mode/latch children. Explicit actual-owner transfer
+composition now completes that child on the existing GI/House/Team Tag and
+RadarStorage dirty flag, then refuses before transfer Type/cost effects. Type/
+cost and startup remain supplied; no ownership change or live Team/sight/SDL/
+objective scheduling. Matching7/nonnull-attacker behavior remains unjoined. Next
+recover actual6DAD30/4F5960 cost path, then later cleanup/draw/threat/sight children.
+No workers or runtime executable-read expansion.
+
 [Infantry House transfer](TECHNO_HOUSE_TRANSFER_1006.md) now reconstructs complete-
 to-return6CD940 E1 and complete4CA7D0 with616 original comparisons. Existing
 accounting and actual country/null-controller/disabled-sidebar/radio children

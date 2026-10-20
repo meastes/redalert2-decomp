@@ -29,6 +29,9 @@ inline bool missionEventOccurred(std::int32_t kind,std::int32_t value,
         }
         return remaining==0;
     }
+    // Complete6E6050 event7 pulse-mismatch return. Matching7 effects remain
+    // unjoined; Tag48/29 must still traverse the actual registry/event path.
+    if(kind==7&&pulse!=7)return false;
     if(kind!=4&&kind!=33)throw std::invalid_argument("Mission event kind requires recovery");
     if(pulse!=kind||suppressPulse)return false;
     if(!services.resolveHouse)throw std::invalid_argument("Mission event House registry required");

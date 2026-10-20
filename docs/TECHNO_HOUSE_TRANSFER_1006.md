@@ -1,5 +1,10 @@
 # Infantry House transfer for the first tutorial Team
 
+The subsequent [null-attacker notification recovery](TECHNO_NULL_NOTIFICATION_1006.md)
+now completes6CED90 on the actual-owner diagnostic and moves its refusal to the
+post-notification Type/cost boundary. The616 parent comparisons below retain their
+original supplied-notification scope; no full transfer or live scheduling is claimed.
+
 The first tutorial Team's Script20/13 must transfer its existing four GIs to the
 player. The parent and Infantry wrapper now have readable native algorithms and
 616 original comparisons. A private diagnostic binds the prefix to the actual
