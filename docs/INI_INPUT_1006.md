@@ -1,5 +1,9 @@
 # Original INI byte and line input
 
+[INI_INPUT_LIFETIME_1006.md](INI_INPUT_LIFETIME_1006.md) separately recovers
+buffer allocation/cleanup and source attachment/splicing. Actual parser/list/
+index construction remains unjoined; earlier input evidence retains its scope.
+
 `src/assets/IniInput.cpp` recovers complete line reader639670, buffered Read494760
 and source forwarding69B0A0.306 original sequences compare returns, selected
 ordered stores, persistent pipe fields and all supplied output/buffer bytes.

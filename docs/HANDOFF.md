@@ -1,5 +1,25 @@
 # Handoff — original Boot Camp recovery
 
+## Original INI input ownership — 2026-10-20
+
+[INI input lifetime](INI_INPUT_LIFETIME_1006.md) now recovers complete438380/
+438410/69B050/69B010 with226 original sequences, including supplied and actual
+virtual attachment profiles. Preserve raw ownership/null free, allocation-failure
+ownership, saved/late links, base dispatch before callbacks and splice-before-clear.
+Heap remains supplied; parser and scenario startup remain unjoined. A separate
+native lifecycle composes allocation/attachment/line read/EOF/cleanup. Normal/
+sanitizer each pass12 focused CTests and replay4,282 originals, all hits/zero
+misses/current native;40 Python tests pass. Next actual linked records/index
+growth and complete merge/parser before persistent observer/Rules/FP owners and
+exhausted teardown. No live objectives/workers/runtime executable-read growth or
+new playability; both games/full goal remain incomplete.
+
+Canonical:private/ini-construction-20261020/lifetime-fresh-a1/expected.json.
+Receipt:private/ini-input-lifetime-receipt-a1.json. Exact hashes/commands/costs
+and limits are in the subsystem note. No fresh generation failures in this
+family; the prior input fixture failure retains its separate scope.
+
+
 ## Original INI byte and line input — 2026-10-20
 
 [Original INI input](INI_INPUT_1006.md) now has306 original sequences for complete
