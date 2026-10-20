@@ -107,6 +107,38 @@ template<class Subject> inline void expireMissionInfantryTag(MissionFootTagExpir
         f.type5A8=nullptr;if(store)store(f.techno.radio.object.identity,0x5a8,0,nullptr);
     }
 }
+// Complete707E90/41ADB0. These are distinct derived fields; neither aliases
+// Infantry's Type5A8. The saved subject survives all inherited callbacks.
+struct MissionUnitTagExpiration {
+    MissionFootTagExpiration foot;
+    const void*& type5B0;
+    const void*& link5AC;
+};
+struct MissionAircraftTagExpiration {
+    MissionFootTagExpiration foot;
+    const void*& type5B4;
+    const void*& link5AC;
+};
+template<class Subject> inline void expireMissionUnitTag(MissionUnitTagExpiration unit,
+        const Subject& subject,std::uint8_t flags14,std::uint32_t removed,
+        const MissionTechnoTagExpirationServices& techno,
+        const MissionFootTagExpirationServices& foot,const MissionTagStore& store={}) {
+    const auto saved=subject.identity;
+    expireMissionFootTag(unit.foot,subject,flags14,removed,techno,foot,store);
+    const auto actor=unit.foot.techno.radio.object.identity;
+    if(unit.type5B0==saved){unit.type5B0=nullptr;if(store)store(actor,0x5b0,0,nullptr);}
+    if(unit.link5AC==saved){unit.link5AC=nullptr;if(store)store(actor,0x5ac,0,nullptr);}
+}
+template<class Subject> inline void expireMissionAircraftTag(MissionAircraftTagExpiration aircraft,
+        const Subject& subject,std::uint8_t flags14,std::uint32_t removed,
+        const MissionTechnoTagExpirationServices& techno,
+        const MissionFootTagExpirationServices& foot,const MissionTagStore& store={}) {
+    const auto saved=subject.identity;
+    expireMissionFootTag(aircraft.foot,subject,flags14,removed,techno,foot,store);
+    const auto actor=aircraft.foot.techno.radio.object.identity;
+    if(aircraft.type5B4==saved){aircraft.type5B4=nullptr;if(store)store(actor,0x5b4,0,nullptr);}
+    if(aircraft.link5AC==saved){aircraft.link5AC=nullptr;if(store)store(actor,0x5ac,0,nullptr);}
+}
 struct MissionBuildingTagExpiration {
     MissionTechnoTagExpiration techno;
     const void*& link438;

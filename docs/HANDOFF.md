@@ -1,5 +1,23 @@
 # Handoff — original Boot Camp recovery
 
+## Vehicle recipients of Team expiration — 2026-10-20
+
+Read [TEAM_VEHICLE_EXPIRATION_1006.md](TEAM_VEHICLE_EXPIRATION_1006.md).
+The existing native map Foot registry includes a cow, miner and helicopter as well as five GIs;
+complete Unit707E90/Aircraft41ADB0 overrides now share existing inherited cleanup.
+708 original sequences/1,436 complete calls verify saved identity, inherited effects,
+late distinct5B0/5B4 then5AC clears, full removal words and repeated/child-mutated
+calls. Named children/startup stay supplied. Actual registry/recipient binding,
+Neuron association, observer/lifetime effects and exhausted tick8 remain open.
+Normal/sanitizer each replay1,807 original sequences (all hits/zero misses) and
+pass7 focused CTests;19 Python tests pass. No runtime/SDL/objective change or new
+playable capability is claimed.
+Canonical private/team-foot-owners-20261020/fresh-a2/expected.json; hashes,
+reproduction/reuse commands, failed fixture attempt and costs are in the note.
+Next bind all eight actual owners without mirrored fields, partial clone adoption
+or skipped passive recipients. No workers/runtime-read growth. Goal remains active.
+
+
 ## Team34 expiration and Foot/Infantry recipients — 2026-10-20
 
 Read [TEAM_EXPIRATION_1006.md](TEAM_EXPIRATION_1006.md). Complete Team34

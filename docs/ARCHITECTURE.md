@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Vehicle Team expiration](TEAM_VEHICLE_EXPIRATION_1006.md) now adds complete
+Unit707E90/Aircraft41ADB0 over the shared Foot cleanup, with708 original sequences.
+Derived Type5B0/5B4 and5AC remain distinct from Infantry5A8. All eight map Foot
+recipients still need actual registry/owner binding before exhausted teardown;
+named children/startup and live objective scheduling retain their boundaries.
+
+
 [Team expiration](TEAM_EXPIRATION_1006.md) now has267 complete Team34
 broadcast sequences and228 distinct-Team Foot/Infantry sequences. The same
 pointer-cleanup kernels retain real Tags without representing a Team as a Tag.

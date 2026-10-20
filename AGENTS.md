@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_VEHICLE_EXPIRATION_1006.md`. Complete Unit707E90/Aircraft41ADB0
+  now have708 original sequences/1,436 complete calls over shared Foot cleanup.
+  Preserve late distinct5B0/5B4 then5AC clears regardless of removal low byte.
+  The native map Foot registry includes five GIs, cow, miner and helicopter; bind all eight
+  without mirrored fields/skipped recipients before exhaustion adoption. Startup/
+  registry order/Neuron association and observer/lifetime children remain open.
+  No runtime scheduling, partial clone adoption, workers or runtime-read growth.
+
+
 - Read `docs/TEAM_EXPIRATION_1006.md`. Team34 broadcast267 original sequences
   now selects actualAC0C18, and228 Foot/Infantry sequences share existing cleanup
   kernels through a distinct non-Tag subject. Keep real Tags/instance counts and
