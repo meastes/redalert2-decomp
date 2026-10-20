@@ -164,6 +164,34 @@ struct BootCampWalkWorldInspection {
     static auto& radius(BootCampWalkWorld& w){return w.visibilityWorld_->waypointRules_.range54c;}
     static auto& heightScale(BootCampWalkWorld& w){return w.visibilityWorld_->waypointHeightScale_;}
 
+    static void infantryAccountingBindingCheck(BootCampWalkWorld& source){
+        auto warm=source.clone();int gi=-1;
+        for(const auto& [id,a]:warm->actors_)if(!warm->player(id)){gi=id;break;}
+        if(gi<0)throw std::runtime_error("Accounting needs an actual Other GI");
+        auto survivor=warm->clone();warm.reset();auto& actor=survivor->actors_.at(gi);
+        const int old=actor.object.mission.owner,player=survivor->missionWorld_->currentHouse();const int index=survivor->type_.accountingIndex;
+        auto& oldHouse=survivor->missionWorld_->house(old);auto& nextHouse=survivor->missionWorld_->house(player);
+        auto& oc=oldHouse.infantryAccounting;auto& nc=nextHouse.infantryAccounting;
+        const auto oldTotal=oc.count234,newTotal=nc.count234,oldActive=oc.active5440.at(index),oldRegistered=oc.registered5480.at(index),nextActive=nc.active5440.at(index),nextRegistered=nc.registered5480.at(index),history=nc.historyA70.at(index);
+        int mapRequests=0;HouseInfantryActor a{&actor,actor.accounting324,actor.accounting5c1,
+            [&]{return HouseInfantryType{survivor->type_.accounting202,[&]{return survivor->type_.accountingIndex;}};},[&]{return std::uint32_t(actor.object.kind);}};
+        withHouseInfantryAccounting(oc,&oldHouse,[&](auto& h){
+            removeRegisteredHouseInfantry(h,a,[&]{++mapRequests;});removeActiveHouseInfantry(h,a);
+        });
+        if(actor.accounting324||oc.count234!=oldTotal-1u||oc.active5440.at(index)!=oldActive-1u||oc.registered5480.at(index)!=oldRegistered-1u||mapRequests!=1)
+            throw std::runtime_error("Actual old House accounting order/effects failed");
+        withHouseInfantryAccounting(nc,&nextHouse,[&](auto& h){addActiveHouseInfantry(h,a);addRegisteredHouseInfantry(h,a);});
+        if(actor.accounting324!=1||nc.count234!=newTotal+1u||nc.active5440.at(index)!=nextActive+1u||nc.registered5480.at(index)!=nextRegistered+1u||nc.historyA70.at(index)!=history+1u)
+            throw std::runtime_error("Actual new House accounting effects failed");
+        if(actor.object.mission.owner!=old||survivor->missionWorld_->state().createTeamRequests)
+            throw std::runtime_error("Accounting must not pretend to transfer ownership or complete Objective1");
+        auto later=survivor->clone();survivor.reset();auto& copied=later->missionWorld_->house(player).infantryAccounting;
+        if(copied.count234!=newTotal+1u||copied.active5440.at(index)!=nextActive+1u)throw std::runtime_error("Warm House counter clone lost values");
+        withHouseInfantryAccounting(copied,&later->missionWorld_->house(player),[&](auto& h){changeHouseInfantryCounter(h.active5440,index,true);});
+        if(source.missionWorld_->house(old).infantryAccounting.count234!=oldTotal||source.missionWorld_->house(player).infantryAccounting.count234!=newTotal)
+            throw std::runtime_error("House accounting mutated source owners");
+        std::cout<<"Actual GI/House Infantry accounting: remove/add, independent clones, source destruction PASS (map child and startup supplied; no ownership transfer)\n";
+    }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
         const auto value=[&]<class T>(const T& v){
@@ -207,7 +235,13 @@ struct BootCampWalkWorldInspection {
             value(c.redrawFrame5c);value(c.flags140);value(c.identity);value(c.level11b);value(c.primaryResident);value(c.elevatedResident);
         };
         for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
-        for(const auto& [id,h]:w.missionWorld_->houses()){value(id);value(&h);value(h);}
+        for(const auto& [id,h]:w.missionWorld_->houses()){
+            value(id);value(&h);value(h.human134);value(h.control135);value(h.discovered13c);value(h.field13d);value(h.field5668);value(h.field5669);
+            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);
+            const auto& c=h.infantryAccounting;value(c.count234);value(c.activeCapacity);value(c.registeredCapacity);value(c.historyCount1270);value(c.historyA70);
+            value(c.active5440.data());value(c.active5440.size());value(c.active5440.capacity());for(auto v:c.active5440)value(v);
+            value(c.registered5480.data());value(c.registered5480.size());value(c.registered5480.capacity());for(auto v:c.registered5480)value(v);
+        }
         for(const auto& [id,h]:w.missionWorld_->houses()){
             const auto& state=w.missionWorld_->houseThreat(id);
             value(&state);value(state.grid.data());result.append(reinterpret_cast<const char*>(state.grid.data()),sizeof(state.grid));
@@ -260,7 +294,7 @@ std::string snapshot(const BootCampWalkWorld& world){
     for(const auto& [id,a]:world.actors()){
         const auto& p=world.positionState(id);
         out<<unsigned(a.flag32d)<<' '<<unsigned(a.flag32c)<<' '<<a.team4c4<<' '
-            <<a.field1b0<<' '<<a.valueD8<<' '<<a.transport588<<' '<<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
+            <<unsigned(a.accounting324)<<' '<<unsigned(a.accounting5c1)<<' '<<a.field1b0<<' '<<a.valueD8<<' '<<a.transport588<<' '<<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
             <<unsigned(a.recruitable37a)<<' '<<unsigned(a.targetFlag404)<<' '<<unsigned(a.targetFlag57e)<<' '
             <<p.alternate228<<' '<<p.effect208<<' '<<p.target34<<' '<<p.mode1b8<<' '<<p.animation418<<' '
             <<p.footprintX454<<' '<<p.footprintY456<<' '<<unsigned(p.flag77)<<' '<<unsigned(a.object.mission.current373)<<' '
@@ -478,7 +512,10 @@ void revealOwnerCheck(const GameAssets& assets,const MissionDefinition& mission,
                 "Live scenario binding must survive source destruction and warm cloning");
         std::cout<<"Actual scenario flags: map FogOfWar, live default/explicit snapshot, warm clone/source destruction PASS (refresh child supplied)\n";
     }
-    auto live=make();const auto before=snapshot(*live);auto fork=live->clone();
+    auto live=make();const auto before=snapshot(*live);
+    BootCampWalkWorldInspection::infantryAccountingBindingCheck(*live);
+    require(snapshot(*live)==before,"Explicit House accounting must preserve source world");
+    auto fork=live->clone();
     require(scenarioWaypoint(BootCampWalkWorldInspection::scenario(*fork),6)==TerrainCellPoint{71,95}&&
             BootCampWalkWorldInspection::radius(*fork)==9&&BootCampWalkWorldInspection::heightScale(*fork)==104&&
             BootCampWalkWorldInspection::scenario(*fork).data()!=BootCampWalkWorldInspection::scenario(*live).data(),

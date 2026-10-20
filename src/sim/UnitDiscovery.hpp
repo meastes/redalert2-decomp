@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "sim/HouseIndexAlliance.hpp"
+#include "sim/HouseInfantryAccounting.hpp"
 #include <cstdint>
 #include <array>
 #include <functional>
@@ -14,6 +15,7 @@ struct UnitDiscoveryHouse {
     // One production House owns these fields alongside its discovery flags.
     // Standalone discovery fixtures need no index/alliance initialization.
     HouseIndexAlliance indexAlliance;
+    HouseInfantryAccountingState infantryAccounting; // Supplied map startup; recovered mutation kernels.
     // Shared House fields; color/palette startup remains supplied, not recovered.
     std::array<std::uint8_t,3> radarColor55e9{};
     std::int32_t radarScheme15f40=0;

@@ -1,5 +1,11 @@
 # First tutorial Team Script command
 
+Successor [Infantry House accounting](HOUSE_INFANTRY_ACCOUNTING_1006.md) now
+recovers four entered bookkeeping paths and binds shared native owners. The
+transfer parent and remaining entered children are still unjoined; command20 and
+live scheduling remain guarded. The inspection section below retains its original
+scope; the successor note identifies what is now implemented and verified.
+
 The sixth explicit initial Team-AI tick now executes the first actual Script
 entry50/70 on the four recruited Other2 GIs. Complete-to-return active6B7AD0
 paths advance the existing Script, clear each member's1B0 field, clear the initial

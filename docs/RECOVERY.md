@@ -1,5 +1,15 @@
 # Recovery evidence — base RA2
 
+[Infantry House accounting](HOUSE_INFANTRY_ACCOUNTING_1006.md) now reconstructs
+complete-to-return E1 paths through4ED440/4ED610/4EA800/4EA970 with actual counter/
+history/kind children.1,136 original sequences preserve late Type queries, raw
+byte gates, wrapping totals and live resize/backing semantics. Explicit remove/add
+checks bind the existing GI/Type/mission House owners and survive clone/source
+destruction. Map/Type/resize and startup remain supplied; ownership transfer,
+complete6CD940/4CA7D0 and command20 remain unjoined. No live scheduling, objective
+success or runtime executable-read expansion. Next recover the entered bounded
+transfer and remaining children on these same owners.
+
 [Team Script50](TEAM_SCRIPT_1006.md) now executes the first actual50/70 entry
 on the existing four tutorial GIs at the sixth explicit AI tick.585 original
 complete-to-return active6B7AD0 sequences verify Script advancement, member1B0

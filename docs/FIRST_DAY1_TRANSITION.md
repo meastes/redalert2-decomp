@@ -37,6 +37,11 @@ advancement, member1B0 clear and raw memberD8 stores. Command20/13 remains guard
 before mutation; its House/member effects precede scheduling. See
 [TEAM_SCRIPT_1006.md](TEAM_SCRIPT_1006.md).
 
+[Infantry House accounting](HOUSE_INFANTRY_ACCOUNTING_1006.md) now closes four
+entered E1 bookkeeping paths with actual counter children and shared native
+owners. Complete6CD940/4CA7D0 and command20 transfer still require their remaining
+entered children; no owner change, scheduling or objective completion is claimed.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to
