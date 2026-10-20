@@ -192,6 +192,35 @@ struct BootCampWalkWorldInspection {
             throw std::runtime_error("House accounting mutated source owners");
         std::cout<<"Actual GI/House Infantry accounting: remove/add, independent clones, source destruction PASS (map child and startup supplied; no ownership transfer)\n";
     }
+    static void houseTransferBoundaryCheck(BootCampWalkWorld& source){
+        auto warm=source.clone();int gi=-1;
+        for(const auto& [id,a]:warm->actors_)if(!warm->player(id)){gi=id;break;}
+        if(gi<0)throw std::runtime_error("Transfer needs actual Other GI");
+        auto survivor=warm->clone();warm.reset();auto& a=survivor->actors_.at(gi);
+        const int old=a.object.mission.owner,next=survivor->missionWorld_->currentHouse(),index=survivor->type_.accountingIndex;
+        auto& accounting=survivor->missionWorld_->house(old).infantryAccounting;
+        const auto registered=accounting.registered5480.at(index),active=accounting.active5440.at(index),total=accounting.count234;
+        const auto nextRegistered=survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index);
+        const auto before=snapshot(*survivor);
+        if(survivor->attemptHouseTransferOwned(gi,old)||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
+        a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
+        bool refused=false;
+        try{survivor->attemptHouseTransferOwned(gi,next);}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer notification6CED90 remains unjoined";}
+        if(!refused||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
+           accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active||accounting.count234!=total||
+           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||
+           survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests)
+            throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope");
+        auto later=survivor->clone();survivor.reset();
+        if(later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
+            throw std::runtime_error("Partial transfer clone lost state after source destruction");
+        later->actors_.at(gi).controller408=&source;bool controllerRefused=false;
+        try{later->clone();}catch(const std::invalid_argument&){controllerRefused=true;}
+        if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
+        if(source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
+            throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
+        std::cout<<"Actual GI transfer prefix: clear/destination/null controller/registered removal -> explicit6CED90 refusal, unchanged owner, clone/source isolation PASS (unscheduled; sidebar/startup supplied)\n";
+    }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
         const auto value=[&]<class T>(const T& v){
@@ -294,7 +323,7 @@ std::string snapshot(const BootCampWalkWorld& world){
     for(const auto& [id,a]:world.actors()){
         const auto& p=world.positionState(id);
         out<<unsigned(a.flag32d)<<' '<<unsigned(a.flag32c)<<' '<<a.team4c4<<' '
-            <<unsigned(a.accounting324)<<' '<<unsigned(a.accounting5c1)<<' '<<a.field1b0<<' '<<a.valueD8<<' '<<a.transport588<<' '<<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
+            <<a.threat400<<' '<<a.controller408<<' '<<unsigned(a.accounting324)<<' '<<unsigned(a.accounting5c1)<<' '<<a.field1b0<<' '<<a.valueD8<<' '<<a.transport588<<' '<<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
             <<unsigned(a.recruitable37a)<<' '<<unsigned(a.targetFlag404)<<' '<<unsigned(a.targetFlag57e)<<' '
             <<p.alternate228<<' '<<p.effect208<<' '<<p.target34<<' '<<p.mode1b8<<' '<<p.animation418<<' '
             <<p.footprintX454<<' '<<p.footprintY456<<' '<<unsigned(p.flag77)<<' '<<unsigned(a.object.mission.current373)<<' '
@@ -514,6 +543,7 @@ void revealOwnerCheck(const GameAssets& assets,const MissionDefinition& mission,
     }
     auto live=make();const auto before=snapshot(*live);
     BootCampWalkWorldInspection::infantryAccountingBindingCheck(*live);
+    BootCampWalkWorldInspection::houseTransferBoundaryCheck(*live);
     require(snapshot(*live)==before,"Explicit House accounting must preserve source world");
     auto fork=live->clone();
     require(scenarioWaypoint(BootCampWalkWorldInspection::scenario(*fork),6)==TerrainCellPoint{71,95}&&

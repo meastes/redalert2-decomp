@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TECHNO_HOUSE_TRANSFER_1006.md`. Complete-to-return6CD940 E1 and
+  complete4CA7D0 now have616 original sequences with actual accounting/country/
+  null-controller/disabled-sidebar/radio children. Other named effects and startup
+  remain supplied. A discarded actual-owner diagnostic reaches explicit6CED90
+  refusal after target/destination/null-controller/registered removal, with source
+  and ownership preserved. No command20/Team/SDL scheduling. Next recover the
+  complete null-attacker6CED90 path, including actual Tag pulses and House/map
+  effects; do not skip it or bind the later supplied services as completed effects.
+  No workers or new runtime executable reads.
+
 - Read `docs/HOUSE_INFANTRY_ACCOUNTING_1006.md`. Four complete E1 House
   bookkeeping paths now use actual counter/history/kind children and shared GI/
   Type/House owners.1,136 original sequences verify live query/store/resize order.

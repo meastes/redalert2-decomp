@@ -67,6 +67,8 @@ private:
     std::unique_ptr<PreparedInfantryWalk> walking_;
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
+    // Discarded-clone diagnostic only. Enters original prefix then refuses at6CED90.
+    bool attemptHouseTransferOwned(int id,int nextHouse);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);
     bool discoverResident(int,int house);

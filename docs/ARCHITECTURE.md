@@ -1,5 +1,16 @@
 # Architecture and bounded milestone
 
+[Infantry House transfer](TECHNO_HOUSE_TRANSFER_1006.md) now reconstructs complete-
+to-return6CD940 E1 and complete4CA7D0 with616 original comparisons. Existing
+accounting and actual country/null-controller/disabled-sidebar/radio children
+execute in the proof; remaining effect services and startup are supplied. A
+private discarded actual-owner diagnostic runs the original prefix and refuses
+at required6CED90 before ownership changes. Same-House no-op, clone/source
+isolation and partial-state lifetime are covered. No Team command20, step/SDL,
+arrival sight or objectives are enabled. Recover the complete null-attacker
+notification and entered Tag/House/map children next; later cleanup/draw/threat/
+sight joins still apply. No workers or runtime executable-read expansion.
+
 [Infantry House accounting](HOUSE_INFANTRY_ACCOUNTING_1006.md) now reconstructs
 complete-to-return E1 paths through4ED440/4ED610/4EA800/4EA970 with actual counter/
 history/kind children.1,136 original sequences preserve late Type queries, raw
