@@ -175,3 +175,23 @@ the correction note: all6,780sources/40groups,281.267s, complete target SHA256
 exact. Receipt `build/named-paths-fresh/build-receipt.json`, SHA256
 `a00888781d3bf29d62f2b58936a3d8f79219097f0dfeecd03eed231b710723c8`.
 Historical proof directories are not overwritten.
+
+## A12 source and ledger reproduction
+
+[A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) adds19regions in populations29/30 and
+changes seven existing initializer declarations to shared storage interfaces.
+The configured paired inventories remain hash-pinned. The current fresh complete
+build compiles6,799sources/42groups in288.830s and matches all target bytes:
+`build/recovery-a12-fresh/build-receipt.json`, SHA256
+`f00d3ce0441d1557968a59862145193b23ad663525d8bfa7699c553d3bcd5c9b`.
+
+`compile_candidates.py --manifest <frozen-private-population> --output <new-ignored-child>`
+performs supported-option source trials plus strict V4 checks, retaining misses
+without canonical writes. `generate_copy_word_storage.py` and
+`generate_message_gadget.py` take tracked plans/templates and explicit pinned
+private evidence maps; both render review candidates only. The initializer
+renderer selects its pinned shared-declaration variant only for canonical rows
+that declare that header. Manual canonical source remains authoritative.
+`source_ledger.py` overlays the current fresh source on a hash-pinned prior
+partition, preserving archive/unknown/conflict labels; the A12note gives the exact
+command. It does not regenerate inventories or establish a library exception.

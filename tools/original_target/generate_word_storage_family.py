@@ -23,7 +23,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def render_family(repository, plan_path, template_path, executable, evidence_paths, output):
+def render_family(repository, plan_path, template_path, executable, evidence_paths, output, shared_template_path=None):
     repository = Path(repository).resolve()
     output = Path(output).resolve()
     require(output.is_relative_to(repository / 'private') or output.is_relative_to(repository / 'build'),
@@ -61,10 +61,15 @@ def render_family(repository, plan_path, template_path, executable, evidence_pat
     require(catalog['target'] == plan['target'], 'Wrong canonical target')
     current = {row['entry']: row for row in catalog['regions']}
     sources = []
+    shared_headers = {}
+    shared_template_bytes = None
+    observed = {}
     for row in plan['regions']:
         entry = row['entry']
         canonical = current[entry]
-        source_path(repository, canonical['source'])
+        canonical_path = source_path(repository, canonical['source'])
+        if canonical_path.exists():
+            observed[canonical['source']] = digest(canonical_path.read_bytes())
         fact = ready[entry]
         require(row['body_bytes'] == fact['body_bytes'] == 93 and row['padding_bytes'] == fact['padding_bytes'] == 3,
                 'Unsupported family extent')
@@ -77,19 +82,49 @@ def render_family(repository, plan_path, template_path, executable, evidence_pat
         require(row['references'] == expected_references, 'Original field/call bindings differ')
         source = template.replace('@ENTRY@', key).replace('@TARGET_SHA256@', plan['target']['sha256']).encode('utf-8')
         require(digest(source) == row['source_sha256'], 'Rendered source differs from frozen readable family')
-        sources.append((dict(row, canonical_source=canonical['source']), source))
+        # First prove the original reviewed model, then apply an explicitly pinned
+        # shared declaration variant only where the catalog requests that variant.
+        header = canonical.get('shared_declaration_header')
+        if header is not None:
+            require(header == 'src/shared/word_storage_layout.hpp', 'Unsupported shared declaration header')
+            require('shared_template_sha256' in plan, 'Missing shared template pin')
+            if shared_template_bytes is None:
+                variant_path = (Path(shared_template_path) if shared_template_path is not None
+                                else Path(template_path).with_name('word_storage_shared.cpp.in'))
+                shared_template_bytes = variant_path.read_bytes()
+                require(digest(shared_template_bytes) == plan['shared_template_sha256'], 'Shared template hash drift')
+            pins = [h for h in catalog.get('headers', []) if h['path'] == header]
+            require(len(pins) == 1, 'Shared header is not uniquely catalogued')
+            header_path = repository / header
+            require(header_path.resolve().is_relative_to((repository/'src/shared').resolve()), 'Shared header escapes tree')
+            header_data = header_path.read_bytes()
+            require(digest(header_data) == pins[0]['sha256'], 'Shared header hash drift')
+            shared_headers[header] = header_data
+            source = shared_template_bytes.decode().replace('@ENTRY@', key).replace(
+                '@TARGET_SHA256@', plan['target']['sha256']).encode()
+        sources.append((dict(row, canonical_source=canonical['source'],
+                             shared_declaration_header=header), source))
     # Every original/model check precedes output creation. Canonical files are
     # neither consulted as templates nor opened for writing.
     output.mkdir(parents=True, exist_ok=False)
+    for header, data in shared_headers.items():
+        destination = output / header
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
     candidates = []
     for row, source in sources:
         path = output / row['canonical_source']
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(source)
         candidates.append(dict(row, source=str(path), source_sha256=digest(source)))
+    require(all(digest(source_path(repository, path).read_bytes()) == expected
+                for path, expected in observed.items()), 'Canonical source changed during generation')
     manifest = dict(schema='ra2-readable-candidate-family-v1', target=plan['target'],
                     plan_sha256=digest(Path(plan_path).read_bytes()), template_sha256=digest(template_bytes),
                     evidence_sha256=plan['evidence_sha256'], candidates=candidates,
+                    shared_template_sha256=digest(shared_template_bytes) if shared_template_bytes is not None else None,
+                    proposed_headers=[dict(path=path,sha256=digest(data)) for path,data in shared_headers.items()],
+                    observed_canonical_sha256=observed,
                     generation_policy='New ignored candidate outputs only; canonical manual edits are never overwritten')
     (output / 'candidate-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     return manifest
@@ -104,9 +139,10 @@ def main():
     parser.add_argument('--evidence-inputs', type=Path, required=True,
                         help='Private JSON map from evidence IDs to immutable original evidence paths')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--shared-template', type=Path)
     args = parser.parse_args()
     result = render_family(args.repository, args.plan, args.template, args.exe,
-                           json.loads(args.evidence_inputs.read_bytes()), args.output)
+                           json.loads(args.evidence_inputs.read_bytes()), args.output, args.shared_template)
     print(json.dumps(dict(candidates=len(result['candidates']), output=str(args.output))))
 
 

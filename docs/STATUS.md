@@ -1,23 +1,23 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A11 are accepted; the user has resumed the goal after `f0f7e6f1`. Full decompilation and the later
+Batches A1–A12 are accepted; the user has resumed the goal after `f0f7e6f1`. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 6,780; not independently verified original functions |
-| C++-compiled matched body bytes | 217,362 |
-| Separate frozen NOP padding | 57,623 bytes |
-| Remaining original `.text` scaffold | 3,494,820 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 6,799; not independently verified original functions |
+| C++-compiled matched body bytes | 219,720 |
+| Separate frozen NOP padding | 57,761 bytes |
+| Remaining original `.text` scaffold | 3,492,324 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Descriptive-path correction: fresh6,780 tracked sources/40 groups, complete packaged file exact in 281.267s |
+| Source reproduction/build | A12: fresh6,799 tracked sources/42 groups, complete packaged file exact in 288.830s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
-[Batch A11](ORIGINAL_TARGET_BATCH_20261020_A11.md) identifies the latest accepted
+[Batch A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
 [Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md),
 [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md),
@@ -143,3 +143,24 @@ All4,485,392 packaged bytes match the target SHA256. Raw linker output differs
 at7,606,784 bytes; four payloads and3,127,748 zero-tail bytes checked before
 original metadata retention. Independent bounded review and limits are recorded
 in the correction note. Zero new recovery; goal remains paused and unchanged.
+
+## A12 connected recovery
+
+19 new exact regions add **2,358 body bytes +138 frozen padding bytes**.17word-
+storage copies share a16-byte prefix/24-byte view; seven existing initializer/copy
+pairs now have one class declaration each, justified by both original dispatch
+tables and field/ABI evidence. Seven initializer paths/declarations change with
+zero new credit. Two message helpers share observed0x24gadget/0x4cnode declarations;
+constructor bodies and HSV remain unmatched, not complete classes.
+
+Historical e641-target lifecycle, shadow/color and message proofs now actively
+guide assignments and source interfaces; their supplied/native boundaries remain
+explicit. [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) separates matching coverage,
+actual reused knowledge/architecture, remaining links, failures and costs.
+59 focused tests pass; actual three-family regeneration preserves manual edits.
+Fresh complete build: `build/recovery-a12-fresh/build-receipt.json`, **288.830s**,
+receipt SHA256 `f00d3ce0441d1557968a59862145193b23ad663525d8bfa7699c553d3bcd5c9b`.
+All supplied bytes match; raw linker output still differs. Source ledger SHA256
+`a423ff6fc9efa2f75baa810f23eddda7fd6f0ee303fcf7617a640e11271b5ede` overlays
+current accepted source without changing prior classifications/archive evidence.
+The sustained goal remains active and incomplete; native porting remains later.

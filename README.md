@@ -3,9 +3,9 @@
 The active project reconstructs readable C/C++ for the exact user-supplied base
 RA2 executable before a later native Mac adaptation. It is incomplete.
 
-Root `src/recovered/` contains **6,780 accepted source files**, retaining the A10
-baseline and reviewed A11 improvements. They compile to **217,362 matched body
-bytes** plus **57,623 frozen NOP padding bytes**. Another **3,494,820 logical `.text` bytes remain original
+Root `src/recovered/` contains **6,799 accepted source files**, retaining the A10
+baseline and reviewed A11/A12 improvements. They compile to **219,720 matched body
+bytes** plus **57,761 frozen NOP padding bytes**. Another **3,492,324 logical `.text` bytes remain original
 scaffolding**, with unresolved code/data/library classification. These are
 matched intervals, not certified original functions or a playable-game claim.
 
@@ -42,7 +42,7 @@ Raw linker output differs. Packaging retains original headers, file padding and
 overlay after checking every logical payload and the complete zero virtual tail.
 Exact output still relies on substantial original-byte scaffolding.
 
-The recovery goal is paused. The migration does not resume it. Native adaptation
+The recovery goal is active and incomplete. Native adaptation
 and Yuri's Revenge remain later work. See [provenance](THIRD_PARTY.md); this local
 migration grants no rights to proprietary material and publishes nothing.
 
@@ -67,3 +67,9 @@ conservative purpose/family directories; unknown/discovery files may remain
 address-only. The [source index](docs/RECOVERED_SOURCE_INDEX.md) supplements that
 tree. [823 byte-identical moves](docs/ACCEPTED_SOURCE_PATHS_20261020.md) and their
 canonical mappings preserve existing coverage, options and bindings.
+
+[A12](docs/ORIGINAL_TARGET_BATCH_20261020_A12.md) adds19exact regions and joins
+seven construction/copy interfaces in real shared declarations. Historical
+exact-target evidence actively guides connected work. The full6,799-source build
+matches every supplied byte; substantial scaffold, unmatched bodies and source
+architecture work remain. Native porting will require further design work.
