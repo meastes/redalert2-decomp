@@ -1472,3 +1472,7 @@ add_test(NAME team-recruitment-domain COMMAND team-recruitment-vectors --guards)
 add_executable(team-readiness-vectors tests/team_readiness_vectors.cpp)
 target_include_directories(team-readiness-vectors PRIVATE src)
 add_test(NAME team-readiness-domain COMMAND team-readiness-vectors --guards)
+
+add_executable(team-recruitment-schedule-vectors tests/team_recruitment_schedule_vectors.cpp)
+target_link_libraries(team-recruitment-schedule-vectors PRIVATE ra2_sim)
+add_test(NAME team-recruitment-schedule-domain COMMAND team-recruitment-schedule-vectors --guards)

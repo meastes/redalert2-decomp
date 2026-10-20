@@ -57,6 +57,8 @@ public:
     bool canAdmitObjectiveFoot(TeamAdmissionFoot,const void* e1Type,std::int32_t& slot,const TeamAdmissionServices&)const;
     bool addObjectiveTeamMember(TeamMemberFoot,const TeamMembershipServices&,const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>&);
     bool recruitObjectiveInfantrySlot(std::int32_t,const TeamRecruitmentServices&);
+    void tickObjectiveTeamRecruitment(const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>&,
+        const std::function<void(std::int32_t)>&,const std::function<std::uint32_t(const void*)>&);
     bool refreshObjectiveTeamReadiness(); // Explicit dependency seam, no Team AI schedule.
     MissionScriptAction objectiveTeamScriptAction(const void* expectedScript=nullptr)const;
     MissionScriptAction nextObjectiveTeamScriptAction()const;

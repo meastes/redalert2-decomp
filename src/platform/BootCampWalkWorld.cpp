@@ -387,6 +387,15 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     };
     selectTeamMemberAnchor(team,services);
 }
+void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
+    missionWorld_->tickObjectiveTeamRecruitment(
+        [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);},
+        [&](std::int32_t slot){(void)recruitObjectiveTeamSlot(slot);},
+        [&](const void* member)->std::uint32_t{
+            for(const auto& [id,a]:actors_)if(member==&a)return a.disabled205; // Complete E1 virtual1C0 ->6D6E00.
+            throw std::invalid_argument("Foreign actual Team AI member");
+        });
+}
 bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
     const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};
     const auto links=missionWorld_->objectiveTeamLinks();const void* anchor=links[1];

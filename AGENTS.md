@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TEAM_RECRUITMENT_SCHEDULE_1006.md`. Complete-to-return initial
+Team AI6B7AD0 now composes actual readiness/House/E1 query/null-target6BA1A0
+with existing anchor/recruitment kernels.369 original sequences and actual-owner
+checks retain one candidate per underfilled slot per tick, four existing GIs,
+clone independence and pre-mutation fifth-tick activation refusal. This remains
+unscheduled. Actual null targets bypass6BA600; next recover activation/6B9F40 and
+Script dispatch/entered children. Startup remains supplied; no workers/runtime reads.
+
+
 Read `docs/TEAM_READINESS_1006.md`. Complete readiness6B8BB0/sum6B6B30 and
 Script cursor/query children now have562 original sequences and explicit actual
 Team/Script owner composition. Map-to-Type initialization and TypeAB/A7 remain

@@ -69,7 +69,11 @@ Complete admission6B8DC0 is now verified and bound read-only. Next recover
 bounded complete Team AI6B7AD0 and its entered continuation/Script dispatch children before scheduling.
 [Readiness6B8BB0/sum6B6B30 and Script cursor/query routines](TEAM_READINESS_1006.md)
 now have original comparisons and explicit actual-owner composition;
-6BA1A0 remains entered even on the pre-ready return path. Recruiting caller6B91C0 kind16, ordinary target clear,
+[The initial Team AI path](TEAM_RECRUITMENT_SCHEDULE_1006.md) now composes
+readiness/anchor/recruitment/House/member query and actual null-target6BA1A0
+return on shared owners. Four explicit ticks recruit four GIs; activation on the
+next tick,6B9F40 and Script dispatch remain unjoined.6BA600 is not entered on
+this demonstrated null-target initial path. Recruiting caller6B91C0 kind16, ordinary target clear,
 AddMember6B8CC0 and normal anchoring now have original comparisons and explicit
 actual-owner composition.
 The supplied map already has four Other2 GIs matching the TaskForce; the original

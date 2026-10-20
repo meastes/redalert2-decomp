@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Initial Team AI recruitment](TEAM_RECRUITMENT_SCHEDULE_1006.md) now executes
+complete-to-return6B7AD0 pre-ready paths with actual readiness/sum, House/E1 byte
+query and null-target6BA1A0 continuation.369 original sequences compare ordered
+stores/queries; anchor/selector are supplied in that parent proof. Actual native
+composition uses existing recovered kernels on the same GI/map/Team owners.
+Four explicit ticks recruit four existing Other2 GIs, one per tick; clones and
+fifth-tick activation refusal preserve source state. Startup/Type adapters remain
+supplied. This is unscheduled; recover activation/6B9F40/Script dispatch before
+runtime adoption. The actual null targets bypass6BA600; do not impose that child
+as a blanket initial-recruitment prerequisite. No workers/new runtime reads.
+
 [Team readiness and Script state](TEAM_READINESS_1006.md) now bind complete
 6B8BB0/6B6B30 and Script current/next/reset/advance/has-current algorithms to the
 actual first-objective Team/Script.562 original sequences compare ordered stores,

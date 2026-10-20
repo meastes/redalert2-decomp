@@ -1,5 +1,9 @@
 # Team readiness and the actual tutorial Script cursor
 
+Successor: [initial Team AI recruitment](TEAM_RECRUITMENT_SCHEDULE_1006.md)
+now composes complete-to-return pre-ready ticks and the actual null-target
+continuation, which bypasses6BA600. Activation/6B9F40/Script effects remain open.
+
 The first-objective Team now exposes recovered readiness and Script state on its
 actual mission owner. Explicit diagnostic calls follow empty, partial and full
 recruitment and read the map's two numeric commands,50/70 and20/13. These calls

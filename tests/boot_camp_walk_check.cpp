@@ -1741,6 +1741,30 @@ int main(int argc,char** argv){try{
                 "Enabled Trigger timer resets differ");
         require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
         {
+            const auto unchanged=snapshot(trial);const auto unchangedMission=trial.missionWorld().state();
+            auto scheduled=trial.clone();
+            for(std::uint32_t tick=0;tick<4;++tick){
+                scheduled->tickObjectiveTeamRecruitment();const auto state=scheduled->missionWorld().state();
+                require(state.teamMemberCount==tick+1&&state.teamTaskCounts[0]==tick+1&&
+                    state.teamFlags[5]==0&&state.teamFlags[4]==0&&state.teamFlags[9]==1&&
+                    state.teamScriptCursor==-1,"Original initial Team AI tick must recruit once per underfilled slot and leave refresh pending");
+                if(tick==0){
+                    auto intermediate=scheduled->clone();auto independent=intermediate->clone();intermediate.reset();
+                    independent->tickObjectiveTeamRecruitment();
+                    require(independent->missionWorld().state().teamMemberCount==2&&scheduled->missionWorld().state().teamMemberCount==1,
+                        "Team AI clone must recruit independently after source destruction");
+                }
+            }
+            for(const auto& [id,a]:scheduled->actors())require(bool(a.team4c4)==!scheduled->player(id),
+                "Team AI recruitment must preserve player isolation on actual actors");
+            const auto full=snapshot(*scheduled);const auto fullMission=scheduled->missionWorld().state();bool refused=false;
+            try{scheduled->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
+            require(refused&&snapshot(*scheduled)==full&&sameMissionState(scheduled->missionWorld().state(),fullMission),
+                "Unjoined activation tick must refuse before mutating actual Team/Script/member owners");
+            require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
+                "Diagnostic Team AI must preserve source owner and disabled live objectives");
+        }
+        {
             const auto untouched=snapshot(trial);auto recruitment=trial.clone();
             auto& mission=recruitment->missionWorld();
             require(mission.state().teamScriptActionCount==2&&!mission.objectiveTeamScriptHasCurrent()&&
