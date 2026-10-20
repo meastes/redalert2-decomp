@@ -57,3 +57,10 @@ The preserved native project is self-contained at
 notices and native documents. The root CMake target invokes the active original
 build and does not configure SDL. Historical private inputs/build caches remain
 in place; relocation is not native validation.
+
+Canonical source may include pinned shared declarations beneath `src/shared/`.
+The compiler includes root `src/`; the catalog and verifier check header hashes
+and a closed tracked include set before compilation and again at completion.
+Shared names/layouts express evidence-backed relationships without assigning
+unknown concrete class identities. Family generators render fresh ignored
+candidates for review and never replace canonical manual source improvements.

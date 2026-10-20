@@ -1,24 +1,46 @@
-struct Object_658c40 { unsigned int* slots; };
-struct Collection_658c40 { unsigned int reserved0; Object_658c40** items; unsigned int reserved8; unsigned int reserved12; int count; };
-typedef int (__stdcall *CountCall_658c40)(Object_658c40*,int*,unsigned int,unsigned int);
-typedef int (__stdcall *QueryCall_658c40)(Object_658c40*,const unsigned char*,Object_658c40**);
-typedef int (__stdcall *LastCall_658c40)(Object_658c40*);
-extern "C" unsigned char literal_658c40[];
-extern "C" int (__stdcall *import_658c40)(Object_658c40*,Object_658c40*);
-extern "C" int __fastcall recover_658c40(Object_658c40* first,Collection_658c40* collection) {
- int count=collection->count;
- int status=((CountCall_658c40)first->slots[4])(first,&count,4,0);
- if(status<0) return status;
- for(int index=0;index<count;++index) {
-  Object_658c40** items=collection->items;
-  Object_658c40* found=0;
-  Object_658c40* element=items[index];
-  status=((QueryCall_658c40)element->slots[0])(element,literal_658c40,&found);
-  if(status<0) return status;
-  status=import_658c40(found,first);
-  if(status<0) return status;
-  status=((LastCall_658c40)found->slots[2])(found);
-  if(status<0) return status;
- }
- return 0;
+#include "shared/com_collection.hpp"
+
+// Serialize the saved count, then each element's IPersistStream through the
+// PE-bound OleSaveToStream import. Original target e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f,
+// VA 0x00658c40, 127 body bytes plus 1 separately frozen padding byte(s).
+// The concrete element/collection classes and original source prototype remain
+// unknown. The outer two-register ABI is fastcall-compatible, not a class claim.
+extern "C" int __fastcall recover_658c40(
+    ComInterface32* stream, ComCollection32* collection)
+{
+    // Write the saved local, not the live collection count. Its address escapes:
+    // subsequent loop tests must reread this local after external calls.
+    int count = collection->count;
+    int status = ((ComWriteCountCall)stream->slots[4])(
+        stream, &count, 4, 0);
+    if (status < 0) {
+        return status;
+    }
+
+    for (int index = 0; index < count; ++index) {
+        // Preserve this order: reload items, clear the output local, load element.
+        ComInterface32** items = collection->items;
+        ComInterface32* persist_stream = 0;
+        ComInterface32* element = items[index];
+        status = ((ComQueryInterfaceCall)element->slots[0])(
+            element, ra2_iid_ipersist_stream, &persist_stream);
+        if (status < 0) {
+            return status;
+        }
+
+        status = ra2_ole_save_to_stream(persist_stream, stream);
+        if (status < 0) {
+            // The original skips Release on this failure path. Do not add RAII.
+            return status;
+        }
+
+        // Reload the queried local after the import; preserve the signed test
+        // even though conventional COM Release returns an unsigned reference count.
+        status = ((ComReleaseStatusCall)persist_stream->slots[2])(persist_stream);
+        if (status < 0) {
+            return status;
+        }
+    }
+
+    return 0;
 }

@@ -123,3 +123,38 @@ source canonical. Use `./build.command` with configurable private inputs; essent
 authored logic must resolve from tracked files. Do not rerun candidate-search
 matrices just for relocation. The recovery goal is currently paused; migration
 does not resume it or authorize new recovery work.
+
+## Readable source in the normal recovery cycle
+
+Every newly accepted family must use conventional multiline formatting and
+meaningful parameter/local names where evidence supports them. Each source gives
+its original address, a concise supported purpose, and important unresolved
+assumptions. Describe what it does even when its original class identity is
+unknown; use honest `unknown_0xNN` fields rather than invented domain names.
+Preserve original widths, alias-sensitive accesses, call/write order and quirks.
+Exact matching and semantic understanding are separate reported achievements.
+Formatting/naming/reorganization earns no recovered-byte credit.
+
+Improve family generators/templates so readability benefits the whole family.
+Canonical tracked source, including manual comments/names/types, is authoritative.
+Regenerate into a fresh ignored candidate directory for explicit review; never
+silently replace canonical files. Test the relevant regeneration workflow after
+manual source improvements. Use existing manifests/symbol bindings, not a new
+metadata service. Experimental candidates remain ignored until accepted.
+
+Progressively consolidate evidenced layouts, signatures and names in tracked
+`src/shared/` headers, pinned by the canonical manifest. The build owner reconciles
+shared definitions; both existing medium workers own readable deliveries and
+explain the algorithm. Preserve address mappings and uncertain fields/types.
+Actual compiler checks and symbol/reference bindings must survive renamed types
+or headers. Do not force source consolidation across compiler populations/settings
+or infer a class/subsystem identity from exact output alone.
+
+Keep bulk recovery dominant, reserving a bounded part of ordinary checkpoints for
+widely reused declaration/layout cleanup. Integrate independent review into the
+existing acceptance cycle; reuse unchanged original evidence and add no unrelated
+native tests or duplicate search matrices. Track concrete maintainability progress
+and outstanding layout/type/organization debt alongside body/padding/scaffold.
+The first application covers one already accepted family and one newly recovered
+family; it does not authorize whole-tree semantic cleanup or a permanent cleanup
+worker. Keep the existing goal and worker count unchanged.

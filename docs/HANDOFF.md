@@ -1,7 +1,7 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A10 advance it; **the full goal is paused and incomplete**.
+Batches A1–A11 advance it; **the full goal is paused and incomplete**.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
@@ -27,17 +27,22 @@ source/review in isolated private outputs/frozen inputs; owner also medium.
 Rotate author-independent review through owner/peer. Native work remains at
 `3b46136`; no other chat's goal changed or formal release claimed.
 
-Latest [A10](ORIGINAL_TARGET_BATCH_20261020_A10.md): **6,763 nonoverlapping
-matched source intervals /215,781 C++ body bytes /57,572 frozen NOP padding bytes**.
-Adds58 intervals /6,959 body bytes:281-byte nonleaf initializer plus57 factory-like
-wrappers. Packaged all **4,485,392 supplied bytes** match SHA256
-`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
-Raw linker output differs; retained headers/padding/overlay are explicit.
-**3,496,452 logical `.text` bytes remain original scaffold**, not all code.
-Intervals are not certified original functions or whole-game percentages. Most
-source recovery and substantial classification/types/ABI work remain.
+Latest [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md): **6,780 canonical tracked
+source regions /217,362 body bytes /57,623 frozen NOP padding bytes**.17 new
+readable storage initializers add1,581 body bytes;34 existing serializers share
+one documented COM layout and named IID/import bindings (zero new-byte credit).
+Concrete class identities and fields0c/10/14 remain unresolved. Preserve signed
+Release/error cleanup quirks, aliases/live reloads and zero-capacity/ownership
+behavior. Original target, raw-linker differences and phase limits remain as below.
+**3,494,820 logical `.text` bytes remain original scaffold.**
 
-## Immutable evidence
+Fresh accepted-only combined build:40 groups, all6,780 sources, complete supplied
+4,485,392 bytes exact at target SHA256. Receipt:
+`build/quality-a11-fresh/build-receipt.json`. Root source and shared header hashes
+are authoritative. Both tracked family generators write candidates only; manual
+comments survived actual root regeneration.32 synthetic tests pass.
+
+## Immutable A10 evidence (preserved)
 
 Private root: `private/original-target-20261020/`.
 
@@ -113,8 +118,9 @@ measured bottleneck. Preserve real manual/repair/elapsed cost limits.
    are potential control-flow/width models. Original widths/shifts/memory aliases,
    CFG/call ABI/refs/extents must be inspected before source.
 2. Candidate families in existing A6 rank (check actual prior miss evidence):17 copy-like136-byte
-   methods (e.g46cbf0, static vtable-slot callback needs precise ABI/model), and18
-   derived initializer93-byte methods (e.g46d1f0) extend prior state/allocate models.
+   methods (e.g46cbf0, static vtable-slot callback needs precise ABI/model), and the derived initializer family were prior hypotheses. A11 now recovers17
+   derived93-byte initializers;6f8a80 remains held for insufficient boundary evidence.
+   Do not repeat their closed option matrix.
    Freeze actual original fields/calls/gaps; don't infer member-call targets from
    a static vtable slot, normalize types or trim missing tails. These can accompany
    larger unique experiments; prioritize body yield over count.
@@ -139,3 +145,13 @@ Migration final fresh build: **6,763 tracked sources**, 39 accepted-only compile
 groups, all 4,485,392 packaged bytes exact at target SHA256, **300.992s**.
 Receipt: `build/migration-final-a10/build-receipt.json`. Source/extent accounting
 unchanged; all 2,968 native moves preserve contents/modes. Tool suite:25 tests.
+
+## Continuation after A11
+
+The bounded readability checkpoint is complete; the sustained goal remains paused
+and no lifecycle change was made. Both existing workers remain medium. Future
+ordinary recovery keeps bulk work dominant with a bounded shared-cleanup portion.
+Use tracked generators/templates, preserve canonical manual edits, and report
+body/padding/scaffold separately from semantic/shared-layout progress. No new
+worker/pilot/native test lane. Follow the existing larger-opportunity evidence
+when recovery is resumed; do not reopen closed A10 misses or the held6f8a80.
