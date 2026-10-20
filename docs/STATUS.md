@@ -13,7 +13,7 @@ owners update it with accepted evidence, not every speculative inventory change.
 | Separate frozen NOP padding | 57,623 bytes |
 | Remaining original `.text` scaffold | 3,494,820 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | A11: fresh6,780 tracked sources/40 groups, complete packaged file exact in 290.264s |
+| Source reproduction/build | Bounded catch-up: fresh6,780 tracked sources/40 groups, complete packaged file exact in 282.520s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
@@ -107,3 +107,20 @@ All4,485,392 packaged bytes match target SHA256; raw linker output remains
 explicitly checked. Duration 290.264s includes input validation through
 packaging, not total source/review/model effort. Goal remains paused; no native
 port/playability/full-decompilation claim.
+
+## One-time accepted-source catch-up
+
+[Scope/evidence](ACCEPTED_SOURCE_CATCHUP_20261020.md) and
+[purpose navigation](RECOVERED_SOURCE_INDEX.md):823 existing functions now have
+descriptive operation names;789 formerly one-line sources use readable templates
+and four neutral shared storage views.34 persistence serializers include the
+required SavePersistableCollection_00658940 operation name. Concrete game classes
+and unresolved field roles remain unknown. All5,957 other sources are unchanged.
+
+Zero recovered-byte credit; all prior interval/body/padding/scaffold accounting,
+options and numeric reference bindings are preserved.35 synthetic tool tests,
+focused823 complete extents/actual bindings and one fresh full build pass.
+Current receipt: `build/catchup-fresh/build-receipt.json`, **282.520s**,
+SHA256 `3827f2cd5cca62713f91da77e94fa10e63557899bc386ee7bfe842cf6157b28a`. Regeneration preserved canonical manual comments and named sources.
+Goal is still paused and its condition unchanged. This catch-up creates no permanent
+cleanup lane or further recovery assignment.

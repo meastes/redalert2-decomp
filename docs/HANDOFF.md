@@ -21,6 +21,21 @@ accepted/new-family readability application (`d7358c51`) are complete and are no
 repeatable prerequisites. The next-work list below is retained for a later
 authorized resume.
 
+## Bounded accepted-source catch-up
+
+The one-time pass covers823 existing sources, no new recovery credit.
+[Source navigation](RECOVERED_SOURCE_INDEX.md) groups supported offsets, equality,
+search and persistence operations by purpose. Source filenames remain stable;
+function/symbol names are descriptive.789 one-line word helpers use four bounded
+shared storage views with unique per-address owner classes retained.34 COM
+serializers now use SavePersistableCollection_ADDRESS names, including00658940.
+Remaining game/class identities are explicitly unknown. See
+[scope, deferrals and verification](ACCEPTED_SOURCE_CATCHUP_20261020.md).
+All other5,957 source files, original evidence and matching coverage are unchanged.
+The fresh full build matches all target bytes in 282.520s; receipt
+`build/catchup-fresh/build-receipt.json`.35 tool tests pass. The goal remains
+paused and unchanged; this pass assigns no further recovery or permanent cleanup.
+
 ## Ownership and accepted state
 
 This chat (`01a1594a-44a8-7b41-ae16-ebf829044e71`) owns build, shared declarations,
@@ -104,8 +119,8 @@ credit. Native code/proofs retain their contents under the historical project.
 
 ## Live state and next useful work
 
-Both medium workers completed A11 and its independent reviews. No recovery work
-is assigned by this documentation update. On a later resume, verify actual agents/
+Both existing medium review lanes completed the bounded accepted-source catch-up
+and its reviews. No further recovery assignment is created by that pass. On a later resume, verify actual agents/
 command handles; never restart a live command due to observation expiry. No
 supervisor/automation exists. User throughput policy: likely accepted body bytes
 per elapsed effort, larger/less repetitive models alongside productive sweeps,
@@ -166,9 +181,10 @@ Capture understanding while original instructions, callers, callees and data are
 already under examination. Each family retains supported purpose, meaningful
 function/symbol/parameter/local names, observed layouts/interfaces and important
 unknowns. Name an understood operation even if its concrete game class or original
-developer name is unknown; preserve stable address provenance. The process's
-`SavePersistableCollection_00658940` example is guidance only: no source rename or
-compile occurred in this documentation update.
+developer name is unknown; preserve stable address provenance. The earlier f63b6362 naming guidance is now implemented as
+`SavePersistableCollection_00658940`; the bounded catch-up preserves its original
+ABI, numeric bindings and failure/reload quirks. The source index supplies current
+navigation without claiming the concrete game collection is understood.
 
 Connect families progressively through calls, data, shared layouts and subsystems.
 Use existing notes/manifests/symbol maps for concise purpose, named entry points,
@@ -191,3 +207,7 @@ these agreements apply by reference without technically replacing the goal.
 [Optional goal wording](ORIGINAL_TARGET_GOAL.md) is prepared for the user only.
 This bounded update performs no goal edit/resume, worker launch, source change,
 recovery batch or compiler/matrix rerun.
+
+Latest source-only maintenance proof: `build/catchup-fresh/build-receipt.json`.
+Matching coverage remains A11's6,780regions/217,362body/57,623padding. The completed
+one-time catch-up is not a new recovered-byte batch or a recurring obligation.

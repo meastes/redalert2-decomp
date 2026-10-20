@@ -124,3 +124,26 @@ and preservation of compiler populations/options and original address bindings.
 These are ongoing procedures, not an instruction to rename or rebuild the A11
 example on every checkpoint. The final source-organization outcome is defined in
 [the process](ORIGINAL_TARGET_PROCESS.md); portable API design is deferred.
+
+## Existing-family catch-up reproduction
+
+The [bounded accepted-source catch-up](ACCEPTED_SOURCE_CATCHUP_20261020.md) changes
+names/layout views without changing original coverage or compiler settings.
+`generate_word_views.py` renders the fixed A3/A4 membership through four templates;
+`generate_com_collection.py` now emits descriptive persistence operation names.
+Both write fresh ignored candidates and retain actual canonical hashes for review.
+
+```sh
+python3 -B tools/original_target/generate_word_views.py \
+  --output private/my-word-view-review
+python3 -B tools/original_target/generate_com_collection.py \
+  --output private/my-com-name-review
+```
+
+Canonical manual comments/names remain authoritative; these commands do not install
+or compile candidates. The purpose index and family map link current operation
+names/address paths to the canonical manifest. The catch-up used focused strict
+comparison of only the changed823 sources/four recorded-option groups, followed by
+one fresh full canonical build. No candidate-search matrices or native tests are
+needed merely to rename/format already-accepted source. Scope new checks to actual
+changes and retain independent review; the catch-up is not a recurring ceremony.

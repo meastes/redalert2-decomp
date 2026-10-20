@@ -18,6 +18,7 @@ matched intervals, not certified original functions or a playable-game claim.
 | `historical/native-reconstruction/` | Preserved native source, CMake, scripts, tests, tools and docs |
 | Ignored `private/`, `build/` | Legitimate game/compiler inputs, byte scaffolding, experiments and outputs |
 
+Navigate by [supported source purpose](docs/RECOVERED_SOURCE_INDEX.md).
 Read [status](docs/STATUS.md), [handoff](docs/HANDOFF.md) and
 [build setup](docs/ORIGINAL_TARGET_BUILD.md). Configure private inputs in
 `private/original-target.local.json` and select a Python with the dependencies in
@@ -56,3 +57,7 @@ families through observed calls, data and shared layouts. The completed source m
 be navigable with documented subsystem relationships and explicit uncertainties;
 exact byte coverage and formatting alone do not establish that endpoint. See the
 [ongoing process and completion criteria](docs/ORIGINAL_TARGET_PROCESS.md).
+
+The [one-time accepted-source catch-up](docs/ACCEPTED_SOURCE_CATCHUP_20261020.md)
+names823 operations and expands789 one-line sources, with zero new-byte credit.
+The fresh complete build still matches every target byte; the goal remains paused.

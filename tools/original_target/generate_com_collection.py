@@ -61,11 +61,12 @@ def main():
     for row in planned:
         values = dict(TARGET_HASH=plan['target_sha256'], ENTRY='0x%08x'%row['entry'],
                       KEY='%x'%row['entry'], BODY_BYTES=str(row['body_bytes']),
-                      PADDING_BYTES=str(row['padding_bytes']))
+                      PADDING_BYTES=str(row['padding_bytes']),
+                      FUNCTION_NAME='SavePersistableCollection_%08x'%row['entry'])
         text = template
         for key, value in values.items():
             text = text.replace('@'+key+'@', value)
-        if '@ENTRY@' in text or '@KEY@' in text:
+        if any('@'+key+'@' in text for key in values):
             raise SystemExit('Unexpanded template')
         source = output / row['source']
         source.parent.mkdir(parents=True, exist_ok=True)
@@ -73,6 +74,9 @@ def main():
         rows.append(dict(row, previous_source_sha256=original_hashes[row['entry']],
                          observed_canonical_sha256=observed[row['source']],
                          source_sha256=digest(source), candidate_source=str(source),
+                         semantic_name=values['FUNCTION_NAME'],
+                         symbol='@'+values['FUNCTION_NAME']+'@8',
+                         symbol_prefix='@'+values['FUNCTION_NAME']+'@8',
                          references={'_ra2_iid_ipersist_stream':0x7afcd0,
                                      '_ra2_ole_save_to_stream':0x79a5e8},
                          relocations=[dict(relocation, symbol=('_ra2_iid_ipersist_stream'

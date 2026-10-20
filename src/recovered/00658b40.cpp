@@ -5,7 +5,7 @@
 // VA 0x00658b40, 127 body bytes plus 1 separately frozen padding byte(s).
 // The concrete element/collection classes and original source prototype remain
 // unknown. The outer two-register ABI is fastcall-compatible, not a class claim.
-extern "C" int __fastcall recover_658b40(
+extern "C" int __fastcall SavePersistableCollection_00658b40(
     ComInterface32* stream, ComCollection32* collection)
 {
     // Write the saved local, not the live collection count. Its address escapes:
