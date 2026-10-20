@@ -5,8 +5,8 @@
     "size": 4485392
   },
   "canonical_manifest": "manifests/original_target.json",
-  "canonical_manifest_sha256": "d046b40dd06ae90eaca2c1cf0ddadeb581723f08358251512ba727461a67347b",
-  "scope": "Supported operation families and connected declarations, including historical823-source catch-up and A12storage copies/message helpers. Canonical catalog owns current sources/symbols/hashes; counts are not certified original functions.",
+  "canonical_manifest_sha256": "81a4c69ea23f6fc59936c683c422755a1df7af3130fa9ac6de37f64620ad88e9",
+  "scope": "Supported operation families and connected declarations through A13. Canonical catalog owns current sources/symbols/hashes; regions are not certified original functions.",
   "families": [
     {
       "id": "guarded-scaled-offset",
@@ -1009,9 +1009,8 @@
     },
     {
       "id": "message-gadget-helpers",
-      "purpose": "Message gadget draw admission and focus",
-      "source_count": 2,
-      "population": "population-30",
+      "purpose": "Connected gadget/message construction, admission, focus and nonzero-argument dispatch",
+      "source_count": 5,
       "representative": {
         "entry": "0x004cf240",
         "function": "AdmitDirtyOrForcedDraw_004cf240",
@@ -1020,24 +1019,86 @@
       },
       "member_entries": [
         "0x004cf240",
-        "0x004cf630"
+        "0x004cf630",
+        "0x004cefe0",
+        "0x006f15c0",
+        "0x004cf220"
       ],
       "shared_header": "src/shared/message_gadget_layout.hpp",
       "evidence_notes": [
         "docs/ORIGINAL_TARGET_BATCH_20261020_A12.md",
         "historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md",
-        "historical/native-reconstruction/docs/SHADOW_COLOR_1006.md"
+        "historical/native-reconstruction/docs/SHADOW_COLOR_1006.md",
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
       ],
       "key_data": [
-        "Gadget dirty byte1c; original force is32-bit; focus global865ff8; observed0x24-byte gadget and0x4c-byte message-node layout"
+        "Gadget dirty byte1c; original force is32-bit; focus global865ff8; observed0x24-byte gadget and0x4c-byte message-node layout",
+        "Actual UTF16 text pointer at node30; original constructor dispatch tables7a182c/7adccc, base24/node4c; next/previous use observed link-prefix pointers."
       ],
-      "interactions": "Actual6F1620 calls admission4CF240, focus4CF630 and HSV4FF050. Only admission/focus source bodies accepted; shared construction declarations express inspected ABI, not implemented constructors.",
+      "interactions": "Message constructor calls recovered gadget constructor on same base receiver; original draw caller6f1620 uses recovered admission/focus. Nonzero argument marks dirty then dynamically calls slot78, preserving outer RET8. Constructor source now accepted; draw and HSV remain unrecovered.",
       "unknowns": [
-        "Gadget/message initializer source bodies remain mismatched; full class and drawing caller are unrecovered. HSV277-byte source model and unsupported gap remain excluded."
+        "Full concrete original class names/ownership, flag1e/refresh54 meanings, drawing source and HSV source remain unresolved. No native host-slot representation retained."
+      ],
+      "populations": [
+        "population-30",
+        "population-31",
+        "population-34"
+      ]
+    },
+    {
+      "id": "font-message-helpers",
+      "purpose": "Packed font color/clipping exchange and ordered RGB interpolation",
+      "source_count": 3,
+      "populations": [
+        "population-32"
+      ],
+      "representative": {
+        "entry": "0x00431430",
+        "function": "ExchangeFontColor_00431430",
+        "symbol": "?ExchangeFontColor_00431430@FontDrawState@@QAEGG@Z",
+        "source": "src/recovered/fonts/ExchangeFontColor_00431430.cpp"
+      },
+      "member_entries": [
+        "0x00431430",
+        "0x00431450",
+        "0x0063cf20"
+      ],
+      "shared_header": "src/shared/font_message_views.hpp",
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
+      ],
+      "interactions": "FontDrawState color24 and clipping41 are exchanged as raw word/byte; RGB interpolation is actual text child63cf20 and preserves sequential alias-sensitive channel accesses.",
+      "unknowns": [
+        "Complete text drawing, measurement and font ownership remain unrecovered; field26 and40 are qualified."
+      ]
+    },
+    {
+      "id": "intrusive-link-prefix",
+      "purpose": "Insert receiver after a preceding link and dispatch first-node query",
+      "source_count": 1,
+      "populations": [
+        "population-33"
+      ],
+      "representative": {
+        "entry": "0x005390a0",
+        "function": "InsertAfterAndFindFirst_005390a0",
+        "symbol": "?InsertAfterAndFindFirst_005390a0@LinkPrefix_00539040@@QAEPAV1@PAV1@@Z",
+        "source": "src/recovered/links/InsertAfterAndFindFirst_005390a0.cpp"
+      },
+      "member_entries": [
+        "0x005390a0"
+      ],
+      "shared_header": "src/shared/link_prefix_layout.hpp",
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
+      ],
+      "interactions": "Original gadget/node tables share slot0c insertion and slot18 first-query. Actual ordered writes preserve neighboring links, followed by dynamic slot18; gadget link fields name this bounded12byte prefix.",
+      "unknowns": [
+        "Endpoint traversal bodies remain unmatched; full concrete classes and arbitrary malformed-cycle termination remain unknown."
       ]
     }
   ],
-  "accepted_reference_map_edges_into_selected": 0,
+  "accepted_reference_map_edges_into_selected": 2,
   "caller_limit": "Canonical source bindings are a partial map. Original frozen caller/data references remain evidence; unlisted callers are not absent from the original program.",
   "unindexed_sources": 5957
 }

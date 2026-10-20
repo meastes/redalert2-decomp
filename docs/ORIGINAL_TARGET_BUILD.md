@@ -29,8 +29,7 @@ Configuration keys:
 | `assembler` | Optional clang path; otherwise `xcrun --find clang` honors `DEVELOPER_DIR` |
 | `populations` | Map each catalog population ID to absolute `inventory` and `gaps` JSONL input paths |
 
-Compiler/linker components are pinned by `manifests/toolchain.json`. Each of the
-28 frozen independent original inventory/gap pairs is pinned by catalog hashes.
+Compiler/linker components are pinned by `manifests/toolchain.json`. Each catalog population's frozen original inventory/gap pair is pinned by catalog hashes.
 These private files contain original analysis/byte evidence; no ignored authored
 Python is loaded. A fresh checkout needs these legitimate private inputs, existing
 tools/bottle and Python dependencies supplied explicitly. It does not need old
@@ -195,3 +194,26 @@ that declare that header. Manual canonical source remains authoritative.
 `source_ledger.py` overlays the current fresh source on a hash-pinned prior
 partition, preserving archive/unknown/conflict labels; the A12note gives the exact
 command. It does not regenerate inventories or establish a library exception.
+
+## A13 connected-source reproduction
+
+A13 adds seven regions/395body/21padding in populations31–34. Fresh canonical
+build `build/recovery-a13-fresh` compiles6,806sources/46groups and matches the whole
+supplied file in324.306s; receiptSHA256
+`3a9a2f1ad2ee258b881d6ba9d75ebc628118adff33e6188411d74a8dce5f71f3`.
+The shared message header now uses real constructors, a UTF16 pointer and the
+observed link prefix. Full fresh compilation verifies affected old helpers too.
+
+The existing `generate_message_gadget.py` also renders the connected plans
+`message_gadget_family.json`, `font_message_family.json` and
+`link_prefix_family.json`, using `--repository`, `--plan`, `--templates`,
+`--executable`, two `--evidence NAME=PATH` bindings and a new ignored `--output`.
+The plans pin private original-fact and peer-review evidence by hash; pass those
+legitimate local files explicitly. They contain no machine-specific paths or
+original bytes. Multi-header plans copy/recheck every pinned declaration, preserve
+manual canonical source and use catalog paths. Actual A13 commands/results are
+recorded in private `owner-a13-integration/render-commands.json` and
+`regeneration-review.json`; the renderer and all essential authored logic are tracked.
+[The batch note](ORIGINAL_TARGET_BATCH_20261020_A13.md) records bounds, failures,
+reviewed actual COFF and packaging/ledger limitations. No candidate search matrix
+is run during ordinary `./build.command` reproduction.

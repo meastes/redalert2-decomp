@@ -53,4 +53,23 @@ class MessageGeneratorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             r=Path(t);e=self.fixture(r)
             with self.assertRaisesRegex(ValueError,'Ignored private/build'):generator.render_family(r,r/'plan.json',r/'templates',r/'original',e,r/'src/recovered/unsafe')
+    def test_connected_family_copies_all_pinned_headers(self):
+        with tempfile.TemporaryDirectory() as t:
+            r=Path(t);e=self.fixture(r);p=r/'plan.json';plan=json.loads(p.read_bytes())
+            (r/'src/recovered/messages/Fixture.cpp').write_text('// maintained source\n')
+            second={'path':'src/shared/connected.hpp','sha256':sha(b'// connected\n')}
+            (r/second['path']).write_bytes(b'// connected\n')
+            plan['schema']='ra2-readable-connected-family-plan-v1'
+            plan['shared_headers']=[plan.pop('shared_header'),second];p.write_text(json.dumps(plan))
+            p=r/'manifests/original_target.json';catalog=json.loads(p.read_bytes());catalog['headers'].append(second);p.write_text(json.dumps(catalog))
+            self.render(r,e)
+            for pin in plan['shared_headers']:
+                self.assertEqual((r/'private/generated'/pin['path']).read_bytes(),(r/pin['path']).read_bytes())
+    def test_connected_header_escape_and_duplicates_refused_before_output(self):
+        with tempfile.TemporaryDirectory() as t:
+            r=Path(t);e=self.fixture(r);p=r/'plan.json';plan=json.loads(p.read_bytes());pin=plan.pop('shared_header')
+            for headers,error in (([pin,pin],'duplicate'),([dict(pin,path='src/shared/../outside.hpp')],'Unsafe')):
+                plan['shared_headers']=headers;p.write_text(json.dumps(plan))
+                with self.subTest(headers=headers),self.assertRaisesRegex(ValueError,error):self.render(r,e)
+                self.assertFalse((r/'private/generated').exists())
 if __name__=='__main__':unittest.main()
