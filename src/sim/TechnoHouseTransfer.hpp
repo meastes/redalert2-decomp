@@ -56,6 +56,12 @@ inline void checkHouseTransferMapRemoval(std::uint8_t sidebar4EE1){
     // Complete-to-return67C150 disabled-sidebar path only, before actor queries.
     if(sidebar4EE1)throw std::invalid_argument("House transfer enabled sidebar67C150 requires recovery");
 }
+// Complete636E10: read backing[index], regardless of logical radio count.
+// Bounds are a native owned-memory guard, not original invalid-memory parity.
+inline const void* houseTransferRadioSlot(std::span<const void* const> backing,std::int32_t index){
+    if(index<0||std::size_t(index)>=backing.size())throw std::invalid_argument("House transfer radio slot outside owned backing");
+    return backing[std::size_t(index)];
+}
 // Complete-to-return6CD940 ordinary E1, null-radio paths. All entered services
 // are required. Exceptions may follow original stores; preflight or use a
 // disposable clone where an integration boundary is not yet recovered.

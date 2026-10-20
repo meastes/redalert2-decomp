@@ -12,6 +12,7 @@
 #include <SDL3/SDL.h>
 #include <iostream>
 #include <cmath>
+#include <map>
 
 namespace ra2 {
 namespace {
@@ -23,7 +24,7 @@ struct TextureDelete {void operator()(SDL_Texture* p)const{SDL_DestroyTexture(p)
 struct PreviewSprite {std::size_t actor;ShpImage image;Palette palette;int ready,readyStride,walkStart,walkCount,walkStride;};
 // Temporary unlit sprite presentation. Walking borrows actual actor placement;
 // frame orientation/phase, depth, palette and shadows are not recovered drawing.
-void sprite(Renderer& view,const PreviewSprite& sp,const MissionActorDefinition& actor,const GameAssets& assets,const BootCampWalkWorld* world=nullptr) {
+void sprite(Renderer& view,const PreviewSprite& sp,const MissionActorDefinition& actor,const GameAssets& assets,const BootCampWalkWorld* world=nullptr,const Palette* currentPalette=nullptr) {
     const auto* cell=assets.cell(actor.x,actor.y);if(!cell)throw std::invalid_argument("Mission infantry outside map");
     Coord position{actor.x*256+128,actor.y*256+128,cell->z*104};
     auto facing=giSpriteDirection(std::uint16_t(std::uint32_t(actor.facing)<<8));
@@ -40,7 +41,7 @@ void sprite(Renderer& view,const PreviewSprite& sp,const MissionActorDefinition&
     for(int y=std::max(0,top);y<std::min(view.height,top+h);++y)for(int x=std::max(0,left);x<std::min(view.width,left+w);++x) {
         const int sx=std::min(frame.width-1,int((x-left)/view.camera.zoom)),sy=std::min(frame.height-1,int((y-top)/view.camera.zoom));
         const auto index=frame.pixels[std::size_t(sy)*frame.width+sx];if(!index)continue;
-        const auto color=sp.palette[index];view.pixels[std::size_t(y)*view.width+x]=0xff000000u|(std::uint32_t(color.r)<<16)|(std::uint32_t(color.g)<<8)|color.b;
+        const auto color=(currentPalette?*currentPalette:sp.palette)[index];view.pixels[std::size_t(y)*view.width+x]=0xff000000u|(std::uint32_t(color.r)<<16)|(std::uint32_t(color.g)<<8)|color.b;
     }
 }
 void text(SDL_Renderer* target,float x,float y,const std::string& value,int columns=105) {
@@ -74,6 +75,14 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             throw std::invalid_argument("Unsupported GI Ready/Walk frame layout");
         sprites.push_back({i,std::move(shp),std::move(palette),ready[0],ready[2],walk[0],walk[1],walk[2]});
     }
+    // Temporary palette presentation still uses original supplied Color inputs,
+    // but current-owner lookup must not retain the pre-transfer sprite's House.
+    std::map<int,Palette> housePalettes;
+    if(world)for(const auto& [id,name]:mission.houses){
+        auto palette=assets.unitPalette;const auto color=source.get(name,"Color");
+        if(!color.empty())palette=playerPalette(assets.rasterData,palette,assets.playerColors.at(lower(color)));
+        housePalettes.emplace(id,std::move(palette));
+    }
     int selected=-1;std::string status=walking?"Select the player GI, then RMB for a direct flat route. S stops; Space pauses. Objectives remain pending.":
         "Select the player GI to inspect its original selection event. Movement and objectives are not available yet.";
     const auto position=[&](std::size_t id){const auto& a=mission.actors[id];
@@ -82,7 +91,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
     const auto project=[&](std::size_t id){const auto p=position(id);return view.project(p.x/256.,p.y/256.,p.z/104.);};
     std::uint32_t messageMilliseconds=0;
     auto draw=[&](OwnedMessagePresentation* diagnostic=nullptr){
-        view.drawMap();for(const auto& sp:sprites)sprite(view,sp,mission.actors[sp.actor],assets,world.get());
+        view.drawMap();for(const auto& sp:sprites)sprite(view,sp,mission.actors[sp.actor],assets,world.get(),world?&housePalettes.at(world->actor(int(sp.actor)).object.mission.owner):nullptr);
         if(diagnostic)return composeMessageFrame(*diagnostic,view.pixels,view.width,view.height,4000);
         if(world)return composeMessageFrame(world->missionWorld().messages(),view.pixels,view.width,view.height,messageMilliseconds);
         return MessageFrameResult{};
@@ -99,7 +108,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
     bool diagnosticMessagePresented=false;MessageFrameResult diagnosticFrame;
     bool eastFacingDrawn=false,westFacingDrawn=false;
     std::array<int,24> savedQueue{};int previewSourceTick=-1,previewProcessCalls=-1,previewDiscoveryCalls=-1;
-    for(const auto& sp:sprites)if(lower(mission.actors[sp.actor].house)==lower(mission.player)){player=int(sp.actor);break;}
+    for(const auto& sp:sprites)if(world?world->player(int(sp.actor)):lower(mission.actors[sp.actor].house)==lower(mission.player)){player=int(sp.actor);break;}
     if(!smokeOutput.empty()){
         if(!world||player<0)throw std::invalid_argument("Walking SDL check needs a player GI");
         const auto out=std::filesystem::weakly_canonical(smokeOutput),base=std::filesystem::canonical(std::filesystem::current_path());
@@ -229,7 +238,7 @@ int runBootCampPreview(const GameAssets& assets,const std::string& renderPath,bo
             if(event.type==SDL_EVENT_MOUSE_BUTTON_DOWN&&event.button.button==SDL_BUTTON_LEFT) {
                 selected=-1;
                 for(const auto& sp:sprites) {
-                    const auto& actor=mission.actors[sp.actor];if(lower(actor.house)!=lower(mission.player))continue;
+                    const auto& actor=mission.actors[sp.actor];if(world?!world->player(int(sp.actor)):lower(actor.house)!=lower(mission.player))continue;
                     const auto p=project(sp.actor);
                     if(std::abs(p.x-event.button.x)>14*view.camera.zoom||std::abs(p.y-event.button.y)>18*view.camera.zoom)continue;
                     selected=int(sp.actor);status="Selected "+localizedText(strings,rules.get(actor.type,"UIName"))+". ";

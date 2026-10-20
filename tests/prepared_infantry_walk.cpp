@@ -68,6 +68,26 @@ int main(){try{
     member.occupy(0,a.ground.position);member.occupy(1,b.ground.position);
     require(cells[0].ground==1&&cells[2].ground==1&&cells[0].groundHouse==3&&numeric==2);
     houses.at(7).index=9;member.occupy(0,a.ground.position);require(cells[0].groundHouse==9);
+    // Rebind on these same actors/Cells. Refusals preserve all old bindings;
+    // occupation consumes the new index while independent actor1 keeps its House.
+    houses.emplace(9,MovementGateHouse{27,0});float nextSpeed=.5f;std::uint8_t nextHuman=0,nextControl=0;
+    int foreignIndex=27;const auto savedRoute=a.route;const auto savedWait=a.wait558;
+    refuses([&]{world.rebindHouse(0,9,foreignIndex,nextSpeed,nextHuman,nextControl);});
+    refuses([&]{world.rebindHouse(0,99,houses.at(9).index,nextSpeed,nextHuman,nextControl);});
+    require(a.object.mission.owner==7&&&member.actor(0).houseIndex.get()==&houses.at(7).index);
+    const auto floorFlags=map.floor.flags;const auto head0=cells[0].head;const int queries=numeric;
+    world.rebindHouse(0,9,houses.at(9).index,nextSpeed,nextHuman,nextControl);
+    require(a.object.mission.owner==9&&b.object.mission.owner==7&&a.route==savedRoute&&a.wait558==savedWait&&
+        cells[0].head==head0&&map.floor.flags==floorFlags&&numeric==queries);
+    member.occupy(0,a.ground.position);require(cells[0].groundHouse==27&&cells[2].groundHouse==3);
+    houses.at(9).index=29;member.occupy(0,a.ground.position);require(cells[0].groundHouse==29);
+    // New human/control bytes affect the existing command kernel immediately.
+    int rebindTarget=0;world.targetIdentity=[&](const void* p){require(p==&rebindTarget);return 1;};
+    world.targetCoordinates=[&](const void* p){require(p==&rebindTarget);return Coord{384,128,0};};
+    a.state5ac=27;globals.session=0;nextControl=1;world.order(0,&rebindTarget);require(!a.target494);
+    nextControl=0;world.order(0,&rebindTarget);require(a.target494==&rebindTarget);
+    world.order(0,nullptr);a.state5ac=0;globals.session=1;world.rebindHouse(0,7,houses.at(7).index,country,human,other);
+    member.occupy(0,a.ground.position);require(cells[0].groundHouse==9);
     int target=0;world.targetIdentity=[&](const void* p){require(p==&target);return 1;};
     world.targetCoordinates=[&](const void* p){require(p==&target);return Coord{384,128,0};};
     world.order(0,&target);require(a.walk.destination==Coord{384,128,0}&&a.target494==&target&&a.walk.moving34);

@@ -343,7 +343,7 @@ bool BootCampWalkWorld::discoverResident(int id,int house){
     const auto a=actors_.find(id);
     return a==actors_.end()?missionWorld_->discoverStructure(id):missionWorld_->discoverInfantry(a->second.object.mission);
 }
-bool BootCampWalkWorld::player(int id)const{return lower(definition(id).house)==lower(mission_.player);}
+bool BootCampWalkWorld::player(int id)const{return actors_.at(id).object.mission.owner==missionWorld_->currentHouse();}
 bool BootCampWalkWorld::clear(int x,int y,int level)const{
     const auto* c=prepared_->find(x,y);if(!c||blocked_.contains({x,y})||c->overlay!=-1||c->input.tube!=-1||c->input.slope||
         (c->input.flags&0x100u)||c->input.level!=level||c->input.land<0||c->input.land>=12||prepared_->land[unsigned(c->input.land)].speed[0]==0)return false;
@@ -446,7 +446,7 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
     TechnoHouseTransferActor actor{&a,a.flag76,a.object.flags14,a.ground.position,a.threat400,a.object.mission.field372,
         [&]()->const void*{return &missionWorld_->house(a.object.mission.owner);},
         [&](const void* p){if(p!=&next)throw std::invalid_argument("Foreign transfer House");
-            throw std::invalid_argument("House transfer Walk House bindings remain unjoined");}};
+            walking_->rebindHouse(id,nextHouse,next.indexAlliance.countryIndex,houseInputs_.at(nextHouse).speed,next.human134,next.control135);}};
     TechnoHouseTransferServices services{local};
     services.clear370=[&](const void* p){
         if(p)throw std::invalid_argument("Transfer clear target must be null");
@@ -530,8 +530,22 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         if(!cell)throw std::invalid_argument("Foreign transfer Cell threat identity");
         missionWorld_->changeCellThreat({cell->position.x,cell->position.y},owner,std::bit_cast<std::int32_t>(delta),tables);
     };
-    // Ownership refuses before mutation until Walk House fields are rebindable.
-    // Later registration/sight/wrapper effects remain unbound; no clone adoption.
+    services.threat2A0=[&]{
+        if(a.object.kind!=15)throw std::invalid_argument("House transfer threat requires actual E1 kind15");
+        const std::int32_t unused=0; // Stock Infantry never reads Building field564/rulesBE8.
+        return std::uint32_t(composeActorThreat(id,unused));
+    };
+    services.add4ED610=[&](const void* p,std::uint32_t arg){
+        if(p!=&next||arg!=1)throw std::invalid_argument("Transfer registration lost new House/argument");
+        HouseInfantryActor member{&a,a.accounting324,a.accounting5c1,
+            [&]{return HouseInfantryType{type_.accounting202,[&]{return type_.accountingIndex;}};},
+            [&]{return std::uint32_t(a.object.kind);}};
+        withHouseInfantryAccounting(next.infantryAccounting,&next,[&](auto& owner){addRegisteredHouseInfantry(owner,member);});
+    };
+    services.radio636E10=[&](std::int32_t slot){return houseTransferRadioSlot(a.radioLinksCC,slot);};
+    services.sight414=[](const void*,std::uint32_t){throw std::invalid_argument("House transfer sight414 effects remain unjoined");};
+    // Owner and registration now use actual new House fields. Later radio/sight/
+    // wrapper effects remain guarded. No disposable partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

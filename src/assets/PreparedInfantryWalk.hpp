@@ -15,10 +15,10 @@ namespace ra2 {
 struct InfantryWalkBinding {
     InfantryWalkState& unit;
     const InfantryWalkType& type;
-    const int& houseIndex;
-    const float& countrySpeed;
-    const std::uint8_t& human134;
-    const std::uint8_t& human135;
+    std::reference_wrapper<const int> houseIndex;
+    std::reference_wrapper<const float> countrySpeed;
+    std::reference_wrapper<const std::uint8_t> human134;
+    std::reference_wrapper<const std::uint8_t> human135;
 };
 using InfantryWalkStore=std::function<void(char,int,int,int,std::uint64_t)>;
 struct InfantryKind6Search {
@@ -125,7 +125,7 @@ public:
              {},{},registry,unusedSpeeds_,directions_,{}} {
         for(int d=0;d<8;++d){const auto [x,y]=directionOffset(d);directions_[std::size_t(d)]={std::int16_t(x),std::int16_t(y)};}
         for(const auto& [id,b]:actors_){auto& a=b.unit;auto& o=a.object;
-            if(!houses.contains(o.mission.owner)||&b.houseIndex!=&houses.at(o.mission.owner).index)
+            if(!houses.contains(o.mission.owner)||&b.houseIndex.get()!=&houses.at(o.mission.owner).index)
                 throw std::invalid_argument("Infantry requires the actual shared House index");
             admission_.gates.objects.emplace(id,AdmissionGateObjectView{o.kind,o.next,o.mission.owner,o.gate,o.animation18,o.animation19,
                 o.mission,o.statusA8,o.lastAC,o.timerStart,o.timerPadding,o.timerRemaining});
@@ -199,11 +199,25 @@ public:
         services.next=[&](const void* resident){++result.nextReads;return identity(membership_.world().actors.at(idOf(resident)).next);};
         result.resident=findCellResidentKind6(state,{identity(head)},services);return result;
     }
+    // Rebind borrowed fields at the original owner1B4 store without rebuilding
+    // maps, callbacks, actor state or occupation. All validation precedes writes.
+    // Speed/control references are supplied by the enclosing canonical House owner.
+    void rebindHouse(int id,int owner,const int& index,const float& speed,
+            const std::uint8_t& human,const std::uint8_t& control){
+        auto& b=actors_.at(id);
+        if(!admission_.gates.houses.contains(owner)||&index!=&admission_.gates.houses.at(owner).index||
+           &membership_.actor(id).owner!=&b.unit.object.mission.owner)
+            throw std::invalid_argument("Infantry rebind requires the actual shared House index/owner");
+        membership_.rebindHouseIndex(id,index);
+        b.houseIndex=std::cref(index);b.countrySpeed=std::cref(speed);
+        b.human134=std::cref(human);b.human135=std::cref(control);
+        b.unit.object.mission.owner=owner;
+    }
     bool commence(int id){return movement_gate_policy::commence(id,admission_.gates);}
     bool mark(int id,int mode){return membership_.mark(id,mode,[this,id](int off,std::uint8_t v){write('A',id,off,1,v);});}
     void order(int id,const void* target,std::uint8_t flag=1){auto& b=actors_.at(id);auto& a=b.unit;const auto& t=b.type;
         InfantryDestinationServices s;
-        s.house=[this,&b]{return InfantryDestinationHouse{globals_.session,b.human134,b.human135};};
+        s.house=[this,&b]{return InfantryDestinationHouse{globals_.session,b.human134.get(),b.human135.get()};};
         s.animation=[this,id](int k,int x,int y){if(!animation)throw std::invalid_argument("Unbound Infantry animation");animation(id,k,x,y);};
         s.foot.coordinates=[this](const void* p){if(!targetCoordinates)throw std::invalid_argument("Unbound Walk target coordinates");return targetCoordinates(p);};
         s.foot.targetId=[this](const void* p){if(!targetIdentity)throw std::invalid_argument("Unbound Walk target identity");return targetIdentity(p);};
@@ -217,7 +231,7 @@ public:
             a.walk,{a.immobilized3fc,a.disabled204,a.disabled205},target,flag,globals_.orderPadding,s,commands(id));
     }
     std::uint8_t process(int id){auto& b=actors_.at(id);auto& a=b.unit;
-        WalkHeadInputs input{subcells_,random_,b.houseIndex,globals_.occupationHeight,globals_.bridgeHeight,globals_.levelHeight};
+        WalkHeadInputs input{subcells_,random_,b.houseIndex.get(),globals_.occupationHeight,globals_.bridgeHeight,globals_.levelHeight};
         WalkHeadServices head;head.squareRoot=numbers_.squareRoot;
         head.cell=[this](const Coord& p){auto v=membership_.walkMap().coordinate(p);
             return WalkHeadCell{membership_.occupation(v),membership_.walkMap().attributes(v).overlay};};
@@ -236,7 +250,7 @@ public:
         WalkMovementServices movement;movement.trace=movementTrace(id);
         movement.speed=[this,&a,&b]{
             InfantrySpeedServices s{[&b]{const auto& t=b.type;return InfantrySpeedType{t.speed5a0,t.veteranSpeed26c,t.eliteSpeed27e,t.c0b};},
-                [&b]()->const float&{return b.countrySpeed;},[this]()->const double&{return globals_.veteranSpeed;},{}};
+                [&b]()->const float&{return b.countrySpeed.get();},[this]()->const double&{return globals_.veteranSpeed;},{}};
             return infantrySpeed({a.veterancy118,a.percentage468,a.multiplier470,a.flag5c3},s);
         };
         movement.placement.mark=[this,id](int mode){mark(id,mode);};
