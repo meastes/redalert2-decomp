@@ -6,7 +6,7 @@ Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
 
-## Current migration handoff
+## Current canonical source and paused state
 
 Canonical accepted source is tracked in root `src/recovered/` with
 `manifests/original_target.json`. The active build is `./build.command`; it
@@ -16,8 +16,10 @@ authored tools. See [current build commands](ORIGINAL_TARGET_BUILD.md) and
 The native project is preserved together in `historical/native-reconstruction/`.
 Old private source/manifests/receipts remain unchanged historical evidence, not
 the active source/build implementation. The recovery goal remains paused; no
-new recovery batch was started by migration. The older next-work list below is
-retained for a later authorized resume.
+new recovery batch was started by migration. Migration (`d190902d`) and the first
+accepted/new-family readability application (`d7358c51`) are complete and are not
+repeatable prerequisites. The next-work list below is retained for a later
+authorized resume.
 
 ## Ownership and accepted state
 
@@ -102,7 +104,8 @@ credit. Native code/proofs retain their contents under the historical project.
 
 ## Live state and next useful work
 
-Both medium workers completed A10 and report no running jobs. Verify actual agents/
+Both medium workers completed A11 and its independent reviews. No recovery work
+is assigned by this documentation update. On a later resume, verify actual agents/
 command handles; never restart a live command due to observation expiry. No
 supervisor/automation exists. User throughput policy: likely accepted body bytes
 per elapsed effort, larger/less repetitive models alongside productive sweeps,
@@ -136,7 +139,8 @@ measured bottleneck. Preserve real manual/repair/elapsed cost limits.
    check every byte. Preserve actual population ownership; never compile a union
    as one source population. Overlay ledger and retain provenance/costs/failures.
 
-Commands in A1–A10 notes. Native arm64/SDL adaptation is later. Routine continuation
+Use [current build guidance](ORIGINAL_TARGET_BUILD.md); A1–A11 notes preserve
+batch-time commands/evidence. Native arm64/SDL adaptation is later. Routine continuation
 allows no downloads, Windows actions/messages/transfers, global system/tool/license
 changes, publication or other chat lifecycle changes. Do not mark goal complete at
 a batch, empty queue or original-byte reassembly.
@@ -155,3 +159,35 @@ Use tracked generators/templates, preserve canonical manual edits, and report
 body/padding/scaffold separately from semantic/shared-layout progress. No new
 worker/pilot/native test lane. Follow the existing larger-opportunity evidence
 when recovery is resumed; do not reopen closed A10 misses or the held6f8a80.
+
+## Agreed semantic recovery procedure for a later resume
+
+Capture understanding while original instructions, callers, callees and data are
+already under examination. Each family retains supported purpose, meaningful
+function/symbol/parameter/local names, observed layouts/interfaces and important
+unknowns. Name an understood operation even if its concrete game class or original
+developer name is unknown; preserve stable address provenance. The process's
+`SavePersistableCollection_00658940` example is guidance only: no source rename or
+compile occurred in this documentation update.
+
+Connect families progressively through calls, data, shared layouts and subsystems.
+Use existing notes/manifests/symbol maps for concise purpose, named entry points,
+key data, interactions and unresolved questions. Group by purpose when supported;
+defer speculative class unification, broad cross-subsystem moves and portable API
+or enhancement design. Preserve compiler populations/options and actual bindings.
+
+Keep bulk recovery dominant and speculation bounded. Do not wait for perfect names
+or a complete architecture audit before accepting an independently sound exact
+match. Both existing medium workers own readable explanations/deliveries; the owner
+reconciles shared declarations. Preserve manual semantics during regeneration,
+include actual source changes in recovery commits, and add no permanent cleanup
+lane/framework/per-function ceremony. Report exact coverage separately from semantic
+and source-organization progress. Anonymous exact matches alone are not the final
+source delivery, but unknowable original names or perfect field knowledge are not
+gates; unresolved behavior/coverage cannot be relabeled naming uncertainty.
+
+The existing paused goal references AGENTS.md and the full process criteria, so
+these agreements apply by reference without technically replacing the goal.
+[Optional goal wording](ORIGINAL_TARGET_GOAL.md) is prepared for the user only.
+This bounded update performs no goal edit/resume, worker launch, source change,
+recovery batch or compiler/matrix rerun.

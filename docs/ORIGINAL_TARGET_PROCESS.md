@@ -5,7 +5,8 @@ This is the authoritative active workflow and full-phase completion contract.
 records accepted state; [HANDOFF.md](HANDOFF.md) identifies current ownership and
 next work. [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md) records exact local
 inputs, tools and reproduction. [ORIGINAL_TARGET_GOAL.md](ORIGINAL_TARGET_GOAL.md)
-is a prepared user prompt, not an activated goal.
+records the existing goal reference and an optional replacement condition;
+editing that file does not alter or resume the paused goal.
 
 ## Objective and phases
 
@@ -89,19 +90,33 @@ completion claim; it need not block independent exact batches.
 2. Choose a substantial ready population from the remaining scope. Record explicit
    original ranges, entry/reference evidence, code/data and library confidence.
    Preserve conflicting analysis populations rather than treating guesses as truth.
+   While examining original instructions, callers, callees and data, record the
+   supported purpose, meaningful operation/parameter/local names, observed layouts/
+   interfaces and important unknowns. Capture relationships now, rather than
+   repeating the investigation in a separate semantic cleanup phase.
 3. Generate ordinary C/C++ with reusable signatures/types/expression/control-flow
    transformations. Ghidra C and instruction analysis are inputs; successful export
-   is not acceptance. Temporary names are allowed. Keep manual hard cases bounded
-   while broad work proceeds. No instruction-array or inline-original-asm candidates.
+   is not acceptance. Name understood functions/symbols descriptively now, retaining
+   address provenance; unknown original class/developer names do not block naming
+   the operation. Temporary placeholders remain for genuinely unknown semantics.
+   Do not block an independently sound exact match on perfect names or a complete
+   architecture audit. Bound speculation/manual hard cases while broad work proceeds.
+   No instruction-array or inline-original-asm candidates.
 4. Compile with the actual target compiler/options, including justified module
    variants. Strictly compare full independently fixed COFF extents, references,
-   constants and frozen padding. Unknowns refuse. Retain exact source and all failure
-   classes; matching prefixes or behavioral diagnostics do not become exact receipts.
+   constants and frozen padding. Unknown extents/references/constants refuse.
+   Retain exact source and all failure classes; matching prefixes or behavioral
+   diagnostics do not become exact receipts.
 5. Review and compose accepted compiler sections, rejecting conflicting extents.
    Check placement, linked section bytes, zero tails and every byte of the complete
    packaged file. Preserve explicit raw-linker/metadata differences. Do not count
    original scaffold, compiled padding or repeated options as additional C recovery.
-6. Update the accepted manifest, accounting, costs, status and short handoff. Assess
+6. Update canonical tracked source, accepted manifests, accounting, costs, status
+   and short handoff. Recovery commits include the actual source changes. Retain
+   concise subsystem explanations in existing notes/manifests/symbol maps: purpose,
+   named entry points and address mappings, key data, callers/callees, interactions
+   and unresolved questions. Report exact coverage separately from semantic and
+   source-organization progress. Formatting alone is not semantic recovery. Assess
    the remaining full objective and choose the next useful population. Completing a
    batch or exhausting a small task list does not complete the goal.
 
@@ -148,8 +163,15 @@ are demonstrated in a final auditable acceptance record:
    explicit justification. No unrecovered game-code byte/incbin scaffold, inline
    instruction arrays, lifted runtime or opaque "library" bucket hides remaining work.
    Organize recovered algorithms, declarations and control flow for inspection and
-   maintenance; temporary names alone are acceptable when roles/layouts/signatures
-   are validated and understandable. Track retained original data/metadata separately.
+   maintenance. The final source must be navigable, with descriptive function/
+   symbol names wherever operations are understood, supported parameter/local names,
+   observed layouts/interfaces, purpose-based grouping and documented subsystem
+   relationships, entry points, key data and interactions. Preserve address mappings
+   and bounded explicit uncertainties; address-named files can remain, but a pile
+   of anonymous exact matches alone does not meet this endpoint. Unknown original
+   developer/class names and perfect knowledge of every field are not gates.
+   Unresolved behavior, coverage, references or ABI cannot be exempted as naming
+   uncertainty. Track retained original data/metadata separately.
 3. **Reproducible complete exact build.** From the documented source, legitimate
    frozen inputs and identified tools, a fresh compile/assemble/link/package build
    reproduces every supplied file byte and expected SHA256. No masks or partial-image
@@ -186,12 +208,24 @@ build is local validation, not independent final-phase acceptance.
 
 ## Source quality and shared declarations
 
-The ordinary batch acceptance record includes a source-quality check: conventional
-multiline formatting; evidence-backed parameter/local names; original-address
-provenance; supported purpose and important unknown assumptions. Unresolved
-semantics stay explicitly unknown, for example `unknown_0x0D`. Describe recovered
+Capture semantic understanding during the existing original investigation, not
+as a deferred cleanup project. The ordinary family delivery/acceptance record
+retains a concise supported purpose, evidence-backed function/symbol/parameter/
+local names, observed layouts/interfaces, original-address provenance and important
+unknowns. Conventional multiline formatting supports this; formatting alone does
+not establish semantic recovery. Unresolved semantics stay explicitly unknown,
+for example `unknown_0x0D`. Describe recovered
 behavior without inventing original class or subsystem identities. Preserve widths,
 alias-sensitive accesses, call/write order and known quirks during cleanup.
+
+Name the operation as soon as evidence supports it without waiting for its
+concrete game class or original developer symbol. For example, the operation at
+`0x00658940` supports a descriptive name such as
+`SavePersistableCollection_00658940` while its concrete game collection remains
+unknown. This is naming guidance, not an installed source rename; this documentation
+update changes no code or bindings. Keep the stable address mapping/suffix as needed.
+Unknown operations may retain honest placeholders; perfect names and a complete
+architecture audit are not prerequisites for an independently sound exact match.
 
 Both medium workers own the readability and algorithm explanation of their
 recoveries. Improve generators/templates for whole families. Reserve a modest,
@@ -211,12 +245,25 @@ workers. Pin headers in the canonical manifest and validate the include closure;
 compile and strictly verify affected source and actual symbol/reference bindings.
 Do not force consolidation across compiler settings/populations or erase uncertain
 field/type/address mappings. Named subsystem organization follows demonstrated
-relationships; address-named files remain useful during discovery.
+relationships. Connect recovered families progressively to observed callers,
+callees, data, shared layouts and subsystems. Keep concise explanations with
+purpose, named entry points/address provenance, key data, interactions and unresolved
+questions in existing subsystem/batch docs, manifests and symbol maps; do not
+create another metadata framework. Unknown game-level roles stay explicit.
+Group understood families by purpose as relationships emerge. Address-named files
+remain acceptable during discovery, but must not be the completed codebase's only
+navigation mechanism. Defer broad cross-subsystem reorganization, speculative class
+unification and portable API design until enough connected code is understood;
+portability adaptation and enhancements remain later phases. Reorganization must
+preserve original compiler populations/options and actual symbol/reference bindings.
 
 Report exact match accounting separately from semantic and maintainability progress:
 a family using one documented shared layout is concrete progress; formatting,
 naming and reorganization add zero recovered bytes. Keep remaining duplicated
 layouts, uncertain types/names and organization debt visible under the existing
-readable-source full-phase completion criteria. The first ordinary checkpoint
-applies this to one accepted family and one newly recovered family, beginning with
-formatting and shared declarations rather than a whole-tree cleanup.
+readable-source full-phase completion criteria. Unknown original names and fields
+are acceptable bounded uncertainties, not excuses to exempt unresolved behavior
+or coverage. The first accepted/new-family application is complete in
+[A11](ORIGINAL_TARGET_BATCH_20261020_A11.md), commit `d7358c51`; it is not a recurring
+two-family quota or a renewed whole-tree cleanup requirement. Migration in
+`d190902d` is likewise completed historical evidence, not a repeated ceremony.

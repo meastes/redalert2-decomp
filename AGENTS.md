@@ -111,7 +111,7 @@ Do not message, stop, alter another chat's goal or claim its formal release.
 Before shared writes verify HEAD/status and concurrent ownership; preserve work
 and report actual conflicts instead of overwriting unexpected changes.
 
-## Canonical repository layout (2026-10-20 migration)
+## Canonical repository layout
 
 Root `src/recovered/` is the accepted source of truth. Root tools, tests, manifests,
 build entrypoints and active docs belong to original-target recovery. The complete
@@ -121,19 +121,32 @@ mappings separately. Fresh compilation must consume tracked root sources using
 the accepted recorded options; never build ignored copies while calling root
 source canonical. Use `./build.command` with configurable private inputs; essential
 authored logic must resolve from tracked files. Do not rerun candidate-search
-matrices just for relocation. The recovery goal is currently paused; migration
-does not resume it or authorize new recovery work.
+matrices merely for file relocation. Migration was completed in `d190902d`;
+its one-time verification is historical evidence in
+`docs/ORIGINAL_TARGET_MIGRATION_20261020.md`, not a recurring checkpoint. The
+recovery goal remains paused until the user resumes it.
 
 ## Readable source in the normal recovery cycle
 
-Every newly accepted family must use conventional multiline formatting and
-meaningful parameter/local names where evidence supports them. Each source gives
+Capture semantic understanding during recovery, while original instructions,
+callers, callees and data are already being examined; do not defer it to a later
+cleanup phase. Every accepted family retains conventional multiline formatting,
+meaningful parameter/local names, observed layouts/interfaces and supported
+relationships. Formatting alone is not semantic recovery. Each source gives
 its original address, a concise supported purpose, and important unresolved
 assumptions. Describe what it does even when its original class identity is
 unknown; use honest `unknown_0xNN` fields rather than invented domain names.
 Preserve original widths, alias-sensitive accesses, call/write order and quirks.
 Exact matching and semantic understanding are separate reported achievements.
 Formatting/naming/reorganization earns no recovered-byte credit.
+
+Assign descriptive, evidence-backed function and symbol names as soon as the
+operation is understood, even when the concrete original class or developer name
+is unknown. Retain stable address provenance and an address suffix where useful.
+Original symbol-name discovery is not required. Honest temporary names remain
+valid for operations still unknown; they are not a reason to leave understood
+operations anonymous indefinitely. Record understanding without blocking an
+independently sound exact match on perfect names or a complete architecture audit.
 
 Improve family generators/templates so readability benefits the whole family.
 Canonical tracked source, including manual comments/names/types, is authoritative.
@@ -148,13 +161,33 @@ shared definitions; both existing medium workers own readable deliveries and
 explain the algorithm. Preserve address mappings and uncertain fields/types.
 Actual compiler checks and symbol/reference bindings must survive renamed types
 or headers. Do not force source consolidation across compiler populations/settings
-or infer a class/subsystem identity from exact output alone.
+or infer a class/subsystem identity from exact output alone. Connect families to
+observed callers, callees, data and subsystems progressively. Use existing
+subsystem/batch notes, manifests and symbol maps for concise explanations of
+purpose, named entry points/address mappings, key data, interactions and unresolved
+questions. Unknown game-level roles stay explicit. Group understood families by
+purpose as relationships are established; defer broad cross-subsystem moves,
+speculative class unification, portable API design and enhancements to later
+appropriate phases. Preserve compiler populations/options and actual symbol/
+reference bindings when reorganizing declarations or files.
 
 Keep bulk recovery dominant, reserving a bounded part of ordinary checkpoints for
 widely reused declaration/layout cleanup. Integrate independent review into the
 existing acceptance cycle; reuse unchanged original evidence and add no unrelated
 native tests or duplicate search matrices. Track concrete maintainability progress
 and outstanding layout/type/organization debt alongside body/padding/scaffold.
-The first application covers one already accepted family and one newly recovered
-family; it does not authorize whole-tree semantic cleanup or a permanent cleanup
-worker. Keep the existing goal and worker count unchanged.
+The initial accepted/new-family application was completed in A11 (`d7358c51`);
+it is historical evidence, not an obligation to repeat those two categories at
+each checkpoint. Bound speculative research; improve generators/shared definitions
+across families. No whole-tree cleanup, permanent cleanup lane, new framework or
+extra per-function acceptance ceremony. Recovery commits include actual accepted
+source changes; a documentation-only update is not a recovery batch.
+
+The final source delivery must be navigable and meaningfully named where evidence
+supports it, with documented subsystem relationships and bounded explicit
+uncertainties. Address-named files remain useful discovery storage, but anonymous
+matching functions alone are not the maintainable-source endpoint. Unknowable
+original names and perfect knowledge of every field are not completion gates;
+unresolved behavior, coverage, reference or ABI issues cannot be exempted as mere
+naming uncertainty. See the full-phase criteria in `docs/ORIGINAL_TARGET_PROCESS.md`.
+Preserve the existing goal and worker count; documentation changes do not resume it.
