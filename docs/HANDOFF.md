@@ -1,5 +1,32 @@
 # Handoff — original Boot Camp recovery
 
+## Team exhaustion destructor parent — 2026-10-20
+
+Read [TEAM_DESTRUCTION_1006.md](TEAM_DESTRUCTION_1006.md). Complete6B7770 and
+6BE740 now have266 original/native sequences with supplied named children.
+Preserve live observer/type/registry reads, actual unlink calls, wrapped counts,
+conditional Tag destruction, broadcast-before-five-registry-removals and low-bit
+free. This is an internal parent checkpoint; actual eighth tick/live objectives
+remain guarded and player behavior is unchanged. The full wrapper is30 bytes,
+not the incomplete28-byte private inspection. Team kind34's inspected expiration
+branch usesAC0C18 (backingAC0C1C/countAC0C28), not Tag44's recipient/map/logic path.
+Next verify that registry's actual identities/entered recipients and observer
+A3D264 callbacks, then compose existing actual unlink/lifetime children before
+exhaustion adoption or scheduling. Do not assume empty registries or use no-op
+notifications. No workers, Windows actions or runtime-read expansion.
+
+22 focused CTests/profile and19 Python tests pass; each profile explicitly replays
+1,117 originals with zero misses, always running current native. No existing
+original regeneration, whole-inventory/closed-finalizer/full-SDL rerun. Canonical
+private/team-teardown-20261020/destructor-fresh-a2/expected.json SHA256
+fe7b69ffae25f9d8270579b37e04ef75fe6cf1fcd005f05b1cebd3189a2a0929.
+Commands/costs/limitations in the subsystem note; private validation lane
+private/team-destructor-20261020/validation-a1/. Supplied child effects/startup
+and presentation/scheduling retain their prior boundaries. Only Apple Silicon
+macOS tested; local checks are not independent acceptance or whole-game fidelity.
+Both games remain incomplete; the reconstruction goal stays active.
+
+
 ## First Day1 transition: actual Team member unlink — 2026-10-20
 
 Read [TEAM_MEMBER_REMOVAL_1006.md](TEAM_MEMBER_REMOVAL_1006.md). Complete6B8FB0

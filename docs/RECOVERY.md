@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Team exhaustion destruction](TEAM_DESTRUCTION_1006.md) now has266 complete
+parent/wrapper original sequences with supplied named children. Live observer/
+Type/member/Tag/registry ordering and low-bit free match; actual tick8/objectives
+remain guarded. Team34's inspected expiration usesAC0C18, not the Tag44 path.
+Next actual recipient/observer associations and entered callbacks before adopting
+the complete destructor on the existing owners. No runtime change/workers/reads.
+
+
 [Team member removal](TEAM_MEMBER_REMOVAL_1006.md) now unlinks all four handed-over
 GIs using the complete6B8FB0 kernel on actual owners. Native checks retain player/
 Tag/Guard, TaskForce/threat/list changes and clone lifetimes; one released GI

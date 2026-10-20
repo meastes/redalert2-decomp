@@ -70,6 +70,14 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_DESTRUCTION_1006.md`. Complete6B7770/6BE740 parent/wrapper
+  matches266 original sequences with supplied named children. Full wrapper30
+  bytes supersedes incomplete28-byte inspection. Actual exhausted tick8 remains
+  guarded. Team34's inspected broadcast usesAC0C18, not Tag44/map/logic dispatch.
+  Next verify that registry/entered recipients and A3D264 observer callbacks,
+  then compose actual unlink/lifetime children before adoption or scheduling.
+  No assumed empty/no-op recipients, workers or runtime executable-read growth.
+
 - Read `docs/TEAM_MEMBER_REMOVAL_1006.md`. Complete6B8FB0 now unlinks the actual
   handed-over GIs through an explicit seam;465 original parent sequences retain
   supplied named children. Preserve signed scan/unsigned slot tests, saved task/
