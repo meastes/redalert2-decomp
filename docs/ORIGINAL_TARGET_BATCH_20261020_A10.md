@@ -1,5 +1,7 @@
 # Original-target batch A10 — nonleaf initialization and factory wrappers
 
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+
 This follows [A9](ORIGINAL_TARGET_BATCH_20261020_A9.md). Full base original-target
 recovery remains active and incomplete. Larger source-model experiments were kept
 bounded and combined with a productive family sweep in one checkpoint.

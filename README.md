@@ -1,45 +1,46 @@
-# Red Alert 2 reconstruction
+# Red Alert 2 original-target recovery
 
-The active phase is **original-binary-first decompilation** of the exact supplied
-base RA2 executable. Recover C/C++ in broad automated batches, preserve original
-connections/layouts and continuously reproduce the complete packaged binary.
-Native Apple Silicon/SDL porting follows this phase; both the full recovery and
-native game remain incomplete. Existing native code and evidence are preserved.
+The active project reconstructs readable C/C++ for the exact user-supplied base
+RA2 executable before a later native Mac adaptation. It is incomplete.
 
-Start with [handoff](docs/HANDOFF.md), [current status](docs/STATUS.md), and the
-[process and full-phase completion criteria](docs/ORIGINAL_TARGET_PROCESS.md).
-[AGENTS.md](AGENTS.md) governs agent work; [architecture](docs/ARCHITECTURE.md),
-[evidence rules](docs/RECOVERY.md), and [reference policy](docs/REFERENCES.md)
-define implementation boundaries.
+Root `src/recovered/` contains **6,763 accepted source files**, preserving their
+A10 hashes. They compile to **215,781 matched body bytes** plus **57,572 frozen
+NOP padding bytes**. Another **3,496,452 logical `.text` bytes remain original
+scaffolding**, with unresolved code/data/library classification. These are
+matched intervals, not certified original functions or a playable-game claim.
 
-## Current verified recovery
+| Path | Purpose |
+| --- | --- |
+| `src/recovered/` | Canonical accepted recovered C/C++, tracked in Git |
+| `manifests/` | Source hashes, recorded options, bindings and frozen provenance identities |
+| `tools/original_target/`, `tests/` | Active authored build/acceptance tools and synthetic tests |
+| `docs/` | Active recovery process, status, handoff and batch evidence |
+| `historical/native-reconstruction/` | Preserved native source, CMake, scripts, tests, tools and docs |
+| Ignored `private/`, `build/` | Legitimate game/compiler inputs, byte scaffolding, experiments and outputs |
 
-The private source rebuild integrates **4,045 nonoverlapping matched source
-regions / 99,605 body bytes**, plus 38,159 frozen NOP padding bytes. The complete
-packaged output matches all **4,485,392 bytes** and the expected SHA256.
-This still uses mostly original-byte scaffolding. Original headers, file padding
-and overlay are explicitly retained; raw linker output differs structurally.
-Region counts are not independently confirmed function counts. Types, function
-boundaries and game/library classification remain partly unresolved.
+Read [status](docs/STATUS.md), [handoff](docs/HANDOFF.md) and
+[build setup](docs/ORIGINAL_TARGET_BUILD.md). Configure private inputs in
+`private/original-target.local.json` and select a Python with the dependencies in
+`requirements-research.txt` through `RA2_PYTHON`. Then:
 
-The [accepted A2 batch](docs/ORIGINAL_TARGET_BATCH_20261020_A2.md) records the
-source reproductions, independent review and full-file ledger. See
-[toolchain setup](docs/ORIGINAL_TARGET_BUILD.md) for the preserved initial baseline.
-All proprietary inputs/generated recovery artifacts stay ignored and private.
+```sh
+./test.command
+./run.command       # verify input/source hashes; does not launch the game
+./build.command     # fresh compile, strict extent checks, assemble/link/package
+```
 
-## Active continuation
+The fresh build consumes tracked root sources, using their recorded VC6 options
+in the existing local CrossOver bottle. It executes no ignored authored scripts
+and reruns no candidate-search matrix. Private input paths are configurable;
+clang selection honors `DEVELOPER_DIR` through `xcrun`, or an explicit assembler.
+No download or installer is part of the build.
 
-This existing chat is the build/integration owner; up to two medium-reasoning
-recovery workers use isolated private outputs. The user has activated the sustained recovery goal; [current status](docs/STATUS.md)
-and [handoff](docs/HANDOFF.md) track it. The [prepared goal
-condition](docs/ORIGINAL_TARGET_GOAL.md) remains as its recorded launch text.
+Complete packaged reference size: **4,485,392 bytes**, SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Raw linker output differs. Packaging retains original headers, file padding and
+overlay after checking every logical payload and the complete zero virtual tail.
+Exact output still relies on substantial original-byte scaffolding.
 
-## Preserved native work
-
-[Native-phase archive](docs/NATIVE_ARCHIVE_20261020.md) preserves the previous
-instructions, handoff, architecture, recovery/reference history and README.
-The last native delivery before this process update was `3b46136` (INI index
-growth and key lookup). Source, CMake, tests and native launch scripts remain
-unchanged; their old playable checkpoints and remaining limitations are described
-in [the archived README](README_NATIVE_20261020.md). Native feature delivery and
-SDL acceptance are deferred-phase requirements, not current batch gates.
+The recovery goal is paused. The migration does not resume it. Native adaptation
+and Yuri's Revenge remain later work. See [provenance](THIRD_PARTY.md); this local
+migration grants no rights to proprietary material and publishes nothing.

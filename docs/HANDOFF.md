@@ -1,10 +1,23 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A10 advance it; **the full goal remains active and incomplete**.
+Batches A1–A10 advance it; **the full goal is paused and incomplete**.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
+
+## Current migration handoff
+
+Canonical accepted source is tracked in root `src/recovered/` with
+`manifests/original_target.json`. The active build is `./build.command`; it
+freshly compiles accepted tracked sources using recorded options and tracked
+authored tools. See [current build commands](ORIGINAL_TARGET_BUILD.md) and
+[migration verification](ORIGINAL_TARGET_MIGRATION_20261020.md).
+The native project is preserved together in `historical/native-reconstruction/`.
+Old private source/manifests/receipts remain unchanged historical evidence, not
+the active source/build implementation. The recovery goal remains paused; no
+new recovery batch was started by migration. The older next-work list below is
+retained for a later authorized resume.
 
 ## Ownership and accepted state
 
@@ -80,7 +93,7 @@ remain valid for unchanged code. Approved A3 private integrator read/hash cache
 stays unchanged. A6's candidate indexed-reader substitution produced identical
 artifacts but no measured saving (16.652s candidate / 15.564s control), so was not
 adopted: `build/integrator-index-a6/final-evidence.json`. No optimization source
-credit. Native code/proofs remain unchanged.
+credit. Native code/proofs retain their contents under the historical project.
 
 ## Live state and next useful work
 
@@ -121,3 +134,8 @@ Commands in A1–A10 notes. Native arm64/SDL adaptation is later. Routine contin
 allows no downloads, Windows actions/messages/transfers, global system/tool/license
 changes, publication or other chat lifecycle changes. Do not mark goal complete at
 a batch, empty queue or original-byte reassembly.
+
+Migration final fresh build: **6,763 tracked sources**, 39 accepted-only compiler
+groups, all 4,485,392 packaged bytes exact at target SHA256, **300.992s**.
+Receipt: `build/migration-final-a10/build-receipt.json`. Source/extent accounting
+unchanged; all 2,968 native moves preserve contents/modes. Tool suite:25 tests.

@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Fresh accepted-only compile, strict V4 comparison, fixed-address link/package.
+All authored execution dependencies are tracked. Proprietary inputs stay private.
+"""
+import argparse
+from collections import OrderedDict
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import time
+
+import pefile
+from canonical import CanonicalAudit, sha, source_path
+from verify_manifest import require
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+
+
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=2)+'\n')
+
+
+def win(path):
+    value = str(Path(path).resolve())
+    require(not any(c in value for c in '\r\n"%!'), 'Unsupported Windows command path')
+    return 'Z:' + value.replace('/', '\\')
+
+
+def run(command, directory, name, env=None, timeout=180):
+    started = time.monotonic()
+    result = subprocess.run(command, cwd=directory, env=env, capture_output=True, text=True, timeout=timeout)
+    (directory/(name+'.log')).write_text(result.stdout+result.stderr)
+    receipt = dict(command=command, returncode=result.returncode, seconds=time.monotonic()-started)
+    write_json(directory/(name+'-command.json'), receipt)
+    require(result.returncode == 0, 'Command failed: '+str(directory/(name+'.log')))
+    return receipt
+
+
+def wine_command(config, directory, lines, name):
+    script = directory/(name+'.cmd')
+    temporary = directory/'tmp'; temporary.mkdir(exist_ok=True)
+    text = ['@echo off', 'set CL=', 'set _CL_=', 'set LINK=', 'set INCLUDE=', 'set LIB=',
+            'set TMP='+win(temporary), 'set TEMP='+win(temporary)] + lines + ['exit /b %errorlevel%']
+    script.write_bytes(('\r\n'.join(text)+'\r\n').encode())
+    env = dict(os.environ)
+    for key in ['CL','_CL_','LINK','INCLUDE','LIB','WINEPREFIX','CX_BOTTLE','CX_INITIALIZED']:
+        env.pop(key, None)
+    bottle = Path(config['bottle'])
+    env.update(CX_BOTTLE_PATH=str(bottle.parent), CX_BOTTLE=str(bottle), CX_BOTTLE_MODE='ignore',
+               TMPDIR=str(temporary), WINEDEBUG='-all', WINEDLLOVERRIDES='winemenubuilder.exe=d')
+    command = [config['wine'], '--bottle', str(bottle), '--scope', 'private', '--no-gui', '--cx-app',
+               'C:\\windows\\system32\\cmd.exe', '/d', '/c', win(script)]
+    before = time.monotonic()
+    with Path(config['lock']).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        waited = time.monotonic()-before
+        receipt = run(command, directory, name, env)
+    receipt['lock_wait_seconds'] = waited
+    write_json(directory/(name+'-command.json'), receipt)
+    return receipt
+
+
+def check_toolchain(config, pinned):
+    require(Path(config['compiler_directory']).is_absolute() and Path(config['linker']).is_absolute(),
+            'Tool paths must be explicit absolute paths')
+    actual = {}
+    for kind, directory in [('compiler',Path(config['compiler_directory'])), ('linker',Path(config['linker']).parent)]:
+        actual[kind] = {}
+        for name, expected in pinned[kind].items():
+            digest = sha((directory/name).read_bytes())
+            require(digest == expected, 'Toolchain drift: '+name)
+            actual[kind][name] = digest
+    require(Path(config['linker']).name == 'LINK.EXE', 'Unexpected linker name')
+    return actual
+
+
+def compile_sources(config, catalog, destination):
+    groups = OrderedDict()
+    for row in sorted(catalog['regions'], key=lambda r:r['source_order']):
+        groups.setdefault((row['population'],tuple(row['options'])), []).append(row)
+    outputs, receipts = [], []
+    for index, ((population, options), rows) in enumerate(groups.items()):
+        directory = destination/('compile-%03d'%index); directory.mkdir()
+        source = directory/'accepted.cpp'
+        source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
+        obj = directory/'accepted.obj'
+        args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/Fo'+win(obj),win(source)]
+        line = '"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '+' '.join('"'+a+'"' for a in args)
+        receipt = wine_command(config, directory, [line], 'compile')
+        receipt.update(population=population, options=list(options), source_sha256=sha(source.read_bytes()),
+                       sources=[r['source'] for r in rows], object_sha256=sha(obj.read_bytes()))
+        receipts.append(receipt); outputs.append((rows,obj))
+        print('Compiled group %d/%d (%d tracked sources)'%(index+1,len(groups),len(rows)), flush=True)
+    write_json(destination/'compile-receipt.json',receipts)
+    return outputs
+
+
+def transferred_parts(audit, manifest):
+    parts, rows = [], []
+    for row in sorted(manifest['accepted'],key=lambda r:r['entry']):
+        # Use the exact frozen object byte snapshot accepted by the verifier.
+        coff = audit.coffs[audit.path(row['object'])]
+        symbol, section, start, end = coff.function(row['symbol_prefix'])
+        data = bytearray(section['data'][start:end])
+        for relocation in row['relocations']:
+            struct.pack_into('<I', data, relocation['offset'], relocation['resolved'])
+        require(sha(data) == row['full_extent_sha256'] and bytes(data) == audit.original(row['entry'],len(data)),
+                'Transfer differs from verified fresh compiler extent')
+        parts.append(('.text$%08x'%row['entry'],bytes(data)))
+        rows.append(dict(entry=row['entry'], source=row['source'], source_sha256=row['source_sha256'],
+                         object_sha256=row['object_sha256'], transferred_sha256=sha(data), bytes=len(data)))
+    return parts, rows
+
+
+def write_coff(parts):
+    require(0 < len(parts) < 32768,'Unsupported classic COFF section count')
+    payload = bytearray(); headers=[]; strings=bytearray(b'\0\0\0\0'); offset=20+40*len(parts)
+    for name, data in parts:
+        field=('/'+str(len(strings))).encode().ljust(8,b'\0'); strings.extend(name.encode()+b'\0')
+        headers.append(struct.pack('<8sIIIIIIHHI',field,0,0,len(data),offset+len(payload),0,0,0,0,0x60100020))
+        payload.extend(data)
+    struct.pack_into('<I',strings,0,len(strings))
+    return struct.pack('<HHIIIHH',0x14c,len(parts),0,offset+len(payload),0,0,0)+b''.join(headers)+payload+strings
+
+
+def integrate(config, audit, manifest, destination):
+    pe = audit.pe; base=pe.OPTIONAL_HEADER.ImageBase; text=pe.sections[0]
+    require(text.Name.rstrip(b'\0') == b'.text' and text.VirtualAddress == 0x1000, 'Unexpected text layout')
+    scaffold = destination/'scaffold'; scaffold.mkdir()
+    for section in pe.sections:
+        name=section.Name.rstrip(b'\0').decode()
+        (scaffold/(name+'.bin')).write_bytes(section.get_data()[:min(section.Misc_VirtualSize,section.SizeOfRawData)])
+    parts, receipts = transferred_parts(audit,manifest)
+    (destination/'accepted.obj').write_bytes(write_coff(parts))
+    cursor=base+text.VirtualAddress; limit=cursor+min(text.Misc_VirtualSize,text.SizeOfRawData)
+    asm=['# Explicit unrecovered original-byte scaffold.','.section .text,"xr"']
+    text_path=scaffold/'.text.bin'
+    for row in sorted(manifest['accepted'],key=lambda r:r['entry']):
+        require(cursor<=row['entry'] and row['entry']+row['full_extent_bytes']<=limit,'Extent outside text')
+        if cursor<row['entry']:
+            asm += ['.section .text$%08x,"xr"'%cursor,
+                    '.incbin "%s", %d, %d'%(text_path,cursor-base-text.VirtualAddress,row['entry']-cursor)]
+        cursor=row['entry']+row['full_extent_bytes']
+    if cursor<limit:
+        asm += ['.section .text$%08x,"xr"'%cursor,
+                '.incbin "%s", %d, %d'%(text_path,cursor-base-text.VirtualAddress,limit-cursor)]
+    for section in pe.sections[1:]:
+        name=section.Name.rstrip(b'\0').decode(); emitted='.rawres' if name=='.rsrc' else name
+        flags='dw' if name=='.data' else 'dr'
+        asm += ['.section %s,"%s"'%(emitted,flags), '.incbin "%s"'%(scaffold/(name+'.bin'))]
+        if section.Misc_VirtualSize>section.SizeOfRawData:
+            asm += ['.zero %d'%(section.Misc_VirtualSize-section.SizeOfRawData)]
+    asm += ['.section .text,"xr"','.globl _original_entry',
+            '.set _original_entry, .text + %d'%(pe.OPTIONAL_HEADER.AddressOfEntryPoint-text.VirtualAddress)]
+    source=destination/'scaffold.s';source.write_text('\n'.join(asm)+'\n')
+    assembler=config.get('assembler')
+    if not assembler:
+        assembler=subprocess.check_output(['xcrun','--find','clang'],text=True).strip()
+    run([assembler,'--target=i686-pc-windows-msvc','-c',str(source),'-o',str(destination/'original.obj')],destination,'assemble')
+    write_json(destination/'integration-receipt.json',dict(regions=receipts,
+               remaining_text_scaffold_bytes=limit-base-text.VirtualAddress-sum(r['bytes'] for r in receipts),
+               assembler=assembler,assembler_sha256=sha(Path(assembler).read_bytes())))
+    args=['/nologo','/machine:ix86','/subsystem:windows,4.0','/base:0x400000','/entry:original_entry',
+          '/fixed','/align:4096','/nodefaultlib','/incremental:no', '/out:'+win(destination/'linked.exe'),
+          '/map:'+win(destination/'linked.map'),win(destination/'original.obj'),win(destination/'accepted.obj')]
+    line='"'+win(config['linker'])+'" '+' '.join('"'+a+'"' for a in args)
+    wine_command(config,destination,[line],'link')
+
+
+def check_tail(tail, expected_size):
+    require(len(tail)==expected_size and not any(tail),'Incomplete/nonzero virtual tail')
+
+
+def pe_structure(pe):
+    fields = ['ImageBase', 'AddressOfEntryPoint', 'SectionAlignment', 'FileAlignment',
+              'SizeOfHeaders', 'SizeOfImage', 'CheckSum', 'Subsystem', 'DllCharacteristics']
+    return dict(machine=pe.FILE_HEADER.Machine, timestamp=pe.FILE_HEADER.TimeDateStamp,
+                optional={name:getattr(pe.OPTIONAL_HEADER,name) for name in fields},
+                directories=[dict(name=d.name,rva=d.VirtualAddress,size=d.Size) for d in pe.OPTIONAL_HEADER.DATA_DIRECTORY],
+                sections=[dict(name=s.Name.rstrip(b'\0').decode(),rva=s.VirtualAddress,
+                               virtual_size=s.Misc_VirtualSize,raw_offset=s.PointerToRawData,
+                               raw_size=s.SizeOfRawData,flags=s.Characteristics) for s in pe.sections])
+
+
+def package(original, linked, destination):
+    old_pe=pefile.PE(data=original); new_pe=pefile.PE(data=linked)
+    require(len(old_pe.sections)==len(new_pe.sections)==4,'Section count differs')
+    output=bytearray(original[:old_pe.OPTIONAL_HEADER.SizeOfHeaders]); reports=[]
+    for old,new in zip(old_pe.sections,new_pe.sections):
+        require(old.VirtualAddress==new.VirtualAddress and old.Misc_VirtualSize==new.Misc_VirtualSize,'Section layout differs')
+        live=min(old.Misc_VirtualSize,old.SizeOfRawData)
+        data=new.get_data()[:live]
+        require(len(data)==live and data==old.get_data()[:live],'Linked payload differs')
+        require(old.PointerToRawData==len(output),'Original file layout discontinuity')
+        output.extend(data);output.extend(old.get_data()[live:old.SizeOfRawData])
+        tail_size=max(0,old.Misc_VirtualSize-live)
+        check_tail(new.get_data()[live:old.Misc_VirtualSize],tail_size)
+        reports.append(dict(name=old.Name.rstrip(b'\0').decode(),rva=old.VirtualAddress,
+                            payload_bytes=live,payload_sha256=sha(data),verified_zero_tail_bytes=tail_size,
+                            retained_padding_bytes=old.SizeOfRawData-live))
+    overlay_start=old_pe.get_overlay_data_start_offset()
+    require(overlay_start is not None and overlay_start==len(output),'Unexpected original overlay boundary')
+    output.extend(original[overlay_start:])
+    require(bytes(output)==original,'Complete packaged file differs')
+    (destination/'reference.exe').write_bytes(output)
+    report=dict(whole_file_exact=True,output_sha256=sha(output),output_bytes=len(output),
+                raw_linked_sha256=sha(linked),raw_linked_bytes=len(linked),raw_linked_is_original_file=linked==original,
+                raw_differing_common_bytes=sum(a!=b for a,b in zip(original,linked)),
+                raw_length_difference=len(linked)-len(original),sections=reports,
+                original_pe_structure=pe_structure(old_pe),raw_linked_pe_structure=pe_structure(new_pe),
+                retained_header_bytes=old_pe.OPTIONAL_HEADER.SizeOfHeaders,retained_overlay_bytes=len(original)-overlay_start,
+                scope='Fresh compiled source plus explicit original scaffold; retained original headers, file padding and overlay. Not full source recovery/playability.')
+    write_json(destination/'reference-receipt.json',report)
+    return report
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,default=REPOSITORY/'private/original-target.local.json')
+    parser.add_argument('--manifest',type=Path,default=REPOSITORY/'manifests/original_target.json')
+    parser.add_argument('--output',type=Path,default=None)
+    parser.add_argument('--verify-inputs',action='store_true')
+    args=parser.parse_args(); started=time.monotonic()
+    config=json.loads(args.config.read_text());catalog=json.loads(args.manifest.read_text())
+    audit=CanonicalAudit(REPOSITORY,catalog,config)
+    tools=check_toolchain(config,json.loads((REPOSITORY/'manifests/toolchain.json').read_text()))
+    if args.verify_inputs:
+        print(json.dumps(dict(status='input-hashes-and-source-catalog-verified',sources=len(catalog['regions']))));return
+    destination=(args.output or REPOSITORY/'build'/('original-target-'+str(time.time_ns()))).resolve()
+    require(destination.is_relative_to(REPOSITORY/'build') or destination.is_relative_to(REPOSITORY/'private'),
+            'Build output must stay beneath ignored root build/private')
+    require('"' not in str(destination) and '\n' not in str(destination),'Unsupported assembler path')
+    destination.mkdir(parents=True,exist_ok=False)
+    # Pin authored tools and source catalog at build start. Verify again at end.
+    inputs=[args.manifest,REPOSITORY/'manifests/toolchain.json',
+            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','verify_manifest.py','coff.py']]]
+    fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
+    compiled=compile_sources(config,catalog,destination)
+    manifest=audit.verify_fresh(destination,compiled)
+    integrate(config,audit,manifest,destination)
+    original=audit.read(config['executable']);report=package(original,(destination/'linked.exe').read_bytes(),destination)
+    for p in inputs: require(sha(p.read_bytes())==fingerprints[str(p.relative_to(REPOSITORY))],'Build tool/catalog changed during run')
+    # Current source hash drift must not be hidden by the cached input snapshots.
+    from canonical import validate_catalog
+    validate_catalog(REPOSITORY,catalog)
+    report.update(canonical_manifest_sha256=sha(args.manifest.read_bytes()),tracked_sources=len(catalog['regions']),
+                  body_bytes=manifest['body_bytes'],padding_bytes=manifest['frozen_padding_bytes'],
+                  toolchain=tools,authored_dependencies=fingerprints,seconds=time.monotonic()-started,
+                  compile_policy='Fresh accepted-only sources; historical population/option groups, no candidate-search matrices')
+    write_json(destination/'build-receipt.json',report)
+    print(json.dumps(dict(receipt=str(destination/'build-receipt.json'),**{k:report[k] for k in ['whole_file_exact','output_sha256','tracked_sources','seconds']})))
+
+
+if __name__=='__main__':
+    main()

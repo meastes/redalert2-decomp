@@ -169,3 +169,17 @@ porting, playability, YR recovery or distribution. Neither the initial baseline 
 chat lifecycle is changed by preparing this contract. If the user later starts a
 goal, use the harness's lifecycle/limits and honor explicit pauses/cancellations;
 never mark unfinished work complete because time/usage or a ready queue runs out.
+
+## Canonical layout and reproduction
+
+Accepted readable C/C++ lives in tracked root `src/recovered/`; root `tools/`,
+`tests/`, manifests, entrypoints and active docs implement this phase. The prior
+native source/build/test/doc project is at `historical/native-reconstruction/`.
+Keep frozen old experiments and receipts intact and record mappings separately.
+Fresh builds compile tracked sources, grouping by their recorded original
+population/options and preserving relative source order. Do not rerun option
+searches or failed candidates merely to reproduce accepted source after a move.
+Private inputs are explicitly configured and pinned; active tools must not execute
+ignored authored scripts. Source hash, complete extent, reference, extra-section,
+logical-payload, zero-tail and whole-file checks remain mandatory. A fresh local
+build is local validation, not independent final-phase acceptance.
