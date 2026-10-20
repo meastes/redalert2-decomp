@@ -1603,3 +1603,8 @@ target_sources(ra2_assets PRIVATE src/assets/IniInputLifetime.cpp)
 add_executable(ini-input-lifetime-vectors tests/ini_input_lifetime_vectors.cpp)
 target_link_libraries(ini-input-lifetime-vectors PRIVATE ra2_assets)
 add_test(NAME ini-input-lifetime-domain COMMAND ini-input-lifetime-vectors --guards)
+
+target_sources(ra2_assets PRIVATE src/assets/IniRecords.cpp)
+add_executable(ini-record-vectors tests/ini_record_vectors.cpp)
+target_link_libraries(ini-record-vectors PRIVATE ra2_assets)
+add_test(NAME ini-record-domain COMMAND ini-record-vectors --guards)

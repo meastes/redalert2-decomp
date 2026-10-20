@@ -1,5 +1,18 @@
 # Recovery evidence — base RA2
 
+[Linked INI records](INI_RECORDS_1006.md) now recovers complete40E160/40E180/
+40E1D0/490E80/510BB0/510C20/510B60 with463 original sequences. Preserve detach/
+insert late reads and ordered links, sentinel initialization, member-unlink-only
+cleanup, raw low-bit free and saved/late entry arguments. Native enumeration
+shares the mutable nodes; observer composition now constructs zeta/alpha order
+through actual kernels, with index/head/count projection and loading supplied.
+Normal/sanitizer each pass13 focused CTests and replay4,745 originals, all hits/
+zero misses/current native;43 Python tests pass. Next CRC-index construction/
+growth/key lookup/removal, then complete merge/parser before persistent scenario/
+observer/Rules/FP and exhausted teardown. No live objectives/workers/runtime-read
+growth or new playability; both games/full goal remain incomplete.
+
+
 [INI input lifetime](INI_INPUT_LIFETIME_1006.md) now recovers complete438380/
 438410/69B050/69B010 with226 original sequences, including supplied and actual
 virtual attachment profiles. Preserve raw ownership/null free, allocation-failure

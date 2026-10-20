@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "assets/IniEnumeration.hpp"
+#include "assets/IniRecords.hpp"
 #include "assets/TeamObserverDefinitions.hpp"
 #include "sim/StringLookup.hpp"
 #include <algorithm>
@@ -10,9 +11,15 @@
 using namespace ra2;
 void require(bool b){if(!b)throw std::invalid_argument("INI observer composition differs");}
 int main(){try{
- // Authored decoded list and index. Their text/startup producer remains open.
- IniEntryLink sentinel{},second{&sentinel,&sentinel,"alpha"},first{&second,&second,"zeta"};
- IniEnumerationSection definitions{&first,2};
+ // Actual recovered list/entry construction and insertion. Text, index/count
+ // projection and startup remain supplied in this native composition.
+ IniRecordList list;IniRecordEntry first,second;IniRecordServices recordsServices;
+ constructIniRecordList(list,true,recordsServices);
+ constructIniRecordEntry(first,{"zeta","one"},recordsServices);
+ constructIniRecordEntry(second,{"alpha","two"},recordsServices);
+ insertIniRecordAfter(*list.tail10.previous8,&first.link,recordsServices);
+ insertIniRecordAfter(*list.tail10.previous8,&second.link,recordsServices);
+ IniEnumerationSection definitions{list.head4.next4,2};
  std::array<IniSectionIndexEntry,1> entries{{{iniSectionNameCrc("AITriggerTypes"),&definitions}}};
  std::span<IniSectionIndexEntry> indexBacking(entries);int indexCount=1;std::uint8_t sorted=0;IniSectionIndexEntry* hot=nullptr;IniEnumerationSection* fallback=nullptr;
  IniSectionIndex index{indexBacking,indexCount,sorted,hot,fallback};IniEnumerationServices ini;

@@ -7,7 +7,13 @@
 #include <string_view>
 #include <stdexcept>
 namespace ra2 {
-struct IniEntryLink {IniEntryLink* next4=nullptr;const void* previous8=nullptr;const char* nameC=nullptr;};
+enum class IniNodeDispatch : std::uint8_t { supplied=0, base=1, entry=2 };
+struct IniEntryLink {
+    IniEntryLink* next4=nullptr;
+    IniEntryLink* previous8=nullptr;
+    const char* nameC=nullptr;
+    IniNodeDispatch dispatch0=IniNodeDispatch::supplied;
+};
 struct IniEnumerationSection {IniEntryLink* head18=nullptr;std::int32_t count30=0;};
 struct IniSectionIndexEntry {std::uint32_t hash;IniEnumerationSection* section;};
 struct IniSectionIndex {
