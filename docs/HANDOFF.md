@@ -1,5 +1,39 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: Team constructor and existing GIs — 2026-10-19
+
+Read [TEAM_CONSTRUCTION_1006.md](TEAM_CONSTRUCTION_1006.md). Action4's factory now
+initializes the actual mission-owned Team record through complete6B7430. Its five
+registry appends share the existing AC0CB0 and expiration-recipientAC0C58 owners;
+Type count and constructed-domain Tag expiration are joined. Pending/cleaned
+clones retain independent records/children/registry identities through actual
+Objective1 cleanup. Tag6B3870 and Script668730 still record supplied requests;
+there are no live child objects, members, recruitment or owner transfer yet.
+Native startup, Type flags/count, House counter, heap and unset waypoint remain
+supplied. No live sight/arrival/Objective1 scheduling is enabled.
+
+386 sequences/443 checked original roots verify the constructor with actual base
+and57 constructed-domain expiration calls. Each current build reuses those plus
+382 factory answers,768 hits/zero misses.229 native/228 sanitizer CTests, eight
+focused Python guards, both actual owners and SDL256ticks pass. Horizontal GI
+captures match the prior inspected fix. These are local checks, not independent
+acceptance or a nested-original complete action/child/member proof.
+
+The supplied map already places four Other2 E1s matching the Team's TaskForce.
+Neither factory nor constructor spawns them. Recruitment of those existing actors
+is now the membership hypothesis to verify; do not make new Infantry allocation
+a prerequisite or hardcode four spawns. Next finish the actually entered Tag/
+Trigger and Script constructors and trace actual membership/script/owner transfer.
+The [short blocker list](FIRST_DAY1_TRANSITION.md) remains authoritative; unrelated
+AlphaImage startup is not a blanket lesson prerequisite.
+
+Exact commands/costs/failures: Team note and
+`private/team-construction-20261019/validation/`; receipt:
+`private/team-construction-receipt-a1.json`. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch a running app.
+Only Apple Silicon macOS tested. Both games incomplete; goal active. No workers,
+runtime-read expansion, Windows/transfer/download/system/Xcode/DRM action.
+
 ## First Day 1 transition: Team factory — 2026-10-19
 
 The current player-facing target is [the first authentic Day1 transition](FIRST_DAY1_TRANSITION.md).

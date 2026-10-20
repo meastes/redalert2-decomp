@@ -8,6 +8,7 @@
 #include "sim/MissionAudioAction.hpp"
 #include "sim/MissionCreateTeamAction.hpp"
 #include "sim/TeamCreation.hpp"
+#include "sim/TeamConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
@@ -190,7 +191,22 @@ struct BootCampMissionWorld::Impl {
     std::uint32_t soundVolumeBits=0;bool soundController=false;
     int createTeamIdentity=0;std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
     std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
-    std::array<std::uint8_t,156> createTeamStorage{};
+    TeamConstructionRecord createdTeam;
+    bool teamConstructed=false;
+    std::uint8_t teamHouseFlag=0; // Supplied unset startup field; not an INI-loader proof.
+    std::int32_t teamTypeCount=0;
+    int teamTagTypeIdentity=0,teamScriptTypeIdentity=0,teamTagStorage=0,teamScriptStorage=0;
+    const void* teamTagType=&teamTagTypeIdentity;const void* teamScriptType=&teamScriptTypeIdentity;
+    TeamConstructionType teamType{&createTeamIdentity,teamHouseFlag,teamTypeCount,teamTagType,teamScriptType};
+    std::uint32_t teamHouseCount=0;TeamConstructionHouse teamHouse{nullptr,teamHouseCount};
+    std::size_t teamTagChildRequests=0,teamScriptChildRequests=0;
+    // Supplied native registry startup for the three additional physical owners:
+    // Team866178, genericAC0D60, AC0D30. SharedAC0CB0 and recipientAC0C58
+    // below borrow the already-live mission owners, including their counts.
+    std::array<std::int32_t,3> teamRegistryCount{};
+    std::array<std::array<const void*,8>,3> teamRegistryBacking{};
+    std::array<std::span<const void*>,3> teamRegistrySlots{teamRegistryBacking[0],teamRegistryBacking[1],teamRegistryBacking[2]};
+    MissionTagExpirationRecipient teamRecipient;
     std::string createTeamId;std::int32_t createTeamArgument=-1;
     std::size_t revealRequests=0,revealCreateTeamRequestsAtCall=0,revealSoundRequestsAtCall=0;
     std::int32_t revealWaypoint=-1,revealHouse=-1,revealObject=-1;
@@ -330,8 +346,8 @@ struct BootCampMissionWorld::Impl {
                         if(identity!=&createTeamIdentity)throw std::invalid_argument("Foreign Boot Camp TeamType identity");
                         if(argument)throw std::invalid_argument("Unsupported Boot Camp explicit Team House");
                         ++createTeamFactoryCalls;
-                        // Supplied map-to-Type/House association. No Team constructor
-                        // or member placement is implied by the retained storage.
+                        // Supplied map-to-Type/House association. The recovered constructor
+                        // below initializes the Team; child objects/members remain pending.
                         const auto* house=&discovery.houses.at(houseIndex(mission,this->source.get("0B197B7C","House")));
                         const auto maximum=this->source.integer("0B197B7C","Max",-1);const std::int32_t count=0;
                         const auto name=this->source.get("0B197B7C","Name");const std::int32_t sessionMode=0;
@@ -339,15 +355,16 @@ struct BootCampMissionWorld::Impl {
                         factory.logBegin=[]{};factory.logName=[](auto){}; // Diagnostic logging host adapter.
                         factory.houseCount4f35f0=[](auto,auto)->std::int32_t{throw std::invalid_argument("Boot Camp Team House count branch unbound");};
                         factory.allocate=[this](std::uint32_t size)->void*{
-                            if(size!=createTeamStorage.size())throw std::invalid_argument("Team allocation size differs");
-                            ++createTeamAllocations;return createTeamStorage.data();
+                            if(size!=156)throw std::invalid_argument("Team allocation size differs");
+                            ++createTeamAllocations;return &createdTeam;
                         };
                         factory.construct6b7430=[this,&definition,house](void* record,const void* type,const void* owner,std::int32_t zero)->const void*{
-                            if(record!=createTeamStorage.data()||type!=&createTeamIdentity||owner!=house||zero)
+                            if(record!=&createdTeam||type!=&createTeamIdentity||owner!=house||zero)
                                 throw std::invalid_argument("Boot Camp Team constructor arguments differ");
                             ++createTeamRequests;createTeamId=definition.arguments[0];createTeamArgument=zero;
                             createTeamDepthAtCall=teamCreationDepth;
-                            return record; // Explicit supplied child; no Team/member construction yet.
+                            constructObjectiveTeam(owner);
+                            return record; // Tag/Script children still record supplied requests; no members.
                         };
                         (void)createTeamFromType({identity,house,maximum,count,name},nullptr,factory);
                     };
@@ -481,6 +498,10 @@ struct BootCampMissionWorld::Impl {
                 expirationTagFlags,frame,expirationSession,expirationRetryPadding,next,[this](const void* p)->const BootCampBuildingExpirationType&{return buildingType(p);}));
             recipientBacking[std::size_t(recipientCount++)]=owner->recipient.get();
         }
+        teamRecipient.identity=&createdTeam;
+        teamRecipient.expired=[this](MissionTagState& subject,std::uint32_t removed){
+            expireConstructedTeamTag(createdTeam,&subject,removed);
+        };
         recipients=std::make_unique<MissionExpirationVector<MissionTagExpirationRecipient*>>(MissionExpirationVector<MissionTagExpirationRecipient*>{recipientCount,recipientSlots,&recipientIdentity});
         points=std::make_unique<MissionExpirationVector<std::uint32_t>>(MissionExpirationVector<std::uint32_t>{pointCount,pointSlots,&pointIdentity});
         fallback=std::make_unique<MissionExpirationCell>(MissionExpirationCell{fallbackPoint,fallbackTag,fallback2c,fallback30,fallbackContent,&fallbackIdentity});
@@ -509,6 +530,47 @@ struct BootCampMissionWorld::Impl {
             throw std::invalid_argument("Foreign Boot Camp deferred mission record");
         };
     }
+    void constructObjectiveTeam(const void* house){
+        if(teamConstructed)throw std::invalid_argument("Repeated Objective1 Team construction unsupported");
+        if(source.get("0B197B7C","Tag")!="07CABA4C"||source.get("0B197B7C","Script")!="07B0C37C"||
+           source.integer("0B197B7C","Waypoint",-1)!=-1)
+            throw std::invalid_argument("Unsupported Objective1 Team associations");
+        teamHouse.identity=house;
+        std::array<std::int32_t,5> capacities{8,8,4,8,8},increments{10,10,10,10,10};
+        std::array<std::uint8_t,5> allocated{1,1,1,1,1};
+        std::span<const void*> recipientProjection;
+        TeamConstructionRegistry primary{{teamRegistryCount[0],teamRegistrySlots[0],&teamRegistryCount[0]},capacities[0],allocated[0],increments[0],{},{}};
+        TeamConstructionRegistry shared{*registries[1],capacities[1],allocated[1],increments[1],{},{}};
+        TeamConstructionRegistry recipient{{recipientCount,recipientProjection,&recipientIdentity},capacities[2],allocated[2],increments[2],{},
+            [this](std::int32_t index,const void* pointer){
+                if(pointer!=&createdTeam||index<0||std::size_t(index)>=recipientBacking.size())
+                    throw std::invalid_argument("Team recipient append outside actual owner");
+                recipientBacking[std::size_t(index)]=&teamRecipient;
+            }};
+        TeamConstructionRegistry generic{{teamRegistryCount[1],teamRegistrySlots[1],&teamRegistryCount[1]},capacities[3],allocated[3],increments[3],{},{}};
+        TeamConstructionRegistry other{{teamRegistryCount[2],teamRegistrySlots[2],&teamRegistryCount[2]},capacities[4],allocated[4],increments[4],{},{}};
+        TeamConstructionServices services{frame,emptyCell,{&primary,&shared,&recipient,&generic,&other}};
+        // Supplied absent-Waypoint/default-Cell association. The map lookup
+        // branch is not entered by this actual TeamType and stays unbound.
+        services.waypoint6BFA90=[this](const auto& type){
+            if(type.identity!=&createTeamIdentity)throw std::invalid_argument("Foreign Team waypoint Type");
+            return emptyCell;
+        };
+        services.allocate=[this](std::uint32_t size)->void*{
+            if(size==56)return &teamTagStorage;if(size==48)return &teamScriptStorage;
+            throw std::invalid_argument("Unsupported Team child allocation");
+        };
+        services.constructTag6B3870=[this](void* storage,const void* type)->const void*{
+            if(storage!=&teamTagStorage||type!=&teamTagTypeIdentity)throw std::invalid_argument("Foreign Team Tag request");
+            ++teamTagChildRequests;return storage; // Supplied child; no live Tag/Trigger constructed.
+        };
+        services.constructScript668730=[this](void* storage,const void* type)->const void*{
+            if(storage!=&teamScriptStorage||type!=&teamScriptTypeIdentity)throw std::invalid_argument("Foreign Team Script request");
+            ++teamScriptChildRequests;return storage; // Supplied child; no executable Script constructed.
+        };
+        constructTeam(createdTeam,&teamType,&teamHouse,0,services);teamConstructed=true;
+    }
+
     void copyWarmTo(Impl& out) const {
         if(activeObject||tag.executing||discovery.tagEvent)
             throw std::invalid_argument("Cannot clone an in-progress Boot Camp mission dispatch");
@@ -545,6 +607,10 @@ struct BootCampMissionWorld::Impl {
             auto& b=*out.structures.at(id);bind(a.get(),&b);bind(a->recipient.get(),b.recipient.get());
         }
         bind(&createTeamIdentity,&out.createTeamIdentity);
+        bind(&createdTeam,&out.createdTeam);bind(&teamType,&out.teamType);bind(&teamHouse,&out.teamHouse);
+        bind(&teamRecipient,&out.teamRecipient);
+        bind(&teamTagTypeIdentity,&out.teamTagTypeIdentity);bind(&teamScriptTypeIdentity,&out.teamScriptTypeIdentity);
+        bind(&teamTagStorage,&out.teamTagStorage);bind(&teamScriptStorage,&out.teamScriptStorage);
         bind(&recipientIdentity,&out.recipientIdentity);bind(&pointIdentity,&out.pointIdentity);
         bind(&fallbackIdentity,&out.fallbackIdentity);
         for(std::size_t i=0;i<registryIdentity.size();++i)bind(&registryIdentity[i],&out.registryIdentity[i]);
@@ -627,6 +693,17 @@ struct BootCampMissionWorld::Impl {
         out.createTeamDepthAtCall=createTeamDepthAtCall;
         out.createTeamRequests=createTeamRequests;
         out.createTeamFactoryCalls=createTeamFactoryCalls;out.createTeamAllocations=createTeamAllocations;
+        out.teamConstructed=teamConstructed;out.teamTypeCount=teamTypeCount;out.teamHouseFlag=teamHouseFlag;
+        out.teamHouseCount=teamHouseCount;out.teamHouse.identity=pointer(teamHouse.identity);
+        out.teamTagType=pointer(teamTagType);out.teamScriptType=pointer(teamScriptType);
+        out.teamTagChildRequests=teamTagChildRequests;out.teamScriptChildRequests=teamScriptChildRequests;
+        out.createdTeam=createdTeam;
+        out.createdTeam.type24=pointer(createdTeam.type24);out.createdTeam.house2C=pointer(createdTeam.house2C);
+        out.createdTeam.tag70=pointer(createdTeam.tag70);out.createdTeam.script28=pointer(createdTeam.script28);
+        out.createdTeam.cell34=pointer(createdTeam.cell34);
+        out.teamRegistryCount=teamRegistryCount;
+        for(std::size_t r=0;r<teamRegistryBacking.size();++r)
+            for(std::size_t i=0;i<teamRegistryBacking[r].size();++i)out.teamRegistryBacking[r][i]=pointer(teamRegistryBacking[r][i]);
         out.createTeamId=createTeamId;
         out.createTeamArgument=createTeamArgument;
         out.revealRequests=revealRequests;
@@ -936,6 +1013,9 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.speechRequests=impl_->speechRequests;out.speechToken=impl_->speechToken;out.speechIndex=impl_->speechIndex;
     out.speechMode=impl_->speechMode;out.speechParameter=impl_->speechParameter;
     out.createTeamFactoryCalls=impl_->createTeamFactoryCalls;out.createTeamAllocations=impl_->createTeamAllocations;
+    out.teamConstructed=impl_->teamConstructed;out.teamTypeCount=impl_->teamTypeCount;
+    out.teamTagChildRequests=impl_->teamTagChildRequests;out.teamScriptChildRequests=impl_->teamScriptChildRequests;
+    out.teamRegistryCounts={impl_->teamRegistryCount[0],impl_->recipientCount,impl_->teamRegistryCount[1],impl_->teamRegistryCount[2]};
     out.createTeamRequests=impl_->createTeamRequests;out.createTeamId=impl_->createTeamId;
     out.createTeamArgument=impl_->createTeamArgument;out.teamCreationDepth=impl_->teamCreationDepth;
     out.createTeamDepthAtCall=impl_->createTeamDepthAtCall;

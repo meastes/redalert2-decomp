@@ -1448,3 +1448,7 @@ target_link_libraries(team-creation-vectors PRIVATE ra2_sim)
 if(BUILD_TESTING)
   add_test(NAME team-creation-domain COMMAND team-creation-vectors --guards)
 endif()
+
+add_executable(team-construction-vectors tests/team_construction_vectors.cpp)
+target_include_directories(team-construction-vectors PRIVATE src)
+add_test(NAME team-construction-domain COMMAND team-construction-vectors --guards)
