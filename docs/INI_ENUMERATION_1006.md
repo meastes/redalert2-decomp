@@ -1,5 +1,10 @@
 # Original INI enumeration and section index
 
+[INI_RECORDS_1006.md](INI_RECORDS_1006.md) now recovers node/list/entry
+construction and insertion on these same mutable links. The current native
+observer composition uses those kernels; its index/head/count projection and
+record loader remain supplied. The historical818-answer scope below is retained.
+
 [INI_INPUT_1006.md](INI_INPUT_1006.md) recovers the entered byte/line boundary
 separately. Actual text/list/index construction and duplicate/replacement behavior
 remain open; this does not change the enumeration proof below.

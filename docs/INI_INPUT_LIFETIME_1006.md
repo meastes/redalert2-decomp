@@ -1,5 +1,9 @@
 # Original INI input ownership and source links
 
+[INI_RECORDS_1006.md](INI_RECORDS_1006.md) completes the linked node/list/entry
+construction and insertion dependency separately. Index growth and complete
+merge/parser remain open; this lifetime proof retains its original scope.
+
 `src/assets/IniInputLifetime.cpp` recovers complete buffer construction438380,
 buffer cleanup438410, source attachment69B050 and pipe cleanup69B010.
 226 original sequences compare ordered stores, callback identities/arguments,
