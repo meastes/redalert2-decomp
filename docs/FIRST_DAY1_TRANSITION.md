@@ -1,5 +1,16 @@
 # Current target: the first authentic Day 1 transition
 
+[Observer definition enumeration](TEAM_OBSERVER_DEFINITIONS_1006.md) now has390
+original sequences for complete41D540 with actual locale-zero comparison.
+Separate native composition joins existing constructors/parser on shared records.
+Preserve saved section counts, live registry backing, match-null versus no-match,
+ignored parser result, mode9C then mode1 enabledA4, and mode0-only enable pass.
+INI/heap/constructor/parser/GetBool remain supplied in the original parent proof;
+scenario/Rules/FP and lifetime binding remain open. Actual INI index order is next:
+current sorted std::map is not original enumeration evidence. No live teardown,
+objectives, workers or runtime executable-read growth follows from this checkpoint.
+
+
 [Team observer definition loading](TEAM_OBSERVER_LOADING_1006.md) now has372
 original sequences for complete41D7E0 with actual Team lookup/TaskForce scan,
 trim/FTOL and locale-zero comparison. Asset parsing and SDL-free Type queries
