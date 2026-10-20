@@ -45,6 +45,10 @@ void run(std::istream& in){
  std::int32_t persistence=0;MissionTagType type{persistence};auto* typePointer=&type;MissionTagTrigger* first=nullptr;std::uint8_t executing=0;
  std::array<MissionTagState,2> tags{{{typePointer,first,instances[0],executing},{typePointer,first,instances[1],executing}}};
  std::array<RevealAreaCell,5> cells{};std::array<int,14> identityStorage{};std::array<const void*,17> identities{nullptr,&tags[0],&tags[1],&identityStorage[0],&identityStorage[1],&identityStorage[2],&identityStorage[3],&identityStorage[4],&identityStorage[5],&identityStorage[6],&cells[0],&cells[1],&cells[2],&cells[3],&cells[4],&identityStorage[12],&identityStorage[13]};
+#ifdef RA2_TEAM_EXPIRATION_FIXTURE
+ int teamIdentity=0;identities[1]=&teamIdentity;
+ require(subjectId==1&&tagId!=1&&(root==4||root==5)&&!(flags&3));
+#endif
  const auto pointer=[&](int id){return identities.at(std::size_t(id));};const auto id=[&](const void* p){for(int i=0;i<17;++i)if(pointer(i)==p)return i;throw std::invalid_argument("Unknown Techno pointer");};
  MissionTagState* objectTag=tagId?&tags[std::size_t(tagId-1)]:nullptr;
  std::array<const void*,3> next{};for(int i=0;i<3;++i)next[std::size_t(i)]=pointer(nextIds[std::size_t(i)]);
@@ -103,8 +107,13 @@ void run(std::istream& in){
  buildingServices.animationFirstByte=[&](const void* p,int off){require(off==0x1158||off==0x1168);return std::uint8_t(animationBytes[std::size_t(typeIndex(p))][off==0x1168?1:0]);};
  buildingServices.animation44CA60=[&](const void* p,int off,int damaged){std::cout<<" S animation "<<id(p)<<' '<<off<<' '<<damaged;if(childMode==3)typed[0]=pointer(subjectId);};
  const auto effectiveKind=root==5?15:root==6?6:kind;services.kind2C=[&]{std::cout<<" S kind "<<effectiveKind;return effectiveKind;};
+#ifdef RA2_TEAM_EXPIRATION_FIXTURE
+ MissionTeamExpiredAbstract subject{pointer(subjectId),next[std::size_t(subjectId-1)]};
+ for(auto removal:removed){std::cout<<" O "<<root;if(root==4)expireMissionFootTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else expireMissionInfantryTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);std::cout<<" R";}
+#else
  MissionTagExpiredAbstract subject{tags[std::size_t(subjectId-1)],pointer(subjectId),next[std::size_t(subjectId-1)]};
  for(auto removal:removed){std::cout<<" O "<<root;if(root==0)expireMissionRadioTag(radio,subject,removal,observer);else if(root==1)expireMissionTechnoTag(techno,subject,std::uint8_t(flags),removal,services,observer);else if(root==2)unlinkMissionExpirationChain(chain,subject.identity,observer);else if(root==3){const auto result=expireMissionControlTag(control,subject.identity,observer);std::cout<<" V "<<unsigned(result);}else if(root==4)expireMissionFootTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else if(root==5)expireMissionInfantryTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else expireMissionBuildingTag(building,subject,std::uint8_t(flags),removal,services,buildingServices,observer);std::cout<<" R";}
+ #endif
  std::cout<<" state "<<instances[0]<<' '<<instances[1]<<' '<<id(objectTag);for(auto p:next)std::cout<<' '<<id(p);for(auto p:links)std::cout<<' '<<id(p);for(auto p:weapons)std::cout<<' '<<id(p);
  std::cout<<' '<<timerStart<<' '<<timerPadding<<' '<<timerDuration<<' '<<mission<<' '<<wordA8<<' '<<unsigned(byte372)<<' '<<unsigned(byte5BA)<<' '<<frame;for(auto p:controlFields)std::cout<<' '<<id(p);for(auto c:counts)std::cout<<' '<<c;for(auto& b:buffers)for(auto p:b)std::cout<<' '<<id(p);for(auto p:alternate)std::cout<<' '<<id(p);
  std::cout<<" TYPED";for(auto p:typed)std::cout<<' '<<id(p);std::cout<<' '<<actorHealth<<' '<<std::bit_cast<std::uint64_t>(threshold);for(auto c:extraCounts)std::cout<<' '<<c;for(auto& b:extraBuffers)for(auto p:b)std::cout<<' '<<id(p);std::cout<<' '<<cells[4].point.x<<' '<<cells[4].point.y<<'\n';

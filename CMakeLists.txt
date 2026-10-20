@@ -1549,3 +1549,12 @@ add_test(NAME team-member-removal-domain COMMAND team-member-removal-vectors --g
 add_executable(team-destruction-vectors tests/team_destruction_vectors.cpp)
 target_link_libraries(team-destruction-vectors PRIVATE ra2_sim)
 add_test(NAME team-destruction-domain COMMAND team-destruction-vectors --guards)
+
+add_executable(team-foot-expiration-vectors tests/mission_typed_tag_expiration_vectors.cpp)
+target_compile_definitions(team-foot-expiration-vectors PRIVATE RA2_TEAM_EXPIRATION_FIXTURE=1)
+target_link_libraries(team-foot-expiration-vectors PRIVATE ra2_sim)
+add_test(NAME team-foot-expiration-domain COMMAND team-foot-expiration-vectors --guards)
+
+add_executable(team-expiration-vectors tests/team_expiration_vectors.cpp)
+target_link_libraries(team-expiration-vectors PRIVATE ra2_sim)
+add_test(NAME team-expiration-domain COMMAND team-expiration-vectors --guards)

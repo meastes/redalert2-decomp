@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_EXPIRATION_1006.md`. Team34 broadcast267 original sequences
+  now selects actualAC0C18, and228 Foot/Infantry sequences share existing cleanup
+  kernels through a distinct non-Tag subject. Keep real Tags/instance counts and
+  all existing fields/ordered queries. Named children/startup remain supplied;
+  actual registry/recipient binding and tick8/live objectives stay guarded.
+  Next bind existing actual Foot views and establish Neuron/registry association,
+  then observer/conditional lifetime children before complete exhaustion adoption.
+  No fake Tag subjects, empty/no-op registries, workers or runtime-read growth.
+
 - Read `docs/TEAM_DESTRUCTION_1006.md`. Complete6B7770/6BE740 parent/wrapper
   matches266 original sequences with supplied named children. Full wrapper30
   bytes supersedes incomplete28-byte inspection. Actual exhausted tick8 remains

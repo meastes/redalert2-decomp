@@ -1,5 +1,36 @@
 # Handoff — original Boot Camp recovery
 
+## Team34 expiration and Foot/Infantry recipients — 2026-10-20
+
+Read [TEAM_EXPIRATION_1006.md](TEAM_EXPIRATION_1006.md). Complete Team34
+broadcast6ECB90 and actual6BE730 kind now have267 original sequences, with
+selection/negative RTTI/recipient effects supplied. A distinct non-Tag subject
+shares the existing Object/Radio/Techno/Foot/Infantry kernels;228 additional
+sequences/484 complete recipient calls retain real Tags, ordered reference/vector
+cleanup and bounded child mutations. No fake MissionTagState, map/logic Tag
+dispatch, copied cleanup body or runtime executable read was added. Actual
+registry/recipient owner binding, exhausted tick8 and live objectives stay guarded.
+
+255 normal/254 sanitizer CTests,17 Python tests, both actual-world owner checks
+and256-tick desktop SDL pass. Each profile replays2,097 originals, all hits/zero
+misses and current native; canonical broadcast-a2 also replays267 cases/profile.
+Canonical hashes/commands/costs and all startup/child limitations are in the note.
+Broad builds140.685/51.757s, owners7.801/128.644s; tests and comparisons reuse old
+answers explicitly. Initial fixture/edit/inspection/repair/review/total time is
+unmeasured; concurrent durations are not additive. Receipt:
+private/team-expiration-receipt-a1.json. SDL retains ordinary controls/drawing;
+new Team expiration/tick8/objectives remain unscheduled, with no new playable
+capability or independent acceptance claim. Only Apple Silicon macOS tested.
+
+Exact constructor/RTTI inspection identifiesAC0C18 producers as Foot and Neuron;
+initial registry/order/Neuron association are not yet proved or bound. Next bind
+actual map Foot recipient views, preserving shared GI/House/Walk/mission/Tag/Team
+fields and guarding unrecovered branches. Then A3D264 observer callbacks and
+conditional Tag/base lifetime children precede complete exhaustion adoption and
+genuine scheduling. Both games remain incomplete. Earlier proof scopes remain
+separate; do not assume empty registries or adopt no-op recipients.
+
+
 ## Team exhaustion destructor parent — 2026-10-20
 
 Read [TEAM_DESTRUCTION_1006.md](TEAM_DESTRUCTION_1006.md). Complete6B7770 and

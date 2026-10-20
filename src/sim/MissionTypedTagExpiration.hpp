@@ -49,10 +49,10 @@ inline void eraseAllMissionExpiration(MissionExpirationVector<const void*>& v,
         eraseMissionExpiration(v,i,store);--i;
     }
 }
-// Complete4C8460 for the same nonnull Tag/flags14 bit0-clear subject profile as
+// Complete4C8460 for the supported nonnull Tag44/Team34 subject profiles of
 // Techno. Object-subject coordinate/discovery admission is outside this entry.
-inline void expireMissionFootTag(MissionFootTagExpiration f,
-        const MissionTagExpiredAbstract& subject,std::uint8_t subjectFlags14,
+template<class Subject> inline void expireMissionFootTag(MissionFootTagExpiration f,
+        const Subject& subject,std::uint8_t subjectFlags14,
         std::uint32_t removed,const MissionTechnoTagExpirationServices& technoServices,
         const MissionFootTagExpirationServices& s,const MissionTagStore& store={}) {
     expireMissionTechnoTag(f.techno,subject,subjectFlags14,removed,technoServices,store);
@@ -98,8 +98,8 @@ inline void expireMissionFootTag(MissionFootTagExpiration f,
     eraseAllMissionExpiration(f.links47C,subject.identity,store);
 }
 // Complete501CB0. Type5A8 is read after all inherited callbacks and stores.
-inline void expireMissionInfantryTag(MissionFootTagExpiration f,
-        const MissionTagExpiredAbstract& subject,std::uint8_t flags14,std::uint32_t removed,
+template<class Subject> inline void expireMissionInfantryTag(MissionFootTagExpiration f,
+        const Subject& subject,std::uint8_t flags14,std::uint32_t removed,
         const MissionTechnoTagExpirationServices& technoServices,
         const MissionFootTagExpirationServices& footServices,const MissionTagStore& store={}) {
     expireMissionFootTag(f,subject,flags14,removed,technoServices,footServices,store);

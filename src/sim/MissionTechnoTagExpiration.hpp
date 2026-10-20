@@ -12,9 +12,10 @@ struct MissionRadioTagExpiration {
     MissionTagObjectReferences object;
     MissionExpirationVector<const void*>& connections;
 };
-// Complete636BA0: clear matching slots, never compact or change the count.
-inline void expireMissionRadioTag(MissionRadioTagExpiration radio,
-        const MissionTagExpiredAbstract& subject,std::uint32_t removed,
+// Complete636BA0: Tag44 and Team34 subjects share slot cleanup; the base
+// Object overload keeps their distinct Tag ownership rules. No compaction.
+template<class Subject> inline void expireMissionRadioTag(MissionRadioTagExpiration radio,
+        const Subject& subject,std::uint32_t removed,
         const MissionTagStore& store={}) {
     expireMissionTagObjectReferences(radio.object,subject,removed,store);
     for(std::int32_t i=0;i<radio.connections.count;++i) {
@@ -113,10 +114,10 @@ struct MissionTechnoTagExpirationServices {
 template<class F> inline void requireMissionExpirationService(const F& f) {
     if(!f)throw std::invalid_argument("Techno expiration requires named service");
 }
-// Complete6D2D10 for nonnull Tag subjects with Abstract flags14 bit0 clear.
+// Complete6D2D10 for nonnull Tag44 or Team34 subjects; bit0 must be clear.
 // Coordinate/discovery admission for Object subjects is a separate dependency.
-inline void expireMissionTechnoTag(MissionTechnoTagExpiration t,
-        const MissionTagExpiredAbstract& subject,std::uint8_t subjectFlags14,
+template<class Subject> inline void expireMissionTechnoTag(MissionTechnoTagExpiration t,
+        const Subject& subject,std::uint8_t subjectFlags14,
         std::uint32_t removed,const MissionTechnoTagExpirationServices& s,
         const MissionTagStore& store={}) {
     if(!subject.identity||(subjectFlags14&1)||t.links25C.size()!=8)
