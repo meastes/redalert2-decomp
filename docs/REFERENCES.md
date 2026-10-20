@@ -1,5 +1,10 @@
 # Public reference workflow
 
+INI parser/input inspection consulted pinned YRpp `CCINIClass.h` for navigation
+names only. The existing unidentified-license restriction remains; no header/code
+was incorporated or YR address assumed. [INI_INPUT_1006.md](INI_INPUT_1006.md)
+derives the verified byte/line algorithms independently from the exact base.
+
 Team child constructor and membership names from pinned YRpp remain inspection
 leads only. [MISSION_CONSTRUCTION_1006.md](MISSION_CONSTRUCTION_1006.md) derives
 its algorithms independently from the exact supplied base and differential tests.

@@ -1,5 +1,9 @@
 # Original INI enumeration and section index
 
+[INI_INPUT_1006.md](INI_INPUT_1006.md) recovers the entered byte/line boundary
+separately. Actual text/list/index construction and duplicate/replacement behavior
+remain open; this does not change the enumeration proof below.
+
 `src/assets/IniEnumeration.cpp` now recovers complete count50CB00, key50CE00,
 hot predicate511260, find511280 and borrowed-value511090 over shared section
 index/cache and linked-entry owners.818 original sequences match selected ordered
