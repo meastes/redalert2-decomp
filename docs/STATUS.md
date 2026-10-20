@@ -1,25 +1,25 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1/A2 are accepted; the goal remains active. Full decompilation and the later
+Batches A1–A3 are accepted; the goal remains active. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 4,045; not independently verified original functions |
-| C++-compiled matched body bytes | 99,605 |
-| Separate frozen NOP padding | 38,159 bytes |
-| Remaining original `.text` scaffold | 3,632,041 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 4,503; not independently verified original functions |
+| C++-compiled matched body bytes | 122,668 |
+| Separate frozen NOP padding | 41,960 bytes |
+| Remaining original `.text` scaffold | 3,605,177 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Fresh A1 source plus both FP population rebuilds; final composition exact in35.248s |
+| Source reproduction/build | Unchanged A2 plus both freshly rebuilt loop populations; final composition exact in37.328s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `3b46136`; adaptation deferred |
 
-[Batch A2](ORIGINAL_TARGET_BATCH_20261020_A2.md) identifies the latest accepted
+[Batch A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
-[Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md) remains preserved. The full-file ledger
+[Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md) and [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md) remain preserved. The full-file ledger
 accounts for every file byte while preserving unresolved categories.
 [Build setup](ORIGINAL_TARGET_BUILD.md) retains the initial baseline and tools. [Handoff](HANDOFF.md) defines next work;
 [process](ORIGINAL_TARGET_PROCESS.md) defines the completion boundary.
