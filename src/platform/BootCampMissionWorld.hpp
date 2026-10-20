@@ -238,6 +238,8 @@ public:
     const std::map<int,UnitDiscoveryHouse>& houses()const;
     UnitDiscoveryHouse& house(int);
     const UnitDiscoveryHouse& house(int)const;
+    HouseCountryType& countryType(int);
+    const HouseCountryType& countryType(int)const;
     const int& discoveryMode()const;
     const int& currentHouse()const;
     bool discoverInfantry(UnitDiscoveryActor&);

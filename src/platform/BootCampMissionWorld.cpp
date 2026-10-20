@@ -176,6 +176,10 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     UnitDiscoveryWorld discovery;
+    std::map<std::string,std::unique_ptr<HouseCountryType>> countryTypes;
+    std::array<HouseCountryType*,64> countryBacking{};
+    std::int32_t countryCount=0,countryCapacity=64,countryIncrement=10;
+    std::uint8_t countryAllocated=1; // Supplied bounded registry startup.
     std::map<int,HouseThreatState> threatHouses;
     std::map<std::string,std::unique_ptr<BootCampBuildingExpirationType>> buildingTypes;
     std::function<const void*(int)> externalResident;
@@ -463,8 +467,28 @@ struct BootCampMissionWorld::Impl {
                 if(teamTriggerConstructed&&identity==&teamTrigger->view)return teamTriggerControl.get();
                 throw std::invalid_argument("Foreign actual Trigger in control registry");
             }});
+        // Supplied startup list policy: numeric Rules order, then new map names
+        // in numeric order. This is not recovered INI merging/inheritance.
+        // The recovered registration suffix assigns B8; House30 stays separate.
+        for(const auto* ini:{&rules,&source}){
+            std::map<int,std::string> ordered;
+            for(const auto& [key,name]:ini->section("Countries"))ordered.emplace(integer(key),name);
+            int expected=0;
+            for(const auto& [key,name]:ordered){
+                if(key!=expected++||name.empty())throw std::invalid_argument("Unsupported supplied country list order");
+                const auto normalized=lower(name);if(countryTypes.contains(normalized))continue;
+                auto type=std::make_unique<HouseCountryType>();type->name=name;
+                std::span<HouseCountryType*> slots{countryBacking};
+                HouseCountryRegistration registry{&countryCount,countryCount,countryCapacity,countryAllocated,countryIncrement,slots};
+                registerHouseCountryType(*type,registry);
+                countryTypes.emplace(normalized,std::move(type));
+            }
+        }
         for(const auto& [id,name]:mission.houses) {
             auto& h=discovery.houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
+            const auto country=countryTypes.find(lower(source.get(name,"Country")));
+            if(country==countryTypes.end())throw std::invalid_argument("Missing supplied House country Type");
+            h.countryType34=country->second.get();
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
             if(id<0||id>=32)throw std::invalid_argument("Boot Camp House index outside supplied association");
             std::uint32_t allies=0;std::istringstream names(source.get(name,"Allies"));std::string token;
@@ -727,6 +751,7 @@ struct BootCampMissionWorld::Impl {
             for(std::size_t j=0;j<a.actions.size();++j)bind(&a.actions[j]->view,&b.actions.at(j)->view);
         }
         for(const auto& [id,house]:discovery.houses)bind(&house,&out.discovery.houses.at(id));
+        for(const auto& [name,type]:countryTypes)bind(type.get(),out.countryTypes.at(name).get());
         for(const auto& [name,t]:buildingTypes)bind(t.get(),out.buildingTypes.at(name).get());
         for(const auto& [id,a]:structures){
             auto& b=*out.structures.at(id);bind(a.get(),&b);bind(a->recipient.get(),b.recipient.get());
@@ -772,7 +797,13 @@ struct BootCampMissionWorld::Impl {
             b.expiration.state.remapPointers([&](const void* p){return pointer(p);});
         }
         for(const auto& [name,t]:buildingTypes)*out.buildingTypes.at(name)=*t;
-        for(const auto& [id,h]:discovery.houses)out.discovery.houses.at(id)=h;
+        for(const auto& [name,type]:countryTypes)*out.countryTypes.at(name)=*type;
+        out.countryCount=countryCount;out.countryCapacity=countryCapacity;
+        out.countryAllocated=countryAllocated;out.countryIncrement=countryIncrement;
+        for(std::size_t i=0;i<countryBacking.size();++i)out.countryBacking[i]=pointer(countryBacking[i]);
+        for(const auto& [id,h]:discovery.houses){
+            auto& copied=out.discovery.houses.at(id);copied=h;copied.countryType34=pointer(h.countryType34);
+        }
         for(const auto& [id,state]:threatHouses){
             if(state.slots.data()!=state.scores.data()||state.slots.size()!=state.scores.size())
                 throw std::invalid_argument("Foreign Boot Camp House score backing");
@@ -1123,6 +1154,14 @@ const BootCampMissionWorld::HouseThreatState& BootCampMissionWorld::houseThreat(
 const std::map<int,UnitDiscoveryHouse>& BootCampMissionWorld::houses()const{return impl_->discovery.houses;}
 UnitDiscoveryHouse& BootCampMissionWorld::house(int id){return impl_->discovery.houses.at(id);}
 const UnitDiscoveryHouse& BootCampMissionWorld::house(int id)const{return impl_->discovery.houses.at(id);}
+const HouseCountryType& BootCampMissionWorld::countryType(int id)const{
+    const auto* p=house(id).countryType34;
+    for(const auto& [name,type]:impl_->countryTypes)if(p==type.get())return *p;
+    throw std::invalid_argument("House country Type is outside owned registry");
+}
+HouseCountryType& BootCampMissionWorld::countryType(int id){
+    return const_cast<HouseCountryType&>(static_cast<const BootCampMissionWorld&>(*this).countryType(id));
+}
 const int& BootCampMissionWorld::discoveryMode()const{return impl_->discovery.mode;}
 const int& BootCampMissionWorld::currentHouse()const{return impl_->discovery.currentHouse;}
 bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor){

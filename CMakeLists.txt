@@ -1501,3 +1501,7 @@ target_sources(ra2_sim PRIVATE src/sim/TechnoTypeCost.cpp)
 add_executable(techno-type-cost-vectors tests/techno_type_cost_vectors.cpp)
 target_link_libraries(techno-type-cost-vectors PRIVATE ra2_sim)
 add_test(NAME techno-type-cost-domain COMMAND techno-type-cost-vectors --guards)
+
+add_executable(house-country-registration-vectors tests/house_country_registration_vectors.cpp)
+target_include_directories(house-country-registration-vectors PRIVATE src)
+add_test(NAME house-country-registration-domain COMMAND house-country-registration-vectors --guards)

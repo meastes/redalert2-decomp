@@ -420,7 +420,7 @@ std::uint32_t BootCampWalkWorld::infantryCost(const void* type,const void* house
     s.baseCostAC=[&](const void* p){if(p!=&type_)throw std::invalid_argument("Foreign cost Type base");return type_.baseCost550;};
     s.countryFactor=[&](const void* p,std::int64_t off){
         if(off!=0x114)throw std::invalid_argument("Only E1 country cost field is owned");
-        for(const auto& [id,h]:missionWorld_->houses())if(p==&h)return h.countryCostInfantry114;
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h)return missionWorld_->countryType(id).costInfantry114;
         throw std::invalid_argument("Cost requires actual mission House");
     };
     return technoTypeCost(type,house,s);
@@ -479,11 +479,33 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
     };
     services.type80=[&]()->const void*{return &type_;};
     services.cost84=[&](const void* type,const void* house){return infantryCost(type,house);};
-    services.house=[](const void*)->TechnoHouseTransferHouse{
-        throw std::invalid_argument("House transfer post-cost House effects remain unjoined");
+    services.house=[&](const void* p)->TechnoHouseTransferHouse{
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h){
+            auto& house=missionWorld_->house(id);const auto& type=missionWorld_->countryType(id);
+            return {house.transferValue5418,house.transfersFrom5310,house.lastCountry53B8,type.countryB8};
+        }
+        throw std::invalid_argument("Foreign transfer ledger House");
     };
+    const auto active=[&](const void* p,bool add){
+        for(const auto& [id,h]:missionWorld_->houses())if(p==&h){
+            auto& house=missionWorld_->house(id);
+            HouseInfantryActor member{&a,a.accounting324,a.accounting5c1,
+                [&]{return HouseInfantryType{type_.accounting202,[&]{return type_.accountingIndex;}};},
+                [&]{return std::uint32_t(a.object.kind);}};
+            withHouseInfantryAccounting(house.infantryAccounting,&house,[&](auto& owner){
+                if(add)addActiveHouseInfantry(owner,member);else removeActiveHouseInfantry(owner,member);
+            });return;
+        }
+        throw std::invalid_argument("Foreign transfer active-accounting House");
+    };
+    services.remove4EA800=[&](const void* p){active(p,false);};
+    services.add4EA970=[&](const void* p){active(p,true);};
+    services.kind2C=[&]{return a.object.kind;};
+    services.country38=[&]{return missionWorld_->house(a.object.mission.owner).indexAlliance.countryIndex;};
+    services.draw11C=[&](std::int32_t mode){walking_->mark(id,mode);};
+    services.clearReferences6D7C80=[](){throw std::invalid_argument("House transfer reference cleanup6D7C80 remains unjoined");};
     // Later services are deliberately unbound. The original prefix must reach
-    // the post-cost boundary before any owner/threat/active stores.
+    // reference cleanup after its first actual Mark, before owner/threat stores.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

@@ -48,6 +48,13 @@ Rules/country startup remains supplied. The discarded transfer diagnostic stops
 next at destination House ledger ownership, before active accounting/draw/cleanup/
 threat/owner mutation. This does not enable command20 or the seventh Team tick.
 
+[Country identities and transfer ledger](HOUSE_COUNTRY_LEDGER_1006.md) now move
+the discarded actual-owner transfer beyond cost through5418, original active
+Infantry removal/addition,5310 and53B8. It reuses actual Mark0 removal then refuses6D7C80 before owner/threat changes. Country34 now shares a persistent registered Type across cost
+and ledger. Registration is original-derived/compared; list/INI/startup policy
+remains supplied. Draw/reference cleanup and the transfer tail still precede
+actual command20 or seventh Team tick; no live progression is enabled.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to

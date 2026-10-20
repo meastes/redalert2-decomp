@@ -1,5 +1,10 @@
 # Infantry Type cost during the first tutorial transfer
 
+Subsequent [country/ledger integration](HOUSE_COUNTRY_LEDGER_1006.md) moves cost114
+into the mission's shared country Type, closes the ledger/accounting prefix and
+reuses Mark0 removal and moves refusal to reference cleanup6D7C80. The950 comparisons below
+retain their original isolated cost scope; startup remains supplied.
+
 The first tutorial Team's Script20/13 must transfer existing GIs to the player.
 Both its null-attacker notification and the later transfer parent query Type cost.
 Those calls now use the recovered calculation on the existing GI Type and mission
