@@ -41,6 +41,10 @@ void run(std::istream& in){
  std::array<std::array<unsigned,2>,5> animationBytes{};for(auto& b:animationBytes)for(auto& n:b){n=take<unsigned>(in);require(n<=255);}
  const auto thresholdBits=take<std::uint64_t>(in);double threshold=std::bit_cast<double>(thresholdBits);
  const int strengthType=take<int>(in),childMode=take<int>(in),mapMode=take<int>(in);require(childMode>=0&&childMode<=3&&mapMode>=0&&mapMode<=2);
+#ifdef RA2_VEHICLE_EXPIRATION_FIXTURE
+ require(take<char>(in)=='V');const auto vehicle=take<int>(in),derivedId=take<int>(in),linkId=take<int>(in),mutation=take<int>(in);
+ require(root==4&&(vehicle==0||vehicle==1)&&derivedId>=0&&derivedId<=16&&linkId>=0&&linkId<=16&&mutation>=0&&mutation<=2);
+#endif
  std::string extra;require(!(in>>extra));
  std::int32_t persistence=0;MissionTagType type{persistence};auto* typePointer=&type;MissionTagTrigger* first=nullptr;std::uint8_t executing=0;
  std::array<MissionTagState,2> tags{{{typePointer,first,instances[0],executing},{typePointer,first,instances[1],executing}}};
@@ -94,6 +98,11 @@ void run(std::istream& in){
  std::array<std::uint8_t,3> recordFlags{std::uint8_t(flags),std::uint8_t(flags),0};std::array<std::uint8_t,3> bytes7D{};std::array<std::uint8_t,5> bytesC08{};
  std::array<const void*,3> recordNext{},recipients{};for(int i=0;i<3;++i){bytes7D[std::size_t(i)]=std::uint8_t(recordByte7D[std::size_t(i)]);recordNext[std::size_t(i)]=pointer(recordNext4C8[std::size_t(i)]);recipients[std::size_t(i)]=pointer(9);}for(int i=0;i<5;++i)bytesC08[std::size_t(i)]=std::uint8_t(typeBytes[std::size_t(i)]);
  std::uint8_t zeroByte=0;std::int32_t zeroHealth=0;const void* zeroPointer=nullptr;
+#ifdef RA2_VEHICLE_EXPIRATION_FIXTURE
+ const void* derived=pointer(derivedId);const void* link5AC=pointer(linkId);
+ const auto predicateBefore=services.predicateC0;
+ services.predicateC0=[&]{const auto result=predicateBefore();if(mutation){derived=pointer(mutation==1?subjectId:9);link5AC=pointer(mutation==1?subjectId:9);}return result;};
+#endif
  MissionFootTagExpiration foot{techno,typed[11],typed[15],typed[12],typed[7],typed[5],typed[6],typed[9],typed[8],typed[16],queuedA0,extraVectors[0],extraVectors[1]};
  auto global=std::uint8_t(globalByte);MissionFootTagExpirationServices footServices{global};
  footServices.record=[&](const void* p)->MissionExpirationRecord{const int identity=id(p);if(identity>=1&&identity<=3){const int i=identity-1;return {recordHealth[std::size_t(i)],recordFlags[std::size_t(i)],bytes7D[std::size_t(i)],identity<=2?bytesC08[std::size_t(i)]:zeroByte,recordNext[std::size_t(i)],recipients[std::size_t(i)]};}const int i=typeIndex(p);return {zeroHealth,zeroByte,zeroByte,bytesC08[std::size_t(i)],zeroPointer,zeroPointer};};
@@ -109,14 +118,25 @@ void run(std::istream& in){
  const auto effectiveKind=root==5?15:root==6?6:kind;services.kind2C=[&]{std::cout<<" S kind "<<effectiveKind;return effectiveKind;};
 #ifdef RA2_TEAM_EXPIRATION_FIXTURE
  MissionTeamExpiredAbstract subject{pointer(subjectId),next[std::size_t(subjectId-1)]};
- for(auto removal:removed){std::cout<<" O "<<root;if(root==4)expireMissionFootTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else expireMissionInfantryTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);std::cout<<" R";}
+ for(auto removal:removed){std::cout<<" O "<<root;
+#ifdef RA2_VEHICLE_EXPIRATION_FIXTURE
+ if(vehicle==0)expireMissionUnitTag({foot,derived,link5AC},subject,std::uint8_t(flags),removal,services,footServices,observer);
+ else expireMissionAircraftTag({foot,derived,link5AC},subject,std::uint8_t(flags),removal,services,footServices,observer);
+#else
+ if(root==4)expireMissionFootTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else expireMissionInfantryTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);
+#endif
+ std::cout<<" R";}
 #else
  MissionTagExpiredAbstract subject{tags[std::size_t(subjectId-1)],pointer(subjectId),next[std::size_t(subjectId-1)]};
  for(auto removal:removed){std::cout<<" O "<<root;if(root==0)expireMissionRadioTag(radio,subject,removal,observer);else if(root==1)expireMissionTechnoTag(techno,subject,std::uint8_t(flags),removal,services,observer);else if(root==2)unlinkMissionExpirationChain(chain,subject.identity,observer);else if(root==3){const auto result=expireMissionControlTag(control,subject.identity,observer);std::cout<<" V "<<unsigned(result);}else if(root==4)expireMissionFootTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else if(root==5)expireMissionInfantryTag(foot,subject,std::uint8_t(flags),removal,services,footServices,observer);else expireMissionBuildingTag(building,subject,std::uint8_t(flags),removal,services,buildingServices,observer);std::cout<<" R";}
  #endif
  std::cout<<" state "<<instances[0]<<' '<<instances[1]<<' '<<id(objectTag);for(auto p:next)std::cout<<' '<<id(p);for(auto p:links)std::cout<<' '<<id(p);for(auto p:weapons)std::cout<<' '<<id(p);
  std::cout<<' '<<timerStart<<' '<<timerPadding<<' '<<timerDuration<<' '<<mission<<' '<<wordA8<<' '<<unsigned(byte372)<<' '<<unsigned(byte5BA)<<' '<<frame;for(auto p:controlFields)std::cout<<' '<<id(p);for(auto c:counts)std::cout<<' '<<c;for(auto& b:buffers)for(auto p:b)std::cout<<' '<<id(p);for(auto p:alternate)std::cout<<' '<<id(p);
- std::cout<<" TYPED";for(auto p:typed)std::cout<<' '<<id(p);std::cout<<' '<<actorHealth<<' '<<std::bit_cast<std::uint64_t>(threshold);for(auto c:extraCounts)std::cout<<' '<<c;for(auto& b:extraBuffers)for(auto p:b)std::cout<<' '<<id(p);std::cout<<' '<<cells[4].point.x<<' '<<cells[4].point.y<<'\n';
+ std::cout<<" TYPED";for(auto p:typed)std::cout<<' '<<id(p);std::cout<<' '<<actorHealth<<' '<<std::bit_cast<std::uint64_t>(threshold);for(auto c:extraCounts)std::cout<<' '<<c;for(auto& b:extraBuffers)for(auto p:b)std::cout<<' '<<id(p);std::cout<<' '<<cells[4].point.x<<' '<<cells[4].point.y;
+#ifdef RA2_VEHICLE_EXPIRATION_FIXTURE
+ std::cout<<" VEHICLE "<<id(derived)<<' '<<id(link5AC);
+#endif
+ std::cout<<'\n';
 }
 void guards(){
  const void* head=nullptr;MissionExpirationChain chain{head,nullptr,{},0};unlinkMissionExpirationChain(chain,nullptr);

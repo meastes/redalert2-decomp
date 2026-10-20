@@ -1558,3 +1558,8 @@ add_test(NAME team-foot-expiration-domain COMMAND team-foot-expiration-vectors -
 add_executable(team-expiration-vectors tests/team_expiration_vectors.cpp)
 target_link_libraries(team-expiration-vectors PRIVATE ra2_sim)
 add_test(NAME team-expiration-domain COMMAND team-expiration-vectors --guards)
+
+add_executable(team-vehicle-expiration-vectors tests/mission_typed_tag_expiration_vectors.cpp)
+target_compile_definitions(team-vehicle-expiration-vectors PRIVATE RA2_TEAM_EXPIRATION_FIXTURE=1 RA2_VEHICLE_EXPIRATION_FIXTURE=1)
+target_link_libraries(team-vehicle-expiration-vectors PRIVATE ra2_sim)
+add_test(NAME team-vehicle-expiration-domain COMMAND team-vehicle-expiration-vectors --guards)
