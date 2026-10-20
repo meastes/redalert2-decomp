@@ -71,6 +71,8 @@ public:
     bool objectiveTeamScriptHasCurrent()const;
     const void* objectiveTeamIdentity()const;
     MissionTagState* objectiveTeamTag()const;
+    // Explicit null-attacker48/29 composition on the actual constructed Team Tag.
+    void notifyInfantryTag(MissionTagState*&,const void* actor,int pulse,std::uint32_t location);
     std::array<const void*,3> objectiveTeamLinks()const;
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;

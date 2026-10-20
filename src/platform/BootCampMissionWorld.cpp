@@ -1286,6 +1286,14 @@ bool BootCampMissionWorld::recruitObjectiveInfantrySlot(std::int32_t slot,const 
     services.typeA8=[] {return std::uint8_t(0);}; // Supplied Type startup, bypassed by Group=-2.
     return recruitInfantryTeamSlot(slot,services);
 }
+void BootCampMissionWorld::notifyInfantryTag(MissionTagState*& tag,const void* actor,int pulse,std::uint32_t location){
+    auto& w=*impl_;
+    if(!actor||!w.teamTagConstructed||tag!=&w.teamTag->view||
+       (pulse!=48&&pulse!=29)||location!=w.emptyCell)
+        throw std::invalid_argument("Foreign Infantry notification Tag/actor/pulse/location");
+    MissionTagOwner owner{tag,actor};
+    (void)raiseMissionTagEvent(*tag,{pulse,actor,0,0,nullptr},&owner,location,*w.tagServices);
+}
 MissionTagState* BootCampMissionWorld::objectiveTeamTag()const{return &impl_->teamTag->view;}
 std::array<const void*,3> BootCampMissionWorld::objectiveTeamLinks()const{
     return {impl_->createdTeam.value54,impl_->createdTeam.cell34,impl_->createdTeam.value38};

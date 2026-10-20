@@ -1,5 +1,58 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: null-attacker GI notification — 2026-10-19
+
+Read [TECHNO_NULL_NOTIFICATION_1006.md](TECHNO_NULL_NOTIFICATION_1006.md).
+Complete-to-return6CED90 E1/null-attacker now has390 original sequences through
+actual Tag6B3DF0/Trigger6ED740/event7 mismatch/House resolver and complete map
+6331A0/6331E0. Preserve Type/cost even though unused, live7D/Tag before pulses48/
+29, final kind/current House5360 wrapping, map low-byte gate and ordered14D5/
+normalized14D6 stores. Type/cost and startup remain supplied. Matching7 and
+nonnull-attacker behavior are still unjoined, not successful no-ops.
+
+The discarded actual-owner transfer now completes notification on both the
+pre-Team GI and an actual recruited/Script50 GI, sharing the real Team Tag/
+Trigger/House registries and existing RadarStorage dirty_14D5. Statistic5360 is
+owned by the existing mission House; new mode/14D6 fields live beside the old
+radar flag, with supplied startup. The diagnostic supplies mode2/1 and preserves
+independent warm clones/source destruction. It refuses next at explicit post-
+notification Type/cost before ownership/active/threat changes. No command20,
+seventh Team tick, step/SDL, arrival sight or objective progress is introduced.
+Next recover InfantryType7A3A78 virtual84 ->6DAD30, its House4F5960 multiplier,
+TypeAC and float32 store/FTOL behavior. Current first-return window is inspection
+only; complete cost path and later cleanup/draw/threat/sight joins remain required.
+FIRST_DAY1_TRANSITION's instruction/scheduling/ordinary-objective gates remain.
+
+240 normal/239 sanitizer CTests,49 Python guards, both actual-owner checks and
+256-tick desktop SDL pass. Each current build replays5,938 original sequences:
+390 new notification plus prior5,548 transfer/accounting/Team/resident/E1, all
+hits/zero misses with native always run. Old66 permission origin retains its
+previous mismatch/exclusion. SDL retains horizontal right6/left2 and ordinary
+controls; objectives remain off. Local verification only, not independent
+acceptance, original startup, complete transfer or original frame/game fidelity.
+
+Original generation.323s; notification replay.729/.861s; native/sanitizer repaired
+builds22.849/24.970s; sanitizer configure26.117s; owners32.646/96.886s;
+CTests12.255/15.752s; Python1.912s; desktop SDL22.950s. Other replays.337-7.266s,
+including E1 Walk7.266/6.310s. Concurrent costs are nonadditive. Initial/focused
+configure/build, inspection/repair, first Python guard attempt and total wall
+time unmeasured. Initial span inspection included a trailing nop and was fixed
+before original generation. An invalid-row Python test accidentally used a valid
+event token and was corrected. Both first broad builds failed at an out-of-scope
+local introduced in an adjacent test by an overbroad edit (33.148/43.412s); it was
+restored and repaired logs are separate a2. No failed native or original answer
+was cached, no original regenerated, no receipt relabeled and no running proof's
+inputs changed. These failures remain at their original scope.
+
+Exact commands/logs/costs/reports/audits:
+`private/transfer-notification-20261019/validation-a1/`; original `fresh-a1/`;
+receipt `private/techno-null-notification-receipt-a1.json`.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Only Apple Silicon macOS tested; sanitizer SDL app not
+built. Both games remain incomplete and the goal stays active. No workers,
+new runtime executable reads, Windows actions/transfers, downloads, system/Xcode/
+DRM changes or tracked proprietary files.
+
 ## First Day 1 transition: bounded E1 House-transfer parent — 2026-10-19
 
 Read [TECHNO_HOUSE_TRANSFER_1006.md](TECHNO_HOUSE_TRANSFER_1006.md).

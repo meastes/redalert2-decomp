@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 #include "render/RadarSurfaceStartup.hpp"
+#include "render/RadarMapNotification.hpp"
 #include "render/RadarProjection.hpp"
 #include "render/SurfaceStartup.hpp"
 #include "render/SurfacePixel.hpp"
@@ -53,7 +54,8 @@ private:
     // Supplied native startup for the existing Map1258 point queue and14D5.
     // Queue consumption and original constructor/scheduling are not inferred.
     RadarShapeVector dirtyPoints_;
-    std::uint8_t dirty_=0;
+    std::uint8_t dirty_=0,full14D6_=0;
+    std::int32_t mode14AC_=0,mode14A8_=0; // Supplied startup; original mode producer remains open.
     std::vector<std::unique_ptr<RadarShapePoint[]>> dirtyAllocations_;
     SurfaceMarkBuckets markerBuckets_{};
     SurfaceMarkBuckets* markerBucketOwner_=&markerBuckets_;
@@ -177,6 +179,9 @@ public:
         return dirtyPoints_.items.first(std::size_t(dirtyPoints_.count));
     }
     std::uint8_t dirtyFlag()const{return dirty_;}
+    // Borrows the existing14D5 shared by Cell/marker updates, never a second flag.
+    RadarMapNotificationView notificationView(){return {mode14AC_,mode14A8_,dirty_,full14D6_};}
+    void supplyNotificationMode(std::int32_t ac,std::int32_t a8){mode14AC_=ac;mode14A8_=a8;}
     // Explicit operation on the same surface/bitmap owners used by refresh.
     // Does not place an actor or arrange a future SDL/frame callback.
     void notifyCell(TerrainCellPoint point,const std::int32_t& mapWidth,

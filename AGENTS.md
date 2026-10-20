@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TECHNO_NULL_NOTIFICATION_1006.md`. Complete-to-return6CED90 null-
+  attacker E1 now has390 original sequences with actual Tag/Trigger/event7
+  mismatch and6331A0/6331E0 map children. Type/cost and startup remain supplied.
+  Actual GI/House/Team Tag and shared RadarStorage14D5 now compose in the discarded
+  transfer diagnostic; it refuses at post-notification Type/cost before owner/
+  active/threat changes. Matching event7, nonnull attacker and live scheduling
+  remain unjoined. Next recover actual InfantryType84 ->6DAD30/House4F5960,
+  preserving float32 stores/FTOL, then remaining cleanup/draw/threat/sight effects.
+  No workers or new runtime executable reads.
+
 - Read `docs/TECHNO_HOUSE_TRANSFER_1006.md`. Complete-to-return6CD940 E1 and
   complete4CA7D0 now have616 original sequences with actual accounting/country/
   null-controller/disabled-sidebar/radio children. Other named effects and startup

@@ -1491,3 +1491,7 @@ add_test(NAME house-infantry-accounting-domain COMMAND house-infantry-accounting
 add_executable(techno-house-transfer-vectors tests/techno_house_transfer_vectors.cpp)
 target_link_libraries(techno-house-transfer-vectors PRIVATE ra2_sim)
 add_test(NAME techno-house-transfer-domain COMMAND techno-house-transfer-vectors --guards)
+
+add_executable(techno-null-notification-vectors tests/techno_null_notification_vectors.cpp)
+target_include_directories(techno-null-notification-vectors PRIVATE src)
+add_test(NAME techno-null-notification-domain COMMAND techno-null-notification-vectors --guards)
