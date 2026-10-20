@@ -5,8 +5,8 @@
     "size": 4485392
   },
   "canonical_manifest": "manifests/original_target.json",
-  "canonical_manifest_sha256": "00f3f50a9edf4d461dabb714160444c80413ff4c0792e0a895974dc3dfc13428",
-  "scope": "Supported operation families and connected declarations through A13. Canonical catalog owns current sources/symbols/hashes; regions are not certified original functions.",
+  "canonical_manifest_sha256": "dd53b77475ae7091f146f84af6eb5cc12f3559f3a2c440f3f170a06b29cf03b0",
+  "scope": "Supported operation families and connected declarations through A15. Canonical catalog owns current sources/symbols/hashes; regions are not certified original functions.",
   "families": [
     {
       "id": "guarded-scaled-offset",
@@ -1147,6 +1147,71 @@
       "shared_headers": [
         "src/shared/array_element_storage_views.hpp",
         "src/shared/array_extension_ordinary_views.hpp"
+      ]
+    },
+    {
+      "id": "integer-coordinate-conversion",
+      "purpose": "Divide signed coordinate pairs by256 and narrow to signed16 words",
+      "source_count": 2,
+      "population": "population-37",
+      "representative": {
+        "entry": "0x00413770",
+        "function": "CopyDiv256PairAsSignedWords_00413770",
+        "symbol": "?CopyDiv256PairAsSignedWords_00413770@Div256PairSource_00413770@@QBEPAUSignedWordPair@@PAU2@@Z",
+        "source": "src/recovered/coordinates/CopyDiv256PairAsSignedWords_00413770.cpp"
+      },
+      "member_entries": [
+        "0x00413770",
+        "0x004c2040"
+      ],
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A15.md"
+      ],
+      "key_data": [
+        "Divide signed coordinate pairs by256 and narrow to signed16 words"
+      ],
+      "interactions": "Two signed32 source reads and truncating divisions precede a combined32-bit output write, preserving overlapping input/output behavior. Source offsets0/4 and34/38 belong to distinct unknown owners.",
+      "unknowns": [
+        "Original developer hidden-return API and concrete coordinate units/classes remain unknown. Larger60/30 projections remain unmatched after one semantic correction; their unused header declarations earn no credit."
+      ],
+      "shared_headers": [
+        "src/shared/integer_coordinate_views.hpp"
+      ]
+    },
+    {
+      "id": "empty-word-vector-construction",
+      "purpose": "Initialize empty growable word storage with observed dispatch and growth10",
+      "source_count": 9,
+      "population": "population-38",
+      "representative": {
+        "entry": "0x004fa630",
+        "function": "EmptyWordVector_004fa630",
+        "symbol": "??0EmptyWordVector_004fa630@@QAE@XZ",
+        "source": "src/recovered/word_storage/EmptyWordVector_004fa630.cpp"
+      },
+      "member_entries": [
+        "0x004fa630",
+        "0x00652a70",
+        "0x00652b50",
+        "0x00652bd0",
+        "0x00652c50",
+        "0x00652dc0",
+        "0x00652e90",
+        "0x00652f10",
+        "0x006df7c0"
+      ],
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A15.md"
+      ],
+      "key_data": [
+        "Initialize empty growable word storage with observed dispatch and growth10"
+      ],
+      "interactions": "Reuse accepted24-byte WordStorageView: backing/capacity zero, enabled byteC1, ownsD0, tail14=10, tail10zero, actual dispatch last. Both earlier storage-copy and name-list/filter hypotheses provide qualified tail/count/growth relationships; table identities alone do not merge original classes.",
+      "unknowns": [
+        "Concrete game types, dispatch hierarchy and byteC role remain unknown. Nine constructors share observed initialization only;58DC70 stays held for a raw padding reference."
+      ],
+      "shared_headers": [
+        "src/shared/empty_word_vector_views.hpp"
       ]
     }
   ],

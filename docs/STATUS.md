@@ -1,23 +1,23 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A14 are accepted; the user has resumed the goal after `f0f7e6f1`. Full decompilation and the later
+Batches A1–A15 are accepted; the user has resumed the goal after `f0f7e6f1`. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 6,823; not independently verified original functions |
-| C++-compiled matched body bytes | 222,182 |
-| Separate frozen NOP padding | 57,939 bytes |
-| Remaining original `.text` scaffold | 3,489,684 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 6,834; not independently verified original functions |
+| C++-compiled matched body bytes | 222,597 |
+| Separate frozen NOP padding | 58,084 bytes |
+| Remaining original `.text` scaffold | 3,489,124 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | A14: fresh6,823 tracked sources/48 groups, complete packaged file exact in 331.621s |
+| Source reproduction/build | A15: fresh 6,834 canonical sources / 50 groups, complete packaged file exact in 348.409s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `historical/native-reconstruction/`; adaptation deferred |
 
-[Batch A14](ORIGINAL_TARGET_BATCH_20261020_A14.md) identifies the latest accepted
+[Batch A15](ORIGINAL_TARGET_BATCH_20261020_A15.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
 [Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md),
 [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md),
@@ -202,3 +202,27 @@ review passes, SHA256`a4642280749b916fabda1f26bce68f5227be2ae768a85140cb3f019f4f
 compiler/linker rerun. See [A14](ORIGINAL_TARGET_BATCH_20261020_A14.md) for source,
 policy/review identities, actual attempts/failures, cost scope and next selection.
 The sustained goal remains active and incomplete; native adaptation remains later.
+
+
+## A15 — storage construction and coordinate conversion
+
+Eleven regions add 415 body bytes and 145 frozen NOP bytes: nine empty word-vector
+constructors and two signed pair conversions. Existing24-byte storage declarations
+are reused; source fields, signed truncation/narrowing, live identities and ordered
+writes remain explicit. Canonical plans/templates reproduce all eleven sources
+and three header dependencies using the existing renderer. Most original code
+remains unrecovered.
+
+Fresh complete build `build/recovery-a15-fresh/` compiles all 6,834 canonical sources
+in 50 groups and matches all supplied bytes in348.409s. Receipt SHA256:
+`f73979fbdc275732d84801c615586b9ce7c2d4b8e9e6eb74a2fd8137245f6259`.
+Final ledger SHA256:
+`08a400d47f92f5166931261fb5f95cd5532f741a15b43cbb613130fac97f2ed6`.
+No new library exception/compiler-output allowance; existing8,245 archive-identity
+bytes and unresolved labels remain intact. Name-list/filter/projection/INI parser
+models retain zero accepted bytes after bounded trials and justified corrections.
+Whole padding/boundary holds remain excluded; failed provisional APIs are private.
+Independent final artifact review passes, SHA256
+`b02ceb900c6ff36eb0f833cacf9ec5929c497cb069e9e78d3b8575955a4634c4`. All 6,834 actual fresh extents, bindings, placements,
+logical payloads, zero tails, packaged bytes and ledger were checked without
+rerunning the compiler/linker.

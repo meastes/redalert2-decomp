@@ -50,7 +50,20 @@ source/review in isolated private outputs/frozen inputs; owner also medium.
 Rotate author-independent review through owner/peer. Native work remains at
 `3b46136`; no other chat's goal changed or formal release claimed.
 
-Latest [A14](ORIGINAL_TARGET_BATCH_20261020_A14.md): **6,823 canonical regions /
+Latest [A15](ORIGINAL_TARGET_BATCH_20261020_A15.md): **6,834 canonical regions /
+222,597 body bytes / 58,084 frozen padding bytes / 3,489,124 logical `.text`
+scaffold bytes**. Nine empty-vector constructors and two signed coordinate-pair
+helpers add415 body/145 padding, with meaningful source names, shared layouts and
+actual canonical regeneration. Existing source/tool logic is unchanged. Name-list,
+filter, larger projection and INI parser models close at zero; preserve failures.
+Fresh50-group build matches the complete supplied target in348.409s, receipt SHA256
+`f73979fbdc275732d84801c615586b9ce7c2d4b8e9e6eb74a2fd8137245f6259`.
+Ledger SHA256 `08a400d47f92f5166931261fb5f95cd5532f741a15b43cbb613130fac97f2ed6`.
+Independent final artifact review passes, SHA256
+`b02ceb900c6ff36eb0f833cacf9ec5929c497cb069e9e78d3b8575955a4634c4`; actual fresh objects/placements/file/ledger checked,
+without rerunning compiler/linker. Canonical source/promotion review also passed. No native phase, goal lifecycle, library exception or new helper policy.
+
+Prior [A14](ORIGINAL_TARGET_BATCH_20261020_A14.md): **6,823 canonical regions /
 222,182 body bytes /57,939 frozen padding bytes /3,489,684 logical `.text`
 scaffold bytes**. Seventeen new typed array constructors add2,067body/157padding:
 supplied/allocated storage, actual element sizes and ordered initialization,
@@ -83,35 +96,32 @@ nest/overlap; uninstrumented manual/generation/usage costs remain unavailable.
 
 ## Current next work
 
-Keep the same two medium workers and owner medium. A14 closed three ordinary
-induction-anchor misses56CB90/56CE50/635110 and four cookie constructors despite
-the latter's matching main regions: additional destructor helpers/unbound runtime
-references refuse. Cell470F10/Abstract40FF10 also close at zero after first models;
-no justified source correction. Whole40FFD0 remains held for references40FFFF.
-6A01D0 padding has raw32 references;56AEE0 lacks endpoint witness. Preserve all
-other old refusals and frozen experiments; do not retune closed recipes.
+Keep the same two medium workers and owner medium. A15's final independent
+artifact review has passed. Continue the next reviewed source work without
+repeating the unchanged build or native tests.
+The accepted11 sources are frozen in root; failed name-list/filter/projection/INI
+parser recipes and all earlier holds remain closed, with no register/frame tuning
+or new output allowance. Whole58DC70/41B320/4F2190 holds are not trimmed.
 
-Bounded next selection reused240constructor-like hypotheses/67,973body and actual
-operands/callers plus exact-target historical evidence. New leads are three
-name-list loading/registry/fallback-vector operations653BD0/653E90/654150
-(1,392body) and three live-collection filter/returned-vector operations
-4F1E50/4F1FF0/4F2190 (1,215body). These are hypotheses, not source-ready or credited
-bytes. Selection evidence: `recovery-a14-constructors/NEXT_TWO_POPULATIONS.md` and
-`next-two-populations-selection.json`. First-family original-only readiness has
-been delivered for3regions/1,392body/0padding in `recovery-a15-name-list/`;
-independent original review is pending, with no source/compiler yet. Seeded roots omit allocator/release fallthroughs under
-nonreturn annotations; retain the coherent baseline bodies and independently
-prove original CFG/endpoints rather than mixing inventories. The coverage worker
-completed A14 artifact/cost review and is checking the second connected population
-in `recovery-a15-collection-filter-original/`, original-only, with no source/compiler.
+Next substantive original-only selection has one independently reviewed ready
+routine6B1710 (245 body/11 full NOP), resolving packed coordinates, terrain height,
+live cell flags and a typed object construction. Source-level callee projections
+and concrete game identities remain hypotheses. Preserve four unused stack words,
+AL1 return and the original null-allocation absolute178 byte write; never add an
+invented guard. The recurring sibling6B19A0 remains held whole for its unreferenced
+following endpoint6B1A80, including after supplemental raw pointer/call searches.
+Readiness and semantic/callee/caller evidence live in `recovery-a16-selection/`;
+independent review is `recovery-a16-peer/peer-original-readiness-v1.json`.
+The recovery worker is authorized for one ordinary private first source model;
+no root/compiler writes until owner review and the current build input freeze ends.
+The other worker prioritizes A15 artifact review and bounded original-only
+multiword-writer selection; no extra lane/chat/framework is created.
 
-Continue one substantial recurring model alongside a connected component,
-combining small ready deliveries before a full build. Pending limits stay four
-overall/two per worker, frozen shared inputs and independent review. No byte quota,
-indefinite waiting, extra worker/chat/framework or goal lifecycle change. The tiny
-53CFC0 dual-dispatch proposal and prior font/traversal endpoints stay deferred.
-No full rebuild solely for that small component. Most original code remains
-unrecovered; native adaptation and gameplay delivery remain later.
+Continue a substantive algorithm alongside productive broad families, combine
+small ready sources before a full checkpoint, cap four completed unaccepted
+components overall/two per worker and rotate independent review. The full goal
+remains active and incomplete. A batch is not completion. Original media and the
+native archive stay untouched; no Windows/download/system/publication actions.
 
 ## Immutable A10 evidence (preserved)
 

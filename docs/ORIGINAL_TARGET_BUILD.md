@@ -254,3 +254,22 @@ allowance does not transfer automatically. `compiler_trial_options` can restrict
 frozen candidate manifest to a nonempty unique subset of the three already
 supported option lists. This supports recorded-G5 aggregate reproduction without
 repeating other options; no new flags or code-generation search is introduced.
+
+
+## A15 connected source reproduction
+
+A15 adds nine empty word-storage constructors and two signed pair conversions in
+populations37/38. The existing renderer consumes the tracked plans
+`empty_word_vector_family.json` and `integer_coordinate_family.json`, with
+`empty_word_vector_templates/` and `templates/` respectively. Bind
+`original_facts` to each frozen private family facts file and `peer_source_review`
+to its owner source-review receipt; plans pin the exact evidence hashes. Actual
+regeneration from the promoted canonical catalog matches all11 sources and their
+three header dependencies. No new generator or compiler-output policy is needed.
+
+`./run.command` verifies the6,834-source catalog and legitimate input hashes.
+Fresh combined build output is `build/recovery-a15-fresh/`; its final receipt,
+packaged-byte verification and independent artifact review pass and are recorded in
+[the batch note](ORIGINAL_TARGET_BATCH_20261020_A15.md). Failed
+name-list/filter/projection/INI parser recipes and unsupported original gaps remain
+private evidence; ordinary reproduction compiles accepted sources only.

@@ -188,3 +188,24 @@ Three unused view hypotheses remain in that header but emit no main bodies and
 earn zero credit. Three induction-pointer-anchor misses remain closed; four
 count-cookie constructors remain refused because their objects emit additional
 unresolved destructor helpers. Matching their main regions does not accept them.
+
+
+## Empty word storage and signed coordinate conversion (A15)
+
+Nine [empty word-vector constructors](../src/shared/empty_word_vector_views.hpp)
+reuse the accepted24-byte storage view while preserving distinct dispatch bindings.
+For example, [EmptyWordVector_004fa630.cpp](../src/recovered/word_storage/EmptyWordVector_004fa630.cpp)
+clears backing/capacity/count, sets ownership false and growth10, then installs its
+observed dispatch word. Bytes0E/0F remain untouched. Equal layout/table links do
+not establish concrete game class identity.58DC70 remains held for a raw pointer
+into its otherwise NOP gap.
+
+Two [signed pair conversions](../src/shared/integer_coordinate_views.hpp), including
+[CopyDiv256PairAsSignedWords_00413770.cpp](../src/recovered/coordinates/CopyDiv256PairAsSignedWords_00413770.cpp),
+truncate each signed32 coordinate toward zero after dividing by256, narrow to16
+bits, then write the combined pair after both source reads. Source offsets differ
+across the two unknown owner types. The explicit observed output-pointer ABI is
+supported; an original hidden aggregate-return API remains a hypothesis. Larger
+60/30 projection candidates still miss and their unused header declarations earn
+zero credit. See [A15](ORIGINAL_TARGET_BATCH_20261020_A15.md) for exact matching,
+held regions, failed parser/filter models and build evidence.
