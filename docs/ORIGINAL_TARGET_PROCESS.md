@@ -49,6 +49,27 @@ failures, measured costs and next useful action. The owner reviews and integrate
 assign author-independent review of changed acceptance/build logic when applicable.
 Clearly distinguish automated exact checks, local reproduction and independent review.
 
+Prioritize likely accepted C/C++ body bytes per elapsed effort over interval
+counts. As easy repeated families diminish, develop reusable models for larger,
+less repetitive control flow alongside productive family sweeps. Preserve bounded
+mismatches and repair costs; do not let one difficult family monopolize recovery.
+
+Both medium workers may recover source when coverage/review demand permits.
+Rotate author-independent source/acceptance review through the owner or the other
+worker; a source author cannot provide the only review of that delivery. Keep
+private outputs and frozen inputs separate. Combine small ready families into
+larger acceptance checkpoints where practical, with strict per-region provenance/
+extent checks and one reviewed exact combined build. Keep at most four completed
+unaccepted components overall, at most two per source worker; integrate promptly
+before inputs or deliveries become stale. Do not repeat unchanged reviews merely
+to give each small family a separate milestone.
+
+Optimize source-model development and coordination throughput. Compilation,
+reproduction and composition currently cost little relative to checkpoint elapsed
+time; change build machinery only for a measured material bottleneck. Record
+accepted body bytes, useful elapsed scopes, failures and repair burden using the
+existing evidence. Usage efficiency remains unmeasured without reliable token data.
+
 Serialize the existing compiler/linker bottle on `shared/compiler.lock`; parallelize
 analysis/generation where independent. Do not change running proofs' inputs, share
 mutable projects, overwrite completed evidence or accept stale assignments. Keep

@@ -76,29 +76,40 @@ credit. Native code/proofs remain unchanged.
 
 ## Live state and next ready work
 
-Both medium workers completed A8 and report no active jobs. Verify actual agents/
-command handles before reuse. Never restart a live command due to observation
-expiry. No supervisor/automation exists; keep at most two completed unaccepted
-components while the owner integrates.
+A8 is committed as `5e25242`. A9 is active: `goal_recovery_calls` owns append24
+then lookup3 private source populations; `goal_coverage` now also recovers source,
+registry21 under `goal-recovery-registry21-a9/`. Owner independently reviews that
+source, with peer review available. Review/ledger duties rotate when needed.
+Verify actual agents/command handles before reuse; never restart a live command
+due to observation expiry. No supervisor/automation exists. User-approved throughput
+adjustments are in the process note: prioritize body-byte yield/larger control flow,
+combine small families, cap four completed pending components overall/two per
+worker and avoid build micro-optimization without a material measured bottleneck.
 
-1. Original proposals: `goal-coverage-a8/NEXT_ALGORITHM_PROPOSAL.md`,
+1. Active second source family: baseline21 shape
+   `194bf329aeaad61d2249a74acb489041239638252a7c7bcb341396e1728691f2`,
+   e.g41c250 /131 bytes: guarded name-list lookup with live count/backing reloads,
+   supplied comparison/allocator/constructor calls. Source worker must inspect
+   actual original operands/calls/ABI/extents before templates; owner reviews.
+   Rank next work by likely accepted body bytes per elapsed effort, not count.
+2. Original proposals: `goal-coverage-a8/NEXT_ALGORITHM_PROPOSAL.md`,
    `next-algorithm-original-evidence.jsonl`, SHA256
    `7531bd109a887c814d5fd29b7045d63a9160c8514b0793040f4fcfdbafa1b09c`.
    Append26 / 2,080 body, lookup18 / 3,672 body are baseline hypotheses. Strong
    verified entry refs absent for append61b640/6684f0 and15 lookups; preserve this
    discovery caveat, prioritize24 supported append and three supported lookup
    entries or establish further original evidence before remaining eligibility.
-2. Append must increment count before dereferencing caller's value pointer,
+3. Append must increment count before dereferencing caller's value pointer,
    preserve signed gates/wrapped capacity+growth, thiscall-compatible growth
    slot8 with two stackargs, and reload items/count after call. Lookup preserves
    cached record/sort/flag ordering, signed midpoint and five-word fallback call.
    Owner helper-return evidence: `owner-next-helpers-a8/return-evidence.json`;
    nonnull fallback may throw/SEH. No std::vector/sort substitution/API assumptions.
-3. Preserve A8 two constructor refusals, A7 five destructor refusals, A6 thirteen
+4. Preserve A8 two constructor refusals, A7 five destructor refusals, A6 thirteen
    cleanup refusals/four copy misses; A2 41 FP, A3 seven loops, A4 37 and A5 18
    misses. Resize35 remains zero accepted across recorded revisions/options.
    Do not repeat unchanged recipes. Unknown computed refs remain uncertainty.
-4. Improve classifications/signatures/types/ABI alongside broad source recovery.
+5. Improve classifications/signatures/types/ABI alongside broad source recovery.
    No compiler-derived bounds, masks, prefixes or hidden library/assembly buckets.
    Freshly compile changed populations, compose with unchanged accepted state,
    verify every byte and overlay ledger. Preserve actual component ownership;
@@ -109,3 +120,12 @@ separate. Native arm64/SDL acceptance is later. Routine continuation authorizes 
 downloads, Windows actions/messages/transfers, global system/tool/license changes,
 publication or other chat lifecycle changes. Do not mark the goal complete at a
 batch, an empty queue or original-byte reassembly.
+
+Original follow-up evidence: `goal-coverage-a9/investigate_missing_refs.py` stopped
+on an EXTERNAL symbol address before output; no acceptance changed. Seeded call
+from664998 to append6684f0 is actual original corroboration, but active append24
+inputs remain frozen. Larger original factory hypotheses ending at allocator calls
+are truncated by wrong seeded non-return metadata; no full factory source from
+those bodies is eligible until independently versioned original CFG/body/gap
+repair and author-independent review. Complete seeded refcount73 family is a
+possible later sweep, not a higher priority than larger useful algorithms.
