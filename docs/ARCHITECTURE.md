@@ -70,7 +70,7 @@ candidates for review and never replace canonical manual source improvements.
 Capture purpose, meaningful operation names, layouts/interfaces and uncertainties
 while examining original instructions, callers, callees and data. Name an
 understood operation without guessing its concrete original game class. Keep
-address provenance alongside descriptive function/symbol names; original symbol
+address provenance alongside descriptive actual filenames and function/symbol names; original symbol
 spelling is not required. Formatting and exact output alone do not establish
 semantic understanding.
 
@@ -78,7 +78,11 @@ Progressively connect families through observed calls, data and shared layouts.
 Existing subsystem/batch notes, manifests and symbol maps explain supported purpose,
 entry points, key data, interactions and unresolved questions. Group by purpose
 when relationships are established; an address-only file tree is discovery storage,
-not the final navigation model. Defer broad cross-subsystem reorganization,
+not the final navigation model. Understood operations use descriptive filenames
+with address suffixes in conservative purpose/family directories; unknown/discovery
+files may remain address-only. The canonical manifest supplies actual source paths
+to all consumers; the index supplements the tree rather than replacing it.
+Defer broad cross-subsystem reorganization,
 speculative class unification and portable API design until connected evidence
 supports them. File/declaration changes must preserve original compiler populations,
 options and symbol/reference bindings. Portability and enhancements remain later.

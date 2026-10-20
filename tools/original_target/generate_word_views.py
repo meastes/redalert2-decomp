@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import time
+from source_paths import source_path
 
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parents[1]
@@ -69,10 +70,11 @@ def generate(repository, output):
     observed = {}
     for frozen in plan['regions']:
         row = current[frozen['entry']]
-        path = 'src/recovered/%08x.cpp'%row['entry']
-        if row['source'] != path or row['source'] != frozen['source'] or row['population'] != frozen['population'] or row['references'] or row['relocations']:
+        path = row['source']
+        canonical = source_path(repository, path)
+        if path != frozen['source'] or row['population'] != frozen['population'] or row['references'] or row['relocations']:
             raise ValueError('Current canonical family/bindings differ')
-        observed[path] = sha((repository/path).read_bytes())
+        observed[path] = sha(canonical.read_bytes())
         data = render_source(frozen,templates[frozen['variant']],plan['target']['sha256'])
         candidate = dict(row, source_sha256=sha(data), observed_canonical_sha256=observed[path],
                          previous_source_sha256=frozen['source_sha256'], semantic_name=frozen['semantic_name'],

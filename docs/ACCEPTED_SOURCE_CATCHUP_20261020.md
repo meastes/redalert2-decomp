@@ -5,6 +5,11 @@ source while the sustained goal remains paused and unchanged. No new recovery,
 body-byte credit, new chat, permanent cleanup lane, whole-tree move or architecture
 reinvention is part of this pass. [Source index](RECOVERED_SOURCE_INDEX.md).
 
+This records the completed catch-up through `836edc7b`. The later
+[filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) moves these same 823 files
+without source-byte changes; source hyperlinks below now navigate to current paths.
+Earlier receipts and the path choice described here remain historical evidence.
+
 ## Selection and actual changes
 
 The selected A3/A4/A11 families contain **823 sources**: 331 guarded scaled
@@ -13,18 +18,18 @@ and 34 COM collection serializers. They cover **36,316 already-accepted body byt
 and 5,492 existing padding bytes**; none is new recovery.
 
 All 823 functions have descriptive operation names with stable eight-digit address
-suffixes. Examples retain their source paths:
+suffixes. At that checkpoint, examples retained their address-only source paths:
 
 - `recover_658940` becomes `SavePersistableCollection_00658940` in
-  [00658940.cpp](../src/recovered/00658940.cpp), preserving its fastcall-compatible
+  [00658940.cpp](../src/recovered/persistence/SavePersistableCollection_00658940.cpp), preserving its fastcall-compatible
   `@8` ABI, actual import/IID bindings and every failure/reload/Release quirk.
 - `WordOffset_40b210::get` becomes `GetGuardedScaledOffset_0040b210` in
-  [0040b210.cpp](../src/recovered/0040b210.cpp), without assuming bounds/alignment
+  [0040b210.cpp](../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp), without assuming bounds/alignment
   checks, a signed distance or a concrete container identity.
 - `Loop_40b610::get` becomes `EqualWordSequences_0040b610` in
-  [0040b610.cpp](../src/recovered/0040b610.cpp); equal nonpositive counts still succeed.
+  [0040b610.cpp](../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp); equal nonpositive counts still succeed.
 - `Loop_40b730::get` becomes `FindFirstWordIndexGuarded_0040b730` in
-  [0040b730.cpp](../src/recovered/0040b730.cpp); false gate zero remains distinct
+  [0040b730.cpp](../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp); false gate zero remains distinct
   from exhausted-search minus one.
 
 The 789 old one-line word-helper sources now use conventional multiline formatting,
@@ -53,7 +58,8 @@ indexed without repeating their cleanup. Opaque accessors, math identities,
 factory/lifetime helpers and broad class relationships are deferred. In particular,
 cleanup field roles are ambiguous and guarded global-copy aliases deserve their
 own evidence scope; neither became a new research assignment. Address filenames
-remain deliberate discovery storage with descriptive index navigation.
+were retained at that checkpoint. The later filename correction supersedes this
+choice for the 823 understood operations; unknown/discovery files may remain address-only.
 
 Canonical intervals, original populations/options, ordering, body/padding/full
 extent hashes and numeric reference/relocation bindings are unchanged. There are

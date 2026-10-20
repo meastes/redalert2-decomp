@@ -1,5 +1,7 @@
 # A11 — readable families and shared COM declarations
 
+Current source hyperlinks follow the later byte-identical [filename correction](ACCEPTED_SOURCE_PATHS_20261020.md); A11 receipts retain their historical paths.
+
 Migration baseline: `d190902` after the accepted A10 source/archive relocation.
 This bounded checkpoint implements the user-approved readability standard while
 retaining the existing two medium workers and paused sustained-goal lifecycle.
@@ -29,7 +31,7 @@ Final fresh combined-build evidence is recorded below.
 
 ## Concrete source improvements
 
-Before, [006580c0.cpp](../src/recovered/006580c0.cpp) repeated per-address Object/
+Before, [006580c0.cpp](../src/recovered/persistence/SavePersistableCollection_006580c0.cpp) repeated per-address Object/
 Collection structs and callback typedefs, with anonymous literal/import symbols
 and compact statements. Now it includes
 [com_collection.hpp](../src/shared/com_collection.hpp), describes serialization,

@@ -140,10 +140,15 @@ Preserve original widths, alias-sensitive accesses, call/write order and quirks.
 Exact matching and semantic understanding are separate reported achievements.
 Formatting/naming/reorganization earns no recovered-byte credit.
 
-Assign descriptive, evidence-backed function and symbol names as soon as the
+Assign descriptive, evidence-backed actual filenames, function and symbol names as soon as the
 operation is understood, even when the concrete original class or developer name
 is unknown. Retain stable address provenance and an address suffix where useful.
-Original symbol-name discovery is not required. Honest temporary names remain
+Understood operation filenames include the stable address suffix and live in
+conservative purpose/family directories. The canonical manifest supplies actual
+paths; tools must not reconstruct them from addresses. The index supplements the
+source tree rather than substituting for descriptive filenames. Unknown/discovery
+files may remain address-only. Original symbol-name discovery is not required.
+Honest temporary names remain
 valid for operations still unknown; they are not a reason to leave understood
 operations anonymous indefinitely. Record understanding without blocking an
 independently sound exact match on perfect names or a complete architecture audit.

@@ -142,8 +142,36 @@ python3 -B tools/original_target/generate_com_collection.py \
 
 Canonical manual comments/names remain authoritative; these commands do not install
 or compile candidates. The purpose index and family map link current operation
-names/address paths to the canonical manifest. The catch-up used focused strict
+names and descriptive actual paths to the canonical manifest. The catch-up used focused strict
 comparison of only the changed823 sources/four recorded-option groups, followed by
 one fresh full canonical build. No candidate-search matrices or native tests are
 needed merely to rename/format already-accepted source. Scope new checks to actual
 changes and retain independent review; the catch-up is not a recurring ceremony.
+
+## Descriptive canonical paths
+
+Understood operations use descriptive filenames with address suffixes under
+conservative purpose/family directories. Unknown/discovery sources may remain
+address-only. The canonical manifest is the authoritative path mapping; no build
+or family generator derives a canonical path from an address. The index
+supplements the actual source tree. Safe nested paths retain containment,
+normalization, duplicate/hash/completeness and include-closure checks. The shared
+stdlib path resolver is also pinned among build dependencies.
+
+The [bounded filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) moves exactly
+823 existing sources without changing bytes, compiler populations/options/order
+or bindings. All three family generators render new candidates at catalog paths,
+preserving manual canonical edits. Frozen historical manifests/receipts remain
+unchanged; [the move ledger](../manifests/accepted_source_path_moves_20261020.json)
+records old/new paths and unchanged hashes separately.
+
+```sh
+RA2_PYTHON=private/matching-pilot/20261020T123117Z/env/bin/python ./test.command
+RA2_PYTHON=private/matching-pilot/20261020T123117Z/env/bin/python ./build.command --output build/named-paths-fresh
+```
+
+The fresh-build destination must be new. The completed proof is recorded in
+the correction note: all6,780sources/40groups,281.267s, complete target SHA256
+exact. Receipt `build/named-paths-fresh/build-receipt.json`, SHA256
+`a00888781d3bf29d62f2b58936a3d8f79219097f0dfeecd03eed231b710723c8`.
+Historical proof directories are not overwritten.

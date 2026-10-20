@@ -96,8 +96,11 @@ completion claim; it need not block independent exact batches.
    repeating the investigation in a separate semantic cleanup phase.
 3. Generate ordinary C/C++ with reusable signatures/types/expression/control-flow
    transformations. Ghidra C and instruction analysis are inputs; successful export
-   is not acceptance. Name understood functions/symbols descriptively now, retaining
-   address provenance; unknown original class/developer names do not block naming
+   is not acceptance. Name actual files and understood functions/symbols descriptively now, retaining
+   address suffixes in conservative purpose/family directories. Use canonical
+   manifest paths rather than reconstructing filenames from addresses; the index
+   supplements the actual source tree. Unknown/discovery files may remain
+   address-only. Unknown original class/developer names do not block naming
    the operation. Temporary placeholders remain for genuinely unknown semantics.
    Do not block an independently sound exact match on perfect names or a complete
    architecture audit. Bound speculation/manual hard cases while broad work proceeds.
@@ -164,10 +167,10 @@ are demonstrated in a final auditable acceptance record:
    instruction arrays, lifted runtime or opaque "library" bucket hides remaining work.
    Organize recovered algorithms, declarations and control flow for inspection and
    maintenance. The final source must be navigable, with descriptive function/
-   symbol names wherever operations are understood, supported parameter/local names,
+   symbol names and actual filenames wherever operations are understood, supported parameter/local names,
    observed layouts/interfaces, purpose-based grouping and documented subsystem
    relationships, entry points, key data and interactions. Preserve address mappings
-   and bounded explicit uncertainties; address-named files can remain, but a pile
+   and bounded explicit uncertainties; unknown/discovery address-named files can remain, but a pile
    of anonymous exact matches alone does not meet this endpoint. Unknown original
    developer/class names and perfect knowledge of every field are not gates.
    Unresolved behavior, coverage, references or ABI cannot be exempted as naming
@@ -224,8 +227,10 @@ concrete game class or original developer symbol. For example, the operation at
 `SavePersistableCollection_00658940` while its concrete game collection remains
 unknown. The bounded accepted-source catch-up now installs that descriptive name;
 see the [source index](RECOVERED_SOURCE_INDEX.md) and
-[catch-up evidence](ACCEPTED_SOURCE_CATCHUP_20261020.md). Keep stable address mappings
-and suffixes where useful.
+[catch-up evidence](ACCEPTED_SOURCE_CATCHUP_20261020.md). The later
+[filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) places supported operation
+names in actual filenames and conservative purpose directories. Keep stable
+address mappings and suffixes; resolve paths from the canonical catalog.
 Unknown operations may retain honest placeholders; perfect names and a complete
 architecture audit are not prerequisites for an independently sound exact match.
 

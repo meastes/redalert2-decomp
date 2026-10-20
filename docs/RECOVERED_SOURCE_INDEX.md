@@ -2,17 +2,18 @@
 
 This index navigates understood operations without assigning unverified concrete
 game classes. The bounded catch-up changes **823 already-accepted sources**;
-matching coverage is unchanged. Address filenames remain stable. Descriptive
-function/symbol names, this index and the [family map](../manifests/source_families.json)
-provide purpose-based navigation. The [canonical manifest](../manifests/original_target.json)
+matching coverage is unchanged. All 823 now have descriptive actual filenames
+with stable address suffixes under `address_offsets/`, `word_sequences/` and
+`persistence/`. This index and the [family map](../manifests/source_families.json)
+supplement the purpose directories in the actual source tree. The [canonical manifest](../manifests/original_target.json)
 is authoritative for every entry's source, symbol, population/options and hashes.
 
 | Supported purpose | Sources | Representative named entry and source | Existing evidence |
 | --- | ---: | --- | --- |
-| Guarded scaled unsigned address difference | 331 | `GetGuardedScaledOffset_0040b210`, VA `0x0040b210`, [0040b210.cpp](../src/recovered/0040b210.cpp) | [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md) |
-| Compare counted word sequences | 154 | `EqualWordSequences_0040b610`, VA `0x0040b610`, [0040b610.cpp](../src/recovered/0040b610.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
-| Find first matching word index | 304 | `FindFirstWordIndexGuarded_0040b730`, VA `0x0040b730`, [0040b730.cpp](../src/recovered/0040b730.cpp); ordinary `FindFirstWordIndex_0040b840`, [0040b840.cpp](../src/recovered/0040b840.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
-| Save persistable collections through COM | 34 | `SavePersistableCollection_00658940`, VA `0x00658940`, [00658940.cpp](../src/recovered/00658940.cpp) | [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md) |
+| Guarded scaled unsigned address difference | 331 | `GetGuardedScaledOffset_0040b210`, VA `0x0040b210`, [GetGuardedScaledOffset_0040b210.cpp](../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp) | [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md) |
+| Compare counted word sequences | 154 | `EqualWordSequences_0040b610`, VA `0x0040b610`, [EqualWordSequences_0040b610.cpp](../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
+| Find first matching word index | 304 | `FindFirstWordIndexGuarded_0040b730`, VA `0x0040b730`, [FindFirstWordIndexGuarded_0040b730.cpp](../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp); ordinary `FindFirstWordIndex_0040b840`, [FindFirstWordIndex_0040b840.cpp](../src/recovered/word_sequences/FindFirstWordIndex_0040b840.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
+| Save persistable collections through COM | 34 | `SavePersistableCollection_00658940`, VA `0x00658940`, [SavePersistableCollection_00658940.cpp](../src/recovered/persistence/SavePersistableCollection_00658940.cpp) | [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md) |
 
 Each family map lists all member addresses; the canonical manifest supplies all
 current descriptive names, decorated symbols and source paths. To list a family:
@@ -87,6 +88,7 @@ broader game relationships are deferred rather than given speculative names.
 Cleanup field-role ambiguity and guarded global-copy aliases do not become new
 research assignments in this pass. Existing failures/refusals remain excluded.
 
-The [catch-up record](ACCEPTED_SOURCE_CATCHUP_20261020.md) reports actual changes,
+The [filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) records byte-identical
+moves and current build verification. The [catch-up record](ACCEPTED_SOURCE_CATCHUP_20261020.md) reports prior source changes,
 regeneration/compile checks and limits. This is a finite navigation/source-quality
 improvement, not a claim that the remaining program or game architecture is understood.
