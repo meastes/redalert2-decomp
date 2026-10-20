@@ -27,6 +27,11 @@ struct InfantryWalkState {
     const void* target494=nullptr;
     const void* effect25c=nullptr;
     const void* team4c4=nullptr; // Supplied association; nonnull Team predicate remains unjoined.
+    // Supplied full-health/recruitability/radio startup on this actual owner.
+    // Team admission borrows them; original Infantry construction remains open.
+    std::int32_t health6c=0,radioCountD0=0;
+    std::array<const void*,8> radioLinksCC{};
+    std::uint8_t recruitable379=1,recruitable37a=1;
     std::uint32_t references=3;
     std::uint8_t redraw75=0,special370=0,eligible5a0=1;
     std::uint8_t onMap7d=1,flag76=0,flag7a=0,field5a1=0,field57a=0,transition57b=0;

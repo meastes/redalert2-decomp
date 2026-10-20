@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_ADMISSION_1006.md`. Complete6B8DC0 now runs through an
+  explicit read-only seam on actual GI/House/Team fields.330 original roots
+  retain raw-byte gates, independent mission queries, signed priority/counts,
+  live Type/TaskForce and ordered output stores. Parent child queries and actual
+  startup/mission/Type adapters remain supplied. Four Other2 GIs pass and the
+  player GI refuses in native binding checks; no members/spawns/script/transfer
+  or live SDL objectives. Next recover AddMember6B8CC0 and verify actual recruiting
+  caller6B91C0 before scheduling. Do not claim candidate choice from admission.
+  No workers/runtime-read expansion.
+
 - Read `docs/MISSION_CONSTRUCTION_1006.md`. Team Tag/Trigger/Script children
   now construct on actual shared owners through complete6B3870/6ED220/668730.
   291 original sequences retain actual base/reset, raw permission gates, live

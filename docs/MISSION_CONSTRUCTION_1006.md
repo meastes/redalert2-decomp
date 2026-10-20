@@ -1,5 +1,10 @@
 # Team Tag, Trigger and Script construction
 
+Successor: [TEAM_ADMISSION_1006.md](TEAM_ADMISSION_1006.md) now recovers the
+admission child on actual owners through an explicit read-only seam. AddMember,
+recruitment selection and execution remain unjoined. This note's original child
+expectations keep their constructor-only scope.
+
 The first-objective Team now constructs its actual map-associated Tag, Trigger
 and Script on the existing mission owner. This closes child construction in the
 [first-transition blocker list](FIRST_DAY1_TRANSITION.md). It does not recruit

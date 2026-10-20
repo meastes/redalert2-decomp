@@ -9,6 +9,7 @@
 #include "sim/MissionCreateTeamAction.hpp"
 #include "sim/TeamCreation.hpp"
 #include "sim/TeamConstruction.hpp"
+#include "sim/TeamAdmission.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
@@ -1088,6 +1089,38 @@ bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor,int discov
 }
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
 void BootCampMissionWorld::drainDeferred(){drainMissionDeferredCleanup(*impl_->cleanup);}
+bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const void* e1Type,
+        std::int32_t& slot,const TeamAdmissionServices& services)const{
+    auto& w=*impl_;
+    if(!w.teamConstructed||!e1Type)throw std::invalid_argument("Objective Team admission requires constructed actual Team/Type");
+    if(w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
+        throw std::invalid_argument("Unsupported actual objective Team association");
+    const auto taskId=w.source.get("0B197B7C","TaskForce");
+    std::vector<TeamAdmissionEntry> entries;
+    for(int index=0;index<6;++index){
+        const auto entry=w.source.get(taskId,std::to_string(index));if(entry.empty())break;
+        const auto comma=entry.find(',');
+        if(comma==std::string::npos||lower(entry.substr(comma+1))!="e1")
+            throw std::invalid_argument("Unsupported first Team TaskForce type association");
+        entries.push_back({integer(entry.substr(0,comma)),e1Type});
+    }
+    if(!w.source.get(taskId,"6").empty())throw std::invalid_argument("Team TaskForce outside six actual count fields");
+    const std::int32_t count=std::int32_t(entries.size()),priority=w.source.integer("0B197B7C","Priority",-1);
+    const std::uint8_t typeA9=0; // Supplied startup; not a recovered Type/INI initializer.
+    TeamAdmissionTaskForce task{count,entries};auto* taskPointer=&task;
+    TeamAdmissionType type{typeA9,priority,taskPointer};
+    TeamAdmissionTeam team{&w.createdTeam,[&]()->auto&{
+            if(w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Foreign live objective Team Type");return type;},
+        w.createdTeam.script28,[&]()->const void*{
+            if(!w.createdTeam.house2C)throw std::invalid_argument("Unbound live Team House");return w.createdTeam.house2C->identity;},w.createdTeam.values84};
+    auto bound=services;
+    if(!bound.script668870)bound.script668870=[&](const void* script){
+        if(script!=&w.teamScript||!w.teamScriptConstructed||w.teamScript.cursor2C!=-1)
+            throw std::invalid_argument("Objective Team Script cursor lookup unjoined");
+        return -1; // Inspected668870 cursor-1 branch; interpretation/advance unjoined.
+    };
+    return canAdmitTeamFoot(team,foot,slot,bound);
+}
 BootCampMissionWorld::State BootCampMissionWorld::state()const{
     State out;out.tagInstances=impl_->tag.instances;out.deferred=impl_->deferredCount;out.triggerDestroyed=impl_->trigger->destroyed;
     out.tagFreed=impl_->tagFreed;out.triggerFreed=impl_->triggerFreed;

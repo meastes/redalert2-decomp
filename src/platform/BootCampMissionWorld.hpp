@@ -22,6 +22,7 @@
 #include <string>
 
 namespace ra2 {
+struct TeamAdmissionFoot;struct TeamAdmissionServices;
 class AssetStore;
 class OwnedMessagePresentation;
 struct BuildingFrameRegistry;
@@ -48,6 +49,9 @@ public:
         std::uint8_t flags14=1,alternate79=0,eligible5a0=0,typeMapFlag205=0;
         bool operator==(const StructureResidentState&)const=default;
     };
+    // Explicit read-only admission against the constructed objective Team.
+    // Type/TaskForce association and child services retain their supplied scope.
+    bool canAdmitObjectiveFoot(TeamAdmissionFoot,const void* e1Type,std::int32_t& slot,const TeamAdmissionServices&)const;
     StructureResident structureResident(int actorKey);
     const StructureResidentState& structureResidentState(int actorKey)const;
     struct StructureSightState {

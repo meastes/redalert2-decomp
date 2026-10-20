@@ -116,6 +116,8 @@ public:
     std::unique_ptr<BootCampWalkWorld> clone() const;
     const std::map<int,InfantryWalkState>& actors()const{return actors_;}
     const InfantryWalkState& actor(int id)const{return actors_.at(id);}
+    // Explicit read-only Team admission seam; never called by step()/SDL.
+    bool canAdmitToObjectiveTeam(int id,std::int32_t& slot)const;
     const MissionActorDefinition& definition(int id)const{return mission_.actors.at(definitions_.at(id));}
     const MutableUnitMap& map()const{return *map_;}
     BootCampMissionWorld& missionWorld(){return *missionWorld_;}

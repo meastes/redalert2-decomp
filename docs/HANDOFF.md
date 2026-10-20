@@ -1,5 +1,37 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: admission of existing GIs — 2026-10-19
+
+Read [TEAM_ADMISSION_1006.md](TEAM_ADMISSION_1006.md). Complete6B8DC0 now checks
+eligibility on borrowed fields, preserving early refusal/output retention, exact
+House/type identities, raw-byte gates, independent mission queries, signed prior
+Team priority and TaskForce count comparison.330 original roots match; radio,
+mission/permission, Script and virtual queries remain supplied child services.
+The explicit read-only native seam uses actual GI/House/createdTeam fields/counts.
+Four Other2 GIs pass slot0; the player GI refuses without output mutation under
+supplied startup/mission/Type adapters. Source state and cloned identities persist.
+This does not recruit, spawn, transfer or execute a script; live SDL objectives
+remain off. Next recover AddMember6B8CC0 and its actual candidate-selection caller
+6B91C0 before scheduling recruitment. Preserve the short first-transition blockers.
+
+231 native/230 sanitizer CTests,12 focused Python guards, both actual owners and
+SDL256ticks pass. Each current build reuses330 admission+291 children+386 Team
+answers, plus10 E1 Walk sequences/995 original roots:1,017 hits/zero misses. Native
+always runs current code. The movement replay covers the changed actor record;
+SDL retains right-frame6/left-frame2 and objectives disabled. These are local
+checks, not independent acceptance, original startup or completed recruitment.
+
+Final original generation.095s; normal build41.932s; sanitizer configure19.014s
+and build33.843s; actual owners8.607/83.124s; suites7.351/23.061s; Python.235s;
+SDL5.736s. Concurrent costs are nonadditive; earlier focused/integration builds,
+manual inspection/repair and total wall time unavailable. All three original
+origins retain their separate scopes. Full logs/commands/audits:
+`private/team-admission-20261019/`; receipt:`private/team-admission-receipt-a1.json`.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Only Apple Silicon macOS tested; base RA2 and YR remain
+incomplete and goal active. No workers/runtime-read expansion or new Windows,
+transfer/download/system/Xcode/DRM actions.
+
 ## First Day 1 transition: actual Team children — 2026-10-19
 
 Read [MISSION_CONSTRUCTION_1006.md](MISSION_CONSTRUCTION_1006.md). The actual

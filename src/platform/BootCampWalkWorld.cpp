@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
+#include "sim/TeamAdmission.hpp"
+#include "sim/BuildingDiscovery.hpp"
 #include "sim/HouseActorThreatCells.hpp"
 #include "assets/MapCoordinateCell.hpp"
 #include "platform/BootCampWalkWorld.hpp"
@@ -102,6 +104,8 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
         const auto m=lower(d.mission);if(m!="guard"&&m!="return")throw std::invalid_argument("Unsupported GI initial mission");
         a.object.mission.mission98=m=="guard"?5:12;definitions_[id]=i;sight_.emplace(id,SightState{});
         positions_.emplace(id,PositionState{});
+        a.health6c=rules.integer("E1","Strength",-1); // Supplied full-health map256 association.
+        if(a.health6c<=0)throw std::invalid_argument("Missing GI full-health association");
         a.flag32d=1; // Supplied startup byte shared by sight, position and admission.
     }
     for(const auto& s:assets.scenery)blocked_.emplace(s.x,s.y);
@@ -309,6 +313,27 @@ bool BootCampWalkWorld::move(int id,int x,int y,std::string& status){
     walking_->order(id,&targetOwner);status="Walking using original Infantry/Walk algorithms; direct route and presentation remain supplied.";return true;
 }
 bool BootCampWalkWorld::stop(int id,std::string& status){if(!player(id))return false;walking_->order(id,nullptr);status="Stop issued; the committed head finishes.";return true;}
+bool BootCampWalkWorld::canAdmitToObjectiveTeam(int id,std::int32_t& slot)const{
+    const auto& a=actors_.at(id);
+    if(a.object.kind!=15)throw std::invalid_argument("Objective admission requires actual E1 Infantry");
+    const std::uint8_t noAircraft=0;const std::uint32_t noTarget=0;
+    TeamAdmissionFoot foot{&a,a.team4c4,a.onMap7d,a.health6c,a.flag76,
+        [&]()->const void*{return &missionWorld_->house(a.object.mission.owner);},
+        a.recruitable379,a.recruitable37a,noAircraft,noTarget};
+    TeamAdmissionServices services{globals_.loading};
+    services.radio636F10=[&]{return std::uint32_t(buildingHasRadioPointerLinks(a.radioCountD0,a.radioLinksCC));};
+    services.kind2C=[&]{return std::uint32_t(a.object.kind);};
+    services.mission16C=[&]{return unitDiscoveryMission(a.object.mission);};
+    services.mission594DB0=[](std::int32_t mission)->std::uint32_t{
+        if(mission==5||mission==12)return 1; // Supplied Guard/Return permission adapter.
+        throw std::invalid_argument("Unjoined Team admission MissionControl permission");
+    };
+    services.type84=[&]()->const void*{return &type_;};
+    services.teamPriorityB4=[](const void*)->std::int32_t{
+        throw std::invalid_argument("Existing GI Team priority requires an actual bound owner");
+    };
+    return missionWorld_->canAdmitObjectiveFoot(foot,&type_,slot,services);
+}
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
 BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreview(int id){
     return composeUpdatePositionPreviewSequence(id,1).front();
