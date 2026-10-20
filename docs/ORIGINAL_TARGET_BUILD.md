@@ -72,8 +72,8 @@ tails, then retains original headers/file padding/overlay. Every packaged byte
 must match the supplied target. Raw linker equality is reported separately.
 Outputs and command/cost/dependency receipts remain in ignored root `build/`.
 Failures preserve their actual outputs/logs and require a new build destination.
-TMP/TEMP assignments use quoted CMD syntax; the following source-quality
-checkpoint also validates that repair with the shared-header build changes.
+TMP/TEMP assignments use quoted CMD syntax; A11 validated that repair with
+the shared-header build changes.
 No original game launch, full decompilation, native-port or playability claim.
 
 [Migration evidence](ORIGINAL_TARGET_MIGRATION_20261020.md) records the fresh
@@ -96,7 +96,7 @@ Canonical manual edits remain authoritative until explicit reviewed promotion.
 A generation test must demonstrate that current canonical comments/names/types
 survive regeneration. This is part of normal batch acceptance, not a new pilot.
 
-Concrete candidate commands for the first readability checkpoint:
+Candidate commands for the existing A11 families (completed first application):
 
 ```sh
 python3 -B tools/original_target/generate_com_collection.py \
@@ -115,3 +115,12 @@ The word-storage evidence map binds the plan's `functions`, `gaps`, `facts` and
 independent-approval status/counts/held entry must match. The plan/template carry
 no original-byte payload or machine-specific paths. These commands do not compile
 or promote candidates. A11 records the actual regeneration/manual-edit proofs.
+
+Keep semantic improvements in canonical tracked source, templates/shared declarations
+and existing symbol mappings. Capture names, interfaces and relationships during
+recovery; generation cannot erase manual work. Descriptive function/symbol renames
+and purpose-based reorganization require normal affected compiler/reference checks
+and preservation of compiler populations/options and original address bindings.
+These are ongoing procedures, not an instruction to rename or rebuild the A11
+example on every checkpoint. The final source-organization outcome is defined in
+[the process](ORIGINAL_TARGET_PROCESS.md); portable API design is deferred.

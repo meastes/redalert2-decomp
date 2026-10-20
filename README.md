@@ -49,3 +49,10 @@ migration grants no rights to proprietary material and publishes nothing.
 documented COM layout and adds17 readable initializers. Candidate regeneration
 preserves manual canonical edits. Semantic understanding and source-organization
 debt remain separate from exact output.
+
+Capture semantic understanding during recovery: name supported operations without
+waiting for original class/developer names, preserve address provenance, and connect
+families through observed calls, data and shared layouts. The completed source must
+be navigable with documented subsystem relationships and explicit uncertainties;
+exact byte coverage and formatting alone do not establish that endpoint. See the
+[ongoing process and completion criteria](docs/ORIGINAL_TARGET_PROCESS.md).

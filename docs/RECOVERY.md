@@ -25,8 +25,12 @@ and their deltas; do not merge one pass's bodies with another's gaps.
   original ranges, reference bindings and comparison logic. Investigate module/
   compiler/option variants; one VC6 configuration is not presumed universal.
 - Preserve widths/wrapping, signed arithmetic, FP state/stores, original layouts,
-  identities and ordered queries/writes/calls. Temporary names are acceptable;
-  uncertainty in inferred signatures/types remains visible.
+  identities and ordered queries/writes/calls. Capture supported purpose, function/
+  symbol/parameter/local names and observed layouts/interfaces while original
+  instructions, callers, callees and data are in view. Descriptively name understood
+  operations without waiting for original class/developer names; retain address
+  provenance and honest placeholders for remaining unknowns. Formatting is not
+  semantic recovery; uncertainty in inferred signatures/types stays visible.
 - Resolve only explicitly inspected supported references. Unknown relocations,
   constants, allocatable sections or extents refuse automatic acceptance. Compare
   every byte of the complete bounded COFF extent and independently frozen padding.
@@ -68,3 +72,13 @@ byte-free manifest is authoritative for fresh builds. Proprietary inputs,
 extracted data, disassembly, original-byte scaffolding, failed experiments, bulky
 evidence and all binaries remain private. Frozen historical source/receipts are
 unchanged; relocation mappings and hashes are recorded separately.
+
+Semantic/source-organization reports stay separate from body/padding/scaffold
+accounting. Retain concise purpose, entry-point, data, caller/callee and interaction
+explanations in existing subsystem/batch notes and manifests/symbol maps as evidence
+connects families. Bound speculative investigation; names or a complete architecture
+audit must not block an independently sound exact region. Final delivery must still
+meet the navigable, meaningfully named source criteria in
+[the process](ORIGINAL_TARGET_PROCESS.md): unresolved behavior/coverage is not merely
+a naming uncertainty, while unknown original names or every field's game role are
+not themselves completion gates.
