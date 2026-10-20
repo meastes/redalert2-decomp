@@ -200,7 +200,14 @@ struct BootCampWalkWorldInspection {
         const int old=a.object.mission.owner,next=survivor->missionWorld_->currentHouse(),index=survivor->type_.accountingIndex;
         auto& accounting=survivor->missionWorld_->house(old).infantryAccounting;
         const auto registered=accounting.registered5480.at(index),active=accounting.active5440.at(index),total=accounting.count234;
-        const auto nextRegistered=survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index);
+        auto& nextHouse=survivor->missionWorld_->house(next);auto& nextCounts=nextHouse.infantryAccounting;
+        const auto nextRegistered=nextCounts.registered5480.at(index),nextActive=nextCounts.active5440.at(index),nextTotal=nextCounts.count234,nextHistory=nextCounts.historyA70.at(index);
+        const auto oldIndex=survivor->missionWorld_->house(old).indexAlliance.countryIndex;
+        const auto nextCountry=survivor->missionWorld_->countryType(next).countryB8;
+        if(nextCountry==next||survivor->missionWorld_->house(next).countryType34==source.missionWorld_->house(next).countryType34)
+            throw std::runtime_error("Country Type registration/clone identity confused with House index");
+        nextHouse.transferValue5418=0xfffffff0u;nextHouse.transfersFrom5310.at(oldIndex)=0xffffffffu;
+        survivor->missionWorld_->house(old).lastCountry53B8=-7;
         const auto originalTeamRequests=survivor->missionWorld_->state().createTeamRequests;
         RadarStorage radar({11,3,0,3,5,2});radar.supplyNotificationMode(2,1);
         const auto oldStat=survivor->missionWorld_->house(old).notification5360,sourceStat=source.missionWorld_->house(old).notification5360;
@@ -210,8 +217,8 @@ struct BootCampWalkWorldInspection {
             throw std::runtime_error("Actual E1 cost startup differs");
         // Diagnostic mutation on the same persistent owner, not a replacement
         // callback: exercise float32 product/truncation and current-House reads.
-        survivor->missionWorld_->house(old).countryCostInfantry114=.33333334f;
-        survivor->missionWorld_->house(next).countryCostInfantry114=2.f;
+        survivor->missionWorld_->countryType(old).costInfantry114=.33333334f;
+        survivor->missionWorld_->countryType(next).costInfantry114=2.f;
         if(survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(old))!=66u||
            survivor->infantryCost(&survivor->type_,&survivor->missionWorld_->house(next))!=400u)
             throw std::runtime_error("Cost did not borrow distinct actual House fields");
@@ -219,21 +226,41 @@ struct BootCampWalkWorldInspection {
         if(survivor->attemptHouseTransferOwned(gi,old,radar.notificationView())||snapshot(*survivor)!=before)throw std::runtime_error("Same-House transfer must do nothing");
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer post-cost House effects remain unjoined";}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){refused=std::string(e.what())=="House transfer reference cleanup6D7C80 remains unjoined";}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
-           accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active||accounting.count234!=total||
-           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||
+           accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
+           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||a.ground.marked74||
+           nextCounts.active5440.at(index)!=nextActive+1u||nextCounts.count234!=nextTotal+1u||nextCounts.historyA70.at(index)!=nextHistory+1u||
+           nextHouse.transferValue5418!=50u||nextHouse.transfersFrom5310.at(oldIndex)!=0||survivor->missionWorld_->house(old).lastCountry53B8!=nextCountry||
            survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
             throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope");
+        const auto absent=[&](BootCampWalkWorld& w){
+            auto& world=w.walking_->membership().world();
+            for(const auto& cell:w.cells_)for(int head:{cell.head,cell.alternateHead}){
+                std::size_t visits=0;
+                for(int p=head;p!=-1;p=world.actors.at(p).next){
+                    if(p==gi||++visits>world.actors.size())return false;
+                }
+            }return true;
+        };
+        if(!absent(*survivor))throw std::runtime_error("Transfer Mark0 left GI in actual Cell lists");
         auto later=survivor->clone();survivor.reset();
-        if(later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
+        if(later->actors_.at(gi).ground.marked74||!absent(*later))throw std::runtime_error("Partial transfer Mark lost removal after clone/source destruction");
+        if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
+        auto* ownedCountry=later->missionWorld_->house(old).countryType34;
+        later->missionWorld_->house(old).countryType34=source.missionWorld_->house(old).countryType34;
+        bool countryRefused=false,costRefused=false;
+        try{later->clone();}catch(const std::invalid_argument&){countryRefused=true;}
+        try{later->infantryCost(&later->type_,&later->missionWorld_->house(old));}catch(const std::invalid_argument&){costRefused=true;}
+        later->missionWorld_->house(old).countryType34=ownedCountry;
+        if(!countryRefused||!costRefused)throw std::runtime_error("Foreign country Type must refuse cloning/cost");
         later->actors_.at(gi).controller408=&source;bool controllerRefused=false;
         try{later->clone();}catch(const std::invalid_argument&){controllerRefused=true;}
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
-        if(source.missionWorld_->house(old).countryCostInfantry114!=1.f||source.missionWorld_->house(next).countryCostInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
+        if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/Tag/House stat/shared radar -> recovered Type cost -> post-cost House refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/Mark0 removal -> reference-cleanup refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
@@ -280,7 +307,8 @@ struct BootCampWalkWorldInspection {
         for(const auto& c:visibility.cells_)visibilityCell(c);visibilityCell(visibility.fallback_);
         for(const auto& [id,h]:w.missionWorld_->houses()){
             value(id);value(&h);value(h.human134);value(h.control135);value(h.discovered13c);value(h.field13d);value(h.field5668);value(h.field5669);
-            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);value(h.notification5360);value(h.countryCostInfantry114);
+            value(h.buildingType1b4);value(h.building18d);value(h.building144);value(h.indexAlliance);value(h.radarColor55e9);value(h.radarScheme15f40);value(h.notification5360);value(h.countryType34);value(h.transferValue5418);value(h.transfersFrom5310);value(h.lastCountry53B8);
+            if(h.countryType34){const auto& type=w.missionWorld_->countryType(id);value(type.indexB4);value(type.countryB8);value(type.costInfantry114);result.append(type.name);result.push_back('\0');}
             const auto& c=h.infantryAccounting;value(c.count234);value(c.activeCapacity);value(c.registeredCapacity);value(c.historyCount1270);value(c.historyA70);
             value(c.active5440.data());value(c.active5440.size());value(c.active5440.capacity());for(auto v:c.active5440)value(v);
             value(c.registered5480.data());value(c.registered5480.size());value(c.registered5480.capacity());for(auto v:c.registered5480)value(v);

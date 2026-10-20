@@ -1,5 +1,14 @@
 # Recovery evidence — base RA2
 
+[Country identities and transfer ledger](HOUSE_COUNTRY_LEDGER_1006.md) now
+verify592 original constructor calls for the registration suffix only. Persistent
+mission-owned country Types assign B8 independently of House30 and share cost114.
+Actual discarded GI transfers now compose5418/active accounting/5310/53B8 and
+reuse actual Mark0 removal then refuse6D7C80, before owner/threat/sight changes. List/
+country/ledger startup remains supplied; the full native constructor/INI merge
+is not recovered. No Team20/live arrival/SDL/objective scheduling or runtime reads.
+
+
 [Infantry Type cost](TECHNO_TYPE_COST_1006.md) now reconstructs complete6DAD30/
 4F5960 with actual E1 base/kind/FTOL and950 original sequences. Notification and
 transfer queries borrow the existing GI Type/mission House owners; original

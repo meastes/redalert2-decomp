@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/HOUSE_COUNTRY_LEDGER_1006.md`.592 complete original constructor calls
+verify only4F9298..4F9345 registration, not its native prefix/INI/startup. Mission
+owns one country Type registry; House34, cost114 and ledgerB8 share actual Types.
+Keep TypeB8 distinct from House30. Actual discarded transfers now compose5418,
+active accounting,5310/53B8 and actual Mark0 removal, then refuse6D7C80 before
+owner/threat/sight.
+Startup/list ordering remains supplied. Next recover/bind reference
+cleanup/second Mark/tail and Script20 lookup before scheduling. No workers/runtime reads.
+
+
 Read `docs/TECHNO_TYPE_COST_1006.md`. Complete6DAD30/4F5960 now has950 original
 sequences with actual E1 kind/base/FTOL. Both notification and transfer cost calls
 borrow actual Type/House fields; float32 store, late base query and signed64 low

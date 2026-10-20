@@ -1,5 +1,78 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: country identity, ledger and first Mark — 2026-10-19
+
+Read [HOUSE_COUNTRY_LEDGER_1006.md](HOUSE_COUNTRY_LEDGER_1006.md). Actual
+GI transfers now reach reference cleanup6D7C80 after notification, recovered
+cost, destination5418, original active removal/addition/history,5310, old53B8
+and the existing Foot Mark0 on the actual shared Cells. The GI's marked74 is
+zero and it is absent from primary/elevated Cell lists. The clone diagnostic
+still refuses before reference cleanup/second Mark/threat/owner/sight effects.
+No successful transfer, seventh Team tick, live Team/arrival/sight/SDL/objective
+scheduling or playable first transition is claimed.
+
+Mission-owned country Types now provide one shared House34 identity for cost114
+and ledgerB8. The recovered constructor registration suffix assigns B8/B4 from
+independent registry scans; House30 is distinct (supplied scene Player Type13
+versus House0).592 complete original4F90F0 calls execute actual empty-list and
+null-identity children, but **native comparison/recovery covers only the
+4F9298..4F9345 registration suffix**, not constructor prefix, AbstractType base,
+INI merge/inheritance or startup. Base410580 and list/startup inputs are supplied.
+The host startup policy is numeric Rules names then new numeric map names;
+capacity64, country114=1 and initial ledger values remain supplied. Original
+constructor invocation alone does not prove that policy or native initialization.
+
+Warm/source-destruction clones now copy/rebind all country owners/registry slots
+and retain partial accounting, ledger and Mark removal. The actual-owner checks
+run before recruitment and after the real sixth Team tick. They verify wrapping
+5418/5310, old-cost66 versus destination-cost400, source/new-House isolation,
+correct old House30/new TypeB8 use, active/history mutations, unchanged owner/
+threat/new registration, and foreign country/controller refusal. No partly
+completed clone is adopted by the app. Type34 cost moved out of the old per-House
+scalar; both consumers now use the same persistent Type.
+
+All final checks pass:242 normal/241 sanitizer CTests,57 Python guards, both
+current actual-owner checks and256-tick desktop SDL. Each current build replays
+25,037 original sequences with zero misses:592 registration + prior6,888
+cost/notification/transfer/accounting/Team/resident/E1 +285 Infantry membership
++17,272 redraw. Native always runs; earlier66 permission origin retains its
+prior mismatch/exclusion. Foot Mark4C2E60 was already recovered: the transfer
+reuses PreparedInfantryWalk::mark, not a new implementation. Its original parent/
+child evidence remains separate from actual native owner integration; no joined
+original complete-transfer or whole-game/frame/independent acceptance claim.
+
+Original generation.487s; registration replay1.245/.476s; final Infantry replay
+4.066/5.947s; redraw.687/.724s; final owners31.839/98.689s; final CTests3.195/
+6.793s; Python1.782s; final SDL10.886s. Earlier ledger-only owners34.332/98.210s,
+CTests10.441/8.124s and SDL10.205s retain their earlier scope. Native follow-up
+build22.120s; sanitizer configure10.828/build47.205/follow-up14.478s; subsequent
+Mark builds25.538/29.581s. Added foreign-pointer/Mark coverage required those
+build/check updates; no unchanged original was regenerated. Other replays
+.304-4.824s. Initial inspection/configure/focused and first broad native build,
+manual edits/review and total wall time were not measured; costs are concurrent
+and nonadditive. No build/comparison/SDL attempt failed. Initial linear xref
+inspection stopped early and was rerun with skipdata before any proof generation.
+
+Next recover complete6D7C80 and entered virtual1E0/370 children on the real Foot/
+Team registries (private window is inspection only), then compose the second
+Mark and remaining threat/registration/sight/wrapper effects. Before owner1B4
+can change, audit/rebind startup Walk House index/human/speed inputs so future
+movement follows the new owner. Actual Script20 lookup/scheduling and initial
+instructions/ordinary objective acceptance still apply; see FIRST_DAY1_TRANSITION.
+Do not rerun a whole inventory or unchanged original matrices merely to finish
+the next internal child.
+
+Exact commands/logs/audits/reports/costs:
+`private/transfer-ledger-20261019/validation-a1/`; original `fresh-a1/`;
+receipt `private/house-country-ledger-receipt-a1.json`. The subsystem note gives
+explicit `--expectations` replay commands. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch a running app.
+Only Apple Silicon macOS tested; sanitizer SDL app not built. Both games remain
+incomplete and goal stays active. No workers, new runtime executable reads,
+Windows actions/transfers, downloads, system/Xcode/DRM changes or tracked
+proprietary material.
+
+
 ## First Day 1 transition: recovered GI Type cost — 2026-10-19
 
 Read [TECHNO_TYPE_COST_1006.md](TECHNO_TYPE_COST_1006.md). Complete6DAD30/4F5960
