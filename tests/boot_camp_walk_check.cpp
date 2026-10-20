@@ -147,7 +147,9 @@ struct BootCampWalkWorldInspection {
     static bool movementAllied(BootCampWalkWorld& w,int house,int actor){return movement_gate_policy::movementGateAllied(house,actor,w.walking_->admission_.gates);}
     static void checkWalkHouseAliases(const BootCampWalkWorld& w){
         for(const auto& [id,b]:w.walking_->actors_){const auto& h=w.missionWorld_->house(b.unit.object.mission.owner);
-            if(&b.houseIndex!=&h.indexAlliance.countryIndex||&b.human134!=&h.human134||&b.human135!=&h.control135)
+            if(&b.houseIndex.get()!=&h.indexAlliance.countryIndex||&b.human134.get()!=&h.human134||&b.human135.get()!=&h.control135||
+               &b.countrySpeed.get()!=&w.houseInputs_.at(b.unit.object.mission.owner).speed||
+               &w.walking_->membership_.actor(id).houseIndex.get()!=&h.indexAlliance.countryIndex)
                 throw std::runtime_error("Walk binding split its actual House fields");
         }
     }
@@ -255,21 +257,24 @@ struct BootCampWalkWorldInspection {
         const auto threatSlot=projectHouseThreatCell({threatCell.position.x,threatCell.position.y});
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;std::string transferBoundary;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer Walk House bindings remain unjoined";}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer sight414 effects remain unjoined";}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
-           a.object.mission.owner!=old||a.accounting324!=1||a.threat400||!a.ground.marked74||
+           a.object.mission.owner!=next||a.object.mission.field372!=1||a.accounting324!=1||a.threat400!=std::uint32_t(survivor->threat598_)||!a.ground.marked74||
            nextCounts.active5440.at(index)!=nextActive+1u||nextCounts.count234!=nextTotal+1u||nextCounts.historyA70.at(index)!=nextHistory+1u||
            nextHouse.transferValue5418!=50u||nextHouse.transfersFrom5310.at(oldIndex)!=0||survivor->missionWorld_->house(old).lastCountry53B8!=nextCountry||
-           survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
+           survivor->missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered+1u||survivor->missionWorld_->state().createTeamRequests!=originalTeamRequests)
             throw std::runtime_error("Actual transfer prefix lost order, boundary, source House or refusal scope: "+transferBoundary+" marked="+std::to_string(a.ground.marked74)+" owner="+std::to_string(a.object.mission.owner));
         for(const auto& [key,h]:survivor->missionWorld_->houses()){
             const auto& grid=survivor->missionWorld_->houseThreat(key).grid;
             for(int slot=0;slot<int(grid.size());++slot){
-                const int expected=slot==threatSlot&&h.indexAlliance.countryIndex!=oldIndex?0:1000;
+                const int expected=slot!=threatSlot?1000:
+                    (h.indexAlliance.countryIndex==oldIndex?1000:0)+(h.indexAlliance.countryIndex==nextHouse.indexAlliance.countryIndex?0:9*survivor->threat598_);
                 if(grid[slot]!=expected)throw std::runtime_error("Transfer did not update actual shared House grid");
             }
         }
+        checkWalkHouseAliases(*survivor);
+        if(!survivor->player(gi)||source.player(gi))throw std::runtime_error("Selection retained definition House instead of current owner");
         const auto occurrences=[&](BootCampWalkWorld& w){
             auto& world=w.walking_->membership().world();int count=0;
             for(const auto& cell:w.cells_)for(int head:{cell.head,cell.alternateHead}){
@@ -327,8 +332,33 @@ struct BootCampWalkWorldInspection {
         if(hasTeam){auto t=teamRefs(*copied);t.target40=&source;foreignRefused=false;try{copied->clone();}catch(const std::invalid_argument&){foreignRefused=true;}if(!foreignRefused)throw std::runtime_error("Foreign Team target must refuse clone");}
         auto later=survivor->clone();survivor.reset();
         if(!later->actors_.at(gi).ground.marked74||occurrences(*later)!=1)throw std::runtime_error("Partial transfer lost Mark3 after clone/source destruction");
-        if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=old)
+        if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=next)
             throw std::runtime_error("Partial transfer clone lost state after source destruction");
+        checkWalkHouseAliases(*later);
+        if(!later->player(gi))throw std::runtime_error("Warm transferred GI lost player association");
+        // The same transferred GI becomes selectable and orders use its new
+        // House. Use a diagnostic committed head for Process: no route/Team
+        // admission or unrecovered sight continuation is bypassed/claimed.
+        auto fast=later->clone(),slow=later->clone();
+        const Coord motionStart=later->actors_.at(gi).ground.position;
+        const auto advance=[&](BootCampWalkWorld& w,float speed){
+            w.houseInputs_.at(old).speed=3.f;w.houseInputs_.at(next).speed=speed;
+            auto& member=w.actors_.at(gi);member.walk.head={motionStart.x+64,motionStart.y,motionStart.z};
+            member.walk.destination=member.walk.head;member.walk.moving34=member.walk.reallyMoving36=1;
+            const auto untouched=w.actors_.at(source.actors_.begin()->first).ground.position;
+            checkWalkHouseAliases(w);w.walking_->process(gi);
+            if(member.ground.position==motionStart)throw std::runtime_error("Transferred GI Process did not move");
+            if(source.actors_.begin()->first!=gi&&w.actors_.at(source.actors_.begin()->first).ground.position!=untouched)
+                throw std::runtime_error("Transferred GI Process moved independent actor");
+            return std::abs(member.ground.position.x-motionStart.x)+std::abs(member.ground.position.y-motionStart.y);
+        };
+        const int fastDistance=advance(*fast,1.f),slowDistance=advance(*slow,.5f);
+        if(slowDistance<=0||slowDistance>=fastDistance||later->actors_.at(gi).ground.position!=motionStart)
+            throw std::runtime_error("Transferred Walk retained startup speed or mutated source");
+        auto& membership=later->walking_->membership();membership.occupy(gi,motionStart);
+        const auto claim=membership.occupation(membership.walkMap().coordinate(motionStart));
+        if(claim.groundHouse54!=later->missionWorld_->house(next).indexAlliance.countryIndex)
+            throw std::runtime_error("Transferred GI occupation retained old House index");
         // A subsequent call after source destruction must traverse clone-owned
         // registry slots and grids, with no synchronization or transient mirror.
         std::int16_t tx=0,ty=0;
@@ -350,7 +380,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat -> Walk House-binding refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio -> sight414 refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;

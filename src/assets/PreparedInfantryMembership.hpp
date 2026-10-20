@@ -5,6 +5,7 @@
 #include "sim/InfantrySubcell.hpp"
 #include "sim/UnitMark.hpp"
 #include "assets/OccupiedCellPassability.hpp"
+#include <functional>
 namespace ra2 {
 // Additional actual Cell fields absent from terrain preparation. One enclosing
 // world owns these records; admission/head/Mark must borrow the same instances.
@@ -21,7 +22,7 @@ struct InfantryMembershipActor {
     const std::uint8_t& eligible;
     const std::uint8_t& typeMapFlag;
     FootMarkView mark;
-    const int& houseIndex;
+    std::reference_wrapper<const int> houseIndex;
     const int& owner;
     const int& imageValue;
 };
@@ -30,6 +31,7 @@ struct InfantryMembershipActor {
 // notification and special-event effects remain supplied. Recalculation can
 // explicitly borrow the same map buffers and current Infantry primary lists.
 class PreparedInfantryMembership {
+    friend class PreparedInfantryWalk;
     MutableUnitMap& map_;
     std::function<void(MapInputPosition)> assignedFallback_;
     PreparedWalkMap walkMap_;
@@ -114,7 +116,7 @@ public:
     }
     // Explicit Walk E8/EC children. Mark/map/Cell membership must not call these:
     // the original Cell parents bypass occupation entirely for Infantry kind15.
-    void occupy(int id,const Coord& p){auto s=subcellServices();occupyInfantrySubcell(p,actors_.at(id).houseIndex,threshold_,s,occupationStore);}
+    void occupy(int id,const Coord& p){auto s=subcellServices();occupyInfantrySubcell(p,actors_.at(id).houseIndex.get(),threshold_,s,occupationStore);}
     void release(const Coord& p){auto s=subcellServices();releaseInfantrySubcell(p,threshold_,s,occupationStore);}
     bool mark(int id,int mode,const UnitMarkStore& store={}){
         const auto& a=actors_.at(id);UnitMarkServices s;
@@ -125,6 +127,7 @@ public:
         return markFoot(a.mark,mode,s,store);
     }
 private:
+    void rebindHouseIndex(int id,const int& index){actors_.at(id).houseIndex=std::cref(index);}
     InfantrySubcellServices subcellServices(){
         InfantrySubcellServices s;s.squareRoot=squareRoot_;
         s.cell=[this](const Coord& p){return occupation(walkMap_.coordinate(p));};

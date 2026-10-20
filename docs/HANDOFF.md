@@ -1,5 +1,87 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: current-House Walk binding — 2026-10-20
+
+Read [INFANTRY_HOUSE_REBIND_1006.md](INFANTRY_HOUSE_REBIND_1006.md).
+Discarded actual-GI transfer now stores the new owner1B4/372, adds new threat,
+registers the GI in the new House and reads actual radio slot0, then refuses at
+Infantry+414. This supersedes the earlier pre-owner Walk-binding refusal. No
+partial clone is adopted; Script20, live Team/arrival/SDL objectives stay off.
+
+Walk House index/countrySpeed/human134/human135 and membership House index now
+use rebindable borrowed references. The original owner-store callback validates
+canonical index/Owner fields before retargeting refs and the single mission Owner.
+No bindWorld reconstruction, actor/map/callback replacement, timer/queue mutation
+or eager Cell occupation rewrite occurs. Admission/Mark already read that live
+Owner. `player()` and actual preview picking follow current ownership; temporary
+palette rendering selects the current House's cached palette rather than the
+sprite's startup palette. Color association/unlit presentation remains supplied,
+and no transferred actor is adopted into ordinary SDL in this checkpoint.
+
+New threat reuses complete6D3E50 and476B20, new registration reuses4ED610 on
+actual Type/House fields.636E10's16-byte root is fingerprinted/reinspected: backing
+slot is read regardless of radio count. Native helper now serves the existing
+transfer fixture and actual GI array; original616 replay retains its nullslot0
+scope. Nonnull slot/bounds have native guards; linked-radio parent remains refused.
+Stock E1 kind15 never enters Building564/rulesBE8; threat598 startup is supplied.
+No new original generation, runtime read or general radio/full transfer claim.
+
+Low-level tests verify refusal before binding mutation for copied/foreign index
+and unknown House; actual route/timer/list/numeric owners stay unchanged. Explicit
+occupation sees the new index (including later index changes), and session0's
+control135 command bypass reads the new House. Actual-owner tests before/after
+sixth-tick recruitment verify old/new grids, Owner/372, registered5480, real Tag/
+Team references and all Walk/membership aliases. Warm clones after source destruction
+retain current-player association. Independent committed-head Process checks
+respond to new-House speed1 versus.5 while old-House speed3 is poisoned, leaving
+source/other actors unchanged. Explicit occupation uses the new House index.
+These are native ownership tests; not new original transfer/movement traces.
+New routing with a real recruited Team can still enter unbound6BA990 permission;
+do not clear the Team or infer general recruited-GI routing from committed heads.
+
+Final checks pass:245 normal/244 sanitizer CTests,23 focused Python evidence
+guards, both actual-world owner checks and256-tick desktop SDL (horizontal right6/
+left2 preserved). Each current build explicitly replays21,013 unchanged original
+sequences with all hits/zero misses:1,204 Cell threat +616 transfer +1,136 accounting
++398 tagged discovery +92 Walk world +10 E1 inputs +285 membership +17,272 redraw.
+Original receipts/provenance stay unchanged, current native always executes.
+Existing616 transfer proofs retain supplied effect children; full original-
+composed transfer and original frame fidelity are unproven. No inventory refresh,
+closed finalizer or unchanged original regeneration was needed.
+
+Measured final native build16.890s/sanitizer32.411s; owners32.131/105.155s;
+CTests2.548/6.101s; Python3.058s; SDL11.407s. Replays.345-6.068s each.
+Original generation0; no misses. Initial builds/a4 targeted repair build, successful
+preflight owner duration, manual inspection/edit/review and total wall time were
+not separately measured. Costs are concurrent/nonadditive. First compilea1
+caught old address comparisons against reference wrappers; `.get()` fixes them.
+Compilea3 caught the test's `groundHouse` typo; corrected to actual54 field.
+An early command used a nonexistent `prepared-infantry-walk-test`; corrected to
+`prepared-infantry-walk-check`, which passes. No original/native comparison or
+actual-owner/SDL check failed. Prior failed logs stay ignored; existing duplicate-
+library linker warning remains.
+
+Next recover **complete entered Infantry503C00/Foot4C6F10 and actual children**.
+The legacy transfer API name`sight414` is not a sight418/41C association. Exact
+base vtable inspection finds414=503C00 (calls4C6F10 then virtual438),424=6D7500
+and420=6D74D0 (already recovered radar removal/registration). Reuse actual
+BootCampRadarActors/RadarStorage owners later. Wrapper54 is a4CCE70 thunk to
+5D5410;1A0=41B320. Private inspection windows are not complete recovery proofs.
+Then finish the wrapper/actual Script20 House lookup and production scheduling,
+initial instructions and ordinary first-objective acceptance. Do not schedule
+partial transfers or synthesize objective success. See FIRST_DAY1_TRANSITION.
+
+Private commands/checks/costs: `private/house-rebind-20261020/validate.py` and
+`validation-a1/`; receipt `private/infantry-house-rebind-receipt-a1.json`.
+Executable e6418111/4,485,392 bytes retains embedded1.08 versus supplied1.006/
+reported no-CD lineage and unverified pristine authenticity. No workers, Windows
+activity/transfers, downloads, public code/dependencies, system/Xcode/DRM changes
+or runtime executable reads. Extracted inspection/results remain ignored.
+Both games remain incomplete; goal stays active. Apple Silicon macOS only;
+sanitizer SDL app not built. Local verification is not independent acceptance.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: old-House Cell threat removal — 2026-10-20
 
 Read [CELL_THREAT_CHANGE_1006.md](CELL_THREAT_CHANGE_1006.md). The discarded

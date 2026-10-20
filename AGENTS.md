@@ -70,6 +70,22 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/INFANTRY_HOUSE_REBIND_1006.md`. Walk/membership House index/speed/
+control refs now rebind at actual owner1B4; selection/temporary palettes follow
+current ownership. Discarded actual transfer completes new threat/registration/
+actual radio slot0, then refuses `sight414` (legacy name, actual Infantry503C00).
+Preserve unchanged actor/map/callback/occupation owners, foreign-index refusal,
+real Team/Tag identity and warm clone/source isolation. Committed-head Process
+speed checks are native ownership coverage, not general recruited-GI routing;
+new route may enter still-unbound Team6BA990. Next recover complete entered
+503C00 ->4C6F10/virtual438/other children before transfer adoption.424/420 are
+already-recovered6D7500/6D74D0 radar callers, not sight418/41C; reuse actual radar
+owners later. Wrapper54/1A0 and Script20 lookup remain.21,013 originals/build
+are explicitly replayed; no fresh generation or full transfer fidelity claim.
+No live scheduling, workers, Windows actions or runtime-read expansion. This
+supersedes the older pre-owner/Walk-binding refusal paragraphs below.
+
+
 Read `docs/CELL_THREAT_CHANGE_1006.md`.1,204 original comparisons verify complete
 476B20/4E5DC0/4E5500/4F52F0 with existing54E370. Preserve saved Cell projection,
 live forward House count/backing, index/control/alliance order, wrapped INT_MIN,

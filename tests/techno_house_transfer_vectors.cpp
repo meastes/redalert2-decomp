@@ -27,7 +27,7 @@ void run(std::istream& in){
  s.remove4EA800=[&](const void* p){accounting(p,2,0);};s.add4EA970=[&](const void* p){accounting(p,3,0);};s.kind2C=[&]{event(5);return 15;};s.country38=[&]{const auto i=hid(owner);event(7,i);return std::int32_t(i-1);};
  s.draw11C=[&](auto v){event(16,0x11c,std::uint32_t(v));};s.clearReferences6D7C80=[&]{event(13);if(f[11]){flag=f[4]?0:255;event(9,10,0x76,flag);}};
  s.coordinate548000=[&](Coord p)->const void*{require(p.x==256&&p.y==512&&p.z==104);event(14,0,256,512,104);return f[6]?&cell:nullptr;};s.point454=[&]{return point;};s.cell548070=[&](auto p)->const void*{require(p==0x0059003f);event(14,1,p);return f[6]?&cell:nullptr;};
- s.threat476B20=[&](const void* p,auto country,auto value){require(p==&cell);event(15,std::uint32_t(country),value);};s.threat2A0=[&]{event(16,0x2a0);return std::uint32_t(f[9]);};s.add4ED610=[&](const void* p,auto v){accounting(p,1,v);};s.radio636E10=[&](auto v)->const void*{require(v==0);event(8);return nullptr;};
+ s.threat476B20=[&](const void* p,auto country,auto value){require(p==&cell);event(15,std::uint32_t(country),value);};s.threat2A0=[&]{event(16,0x2a0);return std::uint32_t(f[9]);};s.add4ED610=[&](const void* p,auto v){accounting(p,1,v);};s.radio636E10=[&](auto v)->const void*{require(v==0);event(8);const std::array<const void*,1> links{};return houseTransferRadioSlot(links,v);};
  s.sight414=[&](const void* p,auto v){require(!p&&v==1);event(16,0x414,0,1);};s.sight424=[&]{event(16,0x424);};s.sight420=[&]{event(16,0x420);};s.store=[&](const void* p,auto off,auto value,const void* ptr){event(1,p==&actor?10:hid(p),std::uint32_t(off),ptr?hid(ptr):value);};
  const auto base=[&](const void* next,auto arg){event(11,arg);return std::uint32_t(transferTechnoHouse(a,next,s));};
  InfantryHouseTransferServices wrapper{base,[&]{event(16,0x54);return std::uint32_t(f[8]);},[&]{event(16,0x1a0);return 0x1234fedcu;},[&](auto v){point=v;event(1,10,0x454,v);}};
@@ -37,7 +37,8 @@ void run(std::istream& in){
 }
 void guards(){
  const auto refused=[&](auto fn){bool fail=false;try{fn();}catch(const std::invalid_argument&){fail=true;}require(fail);};
- int token=0;refused([&]{detachNullTechnoController(&token);});refused([&]{checkHouseTransferMapRemoval(255);});detachNullTechnoController(nullptr);checkHouseTransferMapRemoval(0);
+ int token=0;std::array<const void*,2> slots{&token,nullptr};require(houseTransferRadioSlot(slots,0)==&token&&!houseTransferRadioSlot(slots,1));refused([&]{houseTransferRadioSlot(slots,-1);});refused([&]{houseTransferRadioSlot(slots,2);});
+ refused([&]{detachNullTechnoController(&token);});refused([&]{checkHouseTransferMapRemoval(255);});detachNullTechnoController(nullptr);checkHouseTransferMapRemoval(0);
  const void* local=&token;std::uint8_t flag=0,field=9;std::uint32_t threat=7;Coord position{};TechnoHouseTransferActor a{&token,flag,flag,position,threat,field,[&]{return &token;},{}};TechnoHouseTransferServices s{local};
  require(!transferTechnoHouse(a,&token,s));refused([&]{transferTechnoHouse(a,nullptr,s);});int other=0;refused([&]{transferTechnoHouse(a,&other,s);});require(field==9&&threat==7);
  int calls=0;InfantryHouseTransferServices w{[&](const void* p,auto arg){require(p==&token&&arg==1);++calls;return 0x100u;},{},{}};require(!transferInfantryHouse(&token,0,w)&&calls==1);

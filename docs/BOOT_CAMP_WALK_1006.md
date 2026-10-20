@@ -1,5 +1,17 @@
 # Boot Camp Day 1 walking checkpoint
 
+[Recruited GI House rebinding](INFANTRY_HOUSE_REBIND_1006.md) now retargets
+Walk/membership index, speed and control references at the actual owner1B4 store,
+without rebuilding the world. Selection and temporary palettes follow current
+ownership. The discarded actual-GI transfer completes new threat/registration/
+radio-slot lookup, then guards Infantry+414 (actual503C00), not arrival sight418.
+No partial clone is adopted or live Team/Script20/arrival/SDL objective enabled.
+Next recover the complete entered503C00/4C6F10 path and actual children, then bind
+existing radar424/420 owners and the wrapper before Script20 lookup/scheduling.
+New-route Team permission6BA990 remains guarded; committed-head owner tests do
+not prove general recruited-GI routing. Startup/palette policies remain supplied.
+
+
 The later [membership discovery binding](INFANTRY_MEMBERSHIP_DISCOVERY_1006.md)
 replaces the GI notification no-op on actual owners under the Cell parent's
 original predicate. The broad "discovery not enabled" wording below remains
