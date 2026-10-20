@@ -15,12 +15,17 @@ StartupD8/1B0, TypeAB/EC and invocation schedule remain supplied. No meaning for
 rawD8=70 beyond the recovered field effects is invented.
 
 The seventh actual command20/13 tick refuses before mutation; step()/SDL still
-schedule no Team AI, arrival sight or objective completion. Next recover4ED760
-with ECX13, then E1 virtual378(House,1). The pushed1 belongs to the member call,
+schedule no Team AI, arrival sight or objective completion. Next reuse already recovered4ED760
+(`findHouseAllianceCountry`, HOUSE_ALLIANCE_1006) with ECX13, then recover
+E1 virtual378(House,1). The pushed1 belongs to the member call,
 not the lookup. Fresh inspection leads are
 `private/team-script-20261019/inspection/next-house-lookup.txt` and
 `next-member-house.txt`:4CA7D0 enters6CD940 then may update454. No House effect is
-yet recovered from those windows. Retain FIRST_DAY1_TRANSITION's arrival/sight,
+yet recovered from those windows. Successor inspection in
+`private/team-house-20261019/inspection/` confirms E1 kind15 and its actual
+House accounting branches; see TEAM_SCRIPT_1006 successor section. This is
+inspection only, with no transfer implementation or new comparison claim.
+Retain FIRST_DAY1_TRANSITION's arrival/sight,
 initial instructions/scheduling and remaining action effects. No synthetic success.
 
 237 normal/236 sanitizer CTests,39 Python guards, both actual-owner checks and

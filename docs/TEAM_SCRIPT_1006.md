@@ -70,8 +70,11 @@ visible control of the new GIs, a completed first lesson, House transfer or whol
 Team-AI recovery. Keep the remaining requirements in
 [FIRST_DAY1_TRANSITION.md](FIRST_DAY1_TRANSITION.md).
 
-Next recover the actual command20 path:4ED760 lookup with ECX13, followed by
-E1 virtual378(House,1), including its entered House/ownership/member/map effects.
+Next recover the actual command20 path using the existing complete4ED760
+`findHouseAllianceCountry` kernel with ECX13, followed by E1 virtual378(House,1),
+including its entered House/ownership/member/map effects. The lookup already has
+exact-build evidence in [HOUSE_ALLIANCE_1006.md](HOUSE_ALLIANCE_1006.md); do not
+create another resolver or regenerate its unchanged original answers.
 The pushed1 survives the lookup and belongs to the member call. Fresh inspection
 windows `inspection/next-house-lookup.txt` and `inspection/next-member-house.txt`
 under the private lane pin that calling convention:4ED760 returns without stack
@@ -136,3 +139,27 @@ total wall time are unmeasured. An owner-test build initially used the later
 `player` local outside its scope; it now finds the actual player locally. Failed
 build/earlier logs are preserved. No unchanged original matrix was regenerated;
 no running proof inputs were changed. Sanitizer SDL app is not built.
+
+## Successor transfer inspection
+
+The exact-build inspection lane `private/team-house-20261019/inspection/`
+contains the parent6CD940 window and entered-child windows. These are inspection
+leads, with no new native implementation or differential transfer claim. The
+complete parent instruction span ends at6CDBDF; its following jump/byte tables
+are data, not additional instructions. E1 virtual2C resolves509800 returning15
+(distinct from the InfantryType kind16 used by recruitment). For kind15, the
+parent increments the new House's indexed5310 array and enters the Infantry
+branches of4ED440/4ED610 and4EA800/4EA970. Those include5480 type counts and
+House234/5440/A70 accounting; a bare owner-pointer change omits them.
+
+Before the owner store the parent clears target/destination, calls6155E0, removes
+old House bookkeeping, updates new House5418 and indexed counts, writes old
+House53B8, marks drawing and calls6D7C80.6155E0 queries actual actor408 via
+6D1430; only an actually null408 bypasses its larger effect/registry cleanup.
+6D7C80 traverses live actor and Team registries to clear references. The parent
+then removes/readds Cell threat around actor1B4/372 stores, registers the new
+House and refreshes target/destination/sight. Existing kernels should be reused
+where their domains match; unjoined children must retain refusal. The wrapper
+4CA7D0 passes a literal1 to6CD940 (its own second argument is not forwarded),
+returns low-byte failure immediately, and on success may query54/1A0 and store454.
+Do not enable command20 or live scheduling from these inspection findings.
