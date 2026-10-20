@@ -1,0 +1,150 @@
+# Original-binary-first process
+
+This is the authoritative active workflow and full-phase completion contract.
+[AGENTS.md](../AGENTS.md) defines operating boundaries; [STATUS.md](STATUS.md)
+records accepted state; [HANDOFF.md](HANDOFF.md) identifies current ownership and
+next work. [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md) records exact local
+inputs, tools and reproduction. [ORIGINAL_TARGET_GOAL.md](ORIGINAL_TARGET_GOAL.md)
+is a prepared user prompt, not an activated goal.
+
+## Objective and phases
+
+Recover the readable source of the exact supplied base RA2 program while keeping
+its original connected executable reproducible. Preserve calls, layouts and data;
+use mixed recovered C/C++, remaining original assembly/byte scaffolding and original
+data as the transition build. Work in broad automated populations, not mandatory
+native gameplay features or a sequence of individually polished tiny samples.
+
+1. **Reference foundation:** assemble/link original-byte scaffolding and explicit
+   original data/PE metadata; verify every final file byte. This exists, but alone
+   constitutes zero source recovery and does not recover original linker metadata.
+2. **Sustained source recovery:** inventory the whole program, generate/compile/
+   compare broad candidates, accept exact source, improve recurring transformations,
+   integrate and continuously check the complete original-target packaged build.
+   This is the active phase. Most code remains unrecovered.
+3. **Later native adaptation:** use readable recovered source and preserved native
+   work for portable C++20/SDL/CMake on Apple Silicon. Native integration/gameplay/
+   arm64 acceptance belongs here, not as a gate on each phase2 batch. Yuri's Revenge
+   is a later separately fingerprinted target, not part of the present base-image goal.
+
+CrossOver/VC6 is a local research/build tool, not a shipped runtime dependency.
+No lifted game runtime, OpenRA gameplay or general CPU/Win32 compatibility engine.
+Existing engine source, tests, assets interfaces and native evidence remain intact.
+See [native archive](NATIVE_ARCHIVE_20261020.md) for deferred policies and checkpoints.
+
+## One build owner and up to two recovery workers
+
+The existing chat owns original-target build layout, shared declarations/symbols,
+acceptance/integration, canonical status and rolling backlog. During a user-started
+recovery goal, up to two medium-reasoning subagents handle independent inventory,
+source generation, recurring transformations or bounded review. Keep the owner at
+medium too. No separate native delivery lane and no new multi-harness service.
+
+Use isolated private output directories and immutable versioned shared inputs.
+A compact assignment records owner/generation, input/tool hashes, relevant baseline,
+owned paths, output interface, checks and exclusions. Workers may propose central
+changes but do not modify shared declarations/build/state or native code directly.
+Deliver concise source/object/manifest hashes, comparison evidence, scope/confidence,
+failures, measured costs and next useful action. The owner reviews and integrates;
+assign author-independent review of changed acceptance/build logic when applicable.
+Clearly distinguish automated exact checks, local reproduction and independent review.
+
+Serialize the existing compiler/linker bottle on `shared/compiler.lock`; parallelize
+analysis/generation where independent. Do not change running proofs' inputs, share
+mutable projects, overwrite completed evidence or accept stale assignments. Keep
+coordination compact; a private assignment/handoff and canonical status suffice.
+No spawning is part of documentation preparation; no goal is activated implicitly.
+
+## Repeating recovery cycle
+
+Run inventory/boundary/classification improvements alongside broad sweeps of
+confidently bounded populations. Do not gate useful recovery on a complete
+whole-program inventory audit. Unresolved coverage still prevents a final
+completion claim; it need not block independent exact batches.
+
+1. Verify HEAD/status, ownership, the frozen executable and actual tool/input
+   dependencies. Read current status and relevant acceptance evidence. Preserve
+   other work; do not take over another chat or reinterpret an old next-step list.
+2. Choose a substantial ready population from the remaining scope. Record explicit
+   original ranges, entry/reference evidence, code/data and library confidence.
+   Preserve conflicting analysis populations rather than treating guesses as truth.
+3. Generate ordinary C/C++ with reusable signatures/types/expression/control-flow
+   transformations. Ghidra C and instruction analysis are inputs; successful export
+   is not acceptance. Temporary names are allowed. Keep manual hard cases bounded
+   while broad work proceeds. No instruction-array or inline-original-asm candidates.
+4. Compile with the actual target compiler/options, including justified module
+   variants. Strictly compare full independently fixed COFF extents, references,
+   constants and frozen padding. Unknowns refuse. Retain exact source and all failure
+   classes; matching prefixes or behavioral diagnostics do not become exact receipts.
+5. Review and compose accepted compiler sections, rejecting conflicting extents.
+   Check placement, linked section bytes, zero tails and every byte of the complete
+   packaged file. Preserve explicit raw-linker/metadata differences. Do not count
+   original scaffold, compiled padding or repeated options as additional C recovery.
+6. Update the accepted manifest, accounting, costs, status and short handoff. Assess
+   the remaining full objective and choose the next useful population. Completing a
+   batch or exhausting a small task list does not complete the goal.
+
+Use [RECOVERY.md](RECOVERY.md) for evidence/efficient reuse. Do not regenerate
+unchanged original matrices, run unrelated native tests, or invent a benchmark/cache
+framework as a substitute for source recovery. Track batch yield, distinct accepted
+intervals, body/padding/scaffold bytes, manual/model interventions, refusal/miss
+classes, compilation/comparison/link/repair/queue and total wall costs; report
+unavailable usage/timings honestly. No whole-game percentage without a justified
+coverage denominator. Function counts remain provisional until boundaries are proven.
+
+## Accounting required throughout
+
+Maintain a versioned range/category ledger over the whole supplied image, including
+executable gaps, shared tails, imports, resources and overlay where relevant. Section
+names and successful decompilation do not prove code/data classification. Separate:
+
+- Recovered C/C++ body bytes, source/object/declaration provenance and exact receipts.
+- Compiler-generated padding/alignment; no source-progress credit.
+- Remaining original machine-code/assembly/byte scaffold; unresolved recovery work.
+- Positively identified originally handwritten assembly, with evidence and a justified
+  retained/rebuilt implementation; difficult unmatched code is not automatically asm.
+- Identified library components, exact version/object/source/toolchain provenance,
+  legitimate reproducible availability and license boundary. Unclassified game/library
+  bytes cannot be silently excluded as libraries.
+- Original data, tables, resources, zero tails and PE headers/file padding/overlay,
+  with provenance and explicit preservation/reconstruction rules.
+- Unresolved or conflicting ranges, boundaries, signatures/types, references and
+  category associations, plus their impact on interpretation and completion.
+
+## Full-phase completion criteria
+
+The future original-target decompilation goal is complete only when all of these
+are demonstrated in a final auditable acceptance record:
+
+1. **Complete justified coverage.** The entire supplied program/image is accounted
+   for with defensible nonoverlapping ranges/categories and connections. No unexamined
+   potential game-code area, unresolved game/library split or uncertain code/data
+   classification is omitted to manufacture completion. Resolve ambiguous boundaries,
+   shared tails, dispatch, signatures/types and ABI issues that affect this claim.
+2. **Game/program code recovered.** All required game/program machine code is built
+   from recovered readable C/C++ except positively identified original handwritten
+   assembly and identified reproducibly supplied/rebuilt library components with
+   explicit justification. No unrecovered game-code byte/incbin scaffold, inline
+   instruction arrays, lifted runtime or opaque "library" bucket hides remaining work.
+   Organize recovered algorithms, declarations and control flow for inspection and
+   maintenance; temporary names alone are acceptable when roles/layouts/signatures
+   are validated and understandable. Track retained original data/metadata separately.
+3. **Reproducible complete exact build.** From the documented source, legitimate
+   frozen inputs and identified tools, a fresh compile/assemble/link/package build
+   reproduces every supplied file byte and expected SHA256. No masks or partial-image
+   claim. Retained data/PE metadata is documented, and raw-linker differences remain
+   explicit unless independently eliminated. Cached binaries do not replace a fresh
+   source build; matched padding is not source recovery.
+4. **Reviewed final accounting.** Review the exact final sources/build logic, range
+   ledger, provenance, library/asm exceptions, unresolved-work audit and decisive
+   reproduction evidence. State what was independently reviewed/reproduced and what
+   was only locally checked. Correct remaining issues before declaring completion.
+   A large count, a passing batch, file reconstruction from original bytes or an
+   agent-editable completion flag is insufficient.
+
+These criteria complete base original-target decompilation, not native arm64/SDL
+porting, playability, YR recovery or distribution. The current 1,815 matched source
+interval baseline does not satisfy them. No persistent goal, automation or other
+chat lifecycle is changed by preparing this contract. If the user later starts a
+goal, use the harness's lifecycle/limits and honor explicit pauses/cancellations;
+never mark unfinished work complete because time/usage or a ready queue runs out.
