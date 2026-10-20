@@ -133,6 +133,40 @@ The existing ordinary Terrain Unlimbo explicitly excludes AlphaImage/radial
 branches. Recover the relevant complete producer/owner association before using
 those branches or adopting an empty registry as evidence of scene startup.
 
+### Aligned producer inspection after the lifecycle checkpoint
+
+The exact executable was fingerprinted again before aligned decoding. Complete
+Object Unlimbo5D3890 is824 bytes/265 instructions, SHA256
+`9e8f4bbebf022c9a4b1dc2fb66ef687116a0c556601f9520f6936ca0f7a96b04`.
+This is **inspection only**, not an executed producer proof. Earlier windows that
+started inside instructions must not define its entry or recovered coverage.
+Private aligned listings and identities are in
+`private/alpha-lifecycle-20261019/inspection/aligned-producer-ranges.json`.
+
+Its AlphaImage block5D39E1..5D3AE7 gates on the saved Type+AC image, queries
+Object virtual48 for coordinates, projects through6A29D0, adds live Tactical
+origin, then queries Type virtual84 again. The second image supplies signed
+whole-canvas dimensions, halved toward zero before wrapped position subtraction.
+Allocation requests64 bytes; a null allocation skips construction but still
+reaches the loading-gated redraw request6A3020. That request subtracts the later
+live Tactical origin and uses the retained second image dimensions. Successful
+construction independently queries Type inside41EBE0. Do not collapse these
+queries, cache the first image across them, or gate redraw on allocation success.
+Preceding logic registration and following radial-indicator creation still belong
+to the complete parent. Existing Terrain guards remain in force.
+
+Global initializer41EB60 is61 bytes/12 instructions, SHA256
+`22d3695934ac2db8b50e303632ff1d2679ff62b26e7d1fd18bb27ff97a49cd54`;
+its registered shutdown41EBA0 is59 bytes/16 instructions, SHA256
+`f8a28a400d630e5a119728ea03268bfc06b45dbc632552557b8287379998afa7`.
+Inspection finds ordered empty-registry setup with increment10 and shutdown
+registration78298A; shutdown frees and clears backing only when nonnull and owned,
+then clears ownership and capacity without resetting count. Non-owned backing
+remains retained. Neither body has an executed
+startup/shutdown proof here. Generic registry startup, Type+AC loading and actual
+scenario associations remain open. These findings narrow the next original/native
+producer tests; they enable no production behavior and add no runtime image reads.
+
 Then finish remaining phase1 effects and original0/1/map-callback/2 composition
 on the same owners before frame/reset wiring. Genuine sight/arrival scheduling
 and mission child effects still gate ordinary Objective1. Both games remain
