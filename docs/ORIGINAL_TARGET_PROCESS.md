@@ -143,8 +143,8 @@ are demonstrated in a final auditable acceptance record:
    agent-editable completion flag is insufficient.
 
 These criteria complete base original-target decompilation, not native arm64/SDL
-porting, playability, YR recovery or distribution. The current 1,815 matched source
-interval baseline does not satisfy them. No persistent goal, automation or other
+porting, playability, YR recovery or distribution. Neither the initial baseline nor the current accepted source intervals in
+[STATUS.md](STATUS.md) satisfy them. No persistent goal, automation or other
 chat lifecycle is changed by preparing this contract. If the user later starts a
 goal, use the harness's lifecycle/limits and honor explicit pauses/cancellations;
 never mark unfinished work complete because time/usage or a ready queue runs out.
