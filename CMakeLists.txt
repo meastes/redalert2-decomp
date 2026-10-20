@@ -1545,3 +1545,7 @@ add_test(NAME team-command20-domain COMMAND team-command20-vectors --guards)
 add_executable(team-member-removal-vectors tests/team_member_removal_vectors.cpp)
 target_link_libraries(team-member-removal-vectors PRIVATE ra2_sim)
 add_test(NAME team-member-removal-domain COMMAND team-member-removal-vectors --guards)
+
+add_executable(team-destruction-vectors tests/team_destruction_vectors.cpp)
+target_link_libraries(team-destruction-vectors PRIVATE ra2_sim)
+add_test(NAME team-destruction-domain COMMAND team-destruction-vectors --guards)
