@@ -1537,3 +1537,7 @@ add_test(NAME infantry-resume-ability-domain COMMAND infantry-resume-ability-vec
 add_executable(infantry-transfer-wrapper-vectors tests/infantry_transfer_wrapper_vectors.cpp)
 target_link_libraries(infantry-transfer-wrapper-vectors PRIVATE ra2_sim)
 add_test(NAME infantry-transfer-wrapper-domain COMMAND infantry-transfer-wrapper-vectors --guards)
+
+add_executable(team-command20-vectors tests/team_command20_vectors.cpp)
+target_include_directories(team-command20-vectors PRIVATE src)
+add_test(NAME team-command20-domain COMMAND team-command20-vectors --guards)

@@ -1,5 +1,54 @@
 # Handoff — original Boot Camp recovery
 
+## First Day1 transition: actual Team command20 handover — 2026-10-20
+
+Read [TEAM_COMMAND20_1006.md](TEAM_COMMAND20_1006.md). The seventh explicit tick
+now executes actual Script20/13 on all four recruited GIs using existing House
+lookup/transfer/Walk/radar/Team/Tag owners. Preserve saved next and virtual method
+before each lookup, ignored transfer result, live subsequent House/member reads
+and final80=1 even during reevaluation. No-context and exhausted-Script ticks
+refuse before stores. Retired radar identities, warm clones/source destruction,
+accounting and actual Walk aliases are checked. This remains an unscheduled seam
+on disposable worlds; ordinary SDL objective progression is unchanged.
+
+588 fresh complete-to-return original parent sequences include1,424 actual
+House lookups; anchor/transfer effects stay supplied in this oracle. Actual full
+native composition is separate; earlier transfer/child originals retain their
+scopes. Exact base e6418111/4,485,392 bytes retains embedded1.08 versus supplied
+1.006/reported no-CD lineage and unverified pristine authenticity. No external
+code, workers, runtime-read expansion, Windows action or original execution in
+app. Startup/INI/threat stencil/schedule/presentation remain supplied/approximate.
+
+251 normal/250 sanitizer CTests,49 Python tests, both actual-owner checks and
+256-tick desktop SDL pass. Each profile replays36,247 original sequences, all
+hits/zero misses, always running current native. This includes588 new Team20,
+585 prior Team50,1,305 House-alliance and33,769 prior dependencies. No unchanged
+original regeneration, cached native verdict, inventory or closed-finalizer run.
+SDL retains right6/left2 horizontal facing and ordinary movement controls;
+objectives remain disabled. Only Apple Silicon macOS tested; local verification
+is not independent acceptance, whole-frame/game fidelity or completed tutorial.
+
+Builds17.684/45.138s, CTests9.087/12.805s, owners41.135/118.932s,
+Python2.432s and SDL11.424s. Fresh original generation.660s/native.075s/driver
+1.129s; replay drivers.715/.834s. Durations overlap and are not additive.
+Initial fixture build failed on const-array/span binding; one const repair fixed
+both diagnostics. Failed log retained; fresh/owner checks passed first attempts.
+Initial repair/edit/inspection/review and total wall times were not measured.
+
+Canonical `private/team-command20-20261020/fresh-a1/expected.json`, SHA256
+`ce4bc40264a16180521d127b192c959168ca5e4ceae56e0cdc06837f48a4085e`.
+Commands/costs: `private/team-command20-20261020/validate.py`, `validation-a1/`,
+`private/team-command20-receipt-a1.json`; replay commands in the subsystem note.
+Next inspect/complete the exhausted-Script eighth tick and actual Team teardown/
+member unlinking, then verify transferred-GI ordinary movement (including6BA990
+if entered) before genuine discovery/arrival/Team scheduling and remaining
+objective effects. Do not clear Team links or synthesize success as a bypass.
+Complete6BA990 is inspected only (98 bytes/38 instructions) in the private lane;
+no predicate proof/runtime binding was added. Both games remain incomplete and
+the full reconstruction goal stays active. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: completed actual GI transfer wrapper — 2026-10-20
 
 Read [INFANTRY_TRANSFER_WRAPPER_1006.md](INFANTRY_TRANSFER_WRAPPER_1006.md).
