@@ -1,5 +1,30 @@
 # Handoff — original Boot Camp recovery
 
+## Team observer definition enumeration — 2026-10-20
+
+Read [TEAM_OBSERVER_DEFINITIONS_1006.md](TEAM_OBSERVER_DEFINITIONS_1006.md).
+Complete41D540/actual locale-zero comparison now have390 original sequences.
+Separate native composition joins existing constructor/parser on shared records.
+Preserve saved section counts, live count/backing, late-null match without new
+allocation, ignored parser result, mode9C-before-A4 and mode0-only enable pass.
+Mode1/null store refuses; other unsafe original dereferences remain outside the
+bounded domain. INI/heap/construction/loading/GetBool stay supplied in the parent
+proof; native composition is separate. No actual scenario/Rules/FP association,
+exhausted tick8/teardown or live objectives. Normal/sanitizer each pass8 focused
+CTests and replay2,932 originals, all hits/zero misses/current native;31 Python
+tests pass. Fresh generation.884s; focused builds8.639/7.821s. Exact evidence,
+costs/untimed build repairs and commands are in the note. Canonical:
+private/team-observer-enumeration-20261020/fresh-a1/expected.json. Receipt:
+private/team-observer-definitions-receipt-a1.json. No broad SDL rerun for this
+unwired dependency; local verification is not independent acceptance.
+Next complete actual INI count/key/index/cache producers50CB00/50CE00, reusing
+existing493FC0, then persistent observer/Type/Rules/FP startup and entered Tag/base
+lifetime children before exhausted teardown and transferred-GI movement6BA990.
+Current sorted Ini::section map is not original enumeration order. Truncated
+fingerprinted private index inspection is a lead only. AC0C18/Neuron startup
+remains open. No workers/runtime reads; both games/full goal remain incomplete.
+
+
 ## Team observer definition loading — 2026-10-20
 
 Read [TEAM_OBSERVER_LOADING_1006.md](TEAM_OBSERVER_LOADING_1006.md).

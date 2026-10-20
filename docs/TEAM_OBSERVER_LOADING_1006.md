@@ -135,8 +135,9 @@ Receipt:private/team-observer-loading-receipt-a1.json.
 
 ## Next dependencies
 
-Definition enumeration41D540 remains inspected only, including its nonempty
-registry lookup/construction and enable-section pass. Mode1's null-record store
+[Definition enumeration41D540](TEAM_OBSERVER_DEFINITIONS_1006.md) now has390
+original parent sequences and separate native constructor/parser composition.
+Actual INI count/key/index/cache and scenario binding remain open. Mode1's null-record store
 has an unsafe original domain; refuse it rather than silently skip the store.
 Complete that caller and actual persistent registry/Type association, Rules/FP
 startup, entered Tag/base lifetime children and exhausted tick8 before teardown
