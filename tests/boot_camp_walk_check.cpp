@@ -1708,6 +1708,21 @@ int main(int argc,char** argv){try{
         require(queued.teamTagConstructed&&queued.teamTriggerConstructed&&queued.teamScriptConstructed&&queued.teamTagTriggerBound&&
                 queued.teamTriggerControlBound&&queued.triggerControlCount==6&&queued.teamTriggerEnabled&&queued.teamScriptCount==1&&queued.teamScriptCursor==-1,
                 "Objective1 child constructors must produce the actual linked Tag/Trigger and initial Script");
+        {
+            const auto before=snapshot(trial);int admitted=0,rejected=0;
+            for(const auto& [id,actor]:trial.actors()){
+                std::int32_t slot=0x12345678;const bool eligible=trial.canAdmitToObjectiveTeam(id,slot);
+                if(trial.player(id)){require(!eligible&&slot==0x12345678,"Foreign House admission must preserve output");++rejected;}
+                else {require(eligible&&slot==0,"Actual Other2 GI must match the actual Team TaskForce slot");++admitted;}
+            }
+            require(admitted==4&&rejected==1&&snapshot(trial)==before,
+                    "Read-only Team admission must borrow actual GI/Team fields without mutating mission state");
+            auto copy=trial.clone();
+            for(const auto& [id,actor]:copy->actors()){
+                std::int32_t slot=-7;require(copy->canAdmitToObjectiveTeam(id,slot)==!copy->player(id),
+                    "Cloned actual Team/House/Type admission must retain independent identities");
+            }
+        }
         require(queued.revealRequests==1&&queued.revealWaypoint==6&&queued.revealHouse==6&&queued.revealObject==1019675&&
                 queued.revealTrigger&&queued.revealPackedCell==0x7fff7fffu&&queued.revealCreateTeamRequestsAtCall==1&&
                 queued.revealSoundRequestsAtCall==0,

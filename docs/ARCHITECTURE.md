@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Team admission](TEAM_ADMISSION_1006.md) now recovers complete6B8DC0 and binds
+an explicit read-only check to actual GI/House/constructed-Team owners.330 original
+roots retain ordered live children/output stores and signed count/priority rules;
+child queries remain supplied in that parent proof. Actual native checks admit
+four Other2 GIs and refuse the player GI under supplied startup/mission/Type
+adapters, preserving world state and clone identities. Membership/AddMember and
+candidate selection remain unjoined; no live sight/arrival/objective schedule.
+Next verify AddMember6B8CC0 and actual recruiting caller6B91C0, then script/transfer.
+No hardcoded spawns or new runtime executable reads. Exact evidence/costs: note.
+
 [Team child construction](MISSION_CONSTRUCTION_1006.md) now binds actual Tag,
 Trigger and Script objects to the first-objective Team and shared mission registries.
 291 sequences verify complete6B3870/6ED220/668730 with actual base/reset; heap,
