@@ -14,6 +14,7 @@
 #include "sim/TeamRecruitment.hpp"
 #include "sim/TeamReadiness.hpp"
 #include "sim/TeamRecruitmentSchedule.hpp"
+#include "sim/TeamCohesion.hpp"
 #include "sim/MissionScriptState.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
@@ -1151,7 +1152,9 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
 const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
 void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>& anchor,
-        const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member){
+        const std::function<void(std::int32_t)>& recruit,const std::function<std::uint32_t(const void*)>& member,
+        const std::function<const void*(const void*)>& next,const std::function<void(const void*,std::uint8_t)>& leader,
+        const std::function<std::uint32_t(TeamConstructionRecord&)>& cohesion,bool attemptActivation){
     auto& w=*impl_;
     if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||!w.createdTeam.house2C)
         throw std::invalid_argument("Actual Team AI owner required");
@@ -1161,14 +1164,25 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
         entries.push_back({integer(text.substr(0,comma)),nullptr});
     }
     const auto count=std::int32_t(entries.size());TeamAdmissionTaskForce task{count,entries};
-    // Guard the admitted production-owner seam before writes: the next tick
-    // after filling enters activation/Script dispatch, which is not joined yet.
+    // Active Script dispatch remains refused before writes. Pending full
+    // initial Teams now enter the separately verified activation/regroup path.
     const auto& t=w.createdTeam;
-    if(t.flags74[11]||t.flags74[5]||t.flags74[3]||t.value3C||t.value40||
-       (t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)))
+    if(t.flags74[11]||t.flags74[5]||t.flags74[3]||t.value3C||t.value40)
         throw std::invalid_argument("Actual Team AI activation/target path unjoined");
     const auto group=w.source.integer("0B197B7C","Group",-1),taskGroup=w.source.integer(taskId,"Group",-1);
     const std::uint8_t zero=0;TeamMembershipType type{group,&taskGroup,zero,zero,zero};
+    if(t.flags74[9]&&std::bit_cast<std::int32_t>(t.value48)>0&&std::bit_cast<std::int32_t>(t.value48)==teamRequiredQuantity(task)){
+        if(!attemptActivation)throw std::invalid_argument("Actual activation anchor resident path unjoined");
+        if(t.flags74[14]||!t.flags74[6])throw std::invalid_argument("Actual activation timer/unchanged7A path unjoined");
+        TeamActivationServices activation{std::size_t(t.value48)};
+        activation.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};
+        activation.next4C8=next;activation.leader579=leader;
+        activation.reset668900=[&]{(void)resetObjectiveTeamScript();};
+        activation.anchor6B9610=[&]{if(!anchor)throw std::invalid_argument("Actual activation anchor unbound");anchor(w.createdTeam,type);};
+        activation.member1C0=member;
+        activation.cohesion6B9F40=[&]{if(!cohesion)throw std::invalid_argument("Actual Team cohesion unbound");return cohesion(w.createdTeam);};
+        activateRecruitedTeam(w.createdTeam,activation);return;
+    }
     const int timeout=0; // Unentered supplied scratch: current scenario mode0 bypasses empty timeout.
     TeamRecruitmentScheduleServices services{w.frame,w.discovery.mode,timeout};
     services.readiness6B8BB0=[&]{return refreshObjectiveTeamReadiness();};
@@ -1182,6 +1196,10 @@ void BootCampMissionWorld::tickObjectiveTeamRecruitment(
     services.recruit6B91C0=recruit;services.member1C0=member;
     services.continuation6BA1A0=[&]{continueUntargetedTeam(w.createdTeam);};
     tickRecruitingTeam(w.createdTeam,services);
+}
+bool BootCampMissionWorld::regroupObjectiveTeam(const std::function<bool(TeamConstructionRecord&)>& regroup){
+    if(!impl_->teamConstructed||!regroup)throw std::invalid_argument("Actual regroup Team/child required");
+    return regroup(impl_->createdTeam);
 }
 bool BootCampMissionWorld::refreshObjectiveTeamReadiness(){
     auto& w=*impl_;if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType)throw std::invalid_argument("Actual readiness Team required");

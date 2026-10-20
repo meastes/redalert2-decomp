@@ -1,5 +1,17 @@
 # Recovery evidence — base RA2
 
+[Team regroup and activation](TEAM_COHESION_1006.md) now recover complete6B9F40
+and complete-to-return initial activation -> regroup caller paths with306 original
+sequences. Spatial/command/anchor services remain supplied in that parent proof.
+The actual near regroup child composes existing mission/destination/Cell numeric
+kernels on the recruited GIs. Actual fifth-tick activation still stops earlier:
+marking all579 fields changes the anchor average and enters503190's unjoined
+other-Infantry resident admission. Default ticks retain pre-mutation refusal;
+only a disposable diagnostic attempt enters the partial activation stores. Next
+recover that actual admission branch before claiming activation or Script progress.
+Stock regroup range initialization remains supplied. No runtime schedule/read
+expansion, worker or synthetic success.
+
 [Initial Team AI recruitment](TEAM_RECRUITMENT_SCHEDULE_1006.md) now executes
 complete-to-return6B7AD0 pre-ready paths with actual readiness/sum, House/E1 byte
 query and null-target6BA1A0 continuation.369 original sequences compare ordered
