@@ -1,5 +1,17 @@
 # Recovery evidence — base RA2
 
+[Cell shroud/fog alpha drawing](CELL_VISIBILITY_DRAW_1006.md) now composes
+complete475520/474260/474510 on actual Boot Camp Cells and the retained Renderer
+alpha plane.1,180 original roots compare284,169 pixel stores/2,236 lock stores/
+1,088 Cell bytes, with actual raster/address children and supplied mask/loader.
+Separate128 mask answers and actual native queued-owner composition retain their
+own scopes. Preserve low-byte frames, secondary-before-fog-gates, lazy caches,
+fast/wrapped transparency and shroud's empty-clip do/while. Startup/cache/loader
+associations and safe fault/geometry exclusions remain explicit; this is not a
+nested-original6A3EF0/whole-frame proof. No production frame/sight/arrival/
+Objective1 scheduling, surface swap or queue reset. Animation41F1C0/rectangular
+6A7820 and remaining phase1 effects precede full frame composition.
+
 [Queued terrain requests and alpha refresh](FRAME_TERRAIN_REQUESTS_1006.md) now
 recover complete6A3EF0 and4110B0.507 caller roots preserve forward/live dirty
 traversal even for full redraw, late flags/backing, empty requests and wrapped

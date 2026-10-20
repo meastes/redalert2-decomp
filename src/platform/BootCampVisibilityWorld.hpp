@@ -2,6 +2,7 @@
 #pragma once
 #include "assets/MissionDefinition.hpp"
 #include "render/CellRedraw.hpp"
+#include "render/SurfaceFill.hpp"
 #include "assets/MutableUnitMap.hpp"
 #include "assets/VisibilityData.hpp"
 #include "platform/BootCampMissionWorld.hpp"
@@ -18,6 +19,7 @@
 namespace ra2 {
 struct SurfaceRefreshServices;struct RadarPixelServices;struct SurfaceRefreshScratch;
 class RadarRefreshBinding;class RadarStorage;
+class Renderer;
 // Bounded shared owner for actual Day1 Cells and the two objective structures.
 // It composes recovered mask/change/discovery kernels. Initial visibility bytes,
 // redraw/refresh effects and invocation scheduling remain explicit adapters.
@@ -91,6 +93,10 @@ public:
     // Object Mark and Cell redraw share one actual Tactical+D7D owner.
     void requestMapRedraw();
     std::uint32_t scenarioFlags() const; // Live first dword of the existing scenario owner.
+    // Complete475520 with shared mask/Cell owners and Renderer alpha effects.
+    // Explicit only: does not produce discovery, schedule a frame or clear queues.
+    void drawCellVisibility(int identity,const PixelPoint&,const PixelRect&,Renderer&,
+        const FillStoreTrace& stores={});
     // Explicit ordinary Building query over the existing table/shared fallback.
     // Numeric light state is borrowed from the receiving renderer, not copied.
     std::int16_t buildingAmbient(std::uint32_t packedCell,

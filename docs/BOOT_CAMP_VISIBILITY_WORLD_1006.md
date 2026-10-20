@@ -1,5 +1,11 @@
 # Boot Camp shared visibility world
 
+The later [Cell shroud/fog drawing](CELL_VISIBILITY_DRAW_1006.md) borrows this
+same Cell/table/fallback/mask/scenario/House owner for complete475520 and actual
+Renderer alpha effects. It remains explicit and unscheduled; drawing produces
+no discovery or objective transition. Startup visibility fields retain their
+supplied provenance.
+
 The subsequent [SpecialFlags recovery](SCENARIO_SPECIAL_FLAGS_1006.md) binds
 default Cell/sight/waypoint calls to the existing scenario first dword. Its
 FogOfWar bit is loaded from the actual map and is disabled in both training maps.
