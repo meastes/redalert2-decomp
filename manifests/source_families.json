@@ -5,7 +5,7 @@
     "size": 4485392
   },
   "canonical_manifest": "manifests/original_target.json",
-  "canonical_manifest_sha256": "81a4c69ea23f6fc59936c683c422755a1df7af3130fa9ac6de37f64620ad88e9",
+  "canonical_manifest_sha256": "00f3f50a9edf4d461dabb714160444c80413ff4c0792e0a895974dc3dfc13428",
   "scope": "Supported operation families and connected declarations through A13. Canonical catalog owns current sources/symbols/hashes; regions are not certified original functions.",
   "families": [
     {
@@ -1095,6 +1095,58 @@
       "interactions": "Original gadget/node tables share slot0c insertion and slot18 first-query. Actual ordered writes preserve neighboring links, followed by dynamic slot18; gadget link fields name this bounded12byte prefix.",
       "unknowns": [
         "Endpoint traversal bodies remain unmatched; full concrete classes and arbitrary malformed-cycle termination remain unknown."
+      ]
+    },
+    {
+      "id": "element-array-construction",
+      "purpose": "Construct typed element storage using supplied backing or ordinary array allocation",
+      "source_count": 17,
+      "populations": [
+        "population-35",
+        "population-36"
+      ],
+      "representative": {
+        "entry": "0x0042d4a0",
+        "function": "ElementStorage_0042d4a0::ElementStorage_0042d4a0",
+        "symbol": "??0ElementStorage_0042d4a0@@QAE@HPAUElement_0042d4a0@@@Z",
+        "source": "src/recovered/containers/ConstructElementStorage_0042d4a0.cpp"
+      },
+      "member_entries": [
+        "0x0042d4a0",
+        "0x0056cdd0",
+        "0x00635090",
+        "0x004f8b80",
+        "0x0046dc90",
+        "0x00605da0",
+        "0x0042b620",
+        "0x0042ce60",
+        "0x0042d430",
+        "0x004c2520",
+        "0x004f8ae0",
+        "0x004f8d20",
+        "0x0058f260",
+        "0x0059ffe0",
+        "0x006051f0",
+        "0x00621fa0",
+        "0x00682580"
+      ],
+      "evidence_notes": [
+        "docs/ORIGINAL_TARGET_BATCH_20261020_A14.md"
+      ],
+      "key_data": [
+        "Observed dispatch pointer00/backing04/signed count08/unknown byte0c/ownership0d; tail0e/0f untouched.",
+        "Element strides4,8 and3; mixed8 writes only word00/byte04, preserving padding.",
+        "Extension scalar1/2, empty16 and mixed16 elements; five actual derived constructor projections retain transient base/final dispatch and +10/+14 tail writes."
+      ],
+      "interactions": "Same storage-selection shape across distinct owner/element types; ordinary array operator new binds original782017, whose implementation remains scaffold. Real C++ element constructors retain actual initialization loops. Ownership is set even if allocation returns null. Supplied backing is initialized through placement array construction.",
+      "unknowns": [
+        "Concrete original game classes, dispatch hierarchy and byte0c meaning remain unknown. Equal offsets do not merge owner or element identities.",
+        "Compiler implicit vector iterator is explicitly omitted with zero source/library credit; original40aed0 remains scaffold.",
+        "Three ordinary induction-anchor misses and all four cookie constructor populations remain unaccepted; header retains three unused view hypotheses with zero credit."
+      ],
+      "shared_headers": [
+        "src/shared/array_element_storage_views.hpp",
+        "src/shared/array_extension_ordinary_views.hpp"
       ]
     }
   ],

@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 
 from coff import Coff
+from compiler_output import classify
 from source_paths import source_path
 from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
 
@@ -52,6 +53,7 @@ def validate_includes(data, headers):
     text = re.sub(tokens, lambda m: (' ' + '\n' * m[0].count('\n'))
                   if m[0].startswith(('/*', '//')) else m[0], text, flags=re.S)
     text = re.sub(r'^(\s*)%:', r'\1#', text, flags=re.M)
+    includes = set()
     for line in text.splitlines():
         directive = re.match(r'^\s*#\s*(\w+)', line)
         if not directive: continue
@@ -61,6 +63,23 @@ def validate_includes(data, headers):
         if name.startswith('include'):
             match = re.fullmatch(r'\s*#\s*include\s+"([^"\n]+)"\s*', line)
             require(match is not None and match[1] in headers, 'Untracked/noncanonical include dependency')
+            includes.add(match[1])
+    return includes
+
+
+def dependency_headers(audit, sources):
+    catalog = audit.document('manifests/original_target.json')
+    headers = validate_headers(audit.repository, catalog)
+    pending = set()
+    for source in sources:
+        pending.update(validate_includes(audit.read(source['source'], source['source_sha256']), headers))
+    seen = set()
+    while pending:
+        name = pending.pop()
+        if name in seen: continue
+        seen.add(name)
+        pending.update(validate_includes(headers[name], headers) - seen)
+    return [dict(path='src/' + name, sha256=sha(headers[name])) for name in sorted(seen)]
 
 
 def validate_catalog(repository, catalog):
@@ -139,6 +158,17 @@ class CanonicalAudit(Audit):
             candidates[row['method']] = candidate
             cases[(row['method'], row['variant'])] = dict(row, status='extent-exact')
         return candidates, inventory, gaps, cases, key
+
+    def compiler_output(self, owner, candidates, case, coff, inventory, gaps):
+        pid = next(iter(candidates.values()))['population']
+        populations = self.catalog.get('populations', [])
+        population = next((p for p in populations if p['id'] == pid), {})
+        reference = population.get('compiler_output_policy')
+        if reference is None: return []
+        compiler = self.document('manifests/toolchain.json')['compiler']
+        return classify(self, coff, reference, list(candidates.values()), case['options'], compiler,
+                        population['inventory_sha256'], population['gaps_sha256'],
+                        dependency_headers(self, list(candidates.values())), (inventory, gaps))
 
     def verify_fresh(self, destination, compiled_groups):
         # Full-file equality can hide omitted source behind original scaffold.

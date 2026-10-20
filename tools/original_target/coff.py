@@ -56,7 +56,8 @@ class Coff:
                 raise ValueError('Invalid COFF symbol section')
             extra = data[symbols_at + 18 * (index + 1):symbols_at + 18 * (index + 1 + auxiliary)]
             self.symbols[index] = dict(name=name, value=value, section=section, type=typ, storage=storage,
-                                       size=struct.unpack_from('<I', extra, 4)[0] if typ & 0x20 and auxiliary else 0)
+                                       size=struct.unpack_from('<I', extra, 4)[0] if typ & 0x20 and auxiliary else 0,
+                                       auxiliary=extra)
             index += 1 + auxiliary
         for section in self.sections:
             for offset, symbol, kind in section['relocs']:

@@ -51,16 +51,30 @@ assign author-independent review of changed acceptance/build logic when applicab
 Clearly distinguish automated exact checks, local reproduction and independent review.
 
 Prioritize likely accepted C/C++ body bytes per elapsed effort over interval
-counts. As easy repeated families diminish, develop reusable models for larger,
-less repetitive control flow alongside productive family sweeps. Preserve bounded
-mismatches and repair costs; do not let one difficult family monopolize recovery.
+counts. Before selecting a model, use existing inventories and a bounded search
+to estimate its larger plausible population and body-byte yield. Scale successful
+constructor, copy and related transformations across supported variants; a small
+demonstration should enable a broader sweep rather than become the default unit
+of delivery. As easy families diminish, develop reusable models for larger,
+less repetitive control flow. Preserve every refusal and bounded failed recipe.
+
+Normally keep one worker advancing a substantial population/model extension and
+the other a connected component when ready evidence supports that balance. Rotate
+review and assignments through the existing owner/two workers. This is flexible
+scheduling, not permanent lanes or extra workers. Avoid concentrating all three
+participants on successive small neighboring methods without an expected shared
+payoff; one difficult model must not monopolize recovery.
 
 Both medium workers may recover source when coverage/review demand permits.
 Rotate author-independent source/acceptance review through the owner or the other
 worker; a source author cannot provide the only review of that delivery. Keep
 private outputs and frozen inputs separate. Combine small ready families into
-larger acceptance checkpoints where practical, with strict per-region provenance/
-extent checks and one reviewed exact combined build. Keep at most four completed
+larger acceptance checkpoints before the full rebuild and repeated final reporting,
+with focused changed-source comparisons and required independent review during
+development. Preserve strict per-region provenance/extent checks and one reviewed
+exact combined build. Finish any running proof normally. Integrate promptly when
+dependencies or pending limits require it; do not wait indefinitely or invent a
+minimum-byte quota. Keep at most four completed
 unaccepted components overall, at most two per source worker; integrate promptly
 before inputs or deliveries become stale. Do not repeat unchanged reviews merely
 to give each small family a separate milestone.
@@ -68,8 +82,12 @@ to give each small family a separate milestone.
 Optimize source-model development and coordination throughput. Compilation,
 reproduction and composition currently cost little relative to checkpoint elapsed
 time; change build machinery only for a measured material bottleneck. Record
-accepted body bytes, useful elapsed scopes, failures and repair burden using the
-existing evidence. Usage efficiency remains unmeasured without reliable token data.
+accepted body-byte yield separately from architecture gains, attempted/accepted
+populations and failed models. Record a clearly named elapsed interval and available
+compiler/build/review/repair costs, distinguishing nested or concurrent scopes so
+they are not added twice. Use existing receipts; unavailable effort/usage remains
+explicit. More tests, documents or region counts alone do not establish improved
+useful output per elapsed effort. No benchmark or cache project is implied.
 
 Serialize the existing compiler/linker bottle on `shared/compiler.lock`; parallelize
 analysis/generation where independent. Do not change running proofs' inputs, share

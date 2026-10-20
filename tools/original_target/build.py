@@ -16,6 +16,7 @@ import time
 
 import pefile
 from canonical import CanonicalAudit, sha, source_path
+from coff import Coff
 from verify_manifest import require
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -113,8 +114,30 @@ def transferred_parts(audit, manifest):
                 'Transfer differs from verified fresh compiler extent')
         parts.append(('.text$%08x'%row['entry'],bytes(data)))
         rows.append(dict(entry=row['entry'], source=row['source'], source_sha256=row['source_sha256'],
-                         object_sha256=row['object_sha256'], transferred_sha256=sha(data), bytes=len(data)))
+                         object_sha256=row['object_sha256'], object=str(audit.path(row['object'])),
+                         section_index=symbol['section'], section_start=start, section_end=end,
+                         transferred_sha256=sha(data), bytes=len(data)))
     return parts, rows
+
+
+def verify_discard_transfer(audit, transfers, parts, container):
+    """Prove exact placement-only container, with no discarded input interval."""
+    parsed = Coff(container)
+    require([(s['name'], s['data']) for s in parsed.sections] == parts and
+            not parsed.symbols and not any(s['relocs'] for s in parsed.sections),
+            'Transferred container differs from verified placement plan')
+    discarded = getattr(audit, 'discarded_outputs', {})
+    receipts = []
+    for obj, components in discarded.items():
+        for component in components:
+            require(all(t['object'] != obj or t['section_index'] != component['section_index'] or
+                        t['section_end'] <= component['first'] or t['section_start'] >= component['last']
+                        for t in transfers), 'Discarded compiler output entered transfer plan')
+            receipts.append(dict(component, object=obj, object_sha256=audit.sha(audit.read(obj))))
+    return dict(status='verified-physical-prelink-omission', components=receipts,
+                accepted_container_sha256=sha(container), transferred_regions=len(transfers),
+                transferred_bytes=sum(t['bytes'] for t in transfers), original_image_credit=0,
+                scope='Only verified placement sections enter accepted.obj; raw compiler objects are not link inputs. Original helper scaffold remains.')
 
 
 def write_coff(parts):
@@ -136,7 +159,10 @@ def integrate(config, audit, manifest, destination):
         name=section.Name.rstrip(b'\0').decode()
         (scaffold/(name+'.bin')).write_bytes(section.get_data()[:min(section.Misc_VirtualSize,section.SizeOfRawData)])
     parts, receipts = transferred_parts(audit,manifest)
-    (destination/'accepted.obj').write_bytes(write_coff(parts))
+    container = write_coff(parts)
+    discard_receipt = verify_discard_transfer(audit, receipts, parts, container)
+    (destination/'accepted.obj').write_bytes(container)
+    write_json(destination/'discarded-output-receipt.json', discard_receipt)
     cursor=base+text.VirtualAddress; limit=cursor+min(text.Misc_VirtualSize,text.SizeOfRawData)
     asm=['# Explicit unrecovered original-byte scaffold.','.section .text,"xr"']
     text_path=scaffold/'.text.bin'
@@ -169,6 +195,10 @@ def integrate(config, audit, manifest, destination):
           '/fixed','/align:4096','/nodefaultlib','/incremental:no', '/out:'+win(destination/'linked.exe'),
           '/map:'+win(destination/'linked.map'),win(destination/'original.obj'),win(destination/'accepted.obj')]
     line='"'+win(config['linker'])+'" '+' '.join('"'+a+'"' for a in args)
+    require((destination/'accepted.obj').read_bytes() == container, 'Placement container changed before link')
+    discard_receipt['link_inputs'] = [dict(path=str(destination/name), sha256=sha((destination/name).read_bytes()))
+                                      for name in ['original.obj', 'accepted.obj']]
+    write_json(destination/'discarded-output-receipt.json', discard_receipt)
     wine_command(config,destination,[line],'link')
 
 
@@ -238,7 +268,14 @@ def main():
     destination.mkdir(parents=True,exist_ok=False)
     # Pin authored tools and source catalog at build start. Verify again at end.
     inputs=[args.manifest,REPOSITORY/'manifests/toolchain.json',
-            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','source_paths.py','verify_manifest.py','coff.py']]]
+            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py']]]
+    fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
+    for population in catalog['populations']:
+        reference = population.get('compiler_output_policy')
+        if reference:
+            policy_path = REPOSITORY/reference['path']
+            policy = audit.document(policy_path, reference['sha256'])
+            inputs.extend([policy_path, REPOSITORY/policy['original_identity']['readiness_path']])
     fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
     compiled=compile_sources(config,catalog,destination)
     manifest=audit.verify_fresh(destination,compiled)
@@ -248,8 +285,11 @@ def main():
     # Current source hash drift must not be hidden by the cached input snapshots.
     from canonical import validate_catalog
     validate_catalog(REPOSITORY,catalog)
+    for path, data in audit.blobs.items():
+        require(path.read_bytes() == data, 'Proof input changed during build: '+str(path))
     report.update(canonical_manifest_sha256=sha(args.manifest.read_bytes()),tracked_sources=len(catalog['regions']),
                   tracked_headers=catalog.get('headers', []),
+                  discarded_output_receipt_sha256=sha((destination/'discarded-output-receipt.json').read_bytes()),
                   body_bytes=manifest['body_bytes'],padding_bytes=manifest['frozen_padding_bytes'],
                   toolchain=tools,authored_dependencies=fingerprints,seconds=time.monotonic()-started,
                   compile_policy='Fresh accepted-only sources; historical population/option groups, no candidate-search matrices')
