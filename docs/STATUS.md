@@ -1,29 +1,30 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A6 are accepted; the goal remains active. Full decompilation and the later
+Batches A1–A7 are accepted; the goal remains active. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 
 | Scope | Verified starting point |
 | --- | --- |
 | Exact supplied input/output | 4,485,392 bytes; SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
-| Accepted nonoverlapping source regions | 6,522; not independently verified original functions |
-| C++-compiled matched body bytes | 192,249 |
-| Separate frozen NOP padding | 55,968 bytes |
-| Remaining original `.text` scaffold | 3,521,588 bytes; not all classified as code |
+| Accepted nonoverlapping source regions | 6,608; not independently verified original functions |
+| C++-compiled matched body bytes | 198,558 |
+| Separate frozen NOP padding | 56,539 bytes |
+| Remaining original `.text` scaffold | 3,514,708 bytes; not all classified as code |
 | Other original material | Data/resources; PE headers, file padding, overlay; implicit zero tail |
-| Source reproduction/build | Unchanged A5 plus freshly rebuilt request/cleanup populations; final composition exact in 37.250s |
+| Source reproduction/build | Unchanged A6 plus freshly rebuilt initializer/cleanup populations; final composition exact in 36.999s |
 | Library/game code split | Partial: 8,245 exact archive-section identity bytes; no blanket exclusion/source credit |
 | Native phase | Preserved at `3b46136`; adaptation deferred |
 
-[Batch A6](ORIGINAL_TARGET_BATCH_20261020_A6.md) identifies the latest accepted
+[Batch A7](ORIGINAL_TARGET_BATCH_20261020_A7.md) identifies the latest accepted
 manifest, source-reproduction commands, costs and independent review.
 [Batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md),
 [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md),
 [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md),
 [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md) and
-[A5](ORIGINAL_TARGET_BATCH_20261020_A5.md) remain preserved. The full-file ledger
+[A5](ORIGINAL_TARGET_BATCH_20261020_A5.md) and
+[A6](ORIGINAL_TARGET_BATCH_20261020_A6.md) remain preserved. The full-file ledger
 accounts for every file byte while preserving unresolved categories.
 [Build setup](ORIGINAL_TARGET_BUILD.md) retains the initial baseline and tools. [Handoff](HANDOFF.md) defines next work;
 [process](ORIGINAL_TARGET_PROCESS.md) defines the completion boundary.
@@ -47,3 +48,8 @@ baseline function rows byte-for-byte. A contradicted seeded non-return annotatio
 explained omitted cleanup fallthrough instructions. Thirteen unsupported original
 gaps remain refused; no compiler-derived bounds or cross-pass body/gap mixing.
 See A6 for the frozen original evidence, owner recheck and preserved unknown suffixes.
+
+A7 adds 31 initializer-like and 55 conditional cleanup intervals. The latter use
+55 independently refined original gap partitions; five unsupported endpoints
+remain refused. Initializer21 size misses remain preserved. New source/ABI/order,
+fresh COFF mappings and actual full output/ledger have independent artifact review.
