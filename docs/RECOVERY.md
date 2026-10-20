@@ -1,5 +1,13 @@
 # Recovery evidence — base RA2
 
+[Team expiration](TEAM_EXPIRATION_1006.md) now has267 complete Team34
+broadcast sequences and228 distinct-Team Foot/Infantry sequences. The same
+pointer-cleanup kernels retain real Tags without representing a Team as a Tag.
+Named child effects/startup remain supplied; actualAC0C18/Foot owner binding,
+observer notifications and exhausted tick8/live objectives remain unjoined.
+Next bind complete recipients to existing actors before actual teardown adoption.
+
+
 [Team exhaustion destruction](TEAM_DESTRUCTION_1006.md) now has266 complete
 parent/wrapper original sequences with supplied named children. Live observer/
 Type/member/Tag/registry ordering and low-bit free match; actual tick8/objectives
