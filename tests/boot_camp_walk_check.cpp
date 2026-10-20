@@ -1761,16 +1761,17 @@ int main(int argc,char** argv){try{
             require(child->regroupObjectiveTeam(),"Actual existing Team near regroup must complete on shared owners");
             for(const auto& [id,a]:child->actors())if(!child->player(id))require(a.teamLeader579==1&&!a.target494&&a.route[0]==-1&&a.object.mission.queuedA0==5,
                 "Actual regroup must promote near members, queue Guard and clear destinations");
-            auto attempted=scheduled->clone();bool anchorRefused=false;
-            try{attempted->tickObjectiveTeamRecruitment(true);}catch(const std::invalid_argument& error){
-                anchorRefused=std::string(error.what())=="Infantry resident admission requires recovery";
-            }
-            require(anchorRefused&&attempted->missionWorld().state().teamFlags[11]==1&&attempted->missionWorld().state().teamScriptCursor==-1,
-                "Actual activation must preserve its demonstrated other-GI anchor-admission blocker, not bypass it");
-            const auto full=snapshot(*scheduled);const auto fullMission=scheduled->missionWorld().state();bool refused=false;
-            try{scheduled->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
-            require(refused&&snapshot(*scheduled)==full&&sameMissionState(scheduled->missionWorld().state(),fullMission),
-                "Default activation tick must refuse before mutating actual Team/Script/member owners");
+            auto activated=scheduled->clone();activated->tickObjectiveTeamRecruitment();
+            const auto activeState=activated->missionWorld().state();
+            require(activeState.teamFlags[11]==1&&activeState.teamFlags[7]==0&&activeState.teamScriptCursor==-1&&activeState.teamMemberCount==4,
+                "Actual fifth tick must activate and finish near regroup through resident admission");
+            for(const auto& [id,a]:activated->actors())if(!activated->player(id))require(a.teamLeader579==1&&!a.target494&&a.route[0]==-1&&a.object.mission.queuedA0==5,
+                "Activated actual GIs must retain shared members and Guard destinations");
+            auto survivor=activated->clone();activated.reset();
+            const auto full=snapshot(*survivor);const auto fullMission=survivor->missionWorld().state();bool refused=false;
+            try{survivor->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
+            require(refused&&snapshot(*survivor)==full&&sameMissionState(survivor->missionWorld().state(),fullMission),
+                "Unjoined active Script tick must refuse before mutating cloned owners after source destruction");
             require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
                 "Diagnostic Team AI must preserve source owner and disabled live objectives");
         }
@@ -2027,6 +2028,10 @@ int main(int argc,char** argv){try{
         const auto unsupportedBefore=snapshot(trial);bool unsupportedRefused=false;
         try{(void)trial.clone();}catch(const std::invalid_argument& e){unsupportedRefused=std::string(e.what()).find("Team")!=std::string::npos;}
         require(unsupportedRefused&&snapshot(trial)==unsupportedBefore,"Unowned pointer clone refusal must preserve the source");diagnostic.team4c4=nullptr;
+        diagnostic.transport588=&unowned;const auto transportBefore=snapshot(trial);bool transportRefused=false;
+        try{(void)trial.clone();}catch(const std::invalid_argument&){transportRefused=true;}
+        require(transportRefused&&diagnostic.transport588==&unowned&&snapshot(trial)==transportBefore,
+                "Unsupported transport clone must preserve original ownership");diagnostic.transport588=nullptr;
         auto& mapDiagnostic=const_cast<MutableUnitMap&>(trial.map());
         const auto mapSlot=std::size_t(89*512+58);auto* savedCell=mapDiagnostic.table.at(mapSlot);mapDiagnostic.table.at(mapSlot)=nullptr;
         const auto splitBefore=snapshot(trial);bool splitRefused=false;

@@ -27,6 +27,7 @@ struct InfantryWalkState {
     double percentage468=0,multiplier470=1,veterancy118=0;
     const void* target494=nullptr;
     const void* effect25c=nullptr;
+    const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;
     MissionTagState* objectTag34=nullptr;
     std::int32_t teamGroup1ac=-1;std::uint8_t teamLeader579=0;
@@ -53,6 +54,8 @@ struct InfantryWalkType {
     int speed5a0=0,speedType5a4=0,image598=0;
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
     std::uint8_t trainAa0=0;
+    // Supplied stock zero startup; entered special resident paths refuse.
+    std::uint8_t admissionC10=0,admissionC11=0,admissionC14=0;
     InfantryWeaponSelectionType weaponSelection;
     std::uint8_t radarAA6=0,radarAA7=0,radarVeteran277=0,radarElite289=0; // Supplied type startup.
     std::uint8_t radarFlag1ff=0; // Supplied type startup; no inferred semantic name.

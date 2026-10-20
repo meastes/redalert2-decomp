@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_RESIDENT_ADMISSION_1006.md`. Complete ordinary friendly
+  E1 resident admission503190 now joins actual Team activation.518 original
+  calls retain repeated mission/kind/House/Walk queries, stationary count and
+  count3/full-occupation result6. The actual fifth explicit Team tick completes
+  activation/near regroup; active Script tick6 still refuses before mutation.
+  Null transport and zero special Type startup remain supplied; hostile/special/
+  transport/other-kind/overlay paths refuse. This supersedes the earlier anchor
+  blocker in TEAM_COHESION. No runtime scheduling/read expansion or workers.
+
+
 Read `docs/TEAM_COHESION_1006.md`. Complete6B9F40 and bounded activation caller
 paths have306 original sequences; spatial/command/anchor services are supplied in
 that parent proof. Actual near regroup succeeds on the recruited GI owners using

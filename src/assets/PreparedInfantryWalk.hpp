@@ -93,6 +93,15 @@ public:
             override.mission=[&a]{return unitDiscoveryMission(a.object.mission);};
             return footPermissionOverride({a.flag32d,a.flag32c,a.team4c4},override);
         };
+        s.resident=[&](int mover,int resident,int& stationary){
+            InfantryResidentServices r{a.transport588,b.type.admissionC10,b.type.admissionC11,b.type.admissionC14};
+            r.ally4E5580=[this](int left,int right){
+                return unit_admission_policy::house(admission_.gates.objects.at(left).owner,
+                    admission_.gates.objects.at(right).owner,admission_);
+            };
+            r.moving10=[this](int resident){return actors_.at(resident).unit.walk.moving34;};
+            return ordinaryInfantryResident(mover,resident,stationary,admission_,r);
+        };
         return ordinaryInfantryAdmission(id,membership_.cellId(c),d,l,previous,consult,admission_,
             {a.flag32d,a.special370,b.type.speedType5a4,globals_.loading},s);
     }

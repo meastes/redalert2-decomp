@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Friendly Infantry admission](INFANTRY_RESIDENT_ADMISSION_1006.md) now closes
+actual activation's other-GI anchor blocker.518 complete original503190 calls
+verify ordinary friendly E1 lists, mission/kind/House/Walk queries, stationary
+count and occupation tail. The actual fifth Team tick completes activation/near
+regroup on four existing tutorial GIs; the sixth active-Script tick still refuses
+before mutation. Null transport/zero special Type startup remain supplied, and
+unsupported branches remain guarded. No live AI/sight/objective scheduling or
+runtime-read expansion. Next recover entered active Script/command50/20 effects.
+
+
 [Team regroup and activation](TEAM_COHESION_1006.md) now recover complete6B9F40
 and complete-to-return initial activation -> regroup caller paths with306 original
 sequences. Spatial/command/anchor services remain supplied in that parent proof.

@@ -25,7 +25,7 @@ BorrowedUnitAdmissionWorld bindWorld(UnitAdmissionWorld& w){
 }
 void guards(){
     UnitAdmissionWorld w;std::vector<int> slots(262144,0);w.gates.slots=slots;w.gates.fallbackCell=0;
-    w.gates.cells[0]={};w.cells[0]={};w.gates.houses[0]={0,1};w.gates.objects[0].owner=0;
+    w.gates.cells[0]={};w.cells[0]={};w.gates.houses[0]={0,1};w.gates.objects[0].owner=0;w.gates.objects[1].owner=0;
     for(int d=0;d<8;++d){const auto [x,y]=directionOffset(d);w.directions[std::size_t(d)]={std::int16_t(x),std::int16_t(y)};}
     std::array<std::uint32_t,108> speeds;speeds.fill(0x3f800000);int overlay=-1,speedType=1,loading=1,queries=0;
     std::uint8_t flag32d=0,flag370=0;InfantryAdmissionActor actor{flag32d,flag370,speedType,loading};
@@ -45,6 +45,24 @@ void guards(){
     w.cells[0].registry=0;w.registry.push_back(UnitAdmissionRegistry{{0,0},2});
     missing.registryOrigin=[](int){return TerrainCellPoint{1,0};};
     if(ordinaryInfantryAdmission(0,0,8,0,0,1,world,actor,missing)!=0)throw std::runtime_error("Distinct registry points ignored");
+    // Native live-owner/refusal coverage; original matrix separately verifies
+    // the supported complete caller path and its repeated child queries.
+    const void* transport=nullptr;std::uint8_t c10=0,c11=0,c14=0,moving=0;
+    w.gates.objects.at(0).mission.mission98=12;w.gates.objects.at(1).kind=15;
+    InfantryResidentServices rs{transport,c10,c11,c14};rs.ally4E5580=[](int,int){return true;};rs.moving10=[&](int){return moving;};
+    int stationary=0;
+    const auto resident=[&]{return ordinaryInfantryResident(0,1,stationary,world,rs);};
+    if(resident()||stationary!=1)throw std::runtime_error("Stationary Infantry not counted");
+    moving=255;if(resident()||stationary!=1)throw std::runtime_error("Raw moving byte not preserved");
+    const auto reject=[&]{try{resident();}catch(const std::invalid_argument&){return;}throw std::runtime_error("Unsupported resident accepted");};
+    transport=&w;reject();transport=nullptr;c14=1;reject();c14=0;
+    w.gates.objects.at(0).mission.mission98=5;c11=128;reject();c11=0;
+    if(resident())throw std::runtime_error("Ordinary mission5 with zeroC11 refused");
+    for(int mission:{7,8,9,11}){w.gates.objects.at(0).mission.mission98=mission;reject();}
+    w.gates.objects.at(0).mission.mission98=17;c10=1;reject();c10=0;
+    w.gates.objects.at(0).mission.mission98=12;w.gates.objects.at(1).kind=6;reject();w.gates.objects.at(1).kind=15;
+    rs.ally4E5580=[](int,int){return false;};reject();rs.ally4E5580={};reject();
+    rs.ally4E5580=[](int,int){return true;};rs.moving10={};reject();
     std::cout<<"Infantry borrowed ownership, raw speed and entered child guards PASS\n";
 }
 }
@@ -53,7 +71,9 @@ int main(int argc,char** argv){try{
     if(argc==2&&std::string(argv[1])=="--guards"){guards();return 0;}
     if(argc!=1)throw std::invalid_argument("Unexpected Infantry argument");
     std::string line;while(std::getline(std::cin,line)){
-        std::istringstream in(line);char op=0;in>>op;std::array<int,9> permissionOptions{};const bool permissionJoin=op=='P';
+        std::istringstream in(line);char op=0;in>>op;std::array<int,8> residentOptions{};const bool residentJoin=op=='J';
+        if(residentJoin){for(auto& v:residentOptions)v=number(in,0,255);in>>op;}
+        std::array<int,9> permissionOptions{};const bool permissionJoin=op=='P';
         if(permissionJoin){for(auto& v:permissionOptions)in>>v;if(!in)throw std::invalid_argument("Permission options");
             for(int i=0;i<4;++i)if(permissionOptions[std::size_t(i)]<0||permissionOptions[std::size_t(i)]>255)throw std::invalid_argument("Permission byte");in>>op;}
         if(op!='I')throw std::invalid_argument("Infantry input needs I prefix");
@@ -112,7 +132,16 @@ int main(int argc,char** argv){try{
                 return footPermissionOverride({flag32d,overrideFlag,team},override);
             };
         }
+        if(residentJoin)for(auto& [id,g]:w.gates.objects)g.kind=15;
         auto borrowed=bindWorld(w);
+        const void* transport=nullptr;
+        const auto c10=std::uint8_t(residentOptions[5]),c11=std::uint8_t(residentOptions[6]),c14=std::uint8_t(residentOptions[7]);
+        if(residentJoin)services.resident=[&](int mover,int resident,int& count){
+            InfantryResidentServices r{transport,c10,c11,c14};
+            r.ally4E5580=[&](int left,int right){return unit_admission_policy::house(w.gates.objects.at(left).owner,w.gates.objects.at(right).owner,borrowed);};
+            r.moving10=[&](int id){event('v',id,residentOptions[std::size_t(id)]);return std::uint8_t(residentOptions[std::size_t(id)]);};
+            return ordinaryInfantryResident(mover,resident,count,borrowed,r);
+        };
         const int previousMode=std::fegetround();std::fesetround(w.gates.tick%2?FE_UPWARD:FE_DOWNWARD);
         const int steps=number(in,1,128);
         for(int j=0;j<steps;++j){char k=0;in>>k;const int mover=number(in,0,0),target=number(in,0,2);

@@ -1,5 +1,9 @@
 # Team activation, regroup and the entered anchor blocker
 
+Successor: [INFANTRY_RESIDENT_ADMISSION_1006.md](INFANTRY_RESIDENT_ADMISSION_1006.md)
+closes the actual other-GI anchor blocker and completes the fifth explicit tick.
+The refusal/default-boolean descriptions below preserve this earlier checkpoint.
+
 Complete regroup6B9F40 now has a readable borrowed-owner kernel. Its near-side
 path runs on the actual recruited tutorial GIs, promotes nearby members, queues
 Guard and clears destinations through existing Infantry/Walk owners. A separate
