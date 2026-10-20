@@ -1757,10 +1757,20 @@ int main(int argc,char** argv){try{
             }
             for(const auto& [id,a]:scheduled->actors())require(bool(a.team4c4)==!scheduled->player(id),
                 "Team AI recruitment must preserve player isolation on actual actors");
+            auto child=scheduled->clone();
+            require(child->regroupObjectiveTeam(),"Actual existing Team near regroup must complete on shared owners");
+            for(const auto& [id,a]:child->actors())if(!child->player(id))require(a.teamLeader579==1&&!a.target494&&a.route[0]==-1&&a.object.mission.queuedA0==5,
+                "Actual regroup must promote near members, queue Guard and clear destinations");
+            auto attempted=scheduled->clone();bool anchorRefused=false;
+            try{attempted->tickObjectiveTeamRecruitment(true);}catch(const std::invalid_argument& error){
+                anchorRefused=std::string(error.what())=="Infantry resident admission requires recovery";
+            }
+            require(anchorRefused&&attempted->missionWorld().state().teamFlags[11]==1&&attempted->missionWorld().state().teamScriptCursor==-1,
+                "Actual activation must preserve its demonstrated other-GI anchor-admission blocker, not bypass it");
             const auto full=snapshot(*scheduled);const auto fullMission=scheduled->missionWorld().state();bool refused=false;
             try{scheduled->tickObjectiveTeamRecruitment();}catch(const std::invalid_argument&){refused=true;}
             require(refused&&snapshot(*scheduled)==full&&sameMissionState(scheduled->missionWorld().state(),fullMission),
-                "Unjoined activation tick must refuse before mutating actual Team/Script/member owners");
+                "Default activation tick must refuse before mutating actual Team/Script/member owners");
             require(snapshot(trial)==unchanged&&sameMissionState(trial.missionWorld().state(),unchangedMission),
                 "Diagnostic Team AI must preserve source owner and disabled live objectives");
         }

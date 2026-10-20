@@ -1,5 +1,62 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: regroup recovered; actual activation anchor blocked — 2026-10-19
+
+Read [TEAM_COHESION_1006.md](TEAM_COHESION_1006.md). Complete6B9F40 now has a
+readable borrowed-owner kernel.306 original sequences include101 complete-to-return
+initial6B7AD0 activation -> regroup paths with actual readiness/sum, Script reset/
+current, E1 member-byte and mission getter/queue children. Distance, destination,
+target-clear, nearby/map and anchor services remain supplied in that parent proof.
+Ordered Team/member/Script/mission stores and queries match. Actual near regroup
+separately runs on the recruited GIs using existing Cell numeric/table-sqrt,
+mission queue and Infantry destination kernels: it promotes near members, queues
+Guard5 and clears their destinations/routes. This is a child composition, not a
+completed actual fifth tick or first objective. Stock range initialization and
+startup/Type/global/registry/presentation associations remain supplied.
+
+The actual fifth tick demonstrates an earlier blocker. Activation marks all579
+fields, changing anchor6B9610's averaging set. The selected Cell then reaches
+permission194/503190 with another GI resident and refuses at `Infantry resident
+admission requires recovery`. The explicit true activation attempt retains prior
+original stores on a disposable clone; no completed activation is claimed.
+Default ticks retain refusal before mutation, and live step()/SDL scheduling
+remains off. Next identify the actual selected member/Cell/resident arguments
+and recover that bounded complete other-Infantry admission path on shared owners.
+Do not empty the list, redirect the anchor or synthesize permission. After that,
+finish actual activation and entered Script advancement/dispatch50/20 children.
+The short FIRST_DAY1_TRANSITION blockers remain; no synthetic objective success.
+Inspection leads are in `private/team-activation-20261019/inspection/`.
+
+236 normal/235 ASan/UBSan CTests,32 focused Python guards, both actual-owner checks
+and256-tick desktop SDL pass. Each current build reuses306 cohesion/activation+
+369 schedule+562 readiness+202 recruitment+237 membership+330 admission+291 child
+construction+386 Team construction+10 E1 Walk original sequences:2,693 hits/zero
+misses. Native always runs; original origins retain separate scopes. SDL keeps
+right-frame6/left-frame2, selection/movement/Stop/repeated orders/pause and disabled
+objectives. Local verification is not independent acceptance, original startup,
+whole-frame/game fidelity or a complete nested-original production activation.
+
+Final four-member original generation.554s (prior three-member origin.417s); final normal build17.917s; sanitizer configure20.988s/
+build20.758s; owners6.331/89.440s; CTest2.077/6.300s; Python1.098s; SDL6.025s.
+Cohesion replays.530/.863s; other relevant audited replays.280-.486s; E1 replay
+2.225/1.423s. Concurrent costs are nonadditive. Initial full builds21.620s and
+sanitizer configure27.523s/build21.080s preceded the discovered actual-owner
+failure; that scope and failed owner log remain preserved. Initial/focused
+configure/builds/owner checks, inspection/repair and total wall time are unmeasured.
+An initial Python row-guard assertion used newly valid event10; corrected invalid
+code17. Four-member fixture coverage required a new original origin; the earlier
+three-member scope is preserved. No unchanged original matrix was regenerated. Final logs/commands/audits/costs:
+Final four-member fixture replay costs are.306/.456s; repeated CTests1.811/3.953s
+and Python.479s. The focused fixture-runner rebuild costs are unmeasured.
+Actual-owner and SDL checks above retain their unchanged application-input scope.
+`private/team-activation-20261019/validation-a2/` plus final four-member
+`validation-a3/`; receipt:
+`private/team-activation-receipt-a1.json`. Sanitizer SDL app is not built.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Only Apple Silicon macOS tested; both games incomplete,
+goal active. No workers, new runtime reads, Windows actions/transfers, downloads,
+system/Xcode/DRM changes or proprietary tracked files.
+
 ## First Day 1 transition: original initial Team AI ticks — 2026-10-19
 
 Read [TEAM_RECRUITMENT_SCHEDULE_1006.md](TEAM_RECRUITMENT_SCHEDULE_1006.md).

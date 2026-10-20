@@ -72,7 +72,11 @@ now have original comparisons and explicit actual-owner composition;
 [The initial Team AI path](TEAM_RECRUITMENT_SCHEDULE_1006.md) now composes
 readiness/anchor/recruitment/House/member query and actual null-target6BA1A0
 return on shared owners. Four explicit ticks recruit four GIs; activation on the
-next tick,6B9F40 and Script dispatch remain unjoined.6BA600 is not entered on
+next tick and Script dispatch remain unjoined. [Regroup6B9F40 and bounded
+activation](TEAM_COHESION_1006.md) now have original comparisons; actual near
+regroup succeeds separately, while fifth-tick anchor refresh demonstrates the
+503190 other-Infantry admission blocker. Recover that actual resident branch
+before activation/Script wiring.6BA600 is not entered on
 this demonstrated null-target initial path. Recruiting caller6B91C0 kind16, ordinary target clear,
 AddMember6B8CC0 and normal anchoring now have original comparisons and explicit
 actual-owner composition.

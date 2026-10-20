@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
 #include "sim/TeamAdmission.hpp"
+#include "sim/TeamCohesion.hpp"
+#include "assets/MapWallOwner.hpp"
 #include "sim/TeamMembership.hpp"
 #include "sim/TeamRecruitment.hpp"
 #include "sim/MissionScriptState.hpp"
@@ -387,14 +389,49 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
     };
     selectTeamMemberAnchor(team,services);
 }
-void BootCampWalkWorld::tickObjectiveTeamRecruitment(){
+bool BootCampWalkWorld::regroupObjectiveTeam(TeamConstructionRecord& team){
+    // Supplied stock Rules initialization. Exact key/field loads are inspected,
+    // but the general original INI conversion/default initialization is unjoined.
+    if(rules_.number("General","Stray")!=2.0||rules_.number("General","RelaxedStray")!=3.0)
+        throw std::invalid_argument("Only supplied stock Team regroup ranges are bound");
+    const auto idOf=[&](const void* p){for(const auto& [id,a]:actors_)if(p==&a)return id;throw std::invalid_argument("Foreign actual regroup member");};
+    TeamCohesionServices services{globals_.loading,actors_.size()};
+    services.foot=[&](const void* p){auto& a=actors_.at(idOf(p));return TeamCohesionFoot{p,a.teamNext4c8,a.onMap7d,a.health6c,a.flag76,a.teamLeader579,a.target494,positions_.at(idOf(p)).alternate228};};
+    services.script668870=[&]{return missionWorld_->objectiveTeamScriptAction().action;};
+    services.range=[](bool relaxed){return relaxed?768:512;};
+    services.distance5D4C00=[&](const void* p,const void* target){
+        if(!target)return 0; // Complete original null-target return.
+        // Keep the already verified nonbuilding Cell-target numeric kernel;
+        // no host sqrt or distance-to-synthetic-objective replacement.
+        return wallOwnerCellDistance(actors_.at(idOf(p)).ground.position,walking_->targetCoordinates(target),numbers_.squareRoot);
+    };
+    services.kind2C=[&](const void* p){return actors_.at(idOf(p)).object.kind;};
+    services.mission16C=[&](const void* p){return unitDiscoveryMission(actors_.at(idOf(p)).object.mission);};
+    services.queue1D0=[&](const void* p,int mission,int flag){if(flag)throw std::invalid_argument("Immediate regroup mission unjoined");queueUnitDiscoveryMission(actors_.at(idOf(p)).object.mission,mission);};
+    services.target370=[&](const void* p,const void* target){
+        if(target)throw std::invalid_argument("Nonnull regroup combat target unjoined");const auto id=idOf(p);auto& a=actors_.at(id);
+        clearInfantryRecruitTarget(positions_.at(id).alternate228,a.state5ac,a.route[0],a.targetFlag404,a.targetFlag57e);
+    };
+    services.destination410=[&](const void* p,const void* target,int flag){walking_->order(idOf(p),target,std::uint8_t(flag));};
+    // Far-side nearby4C8AF0/map548070 are intentionally unbound. Their entered
+    // branches refuse; existing supported near-side commands use actual owners.
+    return regroupTeamMembers(team,services);
+}
+bool BootCampWalkWorld::regroupObjectiveTeam(){return missionWorld_->regroupObjectiveTeam([&](TeamConstructionRecord& team){return regroupObjectiveTeam(team);});}
+void BootCampWalkWorld::tickObjectiveTeamRecruitment(bool attemptActivation){
     missionWorld_->tickObjectiveTeamRecruitment(
         [&](TeamConstructionRecord& team,TeamMembershipType& type){selectObjectiveTeamAnchor(team,type);},
         [&](std::int32_t slot){(void)recruitObjectiveTeamSlot(slot);},
         [&](const void* member)->std::uint32_t{
             for(const auto& [id,a]:actors_)if(member==&a)return a.disabled205; // Complete E1 virtual1C0 ->6D6E00.
             throw std::invalid_argument("Foreign actual Team AI member");
-        });
+        },[&](const void* p)->const void*{
+            for(const auto& [id,a]:actors_)if(p==&a)return a.teamNext4c8;
+            throw std::invalid_argument("Foreign actual activation member");
+        },[&](const void* p,std::uint8_t value){
+            for(auto& [id,a]:actors_)if(p==&a){a.teamLeader579=value;return;}
+            throw std::invalid_argument("Foreign actual activation leader");
+        },[&](TeamConstructionRecord& team){return std::uint32_t(regroupObjectiveTeam(team));},attemptActivation);
 }
 bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
     const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};

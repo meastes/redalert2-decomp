@@ -1,5 +1,10 @@
 # Original initial Team AI recruitment on Boot Camp owners
 
+Successor: [Team regroup/activation recovery](TEAM_COHESION_1006.md) now verifies
+those parent algorithms. Actual near regroup succeeds; fifth-tick anchor refresh
+still refuses its entered503190 other-Infantry resident branch before regroup.
+Default fifth-tick refusal remains; Script dispatch and scheduling stay off.
+
 An explicit original AI tick now recruits one existing GI per underfilled
 TaskForce slot, including readiness, anchoring, House gates, the actual member
 query and the entered continuation. The actual tutorial has one slot requiring

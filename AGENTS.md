@@ -70,6 +70,17 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TEAM_COHESION_1006.md`. Complete6B9F40 and bounded activation caller
+paths have306 original sequences; spatial/command/anchor services are supplied in
+that parent proof. Actual near regroup succeeds on the recruited GI owners using
+existing kernels. Actual fifth-tick activation changes the anchor averaging set
+and refuses503190's other-Infantry resident branch. Default ticks refuse before
+mutation; explicit true activation attempts are disposable diagnostics with prior
+stores retained. Next recover that actual admission branch, not an empty-list or
+anchor-redirection workaround. Script dispatch and runtime scheduling remain off;
+stock range initialization is supplied. No workers/new runtime reads.
+
+
 Read `docs/TEAM_RECRUITMENT_SCHEDULE_1006.md`. Complete-to-return initial
 Team AI6B7AD0 now composes actual readiness/House/E1 query/null-target6BA1A0
 with existing anchor/recruitment kernels.369 original sequences and actual-owner
