@@ -37,6 +37,10 @@ struct InfantryWalkState {
     std::uint32_t valueD8=0; // Supplied startup; Script50 stores the raw argument.
     const void* transport588=nullptr; // Supplied startup, guarded resident admission.
     const void* teamNext4c8=nullptr;
+    // Persistent supplied startup; complete Team RemoveMember writes these.
+    std::int32_t mission9c=-1;
+    const void* teamLink498=nullptr;const void* teamTarget22c=nullptr;
+    std::uint8_t teamFlag5a2=0,flag37d=0;
     MissionTagState* objectTag34=nullptr;
     std::int32_t teamGroup1ac=-1;std::uint8_t teamLeader579=0;
     std::uint8_t targetFlag404=0,targetFlag57e=0; // Supplied startup; original clear writes.

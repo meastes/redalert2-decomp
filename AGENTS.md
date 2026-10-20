@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_MEMBER_REMOVAL_1006.md`. Complete6B8FB0 now unlinks the actual
+  handed-over GIs through an explicit seam;465 original parent sequences retain
+  supplied named children. Preserve signed scan/unsigned slot tests, saved task/
+  successor, wrapped counters/threat, late resume/leadership and player Tag retention.
+  Actual clones remove four and one released GI finishes a production move. Team
+  destructor/eighth tick and live SDL objectives remain guarded. Next complete
+  exhaustion6B807A/6BE740/6B7770 and its other entered children on existing owners.
+  No synthetic link clearing, workers or runtime-read expansion.
+
 - Read `docs/TEAM_COMMAND20_1006.md`. The seventh explicit tick now executes20/13
   on all four actual GIs using existing House lookup/transfer/radar owners.
   Preserve saved next/method before lookup, ignored child result and live later

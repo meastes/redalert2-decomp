@@ -1,5 +1,58 @@
 # Handoff — original Boot Camp recovery
 
+## First Day1 transition: actual Team member unlink — 2026-10-20
+
+Read [TEAM_MEMBER_REMOVAL_1006.md](TEAM_MEMBER_REMOVAL_1006.md). Complete6B8FB0
+now unlinks actual handed-over GIs on the existing Team/GI/House/Tag/mission
+owners. It preserves foreign-Team5A2 store/early return, live saved-TaskForce
+scan, signed/unsigned slot distinction, wrapped counters/threat, saved successor,
+late resume and leader promotion. Four actual members are removed in nontrivial
+order; their player ownership, Tag and Guard mission survive source destruction.
+One released GI completes a neighboring-Cell move through production commands/
+ticks. This explicit native seam does not execute the actual Team destructor or
+finish Script exhaustion; tick8/live objectives stay guarded.
+
+465 exact-base original parent sequences have supplied named children; earlier
+child originals and actual native composition retain separate scopes. Complete
+parent is526 bytes/167 instructions. Exact e6418111/4,485,392 bytes retains
+embedded1.08 versus supplied1.006/reported no-CD and unverified pristine lineage.
+Startup/TaskForce association, route/schedule/presentation remain supplied or
+approximate. No new external code/dependency, worker, Windows action, runtime
+executable read or original execution in the app. The old resume body is shared
+by House transfer and unlinking through one synchronous helper.
+
+252 normal/251 sanitizer CTests,56 Python tests, both actual-owner checks and
+256-tick desktop SDL pass. Each profile covers36,949 distinct original sequences,
+all hits/zero misses:465 new removal,237 retained membership and36,247 prior.
+Normal also replays465 canonical a3 answers after a driver scope-description
+correction; earlier receipts retain their own identities. Existing original
+families were not regenerated. SDL retains right6/left2 facing and ordinary
+controls; it does not prove live removal or objective completion. Local validation
+is not independent acceptance/whole-game fidelity; only Apple Silicon macOS tested.
+
+Builds22.054/33.070s, CTests3.718/8.430s, owners36.317/115.241s,
+Python2.587s and SDL9.982s. Canonical generation.191s/native.054s/driver.540s;
+replay drivers1.036/.470s. Some durations overlap and are not additive. Initial
+configure/fixture build/repair/edit/review/inspection, initial owner run, targeted
+move-check rebuild and total wall time were not separately measured. Attempt a1
+hit the original out-of-domain slot6/negative-count write; corrected465-case a2
+passed. Canonical a3 follows the driver description's source-identity change;
+all earlier artifacts remain unchanged. No native result caching or inventory/
+closed-finalizer work was added.
+
+Canonical `private/team-teardown-20261020/removal-fresh-a3/expected.json`, SHA256
+`a334cbfd666a15831d9710e9b2c20e41f66daa2ecf4fa03763f01700c84cb294`.
+Commands: subsystem note and `private/team-teardown-20261020/validate.py`;
+results/costs: `validation-a1/`, `private/team-member-removal-receipt-a1.json`.
+Next recover exhaustion6B807A/virtual20 ->6BE740 ->complete6B7770 and its other
+entered children, composing this actual unlink and existing broadcast/vector
+owners. Private full destructor/wrapper inspection is a lead, not a proof; do
+not adopt no-op recipients or manually clear Team links. Genuine scheduling and
+remaining objective children still precede ordinary SDL first-objective acceptance.
+Both games remain incomplete and the reconstruction goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day1 transition: actual Team command20 handover — 2026-10-20
 
 Read [TEAM_COMMAND20_1006.md](TEAM_COMMAND20_1006.md). The seventh explicit tick

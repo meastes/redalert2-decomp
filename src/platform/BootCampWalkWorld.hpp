@@ -80,6 +80,7 @@ private:
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
     std::uint32_t infantryCost(const void* type,const void* house)const;
     // Discarded clone only. Completes bounded ordinary E1 transfer; no live Team/SDL adoption.
+    void resumeInfantryOwned(int id,const void* first,std::uint32_t second);
     bool attemptHouseTransferOwned(int id,int nextHouse,RadarStorage&,std::span<const std::int32_t,18>);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);
@@ -134,6 +135,7 @@ public:
     bool canAdmitToObjectiveTeam(int id,std::int32_t& slot)const;
     bool addToObjectiveTeam(int id); // Explicit composition, never step()/SDL.
     bool regroupObjectiveTeam(); // Explicit borrowed-owner child check.
+    bool removeFromObjectiveTeam(int id); // Explicit complete unlink, unscheduled.
     // Explicit bounded recruitment/activation/Script50/20 tick, unscheduled.
     // Transfer requires borrowed radar and all18 threat-table inputs.
     void tickObjectiveTeamRecruitment(RadarStorage* radar=nullptr,std::span<const std::int32_t> threatTables={});
