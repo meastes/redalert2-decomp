@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[First Day1 transition](FIRST_DAY1_TRANSITION.md) is the immediate capability
+priority. Complete [Team factory6BEC80](TEAM_CREATION_1006.md) now composes with
+action4 and the existing mission owner.382 original roots verify factory and
+caller ordering; the actual loading1 path bypasses limits and requests156 bytes
+then6B7430(Type,House,0). That constructor remains a supplied request recorder,
+so this creates no Team/members. Next follow that entered constructor/member path.
+Persistent arrival/sight, initial mission scheduling and required child effects
+remain before live Objective1. General alpha startup is not a blanket lesson
+prerequisite without an entered path; existing native presentation adapters stay
+explicitly supplied.228/227 CTests, both owners and SDL walking pass.
+
 [Object placement](OBJECT_UNLIMBO_1006.md) now recovers complete5D3890 paths
 without entered radial creation, including its inline AlphaImage producer.624
 original roots compare1,052 ordered byte stores and all supplied child requests.

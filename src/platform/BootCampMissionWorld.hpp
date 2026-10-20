@@ -164,8 +164,8 @@ public:
         std::uint32_t soundVolumeBits=0;
         bool soundController=false;
         // Action4 parent/global order is recovered. TeamType association and
-        // child spawning remain supplied.
-        std::size_t createTeamRequests=0;
+        // factory is recovered; constructor/member spawning remain supplied.
+        std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
         std::string createTeamId;
         std::int32_t createTeamArgument=-1;
         std::uint32_t teamCreationDepth=0,createTeamDepthAtCall=0;
