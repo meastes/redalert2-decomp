@@ -1,5 +1,54 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: bounded E1 House-transfer parent — 2026-10-19
+
+Read [TECHNO_HOUSE_TRANSFER_1006.md](TECHNO_HOUSE_TRANSFER_1006.md).
+Complete-to-return6CD940 E1 and complete4CA7D0 now have616 original sequences
+with actual House accounting, country getter, null-controller, disabled-sidebar
+and null-radio backing children. Preserve clear/destination/controller/removal/
+notification-before-cost, wrapped accounting/threat, live76 after cleanup, owner/
+local372 order and wrapper literal1/low-byte gates. All remaining named effects
+and startup remain supplied in that parent proof; no full transfer is claimed.
+
+A private discarded actual-GI/world clone binds the prefix to existing target,
+destination and House registration owners and reaches explicit6CED90 refusal.
+Same-House no-op, partial registered-count mutation, unchanged active/owner/new
+House, warm clones/source destruction and nonnull408 clone refusal pass. No
+command20, seventh Team tick, step/SDL, arrival sight or objective progress is
+introduced. Next recover complete null-attacker6CED90: it still queries Type/
+cost, can raise Tag48/29, increments old House5360 and uses6331A0/6331E0.
+The recruited GIs carry the existing Team Tag07CABA4C/Trigger07CAA20C with
+FriendlyFire event7/value1. Do not skip those effects or make recorded requests
+successful transfer. Later reference cleanup/draw/threat/sight joins remain.
+FIRST_DAY1_TRANSITION's instructions/scheduling/ordinary-objective gates remain.
+
+239 normal/238 sanitizer CTests,45 Python guards, both actual-owner checks and
+256-tick desktop SDL pass. Each current build replays5,548 original sequences:
+616 new transfer plus prior4,932 accounting/Team/resident/E1, all hits/zero misses;
+native always runs. Old66 permission origin retains its earlier identity mismatch
+and exclusion. SDL retains horizontal right6/left2 and ordinary controls, with
+objectives off. Local verification only; no independent acceptance, original
+startup, complete transfer, original frame or whole-game fidelity claim.
+
+Original generation1.014s; transfer native/sanitizer replay.359/.777s; normal
+build88.212s; sanitizer configure16.713/build34.524s; owner checks29.350/96.526s;
+CTests3.657/7.216s; Python1.496s; desktop SDL9.957s. Other replays.248-3.423s,
+including E1 Walk1.104/2.108s. Concurrent costs are nonadditive. Initial configure/
+focused build, inspection/repair, one-case probes and total wall time unmeasured.
+Initial sandbox Unicorn probes terminated before an origin; a one-case CC backing
+read failure was repaired before the one immutable original generation. The
+sandbox SDL attempt failed for unavailable displays (4.039s); its log/scope remain
+separate from the successful desktop retry. No review rejection or unchanged
+original regeneration, receipt relabeling or running-input change occurred.
+
+Exact commands/costs/reports/audits: `private/techno-transfer-20261019/validation-a1/`;
+original `fresh-a1/`; receipt `private/techno-house-transfer-receipt-a1.json`.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`;
+relaunch a running app. Apple Silicon macOS only tested; sanitizer SDL app not
+built. Both games remain incomplete and the goal stays active. No workers,
+new runtime executable reads, Windows actions/transfers, downloads, system/Xcode/
+DRM changes or tracked proprietary files.
+
 ## First Day 1 transition: shared Infantry House accounting — 2026-10-19
 
 Read [HOUSE_INFANTRY_ACCOUNTING_1006.md](HOUSE_INFANTRY_ACCOUNTING_1006.md).

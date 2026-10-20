@@ -1487,3 +1487,7 @@ add_test(NAME team-cohesion-domain COMMAND team-cohesion-vectors --guards)
 add_executable(house-infantry-accounting-vectors tests/house_infantry_accounting_vectors.cpp)
 target_include_directories(house-infantry-accounting-vectors PRIVATE src)
 add_test(NAME house-infantry-accounting-domain COMMAND house-infantry-accounting-vectors --guards)
+
+add_executable(techno-house-transfer-vectors tests/techno_house_transfer_vectors.cpp)
+target_link_libraries(techno-house-transfer-vectors PRIVATE ra2_sim)
+add_test(NAME techno-house-transfer-domain COMMAND techno-house-transfer-vectors --guards)

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
+#include "sim/TechnoHouseTransfer.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamCohesion.hpp"
 #include "sim/TeamScript.hpp"
@@ -261,7 +262,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
         throw std::invalid_argument("Foreign Boot Camp preview Cell target");
     };
     for(auto& [id,a]:out->actors_){
-        if(a.walk.inProcessing35||a.effect25c||a.transport588)
+        if(a.walk.inProcessing35||a.effect25c||a.transport588||a.controller408)
             throw std::invalid_argument("Boot Camp preview requires idle dispatch and owned effect/Team bindings");
         if(a.team4c4){
             if(a.team4c4!=missionWorld_->objectiveTeamIdentity())throw std::invalid_argument("Foreign cloned GI Team");
@@ -397,6 +398,41 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
         return walking_->admission(actorId(member),cell,direction,level,previous,consult);
     };
     selectTeamMemberAnchor(team,services);
+}
+bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse){
+    // This method is private and used only on a discarded diagnostic clone.
+    // Never call from Team command20, step or SDL before entered children join.
+    auto& a=actors_.at(id);auto& old=missionWorld_->house(a.object.mission.owner);
+    auto& next=missionWorld_->house(nextHouse);const void* local=&missionWorld_->house(missionWorld_->currentHouse());
+    TechnoHouseTransferActor actor{&a,a.flag76,a.object.flags14,a.ground.position,a.threat400,a.object.mission.field372,
+        [&]()->const void*{return &missionWorld_->house(a.object.mission.owner);},
+        [&](const void* p){if(p!=&next)throw std::invalid_argument("Foreign transfer House");a.object.mission.owner=nextHouse;}};
+    TechnoHouseTransferServices services{local};
+    services.clear370=[&](const void* p){
+        if(p)throw std::invalid_argument("Transfer clear target must be null");
+        clearInfantryRecruitTarget(positions_.at(id).alternate228,a.state5ac,a.route[0],a.targetFlag404,a.targetFlag57e);
+    };
+    services.destination410=[&](const void* p,std::uint32_t arg){walking_->order(id,p,std::uint8_t(arg));};
+    services.detach6155E0=[&]{detachNullTechnoController(a.controller408);};
+    services.remove4ED440=[&](const void* p,std::uint32_t arg){
+        if(p!=&old||arg)throw std::invalid_argument("Transfer removal lost actual House or argument");
+        HouseInfantryActor member{&a,a.accounting324,a.accounting5c1,
+            [&]{return HouseInfantryType{type_.accounting202,[&]{return type_.accountingIndex;}};},
+            [&]{return std::uint32_t(a.object.kind);}};
+        withHouseInfantryAccounting(old.infantryAccounting,&old,[&](auto& owner){
+            removeRegisteredHouseInfantry(owner,member,[]{
+                // Sidebar4EE1=0 remains a supplied diagnostic startup input.
+                checkHouseTransferMapRemoval(0);
+            });
+        });
+    };
+    services.notifyDC=[](const void*){throw std::invalid_argument("House transfer notification6CED90 remains unjoined");};
+    // Later services are deliberately unbound. The original prefix must reach
+    // the actual notification boundary before any owner/threat/active stores.
+    return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
+        if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
+        return std::uint32_t(transferTechnoHouse(actor,p,services));
+    },{},{},{}});
 }
 bool BootCampWalkWorld::regroupObjectiveTeam(TeamConstructionRecord& team){
     // Supplied stock Rules initialization. Exact key/field loads are inspected,
