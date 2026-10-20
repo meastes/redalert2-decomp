@@ -222,8 +222,10 @@ Name the operation as soon as evidence supports it without waiting for its
 concrete game class or original developer symbol. For example, the operation at
 `0x00658940` supports a descriptive name such as
 `SavePersistableCollection_00658940` while its concrete game collection remains
-unknown. This is naming guidance, not an installed source rename; this documentation
-update changes no code or bindings. Keep the stable address mapping/suffix as needed.
+unknown. The bounded accepted-source catch-up now installs that descriptive name;
+see the [source index](RECOVERED_SOURCE_INDEX.md) and
+[catch-up evidence](ACCEPTED_SOURCE_CATCHUP_20261020.md). Keep stable address mappings
+and suffixes where useful.
 Unknown operations may retain honest placeholders; perfect names and a complete
 architecture audit are not prerequisites for an independently sound exact match.
 
@@ -267,3 +269,9 @@ or coverage. The first accepted/new-family application is complete in
 [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md), commit `d7358c51`; it is not a recurring
 two-family quota or a renewed whole-tree cleanup requirement. Migration in
 `d190902d` is likewise completed historical evidence, not a repeated ceremony.
+
+The one-time already-accepted catch-up is recorded in
+[ACCEPTED_SOURCE_CATCHUP_20261020.md](ACCEPTED_SOURCE_CATCHUP_20261020.md). Its finite
+selection and validation are not new repeated cleanup gates. Maintain the existing
+[source-purpose index](RECOVERED_SOURCE_INDEX.md) as supported relationships emerge;
+this adds no recovery lane or automatic resume.

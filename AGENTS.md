@@ -191,3 +191,10 @@ original names and perfect knowledge of every field are not completion gates;
 unresolved behavior, coverage, reference or ABI issues cannot be exempted as mere
 naming uncertainty. See the full-phase criteria in `docs/ORIGINAL_TARGET_PROCESS.md`.
 Preserve the existing goal and worker count; documentation changes do not resume it.
+
+The bounded already-accepted catch-up and its explicit deferrals are recorded in
+`docs/ACCEPTED_SOURCE_CATCHUP_20261020.md`. Use `docs/RECOVERED_SOURCE_INDEX.md` and
+`manifests/source_families.json` to navigate supported operations and address/source
+mappings. Keep the index consistent with the canonical manifest during ordinary
+accepted changes. This one-time catch-up is not a permanent cleanup lane or a
+repeatable prerequisite, and it does not resume the paused goal.

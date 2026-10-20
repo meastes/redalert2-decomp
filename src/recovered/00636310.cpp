@@ -1,2 +1,20 @@
-class WordOffset_636310 { unsigned int reserved0; unsigned int base_word; unsigned int reserved8; unsigned char guard; public: unsigned int get(unsigned int address) const; };
-unsigned int WordOffset_636310::get(unsigned int address) const { if(!guard) return 0; return (address-base_word) >> 2; }
+#include "shared/word_sequence_views.hpp"
+
+// Original VA 0x00636310, target e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f.
+// Return the unsigned wrapped address-minus-base shifted right by 2 when
+// the raw gate byte is nonzero; otherwise return zero. No alignment/bounds check.
+// Concrete class, gate purpose and address-space identity remain unknown.
+class WordOffset_636310 {
+    GuardedAddressOffsetView32 view;
+
+public:
+    unsigned int GetGuardedScaledOffset_00636310(unsigned int address_word) const;
+};
+
+unsigned int WordOffset_636310::GetGuardedScaledOffset_00636310(unsigned int address_word) const
+{
+    if (!view.offset_gate) {
+        return 0;
+    }
+    return (address_word - view.base_address_word) >> 2;
+}
