@@ -51,6 +51,18 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
     numbers_{assets.driveData->directionsToTargets,0,[&assets](double v){return tableSqrt(assets.renderData,v);},
         [&assets](double v){return tableSine(assets.rasterData,v);},[&assets](double v){return tableCosine(assets.rasterData,v);}} {
     if(assets.engineDataSource!=PatchedEngineSha||assets.mapName!="trn01t.map")throw std::invalid_argument("Walking requires supplied base Day1");
+    // Complete constructor/INI parents, using the existing authored parser as
+    // a supplied service. General Rules/map layering is not reconstructed here.
+    // Refuse nonempty map overrides rather than guessing their precedence.
+    for(const auto name:missionControlNames)if(!source.section(std::string(name)).empty())
+        throw std::invalid_argument("Boot Camp mission-control map overrides remain unjoined");
+    for(auto& record:missionControl_)initializeMissionControl(record);
+    MissionControlIniServices missionIni;
+    missionIni.hasSection=[&](auto name){return std::uint32_t(rules.hasSection(std::string(name)));};
+    missionIni.boolean=[&](auto name,auto key,auto fallback){return rules.boolean(std::string(name),std::string(key),fallback);};
+    missionIni.number=[&](auto name,auto key,double fallback){return rules.number(std::string(name),std::string(key),fallback);};
+    // Inspected6524F2..65250D assigns each index immediately before its child.
+    for(int i=0;i<30;++i){storeMissionControl(missionControl_[i],0,4,i);readMissionControl(missionControl_[i],missionIni);}
     initializeCellResidentKind6(residentSearch_);
     OriginalRounding rounding;numbers_.radiansPerFacing=assets.driveData->directionsToTargets.pi/-32767.;
     if(lower(rules.get("E1","Image"))!="gi"||lower(rules.get("E1","Locomotor"))!="{4a582744-9839-11d1-b709-00a024ddafd1}"||
@@ -259,6 +271,7 @@ std::unique_ptr<BootCampWalkWorld> BootCampWalkWorld::clone()const{
     // Keep the actor nodes stable after the mission clone borrows their addresses.
     out->cells_=cells_;out->sight_=sight_;out->positions_=positions_;
     out->houseInputs_=houseInputs_;out->registry_=registry_;
+    out->missionControl_=missionControl_;
     out->type_=type_;out->speeds_=speeds_;out->subcells_=subcells_;
     out->foundation_=foundation_;out->globals_=globals_;out->random_=random_;
     out->residentSearch_=residentSearch_;out->blocked_=blocked_;out->definitions_=definitions_;
@@ -387,9 +400,8 @@ bool BootCampWalkWorld::canAdmitToObjectiveTeam(int id,std::int32_t& slot)const{
     services.radio636F10=[&]{return std::uint32_t(buildingHasRadioPointerLinks(a.radioCountD0,a.radioLinksCC));};
     services.kind2C=[&]{return std::uint32_t(a.object.kind);};
     services.mission16C=[&]{return unitDiscoveryMission(a.object.mission);};
-    services.mission594DB0=[](std::int32_t mission)->std::uint32_t{
-        if(mission==5||mission==12)return 1; // Supplied Guard/Return permission adapter.
-        throw std::invalid_argument("Unjoined Team admission MissionControl permission");
+    services.mission594DB0=[&](std::int32_t mission)->std::uint32_t{
+        return missionRecruitable(missionControl_,mission);
     };
     services.type84=[&]()->const void*{return &type_;};
     services.teamPriorityB4=[](const void*)->std::int32_t{
@@ -579,9 +591,10 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
             queueUnitDiscoveryMission(a.object.mission,mission);
         };
         resume.refill4c8b00=[&]{refillEmptyFootResumeDestination(a.target494,a.resumeCount4ac);};
-        resume.missionControl=[](int)->std::uint8_t{
-            throw std::invalid_argument("Infantry resume mission control remains unjoined");
-        };
+        resume.missionControl=[&](int offset){return missionControlFlag(missionControl_,a.object.mission.mission98,offset);};
+        resume.controlled4f52f0=[&]{return discoveryHouseControlled(missionWorld_->house(a.object.mission.owner),missionWorld_->discoveryMode());};
+        resume.house194=[]()->std::int32_t{throw std::invalid_argument("Infantry resume House194 remains unjoined");};
+        resume.ability6d7910=[](int)->std::uint32_t{throw std::invalid_argument("Infantry resume ability16 remains unjoined");};
         (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
             a.target494,a.team4c4},first,second,resume);
     };

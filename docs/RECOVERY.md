@@ -1,5 +1,17 @@
 # Recovery evidence — base RA2
 
+[Mission-control data](MISSION_CONTROL_1006.md) now supplies one persistent
+30-record table to the actual GI resume and Team-admission owners. Complete
+constructor/INI/name/recruitability/lookup code has1,028 original sequences;
+INI parsing/general Rules layering remain supplied, and map overrides refuse.
+Actual discarded Return12 transfers pass both live flags and existing House
+control, then refuse ability16; Guard5 still reaches radar removal. Warm-clone
+and altered-Zombie diagnostics verify actual table consumption and isolation.
+No partial clone adoption or live Script20/Team/arrival/sight/SDL objective
+scheduling is enabled. Next entered ability16/TypeB00, then existing radar/wrapper
+owners before first-objective acceptance. No workers/runtime-read expansion.
+
+
 [Actual Walk mission resume](WALK_MISSION_RESUME_1006.md) now joins the
 nonnull IPiggyback query/predicate, zero percentage and delayed Release on the
 existing GI/Walk/reference owners. Empty4C8B00 refill uses actual494/4AC; nonzero

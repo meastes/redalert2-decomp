@@ -70,6 +70,20 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/MISSION_CONTROL_1006.md`. One persistent30-record mission-control
+  table now feeds actual GI resume and Team admission.1,028 original sequences
+  verify constructor/INI/name/recruitability/lookup code with supplied INI services;
+  the Rules index-assignment loop is inspected only. Runtime Rules startup/parser
+  remain supplied and nonempty map overrides refuse. Preserve live index/default
+  reads, raw low-byte flags, signed-zero/unordered AARate fallback, ordered split
+  stores and wrapped table addressing. Signaling-NaN returns refuse. Clones own
+  independent table storage. Actual discarded Return12 transfers now pass both
+  flags/existing House control and refuse ability16; Guard5 reaches radar removal.
+  Recover entered ability16/TypeB00 and existing radar/wrapper owners before
+  Script20/scheduling/ordinary objective acceptance. No partial clone adoption,
+  workers or new runtime executable reads. This supersedes the mission-control
+  guard in the prior Walk checkpoint.
+
 - Read `docs/WALK_MISSION_RESUME_1006.md`. Actual Walk nonnull query/predicate,
   zero percentage and late Release now compose on the real GI/Walk/reference
   owners, followed by actual494/4AC empty refill. Predicate71FBA0 borrows existing

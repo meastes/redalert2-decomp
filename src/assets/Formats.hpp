@@ -15,6 +15,7 @@ class Ini {
     std::map<std::string,Section> sections_;
 public:
     explicit Ini(const std::string& text);
+    bool hasSection(const std::string& name) const;
     const Section& section(const std::string& name) const;
     std::string get(const std::string& section,const std::string& key,const std::string& fallback="") const;
     int integer(const std::string& section,const std::string& key,int fallback=0) const;
