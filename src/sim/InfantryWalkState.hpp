@@ -30,6 +30,7 @@ struct InfantryWalkState {
     const void* teamNext4c8=nullptr;
     MissionTagState* objectTag34=nullptr;
     std::int32_t teamGroup1ac=-1;std::uint8_t teamLeader579=0;
+    std::uint8_t targetFlag404=0,targetFlag57e=0; // Supplied startup; original clear writes.
     const void* team4c4=nullptr; // Supplied association; nonnull Team predicate remains unjoined.
     // Supplied full-health/recruitability/radio startup on this actual owner.
     // Team admission borrows them; original Infantry construction remains open.

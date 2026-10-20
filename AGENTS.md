@@ -70,6 +70,19 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/TEAM_RECRUITMENT_1006.md`. Complete6B91C0 kind16 paths select
+  existing GIs with original group/distance/admission order, ordinary E1 null
+  target clear and AddMember.202 original sequences verify the parent/actual
+  children with supplied Waypoint/admission/member services. Native composition
+  uses actual GI/map/Team owners; startup registry/global/Type adapters remain
+  supplied. Preserve wrapping/ties, live count/slot argument and target-clear
+  before AddMember; parent returns1 independently of child result. Nonnull
+  target/deploy27..30 and other registry kinds refuse. Repeated diagnostic calls
+  recruit existing Other2 GIs; no SDL schedule. Next recover bounded complete
+  Team AI6B7AD0,6B8BB0/6B6B30 and entered Script children before scheduling.
+  Do not replace that parent's timing with an immediate fill loop. No workers/
+  runtime-read expansion.
+
 - Read `docs/TEAM_MEMBERSHIP_1006.md`. Complete AddMember6B8CC0/group/Tag and
   normal-script6B9610 anchoring now compose explicitly on actual existing GI/Team
   owners.237 original sequences verify parent/children with supplied admission,

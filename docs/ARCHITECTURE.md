@@ -1,5 +1,17 @@
 # Architecture and bounded milestone
 
+[Infantry recruitment](TEAM_RECRUITMENT_1006.md) now selects an existing GI through
+complete-to-return6B91C0 kind16 paths, actual group/XY distance and ordinary E1
+null-target clear, then composes the recovered admission/AddMember on actual
+owners.202 original sequences retain signed wrapping, group penalties, ties,
+live count/slot argument and clear-before-add ordering. Waypoint/admission/member
+services are supplied in that parent proof; startup/registry/global/Type adapters
+remain supplied in native integration. Repeated diagnostic calls recruit four
+existing Other2 GIs, exclude the player and preserve clone/refusal isolation.
+This remains unscheduled. Next recover bounded complete Team AI6B7AD0, including
+6B8BB0/6B6B30 and entered Script advancement before runtime adoption. No hardcoded
+fill loop, new runtime reads or workers. Exact evidence/costs: note/handoff.
+
 [Team membership](TEAM_MEMBERSHIP_1006.md) now adds the actual preplaced GIs to
 an explicitly invoked first-objective Team through complete AddMember6B8CC0,
 group/Tag children and the normal-script anchor path.237 original sequences

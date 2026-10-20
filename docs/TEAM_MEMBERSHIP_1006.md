@@ -1,5 +1,10 @@
 # Adding the existing GIs to the first tutorial Team
 
+Successor: [Infantry recruitment](TEAM_RECRUITMENT_1006.md) now verifies the
+complete kind16 candidate-selection path and ordinary target clear on actual
+owners. Team AI scheduling and Script/House transfer remain unjoined. The parent
+membership evidence below retains its original scope.
+
 The explicit native composition can now add the four preplaced Other2 GIs to the
 actual first-objective Team, attach its Tag, update its TaskForce counts and
 select its initial anchor. This closes the membership effect below recruitment;

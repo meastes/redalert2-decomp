@@ -1,5 +1,42 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: original GI candidate selection — 2026-10-19
+
+Read [TEAM_RECRUITMENT_1006.md](TEAM_RECRUITMENT_1006.md). Complete-to-return
+6B91C0 kind16 paths now choose existing GIs with actual group, signed wrapped XY
+squared distance and ordinary E1 null-target clear before AddMember.202 original
+sequences compare ordered queries/stores/final state; Waypoint/admission/member
+services are supplied in that parent proof. Native composition joins actual
+GI/map/Team owners and existing admission/member kernels. Repeated diagnostic
+calls recruit the four existing Other2 GIs and exclude the player; there are no
+spawns or House transfers. Full-count refusal and cloned/source-destruction
+isolation pass. Registry/global/Type/startup adapters remain supplied.
+
+This is unscheduled candidate selection, not a player-visible objective transition.
+Live arrival/sight/objectives stay off. Aligned Team AI6B7AD0 gates recruitment
+and calls it once per underfilled TaskForce slot; recover its bounded complete
+path,6B8BB0/6B6B30 and entered Script children before runtime adoption. Do not
+substitute an immediate fill loop. The short FIRST_DAY1_TRANSITION blockers remain.
+
+233 native/232 sanitizer CTests,20 focused Python guards, both actual owners and
+SDL256ticks pass. Each current build reuses202 recruitment+237 member+330 admission+
+291 children+386 Team+10 E1 Walk original sequences:1,456 hits/zero misses. Current
+native always runs; origins retain separate scopes. SDL retains right-frame6/
+left-frame2 and disabled objectives. Local checks are not independent acceptance,
+original startup or a nested-original complete Team-AI proof.
+
+Final original generation.208s; normal build36.442s; sanitizer configure21.049s/
+build25.718s; owners9.612/85.235s; suites8.462/23.333s; Python.848s; SDL6.178s.
+Fresh-a2 strengthens distinct TeamType/InfantryType identities; fresh-a1 and its
+successful comparisons remain preserved. Only relevant recruitment replays were
+repeated. Initial focused/integration builds, inspection/repair and total wall
+time are unavailable; concurrent costs are nonadditive. Exact scopes/commands/
+costs/audits: note and `private/team-recruitment-20261019/validation/`; receipt
+`private/team-recruitment-receipt-a1.json`. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch a running app.
+Only Apple Silicon macOS tested; both games incomplete and goal active. No workers,
+new runtime reads, Windows/transfers/downloads/system/Xcode/DRM actions.
+
 ## First Day 1 transition: actual GI Team membership — 2026-10-19
 
 Read [TEAM_MEMBERSHIP_1006.md](TEAM_MEMBERSHIP_1006.md). Complete AddMember6B8CC0

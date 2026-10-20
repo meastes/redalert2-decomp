@@ -24,6 +24,7 @@
 namespace ra2 {
 struct TeamMembershipType;struct TeamMemberFoot;struct TeamMembershipServices;struct TeamConstructionRecord;
 struct TeamAdmissionFoot;struct TeamAdmissionServices;
+struct TeamRecruitmentServices;
 class AssetStore;
 class OwnedMessagePresentation;
 struct BuildingFrameRegistry;
@@ -54,6 +55,7 @@ public:
     // Type/TaskForce association and child services retain their supplied scope.
     bool canAdmitObjectiveFoot(TeamAdmissionFoot,const void* e1Type,std::int32_t& slot,const TeamAdmissionServices&)const;
     bool addObjectiveTeamMember(TeamMemberFoot,const TeamMembershipServices&,const std::function<void(TeamConstructionRecord&,TeamMembershipType&)>&);
+    bool recruitObjectiveInfantrySlot(std::int32_t,const TeamRecruitmentServices&);
     const void* objectiveTeamIdentity()const;
     MissionTagState* objectiveTeamTag()const;
     std::array<const void*,3> objectiveTeamLinks()const;

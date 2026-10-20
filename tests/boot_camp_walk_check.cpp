@@ -259,6 +259,8 @@ std::string snapshot(const BootCampWalkWorld& world){
     for(const auto& [id,a]:world.actors()){
         const auto& p=world.positionState(id);
         out<<unsigned(a.flag32d)<<' '<<unsigned(a.flag32c)<<' '<<a.team4c4<<' '
+            <<a.teamNext4c8<<' '<<a.objectTag34<<' '<<a.teamGroup1ac<<' '<<unsigned(a.teamLeader579)<<' '
+            <<unsigned(a.recruitable37a)<<' '<<unsigned(a.targetFlag404)<<' '<<unsigned(a.targetFlag57e)<<' '
             <<p.alternate228<<' '<<p.effect208<<' '<<p.target34<<' '<<p.mode1b8<<' '<<p.animation418<<' '
             <<p.footprintX454<<' '<<p.footprintY456<<' '<<unsigned(p.flag77)<<' '<<unsigned(a.object.mission.current373)<<' '
             <<unsigned(p.state59a)<<' '<<unsigned(p.state59c)<<' ';
@@ -1737,6 +1739,26 @@ int main(int argc,char** argv){try{
                 queued.controlledTimers[3].start==0&&queued.controlledTimers[3].remaining==570,
                 "Enabled Trigger timer resets differ");
         require(queued.controlledPadding==std::array<std::int32_t,4>{0,0,0,0},"Supplied Trigger timer scratch differs");
+        {
+            const auto untouched=snapshot(trial);auto recruitment=trial.clone();
+            std::size_t recruited=0;
+            while(recruitment->recruitObjectiveTeamSlot(0)){
+                require(++recruited<=recruitment->actors().size(),"Original candidate recruitment failed to converge");
+                require(recruitment->missionWorld().state().teamMemberCount==recruited,"Selected candidate must join the same actual Team");
+            }
+            require(recruited==4&&recruitment->missionWorld().state().teamTaskCounts[0]==4&&snapshot(trial)==untouched,
+                "Original candidate scan must recruit four existing Other2 GIs without source mutation");
+            for(const auto& [id,a]:recruitment->actors()){
+                if(recruitment->player(id))require(!a.team4c4,"Original House admission must exclude the player GI");
+                else require(a.team4c4==recruitment->missionWorld().objectiveTeamIdentity()&&a.route[0]==-1&&!a.targetFlag404&&!a.targetFlag57e,
+                    "Recruitment must clear the chosen actual GI target state before membership");
+            }
+            const auto full=snapshot(*recruitment);require(!recruitment->recruitObjectiveTeamSlot(0)&&snapshot(*recruitment)==full,
+                "Full TaskForce must refuse without further target/member mutation");
+            auto survivor=recruitment->clone();recruitment.reset();
+            require(!survivor->recruitObjectiveTeamSlot(0)&&survivor->missionWorld().state().teamMemberCount==4,
+                "Recruited Team must preserve actual identities after source destruction");
+        }
         {
             std::vector<int> members;for(const auto& [id,a]:trial.actors())if(!trial.player(id))members.push_back(id);
             for(std::size_t i=0;i<members.size();++i){
