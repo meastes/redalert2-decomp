@@ -1,5 +1,69 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: Infantry mission resume — 2026-10-20
+
+Read [INFANTRY_MISSION_RESUME_1006.md](INFANTRY_MISSION_RESUME_1006.md).
+Complete503C00/6D48F0 and a bounded4C6F10 path now borrow the actual GI's
+mission/228/494/Team/status/418/1B0 and persistent supplied59D/577/488/4B4
+startup fields. Discarded actual transfers store59D=1 and execute the ordinary
+non29/null408 Techno continuation, then refuse the **Walk piggyback query**.
+This supersedes the blanket414 guard below. The source and other actors remain
+unchanged; recruited Team/Tag references remain real. No partial clone adoption,
+Script20/Team/arrival/sight/SDL objective scheduling or new runtime reads.
+
+1,930 exact-base original sequences pass parent mission priorities/early exits,
+low-byte gates, reentry, signed empty counts, argument/animation bypasses and live
+mission/target/Team mutation diagnostics. Original stack/ABI, routine bytes,
+immutable inputs and private arena are checked. Foot query454C70 is explicitly
+supplied E_NOINTERFACE/null-local, percentage/refill/control/ability/queue effects
+are supplied, and some503C00 cases supply a high-bit Foot return. This is not
+actual stock Walk or original-composed transfer evidence. Actual Walk exposes a
+nonnull interface: GUID7CFC30 matches7A2050, query71FAB0/53D2B0 yields Walk+18,
+predicate71FBA0 calls another Walk interface before reading retained fields.
+These latter findings are inspection leads only. Recover actual query/predicate
+and **delayed local Release** before binding; the local survives later Foot
+effects in4C6F10. Do not treat the absent-interface fixture as stock Walk behavior.
+
+All current checks pass:246 normal/245 sanitizer CTests,27 focused Python tests,
+both actual-world owner checks and256-tick desktop SDL. Horizontal right6/left2,
+selection/movement, pause, Stop, repeated orders, refusals and drawing remain
+accepted under their prior supplied presentation/control boundaries. Every build
+explicitly replays22,943 original sequences:1,930 new resume +21,013 unchanged
+Cell threat/transfer/accounting/tagged discovery/Walk/E1/membership/redraw. All
+hits/zero misses; current native always executes. No unchanged original matrix
+was regenerated and no native pass/fail was cached. Local verification is not
+independent acceptance. There is no new playable tutorial transition.
+
+Fresh original generation1.442s (1,930 misses), original/native comparison.068s;
+current replay drivers.354-6.034s, sanitizer build40.290s, CTests6.938/6.301s,
+actual owners39.026/104.460s, Python1.479s and SDL11.261s. Costs are concurrent/
+nonadditive. Initial targeted/configure/repair/native builds, manual inspection/
+editing/review and total wall time were not separately measured. The4CDAA0 span
+pin was corrected before generation. First build targeted a not-yet-regenerated
+CMake target; configuring fixed it. Restricted-sandbox fresh attempts SIGILL132
+before expectations because Unicorn needs permitted host JIT. Host fresh-a2
+caught missing Foot kind2C fixture binding; actual509800 fixes it. Fresh-a3 and
+all final comparisons pass. Failed attempts remain private at their actual scope;
+no original instructions were modified.
+
+Canonical new origin `private/infantry-resume-20261020/fresh-a3/expected.json`,
+SHA256 `bdb99a2eecbe333275e8daf7278aeff98f0bb448e889a2c43a055dc657cb4de6`.
+Commands/costs/audits: `private/infantry-resume-20261020/validate.py` and
+`validation-a1/`; private receipt `private/infantry-mission-resume-receipt-a1.json`.
+Exact comparison/reuse commands are in the subsystem note. Next close actual Walk
+interface handling, remaining Foot resume/refill/control children, then existing
+radar424/420 owners and wrapper before Script20 House lookup/scheduling, initial
+instructions and first ordinary SDL objective acceptance. Retain the unbound
+recruited-Team route6BA990 permission guard and all prior arrival boundaries.
+
+Executable e6418111/4,485,392 bytes retains embedded1.08 versus supplied1.006/
+reported no-CD and unverified pristine authenticity. No workers, Windows actions/
+transfers, downloads, public authored code/dependencies or system/Xcode/DRM changes.
+Only Apple Silicon macOS is tested; sanitizer SDL app is not built. Both games
+remain incomplete; the goal stays active. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: current-House Walk binding — 2026-10-20
 
 Read [INFANTRY_HOUSE_REBIND_1006.md](INFANTRY_HOUSE_REBIND_1006.md).

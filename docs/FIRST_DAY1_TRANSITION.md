@@ -1,5 +1,17 @@
 # Current target: the first authentic Day 1 transition
 
+[Infantry mission resume](INFANTRY_MISSION_RESUME_1006.md) now reconstructs
+complete503C00/6D48F0 and a bounded4C6F10 path with supplied E_NOINTERFACE
+locomotor semantics. The discarded actual-GI transfer stores its actual59D and
+executes the ordinary non29/null408 Techno path, then refuses the real Walk
+piggyback query. Actual Walk returns a nonnull interface; do not bind the supplied
+absent-interface fixture to it or release its local before later Foot effects.
+No partial clone is adopted; Script20/Team/arrival/SDL objective scheduling stays
+off. Next recover actual Walk query/predicate/delayed Release, then remaining
+Foot/Infantry refill/control and transfer radar/wrapper children on these owners.
+Startup fields remain supplied;1,930 original decision comparisons are bounded
+parent evidence, not stock Walk or original-composed transfer acceptance.
+
 Current priority, confirmed by the user through the side conversation on
 2026-10-19: connect ordinary SDL selection/movement to the first original Day1
 objective transition. The full readable base RA2, then YR goal is unchanged.

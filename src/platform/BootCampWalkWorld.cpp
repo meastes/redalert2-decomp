@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
 #include "sim/TechnoHouseTransfer.hpp"
+#include "sim/InfantryMissionResume.hpp"
 #include "sim/TechnoNullNotification.hpp"
 #include "sim/TechnoTypeCost.hpp"
 #include "sim/TeamAdmission.hpp"
@@ -543,7 +544,41 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         withHouseInfantryAccounting(next.infantryAccounting,&next,[&](auto& owner){addRegisteredHouseInfantry(owner,member);});
     };
     services.radio636E10=[&](std::int32_t slot){return houseTransferRadioSlot(a.radioLinksCC,slot);};
-    services.sight414=[](const void*,std::uint32_t){throw std::invalid_argument("House transfer sight414 effects remain unjoined");};
+    services.sight414=[&](const void* first,std::uint32_t second){
+        InfantryMissionResumeServices resume;
+        resume.foot4c6f10=[&](const void* p,std::uint32_t arg){
+            FootMissionResumeServices foot;
+            foot.techno6d48f0=[&](const void*,std::uint32_t){
+                TechnoMissionResumeServices techno;
+                techno.special45c=[&]()->std::uint32_t{
+                    if(a.resumeSpecial4b4==29)throw std::invalid_argument("Foot resume45C special mission remains unjoined");
+                    return 0; // Complete4CDD70 ordinary non29 branch.
+                };
+                techno.predicate3c8=[]{return 1u;}; // Complete E1 virtual6D1460.
+                techno.controller615360=[&]()->std::uint32_t{
+                    if(a.controller408)throw std::invalid_argument("Foot resume controller615360 effects remain unjoined");
+                    return 0; // Complete-to-return615360 null408 ->6D1430.
+                };
+                (void)resumeTechnoMission(techno);
+            };
+            foot.absentPiggyback454c70=[]{
+                throw std::invalid_argument("Foot resume Walk piggyback query remains unjoined");
+            };
+            // The percentage and subsequent parent children remain unbound until
+            // the actual nonnull Walk query/lifetime path is recovered. No null
+            // locomotor or cleared1B0/Team surrogate is supplied here.
+            return resumeOrdinaryFootMission({a.resume59d,a.resume577,a.resumePending488,
+                a.object.mission.mission98,a.object.statusA8,positions_.at(id).animation418,a.field1b0},p,arg,foot);
+        };
+        resume.special438=[&]{return std::uint32_t(a.resumeSpecial4b4!=-1);};
+        resume.mission16c=[&]{return std::uint32_t(unitDiscoveryMission(a.object.mission));};
+        resume.queue1d0=[&](int mission,int flag){
+            if(flag)throw std::invalid_argument("Resume QueueMission flag differs");
+            queueUnitDiscoveryMission(a.object.mission,mission);
+        };
+        (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
+            a.target494,a.team4c4},first,second,resume);
+    };
     // Owner and registration now use actual new House fields. Later radio/sight/
     // wrapper effects remain guarded. No disposable partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
