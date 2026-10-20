@@ -1,5 +1,16 @@
 # Recovery evidence — base RA2
 
+[Complete GI transfer wrapper](INFANTRY_TRANSFER_WRAPPER_1006.md) now composes
+actual ground54/relative-height1B0 and existing packed-Cell1A0 ->454 on the same
+GI/map/Walk/House owners. The discarded ordinary transfer returns true; stock
+threshold104 writes current Cell, while a zero-threshold actual clone preserves
+seeded454 without altering map floor height.1,392 original sequences verify the
+wrapper/children with supplied base/floor services; earlier parent proofs retain
+their scopes. No live Team/Script20/arrival/sight/SDL objective scheduling or clone
+adoption is enabled. Next complete Team command20 and bind existing House lookup.
+No workers/runtime executable-read expansion.
+
+
 [Actual GI transfer radar](INFANTRY_TRANSFER_RADAR_1006.md) now composes
 existing424/420 marker callers and buckets on the discarded GI/House/Walk owners.
 Two real identities prove removal then new-local prepend, registration and dirty

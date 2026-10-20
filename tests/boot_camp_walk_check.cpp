@@ -279,18 +279,24 @@ struct BootCampWalkWorldInspection {
         if(bucket.count!=2||bucket.entries[0].actor!=&peerActor||bucket.entries[1].actor!=&a)
             throw std::runtime_error("Transfer radar initial ordering differs");
         const auto dirtyBefore=radar.dirtyPoints().size();
-        bool refused=false;std::string transferBoundary;
+        bool completed=false;std::string transferBoundary;
         const auto referenceCount=a.references,globalReferences=survivor->globals_.references;
         a.percentage468=.625;
         if(a.object.mission.mission98==12){
             auto gated=survivor->clone();gated->missionControl_[12].bytes[5]=255;
+            // A72F40 threshold is distinct from the map floor's850C40 height.
+            // Zero makes this grounded marked actor skip the wrapper454 store.
+            gated->globals_.levelHeight=0;
+            gated->positions_.at(gi).footprintX454=-1234;gated->positions_.at(gi).footprintY456=2345;
             RadarStorage gatedRadar({11,3,0,3,5,2});gatedRadar.supplyNotificationMode(2,1);
             {RefreshRect rect{0,0,80,60};const std::int32_t zero=0;gatedRadar.initialize(rect,zero,zero,[](auto&,auto&,auto bytes){std::fill(bytes.begin(),bytes.end(),0);},[]{});}
             std::string boundary;
-            try{gated->attemptHouseTransferOwned(gi,next,gatedRadar,tables);}
+            bool success=false;try{success=gated->attemptHouseTransferOwned(gi,next,gatedRadar,tables);}
             catch(const std::invalid_argument& e){boundary=e.what();}
-            if(boundary!="Infantry transfer query54 remains unjoined"||
-               survivor->missionControl_[12].bytes[5]||source.missionControl_[12].bytes[5])
+            if(!success||!boundary.empty()||
+               survivor->missionControl_[12].bytes[5]||source.missionControl_[12].bytes[5]||
+               gated->positions_.at(gi).footprintX454!=-1234||gated->positions_.at(gi).footprintY456!=2345||
+               survivor->globals_.levelHeight!=104||gated->map_->levelHeight!=survivor->map_->levelHeight)
                 throw std::runtime_error("Resume did not consume the actual independent mission-control table: "+boundary);
             BootCampRadarActors::updateMarker(*gated,gatedRadar,&gated->actors_.at(gi),RadarActorMarkerOperation::remove);
         }
@@ -303,26 +309,25 @@ struct BootCampWalkWorldInspection {
             RadarStorage changedRadar({11,3,0,3,5,2});changedRadar.supplyNotificationMode(2,1);
             {RefreshRect rect{0,0,80,60};const std::int32_t zero=0;changedRadar.initialize(rect,zero,zero,[](auto&,auto&,auto bytes){std::fill(bytes.begin(),bytes.end(),0);},[]{});}
             std::string boundary;
-            try{changed->attemptHouseTransferOwned(gi,next,changedRadar,tables);}
+            bool success=false;try{success=changed->attemptHouseTransferOwned(gi,next,changedRadar,tables);}
             catch(const std::invalid_argument& e){boundary=e.what();}
-            if(boundary!="Infantry transfer query54 remains unjoined"||
+            if(!success||!boundary.empty()||
                changedActor.object.mission.queuedA0!=(hadRealTeam?5:11)||changedActor.object.mission.queuedA4!=0||
                bool(changedActor.team4c4)!=hadRealTeam||a.veterancy118!=0||
                survivor->type_.guardAreaVeteran27c||survivor->type_.defaultGuardAreaB00)
                 throw std::runtime_error("Resume ability/default-area did not borrow actual fields and real Team: "+boundary);
             BootCampRadarActors::updateMarker(*changed,changedRadar,&changedActor,RadarActorMarkerOperation::remove);
         }
-        const auto expectedResumeBoundary="Infantry transfer query54 remains unjoined";
         if(a.object.mission.mission98!=5&&a.object.mission.mission98!=12)
             throw std::runtime_error("Transfer fixture entered an unverified startup mission");
-        try{survivor->attemptHouseTransferOwned(gi,next,radar,tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==expectedResumeBoundary;}
+        try{completed=survivor->attemptHouseTransferOwned(gi,next,radar,tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();}
         if(a.object.mission.mission98==12&&(a.object.mission.queuedA0!=5||a.object.mission.queuedA4!=0))
             throw std::runtime_error("Actual resume did not queue Guard through the real mission owner");
         if(a.resume59d!=1||source.actors_.at(gi).resume59d!=0)
             throw std::runtime_error("Foot resume59D store lost actual GI or source isolation");
         if(a.percentage468!=0||a.references!=referenceCount||survivor->globals_.references!=globalReferences)
             throw std::runtime_error("Foot resume lost actual percentage or retained Walk reference lifetime");
-        if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
+        if(!completed||!transferBoundary.empty()||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
            a.object.mission.owner!=next||a.object.mission.field372!=1||a.accounting324!=1||a.threat400!=std::uint32_t(survivor->threat598_)||!a.ground.marked74||
            nextCounts.active5440.at(index)!=nextActive+1u||nextCounts.count234!=nextTotal+1u||nextCounts.historyA70.at(index)!=nextHistory+1u||
@@ -337,6 +342,9 @@ struct BootCampWalkWorldInspection {
                 if(grid[slot]!=expected)throw std::runtime_error("Transfer did not update actual shared House grid");
             }
         }
+        const auto actualCell=terrainCellPoint(a.ground.position);
+        if(survivor->positions_.at(gi).footprintX454!=actualCell.x||survivor->positions_.at(gi).footprintY456!=actualCell.y)
+            throw std::runtime_error("Completed transfer wrapper did not update actual footprint454/456");
         if(a.radarRegistered37b!=1||bucket.count!=2||bucket.entries[0].actor!=&a||
            bucket.entries[1].actor!=&peerActor||radar.dirtyPoints().size()!=dirtyBefore)
             throw std::runtime_error("Transfer did not remove then prepend the actual newly local radar identity, retaining the deduplicated dirty point");
@@ -402,9 +410,9 @@ struct BootCampWalkWorldInspection {
         copied->passiveFeet_.begin()->second.target228=nullptr;
         if(hasTeam){auto t=teamRefs(*copied);t.target40=&source;foreignRefused=false;try{copied->clone();}catch(const std::invalid_argument&){foreignRefused=true;}if(!foreignRefused)throw std::runtime_error("Foreign Team target must refuse clone");}
         auto later=survivor->clone();survivor.reset();
-        if(!later->actors_.at(gi).ground.marked74||occurrences(*later)!=1)throw std::runtime_error("Partial transfer lost Mark3 after clone/source destruction");
+        if(!later->actors_.at(gi).ground.marked74||occurrences(*later)!=1)throw std::runtime_error("Completed diagnostic transfer lost Mark3 after clone/source destruction");
         if(later->missionWorld_->house(next).transferValue5418!=50u||later->missionWorld_->house(old).lastCountry53B8!=nextCountry||later->missionWorld_->house(next).infantryAccounting.count234!=nextTotal+1u||later->infantryCost(&later->type_,&later->missionWorld_->house(old))!=66u||later->infantryCost(&later->type_,&later->missionWorld_->house(next))!=400u||later->missionWorld_->house(old).notification5360!=oldStat+1u||later->missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered-1u||later->actors_.at(gi).object.mission.owner!=next)
-            throw std::runtime_error("Partial transfer clone lost state after source destruction");
+            throw std::runtime_error("Completed diagnostic transfer clone lost state after source destruction");
         checkWalkHouseAliases(*later);
         if(!later->player(gi))throw std::runtime_error("Warm transferred GI lost player association");
         // The same transferred GI becomes selectable and orders use its new
@@ -455,7 +463,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio/actual Walk query/percentage/late Release/empty refill/mission-control/ability16/actual queued mission/radar removal/new-local prepend -> wrapper query54 refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio/actual Walk query/percentage/late Release/empty refill/mission-control/ability16/actual queued mission/radar removal/new-local prepend/ground query/footprint454 -> complete bounded wrapper, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;

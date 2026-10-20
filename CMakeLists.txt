@@ -1533,3 +1533,7 @@ add_test(NAME mission-control-domain COMMAND mission-control-vectors --guards)
 add_executable(infantry-resume-ability-vectors tests/infantry_resume_ability_vectors.cpp)
 target_link_libraries(infantry-resume-ability-vectors PRIVATE ra2_sim)
 add_test(NAME infantry-resume-ability-domain COMMAND infantry-resume-ability-vectors --guards)
+
+add_executable(infantry-transfer-wrapper-vectors tests/infantry_transfer_wrapper_vectors.cpp)
+target_link_libraries(infantry-transfer-wrapper-vectors PRIVATE ra2_sim)
+add_test(NAME infantry-transfer-wrapper-domain COMMAND infantry-transfer-wrapper-vectors --guards)
