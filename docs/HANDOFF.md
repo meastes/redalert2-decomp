@@ -1,98 +1,108 @@
 # Active handoff — original-target decompilation
 
 The user activated the sustained recovery goal after preparation commit `73b48f5`.
-Batches A1–A3 advance it; **the full goal remains active and incomplete**.
+Batches A1–A4 advance it; **the full goal remains active and incomplete**.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
 
 ## Owner and accepted state
 
-This chat (`01a1594a-44a8-7b41-ae16-ebf829044e71`) owns original-target build,
-shared declarations/symbols, acceptance, integration and canonical status. Up to
-two medium recovery workers use isolated private outputs/frozen shared inputs;
-the owner also uses medium. Native work remains preserved at `3b46136`; no other
-chat's goal was changed or formal release claimed. Check concurrent writes.
+This chat (`01a1594a-44a8-7b41-ae16-ebf829044e71`) owns build, shared declarations/
+symbols, acceptance/integration and canonical status. Use up to two medium recovery
+workers with isolated private outputs/frozen shared inputs; the owner also uses
+medium. Native work remains at `3b46136`; no other chat's goal changed or formal
+release claimed. Check concurrent writes and actual live worker/process state.
 
-Latest [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md): **4,503 nonoverlapping matched
-source regions / 122,668 C++ body bytes / 41,960 frozen NOP padding bytes**.
-A3 adds458 word-search/equality loop regions /23,063bodybytes after
-[A2](ORIGINAL_TARGET_BATCH_20261020_A2.md)'s global FP/math conversion batch and
-[A1](ORIGINAL_TARGET_BATCH_20261020_A1.md)'s wrappers/constructors/cleanup.
+Latest [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md): **5,235 nonoverlapping matched
+source regions /143,987C++bodybytes /43,871frozen NOP padding bytes**.
+A4 adds401global initializer and331guarded unsigned-offset regions /21,319bodybytes.
+[A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) added458search/equality regions;
+[A2](ORIGINAL_TARGET_BATCH_20261020_A2.md) FP/math wrappers and
+[A1](ORIGINAL_TARGET_BATCH_20261020_A1.md) wrappers/constructors/cleanup are preserved.
 
-Every packaged output byte matches the supplied **4,485,392-byte** target, SHA256
+Packaged output matches every supplied **4,485,392-byte** target byte, SHA256
 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
 Raw linker output is structurally different; original headers/padding/overlay
-packaging remains explicit. Most code is still original scaffold:3,605,177logical
-`.text` bytes, not all classified as instructions. Counts are source intervals,
-not confirmed original functions or a whole-game completion percentage.
+packaging remains explicit. **3,581,947logical `.text` bytes remain original
+scaffold**, not all classified as instructions. Regions are not confirmed original
+function counts or a whole-game percentage. Most recovery/classification remains.
 
-## Current immutable evidence
+## Immutable current evidence
 
 Private root: `private/original-target-20261020/`.
 
-- Final manifest: `build/goal-a3-fresh-composed/accepted.json`, SHA256
-  `7406931e584414fcda2ceef115f06881b92e6d9416232cea66c70d3b12d293b7`.
-- Final complete build: `build/goal-a3-fresh-composed/composition-receipt.json`,
-  37.328s. Unchanged A2 plus newly source-reproduced search/equality objects;
-  unchanged A1/A2 matrices were not rerun. Private driver identities/snapshots
-  supplement the normal tracked V4 acceptance-tool snapshot without changing receipts.
-- Loop source reproductions: `build/rebuild-1792514171829168000/` (304regions,
-  21.730s), `build/rebuild-1792514213156125000/` (154regions,14.498s).
-- Frozen delivery: `goal-recovery-loops-a1/final-evidence.json`, SHA256
-  `0e4602ea3c7584d22eb728167670422dcad263b527928f1534e9e526f9ef0a24`.
- 465 distinct candidates;458 exact;7 extent-size misses retained unchanged.
-- Author-independent source/layout and actual fresh-object/full-file review:
-  `goal-coverage-a3/REVIEW_A3_FINAL.md`, with independent component audits,
-  fresh mappings and `independent-a3-output-check.json`. No independent compiler
-  rerun claimed; owner source reproduction remains distinct.
-- Ledger: `goal-coverage-a3/final-source-ledger-a3/`,72,397nonoverlapping rows
-  over all4,485,392file bytes; partition SHA256
-  `ced51ce68e3263ade784d0b63eb8e457340c0b98c837ab9f0ad464ca1d6b6796`.
-  All8,245archive-identity bytes still scaffold; no source credit/library exception.
+- Final manifest: `build/goal-a4-fresh-composed/accepted.json`, SHA256
+  `8cd350e44f4ade1cbcc8665c7f7f63321252e744d22c8c5ab4a77e3c708bd05c`.
+- Complete build: `build/goal-a4-fresh-composed/composition-receipt.json`,40.546s.
+  Unchanged A3 plus newly source-reproduced initializer/offset objects. Unchanged
+  A1–A3matrices were not rerun. Private driver identities/snapshots supplement the
+  normal tracked V4 tool snapshot without modifying original receipts.
+- Owner fresh source/full-reference reproductions:
+  `build/rebuild-1792514634390472000/` (401regions,15.186s),
+  `build/rebuild-1792514783530357000/` (331regions,14.036s).
+- Frozen global delivery: `goal-recovery-globals-a1/final-evidence.json`, SHA256
+  `88f68b5c323bc4f9c7d8453368fd7cbb83784136965baf8f9fc9d71fbaf4de17`.
+ 416attempted/401exact/15extent-size misses. All154pushed code-address references
+  are opaque declarations and recover no callback implementation/extent/signature.
+- Frozen offset delivery: `goal-recovery-offsets-a1/final-evidence.json`, SHA256
+  `87f6c51fa2dedb26fe53d3ac7d70add3e7405c04cf8a16434caa7d3b0adf6b6f`.
+ 353attempted/331exact/22extent-size misses. Preserve unsigned32wrapping subtraction,
+  rawguardtruth and per-row logical shifts. Initial failed gap-provenance assertion
+  and partial generation preserved; excluded181-byte unknown gap was not changed.
+- Independent source/layout/ordered stores/refs, actual fresh-object mapping and
+  final artifact review: `goal-coverage-a4/REVIEW_A4_FINAL.md`,
+  `HANDOFF_A4_FINAL.md` and `independent-a4-output-check.json`. All5,235transferred
+  sections, four logical linked payloads and3,127,748zero-tail bytes checked.
+  Reviewer did not rerun compiler/linker; owner reproduction is separate.
+- Ledger: `goal-coverage-a4/final-source-ledger-a4/`,72,399nonoverlapping rows,
+  full4,485,392filebytes; partition SHA256
+  `cde910139493ce89cc9945232c41dd561b5cbd3def46250c1eba2c36bfe1c3e6`.
+  All8,245archive-identity bytes remain scaffold:zero source credit/library exception.
  16instruction/data conflict and9undecodedbody bytes remain explicit.
-- `goal-coverage-a3/` records shared reference/type and remaining shape hypotheses.
- 7,630accepted relocation uses /2,923boundtargets are not whole-program symbols;
- 2,487absolute-memory and2,421scalar-declared views are overlapping subsets.
-  Explicit access widths/zero bounded-span overlaps do not establish alias freedom.
-- Bounded private integrator IO change independently reviewed/adopted: same object
-  snapshot supplies parser+hash; every row's expectedhash still checked. Preserved
-  before/candidate/control/adoption: `build/integrator-io-a3/`; independent review:
-  `goal-coverage-a3/integrator-cache-review.json`. Candidate4.985s/control6.937s,
-  identical actual artifacts, later-row wronghash rejects. No source credit.
+- Failed resize35: `goal-recovery-resize-a1/final-evidence.json` preserves three
+  source revisions/four standard options,0exact/420misses. Owner additional module
+  variants: `owner-resize-options-a1/final-evidence.json`,0exact/630misses. No bounds
+  changed, acceptance manifests invented or source credit; no jobs remain.
+- Approved A3private integrator IO cache remains unchanged. Before/candidate/control/
+  adoption in `build/integrator-io-a3/`; independent review in
+  `goal-coverage-a3/integrator-cache-review.json`. No source credit; every row's
+  expected object hash still checked against the parsed immutable snapshot.
 
-Temporary class/global/API/type/ABI identities and library origin remain qualified.
-Exact target bytes preserve operations/order, not portable semantics. No native
-port/gameplay, YR or pristine-authenticity claim. Tracked V4 acceptance tools and
-existing native source/proofs are unchanged.
+Temporary global/class/API/type/ABI, alias and helper/library identities remain
+qualified. Exact bytes preserve target operations/order, not unrestricted portable
+source semantics. No native/SDL/gameplay, YR or pristine-authenticity claim.
+Tracked V4 acceptance tools and native code/proofs remain unchanged.
 
-## Live work and next ready work
+## Next ready work and live-state check
 
-The two medium lanes continue. At this checkpoint source worker
-`goal_recovery_calls` owns new `goal-recovery-resize-a1/`, investigating35
-resize/copy-loop hypotheses after freezing A3. Its first canonical population
-matchedzero; a bounded source/control-flow/type revision is in progress. Do not
-restart a live compiler/proof because an observation expires. The coverage worker
-`goal_coverage` owns `goal-coverage-a3/` classification/reviews/ledger. Check actual
-agent/process status before reuse. No persistent supervisor/automation exists.
+Source worker `goal_recovery_calls` finished/froze both A4deliveries and reports
+no active compiler processes. Coverage worker `goal_coverage` finished source/
+artifact/ledger checks and final prose under `goal-coverage-a4/`. Both assignments
+are complete; no worker recovery command is intended to remain running. Verify
+actual agent/session state before reuse; do not restart genuinely live jobs based
+on an expired observation. No persistent supervisor/automation exists.
 
-1. Finish bounded resize/copy transformations and strict full-extent/call/layout
-   comparisons. Do not expand A3's frozen delivery; use a separate next batch.
-   Hard misses remain scaffold, with original bound and option uncertainty explicit.
-2. Use refreshed recurring-shape ranking against accepted extents to select another
-   substantial source population; inventory/classification runs alongside recovery,
-   not as a whole-program prerequisite. No new giant Ghidra pass is needed now.
-3. Refine shared reference/global/class/API/library classification. No blanket
-   library exceptions or shared declaration rewrite from access-width evidence.
-   A2's41FP misses and A3's7loop misses remain unrepaired extent mismatches.
-4. Review new source/object manifests with V4, recompile changed populations as
-   appropriate, compose with unchanged accepted state and compare every file byte.
-   Overlay category ledger; preserve previous artifacts/scripts/failures. Record
-   actual generation/queue/compile/compare/link/repair costs and unavailable costs.
+1. Re-filter `goal-coverage-a4/recurring-shapes.jsonl` (4503-baseline ranking)
+   against final5235accepted extents. Next substantial hypotheses:245chained FP
+   wrappers/~9800bodybytes and244affine integer-FP wrappers/~9516bodybytes. Check
+   actual x87/helper/intrinsic ABI and constants before ordinary C++ generation;
+   do not model register-helper calls as arbitrary stack-cdecl calls.
+2. Continue bounded hard misses/module variations only where evidence justifies
+   a reusable form. A2's41FP, A3's7loops and A4's37new misses remain scaffolded;
+   failed resize35 is not an exception. No boundary trimming or masks.
+3. Continue classification alongside source recovery, not a whole-program audit
+   prerequisite. A3's bounded explicit-reference corpus has7630relocations,
+   2923alltargets/2487memorytargets/2421scalar-declaredglobals; this is not complete
+   object/API/alias evidence. Do not merge shared declarations or exclude libraries
+   based solely on access widths, symbol names or successful decompilation.
+4. Independently review new manifests, freshly compile changed source populations,
+   compose with unchanged accepted state and compare every packaged byte. Preserve
+   population ownership:never compile union manifests as one candidate population.
+   Overlay ledger; keep prior evidence/failures/scripts and record actual costs.
 
-Use true population ownership: never compile a union manifest as one population.
-Exact commands are in A1/A2/A3 notes. Local reproduction and independent review
-are distinct. Native owner/arm64/SDL acceptance is later, not a source-batch gate.
-No downloads, Windows actions/messages/transfers, global tools/licenses/system
-changes, publication or other chat lifecycle changes are authorized by continuation.
+Exact reproduction commands are in A1–A4notes. Local reproduction and independent
+review remain distinct. Native arm64/SDL acceptance is later, not a recovery-batch
+gate. No downloads, Windows actions/messages/transfers, global tools/licenses/system
+changes, publication or other chat lifecycle changes by routine continuation.
 Do not mark the sustained goal complete at a batch or original-byte reassembly.
