@@ -1509,3 +1509,7 @@ add_test(NAME house-country-registration-domain COMMAND house-country-registrati
 add_executable(techno-reference-cleanup-vectors tests/techno_reference_cleanup_vectors.cpp)
 target_include_directories(techno-reference-cleanup-vectors PRIVATE src)
 add_test(NAME techno-reference-cleanup-domain COMMAND techno-reference-cleanup-vectors --guards)
+
+add_executable(tagged-infantry-discovery-vectors tests/tagged_infantry_discovery_vectors.cpp)
+target_link_libraries(tagged-infantry-discovery-vectors PRIVATE ra2_sim)
+add_test(NAME tagged-infantry-discovery-domain COMMAND tagged-infantry-discovery-vectors --guards)

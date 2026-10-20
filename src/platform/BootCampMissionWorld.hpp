@@ -248,6 +248,8 @@ public:
     const int& currentHouse()const;
     bool discoverInfantry(UnitDiscoveryActor&);
     bool discoverInfantry(UnitDiscoveryActor&,int discoverer);
+    // Synchronous actual GI/Tag owner view; null/constructed Team Tag only.
+    bool discoverInfantry(int resident,UnitDiscoveryActor&,MissionTagState*&,int discoverer);
     bool discoverStructure(int actorKey);
     void drainDeferred();
     State state() const;

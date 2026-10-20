@@ -70,6 +70,19 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+Read `docs/TAGGED_INFANTRY_DISCOVERY_1006.md`.398 original two-call E1 sequences
+compose complete6C2440 with actual Tag/Trigger/event7 mismatch, Mission/House
+children and selected stores. Membership now borrows actual GI objectTag34 and
+resident identity through the existing shared discovery/Tag kernels. Both actual
+transfer diagnostics complete Mark3 and refuse map/threat before owner changes.
+Preserve repeat/foreign/incoherent Tag refusal, actual Tag count/identity and
+unfired event7. Matching7/action effects and country/House startup remain supplied
+or guarded; legacy null-only/position-preview discovery retains its boundaries.
+Next bind map/threat and audit/rebind Walk House inputs before owner1B4, then
+registration/sight/wrapper and Script20 lookup. No live scheduling, workers or
+runtime executable-read expansion.
+
+
 Read `docs/TECHNO_REFERENCE_CLEANUP_1006.md`.760 original complete6D7C80 calls
 verify reverse fixed bounds/live backing, saved Foot/late target/kind/mission
 and ordered aircraft/Team clears. Foot children remain supplied in that proof.
