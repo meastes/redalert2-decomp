@@ -2,6 +2,7 @@
 #include "sim/TechnoThreat.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamMembership.hpp"
+#include "sim/TeamRecruitment.hpp"
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/HouseActorThreatCells.hpp"
 #include "assets/MapCoordinateCell.hpp"
@@ -384,6 +385,32 @@ void BootCampWalkWorld::selectObjectiveTeamAnchor(TeamConstructionRecord& team,T
         return walking_->admission(actorId(member),cell,direction,level,previous,consult);
     };
     selectTeamMemberAnchor(team,services);
+}
+bool BootCampWalkWorld::recruitObjectiveTeamSlot(std::int32_t slot){
+    const auto idOf=[&](const void* pointer){for(const auto& [id,a]:actors_)if(pointer==&a)return id;throw std::invalid_argument("Foreign actual recruiting GI");};
+    const auto links=missionWorld_->objectiveTeamLinks();const void* anchor=links[1];
+    // Existing supplied global/startup adapters; no original global initialization claim.
+    const Coord empty{};const std::uint32_t emptyCell=0x7fff7fff;
+    TeamRecruitmentServices services{anchor,empty,emptyCell};
+    services.coordinates48=[&](const void* p){
+        for(const auto& [id,a]:actors_)if(p==&a)return a.ground.position;
+        return walking_->targetCoordinates(p);
+    };
+    // Supplied startup registry order over the existing mutable actors. Children
+    // do not construct/destroy/reorder actors in this admitted native domain.
+    services.infantryCount=[&]{return std::int32_t(actors_.size());};
+    services.infantrySlot=[&](int index)->const void*{
+        if(index<0||std::size_t(index)>=actors_.size())throw std::invalid_argument("Recruitment outside actual Infantry backing");
+        auto it=actors_.begin();std::advance(it,index);return &it->second;
+    };
+    services.footGroup1AC=[&](const void* p){return actors_.at(idOf(p)).teamGroup1ac;};
+    services.admission6B8DC0=[&](const void* p,int& output){return std::uint32_t(canAdmitToObjectiveTeam(idOf(p),output));};
+    services.clearTarget370=[&](const void* p){
+        const auto id=idOf(p);auto& a=actors_.at(id);
+        clearInfantryRecruitTarget(positions_.at(id).alternate228,a.state5ac,a.route[0],a.targetFlag404,a.targetFlag57e);
+    };
+    services.addMember6B8CC0=[&](const void* p){return addToObjectiveTeam(idOf(p));};
+    return missionWorld_->recruitObjectiveInfantrySlot(slot,services);
 }
 void BootCampWalkWorld::step(){for(auto& [id,a]:actors_)walking_->process(id);globals_.tick=signed32(std::uint32_t(globals_.tick)+1u);}
 BootCampWalkWorld::PositionCompositionResult BootCampWalkWorld::composeUpdatePositionPreview(int id){

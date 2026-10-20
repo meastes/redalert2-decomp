@@ -11,6 +11,7 @@
 #include "sim/TeamConstruction.hpp"
 #include "sim/TeamAdmission.hpp"
 #include "sim/TeamMembership.hpp"
+#include "sim/TeamRecruitment.hpp"
 #include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
@@ -1127,6 +1128,27 @@ bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const vo
     return canAdmitTeamFoot(team,foot,slot,bound);
 }
 const void* BootCampMissionWorld::objectiveTeamIdentity()const{return &impl_->createdTeam;}
+bool BootCampMissionWorld::recruitObjectiveInfantrySlot(std::int32_t slot,const TeamRecruitmentServices& input){
+    auto& w=*impl_;
+    if(!w.teamConstructed||w.createdTeam.type24!=&w.teamType||slot<0||slot>=6)
+        throw std::invalid_argument("Actual objective recruitment Team/slot required");
+    auto services=input;
+    services.currentCount84=[&](int index){return std::bit_cast<std::int32_t>(w.createdTeam.values84.at(std::size_t(index)));};
+    services.requiredCountA4=[&](int index){
+        const auto entry=w.source.get(w.source.get("0B197B7C","TaskForce"),std::to_string(index));
+        const auto comma=entry.find(',');
+        if(comma==std::string::npos||lower(entry.substr(comma+1))!="e1")throw std::invalid_argument("Unsupported actual recruitment TaskForce slot");
+        return integer(entry.substr(0,comma));
+    };
+    services.waypoint6BFA90=[&]{return w.emptyCell;}; // Existing supplied absent Waypoint association.
+    const auto group=w.source.integer("0B197B7C","Group",-1);
+    const auto taskGroup=w.source.integer(w.source.get("0B197B7C","TaskForce"),"Group",-1);
+    const std::uint8_t flag=0;TeamMembershipType type{group,&taskGroup,flag,flag,flag};
+    services.group6BFA60=[&]{return teamMembershipGroup(type);};
+    services.requiredKind2C=[] {return 16;}; // Actual map entry is E1; Type construction supplied.
+    services.typeA8=[] {return std::uint8_t(0);}; // Supplied Type startup, bypassed by Group=-2.
+    return recruitInfantryTeamSlot(slot,services);
+}
 MissionTagState* BootCampMissionWorld::objectiveTeamTag()const{return &impl_->teamTag->view;}
 std::array<const void*,3> BootCampMissionWorld::objectiveTeamLinks()const{
     return {impl_->createdTeam.value54,impl_->createdTeam.cell34,impl_->createdTeam.value38};
