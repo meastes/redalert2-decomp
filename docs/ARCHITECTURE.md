@@ -1,5 +1,12 @@
 # Architecture and bounded milestone
 
+[Team observer weight callbacks](TEAM_OBSERVER_WEIGHT_1006.md) now express complete
+41DFB0/41E070 with580 original sequences/900 calls in a bounded finite53-bit FP
+profile. Caller rounding is preserved; actual observer/Rules/FP startup remains
+unjoined. This internal layer does not enable Team teardown/tick8/objectives.
+Next actual observer association and lifetime children before exhausted adoption.
+
+
 [Actual Foot Team expiration](TEAM_FOOT_OWNERS_1006.md) now composes an explicit
 unscheduled broadcast on all eight native map Foot identities. GI fields/counts
 are borrowed; passive map Tags have supplied metadata/counts and unjoined Trigger

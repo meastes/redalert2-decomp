@@ -1563,3 +1563,9 @@ add_executable(team-vehicle-expiration-vectors tests/mission_typed_tag_expiratio
 target_compile_definitions(team-vehicle-expiration-vectors PRIVATE RA2_TEAM_EXPIRATION_FIXTURE=1 RA2_VEHICLE_EXPIRATION_FIXTURE=1)
 target_link_libraries(team-vehicle-expiration-vectors PRIVATE ra2_sim)
 add_test(NAME team-vehicle-expiration-domain COMMAND team-vehicle-expiration-vectors --guards)
+
+# Bounded complete Team observer arithmetic; strict caller rounding.
+target_sources(ra2_sim PRIVATE src/sim/TeamObserverWeight.cpp)
+add_executable(team-observer-weight-vectors tests/team_observer_weight_vectors.cpp)
+target_link_libraries(team-observer-weight-vectors PRIVATE ra2_sim)
+add_test(NAME team-observer-weight-domain COMMAND team-observer-weight-vectors --guards)
