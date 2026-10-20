@@ -1,4 +1,5 @@
 """Read classic i386 COFF with bounded symbols/sections; no game payloads."""
+from bisect import bisect_left, bisect_right
 import struct
 
 
@@ -62,15 +63,35 @@ class Coff:
                 if offset + 4 > len(section['data']) or symbol not in self.symbols:
                     raise ValueError('Invalid/cross-section COFF relocation')
 
+        # Parsed objects are immutable snapshots. Index selectors and subsequent
+        # function offsets once instead of scanning every symbol for every row.
+        self._functions = sorted(
+            (s for s in self.symbols.values() if s['section'] > 0 and s['type'] & 0x20),
+            key=lambda s: s['name'])
+        self._function_names = [s['name'] for s in self._functions]
+        offsets = {}
+        for symbol in self._functions:
+            offsets.setdefault(symbol['section'], set()).add(symbol['value'])
+        self._section_offsets = {section: sorted(values) for section, values in offsets.items()}
+
     def function(self, prefix):
-        matches = [s for s in self.symbols.values() if s['name'].startswith(prefix) and s['section'] > 0 and s['type'] & 0x20]
+        matches = []
+        for index in range(bisect_left(self._function_names, prefix), len(self._functions)):
+            symbol = self._functions[index]
+            if not symbol['name'].startswith(prefix):
+                break
+            matches.append(symbol)
+            if len(matches) > 1:
+                break
         if len(matches) != 1:
             raise ValueError('Function symbol ambiguous/missing: ' + prefix)
         symbol = matches[0]
         section = self.sections[symbol['section'] - 1]
         start = symbol['value']
-        later = [s['value'] for s in self.symbols.values() if s['section'] == symbol['section'] and s['type'] & 0x20 and s['value'] > start]
-        end = start + symbol['size'] if symbol['size'] else min(later + [len(section['data'])])
+        offsets = self._section_offsets[symbol['section']]
+        later = bisect_right(offsets, start)
+        end = (start + symbol['size'] if symbol['size'] else
+               min(offsets[later], len(section['data'])) if later < len(offsets) else len(section['data']))
         if not 0 <= start < end <= len(section['data']):
             raise ValueError('Invalid COFF function extent')
         return symbol, section, start, end
