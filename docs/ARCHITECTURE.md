@@ -48,6 +48,14 @@ CrossOver is research/build-only; no original-code execution, Wine, Rosetta,
 VM/emulator, mounted-media authentication or Windows-launcher runtime dependency
 is authorized for the shipped game. No OpenRA gameplay or general-purpose engine.
 
+Historical implementation/evidence/tests are active recovery inputs now, not
+only future porting material. Check exact target/address mappings and proof scope
+before reusing names, layouts or caller/callee knowledge. The native interface or
+a supplied child is not automatically an original ABI/algorithm. Exact matching
+rebuilds the original connected image, but source classes/ownership/architecture
+still need supported shared types and source-level relationships during recovery;
+per-function types/files are workflow choices. Porting will not be mechanical.
+
 The exact previous architecture and its native acceptance policies are retained
 in [ARCHITECTURE_NATIVE_20261020.md](../historical/native-reconstruction/docs/ARCHITECTURE_NATIVE_20261020.md). Historical
 subsystem notes remain evidence at their stated scope, not current work orders.

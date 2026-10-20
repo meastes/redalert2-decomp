@@ -90,6 +90,12 @@ completion claim; it need not block independent exact batches.
 2. Choose a substantial ready population from the remaining scope. Record explicit
    original ranges, entry/reference evidence, code/data and library confidence.
    Preserve conflicting analysis populations rather than treating guesses as truth.
+   Consult relevant historical native implementations, evidence and tests first;
+   check exact target/address mappings and the inspected/executed/supplied scope
+   before reusing established names, fields, types or relationships. Record concise
+   links in the assignment/family note. Alongside broad productive sweeps choose a
+   bounded connected group of actual callers/callees, construction/access/lifetime
+   methods from ready evidence. No whole-program audit or arbitrary subsystem quota.
    While examining original instructions, callers, callees and data, record the
    supported purpose, meaningful operation/parameter/local names, observed layouts/
    interfaces and important unknowns. Capture relationships now, rather than
@@ -122,6 +128,23 @@ completion claim; it need not block independent exact batches.
    source-organization progress. Formatting alone is not semantic recovery. Assess
    the remaining full objective and choose the next useful population. Completing a
    batch or exhausting a small task list does not complete the goal.
+
+At integration, express supported shared declarations/layouts/interfaces and
+source-level relationships in canonical code, rather than only an index or prose.
+Preserve compiler populations/options and exact original bindings; matching
+layouts alone do not merge uncertain classes. Complete class knowledge is not
+needed to accept an independently sound exact region. Record the remaining links
+and concrete next connecting work using the existing notes/owner/two-worker review
+cycle, without a permanent architecture lane, new framework or duplicate gates.
+Report exact body/padding/scaffold accounting separately from actual historical
+knowledge reused, connected components/calls, shared types and architectural gaps;
+zero architecture progress on a productive sweep is an honest possible result.
+
+Exact compiled functions and rebuilding the original connected image are strong
+fidelity evidence, but do not establish coherent source classes, ownership or
+subsystem architecture. Per-function owner types and isolated source files are
+workflow choices, not exact-match requirements. Later native porting will still
+require design work; maintainable delivery requires progressive source connections.
 
 Use [RECOVERY.md](RECOVERY.md) for evidence/efficient reuse. Do not regenerate
 unchanged original matrices, run unrelated native tests, or invent a benchmark/cache
