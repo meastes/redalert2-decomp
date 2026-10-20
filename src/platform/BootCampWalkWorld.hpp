@@ -79,7 +79,7 @@ private:
     std::unique_ptr<BootCampVisibilityWorld> visibilityWorld_;
     void bindWorld(bool initialize,const BootCampVisibilityWorld* visibilitySource=nullptr);
     std::uint32_t infantryCost(const void* type,const void* house)const;
-    // Discarded clone only. Completes the bounded base including radar; wrapper query54 refuses.
+    // Discarded clone only. Completes bounded ordinary E1 transfer; no live Team/SDL adoption.
     bool attemptHouseTransferOwned(int id,int nextHouse,RadarStorage&,std::span<const std::int32_t,18>);
     CellDirtyEffectExit dirtyCell(int cellId);
     CellClosestResidentServices residentServices(int cellId);

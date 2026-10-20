@@ -1,5 +1,73 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: completed actual GI transfer wrapper — 2026-10-20
+
+Read [INFANTRY_TRANSFER_WRAPPER_1006.md](INFANTRY_TRANSFER_WRAPPER_1006.md).
+The discarded actual-GI diagnostic now returns true through complete4CA7D0,
+including actual query54/4CCE70 ->5D5410, relative height1B0/5D4810 and existing
+packed-Cell1A0/41B320 -> actual footprint454/456. It reuses the GI ground, Walk
+map-floor, PositionState and House/radar owners. No partial diagnostic clone is
+adopted, and Script20/Team/arrival/sight/ordinary SDL objective scheduling stays
+off. The earlier query54 guard is superseded by this bounded completion.
+
+ObjectGroundQueries preserves marked-byte bypass, height query before the live
+signed wrapped2*A72F40 comparison, floor-coordinate snapshot followed by late Z,
+bridge79 andA72F30 reads/subtractions. Map floor850C40 remains separate. The
+packed getter reuses terrainCellPoint's full signed divide then word truncation.
+Original wrapper forwarding/low-byte gates and454 store order remain unchanged.
+
+1,392 fresh original/native sequences verify complete wrapper/thunk/query/
+relative-height/Cell getter spans with supplied base6CD940 and floor55A280 services.
+Coverage includes signed boundaries/wrapping, raw byte gates, full division/word
+truncation, base-result low bytes and eight live diagnostic mutation modes.
+Ordered requests/stores, final and untouched arena, immutable code/vtable and
+caller ABI remain checked. This is not original-composed full House transfer:
+prior616 parent expectations and prior map-floor proofs keep their child scopes.
+No original instruction was modified and no screenshot/native-only result proves
+original behavior. Exact base e6418111/4,485,392 bytes retains embedded1.08 versus
+supplied1.006/reported no-CD lineage and unverified pristine authenticity.
+
+Actual owner checks now require complete transfer, retaining accounting/threat/
+Walk/reference/queued Guard/real Team Tag/radar ordering and source isolation.
+Stock threshold104 stores the actual current Cell. One cloned actual owner with
+only threshold0 preserves seeded454/456 while its map floor stays unchanged.
+Promotion/default-area diagnostic clones also complete; existing actual-pointer
+refusal and retire-before-destruction coverage remain. Initial fields/INI/routing/
+schedule/presentation are supplied or approximate, and successful isolated
+transfer is not live recruitment or ordinary first-objective acceptance.
+
+250 normal/249 sanitizer CTests,42 focused Python tests, both actual owner checks
+and256-tick actual desktop SDL pass. SDL retains right6/left2 horizontal facing,
+selection/movement/Stop/repeated orders/pause/refusal/drawing; objectives_enabled
+remains false. Both profiles replay33,769 distinct original sequences:1,392 new
+plus32,377 prior, all hits/zero misses, always executing current native. No
+unchanged original regeneration, cached native verdict, inventory refresh or
+closed-finalizer rerun. Only Apple Silicon macOS tested; sanitizer SDL app is
+not built. Local verification is not independent acceptance or whole-game fidelity.
+
+Measured builds26.473/24.995s, CTests4.904/7.544s, actual owners37.304/116.681s,
+Python2.013s and SDL11.893s. New original generation.322s, full fresh driver1.103s
+and fresh native comparison.080s; replay drivers.785/.580s. Durations overlap and
+are not additive. Initial vector/configure/edit/review and total wall time were
+not separately measured. One verifier preflight rejected a guessed0x4E wrapper
+extent; existing exact verifier plus fresh complete disassembly established0x41
+before original generation. Its preserved preflight is not a behavioral mismatch;
+fresh generation and both actual-owner profiles passed first attempts.
+
+Canonical `private/transfer-wrapper-20261020/fresh-a1/expected.json`, SHA256
+`98ae88ab4d71543d3c6f446a9f44fcf9ecdfe98cbb2d9283550e9f2c347c371a`.
+Commands/costs/results: `private/transfer-wrapper-20261020/validate.py`,
+`validation-a1/` and `private/transfer-wrapper-receipt-a1.json`.
+Exact replay/build/run/test commands are in the subsystem note. Next recover the
+complete entered Team command20 branch and bind existing4ED760 House lookup with
+argument13 and this actual transfer on shared Team/GI/radar owners, preserving
+live member traversal and command stores. Reuse unchanged House-lookup originals;
+no new resolver, worker or runtime executable reads. Script/Team scheduling,
+original instructions and ordinary first-objective acceptance still follow.
+Both games remain incomplete and the full reconstruction goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: actual GI transfer radar tail — 2026-10-20
 
 Read [INFANTRY_TRANSFER_RADAR_1006.md](INFANTRY_TRANSFER_RADAR_1006.md).

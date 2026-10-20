@@ -70,6 +70,15 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_TRANSFER_WRAPPER_1006.md`. The discarded actual-GI transfer
+  now returns true through the bounded ordinary wrapper, including actual54/1B0
+  and existing1A0 ->454. Preserve distinct threshold/map-floor globals, late Z/
+  bridge/threshold reads, signed wrapping and existing footprint fields.1,392
+  original wrapper/child sequences have supplied base/floor services; do not claim
+  original-composed full transfer. Next complete entered Team command20 and bind
+  existing4ED760 lookup/actual transfer before live scheduling or SDL adoption.
+  No workers, partial clone adoption or runtime executable-read expansion.
+
 - Read `docs/INFANTRY_TRANSFER_RADAR_1006.md`. The discarded actual-GI transfer
   now composes existing radar424/420 on the actual RadarStorage/actor/House owners
   and reaches the wrapper query54 guard. Preserve shared buckets, new-local prepend,

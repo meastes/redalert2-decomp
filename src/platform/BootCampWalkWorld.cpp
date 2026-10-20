@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "sim/TechnoThreat.hpp"
 #include "sim/TechnoHouseTransfer.hpp"
+#include "sim/ObjectGroundQueries.hpp"
 #include "sim/InfantryMissionResume.hpp"
 #include "sim/WalkMissionResume.hpp"
 #include "sim/TechnoAbility.hpp"
@@ -623,12 +624,25 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarStor
     };
     services.sight424=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::remove);};
     services.sight420=[&]{BootCampRadarActors::updateMarker(*this,radar,&a,RadarActorMarkerOperation::insert);};
-    // Complete base now includes actual radar removal/insertion. The entered
-    // wrapper query remains guarded. No disposable partial clone is adopted.
+    // Complete bounded wrapper borrows actual ground/floor/packed-Cell fields.
+    // This discarded diagnostic is not adopted by Team, arrival or SDL.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));
-    },[]{throw std::invalid_argument("Infantry transfer query54 remains unjoined");return 0u;},{},{}});
+    },[&]{
+        return std::uint32_t(objectAboveGround(a.ground.marked74,globals_.levelHeight,[&]{
+            return relativeObjectGroundHeight(a.ground,globals_.bridgeHeight,[&](Coord p){
+                return walking_->membership().walkMap().floor(p);
+            });
+        }));
+    },[&]{
+        const auto p=terrainCellPoint(a.ground.position);
+        return std::uint32_t(std::uint16_t(p.x))|(std::uint32_t(std::uint16_t(p.y))<<16);
+    },[&](std::uint32_t value){
+        auto& p=positions_.at(id);
+        p.footprintX454=std::bit_cast<std::int16_t>(std::uint16_t(value));
+        p.footprintY456=std::bit_cast<std::int16_t>(std::uint16_t(value>>16));
+    }});
 }
 void BootCampWalkWorld::clearReferencesOwned(const void* subject){
     TechnoReferenceCleanupServices services{footCount_,missionWorld_->referenceCleanupTeamCount()};
