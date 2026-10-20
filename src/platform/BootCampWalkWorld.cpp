@@ -3,6 +3,7 @@
 #include "sim/TechnoHouseTransfer.hpp"
 #include "sim/InfantryMissionResume.hpp"
 #include "sim/WalkMissionResume.hpp"
+#include "sim/TechnoAbility.hpp"
 #include "sim/TechnoNullNotification.hpp"
 #include "sim/TechnoTypeCost.hpp"
 #include "sim/TeamAdmission.hpp"
@@ -89,6 +90,10 @@ BootCampWalkWorld::BootCampWalkWorld(const GameAssets& assets,const MissionDefin
             (!source.get(section,"CostInfantryMult").empty()||!rules.get(section,"CostInfantryMult").empty()))
             throw std::invalid_argument("Nonstock country cost startup requires recovery");
     }
+    // Supplied Rules-to-Type initialization; inspected ability index16/keyB00.
+    type_.guardAreaVeteran27c=hasAbility(rules.get("E1","VeteranAbilities"),"GUARD_AREA");
+    type_.guardAreaElite28e=hasAbility(rules.get("E1","EliteAbilities"),"GUARD_AREA");
+    type_.defaultGuardAreaB00=rules.boolean("E1","DefaultToGuardArea",0);
     type_.image598=0; // Shared valid image identity; actual image loading/constructor not recovered.
     if(rules.get("E1","Primary")!="M60"||rules.get("E1","Secondary")!="Para"||
        rules.get("E1","ElitePrimary")!="M60E"||rules.get("E1","EliteSecondary")!="ParaE"||
@@ -594,7 +599,23 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
         resume.missionControl=[&](int offset){return missionControlFlag(missionControl_,a.object.mission.mission98,offset);};
         resume.controlled4f52f0=[&]{return discoveryHouseControlled(missionWorld_->house(a.object.mission.owner),missionWorld_->discoveryMode());};
         resume.house194=[]()->std::int32_t{throw std::invalid_argument("Infantry resume House194 remains unjoined");};
-        resume.ability6d7910=[](int)->std::uint32_t{throw std::invalid_argument("Infantry resume ability16 remains unjoined");};
+        resume.ability6d7910=[&](int index)->std::uint32_t{
+            TechnoAbilityServices ability;
+            ability.type80=[&]()->const void*{return &type_;};
+            ability.typeByte=[&](const void* type,std::uint32_t offset){
+                if(type!=&type_)throw std::invalid_argument("Resume ability lost saved actual Type");
+                if(offset==0x27c)return type_.guardAreaVeteran27c;
+                if(offset==0x28e)return type_.guardAreaElite28e;
+                throw std::invalid_argument("Resume ability outside bound Type fields");
+            };
+            return technoHasAbility(a.veterancy118,index,ability);
+        };
+        resume.typeByte=[&](int offset){
+            if(offset==0xb00)return type_.defaultGuardAreaB00;
+            if(offset==0xc11)return type_.admissionC11;
+            if(offset==0xc14)return type_.admissionC14;
+            throw std::invalid_argument("Resume outside bound actual Type fields");
+        };
         (void)resumeInfantryMission({a.object.mission.mission98,positions_.at(id).alternate228,
             a.target494,a.team4c4},first,second,resume);
     };

@@ -64,6 +64,7 @@ struct InfantryWalkType {
     std::int32_t accountingIndex=0;std::uint8_t accounting202=0; // Supplied Type startup.
     std::uint8_t map205=1,veteranSpeed26c=0,eliteSpeed27e=0,c0b=0,c0d=0,c00=0,jumpJetB44=0;
     std::uint8_t trainAa0=0;
+    std::uint8_t guardAreaVeteran27c=0,guardAreaElite28e=0,defaultGuardAreaB00=0; // Supplied Rules initialization.
     // Supplied stock zero startup; entered special resident paths refuse.
     std::uint8_t admissionC10=0,admissionC11=0,admissionC14=0;
     InfantryWeaponSelectionType weaponSelection;

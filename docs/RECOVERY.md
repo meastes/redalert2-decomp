@@ -1,5 +1,17 @@
 # Recovery evidence — base RA2
 
+[GI ability and queued resume](INFANTRY_RESUME_ABILITY_1006.md) now bind actual
+veterancy118, saved Type27C/28E and DefaultToGuardAreaB00 beneath503C00 on the
+existing owners.3,320 original sequences join actual promotion/Type/QueueMission
+to the complete parent and bounded actual-Walk Foot path. Stock Return12 queues
+Guard5; discarded promoted/default-area diagnostics retain the real Team. Both
+Return12 and Guard5 now reach radar removal. Startup/parser and unrelated named
+children remain supplied; House194 and other nonstock paths stay guarded. No
+partial clone adoption or live Script20/Team/arrival/sight/SDL objective scheduling.
+Next existing radar424/420 and wrapper owners before ordinary first-objective
+acceptance. No workers or runtime executable-read expansion.
+
+
 [Mission-control data](MISSION_CONTROL_1006.md) now supplies one persistent
 30-record table to the actual GI resume and Team-admission owners. Complete
 constructor/INI/name/recruitability/lookup code has1,028 original sequences;

@@ -70,6 +70,19 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/INFANTRY_RESUME_ABILITY_1006.md`. Actual GI resume now binds existing
+  veterancy118, saved Type27C/28E and B00 fields through complete6D7910/promotion
+  predicates.3,320 original sequences join actual Type and QueueMission children
+  below complete503C00/bounded actual-Walk Foot. Preserve repeated predicates,
+  saved Type, raw byte truth, elite inheritance and queued A0-before-A4 stores.
+  Type token/boolean parsing and startup remain supplied; House194 and other
+  nonstock paths stay guarded. Stock Return12 now queues Guard5 then reaches
+  radar removal; Guard5 bypasses queue and reaches the same boundary. Discarded
+  promoted/default-area tests retain the real Team and independent clone fields.
+  Next bind existing radar424/420 and wrapper owners before Script20/scheduling/
+  ordinary Objective1 acceptance. No partial clone adoption, workers or new
+  runtime executable reads. This supersedes the ability guard below.
+
 - Read `docs/MISSION_CONTROL_1006.md`. One persistent30-record mission-control
   table now feeds actual GI resume and Team admission.1,028 original sequences
   verify constructor/INI/name/recruitability/lookup code with supplied INI services;

@@ -1529,3 +1529,7 @@ add_test(NAME walk-mission-resume-domain COMMAND walk-mission-resume-vectors --g
 add_executable(mission-control-vectors tests/mission_control_vectors.cpp)
 target_include_directories(mission-control-vectors PRIVATE src)
 add_test(NAME mission-control-domain COMMAND mission-control-vectors --guards)
+
+add_executable(infantry-resume-ability-vectors tests/infantry_resume_ability_vectors.cpp)
+target_link_libraries(infantry-resume-ability-vectors PRIVATE ra2_sim)
+add_test(NAME infantry-resume-ability-domain COMMAND infantry-resume-ability-vectors --guards)

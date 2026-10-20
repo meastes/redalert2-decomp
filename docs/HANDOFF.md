@@ -1,5 +1,69 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual ability and queued GI resume — 2026-10-20
+
+Read [INFANTRY_RESUME_ABILITY_1006.md](INFANTRY_RESUME_ABILITY_1006.md).
+The discarded actual-GI transfer now completes its stock503C00 resume, including
+actual ability16 and TypeB00, and queues Guard5 on the existing mission owner.
+Return12 and raw Guard5 both reach the next radar-removal guard; Guard5 bypasses
+that queue. This supersedes the ability16 guard below. No partial transfer clone
+is adopted and no live Script20/Team/arrival/sight/SDL objective scheduling starts.
+
+The new SDL-free TechnoAbility kernel preserves complete6D7910/7133A0/713420,
+repeated live promotion predicates, the saved Type identity, raw byte truth and
+elite inheritance. It borrows actual veterancy118 and existing Type storage.
+Type27C/28E initialization from GUARD_AREA and B00/DefaultToGuardArea remain
+supplied parser/startup associations; the exact base's name table and B00 INI
+slice are inspected independently. House194 and other nonstock paths remain
+explicitly guarded. Do not clear the actual Team or fabricate Type defaults.
+
+3,320 fresh original sequences execute actual promotion/Type/QueueMission under
+complete503C00/bounded actual-Walk Foot, plus direct ability calls. Coverage
+includes threshold neighbors, signed zero/subnormal/infinity/quiet NaN, raw Type
+bytes, elite inheritance, mission exits/reentry, ordered A0/A4 stores and live
+veterancy/Type/byte mutations at eight query positions. Original instructions,
+immutable inputs, arena and caller ABI are guarded. Atomic/INI/startup/House-
+control/mission-control and unrelated effects remain supplied in that proof;
+this is not original-composed full House transfer. Prior proofs retain scope.
+Actual-world diagnostics separately verify queued5/11 on real GI/Type/Team owners,
+warm cloning/source isolation and stock resume to radar refusal. No Team is
+cleared or synthesized to pass a branch.
+
+Final249 normal/248 sanitizer CTests,39 focused Python tests, both actual-world
+checks and256-tick actual desktop SDL pass. Existing right6/left2 orientation,
+selection/movement/Stop/repeated orders/pause/refusal/drawing retain their scope.
+Each build replays31,647 distinct original sequences:3,320 new plus28,327 prior
+mission-control/Walk/resume/threat/transfer/accounting/discovery/E1/membership/
+redraw sequences. All hits/zero misses; current native always executes. No
+unchanged original regeneration, cached native verdict, inventory refresh or
+closed-finalizer rerun. Local verification is not independent acceptance; no
+new ordinary tutorial transition or whole-frame/game fidelity claim.
+
+Final builds27.754/22.700s, CTests3.173/6.718s, actual owners34.056/113.150s,
+Python1.959s and SDL11.376s. New original generation8.543s; replay drivers.929/
+.903s and native comparison.102/.335s. Costs overlap and are not additive.
+Initial configure/vector-build repair, manual inspection/edit/review and total
+wall time were not separately measured. The first vector build failed on a C++
+hex-token lexical spacing error; its log is retained. Fresh original generation
+passed at its first attempt; original instructions were never patched.
+
+Canonical `private/resume-ability-20261020/fresh-a1/expected.json`, SHA256
+`d24744096f43913ca6ae44db58d29d4322058b8f400b392737fa87eca41c8066`.
+Commands/costs: `private/resume-ability-20261020/validate.py`, validation-a1,
+desktop.py and desktop-a1. Receipt `private/resume-ability-receipt-a1.json`.
+Exact supported replay commands are in the subsystem note. Next bind existing
+actual radar424/420 owners and complete wrapper before Script20 House lookup/
+scheduling, original instructions and first ordinary SDL objective acceptance.
+The private next-tail inspection is a lead only, not recovery acceptance.
+
+Executable e6418111/4,485,392 bytes retains embedded1.08 versus supplied1.006/
+reported no-CD lineage and unverified pristine authenticity. Only Apple Silicon
+macOS is tested; sanitizer SDL app is not built. No workers, Windows actions/
+transfers, downloads, system/Xcode/DRM changes or runtime executable-read expansion.
+Both games remain incomplete; the full goal stays active.
+Try `./build.command`, `./run.command --boot-camp-walk`, `./test.command`.
+
+
 ## First Day 1 transition: persistent mission-control data — 2026-10-20
 
 Read [MISSION_CONTROL_1006.md](MISSION_CONTROL_1006.md). Actual GI resume now

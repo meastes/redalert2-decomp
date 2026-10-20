@@ -277,11 +277,28 @@ struct BootCampWalkWorldInspection {
                survivor->missionControl_[12].bytes[5]||source.missionControl_[12].bytes[5])
                 throw std::runtime_error("Resume did not consume the actual independent mission-control table: "+boundary);
         }
-        const auto expectedResumeBoundary=a.object.mission.mission98==5?
-            "House transfer radar removal remains unjoined":"Infantry resume ability16 remains unjoined";
+        if(a.object.mission.mission98==12)for(int mode:{1,2}){
+            auto changed=survivor->clone();auto& changedActor=changed->actors_.at(gi);
+            const auto hadRealTeam=bool(changedActor.team4c4);
+            changedActor.veterancy118=mode==1?1.5:0.;
+            changed->type_.guardAreaVeteran27c=mode==1?255:0;
+            changed->type_.defaultGuardAreaB00=mode==2?255:0;
+            RadarStorage changedRadar({11,3,0,3,5,2});changedRadar.supplyNotificationMode(2,1);
+            std::string boundary;
+            try{changed->attemptHouseTransferOwned(gi,next,changedRadar.notificationView(),tables);}
+            catch(const std::invalid_argument& e){boundary=e.what();}
+            if(boundary!="House transfer radar removal remains unjoined"||
+               changedActor.object.mission.queuedA0!=(hadRealTeam?5:11)||changedActor.object.mission.queuedA4!=0||
+               bool(changedActor.team4c4)!=hadRealTeam||a.veterancy118!=0||
+               survivor->type_.guardAreaVeteran27c||survivor->type_.defaultGuardAreaB00)
+                throw std::runtime_error("Resume ability/default-area did not borrow actual fields and real Team: "+boundary);
+        }
+        const auto expectedResumeBoundary="House transfer radar removal remains unjoined";
         if(a.object.mission.mission98!=5&&a.object.mission.mission98!=12)
             throw std::runtime_error("Transfer fixture entered an unverified startup mission");
         try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView(),tables);}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==expectedResumeBoundary;}
+        if(a.object.mission.mission98==12&&(a.object.mission.queuedA0!=5||a.object.mission.queuedA4!=0))
+            throw std::runtime_error("Actual resume did not queue Guard through the real mission owner");
         if(a.resume59d!=1||source.actors_.at(gi).resume59d!=0)
             throw std::runtime_error("Foot resume59D store lost actual GI or source isolation");
         if(a.percentage468!=0||a.references!=referenceCount||survivor->globals_.references!=globalReferences)
@@ -412,7 +429,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio/actual Walk query/percentage/late Release/empty refill -> mission-control or radar refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery/map/Cell threat /new owner/new threat/registration/radio/actual Walk query/percentage/late Release/empty refill/mission-control/ability16/actual queued mission -> radar refusal, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;
