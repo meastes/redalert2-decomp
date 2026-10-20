@@ -12,25 +12,27 @@ Start with [handoff](docs/HANDOFF.md), [current status](docs/STATUS.md), and the
 [evidence rules](docs/RECOVERY.md), and [reference policy](docs/REFERENCES.md)
 define implementation boundaries.
 
-## Verified starting point
+## Current verified recovery
 
-The private source rebuild integrates **1,815 nonoverlapping matched source
-regions / 23,970 body bytes**, plus 14,594 frozen NOP padding bytes. The complete
+The private source rebuild integrates **2,399 nonoverlapping matched source
+regions / 55,509 body bytes**, plus 18,428 frozen NOP padding bytes. The complete
 packaged output matches all **4,485,392 bytes** and the expected SHA256.
 This still uses mostly original-byte scaffolding. Original headers, file padding
 and overlay are explicitly retained; raw linker output differs structurally.
 Region counts are not independently confirmed function counts. Types, function
 boundaries and game/library classification remain partly unresolved.
 
-See [toolchain, exact command and evidence](docs/ORIGINAL_TARGET_BUILD.md).
+The [accepted A1 batch](docs/ORIGINAL_TARGET_BATCH_20261020_A1.md) records the
+fresh source build, independent review and full-file ledger. See
+[toolchain setup](docs/ORIGINAL_TARGET_BUILD.md) for the preserved initial baseline.
 All proprietary inputs/generated recovery artifacts stay ignored and private.
 
-## Prepared continuation
+## Active continuation
 
 This existing chat is the build/integration owner; up to two medium-reasoning
-recovery workers use isolated private outputs. [The proposed goal
-condition](docs/ORIGINAL_TARGET_GOAL.md) is ready for the user to activate.
-Documentation preparation does not activate a goal, automation or another chat.
+recovery workers use isolated private outputs. The user has activated the sustained recovery goal; [current status](docs/STATUS.md)
+and [handoff](docs/HANDOFF.md) track it. The [prepared goal
+condition](docs/ORIGINAL_TARGET_GOAL.md) remains as its recorded launch text.
 
 ## Preserved native work
 

@@ -15,7 +15,14 @@ Frozen executable: `inputs/game.exe` beneath that root.
 - Embedded1.08, supplied1.006 lineage and reported no-CD provenance are distinct;
   pristine authenticity remains unverified. Older disc `135a57a0` evidence is separate.
 
-## Immutable accepted baseline
+## Current accepted state
+
+The user-started goal has accepted [batch A1](ORIGINAL_TARGET_BATCH_20261020_A1.md):
+2,399 matched source intervals / 55,509 body bytes / 18,428 padding bytes. Its
+eight-population fresh source rebuild and independent artifact/source review are
+recorded there. The initial baseline below is preserved, not the latest state.
+
+## Immutable initial baseline
 
 Paths in this table are beneath the research root, not tracked payloads.
 
