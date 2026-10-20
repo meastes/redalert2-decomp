@@ -47,6 +47,14 @@ void guards(){
     MissionTriggerType* target=nullptr;require(setMissionTriggerTypeEnabled(target,true,difficulty,registry)&&!enabled);target=&type;
     services.resetPadding=[] {return 0;};require(setMissionTriggerTypeEnabled(target,true,difficulty,registry)&&enabled);require(setMissionTriggerTypeEnabled(target,false,difficulty,registry)&&!enabled);
     count=2;bool refused=false;try{setMissionTriggerTypeEnabled(target,false,difficulty,registry);}catch(const std::invalid_argument&){refused=true;}require(refused);
+    std::span<MissionTriggerControlRecord*> noMirror;count=1;int queries=0;
+    MissionTriggerControlRegistry actual{count,noMirror,[&](std::int32_t index)->MissionTriggerControlRecord*{
+        ++queries;if(index!=0)throw std::invalid_argument("Unowned live Trigger slot");return &record;
+    }};
+    require(setMissionTriggerTypeEnabled(target,true,difficulty,actual)&&enabled&&queries==1);
+    actual.resolveSlot=[](auto)->MissionTriggerControlRecord*{return nullptr;};refused=false;
+    try{setMissionTriggerTypeEnabled(target,false,difficulty,actual);}catch(const std::invalid_argument&){refused=true;}
+    require(refused&&enabled);
     std::cout<<"mission trigger control guards PASS\n";
 }
 }

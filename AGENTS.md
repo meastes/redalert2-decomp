@@ -70,6 +70,16 @@ an old next-step paragraph into a permanent prerequisite.
 
 ## Current capability and blockers
 
+- Read `docs/MISSION_CONSTRUCTION_1006.md`. Team Tag/Trigger/Script children
+  now construct on actual shared owners through complete6B3870/6ED220/668730.
+  291 original sequences retain actual base/reset, raw permission gates, live
+  reversed links and ordered registry stores. Trigger control borrows actual
+  primary count/slots; preserve child visibility through removal and clone lifetime.
+  Heap/resize/scratch/Type/startup remain supplied. No members, script execution,
+  owner transfer or Friendly Fire event7/action2 execution. Next verify membership
+  admission/AddMember and the actual recruiting caller for four preplaced Other2
+  E1s. Do not hardcode spawns. No live sight/arrival/Objective1 schedule yet.
+
 Read `docs/TEAM_CONSTRUCTION_1006.md`. The actual first-objective mission owner
 now runs the recovered factory and Team constructor with shared AC0CB0/recipient
 AC0C58 registries and constructed-domain Tag expiration. Tag/Script children remain

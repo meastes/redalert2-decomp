@@ -1,5 +1,33 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: actual Team children — 2026-10-19
+
+Read [MISSION_CONSTRUCTION_1006.md](MISSION_CONSTRUCTION_1006.md). The actual
+first-objective Team now constructs Tag07CABA4C, Trigger07CAA20C and Script07B0C37C
+on shared mission owners. Complete6B3870/6ED220/668730 retain actual base/reset,
+ordered stores/appends, raw permission gates and reversed live Trigger links.
+291 original sequences pass; heap/resize/timer scratch and native Type/startup
+associations remain supplied. The Trigger-control consumer now reads the same
+live primary registry/count, including the Friendly Trigger and removals.
+Independent pending/cleaned clones and Objective1 cleanup retain these children.
+
+230 native/229 sanitizer CTests,12 Python guards, both actual owners and SDL256ticks
+pass. Each final build reuses1,959 relevant original answers with zero misses and
+current native. Right-frame6/left-frame2 drawing remains covered. These are local
+checks; no nested-original whole factory/child/member or independent acceptance.
+Membership, script execution/owner transfer and Friendly Fire event7/action2 are
+not joined; live arrival/sight/objectives remain off. No new player capability is
+claimed. Next verify admission/AddMember and the actual recruiting caller for the
+four existing Other2 GIs. No hardcoded spawns. The short blocker list remains
+[FIRST_DAY1_TRANSITION.md](FIRST_DAY1_TRANSITION.md).
+
+Exact commands/costs/scopes are in the note and
+`private/team-children-20261019/validation/`; receipt
+`private/team-children-receipt-a1.json`. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; relaunch a running app.
+Only Apple Silicon macOS tested. Both games incomplete; goal active. No workers,
+new runtime reads, Windows/transfer/download/system/Xcode/DRM actions.
+
 ## First Day 1 transition: Team constructor and existing GIs — 2026-10-19
 
 Read [TEAM_CONSTRUCTION_1006.md](TEAM_CONSTRUCTION_1006.md). Action4's factory now

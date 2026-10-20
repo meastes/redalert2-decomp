@@ -1,5 +1,11 @@
 # Public reference workflow
 
+Team child constructor and membership names from pinned YRpp remain inspection
+leads only. [MISSION_CONSTRUCTION_1006.md](MISSION_CONSTRUCTION_1006.md) derives
+its algorithms independently from the exact supplied base and differential tests.
+No YR addresses/behavior or authored public code was incorporated; the existing
+license restriction in this document remains unchanged.
+
 [Stock radar actor composition](RADAR_ACTORS_1006.md) now joins actual stock
 Infantry/Building type/Owner/local/alliance/C0/CC and scheme/CRT children beneath
 complete nonzero radar with shared actual map/surface owners. All2,835 fresh

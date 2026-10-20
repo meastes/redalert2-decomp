@@ -9,6 +9,7 @@
 #include "sim/MissionCreateTeamAction.hpp"
 #include "sim/TeamCreation.hpp"
 #include "sim/TeamConstruction.hpp"
+#include "sim/MissionConstruction.hpp"
 #include "sim/MissionRevealAction.hpp"
 #include "sim/MissionTagObjectExpiration.hpp"
 #include "sim/MissionTextAction.hpp"
@@ -89,6 +90,7 @@ struct ActionOwner {
     explicit ActionOwner(const MissionActionDefinition& d):view{next},definition(d){}
 };
 struct TriggerOwner {
+    MissionConstructionBase base;
     std::int32_t countryIndex=0;MissionTriggerCountry country;MissionTriggerCountry* countryPointer=nullptr;
     MissionTriggerEvent* eventPointer=nullptr;MissionTriggerAction* actionPointer=nullptr;MissionTriggerType type;
     MissionTriggerType* typePointer=nullptr;std::uint8_t destroyed=0,enabled=1,suppress=0;
@@ -130,6 +132,7 @@ struct ControlledTriggerOwner {
     }
 };
 struct TagOwner {
+    MissionConstructionBase base;const void* link30=nullptr;
     std::int32_t persistence=0,instances=0;std::uint8_t executing=0,destroyed=0;
     MissionTagType type;MissionTagType* typePointer=nullptr;MissionTagTrigger* first=nullptr;MissionTagState view;
     explicit TagOwner(std::int32_t policy):persistence(policy),type{persistence},typePointer(&type),view{typePointer,first,instances,executing}{}
@@ -160,9 +163,8 @@ struct BootCampMissionWorld::Impl {
     std::unique_ptr<TriggerOwner> trigger;
     std::unique_ptr<MissionTriggerControlRecord> objectiveControl;
     std::array<std::unique_ptr<ControlledTriggerOwner>,4> controlled;
-    std::int32_t difficulty=0,controlCount=5;
-    std::array<MissionTriggerControlRecord*,5> controlBacking{};
-    std::span<MissionTriggerControlRecord*> controlSlots{controlBacking};
+    std::int32_t difficulty=0;
+    std::span<MissionTriggerControlRecord*> controlProjection;
     std::unique_ptr<MissionTriggerControlRegistry> controlRegistry;
     std::map<int,std::unique_ptr<StructureOwner>> structures;
     UnitDiscoveryWorld discovery;
@@ -195,8 +197,23 @@ struct BootCampMissionWorld::Impl {
     bool teamConstructed=false;
     std::uint8_t teamHouseFlag=0; // Supplied unset startup field; not an INI-loader proof.
     std::int32_t teamTypeCount=0;
-    int teamTagTypeIdentity=0,teamScriptTypeIdentity=0,teamTagStorage=0,teamScriptStorage=0;
-    const void* teamTagType=&teamTagTypeIdentity;const void* teamScriptType=&teamScriptTypeIdentity;
+    int teamScriptTypeIdentity=0;
+    const void* teamTagType=nullptr;const void* teamScriptType=&teamScriptTypeIdentity;
+    std::unique_ptr<TagOwner> teamTag;
+    std::unique_ptr<TriggerOwner> teamTrigger;
+    std::unique_ptr<MissionTriggerControlRecord> teamTriggerControl;
+    std::vector<std::unique_ptr<EventOwner>> teamEvents;
+    std::vector<std::unique_ptr<ActionOwner>> teamActions;
+    std::array<std::uint8_t,4> teamTriggerPermissions{};
+    MissionTriggerConstructionType* teamTriggerNext=nullptr;
+    MissionTriggerConstructionType* teamFirstType=nullptr;
+    std::unique_ptr<MissionTriggerConstructionType> teamTriggerConstructionType;
+    std::unique_ptr<MissionTriggerConstructionView> teamTriggerConstruction;
+    std::unique_ptr<MissionTagConstructionType> teamTagConstructionType;
+    MissionScriptConstructionRecord teamScript;
+    bool teamTagConstructed=false,teamTriggerConstructed=false,teamScriptConstructed=false;
+    std::int32_t scriptCount=0,scriptCapacity=8,scriptIncrement=10;std::uint8_t scriptAllocated=1;
+    std::array<const void*,8> scriptBacking{};std::span<const void*> scriptSlots{scriptBacking};
     TeamConstructionType teamType{&createTeamIdentity,teamHouseFlag,teamTypeCount,teamTagType,teamScriptType};
     std::uint32_t teamHouseCount=0;TeamConstructionHouse teamHouse{nullptr,teamHouseCount};
     std::size_t teamTagChildRequests=0,teamScriptChildRequests=0;
@@ -217,7 +234,9 @@ struct BootCampMissionWorld::Impl {
     MissionDeferredDelete deferred{deferredCapacity,deferredOwns,deferredCount,deferredGrowth,deferredSlots,{}};
 
     std::array<std::int32_t,4> registryCount{};
-    std::array<std::array<const void*,8>,4> registryBacking{};
+    std::array<std::array<const void*,16>,4> registryBacking{};
+    std::array<std::int32_t,4> registryCapacity{16,16,16,16},registryIncrement{10,10,10,10};
+    std::array<std::uint8_t,4> registryAllocated{1,1,1,1};
     std::array<std::span<const void*>,4> registrySlots{registryBacking[0],registryBacking[1],registryBacking[2],registryBacking[3]};
     std::array<int,4> registryIdentity{};
     std::array<std::unique_ptr<MissionExpirationVector<const void*>>,4> registries;
@@ -347,7 +366,7 @@ struct BootCampMissionWorld::Impl {
                         if(argument)throw std::invalid_argument("Unsupported Boot Camp explicit Team House");
                         ++createTeamFactoryCalls;
                         // Supplied map-to-Type/House association. The recovered constructor
-                        // below initializes the Team; child objects/members remain pending.
+                        // below initializes the Team and children; membership remains pending.
                         const auto* house=&discovery.houses.at(houseIndex(mission,this->source.get("0B197B7C","House")));
                         const auto maximum=this->source.integer("0B197B7C","Max",-1);const std::int32_t count=0;
                         const auto name=this->source.get("0B197B7C","Name");const std::int32_t sessionMode=0;
@@ -364,7 +383,7 @@ struct BootCampMissionWorld::Impl {
                             ++createTeamRequests;createTeamId=definition.arguments[0];createTeamArgument=zero;
                             createTeamDepthAtCall=teamCreationDepth;
                             constructObjectiveTeam(owner);
-                            return record; // Tag/Script children still record supplied requests; no members.
+                            return record; // Actual Tag/Trigger/Script construction; membership remains separate.
                         };
                         (void)createTeamFromType({identity,house,maximum,count,name},nullptr,factory);
                     };
@@ -426,9 +445,14 @@ struct BootCampMissionWorld::Impl {
         }
         objectiveControl=std::make_unique<MissionTriggerControlRecord>(MissionTriggerControlRecord{
             trigger->state,trigger->services,trigger->difficultyAllowed,&trigger->view});
-        controlBacking[0]=objectiveControl.get();
-        for(std::size_t i=0;i<controlled.size();++i)controlBacking[i+1]=controlled[i]->control.get();
-        controlRegistry=std::make_unique<MissionTriggerControlRegistry>(MissionTriggerControlRegistry{controlCount,controlSlots});
+        controlRegistry=std::make_unique<MissionTriggerControlRegistry>(MissionTriggerControlRegistry{registryCount[0],controlProjection,
+            [this](std::int32_t index)->MissionTriggerControlRecord*{
+                const auto* identity=missionExpirationSlot(*registries[0],index);
+                if(identity==&trigger->view)return objectiveControl.get();
+                for(auto& owner:controlled)if(identity==&owner->trigger->view)return owner->control.get();
+                if(teamTriggerConstructed&&identity==&teamTrigger->view)return teamTriggerControl.get();
+                throw std::invalid_argument("Foreign actual Trigger in control registry");
+            }});
         for(const auto& [id,name]:mission.houses) {
             auto& h=discovery.houses[id];h.human134=std::uint8_t(lower(name)==lower(mission.player));
             h.control135=std::uint8_t(source.boolean(name,"PlayerControl"));
@@ -515,7 +539,12 @@ struct BootCampMissionWorld::Impl {
         triggerDestruction=std::make_unique<MissionTriggerDestructionServices>(MissionTriggerDestructionServices{{registries[0].get(),registries[1].get(),registries[2].get()}});
         MissionTagPointerReferences pointerOwner{tag.view,tag.typePointer,tag.first,tag.destroyed,&tag.view};
         MissionExpiredTriggerReference expiredTrigger{&trigger->view,trigger->next};
-        triggerDestruction->expire=[this,pointerOwner,expiredTrigger](MissionTagTrigger&,std::uint32_t removed) mutable {expireMissionTagPointerReferences(pointerOwner,expiredTrigger,removed,deferred);};
+        triggerDestruction->expire=[this,pointerOwner,expiredTrigger](MissionTagTrigger&,std::uint32_t removed) mutable {expireMissionTagPointerReferences(pointerOwner,expiredTrigger,removed,deferred);
+            if(teamTagConstructed){
+                MissionTagPointerReferences child{teamTag->view,teamTag->typePointer,teamTag->first,teamTag->destroyed,&teamTag->view};
+                expireMissionTagPointerReferences(child,expiredTrigger,removed,deferred);
+            }
+        };
         triggerDestruction->destroyBase=[this](MissionTagTrigger&){triggerBase=true;};
         triggerDestruction->freeRecord=[this](MissionTagTrigger&){triggerFreed=true;};
         tagDestruction=std::make_unique<MissionTagDestructionServices>(MissionTagDestructionServices{deferred,{registries[1].get(),registries[2].get(),registries[3].get()},{},{},{},{},sessionActive});
@@ -529,6 +558,30 @@ struct BootCampMissionWorld::Impl {
             if(identity==&trigger->view)return triggerRecord;if(identity==&tag.view)return tagRecord;
             throw std::invalid_argument("Foreign Boot Camp deferred mission record");
         };
+        const auto& childTag=mission.tags.at("07caba4c");
+        const auto& childTrigger=mission.triggers.at("07caa20c");
+        if(childTag.trigger!="07caa20c"||childTrigger.linked!="<none>"||childTrigger.events.size()!=1||
+           childTrigger.events[0].kind!=7||childTrigger.events[0].mode!=0||integer(childTrigger.events[0].argument)!=1||
+           childTrigger.actions.size()!=1||childTrigger.actions[0].kind!=2)
+            throw std::invalid_argument("Unsupported first Team Tag/Trigger records");
+        teamTag=std::make_unique<TagOwner>(childTag.persistence);
+        for(const auto& d:childTrigger.events)teamEvents.push_back(std::make_unique<EventOwner>(d.kind,integer(d.argument)));
+        for(const auto& d:childTrigger.actions)teamActions.push_back(std::make_unique<ActionOwner>(d));
+        teamTrigger=std::make_unique<TriggerOwner>(houseIndex(mission,childTrigger.house),&teamEvents[0]->view,&teamActions[0]->view,frame,1,
+            std::array<std::uint8_t,3>{std::uint8_t(childTrigger.flags[1]),std::uint8_t(childTrigger.flags[2]),std::uint8_t(childTrigger.flags[3])});
+        teamTrigger->services.resetPadding=[] {return 0;}; // Supplied scratch; event7 does not consume it.
+        teamTrigger->services.resolveHouse=trigger->services.resolveHouse;
+        teamTrigger->services.executeAction=[](auto&,auto,auto,auto&,auto&)->std::uint8_t{
+            throw std::invalid_argument("Friendly Fire action execution not joined");
+        };
+        teamTriggerControl=std::make_unique<MissionTriggerControlRecord>(MissionTriggerControlRecord{
+            teamTrigger->state,teamTrigger->services,teamTrigger->difficultyAllowed,&teamTrigger->view});
+        teamTriggerPermissions={std::uint8_t(childTrigger.flags[1]),std::uint8_t(childTrigger.flags[2]),std::uint8_t(childTrigger.flags[3]),std::uint8_t(!childTrigger.flags[0])};
+        teamTriggerConstructionType=std::make_unique<MissionTriggerConstructionType>(MissionTriggerConstructionType{&teamTrigger->type,teamTriggerPermissions,teamTriggerNext});
+        teamFirstType=teamTriggerConstructionType.get();
+        teamTriggerConstruction=std::make_unique<MissionTriggerConstructionView>(MissionTriggerConstructionView{teamTrigger->base,teamTrigger->view,teamTrigger->typePointer,teamTrigger->next});
+        teamTagConstructionType=std::make_unique<MissionTagConstructionType>(MissionTagConstructionType{&teamTag->type,teamFirstType});
+        teamTagType=&teamTag->type;
     }
     void constructObjectiveTeam(const void* house){
         if(teamConstructed)throw std::invalid_argument("Repeated Objective1 Team construction unsupported");
@@ -540,7 +593,7 @@ struct BootCampMissionWorld::Impl {
         std::array<std::uint8_t,5> allocated{1,1,1,1,1};
         std::span<const void*> recipientProjection;
         TeamConstructionRegistry primary{{teamRegistryCount[0],teamRegistrySlots[0],&teamRegistryCount[0]},capacities[0],allocated[0],increments[0],{},{}};
-        TeamConstructionRegistry shared{*registries[1],capacities[1],allocated[1],increments[1],{},{}};
+        TeamConstructionRegistry shared{*registries[1],registryCapacity[1],registryAllocated[1],registryIncrement[1],{},{}};
         TeamConstructionRegistry recipient{{recipientCount,recipientProjection,&recipientIdentity},capacities[2],allocated[2],increments[2],{},
             [this](std::int32_t index,const void* pointer){
                 if(pointer!=&createdTeam||index<0||std::size_t(index)>=recipientBacking.size())
@@ -556,17 +609,43 @@ struct BootCampMissionWorld::Impl {
             if(type.identity!=&createTeamIdentity)throw std::invalid_argument("Foreign Team waypoint Type");
             return emptyCell;
         };
+        std::array<TeamConstructionRegistry,4> missionRegistries{{
+            {*registries[0],registryCapacity[0],registryAllocated[0],registryIncrement[0],{},{}},
+            {*registries[1],registryCapacity[1],registryAllocated[1],registryIncrement[1],{},{}},
+            {*registries[2],registryCapacity[2],registryAllocated[2],registryIncrement[2],{},{}},
+            {*registries[3],registryCapacity[3],registryAllocated[3],registryIncrement[3],{},{}}
+        }};
+        TeamConstructionRegistry scriptRegistry{{scriptCount,scriptSlots,&scriptCount},scriptCapacity,scriptAllocated,scriptIncrement,{},{}};
+        MissionConstructionServices children{frame,difficulty,tagLink30,
+            {&missionRegistries[3],&missionRegistries[1],&missionRegistries[2]},
+            {&missionRegistries[1],&missionRegistries[2],&missionRegistries[0]},&scriptRegistry};
+        children.resolveTriggerType=[this](MissionTriggerType* type)->const MissionTriggerConstructionType&{
+            if(type!=&teamTrigger->type)throw std::invalid_argument("Foreign constructed Trigger Type");
+            return *teamTriggerConstructionType;
+        };
+        children.allocate=[this](std::uint32_t size)->void*{
+            if(size!=68||teamTriggerConstructed)throw std::invalid_argument("Unsupported Team Trigger allocation");
+            return &teamTrigger->view; // Supplied typed host heap, not original allocation.
+        };
+        children.constructTrigger=[this,&children](void* storage,MissionTriggerConstructionType& type)->MissionTriggerConstructionView*{
+            if(storage!=&teamTrigger->view||&type!=teamTriggerConstructionType.get())throw std::invalid_argument("Foreign Team Trigger constructor arguments");
+            constructMissionTrigger(*teamTriggerConstruction,&type,children);teamTriggerConstructed=true;
+            return teamTriggerConstruction.get();
+        };
         services.allocate=[this](std::uint32_t size)->void*{
-            if(size==56)return &teamTagStorage;if(size==48)return &teamScriptStorage;
+            if(size==56)return &teamTag->view;if(size==48)return &teamScript;
             throw std::invalid_argument("Unsupported Team child allocation");
         };
-        services.constructTag6B3870=[this](void* storage,const void* type)->const void*{
-            if(storage!=&teamTagStorage||type!=&teamTagTypeIdentity)throw std::invalid_argument("Foreign Team Tag request");
-            ++teamTagChildRequests;return storage; // Supplied child; no live Tag/Trigger constructed.
+        services.constructTag6B3870=[this,&children](void* storage,const void* type)->const void*{
+            if(storage!=&teamTag->view||type!=&teamTag->type||teamTagConstructed)throw std::invalid_argument("Foreign Team Tag request");
+            ++teamTagChildRequests;
+            MissionTagConstructionView record{teamTag->base,teamTag->view,teamTag->typePointer,teamTag->first,teamTag->link30,teamTag->destroyed};
+            const auto* result=constructMissionTag(record,teamTagConstructionType.get(),children);teamTagConstructed=true;return result;
         };
-        services.constructScript668730=[this](void* storage,const void* type)->const void*{
-            if(storage!=&teamScriptStorage||type!=&teamScriptTypeIdentity)throw std::invalid_argument("Foreign Team Script request");
-            ++teamScriptChildRequests;return storage; // Supplied child; no executable Script constructed.
+        services.constructScript668730=[this,&children](void* storage,const void* type)->const void*{
+            if(storage!=&teamScript||type!=&teamScriptTypeIdentity||teamScriptConstructed)throw std::invalid_argument("Foreign Team Script request");
+            ++teamScriptChildRequests;
+            const auto* result=constructMissionScript(teamScript,type,children);teamScriptConstructed=true;return result;
         };
         constructTeam(createdTeam,&teamType,&teamHouse,0,services);teamConstructed=true;
     }
@@ -609,12 +688,18 @@ struct BootCampMissionWorld::Impl {
         bind(&createTeamIdentity,&out.createTeamIdentity);
         bind(&createdTeam,&out.createdTeam);bind(&teamType,&out.teamType);bind(&teamHouse,&out.teamHouse);
         bind(&teamRecipient,&out.teamRecipient);
-        bind(&teamTagTypeIdentity,&out.teamTagTypeIdentity);bind(&teamScriptTypeIdentity,&out.teamScriptTypeIdentity);
-        bind(&teamTagStorage,&out.teamTagStorage);bind(&teamScriptStorage,&out.teamScriptStorage);
+        bind(&teamScriptTypeIdentity,&out.teamScriptTypeIdentity);bind(&teamScript,&out.teamScript);
+        bind(&teamTag->type,&out.teamTag->type);bind(&teamTag->view,&out.teamTag->view);
+        bindTrigger(*teamTrigger,*out.teamTrigger);
+        bind(teamTriggerConstructionType.get(),out.teamTriggerConstructionType.get());
+        bind(teamTriggerControl.get(),out.teamTriggerControl.get());
+        for(std::size_t i=0;i<teamEvents.size();++i)bind(&teamEvents[i]->view,&out.teamEvents[i]->view);
+        for(std::size_t i=0;i<teamActions.size();++i)bind(&teamActions[i]->view,&out.teamActions[i]->view);
         bind(&recipientIdentity,&out.recipientIdentity);bind(&pointIdentity,&out.pointIdentity);
         bind(&fallbackIdentity,&out.fallbackIdentity);
         for(std::size_t i=0;i<registryIdentity.size();++i)bind(&registryIdentity[i],&out.registryIdentity[i]);
         const auto copyTrigger=[&](const TriggerOwner& a,TriggerOwner& b){
+            b.base=a.base;
             b.countryIndex=a.countryIndex;b.countryPointer=pointer(a.countryPointer);
             b.eventPointer=pointer(a.eventPointer);b.actionPointer=pointer(a.actionPointer);
             b.typePointer=pointer(a.typePointer);b.next=pointer(a.next);
@@ -664,7 +749,6 @@ struct BootCampMissionWorld::Impl {
         if(discovery.store||discovery.trace)
             throw std::invalid_argument("Boot Camp clone cannot copy external discovery observers");
         out.difficulty=difficulty;
-        out.controlCount=controlCount;
         out.messageDelay=messageDelay;
         out.alternateTextColor=alternateTextColor;
         out.textRequests=textRequests;
@@ -693,6 +777,16 @@ struct BootCampMissionWorld::Impl {
         out.createTeamDepthAtCall=createTeamDepthAtCall;
         out.createTeamRequests=createTeamRequests;
         out.createTeamFactoryCalls=createTeamFactoryCalls;out.createTeamAllocations=createTeamAllocations;
+        out.teamTagConstructed=teamTagConstructed;out.teamTriggerConstructed=teamTriggerConstructed;out.teamScriptConstructed=teamScriptConstructed;
+        out.teamTag->base=teamTag->base;out.teamTag->typePointer=pointer(teamTag->typePointer);out.teamTag->first=pointer(teamTag->first);
+        out.teamTag->instances=teamTag->instances;out.teamTag->executing=teamTag->executing;out.teamTag->destroyed=teamTag->destroyed;out.teamTag->link30=pointer(teamTag->link30);
+        copyTrigger(*teamTrigger,*out.teamTrigger);
+        for(std::size_t i=0;i<teamEvents.size();++i)copyEvent(*teamEvents[i],*out.teamEvents[i]);
+        for(std::size_t i=0;i<teamActions.size();++i)out.teamActions[i]->next=pointer(teamActions[i]->next);
+        out.teamTriggerPermissions=teamTriggerPermissions;out.teamTriggerNext=pointer(teamTriggerNext);out.teamFirstType=pointer(teamFirstType);
+        out.teamScript=teamScript;out.teamScript.type24=pointer(teamScript.type24);
+        out.scriptCount=scriptCount;out.scriptCapacity=scriptCapacity;out.scriptAllocated=scriptAllocated;out.scriptIncrement=scriptIncrement;
+        for(std::size_t i=0;i<scriptBacking.size();++i)out.scriptBacking[i]=pointer(scriptBacking[i]);
         out.teamConstructed=teamConstructed;out.teamTypeCount=teamTypeCount;out.teamHouseFlag=teamHouseFlag;
         out.teamHouseCount=teamHouseCount;out.teamHouse.identity=pointer(teamHouse.identity);
         out.teamTagType=pointer(teamTagType);out.teamScriptType=pointer(teamScriptType);
@@ -718,7 +812,7 @@ struct BootCampMissionWorld::Impl {
         out.deferredCount=deferredCount;
         out.deferredGrowth=deferredGrowth;
         out.deferredOwns=deferredOwns;
-        out.registryCount=registryCount;
+        out.registryCount=registryCount;out.registryCapacity=registryCapacity;out.registryIncrement=registryIncrement;out.registryAllocated=registryAllocated;
         out.recipientCount=recipientCount;
         out.pointCount=pointCount;
         out.pointBacking=pointBacking;
@@ -734,7 +828,6 @@ struct BootCampMissionWorld::Impl {
         for(std::size_t i=0;i<deferredBacking.size();++i)out.deferredBacking[i]=pointer(deferredBacking[i]);
         for(std::size_t r=0;r<registryBacking.size();++r)
             for(std::size_t i=0;i<registryBacking[r].size();++i)out.registryBacking[r][i]=pointer(registryBacking[r][i]);
-        for(std::size_t i=0;i<controlBacking.size();++i)out.controlBacking[i]=pointer(controlBacking[i]);
         for(std::size_t i=0;i<recipientBacking.size();++i)out.recipientBacking[i]=pointer(recipientBacking[i]);
         out.tagLink30=pointer(tagLink30);out.fallbackTag=pointer(fallbackTag);
         out.fallback2c=pointer(fallback2c);out.fallback30=pointer(fallback30);out.fallbackContent=pointer(fallbackContent);
@@ -1013,6 +1106,13 @@ BootCampMissionWorld::State BootCampMissionWorld::state()const{
     out.speechRequests=impl_->speechRequests;out.speechToken=impl_->speechToken;out.speechIndex=impl_->speechIndex;
     out.speechMode=impl_->speechMode;out.speechParameter=impl_->speechParameter;
     out.createTeamFactoryCalls=impl_->createTeamFactoryCalls;out.createTeamAllocations=impl_->createTeamAllocations;
+    out.teamTagConstructed=impl_->teamTagConstructed;out.teamTriggerConstructed=impl_->teamTriggerConstructed;out.teamScriptConstructed=impl_->teamScriptConstructed;
+    out.teamScriptCount=impl_->scriptCount;out.teamScriptCursor=impl_->teamScript.cursor2C;
+    out.teamTagTriggerBound=impl_->teamTagConstructed&&impl_->teamTag->first==&impl_->teamTrigger->view;
+    out.teamTriggerEnabled=impl_->teamTrigger->enabled;
+    out.triggerControlCount=impl_->controlRegistry->count;
+    if(impl_->teamTriggerConstructed)for(std::int32_t i=0;i<impl_->controlRegistry->count;++i)
+        if(&missionTriggerControlSlot(*impl_->controlRegistry,i)==impl_->teamTriggerControl.get())out.teamTriggerControlBound=true;
     out.teamConstructed=impl_->teamConstructed;out.teamTypeCount=impl_->teamTypeCount;
     out.teamTagChildRequests=impl_->teamTagChildRequests;out.teamScriptChildRequests=impl_->teamScriptChildRequests;
     out.teamRegistryCounts={impl_->teamRegistryCount[0],impl_->recipientCount,impl_->teamRegistryCount[1],impl_->teamRegistryCount[2]};

@@ -1452,3 +1452,7 @@ endif()
 add_executable(team-construction-vectors tests/team_construction_vectors.cpp)
 target_include_directories(team-construction-vectors PRIVATE src)
 add_test(NAME team-construction-domain COMMAND team-construction-vectors --guards)
+
+add_executable(mission-construction-vectors tests/mission_construction_vectors.cpp)
+target_include_directories(mission-construction-vectors PRIVATE src)
+add_test(NAME mission-construction-domain COMMAND mission-construction-vectors --guards)

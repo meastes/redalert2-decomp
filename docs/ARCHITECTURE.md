@@ -1,5 +1,14 @@
 # Architecture and bounded milestone
 
+[Team child construction](MISSION_CONSTRUCTION_1006.md) now binds actual Tag,
+Trigger and Script objects to the first-objective Team and shared mission registries.
+291 sequences verify complete6B3870/6ED220/668730 with actual base/reset; heap,
+resize, scratch and startup/Type associations remain supplied. Live Trigger control
+borrows the actual primary count/slots rather than a stale mirror. Clone/cleanup
+and230/229 native/sanitizer tests pass. No members, script execution/transfer or
+live sight/arrival/Objective1 schedule yet. Next verify admission/AddMember and
+its actual caller for the four existing Other2 GIs. Exact scopes/costs: note/handoff.
+
 [Team construction](TEAM_CONSTRUCTION_1006.md) now initializes a stable record
 on the actual first-objective mission owner, through five physical registries
 including its existing shared/recipient owners.386 original sequences verify

@@ -163,10 +163,13 @@ public:
         std::int32_t soundIndex=-1,soundPanning=0,speechIndex=-1,speechMode=0,speechParameter=0;
         std::uint32_t soundVolumeBits=0;
         bool soundController=false;
-        // Action4 parent, factory and constructor are recovered. TeamType startup,
-        // Tag/Script children and member production remain supplied.
+        // Action4, Team and Tag/Trigger/Script construction are recovered.
+        // Type startup and member production remain supplied.
         std::size_t createTeamRequests=0,createTeamFactoryCalls=0,createTeamAllocations=0;
         bool teamConstructed=false;std::int32_t teamTypeCount=0;
+        bool teamTagConstructed=false,teamTriggerConstructed=false,teamScriptConstructed=false,teamTagTriggerBound=false;
+        bool teamTriggerControlBound=false;std::int32_t triggerControlCount=0;
+        std::uint8_t teamTriggerEnabled=0;std::int32_t teamScriptCount=0,teamScriptCursor=-1;
         std::size_t teamTagChildRequests=0,teamScriptChildRequests=0;
         std::array<std::int32_t,4> teamRegistryCounts{};
         std::string createTeamId;
