@@ -23,6 +23,12 @@
 #include <numeric>
 
 namespace ra2 {
+namespace {
+const Matrix& suppliedTacticalInverse(){
+    static const Matrix inverse={256.f/60.f,256.f/30.f,0,0,-256.f/60.f,256.f/30.f,0,0,0,0,1,0};
+    return inverse;
+}
+}
 Renderer::Renderer(const GameAssets& assets,int w,int h,const std::string& playerColor,int detail):assets_(assets),detail_(detail),width(w),height(h),pixels(std::size_t(w)*h) {
     if(w<=0||h<=0||w>4096||h>4096) throw std::runtime_error("Invalid framebuffer size");
     if(detail<0||detail>2)throw std::runtime_error("Graphics detail must be 0..2");
@@ -107,9 +113,7 @@ PixelPoint Renderer::viewportOrigin() const {
         tacticalViewport_.centerX=x;tacticalViewport_.centerY=y;
         // Supplied planar inverse coefficients. Transform591380 reuses the
         // recovered point kernel; original matrix initialization remains open.
-        const Matrix inverse={256.f/60.f,256.f/30.f,0,0,
-            -256.f/60.f,256.f/30.f,0,0,0,0,1,0};
-        updateTacticalViewportMatrix(tacticalViewport_,w,h,inverse);
+        updateTacticalViewportMatrix(tacticalViewport_,w,h,suppliedTacticalInverse());
         tacticalWidth_=w;tacticalHeight_=h;
     }
     return {tacticalViewport_.originX,tacticalViewport_.originY};
@@ -174,6 +178,11 @@ void Renderer::drawVisibilityMask(bool fog,const PixelPoint& point,const PixelRe
     s.scenarioFlags=scenarioFlags;s.alpha=view;s.viewportY=[&]{return cellRedrawView().viewportY;};
     s.address411230=[&](PixelPoint p){return framePlaneAddress(view(),p,address);};
     drawVisibilityRaster(fog,visibilityRasterCache_,point,clip,frame,s,stores);
+}
+void Renderer::drawVisibilityRectangle(const PixelRect& requested,RectangularVisibilityServices s){
+    const auto view=cellRedrawView();const PixelRect viewport{view.viewportX,view.viewportY,view.viewportWidth,view.viewportHeight};
+    s.project6a27a0=[this](Coord p){return worldPixels(heightScale_,p);};
+    drawRectangularVisibility({tacticalViewport_.originX,tacticalViewport_.originY,viewport,suppliedTacticalInverse()},requested,s);
 }
 void Renderer::prepareFrameRegions(const CellRedrawQueue& cells,const std::function<Coord(int)>& center,
         std::int32_t full,std::int32_t dx,std::int32_t dy,const PixelRect& clip,

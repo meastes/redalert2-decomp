@@ -1,5 +1,10 @@
 # Boot Camp shared visibility world
 
+[Rectangular visibility traversal](RECTANGULAR_VISIBILITY_1006.md) now resolves
+both full-coordinate and word queries through this same table/shared fallback,
+then draws the existing actual Cell masks/alpha effect. Invocation and the
+animation tail remain explicit; discovery/objectives are not produced.
+
 The later [Cell shroud/fog drawing](CELL_VISIBILITY_DRAW_1006.md) borrows this
 same Cell/table/fallback/mask/scenario/House owner for complete475520 and actual
 Renderer alpha effects. It remains explicit and unscheduled; drawing produces

@@ -1,5 +1,45 @@
 # Handoff — original Boot Camp recovery
 
+## Rectangular visibility traversal — 2026-10-19
+
+Read [RECTANGULAR_VISIBILITY_1006.md](RECTANGULAR_VISIBILITY_1006.md).
+Complete6A7820 now composes full/dirty6A3EF0 rectangles through actual Boot Camp
+map/Cell/mask owners into the retained Renderer alpha plane.1,068 original roots
+execute actual affine/FTOL/projection/subtraction/intersection children, pinning
+33,968 permission queries,23,485 Cell lookups/projections,349 visibility requests
+and1,068 animation tails. Map/permission/draw children are supplied in that proof;
+separate earlier proofs and actual native composition retain their own scopes.
+Preserve returned-Cell start, post-query extent loads, staggered wrapped16 rows,
+negative-center truncation, live origins/clips, intersection operands and the
+unconditional original-identity animation tail. Existing full/word lookups share
+one owner resolver; viewport and rectangle reuse one FTOL consumer and the same
+supplied inverse matrix association. No nested-original whole-frame claim.
+
+Normal/sanitizer each replay12,267 original answers/zero misses plus424 historical
+composition results, always current native.224/223 CTests,55 Python guards, both
+actual owners and rebuilt SDL256ticks pass; horizontal GI hashes remain unchanged.
+Original generation17.203s; builds31.939/52.475s; owners9.201/85.368s;
+new replays.761/.636s; test entry points12.193/32.803s; Python5.171s;
+SDL10.400s; composition6.276/6.127s. Initial/focused/strict-runner builds,
+manual inspection/setup repair and total wall time unmeasured; concurrent costs
+nonadditive. The pre-generation domain bound/default-height mismatch and stale
+private matrix path were repaired before generation/comparisons respectively;
+no original/native mismatch or unchanged-original regeneration. Setup diagnostics
+remain in the task transcript. Receipt:`private/rectangular-visibility-receipt-a1.json`.
+Local checks are not independent acceptance; exact commands are in the note.
+
+Next recover complete41F1C0/41F5E0 and actual alpha-animation registry/cache/table
+owners, then remaining phase1 effects and actual0/1/map-callback/2 on these same
+owners before production frame/reset wiring. Candidate complete inspection spans
+are41F1C0..41F5D7 and41F5E0..41F941 in the private inspection directory; these are
+leads, not executed recovery. Do not supply an empty registry to bypass startup.
+Genuine sight/arrival and mission-effect gates to Objective1 remain. No production
+frame/sight/arrival/Objective1 schedule, surface swap or queue reset is enabled.
+Try existing walking:`./run.command --boot-camp-walk`; relaunch the rebuilt app.
+Only Apple Silicon macOS tested; both games incomplete; goal stays active.
+No workers/runtime-read expansion or Windows/transfer/download/system/Xcode/DRM
+change, public authored code/dependency or proprietary shipment.
+
 ## Cell shroud/fog alpha drawing — 2026-10-19
 
 Read [CELL_VISIBILITY_DRAW_1006.md](CELL_VISIBILITY_DRAW_1006.md).

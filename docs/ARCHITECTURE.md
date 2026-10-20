@@ -1,5 +1,15 @@
 # Architecture and bounded milestone
 
+[Rectangular visibility traversal](RECTANGULAR_VISIBILITY_1006.md) now recovers
+complete6A7820 with actual affine/FTOL/projection/intersection children and binds
+it to the same actual Boot Camp Cell/mask and Renderer alpha owners.1,068 original
+roots compare33,968 permissions/23,485 lookups/349 draw requests/1,068 animation
+tails with supplied map/draw services. Native full/dirty6A3EF0 composition retains
+queues/colors/depth/source. Shared FTOL/inverse association preserves existing
+viewport evidence. Animation41F1C0/41F5E0 registry/cache/table effects and remaining
+phase1 dependencies precede full frame composition. No production frame/sight/
+arrival/Objective1 scheduling, surface swap or queue reset; no whole-frame claim.
+
 [Cell shroud/fog alpha drawing](CELL_VISIBILITY_DRAW_1006.md) now composes
 complete475520/474260/474510 on actual Boot Camp Cells and the retained Renderer
 alpha plane.1,180 original roots compare284,169 pixel stores/2,236 lock stores/
