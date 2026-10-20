@@ -1,12 +1,14 @@
 # Active handoff — original-target decompilation
 
 The user activated this sustained goal after preparation commit `73b48f5`.
-Batches A1–A11 advance it; **the full goal is paused and incomplete**.
+Batches A1–A11 advance it; **the full goal is active and incomplete**.
+The user resumed recovery after the completed filename correction `f0f7e6f1`.
+The live goal is authoritative; pause statements below describe earlier completed scopes.
 Read [status](STATUS.md), [process/completion](ORIGINAL_TARGET_PROCESS.md),
 [architecture](ARCHITECTURE.md), [evidence](RECOVERY.md), and
 [build setup](ORIGINAL_TARGET_BUILD.md).
 
-## Current canonical source and paused state
+## Current canonical source and resumed state
 
 Canonical accepted source is tracked in root `src/recovered/` with
 `manifests/original_target.json`. The active build is `./build.command`; it
@@ -15,11 +17,10 @@ authored tools. See [current build commands](ORIGINAL_TARGET_BUILD.md) and
 [migration verification](ORIGINAL_TARGET_MIGRATION_20261020.md).
 The native project is preserved together in `historical/native-reconstruction/`.
 Old private source/manifests/receipts remain unchanged historical evidence, not
-the active source/build implementation. The recovery goal remains paused; no
-new recovery batch was started by migration. Migration (`d190902d`) and the first
+the active source/build implementation. Migration itself started no recovery
+batch; the user has now resumed the sustained goal. Migration (`d190902d`) and the first
 accepted/new-family readability application (`d7358c51`) are complete and are not
-repeatable prerequisites. The next-work list below is retained for a later
-authorized resume.
+repeatable prerequisites. The next-work list below guides the authorized resumed recovery.
 
 ## Bounded accepted-source catch-up
 
@@ -122,7 +123,7 @@ artifacts but no measured saving (16.652s candidate / 15.564s control), so was n
 adopted: `build/integrator-index-a6/final-evidence.json`. No optimization source
 credit. Native code/proofs retain their contents under the historical project.
 
-## Live state and next useful work
+## Historical paused backlog (superseded by active A12 assignments)
 
 Both existing medium review lanes completed the bounded accepted-source catch-up
 and its reviews. No further recovery assignment is created by that pass. On a later resume, verify actual agents/
@@ -214,6 +215,68 @@ these agreements apply by reference without technically replacing the goal.
 This bounded update performs no goal edit/resume, worker launch, source change,
 recovery batch or compiler/matrix rerun.
 
-Latest source-only maintenance proof: `build/catchup-fresh/build-receipt.json`.
+Latest source-only maintenance proof: `build/named-paths-fresh/build-receipt.json`.
 Matching coverage remains A11's6,780regions/217,362body/57,623padding. The completed
 one-time catch-up is not a new recovered-byte batch or a recurring obligation.
+
+## Active A12 work
+
+Recovery resumed from clean `f0f7e6f1`; exact target rehashed before address use.
+Two existing medium workers own isolated private sequence/copy and conversion
+recovery outputs. Owner owns integration and a separate mixed-initializer model.
+Original readiness/extent/reference review precedes compilation; closed misses
+remain excluded. No new source credit until strict comparison and integration.
+
+## Concrete connected assignments at the next integration boundary
+
+The user requested historical-first selection and connected canonical structure;
+the installed goal remains active with its objective unchanged. Existing compiler
+results/frozen inputs remain intact. Selection and integration now follow the
+updated [process](ORIGINAL_TARGET_PROCESS.md), using the same owner/two workers.
+
+- **Storage lane:** retain the first-model exact17copy constructors (2,312 body
+  bytes/136 padding; not yet canonical). Connect them to actual static-base-slot
+  clear targets and A11 initialization through checked dispatch/layout/ABI evidence.
+  Nine of11clear targets are already accepted;5A65C0/6532B0 are preserved A6
+  boundary conflicts, so no repeated matrix. Seven copies share both original
+  base/derived tables with A11 initializers:46CE20→46D1F0,4F6F30→6C03E0,
+  4FB4A0→4FAA90,4FB530→4FAE60,6547B0→58E170,654840→653340,
+  6548D0→4FB230. Next integration must establish the supported shared storage
+  prefix/interface in code and evaluate paired construction/copy declarations;
+  equal layouts alone do not merge the remaining concrete classes. Private
+  `recovery-a12-sequences/storage-connections.json` preserves exact table/child
+  mappings, held cases and the first matched source/objects unchanged.
+- **Color/message lane:** use the established4FF050 HSV→RGB operation and actual
+  6F1620 caller relationship, then evaluate the connected4CF240 admission and
+  6F15C0 construction methods;4CF630 focus/6715D0 selection require independent
+  extent/padding readiness. The4FF050277-byte body is understood, but its11NOP
+  prefix within an unclassified59-byte gap remains held. No alignment-derived
+  padding acceptance. This selection replaces unrelated coordinate discovery.
+- **Owner:** integrate only independently reviewed complete exact regions,
+  reconcile shared declarations/reference bindings and fresh-build affected
+  populations separately. The721CC0neighbor initializer had a first model plus
+  one source-order correction; both miss and remain zero accepted.7219C0 has an
+  independently unsupported gap split and remains held. Neither blocks the
+  productive connected families. No live compiler inputs are mutated.
+
+Historical evidence actually consulted for these assignments:
+
+- [Terrain lifecycle migration](../historical/native-reconstruction/docs/TERRAIN_LIFECYCLE_1006.md)
+  maps the disc [lifecycle/vector understanding](../historical/native-reconstruction/docs/LIFECYCLE.md)
+  to the exact suppliede641target; [alpha lifecycle](../historical/native-reconstruction/docs/ALPHA_LIFECYCLE_1006.md)
+  and [deferred-vector types](../historical/native-reconstruction/src/sim/MissionTag.hpp)
+  inform capacity/ownership/count vocabulary. Their supplied heap/growth/native
+  interfaces do not prove the copy classes' identities or tail10/14 meanings.
+- [Shadow/color1.006](../historical/native-reconstruction/docs/SHADOW_COLOR_1006.md)
+  pins e641and complete4FF050..4FF165, with6,912 retained HSV cases;
+  [PlayerColor](../historical/native-reconstruction/src/render/PlayerColor.cpp)
+  supplies already-established algorithm/name understanding. [Message-node drawing](../historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md)
+  establishes actual6F1620→4FF050/admission/focus relationships;
+  [message color](../historical/native-reconstruction/src/sim/MessageColor.hpp)
+  supplies selector context. Reuse these scoped proofs without rerunning old
+  oracles; native interface/host bounds are not automatically original ABI facts.
+
+Report matching body/padding/scaffold separately from actual reused knowledge,
+shared types/interfaces, connected calls and remaining architecture gaps. An
+exact original connected image alone is not coherent source architecture or a
+mechanical future port. No additional architecture lane, quota or gameplay gate.

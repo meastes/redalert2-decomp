@@ -1,7 +1,7 @@
 # Original-target status
 
 As of 2026-10-20: the user activated the sustained original-target recovery goal.
-Batches A1–A11 are accepted; the goal is currently paused. Full decompilation and the later
+Batches A1–A11 are accepted; the user has resumed the goal after `f0f7e6f1`. Full decompilation and the later
 native port remain incomplete. This is the canonical concise recovery status; implementation
 owners update it with accepted evidence, not every speculative inventory change.
 

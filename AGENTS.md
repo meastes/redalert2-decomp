@@ -28,6 +28,12 @@ a full whole-program audit is not a prerequisite for independent exact batches.
 Native arm64/C++20/SDL adaptation is later. No native feature, portable-owner
 adaptation, gameplay test or arm64 acceptance is required per recovery batch.
 Preserve the existing native source, assets interfaces and evidence for that phase.
+Consult relevant `historical/native-reconstruction/` implementation, evidence and
+tests when selecting each family/connected cluster. Reuse established names,
+field meanings, types and caller/callee relationships after checking target hash,
+address/version mappings and proof scope. Native interfaces, supplied children
+and partial behavior are not automatically original-binary facts. Put concise
+historical links/address mappings in the assignment or existing family note.
 The mixed C/assembly research build is explicitly authorized; CrossOver is a local
 research/build tool. The eventual shipped game remains native arm64, without
 Wine/CrossOver, Rosetta, VMs, x86 emulation or original-code execution at runtime.
@@ -187,6 +193,25 @@ each checkpoint. Bound speculative research; improve generators/shared definitio
 across families. No whole-tree cleanup, permanent cleanup lane, new framework or
 extra per-function acceptance ceremony. Recovery commits include actual accepted
 source changes; a documentation-only update is not a recovery batch.
+
+Select a bounded connected group of evidenced callers/callees, construction,
+access or lifetime methods alongside productive automated sweeps. At integration,
+carry supported shared layouts/declarations/interfaces and source-level
+relationships into canonical code, preserving compiler groups/options and exact
+bindings. An index or prose alone is not architectural integration; similar
+layouts alone do not unify uncertain concrete classes. Record unresolved links
+and the next useful connecting work without requiring complete class knowledge
+before an independently sound exact match. Use the existing owner/two workers
+and rotating review, without a fixed quota or separate architecture lane.
+
+Report body/padding/scaffold coverage separately from concrete historical
+knowledge reused, connected calls/components, shared types and architectural gaps.
+A useful broad sweep may report zero architectural progress. Exact compiled
+functions and the connected original image do not themselves establish coherent
+C++ classes or ownership. Anonymous per-function owner types and one-file-per-
+function isolation are workflow choices, not exact-matching requirements. Later
+porting will still require design work; the endpoint is progressively connected,
+understandable code, without per-function research or native gameplay gates.
 
 The final source delivery must be navigable and meaningfully named where evidence
 supports it, with documented subsystem relationships and bounded explicit
