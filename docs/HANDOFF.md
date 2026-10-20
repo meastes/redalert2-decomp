@@ -1,5 +1,73 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: recruited GI discovery — 2026-10-20
+
+Read [TAGGED_INFANTRY_DISCOVERY_1006.md](TAGGED_INFANTRY_DISCOVERY_1006.md).
+The second transfer Mark now completes after actual sixth-tick recruitment,
+including common discovery through the GI's real Team Tag/event7 mismatch. The
+discarded transfer reaches the explicit map/threat guard before ownership changes
+both before and after recruitment. No Tag is cleared to obtain success, and no
+partial clone is adopted. This supersedes the prior tagged-discovery refusal.
+
+398 new original two-call sequences verify796 complete E1 discovery roots with
+actual Object/House/Mission/Tag/Trigger/event7-mismatch children,83 real nonempty
+House-registry lookups and59 QueueMission calls. Selected ordered calls/stores,
+final owner fields and ABI/immutable/private-arena guards pass. Startup and
+country/House association remain supplied; matching7/actions are unjoined.
+Native integration borrows actual objectTag34, discovery record and resident
+identity on the existing shared world, reusing the common tagged-discovery kernel.
+Its optional entry observer only records actual Tag entry; old callers default
+empty. Legacy null-only and position-preview adapters retain their boundaries.
+
+The actual-owner regression forces current373=0 on the disposable recruited GI
+and seeds the same old-House fields; complete Mark3 inserts it once and writes
+current373/House13C/5668/5669. Actual Tag identity/instance count survives,
+executing clears, occurred mask stays unchanged and event7's Trigger is not
+retired. Repeated discovery returns false without mutation. Foreign/incoherent
+Tag views refuse; existing warm/source-destruction clones, eight-Foot cleanup,
+real Team target clearing and source isolation remain checked. New original
+composition evidence is discovery/Tag scoped, not a complete joined original
+Mark/transfer or full-transfer proof.
+
+Final checks pass:244 normal/243 sanitizer CTests,65 Python evidence guards,
+both current owner checks and256-tick desktop SDL, including horizontal GI
+right6/left2 drawing. Each build replays26,655 original sequences with zero
+misses:398 new + prior25,797 +460 old waypoint Tag/typed/expiration/Building-service
+results affected by the shared helper header. Native always reruns. Earlier66
+permission entries retain their existing mismatch/exclusion. No unchanged
+original generation, inventory refresh or closed finalizer rerun.
+
+Generation.297s; first comparison.049s; replay.634/.467s; current owners39.607/
+104.470s; CTests5.076/6.431s; Python3.583s; SDL10.269s. Mark Infantry3.250/6.236s,
+redraw.771/.726s; waypoint Tag22.929/3.216s, other waypoint2.058-6.101s; other
+replays.293-3.942s. Full native build17.926/follow-up19.069s; sanitizer
+configure23.094/build24.954s. Initial fixture target request failed before CMake
+regeneration (no target); explicit configure/build repaired it. First original
+attempta1 failed a harness assertion about the resolved House argument before
+any complete origin was saved; a2 is canonical and unchanged since. No native
+comparison/owner/SDL attempt failed. Initial inspection/fixture configure/build,
+manual edits/review and total wall time were not separately measured; costs
+are concurrent/nonadditive. Failed audits/logs retain their actual scopes.
+
+Next bind map/threat effects on existing owners, audit/rebind Walk startup House
+index/human/speed bindings before owner1B4 changes, then transfer registration/
+sight/wrapper children and actual Script20 lookup. Matching Foot reference1E0
+remains guarded. Live Team AI, arrival/sight and SDL objective scheduling are off;
+initial instructions and ordinary first-objective acceptance remain required.
+See FIRST_DAY1_TRANSITION. Both games remain incomplete; full goal stays active.
+
+Private evidence/commands/costs: `private/tagged-infantry-20261020/validation-a1/`,
+original `fresh-a2/`; receipt `private/tagged-infantry-discovery-receipt-a1.json`.
+Exact executable e6418111/4,485,392 bytes retains distinct embedded1.08,
+supplied1.006/no-CD lineage and unverified pristine authenticity. No workers,
+Windows actions/transfers, runtime executable reads, downloads, system/Xcode/DRM
+changes, public authored code/dependencies or tracked proprietary material.
+Only Apple Silicon macOS tested; sanitizer SDL app is not built. Local checks
+are not independent acceptance or whole-frame/game fidelity. Try `./build.command`,
+`./run.command --boot-camp-walk`, `./test.command`; exact supported expectation-
+reuse commands are in the subsystem note. Startup/route/presentation/scheduling
+approximations remain explicit.
+
 ## First Day 1 transition: reference cleanup — 2026-10-20
 
 Read [TECHNO_REFERENCE_CLEANUP_1006.md](TECHNO_REFERENCE_CLEANUP_1006.md).

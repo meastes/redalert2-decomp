@@ -177,7 +177,9 @@ void BootCampWalkWorld::bindWorld(bool initialize,const BootCampVisibilityWorld*
     m.services.visible=[](const Coord&){return 1;};m.services.visibleSecondary=[](const Coord&){return 1;};
     m.services.liveVisibilityGate=[this]{return missionWorld_->discoveryMode();};
     m.services.liveNotificationArgument=[this]{return missionWorld_->currentHouse();};
-    m.services.notify=[this](int id,int house){(void)missionWorld_->discoverInfantry(actors_.at(id).object.mission,house);};
+    m.services.notify=[this](int id,int house){auto& a=actors_.at(id);
+        (void)missionWorld_->discoverInfantry(id,a.object.mission,a.objectTag34,house);
+    };
     m.services.recalculate=[this](int id,int level){walking_->membership().recalculate(id,level);};
     membership.redrawMap=[this]{visibilityWorld_->requestMapRedraw();};membership.specialEvent=[](int,int){};
     walking_->arrivalNotification=[](int,int){};
@@ -516,9 +518,8 @@ bool BootCampWalkWorld::attemptHouseTransferOwned(int id,int nextHouse,RadarMapN
     services.draw11C=[&](std::int32_t mode){walking_->mark(id,mode);};
     services.clearReferences6D7C80=[&]{clearReferencesOwned(&a);};
     services.coordinate548000=[](Coord)->const void*{throw std::invalid_argument("House transfer map/threat effects remain unjoined");};
-    // Later effects remain unbound. Mark3 can itself refuse at tagged discovery
-    // after insertion; otherwise it completes before the explicit map/threat
-    // boundary. No partial clone is adopted.
+    // Later effects remain unbound. Mark3 now composes actual tagged discovery
+    // before the explicit map/threat boundary. No partial clone is adopted.
     return transferInfantryHouse(&next,1,{[&](const void* p,std::uint32_t arg){
         if(p!=&next||arg!=1)throw std::invalid_argument("Infantry transfer forwarding differs");
         return std::uint32_t(transferTechnoHouse(actor,p,services));

@@ -17,6 +17,7 @@
 #include "sim/BuildingDiscovery.hpp"
 #include "sim/ScenarioWaypoint.hpp"
 #include "sim/MissionScriptState.hpp"
+#include "sim/MissionTag.hpp"
 #include <type_traits>
 #include <iostream>
 #include <sstream>
@@ -231,10 +232,19 @@ struct BootCampWalkWorldInspection {
             w.missionWorld_->bindReferenceCleanupTeams(s);return s.teamSlot(0);
         };
         const bool hasTeam=survivor->missionWorld_->referenceCleanupTeamCount()!=0;
-        if(hasTeam){auto t=teamRefs(*survivor);t.target3C=&a;t.target40=&a;}
+        auto* const actualTag=a.objectTag34;
+        const auto tagInstances=actualTag?actualTag->instances:0;
+        const auto occurred=actualTag?actualTag->first->state.occurred:0;
+        if(hasTeam){
+            auto t=teamRefs(*survivor);t.target3C=&a;t.target40=&a;
+            a.object.mission.current373=0; // Force the actual supported discovery branch on the same owner.
+            survivor->missionWorld_->house(old).discovered13c=128;
+            survivor->missionWorld_->house(old).field5668=129;
+            survivor->missionWorld_->house(old).field5669=130;
+        }
         a.route[0]=3;a.targetFlag404=255;a.targetFlag57e=128;
         bool refused=false;std::string transferBoundary;
-        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary==(hasTeam?"Boot Camp Infantry discovery requires coherent null Tag":"House transfer map/threat effects remain unjoined");}
+        try{survivor->attemptHouseTransferOwned(gi,next,radar.notificationView());}catch(const std::invalid_argument& e){transferBoundary=e.what();refused=transferBoundary=="House transfer map/threat effects remain unjoined";}
         if(!refused||survivor->missionWorld_->house(old).notification5360!=oldStat+1u||radar.dirtyFlag()!=1||radar.notificationView().full14D6!=0||a.route[0]!=-1||a.targetFlag404||a.targetFlag57e||a.target494||
            accounting.registered5480.at(index)!=registered-1u||accounting.active5440.at(index)!=active-1u||accounting.count234!=total-1u||
            a.object.mission.owner!=old||a.accounting324!=1||a.threat400||!a.ground.marked74||
@@ -253,7 +263,23 @@ struct BootCampWalkWorldInspection {
             }return count;
         };
         if(occurrences(*survivor)!=1)throw std::runtime_error("Transfer Mark3 did not reinsert GI exactly once");
-        if(hasTeam){auto t=teamRefs(*survivor);if(t.target3C||t.target40)throw std::runtime_error("Reference cleanup did not clear actual Team targets");}
+        if(hasTeam){
+            auto t=teamRefs(*survivor);if(t.target3C||t.target40)throw std::runtime_error("Reference cleanup did not clear actual Team targets");
+            const auto& house=survivor->missionWorld_->house(old);
+            if(a.objectTag34!=actualTag||!a.object.mission.hasTag||!a.object.mission.current373||
+               house.discovered13c!=1||house.field5668!=1||house.field5669!=1||actualTag->executing||
+               actualTag->instances!=tagInstances||actualTag->first->state.occurred!=occurred||actualTag->first->state.destroyed)
+                throw std::runtime_error("Actual tagged discovery lost GI/House stores or fired/retired event7");
+            const auto beforeRepeat=snapshot(*survivor);
+            if(survivor->missionWorld_->discoverInfantry(gi,a.object.mission,a.objectTag34,next)||snapshot(*survivor)!=beforeRepeat)
+                throw std::runtime_error("Actual repeated tagged discovery must reject without mutation");
+            a.objectTag34=source.missionWorld_->objectiveTeamTag();bool foreignTagRefused=false;
+            try{survivor->missionWorld_->discoverInfantry(gi,a.object.mission,a.objectTag34,next);}catch(const std::invalid_argument&){foreignTagRefused=true;}
+            a.objectTag34=actualTag;if(!foreignTagRefused||snapshot(*survivor)!=beforeRepeat)throw std::runtime_error("Foreign GI Tag must refuse without mutation");
+            a.object.mission.hasTag=false;bool incoherentRefused=false;
+            try{survivor->missionWorld_->discoverInfantry(gi,a.object.mission,a.objectTag34,next);}catch(const std::invalid_argument&){incoherentRefused=true;}
+            a.object.mission.hasTag=true;if(!incoherentRefused||snapshot(*survivor)!=beforeRepeat)throw std::runtime_error("Incoherent GI Tag must refuse without mutation");
+        }
         // Clone/rebind real references before exercising the explicitly guarded
         // matching-Foot child. Passive map actors must participate as well.
         auto references=source.clone();
@@ -297,7 +323,7 @@ struct BootCampWalkWorldInspection {
         if(!controllerRefused)throw std::runtime_error("Unowned transfer controller must refuse cloning");
         if(source.missionWorld_->house(next).transferValue5418||source.missionWorld_->house(next).transfersFrom5310.at(oldIndex)||source.missionWorld_->house(old).lastCountry53B8!=-1||source.missionWorld_->house(old).infantryAccounting.count234!=total||source.missionWorld_->house(next).infantryAccounting.count234!=nextTotal||source.missionWorld_->countryType(old).costInfantry114!=1.f||source.missionWorld_->countryType(next).costInfantry114!=1.f||source.missionWorld_->house(old).notification5360!=sourceStat||source.missionWorld_->house(old).infantryAccounting.registered5480.at(index)!=registered||source.missionWorld_->house(next).infantryAccounting.registered5480.at(index)!=nextRegistered)
             throw std::runtime_error("Discarded transfer diagnostic mutated source Houses");
-        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/Mark3 insertion -> tagged-discovery or map/threat refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
+        std::cout<<"Actual GI transfer prefix: notification/cost/ledger/active accounting/reference cleanup/complete Mark3/tagged discovery -> map/threat refusal, unchanged owner, clone/source isolation PASS (unscheduled; country/sidebar/startup supplied)\n";
     }
     static std::string snapshot(const BootCampWalkWorld& w){
         std::string result;

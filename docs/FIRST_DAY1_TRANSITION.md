@@ -65,6 +65,16 @@ adopts its partial clone. Registry/actor startup remains supplied; matching Foot
 references refuse unrecovered1E0 effects. Script20, live Team/arrival/sight and
 SDL objective scheduling remain off. No workers/runtime executable reads.
 
+[Recruited GI discovery](TAGGED_INFANTRY_DISCOVERY_1006.md) now composes actual
+E1 discovery through the Team Tag/event7 mismatch:398 original two-call sequences
+verify796 discovery roots and actual Tag/Trigger/House/Mission children. Membership
+borrows the GI's real Tag/identity and shared discovery world; no null-Tag bypass.
+The discarded transfer now completes Mark3 before and after sixth-tick recruitment,
+then refuses map/threat before ownership changes. Country/House startup association
+remains supplied, event7 matching/action effects remain guarded, and no live
+Team/arrival/sight/SDL objective scheduling is enabled. Next map/threat and Walk
+House-binding audit precede owner1B4 changes and the remaining transfer tail.
+
 ## Demonstrated blockers
 
 1. **Persistent arrival/sight integration.** Bind the supported complete path to

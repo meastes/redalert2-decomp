@@ -1174,6 +1174,19 @@ bool BootCampMissionWorld::discoverInfantry(UnitDiscoveryActor& actor,int discov
         throw std::invalid_argument("Foreign Infantry discovery House");
     return discoverUnit(actor,discoverer,impl_->discovery);
 }
+bool BootCampMissionWorld::discoverInfantry(int resident,UnitDiscoveryActor& actor,MissionTagState*& tag,int discoverer){
+    auto& w=*impl_;
+    if(actor.hasTag!=bool(tag)||(tag&&(!w.teamTagConstructed||tag!=&w.teamTag->view)))
+        throw std::invalid_argument("Infantry discovery requires coherent owned Tag");
+    if(discoverer!=-1&&!w.discovery.houses.contains(discoverer))throw std::invalid_argument("Foreign Infantry discovery House");
+    if(std::uint32_t(w.discovery.tagContext)!=w.emptyCell||!w.externalResident||resident<0)
+        throw std::invalid_argument("Infantry discovery requires actual resident and empty Cell context");
+    const auto object=w.externalResident(resident);
+    if(!object||!w.externalResidentId||w.externalResidentId(object)!=resident)
+        throw std::invalid_argument("Infantry discovery lost resident identity");
+    const WaypointTaggedDiscoveryBinding binding{{resident,&actor,nullptr},tag,object};
+    return discoverWaypointTaggedResident(resident,discoverer,w.discovery,std::span(&binding,1),*w.tagServices);
+}
 bool BootCampMissionWorld::discoverStructure(int actorKey){return impl_->discover(actorKey);}
 void BootCampMissionWorld::drainDeferred(){drainMissionDeferredCleanup(*impl_->cleanup);}
 bool BootCampMissionWorld::canAdmitObjectiveFoot(TeamAdmissionFoot foot,const void* e1Type,
