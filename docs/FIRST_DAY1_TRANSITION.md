@@ -7,6 +7,18 @@ Progress is a connected player capability or a concrete demonstrated blocker
 closed; routine/test counts support those claims. No workers, new Windows actions,
 asset transfers, downloads, system/DRM changes or runtime executable reads.
 
+[Cell threat changes](CELL_THREAT_CHANGE_1006.md) now compose complete476B20/
+4E5DC0/4E5500/4F52F0 and existing54E370 on actual map/House/grid owners.
+The discarded GI transfer completes old threat removal and resets400, then
+refuses before owner1B4 until Walk House references are rebindable. Persistent
+House slots/count are clone-remapped; startup/order/stencil inputs remain supplied.
+1,204 original comparisons include signed extrema, ordered stores and six explicit
+live registry/saved-Cell diagnostics. No complete original transfer, Script20,
+live Team/arrival/sight/SDL objective scheduling or runtime read expansion is claimed.
+Next rebind Walk/membership index/speed/control and audit current-owner selection/
+palette before owner changes, then remaining threat/registration/sight/wrapper
+children and actual Script20 lookup.
+
 ## What already connects in verification
 
 The live game supports GI selection, movement, Stop, repeated orders and pause.

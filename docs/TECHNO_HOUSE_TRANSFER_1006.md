@@ -1,5 +1,18 @@
 # Infantry House transfer for the first tutorial Team
 
+[Cell threat changes](CELL_THREAT_CHANGE_1006.md) now compose complete476B20/
+4E5DC0/4E5500/4F52F0 and existing54E370 on actual map/House/grid owners.
+The discarded GI transfer completes old threat removal and resets400, then
+refuses before owner1B4 until Walk House references are rebindable. Persistent
+House slots/count are clone-remapped; startup/order/stencil inputs remain supplied.
+1,204 original comparisons include signed extrema, ordered stores and six explicit
+live registry/saved-Cell diagnostics. No complete original transfer, Script20,
+live Team/arrival/sight/SDL objective scheduling or runtime read expansion is claimed.
+Next rebind Walk/membership index/speed/control and audit current-owner selection/
+palette before owner changes, then remaining threat/registration/sight/wrapper
+children and actual Script20 lookup.
+
+
 The subsequent [null-attacker notification recovery](TECHNO_NULL_NOTIFICATION_1006.md)
 now completes6CED90 on the actual-owner diagnostic and moves its refusal to the
 post-notification Type/cost boundary. The616 parent comparisons below retain their

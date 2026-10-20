@@ -1,5 +1,77 @@
 # Handoff — original Boot Camp recovery
 
+## First Day 1 transition: old-House Cell threat removal — 2026-10-20
+
+Read [CELL_THREAT_CHANGE_1006.md](CELL_THREAT_CHANGE_1006.md). The discarded
+actual-GI transfer now completes coordinate548000 and old threat476B20 on the
+existing mutable map/Cell/House/grid owners, then resets threat400. It refuses
+before owner1B4 because Walk still borrows startup House index/speed/control
+fields. This supersedes the earlier map/threat refusal. Neither disposable
+partial clone is adopted; live Team/Script20/arrival/sight/SDL objectives remain off.
+
+Complete476B20/4E5DC0/4E5500/4F52F0 and existing54E370 have1,204 original
+comparisons. They preserve saved Cell projection/delta, live forward registry
+count/backing, null/duplicate slots, direct index/control/alliance ordering,
+wrapped INT_MIN and add/subtract, masked arithmetic shifts and arithmetic-before-
+clamp stores. Stock/alias stencils, signed extrema, raw control bytes and six
+explicit registry/saved-Cell mutation diagnostics pass ordered writes/final grids,
+helper low bytes, ABI/immutable/private-arena guards. Mutation effects and stencil/
+House startup are supplied inputs, not gameplay observations. No full original
+transfer composition claim; earlier616 parent answers retain supplied threat children.
+
+Mission ownership now has persistent House slots/count/span pointing to its
+canonical Houses, with supplied numeric map order. Clones remap all slots to
+independent Houses/grids and reject foreign backing/identities. The private
+transfer resolves only actual map/fallback Cell identities and lends its stencil
+for one call. Actual-owner checks before recruitment and after real sixth-tick
+Team recruitment seed threat400598/grid1000/alliance0 on disposable owners and
+use an authored alias stencil: only the projected word of each non-owner House
+changes to zero; old House stays unchanged. Mark3/Tag/reference checks remain.
+Warm source destruction and subsequent clone-owned registry/grid writes pass.
+This native ownership fixture is separate from stock/alias original kernel proof.
+
+Final checks pass:245 normal/244 sanitizer CTests,16 focused Python evidence
+guards, both actual-world owner checks and256-tick desktop SDL. Horizontal GI
+right6/left2 drawing remains accepted. Each build replays3,432 original sequences
+with all hits/zero misses:1,204 new +1,214 existing grid/projection/score +616
+transfer +398 tagged discovery. Native always executes. Other unchanged original
+matrices are not regenerated/replayed merely to finish this internal dependency;
+broad CTest/actual-world/SDL checks cover the changed mission ownership.
+
+Canonical origin `private/transfer-cell-threat-20261020/fresh-a2/expected.json`,
+SHA256 `0cc71567df4bf20d62d1b51f4aa2b7b3880025c6d87f6dcafac499e9d2747a7a`.
+A1's1,198 passing comparisons retain their narrower pre-mutation scope; a2 adds
+six explicit diagnostics and final registry/Cell projections. No failed original
+or native comparison. Measured generation3.193s/first comparison.326s; replays
+.370-1.786s each; owners33.787/102.443s; CTests2.755/6.146s; Python.933s;
+SDL10.143s. Final normal build9.950s; sanitizer configure18.233/build23.882s.
+The first receipt assembly asserted17 costs; correcting its count to18
+repaired that reporting-only check. Initial configure/build/integration build,
+successful owner preflight, manual
+inspection/edits/review and total wall time were not separately measured. Costs
+are concurrent/nonadditive. Existing duplicate-library linker warning remains.
+
+Next rebind `InfantryWalkBinding` House index/countrySpeed/human134/human135 and
+`InfantryMembershipActor.houseIndex` to the new actual House without reconstructing
+`bindWorld` or losing mutable state. Audit `player()` (currently definition.house)
+and sprite palette/other current-owner consumers. Preserve command/admission/
+Process/occupation behavior and warm-clone identity/lifetime. Only then permit
+owner1B4 and join new threat, registration, radio/sight/wrapper effects and actual
+Script20 House lookup. Matching Foot1E0 remains guarded. Initial instructions and
+ordinary first-objective acceptance remain required; see FIRST_DAY1_TRANSITION.
+
+Private checks/costs: `private/transfer-cell-threat-20261020/validation-a1/` and
+`validate.py`; receipt `private/cell-threat-change-receipt-a1.json`. Exact supplied
+base e6418111/4,485,392 bytes retains separate embedded1.08, supplied1.006/no-CD
+lineage and unverified pristine authenticity. No workers, Windows actions/transfers,
+downloads, system/Xcode/DRM changes, public implementation/dependency or runtime
+executable reads. Extracted tables/results remain ignored. Both games remain
+incomplete; full goal stays active. Only Apple Silicon macOS tested; sanitizer
+SDL app is not built. Local verification is not independent acceptance or whole-
+frame/game fidelity. Try `./build.command`, `./run.command --boot-camp-walk`,
+`./test.command`; exact fresh/reuse commands and supplied limits are in the note.
+
+
 ## First Day 1 transition: recruited GI discovery — 2026-10-20
 
 Read [TAGGED_INFANTRY_DISCOVERY_1006.md](TAGGED_INFANTRY_DISCOVERY_1006.md).
