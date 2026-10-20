@@ -1569,3 +1569,8 @@ target_sources(ra2_sim PRIVATE src/sim/TeamObserverWeight.cpp)
 add_executable(team-observer-weight-vectors tests/team_observer_weight_vectors.cpp)
 target_link_libraries(team-observer-weight-vectors PRIVATE ra2_sim)
 add_test(NAME team-observer-weight-domain COMMAND team-observer-weight-vectors --guards)
+
+target_sources(ra2_sim PRIVATE src/sim/TeamObserverConstruction.cpp)
+add_executable(team-observer-construction-vectors tests/team_observer_construction_vectors.cpp)
+target_link_libraries(team-observer-construction-vectors PRIVATE ra2_sim)
+add_test(NAME team-observer-construction-domain COMMAND team-observer-construction-vectors --guards)
