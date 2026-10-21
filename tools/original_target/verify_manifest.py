@@ -409,7 +409,9 @@ class Audit:
                         continue
                     if section['flags'] & 0xc0:
                         require(self.original_duplicate(coff, index, section, candidates),
-                                'Unsupported allocatable data section')
+                                'Unsupported allocatable data section %s #%d in %s (%s)' % (
+                                    section['name'], index, obj_path,
+                                    [s['name'] for s in coff.symbols.values() if s['section'] == index][:4]))
                         continue
                     require(section['flags'] & 0x20, 'Unsupported nonmetadata section classification')
                     if section['flags'] & 0x20:

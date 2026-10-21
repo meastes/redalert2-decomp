@@ -1,2 +1,1 @@
-// Dynamic initializer (0x0041EAD0, _$E) of i from the header(s) included
-// by HeaderStatics_empty_rect_init_0041e970.cpp; no source of its own.
+// Dynamic initializer (0x0041EAD0, _$E) emitted by HeaderStatics_empty_rect_init_0041e970.cpp; no source of its own.
