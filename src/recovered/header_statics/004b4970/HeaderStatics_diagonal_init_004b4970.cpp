@@ -1,12 +1,42 @@
-// Header-static dynamic initializers of the unit at 0x004B4970:  the
-// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
-// (0x004B4970-0x004B4B56); the other
-// drafts of this plan are emitted by these includes.
+// Header-static dynamic initializers of the unit at 0x004B4970 and its
+// list globals (EMPulseClass); the other drafts of this plan are emitted by this file.
+// A list whose atexit thunk tests and sets a guard bit is a static data
+// member (VC6 guards their destruction); its owner class is a hypothesis.
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/vector_class.hpp"
+
+// Only the members this unit defines; the layout is not recovered here.
+class EMPulseClass {
+public:
+    static DynamicVectorClass<EMPulseClass *> Array;   // 0x00855A28
+};
+
+DynamicVectorClass<EMPulseClass *> EMPulseClass::Array;
+// @ref ??3@YAXPAX@Z=00781d3b
+// @ref ??8?$VectorClass@PAVEMPulseClass@@@@UBE_NABV0@@Z=004b5510
+// @ref ??_7?$DynamicVectorClass@PAVEMPulseClass@@@@6B@=007a0d4c
+// @ref ??_7?$VectorClass@PAVEMPulseClass@@@@6B@=007a0d6c
+// @ref ??_G?$DynamicVectorClass@PAVEMPulseClass@@@@UAEPAXI@Z=004b57c0
+// @ref ??_G?$VectorClass@PAVEMPulseClass@@@@UAEPAXI@Z=004b5770
+// @ref ?Array@EMPulseClass@@2V?$DynamicVectorClass@PAVEMPulseClass@@@@A=00855a28
+// @ref ?Clear@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEXXZ=004b54b0
+// @ref ?Clear@?$VectorClass@PAVEMPulseClass@@@@UAEXXZ=004b5600
+// @ref ?Fetch@?$VectorClass@PAVEMPulseClass@@@@UBEPAVEMPulseClass@@H@Z=004b5500
+// @ref ?ID@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEHABQAVEMPulseClass@@@Z=004b5740
+// @ref ?ID@?$DynamicVectorClass@PAVEMPulseClass@@@@UAEHPBQAVEMPulseClass@@@Z=004b54e0
+// @ref ?ID@?$VectorClass@PAVEMPulseClass@@@@UAEHABQAVEMPulseClass@@@Z=004b5630
+// @ref ?ID@?$VectorClass@PAVEMPulseClass@@@@UAEHPBQAVEMPulseClass@@@Z=004b5670
+// @ref ?Resize@?$DynamicVectorClass@PAVEMPulseClass@@@@UAE_NHPBQAVEMPulseClass@@@Z=004b5690
+// @ref ?Resize@?$VectorClass@PAVEMPulseClass@@@@UAE_NHPBQAVEMPulseClass@@@Z=004b5550
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
 // @ref ?unknown_math_4ba5b0@@YANN@Z=004ba5b0
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
+// @ref _$E42=004b4ba0
+// @ref _$S43=008559d0
 // @ref __CIpow=007821b0
 // @ref __ftol=0077f110
 // @ref __real@8@3ff78000000000000000=0079a730
@@ -17,6 +47,7 @@
 // @ref __real@8@4004f000000000000000=0079a718
 // @ref __real@8@4005b400000000000000=0079a720
 // @ref __real@8@40078000000000000000=0079a700
+// @ref _atexit=0078298a
 // @ref _unknown_geometry_angle45=00855a40
 // @ref _unknown_geometry_angle60=00855a00
 // @ref _unknown_geometry_angle90=008559d8
