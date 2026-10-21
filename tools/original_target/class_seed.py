@@ -84,10 +84,11 @@ def rewrite(body, this, members, slots, functions):
 
     # Virtual calls through the object's own vtable.
     def virtual(match):
-        offset = int(match.group(1), 16)
+        text = match.group(1)
+        offset = int(text, 16) if text.startswith('0x') else int(text)
         name = slots.get(offset // 4, 'vslot_0x%x' % offset)
         return name + '('
-    body = re.sub(r'\(\*\*\(code \*\*\)\(\*%s \+ 0x([0-9a-f]+)\)\)\(' % this, virtual, body)
+    body = re.sub(r'\(\*\*\(code \*\*\)\(\*%s \+ (0x[0-9a-f]+|\d+)\)\)\(' % this, virtual, body)
     body = re.sub(r'\(\*\*\(code \*\*\)\*%s\)\(' % this, lambda m: slots.get(0, 'vslot_0x0') + '(', body)
 
     # Field accesses: *(T *)(this + 0xN), *(T *)((int)this + 0xN), this[k].
@@ -113,6 +114,7 @@ def rewrite(body, this, members, slots, functions):
     # bool members: Ghidra spells them as chars and 0/1.
     for name, kind in members.values():
         if kind == 'bool':
+            body = re.sub(r'\(char\)%s\b' % name, name, body)
             body = re.sub(r'\b%s == \'\\0\'' % name, '!' + name, body)
             body = re.sub(r'\b%s != \'\\0\'' % name, name, body)
             body = re.sub(r'\b%s = 0;' % name, name + ' = false;', body)
