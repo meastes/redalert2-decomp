@@ -252,6 +252,62 @@
    "mangled_prefix": "_memmove",
    "kind": "crt",
    "evidence": "copies between buffers; BufferIOFileClass::Read/Write"
+  },
+  {
+   "address": "004b8960",
+   "name": "_purecall",
+   "mangled_prefix": "__purecall",
+   "kind": "crt",
+   "evidence": "pure virtual slot target; returns 0"
+  },
+  {
+   "address": "00401940",
+   "name": "RawFileClass::File_Name",
+   "mangled_prefix": "?File_Name@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 1; returns Filename (code shared by identical accessors)"
+  },
+  {
+   "address": "006386b0",
+   "name": "FileClass::Get_Date_Time",
+   "mangled_prefix": "?Get_Date_Time@FileClass@@",
+   "kind": "method",
+   "evidence": "slot 14 default; returns 0"
+  },
+  {
+   "address": "006386c0",
+   "name": "FileClass::Set_Date_Time",
+   "mangled_prefix": "?Set_Date_Time@FileClass@@",
+   "kind": "method",
+   "evidence": "slot 15 default; returns false"
+  },
+  {
+   "address": "006386d0",
+   "name": "FileClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GFileClass@@",
+   "kind": "destructor",
+   "evidence": "slot 0; compiler generated"
+  },
+  {
+   "address": "00639450",
+   "name": "RawFileClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GRawFileClass@@",
+   "kind": "destructor",
+   "evidence": "slot 0; compiler generated"
+  },
+  {
+   "address": "00638ac0",
+   "name": "RawFileClass::~RawFileClass",
+   "mangled_prefix": "??1RawFileClass@@",
+   "kind": "destructor",
+   "evidence": "closes and frees the owned name"
+  },
+  {
+   "address": "00638b40",
+   "name": "RawFileClass::RawFileClass(char const *)",
+   "mangled_prefix": "??0RawFileClass@@QAE@PBD@Z",
+   "kind": "constructor",
+   "evidence": "stores the name without copying"
   }
  ]
 }

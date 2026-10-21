@@ -104,6 +104,44 @@ class Audit:
                         population['inventory_sha256'], population['gap_inventory_sha256'],
                         dependency_headers(self, list(candidates.values())), (inventory, gaps))
 
+    def original_duplicate(self, coff, index, section, candidates):
+        """A compiler COMDAT that duplicates original bytes exactly.
+
+        Constructors, destructors and inline functions make VC6 emit
+        per-translation-unit COMDAT copies the original linker folded: class
+        vtables (`??_7Class@@6B@`, read-only data) and compiler-generated
+        functions such as scalar deleting destructors (`??_G...`). Such a
+        section is accepted, never transferred and never credited, only when
+        its defining symbol is bound to an original address and every
+        relocation binds so that the relocated bytes equal the original bytes
+        there. Anything else still refuses.
+        """
+        flags = section['flags']
+        if not flags & 0x1000 or flags & 0x80000000 or not flags & 0x60:
+            return False
+        names = [s['name'] for s in coff.symbols.values()
+                 if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
+        if len(names) != 1:
+            return False
+        references = {}
+        for candidate in candidates.values():
+            references.update(candidate.get('references', {}))
+        address = references.get(names[0])
+        if address is None:
+            address = next((v for n, v in references.items() if n.startswith('?') and names[0].startswith(n)), None)
+        if address is None:
+            return False
+        data = bytearray(section['data'])
+        for offset, symbol_index, kind in section['relocs']:
+            name = coff.symbols[symbol_index]['name']
+            matches = [v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))]
+            if kind not in (6, 20) or len(matches) != 1 or offset + 4 > len(data):
+                return False
+            addend = struct.unpack_from('<I', data, offset)[0]
+            value = matches[0] + addend - (address + offset + 4 if kind == 20 else 0)
+            struct.pack_into('<I', data, offset, value & 0xffffffff)
+        return bytes(data) == self.original(address, len(data))
+
     def audit(self, manifest_path):
         manifest = self.document(manifest_path)
         require(manifest.get('executable_sha256') == TARGET_SHA256, 'Manifest executable identity differs')
@@ -170,9 +208,14 @@ class Audit:
                     if section['name'] in ('.debug$F', '.debug$S', '.debug$T'):
                         require(not section['flags'] & 0xa00000a0 and section['flags'] & 0x42000040 == 0x42000040, 'Invalid debug metadata flags')
                         continue
-                    require(not section['flags'] & 0xc0, 'Unsupported allocatable data section')
+                    if section['flags'] & 0xc0:
+                        require(self.original_duplicate(coff, index, section, candidates),
+                                'Unsupported allocatable data section')
+                        continue
                     require(section['flags'] & 0x20, 'Unsupported nonmetadata section classification')
                     if section['flags'] & 0x20:
+                        if index not in mapped and self.original_duplicate(coff, index, section, candidates):
+                            continue
                         intervals = sorted(mapped.get(index, []))
                         covered = 0
                         for first, last in intervals:
@@ -202,7 +245,11 @@ class Audit:
                     require(target_symbol['value'] == target, 'Absolute symbol was rebound')
                 elif target_symbol['section'] > 0:
                     peers = [c for c in candidates.values() if target_symbol['name'].startswith(c['symbol_prefix']) and c['entry'] == target]
-                    require(len(peers) == 1, 'Unsupported local symbol binding')
+                    # A reference into a verified duplicate of original data or
+                    # code (an emitted vtable) binds to its original address.
+                    duplicate = self.original_duplicate(coff, target_symbol['section'],
+                                                        coff.sections[target_symbol['section'] - 1], candidates)
+                    require(len(peers) == 1 or duplicate, 'Unsupported local symbol binding')
                 else:
                     require(target_symbol['section'] == 0, 'Unsupported symbol section kind')
                 addend = struct.unpack_from('<I', actual, offset)[0]

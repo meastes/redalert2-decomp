@@ -13,6 +13,7 @@ import diff_candidate as diff
 from inventory import Inventory
 import seed_candidate as seed
 import promote_sweep
+import repair_bodies
 import status
 
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -183,6 +184,19 @@ class UnreferencedEntryTests(unittest.TestCase):
         self.assertTrue(cc.aligned_unreferenced_entry(after_ret, bound(0x401010), {}))
         self.assertFalse(cc.aligned_unreferenced_entry(after_ret, bound(0x401014), {}))   # unaligned
         self.assertFalse(cc.aligned_unreferenced_entry(Image({}), bound(0x401010), {}))  # no evidence before
+
+
+class BodyRepairTests(unittest.TestCase):
+    def test_split_after_wrong_noreturn_call_merges_when_gap_is_code(self):
+        call = b'\xe8' + struct.pack('<i', 0x500000 - (0x401000 + 5))       # call 0x500000
+        first = dict(start='00401000', end_inclusive='00401004', bytes_hex=call.hex())
+        second = dict(start='00401008', end_inclusive='00401008', bytes_hex='c3')
+        row = dict(entry='00401000', contiguous=False, ranges=[first, second])
+        image = {0x401005: bytes.fromhex('83c404')}                         # add esp, 4
+        original = lambda va, n: image[va][:n]
+        found = repair_bodies.repairs([row], {0x500000}, original, DECODER)
+        self.assertEqual(found, [dict(entry='00401000', start='00401000', end_inclusive='00401008')])
+        self.assertEqual(repair_bodies.repairs([row], {0x600000}, original, DECODER), [])   # other callee
 
 
 class StatusTests(unittest.TestCase):

@@ -31,8 +31,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--base-project', type=Path, required=True, help='analysed Ghidra project directory to copy')
     parser.add_argument('--project', type=Path, required=True, help='new project directory (must not exist)')
-    parser.add_argument('--seeds', type=Path, required=True)
+    parser.add_argument('--seeds', type=Path, help='seed JSON lines for SeedPointers.java')
+    parser.add_argument('--pre-script', nargs='+', help='alternative pre-script and its arguments '
+                        '(e.g. FixNoReturn.java entries.json summary.json)')
     parser.add_argument('--output', type=Path, required=True, help='new inventory pass directory (must not exist)')
+    parser.add_argument('--no-analysis', action='store_true', help='skip automatic analysis before export')
     parser.add_argument('--ghidra', type=Path, default=GHIDRA)
     parser.add_argument('--jdk', type=Path, default=JDK)
     args = parser.parse_args()
@@ -49,9 +52,11 @@ def main():
                '-Dfile.encoding=UTF8', '-Xshare:off', '--enable-native-access=ALL-UNNAMED', '-Xmx4G',
                '-Djava.awt.headless=true', '-cp', str(jars), 'ghidra.Ghidra',
                'ghidra.app.util.headless.AnalyzeHeadless', str(project), 'WholeProgram',
-               '-process', 'game.exe', '-analysisTimeoutPerFile', '1200', '-max-cpu', '4',
+               '-process', 'game.exe', *(['-noanalysis'] if args.no_analysis else []),
+               '-analysisTimeoutPerFile', '1200', '-max-cpu', '4',
                '-scriptPath', str(SCRIPTS),
-               '-preScript', 'SeedPointers.java', str(args.seeds.resolve()), str(output / 'seed-attempts.jsonl'),
+               '-preScript', *(args.pre_script or ['SeedPointers.java', str(args.seeds.resolve()),
+                                                    str(output / 'seed-attempts.jsonl')]),
                '-postScript', 'ExportAll.java', str(output),
                '-postScript', 'ExportSupplement.java', str(output),
                '-log', str(work / 'logs/ghidra.log'), '-scriptlog', str(work / 'logs/script.log')]
@@ -60,8 +65,9 @@ def main():
                    ('application.settingsdir', 'settings'), ('application.cachedir', 'cache'),
                    ('application.tempdir', 'tmp'), ('java.io.tmpdir', 'tmp')]))
     meta = dict(command=command, started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                base_project=str(args.base_project), seeds=str(args.seeds),
-                seeds_sha256=hashlib.sha256(args.seeds.read_bytes()).hexdigest(),
+                base_project=str(args.base_project), seeds=str(args.seeds) if args.seeds else None,
+                seeds_sha256=hashlib.sha256(args.seeds.read_bytes()).hexdigest() if args.seeds else None,
+                pre_script=args.pre_script,
                 scripts={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in SCRIPTS.glob('*.java')},
                 classification='seeded Ghidra hypotheses; no strict byte acceptance')
     started = time.monotonic()

@@ -32,29 +32,30 @@ identical to CrossOver.
 
 ## Next work, in order
 
-1. **Sweep and promote (done once).** The full sweep (`build/sweep/`, 8,000
-   functions, ~85 min) found 444 byte-exact seeds and 448 near misses ≥75
-   (29,610 bytes). `promote_sweep.py` accepted 337 (12,085 body + 1,807 padding
-   bytes, populations 41/42) on top of the trial's 28. Of the rest, 82 missed
-   strict acceptance (mostly frozen padding), 22 lack inventory entry
-   references and 3 are Ghidra-named library functions (library ledger).
-   Rerun the sweep after seed-generator improvements; it is resumable per
-   output directory.
-1a. **Discovery and classes (done once).** Ghidra pass 3 (`inventory/seeded-pass3`,
-   seeded at VC6 alignment boundaries) added 2,753 functions / 348,821 body
-   bytes; 597 have entry references. RTTI names all 803 vtables (695 classes);
-   1,835 flat sources moved into `src/recovered/classes/<Class>/`. Seeds now
-   fit conventions to the original `ret N` and document their owner class.
-2. **Work the near-miss queue** (score ≥75) with `diff_candidate.py --watch`.
-3. **Class sweeps.** Start with the 135-slot vtable hierarchy in
-   `build/classes/classes.md` (`0079cbbc`, `007addf8`, `007a3540`, `007a12a0`,
-   `007acb80`, `0079b12c` share 79–98 slots): recover the shared base layout from
-   its vptr writers into `src/shared/`, then seed and iterate its members.
-4. **Resume A16 models with the diff tool:** 6B1710 (64), frame scroll
-   410C50/775D60, the seven ready storage-assignment first sources
-   (`recovery-a16-storage-assignment/`) and the cell-flag pair 4732D0/473700
-   (`recovery-a16-cell-flags/`, original evidence ready, no source yet).
-   Private roots are under `private/original-target-20261020/`.
+1. **Pass 5 bodies** (`inventory/seeded-pass5`, in progress or done): Ghidra
+   flagged operator new/delete and two other returning functions as no-return,
+   splitting 3,249 bodies. `repair_bodies.py` merged 2,797 from original bytes
+   (2,775 applied by `ghidra/RepairBodies.java`, exported with `-noanalysis`).
+   When the export completes: put `seeded-pass5` first in `inventory.PASSES`,
+   run `refine_gaps.py` on it, sweep the repaired entries, promote. Pass 4
+   (`FixNoReturn.java` with fixup) merged neighbours and is not used.
+2. **Unified sweep** `build/sweep2` (all unrecovered functions, improved
+   generator) is resumable; promote its exact rows with `promote_sweep.py`.
+3. **Class work** (readable source; see `docs/VC6_MATCHING_NOTES.md`):
+   - RawFileClass: 15 methods accepted; constructor, destructor and both
+     scalar deleting destructors plus FileClass defaults are drafted in
+     `build/class-work/RawFileClass/` and plan `rawfileclass-plan-v4.json`
+     (needs pass 5 for the FileClass deleting destructor's bound). The audit
+     accepts compiler COMDAT copies (vtables, deleting destructors) only when
+     they equal original bytes at their bound address.
+   - BufferIOFileClass: 13 methods accepted; constructors pending (same path).
+   - Next: CDFileClass (search drives, 0x46F000-0x470400), MixFileClass, then
+     CCFileClass (0x469000-0x469400) which serves files from mixfiles.
+4. Near-miss queue (score >= 75) with `diff_candidate.py --watch`; run
+   `permute_seeds.py` on it for signedness.
+
+Interactive compiles use `private/original-target.interactive.json` (own Wine
+prefix and lock) so they never wait behind sweeps.
 
 ## Environment
 
