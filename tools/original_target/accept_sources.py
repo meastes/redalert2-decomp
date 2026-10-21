@@ -75,6 +75,19 @@ def scanned_references(entry, inventory, audit):
                 if insn and insn.size == 5 and index >= 0 and spans[index][0] <= site <= spans[index][1]:
                     found.append({'from': '%08x' % site, 'type': kind, 'evidence': 'image-scan'})
             position = text.find(bytes([opcode]), position + 1)
+    # Address taken: push imm32 / mov reg, imm32 / mov [mem], imm32 of the entry.
+    needle = _struct.pack('<I', entry)
+    position = text.find(needle)
+    while position >= 0:
+        for back in range(1, 7):
+            start = position - back
+            insn = next(decoder.disasm(text[start:position + 4], base + start, 1), None) if start >= 0 else None
+            if insn and insn.size == back + 4 and insn.mnemonic in ('push', 'mov') and insn.op_str.endswith(hex(entry)):
+                index = bisect_right(starts, base + start) - 1
+                if index >= 0 and spans[index][0] <= base + start <= spans[index][1]:
+                    found.append({'from': '%08x' % (base + start), 'type': 'ADDRESS_TAKEN', 'evidence': 'image-scan'})
+                break
+        position = text.find(needle, position + 1)
     return found
 
 
@@ -92,7 +105,20 @@ def composite_pass(plan, inventory, existing, catalog, audit=None):
     rows, gaps, provenance = [], {}, []
     for item in plan['sources']:
         entry = int(item['entry'], 16); chosen = None
-        for directory in PASSES:
+        if item.get('body_bytes'):
+            # Explicit bound from the plan (e.g. a linear sweep of the original
+            # bytes to the final ret); reference evidence still comes from a
+            # frozen pass or the image scan below.
+            length = int(item['body_bytes'])
+            base_row = next((inventory.rows(d).get(entry) for d in PASSES if inventory.rows(d).get(entry)), None) or {}
+            body = audit.original(entry, length)
+            row = dict(entry='%08x' % entry, name=base_row.get('name', 'FUN_%08x' % entry), contiguous=True,
+                       ranges=[dict(start='%08x' % entry, end_inclusive='%08x' % (entry + length - 1),
+                                    length=length, bytes_hex=body.hex())],
+                       entry_references=base_row.get('entry_references') or [],
+                       status='plan-stated bound: ' + item.get('bound_evidence', 'unspecified'))
+            chosen = (PASSES[0], row)
+        for directory in ([] if chosen else PASSES):
             row = inventory.rows(directory).get(entry)
             if not row or not row['contiguous'] or len(row['ranges']) != 1 or int(row['ranges'][0]['start'], 16) != entry:
                 continue
@@ -123,6 +149,19 @@ def composite_pass(plan, inventory, existing, catalog, audit=None):
             # the gap after the body (padding) and the one before it (entry evidence)
             if start == end or start + gap['length'] == entry:
                 gaps[start] = gap
+        # Alignment padding from original bytes: when no gap row starts at the
+        # body end, or the row there is a shorter all-NOP fragment (a bogus
+        # inventory row starting inside the padding claims the rest), use the
+        # whole NOP run up to the next 16-byte boundary.
+        count = 0
+        while count < 15 and audit.original(end + count, 1) == b'\x90':
+            count += 1
+        existing_gap = gaps.get(end)
+        if count and (end + count) % 16 == 0 and (
+                existing_gap is None or (existing_gap['length'] < count and
+                                         audit.original(end, existing_gap['length']) == b'\x90' * existing_gap['length'])):
+            gaps[end] = dict(start='%08x' % end, end_inclusive='%08x' % (end + count - 1), length=count,
+                             classification='alignment_nop_padding_from_original_bytes')
         provenance.append(dict(entry=item['entry'], row_from=str(directory.relative_to(REPOSITORY)),
                                gaps_from=str(gap_file.relative_to(REPOSITORY)),
                                **({'entry_references_from': borrowed} if borrowed else {})))
@@ -208,7 +247,8 @@ def main():
             if not row or not row['contiguous'] or int(row['ranges'][0]['start'], 16) != entry:
                 return False
             return entry not in existing or row['ranges'][0]['length'] == existing[entry]['body_bytes']
-        if all(fits(int(i['entry'], 16)) for i in plan['sources']):
+        if not any(i.get('body_bytes') for i in plan['sources']) and \
+                all(fits(int(i['entry'], 16)) for i in plan['sources']):
             shared_pass = candidate_pass; break
     by_pass = {}
     if shared_pass is None:
@@ -252,7 +292,9 @@ def main():
             region = body + bytes.fromhex(pad_hex)
             candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path),
                                    source_sha256=sha(path.read_bytes()), symbol_prefix=item['symbol_prefix'],
-                                   references=bind(with_headers(text), known), body_bytes=len(body),
+                                   references=dict(bind(with_headers(text), known),
+                                                   **{k: int(v, 16) for k, v in plan.get('references', {}).items()}),
+                                   body_bytes=len(body),
                                    body_sha256=sha(body), region_bytes=len(region), region_sha256=sha(region),
                                    padding_hex=pad_hex, padding_provenance=provenance,
                                    original_inventory_row=bound))

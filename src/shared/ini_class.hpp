@@ -1,0 +1,456 @@
+// INIClass: Westwood's INI-file database (sections of key=value entries).
+//
+// Names come from the executable's RTTI: INIClass (vtable 0x007A2B34, one
+// slot, the scalar deleting destructor 0x004DEEF0), INIClass::INIEntry
+// (vtable 0x007A3B9C), INIClass::INISection (0x007A3BA4),
+// List<INIClass::INIEntry *> (0x007A3BAC), List<INIClass::INISection *>
+// (0x0079AAEC), Node<INIClass::INISection *> (0x007A3BB4), GenericList
+// (0x0079AAF4) and GenericNode (0x0079AAFC). Method names follow Westwood's
+// INI vocabulary; each was checked against the behavior of the original code.
+//
+// Layout (all offsets observed in the original code):
+//
+//   INIClass (0x38 bytes)
+//     +0x00 vtable
+//     +0x04 SectionList   List<INISection *>, sections in file order
+//     +0x20 SectionIndex  IndexClass<int, INISection *>, keyed by name CRC
+//     +0x34 LineComments  comment lines that precede the first section
+//
+//   INISection (0x44 bytes)            INIEntry (0x28 bytes)
+//     +0x00 Node (vtable, next, prev)    +0x00 Node (vtable, next, prev)
+//     +0x0C Name                         +0x0C Key
+//     +0x10 EntryList                    +0x10 Value
+//     +0x2C EntryIndex                   +0x14 Comments (lines above the entry)
+//     +0x40 Comments                     +0x18 CommentString (after ';')
+//                                        +0x1C EqualsColumn
+//                                        +0x20 ValueColumn
+//                                        +0x24 CommentColumn
+//
+// The three columns record where the loaded line had its '=', its value and
+// its ';' (tabs advance to the next multiple of 8; scanner 0x005106B0), so a
+// save can reproduce the original alignment.
+//
+// Strings owned by sections, entries and comments are heap blocks from
+// _strdup and are released with free().
+//
+// Names are looked up by CRCEngine (0x00493FC0) over the raw name bytes, so
+// lookups are case sensitive. Both indexes are sorted lazily with qsort and
+// searched with Binary_Search; the last hit is cached in Archive.
+#ifndef RA2_SHARED_INI_CLASS_HPP
+#define RA2_SHARED_INI_CLASS_HPP
+
+#include "shared/crt_string.hpp"
+
+extern "C" unsigned int __cdecl strlen(char const *string);
+extern "C" char *__cdecl _strdup(char const *string);
+extern "C" void __cdecl free(void *block);
+extern "C" void __cdecl qsort(void *base, unsigned int count, unsigned int width,
+                              int(__cdecl *compare)(void const *, void const *));
+extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
+extern "C" int __cdecl sscanf(char const *buffer, char const *format, ...);
+extern "C" int __cdecl atoi(char const *string);
+extern "C" int __cdecl tolower(int character);
+#pragma intrinsic(strlen)
+
+// Westwood's heap string (only the parts INIClass uses). A null buffer reads
+// as the empty string.
+class Wstring {
+public:
+    Wstring(char const *string);                // 0x0076D920
+    operator char const *() const;              // 0x0076E730
+
+private:
+    char *Buffer;
+};
+
+void *__cdecl operator new(unsigned int size);
+void __cdecl operator delete(void *block);
+
+// Removes leading and trailing whitespace (bytes <= ' ') in place (0x006EEF10).
+char *__fastcall strtrim(char *buffer);
+
+// CRC-32 accumulator (0x00493FC0 is operator()). The staging buffer collects
+// a partial 32-bit word between calls.
+class CRCEngine {
+public:
+    CRCEngine(long initial = 0) : CRC(initial), Index(0)
+    {
+        StagingBuffer.Composite = 0;
+    }
+    long operator()(void const *buffer, int length);
+
+private:
+    long CRC;               // +0x00
+    int Index;              // +0x04
+    union {
+        long Composite;
+        char Buffer[4];
+    } StagingBuffer;        // +0x08
+};
+
+// Doubly linked node with sentinel-terminated lists. A node is valid (part of
+// a list) only when both links are set; the list's sentinels have one null
+// link each.
+class GenericNode {
+public:
+    GenericNode() : NextNode(0), PrevNode(0) {}
+    virtual ~GenericNode() { Unlink(); }
+
+    void Unlink()
+    {
+        if (Is_Valid()) {
+            PrevNode->NextNode = NextNode;
+            NextNode->PrevNode = PrevNode;
+            PrevNode = 0;
+            NextNode = 0;
+        }
+    }
+    // Inserts node directly after this one.
+    void Link(GenericNode *node)
+    {
+        node->Unlink();
+        node->NextNode = NextNode;
+        node->PrevNode = this;
+        if (NextNode) {
+            NextNode->PrevNode = node;
+        }
+        NextNode = node;
+    }
+    GenericNode *Next() const { return NextNode; }
+    GenericNode *Prev() const { return PrevNode; }
+    bool Is_Valid() const { return this != 0 && NextNode != 0 && PrevNode != 0; }
+
+protected:
+    GenericNode *NextNode;  // +0x04
+    GenericNode *PrevNode;  // +0x08
+};
+
+class GenericList {
+public:
+    GenericList() { FirstNode.Link(&LastNode); }
+    virtual ~GenericList()
+    {
+        while (FirstNode.Next()->Is_Valid()) {
+            FirstNode.Next()->Unlink();
+        }
+    }
+    GenericNode *First() const { return FirstNode.Next(); }
+    GenericNode *Last() const { return LastNode.Prev(); }
+    void Add_Tail(GenericNode *node) { LastNode.Prev()->Link(node); }
+
+protected:
+    GenericNode FirstNode;  // +0x04 head sentinel
+    GenericNode LastNode;   // +0x10 tail sentinel
+};
+
+template<class T>
+class Node : public GenericNode {
+public:
+    T Next() const { return (T)GenericNode::Next(); }
+    T Prev() const { return (T)GenericNode::Prev(); }
+    bool Is_Valid() const { return GenericNode::Is_Valid(); }
+};
+
+template<class T>
+class List : public GenericList {
+public:
+    List() {}
+    T First() const { return (T)GenericList::First(); }
+    T Last() const { return (T)GenericList::Last(); }
+    // Deletes every member (each member's destructor unlinks it).
+    void Delete()
+    {
+        while (First()->Is_Valid()) {
+            delete First();
+        }
+    }
+};
+
+// Binary search of a sorted array of index records (explicit fastcall: array
+// and count in registers).
+template<class T>
+T *__fastcall Binary_Search(T *array, int count, T const &target)
+{
+    int stride = count;
+    while (stride > 0) {
+        int half = stride / 2;
+        T *middle = &array[half];
+        if (target.ID < middle->ID) {
+            stride = half;
+        } else if (middle->ID == target.ID) {
+            return middle;
+        } else {
+            array = middle + 1;
+            stride = stride - half - 1;
+        }
+    }
+    return 0;
+}
+
+// Sorted (ID, value) table with a one-entry lookup cache. Records are 8
+// bytes: a 32-bit ID and a 32-bit value. The table is re-sorted lazily before
+// the first lookup after an insertion.
+template<class INDEX, class T>
+class IndexClass {
+public:
+    IndexClass();
+    ~IndexClass() { Clear(); }
+
+    bool Add_Index(INDEX const &id, T const &data);
+    bool Remove_Index(INDEX const &id);
+    bool Is_Present(INDEX const &id) const;
+    int Count() const { return IndexCount; }
+    T const &operator[](INDEX const &id) const;
+    void Clear()
+    {
+        delete[] IndexTable;
+        IndexTable = 0;
+        IndexCount = 0;
+        IndexSize = 0;
+        IsSorted = false;
+        Archive = 0;
+    }
+    bool Increase_Table_Size(int amount);
+
+    struct NodeElement {
+        NodeElement() {}
+        INDEX ID;
+        T Data;
+    };
+
+private:
+    NodeElement *IndexTable;        // +0x00
+    int IndexCount;                 // +0x04
+    int IndexSize;                  // +0x08
+    bool IsSorted;                  // +0x0C
+    NodeElement const *Archive;     // +0x10 last record found
+
+    bool Is_Archive_Same(INDEX const &id) const;
+    void Invalidate_Archive() { Archive = 0; }
+    void Set_Archive(NodeElement const *node) { Archive = node; }
+    NodeElement const *Search_For_Node(INDEX const &id) const;
+    static int __cdecl search_compfunc(void const *left, void const *right);
+};
+
+template<class INDEX, class T>
+IndexClass<INDEX, T>::IndexClass() :
+    IndexTable(0), IndexCount(0), IndexSize(0), IsSorted(false), Archive(0)
+{
+}
+
+// Grows the table by amount records, copying the existing ones.
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Increase_Table_Size(int amount)
+{
+    if (amount >= 0) {
+        NodeElement *table = new NodeElement[IndexSize + amount];
+        if (table != 0) {
+            for (int index = 0; index < IndexCount; index++) {
+                table[index] = IndexTable[index];
+            }
+            delete[] IndexTable;
+            IndexTable = table;
+            IndexSize += amount;
+            Invalidate_Archive();
+            return true;
+        }
+    }
+    return false;
+}
+
+// Appends a record (growing by the current size, or 10 when empty) and marks
+// the table unsorted. Duplicate IDs are not checked.
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Add_Index(INDEX const &id, T const &data)
+{
+    if (IndexCount + 1 > IndexSize) {
+        if (!Increase_Table_Size(IndexSize == 0 ? 10 : IndexSize)) {
+            return false;
+        }
+    }
+    IndexTable[IndexCount].ID = id;
+    IndexTable[IndexCount].Data = data;
+    IndexCount++;
+    IsSorted = false;
+    return true;
+}
+
+// Removes the record with this ID, closing the gap.
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Remove_Index(INDEX const &id)
+{
+    int found_index = -1;
+    NodeElement const *node = Search_For_Node(id);
+    if (node != 0) {
+        found_index = node - IndexTable;
+    }
+    if (found_index != -1) {
+        for (int index = found_index + 1; index < IndexCount; index++) {
+            IndexTable[index - 1] = IndexTable[index];
+        }
+        IndexCount--;
+        NodeElement empty;
+        empty.ID = 0;
+        empty.Data = 0;
+        IndexTable[IndexCount] = empty;
+        Invalidate_Archive();
+        return true;
+    }
+    return false;
+}
+
+// True when a record with this ID exists; a hit becomes the cached record.
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Is_Present(INDEX const &id) const
+{
+    if (IndexCount == 0) {
+        return false;
+    }
+    if (Is_Archive_Same(id)) {
+        return true;
+    }
+    NodeElement const *node = Search_For_Node(id);
+    if (node != 0) {
+        ((IndexClass<INDEX, T> *)this)->Set_Archive(node);
+        return true;
+    }
+    return false;
+}
+
+// Value stored for this ID, or a shared default (zero) value when missing.
+template<class INDEX, class T>
+T const &IndexClass<INDEX, T>::operator[](INDEX const &id) const
+{
+    static T x;
+    if (Is_Present(id)) {
+        return Archive->Data;
+    }
+    return x;
+}
+
+template<class INDEX, class T>
+bool IndexClass<INDEX, T>::Is_Archive_Same(INDEX const &id) const
+{
+    if (Archive != 0 && Archive->ID == id) {
+        return true;
+    }
+    return false;
+}
+
+// Sorts the table if needed, then binary searches it for the ID.
+template<class INDEX, class T>
+typename IndexClass<INDEX, T>::NodeElement const *IndexClass<INDEX, T>::Search_For_Node(INDEX const &id) const
+{
+    if (IndexCount == 0) {
+        return 0;
+    }
+    if (!IsSorted) {
+        qsort(&IndexTable[0], IndexCount, sizeof(IndexTable[0]), search_compfunc);
+        ((IndexClass<INDEX, T> *)this)->Invalidate_Archive();
+        ((IndexClass<INDEX, T> *)this)->IsSorted = true;
+    }
+    NodeElement node;
+    node.ID = id;
+    return Binary_Search(IndexTable, IndexCount, node);
+}
+
+// qsort comparator: orders records by ID (signed).
+template<class INDEX, class T>
+int __cdecl IndexClass<INDEX, T>::search_compfunc(void const *left, void const *right)
+{
+    if (*(INDEX const *)left == *(INDEX const *)right) {
+        return 0;
+    }
+    if (*(INDEX const *)left < *(INDEX const *)right) {
+        return -1;
+    }
+    return 1;
+}
+
+#include "shared/file_straw.hpp"
+#include "shared/file_pipe.hpp"
+
+class INIClass {
+public:
+    // Comment line kept for re-saving: a heap string and the next line.
+    struct INIComment {
+        char *Value;
+        INIComment *Next;
+    };
+
+    struct INIEntry : public Node<INIEntry *> {
+        INIEntry(char *key, char *value, INIComment *comments, char *comment_string,
+                 int comment_column, int equals_column, int value_column);
+        virtual ~INIEntry();
+
+        // Index key: CRC of the key text.
+        int Index_ID() const { return CRCEngine()(Key, strlen(Key)); }
+
+        char *Key;                  // +0x0C
+        char *Value;                // +0x10
+        INIComment *Comments;       // +0x14
+        char *CommentString;        // +0x18
+        int EqualsColumn;           // +0x1C
+        int ValueColumn;            // +0x20
+        int CommentColumn;          // +0x24
+    };
+
+    struct INISection : public Node<INISection *> {
+        INISection(char *name) : Name(name), Comments(0) {}
+        virtual ~INISection();
+
+        // Index key: CRC of the section name.
+        int Index_ID() const { return CRCEngine()(Name, strlen(Name)); }
+
+        // Entry with this key, or null (also for a null key). The CRC is
+        // held as an int here (one temporary for both lookups), unlike
+        // INIClass::Find_Section's long; both forms are needed for exact code.
+        INIEntry *Find_Entry(char const *entry) const
+        {
+            if (entry != 0) {
+                int crc = CRCEngine()(entry, strlen(entry));
+                if (EntryIndex.Is_Present(crc)) {
+                    return EntryIndex[crc];
+                }
+            }
+            return 0;
+        }
+
+        char *Name;                                 // +0x0C
+        List<INIEntry *> EntryList;                 // +0x10
+        IndexClass<int, INIEntry *> EntryIndex;     // +0x2C
+        INIComment *Comments;                       // +0x40
+    };
+
+    virtual ~INIClass();
+
+    // Load(Straw &) 0x0050BC30 and Save(Pipe &) 0x0050C620 are not recovered
+    // yet; their return types are inferred from the FileClass wrappers.
+    bool Clear(char const *section = 0, char const *entry = 0);
+    int Load(FileClass &file, int merge);
+    int Load(Straw &straw, int merge);
+    int Save(FileClass &file) const;
+    int Save(Pipe &pipe) const;
+
+    INISection *Find_Section(char const *section) const;
+    int Section_Count() const;
+    int Entry_Count(char const *section) const;
+    INIEntry *Find_Entry(char const *section, char const *entry) const;
+    int Entry_Count(Wstring const &section) const;
+    char const *Get_Entry(char const *section, int index) const;
+    Wstring Get_Entry(Wstring const &section, int index) const;
+
+    bool Put_Int(char const *section, char const *entry, int number, int format = 0);
+    bool Put_Int(Wstring const &section, Wstring const &entry, int number, int format = 0);
+    int Get_Int(char const *section, char const *entry, int defvalue = 0) const;
+    int Get_Int(Wstring const &section, Wstring const &entry, int defvalue = 0) const;
+
+    bool Put_String(char const *section, char const *entry, char const *string);
+
+private:
+    List<INISection *> SectionList;             // +0x04
+    IndexClass<int, INISection *> SectionIndex; // +0x20
+    INIComment *LineComments;                   // +0x34
+};
+
+#endif
