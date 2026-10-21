@@ -24,11 +24,11 @@ Trial evidence for the new loop (scratch only, nothing accepted):
   frozen bound): same calls and constants, differences in register choice and
   store scheduling. A normal iteration target.
 
-Build speed: `build.py` now compiles all 50 groups in one CrossOver session;
-a full fresh build takes ~45s instead of ~310s and still matches every target
-byte (`build/single-session-fresh/`). Plain Wine 11.18 is now the default host
-(see build doc): full build 35s, `diff_candidate.py` ~2s per run, output
-identical to CrossOver.
+Build speed: `build.py` compiles every group (about 1,700, one per
+population/option set or separate template unit) in four concurrent Wine
+sessions in one prefix (`parallel_sessions` in the config, default 4); a full
+fresh build takes about 3.7 minutes. Plain Wine 11.18 is the host (see build
+doc); `diff_candidate.py` takes about 2s per run.
 
 ## Next work, in order
 
