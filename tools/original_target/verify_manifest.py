@@ -23,6 +23,21 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def longest_prefix_binding(references, name):
+    """The address a symbol-prefix binding gives `name`, or None.
+
+    A plan may bind a whole overload family by prefix (`?Remove@ListClass@@`);
+    the longest matching prefix wins, and two equally long prefixes that bind
+    different addresses are ambiguous, so nothing binds.
+    """
+    matches = [(len(n), v) for n, v in references.items() if n.startswith('?') and name.startswith(n)]
+    if not matches:
+        return None
+    longest = max(length for length, _ in matches)
+    values = {v for length, v in matches if length == longest}
+    return values.pop() if len(values) == 1 else None
+
+
 def switch_data_start(decoder, body, va):
     """Offset where trailing switch data begins in an original body, or None.
 
@@ -174,7 +189,7 @@ class Audit:
             references.update(candidate.get('references', {}))
         address = references.get(names[0])
         if address is None:
-            address = next((v for n, v in references.items() if n.startswith('?') and names[0].startswith(n)), None)
+            address = longest_prefix_binding(references, names[0])
         if address is None:
             return False
         data = bytearray(section['data'])

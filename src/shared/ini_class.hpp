@@ -505,6 +505,10 @@ public:
     INIVector3 Get_Vector(Wstring const &section, Wstring const &entry, INIVector3 const &defvalue) const;
     int Get_String(char const *section, char const *entry, char const *defvalue, char *buffer, int size) const;
     int Get_String(Wstring const &section, Wstring const &entry, Wstring const &defvalue, Wstring &result) const;
+    // A binary block stored uuencoded across the entries of a section;
+    // returns the decoded length (0x0050D0F0 / 0x0050CFC0).
+    int Get_UUBlock(char const *section, void *block, int length) const;
+    bool Put_UUBlock(char const *section, void const *block, int length);
 
     // Line helpers used by Load (explicit fastcall, like the rest of the
     // game's non-member code).

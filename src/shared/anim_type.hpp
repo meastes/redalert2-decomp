@@ -37,11 +37,11 @@
 #ifndef RA2_SHARED_ANIM_TYPE_HPP
 #define RA2_SHARED_ANIM_TYPE_HPP
 
+#include "shared/warhead_type.hpp"
 #include "shared/object_type.hpp"
 #include "shared/type_list.hpp"
 
 class AnimTypeClass;
-class WarheadTypeClass;
 class OverlayTypeClass;
 
 // A theater's names (0x68 bytes; the table at 0x0079AB68; field names are
@@ -82,10 +82,6 @@ public:
     static int __fastcall From_Name(char const *name);              // 0x00714940 (-1 if none)
 };
 
-class WarheadTypeClass {
-public:
-    static WarheadTypeClass *__fastcall Find_Or_Make(char const *name);   // 0x00720F30
-};
 
 class OverlayTypeClass {
 public:
@@ -114,8 +110,8 @@ public:
     virtual int unknown_slot16() const { return ArrayIndex; }           // 0x00426780 (inline)
     virtual void unknown_slot24(int theater);                           // 0x004253C0 (theater change)
     virtual bool Read_INI(CCINIClass &ini);                             // 0x00425690 slot 25
-    virtual bool unknown_slot32(CellStruct const *cell, HouseClass *house) { return false; }   // 0x004267A0 (inline)
-    virtual ObjectClass *unknown_slot35(HouseClass *house) { return 0; }   // 0x004267B0 (inline)
+    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const { return false; }   // 0x004267A0 (inline)
+    virtual ObjectClass *unknown_slot35(HouseClass *house) const { return 0; }   // 0x004267B0 (inline)
     virtual void *unknown_slot39() const;                               // 0x00426550 (demand-loads the image)
     virtual void unknown_slot40(int theater);                           // 0x00425490 (loads the image)
 

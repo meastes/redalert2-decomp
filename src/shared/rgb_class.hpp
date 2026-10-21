@@ -8,9 +8,13 @@
 #ifndef SHARED_RGB_CLASS_HPP
 #define SHARED_RGB_CLASS_HPP
 
+class NoInitClass;
+
 class RGBClass {
 public:
     RGBClass() : Red(0), Green(0), Blue(0) {}
+    RGBClass(NoInitClass const &noinit) {}      // load path (ParticleClass::Load)
+    RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
 
     bool operator==(RGBClass const &that) const
     {

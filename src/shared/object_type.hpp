@@ -92,21 +92,25 @@ public:
     virtual HRESULT __stdcall GetSizeMax(ULARGE_INTEGER *size);         // 0x005D7E80
     virtual bool Read_INI(CCINIClass &ini);                             // 0x005D7810 slot 25
 
-    // Slots 27, 28 and 39 are inline in the original header (copies kept
-    // from AITrigger.cpp / AnimType.cpp: 0x0041C2E0, 0x00426760, 0x0041C300).
-    virtual CoordStruct unknown_slot27(CoordStruct const &coord) const;  // slot 27
+    // Slots 27, 28 and 39 are inline in the original header. The kept
+    // copies of 27 and 39 come from AircraftType.cpp (0x0041C2E0,
+    // 0x0041C300, the first type unit in link order); 28 from AnimType.cpp
+    // (0x00426760).
+    virtual CoordStruct unknown_slot27(CoordStruct const &coord) const { return coord; }  // slot 27
     virtual int unknown_slot28() const;                                  // slot 28 (-1)
     virtual int unknown_slot29() const;                                  // 0x005D5D00 (0)
     virtual CoordStruct unknown_slot30() const;                          // 0x005D5D10 (10, 10, 10)
     virtual CoordStruct unknown_slot31() const;                          // 0x005D5D30
-    virtual bool unknown_slot32(CellStruct const *cell, HouseClass *house) = 0;   // slot 32 (AnimType: 0x004267A0, ret 8)
+    // Slots 32 and 35 (RA1: Create_And_Place, Create_One_Of; the overrides
+    // take two and one stack arguments).
+    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const = 0;   // slot 32
     virtual int unknown_slot33(int arg1) const;                          // 0x005D5D60 (0)
     virtual int unknown_slot34() const;                                  // 0x005D5D70 (0)
-    virtual ObjectClass *unknown_slot35(HouseClass *house) = 0;          // slot 35 (AnimType: 0x004267B0, ret 4)
+    virtual ObjectClass *unknown_slot35(HouseClass *house) const = 0;   // slot 35
     virtual CellStruct const *unknown_slot36(int arg1) const;            // 0x005D5D90
     virtual bool unknown_slot37(int arg1, int arg2, int arg3, int arg4); // 0x005D5FC0
     virtual int unknown_slot38() const;                                  // 0x005D5D80 (0)
-    virtual void *unknown_slot39() const;                                // slot 39 (unknown_a4)
+    virtual void *unknown_slot39() const { return unknown_a4; }          // slot 39
 
     void unknown_func_5d6730();             // 0x005D6730 (loads the .VXL voxel; hypothesis)
     void unknown_func_5d7630();             // 0x005D7630 (theater image load; hypothesis)

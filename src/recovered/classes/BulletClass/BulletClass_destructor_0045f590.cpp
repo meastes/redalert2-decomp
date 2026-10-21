@@ -5,7 +5,7 @@ BulletClass::~BulletClass()
 {
     Unknown_006ECB90(this, true);
     if (SpawnNextAnim) {
-        unknown_AbstractClass_list_00ac0bf8.Delete(this);
+        unknown_abstracts_ac0bf8.Delete(this);
     }
     if (unknown_flag_a40958) {
         ObjectClass::unknown_slot52();

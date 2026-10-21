@@ -4,5 +4,5 @@
 
 int TechnoClass::Owner() const
 {
-    return House->unknown_30;
+    return House->ArrayIndex;
 }

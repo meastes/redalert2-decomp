@@ -7,7 +7,7 @@
 bool TechnoClass::unknown_slot192(HouseClass *house)
 {
     if (house) {
-        return Map_Cell(Center_Coord())->unknown_47c2e0(house->unknown_30);
+        return Map_Cell(Center_Coord())->unknown_47c2e0(house->ArrayIndex);
     }
     return false;
 }

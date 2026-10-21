@@ -20,14 +20,7 @@
 // @ref ?ID@?$DynamicVectorClass@H@@UAEHABH@Z=0046d350
 // @ref ?ID@?$DynamicVectorClass@H@@UAEHPBH@Z=0046ccb0
 // @ref ?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z=0046d250
-#include "shared/abstract_type.hpp"
-
-// Building types: Find_Index returns the index in BuildingTypes whose ID
-// equals the name ignoring case, or -1 (0x004583D0).
-class BuildingTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);
-};
+#include "shared/ccini_extra.hpp"
 
 TypeList<int> __fastcall Get_Prerequisite_List(CCINIClass &ini, char const *section, char const *entry,
                                                TypeList<int> defvalue)

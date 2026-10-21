@@ -57,10 +57,12 @@ public:
     virtual void Render();                                                      // slot 15 0x004E0B30
     virtual void Draw_It(bool complete = false) {}                              // slot 16 0x0049ED00 (kept elsewhere)
     virtual void Blit_Display();                                                // slot 17 0x004E0C50
-    virtual void unknown_slot18() = 0;                                          // slot 18 (+0x48)
-    virtual void unknown_slot19() = 0;                                          // slot 19 (+0x4C)
-    virtual void unknown_slot20() = 0;                                          // slot 20 (+0x50)
-    virtual void unknown_slot21() = 0;                                          // slot 21 (+0x54)
+    // The mouse shape interface MouseClass implements (TS names; argument
+    // counts from MouseClass 0x0059F060/0x0059F250/0x0059F080/0x0059F090).
+    virtual void Set_Default_Mouse(int mouse, bool wsmall = false) = 0;         // slot 18 (+0x48)
+    virtual bool Override_Mouse_Shape(int mouse, bool wsmall = false) = 0;      // slot 19 (+0x4C)
+    virtual void Revert_Mouse_Shape() = 0;                                      // slot 20 (+0x50)
+    virtual void Mouse_Small(bool wsmall) = 0;                                  // slot 21 (+0x54)
 
     // Copies area (the whole surface when null) of surface to the window's
     // client area, offset by the screen shake and clipped against the sidebar
@@ -81,10 +83,10 @@ public:
 class UnknownScreen8324E0 : public GScreenClass {
 public:
     virtual long __stdcall Is_Visible(CellStruct cell);    // MapClass 0x00547FA0
-    virtual void unknown_slot18();
-    virtual void unknown_slot19();
-    virtual void unknown_slot20();
-    virtual void unknown_slot21();
+    virtual void Set_Default_Mouse(int mouse, bool wsmall = false);
+    virtual bool Override_Mouse_Shape(int mouse, bool wsmall = false);
+    virtual void Revert_Mouse_Shape();
+    virtual void Mouse_Small(bool wsmall);
     void Unknown_0055ACC0();    // 0x0055ACC0 increments a byte at +0x1154
 };
 extern UnknownScreen8324E0 unknown_screen_8324e0;
@@ -98,7 +100,9 @@ public:
 
     char unknown_00[0xC0];
     double unknown_c0;              // +0xC0 zoom factor (Blit_Display divides by it; 1.0 = none)
-    char unknown_c8[0xD7D - 0xC8];
+    char unknown_c8[0xD8 - 0xC8];
+    float unknown_d8;               // +0xD8 ScrollClass slot 26 tests it against 0
+    char unknown_dc[0xD7D - 0xDC];
     bool unknown_d7d;               // +0xD7D set by Flag_To_Redraw
 };
 extern Tactical *unknown_tactical_83996c;
@@ -129,6 +133,25 @@ extern UnknownObjectA3DC70 unknown_object_a3dc70;
 
 // Object behind 0x008399B0: Render calls its slot 3 with false, Blit asks
 // 0x006EBEE0 whether to keep the bottom strip.
+// A help-text region registered with the 0x008399B0 object (28 bytes; the
+// constructor clears everything but the id). Hypothesis: the tooltip
+// manager's entry (PowerClass slot 34 registers id 999 over the power bar).
+struct UnknownToolTip {
+    UnknownToolTip()
+    {
+        Region.X = 0;
+        Region.Y = 0;
+        Region.Width = 0;
+        Region.Height = 0;
+        unknown_18 = false;
+        unknown_14 = 0;
+    }
+    int ID;                         // +0x00
+    Rect Region;                    // +0x04 screen area
+    int unknown_14;                 // +0x14
+    bool unknown_18;                // +0x18
+};
+
 class Unknown8399B0 {
 public:
     virtual void unknown_slot0();
@@ -136,6 +159,8 @@ public:
     virtual void unknown_slot2();
     virtual void unknown_slot3(bool unknown);               // slot 3 (+0x0C)
     bool Unknown_006EBEE0();                                // 0x006EBEE0
+    void Unknown_006EBA10(int id);                          // 0x006EBA10 removes the region with id
+    void Unknown_006EB860(UnknownToolTip const &tip);       // 0x006EB860 adds a region
 };
 extern Unknown8399B0 *unknown_8399b0;
 

@@ -28,11 +28,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-// timeGetTime() / 16 (0x0069A430; an identical copy follows at 0x0069A440).
-class SystemTimerClass {
-public:
-    operator long() const;
-};
+#include "shared/system_timer.hpp"
 
 // Westwood's countdown timer: Started is -1 while stopped.
 template <class T>
