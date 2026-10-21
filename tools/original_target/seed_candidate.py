@@ -24,7 +24,9 @@ MARKER = ('// seed-generated: tools/original_target/regenerate_seeds.py may rewr
 HEADER = re.compile(r'^\s*(?P<ret>[\w\s\*]+?)\s*(?P<conv>__thiscall|__fastcall|__stdcall|__cdecl)?\s*'
                     r'(?P<name>FUN_[0-9a-f]{8}|\w+)\s*\((?P<params>[^)]*)\)\s*$', re.M)
 CALLEE = re.compile(r'\b(FUN_[0-9a-f]{8})\b')
-DATA = re.compile(r'\b(_?(?:DAT|PTR)_[0-9a-f]{8})\b')
+# PTR_ labels may name their target kind (PTR_FUN_, PTR_DAT_, PTR_s_...); the
+# trailing address is always the label's own location.
+DATA = re.compile(r'\b(_?PTR_(?:[A-Za-z]+_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8})\b')
 STRING = re.compile(r'\b([su]_\w*_[0-9a-f]{8})\b')
 LOCAL = re.compile(r'^\s+([\w ]+?\s*\**)\s*(\w+)(\s*\[\w+\])?;\s*$', re.M)
 ASSIGN = re.compile(r'^(\s*)(\w+) = (.+);\s*$', re.M)
@@ -39,6 +41,39 @@ def reindent(body):
         stripped = line.lstrip(' ')
         lines.append(' ' * (2 * (len(line) - len(stripped))) + stripped if stripped else '')
     return '\n'.join(lines)
+
+
+def nonnegative_tests(body):
+    """Rewrite Ghidra's `-1 < E` back to `E >= 0`.
+
+    Ghidra normalizes signed `E >= 0` to `-1 < E`; VC6 compiles the former as
+    `test`/`jl` and the latter as `cmp E, -1`. The operand E extends to the
+    first `)`, `&&`, `||`, `?`, `:`, `;` or `,` at its own nesting depth; Ghidra
+    parenthesizes anything that binds more loosely than `<`, so `E >= 0` keeps
+    the same meaning.
+    """
+    output, cursor = '', 0
+    for match in re.finditer(r'-1 < ', body):
+        if match.start() < cursor or (match.start() and body[match.start() - 1] not in ' (!'):
+            continue
+        at, depth = match.end(), 0
+        while at < len(body):
+            char = body[at]
+            if char in '([':
+                depth += 1
+            elif char in ')]':
+                if depth == 0:
+                    break
+                depth -= 1
+            elif depth == 0 and (char in '?:;,' or body.startswith('&&', at) or body.startswith('||', at)):
+                break
+            at += 1
+        operand = body[match.end():at].rstrip()
+        if not operand:
+            continue
+        output += body[cursor:match.start()] + operand + ' >= 0'
+        cursor = match.end() + len(operand)
+    return output + body[cursor:]
 
 
 def split_params(text):
@@ -166,6 +201,18 @@ def cast_assignments(body, params):
     return ASSIGN.sub(repl, body)
 
 
+_IMPORTS = []
+
+
+def imported_calls(body):
+    """Imported API names called in body -> import facts (manifests/imports.json)."""
+    if not _IMPORTS:
+        path = Path(__file__).resolve().parents[2] / 'manifests/imports.json'
+        _IMPORTS.append({i['name']: i for i in json.loads(path.read_text())['imports']} if path.exists() else {})
+    names = set(re.findall(r'\b([A-Za-z_]\w*)\s*\(', body))
+    return {n: _IMPORTS[0][n] for n in names if n in _IMPORTS[0]}
+
+
 KEYWORDS = {'if', 'while', 'for', 'switch', 'return', 'sizeof', 'do'}
 
 
@@ -238,7 +285,7 @@ def seed(entry, inventory, accepted):
     ret, conv, name, params, (start, end) = parse_header(text)
     conv, params = fit_convention(conv, params, stack_cleanup(inventory.function(entry)[1]),
                                   conv == '__thiscall')
-    body = reindent(text[end:].strip())
+    body = nonnegative_tests(reindent(text[end:].strip()))
     body = PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (PARTIAL_TYPES.get(m.group(3), 'uint'),
                                                                m.group(1), m.group(2)), body)
     declarations, notes = [], []
@@ -258,10 +305,19 @@ def seed(entry, inventory, accepted):
             c_conv = '__cdecl'
         body, lines = declare_callee(body, callee, (c_ret, c_conv, c_params))
         declarations.extend(lines)
+    for api, fact in sorted(imported_calls(body).items()):
+        arity = len(next(call_sites(body, api))[2]) if fact.get('convention') == '__stdcall' else None
+        if arity is None:
+            continue
+        body, lines = declare_callee(body, api, ('undefined4', '__stdcall', ['int'] * arity))
+        for line in lines:
+            declarations.append(line.replace('extern ', 'extern "C" __declspec(dllimport) ', 1) +
+                                '  // @ref __imp__%s@%d=%s' % (api, 4 * arity, fact['iat']))
     for library, address in sorted(named_calls(body, inventory).items()):
         declarations.append('extern "C" undefined4 __cdecl %s(...);  // @ref _%s=%08x' % (library, library, address))
     for symbol in sorted(set(DATA.findall(body))):
-        declarations.append('extern "C" %s %s;' % ('void*' if 'PTR_' in symbol else 'undefined4', symbol))
+        kind = 'void*' if 'PTR_' in symbol else 'char' if symbol.startswith('LAB_') else 'undefined4'
+        declarations.append('extern "C" %s %s%s;' % (kind, symbol, '[]' if kind == 'char' else ''))
     for symbol in sorted(set(STRING.findall(body))):
         declarations.append('extern "C" %s %s[];' % ('wchar16' if symbol.startswith('u_') else 'char', symbol))
     body = cast_assignments(body, params)
