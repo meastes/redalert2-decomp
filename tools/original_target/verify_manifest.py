@@ -253,33 +253,38 @@ class Audit:
             if original is None or not original.Characteristics & 0x80000000 or original.Characteristics & 0x20:
                 return False
             start = address - self.base
-            if not (original.VirtualAddress + original.SizeOfRawData <= start and
-                    start + size <= original.VirtualAddress + original.Misc_VirtualSize):
+            if start + size > original.VirtualAddress + original.Misc_VirtualSize:
+                return False
+            # Beyond the raw data the loader zero-fills; inside it the original
+            # bytes themselves must be zero.
+            raw_end = original.VirtualAddress + original.SizeOfRawData
+            if start < raw_end and self.original(address, min(size, raw_end - start)) != bytes(min(size, raw_end - start)):
                 return False
         return True
 
     def initializer_entry(self, coff, section, candidates):
-        """A `.CRT$XC*` entry registering a dynamic initializer of the unit.
+        """A `.CRT$XC*` section registering dynamic initializers of the unit.
 
         Accepted when each 4-byte entry is a relocation to an initializer this
-        population compiles and the original's initialized data holds that
-        initializer's address exactly once (its registration slot).
+        population compiles and the original's initialized data holds the
+        whole table (the entries' addresses, in order) exactly once: the
+        linker concatenates each object's registrations contiguously.
         """
         if not section['size'] or section['size'] % 4 or len(section['relocs']) != section['size'] // 4:
             return False
+        table = bytearray(section['size'])
         for offset, symbol_index, kind in section['relocs']:
             name = coff.symbols[symbol_index]['name']
-            entries = [c['entry'] for c in candidates.values() if name.startswith(c['symbol_prefix'])]
-            if kind != 6 or len(entries) != 1:
+            entries = [c['entry'] for c in candidates.values() if name == c['symbol_prefix']] or \
+                [c['entry'] for c in candidates.values() if name.startswith(c['symbol_prefix'])]
+            if kind != 6 or len(entries) != 1 or offset % 4:
                 return False
-            needle = struct.pack('<I', entries[0]); found = 0
-            for original in self.pe.sections:
-                if original.Characteristics & 0x20:
-                    continue
-                found += original.get_data().count(needle)
-            if found != 1:
-                return False
-        return True
+            struct.pack_into('<I', table, offset, entries[0])
+        found = 0
+        for original in self.pe.sections:
+            if not original.Characteristics & 0x20:
+                found += original.get_data().count(bytes(table))
+        return found == 1
 
     def kept_elsewhere(self, coff, index, section, candidates):
         """Compiler-generated special functions whose kept copy is elsewhere.
