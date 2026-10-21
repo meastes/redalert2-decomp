@@ -109,6 +109,13 @@ def main():
         if obj is None or not clean_object(obj, entry):
             skipped[row['entry']] = 'object emits data/extra code'; continue
         directory, bound = inventory.function(entry)
+        # Use the frozen pass whose bound is the one the sweep scored.
+        for candidate_pass in inventory.passes:
+            other = inventory.rows(candidate_pass).get(entry)
+            if other and other['contiguous'] and len(other['ranges']) == 1 and \
+                    int(other['ranges'][0]['start'], 16) == entry and other['ranges'][0]['length'] == row['length']:
+                directory, bound = candidate_pass, other
+                break
         if not bound['name'].startswith('FUN_'):
             # Ghidra-named entries (operator_new, CRT helpers) belong to the
             # library ledger, not automated game-source promotion.
@@ -121,13 +128,57 @@ def main():
         aligned = directory.with_name(directory.name + '-aligned')
         by_pass.setdefault(aligned if aligned.exists() else directory, []).append(
             (entry, bound, Path(row['source']).read_text() if row.get('source') else None))
+    # A bogus inventory row inside the alignment padding leaves a partial gap
+    # row at the body end; those entries go through a composite pass whose
+    # gap rows hold the whole original NOP run (accept_sources.composite_pass).
+    from accept_sources import composite_pass
+    partial = []
+    for directory in list(by_pass):
+        gaps = {int(g['start'], 16): g for g in map(json.loads,
+                (directory / 'unassigned-executable.jsonl').read_text().splitlines())}
+        keep = []
+        for entry, bound, override in by_pass[directory]:
+            end = int(bound['ranges'][0]['end_inclusive'], 16) + 1
+            run = 0
+            while run < 15 and audit.original(end + run, 1) == b'\x90':
+                run += 1
+            gap = gaps.get(end)
+            if run and (end + run) % 16 == 0 and (gap is None or gap['length'] < run):
+                partial.append((entry, override))
+            else:
+                keep.append((entry, bound, override))
+        by_pass[directory] = keep
+    if partial:
+        plan = dict(name='sweep-' + output.name, sources=[dict(entry='%08x' % e) for e, _ in partial])
+        target = composite_pass(plan, inventory, {}, catalog, audit)
+        if target is not None:
+            rows = Inventory([target]).rows(target)
+            by_pass[target] = [(e, rows[e], o) for e, o in partial if e in rows]
+    by_pass = {d: e for d, e in by_pass.items() if e}
     output.mkdir(parents=True)
     catalog_refs = diff.canonical_references(catalog)
     summary = dict(skipped=skipped, populations=[])
     compiled = []
     next_population = max(int(p['id'].split('-')[1]) for p in catalog['populations']) + 1
+    # One population compiles as one unit; seeds declaring the same C-linkage
+    # global with different types (char vs undefined4) would share one
+    # declaration there, so such seeds go to separate populations.
+    units = []
     for directory, entries in sorted(by_pass.items()):
-        label = directory.name
+        buckets = []
+        for entry, bound, override in entries:
+            text = override or seed(entry, inventory, accepted)
+            declared = dict((name, kind.strip()) for kind, name in
+                            re.findall(r'^extern "C" ([^\n;(]*?)\b(_?\w+)(?:\[\])?;', text, re.M))
+            for bucket in buckets:
+                if all(bucket['types'].get(n, k) == k for n, k in declared.items()):
+                    break
+            else:
+                bucket = dict(types={}, entries=[]); buckets.append(bucket)
+            bucket['types'].update(declared); bucket['entries'].append((entry, bound, text))
+        for index, bucket in enumerate(buckets):
+            units.append((directory, directory.name + ('-%d' % index if index else ''), bucket['entries']))
+    for directory, label, entries in units:
         inventory_path = directory / 'functions.jsonl'; gaps_path = directory / 'unassigned-executable.jsonl'
         gaps = {int(g['start'], 16): g for g in map(json.loads, gaps_path.read_text().splitlines())}
         sources = output / label / 'src'; sources.mkdir(parents=True)
@@ -135,7 +186,7 @@ def main():
         for entry, bound, override in entries:
             # A permute_seeds.py result carries its adjusted source; otherwise
             # regenerate the plain seed.
-            text = override or seed(entry, inventory, accepted)
+            text = override
             path = sources / ('%08x.cpp' % entry); path.write_text(text)
             body = audit.original(entry, int(bound['ranges'][0]['end_inclusive'], 16) + 1 - entry)
             pad_hex, provenance = gap_padding(audit.original, gaps, entry + len(body))
