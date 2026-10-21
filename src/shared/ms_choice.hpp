@@ -19,6 +19,8 @@
 #include "shared/shape_file.hpp"
 #include "shared/wstring.hpp"
 #include "shared/wide_string.hpp"
+#include "shared/string_table.hpp"
+#include "shared/ini_class.hpp"
 
 // One text line of a stage: "x,y,unknown,text" (0x10 bytes).
 class MSTextEntry {
@@ -55,33 +57,38 @@ public:
     int Volume;                 // +0x0C 0..255 (255 unless given)
 };
 
-// A clickable choice on a stage (first members only).
+// A clickable choice on a stage: the [stage] key 0..255 and the value
+// (0x0C bytes from operator new in the MapStage loader).
 class MapSelection {
 public:
+    MapSelection(Wstring const &name, char key) : Name(name), Key(key) {}
+
     Wstring Name;               // +0x00
     char Key;                   // +0x04
+    int unknown_08;             // +0x08 not set by the loader
 };
 
 // One stage of the map selection (0x6C bytes from operator new).
 class MapStage {
 public:
-    MapStage(Wstring const &section, Wstring const &unknown2);  // 0x005B0A20 (loads the stage)
+    MapStage(INIClass &ini, Wstring const &section);    // 0x005B0A20 (loads the stage)
     ~MapStage();                                        // 0x005B11B0
 
     MapSelection *Find_Selection(char const *name) const;   // 0x005B12D0 case-insensitive
     Wstring Selection_Name(char key) const;            // 0x005B1380
 
-    Wstring Name;               // +0x00
-    Wstring unknown_04;         // +0x04
-    Wstring unknown_08;         // +0x08
-    Wstring unknown_0C;         // +0x0C
-    WideString unknown_10;      // +0x10
-    int unknown_14;             // +0x14
-    Wstring unknown_18[2];      // +0x18
-    Wstring unknown_20;         // +0x20
-    DynamicVectorClass<Point2D> Points;             // +0x24
-    DynamicVectorClass<MSTextEntry *> Texts;        // +0x3C
-    DynamicVectorClass<MapSelection *> Selections;  // +0x54
+    // Member names other than Name follow the MAPSEL.INI keys the loader reads.
+    Wstring Name;               // +0x00 section name
+    Wstring Scenario;           // +0x04 "Scenario"
+    Wstring MapVQ;              // +0x08 "MapVQ"
+    Wstring VoiceOver;          // +0x0C "VoiceOver"
+    WideString Description;     // +0x10 "Description" (string-table label)
+    int OverlayCount;           // +0x14 "Overlays" entries read (0..2)
+    Wstring Overlays[2];        // +0x18 "Overlays"
+    Wstring ClickMap;           // +0x20 "ClickMap"
+    DynamicVectorClass<Point2D> Targets;            // +0x24 "Targets" count,x,y,...
+    DynamicVectorClass<MSTextEntry *> Texts;        // +0x3C "Text1".."Text7"
+    DynamicVectorClass<MapSelection *> Selections;  // +0x54 keys "0".."255"
 };
 
 // The map selection screen (0x5C bytes).
@@ -93,7 +100,7 @@ public:
     bool Load(Wstring const &section);                  // 0x005B0030 (MAPSEL.INI)
     void Clear();                                       // 0x005B0730
     MapStage *Find_Stage(Wstring const &name) const;    // 0x005B07F0 by Name
-    MapStage *Find_Stage_04(Wstring const &name) const; // 0x005B08A0 by unknown_04
+    MapStage *Find_Stage_04(Wstring const &name) const; // 0x005B08A0 by Scenario
     MapStage *Get_Stage(unsigned short index) const;    // 0x005B0950
     int Stage_Index(MapStage *stage);                   // 0x005B0970
     MSSfxEntry *Find_Sound(Wstring const &name) const;  // 0x005B0980
@@ -106,5 +113,13 @@ public:
 };
 
 int unknown_check_406f30();                     // 0x00406F30 sound available
+void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+// Decimal text of a number (0x0076F580, sprintf "%d"; result through ECX).
+Wstring __fastcall Int_To_Wstring(int value);
+// Wstring.cpp helpers used by the MapStage loader (both return through ECX):
+// "text" + string (0x0076F6B0) and the 16-bit copy of a string (0x007711C0;
+// name is a hypothesis).
+Wstring __fastcall operator+(char const *left, Wstring const &right);
+WideString __fastcall Wstring_To_Wide(Wstring const &string);
 
 #endif

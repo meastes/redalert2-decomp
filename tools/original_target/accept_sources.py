@@ -216,10 +216,10 @@ def bind(text, known):
         if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z'):
             refs[name] = address                # operator new/delete: unambiguous
             continue
-        if name.startswith(('??_7', '??_E', '??_G')):
+        if name.startswith('??_'):
             word = name[4:].split('@')[0]       # vtable/destructor of a class the source mentions
-        elif name.startswith(('??0', '??1')):
-            word = name[3:].split('@')[0]       # constructor/destructor of a mentioned class
+        elif name.startswith('??'):
+            word = name[3:].split('@')[0]       # constructor, destructor or operator of a mentioned class
         else:
             word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
         if not word:

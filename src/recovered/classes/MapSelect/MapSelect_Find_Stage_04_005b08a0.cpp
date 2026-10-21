@@ -1,5 +1,5 @@
 // MapStage *MapSelect::Find_Stage_04(Wstring const &name) const (0x005B08A0)
-// As Find_Stage, matching the stage's second name (unknown_04).
+// As Find_Stage, matching the stage's scenario name (Scenario).
 #include "shared/ms_choice.hpp"
 // @ref ?To_Lower@Wstring@@QAEXXZ=0076ee20
 
@@ -9,7 +9,7 @@ MapStage *MapSelect::Find_Stage_04(Wstring const &name) const
         for (int index = 0; index < Stages.Count(); index++) {
             Wstring wanted(name);
             wanted.To_Lower();
-            Wstring stage(Stages[index]->unknown_04);
+            Wstring stage(Stages[index]->Scenario);
             stage.To_Lower();
             if (wanted == stage) {
                 return Stages[index];
