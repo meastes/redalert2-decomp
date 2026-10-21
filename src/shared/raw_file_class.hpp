@@ -87,10 +87,15 @@ public:
 
     int Rights;                 // +0x04 rights the file was last opened with
 
+    // Restricts the file to the window [start, start + length) of the disk
+    // file (relative to any current window); start 0 removes the window.
+    void Bias(int start, int length = -1);
+
 protected:
     // Positions the Win32 file pointer without applying the bias window.
-    // Inlined into Seek and Write in the original; no separate copy exists.
-    inline long Raw_Seek(long position, int origin = FILE_SEEK_CURRENT);
+    // Defined with the class (0x006393D0); VC6 also inlines it into Seek
+    // and Write.
+    long Raw_Seek(long position, int origin = FILE_SEEK_CURRENT);
 
 public:
 protected:
@@ -102,31 +107,6 @@ protected:
     unsigned short Time;        // +0x1A DOS time
     bool Allocated;             // +0x1C Filename was duplicated and must be freed
 };
-
-long RawFileClass::Raw_Seek(long position, int origin)
-{
-    if (!Is_Open()) {
-        Error(FILE_ERROR_NOT_OPEN, false, Filename);
-        return 0;
-    }
-    switch (origin) {
-    case FILE_SEEK_START:
-        origin = FILE_BEGIN;
-        break;
-    case FILE_SEEK_CURRENT:
-        origin = FILE_CURRENT;
-        break;
-    case FILE_SEEK_END:
-        origin = FILE_END;
-        break;
-    }
-    position = SetFilePointer(Handle, position, 0, origin);
-    if (position == -1) {
-        Error(GetLastError(), false, Filename);
-        return 0;
-    }
-    return position;
-}
 
 // Set by callers that prefer a short read to an error report: when ReadFile
 // fails while it is set, Read stops instead of calling Error(). Read clears it
