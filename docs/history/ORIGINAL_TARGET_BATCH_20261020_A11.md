@@ -31,10 +31,10 @@ Final fresh combined-build evidence is recorded below.
 
 ## Concrete source improvements
 
-Before, [006580c0.cpp](../src/recovered/persistence/SavePersistableCollection_006580c0.cpp) repeated per-address Object/
+Before, [006580c0.cpp](../../src/recovered/persistence/SavePersistableCollection_006580c0.cpp) repeated per-address Object/
 Collection structs and callback typedefs, with anonymous literal/import symbols
 and compact statements. Now it includes
-[com_collection.hpp](../src/shared/com_collection.hpp), describes serialization,
+[com_collection.hpp](../../src/shared/com_collection.hpp), describes serialization,
 uses `stream`, `persist_stream` and the PE-bound `ra2_ole_save_to_stream`, and
 explains escaping locals, live reloads and failure paths. Original addresses and
 uncertain class/prototype details remain visible.
@@ -51,7 +51,7 @@ The source preserves both quirks, the escaping count local, the live item backin
 reload and the queried pointer reload after the import. It adds no cleanup or
 const/restrict assumptions.
 
-New [0046d1f0.cpp](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp) demonstrates the new family minimum:
+New [0046d1f0.cpp](../../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp) demonstrates the new family minimum:
 multiline code, address/purpose/unknown notes, meaningful `requested_capacity` and
 `supplied_storage` names, explicit wrapping and ownership quirks, and unresolved
 fields named by offsets. It is not represented as an identified original class.

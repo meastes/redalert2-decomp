@@ -1,6 +1,6 @@
 # Original-target batch A8 — initialization and virtual-call loops
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This follows [A7](ORIGINAL_TARGET_BATCH_20261020_A7.md). The sustained base
 original-target goal remains active and incomplete. The components and complete composition have passed independent source and

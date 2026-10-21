@@ -1,6 +1,6 @@
 # Original-target batch A3 — container search and equality loops
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This batch follows [A2](ORIGINAL_TARGET_BATCH_20261020_A2.md). The sustained
 base original-target recovery goal remains active and incomplete.
@@ -136,4 +136,4 @@ and frozen inputs in `goal-coverage-a3/`; no shared declaration rewrite follows.
 Next work continues in a separate resize/copy-loop batch and remaining module/
 option/classification hypotheses. Failed full extents stay scaffolded. Most
 program code and substantial classification work remain; this batch is not the
-full-phase completion boundary in [process](ORIGINAL_TARGET_PROCESS.md).
+full-phase completion boundary in [process](../ORIGINAL_TARGET_PROCESS.md).

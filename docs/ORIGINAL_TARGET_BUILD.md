@@ -4,8 +4,8 @@ The source of truth is tracked `src/recovered/`, selected by
 `manifests/original_target.json`. The active build executes tracked Python under
 `tools/original_target/`. Frozen old private source, manifests and receipts stay
 unchanged as provenance; they are not the source implementation consumed by this
-build. [Prior setup/evidence](ORIGINAL_TARGET_BUILD_HISTORY_20261020.md) and
-[A10](ORIGINAL_TARGET_BATCH_20261020_A10.md) retain the historical commands.
+build. [Prior setup/evidence](history/ORIGINAL_TARGET_BUILD_HISTORY_20261020.md) and
+[A10](history/ORIGINAL_TARGET_BATCH_20261020_A10.md) retain the historical commands.
 
 ## Local inputs
 
@@ -54,7 +54,11 @@ The accepted-only compiler groups preserve historical population, recorded optio
 and relative source order: 39 groups for A10 and40 for A11, one recorded option per source.
 Base flags are `/nologo /c /TP /Zp4 /GX- /GR- /W3`; accepted options are in the
 catalog. No misses or four-option candidate searches run during reproduction.
-Compiler/linker sessions share the configured lock and sanitized environment;
+All compile groups run in one CrossOver session (each group keeps its own source,
+object, `compile.log` and `returncode.txt`); session startup, about 5.5s, had
+dominated the former one-session-per-group build (310s → 45s on the SSD, with
+identical code/data sections and named relocations). Compiler/linker sessions
+share the configured lock and sanitized environment;
 CrossOver requires local IPC access outside a restricted shell sandbox.
 
 The canonical adapter checks source completeness/hashes and private original
@@ -75,7 +79,7 @@ TMP/TEMP assignments use quoted CMD syntax; A11 validated that repair with
 the shared-header build changes.
 No original game launch, full decompilation, native-port or playability claim.
 
-[Migration evidence](ORIGINAL_TARGET_MIGRATION_20261020.md) records the fresh
+[Migration evidence](history/ORIGINAL_TARGET_MIGRATION_20261020.md) records the fresh
 tracked-source reproduction. Native build entrypoints are preserved separately
 under `historical/native-reconstruction/`; old root native caches are stale after
 the move and were not tested during this migration.
@@ -126,7 +130,7 @@ example on every checkpoint. The final source-organization outcome is defined in
 
 ## Existing-family catch-up reproduction
 
-The [bounded accepted-source catch-up](ACCEPTED_SOURCE_CATCHUP_20261020.md) changes
+The [bounded accepted-source catch-up](history/ACCEPTED_SOURCE_CATCHUP_20261020.md) changes
 names/layout views without changing original coverage or compiler settings.
 `generate_word_views.py` renders the fixed A3/A4 membership through four templates;
 `generate_com_collection.py` now emits descriptive persistence operation names.
@@ -157,7 +161,7 @@ supplements the actual source tree. Safe nested paths retain containment,
 normalization, duplicate/hash/completeness and include-closure checks. The shared
 stdlib path resolver is also pinned among build dependencies.
 
-The [bounded filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) moves exactly
+The [bounded filename correction](history/ACCEPTED_SOURCE_PATHS_20261020.md) moves exactly
 823 existing sources without changing bytes, compiler populations/options/order
 or bindings. All three family generators render new candidates at catalog paths,
 preserving manual canonical edits. Frozen historical manifests/receipts remain
@@ -177,7 +181,7 @@ Historical proof directories are not overwritten.
 
 ## A12 source and ledger reproduction
 
-[A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) adds19regions in populations29/30 and
+[A12](history/ORIGINAL_TARGET_BATCH_20261020_A12.md) adds19regions in populations29/30 and
 changes seven existing initializer declarations to shared storage interfaces.
 The configured paired inventories remain hash-pinned. The current fresh complete
 build compiles6,799sources/42groups in288.830s and matches all target bytes:
@@ -214,7 +218,7 @@ original bytes. Multi-header plans copy/recheck every pinned declaration, preser
 manual canonical source and use catalog paths. Actual A13 commands/results are
 recorded in private `owner-a13-integration/render-commands.json` and
 `regeneration-review.json`; the renderer and all essential authored logic are tracked.
-[The batch note](ORIGINAL_TARGET_BATCH_20261020_A13.md) records bounds, failures,
+[The batch note](history/ORIGINAL_TARGET_BATCH_20261020_A13.md) records bounds, failures,
 reviewed actual COFF and packaging/ledger limitations. No candidate search matrix
 is run during ordinary `./build.command` reproduction.
 
@@ -270,6 +274,36 @@ three header dependencies. No new generator or compiler-output policy is needed.
 `./run.command` verifies the6,834-source catalog and legitimate input hashes.
 Fresh combined build output is `build/recovery-a15-fresh/`; its final receipt,
 packaged-byte verification and independent artifact review pass and are recorded in
-[the batch note](ORIGINAL_TARGET_BATCH_20261020_A15.md). Failed
+[the batch note](history/ORIGINAL_TARGET_BATCH_20261020_A15.md). Failed
 name-list/filter/projection/INI parser recipes and unsupported original gaps remain
 private evidence; ordinary reproduction compiles accepted sources only.
+
+## Iteration tools
+
+All write only to ignored `build/` directories and never touch the canonical
+catalog. Run them with the research Python (`$RA2_PYTHON`, which needs capstone
+and pefile) from the repository root.
+
+```sh
+# Ghidra export -> compilable scratch candidate in build/candidates/<entry>/
+$RA2_PYTHON -B tools/original_target/seed_candidate.py 6b1710
+# Compile under each recorded option set and print a scored, aligned diff
+$RA2_PYTHON -B tools/original_target/diff_candidate.py build/candidates/006b1710/candidate.cpp --entry 6b1710 --watch
+# Seed/compile/score many unrecovered functions (resumable) -> build/sweep/queue.md
+$RA2_PYTHON -B tools/original_target/sweep_seeds.py --limit 1000
+# Rank vtable classes by remaining bytes -> build/classes/classes.md
+$RA2_PYTHON -B tools/original_target/class_inventory.py
+# Regenerate the numeric block in docs/STATUS.md
+$RA2_PYTHON -B tools/original_target/status.py --write
+```
+
+`diff_candidate.py` binds relocations from in-source `// @ref NAME=ADDRESS`
+comments, accepted manifest symbols/references, address-named symbols
+(`FUN_00401000`, `DAT_00830b50`, `_data_402190_4022c0`, Ghidra string labels),
+`--ref NAME=ADDRESS` and `--refs-json` (a candidate population, which also
+supplies frozen body lengths). `--include DIR` adds a private header tree.
+Trailing alignment NOPs are reported separately; scores compare bodies.
+Seeds and sweep matches are scratch: promotion still uses
+`compile_candidates.py` and its strict audit. Each CrossOver session costs
+roughly 7–10 seconds of startup, so the sweep batches about 150 compiles per
+session.

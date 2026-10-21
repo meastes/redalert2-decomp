@@ -42,7 +42,7 @@ def run(command, directory, name, env=None, timeout=180):
     return receipt
 
 
-def wine_command(config, directory, lines, name):
+def wine_command(config, directory, lines, name, timeout=180):
     script = directory/(name+'.cmd')
     temporary = directory/'tmp'; temporary.mkdir(exist_ok=True)
     text = ['@echo off', 'set CL=', 'set _CL_=', 'set LINK=', 'set INCLUDE=', 'set LIB=',
@@ -60,7 +60,7 @@ def wine_command(config, directory, lines, name):
     with Path(config['lock']).open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         waited = time.monotonic()-before
-        receipt = run(command, directory, name, env)
+        receipt = run(command, directory, name, env, timeout)
     receipt['lock_wait_seconds'] = waited
     write_json(directory/(name+'-command.json'), receipt)
     return receipt
@@ -84,20 +84,32 @@ def compile_sources(config, catalog, destination):
     groups = OrderedDict()
     for row in sorted(catalog['regions'], key=lambda r:r['source_order']):
         groups.setdefault((row['population'],tuple(row['options'])), []).append(row)
-    outputs, receipts = [], []
+    # One CrossOver session runs every group: session startup (~5.5s) dominated
+    # the former one-session-per-group build. Each group keeps its own source,
+    # object, compiler log and exit code; a failure in any group fails the build.
+    compiler = win(Path(config['compiler_directory'])/'CL.EXE')
+    lines, planned = [], []
     for index, ((population, options), rows) in enumerate(groups.items()):
         directory = destination/('compile-%03d'%index); directory.mkdir()
         source = directory/'accepted.cpp'
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
         obj = directory/'accepted.obj'
         args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
-        line = '"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '+' '.join('"'+a+'"' for a in args)
-        receipt = wine_command(config, directory, [line], 'compile')
-        receipt.update(population=population, options=list(options), source_sha256=sha(source.read_bytes()),
-                       sources=[r['source'] for r in rows], object_sha256=sha(obj.read_bytes()))
-        receipts.append(receipt); outputs.append((rows,obj))
-        print('Compiled group %d/%d (%d tracked sources)'%(index+1,len(groups),len(rows)), flush=True)
-    write_json(destination/'compile-receipt.json',receipts)
+        lines += ['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
+                  '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%']
+        planned.append((population, options, rows, directory, source, obj))
+    session = wine_command(config, destination, lines + ['exit /b 0'], 'compile', timeout=1800)
+    outputs, receipts = [], []
+    for index, (population, options, rows, directory, source, obj) in enumerate(planned):
+        returncode = int((directory/'returncode.txt').read_text().strip())
+        require(returncode == 0 and obj.exists(), 'Compile failed: '+str(directory/'compile.log'))
+        receipts.append(dict(group=index, returncode=returncode, population=population, options=list(options),
+                             source_sha256=sha(source.read_bytes()), sources=[r['source'] for r in rows],
+                             object_sha256=sha(obj.read_bytes())))
+        outputs.append((rows,obj))
+    print('Compiled %d groups (%d tracked sources) in one session, %.1fs'%(
+        len(planned), sum(len(p[2]) for p in planned), session['seconds']), flush=True)
+    write_json(destination/'compile-receipt.json', dict(session=session, groups=receipts))
     return outputs
 
 

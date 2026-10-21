@@ -1,6 +1,6 @@
 # Original-target batch A9 — append and live registry lookup
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This follows [A8](ORIGINAL_TARGET_BATCH_20261020_A8.md). The full base
 original-target recovery goal remains active and incomplete. This checkpoint

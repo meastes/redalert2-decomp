@@ -353,7 +353,7 @@
         "0x0076d770"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A4.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A4.md"
       ],
       "key_data": [
         "base word+0x04; raw gate+0x0c; unsigned32 wrapped SUB and SHR1/2/3/4"
@@ -531,7 +531,7 @@
         "0x0076d610"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A3.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A3.md"
       ],
       "key_data": [
         "items+0x04, signed count+0x08; equal nonpositive counts succeed without reads"
@@ -859,7 +859,7 @@
         "0x0076d840"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A3.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A3.md"
       ],
       "key_data": [
         "151 raw-gated count+0x08 forms,153 ungated count+0x10 forms; items+0x04; const word-reference input"
@@ -917,7 +917,7 @@
         "0x00659140"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A11.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A11.md"
       ],
       "key_data": [
         "items+0x04 and count+0x10; IID7afcd0; OleSaveToStream IAT79a5e8; virtual slots4/0/2"
@@ -996,7 +996,7 @@
         }
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A12.md",
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A12.md",
         "historical/native-reconstruction/docs/TERRAIN_LIFECYCLE_1006.md"
       ],
       "key_data": [
@@ -1026,10 +1026,10 @@
       ],
       "shared_header": "src/shared/message_gadget_layout.hpp",
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A12.md",
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A12.md",
         "historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md",
         "historical/native-reconstruction/docs/SHADOW_COLOR_1006.md",
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A13.md"
       ],
       "key_data": [
         "Gadget dirty byte1c; original force is32-bit; focus global865ff8; observed0x24-byte gadget and0x4c-byte message-node layout",
@@ -1065,7 +1065,7 @@
       ],
       "shared_header": "src/shared/font_message_views.hpp",
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A13.md"
       ],
       "interactions": "FontDrawState color24 and clipping41 are exchanged as raw word/byte; RGB interpolation is actual text child63cf20 and preserves sequential alias-sensitive channel accesses.",
       "unknowns": [
@@ -1090,7 +1090,7 @@
       ],
       "shared_header": "src/shared/link_prefix_layout.hpp",
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A13.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A13.md"
       ],
       "interactions": "Original gadget/node tables share slot0c insertion and slot18 first-query. Actual ordered writes preserve neighboring links, followed by dynamic slot18; gadget link fields name this bounded12byte prefix.",
       "unknowns": [
@@ -1131,7 +1131,7 @@
         "0x00682580"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A14.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A14.md"
       ],
       "key_data": [
         "Observed dispatch pointer00/backing04/signed count08/unknown byte0c/ownership0d; tail0e/0f untouched.",
@@ -1165,7 +1165,7 @@
         "0x004c2040"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A15.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A15.md"
       ],
       "key_data": [
         "Divide signed coordinate pairs by256 and narrow to signed16 words"
@@ -1201,7 +1201,7 @@
         "0x006df7c0"
       ],
       "evidence_notes": [
-        "docs/ORIGINAL_TARGET_BATCH_20261020_A15.md"
+        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A15.md"
       ],
       "key_data": [
         "Initialize empty growable word storage with observed dispatch and growth10"
