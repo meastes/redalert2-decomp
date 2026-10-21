@@ -1372,6 +1372,517 @@
    "mangled_prefix": "_toupper",
    "kind": "reference",
    "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00435580",
+   "name": "??0BlowfishEngine@@QAE@XZ",
+   "mangled_prefix": "??0BlowfishEngine@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00534ee0",
+   "name": "??0LCWPipe@@QAE@W4CompControl@0@H@Z",
+   "mangled_prefix": "??0LCWPipe@@QAE@W4CompControl@0@H@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "005352d0",
+   "name": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "mangled_prefix": "??0LCWStraw@@QAE@W4CompControl@0@H@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053eb40",
+   "name": "??0LZOPipe@@QAE@W4CompControl@0@H@Z",
+   "mangled_prefix": "??0LZOPipe@@QAE@W4CompControl@0@H@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053efb0",
+   "name": "??0LZOStraw@@QAE@W4CompControl@0@H@Z",
+   "mangled_prefix": "??0LZOStraw@@QAE@W4CompControl@0@H@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fa90",
+   "name": "??0PKPipe@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+   "mangled_prefix": "??0PKPipe@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fe30",
+   "name": "??0PKStraw@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+   "mangled_prefix": "??0PKStraw@@QAE@W4CryptControl@0@AAVRandomStraw@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00638950",
+   "name": "??0Random3Class@@QAE@II@Z",
+   "mangled_prefix": "??0Random3Class@@QAE@II@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d2d0",
+   "name": "??0RandomStraw@@QAE@XZ",
+   "mangled_prefix": "??0RandomStraw@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "004355f0",
+   "name": "??1BlowfishEngine@@QAE@XZ",
+   "mangled_prefix": "??1BlowfishEngine@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00534f50",
+   "name": "??1LCWPipe@@UAE@XZ",
+   "mangled_prefix": "??1LCWPipe@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00535340",
+   "name": "??1LCWStraw@@UAE@XZ",
+   "mangled_prefix": "??1LCWStraw@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053eba0",
+   "name": "??1LZOPipe@@UAE@XZ",
+   "mangled_prefix": "??1LZOPipe@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053f010",
+   "name": "??1LZOStraw@@UAE@XZ",
+   "mangled_prefix": "??1LZOStraw@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d320",
+   "name": "??1RandomStraw@@UAE@XZ",
+   "mangled_prefix": "??1RandomStraw@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00638970",
+   "name": "??RRandom3Class@@QAEHXZ",
+   "mangled_prefix": "??RRandom3Class@@QAEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fd70",
+   "name": "??_GBlowPipe@@UAEPAXI@Z",
+   "mangled_prefix": "??_GBlowPipe@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00535280",
+   "name": "??_GLCWPipe@@UAEPAXI@Z",
+   "mangled_prefix": "??_GLCWPipe@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "005354e0",
+   "name": "??_GLCWStraw@@UAEPAXI@Z",
+   "mangled_prefix": "??_GLCWStraw@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053ef60",
+   "name": "??_GLZOPipe@@UAEPAXI@Z",
+   "mangled_prefix": "??_GLZOPipe@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053f220",
+   "name": "??_GLZOStraw@@UAEPAXI@Z",
+   "mangled_prefix": "??_GLZOStraw@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fdd0",
+   "name": "??_GPKPipe@@UAEPAXI@Z",
+   "mangled_prefix": "??_GPKPipe@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00610150",
+   "name": "??_GPKStraw@@UAEPAXI@Z",
+   "mangled_prefix": "??_GPKStraw@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d890",
+   "name": "??_GRandomStraw@@UAEPAXI@Z",
+   "mangled_prefix": "??_GRandomStraw@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435660",
+   "name": "?Decrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+   "mangled_prefix": "?Decrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060f650",
+   "name": "?Decrypt@PKey@@QBEHPBXHPAX@Z",
+   "mangled_prefix": "?Decrypt@PKey@@QBEHPBXHPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435630",
+   "name": "?Encrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+   "mangled_prefix": "?Encrypt@BlowfishEngine@@QAEHPBXHPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060f520",
+   "name": "?Encrypt@PKey@@QBEHPBXHPAX@Z",
+   "mangled_prefix": "?Encrypt@PKey@@QBEHPBXHPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fd10",
+   "name": "?Encrypted_Key_Length@PKPipe@@ABEHXZ",
+   "mangled_prefix": "?Encrypted_Key_Length@PKPipe@@ABEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "006100e0",
+   "name": "?Encrypted_Key_Length@PKStraw@@ABEHXZ",
+   "mangled_prefix": "?Encrypted_Key_Length@PKStraw@@ABEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435690",
+   "name": "?Flush@BlowPipe@@UAEHXZ",
+   "mangled_prefix": "?Flush@BlowPipe@@UAEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "005351c0",
+   "name": "?Flush@LCWPipe@@UAEHXZ",
+   "mangled_prefix": "?Flush@LCWPipe@@UAEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053ee70",
+   "name": "?Flush@LZOPipe@@UAEHXZ",
+   "mangled_prefix": "?Flush@LZOPipe@@UAEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435840",
+   "name": "?Get@BlowStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@BlowStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00535380",
+   "name": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@LCWStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053f050",
+   "name": "?Get@LZOStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@LZOStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060ff10",
+   "name": "?Get@PKStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@PKStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d830",
+   "name": "?Get@RandomStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@RandomStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00610140",
+   "name": "?Get_From@PKStraw@@UAEXAAVStraw@@@Z",
+   "mangled_prefix": "?Get_From@PKStraw@@UAEXAAVStraw@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fea0",
+   "name": "?Get_From@PKStraw@@UAEXPAVStraw@@@Z",
+   "mangled_prefix": "?Get_From@PKStraw@@UAEXPAVStraw@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00674c90",
+   "name": "?Hash@SHAEngine@@QAEXPBXJ@Z",
+   "mangled_prefix": "?Hash@SHAEngine@@QAEXPBXJ@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435800",
+   "name": "?Key@BlowPipe@@QAEXPBXH@Z",
+   "mangled_prefix": "?Key@BlowPipe@@QAEXPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435930",
+   "name": "?Key@BlowStraw@@QAEXPBXH@Z",
+   "mangled_prefix": "?Key@BlowStraw@@QAEXPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fb40",
+   "name": "?Key@PKPipe@@QAEXPBVPKey@@@Z",
+   "mangled_prefix": "?Key@PKPipe@@QAEXPBVPKey@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fef0",
+   "name": "?Key@PKStraw@@QAEXPBVPKey@@@Z",
+   "mangled_prefix": "?Key@PKStraw@@QAEXPBVPKey@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00534d40",
+   "name": "?LCW_Comp@@YIHPBXPAXH@Z",
+   "mangled_prefix": "?LCW_Comp@@YIHPBXPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00534b50",
+   "name": "?LCW_Uncomp@@YIHPBXPAXK@Z",
+   "mangled_prefix": "?LCW_Uncomp@@YIHPBXPAXK@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fd40",
+   "name": "?Plain_Key_Length@PKPipe@@ABEHXZ",
+   "mangled_prefix": "?Plain_Key_Length@PKPipe@@ABEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00610110",
+   "name": "?Plain_Key_Length@PKStraw@@ABEHXZ",
+   "mangled_prefix": "?Plain_Key_Length@PKStraw@@ABEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "004356d0",
+   "name": "?Put@BlowPipe@@UAEHPBXH@Z",
+   "mangled_prefix": "?Put@BlowPipe@@UAEHPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00534f90",
+   "name": "?Put@LCWPipe@@UAEHPBXH@Z",
+   "mangled_prefix": "?Put@LCWPipe@@UAEHPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053ebe0",
+   "name": "?Put@LZOPipe@@UAEHPBXH@Z",
+   "mangled_prefix": "?Put@LZOPipe@@UAEHPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fba0",
+   "name": "?Put@PKPipe@@UAEHPBXH@Z",
+   "mangled_prefix": "?Put@PKPipe@@UAEHPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060fdc0",
+   "name": "?Put_To@PKPipe@@UAEXAAVPipe@@@Z",
+   "mangled_prefix": "?Put_To@PKPipe@@UAEXAAVPipe@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0060faf0",
+   "name": "?Put_To@PKPipe@@UAEXPAVPipe@@@Z",
+   "mangled_prefix": "?Put_To@PKPipe@@UAEXPAVPipe@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d350",
+   "name": "?Reset@RandomStraw@@QAEXXZ",
+   "mangled_prefix": "?Reset@RandomStraw@@QAEXXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00674d10",
+   "name": "?Result@SHAEngine@@QBEHPAX@Z",
+   "mangled_prefix": "?Result@SHAEngine@@QBEHPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d790",
+   "name": "?Scramble_Seed@RandomStraw@@AAEXXZ",
+   "mangled_prefix": "?Scramble_Seed@RandomStraw@@AAEXXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d390",
+   "name": "?Seed_Bit@RandomStraw@@QAEXH@Z",
+   "mangled_prefix": "?Seed_Bit@RandomStraw@@QAEXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d370",
+   "name": "?Seed_Bits_Needed@RandomStraw@@QBEHXZ",
+   "mangled_prefix": "?Seed_Bits_Needed@RandomStraw@@QBEHXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d470",
+   "name": "?Seed_Byte@RandomStraw@@QAEXD@Z",
+   "mangled_prefix": "?Seed_Byte@RandomStraw@@QAEXD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d680",
+   "name": "?Seed_Long@RandomStraw@@QAEXJ@Z",
+   "mangled_prefix": "?Seed_Long@RandomStraw@@QAEXJ@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0063d580",
+   "name": "?Seed_Short@RandomStraw@@QAEXF@Z",
+   "mangled_prefix": "?Seed_Short@RandomStraw@@QAEXF@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00435600",
+   "name": "?Submit_Key@BlowfishEngine@@QAEXPBXH@Z",
+   "mangled_prefix": "?Submit_Key@BlowfishEngine@@QAEXPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "00795940",
+   "name": "?_com_issue_error@@YGXJ@Z",
+   "mangled_prefix": "?_com_issue_error@@YGXJ@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053e490",
+   "name": "?do_compress@@YIHPBEIPAEPAIPAX@Z",
+   "mangled_prefix": "?do_compress@@YIHPBEIPAEPAIPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053e420",
+   "name": "?lzo1x_1_compress@@YIHPBEIPAEPAIPAX@Z",
+   "mangled_prefix": "?lzo1x_1_compress@@YIHPBEIPAEPAIPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0053e970",
+   "name": "?lzo1x_decompress@@YIHPBEIPAEPAIPAX@Z",
+   "mangled_prefix": "?lzo1x_decompress@@YIHPBEIPAEPAIPAX@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "007a1a70",
+   "name": "_CLSID_Blowfish",
+   "mangled_prefix": "_CLSID_Blowfish",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "007cf5b0",
+   "name": "_IID_IBlowfish",
+   "mangled_prefix": "_IID_IBlowfish",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "007ce610",
+   "name": "_IID_IUnknown",
+   "mangled_prefix": "_IID_IUnknown",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0079a5f0",
+   "name": "__imp__CoCreateInstance@20",
+   "mangled_prefix": "__imp__CoCreateInstance@20",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
+  },
+  {
+   "address": "0079a5f4",
+   "name": "__imp__OleRun@4",
+   "mangled_prefix": "__imp__OleRun@4",
+   "kind": "reference",
+   "evidence": "binding used by an exact stream-class unit (compression/encryption worker)"
   }
  ]
 }

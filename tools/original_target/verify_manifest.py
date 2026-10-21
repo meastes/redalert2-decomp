@@ -23,6 +23,44 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def switch_data_start(decoder, body, va):
+    """Offset where trailing switch data begins in an original body, or None.
+
+    VC6 places a switch's jump table (and byte index table) directly after the
+    function's code. Such data counts as part of the body only when the code
+    itself indexes it: a `jmp [reg*4 + X]` or an indexed byte load
+    `mov r8, [reg + X]` whose X lies inside the body. Code is decoded
+    linearly from the entry and stops at the lowest such table address.
+    """
+    limit, position, tables = len(body), 0, []
+    while position < limit:
+        insn = next(decoder.disasm(body[position:limit], va + position, 1), None)
+        if insn is None:
+            return None
+        for operand in insn.operands:
+            if operand.type != capstone.x86_const.X86_OP_MEM or not operand.mem.index:
+                continue
+            target = operand.mem.disp & 0xffffffff
+            indexed = (insn.mnemonic == 'jmp' and operand.mem.scale == 4) or \
+                (insn.mnemonic in ('mov', 'movzx') and operand.size == 1)
+            if indexed and va < target < va + len(body):
+                tables.append(target - va)
+                limit = min(limit, target - va)
+        position += insn.size
+    return min(tables) if tables and position == limit else None
+
+
+def local_label_target(coff, symbol, section_index, start, end, va):
+    """Original address of a compiler-local label inside the same function.
+
+    `$L` labels (switch cases and tables) are section-local symbols; inside
+    the compared extent they bind to the same relative offset in the original.
+    """
+    if symbol['section'] == section_index and symbol['storage'] in (3, 6) and start <= symbol['value'] < end:
+        return va + symbol['value'] - start
+    return None
+
+
 class Audit:
     def __init__(self, repository, executable):
         self.repository = repository
@@ -233,8 +271,14 @@ class Audit:
             body = self.original(va, body_size)
             require(self.sha(body) == row['body_sha256'] == candidate['body_sha256'], 'Original body fingerprint differs')
             require(bytes.fromhex(bound['ranges'][0]['bytes_hex']) == body, 'Inventory body bytes differ')
+            code_size = body_size
             instructions = list(self.decoder.disasm(body, va))
-            require(sum(i.size for i in instructions) == body_size, 'Incomplete original body decoding')
+            if sum(i.size for i in instructions) != body_size or row.get('switch_data_bytes'):
+                code_size = switch_data_start(self.decoder, body, va)
+                require(code_size is not None and body_size - code_size == row.get('switch_data_bytes'),
+                        'Incomplete original body decoding')
+                instructions = list(self.decoder.disasm(body[:code_size], va))
+                require(sum(i.size for i in instructions) == code_size, 'Incomplete original body decoding')
             padding = bytes.fromhex(row['padding_hex'])
             require(padding == bytes.fromhex(candidate['padding_hex']) and len(padding) == row['padding_bytes'], 'Padding accounting differs')
             if padding:
@@ -307,14 +351,21 @@ class Audit:
                 offset -= start
                 require(offset + 4 <= len(actual) and kind in (6, 20), 'Unsupported/cross-extent relocation')
                 target_symbol = coff.symbols[symbol_index]
+                local = local_label_target(coff, target_symbol, symbol['section'], start, end, va)
+                if offset >= code_size:
+                    # Switch data: only table entries pointing into this function.
+                    require(kind == 6 and local is not None and va <= local < va + body_size,
+                            'Unsupported switch-data relocation')
                 # A common symbol (uninitialized data such as a function-local
                 # static) is allowed only when it is bound to an original address.
                 require(target_symbol['section'] != 0 or target_symbol['value'] == 0 or
                         target_symbol['name'] in row.get('references', {}), 'Unsupported common symbol')
-                matches = [value for name, value in row.get('references', {}).items() if target_symbol['name'] == name or name.startswith('?') and target_symbol['name'].startswith(name)]
+                matches = [local] if local is not None else [value for name, value in row.get('references', {}).items() if target_symbol['name'] == name or name.startswith('?') and target_symbol['name'].startswith(name)]
                 require(len(matches) == 1, 'Unbound/ambiguous original reference')
                 target = matches[0]
-                if target_symbol['section'] == -1:
+                if local is not None:
+                    pass
+                elif target_symbol['section'] == -1:
                     require(target_symbol['value'] == target, 'Absolute symbol was rebound')
                 elif target_symbol['section'] > 0:
                     peers = [c for c in candidates.values() if target_symbol['name'].startswith(c['symbol_prefix']) and c['entry'] == target]
@@ -327,7 +378,9 @@ class Audit:
                     require(target_symbol['section'] == 0, 'Unsupported symbol section kind')
                 addend = struct.unpack_from('<I', actual, offset)[0]
                 value = (target + addend - (va + offset + 4 if kind == 20 else 0)) & 0xffffffff
-                if kind == 20:
+                if offset >= code_size:
+                    pass        # table entry: the byte comparison below verifies it
+                elif kind == 20:
                     sites = [i for i in instructions if i.address + i.imm_offset == va + offset and i.imm_size == 4 and i.mnemonic in ('call', 'jmp')]
                     require(len(sites) == 1 and sites[0].operands[0].type == capstone.x86_const.X86_OP_IMM and sites[0].operands[0].imm == target, 'Original direct call/jump reference differs at %08x+%x (%s)' % (va, offset, target_symbol['name']))
                 else:
