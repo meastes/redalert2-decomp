@@ -55,9 +55,8 @@ public:
     char Buffer[N];
 };
 
-// The rules INI (hypothesis: CCINIClass adds nothing these calls use).
-class CCINIClass : public INIClass {
-};
+// The rules INI and its list readers.
+#include "shared/ccini_class.hpp"
 
 // The empty text a type without a UIName label shows (0x00839D4C).
 extern wchar_t const unknown_empty_wide_839d4c[];

@@ -1,5 +1,5 @@
-// Westwood container templates: VectorClass<T>, DynamicVectorClass<T> and
-// TypeList<T>.
+// Westwood container templates: VectorClass<T> and DynamicVectorClass<T>
+// (TypeList<T> is in shared/type_list.hpp).
 //
 // Evidence: RTTI names 192 VectorClass<...>, 166 DynamicVectorClass<...> and
 // 14 TypeList<...> vtables in the base RA2 executable (SHA256 e6418111...).
@@ -131,12 +131,6 @@ protected:
     int GrowthStep;
 };
 
-template <class T>
-class TypeList : public DynamicVectorClass<T> {
-public:
-    TypeList(NoInitClass const &noinit);
-    TypeList(unsigned size = 0, T const *array = 0);
-};
 
 #ifdef VECTOR_IMPLEMENT_ALL
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
@@ -164,18 +158,10 @@ public:
 #define VECTOR_IMPLEMENT_DYNAMIC_ADD_AFTER
 #define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
 #define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
-#define VECTOR_IMPLEMENT_TYPELIST_NOINIT_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_TYPELIST_CONSTRUCTOR
 #endif
 
 // Derived constructors inline the base constructor and destructors;
 // overridden members inline their base version (a qualified call).
-#ifdef VECTOR_IMPLEMENT_TYPELIST_NOINIT_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_NOINIT_CONSTRUCTOR
-#endif
-#ifdef VECTOR_IMPLEMENT_TYPELIST_CONSTRUCTOR
-#define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
-#endif
 #ifdef VECTOR_IMPLEMENT_DYNAMIC_NOINIT_CONSTRUCTOR
 #define VECTOR_IMPLEMENT_VECTOR_NOINIT_CONSTRUCTOR
 #define VECTOR_IMPLEMENT_VECTOR_DESTRUCTOR
@@ -598,23 +584,6 @@ bool DynamicVectorClass<T>::Delete(int index)
 }
 #endif
 
-// ------------------------------------------------------------------ TypeList
-
-#ifdef VECTOR_IMPLEMENT_TYPELIST_NOINIT_CONSTRUCTOR
-template <class T>
-TypeList<T>::TypeList(NoInitClass const &noinit)
-    : DynamicVectorClass<T>(noinit)
-{
-}
-#endif
-
-#ifdef VECTOR_IMPLEMENT_TYPELIST_CONSTRUCTOR
-
-template <class T>
-TypeList<T>::TypeList(unsigned size, T const *array)
-    : DynamicVectorClass<T>(size, array)
-{
-}
-#endif
+// TypeList<T>: shared/type_list.hpp.
 
 #endif

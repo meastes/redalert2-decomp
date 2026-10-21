@@ -1,11 +1,35 @@
-// Header-static dynamic initializers of the unit at 0x005A0B50: the shape_file.hpp empty rect and the
-// shared/unknown_geometry.hpp constants (0x005A0B50-0x005A0D31); the other
-// drafts of this plan are emitted by these includes.
+// Header-static dynamic initializers of the unit at 0x005A0B50 and its
+// list globals (char_const_ptr); the other drafts of this plan are emitted by this file.
 #include "shared/shape_file.hpp"
 #include "shared/unknown_geometry.hpp"
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/vector_class.hpp"
+
+
+// The unit's list of char const (0x00A71050; name is a hypothesis).
+DynamicVectorClass<char const *> unknown_char_const_ptr_list_00a71050;
+// @ref ??3@YAXPAX@Z=00781d3b
+// @ref ??8?$VectorClass@PBD@@UBE_NABV0@@Z=005a2020
+// @ref ??_7?$DynamicVectorClass@PBD@@6B@=007a65e4
+// @ref ??_7?$VectorClass@PBD@@6B@=007a6604
+// @ref ??_G?$DynamicVectorClass@PBD@@UAEPAXI@Z=005a22d0
+// @ref ??_G?$VectorClass@PBD@@UAEPAXI@Z=005a2280
+// @ref ?Clear@?$DynamicVectorClass@PBD@@UAEXXZ=005a1fc0
+// @ref ?Clear@?$VectorClass@PBD@@UAEXXZ=005a2110
+// @ref ?Fetch@?$VectorClass@PBD@@UBEPBDH@Z=005a2010
+// @ref ?ID@?$DynamicVectorClass@PBD@@UAEHABQBD@Z=005a2250
+// @ref ?ID@?$DynamicVectorClass@PBD@@UAEHPBQBD@Z=005a1ff0
+// @ref ?ID@?$VectorClass@PBD@@UAEHABQBD@Z=005a2140
+// @ref ?ID@?$VectorClass@PBD@@UAEHPBQBD@Z=005a2180
+// @ref ?Resize@?$DynamicVectorClass@PBD@@UAE_NHPBQBD@Z=005a21a0
+// @ref ?Resize@?$VectorClass@PBD@@UAE_NHPBQBD@Z=005a2060
+// @ref ?unknown_char_const_ptr_list_00a71050@@3V?$DynamicVectorClass@PBD@@A=00a71050
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
 // @ref ?unknown_math_4ba5b0@@YANN@Z=004ba5b0
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
+// @ref _$E41=005a0d80
 // @ref __CIpow=007821b0
 // @ref __ftol=0077f110
 // @ref __real@8@3ff78000000000000000=0079a730
@@ -16,6 +40,7 @@
 // @ref __real@8@4004f000000000000000=0079a718
 // @ref __real@8@4005b400000000000000=0079a720
 // @ref __real@8@40078000000000000000=0079a700
+// @ref _atexit=0078298a
 // @ref _unknown_empty_rect=00a71028
 // @ref _unknown_geometry_angle45=00a71088
 // @ref _unknown_geometry_angle60=00a71048

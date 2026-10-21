@@ -1,0 +1,29 @@
+// RGBClass: a palette colour (Westwood name; three unsigned bytes, no vtable).
+//
+// Evidence: VectorClass<RGBClass> (vtable 0x0079DA54) and TypeList<RGBClass>
+// (0x0079DA74) in the CCINI unit: ID(T const *) divides by 3, new T[n]
+// zeroes all three bytes per element (0x0046D660), assignment copies a word
+// and a byte, and operator== (0x0046D720) compares the three bytes in order.
+// The member names Red/Green/Blue are Westwood's; their order is a hypothesis.
+#ifndef SHARED_RGB_CLASS_HPP
+#define SHARED_RGB_CLASS_HPP
+
+class RGBClass {
+public:
+    RGBClass() : Red(0), Green(0), Blue(0) {}
+
+    bool operator==(RGBClass const &that) const
+    {
+        return Red == that.Red && Green == that.Green && Blue == that.Blue;
+    }
+    bool operator!=(RGBClass const &that) const
+    {
+        return !(*this == that);
+    }
+
+    unsigned char Red;      // +0x00
+    unsigned char Green;    // +0x01
+    unsigned char Blue;     // +0x02
+};
+
+#endif
