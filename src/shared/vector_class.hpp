@@ -114,6 +114,9 @@ public:
 
     int Count() const;
     DynamicVectorClass<T> &operator=(DynamicVectorClass<T> const &rvalue);
+    // Capacity increment for later growth (inlined into the map's hash-table
+    // construction, MapClass::One_Time 0x005480D0).
+    void Set_Growth_Step(int step);
 
     virtual bool Resize(int newsize, T const *array = 0);
     virtual void Clear();
@@ -146,6 +149,7 @@ protected:
 #define VECTOR_IMPLEMENT_VECTOR_ID_OBJECT
 #define VECTOR_IMPLEMENT_VECTOR_FETCH
 #define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_SET_GROWTH_STEP
 #define VECTOR_IMPLEMENT_DYNAMIC_NOINIT_CONSTRUCTOR
 #define VECTOR_IMPLEMENT_DYNAMIC_CONSTRUCTOR
 #define VECTOR_IMPLEMENT_DYNAMIC_RESIZE
@@ -398,6 +402,15 @@ template <class T>
 inline int DynamicVectorClass<T>::Count() const
 {
     return ActiveCount;
+}
+#endif
+
+#ifdef VECTOR_IMPLEMENT_DYNAMIC_SET_GROWTH_STEP
+// Defined only on request so explicit instantiations do not emit it.
+template <class T>
+inline void DynamicVectorClass<T>::Set_Growth_Step(int step)
+{
+    GrowthStep = step;
 }
 #endif
 

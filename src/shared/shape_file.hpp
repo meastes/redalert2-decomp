@@ -24,7 +24,13 @@ struct ShapeFileFrameStruct {
 // empty rectangle (0x00B2AF20 wwmous.cpp, 0x00A71848 MSFont, 0x0084ED88 in
 // the one that kept Get_Frame_Rect), initialized dynamically (0x007717A0,
 // 0x005B3F20).
+// A unit can supply its own fallback rectangle instead (AnimType.cpp uses
+// shared/unknown_static_rect.hpp's, initialized after the geometry
+// constants): define SHAPE_FILE_EMPTY_RECT before including this header.
+#ifndef SHAPE_FILE_EMPTY_RECT
 static Rect const unknown_empty_rect(0, 0, 0, 0);
+#define SHAPE_FILE_EMPTY_RECT unknown_empty_rect
+#endif
 
 // A shape file: header followed by FrameCount frame headers.
 struct ShapeFileStruct {
@@ -40,7 +46,7 @@ struct ShapeFileStruct {
         if (header != 0) {
             return Rect(header->X, header->Y, header->Width, header->Height);
         }
-        return unknown_empty_rect;
+        return SHAPE_FILE_EMPTY_RECT;
     }
     // Frame pixels (Width * Height bytes), or null.
     void const *Get_Frame_Data(int frame) const

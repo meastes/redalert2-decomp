@@ -1,3 +1,8 @@
-// VectorClass_MovieHandle_ptr_ID_object_0071d940: instantiated in the VQA unit from shared/vector_class.hpp (the movie
-// handle list 0x00AF8FD8); no source of its own.
-#include "shared/movie.hpp"
+// VectorClass<MovieHandle *>::ID_object (0x0071D940; VectorClass<MovieHandle *> vtable 0x007aea84 slot 4).
+// Layout and behaviour: shared/vector_class.hpp.
+#define VECTOR_IMPLEMENT_VECTOR_ID_OBJECT
+#include "shared/vector_class.hpp"
+
+class MovieHandle;
+
+template class VectorClass<MovieHandle *>;

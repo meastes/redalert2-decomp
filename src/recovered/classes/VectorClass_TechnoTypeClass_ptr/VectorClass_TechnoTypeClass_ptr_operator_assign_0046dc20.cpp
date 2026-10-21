@@ -1,8 +1,2 @@
-// VectorClass<TechnoTypeClass *>::operator= (0x0046DC20; CCINI unit).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_VECTOR_ASSIGN
-#include "shared/vector_class.hpp"
-
-class TechnoTypeClass;
-
-template class VectorClass<TechnoTypeClass *>;
+// VectorClass<TechnoTypeClass *> operator assign (0x0046DC20): instantiated in the CCINI unit by the CCINIClass list readers
+// from shared/vector_class.hpp; no source of its own.

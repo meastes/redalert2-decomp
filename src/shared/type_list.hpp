@@ -61,12 +61,20 @@
 
 #include "shared/vector_class.hpp"
 
+// The COM stream TypeList::Save writes to (shared/com_persist.hpp).
+struct IStream;
+
 template <class T>
 class TypeList : public DynamicVectorClass<T> {
 public:
     TypeList();
     TypeList(NoInitClass const &noinit);
     TypeList(TypeList<T> const &list);
+
+    // Writes Count(), then each active element (TechnoType.cpp copy
+    // 0x006DF7F0; name hypothesis). Defined in shared/techno_type.hpp,
+    // after the COM stream declarations.
+    void Save(IStream *stream);
 
     // +0x18: sizeof(TypeList) is 0x1C (callers reserve 0x1C bytes for a
     // by-value list argument, e.g. 0x006214B1, and the CCINIClass readers
