@@ -48,6 +48,18 @@ def named_symbols():
     return {r['mangled_prefix']: int(r['address'], 16) for r in rows if r.get('mangled_prefix')}
 
 
+def with_headers(text, seen=None):
+    """Source text plus the shared headers it includes (inline code calls too)."""
+    seen = set() if seen is None else seen
+    parts = [text]
+    for name in re.findall(r'#\s*include\s+"([^"]+)"', text):
+        path = REPOSITORY / 'src' / name
+        if name not in seen and path.exists():
+            seen.add(name)
+            parts.append(with_headers(path.read_text(), seen))
+    return '\n'.join(parts)
+
+
 def bind(text, known):
     """Reference map for one source: address-named symbols and @ref comments,
     plus every known name (import slots, original names) the text mentions.
@@ -80,12 +92,30 @@ def main():
     if output.exists():
         raise SystemExit('output exists: %s' % output)
     inventory = Inventory()
-    by_pass, replacing = {}, set()
-    for item in plan['sources']:
+    replacing = {int(i['entry'], 16) for i in plan['sources'] if int(i['entry'], 16) in existing}
+    # A plan is one translation unit (like an original .cpp): compile it as a
+    # single population when one inventory pass covers every entry with the
+    # accepted extents, so cross-method inlining matches the original.
+    shared_pass = None
+    for candidate_pass in PASSES:
+        rows = inventory.rows(candidate_pass)
+        def fits(entry):
+            row = rows.get(entry)
+            if not row or not row['contiguous'] or int(row['ranges'][0]['start'], 16) != entry:
+                return False
+            return entry not in existing or row['ranges'][0]['length'] == existing[entry]['body_bytes']
+        if all(fits(int(i['entry'], 16)) for i in plan['sources']):
+            shared_pass = candidate_pass; break
+    by_pass = {}
+    if shared_pass is not None:
+        aligned = shared_pass.with_name(shared_pass.name + '-aligned')
+        rows = inventory.rows(shared_pass)
+        by_pass[aligned if aligned.exists() else shared_pass] = [
+            (int(i['entry'], 16), rows[int(i['entry'], 16)], i) for i in plan['sources']]
+    for item in ([] if shared_pass is not None else plan['sources']):
         entry = int(item['entry'], 16)
         directory, bound = inventory.function(entry)
         if entry in existing:
-            replacing.add(entry)
             old = existing[entry]
             # Replacement keeps the accepted extent and its population's pass.
             for candidate_pass in PASSES:
@@ -115,7 +145,7 @@ def main():
             region = body + bytes.fromhex(pad_hex)
             candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path),
                                    source_sha256=sha(path.read_bytes()), symbol_prefix=item['symbol_prefix'],
-                                   references=bind(text, known), body_bytes=len(body),
+                                   references=bind(with_headers(text), known), body_bytes=len(body),
                                    body_sha256=sha(body), region_bytes=len(region), region_sha256=sha(region),
                                    padding_hex=pad_hex, padding_provenance=provenance,
                                    original_inventory_row=bound))
@@ -136,6 +166,7 @@ def main():
         results.append(dict(pass_=label, candidates=len(candidates), accepted=len(accepted['accepted']), missed=missed))
         if accepted['accepted']:
             installs.append((directory, gaps_path, population, manifest_path, receipt, accepted, entries))
+    order_base = max(r['source_order'] for r in catalog['regions']) + 1
     for directory, gaps_path, population, manifest_path, receipt, accepted, entries in installs:
         population_id = 'population-%02d' % next_population; next_population += 1
         catalog['populations'].append(dict(id=population_id, inventory_sha256=population['inventory_sha256'],
@@ -160,14 +191,14 @@ def main():
                 raise SystemExit('refusing to overwrite %s' % destination)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes((REPOSITORY / item['draft']).read_bytes())
+            # Plan order is translation-unit order; keep it in the canonical build.
+            region['source_order'] = order_base + [int(i['entry'], 16) for i in plan['sources']].index(row['entry'])
             old = existing.get(row['entry'])
             if old:
-                region['source_order'] = old['source_order']
                 if old['source'] != item['source']:
                     (REPOSITORY / old['source']).unlink()
                 catalog['regions'][catalog['regions'].index(old)] = region
             else:
-                region['source_order'] = max(r['source_order'] for r in catalog['regions']) + 1
                 catalog['regions'].append(region)
         for name in CONFIGS:
             path = REPOSITORY / 'private' / name

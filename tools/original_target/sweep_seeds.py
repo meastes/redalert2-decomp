@@ -60,18 +60,49 @@ def score_object(audit, decoder, references, obj, entry, length, source_text):
                 byte_exact=not unresolved and body == original, **summary)
 
 
-def compile_batch(config, batch, directory, options):
+def stop_wine(config):
+    """Stop every Wine process of this config's prefix (a hung compiler)."""
+    import os
+    import subprocess
+    if config.get('wine_kind') == 'wine' and config.get('wineserver'):
+        subprocess.run([config['wineserver'], '-k'], env=dict(os.environ, WINEPREFIX=config['wine_prefix']),
+                       check=False, capture_output=True)
+    else:
+        subprocess.run(['pkill', '-f', 'CL.EXE'], check=False)
+
+
+def compile_batch(config, batch, directory, options, timeout=600):
+    """Compile seeds in one Wine session; returns entries that timed out.
+
+    A seed that keeps CL busy past the timeout is recorded as hung (the one
+    whose log exists without an object), and the rest of the batch is
+    compiled again without it.
+    """
+    import subprocess
     from build import wine_command, win
     compiler = win(Path(config['compiler_directory']) / 'CL.EXE')
-    lines = []
-    for entry in batch:
-        obj = directory / ('%08x.obj' % entry)
-        if obj.exists(): obj.unlink()
-        args = diff.BASE_ARGS + options + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
-                                           win(directory / ('%08x.cpp' % entry))]
-        lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in args),
-                                             win(directory / ('%08x.log' % entry))))
-    wine_command(config, directory, lines + ['exit /b 0'], 'sweep-%08x' % batch[0])
+    hung, pending = [], list(batch)
+    while pending:
+        lines = []
+        for entry in pending:
+            obj = directory / ('%08x.obj' % entry); log = directory / ('%08x.log' % entry)
+            for path in (obj, log):
+                if path.exists(): path.unlink()
+            args = diff.BASE_ARGS + options + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
+                                               win(directory / ('%08x.cpp' % entry))]
+            lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in args), win(log)))
+        try:
+            wine_command(config, directory, lines + ['exit /b 0'], 'sweep-%08x' % pending[0], timeout=timeout)
+            break
+        except subprocess.TimeoutExpired:
+            stop_wine(config)
+            started = [e for e in pending if (directory / ('%08x.log' % e)).exists()]
+            culprit = next((e for e in reversed(started) if not (directory / ('%08x.obj' % e)).exists()), None)
+            if culprit is None:
+                break
+            hung.append(culprit)
+            pending = pending[pending.index(culprit) + 1:]
+    return hung
 
 
 def write_queue(output, results):
@@ -143,7 +174,8 @@ def main():
             compiled = [e for e in rows if 'status' not in rows[e]]
             for index, options in enumerate(variants):
                 if compiled:
-                    compile_batch(config, compiled, output / str(index), options)
+                    for entry in compile_batch(config, compiled, output / str(index), options):
+                        rows[entry]['status'] = 'compile-timeout'
                 for entry in compiled:
                     obj = output / str(index) / ('%08x.obj' % entry)
                     if not obj.exists():

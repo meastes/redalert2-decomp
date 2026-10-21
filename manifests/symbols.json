@@ -1,24 +1,145 @@
 {
  "source": "Original-name database: address -> recovered qualified name. Class names come from RTTI; method names are evidence-backed identifications recorded in the class headers. mangled_prefix binds references during acceptance.",
  "symbols": [
-  {"address": "0078d816", "name": "_strdup", "mangled_prefix": "__strdup", "kind": "crt", "evidence": "copies a string into a fresh heap block; Set_Name uses it for the file name"},
-  {"address": "007825e8", "name": "free", "mangled_prefix": "_free", "kind": "crt", "evidence": "releases heap blocks allocated by _strdup/malloc"},
-  {"address": "007a8cc4", "name": "RawFileClass::`vftable'", "mangled_prefix": "??_7RawFileClass@@6B@", "kind": "vtable", "evidence": "RTTI"},
-  {"address": "007a8c7c", "name": "FileClass::`vftable'", "mangled_prefix": "??_7FileClass@@6B@", "kind": "vtable", "evidence": "RTTI"},
-  {"address": "00638b70", "name": "RawFileClass::Set_Name", "mangled_prefix": "?Set_Name@RawFileClass@@", "kind": "method", "evidence": "slot 2; frees owned name, strdups new name, resets bias"},
-  {"address": "00639200", "name": "RawFileClass::Create", "mangled_prefix": "?Create@RawFileClass@@", "kind": "method", "evidence": "slot 3; opens for write then closes"},
-  {"address": "00639240", "name": "RawFileClass::Delete", "mangled_prefix": "?Delete@RawFileClass@@", "kind": "method", "evidence": "slot 4; DeleteFileA on the name"},
-  {"address": "00638ca0", "name": "RawFileClass::Is_Available", "mangled_prefix": "?Is_Available@RawFileClass@@", "kind": "method", "evidence": "slot 5; probes existence with CreateFileA"},
-  {"address": "006394d0", "name": "RawFileClass::Is_Open", "mangled_prefix": "?Is_Open@RawFileClass@@", "kind": "method", "evidence": "slot 6; Handle != INVALID_HANDLE_VALUE"},
-  {"address": "00638c00", "name": "RawFileClass::Open(int)", "mangled_prefix": "?Open@RawFileClass@@UAEHH@Z", "kind": "method", "evidence": "slot 7; CreateFileA with per-rights flags"},
-  {"address": "00638be0", "name": "RawFileClass::Open(char const *, int)", "mangled_prefix": "?Open@RawFileClass@@UAEHPBDH@Z", "kind": "method", "evidence": "slot 8; Set_Name then Open(rights)"},
-  {"address": "00638d90", "name": "RawFileClass::Read", "mangled_prefix": "?Read@RawFileClass@@", "kind": "method", "evidence": "slot 9; ReadFile loop within the bias window"},
-  {"address": "00638fb0", "name": "RawFileClass::Seek", "mangled_prefix": "?Seek@RawFileClass@@", "kind": "method", "evidence": "slot 10; SetFilePointer clamped to the bias window"},
-  {"address": "00639180", "name": "RawFileClass::Size", "mangled_prefix": "?Size@RawFileClass@@", "kind": "method", "evidence": "slot 11; GetFileSize or bias length"},
-  {"address": "00638e80", "name": "RawFileClass::Write", "mangled_prefix": "?Write@RawFileClass@@", "kind": "method", "evidence": "slot 12; WriteFile and bias window growth"},
-  {"address": "00638d50", "name": "RawFileClass::Close", "mangled_prefix": "?Close@RawFileClass@@", "kind": "method", "evidence": "slot 13; CloseHandle"},
-  {"address": "006392a0", "name": "RawFileClass::Get_Date_Time", "mangled_prefix": "?Get_Date_Time@RawFileClass@@", "kind": "method", "evidence": "slot 14; last-write time as DOS date/time"},
-  {"address": "006392f0", "name": "RawFileClass::Set_Date_Time", "mangled_prefix": "?Set_Date_Time@RawFileClass@@", "kind": "method", "evidence": "slot 15; SetFileTime from DOS date/time"},
-  {"address": "00638b30", "name": "RawFileClass::Error", "mangled_prefix": "?Error@RawFileClass@@", "kind": "method", "evidence": "slot 16; empty"}
+  {
+   "address": "0078d816",
+   "name": "_strdup",
+   "mangled_prefix": "__strdup",
+   "kind": "crt",
+   "evidence": "copies a string into a fresh heap block; Set_Name uses it for the file name"
+  },
+  {
+   "address": "007825e8",
+   "name": "free",
+   "mangled_prefix": "_free",
+   "kind": "crt",
+   "evidence": "releases heap blocks allocated by _strdup/malloc"
+  },
+  {
+   "address": "007a8cc4",
+   "name": "RawFileClass::`vftable'",
+   "mangled_prefix": "??_7RawFileClass@@6B@",
+   "kind": "vtable",
+   "evidence": "RTTI"
+  },
+  {
+   "address": "007a8c7c",
+   "name": "FileClass::`vftable'",
+   "mangled_prefix": "??_7FileClass@@6B@",
+   "kind": "vtable",
+   "evidence": "RTTI"
+  },
+  {
+   "address": "00638b70",
+   "name": "RawFileClass::Set_Name",
+   "mangled_prefix": "?Set_Name@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 2; frees owned name, strdups new name, resets bias"
+  },
+  {
+   "address": "00639200",
+   "name": "RawFileClass::Create",
+   "mangled_prefix": "?Create@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 3; opens for write then closes"
+  },
+  {
+   "address": "00639240",
+   "name": "RawFileClass::Delete",
+   "mangled_prefix": "?Delete@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 4; DeleteFileA on the name"
+  },
+  {
+   "address": "00638ca0",
+   "name": "RawFileClass::Is_Available",
+   "mangled_prefix": "?Is_Available@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 5; probes existence with CreateFileA"
+  },
+  {
+   "address": "006394d0",
+   "name": "RawFileClass::Is_Open",
+   "mangled_prefix": "?Is_Open@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 6; Handle != INVALID_HANDLE_VALUE"
+  },
+  {
+   "address": "00638c00",
+   "name": "RawFileClass::Open(int)",
+   "mangled_prefix": "?Open@RawFileClass@@UAEHH@Z",
+   "kind": "method",
+   "evidence": "slot 7; CreateFileA with per-rights flags"
+  },
+  {
+   "address": "00638be0",
+   "name": "RawFileClass::Open(char const *, int)",
+   "mangled_prefix": "?Open@RawFileClass@@UAEHPBDH@Z",
+   "kind": "method",
+   "evidence": "slot 8; Set_Name then Open(rights)"
+  },
+  {
+   "address": "00638d90",
+   "name": "RawFileClass::Read",
+   "mangled_prefix": "?Read@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 9; ReadFile loop within the bias window"
+  },
+  {
+   "address": "00638fb0",
+   "name": "RawFileClass::Seek",
+   "mangled_prefix": "?Seek@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 10; SetFilePointer clamped to the bias window"
+  },
+  {
+   "address": "00639180",
+   "name": "RawFileClass::Size",
+   "mangled_prefix": "?Size@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 11; GetFileSize or bias length"
+  },
+  {
+   "address": "00638e80",
+   "name": "RawFileClass::Write",
+   "mangled_prefix": "?Write@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 12; WriteFile and bias window growth"
+  },
+  {
+   "address": "00638d50",
+   "name": "RawFileClass::Close",
+   "mangled_prefix": "?Close@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 13; CloseHandle"
+  },
+  {
+   "address": "006392a0",
+   "name": "RawFileClass::Get_Date_Time",
+   "mangled_prefix": "?Get_Date_Time@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 14; last-write time as DOS date/time"
+  },
+  {
+   "address": "006392f0",
+   "name": "RawFileClass::Set_Date_Time",
+   "mangled_prefix": "?Set_Date_Time@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 15; SetFileTime from DOS date/time"
+  },
+  {
+   "address": "00638b30",
+   "name": "RawFileClass::Error",
+   "mangled_prefix": "?Error@RawFileClass@@",
+   "kind": "method",
+   "evidence": "slot 16; empty"
+  },
+  {
+   "address": "00ab663c",
+   "name": "RawFileReadStopOnError",
+   "mangled_prefix": "_RawFileReadStopOnError",
+   "kind": "data",
+   "evidence": "bool read by RawFileClass::Read after a failed ReadFile (stop instead of Error) and cleared on return"
+  }
  ]
 }
