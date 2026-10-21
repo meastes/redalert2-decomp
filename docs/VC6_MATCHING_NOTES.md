@@ -41,6 +41,11 @@ starting points for the next class, not guarantees.
 - An inlined base-class accessor (`RawFileClass::Is_Open` inside a derived
   method) appears as a direct member test; write the member test when the
   accessor has a separate accepted copy.
+- A compiler-generated function (scalar deleting destructor) is emitted in
+  every object file that needs the vtable; the linker kept the first copy.
+  When the kept copy calls the destructor instead of inlining it, it came from
+  another file; `#pragma auto_inline(off)` around the destructor reproduces
+  it in the class's own unit (Straw, Pipe).
 - Some out-of-line functions are never called (inlined everywhere): they have
   no entry references and are accepted with alignment-bounded entry evidence.
 
