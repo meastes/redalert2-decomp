@@ -46,7 +46,12 @@ def main():
         moved += 1
         if not args.dry_run:
             (REPOSITORY / destination).parent.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['git', 'mv', str(source), str(destination)], cwd=REPOSITORY, check=True)
+            tracked = subprocess.run(['git', 'ls-files', '--error-unmatch', str(source)], cwd=REPOSITORY,
+                                     capture_output=True).returncode == 0
+            if tracked:
+                subprocess.run(['git', 'mv', str(source), str(destination)], cwd=REPOSITORY, check=True)
+            else:
+                (REPOSITORY / source).rename(REPOSITORY / destination)   # newly promoted, not yet committed
             region['source'] = destination.as_posix()
     if not args.dry_run:
         catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
