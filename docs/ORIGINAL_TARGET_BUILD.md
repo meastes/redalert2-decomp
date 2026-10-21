@@ -301,6 +301,14 @@ $RA2_PYTHON -B tools/original_target/refine_gaps.py
 $RA2_PYTHON -B tools/original_target/promote_sweep.py --sweep build/sweep --output private/original-target-20261020/sweep-promotion-N
 # Rewrite still-generated accepted seeds with the current generator (then build)
 $RA2_PYTHON -B tools/original_target/regenerate_seeds.py
+# Hill-climb signedness/option variants of near-miss seeds (promote like a sweep)
+$RA2_PYTHON -B tools/original_target/permute_seeds.py --entries 004732d0 ... --output build/permute-N
+# Seeded Ghidra discovery pass -> new frozen inventory pass (no compiler)
+$RA2_PYTHON -B tools/original_target/ghidra_seed_pass.py --base-project P --project NEW --seeds S.jsonl --output INV
+# RTTI class inventory, docs/CLASS_HIERARCHY.md and manifests/rtti_classes.json
+$RA2_PYTHON -B tools/original_target/class_inventory.py --write-docs
+# Move class-owned flat sources into src/recovered/classes/<Class>/
+$RA2_PYTHON -B tools/original_target/organize_by_class.py
 # Regenerate the numeric block in docs/STATUS.md
 $RA2_PYTHON -B tools/original_target/status.py --write
 ```

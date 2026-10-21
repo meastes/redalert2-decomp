@@ -184,11 +184,60 @@ def accepted_sources(catalog):
     return {r['entry']: r['source'] for r in catalog.get('regions', [])}
 
 
+def stack_cleanup(row):
+    """Bytes a function pops on return (`ret N`), from its frozen original body.
+
+    None when the body has no return or returns inconsistently (tail calls,
+    noreturn paths), in which case the Ghidra convention is left alone.
+    """
+    if not row:
+        return None
+    import capstone
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    pops = set()
+    for span in row['ranges']:
+        for insn in decoder.disasm(bytes.fromhex(span['bytes_hex']), int(span['start'], 16)):
+            if insn.mnemonic == 'ret':
+                pops.add(int(insn.op_str, 16) if insn.op_str else 0)
+    return pops.pop() if len(pops) == 1 else None
+
+
+def stack_bytes(param):
+    """Stack bytes of one parameter: 8 for 64-bit integers and doubles, else 4."""
+    kind = param_parts(param)[0]
+    if '*' in kind:
+        return 4
+    return 8 if re.search(r'double|float10|longlong|undefined8|qword|__int64', kind) else 4
+
+
+def fit_convention(conv, params, popped, has_this):
+    """Correct Ghidra's convention/stack parameters with the original `ret N`.
+
+    Callee-cleanup (`ret N`) means __stdcall/__thiscall/__fastcall stack
+    parameters totalling N bytes; a plain `ret` means caller cleanup. Missing
+    stack parameters are added as unused dwords so the callee pops N bytes.
+    """
+    if popped is None:
+        return conv, params
+    fixed = {'__thiscall': 1, '__fastcall': 2}.get(conv, 0) if has_this or conv == '__fastcall' else 0
+    stack = params[fixed:]
+    if popped == 0 and conv == '__stdcall' and stack:
+        return '__cdecl', params
+    if popped > 0 and conv in ('', '__cdecl'):
+        conv = '__stdcall'
+    used = sum(stack_bytes(p) for p in stack)
+    if popped > 0 and conv in ('__stdcall', '__thiscall', '__fastcall') and used < popped:
+        params = params + ['int unused_%d' % i for i in range(len(stack), len(stack) + (popped - used) // 4)]
+    return conv, params
+
+
 def seed(entry, inventory, accepted):
     text = inventory.decompiled(entry)
     if text is None:
         raise ValueError('No Ghidra export for %08x' % entry)
     ret, conv, name, params, (start, end) = parse_header(text)
+    conv, params = fit_convention(conv, params, stack_cleanup(inventory.function(entry)[1]),
+                                  conv == '__thiscall')
     body = reindent(text[end:].strip())
     body = PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (PARTIAL_TYPES.get(m.group(3), 'uint'),
                                                                m.group(1), m.group(2)), body)
@@ -202,6 +251,11 @@ def seed(entry, inventory, accepted):
             c_ret, c_conv, _, c_params, _ = parse_header(callee_text or '')
         except ValueError:
             declarations.append('extern void %s(...);  // no Ghidra prototype' % callee); continue
+        popped = stack_cleanup(inventory.function(address)[1])
+        if popped and c_conv in ('', '__cdecl'):
+            c_conv = '__stdcall'          # callee pops its own arguments
+        elif popped == 0 and c_conv == '__stdcall':
+            c_conv = '__cdecl'
         body, lines = declare_callee(body, callee, (c_ret, c_conv, c_params))
         declarations.extend(lines)
     for library, address in sorted(named_calls(body, inventory).items()):
@@ -229,10 +283,23 @@ def seed(entry, inventory, accepted):
                      [definition.rstrip(), '', '}  // namespace seed_%08x' % entry, ''])
 
 
+_OWNERS = []
+
+
+def _owners():
+    if not _OWNERS:
+        from class_owners import ClassOwners
+        _OWNERS.append(ClassOwners())
+    return _OWNERS[0]
+
+
 def documentation(entry, inventory, prototype, callee_notes):
     """Header comment: what is known about the function, without guessing."""
     _, row = inventory.function(entry)
     lines = ['// 0x%08x: function not yet identified' % entry, '//']
+    owner = _owners().owner(entry)
+    if owner:
+        lines.append('// Owner: %s, %s (from RTTI/vtables).' % owner)
     if row:
         lines.append('// Body: %d bytes (frozen inventory bound).' % sum(r['length'] for r in row['ranges']))
         refs = row.get('entry_references') or []

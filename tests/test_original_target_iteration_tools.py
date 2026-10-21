@@ -106,6 +106,29 @@ class ClassInventoryTests(unittest.TestCase):
         split = list(class_inventory.split_runs(runs, {0x7a0004: [1], 0x7a000c: [2]}))
         self.assertEqual(split, [(0x7a0004, [0x401000, 0x401010]), (0x7a000c, [0x401020, 0x401000])])
 
+    def test_rtti_type_names_demangle_scopes_templates_and_values(self):
+        d = class_inventory.demangle_type
+        self.assertEqual(d('.?AVBuildingClass@@'), 'BuildingClass')
+        self.assertEqual(d('.?AVFoo@Bar@@'), 'Bar::Foo')
+        self.assertEqual(d('.?AV?$DynamicVectorClass@PAVAnimTypeClass@@@@'), 'DynamicVectorClass<AnimTypeClass *>')
+        self.assertEqual(d('.?AV?$A@H$00@@'), 'A<int, 1>')
+        self.assertEqual(d('.?AVbroken'), '.?AVbroken')   # unparseable names stay verbatim
+
+    def test_rtti_locator_supplies_name_offset_and_ordered_bases(self):
+        image = {}
+        def put(va, data): image.update({va + i: b for i, b in enumerate(data)})
+        def name(va, text): put(va, struct.pack('<II', 0, 0) + text.encode() + b'\0')
+        name(0x7c0000, '.?AVDerived@@'); name(0x7c0100, '.?AVBase@@')
+        put(0x7b0000, struct.pack('<5I', 0, 0, 0, 0x7c0000, 0x7b0100))          # locator
+        put(0x7b0100, struct.pack('<4I', 0, 0, 2, 0x7b0200))                    # hierarchy
+        put(0x7b0200, struct.pack('<2I', 0x7b0300, 0x7b0400))                   # base array
+        put(0x7b0300, struct.pack('<IIiii', 0x7c0000, 1, 0, -1, 0))
+        put(0x7b0400, struct.pack('<IIiii', 0x7c0100, 0, 0, -1, 0))
+        put(0x7a0000 - 4, struct.pack('<I', 0x7b0000))
+        read = lambda va, n: bytes(image.get(va + i, 0) for i in range(n))
+        self.assertEqual(class_inventory.rtti(read, 0x7a0000),
+                         dict(name='Derived', offset=0, bases=[('Base', 0)], multiple=False, virtual=False))
+
     def test_only_memory_immediate_stores_count_as_vptr_writes(self):
         # mov dword ptr [esi], 0x7a0004 ; push 0x7a0004 (not a store)
         text = bytes.fromhex('c70604007a00') + bytes.fromhex('6804007a00')
