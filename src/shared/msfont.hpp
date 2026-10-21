@@ -64,7 +64,7 @@ extern int unknown_shift_852fc4;
 extern int unknown_shift_852fc8;
 extern int unknown_shift_852fcc;
 
-bool unknown_check_406f30();                    // 0x00406F30 (result unused here)
+int unknown_check_406f30();                     // 0x00406F30 (result unused here; other callers test EAX)
 void __cdecl Debug_Printf(char const *format, ...);                     // 0x004068F0
 extern "C" unsigned int __cdecl wcslen(unsigned short const *string);   // 0x00783605
 

@@ -15,6 +15,7 @@
 #include "shared/rect.hpp"
 #include "shared/surface.hpp"
 #include "shared/shape_file.hpp"
+#include "shared/palette.hpp"
 
 // timeGetTime() / 16 (0x0069A430; an identical copy follows at 0x0069A440).
 class SystemTimerClass {
@@ -27,6 +28,7 @@ template <class T>
 class CDTimerClass {
 public:
     CDTimerClass() : Started(Timer), DelayTime(0) {}
+    CDTimerClass(long set) : Started(Timer), DelayTime(set) {}
 
     long Value() const
     {
@@ -67,10 +69,14 @@ public:
     virtual void Set_Unknown_0C(bool value) { unknown_0C = value; }  // slot 1 (+0x04) 0x005AFC00
     virtual void Pause() { Timer.Stop(); }                      // slot 2 (+0x08) 0x005AFC10
     virtual void Resume() { Timer.Start(); }                    // slot 3 (+0x0C) 0x005AFC60
-    virtual void Unknown_Slot4(int unknown1, int unknown2) = 0; // slot 4 (+0x10)
-    virtual void Unknown_Slot5(int unknown1, int unknown2) = 0; // slot 5 (+0x14)
+    // MSEngine::Draw (0x005B2FB0) calls slot 4 on every animation with the
+    // target surface and a rectangle to receive the area to refresh, and
+    // deletes the animation when it returns true; slot 5 draws an
+    // animation onto a freshly cleared surface (second argument 0).
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty) = 0;     // slot 4 (+0x10)
+    virtual void Draw(Surface *surface, Rect const *clip) = 0;         // slot 5 (+0x14) clip 0: everything
     virtual Rect Get_Rect() = 0;                                // slot 6 (+0x18)
-    virtual bool Unknown_Slot7() { return false; }              // slot 7 (+0x1C) 0x005AFC80
+    virtual bool Unknown_Slot7() { return false; }              // slot 7 (+0x1C) 0x005AFC80 (MSEngine::Wait_For stops when true)
     virtual void Unknown_Slot8(int unknown1) {}                 // slot 8 (+0x20) 0x005AFC90
 
     int X;                                  // +0x04
@@ -81,10 +87,10 @@ public:
 
 class MSShapeAnim : public MSAnim {
 public:
-    MSShapeAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, bool unknown_34, int flags);  // 0x005AC6A0
+    MSShapeAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, bool unknown_34, int flags);  // 0x005AC6A0
     virtual ~MSShapeAnim();                                     // 0x005AC720
-    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005AC850
-    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005ACBB0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AC850
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005ACBB0
     virtual Rect Get_Rect();                                    // 0x005ACD00
 
     void Set_Frame(int frame);                                  // 0x005AC760
@@ -92,7 +98,7 @@ public:
     void Set_End_Frame(int frame);                              // 0x005AC830
 
     ShapeFileStruct *Shape;     // +0x1C
-    int unknown_20;             // +0x20
+    ConvertClass *Drawer;       // +0x20
     int unknown_24;             // +0x24
     unsigned Frame;             // +0x28 current frame
     unsigned StartFrame;        // +0x2C
@@ -104,9 +110,9 @@ public:
 
 class MSFadeAnim : public MSShapeAnim {
 public:
-    MSFadeAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, int flags, int unknown_44);  // 0x005ACDB0
-    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005ACE30
-    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005AD210
+    MSFadeAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, int flags, int unknown_44);  // 0x005ACDB0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005ACE30
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AD210
 
     int unknown_40;             // +0x40
     int unknown_44;             // +0x44
@@ -114,10 +120,10 @@ public:
 
 class MSOverlayAnim : public MSFadeAnim {
 public:
-    MSOverlayAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, int unknown_44,
+    MSOverlayAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, int unknown_44,
                   bool unknown_48, int frame, bool unknown9);    // 0x005AD370
-    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005AD450
-    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005AD6B0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AD450
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AD6B0
     virtual bool Unknown_Slot7();                               // 0x005AD8C0
     virtual void Unknown_Slot8(int unknown1);                   // 0x005AD840
 
@@ -128,15 +134,9 @@ public:
 // (0x00495310, __fastcall; hypothesis).
 ShapeFileStruct *__fastcall unknown_load_shape_495310(char const *filename, bool *allocated);
 
-// Dirty-region list the animations report changed rectangles to
-// (0x00839954, slot 2 called with (&rect, surface 0x00839958, &rect, 0, 1)).
-class UnknownDirtyList839954 {
-public:
-    virtual void unknown_slot0();
-    virtual void unknown_slot1();
-    virtual void Add(Rect const &rect, Surface *surface, Rect const &clip, int unknown4, int unknown5);
-};
-extern UnknownDirtyList839954 *unknown_dirty_839954;    // 0x00839954
+// Surfaces: an animation whose rectangle changes restores the old area of
+// 0x00839954 from 0x00839958 (Surface::Copy_From, slot 2).
+extern Surface *unknown_surface_839954;                 // 0x00839954
 extern Surface *unknown_surface_839958;                 // 0x00839958
 
 #endif
