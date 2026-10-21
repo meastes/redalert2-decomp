@@ -24,21 +24,13 @@
 #define RA2_SHARED_ABSTRACT_HPP
 
 #include "shared/com_persist.hpp"
+// CoordStruct and the per-unit header statics (Abstract.cpp's zero
+// coordinate is unknown_geometry_l, 0x00839CA8).
+#include "shared/unknown_geometry.hpp"
 
 class NoInitClass;
 class HouseClass;
 class TechnoClass;
-
-struct CoordStruct {
-    int X;
-    int Y;
-    int Z;
-};
-
-// A per-unit copy of an all-zero coordinate (a static from an included
-// header; Abstract.cpp's copy is 0x00839CA8, set by the initializer
-// 0x0040FED0).
-extern CoordStruct const unknown_zero_coord_839ca8;     // 0x00839CA8
 
 // CRC accumulator (hypothesis: Westwood's WWCRCEngine).
 class WWCRCEngine {
@@ -51,6 +43,7 @@ public:
 // The save-game pointer fixup service (hypothesis: SwizzleManagerClass).
 class SwizzleManagerClass {
 public:
+    HRESULT __stdcall Swizzle(void **pointer);              // 0x0069FB20
     HRESULT __stdcall Here_I_Am(long id, void *pointer);   // 0x0069FBA0
 };
 extern SwizzleManagerClass SwizzleManager;     // 0x00ABD868

@@ -84,7 +84,7 @@ file by hand and it is never regenerated. Ghidra type names come from
 ## Ownership and workers
 
 One owner session integrates: canonical manifest, shared headers, build logic,
-`STATUS.md`/`HANDOFF.md`, commits. Workers (up to two, when the user starts the
+`STATUS.md`/`HANDOFF.md`, commits. Workers (up to six, raised from two by the user on 2026-10-21; when the user starts the
 recovery goal) take a class or sweep slice, iterate in private scratch
 directories and hand back exact candidates plus best-score misses. Serialize
 only the compiler/linker bottle (`shared/compiler.lock`, handled by the tools);
