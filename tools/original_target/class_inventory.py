@@ -24,6 +24,7 @@ import argparse
 from bisect import bisect_right
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import struct
 import sys
@@ -77,7 +78,11 @@ def store_sites(decoder, text, text_base, value):
             insn = next(decoder.disasm(text[start:position + 4], text_base + start, 1), None)
             if (insn and insn.size == back + 4 and insn.mnemonic == 'mov' and
                     insn.op_str.startswith('dword ptr [') and insn.op_str.endswith(hex(value))):
-                sites.append(text_base + start); break
+                # Stores into stack slots belong to inlined local objects, not
+                # to the object a constructor/destructor is building.
+                if not re.match(r'dword ptr \[e[sb]p', insn.op_str):
+                    sites.append(text_base + start)
+                break
         position = text.find(needle, position + 1)
     return sites
 

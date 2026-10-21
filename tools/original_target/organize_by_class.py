@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Move class-owned accepted sources into src/recovered/classes/<Class>/.
 
-Only files directly under src/recovered/ (address-named discovery files) move;
+Files directly under src/recovered/ (address-named discovery files) move in,
+and files already under classes/ are re-filed when their owner changes;
 family directories keep their own organization. Ownership comes from
 class_owners.py (RTTI vtable slots and vptr writers). Files are moved with
 `git mv` and catalog source paths updated; contents, compiler populations,
@@ -35,12 +36,18 @@ def main():
     owners = ClassOwners(); moved = 0
     for region in catalog['regions']:
         source = Path(region['source'])
-        if source.parent != Path('src/recovered'):
+        in_classes = source.parts[:3] == ('src', 'recovered', 'classes')
+        if source.parent != Path('src/recovered') and not in_classes:
             continue
         owner = owners.owner(region['entry'])
-        if not owner:
+        if owner:
+            destination = Path('src/recovered/classes') / directory_name(owner[0]) / source.name
+        elif in_classes:
+            destination = Path('src/recovered') / source.name      # ownership withdrawn
+        else:
             continue
-        destination = Path('src/recovered/classes') / directory_name(owner[0]) / source.name
+        if destination == source:
+            continue
         if (REPOSITORY / destination).exists():
             continue
         moved += 1
