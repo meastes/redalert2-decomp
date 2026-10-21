@@ -234,8 +234,10 @@ class Audit:
         """
         if section['relocs']:
             return False
+        # External and named static objects (not the section symbol itself).
         defined = sorted((s['value'], s['name']) for s in coff.symbols.values()
-                         if s['section'] == index and s['storage'] == 2)
+                         if s['section'] == index and (s['storage'] == 2 or
+                                                      s['storage'] == 3 and not s['name'].startswith('.')))
         if not defined or defined[0][0] != 0:
             return False
         references = {}
@@ -297,11 +299,12 @@ class Audit:
                  if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
         if len(names) != 1:
             return False
-        if '?$' in names[0] and not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
-            # A template member instance whose kept definition is another
-            # original function (e.g. a hand-written assembly specialization
-            # VC6 still instantiates generically): bound to a code address
-            # that no candidate of this population claims.
+        if not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
+            # An inline function or template member instance whose kept copy
+            # is another original function (an inline member emitted by every
+            # unit that uses it, or a hand-written assembly specialization VC6
+            # still instantiates generically): bound to a code address that
+            # no candidate of this population claims.
             references = {}
             for candidate in candidates.values():
                 references.update(candidate.get('references', {}))
@@ -310,8 +313,6 @@ class Audit:
             code = self.pe.get_section_by_rva((address - self.base) & 0xffffffff) if address else None
             if address is None or address in claimed or code is None or not code.Characteristics & 0x20:
                 return False
-        elif not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
-            return False
         if names[0].startswith(('??_G', '??_E')):
             references = {}
             for candidate in candidates.values():
@@ -455,7 +456,11 @@ class Audit:
                     # code (an emitted vtable) binds to its original address.
                     duplicate = self.original_duplicate(coff, target_symbol['section'],
                                                         coff.sections[target_symbol['section'] - 1], candidates)
-                    require(len(peers) == 1 or duplicate, 'Unsupported local symbol binding')
+                    # Or a compiler copy the original linker kept from another
+                    # object (bound to that kept copy's address).
+                    kept = not peers and not duplicate and self.kept_elsewhere(
+                        coff, target_symbol['section'], coff.sections[target_symbol['section'] - 1], candidates)
+                    require(len(peers) == 1 or duplicate or kept, 'Unsupported local symbol binding')
                 else:
                     require(target_symbol['section'] == 0, 'Unsupported symbol section kind')
                 addend = struct.unpack_from('<I', actual, offset)[0]

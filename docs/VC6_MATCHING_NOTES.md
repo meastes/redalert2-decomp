@@ -46,9 +46,13 @@ starting points for the next class, not guarantees.
   When the kept copy calls the destructor instead of inlining it, it came from
   another file; `#pragma auto_inline(off)` around the destructor reproduces
   it in the class's own unit (Straw, Pipe).
-- A function defined later in the unit is expanded into an earlier caller
-  only when it is declared `inline`; an ordinary later definition is called
-  (XSurface's 7-argument `Copy_From` into 0x774F00).
+- Whether `/Ob2` expands a function defined later in the unit varies: it
+  does in wwmous.cpp and MPMath (`mp_quo_digit`), but XSurface's 7-argument
+  `Copy_From` (into 0x774F00) and DSurface's `Restore_Check` (into Lock and
+  Unlock) only expand when declared `inline`. Marking a function `inline`
+  can also suppress an out-of-line copy the original kept (wwmous.cpp
+  `Unblock_Mouse`); an explicit trailing `return;` kept `Calc_Confining_Rect`
+  from being expanded into the constructor.
 - Inline header members are emitted at the end of the unit; non-virtual
   accessors the original emits mid-unit were defined in the .cpp.
 - Switch statements place their jump table and byte index table directly
