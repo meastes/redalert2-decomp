@@ -295,6 +295,12 @@ $RA2_PYTHON -B tools/original_target/diff_candidate.py build/candidates/006b1710
 $RA2_PYTHON -B tools/original_target/sweep_seeds.py --limit 1000
 # Rank vtable classes by remaining bytes -> build/classes/classes.md
 $RA2_PYTHON -B tools/original_target/class_inventory.py
+# Split alignment NOPs from frozen gaps into '-aligned' inventory passes
+$RA2_PYTHON -B tools/original_target/refine_gaps.py
+# Strictly accept a sweep's byte-exact seeds into src/recovered/ (then build)
+$RA2_PYTHON -B tools/original_target/promote_sweep.py --sweep build/sweep --output private/original-target-20261020/sweep-promotion-N
+# Rewrite still-generated accepted seeds with the current generator (then build)
+$RA2_PYTHON -B tools/original_target/regenerate_seeds.py
 # Regenerate the numeric block in docs/STATUS.md
 $RA2_PYTHON -B tools/original_target/status.py --write
 ```
