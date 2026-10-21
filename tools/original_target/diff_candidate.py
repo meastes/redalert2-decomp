@@ -53,6 +53,24 @@ def canonical_references(catalog):
     return references
 
 
+def known_references(catalog):
+    """Every name the tools can bind: accepted symbols, import slots, original names."""
+    references = canonical_references(catalog)
+    root = Path(__file__).resolve().parents[2] / 'manifests'
+    imports = root / 'imports.json'
+    if imports.exists():
+        for item in json.loads(imports.read_text())['imports']:
+            if item.get('convention') == '__stdcall' and item.get('parameters') is not None:
+                references.setdefault('__imp__%s@%d' % (item['name'], 4 * item['parameters']), int(item['iat'], 16))
+            references.setdefault('__imp__' + item['name'], int(item['iat'], 16))
+    symbols = root / 'symbols.json'
+    if symbols.exists():
+        for item in json.loads(symbols.read_text())['symbols']:
+            if item.get('mangled_prefix'):
+                references.setdefault(item['mangled_prefix'], int(item['address'], 16))
+    return references
+
+
 def lookup(name, references):
     if name in references:
         return references[name]
@@ -271,7 +289,7 @@ def main():
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    references = canonical_references(json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes()))
+    references = known_references(json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes()))
     args.frozen_lengths = {}
     for path in args.refs_json:
         document = json.loads(path.read_bytes())
