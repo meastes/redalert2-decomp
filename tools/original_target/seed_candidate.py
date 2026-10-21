@@ -141,7 +141,41 @@ def call_sites(body, name):
         yield match.start(), close_at + 1, split_args(body[open_at + 1:close_at]), used
 
 
-def declare_callee(body, name, prototype):
+def ecx_owners(row):
+    """Callee address -> ECX setups before each direct call in the original.
+
+    Each entry is ('imm', value) for `mov ecx, imm32`, ('reg', name) for a
+    register copy, or None when the setup is not a plain load just before the
+    call (looked for among the six preceding instructions, stopping at any
+    other write of ECX).
+    """
+    if not row:
+        return {}
+    import capstone
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    owners = {}
+    for span in row['ranges']:
+        instructions = list(decoder.disasm(bytes.fromhex(span['bytes_hex']), int(span['start'], 16)))
+        for index, insn in enumerate(instructions):
+            if insn.mnemonic != 'call' or not insn.op_str.startswith('0x'):
+                continue
+            setup = None
+            for previous in reversed(instructions[max(0, index - 6):index]):
+                operands = previous.op_str.split(', ')
+                if operands[0] != 'ecx':
+                    if previous.mnemonic in ('call', 'ret', 'jmp') or previous.mnemonic.startswith('j'):
+                        break
+                    continue
+                if previous.mnemonic == 'mov' and len(operands) == 2 and operands[1].startswith('0x'):
+                    setup = ('imm', int(operands[1], 16))
+                elif previous.mnemonic == 'mov' and len(operands) == 2 and operands[1] in ('esi', 'edi', 'ebx', 'ebp'):
+                    setup = ('reg', operands[1])
+                break
+            owners.setdefault(int(insn.op_str, 16), []).append(setup)
+    return owners
+
+
+def declare_callee(body, name, prototype, owner_hint=None):
     """Return (body, declarations) shaped by Ghidra's call sites.
 
     Caller-side arity often differs from the callee export (an implicit ECX
@@ -163,7 +197,7 @@ def declare_callee(body, name, prototype):
             continue
         if members:
             owner_known = len(args) == len(c_params)
-            owner = args[0] if owner_known else '0 /* TODO: implicit ECX owner */'
+            owner = args[0] if owner_known else owner_hint or '0 /* TODO: implicit ECX owner */'
             rest = args[1:] if owner_known else args
             call = '((Callee_%s*)(%s))->%s(%s)' % (name[4:], owner, name, ', '.join(rest))
         else:
@@ -315,6 +349,8 @@ def seed(entry, inventory, accepted):
     body = PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (PARTIAL_TYPES.get(m.group(3), 'uint'),
                                                                m.group(1), m.group(2)), body)
     declarations, notes = [], []
+    owners = ecx_owners(inventory.function(entry)[1])
+    this_name = param_parts(params[0])[1] if conv == '__thiscall' and params else None
     for callee in sorted(set(CALLEE.findall(body)) - {name}):
         address = int(callee[4:], 16)
         if address in accepted:
@@ -329,7 +365,20 @@ def seed(entry, inventory, accepted):
             c_conv = '__stdcall'          # callee pops its own arguments
         elif popped == 0 and c_conv == '__stdcall':
             c_conv = '__cdecl'
-        body, lines = declare_callee(body, callee, (c_ret, c_conv, c_params))
+        # The original's ECX load before each call names an owner Ghidra's
+        # text dropped: one global object for every site, or this function's
+        # own `this` kept in a register.
+        setups = set(owners.get(address, []))
+        hint = None
+        if len(setups) == 1 and None not in setups:
+            kind, value = next(iter(setups))
+            if kind == 'imm':
+                hint = '&DAT_%08x' % value
+                if c_conv in ('', '__cdecl', '__stdcall') and (popped or not c_params):
+                    c_conv, c_params = '__thiscall', ['void *this_'] + list(c_params)
+            elif this_name:
+                hint = this_name
+        body, lines = declare_callee(body, callee, (c_ret, c_conv, c_params), hint)
         declarations.extend(lines)
     for api, fact in sorted(imported_calls(body).items()):
         arity = len(next(call_sites(body, api))[2]) if fact.get('convention') == '__stdcall' else None

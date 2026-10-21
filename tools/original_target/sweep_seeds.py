@@ -71,37 +71,26 @@ def stop_wine(config):
         subprocess.run(['pkill', '-f', 'CL.EXE'], check=False)
 
 
-def compile_batch(config, batch, directory, options, timeout=600):
-    """Compile seeds in one Wine session; returns entries that timed out.
+def compile_batch(config, batch, directory, options, timeout=1800):
+    """Compile seeds in concurrent Wine sessions; returns entries killed as hung.
 
-    A seed that keeps CL busy past the timeout is recorded as hung (the one
-    whose log exists without an object), and the rest of the batch is
-    compiled again without it.
+    The parallel runner's watchdog kills a compiler stuck for minutes on one
+    seed; that seed is recorded as hung and the rest continue.
     """
-    import subprocess
-    from build import wine_command, win
+    from build import wine_parallel, win
     compiler = win(Path(config['compiler_directory']) / 'CL.EXE')
-    hung, pending = [], list(batch)
-    while pending:
-        lines = []
-        for entry in pending:
-            obj = directory / ('%08x.obj' % entry); log = directory / ('%08x.log' % entry)
-            for path in (obj, log):
-                if path.exists(): path.unlink()
-            args = diff.BASE_ARGS + options + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
-                                               win(directory / ('%08x.cpp' % entry))]
-            lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in args), win(log)))
-        try:
-            wine_command(config, directory, lines + ['exit /b 0'], 'sweep-%08x' % pending[0], timeout=timeout)
-            break
-        except subprocess.TimeoutExpired:
-            stop_wine(config)
-            started = [e for e in pending if (directory / ('%08x.log' % e)).exists()]
-            culprit = next((e for e in reversed(started) if not (directory / ('%08x.obj' % e)).exists()), None)
-            if culprit is None:
-                break
-            hung.append(culprit)
-            pending = pending[pending.index(culprit) + 1:]
+    units = []
+    for entry in batch:
+        obj = directory / ('%08x.obj' % entry); log = directory / ('%08x.log' % entry)
+        for path in (obj, log):
+            if path.exists(): path.unlink()
+        args = diff.BASE_ARGS + options + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
+                                           win(directory / ('%08x.cpp' % entry))]
+        units.append(['"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in args), win(log))])
+    receipt = wine_parallel(config, directory, units, 'sweep-%08x' % batch[0], timeout=timeout, hang_seconds=180)
+    hung = []
+    for line in receipt.get('killed_hung_compilers', []):
+        hung += [e for e in batch if ('%08x.cpp' % e) in line]
     return hung
 
 

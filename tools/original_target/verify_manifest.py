@@ -159,6 +159,8 @@ class Audit:
             return self.zero_fill_duplicate(coff, index, section, candidates)
         if section['name'].startswith('.CRT$XC'):
             return self.initializer_entry(coff, section, candidates)
+        if not flags & 0x1000 and flags & 0x40 and not flags & 0x20:
+            return self.defined_data_duplicate(coff, index, section, candidates)
         if not flags & 0x1000 or not flags & 0x60:
             return False
         if flags & 0x80000000 and flags & 0x20:
@@ -196,6 +198,31 @@ class Audit:
             value = matches[0] + addend - (address + offset + 4 if kind == 20 else 0)
             struct.pack_into('<I', data, offset, value & 0xffffffff)
         return bytes(data) == self.original(address, len(data))
+
+    def defined_data_duplicate(self, coff, index, section, candidates):
+        """Initialized data a unit defines (a table written out in source).
+
+        Accepted, never transferred, only when every external symbol it
+        defines is bound and all of them place the section at one original
+        address, the section has no relocations, and its bytes equal the
+        original bytes there.
+        """
+        if section['relocs']:
+            return False
+        defined = [(s['value'], s['name']) for s in coff.symbols.values()
+                   if s['section'] == index and s['storage'] == 2]
+        if not defined:
+            return False
+        references = {}
+        for candidate in candidates.values():
+            references.update(candidate.get('references', {}))
+        bases = {references.get(name, -1) - value for value, name in defined}
+        if len(bases) != 1:
+            return False
+        address = bases.pop()
+        if address < self.base:
+            return False
+        return bytes(section['data']) == self.original(address, len(section['data']))
 
     def zero_fill_duplicate(self, coff, index, section, candidates):
         """Uninitialized data: the empty literal "" (a .bss COMDAT) or globals.

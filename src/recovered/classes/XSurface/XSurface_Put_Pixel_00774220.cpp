@@ -4,7 +4,7 @@
 
 bool XSurface::Put_Pixel(Point2D const &point, int color)
 {
-    void *pixel = Lock(point.X, point.Y);
+    void *pixel = Lock(point);
     if (pixel != 0) {
         if (Bytes_Per_Pixel() == 2) {
             *(unsigned short *)pixel = (unsigned short)color;

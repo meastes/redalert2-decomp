@@ -47,7 +47,7 @@ public:
     virtual bool Unknown_Slot16(int, int, int, int, int, int, int);        // slot 16, 0x004ADE00
     virtual int Unknown_Slot19(int, int, int, int, int, int);              // slot 19, 0x004B0650
     virtual bool Unknown_Slot20(int, int, int, int);                       // slot 20, 0x004B0D30
-    virtual void *Lock(int x = 0, int y = 0);                              // slot 23, 0x004AAC80
+    virtual void *Lock(Point2D point = Point2D(0, 0));                              // slot 23, 0x004AAC80
     virtual bool Unlock();                                                 // slot 24, 0x004AAE40
     virtual bool Can_Lock(int x = 0, int y = 0);                           // slot 25, 0x004AADC0
     virtual int Bytes_Per_Pixel();                                         // slot 28, 0x004AAC60
