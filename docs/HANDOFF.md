@@ -49,7 +49,10 @@ vector templates. Workers deliver plans in `build/class-work/*-plan-*.json`.
    Random3Class, SHAEngine, PKey; surface worker on DSurface completion and
    Display.CPP. Integrate: copy headers from their `shared/` folders, run
    their plans with `accept_sources.py`, build, commit.
-3. **Class queue** after that: CD/DiskSwap (CCFileClass::Error 0x469000),
+3. **Class queue** after that: the movie unit 0x5A1470–0x5A1FBF (a 0x4C-byte
+   VQA wrapper initialised at 0x5A1710, VQMovieHandle/BinkMovieHandle, the
+   filename factories 0x5A1BB0/0x5A1D30; VQA player 0x71Cxxx and Bink wrapper
+   0x42FEE0–0x430820 unrecovered), MSEngine/MS*Anim (0x5AC850–0x5B4670), CD/DiskSwap (CCFileClass::Error 0x469000),
    CDFileClass search-drive statics, then subsystems by original source file
    (`docs/ORIGINAL_SOURCE_FILES.md`).
 
