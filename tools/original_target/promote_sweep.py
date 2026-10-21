@@ -28,7 +28,8 @@ from inventory import Inventory
 from seed_candidate import MARKER, accepted_sources, seed
 import diff_candidate as diff
 
-NAMES = re.compile(r'\b(_?(?:FUN|DAT|PTR)_[0-9a-f]{8}|[su]_\w*_[0-9a-f]{8})\b')
+NAMES = re.compile(r'\b(_?PTR_(?:[A-Za-z]+_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8}|FUN_[0-9a-f]{8}|'
+                   r'[su]_\w*_[0-9a-f]{8})\b')
 CONFIGS = ['original-target.local.json', 'original-target.wine.json', 'original-target.crossover.json']
 
 
@@ -55,7 +56,7 @@ def references(text, entry, catalog_refs):
         if address is None:
             continue
         if name.startswith('FUN_'):
-            refs['?%s@' % name] = address
+            refs['?%s@' % name] = address      # C++ function in some seed namespace
         else:
             refs['_' + name] = address
     for name, value in diff.SOURCE_REF.findall(text):

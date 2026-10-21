@@ -88,6 +88,21 @@ class SeedTests(unittest.TestCase):
         self.assertIn('extern undefined4 __stdcall FUN_00403000(int, int);', text)
         self.assertIn('iVar1 = (int)(FUN_00403000((int)(1), (int)(2)));', text)
 
+    def test_original_ret_n_fixes_convention_and_stack_parameters(self):
+        fit = seed.fit_convention
+        self.assertEqual(fit('__cdecl', ['int a'], 8, False), ('__stdcall', ['int a', 'int unused_1']))
+        self.assertEqual(fit('__stdcall', ['int a'], 0, False), ('__cdecl', ['int a']))
+        self.assertEqual(fit('__thiscall', ['void *this', 'double d'], 8, True), ('__thiscall', ['void *this', 'double d']))
+        self.assertEqual(fit('__thiscall', ['void *this'], 4, True), ('__thiscall', ['void *this', 'int unused_0']))
+        self.assertEqual(fit('__cdecl', ['int a'], None, False), ('__cdecl', ['int a']))
+
+    def test_ghidra_nonnegative_tests_become_ge_zero(self):
+        n = seed.nonnegative_tests
+        self.assertEqual(n('if (-1 < iVar1) {'), 'if (iVar1 >= 0) {')
+        self.assertEqual(n('if ((-1 < *(int *)(p + 4)) && (b)) {'), 'if ((*(int *)(p + 4) >= 0) && (b)) {')
+        self.assertEqual(n('z = f(-1 < q, 2);'), 'z = f(q >= 0, 2);')
+        self.assertEqual(n('x = y-1 < z;'), 'x = y-1 < z;')      # subtraction, not a -1 literal
+
     def test_partial_fields_and_assignments_are_spelled_for_cplusplus(self):
         body = '{\n  uint uVar1;\n  short sVar2;\n  uVar1 = (int *)0x10;\n  sVar2 = local_14._2_2_;\n}'
         body = seed.PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (

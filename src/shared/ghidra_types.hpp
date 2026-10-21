@@ -31,6 +31,10 @@ typedef int BOOL;
 typedef unsigned short WORD;
 typedef unsigned char BYTE;
 typedef void *HWND, *HANDLE, *HINSTANCE, *HMODULE, *LPVOID, *HDC, *HKEY;
+typedef char CHAR;
+typedef unsigned int LCID;
+typedef long LONG;
+struct tagRECT { LONG left, top, right, bottom; };
 typedef char *LPSTR;
 typedef const char *LPCSTR;
 
