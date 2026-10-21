@@ -10,12 +10,12 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 6,862 |
-| Matched C/C++ body bytes | 223,218 (5.92% of .text) |
-| Frozen padding bytes | 58,228 |
-| Original .text scaffold bytes | 3,488,359 |
+| Accepted regions | 7,199 |
+| Matched C/C++ body bytes | 235,303 (6.24% of .text) |
+| Frozen padding bytes | 60,035 |
+| Original .text scaffold bytes | 3,474,467 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 40 |
+| Compiler populations | 42 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -29,6 +29,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `6663b848` | 2026-10-20 15:57 -0500 | 6,806 | 220,115 | +395 | 989 |
 | `b0278f4a` | 2026-10-20 16:49 -0500 | 6,823 | 222,182 | +2,067 | 2,352 |
 | `2fab41ad` | 2026-10-20 17:30 -0500 | 6,834 | 222,597 | +415 | 616 |
+| `dcf425b5` | 2026-10-20 19:35 -0500 | 6,862 | 223,218 | +621 | 298 |
 
 <!-- /generated:status -->
 

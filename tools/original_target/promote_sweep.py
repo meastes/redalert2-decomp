@@ -105,12 +105,17 @@ def main():
         if obj is None or not clean_object(obj, entry):
             skipped[row['entry']] = 'object emits data/extra code'; continue
         directory, bound = inventory.function(entry)
+        if not bound['name'].startswith('FUN_'):
+            # Ghidra-named entries (operator_new, CRT helpers) belong to the
+            # library ledger, not automated game-source promotion.
+            skipped[row['entry']] = 'named library/analysis symbol ' + bound['name']; continue
         if not bound.get('entry_references'):
             skipped[row['entry']] = 'no entry references in inventory'; continue
         by_pass.setdefault(directory, []).append((entry, bound))
     output.mkdir(parents=True)
     catalog_refs = diff.canonical_references(catalog)
     summary = dict(skipped=skipped, populations=[])
+    compiled = []
     next_population = max(int(p['id'].split('-')[1]) for p in catalog['populations']) + 1
     for directory, entries in sorted(by_pass.items()):
         label = directory.name
@@ -137,10 +142,13 @@ def main():
                           source_model='ghidra-seed-sweep-v1', candidates=candidates)
         manifest_path = output / label / 'manifest.json'
         manifest_path.write_text(json.dumps(population, indent=1))
-        receipt = compile_population(manifest_path, output / label / 'compile', config)
+        compiled.append((label, population, manifest_path, gaps_path, len(candidates),
+                         compile_population(manifest_path, output / label / 'compile', config)))
+    # Install only after every population compiled and passed its strict audit.
+    for label, population, manifest_path, gaps_path, count, receipt in compiled:
         accepted_doc = json.loads(Path(receipt['accepted_manifest']).read_bytes())
         if not accepted_doc['accepted']:
-            summary['populations'].append(dict(pass_=label, candidates=len(candidates), accepted=0)); continue
+            summary['populations'].append(dict(pass_=label, candidates=count, accepted=0)); continue
         population_id = 'population-%02d' % next_population; next_population += 1
         catalog['populations'].append(dict(id=population_id, inventory_sha256=population['inventory_sha256'],
                                            gaps_sha256=population['gap_inventory_sha256'],
@@ -166,7 +174,7 @@ def main():
                 document['populations'][population_id] = dict(inventory=population['inventory'],
                                                                gaps=str(gaps_path.relative_to(REPOSITORY)))
                 path.write_text(json.dumps(document, indent=2) + '\n')
-        summary['populations'].append(dict(pass_=label, population=population_id, candidates=len(candidates),
+        summary['populations'].append(dict(pass_=label, population=population_id, candidates=count,
                                            accepted=len(accepted_doc['accepted']),
                                            body_bytes=accepted_doc['body_bytes'],
                                            padding_bytes=accepted_doc['frozen_padding_bytes']))

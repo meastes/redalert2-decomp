@@ -32,12 +32,14 @@ identical to CrossOver.
 
 ## Next work, in order
 
-1. **Sweep and promote.** `promote_sweep.py --sweep DIR --output private/...`
-   freezes populations from a sweep's byte-exact rows, runs strict acceptance
-   and installs passing seeds as `src/recovered/<entry>.cpp`. The trial sweep
-   promoted 28 of 34 (621 body + 144 padding bytes, populations 39/40); four
-   missed only on frozen padding, two lack inventory entry references. The
-   full sweep (`build/sweep/`) runs next; promote its exact rows the same way.
+1. **Sweep and promote (done once).** The full sweep (`build/sweep/`, 8,000
+   functions, ~85 min) found 444 byte-exact seeds and 448 near misses ≥75
+   (29,610 bytes). `promote_sweep.py` accepted 337 (12,085 body + 1,807 padding
+   bytes, populations 41/42) on top of the trial's 28. Of the rest, 82 missed
+   strict acceptance (mostly frozen padding), 22 lack inventory entry
+   references and 3 are Ghidra-named library functions (library ledger).
+   Rerun the sweep after seed-generator improvements; it is resumable per
+   output directory.
 2. **Work the near-miss queue** (score ≥75) with `diff_candidate.py --watch`.
 3. **Class sweeps.** Start with the 135-slot vtable hierarchy in
    `build/classes/classes.md` (`0079cbbc`, `007addf8`, `007a3540`, `007a12a0`,
