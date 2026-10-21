@@ -32,29 +32,29 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Next work, in order
 
-State (2026-10-21): see STATUS.md. Readable class units: file family
-(RawFile/BufferIO/CD/CC file classes, Buffer), Straw/Pipe and the
-LCW/LZO/Blowfish/PK/Random stream classes, INIClass (complete), Wstring,
-MixFileClass<CCFileClass>, Surface/XSurface/BSurface/DSurface (partial),
-vector templates. Workers deliver plans in `build/class-work/*-plan-*.json`.
+State: see STATUS.md. Readable class units so far: file classes, Straw/Pipe
+and the LCW/LZO/Blowfish/PK/Random streams, SHA/PKey/MPMath, INIClass,
+Wstring, MixFileClass, the Surface/XSurface/BSurface/DSurface hierarchy and
+blitters, Blit.cpp, WWMouseClass, movie playback, PixelFX, MSFont, MSAnim
+(partial), MSEngine, MSChoice (partial), message box, CD.CPP, cdctrl.cpp,
+WWKeyboardClass (partial), vector templates. Worker plans live in
+`build/class-work/*-plan-*.json`.
 
-1. **Automated population** (resumable): `sweep_seeds.py` seeds and scores;
-   `repair_seeds.py` fixes compile failures from CL diagnostics;
-   `permute_seeds.py` (signedness, global signedness, comparison order)
-   turns near misses exact; `promote_sweep.py` accepts exact rows (rows with
-   a `source` field use that adjusted source). Then `organize_by_class.py`,
-   build, commit. In flight: `build/permute-near` (near misses of sweep2,
-   pass5b), then permute the repaired near misses (`build/repair-*`).
-2. **Workers** (two background subagents): stream worker on LZO do_compress,
-   Random3Class, SHAEngine, PKey; surface worker on DSurface completion and
-   Display.CPP. Integrate: copy headers from their `shared/` folders, run
-   their plans with `accept_sources.py`, build, commit.
-3. **Class queue** after that: the movie unit 0x5A1470–0x5A1FBF (a 0x4C-byte
-   VQA wrapper initialised at 0x5A1710, VQMovieHandle/BinkMovieHandle, the
-   filename factories 0x5A1BB0/0x5A1D30; VQA player 0x71Cxxx and Bink wrapper
-   0x42FEE0–0x430820 unrecovered), MSEngine/MS*Anim (0x5AC850–0x5B4670), CD/DiskSwap (CCFileClass::Error 0x469000),
-   CDFileClass search-drive statics, then subsystems by original source file
-   (`docs/ORIGINAL_SOURCE_FILES.md`).
+1. **Workers in flight:** WWKeyboardClass completion (`wwkeyboard-plan-w2`),
+   MapStage loader + MSChoice vectors (`mschoice-plan-w2`), then MSAnim slots.
+   Integrate: copy headers from their `shared/` folders, run their plans with
+   `accept_sources.py`, build, commit.
+2. **Automated population** (resumable): `sweep_seeds.py` → `repair_seeds.py`
+   → `permute_seeds.py` → `promote_sweep.py`. Sweep 3 (all unrecovered, with
+   owner recovery) is done; yields are now small, so improve the generator
+   from `nearclass`-style analysis of the remaining near misses (register
+   allocation and loop rotation dominate) before another full sweep.
+3. **Class queue:** game subsystems by original source file
+   (`docs/ORIGINAL_SOURCE_FILES.md`), starting with small self-contained
+   files; remaining near misses are listed in each family's NOTES.md.
+4. **Debt:** two names for the object at 0x839C68 (`mouse.hpp` WWMouse,
+   `ms_engine.hpp`, `movie_globals.hpp`); ~5,400 address-named discovery
+   sources still in Ghidra-seed form.
 
 Audit capabilities added this phase (all in `verify_manifest.py`): verified
 COMDAT duplicates (vtables, literals, `??_G`), vtable slots naming
