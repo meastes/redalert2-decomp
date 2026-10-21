@@ -1,6 +1,6 @@
 # Original-target batch A4 — initialization and guarded offsets
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This batch follows [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md). The sustained
 base original-target recovery goal remains active and incomplete.
@@ -159,4 +159,4 @@ helper calling conventions/intrinsic lowering independently; do not presume
 ordinary cdecl stack arguments for x87 register-helper calls. Shared symbols,
 class/API/ABI and library/code/data classification remain incomplete. Most
 program code remains original scaffold, so A4 does not meet the full-phase
-completion criteria in [process](ORIGINAL_TARGET_PROCESS.md).
+completion criteria in [process](../ORIGINAL_TARGET_PROCESS.md).

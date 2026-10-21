@@ -1,6 +1,6 @@
 # Original-target batch A5 — affine and chained FP wrappers
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This batch follows [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md). The sustained
 base original-target decompilation goal remains active and incomplete.
@@ -160,7 +160,7 @@ virtual-domain evidence are preserved; no broad unchanged matrix regeneration.
 The remaining source, classifications, ABI/types and library/assembly exceptions
 still contradict full-phase completion. Re-filtered recurring families identify
 next useful work; an exact source batch and original-byte reconstruction do not
-complete [the phase](ORIGINAL_TARGET_PROCESS.md).
+complete [the phase](../ORIGINAL_TARGET_PROCESS.md).
 
 The current-rank refresh is `goal-coverage-a5/remaining-shapes-after-a5.jsonl`,
 SHA256 `42577c686a33733a188941926f47585c34bb13bdbecb95b22fb1223f4458e65e`:

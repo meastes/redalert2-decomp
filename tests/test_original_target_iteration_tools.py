@@ -1,0 +1,127 @@
+"""Synthetic checks for the scratch iteration tools (no game bytes, no compiler)."""
+from datetime import datetime, timezone
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/original_target'))
+import capstone
+import class_inventory
+import diff_candidate as diff
+from inventory import Inventory
+import seed_candidate as seed
+import status
+
+DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+
+
+class DiffScoringTests(unittest.TestCase):
+    def test_address_names_bind_only_declared_address_forms(self):
+        self.assertEqual(diff.address_from_name('?FUN_00402000@@YIXPAX@Z'), 0x402000)
+        self.assertEqual(diff.address_from_name('_DAT_00830b50'), 0x830b50)
+        self.assertEqual(diff.address_from_name('_data_402190_4022c0'), 0x4022c0)
+        self.assertEqual(diff.address_from_name('_s_Warning__deadlock_00801318'), 0x801318)
+        # An owner suffix names the caller, not the callee: never guess from it.
+        self.assertIsNone(diff.address_from_name('?target@Call_402190_0@@QAEIXZ'))
+
+    def test_relocations_resolve_absolute_and_relative_and_leave_unknowns_wild(self):
+        raw = bytes.fromhex('e800000000') + bytes.fromhex('a100000000')
+        symbols = {0: dict(name='?FUN_00401100@@YAXXZ'), 1: dict(name='_mystery')}
+        data, unresolved = diff.resolve(raw, [(1, 0, 20), (6, 1, 6)], symbols, 0x401000, {})
+        self.assertEqual(struct.unpack_from('<i', data, 1)[0], 0x401100 - (0x401000 + 5))
+        self.assertEqual(unresolved, {6: '_mystery'})
+        rows = diff.disassemble(DECODER, data, 0x401000, unresolved)
+        self.assertEqual(rows[1]['text'], 'mov ?_mystery')
+        self.assertEqual(rows[1]['loose'], 'mov A')
+
+    def test_identical_code_scores_100_and_register_swaps_keep_shape(self):
+        original = diff.disassemble(DECODER, bytes.fromhex('8b4104c3'), 0x401000)   # mov eax,[ecx+4]; ret
+        same = diff.disassemble(DECODER, bytes.fromhex('8b4104c3'), 0x401000)
+        swapped = diff.disassemble(DECODER, bytes.fromhex('8b4204c3'), 0x401000)    # mov eax,[edx+4]; ret
+        self.assertEqual(diff.score(original, same)[0]['score'], 100.0)
+        result, pairs = diff.score(original, swapped)
+        self.assertEqual(result['score'], 50.0)
+        self.assertEqual(result['shape_score'], 100.0)
+        self.assertEqual(result['first_difference'], 0)
+        self.assertEqual([p[0] for p in pairs], ['|', ' '])
+
+    def test_alignment_nops_are_split_from_the_body_only_beyond_its_length(self):
+        self.assertEqual(diff.split_padding(bytes.fromhex('c3909090'), 1), (b'\xc3', 3))
+        # A NOP inside the original body length is code, not padding.
+        self.assertEqual(diff.split_padding(bytes.fromhex('90c390'), 2), (bytes.fromhex('90c3'), 1))
+
+
+class SeedTests(unittest.TestCase):
+    def inventory(self, root, exports):
+        (root / 'decompiled').mkdir(parents=True)
+        (root / 'functions.jsonl').write_text('')
+        for entry, text in exports.items():
+            (root / 'decompiled' / ('%08x.c' % entry)).write_text(text)
+        return Inventory([root])
+
+    def test_thiscall_owner_and_callees_become_members_with_casts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            inventory = self.inventory(Path(temp), {
+                0x401000: 'void __thiscall FUN_00401000(int param_1,int param_2)\n\n{\n'
+                          '  int iVar1;\n  iVar1 = FUN_00402000(param_1 + 4,&param_2);\n'
+                          '  *(int *)(param_1 + 8) = iVar1 + DAT_00830b50;\n  return;\n}\n',
+                0x402000: 'int * __thiscall FUN_00402000(void *this,short *param_1)\n\n{\n  return 0;\n}\n'})
+            text = seed.seed(0x401000, inventory, {0x402000: 'src/recovered/x.cpp'})
+        self.assertIn('struct Owner_00401000 { void FUN_00401000(int param_2); };', text)
+        self.assertIn('int param_1 = (int)this;', text)
+        self.assertIn('struct Callee_00402000 { undefined4 FUN_00402000(short *param_1); };', text)
+        self.assertIn('((Callee_00402000*)(param_1 + 4))->FUN_00402000((short *)(&param_2))', text)
+        self.assertIn('extern "C" undefined4 DAT_00830b50;', text)
+        self.assertIn('accepted canonical source: src/recovered/x.cpp', text)
+
+    def test_arity_mismatch_becomes_an_overload_and_void_results_used_become_values(self):
+        with tempfile.TemporaryDirectory() as temp:
+            inventory = self.inventory(Path(temp), {
+                0x401000: 'int __cdecl FUN_00401000(void)\n\n{\n  int iVar1;\n'
+                          '  iVar1 = FUN_00403000(1,2);\n  return iVar1;\n}\n',
+                0x403000: 'void __stdcall FUN_00403000(int param_1)\n\n{\n  return;\n}\n'})
+            text = seed.seed(0x401000, inventory, {})
+        self.assertIn('extern undefined4 __stdcall FUN_00403000(int, int);', text)
+        self.assertIn('iVar1 = (int)(FUN_00403000((int)(1), (int)(2)));', text)
+
+    def test_partial_fields_and_assignments_are_spelled_for_cplusplus(self):
+        body = '{\n  uint uVar1;\n  short sVar2;\n  uVar1 = (int *)0x10;\n  sVar2 = local_14._2_2_;\n}'
+        body = seed.PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (
+            seed.PARTIAL_TYPES[m.group(3)], m.group(1), m.group(2)), body)
+        body = seed.cast_assignments(body, [])
+        self.assertIn('uVar1 = (uint)((int *)0x10);', body)
+        self.assertIn('sVar2 = (short)((*(ushort*)((char*)&local_14 + 2)));', body)
+
+
+class ClassInventoryTests(unittest.TestCase):
+    def test_runs_split_at_each_stored_vtable_address(self):
+        entries = {0x401000, 0x401010, 0x401020}
+        data = struct.pack('<6I', 0, 0x401000, 0x401010, 0x401020, 0x401000, 7)
+        runs = list(class_inventory.pointer_runs(data, 0x7a0000, entries))
+        self.assertEqual(runs, [(0x7a0004, [0x401000, 0x401010, 0x401020, 0x401000])])
+        split = list(class_inventory.split_runs(runs, {0x7a0004: [1], 0x7a000c: [2]}))
+        self.assertEqual(split, [(0x7a0004, [0x401000, 0x401010]), (0x7a000c, [0x401020, 0x401000])])
+
+    def test_only_memory_immediate_stores_count_as_vptr_writes(self):
+        # mov dword ptr [esi], 0x7a0004 ; push 0x7a0004 (not a store)
+        text = bytes.fromhex('c70604007a00') + bytes.fromhex('6804007a00')
+        self.assertEqual(class_inventory.store_sites(DECODER, text, 0x401000, 0x7a0004), [0x401000])
+
+
+class StatusTests(unittest.TestCase):
+    def test_render_reports_scaffold_and_hourly_rate(self):
+        catalog = dict(regions=[dict(body_bytes=100, padding_bytes=4, population='p1')])
+        start = datetime(2026, 10, 20, 12, tzinfo=timezone.utc)
+        rows = [dict(commit='a', time=start, subject='', regions=0, body=0, padding=0),
+                dict(commit='b', time=start.replace(hour=14), subject='', regions=1, body=100, padding=4)]
+        text = status.render(catalog, 1000, rows)
+        self.assertIn('| Original .text scaffold bytes | 896 |', text)
+        self.assertIn('| `b` |', text)
+        self.assertIn('| +100 | 50 |', text)
+        self.assertTrue(text.startswith(status.BEGIN) and text.endswith(status.END))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -6,7 +6,7 @@ The commands and ignored scripts below are preserved historical evidence, not th
 
 All paths below are local research state; proprietary inputs/generated outputs
 remain ignored. Tracked docs contain summaries, paths, hashes and commands only.
-Active policy: [process](ORIGINAL_TARGET_PROCESS.md), [evidence](RECOVERY.md).
+Active policy: [process](../ORIGINAL_TARGET_PROCESS.md), [evidence](../RECOVERY.md).
 
 ## Exact supplied target
 
@@ -149,7 +149,7 @@ whole-game denominator. Exact accepted interval bytes and their recorded boundar
 hypothesis scopes remain distinct. Library/game classification is unresolved.
 No gameplay, full decompilation, native port or pristine authenticity claim follows.
 
-For next work use [HANDOFF.md](HANDOFF.md), full completion criteria in
-[ORIGINAL_TARGET_PROCESS.md](ORIGINAL_TARGET_PROCESS.md) and the prepared
-[goal condition](ORIGINAL_TARGET_GOAL.md). Documentation-only updates should verify
+For next work use [HANDOFF.md](../HANDOFF.md), full completion criteria in
+[ORIGINAL_TARGET_PROCESS.md](../ORIGINAL_TARGET_PROCESS.md) and the prepared
+[goal condition](../ORIGINAL_TARGET_GOAL.md). Documentation-only updates should verify
 these existing artifacts/commands without rerunning unchanged expensive matrices.

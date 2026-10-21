@@ -29,14 +29,14 @@ pristine authenticity remain separate. No original game was launched.
 
 ## Concrete architecture and historical knowledge reused
 
-[The storage header](../src/shared/word_storage_layout.hpp) now declares one
+[The storage header](../../src/shared/word_storage_layout.hpp) now declares one
 observed16-byte owned-storage prefix and24-byte view. All17 new copy methods
 use it. Seven initializer/copy pairs share both original base and derived table
 identities, actual clear-slot association and observed layout/ABI; each pair is
 now declared on one owner class, including
-[initialization0046D1F0](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp)
-and [copy0046CE20](../src/recovered/word_storage/CopyWordStorage_0046ce20.cpp).
-The other ten copy owners remain distinct. The [family map](../manifests/source_families.json)
+[initialization0046D1F0](../../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp)
+and [copy0046CE20](../../src/recovered/word_storage/CopyWordStorage_0046ce20.cpp).
+The other ten copy owners remain distinct. The [family map](../../manifests/source_families.json)
 records all seven pairs. This is actual shared C++ structure, not only navigation.
 Original concrete game/class names and fields0c/10/14 remain qualified.
 
@@ -48,29 +48,29 @@ Eleven actual clear targets are mapped; nine already have accepted sources.
 Allocator782017 remains a bound external dependency; complete class lifetime and
 heap implementation are not claimed.
 
-[Terrain lifecycle1.006](../historical/native-reconstruction/docs/TERRAIN_LIFECYCLE_1006.md)
+[Terrain lifecycle1.006](../../historical/native-reconstruction/docs/TERRAIN_LIFECYCLE_1006.md)
 checks the exact e641target mapping for the earlier disc
-[lifecycle/vector understanding](../historical/native-reconstruction/docs/LIFECYCLE.md).
-[Alpha lifecycle](../historical/native-reconstruction/docs/ALPHA_LIFECYCLE_1006.md)
-and [deferred vector types](../historical/native-reconstruction/src/sim/MissionTag.hpp)
+[lifecycle/vector understanding](../../historical/native-reconstruction/docs/LIFECYCLE.md).
+[Alpha lifecycle](../../historical/native-reconstruction/docs/ALPHA_LIFECYCLE_1006.md)
+and [deferred vector types](../../historical/native-reconstruction/src/sim/MissionTag.hpp)
 provide established capacity/ownership/count vocabulary. Supplied heap/growth,
 native callback APIs and partial proof domains do not establish these concrete
 copy classes or tail-field meanings. Actual copy/A11 table operands were checked
 independently before pairing declarations.
 
-[The gadget/message header](../src/shared/message_gadget_layout.hpp) replaces
+[The gadget/message header](../../src/shared/message_gadget_layout.hpp) replaces
 isolated opaque helper owners with observed0x24 gadget/0x4c node declarations.
-[Admission004CF240](../src/recovered/gadgets/AdmitDirtyOrForcedDraw_004cf240.cpp)
+[Admission004CF240](../../src/recovered/gadgets/AdmitDirtyOrForcedDraw_004cf240.cpp)
 uses raw32 force and dirty1c, clearing dirty only on success and returning full32
-truth. [Focus004CF630](../src/recovered/messages/IsFocusedMessageNode_004cf630.cpp)
+truth. [Focus004CF630](../../src/recovered/messages/IsFocusedMessageNode_004cf630.cpp)
 compares this with live global865FF8. Constructor declarations record inspected
 ABI/base projection; their bodies are **not** accepted. No complete class claim.
 
-Historical [message drawing](../historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md)
+Historical [message drawing](../../historical/native-reconstruction/docs/MESSAGE_NODE_DRAWING_1006.md)
 on the same e641target establishes6F1620→4CF240/4CF630/4FF050. The known4FF050
 HSV-to-RGB algorithm/name and retained6,912-case domain come from
-[shadow/color1.006](../historical/native-reconstruction/docs/SHADOW_COLOR_1006.md)
-and [PlayerColor](../historical/native-reconstruction/src/render/PlayerColor.cpp).
+[shadow/color1.006](../../historical/native-reconstruction/docs/SHADOW_COLOR_1006.md)
+and [PlayerColor](../../historical/native-reconstruction/src/render/PlayerColor.cpp).
 Those proofs were consulted rather than rediscovered or rerun; the HSV source
 model and boundary still failed current matching. Exact image connections alone
 do not establish coherent classes/ownership or make later porting mechanical.

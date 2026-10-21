@@ -3,16 +3,16 @@
 Bounded correction after `836edc7b`, while the full recovery goal remains paused
 and unchanged. Exactly **823 already-understood sources** move to descriptive
 actual filenames in conservative purpose directories. No source contents change.
-The [move ledger](../manifests/accepted_source_path_moves_20261020.json) records
+The [move ledger](../../manifests/accepted_source_path_moves_20261020.json) records
 every original/new path and unchanged source SHA256; historical private
 experiments, manifests and receipts remain unchanged.
 
 | Supported family | Files | Representative current path |
 | --- | ---: | --- |
-| Guarded scaled offset | 331 | [GetGuardedScaledOffset_0040b210.cpp](../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp) |
-| Word equality | 154 | [EqualWordSequences_0040b610.cpp](../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp) |
-| Word search | 304 | [FindFirstWordIndexGuarded_0040b730.cpp](../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp) |
-| COM persistence | 34 | [SavePersistableCollection_00658940.cpp](../src/recovered/persistence/SavePersistableCollection_00658940.cpp) |
+| Guarded scaled offset | 331 | [GetGuardedScaledOffset_0040b210.cpp](../../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp) |
+| Word equality | 154 | [EqualWordSequences_0040b610.cpp](../../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp) |
+| Word search | 304 | [FindFirstWordIndexGuarded_0040b730.cpp](../../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp) |
+| COM persistence | 34 | [SavePersistableCollection_00658940.cpp](../../src/recovered/persistence/SavePersistableCollection_00658940.cpp) |
 
 For example, `src/recovered/00658940.cpp` becomes
 `src/recovered/persistence/SavePersistableCollection_00658940.cpp`. No copies or

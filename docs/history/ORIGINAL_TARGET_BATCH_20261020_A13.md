@@ -21,8 +21,8 @@ certified function counts or a whole-game percentage. Native adaptation is later
 
 Actual canonical paths, compiler options, decorated symbols and numeric reference
 bindings are in `manifests/original_target.json`; the
-[source index](RECOVERED_SOURCE_INDEX.md) and
-[family map](../manifests/source_families.json) explain supported relationships.
+[source index](../RECOVERED_SOURCE_INDEX.md) and
+[family map](../../manifests/source_families.json) explain supported relationships.
 Existing admission/focus and all previous body bytes retain their recovery credit.
 
 The successful construction mechanism uses actual C++ constructors/member

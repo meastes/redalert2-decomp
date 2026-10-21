@@ -1,6 +1,6 @@
 # Original-target batch A1 — 2026-10-20
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 The user activated the sustained recovery goal after process commit `73b48f5`.
 This accepted batch advances that goal; full decompilation remains incomplete.
@@ -70,7 +70,7 @@ PYTHONDONTWRITEBYTECODE=1 private/matching-pilot/20261020T123117Z/env/bin/python
 
 Expected exit0, new `build/union-*` receipts and exact target size/hash, with55,509
 source-body bytes. Existing CrossOver local-socket escalation and compiler.lock
-rules apply. [Build setup](ORIGINAL_TARGET_BUILD.md) documents tools and frozen
+rules apply. [Build setup](../ORIGINAL_TARGET_BUILD.md) documents tools and frozen
 inputs. Do not pass a combined union manifest to a single-population source driver.
 
 ## Tracked acceptance tools and review
@@ -137,4 +137,4 @@ Continue broad recovery using ranked remaining families, including global FP
 initialization/conversion and additional control flow, while refining boundary/
 library classification independently. No phase-completion claim: required game
 code scaffold, unresolved types/ABIs and unexamined categories remain. See
-[STATUS.md](STATUS.md) and [HANDOFF.md](HANDOFF.md) for the active continuation.
+[STATUS.md](../STATUS.md) and [HANDOFF.md](../HANDOFF.md) for the active continuation.

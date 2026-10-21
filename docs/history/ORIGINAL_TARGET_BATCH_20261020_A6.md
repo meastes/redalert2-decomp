@@ -1,6 +1,6 @@
 # Original-target batch A6 — cleanup and request wrappers
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 This batch follows [A5](ORIGINAL_TARGET_BATCH_20261020_A5.md). The sustained
 base original-target goal remains active and incomplete.
@@ -180,7 +180,7 @@ nine body-without-instruction bytes remain unresolved. Existing virtual evidence
 and the separate A5 25-byte helper-identity sidecar remain intact. The new 13
 original-gap refusals and four copy misses remain explicit in their frozen inputs.
 Most code and substantial classification/ABI work remain, so A6 does not complete
-[the phase](ORIGINAL_TARGET_PROCESS.md).
+[the phase](../ORIGINAL_TARGET_PROCESS.md).
 
 The owner cheaply refreshed existing recurring-shape ranks against 6,522 accepted
 extents in `owner-rank-a6/remaining-shapes-after-a6.jsonl`, SHA256

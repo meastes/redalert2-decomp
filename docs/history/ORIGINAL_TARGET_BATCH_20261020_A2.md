@@ -1,6 +1,6 @@
 # Original-target batch A2 — global FP recovery
 
-Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](ORIGINAL_TARGET_BUILD.md).
+Historical batch record: lifecycle and commands below describe that batch. Current authority, paused goal status and canonical build are in [HANDOFF.md](../HANDOFF.md) and [ORIGINAL_TARGET_BUILD.md](../ORIGINAL_TARGET_BUILD.md).
 
 Accepted after [A1](ORIGINAL_TARGET_BATCH_20261020_A1.md), 2026-10-20. The sustained
 goal remains active; this is another exact-source batch, not phase completion.

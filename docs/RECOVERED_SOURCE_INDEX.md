@@ -10,10 +10,10 @@ is authoritative for every entry's source, symbol, population/options and hashes
 
 | Supported purpose | Sources | Representative named entry and source | Existing evidence |
 | --- | ---: | --- | --- |
-| Guarded scaled unsigned address difference | 331 | `GetGuardedScaledOffset_0040b210`, VA `0x0040b210`, [GetGuardedScaledOffset_0040b210.cpp](../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp) | [A4](ORIGINAL_TARGET_BATCH_20261020_A4.md) |
-| Compare counted word sequences | 154 | `EqualWordSequences_0040b610`, VA `0x0040b610`, [EqualWordSequences_0040b610.cpp](../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
-| Find first matching word index | 304 | `FindFirstWordIndexGuarded_0040b730`, VA `0x0040b730`, [FindFirstWordIndexGuarded_0040b730.cpp](../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp); ordinary `FindFirstWordIndex_0040b840`, [FindFirstWordIndex_0040b840.cpp](../src/recovered/word_sequences/FindFirstWordIndex_0040b840.cpp) | [A3](ORIGINAL_TARGET_BATCH_20261020_A3.md) |
-| Save persistable collections through COM | 34 | `SavePersistableCollection_00658940`, VA `0x00658940`, [SavePersistableCollection_00658940.cpp](../src/recovered/persistence/SavePersistableCollection_00658940.cpp) | [A11](ORIGINAL_TARGET_BATCH_20261020_A11.md) |
+| Guarded scaled unsigned address difference | 331 | `GetGuardedScaledOffset_0040b210`, VA `0x0040b210`, [GetGuardedScaledOffset_0040b210.cpp](../src/recovered/address_offsets/GetGuardedScaledOffset_0040b210.cpp) | [A4](history/ORIGINAL_TARGET_BATCH_20261020_A4.md) |
+| Compare counted word sequences | 154 | `EqualWordSequences_0040b610`, VA `0x0040b610`, [EqualWordSequences_0040b610.cpp](../src/recovered/word_sequences/EqualWordSequences_0040b610.cpp) | [A3](history/ORIGINAL_TARGET_BATCH_20261020_A3.md) |
+| Find first matching word index | 304 | `FindFirstWordIndexGuarded_0040b730`, VA `0x0040b730`, [FindFirstWordIndexGuarded_0040b730.cpp](../src/recovered/word_sequences/FindFirstWordIndexGuarded_0040b730.cpp); ordinary `FindFirstWordIndex_0040b840`, [FindFirstWordIndex_0040b840.cpp](../src/recovered/word_sequences/FindFirstWordIndex_0040b840.cpp) | [A3](history/ORIGINAL_TARGET_BATCH_20261020_A3.md) |
+| Save persistable collections through COM | 34 | `SavePersistableCollection_00658940`, VA `0x00658940`, [SavePersistableCollection_00658940.cpp](../src/recovered/persistence/SavePersistableCollection_00658940.cpp) | [A11](history/ORIGINAL_TARGET_BATCH_20261020_A11.md) |
 
 Each family map lists all member addresses; the canonical manifest supplies all
 current descriptive names, decorated symbols and source paths. To list a family:
@@ -75,7 +75,7 @@ enough to name even though the original developer/class names are unknown.
 
 ## Existing readable initialization and explicit deferrals
 
-The 17 A11 [word-storage initializers](ORIGINAL_TARGET_BATCH_20261020_A11.md), for
+The 17 A11 [word-storage initializers](history/ORIGINAL_TARGET_BATCH_20261020_A11.md), for
 example `WordStorage_0046d1f0::initialize` in
 [0046d1f0.cpp](../src/recovered/word_storage/InitializeWordStorage_0046d1f0.cpp), are linked here without source changes
 in this pass. They preserve wrapped allocation sizing, supplied-storage selection,
@@ -88,8 +88,8 @@ broader game relationships are deferred rather than given speculative names.
 Cleanup field-role ambiguity and guarded global-copy aliases do not become new
 research assignments in this pass. Existing failures/refusals remain excluded.
 
-The [filename correction](ACCEPTED_SOURCE_PATHS_20261020.md) records byte-identical
-moves and current build verification. The [catch-up record](ACCEPTED_SOURCE_CATCHUP_20261020.md) reports prior source changes,
+The [filename correction](history/ACCEPTED_SOURCE_PATHS_20261020.md) records byte-identical
+moves and current build verification. The [catch-up record](history/ACCEPTED_SOURCE_CATCHUP_20261020.md) reports prior source changes,
 regeneration/compile checks and limits. This is a finite navigation/source-quality
 improvement, not a claim that the remaining program or game architecture is understood.
 
@@ -109,7 +109,7 @@ sizes, live source/backing reads, unknown tail words and final dispatch identity
 Nine actual clear children already have accepted sources; two A6 boundary
 refusals remain original scaffold. Historical capacity/ownership vocabulary is
 reused at its exact-target scope, without importing native callback APIs or
-claiming the unknown tail meanings. See [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md)
+claiming the unknown tail meanings. See [A12](history/ORIGINAL_TARGET_BATCH_20261020_A12.md)
 for exact matching, source connections, costs and gaps as separate results.
 
 ## Connected message/gadget helpers (A12)
@@ -122,7 +122,7 @@ record the actual base projection and inspected constructor ABI; the constructor
 source bodies were unmatched at A12; A13 below adds them. No complete class/draw/HSV claim follows.
 Admission consumes raw32 force or the dirty byte, clears dirty only on success,
 and returns full32 truth. Focus compares this with the live global owner word.
-See [A12](ORIGINAL_TARGET_BATCH_20261020_A12.md) for historical proof reuse and limits.
+See [A12](history/ORIGINAL_TARGET_BATCH_20261020_A12.md) for historical proof reuse and limits.
 
 ## Connected construction, links and font state (A13)
 
@@ -156,7 +156,7 @@ reads/stores, including alias-sensitive access. These operations connect the
 historically inspected font/message path without adopting native service APIs.
 
 The larger drawing parent006F1620, HSV conversion and flag-refresh helpers remain
-unrecovered after bounded attempts. [A13](ORIGINAL_TARGET_BATCH_20261020_A13.md)
+unrecovered after bounded attempts. [A13](history/ORIGINAL_TARGET_BATCH_20261020_A13.md)
 records strict coverage separately from these source relationships and failures.
 
 ## Typed element-array construction (A14)
@@ -175,7 +175,7 @@ The allocator binds original `782017`; its implementation remains unrecovered.
 VC6 emits an unused vector-construction iterator as well. Its complete original
 48-byte identity and metadata-only references justify explicit prelink omission,
 with zero source/library/image credit; original `40AED0` stays scaffold.
-[Batch A14](ORIGINAL_TARGET_BATCH_20261020_A14.md) separates constructor matches,
+[Batch A14](history/ORIGINAL_TARGET_BATCH_20261020_A14.md) separates constructor matches,
 source relationships, discarded output, unsuccessful Cell models and costs.
 
 Eleven further [array constructors](../src/recovered/containers/ConstructArrayStorageExtension_0042b620.cpp)
@@ -207,5 +207,5 @@ bits, then write the combined pair after both source reads. Source offsets diffe
 across the two unknown owner types. The explicit observed output-pointer ABI is
 supported; an original hidden aggregate-return API remains a hypothesis. Larger
 60/30 projection candidates still miss and their unused header declarations earn
-zero credit. See [A15](ORIGINAL_TARGET_BATCH_20261020_A15.md) for exact matching,
+zero credit. See [A15](history/ORIGINAL_TARGET_BATCH_20261020_A15.md) for exact matching,
 held regions, failed parser/filter models and build evidence.
