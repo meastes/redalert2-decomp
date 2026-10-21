@@ -23,28 +23,228 @@
 #include "shared/rgb_class.hpp"
 
 class TechnoTypeClass;
+class FileClass;
+class Straw;
+class Pipe;
+class ObjectTypeClass;
+class TargetClass;
+enum SpeedType;
+enum LayerType;
+enum LevelType;
+struct AbilitiesStruct;
+enum ArmorType;
+enum CrateType;
+enum SourceType;
+enum TheaterType;
+enum LandType;
+enum CategoryType;
+struct CellStruct;
+class HSVClass;
+enum RTTIType;
+enum BuildCat;
+enum ArmorType;
+enum CrateType;
+enum SourceType;
+enum TheaterType;
+enum LandType;
+enum CategoryType;
+struct CellStruct;
 
 class CCINIClass : public INIClass {
 public:
+    // 0x0046C1C0: CRC of the message digest (computed on first use).
+    int Get_Unique_ID() const;
+    // 0x0046C260: SHA-1 of the saved INI text into Digest.
+    void Calculate_Message_Digest();
+    void Invalidate_Message_Digest() { IsDigestValid = false; }
+
     // 0x0046B1B0: integers (atoi of each token).
     TypeList<int> Get_Integer_List(char const *section, char const *entry, TypeList<int> defvalue);
+    // 0x0046B370: writes the integers comma separated ("%d" each).
+    bool Put_Integer_List(char const *section, char const *entry, TypeList<int> const &list);
     // 0x0046B460: animation names (AnimTypes first, then VoxelAnimTypes) as
     // packed object references (TargetClass, kind in the top byte); names
     // of neither kind and references of kind 0 are skipped.
     TypeList<int> Get_Anim_Target_List(char const *section, char const *entry, TypeList<int> defvalue);
+    // 0x0046B680: writes the targets' type IDs comma separated.
+    bool Put_Anim_Target_List(char const *section, char const *entry, TypeList<int> const &list);
+    // 0x0046B780 / 0x0046B860: three comma separated floats (atof) or
+    // integers (atoi); the default when the entry is absent.
+    INIVector3 Get_Float_Triple(char const *section, char const *entry, INIVector3 const &defvalue);
+    INIPoint3D Get_Integer_Triple(char const *section, char const *entry, INIPoint3D const &defvalue);
     // 0x0046B930: techno types named by ID (case-insensitive scan of
     // TechnoTypes, first match; unknown names are skipped).
     TypeList<TechnoTypeClass *> Get_Techno_List(char const *section, char const *entry,
                                                 TypeList<TechnoTypeClass *> defvalue);
+    // 0x0046BB30: writes the techno types' IDs comma separated.
+    bool Put_Techno_List(char const *section, char const *entry, TypeList<TechnoTypeClass *> const &list);
     // 0x0046BC00: house type indices, 128-byte buffer: a house name adds
     // its index, a side name adds every house of the side (SideClass's
     // TypeList<int> at +0x98).
     TypeList<int> Get_House_List(char const *section, char const *entry, TypeList<int> defvalue);
+    // 0x0046C2F0: an anim, voxel anim, aircraft or building type by name
+    // (128-byte buffer, default "<none>"), searched in that order; null
+    // when none matches.
+    ObjectTypeClass *Get_Object_Type(char const *section, char const *entry);
+    // 0x0046C3B0: the target's type ID, or "<none>".
+    bool Put_Target_Type(char const *section, char const *entry, TargetClass const &target);
+    // 0x0046C400 / 0x0046C490: a movement type or layer by name (128-byte
+    // buffer, the default's name as the string default).
+    SpeedType Get_SpeedType(char const *section, char const *entry, SpeedType defvalue);
+    LayerType Get_LayerType(char const *section, char const *entry, LayerType defvalue);
+    // 0x0046C880 / 0x0046C950: three comma separated integers into
+    // separate variables (each kept when its token is missing) / "%d,%d,%d".
+    void Get_Integers(char const *section, char const *entry, int &first, int &second, int &third);
+    bool Put_Integers(char const *section, char const *entry, int first, int second, int third);
+    // 0x0046C9D0: a LevelType by name (first token), else the default.
+    LevelType Get_Level(char const *section, char const *entry, LevelType defvalue);
+    // 0x0046CA80: the abilities named in the entry (128-byte buffer;
+    // unknown names are skipped), else the default.
+    AbilitiesStruct Get_Abilities(char const *section, char const *entry, AbilitiesStruct const &defvalue);
     // 0x0046BF60: colours written "(r,g,b)" as three tokens: the first
     // skips its leading character, the last loses its final one.
     TypeList<RGBClass> Get_Color_List(char const *section, char const *entry, TypeList<RGBClass> defvalue);
-    // 0x0046C490: a LayerType by name (AnimTypeClass "Layer="; hypothesis).
-    int Get_Layer(char const *section, char const *entry, int defvalue) const;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // BEGIN unit-3 members
+    // 0x00469AE0
+    int Get_Lepton(char const *section, char const *entry, int defvalue) const;
+    // 0x00469B20
+    bool Put_Lepton(char const *section, char const *entry, int lepton);
+    // 0x00469B50
+    bool Put_Facing(char const *section, char const *entry, int facing);
+    // 0x00469BA0
+    int Get_Facing(char const *section, char const *entry, int defvalue) const;
+    // 0x00469C80
+    bool Put_Cell(char const *section, char const *entry, CellStruct const &cell);
+    // 0x00469CD0
+    int Get_Percent(char const *section, char const *entry, int defvalue) const;
+    // 0x00469D30
+    bool Put_Percent(char const *section, char const *entry, int value);
+    // 0x00469D60
+    int Get_PipType(char const *section, char const *entry, int defvalue) const;
+    // 0x00469DD0
+    bool Put_PipType(char const *section, char const *entry, int pip);
+    // 0x00469E00
+    int Get_PipScale(char const *section, char const *entry, int defvalue) const;
+    // 0x00469EA0
+    CategoryType Get_CategoryType(char const *section, char const *entry, CategoryType defvalue) const;
+    // 0x00469EE0
+    bool Put_CategoryType(char const *section, char const *entry, CategoryType category);
+    // 0x0046A260
+    int Get_Foundation(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A2D0
+    bool Put_Foundation(char const *section, char const *entry, int foundation);
+    // 0x0046A300
+    int Get_MovementZone(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A370
+    bool Put_MovementZone(char const *section, char const *entry, int zone);
+    // 0x0046A3A0
+    int Get_ActionType(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A8B0
+    ArmorType Get_ArmorType(char const *section, char const *entry, ArmorType defvalue) const;
+    // 0x0046A900
+    bool Put_ArmorType(char const *section, char const *entry, ArmorType armor);
+    // 0x0046A970
+    LandType Get_LandType(char const *section, char const *entry, LandType defvalue) const;
+    // 0x0046ABE0
+    bool Put_Side(char const *section, char const *entry, int side);
+    // 0x0046ACB0
+    TheaterType Get_TheaterType(char const *section, char const *entry, TheaterType defvalue) const;
+    // 0x0046ADC0
+    SourceType Get_SourceType(char const *section, char const *entry, SourceType defvalue) const;
+    // 0x0046AE30
+    CrateType Get_CrateType(char const *section, char const *entry, CrateType defvalue) const;
+    // 0x0046AE80
+    bool Put_CrateType(char const *section, char const *entry, CrateType crate);
+    // 0x00469C00
+    CellStruct Get_Cell(char const *section, char const *entry, CellStruct const &defvalue) const;
+    // 0x0046A010
+    RGBClass Get_RGB(char const *section, char const *entry, RGBClass const &defvalue) const;
+    // 0x0046A0E0
+    bool Put_RGB(char const *section, char const *entry, RGBClass const &rgb);
+    // 0x0046A130
+    HSVClass Get_HSV(char const *section, char const *entry, HSVClass const &defvalue) const;
+    // 0x0046A210
+    bool Put_HSV(char const *section, char const *entry, HSVClass const &hsv);
+    // 0x0046A4B0
+    RTTIType Get_RTTIType(char const *section, char const *entry, RTTIType defvalue) const;
+    // 0x0046A520
+    BuildCat Get_BuildCat(char const *section, char const *entry, BuildCat defvalue) const;
+    // 0x0046AA00
+    int Get_HousesType(char const *section, char const *entry, int defvalue) const;
+    // 0x0046AAB0
+    bool Put_HousesType(char const *section, char const *entry, int house);
+    // 0x0046AB30
+    int Get_Side(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A410
+    int Get_SuperWeaponType(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A460
+    int Get_VoxType(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A590
+    int Get_Owners(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A610
+    bool Put_Owners(char const *section, char const *entry, int owners);
+    // 0x0046A720
+    int Get_Houses(char const *section, char const *entry, int defvalue) const;
+    // 0x0046A7A0
+    bool Put_Houses(char const *section, char const *entry, int houses);
+    // 0x0046AC10
+    int Get_Listed_Name(char const *section, char const *entry, int defvalue) const;
+    // 0x0046AC60
+    bool Put_Listed_Name(char const *section, char const *entry, unsigned index);
+    // 0x0046AD30
+    int Get_ThemeType(char const *section, char const *entry, int defvalue) const;
+    // 0x00469F50
+    int Get_ColorScheme(char const *section, char const *entry, int defvalue) const;
+    // 0x00469FE0
+    bool Put_ColorScheme(char const *section, char const *entry, int scheme);
+    // 0x0046A4F0
+    bool Put_RTTIType(char const *section, char const *entry, RTTIType rtti);
+    // 0x0046A560
+    bool Put_BuildCat(char const *section, char const *entry, BuildCat category);
+    // 0x0046A9D0
+    bool Put_LandType(char const *section, char const *entry, LandType land);
+    // 0x0046AD00
+    bool Put_TheaterType(char const *section, char const *entry, TheaterType theater);
+    // 0x0046AD90
+    bool Put_ThemeType(char const *section, char const *entry, int theme);
+    // 0x0046AE10
+    bool Put_SourceType(char const *section, char const *entry, SourceType source);
+    // 0x0046AFB0
+    bool Put_Buildings(char const *section, char const *entry, int buildings);
+    // 0x0046B0B0
+    bool Put_Voc_List(char const *section, char const *entry, TypeList<int> list);
+    // 0x004696B0
+    int Load(FileClass &file, bool withdigest, bool keep_comments);
+    // 0x004697E0
+    int Load(Straw &file, bool withdigest, bool keep_comments);
+    // 0x004698F0
+    int Save(FileClass &file, bool withdigest);
+    // 0x00469A00
+    int Save(Pipe &pipe, bool withdigest);
+    // 0x0046A920
+    bool Put_VocType(char const *section, char const *entry, int voc);
+    // END unit-3 members
+
+    bool IsDigestValid;             // +0x38 Digest is current
+    unsigned char Digest[20];       // +0x39 SHA-1 of the saved text
 };
 
 // 0x0046C520 (not a member: __fastcall, result pointer in ECX, the INI in

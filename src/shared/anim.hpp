@@ -28,6 +28,7 @@
 #ifndef RA2_SHARED_ANIM_HPP
 #define RA2_SHARED_ANIM_HPP
 
+#include "shared/bounce.hpp"
 #include "shared/anim_type.hpp"
 #include "shared/cd_timer.hpp"
 
@@ -48,38 +49,10 @@ public:
     int Rate;                                   // +0x10
 };
 
-// A 0x30-byte motion helper (hypothesis: the bounce state of bouncing
-// animations; 0x00436DC0 starts it).
-struct UnknownBounce {
-    UnknownBounce(NoInitClass const &noinit) {}
-    UnknownBounce()
-    {
-        unknown_00 = 0;
-        unknown_08 = 0;
-        unknown_10 = 0;
-        unknown_04 = 0;
-        unknown_0c = 0;
-        unknown_14 = 0;
-    }
-    int unknown_00;
-    int unknown_04;
-    int unknown_08;
-    int unknown_0c;
-    int unknown_10;
-    int unknown_14;
-    int unknown_18[6];
-};
+// UnknownBounce (the 0x30-byte bounce state at +0x108; 0x00436DC0 starts
+// it) is shared with VoxelAnimClass: shared/bounce.hpp.
 
-// Four floats set by an out-of-line constructor (0x00622160; hypothesis: a
-// quaternion, built as 0, 0, 0, 1).
-struct UnknownQuaternion {
-    UnknownQuaternion(float x, float y, float z, float w);   // 0x00622160
-    UnknownQuaternion(NoInitClass const &noinit) {}
-    float X;
-    float Y;
-    float Z;
-    float W;
-};
+// UnknownQuaternion (four floats, out-of-line constructor 0x00622160): shared/bounce.hpp.
 
 // Entries of the list at 0x00AB6EF8 (type unknown); AnimClass saves the
 // index of the entry whose +0x30C value equals its unknown_bc.

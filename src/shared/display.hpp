@@ -11,6 +11,7 @@
 #define RA2_SHARED_DISPLAY_HPP
 
 #include "shared/map.hpp"
+#include "shared/string_table.hpp"
 
 class ObjectClass;
 
@@ -28,6 +29,11 @@ extern CellStruct unknown_cell_852610;
 class DisplayClass : public MapClass {
 public:
     DisplayClass();                                                             // 0x00498A50
+    // Restore-in-place form (the copy the linker kept is 0x006824F0, Sidebar.CPP).
+    DisplayClass(NoInitClass const &noinit)
+        : MapClass(noinit), unknown_11c8(false), unknown_11c9(false), unknown_11ca(false)
+    {
+    }
 
     virtual void One_Time();                                                    // slot 5 0x00498B70
     virtual void Init_Clear();                                                  // slot 7 0x00498BE0
@@ -35,20 +41,31 @@ public:
     virtual void unknown_slot30();                                    // slot 30
     virtual void unknown_slot31();                                    // slot 31
     virtual void unknown_slot32();                                    // slot 32
-    virtual void unknown_slot33();                                    // slot 33
+    // Help text of a button id (RadarClass 0x00634AA0, PowerClass 0x0061D1C0 for id 999).
+    virtual wchar_t const *unknown_slot33(int id);                   // slot 33
     virtual void unknown_slot34();                                    // slot 34
     virtual void unknown_slot35();                                    // slot 35
     virtual void unknown_slot36();                                    // slot 36
     virtual void unknown_slot37();                                    // slot 37
     virtual void unknown_slot38();                                    // slot 38
     virtual void unknown_slot39();                                    // slot 39
-    virtual void unknown_slot40() = 0;                                // slot 40 (pure: _purecall in the vtable)
+    virtual int unknown_slot40() = 0;                                 // slot 40 (pure; MouseClass 0x0040D150 returns its shape)
     virtual void unknown_slot41();                                    // slot 41
     // Slot 42 (0x00498C80): One_Time passes it the tactical view rectangle.
     virtual void unknown_slot42(Rect const &rect);
+    virtual void unknown_slot43();                                    // slot 43 0x0040D120
+    virtual void unknown_slot44(Point2D const &point);               // slot 44 0x0049AF80
+    virtual void unknown_slot45();                                    // slot 45 0x0049C490
+    virtual void unknown_slot46();                                    // slot 46 0x0049B0F0
+    virtual void unknown_slot47();                                    // slot 47 0x0049C500
+    virtual void unknown_slot48();                                    // slot 48 0x0049BB20
+    virtual void unknown_slot49(int unknown);                         // slot 49 0x0049AF90
 
     // The tactical area's gadget (0x00852910; RTTI DisplayClass::TacticalClass).
+    // Constructor: GadgetClass(0, 0, 0, 0, 0x7F, true) inlined (0x00498A00).
     class TacticalClass : public GadgetClass {
+    public:
+        TacticalClass() : GadgetClass(0, 0, 0, 0, 0x7F, true) {}
     };
     static TacticalClass TacButton;
 

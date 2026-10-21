@@ -3,26 +3,7 @@
 // @ref ?Find_Index@HouseTypeClass@@SIHPBD@Z=004f94d0
 // @ref ?Find_Index@SideClass@@SIHPBD@Z=0067af90
 // @ref ?Sides@@3V?$DynamicVectorClass@PAVSideClass@@@@A=008661b0
-#include "shared/abstract_type.hpp"
-
-// House (country) types: Find_Index returns the index in HouseTypes of the
-// type with this name, or -1 (0x004F94D0; -2 for one special name).
-class HouseTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);
-};
-
-// A side: the house types (indices) that belong to it (vtable 0x007AB270,
-// constructor 0x0067AE10 builds the list at +0x98). Find_Index returns the
-// index in Sides whose ID equals the name ignoring case, or -1 (0x0067AF90).
-class SideClass : public AbstractTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);
-
-    TypeList<int> Houses;   // +0x98
-};
-
-extern DynamicVectorClass<SideClass *> Sides;   // 0x008661B0
+#include "shared/ccini_extra.hpp"
 
 TypeList<int> CCINIClass::Get_House_List(char const *section, char const *entry, TypeList<int> defvalue)
 {

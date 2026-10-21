@@ -29,6 +29,7 @@
 #define RA2_SHARED_OBJECT_HPP
 
 #include "shared/abstract_type.hpp"
+#include "shared/house.hpp"
 
 class ObjectClass;
 class ObjectTypeClass;
@@ -42,6 +43,7 @@ public:
     void Unknown_00405C10();            // 0x00405C10
     void Unknown_00405D50();            // 0x00405D50
     void Unknown_00405FE0();            // 0x00405FE0
+    void Unknown_00406070();            // 0x00406070 (VoxelAnimClass destructor, before Unknown_00405C10)
 
     int unknown_00;
     int unknown_04;
@@ -94,7 +96,9 @@ struct UnknownRules839848 {
     int unknown_6dc;                    // default flight level (TechnoType slot 47)
     char unknown_6e0[0xBE8 - 0x6E0];
     int unknown_be8;                    // +0xBE8 (TechnoClass slot 168)
-    char unknown_bec[0x1334 - 0xBEC];
+    char unknown_bec[0x1320 - 0xBEC];
+    int unknown_1320;                   // +0x1320 (WeaponTypeClass speed default; hypothesis)
+    char unknown_1324[0x1334 - 0x1324];
     int unknown_1334;                   // repair step (TechnoType slots 44, 45; hypothesis)
     double unknown_1338;                // repair cost factor (slot 44; hypothesis)
     char unknown_1340[0x1360 - 0x1340];
@@ -110,8 +114,8 @@ extern UnknownRules839848 *unknown_rules_839848;
 
 // A game-mode value (0x00A3D298); Compute_CRC adds two flags for 0 and 5.
 extern int unknown_game_mode_a3d298;
-// Passed to slot 49 by slot 76 (0x00A35DB4).
-extern int unknown_a35db4;
+// Slot 76 passes the player's house (unknown_player_a35db4, shared/house.hpp)
+// to slot 49.
 
 // The type of ObjectClass::unknown_slot64's function-local static: a cell
 // with a user-declared destructor (its first use registers an exit thunk,
@@ -143,6 +147,7 @@ public:
     void Unknown_0049EC60(ObjectClass *object);       // 0x0049EC60
     int Unknown_00548070(CellStruct const &cell);     // 0x00548070
     void Unknown_004E09A0(int value);   // 0x004E09A0
+    bool Unknown_0055A7F0(CoordStruct const &coord);  // 0x0055A7F0 (FootClass slot 282)
     void Unknown_00499A90(ObjectClass *object);       // 0x00499A90 (removes an object; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);   // 0x0055A280 (ground height; hypothesis)
 };
@@ -302,7 +307,8 @@ public:
 // Global object lists (names unknown).
 extern DynamicVectorClass<ObjectClass *> unknown_objects_a40368;   // 0x00A40368
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0d60;   // 0x00AC0D60
-extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0cb0;   // 0x00AC0CB0
+extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0cb0; // 0x00AC0CB0 (objects and types; defined as AbstractClass * at 0x006EC3A0's unit)
+extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0bf8;   // 0x00AC0BF8 (TechnoClass +0x108 holders, bullets)
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0c58;   // 0x00AC0C58
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0cd8;   // 0x00AC0CD8
 extern DynamicVectorClass<ObjectClass *> unknown_objects_a40c60;   // 0x00A40C60 (objects with unknown_77 set)

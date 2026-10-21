@@ -19,6 +19,10 @@ public:
     CDTimerClass() : Started(Timer), DelayTime(0) {}
     CDTimerClass(long set) : Started(Timer), DelayTime(set) {}
     CDTimerClass(NoInitClass const &noinit) {}
+    // Empty but user-declared (TS's TTimerClass has ~TTimerClass() {}): the
+    // static timers of Scroll.cpp (0x00AB7048) and Mouse.cpp (0x00A70F70)
+    // register atexit destructors that only set their guard bits.
+    ~CDTimerClass() {}
 
     long Value() const
     {

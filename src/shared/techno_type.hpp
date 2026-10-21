@@ -34,6 +34,8 @@
 #define RA2_SHARED_TECHNO_TYPE_HPP
 
 #include "shared/object_type.hpp"
+#include "shared/weapon_type.hpp"
+#include "shared/house.hpp"
 #include "shared/crt_memory.hpp"
 
 class VoxelAnimTypeClass;
@@ -44,39 +46,9 @@ class UnitTypeClass;
 class AircraftTypeClass;
 class TechnoTypeClass;
 
-// The weapon type: the burst count (+0x9C) and the members Techno.cpp
-// reads (hypothesis: WeaponTypeClass).
-class WeaponTypeClass {
-public:
-    char unknown_00[0x9C];
-    int Burst;                          // +0x9C
-    char unknown_a0[0xB4 - 0xA0];
-    int unknown_b4;                     // +0xB4 (TechnoClass slot 85)
-    char unknown_b8[0x112 - 0xB8];
-    bool unknown_112;                   // +0x112 (TechnoClass 0x006C51A0)
-    char unknown_113[0x126 - 0x113];
-    bool unknown_126;                   // +0x126 (TechnoClass slot 225)
-};
+// WeaponTypeClass (Burst +0x9C; Techno.cpp reads +0xB4, +0x112, +0x126): shared/weapon_type.hpp.
 
-// The house (only the members TechnoType.cpp and Techno.cpp use; hypothesis names).
-class HouseClass {
-public:
-    float Cost_Multiplier(TechnoTypeClass const *type);    // 0x004F5960
-    bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
-    bool Unknown_004F52F0();                               // 0x004F52F0
-
-    char unknown_000[0x30];
-    int unknown_30;                     // +0x030 (TechnoClass::Owner returns it)
-    char unknown_034[0x130 - 0x34];
-    int unknown_130;                    // +0x130 (TechnoClass constructor)
-    char unknown_134[0x206 - 0x134];
-    bool unknown_206;                   // +0x206 (Get_Cameo_Data: infantry alt cameo)
-    bool unknown_207;                   // +0x207 (Get_Cameo_Data: unit alt cameo)
-};
-
-// The player's house (0x00A35DB4; object.hpp declares the same address as
-// `int unknown_a35db4`).
-extern HouseClass *unknown_player_a35db4;
+// HouseClass and the player's house: shared/house.hpp.
 
 // Eighteen veterancy abilities (VeteranAbilities=, EliteAbilities=).
 struct AbilitiesStruct {

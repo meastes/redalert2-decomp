@@ -213,6 +213,5 @@ BulletClass *__fastcall Create_Bullet(BulletTypeClass *type, AbstractClass *targ
 // Every bullet (0x00A40CE8; defined in the globals unit).
 extern DynamicVectorClass<BulletClass *> unknown_BulletClass_list_00a40ce8;
 // A list of objects with a pending next animation (0x00AC0BF8; hypothesis).
-extern DynamicVectorClass<AbstractClass *> unknown_AbstractClass_list_00ac0bf8;
 
 #endif

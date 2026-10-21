@@ -37,10 +37,12 @@ class WWCRCEngine {
 public:
     void operator()(char datum);                // 0x00493DF0
     void operator()(bool datum);                // 0x00493E80 (stores datum != 0)
+    void operator()(short datum);               // 0x00493F10 (FootClass::Compute_CRC)
     void operator()(long datum);                // 0x00493F30
     void operator()(char const *string);        // 0x00493F90
     long operator()(void const *buffer, int length);   // 0x00493FC0
-    void operator()(double datum);              // 0x00493F70 (AnimTypeClass::Compute_CRC; hypothesis)
+    void operator()(float datum);               // 0x00493F50 (ParticleSystemClass::Compute_CRC; hypothesis)
+    void operator()(double datum);              // 0x00493F70 (AnimTypeClass, VoxelAnimTypeClass Compute_CRC; hypothesis)
 };
 
 // The save-game pointer fixup service (hypothesis: SwizzleManagerClass).
@@ -53,13 +55,18 @@ extern SwizzleManagerClass SwizzleManager;     // 0x00ABD868
 
 // The source of new object IDs (hypothesis; the pointer at 0x00A3D290).
 // Hypothesis: the scenario (ScenarioClass); AnimType.cpp reads the current
-// theater at +0x838.
+// theater at +0x838. Its random generator at +0x218 is not declared here:
+// including shared/random.hpp here renumbers every unit's static
+// initializers (Random3Class's static members Mix1/Mix2 take compiler
+// counter values).
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
 
     char unknown_000[0x838];
     int Theater;                                // +0x838 (theater index; hypothesis)
+    char unknown_83c[0x2239 - 0x83C];
+    bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region 5 pixels down)
 };
 extern UnknownIDSource *unknown_id_source_a3d290;    // 0x00A3D290
 
@@ -71,15 +78,7 @@ struct __declspec(novtable) IRTTITypeInfo : public IUnknown {
 };
 extern "C" GUID const IID_IRTTITypeInfo;       // 0x007A2020
 
-class INoticeSink {
-public:
-    virtual bool __stdcall INoticeSink_Unknown(long value) = 0;
-};
-
-class INoticeSource {
-public:
-    virtual void __stdcall INoticeSource_Unknown() = 0;
-};
+#include "shared/notice.hpp"
 
 class AbstractClass : public IPersistStream, public IRTTITypeInfo, public INoticeSink, public INoticeSource {
 public:

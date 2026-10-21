@@ -22,18 +22,7 @@
 // @ref ?Resize@?$DynamicVectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z=0046d580
 // @ref ?Resize@?$VectorClass@PAVTechnoTypeClass@@@@UAE_NHPBQAVTechnoTypeClass@@@Z=0046d440
 // @ref ?TechnoTypes@@3V?$DynamicVectorClass@PAVTechnoTypeClass@@@@A=00a40ab8
-#include "shared/object_type.hpp"
-
-extern "C" int __cdecl _stricmp(char const *left, char const *right);
-
-// TechnoTypeClass derives from ObjectTypeClass; its own fields are not
-// recovered here (only the inherited ID is read).
-class TechnoTypeClass : public ObjectTypeClass {
-};
-
-// Every techno type (aircraft, building, infantry, unit), in creation order
-// (0x00A40AB8).
-extern DynamicVectorClass<TechnoTypeClass *> TechnoTypes;
+#include "shared/ccini_extra.hpp"
 
 TypeList<TechnoTypeClass *> CCINIClass::Get_Techno_List(char const *section, char const *entry,
                                                         TypeList<TechnoTypeClass *> defvalue)

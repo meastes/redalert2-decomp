@@ -10,7 +10,7 @@
 // @ref ??_7AnimTypeClass@@6BIRTTITypeInfo@@@=0079c2ec
 // @ref ??_7AnimTypeClass@@6BINoticeSink@@@=0079c310
 // @ref ??_7AnimTypeClass@@6BINoticeSource@@@=0079c308
-// @ref ?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVObjectClass@@@@A=00ac0cb0
+// @ref ?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0cb0
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
 // @ref ?unknown_slot40@AnimTypeClass@@UAEXH@Z=00425490
 

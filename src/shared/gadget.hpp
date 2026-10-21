@@ -27,6 +27,9 @@ public:
 
 class GadgetClass : public LinkClass {
 public:
+    GadgetClass(int x, int y, int w, int h, unsigned flags, bool sticky = false);   // 0x004CEFE0
+    virtual ~GadgetClass();                                 // 0x004CF080
+
     virtual int Input();                                    // slot 10 (+0x28) key code of the processed input
     virtual void Draw_All(bool forced = true);              // slot 11 (+0x2C)
     virtual void unknown_slot12();                          // slot 12 (+0x30)
@@ -34,13 +37,32 @@ public:
     virtual void unknown_slot14();                          // slot 14 (+0x38)
     virtual void unknown_slot15();                          // slot 15 (+0x3C)
     virtual void unknown_slot16();                          // slot 16 (+0x40)
-    virtual void unknown_slot17();                          // slot 17 (+0x44)
+    virtual unsigned Get_ID() const { return 0; }           // slot 17 (+0x44) 0x0049ECD0 (TS name)
     virtual void unknown_slot18();                          // slot 18 (+0x48)
     virtual void unknown_slot19();                          // slot 19 (+0x4C)
     virtual void unknown_slot20();                          // slot 20 (+0x50)
     virtual void unknown_slot21();                          // slot 21 (+0x54)
     virtual void unknown_slot22();                          // slot 22 (+0x58)
     virtual int Is_List_To_Redraw();                        // slot 23 (+0x5C) GScreenClass::Get_Input
+    virtual void unknown_slot24();                          // slot 24 (+0x60)
+    virtual void unknown_slot25();                          // slot 25 (+0x64)
+    virtual void unknown_slot26();                          // slot 26 (+0x68)
+    virtual void unknown_slot27();                          // slot 27 (+0x6C)
+    virtual void unknown_slot28();                          // slot 28 (+0x70)
+    virtual void unknown_slot29();                          // slot 29 (+0x74)
+    virtual void unknown_slot30();                          // slot 30 (+0x78)
+    virtual void unknown_slot31();                          // slot 31 (+0x7C)
+    virtual void unknown_slot32();                          // slot 32 (+0x80)
+
+    // Fields as RadarClass::One_Time sets them on its button (TS names).
+    int X;                  // +0x0C
+    int Y;                  // +0x10
+    int Width;              // +0x14
+    int Height;             // +0x18
+    bool IsToRepaint;       // +0x1C
+    bool IsSticky;          // +0x1D
+    bool IsDisabled;        // +0x1E
+    unsigned Flags;         // +0x20
 };
 
 #endif

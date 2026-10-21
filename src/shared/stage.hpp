@@ -1,0 +1,18 @@
+// A frame-stepped stage (0x18 bytes: value, frame countdown, two counters;
+// hypothesis: Westwood's StageClass). TechnoClass +0x1BC and the sidebar
+// strips use it; no NoInitClass constructor, so loading constructors rebuild
+// it. SidebarClass keeps an out-of-line copy of the constructor (0x00682520).
+#ifndef RA2_SHARED_STAGE_HPP
+#define RA2_SHARED_STAGE_HPP
+
+#include "shared/cd_timer.hpp"
+
+struct UnknownStage {
+    UnknownStage() : Value(0), unknown_10(0), unknown_14(1) {}
+    int Value;                                          // +0x00
+    CDTimerClass<FrameTimerClass> Timer;                // +0x04
+    int unknown_10;                                     // +0x10
+    int unknown_14;                                     // +0x14 (step; 1)
+};
+
+#endif

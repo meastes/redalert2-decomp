@@ -31,6 +31,7 @@
 #ifndef RA2_SHARED_TECHNO_HPP
 #define RA2_SHARED_TECHNO_HPP
 
+#include "shared/stage.hpp"
 #include "shared/techno_type.hpp"
 #include "shared/radio.hpp"
 #include "shared/crt_memory.hpp"
@@ -50,15 +51,7 @@ public:
     int unknown_04;
 };
 
-// A value advanced by a frame timer (hypothesis: Westwood's StageClass).
-// It has no NoInitClass constructor: the loading constructor rebuilds it.
-struct UnknownStage {
-    UnknownStage() : Value(0), unknown_10(0), Step(1) {}
-    int Value;                          // +0x00
-    CDTimerClass<FrameTimerClass> Timer;    // +0x04
-    int unknown_10;                     // +0x10
-    int Step;                           // +0x14
-};
+// UnknownStage: shared/stage.hpp.
 
 // Four cleared words (constructor 0x0069ADA0 is out of line).
 class UnknownQuad {
@@ -149,7 +142,6 @@ inline UnknownCellClass *Map_Cell(CoordStruct const &coord)
     return (UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(coord);
 }
 
-// The scenario (the pointer at 0x00A3D290); its random generator is at +0x218.
 // Sound effects: enabled flag (0x007D88D6), the effect generator
 // (0x00839218) and the play call (0x00713DB0; argument names hypotheses).
 extern bool unknown_sound_enabled_7d88d6;
@@ -175,11 +167,6 @@ public:
     void unknown_6130b0();              // 0x006130B0
 };
 
-struct UnknownScenario {
-    char unknown_000[0x218];
-    Random2Class Random;                // +0x218
-};
-extern UnknownScenario *unknown_scenario_a3d290;                    // 0x00A3D290
 
 class TechnoClass : public RadioClass {
 public:
@@ -525,6 +512,5 @@ public:
 // may join (0x00AC0BF8, while unknown_108 is set).
 extern DynamicVectorClass<TechnoClass *> Technos;                       // 0x00A40C20
 extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0d08;    // 0x00AC0D08
-extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0bf8;    // 0x00AC0BF8
 
 #endif

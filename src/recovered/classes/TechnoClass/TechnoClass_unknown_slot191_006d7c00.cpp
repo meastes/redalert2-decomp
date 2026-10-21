@@ -8,7 +8,7 @@
 bool TechnoClass::unknown_slot191()
 {
     if (unknown_player_a35db4) {
-        return Map_Cell(Center_Coord())->unknown_47c2e0(unknown_player_a35db4->unknown_30);
+        return Map_Cell(Center_Coord())->unknown_47c2e0(unknown_player_a35db4->ArrayIndex);
     }
     return false;
 }
