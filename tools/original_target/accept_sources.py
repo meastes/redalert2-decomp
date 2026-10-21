@@ -256,6 +256,11 @@ def main():
     for item in plan['sources']:
         for name, value in diff.SOURCE_REF.findall((REPOSITORY / item['draft']).read_text()):
             plan['references'].setdefault(name, value)
+    for item in plan['sources']:
+        # The canonical build requires a semantic name to be the file stem.
+        if item.get('semantic_name') and (Path(item['source']).stem != item['semantic_name'] or
+                                          not item['semantic_name'].endswith('_%08x' % int(item['entry'], 16))):
+            raise SystemExit('semantic_name must equal the source file stem and end with the entry: %s' % item['entry'])
     drafts = [item['draft'] for item in plan['sources']]
     if len(set(drafts)) != len(drafts):
         # Each draft is concatenated once per item into the unit; a second
