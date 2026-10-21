@@ -7,94 +7,90 @@ vptr-writing functions (constructor/destructor candidates); "accepted" counts
 those with exact recovered source. Secondary vtables of multiple inheritance
 and classes without virtual functions are not listed.
 
-676 classes with primary vtables.
+644 classes with primary vtables.
 
 - `ATL::CComObject<CDownloadEventSink>` vtable `0x007AF9A4`, 7 slots, 1/8 members accepted
-- `AbstractClass` vtable `0x0079ADD8`, 24 slots, 13/24 members accepted
-  - `AbstractTypeClass` vtable `0x0079AE88`, 27 slots, 14/26 members accepted
-    - `AITriggerTypeClass` vtable `0x0079B780`, 27 slots, 15/29 members accepted
-    - `CampaignClass` vtable `0x0079D6A0`, 27 slots, 16/29 members accepted
-    - `HouseTypeClass` vtable `0x007A3048`, 27 slots, 16/30 members accepted
-    - `ObjectTypeClass` vtable `0x007A76F8`, 40 slots, 21/39 members accepted
-      - `AnimTypeClass` vtable `0x0079C318`, 41 slots, 20/44 members accepted
-      - `BulletTypeClass` vtable `0x0079D5C0`, 40 slots, 22/43 members accepted
-      - `IsometricTileTypeClass` vtable `0x007A51A8`, 40 slots, 20/43 members accepted
-      - `OverlayTypeClass` vtable `0x007A7A08`, 41 slots, 20/44 members accepted
-      - `ParticleSystemTypeClass` vtable `0x007A8480`, 40 slots, 22/43 members accepted
-      - `ParticleTypeClass` vtable `0x007A8560`, 40 slots, 22/43 members accepted
-      - `SmudgeTypeClass` vtable `0x007AB7A0`, 41 slots, 21/44 members accepted
-      - `TechnoTypeClass` vtable `0x007AD080`, 48 slots, 19/47 members accepted
-        - `AircraftTypeClass` vtable `0x0079B678`, 48 slots, 21/51 members accepted
-        - `BuildingTypeClass` vtable `0x0079D1F8`, 49 slots, 20/51 members accepted
-        - `InfantryTypeClass` vtable `0x007A3A78`, 48 slots, 20/51 members accepted
-        - `UnitTypeClass` vtable `0x007AE328`, 48 slots, 19/50 members accepted
-      - `TerrainTypeClass` vtable `0x007AD5E0`, 40 slots, 21/42 members accepted
-      - `VoxelAnimTypeClass` vtable `0x007AE640`, 40 slots, 21/42 members accepted
-    - `ScriptTypeClass` vtable `0x007A93B8`, 27 slots, 15/29 members accepted
-    - `SideClass` vtable `0x007AB270`, 27 slots, 16/28 members accepted
-    - `SuperWeaponTypeClass` vtable `0x007AC2B8`, 28 slots, 16/31 members accepted
-    - `TagTypeClass` vtable `0x007AC7E4`, 27 slots, 17/29 members accepted
-    - `TaskForceClass` vtable `0x007AC8A0`, 27 slots, 16/31 members accepted
-    - `TeamTypeClass` vtable `0x007AC9F0`, 27 slots, 14/28 members accepted
-    - `TiberiumClass` vtable `0x007AD8B0`, 12 slots, 6/14 members accepted
-    - `TriggerTypeClass` vtable `0x007ADA8C`, 27 slots, 15/29 members accepted
-    - `WarheadTypeClass` vtable `0x007AEC08`, 27 slots, 14/30 members accepted
-    - `WeaponTypeClass` vtable `0x007AF470`, 5 slots, 2/9 members accepted
-  - `AlphaShapeClass` vtable `0x0079BFD4`, 24 slots, 15/28 members accepted
-  - `BombClass` vtable `0x0079CA08`, 24 slots, 15/27 members accepted
-  - `CaptureManagerClass` vtable `0x0079D7B8`, 24 slots, 15/28 members accepted
-  - `CellClass` vtable `0x0079DB04`, 24 slots, 14/27 members accepted
-  - `EMPulseClass` vtable `0x007A0DB8`, 24 slots, 14/28 members accepted
-  - `FactoryClass` vtable `0x007A0EE0`, 24 slots, 13/25 members accepted
-  - `FoggedObjectClass` vtable `0x007A1148`, 25 slots, 17/31 members accepted
-  - `HouseClass` vtable `0x007A2DE0`, 24 slots, 13/27 members accepted
-  - `LightSourceClass` vtable `0x007A5560`, 24 slots, 15/28 members accepted
-  - `NeuronClass` vtable `0x0079CAF0`, 24 slots, 15/26 members accepted
-  - `ObjectClass` vtable `0x007A7498`, 116 slots, 60/116 members accepted
-    - `AnimClass` vtable `0x0079C084`, 64 slots, 33/67 members accepted
-    - `BuildingLightClass` vtable `0x0079C7E0`, 116 slots, 61/117 members accepted
-    - `BulletClass` vtable `0x0079D374`, 119 slots, 60/121 members accepted
-    - `IsometricTileClass` vtable `0x007A47D0`, 116 slots, 62/118 members accepted
-    - `MissionClass` vtable `0x007A6200`, 135 slots, 73/135 members accepted
-      - `RadioClass` vtable `0x007A88E8`, 135 slots, 73/135 members accepted
-        - `TechnoClass` vtable `0x007ACB80`, 135 slots, 53/136 members accepted
-          - `BuildingClass` vtable `0x0079CBBC`, 135 slots, 41/138 members accepted
-          - `FootClass` vtable `0x007A12A0`, 135 slots, 41/136 members accepted
-            - `AircraftClass` vtable `0x0079B12C`, 135 slots, 39/137 members accepted
-            - `InfantryClass` vtable `0x007A3540`, 135 slots, 37/137 members accepted
-            - `UnitClass` vtable `0x007ADDF8`, 135 slots, 35/137 members accepted
-    - `OverlayClass` vtable `0x007A77F4`, 116 slots, 61/118 members accepted
-    - `ParticleClass` vtable `0x007A7D5C`, 117 slots, 62/120 members accepted
-    - `ParticleSystemClass` vtable `0x007A7F8C`, 116 slots, 62/119 members accepted
-    - `SmudgeClass` vtable `0x007AB58C`, 116 slots, 62/118 members accepted
-    - `TerrainClass` vtable `0x007AD3CC`, 116 slots, 56/119 members accepted
-    - `VeinholeMonsterClass` vtable `0x007AE7A0`, 116 slots, 64/119 members accepted
-    - `VoxelAnimClass` vtable `0x007AE428`, 116 slots, 63/119 members accepted
-    - `WaveClass` vtable `0x007AECD0`, 116 slots, 60/117 members accepted
-  - `ParasiteClass` vtable `0x007A7C98`, 24 slots, 12/28 members accepted
-  - `RadSiteClass` vtable `0x007A8BD0`, 24 slots, 15/27 members accepted
-  - `ScriptClass` vtable `0x007A9328`, 24 slots, 15/26 members accepted
-  - `SpawnManagerClass` vtable `0x007AB8C8`, 24 slots, 14/28 members accepted
-  - `SuperClass` vtable `0x007AC210`, 24 slots, 14/27 members accepted
-  - `TActionClass` vtable `0x007AC65C`, 24 slots, 13/26 members accepted
-  - `TEventClass` vtable `0x007AD700`, 8 slots, 3/11 members accepted
-  - `Tactical` vtable `0x007AC570`, 25 slots, 12/28 members accepted
+- `AbstractClass` vtable `0x0079ADD8`, 24 slots, 14/24 members accepted
+  - `AbstractTypeClass` vtable `0x0079AE88`, 27 slots, 15/25 members accepted
+    - `AITriggerTypeClass` vtable `0x0079B780`, 27 slots, 16/29 members accepted
+    - `CampaignClass` vtable `0x0079D6A0`, 27 slots, 17/29 members accepted
+    - `HouseTypeClass` vtable `0x007A3048`, 27 slots, 17/30 members accepted
+    - `ObjectTypeClass` vtable `0x007A76F8`, 40 slots, 22/38 members accepted
+      - `AnimTypeClass` vtable `0x0079C318`, 41 slots, 21/44 members accepted
+      - `BulletTypeClass` vtable `0x0079D5C0`, 40 slots, 23/43 members accepted
+      - `IsometricTileTypeClass` vtable `0x007A51A8`, 40 slots, 22/42 members accepted
+      - `OverlayTypeClass` vtable `0x007A7A08`, 41 slots, 21/44 members accepted
+      - `ParticleSystemTypeClass` vtable `0x007A8480`, 40 slots, 24/43 members accepted
+      - `ParticleTypeClass` vtable `0x007A8560`, 40 slots, 23/43 members accepted
+      - `SmudgeTypeClass` vtable `0x007AB7A0`, 41 slots, 22/44 members accepted
+      - `TechnoTypeClass` vtable `0x007AD080`, 48 slots, 20/47 members accepted
+        - `AircraftTypeClass` vtable `0x0079B678`, 48 slots, 22/51 members accepted
+        - `BuildingTypeClass` vtable `0x0079D1F8`, 49 slots, 21/51 members accepted
+        - `InfantryTypeClass` vtable `0x007A3A78`, 48 slots, 21/51 members accepted
+        - `UnitTypeClass` vtable `0x007AE328`, 48 slots, 20/50 members accepted
+      - `TerrainTypeClass` vtable `0x007AD5E0`, 40 slots, 22/42 members accepted
+      - `VoxelAnimTypeClass` vtable `0x007AE640`, 40 slots, 23/42 members accepted
+    - `ScriptTypeClass` vtable `0x007A93B8`, 27 slots, 16/29 members accepted
+    - `SideClass` vtable `0x007AB270`, 27 slots, 17/28 members accepted
+    - `SuperWeaponTypeClass` vtable `0x007AC2B8`, 28 slots, 17/30 members accepted
+    - `TagTypeClass` vtable `0x007AC7E4`, 27 slots, 18/28 members accepted
+    - `TaskForceClass` vtable `0x007AC8A0`, 27 slots, 17/31 members accepted
+    - `TeamTypeClass` vtable `0x007AC9F0`, 27 slots, 15/28 members accepted
+    - `TiberiumClass` vtable `0x007AD8B0`, 12 slots, 7/14 members accepted
+    - `TriggerTypeClass` vtable `0x007ADA8C`, 27 slots, 16/29 members accepted
+    - `WarheadTypeClass` vtable `0x007AEC08`, 27 slots, 15/29 members accepted
+    - `WeaponTypeClass` vtable `0x007AF470`, 5 slots, 3/9 members accepted
+  - `AlphaShapeClass` vtable `0x0079BFD4`, 24 slots, 16/28 members accepted
+  - `BombClass` vtable `0x0079CA08`, 24 slots, 16/27 members accepted
+  - `CaptureManagerClass` vtable `0x0079D7B8`, 24 slots, 16/28 members accepted
+  - `CellClass` vtable `0x0079DB04`, 24 slots, 15/27 members accepted
+  - `EMPulseClass` vtable `0x007A0DB8`, 24 slots, 15/28 members accepted
+  - `FactoryClass` vtable `0x007A0EE0`, 24 slots, 14/25 members accepted
+  - `FoggedObjectClass` vtable `0x007A1148`, 25 slots, 18/31 members accepted
+  - `HouseClass` vtable `0x007A2DE0`, 24 slots, 14/26 members accepted
+  - `LightSourceClass` vtable `0x007A5560`, 24 slots, 16/28 members accepted
+  - `NeuronClass` vtable `0x0079CAF0`, 24 slots, 16/26 members accepted
+  - `ObjectClass` vtable `0x007A7498`, 116 slots, 62/116 members accepted
+    - `AnimClass` vtable `0x0079C084`, 64 slots, 34/67 members accepted
+    - `BuildingLightClass` vtable `0x0079C7E0`, 116 slots, 63/117 members accepted
+    - `BulletClass` vtable `0x0079D374`, 119 slots, 62/121 members accepted
+    - `IsometricTileClass` vtable `0x007A47D0`, 116 slots, 64/118 members accepted
+    - `MissionClass` vtable `0x007A6200`, 135 slots, 76/135 members accepted
+      - `RadioClass` vtable `0x007A88E8`, 135 slots, 76/135 members accepted
+        - `TechnoClass` vtable `0x007ACB80`, 135 slots, 55/136 members accepted
+          - `BuildingClass` vtable `0x0079CBBC`, 135 slots, 42/138 members accepted
+          - `FootClass` vtable `0x007A12A0`, 135 slots, 42/136 members accepted
+            - `AircraftClass` vtable `0x0079B12C`, 135 slots, 40/137 members accepted
+            - `InfantryClass` vtable `0x007A3540`, 135 slots, 38/137 members accepted
+            - `UnitClass` vtable `0x007ADDF8`, 135 slots, 36/137 members accepted
+    - `OverlayClass` vtable `0x007A77F4`, 116 slots, 63/118 members accepted
+    - `ParticleClass` vtable `0x007A7D5C`, 117 slots, 64/120 members accepted
+    - `ParticleSystemClass` vtable `0x007A7F8C`, 116 slots, 64/119 members accepted
+    - `SmudgeClass` vtable `0x007AB58C`, 116 slots, 64/118 members accepted
+    - `TerrainClass` vtable `0x007AD3CC`, 116 slots, 58/119 members accepted
+    - `VeinholeMonsterClass` vtable `0x007AE7A0`, 116 slots, 66/119 members accepted
+    - `VoxelAnimClass` vtable `0x007AE428`, 116 slots, 65/119 members accepted
+    - `WaveClass` vtable `0x007AECD0`, 116 slots, 62/117 members accepted
+  - `ParasiteClass` vtable `0x007A7C98`, 24 slots, 14/28 members accepted
+  - `RadSiteClass` vtable `0x007A8BD0`, 24 slots, 17/27 members accepted
+  - `ScriptClass` vtable `0x007A9328`, 24 slots, 16/26 members accepted
+  - `SpawnManagerClass` vtable `0x007AB8C8`, 24 slots, 15/28 members accepted
+  - `SuperClass` vtable `0x007AC210`, 24 slots, 16/27 members accepted
+  - `TActionClass` vtable `0x007AC65C`, 24 slots, 15/26 members accepted
+  - `TEventClass` vtable `0x007AD700`, 8 slots, 4/11 members accepted
+  - `Tactical` vtable `0x007AC570`, 25 slots, 13/28 members accepted
   - `TagClass` vtable `0x007AC700`, 3 slots, 2/6 members accepted
-  - `TeamClass` vtable `0x007AC950`, 24 slots, 13/26 members accepted
-  - `TemporalClass` vtable `0x007AD320`, 24 slots, 15/28 members accepted
-  - `TriggerClass` vtable `0x007AD9E0`, 24 slots, 13/26 members accepted
-  - `TubeClass` vtable `0x007ADB38`, 8 slots, 2/11 members accepted
-  - `WaypointPathClass` vtable `0x007AEF28`, 24 slots, 15/28 members accepted
+  - `TeamClass` vtable `0x007AC950`, 24 slots, 14/26 members accepted
+  - `TemporalClass` vtable `0x007AD320`, 24 slots, 16/28 members accepted
+  - `TriggerClass` vtable `0x007AD9E0`, 24 slots, 15/26 members accepted
+  - `TubeClass` vtable `0x007ADB38`, 8 slots, 3/11 members accepted
+  - `WaypointPathClass` vtable `0x007AEF28`, 24 slots, 16/28 members accepted
 - `Animate` vtable `0x0079C2B8`, 8 slots, 1/5 members accepted
   - `AnimFile` vtable `0x0079C294`, 8 slots, 2/10 members accepted
 - `ApplicationClass` vtable `0x0079C3E4`, 11 slots, 5/12 members accepted
 - `BaseClass` vtable `0x0079C590`, 3 slots, 0/6 members accepted
 - `Blitter` vtable `0x0079E52C`, 3 slots, 1/27 members accepted
-  - `BlitPlain<unsigned char>` vtable `0x007AFC94`, 3 slots, 0/6 members accepted
-  - `BlitPlain<unsigned short>` vtable `0x007AFC84`, 3 slots, 0/6 members accepted
   - `BlitPlainXlatAlpha<unsigned short>` vtable `0x0079E2BC`, 3 slots, 1/3 members accepted
-  - `BlitTrans<unsigned char>` vtable `0x007AFCB4`, 3 slots, 1/6 members accepted
-  - `BlitTrans<unsigned short>` vtable `0x007AFCA4`, 3 slots, 1/6 members accepted
   - `BlitTransLucent25Alpha<unsigned short>` vtable `0x0079E26C`, 3 slots, 1/3 members accepted
   - `BlitTransLucent25AlphaZRead<unsigned short>` vtable `0x0079E1CC`, 3 slots, 1/3 members accepted
   - `BlitTransLucent25AlphaZReadWarp<unsigned short>` vtable `0x0079E19C`, 3 slots, 1/3 members accepted
@@ -117,7 +113,6 @@ and classes without virtual functions are not listed.
   - `BlitTransZRemapXlatAlphaZReadWrite<unsigned short>` vtable `0x0079E17C`, 3 slots, 1/3 members accepted
 - `CChatEventSink` vtable `0x007AF868`, 17 slots, 2/16 members accepted
   - `ATL::CComObject<CChatEventSink>` vtable `0x007AF77C`, 17 slots, 1/17 members accepted
-- `CD` vtable `0x0079D868`, 3 slots, 0/12 members accepted
 - `CNetUtilEventSink` vtable `0x007AF840`, 9 slots, 1/8 members accepted
   - `ATL::CComObject<CNetUtilEventSink>` vtable `0x007AF73C`, 9 slots, 0/9 members accepted
 - `CStreamClass` vtable `0x0079E704`, 2 slots, 0/4 members accepted
@@ -143,8 +138,8 @@ and classes without virtual functions are not listed.
   - `RAMFileClass` vtable `0x007A8C34`, 17 slots, 10/19 members accepted
   - `RawFileClass` vtable `0x007A8CC4`, 17 slots, 4/19 members accepted
     - `BufferIOFileClass` vtable `0x0079C73C`, 17 slots, 5/20 members accepted
-      - `CDFileClass` vtable `0x0079A658`, 17 slots, 8/109 members accepted
-        - `CCFileClass` vtable `0x0079A6A0`, 17 slots, 6/93 members accepted
+      - `CDFileClass` vtable `0x0079A658`, 17 slots, 8/25 members accepted
+        - `CCFileClass` vtable `0x0079A6A0`, 17 slots, 6/23 members accepted
 - `GScreenClass` vtable `0x007A2C3C`, 22 slots, 9/21 members accepted
   - `MapClass` vtable `0x007A593C`, 30 slots, 8/30 members accepted
     - `DisplayClass` vtable `0x0079E91C`, 50 slots, 13/48 members accepted
@@ -157,7 +152,7 @@ and classes without virtual functions are not listed.
 - `GraphicMenuItem` vtable `0x007A2BD0`, 6 slots, 2/8 members accepted
   - `GraphicMenuAnimItem` vtable `0x007A2B98`, 6 slots, 2/8 members accepted
   - `GraphicMenuImageItem` vtable `0x007A2BB4`, 6 slots, 0/8 members accepted
-  - `GraphicMenuShortcutItem` vtable `0x007A2BEC`, 6 slots, 2/8 members accepted
+  - `GraphicMenuShortcutItem` vtable `0x007A2BEC`, 6 slots, 2/7 members accepted
 - `LightConvertClass` vtable `0x007A55DC`, 2 slots, 0/3 members accepted
 - `LinkClass` vtable `0x007A18B4`, 10 slots, 6/13 members accepted
   - `CarryoverClass` vtable `0x0079D83C`, 10 slots, 6/11 members accepted
@@ -167,7 +162,7 @@ and classes without virtual functions are not listed.
       - `EditClass` vtable `0x007A07BC`, 39 slots, 20/42 members accepted
         - `DropListClass` vtable `0x007A05E4`, 46 slots, 11/48 members accepted
       - `GaugeClass` vtable `0x007A18F4`, 42 slots, 23/45 members accepted
-        - `SliderClass` vtable `0x007A5754`, 45 slots, 20/48 members accepted
+        - `SliderClass` vtable `0x007A5754`, 45 slots, 20/47 members accepted
         - `TriColorGaugeClass` vtable `0x007A19A0`, 44 slots, 22/45 members accepted
       - `ListClass` vtable `0x007A5644`, 37 slots, 11/40 members accepted
         - `CheckListClass` vtable `0x0079DB9C`, 37 slots, 11/39 members accepted
@@ -183,18 +178,18 @@ and classes without virtual functions are not listed.
     - `TextLabelClass` vtable `0x007ADCCC`, 34 slots, 20/35 members accepted
 - `LoadOptionsClass` vtable `0x007A581C`, 9 slots, 4/11 members accepted
   - `MapSeedClass` vtable `0x007A5E24`, 9 slots, 6/10 members accepted
-- `LocomotionClass` vtable `0x007A33B4`, 10 slots, 3/14 members accepted
-  - `DriveLocomotionClass` vtable `0x007A0594`, 10 slots, 4/12 members accepted
-  - `DropPodLocomotionClass` vtable `0x007A0958`, 10 slots, 4/12 members accepted
-  - `FlyLocomotionClass` vtable `0x007A10CC`, 10 slots, 1/11 members accepted
-  - `HoverLocomotionClass` vtable `0x007A32B4`, 10 slots, 2/12 members accepted
-  - `JumpjetLocomotionClass` vtable `0x007A536C`, 10 slots, 2/12 members accepted
-  - `MechLocomotionClass` vtable `0x007A6174`, 10 slots, 2/12 members accepted
-  - `RocketLocomotionClass` vtable `0x007A8FA4`, 10 slots, 2/12 members accepted
-  - `ShipLocomotionClass` vtable `0x007AB204`, 10 slots, 4/12 members accepted
-  - `TeleportLocomotionClass` vtable `0x007AD270`, 12 slots, 4/13 members accepted
-  - `TunnelLocomotionClass` vtable `0x007ADC74`, 10 slots, 2/11 members accepted
-  - `WalkLocomotionClass` vtable `0x007AEBA0`, 10 slots, 4/12 members accepted
+- `LocomotionClass` vtable `0x007A33B4`, 10 slots, 4/14 members accepted
+  - `DriveLocomotionClass` vtable `0x007A0594`, 10 slots, 5/12 members accepted
+  - `DropPodLocomotionClass` vtable `0x007A0958`, 10 slots, 5/12 members accepted
+  - `FlyLocomotionClass` vtable `0x007A10CC`, 10 slots, 2/11 members accepted
+  - `HoverLocomotionClass` vtable `0x007A32B4`, 10 slots, 3/12 members accepted
+  - `JumpjetLocomotionClass` vtable `0x007A536C`, 10 slots, 3/12 members accepted
+  - `MechLocomotionClass` vtable `0x007A6174`, 10 slots, 3/12 members accepted
+  - `RocketLocomotionClass` vtable `0x007A8FA4`, 10 slots, 3/12 members accepted
+  - `ShipLocomotionClass` vtable `0x007AB204`, 10 slots, 5/12 members accepted
+  - `TeleportLocomotionClass` vtable `0x007AD270`, 12 slots, 5/13 members accepted
+  - `TunnelLocomotionClass` vtable `0x007ADC74`, 10 slots, 3/11 members accepted
+  - `WalkLocomotionClass` vtable `0x007AEBA0`, 10 slots, 5/12 members accepted
 - `MSAnim` vtable `0x007A6D3C`, 9 slots, 6/27 members accepted
   - `MSBinkAnim` vtable `0x007A6DDC`, 7 slots, 1/9 members accepted
   - `MSBitPrintAnim` vtable `0x007A6E2C`, 9 slots, 4/11 members accepted
@@ -207,14 +202,13 @@ and classes without virtual functions are not listed.
   - `MSVQAnim` vtable `0x007A6E04`, 9 slots, 2/12 members accepted
   - `WorldDominationTour::Voices::Anim` vtable `0x007AF40C`, 9 slots, 3/11 members accepted
 - `MSEngine` vtable `0x007A7028`, 3 slots, 3/5 members accepted
-  - `MapSelect` vtable `0x007A608C`, 3 slots, 1/4 members accepted
   - `WorldDominationTour::Selection` vtable `0x007AF36C`, 3 slots, 3/4 members accepted
 - `MSFont` vtable `0x007A70B8`, 5 slots, 0/7 members accepted
 - `Mouse` vtable `0x007AFC38`, 18 slots, 1/4 members accepted
   - `WWMouseClass` vtable `0x007AFBEC`, 18 slots, 9/19 members accepted
-- `MovieHandle` vtable `0x007A6654`, 11 slots, 1/6 members accepted
+- `MovieHandle` vtable `0x007A6654`, 11 slots, 1/4 members accepted
   - `BinkMovieHandle` vtable `0x007A6684`, 11 slots, 5/13 members accepted
-  - `VQMovieHandle` vtable `0x007A6624`, 11 slots, 5/13 members accepted
+  - `VQMovieHandle` vtable `0x007A6624`, 11 slots, 5/12 members accepted
 - `MultiplayerGameMode` vtable `0x007A71B8`, 45 slots, 25/47 members accepted
   - `FreeForAll` vtable `0x007A6914`, 45 slots, 24/47 members accepted
   - `MPCooperative` vtable `0x007A678C`, 2 slots, 1/4 members accepted
@@ -231,19 +225,15 @@ and classes without virtual functions are not listed.
   - `MultiplayerSiegeDefenderTeam` vtable `0x007A6C54`, 3 slots, 0/5 members accepted
 - `OwnerDraw::DialogControl` vtable `0x007A7B28`, 5 slots, 2/6 members accepted
   - `OwnerDraw::SimpleDialogControl` vtable `0x007A7B40`, 5 slots, 3/6 members accepted
-    - `SimpleWonlineDialogControl` vtable `0x007AF6F4`, 5 slots, 4/15 members accepted
-      - `WonlineStringDialogControl` vtable `0x007AF934`, 5 slots, 3/8 members accepted
-        - `CreateGameDialogControl` vtable `0x007AF94C`, 5 slots, 2/6 members accepted
-    - `WorldDominationTour::FactionSelectDialogControl` vtable `0x007AF9DC`, 5 slots, 3/9 members accepted
-- `Pipe` vtable `0x0079EA20`, 5 slots, 2/10 members accepted
-  - `Base64Pipe` vtable `0x007A3BDC`, 5 slots, 2/6 members accepted
+    - `SimpleWonlineDialogControl` vtable `0x007AF6F4`, 5 slots, 4/10 members accepted
+      - `WonlineStringDialogControl` vtable `0x007AF934`, 5 slots, 3/7 members accepted
+    - `WorldDominationTour::FactionSelectDialogControl` vtable `0x007AF9DC`, 5 slots, 3/7 members accepted
+- `Pipe` vtable `0x0079EA20`, 5 slots, 2/6 members accepted
   - `BlowPipe` vtable `0x007A81A0`, 5 slots, 1/7 members accepted
-  - `BufferPipe` vtable `0x0079EA08`, 5 slots, 1/9 members accepted
-  - `FilePipe` vtable `0x0079D9BC`, 5 slots, 1/8 members accepted
+  - `FilePipe` vtable `0x0079D9BC`, 5 slots, 1/6 members accepted
   - `LCWPipe` vtable `0x007A5464`, 5 slots, 1/7 members accepted
   - `LZOPipe` vtable `0x007A58B4`, 5 slots, 1/7 members accepted
   - `PKPipe` vtable `0x007A8184`, 6 slots, 2/7 members accepted
-  - `SHAPipe` vtable `0x0079D994`, 5 slots, 3/11 members accepted
 - `RLEBlitter` vtable `0x0079E53C`, 2 slots, 1/21 members accepted
   - `RLEBlitTransLucent25Alpha<unsigned short>` vtable `0x0079E014`, 2 slots, 0/2 members accepted
   - `RLEBlitTransLucent25AlphaZRead<unsigned short>` vtable `0x0079DFD8`, 2 slots, 0/2 members accepted
@@ -285,41 +275,37 @@ and classes without virtual functions are not listed.
 - `ScoreFontClass` vtable `0x007A92A0`, 5 slots, 0/12 members accepted
   - `ScoreBigFontClass` vtable `0x007A92D0`, 5 slots, 0/6 members accepted
   - `ScoreFullFontClass` vtable `0x007A92B8`, 5 slots, 0/6 members accepted
-- `Straw` vtable `0x0079E9F8`, 3 slots, 1/10 members accepted
-  - `Base64Straw` vtable `0x007A3BCC`, 3 slots, 1/4 members accepted
-  - `BlowStraw` vtable `0x007A6460`, 3 slots, 0/6 members accepted
-  - `BufferStraw` vtable `0x0079E9E8`, 3 slots, 0/6 members accepted
-  - `CacheStraw` vtable `0x007A3BBC`, 3 slots, 0/4 members accepted
-  - `FileStraw` vtable `0x0079D9AC`, 3 slots, 1/10 members accepted
+- `Straw` vtable `0x0079E9F8`, 3 slots, 1/5 members accepted
+  - `BlowStraw` vtable `0x007A6460`, 3 slots, 0/5 members accepted
+  - `FileStraw` vtable `0x0079D9AC`, 3 slots, 1/4 members accepted
   - `LCWStraw` vtable `0x007A547C`, 3 slots, 0/5 members accepted
   - `LZOStraw` vtable `0x007A58CC`, 3 slots, 0/5 members accepted
   - `PKStraw` vtable `0x007A81B8`, 4 slots, 1/5 members accepted
   - `RandomStraw` vtable `0x007A8EBC`, 3 slots, 0/5 members accepted
-  - `SHAStraw` vtable `0x007A6478`, 3 slots, 1/4 members accepted
-- `Surface` vtable `0x0079B020`, 34 slots, 4/14 members accepted
-  - `XSurface` vtable `0x0079AF8C`, 36 slots, 7/44 members accepted
-    - `BSurface` vtable `0x0079AEF8`, 36 slots, 6/46 members accepted
+- `Surface` vtable `0x0079B020`, 34 slots, 4/13 members accepted
+  - `XSurface` vtable `0x0079AF8C`, 36 slots, 7/38 members accepted
+    - `BSurface` vtable `0x0079AEF8`, 36 slots, 6/38 members accepted
     - `DSurface` vtable `0x007A0BE4`, 38 slots, 7/42 members accepted
-- `SwizzleManagerClass` vtable `0x007AC330`, 10 slots, 3/14 members accepted
-- `TClassFactory<FlyLocomotionClass>` vtable `0x007ABF50`, 5 slots, 2/6 members accepted
-- `TClassFactory<WalkLocomotionClass>` vtable `0x007ABF20`, 5 slots, 2/6 members accepted
+- `SwizzleManagerClass` vtable `0x007AC330`, 10 slots, 5/14 members accepted
+- `TClassFactory<FlyLocomotionClass>` vtable `0x007ABF50`, 5 slots, 3/6 members accepted
+- `TClassFactory<WalkLocomotionClass>` vtable `0x007ABF20`, 5 slots, 3/6 members accepted
 - `TiberianSunClassFactory` vtable `0x007A2AA4`, 5 slots, 4/6 members accepted
-- `ToolTipManager` vtable `0x007AD934`, 6 slots, 3/8 members accepted
+- `ToolTipManager` vtable `0x007AD934`, 6 slots, 4/8 members accepted
   - `CCToolTip` vtable `0x007AF51C`, 6 slots, 0/6 members accepted
-- `TypeList<DiskID>` vtable `0x007A9684`, 7 slots, 6/9 members accepted
+- `TypeList<DiskID>` vtable `0x007A9684`, 7 slots, 6/8 members accepted
 - `VectorClass<AITriggerTypeClass *>` vtable `0x007A20C4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<AITriggerTypeClass *>` vtable `0x007A20A4`, 7 slots, 7/8 members accepted
-- `VectorClass<AbstractClass *>` vtable `0x007A179C`, 7 slots, 8/24 members accepted
-  - `DynamicVectorClass<AbstractClass *>` vtable `0x007A177C`, 7 slots, 18/24 members accepted
+- `VectorClass<AbstractClass *>` vtable `0x007A179C`, 7 slots, 8/22 members accepted
+  - `DynamicVectorClass<AbstractClass *>` vtable `0x007A177C`, 7 slots, 18/22 members accepted
 - `VectorClass<AbstractTypeClass *>` vtable `0x007A2A84`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<AbstractTypeClass *>` vtable `0x007A2A64`, 7 slots, 7/8 members accepted
 - `VectorClass<AcceleratorTracker>` vtable `0x007A7144`, 7 slots, 5/9 members accepted
   - `DynamicVectorClass<AcceleratorTracker>` vtable `0x007A7124`, 7 slots, 5/8 members accepted
 - `VectorClass<AircraftClass *>` vtable `0x007A23C4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<AircraftClass *>` vtable `0x007A23A4`, 7 slots, 7/8 members accepted
-- `VectorClass<AircraftTypeClass *>` vtable `0x007A3158`, 7 slots, 12/18 members accepted
+- `VectorClass<AircraftTypeClass *>` vtable `0x007A3158`, 7 slots, 12/16 members accepted
   - `DynamicVectorClass<AircraftTypeClass *>` vtable `0x007A27A4`, 7 slots, 6/8 members accepted
-    - `TypeList<AircraftTypeClass *>` vtable `0x007A30B8`, 7 slots, 8/14 members accepted
+    - `TypeList<AircraftTypeClass *>` vtable `0x007A30B8`, 7 slots, 8/13 members accepted
 - `VectorClass<AlphaLightingRemapClass *>` vtable `0x0079B820`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<AlphaLightingRemapClass *>` vtable `0x0079B800`, 7 slots, 7/8 members accepted
 - `VectorClass<AlphaShapeClass *>` vtable `0x0079BF88`, 7 slots, 7/9 members accepted
@@ -328,36 +314,34 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<AngerStruct>` vtable `0x007A2E64`, 7 slots, 4/9 members accepted
 - `VectorClass<AnimClass *>` vtable `0x007A4574`, 7 slots, 7/11 members accepted
   - `DynamicVectorClass<AnimClass *>` vtable `0x007A2464`, 7 slots, 8/9 members accepted
-- `VectorClass<AnimTypeClass *>` vtable `0x007A3B5C`, 7 slots, 11/23 members accepted
+- `VectorClass<AnimTypeClass *>` vtable `0x007A3B5C`, 7 slots, 11/18 members accepted
   - `DynamicVectorClass<AnimTypeClass *>` vtable `0x007A2824`, 7 slots, 7/8 members accepted
-    - `TypeList<AnimTypeClass *>` vtable `0x007A3B3C`, 7 slots, 9/30 members accepted
+    - `TypeList<AnimTypeClass *>` vtable `0x007A3B3C`, 7 slots, 9/21 members accepted
 - `VectorClass<BaseNodeClass>` vtable `0x0079C600`, 7 slots, 6/10 members accepted
-  - `DynamicVectorClass<BaseNodeClass>` vtable `0x0079C5C0`, 7 slots, 4/11 members accepted
+  - `DynamicVectorClass<BaseNodeClass>` vtable `0x0079C5C0`, 7 slots, 4/10 members accepted
 - `VectorClass<BombClass *>` vtable `0x0079A7DC`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<BombClass *>` vtable `0x0079A7BC`, 7 slots, 7/9 members accepted
-- `VectorClass<BuildingClass *>` vtable `0x007A2384`, 7 slots, 7/11 members accepted
-  - `DynamicVectorClass<BuildingClass *>` vtable `0x007A2364`, 7 slots, 7/11 members accepted
+- `VectorClass<BuildingClass *>` vtable `0x007A2384`, 7 slots, 7/10 members accepted
+  - `DynamicVectorClass<BuildingClass *>` vtable `0x007A2364`, 7 slots, 7/10 members accepted
 - `VectorClass<BuildingLightClass *>` vtable `0x007A2184`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<BuildingLightClass *>` vtable `0x007A2164`, 7 slots, 7/8 members accepted
-- `VectorClass<BuildingTypeClass *>` vtable `0x007A2F08`, 7 slots, 12/22 members accepted
-  - `DynamicVectorClass<BuildingTypeClass *>` vtable `0x007A2F28`, 7 slots, 9/12 members accepted
-    - `TypeList<BuildingTypeClass *>` vtable `0x007A5E4C`, 7 slots, 7/18 members accepted
+- `VectorClass<BuildingTypeClass *>` vtable `0x007A2F08`, 7 slots, 12/17 members accepted
+  - `DynamicVectorClass<BuildingTypeClass *>` vtable `0x007A2764`, 7 slots, 7/11 members accepted
+    - `TypeList<BuildingTypeClass *>` vtable `0x007A5E4C`, 7 slots, 7/13 members accepted
 - `VectorClass<BulletClass *>` vtable `0x0079D328`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<BulletClass *>` vtable `0x0079D308`, 7 slots, 8/9 members accepted
 - `VectorClass<BulletTypeClass *>` vtable `0x007A28C4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<BulletTypeClass *>` vtable `0x007A28A4`, 7 slots, 7/8 members accepted
-- `VectorClass<ButtonFadeEffect *>` vtable `0x007A0B10`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<ButtonFadeEffect *>` vtable `0x007A0B7C`, 7 slots, 6/7 members accepted
-- `VectorClass<CCINIClass *>` vtable `0x007A3C04`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<CCINIClass *>` vtable `0x007A3C24`, 7 slots, 6/8 members accepted
+- `VectorClass<ButtonFadeEffect *>` vtable `0x007A0B10`, 7 slots, 8/9 members accepted
+- `VectorClass<CCINIClass *>` vtable `0x007A3C04`, 7 slots, 8/9 members accepted
 - `VectorClass<CampaignClass *>` vtable `0x007A2544`, 7 slots, 6/9 members accepted
   - `DynamicVectorClass<CampaignClass *>` vtable `0x007A2524`, 7 slots, 7/8 members accepted
 - `VectorClass<CaptureManagerClass *>` vtable `0x0079D76C`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<CaptureManagerClass *>` vtable `0x0079D74C`, 7 slots, 7/8 members accepted
-- `VectorClass<Cell>` vtable `0x0079C5E0`, 7 slots, 8/43 members accepted
-  - `DynamicVectorClass<Cell>` vtable `0x0079C5A0`, 7 slots, 6/35 members accepted
-- `VectorClass<CellClass *>` vtable `0x007A59B8`, 7 slots, 9/20 members accepted
-  - `DynamicVectorClass<CellClass *>` vtable `0x007A5EFC`, 7 slots, 6/10 members accepted
+- `VectorClass<Cell>` vtable `0x0079C5E0`, 7 slots, 8/20 members accepted
+  - `DynamicVectorClass<Cell>` vtable `0x0079C5A0`, 7 slots, 6/16 members accepted
+- `VectorClass<CellClass *>` vtable `0x007A59B8`, 7 slots, 9/18 members accepted
+  - `DynamicVectorClass<CellClass *>` vtable `0x007A5EFC`, 7 slots, 6/8 members accepted
 - `VectorClass<ColorScheme *>` vtable `0x007A7BB8`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<ColorScheme *>` vtable `0x007A7B98`, 7 slots, 7/8 members accepted
 - `VectorClass<CommandClass *>` vtable `0x0079A83C`, 7 slots, 7/9 members accepted
@@ -366,17 +350,13 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<ConvertClass *>` vtable `0x0079DF30`, 7 slots, 7/8 members accepted
 - `VectorClass<CoopCampaignClass *>` vtable `0x007A68A4`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<CoopCampaignClass *>` vtable `0x007A6844`, 7 slots, 5/8 members accepted
-- `VectorClass<CrossDissolveEffect *>` vtable `0x007A0B30`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<CrossDissolveEffect *>` vtable `0x007A0B5C`, 7 slots, 6/7 members accepted
-- `VectorClass<DamageGroup *>` vtable `0x0079DD5C`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<DamageGroup *>` vtable `0x0079DD88`, 7 slots, 6/8 members accepted
+- `VectorClass<CrossDissolveEffect *>` vtable `0x007A0B30`, 7 slots, 8/9 members accepted
+- `VectorClass<DamageGroup *>` vtable `0x0079DD5C`, 7 slots, 8/9 members accepted
 - `VectorClass<DirtyAreaStruct>` vtable `0x007AC4E4`, 7 slots, 5/9 members accepted
   - `DynamicVectorClass<DirtyAreaStruct>` vtable `0x007AC4C4`, 7 slots, 5/8 members accepted
-- `VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>` vtable `0x007ACA60`, 7 slots, 2/10 members accepted
-  - `DynamicVectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>` vtable `0x007ACA80`, 7 slots, 2/8 members accepted
+- `VectorClass<DiscreteDistributionClass<AITriggerTypeClass>::DistributionObject<AITriggerTypeClass *>>` vtable `0x007ACA60`, 7 slots, 2/9 members accepted
 - `VectorClass<DiscreteDistributionClass<BuildingTypeClass>::DistributionObject<BuildingTypeClass *>>` vtable `0x007A2FAC`, 7 slots, 2/9 members accepted
-  - `DynamicVectorClass<DiscreteDistributionClass<BuildingTypeClass>::DistributionObject<BuildingTypeClass *>>` vtable `0x007A2FCC`, 7 slots, 2/7 members accepted
-- `VectorClass<DiscreteDistributionClass<CellClass>::DistributionObject<CellClass *>>` vtable `0x007A17D4`, 7 slots, 2/10 members accepted
+- `VectorClass<DiscreteDistributionClass<CellClass>::DistributionObject<CellClass *>>` vtable `0x007A17D4`, 7 slots, 2/9 members accepted
   - `DynamicVectorClass<DiscreteDistributionClass<CellClass>::DistributionObject<CellClass *>>` vtable `0x007A17FC`, 7 slots, 2/8 members accepted
 - `VectorClass<DiskID>` vtable `0x007A9624`, 7 slots, 8/10 members accepted
 - `VectorClass<EBolt *>` vtable `0x007A0CBC`, 7 slots, 7/9 members accepted
@@ -392,11 +372,10 @@ and classes without virtual functions are not listed.
 - `VectorClass<FoggedObjectClass *>` vtable `0x0079D19C`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<FoggedObjectClass *>` vtable `0x0079D17C`, 7 slots, 6/8 members accepted
 - `VectorClass<FoggedObjectClass::DrawRecord>` vtable `0x007A11D0`, 7 slots, 6/10 members accepted
-  - `DynamicVectorClass<FoggedObjectClass::DrawRecord>` vtable `0x007A11B0`, 7 slots, 4/13 members accepted
+  - `DynamicVectorClass<FoggedObjectClass::DrawRecord>` vtable `0x007A11B0`, 7 slots, 4/12 members accepted
 - `VectorClass<FootClass *>` vtable `0x007A1254`, 5 slots, 4/7 members accepted
   - `DynamicVectorClass<FootClass *>` vtable `0x007A1234`, 7 slots, 7/8 members accepted
 - `VectorClass<GlobalPacketType *>` vtable `0x007A95E4`, 7 slots, 6/9 members accepted
-  - `DynamicVectorClass<GlobalPacketType *>` vtable `0x007A9584`, 7 slots, 6/8 members accepted
 - `VectorClass<GraphicMenuItem *>` vtable `0x007A2B64`, 5 slots, 5/8 members accepted
   - `DynamicVectorClass<GraphicMenuItem *>` vtable `0x007A2B44`, 7 slots, 6/7 members accepted
 - `VectorClass<HSVClass>` vtable `0x007A7BF8`, 7 slots, 6/10 members accepted
@@ -421,9 +400,9 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<IConnectionPoint *>` vtable `0x0079E6A0`, 7 slots, 6/11 members accepted
 - `VectorClass<InfantryClass *>` vtable `0x0079D074`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<InfantryClass *>` vtable `0x0079D054`, 7 slots, 7/9 members accepted
-- `VectorClass<InfantryTypeClass *>` vtable `0x007A3118`, 7 slots, 12/20 members accepted
-  - `DynamicVectorClass<InfantryTypeClass *>` vtable `0x007A2864`, 7 slots, 7/10 members accepted
-    - `TypeList<InfantryTypeClass *>` vtable `0x007A30F8`, 7 slots, 8/16 members accepted
+- `VectorClass<InfantryTypeClass *>` vtable `0x007A3118`, 7 slots, 12/18 members accepted
+  - `DynamicVectorClass<InfantryTypeClass *>` vtable `0x007A2864`, 7 slots, 7/8 members accepted
+    - `TypeList<InfantryTypeClass *>` vtable `0x007A30F8`, 7 slots, 8/15 members accepted
 - `VectorClass<IonBlastClass *>` vtable `0x007A45F4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<IonBlastClass *>` vtable `0x007A45D4`, 7 slots, 7/8 members accepted
 - `VectorClass<IsometricTileClass *>` vtable `0x0079A8CC`, 7 slots, 7/9 members accepted
@@ -444,39 +423,38 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<LightSourceClass::PendingCellClass *>` vtable `0x007A54F4`, 5 slots, 4/6 members accepted
 - `VectorClass<LineTrail *>` vtable `0x007A5624`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<LineTrail *>` vtable `0x007A5604`, 7 slots, 7/8 members accepted
-- `VectorClass<MPlayerScoreType *>` vtable `0x007A68C4`, 7 slots, 8/11 members accepted
-  - `DynamicVectorClass<MPlayerScoreType *>` vtable `0x007A68E4`, 7 slots, 7/9 members accepted
+- `VectorClass<MPlayerScoreType *>` vtable `0x007A68C4`, 7 slots, 8/10 members accepted
+  - `DynamicVectorClass<MPlayerScoreType *>` vtable `0x007A68E4`, 7 slots, 7/8 members accepted
 - `VectorClass<MSAnim *>` vtable `0x007A7078`, 7 slots, 8/10 members accepted
   - `DynamicVectorClass<MSAnim *>` vtable `0x007A7058`, 7 slots, 6/8 members accepted
 - `VectorClass<MSAnimEntry *>` vtable `0x007A6F28`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<MSAnimEntry *>` vtable `0x007A6EC8`, 7 slots, 6/8 members accepted
-- `VectorClass<MSSfx *>` vtable `0x007A7098`, 7 slots, 7/9 members accepted
+- `VectorClass<MSSfx *>` vtable `0x007A7098`, 7 slots, 7/8 members accepted
   - `DynamicVectorClass<MSSfx *>` vtable `0x007A7038`, 7 slots, 6/8 members accepted
 - `VectorClass<MSSfxEntry *>` vtable `0x007A6F48`, 7 slots, 8/11 members accepted
   - `DynamicVectorClass<MSSfxEntry *>` vtable `0x007A6EA8`, 7 slots, 6/8 members accepted
 - `VectorClass<MSTextEntry *>` vtable `0x007A6FE8`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<MSTextEntry *>` vtable `0x007A6F88`, 7 slots, 6/8 members accepted
 - `VectorClass<MapRegionClass *>` vtable `0x007A5DB0`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<MapRegionClass *>` vtable `0x007A5D90`, 7 slots, 7/9 members accepted
+  - `DynamicVectorClass<MapRegionClass *>` vtable `0x007A5D90`, 7 slots, 7/8 members accepted
 - `VectorClass<MapSelection *>` vtable `0x007A7008`, 7 slots, 7/9 members accepted
-  - `DynamicVectorClass<MapSelection *>` vtable `0x007A6F68`, 7 slots, 6/8 members accepted
 - `VectorClass<MapStage *>` vtable `0x007A6F08`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<MapStage *>` vtable `0x007A6EE8`, 7 slots, 6/8 members accepted
 - `VectorClass<MixFileClass *>` vtable `0x0079AA54`, 7 slots, 7/12 members accepted
   - `DynamicVectorClass<MixFileClass *>` vtable `0x0079AA34`, 7 slots, 10/11 members accepted
 - `VectorClass<MovieHandle *>` vtable `0x007AEA84`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<MovieHandle *>` vtable `0x007AEA64`, 7 slots, 7/8 members accepted
-- `VectorClass<MultiMission *>` vtable `0x007A7388`, 7 slots, 9/11 members accepted
-  - `DynamicVectorClass<MultiMission *>` vtable `0x007A95A4`, 7 slots, 6/8 members accepted
+- `VectorClass<MultiMission *>` vtable `0x007A95C4`, 7 slots, 7/9 members accepted
+  - `DynamicVectorClass<MultiMission *>` vtable `0x007A73A8`, 7 slots, 7/8 members accepted
 - `VectorClass<MultiplayerGameMode *>` vtable `0x007A7198`, 7 slots, 9/11 members accepted
   - `DynamicVectorClass<MultiplayerGameMode *>` vtable `0x007A7178`, 5 slots, 4/10 members accepted
 - `VectorClass<MultiplayerTeam *>` vtable `0x007A7290`, 7 slots, 7/10 members accepted
   - `DynamicVectorClass<MultiplayerTeam *>` vtable `0x007A7270`, 7 slots, 6/8 members accepted
 - `VectorClass<NeuronClass *>` vtable `0x0079CB54`, 7 slots, 6/9 members accepted
-- `VectorClass<NodeNameType *>` vtable `0x007A6884`, 7 slots, 7/11 members accepted
-  - `DynamicVectorClass<NodeNameType *>` vtable `0x007A6864`, 7 slots, 6/9 members accepted
-- `VectorClass<ObjectClass *>` vtable `0x0079A91C`, 7 slots, 10/21 members accepted
-  - `DynamicVectorClass<ObjectClass *>` vtable `0x0079DB7C`, 7 slots, 8/16 members accepted
+- `VectorClass<NodeNameType *>` vtable `0x007A6884`, 7 slots, 7/10 members accepted
+  - `DynamicVectorClass<NodeNameType *>` vtable `0x007A6864`, 7 slots, 6/8 members accepted
+- `VectorClass<ObjectClass *>` vtable `0x0079A91C`, 7 slots, 10/16 members accepted
+  - `DynamicVectorClass<ObjectClass *>` vtable `0x0079DB7C`, 7 slots, 8/10 members accepted
     - `LayerClass` vtable `0x0079E868`, 10 slots, 8/11 members accepted
       - `LogicClass` vtable `0x0079A8EC`, 11 slots, 9/12 members accepted
 - `VectorClass<ObjectTypeClass *>` vtable `0x007A76AC`, 7 slots, 7/9 members accepted
@@ -493,15 +471,13 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<ParticleClass *>` vtable `0x007A22A4`, 7 slots, 7/11 members accepted
 - `VectorClass<ParticleSystemClass *>` vtable `0x007A21C4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<ParticleSystemClass *>` vtable `0x007A21A4`, 7 slots, 7/8 members accepted
-- `VectorClass<ParticleSystemTypeClass *>` vtable `0x0079D0AC`, 7 slots, 11/18 members accepted
-  - `DynamicVectorClass<ParticleSystemTypeClass *>` vtable `0x0079D0CC`, 7 slots, 7/12 members accepted
-    - `TypeList<ParticleSystemTypeClass *>` vtable `0x007AD144`, 7 slots, 8/12 members accepted
+- `VectorClass<ParticleSystemTypeClass *>` vtable `0x0079D0AC`, 7 slots, 11/13 members accepted
+  - `DynamicVectorClass<ParticleSystemTypeClass *>` vtable `0x0079D0CC`, 7 slots, 7/8 members accepted
+    - `TypeList<ParticleSystemTypeClass *>` vtable `0x007AD144`, 7 slots, 8/11 members accepted
 - `VectorClass<ParticleTypeClass *>` vtable `0x007A2984`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<ParticleTypeClass *>` vtable `0x007A2964`, 7 slots, 7/8 members accepted
 - `VectorClass<PassabilityType>` vtable `0x007A5A98`, 7 slots, 7/8 members accepted
-  - `DynamicVectorClass<PassabilityType>` vtable `0x007A5AB8`, 7 slots, 6/8 members accepted
 - `VectorClass<PhoneEntryClass *>` vtable `0x007A9604`, 7 slots, 7/9 members accepted
-  - `DynamicVectorClass<PhoneEntryClass *>` vtable `0x007A9564`, 7 slots, 6/8 members accepted
 - `VectorClass<PlanningBranchClass *>` vtable `0x007A82FC`, 7 slots, 8/11 members accepted
   - `DynamicVectorClass<PlanningBranchClass *>` vtable `0x007A829C`, 7 slots, 7/9 members accepted
 - `VectorClass<PlanningMemberClass *>` vtable `0x007A82DC`, 4 slots, 4/8 members accepted
@@ -512,7 +488,7 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<PlanningTokenClass *>` vtable `0x007A825C`, 7 slots, 7/8 members accepted
 - `VectorClass<Point2D>` vtable `0x007A6FC8`, 7 slots, 7/13 members accepted
   - `DynamicVectorClass<Point2D>` vtable `0x007A6FA8`, 7 slots, 5/11 members accepted
-- `VectorClass<RGBClass>` vtable `0x0079DA54`, 7 slots, 8/15 members accepted
+- `VectorClass<RGBClass>` vtable `0x0079DA54`, 7 slots, 8/14 members accepted
   - `DynamicVectorClass<RGBClass>` vtable `0x007A8604`, 7 slots, 5/8 members accepted
     - `TypeList<RGBClass>` vtable `0x0079DA74`, 7 slots, 4/12 members accepted
 - `VectorClass<RadBeam *>` vtable `0x007A887C`, 7 slots, 7/9 members accepted
@@ -521,8 +497,7 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<RadSiteClass *>` vtable `0x007A8B64`, 5 slots, 4/6 members accepted
 - `VectorClass<RadarEventClass *>` vtable `0x007A8E8C`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<RadarEventClass *>` vtable `0x007A8E6C`, 7 slots, 7/8 members accepted
-- `VectorClass<Reestablish *>` vtable `0x0079D0F0`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<Reestablish *>` vtable `0x0079D110`, 7 slots, 6/8 members accepted
+- `VectorClass<Reestablish *>` vtable `0x0079D0F0`, 7 slots, 8/9 members accepted
 - `VectorClass<ScoutStruct>` vtable `0x007A2EA4`, 7 slots, 6/10 members accepted
   - `DynamicVectorClass<ScoutStruct>` vtable `0x007A2E44`, 7 slots, 4/9 members accepted
 - `VectorClass<ScriptClass *>` vtable `0x0079AB34`, 7 slots, 7/9 members accepted
@@ -536,8 +511,8 @@ and classes without virtual functions are not listed.
 - `VectorClass<SmudgeClass *>` vtable `0x007A2304`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<SmudgeClass *>` vtable `0x007A22E4`, 7 slots, 7/8 members accepted
 - `VectorClass<SmudgeTypeClass *>` vtable `0x007A2704`, 7 slots, 7/9 members accepted
-  - `DynamicVectorClass<SmudgeTypeClass *>` vtable `0x007A91A4`, 7 slots, 7/10 members accepted
-    - `TypeList<SmudgeTypeClass *>` vtable `0x007A90D8`, 7 slots, 8/12 members accepted
+  - `DynamicVectorClass<SmudgeTypeClass *>` vtable `0x007A26E4`, 7 slots, 7/8 members accepted
+    - `TypeList<SmudgeTypeClass *>` vtable `0x007A90D8`, 7 slots, 8/10 members accepted
 - `VectorClass<SpawnControl *>` vtable `0x007AB94C`, 7 slots, 8/10 members accepted
   - `DynamicVectorClass<SpawnControl *>` vtable `0x007AB92C`, 7 slots, 6/11 members accepted
 - `VectorClass<SpawnManagerClass *>` vtable `0x007AB87C`, 7 slots, 7/9 members accepted
@@ -546,9 +521,9 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<SpotLightClass *>` vtable `0x007A7AC4`, 7 slots, 7/8 members accepted
 - `VectorClass<SubTitle *>` vtable `0x007AC1B4`, 7 slots, 8/9 members accepted
   - `DynamicVectorClass<SubTitle *>` vtable `0x007AC194`, 7 slots, 5/7 members accepted
-- `VectorClass<SubzoneConnectionStruct>` vtable `0x0079A76C`, 7 slots, 4/20 members accepted
-  - `DynamicVectorClass<SubzoneConnectionStruct>` vtable `0x007A5AD8`, 7 slots, 3/14 members accepted
-- `VectorClass<SubzoneTrackingStruct>` vtable `0x007A5A38`, 7 slots, 2/10 members accepted
+- `VectorClass<SubzoneConnectionStruct>` vtable `0x0079A76C`, 7 slots, 4/18 members accepted
+  - `DynamicVectorClass<SubzoneConnectionStruct>` vtable `0x007A5AD8`, 7 slots, 3/12 members accepted
+- `VectorClass<SubzoneTrackingStruct>` vtable `0x007A5A38`, 7 slots, 2/9 members accepted
   - `DynamicVectorClass<SubzoneTrackingStruct>` vtable `0x007A59D8`, 7 slots, 2/9 members accepted
 - `VectorClass<SuperClass *>` vtable `0x007A2A44`, 7 slots, 8/12 members accepted
   - `DynamicVectorClass<SuperClass *>` vtable `0x007A2A24`, 7 slots, 8/11 members accepted
@@ -561,23 +536,22 @@ and classes without virtual functions are not listed.
 - `VectorClass<TEventClass *>` vtable `0x007AD6B4`, 7 slots, 6/9 members accepted
   - `DynamicVectorClass<TEventClass *>` vtable `0x007AD694`, 7 slots, 6/8 members accepted
 - `VectorClass<TPoint3D<int>>` vtable `0x0079D2C0`, 7 slots, 4/11 members accepted
-- `VectorClass<TRect<int>>` vtable `0x007A5EB0`, 7 slots, 6/13 members accepted
-  - `DynamicVectorClass<TRect<int>>` vtable `0x007A5EDC`, 7 slots, 4/8 members accepted
+- `VectorClass<TRect<int>>` vtable `0x007A5EB0`, 7 slots, 6/11 members accepted
 - `VectorClass<TagClass *>` vtable `0x007A2B04`, 7 slots, 8/13 members accepted
   - `DynamicVectorClass<TagClass *>` vtable `0x007A2AE4`, 7 slots, 9/12 members accepted
 - `VectorClass<TagTypeClass *>` vtable `0x007AC798`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<TagTypeClass *>` vtable `0x007AC778`, 7 slots, 7/8 members accepted
 - `VectorClass<TaskForceClass *>` vtable `0x007A2604`, 5 slots, 4/7 members accepted
   - `DynamicVectorClass<TaskForceClass *>` vtable `0x007A25E4`, 7 slots, 7/8 members accepted
-- `VectorClass<TeamClass *>` vtable `0x007A24C4`, 7 slots, 8/11 members accepted
-  - `DynamicVectorClass<TeamClass *>` vtable `0x007A24A4`, 7 slots, 7/9 members accepted
+- `VectorClass<TeamClass *>` vtable `0x007A24C4`, 7 slots, 8/10 members accepted
+  - `DynamicVectorClass<TeamClass *>` vtable `0x007A24A4`, 7 slots, 7/8 members accepted
 - `VectorClass<TeamTypeClass *>` vtable `0x007A2EE4`, 7 slots, 9/13 members accepted
   - `DynamicVectorClass<TeamTypeClass *>` vtable `0x007A2FEC`, 7 slots, 7/9 members accepted
-    - `TypeList<TeamTypeClass *>` vtable `0x007A2EC4`, 7 slots, 6/10 members accepted
-- `VectorClass<TechnoClass *>` vtable `0x0079A7FC`, 7 slots, 9/23 members accepted
-  - `DynamicVectorClass<TechnoClass *>` vtable `0x0079A79C`, 7 slots, 8/17 members accepted
+    - `TypeList<TeamTypeClass *>` vtable `0x007A2EC4`, 7 slots, 6/9 members accepted
+- `VectorClass<TechnoClass *>` vtable `0x0079A7FC`, 7 slots, 9/18 members accepted
+  - `DynamicVectorClass<TechnoClass *>` vtable `0x0079A79C`, 7 slots, 8/12 members accepted
 - `VectorClass<TechnoTypeClass *>` vtable `0x0079DA14`, 7 slots, 10/15 members accepted
-  - `DynamicVectorClass<TechnoTypeClass *>` vtable `0x007A0F44`, 5 slots, 3/10 members accepted
+  - `DynamicVectorClass<TechnoTypeClass *>` vtable `0x007A0F44`, 5 slots, 3/7 members accepted
     - `TypeList<TechnoTypeClass *>` vtable `0x0079DA34`, 7 slots, 6/12 members accepted
 - `VectorClass<TemporalClass *>` vtable `0x007AD2D4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<TemporalClass *>` vtable `0x007AD2B4`, 7 slots, 7/8 members accepted
@@ -602,9 +576,9 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<UndoInfoStruct>` vtable `0x007AB50C`, 7 slots, 5/8 members accepted
 - `VectorClass<UnitClass *>` vtable `0x007A2404`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<UnitClass *>` vtable `0x007A23E4`, 7 slots, 7/8 members accepted
-- `VectorClass<UnitTypeClass *>` vtable `0x007A3138`, 7 slots, 12/18 members accepted
-  - `DynamicVectorClass<UnitTypeClass *>` vtable `0x007A27E4`, 7 slots, 7/10 members accepted
-    - `TypeList<UnitTypeClass *>` vtable `0x007A30D8`, 7 slots, 8/15 members accepted
+- `VectorClass<UnitTypeClass *>` vtable `0x007A3138`, 7 slots, 12/16 members accepted
+  - `DynamicVectorClass<UnitTypeClass *>` vtable `0x007A27E4`, 7 slots, 7/8 members accepted
+    - `TypeList<UnitTypeClass *>` vtable `0x007A30D8`, 7 slots, 8/13 members accepted
 - `VectorClass<VeinholeMonsterClass *>` vtable `0x007AE754`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<VeinholeMonsterClass *>` vtable `0x007AE734`, 7 slots, 7/8 members accepted
 - `VectorClass<VocClass *>` vtable `0x007AE9AC`, 7 slots, 7/9 members accepted
@@ -613,9 +587,9 @@ and classes without virtual functions are not listed.
   - `DynamicVectorClass<VoxClass *>` vtable `0x007AE9E4`, 7 slots, 7/8 members accepted
 - `VectorClass<VoxelAnimClass *>` vtable `0x0079ACD4`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<VoxelAnimClass *>` vtable `0x0079ACB4`, 7 slots, 7/8 members accepted
-- `VectorClass<VoxelAnimTypeClass *>` vtable `0x007A9118`, 4 slots, 8/13 members accepted
+- `VectorClass<VoxelAnimTypeClass *>` vtable `0x007A9118`, 4 slots, 8/11 members accepted
   - `DynamicVectorClass<VoxelAnimTypeClass *>` vtable `0x007A28E4`, 7 slots, 7/8 members accepted
-    - `TypeList<VoxelAnimTypeClass *>` vtable `0x007A90F8`, 7 slots, 8/15 members accepted
+    - `TypeList<VoxelAnimTypeClass *>` vtable `0x007A90F8`, 7 slots, 8/13 members accepted
 - `VectorClass<WarheadTypeClass *>` vtable `0x0079AD2C`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<WarheadTypeClass *>` vtable `0x0079AD0C`, 7 slots, 7/8 members accepted
 - `VectorClass<WaveClass *>` vtable `0x007A2244`, 7 slots, 7/9 members accepted
@@ -631,33 +605,28 @@ and classes without virtual functions are not listed.
 - `VectorClass<WorldDominationTour::Map::AnimationPalette *>` vtable `0x007AF25C`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<WorldDominationTour::Map::AnimationPalette *>` vtable `0x007AF1FC`, 7 slots, 6/7 members accepted
 - `VectorClass<Wstring>` vtable `0x007A9644`, 7 slots, 1/11 members accepted
-  - `DynamicVectorClass<Wstring>` vtable `0x007A9664`, 7 slots, 1/10 members accepted
+  - `DynamicVectorClass<Wstring>` vtable `0x007A9664`, 7 slots, 1/9 members accepted
 - `VectorClass<ZoneConnectionClass>` vtable `0x007A5A18`, 7 slots, 5/10 members accepted
   - `DynamicVectorClass<ZoneConnectionClass>` vtable `0x007A59F8`, 7 slots, 4/9 members accepted
-- `VectorClass<_DDSURFACEDESC *>` vtable `0x0079E744`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<_DDSURFACEDESC *>` vtable `0x0079E764`, 7 slots, 6/8 members accepted
+- `VectorClass<_DDSURFACEDESC *>` vtable `0x0079E744`, 7 slots, 8/9 members accepted
 - `VectorClass<_WIN32_FIND_DATAA *>` vtable `0x007A5E6C`, 7 slots, 8/9 members accepted
-  - `DynamicVectorClass<_WIN32_FIND_DATAA *>` vtable `0x007A5E8C`, 7 slots, 6/8 members accepted
-- `VectorClass<bool>` vtable `0x007A2F64`, 7 slots, 5/11 members accepted
-  - `DynamicVectorClass<bool>` vtable `0x007A2F84`, 7 slots, 3/9 members accepted
-- `VectorClass<char *>` vtable `0x0079E57C`, 7 slots, 8/12 members accepted
-  - `DynamicVectorClass<char *>` vtable `0x0079E55C`, 7 slots, 6/10 members accepted
-- `VectorClass<double>` vtable `0x007A5F8C`, 7 slots, 6/10 members accepted
-  - `DynamicVectorClass<double>` vtable `0x007A5FAC`, 7 slots, 4/8 members accepted
-- `VectorClass<int>` vtable `0x0079D9D4`, 7 slots, 12/42 members accepted
+- `VectorClass<bool>` vtable `0x007A2F64`, 7 slots, 5/9 members accepted
+- `VectorClass<char *>` vtable `0x0079E57C`, 7 slots, 8/10 members accepted
+  - `DynamicVectorClass<char *>` vtable `0x007A65E4`, 7 slots, 6/9 members accepted
+- `VectorClass<double>` vtable `0x007A5F8C`, 7 slots, 6/9 members accepted
+- `VectorClass<int>` vtable `0x0079D9D4`, 7 slots, 12/27 members accepted
   - `CounterClass` vtable `0x0079E5AC`, 7 slots, 5/9 members accepted
-  - `DynamicVectorClass<int>` vtable `0x0079DA94`, 7 slots, 9/19 members accepted
-    - `TypeList<int>` vtable `0x0079D9F4`, 7 slots, 9/40 members accepted
-- `VectorClass<rc_ptr<WDTTerritory>>` vtable `0x007AF2E8`, 7 slots, 1/10 members accepted
+  - `DynamicVectorClass<int>` vtable `0x0079DA94`, 7 slots, 9/14 members accepted
+    - `TypeList<int>` vtable `0x0079D9F4`, 7 slots, 9/37 members accepted
+- `VectorClass<rc_ptr<WDTTerritory>>` vtable `0x007AF2E8`, 7 slots, 1/8 members accepted
   - `DynamicVectorClass<rc_ptr<WDTTerritory>>` vtable `0x007AF318`, 7 slots, 1/9 members accepted
-- `VectorClass<rc_ptr<WorldDominationTour::Conflict>>` vtable `0x007AF034`, 7 slots, 1/11 members accepted
+- `VectorClass<rc_ptr<WorldDominationTour::Conflict>>` vtable `0x007AF034`, 7 slots, 1/10 members accepted
   - `DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>` vtable `0x007AF004`, 7 slots, 1/8 members accepted
 - `VectorClass<rc_ptr<WorldDominationTour::GameOption>>` vtable `0x007AF0AC`, 4 slots, 0/6 members accepted
   - `DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>` vtable `0x007AF08C`, 7 slots, 2/8 members accepted
-- `VectorClass<rc_ptr<WorldDominationTour::Territory>>` vtable `0x007AF23C`, 7 slots, 1/10 members accepted
+- `VectorClass<rc_ptr<WorldDominationTour::Territory>>` vtable `0x007AF23C`, 7 slots, 1/9 members accepted
   - `DynamicVectorClass<rc_ptr<WorldDominationTour::Territory>>` vtable `0x007AF21C`, 7 slots, 1/7 members accepted
-- `VectorClass<tConnInfoStruct *>` vtable `0x007AF964`, 7 slots, 8/10 members accepted
-  - `DynamicVectorClass<tConnInfoStruct *>` vtable `0x007AF984`, 7 slots, 6/8 members accepted
+- `VectorClass<tConnInfoStruct *>` vtable `0x007AF964`, 7 slots, 8/9 members accepted
 - `VectorClass<tagCONNECTDATA>` vtable `0x0079E5DC`, 7 slots, 5/14 members accepted
   - `DynamicVectorClass<tagCONNECTDATA>` vtable `0x0079E61C`, 7 slots, 4/10 members accepted
 - `VectorClass<unsigned char *>` vtable `0x007AFBCC`, 7 slots, 7/10 members accepted
@@ -667,16 +636,15 @@ and classes without virtual functions are not listed.
 - `VectorClass<unsigned long>` vtable `0x007AB9C0`, 7 slots, 7/9 members accepted
   - `DynamicVectorClass<unsigned long>` vtable `0x007AB9A0`, 7 slots, 7/8 members accepted
 - `VectorClass<unsigned short *>` vtable `0x007A5734`, 7 slots, 6/12 members accepted
-  - `DynamicVectorClass<unsigned short *>` vtable `0x007A5714`, 7 slots, 6/10 members accepted
-- `VectorClass<unsigned short>` vtable `0x0079C534`, 7 slots, 5/12 members accepted
-  - `DynamicVectorClass<unsigned short>` vtable `0x0079C554`, 7 slots, 3/10 members accepted
-- `VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *>>` vtable `0x007A2B84`, 4 slots, 3/9 members accepted
+  - `DynamicVectorClass<unsigned short *>` vtable `0x007A5714`, 7 slots, 6/9 members accepted
+- `VectorClass<unsigned short>` vtable `0x0079C534`, 7 slots, 5/9 members accepted
+- `VectorCursor<GraphicMenuItem *, DynamicVectorClass<GraphicMenuItem *>>` vtable `0x007A2B84`, 4 slots, 3/4 members accepted
 - `VectorCursor<MSAnim *, DynamicVectorClass<MSAnim *>>` vtable `0x007AF3A4`, 4 slots, 2/4 members accepted
 - `VectorCursor<TRect<int>, VectorClass<TRect<int>>>` vtable `0x007AF284`, 4 slots, 2/5 members accepted
-- `VectorCursor<rc_ptr<WorldDominationTour::Conflict>, DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>>` vtable `0x007AF054`, 4 slots, 3/6 members accepted
-- `VectorCursor<rc_ptr<WorldDominationTour::GameOption>, DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>>` vtable `0x007AF0E4`, 4 slots, 3/5 members accepted
-- `VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<rc_ptr<WorldDominationTour::Territory>>>` vtable `0x007AF390`, 4 slots, 3/9 members accepted
-- `VectorCursor<unsigned int, DynamicVectorClass<unsigned int>>` vtable `0x007A2C08`, 4 slots, 3/5 members accepted
+- `VectorCursor<rc_ptr<WorldDominationTour::Conflict>, DynamicVectorClass<rc_ptr<WorldDominationTour::Conflict>>>` vtable `0x007AF054`, 4 slots, 3/5 members accepted
+- `VectorCursor<rc_ptr<WorldDominationTour::GameOption>, DynamicVectorClass<rc_ptr<WorldDominationTour::GameOption>>>` vtable `0x007AF0E4`, 4 slots, 3/4 members accepted
+- `VectorCursor<rc_ptr<WorldDominationTour::Territory>, DynamicVectorClass<rc_ptr<WorldDominationTour::Territory>>>` vtable `0x007AF390`, 4 slots, 3/5 members accepted
+- `VectorCursor<unsigned int, DynamicVectorClass<unsigned int>>` vtable `0x007A2C08`, 4 slots, 3/4 members accepted
 - `WinModemClass` vtable `0x007AF4E0`, 10 slots, 3/12 members accepted
 - `WinsockInterfaceClass` vtable `0x007AFA7C`, 23 slots, 8/25 members accepted
   - `IPXInterfaceClass` vtable `0x007AFA0C`, 23 slots, 6/24 members accepted
