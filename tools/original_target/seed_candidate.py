@@ -35,7 +35,6 @@ typedef unsigned char BYTE;
 typedef void *HWND, *HANDLE, *HINSTANCE, *HMODULE, *LPVOID, *HDC, *HKEY;
 typedef char *LPSTR;
 typedef const char *LPCSTR;
-#define halt_baddata() __asm int 3
 #define CONCAT11(a, b) ((ushort)(((uint)(uchar)(a) << 8) | (uchar)(b)))
 #define CONCAT22(a, b) (((uint)(ushort)(a) << 16) | (ushort)(b))
 #define CONCAT31(a, b) (((uint)(a) << 8) | (uchar)(b))
@@ -241,10 +240,14 @@ def seed(entry, inventory, accepted):
             local, body.lstrip('{').lstrip('\n')))
     else:
         definition = '%s %s %s(%s)\n%s' % (ret, conv, name, ', '.join(params) or 'void', body)
+    # A private namespace per seed lets accepted seeds share one compiler
+    # translation unit without clashing declarations or cross-seed inlining;
+    # every mangled name still carries the FUN_ address.
     return '\n'.join(['// Ghidra seed for 0x%08x. Scratch candidate only: not recovered source.' % entry,
                       '// Iterate with tools/original_target/diff_candidate.py, then rename, type',
                       '// and promote through the normal acceptance path.',
-                      PRELUDE, *notes, *declarations, '', definition.rstrip(), ''])
+                      'namespace seed_%08x {' % entry,
+                      PRELUDE, *notes, *declarations, '', definition.rstrip(), '', '}  // namespace', ''])
 
 
 def main():

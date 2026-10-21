@@ -12,6 +12,7 @@ import class_inventory
 import diff_candidate as diff
 from inventory import Inventory
 import seed_candidate as seed
+import promote_sweep
 import status
 
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -108,6 +109,24 @@ class ClassInventoryTests(unittest.TestCase):
         # mov dword ptr [esi], 0x7a0004 ; push 0x7a0004 (not a store)
         text = bytes.fromhex('c70604007a00') + bytes.fromhex('6804007a00')
         self.assertEqual(class_inventory.store_sites(DECODER, text, 0x401000, 0x7a0004), [0x401000])
+
+
+class PromotionTests(unittest.TestCase):
+    def test_references_bind_unique_address_prefixes_and_source_refs(self):
+        text = ('extern void __fastcall FUN_00473000(int);\nextern "C" undefined4 DAT_00851a70;\n'
+                'extern "C" char s_text_007cf360[];\nextern "C" undefined4 _DAT_0079b620;\n'
+                'extern "C" undefined4 __cdecl operator_new(...);  // @ref _operator_new=00782017\n')
+        self.assertEqual(promote_sweep.references(text, 0x401000, {}), {
+            '?FUN_00473000@': 0x473000, '_DAT_00851a70': 0x851a70, '_s_text_007cf360': 0x7cf360,
+            '__DAT_0079b620': 0x79b620, '_operator_new': 0x782017})
+
+    def test_padding_requires_a_whole_gap_of_original_nops(self):
+        image = {0x401010: b'\x90' * 6, 0x401020: b'\x90\x90\xcc'}
+        original = lambda va, n: image[va][:n]
+        gaps = {0x401010: dict(start='00401010', length=6), 0x401020: dict(start='00401020', length=3)}
+        self.assertEqual(promote_sweep.gap_padding(original, gaps, 0x401010)[0], '90' * 6)
+        self.assertEqual(promote_sweep.gap_padding(original, gaps, 0x401020), ('', None))
+        self.assertEqual(promote_sweep.gap_padding(original, gaps, 0x401030), ('', None))
 
 
 class StatusTests(unittest.TestCase):
