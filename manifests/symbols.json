@@ -336,6 +336,55 @@
    "mangled_prefix": "??_GBufferIOFileClass@@",
    "kind": "destructor",
    "evidence": "compiler generated"
+  },
+  {
+   "address": "00850898",
+   "name": "CDFileClass::First",
+   "mangled_prefix": "?First@CDFileClass@@2PAUCDSearchDrive@@A",
+   "kind": "data",
+   "evidence": "search list head read by Set_Name"
+  },
+  {
+   "address": "00470150",
+   "name": "CDFileClass::Set_Name",
+   "mangled_prefix": "?Set_Name@CDFileClass@@",
+   "kind": "method",
+   "evidence": "slot 2; tries each search directory"
+  },
+  {
+   "address": "00470250",
+   "name": "CDFileClass::Open(char const *, int)",
+   "mangled_prefix": "?Open@CDFileClass@@UAEHPBDH@Z",
+   "kind": "method",
+   "evidence": "slot 8"
+  },
+  {
+   "address": "0046fe10",
+   "name": "CDFileClass::Open(int)",
+   "mangled_prefix": "?Open@CDFileClass@@UAEHH@Z",
+   "kind": "method",
+   "evidence": "slot 7; BufferIOFileClass::Open"
+  },
+  {
+   "address": "0046fd30",
+   "name": "CDFileClass::CDFileClass(char const *)",
+   "mangled_prefix": "??0CDFileClass@@QAE@PBD@Z",
+   "kind": "constructor",
+   "evidence": "named"
+  },
+  {
+   "address": "0046fd90",
+   "name": "CDFileClass::CDFileClass()",
+   "mangled_prefix": "??0CDFileClass@@QAE@XZ",
+   "kind": "constructor",
+   "evidence": "unnamed"
+  },
+  {
+   "address": "00401950",
+   "name": "CDFileClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GCDFileClass@@",
+   "kind": "destructor",
+   "evidence": "slot 0; compiler generated"
   }
  ]
 }
