@@ -256,6 +256,12 @@ def main():
     for item in plan['sources']:
         for name, value in diff.SOURCE_REF.findall((REPOSITORY / item['draft']).read_text()):
             plan['references'].setdefault(name, value)
+    drafts = [item['draft'] for item in plan['sources']]
+    if len(set(drafts)) != len(drafts):
+        # Each draft is concatenated once per item into the unit; a second
+        # function emitted by one definition (an atexit thunk, an inline
+        # copy) needs its own comment-only draft.
+        raise SystemExit('plan items share a draft: %s' % sorted({d for d in drafts if drafts.count(d) > 1}))
     # Calls between members of the unit bind to the members' own entries.
     for item in plan['sources']:
         plan['references'].setdefault(item['symbol_prefix'], item['entry'])

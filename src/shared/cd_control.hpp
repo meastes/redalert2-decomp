@@ -14,12 +14,20 @@
 // WINAPI (this is passed on the stack; ret 0x14/0xC/4/8), the rest are
 // __thiscall.
 //
+// Windows NT helpers follow Microsoft's published volume-ejection sample
+// (OpenVolume, LockVolume, DismountVolume, PreventRemovalOfVolume,
+// AutoEjectVolume, CloseVolume): FSCTL_LOCK_VOLUME etc., 20 lock attempts
+// 500 ms apart.
+//
 // Layout: the global CDControl (0x00850830) is cleared as 0x68 bytes by the
 // constructor (0x0046EA70); no member use is known yet.
 #ifndef RA2_SHARED_CD_CONTROL_HPP
 #define RA2_SHARED_CD_CONTROL_HPP
 
 #include "shared/win32_api.hpp"
+#include "shared/crt_memory.hpp"
+
+extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
 
 typedef unsigned char BYTE;
 
@@ -40,10 +48,23 @@ struct PARAMBLOCK {
     BYTE NumLocks;      // +0x01 pending locks after the call
 };
 
+// Input of IOCTL_STORAGE_MEDIA_REMOVAL.
+struct PREVENT_MEDIA_REMOVAL {
+    BYTE PreventMediaRemoval;
+};
+
 #define VWIN32_DIOC_DOS_IOCTL 1
+#define FSCTL_LOCK_VOLUME 0x00090018
+#define FSCTL_UNLOCK_VOLUME 0x0009001C
+#define FSCTL_DISMOUNT_VOLUME 0x00090020
+#define IOCTL_STORAGE_MEDIA_REMOVAL 0x002D4804
+#define IOCTL_STORAGE_EJECT_MEDIA 0x002D4808
+#define DRIVE_REMOVABLE 2
+#define DRIVE_CDROM 5
 #define CARRY_FLAG 1
 #define FILE_FLAG_DELETE_ON_CLOSE 0x04000000
 
+WIN32_IMPORT unsigned int WINAPI GetDriveTypeA(LPCSTR root);
 WIN32_IMPORT BOOL WINAPI DeviceIoControl(HANDLE device, DWORD code, LPVOID in, DWORD insize, LPVOID out,
                                          DWORD outsize, DWORD *returned, void *overlapped);
 
@@ -51,6 +72,27 @@ class CDControlClass {
 public:
     CDControlClass();                                                   // 0x0046EA70
     ~CDControlClass();                                                  // 0x0046EA90
+
+    // Ejects the CD in drive (0 = A:) through VWIN32 on Windows 95, else
+    // through the volume handle.
+    void Force_CD_Eject(char drive);                                    // 0x0046EAA0
+
+    // Windows NT (drive 0 = A:).
+    HANDLE Open_Removable_Volume(char drive);                           // 0x0046EC60
+    bool Close_Removable_Volume(HANDLE volume);                         // 0x0046ED10
+    bool Lock_Volume(HANDLE volume);                                    // 0x0046ED30
+    bool Unlock_Volume(HANDLE volume);                                  // 0x0046EDA0
+    bool Dismount_Volume(HANDLE volume);                                // 0x0046EE10
+    bool Prevent_Removal_Of_Volume(HANDLE volume, bool prevent);        // 0x0046EE60
+    bool Auto_Eject_Volume(HANDLE volume);                              // 0x0046EEB0
+    bool Eject_CD(char drive);                                          // 0x0046EF00
+    bool Lock_CD_Tray_NT(char drive);                                   // 0x0046F0C0
+    bool Unlock_CD_Tray_NT(char drive);                                 // 0x0046F250
+
+    // Windows 95 (drive 0 = A:; the VWIN32 calls take 1 = A:).
+    void Eject_CD_Win95(char drive);                                    // 0x0046F3E0
+    bool Lock_CD_Drive_95(char drive);                                  // 0x0046F510
+    bool Unlock_CD_Drive_95(char drive);                                // 0x0046F630
 
     // Removes every pending lock on the media of drive (1 = A:): queries the
     // lock count, then unlocks that many times.
@@ -71,6 +113,9 @@ public:
 };
 
 extern CDControlClass CDControl;    // 0x00850830
+
+// Set when the Windows 95 (VWIN32) path is used (hypothesis; set elsewhere).
+extern bool unknown_flag_839c4c;    // 0x00839C4C
 
 // Debug output; an empty function in this build (0x004068F0).
 void __cdecl Debug_Printf(char const *format, ...);

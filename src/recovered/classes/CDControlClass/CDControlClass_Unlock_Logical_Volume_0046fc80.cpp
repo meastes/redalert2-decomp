@@ -10,6 +10,9 @@
 
 #define MAKEWORD(low, high) ((WORD)(((BYTE)(low)) | ((WORD)((BYTE)(high))) << 8))
 
+// Not expanded into its callers in the original (they call it); VC6 would
+// expand it here without the pragma.
+#pragma auto_inline(off)
 bool WINAPI CDControlClass::Unlock_Logical_Volume(HANDLE vwin32, char drive)
 {
     DIOC_REGISTERS regs = {0};
@@ -32,3 +35,4 @@ bool WINAPI CDControlClass::Unlock_Logical_Volume(HANDLE vwin32, char drive)
     } while (!result && category != 0x08);
     return result;
 }
+#pragma auto_inline(on)
