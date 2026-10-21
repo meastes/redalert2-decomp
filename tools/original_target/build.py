@@ -34,8 +34,13 @@ def win(path):
 
 def run(command, directory, name, env=None, timeout=180):
     started = time.monotonic()
-    result = subprocess.run(command, cwd=directory, env=env, capture_output=True, text=True, timeout=timeout)
-    (directory/(name+'.log')).write_text(result.stdout+result.stderr)
+    # Output goes to a file, not a pipe: Wine may start a wineserver daemon
+    # that inherits the child's handles, and a pipe would then never reach
+    # end-of-file after the command itself has finished.
+    log = directory/(name+'.log')
+    with log.open('w') as output:
+        result = subprocess.run(command, cwd=directory, env=env, stdin=subprocess.DEVNULL,
+                                stdout=output, stderr=subprocess.STDOUT, timeout=timeout)
     receipt = dict(command=command, returncode=result.returncode, seconds=time.monotonic()-started)
     write_json(directory/(name+'-command.json'), receipt)
     require(result.returncode == 0, 'Command failed: '+str(directory/(name+'.log')))
