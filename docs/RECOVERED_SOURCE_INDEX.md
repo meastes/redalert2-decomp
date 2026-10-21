@@ -6,7 +6,7 @@
 
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
-| (discovery: address-named) | 5429 | 152,012 | 0 | 0x004010A0–0x00797198 |
+| (discovery: address-named) | 5420 | 151,912 | 0 | 0x004010A0–0x00797198 |
 | [classes/INIClass](../src/recovered/classes/INIClass/) | 60 | 9,712 | 60 | 0x0050B8D0–0x005113B0 |
 | [classes/WWMouseClass](../src/recovered/classes/WWMouseClass/) | 38 | 7,141 | 38 | 0x007717A0–0x00773710 |
 | [MPMath](../src/recovered/MPMath/) | 43 | 6,037 | 43 | 0x005A7530–0x005AA130 |
@@ -70,6 +70,7 @@
 | [classes/DynamicVectorClass_ParticleSystemTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/) | 10 | 700 | 8 | 0x00453CC0–0x004DD450 |
 | [classes/DynamicVectorClass_char_ptr](../src/recovered/classes/DynamicVectorClass_char_ptr/) | 10 | 700 | 8 | 0x00491060–0x005A22D0 |
 | [classes/DynamicVectorClass_TerrainTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_TerrainTypeClass_ptr/) | 9 | 694 | 7 | 0x004D5430–0x00654520 |
+| [classes/VQAClass](../src/recovered/classes/VQAClass/) | 19 | 678 | 19 | 0x0071C8A0–0x0071D330 |
 | [classes/LZOStraw](../src/recovered/classes/LZOStraw/) | 4 | 675 | 4 | 0x0053EFB0–0x0053F220 |
 | [classes/MSShapeAnim](../src/recovered/classes/MSShapeAnim/) | 8 | 668 | 7 | 0x005AC6A0–0x005AFCC0 |
 | [classes/DynamicVectorClass_BuildingTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/) | 10 | 650 | 8 | 0x004D5490–0x006DF8B0 |
@@ -167,7 +168,7 @@
 | [classes/VectorClass_LightSourceClass_ptr](../src/recovered/classes/VectorClass_LightSourceClass_ptr/) | 7 | 439 | 6 | 0x00537D30–0x00538260 |
 | [classes/VectorClass_LineTrail_ptr](../src/recovered/classes/VectorClass_LineTrail_ptr/) | 7 | 439 | 6 | 0x005398C0–0x00539B30 |
 | [classes/VectorClass_MixFileClass_ptr](../src/recovered/classes/VectorClass_MixFileClass_ptr/) | 7 | 439 | 6 | 0x0040D460–0x0040D6D0 |
-| [classes/VectorClass_MovieHandle_ptr](../src/recovered/classes/VectorClass_MovieHandle_ptr/) | 7 | 439 | 6 | 0x0071D810–0x0071DA80 |
+| [classes/VectorClass_MovieHandle_ptr](../src/recovered/classes/VectorClass_MovieHandle_ptr/) | 7 | 439 | 7 | 0x0071D810–0x0071DA80 |
 | [classes/VectorClass_MultiplayerTeam_ptr](../src/recovered/classes/VectorClass_MultiplayerTeam_ptr/) | 7 | 439 | 6 | 0x005B8FF0–0x005B9700 |
 | [classes/VectorClass_NeuronClass_ptr](../src/recovered/classes/VectorClass_NeuronClass_ptr/) | 7 | 439 | 6 | 0x004380E0–0x00438270 |
 | [classes/VectorClass_ObjectTypeClass_ptr](../src/recovered/classes/VectorClass_ObjectTypeClass_ptr/) | 7 | 439 | 6 | 0x005D8060–0x005D82F0 |
@@ -248,7 +249,6 @@
 | [classes/DynamicVectorClass_LightSourceClass_ptr](../src/recovered/classes/DynamicVectorClass_LightSourceClass_ptr/) | 6 | 417 | 4 | 0x00537120–0x005382B0 |
 | [classes/DynamicVectorClass_LineTrail_ptr](../src/recovered/classes/DynamicVectorClass_LineTrail_ptr/) | 6 | 417 | 4 | 0x00539360–0x00539B80 |
 | [classes/DynamicVectorClass_MapRegionClass_ptr](../src/recovered/classes/DynamicVectorClass_MapRegionClass_ptr/) | 6 | 417 | 4 | 0x0056D530–0x0058EC50 |
-| [classes/DynamicVectorClass_MovieHandle_ptr](../src/recovered/classes/DynamicVectorClass_MovieHandle_ptr/) | 6 | 417 | 4 | 0x0071C510–0x0071DAD0 |
 | [classes/DynamicVectorClass_ObjectTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_ObjectTypeClass_ptr/) | 6 | 417 | 4 | 0x005D5750–0x005D8340 |
 | [classes/DynamicVectorClass_OverlayClass_ptr](../src/recovered/classes/DynamicVectorClass_OverlayClass_ptr/) | 6 | 417 | 4 | 0x004D3190–0x004DC410 |
 | [classes/DynamicVectorClass_OverlayTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_OverlayTypeClass_ptr/) | 6 | 417 | 4 | 0x004D3A90–0x004DCCD0 |
@@ -306,6 +306,7 @@
 | [classes/DynamicVectorClass_IConnectionPoint_ptr](../src/recovered/classes/DynamicVectorClass_IConnectionPoint_ptr/) | 5 | 356 | 4 | 0x00493060–0x00493670 |
 | [classes/DynamicVectorClass_KamikazeControl_ptr](../src/recovered/classes/DynamicVectorClass_KamikazeControl_ptr/) | 5 | 356 | 4 | 0x00531B80–0x00531E90 |
 | [classes/DynamicVectorClass_MPlayerScoreType_ptr](../src/recovered/classes/DynamicVectorClass_MPlayerScoreType_ptr/) | 5 | 356 | 4 | 0x005A6360–0x005A6700 |
+| [classes/DynamicVectorClass_MovieHandle_ptr](../src/recovered/classes/DynamicVectorClass_MovieHandle_ptr/) | 5 | 356 | 5 | 0x0071D7C0–0x0071DAD0 |
 | [classes/DynamicVectorClass_MultiplayerTeam_ptr](../src/recovered/classes/DynamicVectorClass_MultiplayerTeam_ptr/) | 5 | 356 | 4 | 0x005B8FA0–0x005B9750 |
 | [classes/DynamicVectorClass_NodeNameType_ptr](../src/recovered/classes/DynamicVectorClass_NodeNameType_ptr/) | 5 | 356 | 4 | 0x005A6410–0x005A6C90 |
 | [classes/DynamicVectorClass_SpawnControl_ptr](../src/recovered/classes/DynamicVectorClass_SpawnControl_ptr/) | 5 | 356 | 4 | 0x0068AA20–0x0068AFF0 |
@@ -314,6 +315,7 @@
 | [classes/DynamicVectorClass_ToolTip_ptr](../src/recovered/classes/DynamicVectorClass_ToolTip_ptr/) | 5 | 356 | 4 | 0x006EBF10–0x006EC220 |
 | [classes/DynamicVectorClass_TriggerClass_ptr](../src/recovered/classes/DynamicVectorClass_TriggerClass_ptr/) | 5 | 356 | 4 | 0x004D4C50–0x004DC0F0 |
 | [classes/DynamicVectorClass_WorldDominationTour__Map__AnimationPalette_ptr](../src/recovered/classes/DynamicVectorClass_WorldDominationTour__Map__AnimationPalette_ptr/) | 5 | 356 | 4 | 0x0072B000–0x0072BA50 |
+| [classes/VQA](../src/recovered/classes/VQA/) | 6 | 354 | 6 | 0x0071C510–0x0071D680 |
 | [classes/VectorClass_TRect_int](../src/recovered/classes/VectorClass_TRect_int/) | 6 | 349 | 3 | 0x0058DDE0–0x0058ED90 |
 | [classes/VectorClass_SideClass_ptr](../src/recovered/classes/VectorClass_SideClass_ptr/) | 4 | 348 | 3 | 0x004D8C70–0x004DC960 |
 | [classes/Buffer](../src/recovered/classes/Buffer/) | 8 | 346 | 8 | 0x004382C0–0x00438440 |
@@ -663,7 +665,7 @@
 | [classes/MovieHandle](../src/recovered/classes/MovieHandle/) | 1 | 7 | 1 | 0x005A1BA0–0x005A1BA0 |
 | [classes/ConnectionClass](../src/recovered/classes/ConnectionClass/) | 1 | 3 | 0 | 0x00481550–0x00481550 |
 
-656 directories, 9425 regions. Generated by `tools/original_target/source_index.py`.
+658 directories, 9440 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 
