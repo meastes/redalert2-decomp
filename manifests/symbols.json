@@ -399,6 +399,48 @@
    "mangled_prefix": "?Bias@RawFileClass@@",
    "kind": "method",
    "evidence": "sets the bias window"
+  },
+  {
+   "address": "004382c0",
+   "name": "Buffer::Buffer(char *, long)",
+   "mangled_prefix": "??0Buffer@@QAE@PADJ@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "00438300",
+   "name": "Buffer::Buffer(void *, long)",
+   "mangled_prefix": "??0Buffer@@QAE@PAXJ@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "00438340",
+   "name": "Buffer::Buffer(void const *, long)",
+   "mangled_prefix": "??0Buffer@@QAE@PBXJ@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "00438380",
+   "name": "Buffer::Buffer(long)",
+   "mangled_prefix": "??0Buffer@@QAE@J@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "004383b0",
+   "name": "Buffer::Buffer(Buffer const &)",
+   "mangled_prefix": "??0Buffer@@QAE@ABV0@@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "004383d0",
+   "name": "Buffer::operator=",
+   "mangled_prefix": "??4Buffer@@QAEAAV0@ABV0@@Z",
+   "kind": "method",
+   "evidence": "Buffer pointer/size/ownership constructors"
   }
  ]
 }
