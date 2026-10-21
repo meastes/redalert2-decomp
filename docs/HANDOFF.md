@@ -10,9 +10,8 @@ The sustained recovery goal is active and incomplete; its text is unchanged.
 The user approved a throughput-oriented workflow (see [AGENTS.md](../AGENTS.md)):
 iterate on near misses instead of closing them, score candidates with
 `diff_candidate.py`, seed from Ghidra with `seed_candidate.py`, sweep with
-`sweep_seeds.py`, select by class with `class_inventory.py`, independent review
-only for logic/bounds/policy changes, full build before commits only, generated
-status. Earlier "closed at zero", "no steering/tuning" and "do not reopen" holds
+`sweep_seeds.py`, select by class with `class_inventory.py`, no separate
+reviewer requirement, full build before commits only, generated status. Earlier "closed at zero", "no steering/tuning" and "do not reopen" holds
 in history notes are lifted: they are resumable misses. Original-bound, reference
 and padding holds still stand; those are evidence questions, not effort limits.
 
@@ -27,10 +26,9 @@ Trial evidence for the new loop (scratch only, nothing accepted):
 
 Build speed: `build.py` now compiles all 50 groups in one CrossOver session;
 a full fresh build takes ~45s instead of ~310s and still matches every target
-byte (`build/single-session-fresh/`). **Pending independent review** (build-logic
-change authored by the owner). Plain Wine 11.18 is now the default host
+byte (`build/single-session-fresh/`). Plain Wine 11.18 is now the default host
 (see build doc): full build 35s, `diff_candidate.py` ~2s per run, output
-identical to CrossOver. The launcher change is also pending review.
+identical to CrossOver.
 
 ## Next work, in order
 

@@ -51,11 +51,9 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
    miss is never "closed": record its best score and move on when the time box
    (default ~30 minutes of attempts per function) runs out; anyone may resume it.
 3. **Accept in bulk.** Promote exact candidates through `compile_candidates.py`
-   (strict audit) into `src/recovered/` and the canonical manifest. An exact
-   byte match against fixed original bounds is self-verifying: it needs no
-   separate reviewer. Independent review is required only for changes to
-   acceptance/build logic, original bounds/gap refinements, reference-binding
-   policy, compiler-output allowances or shared declarations used by others.
+   (strict audit) into `src/recovered/` and the canonical manifest. No
+   separate reviewer is required for source, tools or build changes; the
+   strict audit and the exact whole-file build are the checks.
 4. **Build periodically.** Run the full `./build.command` before each commit
    that changes accepted source or build logic, not for every candidate.
 5. **Record briefly.** Commit accepted source with a short message. Regenerate

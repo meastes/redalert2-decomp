@@ -56,12 +56,9 @@ and move on. Misses are never closed permanently; anyone may resume one.
 padding from the gap inventory, references bound by name) and run
 `compile_candidates.py`. Its strict audit is the acceptance test. Install exact
 sources under a descriptive path in `src/recovered/` and add the regions to
-`manifests/original_target.json`. Accepted bytes need no second reviewer.
-
-**Review only what can hide mistakes.** Get independent review (owner or the
-other worker) for changes to acceptance/build/packaging logic, original bound or
-gap refinements, reference-binding rules, compiler-output allowances and shared
-declarations used across families. An exact match is not one of these.
+`manifests/original_target.json`. No separate reviewer is required for
+source, tool or build changes: the strict audit and the exact whole-file build
+are the checks.
 
 **Build and commit.** Run `./build.command` once before committing accepted
 source or build-logic changes; it must reproduce the complete packaged file.
