@@ -14,6 +14,10 @@
 #ifndef RA2_SHARED_KEYBOARD_HPP
 #define RA2_SHARED_KEYBOARD_HPP
 
+#include "shared/rect.hpp"
+#include "shared/crt_memory.hpp"
+#include "shared/win32_api.hpp"
+
 typedef unsigned short KeyNumType;
 
 class WWKeyboardClass {
@@ -23,19 +27,38 @@ public:
     KeyNumType Check();                                 // 0x005322D0 next key without removing it (0: none)
     KeyNumType Get();                                   // 0x00532320 waits for and removes the next key
     bool Put(KeyNumType key);                           // 0x00532490
+    // Queues a key with the shift/control/alt bits (0x100/0x200/0x400) and
+    // the release bit (0x800); ignored while unknown_flag_a40d44 is set
+    // except for VK_ESCAPE; alt+tab is dropped.
+    bool Put_Key_Message(KeyNumType key, bool release = false);                 // 0x005324D0
+    // Queues a mouse key followed by its position (needs three free slots).
+    bool Put_Mouse_Message(KeyNumType key, int x, int y, bool release = false);  // 0x005325C0
+    // Queues the 0x0A marker followed by a character (no callers).
+    bool Put_Char(KeyNumType character);                      // 0x005326A0 (name hypothesis)
+    // The character of a key through ToAscii with the key's shift state.
+    char To_ASCII(KeyNumType key);                      // 0x00532720
+    // The character of a queued key without ToAscii (name hypothesis).
+    char To_Char(KeyNumType key);                       // 0x00532800
+    // Whether the key is held now (mouse buttons follow SM_SWAPBUTTON).
+    int Down(KeyNumType key);                           // 0x00532890
     void Clear();                                       // 0x005329F0
+    // Queues the keyboard and mouse-button window messages (mouse positions
+    // in game coordinates) and passes them on to DefWindowProcA; 0 for the
+    // messages it does not handle.
+    int Message_Handler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);  // 0x00532A60
+    // Free slots.
+    int Available();                                    // 0x00532E60
 
     int MouseQX;                    // +0x000 position queued with the last mouse key
     int MouseQY;                    // +0x004
     unsigned short unknown_08;      // +0x008 character queued after a 0x0A key
-    int unknown_0C;                 // +0x00C copy of MouseQX
-    int unknown_10;                 // +0x010 copy of MouseQY
+    Point2D unknown_0C;             // +0x00C copy of MouseQX/MouseQY
     unsigned char KeyState[256];    // +0x014 key state array passed to ToAscii
 
 private:
     KeyNumType Buff_Get();                              // 0x00532160
     static int __fastcall Is_Mouse_Key(KeyNumType key); // 0x00532290
-    static int __fastcall Is_Char_Key(char key);        // 0x005322C0 (name hypothesis)
+    static int __fastcall Is_Char_Key(KeyNumType key);  // 0x005322C0 (name hypothesis)
     KeyNumType Fetch_Element();                         // 0x005328E0
     KeyNumType Peek_Element();                          // 0x00532920
     bool Put_Element(KeyNumType key);                   // 0x00532940
@@ -49,6 +72,17 @@ private:
 };
 
 extern WWKeyboardClass *WWKeyboard;    // 0x00832468
+
+// Set while the keyboard is ignored (hypothesis; set elsewhere).
+extern bool unknown_flag_a40d44;       // 0x00A40D44
+// Whether WM_CHAR characters are queued (hypothesis; set elsewhere).
+extern bool unknown_flag_a3dc89;       // 0x00A3DC89
+
+// Key-state wrappers that replay recorded input (hypotheses): records a key
+// as down or up; GetKeyState and GetAsyncKeyState or the recorded state.
+void __fastcall Unknown_005233A0(int key, bool release);   // 0x005233A0
+short __fastcall Unknown_005233D0(int key);                 // 0x005233D0
+short __fastcall Unknown_005233F0(int key);                 // 0x005233F0
 
 // Pumps the window messages that fill the queue (hypothesis; it reads the
 // main window handle 0x00B263D8).

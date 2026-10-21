@@ -55,6 +55,14 @@ starting points for the next class, not guarantees.
   from being expanded into the constructor.
 - Inline header members are emitted at the end of the unit; non-virtual
   accessors the original emits mid-unit were defined in the .cpp.
+- `/Ob2` has a per-caller inline size budget. When the original calls a small
+  function out of line that ours inlines (or the reverse), change the *size*
+  of the source rather than adding pragmas: `if (x) { return true; } return
+  false;` costs more than `x ? true : false` (WWKeyboardClass Buff_Get/Get);
+  `(a & 0x8000) != 0` tests kept Put_Key_Message out of line; one extra
+  trivial inline call in MapSelect::Load moved GenericList's constructor out
+  of line. `#pragma inline_depth` applies to the whole unit as in force at its
+  end, so it cannot target one function.
 - Switch statements place their jump table and byte index table directly
   after the code; accept such a function with a plan `body_bytes` covering
   code and tables.
