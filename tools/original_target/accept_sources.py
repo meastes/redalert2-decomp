@@ -48,6 +48,97 @@ def named_symbols():
     return {r['mangled_prefix']: int(r['address'], 16) for r in rows if r.get('mangled_prefix')}
 
 
+def scanned_references(entry, inventory, audit):
+    """Direct call/jmp sites targeting entry, found in the original image.
+
+    A site counts only when the bytes decode, at that address, as a call or
+    jmp to exactly this entry and the site lies inside a known function body.
+    """
+    import capstone
+    import struct as _struct
+    section = next(s for s in audit.pe.sections if s.Characteristics & 0x20)
+    base = audit.base + section.VirtualAddress
+    text = section.get_data()[:section.Misc_VirtualSize]
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    spans = sorted((int(r['start'], 16), int(r['end_inclusive'], 16)) for row in inventory.all_functions().values()
+                   for r in row['ranges'])
+    from bisect import bisect_right
+    starts = [a for a, _ in spans]
+    found = []
+    for opcode, kind in ((0xE8, 'UNCONDITIONAL_CALL'), (0xE9, 'UNCONDITIONAL_JUMP')):
+        position = text.find(bytes([opcode]))
+        while position >= 0 and position + 5 <= len(text):
+            site = base + position
+            if _struct.unpack_from('<i', text, position + 1)[0] + site + 5 == entry:
+                insn = next(decoder.disasm(text[position:position + 5], site, 1), None)
+                index = bisect_right(starts, site) - 1
+                if insn and insn.size == 5 and index >= 0 and spans[index][0] <= site <= spans[index][1]:
+                    found.append({'from': '%08x' % site, 'type': kind, 'evidence': 'image-scan'})
+            position = text.find(bytes([opcode]), position + 1)
+    return found
+
+
+def composite_pass(plan, inventory, existing, catalog, audit=None):
+    """Frozen composite inventory for a plan no single pass covers.
+
+    Each entry's row comes verbatim from the first frozen pass holding it as
+    one contiguous body (the accepted pass's row for a replacement); the gap
+    rows at each body end come from that pass's aligned gap list. The result
+    is written once under the inventory root with its provenance, and is
+    itself a frozen input of the population.
+    """
+    name = 'composite-' + plan['name']
+    target = PASSES[0].parent / name
+    rows, gaps, provenance = [], {}, []
+    for item in plan['sources']:
+        entry = int(item['entry'], 16); chosen = None
+        for directory in PASSES:
+            row = inventory.rows(directory).get(entry)
+            if not row or not row['contiguous'] or len(row['ranges']) != 1 or int(row['ranges'][0]['start'], 16) != entry:
+                continue
+            if entry in existing and row['ranges'][0]['length'] != existing[entry]['body_bytes']:
+                continue
+            chosen = (directory, row); break
+        if chosen is None:
+            return None
+        directory, row = chosen
+        borrowed = None
+        if not row.get('entry_references'):
+            # Bounds stay from the chosen pass; reference evidence may come
+            # from another frozen pass that analysed this entry's callers.
+            for other in PASSES:
+                refs = (inventory.rows(other).get(entry) or {}).get('entry_references')
+                if refs:
+                    row = dict(row, entry_references=refs); borrowed = str(other.relative_to(REPOSITORY)); break
+            if not row.get('entry_references') and audit is not None:
+                refs = scanned_references(entry, inventory, audit)
+                if refs:
+                    row = dict(row, entry_references=refs); borrowed = 'original image direct call/jmp scan'
+        rows.append(row)
+        aligned = directory.with_name(directory.name + '-aligned')
+        gap_file = (aligned if aligned.exists() else directory) / 'unassigned-executable.jsonl'
+        end = int(row['ranges'][0]['end_inclusive'], 16) + 1
+        for gap in map(json.loads, gap_file.read_text().splitlines()):
+            start = int(gap['start'], 16)
+            # the gap after the body (padding) and the one before it (entry evidence)
+            if start == end or start + gap['length'] == entry:
+                gaps[start] = gap
+        provenance.append(dict(entry=item['entry'], row_from=str(directory.relative_to(REPOSITORY)),
+                               gaps_from=str(gap_file.relative_to(REPOSITORY)),
+                               **({'entry_references_from': borrowed} if borrowed else {})))
+    if target.exists():
+        return target
+    target.mkdir(parents=True)
+    (target / 'functions.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+    (target / 'unassigned-executable.jsonl').write_text(
+        ''.join(json.dumps(gaps[k]) + '\n' for k in sorted(gaps)))
+    (target / 'composite.json').write_text(json.dumps(dict(
+        rule='per-entry rows copied from the first frozen pass with a contiguous body (entry references from another '
+             'frozen pass where that row has none); gap rows at body ends',
+        entries=provenance), indent=1))
+    return target
+
+
 def with_headers(text, seen=None):
     """Source text plus the shared headers it includes (inline code calls too)."""
     seen = set() if seen is None else seen
@@ -69,6 +160,11 @@ def bind(text, known):
         word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
         if word and re.search(r'\b%s\b' % re.escape(word), text):
             refs[name] = address
+    # One name per symbol: drop a mangled prefix when a longer known name it
+    # prefixes binds the same address (the audit refuses ambiguous matches).
+    for name in [n for n in refs if n.startswith('?')]:
+        if any(other != name and other.startswith(name) and refs[other] == refs[name] for other in refs):
+            del refs[name]
     return refs
 
 
@@ -107,9 +203,11 @@ def main():
         if all(fits(int(i['entry'], 16)) for i in plan['sources']):
             shared_pass = candidate_pass; break
     by_pass = {}
+    if shared_pass is None:
+        shared_pass = composite_pass(plan, inventory, existing, catalog, audit)
     if shared_pass is not None:
         aligned = shared_pass.with_name(shared_pass.name + '-aligned')
-        rows = inventory.rows(shared_pass)
+        rows = Inventory([shared_pass]).rows(shared_pass)
         by_pass[aligned if aligned.exists() else shared_pass] = [
             (int(i['entry'], 16), rows[int(i['entry'], 16)], i) for i in plan['sources']]
     for item in ([] if shared_pass is not None else plan['sources']):

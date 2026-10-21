@@ -30,6 +30,33 @@ def trial_options(population):
     return options
 
 
+def aligned_unreferenced_entry(audit, bound, gaps):
+    """Entry evidence for a function nothing calls directly (inlined everywhere).
+
+    Accepted only from original bytes: the entry is 16-byte aligned and is
+    preceded by alignment padding (an independent gap of 0x90/0xCC bytes) or
+    directly by the previous function's `ret`/`ret N`; the body decodes
+    completely and its last instruction is ret or jmp.
+    """
+    import capstone
+    entry = int(bound['entry'], 16)
+    if entry % 16:
+        return False
+    before = [g for g in gaps.values() if int(g['start'], 16) + g['length'] == entry]
+    preceding = audit.original(entry - 3, 3)
+    after_return = preceding[2] == 0xC3 or preceding[0] == 0xC2
+    if before:
+        if set(audit.original(entry - before[0]['length'], before[0]['length'])) - {0x90, 0xCC}:
+            return False
+    elif not after_return:
+        return False
+    body = bytes.fromhex(bound['ranges'][0]['bytes_hex'])
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    instructions = list(decoder.disasm(body, entry))
+    return (sum(i.size for i in instructions) == len(body) and bool(instructions) and
+            instructions[-1].mnemonic in ('ret', 'jmp'))
+
+
 def check_population(audit, population):
     inventory_path = population['inventory']
     inventory = {int(r['entry'], 16): r for r in
@@ -44,7 +71,9 @@ def check_population(audit, population):
     for row in sorted(rows, key=lambda r: r['entry']):
         va = row['entry']; bound = inventory.get(va)
         require(bound == row['original_inventory_row'] and bound['contiguous'] and
-                len(bound['ranges']) == 1 and bound['entry_references'], 'Unsupported independent bound')
+                len(bound['ranges']) == 1 and (bound['entry_references'] or
+                                               aligned_unreferenced_entry(audit, bound, gaps)),
+                'Unsupported independent bound')
         span = bound['ranges'][0]
         require(int(span['start'], 16) == va and
                 int(span['end_inclusive'], 16) + 1 - va == row['body_bytes'], 'Original body extent differs')

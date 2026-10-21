@@ -1,0 +1,52 @@
+# VC6 matching notes
+
+Practical rules learned while matching readable source against the original
+with `diff_candidate.py`. Each was confirmed by a byte-exact result; they are
+starting points for the next class, not guarantees.
+
+## Types
+
+- Westwood flags such as `opened` are `int`, not `bool` (`mov dword ptr` vs
+  `mov byte ptr` stores). Class members that are flags are `bool`.
+- A predicate whose callers test `al` returns `bool` (`Is_Open`,
+  `Is_Available`); one whose callers test `eax` returns `int`.
+- Stack bytes in `ret N` fix the parameter list; doubles and 64-bit values
+  take 8 bytes.
+
+## Expressions and statement order
+
+- `x = c ? a : b` evaluates `a` first, then compares and conditionally loads
+  `b`. Pick the operand order that reproduces the original's first load:
+  `size >= room ? room : size` gives `mov edi, room; cmp size, room; jge`.
+- Comparison operand order follows the source (`a > b` vs `b < a`).
+- Assignment order is kept: `buffer += n; size -= n;` and the reverse
+  compile differently. So does declaration-with-initializer order of locals.
+- A value returned from two branches that ends in one register is often a
+  parameter reused as the result (`size = total; ... return size;`).
+
+## Control flow
+
+- `if (c) { A } else { B }` lays out A first. When the original jumps far
+  for the common case, the source tested the opposite condition first
+  (`if (UseBuffer) { ... } return RawFileClass::Seek(...)`).
+
+## Inlining and translation units
+
+- `/Ob2` inlines across functions of one translation unit, including
+  functions defined later in it (`RawFileClass::Close` into `Is_Available`)
+  and `inline` helpers with no out-of-line copy (`Raw_Seek`). Accept a class's
+  methods as one plan so they compile as one unit, in address order.
+- A qualified call (`RawFileClass::Open(...)`) is a direct, devirtualized
+  call; an unqualified call on `this` stays virtual.
+- An inlined base-class accessor (`RawFileClass::Is_Open` inside a derived
+  method) appears as a direct member test; write the member test when the
+  accessor has a separate accepted copy.
+- Some out-of-line functions are never called (inlined everywhere): they have
+  no entry references and are accepted with alignment-bounded entry evidence.
+
+## Libraries and imports
+
+- Win32 calls go through `__declspec(dllimport)` (`shared/win32_api.hpp`).
+- `strcmp` is an intrinsic at `/O2` (expanded inline); `memmove` is a call.
+- `operator new`, `operator delete`, `_strdup`, `free` and `memmove` are bound
+  through `manifests/symbols.json`.
