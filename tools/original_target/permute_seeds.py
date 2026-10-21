@@ -7,6 +7,8 @@ operations exist:
 
   * signedness of one declared local or parameter (int <-> uint,
     short <-> ushort, char <-> uchar; undefined4 behaves as uint),
+  * operand order of one comparison (`a < b` -> `b > a`; VC6 keeps the
+    source order in `cmp`),
   * the recorded option variants.
 
 Each round compiles every mutation of the current best source in one Wine
@@ -31,22 +33,55 @@ import diff_candidate as diff
 from inventory import Inventory
 from seed_candidate import MARKER, accepted_sources, seed
 from sweep_seeds import score_object
+from repair_seeds import depth_scan
 
 FLIPS = {'int': 'uint', 'uint': 'int', 'undefined4': 'int', 'short': 'ushort', 'ushort': 'short',
          'undefined2': 'short', 'char': 'uchar', 'uchar': 'char', 'byte': 'char', 'undefined1': 'char'}
 DECLARATION = re.compile(r'^(\s+)(int|uint|undefined4|short|ushort|undefined2|char|uchar|byte|undefined1)'
                          r'(\s+\**\s*)(\w+);$', re.M)
-NOTE = ('// Types adjusted from the Ghidra seed by permute_seeds.py (signedness) to\n'
+GLOBAL_DECLARATION = re.compile(r'^(extern "C" )(int|uint|undefined4|short|ushort|undefined2|char|uchar|byte|'
+                                r'undefined1) (_?DAT_[0-9a-f]{8});$', re.M)
+NOTE = ('// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to\n'
         '// match the original; edit freely, this file is no longer regenerated.')
 
 
+MIRROR = {'==': '==', '!=': '!=', '<': '>', '>': '<', '<=': '>=', '>=': '<='}
+COMPARISON = re.compile(r' (==|!=|<=|>=|<|>) ')
+
+
+def swapped_comparisons(text):
+    """Yield (description, text) with one comparison's operands exchanged."""
+    body = text.find('\n{')
+    for match in COMPARISON.finditer(text, max(body, 0)):
+        line_start = text.rfind('\n', 0, match.start()) + 1
+        line_end = text.find('\n', match.end())
+        left_start = depth_scan(text[:match.start()], match.start() - 1, -1,
+                                [',', '&&', '||', '= ', '? ', ': ', '\n', '!']) + 1
+        right_end = depth_scan(text[:line_end], match.end(), 1, [',', ';', '&&', '||', ' ?', ' :'])
+        if left_start < line_start or right_end > line_end:
+            continue
+        left = text[left_start:match.start()].strip(); right = text[match.end():right_end].strip()
+        if not left or not right or 'return' in left or '=' in left.replace('==', ''):
+            continue
+        lead = len(text[left_start:match.start()]) - len(text[left_start:match.start()].lstrip())
+        replacement = '%s %s %s' % (right, MIRROR[match.group(1)], left)
+        yield ('swap %s at %d' % (match.group(1), text.count('\n', 0, match.start()) + 1),
+               text[:left_start + lead] + replacement + text[match.end() + len(text[match.end():right_end].rstrip()):])
+
+
 def mutations(text):
-    """Yield (description, text) single-declaration signedness flips."""
+    """Yield (description, text) single signedness flips and comparison swaps."""
+    yield from swapped_comparisons(text)
     for match in DECLARATION.finditer(text):
         indent, kind, space, name = match.groups()
         flipped = FLIPS[kind]
         yield ('%s %s->%s' % (name, kind, flipped),
                text[:match.start()] + indent + flipped + space + name + ';' + text[match.end():])
+    # Globals: Ghidra declares them by width (undefined4 = unsigned).
+    for match in GLOBAL_DECLARATION.finditer(text):
+        prefix, kind, name = match.groups()
+        yield ('%s %s->%s' % (name, kind, FLIPS[kind]),
+               text[:match.start()] + prefix + FLIPS[kind] + ' ' + name + ';' + text[match.end():])
     # Parameters: flip a type in the definition signature and its declaration.
     header = re.search(r'^(\w[^\n]*?)\b(FUN_[0-9a-f]{8})\(([^)\n]*)\)\s*\n\{', text, re.M)
     if header:
@@ -64,6 +99,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--options', default='0,1,2')
+    parser.add_argument('--sources', type=Path, help='results.jsonl whose `source` rows start the search '
+                        '(e.g. a repair_seeds.py sweep)')
     parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
     args = parser.parse_args()
     import capstone
@@ -79,18 +116,23 @@ def main():
     if (output / 'results.jsonl').exists():
         done = {json.loads(l)['entry'] for l in (output / 'results.jsonl').read_text().splitlines()}
     variants = [diff.OPTIONS[int(i)] for i in args.options.split(',')]
+    starting = {}
+    if args.sources:
+        for row in map(json.loads, args.sources.read_text().splitlines()):
+            if row.get('source'):
+                starting[int(row['entry'], 16)] = Path(row['source']).read_text()
     state = {}
     for item in args.entries:
         entry = int(item, 16)
         if '%08x' % entry in done or entry in accepted:
             continue
         try:
-            state[entry] = dict(text=seed(entry, inventory, accepted), length=inventory.body_length(entry),
+            state[entry] = dict(text=starting.get(entry) or seed(entry, inventory, accepted), length=inventory.body_length(entry),
                                 best=None, history=[])
         except ValueError:
             continue
     started = time.monotonic()
-    from build import wine_command, win
+    from build import wine_parallel, win
     compiler = win(Path(config['compiler_directory']) / 'CL.EXE')
     for round_index in range(args.rounds + 1):
         trials = []   # (entry, name, description, text, options)
@@ -110,16 +152,15 @@ def main():
         if not trials:
             break
         directory = output / ('round%d' % round_index); directory.mkdir(parents=True, exist_ok=True)
-        for first in range(0, len(trials), 150):
-            lines = []
-            for entry, name, description, text, option in trials[first:first + 150]:
-                (directory / (name + '.cpp')).write_text(text)
-                obj = directory / (name + '.obj')
-                if obj.exists(): obj.unlink()
-                lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + x + '"' for x in diff.BASE_ARGS + option + [
-                    '/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj), win(directory / (name + '.cpp'))]),
-                    win(directory / (name + '.log'))))
-            wine_command(config, directory, lines + ['exit /b 0'], 'permute-%d' % first, timeout=1800)
+        units = []
+        for entry, name, description, text, option in trials:
+            (directory / (name + '.cpp')).write_text(text)
+            obj = directory / (name + '.obj')
+            if obj.exists(): obj.unlink()
+            units.append(['"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + x + '"' for x in diff.BASE_ARGS + option + [
+                '/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj), win(directory / (name + '.cpp'))]),
+                win(directory / (name + '.log')))])
+        wine_parallel(config, directory, units, 'permute', timeout=3600)
         for entry, name, description, text, option in trials:
             obj = directory / (name + '.obj'); s = state[entry]
             if not obj.exists():
