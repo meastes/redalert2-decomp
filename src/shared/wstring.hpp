@@ -20,9 +20,8 @@
 // (0x0076D910-0x0076E7B8 so far); /Ob2 inlines Release, the conversions and
 // the concatenation helpers into their callers there.
 //
-// Compatibility: shared/ini_class.hpp declares a minimal Wstring (the same
-// single Buffer field, Wstring(char const *) and operator char const *).
-// INIClass compiled against that declaration; this header is the full class.
+// shared/ini_class.hpp includes this header (INIClass compiles exact with
+// the full class; an earlier minimal copy there was removed).
 #ifndef RA2_SHARED_WSTRING_HPP
 #define RA2_SHARED_WSTRING_HPP
 
@@ -90,6 +89,16 @@ public:
     char operator[](unsigned index) const;              // 0x0076E740
     char operator()(unsigned index) const;              // 0x0076E770
     unsigned Length() const;                            // 0x0076E7A0
+
+    // Lowercases A-Z in place (0x0076EE20; MSChoice.cpp lowers both sides
+    // of its name comparisons).
+    void To_Lower();                                    // 0x0076EE20
+    // Copies the text from `start` up to the next separator into `token`;
+    // returns the position after it (-1 for a negative start). Hypothesis
+    // from the MSChoice.cpp callers, which chain the returned position.
+    int Get_Token(int start, char const *separators, Wstring &token) const;  // 0x0076F200
+    // atoi of the text (0x0076F570).
+    int As_Integer() const;                             // 0x0076F570
 
 private:
     char *Buffer;

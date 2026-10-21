@@ -56,17 +56,7 @@ extern "C" int __cdecl toupper(int character);
 extern "C" void *__cdecl memset(void *destination, int value, unsigned int count);
 #pragma intrinsic(strlen, memset)
 
-// Westwood's heap string (only the parts INIClass uses). A null buffer reads
-// as the empty string.
-class Wstring {
-public:
-    Wstring(char const *string);                // 0x0076D920
-    Wstring &operator=(char const *string);     // 0x0076DBC0
-    operator char const *() const;              // 0x0076E730
-
-private:
-    char *Buffer;
-};
+#include "shared/wstring.hpp"
 
 void *__cdecl operator new(unsigned int size);
 void __cdecl operator delete(void *block);
