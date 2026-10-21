@@ -84,6 +84,10 @@ class Coff:
             matches.append(symbol)
             if len(matches) > 1:
                 break
+        if len(matches) > 1:
+            # An exact name wins over longer names it prefixes (_$E2 vs _$E20).
+            exact = [s for s in self._functions if s['name'] == prefix]
+            matches = exact if len(exact) == 1 else matches
         if len(matches) != 1:
             raise ValueError('Function symbol ambiguous/missing: ' + prefix)
         symbol = matches[0]
