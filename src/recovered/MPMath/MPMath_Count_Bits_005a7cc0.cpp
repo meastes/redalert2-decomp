@@ -11,7 +11,9 @@ int __fastcall XMP_Count_Bits(digit const *number, int precision)
 
     digit bitmask = UPPER_MOST_BIT;
     int bits = sigdigits * UNITSIZE;
-    for (; !(number[sigdigits - 1] & bitmask); bitmask >>= 1) {
+    number += sigdigits - 1;
+    while (!(*number & bitmask)) {
+        bitmask >>= 1;
         bits--;
     }
     return bits;
