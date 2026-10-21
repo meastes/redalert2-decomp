@@ -1,9 +1,11 @@
-// Buffer::Buffer(char *, long) (0x004382C0)
-// References caller memory (char pointer); with no pointer but a positive
-// size, allocates and owns a block of that size instead.
+// Buffer::Buffer(void *, long) (0x004382C0)
+// References caller memory (untyped pointer); with no pointer but a positive
+// size, allocates and owns a block of that size instead. The three pointer
+// constructors compile to identical code; callers distinguish them (the
+// default Buffer() binds to the void * one at 0x004382C0).
 #include "shared/buffer.hpp"
 
-Buffer::Buffer(char * pointer, long size) :
+Buffer::Buffer(void * pointer, long size) :
     BufferPtr((char *)pointer),
     Size(size),
     IsAllocated(false)

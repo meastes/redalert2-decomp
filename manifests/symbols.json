@@ -402,15 +402,15 @@
   },
   {
    "address": "004382c0",
-   "name": "Buffer::Buffer(char *, long)",
-   "mangled_prefix": "??0Buffer@@QAE@PADJ@Z",
+   "name": "Buffer::Buffer(void *, long)",
+   "mangled_prefix": "??0Buffer@@QAE@PAXJ@Z",
    "kind": "method",
    "evidence": "Buffer pointer/size/ownership constructors"
   },
   {
    "address": "00438300",
-   "name": "Buffer::Buffer(void *, long)",
-   "mangled_prefix": "??0Buffer@@QAE@PAXJ@Z",
+   "name": "Buffer::Buffer(char *, long)",
+   "mangled_prefix": "??0Buffer@@QAE@PADJ@Z",
    "kind": "method",
    "evidence": "Buffer pointer/size/ownership constructors"
   },
@@ -441,6 +441,20 @@
    "mangled_prefix": "??4Buffer@@QAEAAV0@ABV0@@Z",
    "kind": "method",
    "evidence": "Buffer pointer/size/ownership constructors"
+  },
+  {
+   "address": "00438410",
+   "name": "Buffer::~Buffer",
+   "mangled_prefix": "??1Buffer@@QAE@XZ",
+   "kind": "method",
+   "evidence": "releases an owned block"
+  },
+  {
+   "address": "00438440",
+   "name": "Buffer::Reset",
+   "mangled_prefix": "?Reset@Buffer@@QAEXXZ",
+   "kind": "method",
+   "evidence": "releases an owned block"
   }
  ]
 }

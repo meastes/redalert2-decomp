@@ -14,20 +14,12 @@ public:
     Buffer(void const *pointer, long size = 0);
     Buffer(long size);
     Buffer(Buffer const &buffer);
-    ~Buffer() { Reset(); }
+    ~Buffer();
 
     Buffer &operator=(Buffer const &buffer);
 
     // Releases an owned block and empties the buffer.
-    void Reset()
-    {
-        if (IsAllocated) {
-            delete[] BufferPtr;
-        }
-        BufferPtr = 0;
-        Size = 0;
-        IsAllocated = false;
-    }
+    void Reset();
     void *Get_Buffer() const { return BufferPtr; }
     long Get_Size() const { return Size; }
     bool Is_Valid() const { return BufferPtr != 0; }
