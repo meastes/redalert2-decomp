@@ -122,6 +122,7 @@ public:
 
     bool Add(T const &object);
     bool Add_Head(T const &object);
+    bool Add_After(T const &object, T const &after);
     bool Delete(T const &object);
     bool Delete(int index);
 
@@ -160,6 +161,7 @@ public:
 #define VECTOR_IMPLEMENT_DYNAMIC_ASSIGN
 #define VECTOR_IMPLEMENT_DYNAMIC_ADD
 #define VECTOR_IMPLEMENT_DYNAMIC_ADD_HEAD
+#define VECTOR_IMPLEMENT_DYNAMIC_ADD_AFTER
 #define VECTOR_IMPLEMENT_DYNAMIC_DELETE_OBJECT
 #define VECTOR_IMPLEMENT_DYNAMIC_DELETE_INDEX
 #define VECTOR_IMPLEMENT_TYPELIST_NOINIT_CONSTRUCTOR
@@ -516,6 +518,31 @@ bool DynamicVectorClass<T>::Add(T const &object)
 }
 #endif
 
+#ifdef VECTOR_IMPLEMENT_DYNAMIC_ADD_AFTER
+// Inserts `object` after the first element equal to `after` (at index 0 when
+// absent), shifting the later active elements up; grows like Add. Name is a
+// hypothesis; expanded inline in MSEngine::Replace_Anim (0x005B2DD0).
+template <class T>
+bool DynamicVectorClass<T>::Add_After(T const &object, T const &after)
+{
+    int index = ID(after);
+    if (ActiveCount >= VectorMax) {
+        if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
+            if (!Resize(VectorMax + GrowthStep)) {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    if (index < ActiveCount - 1) {
+        memmove(&Vector[index + 2], &Vector[index + 1], (ActiveCount - (index + 1)) * sizeof(T));
+    }
+    Vector[index + 1] = object;
+    ActiveCount++;
+    return true;
+}
+#endif
 #ifdef VECTOR_IMPLEMENT_DYNAMIC_ADD_HEAD
 // Inserts `object` at index 0, shifting the active elements up; grows like
 // Add.
@@ -558,7 +585,9 @@ bool DynamicVectorClass<T>::Delete(T const &object)
 template <class T>
 bool DynamicVectorClass<T>::Delete(int index)
 {
-    if (index >= 0 && index < ActiveCount) {
+    // No lower bound check: the expansions in MSEngine (0x005B2EC0,
+    // 0x005B2FB0) compare only against ActiveCount.
+    if (index < ActiveCount) {
         ActiveCount--;
         for (int i = index; i < ActiveCount; i++) {
             Vector[i] = Vector[i + 1];

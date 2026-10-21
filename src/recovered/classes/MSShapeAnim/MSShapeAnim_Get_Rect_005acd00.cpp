@@ -5,12 +5,13 @@
 
 Rect MSShapeAnim::Get_Rect()
 {
-    Rect rect = Shape->Get_Frame_Rect(Frame);
+    ShapeFileStruct *shape = Shape;
+    Rect rect = shape->Get_Frame_Rect(Frame);
     rect.X = X + rect.X;
     rect.Y = Y + rect.Y;
     if (Flags & 0x200) {
-        rect.X -= Shape->Width / 2;
-        rect.Y -= Shape->Height / 2;
+        rect.X -= shape->Width / 2;
+        rect.Y -= shape->Height / 2;
     }
     return rect;
 }

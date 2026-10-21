@@ -10,7 +10,7 @@
 // @ref ??_C@_0N@HGLH@FULLFNT3?4PAL?$AA@=007e5d88
 // @ref ??_C@_0N@IKPJ@SIDEFNT3?4PAL?$AA@=007e5d98
 // @ref ?Load_Alloc_Data@@YIPAXAAVFileClass@@@Z=00495230
-// @ref ?unknown_check_406f30@@YA_NXZ=00406f30
+// @ref ?unknown_check_406f30@@YAHXZ=00406f30
 // @ref ?unknown_font_count_a71858@@3HA=00a71858
 // @ref ?unknown_palette_838710@@3VPaletteClass@@A=00838710
 // @ref ?unknown_shift_852fb8@@3HA=00852fb8
