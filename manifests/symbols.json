@@ -2933,6 +2933,13 @@
    "mangled_prefix": "_strtok",
    "kind": "reference",
    "evidence": "binding used by an exact class unit (worker delivery)"
+  },
+  {
+   "address": "0042c9f0",
+   "name": "BaseClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GBaseClass@@",
+   "kind": "method",
+   "evidence": "BaseClass vtable slot 2; slot 0 (0x42C6A0) is BaseClass::Load, called by HouseClass::Load"
   }
  ]
 }
