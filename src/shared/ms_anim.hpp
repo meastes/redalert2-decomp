@@ -16,6 +16,8 @@
 #include "shared/surface.hpp"
 #include "shared/shape_file.hpp"
 #include "shared/palette.hpp"
+#include "shared/wide_string.hpp"
+#include "shared/win32_api.hpp"
 
 // timeGetTime() / 16 (0x0069A430; an identical copy follows at 0x0069A440).
 class SystemTimerClass {
@@ -128,6 +130,41 @@ public:
     virtual void Unknown_Slot8(int unknown1);                   // 0x005AD840
 
     bool unknown_48;            // +0x48
+};
+
+// The bitmap-font text printer (0x0084E9D0) and the font it draws with
+// (0x0084E9E8); classes not recovered (code near 0x00431460-0x00432AC7).
+// Names and parameter meanings are hypotheses from the MSBitPrintAnim calls.
+class unknown_bit_font_84e9e8 {
+public:
+    // Stores the clip box (left, top, right, bottom) at +0x30 (0x00431460).
+    void Set_Clip_431460(RECT const *box);
+};
+class unknown_bit_printer_84e9d0 {
+public:
+    // Draws text in the box x, y, width, height (0x00432490).
+    void Print_432490(unknown_bit_font_84e9e8 *font, Surface *surface, unsigned short const *text, int x,
+                      int y, int width, int height, int unknown8, int unknown9, int unknown10);
+};
+extern unknown_bit_printer_84e9d0 *unknown_bit_printer_84e9d0_ptr;   // 0x0084E9D0
+extern unknown_bit_font_84e9e8 *unknown_bit_font_84e9e8_ptr;         // 0x0084E9E8
+
+// Unicode text in a rectangle (RTTI vtable 0x007A6E2C).
+class MSBitPrintAnim : public MSAnim {
+public:
+    MSBitPrintAnim(WideString const &text, Rect const &rect, bool unknown_31);  // 0x005AE480
+    virtual ~MSBitPrintAnim();                                  // 0x005AE4F0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AE560
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AE620
+    virtual Rect Get_Rect();                                    // 0x005AE520
+    virtual bool Unknown_Slot7();                               // 0x005AE550
+
+    void Set_Unknown_30(bool value);                            // 0x005AE510
+
+    WideString Text;            // +0x1C
+    Rect TextRect;              // +0x20
+    bool unknown_30;            // +0x30 (slot 4 returns its negation)
+    bool unknown_31;            // +0x31
 };
 
 // Shape or null; *allocated tells whether it was loaded into a new block

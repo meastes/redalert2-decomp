@@ -449,6 +449,9 @@ public:
         INIComment *Comments;                       // +0x40
     };
 
+    // Inline (MapSelect::Load 0x005B0030 constructs a local INIClass: the
+    // list constructor 0x00490E80 is called, LineComments cleared).
+    INIClass() : LineComments(0) {}
     virtual ~INIClass();
 
     // Load(Straw &) 0x0050BC30 and Save(Pipe &) 0x0050C620 are not recovered

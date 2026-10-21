@@ -12,9 +12,13 @@ class WideString {
 public:
     WideString();                                       // 0x0076F9B0
     WideString(unsigned short const *string);           // 0x0076F9C0
+    WideString(WideString const &other);                // 0x0076FA10
     ~WideString();                                      // 0x0076FA50
 
+    WideString &operator=(unsigned short const *string);   // 0x0076FB70
     WideString &operator=(WideString const &other);     // 0x0076FBD0
+    // The text, or an empty string when null (0x007703F0).
+    unsigned short const *Get() const;
     unsigned Length() const;                            // 0x007704A0
     // Wide counterpart of Wstring::Get_Token (0x00770D50).
     int Get_Token(int start, unsigned short const *separators, WideString &token) const;
