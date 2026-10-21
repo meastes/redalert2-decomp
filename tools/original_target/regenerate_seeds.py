@@ -42,7 +42,15 @@ def main():
     args = parser.parse_args()
     catalog_path = REPOSITORY / 'manifests/original_target.json'
     catalog = json.loads(catalog_path.read_bytes())
-    inventory = Inventory(); accepted = accepted_sources(catalog)
+    accepted = accepted_sources(catalog)
+    # Regenerate each seed from the inventory pass its population was accepted
+    # under (matched by functions.jsonl hash), so bounds and exports never drift.
+    from inventory import PASSES
+    by_hash = {}
+    for directory in PASSES:
+        by_hash[sha((directory / 'functions.jsonl').read_bytes())] = directory
+    population_pass = {p['id']: by_hash.get(p['inventory_sha256']) for p in catalog['populations']}
+    inventories = {}
     changed = kept = 0
     for region in catalog['regions']:
         if region.get('source_quality_family') != 'ghidra-seed-sweep':
@@ -51,6 +59,10 @@ def main():
         current = path.read_text()
         if not regenerable(current):
             kept += 1; continue
+        directory = population_pass.get(region['population'])
+        if directory is None:
+            kept += 1; continue
+        inventory = inventories.setdefault(directory, Inventory([directory] + [d for d in PASSES if d != directory]))
         text = seed(region['entry'], inventory, accepted)
         if text == current:
             continue

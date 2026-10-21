@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canonical import sha
 from coff import Coff
 from inventory import Inventory
-from seed_candidate import accepted_sources, seed
+from seed_candidate import MARKER, accepted_sources, seed
 import diff_candidate as diff
 
 NAMES = re.compile(r'\b(_?(?:FUN|DAT|PTR)_[0-9a-f]{8}|[su]_\w*_[0-9a-f]{8})\b')
@@ -100,8 +100,9 @@ def main():
         if entry in accepted or any(r['entry'] < entry + row['length'] and entry < r['entry'] + r['full_extent_bytes']
                                     for r in catalog['regions']):
             skipped[row['entry']] = 'overlaps accepted source'; continue
-        obj = next((args.sweep / d / ('%08x.obj' % entry) for d in ('0', '1', '2')
-                    if (args.sweep / d / ('%08x.obj' % entry)).exists()), None)
+        obj = Path(row['object']) if row.get('object') else next(
+            (args.sweep / d / ('%08x.obj' % entry) for d in ('0', '1', '2')
+             if (args.sweep / d / ('%08x.obj' % entry)).exists()), None)
         if obj is None or not clean_object(obj, entry):
             skipped[row['entry']] = 'object emits data/extra code'; continue
         directory, bound = inventory.function(entry)
@@ -113,7 +114,8 @@ def main():
             skipped[row['entry']] = 'no entry references in inventory'; continue
         # Prefer the refine_gaps.py copy: identical bounds, alignment-split gaps.
         aligned = directory.with_name(directory.name + '-aligned')
-        by_pass.setdefault(aligned if aligned.exists() else directory, []).append((entry, bound))
+        by_pass.setdefault(aligned if aligned.exists() else directory, []).append(
+            (entry, bound, Path(row['source']).read_text() if row.get('source') else None))
     output.mkdir(parents=True)
     catalog_refs = diff.canonical_references(catalog)
     summary = dict(skipped=skipped, populations=[])
@@ -125,8 +127,10 @@ def main():
         gaps = {int(g['start'], 16): g for g in map(json.loads, gaps_path.read_text().splitlines())}
         sources = output / label / 'src'; sources.mkdir(parents=True)
         candidates = []
-        for entry, bound in entries:
-            text = seed(entry, inventory, accepted)
+        for entry, bound, override in entries:
+            # A permute_seeds.py result carries its adjusted source; otherwise
+            # regenerate the plain seed.
+            text = override or seed(entry, inventory, accepted)
             path = sources / ('%08x.cpp' % entry); path.write_text(text)
             body = audit.original(entry, int(bound['ranges'][0]['end_inclusive'], 16) + 1 - entry)
             pad_hex, provenance = gap_padding(audit.original, gaps, entry + len(body))
@@ -160,6 +164,7 @@ def main():
                 'full_extent_bytes', 'full_extent_sha256', 'references', 'relocations', 'source_sha256']
         for row in accepted_doc['accepted']:
             destination = REPOSITORY / 'src/recovered' / ('%08x.cpp' % row['entry'])
+            family = 'ghidra-seed-sweep' if MARKER.splitlines()[0] in Path(row['source']).read_text() else 'ghidra-seed-adjusted'
             if destination.exists():
                 sys.exit('refusing to overwrite %s' % destination)
             destination.write_bytes(Path(row['source']).read_bytes())
@@ -167,7 +172,7 @@ def main():
             region.update(source=str(destination.relative_to(REPOSITORY)), source_order=len(catalog['regions']),
                           population=population_id, padding_sha256=sha(bytes.fromhex(row['padding_hex'])),
                           boundary_confidence='Frozen independent analysis hypothesis; exact compiler extent, not certified function',
-                          source_quality_family='ghidra-seed-sweep')
+                          source_quality_family=family)
             catalog['regions'].append(region)
         for name in CONFIGS:
             path = REPOSITORY / 'private' / name

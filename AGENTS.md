@@ -63,6 +63,11 @@ external material. `docs/history/` holds per-batch records: consult, don't reloa
 
 ## Readable source
 
+The executable carries MSVC RTTI: original class names and inheritance for
+every polymorphic class (`docs/CLASS_HIERARCHY.md`, `manifests/rtti_classes.json`).
+Class-owned sources live in `src/recovered/classes/<Class>/`; use the original
+class names for shared layouts and members.
+
 Name understood operations, parameters and fields as you match them, with the
 original address as a suffix; keep honest `unknown_0xNN` names for the rest.
 Prefer real shared types over per-function owner classes and register-named

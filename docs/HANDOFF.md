@@ -40,6 +40,11 @@ identical to CrossOver.
    references and 3 are Ghidra-named library functions (library ledger).
    Rerun the sweep after seed-generator improvements; it is resumable per
    output directory.
+1a. **Discovery and classes (done once).** Ghidra pass 3 (`inventory/seeded-pass3`,
+   seeded at VC6 alignment boundaries) added 2,753 functions / 348,821 body
+   bytes; 597 have entry references. RTTI names all 803 vtables (695 classes);
+   1,835 flat sources moved into `src/recovered/classes/<Class>/`. Seeds now
+   fit conventions to the original `ret N` and document their owner class.
 2. **Work the near-miss queue** (score ≥75) with `diff_candidate.py --watch`.
 3. **Class sweeps.** Start with the 135-slot vtable hierarchy in
    `build/classes/classes.md` (`0079cbbc`, `007addf8`, `007a3540`, `007a12a0`,
