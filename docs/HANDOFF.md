@@ -47,15 +47,29 @@ dependency order, runs one full build and commits. `accept_sources.py`
 refuses partial replacement of a hand-written unit and plans whose items share
 a draft; plans default to `/O2`.
 
-In flight: header merge round 2 (Techno, Anim/AnimType, Map/Display, CCINI
-unit) in `build/class-work/Merge2/`; TechnoType; Bullet; Particle; Radar/
-Power; rest of CCINI. Held: `HeaderStatics3` plans 005d5560 (ObjectTypeClass
-static Array) and 006ec3a0 (list element type conflicts with object.hpp).
+Round 3 (`build/class-work/Merge3/`) is committed. Round 4 is being merged in
+`build/class-work/Merge4/`: Building/BuildingType, House, triggers (Tag,
+TagType, Trigger, TriggerType, TEvent, TAction), Teams (TaskForce, Script,
+TeamType, Team), Super/SuperWeaponType, Side/HouseType regroup, Cell and the
+Overlay/Terrain/Smudge classes, Objects2 (BuildingLight, IsoTile, Wave,
+Veinhole, EMPulse, LightSource), Gadgets (11 units), locomotors (9 units),
+surfaces, Matrix3D, WOL sinks, Unit, Foot, Radar, ParticleSystem, VoxelAnim.
+Every plan includes a unit whose header changed, so all need acceptance; a
+"re-verified only" plan failed the fresh build audit in round 3.
 
-Debt: two names for the object at 0x8324E0 (object.hpp UnknownMap8324E0,
-gscreen.hpp UnknownScreen8324E0); inline `::Intersect` and
-`CCFileClass::Open` defined in drafts; ~5,400 address-named discovery sources
-remain in Ghidra-seed form.
+Unit grouping rule: a unit's `_$E` header-static initializers are the
+contiguous block immediately *before* its first member. Two accepted units
+break it and are regrouped in round 4: population-571 (Side took Sidebar's
+0x67B2C0 statics; its own are 0x67AC40) and population-570 (CCINI took
+0x46DDD0; its own are 0x4694C0). `sidebar-plan-s2-y` waits on that.
+
+Debt: names with two spellings — 0x8324E0 (UnknownMap8324E0 /
+UnknownScreen8324E0), 0xABFF58 (object vs techno index), 0xA3D290
+(UnknownIDSource / scenario view); `unknown_geometry.hpp` must leave
+`abstract.hpp` so map.hpp can use the real CellClass; WWKeyboardClass::Down
+returns bool (rename); ATL code in WOnline.cpp (~1.5 KB) has no ledger
+category yet; inline `::Intersect` and `CCFileClass::Open` defined in drafts;
+~5,400 address-named discovery sources remain in Ghidra-seed form.
 
 Audit capabilities added this phase (all in `verify_manifest.py`): verified
 COMDAT duplicates (vtables, literals, `??_G`), vtable slots naming
