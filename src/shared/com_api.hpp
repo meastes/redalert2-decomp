@@ -24,7 +24,7 @@ struct GUID {
 #define CLSCTX_LOCAL_SERVER 0x4
 #define CLSCTX_ALL (CLSCTX_INPROC_SERVER | CLSCTX_INPROC_HANDLER | CLSCTX_LOCAL_SERVER)
 
-struct IUnknown {
+struct __declspec(novtable) IUnknown {
     virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;

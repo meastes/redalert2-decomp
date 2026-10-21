@@ -67,6 +67,10 @@ public:
     // lock; false when restoration is disabled or fails.
     bool Restore_Check();                                           // 0x004AAF00
 
+    // The DirectDraw surface (inline accessor; BinkClass::Open passes it to
+    // BinkDDSurfaceType).
+    IDirectDrawSurface *Get_DD_Surface() const { return VideoSurfacePtr; }
+
 protected:
     int BytesPerPixel;                          // +0x10
     void *BufferPtr;                            // +0x14 surface memory while locked

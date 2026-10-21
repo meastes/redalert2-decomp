@@ -48,8 +48,10 @@ def canonical_references(catalog):
     references = {}
     for region in catalog.get('regions', []):
         references.setdefault(region['symbol'], region['entry'])
-        for name, value in region.get('references', {}).items():
-            references.setdefault(name, value)
+        # Only bindings a relocation of the region actually used are evidence;
+        # the rest of a region's reference map was merely available to it.
+        for binding in region.get('relocations', []):
+            references.setdefault(binding['symbol'], binding['target'])
     return references
 
 
@@ -70,8 +72,11 @@ def known_references(catalog):
             if name and not table['object_offset'] and re.fullmatch(r'\w+(::\w+)*', name):
                 mangled = '@'.join(reversed(name.split('::')))
                 references.setdefault('??_7%s@@6B@' % mangled, int(table['vtable'], 16))
-                # Slot 0 holds the deleting destructor (vector name aliases scalar).
-                if table['slots']:
+                # Slot 0 holds the deleting destructor (vector name aliases
+                # scalar), except in COM-derived classes, whose primary
+                # vtable starts with QueryInterface.
+                com = any(b['name'] in ('IUnknown', 'IPersist', 'IPersistStream') for b in table.get('bases', []))
+                if table['slots'] and not com:
                     references.setdefault('??_E%s@@' % mangled, int(table['slots'][0], 16))
                     references.setdefault('??_G%s@@' % mangled, int(table['slots'][0], 16))
     symbols = root / 'symbols.json'
