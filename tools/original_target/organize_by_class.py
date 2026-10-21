@@ -36,6 +36,8 @@ def main():
     owners = ClassOwners(); moved = 0
     for region in catalog['regions']:
         source = Path(region['source'])
+        if region.get('semantic_name') or region.get('source_quality_family') == 'hand-written':
+            continue    # named, hand-placed sources keep their location
         in_classes = source.parts[:3] == ('src', 'recovered', 'classes')
         if source.parent != Path('src/recovered') and not in_classes:
             continue

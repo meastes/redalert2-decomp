@@ -178,6 +178,18 @@ def declare_callee(body, name, prototype):
                   for p in signatures.values()]
 
 
+ADDRESS_STORE = re.compile(r'^(\s*)(\*\w+|\w+\[[^\]\n]+\]) = (&\w+);', re.M)
+
+
+def address_stores(body):
+    """`*p = &label;` / `p[k] = &label;` store an address into a 32-bit slot.
+
+    Ghidra writes vtable-pointer and table stores this way; C++ needs the
+    pointer converted explicitly (the stored 32-bit value is unchanged).
+    """
+    return ADDRESS_STORE.sub(lambda m: '%s%s = (undefined4)(%s);' % m.groups(), body)
+
+
 def cast_assignments(body, params):
     """Make Ghidra's C-style implicit pointer/integer assignments explicit.
 
@@ -320,7 +332,7 @@ def seed(entry, inventory, accepted):
         declarations.append('extern "C" %s %s%s;' % (kind, symbol, '[]' if kind == 'char' else ''))
     for symbol in sorted(set(STRING.findall(body))):
         declarations.append('extern "C" %s %s[];' % ('wchar16' if symbol.startswith('u_') else 'char', symbol))
-    body = cast_assignments(body, params)
+    body = address_stores(cast_assignments(body, params))
     if conv == '__thiscall' and params:
         this_type, this_name = param_parts(params[0])
         owner = 'Owner_%08x' % entry
