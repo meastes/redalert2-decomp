@@ -503,9 +503,9 @@ DynamicVectorClass<T> &DynamicVectorClass<T>::operator=(DynamicVectorClass<T> co
 template <class T>
 bool DynamicVectorClass<T>::Add(T const &object)
 {
-    if (ActiveCount >= VectorMax) {
+    if (ActiveCount >= Length()) {
         if ((IsAllocated || !VectorMax) && GrowthStep > 0) {
-            if (!Resize(VectorMax + GrowthStep)) {
+            if (!Resize(Length() + GrowthStep)) {
                 return false;
             }
         } else {

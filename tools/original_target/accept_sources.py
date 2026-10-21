@@ -231,7 +231,7 @@ def bind(text, known):
     refs = seed_references(text, 0, {})
     words = set(re.findall(r'[A-Za-z_]\w*', text))     # tokenize once; names are tested by membership
     for name, address in known.items():
-        if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z') or (name.startswith('__') and not name.startswith('__imp__')):
+        if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z', '_atexit') or (name.startswith('__') and not name.startswith('__imp__')):
             # operator new/delete and compiler helpers (__ftol, __chkstk, __CIpow)
             # that the compiler calls without the source naming them.
             refs[name] = address
