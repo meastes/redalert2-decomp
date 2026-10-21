@@ -62,7 +62,8 @@ are the checks.
 
 **Build and commit.** Run `./build.command` once before committing accepted
 source or build-logic changes; it must reproduce the complete packaged file.
-Run `status.py --write`, update `HANDOFF.md` in a few lines, commit.
+Run `status.py --write` and `source_index.py`, update `HANDOFF.md` in a few
+lines, commit.
 
 ## Accounting
 
