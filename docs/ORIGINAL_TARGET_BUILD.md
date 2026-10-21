@@ -97,7 +97,7 @@ strict compiler/reference/full-extent checks. Do not move functions across accep
 compiler populations/settings merely to share files.
 
 Family generation writes fresh candidates under ignored private/build paths.
-Canonical manual edits remain authoritative until explicit reviewed promotion.
+Canonical manual edits remain authoritative until explicit promotion.
 A generation test must demonstrate that current canonical comments/names/types
 survive regeneration. This is part of normal batch acceptance, not a new pilot.
 
@@ -151,7 +151,7 @@ names and descriptive actual paths to the canonical manifest. The catch-up used 
 comparison of only the changed823 sources/four recorded-option groups, followed by
 one fresh full canonical build. No candidate-search matrices or native tests are
 needed merely to rename/format already-accepted source. Scope new checks to actual
-changes and retain independent review; the catch-up is not a recurring ceremony.
+changes; the catch-up is not a recurring ceremony.
 
 ## Descriptive canonical paths
 
