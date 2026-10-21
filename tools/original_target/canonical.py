@@ -82,6 +82,21 @@ def dependency_headers(audit, sources):
     return [dict(path='src/' + name, sha256=sha(headers[name])) for name in sorted(seen)]
 
 
+def compile_group_key(row, separate_populations):
+    """Translation unit a canonical source compiles in.
+
+    Sources of one population and option set normally form one unit (in
+    source order). A population marked separate_units compiles every source
+    alone (e.g. explicit template instantiations of single members).
+    """
+    key = (row['population'], tuple(row['options']))
+    return key + (row['source'],) if row['population'] in separate_populations else key
+
+
+def separate_unit_populations(catalog):
+    return {p['id'] for p in catalog.get('populations', []) if p.get('separate_units')}
+
+
 def validate_catalog(repository, catalog):
     require(catalog['schema'] == 'ra2-canonical-source-v1', 'Unsupported catalog')
     require(catalog['target'] == dict(size=TARGET_BYTES, sha256=TARGET_SHA256), 'Wrong catalog target')
@@ -174,8 +189,9 @@ class CanonicalAudit(Audit):
         # Full-file equality can hide omitted source behind original scaffold.
         # Require the complete canonical plan before any object is accepted.
         expected = {}
+        separate = separate_unit_populations(self.catalog)
         for row in sorted(self.catalog['regions'], key=lambda r: r['source_order']):
-            expected.setdefault((row['population'], tuple(row['options'])), []).append(row)
+            expected.setdefault(compile_group_key(row, separate), []).append(row)
         require([rows for rows, _ in compiled_groups] == list(expected.values()),
                 'Fresh compile groups differ from complete canonical source plan')
         runtime = []

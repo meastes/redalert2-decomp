@@ -56,25 +56,35 @@ def scanned_references(entry, inventory, audit):
     """
     import capstone
     import struct as _struct
-    section = next(s for s in audit.pe.sections if s.Characteristics & 0x20)
-    base = audit.base + section.VirtualAddress
-    text = section.get_data()[:section.Misc_VirtualSize]
-    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    spans = sorted((int(r['start'], 16), int(r['end_inclusive'], 16)) for row in inventory.all_functions().values()
-                   for r in row['ranges'])
     from bisect import bisect_right
-    starts = [a for a, _ in spans]
+    if not hasattr(scanned_references, 'image'):
+        # Text, decoder and function spans are prepared once per run.
+        section = next(s for s in audit.pe.sections if s.Characteristics & 0x20)
+        spans = sorted((int(r['start'], 16), int(r['end_inclusive'], 16))
+                       for row in inventory.all_functions().values() for r in row['ranges'])
+        scanned_references.image = (audit.base + section.VirtualAddress,
+                                    section.get_data()[:section.Misc_VirtualSize],
+                                    capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32),
+                                    spans, [a for a, _ in spans])
+    base, text, decoder, spans, starts = scanned_references.image
     found = []
-    for opcode, kind in ((0xE8, 'UNCONDITIONAL_CALL'), (0xE9, 'UNCONDITIONAL_JUMP')):
-        position = text.find(bytes([opcode]))
-        while position >= 0 and position + 5 <= len(text):
-            site = base + position
-            if _struct.unpack_from('<i', text, position + 1)[0] + site + 5 == entry:
-                insn = next(decoder.disasm(text[position:position + 5], site, 1), None)
-                index = bisect_right(starts, site) - 1
-                if insn and insn.size == 5 and index >= 0 and spans[index][0] <= site <= spans[index][1]:
-                    found.append({'from': '%08x' % site, 'type': kind, 'evidence': 'image-scan'})
-            position = text.find(bytes([opcode]), position + 1)
+    # Direct call/jmp targets, indexed once per run (the text is scanned a
+    # single time instead of once per entry).
+    if not hasattr(scanned_references, 'branch_index'):
+        index = {}
+        for opcode, kind in ((0xE8, 'UNCONDITIONAL_CALL'), (0xE9, 'UNCONDITIONAL_JUMP')):
+            position = text.find(bytes([opcode]))
+            while position >= 0 and position + 5 <= len(text):
+                target = (_struct.unpack_from('<i', text, position + 1)[0] + base + position + 5) & 0xffffffff
+                index.setdefault(target, []).append((position, kind))
+                position = text.find(bytes([opcode]), position + 1)
+        scanned_references.branch_index = index
+    for position, kind in scanned_references.branch_index.get(entry, []):
+        site = base + position
+        insn = next(decoder.disasm(text[position:position + 5], site, 1), None)
+        index = bisect_right(starts, site) - 1
+        if insn and insn.size == 5 and index >= 0 and spans[index][0] <= site <= spans[index][1]:
+            found.append({'from': '%08x' % site, 'type': kind, 'evidence': 'image-scan'})
     # Address taken: push imm32 / mov reg, imm32 / mov [mem], imm32 of the entry.
     needle = _struct.pack('<I', entry)
     position = text.find(needle)
@@ -102,7 +112,7 @@ def composite_pass(plan, inventory, existing, catalog, audit=None):
     """
     name = 'composite-' + plan['name']
     target = PASSES[0].parent / name
-    rows, gaps, provenance = [], {}, []
+    rows, gaps, provenance, gap_cache = [], {}, [], {}
     for item in plan['sources']:
         entry = int(item['entry'], 16); chosen = None
         if item.get('body_bytes'):
@@ -144,11 +154,17 @@ def composite_pass(plan, inventory, existing, catalog, audit=None):
         aligned = directory.with_name(directory.name + '-aligned')
         gap_file = (aligned if aligned.exists() else directory) / 'unassigned-executable.jsonl'
         end = int(row['ranges'][0]['end_inclusive'], 16) + 1
-        for gap in map(json.loads, gap_file.read_text().splitlines()):
-            start = int(gap['start'], 16)
-            # the gap after the body (padding) and the one before it (entry evidence)
-            if start == end or start + gap['length'] == entry:
-                gaps[start] = gap
+        if gap_file not in gap_cache:
+            rows_by_start, rows_by_end = {}, {}
+            for gap in map(json.loads, gap_file.read_text().splitlines()):
+                start = int(gap['start'], 16)
+                rows_by_start[start] = gap; rows_by_end[start + gap['length']] = gap
+            gap_cache[gap_file] = (rows_by_start, rows_by_end)
+        rows_by_start, rows_by_end = gap_cache[gap_file]
+        # the gap after the body (padding) and the one before it (entry evidence)
+        for gap in (rows_by_start.get(end), rows_by_end.get(entry)):
+            if gap:
+                gaps[int(gap['start'], 16)] = gap
         # Alignment padding from original bytes: when no gap row starts at the
         # body end, or the row there is a shorter all-NOP fragment (a bogus
         # inventory row starting inside the padding claims the rest), use the
@@ -195,6 +211,7 @@ def bind(text, known):
     plus every known name (import slots, original names) the text mentions.
     The strict audit refuses any relocation left unbound or bound ambiguously."""
     refs = seed_references(text, 0, {})
+    words = set(re.findall(r'[A-Za-z_]\w*', text))     # tokenize once; names are tested by membership
     for name, address in known.items():
         if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z'):
             refs[name] = address                # operator new/delete: unambiguous
@@ -205,7 +222,12 @@ def bind(text, known):
             word = name[3:].split('@')[0]       # constructor/destructor of a mentioned class
         else:
             word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
-        if word and re.search(r'\b%s\b' % re.escape(word), text):
+        if not word:
+            continue
+        if re.fullmatch(r'[A-Za-z_]\w*', word):
+            if word in words:
+                refs[name] = address
+        elif re.search(r'\b%s\b' % re.escape(word), text):
             refs[name] = address
     # One name per symbol: drop a mangled prefix when a longer known name it
     # prefixes binds the same address (the audit refuses ambiguous matches).
@@ -301,7 +323,8 @@ def main():
         population = dict(executable_sha256=TARGET_SHA256, inventory=str((directory / 'functions.jsonl').relative_to(REPOSITORY)),
                           inventory_sha256=sha((directory / 'functions.jsonl').read_bytes()),
                           gap_inventory_sha256=sha(gaps_path.read_bytes()), source_model='hand-written-' + plan['name'],
-                          candidates=candidates)
+                          candidates=candidates, separate_units=bool(plan.get('separate_units')),
+                          **({'compiler_trial_options': plan['options']} if plan.get('options') else {}))
         label = directory.name; manifest_path = output / (label + '.json')
         manifest_path.write_text(json.dumps(population, indent=1))
         try:
@@ -321,7 +344,8 @@ def main():
         catalog['populations'].append(dict(id=population_id, inventory_sha256=population['inventory_sha256'],
                                            gaps_sha256=population['gap_inventory_sha256'],
                                            historical_population_sha256=sha(manifest_path.read_bytes()),
-                                           historical_acceptance_sha256=sha(Path(receipt['accepted_manifest']).read_bytes())))
+                                           historical_acceptance_sha256=sha(Path(receipt['accepted_manifest']).read_bytes()),
+                                           **({'separate_units': True} if population.get('separate_units') else {})))
         items = {e: item for e, _, item in entries}
         keys = ['entry', 'method', 'symbol', 'symbol_prefix', 'options', 'body_bytes', 'body_sha256', 'padding_bytes',
                 'full_extent_bytes', 'full_extent_sha256', 'references', 'relocations', 'source_sha256']

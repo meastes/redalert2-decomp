@@ -226,7 +226,10 @@ class Audit:
                 coff = self.coffs[obj_path]
                 mapped = {}
                 for c in candidates.values():
-                    symbol, section, first, last = coff.function(c['symbol_prefix'])
+                    try:
+                        symbol, section, first, last = coff.function(c['symbol_prefix'])
+                    except ValueError:
+                        continue    # compiled in another unit of this population
                     mapped.setdefault(symbol['section'], []).append((first, last))
                 discarded = self.compiler_output(owner, candidates, case, coff, inventory, gaps)
                 if not hasattr(self, 'discarded_outputs'): self.discarded_outputs = {}
@@ -252,7 +255,9 @@ class Audit:
                             continue
                         if index not in mapped and self.kept_elsewhere(coff, index, section, candidates):
                             continue
-                        intervals = sorted(mapped.get(index, []))
+                        # Identical intervals are one function claimed by two
+                        # candidates with the same symbol (duplicate instantiations).
+                        intervals = sorted(set(mapped.get(index, [])))
                         covered = 0
                         for first, last in intervals:
                             require(first == covered, 'Unaccounted/overlapping emitted code bytes')
