@@ -23,8 +23,10 @@ Configuration keys:
 | `executable` | Absolute path to legitimate supplied PE, 4,485,392 bytes, SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f` |
 | `compiler_directory` | Existing VC6 directory containing CL.EXE, C1.DLL, C1XX.DLL, C2.DLL, MSPDB60.DLL |
 | `linker` | Existing VC6 LINK.EXE, with MSPDB60.DLL beside it |
-| `wine` | Existing CrossOver wine executable |
-| `bottle` | Existing working private bottle; setup is not run |
+| `wine` | Wine executable: CrossOver's `wine`, or plain Wine's `bin/wine` |
+| `wine_kind` | Optional `wine` for plain Wine; default `crossover` |
+| `wine_prefix`, `wineserver` | Plain Wine only: project-local prefix and its `wineserver` (started with `-p`) |
+| `bottle` | CrossOver only: existing working private bottle; setup is not run |
 | `lock` | Shared compiler/linker lock file, common to any local recovery jobs |
 | `assembler` | Optional clang path; otherwise `xcrun --find clang` honors `DEVELOPER_DIR` |
 | `populations` | Map each catalog population ID to absolute `inventory` and `gaps` JSONL input paths |
@@ -54,7 +56,7 @@ The accepted-only compiler groups preserve historical population, recorded optio
 and relative source order: 39 groups for A10 and40 for A11, one recorded option per source.
 Base flags are `/nologo /c /TP /Zp4 /GX- /GR- /W3`; accepted options are in the
 catalog. No misses or four-option candidate searches run during reproduction.
-All compile groups run in one CrossOver session (each group keeps its own source,
+All compile groups run in one Wine session (each group keeps its own source,
 object, `compile.log` and `returncode.txt`); session startup, about 5.5s, had
 dominated the former one-session-per-group build (310s → 45s on the SSD, with
 identical code/data sections and named relocations). Compiler/linker sessions
@@ -307,3 +309,18 @@ Seeds and sweep matches are scratch: promotion still uses
 `compile_candidates.py` and its strict audit. Each CrossOver session costs
 roughly 7–10 seconds of startup, so the sweep batches about 150 compiles per
 session.
+
+## Plain Wine host
+
+The default local config uses WineHQ's macOS build 11.18
+(`wine-devel-11.18-osx64.tar.xz`, SHA256
+`aa0ea4c82e636ae7bca2076387cb0a5affa26509ad13f119ecd0d62bd7ba6f82`, from
+github.com/Gcenx/macOS_Wine_builds) extracted under `private/tools/wine-11.18/`,
+with a fresh prefix at `private/tools/wine-prefix/` (`wineboot -i`, no other
+setup). Homebrew disabled its Wine casks on 2026-09-01. It runs the same pinned
+VC6 files from the compiler directory. A persistent `wineserver -p` brings each
+session start to ~0.5s (CrossOver ~5.3s; its launcher blocks on a persistent
+server). Verified: full fresh build exact in 35s, all 6,886 code/data sections
+and named relocations identical to the CrossOver build. CrossOver remains
+supported via `private/original-target.crossover.json`. Stop the server with
+`WINEPREFIX=private/tools/wine-prefix <wineserver> -k`.
