@@ -11,7 +11,6 @@
 #define RA2_SHARED_MISSION_HPP
 
 #include "shared/object.hpp"
-#include "shared/unknown_static_rect.hpp"
 #include "shared/cd_timer.hpp"
 
 class MissionControlClass {

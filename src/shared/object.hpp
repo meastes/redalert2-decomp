@@ -32,6 +32,7 @@
 
 class ObjectClass;
 class ObjectTypeClass;
+class TechnoTypeClass;
 
 // A 0x14-byte member pair of ObjectClass (sound-like controller;
 // hypothesis). Methods are out of line in another unit.
@@ -55,6 +56,8 @@ public:
     int unknown_24;
     int unknown_28;
     int unknown_2c;                     // +0x2C attached objects
+
+    void Unknown_006B3DF0(int event, ObjectClass *object, CellStruct cell, int arg4, int arg5);  // 0x006B3DF0 (spring an event; hypothesis)
 };
 
 // Three words cleared together when an object is constructed.
@@ -82,14 +85,26 @@ public:
 // unknown_geometry_l (0x00A72F00), unknown_geometry_g (0x00A72F40) and
 // unknown_geometry_j (0x00A72F30).
 
-// The rules object (pointer at 0x00839848); only +0x378 is used here.
+// The rules object (pointer at 0x00839848); fields used by Object.cpp,
+// TechnoType.cpp and Techno.cpp.
 struct UnknownRules839848 {
     char unknown_000[0x378];
     int unknown_378;
-    char unknown_37c[0x1360 - 0x37C];
+    char unknown_37c[0x6DC - 0x37C];
+    int unknown_6dc;                    // default flight level (TechnoType slot 47)
+    char unknown_6e0[0xBE8 - 0x6E0];
+    int unknown_be8;                    // +0xBE8 (TechnoClass slot 168)
+    char unknown_bec[0x1334 - 0xBEC];
+    int unknown_1334;                   // repair step (TechnoType slots 44, 45; hypothesis)
+    double unknown_1338;                // repair cost factor (slot 44; hypothesis)
+    char unknown_1340[0x1360 - 0x1340];
     double unknown_1360;
     double unknown_1368;                // health-ratio thresholds (hypothesis:
     double unknown_1370;                // the condition yellow/red values)
+    char unknown_1378[0x13A0 - 0x1378];
+    double unknown_13a0;                // refund factor (TechnoType slot 46; hypothesis)
+    char unknown_13a8[0x13B0 - 0x13A8];
+    double unknown_13b0;                // cost factor (TechnoType slot 34)
 };
 extern UnknownRules839848 *unknown_rules_839848;
 
@@ -120,11 +135,15 @@ inline CellStruct Coord_Cell(CoordStruct const &coord)
 // The map (0x008324E0).
 class UnknownMap8324E0 {
 public:
-    int Unknown_00548000(CoordStruct const &coord);   // 0x00548000
+    int Unknown_00548000(CoordStruct const &coord);   // 0x00548000 (the cell object; see Map_Cell in techno.hpp)
+    void Unknown_00631910(ObjectClass *object, int arg2, int arg3); // 0x00631910
+    void Unknown_00631AF0(ObjectClass *object, int arg2, int arg3); // 0x00631AF0
+    void Unknown_00632620(int *arg1);                 // 0x00632620
     ObjectClass *Unknown_0049EC40();                  // 0x0049EC40
     void Unknown_0049EC60(ObjectClass *object);       // 0x0049EC60
     int Unknown_00548070(CellStruct const &cell);     // 0x00548070
     void Unknown_004E09A0(int value);   // 0x004E09A0
+    void Unknown_00499A90(ObjectClass *object);       // 0x00499A90 (removes an object; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);   // 0x0055A280 (ground height; hypothesis)
 };
 extern UnknownMap8324E0 unknown_map_8324e0;
@@ -152,7 +171,7 @@ public:
     virtual int unknown_slot29() const;                                    // slot 29 (+0x74) 0x5d2bc0
     virtual bool unknown_slot30() const;                                   // slot 30 (+0x78) 0x5d5490
     virtual bool unknown_slot31();                                         // slot 31 (+0x7C) 0x423d30
-    virtual int unknown_slot32();                                          // slot 32 (+0x80) 0x5d5440
+    virtual TechnoTypeClass *unknown_slot32();                             // slot 32 (+0x80) 0x5d5440 (the techno type; 0 here)
     virtual ObjectTypeClass *Class_Of() const;                             // slot 33 (+0x84) 0x4cddd0
     virtual int unknown_slot34();                                          // slot 34 (+0x88) 0x5d2c00
     virtual int unknown_slot35();                                          // slot 35 (+0x8C) 0x423d40
@@ -191,7 +210,7 @@ public:
     virtual void unknown_slot68(int arg1, int arg2);                       // slot 68 (+0x110) 0x5d4e70
     virtual void unknown_slot69();                                         // slot 69 (+0x114) 0x5d2c80
     virtual void unknown_slot70(int arg1, int arg2);                       // slot 70 (+0x118) 0x5d2c90
-    virtual int unknown_slot71(int arg1);                                  // slot 71 (+0x11C) 0x5d4160
+    virtual bool unknown_slot71(int arg1);                                 // slot 71 (+0x11C) 0x5d4160 (callers test al: TechnoClass 0x006C2550, BulletClass 0x0045F6F0)
     virtual int unknown_slot72(int arg1);                                  // slot 72 (+0x120) 0x5d3060
     virtual int unknown_slot73(int arg1);                                  // slot 73 (+0x124) 0x5d31c0
     virtual void unknown_slot74(int arg1);                                 // slot 74 (+0x128) 0x41b2f0
@@ -200,7 +219,7 @@ public:
     virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);   // slot 77 (+0x134) 0x5d2cb0
     virtual bool unknown_slot78(int arg1, int arg2, int arg3);             // slot 78 (+0x138) 0x5d2ca0
     virtual void unknown_slot79(int arg1);                                 // slot 79 (+0x13C) 0x5d2cc0
-    virtual int unknown_slot80();                                          // slot 80 (+0x140) 0x5d2e70
+    virtual bool unknown_slot80();                                         // slot 80 (+0x140) 0x5d2e70
     virtual void unknown_slot81();                                         // slot 81 (+0x144) 0x5d2df0
     virtual void unknown_slot82(int arg1);                                 // slot 82 (+0x148) 0x423de0
     virtual bool unknown_slot83();                                         // slot 83 (+0x14C) 0x41b300

@@ -20,6 +20,7 @@
 #include "shared/win32_api.hpp"
 
 class Surface;
+class NoInitClass;
 
 // The map interface the game objects query (IID 0x007A2C28
 // {96F02EC7-6FE8-11D1-B6FD-00A024DDAFD1}); MapClass implements Is_Visible
@@ -33,6 +34,8 @@ extern "C" GUID const IID_IGameMap;     // 0x007A2C28
 class GScreenClass : public IGameMap {
 public:
     GScreenClass();                                                             // 0x004E08D0
+    // Installs the vtable only (inlined into MapClass(NoInitClass const &) 0x00547A60).
+    GScreenClass(NoInitClass const &noinit) {}
 
     // IUnknown: the screen is a static object, so AddRef/Release are fixed.
     virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);  // slot 0 0x004E08F0

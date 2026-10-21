@@ -8,6 +8,11 @@
 struct CoordStruct {
     CoordStruct() {}
     CoordStruct(int x, int y, int z) : X(x), Y(y), Z(z) {}
+    // Member-wise sum (AnimClass::Center_Coord, 0x00420D90).
+    CoordStruct operator+(CoordStruct const &coord) const
+    {
+        return CoordStruct(X + coord.X, Y + coord.Y, Z + coord.Z);
+    }
     int X;
     int Y;
     int Z;

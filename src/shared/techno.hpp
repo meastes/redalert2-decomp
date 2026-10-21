@@ -1,0 +1,530 @@
+// TechnoClass: RadioClass with an owner, weapons, facings and the
+// technology-level behaviour of every unit, infantry, aircraft and building
+// (Techno.cpp, 0x006C0A50-0x006D9950; RTTI vtables 0x007ACB80 primary (280
+// slots), 0x007ACB64 IRTTITypeInfo at +4, 0x007ACB5C INoticeSink,
+// 0x007ACB54 INoticeSource). Abstract: slots 11, 12 and 216 are pure.
+//
+// Layout (constructor 0x006C0CD0, NoInitClass constructor 0x006C1F10,
+// destructor 0x006C20B0, Load 0x006D6850; names are hypotheses unless
+// they follow from the code):
+//   +0x0D8  RadioClass ends; ints, a frame timer at +0xE4
+//   +0x114  int (the owner's +0x130 when constructed with an owner)
+//   +0x118  UnknownTechnoPair (two cleared words, out-of-line ctor/dtor)
+//   +0x120, +0x128  double 1.0
+//   +0x130..+0x19C  frame timers (+0x148 starts at 45)
+//   +0x1B4  HouseClass *House   the constructor argument (Owning_House)
+//   +0x1BC  UnknownStage (value, timer, step 1; constructed by both
+//           constructors)
+//   +0x1E8, +0x21C  CoordStruct (the unit's zero coordinate)
+//   +0x208, +0x230, +0x238  owned objects deleted by the destructor
+//   +0x25C  ObjectClass *unknown_25c[8]   cleared, swizzled
+//   +0x294  UnknownQuad, +0x2A8 UnknownTimed (out-of-line constructors)
+//   +0x2C8, +0x2E0, +0x2F8  FacingClass (the first with rate 3)
+//   +0x320  short: a random value from the scenario when constructed
+//   +0x330, +0x350  UnknownTechnoBlock (constructed by both constructors)
+//   +0x390  DynamicVectorClass<int>, +0x3A8/+0x3C0 DynamicVectorClass<
+//           AbstractClass *> (constructed by both constructors)
+//   +0x3D8  UnknownAudioController
+//   +0x408  owned object (0x006130B0 releases it), size 0x418
+// Every techno is added to Technos (0x00A40C20) and to the list at
+// 0x00AC0D08, and removed from those and 0x00AC0BF8 when destroyed.
+#ifndef RA2_SHARED_TECHNO_HPP
+#define RA2_SHARED_TECHNO_HPP
+
+#include "shared/techno_type.hpp"
+#include "shared/radio.hpp"
+#include "shared/crt_memory.hpp"
+#include "shared/random.hpp"
+
+class TechnoClass;
+
+// Two words cleared together (constructor 0x00713340, destructor
+// 0x00713350 are out of line).
+class UnknownTechnoPair {
+public:
+    UnknownTechnoPair();                // 0x00713340
+    UnknownTechnoPair(NoInitClass const &noinit) {}
+    ~UnknownTechnoPair();               // 0x00713350
+    bool unknown_713420() const;        // 0x00713420
+    int unknown_00;
+    int unknown_04;
+};
+
+// A value advanced by a frame timer (hypothesis: Westwood's StageClass).
+// It has no NoInitClass constructor: the loading constructor rebuilds it.
+struct UnknownStage {
+    UnknownStage() : Value(0), unknown_10(0), Step(1) {}
+    int Value;                          // +0x00
+    CDTimerClass<FrameTimerClass> Timer;    // +0x04
+    int unknown_10;                     // +0x10
+    int Step;                           // +0x14
+};
+
+// Four cleared words (constructor 0x0069ADA0 is out of line).
+class UnknownQuad {
+public:
+    UnknownQuad();                      // 0x0069ADA0
+    UnknownQuad(NoInitClass const &noinit) {}
+    int unknown_00;
+    int unknown_04;
+    int unknown_08;
+    int unknown_0c;
+};
+
+// A timer whose NoInitClass constructor is out of line (0x00423F60).
+class UnknownTimer423F60 {
+public:
+    UnknownTimer423F60(NoInitClass const &noinit);  // 0x00423F60
+    long Started;
+    FrameTimerClass Timer;
+    long DelayTime;
+};
+
+// 0x20 bytes around a timer at +0x08 (constructor 0x00496A70 is out of line).
+class UnknownTimed {
+public:
+    UnknownTimed();                     // 0x00496A70
+    UnknownTimed(NoInitClass const &noinit) : Timer(noinit) {}
+    int unknown_00;
+    int unknown_04;
+    UnknownTimer423F60 Timer;           // +0x08
+    int unknown_14;
+    bool unknown_18;
+    bool unknown_19;
+    int unknown_1c;
+};
+
+// A facing that turns toward a desired direction at a rate (hypothesis:
+// Westwood's FacingClass; constructors are out of line).
+class FacingClass {
+public:
+    FacingClass();                      // 0x004B89D0
+    FacingClass(int rate);              // 0x004B89F0
+    FacingClass(NoInitClass const &noinit) : Timer(noinit) {}
+    short Desired;                      // +0x00
+    short unknown_02;
+    short Start;                        // +0x04
+    short unknown_06;
+    CDTimerClass<FrameTimerClass> Timer;    // +0x08
+    short ROT;                          // +0x14
+};
+
+// 0x20 bytes constructed by both constructors (2, 1, 1, 1, -, 0, 0).
+struct UnknownTechnoBlock {
+    UnknownTechnoBlock() :
+        unknown_00(2), unknown_04(1), unknown_08(1), unknown_0c(1),
+        unknown_14(0), unknown_18(0) {}
+    int unknown_00;
+    int unknown_04;
+    int unknown_08;
+    int unknown_0c;
+    int unknown_10;
+    int unknown_14;
+    int unknown_18;
+    int unknown_1c;
+};
+
+// The argument of slot 268 (only +0x0C is used).
+struct UnknownSlot268Arg {
+    char unknown_00[0x0C];
+    char unknown_0c;                    // +0x0C (sign-extended)
+};
+
+// The owned object at +0x208.
+class UnknownTechno208 : public AbstractClass {
+public:
+    int unknown_24;
+    int unknown_28;                     // +0x28 (slot 113 tests it)
+};
+
+// A map cell (only the members used here).
+class UnknownCellClass {
+public:
+    bool unknown_47c2e0(int house);     // 0x0047C2E0
+};
+
+// The cell object at a coordinate (UnknownMap8324E0::Unknown_00548000).
+inline UnknownCellClass *Map_Cell(CoordStruct const &coord)
+{
+    return (UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(coord);
+}
+
+// The scenario (the pointer at 0x00A3D290); its random generator is at +0x218.
+// Sound effects: enabled flag (0x007D88D6), the effect generator
+// (0x00839218) and the play call (0x00713DB0; argument names hypotheses).
+extern bool unknown_sound_enabled_7d88d6;
+extern Random2Class unknown_random_839218;
+void __fastcall Unknown_00713DB0(int sound, int flags, float volume, int arg4);
+extern int unknown_b263d8;              // 0x00B263D8
+
+// A double constant 0.0 (0x0079B610; slot 165 returns it).
+extern double const unknown_double_79b610;
+extern bool unknown_bool_7f7110;        // 0x007F7110
+extern CDTimerClass<FrameTimerClass> unknown_timer_ac0178;  // 0x00AC0178
+
+// The owned object at +0x238.
+class UnknownTechno238 : public AbstractClass {
+public:
+    void unknown_689b70();              // 0x00689B70
+    void unknown_68a4b0();              // 0x0068A4B0
+};
+
+// The object at +0x408 (released by 0x006130B0).
+class UnknownTechno408 {
+public:
+    void unknown_6130b0();              // 0x006130B0
+};
+
+struct UnknownScenario {
+    char unknown_000[0x218];
+    Random2Class Random;                // +0x218
+};
+extern UnknownScenario *unknown_scenario_a3d290;                    // 0x00A3D290
+
+class TechnoClass : public RadioClass {
+public:
+    TechnoClass(HouseClass *house);                             // 0x006C0CD0
+    TechnoClass(NoInitClass const &noinit);                     // 0x006C1F10
+    virtual ~TechnoClass();                                     // 0x006C20B0
+
+    virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x006D6850
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // slot 6 0x006D6A80
+    virtual void Init();                                        // slot 9 0x006C1C50
+    virtual void Detach(AbstractClass *target, bool all = true);    // slot 10 0x006D2D10
+    virtual void Compute_CRC(WWCRCEngine &crc) const;           // slot 13 0x006D6AA0
+    virtual int Owner() const;                                  // slot 14 0x006C7420
+    virtual HouseClass *Owning_House() const;                   // slot 15 0x006C7430
+    virtual void AI();                                          // slot 23 0x006C74C0
+    virtual bool unknown_slot24();                              // slot 24 0x006C1320
+    virtual int unknown_slot25(int arg1, int arg2);             // slot 25 0x006CF3C0
+    virtual int unknown_slot27(int arg1, int arg2, int arg3);   // slot 27 0x006CCCE0
+    virtual int unknown_slot28(int arg1, int arg2);             // slot 28 0x006CC5D0
+    virtual TechnoTypeClass *unknown_slot32();                  // slot 32 0x006C12C0 (Class_Of as a techno type)
+    virtual int unknown_slot34();                               // slot 34 0x006D3E40
+    virtual bool unknown_slot36();                              // slot 36 0x006CD690
+    virtual bool unknown_slot38();                              // slot 38 0x006CD630
+    virtual bool unknown_slot39();                              // slot 39 0x006CD290
+    virtual int unknown_slot43(int arg1, int arg2);             // slot 43 0x006C1830
+    virtual bool unknown_slot48() { return unknown_170; }       // slot 48 kept copy 0x0041B410
+    virtual bool unknown_slot49(int arg1) { return unknown_170; }   // slot 49 kept copy 0x0041B420
+    virtual int unknown_slot52();                               // slot 52 0x006C4480
+    virtual int unknown_slot53(int arg1, int arg2);             // slot 53 0x006C4610
+    virtual void unknown_slot55(int arg1);                      // slot 55 0x006CED90
+    virtual void unknown_slot61();                              // slot 61 0x006CF3B0
+    virtual int unknown_slot62(int arg1);                       // slot 62 0x006D4880
+    virtual void unknown_slot65(int arg1, int arg2);            // slot 65 0x006C3B30
+    virtual void unknown_slot66(int arg1, int arg2);            // slot 66 0x006C2C40
+    virtual void unknown_slot69();                              // slot 69 0x006C2520
+    virtual void unknown_slot70(int arg1, int arg2);            // slot 70 0x006D5AA0
+    virtual bool unknown_slot71(int arg1);                      // slot 71 0x006C2550
+    virtual void unknown_slot79(int arg1);                      // slot 79 0x006C7440
+    virtual bool unknown_slot80();                              // slot 80 0x006C91C0
+    virtual void unknown_slot82(int arg1);                      // slot 82 0x006D86B0
+    virtual bool unknown_slot84(int arg1, int arg2);            // slot 84 0x006C5240
+    virtual int unknown_slot85(int arg1);                       // slot 85 0x006CD810
+    virtual int unknown_slot86(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6); // slot 86 0x006CDC40
+    virtual int unknown_slot90();                               // slot 90 0x006D3150
+    virtual void unknown_slot93(int arg1);                      // slot 93 0x006C2B40
+    virtual int unknown_slot95(int arg1, int arg2, int arg3);   // slot 95 0x006C2590
+    virtual bool unknown_slot96(void *arg1) const;              // slot 96 0x006C2440
+    virtual bool unknown_slot111();                             // slot 111 0x006D6DF0
+    virtual bool unknown_slot112();                             // slot 112 0x006D6E00
+    virtual bool unknown_slot113();                             // slot 113 0x006D6E10
+    virtual bool unknown_slot114();                             // slot 114 0x006D6E30
+    virtual int unknown_slot115();                              // slot 115 0x006D1480
+    virtual void unknown_slot119(int mission, int unknown2, int unknown3);  // slot 119 0x006CD840
+    virtual bool unknown_slot120();                             // slot 120 0x006CD880
+
+    // New virtuals (slots 153-279); names, return types and parameters are
+    // placeholders from the bodies (ret N) unless refined.
+    virtual bool unknown_slot153();                                 // slot 153 (+0x264) 0x0041B360 (kept copy elsewhere)
+    virtual bool unknown_slot154();                             // slot 154 (+0x268) 0x006D6DE0
+    virtual bool unknown_slot155();                             // slot 155 (+0x26C) 0x006C12D0
+    virtual bool unknown_slot156();                                 // slot 156 (+0x270) 0x00453B50 (kept copy elsewhere)
+    virtual int unknown_slot157();                                  // slot 157 (+0x274) 0x006D6780
+    virtual bool unknown_slot158();                                 // slot 158 (+0x278) 0x006C7480
+    virtual bool unknown_slot159();                                 // slot 159 (+0x27C) 0x0041B370 (kept copy elsewhere)
+    virtual int unknown_slot160();                                  // slot 160 (+0x280) 0x006C9020
+    virtual int unknown_slot161();                                  // slot 161 (+0x284) 0x006C8EF0
+    virtual CellStruct unknown_slot162();                       // slot 162 (+0x288) 0x004CDDF0 (kept copy elsewhere)
+    virtual int unknown_slot163();                                  // slot 163 (+0x28C) 0x006CD670
+    virtual int unknown_slot164();                                  // slot 164 (+0x290) 0x006D6E60
+    virtual double unknown_slot165();                           // slot 165 (+0x294) 0x006D3EA0
+    virtual int unknown_slot166();                                  // slot 166 (+0x298) 0x006D3ED0
+    virtual int unknown_slot167();                                  // slot 167 (+0x29C) 0x006D5850
+    virtual int unknown_slot168();                              // slot 168 (+0x2A0) 0x006D3E50
+    virtual bool unknown_slot169(int arg1);                         // slot 169 (+0x2A4) 0x00453B60 (kept copy elsewhere)
+    virtual int unknown_slot170(int arg1, int arg2);                // slot 170 (+0x2A8) 0x006CA540
+    virtual int unknown_slot171(int arg1);                          // slot 171 (+0x2AC) 0x006D32E0
+    virtual int unknown_slot172();                              // slot 172 (+0x2B0) 0x006C16D0
+    virtual void unknown_slot173();                             // slot 173 (+0x2B4) 0x006D8110
+    virtual bool unknown_slot174(int arg1);                         // slot 174 (+0x2B8) 0x006C1380
+    virtual int unknown_slot175(int arg1);                          // slot 175 (+0x2BC) 0x006C15D0
+    virtual int unknown_slot176();                                  // slot 176 (+0x2C0) 0x006CFEA0
+    virtual int unknown_slot177();                                  // slot 177 (+0x2C4) 0x00453B70 (kept copy elsewhere)
+    virtual int unknown_slot178(int arg1);                          // slot 178 (+0x2C8) 0x00453B80 (kept copy elsewhere)
+    virtual void unknown_slot179(int arg1);                         // slot 179 (+0x2CC) 0x00453B90 (kept copy elsewhere)
+    virtual CellStruct unknown_slot180(int arg1);               // slot 180 (+0x2D0) 0x006D5800
+    virtual int unknown_slot181(int arg1, int arg2);                // slot 181 (+0x2D4) 0x006C1A70
+    virtual int unknown_slot182(int arg1, CellStruct *cell);    // slot 182 (+0x2D8) 0x006D3EB0
+    virtual CellStruct unknown_slot183();                       // slot 183 (+0x2DC) 0x006D3F80
+    virtual int unknown_slot184();                                  // slot 184 (+0x2E0) 0x006D30B0
+    virtual int unknown_slot185();                                  // slot 185 (+0x2E4) 0x006CD300
+    virtual int unknown_slot186();                                  // slot 186 (+0x2E8) 0x006CD340
+    virtual int unknown_slot187(int arg1);                          // slot 187 (+0x2EC) 0x006C9C00
+    virtual int unknown_slot188(int arg1);                          // slot 188 (+0x2F0) 0x006D31E0
+    virtual bool unknown_slot189();                                 // slot 189 (+0x2F4) 0x00453BA0 (kept copy elsewhere)
+    virtual int unknown_slot190(int arg1);                          // slot 190 (+0x2F8) 0x006D7A10
+    virtual bool unknown_slot191();                             // slot 191 (+0x2FC) 0x006D7C00
+    virtual bool unknown_slot192(HouseClass *house);            // slot 192 (+0x300) 0x006D7C40
+    virtual bool unknown_slot193();                                 // slot 193 (+0x304) 0x0041B380 (kept copy elsewhere)
+    virtual void unknown_slot194();                                 // slot 194 (+0x308) 0x00453BB0 (kept copy elsewhere)
+    virtual bool unknown_slot195();                                 // slot 195 (+0x30C) 0x006CD6E0
+    virtual void unknown_slot196();                             // slot 196 (+0x310) 0x006D3FA0
+    virtual void unknown_slot197();                             // slot 197 (+0x314) 0x006D4000
+    virtual void unknown_slot198();                             // slot 198 (+0x318) 0x006D4060
+    virtual int unknown_slot199(int arg1);                          // slot 199 (+0x31C) 0x006CC510
+    virtual int unknown_slot200(int arg1, int arg2, int arg3, int arg4); // slot 200 (+0x320) 0x006CC2A0
+    virtual bool unknown_slot201() { return unknown_3fc > 0; } // slot 201 (+0x324) 0x006D8E80
+    virtual bool unknown_slot202();                             // slot 202 (+0x328) 0x00453BC0 (kept copy elsewhere)
+    virtual bool unknown_slot203();                                 // slot 203 (+0x32C) 0x0041B390 (kept copy elsewhere)
+    virtual bool unknown_slot204();                                 // slot 204 (+0x330) 0x0041B3D0 (kept copy elsewhere)
+    virtual void unknown_slot205();                                 // slot 205 (+0x334) 0x0041B3E0 (kept copy elsewhere)
+    virtual int unknown_slot206() { TechnoTypeClass *type = unknown_slot32(); if (type) { return type->Speed; } return 0; } // slot 206 (+0x338) 0x006D8E90
+    virtual void unknown_slot207();                             // slot 207 (+0x33C) 0x006D7E00
+    virtual int unknown_slot208(int arg1);                          // slot 208 (+0x340) 0x006D8DB0
+    virtual int unknown_slot209(int arg1, int arg2);                // slot 209 (+0x344) 0x006D46D0
+    virtual void unknown_slot210();                             // slot 210 (+0x348) 0x006C9A90
+    virtual int unknown_slot211(int arg1);                          // slot 211 (+0x34C) 0x006C4F50
+    virtual int unknown_slot212(int cell, bool arg2);           // slot 212 (+0x350) 0x006C50A0
+    virtual void unknown_slot213(int cell);                     // slot 213 (+0x354) 0x006C5070
+    virtual void unknown_slot214(CoordStruct const &coord);     // slot 214 (+0x358) 0x006C5200
+    virtual int unknown_slot215(int arg1);                          // slot 215 (+0x35C) 0x006C51A0
+    virtual int unknown_slot216() = 0;                                  // slot 216 (+0x360) 0x004B8960
+    virtual int unknown_slot217(int arg1, int arg2);                // slot 217 (+0x364) 0x006C9240
+    virtual int unknown_slot218(int arg1, int arg2, int arg3);      // slot 218 (+0x368) 0x006C9260
+    virtual int unknown_slot219(int arg1, int arg2, int arg3);      // slot 219 (+0x36C) 0x006C6530
+    virtual void unknown_slot220(int arg1);                     // slot 220 (+0x370) 0x006C9AF0
+    virtual int unknown_slot221(int arg1, int arg2);                // slot 221 (+0x374) 0x006CA890
+    virtual int unknown_slot222(int arg1, int arg2);                // slot 222 (+0x378) 0x006CD940
+    virtual int unknown_slot223(int arg1, int arg2);                // slot 223 (+0x37C) 0x006D5F40
+    virtual bool unknown_slot224(int arg1);                         // slot 224 (+0x380) 0x00453BD0 (kept copy elsewhere)
+    virtual bool unknown_slot225();                             // slot 225 (+0x384) 0x006D84D0
+    virtual int unknown_slot226();                              // slot 226 (+0x388) 0x006D84F0
+    virtual int unknown_slot227();                              // slot 227 (+0x38C) 0x006D8500
+    virtual int unknown_slot228();                              // slot 228 (+0x390) 0x006D8510
+    virtual WeaponStruct *unknown_slot229();               // slot 229 (+0x394) 0x006D8520
+    virtual WeaponStruct *unknown_slot230();               // slot 230 (+0x398) 0x006D85A0
+    virtual WeaponStruct *unknown_slot231(int index);      // slot 231 (+0x39C) 0x006D8540
+    virtual bool unknown_slot232();                                 // slot 232 (+0x3A0) 0x0041B3F0 (kept copy elsewhere)
+    virtual int unknown_slot233();                                  // slot 233 (+0x3A4) 0x006CD8B0
+    virtual int unknown_slot234(int arg1);                          // slot 234 (+0x3A8) 0x006C89C0
+    virtual int unknown_slot235();                                  // slot 235 (+0x3AC) 0x006C83F0
+    virtual int unknown_slot236();                                  // slot 236 (+0x3B0) 0x006C86F0
+    virtual int unknown_slot237();                                  // slot 237 (+0x3B4) 0x006D6230
+    virtual int unknown_slot238();                                  // slot 238 (+0x3B8) 0x006C2990
+    virtual int unknown_slot239();                                  // slot 239 (+0x3BC) 0x006C8290
+    virtual void unknown_slot240();                                 // slot 240 (+0x3C0) 0x0041B400 (kept copy elsewhere)
+    virtual CoordStruct unknown_slot241();                      // slot 241 (+0x3C4) 0x006D13B0
+    virtual bool unknown_slot242();                             // slot 242 (+0x3C8) 0x006D1460
+    virtual void unknown_slot243(int arg1, int arg2);               // slot 243 (+0x3CC) 0x00453BE0 (kept copy elsewhere)
+    virtual int unknown_slot244(int arg1);                          // slot 244 (+0x3D0) 0x006D8C30
+    virtual int unknown_slot245(int arg1);                          // slot 245 (+0x3D4) 0x006D8CE0
+    virtual int unknown_slot246(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9); // slot 246 (+0x3D8) 0x006D1D00
+    virtual void unknown_slot247(int arg1, int arg2);           // slot 247 (+0x3DC) 0x006C3B20
+    virtual int unknown_slot248(int arg1, int arg2, int arg3);      // slot 248 (+0x3E0) 0x006C3F00
+    virtual int unknown_slot249();                                  // slot 249 (+0x3E4) 0x006D4920
+    virtual int unknown_slot250(int arg1, int arg2);                // slot 250 (+0x3E8) 0x006D5440
+    virtual int unknown_slot251(int arg1, int arg2, int arg3);      // slot 251 (+0x3EC) 0x006D5510
+    virtual void unknown_slot252(int arg1);                     // slot 252 (+0x3F0) 0x006CF250
+    virtual int unknown_slot253(int arg1);                          // slot 253 (+0x3F4) 0x006CF300
+    virtual int unknown_slot254(int arg1);                      // slot 254 (+0x3F8) 0x006D79D0
+    virtual void unknown_slot255(int arg1);                     // slot 255 (+0x3FC) 0x006D8680
+    virtual void unknown_slot256();                             // slot 256 (+0x400) 0x0041B430 (kept copy elsewhere)
+    virtual bool unknown_slot257();                             // slot 257 (+0x404) 0x006D4890
+    virtual bool unknown_slot258();                                 // slot 258 (+0x408) 0x0041B440 (kept copy elsewhere)
+    virtual void unknown_slot259(int arg1);                         // slot 259 (+0x40C) 0x006D48D0
+    virtual void unknown_slot260(int arg1, int arg2);               // slot 260 (+0x410) 0x006D48E0
+    virtual bool unknown_slot261(int arg1, int arg2);           // slot 261 (+0x414) 0x006D48F0
+    virtual int unknown_slot262(int arg1, int arg2, int arg3, int arg4); // slot 262 (+0x418) 0x006D5C30
+    virtual int unknown_slot263(int arg1, int arg2, int arg3, int arg4); // slot 263 (+0x41C) 0x006D5E90
+    virtual void unknown_slot264();                             // slot 264 (+0x420) 0x006D74D0
+    virtual void unknown_slot265();                             // slot 265 (+0x424) 0x006D7500
+    virtual void unknown_slot266();                             // slot 266 (+0x428) 0x006D7530
+    virtual int unknown_slot267(int arg1);                          // slot 267 (+0x42C) 0x006D8120
+    virtual int unknown_slot268(UnknownSlot268Arg const *arg) { return arg->unknown_0c; } // slot 268 (+0x430) 0x006D8EB0
+    virtual void unknown_slot269() {}                          // slot 269 (+0x434) 0x006D8EC0
+    virtual bool unknown_slot270() { return false; }           // slot 270 (+0x438) 0x006D8ED0
+    virtual bool unknown_slot271() { return false; }           // slot 271 (+0x43C) 0x006D8EE0
+    virtual int unknown_slot272() { return -1; }               // slot 272 (+0x440) 0x006D8EF0
+    virtual CoordStruct unknown_slot273() { return CoordStruct(-1, -1, -1); } // slot 273 (+0x444) 0x006D8F00
+    virtual bool unknown_slot274() { return unknown_slot32()->unknown_slot40(); } // slot 274 (+0x448) 0x006D8F20
+    virtual bool unknown_slot275() { return unknown_slot32()->unknown_slot41(); } // slot 275 (+0x44C) 0x006D8F40
+    virtual bool unknown_slot276() { return false; }           // slot 276 (+0x450) 0x006D8F90
+    virtual bool unknown_slot277() { return false; }           // slot 277 (+0x454) 0x006D8FA0
+    virtual void unknown_slot278() {}                          // slot 278 (+0x458) 0x006D8FB0
+    virtual bool unknown_slot279() { return false; }           // slot 279 (+0x45C) 0x006D8FC0
+
+    void unknown_6d1420(UnknownTechno408 *value);              // 0x006D1420
+    UnknownTechno408 *unknown_6d1430() const;                   // 0x006D1430
+    void unknown_6d6e50(AbstractClass *value);                  // 0x006D6E50
+    int unknown_6d6750();                                       // 0x006D6750
+    bool unknown_6d83d0();                                      // 0x006D83D0
+    bool unknown_6d83e0();                                      // 0x006D83E0
+    bool unknown_6d8460() const;                                // 0x006D8460
+    int unknown_6d8470() const;                                 // 0x006D8470
+    int unknown_6d84a0();                                       // 0x006D84A0
+    void unknown_615360();                                      // 0x00615360 (out of this unit)
+    static void __fastcall unknown_6d79c0(bool value);          // 0x006D79C0
+    static void unknown_6d7990();                               // 0x006D7990 (restarts unknown_timer_ac0178 at 25)
+    void unknown_6145e0();                                      // 0x006145E0 (out of this unit)
+    void unknown_6c8290();                                      // 0x006C8290
+    void unknown_6c8300();                                      // 0x006C8300
+    void unknown_6d7f30();                                      // 0x006D7F30
+
+    int unknown_d8;                         // +0x0D8
+    bool unknown_dc;                        // +0x0DC
+    int unknown_e0;                         // +0x0E0
+    CDTimerClass<FrameTimerClass> unknown_e4;   // +0x0E4
+    int unknown_f0;                         // +0x0F0
+    int unknown_f4;                         // +0x0F4 (1)
+    int unknown_f8;                         // +0x0F8
+    AbstractClass *unknown_fc;              // +0x0FC (swizzled)
+    int unknown_100;                        // +0x100 (-1)
+    int unknown_104;                        // +0x104 (-1)
+    ObjectClass *unknown_108;               // +0x108 (swizzled; listed in 0x00AC0BF8)
+    int unknown_10c;                        // +0x10C
+    int unknown_110;                        // +0x110 (-1)
+    int unknown_114;                        // +0x114 (-1)
+    UnknownTechnoPair unknown_118;          // +0x118
+    double unknown_120;                     // +0x120 (1.0)
+    double unknown_128;                     // +0x128 (1.0)
+    CDTimerClass<FrameTimerClass> unknown_130;  // +0x130
+    CDTimerClass<FrameTimerClass> unknown_13c;  // +0x13C
+    CDTimerClass<FrameTimerClass> unknown_148;  // +0x148 (45)
+    CDTimerClass<FrameTimerClass> unknown_154;  // +0x154
+    CDTimerClass<FrameTimerClass> unknown_160;  // +0x160
+    int unknown_16c;                        // +0x16C
+    bool unknown_170;                       // +0x170
+    int unknown_174;                        // +0x174
+    CDTimerClass<FrameTimerClass> unknown_178;  // +0x178
+    CDTimerClass<FrameTimerClass> unknown_184;  // +0x184
+    bool unknown_190;                       // +0x190
+    CDTimerClass<FrameTimerClass> unknown_194;  // +0x194
+    int unknown_1a0;                        // +0x1A0
+    int unknown_1a4;                        // +0x1A4
+    int unknown_1a8;                        // +0x1A8
+    int unknown_1ac;                        // +0x1AC (-1)
+    AbstractClass *unknown_1b0;             // +0x1B0 (swizzled)
+    HouseClass *House;                      // +0x1B4
+    int unknown_1b8;                        // +0x1B8
+    UnknownStage unknown_1bc;               // +0x1BC
+    CDTimerClass<FrameTimerClass> unknown_1d4;  // +0x1D4
+    float unknown_1e0;                      // +0x1E0
+    bool unknown_1e4;                       // +0x1E4
+    CoordStruct unknown_1e8;                // +0x1E8
+    int unknown_1f4;                        // +0x1F4
+    int unknown_1f8;                        // +0x1F8
+    bool unknown_1fc;                       // +0x1FC
+    bool unknown_1fd;                       // +0x1FD
+    int unknown_200;                        // +0x200
+    bool unknown_204;                       // +0x204
+    bool unknown_205;                       // +0x205
+    bool unknown_206;                       // +0x206
+    UnknownTechno208 *unknown_208;          // +0x208 (owned; swizzled)
+    AbstractClass *unknown_20c;             // +0x20C (swizzled)
+    bool unknown_210;                       // +0x210
+    int unknown_214;                        // +0x214
+    int unknown_218;                        // +0x218
+    CoordStruct unknown_21c;                // +0x21C
+    AbstractClass *unknown_228;             // +0x228 (swizzled)
+    AbstractClass *unknown_22c;             // +0x22C (swizzled)
+    AbstractClass *unknown_230;             // +0x230 (owned; swizzled)
+    AbstractClass *unknown_234;             // +0x234 (swizzled)
+    UnknownTechno238 *unknown_238;          // +0x238 (owned; swizzled)
+    AbstractClass *unknown_23c;             // +0x23C (swizzled)
+    int unknown_240;                        // +0x240
+    CDTimerClass<FrameTimerClass> unknown_244;  // +0x244
+    int unknown_250;                        // +0x250
+    int unknown_254;                        // +0x254 (-1)
+    int unknown_258;                        // +0x258
+    ObjectClass *unknown_25c[8];            // +0x25C (swizzled; [3] gets slot 60 in 0x006D7F30)
+    AbstractClass *unknown_27c;             // +0x27C (swizzled)
+    int unknown_280;                        // +0x280
+    int unknown_284;                        // +0x284
+    int unknown_288;                        // +0x288
+    int unknown_28c;                        // +0x28C
+    int unknown_290;                        // +0x290 (-1)
+    UnknownQuad unknown_294;                // +0x294
+    int unknown_2a4;                        // +0x2A4
+    UnknownTimed unknown_2a8;               // +0x2A8
+    FacingClass unknown_2c8;                // +0x2C8 (rate 3)
+    FacingClass unknown_2e0;                // +0x2E0
+    FacingClass unknown_2f8;                // +0x2F8
+    int unknown_310;                        // +0x310
+    CDTimerClass<FrameTimerClass> unknown_314;  // +0x314
+    short unknown_320;                      // +0x320 (random when constructed)
+    short unknown_322;                      // +0x322
+    bool unknown_324;                       // +0x324
+    bool unknown_325;                       // +0x325
+    bool unknown_326;                       // +0x326
+    bool unknown_327;                       // +0x327
+    bool unknown_328;                       // +0x328
+    bool unknown_329;                       // +0x329
+    bool unknown_32a;                       // +0x32A
+    bool unknown_32b;                       // +0x32B
+    bool unknown_32c;                       // +0x32C
+    bool unknown_32d;                       // +0x32D
+    UnknownTechnoBlock unknown_330;         // +0x330
+    UnknownTechnoBlock unknown_350;         // +0x350
+    bool unknown_370;                       // +0x370
+    bool unknown_371;                       // +0x371
+    bool unknown_372;                       // +0x372
+    bool unknown_373;                       // +0x373
+    bool unknown_374;                       // +0x374
+    bool unknown_375;                       // +0x375
+    bool unknown_376;                       // +0x376
+    bool unknown_377;                       // +0x377
+    bool unknown_378;                       // +0x378
+    bool unknown_379;                       // +0x379 (true)
+    bool unknown_37a;                       // +0x37A (true)
+    bool unknown_37b;                       // +0x37B
+    bool unknown_37c;                       // +0x37C
+    bool unknown_37d;                       // +0x37D
+    bool unknown_37e;                       // +0x37E
+    bool unknown_37f;                       // +0x37F
+    bool unknown_380;                       // +0x380
+    bool unknown_381;                       // +0x381
+    AbstractClass *unknown_384;             // +0x384 (swizzled)
+    bool unknown_388;                       // +0x388
+    int unknown_38c;                        // +0x38C
+    DynamicVectorClass<int> unknown_390;    // +0x390
+    DynamicVectorClass<AbstractClass *> unknown_3a8;    // +0x3A8
+    DynamicVectorClass<AbstractClass *> unknown_3c0;    // +0x3C0
+    UnknownAudioController unknown_3d8;     // +0x3D8
+    int unknown_3ec;                        // +0x3EC (1)
+    int unknown_3f0;                        // +0x3F0
+    int unknown_3f4;                        // +0x3F4 (the frame when constructed)
+    AbstractClass *unknown_3f8;             // +0x3F8 (swizzled)
+    int unknown_3fc;                        // +0x3FC
+    int unknown_400;                        // +0x400
+    int unknown_404;                        // +0x404
+    UnknownTechno408 *unknown_408;          // +0x408 (released by the destructor)
+    AbstractClass *unknown_40c;             // +0x40C (swizzled)
+    AbstractClass *unknown_410;             // +0x410 (swizzled)
+    int unknown_414;                        // +0x414
+};
+
+// A building (only the member used here; Building.cpp).
+class BuildingClass : public TechnoClass {
+public:
+    int unknown_4532f0();               // 0x004532F0
+};
+
+// Every techno (0x00A40C20) and two other lists it joins (0x00AC0D08) or
+// may join (0x00AC0BF8, while unknown_108 is set).
+extern DynamicVectorClass<TechnoClass *> Technos;                       // 0x00A40C20
+extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0d08;    // 0x00AC0D08
+extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0bf8;    // 0x00AC0BF8
+
+#endif

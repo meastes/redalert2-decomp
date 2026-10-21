@@ -9,7 +9,7 @@ CellClass &MapClass::operator[](CoordStruct const &coord)
     int x = coord.X / 256;
     int y = coord.Y / 256;
     int index = (y << 9) + x;
-    if (index >= 0 && index < CellsMax && Cells[index] != 0) {
+    if (index >= 0 && index < Cells.Length() && Cells[index] != 0) {
         return *Cells[index];
     }
     unknown_dummy_cell_a6f9f8.MapCoords = CellStruct(x, y);

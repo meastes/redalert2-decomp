@@ -99,21 +99,28 @@ public:
     virtual int unknown_slot29() const;                                  // 0x005D5D00 (0)
     virtual CoordStruct unknown_slot30() const;                          // 0x005D5D10 (10, 10, 10)
     virtual CoordStruct unknown_slot31() const;                          // 0x005D5D30
-    virtual int unknown_slot32() const = 0;                              // slot 32
+    virtual bool unknown_slot32(CellStruct const *cell, HouseClass *house) = 0;   // slot 32 (AnimType: 0x004267A0, ret 8)
     virtual int unknown_slot33(int arg1) const;                          // 0x005D5D60 (0)
     virtual int unknown_slot34() const;                                  // 0x005D5D70 (0)
-    virtual int unknown_slot35() const = 0;                              // slot 35
+    virtual ObjectClass *unknown_slot35(HouseClass *house) = 0;          // slot 35 (AnimType: 0x004267B0, ret 4)
     virtual CellStruct const *unknown_slot36(int arg1) const;            // 0x005D5D90
     virtual bool unknown_slot37(int arg1, int arg2, int arg3, int arg4); // 0x005D5FC0
     virtual int unknown_slot38() const;                                  // 0x005D5D80 (0)
     virtual void *unknown_slot39() const;                                // slot 39 (unknown_a4)
+
+    void unknown_func_5d6730();             // 0x005D6730 (loads the .VXL voxel; hypothesis)
+    void unknown_func_5d7630();             // 0x005D7630 (theater image load; hypothesis)
+    // Rewrites a file name's second letter for a theater (0x005D7BD0) or to
+    // the generic 'G' (0x005D7C20); names hypotheses.
+    static void __fastcall Theater_Naming_Convention(char *buffer, int theater);
+    static void __fastcall Generic_Naming_Convention(char *buffer);
 
     bool unknown_98;                        // +0x098
     bool unknown_99;                        // +0x099
     bool unknown_9a;                        // +0x09A
     int unknown_9c;                         // +0x09C
     int MaxStrength;                         // +0x0A0
-    void *unknown_a4;                       // +0x0A4
+    void *unknown_a4;                       // +0x0A4 (the loaded image; hypothesis)
     bool unknown_a8;                        // +0x0A8
     int unknown_ac;                         // +0x0AC
     UnknownObjectPair unknown_b0;           // +0x0B0
@@ -125,11 +132,11 @@ public:
     int unknown_1bc;                        // +0x1BC
     int unknown_1c0;                        // +0x1C0
     int unknown_1c4;                        // +0x1C4
-    FixedString<25> unknown_1c8;            // +0x1C8
+    FixedString<25> unknown_1c8;            // +0x1C8 (image name: "Image="; hypothesis)
     bool unknown_1e1;                       // +0x1E1
     bool unknown_1e2;                       // +0x1E2
     FixedString<25> unknown_1e3;            // +0x1E3
-    bool unknown_1fc;                       // +0x1FC
+    bool unknown_1fc;                       // +0x1FC ("Theater=" in AnimType Read_INI)
     bool unknown_1fd;                       // +0x1FD
     bool unknown_1fe;                       // +0x1FE
     bool unknown_1ff;                       // +0x1FF
@@ -140,7 +147,7 @@ public:
     bool unknown_204;                       // +0x204
     bool unknown_205;                       // +0x205
     bool unknown_206;                       // +0x206
-    bool unknown_207;                       // +0x207
+    bool unknown_207;                       // +0x207 ("NewTheater=" in AnimType Read_INI)
     bool unknown_208;                       // +0x208
     bool unknown_209;                       // +0x209
     bool unknown_20a;                       // +0x20A
