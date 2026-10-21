@@ -1,0 +1,53 @@
+// Point2D and Rect: integer screen points and rectangles (Westwood's
+// TPoint2D<int> / TRect<int>).
+//
+// Layouts from the surface code: Rect is {X, Y, Width, Height} (Get_Rect at
+// 0x00411290 stores 0, 0, Width, Height; the line and blit clippers read
+// +0x08/+0x0C as extents), Point2D is {X, Y}.
+// Intersect (0x0041FDF0) and Clip_Line (0x00775620) are explicit __fastcall
+// free functions like the rest of the game's non-member code.
+#ifndef RA2_SHARED_RECT_HPP
+#define RA2_SHARED_RECT_HPP
+
+struct Point2D {
+    int X;          // +0x00
+    int Y;          // +0x04
+};
+
+class Rect {
+public:
+    Rect() {}
+    Rect(int x, int y, int width, int height) : X(x), Y(y), Width(width), Height(height) {}
+
+    bool Is_Valid() const { return Width > 0 && Height > 0; }
+
+    // Overlap with another rectangle (the free Intersect below).
+    Rect Intersect(Rect const &rect, int *x = 0, int *y = 0) const;
+
+    // The point lies inside the rectangle (right and bottom edges excluded).
+    bool Is_Point_Within(Point2D const &point) const
+    {
+        return point.X >= X && point.X < X + Width && point.Y >= Y && point.Y < Y + Height;
+    }
+
+    int X;          // +0x00
+    int Y;          // +0x04
+    int Width;      // +0x08
+    int Height;     // +0x0C
+};
+
+// Overlap of two rectangles; x/y (optional) receive the offset adjustments.
+// Hypothesis from the callers (0x0041FDF0): rect1 in EDX, rect2 and the two
+// optional pointers on the stack, the result through the hidden pointer.
+Rect __fastcall Intersect(Rect const &rect1, Rect const &rect2, int *x = 0, int *y = 0);
+
+inline Rect Rect::Intersect(Rect const &rect, int *x, int *y) const
+{
+    return ::Intersect(*this, rect, x, y);
+}
+
+// Clips a line to a rectangle; false when nothing of it is inside
+// (0x00775620, hypothesis from the surface line drawers).
+bool __fastcall Clip_Line(Point2D &start, Point2D &end, Rect const &rect);
+
+#endif

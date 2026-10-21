@@ -46,8 +46,29 @@ starting points for the next class, not guarantees.
   When the kept copy calls the destructor instead of inlining it, it came from
   another file; `#pragma auto_inline(off)` around the destructor reproduces
   it in the class's own unit (Straw, Pipe).
+- A function defined later in the unit is expanded into an earlier caller
+  only when it is declared `inline`; an ordinary later definition is called
+  (XSurface's 7-argument `Copy_From` into 0x774F00).
+- Inline header members are emitted at the end of the unit; non-virtual
+  accessors the original emits mid-unit were defined in the .cpp.
+- Switch statements place their jump table and byte index table directly
+  after the code; accept such a function with a plan `body_bytes` covering
+  code and tables.
 - Some out-of-line functions are never called (inlined everywhere): they have
   no entry references and are accepted with alignment-bounded entry evidence.
+
+## Classes and virtual tables
+
+- Overloaded virtual functions share the vtable position of the first
+  overload, in reverse declaration order: declare each overload set
+  last-slot-first (Surface).
+- A class with an implicit destructor does not store its own vptr in the
+  scalar deleting destructor; a user-declared empty `~Class() {}` does
+  (BSurface).
+- Westwood nests per-class control enums (`LCWPipe::CompControl`); the nesting
+  is visible in constructor manglings.
+- `memset` is an intrinsic (`rep stosd`) only when declared and listed in
+  `#pragma intrinsic` (`shared/crt_string.hpp`, `shared/crt_memory.hpp`).
 
 ## Libraries and imports
 

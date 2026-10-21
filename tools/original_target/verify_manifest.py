@@ -155,8 +155,10 @@ class Audit:
         there. Anything else still refuses.
         """
         flags = section['flags']
-        if flags & 0x1000 and flags & 0x80 and not flags & 0x60:
+        if flags & 0x80 and not flags & 0x60:
             return self.zero_fill_duplicate(coff, index, section, candidates)
+        if section['name'].startswith('.CRT$XC'):
+            return self.initializer_entry(coff, section, candidates)
         if not flags & 0x1000 or not flags & 0x60:
             return False
         if flags & 0x80000000 and flags & 0x20:
@@ -175,8 +177,19 @@ class Audit:
             return False
         data = bytearray(section['data'])
         for offset, symbol_index, kind in section['relocs']:
-            name = coff.symbols[symbol_index]['name']
+            target = coff.symbols[symbol_index]; name = target['name']
             matches = [v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))]
+            if not matches and names[0].startswith('??_7') and kind == 6 and target['section'] == 0 \
+                    and offset + 4 <= len(data) and not struct.unpack_from('<I', data, offset)[0]:
+                # A vtable slot naming a virtual function not recovered yet:
+                # the emitted vtable is never transferred, so the slot keeps
+                # the original entry, which must be a code address.
+                slot = struct.unpack_from('<I', self.original(address + offset, 4))[0]
+                code = self.pe.get_section_by_rva((slot - self.base) & 0xffffffff)
+                if code is None or not code.Characteristics & 0x20:
+                    return False
+                struct.pack_into('<I', data, offset, slot)
+                continue
             if kind not in (6, 20) or len(matches) != 1 or offset + 4 > len(data):
                 return False
             addend = struct.unpack_from('<I', data, offset)[0]
@@ -185,31 +198,58 @@ class Audit:
         return bytes(data) == self.original(address, len(data))
 
     def zero_fill_duplicate(self, coff, index, section, candidates):
-        """An uninitialized COMDAT (VC6 puts the empty literal "" in .bss).
+        """Uninitialized data: the empty literal "" (a .bss COMDAT) or globals.
 
-        Accepted only when its single defining symbol is bound to an original
-        address whose whole extent lies in the zero-filled part (beyond the
-        raw data) of a writable original data section, and the section
-        carries no relocations.
+        Accepted only when the section carries no relocations and every symbol
+        it defines is bound to an original address whose extent (to the next
+        symbol or the section end) lies in the zero-filled part (beyond the
+        raw data) of a writable original data section.
         """
         if section['relocs']:
             return False
-        names = [s['name'] for s in coff.symbols.values()
-                 if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
-        if len(names) != 1:
+        defined = sorted((s['value'], s['name']) for s in coff.symbols.values()
+                         if s['section'] == index and s['storage'] == 2)
+        if not defined or defined[0][0] != 0:
             return False
         references = {}
         for candidate in candidates.values():
             references.update(candidate.get('references', {}))
-        address = references.get(names[0])
-        if address is None or address < self.base:
+        for position, (value, name) in enumerate(defined):
+            size = (defined[position + 1][0] if position + 1 < len(defined) else section['size']) - value
+            address = references.get(name)
+            if address is None or address < self.base or size <= 0:
+                return False
+            original = self.pe.get_section_by_rva(address - self.base)
+            if original is None or not original.Characteristics & 0x80000000 or original.Characteristics & 0x20:
+                return False
+            start = address - self.base
+            if not (original.VirtualAddress + original.SizeOfRawData <= start and
+                    start + size <= original.VirtualAddress + original.Misc_VirtualSize):
+                return False
+        return True
+
+    def initializer_entry(self, coff, section, candidates):
+        """A `.CRT$XC*` entry registering a dynamic initializer of the unit.
+
+        Accepted when each 4-byte entry is a relocation to an initializer this
+        population compiles and the original's initialized data holds that
+        initializer's address exactly once (its registration slot).
+        """
+        if not section['size'] or section['size'] % 4 or len(section['relocs']) != section['size'] // 4:
             return False
-        original = self.pe.get_section_by_rva(address - self.base)
-        if original is None or not original.Characteristics & 0x80000000 or original.Characteristics & 0x20:
-            return False
-        start = address - self.base
-        return original.VirtualAddress + original.SizeOfRawData <= start and \
-            start + section['size'] <= original.VirtualAddress + original.Misc_VirtualSize
+        for offset, symbol_index, kind in section['relocs']:
+            name = coff.symbols[symbol_index]['name']
+            entries = [c['entry'] for c in candidates.values() if name.startswith(c['symbol_prefix'])]
+            if kind != 6 or len(entries) != 1:
+                return False
+            needle = struct.pack('<I', entries[0]); found = 0
+            for original in self.pe.sections:
+                if original.Characteristics & 0x20:
+                    continue
+                found += original.get_data().count(needle)
+            if found != 1:
+                return False
+        return True
 
     def kept_elsewhere(self, coff, index, section, candidates):
         """Compiler-generated special functions whose kept copy is elsewhere.
@@ -390,8 +430,8 @@ class Audit:
                     operand_values += [o.mem.disp & 0xffffffff for o in sites[0].operands if o.type == capstone.x86_const.X86_OP_MEM]
                     require(value in operand_values and self.pe.get_section_by_rva(target - self.base) is not None, 'Original DIR32 operand/section binding differs')
                 struct.pack_into('<I', actual, offset, value)
-                bindings.append(dict(offset=offset, kind=kind, symbol=target_symbol['name'], target=target, addend=addend, resolved=value))
-            require(bindings == row.get('relocations', []), 'Relocation receipt differs')
+                bindings.append(dict(offset=offset, kind=kind, symbol='$local' if local is not None else target_symbol['name'], target=target, addend=addend, resolved=value))
+            require(bindings == row.get('relocations', []), 'Relocation receipt differs at %08x: %s' % (va, [(a, b) for a, b in zip(bindings, row.get('relocations', [])) if a != b][:2] or (len(bindings), len(row.get('relocations', [])))))
             require(bytes(actual) == expected and self.sha(actual) == row['full_extent_sha256'], 'Complete compiler extent differs')
             cursor = va + len(actual)
             result.append(dict(entry=va, body_bytes=body_size, padding_bytes=len(padding), full_extent_bytes=len(actual), boundary_confidence='Frozen independent analysis hypothesis; byte equality verified'))
