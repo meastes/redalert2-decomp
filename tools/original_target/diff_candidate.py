@@ -65,6 +65,18 @@ def known_references(catalog):
             if item.get('convention') == '__stdcall' and item.get('parameters') is not None:
                 references.setdefault('__imp__%s@%d' % (item['name'], 4 * item['parameters']), int(item['iat'], 16))
             references.setdefault('__imp__' + item['name'], int(item['iat'], 16))
+    # Recorded names come before the RTTI guesses below, so a symbols.json
+    # entry corrects a class whose slot 0 is not its deleting destructor.
+    symbols = root / 'symbols.json'
+    if symbols.exists():
+        for item in json.loads(symbols.read_text())['symbols']:
+            if item.get('mangled_prefix'):
+                references.setdefault(item['mangled_prefix'], int(item['address'], 16))
+                if item['mangled_prefix'].startswith('??_G'):
+                    # VC6 vtables name the vector deleting destructor (??_E),
+                    # which it aliases to the scalar one when no array delete
+                    # is needed.
+                    references.setdefault('??_E' + item['mangled_prefix'][4:], int(item['address'], 16))
     classes = root / 'rtti_classes.json'
     if classes.exists():
         for table in json.loads(classes.read_text())['vtables']:
@@ -79,16 +91,6 @@ def known_references(catalog):
                 if table['slots'] and not com:
                     references.setdefault('??_E%s@@' % mangled, int(table['slots'][0], 16))
                     references.setdefault('??_G%s@@' % mangled, int(table['slots'][0], 16))
-    symbols = root / 'symbols.json'
-    if symbols.exists():
-        for item in json.loads(symbols.read_text())['symbols']:
-            if item.get('mangled_prefix'):
-                references.setdefault(item['mangled_prefix'], int(item['address'], 16))
-                if item['mangled_prefix'].startswith('??_G'):
-                    # VC6 vtables name the vector deleting destructor (??_E),
-                    # which it aliases to the scalar one when no array delete
-                    # is needed.
-                    references.setdefault('??_E' + item['mangled_prefix'][4:], int(item['address'], 16))
     return references
 
 
