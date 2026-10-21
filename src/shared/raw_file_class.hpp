@@ -77,6 +77,13 @@ public:
     virtual void Error(int error, int can_retry = 0, char const *filename = 0);
 
     int Rights;                 // +0x04 rights the file was last opened with
+
+protected:
+    // Positions the Win32 file pointer without applying the bias window.
+    // Inlined into Seek and Write in the original; no separate copy exists.
+    inline long Raw_Seek(long position, int origin = FILE_SEEK_CURRENT);
+
+public:
 protected:
     long BiasStart;             // +0x08 window start within the disk file
     long BiasLength;            // +0x0C window length, -1 when unbiased
@@ -87,6 +94,36 @@ private:
     unsigned short Time;        // +0x1A DOS time
     bool Allocated;             // +0x1C Filename was duplicated and must be freed
 };
+
+long RawFileClass::Raw_Seek(long position, int origin)
+{
+    if (!Is_Open()) {
+        Error(FILE_ERROR_NOT_OPEN, false, Filename);
+        return 0;
+    }
+    switch (origin) {
+    case FILE_SEEK_START:
+        origin = FILE_BEGIN;
+        break;
+    case FILE_SEEK_CURRENT:
+        origin = FILE_CURRENT;
+        break;
+    case FILE_SEEK_END:
+        origin = FILE_END;
+        break;
+    }
+    position = SetFilePointer(Handle, position, 0, origin);
+    if (position == -1) {
+        Error(GetLastError(), false, Filename);
+        return 0;
+    }
+    return position;
+}
+
+// Set by callers that prefer a short read to an error report: when ReadFile
+// fails while it is set, Read stops instead of calling Error(). Read clears it
+// on every return. Original global at 0x00AB663C; its setters are unrecovered.
+extern "C" bool RawFileReadStopOnError;
 
 // C runtime functions RawFileClass uses (the game's statically linked CRT).
 extern "C" char *__cdecl _strdup(char const *text);

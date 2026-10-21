@@ -30,7 +30,8 @@ import diff_candidate as diff
 
 NAMES = re.compile(r'\b(_?PTR_(?:[A-Za-z]+_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8}|FUN_[0-9a-f]{8}|'
                    r'[su]_\w*_[0-9a-f]{8})\b')
-CONFIGS = ['original-target.local.json', 'original-target.wine.json', 'original-target.crossover.json']
+CONFIGS = ['original-target.local.json', 'original-target.wine.json', 'original-target.crossover.json',
+           'original-target.interactive.json']
 
 
 def clean_object(obj, entry):
