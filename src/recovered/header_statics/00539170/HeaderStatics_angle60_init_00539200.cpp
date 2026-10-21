@@ -1,2 +1,1 @@
-// Dynamic initializer (0x00539200, _$E) of angle60 from the header(s) included
-// by HeaderStatics_diagonal_init_00539170.cpp; no source of its own.
+// Dynamic initializer (0x00539200, _$E) emitted by HeaderStatics_diagonal_init_00539170.cpp; no source of its own.

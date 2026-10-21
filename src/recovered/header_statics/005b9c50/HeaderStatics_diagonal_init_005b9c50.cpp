@@ -1,7 +1,9 @@
 // Header-static dynamic initializers of the unit at 0x005B9C50:  the
-// shared/unknown_geometry.hpp constants (0x005B9C50-0x005B9E11); the other
+// shared/unknown_geometry.hpp constants and unknown_static_rect.hpp
+// (0x005B9C50-0x005B9E36); the other
 // drafts of this plan are emitted by these includes.
 #include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
 // @ref ?unknown_math_4ba5b0@@YANN@Z=004ba5b0
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
@@ -29,3 +31,4 @@
 // @ref _unknown_geometry_k=00a71ad0
 // @ref _unknown_geometry_l=00a71af0
 // @ref _unknown_geometry_sixty=007a7320
+// @ref _unknown_static_rect=00a71ac0

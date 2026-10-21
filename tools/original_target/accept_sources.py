@@ -302,6 +302,18 @@ def main():
         raise SystemExit('output exists: %s' % output)
     inventory = Inventory()
     replacing = {int(i['entry'], 16) for i in plan['sources'] if int(i['entry'], 16) in existing}
+    # A hand-written unit compiles as one translation unit: replacing only
+    # part of it would leave the rest compiling without the definitions (and
+    # initializers) it was matched with.
+    from canonical import separate_unit_populations
+    separate = separate_unit_populations(catalog)
+    for population in {existing[e]['population'] for e in replacing} - set(separate):
+        members = [r for r in catalog['regions'] if r['population'] == population]
+        if any(r.get('source_quality_family') == 'hand-written' for r in members):
+            left = sorted(r['entry'] for r in members if r['entry'] not in replacing)
+            if left and not plan.get('allow_split'):
+                raise SystemExit('plan replaces part of hand-written %s; also include %s (or set allow_split)'
+                                 % (population, ', '.join('%08x' % e for e in left[:8])))
     # A plan is one translation unit (like an original .cpp): compile it as a
     # single population when one inventory pass covers every entry with the
     # accepted extents, so cross-method inlining matches the original.
@@ -373,7 +385,9 @@ def main():
                           gap_inventory_sha256=sha(gaps_path.read_bytes()), source_model='hand-written-' + plan['name'],
                           candidates=candidates, separate_units=bool(plan.get('separate_units')),
                           single_variant=not plan.get('separate_units'),
-                          **({'compiler_trial_options': plan['options']} if plan.get('options') else {}))
+                          # Class units are matched under /O2 /Ob2 /G5 /Gy; a plan
+                          # lists other option sets explicitly when it needs them.
+                          compiler_trial_options=plan.get('options') or [['/O2', '/Ob2', '/G5', '/Gy']])
         label = directory.name; manifest_path = output / (label + '.json')
         manifest_path.write_text(json.dumps(population, indent=1))
         try:
