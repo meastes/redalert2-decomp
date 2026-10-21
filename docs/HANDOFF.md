@@ -32,29 +32,30 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Next work, in order
 
-State: see STATUS.md. Readable class units so far: file classes, Straw/Pipe
-and the LCW/LZO/Blowfish/PK/Random streams, SHA/PKey/MPMath, INIClass,
-Wstring, MixFileClass, the Surface/XSurface/BSurface/DSurface hierarchy and
-blitters, Blit.cpp, WWMouseClass, movie playback, PixelFX, MSFont, MSAnim
-(partial), MSEngine, MSChoice (partial), message box, CD.CPP, cdctrl.cpp,
-WWKeyboardClass (partial), vector templates. Worker plans live in
-`build/class-work/*-plan-*.json`.
+State: see STATUS.md. Up to six workers (user, 2026-10-21), each with its own
+compiler prefix: `private/original-target.{sweep-b,wine,w3,w4,w5,permute}.json`;
+the owner uses `interactive`. Recovered class layers: Abstract, AbstractType,
+Object, ObjectType, Mission, Radio (Techno pending), GScreen, Map (partial),
+plus the utility units (file/stream/surface/mouse/keyboard/movie/MS* etc.),
+the header statics of ~360 units and the unit-defined global lists.
 
-1. **Workers in flight:** WWKeyboardClass completion (`wwkeyboard-plan-w2`),
-   MapStage loader + MSChoice vectors (`mschoice-plan-w2`), then MSAnim slots.
-   Integrate: copy headers from their `shared/` folders, run their plans with
-   `accept_sources.py`, build, commit.
-2. **Automated population** (resumable): `sweep_seeds.py` → `repair_seeds.py`
-   → `permute_seeds.py` → `promote_sweep.py`. Sweep 3 (all unrecovered, with
-   owner recovery) is done; yields are now small, so improve the generator
-   from `nearclass`-style analysis of the remaining near misses (register
-   allocation and loop rotation dominate) before another full sweep.
-3. **Class queue:** game subsystems by original source file
-   (`docs/ORIGINAL_SOURCE_FILES.md`), starting with small self-contained
-   files; remaining near misses are listed in each family's NOTES.md.
-4. **Debt:** two names for the object at 0x839C68 (`mouse.hpp` WWMouse,
-   `ms_engine.hpp`, `movie_globals.hpp`); ~5,400 address-named discovery
-   sources still in Ghidra-seed form.
+Integration flow (the bottleneck): workers deliver plans plus proposed header
+copies; when several deliveries touch the same shared headers, one worker
+merges them into a single set and writes re-verified `-x`/`-t` plan copies of
+every affected plan; the owner installs the set, accepts the plans in
+dependency order, runs one full build and commits. `accept_sources.py`
+refuses partial replacement of a hand-written unit and plans whose items share
+a draft; plans default to `/O2`.
+
+In flight: header merge round 2 (Techno, Anim/AnimType, Map/Display, CCINI
+unit) in `build/class-work/Merge2/`; TechnoType; Bullet; Particle; Radar/
+Power; rest of CCINI. Held: `HeaderStatics3` plans 005d5560 (ObjectTypeClass
+static Array) and 006ec3a0 (list element type conflicts with object.hpp).
+
+Debt: two names for the object at 0x8324E0 (object.hpp UnknownMap8324E0,
+gscreen.hpp UnknownScreen8324E0); inline `::Intersect` and
+`CCFileClass::Open` defined in drafts; ~5,400 address-named discovery sources
+remain in Ghidra-seed form.
 
 Audit capabilities added this phase (all in `verify_manifest.py`): verified
 COMDAT duplicates (vtables, literals, `??_G`), vtable slots naming
