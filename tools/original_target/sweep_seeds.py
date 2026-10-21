@@ -116,7 +116,12 @@ def main():
         for row in map(json.loads, results_path.open()):
             results[row['entry']] = row
     if args.entries:
-        todo = [(int(e, 16), inventory.body_length(int(e, 16))) for e in args.entries]
+        todo = []
+        for item in args.entries:
+            try:
+                todo.append((int(item, 16), inventory.body_length(int(item, 16))))
+            except ValueError:
+                pass    # noncontiguous or entry-not-first bounds stay out of automated sweeps
     else:
         todo = list(candidates(inventory, accepted, catalog['regions'], args.min_bytes, args.max_bytes))
     todo = [(e, n) for e, n in todo if '%08x' % e not in results][:args.limit]
