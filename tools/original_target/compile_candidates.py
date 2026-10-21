@@ -112,7 +112,8 @@ def compare_candidate(audit, coff, candidate, obj, options, variant):
             target = matches[0]; addend = struct.unpack_from('<I', actual, offset)[0]
             resolved = (target + addend - (candidate['entry'] + offset + 4 if kind == 20 else 0)) & 0xffffffff
             struct.pack_into('<I', actual, offset, resolved)
-            bindings.append(dict(offset=offset, kind=kind, symbol=target_symbol['name'],
+            # Compiler-local label names ($L5403) depend on the whole unit.
+            bindings.append(dict(offset=offset, kind=kind, symbol='$local' if local is not None else target_symbol['name'],
                                  target=target, addend=addend, resolved=resolved))
         expected = audit.original(candidate['entry'], candidate['region_bytes'])
         row.update(status='extent-exact' if bytes(actual) == expected else 'mismatch',

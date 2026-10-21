@@ -1,6 +1,6 @@
 # Handoff — original-target decompilation
 
-Accepted state: through A15 (`2fab41ad`), numbers in [STATUS.md](STATUS.md).
+Accepted state: numbers in [STATUS.md](STATUS.md) (generated per commit).
 Workflow: [process](ORIGINAL_TARGET_PROCESS.md). Tools/commands:
 [build](ORIGINAL_TARGET_BUILD.md). Older per-batch detail: [history/](history/).
 The sustained recovery goal is active and incomplete; its text is unchanged.
@@ -32,25 +32,33 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Next work, in order
 
-State (2026-10-20, late): 259,703 matched body bytes (6.89%). Readable class
-source complete for the file family: FileClass/RawFileClass (23 functions,
-RawFile.cpp), BufferIOFileClass (17), CDFileClass (6 core), CCFileClass (14),
-Buffer (8). Inventory pass 5 (repaired no-return splits) is primary.
+State (2026-10-21): see STATUS.md. Readable class units: file family
+(RawFile/BufferIO/CD/CC file classes, Buffer), Straw/Pipe and the
+LCW/LZO/Blowfish/PK/Random stream classes, INIClass (complete), Wstring,
+MixFileClass<CCFileClass>, Surface/XSurface/BSurface/DSurface (partial),
+vector templates. Workers deliver plans in `build/class-work/*-plan-*.json`.
 
-1. **Sweeps** (resumable, promote with `promote_sweep.py`, then
-   `organize_by_class.py`, build, commit):
-   `build/sweep-pass5b` (repaired bodies, sweep-b prefix) and `build/sweep2`
-   (all unrecovered). About 25% of repaired bodies match from seeds.
-2. **Workers** (background subagents, outputs in `build/class-work/`):
-   INIClass (`INIClass/plan.json`) and VectorClass/DynamicVectorClass templates
-   (`Vectors/plan.json`). Review their drafts, copy proposed headers into
-   `src/shared/`, run `accept_sources.py` on the plans, build, commit.
-3. **Class work queue**: CD/DiskSwap (needed for CCFileClass::Error at
-   0x469000), CDFileClass search-drive statics (0x46F8C0-0x46FE70,
-   0x470090-0x4702B0), MixFileClass (0x595AA0 area), Straw/Pipe family,
-   then larger subsystems by original source file
-   (`docs/ORIGINAL_SOURCE_FILES.md`: files are linked alphabetically).
-4. Near misses: `permute_seeds.py` on sweep rows scoring >= 75.
+1. **Automated population** (resumable): `sweep_seeds.py` seeds and scores;
+   `repair_seeds.py` fixes compile failures from CL diagnostics;
+   `permute_seeds.py` (signedness, global signedness, comparison order)
+   turns near misses exact; `promote_sweep.py` accepts exact rows (rows with
+   a `source` field use that adjusted source). Then `organize_by_class.py`,
+   build, commit. In flight: `build/permute-near` (near misses of sweep2,
+   pass5b), then permute the repaired near misses (`build/repair-*`).
+2. **Workers** (two background subagents): stream worker on LZO do_compress,
+   Random3Class, SHAEngine, PKey; surface worker on DSurface completion and
+   Display.CPP. Integrate: copy headers from their `shared/` folders, run
+   their plans with `accept_sources.py`, build, commit.
+3. **Class queue** after that: CD/DiskSwap (CCFileClass::Error 0x469000),
+   CDFileClass search-drive statics, then subsystems by original source file
+   (`docs/ORIGINAL_SOURCE_FILES.md`).
+
+Audit capabilities added this phase (all in `verify_manifest.py`): verified
+COMDAT duplicates (vtables, literals, `??_G`), vtable slots naming
+unrecovered virtuals (original slot must be a code address), zero-fill
+globals and the empty literal, `.CRT$XC` initializer registrations,
+switch tables after a body (`switch_data_bytes`), compiler-local labels,
+single-variant class units, replacements claiming the following padding gap.
 
 Workflow per class: header with `// +0xNN` members in `src/shared/`, drafts
 with `class_seed.py`, iterate with `diff_candidate.py` (concatenate the unit
