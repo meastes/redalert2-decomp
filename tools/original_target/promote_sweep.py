@@ -80,7 +80,7 @@ def main():
     parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
     parser.add_argument('--limit', type=int)
     args = parser.parse_args()
-    from compile_candidates import compile_population
+    from compile_candidates import compile_population, aligned_unreferenced_entry
     from verify_manifest import Audit, TARGET_SHA256
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
@@ -112,8 +112,10 @@ def main():
             # Ghidra-named entries (operator_new, CRT helpers) belong to the
             # library ledger, not automated game-source promotion.
             skipped[row['entry']] = 'named library/analysis symbol ' + bound['name']; continue
-        if not bound.get('entry_references'):
-            skipped[row['entry']] = 'no entry references in inventory'; continue
+        if not bound.get('entry_references') and not aligned_unreferenced_entry(audit, bound, None):
+            # Same rule as the strict audit: an unreferenced entry needs
+            # original-byte alignment evidence (virtual methods, inlined code).
+            skipped[row['entry']] = 'no entry references or alignment evidence'; continue
         # Prefer the refine_gaps.py copy: identical bounds, alignment-split gaps.
         aligned = directory.with_name(directory.name + '-aligned')
         by_pass.setdefault(aligned if aligned.exists() else directory, []).append(
