@@ -47,9 +47,10 @@ def run(command, directory, name, env=None, timeout=180):
     return receipt
 
 
-def wine_command(config, directory, lines, name, timeout=180):
+def wine_invocation(config, directory, lines, name, temporary_name='tmp'):
+    """Write a cmd script for lines; return the Wine command and environment."""
     script = directory/(name+'.cmd')
-    temporary = directory/'tmp'; temporary.mkdir(exist_ok=True)
+    temporary = directory/temporary_name; temporary.mkdir(exist_ok=True)
     text = ['@echo off', 'set CL=', 'set _CL_=', 'set LINK=', 'set INCLUDE=', 'set LIB=',
             'set "TMP='+win(temporary)+'"', 'set "TEMP='+win(temporary)+'"'] + lines + ['exit /b %errorlevel%']
     script.write_bytes(('\r\n'.join(text)+'\r\n').encode())
@@ -72,12 +73,45 @@ def wine_command(config, directory, lines, name, timeout=180):
                    TMPDIR=str(temporary), WINEDEBUG='-all', WINEDLLOVERRIDES='winemenubuilder.exe=d')
         command = [config['wine'], '--bottle', str(bottle), '--scope', 'private', '--no-gui', '--cx-app',
                    'C:\\windows\\system32\\cmd.exe', '/d', '/c', win(script)]
+    return command, env
+
+
+def wine_command(config, directory, lines, name, timeout=180):
+    command, env = wine_invocation(config, directory, lines, name)
     before = time.monotonic()
     with Path(config['lock']).open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         waited = time.monotonic()-before
         receipt = run(command, directory, name, env, timeout)
     receipt['lock_wait_seconds'] = waited
+    write_json(directory/(name+'-command.json'), receipt)
+    return receipt
+
+
+def wine_parallel(config, directory, units, name, timeout=1800):
+    """Run independent command units in concurrent Wine sessions.
+
+    Each unit is a list of script lines (one compile and its exit-code
+    capture); units are dealt to `parallel_sessions` scripts (config, default
+    4), each with its own temporary directory, all in one prefix under one
+    lock acquisition. Every unit still writes its own log and exit code.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    count = max(1, min(int(config.get('parallel_sessions', 4)), len(units)))
+    shards = [[] for _ in range(count)]
+    for index, unit in enumerate(units):
+        shards[index % count].extend(unit)
+    invocations = [wine_invocation(config, directory, shard + ['exit /b 0'], '%s-%d' % (name, i), 'tmp-%d' % i)
+                   for i, shard in enumerate(shards)]
+    before = time.monotonic()
+    with Path(config['lock']).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        waited = time.monotonic()-before
+        started = time.monotonic()
+        with ThreadPoolExecutor(count) as pool:
+            receipts = list(pool.map(lambda item: run(item[1][0], directory, '%s-%d' % (name, item[0]), item[1][1], timeout),
+                                     enumerate(invocations)))
+    receipt = dict(sessions=receipts, seconds=time.monotonic()-started, lock_wait_seconds=waited)
     write_json(directory/(name+'-command.json'), receipt)
     return receipt
 
@@ -102,11 +136,11 @@ def compile_sources(config, catalog, destination):
     separate = separate_unit_populations(catalog)
     for row in sorted(catalog['regions'], key=lambda r:r['source_order']):
         groups.setdefault(compile_group_key(row, separate), []).append(row)
-    # One CrossOver session runs every group: session startup (~5.5s) dominated
-    # the former one-session-per-group build. Each group keeps its own source,
+    # A few concurrent Wine sessions run every group (session startup used to
+    # dominate one-session-per-group builds). Each group keeps its own source,
     # object, compiler log and exit code; a failure in any group fails the build.
     compiler = win(Path(config['compiler_directory'])/'CL.EXE')
-    lines, planned = [], []
+    units, planned = [], []
     for index, (key, rows) in enumerate(groups.items()):
         population, options = key[0], key[1]
         directory = destination/('compile-%03d'%index); directory.mkdir()
@@ -114,10 +148,10 @@ def compile_sources(config, catalog, destination):
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
         obj = directory/'accepted.obj'
         args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
-        lines += ['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
-                  '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%']
+        units.append(['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
+                      '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%'])
         planned.append((population, options, rows, directory, source, obj))
-    session = wine_command(config, destination, lines + ['exit /b 0'], 'compile', timeout=1800)
+    session = wine_parallel(config, destination, units, 'compile', timeout=1800)
     outputs, receipts = [], []
     for index, (population, options, rows, directory, source, obj) in enumerate(planned):
         returncode = int((directory/'returncode.txt').read_text().strip())
@@ -126,8 +160,8 @@ def compile_sources(config, catalog, destination):
                              source_sha256=sha(source.read_bytes()), sources=[r['source'] for r in rows],
                              object_sha256=sha(obj.read_bytes())))
         outputs.append((rows,obj))
-    print('Compiled %d groups (%d tracked sources) in one session, %.1fs'%(
-        len(planned), sum(len(p[2]) for p in planned), session['seconds']), flush=True)
+    print('Compiled %d groups (%d tracked sources) in %d sessions, %.1fs'%(
+        len(planned), sum(len(p[2]) for p in planned), len(session['sessions']), session['seconds']), flush=True)
     write_json(destination/'compile-receipt.json', dict(session=session, groups=receipts))
     return outputs
 
