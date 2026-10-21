@@ -90,4 +90,4 @@ The prepared goal text lives in `docs/ORIGINAL_TARGET_GOAL.md`; do not create,
 start, resume or change a goal or automation unless the user asks. Honor
 pauses. Routine continuation does not authorize downloads, publication,
 messages, system/Xcode/DRM changes, license acceptance or global tool changes.
-Honor `DEVELOPER_DIR`; use the existing local toolchain and bottle.
+Honor `DEVELOPER_DIR`; use the existing local toolchain and Wine host (see the build doc).

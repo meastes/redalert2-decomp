@@ -31,7 +31,7 @@ Read [status](docs/STATUS.md), [handoff](docs/HANDOFF.md) and
 ```
 
 The fresh build consumes tracked root sources, using their recorded VC6 options
-in the existing local CrossOver bottle. It executes no ignored authored scripts
+under local Wine (plain Wine 11.18 by default, CrossOver supported). It executes no ignored authored scripts
 and reruns no candidate-search matrix. Private input paths are configurable;
 clang selection honors `DEVELOPER_DIR` through `xcrun`, or an explicit assembler.
 No download or installer is part of the build.

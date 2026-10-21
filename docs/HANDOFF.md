@@ -28,9 +28,9 @@ Trial evidence for the new loop (scratch only, nothing accepted):
 Build speed: `build.py` now compiles all 50 groups in one CrossOver session;
 a full fresh build takes ~45s instead of ~310s and still matches every target
 byte (`build/single-session-fresh/`). **Pending independent review** (build-logic
-change authored by the owner). A persistent wineserver does not work with
-CrossOver's launcher (it waits for the server to exit), so each
-`diff_candidate.py` run still pays ~5s of startup.
+change authored by the owner). Plain Wine 11.18 is now the default host
+(see build doc): full build 35s, `diff_candidate.py` ~2s per run, output
+identical to CrossOver. The launcher change is also pending review.
 
 ## Next work, in order
 

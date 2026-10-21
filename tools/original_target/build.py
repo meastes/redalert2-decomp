@@ -51,11 +51,22 @@ def wine_command(config, directory, lines, name, timeout=180):
     env = dict(os.environ)
     for key in ['CL','_CL_','LINK','INCLUDE','LIB','WINEPREFIX','CX_BOTTLE','CX_INITIALIZED']:
         env.pop(key, None)
-    bottle = Path(config['bottle'])
-    env.update(CX_BOTTLE_PATH=str(bottle.parent), CX_BOTTLE=str(bottle), CX_BOTTLE_MODE='ignore',
-               TMPDIR=str(temporary), WINEDEBUG='-all', WINEDLLOVERRIDES='winemenubuilder.exe=d')
-    command = [config['wine'], '--bottle', str(bottle), '--scope', 'private', '--no-gui', '--cx-app',
-               'C:\\windows\\system32\\cmd.exe', '/d', '/c', win(script)]
+    if config.get('wine_kind', 'crossover') == 'wine':
+        # Plain Wine with a project-local prefix. A persistent wineserver keeps
+        # each session start near 0.5s; `wineserver -p` exits at once when one
+        # is already running for this prefix.
+        env.update(WINEPREFIX=config['wine_prefix'], TMPDIR=str(temporary), WINEDEBUG='-all',
+                   WINEDLLOVERRIDES='winemenubuilder.exe=d;mscoree=d;mshtml=d')
+        if config.get('wineserver'):
+            subprocess.run([config['wineserver'], '-p'], env=env, stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        command = [config['wine'], 'cmd.exe', '/d', '/c', win(script)]
+    else:
+        bottle = Path(config['bottle'])
+        env.update(CX_BOTTLE_PATH=str(bottle.parent), CX_BOTTLE=str(bottle), CX_BOTTLE_MODE='ignore',
+                   TMPDIR=str(temporary), WINEDEBUG='-all', WINEDLLOVERRIDES='winemenubuilder.exe=d')
+        command = [config['wine'], '--bottle', str(bottle), '--scope', 'private', '--no-gui', '--cx-app',
+                   'C:\\windows\\system32\\cmd.exe', '/d', '/c', win(script)]
     before = time.monotonic()
     with Path(config['lock']).open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
