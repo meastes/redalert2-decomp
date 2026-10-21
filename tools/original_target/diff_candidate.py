@@ -63,11 +63,22 @@ def known_references(catalog):
             if item.get('convention') == '__stdcall' and item.get('parameters') is not None:
                 references.setdefault('__imp__%s@%d' % (item['name'], 4 * item['parameters']), int(item['iat'], 16))
             references.setdefault('__imp__' + item['name'], int(item['iat'], 16))
+    classes = root / 'rtti_classes.json'
+    if classes.exists():
+        for table in json.loads(classes.read_text())['vtables']:
+            name = table['class_name']
+            if name and not table['object_offset'] and re.fullmatch(r'\w+', name):
+                references.setdefault('??_7%s@@6B@' % name, int(table['vtable'], 16))
     symbols = root / 'symbols.json'
     if symbols.exists():
         for item in json.loads(symbols.read_text())['symbols']:
             if item.get('mangled_prefix'):
                 references.setdefault(item['mangled_prefix'], int(item['address'], 16))
+                if item['mangled_prefix'].startswith('??_G'):
+                    # VC6 vtables name the vector deleting destructor (??_E),
+                    # which it aliases to the scalar one when no array delete
+                    # is needed.
+                    references.setdefault('??_E' + item['mangled_prefix'][4:], int(item['address'], 16))
     return references
 
 

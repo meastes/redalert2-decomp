@@ -9,7 +9,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parents[2]
 INVENTORY = REPOSITORY / 'private/original-target-20261020/inventory'
 # Newest discovery pass first; earlier passes supply entries it dropped.
-PASSES = [INVENTORY / 'seeded-pass3', INVENTORY / 'seeded-pass2', INVENTORY]
+PASSES = [INVENTORY / 'seeded-pass5', INVENTORY / 'seeded-pass3', INVENTORY / 'seeded-pass2', INVENTORY]
 
 
 class Inventory:

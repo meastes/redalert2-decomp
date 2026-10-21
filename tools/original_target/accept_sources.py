@@ -157,7 +157,13 @@ def bind(text, known):
     The strict audit refuses any relocation left unbound or bound ambiguously."""
     refs = seed_references(text, 0, {})
     for name, address in known.items():
-        word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
+        if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z'):
+            refs[name] = address                # operator new/delete: unambiguous
+            continue
+        if name.startswith(('??_7', '??_E', '??_G')):
+            word = name[4:].split('@')[0]       # vtable/destructor of a class the source mentions
+        else:
+            word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
         if word and re.search(r'\b%s\b' % re.escape(word), text):
             refs[name] = address
     # One name per symbol: drop a mangled prefix when a longer known name it
@@ -235,7 +241,8 @@ def main():
             path = REPOSITORY / item['draft']; text = path.read_text()
             body = audit.original(entry, int(bound['ranges'][0]['end_inclusive'], 16) + 1 - entry)
             if entry in existing:
-                pad = audit.original(entry + len(body), existing[entry]['padding_bytes'])
+                count = existing[entry]['padding_bytes']
+                pad = audit.original(entry + len(body), count) if count else b''
                 provenance = gaps.get(entry + len(body)) if pad else None
                 pad_hex = pad.hex()
             else:

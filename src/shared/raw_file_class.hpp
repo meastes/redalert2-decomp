@@ -21,6 +21,9 @@ enum FileRights {
     FILE_RIGHTS_READ_WRITE = 3
 };
 
+// Pure virtual slots of FileClass point at the game's own _purecall
+// (0x004B8960), which simply returns 0.
+
 // Seek origins (SEEK_SET/SEEK_CUR/SEEK_END).
 enum FileSeekOrigin {
     FILE_SEEK_START = 0,
@@ -37,7 +40,7 @@ enum FileErrorCode {
 
 class FileClass {
 public:
-    virtual ~FileClass();                                          // slot 0
+    virtual ~FileClass() {}                                        // slot 0
     virtual char const *File_Name() const = 0;                     // slot 1
     virtual char const *Set_Name(char const *filename) = 0;        // slot 2
     virtual int Create() = 0;                                      // slot 3
@@ -58,8 +61,9 @@ public:
 
 class RawFileClass : public FileClass {
 public:
+    RawFileClass(char const *filename);
     virtual ~RawFileClass();
-    virtual char const *File_Name() const;
+    virtual char const *File_Name() const { return Filename; }
     virtual char const *Set_Name(char const *filename);
     virtual int Create();
     virtual int Delete();
