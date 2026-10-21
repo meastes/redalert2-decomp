@@ -9,6 +9,9 @@
 // @ref ??_C@_0EK@PBAE@DeviceIoControl?5failed?5to?5perfor@=007d2404
 // @ref ?Unlock_Media@CDControlClass@@QAE_NPAXD@Z=0046f750
 
+// Not expanded into its callers in the original (they call it); VC6 would
+// expand it here without the pragma.
+#pragma auto_inline(off)
 bool CDControlClass::Lock_Media(HANDLE vwin32, char drive)
 {
     DIOC_REGISTERS regs = {0};
@@ -30,3 +33,4 @@ bool CDControlClass::Lock_Media(HANDLE vwin32, char drive)
     result = result && !(regs.reg_Flags & CARRY_FLAG);
     return result;
 }
+#pragma auto_inline(on)
