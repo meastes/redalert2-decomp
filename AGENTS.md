@@ -69,8 +69,11 @@ Prefer real shared types over per-function owner classes and register-named
 locals. Existing transliterated sources (`unsigned int ecx = ...`) may be
 replaced whenever a class sweep touches them, provided the replacement still
 matches exactly. Formatting and renaming earn no matched-byte credit but are
-welcome. Canonical source in `src/recovered/` is authoritative; generators write
-to ignored candidate directories and never overwrite it silently.
+welcome. Canonical source in `src/recovered/` is authoritative. Accepted seed sources
+carry a `seed-generated` marker line: `regenerate_seeds.py` may rewrite marked
+files (the build proves they still match); delete the marker when editing a
+file by hand and it is never regenerated. Ghidra type names come from
+`src/shared/ghidra_types.hpp` until real types replace them.
 
 ## Ownership and workers
 

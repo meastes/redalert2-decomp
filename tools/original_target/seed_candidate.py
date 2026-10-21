@@ -18,38 +18,9 @@ import sys
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-PRELUDE = r'''// ---- Ghidra type names (seed scaffolding; replace with real types) ----
-typedef unsigned char undefined, undefined1, byte, uchar;
-typedef signed char sbyte;
-typedef unsigned short undefined2, ushort, word, wchar16;
-typedef unsigned int undefined3, undefined4, uint, uint3, dword, ulong;
-typedef int int3;
-typedef unsigned __int64 undefined8, ulonglong, qword;
-typedef __int64 longlong;
-typedef long double float10;
-typedef int code(...);
-typedef unsigned int UINT, DWORD, WPARAM, LPARAM, LRESULT;
-typedef int BOOL;
-typedef unsigned short WORD;
-typedef unsigned char BYTE;
-typedef void *HWND, *HANDLE, *HINSTANCE, *HMODULE, *LPVOID, *HDC, *HKEY;
-typedef char *LPSTR;
-typedef const char *LPCSTR;
-#define CONCAT11(a, b) ((ushort)(((uint)(uchar)(a) << 8) | (uchar)(b)))
-#define CONCAT22(a, b) (((uint)(ushort)(a) << 16) | (ushort)(b))
-#define CONCAT31(a, b) (((uint)(a) << 8) | (uchar)(b))
-#define CONCAT13(a, b) (((uint)(uchar)(a) << 24) | ((uint)(b) & 0xffffff))
-#define CONCAT44(a, b) (((ulonglong)(uint)(a) << 32) | (uint)(b))
-#define SUB41(x, n) ((uchar)((uint)(x) >> (8 * (n))))
-#define SUB42(x, n) ((ushort)((uint)(x) >> (8 * (n))))
-#define SUB84(x, n) ((uint)((ulonglong)(x) >> (8 * (n))))
-#define CARRY4(a, b) ((uint)(a) + (uint)(b) < (uint)(a))
-#define ZEXT14(x) ((uint)(uchar)(x))
-#define ZEXT24(x) ((uint)(ushort)(x))
-#define SEXT14(x) ((int)(signed char)(x))
-#define SEXT24(x) ((int)(short)(x))
-// ----------------------------------------------------------------------
-'''
+INCLUDE = '#include "shared/ghidra_types.hpp"'
+MARKER = ('// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;\n'
+          '// delete this line when editing it by hand.')
 HEADER = re.compile(r'^\s*(?P<ret>[\w\s\*]+?)\s*(?P<conv>__thiscall|__fastcall|__stdcall|__cdecl)?\s*'
                     r'(?P<name>FUN_[0-9a-f]{8}|\w+)\s*\((?P<params>[^)]*)\)\s*$', re.M)
 CALLEE = re.compile(r'\b(FUN_[0-9a-f]{8})\b')
@@ -59,6 +30,15 @@ LOCAL = re.compile(r'^\s+([\w ]+?\s*\**)\s*(\w+)(\s*\[\w+\])?;\s*$', re.M)
 ASSIGN = re.compile(r'^(\s*)(\w+) = (.+);\s*$', re.M)
 PARTIAL = re.compile(r'\b(\w+)\._(\d+)_(\d+)_')
 PARTIAL_TYPES = {'1': 'uchar', '2': 'ushort', '4': 'uint'}
+
+
+def reindent(body):
+    """Ghidra indents two spaces per level; the project uses four."""
+    lines = []
+    for line in body.splitlines():
+        stripped = line.lstrip(' ')
+        lines.append(' ' * (2 * (len(line) - len(stripped))) + stripped if stripped else '')
+    return '\n'.join(lines)
 
 
 def split_params(text):
@@ -209,14 +189,14 @@ def seed(entry, inventory, accepted):
     if text is None:
         raise ValueError('No Ghidra export for %08x' % entry)
     ret, conv, name, params, (start, end) = parse_header(text)
-    body = text[end:].strip()
+    body = reindent(text[end:].strip())
     body = PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (PARTIAL_TYPES.get(m.group(3), 'uint'),
                                                                m.group(1), m.group(2)), body)
     declarations, notes = [], []
     for callee in sorted(set(CALLEE.findall(body)) - {name}):
         address = int(callee[4:], 16)
         if address in accepted:
-            notes.append('// %s has accepted canonical source: %s' % (callee, accepted[address]))
+            notes.append('//   %s -> %s' % (callee, accepted[address]))
         callee_text = inventory.decompiled(address)
         try:
             c_ret, c_conv, _, c_params, _ = parse_header(callee_text or '')
@@ -243,11 +223,28 @@ def seed(entry, inventory, accepted):
     # A private namespace per seed lets accepted seeds share one compiler
     # translation unit without clashing declarations or cross-seed inlining;
     # every mangled name still carries the FUN_ address.
-    return '\n'.join(['// Ghidra seed for 0x%08x. Scratch candidate only: not recovered source.' % entry,
-                      '// Iterate with tools/original_target/diff_candidate.py, then rename, type',
-                      '// and promote through the normal acceptance path.',
-                      'namespace seed_%08x {' % entry,
-                      PRELUDE, *notes, *declarations, '', definition.rstrip(), '', '}  // namespace', ''])
+    return '\n'.join(documentation(entry, inventory, text[start:end].strip(), notes) +
+                     [MARKER, INCLUDE, '', 'namespace seed_%08x {' % entry, ''] +
+                     (declarations + [''] if declarations else []) +
+                     [definition.rstrip(), '', '}  // namespace seed_%08x' % entry, ''])
+
+
+def documentation(entry, inventory, prototype, callee_notes):
+    """Header comment: what is known about the function, without guessing."""
+    _, row = inventory.function(entry)
+    lines = ['// 0x%08x: function not yet identified' % entry, '//']
+    if row:
+        lines.append('// Body: %d bytes (frozen inventory bound).' % sum(r['length'] for r in row['ranges']))
+        refs = row.get('entry_references') or []
+        kinds = sorted({r['type'].lower().replace('_', ' ') for r in refs})
+        lines.append('// Referenced from %d site%s%s.' % (len(refs), '' if len(refs) == 1 else 's',
+                                                       ' (' + ', '.join(kinds) + ')' if kinds else ''))
+    lines.append('// Ghidra prototype: ' + ' '.join(prototype.split()))
+    if callee_notes:
+        lines += ['// Callees with accepted source:'] + callee_notes
+    lines += ['//', '// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);',
+              '// rename and retype as the purpose becomes known.', '//']
+    return lines
 
 
 def main():

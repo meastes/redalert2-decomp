@@ -75,7 +75,8 @@ class SeedTests(unittest.TestCase):
         self.assertIn('struct Callee_00402000 { undefined4 FUN_00402000(short *param_1); };', text)
         self.assertIn('((Callee_00402000*)(param_1 + 4))->FUN_00402000((short *)(&param_2))', text)
         self.assertIn('extern "C" undefined4 DAT_00830b50;', text)
-        self.assertIn('accepted canonical source: src/recovered/x.cpp', text)
+        self.assertIn('//   FUN_00402000 -> src/recovered/x.cpp', text)
+        self.assertIn('#include "shared/ghidra_types.hpp"', text)
 
     def test_arity_mismatch_becomes_an_overload_and_void_results_used_become_values(self):
         with tempfile.TemporaryDirectory() as temp:
