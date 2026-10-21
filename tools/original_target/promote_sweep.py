@@ -111,7 +111,9 @@ def main():
             skipped[row['entry']] = 'named library/analysis symbol ' + bound['name']; continue
         if not bound.get('entry_references'):
             skipped[row['entry']] = 'no entry references in inventory'; continue
-        by_pass.setdefault(directory, []).append((entry, bound))
+        # Prefer the refine_gaps.py copy: identical bounds, alignment-split gaps.
+        aligned = directory.with_name(directory.name + '-aligned')
+        by_pass.setdefault(aligned if aligned.exists() else directory, []).append((entry, bound))
     output.mkdir(parents=True)
     catalog_refs = diff.canonical_references(catalog)
     summary = dict(skipped=skipped, populations=[])
