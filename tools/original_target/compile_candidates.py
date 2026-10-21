@@ -34,21 +34,22 @@ def aligned_unreferenced_entry(audit, bound, gaps):
     """Entry evidence for a function nothing calls directly (inlined everywhere).
 
     Accepted only from original bytes: the entry is 16-byte aligned and is
-    preceded by alignment padding (an independent gap of 0x90/0xCC bytes) or
-    directly by the previous function's `ret`/`ret N`; the body decodes
-    completely and its last instruction is ret or jmp.
+    preceded by alignment padding (0x90/0xCC) or directly by the end of the
+    previous function (ret, ret N or jmp); the body decodes completely and its
+    last instruction is ret or jmp.
     """
     import capstone
     entry = int(bound['entry'], 16)
     if entry % 16:
         return False
-    before = [g for g in gaps.values() if int(g['start'], 16) + g['length'] == entry]
-    preceding = audit.original(entry - 3, 3)
-    after_return = preceding[2] == 0xC3 or preceding[0] == 0xC2
-    if before:
-        if set(audit.original(entry - before[0]['length'], before[0]['length'])) - {0x90, 0xCC}:
-            return False
-    elif not after_return:
+    # What precedes the entry, read from the original bytes: alignment
+    # padding (0x90/0xCC), or the end of the previous function (ret, ret N,
+    # jmp rel32 or jmp rel8).
+    preceding = audit.original(entry - 5, 5)
+    after_padding = preceding[4] in (0x90, 0xCC)
+    after_return = preceding[4] == 0xC3 or preceding[2] == 0xC2
+    after_jump = preceding[0] == 0xE9 or preceding[3] == 0xEB
+    if not (after_padding or after_return or after_jump):
         return False
     body = bytes.fromhex(bound['ranges'][0]['bytes_hex'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)

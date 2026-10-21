@@ -686,6 +686,692 @@
    "mangled_prefix": "??_GFilePipe@@",
    "kind": "method",
    "evidence": "file stream"
+  },
+  {
+   "address": "00510ce0",
+   "name": "??0?$IndexClass@HPAUINIEntry@INIClass@@@@QAE@XZ",
+   "mangled_prefix": "??0?$IndexClass@HPAUINIEntry@INIClass@@@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510bb0",
+   "name": "??0?$List@PAUINIEntry@INIClass@@@@QAE@XZ",
+   "mangled_prefix": "??0?$List@PAUINIEntry@INIClass@@@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510b20",
+   "name": "??0CRCEngine@@QAE@J@Z",
+   "mangled_prefix": "??0CRCEngine@@QAE@J@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00490e80",
+   "name": "??0GenericList@@QAE@XZ",
+   "mangled_prefix": "??0GenericList@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0040e160",
+   "name": "??0GenericNode@@QAE@XZ",
+   "mangled_prefix": "??0GenericNode@@QAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510b60",
+   "name": "??0INIEntry@INIClass@@QAE@PAD0PAUINIComment@1@0HHH@Z",
+   "mangled_prefix": "??0INIEntry@INIClass@@QAE@PAD0PAUINIComment@1@0HHH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0076d920",
+   "name": "??0Wstring@@QAE@PBD@Z",
+   "mangled_prefix": "??0Wstring@@QAE@PBD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00773790",
+   "name": "??1FilePipe@@UAE@XZ",
+   "mangled_prefix": "??1FilePipe@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00773900",
+   "name": "??1FileStraw@@UAE@XZ",
+   "mangled_prefix": "??1FileStraw@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050b8d0",
+   "name": "??1INIClass@@UAE@XZ",
+   "mangled_prefix": "??1INIClass@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "005107c0",
+   "name": "??1INIEntry@INIClass@@UAE@XZ",
+   "mangled_prefix": "??1INIEntry@INIClass@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510850",
+   "name": "??1INISection@INIClass@@UAE@XZ",
+   "mangled_prefix": "??1INISection@INIClass@@UAE@XZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0076dbc0",
+   "name": "??4Wstring@@QAEAAV0@PBD@Z",
+   "mangled_prefix": "??4Wstring@@QAEAAV0@PBD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510e70",
+   "name": "??A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z",
+   "mangled_prefix": "??A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511090",
+   "name": "??A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z",
+   "mangled_prefix": "??A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0076e730",
+   "name": "??BWstring@@QBEPBDXZ",
+   "mangled_prefix": "??BWstring@@QBEPBDXZ",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00493fc0",
+   "name": "??RCRCEngine@@QAEJPBXH@Z",
+   "mangled_prefix": "??RCRCEngine@@QAEJPBXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a3bac",
+   "name": "??_7?$List@PAUINIEntry@INIClass@@@@6B@",
+   "mangled_prefix": "??_7?$List@PAUINIEntry@INIClass@@@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079aaec",
+   "name": "??_7?$List@PAUINISection@INIClass@@@@6B@",
+   "mangled_prefix": "??_7?$List@PAUINISection@INIClass@@@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a6470",
+   "name": "??_7?$MixFileClass@VCCFileClass@@@@6B@",
+   "mangled_prefix": "??_7?$MixFileClass@VCCFileClass@@@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a3bb4",
+   "name": "??_7?$Node@PAUINISection@INIClass@@@@6B@",
+   "mangled_prefix": "??_7?$Node@PAUINISection@INIClass@@@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a3bbc",
+   "name": "??_7CacheStraw@@6B@",
+   "mangled_prefix": "??_7CacheStraw@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079d9bc",
+   "name": "??_7FilePipe@@6B@",
+   "mangled_prefix": "??_7FilePipe@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079d9ac",
+   "name": "??_7FileStraw@@6B@",
+   "mangled_prefix": "??_7FileStraw@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079aaf4",
+   "name": "??_7GenericList@@6B@",
+   "mangled_prefix": "??_7GenericList@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079aafc",
+   "name": "??_7GenericNode@@6B@",
+   "mangled_prefix": "??_7GenericNode@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a2b34",
+   "name": "??_7INIClass@@6B@",
+   "mangled_prefix": "??_7INIClass@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a3b9c",
+   "name": "??_7INIEntry@INIClass@@6B@",
+   "mangled_prefix": "??_7INIEntry@INIClass@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007a3ba4",
+   "name": "??_7INISection@INIClass@@6B@",
+   "mangled_prefix": "??_7INISection@INIClass@@6B@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4a8",
+   "name": "??_C@_00A@?$AA@",
+   "mangled_prefix": "??_C@_00A@?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007d27e4",
+   "name": "??_C@_01FAJB@?$DL?$AA@",
+   "mangled_prefix": "??_C@_01FAJB@?$DL?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db444",
+   "name": "??_C@_01FIMD@?$FN?$AA@",
+   "mangled_prefix": "??_C@_01FIMD@?$FN?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db448",
+   "name": "??_C@_01KHLB@?$FL?$AA@",
+   "mangled_prefix": "??_C@_01KHLB@?$FL?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007cf3bc",
+   "name": "??_C@_01KPOD@?$DN?$AA@",
+   "mangled_prefix": "??_C@_01KPOD@?$DN?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4cc",
+   "name": "??_C@_02ELCB@no?$AA@",
+   "mangled_prefix": "??_C@_02ELCB@no?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4b8",
+   "name": "??_C@_02JBAA@?$CFf?$AA@",
+   "mangled_prefix": "??_C@_02JBAA@?$CFf?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4b4",
+   "name": "??_C@_02JDLK@?$CFx?$AA@",
+   "mangled_prefix": "??_C@_02JDLK@?$CFx?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4b0",
+   "name": "??_C@_02MBFK@?$CFX?$AA@",
+   "mangled_prefix": "??_C@_02MBFK@?$CFX?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007ce9bc",
+   "name": "??_C@_02MECO@?$CFd?$AA@",
+   "mangled_prefix": "??_C@_02MECO@?$CFd?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007d7cec",
+   "name": "??_C@_02PIMC@?$AN?6?$AA@",
+   "mangled_prefix": "??_C@_02PIMC@?$AN?6?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db494",
+   "name": "??_C@_03FLAL@?$CFxh?$AA@",
+   "mangled_prefix": "??_C@_03FLAL@?$CFxh?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db48c",
+   "name": "??_C@_03IOFJ@?$CFXh?$AA@",
+   "mangled_prefix": "??_C@_03IOFJ@?$CFXh?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db498",
+   "name": "??_C@_03JJDF@$?$CFx?$AA@",
+   "mangled_prefix": "??_C@_03JJDF@$?$CFx?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4d0",
+   "name": "??_C@_03LGKI@yes?$AA@",
+   "mangled_prefix": "??_C@_03LGKI@yes?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db490",
+   "name": "??_C@_03MLNF@$?$CFX?$AA@",
+   "mangled_prefix": "??_C@_03MLNF@$?$CFX?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007d1f10",
+   "name": "??_C@_05BBIB@?$CFd?0?$CFd?$AA@",
+   "mangled_prefix": "??_C@_05BBIB@?$CFd?0?$CFd?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db4d4",
+   "name": "??_C@_08LMGJ@?$CFf?0?$CFf?0?$CFf?$AA@",
+   "mangled_prefix": "??_C@_08LMGJ@?$CFf?0?$CFf?0?$CFf?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007cf360",
+   "name": "??_C@_08POMI@?$CFd?0?$CFd?0?$CFd?$AA@",
+   "mangled_prefix": "??_C@_08POMI@?$CFd?0?$CFd?0?$CFd?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007db49c",
+   "name": "??_C@_0M@IKDG@?$CFd?0?$CFd?0?$CFd?0?$CFd?$AA@",
+   "mangled_prefix": "??_C@_0M@IKDG@?$CFd?0?$CFd?0?$CFd?0?$CFd?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007d4ef8",
+   "name": "??_C@_0P@INAO@?$CF02d?3?$CF02d?3?$CF02d?$AA@",
+   "mangled_prefix": "??_C@_0P@INAO@?$CF02d?3?$CF02d?3?$CF02d?$AA@",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00595c60",
+   "name": "??_G?$MixFileClass@VCCFileClass@@@@UAEPAXI@Z",
+   "mangled_prefix": "??_G?$MixFileClass@VCCFileClass@@@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0040e1d0",
+   "name": "??_GGenericNode@@UAEPAXI@Z",
+   "mangled_prefix": "??_GGenericNode@@UAEPAXI@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510d00",
+   "name": "?Add_Index@?$IndexClass@HPAUINIEntry@INIClass@@@@QAE_NABHABQAUINIEntry@INIClass@@@Z",
+   "mangled_prefix": "?Add_Index@?$IndexClass@HPAUINIEntry@INIClass@@@@QAE_NABHABQAUINIEntry@INIClass@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511330",
+   "name": "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAUINIEntry@INIClass@@@@PAU12@HABU12@@Z",
+   "mangled_prefix": "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAUINIEntry@INIClass@@@@PAU12@HABU12@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "005113b0",
+   "name": "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAUINISection@INIClass@@@@PAU12@HABU12@@Z",
+   "mangled_prefix": "?Binary_Search@@YIPAUNodeElement@?$IndexClass@HPAUINISection@INIClass@@@@PAU12@HABU12@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00595810",
+   "name": "?Cache@?$MixFileClass@VCCFileClass@@@@QAE_NPBVBuffer@@@Z",
+   "mangled_prefix": "?Cache@?$MixFileClass@VCCFileClass@@@@QAE_NPBVBuffer@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050b9a0",
+   "name": "?Clear@INIClass@@QAE_NPBD0@Z",
+   "mangled_prefix": "?Clear@INIClass@@QAE_NPBD0@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050cb00",
+   "name": "?Entry_Count@INIClass@@QBEHPBD@Z",
+   "mangled_prefix": "?Entry_Count@INIClass@@QBEHPBD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050cca0",
+   "name": "?Find_Entry@INIClass@@QBEPAUINIEntry@1@PBD0@Z",
+   "mangled_prefix": "?Find_Entry@INIClass@@QBEPAUINIEntry@1@PBD0@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050c9b0",
+   "name": "?Find_Section@INIClass@@QBEPAUINISection@1@PBD@Z",
+   "mangled_prefix": "?Find_Section@INIClass@@QBEPAUINISection@1@PBD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00494760",
+   "name": "?Get@CacheStraw@@UAEHPAXH@Z",
+   "mangled_prefix": "?Get@CacheStraw@@UAEHPAXH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050ce00",
+   "name": "?Get_Entry@INIClass@@QBEPBDPBDH@Z",
+   "mangled_prefix": "?Get_Entry@INIClass@@QBEPBDPBDH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050d7f0",
+   "name": "?Get_Int@INIClass@@QBEHPBD0H@Z",
+   "mangled_prefix": "?Get_Int@INIClass@@QBEHPBD0H@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050e9a0",
+   "name": "?Get_String@INIClass@@QBEHPBD00PADH@Z",
+   "mangled_prefix": "?Get_String@INIClass@@QBEHPBD00PADH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "005111d0",
+   "name": "?Increase_Table_Size@?$IndexClass@HPAUINISection@INIClass@@@@QAE_NH@Z",
+   "mangled_prefix": "?Increase_Table_Size@?$IndexClass@HPAUINISection@INIClass@@@@QAE_NH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511130",
+   "name": "?Is_Archive_Same@?$IndexClass@HPAUINIEntry@INIClass@@@@ABE_NABH@Z",
+   "mangled_prefix": "?Is_Archive_Same@?$IndexClass@HPAUINIEntry@INIClass@@@@ABE_NABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511260",
+   "name": "?Is_Archive_Same@?$IndexClass@HPAUINISection@INIClass@@@@ABE_NABH@Z",
+   "mangled_prefix": "?Is_Archive_Same@?$IndexClass@HPAUINISection@INIClass@@@@ABE_NABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510dd0",
+   "name": "?Is_Present@?$IndexClass@HPAUINIEntry@INIClass@@@@QBE_NABH@Z",
+   "mangled_prefix": "?Is_Present@?$IndexClass@HPAUINIEntry@INIClass@@@@QBE_NABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510ff0",
+   "name": "?Is_Present@?$IndexClass@HPAUINISection@INIClass@@@@QBE_NABH@Z",
+   "mangled_prefix": "?Is_Present@?$IndexClass@HPAUINISection@INIClass@@@@QBE_NABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0040e180",
+   "name": "?Link@GenericNode@@QAEXPAV1@@Z",
+   "mangled_prefix": "?Link@GenericNode@@QAEXPAV1@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050bc30",
+   "name": "?Load@INIClass@@QAEHAAVStraw@@_N@Z",
+   "mangled_prefix": "?Load@INIClass@@QAEHAAVStraw@@_N@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "005106b0",
+   "name": "?Locate_Line_Comment@INIClass@@SIPADPADAAH11@Z",
+   "mangled_prefix": "?Locate_Line_Comment@INIClass@@SIPADPADAAH11@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00a70cc0",
+   "name": "?MixList@?$MixFileClass@VCCFileClass@@@@2V?$List@PAV?$MixFileClass@VCCFileClass@@@@@@A",
+   "mangled_prefix": "?MixList@?$MixFileClass@VCCFileClass@@@@2V?$List@PAV?$MixFileClass@VCCFileClass@@@@@@A",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00595aa0",
+   "name": "?Offset@?$MixFileClass@VCCFileClass@@@@SI_NPBDPAPAXPAPAV1@PAJ3@Z",
+   "mangled_prefix": "?Offset@?$MixFileClass@VCCFileClass@@@@SI_NPBDPAPAXPAPAV1@PAJ3@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050e5f0",
+   "name": "?Put_String@INIClass@@QAE_NPBD00@Z",
+   "mangled_prefix": "?Put_String@INIClass@@QAE_NPBD00@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00639670",
+   "name": "?Read_Line@@YIHAAVStraw@@PADHAA_N@Z",
+   "mangled_prefix": "?Read_Line@@YIHAAVStraw@@PADHAA_N@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00510f10",
+   "name": "?Remove_Index@?$IndexClass@HPAUINISection@INIClass@@@@QAE_NABH@Z",
+   "mangled_prefix": "?Remove_Index@?$IndexClass@HPAUINISection@INIClass@@@@QAE_NABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0050c620",
+   "name": "?Save@INIClass@@QBEHAAVPipe@@@Z",
+   "mangled_prefix": "?Save@INIClass@@QBEHAAVPipe@@@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511150",
+   "name": "?Search_For_Node@?$IndexClass@HPAUINIEntry@INIClass@@@@ABEPBUNodeElement@1@ABH@Z",
+   "mangled_prefix": "?Search_For_Node@?$IndexClass@HPAUINIEntry@INIClass@@@@ABEPBUNodeElement@1@ABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511280",
+   "name": "?Search_For_Node@?$IndexClass@HPAUINISection@INIClass@@@@ABEPBUNodeElement@1@ABH@Z",
+   "mangled_prefix": "?Search_For_Node@?$IndexClass@HPAUINISection@INIClass@@@@ABEPBUNodeElement@1@ABH@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511300",
+   "name": "?search_compfunc@?$IndexClass@HPAUINIEntry@INIClass@@@@CAHPBX0@Z",
+   "mangled_prefix": "?search_compfunc@?$IndexClass@HPAUINIEntry@INIClass@@@@CAHPBX0@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00511380",
+   "name": "?search_compfunc@?$IndexClass@HPAUINISection@INIClass@@@@CAHPBX0@Z",
+   "mangled_prefix": "?search_compfunc@?$IndexClass@HPAUINISection@INIClass@@@@CAHPBX0@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "006eef10",
+   "name": "?strtrim@@YIPADPAD@Z",
+   "mangled_prefix": "?strtrim@@YIPADPAD@Z",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00b2b630",
+   "name": "?x@?1???A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z@4PAU23@A",
+   "mangled_prefix": "?x@?1???A?$IndexClass@HPAUINIEntry@INIClass@@@@QBEABQAUINIEntry@INIClass@@ABH@Z@4PAU23@A",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00b2b62c",
+   "name": "?x@?1???A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z@4PAU23@A",
+   "mangled_prefix": "?x@?1???A?$IndexClass@HPAUINISection@INIClass@@@@QBEABQAUINISection@INIClass@@ABH@Z@4PAU23@A",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007831f0",
+   "name": "__makepath",
+   "mangled_prefix": "__makepath",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "0079c518",
+   "name": "__real@8@3ff8a3d70a3d70a3d800",
+   "mangled_prefix": "__real@8@3ff8a3d70a3d70a3d800",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00784873",
+   "name": "__splitpath",
+   "mangled_prefix": "__splitpath",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00781f20",
+   "name": "__stricmp",
+   "mangled_prefix": "__stricmp",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007961e4",
+   "name": "__strupr",
+   "mangled_prefix": "__strupr",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00782dfd",
+   "name": "_atoi",
+   "mangled_prefix": "_atoi",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00781d46",
+   "name": "_qsort",
+   "mangled_prefix": "_qsort",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007820f4",
+   "name": "_sprintf",
+   "mangled_prefix": "_sprintf",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00783730",
+   "name": "_sscanf",
+   "mangled_prefix": "_sscanf",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "00784130",
+   "name": "_strchr",
+   "mangled_prefix": "_strchr",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007823d0",
+   "name": "_strncpy",
+   "mangled_prefix": "_strncpy",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007841f4",
+   "name": "_tolower",
+   "mangled_prefix": "_tolower",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
+  },
+  {
+   "address": "007829d3",
+   "name": "_toupper",
+   "mangled_prefix": "_toupper",
+   "kind": "reference",
+   "evidence": "binding used by an exact INIClass/MixFileClass unit"
   }
  ]
 }

@@ -229,6 +229,11 @@ def bind(text, known):
                 refs[name] = address
         elif re.search(r'\b%s\b' % re.escape(word), text):
             refs[name] = address
+    # VC6 vtables name the vector deleting destructor (??_E), which aliases
+    # the scalar one (??_G) when no array delete is used.
+    for name, address in list(refs.items()):
+        if name.startswith('??_G'):
+            refs.setdefault('??_E' + name[4:], address)
     # One name per symbol: drop a mangled prefix when a longer known name it
     # prefixes binds the same address (the audit refuses ambiguous matches).
     for name in [n for n in refs if n.startswith('?')]:
@@ -246,6 +251,11 @@ def main():
     from compile_candidates import compile_population
     from verify_manifest import Audit, TARGET_SHA256
     plan = json.loads(args.plan.read_text())
+    # A plan is one unit: in-source @ref bindings of any draft apply to all.
+    plan.setdefault('references', {})
+    for item in plan['sources']:
+        for name, value in diff.SOURCE_REF.findall((REPOSITORY / item['draft']).read_text()):
+            plan['references'].setdefault(name, value)
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     catalog_path = REPOSITORY / 'manifests/original_target.json'
@@ -336,6 +346,8 @@ def main():
         missed = sorted({r['method'] for r in report['results'] if 'method' in r} -
                         {'%08x' % a['entry'] for a in accepted['accepted']})
         results.append(dict(pass_=label, candidates=len(candidates), accepted=len(accepted['accepted']), missed=missed))
+        if missed and plan.get('all_or_nothing'):
+            continue        # members of this unit depend on each other; install nothing
         if accepted['accepted']:
             installs.append((directory, gaps_path, population, manifest_path, receipt, accepted, entries))
     order_base = max(r['source_order'] for r in catalog['regions']) + 1
