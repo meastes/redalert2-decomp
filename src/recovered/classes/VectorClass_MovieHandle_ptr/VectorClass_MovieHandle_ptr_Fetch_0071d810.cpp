@@ -1,8 +1,3 @@
-// VectorClass<MovieHandle *>::Fetch (0x0071D810; VectorClass<MovieHandle *> vtable 0x007aea84 slot 6).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_VECTOR_FETCH
-#include "shared/vector_class.hpp"
-
-class MovieHandle;
-
-template class VectorClass<MovieHandle *>;
+// VectorClass_MovieHandle_ptr_Fetch_0071d810: instantiated in the VQA unit from shared/vector_class.hpp (the movie
+// handle list 0x00AF8FD8); no source of its own.
+#include "shared/movie.hpp"

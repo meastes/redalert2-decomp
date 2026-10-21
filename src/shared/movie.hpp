@@ -13,34 +13,23 @@
 #include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
 #include "shared/bink.hpp"
+#include "shared/cc_file_class.hpp"
 
-// The VQA player object (0x0071Cxxx; class name unknown).
-class VQAClass {
-public:
-    ~VQAClass();                                           // 0x0071C8A0
-    void Unknown_0071CBE0(int unknown1, int unknown2);     // 0x0071CBE0
-    void Unknown_0071CC10(int unknown1, int unknown2, int unknown3);  // 0x0071CC10
-    int Unknown_0071CC60(int unknown);                     // 0x0071CC60
-    int Unknown_0071CCD0(int unknown1, int unknown2);      // 0x0071CCD0 (1 ends the loop)
-    bool Unknown_0071CFC0(bool *unknown);                  // 0x0071CFC0
-    void Unknown_0071D1A0();                               // 0x0071D1A0 (pause)
-    void Unknown_0071D1E0();                               // 0x0071D1E0 (resume)
-    void Unknown_0071D1F0();                               // 0x0071D1F0 (stop)
-    void Unknown_0071D210();                               // 0x0071D210
-    int Unknown_0071D300();                                // 0x0071D300 (width)
-    int Unknown_0071D310();                                // 0x0071D310 (height)
-
-    unsigned char unknown_000[0x548];
-    bool unknown_548;                                      // +0x548
-};
-
-bool __fastcall VQA_Unknown_0071DBA0(int unknown);         // 0x0071DBA0
+// The VQA option bits (a bit vector at 0x00AF9020; 18 options, option 6 set
+// by default). Index meanings are unknown.
+extern unsigned char unknown_vqa_options_af9020[3];
+void __fastcall VQA_Unknown_0071DB20();                    // 0x0071DB20 defaults
+void __fastcall VQA_Unknown_0071DB60(int option);          // 0x0071DB60 set
+void __fastcall VQA_Unknown_0071DB80(int option);          // 0x0071DB80 clear
+bool __fastcall VQA_Unknown_0071DBA0(int option);          // 0x0071DBA0 test
+int __fastcall VQA_Unknown_0071DBC0(int option);           // 0x0071DBC0 toggle; 1 when now set
 
 // Owned by the VQA movie at +0x48 (class unknown).
 class VQAMovieCompanion {
 public:
     ~VQAMovieCompanion();                                  // 0x0069B2A0
     void Unknown_0069B4F0(int unknown);                    // 0x0069B4F0
+    void Unknown_0069B4E0();                               // 0x0069B4E0
     bool Unknown_0069B420(int time);                       // 0x0069B420 (Bink frame * interval)
 
     int unknown_00;          // +0x00 nonzero: active
@@ -48,6 +37,113 @@ public:
     Surface *unknown_10;     // +0x10 picture drawn over the movie
     Rect unknown_14;         // +0x14 its source area
     Rect unknown_24;         // +0x24 area cleared before a frame
+};
+
+// The VQA player library (0x0077xxxx, __fastcall; names from the call
+// sites, all hypotheses). Results are VQA error codes (-1 none).
+struct VQAHandle {
+    unsigned short unknown_00;  // +0x00
+    unsigned short Width;       // +0x02
+    unsigned short Height;      // +0x04
+    unsigned short unknown_06[3];
+    unsigned short unknown_0C;  // +0x0C
+    unsigned short unknown_0E;
+    int Frames;                 // +0x10
+    unsigned char unknown_14[0x98];
+    class VQAClass *Player;     // +0xAC the owner (callbacks)
+};
+struct VQAConfig;
+int __fastcall VQA_Unknown_0077B7A0(char const *filename, VQAConfig *config, VQAHandle **handle);   // open
+int __fastcall VQA_Unknown_0077C640(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
+int __fastcall VQA_Unknown_0077C6C0(VQAHandle *handle, int unknown2, int unknown3, int unknown4, int unknown5);
+int __fastcall VQA_Unknown_0077C2E0(VQAHandle *handle, int frame, int unknown3);                // seek
+int __fastcall VQA_Unknown_0077BF10(VQAHandle *handle, int unknown2, int unknown3);             // pause (2)
+void __fastcall VQA_Unknown_0077BE70(VQAHandle *handle);                                         // stop
+void __fastcall VQA_Unknown_0077C7D0(VQAHandle *handle);
+int __fastcall VQA_Unknown_0077C480(VQAHandle *handle, int unknown2, int x, int y, int width, int height);
+void __fastcall VQA_Unknown_0070B7F0(int unknown1, unsigned unknown2);
+// Window message helpers (0x00522E90/0x00522ED0, the game's GetMessage /
+// PeekMessage wrappers; __fastcall) and the message counter 0x00A52298.
+typedef struct tagMSG {
+    HWND hwnd;
+    UINT message;
+    WPARAM wParam;
+    LPARAM lParam;
+    DWORD time;
+    POINT pt;
+} MSG;
+WIN32_IMPORT BOOL WINAPI TranslateMessage(MSG const *message);
+WIN32_IMPORT LRESULT WINAPI DispatchMessageA(MSG const *message);
+BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT first, UINT last, UINT remove);
+BOOL __fastcall unknown_get_message_522e90(MSG *message, HWND window, UINT first, UINT last);
+extern int unknown_message_count_a52298;
+bool VQA_Unknown_0071C590();                                // 0x0071C590 one window message
+
+// Player callbacks given to the VQA library through the configuration.
+int __cdecl VQA_Unknown_0071D640(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
+int __fastcall VQA_Unknown_0071D660(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
+int __cdecl VQA_Unknown_0071D680(VQAHandle *handle, int request, int unknown3, int unknown4);
+
+// The VQA player object (VQA unit 0x0071C320-0x0071DC0F; class name
+// unknown, 0x54C bytes from the constructor's stores).
+class VQAClass {
+public:
+    ~VQAClass();                                           // 0x0071C8A0
+    void Unknown_0070B7D0();                               // 0x0070B7D0 (releases the player)
+    bool Unknown_0071CB30();                               // 0x0071CB30 opens the movie
+    int Unknown_0071CBA0();                                // 0x0071CBA0
+    int Unknown_0071CBC0(int value);                       // 0x0071CBC0 old value; -1 keeps it
+    bool Unknown_0071CBE0(int unknown1, int unknown2);     // 0x0071CBE0
+    bool Unknown_0071CC10(int unknown1, int unknown2, int unknown3);  // 0x0071CC10
+    int Unknown_0071CC60(int frame);                       // 0x0071CC60 seek (no return value: VQMovieHandle passes EAX on)
+    bool Unknown_0071CC90();                               // 0x0071CC90
+    int Unknown_0071CCD0(int unknown1, int unknown2);      // 0x0071CCD0 (1 ends the loop)
+    bool Unknown_0071CFC0(bool *unknown);                  // 0x0071CFC0
+    void Unknown_0071D1A0();                               // 0x0071D1A0 (pause)
+    void Unknown_0071D1E0();                               // 0x0071D1E0 (resume)
+    void Unknown_0071D1F0();                               // 0x0071D1F0 (stop)
+    void Unknown_0071D210();                               // 0x0071D210
+    int Unknown_0071D230();                                // 0x0071D230
+    bool Unknown_0071D240(int unknown1, int x, int y, int width, int height);   // 0x0071D240
+    void Unknown_0071D2B0(int value);                      // 0x0071D2B0
+    void Unknown_0071D2C0(int unknown1, unsigned unknown2);   // 0x0071D2C0
+    int Unknown_0071D300();                                // 0x0071D300 (width)
+    int Unknown_0071D310();                                // 0x0071D310 (height)
+    void Unknown_0071D320();                               // 0x0071D320 callback +0x538
+    void Unknown_0071D330();                               // 0x0071D330 callback +0x53C
+    int Unknown_0071CA00(int unknown1, int unknown2, int unknown3);   // 0x0071CA00
+    int Unknown_0071D4B0(int unknown1, int unknown2, int unknown3);   // 0x0071D4B0
+
+    VQAMovieCompanion *Companion;          // +0x000
+    CCFileClass File;                      // +0x004
+    bool FileOpen;                         // +0x068
+    char Filename[0x107];                  // +0x069
+    unsigned char Config[0x64];            // +0x170 VQA configuration (not modelled)
+    int unknown_1d4;                       // +0x1D4 (configuration)
+    unsigned char unknown_1d8[0x20];       // +0x1D8 (configuration)
+    VQAHandle *Handle;                     // +0x1F8
+    unsigned char unknown_1fc[0x300];      // +0x1FC
+    int CurrentFrame;                      // +0x4FC
+    int FrameCount;                        // +0x500
+    int unknown_504;                       // +0x504
+    int unknown_508;                       // +0x508 (-1)
+    bool Opened;                           // +0x50C
+    int Width;                             // +0x510
+    int Height;                            // +0x514
+    int unknown_518;                       // +0x518
+    int unknown_51c;                       // +0x51C
+    bool unknown_520;                      // +0x520
+    int Flags;                             // +0x524
+    unsigned FileSize;                     // +0x528
+    unsigned Position;                     // +0x52C
+    int unknown_530;                       // +0x530
+    unsigned char *Buffer;                 // +0x534
+    void (*Callback538)();                 // +0x538
+    void (*Callback53C)();                 // +0x53C
+    int unknown_540;                       // +0x540
+    int unknown_544;                       // +0x544
+    bool unknown_548;                      // +0x548 paused
+    bool unknown_549;                      // +0x549
 };
 
 // The VQA movie wrapper (0x4C bytes).
