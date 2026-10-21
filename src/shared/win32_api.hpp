@@ -18,6 +18,11 @@ typedef long LONG;
 typedef const char *LPCSTR;
 typedef void *LPVOID;
 typedef const void *LPCVOID;
+typedef struct HWND__ *HWND;
+typedef DWORD (WINAPI *LPTHREAD_START_ROUTINE)(LPVOID parameter);
+
+struct POINT { LONG x; LONG y; };
+struct RECT { LONG left; LONG top; LONG right; LONG bottom; };
 
 struct FILETIME { DWORD dwLowDateTime; DWORD dwHighDateTime; };
 struct BY_HANDLE_FILE_INFORMATION {
@@ -61,5 +66,25 @@ WIN32_IMPORT BOOL WINAPI FileTimeToDosDateTime(const FILETIME *time, WORD *dosDa
 WIN32_IMPORT BOOL WINAPI DosDateTimeToFileTime(WORD dosDate, WORD dosTime, FILETIME *time);
 WIN32_IMPORT BOOL WINAPI SetFileTime(HANDLE file, const FILETIME *created, const FILETIME *accessed,
                                      const FILETIME *written);
+
+// Threads and synchronization (KERNEL32).
+#define WAIT_TIMEOUT 0x102
+#define THREAD_PRIORITY_TIME_CRITICAL 15
+#define FORMAT_MESSAGE_FROM_SYSTEM 0x1000
+WIN32_IMPORT HANDLE WINAPI CreateMutexA(void *security, BOOL initialowner, LPCSTR name);
+WIN32_IMPORT BOOL WINAPI ReleaseMutex(HANDLE mutex);
+WIN32_IMPORT DWORD WINAPI WaitForSingleObject(HANDLE handle, DWORD milliseconds);
+WIN32_IMPORT void WINAPI Sleep(DWORD milliseconds);
+WIN32_IMPORT HANDLE WINAPI CreateThread(void *security, DWORD stacksize, LPTHREAD_START_ROUTINE start,
+                                        LPVOID parameter, DWORD flags, DWORD *threadid);
+WIN32_IMPORT BOOL WINAPI SetThreadPriority(HANDLE thread, int priority);
+WIN32_IMPORT DWORD WINAPI FormatMessageA(DWORD flags, LPCVOID source, DWORD messageid, DWORD languageid,
+                                         char *buffer, DWORD size, void *arguments);
+
+// Cursor and window coordinates (USER32).
+WIN32_IMPORT int WINAPI ShowCursor(BOOL show);
+WIN32_IMPORT BOOL WINAPI GetCursorPos(POINT *point);
+WIN32_IMPORT BOOL WINAPI GetClientRect(HWND window, RECT *rect);
+WIN32_IMPORT BOOL WINAPI ClientToScreen(HWND window, POINT *point);
 
 #endif
