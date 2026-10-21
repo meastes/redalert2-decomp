@@ -1,6 +1,6 @@
 // void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, int unknown) (0x005A14D0)
 // Plays the movie to the end (or Repeats times) unless another one is
-// playing; optionally brackets it with unknown_object_839c68 slots 3/4 and
+// playing; optionally brackets it with WWMouse Hide_Mouse/Show_Mouse and
 // starts theme first.
 // @ref ?CurrentVQAMovie@@3PAVVQAMovie@@A=00a710ac
 // @ref ?VQA_Unknown_0071DBA0@@YI_NH@Z=0071dba0
@@ -9,7 +9,7 @@
 // @ref ?Unknown_0071CC60@VQAClass@@QAEHH@Z=0071cc60
 // @ref ?Unknown_0071CCD0@VQAClass@@QAEHHH@Z=0071ccd0
 // @ref ?Unknown_0071D210@VQAClass@@QAEXXZ=0071d210
-// @ref ?unknown_object_839c68@@3PAVUnknownInterface839C68@@A=00839c68
+// @ref ?WWMouse@@3PAVMouse@@A=00839c68
 // @ref ?Theme@@3VThemeClass@@A=00a35d78
 // @ref ?Unknown_006E7E20@ThemeClass@@QAEXH@Z=006e7e20
 #include "shared/movie.hpp"
@@ -44,7 +44,7 @@ void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, int unknow
     }
 
     if (hide) {
-        unknown_object_839c68->Unknown_Slot3();
+        WWMouse->Hide_Mouse();
     }
     if (theme != -1) {
         Theme.Unknown_006E7E20(theme);
@@ -68,7 +68,7 @@ void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, int unknow
     } while (repeats != 0);
 
     if (hide) {
-        unknown_object_839c68->Unknown_Slot4();
+        WWMouse->Show_Mouse();
     }
     CurrentVQAMovie = 0;
 }

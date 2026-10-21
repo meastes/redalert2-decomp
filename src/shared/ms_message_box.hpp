@@ -10,6 +10,7 @@
 #ifndef RA2_SHARED_MS_MESSAGE_BOX_HPP
 #define RA2_SHARED_MS_MESSAGE_BOX_HPP
 
+#include "shared/mouse.hpp"
 #include "shared/rect.hpp"
 #include "shared/shape_file.hpp"
 #include "shared/wwmouse.hpp"
@@ -22,7 +23,6 @@ int __stdcall Message_Box(unsigned short const *text, unsigned short const *butt
 int __stdcall Message_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam);           // 0x005B48C0
 void __fastcall Message_Box_Command(HWND window, int id, HWND control, unsigned code);                             // 0x005B4980
 
-extern Mouse *unknown_mouse_839c68;             // 0x00839C68
 extern bool unknown_flag_a40958;                // 0x00A40958
 
 void __fastcall unknown_5159b0(int unknown1, bool unknown2);                         // 0x005159B0
