@@ -11,6 +11,8 @@
 
 #include "shared/rect.hpp"
 #include "shared/surface.hpp"
+#include "shared/win32_api.hpp"
+#include "shared/bink.hpp"
 
 // The VQA player object (0x0071Cxxx; class name unknown).
 class VQAClass {
@@ -39,6 +41,13 @@ class VQAMovieCompanion {
 public:
     ~VQAMovieCompanion();                                  // 0x0069B2A0
     void Unknown_0069B4F0(int unknown);                    // 0x0069B4F0
+    bool Unknown_0069B420(int time);                       // 0x0069B420 (Bink frame * interval)
+
+    int unknown_00;          // +0x00 nonzero: active
+    int unknown_04[3];       // +0x04
+    Surface *unknown_10;     // +0x10 picture drawn over the movie
+    Rect unknown_14;         // +0x14 its source area
+    Rect unknown_24;         // +0x24 area cleared before a frame
 };
 
 // The VQA movie wrapper (0x4C bytes).
@@ -73,31 +82,65 @@ void __fastcall VQA_Movie_Pause(VQAMovie *movie);                               
 void __fastcall VQA_Movie_Resume(VQAMovie *movie);                                    // 0x005A1640
 void __fastcall VQA_Movie_Blit();                                                     // 0x005A1650
 
-// The Bink player wrapper (0x0042FEE0-0x00430820, 0x30 bytes).
+// The Bink player wrapper (Bink.cpp 0x0042FE50-0x0043101F, 0x30 bytes).
+// Fields of RAD's BINK structure read by the wrapper (layout of the public
+// Bink SDK header; the struct keeps its earlier name).
 struct BinkHandleSize {
     int Width;               // +0x00
     int Height;              // +0x04
+    unsigned Frames;         // +0x08
+    unsigned FrameNum;       // +0x0C current frame, 1-based
+    unsigned LastFrameNum;   // +0x10
+    unsigned FrameRate;      // +0x14
+    unsigned FrameRateDiv;   // +0x18
 };
 
 class BinkClass {
 public:
+    BinkClass(char const *filename);                       // 0x0042FE70
     BinkClass(char const *filename, Surface *surface);    // 0x0042FEA0
-    ~BinkClass();                                          // 0x0042FEE0
+    ~BinkClass();                                          // 0x0042FEE0 (Close expanded)
+    bool Open(char const *filename);                       // 0x0042FF30
+    // Frees the companion, closes the movie and the file handle.
+    void Close();                                          // 0x00430230
     void Unknown_00430280(int x, int y);                   // 0x00430280
-    int Unknown_004303A0(int unknown);                     // 0x004303A0
-    int Unknown_004303C0();                                // 0x004303C0
+    int Unknown_004303A0(int frame);                       // 0x004303A0 BinkGoto
+    int Unknown_004303C0();                                // 0x004303C0 milliseconds per frame
     void Unknown_004303E0(int unknown);                    // 0x004303E0
-    void Unknown_00430400(bool pause);                     // 0x00430400
-    bool Unknown_00430420();                               // 0x00430420
+    void Unknown_00430400(bool pause);                     // 0x00430400 BinkPause
+    bool Unknown_00430420();                               // 0x00430420 past the last frame
     void Unknown_00430430();                               // 0x00430430
-    void Unknown_004307E0();                               // 0x004307E0
+    bool Unknown_00430600(Surface *surface, int x, int y); // 0x00430600
+    void Unknown_004307E0();                               // 0x004307E0 BinkWait
+    void Unknown_00430940(Surface *surface, int x, int y);  // 0x00430940
+    void Unknown_004309B0(Surface *surface, int x, int y, bool unknown4);   // 0x004309B0
+    void Unknown_00430A30(Surface *surface);               // 0x00430A30
+    void Unknown_00430AF0(Surface *surface);               // 0x00430AF0
     bool Unknown_00430800();                               // 0x00430800
     void Unknown_00430820();                               // 0x00430820
 
-    int unknown_00;          // +0x00
-    BinkHandleSize *Handle;  // +0x04
-    unsigned char unknown_08[0x28];
+    bool unknown_00;                // +0x00
+    BinkHandleSize *Handle;         // +0x04
+    unsigned SurfaceType;           // +0x08 BinkDDSurfaceType of the screen
+    Surface *Target;                // +0x0C
+    Rect Area;                      // +0x10
+    VQAMovieCompanion *Companion;   // +0x20
+    int unknown_24;                 // +0x24 60 / frames per second
+    HANDLE File;                    // +0x28 movie inside a mixfile, else INVALID_HANDLE_VALUE
+    bool unknown_2c;                // +0x2C
+    bool unknown_2d;                // +0x2D
 };
+
+// Bink.cpp helpers and globals (names are hypotheses).
+int unknown_check_406f30();                     // 0x00406F30 sound available
+void *unknown_directsound_40a6c0();             // 0x0040A6C0 the DirectSound object
+void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+extern float unknown_volume_a40b48;             // 0x00A40B48 movie volume scale
+extern float unknown_volume_84e9a8;             // 0x0084E9A8
+extern Surface *unknown_surface_839950;         // 0x00839950 screen
+extern Surface *unknown_surface_839954;         // 0x00839954
+extern HWND MainWindow;                         // 0x00B263D8
+VQAMovieCompanion *__fastcall unknown_create_companion_69b190(char const *filename);   // 0x0069B190
 
 class MovieHandle {
 public:

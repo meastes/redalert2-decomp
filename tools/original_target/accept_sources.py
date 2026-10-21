@@ -101,6 +101,24 @@ def scanned_references(entry, inventory, audit):
     return found
 
 
+def partial_padding(audit, directory, row):
+    """True when a bogus row inside the alignment NOPs after `row` leaves its
+    gap row shorter than the NOP run (the composite pass takes the whole run)."""
+    aligned = directory.with_name(directory.name + '-aligned')
+    gap_file = (aligned if aligned.exists() else directory) / 'unassigned-executable.jsonl'
+    if not hasattr(partial_padding, 'cache'):
+        partial_padding.cache = {}
+    if gap_file not in partial_padding.cache:
+        partial_padding.cache[gap_file] = {int(g['start'], 16): g for g in
+                                           map(json.loads, gap_file.read_text().splitlines())}
+    end = int(row['ranges'][0]['end_inclusive'], 16) + 1
+    run = 0
+    while run < 15 and audit.original(end + run, 1) == b'\x90':
+        run += 1
+    gap = partial_padding.cache[gap_file].get(end)
+    return bool(run) and (end + run) % 16 == 0 and (gap is None or gap['length'] < run)
+
+
 def composite_pass(plan, inventory, existing, catalog, audit=None):
     """Frozen composite inventory for a plan no single pass covers.
 
@@ -294,7 +312,8 @@ def main():
                 return False
             return entry not in existing or row['ranges'][0]['length'] == existing[entry]['body_bytes']
         if not any(i.get('body_bytes') for i in plan['sources']) and \
-                all(fits(int(i['entry'], 16)) for i in plan['sources']):
+                all(fits(int(i['entry'], 16)) for i in plan['sources']) and \
+                not any(partial_padding(audit, candidate_pass, rows[int(i['entry'], 16)]) for i in plan['sources']):
             shared_pass = candidate_pass; break
     by_pass = {}
     if shared_pass is None:
