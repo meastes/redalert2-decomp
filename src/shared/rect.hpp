@@ -15,6 +15,10 @@ struct Point2D {
 
     // Not inlined by the original (out-of-line copy 0x00435540, Blit.cpp).
     Point2D operator+(Point2D const &point) const;
+    // Member-wise comparison (the Point2D vectors of MSChoice.cpp,
+    // 0x005B1930/0x005B1A90).
+    bool operator==(Point2D const &point) const { return X == point.X && Y == point.Y; }
+    bool operator!=(Point2D const &point) const { return X != point.X || Y != point.Y; }
     int X;          // +0x00
     int Y;          // +0x04
 };

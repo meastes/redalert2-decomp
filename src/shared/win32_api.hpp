@@ -87,4 +87,14 @@ WIN32_IMPORT BOOL WINAPI GetCursorPos(POINT *point);
 WIN32_IMPORT BOOL WINAPI GetClientRect(HWND window, RECT *rect);
 WIN32_IMPORT BOOL WINAPI ClientToScreen(HWND window, POINT *point);
 
+// Dialog boxes (the main-screen message box, 0x005B46B0/0x005B48C0).
+typedef unsigned int UINT;
+typedef unsigned int WPARAM;
+typedef long LPARAM;
+typedef long LRESULT;
+WIN32_IMPORT LONG WINAPI SetWindowLongA(HWND window, int index, LONG value);
+WIN32_IMPORT LONG WINAPI GetWindowLongA(HWND window, int index);
+WIN32_IMPORT HWND WINAPI GetDlgItem(HWND dialog, int id);
+WIN32_IMPORT LRESULT WINAPI SendMessageA(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
+
 #endif
