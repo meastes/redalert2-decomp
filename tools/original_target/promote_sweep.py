@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Promote byte-exact sweep seeds through strict acceptance into canonical source.
+
+For each `byte_exact` row in a sweep's results.jsonl this tool regenerates the
+namespaced Ghidra seed, freezes a candidate population per inventory pass
+(frozen bounds, independent gap padding, references bound by address-named
+symbol prefixes), runs compile_candidates.py, and installs only rows that pass
+its strict audit as `src/recovered/<entry>.cpp` with new catalog populations.
+
+Prefilter: a seed whose own sweep object emitted data sections or extra code
+(string literals, float constants, compiler helpers) would make the whole
+population object unauditable, so it is left in the queue for manual work.
+
+Run ./build.command afterwards; it must reproduce the complete file.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from canonical import sha
+from coff import Coff
+from inventory import Inventory
+from seed_candidate import accepted_sources, seed
+import diff_candidate as diff
+
+NAMES = re.compile(r'\b(_?(?:FUN|DAT|PTR)_[0-9a-f]{8}|[su]_\w*_[0-9a-f]{8})\b')
+CONFIGS = ['original-target.local.json', 'original-target.wine.json', 'original-target.crossover.json']
+
+
+def clean_object(obj, entry):
+    """True when the seed's object holds only its own function plus metadata."""
+    coff = Coff(obj.read_bytes())
+    defined = [s for s in coff.symbols.values()
+               if s['section'] > 0 and s['type'] & 0x20 and s['storage'] == 2]
+    if len(defined) != 1 or ('%08x' % entry) not in defined[0]['name']:
+        return False
+    for section in coff.sections:
+        if not section['size'] or section['name'] in ('.drectve', '.debug$F', '.debug$S', '.debug$T'):
+            continue
+        if section['flags'] & 0xc0 or not section['flags'] & 0x20:
+            return False
+    return True
+
+
+def references(text, entry, catalog_refs):
+    """Bind every address-named symbol by a unique mangled prefix or C name."""
+    refs = {}
+    for name in sorted(set(NAMES.findall(text))):
+        address = diff.address_from_name(name)
+        if address is None:
+            continue
+        if name.startswith('FUN_'):
+            refs['?%s@' % name] = address
+        else:
+            refs['_' + name] = address
+    for name, value in diff.SOURCE_REF.findall(text):
+        refs[name] = int(value, 16)
+    return refs
+
+
+def gap_padding(original, gaps, end):
+    """Frozen padding: a whole independent gap of at most 15 original NOPs."""
+    gap = gaps.get(end)
+    if gap and gap['length'] <= 15 and original(end, gap['length']) == b'\x90' * gap['length']:
+        return '90' * gap['length'], gap
+    return '', None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--sweep', type=Path, default=REPOSITORY / 'build/sweep')
+    parser.add_argument('--output', type=Path, required=True, help='new directory under private/ for frozen populations')
+    parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
+    parser.add_argument('--limit', type=int)
+    args = parser.parse_args()
+    from compile_candidates import compile_population
+    from verify_manifest import Audit, TARGET_SHA256
+    config = json.loads(args.config.read_bytes())
+    audit = Audit(REPOSITORY, config['executable'])
+    catalog_path = REPOSITORY / 'manifests/original_target.json'
+    catalog = json.loads(catalog_path.read_bytes())
+    accepted = accepted_sources(catalog)
+    inventory = Inventory()
+    output = args.output.resolve()
+    if output.exists():
+        sys.exit('output exists: %s' % output)
+    rows = [json.loads(l) for l in (args.sweep / 'results.jsonl').read_text().splitlines()]
+    latest = {}
+    for row in rows:
+        latest[row['entry']] = row
+    exact = [r for r in latest.values() if r.get('byte_exact')][:args.limit]
+    by_pass, skipped = {}, {}
+    for row in exact:
+        entry = int(row['entry'], 16)
+        if entry in accepted or any(r['entry'] < entry + row['length'] and entry < r['entry'] + r['full_extent_bytes']
+                                    for r in catalog['regions']):
+            skipped[row['entry']] = 'overlaps accepted source'; continue
+        obj = next((args.sweep / d / ('%08x.obj' % entry) for d in ('0', '1', '2')
+                    if (args.sweep / d / ('%08x.obj' % entry)).exists()), None)
+        if obj is None or not clean_object(obj, entry):
+            skipped[row['entry']] = 'object emits data/extra code'; continue
+        directory, bound = inventory.function(entry)
+        if not bound.get('entry_references'):
+            skipped[row['entry']] = 'no entry references in inventory'; continue
+        by_pass.setdefault(directory, []).append((entry, bound))
+    output.mkdir(parents=True)
+    catalog_refs = diff.canonical_references(catalog)
+    summary = dict(skipped=skipped, populations=[])
+    next_population = max(int(p['id'].split('-')[1]) for p in catalog['populations']) + 1
+    for directory, entries in sorted(by_pass.items()):
+        label = directory.name
+        inventory_path = directory / 'functions.jsonl'; gaps_path = directory / 'unassigned-executable.jsonl'
+        gaps = {int(g['start'], 16): g for g in map(json.loads, gaps_path.read_text().splitlines())}
+        sources = output / label / 'src'; sources.mkdir(parents=True)
+        candidates = []
+        for entry, bound in entries:
+            text = seed(entry, inventory, accepted)
+            path = sources / ('%08x.cpp' % entry); path.write_text(text)
+            body = audit.original(entry, int(bound['ranges'][0]['end_inclusive'], 16) + 1 - entry)
+            pad_hex, provenance = gap_padding(audit.original, gaps, entry + len(body))
+            region = body + bytes.fromhex(pad_hex)
+            candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path),
+                                   source_sha256=sha(path.read_bytes()), symbol_prefix='?FUN_%08x@' % entry,
+                                   references=references(text, entry, catalog_refs),
+                                   body_bytes=len(body), body_sha256=sha(body), region_bytes=len(region),
+                                   region_sha256=sha(region), padding_hex=pad_hex, padding_provenance=provenance,
+                                   original_inventory_row=bound))
+        population = dict(executable_sha256=TARGET_SHA256,
+                          inventory=str(inventory_path.relative_to(REPOSITORY)),
+                          inventory_sha256=sha(inventory_path.read_bytes()),
+                          gap_inventory_sha256=sha(gaps_path.read_bytes()),
+                          source_model='ghidra-seed-sweep-v1', candidates=candidates)
+        manifest_path = output / label / 'manifest.json'
+        manifest_path.write_text(json.dumps(population, indent=1))
+        receipt = compile_population(manifest_path, output / label / 'compile', config)
+        accepted_doc = json.loads(Path(receipt['accepted_manifest']).read_bytes())
+        if not accepted_doc['accepted']:
+            summary['populations'].append(dict(pass_=label, candidates=len(candidates), accepted=0)); continue
+        population_id = 'population-%02d' % next_population; next_population += 1
+        catalog['populations'].append(dict(id=population_id, inventory_sha256=population['inventory_sha256'],
+                                           gaps_sha256=population['gap_inventory_sha256'],
+                                           historical_population_sha256=sha(manifest_path.read_bytes()),
+                                           historical_acceptance_sha256=sha(Path(receipt['accepted_manifest']).read_bytes())))
+        keys = ['entry', 'method', 'symbol', 'symbol_prefix', 'options', 'body_bytes', 'body_sha256', 'padding_bytes',
+                'full_extent_bytes', 'full_extent_sha256', 'references', 'relocations', 'source_sha256']
+        for row in accepted_doc['accepted']:
+            destination = REPOSITORY / 'src/recovered' / ('%08x.cpp' % row['entry'])
+            if destination.exists():
+                sys.exit('refusing to overwrite %s' % destination)
+            destination.write_bytes(Path(row['source']).read_bytes())
+            region = {k: row.get(k, {}) for k in keys}
+            region.update(source=str(destination.relative_to(REPOSITORY)), source_order=len(catalog['regions']),
+                          population=population_id, padding_sha256=sha(bytes.fromhex(row['padding_hex'])),
+                          boundary_confidence='Frozen independent analysis hypothesis; exact compiler extent, not certified function',
+                          source_quality_family='ghidra-seed-sweep')
+            catalog['regions'].append(region)
+        for name in CONFIGS:
+            path = REPOSITORY / 'private' / name
+            if path.exists():
+                document = json.loads(path.read_bytes())
+                document['populations'][population_id] = dict(inventory=population['inventory'],
+                                                               gaps=str(gaps_path.relative_to(REPOSITORY)))
+                path.write_text(json.dumps(document, indent=2) + '\n')
+        summary['populations'].append(dict(pass_=label, population=population_id, candidates=len(candidates),
+                                           accepted=len(accepted_doc['accepted']),
+                                           body_bytes=accepted_doc['body_bytes'],
+                                           padding_bytes=accepted_doc['frozen_padding_bytes']))
+    catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+    (output / 'promotion.json').write_text(json.dumps(summary, indent=1))
+    print(json.dumps({k: (v if k != 'skipped' else len(v)) for k, v in summary.items()}, indent=1))
+
+
+if __name__ == '__main__':
+    main()

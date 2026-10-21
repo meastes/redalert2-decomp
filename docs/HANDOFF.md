@@ -32,12 +32,12 @@ identical to CrossOver.
 
 ## Next work, in order
 
-1. **Promote the sweep's byte-exact seeds.** Build a population manifest from
-   `build/sweep-trial/results.jsonl` rows with `byte_exact` (frozen inventory
-   bound, gap-inventory padding, references from `@ref` comments and
-   address-named symbols), run `compile_candidates.py`, install under
-   descriptive names, build, commit. Then run the full sweep (all ~9K remaining
-   contiguous functions, roughly 2 hours of unattended compile) and repeat.
+1. **Sweep and promote.** `promote_sweep.py --sweep DIR --output private/...`
+   freezes populations from a sweep's byte-exact rows, runs strict acceptance
+   and installs passing seeds as `src/recovered/<entry>.cpp`. The trial sweep
+   promoted 28 of 34 (621 body + 144 padding bytes, populations 39/40); four
+   missed only on frozen padding, two lack inventory entry references. The
+   full sweep (`build/sweep/`) runs next; promote its exact rows the same way.
 2. **Work the near-miss queue** (score ≥75) with `diff_candidate.py --watch`.
 3. **Class sweeps.** Start with the 135-slot vtable hierarchy in
    `build/classes/classes.md` (`0079cbbc`, `007addf8`, `007a3540`, `007a12a0`,
