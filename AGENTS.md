@@ -7,7 +7,8 @@ the acceptance test; everything else exists to raise matched bytes per hour.
 Read `docs/HANDOFF.md` (current work), `docs/STATUS.md` (generated numbers) and
 `docs/ORIGINAL_TARGET_PROCESS.md` (workflow and completion criteria). Use
 `docs/ORIGINAL_TARGET_BUILD.md` for tools/commands, `docs/ARCHITECTURE.md` and
-`docs/RECOVERY.md` for build layers and evidence reuse, `docs/REFERENCES.md` for
+`docs/RECOVERY.md` for build layers and evidence reuse, `docs/VC6_MATCHING_NOTES.md`
+for source-shape rules that reproduce VC6 output, `docs/REFERENCES.md` for
 external material. `docs/history/` holds per-batch records: consult, don't reload.
 
 ## Fixed constraints

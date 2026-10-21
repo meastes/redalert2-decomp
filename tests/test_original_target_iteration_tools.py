@@ -168,6 +168,23 @@ class PromotionTests(unittest.TestCase):
         self.assertEqual(promote_sweep.gap_padding(original, gaps, 0x401030), ('', None))
 
 
+class UnreferencedEntryTests(unittest.TestCase):
+    def test_aligned_body_after_padding_or_ret_is_entry_evidence(self):
+        import compile_candidates as cc
+        class Image:
+            def __init__(self, data): self.data = data
+            def original(self, va, n): return bytes(self.data.get(va + i, 0) for i in range(n))
+        body = bytes.fromhex('8b4104c3')                      # mov eax,[ecx+4]; ret
+        def bound(entry): return dict(entry='%08x' % entry, ranges=[dict(bytes_hex=body.hex())])
+        padded = Image({0x401009 + i: 0x90 for i in range(7)})
+        gaps = {0x401009: dict(start='00401009', length=7)}
+        self.assertTrue(cc.aligned_unreferenced_entry(padded, bound(0x401010), gaps))
+        after_ret = Image({0x40100f: 0xc3})
+        self.assertTrue(cc.aligned_unreferenced_entry(after_ret, bound(0x401010), {}))
+        self.assertFalse(cc.aligned_unreferenced_entry(after_ret, bound(0x401014), {}))   # unaligned
+        self.assertFalse(cc.aligned_unreferenced_entry(Image({}), bound(0x401010), {}))  # no evidence before
+
+
 class StatusTests(unittest.TestCase):
     def test_render_reports_scaffold_and_hourly_rate(self):
         catalog = dict(regions=[dict(body_bytes=100, padding_bytes=4, population='p1')])

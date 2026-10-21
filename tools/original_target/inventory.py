@@ -33,15 +33,26 @@ class Inventory:
         return None, None
 
     def body_length(self, entry):
-        directory, row = self.function(entry)
-        if row is None:
-            raise ValueError('No inventory row for %08x; pass --length' % entry)
-        if not row['contiguous'] or len(row['ranges']) != 1:
-            raise ValueError('Inventory body for %08x is noncontiguous; pass --length' % entry)
-        span = row['ranges'][0]
-        if int(span['start'], 16) != entry:
-            raise ValueError('Inventory body for %08x does not start at its entry' % entry)
-        return int(span['end_inclusive'], 16) + 1 - entry
+        """Body bytes from the first pass with a contiguous body at entry.
+
+        Later passes sometimes split a body (Ghidra mistakes operator new or
+        delete for non-returning calls); earlier passes may still hold it
+        whole.
+        """
+        problem = None
+        for directory in self.passes:
+            row = self.rows(directory).get(entry)
+            if row is None:
+                continue
+            if not row['contiguous'] or len(row['ranges']) != 1:
+                problem = problem or 'Inventory body for %08x is noncontiguous; pass --length' % entry
+                continue
+            span = row['ranges'][0]
+            if int(span['start'], 16) != entry:
+                problem = problem or 'Inventory body for %08x does not start at its entry' % entry
+                continue
+            return int(span['end_inclusive'], 16) + 1 - entry
+        raise ValueError(problem or 'No inventory row for %08x; pass --length' % entry)
 
     def decompiled(self, entry):
         for directory in self.passes:

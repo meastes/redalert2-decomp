@@ -140,6 +140,118 @@
    "mangled_prefix": "_RawFileReadStopOnError",
    "kind": "data",
    "evidence": "bool read by RawFileClass::Read after a failed ReadFile (stop instead of Error) and cleared on return"
+  },
+  {
+   "address": "0042f390",
+   "name": "BufferIOFileClass::Cache",
+   "mangled_prefix": "?Cache@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "attaches or allocates the cache and fills it"
+  },
+  {
+   "address": "0042f560",
+   "name": "BufferIOFileClass::Free",
+   "mangled_prefix": "?Free@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "releases the cache"
+  },
+  {
+   "address": "0042f5a0",
+   "name": "BufferIOFileClass::Commit",
+   "mangled_prefix": "?Commit@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "writes the changed buffer range back"
+  },
+  {
+   "address": "0042f650",
+   "name": "BufferIOFileClass::Set_Name",
+   "mangled_prefix": "?Set_Name@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 2"
+  },
+  {
+   "address": "0042f6e0",
+   "name": "BufferIOFileClass::Is_Available",
+   "mangled_prefix": "?Is_Available@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 5"
+  },
+  {
+   "address": "0042f700",
+   "name": "BufferIOFileClass::Is_Open",
+   "mangled_prefix": "?Is_Open@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 6"
+  },
+  {
+   "address": "0042f740",
+   "name": "BufferIOFileClass::Open(int)",
+   "mangled_prefix": "?Open@BufferIOFileClass@@UAEHH@Z",
+   "kind": "method",
+   "evidence": "slot 7"
+  },
+  {
+   "address": "0042f720",
+   "name": "BufferIOFileClass::Open(char const *, int)",
+   "mangled_prefix": "?Open@BufferIOFileClass@@UAEHPBDH@Z",
+   "kind": "method",
+   "evidence": "slot 8"
+  },
+  {
+   "address": "0042fa80",
+   "name": "BufferIOFileClass::Read",
+   "mangled_prefix": "?Read@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 9"
+  },
+  {
+   "address": "0042fc90",
+   "name": "BufferIOFileClass::Seek",
+   "mangled_prefix": "?Seek@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 10"
+  },
+  {
+   "address": "0042fd80",
+   "name": "BufferIOFileClass::Size",
+   "mangled_prefix": "?Size@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 11"
+  },
+  {
+   "address": "0042f830",
+   "name": "BufferIOFileClass::Write",
+   "mangled_prefix": "?Write@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 12"
+  },
+  {
+   "address": "0042fda0",
+   "name": "BufferIOFileClass::Close",
+   "mangled_prefix": "?Close@BufferIOFileClass@@",
+   "kind": "method",
+   "evidence": "slot 13"
+  },
+  {
+   "address": "00781d3b",
+   "name": "operator delete",
+   "mangled_prefix": "??3@YAXPAX@Z",
+   "kind": "crt",
+   "evidence": "CRT; frees blocks from operator new"
+  },
+  {
+   "address": "00782017",
+   "name": "operator new",
+   "mangled_prefix": "??2@YAPAXI@Z",
+   "kind": "crt",
+   "evidence": "CRT; allocates blocks"
+  },
+  {
+   "address": "00783290",
+   "name": "memmove",
+   "mangled_prefix": "_memmove",
+   "kind": "crt",
+   "evidence": "copies between buffers; BufferIOFileClass::Read/Write"
   }
  ]
 }
