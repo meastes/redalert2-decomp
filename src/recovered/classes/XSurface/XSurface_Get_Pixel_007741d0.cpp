@@ -5,7 +5,7 @@
 int XSurface::Get_Pixel(Point2D const &point)
 {
     int color = 0;
-    void *pixel = Lock(point.X, point.Y);
+    void *pixel = Lock(point);
     if (pixel != 0) {
         if (Bytes_Per_Pixel() == 2) {
             color = *(unsigned short *)pixel;

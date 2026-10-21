@@ -59,7 +59,7 @@ public:
     virtual bool Unknown_Slot20(int, int, int, int) = 0;                       // slot 20 (+0x50)
     virtual bool Draw_Rect(Rect const &rect, int color) = 0;                   // slot 22 (+0x58)
     virtual bool Draw_Rect(Rect const &cliprect, Rect const &rect, int color) = 0;  // slot 21 (+0x54)
-    virtual void *Lock(int x = 0, int y = 0) = 0;                              // slot 23 (+0x5C)
+    virtual void *Lock(Point2D point = Point2D(0, 0)) = 0;                              // slot 23 (+0x5C)
     virtual bool Unlock() = 0;                                                 // slot 24 (+0x60)
     // Whether the surface can be locked now (DSurface tries a lock).
     virtual bool Can_Lock(int x = 0, int y = 0) { return true; }              // slot 25 (+0x64)
@@ -110,7 +110,7 @@ public:
     virtual bool Unknown_Slot20(int, int, int, int);
     virtual bool Draw_Rect(Rect const &cliprect, Rect const &rect, int color);
     virtual bool Draw_Rect(Rect const &rect, int color);
-    virtual void *Lock(int x = 0, int y = 0) { LockLevel++; return 0; }      // 0x004112E0
+    virtual void *Lock(Point2D point = Point2D(0, 0)) { LockLevel++; return 0; }      // 0x004112E0
     virtual bool Unlock() { LockLevel--; return true; }                        // 0x004112F0
     virtual bool Is_Locked() { return LockLevel != 0; }                        // 0x00411300
     virtual bool Is_Direct_Draw() { return false; }                            // 0x00411310
@@ -130,6 +130,15 @@ protected:
 // nothing is left). Called by the surface copies and the game's blitters.
 bool __fastcall Clip_Blit_Rects(Rect &toarea, Rect const &towindow, Rect &fromarea, Rect const &fromwindow);
 
+// Clips both areas, decides whether a same-surface copy must run backward
+// and locks both surfaces at the areas' top left corners (0x007753B0); the
+// short form clips against the surfaces' own rectangles (0x00775360).
+bool __fastcall Prep_For_Blit(Surface &dest, Rect const &dcliprect, Rect &drect, Surface &source,
+                              Rect const &scliprect, Rect &srect, bool &overlapped, void *&dbuffer,
+                              void *&sbuffer);
+bool __fastcall Prep_For_Blit(Surface &dest, Rect &drect, Surface &source, Rect &srect, bool &overlapped,
+                              void *&dbuffer, void *&sbuffer);
+
 class BSurface : public XSurface {
 public:
     BSurface(int width, int height, int bytesperpixel, void *buffer = 0)
@@ -139,10 +148,10 @@ public:
     // No user-declared destructor: the implicit one (inside the scalar
     // deleting destructor 0x004113D0) does not store the BSurface vtable.
 
-    virtual void *Lock(int x = 0, int y = 0)                                   // 0x00411370
+    virtual void *Lock(Point2D point = Point2D(0, 0))                          // 0x00411370
     {
         XSurface::Lock();
-        return (char *)Buff.Get_Buffer() + x * Bytes_Per_Pixel() + y * Stride();
+        return (char *)Buff.Get_Buffer() + point.Y * Stride() + point.X * Bytes_Per_Pixel();
     }
     virtual int Bytes_Per_Pixel() { return BytesPerPixel; }                    // 0x004113B0
     virtual int Stride() { return Get_Width() * BytesPerPixel; }               // 0x004113C0

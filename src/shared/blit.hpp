@@ -13,6 +13,53 @@
 
 class RLEBlitter;
 
+// Depth (ZBuffer, 0x008315B4) and alpha (ABuffer, 0x00839C6C) buffers:
+// screen-sized rings of 16-bit values over a BSurface. Layout from the
+// blitters (fields +0x00..+0x28; the names follow the use).
+class ZBuffer {
+public:
+    // Address of the value for screen point x, y (wraps at the ring end).
+    unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00411230
+    Rect Area;                  // +0x00 screen area covered
+    int BufferOffset;           // +0x10 ring start offset
+    BSurface *Surface;          // +0x14
+    char *BufferHead;           // +0x18 ring start
+    char *BufferTail;           // +0x1C ring end
+    int BufferSize;             // +0x20 ring size in bytes
+    int MaxValue;               // +0x24
+    int Width;                  // +0x28 values per row
+};
+
+class ABuffer {
+public:
+    unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00776340
+    Rect Area;                  // +0x00
+    int BufferOffset;           // +0x10
+    BSurface *Surface;          // +0x14
+    char *BufferHead;           // +0x18
+    char *BufferTail;           // +0x1C
+    int BufferSize;             // +0x20
+    int MaxValue;               // +0x24
+    int Width;                  // +0x28
+};
+
+extern ZBuffer *ZBufferPtr;     // 0x008315B4 (null when no depth buffering)
+extern ABuffer *ABufferPtr;     // 0x00839C6C (null when no alpha buffering)
+
+// Rows of the alpha ramp a blit walks (24-byte entries at 0x007CE168,
+// indexed by Bit_Blit's second trailing argument). Field meanings unresolved.
+struct BlitRamp {
+    int unknown_00;             // +0x00
+    int Divisor;                // +0x04 used when Flag is set
+    int Numerator;              // +0x08 per-row increment of the ramp counter
+    int Denominator;            // +0x0C counter wrap
+    int Step;                   // +0x10 added to the alpha level on wrap
+    bool Flag;                  // +0x14
+};
+extern BlitRamp BlitRamps[];    // 0x007CE168
+
+
+
 // An 8-byte value with a constructor that the RLE core takes by value
 // (the wrapper builds it from two zeroed registers). Probably a point
 // offset; name and meaning unresolved.

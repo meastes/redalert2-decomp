@@ -10,6 +10,11 @@
 #define RA2_SHARED_RECT_HPP
 
 struct Point2D {
+    Point2D() {}
+    Point2D(int x, int y) : X(x), Y(y) {}
+
+    // Not inlined by the original (out-of-line copy 0x00435540, Blit.cpp).
+    Point2D operator+(Point2D const &point) const;
     int X;          // +0x00
     int Y;          // +0x04
 };
@@ -20,6 +25,9 @@ public:
     Rect(int x, int y, int width, int height) : X(x), Y(y), Width(width), Height(height) {}
 
     bool Is_Valid() const { return Width > 0 && Height > 0; }
+
+    // Not inlined by the original (out-of-line copy 0x00435560, Blit.cpp).
+    Point2D Top_Left() const;
 
     // Overlap with another rectangle (the free Intersect below).
     Rect Intersect(Rect const &rect, int *x = 0, int *y = 0) const;
