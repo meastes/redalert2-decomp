@@ -385,6 +385,20 @@
    "mangled_prefix": "??_GCDFileClass@@",
    "kind": "destructor",
    "evidence": "slot 0; compiler generated"
+  },
+  {
+   "address": "006393d0",
+   "name": "RawFileClass::Raw_Seek",
+   "mangled_prefix": "?Raw_Seek@RawFileClass@@",
+   "kind": "method",
+   "evidence": "SetFilePointer without bias"
+  },
+  {
+   "address": "00639360",
+   "name": "RawFileClass::Bias",
+   "mangled_prefix": "?Bias@RawFileClass@@",
+   "kind": "method",
+   "evidence": "sets the bias window"
   }
  ]
 }
