@@ -18,6 +18,15 @@
 #include "shared/palette.hpp"
 #include "shared/wide_string.hpp"
 #include "shared/win32_api.hpp"
+#include "shared/movie.hpp"
+// Inline element access only (MSPCXAnim walks the engine's animation list).
+#ifndef VECTOR_IMPLEMENT_VECTOR_ACCESSORS
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
+#endif
+#ifndef VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#endif
+#include "shared/vector_class.hpp"
 
 // timeGetTime() / 16 (0x0069A430; an identical copy follows at 0x0069A440).
 class SystemTimerClass {
@@ -66,6 +75,7 @@ public:
 
 class MSAnim {
 public:
+    MSAnim() : X(0), Y(0), unknown_0C(false) {}
     MSAnim(int x, int y) : X(x), Y(y), unknown_0C(true) {}
     virtual ~MSAnim();                                          // slot 0 (+0x00) 0x005AC690
     virtual void Set_Unknown_0C(bool value) { unknown_0C = value; }  // slot 1 (+0x04) 0x005AFC00
@@ -166,6 +176,99 @@ public:
     bool unknown_30;            // +0x30 (slot 4 returns its negation)
     bool unknown_31;            // +0x31
 };
+
+class Wstring;
+class FileClass;
+
+
+// A Bink movie played in a screen rectangle; every other animation of the
+// list is redrawn over each new frame (RTTI vtable 0x007A6DDC).
+class MSBinkAnim : public MSAnim {
+public:
+    MSBinkAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSAnim *> *anims, Rect const &rect,
+               bool unknown_38);                                // 0x005AD8E0
+    virtual ~MSBinkAnim();                                      // 0x005AD9A0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005ADA20
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005ADAF0
+    virtual Rect Get_Rect();                                    // 0x005AD9D0
+    virtual bool Unknown_Slot7();                               // 0x005ADA00 no movie, or it finished
+    virtual void Unknown_Slot8(int unknown1);                   // 0x005ADB90
+
+    BinkClass *Movie;                       // +0x1C
+    Surface *Target;                        // +0x20 given to the player
+    Rect MovieRect;                         // +0x24
+    DynamicVectorClass<MSAnim *> *Anims;    // +0x34 redrawn over each frame
+    bool unknown_38;                        // +0x38
+};
+
+// A VQA movie shown in a screen rectangle with an optional PCX picture
+// copied into the target when it ends (RTTI vtable 0x007A6E04).
+class MSVQAnim : public MSAnim {
+public:
+    // Plays in `dest`; the source is a centred unknown_8523e0 x unknown_8523e4 box.
+    MSVQAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSAnim *> *anims, Rect const &dest,
+             bool unknown_2c);                                  // 0x005ADBA0
+    // Plays a 640x400 movie centred on the screen.
+    MSVQAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSAnim *> *anims,
+             bool unknown_2c);                                  // 0x005ADD90
+    virtual ~MSVQAnim();                                        // 0x005ADF90
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005ADFE0
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AE230
+    virtual Rect Get_Rect();                                    // 0x005AE3E0
+    virtual bool Unknown_Slot7();                               // 0x005AE470
+    virtual void Unknown_Slot8(int unknown1);                   // 0x005AE390 recopies the picture
+
+    VQAMovie *Movie;                        // +0x1C
+    Surface *Target;                        // +0x20
+    DynamicVectorClass<MSAnim *> *Anims;    // +0x24 redrawn over each frame
+    Surface *Image;                         // +0x28 "<name>.PCX" (owned)
+    bool unknown_2c;                        // +0x2C
+    bool Done;                              // +0x2D
+};
+
+// Opens a VQA movie (0x005A1010, as declared in Movie_Create_Movie_Handle).
+VQAMovie *__fastcall VQA_Unknown_005A1010(char const *filename, Surface *surface, Rect unknown1, Rect area,
+                                          int unknown2, int unknown3);
+extern int unknown_8523e0;              // 0x008523E0 VQA frame width (hypothesis)
+extern int unknown_8523e4;              // 0x008523E4 VQA frame height (hypothesis)
+extern float unknown_volume_a40b44;     // 0x00A40B44 sound effect volume scale
+
+// Loads a palette file into 0x00838710 (6-bit components scaled by 4) and
+// returns a new drawer for it, or null (0x005AC560, __fastcall; name is a
+// hypothesis).
+ConvertClass *__fastcall unknown_load_drawer_5ac560(Wstring const &filename);
+extern PaletteClass unknown_palette_838710;     // 0x00838710
+extern Surface *unknown_surface_839950;         // 0x00839950 screen
+
+// A PCX picture copied into the background surface, then every other
+// animation redrawn over it (RTTI vtable 0x007A6E80). Name of the loader and
+// member names are hypotheses.
+class MSPCXAnim : public MSAnim {
+public:
+    MSPCXAnim(Wstring const &name, DynamicVectorClass<MSAnim *> *anims, Point2D const &position,
+              bool unknown_28);                                 // 0x005AF790 loads <name up to '.'>.PCX
+    virtual ~MSPCXAnim();                                       // 0x005AF8F0
+    virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AF910
+    virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AFA00
+    virtual Rect Get_Rect();                                    // 0x005AFBC0
+    virtual bool Unknown_Slot7();                               // 0x005AFBF0
+    virtual void Unknown_Slot8(int unknown1);                   // 0x005AFB80 recopies the picture
+
+    Surface *Background;                    // +0x1C 0x00839958 when constructed
+    DynamicVectorClass<MSAnim *> *Anims;    // +0x20 redrawn over the picture
+    Surface *Image;                         // +0x24 the loaded picture (owned)
+    bool unknown_28;                        // +0x28
+    bool Done;                              // +0x29 set once the picture was shown
+    Rect PCXRect;                           // +0x2C picture size at the given position
+};
+
+// Reads a PCX file into a new surface (0x0060D110, __fastcall; the other
+// arguments are 0 at the only caller here).
+Surface *__fastcall unknown_load_pcx_60d110(FileClass *file, int unknown2, int unknown3, int unknown4);
+
+// Shape draw flags for the fade levels 0..3 (0x007E57F0: 0x406, 0x404,
+// 0x402, 0x400; translucency bits over 0x400 as in MSShapeAnim::Draw).
+extern int unknown_fade_flags_7e57f0[4];
 
 // Shape or null; *allocated tells whether it was loaded into a new block
 // (0x00495310, __fastcall; hypothesis).

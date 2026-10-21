@@ -13,9 +13,13 @@
 #include "shared/cd_file_class.hpp"
 #include "shared/buffer.hpp"
 
+class Wstring;
+
 class CCFileClass : public CDFileClass {
 public:
     CCFileClass(char const *filename);
+    // Names the file from the string's text (0x00468F90; MSPCXAnim).
+    CCFileClass(Wstring const &filename);
     CCFileClass();
     virtual ~CCFileClass() { Position = 0; }
     virtual bool Is_Available(int forced = 0);
