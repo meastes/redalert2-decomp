@@ -26,6 +26,14 @@ public:
 
     bool Is_Valid() const { return Width > 0 && Height > 0; }
 
+    // Member-wise comparison (MSShapeAnim::Set_Frame 0x005AC760 compares a
+    // saved rectangle with a returned temporary field by field).
+    bool operator==(Rect const &rect) const
+    {
+        return X == rect.X && Y == rect.Y && Width == rect.Width && Height == rect.Height;
+    }
+    bool operator!=(Rect const &rect) const { return !(*this == rect); }
+
     // Not inlined by the original (out-of-line copy 0x00435560, Blit.cpp).
     Point2D Top_Left() const;
 

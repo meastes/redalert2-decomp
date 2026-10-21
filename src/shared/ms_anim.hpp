@@ -1,0 +1,142 @@
+// MSAnim and its shape-based animations: the main-screen animation objects
+// (MSAnim.cpp by the link order, 0x005AC540-0x005AFEE0; RTTI vtables
+// 0x007A6D3C MSAnim, 0x007A6D64 MSShapeAnim, 0x007A6D8C MSFadeAnim,
+// 0x007A6DB4 MSOverlayAnim, 9 slots each).
+//
+// Evidenced: layouts from the constructors 0x005AC6A0 (MSShapeAnim),
+// 0x005ACDB0 (MSFadeAnim), 0x005AD370 (MSOverlayAnim) and the destructors;
+// the countdown timer idiom (Started = -1 when stopped, the remaining time
+// reduced by the elapsed timeGetTime()/16 ticks) in slots 2 and 3; slot 6
+// returning the current frame's screen rectangle (centred when flag 0x200
+// is set). Names of slots, members and helpers are hypotheses.
+#ifndef RA2_SHARED_MS_ANIM_HPP
+#define RA2_SHARED_MS_ANIM_HPP
+
+#include "shared/rect.hpp"
+#include "shared/surface.hpp"
+#include "shared/shape_file.hpp"
+
+// timeGetTime() / 16 (0x0069A430; an identical copy follows at 0x0069A440).
+class SystemTimerClass {
+public:
+    operator long() const;
+};
+
+// Westwood's countdown timer: Started is -1 while stopped.
+template <class T>
+class CDTimerClass {
+public:
+    CDTimerClass() : Started(Timer), DelayTime(0) {}
+
+    long Value() const
+    {
+        long remain = DelayTime;
+        if (Started != -1) {
+            long value = Timer - Started;
+            if (value < remain) {
+                return remain - value;
+            } else {
+                return 0;
+            }
+        }
+        return remain;
+    }
+    void Stop()
+    {
+        if (Started != -1) {
+            DelayTime = Value();
+            Started = -1;
+        }
+    }
+    void Start()
+    {
+        if (Started == -1) {
+            Started = Timer;
+        }
+    }
+
+    long Started;           // +0x00
+    T Timer;                // +0x04
+    long DelayTime;         // +0x08
+};
+
+class MSAnim {
+public:
+    MSAnim(int x, int y) : X(x), Y(y), unknown_0C(true) {}
+    virtual ~MSAnim();                                          // slot 0 (+0x00) 0x005AC690
+    virtual void Set_Unknown_0C(bool value) { unknown_0C = value; }  // slot 1 (+0x04) 0x005AFC00
+    virtual void Pause() { Timer.Stop(); }                      // slot 2 (+0x08) 0x005AFC10
+    virtual void Resume() { Timer.Start(); }                    // slot 3 (+0x0C) 0x005AFC60
+    virtual void Unknown_Slot4(int unknown1, int unknown2) = 0; // slot 4 (+0x10)
+    virtual void Unknown_Slot5(int unknown1, int unknown2) = 0; // slot 5 (+0x14)
+    virtual Rect Get_Rect() = 0;                                // slot 6 (+0x18)
+    virtual bool Unknown_Slot7() { return false; }              // slot 7 (+0x1C) 0x005AFC80
+    virtual void Unknown_Slot8(int unknown1) {}                 // slot 8 (+0x20) 0x005AFC90
+
+    int X;                                  // +0x04
+    int Y;                                  // +0x08
+    bool unknown_0C;                        // +0x0C
+    CDTimerClass<SystemTimerClass> Timer;   // +0x10
+};
+
+class MSShapeAnim : public MSAnim {
+public:
+    MSShapeAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, bool unknown_34, int flags);  // 0x005AC6A0
+    virtual ~MSShapeAnim();                                     // 0x005AC720
+    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005AC850
+    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005ACBB0
+    virtual Rect Get_Rect();                                    // 0x005ACD00
+
+    void Set_Frame(int frame);                                  // 0x005AC760
+    void Set_Start_Frame(int frame);                            // 0x005AC810
+    void Set_End_Frame(int frame);                              // 0x005AC830
+
+    ShapeFileStruct *Shape;     // +0x1C
+    int unknown_20;             // +0x20
+    int unknown_24;             // +0x24
+    unsigned Frame;             // +0x28 current frame
+    unsigned StartFrame;        // +0x2C
+    unsigned EndFrame;          // +0x30
+    bool unknown_34;            // +0x34
+    int Flags;                  // +0x38 0x200: centred on X/Y
+    bool OwnsShape;             // +0x3C Shape was loaded, not a cached mixfile entry
+};
+
+class MSFadeAnim : public MSShapeAnim {
+public:
+    MSFadeAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, int flags, int unknown_44);  // 0x005ACDB0
+    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005ACE30
+    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005AD210
+
+    int unknown_40;             // +0x40
+    int unknown_44;             // +0x44
+};
+
+class MSOverlayAnim : public MSFadeAnim {
+public:
+    MSOverlayAnim(char const *filename, int x, int y, int unknown_20, int unknown_24, int unknown_44,
+                  bool unknown_48, int frame, bool unknown9);    // 0x005AD370
+    virtual void Unknown_Slot4(int unknown1, int unknown2);     // 0x005AD450
+    virtual void Unknown_Slot5(int unknown1, int unknown2);     // 0x005AD6B0
+    virtual bool Unknown_Slot7();                               // 0x005AD8C0
+    virtual void Unknown_Slot8(int unknown1);                   // 0x005AD840
+
+    bool unknown_48;            // +0x48
+};
+
+// Shape or null; *allocated tells whether it was loaded into a new block
+// (0x00495310, __fastcall; hypothesis).
+ShapeFileStruct *__fastcall unknown_load_shape_495310(char const *filename, bool *allocated);
+
+// Dirty-region list the animations report changed rectangles to
+// (0x00839954, slot 2 called with (&rect, surface 0x00839958, &rect, 0, 1)).
+class UnknownDirtyList839954 {
+public:
+    virtual void unknown_slot0();
+    virtual void unknown_slot1();
+    virtual void Add(Rect const &rect, Surface *surface, Rect const &clip, int unknown4, int unknown5);
+};
+extern UnknownDirtyList839954 *unknown_dirty_839954;    // 0x00839954
+extern Surface *unknown_surface_839958;                 // 0x00839958
+
+#endif

@@ -20,62 +20,9 @@
 #define RA2_SHARED_WWMOUSE_HPP
 
 #include "shared/rect.hpp"
+#include "shared/shape_file.hpp"
 #include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
-
-// One frame header of a shape file (24 bytes).
-struct ShapeFileFrameStruct {
-    short X;                // +0x00 placement of the frame's pixels in the shape
-    short Y;                // +0x02
-    short Width;            // +0x04
-    short Height;           // +0x06
-    int unknown_08;         // +0x08
-    int unknown_0C;         // +0x0C
-    int unknown_10;         // +0x10
-    int DataOffset;         // +0x14 offset of the frame's pixels from the shape header (0: none)
-};
-
-// Every object file that uses the shape helpers has its own copy of this
-// empty rectangle (0x00B2AF20 here, 0x0084ED88 in the one that kept
-// Get_Frame_Rect), initialized dynamically (0x007717A0 here).
-static Rect const unknown_empty_rect(0, 0, 0, 0);
-
-// A shape file: header followed by FrameCount frame headers.
-struct ShapeFileStruct {
-    // Header of frame, or null past the last frame (unsigned comparison).
-    ShapeFileFrameStruct const *Get_Frame(unsigned frame) const
-    {
-        return frame < (unsigned)FrameCount ? &Frames[frame] : 0;
-    }
-    // Frame rectangle; the out-of-line copy the linker kept is 0x0045ED50.
-    Rect Get_Frame_Rect(int frame) const
-    {
-        ShapeFileFrameStruct const *header = Get_Frame(frame);
-        if (header != 0) {
-            return Rect(header->X, header->Y, header->Width, header->Height);
-        }
-        return unknown_empty_rect;
-    }
-    // Frame pixels (Width * Height bytes), or null.
-    void const *Get_Frame_Data(int frame) const
-    {
-        ShapeFileFrameStruct const *header = Get_Frame(frame);
-        if (header != 0 && header->DataOffset != 0) {
-            return (char const *)this + header->DataOffset;
-        }
-        return 0;
-    }
-    // Accessors (WWMouseClass sizes its save-under surfaces with them; the
-    // field reads must happen before the Bytes_Per_Pixel call there).
-    int Get_Width() const { return Width; }
-    int Get_Height() const { return Height; }
-
-    short unknown_00;       // +0x00
-    short Width;            // +0x02 largest frame size
-    short Height;           // +0x04
-    short FrameCount;       // +0x06
-    ShapeFileFrameStruct Frames[1];  // +0x08
-};
 
 class Mouse {
 public:
