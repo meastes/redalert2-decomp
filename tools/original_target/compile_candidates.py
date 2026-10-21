@@ -126,7 +126,8 @@ def compile_population(manifest_path, output, config, replacing=()):
     """Compile and strictly audit a frozen population.
 
     `replacing` lists accepted entries this population may supersede (an
-    identical original extent rewritten as more readable source); every other
+    identical original body rewritten as more readable source, which may also
+    claim the complete inventoried padding gap after it); every other
     overlap with accepted source is still refused.
     """
     started = time.monotonic(); output = Path(output).resolve()
@@ -145,7 +146,7 @@ def compile_population(manifest_path, output, config, replacing=()):
                         candidate['entry'] < r['entry'] + r['full_extent_bytes']
                         for r in catalog['regions'] if not (r['entry'] in replacing and
                                                             r['entry'] == candidate['entry'] and
-                                                            r['full_extent_bytes'] == candidate['region_bytes'])),
+                                                            r['body_bytes'] == candidate['body_bytes'])),
                 'Candidate overlaps accepted source')
     tools = check_toolchain(config, json.loads((REPOSITORY/'manifests/toolchain.json').read_bytes()))
     dependencies = {str(p.relative_to(REPOSITORY)): sha(p.read_bytes()) for p in
@@ -179,6 +180,18 @@ def compile_population(manifest_path, output, config, replacing=()):
         for candidate in ([by_method[name]] if separate else population['candidates']):
             result = compare_candidate(audit, coff, candidate, obj, options, variant); results.append(result)
             if result['status'] == 'extent-exact': chosen.setdefault(candidate['method'], result)
+    if population.get('single_variant') and not separate:
+        # A class unit compiles as one translation unit: members accepted under
+        # different options would be split into separate build groups and lose
+        # the cross-member inlining they were matched with. Keep the variant
+        # with the most exact members (earliest on ties).
+        exact = Counter(r['variant'] for r in results if r.get('status') == 'extent-exact')
+        if exact:
+            best = min(exact, key=lambda v: (-exact[v], v))
+            chosen = {}
+            for result in results:
+                if result.get('status') == 'extent-exact' and result['variant'] == best:
+                    chosen.setdefault(result['method'], result)
     report = dict(manifest=str(manifest_path), manifest_sha256=sha(manifest_path.read_bytes()),
                   source=str(source), source_sha256=sha(source.read_bytes()), results=results,
                   counts=dict(Counter(r['status'] for r in results)), unique_extent_exact=len(chosen),

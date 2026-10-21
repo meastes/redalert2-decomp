@@ -256,6 +256,9 @@ def main():
     for item in plan['sources']:
         for name, value in diff.SOURCE_REF.findall((REPOSITORY / item['draft']).read_text()):
             plan['references'].setdefault(name, value)
+    # Calls between members of the unit bind to the members' own entries.
+    for item in plan['sources']:
+        plan['references'].setdefault(item['symbol_prefix'], item['entry'])
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     catalog_path = REPOSITORY / 'manifests/original_target.json'
@@ -314,7 +317,7 @@ def main():
         for entry, bound, item in entries:
             path = REPOSITORY / item['draft']; text = path.read_text()
             body = audit.original(entry, int(bound['ranges'][0]['end_inclusive'], 16) + 1 - entry)
-            if entry in existing:
+            if entry in existing and existing[entry]['padding_bytes']:
                 count = existing[entry]['padding_bytes']
                 pad = audit.original(entry + len(body), count) if count else b''
                 provenance = gaps.get(entry + len(body)) if pad else None
@@ -334,6 +337,7 @@ def main():
                           inventory_sha256=sha((directory / 'functions.jsonl').read_bytes()),
                           gap_inventory_sha256=sha(gaps_path.read_bytes()), source_model='hand-written-' + plan['name'],
                           candidates=candidates, separate_units=bool(plan.get('separate_units')),
+                          single_variant=not plan.get('separate_units'),
                           **({'compiler_trial_options': plan['options']} if plan.get('options') else {}))
         label = directory.name; manifest_path = output / (label + '.json')
         manifest_path.write_text(json.dumps(population, indent=1))
