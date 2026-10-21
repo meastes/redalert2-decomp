@@ -57,7 +57,9 @@ def slot_names(class_name):
     by_name = {t['class_name']: t for t in tables if t['class_name'] and not t['object_offset']}
     symbols = {int(s['address'], 16): s['name'] for s in
                json.loads((REPOSITORY / 'manifests/symbols.json').read_text())['symbols']}
-    table = by_name[class_name]
+    table = by_name.get(class_name)
+    if table is None:
+        return {}     # no vtable: nothing virtual to name
     chain = [class_name] + [b['name'] for b in table['bases']]
     names = {}
     for index in range(len(table['slots'])):
