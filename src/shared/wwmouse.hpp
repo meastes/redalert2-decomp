@@ -20,32 +20,12 @@
 #define RA2_SHARED_WWMOUSE_HPP
 
 #include "shared/rect.hpp"
+#include "shared/mouse.hpp"
 #include "shared/shape_file.hpp"
 #include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
 
-class Mouse {
-public:
-    Mouse() {}
-    virtual ~Mouse() {}                                                         // slot 0  (+0x00)
-    virtual void Set_Cursor(Point2D const &hotspot, ShapeFileStruct const *cursor, int frame) = 0;  // slot 1 (+0x04)
-    virtual bool Is_Hidden() const = 0;                                         // slot 2  (+0x08)
-    virtual void Hide_Mouse() = 0;                                              // slot 3  (+0x0C)
-    virtual void Show_Mouse() = 0;                                              // slot 4  (+0x10)
-    virtual void Release_Mouse() = 0;                                           // slot 5  (+0x14)
-    virtual void Capture_Mouse() = 0;                                           // slot 6  (+0x18)
-    virtual bool Is_Captured() const = 0;                                       // slot 7  (+0x1C)
-    virtual void Conditional_Hide_Mouse(Rect region) = 0;                       // slot 8  (+0x20)
-    virtual void Conditional_Show_Mouse() = 0;                                  // slot 9  (+0x24)
-    virtual int Get_Mouse_State() const = 0;                                    // slot 10 (+0x28)
-    virtual int Get_Mouse_X() const = 0;                                        // slot 11 (+0x2C)
-    virtual int Get_Mouse_Y() const = 0;                                        // slot 12 (+0x30)
-    virtual Point2D Get_Mouse_XY() const = 0;                                   // slot 13 (+0x34)
-    virtual void Set_Mouse_XY(int x, int y) = 0;                                // slot 14 (+0x38)
-    virtual void Draw_Mouse(Surface *surface, bool issidebar = false) = 0;      // slot 15 (+0x3C)
-    virtual void Erase_Mouse(Surface *surface, bool issidebar = false) = 0;     // slot 16 (+0x40)
-    virtual void Convert_Coordinate(int &x, int &y) const = 0;                  // slot 17 (+0x44)
-};
+// Mouse (the abstract interface) is declared in shared/mouse.hpp.
 
 class WWMouseClass : public Mouse {
 public:
