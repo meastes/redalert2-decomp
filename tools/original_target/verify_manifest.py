@@ -178,7 +178,7 @@ class Audit:
         data = bytearray(section['data'])
         for offset, symbol_index, kind in section['relocs']:
             target = coff.symbols[symbol_index]; name = target['name']
-            matches = [v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))]
+            matches = sorted({v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))})
             if not matches and names[0].startswith('??_7') and kind == 6 and target['section'] == 0 \
                     and offset + 4 <= len(data) and not struct.unpack_from('<I', data, offset)[0]:
                 # A vtable slot naming a virtual function not recovered yet:
@@ -268,7 +268,22 @@ class Audit:
             return False
         names = [s['name'] for s in coff.symbols.values()
                  if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
-        if len(names) != 1 or not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
+        if len(names) != 1:
+            return False
+        if '?$' in names[0] and not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
+            # A template member instance whose kept definition is another
+            # original function (e.g. a hand-written assembly specialization
+            # VC6 still instantiates generically): bound to a code address
+            # that no candidate of this population claims.
+            references = {}
+            for candidate in candidates.values():
+                references.update(candidate.get('references', {}))
+            address = references.get(names[0])
+            claimed = {c['entry'] for c in candidates.values()}
+            code = self.pe.get_section_by_rva((address - self.base) & 0xffffffff) if address else None
+            if address is None or address in claimed or code is None or not code.Characteristics & 0x20:
+                return False
+        elif not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
             return False
         if names[0].startswith(('??_G', '??_E')):
             references = {}
@@ -400,7 +415,7 @@ class Audit:
                 # static) is allowed only when it is bound to an original address.
                 require(target_symbol['section'] != 0 or target_symbol['value'] == 0 or
                         target_symbol['name'] in row.get('references', {}), 'Unsupported common symbol')
-                matches = [local] if local is not None else [value for name, value in row.get('references', {}).items() if target_symbol['name'] == name or name.startswith('?') and target_symbol['name'].startswith(name)]
+                matches = [local] if local is not None else sorted({value for name, value in row.get('references', {}).items() if target_symbol['name'] == name or name.startswith('?') and target_symbol['name'].startswith(name)})
                 require(len(matches) == 1, 'Unbound/ambiguous original reference')
                 target = matches[0]
                 if local is not None:

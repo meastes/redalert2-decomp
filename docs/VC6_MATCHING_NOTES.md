@@ -57,6 +57,20 @@ starting points for the next class, not guarantees.
 - Some out-of-line functions are never called (inlined everywhere): they have
   no entry references and are accepted with alignment-bounded entry evidence.
 
+- A small helper written as an inline function and the same helper written as
+  a `#define` macro compile differently: SHA's rotate only matches as an
+  inline function.
+- Pass-by-value structs change argument passing: RLE_Blit only matches when
+  its last parameter is an 8-byte struct with a constructor (`BlitPair`), not
+  two ints, an `__int64` or a 12-byte struct.
+- A template member that the original implements in hand-written assembly is
+  still instantiated generically by VC6 even when the specialization is only
+  declared; the generic COMDAT is recorded as kept elsewhere (bound to the
+  assembly entry).
+- String literals are verified against the original bytes at their bound
+  address; a literal whose text differs is refused even when the code matches
+  (`"?:"`, not `"CD"`, in CDFileClass::Set_Search_Drives).
+
 ## Classes and virtual tables
 
 - Overloaded virtual functions share the vtable position of the first

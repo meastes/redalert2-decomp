@@ -103,10 +103,10 @@ def compare_candidate(audit, coff, candidate, obj, options, variant):
             if not start <= offset < end: continue
             offset -= start; target_symbol = coff.symbols[symbol_index]
             local = local_label_target(coff, target_symbol, symbol['section'], start, end, candidate['entry'])
-            matches = [local] if local is not None else [
+            matches = [local] if local is not None else sorted({
                 value for name, value in candidate.get('references', {}).items()
                 if target_symbol['name'] == name or
-                name.startswith('?') and target_symbol['name'].startswith(name)]
+                name.startswith('?') and target_symbol['name'].startswith(name)})
             require(len(matches) == 1 and kind in (6, 20) and offset + 4 <= len(actual),
                     'Unsupported/unbound/cross-extent relocation')
             target = matches[0]; addend = struct.unpack_from('<I', actual, offset)[0]
