@@ -336,6 +336,19 @@ def fit_convention(conv, params, popped, has_this):
     return conv, params
 
 
+CHAR = r"'(?:\\.|[^'\\])+'"
+
+
+def byte_global(body, symbol):
+    """True when Ghidra uses the global only as a character value."""
+    name = re.escape(symbol)
+    uses = len(re.findall(r'\b%s\b' % name, body))
+    chars = len(re.findall(r'\b%s\s*(?:==|!=|=)\s*%s' % (name, CHAR), body)) + \
+        len(re.findall(r'%s\s*(?:==|!=)\s*%s\b' % (CHAR, name), body)) + \
+        len(re.findall(r'\(char\)%s\b' % name, body))
+    return uses > 0 and chars == uses
+
+
 def seed(entry, inventory, accepted):
     text = inventory.decompiled(entry)
     if text is None:
@@ -392,6 +405,9 @@ def seed(entry, inventory, accepted):
         declarations.append('extern "C" undefined4 __cdecl %s(...);  // @ref _%s=%08x' % (library, library, address))
     for symbol in sorted(set(DATA.findall(body))):
         kind = 'void*' if 'PTR_' in symbol else 'char' if symbol.startswith('LAB_') else 'undefined4'
+        if kind == 'undefined4' and byte_global(body, symbol):
+            # Ghidra compares or assigns it as a character: a byte global.
+            declarations.append('extern "C" char %s;' % symbol); continue
         declarations.append('extern "C" %s %s%s;' % (kind, symbol, '[]' if kind == 'char' else ''))
     for symbol in sorted(set(STRING.findall(body))):
         declarations.append('extern "C" %s %s[];' % ('wchar16' if symbol.startswith('u_') else 'char', symbol))
