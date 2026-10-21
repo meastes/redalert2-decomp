@@ -567,6 +567,76 @@
    "mangled_prefix": "?Open@CCFileClass@@UAEHPBDH@Z",
    "kind": "method",
    "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "0069b010",
+   "name": "Straw::~Straw",
+   "mangled_prefix": "??1Straw@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0069b050",
+   "name": "Straw::Get_From",
+   "mangled_prefix": "?Get_From@Straw@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0069b0a0",
+   "name": "Straw::Get",
+   "mangled_prefix": "?Get@Straw@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0049ed40",
+   "name": "Straw::`scalar deleting destructor'",
+   "mangled_prefix": "??_GStraw@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0060ea60",
+   "name": "Pipe::~Pipe",
+   "mangled_prefix": "??1Pipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0060eaa0",
+   "name": "Pipe::Put_To",
+   "mangled_prefix": "?Put_To@Pipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0060eaf0",
+   "name": "Pipe::Put",
+   "mangled_prefix": "?Put@Pipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0060eb10",
+   "name": "Pipe::Flush",
+   "mangled_prefix": "?Flush@Pipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0049edb0",
+   "name": "Pipe::`scalar deleting destructor'",
+   "mangled_prefix": "??_GPipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "0046cb80",
+   "name": "Pipe::End",
+   "mangled_prefix": "?End@Pipe@@",
+   "kind": "method",
+   "evidence": "Straw/Pipe stream chain"
   }
  ]
 }
