@@ -32,30 +32,32 @@ identical to CrossOver.
 
 ## Next work, in order
 
-1. **Pass 5 bodies** (`inventory/seeded-pass5`, in progress or done): Ghidra
-   flagged operator new/delete and two other returning functions as no-return,
-   splitting 3,249 bodies. `repair_bodies.py` merged 2,797 from original bytes
-   (2,775 applied by `ghidra/RepairBodies.java`, exported with `-noanalysis`).
-   When the export completes: put `seeded-pass5` first in `inventory.PASSES`,
-   run `refine_gaps.py` on it, sweep the repaired entries, promote. Pass 4
-   (`FixNoReturn.java` with fixup) merged neighbours and is not used.
-2. **Unified sweep** `build/sweep2` (all unrecovered functions, improved
-   generator) is resumable; promote its exact rows with `promote_sweep.py`.
-3. **Class work** (readable source; see `docs/VC6_MATCHING_NOTES.md`):
-   - RawFileClass: 15 methods accepted; constructor, destructor and both
-     scalar deleting destructors plus FileClass defaults are drafted in
-     `build/class-work/RawFileClass/` and plan `rawfileclass-plan-v4.json`
-     (needs pass 5 for the FileClass deleting destructor's bound). The audit
-     accepts compiler COMDAT copies (vtables, deleting destructors) only when
-     they equal original bytes at their bound address.
-   - BufferIOFileClass: 13 methods accepted; constructors pending (same path).
-   - Next: CDFileClass (search drives, 0x46F000-0x470400), MixFileClass, then
-     CCFileClass (0x469000-0x469400) which serves files from mixfiles.
-4. Near-miss queue (score >= 75) with `diff_candidate.py --watch`; run
-   `permute_seeds.py` on it for signedness.
+State (2026-10-20, late): 259,703 matched body bytes (6.89%). Readable class
+source complete for the file family: FileClass/RawFileClass (23 functions,
+RawFile.cpp), BufferIOFileClass (17), CDFileClass (6 core), CCFileClass (14),
+Buffer (8). Inventory pass 5 (repaired no-return splits) is primary.
 
-Interactive compiles use `private/original-target.interactive.json` (own Wine
-prefix and lock) so they never wait behind sweeps.
+1. **Sweeps** (resumable, promote with `promote_sweep.py`, then
+   `organize_by_class.py`, build, commit):
+   `build/sweep-pass5b` (repaired bodies, sweep-b prefix) and `build/sweep2`
+   (all unrecovered). About 25% of repaired bodies match from seeds.
+2. **Workers** (background subagents, outputs in `build/class-work/`):
+   INIClass (`INIClass/plan.json`) and VectorClass/DynamicVectorClass templates
+   (`Vectors/plan.json`). Review their drafts, copy proposed headers into
+   `src/shared/`, run `accept_sources.py` on the plans, build, commit.
+3. **Class work queue**: CD/DiskSwap (needed for CCFileClass::Error at
+   0x469000), CDFileClass search-drive statics (0x46F8C0-0x46FE70,
+   0x470090-0x4702B0), MixFileClass (0x595AA0 area), Straw/Pipe family,
+   then larger subsystems by original source file
+   (`docs/ORIGINAL_SOURCE_FILES.md`: files are linked alphabetically).
+4. Near misses: `permute_seeds.py` on sweep rows scoring >= 75.
+
+Workflow per class: header with `// +0xNN` members in `src/shared/`, drafts
+with `class_seed.py`, iterate with `diff_candidate.py` (concatenate the unit
+and pass `--symbol` when methods inline each other), accept the whole unit in
+address order with `accept_sources.py`, full build, commit. Record names in
+`manifests/symbols.json`. Rules that made classes match:
+`docs/VC6_MATCHING_NOTES.md`.
 
 ## Environment
 
