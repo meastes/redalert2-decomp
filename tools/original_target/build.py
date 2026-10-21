@@ -88,7 +88,29 @@ def wine_command(config, directory, lines, name, timeout=180):
     return receipt
 
 
-def wine_parallel(config, directory, units, name, timeout=1800):
+def kill_hung_compilers(marker, limit, done, killed):
+    """Kill CL.EXE processes working in `marker` for longer than `limit` s.
+
+    Under heavy load Wine occasionally leaves a compiler hung on a file it
+    compiles in well under a second otherwise; the session then continues
+    with the next unit and the caller retries the failed ones.
+    """
+    while not done.wait(15):
+        listing = subprocess.run(['ps', '-axo', 'pid=,etime=,command='], capture_output=True, text=True).stdout
+        for line in listing.splitlines():
+            parts = line.split(None, 2)
+            if len(parts) < 3 or 'CL.EXE' not in parts[2] or marker not in parts[2]:
+                continue
+            fields = parts[1].replace('-', ':').split(':')
+            seconds = 0
+            for value, scale in zip(reversed(fields), (1, 60, 3600, 86400)):
+                seconds += int(value) * scale
+            if seconds > limit:
+                subprocess.run(['kill', '-9', parts[0]], capture_output=True)
+                killed.append(parts[2][:300])
+
+
+def wine_parallel(config, directory, units, name, timeout=3600, hang_seconds=600):
     """Run independent command units in concurrent Wine sessions.
 
     Each unit is a list of script lines (one compile and its exit-code
@@ -103,15 +125,23 @@ def wine_parallel(config, directory, units, name, timeout=1800):
         shards[index % count].extend(unit)
     invocations = [wine_invocation(config, directory, shard + ['exit /b 0'], '%s-%d' % (name, i), 'tmp-%d' % i)
                    for i, shard in enumerate(shards)]
+    import threading
     before = time.monotonic()
     with Path(config['lock']).open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         waited = time.monotonic()-before
         started = time.monotonic()
-        with ThreadPoolExecutor(count) as pool:
-            receipts = list(pool.map(lambda item: run(item[1][0], directory, '%s-%d' % (name, item[0]), item[1][1], timeout),
-                                     enumerate(invocations)))
-    receipt = dict(sessions=receipts, seconds=time.monotonic()-started, lock_wait_seconds=waited)
+        done = threading.Event(); killed = []
+        watchdog = threading.Thread(target=kill_hung_compilers, args=(win(directory), hang_seconds, done, killed))
+        watchdog.start()
+        try:
+            with ThreadPoolExecutor(count) as pool:
+                receipts = list(pool.map(lambda item: run(item[1][0], directory, '%s-%d' % (name, item[0]), item[1][1], timeout),
+                                         enumerate(invocations)))
+        finally:
+            done.set(); watchdog.join()
+    receipt = dict(sessions=receipts, seconds=time.monotonic()-started, lock_wait_seconds=waited,
+                   killed_hung_compilers=killed)
     write_json(directory/(name+'-command.json'), receipt)
     return receipt
 
@@ -151,7 +181,12 @@ def compile_sources(config, catalog, destination):
         units.append(['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
                       '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%'])
         planned.append((population, options, rows, directory, source, obj))
-    session = wine_parallel(config, destination, units, 'compile', timeout=1800)
+    session = wine_parallel(config, destination, units, 'compile')
+    failed = [i for i, p in enumerate(planned) if not (p[3]/'returncode.txt').exists() or
+              (p[3]/'returncode.txt').read_text().strip() != '0']
+    if failed and session['killed_hung_compilers']:
+        # Only a killed (hung) compiler earns a retry; real errors still fail.
+        session['retry'] = wine_parallel(config, destination, [units[i] for i in failed], 'compile-retry')
     outputs, receipts = [], []
     for index, (population, options, rows, directory, source, obj) in enumerate(planned):
         returncode = int((directory/'returncode.txt').read_text().strip())
@@ -161,7 +196,8 @@ def compile_sources(config, catalog, destination):
                              object_sha256=sha(obj.read_bytes())))
         outputs.append((rows,obj))
     print('Compiled %d groups (%d tracked sources) in %d sessions, %.1fs'%(
-        len(planned), sum(len(p[2]) for p in planned), len(session['sessions']), session['seconds']), flush=True)
+        len(planned), sum(len(p[2]) for p in planned), len(session['sessions']),
+        session['seconds'] + session.get('retry', {}).get('seconds', 0)), flush=True)
     write_json(destination/'compile-receipt.json', dict(session=session, groups=receipts))
     return outputs
 

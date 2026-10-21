@@ -12,6 +12,7 @@ import struct
 import time
 
 from build import check_toolchain, wine_command, win, write_json
+from verify_manifest import local_label_target
 from canonical import sha, validate_headers, validate_includes
 from coff import Coff
 from verify_manifest import Audit, require, TARGET_SHA256
@@ -101,9 +102,11 @@ def compare_candidate(audit, coff, candidate, obj, options, variant):
         for offset, symbol_index, kind in section['relocs']:
             if not start <= offset < end: continue
             offset -= start; target_symbol = coff.symbols[symbol_index]
-            matches = [value for name, value in candidate.get('references', {}).items()
-                       if target_symbol['name'] == name or
-                       name.startswith('?') and target_symbol['name'].startswith(name)]
+            local = local_label_target(coff, target_symbol, symbol['section'], start, end, candidate['entry'])
+            matches = [local] if local is not None else [
+                value for name, value in candidate.get('references', {}).items()
+                if target_symbol['name'] == name or
+                name.startswith('?') and target_symbol['name'].startswith(name)]
             require(len(matches) == 1 and kind in (6, 20) and offset + 4 <= len(actual),
                     'Unsupported/unbound/cross-extent relocation')
             target = matches[0]; addend = struct.unpack_from('<I', actual, offset)[0]

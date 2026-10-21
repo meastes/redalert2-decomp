@@ -249,7 +249,7 @@ def main():
     parser.add_argument('--config', type=Path, default=REPOSITORY / 'private/original-target.local.json')
     args = parser.parse_args()
     from compile_candidates import compile_population
-    from verify_manifest import Audit, TARGET_SHA256
+    from verify_manifest import Audit, TARGET_SHA256, switch_data_start
     plan = json.loads(args.plan.read_text())
     # A plan is one unit: in-source @ref bindings of any draft apply to all.
     plan.setdefault('references', {})
@@ -325,7 +325,10 @@ def main():
             else:
                 pad_hex, provenance = gap_padding(audit.original, gaps, entry + len(body))
             region = body + bytes.fromhex(pad_hex)
-            candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path),
+            # A plan-stated bound may end in the switch tables the code indexes.
+            code_size = switch_data_start(audit.decoder, body, entry) if item.get('body_bytes') else None
+            switch = {'switch_data_bytes': len(body) - code_size} if code_size else {}
+            candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path), **switch,
                                    source_sha256=sha(path.read_bytes()), symbol_prefix=item['symbol_prefix'],
                                    references=dict(bind(with_headers(text), known),
                                                    **{k: int(v, 16) for k, v in plan.get('references', {}).items()}),
@@ -368,6 +371,8 @@ def main():
         for row in accepted['accepted']:
             item = items[row['entry']]
             region = {k: row.get(k, {}) for k in keys}
+            if row.get('switch_data_bytes'):
+                region['switch_data_bytes'] = row['switch_data_bytes']
             region.update(source=item['source'], population=population_id,
                           padding_sha256=sha(bytes.fromhex(row['padding_hex'])),
                           boundary_confidence='Frozen independent analysis hypothesis; exact compiler extent, not certified function',
