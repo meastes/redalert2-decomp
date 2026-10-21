@@ -42,6 +42,8 @@
 #include "shared/crt_string.hpp"
 
 extern "C" unsigned int __cdecl strlen(char const *string);
+extern "C" char *__cdecl strchr(char const *string, int character);
+extern "C" char *__cdecl strncpy(char *destination, char const *source, unsigned int count);
 extern "C" char *__cdecl _strdup(char const *string);
 extern "C" void __cdecl free(void *block);
 extern "C" void __cdecl qsort(void *base, unsigned int count, unsigned int width,
@@ -50,13 +52,16 @@ extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
 extern "C" int __cdecl sscanf(char const *buffer, char const *format, ...);
 extern "C" int __cdecl atoi(char const *string);
 extern "C" int __cdecl tolower(int character);
-#pragma intrinsic(strlen)
+extern "C" int __cdecl toupper(int character);
+extern "C" void *__cdecl memset(void *destination, int value, unsigned int count);
+#pragma intrinsic(strlen, memset)
 
 // Westwood's heap string (only the parts INIClass uses). A null buffer reads
 // as the empty string.
 class Wstring {
 public:
     Wstring(char const *string);                // 0x0076D920
+    Wstring &operator=(char const *string);     // 0x0076DBC0
     operator char const *() const;              // 0x0076E730
 
 private:
@@ -369,11 +374,43 @@ int __cdecl IndexClass<INDEX, T>::search_compfunc(void const *left, void const *
 
 #include "shared/file_straw.hpp"
 #include "shared/file_pipe.hpp"
+#include "shared/cache_straw.hpp"
+
+// Reads one line (through LF, CR dropped, at most length - 1 bytes kept) and
+// sets eof when the source is exhausted; returns the kept length (0x00639670).
+int __fastcall Read_Line(Straw &file, char *buffer, int length, bool &eof);
+
+// Value types read and written by the INIClass typed accessors. Field names
+// are hypotheses; only the layouts (consecutive 32-bit members) are observed.
+struct INIRect {
+    int X;          // +0x00
+    int Y;          // +0x04
+    int Width;      // +0x08
+    int Height;     // +0x0C
+};
+
+struct INIPoint2D {
+    int X;          // +0x00
+    int Y;          // +0x04
+};
+
+struct INIPoint3D {
+    int X;          // +0x00
+    int Y;          // +0x04
+    int Z;          // +0x08
+};
+
+struct INIVector3 {
+    float X;        // +0x00
+    float Y;        // +0x04
+    float Z;        // +0x08
+};
 
 class INIClass {
 public:
     // Comment line kept for re-saving: a heap string and the next line.
     struct INIComment {
+        INIComment() : Value(0), Next(0) {}
         char *Value;
         INIComment *Next;
     };
@@ -396,7 +433,7 @@ public:
     };
 
     struct INISection : public Node<INISection *> {
-        INISection(char *name) : Name(name), Comments(0) {}
+        INISection(char *name, INIComment *comments = 0) : Name(name), Comments(comments) {}
         virtual ~INISection();
 
         // Index key: CRC of the section name.
@@ -427,8 +464,8 @@ public:
     // Load(Straw &) 0x0050BC30 and Save(Pipe &) 0x0050C620 are not recovered
     // yet; their return types are inferred from the FileClass wrappers.
     bool Clear(char const *section = 0, char const *entry = 0);
-    int Load(FileClass &file, int merge);
-    int Load(Straw &straw, int merge);
+    int Load(FileClass &file, bool keep_comments);
+    int Load(Straw &file, bool keep_comments);
     int Save(FileClass &file) const;
     int Save(Pipe &pipe) const;
 
@@ -446,6 +483,42 @@ public:
     int Get_Int(Wstring const &section, Wstring const &entry, int defvalue = 0) const;
 
     bool Put_String(char const *section, char const *entry, char const *string);
+    bool Put_String(Wstring const &section, Wstring const &entry, Wstring const &string);
+    bool Put_Rect(char const *section, char const *entry, INIRect const &value);
+    bool Put_Rect(Wstring const &section, Wstring const &entry, INIRect const &value);
+    bool Put_Hex(char const *section, char const *entry, int number);
+    bool Put_Hex(Wstring const &section, Wstring const &entry, int number);
+    bool Put_Double(char const *section, char const *entry, double number);
+    bool Put_Double(Wstring const &section, Wstring const &entry, double number);
+    bool Put_Bool(char const *section, char const *entry, bool value);
+    bool Put_Bool(Wstring const &section, Wstring const &entry, bool value);
+    bool Put_Point(char const *section, char const *entry, INIPoint2D const &value);
+    bool Put_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &value);
+    bool Put_Point(char const *section, char const *entry, INIPoint3D const &value);
+    bool Put_Point(Wstring const &section, Wstring const &entry, INIPoint3D const &value);
+    bool Put_Vector(char const *section, char const *entry, INIVector3 const &value);
+    bool Put_Vector(Wstring const &section, Wstring const &entry, INIVector3 const &value);
+    bool Put_Time(char const *section, char const *entry, int ticks);
+    int Get_Hex(char const *section, char const *entry, int defvalue = 0) const;
+    double Get_Double(char const *section, char const *entry, double defvalue = 0.0) const;
+    bool Get_Bool(char const *section, char const *entry, bool defvalue = false) const;
+    INIRect Get_Rect(char const *section, char const *entry, INIRect const &defvalue) const;
+    INIRect Get_Rect(Wstring const &section, Wstring const &entry, INIRect const &defvalue) const;
+    INIPoint2D Get_Point(char const *section, char const *entry, INIPoint2D const &defvalue) const;
+    INIPoint2D Get_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &defvalue) const;
+    INIPoint3D Get_Point(char const *section, char const *entry, INIPoint3D const &defvalue) const;
+    INIPoint3D Get_Point(Wstring const &section, Wstring const &entry, INIPoint3D const &defvalue) const;
+    INIVector3 Get_Vector(char const *section, char const *entry, INIVector3 const &defvalue) const;
+    INIVector3 Get_Vector(Wstring const &section, Wstring const &entry, INIVector3 const &defvalue) const;
+    int Get_String(char const *section, char const *entry, char const *defvalue, char *buffer, int size) const;
+    int Get_String(Wstring const &section, Wstring const &entry, Wstring const &defvalue, Wstring &result) const;
+
+    // Line helpers used by Load (explicit fastcall, like the rest of the
+    // game's non-member code).
+    static char *__fastcall Locate_Line_Comment(char *line, int &equals_column, int &value_column,
+                                                int &comment_column);
+    static void __fastcall Strip_Comments(char *buffer);
+    static bool __fastcall Is_Section_Header(char const *line);
 
 private:
     List<INISection *> SectionList;             // +0x04
