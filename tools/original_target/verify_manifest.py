@@ -107,7 +107,7 @@ class Audit:
     def original_duplicate(self, coff, index, section, candidates):
         """A compiler COMDAT that duplicates original bytes exactly.
 
-        Constructors, destructors and inline functions make VC6 emit
+        Constructors, destructors, inline functions and string literals make VC6 emit
         per-translation-unit COMDAT copies the original linker folded: class
         vtables (`??_7Class@@6B@`, read-only data) and compiler-generated
         functions such as scalar deleting destructors (`??_G...`). Such a
@@ -117,8 +117,10 @@ class Audit:
         there. Anything else still refuses.
         """
         flags = section['flags']
-        if not flags & 0x1000 or flags & 0x80000000 or not flags & 0x60:
+        if not flags & 0x1000 or not flags & 0x60:
             return False
+        if flags & 0x80000000 and flags & 0x20:
+            return False        # writable data is fine (VC6 string literals), writable code is not
         names = [s['name'] for s in coff.symbols.values()
                  if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
         if len(names) != 1:
@@ -141,6 +143,38 @@ class Audit:
             value = matches[0] + addend - (address + offset + 4 if kind == 20 else 0)
             struct.pack_into('<I', data, offset, value & 0xffffffff)
         return bytes(data) == self.original(address, len(data))
+
+    def kept_elsewhere(self, coff, index, section, candidates):
+        """Compiler-generated special functions whose kept copy is elsewhere.
+
+        Every object file that needs a class vtable or an array of objects
+        emits its own COMDAT copy of the compiler-generated deleting
+        destructor (??_G/??_E) or array iterator (??_H/??_I); the original
+        linker kept one copy, often compiled in another file with different
+        inlining. Such a section is omitted (never transferred, never
+        credited) only when it is a COMDAT code section defining exactly one of
+        these manglings and, for deleting destructors, the name or its alias
+        is bound to an original address (the kept copy). Each omission is
+        recorded in the audit result.
+        """
+        if not section['flags'] & 0x1000 or not section['flags'] & 0x20:
+            return False
+        names = [s['name'] for s in coff.symbols.values()
+                 if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
+        if len(names) != 1 or not names[0].startswith(('??_G', '??_E', '??_H', '??_I')):
+            return False
+        if names[0].startswith(('??_G', '??_E')):
+            references = {}
+            for candidate in candidates.values():
+                references.update(candidate.get('references', {}))
+            aliases = {names[0], '??_E' + names[0][4:], '??_G' + names[0][4:]}
+            if not any(n in references or any(r.startswith('?') and n.startswith(r) for r in references)
+                       for n in aliases):
+                return False
+        if not hasattr(self, 'kept_elsewhere_omitted'):
+            self.kept_elsewhere_omitted = []
+        self.kept_elsewhere_omitted.append(names[0])
+        return True
 
     def audit(self, manifest_path):
         manifest = self.document(manifest_path)
@@ -216,6 +250,8 @@ class Audit:
                     if section['flags'] & 0x20:
                         if index not in mapped and self.original_duplicate(coff, index, section, candidates):
                             continue
+                        if index not in mapped and self.kept_elsewhere(coff, index, section, candidates):
+                            continue
                         intervals = sorted(mapped.get(index, []))
                         covered = 0
                         for first, last in intervals:
@@ -237,7 +273,10 @@ class Audit:
                 offset -= start
                 require(offset + 4 <= len(actual) and kind in (6, 20), 'Unsupported/cross-extent relocation')
                 target_symbol = coff.symbols[symbol_index]
-                require(target_symbol['section'] != 0 or target_symbol['value'] == 0, 'Unsupported common symbol')
+                # A common symbol (uninitialized data such as a function-local
+                # static) is allowed only when it is bound to an original address.
+                require(target_symbol['section'] != 0 or target_symbol['value'] == 0 or
+                        target_symbol['name'] in row.get('references', {}), 'Unsupported common symbol')
                 matches = [value for name, value in row.get('references', {}).items() if target_symbol['name'] == name or name.startswith('?') and target_symbol['name'].startswith(name)]
                 require(len(matches) == 1, 'Unbound/ambiguous original reference')
                 target = matches[0]
@@ -274,7 +313,8 @@ class Audit:
         for field, reported in [('body_bytes', 'body_bytes'), ('padding_bytes', 'frozen_padding_bytes'), ('full_extent_bytes', 'full_extent_bytes')]:
             require(totals[field] == manifest[reported], 'Manifest total differs: ' + field)
         return dict(status='verified-exact-intervals-and-provenance', manifest=str(self.path(manifest_path)), manifest_sha256=self.sha(self.read(manifest_path)), executable_sha256=TARGET_SHA256, **totals, source_function_boundaries_certified=False, regions=result,
-                    discarded_compiler_output=getattr(self, 'discarded_outputs', {}))
+                    discarded_compiler_output=getattr(self, 'discarded_outputs', {}),
+                    compiler_generated_kept_elsewhere=sorted(set(getattr(self, 'kept_elsewhere_omitted', []))))
 
 
 def main():

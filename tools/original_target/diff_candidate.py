@@ -67,8 +67,13 @@ def known_references(catalog):
     if classes.exists():
         for table in json.loads(classes.read_text())['vtables']:
             name = table['class_name']
-            if name and not table['object_offset'] and re.fullmatch(r'\w+', name):
-                references.setdefault('??_7%s@@6B@' % name, int(table['vtable'], 16))
+            if name and not table['object_offset'] and re.fullmatch(r'\w+(::\w+)*', name):
+                mangled = '@'.join(reversed(name.split('::')))
+                references.setdefault('??_7%s@@6B@' % mangled, int(table['vtable'], 16))
+                # Slot 0 holds the deleting destructor (vector name aliases scalar).
+                if table['slots']:
+                    references.setdefault('??_E%s@@' % mangled, int(table['slots'][0], 16))
+                    references.setdefault('??_G%s@@' % mangled, int(table['slots'][0], 16))
     symbols = root / 'symbols.json'
     if symbols.exists():
         for item in json.loads(symbols.read_text())['symbols']:
