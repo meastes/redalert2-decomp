@@ -154,27 +154,34 @@ def compile_population(manifest_path, output, config, replacing=()):
     source = output / 'candidates.cpp'
     source.write_bytes(b'\n'.join(audit.read(c['source']) for c in population['candidates']))
     commands = []; objects = []
+    separate = bool(population.get('separate_units'))
+    compiler = '"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '
     for variant, options in enumerate(selected_options):
-        directory = output / str(variant); directory.mkdir(); obj = directory/'candidates.obj'; objects.append(obj)
-        args = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3', *options,
-                '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(source)]
-        commands += ['"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '+' '.join('"'+x+'"' for x in args) +
-                     ' >"'+win(directory/'compiler.log')+'" 2>&1',
-                     '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%']
-    command = wine_command(config, output, commands + ['exit /b 0'], 'compile-candidates')
+        directory = output / str(variant); directory.mkdir()
+        units = ([(c['method'], audit.path(c['source'])) for c in population['candidates']] if separate
+                 else [('candidates', source)])
+        for name, unit in units:
+            obj = directory/(name+'.obj'); objects.append((variant, options, name, obj))
+            args = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3', *options,
+                    '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(unit)]
+            commands += [compiler + ' '.join('"'+x+'"' for x in args) +
+                         ' >"'+win(directory/(name+'.log'))+'" 2>&1',
+                         '>"'+win(directory/(name+'.returncode.txt'))+'" echo %errorlevel%']
+    command = wine_command(config, output, commands + ['exit /b 0'], 'compile-candidates', timeout=3600)
     comparison_start = time.monotonic(); results = []; chosen = {}
-    for variant, (obj, options) in enumerate(zip(objects, selected_options)):
-        rc = int((obj.parent/'returncode.txt').read_text().strip())
+    by_method = {c['method']: c for c in population['candidates']}
+    for variant, options, name, obj in objects:
+        rc = int((obj.parent/(name+'.returncode.txt')).read_text().strip())
         if rc or not obj.exists():
-            results.append(dict(variant=variant, status='batch-compile-failed', returncode=rc)); continue
+            results.append(dict(variant=variant, status='batch-compile-failed', returncode=rc, unit=name)); continue
         coff = Coff(obj.read_bytes())
-        for candidate in population['candidates']:
+        for candidate in ([by_method[name]] if separate else population['candidates']):
             result = compare_candidate(audit, coff, candidate, obj, options, variant); results.append(result)
             if result['status'] == 'extent-exact': chosen.setdefault(candidate['method'], result)
     report = dict(manifest=str(manifest_path), manifest_sha256=sha(manifest_path.read_bytes()),
                   source=str(source), source_sha256=sha(source.read_bytes()), results=results,
                   counts=dict(Counter(r['status'] for r in results)), unique_extent_exact=len(chosen),
-                  trial_options=selected_options,
+                  trial_options=selected_options, separate_units=bool(population.get('separate_units')),
                   compiler=tools, command=command, authored_dependencies=dependencies,
                   comparison_seconds=time.monotonic()-comparison_start)
     report_path=output/'report.json';write_json(report_path, report)

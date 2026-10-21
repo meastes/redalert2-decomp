@@ -97,15 +97,18 @@ def check_toolchain(config, pinned):
 
 
 def compile_sources(config, catalog, destination):
+    from canonical import compile_group_key, separate_unit_populations
     groups = OrderedDict()
+    separate = separate_unit_populations(catalog)
     for row in sorted(catalog['regions'], key=lambda r:r['source_order']):
-        groups.setdefault((row['population'],tuple(row['options'])), []).append(row)
+        groups.setdefault(compile_group_key(row, separate), []).append(row)
     # One CrossOver session runs every group: session startup (~5.5s) dominated
     # the former one-session-per-group build. Each group keeps its own source,
     # object, compiler log and exit code; a failure in any group fails the build.
     compiler = win(Path(config['compiler_directory'])/'CL.EXE')
     lines, planned = [], []
-    for index, ((population, options), rows) in enumerate(groups.items()):
+    for index, (key, rows) in enumerate(groups.items()):
+        population, options = key[0], key[1]
         directory = destination/('compile-%03d'%index); directory.mkdir()
         source = directory/'accepted.cpp'
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
