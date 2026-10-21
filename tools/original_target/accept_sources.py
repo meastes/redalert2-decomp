@@ -162,6 +162,8 @@ def bind(text, known):
             continue
         if name.startswith(('??_7', '??_E', '??_G')):
             word = name[4:].split('@')[0]       # vtable/destructor of a class the source mentions
+        elif name.startswith(('??0', '??1')):
+            word = name[3:].split('@')[0]       # constructor/destructor of a mentioned class
         else:
             word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
         if word and re.search(r'\b%s\b' % re.escape(word), text):

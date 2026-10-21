@@ -308,6 +308,34 @@
    "mangled_prefix": "??0RawFileClass@@QAE@PBD@Z",
    "kind": "constructor",
    "evidence": "stores the name without copying"
+  },
+  {
+   "address": "0042f200",
+   "name": "BufferIOFileClass::BufferIOFileClass(char const *)",
+   "mangled_prefix": "??0BufferIOFileClass@@QAE@PBD@Z",
+   "kind": "constructor",
+   "evidence": "unbuffered file with a name"
+  },
+  {
+   "address": "0042f2f0",
+   "name": "BufferIOFileClass::BufferIOFileClass()",
+   "mangled_prefix": "??0BufferIOFileClass@@QAE@XZ",
+   "kind": "constructor",
+   "evidence": "unbuffered unnamed file"
+  },
+  {
+   "address": "0042f350",
+   "name": "BufferIOFileClass::~BufferIOFileClass",
+   "mangled_prefix": "??1BufferIOFileClass@@",
+   "kind": "destructor",
+   "evidence": "Free() then ~RawFileClass"
+  },
+  {
+   "address": "0042fdf0",
+   "name": "BufferIOFileClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GBufferIOFileClass@@",
+   "kind": "destructor",
+   "evidence": "compiler generated"
   }
  ]
 }
