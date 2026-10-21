@@ -92,7 +92,13 @@ def compare_candidate(audit, coff, candidate, obj, options, variant):
     return row
 
 
-def compile_population(manifest_path, output, config):
+def compile_population(manifest_path, output, config, replacing=()):
+    """Compile and strictly audit a frozen population.
+
+    `replacing` lists accepted entries this population may supersede (an
+    identical original extent rewritten as more readable source); every other
+    overlap with accepted source is still refused.
+    """
     started = time.monotonic(); output = Path(output).resolve()
     require(not output.exists() and any(output.is_relative_to(REPOSITORY / name) and
             output != REPOSITORY / name for name in ('private', 'build')), 'Output must be new ignored directory')
@@ -107,7 +113,10 @@ def compile_population(manifest_path, output, config):
         validate_includes(audit.read(candidate['source']), headers)
         require(not any(r['entry'] < candidate['entry'] + candidate['region_bytes'] and
                         candidate['entry'] < r['entry'] + r['full_extent_bytes']
-                        for r in catalog['regions']), 'Candidate overlaps accepted source')
+                        for r in catalog['regions'] if not (r['entry'] in replacing and
+                                                            r['entry'] == candidate['entry'] and
+                                                            r['full_extent_bytes'] == candidate['region_bytes'])),
+                'Candidate overlaps accepted source')
     tools = check_toolchain(config, json.loads((REPOSITORY/'manifests/toolchain.json').read_bytes()))
     dependencies = {str(p.relative_to(REPOSITORY)): sha(p.read_bytes()) for p in
                     [Path(__file__), *[Path(__file__).with_name(n) for n in
