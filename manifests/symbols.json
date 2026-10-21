@@ -637,6 +637,55 @@
    "mangled_prefix": "?End@Pipe@@",
    "kind": "method",
    "evidence": "Straw/Pipe stream chain"
+  },
+  {
+   "address": "00773900",
+   "name": "FileStraw::~FileStraw",
+   "mangled_prefix": "??1FileStraw@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "007738a0",
+   "name": "FileStraw::Get",
+   "mangled_prefix": "?Get@FileStraw@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "0046cbb0",
+   "name": "FileStraw::`scalar deleting destructor'",
+   "mangled_prefix": "??_GFileStraw@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "00773790",
+   "name": "FilePipe::~FilePipe",
+   "mangled_prefix": "??1FilePipe@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "007737c0",
+   "name": "FilePipe::End",
+   "mangled_prefix": "?End@FilePipe@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "007737f0",
+   "name": "FilePipe::Put",
+   "mangled_prefix": "?Put@FilePipe@@",
+   "kind": "method",
+   "evidence": "file stream"
+  },
+  {
+   "address": "0046cbd0",
+   "name": "FilePipe::`scalar deleting destructor'",
+   "mangled_prefix": "??_GFilePipe@@",
+   "kind": "method",
+   "evidence": "file stream"
   }
  ]
 }
