@@ -210,7 +210,8 @@ class Audit:
         if section['relocs']:
             return False
         defined = [(s['value'], s['name']) for s in coff.symbols.values()
-                   if s['section'] == index and s['storage'] == 2]
+                   if s['section'] == index and (s['storage'] == 2 or
+                                                s['storage'] == 3 and not s['name'].startswith('.'))]
         if not defined:
             return False
         references = {}

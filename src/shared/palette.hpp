@@ -32,6 +32,10 @@ public:
     RGBClass &operator[](int index) { return Palette[index % 256]; }
     RGBClass const &operator[](int index) const { return Palette[index % 256]; }
 
+    // Makes this the current palette (0x00496120; a copy into 0x00851CC8
+    // when it is not that palette already; name is a hypothesis).
+    void Set();
+
     RGBClass Palette[256];  // +0x000
 };
 

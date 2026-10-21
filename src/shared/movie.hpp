@@ -80,9 +80,11 @@ extern int unknown_message_count_a52298;
 bool VQA_Unknown_0071C590();                                // 0x0071C590 one window message
 
 // Player callbacks given to the VQA library through the configuration.
+int __cdecl VQA_Unknown_0071D490(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
 int __cdecl VQA_Unknown_0071D640(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
 int __fastcall VQA_Unknown_0071D660(VQAHandle *handle, int unknown2, int unknown3, int unknown4);
 int __cdecl VQA_Unknown_0071D680(VQAHandle *handle, int request, int unknown3, int unknown4);
+int __cdecl VQA_Unknown_0071D6E0(VQAHandle *handle, int event, int unknown3, int unknown4);
 
 // The VQA player object (VQA unit 0x0071C320-0x0071DC0F; class name
 // unknown, 0x54C bytes from the constructor's stores).
@@ -109,10 +111,21 @@ public:
     void Unknown_0071D2C0(int unknown1, unsigned unknown2);   // 0x0071D2C0
     int Unknown_0071D300();                                // 0x0071D300 (width)
     int Unknown_0071D310();                                // 0x0071D310 (height)
-    void Unknown_0071D320();                               // 0x0071D320 callback +0x538
+    int Unknown_0071D320();                                // 0x0071D320 callback +0x538
     void Unknown_0071D330();                               // 0x0071D330 callback +0x53C
-    int Unknown_0071CA00(int unknown1, int unknown2, int unknown3);   // 0x0071CA00
-    int Unknown_0071D4B0(int unknown1, int unknown2, int unknown3);   // 0x0071D4B0
+    // Stream callbacks for the VQA library: request 3 open, 4 close,
+    // 5 read, 6 (unsupported), 7 seek, 8 checked skip, 9 size; nonzero
+    // results are errors. 0x0071CA00 reads the movie from Buffer,
+    // 0x0071D340 from the file, 0x0071D4B0 from inside a mixfile.
+    int Unknown_0071C8D0(unsigned size);                   // 0x0071C8D0 reads the file into Buffer (VQA error codes)
+    int Unknown_0071CA00(int request, int unknown2, int unknown3);   // 0x0071CA00
+    int Unknown_0071D340(int request, int unknown2, int unknown3);   // 0x0071D340
+    int Unknown_0071D4B0(int request, int unknown2, int unknown3);   // 0x0071D4B0
+    void Unknown_0071CAF0(unsigned char const *palette);  // 0x0071CAF0 copies the 768-byte palette
+    void Unknown_0071CB20();                               // 0x0071CB20 applies the palette
+    int Unknown_0071D790();                                // 0x0071D790 (returns 0)
+    void Unknown_0071D7A0();                               // 0x0071D7A0 (empty)
+    void Unknown_0071D7B0();                               // 0x0071D7B0 (empty)
 
     VQAMovieCompanion *Companion;          // +0x000
     CCFileClass File;                      // +0x004
@@ -122,7 +135,7 @@ public:
     int unknown_1d4;                       // +0x1D4 (configuration)
     unsigned char unknown_1d8[0x20];       // +0x1D8 (configuration)
     VQAHandle *Handle;                     // +0x1F8
-    unsigned char unknown_1fc[0x300];      // +0x1FC
+    unsigned char Palette[0x300];          // +0x1FC current movie palette (PaletteClass layout)
     int CurrentFrame;                      // +0x4FC
     int FrameCount;                        // +0x500
     int unknown_504;                       // +0x504
@@ -132,13 +145,13 @@ public:
     int Height;                            // +0x514
     int unknown_518;                       // +0x518
     int unknown_51c;                       // +0x51C
-    bool unknown_520;                      // +0x520
+    bool PaletteChanged;                   // +0x520
     int Flags;                             // +0x524
     unsigned FileSize;                     // +0x528
     unsigned Position;                     // +0x52C
     int unknown_530;                       // +0x530
     unsigned char *Buffer;                 // +0x534
-    void (*Callback538)();                 // +0x538
+    int (*Callback538)();                  // +0x538
     void (*Callback53C)();                 // +0x53C
     int unknown_540;                       // +0x540
     int unknown_544;                       // +0x544
