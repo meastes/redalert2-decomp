@@ -37,15 +37,27 @@ typedef long LONG;
 struct tagRECT { LONG left, top, right, bottom; };
 typedef char *LPSTR;
 typedef const char *LPCSTR;
+typedef tagRECT RECT;
+typedef DWORD *LPDWORD;
+typedef void *LPCRITICAL_SECTION, *LPSECURITY_ATTRIBUTES, *LPOVERLAPPED;
+typedef wchar16 *LPWSTR;
+typedef const wchar16 *LPCWSTR;
+struct GUID { uint Data1; ushort Data2, Data3; uchar Data4[8]; };
+typedef GUID IID;
 
 #define CONCAT11(a, b) ((ushort)(((uint)(uchar)(a) << 8) | (uchar)(b)))
 #define CONCAT22(a, b) (((uint)(ushort)(a) << 16) | (ushort)(b))
+#define CONCAT12(a, b) (((uint)(uchar)(a) << 16) | (ushort)(b))
+#define CONCAT21(a, b) (((uint)(ushort)(a) << 8) | (uchar)(b))
 #define CONCAT31(a, b) (((uint)(a) << 8) | (uchar)(b))
 #define CONCAT13(a, b) (((uint)(uchar)(a) << 24) | ((uint)(b) & 0xffffff))
 #define CONCAT44(a, b) (((ulonglong)(uint)(a) << 32) | (uint)(b))
 #define SUB41(x, n) ((uchar)((uint)(x) >> (8 * (n))))
 #define SUB42(x, n) ((ushort)((uint)(x) >> (8 * (n))))
 #define SUB84(x, n) ((uint)((ulonglong)(x) >> (8 * (n))))
+#define CARRY1(a, b) ((uchar)((uchar)(a) + (uchar)(b)) < (uchar)(a))
+#define SBORROW4(a, b) ((((int)(a) ^ (int)(b)) & ((int)(a) ^ (int)((int)(a) - (int)(b)))) < 0)
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 #define CARRY4(a, b) ((uint)(a) + (uint)(b) < (uint)(a))
 #define ZEXT14(x) ((uint)(uchar)(x))
 #define ZEXT24(x) ((uint)(ushort)(x))

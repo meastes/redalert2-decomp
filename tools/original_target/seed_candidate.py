@@ -26,12 +26,20 @@ HEADER = re.compile(r'^\s*(?P<ret>[\w\s\*]+?)\s*(?P<conv>__thiscall|__fastcall|_
 CALLEE = re.compile(r'\b(FUN_[0-9a-f]{8})\b')
 # PTR_ labels may name their target kind (PTR_FUN_, PTR_DAT_, PTR_s_...); the
 # trailing address is always the label's own location.
-DATA = re.compile(r'\b(_?PTR_(?:[A-Za-z]+_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8})\b')
+DATA = re.compile(r'\b(_?PTR_(?:\w+?_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8})\b')
 STRING = re.compile(r'\b([su]_\w*_[0-9a-f]{8})\b')
 LOCAL = re.compile(r'^\s+([\w ]+?\s*\**)\s*(\w+)(\s*\[\w+\])?;\s*$', re.M)
 ASSIGN = re.compile(r'^(\s*)(\w+) = (.+);\s*$', re.M)
 PARTIAL = re.compile(r'\b(\w+)\._(\d+)_(\d+)_')
 PARTIAL_TYPES = {'1': 'uchar', '2': 'ushort', '4': 'uint'}
+# Ghidra label names keep the label text, including characters C++ rejects
+# (`s_Object_>RTTI_____d_007d8004`, `PTR_s_<none>_007cd978`).
+LABEL = re.compile(r'\b((?:_?PTR_)?[su]_)([^\s,;()\[\]]*?)(_[0-9a-f]{8})\b')
+# Absolute-address globals Ghidra names by type prefix (`iRam00000000`).
+RAM = re.compile(r'\b([a-z]*)Ram([0-9a-f]{8})\b')
+RAM_TYPES = {'i': 'int', 'u': 'uint', 'c': 'char', 'b': 'byte', 's': 'short', 'us': 'ushort',
+             'f': 'float', 'd': 'double', 'p': 'void *', 'pi': 'int *', 'pu': 'uint *', 'pc': 'char *',
+             'pp': 'void **', 'pb': 'byte *', 'ps': 'short *'}
 
 
 def reindent(body):
@@ -171,6 +179,10 @@ def declare_callee(body, name, prototype):
             call = '%s(%s)' % (name, ', '.join(rest))
         output += body[cursor:start] + call; cursor = end
     body = output + body[cursor:]
+    if not signatures:
+        # Only the address is taken (`(code *)FUN_...`): any declaration that
+        # keeps the address-bearing name binds it.
+        return body, ['extern void __cdecl %s(void);' % name]
     if members:
         methods = ' '.join('%s %s(%s);' % (c_ret, name, ', '.join(p)) for p in signatures.values())
         return body, ['struct Callee_%s { %s };' % (name[4:], methods)]
@@ -298,6 +310,8 @@ def seed(entry, inventory, accepted):
     conv, params = fit_convention(conv, params, stack_cleanup(inventory.function(entry)[1]),
                                   conv == '__thiscall')
     body = nonnegative_tests(reindent(text[end:].strip()))
+    body = LABEL.sub(lambda m: m.group(1) + re.sub(r'\W', '_', m.group(2)) + m.group(3), body)
+    body = RAM.sub(lambda m: '(*(%s *)0x%s)' % (RAM_TYPES.get(m.group(1), 'int'), m.group(2)), body)
     body = PARTIAL.sub(lambda m: '(*(%s*)((char*)&%s + %s))' % (PARTIAL_TYPES.get(m.group(3), 'uint'),
                                                                m.group(1), m.group(2)), body)
     declarations, notes = [], []
