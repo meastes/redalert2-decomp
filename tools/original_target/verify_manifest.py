@@ -117,6 +117,8 @@ class Audit:
         there. Anything else still refuses.
         """
         flags = section['flags']
+        if flags & 0x1000 and flags & 0x80 and not flags & 0x60:
+            return self.zero_fill_duplicate(coff, index, section, candidates)
         if not flags & 0x1000 or not flags & 0x60:
             return False
         if flags & 0x80000000 and flags & 0x20:
@@ -143,6 +145,33 @@ class Audit:
             value = matches[0] + addend - (address + offset + 4 if kind == 20 else 0)
             struct.pack_into('<I', data, offset, value & 0xffffffff)
         return bytes(data) == self.original(address, len(data))
+
+    def zero_fill_duplicate(self, coff, index, section, candidates):
+        """An uninitialized COMDAT (VC6 puts the empty literal "" in .bss).
+
+        Accepted only when its single defining symbol is bound to an original
+        address whose whole extent lies in the zero-filled part (beyond the
+        raw data) of a writable original data section, and the section
+        carries no relocations.
+        """
+        if section['relocs']:
+            return False
+        names = [s['name'] for s in coff.symbols.values()
+                 if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
+        if len(names) != 1:
+            return False
+        references = {}
+        for candidate in candidates.values():
+            references.update(candidate.get('references', {}))
+        address = references.get(names[0])
+        if address is None or address < self.base:
+            return False
+        original = self.pe.get_section_by_rva(address - self.base)
+        if original is None or not original.Characteristics & 0x80000000 or original.Characteristics & 0x20:
+            return False
+        start = address - self.base
+        return original.VirtualAddress + original.SizeOfRawData <= start and \
+            start + section['size'] <= original.VirtualAddress + original.Misc_VirtualSize
 
     def kept_elsewhere(self, coff, index, section, candidates):
         """Compiler-generated special functions whose kept copy is elsewhere.
@@ -300,7 +329,7 @@ class Audit:
                 value = (target + addend - (va + offset + 4 if kind == 20 else 0)) & 0xffffffff
                 if kind == 20:
                     sites = [i for i in instructions if i.address + i.imm_offset == va + offset and i.imm_size == 4 and i.mnemonic in ('call', 'jmp')]
-                    require(len(sites) == 1 and sites[0].operands[0].type == capstone.x86_const.X86_OP_IMM and sites[0].operands[0].imm == target, 'Original direct call/jump reference differs')
+                    require(len(sites) == 1 and sites[0].operands[0].type == capstone.x86_const.X86_OP_IMM and sites[0].operands[0].imm == target, 'Original direct call/jump reference differs at %08x+%x (%s)' % (va, offset, target_symbol['name']))
                 else:
                     sites = [i for i in instructions if (i.address + i.imm_offset == va + offset and i.imm_size == 4) or (i.address + i.disp_offset == va + offset and i.disp_size == 4)]
                     require(len(sites) == 1, 'DIR32 not at original operand boundary')
