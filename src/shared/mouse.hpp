@@ -1,10 +1,9 @@
 // Mouse: the abstract mouse interface (RTTI vtable 0x007AFC38, 18 slots).
 //
-// Proposed split of the Mouse class out of shared/wwmouse.hpp, so that units
-// that only call through the game's mouse pointer (CD.CPP) need not include
-// wwmouse.hpp, whose static unknown_empty_rect would give them a dynamic
-// initializer the original object does not have. wwmouse.hpp would include
-// this header instead of defining Mouse itself. Slots as in wwmouse.hpp.
+// Split out of shared/wwmouse.hpp (which includes it) so that units that only
+// call through the game's mouse pointer (CD.CPP, MSEngine, the movie loop)
+// need not include wwmouse.hpp, whose static unknown_empty_rect would give
+// them a dynamic initializer the original objects do not have.
 #ifndef RA2_SHARED_MOUSE_HPP
 #define RA2_SHARED_MOUSE_HPP
 
@@ -36,9 +35,8 @@ public:
     virtual void Convert_Coordinate(int &x, int &y) const = 0;                  // slot 17 (+0x44)
 };
 
-// The game's mouse (hypothesis: the pointer at 0x00839C68 that
-// shared/movie_globals.hpp calls unknown_object_839c68; its slot 10 returns
-// the hide count tested < 0 and slots 3/4 hide and show, as Mouse).
+// The game's mouse object; its Hide_Mouse/Show_Mouse bracket movie playback
+// and its Draw_Mouse/Erase_Mouse bracket MSEngine blits.
 extern Mouse *WWMouse;      // 0x00839C68
 
 #endif

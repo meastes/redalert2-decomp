@@ -2,20 +2,11 @@
 #ifndef RA2_SHARED_MOVIE_GLOBALS_HPP
 #define RA2_SHARED_MOVIE_GLOBALS_HPP
 
+#include "shared/mouse.hpp"
 #include "shared/surface.hpp"
 #include "shared/win32_window.hpp"
 
-// Object behind the pointer at 0x00839C68; slots 3 and 4 bracket a movie
-// (hide/show of something, likely the mouse).
-class UnknownInterface839C68 {
-public:
-    virtual void Unknown_Slot0();
-    virtual void Unknown_Slot1();
-    virtual void Unknown_Slot2();
-    virtual void Unknown_Slot3();     // +0x0C
-    virtual void Unknown_Slot4();     // +0x10
-};
-extern UnknownInterface839C68 *unknown_object_839c68;   // 0x00839C68
+// The mouse object at 0x00839C68 is WWMouse (shared/mouse.hpp).
 
 // The object at 0x00A35D78; other callers pass it the theme name "INTRO".
 class ThemeClass {
