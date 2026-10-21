@@ -7,6 +7,7 @@ operations exist:
 
   * signedness of one declared local or parameter (int <-> uint,
     short <-> ushort, char <-> uchar; undefined4 behaves as uint),
+  * the function's return type (byte vs 32-bit result),
   * operand order of one comparison (`a < b` -> `b > a`; VC6 keeps the
     source order in `cmp`),
   * the recorded option variants.
@@ -39,9 +40,11 @@ FLIPS = {'int': 'uint', 'uint': 'int', 'undefined4': 'int', 'short': 'ushort', '
          'undefined2': 'short', 'char': 'uchar', 'uchar': 'char', 'byte': 'char', 'undefined1': 'char'}
 DECLARATION = re.compile(r'^(\s+)(int|uint|undefined4|short|ushort|undefined2|char|uchar|byte|undefined1)'
                          r'(\s+\**\s*)(\w+);$', re.M)
+RETURNS = {'int': ['bool'], 'uint': ['bool'], 'undefined4': ['bool', 'char'], 'undefined': ['bool'],
+           'char': ['bool'], 'byte': ['bool'], 'bool': ['int']}
 GLOBAL_DECLARATION = re.compile(r'^(extern "C" )(int|uint|undefined4|short|ushort|undefined2|char|uchar|byte|'
                                 r'undefined1) (_?DAT_[0-9a-f]{8});$', re.M)
-NOTE = ('// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order) to\n'
+NOTE = ('// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to\n'
         '// match the original; edit freely, this file is no longer regenerated.')
 
 
@@ -82,6 +85,15 @@ def mutations(text):
         prefix, kind, name = match.groups()
         yield ('%s %s->%s' % (name, kind, FLIPS[kind]),
                text[:match.start()] + prefix + FLIPS[kind] + ' ' + name + ';' + text[match.end():])
+    # Return width: Ghidra types byte results (bool) as 32-bit values.
+    definition = re.search(r'^(\w+)(\s+(?:__\w+\s+)?(?:\w+::)?FUN_[0-9a-f]{8}\()', text, re.M)
+    if definition and definition.group(1) in RETURNS:
+        name = re.search(r'FUN_[0-9a-f]{8}', definition.group(2)).group(0)
+        for replacement in RETURNS[definition.group(1)]:
+            changed = text[:definition.start()] + replacement + text[definition.start(1) + len(definition.group(1)):]
+            # A member seed also declares the method in its owner struct.
+            changed = changed.replace('{ %s %s(' % (definition.group(1), name), '{ %s %s(' % (replacement, name))
+            yield ('return %s->%s' % (definition.group(1), replacement), changed)
     # Parameters: flip a type in the definition signature and its declaration.
     header = re.search(r'^(\w[^\n]*?)\b(FUN_[0-9a-f]{8})\(([^)\n]*)\)\s*\n\{', text, re.M)
     if header:
