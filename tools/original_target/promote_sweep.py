@@ -171,7 +171,8 @@ def main():
                 sys.exit('refusing to overwrite %s' % destination)
             destination.write_bytes(Path(row['source']).read_bytes())
             region = {k: row.get(k, {}) for k in keys}
-            region.update(source=str(destination.relative_to(REPOSITORY)), source_order=len(catalog['regions']),
+            region.update(source=str(destination.relative_to(REPOSITORY)),
+                          source_order=max(r['source_order'] for r in catalog['regions']) + 1,
                           population=population_id, padding_sha256=sha(bytes.fromhex(row['padding_hex'])),
                           boundary_confidence='Frozen independent analysis hypothesis; exact compiler extent, not certified function',
                           source_quality_family=family)
