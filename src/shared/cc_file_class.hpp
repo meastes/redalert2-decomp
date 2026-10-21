@@ -17,7 +17,7 @@ class CCFileClass : public CDFileClass {
 public:
     CCFileClass(char const *filename);
     CCFileClass();
-    virtual ~CCFileClass() {}
+    virtual ~CCFileClass() { Position = 0; }
     virtual bool Is_Available(int forced = 0);
     virtual bool Is_Open() const;
     virtual int Open(char const *filename, int rights);
@@ -31,7 +31,7 @@ public:
     virtual bool Set_Date_Time(unsigned long datetime);
     virtual void Error(int error, int can_retry = 0, char const *filename = 0);
 
-    Buffer Data;                // +0x54 in-memory file contents (cached mixfile member)
+    ::Buffer Data;              // +0x54 in-memory file contents (cached mixfile member)
     long Position;              // +0x60 read position within Data
 };
 

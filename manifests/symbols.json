@@ -455,6 +455,118 @@
    "mangled_prefix": "?Reset@Buffer@@QAEXXZ",
    "kind": "method",
    "evidence": "releases an owned block"
+  },
+  {
+   "address": "00595aa0",
+   "name": "MixFileClass<CCFileClass>::Offset",
+   "mangled_prefix": "?Offset@?$MixFileClass@VCCFileClass@@@@",
+   "kind": "method",
+   "evidence": "static fastcall mixfile member lookup used by CCFileClass"
+  },
+  {
+   "address": "00469000",
+   "name": "CCFileClass::Error",
+   "mangled_prefix": "?Error@CCFileClass@@",
+   "kind": "method",
+   "evidence": "slot 16; asks the CD class to make the required disc available"
+  },
+  {
+   "address": "004019a0",
+   "name": "CCFileClass::`scalar deleting destructor'",
+   "mangled_prefix": "??_GCCFileClass@@",
+   "kind": "destructor",
+   "evidence": "compiler generated"
+  },
+  {
+   "address": "00468f50",
+   "name": "CCFileClass::CCFileClass(char const *)",
+   "mangled_prefix": "??0CCFileClass@@QAE@PBD@Z",
+   "kind": "constructor",
+   "evidence": "named"
+  },
+  {
+   "address": "00468fd0",
+   "name": "CCFileClass::CCFileClass()",
+   "mangled_prefix": "??0CCFileClass@@QAE@XZ",
+   "kind": "constructor",
+   "evidence": "unnamed"
+  },
+  {
+   "address": "00469030",
+   "name": "CCFileClass::Write",
+   "mangled_prefix": "?Write@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00469060",
+   "name": "CCFileClass::Read",
+   "mangled_prefix": "?Read@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "004690f0",
+   "name": "CCFileClass::Seek",
+   "mangled_prefix": "?Seek@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00469150",
+   "name": "CCFileClass::Size",
+   "mangled_prefix": "?Size@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "004691a0",
+   "name": "CCFileClass::Is_Available",
+   "mangled_prefix": "?Is_Available@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "004691e0",
+   "name": "CCFileClass::Is_Open",
+   "mangled_prefix": "?Is_Open@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "004691f0",
+   "name": "CCFileClass::Close",
+   "mangled_prefix": "?Close@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00469220",
+   "name": "CCFileClass::Open",
+   "mangled_prefix": "?Open@CCFileClass@@UAEHH@Z",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00469350",
+   "name": "CCFileClass::Get_Date_Time",
+   "mangled_prefix": "?Get_Date_Time@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00469400",
+   "name": "CCFileClass::Set_Date_Time",
+   "mangled_prefix": "?Set_Date_Time@CCFileClass@@",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
+  },
+  {
+   "address": "00401980",
+   "name": "CCFileClass::Open",
+   "mangled_prefix": "?Open@CCFileClass@@UAEHPBDH@Z",
+   "kind": "method",
+   "evidence": "CCFileClass virtual"
   }
  ]
 }
