@@ -24,6 +24,8 @@ const int FILE_ERROR_INVALID = 22;      // EINVAL: supplied buffer smaller than 
 
 class BufferIOFileClass : public RawFileClass {
 public:
+    BufferIOFileClass(char const *filename);
+    BufferIOFileClass();
     virtual ~BufferIOFileClass();
     virtual char const *Set_Name(char const *filename);
     virtual bool Is_Available(int forced = 0);

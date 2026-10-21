@@ -61,6 +61,11 @@ public:
 
 class RawFileClass : public FileClass {
 public:
+    RawFileClass() :
+        Rights(FILE_RIGHTS_READ), BiasStart(0), BiasLength(-1), Handle(INVALID_HANDLE_VALUE),
+        Filename(0), Date(0), Time(0), Allocated(false)
+    {
+    }
     RawFileClass(char const *filename);
     virtual ~RawFileClass();
     virtual char const *File_Name() const { return Filename; }
