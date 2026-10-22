@@ -9,7 +9,7 @@
 
 bool TechnoClass::unknown_slot208(ObjectClass *target)
 {
-    WeaponTypeClass *weapon = unknown_slot231(unknown_slot174((int)target))->WeaponType;
+    WeaponTypeClass *weapon = unknown_slot231(unknown_slot174((AbstractClass *)target))->WeaponType;
     if (weapon == 0) {
         return false;
     }

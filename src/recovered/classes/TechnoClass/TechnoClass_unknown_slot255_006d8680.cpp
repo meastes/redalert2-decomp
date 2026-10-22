@@ -3,9 +3,9 @@
 #include "shared/techno.hpp"
 // @ref ?Frame@@3HA=00a40d2c
 
-void TechnoClass::unknown_slot255(int arg1)
+void TechnoClass::unknown_slot255(TechnoClass *techno)
 {
-    if (arg1) {
+    if (techno) {
         unknown_170 = true;
         unknown_174 = Frame;
     }

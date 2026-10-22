@@ -6,7 +6,7 @@
 
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
-| (discovery: address-named) | 2002 | 59,040 | 0 | 0x004010A0–0x00797198 |
+| (discovery: address-named) | 2001 | 59,000 | 0 | 0x004010A0–0x00797198 |
 | [classes/CCINIClass](../src/recovered/classes/CCINIClass/) | 80 | 12,184 | 80 | 0x004696B0–0x0046CA80 |
 | [classes/HouseClass](../src/recovered/classes/HouseClass/) | 87 | 11,399 | 87 | 0x004D3590–0x004F6BA0 |
 | [classes/INIClass](../src/recovered/classes/INIClass/) | 60 | 9,712 | 60 | 0x0050B8D0–0x005113B0 |
@@ -14,6 +14,7 @@
 | [classes/BuildingClass](../src/recovered/classes/BuildingClass/) | 52 | 7,905 | 52 | 0x00438C20–0x004D3450 |
 | [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 114 | 7,355 | 111 | 0x0041B410–0x006D9750 |
 | [classes/WWMouseClass](../src/recovered/classes/WWMouseClass/) | 38 | 7,141 | 38 | 0x007717A0–0x00773710 |
+| [classes/UnitClass](../src/recovered/classes/UnitClass/) | 44 | 6,533 | 44 | 0x004D3510–0x0070A330 |
 | [MPMath](../src/recovered/MPMath/) | 43 | 6,037 | 43 | 0x005A7530–0x005AA130 |
 | [classes/RadarClass](../src/recovered/classes/RadarClass/) | 44 | 6,027 | 43 | 0x0062ECF0–0x00634AD0 |
 | [classes/AircraftClass](../src/recovered/classes/AircraftClass/) | 58 | 5,543 | 58 | 0x00413A40–0x004D34D0 |
@@ -49,6 +50,7 @@
 | [classes/SuperWeaponTypeClass](../src/recovered/classes/SuperWeaponTypeClass/) | 19 | 2,405 | 19 | 0x004D4110–0x0069F8C0 |
 | [classes/TaskForceClass](../src/recovered/classes/TaskForceClass/) | 23 | 2,275 | 23 | 0x004D3910–0x006B71B0 |
 | [classes/MSVQAnim](../src/recovered/classes/MSVQAnim/) | 10 | 2,268 | 10 | 0x005ADBA0–0x005AFDF0 |
+| [classes/BulletClass](../src/recovered/classes/BulletClass/) | 30 | 2,239 | 30 | 0x0045F310–0x004D3150 |
 | [classes/ScriptTypeClass](../src/recovered/classes/ScriptTypeClass/) | 19 | 2,212 | 19 | 0x004D3A10–0x00669310 |
 | [classes/SuperClass](../src/recovered/classes/SuperClass/) | 18 | 2,166 | 18 | 0x004D4190–0x0069ECD0 |
 | [classes/VoxelAnimTypeClass](../src/recovered/classes/VoxelAnimTypeClass/) | 17 | 2,084 | 17 | 0x004D3F10–0x0070EF40 |
@@ -57,7 +59,6 @@
 | [classes/TagClass](../src/recovered/classes/TagClass/) | 27 | 2,064 | 27 | 0x006B37F0–0x006B42E0 |
 | [classes/WarheadTypeClass](../src/recovered/classes/WarheadTypeClass/) | 14 | 2,012 | 14 | 0x0040F270–0x00721090 |
 | [classes/InfantryTypeClass](../src/recovered/classes/InfantryTypeClass/) | 22 | 1,965 | 22 | 0x004D3E10–0x0050AF90 |
-| [classes/BulletClass](../src/recovered/classes/BulletClass/) | 29 | 1,930 | 29 | 0x0045F310–0x004D3150 |
 | [classes/HouseTypeClass](../src/recovered/classes/HouseTypeClass/) | 21 | 1,849 | 21 | 0x004D3890–0x004FB6D0 |
 | [classes/TriggerClass](../src/recovered/classes/TriggerClass/) | 26 | 1,816 | 26 | 0x004D2E90–0x006EDBA0 |
 | [classes/TagTypeClass](../src/recovered/classes/TagTypeClass/) | 25 | 1,800 | 25 | 0x006B44F0–0x006B4ED0 |
@@ -684,7 +685,6 @@
 | [classes/DynamicVectorClass_AcceleratorTracker](../src/recovered/classes/DynamicVectorClass_AcceleratorTracker/) | 5 | 257 | 2 | 0x005B5E60–0x005B6960 |
 | [classes/TypeList_AnimTypeClass_ptr](../src/recovered/classes/TypeList_AnimTypeClass_ptr/) | 4 | 254 | 4 | 0x0050B100–0x00652B50 |
 | [classes/TypeList_int](../src/recovered/classes/TypeList_int/) | 4 | 254 | 4 | 0x0046CBF0–0x00652BD0 |
-| [classes/UnitClass](../src/recovered/classes/UnitClass/) | 8 | 253 | 2 | 0x004D3510–0x0070A330 |
 | [classes/BuildingLightClass](../src/recovered/classes/BuildingLightClass/) | 9 | 251 | 2 | 0x00434090–0x004D2F50 |
 | [classes/RadioClass](../src/recovered/classes/RadioClass/) | 7 | 250 | 7 | 0x006368C0–0x00636E20 |
 | [classes/InfantryClass](../src/recovered/classes/InfantryClass/) | 8 | 248 | 2 | 0x004D3390–0x00509810 |
@@ -954,6 +954,7 @@
 | [header_statics/006eb100](../src/recovered/header_statics/006eb100/) | 1 | 23 | 1 | 0x006EB100–0x006EB100 |
 | [header_statics/00716d80](../src/recovered/header_statics/00716d80/) | 1 | 23 | 1 | 0x00716D80–0x00716D80 |
 | [header_statics/00773930](../src/recovered/header_statics/00773930/) | 1 | 23 | 1 | 0x00773930–0x00773930 |
+| [classes/CDTimerClass_FrameTimerClass](../src/recovered/classes/CDTimerClass_FrameTimerClass/) | 1 | 20 | 1 | 0x00463F80–0x00463F80 |
 | [classes/ATL__CComObject_CChatEventSink](../src/recovered/classes/ATL__CComObject_CChatEventSink/) | 1 | 17 | 0 | 0x00765B20–0x00765B20 |
 | [classes/ATL__CComObject_CDownloadEventSink](../src/recovered/classes/ATL__CComObject_CDownloadEventSink/) | 1 | 17 | 0 | 0x00766AB0–0x00766AB0 |
 | [classes/ATL__CComObject_CNetUtilEventSink](../src/recovered/classes/ATL__CComObject_CNetUtilEventSink/) | 1 | 17 | 0 | 0x00765C90–0x00765C90 |
@@ -962,7 +963,7 @@
 | [classes/MovieHandle](../src/recovered/classes/MovieHandle/) | 1 | 7 | 1 | 0x005A1BA0–0x005A1BA0 |
 | [classes/Vector3](../src/recovered/classes/Vector3/) | 1 | 3 | 1 | 0x00717CD0–0x00717CD0 |
 
-955 directories, 11011 regions. Generated by `tools/original_target/source_index.py`.
+956 directories, 11048 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 

@@ -4,7 +4,7 @@
 
 bool ObjectClass::unknown_slot76()
 {
-    if (unknown_slot49((int)unknown_player_a35db4) && unknown_slot51(1) == 0) {
+    if (unknown_slot49(unknown_player_a35db4) && unknown_slot51(true) == 0) {
         return false;
     }
     return Class_Of()->unknown_200;

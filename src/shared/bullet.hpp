@@ -114,6 +114,10 @@ inline CellStruct Coord_Cell_Of(CoordStruct const &coord)
 }
 
 double __cdecl unknown_math_4ba600(double y, double x);  // 0x004BA600 (atan2-like; hypothesis)
+// Fast_Sin / Fast_Cos (shared/fast_math.hpp) declared returning double, as
+// shared/unknown_geometry.hpp declares their neighbours (BulletClass 0x00463C50).
+double __cdecl unknown_sin_4ba480(double angle);    // 0x004BA480
+double __cdecl unknown_cos_4ba4d0(double angle);    // 0x004BA4D0 (two names with fast_math.hpp's float Fast_Cos: carried)
 // A 16-bit direction in a 4-byte value (hypothesis: Westwood's DirStruct).
 struct UnknownDirStruct {
     UnknownDirStruct(unsigned short raw) : Raw(raw) {}
@@ -164,7 +168,7 @@ public:
     virtual bool unknown_slot71(int arg1);                              // 0x0045F6F0
     virtual int unknown_slot116();                                      // 0x00461040 (new: shape frame)
     virtual void Set_Target(AbstractClass *target) { Target = target; } // 0x00463EE0 slot 117 (inline, new)
-    virtual void unknown_slot118();                                     // 0x004616B0 (new)
+    virtual bool unknown_slot118(CoordStruct const &coord, BulletVelocity const &velocity);   // 0x004616B0 (new: place and launch; false if it cannot be placed)
 
     void Construct(BulletTypeClass *type, AbstractClass *target, TechnoClass *owner,
                    int damage, WarheadTypeClass *warhead, int speed, bool bright);   // 0x0045F4F0
@@ -173,6 +177,7 @@ public:
     WeaponTypeClass *Get_Weapon_Type();                                 // 0x00463BB0
     bool unknown_func_463970();                                         // 0x00463970
     void unknown_func_463bc0();                                         // 0x00463BC0
+    void unknown_func_463c50();                                         // 0x00463C50 (drops a NukePayload on the target cell)
 
     static DynamicVectorClass<BulletClass *> Array;                     // 0x008502F8
 

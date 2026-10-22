@@ -2,7 +2,7 @@
 // Slot 212 with slot 174 of the same cell.
 #include "shared/techno.hpp"
 
-void TechnoClass::unknown_slot213(int cell)
+bool TechnoClass::unknown_slot213(AbstractClass *target)
 {
-    unknown_slot212(cell, unknown_slot174(cell));
+    return unknown_slot212(target, unknown_slot174(target));
 }

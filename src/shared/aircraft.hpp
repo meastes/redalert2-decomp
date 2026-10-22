@@ -98,7 +98,7 @@ public:
     virtual bool unknown_slot20() const;                              // slot 20 0x0041B0B0
     virtual bool unknown_slot21() const;                              // slot 21 0x0041B050
     virtual void AI();                                                // slot 23 0x004147F0
-    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);         // slot 27 0x00417840
+    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x00417840
     virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x004175A0
     virtual int unknown_slot29() const;                               // slot 29 0x0041A500
     virtual bool unknown_slot31();                                    // slot 31 0x0041B040
@@ -139,7 +139,7 @@ public:
     virtual int unknown_slot221(int arg1, int arg2);                  // slot 221 0x00415790
     virtual bool unknown_slot242();                                   // slot 242 0x0041B110
     virtual void unknown_slot260(AbstractClass *target, int arg2);                 // slot 260 0x0041A1C0
-    virtual bool unknown_slot261(AbstractClass *target, int arg2);                 // slot 261 0x00417010
+    virtual bool unknown_slot261(AbstractClass *target, bool arg2);                 // slot 261 0x00417010
     virtual bool unknown_slot282();                                   // slot 282 0x0041AFD0
     virtual TechnoClass *unknown_slot299(DynamicVectorClass<TechnoTypeClass *> const *types, int arg2, int arg3);    // slot 299 0x0041B1E0
 

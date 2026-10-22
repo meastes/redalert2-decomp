@@ -190,8 +190,8 @@ public:
     virtual CoordStruct unknown_slot19(TechnoClass *techno) const;    // slot 19 0x00444340
     virtual void AI();                                                // slot 23 0x0043C930
     virtual int unknown_slot25(bool arg1, int arg2);                   // slot 25 0x0044F600
-    virtual void *unknown_slot26() const;                             // slot 26 0x0044C5A0
-    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);         // slot 27 0x00443BA0
+    virtual void *unknown_slot26();                                   // slot 26 0x0044C5A0
+    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x00443BA0
     virtual int unknown_slot28(ObjectClass *object, int arg2);        // slot 28 0x004438A0
     virtual bool unknown_slot31();                                    // slot 31 0x004527E0
     virtual ObjectTypeClass *Class_Of() const { return Type; }        // slot 33 0x00453C60 (inline)
@@ -202,14 +202,14 @@ public:
     virtual CoordStruct unknown_slot40();                              // slot 40 0x0044B430
     virtual CoordStruct unknown_slot41(int arg1) const;               // slot 41 0x004440E0
     virtual CoordStruct unknown_slot42() const;                       // slot 42 0x00453C70 (Coord less 128 in X and Y; best draft 47%)
-    virtual int unknown_slot43(int arg1, int arg2);                   // slot 43 0x0044EA30
+    virtual CoordStruct unknown_slot43(int arg1);                   // slot 43 0x0044EA30
     virtual CoordStruct unknown_slot44(int arg1);                     // slot 44 0x0044A9A0
     virtual int unknown_slot45() const;                               // slot 45 0x00445380
-    virtual int unknown_slot52();                                     // slot 52 0x00442060
+    virtual bool unknown_slot52();                                     // slot 52 0x00442060
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);    // slot 53 0x0043D3A0
     virtual void unknown_slot54(bool arg1);                            // slot 54 0x0044A080
-    virtual int unknown_slot58(int arg1);                             // slot 58 0x0044EED0
-    virtual int unknown_slot59(int arg1);                             // slot 59 0x0044EF30
+    virtual void unknown_slot58(CoordStruct const &coord);                             // slot 58 0x0044EED0
+    virtual void unknown_slot59(CoordStruct const &coord);                             // slot 59 0x0044EF30
     virtual int unknown_slot62(TechnoClass *techno);                   // slot 62 0x00440520
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);  // slot 63 0x0043A200
     virtual void unknown_slot67(int arg1, int arg2);                  // slot 67 0x0043A5E0
@@ -248,7 +248,7 @@ public:
     virtual int unknown_slot172();                                    // slot 172 0x0044C520
     virtual void unknown_slot173();                                   // slot 173 0x004528C0
     virtual int unknown_slot176();                                    // slot 176 0x0043B7A0
-    virtual int unknown_slot181(int arg1, int arg2);                  // slot 181 0x0044EBF0
+    virtual CoordStruct unknown_slot181(int arg1);                  // slot 181 0x0044EBF0
     virtual UnknownFacingDir unknown_slot183();                        // slot 183 0x004491E0
     virtual int unknown_slot184();                                    // slot 184 0x00449FB0
     virtual int unknown_slot190(int arg1);                            // slot 190 0x00452220
@@ -263,7 +263,7 @@ public:
     virtual int unknown_slot234(int arg1);                            // slot 234 0x0044FB50
     virtual int unknown_slot254(int arg1);                            // slot 254 0x004521B0
     virtual void unknown_slot260(AbstractClass *target, int arg2);     // slot 260 0x00450F00
-    virtual bool unknown_slot261(AbstractClass *target, int arg2);     // slot 261 0x004490B0
+    virtual bool unknown_slot261(AbstractClass *target, bool arg2);     // slot 261 0x004490B0
     virtual void unknown_slot264();                                   // slot 264 0x00451800
     virtual void unknown_slot265();                                   // slot 265 0x00451860
     virtual void unknown_slot266();                                   // slot 266 0x004518C0

@@ -3,7 +3,7 @@
 // the buildup image (type slot 48).
 #include "shared/building.hpp"
 
-void *BuildingClass::unknown_slot26() const
+void *BuildingClass::unknown_slot26()
 {
     if (unknown_42c && unknown_5b4) {
         return Type->unknown_slot39();

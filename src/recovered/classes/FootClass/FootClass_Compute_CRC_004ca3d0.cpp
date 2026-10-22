@@ -9,22 +9,6 @@
 // @ref ??RWWCRCEngine@@QAEXJ@Z=00493f30
 // @ref ??RWWCRCEngine@@QAEXN@Z=00493f70
 
-// Length of a two-short offset and of a coordinate (helpers; hypothesis).
-static inline int Short_Length(short x, short y)
-{
-    double dy = y;
-    double dx = x;
-    return (int)unknown_sqrt_4ba410(dx * dx + dy * dy);
-}
-
-static inline int Coord_Length(CoordStruct const &coord)
-{
-    double z = coord.Z;
-    double y = coord.Y;
-    double x = coord.X;
-    return (int)unknown_sqrt_4ba410(x * x + y * y + z * z);
-}
-
 void FootClass::Compute_CRC(WWCRCEngine &crc) const
 {
     TechnoClass::Compute_CRC(crc);

@@ -6,5 +6,5 @@
 
 bool TechnoClass::unknown_slot84(CoordStruct const &coord, int weapon)
 {
-    return unknown_slot212(unknown_map_8324e0.Unknown_00548000(coord), weapon);
+    return unknown_slot212((AbstractClass *)unknown_map_8324e0.Unknown_00548000(coord), weapon);
 }
