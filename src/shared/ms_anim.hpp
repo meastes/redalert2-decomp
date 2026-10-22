@@ -30,6 +30,8 @@
 
 #include "shared/system_timer.hpp"
 
+class Wstring;
+
 // Westwood's countdown timer: Started is -1 while stopped.
 template <class T>
 class CDTimerClass {
@@ -95,7 +97,7 @@ public:
 
 class MSShapeAnim : public MSAnim {
 public:
-    MSShapeAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, bool unknown_34, int flags);  // 0x005AC6A0
+    MSShapeAnim(Wstring const &filename, int x, int y, ConvertClass *drawer, int unknown_24, bool unknown_34, int flags);  // 0x005AC6A0
     virtual ~MSShapeAnim();                                     // 0x005AC720
     virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AC850
     virtual void Draw(Surface *surface, Rect const *clip);          // 0x005ACBB0
@@ -118,7 +120,7 @@ public:
 
 class MSFadeAnim : public MSShapeAnim {
 public:
-    MSFadeAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, int flags, int unknown_44);  // 0x005ACDB0
+    MSFadeAnim(Wstring const &filename, int x, int y, ConvertClass *drawer, int unknown_24, int flags, int unknown_44);  // 0x005ACDB0
     virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005ACE30
     virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AD210
 
@@ -128,7 +130,7 @@ public:
 
 class MSOverlayAnim : public MSFadeAnim {
 public:
-    MSOverlayAnim(char const *filename, int x, int y, ConvertClass *drawer, int unknown_24, int unknown_44,
+    MSOverlayAnim(Wstring const &filename, int x, int y, ConvertClass *drawer, int unknown_24, int unknown_44,
                   bool unknown_48, int frame, bool unknown9);    // 0x005AD370
     virtual bool Unknown_Slot4(Surface *surface, Rect *dirty);     // 0x005AD450
     virtual void Draw(Surface *surface, Rect const *clip);          // 0x005AD6B0
@@ -268,7 +270,7 @@ extern int unknown_fade_flags_7e57f0[4];
 
 // Shape or null; *allocated tells whether it was loaded into a new block
 // (0x00495310, __fastcall; hypothesis).
-ShapeFileStruct *__fastcall unknown_load_shape_495310(char const *filename, bool *allocated);
+ShapeFileStruct *__fastcall unknown_load_shape_495310(Wstring const &filename, bool *allocated);
 
 // Surfaces: an animation whose rectangle changes restores the old area of
 // 0x00839954 from 0x00839958 (Surface::Copy_From, slot 2).

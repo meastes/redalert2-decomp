@@ -29,6 +29,9 @@ public:
     // name through it).
     unsigned short const *unknown_text_770430() const;
     unsigned Length() const;                            // 0x007704A0
+    // A copy with string appended (0x0076FED0; the new buffer is sized at
+    // four bytes per character).
+    WideString operator+(unsigned short const *string) const;
     // Wide counterpart of Wstring::Get_Token (0x00770D50).
     int Get_Token(int start, unsigned short const *separators, WideString &token) const;
     // wcstol(text, 0, 10) (0x00771070).
@@ -37,5 +40,8 @@ public:
 private:
     unsigned short *Buffer;     // +0x00
 };
+
+// left followed by right (0x00771460; result through ECX, left in EDX).
+WideString __fastcall operator+(WideString const &left, WideString const &right);
 
 #endif
