@@ -6,6 +6,6 @@
 
 void TechnoClass::unknown_slot214(CoordStruct const &coord)
 {
-    int cell = unknown_map_8324e0.Unknown_00548000(coord);
+    AbstractClass *cell = (AbstractClass *)unknown_map_8324e0.Unknown_00548000(coord);
     unknown_slot212(cell, unknown_slot174(cell));
 }

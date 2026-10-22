@@ -35,6 +35,12 @@ class FootClass;
 class ParasiteClass;
 
 extern bool unknown_flag_a40958;            // 0x00A40958
+// An object at 0x00839EA0 told when a unit leaves a cell (FootClass slot 52;
+// hypothesis).
+struct UnknownTracker839EA0 {
+    void Unknown_00413310(FootClass *foot);    // 0x00413310
+};
+extern UnknownTracker839EA0 unknown_tracker_839ea0;
 extern int unknown_a40774;                  // 0x00A40774 (also shared/bullet.hpp)
 
 // Objects with a cell at +0x28, indexed by FootClass +0x574 (hypothesis:
@@ -96,6 +102,7 @@ public:
     FootClass(HouseClass *house);                               // 0x004C2930
     FootClass(NoInitClass const &noinit);                       // 0x004C2C60
     virtual ~FootClass();                                       // 0x004C2CB0
+    void unknown_4c8b00();                                      // 0x004C8B00 (UnitClass slot 261)
 
     virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x004C9D10
     virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // slot 6 0x004C9FE0
@@ -126,12 +133,12 @@ public:
     virtual CoordStruct unknown_slot19(TechnoClass *techno) const;  // slot 19 0x004CA6F0
     virtual void AI();  // slot 23 0x004C8FF0
     virtual int unknown_slot25(bool arg1, int arg2);  // slot 25 0x004C8FA0
-    virtual void *unknown_slot26() const;  // slot 26 0x004CD650
-    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);  // slot 27 0x004CC650
+    virtual void *unknown_slot26();  // slot 26 0x004CD650
+    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);  // slot 27 0x004CC650
     virtual int unknown_slot28(ObjectClass *object, int arg2);  // slot 28 0x004CC740
     virtual bool unknown_slot37();  // slot 37 0x004C8940
     virtual bool unknown_slot46(int arg1);  // slot 46 0x004CC4B0
-    virtual int unknown_slot52();  // slot 52 0x004C9BD0
+    virtual bool unknown_slot52();  // slot 52 0x004C9BD0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);  // slot 53 0x004C5E40
     virtual void unknown_slot54(bool arg1);  // slot 54 0x004C8220
     virtual void unknown_slot60();  // slot 60 0x004CCE40
@@ -143,7 +150,7 @@ public:
     virtual void unknown_slot93(int arg1);  // slot 93 0x004C7220
     virtual int unknown_slot95(int arg1, int arg2, int arg3);  // slot 95 0x004C7B30
     virtual void unknown_slot98(int arg1);  // slot 98 0x004C8A40
-    virtual void unknown_slot99(int arg1, int arg2);  // slot 99 0x004CB060
+    virtual void unknown_slot99(int path, char waypoint);  // slot 99 0x004CB060
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);  // slot 101 0x004C86E0
     virtual int unknown_slot102(int arg1, int arg2, int arg3, int arg4, int arg5);  // slot 102 0x004C8730
     virtual int unknown_slot127();  // slot 127 0x004C41E0
@@ -165,7 +172,7 @@ public:
     virtual void unknown_slot243(int arg1, int arg2);  // slot 243 0x004CA8B0
     virtual int unknown_slot246(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);  // slot 246 0x004C9880
     virtual void unknown_slot260(AbstractClass *target, int arg2);  // slot 260 0x004C8030
-    virtual bool unknown_slot261(AbstractClass *target, int arg2);  // slot 261 0x004C6F10
+    virtual bool unknown_slot261(AbstractClass *target, bool arg2);  // slot 261 0x004C6F10
     virtual int unknown_slot268(UnknownSlot268Arg const *arg);  // slot 268 0x004CD9C0
     virtual void unknown_slot269();  // slot 269 0x004CDA80
     virtual bool unknown_slot270();  // slot 270 0x004CDAA0
@@ -184,7 +191,7 @@ public:
     virtual bool unknown_slot283();                             // slot 283 0x004CA820
     virtual bool unknown_slot284() { return false; }            // slot 284 (kept copy 0x0041B460)
     virtual void unknown_slot285(int arg1);                     // slot 285 0x004CD0C0 (ret 4)
-    virtual void unknown_slot286(int arg1);                     // slot 286 0x004CD250 (ret 4)
+    virtual void unknown_slot286(CellStruct cell);              // slot 286 0x004CD250 (ret 4)
     virtual CoordStruct unknown_slot287();                      // slot 287 0x004C8AC0 (slot 40's coordinate)
     virtual void unknown_slot288();                             // slot 288 0x004CA880
     virtual bool unknown_slot289() { return false; }            // slot 289 (kept copy 0x0041B480)
@@ -198,19 +205,19 @@ public:
     virtual void unknown_slot295() {}                           // slot 295 (kept copy 0x0041B500)
     virtual void unknown_slot296() {}                           // slot 296 (kept copy 0x0041B510)
     virtual void unknown_slot297(int arg1) {}                   // slot 297 (kept copy 0x0041B520)
-    bool unknown_4c8d60();                                      // 0x004C8D60 (slot 91 == 7)
-    void unknown_4cdb60();                                      // 0x004CDB60 (+0x4B8 from +0x4BC's cell)
     CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
     bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260
     bool unknown_4cc400(int arg1);                              // 0x004CC400
-    void unknown_4c8b00();                                      // 0x004C8B00 (next queued destination)
+    void unknown_4c8bb0(AbstractClass *target);                // 0x004C8BB0 (queues a destination; itself turns on looping)
     CellStruct unknown_4cb8f0(int arg1, int arg2);              // 0x004CB8F0
     bool unknown_4cb830(int arg1, int arg2);                    // 0x004CB830
+    bool unknown_4c8d60();                                      // 0x004C8D60 (slot 91 == 7)
+    void unknown_4cdb60();                                      // 0x004CDB60 (+0x4B8 from +0x4BC's cell)
     virtual int unknown_slot298();                              // slot 298 0x004C86D0 (0)
     virtual TechnoClass *unknown_slot299(DynamicVectorClass<TechnoTypeClass *> const *types, int arg2, int arg3);  // (hypothesis: the nearest dock of any of the types)   // slot 299 (AircraftClass 0x0041B1E0: ret 0xC, returns +0x5B4)
     virtual TechnoClass *unknown_slot300(TechnoTypeClass *type, int arg2, int arg3, int *score);   // slot 300 0x004CD760
     virtual TechnoClass *unknown_slot301(TechnoTypeClass *type, int arg2, int arg3);  // slot 301 0x004CD730
-    virtual void unknown_slot302(int arg1, int arg2) {}         // slot 302 (kept copy 0x0041B530)
+    virtual void unknown_slot302(CellStruct const *cell, bool arg2) {}  // slot 302 (kept copy 0x0041B530)
     virtual int unknown_slot303();                              // slot 303 0x004C9B10 (a speed; LocomotionClass::Apparent_Speed)
     virtual void unknown_slot304();
     virtual void unknown_slot305(int arg1) {}                   // slot 305 (kept copy 0x0041B540)
@@ -258,7 +265,7 @@ public:
     CoordStruct unknown_568;                    // +0x568
     signed char unknown_574;                    // +0x574 (-1; slot 46 tests its sign)
     bool unknown_575;                           // +0x575
-    bool unknown_576;                           // +0x576
+    char unknown_576;                           // +0x576 (the waypoint index in the path, slot 99)
     bool unknown_577;                           // +0x577
     bool unknown_578;                           // +0x578
     bool unknown_579;                           // +0x579
@@ -291,5 +298,27 @@ extern DynamicVectorClass<FootClass *> unknown_FootClass_list_00865f38;
 // Element type of 0x00AC0C18 unknown (TechnoClass * is a placeholder; its
 // Delete(int) copy is 0x00454B20, kept from another unit).
 extern DynamicVectorClass<TechnoClass *> unknown_list_ac0c18;
+
+// The offset between two coordinates (hypothesis: CoordStruct::operator-).
+inline CoordStruct operator-(CoordStruct const &left, CoordStruct const &right)
+{
+    return CoordStruct(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
+}
+
+// Length of a two-short offset and of a coordinate (helpers; hypothesis; FootClass Compute_CRC and slot 37).
+inline int Short_Length(short x, short y)
+{
+    double dy = y;
+    double dx = x;
+    return (int)unknown_sqrt_4ba410(dx * dx + dy * dy);
+}
+
+inline int Coord_Length(CoordStruct const &coord)
+{
+    double z = coord.Z;
+    double y = coord.Y;
+    double x = coord.X;
+    return (int)unknown_sqrt_4ba410(x * x + y * y + z * z);
+}
 
 #endif

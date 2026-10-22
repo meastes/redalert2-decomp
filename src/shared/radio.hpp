@@ -34,7 +34,7 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;           // slot 13 0x00636BF0
     virtual int unknown_slot95(int arg1, int arg2, int arg3);   // slot 95 0x00636900
 
-    virtual int unknown_slot52();                               // slot 52 0x00636B60
+    virtual bool unknown_slot52();                               // slot 52 0x00636B60
     virtual int unknown_slot149(int message);                   // slot 149 0x00636D90 to the first contact
     virtual int unknown_slot150(int message, TechnoClass *techno);  // slot 150 0x00636B80
     virtual int unknown_slot151(int message, int *param, TechnoClass *techno);  // slot 151 0x00636A50 transmit

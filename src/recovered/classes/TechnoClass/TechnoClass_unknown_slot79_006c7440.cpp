@@ -5,7 +5,7 @@
 
 void TechnoClass::unknown_slot79(int arg1)
 {
-    if (!unknown_slot49((int)unknown_player_a35db4) || unknown_slot51(1)) {
+    if (!unknown_slot49(unknown_player_a35db4) || unknown_slot51(1)) {
         unknown_d8 = arg1;
     }
 }

@@ -46,6 +46,20 @@ inline UnknownUnitHouse *Unit_House_View(HouseClass *house)
     return (UnknownUnitHouse *)house;
 }
 
+class BuildingTypeClass;
+class BuildingTypeClass;
+// Whether a type is in a list (an inline helper; VectorClass::ID is
+// virtual, the original expands the search: UnitClass slots 129 and 132).
+inline bool Is_Listed(DynamicVectorClass<BuildingTypeClass *> const &list, BuildingTypeClass *type)
+{
+    for (int index = 0; index < list.Count(); index++) {
+        if (list[index] == type) {
+            return true;
+        }
+    }
+    return false;
+}
+
 extern "C" GUID const CLSID_UnitClass;  // 0x007A1C60
 
 class UnitClass : public FootClass {
@@ -70,19 +84,19 @@ public:
     virtual int Size_Of() const { return sizeof(UnitClass); }         // slot 12 0x0070A280 (inline)
     virtual void Compute_CRC(WWCRCEngine &crc) const;                 // slot 13 0x00707DF0
     virtual void AI();                                                // slot 23 0x006FB100
-    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);         // slot 27 0x007041F0
+    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x007041F0
     virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x00703BD0
     virtual bool unknown_slot31();                                    // slot 31 0x00709A00
     virtual ObjectTypeClass *Class_Of() const;                        // slot 33 0x00705020
     virtual wchar_t const *unknown_slot35();                                 // slot 35 0x0070A0E0
-    virtual bool unknown_slot49(int arg1);                            // slot 49 0x00709D50
+    virtual bool unknown_slot49(HouseClass *house);                            // slot 49 0x00709D50
     virtual ObjectTypeClass *unknown_slot50(bool arg1);                        // slot 50 0x00709BB0
     virtual HouseClass *unknown_slot51(bool arg1);                         // slot 51 0x00709BF0
-    virtual int unknown_slot52();                                     // slot 52 0x007078F0
+    virtual bool unknown_slot52();                                     // slot 52 0x007078F0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);                   // slot 53 0x006FC940
     virtual void unknown_slot55(int arg1);                            // slot 55 0x00707ED0
-    virtual int unknown_slot58(int arg1);                             // slot 58 0x00707980
-    virtual int unknown_slot59(int arg1);                             // slot 59 0x007079E0
+    virtual void unknown_slot58(CoordStruct const &coord);                             // slot 58 0x00707980
+    virtual void unknown_slot59(CoordStruct const &coord);                             // slot 59 0x007079E0
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);  // slot 63 0x006FF350
     virtual void unknown_slot67(int arg1, int arg2);                  // slot 67 0x00700E70
     virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);  // slot 77 0x006FD610
@@ -120,17 +134,17 @@ public:
     virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, int arg3);        // slot 219 0x00706A10
     virtual int unknown_slot221(int arg1, int arg2);                  // slot 221 0x00704ED0
     virtual bool unknown_slot222(int arg1, int arg2);                  // slot 222 0x007099A0
-    virtual void unknown_slot239();                                   // slot 239 0x006FBB40
-    virtual void unknown_slot255(int arg1);                           // slot 255 0x00709C70
+    virtual void unknown_slot239();                                    // slot 239 0x006FBB40
+    virtual void unknown_slot255(TechnoClass *techno);                           // slot 255 0x00709C70
     virtual void unknown_slot256();                                   // slot 256 0x00709D20
     virtual void unknown_slot260(AbstractClass *target, int arg2);                 // slot 260 0x007053F0
-    virtual bool unknown_slot261(AbstractClass *target, int arg2);                 // slot 261 0x006FD630
+    virtual bool unknown_slot261(AbstractClass *target, bool arg2);                 // slot 261 0x006FD630
     virtual bool unknown_slot274();                                   // slot 274 0x0070A260 (inline in the original: a jump to TechnoClass's copy, which ours inlines)
     virtual bool unknown_slot275();                                   // slot 275 0x0070A270 (as slot 274)
     virtual void unknown_slot280(int arg1);                           // slot 280 0x00709A20
     virtual void unknown_slot281(int arg1);                           // slot 281 0x00709AE0
     virtual bool unknown_slot284();                                   // slot 284 0x006FBBF0
-    virtual void unknown_slot302(int arg1, int arg2);                 // slot 302 0x00705160
+    virtual void unknown_slot302(CellStruct const *cell, bool arg2);  // slot 302 0x00705160
     virtual void unknown_slot304();                                   // slot 304 0x00705070
 
     // New virtuals (slots 310-312); placeholders from ret N.
@@ -154,7 +168,7 @@ public:
     UnknownUnit5C4 *unknown_5c4;            // +0x5C4
     bool unknown_5c8;                       // +0x5C8
     int unknown_5cc;                        // +0x5CC
-    char unknown_5d0[0x7D0 - 0x5D0];
+    wchar_t unknown_5d0[256];               // +0x5D0 the name slot 35 composes ("%s %s")
 };
 
 // Every unit (0x00866198).
