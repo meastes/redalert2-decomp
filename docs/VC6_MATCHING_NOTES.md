@@ -106,7 +106,12 @@ starting points for the next class, not guarantees.
   its scope. Plain calls, temporaries, calls nested inside other inline
   functions and inline calls made before the object exists do not count. One
   or two extra sites push one expansion out of line, three or four push two
-  (micro-tests in build/class-work/ComPtr/w/micro).
+  (micro-tests in build/class-work/ComPtr/w/micro). The kind of pressure
+  decides which expansion goes first: a second named local with a destructor
+  pushes out a query's failure-path release, while extra inline calls, extra
+  returns and dead comparisons push out the success path. The locomotor Saves
+  behave as if one such local exists, InfantryClass slot 288 as if two do;
+  no natural source for them is known yet (open).
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
