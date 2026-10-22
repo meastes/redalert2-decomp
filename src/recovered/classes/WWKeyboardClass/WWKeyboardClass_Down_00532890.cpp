@@ -1,4 +1,4 @@
-// int WWKeyboardClass::Down(KeyNumType key) (0x00532890)
+// bool WWKeyboardClass::Down(KeyNumType key) (0x00532890)
 // Whether the key is held now; the left and right mouse buttons are swapped
 // when the system swaps them (SM_SWAPBUTTON).
 #include "shared/keyboard.hpp"
@@ -7,7 +7,7 @@
 
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 
-int WWKeyboardClass::Down(KeyNumType key)
+bool WWKeyboardClass::Down(KeyNumType key)
 {
     key &= 0xFF;
     if (key == 1 || key == 2) {

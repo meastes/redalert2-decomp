@@ -1,6 +1,7 @@
 // HRESULT __stdcall TechnoTypeClass::GetSizeMax(ULARGE_INTEGER *size) (0x006DEEE0)
 // The base size plus a count and the elements of sixteen lists.
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ?GetSizeMax@ObjectTypeClass@@UAGJPATULARGE_INTEGER@@@Z=005d7e80
 
 HRESULT __stdcall TechnoTypeClass::GetSizeMax(ULARGE_INTEGER *size)

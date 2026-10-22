@@ -1,5 +1,5 @@
 // bool SuperWeaponTypeClass::Read_INI(CCINIClass &ini) (0x0069F450)
-// @ref ?WeaponTypeClass_Find_Or_Make@@YIPAVWeaponTypeClass@@PBD@Z=00733ea0
+// @ref ?Find_Or_Make@WeaponTypeClass@@SIPAV1@PBD@Z=00733ea0
 // @ref ?BuildingTypeClass_Find_Or_Make@@YIPAVBuildingTypeClass@@PBD@Z=0045e0e0
 // @ref ?Get_ActionType@CCINIClass@@QBEHPBD0H@Z=0046a3a0
 // @ref ??_C@_0L@GMMI@WeaponType?$AA@=007cdcb4
@@ -25,7 +25,7 @@ bool SuperWeaponTypeClass::Read_INI(CCINIClass &ini)
     if (AbstractTypeClass::Read_INI(ini)) {
     char buffer[128];
     WeaponTypeClass *weapon = WeaponType;
-    WeaponType = ini.Get_String(ID, "WeaponType", "", buffer, sizeof(buffer)) ? WeaponTypeClass_Find_Or_Make(buffer) : weapon;
+    WeaponType = ini.Get_String(ID, "WeaponType", "", buffer, sizeof(buffer)) ? WeaponTypeClass::Find_Or_Make(buffer) : weapon;
     Action = ini.Get_ActionType(ID, "Action", Action);
     IsPowered = ini.Get_Bool(ID, "IsPowered", IsPowered);
     DisableableFromShell = ini.Get_Bool(ID, "DisableableFromShell", DisableableFromShell);

@@ -6,5 +6,5 @@
 int InfantryTypeClass::Repair_Step() const
 {
     // Rules +0x1340 is not yet a named field of shared/object.hpp's rules view.
-    return *(int const *)unknown_rules_839848->unknown_1340;
+    return unknown_rules_839848->unknown_1340;
 }

@@ -35,7 +35,7 @@
 
 #include "shared/object_type.hpp"
 #include "shared/weapon_type.hpp"
-#include "shared/house.hpp"
+class HouseClass;
 #include "shared/crt_memory.hpp"
 
 class VoxelAnimTypeClass;
@@ -94,12 +94,10 @@ struct UnknownPoint2D {
     int Y;
 };
 
-// The tactical view (pointer at 0x0083996C; hypothesis: TacticalClass).
-class UnknownTactical83996c {
-public:
-    UnknownPoint2D Unknown_006A2900(UnknownPoint2D const &point);   // 0x006A2900
-};
-extern UnknownTactical83996c *unknown_tactical_83996c;
+// The tactical view (pointer at 0x0083996C): see shared/gscreen.hpp
+// (Sidebar proposal: the UnknownTactical83996c view collided with
+// gscreen.hpp's `Tactical *unknown_tactical_83996c`; units that need
+// Unknown_006A2900 should declare it on Tactical).
 
 // The default locomotor class ID (0x007A1FD0, {4A582747-9839-11D1-B709-00A024DDAFD1}).
 extern "C" GUID const unknown_clsid_7a1fd0;

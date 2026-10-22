@@ -55,14 +55,8 @@ extern MSFontSlot unknown_font_slots_a71860[3]; // 0x00A71860
 extern PaletteClass unknown_palette_838710;     // 0x00838710
 extern Surface *unknown_surface_839950;         // 0x00839950
 
-// Screen pixel format shifts (0x00852FB8-0x00852FCC); applied as
-// ((value >> right) << left) per channel.
-extern int unknown_shift_852fb8;
-extern int unknown_shift_852fbc;
-extern int unknown_shift_852fc0;
-extern int unknown_shift_852fc4;
-extern int unknown_shift_852fc8;
-extern int unknown_shift_852fcc;
+// Screen pixel format shifts (0x00852FB8-0x00852FCC): shared/hicolor.hpp.
+#include "shared/hicolor.hpp"
 
 int unknown_check_406f30();                     // 0x00406F30 (result unused here; other callers test EAX)
 void __cdecl Debug_Printf(char const *format, ...);                     // 0x004068F0

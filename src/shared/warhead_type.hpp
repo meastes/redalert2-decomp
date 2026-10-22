@@ -59,7 +59,6 @@ inline bool Section_Present(CCINIClass &ini, char const *section, char const *en
 }
 
 // Called first by the type destructors (0x006ECB90; also ObjectClass's).
-void __fastcall Unknown_006ECB90(AbstractClass *object, bool value);
 
 class WarheadTypeClass : public AbstractTypeClass {
 public:

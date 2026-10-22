@@ -82,4 +82,10 @@ void BlitTrans<unsigned char>::BlitForward(void *target, void const *source, int
 bool __fastcall Bit_Blit(Surface &dest, Rect const &destrect, Surface &source, Rect const &sourcerect,
                          Blitter const &blitter, int unknown1, int unknown2, int unknown3, int unknown4);
 
+// Bit_Blit with the plain or the transparent (colour 0 skipped) blitter for
+// dest's pixel size (0x00775560 / 0x007755C0; names are hypotheses). Small
+// enough for VC6 to expand them inline into the surface copies.
+bool __fastcall Bit_Blit_Plain(Surface &dest, Rect const &destrect, Surface &source, Rect const &sourcerect);
+bool __fastcall Bit_Blit_Trans(Surface &dest, Rect const &destrect, Surface &source, Rect const &sourcerect);
+
 #endif

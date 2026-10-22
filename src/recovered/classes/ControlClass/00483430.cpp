@@ -1,4 +1,0 @@
-class Call_483430_0 {public: unsigned int target(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, unsigned int p5);};
-extern "C" unsigned char data_483430_79dea4[];
-class Leaf_483430 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7); };
-unsigned int Leaf_483430::get(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7) { unsigned int r0 = ((Call_483430_0*)((unsigned int)this))->target((unsigned int)(a2), (unsigned int)(a3), (unsigned int)(a4), (unsigned int)(a5), (unsigned int)(a6), (unsigned int)(a7)); *(unsigned int*)(((unsigned int)this) + 0x28) = 0; *(unsigned int*)(((unsigned int)this) + 0x24) = a1; *(unsigned int*)(((unsigned int)this)) = (unsigned int)data_483430_79dea4; return (unsigned int)this; }

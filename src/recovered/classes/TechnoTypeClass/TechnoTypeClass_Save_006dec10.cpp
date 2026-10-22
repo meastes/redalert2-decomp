@@ -1,6 +1,7 @@
 // HRESULT __stdcall TechnoTypeClass::Save(IStream *stream, BOOL clear_dirty) (0x006DEC10)
 // The base, then every list (count and elements).
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ?Save@ObjectTypeClass@@UAGJPAUIStream@@H@Z=005d7e60
 // @ref ?Save@?$TypeList@H@@QAEXPAUIStream@@@Z=00652c00
 // @ref ?Save@?$TypeList@PAVAnimTypeClass@@@@QAEXPAUIStream@@@Z=00652b80

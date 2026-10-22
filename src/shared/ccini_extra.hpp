@@ -34,48 +34,16 @@ public:
     static int __fastcall Find_Index(char const *name);     // 0x004583D0
 };
 
-// House (country) types: 0x004F94D0 also matches a second name and answers
-// -2 for one special name.
-class HouseTypeClass : public AbstractTypeClass {
-public:
-    HouseTypeClass(char const *name);                      // 0x004F90F0 (0x1B0 bytes)
-
-    // Overrides declared so the type is concrete (not recovered here).
-    virtual HRESULT __stdcall GetClassID(GUID *classid);
-    virtual HRESULT __stdcall Load(IStream *stream);
-    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
-    static int __fastcall Find_Index(char const *name);     // 0x004F94D0
-
-    unsigned char unknown_0x98[0x20];   // +0x98 not recovered
-    int House;                          // +0xB8 the HousesType this type defines (owner bit index)
-    unsigned char unknown_0xBC[0xF4];   // +0xBC not recovered (size 0x1B0)
-};
-
-// A side: the house types (indices) that belong to it (vtable 0x007AB270,
-// constructor 0x0067AE10 builds the list at +0x98).
-class SideClass : public AbstractTypeClass {
-public:
-    SideClass(char const *name);                           // 0x0067AE10 (0xB4 bytes)
-
-    // Overrides declared so the type is concrete (not recovered here).
-    virtual HRESULT __stdcall GetClassID(GUID *classid);
-    virtual HRESULT __stdcall Load(IStream *stream);
-    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
-    static int __fastcall Find_Index(char const *name);     // 0x0067AF90
-
-    TypeList<int> Houses;   // +0x98
-};
+// House (country) types and sides: shared/house_type.hpp, shared/side.hpp.
+#include "shared/house_type.hpp"
+#include "shared/house_screen.hpp"   // HouseClass, Houses (padded view; see house.hpp)
+#include "shared/side.hpp"
 
 extern DynamicVectorClass<TechnoTypeClass *> TechnoTypes;           // 0x00A40AB8 (every techno type)
 extern DynamicVectorClass<AnimTypeClass *> AnimTypes;               // 0x00A40350
 extern DynamicVectorClass<VoxelAnimTypeClass *> VoxelAnimTypes;     // 0x00A35D48
 extern DynamicVectorClass<AircraftTypeClass *> AircraftTypes;       // 0x00A3D278
 extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;       // 0x00A35CD8
-extern DynamicVectorClass<SideClass *> Sides;                       // 0x008661B0
 
 // Movement types, named Foot, Track, Wheel, Hover, Winged, Float,
 // Amphibious, FloatBeach (table 0x007D38A8); names of the values are not
@@ -141,13 +109,8 @@ public:
 
 // ----- unit 3 (CCINI.cpp 0x004696B0-0x0046B0B0) -----
 
-// Armor kinds none, flak, plate, light, medium, heavy, wood, steel,
-// concrete, special_1, special_2 (names 0x0079DE28).
-enum ArmorType {
-    ARMOR_NONE
-};
-extern char const *ArmorNames[];                            // 0x0079DE28
-ArmorType __fastcall Armor_From_Name(char const *name);    // 0x00733A20
+// ArmorType, ArmorNames and Armor_From_Name: shared/weapon_type.hpp.
+#include "shared/weapon_type.hpp"
 
 // Crate powerups Money, Unit, HealBase, Cloak, ... Pod (names 0x0079DE54).
 enum CrateType {
@@ -222,20 +185,14 @@ enum BuildCat {
 char const *__fastcall Name_From_BuildCat(BuildCat category);   // 0x00457A50
 BuildCat __fastcall BuildCat_From_Name(char const *name);       // 0x00457A80
 
-class HouseTypeClass;
-extern DynamicVectorClass<HouseTypeClass *> HouseTypes;     // 0x00A35D08
 
 // Owner bits: 1 << the house type's index, or 0 for an unknown name.
 int __fastcall Owner_From_Name(char const *name);          // 0x00482DE0
 
 // HouseClass and Houses: shared/house.hpp.
 
-// Super weapon types (fields beyond AbstractTypeClass not recovered).
-class SuperWeaponTypeClass : public AbstractTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);     // 0x0069F790
-};
-extern DynamicVectorClass<SuperWeaponTypeClass *> SuperWeaponTypes; // 0x00A40338
+// Super weapon types: shared/super_weapon_type.hpp.
+#include "shared/super_weapon_type.hpp"
 
 // EVA voices: Find_Index 0x00716640 (-1 for a null name).
 class VoxClass {

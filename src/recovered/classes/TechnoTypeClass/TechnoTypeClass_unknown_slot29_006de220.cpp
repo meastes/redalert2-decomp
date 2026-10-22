@@ -2,6 +2,7 @@
 // Pip count for PipScale= (hypothesis: RA1 Max_Pips); the jump table follows
 // the code (0x006DE250, 4 entries).
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 
 int TechnoTypeClass::unknown_slot29() const
 {

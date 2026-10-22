@@ -5,7 +5,7 @@
 // @ref ??_7InfantryTypeClass@@6BIRTTITypeInfo@@@=007a3a5c
 // @ref ??_7InfantryTypeClass@@6BINoticeSink@@@=007a3a54
 // @ref ??_7InfantryTypeClass@@6BINoticeSource@@@=007a3a4c
-// @ref ?Unknown_006ECB90@@YIXPAVObjectClass@@_N@Z=006ecb90
+// @ref ?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z=006ecb90
 // @ref ?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A=00a40350
 // @ref ??3@YAXPAX@Z=00781d3b
 // @ref ??_7?$VectorClass@H@@6B@=0079d9d4

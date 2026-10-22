@@ -33,6 +33,7 @@
 
 #include "shared/stage.hpp"
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 #include "shared/radio.hpp"
 #include "shared/crt_memory.hpp"
 #include "shared/random.hpp"
@@ -511,6 +512,5 @@ public:
 // Every techno (0x00A40C20) and two other lists it joins (0x00AC0D08) or
 // may join (0x00AC0BF8, while unknown_108 is set).
 extern DynamicVectorClass<TechnoClass *> Technos;                       // 0x00A40C20
-extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0d08;    // 0x00AC0D08
 
 #endif

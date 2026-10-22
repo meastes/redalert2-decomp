@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class TActionClass;
+#include "shared/object.hpp"
 
 // The unit's list of TActionClass objects (0x00ABFD88; name is a hypothesis).
 DynamicVectorClass<TActionClass *> unknown_TActionClass_list_00abfd88;

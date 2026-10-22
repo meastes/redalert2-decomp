@@ -1,6 +1,7 @@
 // int TechnoTypeClass::Repair_Cost() const (0x006DAEC0)
 // Cost of one repair step (slot 44; RA1 formula): at least 1.
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref __ftol=0077f110
 

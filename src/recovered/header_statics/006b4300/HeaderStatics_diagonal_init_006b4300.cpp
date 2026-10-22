@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class TagTypeClass;
+#include "shared/object.hpp"
 
 // The unit's list of TagTypeClass objects (0x00ABFEA0; name is a hypothesis).
 DynamicVectorClass<TagTypeClass *> unknown_TagTypeClass_list_00abfea0;

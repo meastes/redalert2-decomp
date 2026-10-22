@@ -24,15 +24,15 @@
 #define SHARED_SUPER_WEAPON_TYPE_HPP
 
 #include "shared/abstract_type.hpp"
+#include "shared/weapon_type.hpp"
 #include "shared/cc_file_class.hpp"
 #include "shared/mix_file_class.hpp"
 
 class WeaponTypeClass;
 class BuildingTypeClass;
 
-// WeaponTypeClass::Find_Or_Make and BuildingTypeClass::Find_Or_Make, declared
-// as free functions until those classes have their own headers.
-WeaponTypeClass *__fastcall WeaponTypeClass_Find_Or_Make(char const *name);       // 0x00733EA0
+// BuildingTypeClass::Find_Or_Make, declared as a free function until
+// shared/building_type.hpp is installed (WeaponTypeClass's is the member).
 BuildingTypeClass *__fastcall BuildingTypeClass_Find_Or_Make(char const *name);   // 0x0045E0E0
 
 // The super weapon type names (7 entries, 0x007F6648 .. "MultiMissile").

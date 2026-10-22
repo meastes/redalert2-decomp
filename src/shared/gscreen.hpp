@@ -88,6 +88,7 @@ public:
     virtual void Revert_Mouse_Shape();
     virtual void Mouse_Small(bool wsmall);
     void Unknown_0055ACC0();    // 0x0055ACC0 increments a byte at +0x1154
+    void Unknown_0055A550();    // 0x0055A550 restarts the map's cell walk (MapClass)
 };
 extern UnknownScreen8324E0 unknown_screen_8324e0;
 
@@ -97,6 +98,12 @@ class Tactical {
 public:
     // Draws one pass (0, 1, 2) of the tactical view into surface (0x006A45A0).
     void Unknown_006A45A0(Surface *surface, bool redraw, int pass);
+    // Moves the view to a point (0x006A66B0; radar slot 52).
+    void Unknown_006A66B0(Point2D const &point);
+    // The coordinate under a screen point (0x006A2B10) and the cell under it
+    // (0x006A6BD0; radar slot 51).
+    CoordStruct Unknown_006A2B10(Point2D const &point);
+    CellStruct Unknown_006A6BD0(Point2D const &point);
 
     char unknown_00[0xC0];
     double unknown_c0;              // +0xC0 zoom factor (Blit_Display divides by it; 1.0 = none)
@@ -107,21 +114,9 @@ public:
 };
 extern Tactical *unknown_tactical_83996c;
 
-// 3D device used when unknown_flag_852fd7 is set (0x00852FE0); Blit_Display
-// runs an empty scene on it (slots 10/11, hypothesis BeginScene/EndScene of
-// IDirect3DDevice2).
-struct __declspec(novtable) IUnknownDevice852FE0 : public IUnknown {
-    virtual HRESULT __stdcall unknown_slot3() = 0;
-    virtual HRESULT __stdcall unknown_slot4() = 0;
-    virtual HRESULT __stdcall unknown_slot5() = 0;
-    virtual HRESULT __stdcall unknown_slot6() = 0;
-    virtual HRESULT __stdcall unknown_slot7() = 0;
-    virtual HRESULT __stdcall unknown_slot8() = 0;
-    virtual HRESULT __stdcall unknown_slot9() = 0;
-    virtual HRESULT __stdcall BeginScene() = 0;     // slot 10 (+0x28)
-    virtual HRESULT __stdcall EndScene() = 0;       // slot 11 (+0x2C)
-};
-extern IUnknownDevice852FE0 *unknown_device_852fe0;
+// 3D device used when unknown_flag_852fd7 is set (0x00852FE0; Blit_Display runs
+// an empty scene on it): shared/direct3d.hpp's unknown_device_852fe0.
+#include "shared/direct3d.hpp"
 extern bool unknown_flag_852fd7;                // shared/dsurface.hpp
 
 // Drawn by Render after the buttons (0x00A3DC70, method 0x005B5B30).
@@ -161,6 +156,9 @@ public:
     bool Unknown_006EBEE0();                                // 0x006EBEE0
     void Unknown_006EBA10(int id);                          // 0x006EBA10 removes the region with id
     void Unknown_006EB860(UnknownToolTip const &tip);       // 0x006EB860 adds a region
+    void Unknown_006EB800(int unknown);                     // 0x006EB800 sets +0x228
+    void Unknown_006EB810();                                // 0x006EB810 copies +0x228 to +0x22C
+    void Unknown_006EB820();                                // 0x006EB820 copies +0x22C to +0x228
 };
 extern Unknown8399B0 *unknown_8399b0;
 

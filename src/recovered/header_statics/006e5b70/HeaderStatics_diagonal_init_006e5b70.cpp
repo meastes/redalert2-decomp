@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class TEventClass;
+#include "shared/object.hpp"
 
 // The unit's list of TEventClass objects (0x00AC0808; name is a hypothesis).
 DynamicVectorClass<TEventClass *> unknown_TEventClass_list_00ac0808;

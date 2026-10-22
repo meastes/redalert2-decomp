@@ -9,7 +9,7 @@
 #define RA2_SHARED_POWER_HPP
 
 #include "shared/radar.hpp"
-#include "shared/house.hpp"
+#include "shared/house_screen.hpp"
 
 // Retrieves a shape from the mix files, or loads it (allocated set) when it
 // is not cached (0x00495270).

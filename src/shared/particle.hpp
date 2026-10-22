@@ -28,18 +28,12 @@
 #include "shared/random.hpp"   // before the unit's statics: Random3Class's static members take compiler counter values
 #include "shared/object_type.hpp"
 #include "shared/rgb_class.hpp"
+#include "shared/vector3.hpp"
 
 class ParticleClass;
 class ParticleSystemClass;
 
-// Three floats (hypothesis: Westwood's Vector3).
-struct Vector3 {
-    Vector3() {}
-    Vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    float X;
-    float Y;
-    float Z;
-};
+// Vector3: shared/vector3.hpp.
 
 // The particle type; only the fields particles read are named (layout
 // hypothesis; ParticleType.cpp is not recovered).

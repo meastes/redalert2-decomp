@@ -26,7 +26,6 @@ class ObjectClass;
 class TeamTypeClass;
 
 // Shared with object.hpp (same declaration).
-void __fastcall Unknown_006ECB90(ObjectClass *object, bool value);   // 0x006ECB90
 
 extern "C" GUID const CLSID_ScriptClass;          // 0x007A1D10
 extern "C" GUID const CLSID_ScriptTypeClass;      // 0x007A1D20 (hypothesis: read from 0x006690C0)

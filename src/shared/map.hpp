@@ -178,6 +178,12 @@ class MapClass : public GScreenClass {
 public:
     MapClass();                                                                 // 0x00547960
     MapClass(NoInitClass const &noinit);                                        // 0x00547A60
+    // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
+    bool Unknown_0055A660(CellStruct const &cell, bool flag);
+    // A walk over the map's cells: restart (0x0055A550) and next cell, or
+    // null at the end (0x0055A490).
+    void Unknown_0055A550();
+    CellClass *Unknown_0055A490();
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(CellStruct cell);                         // slot 3 0x00547FA0
@@ -190,7 +196,7 @@ public:
     virtual bool unknown_slot26() { return false; }                             // slot 26 0x0049ED10 (kept in Display.CPP)
     virtual void unknown_slot27();                                              // slot 27 0x0054E300
     virtual void unknown_slot28();                                              // slot 28 0x005484E0
-    virtual void unknown_slot29();                                              // slot 29 0x00549AE0
+    virtual void unknown_slot29(int arg1);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
 
     // Cell at coord (leptons, 256 per cell), or the dummy cell when off map.
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000

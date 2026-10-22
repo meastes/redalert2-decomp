@@ -48,6 +48,6 @@ VoxelAnimTypeClass::VoxelAnimTypeClass(char const *ini_name) :
     unknown_202 = true;
     unknown_203 = true;
     unknown_205 = false;
-    unknown_objects_ac0cb0.Add((ObjectClass *)(AbstractClass *)this);
+    unknown_objects_ac0cb0.Add(this);
     unknown_VoxelAnimTypeClass_list_00a40ae0.Add(this);
 }
