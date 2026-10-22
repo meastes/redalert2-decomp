@@ -134,6 +134,13 @@ starting points for the next class, not guarantees.
 - `return field = -1;` gives `or eax,-1` then the store.
 - Evaluate a lookup into a local before a multi-argument `__fastcall` call,
   or it is evaluated after the stack arguments are pushed.
+- Copy-initialize from an explicit temporary (`CellStruct spot =
+  CellStruct(...)`) to get the original's build-a-temporary-then-copy
+  pattern; direct construction or member assignment does not.
+- Split chained constant multiplications (`x *= a; x *= b;`) to keep two
+  `fmul`s; one expression folds the constants.
+- An init-style function starting with `mov eax,ecx` is a constructor that
+  returns `this`; `while (index--)` gives `mov esi,eax; dec esi; test eax`.
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
