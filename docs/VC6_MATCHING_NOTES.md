@@ -99,6 +99,14 @@ starting points for the next class, not guarantees.
   by `if/else` keeps the source order. SidebarClass's strip row count only
   matches as `int extra; if (flag) extra = 26; else extra = 18; return (y +
   height - top - extra - 7) / 50;` (13 functions fell to this one rule).
+- With a local object that has a destructor (a COM smart pointer), the
+  budget pressure that pushes its helper expansions out of line comes only
+  from direct inline calls made while that object is alive, a second named
+  local with a destructor (even an empty one), or an extra `return` path in
+  its scope. Plain calls, temporaries, calls nested inside other inline
+  functions and inline calls made before the object exists do not count. One
+  or two extra sites push one expansion out of line, three or four push two
+  (micro-tests in build/class-work/ComPtr/w/micro).
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
