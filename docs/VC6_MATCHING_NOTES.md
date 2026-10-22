@@ -82,6 +82,10 @@ starting points for the next class, not guarantees.
   `bool` local declared *before* the condition and assigned inside it
   (`bool active; if (p) active = p->bit; if (!p || !active ...)`); a `bool`
   initialized inside a block does not reproduce it (AircraftClass slot 101).
+- In an additive chain a ternary operand is evaluated first; a local assigned
+  by `if/else` keeps the source order. SidebarClass's strip row count only
+  matches as `int extra; if (flag) extra = 26; else extra = 18; return (y +
+  height - top - extra - 7) / 50;` (13 functions fell to this one rule).
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
