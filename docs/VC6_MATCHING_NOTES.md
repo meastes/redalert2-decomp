@@ -117,6 +117,18 @@ starting points for the next class, not guarantees.
   `mov edx, imm` then lands between the stack pushes. The sound call 0x713DB0
   is `void __fastcall (int sound, float volume, int priority, void *object)`;
   declaring the int before the float moves `mov edx` after both pushes.
+- A two-dimensional table indexed as `table[row][col]` (`[][4]`) gives
+  `lea eax,[edx+ecx*4]; mov eax,[eax*4+base]`; a flattened index gives a shift.
+- `test` then `jbe` comes from an unsigned `> 0` test, not `!= 0`.
+- A `__fastcall` argument passed through untouched keeps the original's `ecx`;
+  many seeds miss that parameter entirely.
+- `return value += v;` with a `float` return gives `fst` instead of `fstp`.
+- Keep a local copy of a pointer passed by reference to a call
+  (`T *pointer = item; list.Delete(pointer); delete item;`) to keep `item` in
+  a callee-saved register across the call.
+- 64-bit values stored as two halves (`unsigned __int64` local) reproduce the
+  original's split store order; a tail `jmp` into a `this`-taking callee needs
+  the callee declared `__fastcall` rather than as a member.
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
