@@ -77,6 +77,11 @@ starting points for the next class, not guarantees.
   `Add_Index`; FactoryClass needed only the swizzle wrapper). Empty member
   constructors do not count. Register choice is separate: a trailing real use
   of `this` changes which register holds it, empty inline calls do not.
+- A bit read into a dead argument's stack slot (`mov dl,[esi+0x14]; and dl,1;
+  mov [esp+arg],dl`) instead of `test byte ptr [esi+0x14],1` comes from a
+  `bool` local declared *before* the condition and assigned inside it
+  (`bool active; if (p) active = p->bit; if (!p || !active ...)`); a `bool`
+  initialized inside a block does not reproduce it (AircraftClass slot 101).
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
