@@ -63,6 +63,19 @@ starting points for the next class, not guarantees.
   trivial inline call in MapSelect::Load moved GenericList's constructor out
   of line. `#pragma inline_depth` applies to the whole unit as in force at its
   end, so it cannot target one function.
+- That budget counts inline call *sites*, including ones that compile to no
+  code, and it is per caller (400 inline calls in an earlier function change
+  nothing). Rejections are not made in source order: the largest expansions
+  go out of line first, wherever they sit. RA2's object `Load` functions fix
+  up each pointer through an inline wrapper,
+  `template<class T> inline HRESULT Swizzle_Pointer(T *&p) { return
+  SwizzleManager.Swizzle((void **)&p); }`, one expansion per pointer; that
+  pushes `IndexClass::Search_For_Node`/`Increase_Table_Size` out of line in
+  Load while the constructor still inlines them (UnitClass::Load 47 → 98).
+- Small functions defined *later* in the unit are still expanded inline
+  (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
+  Splitting a body into later-defined helpers keeps both the inline
+  expansions and the out-of-line copies.
 - Switch statements place their jump table and byte index table directly
   after the code; accept such a function with a plan `body_bytes` covering
   code and tables.
