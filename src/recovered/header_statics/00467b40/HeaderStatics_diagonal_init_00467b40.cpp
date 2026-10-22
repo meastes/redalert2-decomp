@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class CaptureManagerClass;
+#include "shared/capture_manager.hpp"
 
 // The unit's list of CaptureManagerClass objects (0x008505A0; name is a hypothesis).
 DynamicVectorClass<CaptureManagerClass *> unknown_CaptureManagerClass_list_008505a0;

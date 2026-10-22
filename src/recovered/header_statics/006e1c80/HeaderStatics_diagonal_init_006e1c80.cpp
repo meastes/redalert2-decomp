@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class TemporalClass;
+#include "shared/temporal.hpp"
 
 // The unit's list of TemporalClass objects (0x00AC02E0; name is a hypothesis).
 DynamicVectorClass<TemporalClass *> unknown_TemporalClass_list_00ac02e0;
