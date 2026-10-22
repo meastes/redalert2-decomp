@@ -82,6 +82,12 @@ starting points for the next class, not guarantees.
   `bool` local declared *before* the condition and assigned inside it
   (`bool active; if (p) active = p->bit; if (!p || !active ...)`); a `bool`
   initialized inside a block does not reproduce it (AircraftClass slot 101).
+  When the bit belongs to a member pointer, copy the pointer into a local
+  first, inside the enclosing test (InfantryClass slot 219).
+- A `bool` comparison result returned with a bare `setcc al` comes from
+  `return x <= 0 ? true : false;`; the branchless "object if it is a
+  building, else null" (`sub; neg; sbb; not; and`) from an early null return
+  followed by a ternary (SidebarClass StripClass sort and filters).
 - In an additive chain a ternary operand is evaluated first; a local assigned
   by `if/else` keeps the source order. SidebarClass's strip row count only
   matches as `int extra; if (flag) extra = 26; else extra = 18; return (y +
