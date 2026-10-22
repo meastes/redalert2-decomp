@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class ParasiteClass;
+#include "shared/parasite.hpp"
 
 // The unit's list of ParasiteClass objects (0x00A76430; name is a hypothesis).
 DynamicVectorClass<ParasiteClass *> unknown_ParasiteClass_list_00a76430;

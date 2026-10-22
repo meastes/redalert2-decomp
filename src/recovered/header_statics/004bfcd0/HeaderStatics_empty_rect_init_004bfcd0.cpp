@@ -9,11 +9,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-// Only the members this unit defines; the layout is not recovered here.
-class FoggedObjectClass {
-public:
-    static DynamicVectorClass<FoggedObjectClass *> Array;   // 0x00865E90
-};
+#include "shared/fogged_object.hpp"
 
 DynamicVectorClass<FoggedObjectClass *> FoggedObjectClass::Array;
 // @ref ??3@YAXPAX@Z=00781d3b

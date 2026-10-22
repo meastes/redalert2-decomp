@@ -6,8 +6,7 @@
 #define VECTOR_IMPLEMENT_ALL
 #endif
 #include "shared/vector_class.hpp"
-
-class RadSiteClass;
+#include "shared/radsite.hpp"
 
 // The unit's list of RadSiteClass objects (0x00AB6620; name is a hypothesis).
 DynamicVectorClass<RadSiteClass *> unknown_RadSiteClass_list_00ab6620;
