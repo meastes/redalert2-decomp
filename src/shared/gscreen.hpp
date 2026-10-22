@@ -89,6 +89,7 @@ public:
     virtual void Mouse_Small(bool wsmall);
     void Unknown_0055ACC0();    // 0x0055ACC0 increments a byte at +0x1154
     void Unknown_0055A550();    // 0x0055A550 restarts the map's cell walk (MapClass)
+    class CellClass *Unknown_0055A490();    // 0x0055A490 the walk's next cell, or 0
 };
 extern UnknownScreen8324E0 unknown_screen_8324e0;
 
@@ -100,10 +101,13 @@ public:
     void Unknown_006A45A0(Surface *surface, bool redraw, int pass);
     // Moves the view to a point (0x006A66B0; radar slot 52).
     void Unknown_006A66B0(Point2D const &point);
+    void Unknown_006A66B0(CoordStruct const &coord);    // the same entry, given a coordinate
     // The coordinate under a screen point (0x006A2B10) and the cell under it
     // (0x006A6BD0; radar slot 51).
     CoordStruct Unknown_006A2B10(Point2D const &point);
     CellStruct Unknown_006A6BD0(Point2D const &point);
+    int Unknown_006AA840(int arg1);                 // 0x006AA840 (display slot 41; -1 when none)
+    void Unknown_006A8B70(int arg1, int arg2);      // 0x006A8B70 (display slot 41)
 
     char unknown_00[0xC0];
     double unknown_c0;              // +0xC0 zoom factor (Blit_Display divides by it; 1.0 = none)

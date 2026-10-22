@@ -31,7 +31,7 @@ HRESULT __stdcall TechnoClass::Load(IStream *stream)
     SwizzleManager.Swizzle((void **)&unknown_410);
     SwizzleManager.Swizzle((void **)&unknown_208);
     SwizzleManager.Swizzle((void **)&unknown_20c);
-    SwizzleManager.Swizzle((void **)&unknown_fc);
+    SwizzleManager.Swizzle((void **)&Cargo.Object);
     SwizzleManager.Swizzle((void **)&unknown_27c);
     if (unknown_108) {
         unknown_abstracts_ac0bf8.Delete(this);

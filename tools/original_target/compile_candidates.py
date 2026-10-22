@@ -58,7 +58,8 @@ def aligned_unreferenced_entry(audit, bound, gaps):
     decoder.detail = True
     data = switch_data_start(decoder, body, entry)
     if data is not None:
-        body = body[:data]
+        # The tables are 4-byte aligned after the code; drop the alignment fill.
+        body = body[:data].rstrip(b'\x90\xcc')
     instructions = list(decoder.disasm(body, entry))
     return (sum(i.size for i in instructions) == len(body) and bool(instructions) and
             instructions[-1].mnemonic in ('ret', 'jmp'))

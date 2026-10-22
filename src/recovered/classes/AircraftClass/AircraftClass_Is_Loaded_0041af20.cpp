@@ -4,5 +4,5 @@
 
 long __stdcall AircraftClass::Is_Loaded()
 {
-    return (bool)(unknown_fc != 0);
+    return (bool)(Cargo.Object != 0);
 }

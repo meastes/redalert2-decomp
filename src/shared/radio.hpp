@@ -25,6 +25,7 @@ public:
     bool In_Radio_Contact() const;                              // 0x00636F10 (hypothesis)
     TechnoClass *Contact_With_Whom(int index) const;            // 0x00636E20 (hypothesis)
     bool Unknown_00636ED0(TechnoClass *techno) const;           // 0x00636ED0 (in contact with techno; hypothesis)
+    bool Is_Radio_Contact(TechnoClass *techno) const;           // 0x00636E30 (techno is one of RadioLinks; hypothesis)
     virtual ~RadioClass() {}
 
     virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x00636C60

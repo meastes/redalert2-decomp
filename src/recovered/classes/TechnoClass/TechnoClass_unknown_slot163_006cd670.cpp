@@ -1,4 +1,4 @@
-// int TechnoClass::unknown_slot163() (0x006CD670, slot 163)
+// bool TechnoClass::unknown_slot163() (0x006CD670, slot 163)
 // Whether slot 230 has a weapon.
 #include "shared/techno.hpp"
 

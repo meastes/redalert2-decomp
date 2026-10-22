@@ -93,7 +93,7 @@ public:
     virtual int unknown_slot45() const;                                 // 0x00420D70
     virtual int unknown_slot52();                                       // 0x00422ED0
     virtual void unknown_slot60();                                      // 0x00423070
-    virtual int unknown_slot63(int arg1, int arg2, int arg3);           // 0x00420E20
+    virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);    // 0x00420E20
     virtual int unknown_slot110() const;                                // 0x004230E0
     virtual void unknown_slot116();                                     // 0x00421580 (new)
     virtual int unknown_slot117() const;                                // 0x00422EB0 (new: Class->End)
