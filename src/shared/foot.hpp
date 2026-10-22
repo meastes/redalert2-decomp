@@ -33,14 +33,26 @@
 
 class FootClass;
 class ParasiteClass;
+class TeamTypeClass;
 
 extern bool unknown_flag_a40958;            // 0x00A40958
 // An object at 0x00839EA0 told when a unit leaves a cell (FootClass slot 52;
 // hypothesis).
 struct UnknownTracker839EA0 {
     void Unknown_00413310(FootClass *foot);    // 0x00413310
+    void Unknown_004131E0(FootClass *foot);    // 0x004131E0 (a unit arrives; FootClass slot 53)
 };
 extern UnknownTracker839EA0 unknown_tracker_839ea0;
+extern bool unknown_flag_a40d04;            // 0x00A40D04 (also shared/sidebar.hpp; FootClass::Detach keeps a live parasite while it is set)
+// An object found by cell (0x00710160 searches the list at 0x00AD074C for
+// one whose cell, +0xE0, matches; FootClass slot 77; hypothesis).
+struct UnknownCellObject710160 {
+    char unknown_00[0x6C];
+    int unknown_6c;                     // +0x6C
+    char unknown_70[0xE8 - 0x70];
+    bool unknown_e8;                    // +0xE8
+};
+UnknownCellObject710160 *__fastcall Unknown_00710160(CellStruct const &cell);  // 0x00710160
 extern int unknown_a40774;                  // 0x00A40774 (also shared/bullet.hpp)
 
 // Objects with a cell at +0x28, indexed by FootClass +0x574 (hypothesis:
@@ -64,6 +76,9 @@ class TeamClass : public AbstractClass {
 public:
     void Unknown_006B8FB0(FootClass *member, int arg2, int arg3);   // 0x006B8FB0 (removes a member; hypothesis)
     bool Unknown_006BA990();                                        // 0x006BA990
+    void Unknown_006B9AA0(FootClass *member, int result, TechnoClass *source);   // 0x006B9AA0 (a member was damaged; hypothesis)
+
+    TeamTypeClass *Class;                                           // +0x24 (shared/team_type.hpp)
 };
 
 // A COM interface pointer released when destroyed (hypothesis: the
@@ -102,7 +117,6 @@ public:
     FootClass(HouseClass *house);                               // 0x004C2930
     FootClass(NoInitClass const &noinit);                       // 0x004C2C60
     virtual ~FootClass();                                       // 0x004C2CB0
-    void unknown_4c8b00();                                      // 0x004C8B00 (UnitClass slot 261)
 
     virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x004C9D10
     virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // slot 6 0x004C9FE0
@@ -110,6 +124,8 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;           // slot 13 0x004CA3D0
     virtual bool unknown_slot21() const;                        // slot 21 0x004CCE70 (ObjectClass's)
     virtual bool unknown_slot47() { return unknown_5a0; }       // slot 47 (kept copy 0x0041B470)
+    virtual CellStruct unknown_slot178() { return unknown_458; }    // slot 178 (kept copy 0x0041B550)
+    virtual void unknown_slot179(CellStruct cell) { unknown_458 = cell; }   // slot 179 (kept copy 0x0041B560)
     virtual int unknown_slot29() const;                         // slot 29 0x004CA130 (ILocomotion::Layer)
     virtual void unknown_slot103(CoordStruct const &coord);     // slot 103 0x004CA160
     virtual bool unknown_slot154();                             // slot 154 0x004CA6A0
@@ -152,7 +168,7 @@ public:
     virtual void unknown_slot98(int arg1);  // slot 98 0x004C8A40
     virtual void unknown_slot99(int path, char waypoint);  // slot 99 0x004CB060
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);  // slot 101 0x004C86E0
-    virtual int unknown_slot102(int arg1, int arg2, int arg3, int arg4, int arg5);  // slot 102 0x004C8730
+    virtual int unknown_slot102(UnknownCellClass *from, int facing, int *level, bool *ramp, UnknownCellClass *to);  // slot 102 0x004C8730
     virtual int unknown_slot127();  // slot 127 0x004C41E0
     virtual int unknown_slot128();  // slot 128 0x004C4370
     virtual int unknown_slot129();  // slot 129 0x004C4660
@@ -190,7 +206,7 @@ public:
     virtual bool unknown_slot282();                             // slot 282 0x004CAFE0
     virtual bool unknown_slot283();                             // slot 283 0x004CA820
     virtual bool unknown_slot284() { return false; }            // slot 284 (kept copy 0x0041B460)
-    virtual void unknown_slot285(int arg1);                     // slot 285 0x004CD0C0 (ret 4)
+    virtual void unknown_slot285(CellStruct cell);              // slot 285 0x004CD0C0 (sensor cells entered)
     virtual void unknown_slot286(CellStruct cell);              // slot 286 0x004CD250 (ret 4)
     virtual CoordStruct unknown_slot287();                      // slot 287 0x004C8AC0 (slot 40's coordinate)
     virtual void unknown_slot288();                             // slot 288 0x004CA880
@@ -205,12 +221,16 @@ public:
     virtual void unknown_slot295() {}                           // slot 295 (kept copy 0x0041B500)
     virtual void unknown_slot296() {}                           // slot 296 (kept copy 0x0041B510)
     virtual void unknown_slot297(int arg1) {}                   // slot 297 (kept copy 0x0041B520)
+    CellStruct unknown_4cca40(CellStruct const &cell, int arg2); // 0x004CCA40
     CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
     bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260
     bool unknown_4cc400(int arg1);                              // 0x004CC400
     void unknown_4c8bb0(AbstractClass *target);                // 0x004C8BB0 (queues a destination; itself turns on looping)
     CellStruct unknown_4cb8f0(int arg1, int arg2);              // 0x004CB8F0
     bool unknown_4cb830(int arg1, int arg2);                    // 0x004CB830
+    bool unknown_4cb6d0(CellStruct const &cell);               // 0x004CB6D0
+    int unknown_4c82a0(AbstractClass *target);                 // 0x004C82A0 (an attack rate against a target)
+    void unknown_4c8b00();                                      // 0x004C8B00 (next queued destination; UnitClass slot 261)
     bool unknown_4c8d60();                                      // 0x004C8D60 (slot 91 == 7)
     void unknown_4cdb60();                                      // 0x004CDB60 (+0x4B8 from +0x4BC's cell)
     virtual int unknown_slot298();                              // slot 298 0x004C86D0 (0)
@@ -224,7 +244,7 @@ public:
     virtual void unknown_slot306(double value);                 // slot 306 0x004C2DF0 (clamped to 0..1)
     virtual void unknown_slot307();                             // slot 307 0x004CA330 (nothing)
     virtual void unknown_slot308();                             // slot 308 0x004CA340 (nothing)
-    virtual void unknown_slot309(int arg1);                     // slot 309 0x004CC4D0 (ret 4)
+    virtual bool unknown_slot309(AbstractClass *target);         // slot 309 0x004CC4D0 (whether the target's cell is free to dock at; hypothesis)
 
     int unknown_418;                            // +0x418
     CellStruct unknown_41c;                     // +0x41C
@@ -298,6 +318,15 @@ extern DynamicVectorClass<FootClass *> unknown_FootClass_list_00865f38;
 // Element type of 0x00AC0C18 unknown (TechnoClass * is a placeholder; its
 // Delete(int) copy is 0x00454B20, kept from another unit).
 extern DynamicVectorClass<TechnoClass *> unknown_list_ac0c18;
+
+// Member-wise cell sum (shared with shared/cell.hpp under the same guard).
+#ifndef RA2_CELLSTRUCT_PLUS
+#define RA2_CELLSTRUCT_PLUS
+inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
+{
+    return CellStruct(left.X + right.X, left.Y + right.Y);
+}
+#endif
 
 // The offset between two coordinates (hypothesis: CoordStruct::operator-).
 inline CoordStruct operator-(CoordStruct const &left, CoordStruct const &right)

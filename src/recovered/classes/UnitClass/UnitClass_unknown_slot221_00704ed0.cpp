@@ -35,7 +35,7 @@ int UnitClass::unknown_slot221(int arg1, int arg2)
             synchronized = false;
         }
     }
-    if (!unknown_slot218(arg1, arg2, 1)) {
+    if (!unknown_slot218((AbstractClass *)arg1, arg2, 1)) {
         bullet = (BulletClass *)TechnoClass::unknown_slot221(arg1, arg2);
         if (bullet) {
             if (Type->Ammo > 0 && unknown_254 < Type->Ammo && !Type->ManualReload) {

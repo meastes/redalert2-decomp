@@ -1,13 +1,13 @@
-// int AircraftClass::unknown_slot218(int arg1, int arg2, int arg3) (0x0041A120, slot 218)
+// int AircraftClass::unknown_slot218(AbstractClass *arg1, int arg2, int arg3) (0x0041A120, slot 218)
 // TechnoClass's answer; when that is 0: 1 while +0x5B1 is set and +0xFC is
 // empty, else 2 when a non-fighter faces (+0x2F8) more than 0x800 away
 // from arg1, else 0.
 #include "shared/aircraft.hpp"
-// @ref ?unknown_slot218@TechnoClass@@UAEHHHH@Z=006c9260
+// @ref ?unknown_slot218@TechnoClass@@UAEHPAVAbstractClass@@HH@Z=006c9260
 // @ref ?Current@FacingClass@@QBE?AUUnknownFacingDir@@XZ=004b8be0
 // @ref ?Direction_To@ObjectClass@@QBE?AUUnknownFacingDir@@PBVAbstractClass@@@Z=005d2730
 
-int AircraftClass::unknown_slot218(int arg1, int arg2, int arg3)
+int AircraftClass::unknown_slot218(AbstractClass *arg1, int arg2, int arg3)
 {
     int result = TechnoClass::unknown_slot218(arg1, arg2, arg3);
     if (result == 0) {
@@ -16,7 +16,7 @@ int AircraftClass::unknown_slot218(int arg1, int arg2, int arg3)
         }
         UnknownFacingDir facing = unknown_2f8.Current();
         if (!Is_Fighter()) {
-            short difference = (short)(facing.Raw - Direction_To((AbstractClass *)arg1).Raw);
+            short difference = (short)(facing.Raw - Direction_To(arg1).Raw);
             if (abs(0x800) < abs(difference)) {
                 return 2;
             }

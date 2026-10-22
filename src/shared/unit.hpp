@@ -102,7 +102,7 @@ public:
     virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);  // slot 77 0x006FD610
     virtual bool unknown_slot78(int arg1, int arg2, int arg3);        // slot 78 0x006FD5A0
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x006FCA30
-    virtual void unknown_slot87(int arg1, int arg2, int arg3);        // slot 87 0x007072D0
+    virtual void unknown_slot87(CoordStruct const &source, bool forced, bool nokidding);        // slot 87 0x007072D0
     virtual void unknown_slot93(int arg1);                            // slot 93 0x006FE610
     virtual int unknown_slot95(int arg1, int arg2, int arg3);         // slot 95 0x006FC1F0
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);   // slot 101 0x00703040
@@ -130,7 +130,7 @@ public:
     virtual UnknownFacingDir unknown_slot183();                             // slot 183 0x00704BB0
     virtual int unknown_slot184();                                    // slot 184 0x00704B00
     virtual bool unknown_slot201();                                   // slot 201 0x0070A240 (inline in the original: unknown_5c0 != -1 or the TechnoClass copy, called out of line; ours inlines it)
-    virtual int unknown_slot218(int arg1, int arg2, int arg3);        // slot 218 0x00704C00
+    virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);        // slot 218 0x00704C00
     virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, int arg3);        // slot 219 0x00706A10
     virtual int unknown_slot221(int arg1, int arg2);                  // slot 221 0x00704ED0
     virtual bool unknown_slot222(int arg1, int arg2);                  // slot 222 0x007099A0

@@ -211,8 +211,13 @@ extern "C" GUID const IID_IApplication_79c3d0;  // 0x0079C3D0 (hypothesis)
 void __stdcall Unknown_00426C60(IUnknown **object, GUID const &iid, void **result);
 
 class HouseClass;
+class FootClass;
+
+class TeamTypeClass;
 class HouseClass : public AbstractClass, public IHouse, public IPublicHouse, public IConnectionPointContainer {
 public:
+    bool Can_Build_Team(TeamTypeClass *team);                   // 0x004F3630 (name hypothesis)
+    int Team_Count(TeamTypeClass *team);                        // 0x004F35F0 (name hypothesis)
     // A production choice (layout not recovered); the unit keeps every
     // choice in BuildChoiceClass::Array (0x00A40F20, a guarded class static).
     struct BuildChoiceClass {
@@ -264,6 +269,8 @@ public:
     float Cost_Multiplier(TechnoTypeClass const *type);    // 0x004F5960
     bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
     bool Unknown_004F52F0();                               // 0x004F52F0
+    CellStruct Unknown_004EB270(FootClass *foot);          // 0x004EB270 (a cell for a unit to guard; FootClass slot 144)
+    bool Unknown_0051FC80();                               // 0x0051FC80 (FootClass slot 53: the locomotor powers off when it holds; hypothesis: ion storm)
     double Tiberium_Fraction() const;                      // 0x004E2DF0 (stored tiberium over capacity)
     void Refund_Money(int amount);                         // 0x004E5440
     bool Is_Ally(int house) const;                         // 0x004E5500 (by index)

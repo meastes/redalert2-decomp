@@ -28,18 +28,41 @@
 #define RA2_SHARED_OBJECT_TYPE_HPP
 
 #include "shared/object.hpp"
+#include "shared/rgb_class.hpp"
 
 // Two owned pointers released together (hypothesis: a voxel and its motion
 // library; the destructor 0x005D4A60 destroys them with 0x007190C0 and
 // 0x0059EBA0).
+class FileClass;
+
+// A voxel section tailer (hypothesis: +0x0C the HVA scale multiplier,
+// +0xA0..+0xA2 the section's x/y/z size).
+struct UnknownVoxelTailer {
+    char unknown_00[0x0C];
+    float unknown_0c;                   // +0x0C
+    char unknown_10[0xA0 - 0x10];
+    unsigned char unknown_a0;           // +0xA0
+    unsigned char unknown_a1;           // +0xA1
+    unsigned char unknown_a2;           // +0xA2
+};
+
 class UnknownPairFirst {
 public:
+    UnknownPairFirst(FileClass *file, int arg2 = 0);    // 0x00719080 (a .VXL library; hypothesis)
     ~UnknownPairFirst();                // 0x007190C0
+    UnknownVoxelTailer *unknown_719860(int section, int arg2);    // 0x00719860
+    bool unknown_00;                    // +0x00 load failed (hypothesis)
+    int unknown_04;                     // +0x04 section count (hypothesis)
+    char unknown_08[0x1C - 0x08];       // (0x1C bytes: operator new size)
 };
 
 class UnknownPairSecond {
 public:
+    UnknownPairSecond(FileClass *file);  // 0x0059EB70 (a .HVA motion library; hypothesis)
     ~UnknownPairSecond();               // 0x0059EBA0
+    void unknown_59ed30(float scale);   // 0x0059ED30
+    bool unknown_00;                    // +0x00 load failed (hypothesis)
+    char unknown_01[0x10 - 0x01];       // (0x10 bytes: operator new size)
 };
 
 class UnknownObjectPair {
@@ -81,6 +104,8 @@ extern char unknown_string_83c55c[];
 // ObjectType.cpp's copy of a header-computed value (0x00A72FDC).
 extern int unknown_a72fdc;
 
+class BuildingClass;
+
 class ObjectTypeClass : public AbstractTypeClass {
 public:
     ObjectTypeClass(char const *ini_name);                              // 0x005D57F0
@@ -108,20 +133,39 @@ public:
     virtual int unknown_slot34() const;                                  // 0x005D5D70 (0)
     virtual ObjectClass *unknown_slot35(HouseClass *house) const = 0;   // slot 35
     virtual CellStruct const *unknown_slot36(int arg1) const;            // 0x005D5D90
-    virtual bool unknown_slot37(int arg1, int arg2, int arg3, int arg4); // 0x005D5FC0
+    // The house's building that can produce this type (RA1:
+    // Who_Can_Build_Me): primary factories first, else the last match.
+    virtual BuildingClass *Who_Can_Build_Me(bool in_theory, bool legal, bool check_limit, HouseClass *house) const; // 0x005D5FC0 slot 37
     virtual int unknown_slot38() const;                                  // 0x005D5D80 (0)
     virtual void *unknown_slot39() const { return unknown_a4; }          // slot 39
 
+    // Loads the shared pip and talk-bubble shapes once (PIPBRD.SHP,
+    // PIPS.SHP, PIPS2.SHP, TALKBUBL.SHP; RA1 name One_Time).
+    static void One_Time();                 // 0x005D5E00
+    // Frees the 15 + 15 voxel pairs (unknown_c8, unknown_140).
+    void unknown_func_5d66a0();             // 0x005D66A0
+    // Releases every type's four cached buffers and resets
+    // unknown_839aa8 from unknown_839aa4 (name hypothesis).
+    static void Clear_Voxel_Indexes();      // 0x005D7EF0
     void unknown_func_5d6730();             // 0x005D6730 (loads the .VXL voxel; hypothesis)
+    // Loads the turret and barrel voxels (<image>TUR / <image>BARL .VXL and
+    // .HVA) of a turreted unit type into unknown_b8 and unknown_c0.
+    void unknown_func_5d72b0();             // 0x005D72B0
+    // Loads turret voxel `index` (<image>TUR[n].VXL/.HVA) into
+    // unknown_c8[index]; false (and both freed) unless both load.
+    bool unknown_func_5d6150(char const *image, int index);    // 0x005D6150
+    // The barrel counterpart (<image>BARL[n], unknown_140[index]); a
+    // missing .VXL returns true.
+    bool unknown_func_5d63f0(char const *image, int index);    // 0x005D63F0
     void unknown_func_5d7630();             // 0x005D7630 (theater image load; hypothesis)
     // Rewrites a file name's second letter for a theater (0x005D7BD0) or to
     // the generic 'G' (0x005D7C20); names hypotheses.
     static void __fastcall Theater_Naming_Convention(char *buffer, int theater);
+    // The object type whose ID matches name (case-insensitive), else null.
+    static ObjectTypeClass *__fastcall Find_From_Name(char const *name);   // 0x005D7EA0
     static void __fastcall Generic_Naming_Convention(char *buffer);
 
-    bool unknown_98;                        // +0x098
-    bool unknown_99;                        // +0x099
-    bool unknown_9a;                        // +0x09A
+    RGBClass RadialColor;                   // +0x098 (RadialColor=)
     int unknown_9c;                         // +0x09C
     int MaxStrength;                         // +0x0A0
     void *unknown_a4;                       // +0x0A4 (the loaded image; hypothesis)
@@ -155,9 +199,7 @@ public:
     bool unknown_208;                       // +0x208
     bool unknown_209;                       // +0x209
     bool unknown_20a;                       // +0x20A
-    unsigned char unknown_20b;              // +0x20B
-    unsigned char unknown_20c;              // +0x20C
-    unsigned char unknown_20d;              // +0x20D
+    RGBClass LineTrailColor;                // +0x20B (LineTrailColor=, art INI)
     int unknown_210;                        // +0x210
     UnknownBuffer unknown_214;              // +0x214
     UnknownBuffer unknown_228;              // +0x228

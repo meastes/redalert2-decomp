@@ -35,13 +35,26 @@ struct DoInfoStruct {
     int Facing;     // 0..7 (N, NE, E, SE, S, SW, W, NW), -1 when unset
 };
 
-// An infantry unit (only its constructor is used here; 0x5D8 bytes).
-class InfantryClass {
+#ifdef RA2_INFANTRY_FULL
+// InfantryClass is declared in shared/infantry.hpp (InfantryType.cpp
+// includes it for slot 35).
+class InfantryClass;
+#else
+// An infantry unit (only its constructor and ObjectClass virtuals are used
+// here; 0x5D8 bytes; the full class is in the Infantry workers'
+// shared/infantry.hpp proposals, derived through FootClass).
+class InfantryClass : public ObjectClass {
 public:
     InfantryClass(InfantryTypeClass *type, HouseClass *house);         // 0x004FF640
 
-    char unknown_000[0x5D8];
+    virtual HRESULT __stdcall GetClassID(GUID *clsid);
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);
+    virtual int Kind_Of() const;
+    virtual int Size_Of() const;
+
+    char unknown_098[0x5D8 - 0x98];         // TechnoClass/FootClass/InfantryClass members
 };
+#endif
 
 // The class ID GetClassID reports (0x007A1B10).
 extern "C" GUID const unknown_clsid_infantry_type_7a1b10;

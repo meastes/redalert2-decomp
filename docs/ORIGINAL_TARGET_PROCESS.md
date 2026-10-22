@@ -60,6 +60,38 @@ sources under a descriptive path in `src/recovered/` and add the regions to
 source, tool or build changes: the strict audit and the exact whole-file build
 are the checks.
 
+**Worker rules.** Workers iterate in private scratch folders and hand the owner
+plans; the owner accepts, builds and commits.
+
+- **Writes.** Write only under your own `build/class-work/<Worker>/` folder plus
+  plan JSONs beside it. Never write `src/`, `manifests/`, `docs/`, `tools/` or
+  the private configs, and never run `accept_sources.py` or `build.command`
+  against the main tree.
+- **Frozen inputs.** Once a plan is delivered, its drafts and header copies are
+  frozen. A later round uses a new folder; never edit or rename a delivered draft
+  in place, since acceptance reads it.
+- **Plan shape.** A plan is one translation unit in address order. It takes a
+  hand-written population whole unless it sets `allow_split`, which is only for
+  separate-unit populations. Where the inventory bound is wrong, state
+  `body_bytes` with evidence.
+- **Shared headers.** Propose changes as header copies (`<Worker>/shared/`),
+  based on the current `src/shared`; rebase after each commit.
+- **Honest source.** Nothing added only to steer the inliner or register
+  allocator: no empty or dead inline calls, `if (0)` code, `__forceinline`, or
+  aliases declared only to force an out-of-line call. A natural Westwood shape
+  (an inline helper that is a real operation, a macro, a local) is fine.
+- **Kept elsewhere.** Bind a compiler-generated copy as kept elsewhere only to a
+  real copy found at another address. Never bind a non-matching instance to its
+  own address, and never treat output that the original has no copy of as dead:
+  its absence means the source shape is wrong.
+- **Check before delivery.** `tools/original_target/check_plans.sh NAME HEADER_DIR
+  PLAN...` runs the real acceptance in a throwaway worktree (set `RA2_CONFIG` to
+  your own compiler config). A plan is deliverable only when it accepts there
+  with nothing missed.
+- **Reports.** One consolidated report per round: plans with item counts and
+  bytes, header changes, best-score misses, and decisions needed. Append notes
+  to your folder's `NOTES` file so a successor can resume.
+
 **Build and commit.** Run `./build.command` once before committing accepted
 source or build-logic changes; it must reproduce the complete packaged file.
 Run `status.py --write` and `source_index.py`, update `HANDOFF.md` in a few

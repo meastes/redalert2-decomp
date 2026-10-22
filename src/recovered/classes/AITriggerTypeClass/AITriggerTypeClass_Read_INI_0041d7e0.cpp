@@ -26,10 +26,10 @@
 // @ref ?Find_By_ID_Or_Name@TeamTypeClass@@SIPAV1@PBD@Z=006bf260
 // @ref ?Max_Tech_Level@TaskForceClass@@QBEHXZ=006b7140
 // @ref ?Find_Index@HouseTypeClass@@SIHPBD@Z=004f94d0
-// @ref ?Find_Index@InfantryTypeClass@@SIHPBD@Z=0050a070
-// @ref ?Find_Index@UnitTypeClass@@SIHPBD@Z=0070a890
-// @ref ?Find_Index@AircraftTypeClass@@SIHPBD@Z=0041be60
-// @ref ?Find_Index@BuildingTypeClass@@SIHPBD@Z=004583d0
+// @ref ?From_Name@InfantryTypeClass@@SIHPBD@Z=0050a070
+// @ref ?From_Name@UnitTypeClass@@SIHPBD@Z=0070a890
+// @ref ?From_Name@AircraftTypeClass@@SIHPBD@Z=0041be60
+// @ref ?BuildingType_From_Name_4583d0@@YIHPBD@Z=004583d0
 // @ref ?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A=00a40350
 // @ref ?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A=00a35d48
 // @ref ?AircraftTypes@@3V?$DynamicVectorClass@PAVAircraftTypeClass@@@@A=00a3d278
@@ -82,19 +82,19 @@ bool AITriggerTypeClass::Read_INI(CCINIClass &ini)
                                 name[sizeof(name) - 1] = '\0';
                                 strtrim(name);
                                 AbstractTypeClass *type = 0;
-                                int index = InfantryTypeClass::Find_Index(name);
+                                int index = InfantryTypeClass::From_Name(name);
                                 if (index != -1) {
                                     type = (AbstractTypeClass *)InfantryTypes[index];
                                 } else {
-                                    index = UnitTypeClass::Find_Index(name);
+                                    index = UnitTypeClass::From_Name(name);
                                     if (index != -1) {
                                         type = (AbstractTypeClass *)UnitTypes[index];
                                     } else {
-                                        index = AircraftTypeClass::Find_Index(name);
+                                        index = AircraftTypeClass::From_Name(name);
                                         if (index != -1) {
                                             type = (AbstractTypeClass *)AircraftTypes[index];
                                         } else {
-                                            index = BuildingTypeClass::Find_Index(name);
+                                            index = BuildingType_From_Name_4583d0(name);
                                             if (index != -1) {
                                                 type = (AbstractTypeClass *)BuildingTypes[index];
                                             }

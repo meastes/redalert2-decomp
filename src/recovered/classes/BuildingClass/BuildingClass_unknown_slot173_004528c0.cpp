@@ -14,7 +14,7 @@ void BuildingClass::unknown_slot173()
         ObjectClass *building = ((CellClass *)unknown_map_8324e0.Unknown_00548000(infantry->unknown_slot19(0)))->unknown_4717b0();
         if (infantry->unknown_7d && building && building == this
             && (!infantry->unknown_494 || infantry->unknown_494 == building)) {
-            infantry->unknown_slot87((int)&unknown_geometry_l, 1, 1);
+            infantry->unknown_slot87(unknown_geometry_l, 1 != 0, 1 != 0);
         }
     }
 }

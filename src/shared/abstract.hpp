@@ -69,9 +69,11 @@ inline HRESULT Swizzle_Pointer(T *&pointer)
 // static members take compiler counter values), the difficulty at +0x60C
 // (Trigger.cpp), the theater at +0x838 (AnimType.cpp).
 class Random2Class;
+struct CellStruct;
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
+    CellStruct Get_Waypoint_Location(int waypoint) const;   // 0x00663180 (the cell at +0x632 + 4*waypoint; hypothesis)
     Random2Class &Random() { return *(Random2Class *)((char *)this + 0x218); }   // +0x218
 
     int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
@@ -79,7 +81,8 @@ public:
     int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
     char unknown_610[0x838 - 0x610];
     int Theater;                                // +0x838 (theater index; hypothesis)
-    char unknown_83c[0x2239 - 0x83C];
+    char unknown_83c[0x2238 - 0x83C];
+    bool unknown_2238;                          // +0x2238 (AITriggerType 0x0041C990: global AI triggers off)
     bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region 5 pixels down)
 };
 extern UnknownIDSource *unknown_id_source_a3d290;    // 0x00A3D290

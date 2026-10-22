@@ -57,6 +57,9 @@ public:
     bool unknown_func_6ee240(int value) const;                          // 0x006EE240
     bool unknown_func_6ee280(int value) const;                          // 0x006EE280
     static TriggerTypeClass *__fastcall Find_Or_Make(char const *name); // 0x006EECC0
+    static char const *__fastcall Name_From_Persistence(int persistence);   // 0x006EE400
+    static void __fastcall Read_Scenario_INI(CCINIClass &ini);          // 0x006EE7F0
+    static void __fastcall Write_Scenario_INI(CCINIClass &ini);         // 0x006EEAA0
 
     int ArrayIndex;                         // +0x98
     bool IsEasy;                            // +0x9C enabled on easy (hypothesis)
@@ -69,6 +72,12 @@ public:
     TEventClass *Events;                    // +0xAC
     TActionClass *Actions;                  // +0xB0
 };
+
+// The scenario INI sections of triggers (0x007ADA50 "Triggers", 0x007ADA54
+// "Actions", 0x007ADA58 "Events"; names from the readers).
+extern char const *unknown_triggers_section_7ada50;
+extern char const *unknown_actions_section_7ada54;
+extern char const *unknown_events_section_7ada58;
 
 // Every trigger type (0x00866208; defined in the globals unit).
 extern DynamicVectorClass<TriggerTypeClass *> unknown_TriggerTypeClass_list_00866208;

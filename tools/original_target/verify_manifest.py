@@ -461,7 +461,7 @@ class Audit:
                 if offset >= code_size:
                     # Switch data: only table entries pointing into this function.
                     require(kind == 6 and local is not None and va <= local < va + body_size,
-                            'Unsupported switch-data relocation')
+                            'Unsupported switch-data relocation at 0x%08X' % va)
                 # A common symbol (uninitialized data such as a function-local
                 # static) is allowed only when it is bound to an original address.
                 require(target_symbol['section'] != 0 or target_symbol['value'] == 0 or

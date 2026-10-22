@@ -29,6 +29,8 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x006B2D60 slot 13
     virtual int unknown_slot16() const;                                 // 0x006B30C0
 
+    void Build_INI_Entry(char *buffer) const;                           // 0x006AD640 (appends the action's fields)
+    void Read_INI();                                                    // 0x006AD860 (the next strtok fields)
     void Set_Text(char const *text);                                    // 0x006B2EC0 (trimmed)
     char const *Get_Text() const;                                       // 0x006B2F20 (0 when empty)
     static int __fastcall Action_Flags(int type);                       // 0x006B2DF0 (hypothesis)
