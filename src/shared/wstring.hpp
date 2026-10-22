@@ -33,6 +33,13 @@ extern "C" char *__cdecl strncat(char *destination, char const *source, unsigned
 extern "C" char *__cdecl strchr(char const *string, int character);
 extern "C" void *__cdecl memset(void *destination, int value, unsigned int count);
 #pragma intrinsic(strlen, memset)
+// C library calls of the later members (0x0076EE20-0x0076F610).
+extern "C" int __cdecl tolower(int character);
+extern "C" int __cdecl toupper(int character);
+extern "C" int __cdecl atoi(char const *string);
+extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
+extern "C" char *__cdecl strstr(char const *string, char const *find);
+extern "C" unsigned int __cdecl strcspn(char const *string, char const *characters);
 
 void *__cdecl operator new(unsigned int size);
 void __cdecl operator delete(void *block);
@@ -90,18 +97,60 @@ public:
     char operator()(unsigned index) const;              // 0x0076E770
     unsigned Length() const;                            // 0x0076E7A0
 
+    // Inserts a C string / one character at position (clamped to the
+    // length); a null string just takes the text (0x0076E7C0, 0x0076E930).
+    bool Insert(char const *string, unsigned position);
+    bool Insert(char character, unsigned position);
+    // Replaces every occurrence of find with `with` (0x0076EA90; name
+    // hypothesis).
+    bool Replace(char const *find, char const *with);
+    // Replaces the contents with a copy of string (empty for null); true
+    // (0x0076ED30; operator= returning a flag; name hypothesis).
+    bool Set(char const *string);
+    // Replaces the character at index (false past the end; 0x0076EDA0).
+    bool Set_Char(char character, unsigned index);
+    // Replaces the contents with at most length characters of string,
+    // allocating length + 1 bytes (0x0076EDD0; name hypothesis).
+    bool Set(unsigned length, char const *string);
+
     // Lowercases A-Z in place (0x0076EE20; MSChoice.cpp lowers both sides
     // of its name comparisons).
     void To_Lower();                                    // 0x0076EE20
+    // A lowercased copy (0x0076EE70; name hypothesis).
+    Wstring As_Lower() const;
+    // Uppercases a-z in place (0x0076EF40).
+    void To_Upper();
+    // An uppercased copy (0x0076EF90; name hypothesis).
+    Wstring As_Upper() const;
+    // Keeps the first length characters (through a temporary; 0x0076F060)
+    // and keeps the text before the first `character` (false when absent;
+    // 0x0076F120). Names are hypotheses.
+    bool Truncate(unsigned length);
+    bool Truncate_At(char character);
     // Copies the text from `start` up to the next separator into `token`;
     // returns the position after it (-1 for a negative start). Hypothesis
     // from the MSChoice.cpp callers, which chain the returned position.
     int Get_Token(int start, char const *separators, Wstring &token) const;  // 0x0076F200
+    // Copies the line from start up to its CR, LF or CR LF into line and
+    // returns the position after it; -1 at the end (0x0076F3D0; name
+    // hypothesis).
+    int Get_Line(int start, Wstring &line) const;
     // atoi of the text (0x0076F570).
     int As_Integer() const;                             // 0x0076F570
+    // Whether the text contains any of characters (0x0076F920, 0x0076F960).
+    bool Contains_Any(char const *characters) const;
+    bool Contains_Any(Wstring const &characters) const;
 
 private:
     char *Buffer;
 };
+
+// Decimal text of value, optionally zero-padded to width (0x0076F580,
+// 0x0076F610), and a C string followed by a Wstring (0x0076F6B0). Names are
+// hypotheses; the original passes them in ECX/EDX (__fastcall).
+Wstring __fastcall Wstring_From_Integer(int value);
+Wstring __fastcall Wstring_From_Integer(int value, int width);
+Wstring __fastcall operator+(char const *string, Wstring const &other);
+Wstring __fastcall Wstring_Join(Wstring const &left, Wstring const &right);   // 0x0076F7D0
 
 #endif

@@ -17,8 +17,17 @@ public:
 
     WideString &operator=(unsigned short const *string);   // 0x0076FB70
     WideString &operator=(WideString const &other);     // 0x0076FBD0
+    // Comparisons (wcscmp); two null strings are equal, a null and a
+    // non-null one are not (0x0076FA70, 0x0076FAB0).
+    bool operator==(unsigned short const *string) const;
+    bool operator==(WideString const &other) const;
+    // As operator=(string), returning a 16-bit 1 (0x007708F0; name and return type hypotheses).
+    short Set(unsigned short const *string);
     // The text, or an empty string when null (0x007703F0).
     unsigned short const *Get() const;
+    // The same (a second copy, 0x00770430; MultiplayerTeam passes the team
+    // name through it).
+    unsigned short const *unknown_text_770430() const;
     unsigned Length() const;                            // 0x007704A0
     // Wide counterpart of Wstring::Get_Token (0x00770D50).
     int Get_Token(int start, unsigned short const *separators, WideString &token) const;

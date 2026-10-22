@@ -81,6 +81,31 @@ WIN32_IMPORT BOOL WINAPI SetThreadPriority(HANDLE thread, int priority);
 WIN32_IMPORT DWORD WINAPI FormatMessageA(DWORD flags, LPCVOID source, DWORD messageid, DWORD languageid,
                                          char *buffer, DWORD size, void *arguments);
 
+// Critical sections and the performance counter (KERNEL32), the multimedia
+// clock (WINMM).
+struct CRITICAL_SECTION {
+    void *DebugInfo;
+    LONG LockCount;
+    LONG RecursionCount;
+    HANDLE OwningThread;
+    HANDLE LockSemaphore;
+    DWORD SpinCount;
+};
+union LARGE_INTEGER {
+    struct {
+        DWORD LowPart;
+        LONG HighPart;
+    };
+    __int64 QuadPart;
+};
+WIN32_IMPORT void WINAPI InitializeCriticalSection(CRITICAL_SECTION *section);
+WIN32_IMPORT void WINAPI DeleteCriticalSection(CRITICAL_SECTION *section);
+WIN32_IMPORT void WINAPI EnterCriticalSection(CRITICAL_SECTION *section);
+WIN32_IMPORT void WINAPI LeaveCriticalSection(CRITICAL_SECTION *section);
+WIN32_IMPORT BOOL WINAPI QueryPerformanceCounter(LARGE_INTEGER *count);
+WIN32_IMPORT BOOL WINAPI QueryPerformanceFrequency(LARGE_INTEGER *frequency);
+WIN32_IMPORT DWORD WINAPI timeGetTime();
+
 // Cursor and window coordinates (USER32).
 WIN32_IMPORT int WINAPI ShowCursor(BOOL show);
 WIN32_IMPORT BOOL WINAPI GetCursorPos(POINT *point);

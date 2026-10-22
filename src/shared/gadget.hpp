@@ -449,4 +449,33 @@ public:
     ListClass List;                 // +0xB0
 };
 
+// StaticButtonClass (unit 0x00698740-0x00698ADB; RTTI vtable 0x007AC0D0,
+// 36 slots, bases GadgetClass and LinkClass): a gadget showing a text in a
+// style, saving the screen under itself so it can be redrawn over.
+//   +0x24  Buffer Background      the saved screen area (allocated on the
+//                                 first Draw_Background)
+//   +0x30  wchar_t *Text          owned copy (operator new / delete)
+//   +0x34  int Style              text print flags (0x100 centre, 0x200
+//                                 right); 2 by default
+//   size 0x38
+// Names follow TS's StaticButtonClass; slot names are hypotheses.
+#include "shared/buffer.hpp"
+
+class StaticButtonClass : public GadgetClass {
+public:
+    StaticButtonClass(unsigned id, wchar_t const *text, int style, int x, int y,
+                      int w = -1, int h = -1);                      // 0x00698760 (id unused)
+    StaticButtonClass();                                            // 0x006987F0
+    virtual ~StaticButtonClass();                                   // 0x00698830
+
+    virtual int Draw_Me(int forced = false);                        // slot 27 0x00698860
+    virtual void Set_Text(wchar_t const *text, bool resize = false);   // slot 33 0x006988A0
+    virtual void Draw_Background();                                 // slot 34 0x00698960
+    virtual void Draw_Text(wchar_t const *text);                    // slot 35 0x00698A10
+
+    Buffer Background;      // +0x24
+    wchar_t *Text;          // +0x30
+    int Style;              // +0x34
+};
+
 #endif
