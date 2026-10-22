@@ -72,6 +72,11 @@ starting points for the next class, not guarantees.
   SwizzleManager.Swizzle((void **)&p); }`, one expansion per pointer; that
   pushes `IndexClass::Search_For_Node`/`Increase_Table_Size` out of line in
   Load while the constructor still inlines them (UnitClass::Load 47 → 98).
+  The number of extra sites needed differs per Load (TerrainClass needs
+  exactly one more, through an inline `Add_Object_Index` wrapper over
+  `Add_Index`; FactoryClass needed only the swizzle wrapper). Empty member
+  constructors do not count. Register choice is separate: a trailing real use
+  of `this` changes which register holds it, empty inline calls do not.
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
