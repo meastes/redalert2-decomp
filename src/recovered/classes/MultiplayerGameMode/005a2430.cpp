@@ -1,3 +1,0 @@
-
-class Leaf_5a2430 { public: void get(unsigned int a1, unsigned int a2); };
-void Leaf_5a2430::get(unsigned int a1, unsigned int a2) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; }

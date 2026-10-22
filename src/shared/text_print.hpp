@@ -48,6 +48,16 @@ public:
 
     char unknown_00[0x1C];
     int Height;             // +0x1C line height
+    char unknown_20[4];
+    unsigned short Color;   // +0x24 packed text colour (Set_Color)
+    unsigned short unknown_26;
+    int unknown_28;         // +0x28 tab width (shared/font_message_views.hpp; hypothesis)
+    int unknown_2c;         // +0x2C spacing (hypothesis)
+    int ClipBox[4];         // +0x30 left, top, right, bottom (Set_Clip_Box)
+    unsigned char unknown_40;
+    unsigned char Clipping; // +0x41 raw clipping flag (Set_Clipping)
+    unsigned char unknown_42[2];
+    // size 0x44 (font_message_views.hpp's FontDrawState view)
 };
 extern BitFontClass *BitFont;               // 0x0084E9E8
 

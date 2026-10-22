@@ -1046,33 +1046,6 @@
       ]
     },
     {
-      "id": "font-message-helpers",
-      "purpose": "Packed font color/clipping exchange and ordered RGB interpolation",
-      "source_count": 3,
-      "populations": [
-        "population-32"
-      ],
-      "representative": {
-        "entry": "0x00431430",
-        "function": "ExchangeFontColor_00431430",
-        "symbol": "?ExchangeFontColor_00431430@FontDrawState@@QAEGG@Z",
-        "source": "src/recovered/fonts/ExchangeFontColor_00431430.cpp"
-      },
-      "member_entries": [
-        "0x00431430",
-        "0x00431450",
-        "0x0063cf20"
-      ],
-      "shared_header": "src/shared/font_message_views.hpp",
-      "evidence_notes": [
-        "docs/history/ORIGINAL_TARGET_BATCH_20261020_A13.md"
-      ],
-      "interactions": "FontDrawState color24 and clipping41 are exchanged as raw word/byte; RGB interpolation is actual text child63cf20 and preserves sequential alias-sensitive channel accesses.",
-      "unknowns": [
-        "Complete text drawing, measurement and font ownership remain unrecovered; field26 and40 are qualified."
-      ]
-    },
-    {
       "id": "intrusive-link-prefix",
       "purpose": "Insert receiver after a preceding link and dispatch first-node query",
       "source_count": 1,

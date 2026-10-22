@@ -81,7 +81,21 @@ public:
     // pop 0x1C bytes for it), but no constructor writes or copies this
     // field, so the copy constructor is user-declared.
     int unknown_0x18;
+
+    // The implicit assignment, written out so a recovery source can define
+    // one instance as an explicit specialization (the Rules unit keeps
+    // out-of-line copies, e.g. 0x006528A0): DynamicVectorClass's assignment
+    // expanded, then +0x18. The generic definition is inline, as the implicit one is.
+    TypeList<T> &operator=(TypeList<T> const &list);
 };
+
+template <class T>
+inline TypeList<T> &TypeList<T>::operator=(TypeList<T> const &list)
+{
+    DynamicVectorClass<T>::operator=(list);
+    unknown_0x18 = list.unknown_0x18;
+    return *this;
+}
 
 #ifdef TYPELIST_IMPLEMENT_DEFAULT_CONSTRUCTOR
 // An empty list growing by 10 (no storage until the first Add).

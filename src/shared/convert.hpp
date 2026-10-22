@@ -18,6 +18,9 @@ public:
     // Makes this the current palette (0x00496120; a copy into 0x00851CC8
     // when it is not that palette already; name is a hypothesis).
     void Set();
+    // Adjusts the entries whose lookup flag is set toward palette by
+    // ratio/256 (0x00603160; Westwood's PaletteClass::Partial_Adjust).
+    void Partial_Adjust(int ratio, PaletteClass const &palette, bool *lookup);
 
     RGBClass Palette[256];  // +0x000
 };

@@ -25,6 +25,10 @@ public:
         return !(*this == that);
     }
 
+    // Moves this colour toward target by ratio/256 (0x0063CF20; Westwood's
+    // RGBClass::Adjust; accepted as RgbTriplet::BlendRgbTowardTarget_0063cf20).
+    void Adjust(int ratio, RGBClass const &target);
+
     unsigned char Red;      // +0x00
     unsigned char Green;    // +0x01
     unsigned char Blue;     // +0x02
