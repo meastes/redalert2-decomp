@@ -13,7 +13,7 @@ int __stdcall AircraftClass::Landing_Direction()
         TechnoClass *contact = Contact_With_Whom(0);
         return Dir_To_8(contact->unknown_2e0.Current());
     }
-    if (unknown_fc != 0) {
+    if (Cargo.Object != 0) {
         return Dir_To_8(unknown_2f8.Current());
     }
     return unknown_rules_839848->unknown_50;

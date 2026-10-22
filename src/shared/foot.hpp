@@ -32,6 +32,7 @@
 #include "shared/ilocomotion.hpp"
 
 class FootClass;
+class ParasiteClass;
 
 extern bool unknown_flag_a40958;            // 0x00A40958
 extern int unknown_a40774;                  // 0x00A40774 (also shared/bullet.hpp)
@@ -126,7 +127,7 @@ public:
     virtual void AI();  // slot 23 0x004C8FF0
     virtual int unknown_slot25(bool arg1, int arg2);  // slot 25 0x004C8FA0
     virtual void *unknown_slot26() const;  // slot 26 0x004CD650
-    virtual int unknown_slot27(int arg1, int arg2, int arg3);  // slot 27 0x004CC650
+    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);  // slot 27 0x004CC650
     virtual int unknown_slot28(ObjectClass *object, int arg2);  // slot 28 0x004CC740
     virtual bool unknown_slot37();  // slot 37 0x004C8940
     virtual bool unknown_slot46(int arg1);  // slot 46 0x004CC4B0
@@ -138,7 +139,7 @@ public:
     virtual bool unknown_slot71(int arg1);  // slot 71 0x004C2E60
     virtual bool unknown_slot78(int arg1, int arg2, int arg3);  // slot 78 0x004C61A0
     virtual void unknown_slot82(int arg1);  // slot 82 0x004CD3F0
-    virtual int unknown_slot86(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);  // slot 86 0x004C6000
+    virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x004C6000
     virtual void unknown_slot93(int arg1);  // slot 93 0x004C7220
     virtual int unknown_slot95(int arg1, int arg2, int arg3);  // slot 95 0x004C7B30
     virtual void unknown_slot98(int arg1);  // slot 98 0x004C8A40
@@ -199,6 +200,12 @@ public:
     virtual void unknown_slot297(int arg1) {}                   // slot 297 (kept copy 0x0041B520)
     bool unknown_4c8d60();                                      // 0x004C8D60 (slot 91 == 7)
     void unknown_4cdb60();                                      // 0x004CDB60 (+0x4B8 from +0x4BC's cell)
+    CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
+    bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260
+    bool unknown_4cc400(int arg1);                              // 0x004CC400
+    void unknown_4c8b00();                                      // 0x004C8B00 (next queued destination)
+    CellStruct unknown_4cb8f0(int arg1, int arg2);              // 0x004CB8F0
+    bool unknown_4cb830(int arg1, int arg2);                    // 0x004CB830
     virtual int unknown_slot298();                              // slot 298 0x004C86D0 (0)
     virtual TechnoClass *unknown_slot299(DynamicVectorClass<TechnoTypeClass *> const *types, int arg2, int arg3);  // (hypothesis: the nearest dock of any of the types)   // slot 299 (AircraftClass 0x0041B1E0: ret 0xC, returns +0x5B4)
     virtual TechnoClass *unknown_slot300(TechnoTypeClass *type, int arg2, int arg3, int *score);   // slot 300 0x004CD760
@@ -262,7 +269,7 @@ public:
     bool unknown_57e;                           // +0x57E
     FootClass *unknown_580;                     // +0x580 (swizzled)
     int unknown_584;                            // +0x584
-    AbstractClass *unknown_588;                 // +0x588
+    ParasiteClass *unknown_588;                 // +0x588 (owned; the parasite attached to this unit, hypothesis)
     CDTimerClass<FrameTimerClass> unknown_58c; // +0x58C
     bool unknown_598;                           // +0x598
     bool unknown_599;                           // +0x599

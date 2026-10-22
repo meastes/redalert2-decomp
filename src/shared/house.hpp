@@ -281,6 +281,7 @@ public:
     int unknown_4e3660(TechnoTypeClass const *type, int arg2, int arg3);// 0x004E3660 (-1: none left; hypothesis; AircraftClass destructor)
     void unknown_4ea800(TechnoClass *techno);              // 0x004EA800 (AircraftClass/InfantryClass destructors)
     void unknown_4ea970(TechnoClass *techno);              // 0x004EA970 (AircraftClass::Init)
+    void unknown_func_4f4b20();                            // 0x004F4B20 (BuildingClass destructor, for a building with a usable super weapon)
     static HouseClass *__fastcall As_Pointer(int type);    // 0x004ED760 (the house of a house type index)
     float Harvested(float amount, int type);                // 0x004E5100 (credits for harvested tiberium)
     void Place_Tiberium(int count, int type);              // 0x004E51F0

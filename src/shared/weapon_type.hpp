@@ -52,7 +52,7 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x00733AB0 slot 13
     virtual bool Read_INI(CCINIClass &ini);                             // 0x00733220 slot 25
 
-    unsigned char unknown_func_733a60() const;                          // 0x00733A60 (projectile flags)
+    int unknown_func_733a60() const;                                    // 0x00733A60 (projectile flags; callers or the whole of eax: Building/Unit slot 219)
     bool unknown_func_733a90() const;                                   // 0x00733A90
     void unknown_func_7339c0();                                         // 0x007339C0 (sets unknown_a8)
     int unknown_func_733f70(int range) const;                           // 0x00733F70

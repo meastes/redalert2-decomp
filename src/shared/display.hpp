@@ -18,10 +18,55 @@ class ObjectClass;
 // A display layer: a list of objects (RTTI vtable 0x0079E868, 10 slots).
 class LayerClass : public DynamicVectorClass<ObjectClass *> {
 public:
-    virtual void unknown_slot7();
+    // Adds an object (sorted when asked) (0x005348A0, slot 7).
+    virtual bool Submit(ObjectClass *object, bool sort = false);
+    HRESULT Load(IStream *stream);                  // 0x00534A80
+    HRESULT Save(IStream *stream);                  // 0x00534A10
     virtual void unknown_slot8();
     virtual void unknown_slot9();
 };
+
+// A three-component offset with an out-of-line constructor (0x0041B630)
+// and length (0x0041B780) (hypothesis: a coordinate difference class).
+struct UnknownVector3 {
+    UnknownVector3() {}
+    UnknownVector3(int x, int y, int z);
+    int Length() const;
+    int X;
+    int Y;
+    int Z;
+};
+// The selected objects (0x00A40C60) as the display reads them: the
+// coordinate at +0x88.
+struct UnknownSelectedView {
+    char unknown_00[0x88];
+    CoordStruct unknown_88;
+};
+extern DynamicVectorClass<UnknownSelectedView *> unknown_selected_a40c60;   // 0x00A40C60
+
+// The object a display action is pending for (+0x11A0): only the flag at
+// +0x14 bit 0 is read (view).
+struct UnknownPendingObjectView {
+    char unknown_00[0x14];
+    unsigned char unknown_14;
+};
+// The small-cursor flag passed to Set_Default_Mouse (0x0083740C).
+extern bool unknown_flag_83740c;
+
+// The layer orders Next_Object (0x007D5CDC: 2, 3, 4) and Prev_Object
+// (0x007D5CE8: 4, 3, 2) walk.
+extern int unknown_layers_7d5cdc[3];
+extern int unknown_layers_7d5ce8[3];
+
+// Member-wise sum of two cells (inline). Also proposed by Cell.cpp's cell.hpp:
+// both copies sit under this guard until it moves into coord.hpp.
+#ifndef RA2_CELLSTRUCT_PLUS
+#define RA2_CELLSTRUCT_PLUS
+inline CellStruct operator+(CellStruct const &a, CellStruct const &b)
+{
+    return CellStruct(a.X + b.X, a.Y + b.Y);
+}
+#endif
 
 // The cell value DisplayClass starts its cursor cells with (0x00852610).
 extern CellStruct unknown_cell_852610;
@@ -39,10 +84,42 @@ public:
     virtual void Init_Clear();                                                  // slot 7 0x00498BE0
     virtual void Init_IO();                                                     // slot 8 0x00498C50
     virtual void AI(int &input, Point2D const &xy);                             // slot 10 0x00499A20
-    // Mode switches toggled by the sidebar buttons 0x8066 / 0x8065 (-1 toggles;
-    // hypotheses: Sell_Mode_Control / Repair_Mode_Control, with +0x11AD/+0x11AC).
-    void Unknown_0049C7C0(int control);                                         // 0x0049C7C0
-    void Unknown_0049CA20(int control);                                         // 0x0049CA20
+    // Puts an object into the layer it belongs to (0x00499A40) after taking
+    // it out of its old one (0x00499A90).
+    void Submit(ObjectClass *object);
+    void Remove(ObjectClass *object);
+    // Mode switches (-1 toggles, 0 off, 1 on) (hypotheses: Sell_Mode_Control
+    // 0x0049C7C0 with +0x11AD, Repair_Mode_Control 0x0049CA20 with +0x11AC).
+    void Unknown_0049C7C0(int control);
+    void Unknown_0049CA20(int control);
+    void Unknown_0049E570();                            // 0x0049E570 resets every cell (0x004790F0) and redraws
+    // The width and height of a cell list ending with (0x7FFF, 0x7FFF), at
+    // least 1 x 1; 0 x 0 for no list (0x00499810).
+    CellStruct Unknown_00499810(CellStruct const *list);
+    // Sets or clears flag 2 (0x004998C0) or 4 (0x00499970) of the cells of
+    // the list at +0x1178 / +0x1188 placed at a cell.
+    void Unknown_004998C0(CellStruct const &cell, bool set);
+    void Unknown_00499970(CellStruct const &cell, bool set);
+    static void Unknown_0049E5E0();
+    // Loads eight house colours (color % 12, or the first eight for -1) into
+    // entries 1-8 of the drawer 0x008323C8's surface value table (0x0049EB40).
+    void Unknown_0049EB40(int color);
+    // Whether a move between two cells is open: always for speed 4, else both
+    // cells enterable and empty (0x0049AD90).
+    bool Unknown_0049AD90(CellStruct const &from, CellStruct const &to, int speed, int arg4, int arg5);
+    // Centres the tactical view on the selected objects, leaving out the one
+    // farthest from their centre when there are more than two (0x0049E3B0).
+    void Unknown_0049E3B0();
+    // The selectable object after (0x0049A5D0) or before (0x0049A670) one,
+    // over layers 2, 3 and 4; the first one found when there is none.
+    ObjectClass *Next_Object(ObjectClass *object);
+    ObjectClass *Prev_Object(ObjectClass *object);                     // 0x0049E5E0 runs 0x004798F0 on every cell
+    void Unknown_0049C980(int control);
+    void Unknown_0049CAC0(int control);                 // 0x0049CAC0 the mode switch for +0x11B0
+    void Unknown_00498F10(int arg1);                    // 0x00498F10
+    void Unknown_0049C860(int control, bool keep);     // 0x0049C860 the same for +0x11AF (the player's waypoint mode)                 // 0x0049C980 the same for the mode at +0x11AE
+    // The mouse shape over a cell with one of the player's waypoints (0x0049EAD0).
+    int Unknown_0049EAD0(int mouse, CellStruct const &cell);
     // The screen's load and save (0x0049E810, 0x0049E840).
     virtual HRESULT unknown_slot30(IStream *stream);                  // slot 30
     virtual HRESULT unknown_slot31(IStream *stream);                  // slot 31
@@ -57,7 +134,7 @@ public:
     virtual void unknown_slot38();                                    // slot 38
     virtual void unknown_slot39();                                    // slot 39
     virtual int unknown_slot40() = 0;                                 // slot 40 (pure; MouseClass 0x0040D150 returns its shape)
-    virtual void unknown_slot41();                                    // slot 41
+    virtual bool unknown_slot41(int arg1, int *arg2, bool arg3);       // slot 41 0x00499B60
     // Slot 42 (0x00498C80): One_Time passes it the tactical view rectangle.
     virtual void unknown_slot42(Rect const &rect);
     virtual void unknown_slot43();                                    // slot 43 0x0040D120
@@ -73,7 +150,7 @@ public:
     class TacticalClass : public GadgetClass {
     public:
         TacticalClass() : GadgetClass(0, 0, 0, 0, 0x7F, true) {}
-        virtual int Action(unsigned flags, unsigned &key);      // slot 31 0x0049AE70
+        virtual int Action(unsigned flags, unsigned &key);  // slot 31 0x0049AE70
     };
     static TacticalClass TacButton;
 
@@ -84,18 +161,18 @@ public:
 
     CellStruct unknown_1170;        // +0x1170
     CellStruct unknown_1174;        // +0x1174
-    int unknown_1178;               // +0x1178
+    CellStruct const *unknown_1178; // +0x1178 a cell list (offsets ending with 0x7FFF, 0x7FFF) marked with flag 2
     bool unknown_117c;              // +0x117C
     bool unknown_117d;              // +0x117D
     CellStruct unknown_117e;        // +0x117E
     CellStruct unknown_1182;        // +0x1182
-    int unknown_1188;               // +0x1188
+    CellStruct const *unknown_1188; // +0x1188 a cell list marked with flag 4
     int unknown_118c;               // +0x118C
     int unknown_1190;               // +0x1190
     int unknown_1194;               // +0x1194 -1
     bool unknown_1198;              // +0x1198
     int unknown_119c;               // +0x119C
-    int unknown_11a0;               // +0x11A0
+    UnknownPendingObjectView *unknown_11a0;   // +0x11A0 an object waiting for placement (cancelled by slot 49)
     int unknown_11a4;               // +0x11A4
     int unknown_11a8;               // +0x11A8 -1
     bool unknown_11ac;              // +0x11AC
@@ -104,7 +181,7 @@ public:
     bool unknown_11af;              // +0x11AF
     bool unknown_11b0;              // +0x11B0
     int unknown_11b4;               // +0x11B4 -1
-    int unknown_11b8;               // +0x11B8
+    CoordStruct *unknown_11b8;      // +0x11B8 where 0x0049C860 puts back the coordinate at +0x11BC
     int unknown_11bc;               // +0x11BC
     int unknown_11c0;               // +0x11C0
     int unknown_11c4;               // +0x11C4

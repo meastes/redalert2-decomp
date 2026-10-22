@@ -36,8 +36,10 @@ class ObjectClass;
 class ObjectTypeClass;
 class WarheadTypeClass;
 class TechnoTypeClass;
+class Rect;
 class AircraftTypeClass;
 class BuildingTypeClass;
+struct Point2D;
 class WarheadTypeClass;
 class ParticleSystemTypeClass;
 class CellClass;
@@ -88,14 +90,29 @@ public:
 // unknown_geometry_l (0x00A72F00), unknown_geometry_g (0x00A72F40) and
 // unknown_geometry_j (0x00A72F30).
 
+// Objects the rules point at whose 0x0053D820 makes them current
+// (0x007DFB34 = this; meaning not recovered).
+class UnknownRulesThemeView {
+public:
+    void Unknown_0053D820();
+};
+
 // The rules object (pointer at 0x00839848); fields used by Object.cpp,
 // TechnoType.cpp and Techno.cpp.
 struct UnknownRules839848 {
-    char unknown_000[0x50 - 0x0];
+    UnknownRulesThemeView *unknown_000;   // +0x000 (radar: made current, 0x0053D820, after a restore)
+    UnknownRulesThemeView *unknown_004;   // +0x004 (radar mode-4 update)
+    char unknown_008[0x50 - 0x8];
     int                unknown_50;   // +0x50 a direction (AircraftClass::Landing_Direction)
     char unknown_054[0xEC - 0x54];
     int                unknown_ec;   // +0xEC a sight range (AircraftClass slot 70)
-    char unknown_0f0[0x368 - 0xF0];
+    char unknown_0f0[0x180 - 0xF0];
+    int                unknown_180;   // +0x180 sound: sidebar shown/hidden (SidebarClass::AI; hypothesis)
+    int                unknown_184;   // +0x184
+    int                unknown_188;   // +0x188 sound: sidebar tab/scroll click (SidebarClass::AI)
+    char unknown_18c[0x1BC - 0x18C];
+    int                unknown_1bc;   // +0x1BC a sound (TechnoClass slot 233 plays it for buildings)
+    char unknown_1c0[0x368 - 0x1C0];
     int                unknown_368;   // +0x368 jumpjet turn rate (Loco; hypothesis)
     char unknown_36c[0x378 - 0x36C];
     int                unknown_378;   // +0x378
@@ -104,9 +121,18 @@ struct UnknownRules839848 {
     char unknown_438[0x464 - 0x438];
     AircraftTypeClass *unknown_464;   // +0x464 an aircraft type (Aircraft.cpp slots 20/21)
     int                unknown_468;   // +0x468 a distance (Aircraft.cpp slots 146/147)
-    char unknown_46c[0x5C4 - 0x46C];
+    char unknown_46c[0x548 - 0x46C];
+    int                unknown_548;   // +0x548 cloak stage count (TechnoClass slot 252)
+    char unknown_54c[0x5C0 - 0x54C];
+    int                unknown_5c0;   // +0x5C0 a sound (TechnoClass slots 252/253)
     int                unknown_5c4;   // +0x5C4 a sound (FootClass slot 98 plays it when a unit is sold)
-    char unknown_5c8[0x6B0 - 0x5C8];
+    char unknown_5c8[0x610 - 0x5C8];
+    int                unknown_610;   // +0x610 sound: radar activates (RadarClass 0x00632F30)
+    int                unknown_614;   // +0x614 sound: radar deactivates
+    int                unknown_618;   // +0x618
+    char unknown_61c[0x620 - 0x61C];
+    int                unknown_620;   // +0x620 sound: sidebar scroll refused (SidebarClass::AI)
+    char unknown_624[0x6B0 - 0x624];
     int                unknown_6b0;   // +0x6B0 search light: far range (BuildingLightClass 0x00434610; hypothesis)
     int                unknown_6b4;   // +0x6B4 search light: near range
     char unknown_6b8[0x6D0 - 0x6B8];
@@ -115,7 +141,9 @@ struct UnknownRules839848 {
     int                unknown_6dc;   // +0x6DC default flight level (TechnoType slot 47)
     char unknown_6e0[0x778 - 0x6E0];
     BuildingTypeClass *unknown_778;   // +0x778 a building type (AircraftClass slot 28)
-    char unknown_77c[0xA0C - 0x77C];
+    char unknown_77c[0x7C8 - 0x77C];
+    DynamicVectorClass<BuildingTypeClass *> unknown_7c8;   // +0x7C8 building types a deployed unit may become (UnitClass slot 132; hypothesis: BuildConst)
+    char unknown_7e0[0xA0C - 0x7E0];
     TechnoTypeClass ** unknown_a0c;   // +0xA0C a list's storage (harvester types; BuildingType)
     char unknown_a10[0xB6C - 0xA10];
     ObjectTypeClass *  unknown_b6c;   // +0xB6C (InfantryClass slot 256, house +0x130 clear)
@@ -123,9 +151,13 @@ struct UnknownRules839848 {
     char unknown_b74[0xBE8 - 0xB74];
     int                unknown_be8;   // +0xBE8 TechnoClass slot 168
     int                unknown_bec;   // +0xBEC (Building)
-    char unknown_bf0[0xC48 - 0xBF0];
+    char unknown_bf0[0xC44 - 0xBF0];
+    int                unknown_c44;   // +0xC44 (TechnoClass slot 184: the default crew)
     int                unknown_c48;   // +0xC48 BuildingClass slot 184
-    char unknown_c4c[0xC74 - 0xC4C];
+    char unknown_c4c[0xC50 - 0xC4C];
+    int                unknown_c50;   // +0xC50 (slot 184: crew for house +0x130 = 0)
+    int                unknown_c54;   // +0xC54 (slot 184: crew for house +0x130 = 1)
+    char unknown_c58[0xC74 - 0xC58];
     WarheadTypeClass * unknown_c74;   // +0xC74 the warhead that kills a defeated house's units (House.cpp; hypothesis)
     char unknown_c78[0xCAC - 0xC78];
     WarheadTypeClass * unknown_cac;   // +0xCAC a warhead (AircraftClass slot 86)
@@ -146,11 +178,15 @@ struct UnknownRules839848 {
     int                unknown_1334;   // +0x1334 repair step (TechnoType slots 44, 45; hypothesis)
     double             unknown_1338;   // +0x1338 repair cost factor (slot 44; hypothesis)
     int                unknown_1340;   // +0x1340 InfantryType repair step (slot 45)
-    char unknown_1344[0x1360 - 0x1344];
+    char unknown_1344[0x1348 - 0x1344];
+    double             unknown_1348;   // +0x1348 self-heal interval in minutes (TechnoClass slot 157)
+    char unknown_1350[0x1360 - 0x1350];
     double             unknown_1360;   // +0x1360
     double             unknown_1368;   // +0x1368 health-ratio thresholds (hypothesis: the condition yellow/red values)
     double             unknown_1370;   // +0x1370
-    char unknown_1378[0x13A0 - 0x1378];
+    char unknown_1378[0x1390 - 0x1378];
+    int                unknown_1390;   // +0x1390 a distance (UnitClass slot 304: crush range; hypothesis)
+    char unknown_1394[0x13A0 - 0x1394];
     double             unknown_13a0;   // +0x13A0 refund factor (TechnoType slot 46; hypothesis)
     char unknown_13a8[0x13B0 - 0x13A8];
     double             unknown_13b0;   // +0x13B0 cost factor (TechnoType slot 34)
@@ -158,6 +194,7 @@ struct UnknownRules839848 {
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
     char unknown_1414[0x142C - 0x1414];
     bool               unknown_142c;   // +0x142C BuildingType slots 33/43: no harvester discount
+    bool               unknown_142d;   // +0x142D (TechnoClass slot 208: any weapon may target kind 36)
 };
 
 extern UnknownRules839848 *unknown_rules_839848;
@@ -200,6 +237,7 @@ public:
     // unknown; AircraftClass slot 134 passes 4, 1, 0).
     CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);
     int Unknown_00548070(CellStruct const &cell);     // 0x00548070
+    DynamicVectorClass<Point2D> *Unknown_006328D0(BuildingTypeClass *type);    // 0x006328D0 (the type's foundation offsets; BuildingClass slots 264-266)
     void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);   // 0x0054AB70 (FootClass slot 71, cases 1 and 3; hypothesis: occupation)
     void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);   // 0x0054AF70 (FootClass slot 71, case 0)
     // Reveals the map around coord for house (0x0054A110; hypothesis:
@@ -212,6 +250,8 @@ public:
     void Unknown_004E09A0(int value);   // 0x004E09A0
     void Unknown_00499A90(ObjectClass *object);       // 0x00499A90 (removes an object; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);   // 0x0055A280 (ground height; hypothesis)
+    bool Unknown_0055A660(CellStruct const &cell, bool arg2); // 0x0055A660
+    bool Unknown_0055A660(CellStruct const *cell, int arg2);  // 0x0055A660 (FootClass slot 27; second declaration, to reconcile)
 };
 extern UnknownMap8324E0 unknown_map_8324e0;
 
@@ -238,7 +278,7 @@ public:
     virtual bool unknown_slot24();                                         // slot 24 (+0x60) 0x423d10
     virtual int unknown_slot25(bool arg1, int arg2);                        // slot 25 (+0x64) 0x423d20
     virtual void *unknown_slot26() const;                                  // slot 26 (+0x68) 0x5d27b0
-    virtual int unknown_slot27(int arg1, int arg2, int arg3);              // slot 27 (+0x6C) 0x5d2bb0
+    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);              // slot 27 (+0x6C) 0x5d2bb0
     virtual int unknown_slot28(ObjectClass *object, int arg2);                        // slot 28 (+0x70) 0x5d2ba0
     virtual int unknown_slot29() const;                                    // slot 29 (+0x74) 0x5d2bc0
     virtual bool unknown_slot30() const;                                   // slot 30 (+0x78) 0x5d5490
@@ -255,14 +295,14 @@ public:
     virtual CoordStruct unknown_slot41(int arg1) const;                    // slot 41 (+0xA4) 0x5d54f0
     virtual CoordStruct unknown_slot42() const;                            // slot 42 (+0xA8) 0x41b270
     virtual int unknown_slot43(int arg1, int arg2);                        // slot 43 (+0xAC) 0x423d50
-    virtual int unknown_slot44(int arg1, int arg2);                        // slot 44 (+0xB0) 0x41b2a0
+    virtual CoordStruct unknown_slot44(int arg1);                          // slot 44 (+0xB0) 0x41b2a0 (the center; ret 8)
     virtual int unknown_slot45() const;                                    // slot 45 (+0xB4) 0x5d5450
     virtual bool unknown_slot46(int arg1);                                  // slot 46 (+0xB8) 0x5d52f0
     virtual bool unknown_slot47();                                         // slot 47 (+0xBC) 0x423d90
     virtual bool unknown_slot48();                                         // slot 48 (+0xC0) 0x423da0
     virtual bool unknown_slot49(int arg1);                                 // slot 49 (+0xC4) 0x423db0
-    virtual AbstractClass *unknown_slot50(int arg1);                                  // slot 50 (+0xC8) 0x41b2d0
-    virtual int unknown_slot51(int arg1);                                  // slot 51 (+0xCC) 0x41b2e0
+    virtual ObjectTypeClass *unknown_slot50(bool arg1);                               // slot 50 (+0xC8) 0x41b2d0 (the type, or the disguise; Infantry3 proposal)
+    virtual HouseClass *unknown_slot51(bool arg1);                         // slot 51 (+0xCC) 0x41b2e0 (the owner, or the disguise's; Infantry3 proposal)
     virtual int unknown_slot52();                                          // slot 52 (+0xD0) 0x5d3700
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);                        // slot 53 (+0xD4) 0x5d3890
     virtual void unknown_slot54(bool arg1);                                  // slot 54 (+0xD8) 0x5d3c10
@@ -274,7 +314,7 @@ public:
     virtual void unknown_slot60();                                         // slot 60 (+0xF0) 0x5d4e90
     virtual void unknown_slot61();                                         // slot 61 (+0xF4) 0x5d2c60
     virtual int unknown_slot62(TechnoClass *techno);                                  // slot 62 (+0xF8) 0x5d2c70
-    virtual int unknown_slot63(int arg1, int arg2, int arg3);              // slot 63 (+0xFC) 0x5d34e0
+    virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);       // slot 63 (+0xFC) 0x5d34e0 (draws into bounds; hypothesis)
     virtual CellStruct const *unknown_slot64(int arg1);                                // slot 64 (+0x100) 0x5d4470
     virtual void unknown_slot65(int arg1, int arg2);                       // slot 65 (+0x104) 0x423dc0
     virtual void unknown_slot66(int arg1, int arg2);                       // slot 66 (+0x108) 0x423dd0
@@ -284,7 +324,7 @@ public:
     virtual void unknown_slot70(int arg1, int arg2);                       // slot 70 (+0x118) 0x5d2c90
     virtual bool unknown_slot71(int arg1);                                 // slot 71 (+0x11C) 0x5d4160 (callers test al: TechnoClass 0x006C2550, BulletClass 0x0045F6F0)
     virtual int unknown_slot72(int arg1);                                  // slot 72 (+0x120) 0x5d3060
-    virtual int unknown_slot73(int arg1);                                  // slot 73 (+0x124) 0x5d31c0
+    virtual Rect unknown_slot73();                                         // slot 73 (+0x124) 0x5d31c0 (the drawn area; ret 4)
     virtual void unknown_slot74(int arg1);                                 // slot 74 (+0x128) 0x41b2f0
     virtual void unknown_slot75();                                         // slot 75 (+0x12C) 0x5d36e0
     virtual bool unknown_slot76();                                         // slot 76 (+0x130) 0x5d54b0
@@ -295,9 +335,9 @@ public:
     virtual void unknown_slot81();                                         // slot 81 (+0x144) 0x5d2df0
     virtual void unknown_slot82(int arg1);                                 // slot 82 (+0x148) 0x423de0
     virtual bool unknown_slot83();                                         // slot 83 (+0x14C) 0x41b300
-    virtual bool unknown_slot84(int arg1, int arg2);                       // slot 84 (+0x150) 0x5d2cd0
+    virtual bool unknown_slot84(CoordStruct const &coord, int weapon);     // slot 84 (+0x150) 0x5d2cd0
     virtual int unknown_slot85(int arg1);                                  // slot 85 (+0x154) 0x5d2ce0
-    virtual int unknown_slot86(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6); // slot 86 (+0x158) 0x5d3d20
+    virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6); // slot 86 (+0x158) 0x5d3d20
     virtual void unknown_slot87(int arg1, int arg2, int arg3);             // slot 87 (+0x15C) 0x5d2cf0
     virtual bool unknown_slot88();                                         // slot 88 (+0x160) 0x5d2d00
     virtual void unknown_slot89();                                         // slot 89 (+0x164) 0x5d2d10
@@ -307,7 +347,7 @@ public:
     virtual void unknown_slot93(int arg1);                                 // slot 93 (+0x174) 0x423df0
     virtual bool unknown_slot94(int arg1, int arg2);                        // slot 94 (+0x178) 0x5d4500
     virtual int unknown_slot95(int arg1, int arg2, int arg3);              // slot 95 (+0x17C) 0x5d3cb0
-    virtual bool unknown_slot96(void *arg1) const;                         // slot 96 (+0x180) 0x5d4230
+    virtual bool unknown_slot96(HouseClass *house);                       // slot 96 (+0x180) 0x5d4230
     virtual void unknown_slot97(int arg1);                                 // slot 97 (+0x184) 0x5d2d40
     virtual void unknown_slot98(int arg1);                                 // slot 98 (+0x188) 0x5d2d50
     virtual void unknown_slot99(int arg1, int arg2);                       // slot 99 (+0x18C) 0x5d53d0
@@ -336,6 +376,7 @@ public:
     int Distance_Squared(ObjectClass const *other) const;                  // 0x005D4DA0 (x/y; name hypothesis)
     int Distance_Squared(CoordStruct const &coord) const;                  // 0x005D4E00
     void unknown_func_5d4920(int z);                                       // 0x005D4920
+    int unknown_5d4c00(AbstractClass *target);                             // 0x005D4C00 (a distance to target; UnitClass slot 304)
     double Health_Ratio() const;                                           // 0x005D4540
     void Set_Health_Ratio(double ratio);                                   // 0x005D4560
     int unknown_func_5d45b0() const;                                       // 0x005D45B0

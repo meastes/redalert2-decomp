@@ -98,7 +98,7 @@ public:
     virtual bool unknown_slot20() const;                              // slot 20 0x0041B0B0
     virtual bool unknown_slot21() const;                              // slot 21 0x0041B050
     virtual void AI();                                                // slot 23 0x004147F0
-    virtual int unknown_slot27(int arg1, int arg2, int arg3);         // slot 27 0x00417840
+    virtual int unknown_slot27(CellStruct const *cell, int arg2, int arg3);         // slot 27 0x00417840
     virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x004175A0
     virtual int unknown_slot29() const;                               // slot 29 0x0041A500
     virtual bool unknown_slot31();                                    // slot 31 0x0041B040
@@ -110,7 +110,7 @@ public:
     virtual void unknown_slot70(int arg1, int arg2);                  // slot 70 0x0041A530
     virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);  // slot 77 0x00417560
     virtual bool unknown_slot78(int arg1, int arg2, int arg3);        // slot 78 0x004174B0
-    virtual int unknown_slot86(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);  // slot 86 0x00415E70
+    virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x00415E70
     virtual void unknown_slot87(int arg1, int arg2, int arg3);        // slot 87 0x00419CD0
     virtual int unknown_slot95(int arg1, int arg2, int arg3);         // slot 95 0x00418840
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);   // slot 101 0x00418E00

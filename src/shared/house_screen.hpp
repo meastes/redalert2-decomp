@@ -24,6 +24,9 @@ public:
     float Cost_Multiplier(TechnoTypeClass const *type);    // 0x004F5960
     bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
     bool Unknown_004F52F0();                               // 0x004F52F0
+    int Unknown_004F30D0();                                // 0x004F30D0 a free waypoint path, or -1
+    // A waypoint in the cell, else 0 (0x004ED200; shared/house.hpp).
+    class WaypointClass *unknown_func_4ed200(CellStruct const &cell);
 
     char unknown_000[0x30];
     int ArrayIndex;                     // +0x030 index in Houses (bit in house masks; TechnoClass::Owner)
@@ -32,7 +35,11 @@ public:
     DynamicVectorClass<UnknownBuilding *> Buildings;    // +0x068 (PowerClass help text; Vector +0x6C, ActiveCount +0x78)
     char unknown_080[0x130 - 0x80];
     int unknown_130;                    // +0x130 (TechnoClass constructor)
-    char unknown_134[0x19C - 0x134];
+    char unknown_134[0x13D - 0x134];
+    bool unknown_13d;                   // +0x13D (radar: forces mode 1 in multiplayer)
+    char unknown_13e[0x154 - 0x13E];
+    int unknown_154;                    // +0x154 the current waypoint path (-1)
+    char unknown_158[0x19C - 0x158];
     DynamicVectorClass<SuperClass *> Supers;    // +0x19C (Vector +0x1A0, ActiveCount +0x1AC)
     char unknown_1b4[0x206 - 0x1B4];
     bool unknown_206;                   // +0x206 (Get_Cameo_Data: infantry alt cameo)

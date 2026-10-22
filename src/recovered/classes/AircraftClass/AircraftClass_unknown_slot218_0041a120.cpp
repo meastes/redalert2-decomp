@@ -11,7 +11,7 @@ int AircraftClass::unknown_slot218(int arg1, int arg2, int arg3)
 {
     int result = TechnoClass::unknown_slot218(arg1, arg2, arg3);
     if (result == 0) {
-        if (unknown_5b1 && unknown_fc == 0) {
+        if (unknown_5b1 && Cargo.Object == 0) {
             return 1;
         }
         UnknownFacingDir facing = unknown_2f8.Current();

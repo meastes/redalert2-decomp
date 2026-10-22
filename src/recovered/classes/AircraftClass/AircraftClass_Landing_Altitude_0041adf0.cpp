@@ -8,7 +8,7 @@
 
 int __stdcall AircraftClass::Landing_Altitude()
 {
-    if (Type->Carryall && unknown_fc == 0 && In_Radio_Contact()) {
+    if (Type->Carryall && Cargo.Object == 0 && In_Radio_Contact()) {
         TechnoClass *contact = Contact_With_Whom(0);
         if (unknown_slot91() == 7 && contact != 0 && contact->Kind_Of() == 6) {
             BuildingTypeClass *type = ((BuildingClass *)contact)->Type;
@@ -17,7 +17,7 @@ int __stdcall AircraftClass::Landing_Altitude()
             }
         }
     }
-    if ((In_Radio_Contact() && Type->Carryall) || (unknown_fc != 0 && Type->Carryall)) {
+    if ((In_Radio_Contact() && Type->Carryall) || (Cargo.Object != 0 && Type->Carryall)) {
         return 100;
     }
     return 0;

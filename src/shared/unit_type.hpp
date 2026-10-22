@@ -25,13 +25,19 @@
 #define E_POINTER ((HRESULT)0x80004003L)
 #endif
 
-// A vehicle (only its constructor is used here; 0x7D0 bytes).
+// A vehicle: only the constructor UnitType.cpp calls (0x7D0 bytes).
+// shared/unit.hpp has the full class and defines RA2_UNIT_FULL before
+// including this header.
+#ifndef RA2_UNIT_FULL
 class UnitClass {
 public:
     UnitClass(UnitTypeClass *type, HouseClass *house);                 // 0x006FA400
 
     char unknown_000[0x7D0];
 };
+#else
+class UnitClass;
+#endif
 
 // The class ID GetClassID reports (0x007A1B00).
 extern "C" GUID const unknown_clsid_unit_type_7a1b00;

@@ -33,6 +33,7 @@ struct UnknownList14BC {
     void Unknown_00405BF0();
     void Unknown_00405C10();
     void Unknown_00406070();                            // 0x00406070 (clears it)
+    void __fastcall Unknown_00406100(int handle, int arg2);   // 0x00406100 (adds a playing sound; hypothesis)
     int unknown_00;
     int unknown_04;
     int unknown_08;
@@ -109,6 +110,14 @@ extern int unknown_int_839638;                          // 0x00839638 sidebar x 
 extern bool unknown_flag_a40b30;                        // 0x00A40B30 (shared/wwmouse.hpp)
 // Runs after the radar's update unless it is in mode 4 (0x00716950).
 void Unknown_00716950();
+// The radar's transmission sequence (mode 4) helpers (meanings not recovered).
+void Unknown_007157B0();                                // 0x007157B0
+void __fastcall Unknown_007158C0(int voice, int arg2, int arg3);   // 0x007158C0
+void Unknown_00716940();                                // 0x00716940
+bool __fastcall Unknown_00716690(int voice);            // 0x00716690
+void Unknown_004082B0();                                // 0x004082B0
+int Unknown_00408330();                                 // 0x00408330
+void Unknown_005A0B10();                                // 0x005A0B10
 
 // Values at RadarClass +0x1238 (a buffer and two values) and +0x1244 (four), cleared by their
 // constructors (meaning not recovered).
@@ -129,7 +138,32 @@ struct UnknownRadar1244 {
 };
 
 // Plays a sound (0x00713DB0; shared/techno.hpp's declaration).
-void __fastcall Unknown_00713DB0(int sound, float volume, int flags, int arg4);
+int __fastcall Unknown_00713DB0(int sound, float volume, int flags, int arg4);
+
+// A flag at 0x00A3D548 (radar: with the player's +0x13D, forces mode 1).
+extern int unknown_int_a3d548;
+extern HouseClass *unknown_player_a35db4;      // 0x00A35DB4
+
+// The objects of the list at 0x00A40C20 whose +0x37B flag the radar clears
+// when it is rebuilt (view; type not identified).
+struct UnknownRadarObject37B {
+    char unknown_00[0x37B];
+    bool unknown_37b;                                   // +0x37B
+};
+extern DynamicVectorClass<UnknownRadarObject37B *> unknown_vector_a40c20;    // 0x00A40C20
+
+// A new tracking table (inline; Radar.cpp writes the creation as this
+// helper, which keeps the bucket vector constructor 0x00635110 out of line).
+inline HashTableClass<RadarTrackingStruct, TechnoClass *> *New_Tracking_Table(int count, int growth)
+{
+    HashTableClass<RadarTrackingStruct, TechnoClass *> *table = new HashTableClass<RadarTrackingStruct, TechnoClass *>(Unknown_00631C60, count, growth);
+    return table;
+}
+
+// The radar dot sizes in cells, width and height per shape (0x007CFC70,
+// 0x007CFCC8; 22 entries).
+extern int unknown_widths_7cfc70[22];
+extern int unknown_heights_7cfcc8[22];
 
 // Index of a voice (EVA) entry by name (0x00716640, __fastcall; One_Time
 // passes "EVA_IncomingTransmission").
@@ -155,7 +189,7 @@ public:
     virtual wchar_t const *unknown_slot33(int id);      // slot 33 0x00634AA0
     virtual void unknown_slot34();                      // slot 34 0x006306D0
     virtual void unknown_slot28();                      // slot 28 0x00630300 (MapClass's slot)
-    virtual void unknown_slot29(int arg1);              // slot 29 0x00630840 (MapClass's slot) fits the radar to the map
+    virtual void unknown_slot29(Rect const &rect);              // slot 29 0x00630840 (MapClass's slot) fits the radar to the map
     virtual HRESULT unknown_slot30(IStream *stream);    // slot 30 0x00632BF0 load
     virtual HRESULT unknown_slot31(IStream *stream);    // slot 31 0x00632E10 save
     virtual bool unknown_slot36(CellStruct const &cell, int arg2);              // slot 36 0x0062FC80
@@ -187,13 +221,22 @@ public:
     void Unknown_00632000(Point2D const &point);        // 0x00632000 draws one radar point
     void Unknown_006324A0();                            // 0x006324A0
     void Unknown_00634030();                            // 0x00634030 redraws the whole radar
+    void Unknown_00631ED0();                            // 0x00631ED0 builds the radar's table and surfaces (load path)
+    void Unknown_00631D40();                            // 0x00631D40 rebuilds the tracking table and refits the radar
+    void Unknown_00630A00();                            // 0x00630A00 rebuilds the radar surfaces
+    Rect Unknown_00630B70(Rect const &area, Rect const &clip, bool flag);   // 0x00630B70 builds the radar image (+0x121C)
+    void Unknown_006328F0(CellStruct const &cell);      // 0x006328F0 marks the radar pixels of a cell for redraw
+    void Unknown_00632700();                            // 0x00632700 builds the 22 dot shapes (+0x1274)
+    // The cell under a radar pixel, or under the object tracked at that pixel
+    // (also returned through found) (0x00632AA0).
+    CellStruct Unknown_00632AA0(Point2D const &pixel, TechnoClass **found);
     void Unknown_00631C80();
     void Unknown_006331E0(bool flag);                   // 0x006331E0 asks for a radar redraw (+0x14D6 complete)
     void Unknown_00632F30(bool on, bool sound);         // 0x00632F30 activates (3) or deactivates (2) the radar
     void Unknown_00634670(int arg1, int index, HouseClass *house);  // 0x00634670
     void Unknown_00634970(int arg1);                    // 0x00634970 runs 0x00634670 for each house                            // 0x00631C80 builds a new tracking table
-    void Unknown_00633000(int mode, int arg2);          // 0x00633000 switches the radar mode (+0x14AC)
-    void Unknown_00633C40();                            // 0x00633C40 the mode-4 update
+    void Unknown_00633000(int mode, bool sound);        // 0x00633000 switches the radar mode (+0x14AC)
+    void Unknown_00633C40();                            // 0x00633C40 the mode-4 (transmission) update
 
     // Statics of Radar.CPP (guarded atexit destructors: static members).
     static RTacticalClass RadarButton;                  // 0x00AB6478

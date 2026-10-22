@@ -48,6 +48,12 @@ public:
     int unknown_30;                 // +0x30 cleared by MapClass slot 23
     char unknown_34[0x12C - 0x34];
     unsigned int unknown_12c;       // +0x12C flags; bit 3 answers IGameMap::Is_Visible
+    void Unknown_004798F0();        // 0x004798F0 (run over every cell by DisplayClass 0x0049E5E0)
+    // Whether the cell can be entered (0x00478760; hypothesis: Is_Clear_To_Move).
+    bool Unknown_00478760(int speed, bool arg2, bool arg3, int arg4, int arg5, int arg6, bool arg7);
+    // An object in the cell near a point, or 0 (0x00471660; hypothesis).
+    class ObjectClass *Unknown_00471660(Point2D const &point, int arg2, int arg3);
+    void Unknown_004790F0(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);   // 0x004790F0 (DisplayClass 0x0049E570)
 };
 
 // The cell returned for coordinates outside the map (0x00A6F9F8; its
@@ -180,6 +186,8 @@ public:
     MapClass(NoInitClass const &noinit);                                        // 0x00547A60
     // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
     bool Unknown_0055A660(CellStruct const &cell, bool flag);
+    bool Unknown_0054AAB0(CellStruct const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
+    void Unknown_00529720();        // 0x00529720 (DisplayClass 0x0049E570)
     // A walk over the map's cells: restart (0x0055A550) and next cell, or
     // null at the end (0x0055A490).
     void Unknown_0055A550();
@@ -196,7 +204,7 @@ public:
     virtual bool unknown_slot26() { return false; }                             // slot 26 0x0049ED10 (kept in Display.CPP)
     virtual void unknown_slot27();                                              // slot 27 0x0054E300
     virtual void unknown_slot28();                                              // slot 28 0x005484E0
-    virtual void unknown_slot29(int arg1);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
+    virtual void unknown_slot29(Rect const &rect);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
 
     // Cell at coord (leptons, 256 per cell), or the dummy cell when off map.
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
