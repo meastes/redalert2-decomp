@@ -84,6 +84,13 @@ starting points for the next class, not guarantees.
   initialized inside a block does not reproduce it (AircraftClass slot 101).
   When the bit belongs to a member pointer, copy the pointer into a local
   first, inside the enclosing test (InfantryClass slot 219).
+- Stack-slot assignment follows scope nesting, not declaration order:
+  BuildingClass::Load only matches with its body inside `if
+  (SUCCEEDED(result)) { int count; ... } return result;`.
+- Access members through the real class, not a cast view of another type
+  (`House_View(House)->...`): the extra cast changes register allocation.
+- Call arguments are evaluated right to left; an inline helper's argument
+  order decides which expression is computed first.
 - A `bool` comparison result returned with a bare `setcc al` comes from
   `return x <= 0 ? true : false;`; the branchless "object if it is a
   building, else null" (`sub; neg; sbb; not; and`) from an early null return
