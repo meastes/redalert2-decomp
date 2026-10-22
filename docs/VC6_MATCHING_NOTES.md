@@ -112,6 +112,11 @@ starting points for the next class, not guarantees.
   returns and dead comparisons push out the success path. The locomotor Saves
   behave as if one such local exists, InfantryClass slot 288 as if two do;
   no natural source for them is known yet (open).
+- Under `__fastcall` a `float` parameter is never passed in a register, so
+  the next integer parameter takes `edx`; with right-to-left evaluation the
+  `mov edx, imm` then lands between the stack pushes. The sound call 0x713DB0
+  is `void __fastcall (int sound, float volume, int priority, void *object)`;
+  declaring the int before the float moves `mov edx` after both pushes.
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
