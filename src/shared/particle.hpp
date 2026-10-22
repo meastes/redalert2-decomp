@@ -28,6 +28,7 @@
 #include "shared/random.hpp"   // before the unit's statics: Random3Class's static members take compiler counter values
 #include "shared/object_type.hpp"
 #include "shared/rgb_class.hpp"
+#include "shared/type_list.hpp"
 #include "shared/vector3.hpp"
 
 class ParticleClass;
@@ -37,33 +38,68 @@ class ParticleSystemClass;
 
 // The particle type; only the fields particles read are named (layout
 // hypothesis; ParticleType.cpp is not recovered).
+class WarheadTypeClass;
+
+// The particle type (ParticleType.cpp; RTTI vtables 0x007A8560 primary,
+// 0x007A8544 IRTTITypeInfo, 0x007A853C INoticeSink, 0x007A8534
+// INoticeSource; size 0x2E8). Members are named by the INI keys Read_INI
+// (0x00621490) reads into them.
 class ParticleTypeClass : public ObjectTypeClass {
 public:
-    char unknown_264[0x28C - 0x264];
-    RGBClass const *unknown_28c;            // +0x28C colour (first of the colour list; hypothesis)
-    char unknown_290[0x298 - 0x290];
-    int unknown_298;                        // +0x298
-    char unknown_29c[0x2A4 - 0x29C];
-    unsigned char unknown_2a4[3];           // +0x2A4 colour A
-    unsigned char unknown_2a7[3];           // +0x2A7 colour B
-    char unknown_2aa[0x2AC - 0x2AA];
-    short unknown_2ac;                      // +0x2AC
-    short unknown_2ae;
-    int unknown_2b0;                        // +0x2B0
-    char unknown_2b4[0x2C4 - 0x2B4];
-    char unknown_2c4;                       // +0x2C4
-    char unknown_2c5[0x2CC - 0x2C5];
-    float unknown_2cc;                      // +0x2CC
-    char unknown_2d0[0x2D9 - 0x2D0];
-    char unknown_2d9;                       // +0x2D9
-    char unknown_2da;                       // +0x2DA
-    char unknown_2db;                       // +0x2DB
-    char unknown_2dc;                       // +0x2DC
-    char unknown_2dd[0x2DF - 0x2DD];
-    bool unknown_2df;                       // +0x2DF
-    char unknown_2e0[0x2E4 - 0x2E0];
+    ParticleTypeClass(char const *ini_name);                            // 0x00621120
+    ParticleTypeClass(NoInitClass const &noinit) : ObjectTypeClass(noinit), StartColor1(noinit), StartColor2(noinit) {}
+    virtual ~ParticleTypeClass();                                       // slot 8 (0x00621E80 scalar deleting)
+    virtual HRESULT __stdcall GetClassID(GUID *clsid);                  // 0x00621B50 slot 3
+    virtual HRESULT __stdcall Load(IStream *stream);                    // 0x00621B90 slot 5
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // 0x00621CD0 slot 6
+    virtual void Detach(AbstractClass *target, bool all = true);        // 0x00621DE0 slot 10
+    virtual int Kind_Of() const;                                        // 0x00621E50 slot 11
+    virtual int Size_Of() const;                                        // 0x00621E40 slot 12
+    virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x00621A10 slot 13
+    virtual bool Read_INI(CCINIClass &ini);                             // 0x00621490 slot 25
+    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const;   // 0x00621E60
+    virtual ObjectClass *unknown_slot35(HouseClass *house) const;       // 0x00621E70
+
+    CoordStruct NextParticleOffset;         // +0x264
+    int XVelocity;                          // +0x270
+    int YVelocity;                          // +0x274
+    int MinZVelocity;                       // +0x278
+    int ZVelocityRange;                     // +0x27C
+    double ColorSpeed;                      // +0x280
+    TypeList<RGBClass> ColorList;           // +0x288
+    RGBClass StartColor1;                   // +0x2A4
+    RGBClass StartColor2;                   // +0x2A7
+    int MaxDC;                              // +0x2AC
+    int MaxEC;                              // +0x2B0
+    WarheadTypeClass *Warhead;              // +0x2B4
+    int Damage;                             // +0x2B8
+    int StartFrame;                         // +0x2BC
+    int NumLoopFrames;                      // +0x2C0
+    int Translucency;                       // +0x2C4
+    int WindEffect;                         // +0x2C8
+    float Velocity;                         // +0x2CC
+    float Deacc;                            // +0x2D0
+    int Radius;                             // +0x2D4
+    bool DeleteOnStateLimit;                // +0x2D8
+    char EndStateAI;                        // +0x2D9
+    char StartStateAI;                      // +0x2DA
+    char StateAIAdvance;                    // +0x2DB
+    char FinalDamageState;                  // +0x2DC
+    unsigned char Translucent25State;       // +0x2DD
+    unsigned char Translucent50State;       // +0x2DE
+    bool Normalized;                        // +0x2DF
+    int NextParticle;                       // +0x2E0 index in the particle types (-1: none)
     int BehavesLike;                        // +0x2E4 (0..4: the behaviour routine)
+
+    // The index of the named particle type, made when missing; -1 for
+    // "<none>" (0x00621960).
+    static int __fastcall Index_Or_Make(char const *name);
+    static ParticleTypeClass *__fastcall Find_Or_Make(char const *name);   // 0x00621D50
+    static char const *__fastcall Name_From(unsigned int index);        // 0x006219F0 (0 when out of range)
+    static int __fastcall Behaviour_From_Name(char const *name);        // 0x00621E00 (-1: unknown)
 };
+// The BehavesLike= names of particles (0x007EC1B4: five entries).
+extern char const *unknown_particle_behaviour_names_7ec1b4[5];
 
 // Three words at ParticleClass +0xA0; the constructors clear +0x08, then
 // +0x00 (+0x04 is left alone).

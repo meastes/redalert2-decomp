@@ -23,6 +23,7 @@ public:
     RadioClass(NoInitClass const &noinit);                      // 0x006368C0
 
     bool In_Radio_Contact() const;                              // 0x00636F10 (hypothesis)
+    bool Unknown_00636EA0() const;                              // 0x00636EA0 (has an empty contact slot; hypothesis)
     TechnoClass *Contact_With_Whom(int index) const;            // 0x00636E20 (hypothesis)
     bool Unknown_00636ED0(TechnoClass *techno) const;           // 0x00636ED0 (in contact with techno; hypothesis)
     bool Is_Radio_Contact(TechnoClass *techno) const;           // 0x00636E30 (techno is one of RadioLinks; hypothesis)

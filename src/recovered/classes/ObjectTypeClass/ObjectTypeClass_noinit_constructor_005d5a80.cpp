@@ -9,11 +9,13 @@
 
 ObjectTypeClass::ObjectTypeClass(NoInitClass const &noinit) :
     AbstractTypeClass(noinit),
+    RadialColor(noinit),
     unknown_a4(0),
     unknown_b0(noinit),
     unknown_b8(noinit),
     unknown_c0(noinit),
     unknown_1c8(noinit),
-    unknown_1e3(noinit)
+    unknown_1e3(noinit),
+    LineTrailColor(noinit)
 {
 }

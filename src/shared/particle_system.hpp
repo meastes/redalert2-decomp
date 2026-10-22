@@ -24,25 +24,62 @@
 #define RA2_SHARED_PARTICLE_SYSTEM_HPP
 
 #include "shared/particle.hpp"
+#include "shared/rgb_class.hpp"
+#include "shared/ini_class.hpp"
 
 // The particle-system type; only the fields systems read are named (layout
 // hypothesis; ParticleSysType.cpp is not recovered).
 class ParticleSystemTypeClass : public ObjectTypeClass {
 public:
+    // Members of ParticleSysType.cpp (vtables 0x007A8480 primary,
+    // 0x007A8464 IRTTITypeInfo, 0x007A845C INoticeSink, 0x007A8454
+    // INoticeSource).
+    ParticleSystemTypeClass(NoInitClass const &noinit) : ObjectTypeClass(noinit), LaserColor(noinit) {}
+    virtual ~ParticleSystemTypeClass();                                 // slot 8 (0x00620EC0 scalar deleting)
+    virtual HRESULT __stdcall GetClassID(GUID *clsid);                  // 0x00620D00 slot 3
+    virtual HRESULT __stdcall Load(IStream *stream);                    // 0x00620D40 slot 5
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // 0x00620D90 slot 6
+    virtual int Kind_Of() const;                                        // 0x00620E90 slot 11
+    virtual int Size_Of() const;                                        // 0x00620E80 slot 12
+    virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x00620C60 slot 13
+    virtual bool Read_INI(CCINIClass &ini);                             // 0x00620830 slot 25
+    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const;   // 0x00620EA0
+    virtual ObjectClass *unknown_slot35(HouseClass *house) const;       // 0x00620EB0
+
+    ParticleSystemTypeClass(char const *ini_name);                      // 0x00620600
+    static ParticleSystemTypeClass *__fastcall Find_Or_Make(char const *name);  // 0x00620DF0
+    static char const *__fastcall Name_From(unsigned int index);        // 0x00620C40 ("<none>" when out of range)
+    static int __fastcall Behaviour_From_Name(char const *name);        // 0x00620DB0 (-1: unknown)
+
     int HoldsWhat;                          // +0x264 index in the particle types (-1: none)
-    int unknown_268;
-    int unknown_26c;                        // +0x26C
-    int unknown_270;
-    int unknown_274;                        // +0x274
-    char unknown_278[0x284 - 0x278];
+    bool Spawns;                            // +0x268
+    int SpawnFrames;                        // +0x26C
+    float Slowdown;                         // +0x270
+    int ParticleCap;                        // +0x274
+    int SpawnRadius;                        // +0x278
+    float SpawnCutoff;                      // +0x27C
+    float SpawnTranslucencyCutoff;          // +0x280
     int BehavesLike;                        // +0x284 (0..4: the AI routine)
     int Lifetime;                           // +0x288
-    char unknown_28c[0x2D0 - 0x28C];
-    int unknown_2d0;                        // +0x2D0
-    int unknown_2d4;                        // +0x2D4
-    char unknown_2d8[0x2DC - 0x2D8];
-    bool unknown_2dc;                       // +0x2DC
+    INIVector3 SpawnDirection;              // +0x28C
+    double ParticlesPerCoord;               // +0x298
+    double SpiralDeltaPerCoord;             // +0x2A0
+    double SpiralRadius;                    // +0x2A8
+    double PositionPerturbationCoefficient; // +0x2B0
+    double MovementPerturbationCoefficient; // +0x2B8
+    double VelocityPerturbationCoefficient; // +0x2C0
+    double SpawnSparkPercentage;            // +0x2C8
+    int SparkSpawnFrames;                   // +0x2D0
+    int LightSize;                          // +0x2D4
+    RGBClass LaserColor;                    // +0x2D8
+    bool Laser;                             // +0x2DB
+    bool OneFrameLight;                     // +0x2DC
 };
+
+// Every particle system type (0x00A35DD0).
+extern DynamicVectorClass<ParticleSystemTypeClass *> ParticleSystemTypes;
+// The BehavesLike= names (0x007EBFD8: Smoke, Gas, Fire, Spark, Railgun).
+extern char const *unknown_behaviour_names_7ebfd8[5];
 
 // The particle types (0x00A35E00; defined by the unit at 0x004D2BA0).
 extern DynamicVectorClass<ParticleTypeClass *> unknown_ParticleTypeClass_list_00a35e00;

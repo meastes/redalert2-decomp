@@ -5,6 +5,10 @@
 #ifndef RA2_SHARED_BOUNCE_HPP
 #define RA2_SHARED_BOUNCE_HPP
 
+#include "shared/vector3.hpp"
+#include "shared/coord.hpp"
+#include "shared/matrix3d.hpp"
+
 class NoInitClass;
 
 // Four floats (hypothesis: a quaternion, built as 0, 0, 0, 1).
@@ -17,6 +21,10 @@ struct UnknownQuaternion {
     float W;
 };
 
+// Builds the rotation matrix of a quaternion (0x00622EB0, quat.cpp;
+// __fastcall with the result in ecx; name hypothesis).
+Matrix3D __fastcall unknown_quaternion_matrix_622eb0(UnknownQuaternion const &quat);
+
 // The first 0x30 bytes (AnimClass's UnknownBounce): three doubles cleared
 // by the constructor (VC6 stores the three low words, then the three high
 // words; six int members cleared in order do not schedule the same).
@@ -26,13 +34,17 @@ struct UnknownBounce {
     double unknown_00;
     double unknown_08;
     double unknown_10;
-    int unknown_18[6];
+    Vector3 Position;                       // +0x18 (Coord 0x00436F80 converts it)
+    int unknown_24[3];
 };
 
 class BounceClass {
 public:
     BounceClass() : unknown_30(0, 0, 0, 1.0f), unknown_40(0, 0, 0, 1.0f) {}
     BounceClass(NoInitClass const &noinit) : unknown_00(noinit), unknown_30(noinit), unknown_40(noinit) {}
+
+    CoordStruct Coord() const;              // 0x00436F80 (the position, truncated)
+    Matrix3D unknown_matrix_436fc0() const; // 0x00436FC0 (the rotation at +0x30 as a matrix)
 
     UnknownBounce unknown_00;               // +0x00
     UnknownQuaternion unknown_30;           // +0x30

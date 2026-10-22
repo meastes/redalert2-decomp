@@ -22,7 +22,7 @@ extern "C" GUID const CLSID_AITriggerTypeClass;     // 0x007A1EA0
 extern char const *unknown_none_name_7ceacc;        // 0x007CEACC -> "<none>"
 extern char const *unknown_all_name_7cead0;         // 0x007CEAD0 -> "<all>"
 extern char const *unknown_section_79b748;          // 0x0079B748 -> "AITriggerTypes"
-extern DynamicVectorClass<class HouseTypeClass *> HouseTypes;     // 0x00A35D08
+extern char const *unknown_section_79b74c;          // 0x0079B74C -> "AITriggerTypesEnable" (hypothesis)
 extern "C" int __cdecl sprintf(char *buffer, char const *format, ...);
 extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 extern "C" int __cdecl atoi(char const *string);
@@ -31,32 +31,20 @@ extern "C" long __cdecl strtol(char const *string, char **end, int base);
 extern "C" int __cdecl isspace(int c);
 char *__fastcall strtrim(char *buffer);                     // 0x006EEF10
 
-// Only what Read_INI uses of the team and task force types (full proposals
-// in build/class-work/Merge4/shared/team_type.hpp and task_force.hpp).
-class TaskForceClass : public AbstractTypeClass {
-public:
-    int Max_Tech_Level() const;                             // 0x006B7140 (name hypothesis)
-};
-class TeamTypeClass : public AbstractTypeClass {
-public:
-    static TeamTypeClass *__fastcall Find_By_ID_Or_Name(char const *name);  // 0x006BF260
-    unsigned char unknown_98[0x44];                         // +0x98 not recovered here
-    TaskForceClass *TaskForce;                              // +0xDC
-};
-
-// The techno type lookups (the shared type headers do not yet declare
-// Find_Index; ccini_extra.hpp names 0x0050A070/0x0070A890 after the anim
-// types, but they index InfantryTypes/UnitTypes).
-class InfantryTypeClass { public: static int __fastcall Find_Index(char const *name); };  // 0x0050A070
-class UnitTypeClass { public: static int __fastcall Find_Index(char const *name); };      // 0x0070A890
-class AircraftTypeClass { public: static int __fastcall Find_Index(char const *name); };  // 0x0041BE60
-class BuildingTypeClass { public: static int __fastcall Find_Index(char const *name); };  // 0x004583D0
-class HouseTypeClass { public: static int __fastcall Find_Index(char const *name); };     // 0x004F94D0
-extern DynamicVectorClass<InfantryTypeClass *> InfantryTypes;   // 0x00A40350
-extern DynamicVectorClass<UnitTypeClass *> UnitTypes;           // 0x00A35D48
-extern DynamicVectorClass<AircraftTypeClass *> AircraftTypes;   // 0x00A3D278
+// The team, task force, techno and house types Read_INI and Write_INI look up.
+#include "shared/team_type.hpp"
+#include "shared/task_force.hpp"
+#include "shared/infantry_type.hpp"
+#include "shared/unit_type.hpp"
+#include "shared/aircraft_type.hpp"
+// BuildingTypeClass::From_Name (0x004583D0) by its address: building_type.hpp
+// would add the static rectangle initializer this unit does not have.
+class BuildingTypeClass;
 extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;   // 0x00A35CD8
+int __fastcall BuildingType_From_Name_4583d0(char const *name);  // 0x004583D0
+#include "shared/house_type.hpp"
 
+class HouseClass;
 class AITriggerTypeClass : public AbstractTypeClass {
 public:
     AITriggerTypeClass(char const *ini_name);                   // 0x0041C5C0
@@ -71,6 +59,26 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;           // 0x0041C850
     virtual bool Read_INI(CCINIClass &ini);                     // 0x0041D7E0
     virtual bool Write_INI(CCINIClass &ini) const;              // 0x0041DD60
+
+    static AITriggerTypeClass *__fastcall Find_Or_Make(char const *name);  // 0x0041DEF0
+    void Set_Condition_Object(AbstractTypeClass *object);       // 0x0041DF80 (unknown_d8; name hypothesis)
+    void Set_Team1(TeamTypeClass *team);                        // 0x0041DF90 (unknown_dc; name hypothesis)
+    void Set_Team2(TeamTypeClass *team);                        // 0x0041DFA0 (unknown_e0; name hypothesis)
+    bool Enemy_Power_Below_100(HouseClass *house, HouseClass *enemy) const;  // 0x0041D290 (name hypothesis)
+    bool Enemy_Power_Below_0(HouseClass *house, HouseClass *enemy) const;    // 0x0041D2E0 (name hypothesis)
+    bool Iron_Curtain_Ready(HouseClass *house, HouseClass *enemy) const;     // 0x0041D330 (super weapon type 1; name hypothesis)
+    bool Chronosphere_Ready(HouseClass *house, HouseClass *enemy) const;     // 0x0041D3E0 (super weapon type 3; name hypothesis)
+    bool Enemy_Money_Compare(HouseClass *house, HouseClass *enemy) const;    // 0x0041D490 (name hypothesis)
+    bool Enemy_Owns_Compare(HouseClass *house, HouseClass *enemy) const;     // 0x0041CD50 (name hypothesis)
+    bool House_Owns_Compare(HouseClass *house, HouseClass *enemy) const;     // 0x0041D0F0 (name hypothesis)
+    bool Neutral_Owns_Compare(HouseClass *house, HouseClass *enemy) const;   // 0x0041CEF0 (name hypothesis)
+    int Owned_Count(HouseClass *house) const;
+    bool Is_Ready(HouseClass *house, HouseClass *enemy, bool unknown_arg3) const;  // 0x0041C990 (name hypothesis)
+    bool Team_Zone_Check(TeamTypeClass *team, HouseClass *house, HouseClass *enemy) const;   // 0x0041E130 (name hypothesis)                   // (inline in the conditions) objects of type unknown_d8
+    void Register_Success();                                    // 0x0041DFB0 (raises Weight; name hypothesis)
+    void Register_Failure();                                    // 0x0041E070 (lowers Weight; name hypothesis)
+    static void __fastcall Read_Scenario_INI(CCINIClass &ini, int is_global);     // 0x0041D540
+    static void __fastcall Write_Scenario_INI(CCINIClass &ini, int is_global);    // 0x0041D6F0
 
     int ConditionType;              // +0x098 (-1; selects the comparator in Compute_CRC)
     int unknown_9c;                 // +0x09C

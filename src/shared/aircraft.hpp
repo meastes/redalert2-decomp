@@ -111,7 +111,7 @@ public:
     virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);  // slot 77 0x00417560
     virtual bool unknown_slot78(int arg1, int arg2, int arg3);        // slot 78 0x004174B0
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x00415E70
-    virtual void unknown_slot87(int arg1, int arg2, int arg3);        // slot 87 0x00419CD0
+    virtual void unknown_slot87(CoordStruct const &source, bool forced, bool nokidding);        // slot 87 0x00419CD0
     virtual int unknown_slot95(int arg1, int arg2, int arg3);         // slot 95 0x00418840
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);   // slot 101 0x00418E00
     virtual void unknown_slot116(int mission, bool commence);         // slot 116 0x0041B160
@@ -135,7 +135,7 @@ public:
     virtual UnknownFacingDir unknown_slot183();                               // slot 183 0x00419CB0
     virtual bool unknown_slot200(int arg1, int arg2, int arg3, int arg4);  // slot 200 0x00417580
     virtual void unknown_slot207();                                   // slot 207 0x0041B030 (nothing)
-    virtual int unknown_slot218(int arg1, int arg2, int arg3);        // slot 218 0x0041A120
+    virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);        // slot 218 0x0041A120
     virtual int unknown_slot221(int arg1, int arg2);                  // slot 221 0x00415790
     virtual bool unknown_slot242();                                   // slot 242 0x0041B110
     virtual void unknown_slot260(AbstractClass *target, int arg2);                 // slot 260 0x0041A1C0
@@ -168,16 +168,20 @@ public:
 
 // The cell offsets of the eight facings (0x00851A70; Westwood's
 // AdjacentCell) and the order slot 62 tries them in (0x007CE4A8).
-extern CellStruct const AdjacentCell[8];
 extern int const unknown_facings_7ce4a8[8];
 extern int const unknown_facings_7ce4c8[8];  // 0x007CE4C8 (slot 182)
 
 // The cell next to `cell` toward an 8-way facing.
+#ifndef RA2_ADJACENT_CELL
+#define RA2_ADJACENT_CELL
+extern CellStruct const AdjacentCell[8];
+
 inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
 {
     CellStruct const &offset = AdjacentCell[facing & 7];
     return CellStruct(cell.X + offset.X, cell.Y + offset.Y);
 }
+#endif
 
 // Every aircraft (0x00A40398).
 extern DynamicVectorClass<AircraftClass *> unknown_AircraftClass_list_a40398;

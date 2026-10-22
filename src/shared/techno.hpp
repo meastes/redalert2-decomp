@@ -220,16 +220,46 @@ public:
 };
 
 // A map cell (only the members used here).
+class BuildingClass;
+
+// A tube (Westwood's TubeClass: the entry cell's tube, 0x0047A130; layout
+// from FootClass slot 77, hypothesis): the exit cell and the exit facing.
+struct UnknownTube47A130 {
+    char unknown_00[0x28];
+    CellStruct unknown_28;              // +0x28 (the exit cell; hypothesis)
+    int unknown_2c;                     // +0x2C (the exit facing; hypothesis)
+};
 class UnknownCellClass {
 public:
     bool unknown_47c2e0(int house);     // 0x0047C2E0
     bool unknown_47c300(int house);     // 0x0047C300 (FootClass slot 26: the house's index)
     void unknown_47bb30();              // 0x0047BB30 (TechnoClass slot 93)
-    char unknown_000[0x122];
+    void unknown_476b20(int house, int value);  // 0x00476B20 (TechnoClass 0x006D95A0/0x006D95D0)
+    TechnoClass *Unknown_00471660(Point2D const &offset, int arg2, int arg3);   // 0x00471660 (an object in the cell; FootClass slot 309)
+    bool Unknown_00478760(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);   // 0x00478760 (FootClass slot 309)
+    int Unknown_0047A230();             // 0x0047A230 (a docking score; FootClass 0x004CB8F0)
+    void Unknown_0047C360(int house);   // 0x0047C360 (FootClass slot 285)
+    void Unknown_0047C370(int house);   // 0x0047C370 (FootClass slot 286)
+    UnknownTube47A130 *Unknown_0047A130();  // 0x0047A130 (the cell's tube: index +0x116 into 0x008661CC)
+    BuildingClass *Unknown_004717B0();  // 0x004717B0 (the building in the cell)
+
+    char unknown_000[0x24];
+    CellStruct unknown_24;              // +0x024 (the cell's coordinates)
+    char unknown_028[0xE4 - 0x28];
+    ObjectClass *unknown_e4;            // +0x0E4 (the first object in the cell; ObjectClass +0x30 links the rest)
+    char unknown_0e8[0xEC - 0xE8];
+    int unknown_ec;                     // +0x0EC (a land type)
+    char unknown_0f0[0x11B - 0xF0];
+    char unknown_11b;                   // +0x11B (the height level)
+    bool unknown_11c;                   // +0x11C (a ramp; FootClass slot 102)
+    char unknown_11d;
+    unsigned char unknown_11e;          // +0x11E
+    char unknown_11f[0x122 - 0x11F];
     char unknown_122;                   // +0x122 (a count of units around; FootClass slot 52 decrements it)
     char unknown_123[0x12C - 0x123];
     unsigned int unknown_12c;           // +0x12C flags (bit 4: TechnoClass slot 93 reveals to the player)
-    void unknown_476b20(int house, int value);  // 0x00476B20 (TechnoClass 0x006D95A0/0x006D95D0)
+    char unknown_130[0x140 - 0x130];
+    unsigned int Flags;                 // +0x140 (0x100: a bridge cell)
 };
 
 // The cell object at a coordinate (UnknownMap8324E0::Unknown_00548000).
@@ -285,6 +315,7 @@ public:
     virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // slot 6 0x006D6A80
     virtual void Init();                                        // slot 9 0x006C1C50
     bool unknown_6d7910(int ability);                           // 0x006D7910 (a veteran/elite ability of the type; Merge4c)
+    void unknown_6d3400(TechnoClass *source);                   // 0x006D3400 (FootClass slot 86: a Whiner team member calls for help; hypothesis)
     void unknown_6d83f0(int index);                             // 0x006D83F0 (a weapon index 0..14; UnitClass constructor for Gunner types)
     virtual void Detach(AbstractClass *target, bool all = true);    // slot 10 0x006D2D10
     virtual void Compute_CRC(WWCRCEngine &crc) const;           // slot 13 0x006D6AA0
@@ -358,8 +389,8 @@ public:
     virtual int unknown_slot175(ObjectClass *target);               // slot 175 (+0x2BC) 0x006C15D0
     virtual int unknown_slot176();                                  // slot 176 (+0x2C0) 0x006CFEA0
     virtual int unknown_slot177();                                  // slot 177 (+0x2C4) 0x00453B70 (kept copy elsewhere)
-    virtual CellStruct unknown_slot178();                           // slot 178 (+0x2C8) 0x00453B80 (kept copy elsewhere)
-    virtual void unknown_slot179(int arg1);                         // slot 179 (+0x2CC) 0x00453B90 (kept copy elsewhere)
+    virtual CellStruct unknown_slot178() { return unknown_geometry_k; }   // slot 178 (+0x2C8) kept copy 0x00453B80
+    virtual void unknown_slot179(CellStruct cell) {}            // slot 179 (+0x2CC) kept copy 0x00453B90
     virtual CellStruct unknown_slot180(int arg1);               // slot 180 (+0x2D0) 0x006D5800
     virtual CoordStruct unknown_slot181(int arg1);                // slot 181 (+0x2D4) 0x006C1A70
     virtual int unknown_slot182(AbstractClass *object, CellStruct *cell);    // slot 182 (+0x2D8) 0x006D3EB0
@@ -397,8 +428,8 @@ public:
     virtual void unknown_slot214(CoordStruct const &coord);     // slot 214 (+0x358) 0x006C5200
     virtual bool unknown_slot215(AbstractClass *target);                        // slot 215 (+0x35C) 0x006C51A0
     virtual void unknown_slot216(int arg1) = 0;                                  // slot 216 (+0x360) 0x004B8960
-    virtual int unknown_slot217(int arg1, int arg2);                // slot 217 (+0x364) 0x006C9240
-    virtual int unknown_slot218(int arg1, int arg2, int arg3);      // slot 218 (+0x368) 0x006C9260
+    virtual int unknown_slot217(AbstractClass *target, int weapon);                // slot 217 (+0x364) 0x006C9240
+    virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);      // slot 218 (+0x368) 0x006C9260
     virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, int arg3);      // slot 219 (+0x36C) 0x006C6530
     virtual void unknown_slot220(AbstractClass *target);                     // slot 220 (+0x370) 0x006C9AF0
     virtual int unknown_slot221(int arg1, int arg2);                // slot 221 (+0x374) 0x006CA890
@@ -570,8 +601,8 @@ public:
     AbstractClass *unknown_27c;             // +0x27C (swizzled)
     int unknown_280;                        // +0x280
     int unknown_284;                        // +0x284
-    int unknown_288;                        // +0x288
-    int unknown_28c;                        // +0x28C
+    float unknown_288;                      // +0x288 (a spin rate set when the unit dies; FootClass slot 224)
+    float unknown_28c;                      // +0x28C (a second rate; FootClass slot 224)
     int unknown_290;                        // +0x290 (-1)
     UnknownQuad unknown_294;                // +0x294
     int unknown_2a4;                        // +0x2A4
@@ -648,6 +679,7 @@ public:
 class BuildingClass : public TechnoClass {
 public:
     int unknown_4532f0();               // 0x004532F0
+    bool Unknown_00452EB0(TechnoClass *techno);     // 0x00452EB0 (whether techno may enter; InfantryClass slot 132)
     BuildingTypeClass *Type;            // +0x418 (AircraftClass slots 28/101)
     void unknown_44d070(int damaged);   // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
 };
