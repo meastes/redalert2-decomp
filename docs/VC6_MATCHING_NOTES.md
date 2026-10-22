@@ -129,6 +129,11 @@ starting points for the next class, not guarantees.
 - 64-bit values stored as two halves (`unsigned __int64` local) reproduce the
   original's split store order; a tail `jmp` into a `this`-taking callee needs
   the callee declared `__fastcall` rather than as a member.
+- A counter the original reloads around an increment (load, inc, store, and
+  sometimes a reload after a test) is `volatile`.
+- `return field = -1;` gives `or eax,-1` then the store.
+- Evaluate a lookup into a local before a multi-argument `__fastcall` call,
+  or it is evaluated after the stack arguments are pushed.
 - Small functions defined *later* in the unit are still expanded inline
   (XSurface Copy_From, RadSiteClass::AI → Update_Light, Matrix3D Translate).
   Splitting a body into later-defined helpers keeps both the inline
