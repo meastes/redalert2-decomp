@@ -7,5 +7,5 @@ void TechnoClass::unknown_slot119(int mission, int unknown2, int unknown3)
 {
     unknown_22c = unknown_228;
     MissionClass::unknown_slot119(mission, unknown2, unknown3);
-    unknown_slot220(unknown2);
+    unknown_slot220((AbstractClass *)unknown2);   // the mission target (MissionClass slot 119 still declares it int)
 }

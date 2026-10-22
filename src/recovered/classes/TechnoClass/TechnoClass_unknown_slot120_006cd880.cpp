@@ -6,7 +6,7 @@
 bool TechnoClass::unknown_slot120()
 {
     if (MissionClass::unknown_slot120()) {
-        unknown_slot220((int)unknown_22c);
+        unknown_slot220(unknown_22c);
         return true;
     }
     return false;

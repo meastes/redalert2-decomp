@@ -55,6 +55,7 @@ def aligned_unreferenced_entry(audit, bound, gaps):
         return False
     body = bytes.fromhex(bound['ranges'][0]['bytes_hex'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    decoder.detail = True
     data = switch_data_start(decoder, body, entry)
     if data is not None:
         body = body[:data]

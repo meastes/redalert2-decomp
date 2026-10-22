@@ -2,11 +2,8 @@
 // Whether slot 230 has a weapon.
 #include "shared/techno.hpp"
 
-int TechnoClass::unknown_slot163()
+bool TechnoClass::unknown_slot163()
 {
     WeaponStruct *weapon = unknown_slot230();
-    if (weapon && weapon->WeaponType) {
-        return true;
-    }
-    return false;
+    return weapon != 0 && weapon->WeaponType != 0;
 }
