@@ -91,6 +91,9 @@ plans; the owner accepts, builds and commits.
 - **Reports.** One consolidated report per round: plans with item counts and
   bytes, header changes, best-score misses, and decisions needed. Append notes
   to your folder's `NOTES` file so a successor can resume.
+- **Keep running.** Send round reports as messages and continue straight into
+  the next round; a final hand-back ends the run. End it only when you are
+  blocked on an owner decision with nothing else to do, or out of work.
 
 **Build and commit.** Run `./build.command` once before committing accepted
 source or build-logic changes; it must reproduce the complete packaged file.
