@@ -2,6 +2,7 @@
 // The base CRC, then the rules values in Westwood's order (list counts,
 // not their elements).
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ?Compute_CRC@AbstractTypeClass@@UBEXAAVWWCRCEngine@@@Z=00410960
 // @ref ??RWWCRCEngine@@QAEXN@Z=00493f70
 // @ref ??RWWCRCEngine@@QAEXJ@Z=00493f30

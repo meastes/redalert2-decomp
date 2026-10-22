@@ -5,7 +5,7 @@
 
 bool DSurface::Unlock()
 {
-    Restore_Check();
+    Restore_Lost_Surface();
     if (LockLevel > 0) {
         LockLevel--;
         if (LockLevel == 0) {

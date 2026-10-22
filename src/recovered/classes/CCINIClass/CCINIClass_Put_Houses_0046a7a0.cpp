@@ -13,7 +13,7 @@ bool CCINIClass::Put_Houses(char const *section, char const *entry, int houses)
                 if (buffer[0] != '\0') {
                     strcat(buffer, ",");
                 }
-                strcat(buffer, house->Name);
+                strcat(buffer, house->IniName);
             }
         }
         if (buffer[0] != '\0') {

@@ -2,6 +2,7 @@
 // Sell value (hypothesis): Soylent= when set, else the house cost scaled by
 // the rules refund factor (1.0 when full).
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Cost_Multiplier@HouseClass@@QAEMPBVTechnoTypeClass@@@Z=004f5960
 // @ref __ftol=0077f110

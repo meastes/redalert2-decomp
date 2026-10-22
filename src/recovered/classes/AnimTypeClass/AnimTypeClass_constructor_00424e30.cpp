@@ -91,7 +91,7 @@ AnimTypeClass::AnimTypeClass(char const *ini_name) :
     unknown_203 = true;
     unknown_205 = false;
     AnimTypes.Add(this);
-    unknown_objects_ac0cb0.Add((ObjectClass *)(AbstractClass *)this);
+    unknown_objects_ac0cb0.Add(this);
     if (ini_name != 0) {
         AnimTypeClass::unknown_slot40(-1);
     }

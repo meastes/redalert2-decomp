@@ -24,7 +24,6 @@ class ObjectClass;
 
 // Shared with object.hpp (same declaration): releases references to the
 // object being destroyed (name unknown).
-void __fastcall Unknown_006ECB90(ObjectClass *object, bool value);   // 0x006ECB90
 
 // Parses a hexadecimal ID as written by AbstractTypeClass's "%08X" names
 // (name hypothesis).

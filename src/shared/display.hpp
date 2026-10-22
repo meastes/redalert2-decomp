@@ -38,15 +38,22 @@ public:
     virtual void One_Time();                                                    // slot 5 0x00498B70
     virtual void Init_Clear();                                                  // slot 7 0x00498BE0
     virtual void Init_IO();                                                     // slot 8 0x00498C50
-    virtual void unknown_slot30();                                    // slot 30
-    virtual void unknown_slot31();                                    // slot 31
+    virtual void AI(int &input, Point2D const &xy);                             // slot 10 0x00499A20
+    // Mode switches toggled by the sidebar buttons 0x8066 / 0x8065 (-1 toggles;
+    // hypotheses: Sell_Mode_Control / Repair_Mode_Control, with +0x11AD/+0x11AC).
+    void Unknown_0049C7C0(int control);                                         // 0x0049C7C0
+    void Unknown_0049CA20(int control);                                         // 0x0049CA20
+    // The screen's load and save (0x0049E810, 0x0049E840).
+    virtual HRESULT unknown_slot30(IStream *stream);                  // slot 30
+    virtual HRESULT unknown_slot31(IStream *stream);                  // slot 31
     virtual void unknown_slot32();                                    // slot 32
     // Help text of a button id (RadarClass 0x00634AA0, PowerClass 0x0061D1C0 for id 999).
     virtual wchar_t const *unknown_slot33(int id);                   // slot 33
-    virtual void unknown_slot34();                                    // slot 34
+    virtual void unknown_slot34();                                    // slot 34 0x0049E7D0 places the controls
     virtual void unknown_slot35();                                    // slot 35
-    virtual void unknown_slot36();                                    // slot 36
-    virtual void unknown_slot37();                                    // slot 37
+    // Cell tests (0x00499BB0, 0x00499FC0; meaning not recovered).
+    virtual bool unknown_slot36(CellStruct const &cell, int arg2);    // slot 36
+    virtual bool unknown_slot37(CellStruct const &cell, int arg2, int arg3);  // slot 37
     virtual void unknown_slot38();                                    // slot 38
     virtual void unknown_slot39();                                    // slot 39
     virtual int unknown_slot40() = 0;                                 // slot 40 (pure; MouseClass 0x0040D150 returns its shape)
@@ -66,6 +73,7 @@ public:
     class TacticalClass : public GadgetClass {
     public:
         TacticalClass() : GadgetClass(0, 0, 0, 0, 0x7F, true) {}
+        virtual int Action(unsigned flags, unsigned &key);      // slot 31 0x0049AE70
     };
     static TacticalClass TacButton;
 

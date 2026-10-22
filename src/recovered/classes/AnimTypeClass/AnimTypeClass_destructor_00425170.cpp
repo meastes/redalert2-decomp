@@ -5,6 +5,6 @@
 
 AnimTypeClass::~AnimTypeClass()
 {
-    unknown_objects_ac0cb0.Delete((ObjectClass *)(AbstractClass *)this);
+    unknown_objects_ac0cb0.Delete(this);
     AnimTypes.Delete(this);
 }

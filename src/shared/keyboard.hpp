@@ -40,7 +40,7 @@ public:
     // The character of a queued key without ToAscii (name hypothesis).
     char To_Char(KeyNumType key);                       // 0x00532800
     // Whether the key is held now (mouse buttons follow SM_SWAPBUTTON).
-    int Down(KeyNumType key);                           // 0x00532890
+    bool Down(KeyNumType key);                          // 0x00532890 (callers test al: GadgetClass::Input)
     void Clear();                                       // 0x005329F0
     // Queues the keyboard and mouse-button window messages (mouse positions
     // in game coordinates) and passes them on to DefWindowProcA; 0 for the

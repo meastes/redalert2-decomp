@@ -21,6 +21,8 @@ extern bool unknown_flag_852fd7;
 // (0x00851CB0, 0x00A40D28); with both clear Lock fails.
 extern bool unknown_flag_851cb0;
 extern bool unknown_flag_a40d28;
+// Allows DirectDraw colour-fill blits in Fill_Rect (0x007D6294).
+extern bool unknown_flag_7d6294;
 
 class DSurface : public XSurface {
 public:
@@ -66,6 +68,13 @@ public:
     // Restores a lost DirectDraw surface and re-establishes an outstanding
     // lock; false when restoration is disabled or fails.
     bool Restore_Check();                                           // 0x004AAF00
+
+private:
+    // The body of Restore_Check, expanded inline by Lock, Unlock, Fill_Rect
+    // and Restore_Check itself (defined with Lock, 0x004AAC80).
+    bool Restore_Lost_Surface();
+
+public:
 
     // The DirectDraw surface (inline accessor; BinkClass::Open passes it to
     // BinkDDSurfaceType).

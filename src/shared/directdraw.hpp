@@ -24,6 +24,16 @@ struct RECT;
 #define DDSCAPS_VIDEOMEMORY 0x00004000
 #define DDLOCK_WAIT 0x00000001
 #define DDGBS_CANBLT 0x00000001
+#define DDBLT_COLORFILL 0x00000400
+#define DDBLT_WAIT 0x01000000
+
+// Blit effects (0x64 bytes; only the members used here are named).
+struct DDBLTFX {
+    DWORD dwSize;               // +0x00
+    DWORD unknown_04[19];       // +0x04
+    DWORD dwFillColor;          // +0x50
+    DWORD unknown_54[4];        // +0x54
+};
 
 struct DDCOLORKEY {
     DWORD dwColorSpaceLowValue;

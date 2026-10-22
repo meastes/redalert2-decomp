@@ -11,6 +11,7 @@
 #define RA2_SHARED_RADAR_HPP
 
 #include "shared/display.hpp"
+#include "shared/gadget.hpp"
 #include "shared/system_timer.hpp"
 #include "shared/string_table.hpp"
 
@@ -19,27 +20,116 @@
 class RTacticalClass : public GadgetClass {
 public:
     RTacticalClass() : GadgetClass(0, 0, 0, 0, 0x9F, true) {}
+    virtual int Action(unsigned flags, unsigned &key);  // slot 31 0x0062FE30
+    int unknown_24;                                     // +0x24
+    int unknown_28;                                     // +0x28 (Init_For_House: 0x00AC1070)
 };
 
-// Shape button (RTTI ShapeButtonClass, vtable 0x007A06A0): stand-in with
-// its default constructor 0x00675020 and destructor 0x006750F0.
-class ShapeButtonClass : public GadgetClass {
-public:
-    ShapeButtonClass();
-    virtual ~ShapeButtonClass();
-    char unknown_24[0x60 - 0x24];
-};
+// ShapeButtonClass: shared/gadget.hpp.
 
 // A 16-byte list header at RadarClass +0x14BC: the constructor body calls
 // 0x00405BF0 (clears it, +0x0C = 0x00830FAC), the destructor 0x00405C10.
 struct UnknownList14BC {
     void Unknown_00405BF0();
     void Unknown_00405C10();
+    void Unknown_00406070();                            // 0x00406070 (clears it)
     int unknown_00;
     int unknown_04;
     int unknown_08;
     void *unknown_0c;
 };
+
+// The key of the radar's tracking table (12 bytes, cleared by its
+// constructor; compared member-wise by the bucket vectors' ID 0x00634DD0).
+class TechnoClass;
+class HouseClass;
+struct RadarTrackingStruct {
+    RadarTrackingStruct() : unknown_00(0), unknown_04(0, 0) {}
+    TechnoClass *unknown_00;                            // +0x00 the object tracked
+    Point2D unknown_04;                                 // +0x04 its radar point
+};
+inline bool operator==(RadarTrackingStruct const &a, RadarTrackingStruct const &b)
+{
+    return a.unknown_00 == b.unknown_00 && a.unknown_04 == b.unknown_04;
+}
+class TechnoClass;
+// The bucket vectors compare keys only.
+inline bool operator==(HashObject<RadarTrackingStruct, TechnoClass *> const &a, HashObject<RadarTrackingStruct, TechnoClass *> const &b)
+{
+    return a.Key == b.Key;
+}
+// Hash of a radar point (0x00631C40) and of a tracking key, by its point
+// (0x00631C60): x + y * 251.
+unsigned __fastcall Unknown_00631C40(Point2D const &point);
+unsigned __fastcall Unknown_00631C60(RadarTrackingStruct const &key);
+
+// Positions of the two radar shape buttons (set by slot 53, used by Init_IO).
+class ConvertClass;
+extern ConvertClass *unknown_drawer_8323cc;   // 0x008323CC (shared/sidebar.hpp)
+extern int unknown_int_ab6470;      // 0x00AB6470 width of the 0xF2 shape
+extern int unknown_int_ab6474;      // 0x00AB6474 its height
+extern int unknown_int_ab6340;      // 0x00AB6340 width of the 0xF3 shape
+extern int unknown_int_ab6344;      // 0x00AB6344 its height
+// Names of the two button shapes (0x007EE064 "DIPLOBTN.SHP", 0x007EE068 "OPTBTN.SHP").
+extern char const *unknown_name_7ee064;
+extern char const *unknown_name_7ee068;
+// The screen width (0x007ADD80; shared/sidebar.hpp).
+extern int unknown_int_7add80;
+// The radar's colour and a value for the radar button (0x00AC1028, 0x00AC1070;
+// rules or scenario data; hypothesis).
+class RGBClass;
+extern RGBClass unknown_color_ac1028;
+extern int unknown_int_ac1070;
+// Loads a shape file, noting whether it was allocated (0x00495270; shared/power.hpp).
+void const *__fastcall Unknown_Load_Shape_00495270(char const *filename, bool &allocated);
+extern int unknown_int_ab6468;      // 0x00AB6468 button 0xF2 X
+extern int unknown_int_ab646c;      // 0x00AB646C button 0xF2 Y
+extern int unknown_int_ab6338;      // 0x00AB6338 button 0xF3 X
+extern int unknown_int_ab633c;      // 0x00AB633C button 0xF3 Y
+
+// Member-wise coordinate inequality (radar slot 51; coord.hpp has none).
+inline bool operator!=(CoordStruct const &a, CoordStruct const &b)
+{
+    return a.X != b.X || a.Y != b.Y || a.Z != b.Z;
+}
+
+// The session (0x00A3D29C) whose slots 1 and 2 the radar's diplomacy button
+// asks before choosing its mode (meaning not recovered).
+class UnknownSessionA3D29C {
+public:
+    virtual void unknown_slot0();
+    virtual bool unknown_slot1();
+    virtual bool unknown_slot2();
+};
+extern UnknownSessionA3D29C *unknown_session_a3d29c;     // 0x00A3D29C
+extern int unknown_game_mode_a3d298;                    // 0x00A3D298
+extern int unknown_int_a40d48;                          // 0x00A40D48 the mode the radar buttons select (1, 8, 9)
+extern int unknown_int_af8fe8;                          // 0x00AF8FE8
+extern int unknown_int_839638;                          // 0x00839638 sidebar x offset (shared/wwmouse.hpp)
+extern bool unknown_flag_a40b30;                        // 0x00A40B30 (shared/wwmouse.hpp)
+// Runs after the radar's update unless it is in mode 4 (0x00716950).
+void Unknown_00716950();
+
+// Values at RadarClass +0x1238 (a buffer and two values) and +0x1244 (four), cleared by their
+// constructors (meaning not recovered).
+struct UnknownRadar1238 {
+    UnknownRadar1238() : unknown_00(0), unknown_04(0), unknown_08(0) {}
+    UnknownRadar1238(NoInitClass const &noinit) {}
+    unsigned char *unknown_00;                          // a buffer (deleted by 0x00631E40)
+    int unknown_04;
+    int unknown_08;
+};
+struct UnknownRadar1244 {
+    UnknownRadar1244() : unknown_00(0), unknown_04(0), unknown_08(0), unknown_0c(0) {}
+    UnknownRadar1244(NoInitClass const &noinit) {}
+    int unknown_00;
+    int unknown_04;
+    int unknown_08;
+    int unknown_0c;
+};
+
+// Plays a sound (0x00713DB0; shared/techno.hpp's declaration).
+void __fastcall Unknown_00713DB0(int sound, float volume, int flags, int arg4);
 
 // Index of a voice (EVA) entry by name (0x00716640, __fastcall; One_Time
 // passes "EVA_IncomingTransmission").
@@ -50,7 +140,7 @@ public:
     RadarClass();                                       // 0x0062EDE0
     // Restore-in-place form: the display restored, the radar's lists rebuilt
     // empty (inlined into SidebarClass(NoInitClass const &) 0x0067B7B0).
-    RadarClass(NoInitClass const &noinit) : DisplayClass(noinit), unknown_14fc(0)
+    RadarClass(NoInitClass const &noinit) : DisplayClass(noinit), unknown_1238(noinit), unknown_1244(noinit), unknown_14fc(0)
     {
         unknown_14bc.Unknown_00405BF0();
     }
@@ -65,21 +155,45 @@ public:
     virtual wchar_t const *unknown_slot33(int id);      // slot 33 0x00634AA0
     virtual void unknown_slot34();                      // slot 34 0x006306D0
     virtual void unknown_slot28();                      // slot 28 0x00630300 (MapClass's slot)
-    virtual void unknown_slot29();                      // slot 29 0x00630840 (MapClass's slot)
-    virtual void unknown_slot30();                      // slot 30 0x00632BF0
-    virtual void unknown_slot31();                      // slot 31 0x00632E10
-    virtual void unknown_slot36();                      // slot 36 0x0062FC80
-    virtual void unknown_slot37();                      // slot 37 0x0062FCA0
+    virtual void unknown_slot29(int arg1);              // slot 29 0x00630840 (MapClass's slot) fits the radar to the map
+    virtual HRESULT unknown_slot30(IStream *stream);    // slot 30 0x00632BF0 load
+    virtual HRESULT unknown_slot31(IStream *stream);    // slot 31 0x00632E10 save
+    virtual bool unknown_slot36(CellStruct const &cell, int arg2);              // slot 36 0x0062FC80
+    virtual bool unknown_slot37(CellStruct const &cell, int arg2, int arg3);    // slot 37 0x0062FCA0
 
     virtual void unknown_slot50();                      // slot 50 0x0062F210 (frees shapes)
-    virtual void unknown_slot51();                      // slot 51 0x0062FBD0
-    virtual void unknown_slot52();                      // slot 52 0x00630320
-    virtual void unknown_slot53();                      // slot 53 0x0062F310 (loads shapes)
+    virtual CellStruct unknown_slot51(Point2D const &xy);   // slot 51 0x0062FBD0 the cell under a screen point
+    virtual void unknown_slot52(Point2D const &point);  // slot 52 0x00630320 moves the tactical view
+    virtual void unknown_slot53();                      // slot 53 0x0062F310 Init_For_House (loads shapes)
 
     // Adds (true) or removes the two radar shape buttons (0x0062F2D0).
     void Unknown_0062F2D0(bool add);
     // Sets +0x14A8 to 4 and +0x14F8 to 25 (0x0062F150; no direct callers).
     void Unknown_0062F150();
+    // Empties the radar's tracking table at +0x1254 (0x00631E40).
+    void Unknown_00631E40();
+    bool Unknown_00630340(CellStruct const &cell);      // 0x00630340
+    // The radar pixels of a cell (0x00631400) and the same scaled by the
+    // zoom at +0x1484 (0x00631470).
+    Rect Unknown_00631400(CellStruct const &cell);
+    Rect Unknown_00631470(CellStruct const &cell);
+    CellStruct Unknown_00631500(Point2D const &point);  // 0x00631500 the cell under a radar pixel
+    void Unknown_00631570(CellStruct const &cell);      // 0x00631570 adds a cell to redraw (+0x1220) once
+    void Unknown_00631AF0(TechnoClass *techno, Point2D point);   // 0x00631AF0 stops tracking an object
+    void Unknown_00632620(Point2D const &point);        // 0x00632620
+    // The radar pixel of a lepton position (256 per cell), optionally kept
+    // inside the radar rectangle (0x00631BA0).
+    Point2D Unknown_00631BA0(Point2D const &position, bool clip);
+    void Unknown_00632000(Point2D const &point);        // 0x00632000 draws one radar point
+    void Unknown_006324A0();                            // 0x006324A0
+    void Unknown_00634030();                            // 0x00634030 redraws the whole radar
+    void Unknown_00631C80();
+    void Unknown_006331E0(bool flag);                   // 0x006331E0 asks for a radar redraw (+0x14D6 complete)
+    void Unknown_00632F30(bool on, bool sound);         // 0x00632F30 activates (3) or deactivates (2) the radar
+    void Unknown_00634670(int arg1, int index, HouseClass *house);  // 0x00634670
+    void Unknown_00634970(int arg1);                    // 0x00634970 runs 0x00634670 for each house                            // 0x00631C80 builds a new tracking table
+    void Unknown_00633000(int mode, int arg2);          // 0x00633000 switches the radar mode (+0x14AC)
+    void Unknown_00633C40();                            // 0x00633C40 the mode-4 update
 
     // Statics of Radar.CPP (guarded atexit destructors: static members).
     static RTacticalClass RadarButton;                  // 0x00AB6478
@@ -90,6 +204,10 @@ public:
     static void const *unknown_shape_ab6318;            // 0x00AB6318
     static bool unknown_shape_ab6318_allocated;         // 0x00AB6368
     static Rect unknown_rect_ab6320;                    // 0x00AB6320 copied into three rectangles
+    // Statics with empty constructors (their do-nothing initializers are
+    // 0x0062ED40 and 0x0062ED90): slot 51's cached cell and coordinate.
+    static CellStruct unknown_cell_ab6330;              // 0x00AB6330
+    static CoordStruct unknown_coord_ab6370;            // 0x00AB6370
 
     int unknown_11e0;                                   // +0x11E0 (One_Time: 0)
     int unknown_11e4;                                   // +0x11E4 (One_Time: 16)
@@ -102,15 +220,16 @@ public:
     int unknown_1200;                                   // +0x1200 (One_Time: 108; radar button height)
     int unknown_1204;                                   // +0x1204
     Rect unknown_1208;                                  // +0x1208
-    int unknown_1218;                                   // +0x1218
-    int unknown_121c;                                   // +0x121C
+    Surface *unknown_1218;                              // +0x1218 (deleted by 0x00631E40; a surface: hypothesis)
+    Surface *unknown_121c;                              // +0x121C
     DynamicVectorClass<CellStruct> unknown_1220;        // +0x1220
-    int unknown_1238[7];                                // +0x1238
-    void *unknown_1254;                                 // +0x1254 hash table (RadarTrackingStruct -> TechnoClass *)
+    UnknownRadar1238 unknown_1238;                      // +0x1238 (three values)
+    UnknownRadar1244 unknown_1244;                      // +0x1244 (four values)
+    HashTableClass<RadarTrackingStruct, TechnoClass *> *unknown_1254;  // +0x1254 tracking table
     DynamicVectorClass<Point2D> unknown_1258;           // +0x1258 (growth step 500)
-    int unknown_1270;                                   // +0x1270
+    unsigned char *unknown_1270;                        // +0x1270 a buffer (deleted by 0x00631E40)
     DynamicVectorClass<Point2D> unknown_1274[22];       // +0x1274
-    int unknown_1484;                                   // +0x1484
+    float unknown_1484;                                 // +0x1484 zoom (pixels per cell)
     int unknown_1488;                                   // +0x1488 1
     int unknown_148c;                                   // +0x148C
     int unknown_1490;                                   // +0x1490

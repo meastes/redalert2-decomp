@@ -11,7 +11,7 @@ SuperClass::~SuperClass()
     unknown_69ca70();
     unknown_supers_a35db8.Delete(this);
     Supers.Delete(this);
-    unknown_abstracts_ac0cb0.Delete(this);
+    unknown_objects_ac0cb0.Delete(this);
     unknown_abstracts_ac0d08.Delete(this);
 }
 #pragma auto_inline(on)

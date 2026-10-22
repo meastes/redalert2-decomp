@@ -43,7 +43,7 @@ public:
     virtual wchar_t const *unknown_slot33(int id);              // slot 33 0x006A20B0
     virtual void unknown_slot50();                              // slot 50 0x006A0B30 (frees shapes)
     virtual void unknown_slot53();                              // slot 53 0x006A0B70 (loads shapes)
-    virtual void unknown_slot54(int unknown);                   // slot 54 0x006A0DA0
+    virtual bool unknown_slot54(int unknown);                   // slot 54 0x006A0DA0
 
     // Frees button shape index when it was loaded (0x006A0540, __fastcall).
     static void __fastcall Unknown_006A0540(int index);

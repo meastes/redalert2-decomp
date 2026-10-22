@@ -29,10 +29,12 @@
 #define RA2_SHARED_OBJECT_HPP
 
 #include "shared/abstract_type.hpp"
-#include "shared/house.hpp"
+class HouseClass;
+extern HouseClass *unknown_player_a35db4;                 // 0x00A35DB4 the player's house (shared/house.hpp)
 
 class ObjectClass;
 class ObjectTypeClass;
+class WarheadTypeClass;
 class TechnoTypeClass;
 
 // A 0x14-byte member pair of ObjectClass (sound-like controller;
@@ -52,15 +54,8 @@ public:
     int unknown_10;
 };
 
-// The object at +0x34 (hypothesis: TagClass); only its use count is known.
-class TagClass : public AbstractClass {
-public:
-    int unknown_24;
-    int unknown_28;
-    int unknown_2c;                     // +0x2C attached objects
-
-    void Unknown_006B3DF0(int event, ObjectClass *object, CellStruct cell, int arg4, int arg5);  // 0x006B3DF0 (spring an event; hypothesis)
-};
+// The object at +0x34: TagClass (shared/tag.hpp).
+#include "shared/tag.hpp"
 
 // Three words cleared together when an object is constructed.
 struct UnknownTriple {
@@ -90,25 +85,53 @@ public:
 // The rules object (pointer at 0x00839848); fields used by Object.cpp,
 // TechnoType.cpp and Techno.cpp.
 struct UnknownRules839848 {
-    char unknown_000[0x378];
-    int unknown_378;
-    char unknown_37c[0x6DC - 0x37C];
-    int unknown_6dc;                    // default flight level (TechnoType slot 47)
-    char unknown_6e0[0xBE8 - 0x6E0];
-    int unknown_be8;                    // +0xBE8 (TechnoClass slot 168)
-    char unknown_bec[0x1320 - 0xBEC];
-    int unknown_1320;                   // +0x1320 (WeaponTypeClass speed default; hypothesis)
+    char unknown_000[0x368 - 0x0];
+    int                unknown_368;   // +0x368 jumpjet turn rate (Loco; hypothesis)
+    char unknown_36c[0x378 - 0x36C];
+    int                unknown_378;   // +0x378
+    char unknown_37c[0x6B0 - 0x37C];
+    int                unknown_6b0;   // +0x6B0 search light: far range (BuildingLightClass 0x00434610; hypothesis)
+    int                unknown_6b4;   // +0x6B4 search light: near range
+    char unknown_6b8[0x6D0 - 0x6B8];
+    int                unknown_6d0;   // +0x6D0 search light: base value (0x00434530)
+    char unknown_6d4[0x6DC - 0x6D4];
+    int                unknown_6dc;   // +0x6DC default flight level (TechnoType slot 47)
+    char unknown_6e0[0xA0C - 0x6E0];
+    TechnoTypeClass ** unknown_a0c;   // +0xA0C a list's storage (harvester types; BuildingType)
+    char unknown_a10[0xBE8 - 0xA10];
+    int                unknown_be8;   // +0xBE8 TechnoClass slot 168
+    int                unknown_bec;   // +0xBEC (Building)
+    char unknown_bf0[0xC48 - 0xBF0];
+    int                unknown_c48;   // +0xC48 BuildingClass slot 184
+    char unknown_c4c[0xC74 - 0xC4C];
+    WarheadTypeClass * unknown_c74;   // +0xC74 the warhead that kills a defeated house's units (House.cpp; hypothesis)
+    char unknown_c78[0xCB4 - 0xC78];
+    ObjectTypeClass *  unknown_cb4;   // +0xCB4 the veinhole monster's type (VeinholeMonsterClass slot 33)
+    char unknown_cb8[0xE1C - 0xCB8];
+    int                unknown_e1c;   // +0xE1C default terrain strength (TerrainTypeClass::Read_INI)
+    char unknown_e20[0x111D - 0xE20];
+    bool               unknown_111d;   // +0x111D computers ally against the humans (House.cpp; hypothesis)
+    char unknown_111e[0x1160 - 0x111E];
+    int                unknown_1160;   // +0x1160 BuildingClass slot 172
+    int                unknown_1164;   // +0x1164 BuildingClass slot 172, owner index 1
+    char unknown_1168[0x1320 - 0x1168];
+    int                unknown_1320;   // +0x1320 WeaponTypeClass speed default; hypothesis
     char unknown_1324[0x1334 - 0x1324];
-    int unknown_1334;                   // repair step (TechnoType slots 44, 45; hypothesis)
-    double unknown_1338;                // repair cost factor (slot 44; hypothesis)
-    char unknown_1340[0x1360 - 0x1340];
-    double unknown_1360;
-    double unknown_1368;                // health-ratio thresholds (hypothesis:
-    double unknown_1370;                // the condition yellow/red values)
+    int                unknown_1334;   // +0x1334 repair step (TechnoType slots 44, 45; hypothesis)
+    double             unknown_1338;   // +0x1338 repair cost factor (slot 44; hypothesis)
+    int                unknown_1340;   // +0x1340 InfantryType repair step (slot 45)
+    char unknown_1344[0x1360 - 0x1344];
+    double             unknown_1360;   // +0x1360
+    double             unknown_1368;   // +0x1368 health-ratio thresholds (hypothesis: the condition yellow/red values)
+    double             unknown_1370;   // +0x1370
     char unknown_1378[0x13A0 - 0x1378];
-    double unknown_13a0;                // refund factor (TechnoType slot 46; hypothesis)
+    double             unknown_13a0;   // +0x13A0 refund factor (TechnoType slot 46; hypothesis)
     char unknown_13a8[0x13B0 - 0x13A8];
-    double unknown_13b0;                // cost factor (TechnoType slot 34)
+    double             unknown_13b0;   // +0x13B0 cost factor (TechnoType slot 34)
+    char unknown_13b8[0x1410 - 0x13B8];
+    int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
+    char unknown_1414[0x142C - 0x1414];
+    bool               unknown_142c;   // +0x142C BuildingType slots 33/43: no harvester discount
 };
 extern UnknownRules839848 *unknown_rules_839848;
 
@@ -309,10 +332,10 @@ extern DynamicVectorClass<ObjectClass *> unknown_objects_a40368;   // 0x00A40368
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0d60;   // 0x00AC0D60
 extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0cb0; // 0x00AC0CB0 (objects and types; defined as AbstractClass * at 0x006EC3A0's unit)
 extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0bf8;   // 0x00AC0BF8 (TechnoClass +0x108 holders, bullets)
+extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0d08;   // 0x00AC0D08 (technos, supers)
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0c58;   // 0x00AC0C58
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0cd8;   // 0x00AC0CD8
 extern DynamicVectorClass<ObjectClass *> unknown_objects_a40c60;   // 0x00A40C60 (objects with unknown_77 set)
 
-void __fastcall Unknown_006ECB90(ObjectClass *object, bool value);  // 0x006ECB90
 
 #endif

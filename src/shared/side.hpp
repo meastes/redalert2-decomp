@@ -18,7 +18,6 @@
 // Called by the destructor with the dying object (0x006ECB90). The same
 // function is declared for ObjectClass in shared/object.hpp; its parameter is
 // presumably AbstractClass (it is passed a SideClass here).
-void __fastcall Unknown_006ECB90(AbstractClass *object, bool value);
 
 // Class ID returned by SideClass::GetClassID (0x007A1E50).
 extern "C" GUID const CLSID_SideClass;

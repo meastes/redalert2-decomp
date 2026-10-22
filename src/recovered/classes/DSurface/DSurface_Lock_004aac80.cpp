@@ -7,11 +7,10 @@
 // @ref ?unknown_flag_851cb0@@3_NA=00851cb0
 // @ref ?unknown_flag_a40d28@@3_NA=00a40d28
 
-// Restores a lost DirectDraw surface and re-establishes an outstanding lock
-// (0x004AAF00). Defined inline here because Lock and Unlock expand it; its
-// out-of-line copy is exact on its own (nearmiss/) but cannot be emitted from
-// the same unit yet (see NOTES.md).
-inline bool DSurface::Restore_Check()
+// Restores a lost DirectDraw surface and re-establishes an outstanding lock:
+// the body of Restore_Check (0x004AAF00), which Lock, Unlock and Fill_Rect
+// expand inline while Restore_Check itself is an ordinary function.
+inline bool DSurface::Restore_Lost_Surface()
 {
     if (unknown_flag_851cb0 || unknown_flag_a40d28) {
         if (VideoSurfacePtr != 0 && VideoSurfacePtr->IsLost() == DDERR_SURFACELOST) {
@@ -34,7 +33,7 @@ inline bool DSurface::Restore_Check()
 
 void *DSurface::Lock(Point2D point)
 {
-    if (!Restore_Check()) {
+    if (!Restore_Lost_Surface()) {
         return 0;
     }
     if (point.X < 0 || point.Y < 0) {

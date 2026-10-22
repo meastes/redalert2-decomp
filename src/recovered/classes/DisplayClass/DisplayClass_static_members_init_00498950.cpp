@@ -15,7 +15,7 @@
 
 LayerClass DisplayClass::Layer[5];
 DisplayClass::TacticalClass DisplayClass::TacButton;
-// @ref _$E47=004989a0
-// @ref _$E53=00498a30
-// @ref _$S48=008525f2
-// @ref _$S54=008525f1
+// @ref _$E51=004989a0
+// @ref _$E57=00498a30
+// @ref _$S52=008525f2
+// @ref _$S58=008525f1

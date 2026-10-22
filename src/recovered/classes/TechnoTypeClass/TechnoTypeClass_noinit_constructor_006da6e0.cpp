@@ -3,6 +3,7 @@
 // particle-system lists, cameo names and recoil timing are rebuilt with
 // their default constructors); the type rejoins TechnoTypes once.
 #include "shared/techno_type.hpp"
+#include "shared/house.hpp"
 // @ref ??0ObjectTypeClass@@QAE@ABVNoInitClass@@@Z=005d5a80
 // @ref ??0?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@QAE@ABVNoInitClass@@@Z=006df890
 // @ref ??_7?$TypeList@PAVVoxelAnimTypeClass@@@@6B@=007a90f8

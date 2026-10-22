@@ -12,7 +12,7 @@ import struct
 import time
 
 from build import check_toolchain, wine_command, win, write_json
-from verify_manifest import local_label_target
+from verify_manifest import local_label_target, switch_data_start
 from canonical import sha, validate_headers, validate_includes
 from coff import Coff
 from verify_manifest import Audit, require, TARGET_SHA256
@@ -37,7 +37,8 @@ def aligned_unreferenced_entry(audit, bound, gaps):
     Accepted only from original bytes: the entry is 16-byte aligned and is
     preceded by alignment padding (0x90/0xCC) or directly by the end of the
     previous function (ret, ret N or jmp); the body decodes completely and its
-    last instruction is ret or jmp.
+    last instruction is ret or jmp. A body ending in switch tables that its own
+    code indexes is decoded only up to those tables.
     """
     import capstone
     entry = int(bound['entry'], 16)
@@ -54,6 +55,9 @@ def aligned_unreferenced_entry(audit, bound, gaps):
         return False
     body = bytes.fromhex(bound['ranges'][0]['bytes_hex'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    data = switch_data_start(decoder, body, entry)
+    if data is not None:
+        body = body[:data]
     instructions = list(decoder.disasm(body, entry))
     return (sum(i.size for i in instructions) == len(body) and bool(instructions) and
             instructions[-1].mnemonic in ('ret', 'jmp'))
@@ -75,7 +79,7 @@ def check_population(audit, population):
         require(bound == row['original_inventory_row'] and bound['contiguous'] and
                 len(bound['ranges']) == 1 and (bound['entry_references'] or
                                                aligned_unreferenced_entry(audit, bound, gaps)),
-                'Unsupported independent bound')
+                'Unsupported independent bound at 0x%08X' % va)
         span = bound['ranges'][0]
         require(int(span['start'], 16) == va and
                 int(span['end_inclusive'], 16) + 1 - va == row['body_bytes'], 'Original body extent differs')

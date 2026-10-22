@@ -54,21 +54,29 @@ public:
 extern SwizzleManagerClass SwizzleManager;     // 0x00ABD868
 
 // The source of new object IDs (hypothesis; the pointer at 0x00A3D290).
-// Hypothesis: the scenario (ScenarioClass); AnimType.cpp reads the current
-// theater at +0x838. Its random generator at +0x218 is not declared here:
-// including shared/random.hpp here renumbers every unit's static
-// initializers (Random3Class's static members Mix1/Mix2 take compiler
-// counter values).
+// Hypothesis: the scenario (ScenarioClass): its random generator is at +0x218
+// (shared/random.hpp's Random2Class; declared by accessor because including
+// random.hpp here renumbers every unit's static initializers: Random3Class's
+// static members take compiler counter values), the difficulty at +0x60C
+// (Trigger.cpp), the theater at +0x838 (AnimType.cpp).
+class Random2Class;
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
+    Random2Class &Random() { return *(Random2Class *)&unknown_000[0x218]; }   // +0x218
 
-    char unknown_000[0x838];
+    char unknown_000[0x60C];
+    int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
+    char unknown_610[0x838 - 0x610];
     int Theater;                                // +0x838 (theater index; hypothesis)
     char unknown_83c[0x2239 - 0x83C];
     bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region 5 pixels down)
 };
 extern UnknownIDSource *unknown_id_source_a3d290;    // 0x00A3D290
+
+// Flags an object or type in its owner's lists (0x006ECB90; hypothesis).
+class AbstractClass;
+void __fastcall Unknown_006ECB90(AbstractClass *object, bool value);
 
 // The game's run-time type interface (IID {170DAC82-12E4-11D2-8175-006008055BB5}).
 struct __declspec(novtable) IRTTITypeInfo : public IUnknown {

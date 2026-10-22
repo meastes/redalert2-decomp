@@ -28,10 +28,15 @@ extern "C" GUID const CLSID_WeaponTypeClass;    // 0x007A1DA0
 double __cdecl Unknown_0047FCD0();
 int __fastcall Unknown_0047FB70(int range, double speed);
 
+// Armor kinds none, flak, plate, light, medium, heavy, wood, steel,
+// concrete, special_1, special_2 (names 0x0079DE28).
+enum ArmorType {
+    ARMOR_NONE
+};
 // The armor type names (0x0079DE28: "none", "flak", ... "special_2").
 extern char const *ArmorNames[11];
 // The armor type named, or 0 (none) when unknown (name is a hypothesis).
-int __fastcall Armor_From_Name(char const *name);                       // 0x00733A20
+ArmorType __fastcall Armor_From_Name(char const *name);                 // 0x00733A20
 
 class WeaponTypeClass : public AbstractTypeClass {
 public:

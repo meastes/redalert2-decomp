@@ -1,5 +1,5 @@
 // SuperClass::SuperClass(SuperWeaponTypeClass *type, HouseClass *house) (0x0069C730)
-// @ref ?unknown_abstracts_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0cb0
+// @ref ?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0cb0
 // @ref ?unknown_abstracts_ac0d08@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0d08
 
 SuperClass::SuperClass(SuperWeaponTypeClass *type, HouseClass *house) :
@@ -18,6 +18,6 @@ SuperClass::SuperClass(SuperWeaponTypeClass *type, HouseClass *house) :
 {
     Create_ID();
     Supers.Add(this);
-    unknown_abstracts_ac0cb0.Add(this);
+    unknown_objects_ac0cb0.Add(this);
     unknown_abstracts_ac0d08.Add(this);
 }

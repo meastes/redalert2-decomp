@@ -38,13 +38,13 @@ class TagTypeClass;
 class ScriptTypeClass;
 class TaskForceClass;
 class TeamClass;
+extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0cb0;   // 0x00AC0CB0 (shared/object.hpp)
+
 class TeamTypeClass;
 
 extern DynamicVectorClass<TeamTypeClass *> TeamTypes;      // 0x00A40C48
 
 // Shared with object.hpp (same declarations).
-void __fastcall Unknown_006ECB90(ObjectClass *object, bool value);   // 0x006ECB90
-extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0cb0;     // 0x00AC0CB0
 
 extern "C" GUID const CLSID_TeamTypeClass;        // 0x007A1CF0
 
@@ -57,9 +57,9 @@ public:
     TeamTypeClass(NoInitClass const &noinit) : AbstractTypeClass(noinit) {}   // (inlined into Load)
     virtual ~TeamTypeClass()                                        // (inlined into 0x006C0280)
     {
-        Unknown_006ECB90((ObjectClass *)(AbstractClass *)this, true);
+        Unknown_006ECB90(this, true);
         TeamTypes.Delete(this);
-        unknown_objects_ac0cb0.Delete((ObjectClass *)(AbstractClass *)this);
+        unknown_objects_ac0cb0.Delete(this);
     }
 
     void Destroy_All_Of() const;                                    // 0x006BED10

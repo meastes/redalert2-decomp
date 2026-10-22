@@ -1,4 +1,4 @@
-// RGBClass, PaletteClass, ConvertClass and the shape drawer: the colour and
+// PaletteClass, ConvertClass and the shape drawer: the colour and
 // shape-drawing interfaces the main-screen code calls.
 //
 // Evidence (MSFont::Load 0x005B3FD0): a 256-entry palette of 3-byte colours
@@ -14,39 +14,16 @@
 
 #include "shared/rect.hpp"
 #include "shared/shape_file.hpp"
+#include "shared/rgb_class.hpp"
+#include "shared/convert.hpp"
 
 class Surface;
 
-class RGBClass {
-public:
-    RGBClass() {}
-    RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
+// RGBClass: shared/rgb_class.hpp.
 
-    unsigned char Red;      // +0x00
-    unsigned char Green;    // +0x01
-    unsigned char Blue;     // +0x02
-};
+// PaletteClass: shared/convert.hpp.
 
-class PaletteClass {
-public:
-    RGBClass &operator[](int index) { return Palette[index % 256]; }
-    RGBClass const &operator[](int index) const { return Palette[index % 256]; }
-
-    // Makes this the current palette (0x00496120; a copy into 0x00851CC8
-    // when it is not that palette already; name is a hypothesis).
-    void Set();
-
-    RGBClass Palette[256];  // +0x000
-};
-
-class ConvertClass {
-public:
-    ConvertClass(PaletteClass const &artpalette, PaletteClass const &screenpalette, Surface *surface,
-                 int unknown_shadow_count, bool unknown5);           // 0x00483650
-    virtual ~ConvertClass();                                         // slot 0
-
-    char unknown_04[0x184]; // +0x004 (0x188 bytes in all, from operator new)
-};
+// ConvertClass: shared/convert.hpp.
 
 // The last argument is an 8-byte value pushed from two zeroed registers by
 // every caller seen (MSFont 0x005B43D0/0x005B44F0, MSShapeAnim 0x005ACBB0):

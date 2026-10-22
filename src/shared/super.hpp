@@ -46,12 +46,8 @@ struct SuperStateStruct {
     int unknown_8;      // +0x08
 };
 
-// Object lists the super joins (element type hypotheses; shared/object.hpp
-// declares 0x00AC0CB0 as unknown_objects_ac0cb0 with ObjectClass elements,
-// shared/techno.hpp declares 0x00AC0D08 like here).
-extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0cb0;    // 0x00AC0CB0
-extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0d08;    // 0x00AC0D08
-extern DynamicVectorClass<AbstractClass *> unknown_abstracts_ac0bf8;    // 0x00AC0BF8
+// The super joins object.hpp's lists unknown_objects_ac0cb0 (0x00AC0CB0),
+// unknown_abstracts_ac0d08 and unknown_abstracts_ac0bf8.
 extern CellStruct const unknown_cell_abd768;                            // 0x00ABD768
 
 extern "C" GUID const CLSID_SuperClass;                         // 0x007A1AF0
@@ -68,6 +64,8 @@ public:
     void unknown_69ca70();                                      // 0x0069CA70
     // Drops the animation and restarts the recharge timer.
     void unknown_69ebb0();                                      // 0x0069EBB0
+    // Whether the sidebar should flash its tab for it (ready; hypothesis).
+    bool Unknown_0069D820();                                    // 0x0069D820
 
     virtual int __stdcall What_Am_I();                          // 0x0069ECA0
     virtual HRESULT __stdcall GetClassID(GUID *classid);        // 0x0069E9B0
