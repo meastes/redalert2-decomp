@@ -38,13 +38,17 @@ inline AnimTypeClass *Get_Anim_Type(CCINIClass &ini, char const *section, char c
     return defvalue;
 }
 
-// An aircraft (only its constructor is used here; 0x5C0 bytes).
+// An aircraft (only its constructor is used here; 0x5C0 bytes). The full
+// class is shared/aircraft.hpp, which includes this header and skips the
+// stand-in.
+#ifndef RA2_SHARED_AIRCRAFT_HPP
 class AircraftClass {
 public:
     AircraftClass(AircraftTypeClass *type, HouseClass *house);         // 0x00413A40
 
     char unknown_000[0x5C0];
 };
+#endif
 
 // The art INI (0x008397F0).
 extern CCINIClass unknown_art_ini_8397f0;

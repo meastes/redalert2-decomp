@@ -4,20 +4,8 @@
 // member (VC6 guards their destruction); its owner class is a hypothesis.
 #include "shared/shape_file.hpp"
 #include "shared/unknown_geometry.hpp"
-#ifndef VECTOR_IMPLEMENT_ALL
-#define VECTOR_IMPLEMENT_ALL
-#endif
-#include "shared/vector_class.hpp"
 
-// Only the members this unit defines; the layout is not recovered here.
-class HouseClass {
-public:
-    struct BuildChoiceClass;
-};
-struct HouseClass::BuildChoiceClass {
-public:
-    static DynamicVectorClass<BuildChoiceClass *> Array;   // 0x00A40F20
-};
+#include "shared/house.hpp"
 
 DynamicVectorClass<HouseClass::BuildChoiceClass *> HouseClass::BuildChoiceClass::Array;
 // @ref ??3@YAXPAX@Z=00781d3b

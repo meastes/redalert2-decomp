@@ -53,6 +53,15 @@ public:
 };
 extern SwizzleManagerClass SwizzleManager;     // 0x00ABD868
 
+// Requests the fix-up of a loaded pointer (an inline wrapper; each use is an
+// inline expansion in the caller, which counts against /Ob2's per-function
+// inline limit).
+template<class T>
+inline HRESULT Swizzle_Pointer(T *&pointer)
+{
+    return SwizzleManager.Swizzle((void **)&pointer);
+}
+
 // The source of new object IDs (hypothesis; the pointer at 0x00A3D290).
 // Hypothesis: the scenario (ScenarioClass): its random generator is at +0x218
 // (shared/random.hpp's Random2Class; declared by accessor because including
@@ -63,9 +72,10 @@ class Random2Class;
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
-    Random2Class &Random() { return *(Random2Class *)&unknown_000[0x218]; }   // +0x218
+    Random2Class &Random() { return *(Random2Class *)((char *)this + 0x218); }   // +0x218
 
-    char unknown_000[0x60C];
+    int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
+    char unknown_004[0x60C - 0x4];
     int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
     char unknown_610[0x838 - 0x610];
     int Theater;                                // +0x838 (theater index; hypothesis)

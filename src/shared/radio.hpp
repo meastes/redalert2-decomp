@@ -21,6 +21,10 @@ class RadioClass : public MissionClass {
 public:
     RadioClass();                                               // 0x00636830
     RadioClass(NoInitClass const &noinit);                      // 0x006368C0
+
+    bool In_Radio_Contact() const;                              // 0x00636F10 (hypothesis)
+    TechnoClass *Contact_With_Whom(int index) const;            // 0x00636E20 (hypothesis)
+    bool Unknown_00636ED0(TechnoClass *techno) const;           // 0x00636ED0 (in contact with techno; hypothesis)
     virtual ~RadioClass() {}
 
     virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x00636C60
@@ -35,6 +39,7 @@ public:
     virtual int unknown_slot151(int message, int *param, TechnoClass *techno);  // slot 151 0x00636A50 transmit
     virtual void unknown_slot152(int message);                  // slot 152 0x00636DC0 to every contact
 
+    void Set_Radio_Count(int count);                            // 0x00636F40 (grows RadioLinks, clearing new entries; name hypothesis)
     TechnoClass *Contact(int index) const;                      // 0x00636E10
     TechnoClass *Contact2(int index) const;                     // 0x00636E20 (identical copy)
 

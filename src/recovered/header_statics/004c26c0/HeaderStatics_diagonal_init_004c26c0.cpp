@@ -6,8 +6,10 @@
 #define VECTOR_IMPLEMENT_ALL
 #endif
 #include "shared/vector_class.hpp"
-
-class FootClass;
+// The list is declared (extern) before it is defined: VC6 emits the
+// initializer pair a second time for an extern redeclaration that follows
+// the definition.
+#include "shared/foot.hpp"
 
 // The unit's list of FootClass objects (0x00865F38; name is a hypothesis).
 DynamicVectorClass<FootClass *> unknown_FootClass_list_00865f38;

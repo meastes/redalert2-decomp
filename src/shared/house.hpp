@@ -278,6 +278,9 @@ public:
     double Power_Fraction() const;                         // 0x004E8330 (1 when power covers the drain)
     // Index in Houses of the house with this name, or -1 (0x004F5B40).
     static int __fastcall Find_Index(char const *name);
+    int unknown_4e3660(TechnoTypeClass const *type, int arg2, int arg3);// 0x004E3660 (-1: none left; hypothesis; AircraftClass destructor)
+    void unknown_4ea800(TechnoClass *techno);              // 0x004EA800 (AircraftClass/InfantryClass destructors)
+    void unknown_4ea970(TechnoClass *techno);              // 0x004EA970 (AircraftClass::Init)
     static HouseClass *__fastcall As_Pointer(int type);    // 0x004ED760 (the house of a house type index)
     float Harvested(float amount, int type);                // 0x004E5100 (credits for harvested tiberium)
     void Place_Tiberium(int count, int type);              // 0x004E51F0
