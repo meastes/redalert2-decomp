@@ -51,7 +51,7 @@ for plan in "$@"; do
   print "=== $plan" >> $BASE/results.txt
   (cd $WT && $PY -B tools/original_target/accept_sources.py --config $WT/private/${CONFIG:t} \
       --output $WT/build/accept-$n $REPO/$plan 2>&1 |
-   grep -E '"accepted"|"missed"|"error"|refus|plan replaces|rror' | head -6) >> $BASE/results.txt || true
+   grep -E '"candidates"|"accepted"|"missed"|"error"|refus|plan replaces|rror' | head -6) >> $BASE/results.txt || true
 done
 print DONE >> $BASE/results.txt
 cat $BASE/results.txt
