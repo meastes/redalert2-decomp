@@ -30,6 +30,18 @@ sessions in one prefix (`parallel_sessions` in the config, default 4); a full
 fresh build takes about 3.7 minutes. Plain Wine 11.18 is the host (see build
 doc); `diff_candidate.py` takes about 2s per run.
 
+## Current (2026-10-23)
+
+Landed: the screen layer (Display, Radar, Mouse, Tab, Power, Sidebar, Scroll;
+TechnoType2 s1/s2b), EventClass constructors, TAction 0x6B1EC0/0x6B1F90,
+CCToolTip methods and the 0x8399B0 global as `CCToolTip *ToolTips`. Queued:
+Objs9 `objslots-3` (Aircraft 1359 + ObjectClass slots), Unit8 rename set
+(slot 261, Draw_Matrix pointers), TechnoType2 s3 (slot 70 as `(bool, bool)`),
+the Codex pilot's eight plans (`build/class-work/codex1/`, built on Windows,
+checked here with `check_plans.sh`; its events/drive/Display plans overlap
+landed or in-flight work). A shared header that gains a `wchar_t` use brings
+the `_WCHAR_T_DEFINED` typedef block.
+
 ## Next work, in order
 
 State: see STATUS.md. Up to six workers (user, 2026-10-21), each with its own

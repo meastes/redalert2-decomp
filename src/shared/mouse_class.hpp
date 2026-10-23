@@ -74,4 +74,8 @@ public:
 
 extern MouseStruct unknown_mouse_control_7e2af8[];
 
+// ole32 stream persistence (as shared/locomotion.hpp declares them).
+WIN32_IMPORT HRESULT __stdcall OleLoadFromStream(IStream *stream, GUID const &iid, void **object);
+WIN32_IMPORT HRESULT __stdcall OleSaveToStream(IPersistStream *object, IStream *stream);
+
 #endif

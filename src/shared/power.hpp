@@ -65,6 +65,12 @@ public:
     // direct callers).
     int Unknown_0061C690();
 
+    // The three counters' targets (0x0061C700; meaning not recovered; the
+    // arguments receive the targets of +0x1528, +0x152C and +0x1530).
+    void Unknown_0061C700(int &target_1528, int &target_152c, int &target_1530);
+    // Steps one counter down toward its target: +0x1528 first, then
+    // +0x1530, then +0x152C (0x0061CB50).
+    void Unknown_0061CB50();
     // Restarts the first timer at 3 ticks with 10 on its counter (0x0061C5B0).
     void Unknown_0061C5B0();
 

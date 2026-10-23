@@ -28,8 +28,17 @@ public:
     int unknown_28;                 // +0x28
     int unknown_2c;                 // +0x2C cleared by MapClass slot 23
     int unknown_30;                 // +0x30 cleared by MapClass slot 23
-    char unknown_34[0x12C - 0x34];
+    char unknown_34[0x120 - 0x34];
+    unsigned char unknown_120;      // +0x120 the shroud frame of layer 0 (0xFF: fully shrouded; hypothesis)
+    unsigned char unknown_121;      // +0x121 the same for layer 1
+    char unknown_122[0x12C - 0x122];
     unsigned int unknown_12c;       // +0x12C flags; bit 3 answers IGameMap::Is_Visible
+    char unknown_130[0x140 - 0x130];
+    unsigned int unknown_140;       // +0x140 flags (bit 1: mapped, bit 0 set when layer 1 is fully shrouded)
+    void unknown_47bc80();          // 0x0047BC80 (DisplayClass 0x0049CDB0, for a cell that was mapped)
+    void unknown_47be00();          // 0x0047BE00 (as shared/cell.hpp)
+    void unknown_47c840();          // 0x0047C840 (as shared/cell.hpp)
+    void unknown_47c8a0();          // 0x0047C8A0 (as shared/cell.hpp)
     void Unknown_004798F0();        // 0x004798F0 (run over every cell by DisplayClass 0x0049E5E0)
     // Whether the cell can be entered (0x00478760; hypothesis: Is_Clear_To_Move).
     bool Unknown_00478760(int speed, bool arg2, bool arg3, int arg4, int arg5, int arg6, bool arg7);

@@ -3,6 +3,7 @@
 // tactical passes around Draw_It, the buttons and the overlays, then puts
 // the mouse back and blits the result.
 #include "shared/gscreen.hpp"
+#include "shared/tool_tip.hpp"
 #include "shared/mouse.hpp"
 // @ref ?WWMouse@@3PAVMouse@@A=00839c68
 // @ref ?Buttons@GScreenClass@@2PAVGadgetClass@@A=00a40eec
@@ -15,7 +16,7 @@
 // @ref ?unknown_flag_a40d13@@3_NA=00a40d13
 // @ref ?unknown_object_a3dc70@@3VUnknownObjectA3DC70@@A=00a3dc70
 // @ref ?Unknown_005B5B30@UnknownObjectA3DC70@@QAEXXZ=005b5b30
-// @ref ?unknown_8399b0@@3PAVUnknown8399B0@@A=008399b0
+// @ref ?ToolTips@@3PAVCCToolTip@@A=008399b0
 // @ref ?unknown_flag_a3d8c4@@3_NA=00a3d8c4
 // @ref ?Unknown_005419E0@@YIX_N@Z=005419e0
 
@@ -41,8 +42,8 @@ void GScreenClass::Render()
         Buttons->Draw_All(false);
     }
     unknown_object_a3dc70.Unknown_005B5B30();
-    if (unknown_8399b0 != 0) {
-        unknown_8399b0->unknown_slot3(false);
+    if (ToolTips != 0) {
+        ToolTips->Refresh(false);
     }
     if (unknown_flag_a3d8c4) {
         Unknown_005419E0(false);

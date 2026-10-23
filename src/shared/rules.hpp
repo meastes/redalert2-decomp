@@ -51,7 +51,9 @@ public:
     int                unknown_180;   // +0x180 sound: sidebar shown/hidden (SidebarClass::AI; hypothesis)
     int                unknown_184;   // +0x184
     int                unknown_188;   // +0x188 sound: sidebar tab/scroll click (SidebarClass::AI)
-    char unknown_18c[0x1BC - 0x18C];
+    int                unknown_18c;   // +0x18C sound: the tab bar opens (TabClass::AI)
+    int                unknown_190;   // +0x190 sound: the tab bar closes (TabClass::AI)
+    char unknown_194[0x1BC - 0x194];
     int                unknown_1bc;   // +0x1BC a sound (TechnoClass slot 233 plays it for buildings)
     char unknown_1c0[0x1CC - 0x1C0];
     int                unknown_1cc;   // +0x1CC a sound: planning mode starts (Planning.cpp; hypothesis)

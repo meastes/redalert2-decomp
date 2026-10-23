@@ -98,41 +98,12 @@ public:
 };
 extern UnknownObjectA3DC70 unknown_object_a3dc70;
 
-// Object behind 0x008399B0: Render calls its slot 3 with false, Blit asks
-// 0x006EBEE0 whether to keep the bottom strip.
-// A help-text region registered with the 0x008399B0 object (28 bytes; the
-// constructor clears everything but the id). Hypothesis: the tooltip
-// manager's entry (PowerClass slot 34 registers id 999 over the power bar).
-struct UnknownToolTip {
-    UnknownToolTip()
-    {
-        Region.X = 0;
-        Region.Y = 0;
-        Region.Width = 0;
-        Region.Height = 0;
-        unknown_18 = false;
-        unknown_14 = 0;
-    }
-    int ID;                         // +0x00
-    Rect Region;                    // +0x04 screen area
-    int unknown_14;                 // +0x14
-    bool unknown_18;                // +0x18
-};
+// The game's tooltip manager (RTTI CCToolTip, shared/tool_tip.hpp): the object
+// at 0x008399B0. Render calls its slot 3 with false, Blit asks
+// ToolTipManager::Is_Active (0x006EBEE0) whether to keep the bottom strip.
+class CCToolTip;
+extern CCToolTip *ToolTips;                     // 0x008399B0
 
-class Unknown8399B0 {
-public:
-    virtual void unknown_slot0();
-    virtual void unknown_slot1();
-    virtual void unknown_slot2();
-    virtual void unknown_slot3(bool unknown);               // slot 3 (+0x0C)
-    bool Unknown_006EBEE0();                                // 0x006EBEE0
-    void Unknown_006EBA10(int id);                          // 0x006EBA10 removes the region with id
-    void Unknown_006EB860(UnknownToolTip const &tip);       // 0x006EB860 adds a region
-    void Unknown_006EB800(int unknown);                     // 0x006EB800 sets +0x228
-    void Unknown_006EB810();                                // 0x006EB810 copies +0x228 to +0x22C
-    void Unknown_006EB820();                                // 0x006EB820 copies +0x22C to +0x228
-};
-extern Unknown8399B0 *unknown_8399b0;
 
 // Bottom strip height source of Blit (0x00AC11FC, +0x0C).
 struct UnknownStruct_AC11FC {

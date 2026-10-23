@@ -17,6 +17,7 @@
 #include "shared/string_table.hpp"
 
 class ObjectClass;
+class BuildingTypeClass;
 
 // A display layer: a list of objects (RTTI vtable 0x0079E868, 10 slots).
 class LayerClass : public DynamicVectorClass<ObjectClass *> {
@@ -71,6 +72,32 @@ inline CellStruct operator+(CellStruct const &a, CellStruct const &b)
 }
 #endif
 
+// Square root (0x004BA410; as shared/unknown_geometry.hpp).
+double __cdecl unknown_sqrt_4ba410(double value);
+
+// The tactical area: X, Y, width, height (0x00839630; as shared/tool_tip.hpp).
+extern Rect unknown_rect_839630;
+
+// The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell;
+// the same block as shared/infantry.hpp).
+#ifndef RA2_ADJACENT_CELL
+#define RA2_ADJACENT_CELL
+extern CellStruct const AdjacentCell[8];
+// The cell next to `cell` toward an 8-way facing.
+inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+{
+    return AdjacentCell[facing & 7] + cell;   // Westwood's form: the offset is the left operand (FootClass 0x004C45B0, slot 129)
+}
+#endif
+
+// The object at 0x0084E8D0 (class not identified; 0x0042D960 and 0x0042D990
+// also use it): whether a house may enter the mode +0x11B0 (0x0042E700).
+class Unknown84E8D0 {
+public:
+    bool Unknown_0042E700(int house);
+};
+extern Unknown84E8D0 unknown_object_84e8d0;
+
 // The cell value DisplayClass starts its cursor cells with (0x00852610).
 extern CellStruct unknown_cell_852610;
 
@@ -95,6 +122,24 @@ public:
     // 0x0049C7C0 with +0x11AD, Repair_Mode_Control 0x0049CA20 with +0x11AC).
     void Unknown_0049C7C0(int control);
     void Unknown_0049CA20(int control);
+    // Unmaps a cell for layer 0: clears its visible and fully-shrouded bits
+    // and refreshes it and its neighbours (0x0049CF00).
+    void Unknown_0049CF00(CellStruct const &cell);
+    // Re-maps every mapped cell (0x0049CD20): marks them (+0x140 bit 6), lets
+    // 0x0049E110 run, then maps the marked ones again through 0x0049CDB0.
+    void Unknown_0049CD20();
+    // Unmaps a cell for layer 1 and spreads to the neighbours the view still
+    // shows (0x0049CDB0).
+    void Unknown_0049CDB0(CellStruct const &cell);
+    // Unmaps every cell no longer seen (0x0049CC20): marks the visible cells
+    // that are not fully shrouded (+0x140 bit 5), unmaps them through
+    // 0x0049CF00, then runs 0x0049E110 (false, 0) and redraws.
+    void Unknown_0049CC20();
+    void Unknown_0049E110(bool skip_buildings, bool arg2);   // 0x0049E110 (slot 70 over the technos of layer 2)
+    // Whether a building type may be placed for the player at a cell: false
+    // only when one of its foundation cells (by Width and Foundation_Height)
+    // is a 0x00568140 cell and the type's +0xBF0 is clear (0x00499390).
+    bool Unknown_00499390(BuildingTypeClass *type, int house, int arg3, CellStruct const *cell);
     void Unknown_0049E570();                            // 0x0049E570 resets every cell (0x004790F0) and redraws
     // The width and height of a cell list ending with (0x7FFF, 0x7FFF), at
     // least 1 x 1; 0 x 0 for no list (0x00499810).
@@ -137,9 +182,9 @@ public:
     virtual void unknown_slot35();                                    // slot 35
     // Cell tests (0x00499BB0, 0x00499FC0; meaning not recovered).
     virtual bool unknown_slot36(CellStruct const &cell, int arg2);    // slot 36
-    virtual bool unknown_slot37(CellStruct const &cell, int arg2, int arg3);  // slot 37
-    virtual void unknown_slot38();                                    // slot 38
-    virtual void unknown_slot39();                                    // slot 39
+    virtual bool unknown_slot37(CellStruct const &cell, int arg2, bool arg3);  // slot 37 0x00499FC0 (maps a cell; arg3 counts a viewer in or out)
+    virtual bool unknown_slot38(CellStruct const &cell, int arg2);    // slot 38 0x0049A0F0 (maps a cell for layer 1 and spreads to the neighbours)
+    virtual bool unknown_slot39(CellStruct const &cell, int arg2);    // slot 39 0x0049A370 (the layer-0 form of slot 38)
     virtual int unknown_slot40() = 0;                                 // slot 40 (pure; MouseClass 0x0040D150 returns its shape)
     virtual bool unknown_slot41(int arg1, int *arg2, bool arg3);       // slot 41 0x00499B60
     // Slot 42 (0x00498C80): One_Time passes it the tactical view rectangle.
@@ -148,7 +193,7 @@ public:
     virtual void unknown_slot44(Point2D const &point);               // slot 44 0x0049AF80
     virtual void unknown_slot45();                                    // slot 45 0x0049C490
     virtual void unknown_slot46();                                    // slot 46 0x0049B0F0
-    virtual void unknown_slot47();                                    // slot 47 0x0049C500
+    virtual void unknown_slot47(Point2D const &xy);                   // slot 47 0x0049C500 (the mouse held at xy: drags a selection band)
     virtual void unknown_slot48();                                    // slot 48 0x0049BB20
     virtual void unknown_slot49(int unknown);                         // slot 49 0x0049AF90
 
@@ -198,10 +243,8 @@ public:
     bool unknown_11cb;              // +0x11CB
     bool unknown_11cc;              // +0x11CC
     bool unknown_11cd;              // +0x11CD
-    int unknown_11d0;               // +0x11D0
-    int unknown_11d4;               // +0x11D4
-    int unknown_11d8;               // +0x11D8
-    int unknown_11dc;               // +0x11DC
+    Point2D unknown_11d0;           // +0x11D0 where a drag select started (slot 47)
+    Point2D unknown_11d8;           // +0x11D8 the drag select's last point (slot 47)
 };
 
 // The tactical view rectangle (0x006F1F30, returned through ECX).

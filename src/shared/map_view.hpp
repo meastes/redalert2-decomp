@@ -145,7 +145,13 @@ public:
 #endif
 
 #ifndef RA2_SHARED_TAB_HPP
+#ifndef _WCHAR_T_DEFINED
+typedef unsigned short wchar_t;
+#define _WCHAR_T_DEFINED
+#endif
 class TabClass : public SidebarClass {
+public:
+    virtual wchar_t const *unknown_slot33(int id);              // slot 33 0x006A20B0 (the tooltip text; called directly)
 };
 #endif
 
