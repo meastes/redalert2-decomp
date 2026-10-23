@@ -126,7 +126,7 @@ public:
     virtual void __stdcall Create_ID();                                          // 0x0040FFD0
 
     // INoticeSink, INoticeSource
-    virtual bool __stdcall INoticeSink_Unknown(long value);                      // 0x00410320
+    virtual bool INoticeSink_Unknown(int code, int arg);                         // 0x00410320
     virtual void __stdcall INoticeSource_Unknown();                              // 0x00410330
 
     AbstractClass();                                                             // 0x0040FF10

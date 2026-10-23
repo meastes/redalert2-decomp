@@ -38,7 +38,7 @@ public:
         : SidebarClass(noinit), unknown_4eec(noinit), unknown_4efc(noinit), unknown_4f08(noinit)
     {
     }
-    virtual bool __stdcall INoticeSink_Unknown(long value);     // 0x006A2020 (secondary vtable 0x007A64DC)
+    virtual bool INoticeSink_Unknown(int code, int arg);        // 0x006A2020 (secondary vtable 0x007A64DC)
     virtual void One_Time();                                    // slot 5  0x006A0B20
     virtual void Init_IO();                                     // slot 8  0x006A0C50
     virtual void AI(int &input, Point2D const &xy);             // slot 10 0x006A0F30

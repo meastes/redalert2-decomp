@@ -17,7 +17,7 @@
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref ?GetClassID@CaptureManagerClass@@UAGJPAUGUID@@@Z=00468320
 // @ref ?GetSizeMax@AbstractClass@@UAGJPATULARGE_INTEGER@@@Z=00410180
-// @ref ?INoticeSink_Unknown@AbstractClass@@UAG_NJ@Z=00410320
+// @ref ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z=00410320
 // @ref ?INoticeSource_Unknown@AbstractClass@@UAGXXZ=00410330
 // @ref ?Init@AbstractClass@@UAEXXZ=00410210
 // @ref ?IsDirty@AbstractClass@@UAGJXZ=004101f0

@@ -122,6 +122,7 @@ public:
     bool unknown_508dd0(CellStruct const *from, CellStruct const *to);   // 0x00508DD0 (a move worth path-finding)
     int unknown_500350();                       // 0x00500350 (the shape frame of the current sequence; Westwood's Shape_Number)
     void unknown_506f30();                      // 0x00506F30 (fear: decays, goes prone or stands, a Fraidycat runs)
+    virtual bool INoticeSink_Unknown(int code, int arg);   // INoticeSink (+8) slot 0 0x00509590 (vtable 0x007A351C)
     int unknown_509110();
     void unknown_5094b0(BuildingClass *building); // 0x005094B0 (enter a building: Occupier joins it, Assaulter attacks it)                       // 0x00509110 (deploy-fire start: sequence 27 when standing, else stop and a delay)
 
