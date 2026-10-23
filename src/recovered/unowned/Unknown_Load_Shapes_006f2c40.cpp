@@ -1,7 +1,7 @@
 // void Unknown_006F2C40() -- 0x006F2C40
 // Loads four shapes into 0x00AC1120, 0x00AC1040, 0x00AC10FC and 0x00AC1074, named for the screen
 // width (640 or not), recording in the flags at 0x00AC1228 whether each was allocated and the art pair at 0x00AC1178 (hypothesis).
-// @ref ?unknown_load_art_6f1fa0@@YIXUUnknownArtOut@@PBDPAPAX@Z=006f1fa0
+// @ref ?unknown_load_art_6f1fa0@@YIXPBDPAPAX1@Z=006f1fa0
 // @ref ?unknown_name_7f8718@@3QBDB=007f8718
 // @ref ?unknown_art_ac1178@@3PAXA=00ac1178
 // @ref ?unknown_art_ac117c@@3PAXA=00ac117c
@@ -26,11 +26,7 @@
 
 void *__fastcall Unknown_00495270(char const *name, bool *allocated);
 extern int unknown_value_8523e0;
-struct UnknownArtOut {
-    UnknownArtOut(void **pointer) : Pointer(pointer) {}
-    void **Pointer;
-};
-void __fastcall unknown_load_art_6f1fa0(UnknownArtOut data, char const *name, void **shape);
+void __fastcall unknown_load_art_6f1fa0(char const *name, void **shape, void **data);   // 0x006F1FA0
 extern char const * const unknown_name_7f8718;
 extern void *unknown_art_ac1178;
 extern void *unknown_art_ac117c;
@@ -51,7 +47,7 @@ extern void *unknown_art_ac1040;
 extern void *unknown_art_ac10fc;
 extern void *unknown_art_ac1074;
 
-void Unknown_006F2C40()
+void __fastcall Unknown_006F2C40()
 {
     if (unknown_value_8523e0 == 0x280) {
         unknown_art_ac1120 = Unknown_00495270(unknown_name_7f8790, &unknown_flag_ac1228);
@@ -64,5 +60,5 @@ void Unknown_006F2C40()
         unknown_art_ac10fc = Unknown_00495270(unknown_name_7f87a4, &unknown_flag_ac122a);
         unknown_art_ac1074 = Unknown_00495270(unknown_name_7f87ac, &unknown_flag_ac122b);
     }
-    unknown_load_art_6f1fa0(UnknownArtOut(&unknown_art_ac117c), unknown_name_7f8718, &unknown_art_ac1178);
+    unknown_load_art_6f1fa0(unknown_name_7f8718, &unknown_art_ac1178, (void **)&unknown_art_ac117c);
 }

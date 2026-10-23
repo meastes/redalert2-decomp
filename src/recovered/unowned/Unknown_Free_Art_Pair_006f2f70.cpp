@@ -13,7 +13,7 @@ public:
 extern void *unknown_art_ac1178;
 extern UnknownArtData_006f2390 *unknown_art_ac117c;
 
-void Unknown_006F2F70()
+void __fastcall Unknown_006F2F70()
 {
     if (unknown_art_ac1178 != 0) {
         operator delete(unknown_art_ac1178);

@@ -4,11 +4,11 @@
 // (0x00AC1130..0x00AC113C), then, when the second set is loaded (0x00AC119C),
 // the second set's pairs and blocks, and finally the third set (hypothesis).
 // @ref ??3@YAXPAX@Z=00781d3b
-// @ref ?Unknown_006F4160@@YAXXZ=006f4160
-// @ref ?Unknown_6F42D0@@YAXXZ=006f42d0
-// @ref ?Unknown_0051A270@@YAXXZ=0051a270
-// @ref ?Unknown_006F5150@@YAXXZ=006f5150
-// @ref ?Unknown_6F5400@@YAXXZ=006f5400
+// @ref ?Unknown_006F4160@@YIXXZ=006f4160
+// @ref ?Unknown_6F42D0@@YIXXZ=006f42d0
+// @ref ?Unknown_0051A270@@YIXXZ=0051a270
+// @ref ?Unknown_006F5150@@YIXXZ=006f5150
+// @ref ?Unknown_6F5400@@YIXXZ=006f5400
 // @ref ?unknown_art_ac1218@@3PAXA=00ac1218
 // @ref ?unknown_art_ac121c@@3PAXA=00ac121c
 // @ref ?unknown_art_ac1220@@3PAXA=00ac1220
@@ -66,13 +66,13 @@ extern UnknownArtData_006f2390 *unknown_art_ac11a4;
 extern void *unknown_art_ac11a8;
 extern UnknownArtData_006f2390 *unknown_art_ac11ac;
 extern bool unknown_flag_ac11b0;
-void Unknown_006F4160();
-void Unknown_6F42D0();
-void Unknown_0051A270();
-void Unknown_006F5150();
-void Unknown_6F5400();
+void __fastcall Unknown_006F4160();
+void __fastcall Unknown_6F42D0();
+void __fastcall Unknown_0051A270();
+void __fastcall Unknown_006F5150();
+void __fastcall Unknown_6F5400();
 
-void Unknown_Free_All_Art_006F1D20()
+void __fastcall Unknown_Free_All_Art_006F1D20()
 {
     if (unknown_flag_ac1224) {
         operator delete(unknown_art_ac1218);

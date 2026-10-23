@@ -15,7 +15,7 @@ extern UnknownOwnedObject *unknown_object_ac11a4;
 extern void *unknown_block_ac11a8;
 extern UnknownOwnedObject *unknown_object_ac11ac;
 
-void Unknown_006F5390()
+void __fastcall Unknown_006F5390()
 {
     if (unknown_block_ac11a0 != 0) {
         delete unknown_block_ac11a0;

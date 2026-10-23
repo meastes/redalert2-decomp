@@ -39,7 +39,7 @@ extern void *unknown_art_ac1040;
 extern void *unknown_art_ac10fc;
 extern void *unknown_art_ac1074;
 
-void Unknown_006F2DF0()
+void __fastcall Unknown_006F2DF0()
 {
     if (unknown_value_8523e0 == 0x280) {
         unknown_art_ac1120 = Unknown_00495270(unknown_name_7f8790, &unknown_flag_ac1228);

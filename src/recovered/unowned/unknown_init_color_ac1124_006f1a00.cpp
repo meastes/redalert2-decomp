@@ -4,7 +4,7 @@
 // @ref ?unknown_color_ac1124@@3VRGBClass@@A=00ac1124
 extern RGBClass unknown_color_ac1124;
 
-void unknown_init_color_ac1124()
+void __fastcall unknown_init_color_ac1124()
 {
     unknown_color_ac1124.Red = 0xff;
     unknown_color_ac1124.Green = 0xff;

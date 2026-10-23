@@ -20,12 +20,16 @@ from verify_manifest import Audit, require, TARGET_SHA256
 REPOSITORY = Path(__file__).resolve().parents[2]
 OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
            ['/O1', '/Ob2', '/G5', '/Gy']]
+# Option sets a plan may name explicitly but that are never tried by default:
+# /Gr makes __fastcall the default convention (the shell code around
+# 0x006F1A00 was compiled that way).
+RECORDED_OPTIONS = OPTIONS + [['/O2', '/Ob2', '/G5', '/Gy', '/Gr']]
 
 
 def trial_options(population):
     options = population.get('compiler_trial_options', OPTIONS)
     require(isinstance(options, list) and options and
-            all(isinstance(o, list) and o in OPTIONS for o in options) and
+            all(isinstance(o, list) and o in RECORDED_OPTIONS for o in options) and
             len({tuple(o) for o in options}) == len(options),
             'Compiler trial options must be a nonempty unique subset of recorded options')
     return options
