@@ -70,18 +70,23 @@ inline HRESULT Swizzle_Pointer(T *&pointer)
 // (Trigger.cpp), the theater at +0x838 (AnimType.cpp).
 class Random2Class;
 struct CellStruct;
+template <class T> class TTimerClass;
+class SystemTimerClass;
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
     CellStruct Get_Waypoint_Location(int waypoint) const;   // 0x00663180 (the cell at +0x632 + 4*waypoint; hypothesis)
     Random2Class &Random() { return *(Random2Class *)((char *)this + 0x218); }   // +0x218
+    // The elapsed game-time timer (ApplicationClass slot 7, 0x00426E00; declared by
+    // accessor like Random(): the template lives in shared/comm_buffer.hpp).
+    TTimerClass<SystemTimerClass> &Elapsed_Time() { return *(TTimerClass<SystemTimerClass> *)((char *)this + 0x614); }   // +0x614
 
     int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
     char unknown_004[0x60C - 0x4];
     int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
     char unknown_610[0x838 - 0x610];
     int Theater;                                // +0x838 (theater index; hypothesis)
-    char unknown_83c[0x2238 - 0x83C];
+    char unknown_83c[0x2238 - 0x83C];           // +0x83C starts with the scenario name (ApplicationClass slot 6)
     bool unknown_2238;                          // +0x2238 (AITriggerType 0x0041C990: global AI triggers off)
     bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region 5 pixels down)
 };
@@ -135,6 +140,8 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;                            // 0x004101B0 slot 13
     virtual int Owner() const;                                                   // 0x00410230 slot 14 (-1)
     virtual HouseClass *Owning_House() const;                                    // 0x00410240 slot 15
+    // This object as a techno, or null for other kinds (0x0040DC20).
+    TechnoClass *As_Techno();
     virtual int unknown_slot16() const;                                          // 0x00410250
     virtual bool unknown_slot17() const;                                         // 0x004101E0 (true)
     virtual CoordStruct Center_Coord() const;                                    // 0x00410260 slot 18

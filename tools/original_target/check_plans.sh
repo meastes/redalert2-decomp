@@ -25,7 +25,12 @@ git worktree add --detach $WT HEAD >/dev/null
 # The main tree's current src/ and manifests/ (including uncommitted
 # accepted work) are the baseline.
 rsync -a --delete $REPO/src/ $WT/src/
-rsync -a --delete $REPO/manifests/ $WT/manifests/
+# Acceptance rewrites the manifest in place; retry until a complete copy parses.
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  rsync -a --delete $REPO/manifests/ $WT/manifests/
+  $PY -c "import json,sys; json.load(open(sys.argv[1]))" $WT/manifests/original_target.json 2>/dev/null && break
+  sleep 3
+done
 # Acceptance writes population mappings into private/original-target.*.json
 # and composite inventory passes into the inventory folder, so the worktree
 # gets its own copies of those; everything else in private/ is linked.

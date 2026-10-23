@@ -53,7 +53,7 @@ int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3)
     }
     CoordStruct coord(where->X * 256 + 128, where->Y * 256 + 128, 0);
     coord.Z = unknown_map_8324e0.Unknown_0055A280(coord);
-    if (((CellClass *)unknown_map_8324e0.Unknown_00548000(coord))->unknown_140 & 0x100) {
+    if (((CellClass *)(int)&unknown_map_8324e0.Cell_At(coord))->unknown_140 & 0x100) {
         coord.Z += unknown_bridge_height_ad057c;
     }
     if (!unknown_map_8324e0.Unknown_00568140(coord)) {

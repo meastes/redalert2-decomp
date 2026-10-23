@@ -38,82 +38,8 @@ extern bool unknown_flag_a40958;        // 0x00A40958
 extern bool unknown_flag_a3d340;        // 0x00A3D340 (slot 39)
 extern int unknown_a40774;              // 0x00A40774 (shared/bullet.hpp, shared/sidebar.hpp)
 
-// An ID-to-object index like IndexClass (shared/ini_class.hpp) but without
-// the last-hit archive lookup and with a hand-written binary search
-// (Increase_Table_Size 0x0041B900, Search_For_Node 0x0041B990 and the qsort
-// comparison 0x0041BA10 are kept in another unit; names hypotheses).
-template<class INDEX, class T>
-class UnknownIndexClass {
-public:
-    struct NodeElement {
-        NodeElement() {}
-        INDEX ID;
-        T Data;
-    };
-
-    bool Increase_Table_Size(int amount);
-    bool Add_Index(INDEX const &id, T const &data)
-    {
-        if (IndexCount + 1 > IndexSize) {
-            if (!Increase_Table_Size(IndexSize == 0 ? 10 : IndexSize)) {
-                return false;
-            }
-        }
-        IndexTable[IndexCount].ID = id;
-        IndexTable[IndexCount].Data = data;
-        IndexCount++;
-        IsSorted = false;
-        return true;
-    }
-    bool Remove_Index(INDEX const &id)
-    {
-        int found_index = -1;
-        NodeElement const *node = Search_For_Node(id);
-        if (node != 0) {
-            found_index = node - IndexTable;
-        }
-        if (found_index != -1) {
-            for (int index = found_index + 1; index < IndexCount; index++) {
-                IndexTable[index - 1] = IndexTable[index];
-            }
-            IndexCount--;
-            NodeElement empty;
-            empty.ID = 0;
-            empty.Data = 0;
-            IndexTable[IndexCount] = empty;
-            Invalidate_Archive();
-            return true;
-        }
-        return false;
-    }
-    void Invalidate_Archive() { Archive = 0; }
-    NodeElement const *Search_For_Node(INDEX const &id);  // 0x0041B990
-
-    NodeElement *IndexTable;        // +0x00
-    int IndexCount;                 // +0x04
-    int IndexSize;                  // +0x08
-    bool IsSorted;                  // +0x0C
-    NodeElement const *Archive;     // +0x10
-};
-
-template<class INDEX, class T>
-bool UnknownIndexClass<INDEX, T>::Increase_Table_Size(int amount)
-{
-    if (amount >= 0) {
-        NodeElement *table = new NodeElement[IndexSize + amount];
-        if (table != 0) {
-            for (int index = 0; index < IndexCount; index++) {
-                table[index] = IndexTable[index];
-            }
-            delete[] IndexTable;
-            IndexTable = table;
-            IndexSize += amount;
-            Archive = 0;
-            return true;
-        }
-    }
-    return false;
-}
+// UnknownIndexClass: shared/techno_index.hpp (Foot6 copy: the duplicate definition removed).
+#include "shared/techno_index.hpp"
 
 // The sum of two cell offsets (an inline helper slots 264-266 expand;
 // Point2D's own operator+ is out of line).
@@ -164,6 +90,15 @@ public:
 };
 
 extern "C" GUID const CLSID_BuildingClass;  // 0x007A1C10
+
+// A factory (a view of FactoryClass, shared/sidebar.hpp, which cannot be
+// included with this header): the building's +0x41C and its house's
+// factories.
+class UnknownBuildingFactory {
+public:
+    void Unknown_004B97C0();                    // 0x004B97C0 (on removal from a strip)
+    TechnoClass *Get_Object();                  // 0x004B9930 the object being built
+};
 
 class BuildingClass : public TechnoClass {
 public:
@@ -271,7 +206,7 @@ public:
     // New virtuals (slots 280-292); parameters from ret N, placeholders.
     virtual int unknown_slot280(int arg1, int arg2);                  // slot 280 0x0044A400
     virtual int unknown_slot281(ObjectClass *object);                 // slot 281 0x004442B0 (distance)
-    virtual int unknown_slot282();                                    // slot 282 0x004426D0
+    virtual int unknown_slot282(bool arg1);                           // slot 282 0x004426D0 (ret 4)
     virtual int unknown_slot283();                                    // slot 283 0x00441EB0
     virtual void unknown_slot284(Point2D const &point, Rect const &bounds);  // slot 284 0x0043ABD0 (draws; ret 8)
     virtual UnknownFacingDir unknown_slot285(AbstractClass *target);  // slot 285 0x0043BBD0 (ret 8: the direction to a target)
@@ -292,8 +227,17 @@ public:
     void unknown_44cce0(AbstractClass *anim);                         // 0x0044CCE0 (Detach, for an animation not in unknown_49c)
     void unknown_443d60(bool arg1);                                   // 0x00443D60 (Receive_Message 3 passes true)
     int unknown_4532f0();                                             // 0x004532F0 (TechnoClass slot 168)
+    bool Unknown_00452EB0(TechnoClass *techno);                       // 0x00452EB0 (whether techno may enter; InfantryClass slot 132)
+    void Unknown_004536D0(InfantryClass *infantry);                   // 0x004536D0 (an Assaulter enters; InfantryClass slot 93)
+    void Unknown_00452390(HouseClass *house);                         // 0x00452390 (an Agent infiltrates for house; InfantryClass slot 93)
     void unknown_44d070(int damaged);                                 // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
     void unknown_4397c0();                                            // 0x004397C0 (slot 60 on each of unknown_49c, then clears them)
+    void unknown_440140(CellStruct const *cell, bool arg2);           // 0x00440140 (slot 77, action 1)
+    CoordStruct unknown_44ed60(int weapon, bool arg2);                // 0x0044ED60 (the voxel barrel's fire coordinate; slot 43)
+    int unknown_43be20();                                             // 0x0043BE20 (the drawing palette/converter for slot 68; hypothesis)
+    void unknown_4454b0();                                            // 0x004454B0 (weapons factory guard step; slot 129)
+    void unknown_44dc40(int arg1);                                    // 0x0044DC40 (laser fence post; slot 52)
+    void unknown_4513b0();                                            // 0x004513B0 (slot 52, when slot 31 fails)
     void unknown_44cfd0(int index);                                   // 0x0044CFD0 (-2: all of unknown_454)
 
     BuildingTypeClass *Type;                // +0x418

@@ -13,10 +13,10 @@ void BuildingTypeClass::Compute_CRC(WWCRCEngine &crc) const
     TechnoTypeClass::Compute_CRC(crc);
     crc(unknown_bc0);
     crc((long)LightVisibility);
-    crc((long)unknown_bcc);
     crc((long)LightIntensity);
     crc((long)LightRedTint);
     crc((long)LightGreenTint);
+    crc((long)LightBlueTint);
     crc(BuildupFile);
     crc(unknown_c20);
     crc((long)Adjacent);

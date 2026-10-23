@@ -26,7 +26,7 @@ int FootClass::unknown_slot95(int from, int message, int param)
     long *value = (long *)param;
     switch (message) {
     case 35:
-        return ((UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(Center_Coord()))->Unknown_004717B0() == (BuildingClass *)from ? 1 : 10;
+        return ((UnknownCellClass *)(int)&unknown_map_8324e0.Cell_At(Center_Coord()))->Unknown_004717B0() == (BuildingClass *)from ? 1 : 10;
     case 28:
         if (unknown_494 != 0) {
             return 10;

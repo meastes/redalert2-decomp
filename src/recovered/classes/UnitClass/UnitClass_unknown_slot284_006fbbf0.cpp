@@ -18,7 +18,7 @@ bool UnitClass::unknown_slot284()
         case 1:
         {
             CoordStruct coord = Coord;
-            return ((CellClass *)unknown_map_8324e0.Unknown_00548000(coord))->unknown_47cdd0() ? true : false;
+            return ((CellClass *)(int)&unknown_map_8324e0.Cell_At(coord))->unknown_47cdd0() ? true : false;
         }
         case 6:
         case 15:

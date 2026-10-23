@@ -6,7 +6,7 @@
 #include "shared/foot.hpp"
 #include "shared/infantry.hpp"
 // @ref ?unknown_6d7910@TechnoClass@@QAE_NH@Z=006d7910
-// @ref ?Unknown_00548000@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=00548000
+// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
 // @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
@@ -25,7 +25,7 @@ int FootClass::unknown_slot127()
     }
     if (unknown_494 == 0) {
         unknown_slot261(0, true);
-        if (((UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(Center_Coord()))->Unknown_004717B0() != 0) {
+        if (((UnknownCellClass *)(int)&unknown_map_8324e0.Cell_At(Center_Coord()))->Unknown_004717B0() != 0) {
             unknown_slot87(unknown_geometry_l, 1 != 0, 0 != 0);
         }
     }

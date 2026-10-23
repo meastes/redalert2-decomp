@@ -8,7 +8,7 @@
 #include "shared/techno_type.hpp"
 // @ref ?unknown_slot27@TechnoClass@@UAEHPBUCellStruct@@_NH@Z=006ccce0
 // @ref ?Unknown_0055A280@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=0055a280
-// @ref ?Unknown_00548000@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=00548000
+// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
 // @ref ?Unknown_00568140@UnknownMap8324E0@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Unknown_0055A660@UnknownMap8324E0@@QAE_NPBUCellStruct@@H@Z=0055a660
 // @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0

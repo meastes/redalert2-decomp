@@ -50,7 +50,7 @@ struct UnknownLocoCell {
 };
 inline UnknownLocoCell *Loco_Cell(CoordStruct const &coord)
 {
-    return (UnknownLocoCell *)unknown_map_8324e0.Unknown_00548000(coord);
+    return (UnknownLocoCell *)&unknown_map_8324e0.Cell_At(coord);
 }
 // The cell object at a cell (only the member the locomotors call).
 struct UnknownLocoCellObject {

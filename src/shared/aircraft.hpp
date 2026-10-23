@@ -32,11 +32,12 @@
 class BuildingTypeClass : public TechnoTypeClass {
 public:
     char unknown_b90[0x1349 - 0xB90];
-    bool unknown_1349;                  // +0x1349
-    char unknown_134a[0x1357 - 0x134A];
-    bool unknown_1357;                  // +0x1357 (AircraftClass slot 28)
+    bool unknown_1349;                  // +0x1349 (UnitRepair)
+    bool unknown_134a;                  // +0x134A (UnitReload; AircraftClass slot 129)
+    char unknown_134b[0x1357 - 0x134B];
+    bool unknown_1357;                  // +0x1357 (WeaponsFactory; AircraftClass slot 28)
     char unknown_1358[0x1365 - 0x1358];
-    bool unknown_1365;                  // +0x1365
+    bool unknown_1365;                  // +0x1365 (Helipad)
 };
 #endif
 class BuildingClass;
@@ -164,6 +165,7 @@ public:
     signed char unknown_5bb;                // +0x5BB (5)
     bool unknown_5bc;                       // +0x5BC (true)
     bool unknown_5bd;                       // +0x5BD (true)
+    AbstractClass *unknown_4198b0();                                  // 0x004198B0 (where to land; AircraftClass slot 95)
 };
 
 // The cell offsets of the eight facings (0x00851A70; Westwood's

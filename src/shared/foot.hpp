@@ -76,6 +76,7 @@ class TeamClass : public AbstractClass {
 public:
     void Unknown_006B8FB0(FootClass *member, int arg2, int arg3);   // 0x006B8FB0 (removes a member; hypothesis)
     bool Unknown_006BA990();                                        // 0x006BA990
+    int Unknown_006BE6A0();                                         // 0x006BE6A0 (how far a member may stray; FootClass 0x004C3000)
     void Unknown_006B9AA0(FootClass *member, int result, TechnoClass *source);   // 0x006B9AA0 (a member was damaged; hypothesis)
 
     TeamTypeClass *Class;                                           // +0x24 (shared/team_type.hpp)
@@ -221,7 +222,7 @@ public:
     virtual void unknown_slot295() {}                           // slot 295 (kept copy 0x0041B500)
     virtual void unknown_slot296() {}                           // slot 296 (kept copy 0x0041B510)
     virtual void unknown_slot297(int arg1) {}                   // slot 297 (kept copy 0x0041B520)
-    CellStruct unknown_4cca40(CellStruct const &cell, int arg2); // 0x004CCA40
+    CellStruct unknown_4cca40(CellStruct const &cell, bool arg2); // 0x004CCA40 (the cell to head for; arg2 passed on to slot 27)
     CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
     bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260
     bool unknown_4cc400(int arg1);                              // 0x004CC400
@@ -233,6 +234,17 @@ public:
     void unknown_4c8b00();                                      // 0x004C8B00 (next queued destination; UnitClass slot 261)
     bool unknown_4c8d60();                                      // 0x004C8D60 (slot 91 == 7)
     void unknown_4cdb60();                                      // 0x004CDB60 (+0x4B8 from +0x4BC's cell)
+    void Unknown_004CD9B0();                                    // 0x004CD9B0 (clears +0x490 and +0x494)
+    void unknown_4cb110(WaypointClass *waypoint);               // 0x004CB110 (heads for a waypoint of the path; FootClass slot 93)
+    BuildingClass *unknown_4c45b0();                            // 0x004C45B0 (an adjacent Overpowerable building of the same owner)
+    bool unknown_4c8d00(HouseClass *house);                     // 0x004C8D00 (free to recruit: no team, an idle mission, +0x379)
+    FootClass *unknown_4ccfc0();                                // 0x004CCFC0 (a passenger leaves this transport)
+    void unknown_4ccf20(FootClass *passenger);                  // 0x004CCF20 (a given passenger leaves; never called)
+    void unknown_4c4c30();                                      // 0x004C4C30 (approach the target; hypothesis: Approach_Target)
+    bool unknown_4c3000(CellStruct dest, int arg2, int arg3);   // 0x004C3000 (plans a path to dest; hypothesis: Basic_Path)
+    struct UnknownPathType *Unknown_004BB350(CellStruct *dest, int *buffer, int length, int arg4, int arg5, int arg6);  // 0x004BB350 (hypothesis: Find_Path)
+    void unknown_4c9a40(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);  // 0x004C9A40 (the shadow draw; AircraftClass, UnitClass)
+    void Unknown_004CCE80(FootClass *passenger);                // 0x004CCE80 (a passenger enters this transport)
     virtual int unknown_slot298();                              // slot 298 0x004C86D0 (0)
     virtual TechnoClass *unknown_slot299(DynamicVectorClass<TechnoTypeClass *> const *types, int arg2, int arg3);  // (hypothesis: the nearest dock of any of the types)   // slot 299 (AircraftClass 0x0041B1E0: ret 0xC, returns +0x5B4)
     virtual TechnoClass *unknown_slot300(TechnoTypeClass *type, int arg2, int arg3, int *score);   // slot 300 0x004CD760
@@ -274,8 +286,11 @@ public:
     TeamClass *Team;                            // +0x4C4
     AbstractClass *unknown_4c8;   // +0x4C8 (swizzled)
     AbstractClass *unknown_4cc;   // +0x4CC (swizzled)
-    int unknown_4d0;                            // +0x4D0
-    char unknown_4d4[0x530 - 0x4D4];
+    union {
+        int unknown_4d0;                        // +0x4D0 (the first path facing, -1 none)
+        int Path[24];                           // +0x4D0 path facings (FootClass 0x004C3000)
+    };
+
     CDTimerClass<FrameTimerClass> unknown_530; // +0x530
     int unknown_53c;                            // +0x53C
     CDTimerClass<FrameTimerClass> unknown_540; // +0x540
@@ -349,5 +364,59 @@ inline int Coord_Length(CoordStruct const &coord)
     double x = coord.X;
     return (int)unknown_sqrt_4ba410(x * x + y * y + z * z);
 }
+
+// The sum of two points (an inline helper, as BuildingClass's Point_Sum;
+// Point2D's own operator+ is out of line; FootClass slot 246 and 0x004C9A40).
+inline Point2D Point2D_Sum(Point2D const &a, Point2D const &b)
+{
+    return Point2D(a.X + b.X, a.Y + b.Y);
+}
+
+// The same length with the terms loaded Y, Z, X and summed X, Z, Y (FootClass
+// slot 144; the order of Westwood's Distance() as BuildingClass expands it).
+inline int Offset_Length(CoordStruct const &coord)
+{
+    double y = coord.Y;
+    double z = coord.Z;
+    double x = coord.X;
+    return (int)unknown_sqrt_4ba410(x * x + z * z + y * y);
+}
+
+// A unit (only the member FootClass slot 303 reads; stand-in for
+// shared/unit.hpp, which defines RA2_SHARED_UNIT_HPP).
+#ifndef RA2_UNIT_FULL
+#ifndef RA2_SHARED_UNIT_TYPE_HPP
+class UnitTypeClass : public TechnoTypeClass {
+public:
+    char unknown_b90[0xBAA - 0xB90];
+    bool DeployToFire;                          // +0xBAA
+};
+#endif
+class UnitClass : public FootClass {
+public:
+    int unknown_5a8;                            // +0x5A8 (-1)
+    UnitTypeClass *Type;                        // +0x5AC
+    FootClass *unknown_5b0;                     // +0x5B0 the next unit of a convoy (FootClass 0x004C3000; hypothesis)
+    int unknown_5b4;                            // +0x5B4 (-1; FootClass slot 303 halves the speed when set)
+    bool unknown_5b8;                           // +0x5B8 (FootClass 0x004C3000: the convoy does not follow)
+};
+#endif
+
+// The path a search returns (0x20 bytes; FootClass 0x004C3000 copies it
+// whole to slot 305; hypothesis: Westwood's PathType).
+struct UnknownPathType {
+    int unknown_00;
+    int unknown_04;                             // +0x04 (nonzero: a path was found)
+    int Length;                                 // +0x08 facings in the buffer
+    int unknown_0c[5];
+};
+// The path estimator at 0x008315C8 (0x0042AA30: the length of a path
+// between two cells for a unit; hypothesis).
+struct UnknownPathEstimator {
+    int Unknown_0042AA30(CellStruct const &from, CellStruct const &to, FootClass *foot, bool from_bridge, bool to_bridge, int arg6);
+};
+extern UnknownPathEstimator unknown_path_estimator_8315c8;
+// Movement zones by MovementZone (0x007A1200; hypothesis).
+extern int unknown_zone_table_7a1200[];
 
 #endif

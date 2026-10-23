@@ -39,6 +39,8 @@
 #include "shared/random.hpp"
 
 class TechnoClass;
+class FootClass;
+class InfantryClass;
 
 // Two words cleared together (constructor 0x00713340, destructor
 // 0x00713350 are out of line).
@@ -88,6 +90,7 @@ public:
     bool unknown_496b30() const;        // 0x00496B30 (+0x18 set, or +0x19 is 1)
     bool unknown_496b50() const;        // 0x00496B50 (neither +0x18 nor +0x19 set)
     void unknown_496bc0(double time);   // 0x00496BC0 (starts a timed change; UnitClass slot 145 passes DeployTime)
+    void unknown_496b70(double time);   // 0x00496B70 (the reverse timed change; AircraftClass slot 95 passes DeployTime)
     int unknown_00;
     int unknown_04;
     UnknownTimer423F60 Timer;           // +0x08
@@ -195,6 +198,8 @@ public:
     UnknownCargo(NoInitClass const &noinit) {}
     ObjectClass *unknown_468a10() const;    // 0x00468A10 (the first passenger)
     ObjectClass *unknown_4689f0();          // 0x004689F0 (detaches the first passenger)
+    void Unknown_00468960(FootClass *passenger);    // 0x00468960 (adds a passenger; InfantryClass slot 93)
+    void Unknown_00468A70(FootClass *passenger);    // 0x00468A70 (removes a given passenger; FootClass 0x004CCF20)
     int Count;                              // +0x00
     ObjectClass *Object;                    // +0x04
 };
@@ -225,16 +230,37 @@ class BuildingClass;
 // A tube (Westwood's TubeClass: the entry cell's tube, 0x0047A130; layout
 // from FootClass slot 77, hypothesis): the exit cell and the exit facing.
 struct UnknownTube47A130 {
-    char unknown_00[0x28];
+    char unknown_00[0x24];
+    CellStruct unknown_24;              // +0x24 (the entry cell; InfantryClass slot 101 compares it with the exit)
     CellStruct unknown_28;              // +0x28 (the exit cell; hypothesis)
     int unknown_2c;                     // +0x2C (the exit facing; hypothesis)
 };
+// A cell's occupation flags (Westwood's OccupyStruct: bits and the byte).
+union UnknownCellOccupy {
+    struct {
+        unsigned Center : 1;
+        unsigned NW : 1;
+        unsigned NE : 1;
+        unsigned SW : 1;
+        unsigned SE : 1;
+        unsigned Vehicle : 1;
+        unsigned Monolith : 1;
+        unsigned Building : 1;
+    } Occupy;
+    unsigned char Composite;
+};
 class UnknownCellClass {
 public:
+    UnknownCellClass *Unknown_00476AC0(int facing);  // 0x00476AC0 (the adjacent cell toward a facing)
+    int Unknown_0047CE70();             // 0x0047CE70 (the tiberium damage of the cell; FootClass::AI)
     bool unknown_47c2e0(int house);     // 0x0047C2E0
     bool unknown_47c300(int house);     // 0x0047C300 (FootClass slot 26: the house's index)
     void unknown_47bb30();              // 0x0047BB30 (TechnoClass slot 93)
     void unknown_476b20(int house, int value);  // 0x00476B20 (TechnoClass 0x006D95A0/0x006D95D0)
+    bool Unknown_0047C200();            // 0x0047C200 (FootClass 0x004C3000)
+    bool Unknown_0047CDD0();            // 0x0047CDD0 (the land allows standing here; FootClass 0x004C4C30)
+    bool Unknown_0047BB10();            // 0x0047BB10 (FootClass 0x004C4C30)
+    bool Unknown_00479CF0();            // 0x00479CF0 (InfantryClass 0x00508DD0)
     TechnoClass *Unknown_00471660(Point2D const &offset, int arg2, int arg3);   // 0x00471660 (an object in the cell; FootClass slot 309)
     bool Unknown_00478760(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);   // 0x00478760 (FootClass slot 309)
     int Unknown_0047A230();             // 0x0047A230 (a docking score; FootClass 0x004CB8F0)
@@ -242,12 +268,26 @@ public:
     void Unknown_0047C370(int house);   // 0x0047C370 (FootClass slot 286)
     UnknownTube47A130 *Unknown_0047A130();  // 0x0047A130 (the cell's tube: index +0x116 into 0x008661CC)
     BuildingClass *Unknown_004717B0();  // 0x004717B0 (the building in the cell)
+    CoordStruct Unknown_004764B0(CoordStruct const &coord, int alternate, bool arg3);  // 0x004764B0 (a free spot near coord; InfantryClass slot 53)
+
+    FootClass *Unknown_00473E30(bool alt);  // 0x00473E30 (the unit in the cell; Cell_Unit)
+    FootClass *Unknown_00473E80(bool alt);  // 0x00473E80 (the aircraft in the cell; Cell_Aircraft)
+    void Unknown_00476920(CoordStruct const *coord, bool arg2, bool arg3, bool alt);  // 0x00476920 (scatters the occupants)
 
     char unknown_000[0x24];
     CellStruct unknown_24;              // +0x024 (the cell's coordinates)
-    char unknown_028[0xE4 - 0x28];
+    char unknown_028[0x38 - 0x28];
+    int unknown_38;                     // +0x038 (the iso tile index; InfantryClass slot 93 tests the bridge tiles)
+    TagClass *unknown_3c;               // +0x03C (the cell's tag; FootClass slot 93 springs it)
+    char unknown_040[0x44 - 0x40];
+    int unknown_44;                     // +0x044 (the overlay, -1 none)
+    char unknown_048[0x50 - 0x48];
+    int unknown_50;                     // +0x050 (a house index: the overlay's owner; InfantryClass slot 101)
+    int unknown_54;                     // +0x054 (a house index: the occupying owner, -1 none)
+    int unknown_58;                     // +0x058 (the same on the bridge level)
+    char unknown_05c[0xE4 - 0x5C];
     ObjectClass *unknown_e4;            // +0x0E4 (the first object in the cell; ObjectClass +0x30 links the rest)
-    char unknown_0e8[0xEC - 0xE8];
+    ObjectClass *unknown_e8;            // +0x0E8 (the first object on the bridge level)
     int unknown_ec;                     // +0x0EC (a land type)
     char unknown_0f0[0x11B - 0xF0];
     char unknown_11b;                   // +0x11B (the height level)
@@ -256,16 +296,23 @@ public:
     unsigned char unknown_11e;          // +0x11E
     char unknown_11f[0x122 - 0x11F];
     char unknown_122;                   // +0x122 (a count of units around; FootClass slot 52 decrements it)
-    char unknown_123[0x12C - 0x123];
+    char unknown_123[0x124 - 0x123];
+    UnknownCellOccupy unknown_124;      // +0x124 (occupation: 0x1C the three spots; InfantryClass slots 93, 101)
+    UnknownCellOccupy unknown_128;      // +0x128 (the same on the bridge level)
     unsigned int unknown_12c;           // +0x12C flags (bit 4: TechnoClass slot 93 reveals to the player)
     char unknown_130[0x140 - 0x130];
     unsigned int Flags;                 // +0x140 (0x100: a bridge cell)
 };
 
-// The cell object at a coordinate (UnknownMap8324E0::Unknown_00548000).
+// The cell object at a coordinate (UnknownMap8324E0::Cell_At).
 inline UnknownCellClass *Map_Cell(CoordStruct const &coord)
 {
-    return (UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(coord);
+    return (UnknownCellClass *)&unknown_map_8324e0.Cell_At(coord);
+}
+// The cell object at a cell position (UnknownMap8324E0::Unknown_00548070).
+inline UnknownCellClass *Map_Cell_At(CellStruct const &cell)   // (named apart from map_cell_view.hpp's Map_Cell, which returns CellClass &)
+{
+    return (UnknownCellClass *)unknown_map_8324e0.Unknown_00548070(cell);
 }
 
 // Sound effects: enabled flag (0x007D88D6), the effect generator
@@ -283,6 +330,7 @@ extern CDTimerClass<FrameTimerClass> unknown_timer_ac0178;  // 0x00AC0178
 // The owned object at +0x230 (only +0x24 is read here).
 class UnknownTechno230 : public AbstractClass {
 public:
+    void Unknown_004681E0();            // 0x004681E0 (FootClass slot 60)
     int unknown_24;                     // +0x24
 };
 
@@ -375,7 +423,7 @@ public:
     virtual bool unknown_slot161();                                  // slot 161 (+0x284) 0x006C8EF0
     virtual UnknownFacingDir unknown_slot162();                       // slot 162 (+0x288) 0x004CDDF0 (kept copy elsewhere)
     virtual bool unknown_slot163();                                   // slot 163 (+0x28C) 0x006CD670
-    virtual int unknown_slot164();                                  // slot 164 (+0x290) 0x006D6E60
+    virtual int unknown_slot164();                                  // slot 164 (+0x290) 0x006D6E60 (returns in eax; Foot6 reads al in FootClass::AI)
     virtual double unknown_slot165();                           // slot 165 (+0x294) 0x006D3EA0
     virtual int unknown_slot166();                                  // slot 166 (+0x298) 0x006D3ED0
     virtual int unknown_slot167();                                  // slot 167 (+0x29C) 0x006D5850
@@ -495,6 +543,9 @@ public:
     void unknown_6d1420(UnknownTechno408 *value);              // 0x006D1420
     UnknownTechno408 *unknown_6d1430() const;                   // 0x006D1430
     void unknown_6d6e50(AbstractClass *value);                  // 0x006D6E50
+    void Unknown_006D9610(AbstractClass *cell);                 // 0x006D9610 (InfantryClass slot 93: an occupied building, its cell)
+    void unknown_6d7f70();                                      // 0x006D7F70 (FootClass::AI, after the movement)
+    int Unknown_006D21E0(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);  // 0x006D21E0 (the shadow draw; FootClass 0x004C9A40)
     int unknown_6d6750();                                       // 0x006D6750
     bool unknown_6d83d0();                                      // 0x006D83D0
     bool unknown_6d83e0();                                      // 0x006D83E0
@@ -508,6 +559,11 @@ public:
     bool Unknown_006D8640(WeaponStruct *weapon);                // 0x006D8640 (InfantryClass slot 137)
     void unknown_6c8300();                                      // 0x006C8300
     void unknown_6d7f30();                                      // 0x006D7F30
+    // Draws a shape frame (0x006D1510; ret 0x3C, fifteen arguments; names
+    // hypotheses; BuildingClass slot 68).
+    void unknown_6d1510(void const *shape, int drawer, Point2D const *point, Rect const *bounds, int arg5, int arg6,
+                        int z, int arg8, int arg9, int height, int arg11, int arg12, int arg13, int arg14, int arg15);
+    int unknown_6d86f0(int value);                              // 0x006D86F0 (adjusts the slot 254 value when slot 203 holds; BuildingClass slot 79)
     void unknown_6cdc00(HouseClass *house);                     // 0x006CDC00 (sets House; +0x372 when it is the player's)
     void unknown_6d95a0(UnknownCellClass *cell);                // 0x006D95A0
     void unknown_6d95d0(UnknownCellClass *cell);                // 0x006D95D0
@@ -680,8 +736,13 @@ class BuildingClass : public TechnoClass {
 public:
     int unknown_4532f0();               // 0x004532F0
     bool Unknown_00452EB0(TechnoClass *techno);     // 0x00452EB0 (whether techno may enter; InfantryClass slot 132)
+    void Unknown_004536D0(InfantryClass *infantry);     // 0x004536D0 (an Assaulter enters; InfantryClass 0x005094B0)
     BuildingTypeClass *Type;            // +0x418 (AircraftClass slots 28/101)
     void unknown_44d070(int damaged);   // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
+    char unknown_41c[0x4EC - 0x41C];
+    int unknown_4ec;                    // +0x4EC (a laser fence's state; FootClass slot 93: below 8 it hurts)
+    char unknown_4f0[0x554 - 0x4F0];
+    DynamicVectorClass<InfantryClass *> unknown_554;    // +0x554 (the occupants; InfantryClass 0x005094B0)
 };
 #else
 class BuildingClass;
@@ -712,7 +773,13 @@ extern unsigned int unknown_ac01cc;     // 0x00AC01CC (frames between target sca
 // member holding a cell's overlay (+0x44).
 class UnknownOverlayType {
 public:
-    char unknown_000[0x285];
+    char unknown_000[0x270];
+    int unknown_270;                        // +0x270 (a house index; InfantryClass slot 101: compared with the cell's +0x11E >> 4)
+    char unknown_274[0x278 - 0x274];
+    bool unknown_278;                       // +0x278 (InfantryClass slot 101: a wall)
+    char unknown_279;
+    bool unknown_27a;                       // +0x27A (InfantryClass slot 101)
+    char unknown_27b[0x285 - 0x27B];
     bool unknown_285;                       // +0x285
 };
 extern DynamicVectorClass<UnknownOverlayType *> unknown_overlay_types_a35de8;   // 0x00A35DE8 (OverlayTypes)

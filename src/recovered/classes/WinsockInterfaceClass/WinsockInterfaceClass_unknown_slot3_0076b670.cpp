@@ -5,7 +5,7 @@
 // @ref __imp__PostMessageA@16=0079a4a0
 // @ref ?unknown_window_b263d8@@3PAXA=00b263d8
 // @ref ?WWKeyboard@@3PAVWWKeyboardClass@@A=00832468
-// @ref ?Check@WWKeyboardClass@@QAEGXZ=005322d0
+// @ref ?Check@WWKeyboardClass@@QAE?AW4KeyNumType@@XZ=005322d0
 // @ref ?Get_New_Out_Buffer@WinsockInterfaceClass@@QAEPAVWinsockBufferType@1@_N@Z=0076b3a0
 
 void WinsockInterfaceClass::unknown_slot3(void *buf, int buflen, void *address, int addresslen, bool alternate, unsigned char arg6, unsigned short arg7)

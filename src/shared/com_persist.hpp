@@ -9,6 +9,7 @@
 
 #include "shared/com_api.hpp"
 #include "shared/crt_memory.hpp"
+#include "shared/win32_api.hpp"
 
 typedef int BOOL;
 #define S_OK ((HRESULT)0L)
@@ -32,8 +33,21 @@ struct __declspec(novtable) ISequentialStream : public IUnknown {
     virtual HRESULT __stdcall Write(void const *buffer, unsigned long size, unsigned long *written) = 0;
 };
 
-// The remaining IStream slots (Seek .. Clone) are not used by recovered code.
+// LARGE_INTEGER: shared/win32_api.hpp.
+
+struct STATSTG;
+
 struct __declspec(novtable) IStream : public ISequentialStream {
+    virtual HRESULT __stdcall Seek(LARGE_INTEGER move, unsigned long origin, ULARGE_INTEGER *position) = 0;
+    virtual HRESULT __stdcall SetSize(ULARGE_INTEGER size) = 0;
+    virtual HRESULT __stdcall CopyTo(IStream *stream, ULARGE_INTEGER size, ULARGE_INTEGER *read,
+                                     ULARGE_INTEGER *written) = 0;
+    virtual HRESULT __stdcall Commit(unsigned long flags) = 0;
+    virtual HRESULT __stdcall Revert() = 0;
+    virtual HRESULT __stdcall LockRegion(ULARGE_INTEGER offset, ULARGE_INTEGER size, unsigned long type) = 0;
+    virtual HRESULT __stdcall UnlockRegion(ULARGE_INTEGER offset, ULARGE_INTEGER size, unsigned long type) = 0;
+    virtual HRESULT __stdcall Stat(STATSTG *stat, unsigned long flags) = 0;
+    virtual HRESULT __stdcall Clone(IStream **stream) = 0;
 };
 
 struct __declspec(novtable) IPersist : public IUnknown {

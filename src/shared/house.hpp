@@ -155,6 +155,7 @@ public:
     virtual int Size_Of() const;
     void Add_Waypoint(int waypoint);        // 0x00724E30 (hypothesis)
     WaypointClass *Get_Waypoint(int index); // 0x00724D60 (hypothesis)
+    WaypointClass *Unknown_00724F80(WaypointClass *waypoint);   // 0x00724F80 (the waypoint after one; FootClass slot 194; hypothesis)
     void unknown_func_724d80(CoordStruct const &coord);   // 0x00724D80 (adds a waypoint at a coordinate; hypothesis)
     char unknown_24[0x38 - 0x24];
     int Count;                              // +0x38 waypoints (hypothesis)
@@ -269,6 +270,7 @@ public:
     float Cost_Multiplier(TechnoTypeClass const *type);    // 0x004F5960
     bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
     bool Unknown_004F52F0();                               // 0x004F52F0
+    double Unknown_004F5A20(TechnoTypeClass *type);       // 0x004F5A20 (a speed factor for a type; FootClass slot 303)
     CellStruct Unknown_004EB270(FootClass *foot);          // 0x004EB270 (a cell for a unit to guard; FootClass slot 144)
     bool Unknown_0051FC80();                               // 0x0051FC80 (FootClass slot 53: the locomotor powers off when it holds; hypothesis: ion storm)
     double Tiberium_Fraction() const;                      // 0x004E2DF0 (stored tiberium over capacity)
@@ -321,6 +323,11 @@ public:
     bool unknown_func_4ed140(CellStruct const &cell);      // 0x004ED140 (no other path has a waypoint there)
     WaypointClass *unknown_func_4ed200(CellStruct const &cell);   // 0x004ED200 (a waypoint in the cell, else 0)
     void unknown_func_4eaba0(TechnoClass *techno);         // 0x004EABA0
+    void unknown_func_4e8640();                            // 0x004E8640 (BuildingClass slot 52)
+    AbstractClass *unknown_func_4eb360(CoordStruct const &coord);   // 0x004EB360 (a target near a coordinate; AircraftClass slot 129)
+    void unknown_func_4f3f40(BuildingClass *building);     // 0x004F3F40 (BuildingClass slot 52: a building left)
+    void unknown_func_4f3160();                            // 0x004F3160 (BuildingClass slot 52, threat-rating node)
+    void unknown_func_4f3170(int kind, bool naval, int arg3);  // 0x004F3170 (BuildingClass slot 52, a factory left)
     void unknown_func_4eac70(TechnoClass *techno);         // 0x004EAC70
     bool Is_Allowed_To_Ally(HouseClass *house);            // 0x004EC4E0 (name hypothesis)
     static void unknown_func_4ec5e0();                     // 0x004EC5E0
@@ -335,6 +342,7 @@ public:
     void unknown_func_4e7ee0(int arg1);                    // 0x004E7EE0
     void unknown_func_4e82c0();                            // 0x004E82C0
     FactoryClass *unknown_func_4eb580(int kind, bool naval, int arg3); // 0x004EB580 (the factory per kind)
+    void unknown_func_4e64f0(int kind, int index, int arg3);   // 0x004E64F0 (abandons production of a type; BuildingClass slot 54)
     void unknown_func_4eb620(int kind, bool naval, int arg3); // 0x004EB620
     void unknown_func_4eb6d0(int kind, bool naval, int arg3); // 0x004EB6D0
     bool unknown_func_4eb770(int kind, bool naval, int arg3); // 0x004EB770

@@ -58,6 +58,8 @@ extern "C" void *__cdecl memset(void *destination, int value, unsigned int count
 
 #include "shared/wstring.hpp"
 
+struct GUID;
+
 void *__cdecl operator new(unsigned int size);
 void __cdecl operator delete(void *block);
 
@@ -372,6 +374,8 @@ int __fastcall Read_Line(Straw &file, char *buffer, int length, bool &eof);
 
 // Value types read and written by the INIClass typed accessors. Field names
 // are hypotheses; only the layouts (consecutive 32-bit members) are observed.
+struct Point2D;
+
 struct INIRect {
     int X;          // +0x00
     int Y;          // +0x04
@@ -466,6 +470,14 @@ public:
     int Section_Count() const;
     int Entry_Count(char const *section) const;
     INIEntry *Find_Entry(char const *section, char const *entry) const;
+    // Westwood's Is_Present: the section (or the entry in it) exists.
+    bool Is_Present(char const *section, char const *entry = 0) const
+    {
+        if (entry == 0) {
+            return Find_Section(section) != 0;
+        }
+        return Find_Entry(section, entry) != 0;
+    }
     int Entry_Count(Wstring const &section) const;
     char const *Get_Entry(char const *section, int index) const;
     Wstring Get_Entry(Wstring const &section, int index) const;
@@ -494,10 +506,14 @@ public:
     bool Put_Time(char const *section, char const *entry, int ticks);
     int Get_Hex(char const *section, char const *entry, int defvalue = 0) const;
     double Get_Double(char const *section, char const *entry, double defvalue = 0.0) const;
+    // A class ID written as text (0x0050DA00).
+    GUID Get_UUID(char const *section, char const *entry, GUID defvalue) const;
     bool Get_Bool(char const *section, char const *entry, bool defvalue = false) const;
     INIRect Get_Rect(char const *section, char const *entry, INIRect const &defvalue) const;
     INIRect Get_Rect(Wstring const &section, Wstring const &entry, INIRect const &defvalue) const;
-    INIPoint2D Get_Point(char const *section, char const *entry, INIPoint2D const &defvalue) const;
+    // 0x0050F670: returns a Point2D (through a hidden pointer: Point2D has
+    // constructors).
+    Point2D Get_Point(char const *section, char const *entry, Point2D const &defvalue) const;
     INIPoint2D Get_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &defvalue) const;
     INIPoint3D Get_Point(char const *section, char const *entry, INIPoint3D const &defvalue) const;
     INIPoint3D Get_Point(Wstring const &section, Wstring const &entry, INIPoint3D const &defvalue) const;
