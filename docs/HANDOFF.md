@@ -32,14 +32,17 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Current (2026-10-23)
 
-Landed: the screen layer (Display, Radar, Mouse, Tab, Power, Sidebar, Scroll;
-TechnoType2 s1/s2b), EventClass constructors, TAction 0x6B1EC0/0x6B1F90,
-CCToolTip methods and the 0x8399B0 global as `CCToolTip *ToolTips`. Queued:
-Objs9 `objslots-3` (Aircraft 1359 + ObjectClass slots), Unit8 rename set
-(slot 261, Draw_Matrix pointers), TechnoType2 s3 (slot 70 as `(bool, bool)`),
-the Codex pilot's eight plans (`build/class-work/codex1/`, built on Windows,
-checked here with `check_plans.sh`; its events/drive/Display plans overlap
-landed or in-flight work). A shared header that gains a `wchar_t` use brings
+Landed: the screen layer, EventClass constructors, TAction members, CCToolTip
+and `CCToolTip *ToolTips`; Aircraft 1359 + ObjectClass slots; BuildingLight
+bl-3 with `CoordStruct::operator-` as a member (BuildingClass slot 129's
+`UnknownVector3` difference is `Coord_Difference`); the Codex pilot's
+CounterClass, TaskForceEntry, FactoryClass rates, description names, alpha
+blends and (via Objs9) the COM connection-point unit. Queued: Unit8 rename set
+(`build/class-work/Unit8/ren/READY`) then `unit-plan-k31`; TechnoType2 s3
+(slot 70 as `(bool, bool)`). Codex workers on Windows coordinate through
+`C:\ra2\coordination\ra2-recovery-w1` and check with `check_plans.py`
+(portable port of `check_plans.sh`). Parked: BulletClass 0x461C10 (exact only
+with a register-steering cast; best honest 90.8). A shared header that gains a `wchar_t` use brings
 the `_WCHAR_T_DEFINED` typedef block.
 
 ## Next work, in order

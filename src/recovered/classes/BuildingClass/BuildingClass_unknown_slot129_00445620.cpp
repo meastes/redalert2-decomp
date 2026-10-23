@@ -29,7 +29,7 @@
 // @ref ?In_Radio_Contact@RadioClass@@QBE_NXZ=00636f10
 
 // The difference of two coordinates (an inline helper).
-inline UnknownVector3 operator-(CoordStruct const &a, CoordStruct const &b)
+inline UnknownVector3 Coord_Difference(CoordStruct const &a, CoordStruct const &b)
 {
     return UnknownVector3(a.X - b.X, a.Y - b.Y, a.Z - b.Z);
 }
@@ -76,7 +76,7 @@ check_occupants:
                 }
                 if (techno != 0 && active) {
                     if (techno->unknown_slot91() == 7) {
-                        UnknownVector3 distance = Center_Coord() - techno->Center_Coord();
+                        UnknownVector3 distance = Coord_Difference(Center_Coord(), techno->Center_Coord());
                         if (distance.Length() < 0x40
                             && unknown_slot150(0x13, techno) == 1) {
                             unknown_slot116(0x14, false);

@@ -8,6 +8,11 @@
 struct CoordStruct {
     CoordStruct() {}
     CoordStruct(int x, int y, int z) : X(x), Y(y), Z(z) {}
+    // Member-wise difference (0x004348F0 is the out-of-line copy the BuildingLight unit keeps).
+    CoordStruct operator-(CoordStruct const &coord) const
+    {
+        return CoordStruct(X - coord.X, Y - coord.Y, Z - coord.Z);
+    }
     // Member-wise sum (AnimClass::Center_Coord, 0x00420D90).
     CoordStruct operator+(CoordStruct const &coord) const
     {

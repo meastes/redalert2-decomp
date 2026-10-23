@@ -146,7 +146,7 @@ def composite_pass(plan, inventory, existing, catalog, audit=None):
                        entry_references=base_row.get('entry_references') or [],
                        status='plan-stated bound: ' + item.get('bound_evidence', 'unspecified'))
             chosen = (PASSES[0], row)
-        for directory in ([] if chosen else PASSES):
+        for directory in ([] if chosen else PASSES + sorted(INVENTORY.glob('composite-*'))):
             row = inventory.rows(directory).get(entry)
             if not row or not row['contiguous'] or len(row['ranges']) != 1 or int(row['ranges'][0]['start'], 16) != entry:
                 continue

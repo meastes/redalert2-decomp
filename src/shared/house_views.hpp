@@ -48,17 +48,7 @@ struct UnknownSuperView {
 // SuperClass and SuperWeaponTypes (0x00A40338): shared/super.hpp.
 #include "shared/super.hpp"
 
-// A connection point of a COM connection point container (RTTI
-// ConnectionPointClass, vtable 0x0079E63C; 0x34 bytes).
-class ConnectionPointClass : public IConnectionPoint {
-public:
-    ConnectionPointClass(GUID const &iid, IUnknown *container);   // 0x00492A70
-    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-    virtual HRESULT __stdcall GetConnectionInterface(GUID *iid);
-    char unknown_04[0x34 - 4];
-};
+#include "shared/connection_points.hpp"
 extern "C" GUID const IID_IConnectionPoint;     // 0x007AFD10 (UUID.LIB)
 extern "C" GUID const unknown_iid_7a1ac0;       // 0x007A1AC0 (the house's outgoing interface)
 

@@ -6,14 +6,6 @@
 // The position follows the bounce state; returns the step's result.
 #include "shared/anim.hpp"
 
-// The offset between two coordinates (the guarded copy shared/foot.hpp also has).
-#ifndef RA2_COORD_MINUS
-#define RA2_COORD_MINUS
-inline CoordStruct operator-(CoordStruct const &left, CoordStruct const &right)
-{
-    return CoordStruct(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
-}
-#endif
 #include "shared/crt_memory.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Unknown_004370E0@UnknownBounce@@QAEHXZ=004370e0
