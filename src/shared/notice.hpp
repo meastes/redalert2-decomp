@@ -5,7 +5,10 @@
 
 class INoticeSink {
 public:
-    virtual bool __stdcall INoticeSink_Unknown(long value) = 0;
+    // thiscall with two arguments: InfantryClass's override 0x00509590 takes
+    // `this` in ecx and the code at [esp+4] (ret 8); TabClass 0x006A2020 reads
+    // the code at [esp+4] too. Argument names are hypotheses.
+    virtual bool INoticeSink_Unknown(int code, int arg) = 0;
 };
 
 class INoticeSource {

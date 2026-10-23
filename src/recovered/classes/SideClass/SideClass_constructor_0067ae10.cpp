@@ -30,7 +30,7 @@
 // @ref ?ID@?$DynamicVectorClass@H@@UAEHPBH@Z=0046ccb0
 // @ref ?ID@?$VectorClass@H@@UAEHABH@Z=0046d190
 // @ref ?ID@?$VectorClass@H@@UAEHPBH@Z=0046d1d0
-// @ref ?INoticeSink_Unknown@AbstractClass@@UAG_NJ@Z=00410320
+// @ref ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z=00410320
 // @ref ?INoticeSource_Unknown@AbstractClass@@UAGXXZ=00410330
 // @ref ?Init@AbstractClass@@UAEXXZ=00410210
 // @ref ?IsDirty@AbstractClass@@UAGJXZ=004101f0

@@ -60,7 +60,7 @@
 // @ref ?ID@?$VectorClass@PAVInfantryTypeClass@@@@UAEHPBQAVInfantryTypeClass@@@Z=004faa70
 // @ref ?ID@?$VectorClass@PAVUnitTypeClass@@@@UAEHABQAVUnitTypeClass@@@Z=004fae00
 // @ref ?ID@?$VectorClass@PAVUnitTypeClass@@@@UAEHPBQAVUnitTypeClass@@@Z=004fae40
-// @ref ?INoticeSink_Unknown@AbstractClass@@UAG_NJ@Z=00410320
+// @ref ?INoticeSink_Unknown@AbstractClass@@UAE_NHH@Z=00410320
 // @ref ?INoticeSource_Unknown@AbstractClass@@UAGXXZ=00410330
 // @ref ?Init@AbstractClass@@UAEXXZ=00410210
 // @ref ?IsDirty@HouseTypeClass@@UAGJXZ=004f9f50
