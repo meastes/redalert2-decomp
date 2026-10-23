@@ -8,12 +8,8 @@
 #define VECTOR_IMPLEMENT_ALL
 #endif
 #include "shared/vector_class.hpp"
+#include "shared/veinhole.hpp"
 
-// Only the members this unit defines; the layout is not recovered here.
-class VeinholeMonsterClass {
-public:
-    static DynamicVectorClass<VeinholeMonsterClass *> Array;   // 0x00AD0748
-};
 
 DynamicVectorClass<VeinholeMonsterClass *> VeinholeMonsterClass::Array;
 // @ref ??3@YAXPAX@Z=00781d3b

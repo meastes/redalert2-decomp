@@ -15,6 +15,8 @@
 #define RA2_SHARED_AUDIO_HPP
 
 #include "shared/dsound_api.hpp"
+#include "shared/debug_printf.hpp"
+#include "shared/random.hpp"
 
 struct AudioChannel;
 struct AudioDevice;
@@ -258,7 +260,7 @@ struct AudioBag {
 struct AudioBank;
 
 struct AudioBankEntry : AudioListNode {
-    AudioSource *Get_Source();      // 0x00402030
+    AudioSource *__fastcall Get_Source();      // 0x00402030
     int unknown_0c;                 // +0x0C nonzero while in use
     int unknown_10;
     int Id;                         // +0x14
@@ -285,6 +287,7 @@ AudioBankEntry *__fastcall Audio_Bank_Load(AudioBank *bank, int id);            
 int __fastcall Audio_Bank_Evict(AudioBank *bank);                                           // 0x00401EF0
 void __fastcall Audio_Bank_Entry_Destroy(AudioBankEntry *entry);                            // 0x00401FC0
 
+int __fastcall Audio_Bag_Find(AudioBag *bag, char const *name);                             // 0x004015C0 index of the entry, -1 if there is none
 void __fastcall Audio_Bag_Destroy(AudioBag *bag);                                           // 0x00401580
 void __fastcall Audio_Bag_Get_Format(AudioBag *bag, int index, AudioFormat *format);        // 0x00401640
 int __fastcall Audio_Bag_Read(AudioBag *bag, void *buffer, int length);                     // 0x004018C0
@@ -788,7 +791,35 @@ void __fastcall Audio_Device_Remove(AudioDevice *device);                       
 // the moment it is queued to the moment it has finished. Events are
 // taken from a pool (or, flagged 0x80, allocated) and kept in a global
 // list; each holds the bank entries (samples) it plays from.
-struct AudioEventType;
+struct AudioEventType : AudioListNode {
+    int unknown_0c;                 // cleared when an event has no samples left to play
+    unsigned int Flags;             // +0x10 AUDIO_EVENT_TYPE_*
+    int unknown_14;                 // +0x14 starts as 0x20
+    AudioLevel VolumeLevel;         // +0x18 (Current at +0x1C is the 16.16 volume)
+    int unknown_40;                 // +0x40 starts as 2
+    char unknown_44[0x48 - 0x44];
+    int unknown_48;                 // +0x48 starts as 3
+    int LoopCount;                  // +0x4C 0: loop forever
+    int unknown_50;                 // +0x50 starts as 10
+    float unknown_54;               // +0x54 starts as 0.2
+    unsigned int unknown_58;        // above 0x20 the event is not played from its samples
+    unsigned int unknown_5c;        // upper bound of the random delay between samples
+    char unknown_60[0x6c - 0x60];
+    char Name[0x1f + 1];            // +0x6C
+    char unknown_8c[0xb4 - 0x8c];
+    int Samples[0x20];              // +0xB4 bag entries (0x004015C0 finds them by name)
+    int SampleCount;                // +0x134
+    int Intro;                      // +0x138 samples played first (0: none)
+    int Outro;                      // +0x13C samples kept for the end
+    char unknown_140[0x148 - 0x140];
+};
+
+enum {
+    AUDIO_EVENT_TYPE_LOOPS = 0x01,
+    AUDIO_EVENT_TYPE_RANDOM = 0x02,         // next sample drawn at random
+    AUDIO_EVENT_TYPE_SEQUENCE = 0x20,
+    AUDIO_EVENT_TYPE_SUSTAIN = 0x40
+};
 
 enum {
     AUDIO_EVENT_STOPPED = 0x01,     // already stopped (its samples are given back)
@@ -805,7 +836,7 @@ struct AudioEvent : AudioListNode {
     AudioEventType *Type;           // +0x24
     AudioBankEntry *Samples[(0xa8 - 0x28) / 4];     // +0x28
     int SampleCount;                // +0xA8
-    int unknown_ac;                 // +0xAC
+    int unknown_ac;                 // +0xAC index of the sample being played
     AudioChannel *Channel;          // +0xB0
     char unknown_b4[0xb8 - 0xb4];
     AudioLevelSet Levels;           // +0xB8
@@ -813,18 +844,44 @@ struct AudioEvent : AudioListNode {
     int volatile unknown_138;
     int unknown_13c;
     __int64 volatile unknown_140;   // +0x140 time the event was started or last resumed
-    char unknown_148[0x154 - 0x148];
+    int unknown_148;                // the source waiting for the delay to pass
+    int unknown_14c;                // frequency the event's channel starts at
+    int unknown_150;                // percent the volume starts below full
     int unknown_154;
     int volatile PauseCount;        // +0x158
     int unknown_15c;
     int unknown_160[(0x1e0 - 0x160) / 4];
     int unknown_1e0;
-    char unknown_1e4[0x268 - 0x1e4];
-    int unknown_268;
-    char unknown_26c[0x278 - 0x26c];
+    int unknown_1e4;                // times the sequence has been replayed
+    int Order[0x20];                // +0x1E8 the order the samples will be played in
+    int unknown_268;                // +0x268 entries left in Order
+    int unknown_26c;                // +0x26C passes played
+    int unknown_270;                // +0x270 next entry of Order
+    int unknown_274;                // +0x274 the sample picked for the whole pass (random events)
     int unknown_278;
     int unknown_27c;
 };
+
+// What the game holds for an event it started: the event, the serial
+// (AudioEvent::unknown_138) and type it had then, and the address of the
+// event bag variable as proof it came from this system. A handle only works
+// while all of that still matches.
+struct AudioEventHandle {
+    AudioEvent *Event;              // +0x00
+    int Serial;                     // +0x04
+    AudioEventType *Type;           // +0x08
+    AudioBag **Token;               // +0x0C &Audio_Event_Bag
+};
+
+// A keyword of the event settings (0x007CCB18, ends with a null name): the
+// flags it turns on.
+struct AudioEventKeyword {
+    char const *Name;
+    unsigned int Flags;
+};
+extern AudioEventKeyword Audio_Event_Keywords[];        // 0x007CCB18
+
+extern AudioListNode Audio_Priority_Lists[][10];         // 0x00830B58 rows of ten lists (0x78 bytes a row); users unknown
 
 extern AudioListNode Audio_Event_List;                  // 0x00830EA0
 extern int Audio_Event_Count;                           // 0x00830FA4
@@ -834,6 +891,18 @@ extern int Audio_Event_Maximum;                         // 0x00830FA8
 extern int Audio_Events_Open;                           // 0x00830FBC
 extern int Audio_Enabled;                               // 0x007CCBD8
 extern int Audio_Event_Serial;                          // 0x007CCBDC
+extern AudioListNode Audio_Event_Type_List;             // 0x00830F70
+extern AudioLevelSet Audio_Event_Levels;                // 0x00830ED8
+extern AudioBag *Audio_Event_Bag;                       // 0x00830FAC
+extern AudioBank *Audio_Event_Bank;                     // 0x00830FB0
+extern AudioDevice *Audio_Event_Device;                 // 0x00830FB4
+void __fastcall Audio_Event_Play_Named(char const *name, int volume);                          // 0x00406680
+int __fastcall Audio_Event_Next_Piece(AudioEvent *event);                                     // 0x00404B90
+int __fastcall Audio_Event_Begin(AudioEvent *event);                                         // 0x004054B0
+void *__fastcall Audio_Find_Listed(int rows);                                               // 0x00404E00 first thing on a list of the first rows, minus 0xA4
+int __fastcall Audio_Events_Init(AudioDevice *device, AudioBag *bag);                         // 0x00403EB0
+AudioSource *__fastcall Audio_Event_Next_Sample(AudioEvent *event);                         // 0x00404790
+AudioSource *__fastcall Audio_Event_Start_Samples(AudioEvent *event);                       // 0x004046E0
 
 void __fastcall Audio_Event_Detach(AudioEvent *event);                                      // 0x00404120
 void __fastcall Audio_Event_Release_Samples(AudioEvent *event);                             // 0x00404D60

@@ -7,7 +7,7 @@
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
 | (discovery: address-named) | 1909 | 57,041 | 0 | 0x004010A0–0x00797198 |
-| [unowned](../src/recovered/unowned/) | 442 | 34,802 | 442 | 0x004011C0–0x0077CB70 |
+| [unowned](../src/recovered/unowned/) | 452 | 36,161 | 452 | 0x004011C0–0x0077CB70 |
 | [classes/FootClass](../src/recovered/classes/FootClass/) | 99 | 21,723 | 95 | 0x0041B470–0x004CDE10 |
 | [classes/CCINIClass](../src/recovered/classes/CCINIClass/) | 80 | 12,184 | 80 | 0x004696B0–0x0046CA80 |
 | [classes/BuildingClass](../src/recovered/classes/BuildingClass/) | 60 | 11,553 | 60 | 0x00438C20–0x004D3450 |
@@ -97,6 +97,7 @@
 | [classes/ParasiteClass](../src/recovered/classes/ParasiteClass/) | 12 | 1,210 | 12 | 0x00606120–0x00607DE0 |
 | [classes/MSFont](../src/recovered/classes/MSFont/) | 8 | 1,201 | 8 | 0x005B3F20–0x005B4670 |
 | [classes/MixFileClass_CCFileClass](../src/recovered/classes/MixFileClass_CCFileClass/) | 9 | 1,190 | 9 | 0x005952D0–0x00595C60 |
+| [classes/VoxelAnimClass](../src/recovered/classes/VoxelAnimClass/) | 15 | 1,189 | 15 | 0x0040EC40–0x0070DF90 |
 | [classes/EditClass](../src/recovered/classes/EditClass/) | 10 | 1,188 | 8 | 0x004A5550–0x004B2F20 |
 | [classes/AnimClass](../src/recovered/classes/AnimClass/) | 21 | 1,171 | 17 | 0x00420CD0–0x004D44D0 |
 | [classes/TeleportLocomotionClass](../src/recovered/classes/TeleportLocomotionClass/) | 24 | 1,163 | 24 | 0x006DFCA0–0x006E1C70 |
@@ -136,6 +137,7 @@
 | [classes/LocomotionClass](../src/recovered/classes/LocomotionClass/) | 51 | 868 | 50 | 0x004A4BF0–0x0053D610 |
 | [classes/PKPipe](../src/recovered/classes/PKPipe/) | 9 | 857 | 9 | 0x0060FA90–0x0060FDD0 |
 | [classes/VectorClass_InfantryTypeClass_ptr](../src/recovered/classes/VectorClass_InfantryTypeClass_ptr/) | 14 | 851 | 12 | 0x004D5660–0x00652840 |
+| [classes/BuildingLightClass](../src/recovered/classes/BuildingLightClass/) | 14 | 846 | 14 | 0x00434090–0x004D2F50 |
 | [classes/CD](../src/recovered/classes/CD/) | 5 | 846 | 5 | 0x0046E4A0–0x0046E750 |
 | [classes/StaticButtonClass](../src/recovered/classes/StaticButtonClass/) | 8 | 840 | 8 | 0x00698760–0x00698AA0 |
 | [classes/PKStraw](../src/recovered/classes/PKStraw/) | 8 | 835 | 8 | 0x0060FE30–0x00610150 |
@@ -180,6 +182,7 @@
 | [classes/ColorListClass](../src/recovered/classes/ColorListClass/) | 8 | 608 | 8 | 0x0047D7C0–0x0047DF60 |
 | [classes/DynamicVectorClass_MixFileClass_ptr](../src/recovered/classes/DynamicVectorClass_MixFileClass_ptr/) | 9 | 600 | 4 | 0x0040D210–0x0040D720 |
 | [classes/VectorClass_rc_ptr_WorldDominationTour__Conflict](../src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Conflict/) | 7 | 595 | 7 | 0x00726A80–0x00726F10 |
+| [classes/VeinholeMonsterClass](../src/recovered/classes/VeinholeMonsterClass/) | 14 | 594 | 13 | 0x0070F780–0x00712730 |
 | [classes/VectorClass_ButtonFadeEffect_ptr](../src/recovered/classes/VectorClass_ButtonFadeEffect_ptr/) | 9 | 586 | 6 | 0x004A9B50–0x004AA210 |
 | [classes/VectorClass_CCINIClass_ptr](../src/recovered/classes/VectorClass_CCINIClass_ptr/) | 9 | 586 | 6 | 0x0051E0F0–0x0051E710 |
 | [classes/VectorClass_CrossDissolveEffect_ptr](../src/recovered/classes/VectorClass_CrossDissolveEffect_ptr/) | 9 | 586 | 6 | 0x004A9BB0–0x004AA260 |
@@ -694,7 +697,6 @@
 | [classes/CDownloadEventSink](../src/recovered/classes/CDownloadEventSink/) | 4 | 301 | 4 | 0x007668D0–0x00766AA0 |
 | [MessageBox](../src/recovered/MessageBox/) | 3 | 295 | 3 | 0x005B4690–0x005B4980 |
 | [classes/BlowStraw](../src/recovered/classes/BlowStraw/) | 2 | 291 | 2 | 0x00435840–0x00435930 |
-| [classes/VeinholeMonsterClass](../src/recovered/classes/VeinholeMonsterClass/) | 9 | 286 | 2 | 0x0070F780–0x00712730 |
 | [classes/WorldDominationTour__CampaignProperties](../src/recovered/classes/WorldDominationTour__CampaignProperties/) | 8 | 285 | 8 | 0x0072D180–0x0072D320 |
 | [classes/MSSfxEntry](../src/recovered/classes/MSSfxEntry/) | 3 | 277 | 3 | 0x005B15B0–0x005B16D0 |
 | [classes/BinkMovieHandle](../src/recovered/classes/BinkMovieHandle/) | 13 | 274 | 13 | 0x005A1A80–0x005A1F80 |
@@ -706,13 +708,11 @@
 | [classes/ScoreFontClass](../src/recovered/classes/ScoreFontClass/) | 4 | 265 | 1 | 0x00667840–0x006683D0 |
 | [classes/TiberiumClass](../src/recovered/classes/TiberiumClass/) | 6 | 259 | 2 | 0x006E8920–0x006EA9F0 |
 | [classes/VectorClass_DirtyAreaStruct](../src/recovered/classes/VectorClass_DirtyAreaStruct/) | 4 | 259 | 2 | 0x006ACB10–0x006ACFC0 |
-| [classes/VoxelAnimClass](../src/recovered/classes/VoxelAnimClass/) | 10 | 259 | 2 | 0x0040EC40–0x0070DF90 |
 | [classes/MultiplayerTeam](../src/recovered/classes/MultiplayerTeam/) | 7 | 258 | 7 | 0x005B9B20–0x005B9C20 |
 | [classes/BlowfishEngine](../src/recovered/classes/BlowfishEngine/) | 5 | 257 | 5 | 0x00435580–0x00435660 |
 | [classes/DynamicVectorClass_AcceleratorTracker](../src/recovered/classes/DynamicVectorClass_AcceleratorTracker/) | 5 | 257 | 2 | 0x005B5E60–0x005B6960 |
 | [classes/VectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr](../src/recovered/classes/VectorClass_DiscreteDistributionClass_CellClass___DistributionObject_CellClass_ptr/) | 5 | 257 | 4 | 0x004CDF10–0x004CE6F0 |
 | [classes/TypeList_AnimTypeClass_ptr](../src/recovered/classes/TypeList_AnimTypeClass_ptr/) | 4 | 254 | 4 | 0x0050B100–0x00652B50 |
-| [classes/BuildingLightClass](../src/recovered/classes/BuildingLightClass/) | 9 | 251 | 2 | 0x00434090–0x004D2F50 |
 | [classes/RadioClass](../src/recovered/classes/RadioClass/) | 7 | 250 | 7 | 0x006368C0–0x00636E20 |
 | [classes/TerrainClass](../src/recovered/classes/TerrainClass/) | 8 | 248 | 2 | 0x004D3310–0x006E4B50 |
 | [classes/DynamicVectorClass_DiskID](../src/recovered/classes/DynamicVectorClass_DiskID/) | 3 | 245 | 3 | 0x006737D0–0x00673BC0 |
@@ -1008,7 +1008,7 @@
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 | [classes/Vector3](../src/recovered/classes/Vector3/) | 1 | 3 | 1 | 0x00717CD0–0x00717CD0 |
 
-1001 directories, 11936 regions. Generated by `tools/original_target/source_index.py`.
+1001 directories, 11961 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 
