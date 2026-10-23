@@ -11,8 +11,8 @@ void ScrollClass::unknown_slot44(Point2D const &point)
 {
     if (!unknown_flag_a40d44) {
         DisplayClass::unknown_slot44(point);
-        unknown_4f20 = point.X;
-        unknown_4f24 = point.Y;
+        unknown_4f20.X = point.X;
+        unknown_4f20.Y = point.Y;
         unknown_4f28 = false;
         WWMouse->Show_Mouse();
     }

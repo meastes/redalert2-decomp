@@ -7,6 +7,8 @@
 #include "shared/coord.hpp"
 #include "shared/rect.hpp"
 
+class CellClass;
+
 class Surface;
 
 // The tactical view (0x0083996C; RTTI class Tactical, an AbstractClass).
@@ -31,6 +33,11 @@ public:
     // The screen pixel of a coordinate; false when off screen (0x006A29D0;
     // hypothesis: Coord_To_Pixel).
     bool Unknown_006A29D0(CoordStruct const &coord, Point2D &pixel);
+    int Unknown_006A8D40(CellStruct const &cell, int layer);     // 0x006A8D40 (a cell's shroud frame for a layer; DisplayClass slot 37; hypothesis)
+    void Unknown_006AADD0(CellClass *cell);        // 0x006AADD0 (DisplayClass slot 37: a cell to redraw; hypothesis)
+    void Unknown_006AA5A0(Point2D const &point);   // 0x006AA5A0 starts a selection band at a point (DisplayClass slot 47; hypothesis)
+    void Unknown_006AA5E0(Point2D const &point);   // 0x006AA5E0 drags the band to a point (DisplayClass slot 47; hypothesis)
+    void Unknown_006AA770();                       // 0x006AA770 (DisplayClass slot 35: ends the band selection; hypothesis)
     void Unknown_006AAD40();                       // 0x006AAD40 (Planning.cpp; hypothesis: drops the pending command)
     // Redraws a screen rectangle (0x006A3020; hypothesis; BuildingClass slot 52).
     void Unknown_006A3020(Rect rect, int arg2);

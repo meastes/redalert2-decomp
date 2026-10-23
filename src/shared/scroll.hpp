@@ -33,8 +33,7 @@ public:
 
     int unknown_4f18;                                           // +0x4F18
     bool unknown_4f1c;                                          // +0x4F1C
-    int unknown_4f20;                                           // +0x4F20 last point X
-    int unknown_4f24;                                           // +0x4F24 last point Y
+    Point2D unknown_4f20;                                       // +0x4F20 the last point (slot 44)
     bool unknown_4f28;                                          // +0x4F28
     bool unknown_4f29;                                          // +0x4F29 true at construction
     bool unknown_4f2a;                                          // +0x4F2A drag-select in progress

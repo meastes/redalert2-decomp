@@ -21,6 +21,7 @@
 // A 16-byte member at TabClass +0x4EEC (constructor 0x00494510 clears it).
 struct UnknownTab4EEC {
     UnknownTab4EEC();
+    void Unknown_00494650(int arg);    // 0x00494650 (TabClass::AI, every frame)
     UnknownTab4EEC(NoInitClass const &noinit) {}
     int unknown_00;
     int unknown_04;     // +0x04 (TabClass +0x4EF0, cleared by slot 53)
@@ -46,7 +47,7 @@ public:
     virtual wchar_t const *unknown_slot33(int id);              // slot 33 0x006A20B0
     virtual void unknown_slot50();                              // slot 50 0x006A0B30 (frees shapes)
     virtual void unknown_slot53();                              // slot 53 0x006A0B70 (loads shapes)
-    virtual bool unknown_slot54(int unknown);                   // slot 54 0x006A0DA0
+    virtual bool unknown_slot54(int control);                   // slot 54 0x006A0DA0 (the sidebar shown or hidden: updates the side buttons and help regions)
 
     // Frees button shape index when it was loaded (0x006A0540, __fastcall).
     static void __fastcall Unknown_006A0540(int index);
@@ -66,6 +67,17 @@ public:
     // value relative to unknown_int_abe370, from 1 (0x006A06D0).
     static int __fastcall Unknown_006A06D0(int value);
 
+    // Registers a control's help region under its ID with a label
+    // (0x006A1270, __fastcall; nothing for no control).
+    static void __fastcall Unknown_006A1270(ControlClass *control, char const *label);
+    // Flags the bar for a redraw (0x006A1770): +0x4F15 set and the timer at
+    // +0x4F08 restarted at 7 frames.
+    void Unknown_006A1770();
+    // Draws the bar's background shape (0x00AC10F8) at the sidebar surface's
+    // origin (0x006A1710).
+    static void Unknown_006A1710();
+    void Unknown_006A1AB0();                                    // 0x006A1AB0 (slot 54 when the bar is open and the sidebar shows)
+    void Unknown_006A1880();                                    // 0x006A1880 (Init_IO, before the two side buttons)
     // Adds (0x006A0D50) or removes (0x006A0D80) the 25 buttons.
     void Unknown_006A0D50();
     void Unknown_006A0D80();
@@ -92,14 +104,54 @@ extern int unknown_no_command_7f67f4;
 extern char const *unknown_command_names_7f67f8[11];
 
 // Tab.cpp metrics.
+extern int unknown_int_abe2a8;      // 0x00ABE2A8 the button shapes' height (slot 53)
 extern int unknown_int_abe2ac;      // 0x00ABE2AC rows
 extern int unknown_int_abe370;      // 0x00ABE370
 extern int unknown_int_abe374;      // 0x00ABE374 slot top
 extern int unknown_int_abe37c;      // 0x00ABE37C bar top
 extern int unknown_int_abe388;      // 0x00ABE388 slot pitch
+extern int unknown_int_abe460;      // 0x00ABE460 the slot width less the button width (slot 53)
+extern int unknown_int_abe478;      // 0x00ABE478 the button shapes' width (slot 53)
 extern int unknown_int_abe468;      // 0x00ABE468
-// Screen layout rectangles (0x00AC1204, 0x00AC120C, 0x00AC1210).
+// The shell art shape of the two side buttons (0x00AC1098) and whether the
+// shell art is loaded (0x006F4590, __fastcall).
+extern void *unknown_buffer_ac1098;
+bool __fastcall Unknown_Get_Art_006f4590();
+// The bar's background shape (0x00AC10F8; a shell art buffer, as the
+// art loaders name it).
+extern void *unknown_buffer_ac10f8;
+// The button numbers of the bar's commands (0x00ABE464, 0x00ABE294,
+// 0x00ABD910, 0x00ABE278, 0x00ABE2B8, 0x00ABE36C, 0x00ABE2BC, 0x00ABE290;
+// TabClass::AI compares the pressed button with them).
+extern int unknown_int_abe464;
+extern int unknown_int_abe294;
+extern int unknown_int_abd910;
+extern int unknown_int_abe278;
+extern int unknown_int_abe2b8;
+extern int unknown_int_abe36c;
+extern int unknown_int_abe2bc;
+extern int unknown_int_abe290;
+// The commands the buttons run (UICmnds.cpp; __fastcall where they take an
+// argument; names in src/recovered/unowned where accepted).
+void Unknown_006F6570();
+void Unknown_006F64B0();
+void Unknown_006F5C50();
+void Unknown_006F5940();
+void Unknown_006F5B10();
+void __fastcall Unknown_006F64D0(bool arg);
+void __fastcall Unknown_006F64F0(bool arg);
+void Unknown_006F5BC0();
+int __fastcall Unknown_006F5870(int group);
+void __fastcall Unknown_006F5D90(int group);
+bool __fastcall Unknown_006F5800(int group);
+void __fastcall Unknown_006F60D0(int group);
+void __fastcall Unknown_006F5F00(int group);
+void Unknown_006F7360();
+void __fastcall Unknown_006F5E10(int group);
+// Screen layout rectangles (0x00AC11FC, 0x00AC1204, 0x00AC120C, 0x00AC1210).
+extern Rect const *unknown_rect_ac11fc;
 extern Rect const *unknown_rect_ac1204;
+extern Rect const *unknown_rect_ac1208;
 extern Rect const *unknown_rect_ac120c;
 extern Rect const *unknown_rect_ac1210;
 
