@@ -4,7 +4,7 @@ All authored execution dependencies are tracked. Proprietary inputs stay private
 """
 import argparse
 from collections import OrderedDict
-import fcntl
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -20,6 +20,30 @@ from coff import Coff
 from verify_manifest import require
 
 REPOSITORY = Path(__file__).resolve().parents[2]
+# On Windows the VC6 tools run natively (config "wine_kind": "native");
+# elsewhere they run under Wine with the filesystem mapped to drive Z:.
+NATIVE = os.name == 'nt'
+
+
+@contextmanager
+def exclusive_lock(path):
+    """Hold an exclusive lock on `path` (one compiler session per config)."""
+    with Path(path).open('a+') as lock:
+        if NATIVE:
+            import msvcrt
+            while True:
+                try:
+                    lock.seek(0); msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1); break
+                except OSError:
+                    time.sleep(0.5)
+            try:
+                yield
+            finally:
+                lock.seek(0); msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            yield
 
 
 def write_json(path, data):
@@ -29,7 +53,7 @@ def write_json(path, data):
 def win(path):
     value = str(Path(path).resolve())
     require(not any(c in value for c in '\r\n"%!'), 'Unsupported Windows command path')
-    return 'Z:' + value.replace('/', '\\')
+    return value if NATIVE else 'Z:' + value.replace('/', '\\')
 
 
 def run(command, directory, name, env=None, timeout=180):
@@ -57,7 +81,11 @@ def wine_invocation(config, directory, lines, name, temporary_name='tmp'):
     env = dict(os.environ)
     for key in ['CL','_CL_','LINK','INCLUDE','LIB','WINEPREFIX','CX_BOTTLE','CX_INITIALIZED']:
         env.pop(key, None)
-    if config.get('wine_kind', 'crossover') == 'wine':
+    if config.get('wine_kind', 'crossover') == 'native':
+        require(NATIVE, 'wine_kind native needs Windows')
+        env.update(TMP=str(temporary), TEMP=str(temporary))
+        command = ['cmd.exe', '/d', '/c', str(script)]
+    elif config.get('wine_kind', 'crossover') == 'wine':
         # Plain Wine with a project-local prefix. A persistent wineserver keeps
         # each session start near 0.5s; `wineserver -p` exits at once when one
         # is already running for this prefix.
@@ -79,8 +107,7 @@ def wine_invocation(config, directory, lines, name, temporary_name='tmp'):
 def wine_command(config, directory, lines, name, timeout=180):
     command, env = wine_invocation(config, directory, lines, name)
     before = time.monotonic()
-    with Path(config['lock']).open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with exclusive_lock(config['lock']):
         waited = time.monotonic()-before
         receipt = run(command, directory, name, env, timeout)
     receipt['lock_wait_seconds'] = waited
@@ -127,19 +154,22 @@ def wine_parallel(config, directory, units, name, timeout=3600, hang_seconds=600
                    for i, shard in enumerate(shards)]
     import threading
     before = time.monotonic()
-    with Path(config['lock']).open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with exclusive_lock(config['lock']):
         waited = time.monotonic()-before
         started = time.monotonic()
         done = threading.Event(); killed = []
+        # Hung compilers are a Wine artefact; native runs need no watchdog.
         watchdog = threading.Thread(target=kill_hung_compilers, args=(win(directory), hang_seconds, done, killed))
-        watchdog.start()
+        if not NATIVE:
+            watchdog.start()
         try:
             with ThreadPoolExecutor(count) as pool:
                 receipts = list(pool.map(lambda item: run(item[1][0], directory, '%s-%d' % (name, item[0]), item[1][1], timeout),
                                          enumerate(invocations)))
         finally:
-            done.set(); watchdog.join()
+            done.set()
+            if not NATIVE:
+                watchdog.join()
     receipt = dict(sessions=receipts, seconds=time.monotonic()-started, lock_wait_seconds=waited,
                    killed_hung_compilers=killed)
     write_json(directory/(name+'-command.json'), receipt)
