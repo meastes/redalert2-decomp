@@ -344,15 +344,7 @@ inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
 }
 #endif
 
-// The offset between two coordinates (hypothesis: CoordStruct::operator-;
-// FootClass; AnimClass::Attach_To carries a guarded copy).
-#ifndef RA2_COORD_MINUS
-#define RA2_COORD_MINUS
-inline CoordStruct operator-(CoordStruct const &left, CoordStruct const &right)
-{
-    return CoordStruct(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
-}
-#endif
+// CoordStruct::operator- is a member of coord.hpp.
 
 // Length of a two-short offset and of a coordinate (helpers; hypothesis; FootClass Compute_CRC and slot 37).
 inline int Short_Length(short x, short y)

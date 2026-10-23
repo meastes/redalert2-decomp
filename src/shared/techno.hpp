@@ -372,6 +372,8 @@ public:
 
 class TechnoClass : public RadioClass {
 public:
+    int Unknown_006C22A0(); // 0x006C22A0 (production time used by factories; hypothesis)
+
     TechnoClass(HouseClass *house);                             // 0x006C0CD0
     TechnoClass(NoInitClass const &noinit);                     // 0x006C1F10
     virtual ~TechnoClass();                                     // 0x006C20B0

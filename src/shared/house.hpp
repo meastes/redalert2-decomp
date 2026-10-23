@@ -163,10 +163,7 @@ public:
 };
 
 class IApplication;
-struct IEnumConnectionPoints;
-struct __declspec(novtable) IConnectionPoint : public IUnknown {
-    virtual HRESULT __stdcall GetConnectionInterface(GUID *iid) = 0;   // slot 3
-};
+#include "shared/connection_points.hpp"
 #define CONNECT_E_CANNOTCONNECT ((HRESULT)0x80040202L)
 
 // The scripting interfaces (COM; slot order from the vtables).
@@ -194,10 +191,7 @@ struct __declspec(novtable) IPublicHouse : public IUnknown {
     virtual bool __stdcall Is_Powered() = 0;                            // slot 8
 };
 
-struct __declspec(novtable) IConnectionPointContainer : public IUnknown {
-    virtual HRESULT __stdcall EnumConnectionPoints(IEnumConnectionPoints **points) = 0;              // slot 3
-    virtual HRESULT __stdcall FindConnectionPoint(GUID const &iid, IConnectionPoint **point) = 0;   // slot 4
-};
+
 
 extern "C" GUID const CLSID_HouseClass;         // 0x007A1AD0
 
