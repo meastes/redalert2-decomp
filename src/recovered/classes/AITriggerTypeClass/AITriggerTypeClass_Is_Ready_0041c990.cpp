@@ -6,7 +6,7 @@
 #include "shared/ai_trigger_type.hpp"
 #include "shared/house.hpp"
 #include "shared/object.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 // @ref ?unknown_game_mode_a3d298@@3HA=00a3d298
 // @ref ?Can_Build_Team@HouseClass@@QAE_NPAVTeamTypeClass@@@Z=004f3630
@@ -29,7 +29,7 @@ bool AITriggerTypeClass::Is_Ready(HouseClass *house, HouseClass *enemy, bool unk
     if (unknown_dc == 0) {
         return false;
     }
-    if (enemy == 0 || (unknown_rules_839848->unknown_1437 && house->unknown_555c < unknown_rules_839848->unknown_ffc[house->unknown_c8])) {
+    if (enemy == 0 || (Rules->unknown_1437 && house->unknown_555c < Rules->unknown_ffc[house->unknown_c8])) {
         if (!teams_ok) {
             return false;
         }

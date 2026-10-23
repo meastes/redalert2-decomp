@@ -9,6 +9,7 @@
 #include "shared/anim.hpp"
 #include "shared/crt_memory.hpp"
 #include "shared/map_view.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Unknown_00713E60@@YIXHABUCoordStruct@@PAVUnknownAudioController@@@Z=00713e60
 // @ref ?Unknown_00405D50@UnknownAudioController@@QAEXXZ=00405d50
 // @ref ?Unknown_0047A220@UnknownAnimCell@@QAEHXZ=0047a220
@@ -19,7 +20,6 @@
 // @ref ??RRandom2Class@@QAEHXZ=00638840
 // @ref ??RRandom2Class@@QAEHHH@Z=006388a0
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ??2@YAPAXI@Z=00782017
 // @ref ??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z=00420110
 
@@ -50,7 +50,7 @@ void AnimClass::unknown_func_4226d0()
             }
             {
                 CoordStruct coord = Coord;
-                Unknown_0047E2C0(coord, unknown_rules_839848->unknown_488, 0, unknown_rules_839848->unknown_c74, 0);
+                Unknown_0047E2C0(coord, Rules->unknown_488, 0, Rules->unknown_c74, 0);
             }
             cell->Unknown_00472540(-1);
             Map.Unknown_0054FB20(cell->unknown_24);

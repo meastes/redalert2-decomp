@@ -4,11 +4,11 @@
 // the target was the animation at +0x474; an animation target leaves the
 // eight at +0x49C (or goes through 0x0044CCE0).
 #include "shared/building.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Detach@TechnoClass@@UAEXPAVAbstractClass@@_N@Z=006d2d10
 // @ref ?Health_Ratio@ObjectClass@@QBENXZ=005d4540
 // @ref ?unknown_44ca60@BuildingClass@@QAEXPBDHHHH@Z=0044ca60
 // @ref ?unknown_44cce0@BuildingClass@@QAEXPAVAbstractClass@@@Z=0044cce0
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 
 void BuildingClass::Detach(AbstractClass *target, bool all)
 {
@@ -31,7 +31,7 @@ void BuildingClass::Detach(AbstractClass *target, bool all)
     if (unknown_454[8] == target) {
         char const *name;
         int damaged;
-        if (Health_Ratio() <= unknown_rules_839848->unknown_1368) {
+        if (Health_Ratio() <= Rules->unknown_1368) {
             damaged = 1;
             name = Type->Anims[17].Damaged.Buffer;
         } else {

@@ -2,6 +2,7 @@
 // Destroys every techno the house owns (through the rules' warhead at
 // +0xC74); a techno taken over by another owner counts for that owner.
 #include "shared/techno.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 
 extern DynamicVectorClass<TechnoClass *> unknown_TechnoClass_list_00a40c20;   // 0x00A40C20 (Technos)
 
@@ -29,7 +30,7 @@ void HouseClass::unknown_func_4e7df0()
             if (techno->unknown_20c != 0) {
                 ((UnknownTechno20cView *)techno->unknown_20c)->unknown_func_6e2680();
             }
-            techno->unknown_slot86(&damage, 0, unknown_rules_839848->unknown_c74, 0, true, 1);
+            techno->unknown_slot86(&damage, 0, Rules->unknown_c74, 0, true, 1);
             last = techno;
         } else {
             index++;

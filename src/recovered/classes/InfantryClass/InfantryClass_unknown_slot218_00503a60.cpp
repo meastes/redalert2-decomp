@@ -7,9 +7,9 @@
 // anything but slot 105's object, and for IvanBomb warheads at objects
 // already carrying a bomb; otherwise the locomotor's slot 35 when non-zero.
 #include "shared/infantry.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_6c16f0@TechnoClass@@QAEHH@Z=006c16f0
 // @ref ?Health_Ratio@ObjectClass@@QBENXZ=005d4540
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?unknown_slot218@TechnoClass@@UAEHPAVAbstractClass@@HH@Z=006c9260
 // @ref ?unknown_do_controls_7a3474@@3PAUDoStruct@@A=007a3474
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
@@ -22,7 +22,7 @@ int InfantryClass::unknown_slot218(AbstractClass *target, int weapon, int arg3)
     }
     if (unknown_6c16f0(-1) < 0) {
         if (target == 0 || target->Kind_Of() != 15
-            || !(((ObjectClass *)target)->Health_Ratio() < unknown_rules_839848->unknown_1360)) {
+            || !(((ObjectClass *)target)->Health_Ratio() < Rules->unknown_1360)) {
             return 5;
         }
     }

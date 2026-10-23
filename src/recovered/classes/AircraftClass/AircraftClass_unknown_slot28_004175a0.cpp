@@ -14,11 +14,11 @@
 #include "shared/house.hpp"
 #include "shared/unknown_geometry.hpp"
 #include "shared/map_view.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_slot28@FootClass@@UAEHPAVObjectClass@@H@Z=004cc740
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z=004e5580
 // @ref ?Unknown_00636ED0@RadioClass@@QBE_NPAVTechnoClass@@@Z=00636ed0
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref _unknown_geometry_k=0083c478
 // @ref ?Unknown_004717B0@UnknownAircraftCell@@QAEPAUUnknownAircraftBuilding@@XZ=004717b0
 
@@ -77,7 +77,7 @@ checks:
 docking:
     if (House->Unknown_004F52B0() && action == 7 && object->Kind_Of() == 6) {
         BuildingTypeClass *type = ((UnknownAircraftBuilding *)object)->Type;
-        if ((type == unknown_rules_839848->unknown_778 || type->unknown_1365)
+        if ((type == Rules->unknown_778 || type->unknown_1365)
             && ((TechnoClass *)object)->Unknown_00636ED0(this) && ((TechnoClass *)object)->Cargo.Object == 0
             && unknown_slot150(0xF, (TechnoClass *)object) == 1) {
             action = 3;

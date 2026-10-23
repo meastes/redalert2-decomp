@@ -17,13 +17,13 @@
 #include "shared/capture_manager.hpp"
 #include "shared/parasite.hpp"
 #include "shared/temporal.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ??2@YAPAXI@Z=00782017
 // @ref ??0SpawnManagerClass@@QAE@PAVAbstractClass@@PAVAircraftTypeClass@@HHH@Z=00689710
 // @ref ??0CaptureManagerClass@@QAE@PAVAbstractClass@@@Z=00467db0
 // @ref ??0ParasiteClass@@QAE@PAVAbstractClass@@@Z=00606240
 // @ref ??0TemporalClass@@QAE@PAVAbstractClass@@@Z=006e1f80
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 
 // Takes a type's recoil timing (travel and the three frame counts).
 inline void Copy_Recoil(UnknownTechnoBlock &block, RecoilControl const &data)
@@ -64,9 +64,9 @@ void TechnoClass::Init()
         unknown_170 = true;
         unknown_410 = House;
         if (House->unknown_130 == 0) {
-            unknown_40c = unknown_rules_839848->unknown_b6c;
+            unknown_40c = Rules->unknown_b6c;
         } else {
-            unknown_40c = unknown_rules_839848->unknown_b70;
+            unknown_40c = Rules->unknown_b70;
         }
     }
     Copy_Recoil(unknown_330, unknown_slot32()->TurretAnimData);

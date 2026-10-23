@@ -3,12 +3,12 @@
 // divided by a rules step (+0x1164 for owner index 1, else +0x1160; doubled
 // with +0x5B3), clamped to 1..5; otherwise 0.
 #include "shared/building.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 
 int BuildingClass::unknown_slot172()
 {
     if (!unknown_5b0 && Type->Crewed) {
-        int step = (unknown_114 == 1) ? unknown_rules_839848->unknown_1164 : unknown_rules_839848->unknown_1160;
+        int step = (unknown_114 == 1) ? Rules->unknown_1164 : Rules->unknown_1160;
         if (step) {
             if (unknown_5b3) {
                 step += step;

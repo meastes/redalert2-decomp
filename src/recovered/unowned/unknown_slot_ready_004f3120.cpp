@@ -3,13 +3,8 @@
 // twelve record pointers (+0x158), true when the record's +0x38 is below the
 // rules value at +0x98 (rules object at 0x00839848) and its +0x24 is -1.
 // No direct callers. Types not identified (rules view only).
-// @ref ?unknown_rules_view_839848@@3PAUUnknownRulesView_004f3120@@A=00839848
-
-struct UnknownRulesView_004f3120 {
-    char unknown_00[0x98];
-    int unknown_98;
-};
-extern UnknownRulesView_004f3120 *unknown_rules_view_839848;
+#include "shared/rules.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 
 struct UnknownSlotRecord_004f3120 {
     char unknown_00[0x24];
@@ -30,5 +25,5 @@ bool __fastcall unknown_slot_ready_004f3120(UnknownSlotOwner_004f3120 const *own
         return false;
     }
     UnknownSlotRecord_004f3120 const *record = owner->records[owner->current];
-    return record->unknown_38 < unknown_rules_view_839848->unknown_98 && record->unknown_24 == -1;
+    return record->unknown_38 < Rules->unknown_98 && record->unknown_24 == -1;
 }

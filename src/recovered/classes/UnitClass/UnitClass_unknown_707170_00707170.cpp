@@ -6,8 +6,8 @@
 // slot 49 for this owner.
 #include "shared/unit.hpp"
 #include "shared/fast_math.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Fast_Sqrt@@YAMN@Z=004ba410
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?unknown_6d7910@TechnoClass@@QAE_NH@Z=006d7910
 
@@ -24,10 +24,10 @@ bool UnitClass::unknown_707170(TechnoClass *target)
         return false;
     }
     if (target && target->unknown_slot32()->unknown_1fd) {
-        if (Coord_Distance(Center_Coord(), target->Center_Coord()) <= unknown_rules_839848->unknown_1390
-            && (!House->Unknown_004F52F0() || unknown_rules_839848->unknown_142f || Type->AutoCrush)
+        if (Coord_Distance(Center_Coord(), target->Center_Coord()) <= Rules->unknown_1390
+            && (!House->Unknown_004F52F0() || Rules->unknown_142f || Type->AutoCrush)
             && House->unknown_c8 != 2
-            && (House->Unknown_004F52F0() || House->unknown_194 >= unknown_rules_839848->unknown_10b0)) {
+            && (House->Unknown_004F52F0() || House->unknown_194 >= Rules->unknown_10b0)) {
             if (target->unknown_slot49(House)) {
                 return false;
             }

@@ -11,11 +11,11 @@
 #include "shared/locomotion.hpp"
 #include "shared/parasite.hpp"
 #include "shared/techno_map.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Unknown_0054A550@MapClass@@QAEXABUCoordStruct@@HHH@Z=0054a550
 // @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@H@Z=0055a740
 // @ref ?AI@TechnoClass@@UAEXXZ=006c74c0
 // @ref ?Frame@@3HA=00a40d2c
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Unknown_0047CE70@UnknownCellClass@@QAEHXZ=0047ce70
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
@@ -92,12 +92,12 @@ void FootClass::AI()
         return;
     }
     unknown_59d = false;
-    if (Frame % unknown_rules_839848->unknown_144c == 0 && !unknown_slot32()->ImmuneToRadiation && !unknown_slot21()) {
+    if (Frame % Rules->unknown_144c == 0 && !unknown_slot32()->ImmuneToRadiation && !unknown_slot21()) {
         CellStruct cell = Coord_Cell(Center_Coord());
         int amount = Map_Cell_At(cell)->Unknown_0047CE70();
         if (amount > 0) {
-            int damage = (int)(amount * unknown_rules_839848->unknown_1460);
-            unknown_slot86(&damage, 0, unknown_rules_839848->unknown_147c, 0, false, 1);
+            int damage = (int)(amount * Rules->unknown_1460);
+            unknown_slot86(&damage, 0, Rules->unknown_147c, 0, false, 1);
             if (!unknown_7d) {
                 return;
             }
@@ -164,8 +164,8 @@ void FootClass::AI()
             }
             if (unknown_slot32()->SinkingSound != -1) {
                 Unknown_00713E60(unknown_slot32()->SinkingSound, CoordStruct(Coord), (int)&unknown_43c);
-            } else if (unknown_rules_839848->unknown_200 != -1) {
-                Unknown_00713E60(unknown_rules_839848->unknown_200, CoordStruct(Coord), (int)&unknown_43c);
+            } else if (Rules->unknown_200 != -1) {
+                Unknown_00713E60(Rules->unknown_200, CoordStruct(Coord), (int)&unknown_43c);
             }
         } else if (!unknown_434) {
             unknown_43c.Unknown_00406070();

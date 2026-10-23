@@ -4,7 +4,7 @@
 // whose overlay type has +0x285, and active slot 48 objects without a slot
 // 51 house.
 #include "shared/techno.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_overlay_types_a35de8@@3V?$DynamicVectorClass@PAVUnknownOverlayType@@@@A=00a35de8
 
 bool TechnoClass::unknown_slot208(ObjectClass *target)
@@ -14,7 +14,7 @@ bool TechnoClass::unknown_slot208(ObjectClass *target)
         return false;
     }
     if (target->Kind_Of() == 36) {
-        if (unknown_rules_839848->unknown_142d || weapon->unknown_114) {
+        if (Rules->unknown_142d || weapon->unknown_114) {
             return true;
         }
         return false;

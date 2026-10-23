@@ -17,12 +17,12 @@
 #include "shared/house.hpp"
 #include "shared/gscreen.hpp"
 #include "shared/building_map.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_44dc40@BuildingClass@@QAEXH@Z=0044dc40
 // @ref ?unknown_4513b0@BuildingClass@@QAEXXZ=004513b0
 // @ref _unknown_a40774=00a40774
 // @ref ?unknown_84ed10@@3HA=0084ed10
 // @ref _unknown_flag_a40958=00a40958
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
 // @ref ?Unknown_00475960@UnknownBuildingCell52@@QAEXH@Z=00475960
 // @ref ?Unknown_00475FE0@UnknownBuildingCell52@@QAEXH@Z=00475fe0
@@ -132,7 +132,7 @@ bool BuildingClass::unknown_slot52()
             result = true;
             goto fence;
         }
-        if (Type == unknown_rules_839848->unknown_78c) {
+        if (Type == Rules->unknown_78c) {
             for (int facing = 0; facing < 8; facing += 2) {
                 UnknownBuildingCell52 &near_cell = MAP_CELL(Adjacent_Cell(cell, facing));
                 near_cell.Unknown_00475960(0);
@@ -142,11 +142,11 @@ bool BuildingClass::unknown_slot52()
                 }
             }
         }
-        if (Type == unknown_rules_839848->unknown_77c || Type == unknown_rules_839848->unknown_784) {
+        if (Type == Rules->unknown_77c || Type == Rules->unknown_784) {
             MAP_CELL(CellStruct(cell.X - 1, cell.Y)).Unknown_00475960(0);
             MAP_CELL(CellStruct(cell.X + 3, cell.Y)).Unknown_00475960(0);
         }
-        if (Type == unknown_rules_839848->unknown_780 || Type == unknown_rules_839848->unknown_788) {
+        if (Type == Rules->unknown_780 || Type == Rules->unknown_788) {
             MAP_CELL(CellStruct(cell.X, cell.Y - 1)).Unknown_00475960(0);
             MAP_CELL(CellStruct(cell.X, cell.Y + 3)).Unknown_00475960(0);
         }

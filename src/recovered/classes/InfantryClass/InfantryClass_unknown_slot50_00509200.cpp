@@ -4,9 +4,9 @@
 // player's side (+0xB6C, +0xB70 when the player's +0x130 is set or there is
 // no player).
 #include "shared/infantry.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 
 ObjectTypeClass *InfantryClass::unknown_slot50(bool arg1)
 {
@@ -17,7 +17,7 @@ ObjectTypeClass *InfantryClass::unknown_slot50(bool arg1)
         return unknown_40c;
     }
     if (unknown_player_a35db4 != 0 && unknown_player_a35db4->unknown_130 == 0) {
-        return unknown_rules_839848->unknown_b6c;
+        return Rules->unknown_b6c;
     }
-    return unknown_rules_839848->unknown_b70;
+    return Rules->unknown_b70;
 }

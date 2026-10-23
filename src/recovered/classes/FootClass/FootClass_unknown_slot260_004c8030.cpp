@@ -7,13 +7,13 @@
 // movement timers +0x558 (rules +0x13D0) and +0x530 restart.
 #include "shared/foot.hpp"
 #include "shared/locomotion.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
 // @ref __com_issue_error@4=00795940
 // @ref _unknown_uuid_IPersist_7cf208=007cf208
 // @ref _CLSID_HoverLocomotionClass=007a1f80
 // @ref ?Query@?$UnknownComPtr@UIPersist@@$1?unknown_uuid_IPersist_7cf208@@3UGUID@@B@@QAEJABV?$UnknownComPtr@UILocomotion@@$1?unknown_uuid_ILocomotion_7ce600@@3UGUID@@B@@@Z=00454bf0
 // @ref ?Release_Held@?$UnknownComPtr@UIPersist@@$1?unknown_uuid_IPersist_7cf208@@3UGUID@@B@@QAEXXZ=004a4d00
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Frame@@3HA=00a40d2c
 
 extern "C" GUID const CLSID_HoverLocomotionClass;   // 0x007A1F80
@@ -44,6 +44,6 @@ void FootClass::unknown_slot260(AbstractClass *target, int arg2)
         unknown_494 = 0;
     }
     unknown_5a1 = false;
-    unknown_558 = CDTimerClass<FrameTimerClass>(unknown_rules_839848->unknown_13d0);
+    unknown_558 = CDTimerClass<FrameTimerClass>(Rules->unknown_13d0);
     unknown_530 = CDTimerClass<FrameTimerClass>(0);
 }

@@ -3,8 +3,8 @@
 // an object and passes slot 39 also answers slot 199 (7), the rules' +0x648
 // sound plays; one refusal silences it.
 #include "shared/uicmnds.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_objects_a40c60@@3V?$DynamicVectorClass@PAVObjectClass@@@@A=00a40c60
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Unknown_00713DB0@@YIHHMHH@Z=00713db0
 
 void Unknown_006F5D10()
@@ -22,7 +22,7 @@ void Unknown_006F5D10()
             }
         }
         if (agreed) {
-            Unknown_00713DB0(unknown_rules_839848->unknown_648, 1.0f, 0x2000, 0);
+            Unknown_00713DB0(Rules->unknown_648, 1.0f, 0x2000, 0);
         }
     }
 }

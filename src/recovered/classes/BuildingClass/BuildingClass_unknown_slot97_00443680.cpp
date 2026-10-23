@@ -6,10 +6,10 @@
 // otherwise) plays at the building for such an owner.
 #include "shared/building.hpp"
 #include "shared/house.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?Unknown_00713E60@@YIXHABUCoordStruct@@H@Z=00713e60
 // @ref ?Unknown_00715B40@@YIXPBDHH@Z=00715b40
-// @ref _unknown_rules_839848=00839848
 // @ref ??_C@_0O@MHGH@EVA_Repairing?$AA@=007cf894
 
 // EVA speech by name (0x00715B40; hypothesis: VoxClass::Speak).
@@ -37,9 +37,9 @@ void BuildingClass::unknown_slot97(int mode)
     int sound;
     if (unknown_5b8) {
         if (Strength == Type->MaxStrength) {
-            sound = unknown_rules_839848->unknown_620;
+            sound = Rules->unknown_620;
         } else {
-            sound = unknown_rules_839848->unknown_62c;
+            sound = Rules->unknown_62c;
             if (House->Unknown_004F52B0()) {
                 unknown_slot79(7);
             }
@@ -49,7 +49,7 @@ void BuildingClass::unknown_slot97(int mode)
             }
         }
     } else {
-        sound = unknown_rules_839848->unknown_62c;
+        sound = Rules->unknown_62c;
     }
     if (House->Unknown_004F52B0()) {
         Unknown_00713E60(sound, CoordStruct(Coord), 0);

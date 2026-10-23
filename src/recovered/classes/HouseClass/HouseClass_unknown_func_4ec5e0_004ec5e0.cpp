@@ -3,6 +3,7 @@
 // +0x111D: every computer house allies with every other computer house and
 // becomes the enemy of every human one (hypothesis).
 #include "shared/techno.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 
 // The object at 0x00A3D29C (view).
 class UnknownA3D29CView {
@@ -31,7 +32,7 @@ inline bool Is_Human_4ec5e0(HouseClass const *house)
 
 void HouseClass::unknown_func_4ec5e0()
 {
-    bool forced = unknown_rules_839848->unknown_111d;
+    bool forced = Rules->unknown_111d;
     if ((unknown_a3d29c != 0 && unknown_a3d29c->unknown_slot1()) || forced) {
         for (int index = 0; index < Houses.Count(); index++) {
             HouseClass *house = Houses[index];

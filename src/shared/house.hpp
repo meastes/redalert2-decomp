@@ -139,7 +139,7 @@ struct UnknownTiberiumView {
     char unknown_00[0xB8];
     int Value;                              // +0xB8 credits per unit (hypothesis)
 };
-// The rules fields House.cpp reads (+0xC74, +0x111D, +0x1410) are in object.hpp's UnknownRules839848.
+// The rules fields House.cpp reads (+0xC74, +0x111D, +0x1410) are in shared/rules.hpp's RulesClass.
 // A waypoint (RTTI DynamicVectorClass<WaypointClass>; layout hypothesis).
 struct WaypointClass {
     CoordStruct Coord;

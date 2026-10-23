@@ -4,9 +4,9 @@
 // inventory stops at 172 inside the first operator new call).
 #include "shared/veinhole.hpp"
 #include "shared/cd_timer.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Frame@@3HA=00a40d2c
 // @ref ??0ObjectClass@@QAE@ABVNoInitClass@@@Z=005d2500
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ??_7VeinholeMonsterClass@@6BIPersistStream@@@=007ae7a0
 // @ref ??_7VeinholeMonsterClass@@6BIRTTITypeInfo@@@=007ae784
 // @ref ??_7VeinholeMonsterClass@@6BINoticeSink@@@=007ae77c
