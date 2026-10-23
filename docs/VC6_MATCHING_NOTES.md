@@ -63,10 +63,16 @@ starting points for the next class, not guarantees.
   trivial inline call in MapSelect::Load moved GenericList's constructor out
   of line. `#pragma inline_depth` applies to the whole unit as in force at its
   end, so it cannot target one function.
-- That budget counts inline call *sites*, including ones that compile to no
-  code, and it is per caller (400 inline calls in an earlier function change
-  nothing). Rejections are not made in source order: the largest expansions
-  go out of line first, wherever they sit. RA2's object `Load` functions fix
+- That budget is per caller (400 inline calls in an earlier function change
+  nothing). Within one caller VC6 walks the call sites in *source order* and
+  inlines while the cumulative expansion size fits; after the first site that
+  does not fit, every later site stays a call, small or not. Callees over an
+  individual size cap are skipped without stopping the walk. Tiny sites cost
+  almost nothing, loop sites get no special treatment and multi-site callees
+  no priority (controlled lab, `build/class-work/Sweep3/f/NOTES.txt` round 37;
+  this replaces an earlier "largest expansions go out first" reading). So when
+  the original calls a helper out of line that ours inlines, look for
+  something *earlier* in the original's source that spends budget. RA2's object `Load` functions fix
   up each pointer through an inline wrapper,
   `template<class T> inline HRESULT Swizzle_Pointer(T *&p) { return
   SwizzleManager.Swizzle((void **)&p); }`, one expansion per pointer; that
@@ -123,6 +129,15 @@ starting points for the next class, not guarantees.
 - A `__fastcall` argument passed through untouched keeps the original's `ecx`;
   many seeds miss that parameter entirely.
 - `return value += v;` with a `float` return gives `fst` instead of `fstp`.
+- A by-reference argument whose temporary is stored *after* `push &temp`
+  comes from an rvalue argument (`List.ID(this)` inside a member, `&*node`);
+  a named local or a plain parameter stores the temporary before the push.
+- The order of the terms in a packed-pixel expression sets the order of the
+  channel loads; try all six permutations when a pixel build misses.
+- A function out of line at every call site in its unit but compiled in that
+  unit is an ordinary non-`inline` function at its own address position; VC6
+  still inlines it where its budget allows. `#pragma auto_inline(off)` is only
+  for a function the original never inlines anywhere in the unit.
 - Keep a local copy of a pointer passed by reference to a call
   (`T *pointer = item; list.Delete(pointer); delete item;`) to keep `item` in
   a callee-saved register across the call.
