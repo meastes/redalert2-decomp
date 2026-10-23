@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from canonical import sha
 import diff_candidate as diff
-from inventory import PASSES, Inventory
+from inventory import INVENTORY, PASSES, Inventory
 from promote_sweep import CONFIGS, gap_padding, references as seed_references
 from regenerate_seeds import sync_headers
 
@@ -348,8 +348,9 @@ def main():
         directory, bound = inventory.function(entry)
         if entry in existing:
             old = existing[entry]
-            # Replacement keeps the accepted extent and its population's pass.
-            for candidate_pass in PASSES:
+            # Replacement keeps the accepted extent and its population's pass
+            # (a base pass, or the composite pass the population was accepted under).
+            for candidate_pass in PASSES + sorted(INVENTORY.glob('composite-*')):
                 rows = inventory.rows(candidate_pass)
                 if entry in rows and sha((candidate_pass / 'functions.jsonl').read_bytes()) == next(
                         p['inventory_sha256'] for p in catalog['populations'] if p['id'] == old['population']):
