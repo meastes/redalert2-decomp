@@ -3,7 +3,7 @@
 // sample list of an event type. A missing sample is reported and makes the
 // type unusable. Returns 0 only when the list is full.
 // @ref ?Audio_Event_Bag@@3PAUAudioBag@@A=00830fac
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 int __fastcall Audio_Event_Type_Add_Sample(AudioEventType *type, char const *name)
 {

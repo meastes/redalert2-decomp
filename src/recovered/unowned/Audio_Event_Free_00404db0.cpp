@@ -3,7 +3,7 @@
 // else returned to the event pool. One event less.
 // @ref ?Audio_Event_Count@@3HA=00830fa4
 // @ref ?Audio_Event_Pool@@3PAUAudioPool@@A=00830fc0
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 void __cdecl operator delete(void *block);
 

@@ -2,7 +2,7 @@
 // Purpose: takes the event off the channel that plays it (when the channel
 // still belongs to the event): stops the channel if the event was started,
 // clears its flag 0x10, handlers, owner and levels.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 void __fastcall Audio_Event_Detach(AudioEvent *event)
 {

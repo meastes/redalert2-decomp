@@ -2,7 +2,7 @@
 // Purpose: channel callback of an event: picks the next sample and either
 // plays it straight away or, for events with a random delay, parks it until
 // the delay has passed.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 int __fastcall Audio_Event_Channel_Next(AudioChannel *channel)
 {

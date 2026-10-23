@@ -4,7 +4,7 @@
 // @ref __stricmp=00781f20
 // @ref ___allmul=007820c0
 // @ref ___alldiv=007824d0
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 extern "C" int __cdecl _stricmp(char const *left, char const *right);
 

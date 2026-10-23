@@ -43,6 +43,7 @@ public:
 
 // The per-disk mixfiles Swap_Disk recreates (names hypotheses from the
 // archive names it opens).
+extern MixFileClass<CCFileClass> *AudioMix;    // 0x00831444 AUDIO.MIX (the audio library's archive)
 extern MixFileClass<CCFileClass> *MoviesMix;   // 0x008374D4 MOVIES%02d.MIX
 extern MixFileClass<CCFileClass> *ThemeMix;    // 0x00831448 THEME.MIX
 extern MixFileClass<CCFileClass> *MultiMix;    // 0x00837498 MULTI.MIX

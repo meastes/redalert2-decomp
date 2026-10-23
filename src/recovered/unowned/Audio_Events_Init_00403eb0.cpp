@@ -2,7 +2,7 @@
 // Purpose: starts the event system: empties the event lists, resets the
 // shared levels and, when there is a bag, builds the sample bank and the event
 // pool. Returns 1 when everything needed exists.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 int __fastcall Audio_Events_Init(AudioDevice *device, AudioBag *bag)
 {

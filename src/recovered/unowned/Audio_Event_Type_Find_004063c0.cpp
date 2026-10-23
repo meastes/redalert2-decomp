@@ -4,7 +4,7 @@
 // @ref __stricmp=00781f20
 // @ref _strncpy=007823d0
 #include "shared/crt_memory.hpp"
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 extern "C" int __cdecl _stricmp(char const *left, char const *right);
 extern "C" char *__cdecl strncpy(char *destination, char const *source, unsigned int count);
