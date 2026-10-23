@@ -155,7 +155,11 @@ struct UnknownRules839848 {
     int                unknown_620;   // +0x620 sound: sidebar scroll refused (SidebarClass::AI)
     char unknown_624[0x62C - 0x624];
     int                unknown_62c;   // +0x62C sound: repair toggled (BuildingClass slot 97/98)
-    char unknown_630[0x6B0 - 0x630];
+    char unknown_630[0x640 - 0x630];
+    int                unknown_640;   // +0x640 a sound (UICmnds.cpp 0x006F5BC0)
+    int                unknown_644;   // +0x644 a sound (UICmnds.cpp 0x006F5B10)
+    int                unknown_648;   // +0x648 a sound (UICmnds.cpp 0x006F5D10: the group command refused)
+    char unknown_64c[0x6B0 - 0x64C];
     int                unknown_6b0;   // +0x6B0 search light: far range (BuildingLightClass 0x00434610; hypothesis)
     int                unknown_6b4;   // +0x6B4 search light: near range
     char unknown_6b8[0x6D0 - 0x6B8];
