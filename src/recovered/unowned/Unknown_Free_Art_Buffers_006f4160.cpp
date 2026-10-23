@@ -1,4 +1,4 @@
-// void Unknown_Free_Art_Buffers_006F4160() -- 0x006F4160
+// void Unknown_006F4160() -- 0x006F4160
 // Frees the ten flagged buffers 0x006F2FB0 loads (hypothesis).
 // @ref ??3@YAXPAX@Z=00781d3b
 // @ref ?unknown_flag_ac122c@@3_NA=00ac122c
@@ -43,7 +43,7 @@ extern void *unknown_art_ac10d8;
 extern bool unknown_flag_ac1235;
 extern void *unknown_art_ac1060;
 
-void __fastcall Unknown_Free_Art_Buffers_006F4160()
+void __fastcall Unknown_006F4160()
 {
     if (unknown_flag_ac122c) {
         operator delete(unknown_art_ac10b8);
