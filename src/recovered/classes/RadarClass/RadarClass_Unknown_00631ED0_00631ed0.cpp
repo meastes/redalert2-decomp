@@ -7,12 +7,12 @@
 #include "shared/radar.hpp"
 #include "shared/object.hpp"
 #include "shared/map_view.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_slot29@RadarClass@@UAEXABVRect@@@Z=00630840
 // @ref ?Unknown_00630A00@RadarClass@@QAEXXZ=00630a00
 // @ref ?unknown_vector_a40c20@@3V?$DynamicVectorClass@PAUUnknownRadarObject37B@@@@A=00a40c20
 // @ref ?Unknown_00633000@RadarClass@@QAEXH_N@Z=00633000
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Unknown_0053D820@UnknownRulesThemeView@@QAEXXZ=0053d820
 
 void RadarClass::Unknown_00631ED0()
@@ -32,6 +32,6 @@ void RadarClass::Unknown_00631ED0()
     if (unknown_14ac == 3) {
         unknown_14a8 = 5;
         Unknown_00633000(unknown_14b0, false);
-        unknown_rules_839848->unknown_000->Unknown_0053D820();
+        Rules->unknown_000->Unknown_0053D820();
     }
 }

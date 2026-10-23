@@ -9,12 +9,12 @@
 #include "shared/unit.hpp"
 #include "shared/building_type.hpp"
 #include "shared/cell.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?unknown_func_491d10@UnknownHouseCounter@@QAEHH@Z=00491d10
 // @ref ?Adjacent_Cell@CellClass@@QAEAAV1@I@Z=00476ac0
 // @ref ?unknown_4717b0@CellClass@@QBEPAVObjectClass@@XZ=004717b0
 // @ref __com_issue_error@4=00795940
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref ??RRandom2Class@@QAEHHH@Z=006388a0
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
@@ -58,7 +58,7 @@ int UnitClass::unknown_slot129()
         }
     }
     BuildingTypeClass *building = Type->DeploysInto;
-    if (building && Is_Listed(unknown_rules_839848->unknown_7c8, building)
+    if (building && Is_Listed(Rules->unknown_7c8, building)
         && House->unknown_13b && !House->Unknown_004F52F0()) {
         unknown_slot116(16, false);
         int delay = (int)(Control()->unknown_10 * 900.0);

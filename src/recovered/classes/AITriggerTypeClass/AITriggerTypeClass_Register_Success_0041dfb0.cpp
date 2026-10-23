@@ -4,7 +4,7 @@
 // MinWeight..MaxWeight, and counts the attempt and the success.
 #include "shared/ai_trigger_type.hpp"
 #include "shared/object.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref __real@8@00000000000000000000=0079b610
 // @ref __real@8@3ffe8000000000000000=0079a728
 
@@ -17,7 +17,7 @@ void AITriggerTypeClass::Register_Success()
             bonus = 0.0;
         }
     }
-    Weight = unknown_rules_839848->unknown_b8 + Weight + bonus;
+    Weight = Rules->unknown_b8 + Weight + bonus;
     if (Weight < MinWeight) {
         Weight = MinWeight;
     }

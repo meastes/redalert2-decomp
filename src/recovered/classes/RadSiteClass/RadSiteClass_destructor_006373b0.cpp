@@ -3,7 +3,7 @@
 #include "shared/radsite.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0047CE30@RadSiteCell@@QAEXH@Z=0047ce30
+// @ref ?Unknown_0047CE30@RadSiteCell@@QAEXPAVRadSiteClass@@@Z=0047ce30
 // @ref ?Detach_This_From_All@@YIXPAVAbstractClass@@_N@Z=006ecb90
 // @ref ??1AbstractClass@@UAE@XZ=0040ff90
 

@@ -3,8 +3,8 @@
 // slot 260 on it. Within the rules distance (+0x468): queue mission 27 and
 // use up one of +0x5BB. Always 3.
 #include "shared/aircraft.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Distance_To@ObjectClass@@QBEHPBVAbstractClass@@@Z=005d4ce0
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 
 int AircraftClass::unknown_slot146()
 {
@@ -17,7 +17,7 @@ int AircraftClass::unknown_slot146()
         unknown_slot260(unknown_228, 1);
         return 3;
     }
-    if (Distance_To(unknown_228) <= unknown_rules_839848->unknown_468) {
+    if (Distance_To(unknown_228) <= Rules->unknown_468) {
         unknown_slot116(27, false);
         unknown_5bb--;
     }

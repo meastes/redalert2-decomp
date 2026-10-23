@@ -18,9 +18,9 @@
 #include "shared/parasite.hpp"
 #include "shared/aircraft.hpp"
 #include "shared/aircraft_type.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_slot95@RadioClass@@UAEHPAV1@HAAJ@Z=00636900
 // @ref ?Health_Ratio@ObjectClass@@QBENXZ=005d4540
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?Unknown_004E5280@HouseClass@@QAEXH@Z=004e5280
 // @ref ?Unknown_00607440@ParasiteClass@@QAEXXZ=00607440
 
@@ -94,7 +94,7 @@ int TechnoClass::unknown_slot95(RadioClass *from, int message, long &param)
         unknown_254++;
         return 1;
     case 28:
-        if (Health_Ratio() < unknown_rules_839848->unknown_1360) {
+        if (Health_Ratio() < Rules->unknown_1360) {
             int cost = unknown_slot32()->Repair_Cost();
             int step = unknown_slot32()->Repair_Step();
             if (step <= 1) {
@@ -114,12 +114,12 @@ int TechnoClass::unknown_slot95(RadioClass *from, int message, long &param)
                     ((FootClass *)this)->unknown_580->unknown_588->unknown_2c = 50;
                     ((FootClass *)this)->unknown_580->unknown_588->Unknown_00607440();
                 }
-                if (Health_Ratio() > unknown_rules_839848->unknown_1368 || unknown_slot108() < -10) {
+                if (Health_Ratio() > Rules->unknown_1368 || unknown_slot108() < -10) {
                     if (unknown_25c[3] != 0) {
                         unknown_25c[3]->unknown_slot60();
                     }
                 }
-                if (Health_Ratio() < unknown_rules_839848->unknown_1360) {
+                if (Health_Ratio() < Rules->unknown_1360) {
                     return 1;
                 }
                 int strength = unknown_slot32()->MaxStrength;

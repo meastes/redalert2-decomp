@@ -5,7 +5,6 @@
 #include "shared/radsite.hpp"
 // @ref ?Unknown_00637C10@RadSiteClass@@QAEXXZ=00637c10
 // @ref ?Unknown_00637640@RadSiteClass@@QAEXXZ=00637640
-// @ref ?unknown_rules_839848@@3PAURadSiteRules@@A=00839848
 // @ref __ftol=0077f110
 
 void RadSiteClass::Increase_Radiation(int amount)

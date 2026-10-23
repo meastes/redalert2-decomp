@@ -2,9 +2,9 @@
 // The rules repair step (slot 45).
 #include "shared/techno_type.hpp"
 #include "shared/house.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 
 int TechnoTypeClass::Repair_Step() const
 {
-    return unknown_rules_839848->unknown_1334;
+    return Rules->unknown_1334;
 }

@@ -7,11 +7,11 @@
 // 0x006D7910 (16) and DefaultToGuardArea. Queues it unless the current
 // mission is 25 or 11.
 #include "shared/infantry.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_slot261@FootClass@@UAE_NPAVAbstractClass@@_N@Z=004c6f10
 // @ref ?unknown_4c8b00@FootClass@@QAEXXZ=004c8b00
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?unknown_6d7910@TechnoClass@@QAE_NH@Z=006d7910
 
 bool InfantryClass::unknown_slot261(AbstractClass *target, bool arg2)
@@ -50,7 +50,7 @@ bool InfantryClass::unknown_slot261(AbstractClass *target, bool arg2)
                 return false;
             }
             if (!House->Unknown_004F52F0() && Team == 0) {
-                if (House->unknown_194 < unknown_rules_839848->unknown_10a8 && Mission != 11) {
+                if (House->unknown_194 < Rules->unknown_10a8 && Mission != 11) {
                     mission = 5;
                 } else if (!unknown_slot163() && !Type->Engineer && !Type->VehicleThief) {
                     mission = 5;

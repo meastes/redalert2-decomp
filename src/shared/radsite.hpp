@@ -23,6 +23,7 @@ public:
 };
 
 // The map's cell lookup and the one cell call RadSite makes.
+class RadSiteClass;
 class RadSiteCell {
 public:
     virtual void unknown_slot0();
@@ -45,17 +46,12 @@ public:
     virtual void unknown_slot17();
     virtual CoordStruct Center_Coord() const;   // slot 18 (+0x48)
 
-    void Unknown_0047CE30(int value);           // 0x0047CE30
+    RadSiteClass *Unknown_0047CE40();           // 0x0047CE40 the cell's radiation site, or 0
+    void Unknown_0047CE30(RadSiteClass *site);  // 0x0047CE30 sets it
 };
 
-struct RadSiteRules {
-    char unknown_0000[0x1448];
-    int RadDurationMultiple;                    // +0x1448 (hypothesis)
-    char unknown_144c[0x1454 - 0x144C];
-    int RadLevelDelay;                          // +0x1454 (hypothesis)
-    int RadLightDelay;                          // +0x1458 (hypothesis)
-};
-extern RadSiteRules *unknown_rules_839848;      // 0x00839848
+// The rules (0x00839848) are `Rules`: shared/rules.hpp.
+#include "shared/rules.hpp"
 
 // Removes every reference to object (0x006ECB90, __fastcall; name hypothesis).
 void __fastcall Detach_This_From_All(AbstractClass *object, bool all);

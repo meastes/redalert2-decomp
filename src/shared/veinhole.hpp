@@ -41,11 +41,10 @@ void *__fastcall Unknown_005956C0(char const *name);
 // The veinhole shape file (0x00AD079C), loaded for the theater.
 extern void *unknown_veinhole_shape_ad079c;
 
-// The rules' vein node count per monster (+0xD4; not yet a named field of
-// UnknownRules839848).
+// The rules' vein node count per monster (RulesClass +0xD4).
 inline int Rules_Vein_Node_Count()
 {
-    return *(int *)((char *)unknown_rules_839848 + 0xD4);
+    return Rules->unknown_d4;
 }
 
 // One vein node (8 bytes; the rules' +0xD4 of them per monster; the heap

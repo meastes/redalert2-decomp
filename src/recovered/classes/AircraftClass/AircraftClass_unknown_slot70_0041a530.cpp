@@ -6,8 +6,8 @@
 // flight level.
 #include "shared/aircraft.hpp"
 #include "shared/map_view.hpp"
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 
 void AircraftClass::unknown_slot70(bool arg1, int arg2)
 {
@@ -22,10 +22,10 @@ void AircraftClass::unknown_slot70(bool arg1, int arg2)
         coord = Coord;
         Map.Sight_From(coord, sight, House, arg1, arg2, 0, 1, 1);
     } else if (unknown_id_source_a3d290->unknown_000 & 0x1000) {
-        sight = unknown_rules_839848->unknown_ec;
+        sight = Rules->unknown_ec;
         coord = Coord;
-        Map.Sight_From(coord, sight, House, 0, 0, 1, unknown_slot108() < unknown_rules_839848->unknown_6dc / 2, 0);
+        Map.Sight_From(coord, sight, House, 0, 0, 1, unknown_slot108() < Rules->unknown_6dc / 2, 0);
         coord = Coord;
-        Map.Sight_From(coord, sight, House, 0, 0, 1, unknown_slot108() < unknown_rules_839848->unknown_6dc / 2, 1);
+        Map.Sight_From(coord, sight, House, 0, 0, 1, unknown_slot108() < Rules->unknown_6dc / 2, 1);
     }
 }

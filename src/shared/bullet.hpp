@@ -35,6 +35,18 @@
 #include "shared/cd_timer.hpp"
 #include "shared/win32_api.hpp"
 
+class BulletTypeClass;
+class CellClass;
+class HouseClass;
+// Whether a path between two cells is blocked for a bullet type (0x004BBAF0,
+// __fastcall: the source and target cells in ECX/EDX; hypothesis).
+int __fastcall Unknown_004BBAF0(CellClass *source, CellClass *target, CellClass *last, CoordStruct coord, BulletTypeClass *type, HouseClass *house);
+// The height of one cell level in leptons (0x00850348; hypothesis).
+extern int unknown_level_height_850348;
+// A coordinate moved a random distance away (0x00491750, __fastcall; the
+// result through ECX; hypothesis: Westwood's Coord_Scatter).
+CoordStruct __fastcall Coord_Scatter(CoordStruct const &coord, int distance, bool lock);
+
 WIN32_IMPORT long __stdcall InterlockedIncrement(long *addend);
 WIN32_IMPORT long __stdcall InterlockedDecrement(long *addend);
 
@@ -52,9 +64,7 @@ public:
 
     CDTimerClass<FrameTimerClass> unknown_00;   // +0x00
     CDTimerClass<FrameTimerClass> unknown_0c;   // +0x0C
-    int unknown_18;                             // +0x18
-    int unknown_1c;                             // +0x1C
-    int unknown_20;                             // +0x20
+    CoordStruct unknown_18;                     // +0x18 a coordinate (BulletClass 0x00461DE0 aims at it unless zero)
     int unknown_24;                             // +0x24
 };
 
@@ -173,6 +183,20 @@ public:
     void Construct(BulletTypeClass *type, AbstractClass *target, TechnoClass *owner,
                    int damage, WarheadTypeClass *warhead, int speed, bool bright);   // 0x0045F4F0
     void unknown_func_461470();                                         // 0x00461470
+    // Starts radiation at a cell, or adds to the site already there (no
+    // callers: an out-of-line copy; YR names it ApplyRadiationToCell).
+    void unknown_func_463720(CellStruct cell, int spread, int level);  // 0x00463720
+    // Whether the bullet must explode where it is (coord receives its
+    // position; hypothesis: Westwood's Is_Forced_To_Explode): blocked by
+    // cliffs or walls on its path, below the ground, past a flak target's
+    // height, on a Level cell that stops it, or near an air target.
+    bool unknown_func_461c10(CoordStruct &coord);                       // 0x00461C10
+    // Where the bullet detonates and the detonation itself (0x00461DE0;
+    // hypothesis: Westwood's Detonate/explosion point): at its position, or
+    // close targets' centres, then Cluster detonations (0x00462110) scattered
+    // around it.
+    void unknown_func_461de0(bool forced);                              // 0x00461DE0
+    void unknown_func_462110(CoordStruct const &coord);                 // 0x00462110
     void Set_Weapon_Type(WeaponTypeClass *weapon);                      // 0x00463BA0
     WeaponTypeClass *Get_Weapon_Type();                                 // 0x00463BB0
     bool unknown_func_463970();                                         // 0x00463970

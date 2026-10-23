@@ -4,7 +4,7 @@
 // a 15% chance for armed technos.
 #include "shared/techno.hpp"
 #include "shared/house_type.hpp"
-// @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
+// @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 // @ref ??RRandom2Class@@QAEHHH@Z=006388a0
 
@@ -16,18 +16,18 @@ int TechnoClass::unknown_slot184()
     int crew;
     int side = House->unknown_130;
     if (side == 0) {
-        crew = unknown_rules_839848->unknown_c50;
+        crew = Rules->unknown_c50;
     } else if (side == 1) {
-        crew = unknown_rules_839848->unknown_c54;
+        crew = Rules->unknown_c54;
     } else {
-        crew = unknown_rules_839848->unknown_c44;
+        crew = Rules->unknown_c44;
     }
     if (House->Type->Side != -1) {
         if (unknown_slot163() && unknown_id_source_a3d290->Random()(0, 99) < 15) {
-            crew = unknown_rules_839848->unknown_c44;
+            crew = Rules->unknown_c44;
         }
     } else {
-        crew = unknown_rules_839848->unknown_c44;
+        crew = Rules->unknown_c44;
     }
     return crew;
 }
