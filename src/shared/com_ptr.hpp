@@ -29,6 +29,7 @@ extern "C" GUID const unknown_uuid_IPersistStream_7d5f38;  // 0x007D5F38
 extern "C" GUID const unknown_uuid_ILocomotion_7ce600;     // 0x007CE600
 
 struct UnknownLocomotionPtr;
+struct ILocomotion;
 
 template <class Interface, GUID const *iid>
 class UnknownComPtr {
@@ -124,6 +125,16 @@ public:
     // A query from a held locomotor (out of line in the original: 0x00454BF0
     // for IPersist).
     HRESULT Query(UnknownLocomotionPtr const &other);
+    // Stand-in for the original's single generic _com_ptr_t converting
+    // query (constructing an IPersist/IPiggyback pointer from another
+    // _com_ptr_t), whose out-of-line instances are 0x00454BF0 (IPersist) and
+    // 0x00454C70 (IPiggyback). FootClass::Locomotor is that template's
+    // ILocomotion instance; the two ILocomotion stand-ins here are one type in
+    // the original. The original's inlining of this query varies with the
+    // caller's inline budget: e.g. 0x004C4C30 expands it inline while slots
+    // 260/138/261 call the out-of-line copies. This explicit overload only
+    // reproduces the out-of-line form.
+    HRESULT Query(UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600> const &other);
     // Out of line in the original (0x004A4D10 for IPersistStream,
     // 0x004A4D00 for IPersist in Drive.cpp, 0x004CDF80 for ILocomotion in
     // Foot.cpp).

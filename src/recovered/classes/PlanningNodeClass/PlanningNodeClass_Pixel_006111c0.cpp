@@ -1,0 +1,8 @@
+// Point2D PlanningNodeClass::Pixel() const (0x006111C0)
+#include "shared/planning.hpp"
+
+Point2D PlanningNodeClass::Pixel() const
+{
+    CoordStruct coord = Coord();
+    return Planning_Coord_Pixel(coord);
+}

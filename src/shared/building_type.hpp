@@ -82,6 +82,12 @@ extern CellStruct const unknown_foundation_cells_84ede8[][30];
 extern CellStruct const unknown_foundation_outside_84f848[][30];
 // The cell height unit slot 31 scales Height by (0x00850298).
 extern int unknown_850298;
+// The cloak circle surface (0x008502A0; sized by the largest CloakRadiusInCells).
+class BSurface;
+extern BSurface *unknown_cloak_surface_8502a0;
+// The power-off and repair shapes (0x008502A4, 0x008502A8).
+extern void const *unknown_poweroff_shape_8502a4;
+extern void const *unknown_wrench_shape_8502a8;
 
 // The scenario (pointer at 0x00A3D290): UnknownIDSource in shared/abstract.hpp
 // (its Theater at +0x838 is read here).
@@ -132,9 +138,19 @@ public:
     void Free_unknown_11a8();                                           // 0x0045E9E0
     void Free_unknown_11b0();                                           // 0x0045EA20
     void Free_unknown_11b8();                                           // 0x0045EA60
+    // Prepares the cloak surface and resolves each type's ToTile= (0x0045E170).
+    static void unknown_func_45e170();
+    // Loads the type images and buildups for a theater (0x00458600).
+    static void __fastcall Init(int theater);
+    static void unknown_func_458510();                                  // 0x00458510 (BUILDNGZ.SHP)
     int unknown_func_45ec50() const;                                    // 0x0045EC50
     bool unknown_func_458e00(void **image, int *frame) const;            // 0x00458E00 (rubble image and frame 3)
     bool unknown_func_458e50(void **image, int *frame) const;            // 0x00458E50 (rubble image and frame count / 2 + 3)
+    void Read_Rest(CCINIClass &ini);
+    void Read_Rest(CCINIClass *ini);
+    void Read_Rest();
+    void Read_Fire_Offsets();                                           // inline (Read_INI)
+    Rect unknown_func_45e290();                                         // 0x0045E290 (the image bounds; cached in unknown_11ec)
     int unknown_func_45ec90() const;                                    // 0x0045EC90
 
     int ArrayIndex;                                  // +0xB90 index in BuildingTypes (slot 16)
@@ -147,10 +163,10 @@ public:
     int unknown_bbc;                                 // +0xBBC not constructed
     double unknown_bc0;                              // +0xBC0 (a Get_Double value; CRC hashes it as a double)
     int LightVisibility;                             // +0xBC8 5000
-    int unknown_bcc;                                 // +0xBCC
-    int LightIntensity;                              // +0xBD0 1000000 (scaled; hypothesis)
-    int LightRedTint;                                // +0xBD4
-    int LightGreenTint;                              // +0xBD8
+    int LightIntensity;                              // +0xBCC LightIntensity= x 1000
+    int LightRedTint;                                // +0xBD0 1000000 (LightRedTint= x 1000)
+    int LightGreenTint;                              // +0xBD4 LightGreenTint= x 1000
+    int LightBlueTint;                               // +0xBD8 LightBlueTint= x 1000
     Point2D PrimaryFirePixelOffset;                  // +0xBDC 0xFFFF
     Point2D SecondaryFirePixelOffset;                // +0xBE4 0xFFFF
     void *unknown_bec;                               // +0xBEC swizzled by Load
@@ -231,10 +247,10 @@ public:
     bool ShowOccupantPips;                           // +0x1224
     Point2D unknown_1228[10];                        // +0x1228 zero
     Point2D unknown_1278[8];                         // +0x1278 zero
-    int unknown_12b8;                                // +0x12B8
-    CellStruct QueueingCell;                         // +0x12BC
+    Point2D QueueingCell;                            // +0x12B8 QueueingCell= (art)
     int NumberImpassableRows;                        // +0x12C0 -1
-    int unknown_12c4[32];                            // +0x12C4 not constructed
+    Point2D AddOccupy[8];                            // +0x12C4 AddOccupy%d= (art; not constructed)
+    Point2D RemoveOccupy[8];                         // +0x1304 RemoveOccupy%d= (art; not constructed)
     bool Radar;                                      // +0x1344
     bool SpySat;                                     // +0x1345
     bool ChargeAnim;                                 // +0x1346

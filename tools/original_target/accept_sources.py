@@ -276,7 +276,13 @@ def main():
     for item in plan['sources']:
         for name, value in diff.SOURCE_REF.findall((REPOSITORY / item['draft']).read_text()):
             plan['references'].setdefault(name, value)
+    from source_paths import source_path
     for item in plan['sources']:
+        # The canonical build only reads sources under src/recovered with plain names.
+        try:
+            source_path(REPOSITORY, item['source'])
+        except ValueError as error:
+            raise SystemExit('%s: %s' % (error, item['source']))
         # The canonical build requires a semantic name to be the file stem.
         if item.get('semantic_name') and (Path(item['source']).stem != item['semantic_name'] or
                                           not item['semantic_name'].endswith('_%08x' % int(item['entry'], 16))):

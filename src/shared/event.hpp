@@ -7,18 +7,31 @@
 #define RA2_SHARED_EVENT_HPP
 
 #include "shared/coord.hpp"
+#include "shared/vector_class.hpp"
+#include "shared/target.hpp"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
 #pragma pack(push, 1)
 class EventClass {
 public:
+    // An empty event (type 0): the outgoing queue's 128 entries (0x004D46D0)
+    // and the planning copies (Planning.cpp) are built this way.
+    EventClass() { Type = 0; }
     // A production event (type 0x10 from the strips; payload kind, id, naval).
     EventClass(int house, int type, int rtti, int id, int naval);                         // 0x004B6280
     // The same with a cell (type 0x0B: place).
     EventClass(int house, int type, int rtti, int id, int naval, CellStruct const &cell);  // 0x004B63F0
 
-    char unknown_00[0x6F];
+    unsigned char Type;         // +0x00
+    char unknown_01[0x6F - 0x01];
+
+    // An event about an object (0x004B5EF0; BuildingClass slot 77 queues
+    // type 0x16 for itself).
+    EventClass(int house, int type, TargetClass target);
+    // An event about two objects (0x004B6090; BuildingClass slot 78 queues
+    // type 0x1E for itself and the target).
+    EventClass(int house, int type, TargetClass target1, TargetClass target2);
 };
 #pragma pack(pop)
 

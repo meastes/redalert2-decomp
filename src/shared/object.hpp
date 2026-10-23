@@ -81,6 +81,9 @@ struct UnknownTriple {
 class BombClass {
 public:
     void Unknown_00435FB0();            // 0x00435FB0
+
+    char unknown_00[0x28];
+    HouseClass *unknown_28;             // +0x28 (the planting house; BuildingClass slot 78)
 };
 
 class UnknownObject5394F0 {
@@ -106,7 +109,9 @@ struct UnknownRules839848 {
     UnknownRulesThemeView *unknown_004;   // +0x004 (radar mode-4 update)
     char unknown_008[0x50 - 0x8];
     int                unknown_50;   // +0x50 a direction (AircraftClass::Landing_Direction)
-    char unknown_054[0xB8 - 0x54];
+    char unknown_054[0x9C - 0x54];
+    AnimTypeClass * unknown_09c;   // +0x9C (a falling-aircraft smoke animation; AircraftClass::AI)
+    char unknown_0a0[0xB8 - 0xA0];
     double             unknown_b8;   // +0xB8 AI trigger weight bonus on success (AITriggerType 0x0041DFB0; hypothesis)
     double             unknown_c0;   // +0xC0 AI trigger weight change on failure (0x0041E070; hypothesis)
     double             unknown_c8;   // +0xC8 AI trigger failure scale (0x0041E070; hypothesis)
@@ -120,7 +125,11 @@ struct UnknownRules839848 {
     int                unknown_188;   // +0x188 sound: sidebar tab/scroll click (SidebarClass::AI)
     char unknown_18c[0x1BC - 0x18C];
     int                unknown_1bc;   // +0x1BC a sound (TechnoClass slot 233 plays it for buildings)
-    char unknown_1c0[0x368 - 0x1C0];
+    char unknown_1c0[0x200 - 0x1C0];
+    int                unknown_200;   // +0x200 a sound: a unit starts sinking (FootClass::AI; hypothesis)
+    char unknown_204[0x2A8 - 0x204];
+    AnimTypeClass * unknown_2a8;   // +0x2A8 (a damaged-aircraft animation every 24 frames; AircraftClass::AI)
+    char unknown_2ac[0x368 - 0x2AC];
     int                unknown_368;   // +0x368 jumpjet turn rate (Loco; hypothesis)
     char unknown_36c[0x378 - 0x36C];
     int                unknown_378;   // +0x378
@@ -133,7 +142,9 @@ struct UnknownRules839848 {
     int                unknown_488;   // +0x488 tiberium chain-reaction damage (AnimClass 0x004226D0; hypothesis)
     char unknown_48c[0x548 - 0x48C];
     int                unknown_548;   // +0x548 cloak stage count (TechnoClass slot 252)
-    char unknown_54c[0x5C0 - 0x54C];
+    char unknown_54c[0x598 - 0x54C];
+    double             unknown_598;   // +0x598 a veteran speed factor (FootClass slot 303; hypothesis)
+    char unknown_5a0[0x5C0 - 0x5A0];
     int                unknown_5c0;   // +0x5C0 a sound (TechnoClass slots 252/253)
     int                unknown_5c4;   // +0x5C4 a sound (FootClass slot 98 plays it when a unit is sold)
     char unknown_5c8[0x610 - 0x5C8];
@@ -142,7 +153,9 @@ struct UnknownRules839848 {
     int                unknown_618;   // +0x618
     char unknown_61c[0x620 - 0x61C];
     int                unknown_620;   // +0x620 sound: sidebar scroll refused (SidebarClass::AI)
-    char unknown_624[0x6B0 - 0x624];
+    char unknown_624[0x62C - 0x624];
+    int                unknown_62c;   // +0x62C sound: repair toggled (BuildingClass slot 97/98)
+    char unknown_630[0x6B0 - 0x630];
     int                unknown_6b0;   // +0x6B0 search light: far range (BuildingLightClass 0x00434610; hypothesis)
     int                unknown_6b4;   // +0x6B4 search light: near range
     char unknown_6b8[0x6D0 - 0x6B8];
@@ -152,9 +165,16 @@ struct UnknownRules839848 {
     int                unknown_6dc;   // +0x6DC default flight level (TechnoType slot 47)
     char unknown_6e0[0x778 - 0x6E0];
     BuildingTypeClass *unknown_778;   // +0x778 a building type (AircraftClass slot 28)
-    char unknown_77c[0x7C8 - 0x77C];
+    BuildingTypeClass *unknown_77c;   // +0x77C (BuildingClass slot 52: a type whose X neighbours are refreshed)
+    BuildingTypeClass *unknown_780;   // +0x780 (Y neighbours)
+    BuildingTypeClass *unknown_784;   // +0x784 (X neighbours)
+    BuildingTypeClass *unknown_788;   // +0x788 (Y neighbours)
+    BuildingTypeClass *unknown_78c;   // +0x78C (the surrounding cells' wall overlays)
+    char unknown_790[0x7C8 - 0x790];
     DynamicVectorClass<BuildingTypeClass *> unknown_7c8;   // +0x7C8 building types a deployed unit may become (UnitClass slot 132; hypothesis: BuildConst)
-    char unknown_7e0[0xA0C - 0x7E0];
+    char unknown_7e0[0x9EC - 0x7E0];
+    DynamicVectorClass<ObjectClass *> unknown_9ec;   // +0x9EC objects a VehicleThief may always take (InfantryClass slot 28; element type hypothesis)
+    char unknown_a04[0xA0C - 0xA04];
     TechnoTypeClass ** unknown_a0c;   // +0xA0C a list's storage (harvester types; BuildingType)
     char unknown_a10[0xA74 - 0xA10];
     AnimTypeClass *    unknown_a74;   // +0xA74 the move-flash animation type (FootClass slot 77; hypothesis)
@@ -199,7 +219,9 @@ struct UnknownRules839848 {
     char unknown_111e[0x1160 - 0x111E];
     int                unknown_1160;   // +0x1160 BuildingClass slot 172
     int                unknown_1164;   // +0x1164 BuildingClass slot 172, owner index 1
-    char unknown_1168[0x1190 - 0x1168];
+    char unknown_1168[0x1178 - 0x1168];
+    double             unknown_1178;   // +0x1178 buildup time in minutes (BuildingType slot 48; hypothesis)
+    char unknown_1180[0x1190 - 0x1180];
     int                unknown_1190;   // +0x1190 damage (AnimClass 0x00422BA0)
     char unknown_1194[0x1320 - 0x1194];
     int                unknown_1320;   // +0x1320 WeaponTypeClass speed default; hypothesis
@@ -213,19 +235,36 @@ struct UnknownRules839848 {
     double             unknown_1360;   // +0x1360
     double             unknown_1368;   // +0x1368 health-ratio thresholds (hypothesis: the condition yellow/red values)
     double             unknown_1370;   // +0x1370
-    char unknown_1378[0x1390 - 0x1378];
+    char unknown_1378[0x1380 - 0x1378];
+    int                unknown_1380;   // +0x1380 how far a unit outside a team may stray when pathing (FootClass 0x004C3000; hypothesis)
+    char unknown_1384[0x1390 - 0x1384];
     int                unknown_1390;   // +0x1390 a distance (UnitClass slot 304: crush range; hypothesis)
     char unknown_1394[0x13A0 - 0x1394];
     double             unknown_13a0;   // +0x13A0 refund factor (TechnoType slot 46; hypothesis)
-    char unknown_13a8[0x13B0 - 0x13A8];
+    int                unknown_13a8;   // +0x13A8 damage (InfantryClass slot 93: a C4 charge)
+    char unknown_13ac[0x13B0 - 0x13AC];
     double             unknown_13b0;   // +0x13B0 cost factor (TechnoType slot 34)
-    char unknown_13b8[0x1410 - 0x13B8];
+    double             unknown_13b8;   // +0x13B8 C4 delay in minutes (InfantryClass slot 93; hypothesis)
+    char unknown_13c0[0x13C8 - 0x13C0];
+    double             unknown_13c8;   // +0x13C8 minutes to wait after a failed path (FootClass 0x004C3000)
+    int                unknown_13d0;   // +0x13D0 frames of the movement timer (FootClass slot 260)
+    char unknown_13d4[0x1410 - 0x13D4];
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
     char unknown_1414[0x142C - 0x1414];
     bool               unknown_142c;   // +0x142C BuildingType slots 33/43: no harvester discount
     bool               unknown_142d;   // +0x142D (TechnoClass slot 208: any weapon may target kind 36)
-    char unknown_142e[0x1437 - 0x142E];
+    char unknown_142e[0x1431 - 0x142E];
+    bool               unknown_1431;   // +0x1431 (InfantryClass slot 87: scatter freely)
+    char unknown_1432[0x1437 - 0x1432];
     bool               unknown_1437;   // +0x1437 AI triggers wait for the minimum (AITriggerType 0x0041C990; hypothesis)
+    char unknown_1438[0x143C - 0x1438];
+    float              unknown_143c;   // +0x143C an Engineer captures a building above this health ratio (InfantryClass slot 28)
+    char unknown_1440[0x144C - 0x1440];
+    int                unknown_144c;   // +0x144C frames between tiberium damage checks (FootClass::AI; hypothesis)
+    char unknown_1450[0x1460 - 0x1450];
+    double             unknown_1460;   // +0x1460 tiberium damage factor (FootClass::AI)
+    char unknown_1468[0x147C - 0x1468];
+    WarheadTypeClass * unknown_147c;   // +0x147C the tiberium damage warhead (FootClass::AI)
 };
 
 extern UnknownRules839848 *unknown_rules_839848;
@@ -272,6 +311,11 @@ public:
 class UnknownMap8324E0 {
 public:
     bool Unknown_0055A7F0(CoordStruct const &coord);  // 0x0055A7F0 (FootClass slot 282)
+    void Unknown_0054A550(CoordStruct const &coord, int arg2, int arg3, int arg4);   // 0x0054A550 (InfantryClass slot 93)
+    void Unknown_00552570(CellStruct const &cell);    // 0x00552570 (repairs the bridge at a cell; InfantryClass slot 93)
+    void Unknown_00555A60(CellStruct const &cell);    // 0x00555A60 (the other bridge kind)
+    bool Unknown_00569320(CellStruct const &cell);    // 0x00569320 (InfantryClass slot 28: a bridge hut's bridge is intact; hypothesis)
+    int Unknown_0054F8F0(CellStruct const &cell, int zone, bool alt);   // 0x0054F8F0 (the cell's zone for a movement zone; InfantryClass slot 28)
     void Unknown_00631910(ObjectClass *object, int arg2, int arg3); // 0x00631910
     void Unknown_00631AF0(ObjectClass *object, int arg2, int arg3); // 0x00631AF0
     void Unknown_00632620(int *arg1);                 // 0x00632620
@@ -280,8 +324,8 @@ public:
     // A cell on map edge `edge` near two cells (0x0049A700; argument meaning
     // unknown; AircraftClass slot 134 passes 4, 1, 0).
     CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);
-    int Unknown_00548000(CoordStruct const &coord);   // 0x00548000 (the cell object; see Map_Cell in techno.hpp; Cell_At is its second name until 4f)
     int Unknown_00548070(CellStruct const &cell);     // 0x00548070
+    CellStruct Unknown_00568ED0(CellStruct const &cell, CellStruct const &from);   // 0x00568ED0 (FootClass 0x004C4C30)
     UnknownPlacementCellView &Cell_At(CellStruct const &cell); // 0x00548070 as the cell itself
     UnknownPlacementCellView &Cell_At(CoordStruct const &coord); // 0x00548000 as the cell itself
     int Zone(CellStruct const &cell, int zone_type, bool alt); // 0x0054F8F0 (the cell's movement zone; hypothesis)
@@ -304,6 +348,16 @@ public:
     void Unknown_0054FB20(CellStruct const &cell);    // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
     void Unknown_00566340(CellStruct const &cell);    // 0x00566340
     bool Unknown_0055A660(CellStruct const *cell, int arg2);  // 0x0055A660 (FootClass slot 27; second declaration, to reconcile)
+    int Unknown_0054E370(CellStruct const &cell);     // 0x0054E370 (a cell's zone or region; FootClass slot 93)
+    // 0x005502E0: a reachable cell near `cell` for a speed type and zone
+    // (hypothesis: Westwood's Nearby_Location; FootClass 0x004CCA40).
+    CellStruct Unknown_005502E0(CellStruct const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, CellStruct const &arg12, int arg13);
+
+    char unknown_000[0x120];
+    int unknown_120;                    // +0x120 (0x00832600) the map's first cell X (hypothesis: MapCellX)
+    int unknown_124;                    // +0x124 the first cell Y
+    int unknown_128;                    // +0x128 the width in cells
+    int unknown_12c;                    // +0x12C the height in cells
 };
 extern UnknownMap8324E0 unknown_map_8324e0;
 

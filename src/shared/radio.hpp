@@ -26,6 +26,7 @@ public:
     bool Unknown_00636EA0() const;                              // 0x00636EA0 (has an empty contact slot; hypothesis)
     TechnoClass *Contact_With_Whom(int index) const;            // 0x00636E20 (hypothesis)
     bool Unknown_00636ED0(TechnoClass *techno) const;           // 0x00636ED0 (in contact with techno; hypothesis)
+    int Unknown_00636E70(TechnoClass *techno) const;            // 0x00636E70 (the techno's index among the contacts, or -1; hypothesis)
     bool Is_Radio_Contact(TechnoClass *techno) const;           // 0x00636E30 (techno is one of RadioLinks; hypothesis)
     virtual ~RadioClass() {}
 

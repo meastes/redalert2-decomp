@@ -10,7 +10,7 @@
 // @ref ?Detach@TechnoClass@@UAEXPAVAbstractClass@@_N@Z=006d2d10
 // @ref ?unknown_flag_a40d04@@3_NA=00a40d04
 // @ref ?unknown_6d6e50@TechnoClass@@QAEXPAVAbstractClass@@@Z=006d6e50
-// @ref ?Unknown_00548000@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=00548000
+// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
 // @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?unknown_47c2e0@UnknownCellClass@@QAE_NH@Z=0047c2e0
 
@@ -45,7 +45,7 @@ void FootClass::Detach(AbstractClass *target, bool all)
             object = target->unknown_14_bit0;
         }
         if (!all && target != 0 && object) {
-            UnknownCellClass *cell = (UnknownCellClass *)unknown_map_8324e0.Unknown_00548000(target->Center_Coord());
+            UnknownCellClass *cell = (UnknownCellClass *)(int)&unknown_map_8324e0.Cell_At(target->Center_Coord());
             if (cell->unknown_47c2e0(House->ArrayIndex)) {
                 forget = false;
             }

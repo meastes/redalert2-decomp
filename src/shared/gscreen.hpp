@@ -95,10 +95,13 @@ extern UnknownScreen8324E0 unknown_screen_8324e0;
 
 // The tactical view (0x0083996C; RTTI class Tactical, an AbstractClass).
 // Stand-in: only the members the screen code uses, layout padding otherwise.
+struct UnknownPoint2D;
 class Tactical {
 public:
     // Draws one pass (0, 1, 2) of the tactical view into surface (0x006A45A0).
     void Unknown_006A45A0(Surface *surface, bool redraw, int pass);
+    // A screen point converted for the techno types' smoke offsets (0x006A2900).
+    UnknownPoint2D Unknown_006A2900(UnknownPoint2D const &point);
     // Moves the view to a point (0x006A66B0; radar slot 52).
     void Unknown_006A66B0(Point2D const &point);
     void Unknown_006A66B0(CoordStruct const &coord);    // the same entry, given a coordinate
@@ -109,7 +112,15 @@ public:
     int Unknown_006AA840(int arg1);                 // 0x006AA840 (display slot 41; -1 when none)
     void Unknown_006A8B70(int arg1, int arg2);      // 0x006A8B70 (display slot 41)
 
-    char unknown_00[0xC0];
+    // The screen pixel of a coordinate; false when off screen (0x006A29D0;
+    // hypothesis: Coord_To_Pixel).
+    bool Unknown_006A29D0(CoordStruct const &coord, Point2D &pixel);
+    // Redraws a screen rectangle (0x006A3020; hypothesis; BuildingClass slot 52).
+    void Unknown_006A3020(Rect rect, int arg2);
+
+    char unknown_00[0xB0];
+    Point2D unknown_b0;             // +0xB0 the view position (BuildingClass slot 73 caches it)
+    char unknown_b8[0xC0 - 0xB8];
     double unknown_c0;              // +0xC0 zoom factor (Blit_Display divides by it; 1.0 = none)
     char unknown_c8[0xD8 - 0xC8];
     float unknown_d8;               // +0xD8 ScrollClass slot 26 tests it against 0

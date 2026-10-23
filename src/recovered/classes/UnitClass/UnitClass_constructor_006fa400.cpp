@@ -3,8 +3,8 @@
 // the turret, creates and links the type's locomotor, takes the type's turn
 // rate, ammunition and strength, registers with the owner, becomes a veteran
 // when the owner's type or training says so, and joins the techno index.
-#include "shared/locomotion.hpp"
 #include "shared/unit.hpp"
+#include "shared/locomotion.hpp"
 // @ref ??0FootClass@@QAE@PAVHouseClass@@@Z=004c2930
 // @ref ??_7UnitClass@@6BIPersistStream@@@=007addf8
 // @ref ??_7UnitClass@@6BIRTTITypeInfo@@@=007adddc

@@ -3,7 +3,7 @@
 // returns its length (0 when none).
 #include "shared/winsock_interface.hpp"
 // @ref ?WWKeyboard@@3PAVWWKeyboardClass@@A=00832468
-// @ref ?Check@WWKeyboardClass@@QAEGXZ=005322d0
+// @ref ?Check@WWKeyboardClass@@QAE?AW4KeyNumType@@XZ=005322d0
 // @ref ??3@YAXPAX@Z=00781d3b
 
 int WinsockInterfaceClass::unknown_slot2(void *buf, int *buflen, void *address, int *addresslen, unsigned short *port)

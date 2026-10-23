@@ -1,7 +1,8 @@
 // Header-static dynamic initializers of the unit at 0x006101B0 and its
 // list globals (EventClass, PlanningNodeClass, PlanningTokenClass, TechnoClass); the other drafts of this plan are emitted by this file.
 // A list whose atexit thunk tests and sets a guard bit is a static data
-// member (VC6 guards their destruction); its owner class is a hypothesis.
+// member (VC6 guards their destruction); its owner class is a hypothesis
+// (shared/planning.hpp, shared/event.hpp, shared/techno.hpp).
 #include "shared/unknown_geometry.hpp"
 #include "shared/unknown_static_rect.hpp"
 #ifndef VECTOR_IMPLEMENT_ALL
@@ -9,32 +10,11 @@
 #endif
 #include "shared/vector_class.hpp"
 
-// Only the members this unit defines; the layout is not recovered here.
-class EventClass {
-public:
-    static DynamicVectorClass<EventClass *> unknown_list_00a76648;   // 0x00A76648
-};
-// Only the members this unit defines; the layout is not recovered here.
-class PlanningNodeClass {
-public:
-    static DynamicVectorClass<PlanningNodeClass *> unknown_list_00a76758;   // 0x00A76758
-    static DynamicVectorClass<PlanningNodeClass *> unknown_list_00a76628;   // 0x00A76628
-    static DynamicVectorClass<PlanningNodeClass *> unknown_list_00a766d8;   // 0x00A766D8
-};
-// Only the members this unit defines; the layout is not recovered here.
-class TechnoClass {
-public:
-    static DynamicVectorClass<TechnoClass *> unknown_list_00a76700;   // 0x00A76700
-};
-// Only the members this unit defines; the layout is not recovered here.
-class PlanningTokenClass {
-public:
-    static DynamicVectorClass<PlanningTokenClass *> unknown_list_00a76738;   // 0x00A76738
-};
+#include "shared/planning.hpp"
 
-DynamicVectorClass<EventClass *> EventClass::unknown_list_00a76648;
+DynamicVectorClass<EventClass *> PlanningLists::unknown_list_00a76648;
 DynamicVectorClass<PlanningNodeClass *> PlanningNodeClass::unknown_list_00a76758;
-DynamicVectorClass<TechnoClass *> TechnoClass::unknown_list_00a76700;
+DynamicVectorClass<TechnoClass *> PlanningLists::unknown_list_00a76700;
 DynamicVectorClass<PlanningNodeClass *> PlanningNodeClass::unknown_list_00a76628;
 DynamicVectorClass<PlanningNodeClass *> PlanningNodeClass::unknown_list_00a766d8;
 DynamicVectorClass<PlanningTokenClass *> PlanningTokenClass::unknown_list_00a76738;
@@ -96,9 +76,9 @@ DynamicVectorClass<PlanningTokenClass *> PlanningTokenClass::unknown_list_00a767
 // @ref ?Resize@?$VectorClass@PAVPlanningTokenClass@@@@UAE_NHPBQAVPlanningTokenClass@@@Z=0061b750
 // @ref ?Resize@?$VectorClass@PAVTechnoClass@@@@UAE_NHPBQAVTechnoClass@@@Z=0040b8b0
 // @ref ?unknown_list_00a76628@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A=00a76628
-// @ref ?unknown_list_00a76648@EventClass@@2V?$DynamicVectorClass@PAVEventClass@@@@A=00a76648
+// @ref ?unknown_list_00a76648@PlanningLists@@2V?$DynamicVectorClass@PAVEventClass@@@@A=00a76648
 // @ref ?unknown_list_00a766d8@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A=00a766d8
-// @ref ?unknown_list_00a76700@TechnoClass@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A=00a76700
+// @ref ?unknown_list_00a76700@PlanningLists@@2V?$DynamicVectorClass@PAVTechnoClass@@@@A=00a76700
 // @ref ?unknown_list_00a76738@PlanningTokenClass@@2V?$DynamicVectorClass@PAVPlanningTokenClass@@@@A=00a76738
 // @ref ?unknown_list_00a76758@PlanningNodeClass@@2V?$DynamicVectorClass@PAVPlanningNodeClass@@@@A=00a76758
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520

@@ -118,6 +118,12 @@ public:
     bool unknown_5090b0() const;                // 0x005090B0 (the type's UndeployDelay is set)
     bool unknown_509100() const;                // 0x00509100 (the type's DeployFire flag)
     int unknown_5090d0() const;                 // 0x005090D0 (deploying: sequence 27-30)
+    bool unknown_508d00();                      // 0x00508D00 (JumpJet type flying with the jumpjet locomotor)
+    bool unknown_508dd0(CellStruct const *from, CellStruct const *to);   // 0x00508DD0 (a move worth path-finding)
+    int unknown_500350();                       // 0x00500350 (the shape frame of the current sequence; Westwood's Shape_Number)
+    void unknown_506f30();                      // 0x00506F30 (fear: decays, goes prone or stands, a Fraidycat runs)
+    int unknown_509110();
+    void unknown_5094b0(BuildingClass *building); // 0x005094B0 (enter a building: Occupier joins it, Assaulter attacks it)                       // 0x00509110 (deploy-fire start: sequence 27 when standing, else stop and a delay)
 
     InfantryTypeClass *Type;                    // +0x5A8
     int Sequence;                               // +0x5AC
@@ -172,8 +178,7 @@ extern CellStruct const AdjacentCell[8];
 // The cell next to `cell` toward an 8-way facing.
 inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
 {
-    CellStruct const &offset = AdjacentCell[facing & 7];
-    return CellStruct(cell.X + offset.X, cell.Y + offset.Y);
+    return AdjacentCell[facing & 7] + cell;   // Westwood's form: the offset is the left operand (FootClass 0x004C45B0, slot 129)
 }
 #endif
 // The centre of a cell at ground height 0.
@@ -203,5 +208,17 @@ inline InfantryClass *As_Infantry(FootClass *foot)
     return foot->Kind_Of() == 15 ? (InfantryClass *)foot : 0;
 }
 
+
+
+// Foot6 additions (InfantryClass slot 93, 0x00500AA0).
+// Damage around a coordinate (0x0047E2C0, __fastcall; hypothesis; as in
+// build/class-work/Effects/shared/anim.hpp).
+void __fastcall Unknown_0047E2C0(CoordStruct const &coord, int damage, TechnoClass *source, WarheadTypeClass *warhead, bool arg5);
+// Coordinate offsets of the eight facings (0x00851AC0; X and Y leptons).
+struct UnknownFacingOffset {
+    int X;
+    int Y;
+};
+extern UnknownFacingOffset const unknown_facing_offsets_851ac0[8];
 
 #endif
