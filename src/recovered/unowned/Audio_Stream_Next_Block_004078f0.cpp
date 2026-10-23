@@ -7,7 +7,7 @@
 
 int __fastcall Audio_Stream_Next_Block(AudioChannel *channel)
 {
-    AudioStreamPlayer *stream = channel->Owner;
+    AudioStreamPlayer *stream = (AudioStreamPlayer *)channel->Owner;
     Audio_Queue_Update(stream->Drain, stream->unknown_90);
     Audio_Queue_Ready(stream->Drain);
     if (stream->unknown_a0 > stream->Drain->Available) {

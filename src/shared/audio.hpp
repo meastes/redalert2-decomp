@@ -34,6 +34,15 @@ struct AudioListNode {
     int Priority;                   // +0x08
 };
 
+// A list head that also counts the users that are changing it (the
+// device's channel list; 0x00401F80 and 0x00401F90 are the out-of-line
+// copies of Enter and Leave).
+struct AudioCountedList : AudioListNode {
+    int volatile Busy;              // +0x0C
+    void __fastcall Enter();        // 0x00401F80
+    void __fastcall Leave();        // 0x00401F90 the count never goes below 0
+};
+
 AudioListNode *__fastcall Audio_List_First(AudioListNode *list);                    // 0x004072F0
 AudioListNode *__fastcall Audio_List_Next(AudioListNode *node);                     // 0x00407310
 int __fastcall Audio_List_Add_Ascending(AudioListNode *list, AudioListNode *node);  // 0x00407210 returns the position
@@ -52,6 +61,7 @@ AudioListNode *__fastcall Audio_List_Last(AudioListNode *list);                 
 // A list cursor (0x00402C00 First, 0x00402C20 Next); VC6 expands it inline.
 struct AudioListCursor {
     AudioListNode *Node;
+    int unknown_04;
 
     void First(AudioListNode *list) { Node = Audio_List_First(list); }
     AudioListNode *Next()
@@ -66,6 +76,7 @@ struct AudioListCursor {
 // The same walk with an out-of-line Next (0x004035D0).
 struct AudioListIterator {
     AudioListNode *Node;
+    int unknown_04;
 
     void First(AudioListNode *list) { Node = Audio_List_First(list); }
     AudioListNode *Next();                              // 0x004035D0
@@ -152,7 +163,7 @@ struct AudioLevel {
     void __fastcall Set(int value);                     // 0x00407080 jump to value
     void __fastcall Set_Target(int value);              // 0x004070A0 ramp to value
     void __fastcall Set_Rate(int step, __int64 period); // 0x004070D0 step per period (ms)
-    int Update();                                       // 0x004070F0 nonzero when the value moved
+    void __fastcall Update();                           // 0x004070F0
 
     unsigned int volatile Flags;    // +0x00 AUDIO_LEVEL_*
     unsigned int Current;           // +0x04
@@ -197,6 +208,7 @@ struct AudioSourceInfo : AudioListNode {
 };
 
 struct AudioSource {
+    void Finish();                  // 0x00408450 (does nothing)
     AudioSourceInfo *Info();        // 0x00408440 the first piece
 
     int unknown_00;                 // +0x00 data (the owned buffer, or the play position)
@@ -206,6 +218,79 @@ struct AudioSource {
     int unknown_18;                 // +0x18
     int unknown_1c;                 // +0x1C
 };
+
+class FileClass;
+
+// The sound bag (AUDIO.BAG with its .IDX index): a table of named sounds
+// with their position in the bag, size and format, and the file the sound
+// being read is taken from.
+enum {
+    AUDIO_BAG_STEREO = 0x01,
+    AUDIO_BAG_16_BIT = 0x04,
+    AUDIO_BAG_ADPCM = 0x08
+};
+
+struct AudioBagEntry {
+    char Name[0x10];                // +0x00
+    int Offset;                     // +0x10 in the bag file
+    int Size;                       // +0x14 bytes
+    int Rate;                       // +0x18 samples per second
+    unsigned int Flags;             // +0x1C AUDIO_BAG_*
+    int BlockSize;                  // +0x20
+};
+
+struct AudioBag {
+    AudioBagEntry *Entries;         // +0x00
+    int Count;                      // +0x04
+    char Path[0x104];               // +0x08
+    FileClass *BagFile;             // +0x10C
+    FileClass *File;                // +0x110 the file entries are read from (the bag, or a loose .WAV)
+    int Loose;                      // +0x114 nonzero: entries are loose files next to the bag
+    FileClass *Reader;              // +0x118 the file being read
+    int Remaining;                  // +0x11C bytes of the entry left
+    int unknown_120;
+};
+
+// A cache of sounds read from the bag: a list of entries (one per sound,
+// with the AudioSource that plays it) and the two pools they and their
+// pieces are taken from. 0x004019E0 makes one of bytes of piece memory,
+// that many entries and pieces of block bytes.
+struct AudioBank;
+
+struct AudioBankEntry : AudioListNode {
+    AudioSource *Get_Source();      // 0x00402030
+    int unknown_0c;                 // +0x0C nonzero while in use
+    int unknown_10;
+    int Id;                         // +0x14
+    void *Data;                     // +0x18
+    AudioSource Source;             // +0x1C
+    AudioBank *Owner;               // +0x3C
+    AudioFormat Format;             // +0x40 the sound's format
+    int unknown_60;
+};
+
+struct AudioBank {
+    AudioBag *Bag;                  // +0x00 where the sounds are read from
+    AudioPool *Pieces;              // +0x04
+    AudioPool *Entries;             // +0x08
+    AudioListNode List;             // +0x0C the entries
+    int BlockSize;                  // +0x18
+    char unknown_1c[0xe8 - 0x1c];
+};
+
+AudioBank *__fastcall Audio_Bank_Create(AudioBag *bag, int bytes, int entries, int block);   // 0x004019E0 (ret 8)
+void __fastcall Audio_Bank_Destroy(AudioBank *bank);                                        // 0x00401B00
+AudioBankEntry *__fastcall Audio_Bank_Find(AudioBank *bank, int id);                       // 0x00401BB0
+AudioBankEntry *__fastcall Audio_Bank_Load(AudioBank *bank, int id);                         // 0x00401C00
+int __fastcall Audio_Bank_Evict(AudioBank *bank);                                           // 0x00401EF0
+void __fastcall Audio_Bank_Entry_Destroy(AudioBankEntry *entry);                            // 0x00401FC0
+
+void __fastcall Audio_Bag_Destroy(AudioBag *bag);                                           // 0x00401580
+void __fastcall Audio_Bag_Get_Format(AudioBag *bag, int index, AudioFormat *format);        // 0x00401640
+int __fastcall Audio_Bag_Read(AudioBag *bag, void *buffer, int length);                     // 0x004018C0
+int __fastcall Audio_Bag_Open(AudioBag *bag, int index);                                    // 0x004016F0
+AudioBag *__fastcall Audio_Bag_Create(char const *path, char const *directory);              // 0x004011C0
+void __fastcall Audio_Bag_Close(AudioBag *bag);                                             // 0x00401910
 
 AudioSource *__fastcall Audio_Source_Create(int size);                                      // 0x00408380
 void __fastcall Audio_Source_Destroy(AudioSource *source);                                  // 0x004083E0
@@ -355,23 +440,23 @@ enum {
 struct AudioChannelBuffer {
     AudioChannel *Channel;          // +0x00
     int unknown_04;
-    int unknown_08;                 // +0x08
-    int unknown_0c;                 // +0x0C play position in frames
-    __int64 unknown_10;             // +0x10 last update time (ms)
+    int volatile unknown_08;        // +0x08
+    int volatile unknown_0c;        // +0x0C play position in frames
+    __int64 volatile unknown_10;             // +0x10 last update time (ms)
     __int64 unknown_18;             // +0x18 time between the last two updates
     int unknown_20;                 // +0x20
     int unknown_24;                 // +0x24
     int unknown_28;                 // +0x28
-    int unknown_2c;                 // +0x2C
-    DWORD PlayCursor;               // +0x30
+    int volatile unknown_2c;        // +0x2C
+    DWORD volatile PlayCursor;      // +0x30
     DWORD WriteCursor;              // +0x34
-    int unknown_38;                 // +0x38
-    int unknown_3c;                 // +0x3C
+    int volatile unknown_38;        // +0x38
+    int volatile unknown_3c;        // +0x3C
     int unknown_40;                 // +0x40
     AudioFormat Format;             // +0x44 the buffer's format
     IDirectSoundBuffer *Buffer;     // +0x64
     int BufferBytes;                // +0x68
-    int FrameBytes;                 // +0x6C
+    int volatile FrameBytes;        // +0x6C
     AudioDecodeFunction Decode;     // +0x70
     int DecodeState;                // +0x74 AUDIO_DECODE_* (0x00409D00)
     int NextDecodeState;            // +0x78
@@ -392,10 +477,10 @@ struct AudioChannelBuffer {
     AudioAdpcmState Adpcm[2];       // +0xB4 one per channel
     char unknown_c4[0xcc - 0xc4];
     int unknown_cc;                 // +0xCC
-    int unknown_d0;                 // +0xD0
-    int unknown_d4;                 // +0xD4
+    int volatile unknown_d0;        // +0xD0
+    int volatile unknown_d4;        // +0xD4
     int unknown_d8;                 // +0xD8
-    DWORD unknown_dc;               // +0xDC
+    DWORD volatile unknown_dc;      // +0xDC
 };
 
 // Channel flags (+0xA4); the dump names the states.
@@ -424,7 +509,7 @@ struct AudioChannel : AudioListNode {
     void (__fastcall *unknown_loop_b4)(AudioChannel *channel);              // +0xB4
     int (__fastcall *unknown_done_b8)(AudioChannel *channel);               // +0xB8
     int (__fastcall *unknown_end_callback_bc)(AudioChannel *channel);      // +0xBC
-    struct AudioStreamPlayer *Owner;                // +0xC0 the stream feeding this channel
+    void *Owner;                                    // +0xC0 the stream or event feeding this channel
     char unknown_0c4[0xd4 - 0xc4];
     AudioChannelDriver const *Driver;               // +0xD4
     AudioLevelSet Settings;                         // +0xD8 the combined levels the driver applies
@@ -444,6 +529,7 @@ struct AudioChannel : AudioListNode {
     char unknown_1a4[0x1a8 - 0x1a4];
     __int64 unknown_1a8;                            // +0x1A8 milliseconds (the stream's block length)
     __int64 unknown_1b0;                            // +0x1B0 milliseconds (the stream's first fill)
+    char unknown_1b8[0x1c0 - 0x1b8];
 };
 
 // A driver descriptor (the DirectSound one is at 0x007CCE20).
@@ -464,7 +550,7 @@ struct AudioDriverInfo {
 // system's driver list.
 struct AudioDriver : AudioListNode {
     AudioDriverInfo *Info;                          // +0x0C
-    int DeviceCount;                                // +0x10
+    int volatile DeviceCount;                       // +0x10
     int unknown_14;
     int unknown_ready_18;                           // +0x18 set by Init; summed by 0x00402C40
     AudioDevice *Devices[(0x60 - 0x1c) / 4];        // +0x1C by device index
@@ -484,29 +570,48 @@ struct AudioSystem {
 // into the system's device list.
 struct AudioDevice : AudioListNode {
     unsigned int Flags;                             // +0x0C bit 2: skipped by 0x00402900
-    char unknown_010[0x18 - 0x10];
+    int RefCount;                                   // +0x10 users of the device
+    int unknown_14;
     AudioDriver *Driver;                            // +0x18
     int DriverIndex;                                // +0x1C slot in Driver->Devices
-    char unknown_020[0x44 - 0x20];
+    char unknown_020[0x24 - 0x20];
+    AudioFormat NativeFormat;                       // +0x24
     AudioFormat DefaultFormat;                      // +0x44
     char unknown_064[0x68 - 0x64];
     AudioLevelSet Levels;                           // +0x68 the device (master) levels
     char unknown_0e0[0xe8 - 0xe0];
     AudioLevelSet *unknown_levels_e8;               // +0xE8
-    char unknown_0ec[0xf0 - 0xec];
+    int Id;                                         // +0xEC the index the device was asked for
     int ChannelCount;                               // +0xF0
     int unknown_f4;                                 // +0xF4
     AudioListNode ChannelList;                      // +0xF8
     int volatile unknown_busy_104;                  // +0x104
     char unknown_108[0x10c - 0x108];
-    void (__fastcall *unknown_update_10c)(AudioDevice *device);     // +0x10C
+    void (__fastcall *unknown_update_10c)(AudioDevice *device);     // +0x10C 0x00402F60 until the device is run
     void Run_Update();                              // 0x00403810 (jumps through +0x10C)
-    char unknown_110[0x170 - 0x110];
+    __int64 volatile unknown_110;                            // +0x110 33 (ms)
+    __int64 volatile unknown_118;                            // +0x118 33, then 165
+    __int64 volatile unknown_120;
+    __int64 volatile unknown_128;
+    __int64 volatile unknown_130;                            // +0x130 ten times +0x110, then 165
+    __int64 volatile unknown_138;
+    __int64 volatile unknown_140;
+    __int64 volatile unknown_148;
+    int unknown_150;                                // +0x150 5000
+    int unknown_154;
+    int unknown_158;
+    int unknown_15c;
+    int unknown_160;
+    int unknown_164;
+    char unknown_168[0x170 - 0x168];
     AudioTimeSpan Span;                             // +0x170
-    char unknown_1c8[0x1d8 - 0x1c8];
+    char unknown_1c8[0x1d0 - 0x1c8];
+    AudioChannelDriver const *ChannelDriver;        // +0x1D0 the channel functions (0x007CCDF0 for DirectSound)
+    char unknown_1d4[0x1d8 - 0x1d4];
     int unknown_1d8;                                // +0x1D8
     int unknown_1dc;                                // +0x1DC
     int unknown_1e0;                                // +0x1E0
+    char unknown_1e4[0x1e8 - 0x1e4];
 };
 
 // The block shared with the mixing thread (0x00831560; 0x004094D0 gets
@@ -675,6 +780,81 @@ int __fastcall Audio_Queue_Update(AudioQueue *queue, int limit);                
 
 // Channel operations (ECX is the channel).
 void __fastcall Audio_Channel_Update_Settings(AudioChannel *channel);                      // 0x00402220
+AudioChannel *__fastcall Audio_Channel_Create(AudioDevice *device);                         // 0x00402040
+void __fastcall Audio_Channel_Reuse(AudioChannel *channel);                                 // 0x004024A0
+void __fastcall Audio_Device_Destroy(AudioDevice *device);                                  // 0x00402EF0
+void __fastcall Audio_Device_Remove(AudioDevice *device);                                   // 0x004033C0
+// The sound events (0x00403EB0-0x00406880): a sound that was asked for, from
+// the moment it is queued to the moment it has finished. Events are
+// taken from a pool (or, flagged 0x80, allocated) and kept in a global
+// list; each holds the bank entries (samples) it plays from.
+struct AudioEventType;
+
+enum {
+    AUDIO_EVENT_STOPPED = 0x01,     // already stopped (its samples are given back)
+    AUDIO_EVENT_ALLOCATED = 0x80    // deleted rather than returned to the pool
+};
+
+struct AudioEvent : AudioListNode {
+    int unknown_0c;
+    int unknown_10;
+    int unknown_14;
+    unsigned int volatile Flags;    // +0x18 AUDIO_EVENT_*
+    int volatile State;             // +0x1C 2: playing
+    int unknown_20;
+    AudioEventType *Type;           // +0x24
+    AudioBankEntry *Samples[(0xa8 - 0x28) / 4];     // +0x28
+    int SampleCount;                // +0xA8
+    int unknown_ac;                 // +0xAC
+    AudioChannel *Channel;          // +0xB0
+    char unknown_b4[0xb8 - 0xb4];
+    AudioLevelSet Levels;           // +0xB8
+    char unknown_130[0x138 - 0x130];
+    int volatile unknown_138;
+    int unknown_13c;
+    __int64 volatile unknown_140;   // +0x140 time the event was started or last resumed
+    char unknown_148[0x154 - 0x148];
+    int unknown_154;
+    int volatile PauseCount;        // +0x158
+    int unknown_15c;
+    int unknown_160[(0x1e0 - 0x160) / 4];
+    int unknown_1e0;
+    char unknown_1e4[0x268 - 0x1e4];
+    int unknown_268;
+    char unknown_26c[0x278 - 0x26c];
+    int unknown_278;
+    int unknown_27c;
+};
+
+extern AudioListNode Audio_Event_List;                  // 0x00830EA0
+extern int Audio_Event_Count;                           // 0x00830FA4
+extern int Audio_Events_Ready;                          // 0x00830FB8
+extern AudioPool *Audio_Event_Pool;                     // 0x00830FC0
+extern int Audio_Event_Maximum;                         // 0x00830FA8
+extern int Audio_Events_Open;                           // 0x00830FBC
+extern int Audio_Enabled;                               // 0x007CCBD8
+extern int Audio_Event_Serial;                          // 0x007CCBDC
+
+void __fastcall Audio_Event_Detach(AudioEvent *event);                                      // 0x00404120
+void __fastcall Audio_Event_Release_Samples(AudioEvent *event);                             // 0x00404D60
+void __fastcall Audio_Event_Free(AudioEvent *event);                                        // 0x00404DB0
+void __fastcall Audio_Event_Stop(AudioEvent *event);                                        // 0x00405300
+void __fastcall Audio_Event_Pause(AudioEvent *event);                                       // 0x004053F0
+void __fastcall Audio_Event_Resume(AudioEvent *event);                                      // 0x00405440
+void __fastcall Audio_Event_Finish(AudioEvent *event);                                      // 0x00405590
+AudioEvent *__fastcall Audio_Event_Create(AudioEventType *type);                          // 0x00405170
+void Audio_Events_Clear();                                                                  // 0x00404E50
+void Audio_Events_Pause();                                                                  // 0x00404FB0
+void Audio_Events_Resume();                                                                 // 0x00405020
+
+AudioDevice *__fastcall Audio_Create_Device(int driver_index, AudioFormat const *format);       // 0x00402C70
+AudioChannel *__fastcall Audio_Device_New_Channel(AudioDevice *device);                     // 0x004034B0
+int __fastcall Audio_Device_New_Channels(AudioDevice *device, int count);                   // 0x00403530
+AudioChannel *__fastcall Audio_Device_Find_Channel(AudioDevice *device, int id);              // 0x004035F0
+int __fastcall Audio_Device_Destroy_Channels(AudioDevice *device, int id);                  // 0x004036F0
+void __fastcall Audio_Device_Stop_Channels(AudioDevice *device, int id);                    // 0x00403730
+void __fastcall Audio_Device_Pause_Channels(AudioDevice *device, int id);                   // 0x00403770
+void __fastcall Audio_Device_Resume_Channels(AudioDevice *device, int id);                  // 0x004037C0
 int __fastcall Audio_Channel_Next_Piece(AudioChannel *channel);                             // 0x004022C0
 int __fastcall Audio_Channel_Source_Ended(AudioChannel *channel);                           // 0x00402330
 int __fastcall Audio_Channel_Finished(AudioChannel *channel);                               // 0x004023F0
@@ -685,6 +865,8 @@ void __fastcall Audio_Channel_Destroy(AudioChannel *channel);                   
 void __fastcall Audio_Channel_Stop(AudioChannel *channel);                                  // 0x004025B0
 void __fastcall Audio_Channel_Pause(AudioChannel *channel);                                 // 0x00402600
 void __fastcall Audio_Channel_Resume(AudioChannel *channel);                                // 0x00402650
+void __fastcall Audio_Channel_Lock(AudioChannel *channel);                                  // 0x004026A0
+void __fastcall Audio_Channel_Unlock(AudioChannel *channel);                                // 0x004026B0
 void __fastcall Audio_Channel_Set_Flag_10(AudioChannel *channel);                           // 0x004026C0
 void __fastcall Audio_Channel_Clear_Flag_10(AudioChannel *channel);                         // 0x004026F0
 HRESULT __fastcall Audio_Channel_Start(AudioChannel *channel);                              // 0x00402720
