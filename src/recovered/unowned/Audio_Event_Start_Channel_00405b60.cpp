@@ -1,7 +1,7 @@
 // AudioChannel *__fastcall Audio_Event_Start_Channel(int priority, unsigned int flags) -- 0x00405B60
 // Purpose: takes a channel from the event device for a new event, unless the
 // channel is busy with something of a higher priority.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 AudioChannel *__fastcall Audio_Event_Start_Channel(int priority, unsigned int flags)
 {

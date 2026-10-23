@@ -2,7 +2,7 @@
 // Purpose: returns the object (the list node minus 0xA4) on the first
 // non-empty list among the first rows of Audio_Priority_Lists, 0 if all are
 // empty. What the lists hold is not known yet.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 void *__fastcall Audio_Find_Listed(int rows)
 {

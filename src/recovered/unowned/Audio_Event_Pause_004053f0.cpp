@@ -2,7 +2,7 @@
 // Purpose: one more pause on the event; a playing one (state 2) with its
 // first pause has its start time moved back by the current time.
 // @ref ?Audio_Now@@YA_JXZ=004092d0
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 void __fastcall Audio_Event_Pause(AudioEvent *event)
 {

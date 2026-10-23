@@ -3,7 +3,7 @@
 // change, turns its flags on (dropping the group it replaces: 0x60 or 0xC00).
 // Returns whether the keyword exists.
 // @ref __stricmp=00781f20
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 extern "C" int __cdecl _stricmp(char const *left, char const *right);
 

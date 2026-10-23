@@ -64,14 +64,7 @@ int __fastcall VQA_Unknown_0077C480(VQAHandle *handle, int unknown2, int x, int 
 void __fastcall VQA_Unknown_0070B7F0(int unknown1, unsigned unknown2);
 // Window message helpers (0x00522E90/0x00522ED0, the game's GetMessage /
 // PeekMessage wrappers; __fastcall) and the message counter 0x00A52298.
-typedef struct tagMSG {
-    HWND hwnd;
-    UINT message;
-    WPARAM wParam;
-    LPARAM lParam;
-    DWORD time;
-    POINT pt;
-} MSG;
+// MSG: shared/win32_api.hpp.
 WIN32_IMPORT BOOL WINAPI TranslateMessage(MSG const *message);
 WIN32_IMPORT LRESULT WINAPI DispatchMessageA(MSG const *message);
 BOOL __fastcall unknown_peek_message_522ed0(MSG *message, HWND window, UINT first, UINT last, UINT remove);

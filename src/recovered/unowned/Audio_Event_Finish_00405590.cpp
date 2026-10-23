@@ -2,7 +2,7 @@
 // Purpose: marks an event that is not finished yet (flag 0x20) finished
 // and not to be started (flags 0x60); when its channel is still its own the
 // channel is unlocked in the driver.
-#include "shared/audio.hpp"
+#include "shared/audio_event.hpp"
 
 void __fastcall Audio_Event_Finish(AudioEvent *event)
 {

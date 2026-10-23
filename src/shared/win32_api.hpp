@@ -122,4 +122,18 @@ WIN32_IMPORT LONG WINAPI GetWindowLongA(HWND window, int index);
 WIN32_IMPORT HWND WINAPI GetDlgItem(HWND dialog, int id);
 WIN32_IMPORT LRESULT WINAPI SendMessageA(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
+// Timers and message records (USER32; the tooltip manager, 0x006EB4E0).
+typedef struct tagMSG {
+    HWND hwnd;
+    UINT message;
+    WPARAM wParam;
+    LPARAM lParam;
+    DWORD time;
+    POINT pt;
+} MSG;
+typedef void (WINAPI *TIMERPROC)(HWND window, UINT message, UINT id, DWORD time);
+WIN32_IMPORT BOOL WINAPI KillTimer(HWND window, UINT id);
+WIN32_IMPORT UINT WINAPI SetTimer(HWND window, UINT id, UINT elapse, TIMERPROC callback);
+WIN32_IMPORT BOOL WINAPI ScreenToClient(HWND window, POINT *point);
+
 #endif

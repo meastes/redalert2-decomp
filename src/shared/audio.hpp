@@ -165,7 +165,7 @@ struct AudioLevel {
     void __fastcall Set(int value);                     // 0x00407080 jump to value
     void __fastcall Set_Target(int value);              // 0x004070A0 ramp to value
     void __fastcall Set_Rate(int step, __int64 period); // 0x004070D0 step per period (ms)
-    void __fastcall Update();                           // 0x004070F0
+    int __fastcall Update();                            // 0x004070F0 1 when the level changed
 
     unsigned int volatile Flags;    // +0x00 AUDIO_LEVEL_*
     unsigned int Current;           // +0x04
@@ -509,7 +509,7 @@ struct AudioChannel : AudioListNode {
     int volatile LoopCount;                         // +0xA8 -1 loops forever
     AudioDevice *Device;                            // +0xAC
     int (__fastcall *unknown_next_b0)(AudioChannel *channel);               // +0xB0
-    void (__fastcall *unknown_loop_b4)(AudioChannel *channel);              // +0xB4
+    int (__fastcall *unknown_loop_b4)(AudioChannel *channel);               // +0xB4
     int (__fastcall *unknown_done_b8)(AudioChannel *channel);               // +0xB8
     int (__fastcall *unknown_end_callback_bc)(AudioChannel *channel);      // +0xBC
     void *Owner;                                    // +0xC0 the stream or event feeding this channel
@@ -804,7 +804,9 @@ struct AudioEventType : AudioListNode {
     float unknown_54;               // +0x54 starts as 0.2
     unsigned int unknown_58;        // above 0x20 the event is not played from its samples
     unsigned int unknown_5c;        // upper bound of the random delay between samples
-    char unknown_60[0x6c - 0x60];
+    int unknown_60;                 // +0x60 low end of the pause between loops (ticks)
+    int unknown_64;                 // +0x64 high end
+    int unknown_68;                 // +0x68 percent, 0..100
     char Name[0x1f + 1];            // +0x6C
     char unknown_8c[0xb4 - 0x8c];
     int Samples[0x20];              // +0xB4 bag entries (0x004015C0 finds them by name)
@@ -826,6 +828,8 @@ enum {
     AUDIO_EVENT_ALLOCATED = 0x80    // deleted rather than returned to the pool
 };
 
+struct AudioEventHandle;
+
 struct AudioEvent : AudioListNode {
     int unknown_0c;
     int unknown_10;
@@ -841,10 +845,10 @@ struct AudioEvent : AudioListNode {
     char unknown_b4[0xb8 - 0xb4];
     AudioLevelSet Levels;           // +0xB8
     char unknown_130[0x138 - 0x130];
-    int volatile unknown_138;
+    int unknown_138;
     int unknown_13c;
     __int64 volatile unknown_140;   // +0x140 time the event was started or last resumed
-    int unknown_148;                // the source waiting for the delay to pass
+    int volatile unknown_148;                // the source waiting for the delay to pass
     int unknown_14c;                // frequency the event's channel starts at
     int unknown_150;                // percent the volume starts below full
     int unknown_154;
@@ -858,7 +862,7 @@ struct AudioEvent : AudioListNode {
     int unknown_26c;                // +0x26C passes played
     int unknown_270;                // +0x270 next entry of Order
     int unknown_274;                // +0x274 the sample picked for the whole pass (random events)
-    int unknown_278;
+    AudioEventHandle *unknown_278;  // +0x278 the handle the game holds for this event (0: none)
     int unknown_27c;
 };
 
@@ -895,15 +899,39 @@ extern AudioListNode Audio_Event_Type_List;             // 0x00830F70
 extern AudioLevelSet Audio_Event_Levels;                // 0x00830ED8
 extern AudioBag *Audio_Event_Bag;                       // 0x00830FAC
 extern AudioBank *Audio_Event_Bank;                     // 0x00830FB0
+
+// The event a handle stands for, or 0 when the handle no longer matches (a
+// stale handle forgets its event).
+inline AudioEvent *Audio_Event_Resolve(AudioEventHandle *handle)
+{
+    if (Audio_Events_Ready == 0 || handle->Token != &Audio_Event_Bag) {
+        return 0;
+    }
+    AudioEvent *event = handle->Event;
+    if (event != 0 && (handle->Type != event->Type || handle->Serial != event->unknown_138)) {
+        event = 0;
+        handle->Event = 0;
+    }
+    return event;
+}
+
 extern AudioDevice *Audio_Event_Device;                 // 0x00830FB4
 void __fastcall Audio_Event_Play_Named(char const *name, int volume);                          // 0x00406680
+void __fastcall Audio_Event_Load_Samples(AudioEvent *event);                                  // 0x00404890
 int __fastcall Audio_Event_Next_Piece(AudioEvent *event);                                     // 0x00404B90
 int __fastcall Audio_Event_Begin(AudioEvent *event);                                         // 0x004054B0
 void *__fastcall Audio_Find_Listed(int rows);                                               // 0x00404E00 first thing on a list of the first rows, minus 0xA4
+void Audio_Events_Update();                                                                  // 0x004041B0
+void Audio_Events_Shutdown();                                                                // 0x00403F80
 int __fastcall Audio_Events_Init(AudioDevice *device, AudioBag *bag);                         // 0x00403EB0
 AudioSource *__fastcall Audio_Event_Next_Sample(AudioEvent *event);                         // 0x00404790
 AudioSource *__fastcall Audio_Event_Start_Samples(AudioEvent *event);                       // 0x004046E0
 
+AudioChannel *__fastcall Audio_Event_Start_Channel(int priority, unsigned int flags);        // 0x00405B60
+int __fastcall Audio_Event_Channel_Next(AudioChannel *channel);                              // 0x00405AD0
+void __fastcall Audio_Event_Update(AudioEvent *event);                                       // 0x004055D0
+int __fastcall Audio_Event_Channel_Done(AudioChannel *channel);                              // 0x00405A10
+int __fastcall Audio_Event_Channel_End(AudioChannel *channel);                               // 0x00405A00
 void __fastcall Audio_Event_Detach(AudioEvent *event);                                      // 0x00404120
 void __fastcall Audio_Event_Release_Samples(AudioEvent *event);                             // 0x00404D60
 void __fastcall Audio_Event_Free(AudioEvent *event);                                        // 0x00404DB0
@@ -996,11 +1024,27 @@ void __fastcall Audio_Run_With_Levels_Updated(AudioDevice *device);             
 short __fastcall Audio_Adpcm_Decode(unsigned char code, AudioAdpcmState *state);            // 0x0040ABF0
 
 // Globals.
+extern AudioDriverInfo *Audio_Default_Driver;           // 0x007CCFDC
+extern int Audio_Is_On;                                 // 0x0083143C
+int __fastcall Audio_Init(int enable);                  // 0x00406AD0
+extern AudioBag *Audio_Main_Bag;                        // 0x00831434
+extern AudioDevice *Audio_Main_Device;                  // 0x00831438
+extern int Audio_Update_Busy;                           // 0x0083146C
+extern __int64 Audio_Update_Last;                       // 0x00831470 tick of the last update
+
 AudioDevice *Audio_Get_Device();                        // 0x00406F40 (returns the device at 0x00831438)
 extern AudioSystem *Audio_System_Instance;             // 0x007CC968
 extern int Audio_unknown_830b48;                        // 0x00830B48
 extern int Audio_Initialized;                           // 0x00830B4C
 extern AudioLevelSet *Audio_Master_Levels;              // 0x00830B50 &Audio_System_Instance->Levels
+extern AudioLevelSet Audio_Level_Set_830fd8;            // 0x00830FD8 the sets Audio_Global_Levels points at
+extern AudioLevelSet Audio_Level_Set_831058;            // 0x00831058
+extern AudioLevelSet Audio_Level_Set_8310d8;            // 0x008310D8
+extern AudioLevelSet Audio_Level_Set_831168;            // 0x00831168
+extern AudioLevelSet Audio_Level_Set_8311f8;            // 0x008311F8
+extern AudioLevelSet Audio_Level_Set_831290;            // 0x00831290
+extern AudioLevelSet Audio_Level_Set_831310;            // 0x00831310
+extern AudioLevelSet Audio_Level_Set_8313b0;            // 0x008313B0
 extern AudioLevelSet *Audio_Global_Levels[8];           // 0x0083144C
 extern AudioThreadBlock Audio_Thread;                   // 0x00831560
 extern int volatile Audio_Thread_Users;                 // 0x00831588
