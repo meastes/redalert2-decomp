@@ -107,7 +107,9 @@ public:
 struct UnknownRules839848 {
     UnknownRulesThemeView *unknown_000;   // +0x000 (radar: made current, 0x0053D820, after a restore)
     UnknownRulesThemeView *unknown_004;   // +0x004 (radar mode-4 update)
-    char unknown_008[0x50 - 0x8];
+    char unknown_008[0x20 - 0x8];
+    double             unknown_20;   // +0x20 a speed scale (Tunnel.cpp; hypothesis)
+    char unknown_028[0x50 - 0x28];
     int                unknown_50;   // +0x50 a direction (AircraftClass::Landing_Direction)
     char unknown_054[0x9C - 0x54];
     AnimTypeClass * unknown_09c;   // +0x9C (a falling-aircraft smoke animation; AircraftClass::AI)
@@ -119,7 +121,9 @@ struct UnknownRules839848 {
     int                unknown_e4;   // +0xE4 vein damage (AnimClass 0x00422F50)
     char unknown_0e8[0xEC - 0xE8];
     int                unknown_ec;   // +0xEC a sight range (AircraftClass slot 70)
-    char unknown_0f0[0x180 - 0xF0];
+    char unknown_0f0[0x16C - 0xF0];
+    int                unknown_16c;   // +0x16C a sound (Tunnel.cpp: a unit surfaces)
+    char unknown_170[0x180 - 0x170];
     int                unknown_180;   // +0x180 sound: sidebar shown/hidden (SidebarClass::AI; hypothesis)
     int                unknown_184;   // +0x184
     int                unknown_188;   // +0x188 sound: sidebar tab/scroll click (SidebarClass::AI)
@@ -127,7 +131,9 @@ struct UnknownRules839848 {
     int                unknown_1bc;   // +0x1BC a sound (TechnoClass slot 233 plays it for buildings)
     char unknown_1c0[0x200 - 0x1C0];
     int                unknown_200;   // +0x200 a sound: a unit starts sinking (FootClass::AI; hypothesis)
-    char unknown_204[0x2A8 - 0x204];
+    char unknown_204[0x228 - 0x204];
+    AnimTypeClass * unknown_228;   // +0x228 an animation (Tunnel.cpp: dust where a unit digs in or out)
+    char unknown_22c[0x2A8 - 0x22C];
     AnimTypeClass * unknown_2a8;   // +0x2A8 (a damaged-aircraft animation every 24 frames; AircraftClass::AI)
     char unknown_2ac[0x368 - 0x2AC];
     int                unknown_368;   // +0x368 jumpjet turn rate (Loco; hypothesis)
@@ -342,6 +348,7 @@ public:
     void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, int arg4, int arg5, int arg6, bool arg7, int arg8);
     bool Unknown_0054AAB0(CellStruct const &cell);              // 0x0054AAB0 (a valid cell; AircraftClass slot 182)
     bool Unknown_0055A740(CellClass *cell, int arg2);           // 0x0055A740 (AircraftClass slot 101)
+    bool Unknown_005683C0(CoordStruct const &coord);            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);            // 0x00568140 (AircraftClass slot 101)
     void Unknown_004E09A0(int value);   // 0x004E09A0
     void Unknown_00499A90(ObjectClass *object);       // 0x00499A90 (removes an object; AnimClass)
