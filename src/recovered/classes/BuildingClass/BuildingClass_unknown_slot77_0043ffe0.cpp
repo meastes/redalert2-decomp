@@ -9,8 +9,8 @@
 #include "shared/house.hpp"
 #include "shared/event.hpp"
 #include "shared/target.hpp"
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCellStruct@@@Z=00548070
-// @ref _unknown_map_8324e0=008324e0
+#include "shared/gscreen.hpp"
+#include "shared/building_map.hpp"
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref _unknown_game_mode_a3d298=00a3d298
 // @ref _unknown_flag_a3d340=00a3d340
@@ -24,7 +24,7 @@
 bool BuildingClass::unknown_slot77(int action, int arg2, int arg3, int arg4)
 {
     if (action == 5) {
-        unknown_slot200(1, (int)&unknown_map_8324e0.Cell_At(*(CellStruct const *)arg2), 0, 0);
+        unknown_slot200(1, (int)&Map[*(CellStruct const *)arg2], 0, 0);
         return true;
     }
     if (action == 1) {

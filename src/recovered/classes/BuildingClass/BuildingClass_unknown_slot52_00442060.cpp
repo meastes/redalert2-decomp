@@ -16,6 +16,7 @@
 #include "shared/building.hpp"
 #include "shared/house.hpp"
 #include "shared/gscreen.hpp"
+#include "shared/building_map.hpp"
 // @ref ?unknown_44dc40@BuildingClass@@QAEXH@Z=0044dc40
 // @ref ?unknown_4513b0@BuildingClass@@QAEXXZ=004513b0
 // @ref _unknown_a40774=00a40774
@@ -23,8 +24,6 @@
 // @ref _unknown_flag_a40958=00a40958
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref _unknown_map_8324e0=008324e0
 // @ref ?Unknown_00475960@UnknownBuildingCell52@@QAEXH@Z=00475960
 // @ref ?Unknown_00475FE0@UnknownBuildingCell52@@QAEXH@Z=00475fe0
 // @ref ?unknown_overlay_types_a35de8@@3V?$DynamicVectorClass@PAVUnknownOverlayType@@@@A=00a35de8
@@ -36,7 +35,6 @@
 // @ref ?unknown_func_4e8640@HouseClass@@QAEXXZ=004e8640
 // @ref _unknown_player_a35db4=00a35db4
 // @ref ?unknown_flag_8339e8@@3_NA=008339e8
-// @ref ?Unknown_004E09A0@UnknownMap8324E0@@QAEXH@Z=004e09a0
 // @ref ?unknown_func_4f3f40@HouseClass@@QAEXPAVBuildingClass@@@Z=004f3f40
 // @ref ?unknown_slot52@TechnoClass@@UAE_NXZ=006c4480
 // @ref ?unknown_func_4f3160@HouseClass@@QAEXXZ=004f3160
@@ -175,7 +173,7 @@ bool BuildingClass::unknown_slot52()
         House->unknown_func_4e8640();
         if (House == unknown_player_a35db4) {
             unknown_flag_8339e8 = true;
-            unknown_map_8324e0.Unknown_004E09A0(0);
+            Map.Flag_To_Redraw(0);
         }
         House->unknown_func_4f3f40(this);
     }

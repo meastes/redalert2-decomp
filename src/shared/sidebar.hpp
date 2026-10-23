@@ -9,6 +9,9 @@
 // or unknown_.
 #ifndef RA2_SHARED_SIDEBAR_HPP
 #define RA2_SHARED_SIDEBAR_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/stage.hpp"
 #include "shared/power.hpp"

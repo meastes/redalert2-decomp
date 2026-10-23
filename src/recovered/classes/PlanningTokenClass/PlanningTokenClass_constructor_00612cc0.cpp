@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // PlanningTokenClass::PlanningTokenClass(TechnoClass *owner) (0x00612CC0)
 #include "shared/planning.hpp"
 

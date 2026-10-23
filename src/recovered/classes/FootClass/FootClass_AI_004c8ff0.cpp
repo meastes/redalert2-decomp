@@ -10,14 +10,13 @@
 #include "shared/foot.hpp"
 #include "shared/locomotion.hpp"
 #include "shared/parasite.hpp"
+#include "shared/techno_map.hpp"
+// @ref ?Unknown_0054A550@MapClass@@QAEXABUCoordStruct@@HHH@Z=0054a550
+// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@H@Z=0055a740
 // @ref ?AI@TechnoClass@@UAEXXZ=006c74c0
 // @ref ?Frame@@3HA=00a40d2c
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
 // @ref ?Unknown_0047CE70@UnknownCellClass@@QAEHXZ=0047ce70
-// @ref ?Unknown_0055A740@UnknownMap8324E0@@QAE_NPAVCellClass@@H@Z=0055a740
-// @ref ?Unknown_0054A550@UnknownMap8324E0@@QAEXABUCoordStruct@@HHH@Z=0054a550
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
@@ -105,7 +104,7 @@ void FootClass::AI()
         }
     }
     if (!unknown_32d && unknown_slot32()->BalloonHover
-        && unknown_map_8324e0.Unknown_0055A740((CellClass *)unknown_slot105(), 1)) {
+        && Map.Unknown_0055A740((CellClass *)unknown_slot105(), 1)) {
         unknown_32d = true;
     }
     if (Locomotor.Checked()->Is_Moving_Now() && unknown_slot21() && House->Is_Ally(unknown_player_a35db4)
@@ -113,9 +112,9 @@ void FootClass::AI()
         unknown_slot263(0, 0, 0, 0);
         unknown_slot262(0, 0, 0, 0);
         if (unknown_1f8 != unknown_slot108()) {
-            unknown_map_8324e0.Unknown_0054A550(CoordStruct(Coord), 0, unknown_1f4 + 3, 0);
+            Map.Unknown_0054A550(CoordStruct(Coord), 0, unknown_1f4 + 3, 0);
         } else {
-            unknown_map_8324e0.Unknown_0054A550(CoordStruct(Coord), unknown_1f4 - 3, unknown_1f4 + 3, 0);
+            Map.Unknown_0054A550(CoordStruct(Coord), unknown_1f4 - 3, unknown_1f4 + 3, 0);
         }
         unknown_1f8 = unknown_slot108();
         unknown_54c = CDTimerClass<FrameTimerClass>(15);

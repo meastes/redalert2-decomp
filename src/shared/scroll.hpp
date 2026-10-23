@@ -7,6 +7,9 @@
 // hypotheses or unknown_.
 #ifndef RA2_SHARED_SCROLL_HPP
 #define RA2_SHARED_SCROLL_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/tab.hpp"
 

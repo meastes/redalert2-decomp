@@ -6,6 +6,9 @@
 // otherwise 5. Without +0x5BD the techno behaviour.
 #include "shared/building.hpp"
 #include "shared/win32_window.hpp"
+#include "shared/gscreen.hpp"
+#include "shared/building_map.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?MainWindow@@3PAUHWND__@@A=00b263d8
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
 // @ref ?unknown_47c2e0@UnknownCellClass@@QAE_NH@Z=0047c2e0
@@ -21,7 +24,7 @@ int BuildingClass::unknown_slot25(bool arg1, int arg2)
                 HouseClass *house = (HouseClass *)arg2;
                 if (house) {
                     CoordStruct coord = Coord;
-                    if (((UnknownCellClass *)unknown_map_8324e0.Unknown_00548070(Coord_Cell(coord)))->unknown_47c2e0(house->ArrayIndex)) {
+                    if (((UnknownCellClass *)&Map[Coord_Cell(coord)])->unknown_47c2e0(house->ArrayIndex)) {
                         return 3;
                     }
                 }

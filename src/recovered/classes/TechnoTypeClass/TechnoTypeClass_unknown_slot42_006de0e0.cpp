@@ -5,9 +5,9 @@
 // building type flagged at +0xBF0 needs only one open cell.
 #include "shared/techno_type.hpp"
 #include "shared/object.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_cell_ac01e8@@3UCellStruct@@A=00ac01e8
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCellStruct@@@Z=00548070
 // @ref ?Unknown_004718B0@UnknownPlacementCellView@@QAE_NHPBVTechnoTypeClass@@PAVHouseClass@@@Z=004718b0
 // @ref ?Unknown_00478760@UnknownPlacementCellView@@QAE_NH_N0HHH0@Z=00478760
 
@@ -38,13 +38,13 @@ bool TechnoTypeClass::unknown_slot42(CellStruct const &cell, HouseClass *house) 
     while (offset && (offset->X != 0x7FFF || offset->Y != 0x7FFF)) {
         CellStruct place = cell + *offset++;
         if (building) {
-            if (!unknown_map_8324e0.Cell_At(place).Unknown_004718B0(SpeedType, this, house)) {
+            if (!((UnknownPlacementCellView &)Map[place]).Unknown_004718B0(SpeedType, this, house)) {
                 blocked = true;
             } else {
                 open = true;
             }
         } else {
-            if (!unknown_map_8324e0.Cell_At(place).Unknown_00478760(SpeedType, false, false, -1, 0, -1, true)) {
+            if (!((UnknownPlacementCellView &)Map[place]).Unknown_00478760(SpeedType, false, false, -1, 0, -1, true)) {
                 blocked = true;
             } else {
                 open = true;

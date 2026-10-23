@@ -3,6 +3,8 @@
 // entry of each one that changed (hypothesis).
 #include "shared/techno.hpp"
 #include "shared/house_views.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 
 void HouseClass::unknown_func_4e4ef0()
 {
@@ -11,7 +13,7 @@ void HouseClass::unknown_func_4e4ef0()
         if (super->unknown_55 && super->unknown_func_69d390(this == unknown_player_a35db4) &&
             this == unknown_player_a35db4) {
             int id = super->Type->unknown_slot16();
-            ((UnknownMapView *)&unknown_map_8324e0)->unknown_func_67c2d0(Unknown_006818D0(0x39, id, 0));
+            Map.Unknown_0067C2D0(Unknown_006818D0(0x39, id, 0));
         }
     }
 }

@@ -7,10 +7,8 @@
 // 0..2 (1 while attacking).
 #include "shared/foot.hpp"
 #include "shared/house.hpp"
+#include "shared/map_view.hpp"
 // @ref ?unknown_6d6e50@TechnoClass@@QAEXPAVAbstractClass@@@Z=006d6e50
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?Unknown_004EB270@HouseClass@@QAE?AUCellStruct@@PAVFootClass@@@Z=004eb270
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
 // @ref __real@8@3fffc000000000000000=0079d568
@@ -29,7 +27,7 @@ int FootClass::unknown_slot144()
         }
         if (unknown_1b0 == 0) {
             coord = Coord;
-            unknown_6d6e50((AbstractClass *)(int)&unknown_map_8324e0.Cell_At(coord));
+            unknown_6d6e50((AbstractClass *)&Map[coord]);
         }
         unknown_578 = false;
         {
@@ -48,7 +46,7 @@ int FootClass::unknown_slot144()
         {
             CellStruct cell = House->Unknown_004EB270(this);
             if (cell != unknown_geometry_k) {
-                unknown_slot260((AbstractClass *)unknown_map_8324e0.Unknown_00548070(cell), 1);
+                unknown_slot260((AbstractClass *)&Map[cell], 1);
             } else {
                 unknown_slot260(0, 1);
             }

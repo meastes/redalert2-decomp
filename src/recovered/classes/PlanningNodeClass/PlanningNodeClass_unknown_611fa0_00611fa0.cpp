@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::unknown_611fa0(PlanningMemberClass *member) (0x00611FA0)
 // Takes a member out of the loop branch (the last one resets its index).
 #include "shared/planning.hpp"

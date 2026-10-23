@@ -165,7 +165,7 @@ public:
     virtual void unknown_slot82(int arg1);  // slot 82 0x004CD3F0
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x004C6000
     virtual void unknown_slot93(int arg1);  // slot 93 0x004C7220
-    virtual int unknown_slot95(int arg1, int arg2, int arg3);  // slot 95 0x004C7B30
+    virtual int unknown_slot95(RadioClass *radio, int message, long &param);  // slot 95 0x004C7B30
     virtual void unknown_slot98(int arg1);  // slot 98 0x004C8A40
     virtual void unknown_slot99(int path, char waypoint);  // slot 99 0x004CB060
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);  // slot 101 0x004C86E0
@@ -344,11 +344,15 @@ inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
 }
 #endif
 
-// The offset between two coordinates (hypothesis: CoordStruct::operator-).
+// The offset between two coordinates (hypothesis: CoordStruct::operator-;
+// FootClass; AnimClass::Attach_To carries a guarded copy).
+#ifndef RA2_COORD_MINUS
+#define RA2_COORD_MINUS
 inline CoordStruct operator-(CoordStruct const &left, CoordStruct const &right)
 {
     return CoordStruct(left.X - right.X, left.Y - right.Y, left.Z - right.Z);
 }
+#endif
 
 // Length of a two-short offset and of a coordinate (helpers; hypothesis; FootClass Compute_CRC and slot 37).
 inline int Short_Length(short x, short y)
@@ -389,7 +393,8 @@ inline int Offset_Length(CoordStruct const &coord)
 #ifndef RA2_SHARED_UNIT_TYPE_HPP
 class UnitTypeClass : public TechnoTypeClass {
 public:
-    char unknown_b90[0xBAA - 0xB90];
+    int ArrayIndex;                             // +0xB90 index in UnitTypes (TechnoClass slot 55)
+    char unknown_b94[0xBAA - 0xB94];
     bool DeployToFire;                          // +0xBAA
 };
 #endif

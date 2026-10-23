@@ -60,7 +60,7 @@ public:
     virtual HouseClass *unknown_slot51(bool arg1);   // slot 51 0x00509270 ret 4
     virtual bool unknown_slot52();  // slot 52 0x00504F00 ret 0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);   // slot 53 0x00504FD0 ret 8
-    virtual bool unknown_slot56(int arg1);   // slot 56 0x005083B0 ret 4
+    virtual bool unknown_slot56(CoordStruct const &coord);   // slot 56 0x005083B0 ret 4
     virtual void unknown_slot58(CoordStruct const &coord);   // slot 58 0x00508410 ret 4
     virtual void unknown_slot59(CoordStruct const &coord);   // slot 59 0x005084A0 ret 4
     virtual void unknown_slot67(int arg1, int arg2);   // slot 67 0x00500550 ret 8

@@ -12,10 +12,9 @@
 // waits the mission rate; otherwise the foot's guard.
 #include "shared/aircraft.hpp"
 #include "shared/house.hpp"
+#include "shared/map_view.hpp"
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref __real@8@4008e100000000000000=0079b608
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
-// @ref _unknown_map_8324e0=008324e0
 // @ref ?In_Radio_Contact@RadioClass@@QBE_NXZ=00636f10
 // @ref ?Contact@RadioClass@@QBEPAVTechnoClass@@H@Z=00636e10
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
@@ -50,7 +49,7 @@ int AircraftClass::unknown_slot129()
         }
         if (unknown_slot231(0)->WeaponType == 0) {
             CoordStruct coord = Coord;
-            unknown_slot260((AbstractClass *)&unknown_map_8324e0.Cell_At(coord), true);
+            unknown_slot260((AbstractClass *)&Map[coord], true);
             unknown_slot116(2, false);
             return 1;
         }

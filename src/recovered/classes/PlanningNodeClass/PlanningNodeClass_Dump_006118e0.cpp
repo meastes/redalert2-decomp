@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::Dump() const (0x006118E0)
 // Debug output: every branch and the loop branch with their members.
 #include "shared/planning.hpp"

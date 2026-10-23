@@ -11,16 +11,15 @@
 #include "shared/foot.hpp"
 #include "shared/infantry.hpp"
 #include "shared/building_type.hpp"
+#include "shared/map_view.hpp"
 // @ref ?unknown_6d7910@TechnoClass@@QAE_NH@Z=006d7910
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref __real@8@4008e100000000000000=0079b608
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 // @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
 // @ref ?unknown_6cf130@TechnoClass@@QAE?AUCellStruct@@PAVAbstractClass@@@Z=006cf130
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
 
 int FootClass::unknown_slot129()
 {
@@ -29,7 +28,7 @@ int FootClass::unknown_slot129()
             BuildingClass *building = 0;
             for (int facing = 0; facing < 8; facing++) {
                 CellStruct cell = Adjacent_Cell(unknown_slot104(), facing);
-                BuildingClass *candidate = ((UnknownCellClass *)unknown_map_8324e0.Unknown_00548070(cell))->Unknown_004717B0();
+                BuildingClass *candidate = ((UnknownCellClass *)&Map[cell])->Unknown_004717B0();
                 if (candidate != 0 && candidate->Type->Overpowerable) {
                     HouseClass *owner = Owning_House();
                     if (candidate->Owning_House() == owner) {
@@ -49,7 +48,7 @@ int FootClass::unknown_slot129()
             unknown_slot258();
         }
     } else if (unknown_slot32()->HoverAttack && unknown_slot108() == 0) {
-        unknown_slot260((AbstractClass *)unknown_map_8324e0.Unknown_00548070(unknown_6cf130(this)), 1);
+        unknown_slot260((AbstractClass *)&Map[unknown_6cf130(this)], 1);
     }
     int delay = (int)(Control()->unknown_10 * 900.0);
     if (this != 0 && Kind_Of() == 15 && !House->Unknown_004F52F0()

@@ -2,9 +2,9 @@
 // Places a new infantry of this type for the house at the nearest free spot
 // of the cell, facing 0x40; deletes it when the cell has no room.
 #include "shared/infantry_type.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ??0InfantryClass@@QAE@PAVInfantryTypeClass@@PAVHouseClass@@@Z=004ff640
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
 // @ref ?Closest_Free_Spot@UnknownPlacementCellView@@QBE?AUCoordStruct@@ABU2@_N1@Z=004764b0
 // @ref ?unknown_invalid_coord_a41170@@3UCoordStruct@@B=00a41170
 
@@ -23,7 +23,7 @@ bool InfantryTypeClass::unknown_slot32(CellStruct const &cell, HouseClass *house
     InfantryClass *infantry = new InfantryClass(const_cast<InfantryTypeClass *>(this), house);
     if (infantry != 0) {
         CoordStruct coord(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
-        CoordStruct spot = unknown_map_8324e0.Cell_At(coord).Closest_Free_Spot(coord);
+        CoordStruct spot = ((UnknownPlacementCellView &)Map[coord]).Closest_Free_Spot(coord);
         if (Is_Valid(spot)) {
             return infantry->unknown_slot53(&spot, 0x40);
         }

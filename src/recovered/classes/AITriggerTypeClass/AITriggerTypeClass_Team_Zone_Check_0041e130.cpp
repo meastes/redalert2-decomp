@@ -5,8 +5,9 @@
 // its type but match for zone type 5 also pass. True otherwise.
 #include "shared/ai_trigger_type.hpp"
 #include "shared/house.hpp"
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Zone@UnknownMap8324E0@@QAEHABUCellStruct@@H_N@Z=0054f8f0
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
+// @ref ?Zone@MapClass@@QAEHABUCellStruct@@H_N@Z=0054f8f0
 
 bool AITriggerTypeClass::Team_Zone_Check(TeamTypeClass *team, HouseClass *house, HouseClass *enemy) const
 {
@@ -17,16 +18,16 @@ bool AITriggerTypeClass::Team_Zone_Check(TeamTypeClass *team, HouseClass *house,
     int zone_type = team->unknown_e4;
     CellStruct enemy_cell = Coord_Cell(enemy->BaseCenter);
     if (team->unknown_e9) {
-        int enemy_zone = unknown_map_8324e0.Zone(enemy_cell, zone_type, false);
-        if (unknown_map_8324e0.Zone(house_cell, zone_type, false) != enemy_zone) {
-            enemy_zone = unknown_map_8324e0.Zone(enemy_cell, 5, false);
-            if (unknown_map_8324e0.Zone(house_cell, 5, false) == enemy_zone) {
+        int enemy_zone = Map.Zone(enemy_cell, zone_type, false);
+        if (Map.Zone(house_cell, zone_type, false) != enemy_zone) {
+            enemy_zone = Map.Zone(enemy_cell, 5, false);
+            if (Map.Zone(house_cell, 5, false) == enemy_zone) {
                 return true;
             }
         }
         return false;
     }
-    int enemy_zone = unknown_map_8324e0.Zone(enemy_cell, zone_type, false);
-    bool same = unknown_map_8324e0.Zone(house_cell, zone_type, false) == enemy_zone;
+    int enemy_zone = Map.Zone(enemy_cell, zone_type, false);
+    bool same = Map.Zone(house_cell, zone_type, false) == enemy_zone;
     return same;
 }

@@ -26,9 +26,14 @@ struct SpawnControl {
     int unknown_14;                             // +0x14
 };
 
+class AircraftTypeClass;
+
 class SpawnManagerClass : public AbstractClass {
 public:
+    SpawnManagerClass(AbstractClass *owner, AircraftTypeClass *type, int count, int regen, int reload);   // 0x00689710 (TechnoClass::Init)
     virtual HRESULT __stdcall GetClassID(GUID *classid);        // 0x0068A790
+    virtual HRESULT __stdcall Load(IStream *stream);            // (overridden; address not looked up)
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // (overridden; address not looked up)
     virtual int Kind_Of() const;                                // 0x0068A9F0
     virtual int Size_Of() const;                                // 0x0068A9E0
     virtual void Compute_CRC(WWCRCEngine &crc) const;           // 0x0068A6A0

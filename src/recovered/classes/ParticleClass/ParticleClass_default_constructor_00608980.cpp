@@ -11,9 +11,7 @@
 ParticleClass::ParticleClass() :
     Class(0),
     unknown_ac(0),
-    unknown_b0(0),
-    unknown_b4(0),
-    unknown_b8(0),
+    unknown_b0(0, 0, 0),
     unknown_bc(0),
     unknown_c0(0),
     unknown_c4(-1.0f),

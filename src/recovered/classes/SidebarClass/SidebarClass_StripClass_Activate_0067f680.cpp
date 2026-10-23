@@ -2,7 +2,7 @@
 // Flags the strip and adds its visible icon buttons.
 #include "shared/sidebar.hpp"
 #include "shared/sidebar_screen.hpp"
-// @ref ?unknown_mouse_8324e0@@3VMouseClass@@A=008324e0
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?SelectButton@SidebarClass@@2PAVSelectClass@StripClass@1@A=00ab9740
 // @ref ?Zap@LinkClass@@UAEXXZ=00538ff0
 // @ref ?Add_A_Button@GScreenClass@@UAEXAAVGadgetClass@@@Z=004e0ac0

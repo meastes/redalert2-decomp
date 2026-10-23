@@ -6,13 +6,13 @@
 // an adjacent cell; for two or three cells true unless both cells pass
 // 0x0055A660 and the path estimate (0x0042AA30) is within 7.
 #include "shared/infantry.hpp"
+#include "shared/map_view.hpp"
+#include "shared/techno_map.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
+// @ref ?Unknown_0054F7C0@MapClass@@QAE_NABUCellStruct@@0H_NE1@Z=0054f7c0
 // @ref ?Unknown_0051FC80@HouseClass@@QAE_NXZ=0051fc80
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?Unknown_00479CF0@UnknownCellClass@@QAE_NXZ=00479cf0
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?Unknown_0055A660@UnknownMap8324E0@@QAE_NABUCellStruct@@_N@Z=0055a660
-// @ref ?Unknown_0054F7C0@UnknownMap8324E0@@QAE_NABUCellStruct@@0H_NE1@Z=0054f7c0
 // @ref ?Unknown_0042AA30@UnknownPathEstimator@@QAEHABUCellStruct@@0PAVFootClass@@_N2H@Z=0042aa30
 // @ref ?unknown_path_estimator_8315c8@@3UUnknownPathEstimator@@A=008315c8
 
@@ -31,7 +31,7 @@ bool InfantryClass::unknown_508dd0(CellStruct const *from, CellStruct const *to)
             return false;
         }
     }
-    if (!unknown_map_8324e0.Unknown_0054F7C0(*from, *to, 7, unknown_79, (Map_Cell_At(*to)->Flags >> 8) & 1, 0)) {
+    if (!Map.Unknown_0054F7C0(*from, *to, 7, unknown_79, (Map_Cell_At(*to)->Flags >> 8) & 1, 0)) {
         return true;
     }
     if (*from == *to) {
@@ -46,7 +46,7 @@ bool InfantryClass::unknown_508dd0(CellStruct const *from, CellStruct const *to)
     if (distance >= 4) {
         return true;
     }
-    if (!unknown_map_8324e0.Unknown_0055A660(*from, true) || !unknown_map_8324e0.Unknown_0055A660(*to, true)) {
+    if (!Map.Unknown_0055A660(*from, true) || !Map.Unknown_0055A660(*to, true)) {
         return true;
     }
     return unknown_path_estimator_8315c8.Unknown_0042AA30(*from, *to, this, unknown_79, (Map_Cell_At(*to)->Flags >> 8) & 1, 7) > 7;

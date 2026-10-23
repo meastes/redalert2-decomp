@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // int PlanningNodeClass::Member_Index(TechnoClass *techno) const (0x00611050)
 #include "shared/planning.hpp"
 

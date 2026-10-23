@@ -5,10 +5,11 @@
 // must pass the cell's test (0x00478760); and some aircraft (+0x372) avoid
 // cells the map rejects (0x00568140) outside game mode 0.
 #include "shared/aircraft.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
+// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@H@Z=0055a740
+// @ref ?Unknown_00568140@MapClass@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Unknown_006BA990@TeamClass@@QAE_NXZ=006ba990
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Unknown_0055A740@UnknownMap8324E0@@QAE_NPAVCellClass@@H@Z=0055a740
-// @ref ?Unknown_00568140@UnknownMap8324E0@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
 // @ref ?unknown_a40774@@3HA=00a40774
 // @ref ?Unknown_00478760@CellClass@@QAE_NHHHHHHH@Z=00478760
@@ -17,7 +18,7 @@
 int AircraftClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     CellClass *cell = (CellClass *)arg1;
-    if (Team != 0 && Team->Unknown_006BA990() && !unknown_map_8324e0.Unknown_0055A740(cell, 1)) {
+    if (Team != 0 && Team->Unknown_006BA990() && !Map.Unknown_0055A740(cell, 1)) {
         return 0;
     }
     TechnoClass *occupier = cell->Occupier;
@@ -32,7 +33,7 @@ int AircraftClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int a
         return 7;
     }
     if (unknown_game_mode_a3d298 == 0 && unknown_372 && !unknown_32c) {
-        if (unknown_map_8324e0.Unknown_00568140(cell->Center_Coord())) {
+        if (Map.Unknown_00568140(cell->Center_Coord())) {
             return 7;
         }
     }

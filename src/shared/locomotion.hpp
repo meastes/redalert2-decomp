@@ -19,6 +19,7 @@
 #include "shared/rect.hpp"
 #include "shared/com_ptr.hpp"
 #include "shared/win32_api.hpp"
+#include "shared/map_view.hpp"
 
 WIN32_IMPORT long __stdcall InterlockedIncrement(long *addend);
 WIN32_IMPORT long __stdcall InterlockedDecrement(long *addend);
@@ -31,17 +32,7 @@ extern long unknown_com_objects_a6eb14;
 extern CoordStruct unknown_coord_a6ea60;
 
 
-// Member-wise coordinate comparison (the locomotors compare against their
-// unit's zero coordinate; hypothesis: CoordStruct::operator== in the
-// original header).
-inline bool operator==(CoordStruct const &left, CoordStruct const &right)
-{
-    return left.X == right.X && left.Y == right.Y && left.Z == right.Z;
-}
-inline bool operator!=(CoordStruct const &left, CoordStruct const &right)
-{
-    return left.X != right.X || left.Y != right.Y || left.Z != right.Z;
-}
+// CoordStruct ==/!=: shared/coord.hpp.
 
 // A map cell (only the flags the locomotors test).
 struct UnknownLocoCell {
@@ -50,7 +41,7 @@ struct UnknownLocoCell {
 };
 inline UnknownLocoCell *Loco_Cell(CoordStruct const &coord)
 {
-    return (UnknownLocoCell *)&unknown_map_8324e0.Cell_At(coord);
+    return (UnknownLocoCell *)&Map[coord];
 }
 // The cell object at a cell (only the member the locomotors call).
 struct UnknownLocoCellObject {
@@ -58,7 +49,7 @@ struct UnknownLocoCellObject {
 };
 inline UnknownLocoCellObject *Loco_Cell_At(CellStruct const &cell)
 {
-    return (UnknownLocoCellObject *)unknown_map_8324e0.Unknown_00548070(cell);
+    return (UnknownLocoCellObject *)&Map[cell];
 }
 extern bool unknown_flag_a40d13;        // 0x00A40D13
 // TacticalClass::Unknown_006A29B0 (Screen/shared/tactical.hpp): pixels to height.

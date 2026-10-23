@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::Add_Member(TechnoClass *techno, EventClass const &event) (0x00610D60)
 #include "shared/planning.hpp"
 

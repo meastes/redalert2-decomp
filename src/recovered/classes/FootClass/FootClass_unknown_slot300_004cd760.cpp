@@ -9,11 +9,10 @@
 #include "shared/building_type.hpp"
 #include "shared/building_type.hpp"
 #include "shared/aircraft.hpp"
+#include "shared/map_view.hpp"
 // @ref ?unknown_func_491d10@UnknownHouseCounter@@QAEHH@Z=00491d10
 // @ref ?Unknown_00636ED0@RadioClass@@QBE_NPAVTechnoClass@@@Z=00636ed0
 // @ref ?Distance_Squared@ObjectClass@@QBEHPBV1@@Z=005d4da0
-// @ref ?Unknown_0054F7C0@UnknownMap8324E0@@QAE_NABUCellStruct@@0H_NE1@Z=0054f7c0
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 
 TechnoClass *FootClass::unknown_slot300(TechnoTypeClass *type, int arg2, int arg3, int *score)
 {
@@ -27,7 +26,7 @@ TechnoClass *FootClass::unknown_slot300(TechnoTypeClass *type, int arg2, int arg
                 if (Kind_Of() != 2) {
                     CellStruct there = Coord_Cell(building->Center_Coord());
                     CellStruct here = Coord_Cell(unknown_slot19(0));
-                    if (!unknown_map_8324e0.Unknown_0054F7C0(here, there, unknown_slot32()->MovementZone, unknown_slot46(0), 0, 0)) {
+                    if (!Map.Unknown_0054F7C0(here, there, unknown_slot32()->MovementZone, unknown_slot46(0), 0, 0)) {
                         continue;
                     }
                 }

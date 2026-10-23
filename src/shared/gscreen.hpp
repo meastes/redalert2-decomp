@@ -12,6 +12,9 @@
 // Draw_It and Blit_Display, the button list is the static Buttons).
 #ifndef RA2_SHARED_GSCREEN_HPP
 #define RA2_SHARED_GSCREEN_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/com_persist.hpp"
 #include "shared/coord.hpp"
@@ -78,56 +81,10 @@ public:
     int IsToRedraw;     // +0x0C 0 none, 1 changed parts, 2 complete
 };
 
-// The game's screen (0x008324E0): the MouseClass object at the end of the
-// chain. Only the members the screen code calls are declared.
-class UnknownScreen8324E0 : public GScreenClass {
-public:
-    virtual long __stdcall Is_Visible(CellStruct cell);    // MapClass 0x00547FA0
-    virtual void Set_Default_Mouse(int mouse, bool wsmall = false);
-    virtual bool Override_Mouse_Shape(int mouse, bool wsmall = false);
-    virtual void Revert_Mouse_Shape();
-    virtual void Mouse_Small(bool wsmall);
-    void Unknown_0055ACC0();    // 0x0055ACC0 increments a byte at +0x1154
-    void Unknown_0055A550();    // 0x0055A550 restarts the map's cell walk (MapClass)
-    class CellClass *Unknown_0055A490();    // 0x0055A490 the walk's next cell, or 0
-};
-extern UnknownScreen8324E0 unknown_screen_8324e0;
+// The game's screen (0x008324E0) is `Map`, a MouseClass: shared/map_view.hpp.
 
-// The tactical view (0x0083996C; RTTI class Tactical, an AbstractClass).
-// Stand-in: only the members the screen code uses, layout padding otherwise.
-struct UnknownPoint2D;
-class Tactical {
-public:
-    // Draws one pass (0, 1, 2) of the tactical view into surface (0x006A45A0).
-    void Unknown_006A45A0(Surface *surface, bool redraw, int pass);
-    // A screen point converted for the techno types' smoke offsets (0x006A2900).
-    UnknownPoint2D Unknown_006A2900(UnknownPoint2D const &point);
-    // Moves the view to a point (0x006A66B0; radar slot 52).
-    void Unknown_006A66B0(Point2D const &point);
-    void Unknown_006A66B0(CoordStruct const &coord);    // the same entry, given a coordinate
-    // The coordinate under a screen point (0x006A2B10) and the cell under it
-    // (0x006A6BD0; radar slot 51).
-    CoordStruct Unknown_006A2B10(Point2D const &point);
-    CellStruct Unknown_006A6BD0(Point2D const &point);
-    int Unknown_006AA840(int arg1);                 // 0x006AA840 (display slot 41; -1 when none)
-    void Unknown_006A8B70(int arg1, int arg2);      // 0x006A8B70 (display slot 41)
-
-    // The screen pixel of a coordinate; false when off screen (0x006A29D0;
-    // hypothesis: Coord_To_Pixel).
-    bool Unknown_006A29D0(CoordStruct const &coord, Point2D &pixel);
-    // Redraws a screen rectangle (0x006A3020; hypothesis; BuildingClass slot 52).
-    void Unknown_006A3020(Rect rect, int arg2);
-
-    char unknown_00[0xB0];
-    Point2D unknown_b0;             // +0xB0 the view position (BuildingClass slot 73 caches it)
-    char unknown_b8[0xC0 - 0xB8];
-    double unknown_c0;              // +0xC0 zoom factor (Blit_Display divides by it; 1.0 = none)
-    char unknown_c8[0xD8 - 0xC8];
-    float unknown_d8;               // +0xD8 ScrollClass slot 26 tests it against 0
-    char unknown_dc[0xD7D - 0xDC];
-    bool unknown_d7d;               // +0xD7D set by Flag_To_Redraw
-};
-extern Tactical *unknown_tactical_83996c;
+// The tactical view (0x0083996C): shared/tactical.hpp.
+#include "shared/tactical.hpp"
 
 // 3D device used when unknown_flag_852fd7 is set (0x00852FE0; Blit_Display runs
 // an empty scene on it): shared/direct3d.hpp's unknown_device_852fe0.

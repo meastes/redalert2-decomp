@@ -1,6 +1,7 @@
 // void MapClass::unknown_slot24() (0x00548490, slot 24)
 // Re-constructs every existing cell in place, row by row.
 #include "shared/map.hpp"
+#include "shared/map_cell.hpp"
 // @ref ??0CellClass@@QAE@XZ=00470f10
 
 void MapClass::unknown_slot24()

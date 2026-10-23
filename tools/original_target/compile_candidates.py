@@ -22,8 +22,9 @@ OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
            ['/O1', '/Ob2', '/G5', '/Gy']]
 # Option sets a plan may name explicitly but that are never tried by default:
 # /Gr makes __fastcall the default convention (the shell code around
-# 0x006F1A00 was compiled that way).
-RECORDED_OPTIONS = OPTIONS + [['/O2', '/Ob2', '/G5', '/Gy', '/Gr']]
+# 0x006F1A00 was compiled that way); /Ob1 expands only functions marked
+# inline (the audio event code around 0x00403EB0 was compiled that way).
+RECORDED_OPTIONS = OPTIONS + [['/O2', '/Ob2', '/G5', '/Gy', '/Gr'], ['/O2', '/Ob1', '/G5', '/Gy']]
 
 
 def trial_options(population):

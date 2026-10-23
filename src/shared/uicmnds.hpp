@@ -37,16 +37,8 @@ struct UnknownPointerList {
 typedef void (__fastcall *UnknownVisit)(void *item, int argument);
 typedef bool (__fastcall *UnknownTest)(void *item, int argument);
 
-// The screen object at 0x008324E0 as the command code uses it (a view).
-struct UnknownCommandScreen {
-    void Unknown_0049C980(int control);
-    void Unknown_0049C860(int control, bool keep);
-    void Unknown_0049CA20(int control);
-    void Unknown_0049C7C0(int control);
-    void Unknown_0049CAC0(int control);
-    void Unknown_004994D0(CellStruct *from, CellStruct *to);
-};
-extern UnknownCommandScreen unknown_screen_8324e0;
+// The screen object at 0x008324E0 is `Map` (shared/map_view.hpp); the
+// command code calls DisplayClass members on it.
 
 // The on-screen message list (0x00A3DC70).
 struct UnknownMessageList {

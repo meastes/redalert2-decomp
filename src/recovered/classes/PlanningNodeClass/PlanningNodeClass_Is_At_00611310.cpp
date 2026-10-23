@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // int PlanningNodeClass::Is_At(CoordStruct coord) const (0x00611310)
 #include "shared/planning.hpp"
 

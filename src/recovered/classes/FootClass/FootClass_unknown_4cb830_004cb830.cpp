@@ -3,8 +3,8 @@
 // already stands there, otherwise slot 260 toward that cell's object
 // (false). False when no cell is chosen.
 #include "shared/foot.hpp"
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 
 bool FootClass::unknown_4cb830(int arg1, int arg2)
 {
@@ -15,7 +15,7 @@ bool FootClass::unknown_4cb830(int arg1, int arg2)
             if (cell.X == here.X && cell.Y == here.Y) {
                 return true;
             }
-            unknown_slot260((AbstractClass *)unknown_map_8324e0.Unknown_00548070(cell), true);
+            unknown_slot260((AbstractClass *)&Map[cell], true);
         }
     }
     return false;

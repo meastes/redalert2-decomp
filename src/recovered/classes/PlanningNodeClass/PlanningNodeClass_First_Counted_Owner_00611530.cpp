@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // TechnoClass *PlanningNodeClass::First_Counted_Owner() const (0x00611530)
 #include "shared/planning.hpp"
 

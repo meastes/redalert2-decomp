@@ -214,6 +214,7 @@ public:
 
     void unknown_47cb50();                      // 0x0047CB50 (map call at the cell centre)
     void unknown_47cbb0();                      // 0x0047CBB0
+    int unknown_475db0(int amount);             // 0x00475DB0 (takes up to amount of tiberium; answers what it took; hypothesis)
     int unknown_47c040();                       // 0x0047C040
     void unknown_47a7a0();                      // 0x0047A7A0
 

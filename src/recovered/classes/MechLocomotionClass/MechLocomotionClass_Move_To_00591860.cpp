@@ -2,8 +2,7 @@
 // Unless the linked object is busy (slots 201, 202, 111, 112), heads for
 // the coordinate (raised on flagged cells) and starts moving.
 #include "shared/mech_locomotion.hpp"
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Unknown_006A29B0@@YIHH@Z=006a29b0
 
 void __stdcall MechLocomotionClass::Move_To(CoordStruct to)

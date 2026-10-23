@@ -47,11 +47,6 @@ public:
 
     void Unknown_0047CE30(int value);           // 0x0047CE30
 };
-class RadSiteMap {
-public:
-    RadSiteCell &operator[](CellStruct const &cell);    // 0x00548070 (MapClass::operator[])
-};
-extern RadSiteMap unknown_map_8324e0;           // 0x008324E0
 
 struct RadSiteRules {
     char unknown_0000[0x1448];

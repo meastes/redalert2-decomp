@@ -2,6 +2,7 @@
 // Switches to another tab: releases the old tab button and hides its strip,
 // then makes the new tab current.
 #include "shared/sidebar.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Turn_Off@ToggleClass@@QAEXXZ=006eb170
 // @ref ?Turn_On@ToggleClass@@QAEXXZ=006eb160
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290

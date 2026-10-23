@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // Point2D __fastcall Planning_Coord_Pixel(CoordStruct const &coord) (0x006107A0)
 #include "shared/planning.hpp"
 

@@ -1,6 +1,6 @@
 // CellStruct const *ObjectClass::unknown_slot64(int arg1) (0x005D4470)
 #include "shared/object_type.hpp"
-// @ref _?$S37@?1??unknown_slot64@ObjectClass@@UAEPBUCellStruct@@H@Z@4EA=00a72f0c
+// @ref _?$S40@?1??unknown_slot64@ObjectClass@@UAEPBUCellStruct@@H@Z@4EA=00a72f0c
 // (the guard's number follows the unit's static-initializer count: 37 in the
 // full Object.cpp unit, 1 when compiled alone)
 // @ref _?$S1@?1??unknown_slot64@ObjectClass@@UAEPBUCellStruct@@H@Z@4EA=00a72f0c

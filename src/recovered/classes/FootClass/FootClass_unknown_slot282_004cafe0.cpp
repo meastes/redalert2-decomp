@@ -1,8 +1,9 @@
 // bool FootClass::unknown_slot282() (0x004CAFE0)
 #include "shared/foot.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
+// @ref ?Unknown_0055A7F0@MapClass@@QAE_NABUCoordStruct@@@Z=0055a7f0
 // @ref ?Unknown_006BA990@TeamClass@@QAE_NXZ=006ba990
-// @ref ?Unknown_0055A7F0@UnknownMap8324E0@@QAE_NABUCoordStruct@@@Z=0055a7f0
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 
 bool FootClass::unknown_slot282()
 {
@@ -13,7 +14,7 @@ bool FootClass::unknown_slot282()
         return false;
     }
     if (unknown_slot32()->IsTrain && unknown_494 != 0) {
-        if (unknown_map_8324e0.Unknown_0055A7F0(unknown_494->Center_Coord())) {
+        if (Map.Unknown_0055A7F0(unknown_494->Center_Coord())) {
             return false;
         }
     }

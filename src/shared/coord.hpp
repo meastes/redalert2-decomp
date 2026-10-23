@@ -13,10 +13,39 @@ struct CoordStruct {
     {
         return CoordStruct(X + coord.X, Y + coord.Y, Z + coord.Z);
     }
+#ifdef RA2_COORD_EQUAL_MEMBER
+    // Member-wise comparison (0x0061A8B0): the original has a real out-of-line
+    // int-returning thiscall member that Planning.cpp calls, while the
+    // locomotors use an inline free bool comparison (shared/locomotion.hpp);
+    // the two forms coexisted in different translation units. Only the
+    // Planning unit defines RA2_COORD_EQUAL_MEMBER (first line of its first
+    // draft), so no other unit sees this declaration.
+    int operator==(CoordStruct const &coord) const;
+#endif
     int X;
     int Y;
     int Z;
 };
+
+// Member-wise coordinate comparison, the free inline form every unit uses
+// (formerly defined separately in shared/locomotion.hpp and
+// shared/radar.hpp; the locomotors, radar slot 51 and BulletClass
+// 0x00461DE0 expand it). The Planning unit instead sees the out-of-line
+// member operator== above (RA2_COORD_EQUAL_MEMBER); both forms would make its
+// comparisons ambiguous, so the free form is left out there.
+#ifndef RA2_COORDSTRUCT_COMPARE
+#define RA2_COORDSTRUCT_COMPARE
+#ifndef RA2_COORD_EQUAL_MEMBER
+inline bool operator==(CoordStruct const &left, CoordStruct const &right)
+{
+    return left.X == right.X && left.Y == right.Y && left.Z == right.Z;
+}
+#endif
+inline bool operator!=(CoordStruct const &left, CoordStruct const &right)
+{
+    return left.X != right.X || left.Y != right.Y || left.Z != right.Z;
+}
+#endif
 
 struct CellStruct {
     CellStruct() {}
@@ -24,5 +53,13 @@ struct CellStruct {
     short X;
     short Y;
 };
+
+// Member-wise cell equality (VectorClass<CellStruct> ID lookups; formerly
+// duplicated in shared/map.hpp and shared/house.hpp).
+#ifndef RA2_CELLSTRUCT_COMPARE
+#define RA2_CELLSTRUCT_COMPARE
+inline bool operator==(CellStruct const &a, CellStruct const &b) { return a.X == b.X && a.Y == b.Y; }
+inline bool operator!=(CellStruct const &a, CellStruct const &b) { return !(a == b); }
+#endif
 
 #endif

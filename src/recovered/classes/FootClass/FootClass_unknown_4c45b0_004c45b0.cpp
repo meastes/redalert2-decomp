@@ -7,8 +7,8 @@
 #include "shared/building_type.hpp"
 #include "shared/aircraft.hpp"
 #include "shared/infantry.hpp"
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
+#include "shared/map_view.hpp"
+#include "shared/techno_map.hpp"
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
 // @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
 

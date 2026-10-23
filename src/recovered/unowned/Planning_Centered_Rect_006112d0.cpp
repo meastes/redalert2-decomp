@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // Rect __fastcall Planning_Centered_Rect(int size, Point2D center) (0x006112D0)
 #include "shared/planning.hpp"
 

@@ -5,9 +5,9 @@
 // target, else slot 261. Returns the mission's rate in frames plus 0..2.
 #include "shared/foot.hpp"
 #include "shared/techno_type.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_6cf130@TechnoClass@@QAE?AUCellStruct@@PAVAbstractClass@@@Z=006cf130
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref __real@8@4008e100000000000000=0079b608
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
@@ -15,7 +15,7 @@
 int FootClass::unknown_slot126()
 {
     if (unknown_slot32()->HoverAttack && unknown_slot108() == 0) {
-        unknown_slot260((AbstractClass *)unknown_map_8324e0.Unknown_00548070(unknown_6cf130(this)), true);
+        unknown_slot260((AbstractClass *)&Map[unknown_6cf130(this)], true);
     }
     if (unknown_57e) {
         CoordStruct coord = Coord;

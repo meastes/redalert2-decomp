@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // CoordStruct PlanningNodeClass::Coord() const (0x00611180)
 #include "shared/planning.hpp"
 

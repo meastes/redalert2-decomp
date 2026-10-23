@@ -6,7 +6,8 @@
 // mode 3 (state 5, then the kept mode).
 #include "shared/radar.hpp"
 #include "shared/object.hpp"
-// @ref ?unknown_screen_8324e0@@3VUnknownScreen8324E0@@A=008324e0
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_slot29@RadarClass@@UAEXABVRect@@@Z=00630840
 // @ref ?Unknown_00630A00@RadarClass@@QAEXXZ=00630a00
 // @ref ?unknown_vector_a40c20@@3V?$DynamicVectorClass@PAUUnknownRadarObject37B@@@@A=00a40c20
@@ -22,7 +23,7 @@ void RadarClass::Unknown_00631ED0()
     unknown_1254 = 0;
     unknown_1270 = 0;
     unknown_1254 = New_Tracking_Table(256, 10);
-    RadarClass *map = (RadarClass *)&unknown_screen_8324e0;
+    RadarClass *map = &Map;
     map->RadarClass::unknown_slot29(map->MapLocalSize);
     Unknown_00630A00();
     for (int index = 0; index < unknown_vector_a40c20.Count(); index++) {

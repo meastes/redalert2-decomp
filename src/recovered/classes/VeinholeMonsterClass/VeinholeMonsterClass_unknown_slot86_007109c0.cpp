@@ -3,7 +3,7 @@
 // ended through 0x006ECB90, 5 -> unchanged, otherwise 2 and a 120 frame timer.
 #include "shared/veinhole.hpp"
 // @ref ?unknown_slot86@ObjectClass@@UAEHPAHHPAVWarheadTypeClass@@PAVTechnoClass@@_NH@Z=005d3d20
-// @ref ?Unknown_006ECB90@@YIXPAVObjectClass@@_N@Z=006ecb90
+// @ref ?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z=006ecb90
 
 int VeinholeMonsterClass::unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6)
 {

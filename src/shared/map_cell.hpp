@@ -1,0 +1,41 @@
+// CellClass as the Map units see it (moved out of shared/map.hpp so the
+// layer headers only declare CellClass; units that include the real
+// shared/cell.hpp must not include this stand-in).
+#ifndef RA2_SHARED_MAP_CELL_HPP
+#define RA2_SHARED_MAP_CELL_HPP
+
+#include "shared/coord.hpp"
+#include "shared/rect.hpp"
+
+// Stand-in for CellClass (an AbstractClass: slot 8 of its primary vtable is
+// the virtual destructor, as in AbstractClass): only the members the map
+// code touches; the first eight slots are placeholders.
+class CellClass {
+public:
+    CellClass();                    // 0x00470F10
+    virtual void unknown_slot0();
+    virtual void unknown_slot1();
+    virtual void unknown_slot2();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual void unknown_slot6();
+    virtual void unknown_slot7();
+    virtual ~CellClass();           // slot 8 (0x00470E80 is the destructor proper)
+
+    char unknown_04[0x24 - 0x04];
+    CellStruct MapCoords;           // +0x24 the cell's own coordinates
+    int unknown_28;                 // +0x28
+    int unknown_2c;                 // +0x2C cleared by MapClass slot 23
+    int unknown_30;                 // +0x30 cleared by MapClass slot 23
+    char unknown_34[0x12C - 0x34];
+    unsigned int unknown_12c;       // +0x12C flags; bit 3 answers IGameMap::Is_Visible
+    void Unknown_004798F0();        // 0x004798F0 (run over every cell by DisplayClass 0x0049E5E0)
+    // Whether the cell can be entered (0x00478760; hypothesis: Is_Clear_To_Move).
+    bool Unknown_00478760(int speed, bool arg2, bool arg3, int arg4, int arg5, int arg6, bool arg7);
+    // An object in the cell near a point, or 0 (0x00471660; hypothesis).
+    class ObjectClass *Unknown_00471660(Point2D const &point, int arg2, int arg3);
+    void Unknown_004790F0(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);   // 0x004790F0 (DisplayClass 0x0049E570)
+};
+
+#endif

@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::unknown_611e20(PlanningMemberClass *member) (0x00611E20)
 // Takes a member out of its branch: clears its loop flag (the last one
 // resets the loop branch index), then drops its count from the branch it

@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // PlanningNodeClass *PlanningNodeClass::Next(TechnoClass *techno) (0x00610CE0)
 #include "shared/planning.hpp"
 
