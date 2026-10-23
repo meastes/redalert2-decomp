@@ -58,5 +58,12 @@ for plan in "$@"; do
       --output $WT/build/accept-$n $REPO/$plan 2>&1 |
    grep -E '"candidates"|"accepted"|"missed"|"error"|refus|plan replaces|rror' | head -6) >> $BASE/results.txt || true
 done
+# Keep each plan's reports and compile logs, then drop the worktree (each is
+# several GB).
+for d in $WT/build/accept-*(N/); do
+  mkdir -p $BASE/${d:t}
+  (cd $d && find . \( -name '*.json' -o -name '*.log' \) -print0 | cpio -0pdm $BASE/${d:t} 2>/dev/null)
+done
+git worktree remove --force $WT
 print DONE >> $BASE/results.txt
 cat $BASE/results.txt

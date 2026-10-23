@@ -101,4 +101,6 @@ public:
     int Table[250];         // +0x0C
 };
 
+extern Random2Class unknown_random_839218;      // 0x00839218 the generator audio and techno use
+
 #endif
