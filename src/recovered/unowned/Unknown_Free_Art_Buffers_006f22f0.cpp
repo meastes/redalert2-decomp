@@ -19,7 +19,7 @@ extern void * unknown_art_ac121c;
 extern void * unknown_art_ac1220;
 extern void * unknown_art_ac10c0;
 
-void Unknown_Free_Art_Buffers_006F22F0()
+void __fastcall Unknown_Free_Art_Buffers_006F22F0()
 {
     if (unknown_flag_ac1224) {
         operator delete(unknown_art_ac1218);

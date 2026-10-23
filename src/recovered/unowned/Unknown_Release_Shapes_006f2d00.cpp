@@ -28,7 +28,7 @@ extern void *unknown_art_ac1074;
 extern void *unknown_art_ac1178;
 extern UnknownArtData_006f2390 *unknown_art_ac117c;
 
-void Unknown_006F2D00()
+void __fastcall Unknown_006F2D00()
 {
     if (unknown_flag_ac1228) {
         operator delete(unknown_art_ac1120);

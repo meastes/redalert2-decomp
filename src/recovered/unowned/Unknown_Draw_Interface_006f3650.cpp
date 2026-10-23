@@ -2,9 +2,9 @@
 // Loads the interface art once, then draws the panel frame shapes clipped to the window (hypothesis).
 #include "shared/rect.hpp"
 // @ref ?CC_Draw_Shape@@YIXPAVSurface@@PAVConvertClass@@PBUShapeFileStruct@@HABUPoint2D@@ABVRect@@HHHHHHHUPoint2D@@@Z=0049eea0
-// @ref ?Unknown_0051A2B0@@YAXXZ=0051a2b0
-// @ref ?Unknown_006F3D50@@YAXXZ=006f3d50
-// @ref ?unknown_load_art_6f1fa0@@YIXUUnknownArtOut@@PBDPAPAX@Z=006f1fa0
+// @ref ?Unknown_0051A2B0@@YIXXZ=0051a2b0
+// @ref ?Unknown_006F3D50@@YIXXZ=006f3d50
+// @ref ?unknown_load_art_6f1fa0@@YIXPBDPAPAX1@Z=006f1fa0
 // @ref ?Unknown_006F3E70@@YIXHH@Z=006f3e70
 // @ref ?Unknown_006F34D0@@YIXPAVSurface@@ABVRect@@@Z=006f34d0
 // @ref ?unknown_flag_ac119c@@3_NA=00ac119c
@@ -42,13 +42,9 @@ void __fastcall CC_Draw_Shape(Surface *surface, ConvertClass *drawer, ShapeFileS
                               Point2D const &point, Rect const &window, int flags, int unknown8,
                               int unknown9, int unknown10, int brightness, int unknown12,
                               int unknown13, Point2D offset);   // 0x0049EEA0
-void Unknown_0051A2B0();
-void Unknown_006F3D50();
-struct UnknownArtOut {
-    UnknownArtOut(void **pointer) : Pointer(pointer) {}
-    void **Pointer;
-};
-void __fastcall unknown_load_art_6f1fa0(UnknownArtOut data, char const *name, void **shape);
+void __fastcall Unknown_0051A2B0();
+void __fastcall Unknown_006F3D50();
+void __fastcall unknown_load_art_6f1fa0(char const *name, void **shape, void **data);   // 0x006F1FA0
 void __fastcall Unknown_006F3E70(int arg1, int arg2);
 void __fastcall Unknown_006F34D0(Surface *surface, Rect const &window);
 extern bool unknown_flag_ac119c;
@@ -84,9 +80,9 @@ void __fastcall Unknown_006F3650(Surface *surface, Rect const &window, bool arg3
     if (!unknown_flag_ac119c) {
         Unknown_0051A2B0();
         Unknown_006F3D50();
-        unknown_load_art_6f1fa0(UnknownArtOut(&unknown_art_ac1188), unknown_name_7f871c, &unknown_art_ac1184);
-        unknown_load_art_6f1fa0(UnknownArtOut(&unknown_art_ac1190), unknown_name_7f8720, &unknown_art_ac118c);
-        unknown_load_art_6f1fa0(UnknownArtOut(&unknown_art_ac1198), unknown_name_7f8724, &unknown_art_ac1194);
+        unknown_load_art_6f1fa0(unknown_name_7f871c, &unknown_art_ac1184, (void **)&unknown_art_ac1188);
+        unknown_load_art_6f1fa0(unknown_name_7f8720, &unknown_art_ac118c, (void **)&unknown_art_ac1190);
+        unknown_load_art_6f1fa0(unknown_name_7f8724, &unknown_art_ac1194, (void **)&unknown_art_ac1198);
         Unknown_006F3E70(unknown_value_8523e0, unknown_value_8523e4);
         unknown_flag_ac119c = true;
     }

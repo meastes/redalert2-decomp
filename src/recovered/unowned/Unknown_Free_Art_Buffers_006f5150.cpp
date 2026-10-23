@@ -70,7 +70,7 @@ extern void *unknown_buffer_ac10a4;
 extern bool unknown_owned_ac1245;
 extern void *unknown_buffer_ac10b0;
 
-void Unknown_006F5150()
+void __fastcall Unknown_006F5150()
 {
     if (unknown_owned_ac1236) {
         delete unknown_buffer_ac0ff8;

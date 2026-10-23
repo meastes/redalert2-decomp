@@ -31,7 +31,7 @@ extern UnknownArtData_006f2390 * unknown_art_ac1134;
 extern void * unknown_art_ac1138;
 extern UnknownArtData_006f2390 * unknown_art_ac113c;
 
-void Unknown_Free_Art_Sets_006F2130()
+void __fastcall Unknown_Free_Art_Sets_006F2130()
 {
     if (unknown_flag_ac1224) {
         operator delete(unknown_art_ac1218);

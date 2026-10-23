@@ -19,7 +19,7 @@ extern void *unknown_art_ac1104;
 extern void *unknown_art_ac116c;
 extern UnknownArtData_006f2390 *unknown_art_ac1170;
 
-void Unknown_006F2AB0()
+void __fastcall Unknown_006F2AB0()
 {
     if (unknown_flag_ac1174) {
         unknown_flag_ac1174 = false;

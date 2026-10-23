@@ -25,7 +25,7 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
-           ['/O1', '/Ob2', '/G5', '/Gy']]
+           ['/O1', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr']]
 BASE_ARGS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
 ADDRESS = re.compile(r'0x[0-9a-f]+')
 SOURCE_REF = re.compile(r'@ref\s+([^\s=]+)=(?:0x)?([0-9a-fA-F]+)')
@@ -234,7 +234,7 @@ def run_once(args, config, audit_original, decoder, references):
     original = disassemble(decoder, audit_original(entry, length), entry)
     output = args.output.resolve(); output.mkdir(parents=True, exist_ok=True)
     source = output / 'candidate.cpp'; source.write_bytes(args.source.read_bytes())
-    variants = OPTIONS if args.options == 'all' else [OPTIONS[int(i)] for i in args.options.split(',')]
+    variants = OPTIONS[:3] if args.options == 'all' else [OPTIONS[int(i)] for i in args.options.split(',')]
     references = dict(references)
     for name, value in SOURCE_REF.findall(source.read_text(errors='replace')):
         references[name] = int(value, 16)
@@ -295,7 +295,7 @@ def main():
     parser.add_argument('--entry', required=True, help='original entry address (hex)')
     parser.add_argument('--length', type=int, help='original body bytes (default: --refs-json frozen bound, else inventory extent)')
     parser.add_argument('--symbol', help='function symbol prefix in the object (default: auto)')
-    parser.add_argument('--options', default='all', help="'all' or comma list of variant indexes 0,1,2")
+    parser.add_argument('--options', default='all', help="'all' or comma list of variant indexes 0-3 (3 = /Gr, only on request)")
     parser.add_argument('--ref', action='append', default=[], help='NAME=ADDRESS extra relocation binding')
     parser.add_argument('--include', type=Path, action='append', default=[],
                         help='extra include directory searched before root src/')

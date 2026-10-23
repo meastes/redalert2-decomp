@@ -4,8 +4,8 @@
 // three more blocks and the final 0x006F3E70 call with the two values at 0x008523E0.
 // Anything loaded before is released by 0x006F5390 / 0x006F5540.
 // @ref ?Unknown_00495270@@YIPAXPBDPA_N@Z=00495270
-// @ref ?Unknown_006F1FA0@@YIXUUnknownObjectOut@@PBDPAPAX@Z=006f1fa0
-// @ref ?Unknown_0051A2B0@@YAXXZ=0051a2b0
+// @ref ?Unknown_006F1FA0@@YIXPBDPAPAX1@Z=006f1fa0
+// @ref ?Unknown_0051A2B0@@YIXXZ=0051a2b0
 // @ref ?Unknown_006F3E70@@YIXHH@Z=006f3e70
 // @ref ?unknown_flag_ac119c@@3_NA=00ac119c
 // @ref ?unknown_value_8523e0@@3HA=008523e0
@@ -72,12 +72,8 @@ struct UnknownOwnedObject {
     virtual ~UnknownOwnedObject();
 };
 void *__fastcall Unknown_00495270(char const *name, bool *found);
-struct UnknownObjectOut {
-    UnknownObjectOut(UnknownOwnedObject **pointer) : Pointer(pointer) {}
-    UnknownOwnedObject **Pointer;
-};
-void __fastcall Unknown_006F1FA0(UnknownObjectOut object, char const *name, void **block);
-void Unknown_0051A2B0();
+void __fastcall Unknown_006F1FA0(char const *name, void **shape, void **data);   // 0x006F1FA0
+void __fastcall Unknown_0051A2B0();
 void __fastcall Unknown_006F3E70(int arg1, int arg2);
 extern bool unknown_flag_ac119c;
 extern int unknown_value_8523e0;
@@ -140,14 +136,14 @@ extern void *unknown_block_ac1184;
 extern void *unknown_block_ac118c;
 extern void *unknown_block_ac1194;
 
-void Unknown_006F1B60()
+void __fastcall Unknown_006F1B60()
 {
     unknown_art_ac1218 = Unknown_00495270(unknown_name_7f8740, &unknown_flag_ac1224);
     unknown_art_ac121c = Unknown_00495270(unknown_name_7f8744, &unknown_flag_ac1225);
     unknown_art_ac1220 = Unknown_00495270(unknown_name_7f8748, &unknown_flag_ac1226);
     unknown_art_ac10c0 = Unknown_00495270(unknown_name_7f874c, &unknown_flag_ac1227);
-    Unknown_006F1FA0(UnknownObjectOut(&unknown_object_ac1134), unknown_name_7f86e8, &unknown_block_ac1130);
-    Unknown_006F1FA0(UnknownObjectOut(&unknown_object_ac113c), unknown_name_7f86ec, &unknown_block_ac1138);
+    Unknown_006F1FA0(unknown_name_7f86e8, &unknown_block_ac1130, (void **)&unknown_object_ac1134);
+    Unknown_006F1FA0(unknown_name_7f86ec, &unknown_block_ac1138, (void **)&unknown_object_ac113c);
     if (!unknown_flag_ac119c) {
         Unknown_0051A2B0();
         unknown_art_ac10b8 = Unknown_00495270(unknown_name_7f87b0, &unknown_flag_ac122c);
@@ -160,9 +156,9 @@ void Unknown_006F1B60()
         unknown_art_ac1044 = Unknown_00495270(unknown_name_7f87cc, &unknown_flag_ac1233);
         unknown_art_ac10d8 = Unknown_00495270(unknown_name_7f87d0, &unknown_flag_ac1234);
         unknown_art_ac1060 = Unknown_00495270(unknown_name_7f87d4, &unknown_flag_ac1235);
-        Unknown_006F1FA0(UnknownObjectOut(&unknown_object_ac1188), unknown_name_7f871c, &unknown_block_ac1184);
-        Unknown_006F1FA0(UnknownObjectOut(&unknown_object_ac1190), unknown_name_7f8720, &unknown_block_ac118c);
-        Unknown_006F1FA0(UnknownObjectOut(&unknown_object_ac1198), unknown_name_7f8724, &unknown_block_ac1194);
+        Unknown_006F1FA0(unknown_name_7f871c, &unknown_block_ac1184, (void **)&unknown_object_ac1188);
+        Unknown_006F1FA0(unknown_name_7f8720, &unknown_block_ac118c, (void **)&unknown_object_ac1190);
+        Unknown_006F1FA0(unknown_name_7f8724, &unknown_block_ac1194, (void **)&unknown_object_ac1198);
         Unknown_006F3E70(unknown_value_8523e0, unknown_value_8523e4);
         unknown_flag_ac119c = true;
     }

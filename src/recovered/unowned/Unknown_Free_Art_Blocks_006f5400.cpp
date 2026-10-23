@@ -35,7 +35,7 @@ extern void *unknown_art_acac1208;
 extern void *unknown_art_acac120c;
 extern void *unknown_art_acac1210;
 
-void Unknown_6F5400()
+void __fastcall Unknown_6F5400()
 {
     operator delete(unknown_art_acac11d4);
     unknown_art_acac11d4 = 0;
