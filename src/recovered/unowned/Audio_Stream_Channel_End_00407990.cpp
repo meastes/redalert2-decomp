@@ -6,7 +6,7 @@
 
 int __fastcall Audio_Stream_Channel_End(AudioChannel *channel)
 {
-    AudioStreamPlayer *stream = channel->Owner;
+    AudioStreamPlayer *stream = (AudioStreamPlayer *)channel->Owner;
     if (stream->Flags & (AUDIO_STREAM_PLAYING | AUDIO_STREAM_PAUSED)) {
         stream->unknown_20 = Audio_Now();
     }

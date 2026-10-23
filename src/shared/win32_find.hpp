@@ -19,6 +19,7 @@ struct WIN32_FIND_DATA {
 };
 
 WIN32_IMPORT HANDLE WINAPI FindFirstFileA(LPCSTR filename, WIN32_FIND_DATA *finddata);
+WIN32_IMPORT BOOL WINAPI FindNextFileA(HANDLE handle, WIN32_FIND_DATA *finddata);
 WIN32_IMPORT BOOL WINAPI FindClose(HANDLE handle);
 
 #endif
