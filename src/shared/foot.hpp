@@ -226,6 +226,7 @@ public:
     CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
     bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260
     bool unknown_4cc400(int arg1);                              // 0x004CC400
+    void unknown_4cd9b0();                                     // 0x004CD9B0 (clears +0x490 and +0x494)
     void unknown_4c8bb0(AbstractClass *target);                // 0x004C8BB0 (queues a destination; itself turns on looping)
     CellStruct unknown_4cb8f0(int arg1, int arg2);              // 0x004CB8F0
     bool unknown_4cb830(int arg1, int arg2);                    // 0x004CB830
