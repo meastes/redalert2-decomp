@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::Fill_Marker(int color) (0x00612230)
 // Fills the inside of the node's marker square.
 #include "shared/planning.hpp"

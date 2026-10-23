@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // PlanningMemberClass::PlanningMemberClass() (0x006107E0)
 #include "shared/planning.hpp"
 

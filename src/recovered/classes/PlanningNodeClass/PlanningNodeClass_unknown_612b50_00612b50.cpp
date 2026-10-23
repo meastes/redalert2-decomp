@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::unknown_612b50(bool all) (0x00612B50)
 // Forgets the node's computed index (and, with all, those of its branches).
 #include "shared/planning.hpp"

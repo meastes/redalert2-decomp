@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void __fastcall Planning_Inflate(Rect &rect, int amount) (0x00612570)
 #include "shared/planning.hpp"
 

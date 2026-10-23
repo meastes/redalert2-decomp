@@ -122,7 +122,8 @@ def validate_catalog(repository, catalog):
         require(row['options'] in [['/O2', '/Ob2', '/G5', '/Gy'],
                                   ['/O1', '/Ob2', '/G5', '/Gy'],
                                   ['/O2', '/Ob2', '/G6', '/Gy'],
-                                  ['/O2', '/Ob2', '/G5', '/Gy', '/Gr']], 'Unsupported accepted options')
+                                  ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
+                                  ['/O2', '/Ob1', '/G5', '/Gy']], 'Unsupported accepted options')
         data = source_path(repository, row['source']).read_bytes()
         require(sha(data) == row['source_sha256'], 'Source hash drift')
         validate_includes(data, headers)

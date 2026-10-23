@@ -4,7 +4,7 @@
 #include "shared/sidebar.hpp"
 #include "shared/sidebar_screen.hpp"
 #include "shared/object.hpp"
-// @ref ?unknown_mouse_8324e0@@3VMouseClass@@A=008324e0
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ?Unknown_004F4F30@UnknownSidebarHouse@@QAE_NPAVTechnoTypeClass@@@Z=004f4f30
 // @ref ?Unknown_004EB550@@YIHHH@Z=004eb550

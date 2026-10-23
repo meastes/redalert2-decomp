@@ -30,6 +30,7 @@
 #include "shared/rgb_class.hpp"
 #include "shared/type_list.hpp"
 #include "shared/vector3.hpp"
+#include "shared/tactical.hpp"
 
 class ParticleClass;
 class ParticleSystemClass;
@@ -150,16 +151,18 @@ public:
     void unknown_func_609540();                 // 0x00609540 behaviour 3
     void unknown_func_609970();                 // 0x00609970 behaviour 2
     void unknown_func_609c90();                 // 0x00609C90 (behaviour by type, then lifetime)
+    void unknown_func_60a0e0();                 // 0x0060A0E0 movement of behaviour 0
+    void unknown_func_60a230();                 // 0x0060A230 movement of behaviour 1
+    void unknown_func_60a350();                 // 0x0060A350 movement of behaviour 2 (inlined)
+    void unknown_func_60a420();                 // 0x0060A420 movement by behaviour
 
     ParticleTypeClass *Class;               // +0x098
     RGBClass Color;                         // +0x09C
     UnknownParticleA0 unknown_a0;           // +0x0A0
     int unknown_ac;                         // +0x0AC
-    int unknown_b0;                         // +0x0B0
-    int unknown_b4;                         // +0x0B4
-    int unknown_b8;                         // +0x0B8
-    int unknown_bc;                         // +0x0BC
-    int unknown_c0;                         // +0x0C0
+    CoordStruct unknown_b0;                 // +0x0B0 step per move (behaviours 0 and 1)
+    float unknown_bc;                       // +0x0BC X drift (behaviour 0, every other frame)
+    float unknown_c0;                       // +0x0C0 Y drift
     float unknown_c4;                       // +0x0C4
     int unknown_c8;                         // +0x0C8
     int unknown_cc;                         // +0x0CC
@@ -182,6 +185,16 @@ public:
     short unknown_122;                      // +0x122
     int unknown_124;                        // +0x124
 };
+
+// Per-direction X ([0]) and Y ([1]) steps (8 directions) of the wind,
+// indexed by the rules value at +0x6D4: for behaviour 0 (0x007EB7E4) and
+// for behaviour 1 (0x007EB824, scaled by the type's +0x2C8).
+extern int unknown_wind_7eb7e4[2][8];
+extern int unknown_wind_7eb824[2][8];
+
+// The direction (0..7) from one screen point to another (0x00721DB0,
+// __fastcall; hypothesis).
+int __fastcall Unknown_00721DB0(Point2D const &from, Point2D const &to);
 
 // The list of particles (0x00A35E28; defined by the unit at 0x004D2BA0).
 extern DynamicVectorClass<ParticleClass *> unknown_ParticleClass_list_00a35e28;

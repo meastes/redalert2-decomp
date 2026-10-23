@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // Rect PlanningNodeClass::Outer_Rect() const (0x00612B90)
 #include "shared/planning.hpp"
 

@@ -1,18 +1,18 @@
 // The map accessors used by the map-object units (Overlay.cpp, Smudge.cpp,
 // SmudgeType.cpp, Terrain.cpp, ...). Including shared/map.hpp would pull in
-// the screen layers and their header statics, so the units reach cells
-// through the 0x008324E0 accessor declared in shared/object.hpp, as
-// techno.hpp's Map_Cell does.
+// the screen layers and their static members, so the units reach cells
+// through Map as shared/map_view.hpp declares it.
 #ifndef RA2_SHARED_MAP_CELL_VIEW_HPP
 #define RA2_SHARED_MAP_CELL_VIEW_HPP
 
 #include "shared/object.hpp"
 #include "shared/cell.hpp"
+#include "shared/map_view.hpp"
 
 // The cell at a cell position (MapClass::operator[] 0x00548070).
 inline CellClass &Map_Cell(CellStruct const &cell)
 {
-    return *(CellClass *)unknown_map_8324e0.Unknown_00548070(cell);
+    return Map[cell];
 }
 
 // The isometric tile types; only the flag that allows smudges is known.

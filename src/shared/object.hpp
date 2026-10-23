@@ -40,6 +40,7 @@ class TechnoTypeClass;
 class Rect;
 class AircraftTypeClass;
 class BuildingTypeClass;
+class RadioClass;
 class AnimTypeClass;
 struct Point2D;
 class WarheadTypeClass;
@@ -129,7 +130,12 @@ struct UnknownRules839848 {
     int                unknown_188;   // +0x188 sound: sidebar tab/scroll click (SidebarClass::AI)
     char unknown_18c[0x1BC - 0x18C];
     int                unknown_1bc;   // +0x1BC a sound (TechnoClass slot 233 plays it for buildings)
-    char unknown_1c0[0x200 - 0x1C0];
+    char unknown_1c0[0x1CC - 0x1C0];
+    int                unknown_1cc;   // +0x1CC a sound: planning mode starts (Planning.cpp; hypothesis)
+    int                unknown_1d0;   // +0x1D0 a sound: a planned order is taken (Planning.cpp; hypothesis)
+    char unknown_1d4[0x1D8 - 0x1D4];
+    int                unknown_1d8;   // +0x1D8 a sound: planning mode ends (Planning.cpp; hypothesis)
+    char unknown_1dc[0x200 - 0x1DC];
     int                unknown_200;   // +0x200 a sound: a unit starts sinking (FootClass::AI; hypothesis)
     char unknown_204[0x228 - 0x204];
     AnimTypeClass * unknown_228;   // +0x228 an animation (Tunnel.cpp: dust where a unit digs in or out)
@@ -146,11 +152,14 @@ struct UnknownRules839848 {
     int                unknown_468;   // +0x468 a distance (Aircraft.cpp slots 146/147)
     char unknown_46c[0x488 - 0x46C];
     int                unknown_488;   // +0x488 tiberium chain-reaction damage (AnimClass 0x004226D0; hypothesis)
-    char unknown_48c[0x548 - 0x48C];
+    char unknown_48c[0x4E8 - 0x48C];
+    int                unknown_4e8;   // +0x4E8 (UnitClass 0x006FD3A0: a strength threshold for the death shake)
+    char unknown_4ec[0x548 - 0x4EC];
     int                unknown_548;   // +0x548 cloak stage count (TechnoClass slot 252)
     char unknown_54c[0x598 - 0x54C];
     double             unknown_598;   // +0x598 a veteran speed factor (FootClass slot 303; hypothesis)
-    char unknown_5a0[0x5C0 - 0x5A0];
+    double             unknown_5a0;   // +0x5A0 sight factor for the veteran/elite sight ability (TechnoClass slot 70; 0 = none)
+    char unknown_5a8[0x5C0 - 0x5A8];
     int                unknown_5c0;   // +0x5C0 a sound (TechnoClass slots 252/253)
     int                unknown_5c4;   // +0x5C4 a sound (FootClass slot 98 plays it when a unit is sold)
     char unknown_5c8[0x610 - 0x5C8];
@@ -188,7 +197,9 @@ struct UnknownRules839848 {
     TechnoTypeClass ** unknown_a0c;   // +0xA0C a list's storage (harvester types; BuildingType)
     char unknown_a10[0xA74 - 0xA10];
     AnimTypeClass *    unknown_a74;   // +0xA74 the move-flash animation type (FootClass slot 77; hypothesis)
-    char unknown_a78[0xB6C - 0xA78];
+    AnimTypeClass *    unknown_a78;   // +0xA78 an animation for kind 8 placed by ObjectClass slot 56
+    AnimTypeClass *    unknown_a7c;   // +0xA7C an animation for the other kinds (ObjectClass slot 56, 0x4B above)
+    char unknown_a80[0xB6C - 0xA80];
     ObjectTypeClass *  unknown_b6c;   // +0xB6C (InfantryClass slot 256, house +0x130 clear)
     ObjectTypeClass *  unknown_b70;   // +0xB70 (InfantryClass slot 256, house +0x130 set)
     char unknown_b74[0xB80 - 0xB74];
@@ -224,18 +235,26 @@ struct UnknownRules839848 {
     int *              unknown_ffc;   // +0xFFC per-difficulty minimum (indexed by the house's unknown_c8; AITriggerType 0x0041C990)
     char unknown_1000[0x10A8 - 0x1000];
     int                unknown_10a8;   // +0x10A8 (UnitClass slot 261: compared with the house +0x194)
-    char unknown_10ac[0x111D - 0x10AC];
+    char unknown_10ac[0x10B0 - 0x10AC];
+    int                unknown_10b0;   // +0x10B0 (UnitClass 0x00707170: a minimum house value)
+    char unknown_10b4[0x10B8 - 0x10B4];
+    int                unknown_10b8;   // +0x10B8 (TechnoClass slot 90: compared with the house +0x194)
+    char unknown_10bc[0x111D - 0x10BC];
     bool               unknown_111d;   // +0x111D computers ally against the humans (House.cpp; hypothesis)
     char unknown_111e[0x1160 - 0x111E];
     int                unknown_1160;   // +0x1160 BuildingClass slot 172
     int                unknown_1164;   // +0x1164 BuildingClass slot 172, owner index 1
     char unknown_1168[0x1178 - 0x1168];
     double             unknown_1178;   // +0x1178 buildup time in minutes (BuildingType slot 48; hypothesis)
-    char unknown_1180[0x1190 - 0x1180];
+    int                unknown_1180;   // +0x1180 (UnitClass 0x007013A0: a harvesting pause in frames)
+    char unknown_1184[0x1190 - 0x1184];
     int                unknown_1190;   // +0x1190 damage (AnimClass 0x00422BA0)
-    char unknown_1194[0x1320 - 0x1194];
+    char unknown_1194[0x11E2 - 0x1194];
+    bool               unknown_11e2;   // +0x11E2 first of a per-difficulty flag, stride 0x50 (indexed by the house's +0xC8; TechnoClass slot 90)
+    char unknown_11e3[0x1320 - 0x11E3];
     int                unknown_1320;   // +0x1320 WeaponTypeClass speed default; hypothesis
-    char unknown_1324[0x1334 - 0x1324];
+    int                unknown_1324;   // +0x1324 height per level step (TechnoClass slot 70: Z / this * 10)
+    char unknown_1328[0x1334 - 0x1328];
     int                unknown_1334;   // +0x1334 repair step (TechnoType slots 44, 45; hypothesis)
     double             unknown_1338;   // +0x1338 repair cost factor (slot 44; hypothesis)
     int                unknown_1340;   // +0x1340 InfantryType repair step (slot 45)
@@ -260,10 +279,14 @@ struct UnknownRules839848 {
     int                unknown_13d0;   // +0x13D0 frames of the movement timer (FootClass slot 260)
     char unknown_13d4[0x1410 - 0x13D4];
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
-    char unknown_1414[0x142C - 0x1414];
+    char unknown_1414[0x1429 - 0x1414];
+    bool               unknown_1429;   // +0x1429 (UnitClass 0x006FD3A0)
+    char unknown_142a[0x142C - 0x142A];
     bool               unknown_142c;   // +0x142C BuildingType slots 33/43: no harvester discount
     bool               unknown_142d;   // +0x142D (TechnoClass slot 208: any weapon may target kind 36)
-    char unknown_142e[0x1431 - 0x142E];
+    char unknown_142e;
+    bool               unknown_142f;   // +0x142F (UnitClass 0x00707170)
+    char unknown_1430;
     bool               unknown_1431;   // +0x1431 (InfantryClass slot 87: scatter freely)
     char unknown_1432[0x1437 - 0x1432];
     bool               unknown_1437;   // +0x1437 AI triggers wait for the minimum (AITriggerType 0x0041C990; hypothesis)
@@ -303,7 +326,7 @@ inline CellStruct Coord_Cell(CoordStruct const &coord)
     return cell;
 }
 
-// A cell as the placement tests read it (view of CellClass; shared/map.hpp).
+// A cell as the placement tests read it (view of CellClass at Map[cell]).
 class UnknownPlacementCellView {
 public:
     // Whether the cell can be entered (0x00478760; hypothesis: Is_Clear_To_Move).
@@ -317,60 +340,7 @@ public:
     CoordStruct Closest_Free_Spot(CoordStruct const &coord, bool any = false, bool alt = false) const;
 };
 
-// The map (0x008324E0).
-class UnknownMap8324E0 {
-public:
-    bool Unknown_0055A7F0(CoordStruct const &coord);  // 0x0055A7F0 (FootClass slot 282)
-    void Unknown_0054A550(CoordStruct const &coord, int arg2, int arg3, int arg4);   // 0x0054A550 (InfantryClass slot 93)
-    void Unknown_00552570(CellStruct const &cell);    // 0x00552570 (repairs the bridge at a cell; InfantryClass slot 93)
-    void Unknown_00555A60(CellStruct const &cell);    // 0x00555A60 (the other bridge kind)
-    bool Unknown_00569320(CellStruct const &cell);    // 0x00569320 (InfantryClass slot 28: a bridge hut's bridge is intact; hypothesis)
-    int Unknown_0054F8F0(CellStruct const &cell, int zone, bool alt);   // 0x0054F8F0 (the cell's zone for a movement zone; InfantryClass slot 28)
-    void Unknown_00631910(ObjectClass *object, int arg2, int arg3); // 0x00631910
-    void Unknown_00631AF0(ObjectClass *object, int arg2, int arg3); // 0x00631AF0
-    void Unknown_00632620(int *arg1);                 // 0x00632620
-    ObjectClass *Unknown_0049EC40();                  // 0x0049EC40
-    void Unknown_0049EC60(ObjectClass *object);       // 0x0049EC60
-    // A cell on map edge `edge` near two cells (0x0049A700; argument meaning
-    // unknown; AircraftClass slot 134 passes 4, 1, 0).
-    CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);
-    int Unknown_00548070(CellStruct const &cell);     // 0x00548070
-    CellStruct Unknown_00568ED0(CellStruct const &cell, CellStruct const &from);   // 0x00568ED0 (FootClass 0x004C4C30)
-    UnknownPlacementCellView &Cell_At(CellStruct const &cell); // 0x00548070 as the cell itself
-    UnknownPlacementCellView &Cell_At(CoordStruct const &coord); // 0x00548000 as the cell itself
-    int Zone(CellStruct const &cell, int zone_type, bool alt); // 0x0054F8F0 (the cell's movement zone; hypothesis)
-    DynamicVectorClass<Point2D> *Unknown_006328D0(BuildingTypeClass *type);    // 0x006328D0 (the type's foundation offsets; BuildingClass slots 264-266)
-    void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);   // 0x0054AB70 (FootClass slot 71, cases 1 and 3; hypothesis: occupation)
-    void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);   // 0x0054AF70 (FootClass slot 71, case 0)
-    // Reveals the map around coord for house (0x0054A110; hypothesis:
-    // Westwood's Sight_From; the meaning of the last five arguments is
-    // unknown).
-    void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, int arg4, int arg5, int arg6, bool arg7, int arg8);
-    bool Unknown_0054AAB0(CellStruct const &cell);              // 0x0054AAB0 (a valid cell; AircraftClass slot 182)
-    bool Unknown_0055A740(CellClass *cell, int arg2);           // 0x0055A740 (AircraftClass slot 101)
-    bool Unknown_005683C0(CoordStruct const &coord);            // 0x005683C0 (Tunnel.cpp)
-    bool Unknown_00568140(CoordStruct const &coord);            // 0x00568140 (AircraftClass slot 101)
-    void Unknown_004E09A0(int value);   // 0x004E09A0
-    void Unknown_00499A90(ObjectClass *object);       // 0x00499A90 (removes an object; AnimClass)
-    int Unknown_0055A280(CoordStruct const &coord);   // 0x0055A280 (ground height; hypothesis)
-    bool Unknown_0055A660(CellStruct const &cell, bool arg2); // 0x0055A660
-    bool Unknown_0054F7C0(CellStruct const &from, CellStruct const &to, int zone, bool arg4, unsigned char bridge, bool arg6);  // 0x0054F7C0 (a path test; FootClass slot 171)
-    void Unknown_00499A40(ObjectClass *object);       // 0x00499A40 (puts it back; AnimClass 0x00422540)
-    void Unknown_0054FB20(CellStruct const &cell);    // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
-    void Unknown_00566340(CellStruct const &cell);    // 0x00566340
-    bool Unknown_0055A660(CellStruct const *cell, int arg2);  // 0x0055A660 (FootClass slot 27; second declaration, to reconcile)
-    int Unknown_0054E370(CellStruct const &cell);     // 0x0054E370 (a cell's zone or region; FootClass slot 93)
-    // 0x005502E0: a reachable cell near `cell` for a speed type and zone
-    // (hypothesis: Westwood's Nearby_Location; FootClass 0x004CCA40).
-    CellStruct Unknown_005502E0(CellStruct const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, CellStruct const &arg12, int arg13);
-
-    char unknown_000[0x120];
-    int unknown_120;                    // +0x120 (0x00832600) the map's first cell X (hypothesis: MapCellX)
-    int unknown_124;                    // +0x124 the first cell Y
-    int unknown_128;                    // +0x128 the width in cells
-    int unknown_12c;                    // +0x12C the height in cells
-};
-extern UnknownMap8324E0 unknown_map_8324e0;
+// The map (0x008324E0) is `Map`, a MouseClass: shared/map_view.hpp.
 
 class UnknownCellClass;
 
@@ -425,9 +395,9 @@ public:
     virtual bool unknown_slot52();                                          // slot 52 (+0xD0) 0x5d3700
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);                        // slot 53 (+0xD4) 0x5d3890
     virtual void unknown_slot54(bool arg1);                                  // slot 54 (+0xD8) 0x5d3c10
-    virtual void unknown_slot55(int arg1);                                 // slot 55 (+0xDC) 0x5d2c50
-    virtual bool unknown_slot56(int arg1);                                  // slot 56 (+0xE0) 0x5d4240
-    virtual int unknown_slot57();                                          // slot 57 (+0xE4) 0x5d2ac0
+    virtual void unknown_slot55(TechnoClass *techno);                                 // slot 55 (+0xDC) 0x5d2c50
+    virtual bool unknown_slot56(CoordStruct const &coord);                                  // slot 56 (+0xE0) 0x5d4240
+    virtual void unknown_slot57();                                         // slot 57 (+0xE4) 0x5d2ac0
     virtual void unknown_slot58(CoordStruct const &coord);                                  // slot 58 (+0xE8) 0x5d4960
     virtual void unknown_slot59(CoordStruct const &coord);                                  // slot 59 (+0xEC) 0x5d49e0
     virtual void unknown_slot60();                                         // slot 60 (+0xF0) 0x5d4e90
@@ -440,7 +410,7 @@ public:
     virtual void unknown_slot67(int arg1, int arg2) {}                     // slot 67 (+0x10C) kept copy 0x595120 (Mission.cpp)
     virtual void unknown_slot68(int arg1, int arg2);                       // slot 68 (+0x110) 0x5d4e70
     virtual void unknown_slot69();                                         // slot 69 (+0x114) 0x5d2c80
-    virtual void unknown_slot70(int arg1, int arg2);                       // slot 70 (+0x118) 0x5d2c90
+    virtual void unknown_slot70(bool arg1, int arg2);                       // slot 70 (+0x118) 0x5d2c90
     virtual bool unknown_slot71(int arg1);                                 // slot 71 (+0x11C) 0x5d4160 (callers test al: TechnoClass 0x006C2550, BulletClass 0x0045F6F0)
     virtual int unknown_slot72(int arg1);                                  // slot 72 (+0x120) 0x5d3060
     virtual Rect unknown_slot73();                                         // slot 73 (+0x124) 0x5d31c0 (the drawn area; ret 4)
@@ -465,12 +435,12 @@ public:
     virtual void unknown_slot92(int arg1);                                 // slot 92 (+0x170) 0x41b310
     virtual void unknown_slot93(int arg1);                                 // slot 93 (+0x174) 0x423df0
     virtual BuildingClass *Who_Can_Build_Me(bool in_theory, bool legal);   // slot 94 (+0x178) 0x5d4500 (RA1 name)
-    virtual int unknown_slot95(int arg1, int arg2, int arg3);              // slot 95 (+0x17C) 0x5d3cb0
+    virtual int unknown_slot95(RadioClass *radio, int message, long &param);              // slot 95 (+0x17C) 0x5d3cb0
     virtual bool unknown_slot96(HouseClass *house);                       // slot 96 (+0x180) 0x5d4230
     virtual void unknown_slot97(int arg1);                                 // slot 97 (+0x184) 0x5d2d40
     virtual void unknown_slot98(int arg1);                                 // slot 98 (+0x188) 0x5d2d50
     virtual void unknown_slot99(int path, char waypoint);                       // slot 99 (+0x18C) 0x5d53d0
-    virtual int unknown_slot100(int arg1);                                 // slot 100 (+0x190) 0x5d2d60
+    virtual void unknown_slot100(int facing);                              // slot 100 (+0x190) 0x5d2d60
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5); // slot 101 (+0x194) 0x423e00
     virtual int unknown_slot102(UnknownCellClass *from, int facing, int *level, bool *ramp, UnknownCellClass *to); // slot 102 (+0x198) 0x423e10
     virtual void unknown_slot103(CoordStruct const &coord);                // slot 103 (+0x19C) 0x5d51c0

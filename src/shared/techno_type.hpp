@@ -34,6 +34,7 @@
 #define RA2_SHARED_TECHNO_TYPE_HPP
 
 #include "shared/object_type.hpp"
+#include "shared/palette_name.hpp"
 #include "shared/weapon_type.hpp"
 class HouseClass;
 #include "shared/crt_memory.hpp"
@@ -75,14 +76,6 @@ struct RecoilControl {
     int RecoverFrames;
     int HoldFrames;
     bool unknown_10;
-};
-
-// The palette file name (Palette=) and its loader (0x00603380).
-struct PaletteName {
-    // The constructor clears Buffer[0] in its body (0x006DA565).
-    PaletteName() {}
-    void *Load();                       // 0x00603380 (name hypothesis)
-    char Buffer[32];
 };
 
 // A screen point (hypothesis; returned through a hidden pointer, so it has

@@ -31,6 +31,7 @@
 #ifndef RA2_SHARED_TECHNO_HPP
 #define RA2_SHARED_TECHNO_HPP
 
+#include "shared/rect.hpp"
 #include "shared/stage.hpp"
 #include "shared/techno_type.hpp"
 #include "shared/house.hpp"
@@ -50,6 +51,7 @@ public:
     UnknownTechnoPair(NoInitClass const &noinit) {}
     ~UnknownTechnoPair();               // 0x00713350
     bool unknown_713420() const;        // 0x00713420
+    void Unknown_00713360(int cost, int points);   // 0x00713360 (gains experience; TechnoClass slot 55)
     void unknown_713520(bool value);    // 0x00713520 (UnitClass constructor: veteran owners)
     bool unknown_7133a0() const;        // 0x007133A0 (veteran; hypothesis)
     bool unknown_713400() const;        // 0x00713400 (a third rank; TechnoClass slot 250 draws frame 18)
@@ -64,6 +66,8 @@ class UnknownQuad {
 public:
     UnknownQuad();                      // 0x0069ADA0
     UnknownQuad(NoInitClass const &noinit) {}
+    float unknown_69ae40(int index) const;   // 0x0069AE40 (the amount of one type; hypothesis)
+    float unknown_69ae50(float amount, int type);   // 0x0069AE50 (adds an amount of one type; hypothesis)
     float unknown_69ae10() const;       // 0x0069AE10 (the sum of the four values; hypothesis: StorageClass::Get_Total_Amount)
     int unknown_00;
     int unknown_04;
@@ -140,6 +144,7 @@ public:
     FacingClass(int rate);              // 0x004B89F0
     FacingClass(NoInitClass const &noinit) : Timer(noinit) {}
     void Set_Desired(UnknownFacingDir const &dir);  // 0x004B8A30 (name hypothesis)
+    UnknownFacingDir unknown_4b8c80() const;    // 0x004B8C80 (the direction being turned toward; hypothesis)
     UnknownFacingDir Current() const;   // 0x004B8BE0 (name hypothesis: the direction now, part way through a turn)
     void Set_Current(UnknownFacingDir const &dir);  // 0x004B8B10 (name hypothesis)
     bool Is_Rotating() const;           // 0x004B8C90 (name hypothesis)
@@ -220,6 +225,7 @@ struct UnknownPassengerView {
 class UnknownTechno208 : public AbstractClass {
 public:
     void unknown_6e2500();              // 0x006E2500 (UnitClass slot 281, when +0x28 is set)
+    void Unknown_006E24C0(AbstractClass *target);   // 0x006E24C0 (TechnoClass::Detach)
     int unknown_24;
     int unknown_28;                     // +0x28 (slot 113 tests it)
 };
@@ -249,6 +255,23 @@ union UnknownCellOccupy {
     } Occupy;
     unsigned char Composite;
 };
+// An entry of a cell's +0x28 list (TechnoClass slot 27; meaning not recovered).
+struct UnknownCellEntryType {
+    char unknown_000[0x201];
+    bool unknown_201;                   // +0x201 (attackable)
+};
+struct UnknownCellEntry28 {
+    char unknown_00[0x24];
+    int unknown_24;                     // +0x24 (an overlay type index when +0x30 is 0x14)
+    HouseClass *unknown_28;             // +0x28 (an owner)
+    char unknown_2c[0x30 - 0x2C];
+    int unknown_30;                     // +0x30 (a kind: 0x14, 6)
+    char unknown_34[0x74 - 0x34];
+    bool unknown_74;                    // +0x74 (active)
+};
+// The entry's first type (0x004C2030: the first of the vector at +0x5C when its count, +0x6C, is positive).
+UnknownCellEntryType *__fastcall Unknown_004C2030(UnknownCellEntry28 *entry);
+
 class UnknownCellClass {
 public:
     UnknownCellClass *Unknown_00476AC0(int facing);  // 0x00476AC0 (the adjacent cell toward a facing)
@@ -276,7 +299,8 @@ public:
 
     char unknown_000[0x24];
     CellStruct unknown_24;              // +0x024 (the cell's coordinates)
-    char unknown_028[0x38 - 0x28];
+    DynamicVectorClass<struct UnknownCellEntry28 *> *unknown_28;   // +0x028 (owned entries; TechnoClass slot 27 scans them)
+    char unknown_02c[0x38 - 0x2C];
     int unknown_38;                     // +0x038 (the iso tile index; InfantryClass slot 93 tests the bridge tiles)
     TagClass *unknown_3c;               // +0x03C (the cell's tag; FootClass slot 93 springs it)
     char unknown_040[0x44 - 0x40];
@@ -289,7 +313,9 @@ public:
     ObjectClass *unknown_e4;            // +0x0E4 (the first object in the cell; ObjectClass +0x30 links the rest)
     ObjectClass *unknown_e8;            // +0x0E8 (the first object on the bridge level)
     int unknown_ec;                     // +0x0EC (a land type)
-    char unknown_0f0[0x11B - 0xF0];
+    char unknown_0f0[0x10A - 0xF0];
+    short unknown_10a;                  // +0x10A (ObjectClass slot 56 copies it into the placed animation's +0xE4)
+    char unknown_10c[0x11B - 0x10C];
     char unknown_11b;                   // +0x11B (the height level)
     bool unknown_11c;                   // +0x11C (a ramp; FootClass slot 102)
     char unknown_11d;
@@ -304,16 +330,8 @@ public:
     unsigned int Flags;                 // +0x140 (0x100: a bridge cell)
 };
 
-// The cell object at a coordinate (UnknownMap8324E0::Cell_At).
-inline UnknownCellClass *Map_Cell(CoordStruct const &coord)
-{
-    return (UnknownCellClass *)&unknown_map_8324e0.Cell_At(coord);
-}
-// The cell object at a cell position (UnknownMap8324E0::Unknown_00548070).
-inline UnknownCellClass *Map_Cell_At(CellStruct const &cell)   // (named apart from map_cell_view.hpp's Map_Cell, which returns CellClass &)
-{
-    return (UnknownCellClass *)unknown_map_8324e0.Unknown_00548070(cell);
-}
+// Map_Cell (the cell object at a coordinate): shared/techno_map.hpp (it
+// needs Map, and Techno.cpp includes gscreen.hpp after this header).
 
 // Sound effects: enabled flag (0x007D88D6), the effect generator
 // (0x00839218) and the play call (0x00713DB0; argument names hypotheses).
@@ -331,6 +349,7 @@ extern CDTimerClass<FrameTimerClass> unknown_timer_ac0178;  // 0x00AC0178
 class UnknownTechno230 : public AbstractClass {
 public:
     void Unknown_004681E0();            // 0x004681E0 (FootClass slot 60)
+    void Unknown_00468120(AbstractClass *target);   // 0x00468120 (TechnoClass::Detach)
     int unknown_24;                     // +0x24
 };
 
@@ -338,6 +357,7 @@ public:
 class UnknownTechno238 : public AbstractClass {
 public:
     void unknown_689b70();              // 0x00689B70
+    void Unknown_0068A560(AbstractClass *target);   // 0x0068A560 (TechnoClass::Detach)
     void unknown_68a4b0();              // 0x0068A4B0
     int unknown_68a680();               // 0x0068A680 (UnitClass slot 218: nonzero refuses to fire)
 };
@@ -357,7 +377,7 @@ public:
     virtual ~TechnoClass();                                     // 0x006C20B0
 
     // Called by AircraftClass's destructor with 0 (0x006D3040; purpose unknown).
-    void unknown_6d3040(int arg1);
+    void unknown_6d3040(TechnoClass *techno);
 
     virtual HRESULT __stdcall Load(IStream *stream);            // slot 5 0x006D6850
     virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // slot 6 0x006D6A80
@@ -384,13 +404,13 @@ public:
     virtual bool unknown_slot49(HouseClass *house) { return unknown_170; }   // slot 49 kept copy 0x0041B420
     virtual bool unknown_slot52();                               // slot 52 0x006C4480
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);             // slot 53 0x006C4610
-    virtual void unknown_slot55(int arg1);                      // slot 55 0x006CED90
+    virtual void unknown_slot55(TechnoClass *techno);                      // slot 55 0x006CED90
     virtual void unknown_slot61();                              // slot 61 0x006CF3B0
     virtual int unknown_slot62(TechnoClass *techno);                       // slot 62 0x006D4880
     virtual void unknown_slot65(int arg1, int arg2);            // slot 65 0x006C3B30
     virtual void unknown_slot66(int arg1, int arg2);            // slot 66 0x006C2C40
     virtual void unknown_slot69();                              // slot 69 0x006C2520
-    virtual void unknown_slot70(int arg1, int arg2);            // slot 70 0x006D5AA0
+    virtual void unknown_slot70(bool arg1, int arg2);            // slot 70 0x006D5AA0
     virtual bool unknown_slot71(int arg1);                      // slot 71 0x006C2550
     virtual void unknown_slot79(int arg1);                      // slot 79 0x006C7440
     virtual bool unknown_slot80();                              // slot 80 0x006C91C0
@@ -400,7 +420,7 @@ public:
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6); // slot 86 0x006CDC40
     virtual int unknown_slot90();                               // slot 90 0x006D3150
     virtual void unknown_slot93(int arg1);                      // slot 93 0x006C2B40
-    virtual int unknown_slot95(int arg1, int arg2, int arg3);   // slot 95 0x006C2590
+    virtual int unknown_slot95(RadioClass *radio, int message, long &param);   // slot 95 0x006C2590
     virtual bool unknown_slot96(HouseClass *house);             // slot 96 0x006C2440
     virtual bool unknown_slot111();                             // slot 111 0x006D6DF0
     virtual bool unknown_slot112();                             // slot 112 0x006D6E00
@@ -616,8 +636,7 @@ public:
     CDTimerClass<FrameTimerClass> unknown_184;  // +0x184
     bool unknown_190;                       // +0x190
     CDTimerClass<FrameTimerClass> unknown_194;  // +0x194
-    int unknown_1a0;                        // +0x1A0
-    int unknown_1a4;                        // +0x1A4
+    Point2D unknown_1a0;                    // +0x1A0 the point the radar tracks (slots 264-266)
     int unknown_1a8;                        // +0x1A8
     int unknown_1ac;                        // +0x1AC (-1)
     AbstractClass *unknown_1b0;             // +0x1B0 (swizzled)
@@ -648,15 +667,15 @@ public:
     AbstractClass *unknown_234;             // +0x234 (swizzled)
     UnknownTechno238 *unknown_238;          // +0x238 (owned; swizzled)
     AbstractClass *unknown_23c;             // +0x23C (swizzled)
-    int unknown_240;                        // +0x240
+    float unknown_240;                      // +0x240 (float: TechnoClass::Compute_CRC hashes it as one)
     CDTimerClass<FrameTimerClass> unknown_244;  // +0x244
     int unknown_250;                        // +0x250
     int unknown_254;                        // +0x254 (-1)
     int unknown_258;                        // +0x258
     ObjectClass *unknown_25c[8];            // +0x25C (swizzled; [3] gets slot 60 in 0x006D7F30)
     AbstractClass *unknown_27c;             // +0x27C (swizzled)
-    int unknown_280;                        // +0x280
-    int unknown_284;                        // +0x284
+    float unknown_280;                      // +0x280 (float: Compute_CRC)
+    float unknown_284;                      // +0x284 (float: Compute_CRC)
     float unknown_288;                      // +0x288 (a spin rate set when the unit dies; FootClass slot 224)
     float unknown_28c;                      // +0x28C (a second rate; FootClass slot 224)
     int unknown_290;                        // +0x290 (-1)
@@ -690,7 +709,7 @@ public:
     bool unknown_375;                       // +0x375
     bool unknown_376;                       // +0x376
     bool unknown_377;                       // +0x377
-    bool unknown_378;                       // +0x378
+    char unknown_378;                       // +0x378 (signed: the height level last revealed from; TechnoClass slot 70)
     bool unknown_379;                       // +0x379 (true)
     bool unknown_37a;                       // +0x37A (true)
     bool unknown_37b;                       // +0x37B
@@ -739,7 +758,9 @@ public:
     void Unknown_004536D0(InfantryClass *infantry);     // 0x004536D0 (an Assaulter enters; InfantryClass 0x005094B0)
     BuildingTypeClass *Type;            // +0x418 (AircraftClass slots 28/101)
     void unknown_44d070(int damaged);   // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
-    char unknown_41c[0x4EC - 0x41C];
+    char unknown_41c[0x434 - 0x41C];
+    int unknown_434;                    // +0x434 (TechnoClass slot 55; the full class names it in shared/building.hpp)
+    char unknown_438[0x4EC - 0x438];
     int unknown_4ec;                    // +0x4EC (a laser fence's state; FootClass slot 93: below 8 it hurts)
     char unknown_4f0[0x554 - 0x4F0];
     DynamicVectorClass<InfantryClass *> unknown_554;    // +0x554 (the occupants; InfantryClass 0x005094B0)
@@ -766,23 +787,19 @@ public:
 void __fastcall Unknown_00713E60(int sound, CoordStruct const &coord, int arg3);
 // The cell 0x006CF130 returns when there is none (0x00AC0148).
 extern CellStruct unknown_cell_ac0148;
+// The object at 0x008322E0 whose 0x004366D0 TechnoClass slot 52 calls for a
+// type with BombSight (+0x540; meaning not recovered).
+class UnknownList8322E0 {
+public:
+    void Unknown_00436680(TechnoClass *techno);     // 0x00436680 (TechnoClass slot 53: joins)
+    void Unknown_004366D0(TechnoClass *techno);     // 0x004366D0
+};
+extern UnknownList8322E0 unknown_list_8322e0;
 
 extern unsigned int unknown_ac01cc;     // 0x00AC01CC (frames between target scans; TechnoClass 0x006D40C0)
 
-// The overlay type flag TechnoClass slot 208 reads (stand-in) and the cell
-// member holding a cell's overlay (+0x44).
-class UnknownOverlayType {
-public:
-    char unknown_000[0x270];
-    int unknown_270;                        // +0x270 (a house index; InfantryClass slot 101: compared with the cell's +0x11E >> 4)
-    char unknown_274[0x278 - 0x274];
-    bool unknown_278;                       // +0x278 (InfantryClass slot 101: a wall)
-    char unknown_279;
-    bool unknown_27a;                       // +0x27A (InfantryClass slot 101)
-    char unknown_27b[0x285 - 0x27B];
-    bool unknown_285;                       // +0x285
-};
-extern DynamicVectorClass<UnknownOverlayType *> unknown_overlay_types_a35de8;   // 0x00A35DE8 (OverlayTypes)
+// The overlay types (UnknownOverlayType, 0x00A35DE8): shared/overlay_view.hpp.
+#include "shared/overlay_view.hpp"
 struct UnknownTechnoCellView {
     char unknown_00[0x44];
     int Overlay;                            // +0x44 (-1 none)

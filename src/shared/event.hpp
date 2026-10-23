@@ -18,6 +18,8 @@ public:
     // An empty event (type 0): the outgoing queue's 128 entries (0x004D46D0)
     // and the planning copies (Planning.cpp) are built this way.
     EventClass() { Type = 0; }
+    // An event with only a house and a type (0x004B5FD0; Planning.cpp).
+    EventClass(int house, int type);
     // A production event (type 0x10 from the strips; payload kind, id, naval).
     EventClass(int house, int type, int rtti, int id, int naval);                         // 0x004B6280
     // The same with a cell (type 0x0B: place).

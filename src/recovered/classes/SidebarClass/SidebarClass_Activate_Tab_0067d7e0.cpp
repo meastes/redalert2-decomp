@@ -2,6 +2,7 @@
 // Makes a tab current: presses its button, shows its strip and refreshes
 // the scroll buttons.
 #include "shared/sidebar.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Turn_On@ToggleClass@@QAEXXZ=006eb160
 // @ref ?Activate@StripClass@SidebarClass@@QAEXXZ=0067f680
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290

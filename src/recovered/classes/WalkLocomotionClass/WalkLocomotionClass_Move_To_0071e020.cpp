@@ -3,9 +3,8 @@
 // coordinate (raised on flagged cells); a null coordinate without a
 // head-to coordinate ends the walk (slot 308).
 #include "shared/walk_locomotion.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_coord_af9060@@3UCoordStruct@@A=00af9060
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCoordStruct@@@Z=00548000
 // @ref ?Unknown_006A29B0@@YIHH@Z=006a29b0
 
 void __stdcall WalkLocomotionClass::Move_To(CoordStruct to)

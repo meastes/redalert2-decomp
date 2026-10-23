@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // TechnoClass *PlanningNodeClass::Branch_Owner(int index) const (0x00611500)
 #include "shared/planning.hpp"
 

@@ -13,14 +13,13 @@
 #include "shared/aircraft_type.hpp"
 #include "shared/house.hpp"
 #include "shared/unknown_geometry.hpp"
+#include "shared/map_view.hpp"
 // @ref ?unknown_slot28@FootClass@@UAEHPAVObjectClass@@H@Z=004cc740
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z=004e5580
 // @ref ?Unknown_00636ED0@RadioClass@@QBE_NPAVTechnoClass@@@Z=00636ed0
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref _unknown_geometry_k=0083c478
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCellStruct@@@Z=00548070
-// @ref _unknown_map_8324e0=008324e0
 // @ref ?Unknown_004717B0@UnknownAircraftCell@@QAEPAUUnknownAircraftBuilding@@XZ=004717b0
 
 // A building as read here (a view of BuildingClass).
@@ -87,7 +86,7 @@ docking:
     if (Type->Carryall && action == 0x11) {
         CellStruct cell = object->unknown_slot104();
         if (cell.X != unknown_geometry_k.X || cell.Y != unknown_geometry_k.Y) {
-            UnknownAircraftBuilding *building = ((UnknownAircraftCell &)unknown_map_8324e0.Cell_At(cell)).Unknown_004717B0();
+            UnknownAircraftBuilding *building = ((UnknownAircraftCell &)((UnknownPlacementCellView &)Map[cell])).Unknown_004717B0();
             if (building != 0 && building->Type->unknown_1357) {
                 action = 0;
             }

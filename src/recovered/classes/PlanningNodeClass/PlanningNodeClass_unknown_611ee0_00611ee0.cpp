@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::unknown_611ee0() (0x00611EE0)
 // Resets the node's branches: deletes them all and takes every member out
 // of its branch and the loop branch.

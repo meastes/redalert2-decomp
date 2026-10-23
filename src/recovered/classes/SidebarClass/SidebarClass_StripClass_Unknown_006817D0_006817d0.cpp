@@ -5,7 +5,7 @@
 #include "shared/sidebar.hpp"
 #include "shared/sidebar_screen.hpp"
 #include "shared/sidebar_building.hpp"
-// @ref ?unknown_mouse_8324e0@@3VMouseClass@@A=008324e0
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Get_Object@UnknownFactory@@QAEPAVObjectClass@@XZ=004b9930
 // @ref ?Unknown_004B97C0@UnknownFactory@@QAEXXZ=004b97c0
 // @ref ?Unknown_006F8A20@@YIXPAVBuildingClass@@@Z=006f8a20
@@ -32,7 +32,7 @@ bool SidebarClass::StripClass::Unknown_006817D0(UnknownFactory *factory)
     }
     if (found) {
         unknown_38 = true;
-        unknown_mouse_8324e0.Flag_To_Redraw(false);
+        Map.Flag_To_Redraw(false);
         unknown_flag_8373c3 = true;
     }
     if (idle) {

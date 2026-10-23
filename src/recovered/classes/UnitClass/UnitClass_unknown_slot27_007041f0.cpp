@@ -10,13 +10,14 @@
 #include "shared/unit.hpp"
 #include "shared/cell.hpp"
 #include "shared/fogged_object.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Unknown_0055A280@MapClass@@QAEHABUCoordStruct@@@Z=0055a280
+// @ref ?Unknown_00568140@MapClass@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?unknown_slot27@FootClass@@UAEHPBUCellStruct@@_NH@Z=004cc650
 // @ref ?unknown_6c16f0@TechnoClass@@QAEHH@Z=006c16f0
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 // @ref ?unknown_OverlayTypeClass_list_00a35de8@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
-// @ref ?Unknown_0055A280@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=0055a280
-// @ref ?Unknown_00568140@UnknownMap8324E0@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?unknown_bridge_height_ad057c@@3HA=00ad057c
 // @ref ?unknown_479cc0@CellClass@@QBE_NXZ=00479cc0
 // @ref ?unknown_47a120@CellClass@@QBE_NPAVTechnoClass@@@Z=0047a120
@@ -37,7 +38,7 @@ int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3)
     if (!House->Unknown_004F52B0()) {
         return 0;
     }
-    CellClass *cell = (CellClass *)unknown_map_8324e0.Unknown_00548070(*where);
+    CellClass *cell = &Map[*where];
     int action = FootClass::unknown_slot27(where, arg2, arg3);
     if (unknown_6c16f0(-1) < 0 && House->Unknown_004F52B0() && action == 5) {
         action = 59;
@@ -52,11 +53,11 @@ int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3)
         }
     }
     CoordStruct coord(where->X * 256 + 128, where->Y * 256 + 128, 0);
-    coord.Z = unknown_map_8324e0.Unknown_0055A280(coord);
-    if (((CellClass *)(int)&unknown_map_8324e0.Cell_At(coord))->unknown_140 & 0x100) {
+    coord.Z = Map.Unknown_0055A280(coord);
+    if (Map[coord].unknown_140 & 0x100) {
         coord.Z += unknown_bridge_height_ad057c;
     }
-    if (!unknown_map_8324e0.Unknown_00568140(coord)) {
+    if (!Map.Unknown_00568140(coord)) {
         if (action == 1) {
             if ((cell->unknown_ec == 5 || overlay != -1
                     && ((UnknownUnitOverlayTypeView *)unknown_OverlayTypeClass_list_00a35de8[overlay])->Tiberium && arg2)
@@ -77,8 +78,8 @@ int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3)
     }
     return action;
 move:
-    if (((CellClass *)unknown_map_8324e0.Unknown_00548070(*where))->unknown_479cc0()) {
-        return ((CellClass *)unknown_map_8324e0.Unknown_00548070(*where))->unknown_47a120(this) ? 0x23 : 0x24;
+    if (Map[*where].unknown_479cc0()) {
+        return Map[*where].unknown_47a120(this) ? 0x23 : 0x24;
     }
     if (unknown_5c8) {
         action = 0;

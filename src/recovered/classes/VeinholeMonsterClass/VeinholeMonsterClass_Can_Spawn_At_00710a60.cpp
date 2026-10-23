@@ -20,14 +20,14 @@ bool __fastcall VeinholeMonsterClass::Can_Spawn_At(CellStruct const &cell)
             return false;
         }
     }
-    int level = ((CellClass *)&unknown_map_8324e0.Cell_At(cell))->unknown_11b;
+    int level = Map[cell].unknown_11b;
     if (level < 1) {
         return false;
     }
     for (int y = -1; y <= 1; y++) {
         for (int x = -1; x <= 1; x++) {
             CellStruct neighbor = CellStruct(cell.X + x, cell.Y + y);
-            CellClass *near_cell = (CellClass *)&unknown_map_8324e0.Cell_At(neighbor);
+            CellClass *near_cell = &Map[neighbor];
             if (near_cell->unknown_11c || near_cell->unknown_ec != 0 || near_cell->unknown_11b != level) {
                 return false;
             }

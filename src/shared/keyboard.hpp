@@ -88,4 +88,19 @@ short __fastcall Unknown_005233F0(int key);                 // 0x005233F0
 // main window handle 0x00B263D8).
 void Unknown_005B5EE0();               // 0x005B5EE0
 
+// The modifier keys the action code tests (two bindings each; runtime-set
+// .bss words; declared as 32-bit ints: the callers push them as dwords,
+// while WWKeyboardClass keeps 16-bit KeyNumType keys). Names from behaviour: in TechnoClass slot 27 (0x006CCCE0) the
+// 0x00A40BAC/0x00A40BB0 pair is the only way to an attack action (5) on a
+// plain cell, and the 0x00A40BB4/0x00A40BB8 pair returns a move (1);
+// InfantryClass slot 28 (0x00505390) refuses to enter buildings while the
+// first pair is down. The third pair's role is not settled (with force fire
+// it yields actions 0x1A/0x33 in slot 27).
+extern int KeyForceFire1;        // 0x00A40BAC
+extern int KeyForceFire2;        // 0x00A40BB0
+extern int KeyForceMove1;        // 0x00A40BB4
+extern int KeyForceMove2;        // 0x00A40BB8
+extern int unknown_key_a40ba4;   // 0x00A40BA4
+extern int unknown_key_a40ba8;   // 0x00A40BA8
+
 #endif

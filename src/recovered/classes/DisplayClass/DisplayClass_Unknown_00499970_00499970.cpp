@@ -2,6 +2,7 @@
 // Sets (or clears) flag 4 of every cell of the list at +0x1188 placed at
 // the given cell, for the cells on the map.
 #include "shared/display.hpp"
+#include "shared/map_cell.hpp"
 // @ref ?unknown_cell_852610@@3UCellStruct@@A=00852610
 // @ref ?Unknown_0054AAB0@MapClass@@QAE_NABUCellStruct@@@Z=0054aab0
 // @ref ??AMapClass@@QAEAAVCellClass@@ABUCellStruct@@@Z=00548070

@@ -6,8 +6,8 @@
 #include "shared/foot.hpp"
 #include "shared/house.hpp"
 #include "shared/techno_type.hpp"
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?unknown_47c2e0@UnknownCellClass@@QAE_NH@Z=0047c2e0
 // @ref ?Unknown_0047C370@UnknownCellClass@@QAEXH@Z=0047c370
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
@@ -25,7 +25,7 @@ void FootClass::unknown_slot286(CellStruct cell)
         for (int x = -range; x < range; x++) {
             CellStruct spot = CellStruct(cell.X + x, cell.Y + y);
             if (x * x + y * y < range_squared) {
-                UnknownCellClass *object = (UnknownCellClass *)unknown_map_8324e0.Unknown_00548070(spot);
+                UnknownCellClass *object = (UnknownCellClass *)&Map[spot];
                 if (object->unknown_47c2e0(house)) {
                     object->Unknown_0047C370(house);
                     for (ObjectClass *occupier = object->unknown_e4; occupier != 0; occupier = occupier->unknown_30) {

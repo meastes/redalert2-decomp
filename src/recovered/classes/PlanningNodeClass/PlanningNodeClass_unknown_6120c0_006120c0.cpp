@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // void PlanningNodeClass::unknown_6120c0() (0x006120C0)
 #include "shared/planning.hpp"
 

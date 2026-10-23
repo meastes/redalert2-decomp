@@ -1,6 +1,7 @@
 // int __stdcall TunnelLocomotionClass::Z_Adjust() (0x006F0FF0, ILocomotion 14)
 #include "shared/tunnel_locomotion.hpp"
-#include "shared/gscreen.hpp"
+#include "shared/tactical.hpp"
+#include "shared/map_view.hpp"
 // @ref ?unknown_tactical_83996c@@3PAVTactical@@A=0083996c
 // @ref ?Unknown_006A29D0@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z=006a29d0
 // @ref ?unknown_7f8660@@3HA=007f8660
@@ -15,7 +16,7 @@ int __stdcall TunnelLocomotionClass::Z_Adjust()
     CoordStruct coord = LinkedTo->Coord;
     Point2D from;
     unknown_tactical_83996c->Unknown_006A29D0(coord, from);
-    coord.Z = unknown_map_8324e0.Unknown_0055A280(coord);
+    coord.Z = Map.Unknown_0055A280(coord);
     Point2D to;
     unknown_tactical_83996c->Unknown_006A29D0(coord, to);
     int height = from.Y - to.Y;

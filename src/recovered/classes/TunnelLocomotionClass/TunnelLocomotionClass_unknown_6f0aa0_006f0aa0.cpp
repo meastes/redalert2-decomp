@@ -1,17 +1,16 @@
 #include "shared/tunnel_locomotion.hpp"
 #include "shared/anim.hpp"
+#include "shared/map_view.hpp"
 // @ref ?Unknown_00713E60@@YIXHABUCoordStruct@@H@Z=00713e60
 // @ref ?unknown_rules_839848@@3PAUUnknownRules839848@@A=00839848
 // @ref ??0AnimClass@@QAE@PAVAnimTypeClass@@ABUCoordStruct@@HHHH@Z=00420110
-// @ref ?Unknown_0055A280@UnknownMap8324E0@@QAEHABUCoordStruct@@@Z=0055a280
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
 // @ref __ftol=0077f110
 // @ref __real@8@40058000000000000000=007adca0
 
 void TunnelLocomotionClass::unknown_6f0aa0()
 {
     CoordStruct coord = LinkedTo->Coord;
-    int ground = unknown_map_8324e0.Unknown_0055A280(coord);
+    int ground = Map.Unknown_0055A280(coord);
     if (coord.Z < ground) {
         int height = LinkedTo->unknown_slot108();
         int rate = (int)(LinkedTo->unknown_slot303() * unknown_rules_839848->unknown_20);

@@ -9,6 +9,9 @@
 // (initializer 0x00498A00). Member names are unknown_ unless evidenced.
 #ifndef RA2_SHARED_DISPLAY_HPP
 #define RA2_SHARED_DISPLAY_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/map.hpp"
 #include "shared/string_table.hpp"
@@ -113,6 +116,10 @@ public:
     // The selectable object after (0x0049A5D0) or before (0x0049A670) one,
     // over layers 2, 3 and 4; the first one found when there is none.
     ObjectClass *Next_Object(ObjectClass *object);
+    CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);   // 0x0049A700 (a cell on map edge `edge` near two cells; AircraftClass slot 134 passes 4, 1, 0)
+    ObjectClass *Unknown_0049EC40();                    // 0x0049EC40
+    void Unknown_0049EC60(ObjectClass *object);         // 0x0049EC60
+    void Unknown_004994D0(CellStruct *from, CellStruct *to);   // 0x004994D0 (the command code's group selection)
     ObjectClass *Prev_Object(ObjectClass *object);                     // 0x0049E5E0 runs 0x004798F0 on every cell
     void Unknown_0049C980(int control);
     void Unknown_0049CAC0(int control);                 // 0x0049CAC0 the mode switch for +0x11B0

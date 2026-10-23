@@ -1,5 +1,5 @@
-// int FootClass::unknown_slot95(int from, int message, int param) (0x004C7B30)
-// The radio message handler (Westwood's Receive_Message; param points at the
+// int FootClass::unknown_slot95(RadioClass *from, int message, long &param) (0x004C7B30)
+// The radio message handler (Westwood's Receive_Message; param is the
 // message's long argument):
 //   17: in mission 7 (now or queued) the techno reply, answered 1;
 //   18: a contact standing in this unit's cell answers 20; otherwise a
@@ -15,18 +15,17 @@
 // everything else goes to TechnoClass.
 #include "shared/foot.hpp"
 #include "shared/infantry.hpp"
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
+#include "shared/techno_map.hpp"
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
 // @ref ?In_Radio_Contact@RadioClass@@QBE_NXZ=00636f10
 // @ref ?Contact@RadioClass@@QBEPAVTechnoClass@@H@Z=00636e10
-// @ref ?unknown_slot95@TechnoClass@@UAEHHHH@Z=006c2590
+// @ref ?unknown_slot95@TechnoClass@@UAEHPAVRadioClass@@HAAJ@Z=006c2590
 
-int FootClass::unknown_slot95(int from, int message, int param)
+int FootClass::unknown_slot95(RadioClass *from, int message, long &param)
 {
-    long *value = (long *)param;
     switch (message) {
     case 35:
-        return ((UnknownCellClass *)(int)&unknown_map_8324e0.Cell_At(Center_Coord()))->Unknown_004717B0() == (BuildingClass *)from ? 1 : 10;
+        return Map_Cell(Center_Coord())->Unknown_004717B0() == (BuildingClass *)from ? 1 : 10;
     case 28:
         if (unknown_494 != 0) {
             return 10;
@@ -50,14 +49,14 @@ int FootClass::unknown_slot95(int from, int message, int param)
         }
         break;
     case 19:
-        *value = (long)unknown_494;
+        param = (long)unknown_494;
         if (unknown_494 != 0 && Locomotor.Checked()->Is_Moving()) {
             return 10;
         }
         return 1;
     case 18:
-        if (*value != 0) {
-            CellStruct cell = Coord_Cell(((AbstractClass *)*value)->Center_Coord());
+        if (param != 0) {
+            CellStruct cell = Coord_Cell(((AbstractClass *)param)->Center_Coord());
             if (unknown_slot104() == cell) {
                 return 20;
             }
@@ -68,7 +67,7 @@ int FootClass::unknown_slot95(int from, int message, int param)
         if (MissionQueue == 7 && unknown_slot122()) {
             unknown_slot117();
         }
-        unknown_slot260((AbstractClass *)*value, 1);
+        unknown_slot260((AbstractClass *)param, 1);
         Timer = 0;
         return 1;
     case 17:

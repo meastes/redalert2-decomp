@@ -2,6 +2,7 @@
 // unknown_dummy_cell_a6f9f8 and registers its atexit destructor
 // (0x00547950, the following _$E draft, emitted by this definition).
 #include "shared/map.hpp"
+#include "shared/map_cell.hpp"
 // @ref ??0CellClass@@QAE@XZ=00470f10
 // @ref ??1CellClass@@UAE@XZ=00470e80
 // @ref _atexit=0078298a

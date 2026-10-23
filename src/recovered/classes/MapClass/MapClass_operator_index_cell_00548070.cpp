@@ -2,6 +2,7 @@
 // The cell at cell; the dummy cell (with the requested coordinates) outside
 // the 512 x 512 index range or for an empty slot.
 #include "shared/map.hpp"
+#include "shared/map_cell.hpp"
 // @ref ?unknown_dummy_cell_a6f9f8@@3VCellClass@@A=00a6f9f8
 
 CellClass &MapClass::operator[](CellStruct const &cell)

@@ -94,7 +94,7 @@ public:
     virtual HouseClass *unknown_slot51(bool arg1);                         // slot 51 0x00709BF0
     virtual bool unknown_slot52();                                     // slot 52 0x007078F0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);                   // slot 53 0x006FC940
-    virtual void unknown_slot55(int arg1);                            // slot 55 0x00707ED0
+    virtual void unknown_slot55(TechnoClass *techno);                            // slot 55 0x00707ED0
     virtual void unknown_slot58(CoordStruct const &coord);                             // slot 58 0x00707980
     virtual void unknown_slot59(CoordStruct const &coord);                             // slot 59 0x007079E0
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);  // slot 63 0x006FF350
@@ -104,7 +104,7 @@ public:
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x006FCA30
     virtual void unknown_slot87(CoordStruct const &source, bool forced, bool nokidding);        // slot 87 0x007072D0
     virtual void unknown_slot93(int arg1);                            // slot 93 0x006FE610
-    virtual int unknown_slot95(int arg1, int arg2, int arg3);         // slot 95 0x006FC1F0
+    virtual int unknown_slot95(RadioClass *radio, int message, long &param);         // slot 95 0x006FC1F0
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5);   // slot 101 0x00703040
     virtual bool unknown_slot122();                                   // slot 122 0x00707A40
     virtual int unknown_slot126();                                    // slot 126 0x00707F50
@@ -151,7 +151,16 @@ public:
     virtual int unknown_slot310(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);    // slot 310 0x006FF690
     virtual int unknown_slot311(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);    // slot 311 0x007005B0
     virtual int unknown_slot312(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);  // slot 312 0x006FF3E0
-
+    void unknown_709c30(ObjectTypeClass *type);                       // 0x00709C30 (sets the disguise; hypothesis)
+    bool unknown_7049c0(int arg1);                                    // 0x007049C0
+    void unknown_704aa0();                                            // 0x00704AA0
+    bool unknown_709790(CellStruct const *from, CellStruct const *to);   // 0x00709790 (hypothesis: whether a trip should use the path estimator)
+    bool unknown_707170(TechnoClass *target);                         // 0x00707170 (hypothesis: may crush the target)
+    void unknown_6fd3a0();                                            // 0x006FD3A0 (hypothesis: the death explosion)
+    void unknown_6fbf40();                                            // 0x006FBF40 (hypothesis: an idle shuffle of an unmoving unit)
+    void unknown_6fb890();                                            // 0x006FB890 (hypothesis: turret and body turning toward the target)
+    void unknown_6fbc90();                                            // 0x006FBC90 (hypothesis: acts on the answer of slot 218 for the target)
+    bool unknown_7013a0();                                            // 0x007013A0 (hypothesis: one step of harvesting)
     bool unknown_6fd930();                                            // 0x006FD930 (slot 132: may start deploying)
     bool unknown_6fdfc0();                                            // 0x006FDFC0 (slot 132: deploy check)
 

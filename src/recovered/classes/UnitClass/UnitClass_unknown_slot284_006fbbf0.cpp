@@ -5,6 +5,7 @@
 #include "shared/unit.hpp"
 #include "shared/building_type.hpp"
 #include "shared/cell.hpp"
+#include "shared/map_view.hpp"
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?unknown_47cdd0@CellClass@@QBE_NXZ=0047cdd0
 
@@ -18,7 +19,7 @@ bool UnitClass::unknown_slot284()
         case 1:
         {
             CoordStruct coord = Coord;
-            return ((CellClass *)(int)&unknown_map_8324e0.Cell_At(coord))->unknown_47cdd0() ? true : false;
+            return Map[coord].unknown_47cdd0() ? true : false;
         }
         case 6:
         case 15:

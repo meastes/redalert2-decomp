@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // HouseClass *PlanningNodeClass::House() const (0x00611170)
 #include "shared/planning.hpp"
 

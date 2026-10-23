@@ -9,12 +9,13 @@
 //   +0x000  ObjectClass (0x98)
 //   +0x098  StageClass: int Stage, CDTimerClass<FrameTimerClass> StageTimer
 //           (+0x9C), int Rate (+0xA8)
-//   +0x0AC  int unknown_ac        frame step (1, -1 for Reverse types)
+//           int Step (+0xAC: frame step, 1; -1 for Reverse types)
 //   +0x0B0  AnimTypeClass *Class  (swizzled; slot 33 returns it)
 //   +0x0B4  ObjectClass *unknown_b4   the object the animation is attached
 //           to (swizzled; Detach clears it)
 //   +0x0B8  int unknown_b8 (-1), +0x0BC int unknown_bc, +0x0C0 int unknown_c0 (-1)
-//   +0x0C4  unknown_c4 (Load reads a pointer through it)
+//   +0x0C4  PaletteName Palette (32 bytes; Load resolves it through
+//           PaletteName::Load 0x00603380)
 //   +0x0E4  int unknown_e4 (1000), +0x0E8 int ZAdjust, +0x0EC int YSortAdjust
 //   +0x0F0  CoordStruct unknown_f0
 //   +0x108  UnknownBounce unknown_108 (0x30 bytes; init 0x00436DC0)
@@ -31,11 +32,22 @@
 #include "shared/bounce.hpp"
 #include "shared/anim_type.hpp"
 #include "shared/cd_timer.hpp"
+#include "shared/palette_name.hpp"
+
+// StageClass's frame countdown. Its NoInitClass constructor is called out of
+// line (0x00423F60, an empty COMDAT shared with TeamClass's
+// UnknownTimer423F60 in shared/techno.hpp); hypothesis for the original
+// class shape.
+class StageTimerClass : public CDTimerClass<FrameTimerClass> {
+public:
+    StageTimerClass(long set) : CDTimerClass<FrameTimerClass>(set) {}
+    StageTimerClass(NoInitClass const &noinit);         // 0x00423F60
+};
 
 // Westwood's animation stage counter (base class of AnimClass at +0x98).
 class StageClass {
 public:
-    StageClass() : Stage(0), StageTimer(0), Rate(0) {}
+    StageClass() : Stage(0), StageTimer(0), Rate(0), Step(1) {}
     StageClass(NoInitClass const &noinit) : StageTimer(noinit) {}
 
     void Set_Rate(int rate)
@@ -45,8 +57,9 @@ public:
     }
 
     int Stage;                                  // +0x00
-    CDTimerClass<FrameTimerClass> StageTimer;   // +0x04
+    StageTimerClass StageTimer;                 // +0x04
     int Rate;                                   // +0x10
+    int Step;                                   // +0x14 frame step (1; -1 for Reverse types)
 };
 
 // UnknownBounce (the 0x30-byte bounce state at +0x108; 0x00436DC0 starts
@@ -61,6 +74,20 @@ struct UnknownAB6EF8Entry {
     int unknown_30c;                        // +0x30C
 };
 extern DynamicVectorClass<UnknownAB6EF8Entry *> unknown_list_ab6ef8;   // 0x00AB6EF8
+
+// What PaletteName::Load returns, as AnimClass::Load uses it (hypothesis: a
+// palette collection; virtual slot 6 looks up an entry of the 0x00AB6EF8
+// kind).
+class UnknownPaletteSource {
+public:
+    virtual void unknown_slot0();
+    virtual void unknown_slot1();
+    virtual void unknown_slot2();
+    virtual void unknown_slot3();
+    virtual void unknown_slot4();
+    virtual void unknown_slot5();
+    virtual UnknownAB6EF8Entry *unknown_slot6(int arg1);
+};
 
 extern "C" GUID const CLSID_AnimClass;      // 0x007A1BE0
 
@@ -94,24 +121,29 @@ public:
     virtual bool unknown_slot52();                                       // 0x00422ED0
     virtual void unknown_slot60();                                      // 0x00423070
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);    // 0x00420E20
+    virtual CellStruct const *unknown_slot64(int arg1);                 // 0x00421520 (no cell: a local static)
+    virtual void unknown_slot67(int arg1, int arg2);                    // 0x00420E50
+    virtual bool unknown_slot71(int arg1);                              // 0x00421500
     virtual int unknown_slot110() const;                                // 0x004230E0
-    virtual void unknown_slot116();                                     // 0x00421580 (new)
+    virtual int unknown_slot116();                                      // 0x00421580 (new: bounce step)
     virtual int unknown_slot117() const;                                // 0x00422EB0 (new: Class->End)
 
-    void unknown_func_422540(int arg1);                                 // 0x00422540
+    void Attach_To(ObjectClass *object);                                // 0x00422540 (name hypothesis)
     void unknown_func_4226d0();                                         // 0x004226D0 (start)
+    CoordStruct unknown_func_4237b0();                                  // 0x004237B0 (a place to come down)
+    bool unknown_func_423b90(CellStruct const &cell);                   // 0x00423B90 (can it land in cell?)
+    void unknown_func_4228f0();                                         // 0x004228F0 (scorch / crater)
+    void unknown_func_422f50();                                         // 0x00422F50 (vein damage)
     void unknown_func_422680(AbstractClass *value);                     // 0x00422680 (sets unknown_15c)
     void unknown_func_422c10();                                         // 0x00422C10 (unknown_17e = true)
     void unknown_func_422c20();                                         // 0x00422C20 (unknown_17e = false)
 
-    int unknown_ac;                         // +0x0AC
     AnimTypeClass *Class;                   // +0x0B0
     ObjectClass *unknown_b4;                // +0x0B4
     int unknown_b8;                         // +0x0B8
     int unknown_bc;                         // +0x0BC
     int unknown_c0;                         // +0x0C0
-    bool unknown_c4;                        // +0x0C4
-    char unknown_c5[0xE4 - 0xC5];
+    PaletteName Palette;                    // +0x0C4 (Load resolves it through 0x00603380)
     int unknown_e4;                         // +0x0E4
     int ZAdjust;                            // +0x0E8
     int YSortAdjust;                        // +0x0EC
@@ -147,7 +179,106 @@ public:
     UnknownAudioController unknown_194;     // +0x194
 };
 
+// The cell at 0x00548000 as AnimClass uses it: its first object (+0xE4)
+// and the flags it clears (+0x140; hypothesis: CellClass's flag word).
+struct UnknownAnimCell {
+    char unknown_000[0x24];
+    CellStruct unknown_24;                  // +0x24 the cell's own position
+    char unknown_028[0x44 - 0x28];
+    int unknown_44;                         // +0x44 (0x7E: veins)
+    char unknown_048[0xE4 - 0x48];
+    ObjectClass *unknown_e4;                // +0xE4 first object in the cell (linked through +0x30)
+    char unknown_0e8[0xEC - 0xE8];
+    int unknown_ec;                         // +0xEC land type (3, 4, 10 refuse; hypothesis)
+    char unknown_0f0[0x10A - 0xF0];
+    short unknown_10a;                      // +0x10A (a tiberium anim takes it as unknown_e4)
+    char unknown_10c[0x11B - 0x10C];
+    signed char unknown_11b;                // +0x11B height level
+    bool unknown_11c;                       // +0x11C
+    char unknown_11d;
+    unsigned char unknown_11e;              // +0x11E (overlay data: vein / tiberium amount?)
+    char unknown_11f[0x124 - 0x11F];
+    unsigned char unknown_124;              // +0x124 (bits 0xE0: occupied?)
+    char unknown_125[0x128 - 0x125];
+    unsigned char unknown_128;              // +0x128 (bits 0xE0)
+    char unknown_129[0x140 - 0x129];
+
+    unsigned long Flags;                    // +0x140
+
+    int Unknown_0047A220();                 // 0x0047A220 the cell's tiberium index (-1: none; hypothesis)
+    void Unknown_00472540(int value);       // 0x00472540
+    void Unknown_00475DB0(int value);       // 0x00475DB0 (AnimClass scorch/crater: 6)
+    UnknownAnimCell *Unknown_00476AC0(int facing);   // 0x00476AC0 the adjacent cell (hypothesis)
+};
+
+// TechnoClass and TechnoTypeClass as the vein damage (0x00422F50) uses them
+// (views; shared/techno.hpp is not included by this unit).
+class UnknownAnimTechno : public ObjectClass {
+public:
+    bool Unknown_006D7910(int value);       // 0x006D7910
+};
+struct UnknownAnimTechnoType {
+    char unknown_000[0xA9D];
+    bool ImmuneToVeins;                     // +0xA9D
+};
+
+// A tiberium type as the chain reaction (0x004226D0) uses it (view of the
+// list at 0x00AC0B30; shared/house.hpp's TiberiumClass list).
+struct UnknownAnimTiberium {
+    char unknown_000[0xC0];
+    int unknown_c0;                                 // +0xC0 index in the 0x00AB6EF8 list
+    DynamicVectorClass<AnimTypeClass *> unknown_c4; // +0xC4 explosion animations
+};
+extern DynamicVectorClass<UnknownAnimTiberium *> unknown_tiberiums_ac0b30;   // 0x00AC0B30
+
+// Damage around a coordinate (0x0047E2C0, __fastcall; hypothesis).
+void __fastcall Unknown_0047E2C0(CoordStruct const &coord, int damage, int arg3, WarheadTypeClass *warhead, int arg5);
+
+// The overlay types (AnimClass 0x00423B90): shared/overlay_view.hpp.
+#include "shared/overlay_view.hpp"
+
+// Called from the bullets' AI (0x00422BA0; arg1 is not read): damages the
+// center of cell and, in game mode 0, has 0x004955D0
+// schedule unknown_481fb0 (hypotheses).
+void __fastcall Unknown_00422BA0(int arg1, CellStruct const &cell);
+// Gives every animated-tiberium animation the palette entry of its cell's
+// tiberium (0x00423C70; name hypothesis).
+void Unknown_00423C70();
+void __fastcall Unknown_004955D0(void *object, int value, void (*callback)());   // 0x004955D0
+extern char unknown_object_837e10[];                // 0x00837E10 (0x004955D0's object; type unknown)
+void unknown_481fb0();                              // 0x00481FB0 (shared/ms_engine.hpp)
+extern int unknown_game_mode_a3d298;                // 0x00A3D298
+
+// The cell offsets of the eight facings (0x00851A70; shared/aircraft.hpp
+// declares the same table as AdjacentCell).
+extern CellStruct const unknown_adjacent_851a70[8];
+
+// The distance of a cell offset (AnimClass 0x004237B0; hypothesis for the
+// helper's form).
+inline int Cell_Distance(int dx, int dy)
+{
+    double y = dy;
+    double x = dx;
+    return (int)unknown_sqrt_4ba410(x * x + y * y);
+}
+
+// Scorch and crater marks at a coordinate (0x00688460, 0x00688750,
+// __fastcall; argument names hypotheses).
+void __fastcall Unknown_00688460(CoordStruct const &coord, int width, int height, bool force);
+void __fastcall Unknown_00688750(CoordStruct const &coord, int width, int height, bool force);
+
+// Damage falloff for a distance (0x006A2970, __fastcall; hypothesis).
+int __fastcall Unknown_006A2970(int distance);
+
+// Plays a sound at a coordinate through an audio controller (0x00713E60;
+// hypothesis: the controller tracks the playing sound).
+void __fastcall Unknown_00713E60(int sound, CoordStruct const &coord, UnknownAudioController *controller);
+
 extern DynamicVectorClass<AnimClass *> Anims;     // 0x00A40960
+// A second animation list (0x00A35E60): the destructor removes an
+// animation whose ID is -2 from it instead of Anims (hypothesis).
+extern DynamicVectorClass<AnimClass *> unknown_anims_a35e60;
+extern bool unknown_flag_a40958;                  // 0x00A40958
 
 // The index of the animation type with this ID; -1 for none or "<none>"
 // (0x00420CD0; name hypothesis).

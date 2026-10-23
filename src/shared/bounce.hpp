@@ -10,6 +10,7 @@
 #include "shared/matrix3d.hpp"
 
 class NoInitClass;
+#include "shared/coord.hpp"
 
 // Four floats (hypothesis: a quaternion, built as 0, 0, 0, 1).
 struct UnknownQuaternion {
@@ -35,7 +36,11 @@ struct UnknownBounce {
     double unknown_08;
     double unknown_10;
     Vector3 Position;                       // +0x18 (Coord 0x00436F80 converts it)
-    int unknown_24[3];
+    int unknown_24[2];
+    float unknown_2c;                       // +0x2C (a meteor adds unknown_08 every step)
+
+    int Unknown_004370E0();                 // 0x004370E0 one step: 1 bounced, 2 came to rest (AnimClass slot 116)
+    CoordStruct Unknown_00436F80() const;   // 0x00436F80 the current position
 };
 
 class BounceClass {

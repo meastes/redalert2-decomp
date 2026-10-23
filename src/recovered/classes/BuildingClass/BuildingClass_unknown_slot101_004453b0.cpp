@@ -6,9 +6,9 @@
 // owner (BuildingTypeClass slot 42). arg1 is the cell (its coordinates at
 // +0x24); the other arguments are unused.
 #include "shared/building.hpp"
+#include "shared/gscreen.hpp"
+#include "shared/building_map.hpp"
 // @ref ?Unknown_004718B0@UnknownPlacementCellView@@QAE_NHPBVTechnoTypeClass@@PAVHouseClass@@@Z=004718b0
-// @ref ?Cell_At@UnknownMap8324E0@@QAEAAVUnknownPlacementCellView@@ABUCellStruct@@@Z=00548070
-// @ref _unknown_map_8324e0=008324e0
 
 // The cell argument's coordinates (a view of CellClass).
 struct UnknownBuildingCellArg {
@@ -20,7 +20,7 @@ int BuildingClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int a
 {
     CellStruct cell = ((UnknownBuildingCellArg *)arg1)->MapCoords;
     if (Type->UndeploysInto != 0 && unknown_74) {
-        return unknown_map_8324e0.Cell_At(cell).Unknown_004718B0(Type->SpeedType, Type, House) ? 0 : 7;
+        return ((UnknownPlacementCellView &)Map[cell]).Unknown_004718B0(Type->SpeedType, Type, House) ? 0 : 7;
     }
     return Type->unknown_slot42(cell, House) ? 0 : 7;
 }

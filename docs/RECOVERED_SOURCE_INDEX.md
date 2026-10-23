@@ -6,35 +6,36 @@
 
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
-| (discovery: address-named) | 1868 | 55,411 | 0 | 0x004010A0–0x00797198 |
-| [unowned](../src/recovered/unowned/) | 510 | 40,528 | 510 | 0x004011C0–0x0077CB70 |
+| (discovery: address-named) | 1866 | 55,364 | 0 | 0x004010A0–0x00797198 |
+| [unowned](../src/recovered/unowned/) | 542 | 44,917 | 542 | 0x004011C0–0x0077CB70 |
 | [classes/FootClass](../src/recovered/classes/FootClass/) | 99 | 21,723 | 95 | 0x0041B470–0x004CDE10 |
+| [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 124 | 12,956 | 121 | 0x0041B410–0x006D9750 |
 | [classes/CCINIClass](../src/recovered/classes/CCINIClass/) | 80 | 12,184 | 80 | 0x004696B0–0x0046CA80 |
 | [classes/BuildingClass](../src/recovered/classes/BuildingClass/) | 60 | 11,553 | 60 | 0x00438C20–0x004D3450 |
 | [classes/HouseClass](../src/recovered/classes/HouseClass/) | 87 | 11,399 | 87 | 0x004D3590–0x004F6BA0 |
 | [classes/INIClass](../src/recovered/classes/INIClass/) | 60 | 9,712 | 60 | 0x0050B8D0–0x005113B0 |
+| [classes/UnitClass](../src/recovered/classes/UnitClass/) | 57 | 9,697 | 57 | 0x004D3510–0x0070A330 |
 | [classes/SidebarClass](../src/recovered/classes/SidebarClass/) | 74 | 9,643 | 72 | 0x0067B4B0–0x006824A0 |
 | [classes/ObjectTypeClass](../src/recovered/classes/ObjectTypeClass/) | 29 | 9,301 | 28 | 0x0041C2E0–0x005D7FF0 |
 | [classes/InfantryClass](../src/recovered/classes/InfantryClass/) | 61 | 8,412 | 61 | 0x004D3390–0x00509810 |
 | [classes/AircraftClass](../src/recovered/classes/AircraftClass/) | 61 | 7,488 | 61 | 0x00413A40–0x004D34D0 |
 | [classes/AITriggerTypeClass](../src/recovered/classes/AITriggerTypeClass/) | 31 | 7,391 | 31 | 0x0041C5C0–0x004D2DD0 |
-| [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 114 | 7,355 | 111 | 0x0041B410–0x006D9750 |
 | [classes/Wstring](../src/recovered/classes/Wstring/) | 51 | 7,270 | 51 | 0x0076D910–0x0076F960 |
 | [classes/WWMouseClass](../src/recovered/classes/WWMouseClass/) | 38 | 7,141 | 38 | 0x007717A0–0x00773710 |
-| [classes/UnitClass](../src/recovered/classes/UnitClass/) | 44 | 6,533 | 44 | 0x004D3510–0x0070A330 |
 | [MPMath](../src/recovered/MPMath/) | 43 | 6,037 | 43 | 0x005A7530–0x005AA130 |
 | [classes/RadarClass](../src/recovered/classes/RadarClass/) | 44 | 6,027 | 43 | 0x0062ECF0–0x00634AD0 |
 | [classes/InfantryTypeClass](../src/recovered/classes/InfantryTypeClass/) | 27 | 5,453 | 27 | 0x004D3E10–0x0050AF90 |
+| [classes/AnimClass](../src/recovered/classes/AnimClass/) | 39 | 5,387 | 39 | 0x004208E0–0x004D44D0 |
 | [classes/TechnoTypeClass](../src/recovered/classes/TechnoTypeClass/) | 29 | 5,260 | 29 | 0x004D4310–0x006DF7A0 |
 | [classes/BuildingTypeClass](../src/recovered/classes/BuildingTypeClass/) | 41 | 5,147 | 41 | 0x00458160–0x004D3C50 |
+| [classes/PlanningNodeClass](../src/recovered/classes/PlanningNodeClass/) | 53 | 5,093 | 53 | 0x00610440–0x0061A060 |
+| [classes/ObjectClass](../src/recovered/classes/ObjectClass/) | 106 | 5,012 | 82 | 0x0041B2D0–0x005D5540 |
 | [classes/MSChoice](../src/recovered/classes/MSChoice/) | 72 | 4,912 | 72 | 0x005B16E0–0x005B2B70 |
 | [classes/TeamTypeClass](../src/recovered/classes/TeamTypeClass/) | 25 | 4,619 | 25 | 0x004D3990–0x006C0280 |
 | [classes/HouseTypeClass](../src/recovered/classes/HouseTypeClass/) | 23 | 4,609 | 23 | 0x004D3890–0x004FB6D0 |
 | [persistence](../src/recovered/persistence/) | 34 | 4,318 | 34 | 0x006580C0–0x00659140 |
 | [classes/IPXManagerClass](../src/recovered/classes/IPXManagerClass/) | 54 | 4,305 | 54 | 0x00525030–0x00527850 |
 | [classes/CDControlClass](../src/recovered/classes/CDControlClass/) | 24 | 4,213 | 24 | 0x0046EA40–0x0046FC80 |
-| [classes/ObjectClass](../src/recovered/classes/ObjectClass/) | 101 | 4,200 | 77 | 0x0041B2D0–0x005D5540 |
-| [classes/PlanningNodeClass](../src/recovered/classes/PlanningNodeClass/) | 49 | 3,759 | 49 | 0x00610440–0x00615B60 |
 | [classes/AnimTypeClass](../src/recovered/classes/AnimTypeClass/) | 24 | 3,667 | 24 | 0x00424E30–0x004D3DD0 |
 | [classes/ListClass](../src/recovered/classes/ListClass/) | 29 | 3,612 | 28 | 0x00539BF0–0x0053AA20 |
 | [classes/VoxelAnimTypeClass](../src/recovered/classes/VoxelAnimTypeClass/) | 18 | 3,560 | 18 | 0x004D3F10–0x0070EF40 |
@@ -70,6 +71,7 @@
 | [containers](../src/recovered/containers/) | 17 | 2,067 | 17 | 0x0042B620–0x00682580 |
 | [classes/TagClass](../src/recovered/classes/TagClass/) | 27 | 2,064 | 27 | 0x006B37F0–0x006B42E0 |
 | [classes/WorldDominationTour__Campaign](../src/recovered/classes/WorldDominationTour__Campaign/) | 11 | 2,011 | 11 | 0x00725DE0–0x007269B0 |
+| [classes/ParticleClass](../src/recovered/classes/ParticleClass/) | 19 | 1,961 | 19 | 0x004D3210–0x0060A7E0 |
 | [classes/TriggerClass](../src/recovered/classes/TriggerClass/) | 26 | 1,816 | 26 | 0x004D2E90–0x006EDBA0 |
 | [library/LZO](../src/recovered/library/LZO/) | 3 | 1,797 | 3 | 0x0053E420–0x0053E970 |
 | [classes/AircraftTypeClass](../src/recovered/classes/AircraftTypeClass/) | 24 | 1,745 | 24 | 0x0041BC90–0x004D3CD0 |
@@ -89,7 +91,6 @@
 | [classes/TActionClass](../src/recovered/classes/TActionClass/) | 14 | 1,286 | 14 | 0x006AD2F0–0x006B30C0 |
 | [classes/TEventClass](../src/recovered/classes/TEventClass/) | 15 | 1,255 | 15 | 0x006E5D60–0x006E6D90 |
 | [classes/RadSiteClass](../src/recovered/classes/RadSiteClass/) | 20 | 1,252 | 20 | 0x00637220–0x00637F90 |
-| [classes/ParticleClass](../src/recovered/classes/ParticleClass/) | 16 | 1,248 | 16 | 0x004D3210–0x0060A7E0 |
 | [classes/ConnectionClass](../src/recovered/classes/ConnectionClass/) | 12 | 1,239 | 12 | 0x00480E20–0x00481610 |
 | [classes/AbstractTypeClass](../src/recovered/classes/AbstractTypeClass/) | 11 | 1,237 | 11 | 0x00410580–0x004D4450 |
 | [classes/UnitTypeClass](../src/recovered/classes/UnitTypeClass/) | 20 | 1,237 | 20 | 0x004D3D10–0x0070B600 |
@@ -100,7 +101,6 @@
 | [classes/MixFileClass_CCFileClass](../src/recovered/classes/MixFileClass_CCFileClass/) | 9 | 1,190 | 9 | 0x005952D0–0x00595C60 |
 | [classes/VoxelAnimClass](../src/recovered/classes/VoxelAnimClass/) | 15 | 1,189 | 15 | 0x0040EC40–0x0070DF90 |
 | [classes/EditClass](../src/recovered/classes/EditClass/) | 10 | 1,188 | 8 | 0x004A5550–0x004B2F20 |
-| [classes/AnimClass](../src/recovered/classes/AnimClass/) | 21 | 1,171 | 17 | 0x00420CD0–0x004D44D0 |
 | [classes/TeleportLocomotionClass](../src/recovered/classes/TeleportLocomotionClass/) | 24 | 1,163 | 24 | 0x006DFCA0–0x006E1C70 |
 | [classes/DriveLocomotionClass](../src/recovered/classes/DriveLocomotionClass/) | 31 | 1,145 | 31 | 0x0049F6E0–0x004A4D90 |
 | [classes/ShipLocomotionClass](../src/recovered/classes/ShipLocomotionClass/) | 31 | 1,145 | 31 | 0x006756A0–0x0067AC30 |
@@ -163,6 +163,7 @@
 | [classes/TextButtonClass](../src/recovered/classes/TextButtonClass/) | 8 | 737 | 8 | 0x006E7240–0x006E7530 |
 | [classes/DynamicVectorClass_SmudgeTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_SmudgeTypeClass_ptr/) | 10 | 732 | 8 | 0x004D53D0–0x00654480 |
 | [classes/VQMovieHandle](../src/recovered/classes/VQMovieHandle/) | 13 | 725 | 13 | 0x005A17B0–0x005A1F00 |
+| [classes/PlanningTokenClass](../src/recovered/classes/PlanningTokenClass/) | 13 | 715 | 13 | 0x006106C0–0x006144F0 |
 | [classes/MSBinkAnim](../src/recovered/classes/MSBinkAnim/) | 8 | 705 | 8 | 0x005AD8E0–0x005AFDB0 |
 | [classes/MultiplayerSiege](../src/recovered/classes/MultiplayerSiege/) | 9 | 702 | 5 | 0x005AB5A0–0x005ABBA0 |
 | [address_offsets](../src/recovered/address_offsets/) | 26 | 701 | 26 | 0x0042AE90–0x0076D5E0 |
@@ -688,7 +689,6 @@
 | [classes/WinModemClass](../src/recovered/classes/WinModemClass/) | 7 | 319 | 1 | 0x00734120–0x00735610 |
 | [classes/DynamicVectorClass_CoopCampaignClass_ptr](../src/recovered/classes/DynamicVectorClass_CoopCampaignClass_ptr/) | 4 | 318 | 3 | 0x005A6470–0x005A6D30 |
 | [classes/TypeList_ParticleSystemTypeClass_ptr](../src/recovered/classes/TypeList_ParticleSystemTypeClass_ptr/) | 4 | 318 | 4 | 0x006DF7C0–0x006DF9E0 |
-| [classes/PlanningTokenClass](../src/recovered/classes/PlanningTokenClass/) | 4 | 316 | 4 | 0x006106C0–0x006144F0 |
 | [classes/NullModemConnClass](../src/recovered/classes/NullModemConnClass/) | 5 | 315 | 5 | 0x005CDB40–0x005CDCD0 |
 | [classes/DynamicVectorClass_DirtyAreaStruct](../src/recovered/classes/DynamicVectorClass_DirtyAreaStruct/) | 5 | 307 | 2 | 0x006A22F0–0x006AD010 |
 | [classes/WorldDominationTour__History](../src/recovered/classes/WorldDominationTour__History/) | 6 | 305 | 6 | 0x00728E50–0x00728F60 |
@@ -926,6 +926,7 @@
 | [classes/bad_cast](../src/recovered/classes/bad_cast/) | 2 | 48 | 0 | 0x00783DFB–0x00783E34 |
 | [classes/MSFrameAnim](../src/recovered/classes/MSFrameAnim/) | 2 | 47 | 0 | 0x007291F0–0x0072AF00 |
 | [classes/WDTTerritory](../src/recovered/classes/WDTTerritory/) | 2 | 47 | 0 | 0x0072BEA0–0x0072C9D0 |
+| [classes/CoordStruct](../src/recovered/classes/CoordStruct/) | 1 | 46 | 1 | 0x0061A8B0–0x0061A8B0 |
 | [classes/OwnerDraw__DialogControl](../src/recovered/classes/OwnerDraw__DialogControl/) | 3 | 46 | 0 | 0x00601040–0x00601450 |
 | [classes/WorldDominationTour__GameOption](../src/recovered/classes/WorldDominationTour__GameOption/) | 3 | 46 | 2 | 0x00727DF0–0x00728680 |
 | [classes/ReferenceCounted](../src/recovered/classes/ReferenceCounted/) | 3 | 44 | 0 | 0x00639710–0x00639750 |
@@ -967,6 +968,7 @@
 | [classes/BitFontClass](../src/recovered/classes/BitFontClass/) | 2 | 29 | 2 | 0x00431430–0x00431450 |
 | [classes/SetInfantryTabCommandClass](../src/recovered/classes/SetInfantryTabCommandClass/) | 1 | 29 | 1 | 0x0051B1B0–0x0051B1B0 |
 | [classes/SetUnitTabCommandClass](../src/recovered/classes/SetUnitTabCommandClass/) | 1 | 29 | 1 | 0x0051B240–0x0051B240 |
+| [classes/PlanningEventTargets](../src/recovered/classes/PlanningEventTargets/) | 1 | 28 | 1 | 0x0061A2D0–0x0061A2D0 |
 | [classes/DynamicVectorClass_Wstring](../src/recovered/classes/DynamicVectorClass_Wstring/) | 1 | 27 | 1 | 0x00673890–0x00673890 |
 | [classes/DynamicVectorClass_rc_ptr_WDTTerritory](../src/recovered/classes/DynamicVectorClass_rc_ptr_WDTTerritory/) | 1 | 27 | 1 | 0x0072CA50–0x0072CA50 |
 | [classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict](../src/recovered/classes/DynamicVectorClass_rc_ptr_WorldDominationTour__Conflict/) | 1 | 27 | 1 | 0x00726A60–0x00726A60 |
@@ -1009,7 +1011,7 @@
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 | [classes/Vector3](../src/recovered/classes/Vector3/) | 1 | 3 | 1 | 0x00717CD0–0x00717CD0 |
 
-1002 directories, 11984 regions. Generated by `tools/original_target/source_index.py`.
+1004 directories, 12078 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 

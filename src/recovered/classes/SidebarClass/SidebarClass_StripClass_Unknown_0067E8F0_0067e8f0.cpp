@@ -2,7 +2,7 @@
 // Adds the strip's visible icon buttons to the screen's list.
 #include "shared/sidebar.hpp"
 #include "shared/sidebar_screen.hpp"
-// @ref ?unknown_mouse_8324e0@@3VMouseClass@@A=008324e0
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?SelectButton@SidebarClass@@2PAVSelectClass@StripClass@1@A=00ab9740
 // @ref ?Zap@LinkClass@@UAEXXZ=00538ff0
 // @ref ?Add_A_Button@GScreenClass@@UAEXAAVGadgetClass@@@Z=004e0ac0
@@ -15,10 +15,10 @@
 void SidebarClass::StripClass::Unknown_0067E8F0()
 {
 
-    int max = unknown_mouse_8324e0.Unknown_006820F0();
+    int max = Map.Unknown_006820F0();
     for (int index = 0; index < max; index++) {
         SelectButton[unknown_34 * 60 + index].Zap();
-        unknown_mouse_8324e0.Add_A_Button(SelectButton[unknown_34 * 60 + index]);
+        Map.Add_A_Button(SelectButton[unknown_34 * 60 + index]);
     }
     unknown_flag_8373c3 = true;
 }

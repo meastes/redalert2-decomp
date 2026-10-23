@@ -5,10 +5,10 @@
 // as target, and the aircraft radios it (message 2; 9 to the contact when
 // that answers 1). Returns whether techno was placed.
 #include "shared/aircraft.hpp"
+#include "shared/map_view.hpp"
+// @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
 // @ref ?unknown_facings_7ce4a8@@3QBHB=007ce4a8
-// @ref ?unknown_map_8324e0@@3VUnknownMap8324E0@@A=008324e0
-// @ref ?Unknown_00548070@UnknownMap8324E0@@QAEHABUCellStruct@@@Z=00548070
 
 int AircraftClass::unknown_slot62(TechnoClass *techno)
 {
@@ -16,7 +16,7 @@ int AircraftClass::unknown_slot62(TechnoClass *techno)
     int index;
     for (index = 0; index < 8; index++) {
         cell = Adjacent_Cell(unknown_slot104(), unknown_facings_7ce4a8[index]);
-        if (techno->unknown_slot101(unknown_map_8324e0.Unknown_00548070(cell), -1, -1, 0, 1) == 0) {
+        if (techno->unknown_slot101((int)&Map[cell], -1, -1, 0, 1) == 0) {
             break;
         }
     }
@@ -24,7 +24,7 @@ int AircraftClass::unknown_slot62(TechnoClass *techno)
     CoordStruct coord = Coord;
     if (techno->unknown_slot53(&coord, Dir_To_256(dir))) {
         techno->unknown_slot116(2, false);
-        techno->unknown_slot260((AbstractClass *)unknown_map_8324e0.Unknown_00548070(cell), 1);
+        techno->unknown_slot260((AbstractClass *)&Map[cell], 1);
         if (unknown_slot150(2, techno) == 1) {
             unknown_slot149(9);
         }

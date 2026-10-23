@@ -8,6 +8,9 @@
 // (owners and meanings are hypotheses noted per declaration).
 #ifndef RA2_SHARED_TAB_HPP
 #define RA2_SHARED_TAB_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/sidebar.hpp"
 

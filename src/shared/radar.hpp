@@ -9,6 +9,9 @@
 // 43..49).
 #ifndef RA2_SHARED_RADAR_HPP
 #define RA2_SHARED_RADAR_HPP
+#ifdef RA2_SHARED_MAP_VIEW_HPP
+#error "shared/map_view.hpp declares light screen layers: include the full layer headers before it"
+#endif
 
 #include "shared/display.hpp"
 #include "shared/gadget.hpp"
@@ -88,11 +91,7 @@ extern int unknown_int_ab646c;      // 0x00AB646C button 0xF2 Y
 extern int unknown_int_ab6338;      // 0x00AB6338 button 0xF3 X
 extern int unknown_int_ab633c;      // 0x00AB633C button 0xF3 Y
 
-// Member-wise coordinate inequality (radar slot 51; coord.hpp has none).
-inline bool operator!=(CoordStruct const &a, CoordStruct const &b)
-{
-    return a.X != b.X || a.Y != b.Y || a.Z != b.Z;
-}
+// CoordStruct !=: shared/coord.hpp.
 
 // The session (0x00A3D29C) whose slots 1 and 2 the radar's diplomacy button
 // asks before choosing its mode (meaning not recovered).
@@ -169,6 +168,7 @@ extern int unknown_heights_7cfcc8[22];
 // passes "EVA_IncomingTransmission").
 int __fastcall Unknown_00716640(char const *name);
 
+class BuildingTypeClass;
 class RadarClass : public DisplayClass {
 public:
     RadarClass();                                       // 0x0062EDE0
@@ -213,7 +213,9 @@ public:
     Rect Unknown_00631470(CellStruct const &cell);
     CellStruct Unknown_00631500(Point2D const &point);  // 0x00631500 the cell under a radar pixel
     void Unknown_00631570(CellStruct const &cell);      // 0x00631570 adds a cell to redraw (+0x1220) once
+    void Unknown_00631910(TechnoClass *techno, Point2D point);   // 0x00631910 starts tracking an object (Techno/Building slot 264)
     void Unknown_00631AF0(TechnoClass *techno, Point2D point);   // 0x00631AF0 stops tracking an object
+    DynamicVectorClass<Point2D> *Unknown_006328D0(BuildingTypeClass *type);    // 0x006328D0 (the type's foundation offsets; BuildingClass slots 264-266)
     void Unknown_00632620(Point2D const &point);        // 0x00632620
     // The radar pixel of a lepton position (256 per cell), optionally kept
     // inside the radar rectangle (0x00631BA0).
@@ -231,6 +233,7 @@ public:
     // (also returned through found) (0x00632AA0).
     CellStruct Unknown_00632AA0(Point2D const &pixel, TechnoClass **found);
     void Unknown_00631C80();
+    bool Unknown_006331A0();                            // 0x006331A0 (TechnoClass slot 55: the radar is up)
     void Unknown_006331E0(bool flag);                   // 0x006331E0 asks for a radar redraw (+0x14D6 complete)
     void Unknown_00632F30(bool on, bool sound);         // 0x00632F30 activates (3) or deactivates (2) the radar
     void Unknown_00634670(int arg1, int index, HouseClass *house);  // 0x00634670

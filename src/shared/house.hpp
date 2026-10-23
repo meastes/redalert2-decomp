@@ -87,6 +87,7 @@ public:
     UnknownHouseTracker();                  // 0x0070C440
     UnknownHouseTracker(NoInitClass const &noinit) {}
     void unknown_func_70c4d0(int count);    // 0x0070C4D0 (sized by a type count)
+    void Unknown_0070C490(int index);       // 0x0070C490 (counts one of a type; TechnoClass slot 55)
     ~UnknownHouseTracker();                 // 0x0070C480
     char unknown_000[0x808];
 };
@@ -108,8 +109,7 @@ public:
 };
 // A base plan (RTTI BaseClass, vtable 0x0079C590; 0x78 bytes; Base.cpp).
 // Layout from its constructor 0x0042BF70; the destructor is inline.
-inline bool operator==(CellStruct const &a, CellStruct const &b) { return a.X == b.X && a.Y == b.Y; }
-inline bool operator!=(CellStruct const &a, CellStruct const &b) { return !(a == b); }
+// CellStruct ==/!=: shared/coord.hpp.
 struct BaseNodeClass {                      // (layout hypothesis)
     int Type;
     CellStruct Cell;
@@ -270,6 +270,10 @@ public:
     float Cost_Multiplier(TechnoTypeClass const *type);    // 0x004F5960
     bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
     bool Unknown_004F52F0();                               // 0x004F52F0
+    void Unknown_004E5280(int amount);                      // 0x004E5280 (spends credits; TechnoClass slot 95 repair)
+    void unknown_4e76a0(CellStruct const &cell, int arg2);          // 0x004E76A0 (UnitClass slot 52: a unit leaving a cell; hypothesis)
+    void Unknown_004ED610(TechnoClass *techno, bool arg2);   // 0x004ED610 (TechnoClass slot 53: the object enters the map)
+    void Unknown_004ED440(TechnoClass *techno, bool arg2);   // 0x004ED440 (TechnoClass slot 52: the object leaves the map)
     double Unknown_004F5A20(TechnoTypeClass *type);       // 0x004F5A20 (a speed factor for a type; FootClass slot 303)
     CellStruct Unknown_004EB270(FootClass *foot);          // 0x004EB270 (a cell for a unit to guard; FootClass slot 144)
     bool Unknown_0051FC80();                               // 0x0051FC80 (FootClass slot 53: the locomotor powers off when it holds; hypothesis: ion storm)
@@ -482,9 +486,9 @@ public:
     bool unknown_5304;                                    // +0x05304
     ObjectClass *unknown_5308;                            // +0x05308 (0x004E77A0)
     CellStruct unknown_530c;                              // +0x0530C (a marked cell; cleared by 0x004E7580)
-    char unknown_5310[0x5360 - 0x5310];                   // +0x05310
+    int unknown_5310[20];                                 // +0x05310 (per house index: units/infantry/aircraft killed of that house; TechnoClass slot 55)
     int unknown_5360;                                     // +0x05360
-    char unknown_5364[0x53B4 - 0x5364];                   // +0x05364
+    int unknown_5364[20];                                 // +0x05364 (per house index: buildings killed; TechnoClass slot 55)
     int unknown_53b4;                                     // +0x053B4
     int unknown_53b8;                                     // +0x053B8 (-1)
     CoordStruct BaseCenter;                               // +0x053BC

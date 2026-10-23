@@ -2,6 +2,7 @@
 // Clears two members of every cell, deletes all cells, runs 0x00529710 and
 // makes sure the cell vector holds 512 x 512 empty slots.
 #include "shared/map.hpp"
+#include "shared/map_cell.hpp"
 // @ref ?Unknown_00529710@@YIXH_N@Z=00529710
 
 void MapClass::unknown_slot23()

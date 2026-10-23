@@ -1,3 +1,4 @@
+#define RA2_COORD_EQUAL_MEMBER
 // PlanningBranchClass::PlanningBranchClass() : (0x00610880)
 #include "shared/planning.hpp"
 
