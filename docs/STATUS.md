@@ -10,12 +10,12 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 12,427 |
-| Matched C/C++ body bytes | 816,336 (21.65% of .text) |
-| Frozen padding bytes | 101,472 |
-| Original .text scaffold bytes | 2,851,997 |
+| Accepted regions | 12,575 |
+| Matched C/C++ body bytes | 844,713 (22.41% of .text) |
+| Frozen padding bytes | 102,549 |
+| Original .text scaffold bytes | 2,822,543 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 469 |
+| Compiler populations | 495 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -120,6 +120,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `f55afac9` | 2026-10-23 22:48 -0500 | 12,312 | 798,763 | +8,616 | 15,571 |
 | `ccf4843b` | 2026-10-23 23:07 -0500 | 12,324 | 801,628 | +2,865 | 9,063 |
 | `46c8cdb4` | 2026-10-24 02:13 -0500 | 12,421 | 814,363 | +12,735 | 4,112 |
+| `c1dd64d1` | 2026-10-24 06:41 -0500 | 12,427 | 816,336 | +1,973 | 442 |
 
 <!-- /generated:status -->
 
@@ -127,15 +128,15 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (A15, `build/recovery-a15-fresh/`) compiles all accepted
-  sources and reproduces every supplied byte; raw linker output differs and
-  original PE metadata is retained explicitly.
+  fresh complete build (`build/owner-landing1-fresh/`) compiles all 12,575
+  accepted sources and reproduces every supplied byte; raw linker output
+  differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain
   scaffold with zero library exceptions; 16 instruction/data-conflict bytes and
   9 body-without-instruction bytes are unresolved in the A15 ledger.
 - **Inventory is not a denominator:** baseline Ghidra found 8,077 function
   hypotheses, the seeded pass 16,331; region counts are not verified functions.
-- **Readability debt:** most early accepted sources are register-transliterated
-  leaf functions with per-address owner classes; 823 have descriptive names
-  (see [RECOVERED_SOURCE_INDEX.md](RECOVERED_SOURCE_INDEX.md)). Replace them
-  with typed source during class sweeps when the replacement stays exact.
+- **Readability debt:** early accepted sources include register-transliterated
+  leaf functions and per-address owner classes. Replace them with typed source
+  during class sweeps when the replacement stays exact; the current directory
+  and naming counts are in [RECOVERED_SOURCE_INDEX.md](RECOVERED_SOURCE_INDEX.md).

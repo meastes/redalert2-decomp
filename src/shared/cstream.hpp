@@ -33,8 +33,11 @@ struct __declspec(novtable) ILinkStream : public IUnknown {
 // _com_ptr_t<IStream>: a checked operator-> (E_POINTER through
 // _com_issue_error when empty), Release() that empties it, and a destructor
 // that releases what is held.
+extern "C" GUID const unknown_uuid_IStream_7d5988;
+
 class UnknownStreamPtr {
 public:
+    UnknownStreamPtr() : Pointer(0) {}
     ~UnknownStreamPtr()
     {
         if (Pointer != 0) {
@@ -58,11 +61,42 @@ public:
         Pointer = 0;
     }
 
+    void Release_Held()
+    {
+        if (Pointer) Pointer->Release();
+    }
+    void Attach(IStream *pointer)
+    {
+        if (Pointer) Pointer->Release();
+        Pointer = pointer;
+    }
+    HRESULT Query(IUnknown *other)
+    {
+        IStream *pointer;
+        HRESULT result = other->QueryInterface(unknown_uuid_IStream_7d5988, (void **)&pointer);
+        if (FAILED(result)) {
+            Release_Held();
+            Pointer = 0;
+        } else {
+            Attach(pointer);
+        }
+        return result;
+    }
+    UnknownStreamPtr &operator=(IUnknown *other)
+    {
+        HRESULT result = Query(other);
+        if (FAILED(result) && result != (HRESULT)0x80004002L) {
+            _com_issue_error(result);
+        }
+        return *this;
+    }
+
     IStream *Pointer;
 };
 
 class CStreamClass : public IStream, public ILinkStream {
 public:
+    CStreamClass();
     // IUnknown (0x00494970 QueryInterface, 0x00494910 AddRef, 0x00494930 Release)
     virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
     virtual unsigned long __stdcall AddRef();
@@ -88,14 +122,9 @@ public:
     virtual HRESULT __stdcall Unlink_Stream(IUnknown **stream);
 
     // Writes buffered bytes through to the inner stream (0x00495000).
-    void unknown_flush_495000(void *buffer, int size);
+    HRESULT unknown_flush_495000(void *buffer, int size);
     // Writes out pending buffered bytes (expanded inline).
-    void unknown_flush_pending()
-    {
-        if (unknown_11 && unknown_14 > 0 && Stream) {
-            unknown_flush_495000(unknown_18, unknown_14);
-        }
-    }
+    HRESULT unknown_flush_pending();
 
     UnknownStreamPtr Stream;    // +0x08 the forwarded inner stream
     long RefCount;              // +0x0C
@@ -105,6 +134,8 @@ public:
     void *unknown_18;           // +0x18
     void *unknown_1c;           // +0x1C
     void *unknown_20;           // +0x20
+    unsigned long unknown_24;   // +0x24 compressed block size
+    unsigned long unknown_28;   // +0x28 uncompressed block size
 };
 
 #endif

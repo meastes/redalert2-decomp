@@ -37,6 +37,19 @@ slot-70 rename batch (see the newest commit). A Codex session takes over as
 owner/integrator; the prompt is in "Codex owner prompt" below. Numbers:
 [STATUS.md](STATUS.md).
 
+**Active owner (Codex).** The 37-plan backlog is accepted: 148 new regions,
+28,377 C/C++ body bytes. Existing source paths and semantic names were
+preserved. `build/check/owner-landing1/results.txt`: 357/357, no misses,
+full build exact. Canonical `build/owner-landing1-fresh/build-receipt.json`:
+12,575 sources, whole-file exact SHA256. Next: `/GR` tooling, then the
+isolated Cell/BaseNodeClass rename batch; acceptance stays frozen during
+signature batches.
+The user authorized direct Codex worker messaging; shared status/delivery
+files remain the evidence record. Missing Windows frozen inventory/gap inputs
+were copied and hash-verified; the Mac owner supplies held packets' full-build
+gate. Current newer cumulative packets include codex2 R214 and codex4 R187;
+read each worker's latest status before preparing a later integration.
+
 **Roles.** The owner integrates: canonical manifest, shared headers, build
 logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
 copies from their own folders. Four Codex workers run on the user's Windows PC
@@ -89,17 +102,10 @@ every few hours. On the Mac, `cp`/`mv`/`rm` are interactive aliases that hang
 background commands: use `/bin/cp -f` etc.
 
 **Landing queue, in order.**
-1. *Codex backlog (ready).* 37 plans, 148 new regions / 28.4 KB, prepared by
-   the integration worker in `build/class-work/Integ/` (report: `Integ/REPORT.md`): headers `Integ/hdr2/shared`, plans
-   `Integ/planlist1.txt` then `Integ/plans/codex1-g1-r38-wait-timer-i.json`.
-   They passed one combined check with a full exact build on the commit before
-   slot-70. Run `python3 build/class-work/Integ/prepare.py --renames` (applies
-   the slot-70 renames to the plan copies and re-merges headers onto the new
-   tree), re-check with `--build`, accept, build, commit. Decisions taken:
-   UnknownTimed's 16-byte timer is `UnknownDurationTimer423F60` deriving from
-   the 12-byte `UnknownTimer423F60`; codex4's casts over header padding are
-   accepted as debt (codex4 was asked to replace them with real fields).
-   Deliveries after 2026-10-24 03:00 are not in this set.
+1. *Codex backlog (complete).* The 37 plans in `build/class-work/Owner/landing1/`
+   passed strict acceptance and the fresh canonical build. Do not accept the
+   old Integ set again. UnknownTimed uses `UnknownDurationTimer423F60` deriving
+   from the 12-byte `UnknownTimer423F60`; Infantry padding-view debt remains.
 2. *`/GR` tooling (ready).* `build/class-work/GR1/gr.patch` (tools only,
    reviewed and approved; README in `build/class-work/GR1/`). Apply with
    `git apply`, full build, commit. It adds the explicit option set

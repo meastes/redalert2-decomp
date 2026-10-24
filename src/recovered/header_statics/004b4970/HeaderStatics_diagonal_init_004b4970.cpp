@@ -9,11 +9,8 @@
 #endif
 #include "shared/vector_class.hpp"
 
-// Only the members this unit defines; the layout is not recovered here.
-class EMPulseClass {
-public:
-    static DynamicVectorClass<EMPulseClass *> Array;   // 0x00855A28
-};
+// Complete evidenced class layout for this sweep.
+#include "shared/empulse_class.hpp"
 
 DynamicVectorClass<EMPulseClass *> EMPulseClass::Array;
 // @ref ??3@YAXPAX@Z=00781d3b

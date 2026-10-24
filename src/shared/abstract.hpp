@@ -27,6 +27,7 @@
 // CoordStruct and the per-unit header statics (Abstract.cpp's zero
 // coordinate is unknown_geometry_l, 0x00839CA8).
 #include "shared/unknown_geometry.hpp"
+#include "shared/cd_timer.hpp"
 
 class NoInitClass;
 class HouseClass;
@@ -73,6 +74,9 @@ struct CellStruct;
 template <class T> class TTimerClass;
 class SystemTimerClass;
 class CellClass;
+// Only the41-byte stride and final value byte are observed by the checkpoint.
+struct UnknownScenarioVariable_004B5AB0 { char unknown_00[40]; bool Value; };
+typedef char ScenarioVariable_stride_check[(sizeof(UnknownScenarioVariable_004B5AB0)==41)?1:-1];
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
@@ -88,11 +92,21 @@ public:
     int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
     char unknown_004[0x60C - 0x4];
     int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
-    char unknown_610[0x838 - 0x610];
+    char unknown_610[0x7C8 - 0x610];
+    CDTimerClass<FrameTimerClass> MissionTimer; // +7c8,original countdown
+    char unknown_7d4[0x838 - 0x7D4];
     int Theater;                                // +0x838 (theater index; hypothesis)
-    char unknown_83c[0x2238 - 0x83C];           // +0x83C starts with the scenario name (ApplicationClass slot 6)
+    char unknown_83c[0x1208 - 0x83C]; // scenario name remains at+83c
+    int unknown_1208;
+    char unknown_120c[4];
+    UnknownScenarioVariable_004B5AB0 Variables[50]; // +1210,value bytes+1238 atstride41
+    char unknown_1a12[0x2231 - 0x1A12];
+    bool unknown_2231;
+    char unknown_2232[6];
     bool unknown_2238;                          // +0x2238 (AITriggerType 0x0041C990: global AI triggers off)
-    bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region 5 pixels down)
+    bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region5 pixels down)
+    char unknown_223a[0x2304 - 0x223A];
+    unsigned short unknown_2304;
 };
 extern UnknownIDSource *unknown_id_source_a3d290;    // 0x00A3D290
 

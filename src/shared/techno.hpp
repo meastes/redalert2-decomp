@@ -86,9 +86,38 @@ public:
     long DelayTime;
 };
 
+// INTEG RESOLUTION CANDIDATE: codex1 r38's 16-byte duration timer (UnknownTimed +0x08),
+// the 12-byte UnknownTimer423F60 plus the initial duration.
+class UnknownDurationTimer423F60 : public UnknownTimer423F60 {
+public:
+    UnknownDurationTimer423F60() : UnknownTimer423F60(0L), TotalTime(0) {}
+    UnknownDurationTimer423F60(long set) : UnknownTimer423F60(set), TotalTime(set) {}
+    UnknownDurationTimer423F60(NoInitClass const &noinit) : UnknownTimer423F60(noinit) {}
+    long Value() const
+    {
+        long remain = DelayTime;
+        if (Started != -1) {
+            long elapsed = Timer - Started;
+            if (elapsed < remain) return remain - elapsed;
+            return 0;
+        }
+        return remain;
+    }
+    double Percentage() const
+    {
+        if (!TotalTime) return 1.0;
+        return (double)(TotalTime - Value()) / TotalTime;
+    }
+    void Reverse() { DelayTime = TotalTime - Value(); }
+    long TotalTime;
+};
+
 // 0x20 bytes around a timer at +0x08 (constructor 0x00496A70 is out of line).
 class UnknownTimed {
 public:
+    bool Is_Complete_00496AD0() const;
+    void Reverse_00496C10();
+    double Progress_00496C70() const;
     UnknownTimed();                     // 0x00496A70
     UnknownTimed(NoInitClass const &noinit) : Timer(noinit) {}
     bool unknown_496a90() const;        // 0x00496A90 (+0x18 and +0x19 set)
@@ -97,12 +126,10 @@ public:
     bool unknown_496b50() const;        // 0x00496B50 (neither +0x18 nor +0x19 set)
     void unknown_496bc0(double time);   // 0x00496BC0 (starts a timed change; UnitClass slot 145 passes DeployTime)
     void unknown_496b70(double time);   // 0x00496B70 (the reverse timed change; AircraftClass slot 95 passes DeployTime)
-    int unknown_00;
-    int unknown_04;
-    UnknownTimer423F60 Timer;           // +0x08
-    int unknown_14;
-    bool unknown_18;
-    bool unknown_19;
+    double FrameDuration;                 // +00 duration scaled to frames
+    UnknownDurationTimer423F60 Timer;           // +0x08,16bytes including TotalTime at+14
+    bool IsActive;
+    bool IsReverse;
     int unknown_1c;
 };
 

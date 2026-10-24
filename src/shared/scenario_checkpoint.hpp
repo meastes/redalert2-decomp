@@ -1,0 +1,16 @@
+#ifndef RA2_SCENARIO_CHECKPOINT_HPP
+#define RA2_SCENARIO_CHECKPOINT_HPP
+// Nonpolymorphic scenario-state checkpoint;original class name unresolved.
+class ScenarioCheckpoint_004B5A70 {
+public:
+ ScenarioCheckpoint_004B5A70();
+ ~ScenarioCheckpoint_004B5A70();
+ void Capture_004B5AB0();
+ bool Variables[50];
+ int Credits; // +34
+ int TimerRemaining; // +38
+ int Difficulty; // +3c
+ unsigned short unknown_40;
+};
+typedef char ScenarioCheckpoint_size_check[(sizeof(ScenarioCheckpoint_004B5A70)==0x44)?1:-1];
+#endif

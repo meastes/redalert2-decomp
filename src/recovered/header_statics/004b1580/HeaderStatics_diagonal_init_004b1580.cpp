@@ -7,7 +7,7 @@
 #endif
 #include "shared/vector_class.hpp"
 
-class EBolt;
+#include "shared/ebolt.hpp"
 
 // The unit's list of EBolt objects (0x00853050; name is a hypothesis).
 DynamicVectorClass<EBolt *> unknown_EBolt_list_00853050;
@@ -26,7 +26,6 @@ DynamicVectorClass<EBolt *> unknown_EBolt_list_00853050;
 // @ref ?ID@?$VectorClass@PAVEBolt@@@@UAEHPBQAVEBolt@@@Z=004b27b0
 // @ref ?Resize@?$DynamicVectorClass@PAVEBolt@@@@UAE_NHPBQAVEBolt@@@Z=004b27d0
 // @ref ?Resize@?$VectorClass@PAVEBolt@@@@UAE_NHPBQAVEBolt@@@Z=004b2690
-// @ref ?unknown_EBolt_list_00853050@@3V?$DynamicVectorClass@PAVEBolt@@@@A=00853050
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
 // @ref ?unknown_math_4ba5b0@@YANN@Z=004ba5b0
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410

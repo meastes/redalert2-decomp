@@ -31,6 +31,7 @@ extern "C" GUID const CLSID_InfantryClass;      // 0x007A1BF0
 // Shared IPersist conversion used by the Infantry.cpp locomotor checks.
 class UnknownPersistPtr {
 public:
+    UnknownPersistPtr(UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600> const &other); // 0x00509870
     UnknownPersistPtr(ILocomotion *other) : Pointer(0)
     {
         HRESULT result = Query(other);
@@ -77,6 +78,14 @@ public:
 };
 
 class CCINIClass;
+
+// Frame-rate adjustment receiver observed at 0x00A40B18; full layout unknown.
+class UnknownFrameRateControl {
+public:
+    int Adjust_005d9760(int rate) const;
+    int unknown_00;
+};
+extern UnknownFrameRateControl unknown_frame_rate_a40b18;
 
 class InfantryClass : public FootClass {
 public:
@@ -161,7 +170,7 @@ public:
 
     // New virtuals (slots 310-311).
     virtual bool unknown_slot310();                                   // slot 310 0x00509470
-    virtual int unknown_slot311(int arg1, int arg2, int arg3);        // slot 311 0x00504740 (ret 0xC)
+    virtual bool unknown_slot311(int sequence, bool force, bool random_start);        // slot 311 0x00504740 (ret 0xC)
 
     // Sequence classification helpers; ownership inferred from Infantry.cpp and the receiver at 0x509760.
     bool Is_Prone_Sequence_005096e0(int sequence) const;
@@ -170,6 +179,9 @@ public:
 
     static void __fastcall Write_INI(CCINIClass &ini); // 0x00506D70
 
+    void Update_Fire_00507530();
+
+    void Update_Movement_00507b90();                  // 0x00507B90
     int unknown_507f70();                       // 0x00507F70 (-1 when it does not apply)
     bool unknown_5090a0() const;                // 0x005090A0 (the type's Deployer flag)
     bool unknown_5090b0() const;                // 0x005090B0 (the type's UndeployDelay is set)
