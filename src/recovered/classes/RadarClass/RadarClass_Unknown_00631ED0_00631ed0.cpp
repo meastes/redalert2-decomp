@@ -13,7 +13,7 @@
 // @ref ?Unknown_00630A00@RadarClass@@QAEXXZ=00630a00
 // @ref ?unknown_vector_a40c20@@3V?$DynamicVectorClass@PAUUnknownRadarObject37B@@@@A=00a40c20
 // @ref ?Unknown_00633000@RadarClass@@QAEXH_N@Z=00633000
-// @ref ?Unknown_0053D820@UnknownRulesThemeView@@QAEXXZ=0053d820
+// @ref ?Unknown_0053D820@UnknownRulesThemeView@@QAIXXZ=0053d820
 
 void RadarClass::Unknown_00631ED0()
 {

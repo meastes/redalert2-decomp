@@ -87,7 +87,9 @@ plans; the owner accepts, builds and commits.
 - **Check before delivery.** `tools/original_target/check_plans.sh NAME HEADER_DIR
   PLAN...` runs the real acceptance in a throwaway worktree (set `RA2_CONFIG` to
   your own compiler config). A plan is deliverable only when it accepts there
-  with nothing missed.
+  with nothing missed. When a delivery changes a shared header, add `--build`
+  (`check_plans.py --build ...`): the full build then runs in the same worktree
+  and catches units outside the plans that the header change breaks.
 - **Reports.** One consolidated report per round: plans with item counts and
   bytes, header changes, best-score misses, and decisions needed. Append notes
   to your folder's `NOTES` file so a successor can resume.

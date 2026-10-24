@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dry-run acceptance (portable version of check_plans.sh; macOS, Linux, Windows).
 
-    python tools/original_target/check_plans.py NAME HEADER_DIR PLAN...
+    python tools/original_target/check_plans.py [--build] NAME HEADER_DIR PLAN...
 
 Runs the real accept_sources.py for each plan, in order, inside a throwaway
 git worktree of HEAD whose src/ and manifests/ are copies of the main tree's
@@ -12,7 +12,9 @@ its own copies of private/original-target.*.json and its own inventory folder
 of private/ is linked. Results go to build/check/NAME/results.txt with each
 plan's JSON reports and compile logs; the worktree is removed afterwards.
 RA2_CONFIG selects the compiler config (default original-target.interactive.json).
-RA2_CHECK_ROOT, if set, holds the throwaway worktree instead (a short path such as
+With --build, the full build (build.py) then runs in the worktree, so a header
+change that breaks a unit outside the plans is caught before delivery (about
+five minutes more). RA2_CHECK_ROOT, if set, holds the throwaway worktree instead (a short path such as
 C:\ra2\c keeps Windows paths under 260 characters).
 """
 import json
@@ -69,6 +71,9 @@ def copy_tree(source, destination):
 
 
 def main():
+    full_build = '--build' in sys.argv[1:]
+    if full_build:
+        sys.argv.remove('--build')
     if len(sys.argv) < 4:
         raise SystemExit(__doc__)
     name, headers, plans = sys.argv[1], Path(sys.argv[2]), sys.argv[3:]
@@ -130,6 +135,16 @@ def main():
                 lines += output[-3:]
             with open(base / 'results.txt', 'w') as handle:
                 handle.write('\n'.join(lines) + '\n')
+        if full_build:
+            result = subprocess.run([sys.executable, '-B', 'tools/original_target/build.py',
+                                     '--config', str(private / config.name),
+                                     '--output', str(worktree / 'build' / 'check-build')],
+                                    cwd=worktree, capture_output=True, text=True)
+            output = (result.stdout + result.stderr).splitlines()
+            lines.append('=== full build')
+            lines += [l for l in output if 'whole_file_exact' in l or 'rror' in l][:6] or output[-3:]
+            for log in sorted((worktree / 'build' / 'check-build').glob('compile-*/compile.log')):
+                lines += sorted({l.strip() for l in log.read_text(errors='replace').splitlines() if 'error C' in l})[:4]
         # Keep each plan's reports and compile logs, then drop the worktree.
         for report in (worktree / 'build').glob('accept-*'):
             for path in report.rglob('*'):

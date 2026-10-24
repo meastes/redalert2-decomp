@@ -90,6 +90,10 @@ extern int unknown_int_ab6468;      // 0x00AB6468 button 0xF2 X
 extern int unknown_int_ab646c;      // 0x00AB646C button 0xF2 Y
 extern int unknown_int_ab6338;      // 0x00AB6338 button 0xF3 X
 extern int unknown_int_ab633c;      // 0x00AB633C button 0xF3 Y
+// The two radar buttons' rectangles as one value each (0x00AB6468 and
+// 0x00AB6338; the ints around them are their fields).
+extern Rect unknown_rect_ab6468;
+extern Rect unknown_rect_ab6338;
 
 // CoordStruct !=: shared/coord.hpp.
 

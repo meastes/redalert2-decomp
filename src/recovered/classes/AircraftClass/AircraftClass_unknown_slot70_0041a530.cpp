@@ -1,4 +1,4 @@
-// void AircraftClass::unknown_slot70(bool arg1, int arg2) (0x0041A530, slot 70)
+// void AircraftClass::unknown_slot70(bool arg1, bool arg2) (0x0041A530, slot 70)
 // Reveals the map around the aircraft for its house: with the type's Sight
 // (1 on the ground, slot 108 0) passing arg1/arg2, twice (last argument 0
 // and 1). Airborne without Sight: in scenarios with flag 0x1000, with the
@@ -9,7 +9,7 @@
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 
-void AircraftClass::unknown_slot70(bool arg1, int arg2)
+void AircraftClass::unknown_slot70(bool arg1, bool arg2)
 {
     CoordStruct coord;
     int sight = Type->Sight;

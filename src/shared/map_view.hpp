@@ -67,7 +67,7 @@ public:
     virtual long __stdcall Is_Visible(CellStruct cell);                         // slot 3 0x00547FA0
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
     CellClass &operator[](CellStruct const &cell);                              // 0x00548070
-    void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, int arg5, int arg6, bool arg7, int arg8);   // 0x0054A110
+    void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, bool arg5, int arg6, bool arg7, int arg8);   // 0x0054A110
     void Unknown_00549C50(CoordStruct const &coord, int sight, HouseClass *house, int arg4, bool arg5, bool arg6, bool arg7, bool arg8);   // 0x00549C50 (reveals around coord; TechnoClass slot 70)
     bool Unknown_0054AAB0(CellStruct const &cell);                              // 0x0054AAB0
     bool Unknown_0054AB00(CoordStruct const &coord);                            // 0x0054AB00

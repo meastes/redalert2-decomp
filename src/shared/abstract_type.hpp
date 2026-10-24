@@ -67,7 +67,7 @@ public:
     AbstractTypeClass(NoInitClass const &noinit);                // 0x004106E0
     virtual ~AbstractTypeClass();                                // 0x00410740
 
-    int operator==(char const *ini_name) const;                  // 0x004107C0 (case-insensitive ID)
+    bool operator==(char const *ini_name) const;                 // 0x004107C0 (case-insensitive ID)
 
     virtual void Compute_CRC(WWCRCEngine &crc) const;            // 0x00410960 slot 13
     virtual void unknown_slot24(int value);                      // 0x004109A0 (nothing)
