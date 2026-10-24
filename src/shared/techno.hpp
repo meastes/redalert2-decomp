@@ -80,6 +80,7 @@ public:
 class UnknownTimer423F60 {
 public:
     UnknownTimer423F60(NoInitClass const &noinit);  // 0x00423F60
+    UnknownTimer423F60(long set) : Started(Timer), DelayTime(set) {}
     long Started;
     FrameTimerClass Timer;
     long DelayTime;
@@ -290,6 +291,8 @@ public:
     int Unknown_0047A230();             // 0x0047A230 (a docking score; FootClass 0x004CB8F0)
     void Unknown_0047C360(int house);   // 0x0047C360 (FootClass slot 285)
     void Unknown_0047C370(int house);   // 0x0047C370 (FootClass slot 286)
+    void Unknown_0047C380(int house);   // 0x0047C380 (BuildingClass slot 290)
+    void Unknown_0047C390(int house);   // 0x0047C390 (BuildingClass slot 291)
     UnknownTube47A130 *Unknown_0047A130();  // 0x0047A130 (the cell's tube: index +0x116 into 0x008661CC)
     BuildingClass *Unknown_004717B0();  // 0x004717B0 (the building in the cell)
     CoordStruct Unknown_004764B0(CoordStruct const &coord, int alternate, bool arg3);  // 0x004764B0 (a free spot near coord; InfantryClass slot 53)

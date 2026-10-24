@@ -70,17 +70,8 @@ void __fastcall Unknown_00715B40(char const *name, int arg2, int arg3);    // 0x
 // hypothesis: a radar event).
 bool __fastcall Unknown_0063B5B0(int kind, CellStruct cell);              // 0x0063B5B0
 
-// Stand-in for the team a unit belongs to (RTTI class TeamClass); only the
-// member the destructor calls.
-class TeamClass : public AbstractClass {
-public:
-    void Unknown_006B8FB0(FootClass *member, int arg2, int arg3);   // 0x006B8FB0 (removes a member; hypothesis)
-    bool Unknown_006BA990();                                        // 0x006BA990
-    int Unknown_006BE6A0();                                         // 0x006BE6A0 (how far a member may stray; FootClass 0x004C3000)
-    void Unknown_006B9AA0(FootClass *member, int result, TechnoClass *source);   // 0x006B9AA0 (a member was damaged; hypothesis)
-
-    TeamTypeClass *Class;                                           // +0x24 (shared/team_type.hpp)
-};
+// The team a unit belongs to: shared/team.hpp.
+#include "shared/team.hpp"
 
 // A COM interface pointer released when destroyed (hypothesis: the
 // locomotor, ILocomotionPtr); the loading constructor clears it as well.

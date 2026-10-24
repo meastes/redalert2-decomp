@@ -7,7 +7,6 @@
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Detach@TechnoClass@@UAEXPAVAbstractClass@@_N@Z=006d2d10
 // @ref ?Health_Ratio@ObjectClass@@QBENXZ=005d4540
-// @ref ?unknown_44ca60@BuildingClass@@QAEXPBDHHHH@Z=0044ca60
 // @ref ?unknown_44cce0@BuildingClass@@QAEXPAVAbstractClass@@@Z=0044cce0
 
 void BuildingClass::Detach(AbstractClass *target, bool all)
@@ -29,18 +28,7 @@ void BuildingClass::Detach(AbstractClass *target, bool all)
         unknown_4e8 = 0;
     }
     if (unknown_454[8] == target) {
-        char const *name;
-        int damaged;
-        if (Health_Ratio() <= Rules->unknown_1368) {
-            damaged = 1;
-            name = Type->Anims[17].Damaged.Buffer;
-        } else {
-            damaged = 0;
-            name = Type->Anims[17].Anim.Buffer;
-        }
-        if (name && *name) {
-            unknown_44ca60(name, 17, damaged, 0, 0);
-        }
+        unknown_44c920(17, Health_Ratio() <= Rules->unknown_1368, false, 0);
     }
     if (target && target->What_Am_I() == 4) {
         for (int index = 0; index < 8; index++) {

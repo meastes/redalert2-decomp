@@ -166,6 +166,7 @@ public:
     // Occupants.
     ObjectClass *unknown_471660(Point2D const &spot, bool alt, ObjectClass *except) const;   // 0x00471660 (nearest flagged occupant to a sub-cell spot)
     ObjectClass *Find_Object(int kind, bool alt = false) const;         // 0x00471760
+    ObjectClass *unknown_471830(Point2D const &spot, bool alt);         // 0x00471830 (an aircraft over the cell when the flag at 0x00A40958 is set, else the occupant nearest the spot; TeamClass 0x006BB260)
     ObjectClass *unknown_4717b0() const;                                // 0x004717B0 (the building; kind 6)
     ObjectClass *Cell_Terrain(bool alt = false) const;                  // 0x004717E0 (kind 0x24)
     ObjectClass *Cell_Unit(bool alt = false) const;                     // 0x00473E30 (kind 1)
@@ -240,6 +241,11 @@ public:
     bool unknown_47a670() const;                // 0x0047A670 (Overlay.cpp wall pass; hypothesis)
     void unknown_47ad00();                      // 0x0047AD00
     void unknown_478a40(int arg1);              // 0x00478A40 (TerrainClass::AI: spreads tiberium; hypothesis)
+    void unknown_4732d0(unsigned arg1, unsigned arg2);                   // 0x004732D0 (OverlayClass slot 71: bridge piece; hypothesis)
+    void unknown_473700(unsigned arg1, unsigned arg2);                   // 0x00473700 (OverlayClass slot 71: the other bridge piece; hypothesis)
+    bool unknown_4718b0(int arg1, int arg2, int arg3);                   // 0x004718B0 (whether a wall may be placed; hypothesis)
+    void unknown_475960(bool arg1);                                      // 0x00475960
+    void unknown_476ba0(bool arg1);                                      // 0x00476BA0
     void Unknown_00472540(int value);           // 0x00472540 (clears an overlay with -1: AnimClass 0x004226D0, TerrainClass slot 52)
     int unknown_4706c0(Point2D const &point) const;       // 0x004706C0 (height at a lepton position in the cell; hypothesis)
 
@@ -286,7 +292,7 @@ public:
     char unknown_119;                           // +0x119
     char unknown_11a;                           // +0x11A
     char unknown_11b;                           // +0x11B
-    bool unknown_11c;                           // +0x11C
+    unsigned char unknown_11c;                  // +0x11C
     char unknown_11d;                           // +0x11D
     unsigned char OverlayData;                  // +0x11E
     unsigned char SmudgeData;                   // +0x11F

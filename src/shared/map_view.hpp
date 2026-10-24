@@ -42,6 +42,7 @@
 #include "shared/rect.hpp"
 #include "shared/vector_class.hpp"
 
+class AbstractClass;
 class CellClass;
 class ObjectClass;
 class TechnoClass;
@@ -78,10 +79,13 @@ public:
     int Unknown_0055A280(CoordStruct const &coord);                             // 0x0055A280
     CellClass *Unknown_0055A490();                                              // 0x0055A490
     void Unknown_0055A550();                                                    // 0x0055A550
+    void Unknown_0055D990(CellStruct const &cell);                              // 0x0055D990
+    CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
     bool Unknown_0055A660(CellStruct const &cell, bool flag);                   // 0x0055A660
     bool Unknown_0055A740(CellClass *cell, int arg2);                           // 0x0055A740
     bool Unknown_0055A7F0(CoordStruct const &coord);                            // 0x0055A7F0
     void Unknown_0055ACC0();                                                    // 0x0055ACC0
+    void Unknown_0054FC60(CellStruct const &cell);      // 0x0054FC60
     void Unknown_00566340(CellStruct const &cell);                              // 0x00566340
     bool Unknown_005683C0(CoordStruct const &coord);                            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);                            // 0x00568140

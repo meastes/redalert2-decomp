@@ -72,9 +72,13 @@ class Random2Class;
 struct CellStruct;
 template <class T> class TTimerClass;
 class SystemTimerClass;
+class CellClass;
 class UnknownIDSource {
 public:
     long Next_ID();                             // 0x00663170 (name hypothesis)
+    CellClass *unknown_6631a0(int waypoint);            // 0x006631A0 (the map cell of a waypoint; hypothesis)
+    bool unknown_6612c0(unsigned index, bool value);    // 0x006612C0 (sets one of the 50 local variables; returns the old value; hypothesis)
+    bool unknown_661560(unsigned index, bool value);    // 0x00661560 (sets one of the 50 global variables; returns the old value; hypothesis)
     CellStruct Get_Waypoint_Location(int waypoint) const;   // 0x00663180 (the cell at +0x632 + 4*waypoint; hypothesis)
     Random2Class &Random() { return *(Random2Class *)((char *)this + 0x218); }   // +0x218
     // The elapsed game-time timer (ApplicationClass slot 7, 0x00426E00; declared by

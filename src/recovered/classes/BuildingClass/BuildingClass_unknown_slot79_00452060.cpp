@@ -9,40 +9,6 @@
 // @ref ?unknown_slot79@TechnoClass@@UAEXH@Z=006c7440
 // @ref ?unknown_6d86f0@TechnoClass@@QAEHH@Z=006d86f0
 
-// The members of a building animation this slot writes (a view of AnimClass).
-struct UnknownBuildingAnimType {
-    char unknown_000[0x318];
-    bool unknown_318;                       // +0x318
-};
-struct UnknownBuildingAnim {
-    char unknown_000[0xB0];
-    UnknownBuildingAnimType *Type;          // +0xB0
-    char unknown_0b4[0xBC - 0xB4];
-    int unknown_bc;                         // +0xBC
-    char unknown_0c0[0xE4 - 0xC0];
-    int unknown_e4;                         // +0xE4
-    char unknown_0e8[0x158 - 0xE8];
-    char unknown_158;                       // +0x158 (layer)
-};
-// The cell slot 105 returns (+0x10A).
-struct UnknownBuildingSlot105 {
-    char unknown_000[0x10A];
-    short unknown_10a;                      // +0x10A
-};
-
-#define SET_ANIM_LAYERS() \
-    { \
-        int layer = unknown_5bd; \
-        if (layer == 0xF && unknown_slot25(false, 0) == 5) { \
-            layer = 0x10; \
-        } \
-        for (int anim = 0; anim < 18; anim++) { \
-            if (unknown_454[anim] != 0) { \
-                ((UnknownBuildingAnim *)unknown_454[anim])->unknown_158 = layer; \
-            } \
-        } \
-    }
-
 void BuildingClass::unknown_slot79(int arg1)
 {
     if (arg1 != 0) {
@@ -64,8 +30,8 @@ void BuildingClass::unknown_slot79(int arg1)
                 anim->unknown_bc = value;
                 anim->unknown_e4 = frame;
             }
-            SET_ANIM_LAYERS()
+            unknown_44d2d0(unknown_5bd);
         }
     }
-    SET_ANIM_LAYERS()
+    unknown_44d2d0(unknown_5bd);
 }

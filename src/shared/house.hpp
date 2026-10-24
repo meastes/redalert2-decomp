@@ -122,7 +122,8 @@ public:
     BaseClass(NoInitClass const &noinit);   // 0x0042CA50
     virtual HRESULT __stdcall Load(IStream *stream);  // slot 0 0x0042C6A0
     virtual HRESULT __stdcall Save(IStream *stream);  // slot 1 0x0042C8E0
-    virtual ~BaseClass() { Nodes.Clear(); }   // slot 2 (scalar deleting 0x0042C9F0)
+    ~BaseClass() { Nodes.Clear(); }
+    virtual void Compute_CRC(WWCRCEngine &crc) const;   // slot 2 0x0042C9F0
 
     DynamicVectorClass<BaseNodeClass> Nodes;    // +0x04 (vtable 0x0079C5C0)
     int unknown_1c;                         // +0x1C
@@ -289,6 +290,7 @@ public:
     void unknown_4ea800(TechnoClass *techno);              // 0x004EA800 (AircraftClass/InfantryClass destructors)
     void unknown_4ea970(TechnoClass *techno);              // 0x004EA970 (AircraftClass::Init)
     void unknown_func_4f4b20();                            // 0x004F4B20 (BuildingClass destructor, for a building with a usable super weapon)
+    bool unknown_func_4f52f0();                            // 0x004F52F0 (hypothesis)
     static HouseClass *__fastcall As_Pointer(int type);    // 0x004ED760 (the house of a house type index)
     float Harvested(float amount, int type);                // 0x004E5100 (credits for harvested tiberium)
     void Place_Tiberium(int count, int type);              // 0x004E51F0
@@ -326,6 +328,7 @@ public:
     void unknown_func_4f3f40(BuildingClass *building);     // 0x004F3F40 (BuildingClass slot 52: a building left)
     void unknown_func_4f3160();                            // 0x004F3160 (BuildingClass slot 52, threat-rating node)
     void unknown_func_4f3170(int kind, bool naval, int arg3);  // 0x004F3170 (BuildingClass slot 52, a factory left)
+    void unknown_func_4eeb90();                            // 0x004EEB90 (BuildingClass 0x0044D530)
     void unknown_func_4eac70(TechnoClass *techno);         // 0x004EAC70
     bool Is_Allowed_To_Ally(HouseClass *house);            // 0x004EC4E0 (name hypothesis)
     static void unknown_func_4ec5e0();                     // 0x004EC5E0
@@ -363,10 +366,8 @@ public:
     double unknown_f0;                                    // +0x000F0 (1.0)
     double unknown_f8;                                    // +0x000F8 (1.0)
     double unknown_100;                                   // +0x00100 (1.0)
-    int unknown_108;                                      // +0x00108
-    int unknown_10c;                                      // +0x0010C
-    int unknown_110;                                      // +0x00110
-    int unknown_114;                                      // +0x00114
+    double unknown_108;                                   // +0x00108
+    double unknown_110;                                   // +0x00110
     int unknown_118;                                      // +0x00118
     int unknown_11c;                                      // +0x0011C (1)
     int unknown_120;                                      // +0x00120
@@ -490,7 +491,7 @@ public:
     char unknown_53cc[0x5408 - 0x53CC];                   // +0x053CC
     int unknown_5408;                                     // +0x05408
     int unknown_540c;                                     // +0x0540C (-1)
-    int unknown_5410;                                     // +0x05410
+    ObjectClass *unknown_5410;                            // +0x05410
     int unknown_5414;                                     // +0x05414
     int unknown_5418;                                     // +0x05418
     int unknown_541c;                                     // +0x0541C (1)

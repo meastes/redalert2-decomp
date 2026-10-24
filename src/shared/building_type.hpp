@@ -29,6 +29,25 @@
 #endif
 
 class BuildingClass;
+class IsometricTileTypeClass;
+
+// Building AI categories DontCare, Tech, Power, Resource, Infrastructure,
+// Combat ({name, value} pairs at 0x007CFC40; also declared in
+// shared/ccini_extra.hpp for CCINIClass).
+#ifndef RA2_BUILDCAT_DECLARED
+#define RA2_BUILDCAT_DECLARED
+enum BuildCat {
+    BUILDCAT_DONTCARE
+};
+#endif
+// The name/value table (original data).
+struct UnknownBuildCatEntry {
+    char const *Name;
+    int Value;
+};
+extern UnknownBuildCatEntry unknown_buildcat_table_7cfc40[6];     // 0x007CFC40
+char const *__fastcall Name_From_BuildCat(BuildCat category);   // 0x00457A50
+BuildCat __fastcall BuildCat_From_Name(char const *name);       // 0x00457A80
 
 // A 3D point (Westwood's TPoint3D<T>; RTTI names VectorClass<TPoint3D<int>>,
 // vtable 0x0079D2C0).
@@ -140,6 +159,7 @@ public:
     void Free_unknown_11b8();                                           // 0x0045EA60
     // Prepares the cloak surface and resolves each type's ToTile= (0x0045E170).
     static void unknown_func_45e170();
+    static void unknown_func_45ebd0();                                  // 0x0045EBD0 (each type's "ToTile" isometric tile type)
     // Loads the type images and buildups for a theater (0x00458600).
     static void __fastcall Init(int theater);
     static void unknown_func_458510();                                  // 0x00458510 (BUILDNGZ.SHP)
@@ -152,6 +172,7 @@ public:
     void Read_Fire_Offsets();                                           // inline (Read_INI)
     Rect unknown_func_45e290();                                         // 0x0045E290 (the image bounds; cached in unknown_11ec)
     int unknown_func_45ec90() const;                                    // 0x0045EC90
+    CellStruct const *unknown_45e270() const;                           // 0x0045E270 (the outer-cell list of the foundation; foundation 9 uses 6)
 
     int ArrayIndex;                                  // +0xB90 index in BuildingTypes (slot 16)
     CellStruct const *FoundationData;                // +0xB94 occupation list (slot 36; set from Foundation= on load)
@@ -170,7 +191,7 @@ public:
     Point2D PrimaryFirePixelOffset;                  // +0xBDC 0xFFFF
     Point2D SecondaryFirePixelOffset;                // +0xBE4 0xFFFF
     void *unknown_bec;                               // +0xBEC swizzled by Load
-    int unknown_bf0;                                 // +0xBF0 cleared by Load
+    IsometricTileTypeClass *unknown_bf0;             // +0xBF0 the "ToTile" isometric tile type (cleared by Load)
     char BuildupFile[16];                             // +0xBF4 Buildup= name (first byte cleared in the constructor body)
     int unknown_c04;                         // +0xC04 -1
     int unknown_c08;                         // +0xC08 -1
