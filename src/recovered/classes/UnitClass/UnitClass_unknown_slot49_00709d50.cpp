@@ -12,7 +12,7 @@
 bool UnitClass::unknown_slot49(HouseClass *house)
 {
     if (unknown_slot48()) {
-        CellStruct position = Coord_Cell(Center_Coord());
+        Cell position = Coord_Cell(Center_Coord());
         CellClass &cell = Map[position];
         if (!House->Is_Ally(house) && !cell.unknown_47c300(house->ArrayIndex)) {
             HouseClass *disguise = (HouseClass *)unknown_410;

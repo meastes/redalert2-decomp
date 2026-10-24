@@ -5,7 +5,7 @@
 #include "shared/team.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0055D990@MapClass@@QAEXABUCellStruct@@@Z=0055d990
+// @ref ?Unknown_0055D990@MapClass@@QAEXABVCell@@@Z=0055d990
 
 void TeamClass::TMission_unknown_6bc2e0(ScriptMissionClass const &mission, int unknown)
 {

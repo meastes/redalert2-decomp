@@ -53,7 +53,7 @@ extern "C" int __cdecl isdigit(int character);    // 0x00782B8C
 
 class TeamTypeClass : public AbstractTypeClass {
 public:
-    CellStruct Unknown_006BFA90() const;                 // 0x006BFA90 (the team's waypoint cell; FootClass slot 134)
+    Cell Unknown_006BFA90() const;                 // 0x006BFA90 (the team's waypoint cell; FootClass slot 134)
     TeamTypeClass(char const *ini_name);                            // 0x006BE9B0
     TeamTypeClass(NoInitClass const &noinit) : AbstractTypeClass(noinit) {}   // (inlined into Load)
     virtual ~TeamTypeClass();                                       // 0x006BEBB0 (also expanded into 0x006C0280)
@@ -64,7 +64,7 @@ public:
     static TeamTypeClass *__fastcall Find_Or_Make(char const *name);    // 0x006BFB10
     static void __fastcall Read_Scenario_INI(CCINIClass &ini, int is_global);   // 0x006BFBA0
     static void __fastcall Write_Scenario_INI(CCINIClass &ini, int is_global);  // 0x006BFCA0
-    CellStruct Waypoint_Location() const;                               // 0x006BFA90 (the waypoint's cell; hypothesis)
+    Cell Waypoint_Location() const;                               // 0x006BFA90 (the waypoint's cell; hypothesis)
     void unknown_func_6c0110(int value) const;                      // 0x006C0110 (each team of this type)
     TeamClass *Find_Team() const;                                   // 0x006C0150 (first team of this type)
 

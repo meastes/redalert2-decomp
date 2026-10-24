@@ -57,8 +57,8 @@ public:
     void Enable();                                                      // 0x006EDB60
     void Disable();                                                     // 0x006EDB70
     static TriggerClass *__fastcall Find_Or_Make(TriggerTypeClass *type);   // 0x006ED8A0
-    bool unknown_func_6ed740(int event, ObjectClass *object, CellStruct cell, bool forced, int arg5);   // 0x006ED740 (spring; hypothesis)
-    void unknown_func_6ed830(ObjectClass *object, CellStruct cell);    // 0x006ED830
+    bool unknown_func_6ed740(int event, ObjectClass *object, Cell cell, bool forced, int arg5);   // 0x006ED740 (spring; hypothesis)
+    void unknown_func_6ed830(ObjectClass *object, Cell cell);    // 0x006ED830
 
     TriggerTypeClass *Class;                // +0x24
     TriggerClass *Next;                     // +0x28

@@ -5,7 +5,8 @@
 #define VECTOR_IMPLEMENT_VECTOR_FETCH
 #include "shared/vector_class.hpp"
 
-struct Cell {
+class Cell {
+public:
     int unknown[1];
 };
 

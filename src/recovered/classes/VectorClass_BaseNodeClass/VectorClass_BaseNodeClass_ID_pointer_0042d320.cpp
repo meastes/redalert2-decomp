@@ -5,7 +5,8 @@
 #define VECTOR_IMPLEMENT_VECTOR_ID_POINTER
 #include "shared/vector_class.hpp"
 
-struct BaseNodeClass {
+class BaseNodeClass {
+public:
     int unknown[4];
 };
 

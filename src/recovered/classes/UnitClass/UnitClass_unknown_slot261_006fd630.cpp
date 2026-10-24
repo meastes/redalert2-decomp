@@ -19,7 +19,7 @@
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 
 // The center of a cell (an inline helper taking a reference; hypothesis).
-static inline CoordStruct Cell_Center_Of(CellStruct const &cell)
+static inline CoordStruct Cell_Center_Of(Cell const &cell)
 {
     return CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
 }

@@ -100,7 +100,7 @@ public:
     virtual bool unknown_slot20() const;                              // slot 20 0x0041B0B0
     virtual bool unknown_slot21() const;                              // slot 21 0x0041B050
     virtual void AI();                                                // slot 23 0x004147F0
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x00417840
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);         // slot 27 0x00417840
     virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x004175A0
     virtual int unknown_slot29() const;                               // slot 29 0x0041A500
     virtual bool unknown_slot31();                                    // slot 31 0x0041B040
@@ -133,7 +133,7 @@ public:
     virtual int unknown_slot146();                                    // slot 146 0x00415190
     virtual int unknown_slot147();                                    // slot 147 0x00415210
     virtual UnknownFacingDir unknown_slot162();                               // slot 162 0x0041B5E0
-    virtual int unknown_slot182(AbstractClass *object, CellStruct *cell);          // slot 182 0x00418CF0
+    virtual int unknown_slot182(AbstractClass *object, Cell *cell);          // slot 182 0x00418CF0
     virtual UnknownFacingDir unknown_slot183();                               // slot 183 0x00419CB0
     virtual bool unknown_slot200(int arg1, int arg2, int arg3, int arg4);  // slot 200 0x00417580
     virtual void unknown_slot207();                                   // slot 207 0x0041B030 (nothing)
@@ -177,12 +177,12 @@ extern int const unknown_facings_7ce4c8[8];  // 0x007CE4C8 (slot 182)
 // The cell next to `cell` toward an 8-way facing.
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern CellStruct const AdjacentCell[8];
+extern Cell const AdjacentCell[8];
 
-inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
-    CellStruct const &offset = AdjacentCell[facing & 7];
-    return CellStruct(cell.X + offset.X, cell.Y + offset.Y);
+    Cell const &offset = AdjacentCell[facing & 7];
+    return Cell(cell.X + offset.X, cell.Y + offset.Y);
 }
 #endif
 

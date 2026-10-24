@@ -30,7 +30,7 @@ static double unknown_geometry_i = unknown_math_4ba5b0((unknown_geometry_g * 2) 
 static int unknown_geometry_j = (int)(unknown_geometry_g * 4 + 0.5);
 // The all-zero cell and coordinate (AbstractClass::Center_Coord returns the
 // coordinate).
-static CellStruct const unknown_geometry_k(0, 0);
+static Cell const unknown_geometry_k(0, 0);
 static CoordStruct const unknown_geometry_l(0, 0, 0);
 
 #endif

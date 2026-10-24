@@ -66,9 +66,9 @@ extern int unknown_layers_7d5ce8[3];
 // both copies sit under this guard until it moves into coord.hpp.
 #ifndef RA2_CELLSTRUCT_PLUS
 #define RA2_CELLSTRUCT_PLUS
-inline CellStruct operator+(CellStruct const &a, CellStruct const &b)
+inline Cell operator+(Cell const &a, Cell const &b)
 {
-    return CellStruct(a.X + b.X, a.Y + b.Y);
+    return Cell(a.X + b.X, a.Y + b.Y);
 }
 #endif
 
@@ -82,9 +82,9 @@ extern Rect unknown_rect_839630;
 // the same block as shared/infantry.hpp).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern CellStruct const AdjacentCell[8];
+extern Cell const AdjacentCell[8];
 // The cell next to `cell` toward an 8-way facing.
-inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
     return AdjacentCell[facing & 7] + cell;   // Westwood's form: the offset is the left operand (FootClass 0x004C45B0, slot 129)
 }
@@ -99,7 +99,7 @@ public:
 extern Unknown84E8D0 unknown_object_84e8d0;
 
 // The cell value DisplayClass starts its cursor cells with (0x00852610).
-extern CellStruct unknown_cell_852610;
+extern Cell unknown_cell_852610;
 
 class DisplayClass : public MapClass {
 public:
@@ -124,13 +124,13 @@ public:
     void Unknown_0049CA20(int control);
     // Unmaps a cell for layer 0: clears its visible and fully-shrouded bits
     // and refreshes it and its neighbours (0x0049CF00).
-    void Unknown_0049CF00(CellStruct const &cell);
+    void Unknown_0049CF00(Cell const &cell);
     // Re-maps every mapped cell (0x0049CD20): marks them (+0x140 bit 6), lets
     // 0x0049E110 run, then maps the marked ones again through 0x0049CDB0.
     void Unknown_0049CD20();
     // Unmaps a cell for layer 1 and spreads to the neighbours the view still
     // shows (0x0049CDB0).
-    void Unknown_0049CDB0(CellStruct const &cell);
+    void Unknown_0049CDB0(Cell const &cell);
     // Unmaps every cell no longer seen (0x0049CC20): marks the visible cells
     // that are not fully shrouded (+0x140 bit 5), unmaps them through
     // 0x0049CF00, then runs 0x0049E110 (false, 0) and redraws.
@@ -140,39 +140,39 @@ public:
     // Whether a building type may be placed for the player at a cell: false
     // only when one of its foundation cells (by Width and Foundation_Height)
     // is a 0x00568140 cell and the type's +0xBF0 is clear (0x00499390).
-    bool Unknown_00499390(BuildingTypeClass *type, int house, int arg3, CellStruct const *cell);
+    bool Unknown_00499390(BuildingTypeClass *type, int house, int arg3, Cell const *cell);
     void Unknown_0049E570();                            // 0x0049E570 resets every cell (0x004790F0) and redraws
     // The width and height of a cell list ending with (0x7FFF, 0x7FFF), at
     // least 1 x 1; 0 x 0 for no list (0x00499810).
-    CellStruct Unknown_00499810(CellStruct const *list);
+    Cell Unknown_00499810(Cell const *list);
     // Sets or clears flag 2 (0x004998C0) or 4 (0x00499970) of the cells of
     // the list at +0x1178 / +0x1188 placed at a cell.
-    void Unknown_004998C0(CellStruct const &cell, bool set);
-    void Unknown_00499970(CellStruct const &cell, bool set);
+    void Unknown_004998C0(Cell const &cell, bool set);
+    void Unknown_00499970(Cell const &cell, bool set);
     static void Unknown_0049E5E0();
     // Loads eight house colours (color % 12, or the first eight for -1) into
     // entries 1-8 of the drawer 0x008323C8's surface value table (0x0049EB40).
     void Unknown_0049EB40(int color);
     // Whether a move between two cells is open: always for speed 4, else both
     // cells enterable and empty (0x0049AD90).
-    bool Unknown_0049AD90(CellStruct const &from, CellStruct const &to, int speed, int arg4, int arg5);
+    bool Unknown_0049AD90(Cell const &from, Cell const &to, int speed, int arg4, int arg5);
     // Centres the tactical view on the selected objects, leaving out the one
     // farthest from their centre when there are more than two (0x0049E3B0).
     void Unknown_0049E3B0();
     // The selectable object after (0x0049A5D0) or before (0x0049A670) one,
     // over layers 2, 3 and 4; the first one found when there is none.
     ObjectClass *Next_Object(ObjectClass *object);
-    CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);   // 0x0049A700 (a cell on map edge `edge` near two cells; AircraftClass slot 134 passes 4, 1, 0)
+    Cell Unknown_0049A700(int edge, Cell const &cell1, Cell const &cell2, int arg4, int arg5, int arg6);   // 0x0049A700 (a cell on map edge `edge` near two cells; AircraftClass slot 134 passes 4, 1, 0)
     ObjectClass *Unknown_0049EC40();                    // 0x0049EC40
     void Unknown_0049EC60(ObjectClass *object);         // 0x0049EC60
-    void Unknown_004994D0(CellStruct *from, CellStruct *to);   // 0x004994D0 (the command code's group selection)
+    void Unknown_004994D0(Cell *from, Cell *to);   // 0x004994D0 (the command code's group selection)
     ObjectClass *Prev_Object(ObjectClass *object);                     // 0x0049E5E0 runs 0x004798F0 on every cell
     void Unknown_0049C980(int control);
     void Unknown_0049CAC0(int control);                 // 0x0049CAC0 the mode switch for +0x11B0
     void Unknown_00498F10(int arg1);                    // 0x00498F10
     void Unknown_0049C860(int control, bool keep);     // 0x0049C860 the same for +0x11AF (the player's waypoint mode)                 // 0x0049C980 the same for the mode at +0x11AE
     // The mouse shape over a cell with one of the player's waypoints (0x0049EAD0).
-    int Unknown_0049EAD0(int mouse, CellStruct const &cell);
+    int Unknown_0049EAD0(int mouse, Cell const &cell);
     // The screen's load and save (0x0049E810, 0x0049E840).
     virtual HRESULT unknown_slot30(IStream *stream);                  // slot 30
     virtual HRESULT unknown_slot31(IStream *stream);                  // slot 31
@@ -182,10 +182,10 @@ public:
     virtual void unknown_slot34();                                    // slot 34 0x0049E7D0 places the controls
     virtual void unknown_slot35();                                    // slot 35
     // Cell tests (0x00499BB0, 0x00499FC0; meaning not recovered).
-    virtual bool unknown_slot36(CellStruct const &cell, int arg2);    // slot 36
-    virtual bool unknown_slot37(CellStruct const &cell, int arg2, bool arg3);  // slot 37 0x00499FC0 (maps a cell; arg3 counts a viewer in or out)
-    virtual bool unknown_slot38(CellStruct const &cell, int arg2);    // slot 38 0x0049A0F0 (maps a cell for layer 1 and spreads to the neighbours)
-    virtual bool unknown_slot39(CellStruct const &cell, int arg2);    // slot 39 0x0049A370 (the layer-0 form of slot 38)
+    virtual bool unknown_slot36(Cell const &cell, int arg2);    // slot 36
+    virtual bool unknown_slot37(Cell const &cell, int arg2, bool arg3);  // slot 37 0x00499FC0 (maps a cell; arg3 counts a viewer in or out)
+    virtual bool unknown_slot38(Cell const &cell, int arg2);    // slot 38 0x0049A0F0 (maps a cell for layer 1 and spreads to the neighbours)
+    virtual bool unknown_slot39(Cell const &cell, int arg2);    // slot 39 0x0049A370 (the layer-0 form of slot 38)
     virtual int unknown_slot40() = 0;                                 // slot 40 (pure; MouseClass 0x0040D150 returns its shape)
     virtual bool unknown_slot41(int arg1, int *arg2, bool arg3);       // slot 41 0x00499B60
     // Slot 42 (0x00498C80): One_Time passes it the tactical view rectangle.
@@ -212,14 +212,14 @@ public:
     static void const *ShadowShapes;                // 0x00852934 "SHADOW.SHP"
     static int unknown_852630;                      // 0x00852630
 
-    CellStruct unknown_1170;        // +0x1170
-    CellStruct unknown_1174;        // +0x1174
-    CellStruct const *unknown_1178; // +0x1178 a cell list (offsets ending with 0x7FFF, 0x7FFF) marked with flag 2
+    Cell unknown_1170;        // +0x1170
+    Cell unknown_1174;        // +0x1174
+    Cell const *unknown_1178; // +0x1178 a cell list (offsets ending with 0x7FFF, 0x7FFF) marked with flag 2
     bool unknown_117c;              // +0x117C
     bool unknown_117d;              // +0x117D
-    CellStruct unknown_117e;        // +0x117E
-    CellStruct unknown_1182;        // +0x1182
-    CellStruct const *unknown_1188; // +0x1188 a cell list marked with flag 4
+    Cell unknown_117e;        // +0x117E
+    Cell unknown_1182;        // +0x1182
+    Cell const *unknown_1188; // +0x1188 a cell list marked with flag 4
     int unknown_118c;               // +0x118C
     int unknown_1190;               // +0x1190
     int unknown_1194;               // +0x1194 -1

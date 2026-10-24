@@ -10,7 +10,7 @@
 //   +0xD0  DynamicVectorClass<Cell>                     0x0079C5A0
 //   +0x134 VectorClass<CellClass *>                     0x007A59B8
 //   +0x1158 DynamicVectorClass<Cell>                    0x0079C5A0
-// RTTI's "Cell" is the 4-byte cell coordinate (shared/coord.hpp CellStruct:
+// RTTI's "Cell" is the 4-byte cell coordinate (shared/coord.hpp Cell:
 // VectorClass<Cell>'s constructor allocates 4 bytes per element and runs an
 // empty element constructor). Names are hypotheses unless stated; the TS
 // MapSize / MapLocalSize naming of +0xE8 / +0xF8 is one too.
@@ -45,8 +45,8 @@ extern CellClass unknown_dummy_cell_a6f9f8;
 // inlined into VectorClass<ZoneConnectionClass>::VectorClass 0x0056CB90).
 struct ZoneConnectionClass {
     ZoneConnectionClass() : From(0, 0), To(0, 0), unknown_08(false), unknown_0c(-1) {}
-    CellStruct From;                // +0x00
-    CellStruct To;                  // +0x04
+    Cell From;                // +0x00
+    Cell To;                  // +0x04
     bool unknown_08;                // +0x08
     int unknown_0c;                 // +0x0C -1 when unset
 };
@@ -81,7 +81,7 @@ struct HashObject {
 // Element comparisons used by the vector ID lookups and operator== (the
 // template members are recovered separately; member-wise comparison is a
 // hypothesis for the element types that have no recovered operator).
-// CellStruct ==/!=: shared/coord.hpp.
+// Cell ==/!=: shared/coord.hpp.
 inline bool operator==(ZoneConnectionClass const &a, ZoneConnectionClass const &b)
 {
     return a.From == b.From && a.To == b.To && a.unknown_08 == b.unknown_08 && a.unknown_0c == b.unknown_0c;
@@ -130,7 +130,7 @@ public:
 struct UnknownMapEntry154 {
     UnknownMapEntry154() : Timer(NoInitClass()), Cell(0, 0) {}
     CDTimerClass<FrameTimerClass> Timer;    // +0x00 (Started, Timer, DelayTime)
-    CellStruct Cell;                        // +0x0C
+    ::Cell Cell;                        // +0x0C
 };
 
 // Hash of a cell key for the map's hash tables (0x0054F240).
@@ -157,17 +157,17 @@ public:
     void Unknown_00411050(int value);                   // 0x00411050 (called with 0x7F)
 };
 extern Unknown8315B4 *unknown_8315b4;                   // 0x008315B4
-extern CellStruct unknown_cell_a6f238;                  // 0x00A6F238 copied into every +0x154 entry
+extern Cell unknown_cell_a6f238;                  // 0x00A6F238 copied into every +0x154 entry
 
 class MapClass : public GScreenClass {
 public:
     MapClass();                                                                 // 0x00547960
     MapClass(NoInitClass const &noinit);                                        // 0x00547A60
     // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
-    bool Unknown_0055A660(CellStruct const &cell, bool flag);
-    void Unknown_0055D990(CellStruct const &cell);      // 0x0055D990
+    bool Unknown_0055A660(Cell const &cell, bool flag);
+    void Unknown_0055D990(Cell const &cell);      // 0x0055D990
     CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
-    bool Unknown_0054AAB0(CellStruct const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
+    bool Unknown_0054AAB0(Cell const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
     bool Unknown_0054AB00(CoordStruct const &coord);    // 0x0054AB00 (a coordinate test; InfantryClass 0x005070E0 tests al)
     // Redraws a cell whose shroud changed (0x00568520; DisplayClass slot 37 passes the
     // cell, its second argument and whether the cell was already mapped; hypothesis).
@@ -177,28 +177,28 @@ public:
     // unknown).
     void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, bool arg5, int arg6, bool arg7, int arg8);
     void Unknown_00549C50(CoordStruct const &coord, int sight, HouseClass *house, int arg4, bool arg5, bool arg6, bool arg7, bool arg8);   // 0x00549C50 (reveals around coord; TechnoClass slot 70)
-    void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);   // 0x0054AB70 (FootClass slot 71, cases 1 and 3; hypothesis: occupation)
-    void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);   // 0x0054AF70 (FootClass slot 71, case 0)
-    bool Unknown_0054F7C0(CellStruct const &from, CellStruct const &to, int zone, bool arg4, unsigned char bridge, bool arg6);  // 0x0054F7C0 (a path test; FootClass slot 171)
-    int Zone(CellStruct const &cell, int zone_type, bool alt); // 0x0054F8F0 (the cell's movement zone; hypothesis)
-    void Unknown_0054FB20(CellStruct const &cell);      // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
+    void Unknown_0054AB70(Cell const &cell, ObjectClass *object);   // 0x0054AB70 (FootClass slot 71, cases 1 and 3; hypothesis: occupation)
+    void Unknown_0054AF70(Cell const &cell, ObjectClass *object);   // 0x0054AF70 (FootClass slot 71, case 0)
+    bool Unknown_0054F7C0(Cell const &from, Cell const &to, int zone, bool arg4, unsigned char bridge, bool arg6);  // 0x0054F7C0 (a path test; FootClass slot 171)
+    int Zone(Cell const &cell, int zone_type, bool alt); // 0x0054F8F0 (the cell's movement zone; hypothesis)
+    void Unknown_0054FB20(Cell const &cell);      // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);     // 0x0055A280 (ground height; hypothesis)
     bool Unknown_0055A740(CellClass *cell, int arg2);   // 0x0055A740 (AircraftClass slot 101)
     bool Unknown_0055A7F0(CoordStruct const &coord);    // 0x0055A7F0 (FootClass slot 282)
     void Unknown_0055ACC0();                            // 0x0055ACC0 increments unknown_1154 (GScreenClass::Flag_To_Redraw)
-    void Unknown_0054FC60(CellStruct const &cell);      // 0x0054FC60
-    void Unknown_00566340(CellStruct const &cell);      // 0x00566340
+    void Unknown_0054FC60(Cell const &cell);      // 0x0054FC60
+    void Unknown_00566340(Cell const &cell);      // 0x00566340
     bool Unknown_005683C0(CoordStruct const &coord);                            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);    // 0x00568140 (AircraftClass slot 101)
     void Unknown_0054A550(CoordStruct const &coord, int arg2, int arg3, int arg4);   // 0x0054A550 (InfantryClass slot 93)
-    int Unknown_0054E370(CellStruct const &cell);       // 0x0054E370 (a cell's zone or region; FootClass slot 93)
+    int Unknown_0054E370(Cell const &cell);       // 0x0054E370 (a cell's zone or region; FootClass slot 93)
     // A reachable cell near `cell` for a speed type and zone (0x005502E0;
     // hypothesis: Westwood's Nearby_Location; FootClass 0x004CCA40).
-    CellStruct Unknown_005502E0(CellStruct const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, CellStruct const &arg12, int arg13);
-    void Unknown_00552570(CellStruct const &cell);      // 0x00552570 (repairs the bridge at a cell; InfantryClass slot 93)
-    void Unknown_00555A60(CellStruct const &cell);      // 0x00555A60 (the other bridge kind)
-    CellStruct Unknown_00568ED0(CellStruct const &cell, CellStruct const &from);   // 0x00568ED0 (FootClass 0x004C4C30)
-    bool Unknown_00569320(CellStruct const &cell);      // 0x00569320 (a bridge hut's bridge is intact; InfantryClass slot 28; hypothesis)
+    Cell Unknown_005502E0(Cell const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, Cell const &arg12, int arg13);
+    void Unknown_00552570(Cell const &cell);      // 0x00552570 (repairs the bridge at a cell; InfantryClass slot 93)
+    void Unknown_00555A60(Cell const &cell);      // 0x00555A60 (the other bridge kind)
+    Cell Unknown_00568ED0(Cell const &cell, Cell const &from);   // 0x00568ED0 (FootClass 0x004C4C30)
+    bool Unknown_00569320(Cell const &cell);      // 0x00569320 (a bridge hut's bridge is intact; InfantryClass slot 28; hypothesis)
     void Unknown_00529720();        // 0x00529720 (DisplayClass 0x0049E570)
     // A walk over the map's cells: restart (0x0055A550) and next cell, or
     // null at the end (0x0055A490).
@@ -206,7 +206,7 @@ public:
     CellClass *Unknown_0055A490();
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
-    virtual long __stdcall Is_Visible(CellStruct cell);                         // slot 3 0x00547FA0
+    virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0
     virtual void One_Time();                                                    // slot 5 0x005480D0
     virtual void Init_Clear();                                                  // slot 7 0x005482C0
     virtual void unknown_slot22();                                              // slot 22 0x00548370
@@ -221,9 +221,9 @@ public:
     // Cell at coord (leptons, 256 per cell), or the dummy cell when off map.
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
     // Cell at cell, or the dummy cell when outside the 512 x 512 index range.
-    CellClass &operator[](CellStruct const &cell);                              // 0x00548070
+    CellClass &operator[](Cell const &cell);                              // 0x00548070
     // Whether the cell slot is filled (no range check).
-    bool Has_Cell(CellStruct const &cell);                                      // 0x005480B0
+    bool Has_Cell(Cell const &cell);                                      // 0x005480B0
 
     // Isometric coordinate transforms between map and rectangle space
     // (names unknown; the out-of-line copies 0x00547D40, 0x00547DB0,
@@ -232,10 +232,10 @@ public:
     Point2D Unknown_00547D70(Point2D const &point);    // 0x00547D40 after adding +0xF8/+0xFC
     Point2D Unknown_00547DB0(Point2D const &point);    // inverse of 0x00547D40
     Point2D Unknown_00547DF0(Point2D const &point);    // 0x00547DB0, then less +0xF8/+0xFC
-    CellStruct Unknown_00547E50(CellStruct const &cell);
-    CellStruct Unknown_00547E90(CellStruct const &cell);
-    CellStruct Unknown_00547EE0(CellStruct const &cell);
-    CellStruct Unknown_00547F30(CellStruct const &cell);
+    Cell Unknown_00547E50(Cell const &cell);
+    Cell Unknown_00547E90(Cell const &cell);
+    Cell Unknown_00547EE0(Cell const &cell);
+    Cell Unknown_00547F30(Cell const &cell);
 
     bool unknown_10;                                            // +0x10
     HashTableClass<unsigned int, unsigned int> *unknown_14;     // +0x14 (One_Time)
@@ -250,7 +250,7 @@ public:
     int unknown_78;                                             // +0x78
     HashTableClass<unsigned int, SubzoneConnectionStruct> *unknown_7c[3];      // +0x7C (One_Time)
     DynamicVectorClass<SubzoneTrackingStruct> SubzoneTracking[3];              // +0x88
-    DynamicVectorClass<CellStruct> unknown_d0;                  // +0xD0
+    DynamicVectorClass<Cell> unknown_d0;                  // +0xD0
     Rect MapSize;                                               // +0xE8 (Width +0xF0)
     Rect MapLocalSize;                                          // +0xF8 (X +0xF8, Y +0xFC)
     char unknown_108[0x120 - 0x108];
@@ -266,7 +266,7 @@ public:
     int MapCellTotal;                                           // +0x150 0x40000
     UnknownMapEntry154 unknown_154[256];                        // +0x154
     bool unknown_1154;                                          // +0x1154 counted up by 0x0055ACC0
-    DynamicVectorClass<CellStruct> unknown_1158;                // +0x1158
+    DynamicVectorClass<Cell> unknown_1158;                // +0x1158
 };
 
 #endif

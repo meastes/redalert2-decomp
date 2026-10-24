@@ -196,11 +196,11 @@ public:
     virtual void unknown_slot29(Rect const &rect);              // slot 29 0x00630840 (MapClass's slot) fits the radar to the map
     virtual HRESULT unknown_slot30(IStream *stream);    // slot 30 0x00632BF0 load
     virtual HRESULT unknown_slot31(IStream *stream);    // slot 31 0x00632E10 save
-    virtual bool unknown_slot36(CellStruct const &cell, int arg2);              // slot 36 0x0062FC80
-    virtual bool unknown_slot37(CellStruct const &cell, int arg2, bool arg3);   // slot 37 0x0062FCA0
+    virtual bool unknown_slot36(Cell const &cell, int arg2);              // slot 36 0x0062FC80
+    virtual bool unknown_slot37(Cell const &cell, int arg2, bool arg3);   // slot 37 0x0062FCA0
 
     virtual void unknown_slot50();                      // slot 50 0x0062F210 (frees shapes)
-    virtual CellStruct unknown_slot51(Point2D const &xy);   // slot 51 0x0062FBD0 the cell under a screen point
+    virtual Cell unknown_slot51(Point2D const &xy);   // slot 51 0x0062FBD0 the cell under a screen point
     virtual void unknown_slot52(Point2D const &point);  // slot 52 0x00630320 moves the tactical view
     virtual void unknown_slot53();                      // slot 53 0x0062F310 Init_For_House (loads shapes)
 
@@ -210,13 +210,13 @@ public:
     void Unknown_0062F150();
     // Empties the radar's tracking table at +0x1254 (0x00631E40).
     void Unknown_00631E40();
-    bool Unknown_00630340(CellStruct const &cell);      // 0x00630340
+    bool Unknown_00630340(Cell const &cell);      // 0x00630340
     // The radar pixels of a cell (0x00631400) and the same scaled by the
     // zoom at +0x1484 (0x00631470).
-    Rect Unknown_00631400(CellStruct const &cell);
-    Rect Unknown_00631470(CellStruct const &cell);
-    CellStruct Unknown_00631500(Point2D const &point);  // 0x00631500 the cell under a radar pixel
-    void Unknown_00631570(CellStruct const &cell);      // 0x00631570 adds a cell to redraw (+0x1220) once
+    Rect Unknown_00631400(Cell const &cell);
+    Rect Unknown_00631470(Cell const &cell);
+    Cell Unknown_00631500(Point2D const &point);  // 0x00631500 the cell under a radar pixel
+    void Unknown_00631570(Cell const &cell);      // 0x00631570 adds a cell to redraw (+0x1220) once
     void Unknown_00631910(TechnoClass *techno, Point2D point);   // 0x00631910 starts tracking an object (Techno/Building slot 264)
     void Unknown_00631AF0(TechnoClass *techno, Point2D point);   // 0x00631AF0 stops tracking an object
     DynamicVectorClass<Point2D> *Unknown_006328D0(BuildingTypeClass *type);    // 0x006328D0 (the type's foundation offsets; BuildingClass slots 264-266)
@@ -231,11 +231,11 @@ public:
     void Unknown_00631D40();                            // 0x00631D40 rebuilds the tracking table and refits the radar
     void Unknown_00630A00();                            // 0x00630A00 rebuilds the radar surfaces
     Rect Unknown_00630B70(Rect const &area, Rect const &clip, bool flag);   // 0x00630B70 builds the radar image (+0x121C)
-    void Unknown_006328F0(CellStruct const &cell);      // 0x006328F0 marks the radar pixels of a cell for redraw
+    void Unknown_006328F0(Cell const &cell);      // 0x006328F0 marks the radar pixels of a cell for redraw
     void Unknown_00632700();                            // 0x00632700 builds the 22 dot shapes (+0x1274)
     // The cell under a radar pixel, or under the object tracked at that pixel
     // (also returned through found) (0x00632AA0).
-    CellStruct Unknown_00632AA0(Point2D const &pixel, TechnoClass **found);
+    Cell Unknown_00632AA0(Point2D const &pixel, TechnoClass **found);
     void Unknown_00631C80();
     bool Unknown_006331A0();                            // 0x006331A0 (TechnoClass slot 55: the radar is up)
     void Unknown_006331E0(bool flag);                   // 0x006331E0 asks for a radar redraw (+0x14D6 complete)
@@ -256,7 +256,7 @@ public:
     static Rect unknown_rect_ab6320;                    // 0x00AB6320 copied into three rectangles
     // Statics with empty constructors (their do-nothing initializers are
     // 0x0062ED40 and 0x0062ED90): slot 51's cached cell and coordinate.
-    static CellStruct unknown_cell_ab6330;              // 0x00AB6330
+    static Cell unknown_cell_ab6330;              // 0x00AB6330
     static CoordStruct unknown_coord_ab6370;            // 0x00AB6370
 
     int unknown_11e0;                                   // +0x11E0 (One_Time: 0)
@@ -272,7 +272,7 @@ public:
     Rect unknown_1208;                                  // +0x1208
     Surface *unknown_1218;                              // +0x1218 (deleted by 0x00631E40; a surface: hypothesis)
     Surface *unknown_121c;                              // +0x121C
-    DynamicVectorClass<CellStruct> unknown_1220;        // +0x1220
+    DynamicVectorClass<Cell> unknown_1220;        // +0x1220
     UnknownRadar1238 unknown_1238;                      // +0x1238 (three values)
     UnknownRadar1244 unknown_1244;                      // +0x1244 (four values)
     HashTableClass<RadarTrackingStruct, TechnoClass *> *unknown_1254;  // +0x1254 tracking table

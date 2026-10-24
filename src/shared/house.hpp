@@ -109,10 +109,11 @@ public:
 };
 // A base plan (RTTI BaseClass, vtable 0x0079C590; 0x78 bytes; Base.cpp).
 // Layout from its constructor 0x0042BF70; the destructor is inline.
-// CellStruct ==/!=: shared/coord.hpp.
-struct BaseNodeClass {                      // (layout hypothesis)
+// Cell ==/!=: shared/coord.hpp.
+class BaseNodeClass {
+public:                      // (layout hypothesis)
     int Type;
-    CellStruct Cell;
+    ::Cell Cell;
 };
 inline bool operator==(BaseNodeClass const &a, BaseNodeClass const &b) { return a.Type == b.Type && a.Cell == b.Cell; }
 inline bool operator!=(BaseNodeClass const &a, BaseNodeClass const &b) { return !(a == b); }
@@ -127,9 +128,9 @@ public:
 
     DynamicVectorClass<BaseNodeClass> Nodes;    // +0x04 (vtable 0x0079C5C0)
     int unknown_1c;                         // +0x1C
-    DynamicVectorClass<CellStruct> unknown_20;  // +0x20 (vtable 0x0079C5A0)
-    DynamicVectorClass<CellStruct> unknown_38;  // +0x38 (vtable 0x0079C5A0)
-    CellStruct unknown_50;                  // +0x50
+    DynamicVectorClass<Cell> unknown_20;  // +0x20 (vtable 0x0079C5A0)
+    DynamicVectorClass<Cell> unknown_38;  // +0x38 (vtable 0x0079C5A0)
+    Cell unknown_50;                  // +0x50
     int unknown_54[(0x78 - 0x54) / 4];      // +0x54
 };
 
@@ -178,7 +179,7 @@ struct __declspec(novtable) IHouse : public IUnknown {
     virtual long __stdcall Power_Drain() = 0;                           // slot 9
     virtual long __stdcall Category_Quantity(int category) = 0;         // slot 10
     virtual long __stdcall Category_Power(int category) = 0;            // slot 11
-    virtual CellStruct __stdcall Base_Center() = 0;                     // slot 12
+    virtual Cell __stdcall Base_Center() = 0;                     // slot 12
     virtual HRESULT __stdcall Fire_Sale() = 0;                          // slot 13
     virtual HRESULT __stdcall All_To_Hunt() = 0;                        // slot 14
 };
@@ -188,7 +189,7 @@ struct __declspec(novtable) IPublicHouse : public IUnknown {
     virtual BSTR __stdcall Name() = 0;                                  // slot 4
     virtual long __stdcall Public_Category_Quantity(int category) = 0;  // slot 5
     virtual long __stdcall Public_Category_Power(int category) = 0;     // slot 6
-    virtual CellStruct __stdcall Public_Base_Center() = 0;              // slot 7
+    virtual Cell __stdcall Public_Base_Center() = 0;              // slot 7
     virtual bool __stdcall Is_Powered() = 0;                            // slot 8
 };
 
@@ -239,13 +240,13 @@ public:
     virtual long __stdcall Power_Drain();                               // 0x004E2BB0
     virtual long __stdcall Category_Quantity(int category);             // 0x004E2BC0
     virtual long __stdcall Category_Power(int category);                // 0x004E2C80
-    virtual CellStruct __stdcall Base_Center();                         // 0x004E2D60
+    virtual Cell __stdcall Base_Center();                         // 0x004E2D60
     virtual HRESULT __stdcall Fire_Sale();                              // 0x004EC3C0
     virtual HRESULT __stdcall All_To_Hunt();                            // 0x004EC420
     // IPublicHouse (ID_Number and Name through adjustor thunks)
     virtual long __stdcall Public_Category_Quantity(int category);      // 0x004E2C20
     virtual long __stdcall Public_Category_Power(int category);         // 0x004E2CF0
-    virtual CellStruct __stdcall Public_Base_Center();                  // 0x004E2DA0
+    virtual Cell __stdcall Public_Base_Center();                  // 0x004E2DA0
     virtual bool __stdcall Is_Powered();                                // 0x004E2AB0
     // IConnectionPointContainer
     virtual HRESULT __stdcall EnumConnectionPoints(IEnumConnectionPoints **points);              // 0x004ED340
@@ -266,11 +267,11 @@ public:
     bool Unknown_004F52B0();                               // 0x004F52B0 (TechnoClass slots 24, 38, 39, 80)
     bool Unknown_004F52F0();                               // 0x004F52F0
     void Unknown_004E5280(int amount);                      // 0x004E5280 (spends credits; TechnoClass slot 95 repair)
-    void unknown_4e76a0(CellStruct const &cell, int arg2);          // 0x004E76A0 (UnitClass slot 52: a unit leaving a cell; hypothesis)
+    void unknown_4e76a0(Cell const &cell, int arg2);          // 0x004E76A0 (UnitClass slot 52: a unit leaving a cell; hypothesis)
     void Unknown_004ED610(TechnoClass *techno, bool arg2);   // 0x004ED610 (TechnoClass slot 53: the object enters the map)
     void Unknown_004ED440(TechnoClass *techno, bool arg2);   // 0x004ED440 (TechnoClass slot 52: the object leaves the map)
     double Unknown_004F5A20(TechnoTypeClass *type);       // 0x004F5A20 (a speed factor for a type; FootClass slot 303)
-    CellStruct Unknown_004EB270(FootClass *foot);          // 0x004EB270 (a cell for a unit to guard; FootClass slot 144)
+    Cell Unknown_004EB270(FootClass *foot);          // 0x004EB270 (a cell for a unit to guard; FootClass slot 144)
     bool Unknown_0051FC80();                               // 0x0051FC80 (FootClass slot 53: the locomotor powers off when it holds; hypothesis: ion storm)
     double Tiberium_Fraction() const;                      // 0x004E2DF0 (stored tiberium over capacity)
     void Refund_Money(int amount);                         // 0x004E5440
@@ -304,7 +305,7 @@ public:
     BuildingClass *Find_Building(int type, int zone);      // 0x004E8560 (zone -1: any)
     int Which_Zone(CoordStruct const &coord) const;        // 0x004EAD40
     int Which_Zone(ObjectClass const *object) const;       // 0x004EAEB0
-    int Which_Zone(CellStruct const &cell) const;          // 0x004EAEF0
+    int Which_Zone(Cell const &cell) const;          // 0x004EAEF0
     bool unknown_func_4e90c0(int arg1);                    // 0x004E90C0
     void unknown_func_4e5dc0(int cell, int amount);        // 0x004E5DC0
     bool unknown_func_4e7580(ObjectClass *object, bool arg2);   // 0x004E7580
@@ -320,8 +321,8 @@ public:
     bool unknown_func_4ed2b0(WaypointClass *waypoint, int *path, char *position);   // 0x004ED2B0
     void unknown_func_4ecfb0(CoordStruct const &coord);    // 0x004ECFB0
     void unknown_func_4eeba0(int amount, HouseClass *house);   // 0x004EEBA0 (anger)
-    bool unknown_func_4ed140(CellStruct const &cell);      // 0x004ED140 (no other path has a waypoint there)
-    WaypointClass *unknown_func_4ed200(CellStruct const &cell);   // 0x004ED200 (a waypoint in the cell, else 0)
+    bool unknown_func_4ed140(Cell const &cell);      // 0x004ED140 (no other path has a waypoint there)
+    WaypointClass *unknown_func_4ed200(Cell const &cell);   // 0x004ED200 (a waypoint in the cell, else 0)
     void unknown_func_4eaba0(TechnoClass *techno);         // 0x004EABA0
     void unknown_func_4e8640();                            // 0x004E8640 (BuildingClass slot 52)
     AbstractClass *unknown_func_4eb360(CoordStruct const &coord);   // 0x004EB360 (a target near a coordinate; AircraftClass slot 129)
@@ -480,7 +481,7 @@ public:
     bool unknown_5303;                                    // +0x05303
     bool unknown_5304;                                    // +0x05304
     ObjectClass *unknown_5308;                            // +0x05308 (0x004E77A0)
-    CellStruct unknown_530c;                              // +0x0530C (a marked cell; cleared by 0x004E7580)
+    Cell unknown_530c;                              // +0x0530C (a marked cell; cleared by 0x004E7580)
     int unknown_5310[20];                                 // +0x05310 (per house index: units/infantry/aircraft killed of that house; TechnoClass slot 55)
     int unknown_5360;                                     // +0x05360
     int unknown_5364[20];                                 // +0x05364 (per house index: buildings killed; TechnoClass slot 55)

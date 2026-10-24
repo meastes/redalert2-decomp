@@ -29,7 +29,7 @@ bool HouseClass::unknown_func_4e7580(ObjectClass *object, bool arg2)
                 unknown_5308 = 0;
             }
         } else {
-            CellStruct cell = Coord_Cell(object->Center_Coord());
+            Cell cell = Coord_Cell(object->Center_Coord());
             if (Map.Unknown_0054AAB0(cell)) {
                 result = ((UnknownCellView *)&Map[cell])->unknown_func_478720();
                 if (result && unknown_5308 == object) {

@@ -56,7 +56,7 @@ int FootClass::unknown_slot95(RadioClass *from, int message, long &param)
         return 1;
     case 18:
         if (param != 0) {
-            CellStruct cell = Coord_Cell(((AbstractClass *)param)->Center_Coord());
+            Cell cell = Coord_Cell(((AbstractClass *)param)->Center_Coord());
             if (unknown_slot104() == cell) {
                 return 20;
             }

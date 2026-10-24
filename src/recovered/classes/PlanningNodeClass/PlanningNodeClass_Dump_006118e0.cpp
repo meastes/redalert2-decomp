@@ -21,7 +21,7 @@ void PlanningNodeClass::Dump() const
             if (member->BranchIndex == b) {
                 TechnoClass *techno = member->Owner;
                 char const *name = techno->Class_Of()->ID;
-                CellStruct cell = techno->unknown_slot104();
+                Cell cell = techno->unknown_slot104();
                 Debug_Printf("  Member [%s];  Cell location[%d, %d]\n", name, cell.X, cell.Y);
             }
         }
@@ -37,7 +37,7 @@ void PlanningNodeClass::Dump() const
             if (member->unknown_0c) {
                 TechnoClass *techno = member->Owner;
                 char const *name = techno->Class_Of()->ID;
-                CellStruct cell = techno->unknown_slot104();
+                Cell cell = techno->unknown_slot104();
                 Debug_Printf("  Member [%s];  Cell location[%d, %d]\n", name, cell.X, cell.Y);
             }
         }

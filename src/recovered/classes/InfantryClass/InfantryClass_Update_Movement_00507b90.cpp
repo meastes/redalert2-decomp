@@ -7,7 +7,7 @@
 // @ref ?Release_Held@UnknownPersistPtr@@QAEXXZ=004a4d00
 // @ref _CLSID_JumpjetLocomotionClass=007a2000
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0054F7C0@MapClass@@QAE_NABUCellStruct@@0H_NE1@Z=0054f7c0
+// @ref ?Unknown_0054F7C0@MapClass@@QAE_NABVCell@@0H_NE1@Z=0054f7c0
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
 extern "C" GUID const CLSID_JumpjetLocomotionClass;
 void InfantryClass::Update_Movement_00507b90()
@@ -21,12 +21,12 @@ void InfantryClass::Update_Movement_00507b90()
         }
     }
     if (unknown_494 != 0) {
-        CellStruct target_cell = Coord_Cell(unknown_494->unknown_slot19(this));
+        Cell target_cell = Coord_Cell(unknown_494->unknown_slot19(this));
         if (unknown_5c4 && unknown_slot101(unknown_slot107(), -1, -1, 0, 1) == 7) {
             goto select_sequence;
         }
         if (!Locomotor.Checked()->Is_Moving() && !unknown_370 && unknown_494 != 0 && unknown_32d) {
-            CellStruct current_cell = Coord_Cell(unknown_slot19(0));
+            Cell current_cell = Coord_Cell(unknown_slot19(0));
             if (!Map.Unknown_0054F7C0(current_cell, target_cell, Type->MovementZone,
             unknown_slot46(0), (unsigned char)((Map[target_cell].unknown_140 >> 8) & 1), unknown_slot189())
             && !Type->Infiltrate && unknown_slot91() != 7) {

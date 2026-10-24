@@ -1,9 +1,9 @@
-// WaypointClass *HouseClass::unknown_func_4ed200(CellStruct const &cell) (0x004ED200)
+// WaypointClass *HouseClass::unknown_func_4ed200(Cell const &cell) (0x004ED200)
 // The waypoint of any path in the cell, else 0 (making missing
 // paths).
 #include "shared/techno.hpp"
 
-WaypointClass *HouseClass::unknown_func_4ed200(CellStruct const &cell)
+WaypointClass *HouseClass::unknown_func_4ed200(Cell const &cell)
 {
     for (int index = 0; index < 12; index++) {
         if (WaypointPaths[index] == 0) {

@@ -41,7 +41,7 @@ public:
 
     virtual bool __stdcall Is_Moving();                                         // 0x006EFC30
     virtual CoordStruct __stdcall Destination();                                // 0x006EFC70
-    virtual int __stdcall Can_Enter_Cell(CellStruct cell);                      // 0x006F1230
+    virtual int __stdcall Can_Enter_Cell(Cell cell);                      // 0x006F1230
     virtual bool __stdcall Is_To_Have_Shadow();                                 // 0x006F1200
     virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x006F0CE0
     virtual int __stdcall Visual_Character(bool raw);                           // 0x006F0390

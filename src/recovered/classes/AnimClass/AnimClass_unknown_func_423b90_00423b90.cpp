@@ -1,4 +1,4 @@
-// bool AnimClass::unknown_func_423b90(CellStruct const &where) (0x00423B90)
+// bool AnimClass::unknown_func_423b90(Cell const &where) (0x00423B90)
 // Whether the animation may come down in a cell: over a bridge-like cell
 // (flag 0x100) well above its level only when it is free (+0x128 & 0xE0);
 // otherwise not on land types 3, 4 and 10, not on an overlay of the
@@ -8,7 +8,7 @@
 #include "shared/map_view.hpp"
 // @ref ?unknown_overlay_types_a35de8@@3V?$DynamicVectorClass@PAVUnknownOverlayType@@@@A=00a35de8
 
-bool AnimClass::unknown_func_423b90(CellStruct const &where)
+bool AnimClass::unknown_func_423b90(Cell const &where)
 {
     UnknownAnimCell *cell = (UnknownAnimCell *)&Map[where];
     CoordStruct coord;

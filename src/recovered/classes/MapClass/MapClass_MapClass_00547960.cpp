@@ -10,10 +10,10 @@ MapClass::MapClass()
 {
     unknown_144 = 13;
 }
-// @ref ??0?$VectorClass@UCellStruct@@@@QAE@IPBUCellStruct@@@Z=0042d4a0
+// @ref ??0?$VectorClass@VCell@@@@QAE@IPBVCell@@@Z=0042d4a0
 // @ref ??0?$VectorClass@USubzoneTrackingStruct@@@@QAE@IPBUSubzoneTrackingStruct@@@Z=0056cc40
 // @ref ??0?$VectorClass@UZoneConnectionClass@@@@QAE@IPBUZoneConnectionClass@@@Z=0056cb90
-// @ref ??_7?$DynamicVectorClass@UCellStruct@@@@6B@=0079c5a0
+// @ref ??_7?$DynamicVectorClass@VCell@@@@6B@=0079c5a0
 // @ref ??_7?$DynamicVectorClass@USubzoneTrackingStruct@@@@6B@=007a59d8
 // @ref ??_7?$DynamicVectorClass@UZoneConnectionClass@@@@6B@=007a59f8
 // @ref ??_7?$VectorClass@PAVCellClass@@@@6B@=007a59b8

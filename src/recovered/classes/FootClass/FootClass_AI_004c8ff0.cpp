@@ -93,7 +93,7 @@ void FootClass::AI()
     }
     unknown_59d = false;
     if (Frame % Rules->unknown_144c == 0 && !unknown_slot32()->ImmuneToRadiation && !unknown_slot21()) {
-        CellStruct cell = Coord_Cell(Center_Coord());
+        Cell cell = Coord_Cell(Center_Coord());
         int amount = Map_Cell_At(cell)->Unknown_0047CE70();
         if (amount > 0) {
             int damage = (int)(amount * Rules->unknown_1460);

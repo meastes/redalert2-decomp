@@ -22,7 +22,7 @@
 //   +0x114  unsigned char AnimFrame, +0x115 unsigned char AnimRateCounter
 //   +0x118  WeaponTypeClass *WeaponType    (swizzled; 0x00463BA0/0x00463BB0)
 //   +0x11C  CoordStruct SourceCoords, +0x128 CoordStruct TargetCoords
-//   +0x134  CellStruct LastMapCoords (-1, -1)
+//   +0x134  Cell LastMapCoords (-1, -1)
 //   +0x138  int DamageMultiplier (0x100 after Construct)
 //   +0x13C  AnimClass *NextAnim            (swizzled)
 //   +0x140  bool SpawnNextAnim, +0x144 int Range
@@ -115,12 +115,12 @@ struct UnknownTechnoView {
 inline UnknownBulletTypeView *Type_View(BulletTypeClass *type) { return (UnknownBulletTypeView *)type; }
 inline UnknownTechnoView *Techno_View(TechnoClass *techno) { return (UnknownTechnoView *)techno; }
 
-// The cell containing a coordinate, built with CellStruct's constructor
+// The cell containing a coordinate, built with Cell's constructor
 // (expanded out of line in Detach, 0x0042AD30; hypothesis for the header
 // helper's form).
-inline CellStruct Coord_Cell_Of(CoordStruct const &coord)
+inline Cell Coord_Cell_Of(CoordStruct const &coord)
 {
-    return CellStruct(coord.X / 256, coord.Y / 256);
+    return Cell(coord.X / 256, coord.Y / 256);
 }
 
 double __cdecl unknown_math_4ba600(double y, double x);  // 0x004BA600 (atan2-like; hypothesis)
@@ -173,7 +173,7 @@ public:
     virtual void AI();                                                  // 0x0045F710 slot 23
     virtual int unknown_slot29() const;                                 // 0x00461BF0 (layer)
     virtual ObjectTypeClass *Class_Of() const { return (ObjectTypeClass *)Type; }   // 0x00463EF0 slot 33 (inline)
-    virtual CellStruct const *unknown_slot64(int arg1);                 // 0x0045F690
+    virtual Cell const *unknown_slot64(int arg1);                 // 0x0045F690
     virtual void unknown_slot67(int arg1, int arg2);                    // 0x004610D0
     virtual bool unknown_slot71(int arg1);                              // 0x0045F6F0
     virtual int unknown_slot116();                                      // 0x00461040 (new: shape frame)
@@ -185,7 +185,7 @@ public:
     void unknown_func_461470();                                         // 0x00461470
     // Starts radiation at a cell, or adds to the site already there (no
     // callers: an out-of-line copy; YR names it ApplyRadiationToCell).
-    void unknown_func_463720(CellStruct cell, int spread, int level);  // 0x00463720
+    void unknown_func_463720(Cell cell, int spread, int level);  // 0x00463720
     // Whether the bullet must explode where it is (coord receives its
     // position; hypothesis: Westwood's Is_Forced_To_Explode): blocked by
     // cliffs or walls on its path, below the ground, past a flak target's
@@ -227,7 +227,7 @@ public:
     WeaponTypeClass *WeaponType;            // +0x118
     CoordStruct SourceCoords;               // +0x11C
     CoordStruct TargetCoords;               // +0x128
-    CellStruct LastMapCoords;               // +0x134
+    Cell LastMapCoords;               // +0x134
     int DamageMultiplier;                   // +0x138
     AnimClass *NextAnim;                    // +0x13C
     bool SpawnNextAnim;                     // +0x140

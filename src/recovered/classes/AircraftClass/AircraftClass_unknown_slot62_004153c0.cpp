@@ -7,12 +7,12 @@
 #include "shared/aircraft.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?unknown_facings_7ce4a8@@3QBHB=007ce4a8
 
 int AircraftClass::unknown_slot62(TechnoClass *techno)
 {
-    CellStruct cell(0, 0);
+    Cell cell(0, 0);
     int index;
     for (index = 0; index < 8; index++) {
         cell = Adjacent_Cell(unknown_slot104(), unknown_facings_7ce4a8[index]);

@@ -1,4 +1,4 @@
-// bool UnitClass::unknown_709790(CellStruct const *from, CellStruct const *to) (0x00709790)
+// bool UnitClass::unknown_709790(Cell const *from, Cell const *to) (0x00709790)
 // Whether the unit should be routed by the path estimator (hypothesis): true
 // unless slot 108 is non-negative, the map accepts the trip, the cells differ,
 // are further apart than 1 and closer than 12 (Chebyshev), both pass
@@ -7,12 +7,12 @@
 #include "shared/unit.hpp"
 #include "shared/techno_map.hpp"
 // @ref ?unknown_path_estimator_8315c8@@3UUnknownPathEstimator@@A=008315c8
-// @ref ?Unknown_0042AA30@UnknownPathEstimator@@QAEHABUCellStruct@@0PAVFootClass@@_N2H@Z=0042aa30
+// @ref ?Unknown_0042AA30@UnknownPathEstimator@@QAEHABVCell@@0PAVFootClass@@_N2H@Z=0042aa30
 
 extern "C" int __cdecl abs(int value);
 #pragma intrinsic(abs)
 
-bool UnitClass::unknown_709790(CellStruct const *from, CellStruct const *to)
+bool UnitClass::unknown_709790(Cell const *from, Cell const *to)
 {
     if (unknown_slot108() >= 0 && Map.Unknown_0054F7C0(*from, *to, 0, false, 0, false)) {
         if (from->X == to->X && from->Y == to->Y) {

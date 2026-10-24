@@ -9,7 +9,7 @@
 #include "shared/house.hpp"
 #include "shared/map_view.hpp"
 // @ref ?unknown_6d6e50@TechnoClass@@QAEXPAVAbstractClass@@@Z=006d6e50
-// @ref ?Unknown_004EB270@HouseClass@@QAE?AUCellStruct@@PAVFootClass@@@Z=004eb270
+// @ref ?Unknown_004EB270@HouseClass@@QAE?AVCell@@PAVFootClass@@@Z=004eb270
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
 // @ref __real@8@3fffc000000000000000=0079d568
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
@@ -44,7 +44,7 @@ int FootClass::unknown_slot144()
         }
         unknown_a8 = 1;
         {
-            CellStruct cell = House->Unknown_004EB270(this);
+            Cell cell = House->Unknown_004EB270(this);
             if (cell != unknown_geometry_k) {
                 unknown_slot260((AbstractClass *)&Map[cell], 1);
             } else {

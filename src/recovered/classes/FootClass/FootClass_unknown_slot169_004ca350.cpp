@@ -5,7 +5,7 @@
 
 bool FootClass::unknown_slot169(AbstractClass *target)
 {
-    CellStruct cell = Coord_Cell(target->unknown_slot19(this));
+    Cell cell = Coord_Cell(target->unknown_slot19(this));
     CoordStruct center(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
     return unknown_slot171(center);
 }

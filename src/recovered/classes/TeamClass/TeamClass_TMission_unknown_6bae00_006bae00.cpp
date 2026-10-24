@@ -12,7 +12,7 @@
 void TeamClass::TMission_unknown_6bae00(ScriptMissionClass const &mission, bool unknown)
 {
     if (unknown) {
-        unknown_func_6b79e0(&Map[CellStruct((short)(mission.Data % 128), (short)(mission.Data / 128))]);
+        unknown_func_6b79e0(&Map[Cell((short)(mission.Data % 128), (short)(mission.Data / 128))]);
     }
     unknown_func_6ba1a0();
 }

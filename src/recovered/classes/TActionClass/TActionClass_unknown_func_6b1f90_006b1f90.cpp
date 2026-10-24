@@ -5,7 +5,7 @@
 // @ref ?Disable@TriggerClass@@QAEXXZ=006edb70
 // @ref ?unknown_TriggerClass_list_00a40aa0@@3V?$DynamicVectorClass@PAVTriggerClass@@@@A=00a40aa0
 
-bool TActionClass::unknown_func_6b1f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, CellStruct *cell)
+bool TActionClass::unknown_func_6b1f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
     if (unknown_50 != 0) {
         for (int index = 0; index < unknown_TriggerClass_list_00a40aa0.Count(); index++) {

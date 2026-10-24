@@ -35,7 +35,7 @@ struct UnknownSuperView {
     char unknown_00[0x24];
     UnknownSuperTypeView *Type;             // +0x24 (SuperWeaponTypeClass)
     char unknown_28[0x4A - 0x28];
-    CellStruct unknown_4a;                  // +0x4A
+    Cell unknown_4a;                  // +0x4A
     char unknown_4e[0x55 - 0x4E];
     bool unknown_55;                        // +0x55
 

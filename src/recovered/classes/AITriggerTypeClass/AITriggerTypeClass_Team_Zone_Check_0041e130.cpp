@@ -7,16 +7,16 @@
 #include "shared/house.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Zone@MapClass@@QAEHABUCellStruct@@H_N@Z=0054f8f0
+// @ref ?Zone@MapClass@@QAEHABVCell@@H_N@Z=0054f8f0
 
 bool AITriggerTypeClass::Team_Zone_Check(TeamTypeClass *team, HouseClass *house, HouseClass *enemy) const
 {
     if (!team->unknown_e8 || enemy == 0) {
         return true;
     }
-    CellStruct house_cell = Coord_Cell(house->BaseCenter);
+    Cell house_cell = Coord_Cell(house->BaseCenter);
     int zone_type = team->unknown_e4;
-    CellStruct enemy_cell = Coord_Cell(enemy->BaseCenter);
+    Cell enemy_cell = Coord_Cell(enemy->BaseCenter);
     if (team->unknown_e9) {
         int enemy_zone = Map.Zone(enemy_cell, zone_type, false);
         if (Map.Zone(house_cell, zone_type, false) != enemy_zone) {

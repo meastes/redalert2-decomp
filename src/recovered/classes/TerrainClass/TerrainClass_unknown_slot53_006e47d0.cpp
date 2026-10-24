@@ -8,13 +8,13 @@
 // @ref ?unknown_slot53@ObjectClass@@UAE_NPBUCoordStruct@@H@Z=005d3890
 // @ref ?Unknown_006A29D0@Tactical@@QAE_NABUCoordStruct@@AAUPoint2D@@@Z=006a29d0
 // @ref ?unknown_tactical_83996c@@3PAVTactical@@A=0083996c
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?unknown_slot42@ObjectClass@@UBE?AUCoordStruct@@XZ=0041b270
 
 bool TerrainClass::unknown_slot53(CoordStruct const *coord, int dir)
 {
     if (ObjectClass::unknown_slot53(coord, dir)) {
-        CellStruct cell(coord->X / 256, coord->Y / 256);
+        Cell cell(coord->X / 256, coord->Y / 256);
         for (int facing = 0; facing < 8; facing++) {
             CellClass &next = Map[cell + AdjacentCell[facing & 7]];
             next.unknown_122++;

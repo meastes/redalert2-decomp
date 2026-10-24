@@ -1,4 +1,4 @@
-// void DisplayClass::Unknown_0049CDB0(CellStruct const &cell) (0x0049CDB0)
+// void DisplayClass::Unknown_0049CDB0(Cell const &cell) (0x0049CDB0)
 // Unmaps a cell on the map for layer 1: clears its mapped bits, sets its
 // layer-1 frame to 0xFE and redraws it when visible. Each neighbour the
 // tactical view reports as -2 while its frame is not 0xFE is unmapped in
@@ -8,16 +8,16 @@
 #include "shared/display.hpp"
 #include "shared/map_cell.hpp"
 #include "shared/tactical.hpp"
-// @ref ??AMapClass@@QAEAAVCellClass@@ABUCellStruct@@@Z=00548070
-// @ref ?Unknown_0054AAB0@MapClass@@QAE_NABUCellStruct@@@Z=0054aab0
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z=00548070
+// @ref ?Unknown_0054AAB0@MapClass@@QAE_NABVCell@@@Z=0054aab0
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?unknown_tactical_83996c@@3PAVTactical@@A=0083996c
 // @ref ?Unknown_006AADD0@Tactical@@QAEXPAVCellClass@@@Z=006aadd0
-// @ref ?Unknown_006A8D40@Tactical@@QAEHABUCellStruct@@H@Z=006a8d40
+// @ref ?Unknown_006A8D40@Tactical@@QAEHABVCell@@H@Z=006a8d40
 // @ref ?unknown_47bc80@CellClass@@QAEXXZ=0047bc80
-// @ref ?Unknown_0049CDB0@DisplayClass@@QAEXABUCellStruct@@@Z=0049cdb0
+// @ref ?Unknown_0049CDB0@DisplayClass@@QAEXABVCell@@@Z=0049cdb0
 
-void DisplayClass::Unknown_0049CDB0(CellStruct const &cell)
+void DisplayClass::Unknown_0049CDB0(Cell const &cell)
 {
     if (!Unknown_0054AAB0(cell)) {
         return;
@@ -33,9 +33,9 @@ void DisplayClass::Unknown_0049CDB0(CellStruct const &cell)
         unknown_tactical_83996c->Unknown_006AADD0(&target);
     }
     for (int facing = 0; facing < 8; facing++) {
-        CellStruct adjacent = Adjacent_Cell(cell, facing);
+        Cell adjacent = Adjacent_Cell(cell, facing);
         CellClass &next = (*this)[adjacent];
-        CellStruct where = next.MapCoords;
+        Cell where = next.MapCoords;
         int frame = unknown_tactical_83996c->Unknown_006A8D40(where, 1);
         if (frame == -2 && (char)next.unknown_121 != (char)frame) {
             Unknown_0049CDB0(adjacent);

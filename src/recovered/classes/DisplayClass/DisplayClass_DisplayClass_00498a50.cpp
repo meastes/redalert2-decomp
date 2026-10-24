@@ -5,7 +5,7 @@
 #include "shared/display.hpp"
 // @ref ??0MapClass@@QAE@XZ=00547960
 // @ref ??_7DisplayClass@@6B@=0079e91c
-// @ref ?unknown_cell_852610@@3UCellStruct@@A=00852610
+// @ref ?unknown_cell_852610@@3VCell@@A=00852610
 // @ref ?TransIconset@DisplayClass@@2PBXB=00852614
 // @ref ?ShadowShapes@DisplayClass@@2PBXB=00852934
 // @ref ?unknown_852630@DisplayClass@@2HA=00852630

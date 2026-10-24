@@ -57,9 +57,9 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x0052E0B0 slot 13
     virtual int unknown_slot16() const;                                 // 0x0052E6A0 (ArrayIndex)
     virtual CoordStruct unknown_slot27(CoordStruct const &coord) const; // 0x0052E090
-    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const;   // 0x0052DFE0
+    virtual bool unknown_slot32(Cell const &cell, HouseClass *house) const;   // 0x0052DFE0
     virtual ObjectClass *unknown_slot35(HouseClass *house) const;       // 0x0052E020
-    virtual CellStruct const *unknown_slot36(int arg1) const;           // 0x00529450
+    virtual Cell const *unknown_slot36(int arg1) const;           // 0x00529450
     virtual void *unknown_slot39() const;                               // 0x005293D0
 
     void unknown_func_52b560();                                         // 0x0052B560 (loads the image)

@@ -1,4 +1,4 @@
-// TerrainClass::TerrainClass(TerrainTypeClass *type, CellStruct const &cell) (0x006E33D0)
+// TerrainClass::TerrainClass(TerrainTypeClass *type, Cell const &cell) (0x006E33D0)
 // Takes the type's strength, places the object at the centre of the cell
 // (unless it is the zero cell; removed again when placement fails), resets
 // the animation timer and registers the object in the terrain list and the
@@ -16,7 +16,7 @@
 // @ref ??_7TerrainClass@@6BINoticeSink@@@=007ad3c4
 // @ref ??_7TerrainClass@@6BINoticeSource@@@=007ad3bc
 
-TerrainClass::TerrainClass(TerrainTypeClass *type, CellStruct const &cell) :
+TerrainClass::TerrainClass(TerrainTypeClass *type, Cell const &cell) :
     Class(type),
     unknown_b4(false),
     unknown_b5(false),

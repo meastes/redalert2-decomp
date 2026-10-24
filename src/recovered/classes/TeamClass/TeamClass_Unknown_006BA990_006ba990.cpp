@@ -8,8 +8,8 @@
 // @ref ?Has_Mission@ScriptClass@@QBE_NXZ=00668940
 // @ref ?Get_Current_Mission@ScriptClass@@QBE?AVScriptMissionClass@@XZ=00668870
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
-// @ref ?Get_Waypoint_Location@UnknownIDSource@@QBE?AUCellStruct@@H@Z=00663180
-// @ref ?Unknown_0055A660@MapClass@@QAE_NABUCellStruct@@_N@Z=0055a660
+// @ref ?Get_Waypoint_Location@UnknownIDSource@@QBE?AVCell@@H@Z=00663180
+// @ref ?Unknown_0055A660@MapClass@@QAE_NABVCell@@_N@Z=0055a660
 
 bool TeamClass::Unknown_006BA990()
 {

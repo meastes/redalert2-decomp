@@ -10,12 +10,12 @@
 #include "shared/map_view.hpp"
 #include "shared/techno_map.hpp"
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 
 BuildingClass *FootClass::unknown_4c45b0()
 {
     for (int facing = 0; facing < 8; facing++) {
-        CellStruct cell = AdjacentCell[facing & 7] + unknown_slot104();
+        Cell cell = AdjacentCell[facing & 7] + unknown_slot104();
         BuildingClass *building = Map_Cell_At(cell)->Unknown_004717B0();
         if (building != 0 && building->Type->Overpowerable && building->Owning_House() == Owning_House()) {
             return building;

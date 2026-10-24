@@ -117,7 +117,7 @@ public:
 
     virtual bool unknown_slot40() const;                                // 0x006DACB0 (true)
     virtual bool unknown_slot41() const;                                // 0x006DACC0
-    virtual bool unknown_slot42(CellStruct const &cell, HouseClass *house) const; // 0x006DE0E0
+    virtual bool unknown_slot42(Cell const &cell, HouseClass *house) const; // 0x006DE0E0
     virtual int Raw_Cost() const;                                       // 0x006DACE0 slot 43
     virtual int Repair_Cost() const;                                    // 0x006DAEC0 slot 44
     virtual int Repair_Step() const;                                    // 0x006DAF10 slot 45

@@ -1,4 +1,4 @@
-// void BuildingClass::unknown_slot288(CellStruct cell) (0x00450550, slot 288)
+// void BuildingClass::unknown_slot288(Cell cell) (0x00450550, slot 288)
 // The cells within the type's SensorsSight of a cell (this building's
 // own cell for the zero cell) for the owning house (0x0047C360): units there
 // are told (slot 238).
@@ -9,7 +9,7 @@
 // @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Unknown_0047C360@UnknownCellClass@@QAEXH@Z=0047c360
 
-void BuildingClass::unknown_slot288(CellStruct cell)
+void BuildingClass::unknown_slot288(Cell cell)
 {
     if (!unknown_slot195()) {
         return;
@@ -22,7 +22,7 @@ void BuildingClass::unknown_slot288(CellStruct cell)
     }
     for (int y = -range; y < range; y++) {
         for (int x = -range; x < range; x++) {
-            CellStruct spot = CellStruct(cell.X + x, cell.Y + y);
+            Cell spot = Cell(cell.X + x, cell.Y + y);
             if (x * x + y * y < range_squared) {
                 UnknownCellClass *object = Map_Cell_At(spot);
                 object->Unknown_0047C360(house);

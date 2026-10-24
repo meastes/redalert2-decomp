@@ -1,4 +1,4 @@
-// Map coordinates: CoordStruct (leptons, x/y/z) and CellStruct (cell x/y).
+// Map coordinates: CoordStruct (leptons, x/y/z) and Cell (cell x/y).
 // Layouts from AbstractClass/ObjectClass (Center_Coord returns a
 // CoordStruct) and the per-unit zero constants of
 // shared/unknown_geometry.hpp. Names follow Westwood's TS/RA2 vocabulary.
@@ -52,19 +52,20 @@ inline bool operator!=(CoordStruct const &left, CoordStruct const &right)
 }
 #endif
 
-struct CellStruct {
-    CellStruct() {}
-    CellStruct(short x, short y) : X(x), Y(y) {}
+class Cell {
+public:
+    Cell() {}
+    Cell(short x, short y) : X(x), Y(y) {}
     short X;
     short Y;
 };
 
-// Member-wise cell equality (VectorClass<CellStruct> ID lookups; formerly
+// Member-wise cell equality (VectorClass<Cell> ID lookups; formerly
 // duplicated in shared/map.hpp and shared/house.hpp).
 #ifndef RA2_CELLSTRUCT_COMPARE
 #define RA2_CELLSTRUCT_COMPARE
-inline bool operator==(CellStruct const &a, CellStruct const &b) { return a.X == b.X && a.Y == b.Y; }
-inline bool operator!=(CellStruct const &a, CellStruct const &b) { return !(a == b); }
+inline bool operator==(Cell const &a, Cell const &b) { return a.X == b.X && a.Y == b.Y; }
+inline bool operator!=(Cell const &a, Cell const &b) { return !(a == b); }
 #endif
 
 #endif

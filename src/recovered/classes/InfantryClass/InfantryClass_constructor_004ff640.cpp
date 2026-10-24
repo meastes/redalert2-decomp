@@ -52,10 +52,10 @@ InfantryClass::InfantryClass(InfantryTypeClass *type, HouseClass *house) :
 // Inline base copies: bindings from the original InfantryClass vtable slots.
 // @ref ?unknown_slot47@FootClass@@UAE_NXZ=0041b470
 // @ref ?unknown_slot48@TechnoClass@@UAE_NXZ=0041b410
-// @ref ?unknown_slot178@FootClass@@UAE?AUCellStruct@@XZ=0041b550
-// @ref ?unknown_slot179@FootClass@@UAEXUCellStruct@@@Z=0041b560
+// @ref ?unknown_slot178@FootClass@@UAE?AVCell@@XZ=0041b550
+// @ref ?unknown_slot179@FootClass@@UAEXVCell@@@Z=0041b560
 // @ref ?unknown_slot201@TechnoClass@@UAE_NXZ=006d8e80
 // @ref ?unknown_slot206@TechnoClass@@UAEHXZ=006d8e90
 // @ref ?unknown_slot284@FootClass@@UAE_NXZ=0041b460
-// @ref ?unknown_slot302@FootClass@@UAEXPBUCellStruct@@_N@Z=0041b530
+// @ref ?unknown_slot302@FootClass@@UAEXPBVCell@@_N@Z=0041b530
 // @ref ?unknown_slot305@FootClass@@UAEXH@Z=0041b540

@@ -43,10 +43,10 @@ bool UnitClass::unknown_slot122()
         ObjectClass *building = ((CellClass *)&Map[coord])->unknown_4717b0();
         if (building && ((UnknownUnitBuildingView *)building)->Type->WeaponsFactory) {
             CoordStruct where = building->Coord;
-            CellStruct factory = Coord_Cell(where);
+            Cell factory = Coord_Cell(where);
             CoordStruct here = Coord;
-            CellStruct cell = Coord_Cell(here);
-            CellStruct delta(cell.X - factory.X, cell.Y - factory.Y);
+            Cell cell = Coord_Cell(here);
+            Cell delta(cell.X - factory.X, cell.Y - factory.Y);
             if (delta.X == 0 && delta.Y == 1) {
                 return false;
             }

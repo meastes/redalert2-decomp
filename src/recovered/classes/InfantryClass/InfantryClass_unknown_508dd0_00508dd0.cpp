@@ -1,4 +1,4 @@
-// bool InfantryClass::unknown_508dd0(CellStruct const *from, CellStruct const *to) (0x00508DD0)
+// bool InfantryClass::unknown_508dd0(Cell const *from, Cell const *to) (0x00508DD0)
 // False under the owner's 0x0051FC80 condition, true at once when slot 108
 // is positive; false for a 0x004F52F0 owner whose start cell passes
 // 0x00479CF0. Otherwise true when the two cells are not connected
@@ -9,14 +9,14 @@
 #include "shared/map_view.hpp"
 #include "shared/techno_map.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0054F7C0@MapClass@@QAE_NABUCellStruct@@0H_NE1@Z=0054f7c0
+// @ref ?Unknown_0054F7C0@MapClass@@QAE_NABVCell@@0H_NE1@Z=0054f7c0
 // @ref ?Unknown_0051FC80@HouseClass@@QAE_NXZ=0051fc80
 // @ref ?Unknown_004F52F0@HouseClass@@QAE_NXZ=004f52f0
 // @ref ?Unknown_00479CF0@UnknownCellClass@@QAE_NXZ=00479cf0
-// @ref ?Unknown_0042AA30@UnknownPathEstimator@@QAEHABUCellStruct@@0PAVFootClass@@_N2H@Z=0042aa30
+// @ref ?Unknown_0042AA30@UnknownPathEstimator@@QAEHABVCell@@0PAVFootClass@@_N2H@Z=0042aa30
 // @ref ?unknown_path_estimator_8315c8@@3UUnknownPathEstimator@@A=008315c8
 
-bool InfantryClass::unknown_508dd0(CellStruct const *from, CellStruct const *to)
+bool InfantryClass::unknown_508dd0(Cell const *from, Cell const *to)
 {
     unknown_slot108();
     if (House->Unknown_0051FC80()) {

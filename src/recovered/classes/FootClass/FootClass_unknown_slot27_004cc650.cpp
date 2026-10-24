@@ -1,4 +1,4 @@
-// int FootClass::unknown_slot27(CellStruct const *cell, bool arg2, int arg3) (0x004CC650)
+// int FootClass::unknown_slot27(Cell const *cell, bool arg2, int arg3) (0x004CC650)
 // TechnoClass's answer, except that at the centre of the cell (raised to
 // the ground and by a bridge's height) passing the map test 0x00568140 a
 // nonzero answer becomes 2, or 1 for a MoveToShroud type when the map test
@@ -6,9 +6,9 @@
 #include "shared/foot.hpp"
 #include "shared/locomotion.hpp"
 #include "shared/techno_type.hpp"
-// @ref ?unknown_slot27@TechnoClass@@UAEHPBUCellStruct@@_NH@Z=006ccce0
+// @ref ?unknown_slot27@TechnoClass@@UAEHPBVCell@@_NH@Z=006ccce0
 
-int FootClass::unknown_slot27(CellStruct const *cell, bool arg2, int arg3)
+int FootClass::unknown_slot27(Cell const *cell, bool arg2, int arg3)
 {
     int result = TechnoClass::unknown_slot27(cell, arg2, arg3);
     CoordStruct coord(cell->X * 256 + 128, cell->Y * 256 + 128, 0);

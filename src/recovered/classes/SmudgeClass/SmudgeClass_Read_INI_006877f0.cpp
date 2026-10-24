@@ -22,7 +22,7 @@ void __fastcall SmudgeClass::Read_INI(CCINIClass &ini)
         if (type != -1) {
             char *token = strtok(0, ",");
             if (token != 0) {
-                CellStruct cell;
+                Cell cell;
                 short x = atoi(token);
                 cell.Y = atoi(strtok(0, ","));
                 cell.X = x;

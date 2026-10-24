@@ -23,7 +23,7 @@
 // @ref _unknown_a40774=00a40774
 // @ref ?unknown_84ed10@@3HA=0084ed10
 // @ref _unknown_flag_a40958=00a40958
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?Unknown_00475960@UnknownBuildingCell52@@QAEXH@Z=00475960
 // @ref ?Unknown_00475FE0@UnknownBuildingCell52@@QAEXH@Z=00475fe0
 // @ref ?unknown_overlay_types_a35de8@@3V?$DynamicVectorClass@PAVUnknownOverlayType@@@@A=00a35de8
@@ -48,12 +48,12 @@ extern bool unknown_flag_8339e8;
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern CellStruct const AdjacentCell[8];
+extern Cell const AdjacentCell[8];
 // The cell next to `cell` toward an 8-way facing.
-inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
-    CellStruct const &offset = AdjacentCell[facing & 7];
-    return CellStruct(cell.X + offset.X, cell.Y + offset.Y);
+    Cell const &offset = AdjacentCell[facing & 7];
+    return Cell(cell.X + offset.X, cell.Y + offset.Y);
 }
 #endif
 
@@ -71,12 +71,12 @@ public:
     char unknown_122;                           // +0x122 (buildings counting on the cell)
 };
 
-// Member-wise cell sum (as shared/cell.hpp's proposed CellStruct::operator+).
+// Member-wise cell sum (as shared/cell.hpp's proposed Cell::operator+).
 #ifndef RA2_CELLSTRUCT_PLUS
 #define RA2_CELLSTRUCT_PLUS
-inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
+inline Cell operator+(Cell const &left, Cell const &right)
 {
-    return CellStruct(left.X + right.X, left.Y + right.Y);
+    return Cell(left.X + right.X, left.Y + right.Y);
 }
 #endif
 
@@ -86,7 +86,7 @@ bool BuildingClass::unknown_slot52()
 {
     bool threat_node = false;
     CoordStruct center = Coord;
-    CellStruct cell = Coord_Cell(center);
+    Cell cell = Coord_Cell(center);
     bool result;
     if (!unknown_76 && Type != 0) {
         int index;
@@ -143,21 +143,21 @@ bool BuildingClass::unknown_slot52()
             }
         }
         if (Type == Rules->unknown_77c || Type == Rules->unknown_784) {
-            MAP_CELL(CellStruct(cell.X - 1, cell.Y)).Unknown_00475960(0);
-            MAP_CELL(CellStruct(cell.X + 3, cell.Y)).Unknown_00475960(0);
+            MAP_CELL(Cell(cell.X - 1, cell.Y)).Unknown_00475960(0);
+            MAP_CELL(Cell(cell.X + 3, cell.Y)).Unknown_00475960(0);
         }
         if (Type == Rules->unknown_780 || Type == Rules->unknown_788) {
-            MAP_CELL(CellStruct(cell.X, cell.Y - 1)).Unknown_00475960(0);
-            MAP_CELL(CellStruct(cell.X, cell.Y + 3)).Unknown_00475960(0);
+            MAP_CELL(Cell(cell.X, cell.Y - 1)).Unknown_00475960(0);
+            MAP_CELL(Cell(cell.X, cell.Y + 3)).Unknown_00475960(0);
         }
         if (Type->unknown_bf0 == 0) {
             int width = Type->Width();
             int height = Type->Foundation_Height(false);
-            CellStruct base = unknown_slot104();
+            Cell base = unknown_slot104();
             for (int y = 0; y < height + 2; y++) {
                 for (int x = 0; x < width + 2; x++) {
-                    CellStruct corner(base.X - 1, base.Y - 1);
-                    UnknownBuildingCell52 &spot = MAP_CELL(corner + CellStruct(x, y));
+                    Cell corner(base.X - 1, base.Y - 1);
+                    UnknownBuildingCell52 &spot = MAP_CELL(corner + Cell(x, y));
                     spot.unknown_122--;
                 }
             }

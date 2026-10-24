@@ -27,9 +27,9 @@ class NoInitClass;
 
 // The map interface the game objects query (IID 0x007A2C28
 // {96F02EC7-6FE8-11D1-B6FD-00A024DDAFD1}); MapClass implements Is_Visible
-// (0x00547FA0, __stdcall, one 4-byte CellStruct).
+// (0x00547FA0, __stdcall, one 4-byte Cell).
 struct __declspec(novtable) IGameMap : public IUnknown {
-    virtual long __stdcall Is_Visible(CellStruct cell) = 0;                    // slot 3 (+0x0C)
+    virtual long __stdcall Is_Visible(Cell cell) = 0;                    // slot 3 (+0x0C)
 };
 
 extern "C" GUID const IID_IGameMap;     // 0x007A2C28

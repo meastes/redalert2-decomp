@@ -7,7 +7,7 @@
 // @ref ?Unknown_0055A550@MapClass@@QAEXXZ=0055a550
 // @ref ?Unknown_0055A490@MapClass@@QAEPAVCellClass@@XZ=0055a490
 // @ref ?Unknown_0049E110@DisplayClass@@QAEX_N0@Z=0049e110
-// @ref ?Unknown_0049CDB0@DisplayClass@@QAEXABUCellStruct@@@Z=0049cdb0
+// @ref ?Unknown_0049CDB0@DisplayClass@@QAEXABVCell@@@Z=0049cdb0
 
 void DisplayClass::Unknown_0049CD20()
 {
@@ -22,7 +22,7 @@ void DisplayClass::Unknown_0049CD20()
     for (CellClass *marked = Unknown_0055A490(); marked != 0; marked = Unknown_0055A490()) {
         if (marked->unknown_140 & 0x40) {
             marked->unknown_140 &= ~0x40;
-            CellStruct where = marked->MapCoords;
+            Cell where = marked->MapCoords;
             Unknown_0049CDB0(where);
         }
     }

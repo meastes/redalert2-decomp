@@ -24,7 +24,7 @@ extern int unknown_placing_house_7e8a8c;
 
 class OverlayClass : public ObjectClass {
 public:
-    OverlayClass(OverlayTypeClass *type, CellStruct const &cell, int house = -1);   // 0x005DA7D0
+    OverlayClass(OverlayTypeClass *type, Cell const &cell, int house = -1);   // 0x005DA7D0
     OverlayClass(NoInitClass const &noinit) : ObjectClass(noinit) {}    // inline (Load)
     virtual ~OverlayClass();                                            // 0x005DA8D0
 

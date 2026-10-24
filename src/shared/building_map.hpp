@@ -16,7 +16,7 @@
 class CellClass;
 #ifndef RA2_CELL_AT_CELL
 #define RA2_CELL_AT_CELL
-inline CellClass &Cell_At(CellStruct cell)
+inline CellClass &Cell_At(Cell cell)
 {
     return Map[cell];
 }

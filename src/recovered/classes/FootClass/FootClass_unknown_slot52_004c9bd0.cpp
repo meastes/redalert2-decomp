@@ -13,7 +13,7 @@
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?unknown_a40774@@3HA=00a40774
 // @ref ?Unknown_00405FE0@UnknownAudioController@@QAEXXZ=00405fe0
 // @ref ?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A=00839ea0
@@ -23,7 +23,7 @@
 bool FootClass::unknown_slot52()
 {
     if (!unknown_76 && unknown_slot32() != 0) {
-        CellStruct cell = unknown_454;
+        Cell cell = unknown_454;
         for (int facing = 0; facing < 8; facing++) {
             UnknownCellClass *next = (UnknownCellClass *)&Map[Adjacent_Cell(cell, facing)];
             next->unknown_122--;

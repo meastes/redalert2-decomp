@@ -47,7 +47,7 @@
 // @ref ?unknown_slot103@ObjectClass@@UAEXABUCoordStruct@@@Z=005d51c0
 // @ref ?unknown_slot104@ObjectClass@@UAEHH@Z=0041b320
 // @ref ?unknown_slot105@ObjectClass@@UAEPAVAbstractClass@@XZ=005d51e0
-// @ref ?unknown_slot106@ObjectClass@@UBE?AUCellStruct@@XZ=005d5240
+// @ref ?unknown_slot106@ObjectClass@@UBE?AVCell@@XZ=005d5240
 // @ref ?unknown_slot107@ObjectClass@@UBEHXZ=005d5290
 // @ref ?unknown_slot108@ObjectClass@@UBEHXZ=005d4810
 // @ref ?unknown_slot109@ObjectClass@@UAEXH@Z=005d4860
@@ -66,7 +66,7 @@
 // @ref ?unknown_slot24@ObjectClass@@UAE_NXZ=00423d10
 // @ref ?unknown_slot25@ObjectClass@@UAEHHH@Z=00423d20
 // @ref ?unknown_slot26@ObjectClass@@UAEPAXXZ=005d27b0
-// @ref ?unknown_slot27@ObjectClass@@UAEHPBUCellStruct@@_NH@Z=005d2bb0
+// @ref ?unknown_slot27@ObjectClass@@UAEHPBVCell@@_NH@Z=005d2bb0
 // @ref ?unknown_slot28@ObjectClass@@UAEHPAV1@H@Z=005d2ba0
 // @ref ?unknown_slot29@VoxelAnimClass@@UBEHXZ=0070dda0
 // @ref ?unknown_slot30@ObjectClass@@UBE_NXZ=005d5490
@@ -101,7 +101,7 @@
 // @ref ?unknown_slot61@ObjectClass@@UAEXXZ=005d2c60
 // @ref ?unknown_slot62@ObjectClass@@UAEHPAVTechnoClass@@@Z=005d2c70
 // @ref ?unknown_slot63@ObjectClass@@UAE_NPAVRect@@_N1@Z=0070cf70
-// @ref ?unknown_slot64@VoxelAnimClass@@UAEPBUCellStruct@@H@Z=0070df80
+// @ref ?unknown_slot64@VoxelAnimClass@@UAEPBVCell@@H@Z=0070df80
 // @ref ?unknown_slot65@ObjectClass@@UAEXHH@Z=00423dc0
 // @ref ?unknown_slot66@ObjectClass@@UAEXHH@Z=00423dd0
 // @ref ?unknown_slot67@ObjectClass@@UAEXHH@Z=0070cfc0

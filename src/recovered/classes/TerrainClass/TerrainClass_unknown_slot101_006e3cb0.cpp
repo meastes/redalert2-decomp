@@ -9,18 +9,18 @@
 // @ref ?Unknown_004718B0@UnknownPlacementCellView@@QAE_NHPBVTechnoTypeClass@@PAVHouseClass@@@Z=004718b0
 struct UnknownTerrainCellArg {
     char unknown_00[0x24];
-    CellStruct MapCoords;                   // +0x24
+    Cell MapCoords;                   // +0x24
 };
 
-static inline bool Is_List_End(CellStruct const *offset)
+static inline bool Is_List_End(Cell const *offset)
 {
     return offset->X == 0x7FFF && offset->Y == 0x7FFF;
 }
 
 int TerrainClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-    CellStruct const *offset = unknown_slot64(0);
-    CellStruct cell = ((UnknownTerrainCellArg *)arg1)->MapCoords;
+    Cell const *offset = unknown_slot64(0);
+    Cell cell = ((UnknownTerrainCellArg *)arg1)->MapCoords;
     while (!Is_List_End(offset)) {
         if (Class->WaterBound) {
             if (!((UnknownPlacementCellView &)Map[*offset++ + cell]).Unknown_004718B0(5, 0, 0)) {

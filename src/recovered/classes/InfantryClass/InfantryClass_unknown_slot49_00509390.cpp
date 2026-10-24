@@ -11,7 +11,7 @@
 bool InfantryClass::unknown_slot49(HouseClass *house)
 {
     if (unknown_slot48()) {
-        CellStruct cell = Coord_Cell(Center_Coord());
+        Cell cell = Coord_Cell(Center_Coord());
         UnknownCellClass *object = (UnknownCellClass *)&Map[cell];
         if (!House->Is_Ally(house) && !object->unknown_47c300(house->ArrayIndex)) {
             if (unknown_410 == house || unknown_410 == 0 || house->Is_Ally(unknown_410)) {

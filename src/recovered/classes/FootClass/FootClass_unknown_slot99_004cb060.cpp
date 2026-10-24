@@ -15,7 +15,7 @@ void FootClass::unknown_slot99(int path, char waypoint)
     } else {
         unknown_418 = -1;
         unknown_576 = 0;
-        unknown_420 = CellStruct(0, 0);
+        unknown_420 = Cell(0, 0);
     }
-    unknown_41c = CellStruct(0, 0);
+    unknown_41c = Cell(0, 0);
 }

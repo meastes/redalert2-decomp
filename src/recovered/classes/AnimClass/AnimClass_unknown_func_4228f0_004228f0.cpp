@@ -16,7 +16,7 @@
 
 void AnimClass::unknown_func_4228f0()
 {
-    CellStruct where = Coord_Cell(Center_Coord());
+    Cell where = Coord_Cell(Center_Coord());
     UnknownAnimCell *cell = (UnknownAnimCell *)&Map[where];
     int width = 30;
     int height = 30;

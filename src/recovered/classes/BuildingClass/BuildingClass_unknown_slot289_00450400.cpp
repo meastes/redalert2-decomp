@@ -1,4 +1,4 @@
-// void BuildingClass::unknown_slot289(CellStruct cell) (0x00450400, slot 289)
+// void BuildingClass::unknown_slot289(Cell cell) (0x00450400, slot 289)
 // The cells within the type's CloakRadiusInCells of a cell (this building's
 // own cell for the zero cell) for the owning house (0x0047C370): units there
 // are told (slot 238).
@@ -9,7 +9,7 @@
 // @ref ?Map@@3VMouseClass@@A=008324e0
 // @ref ?Unknown_0047C370@UnknownCellClass@@QAEXH@Z=0047c370
 
-void BuildingClass::unknown_slot289(CellStruct cell)
+void BuildingClass::unknown_slot289(Cell cell)
 {
     int range = Type->CloakRadiusInCells;
     int range_squared = range * range;
@@ -19,7 +19,7 @@ void BuildingClass::unknown_slot289(CellStruct cell)
     }
     for (int y = -range; y < range; y++) {
         for (int x = -range; x < range; x++) {
-            CellStruct spot = CellStruct(cell.X + x, cell.Y + y);
+            Cell spot = Cell(cell.X + x, cell.Y + y);
             if (x * x + y * y < range_squared) {
                 UnknownCellClass *object = Map_Cell_At(spot);
                 object->Unknown_0047C370(house);

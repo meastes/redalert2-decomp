@@ -1,4 +1,4 @@
-// void FootClass::unknown_slot285(CellStruct cell) (0x004CD0C0)
+// void FootClass::unknown_slot285(Cell cell) (0x004CD0C0)
 // Enters the cells within the type's SensorsSight of a cell (the unit's own
 // cell for the zero cell) for the owning house (0x0047C360):
 // units there are told (slot 238) and a building of another house than the
@@ -12,7 +12,7 @@
 // @ref ?Unknown_004717B0@UnknownCellClass@@QAEPAVBuildingClass@@XZ=004717b0
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 
-void FootClass::unknown_slot285(CellStruct cell)
+void FootClass::unknown_slot285(Cell cell)
 {
     int range = unknown_slot32()->SensorsSight;
     int range_squared = range * range;
@@ -22,7 +22,7 @@ void FootClass::unknown_slot285(CellStruct cell)
     }
     for (int y = -range; y < range; y++) {
         for (int x = -range; x < range; x++) {
-            CellStruct spot = CellStruct(cell.X + x, cell.Y + y);
+            Cell spot = Cell(cell.X + x, cell.Y + y);
             if (x * x + y * y < range_squared) {
                 UnknownCellClass *object = (UnknownCellClass *)&Map[spot];
                 object->Unknown_0047C360(house);

@@ -7,12 +7,12 @@
 #include "shared/vector_class.hpp"
 #include "shared/isometric_tile_type.hpp"
 #include "shared/isometric_tile.hpp"
-// @ref ??0IsometricTileClass@@QAE@HABUCellStruct@@@Z=00527ed0
+// @ref ??0IsometricTileClass@@QAE@HABVCell@@@Z=00527ed0
 // @ref ?unknown_func_52b560@IsometricTileTypeClass@@QAEXXZ=0052b560
-// @ref ?unknown_cell_a52eac@@3UCellStruct@@B=00a52eac
+// @ref ?unknown_cell_a52eac@@3VCell@@B=00a52eac
 
 // The "no cell" position (0x00A52EAC; hypothesis).
-extern CellStruct const unknown_cell_a52eac;
+extern Cell const unknown_cell_a52eac;
 
 ObjectClass *IsometricTileTypeClass::unknown_slot35(HouseClass *house) const
 {

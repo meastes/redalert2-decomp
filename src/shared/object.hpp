@@ -106,18 +106,18 @@ extern int unknown_game_mode_a3d298;
 
 // The type of ObjectClass::unknown_slot64's function-local static: a cell
 // with a user-declared destructor (its first use registers an exit thunk,
-// 0x005D44F0, which the geometry header's CellStruct statics do not; name
+// 0x005D44F0, which the geometry header's Cell statics do not; name
 // hypothesis).
 struct UnknownStaticCell {
-    UnknownStaticCell(CellStruct const &cell) : Cell(cell) {}
+    UnknownStaticCell(Cell const &cell) : Cell(cell) {}
     ~UnknownStaticCell() {}
-    CellStruct Cell;
+    ::Cell Cell;
 };
 
 // The cell containing a coordinate (256 leptons per cell).
-inline CellStruct Coord_Cell(CoordStruct const &coord)
+inline Cell Coord_Cell(CoordStruct const &coord)
 {
-    CellStruct cell;
+    Cell cell;
     cell.X = (short)(coord.X / 256);
     cell.Y = (short)(coord.Y / 256);
     return cell;
@@ -164,7 +164,7 @@ public:
     virtual bool unknown_slot24();                                         // slot 24 (+0x60) 0x423d10
     virtual int unknown_slot25(bool arg1, int arg2);                        // slot 25 (+0x64) 0x423d20
     virtual void *unknown_slot26();                                        // slot 26 (+0x68) 0x5d27b0
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);              // slot 27 (+0x6C) 0x5d2bb0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);              // slot 27 (+0x6C) 0x5d2bb0
     virtual int unknown_slot28(ObjectClass *object, int arg2);                        // slot 28 (+0x70) 0x5d2ba0
     virtual int unknown_slot29() const;                                    // slot 29 (+0x74) 0x5d2bc0
     virtual bool unknown_slot30() const;                                   // slot 30 (+0x78) 0x5d5490
@@ -201,7 +201,7 @@ public:
     virtual void unknown_slot61();                                         // slot 61 (+0xF4) 0x5d2c60
     virtual int unknown_slot62(TechnoClass *techno);                                  // slot 62 (+0xF8) 0x5d2c70
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);       // slot 63 (+0xFC) 0x5d34e0 (draws into bounds; hypothesis)
-    virtual CellStruct const *unknown_slot64(int arg1);                                // slot 64 (+0x100) 0x5d4470
+    virtual Cell const *unknown_slot64(int arg1);                                // slot 64 (+0x100) 0x5d4470
     virtual void unknown_slot65(int arg1, int arg2);                       // slot 65 (+0x104) 0x423dc0
     virtual void unknown_slot66(int arg1, int arg2);                       // slot 66 (+0x108) 0x423dd0
     virtual void unknown_slot67(int arg1, int arg2) {}                     // slot 67 (+0x10C) kept copy 0x595120 (Mission.cpp)
@@ -241,9 +241,9 @@ public:
     virtual int unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5); // slot 101 (+0x194) 0x423e00
     virtual int unknown_slot102(UnknownCellClass *from, int facing, int *level, bool *ramp, UnknownCellClass *to); // slot 102 (+0x198) 0x423e10
     virtual void unknown_slot103(CoordStruct const &coord);                // slot 103 (+0x19C) 0x5d51c0
-    virtual CellStruct unknown_slot104() const;                                 // slot 104 (+0x1A0) 0x41b320
+    virtual Cell unknown_slot104() const;                                 // slot 104 (+0x1A0) 0x41b320
     virtual AbstractClass *unknown_slot105();                                        // slot 105 (+0x1A4) 0x5d51e0
-    virtual CellStruct unknown_slot106() const;                                 // slot 106 (+0x1A8) 0x5d5240
+    virtual Cell unknown_slot106() const;                                 // slot 106 (+0x1A8) 0x5d5240
     virtual int unknown_slot107() const;                                   // slot 107 (+0x1AC) 0x5d5290
     virtual int unknown_slot108() const;                                   // slot 108 (+0x1B0) 0x5d4810
     virtual void unknown_slot109(int arg1);                                // slot 109 (+0x1B4) 0x5d4860

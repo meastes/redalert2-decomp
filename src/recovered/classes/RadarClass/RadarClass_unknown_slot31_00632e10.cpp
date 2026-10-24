@@ -28,7 +28,7 @@ HRESULT RadarClass::unknown_slot31(IStream *stream)
         return result;
     }
     for (index = 0; index < count; index++) {
-        result = stream->Write(&unknown_1220[index], sizeof(CellStruct), 0);
+        result = stream->Write(&unknown_1220[index], sizeof(Cell), 0);
         if (FAILED(result)) {
             return result;
         }

@@ -25,7 +25,7 @@ public:
     // A production event (type 0x10 from the strips; payload kind, id, naval).
     EventClass(int house, int type, int rtti, int id, int naval);                         // 0x004B6280
     // The same with a cell (type 0x0B: place).
-    EventClass(int house, int type, int rtti, int id, int naval, CellStruct const &cell);  // 0x004B63F0
+    EventClass(int house, int type, int rtti, int id, int naval, Cell const &cell);  // 0x004B63F0
 
     unsigned char Type;         // +0x00
     unsigned char unknown_01;   // +0x01
@@ -39,7 +39,7 @@ public:
     unsigned char &ByteAt(int offset) { return Data[offset - 0x07]; }
     short &ShortAt(int offset) { return *(short *)&Data[offset - 0x07]; }
     long &LongAt(int offset) { return *(long *)&Data[offset - 0x07]; }
-    CellStruct &CellAt(int offset) { return *(CellStruct *)&Data[offset - 0x07]; }
+    Cell &CellAt(int offset) { return *(Cell *)&Data[offset - 0x07]; }
 
     // An event about an object (0x004B5EF0; BuildingClass slot 77 queues
     // type 0x16 for itself).
@@ -48,7 +48,7 @@ public:
     // type 0x1E for itself and the target).
     EventClass(int house, int type, TargetClass target1, TargetClass target2);
     // An event with a long and a cell (0x004B62F0; fills +0x0B with -1 and +0x0F with 0).
-    EventClass(int house, int type, long a, CellStruct const &cell);
+    EventClass(int house, int type, long a, Cell const &cell);
     // Type 5 (0x004B61F0): like type 4 with two more longs.
     EventClass(int house, TargetClass whom, unsigned char mission, TargetClass target, TargetClass destination, long a, long b);
     // Type 0x18 (0x004B5EB0): one long.
@@ -56,7 +56,7 @@ public:
     // Type 4 (0x004B6170): a target, a mission byte and three more targets.
     EventClass(int house, TargetClass whom, unsigned char mission, TargetClass target, TargetClass destination, TargetClass follow);
     // The same with two longs (0x004B6370; +0x0F is 0).
-    EventClass(int house, int type, int a, int b, CellStruct const &cell);
+    EventClass(int house, int type, int a, int b, Cell const &cell);
 };
 #pragma pack(pop)
 

@@ -11,7 +11,7 @@
 //   +0x38  wchar_t const *unknown_0x38    the empty wide text (default constructor only)
 //   +0x3C  bool, +0x40 int, +0x44 int     zeroed; +0x40/+0x44 cleared again by Load
 //   +0x48  bool (true)
-//   +0x4A  CellStruct unknown_0x4A        copied from 0x00ABD768 (2-byte aligned)
+//   +0x4A  Cell unknown_0x4A        copied from 0x00ABD768 (2-byte aligned)
 //   +0x50  AnimClass *Anim                its Loops byte (+0x175) and ID are CRC'd
 //   +0x54  bool, +0x55..+0x58 bools       +0x54: Anim was detached; +0x57 cleared on recharge
 //   +0x5C  int (-1), +0x60 int (-1)
@@ -48,7 +48,7 @@ struct SuperStateStruct {
 
 // The super joins object.hpp's lists unknown_objects_ac0cb0 (0x00AC0CB0),
 // unknown_abstracts_ac0d08 and unknown_abstracts_ac0bf8.
-extern CellStruct const unknown_cell_abd768;                            // 0x00ABD768
+extern Cell const unknown_cell_abd768;                            // 0x00ABD768
 
 extern "C" GUID const CLSID_SuperClass;                         // 0x007A1AF0
 
@@ -82,7 +82,7 @@ public:
     wchar_t const *unknown_0x38;                // +0x38
     SuperStateStruct unknown_0x3C;              // +0x3C (+0x40 and +0x44 cleared again by Load)
     bool unknown_0x48;                          // +0x48
-    CellStruct unknown_0x4A;                    // +0x4A
+    Cell unknown_0x4A;                    // +0x4A
     AnimClass *Anim;                            // +0x50
     bool AnimDetached;                          // +0x54
     bool unknown_0x55;                          // +0x55

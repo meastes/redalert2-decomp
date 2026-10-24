@@ -121,7 +121,7 @@ public:
     virtual bool unknown_slot52();                                       // 0x00422ED0
     virtual void unknown_slot60();                                      // 0x00423070
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);    // 0x00420E20
-    virtual CellStruct const *unknown_slot64(int arg1);                 // 0x00421520 (no cell: a local static)
+    virtual Cell const *unknown_slot64(int arg1);                 // 0x00421520 (no cell: a local static)
     virtual void unknown_slot67(int arg1, int arg2);                    // 0x00420E50
     virtual bool unknown_slot71(int arg1);                              // 0x00421500
     virtual int unknown_slot110() const;                                // 0x004230E0
@@ -131,7 +131,7 @@ public:
     void Attach_To(ObjectClass *object);                                // 0x00422540 (name hypothesis)
     void unknown_func_4226d0();                                         // 0x004226D0 (start)
     CoordStruct unknown_func_4237b0();                                  // 0x004237B0 (a place to come down)
-    bool unknown_func_423b90(CellStruct const &cell);                   // 0x00423B90 (can it land in cell?)
+    bool unknown_func_423b90(Cell const &cell);                   // 0x00423B90 (can it land in cell?)
     void unknown_func_4228f0();                                         // 0x004228F0 (scorch / crater)
     void unknown_func_422f50();                                         // 0x00422F50 (vein damage)
     void unknown_func_422680(AbstractClass *value);                     // 0x00422680 (sets unknown_15c)
@@ -183,7 +183,7 @@ public:
 // and the flags it clears (+0x140; hypothesis: CellClass's flag word).
 struct UnknownAnimCell {
     char unknown_000[0x24];
-    CellStruct unknown_24;                  // +0x24 the cell's own position
+    Cell unknown_24;                  // +0x24 the cell's own position
     char unknown_028[0x44 - 0x28];
     int unknown_44;                         // +0x44 (0x7E: veins)
     char unknown_048[0xE4 - 0x48];
@@ -240,7 +240,7 @@ void __fastcall Unknown_0047E2C0(CoordStruct const &coord, int damage, int arg3,
 // Called from the bullets' AI (0x00422BA0; arg1 is not read): damages the
 // center of cell and, in game mode 0, has 0x004955D0
 // schedule unknown_481fb0 (hypotheses).
-void __fastcall Unknown_00422BA0(int arg1, CellStruct const &cell);
+void __fastcall Unknown_00422BA0(int arg1, Cell const &cell);
 // Gives every animated-tiberium animation the palette entry of its cell's
 // tiberium (0x00423C70; name hypothesis).
 void Unknown_00423C70();
@@ -251,7 +251,7 @@ extern int unknown_game_mode_a3d298;                // 0x00A3D298
 
 // The cell offsets of the eight facings (0x00851A70; shared/aircraft.hpp
 // declares the same table as AdjacentCell).
-extern CellStruct const unknown_adjacent_851a70[8];
+extern Cell const unknown_adjacent_851a70[8];
 
 // The distance of a cell offset (AnimClass 0x004237B0; hypothesis for the
 // helper's form).

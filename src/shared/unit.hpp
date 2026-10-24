@@ -85,7 +85,7 @@ public:
     virtual int Size_Of() const { return sizeof(UnitClass); }         // slot 12 0x0070A280 (inline)
     virtual void Compute_CRC(WWCRCEngine &crc) const;                 // slot 13 0x00707DF0
     virtual void AI();                                                // slot 23 0x006FB100
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x007041F0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);         // slot 27 0x007041F0
     virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x00703BD0
     virtual bool unknown_slot31();                                    // slot 31 0x00709A00
     virtual ObjectTypeClass *Class_Of() const;                        // slot 33 0x00705020
@@ -127,7 +127,7 @@ public:
     }
     virtual double unknown_slot165();                                 // slot 165 0x00705030
     virtual int unknown_slot166();                                    // slot 166 0x00704A20
-    virtual int unknown_slot182(AbstractClass *object, CellStruct *cell);          // slot 182 0x00704730
+    virtual int unknown_slot182(AbstractClass *object, Cell *cell);          // slot 182 0x00704730
     virtual UnknownFacingDir unknown_slot183();                             // slot 183 0x00704BB0
     virtual int unknown_slot184();                                    // slot 184 0x00704B00
     virtual bool unknown_slot201();                                   // slot 201 0x0070A240 (inline in the original: unknown_5c0 != -1 or the TechnoClass copy, called out of line; ours inlines it)
@@ -145,7 +145,7 @@ public:
     virtual void unknown_slot280(int arg1);                           // slot 280 0x00709A20
     virtual void unknown_slot281(int arg1);                           // slot 281 0x00709AE0
     virtual bool unknown_slot284();                                   // slot 284 0x006FBBF0
-    virtual void unknown_slot302(CellStruct const *cell, bool arg2);  // slot 302 0x00705160
+    virtual void unknown_slot302(Cell const *cell, bool arg2);  // slot 302 0x00705160
     virtual void unknown_slot304();                                   // slot 304 0x00705070
 
     // New virtuals (slots 310-312); placeholders from ret N.
@@ -156,7 +156,7 @@ public:
     void unknown_709c30(ObjectTypeClass *type);                       // 0x00709C30 (sets the disguise; hypothesis)
     bool unknown_7049c0(int arg1);                                    // 0x007049C0
     void unknown_704aa0();                                            // 0x00704AA0
-    bool unknown_709790(CellStruct const *from, CellStruct const *to);   // 0x00709790 (hypothesis: whether a trip should use the path estimator)
+    bool unknown_709790(Cell const *from, Cell const *to);   // 0x00709790 (hypothesis: whether a trip should use the path estimator)
     bool unknown_707170(TechnoClass *target);                         // 0x00707170 (hypothesis: may crush the target)
     void unknown_6fd3a0();                                            // 0x006FD3A0 (hypothesis: the death explosion)
     void unknown_6fbf40();                                            // 0x006FBF40 (hypothesis: an idle shuffle of an unmoving unit)

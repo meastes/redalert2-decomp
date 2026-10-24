@@ -47,7 +47,7 @@ inline UnknownLocoCell *Loco_Cell(CoordStruct const &coord)
 struct UnknownLocoCellObject {
     bool unknown_47c200();              // 0x0047C200
 };
-inline UnknownLocoCellObject *Loco_Cell_At(CellStruct const &cell)
+inline UnknownLocoCellObject *Loco_Cell_At(Cell const &cell)
 {
     return (UnknownLocoCellObject *)&Map[cell];
 }
@@ -143,7 +143,7 @@ public:
     virtual bool __stdcall Is_Moving();                                         // 0x0053D5D0
     virtual CoordStruct __stdcall Destination();                                // 0x0053D570
     virtual CoordStruct __stdcall Head_To_Coord();                              // 0x0053D5A0
-    virtual int __stdcall Can_Enter_Cell(CellStruct cell);                      // 0x0053D4F0
+    virtual int __stdcall Can_Enter_Cell(Cell cell);                      // 0x0053D4F0
     virtual bool __stdcall Is_To_Have_Shadow();                                 // 0x0053D4E0
     virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x0053D030
     virtual Matrix3D * __stdcall Shadow_Matrix(Matrix3D *matrix, int *key);                         // 0x0053D0D0

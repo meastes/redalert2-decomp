@@ -10,7 +10,7 @@ class EMPulseClass : public AbstractClass {
 public:
     static DynamicVectorClass<EMPulseClass *> Array; // 00855a28, existing population534
     EMPulseClass(); // 004b4cc0
-    EMPulseClass(CellStruct position, int radius, int duration, TechnoClass *source); // 004b4c00
+    EMPulseClass(Cell position, int radius, int duration, TechnoClass *source); // 004b4c00
     EMPulseClass(NoInitClass const &noinit); // 004b4d00
     virtual ~EMPulseClass(); // 004b4d30
     virtual HRESULT __stdcall GetClassID(GUID *clsid); // 004b5340
@@ -23,7 +23,7 @@ public:
     void Clear_Cells_004B5210();
     static void Delete_All_004B4DC0();
     static void Expire_004B4DF0();
-    CellStruct Position; // +24
+    Cell Position; // +24
     int Radius; // +28
     int CreatedFrame; // +2c
     int Duration; // +30

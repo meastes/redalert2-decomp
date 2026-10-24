@@ -7,7 +7,7 @@
 
 void FootClass::unknown_4cdb60()
 {
-    CellStruct cell = Coord_Cell(unknown_4bc->Center_Coord());
+    Cell cell = Coord_Cell(unknown_4bc->Center_Coord());
     unknown_4b8 = (AbstractClass *)&Map[cell];
     unknown_4bc = 0;
 }
