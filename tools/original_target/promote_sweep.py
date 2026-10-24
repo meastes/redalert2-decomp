@@ -34,7 +34,7 @@ NAMES = re.compile(r'\b(_?PTR_(?:\w+?_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-
 CONFIGS = ['original-target.local.json', 'original-target.wine.json', 'original-target.crossover.json',
            'original-target.interactive.json', 'original-target.sweep-b.json',
            'original-target.permute.json', 'original-target.w3.json', 'original-target.w4.json',
-           'original-target.w5.json']
+           'original-target.w5.json', 'original-target.win.json']
 
 
 def clean_object(obj, entry):

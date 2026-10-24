@@ -231,6 +231,7 @@ def bind(text, known):
     The strict audit refuses any relocation left unbound or bound ambiguously."""
     refs = seed_references(text, 0, {})
     words = set(re.findall(r'[A-Za-z_]\w*', text))     # tokenize once; names are tested by membership
+    word_matches = {}     # one visibility decision per distinct source spelling
     for name, address in known.items():
         if name in ('??2@YAPAXI@Z', '??3@YAXPAX@Z', '_atexit') or (name.startswith('__') and not name.startswith('__imp__')):
             # operator new/delete and compiler helpers (__ftol, __chkstk, __CIpow)
@@ -245,21 +246,26 @@ def bind(text, known):
             word = re.sub(r'^(__imp__|_)', '', name).split('@')[0].lstrip('?')
         if not word:
             continue
-        if re.fullmatch(r'[A-Za-z_]\w*', word):
-            if word in words:
-                refs[name] = address
-        elif re.search(r'\b%s\b' % re.escape(word), text):
+        if word not in word_matches:
+            word_matches[word] = (word in words) if re.fullmatch(r'[A-Za-z_]\w*', word) else bool(
+                re.search(r'\b%s\b' % re.escape(word), text))
+        if word_matches[word]:
             refs[name] = address
     # VC6 vtables name the vector deleting destructor (??_E), which aliases
     # the scalar one (??_G) when no array delete is used.
     for name, address in list(refs.items()):
         if name.startswith('??_G'):
             refs.setdefault('??_E' + name[4:], address)
-    # One name per symbol: drop a mangled prefix when a longer known name it
-    # prefixes binds the same address (the audit refuses ambiguous matches).
-    for name in [n for n in refs if n.startswith('?')]:
-        if any(other != name and other.startswith(name) and refs[other] == refs[name] for other in refs):
-            del refs[name]
+    # Within one address, prefix-related names are consecutive in lexical order.
+    # Keep the longest bindings, preserving the surviving dictionary order.
+    by_address = {}
+    for name, address in refs.items():
+        by_address.setdefault(address, []).append(name)
+    for names in by_address.values():
+        names.sort()
+        for name, following in zip(names, names[1:]):
+            if name.startswith('?') and following.startswith(name):
+                del refs[name]
     return refs
 
 
