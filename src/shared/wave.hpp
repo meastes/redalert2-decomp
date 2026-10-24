@@ -23,6 +23,8 @@ class CellClass;
 extern "C" GUID const CLSID_WaveClass;            // 0x007A1C90
 extern bool unknown_flag_a40958;                  // 0x00A40958 (shared with bullet.hpp)
 extern DynamicVectorClass<WaveClass *> Waves;     // 0x00A40BE8
+class Surface;
+extern Surface *unknown_surface_83995c;           // 0x0083995C current drawing surface (gscreen.hpp)
 
 class WaveClass : public ObjectClass {
 public:
@@ -40,18 +42,38 @@ public:
     virtual ObjectTypeClass *Class_Of() const { return 0; }         // 0x00722400 slot 33 (inline)
     virtual bool unknown_slot52();                                  // 0x007224D0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);              // 0x00722410
+    void unknown_func_722040(CellStruct const &cell);                         // 0x00722040 (adds a cell to Cells once)
+    void unknown_func_721cc0();                                        // 0x00721CC0 (neighbour offsets from the surface stride)
+    void unknown_func_721eb0(CoordStruct const &coord);                // 0x00721EB0
+    void unknown_func_724200();                                        // 0x00724200
+    void unknown_func_7225b0(int arg1, int arg2);                      // 0x007225B0 (draws type 0)
+    void unknown_func_722cb0(int arg1, int arg2);                      // 0x00722CB0 (draws types 1 and 2)
+    void unknown_func_7232d0();                                        // 0x007232D0 (type 0 step)
+    void unknown_func_723340();                                        // 0x00723340 (types 1 and 2 step)
     virtual void unknown_slot67(int arg1, int arg2);                // 0x00722530
 
     ObjectClass *Owner;                         // +0x98
-    char unknown_9c[0x134 - 0x9C];
+    int Type;                                   // +0x9C (0 sonic wave; 1 and 2 magnetron/beam waves; hypothesis)
+    CoordStruct unknown_a0;                     // +0x0A0 start
+    CoordStruct unknown_ac;                     // +0x0AC end
+    char unknown_b8[0x11C - 0xB8];
+    int unknown_11c;                            // +0x11C frames left (100)
+    char unknown_120[0x134 - 0x120];
     int *unknown_134;                           // +0x134 (Load points it at +0x138)
     char unknown_138[0x170 - 0x138];
     int unknown_170;                            // +0x170
-    char unknown_174[0x19C - 0x174];
+    int unknown_174[8];                         // +0x174 screen offsets of the 8 neighbours (Unknown_00721CC0)
+    int unknown_194;                            // +0x194 direction (0..7)
+    int unknown_198;                            // +0x198 fade (160, counts down by 6)
     ObjectClass *Target;                        // +0x19C
     FacingClass Facing;                         // +0x1A0
     DynamicVectorClass<CellClass *> Cells;      // +0x1B8
-    char unknown_1d0[0x208 - 0x1D0];
+    int unknown_1d0;                            // +0x1D0
+    int unknown_1d4;                            // +0x1D4
+    int unknown_1d8[5];                         // +0x1D8 the offset of the direction, once
+    int unknown_1ec[3];                         // +0x1EC twice
+    int unknown_1f8[3];                         // +0x1F8 three times
+    char unknown_204[0x208 - 0x204];
 };
 
 #endif

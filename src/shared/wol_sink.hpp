@@ -6,8 +6,8 @@
 // Layout (constructors 0x0075D1F0, 0x0075DFE0): +0x00 the interface vtable,
 // +0x04 the ATL reference count, +0x08 the ATL critical section
 // (CComObjectRootEx<CComMultiThreadModel>; MSVC places the polymorphic base
-// first). The ATL base is declared here only by layout (identified library
-// code, ATL 3.0, not recovered as game source).
+// first). ATL lifetime and interface-map operations below are recovered
+// as ordinary source and checked against the original template instances.
 //
 // Interface method names and parameters follow the WOL API (wolapi.idl)
 // where the vtable order, the ret sizes and the debug strings agree;
@@ -15,6 +15,7 @@
 #ifndef RA2_WOL_SINK_HPP
 #define RA2_WOL_SINK_HPP
 
+#include "shared/wdt_state.hpp"
 #include "shared/com_persist.hpp"
 #include "shared/com_api.hpp"
 #include "shared/win32_api.hpp"
@@ -36,7 +37,56 @@ struct Ladder;
 struct User {
     unsigned int flags;                 // +0x00 (bit 0: hypothesis, an operator/self flag)
     char unknown_04[0x24 - 0x04];
-    char name[1];                       // +0x24 (the nick name)
+    char name[0x50 - 0x24];                       // +0x24 (the nick name)
+};
+
+struct Channel {
+    int unknown_00;
+    char unknown_04[0x34 - 4];
+    char name[0x10c - 0x34];
+};
+// Only slot 42 is called here; unused interface signatures are hypotheses.
+struct __declspec(novtable) IChat : public IUnknown {
+    virtual void __stdcall unknown_slot03() = 0;
+    virtual void __stdcall unknown_slot04() = 0;
+    virtual void __stdcall unknown_slot05() = 0;
+    virtual void __stdcall unknown_slot06() = 0;
+    virtual void __stdcall unknown_slot07() = 0;
+    virtual void __stdcall unknown_slot08() = 0;
+    virtual void __stdcall unknown_slot09() = 0;
+    virtual void __stdcall unknown_slot10() = 0;
+    virtual void __stdcall unknown_slot11() = 0;
+    virtual void __stdcall unknown_slot12() = 0;
+    virtual void __stdcall unknown_slot13() = 0;
+    virtual void __stdcall unknown_slot14() = 0;
+    virtual void __stdcall unknown_slot15() = 0;
+    virtual void __stdcall unknown_slot16() = 0;
+    virtual void __stdcall unknown_slot17() = 0;
+    virtual void __stdcall unknown_slot18() = 0;
+    virtual void __stdcall unknown_slot19() = 0;
+    virtual void __stdcall unknown_slot20() = 0;
+    virtual void __stdcall unknown_slot21() = 0;
+    virtual void __stdcall unknown_slot22() = 0;
+    virtual void __stdcall unknown_slot23() = 0;
+    virtual void __stdcall unknown_slot24() = 0;
+    virtual void __stdcall unknown_slot25() = 0;
+    virtual void __stdcall unknown_slot26() = 0;
+    virtual void __stdcall unknown_slot27() = 0;
+    virtual void __stdcall unknown_slot28() = 0;
+    virtual void __stdcall unknown_slot29() = 0;
+    virtual void __stdcall unknown_slot30() = 0;
+    virtual void __stdcall unknown_slot31() = 0;
+    virtual void __stdcall unknown_slot32() = 0;
+    virtual void __stdcall unknown_slot33() = 0;
+    virtual void __stdcall unknown_slot34() = 0;
+    virtual void __stdcall unknown_slot35() = 0;
+    virtual void __stdcall unknown_slot36() = 0;
+    virtual void __stdcall unknown_slot37() = 0;
+    virtual void __stdcall unknown_slot38() = 0;
+    virtual void __stdcall unknown_slot39() = 0;
+    virtual void __stdcall unknown_slot40() = 0;
+    virtual void __stdcall unknown_slot41() = 0;
+    virtual HRESULT __stdcall unknown_slot42(User *user) = 0;
 };
 
 struct __declspec(novtable) INetUtilEvent : public IUnknown {
@@ -73,11 +123,17 @@ struct __declspec(novtable) IChatEvent : public IUnknown {
 };
 }
 
-// The layout of ATL's CComObjectRootEx<CComMultiThreadModel> (identified
-// library code; 0x1C bytes: reference count and critical section).
+// The layout and lifetime of ATL's CComObjectRootEx<CComMultiThreadModel>
+// (0x1C bytes: reference count and critical section).
+WIN32_IMPORT long WINAPI InterlockedDecrement(long *count);
+WIN32_IMPORT long WINAPI InterlockedIncrement(long *count);
+extern long unknown_module_locks_b2930c;
+
 struct AtlRootLayout {
+    AtlRootLayout() : m_dwRef(0) { InitializeCriticalSection(&m_critsec); }
+    ~AtlRootLayout() { DeleteCriticalSection(&m_critsec); }
     long m_dwRef;                       // +0x04 in the sink
-    char m_critsec[0x18];               // +0x08 CRITICAL_SECTION
+    CRITICAL_SECTION m_critsec;               // +0x08 CRITICAL_SECTION
 };
 
 class CNetUtilEventSink : public AtlRootLayout, public WOL::INetUtilEvent {
@@ -166,5 +222,120 @@ extern "C" int __cdecl _stricmp(char const *left, char const *right);
 extern "C" char *__cdecl _strdup(char const *string);
 extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 extern "C" void __cdecl free(void *block);
+
+namespace ATL {
+struct InterfaceMapEntry {
+    GUID const *iid;
+    unsigned long offset;
+    HRESULT (__stdcall *query)(void *, GUID const &, void **, unsigned long);
+};
+inline int IsIUnknown(GUID const &iid)
+{
+    unsigned long const *parts = (unsigned long const *)&iid;
+    return parts[0] == 0 && parts[1] == 0 && parts[2] == 0xc0 && parts[3] == 0x46000000;
+}
+inline int EqualInterface(GUID const &left, GUID const &right)
+{
+    unsigned long const *a = (unsigned long const *)&left;
+    unsigned long const *b = (unsigned long const *)&right;
+    return a[0] == b[0] && a[1] == b[1] && a[2] == b[2] && a[3] == b[3];
+}
+inline HRESULT InternalQueryInterface(void *object, InterfaceMapEntry const *entry, GUID const &iid, void **result)
+{
+    if (!result) return E_POINTER;
+    *result = 0;
+    if (IsIUnknown(iid)) {
+        IUnknown *unknown = (IUnknown *)((char *)object + entry->offset);
+        unknown->AddRef();
+        *result = unknown;
+        return S_OK;
+    }
+    while (entry->query) {
+        int blind = entry->iid == 0;
+        if (blind || EqualInterface(*entry->iid, iid)) {
+            if (entry->query == (HRESULT (__stdcall *)(void *, GUID const &, void **, unsigned long))1) {
+                IUnknown *unknown = (IUnknown *)((char *)object + entry->offset);
+                unknown->AddRef();
+                *result = unknown;
+                return S_OK;
+            }
+            HRESULT status = entry->query(object, iid, result, entry->offset);
+            if (status == S_OK || (!blind && FAILED(status))) return status;
+        }
+        ++entry;
+    }
+    return E_NOINTERFACE;
+}
+
+template<class Base> class CComObject : public Base {
+public:
+    CComObject(void *outer = 0);
+    virtual HRESULT __stdcall QueryInterface(GUID const &, void **);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    ~CComObject() {
+        m_dwRef = 1;
+        InterlockedDecrement(&unknown_module_locks_b2930c);
+    }
+};
+}
+
+inline bool Is_Online_Session()
+{
+    return unknown_a3d2a4 == 2 || unknown_a3d2a4 == 1;
+}
+
+extern HANDLE unknown_b2650c;
+extern HANDLE unknown_b26524;
+extern long unknown_b292dc;
+WIN32_IMPORT BOOL WINAPI SetEvent(HANDLE event);
+void __fastcall WDT_Store_Current_00769520(rc_ptr<WDTState> const &state);
+void __fastcall WDT_Store_Previous_007695a0(rc_ptr<WDTState> const &state);
+
+struct WolPlayerData {
+    char name[0x14];
+    int unknown_14;
+    int unknown_18;
+    int unknown_1c;
+    int unknown_20;
+    char unknown_24[0x940 - 0x24];
+};
+extern WolPlayerData unknown_player_b29cf0;
+extern WOL::Channel unknown_channel_b299c0;
+extern WOL::IChat *unknown_chat_a72cfc;
+extern Wstring unknown_wstring_b26cb8;
+extern int unknown_a3d3bc;
+extern int unknown_a3d3b4;
+extern int unknown_b2ac58;
+extern int unknown_b2abe8;
+void __fastcall Unknown_Populate_User_0073cff0(WOL::User *user);
+wchar_t *__fastcall Unknown_006FA180(char const *text);
+WIN32_IMPORT HWND WINAPI GetDlgItem(HWND dialog, int id);
+
+class PlayerProfile : public ReferenceCounted {
+public:
+    static rc_ptr<PlayerProfile> __fastcall Load_00738880(Wstring const &name);
+    void Populate_Dialog_00739b70(HWND dialog, Wstring const &name, bool update);
+    char unknown_08[0x10 - 8];
+    int unknown_10;
+    int Unknown_Value_10() const { return unknown_10; }
+};
+struct WolRegistryOptions {
+    WolRegistryOptions() : Options(0), HasOptions(false) {}
+    bool Read_004ff200();
+    bool unknown_004ff2c0() const;
+    unsigned int Options;
+    bool HasOptions;
+};
+struct UnknownSessionState;
+extern UnknownSessionState unknown_session_a3d298;
+void __fastcall Save_Session_00670380(UnknownSessionState *session);
+int __fastcall Save_Nickname_00745320(char const *nick, char const *password, bool arg, int arg2);
+extern Wstring unknown_password_b2a63c;
+extern int unknown_newnick_result_b2ac08;
+extern bool unknown_7fd374;
+extern void Unknown_0073c120();
+int __fastcall Popup_005c3230(wchar_t const *text, int unknown, void (*callback)(), int flags);
+WIN32_IMPORT BOOL WINAPI EnableWindow(HWND window, BOOL enable);
 
 #endif
