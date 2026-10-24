@@ -69,8 +69,18 @@ canonical build (250.38 seconds). Receipt:
 returns its existing bool call. Only two declarations, that return statement
 and seven reference annotations change. All existing paths, exact semantic-name
 presence/value, options and body/padding/full/switch extents are preserved.
-No new regions or matched-body credit. Commit and sync this isolated checkpoint
-before regenerating the eight Techno additions; acceptance stays serialized.
+No new regions or matched-body credit. Committed and Windows-synced in
+`811a804a`; all four workers were directly notified.
+
+The eight Techno additions are now landed as one current **138-member** unit:
+130 retained members plus 8 new regions / **974 body bytes and 50 padding bytes**.
+Stock strict/full check and canonical acceptance pass without misses; the fresh
+**12,584-source** canonical build is exact. All 12,576 existing source hashes,
+paths, exact semantic-name presence/value, options and extents are preserved;
+shared headers are unchanged. Receipt:
+`OwnerTechno8/owner-runs/owner-techno8-811a804a/landing/VERIFIED.json`.
+Commit/sync this checkpoint, then regenerate the effective V8 selection from
+that actual clean committed HEAD with fresh contexts before stock checking.
 
 **Prepared after the existing landing queue.** Private paths below are under
 `build/class-work/`. Latest immutable capture: `OwnerNext/frozen-1aa9a637-v8/`,
@@ -88,11 +98,20 @@ entries and 24 real accepted copies match, but three additional emitted helpers
 still miss (Fetch4C20F0, VectorResize4C2180, DynamicResize4C2330). All 49 emitted functions are accounted for and frozen; no helper suppression or option/padding exception is
 approved. `FoggedOwnerReview-v1/` independently checks all 10 original CFGs,
 NOP padding and 15 contiguous CRT registrations. Keep current Fogged TREE;
-R210's 20-item delivery is held until genuine DrawRecord copy/assignment context
-is recovered. The raw V8 capture stays unchanged.
+R210's 20-item delivery remains excluded from this landing. Later bounded
+`FoggedCtorProof-v1/` recovers a natural zeroing default constructor and
+memberwise copy constructor, preserving implicit four-DWORD assignment: all 21
+selected entries, 24 accepted copies, four scaffold helpers and one known VC6
+array-constructor duplicate are full-extent exact (50 outputs). The initial
+extra-output refusal is preserved and no compiler-helper call/allowance was
+added. A prospective 25-member unit still needs owner review, fresh current-HEAD
+checks and an explicit FF60 option/padding decision. The raw V8 capture and
+its effective exclusion stay unchanged.
 
-`OwnerNext/V8Prep-v1/` is a compiler-free guarded derivative in progress; its
-immutable preview has zero merge/reference blockers and READY empty. Normal
+`OwnerNext/V8Prep-v1/` is frozen compiler-free guarded preparation: 45 passing
+private tests, 50 preview plans / 745 items, 484 preserved existing receipts and 871
+byte-identical proposed files, zero unresolved static conflicts and READY empty.
+Normal mode correctly refuses clean `811a804a` before Techno8 is committed. Normal
 regeneration requires the actual committed Cell/tool/bool/Techno8 HEAD, current
 config/inventory/gap pins, runtime bool mangling map and fresh TREE/BASE/WORKER/
 companion resolution contexts. Old V7 preparation remains diagnostic evidence.
@@ -226,16 +245,18 @@ background commands: use `/bin/cp -f` etc.
    full build is exact at 12,576 sources; see the owner checkpoint above.
    Commit/sync this isolated rename before queue 5. Do not reuse old previews
    or reaccept the frozen bool plans.
-5. *TechnoType2 next round.* `build/class-work/TechnoType2/t1/d`: eight exact
-   TechnoClass members for population-1414 (see its NOTES "Resume"), plus two
-   evidenced signature changes for a later rename batch
-   (`Unknown_00549C50` arg 4 bool; slot 263 `(bool, bool, bool, HouseClass *)`).
-   The old `t1x-1414.json` contains only seven additions. Build a fresh current
-   cumulative plan for all eight; fixed bounds and dependencies are recorded
-   in `OwnerBools/README.md`. Rerunnable preparation is now in
-   `build/class-work/OwnerTechno8/README.md`: static preview 138 items
-   (130 existing +8 new /974 body bytes), not checked or ready. Regenerate
-   after committed Cell and bool signatures; no batch is accepted yet.
+5. *Eight Techno members (complete).* One cumulative 138-item current unit
+   passed stock strict/full check and canonical acceptance; fresh canonical
+   full build is exact at 12,584 sources. Adds 8 regions / 974 body bytes. See
+   `OwnerTechno8/README.md` and the owner checkpoint above; do not accept the
+   old seven-item t1x plan or old signature overlays. Map549C50 arg 4 bool,
+   Techno slot 263 `(bool,bool,bool,HouseClass*)` and Display49E000 arg 2 bool
+   remain separate later signature work.
+6. *Effective V8 held packets.* Regenerate the frozen 50-plan selection after
+   the Techno8 commit using `OwnerNext/V8Prep-v1/README.md`, the landed bool
+   map, actual full HEAD and fresh metadata/resolution contexts. R210 remains
+   excluded; all 261 proposed regions / 60,088 body await actual composed stock
+   strict/full checking, canonical acceptance and a fresh exact build.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
