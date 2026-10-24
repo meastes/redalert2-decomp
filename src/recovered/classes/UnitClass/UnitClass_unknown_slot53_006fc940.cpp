@@ -17,14 +17,14 @@ bool UnitClass::unknown_slot53(CoordStruct const *coord, int dir)
             unknown_1b8 = 2;
         }
         if (!Type->SmallVisceroid && !Type->LargeVisceroid) {
-            unknown_e0 = 0;
-            unknown_e4 = CDTimerClass<FrameTimerClass>(0);
-            unknown_f0 = 0;
+            AnimationStage.Value = 0;
+            AnimationStage.Timer = CDTimerClass<FrameTimerClass>(0);
+            AnimationStage.unknown_10 = 0;
             return true;
         }
-        unknown_e0 = unknown_id_source_a3d290->Random()(0, 29);
-        unknown_e4 = CDTimerClass<FrameTimerClass>(1);
-        unknown_f0 = 1;
+        AnimationStage.Value = unknown_id_source_a3d290->Random()(0, 29);
+        AnimationStage.Timer = CDTimerClass<FrameTimerClass>(1);
+        AnimationStage.unknown_10 = 1;
         return true;
     }
     return false;

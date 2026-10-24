@@ -59,21 +59,17 @@ bool InfantryClass::unknown_slot311(int sequence, bool force, bool random_start)
     Sequence = sequence;
     if (Is_Prone_Sequence_005096e0(sequence)) {
         int rate = unknown_frame_rate_a40b18.Adjust_005d9760(unknown_do_controls_7a3474[sequence].Rate);
-        // +0xE0..+0xF7 matches UnknownStage: frame, timer, rate and step.
-        // View pending the base-header owner retyping the member.
-        reinterpret_cast<UnknownStage *>(&unknown_e0)->Set_Rate(rate);
+        AnimationStage.Set_Rate(rate);
     } else {
         int rate = unknown_do_controls_7a3474[sequence].Rate;
-        // +0xE0..+0xF7 matches UnknownStage: frame, timer, rate and step.
-        // View pending the base-header owner retyping the member.
-        reinterpret_cast<UnknownStage *>(&unknown_e0)->Set_Rate(rate);
+        AnimationStage.Set_Rate(rate);
     }
     if (random_start) {
         int count = Type->DoControls[sequence].Count;
         if (count <= 1) count = 1;
-        unknown_e0 = unknown_id_source_a3d290->Random()(0, count - 1);
+        AnimationStage.Value = unknown_id_source_a3d290->Random()(0, count - 1);
     } else {
-        unknown_e0 = 0;
+        AnimationStage.Value = 0;
     }
     if (Strength == 0) {
         unknown_slot291();

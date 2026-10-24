@@ -10,7 +10,6 @@
 
 ParticleClass::ParticleClass() :
     Class(0),
-    unknown_ac(0),
     unknown_b0(0, 0, 0),
     unknown_bc(0),
     unknown_c0(0),
@@ -34,3 +33,5 @@ ParticleClass::ParticleClass() :
 {
     unknown_ParticleClass_list_00a35e28.Add(this);
 }
+
+// @ref _unknown_geometry_l=00a764e8

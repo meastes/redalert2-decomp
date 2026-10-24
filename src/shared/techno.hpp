@@ -7,7 +7,7 @@
 // Layout (constructor 0x006C0CD0, NoInitClass constructor 0x006C1F10,
 // destructor 0x006C20B0, Load 0x006D6850; names are hypotheses unless
 // they follow from the code):
-//   +0x0D8  RadioClass ends; ints, a frame timer at +0xE4
+//   +0x0D8  RadioClass ends; +0x0E0 UnknownStage AnimationStage
 //   +0x114  int (the owner's +0x130 when constructed with an owner)
 //   +0x118  UnknownTechnoPair (two cleared words, out-of-line ctor/dtor)
 //   +0x120, +0x128  double 1.0
@@ -51,6 +51,7 @@ public:
     UnknownTechnoPair(NoInitClass const &noinit) {}
     ~UnknownTechnoPair();               // 0x00713350
     int unknown_713580() const;         // 0x00713580 (hypothesis: written to the [Units] line)
+    void Unknown_00713590(int value);    // 0x00713590: signed int * 0.01 stored as an 8-byte FP value
     bool unknown_713420() const;        // 0x00713420
     void Unknown_00713360(int cost, int points);   // 0x00713360 (gains experience; TechnoClass slot 55)
     void unknown_713520(bool value);    // 0x00713520 (UnitClass constructor: veteran owners)
@@ -133,58 +134,7 @@ public:
     int unknown_1c;
 };
 
-// A 16-bit direction in a 4-byte value (hypothesis: Westwood's DirStruct;
-// cf. UnknownDirStruct in shared/bullet.hpp).
-struct UnknownFacingDir {
-    UnknownFacingDir() {}
-    UnknownFacingDir(unsigned short raw) : Raw(raw) {}
-    UnknownFacingDir(CoordStruct const &from, CoordStruct const &to);   // 0x00423EF0 (the direction from one coordinate to another)
-    unsigned short Raw;
-    unsigned short Padding;
-};
-
-// One of eight directions (the top bits of a direction, rounded; read as
-// 32 bits).
-inline int Dir_To_8(UnknownFacingDir const &dir)
-{
-    return (((*(unsigned const *)&dir >> 12) + 1) >> 1) & 7;
-}
-
-// The direction of an 8-way facing, and a direction as one of 256 (read as
-// 32 bits).
-inline UnknownFacingDir Facing_Dir(int facing)
-{
-    return UnknownFacingDir((unsigned short)(facing << 13));
-}
-inline int Dir_To_256(UnknownFacingDir const &dir)
-{
-    return (((*(unsigned const *)&dir >> 7) + 1) >> 1) & 0xFF;
-}
-// A direction as one of 32 (BuildingClass slot 183; read as 32 bits).
-inline int Dir_To_32(UnknownFacingDir const &dir)
-{
-    return (((*(unsigned const *)&dir >> 10) + 1) >> 1) & 0x1F;
-}
-
-
-class FacingClass {
-public:
-    FacingClass();                      // 0x004B89D0
-    FacingClass(int rate);              // 0x004B89F0
-    FacingClass(NoInitClass const &noinit) : Timer(noinit) {}
-    bool Set_Desired(UnknownFacingDir const &dir);  // 0x004B8A30 (name hypothesis)
-    UnknownFacingDir unknown_4b8c80() const;    // 0x004B8C80 (the direction being turned toward; hypothesis)
-    UnknownFacingDir Current() const;   // 0x004B8BE0 (name hypothesis: the direction now, part way through a turn)
-    void Set_Current(UnknownFacingDir const &dir);  // 0x004B8B10 (name hypothesis)
-    bool Is_Rotating() const;           // 0x004B8C90 (name hypothesis)
-    void Set_ROT(int rate);             // 0x004B8E90 (name hypothesis; BuildingClass::Init passes the type ROT)
-    short Desired;                      // +0x00
-    short unknown_02;
-    short Start;                        // +0x04
-    short unknown_06;
-    CDTimerClass<FrameTimerClass> Timer;    // +0x08
-    short ROT;                          // +0x14
-};
+#include "shared/facing.hpp"
 
 // 0x20 bytes constructed by both constructors (2, 1, 1, 1, -, 0, 0).
 // 0x006D8BC0 steps it: a value that rises over +0x0C frames (state 1),
@@ -643,10 +593,7 @@ public:
 
     int unknown_d8;                         // +0x0D8
     bool unknown_dc;                        // +0x0DC
-    int unknown_e0;                         // +0x0E0
-    CDTimerClass<FrameTimerClass> unknown_e4;   // +0x0E4
-    int unknown_f0;                         // +0x0F0
-    int unknown_f4;                         // +0x0F4 (1)
+    UnknownStage AnimationStage;                // +0x0E0 value, countdown, rate and step (through +0x0F7)
     UnknownCargo Cargo;                     // +0x0F8 (count, first object; swizzled)
     int unknown_100;                        // +0x100 (-1)
     int unknown_104;                        // +0x104 (-1)

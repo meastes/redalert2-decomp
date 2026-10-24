@@ -78,6 +78,12 @@ struct IDirectDrawClipper {
     virtual HRESULT __stdcall QueryInterface(void const *iid, void **object) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
+    virtual HRESULT __stdcall unknown_0c() = 0;
+    virtual HRESULT __stdcall unknown_10() = 0;
+    virtual HRESULT __stdcall unknown_14() = 0;
+    virtual HRESULT __stdcall unknown_18() = 0;
+    virtual HRESULT __stdcall unknown_1c() = 0;
+    virtual HRESULT __stdcall SetHWnd(DWORD flags, void *window) = 0; // +20
 };
 
 struct IDirectDrawSurface {

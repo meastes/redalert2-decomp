@@ -34,7 +34,7 @@ public:
     // Members of ParticleSysType.cpp (vtables 0x007A8480 primary,
     // 0x007A8464 IRTTITypeInfo, 0x007A845C INoticeSink, 0x007A8454
     // INoticeSource).
-    ParticleSystemTypeClass(NoInitClass const &noinit) : ObjectTypeClass(noinit), LaserColor(noinit) {}
+    ParticleSystemTypeClass(NoInitClass const &noinit);
     virtual ~ParticleSystemTypeClass();                                 // slot 8 (0x00620EC0 scalar deleting)
     virtual HRESULT __stdcall GetClassID(GUID *clsid);                  // 0x00620D00 slot 3
     virtual HRESULT __stdcall Load(IStream *stream);                    // 0x00620D40 slot 5
@@ -47,6 +47,7 @@ public:
     virtual ObjectClass *unknown_slot35(HouseClass *house) const;       // 0x00620EB0
 
     ParticleSystemTypeClass(char const *ini_name);                      // 0x00620600
+    static int __fastcall Index_Or_Make(char const *name);            // 0x00620B90
     static ParticleSystemTypeClass *__fastcall Find_Or_Make(char const *name);  // 0x00620DF0
     static char const *__fastcall Name_From(unsigned int index);        // 0x00620C40 ("<none>" when out of range)
     static int __fastcall Behaviour_From_Name(char const *name);        // 0x00620DB0 (-1: unknown)

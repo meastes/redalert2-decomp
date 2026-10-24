@@ -17,6 +17,7 @@ public:
     bool operator==(IPXAddressClass &address);                      // 0x005235D0 (network and node; UDP: IP and port)
     bool unknown_523690(IPXAddressClass &address);                  // 0x00523690 (the node only: 4 bytes for UDP, else 6)
     void unknown_523960(unsigned short port);                       // 0x00523960 (UDP only: the port in the first word)
+    char *As_String_00523840(IPXAddressClass const *address = 0); // optional address override, RET4
     NetNumType NetworkNumber;           // +0x00
     NetNodeType NodeAddress;            // +0x04
     unsigned char unknown_0a[2];        // +0x0A (copied with the address: 12 bytes)

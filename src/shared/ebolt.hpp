@@ -6,8 +6,11 @@
 class EBolt {
 public:
  EBolt();
+ static void __fastcall Update_All_004B2210();
  void Setup_004B2430(CoordStruct start,CoordStruct end,int value);
  void Draw_004B2170();
+ // Pure drawing helper; association with EBolt is a hypothesis (original ECX unused).
+ void Draw_Line_004B1850(CoordStruct start,CoordStruct end,int color,int first_depth,int second_depth);
  void Draw_Bolt_004B1900(CoordStruct start,CoordStruct end,int count);
  ~EBolt() { if(Owner) { Owner->unknown_5c4=0; Owner=0; } }
  static void Delete_All_004B23B0();

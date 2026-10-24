@@ -79,13 +79,7 @@ public:
 
 class CCINIClass;
 
-// Frame-rate adjustment receiver observed at 0x00A40B18; full layout unknown.
-class UnknownFrameRateControl {
-public:
-    int Adjust_005d9760(int rate) const;
-    int unknown_00;
-};
-extern UnknownFrameRateControl unknown_frame_rate_a40b18;
+#include "shared/frame_rate_control.hpp"
 
 class InfantryClass : public FootClass {
 public:
@@ -177,12 +171,17 @@ public:
     int Is_Busy_Sequence_00509710(int sequence) const;
     int Is_Busy_00509760() const;
 
+    static void __fastcall Read_INI(CCINIClass &ini);  // 0x00506960
     static void __fastcall Write_INI(CCINIClass &ini); // 0x00506D70
 
     void Update_Fire_00507530();
 
     void Update_Movement_00507b90();                  // 0x00507B90
-    int unknown_507f70();                       // 0x00507F70 (-1 when it does not apply)
+    void unknown_5025c0();
+    bool unknown_5070e0();
+    bool unknown_507170();
+    void Advance_Animation_005078b0();
+    int Update_Deployed_Attack_00507f70();                       // 0x00507F70 (-1 when it does not apply)
     bool unknown_5090a0() const;                // 0x005090A0 (the type's Deployer flag)
     bool unknown_5090b0() const;                // 0x005090B0 (the type's UndeployDelay is set)
     bool unknown_509100() const;                // 0x00509100 (the type's DeployFire flag)

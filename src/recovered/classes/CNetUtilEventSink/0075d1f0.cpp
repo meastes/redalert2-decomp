@@ -1,28 +1,13 @@
-// 0x0075d1f0: function not yet identified
-//
-// Owner: CNetUtilEventSink, stores the CNetUtilEventSink vtable (constructor or destructor) (from RTTI/vtables).
-// Body: 30 bytes (frozen inventory bound).
-// Referenced from 1 site (unconditional call).
-// Ghidra prototype: undefined4 * __fastcall FUN_0075d1f0(undefined4 *param_1)
-//
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
-// rename and retype as the purpose becomes known.
-//
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
-
-namespace seed_0075d1f0 {
-
-extern "C" __declspec(dllimport) undefined4 __stdcall InitializeCriticalSection(int);  // @ref __imp__InitializeCriticalSection@4=0079a1e8
-extern "C" void* PTR_FUN_007af840;
-
-undefined4 * __fastcall FUN_0075d1f0(undefined4 *param_1)
-{
-    param_1[1] = 0;
-    InitializeCriticalSection((int)((LPCRITICAL_SECTION)(param_1 + 2)));
-    *param_1 = (undefined4)(&PTR_FUN_007af840);
-    return param_1;
-}
-
-}  // namespace seed_0075d1f0
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ADD
+#include "shared/wol_sink.hpp"
+CNetUtilEventSink::CNetUtilEventSink() {}
+// @ref ??_7CNetUtilEventSink@@6B@=007af840
+// @ref __purecall=004b8960
+// @ref ?OnPing@CNetUtilEventSink@@=0075df30
+// @ref ?OnLadderList@CNetUtilEventSink@@=0075d330
+// @ref ?OnGameresSent@CNetUtilEventSink@@=0075d300
+// @ref ?OnNewNick@CNetUtilEventSink@@=0075dbd0
+// @ref ?OnAgeCheck@CNetUtilEventSink@@=0075deb0
+// @ref ?OnWDTState@CNetUtilEventSink@@=0075d210

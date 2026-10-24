@@ -139,7 +139,9 @@ public:
     char unknown_b84[0xBE8 - 0xB84];
     int                unknown_be8;   // +0xBE8 TechnoClass slot 168
     int                unknown_bec;   // +0xBEC (Building)
-    char unknown_bf0[0xC44 - 0xBF0];
+    char unknown_bf0[0xC24 - 0xBF0];
+    int *              unknown_c24;   // +0xC24 per-difficulty Infantry deployment delay (00507F70)
+    char unknown_c28[0xC44 - 0xC28];
     int                unknown_c44;   // +0xC44 (TechnoClass slot 184: the default crew)
     int                unknown_c48;   // +0xC48 BuildingClass slot 184
     char unknown_c4c[0xC50 - 0xC4C];
@@ -192,7 +194,8 @@ public:
     char unknown_11e3[0x1320 - 0x11E3];
     int                unknown_1320;   // +0x1320 WeaponTypeClass speed default; hypothesis
     int                unknown_1324;   // +0x1324 height per level step (TechnoClass slot 70: Z / this * 10)
-    char unknown_1328[0x1334 - 0x1328];
+    int                unknown_1328;   // +0x1328 Infantry firing range threshold (00507530)
+    char unknown_132c[0x1334 - 0x132C];
     int                unknown_1334;   // +0x1334 repair step (TechnoType slots 44, 45; hypothesis)
     double             unknown_1338;   // +0x1338 repair cost factor (slot 44; hypothesis)
     int                unknown_1340;   // +0x1340 InfantryType repair step (slot 45)
@@ -246,7 +249,9 @@ public:
     double             unknown_1460;   // +0x1460 tiberium damage factor (FootClass::AI)
     char unknown_1468[0x147C - 0x1468];
     WarheadTypeClass * unknown_147c;   // +0x147C the tiberium damage warhead (FootClass::AI)
-    char unknown_1480[0x14C0 - 0x1480];
+    char unknown_1480[0x1498 - 0x1480];
+    bool unknown_1498; // observed condition in wall-transition helper004BBE60
+    char unknown_1499[0x14C0 - 0x1499];
 };
 
 extern RulesClass *Rules;                       // 0x00839848

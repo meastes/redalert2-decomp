@@ -52,6 +52,7 @@ class Cell;
 
 class CCINIClass : public INIClass {
 public:
+    CCINIClass() : IsDigestValid(false) {}
     // 0x0046C1C0: CRC of the message digest (computed on first use).
     int Get_Unique_ID() const;
     // 0x0046C260: SHA-1 of the saved INI text into Digest.

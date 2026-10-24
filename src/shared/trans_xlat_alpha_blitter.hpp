@@ -1,3 +1,4 @@
+#include "shared/alpha_table_cache.hpp"
 // RTTI BlitTransXlatAlpha<unsigned short>; observed palette and alpha-row pointers.
 #ifndef RA2_TRANS_XLAT_ALPHA_BLITTER_HPP
 #define RA2_TRANS_XLAT_ALPHA_BLITTER_HPP
@@ -5,6 +6,9 @@
 template <class T>
 class BlitTransXlatAlpha : public Blitter {
 public:
+    BlitTransXlatAlpha(T const * palette, int count) : Palette(palette), AlphaTable(0) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransXlatAlpha() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int, int, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,

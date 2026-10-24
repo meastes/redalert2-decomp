@@ -170,6 +170,7 @@ struct AtlRootLayout {
 
 class CNetUtilEventSink : public AtlRootLayout, public WOL::INetUtilEvent {
 public:
+    CNetUtilEventSink();
     virtual HRESULT __stdcall OnPing(HRESULT result, int time, unsigned long ip, int handle);            // 0x0075DF30
     virtual HRESULT __stdcall OnLadderList(HRESULT result, WOL::Ladder *list, int count, long timestamp, int keyrung);  // 0x0075D330
     virtual HRESULT __stdcall OnGameresSent(HRESULT result);                                             // 0x0075D300
@@ -180,6 +181,7 @@ public:
 
 class CChatEventSink : public AtlRootLayout, public WOL::IChatEvent {
 public:
+    CChatEventSink();
     virtual HRESULT __stdcall OnServerList(HRESULT result, WOL::Server *servers);              // 0x0075E000
     virtual HRESULT __stdcall OnUpdateList(HRESULT result, WOL::Update *updates);              // 0x0075EA50
     virtual HRESULT __stdcall OnServerError(HRESULT result, char const *message);              // 0x0075EED0
@@ -453,6 +455,8 @@ public:
         if (index >= 0 && index < Count) { channel = Items + index; return true; }
         return false;
     }
+    bool Grow_When_Full(); // capacity operation expanded inside original Insert
+    bool Shrink_00766dc0();
 };
 class WolIntArray {
 public:
@@ -562,6 +566,14 @@ struct __declspec(novtable) WolLadderClient : public IUnknown {
     virtual void __stdcall unknown_slot03() = 0;
     virtual void __stdcall unknown_slot04() = 0;
     virtual HRESULT __stdcall Request(char const *server, int port, char const *names, unsigned int game, int unknown1, int unknown2, int unknown3) = 0;
+private:
+    // Slot position only: ABI/return/parameters unresolved; never invoked.
+    // This private placeholder makes no claim about the original signature.
+    virtual void __stdcall unknown_slot06_abi_unresolved() = 0;
+public:
+    // Original004820DD passes only COM this and calls vtable+1C. The return
+    // is ignored; void expresses only this caller, not original return behavior.
+    virtual void __stdcall unknown_slot07_004820dd() = 0;
 };
 extern WolIntArray unknown_channel_requests_b29390;
 extern WolChannelArray unknown_lobbies_b26c88;

@@ -73,7 +73,7 @@ void InfantryClass::Update_Fire_00507530()
     if (unknown_5c3) {
         fire_frame = Type->FireProne;
     }
-    if (unknown_57d && unknown_e0 == fire_frame) {
+    if (unknown_57d && AnimationStage.Value == fire_frame) {
         weapon = unknown_slot174(unknown_228);
         if (unknown_slot218(unknown_228, weapon, 1) == 0) {
             // Slot221 still has its placeholder integer target parameter in the base header.
@@ -88,8 +88,7 @@ void InfantryClass::Update_Fire_00507530()
                 unknown_slot311(0, false, false);
             }
         }
-        // Rules +0x1328 is read as one 32-bit range threshold; the shared header still pads it.
-        if (unknown_228 != 0 && unknown_slot231(0)->WeaponType->unknown_a8 < *reinterpret_cast<int const *>(Rules->unknown_1328)) {
+        if (unknown_228 != 0 && unknown_slot231(0)->WeaponType->unknown_a8 < Rules->unknown_1328) {
             ((UnknownCellClass *)&Map[unknown_228->Center_Coord()])->Unknown_00476920(&CoordStruct(Coord), true, false, false);
         }
     }

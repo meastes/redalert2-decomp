@@ -17,6 +17,7 @@ struct UnknownPlayerEntry {
     char unknown_63[0x75 - 0x63];
     int unknown_66e290();
     int unknown_66e2a0();
+    int Get_Color_0066e2a0(); // Same actual accessor; original +53/+57 sentinel operation.
     void unknown_66e2d0(int value);
     void unknown_66e300(int value);
 };

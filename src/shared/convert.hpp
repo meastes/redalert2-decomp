@@ -9,6 +9,8 @@
 #include "shared/rgb_class.hpp"
 
 class Surface;
+class Blitter;
+class RLEBlitter;
 
 class PaletteClass {
 public:
@@ -21,6 +23,8 @@ public:
     // Adjusts the entries whose lookup flag is set toward palette by
     // ratio/256 (0x00603160; Westwood's PaletteClass::Partial_Adjust).
     void Partial_Adjust(int ratio, PaletteClass const &palette, bool *lookup);
+
+    int Closest_Color(RGBClass const &color) const; // 0x006031B0
 
     RGBClass Palette[256];  // +0x000
 };
@@ -41,10 +45,20 @@ public:
         return ((unsigned short const *)Table)[color];
     }
 
+    void Initialize_Blitters_00483B00();
+
     int BytesPerPixel;              // +0x004
-    char unknown_08[0x16C];         // +0x008
+    Blitter *Blitters[50];          // +0x008 through +0x0CC
+    RLEBlitter *RLEBlitters[39];     // +0x0D0 through +0x168
+    int unknown_shadow_count;       // +0x16C
+    void *AlphaPalette;             // +0x170
     void *Table;                    // +0x174 index -> surface value table
-    char unknown_178[0x10];         // +0x178 (0x188 bytes in all, from operator new)
+    unsigned char const *Remap;     // +0x178
+    unsigned char const *ActiveRemap; // +0x17C
+    unsigned short HalfMask;        // +0x180
+    unsigned short unknown_182;     // +0x182
+    unsigned short QuarterMask;     // +0x184
+    unsigned short unknown_186;     // +0x186
 };
 
 #endif

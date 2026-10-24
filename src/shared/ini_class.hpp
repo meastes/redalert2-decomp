@@ -40,6 +40,7 @@
 #define RA2_SHARED_INI_CLASS_HPP
 
 #include "shared/crt_string.hpp"
+#include "shared/crc_memory.hpp"
 
 extern "C" unsigned int __cdecl strlen(char const *string);
 extern "C" char *__cdecl strchr(char const *string, int character);
@@ -75,6 +76,25 @@ public:
         StagingBuffer.Composite = 0;
     }
     long operator()(void const *buffer, int length);
+    void operator()(char value);
+    void operator()(bool value);
+    // Original Value writes Buffer[4] when called from a full-word append.
+    // This transient +0x0C write is preserved; no larger storage extent claimed.
+    // The value operation in CRC push/pull streams00494240/004942D0.
+    // Pads only the partial word; CRC/Index remain unchanged.
+    unsigned long Value()
+    {
+        if(Index!=0) {
+        StagingBuffer.Buffer[Index]=(char)Index;
+        for(unsigned int i=(unsigned int)Index+1;i<4;++i)
+            StagingBuffer.Buffer[i]=StagingBuffer.Buffer[0];
+        unsigned long word=StagingBuffer.Composite;
+        return CRC_Memory_00494190(&word,4,CRC);
+        }
+        return CRC;
+    }
+
+
 
 private:
     long CRC;               // +0x00
@@ -124,7 +144,11 @@ protected:
 
 class GenericList {
 public:
+#ifdef GENERIC_LIST_IMPLEMENT_CONSTRUCTOR
+    GenericList(); // Kept out-of-line copy at 0x00490E80.
+#else
     GenericList() { FirstNode.Link(&LastNode); }
+#endif
     virtual ~GenericList()
     {
         while (FirstNode.Next()->Is_Valid()) {
@@ -151,7 +175,11 @@ public:
 template<class T>
 class List : public GenericList {
 public:
+#ifdef LIST_DECLARE_CONSTRUCTOR
+    List();
+#else
     List() {}
+#endif
     T First() const { return (T)GenericList::First(); }
     T Last() const { return (T)GenericList::Last(); }
     // Deletes every member (each member's destructor unlinks it).
@@ -229,11 +257,14 @@ private:
     static int __cdecl search_compfunc(void const *left, void const *right);
 };
 
+#ifndef INDEX_DECLARE_CONSTRUCTOR
 template<class INDEX, class T>
 IndexClass<INDEX, T>::IndexClass() :
     IndexTable(0), IndexCount(0), IndexSize(0), IsSorted(false), Archive(0)
 {
 }
+
+#endif
 
 // Grows the table by amount records, copying the existing ones.
 template<class INDEX, class T>
@@ -394,7 +425,11 @@ struct INIPoint3D {
     int Z;          // +0x08
 };
 
+// Value initialization and serialized-state restoration of the particle-system direction.
+class NoInitClass;
 struct INIVector3 {
+    INIVector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
+    INIVector3(NoInitClass const &) {} // preserve the vector loaded from a stream
     float X;        // +0x00
     float Y;        // +0x04
     float Z;        // +0x08
