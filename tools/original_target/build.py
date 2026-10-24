@@ -387,9 +387,14 @@ def main():
     parser.add_argument('--output',type=Path,default=None)
     parser.add_argument('--verify-inputs',action='store_true')
     args=parser.parse_args(); started=time.monotonic()
+    marks=[started]
+    def phase(name):
+        # Elapsed time per build phase, on stderr (the receipt keeps the total).
+        now=time.monotonic(); print('phase %s: %.1fs'%(name,now-marks[-1]),file=sys.stderr,flush=True); marks.append(now)
     config=json.loads(args.config.read_text());catalog=json.loads(args.manifest.read_text())
     audit=CanonicalAudit(REPOSITORY,catalog,config)
     tools=check_toolchain(config,json.loads((REPOSITORY/'manifests/toolchain.json').read_text()))
+    phase('load and audit setup')
     if args.verify_inputs:
         print(json.dumps(dict(status='input-hashes-and-source-catalog-verified',sources=len(catalog['regions']))));return
     destination=(args.output or REPOSITORY/'build'/('original-target-'+str(time.time_ns()))).resolve()
@@ -408,16 +413,17 @@ def main():
             policy = audit.document(policy_path, reference['sha256'])
             inputs.extend([policy_path, REPOSITORY/policy['original_identity']['readiness_path']])
     fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
-    compiled=compile_sources(config,catalog,destination)
-    manifest=audit.verify_fresh(destination,compiled)
-    integrate(config,audit,manifest,destination)
-    original=audit.read(config['executable']);report=package(original,(destination/'linked.exe').read_bytes(),destination)
+    compiled=compile_sources(config,catalog,destination); phase('compile')
+    manifest=audit.verify_fresh(destination,compiled); phase('verify fresh objects')
+    integrate(config,audit,manifest,destination); phase('integrate and link')
+    original=audit.read(config['executable']);report=package(original,(destination/'linked.exe').read_bytes(),destination); phase('package')
     for p in inputs: require(sha(p.read_bytes())==fingerprints[str(p.relative_to(REPOSITORY))],'Build tool/catalog changed during run')
     # Current source hash drift must not be hidden by the cached input snapshots.
     from canonical import validate_catalog
     validate_catalog(REPOSITORY,catalog)
     for path, data in audit.blobs.items():
         require(path.read_bytes() == data, 'Proof input changed during build: '+str(path))
+    phase('final input checks')
     report.update(canonical_manifest_sha256=sha(args.manifest.read_bytes()),tracked_sources=len(catalog['regions']),
                   tracked_headers=catalog.get('headers', []),
                   discarded_output_receipt_sha256=sha((destination/'discarded-output-receipt.json').read_bytes()),
