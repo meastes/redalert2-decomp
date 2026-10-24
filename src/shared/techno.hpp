@@ -172,7 +172,7 @@ public:
     FacingClass();                      // 0x004B89D0
     FacingClass(int rate);              // 0x004B89F0
     FacingClass(NoInitClass const &noinit) : Timer(noinit) {}
-    void Set_Desired(UnknownFacingDir const &dir);  // 0x004B8A30 (name hypothesis)
+    bool Set_Desired(UnknownFacingDir const &dir);  // 0x004B8A30 (name hypothesis)
     UnknownFacingDir unknown_4b8c80() const;    // 0x004B8C80 (the direction being turned toward; hypothesis)
     UnknownFacingDir Current() const;   // 0x004B8BE0 (name hypothesis: the direction now, part way through a turn)
     void Set_Current(UnknownFacingDir const &dir);  // 0x004B8B10 (name hypothesis)
