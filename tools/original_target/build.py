@@ -18,6 +18,7 @@ import pefile
 from canonical import CanonicalAudit, sha, source_path
 from coff import Coff
 from verify_manifest import require
+import catalog_io
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 # On Windows the VC6 tools run natively (config "wine_kind": "native");
@@ -391,7 +392,7 @@ def main():
     def phase(name):
         # Elapsed time per build phase, on stderr (the receipt keeps the total).
         now=time.monotonic(); print('phase %s: %.1fs'%(name,now-marks[-1]),file=sys.stderr,flush=True); marks.append(now)
-    config=json.loads(args.config.read_text());catalog=json.loads(args.manifest.read_text())
+    config=json.loads(args.config.read_text());catalog=catalog_io.loads(args.manifest.read_bytes())
     audit=CanonicalAudit(REPOSITORY,catalog,config)
     tools=check_toolchain(config,json.loads((REPOSITORY/'manifests/toolchain.json').read_text()))
     phase('load and audit setup')
@@ -404,7 +405,7 @@ def main():
     destination.mkdir(parents=True,exist_ok=False)
     # Pin authored tools and source catalog at build start. Verify again at end.
     inputs=[args.manifest,REPOSITORY/'manifests/toolchain.json',
-            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py']]]
+            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','catalog_io.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py']]]
     fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
     for population in catalog['populations']:
         reference = population.get('compiler_output_policy')

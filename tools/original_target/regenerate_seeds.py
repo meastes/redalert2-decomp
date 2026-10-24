@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canonical import sha
 from inventory import Inventory
 from seed_candidate import MARKER, accepted_sources, seed
+import catalog_io
 
 OLD_BANNER = '// Ghidra seed for 0x'
 FROZEN = ('// seed-frozen: a newer seed generator no longer reproduced this function;\n'
@@ -84,7 +85,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     catalog_path = REPOSITORY / 'manifests/original_target.json'
-    catalog = json.loads(catalog_path.read_bytes())
+    catalog = catalog_io.loads(catalog_path.read_bytes())
     accepted = accepted_sources(catalog)
     # Regenerate each seed from the inventory pass its population was accepted
     # under (matched by functions.jsonl hash), so bounds and exports never drift.
@@ -124,7 +125,7 @@ def main():
                 region['source_sha256'] = sha(path.read_bytes())
     if not args.dry_run:
         sync_headers(catalog)
-        catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+        catalog_io.dump(catalog, catalog_path)
     print(json.dumps(dict(regenerated=changed, frozen=frozen, kept_manual=kept,
                           pending=len(pending), dry_run=args.dry_run)))
 

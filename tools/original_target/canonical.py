@@ -147,17 +147,24 @@ class CanonicalAudit(Audit):
         self.catalog = catalog
         self.bounds = {}
         self.groups = {}
+        # Most populations share a few inventory passes: parse each verified
+        # file content (by hash) once. The rows are only read afterwards.
+        parsed = {}
+        def rows(path, digest, key):
+            if (digest, key) not in parsed:
+                data = self.read(path, digest)
+                items = [json.loads(line) for line in data.splitlines() if line.strip()]
+                table = {int(r[key], 16): r for r in items}
+                require(len(table) == len(items), 'Duplicate original boundary rows')
+                parsed[digest, key] = table
+            else:
+                self.read(path, digest)
+            return parsed[digest, key]
         for population in catalog['populations']:
             pid = population['id']
             inputs = config['populations'][pid]
-            inventory = self.read(inputs['inventory'], population['inventory_sha256'])
-            gaps = self.read(inputs['gaps'], population['gaps_sha256'])
-            inv_rows = [json.loads(line) for line in inventory.splitlines() if line.strip()]
-            gap_rows = [json.loads(line) for line in gaps.splitlines() if line.strip()]
-            inv = {int(r['entry'], 16): r for r in inv_rows}
-            gap = {int(r['start'], 16): r for r in gap_rows}
-            require(len(inv) == len(inv_rows) and len(gap) == len(gap_rows), 'Duplicate original boundary rows')
-            self.bounds[pid] = (inv, gap)
+            self.bounds[pid] = (rows(inputs['inventory'], population['inventory_sha256'], 'entry'),
+                                rows(inputs['gaps'], population['gaps_sha256'], 'start'))
 
     def population(self, manifest):
         key = manifest['canonical_compile_group']

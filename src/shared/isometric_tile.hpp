@@ -27,7 +27,14 @@ public:
     IsometricTileClass(NoInitClass const &noinit) : ObjectClass(noinit) {}   // (inlined into Load)
     virtual ~IsometricTileClass();                                  // 0x00527FD0
 
-    virtual HRESULT __stdcall GetClassID(GUID *clsid);              // 0x00528200 slot 3
+    virtual HRESULT __stdcall GetClassID(GUID *clsid)               // 0x00528200 slot 3 (inline)
+    {
+        if (clsid == 0) {
+            return E_POINTER;
+        }
+        *clsid = CLSID_IsometricTileClass;
+        return S_OK;
+    }
     virtual HRESULT __stdcall Load(IStream *stream);                // 0x005280E0 slot 5
     virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);  // 0x00528140 slot 6
     virtual int Kind_Of() const { return 0x11; }                    // 0x005281F0 slot 11 (inline)

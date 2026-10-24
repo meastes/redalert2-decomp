@@ -16,6 +16,7 @@ from verify_manifest import local_label_target, switch_data_start
 from canonical import sha, validate_headers, validate_includes
 from coff import Coff
 from verify_manifest import Audit, require, TARGET_SHA256
+import catalog_io
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
@@ -153,7 +154,7 @@ def compile_population(manifest_path, output, config, replacing=()):
     require(population['executable_sha256'] == TARGET_SHA256, 'Wrong population target')
     audit = Audit(REPOSITORY, config['executable']); check_population(audit, population)
     selected_options = trial_options(population)
-    catalog = json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes())
+    catalog = catalog_io.load(REPOSITORY / 'manifests/original_target.json')
     headers = validate_headers(REPOSITORY, catalog)
     for candidate in population['candidates']:
         validate_includes(audit.read(candidate['source']), headers)
