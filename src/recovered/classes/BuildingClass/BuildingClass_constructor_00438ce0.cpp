@@ -15,7 +15,7 @@
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref ?Init@BuildingClass@@UAEXXZ=0043f840
 // @ref ?Init@UnknownAudioController@@QAEXXZ=00405bf0
-// @ref ?Set_Desired@FacingClass@@QAEXABUUnknownFacingDir@@@Z=004b8a30
+// @ref ?Set_Desired@FacingClass@@QAE_NABUUnknownFacingDir@@@Z=004b8a30
 // @ref ?Set_Radio_Count@RadioClass@@QAEXH@Z=00636f40
 // @ref ?unknown_BuildingClass_list_00a40af8@@3V?$DynamicVectorClass@PAVBuildingClass@@@@A=00a40af8
 // @ref ?unknown_abstracts_ac0c80@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0c80

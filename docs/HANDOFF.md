@@ -79,8 +79,34 @@ Stock strict/full check and canonical acceptance pass without misses; the fresh
 paths, exact semantic-name presence/value, options and extents are preserved;
 shared headers are unchanged. Receipt:
 `OwnerTechno8/owner-runs/owner-techno8-811a804a/landing/VERIFIED.json`.
-Commit/sync this checkpoint, then regenerate the effective V8 selection from
-that actual clean committed HEAD with fresh contexts before stock checking.
+This checkpoint is committed and Windows-synced in `1d952a23`; all four workers
+were directly notified.
+
+FacingClass::Set_Desired at 004B8A30 now has its evidenced bool return declaration.
+This isolated signature batch passed **33 current whole-unit plans / 1,846
+items**, stock strict/full checking, canonical acceptance and a fresh exact
+**12,584-source** executable. It changes one shared declaration and seven
+reference annotations, preserving every existing path, exact semantic-name
+presence/value, option and body/padding/full/switch extent. No new region or
+body credit. Receipt: `Owner/FacingBool-1d952a23/landing/VERIFIED.json`.
+`OwnerFacingBool/` holds the independent original-return/declaration review,
+minimal whole-unit package and runtime mangling map. Regenerate V8 from this
+actual committed checkpoint after Windows sync; do not reuse old plans.
+
+The three active Mac configs now contain exactly the canonical population IDs.
+Unused orphan population 80 was removed only after proving it has no current
+catalog member;
+all other config bytes and inventory/gap inputs were preserved. Backups and
+review: `Owner/ConfigOrphan80-1d952a23/`. Standard Windows sync regenerates its
+configs from the corrected interactive profile.
+
+The first Facing checker passed all 33 strict plans but failed copying reports
+with Errno28 (disk full); its whole-build result was not retained and is not
+claimed. The successful retry is `Owner/FacingBool-1d952a23-r2/`. Five inactive
+completed historical check directories were losslessly archived under
+`build/archived-checks/`, every file hash verified before removing uncompressed
+copies. Restore commands and hashes: `Owner/StorageArchive-1d952a23/`. No current
+candidates, parent proofs, original inputs or accepted sources were removed.
 
 **Prepared after the existing landing queue.** Private paths below are under
 `build/class-work/`. Latest immutable capture: `OwnerNext/frozen-1aa9a637-v8/`,
@@ -92,35 +118,51 @@ are additive. Old captures and strict/retained-object limits remain preserved
 in `V8Capture-v1/README.md`. These proposals earn no canonical recovery credit.
 
 The effective next landing **excludes only FoggedR210**: **33 packets / 50 raw
-plans, 261 proposed regions / 60,088 body bytes**. `FoggedUnitReview-v1/` proves
-the natural 21-member unit including preceding accepted initializer004BFF60. Its 21 selected
-entries and 24 real accepted copies match, but three additional emitted helpers
-still miss (Fetch4C20F0, VectorResize4C2180, DynamicResize4C2330). All 49 emitted functions are accounted for and frozen; no helper suppression or option/padding exception is
-approved. `FoggedOwnerReview-v1/` independently checks all 10 original CFGs,
-NOP padding and 15 contiguous CRT registrations. Keep current Fogged TREE;
-R210's 20-item delivery remains excluded from this landing. Later bounded
-`FoggedCtorProof-v1/` recovers a natural zeroing default constructor and
-memberwise copy constructor, preserving implicit four-DWORD assignment: all 21
-selected entries, 24 accepted copies, four scaffold helpers and one known VC6
-array-constructor duplicate are full-extent exact (50 outputs). The initial
-extra-output refusal is preserved and no compiler-helper call/allowance was
-added. A prospective 25-member unit still needs owner review, fresh current-HEAD
-checks and an explicit FF60 option/padding decision. The raw V8 capture and
-its effective exclusion stay unchanged.
+plans, 261 proposed regions / 60,088 body bytes**. No part of this selection is
+canonically accepted yet. Keep its immutable raw V8 capture and exclusion.
 
-`OwnerNext/V8Prep-v1/` is frozen compiler-free guarded preparation: 45 passing
-private tests, 50 preview plans / 745 items, 484 preserved existing receipts and 871
-byte-identical proposed files, zero unresolved static conflicts and READY empty.
-Normal mode correctly refuses clean `811a804a` before Techno8 is committed. Normal
-regeneration requires the actual committed Cell/tool/bool/Techno8 HEAD, current
-config/inventory/gap pins, runtime bool mangling map and fresh TREE/BASE/WORKER/
-companion resolution contexts. Old V7 preparation remains diagnostic evidence.
-Preserve paths and exact semantic-name presence/value: R382 adds fields to 80
-existing canonically absent rows; remove only those additions under fresh
-context guards. Keep new-region metadata and the 30 historical R43/R115
-normalizations distinct. Expand the full CURRENT Unit cohort for zero-credit
-232-byte AnimationStage compatibility; preserve bool slot 214 and Techno8.
-Factory bindings remain scoped to evidenced originals.
+Two actual `1d952a23` composed stock checks are preserved. `Owner/V8-1d952a23/` passed
+48/50 plans but refused stale Coop field identifiers, an extra Conquer static
+initializer and global Building include collisions. The separately reviewed
+`Owner/V8Repair2-1d952a23/proposal/` fixes only five Coop drafts, extracts the
+verbatim FrameRateControl declaration/extern to its own header, makes 00482FE0 use
+that receiver header and removes only Infantry's added global Building include.
+The genuine first-unit Building include stays fixed. Independent review:
+`Owner/V8R214HeaderReview-1d952a23/FINAL_REVIEW.json`.
+The repaired stock check passed **50/50 plans / 745 items** but its whole build
+refused the stale Facing return mangling. Both failed gates remain evidence;
+neither permits acceptance. This prompted the isolated Facing correction above.
+
+`OwnerNext/V9Prep-v1/` replaces the old guarded V8 preparation after the actual
+committed Facing HEAD. Require fresh TREE/BASE/WORKER, metadata and resolution
+contexts, current inventories/configs and both landed runtime bool maps.
+Keep the real Facing modified/deleted extraction conflict: resolve only the
+reviewed extracted block, carrying bool Set_Desired into facing.hpp and
+preserving every current non-Facing Techno byte, bool 214 and Techno8. Never
+normalize that declaration away or copy an old whole overlay. Carry only the
+reviewed Repair2 source/header deltas. Old `1d952a23` previews/checks stay frozen.
+Preserve all current source paths and exact semantic-name presence/value:
+remove only R382's 80 added fields from canonically absent old rows, distinct
+from the 30 historical R43/R115 normalizations. Expand the current whole Unit
+cohort for zero-credit 232-byte AnimationStage compatibility. Factory bindings
+remain scoped to evidenced originals. Fresh stock strict/full, canonical
+acceptance and a fresh exact executable are still mandatory.
+
+Fogged remains later work. `FoggedUnitReview-v1/`, `FoggedCtorProof-v1/` and
+`FoggedFutureReview-v1/` retain original bounds, real zeroing/default and
+memberwise copy constructors, implicit four-DWORD assignment and complete
+50-output diagnostics. Assignment copies the padding bytes; copy construction
+does not. The old diagnostic vtable model lacked two genuine overrides and
+rebound base/purecall names, so it must not be reused for acceptance. The owner
+approved only two evidenced future Load/Compute_CRC declarations with their own
+manglings, preserving the true base/purecall bindings and existing Save.
+`FoggedDeclarationOwnerReview-v1.json` independently checks the original slots,
+base calls and cleanup. `FoggedOwnerDecision-v1.json` approves the prospective
+25-member genuine unit and only FF60's O1-to-O2 / padding0-to9 refinement,
+unchanged 39-byte body and zero body credit. Preserve all 19 old receipts;
+6 proposed new functions total 793 body bytes. Fresh post-V8 headers, consumers,
+selectors, all-output accounting, strict/full and canonical gates remain
+required. No Fogged credit or new compiler-helper allowance is granted.
 
 Prior minimal merge decisions preserve RGB's TREE constructor guard/Difference
 while adding only interpolation, and leave abstract.hpp exactly TREE while
@@ -166,10 +208,47 @@ C1 may propose minimal WolLadderClient slot7 for481FB0 (slot6/unusedreturn unkno
 and CellClass::unknown_475840(int,int) bool for4BBAA0 (AL/RET8,no const/name claim)
 in new private rounds, with owner merge/review/full gates. C1 may also propose
 only observed IDirectDraw EnumDisplayModes+20/GetCaps+2C and 316-byte caps fields
-for 495F60/495FC0/4962A0, preserving existing declarations and explicit unknown
-unused slots; compose with C2's Clipper proposal before owner gates. C2 owns483B00/GDI and
+for 495F60/495FC0/4962A0. Later private permission extends exactly GetDisplayMode+30,
+RestoreDisplayMode+4C, SetCooperativeLevel+50, SetDisplayMode+54,
+WaitForVerticalBlank+58 and DWORD VidMemTotal+3C, preserving all other slots,
+layout and unknowns. HWND-first fastcall video mode remains an explicit private
+source hypothesis. Compose with C2's Clipper proposal before owner review/gates.
+C2 owns 483B00/GDI and
 775B80 plus evidenced same-instance buffer members; no broad ZBuffer/ABuffer rename.
-775980/4861C0/487080 remain unclassified without assembly proof. C4's narrow
+R479's published-assembly span comparison is provenance research only;
+775980/4861C0/487080 remain unclassified, without exclusion or C/C++ credit.
+C3 may privately propose the evidenced nonconst Cell bool predicate, Coord
+reference return and Tactical::unknown_6a7110(CoordStruct const&) receiver;
+no layout/global accepted body changes. See `ParticleReceiverReview-v1/`.
+C2 has rotated to BuildingTypeClass; its Surface misses remain resumable.
+Latest cumulative R525/R528 is queued after V 8: 65 members, 3 proposed regions /
+3,035 body bytes, superseding R516/R500 in full. Its Point2D animation Offset
+hypothesis has independent original/layout/all-output review in
+`BuildingTypeR525Review-v1/`; fresh current-HEAD owner gates remain. Preserve the
+five current canonical selectors. The strict object is unavailable, while the
+retained R523 object replays all selected extents/references; identities stay
+explicit. Its unbound 48-byte iterator is stock-kept-elsewhere, with separate
+40AED0 equality, no new binding or credit.
+C1 R233 and C3 R144 are also later replacements, never additive old cohorts.
+R144 supersedes R 116: 135 items include the entire 34-member Matrix3D unit with
+ordinary by-value inverse and the new 25-byte Coord setter; raw capture and
+independent setter review are in `ParticlesR144Capture-v1/`.
+`ParticlesR144Review-v1/` independently verifies all 19 original CFGs, 116 old
+receipts, full Matrix34 and seven original inverse caller ABIs. Its bounded
+review has no objects; `ParticlesR144RetainedAddendum-v1/` separately replays all
+34 R142 Matrix functions and emitted sections under explicit reconstructed refs.
+The aggregates are byte-identical, but the R144 strict object remains absent
+and object identities stay distinct. Particle is parked incomplete at R154;
+C3 now owns a WaveClass generation 3 sweep. C4's later R476 replaces
+R382 with 98 members and the new 763-byte placement 00506650. Independent original,
+Cell-declaration and exact specialization-extraction reviews are frozen in
+`InfantryR476Review-v1/` and `InfantryR476ContextAddendum-v1/`, with no COFF
+available. R476 already preserves all 83 old semantic absences; no R382-style
+normalization applies to that later raw packet. The frozen V8 R382 selection
+and its separate 80-field metadata rules stay unchanged. Parked Objs11 evidence
+was exported
+with 1364 verified file hashes to C3's private owner-inputs folder; old 807-byte
+constructor notes are stale, so prove the complete 810-byte original body. C4's narrow
 base-declaration/storage permission remains in its assignment; R300 carries only
 the used713590 declaration. New header rounds follow actual sync; never rewrite
 frozen deliveries or fast-forward from an uncommitted owner state.
@@ -220,8 +299,8 @@ accept its plans, build, commit, and only then integrate anything else.
 (`SESSION.md`, `WORKER.md`, `BOARD.md`, `assignments/`, `status/`,
 `messages/`, `deliveries/`; the owner writes assignments, the board and
 messages, workers write status and deliveries). Lanes: codex1 unowned
-0x480000-0x4BFFFF, codex2 surfaces/blitters, codex3 Particle/ParticleSystem and their Type
-classes (generation 2), codex4 InfantryClass. WOL generation 1 is parked
+0x480000-0x4BFFFF, codex2 BuildingTypeClass (surfaces/blitters parked incomplete),
+codex3 WaveClass (generation 3; Particle family parked incomplete), codex4 InfantryClass. WOL generation 1 is parked
 incomplete after R168; its frozen R163 held packet is queued (8 new regions /
 1,728 body bytes, including the new 557 counted once). Workers were asked to deliver one cumulative plan per unit
 every few hours. On the Mac, `cp`/`mv`/`rm` are interactive aliases that hang
@@ -243,8 +322,8 @@ background commands: use `/bin/cp -f` etc.
 4. *Objs12 bool returns (complete).* All 33 cumulative plans / 1,838 existing
    items passed stock strict/full check and canonical acceptance. Fresh canonical
    full build is exact at 12,576 sources; see the owner checkpoint above.
-   Commit/sync this isolated rename before queue 5. Do not reuse old previews
-   or reaccept the frozen bool plans.
+   Committed/synced in `811a804a`. Do not reuse old previews or reaccept the frozen
+   bool plans.
 5. *Eight Techno members (complete).* One cumulative 138-item current unit
    passed stock strict/full check and canonical acceptance; fresh canonical
    full build is exact at 12,584 sources. Adds 8 regions / 974 body bytes. See
@@ -252,11 +331,16 @@ background commands: use `/bin/cp -f` etc.
    old seven-item t1x plan or old signature overlays. Map549C50 arg 4 bool,
    Techno slot 263 `(bool,bool,bool,HouseClass*)` and Display49E000 arg 2 bool
    remain separate later signature work.
-6. *Effective V8 held packets.* Regenerate the frozen 50-plan selection after
-   the Techno8 commit using `OwnerNext/V8Prep-v1/README.md`, the landed bool
-   map, actual full HEAD and fresh metadata/resolution contexts. R210 remains
-   excluded; all 261 proposed regions / 60,088 body await actual composed stock
-   strict/full checking, canonical acceptance and a fresh exact build.
+6. *Facing bool return (complete).* Strict/full and canonical gates pass at
+   33 plans / 1, 846 items with fresh exact 12, 584-source build and zero body credit.
+   See the checkpoint above; do not reaccept the old signature batch.
+7. *Effective V8 held packets.* Regenerate the frozen 50-plan selection using
+   `OwnerNext/V9Prep-v1/`, the actual post-Facing committed HEAD, both runtime
+   bool maps and fresh metadata/resolution contexts. Carry only reviewed Repair2
+   deltas; preserve the Facing extraction conflict/resolution. R210 remains
+   excluded; all 261 proposed regions / 60, 088 body await composed stock strict/full,
+   canonical acceptance and a fresh exact build. Later R233/R144/BuildingType
+   replacements follow this gate; do not mix their new additions into V8.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
