@@ -37,6 +37,10 @@ public:
 
 class ABuffer {
 public:
+    unsigned short *Wrap_Pointer(unsigned short *pointer) const {
+        if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
+        return pointer;
+    }
     unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00776340
     Rect Area;                  // +0x00
     int BufferOffset;           // +0x10

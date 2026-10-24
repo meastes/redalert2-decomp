@@ -20,18 +20,7 @@
 
 class CCINIClass;
 
-// The game's player list (0x00A3FA7C) as the mode code reads it: each
-// entry's team number is a packed int at +0x5B, -1 for none (the entry type
-// is not identified).
-#pragma pack(push, 1)
-struct UnknownPlayerEntry {
-    int unknown_66e290();     // 0x0066E290 (-3 for a player that takes no team; hypothesis)
-    char unknown_00[0x5b];
-    int Team;                 // +0x5B
-    int unknown_5f;           // +0x5F (an identifier the mode code looks players up by)
-};
-#pragma pack(pop)
-extern DynamicVectorClass<UnknownPlayerEntry *> unknown_players_a3fa7c;
+#include "shared/unknown_player_entry.hpp"
 
 // A team of a game mode: a vptr, the team name and its number.
 class MultiplayerTeam {

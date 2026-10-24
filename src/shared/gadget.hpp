@@ -62,6 +62,7 @@ public:
     };
 
     GadgetClass(int x, int y, int w, int h, unsigned flags, bool sticky = false);   // 0x004CEFE0
+    GadgetClass &operator=(GadgetClass const &gadget); // 004a5730, copy ABI hypothesis
     GadgetClass(GadgetClass const &gadget);                         // 0x004CF030
     virtual ~GadgetClass();                                         // 0x004CF080
 

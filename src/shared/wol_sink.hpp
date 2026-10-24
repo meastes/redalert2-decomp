@@ -27,22 +27,52 @@ void Debug_Printf(char const *format, ...);     // 0x004068F0
 WIN32_IMPORT HWND WINAPI SetFocus(HWND window);
 
 namespace WOL {
-struct Server;
+struct Server {
+    char unknown_00[0x14];
+    Server *next;                       // +0x14
+    char name[0x5f - 0x18];
+    char kind[5];                       // +0x5f: IRC, LAD, GAM, WDT or MGL
+    char connection[128];              // +0x64
+    char nickname[10];                 // +0xe4
+    char password[10];                 // +0xee
+};
 struct Update;
 struct Channel;
 struct User;
-struct Ladder;
+struct Ladder {
+    unsigned int game_type;
+    int unknown_04;
+    int unknown_08;
+    int unknown_0c;
+    int unknown_10;
+    int unknown_14;
+    int unknown_18;
+    int unknown_1c;
+    int unknown_20;
+    char unknown_24[0x3c - 0x24];
+    Ladder *next;
+    char name[0x6c - 0x40];
+};
 
 // A WOL user (only the members WOnline.cpp reads here).
 struct User {
-    unsigned int flags;                 // +0x00 (bit 0: hypothesis, an operator/self flag)
-    char unknown_04[0x24 - 0x04];
-    char name[0x50 - 0x24];                       // +0x24 (the nick name)
+    unsigned int flags;                 // +0x00
+    char unknown_04[0x14 - 4];
+    unsigned int unknown_14;
+    unsigned long unknown_18;
+    int unknown_1c;
+    User *next;                         // +0x20
+    char name[10];                      // +0x24
+    char unknown_2e[0x57 - 0x2e];
+    char unknown_57[0x6c - 0x57];
 };
 
 struct Channel {
     int unknown_00;
-    char unknown_04[0x34 - 4];
+    char unknown_04[0x28 - 4];
+    int ping;
+    int unknown_2c;
+    Channel *next;
     char name[0x10c - 0x34];
 };
 // Only slot 42 is called here; unused interface signatures are hypotheses.
@@ -58,7 +88,7 @@ struct __declspec(novtable) IChat : public IUnknown {
     virtual void __stdcall unknown_slot11() = 0;
     virtual void __stdcall unknown_slot12() = 0;
     virtual void __stdcall unknown_slot13() = 0;
-    virtual void __stdcall unknown_slot14() = 0;
+    virtual HRESULT __stdcall unknown_slot14(User *user, char const *text) = 0;
     virtual void __stdcall unknown_slot15() = 0;
     virtual void __stdcall unknown_slot16() = 0;
     virtual void __stdcall unknown_slot17() = 0;
@@ -67,7 +97,7 @@ struct __declspec(novtable) IChat : public IUnknown {
     virtual void __stdcall unknown_slot20() = 0;
     virtual void __stdcall unknown_slot21() = 0;
     virtual void __stdcall unknown_slot22() = 0;
-    virtual void __stdcall unknown_slot23() = 0;
+    virtual HRESULT __stdcall Game_Icon(long id, long format, void **bitmap, void **palette, int *width, int *height) = 0;
     virtual void __stdcall unknown_slot24() = 0;
     virtual void __stdcall unknown_slot25() = 0;
     virtual void __stdcall unknown_slot26() = 0;
@@ -77,7 +107,7 @@ struct __declspec(novtable) IChat : public IUnknown {
     virtual void __stdcall unknown_slot30() = 0;
     virtual void __stdcall unknown_slot31() = 0;
     virtual void __stdcall unknown_slot32() = 0;
-    virtual void __stdcall unknown_slot33() = 0;
+    virtual HRESULT __stdcall Game_Types(char const **types) = 0;
     virtual void __stdcall unknown_slot34() = 0;
     virtual void __stdcall unknown_slot35() = 0;
     virtual void __stdcall unknown_slot36() = 0;
@@ -86,7 +116,9 @@ struct __declspec(novtable) IChat : public IUnknown {
     virtual void __stdcall unknown_slot39() = 0;
     virtual void __stdcall unknown_slot40() = 0;
     virtual void __stdcall unknown_slot41() = 0;
-    virtual HRESULT __stdcall unknown_slot42(User *user) = 0;
+    virtual HRESULT __stdcall unknown_slot42(char const *text) = 0;
+    virtual void __stdcall unknown_slot43() = 0;
+    virtual HRESULT __stdcall unknown_slot44(unsigned int value) = 0;
 };
 
 struct __declspec(novtable) INetUtilEvent : public IUnknown {
@@ -298,9 +330,9 @@ struct WolPlayerData {
     int unknown_18;
     int unknown_1c;
     int unknown_20;
-    char unknown_24[0x940 - 0x24];
+    char unknown_24[0x94 - 0x24];
 };
-extern WolPlayerData unknown_player_b29cf0;
+extern WolPlayerData unknown_player_b29cf0[16];
 extern WOL::Channel unknown_channel_b299c0;
 extern WOL::IChat *unknown_chat_a72cfc;
 extern Wstring unknown_wstring_b26cb8;
@@ -308,7 +340,7 @@ extern int unknown_a3d3bc;
 extern int unknown_a3d3b4;
 extern int unknown_b2ac58;
 extern int unknown_b2abe8;
-void __fastcall Unknown_Populate_User_0073cff0(WOL::User *user);
+void __fastcall Format_User_Options_0073cff0(char *text);
 wchar_t *__fastcall Unknown_006FA180(char const *text);
 WIN32_IMPORT HWND WINAPI GetDlgItem(HWND dialog, int id);
 
@@ -319,6 +351,9 @@ public:
     char unknown_08[0x10 - 8];
     int unknown_10;
     int Unknown_Value_10() const { return unknown_10; }
+    char unknown_14[8];
+    int unknown_1c;
+    int unknown_20;
 };
 struct WolRegistryOptions {
     WolRegistryOptions() : Options(0), HasOptions(false) {}
@@ -337,5 +372,278 @@ extern bool unknown_7fd374;
 extern void Unknown_0073c120();
 int __fastcall Popup_005c3230(wchar_t const *text, int unknown, void (*callback)(), int flags);
 WIN32_IMPORT BOOL WINAPI EnableWindow(HWND window, BOOL enable);
+
+#include "shared/random.hpp"
+extern "C" void __cdecl srand(unsigned int seed);
+extern "C" int __cdecl rand();
+extern "C" long __cdecl atol(char const *text);
+extern "C" void *__cdecl memcpy(void *destination, void const *source, unsigned int length);
+#pragma intrinsic(memcpy)
+// Non-polymorphic server array observed at 0x00b2a700.
+class WolServerArray {
+public:
+    int Count;
+    int Capacity;
+    WOL::Server *Items;
+    bool Grow_00768110();
+    void Resize(int capacity) {
+        WOL::Server *items = (WOL::Server *)operator new(capacity * sizeof(WOL::Server));
+        memset(items, 0, capacity * sizeof(WOL::Server));
+        if (Items) memcpy(items, Items, Count * sizeof(WOL::Server));
+        operator delete(Items);
+        Items = items;
+        Capacity = capacity;
+    }
+    void Insert(int index, WOL::Server const &server) {
+        if (index > Count) index = Count;
+        if (index >= Capacity) {
+            if (Count >= Capacity) {
+                int capacity = Count * 2;
+                if (capacity < 10) capacity = 10;
+                Resize(capacity);
+            }
+        }
+        if (Count >= Capacity) Grow_00768110();
+        if (index < Count) memmove(Items + index + 1, Items + index, (Count - index) * sizeof(WOL::Server));
+        new (Items + index) WOL::Server(server);
+        ++Count;
+    }
+    bool Get(WOL::Server *&server, int index) {
+        if (index >= 0 && index < Count) { server = Items + index; return true; }
+        return false;
+    }
+};
+extern WolServerArray unknown_servers_b2a700;
+extern WOL::Server unknown_game_server_b28cd0;
+extern WOL::Server unknown_wdt_server_b29880;
+extern int unknown_irc_index_b292d8;
+extern int unknown_irc_index_b2a7f4;
+extern unsigned int unknown_protocol_7fd370;
+extern int unknown_mangler_count_b2ac34;
+extern int unknown_mangler_index_b2ac38;
+extern char unknown_ladder_address_b29018[];
+extern int unknown_ladder_port_b2a8ac;
+extern char unknown_game_address_b2a758[];
+extern char unknown_game_address_b2ab00[];
+extern int unknown_game_port_b28ffc;
+extern int unknown_game_port_b28dd4;
+extern char unknown_wdt_address_b269ac[];
+extern int unknown_wdt_port_b299bc;
+extern char unknown_mangler_addresses_b26cbc[64][128];
+extern int unknown_mangler_ports_b291a4[64];
+extern HANDLE unknown_server_error_event_b264f8;
+extern HANDLE unknown_server_list_event_b264fc;
+extern wchar_t unknown_server_error_b2a8ec[];
+struct WolUnknownIdentifier { unsigned int unknown_00; void Initialize_005b9e80(); };
+extern WolUnknownIdentifier unknown_identifier_a71b18;
+
+class WolChannelArray {
+public:
+    WolChannelArray() : Count(0), Capacity(0), Items(0) {}
+    ~WolChannelArray() { Count = 0; operator delete(Items); }
+    int Count;
+    int Capacity;
+    WOL::Channel *Items;
+    bool Insert_00766c20(WOL::Channel const &channel, int index);
+    bool Get(WOL::Channel &channel, int index) const {
+        if (index >= 0 && index < Count) { channel = Items[index]; return true; }
+        return false;
+    }
+    bool Get(WOL::Channel *&channel, int index) const {
+        if (index >= 0 && index < Count) { channel = Items + index; return true; }
+        return false;
+    }
+};
+class WolIntArray {
+public:
+    int Count;
+    int Capacity;
+    int *Items;
+    bool Get_00768260(int &value, int index);
+    bool Remove_007681a0(int index);
+};
+class WolStringArray {
+public:
+    int Count;
+    int Capacity;
+    Wstring *Items;
+    bool Grow_00768320();
+    bool Get(Wstring &text, int index) {
+        if (index >= 0 && index < Count) { text = Items[index]; return true; }
+        return false;
+    }
+    bool Insert(Wstring const &text, int index); // original complete method 0x007679c0
+    void Prepend(Wstring const &text) {
+        int index = 0;
+        if (index > Count) index = Count;
+        if (index >= Capacity) Grow_00768320();
+        if (Count >= Capacity) Grow_00768320();
+        if (index < Count) memmove(Items + index + 1, Items + index, (Count - index) * sizeof(Wstring));
+        new (Items + index) Wstring(text);
+        ++Count;
+    }
+
+};
+// Key and chain prefix only; the payload has not been identified.
+class WolChannelNameSet {
+public:
+    struct Node { Wstring Key; int unknown_04; Node *Next; };
+    Node **Buckets;
+    unsigned int Count, BucketCount, Bits;
+    char unknown_10[8];
+    unsigned int (__fastcall *Hash)(Wstring const &key);
+    bool Contains(Wstring const &key) const {
+        unsigned int hash = Hash(key);
+        for (Node *node = Buckets[((1u << Bits) - 1) & hash]; node; node = node->Next) {
+            if (node->Key == key) return true;
+        }
+        return false;
+    }
+};
+class WolLadderCache {
+public:
+    struct Node { Wstring Key; WOL::Ladder Value; Node *Next; };
+    Node **Buckets;
+    unsigned int Count;
+    unsigned int BucketCount;
+    unsigned int Bits;
+    unsigned int unknown_10;
+    bool ResizeLocked;
+    char unknown_15[3];
+    unsigned int (__fastcall *Hash)(Wstring const &key);
+    void *unknown_1c;
+    double ShrinkLimit;
+    double GrowLimit;
+    unsigned int MinimumBuckets;
+    bool Remove_00767160(Wstring const &key, WOL::Ladder *old_value);
+    void Shrink_00767400();
+    void Grow_007674b0();
+    void Clear()
+    {
+        unsigned int index = 0;
+        while (index < BucketCount) {
+            Node *node = Buckets[index];
+            while (node) {
+                Node *old = node;
+                node = node->Next;
+                delete old;
+            }
+            Buckets[index++] = 0;
+        }
+        Count = 0;
+        while (BucketCount > MinimumBuckets && !ResizeLocked) Shrink_00767400();
+    }
+    void Insert(Wstring const &key, WOL::Ladder const &value)
+    {
+        WOL::Ladder old_value;
+        Remove_00767160(key, &old_value);
+        Node *node = new Node;
+        node->Key = key;
+        node->Value = value;
+        node->Next = 0;
+        unsigned int hash = Hash(key);
+        unsigned int bucket = (1u << Bits) - 1;
+        bucket &= hash;
+        Node *head = Buckets[bucket];
+        Buckets[bucket] = node;
+        if (head) node->Next = head;
+        ++Count;
+        if ((float)Count / (float)BucketCount >= GrowLimit) Grow_007674b0();
+    }
+    bool Contains(Wstring const &key) const {
+        unsigned int hash = Hash(key);
+        for (Node *node = Buckets[((1u << Bits) - 1) & hash]; node; node = node->Next) {
+            if (node->Key == key) return true;
+        }
+        return false;
+    }
+};
+struct __declspec(novtable) WolLadderClient : public IUnknown {
+    virtual void __stdcall unknown_slot03() = 0;
+    virtual void __stdcall unknown_slot04() = 0;
+    virtual HRESULT __stdcall Request(char const *server, int port, char const *names, unsigned int game, int unknown1, int unknown2, int unknown3) = 0;
+};
+extern WolIntArray unknown_channel_requests_b29390;
+extern WolChannelArray unknown_lobbies_b26c88;
+extern WolChannelArray unknown_games_b29990;
+extern WolStringArray unknown_game_names_b2a648;
+extern WolStringArray unknown_pending_names_b29468;
+extern WolChannelNameSet unknown_channel_names_b293a0;
+extern WolLadderCache *unknown_ladder_cache_b2ac24;
+extern WolLadderClient *unknown_ladder_client_a72d00;
+extern HANDLE unknown_channel_event_b26504;
+extern int unknown_user_list_count_b2a728;
+void __fastcall Unknown_00755180(HWND dialog);
+void Unknown_0073ee80();
+void Unknown_0073f8f0();
+WIN32_IMPORT BOOL WINAPI KillTimer(HWND window, unsigned int id);
+
+#include "shared/unknown_player_entry.hpp"
+// WOnline non-polymorphic array: Count +0, Capacity +4, Items +8.
+// WolUserArray is a descriptive recovery name; original template spelling is unknown.
+class WolUserArray {
+public:
+    int Count, Capacity;
+    WOL::User *Items;
+    bool Insert_00765e90(WOL::User const &user, int index);
+    bool Grow_00766e60();
+    bool Get(WOL::User &user, int index) const; // 0x00766020
+    bool Get(WOL::User *&user, int index) const {
+        if (index >= 0 && index < Count) { user = Items + index; return true; }
+        return false;
+    }
+    int Find_Name(Wstring const &name) const {
+        WOL::User *user = 0;
+        for (int i = 0; i < Count; ++i) {
+            Get(user, i);
+            if (!_stricmp(name, user->name)) return i;
+        }
+        return -1;
+    }
+};
+struct UnknownSessionState {
+    int Value_0124_006729f0();
+    int Value_011c_00672a10();
+    void Set_Value_00672a30(int value, bool update);
+    void Set_Value_00672ae0(int value, bool update);
+};
+extern WolUserArray unknown_users_b2a728;
+extern WolChannelNameSet unknown_known_names_b294b8;
+extern WolLadderCache unknown_ladder_b296f8;
+extern char unknown_query_b2b420[512];
+extern int unknown_query_count_b2abf4;
+extern int unknown_a72d08;
+extern int unknown_a72c68;
+extern int unknown_a40230;
+extern wchar_t unknown_host_name_a3f618[];
+extern IPXAddressClass unknown_address_a3fbc8;
+extern PlayerProfile *unknown_profile_b28cc4;
+void __fastcall Unknown_005cd030(HWND dialog, bool value);
+void Unknown_005c9700();
+bool Unknown_0075a920();
+extern "C" wchar_t *__cdecl wcscpy(wchar_t *destination, wchar_t const *source);
+extern "C" unsigned long __stdcall ntohl(unsigned long value);
+
+class UnknownBitmapWriter {
+public:
+    void Write_0068c040(char const *file, void *bitmap, void *palette, int format);
+};
+extern UnknownBitmapWriter unknown_bitmap_writer_a76378;
+extern WOL::Channel unknown_pending_channel_b26a60;
+extern int unknown_connection_result_b2ac10;
+extern bool unknown_b2abd8;
+extern bool unknown_b2abda;
+extern bool unknown_7fd2fc;
+extern int unknown_icons_b2acc4;
+extern int unknown_icon_format_7fd304;
+extern Wstring unknown_motd_b26954;
+extern HANDLE unknown_b26500;
+extern HANDLE unknown_b264f8;
+extern wchar_t unknown_connection_error_b2a8ec[];
+extern "C" wchar_t *__cdecl wcscpy(wchar_t *destination, wchar_t const *source);
+
+// WOnline helper: ECX is an output address (saved at 0x0074fcbc);
+// return paths use AL. The original free-function name remains unknown.
+bool __fastcall Find_Local_Address_0074fcb0(IPXAddressClass *address);
 
 #endif

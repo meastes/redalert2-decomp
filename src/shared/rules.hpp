@@ -153,7 +153,9 @@ public:
     WarheadTypeClass * unknown_cac;   // +0xCAC a warhead (AircraftClass slot 86)
     WarheadTypeClass * unknown_cb0;   // +0xCB0 the veins' warhead (AnimClass 0x00422F50)
     ObjectTypeClass *  unknown_cb4;   // +0xCB4 the veinhole monster's type (VeinholeMonsterClass slot 33)
-    char unknown_cb8[0xCF4 - 0xCB8];
+    char unknown_cb8[0xCE0 - 0xCB8];
+    ParticleSystemTypeClass *unknown_ce0; // +0xCE0 particle system created by EBolt setup
+    char unknown_ce4[0xCF4 - 0xCE4];
     ParticleSystemTypeClass *unknown_cf4;   // +0xCF4 the particle system that warhead makes
     char unknown_cf8[0xD00 - 0xCF8];
     double             unknown_d00;   // +0xD00 default MyEffectivenessCoefficient (TechnoType Read_INI)

@@ -9,7 +9,7 @@ static inline void Complete_Channel_Create_Request()
 }
 HRESULT __stdcall CChatEventSink::OnChannelCreate(HRESULT result, WOL::Channel *channel)
 {
-    WOL::User user;
+    char user_options[80];
     if (result < 0) {
         Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CHANCREATE_FAILED", 0, "D:\\Ra2\\wonline.cpp", 0x1212));
         unknown_b2ac58 = 0;
@@ -20,23 +20,23 @@ HRESULT __stdcall CChatEventSink::OnChannelCreate(HRESULT result, WOL::Channel *
         if (channel->unknown_00 == 0) {
             Unknown_005C2C80(unknown_color_7a7360, StringTable::Load_String("TXT_CREATED_CHAN", 0, "D:\\Ra2\\wonline.cpp", 0x121c), Unknown_006FA180(channel->name));
         } else {
-            memset(&unknown_player_b29cf0, 0, sizeof(unknown_player_b29cf0));
+            memset(unknown_player_b29cf0, 0, sizeof(unknown_player_b29cf0));
             char const *name = unknown_wstring_b26cb8.Get();
-            strcpy(unknown_player_b29cf0.name, name);
-            unknown_player_b29cf0.unknown_18 = unknown_a3d3bc;
-            unknown_player_b29cf0.unknown_1c = 0;
-            unknown_player_b29cf0.unknown_14 = unknown_a3d3b4;
-            unknown_player_b29cf0.unknown_20 = 1;
+            strcpy(unknown_player_b29cf0[0].name, name);
+            unknown_player_b29cf0[0].unknown_18 = unknown_a3d3bc;
+            unknown_player_b29cf0[0].unknown_1c = 0;
+            unknown_player_b29cf0[0].unknown_14 = unknown_a3d3b4;
+            unknown_player_b29cf0[0].unknown_20 = 1;
         }
         unknown_channel_b299c0 = *channel;
         unknown_b2ac58 = 1;
         ++unknown_b2abe8;
         Debug_Printf("Created channel\n");
         if (unknown_chat_a72cfc && channel->unknown_00 != 0) {
-            memset(&user, 0, sizeof(user));
-            Unknown_Populate_User_0073cff0(&user);
-            user.name[4] = 0;
-            unknown_chat_a72cfc->unknown_slot42(&user);
+            memset(user_options, 0, sizeof(user_options));
+            Format_User_Options_0073cff0(user_options);
+            user_options[40] = 0;
+            unknown_chat_a72cfc->unknown_slot42(user_options);
         }
         Complete_Channel_Create_Request();
     }
@@ -50,7 +50,7 @@ HRESULT __stdcall CChatEventSink::OnChannelCreate(HRESULT result, WOL::Channel *
 // @ref ?unknown_a3d3b4=00a3d3b4
 // @ref ?unknown_b2ac58=00b2ac58
 // @ref ?unknown_b2abe8=00b2abe8
-// @ref ?Unknown_Populate_User_0073cff0=0073cff0
+// @ref ?Format_User_Options_0073cff0=0073cff0
 // @ref ?Unknown_006FA180=006fa180
 // @ref ??_C@_0BB@CMCH@Created?5channel?6?$AA@=007fdda0
 // @ref ??_C@_0BB@MOKA@TXT_CREATED_CHAN?$AA@=007fddb4

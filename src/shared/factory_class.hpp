@@ -5,14 +5,36 @@
 #include "shared/techno.hpp"
 // FactoryClass: RTTI AbstractClass at +0 and StageClass at +0x24.
 // The existing shared UnknownStage represents that 0x18-byte StageClass.
-// Partial layout: only fields read by 0x004B9EB0 are named here.
+// Partial layout from the factory state methods 0x004B95E0-0x004B9EB0.
+// Flags and special-production state retain unknown names until evidenced.
 class FactoryClass : public AbstractClass, public UnknownStage {
 public:
+ virtual void Compute_CRC(WWCRCEngine &crc) const;
+ bool Start_Production_004B9670(bool suspend);
+ int Production_Rate_004B9780() const;
+ virtual void Detach(AbstractClass *target,bool all=true);
+ virtual HRESULT __stdcall GetClassID(GUID *id);
+ void Set_Object_004B95E0(TechnoClass *object);
+ bool Suspend_004B9630(bool value);
+ bool Is_Complete_004B9900() const;
+ int Cost_Per_Tick_004B9950() const;
+ bool Release_Completed_004B9970();
+ bool Delete_Queued_004B9DF0(TechnoTypeClass *type);
+ int Count_Type_004B9E40(TechnoTypeClass *type) const;
+ bool Has_Queued_004B9E80(TechnoTypeClass *type) const;
+ bool Abandon_Production_004B97C0(); // 004b97c0
  static void __fastcall Update_Rates(HouseClass *owner); // 004b9eb0
- char unknown_3c[0x54-0x3c];
+ DynamicVectorClass<TechnoTypeClass *> Queue; // +3c, pointer queue (RTTI at the neighboring container methods)
  TechnoClass *Object; // +54
- char unknown_58[0x68-0x58];
+ bool unknown_58;
+ bool unknown_59;
+ char unknown_5a[2];
+ int UnspentCost; // +5c, subtracted from the type cost on refund
+ int unknown_60;
+ int unknown_64;
  HouseClass *Owner; // +68
+ bool unknown_6c;
+ bool unknown_6d;
 };
 extern DynamicVectorClass<FactoryClass *> Factories; // 00a35e90
 #endif

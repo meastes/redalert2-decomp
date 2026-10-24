@@ -32,3 +32,11 @@
 // @ref _unknown_geometry_l=00855ae8
 // @ref _unknown_geometry_sixty=007a0e18
 // @ref _unknown_static_rect=00855a70
+
+#include "shared/scenario_checkpoint.hpp"
+#include "shared/abstract.hpp"
+#include "shared/house.hpp"
+#include "shared/crt_memory.hpp"
+extern int Frame;
+ScenarioCheckpoint_004B5A70 unknown_scenario_checkpoint_00855a90;
+// @ref ?unknown_scenario_checkpoint_00855a90@@=00855a90
