@@ -83,10 +83,7 @@ public:
 };
 
 
-class OverlayTypeClass {
-public:
-    static OverlayTypeClass *__fastcall Find_Or_Make(char const *name);   // 0x005DCF70
-};
+#include "shared/overlay_type.hpp"
 
 class AnimTypeClass : public ObjectTypeClass {
 public:

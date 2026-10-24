@@ -1,25 +1,10 @@
-// 0x005096e0: function not yet identified
-//
-// Body: 44 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: undefined4 FUN_005096e0(int param_1)
-//
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
-// rename and retype as the purpose becomes known.
-//
-// Adjusted from the Ghidra seed by permute_seeds.py (signedness, comparison order, return width) to
-// match the original; edit freely, this file is no longer regenerated.
-#include "shared/ghidra_types.hpp"
-
-namespace seed_005096e0 {
-
-bool __stdcall FUN_005096e0(int param_1)
+#include "shared/infantry.hpp"
+// Prone/crawling animation states (receiver unused; member ABI hypothesis).
+bool InfantryClass::Is_Prone_Sequence_005096e0(int sequence) const
 {
-    if ((((param_1 != 9) && (param_1 != 10)) && (param_1 != 0x12)) &&
-          (((param_1 != 0x13 && (param_1 != 0x17)) && (param_1 != 0x20)))) {
-        return 0;
+    if (sequence != 9 && sequence != 10 && sequence != 18 && sequence != 19
+        && sequence != 23 && sequence != 32) {
+        return false;
     }
-    return 1;
+    return true;
 }
-
-}  // namespace seed_005096e0
