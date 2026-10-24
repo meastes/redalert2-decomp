@@ -8,7 +8,7 @@
 // 0x00470680, the destructor 0x00470E80, Load 0x00478CB0 and Save
 // 0x00478ED0; names are hypotheses unless stated):
 //   +0x000  AbstractClass (0x24)
-//   +0x024  CellStruct MapCoords      the zero cell when constructed
+//   +0x024  Cell MapCoords      the zero cell when constructed
 //   +0x028  DynamicVectorClass<FoggedObjectClass *> *FoggedObjects (owned;
 //           saved as a count and pointers, swizzled)
 //   +0x02C  CellClass *unknown_2c     (swizzled; bridge owner cell)
@@ -84,7 +84,7 @@ extern int unknown_tileset_a6e0e0;
 extern int unknown_tileset_a6e0f8;
 
 // The offsets of the eight neighbouring cells by facing (0x00851A70).
-extern CellStruct const AdjacentCell[8];
+extern Cell const AdjacentCell[8];
 
 // A 0x24-byte table indexed by CellClass +0xEC (0x00850EC0; hypothesis:
 // the land types); only its first flag is read here.
@@ -96,7 +96,7 @@ extern UnknownCellLand unknown_lands_850ec0[];
 
 // The map's list of tagged cells (MapClass +0x1158,
 // DynamicVectorClass<Cell> at 0x00833638).
-extern DynamicVectorClass<CellStruct> unknown_map_tagged_cells_833638;
+extern DynamicVectorClass<Cell> unknown_map_tagged_cells_833638;
 
 // Looked up by cell (0x007101B0, __fastcall; hypothesis: a tube or bridge
 // object) and told about the cell (0x00712300).
@@ -104,11 +104,11 @@ class UnknownCellLookup {
 public:
     void Unknown_00712300(CellClass *cell);
 };
-UnknownCellLookup *__fastcall Unknown_007101B0(CellStruct const &cell);
+UnknownCellLookup *__fastcall Unknown_007101B0(Cell const &cell);
 
 // The centre of a cell at ground level (hypothesis: Westwood's Cell_Coord;
 // the cell is taken by value).
-inline CoordStruct Cell_Center(CellStruct cell)
+inline CoordStruct Cell_Center(Cell cell)
 {
     return CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
 }
@@ -117,18 +117,18 @@ inline CoordStruct Cell_Center(CellStruct cell)
 // its element storage pointer at 0x00832618, x + y * 512).
 extern CellClass **unknown_map_cells_832618;
 
-// Member-wise cell sum (proposed CellStruct::operator+; the multi-cell
+// Member-wise cell sum (proposed Cell::operator+; the multi-cell
 // loops of SmudgeTypeClass copy its result into a local).
 #ifndef RA2_CELLSTRUCT_PLUS
 #define RA2_CELLSTRUCT_PLUS
-inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
+inline Cell operator+(Cell const &left, Cell const &right)
 {
-    return CellStruct(left.X + right.X, left.Y + right.Y);
+    return Cell(left.X + right.X, left.Y + right.Y);
 }
 #endif
 
 // Cell equality and comparison: shared/house.hpp defines operator== and
-// operator!= for CellStruct (merge debt: Cell.cpp's copies differ in !=).
+// operator!= for Cell (merge debt: Cell.cpp's copies differ in !=).
 
 // The object owned at +0xFC (deleted through its first virtual slot; type
 // unknown).
@@ -226,7 +226,7 @@ public:
     void Reduce_f0(double amount);              // 0x0047CEC0
     bool Set_unknown_e0(void *value);           // 0x0047CF30
 
-    static CellStruct __fastcall Adjacent_Cell(CellStruct const &cell, int facing);   // 0x0047CFC0
+    static Cell __fastcall Adjacent_Cell(Cell const &cell, int facing);   // 0x0047CFC0
     CellClass &Adjacent_Cell(unsigned facing);  // 0x00476AC0 (this cell for facings past 7)
     CoordStruct unknown_475d60() const;         // 0x00475D60 (centre at the middle's height)
     bool unknown_476460(int facing, bool alt) const;   // 0x00476460 (+0x124/+0x128 bit clear)
@@ -249,7 +249,7 @@ public:
     void Unknown_00472540(int value);           // 0x00472540 (clears an overlay with -1: AnimClass 0x004226D0, TerrainClass slot 52)
     int unknown_4706c0(Point2D const &point) const;       // 0x004706C0 (height at a lepton position in the cell; hypothesis)
 
-    CellStruct MapCoords;                       // +0x024
+    Cell MapCoords;                       // +0x024
     DynamicVectorClass<FoggedObjectClass *> *FoggedObjects;   // +0x028
     CellClass *unknown_2c;                      // +0x02C
     void *unknown_30;                           // +0x030

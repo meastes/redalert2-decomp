@@ -1,4 +1,4 @@
-// void __fastcall Unknown_00422BA0(int arg1, CellStruct const &cell) (0x00422BA0)
+// void __fastcall Unknown_00422BA0(int arg1, Cell const &cell) (0x00422BA0)
 // Damages the center of a cell with the rules' values (+0x1190, warhead
 // +0xC60); in game mode 0 it also hands unknown_481fb0 to 0x004955D0 (30).
 // Called from BulletClass's AI; arg1 is not read.
@@ -10,7 +10,7 @@
 // @ref ?unknown_481fb0@@YAXXZ=00481fb0
 // @ref ?unknown_game_mode_a3d298@@3HA=00a3d298
 
-void __fastcall Unknown_00422BA0(int arg1, CellStruct const &cell)
+void __fastcall Unknown_00422BA0(int arg1, Cell const &cell)
 {
     CoordStruct coord;
     coord.Z = 0;

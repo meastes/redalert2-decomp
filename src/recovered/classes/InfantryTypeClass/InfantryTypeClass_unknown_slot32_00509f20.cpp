@@ -1,4 +1,4 @@
-// bool InfantryTypeClass::unknown_slot32(CellStruct const &cell, HouseClass *house) const (0x00509F20)
+// bool InfantryTypeClass::unknown_slot32(Cell const &cell, HouseClass *house) const (0x00509F20)
 // Places a new infantry of this type for the house at the nearest free spot
 // of the cell, facing 0x40; deletes it when the cell has no room.
 #include "shared/infantry_type.hpp"
@@ -18,7 +18,7 @@ static inline bool Is_Valid(CoordStruct const &coord)
         || coord.Z != unknown_invalid_coord_a41170.Z;
 }
 
-bool InfantryTypeClass::unknown_slot32(CellStruct const &cell, HouseClass *house) const
+bool InfantryTypeClass::unknown_slot32(Cell const &cell, HouseClass *house) const
 {
     InfantryClass *infantry = new InfantryClass(const_cast<InfantryTypeClass *>(this), house);
     if (infantry != 0) {

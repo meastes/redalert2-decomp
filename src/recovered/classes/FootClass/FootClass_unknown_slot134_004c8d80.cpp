@@ -9,8 +9,8 @@
 #include "shared/techno_type.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0049A700@DisplayClass@@QAE?AUCellStruct@@HABU2@0HHH@Z=0049a700
-// @ref ?Unknown_006BFA90@TeamTypeClass@@QBE?AUCellStruct@@XZ=006bfa90
+// @ref ?Unknown_0049A700@DisplayClass@@QAE?AVCell@@HABV2@0HHH@Z=0049a700
+// @ref ?Unknown_006BFA90@TeamTypeClass@@QBE?AVCell@@XZ=006bfa90
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref __real@8@4008e100000000000000=0079b608
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
@@ -22,7 +22,7 @@ int FootClass::unknown_slot134()
         if (unknown_494 != 0) {
             unknown_a8 = 1;
         } else {
-            CellStruct cell(0, 0);
+            Cell cell(0, 0);
             if (Team != 0 && Team->Class->Unknown_006BFA90() != unknown_geometry_k) {
                 cell = Map.Unknown_0049A700(House->unknown_128, Team->Class->Unknown_006BFA90(),
                     Coord_Cell(Center_Coord()), unknown_slot32()->SpeedType, 1, 0);

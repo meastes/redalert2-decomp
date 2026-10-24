@@ -27,7 +27,7 @@ public:
     bool Unknown_004F52F0();                               // 0x004F52F0
     int Unknown_004F30D0();                                // 0x004F30D0 a free waypoint path, or -1
     // A waypoint in the cell, else 0 (0x004ED200; shared/house.hpp).
-    class WaypointClass *unknown_func_4ed200(CellStruct const &cell);
+    class WaypointClass *unknown_func_4ed200(Cell const &cell);
 
     char unknown_000[0x30];
     int ArrayIndex;                     // +0x030 index in Houses (bit in house masks; TechnoClass::Owner)

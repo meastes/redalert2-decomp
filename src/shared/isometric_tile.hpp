@@ -16,14 +16,14 @@ class IsometricTileTypeClass;
 
 extern "C" GUID const CLSID_IsometricTileClass;       // 0x007A1BB0
 extern bool unknown_flag_a40958;                      // 0x00A40958 (shared with bullet.hpp)
-extern CellStruct const unknown_cell_a52520;           // 0x00A52520 (the "no cell" value; hypothesis)
+extern Cell const unknown_cell_a52520;           // 0x00A52520 (the "no cell" value; hypothesis)
 
 extern DynamicVectorClass<IsometricTileClass *> IsoTiles;               // 0x00832448
 extern DynamicVectorClass<IsometricTileTypeClass *> IsoTileTypes;       // 0x00A40CD0
 
 class IsometricTileClass : public ObjectClass {
 public:
-    IsometricTileClass(int type, CellStruct const &cell);           // 0x00527ED0
+    IsometricTileClass(int type, Cell const &cell);           // 0x00527ED0
     IsometricTileClass(NoInitClass const &noinit) : ObjectClass(noinit) {}   // (inlined into Load)
     virtual ~IsometricTileClass();                                  // 0x00527FD0
 

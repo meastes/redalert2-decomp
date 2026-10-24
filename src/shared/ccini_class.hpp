@@ -38,7 +38,7 @@ enum SourceType;
 enum TheaterType;
 enum LandType;
 enum CategoryType;
-struct CellStruct;
+class Cell;
 class HSVClass;
 enum RTTIType;
 enum BuildCat;
@@ -48,7 +48,7 @@ enum SourceType;
 enum TheaterType;
 enum LandType;
 enum CategoryType;
-struct CellStruct;
+class Cell;
 
 class CCINIClass : public INIClass {
 public:
@@ -132,7 +132,7 @@ public:
     // 0x00469BA0
     int Get_Facing(char const *section, char const *entry, int defvalue) const;
     // 0x00469C80
-    bool Put_Cell(char const *section, char const *entry, CellStruct const &cell);
+    bool Put_Cell(char const *section, char const *entry, Cell const &cell);
     // 0x00469CD0
     int Get_Percent(char const *section, char const *entry, int defvalue) const;
     // 0x00469D30
@@ -174,7 +174,7 @@ public:
     // 0x0046AE80
     bool Put_CrateType(char const *section, char const *entry, CrateType crate);
     // 0x00469C00
-    CellStruct Get_Cell(char const *section, char const *entry, CellStruct const &defvalue) const;
+    Cell Get_Cell(char const *section, char const *entry, Cell const &defvalue) const;
     // 0x0046A010
     RGBClass Get_RGB(char const *section, char const *entry, RGBClass const &defvalue) const;
     // 0x0046A0E0

@@ -110,7 +110,7 @@ public:
     virtual void Compute_CRC(WWCRCEngine &crc) const;   // slot 13 0x005088A0 ret 4
     virtual void AI();   // slot 23 0x00502D20 ret 0
     virtual void *unknown_slot26();          // slot 26 0x00508310 ret 
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);   // slot 27 0x00506650 ret 0xc
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);   // slot 27 0x00506650 ret 0xc
     virtual int unknown_slot28(ObjectClass *object, int arg2);   // slot 28 0x00505390 ret 8
     virtual ObjectTypeClass * Class_Of() const;   // slot 33 0x00506950 ret 0
     virtual wchar_t const *unknown_slot35();   // slot 35 0x00506160 ret 0
@@ -188,7 +188,7 @@ public:
     bool unknown_509100() const;                // 0x00509100 (the type's DeployFire flag)
     int unknown_5090d0() const;                 // 0x005090D0 (deploying: sequence 27-30)
     bool unknown_508d00();                      // 0x00508D00 (JumpJet type flying with the jumpjet locomotor)
-    bool unknown_508dd0(CellStruct const *from, CellStruct const *to);   // 0x00508DD0 (a move worth path-finding)
+    bool unknown_508dd0(Cell const *from, Cell const *to);   // 0x00508DD0 (a move worth path-finding)
     int unknown_500350();                       // 0x00500350 (the shape frame of the current sequence; Westwood's Shape_Number)
     void unknown_506f30();                      // 0x00506F30 (fear: decays, goes prone or stands, a Fraidycat runs)
     virtual bool INoticeSink_Unknown(int code, int arg);   // INoticeSink (+8) slot 0 0x00509590 (vtable 0x007A351C)
@@ -244,15 +244,15 @@ inline bool Is_Busy_Sequence(int sequence)
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern CellStruct const AdjacentCell[8];
+extern Cell const AdjacentCell[8];
 // The cell next to `cell` toward an 8-way facing.
-inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
     return AdjacentCell[facing & 7] + cell;   // Westwood's form: the offset is the left operand (FootClass 0x004C45B0, slot 129)
 }
 #endif
 // The centre of a cell at ground height 0.
-inline CoordStruct Cell_Coord(CellStruct const &cell)
+inline CoordStruct Cell_Coord(Cell const &cell)
 {
     return CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0);
 }
@@ -264,7 +264,7 @@ inline UnknownFacingDir Direction_Of(CoordStruct from, CoordStruct to)
         - 1.5707963267948966) * -10430.060040584269));
 }
 // The cell returned when none is found (0x00A410D8).
-extern CellStruct unknown_invalid_cell_a410d8;
+extern Cell unknown_invalid_cell_a410d8;
 // The height of one level (0x00A41130).
 extern int unknown_level_height_a41130;
 

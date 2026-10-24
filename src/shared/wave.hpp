@@ -42,7 +42,7 @@ public:
     virtual ObjectTypeClass *Class_Of() const { return 0; }         // 0x00722400 slot 33 (inline)
     virtual bool unknown_slot52();                                  // 0x007224D0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);              // 0x00722410
-    void unknown_func_722040(CellStruct const &cell);                         // 0x00722040 (adds a cell to Cells once)
+    void unknown_func_722040(Cell const &cell);                         // 0x00722040 (adds a cell to Cells once)
     void unknown_func_721cc0();                                        // 0x00721CC0 (neighbour offsets from the surface stride)
     void unknown_func_721eb0(CoordStruct const &coord);                // 0x00721EB0
     void unknown_func_724200();                                        // 0x00724200

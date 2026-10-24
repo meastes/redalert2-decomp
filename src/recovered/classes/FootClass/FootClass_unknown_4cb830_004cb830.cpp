@@ -9,9 +9,9 @@
 bool FootClass::unknown_4cb830(int arg1, int arg2)
 {
     if (unknown_494 == 0) {
-        CellStruct cell = unknown_4cb8f0(arg1, arg2);
+        Cell cell = unknown_4cb8f0(arg1, arg2);
         if (cell.X != unknown_geometry_k.X || cell.Y != unknown_geometry_k.Y) {
-            CellStruct here = Coord_Cell(Center_Coord());
+            Cell here = Coord_Cell(Center_Coord());
             if (cell.X == here.X && cell.Y == here.Y) {
                 return true;
             }

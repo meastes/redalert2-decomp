@@ -152,7 +152,7 @@ public:
     virtual void AI();                                                // slot 23 0x0043C930
     virtual int unknown_slot25(bool arg1, int arg2);                   // slot 25 0x0044F600
     virtual void *unknown_slot26();                                   // slot 26 0x0044C5A0
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);         // slot 27 0x00443BA0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);         // slot 27 0x00443BA0
     virtual int unknown_slot28(ObjectClass *object, int arg2);        // slot 28 0x004438A0
     virtual bool unknown_slot31();                                    // slot 31 0x004527E0
     virtual ObjectTypeClass *Class_Of() const { return Type; }        // slot 33 0x00453C60 (inline)
@@ -238,10 +238,10 @@ public:
     virtual UnknownFacingDir unknown_slot285(AbstractClass *target);  // slot 285 0x0043BBD0 (ret 8: the direction to a target)
     virtual int unknown_slot286(int arg1, int arg2, int arg3, int arg4);  // slot 286 0x0043E270
     virtual int unknown_slot287();                                    // slot 287 0x00444580
-    virtual void unknown_slot288(CellStruct cell);                            // slot 288 0x00450550
-    virtual void unknown_slot289(CellStruct cell);                            // slot 289 0x00450400
-    virtual void unknown_slot290(CellStruct cell);                            // slot 290 0x004507B0
-    virtual void unknown_slot291(CellStruct cell);                            // slot 291 0x004506B0
+    virtual void unknown_slot288(Cell cell);                            // slot 288 0x00450550
+    virtual void unknown_slot289(Cell cell);                            // slot 289 0x00450400
+    virtual void unknown_slot290(Cell cell);                            // slot 290 0x004507B0
+    virtual void unknown_slot291(Cell cell);                            // slot 291 0x004506B0
     virtual int unknown_slot292();                                    // slot 292 0x0044D3D0
 
     bool unknown_44d880();                                            // 0x0044D880 (not a gate, or a gate in mission 24 whose +0x2A8 is done)
@@ -258,7 +258,7 @@ public:
     void Unknown_00452390(HouseClass *house);                         // 0x00452390 (an Agent infiltrates for house; InfantryClass slot 93)
     void unknown_44d070(bool damaged);                                // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
     void unknown_4397c0();                                            // 0x004397C0 (slot 60 on each of unknown_49c, then clears them)
-    void unknown_440140(CellStruct const *cell, bool arg2);           // 0x00440140 (slot 77, action 1)
+    void unknown_440140(Cell const *cell, bool arg2);           // 0x00440140 (slot 77, action 1)
     CoordStruct unknown_44ed60(int weapon, bool arg2);                // 0x0044ED60 (the voxel barrel's fire coordinate; slot 43)
     int unknown_43be20();                                             // 0x0043BE20 (the drawing palette/converter for slot 68; hypothesis)
     void unknown_4454b0();                                            // 0x004454B0 (weapons factory guard step; slot 129)

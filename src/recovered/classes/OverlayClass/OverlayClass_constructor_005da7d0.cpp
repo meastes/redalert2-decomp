@@ -1,4 +1,4 @@
-// OverlayClass::OverlayClass(OverlayTypeClass *type, CellStruct const &cell, int house) (0x005DA7D0)
+// OverlayClass::OverlayClass(OverlayTypeClass *type, Cell const &cell, int house) (0x005DA7D0)
 // Registers the overlay and places it at the centre of the cell (unless it
 // is the zero cell) for the given house.
 // Assumptions: slot 53 places an object (Unlimbo); the house global at
@@ -15,7 +15,7 @@
 // @ref ??_7OverlayClass@@6BINoticeSink@@@=007a77ec
 // @ref ??_7OverlayClass@@6BINoticeSource@@@=007a77c8
 
-OverlayClass::OverlayClass(OverlayTypeClass *type, CellStruct const &cell, int house) :
+OverlayClass::OverlayClass(OverlayTypeClass *type, Cell const &cell, int house) :
     Class(type)
 {
     AbstractClass::Create_ID();

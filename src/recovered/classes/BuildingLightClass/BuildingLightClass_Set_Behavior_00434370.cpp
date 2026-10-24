@@ -13,13 +13,13 @@ void BuildingLightClass::Set_Behavior(int behavior)
     Behavior = behavior;
     unknown_98 = 0;
     if (behavior == 3) {
-        CellStruct cell = unknown_slot104();
+        Cell cell = unknown_slot104();
         int best_distance = 9999999;
         ObjectClass *best = 0;
         HouseClass *house = Owner->House;
         for (int x = -1; x < 2; x++) {
             for (int y = -1; y < 2; y++) {
-                CellStruct neighbor = CellStruct(cell.X + x, cell.Y + y);
+                Cell neighbor = Cell(cell.X + x, cell.Y + y);
                 for (ObjectClass *object = Map[neighbor].OccupierPtr; object != 0; object = object->unknown_30) {
                     if ((object->Kind_Of() == 0xf || object->Kind_Of() == 1) && !house->Is_Ally((TechnoClass *)object)) {
                         CoordStruct here = Coord;

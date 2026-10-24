@@ -140,7 +140,7 @@ void __fastcall Unknown_006F8A20(BuildingClass *building);
 // Pending placement of a completed building (0x006F8A00; seed FUN_006f8a00).
 void __fastcall Unknown_006F8A00(BuildingClass *building);
 // The placement cell the sidebar passes with a place event (0x00AB9698).
-extern CellStruct unknown_cell_ab9698;
+extern Cell unknown_cell_ab9698;
 
 // ControlClass, ShapeButtonClass: shared/gadget.hpp.
 

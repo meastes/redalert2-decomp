@@ -17,7 +17,7 @@ inline UnknownCellClass *Map_Cell(CoordStruct const &coord)
 }
 // The cell object at a cell position (MapClass::operator[] 0x00548070; named
 // apart from map_cell_view.hpp's Map_Cell, which returns CellClass &).
-inline UnknownCellClass *Map_Cell_At(CellStruct const &cell)
+inline UnknownCellClass *Map_Cell_At(Cell const &cell)
 {
     return (UnknownCellClass *)&Map[cell];
 }

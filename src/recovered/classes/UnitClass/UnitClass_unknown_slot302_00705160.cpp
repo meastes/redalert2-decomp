@@ -1,4 +1,4 @@
-// void UnitClass::unknown_slot302(CellStruct const *where, bool arg2) (0x00705160, slot 302)
+// void UnitClass::unknown_slot302(Cell const *where, bool arg2) (0x00705160, slot 302)
 // Crushing (hypothesis): where is the cell entered, arg2 asks only to
 // scatter. Picks the bridge level (+0x79, or this cell's level 4 below the
 // unit's). Only for crushers (or ability 17). With arg2, scatters the
@@ -30,7 +30,7 @@ struct UnknownUnitInfantryView2 : TechnoClass {
     InfantryTypeClass *Type;                // +0x5A8
 };
 
-void UnitClass::unknown_slot302(CellStruct const *where, bool arg2)
+void UnitClass::unknown_slot302(Cell const *where, bool arg2)
 {
     CellClass *cell = &Map[*where];
     bool upper = false;
@@ -38,7 +38,7 @@ void UnitClass::unknown_slot302(CellStruct const *where, bool arg2)
         if (unknown_79) {
             upper = true;
         } else {
-            CellStruct position = Coord_Cell(Center_Coord());
+            Cell position = Coord_Cell(Center_Coord());
             if (Map[position].unknown_11b == cell->unknown_11b + 4) {
                 upper = true;
             }

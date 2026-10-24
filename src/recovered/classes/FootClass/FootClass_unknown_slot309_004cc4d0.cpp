@@ -20,7 +20,7 @@ bool FootClass::unknown_slot309(AbstractClass *target)
     if (target == 0) {
         return false;
     }
-    CellStruct cell = Coord_Cell(target->Center_Coord());
+    Cell cell = Coord_Cell(target->Center_Coord());
     if (!Map.Unknown_0055A660(cell, true)) {
         return false;
     }

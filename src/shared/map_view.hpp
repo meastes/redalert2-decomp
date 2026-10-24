@@ -64,38 +64,38 @@ public:
 #ifndef RA2_SHARED_MAP_HPP
 class MapClass : public GScreenClass {
 public:
-    virtual long __stdcall Is_Visible(CellStruct cell);                         // slot 3 0x00547FA0
+    virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
-    CellClass &operator[](CellStruct const &cell);                              // 0x00548070
+    CellClass &operator[](Cell const &cell);                              // 0x00548070
     void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, bool arg5, int arg6, bool arg7, int arg8);   // 0x0054A110
     void Unknown_00549C50(CoordStruct const &coord, int sight, HouseClass *house, int arg4, bool arg5, bool arg6, bool arg7, bool arg8);   // 0x00549C50 (reveals around coord; TechnoClass slot 70)
-    bool Unknown_0054AAB0(CellStruct const &cell);                              // 0x0054AAB0
+    bool Unknown_0054AAB0(Cell const &cell);                              // 0x0054AAB0
     bool Unknown_0054AB00(CoordStruct const &coord);                            // 0x0054AB00
-    void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);         // 0x0054AB70
-    void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);         // 0x0054AF70
-    bool Unknown_0054F7C0(CellStruct const &from, CellStruct const &to, int zone, bool arg4, unsigned char bridge, bool arg6);   // 0x0054F7C0
-    int Zone(CellStruct const &cell, int zone_type, bool alt);                  // 0x0054F8F0
-    void Unknown_0054FB20(CellStruct const &cell);                              // 0x0054FB20
+    void Unknown_0054AB70(Cell const &cell, ObjectClass *object);         // 0x0054AB70
+    void Unknown_0054AF70(Cell const &cell, ObjectClass *object);         // 0x0054AF70
+    bool Unknown_0054F7C0(Cell const &from, Cell const &to, int zone, bool arg4, unsigned char bridge, bool arg6);   // 0x0054F7C0
+    int Zone(Cell const &cell, int zone_type, bool alt);                  // 0x0054F8F0
+    void Unknown_0054FB20(Cell const &cell);                              // 0x0054FB20
     int Unknown_0055A280(CoordStruct const &coord);                             // 0x0055A280
     CellClass *Unknown_0055A490();                                              // 0x0055A490
     void Unknown_0055A550();                                                    // 0x0055A550
-    void Unknown_0055D990(CellStruct const &cell);                              // 0x0055D990
+    void Unknown_0055D990(Cell const &cell);                              // 0x0055D990
     CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
-    bool Unknown_0055A660(CellStruct const &cell, bool flag);                   // 0x0055A660
+    bool Unknown_0055A660(Cell const &cell, bool flag);                   // 0x0055A660
     bool Unknown_0055A740(CellClass *cell, int arg2);                           // 0x0055A740
     bool Unknown_0055A7F0(CoordStruct const &coord);                            // 0x0055A7F0
     void Unknown_0055ACC0();                                                    // 0x0055ACC0
-    void Unknown_0054FC60(CellStruct const &cell);      // 0x0054FC60
-    void Unknown_00566340(CellStruct const &cell);                              // 0x00566340
+    void Unknown_0054FC60(Cell const &cell);      // 0x0054FC60
+    void Unknown_00566340(Cell const &cell);                              // 0x00566340
     bool Unknown_005683C0(CoordStruct const &coord);                            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);                            // 0x00568140
     void Unknown_0054A550(CoordStruct const &coord, int arg2, int arg3, int arg4);   // 0x0054A550
-    int Unknown_0054E370(CellStruct const &cell);                               // 0x0054E370
-    CellStruct Unknown_005502E0(CellStruct const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, CellStruct const &arg12, int arg13);   // 0x005502E0
-    void Unknown_00552570(CellStruct const &cell);                              // 0x00552570
-    void Unknown_00555A60(CellStruct const &cell);                              // 0x00555A60
-    CellStruct Unknown_00568ED0(CellStruct const &cell, CellStruct const &from);   // 0x00568ED0
-    bool Unknown_00569320(CellStruct const &cell);                              // 0x00569320
+    int Unknown_0054E370(Cell const &cell);                               // 0x0054E370
+    Cell Unknown_005502E0(Cell const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, Cell const &arg12, int arg13);   // 0x005502E0
+    void Unknown_00552570(Cell const &cell);                              // 0x00552570
+    void Unknown_00555A60(Cell const &cell);                              // 0x00555A60
+    Cell Unknown_00568ED0(Cell const &cell, Cell const &from);   // 0x00568ED0
+    bool Unknown_00569320(Cell const &cell);                              // 0x00569320
 
     // The map's data the other units read, at its shared/map.hpp offsets
     // (the light class has no other members, so the gap is padding).
@@ -112,10 +112,10 @@ class DisplayClass : public MapClass {
 public:
     void Submit(ObjectClass *object);                                           // 0x00499A40
     void Remove(ObjectClass *object);                                           // 0x00499A90
-    CellStruct Unknown_0049A700(int edge, CellStruct const &cell1, CellStruct const &cell2, int arg4, int arg5, int arg6);   // 0x0049A700
+    Cell Unknown_0049A700(int edge, Cell const &cell1, Cell const &cell2, int arg4, int arg5, int arg6);   // 0x0049A700
     ObjectClass *Unknown_0049EC40();                                            // 0x0049EC40
     void Unknown_0049EC60(ObjectClass *object);                                 // 0x0049EC60
-    void Unknown_004994D0(CellStruct *from, CellStruct *to);                    // 0x004994D0
+    void Unknown_004994D0(Cell *from, Cell *to);                    // 0x004994D0
     void Unknown_0049C7C0(int control);                                         // 0x0049C7C0
     void Unknown_0049C860(int control, bool keep);                              // 0x0049C860
     void Unknown_0049C980(int control);                                         // 0x0049C980
@@ -127,7 +127,7 @@ public:
 #ifndef RA2_SHARED_RADAR_HPP
 class RadarClass : public DisplayClass {
 public:
-    void Unknown_00631570(CellStruct const &cell);                              // 0x00631570
+    void Unknown_00631570(Cell const &cell);                              // 0x00631570
     void Unknown_00631910(TechnoClass *techno, Point2D point);                  // 0x00631910
     void Unknown_00631AF0(TechnoClass *techno, Point2D point);                  // 0x00631AF0
     void Unknown_00632620(Point2D const &point);                                // 0x00632620

@@ -30,15 +30,15 @@ extern "C" GUID const CLSID_TerrainClass;       // 0x007A1CB0
 // shared/display.hpp, shared/infantry.hpp and shared/aircraft.hpp).
 #ifndef RA2_CELLSTRUCT_PLUS
 #define RA2_CELLSTRUCT_PLUS
-inline CellStruct operator+(CellStruct const &left, CellStruct const &right)
+inline Cell operator+(Cell const &left, Cell const &right)
 {
-    return CellStruct(left.X + right.X, left.Y + right.Y);
+    return Cell(left.X + right.X, left.Y + right.Y);
 }
 #endif
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern CellStruct const AdjacentCell[8];
-inline CellStruct Adjacent_Cell(CellStruct const &cell, int facing)
+extern Cell const AdjacentCell[8];
+inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
     return AdjacentCell[facing & 7] + cell;
 }
@@ -67,7 +67,7 @@ struct TerrainCellView {
 
 class TerrainClass : public ObjectClass {
 public:
-    TerrainClass(TerrainTypeClass *type, CellStruct const &cell);       // 0x006E33D0
+    TerrainClass(TerrainTypeClass *type, Cell const &cell);       // 0x006E33D0
     TerrainClass();                                                     // 0x006E3620
     TerrainClass(NoInitClass const &noinit) : ObjectClass(noinit), Animation(noinit) {}   // inline (Load)
     virtual ~TerrainClass();                                            // 0x006E3000

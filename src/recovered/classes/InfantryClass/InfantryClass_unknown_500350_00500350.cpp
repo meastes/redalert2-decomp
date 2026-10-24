@@ -3,7 +3,7 @@
 #include "shared/techno_map.hpp"
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ??AMapClass@@QAEAAVCellClass@@ABUCellStruct@@@Z=00548070
+// @ref ??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z=00548070
 // @ref ?Release_Held@UnknownPersistPtr@@QAEXXZ=004a4d00
 // @ref _CLSID_JumpjetLocomotionClass=007a2000
 // @ref _unknown_uuid_IPersist_7cf208=007cf208

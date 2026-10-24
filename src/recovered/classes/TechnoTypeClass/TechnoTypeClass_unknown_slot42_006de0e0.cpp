@@ -1,4 +1,4 @@
-// bool TechnoTypeClass::unknown_slot42(CellStruct const &cell, HouseClass *house) const (0x006DE0E0, slot 42)
+// bool TechnoTypeClass::unknown_slot42(Cell const &cell, HouseClass *house) const (0x006DE0E0, slot 42)
 // Whether the type can be placed at a cell (hypothesis: Legal_Placement):
 // every cell of its occupy list (slot 36) must be open for it, by
 // 0x004718B0 for building types (Kind_Of 7) and 0x00478760 otherwise; a
@@ -7,17 +7,17 @@
 #include "shared/object.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?unknown_cell_ac01e8@@3UCellStruct@@A=00ac01e8
+// @ref ?unknown_cell_ac01e8@@3VCell@@A=00ac01e8
 // @ref ?Unknown_004718B0@UnknownPlacementCellView@@QAE_NHPBVTechnoTypeClass@@PAVHouseClass@@@Z=004718b0
 // @ref ?Unknown_00478760@UnknownPlacementCellView@@QAE_NH_N0HHH0@Z=00478760
 
 // The cell value meaning "no cell" (0x00AC01E8).
-extern CellStruct unknown_cell_ac01e8;
+extern Cell unknown_cell_ac01e8;
 
 // Member-wise sum of two cells (inline; coord.hpp has none).
-inline CellStruct operator+(CellStruct const &a, CellStruct const &b)
+inline Cell operator+(Cell const &a, Cell const &b)
 {
-    return CellStruct(a.X + b.X, a.Y + b.Y);
+    return Cell(a.X + b.X, a.Y + b.Y);
 }
 
 // A building type's flag at +0xBF0 (view).
@@ -26,17 +26,17 @@ struct UnknownBuildingTypeBF0View {
     int unknown_bf0;
 };
 
-bool TechnoTypeClass::unknown_slot42(CellStruct const &cell, HouseClass *house) const
+bool TechnoTypeClass::unknown_slot42(Cell const &cell, HouseClass *house) const
 {
     if (cell.X == unknown_cell_ac01e8.X && cell.Y == unknown_cell_ac01e8.Y) {
         return false;
     }
-    CellStruct const *offset = unknown_slot36(1);
+    Cell const *offset = unknown_slot36(1);
     bool building = Kind_Of() == 7;
     bool blocked = false;
     bool open = false;
     while (offset && (offset->X != 0x7FFF || offset->Y != 0x7FFF)) {
-        CellStruct place = cell + *offset++;
+        Cell place = cell + *offset++;
         if (building) {
             if (!((UnknownPlacementCellView &)Map[place]).Unknown_004718B0(SpeedType, this, house)) {
                 blocked = true;

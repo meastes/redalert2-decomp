@@ -26,7 +26,7 @@ public:
     // The coordinate under a screen point (0x006A2B10) and the cell under it
     // (0x006A6BD0; radar slot 51).
     CoordStruct Unknown_006A2B10(Point2D const &point);
-    CellStruct Unknown_006A6BD0(Point2D const &point);
+    Cell Unknown_006A6BD0(Point2D const &point);
     void Unknown_006A2CB0(CoordStruct const &coord, int arg2);   // 0x006A2CB0 (TeamClass script handler 0x006BC4C0: looks at a coordinate; hypothesis)
     int Unknown_006AA840(int arg1);                 // 0x006AA840 (display slot 41; -1 when none)
     void Unknown_006A8B70(int arg1, int arg2);      // 0x006A8B70 (display slot 41)
@@ -34,7 +34,7 @@ public:
     // The screen pixel of a coordinate; false when off screen (0x006A29D0;
     // hypothesis: Coord_To_Pixel).
     bool Unknown_006A29D0(CoordStruct const &coord, Point2D &pixel);
-    int Unknown_006A8D40(CellStruct const &cell, int layer);     // 0x006A8D40 (a cell's shroud frame for a layer; DisplayClass slot 37; hypothesis)
+    int Unknown_006A8D40(Cell const &cell, int layer);     // 0x006A8D40 (a cell's shroud frame for a layer; DisplayClass slot 37; hypothesis)
     void Unknown_006AADD0(CellClass *cell);        // 0x006AADD0 (DisplayClass slot 37: a cell to redraw; hypothesis)
     void Unknown_006AA5A0(Point2D const &point);   // 0x006AA5A0 starts a selection band at a point (DisplayClass slot 47; hypothesis)
     void Unknown_006AA5E0(Point2D const &point);   // 0x006AA5E0 drags the band to a point (DisplayClass slot 47; hypothesis)

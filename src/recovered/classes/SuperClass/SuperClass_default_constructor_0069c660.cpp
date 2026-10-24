@@ -33,7 +33,7 @@
 // @ref ?Size_Of@SuperClass@@UBEHXZ=0069ecc0
 // @ref ?Supers@@3V?$DynamicVectorClass@PAVSuperClass@@@@A=00a35d28
 // @ref ?What_Am_I@SuperClass@@UAGHXZ=0069eca0
-// @ref ?unknown_cell_abd768@@3UCellStruct@@B=00abd768
+// @ref ?unknown_cell_abd768@@3VCell@@B=00abd768
 // @ref ?unknown_empty_wide_839d4c@@3QBGB=00839d4c
 // @ref ?unknown_slot16@AbstractClass@@UBEHXZ=00410250
 // @ref ?unknown_slot17@AbstractClass@@UBE_NXZ=004101e0

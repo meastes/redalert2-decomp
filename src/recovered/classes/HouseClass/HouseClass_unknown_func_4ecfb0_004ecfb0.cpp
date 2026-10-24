@@ -6,7 +6,7 @@
 
 void HouseClass::unknown_func_4ecfb0(CoordStruct const &coord)
 {
-    CellStruct cell = Coord_Cell(coord);
+    Cell cell = Coord_Cell(coord);
     for (int index = 0; index < 12; index++) {
         if (WaypointPaths[index] == 0) {
             WaypointPaths[index] = new WaypointPathClass(index);

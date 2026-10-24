@@ -18,8 +18,8 @@
 // @ref ?Control@MissionClass@@QBEPAVMissionControlClass@@XZ=005950d0
 // @ref __real@8@4008e100000000000000=0079b608
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
-// @ref ?unknown_6cf130@TechnoClass@@QAE?AUCellStruct@@PAVAbstractClass@@@Z=006cf130
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
+// @ref ?unknown_6cf130@TechnoClass@@QAE?AVCell@@PAVAbstractClass@@@Z=006cf130
 
 int FootClass::unknown_slot129()
 {
@@ -27,7 +27,7 @@ int FootClass::unknown_slot129()
         if (unknown_slot231(1)->WeaponType != 0 && unknown_slot231(1)->WeaponType->Warhead->ElectricAssault) {
             BuildingClass *building = 0;
             for (int facing = 0; facing < 8; facing++) {
-                CellStruct cell = Adjacent_Cell(unknown_slot104(), facing);
+                Cell cell = Adjacent_Cell(unknown_slot104(), facing);
                 BuildingClass *candidate = ((UnknownCellClass *)&Map[cell])->Unknown_004717B0();
                 if (candidate != 0 && candidate->Type->Overpowerable) {
                     HouseClass *owner = Owning_House();

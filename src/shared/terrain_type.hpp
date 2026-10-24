@@ -15,7 +15,7 @@
 //   +0x27C  int SnowOccupationBits     "SnowOccupationBits" (7)
 //   +0x280  bool WaterBound, +0x281 bool SpawnsTiberium,
 //   +0x282  bool IsFlammable, +0x283 bool IsAnimated, +0x284 bool IsVeinhole
-//   +0x288  CellStruct const *OccupyList   the foundation's cell list
+//   +0x288  Cell const *OccupyList   the foundation's cell list
 //   size 0x28C
 // Every type is in TerrainTypes (0x00A40320, a DynamicVectorClass defined
 // by the global-list unit at 0x004D2BA0).
@@ -36,7 +36,7 @@ extern DynamicVectorClass<TerrainTypeClass *> unknown_TerrainTypeClass_list_00a4
 // The occupation lists by foundation (0x00AC0430, ten cells each, ended by
 // 0x7FFF, 0x7FFF); TerrainType.cpp defines and initializes them
 // (0x006E4D60; not recovered).
-extern CellStruct unknown_foundation_lists_ac0430[][10];
+extern Cell unknown_foundation_lists_ac0430[][10];
 
 class TerrainTypeClass : public ObjectTypeClass {
 public:
@@ -57,9 +57,9 @@ public:
     virtual int unknown_slot16() const { return ArrayIndex; }           // 0x006E5AD0 (inline)
     virtual bool Read_INI(CCINIClass &ini);                             // 0x006E5630 slot 25
     virtual CoordStruct unknown_slot27(CoordStruct const &coord) const; // 0x006E5850 (not below the ground)
-    virtual bool unknown_slot32(CellStruct const *cell, HouseClass *house);   // 0x006E5560 (creates a terrain object)
+    virtual bool unknown_slot32(Cell const *cell, HouseClass *house);   // 0x006E5560 (creates a terrain object)
     virtual ObjectClass *unknown_slot35(HouseClass *house);             // 0x006E55A0
-    virtual CellStruct const *unknown_slot36(int arg1) const;           // 0x006E55D0 (the occupation list)
+    virtual Cell const *unknown_slot36(int arg1) const;           // 0x006E55D0 (the occupation list)
 
     int ArrayIndex;                         // +0x264
     int Foundation;                         // +0x268
@@ -73,7 +73,7 @@ public:
     bool IsFlammable;                       // +0x282
     bool IsAnimated;                        // +0x283
     bool IsVeinhole;                        // +0x284
-    CellStruct const *OccupyList;           // +0x288
+    Cell const *OccupyList;           // +0x288
 };
 
 #endif

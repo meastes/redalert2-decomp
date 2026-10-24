@@ -15,7 +15,7 @@
 // @ref ?unknown_button_ab6380@RadarClass@@2VShapeButtonClass@@A=00ab6380
 
 RTacticalClass RadarClass::RadarButton;
-CellStruct RadarClass::unknown_cell_ab6330;
+Cell RadarClass::unknown_cell_ab6330;
 ShapeButtonClass RadarClass::unknown_button_ab63e8;
 CoordStruct RadarClass::unknown_coord_ab6370;
 ShapeButtonClass RadarClass::unknown_button_ab6380;
@@ -23,5 +23,5 @@ ShapeButtonClass RadarClass::unknown_button_ab6380;
 // @ref _$E61=0062ed70
 // @ref _$E66=0062edc0
 // @ref _$S56=00ab6308
-// @ref ?unknown_cell_ab6330@RadarClass@@2UCellStruct@@A=00ab6330
+// @ref ?unknown_cell_ab6330@RadarClass@@2VCell@@A=00ab6330
 // @ref ?unknown_coord_ab6370@RadarClass@@2UCoordStruct@@A=00ab6370

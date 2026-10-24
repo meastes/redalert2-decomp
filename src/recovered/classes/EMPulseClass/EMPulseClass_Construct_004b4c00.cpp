@@ -24,7 +24,7 @@ EMPulseClass::~EMPulseClass()
     Unknown_006ECB90(this, true);
     Array.Delete(this);
 }
-EMPulseClass::EMPulseClass(CellStruct position, int radius, int duration, TechnoClass *source)
+EMPulseClass::EMPulseClass(Cell position, int radius, int duration, TechnoClass *source)
     : Position(position), Radius(radius), CreatedFrame(Frame), Duration(duration)
 {
     Create_ID();

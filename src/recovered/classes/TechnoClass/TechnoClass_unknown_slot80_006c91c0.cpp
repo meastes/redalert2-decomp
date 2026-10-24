@@ -3,7 +3,7 @@
 #include "shared/techno.hpp"
 // @ref ?unknown_slot80@ObjectClass@@UAE_NXZ=005d2e70
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
-// @ref ?Unknown_006B3DF0@TagClass@@QAEXHPAVObjectClass@@UCellStruct@@HH@Z=006b3df0
+// @ref ?Unknown_006B3DF0@TagClass@@QAEXHPAVObjectClass@@VCell@@HH@Z=006b3df0
 // @ref ?unknown_6145e0@TechnoClass@@QAEXXZ=006145e0
 // @ref ?unknown_b263d8@@3HA=00b263d8
 // @ref _unknown_geometry_k=00ac0148

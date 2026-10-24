@@ -24,7 +24,7 @@ public:
     virtual ~CellClass();           // slot 8 (0x00470E80 is the destructor proper)
 
     char unknown_04[0x24 - 0x04];
-    CellStruct MapCoords;           // +0x24 the cell's own coordinates
+    Cell MapCoords;           // +0x24 the cell's own coordinates
     int unknown_28;                 // +0x28
     int unknown_2c;                 // +0x2C cleared by MapClass slot 23
     int unknown_30;                 // +0x30 cleared by MapClass slot 23

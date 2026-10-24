@@ -77,7 +77,7 @@ public:
     virtual void AI();                                          // 0x006378C0
 
     int Get_Spread() const;                                     // 0x00637570
-    void Set_Base_Cell(CellStruct const &cell);                 // 0x00637580
+    void Set_Base_Cell(Cell const &cell);                 // 0x00637580
     void Set_Spread(int spread);                                // 0x00637590
     void Set_Rad_Level(int level);                              // 0x006375B0
     int Get_Current_Level() const;                              // 0x006375D0
@@ -85,13 +85,13 @@ public:
     void Unknown_00637640();                                    // 0x00637640
     void Unknown_00637C10();                                    // 0x00637C10
     void Unknown_00637DC0();                                    // 0x00637DC0
-    double Get_Rad_Level_At(CellStruct const &cell);            // 0x006379B0
+    double Get_Rad_Level_At(Cell const &cell);            // 0x006379B0
     void Update_Light();                                        // 0x00637F50
 
     LightSourceClass *LightSource;                  // +0x24
     CDTimerClass<FrameTimerClass> unknown_28;       // +0x28
     CDTimerClass<FrameTimerClass> unknown_34;       // +0x34
-    CellStruct BaseCell;                            // +0x40
+    Cell BaseCell;                            // +0x40
     int Spread;                                     // +0x44
     int SpreadInLeptons;                            // +0x48 (Spread * 256 + 128)
     int RadLevel;                                   // +0x4C

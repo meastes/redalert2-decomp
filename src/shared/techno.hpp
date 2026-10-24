@@ -266,8 +266,8 @@ class BuildingClass;
 // from FootClass slot 77, hypothesis): the exit cell and the exit facing.
 struct UnknownTube47A130 {
     char unknown_00[0x24];
-    CellStruct unknown_24;              // +0x24 (the entry cell; InfantryClass slot 101 compares it with the exit)
-    CellStruct unknown_28;              // +0x28 (the exit cell; hypothesis)
+    Cell unknown_24;              // +0x24 (the entry cell; InfantryClass slot 101 compares it with the exit)
+    Cell unknown_28;              // +0x28 (the exit cell; hypothesis)
     int unknown_2c;                     // +0x2C (the exit facing; hypothesis)
 };
 // A cell's occupation flags (Westwood's OccupyStruct: bits and the byte).
@@ -329,7 +329,7 @@ public:
     void Unknown_00476920(CoordStruct const *coord, bool arg2, bool arg3, bool alt);  // 0x00476920 (scatters the occupants)
 
     char unknown_000[0x24];
-    CellStruct unknown_24;              // +0x024 (the cell's coordinates)
+    Cell unknown_24;              // +0x024 (the cell's coordinates)
     DynamicVectorClass<struct UnknownCellEntry28 *> *unknown_28;   // +0x028 (owned entries; TechnoClass slot 27 scans them)
     char unknown_02c[0x38 - 0x2C];
     int unknown_38;                     // +0x038 (the iso tile index; InfantryClass slot 93 tests the bridge tiles)
@@ -425,7 +425,7 @@ public:
     virtual void AI();                                          // slot 23 0x006C74C0
     virtual bool unknown_slot24();                              // slot 24 0x006C1320
     virtual int unknown_slot25(bool arg1, int arg2);             // slot 25 0x006CF3C0
-    virtual int unknown_slot27(CellStruct const *cell, bool arg2, int arg3);   // slot 27 0x006CCCE0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);   // slot 27 0x006CCCE0
     virtual int unknown_slot28(ObjectClass *object, int arg2);             // slot 28 0x006CC5D0
     virtual TechnoTypeClass *unknown_slot32();                  // slot 32 0x006C12C0 (Class_Of as a techno type)
     virtual int unknown_slot34();                               // slot 34 0x006D3E40
@@ -490,11 +490,11 @@ public:
     virtual int unknown_slot175(ObjectClass *target);               // slot 175 (+0x2BC) 0x006C15D0
     virtual int unknown_slot176();                                  // slot 176 (+0x2C0) 0x006CFEA0
     virtual int unknown_slot177();                                  // slot 177 (+0x2C4) 0x00453B70 (kept copy elsewhere)
-    virtual CellStruct unknown_slot178() { return unknown_geometry_k; }   // slot 178 (+0x2C8) kept copy 0x00453B80
-    virtual void unknown_slot179(CellStruct cell) {}            // slot 179 (+0x2CC) kept copy 0x00453B90
-    virtual CellStruct unknown_slot180(int arg1);               // slot 180 (+0x2D0) 0x006D5800
+    virtual Cell unknown_slot178() { return unknown_geometry_k; }   // slot 178 (+0x2C8) kept copy 0x00453B80
+    virtual void unknown_slot179(Cell cell) {}            // slot 179 (+0x2CC) kept copy 0x00453B90
+    virtual Cell unknown_slot180(int arg1);               // slot 180 (+0x2D0) 0x006D5800
     virtual CoordStruct unknown_slot181(int arg1);                // slot 181 (+0x2D4) 0x006C1A70
-    virtual int unknown_slot182(AbstractClass *object, CellStruct *cell);    // slot 182 (+0x2D8) 0x006D3EB0
+    virtual int unknown_slot182(AbstractClass *object, Cell *cell);    // slot 182 (+0x2D8) 0x006D3EB0
     virtual UnknownFacingDir unknown_slot183();                   // slot 183 (+0x2DC) 0x006D3F80
     virtual int unknown_slot184();                                  // slot 184 (+0x2E0) 0x006D30B0
     virtual bool unknown_slot185();                                  // slot 185 (+0x2E4) 0x006CD300
@@ -633,7 +633,7 @@ public:
     bool unknown_6d4180();                                      // 0x006D4180
     bool unknown_6d4310();                                      // 0x006D4310
     int unknown_6d5870();                                       // 0x006D5870 (anti-air strength of the secondary weapon / 50)
-    CellStruct unknown_6cf130(AbstractClass *target);           // 0x006CF130
+    Cell unknown_6cf130(AbstractClass *target);           // 0x006CF130
     bool unknown_6d8080();                                      // 0x006D8080
     bool unknown_6d40c0();                                      // 0x006D40C0 (may look for a target now)
     int unknown_6c16f0(int weapon);                             // 0x006C16F0 (+0x98 plus +0xA4 of a weapon, or their average)
@@ -812,14 +812,14 @@ extern int unknown_a40774;              // 0x00A40774
 // it on shared/gscreen.hpp's Tactical).
 class UnknownTacticalView {
 public:
-    CellStruct Unknown_006A6A50(CoordStruct const &coord);      // 0x006A6A50 (the cell a coordinate shows in)
+    Cell Unknown_006A6A50(CoordStruct const &coord);      // 0x006A6A50 (the cell a coordinate shows in)
 };
 
 // A sound played at a coordinate (0x00713E60; fastcall: sound, coordinate,
 // then one stack argument).
 void __fastcall Unknown_00713E60(int sound, CoordStruct const &coord, int arg3);
 // The cell 0x006CF130 returns when there is none (0x00AC0148).
-extern CellStruct unknown_cell_ac0148;
+extern Cell unknown_cell_ac0148;
 // The object at 0x008322E0 whose 0x004366D0 TechnoClass slot 52 calls for a
 // type with BombSight (+0x540; meaning not recovered).
 class UnknownList8322E0 {

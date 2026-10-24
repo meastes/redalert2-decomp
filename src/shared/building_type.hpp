@@ -97,8 +97,8 @@ struct BuildingTriple {
 // 0x0084F848 outer cells; 30 cells each).
 extern int const unknown_foundation_width_7cfc70[];
 extern int const unknown_foundation_height_7cfcc8[];
-extern CellStruct const unknown_foundation_cells_84ede8[][30];
-extern CellStruct const unknown_foundation_outside_84f848[][30];
+extern Cell const unknown_foundation_cells_84ede8[][30];
+extern Cell const unknown_foundation_outside_84f848[][30];
 // The cell height unit slot 31 scales Height by (0x00850298).
 extern int unknown_850298;
 // The cloak circle surface (0x008502A0; sized by the largest CloakRadiusInCells).
@@ -132,14 +132,14 @@ public:
     virtual int unknown_slot29() const;                                 // 0x00458980 Max_Pips
     virtual CoordStruct unknown_slot30() const;                         // 0x00458840
     virtual CoordStruct unknown_slot31() const;                         // 0x0045D8B0
-    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const; // 0x00458420
+    virtual bool unknown_slot32(Cell const &cell, HouseClass *house) const; // 0x00458420
     virtual int unknown_slot33(int house) const;                        // 0x00458A70
     virtual ObjectClass *unknown_slot35(HouseClass *house) const;           // 0x004584A0 (new building)
-    virtual CellStruct const *unknown_slot36(int arg1) const;           // 0x004588C0
+    virtual Cell const *unknown_slot36(int arg1) const;           // 0x004588C0
     virtual void *unknown_slot39() const;                               // 0x00458CE0
     virtual bool unknown_slot40() const;                                // 0x0045E740
     virtual bool unknown_slot41() const;                                // 0x0045E750
-    virtual bool unknown_slot42(CellStruct const &cell, HouseClass *house) const; // 0x0045D880
+    virtual bool unknown_slot42(Cell const &cell, HouseClass *house) const; // 0x0045D880
     virtual int Raw_Cost() const;                                       // 0x004589F0
     virtual void *unknown_slot48();                                     // 0x0045E790 (new slot; the buildup image +0xB98, loaded on demand)
 
@@ -172,10 +172,10 @@ public:
     void Read_Fire_Offsets();                                           // inline (Read_INI)
     Rect unknown_func_45e290();                                         // 0x0045E290 (the image bounds; cached in unknown_11ec)
     int unknown_func_45ec90() const;                                    // 0x0045EC90
-    CellStruct const *unknown_45e270() const;                           // 0x0045E270 (the outer-cell list of the foundation; foundation 9 uses 6)
+    Cell const *unknown_45e270() const;                           // 0x0045E270 (the outer-cell list of the foundation; foundation 9 uses 6)
 
     int ArrayIndex;                                  // +0xB90 index in BuildingTypes (slot 16)
-    CellStruct const *FoundationData;                // +0xB94 occupation list (slot 36; set from Foundation= on load)
+    Cell const *FoundationData;                // +0xB94 occupation list (slot 36; set from Foundation= on load)
     void *BuildupData;                               // +0xB98 Buildup= image
     bool BuildupDataAllocated;                       // +0xB9C
     int BuildCat;                                    // +0xBA0
@@ -207,7 +207,7 @@ public:
     int Factory;                                     // +0xC44
     CoordStruct unknown_c48;                         // +0xC48 an offset from the center (BuildingClass slot 40)
     CoordStruct unknown_c54;                         // +0xC54 an offset from the coordinate (BuildingClass slot 44)
-    CellStruct const *FoundationOutside;             // +0xC60 outer-cell list (set from Foundation= on load)
+    Cell const *FoundationOutside;             // +0xC60 outer-cell list (set from Foundation= on load)
     int unknown_c64;                                 // +0xC64
     int Power;                                       // +0xC68
     int unknown_c6c;                                 // +0xC6C

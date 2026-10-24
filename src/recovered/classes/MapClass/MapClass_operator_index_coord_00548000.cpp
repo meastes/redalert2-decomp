@@ -13,6 +13,6 @@ CellClass &MapClass::operator[](CoordStruct const &coord)
     if (index >= 0 && index < Cells.Length() && Cells[index] != 0) {
         return *Cells[index];
     }
-    unknown_dummy_cell_a6f9f8.MapCoords = CellStruct(x, y);
+    unknown_dummy_cell_a6f9f8.MapCoords = Cell(x, y);
     return unknown_dummy_cell_a6f9f8;
 }

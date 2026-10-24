@@ -61,7 +61,7 @@ int AircraftClass::unknown_slot28(ObjectClass *object, int arg2)
         }
     }
     if (action == 0) {
-        CellStruct cell = Coord_Cell(object->Center_Coord());
+        Cell cell = Coord_Cell(object->Center_Coord());
         action = unknown_slot27(&cell, action != 0, arg2);
     }
 checks:
@@ -84,7 +84,7 @@ docking:
         }
     }
     if (Type->Carryall && action == 0x11) {
-        CellStruct cell = object->unknown_slot104();
+        Cell cell = object->unknown_slot104();
         if (cell.X != unknown_geometry_k.X || cell.Y != unknown_geometry_k.Y) {
             UnknownAircraftBuilding *building = ((UnknownAircraftCell &)((UnknownPlacementCellView &)Map[cell])).Unknown_004717B0();
             if (building != 0 && building->Type->unknown_1357) {

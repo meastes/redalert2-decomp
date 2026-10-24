@@ -1,4 +1,4 @@
-// int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3) (0x007041F0, slot 27)
+// int UnitClass::unknown_slot27(Cell const *where, bool arg2, int arg3) (0x007041F0, slot 27)
 // The action for a cell (hypothesis: What_Action): arg1 points at the
 // cell, arg2 asks to look through the fog. Only for player-controlled
 // units. Starts from the foot's answer (an unarmed unit's 5 becomes 59);
@@ -14,7 +14,7 @@
 // @ref ?Unknown_0055A280@MapClass@@QAEHABUCoordStruct@@@Z=0055a280
 // @ref ?Unknown_00568140@MapClass@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
-// @ref ?unknown_slot27@FootClass@@UAEHPBUCellStruct@@_NH@Z=004cc650
+// @ref ?unknown_slot27@FootClass@@UAEHPBVCell@@_NH@Z=004cc650
 // @ref ?unknown_6c16f0@TechnoClass@@QAEHH@Z=006c16f0
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
 // @ref ?unknown_OverlayTypeClass_list_00a35de8@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
@@ -33,7 +33,7 @@ struct UnknownUnitOverlayTypeView {
 // The height a bridge adds (0x00AD057C).
 extern int unknown_bridge_height_ad057c;
 
-int UnitClass::unknown_slot27(CellStruct const *where, bool arg2, int arg3)
+int UnitClass::unknown_slot27(Cell const *where, bool arg2, int arg3)
 {
     if (!House->Unknown_004F52B0()) {
         return 0;

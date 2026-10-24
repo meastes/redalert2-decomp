@@ -24,8 +24,8 @@ TechnoClass *FootClass::unknown_slot300(TechnoTypeClass *type, int arg2, int arg
             if (building != 0 && !building->unknown_76 && building->Type == type
                 && (arg3 == 1 || building->Unknown_00636ED0(this))) {
                 if (Kind_Of() != 2) {
-                    CellStruct there = Coord_Cell(building->Center_Coord());
-                    CellStruct here = Coord_Cell(unknown_slot19(0));
+                    Cell there = Coord_Cell(building->Center_Coord());
+                    Cell here = Coord_Cell(unknown_slot19(0));
                     if (!Map.Unknown_0054F7C0(here, there, unknown_slot32()->MovementZone, unknown_slot46(0), 0, 0)) {
                         continue;
                     }

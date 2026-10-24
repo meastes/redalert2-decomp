@@ -8,7 +8,7 @@
 int FootClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5)
 {
     if (Locomotor != 0 && (char)arg5) {
-        CellStruct cell = ((UnknownCellClass *)arg1)->unknown_24;
+        Cell cell = ((UnknownCellClass *)arg1)->unknown_24;
         return Locomotor.Checked()->Can_Enter_Cell(cell);
     }
     return 0;

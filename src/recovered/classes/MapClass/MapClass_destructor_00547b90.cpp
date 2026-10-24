@@ -35,6 +35,6 @@ MapClass::~MapClass()
     }
 }
 // @ref ??_7?$VectorClass@PAVCellClass@@@@6B@=007a59b8
-// @ref ??_7?$VectorClass@UCellStruct@@@@6B@=0079c5e0
+// @ref ??_7?$VectorClass@VCell@@@@6B@=0079c5e0
 // @ref ??_7?$VectorClass@USubzoneTrackingStruct@@@@6B@=007a5a38
 // @ref ??_7?$VectorClass@UZoneConnectionClass@@@@6B@=007a5a18

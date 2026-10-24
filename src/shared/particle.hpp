@@ -58,7 +58,7 @@ public:
     virtual int Size_Of() const;                                        // 0x00621E40 slot 12
     virtual void Compute_CRC(WWCRCEngine &crc) const;                   // 0x00621A10 slot 13
     virtual bool Read_INI(CCINIClass &ini);                             // 0x00621490 slot 25
-    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const;   // 0x00621E60
+    virtual bool unknown_slot32(Cell const &cell, HouseClass *house) const;   // 0x00621E60
     virtual ObjectClass *unknown_slot35(HouseClass *house) const;       // 0x00621E70
 
     CoordStruct NextParticleOffset;         // +0x264
@@ -140,7 +140,7 @@ public:
     virtual int Size_Of() const { return sizeof(ParticleClass); }       // 0x0060A7B0 slot 12 (inline)
     virtual int unknown_slot29() const;                                 // 0x0060A5B0 (3)
     virtual ObjectTypeClass *Class_Of() const { return Class; }         // 0x0060A7D0 slot 33 (inline)
-    virtual CellStruct const *unknown_slot64(int arg1);                 // 0x0060A550
+    virtual Cell const *unknown_slot64(int arg1);                 // 0x0060A550
     virtual void unknown_slot67(int arg1, int arg2);                    // 0x00609D10
     virtual bool unknown_slot71(int arg1);                              // 0x0060A530
     virtual int unknown_slot116();                                      // 0x0060A670 (new)

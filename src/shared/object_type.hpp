@@ -128,11 +128,11 @@ public:
     virtual CoordStruct unknown_slot31() const;                          // 0x005D5D30
     // Slots 32 and 35 (RA1: Create_And_Place, Create_One_Of; the overrides
     // take two and one stack arguments).
-    virtual bool unknown_slot32(CellStruct const &cell, HouseClass *house) const = 0;   // slot 32
+    virtual bool unknown_slot32(Cell const &cell, HouseClass *house) const = 0;   // slot 32
     virtual int unknown_slot33(int arg1) const;                          // 0x005D5D60 (0)
     virtual int unknown_slot34() const;                                  // 0x005D5D70 (0)
     virtual ObjectClass *unknown_slot35(HouseClass *house) const = 0;   // slot 35
-    virtual CellStruct const *unknown_slot36(int arg1) const;            // 0x005D5D90
+    virtual Cell const *unknown_slot36(int arg1) const;            // 0x005D5D90
     // The house's building that can produce this type (RA1:
     // Who_Can_Build_Me): primary factories first, else the last match.
     virtual BuildingClass *Who_Can_Build_Me(bool in_theory, bool legal, bool check_limit, HouseClass *house) const; // 0x005D5FC0 slot 37

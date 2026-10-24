@@ -5,9 +5,9 @@
 #include "shared/building.hpp"
 #include "shared/object.hpp"
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
-// @ref ?Unknown_0063C6C0@@YIXABUCellStruct@@@Z=0063c6c0
+// @ref ?Unknown_0063C6C0@@YIXABVCell@@@Z=0063c6c0
 
-void __fastcall Unknown_0063C6C0(CellStruct const &cell);       // 0x0063C6C0 (RadarEventClass: remembers a cell)
+void __fastcall Unknown_0063C6C0(Cell const &cell);       // 0x0063C6C0 (RadarEventClass: remembers a cell)
 
 void BuildingClass::unknown_slot216(int arg1)
 {

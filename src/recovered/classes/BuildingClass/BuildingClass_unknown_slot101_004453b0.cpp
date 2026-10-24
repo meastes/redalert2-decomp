@@ -13,12 +13,12 @@
 // The cell argument's coordinates (a view of CellClass).
 struct UnknownBuildingCellArg {
     char unknown_00[0x24];
-    CellStruct MapCoords;                   // +0x24
+    Cell MapCoords;                   // +0x24
 };
 
 int BuildingClass::unknown_slot101(int arg1, int arg2, int arg3, int arg4, int arg5)
 {
-    CellStruct cell = ((UnknownBuildingCellArg *)arg1)->MapCoords;
+    Cell cell = ((UnknownBuildingCellArg *)arg1)->MapCoords;
     if (Type->UndeploysInto != 0 && unknown_74) {
         return ((UnknownPlacementCellView &)Map[cell]).Unknown_004718B0(Type->SpeedType, Type, House) ? 0 : 7;
     }

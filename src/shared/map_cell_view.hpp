@@ -10,7 +10,7 @@
 #include "shared/map_view.hpp"
 
 // The cell at a cell position (MapClass::operator[] 0x00548070).
-inline CellClass &Map_Cell(CellStruct const &cell)
+inline CellClass &Map_Cell(Cell const &cell)
 {
     return Map[cell];
 }

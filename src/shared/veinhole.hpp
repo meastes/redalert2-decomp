@@ -11,7 +11,7 @@
 //   +0xAC  int unknown_ac
 //   +0xB0  unsigned char *unknown_b0  per-cell bytes (rules +0xD4 * 8 at first)
 //   +0xB8  int unknown_b8             state (slot 86 sets 2 or 3)
-//   +0xE0  CellStruct Cell
+//   +0xE0  Cell Cell
 //   +0xE4  int unknown_e4
 //   +0xE8  bool unknown_e8
 //   size 0xF0 (Size_Of)
@@ -27,7 +27,7 @@ extern "C" GUID const CLSID_VeinholeMonsterClass;      // 0x007A1EF0
 
 // The isometric cell number of a cell (0x00428A90; the cell index used by
 // per-cell tables; name hypothesis).
-int __fastcall unknown_cell_index_428a90(CellStruct const &cell);
+int __fastcall unknown_cell_index_428a90(Cell const &cell);
 
 // The byte size of a per-cell table (0x00428AC0; (map width + 4) * height * 2; name hypothesis).
 int unknown_cells_428ac0();
@@ -89,12 +89,12 @@ public:
     VeinholeMonsterClass(NoInitClass const &noinit);                // 0x0070F820 (builds the heap and buffers; Load rebuilds objects with it)
     virtual ~VeinholeMonsterClass();                                // 0x0070FDF0
 
-    static VeinholeMonsterClass *__fastcall Find_At(CellStruct const &cell);   // 0x00710160 (name hypothesis)
-    static VeinholeMonsterClass *__fastcall Find_Covering(CellStruct const &cell);   // 0x007101B0 (the last monster whose +0xB0 table is set at the cell; name hypothesis)
+    static VeinholeMonsterClass *__fastcall Find_At(Cell const &cell);   // 0x00710160 (name hypothesis)
+    static VeinholeMonsterClass *__fastcall Find_Covering(Cell const &cell);   // 0x007101B0 (the last monster whose +0xB0 table is set at the cell; name hypothesis)
     static void __cdecl All_AI();                                   // 0x007101F0 (AI, then deletes dead ones; near miss)
     static void __cdecl All_Draw();                                 // 0x00710820 (unknown_func_710880 on each)
     void unknown_func_710880();                                     // 0x00710880
-    static bool __fastcall Can_Spawn_At(CellStruct const &cell);       // 0x00710A60 (no monster within 3 cells and a flat 3x3 of equal level; name hypothesis)
+    static bool __fastcall Can_Spawn_At(Cell const &cell);       // 0x00710A60 (no monster within 3 cells and a flat 3x3 of equal level; name hypothesis)
     static void __fastcall Load_Shape(int theater);                 // 0x00710840 (VEINHOLE.<theater suffix>; name hypothesis)
     static bool __fastcall Save_All(IStream *stream);               // 0x00712150 (name hypothesis)
     static bool __fastcall Load_All(IStream *stream);              // 0x00711E60 (name hypothesis)
@@ -121,7 +121,7 @@ public:
     int unknown_b8;                 // +0xB8
     char unknown_bc[0xD4 - 0xBC];
     CDTimerClass<FrameTimerClass> unknown_d4;   // +0xD4 (set to 120 after damage)
-    CellStruct Cell;                // +0xE0
+    ::Cell Cell;                // +0xE0
     int unknown_e4;                 // +0xE4
     bool unknown_e8;                // +0xE8
     char unknown_e9[0xF0 - 0xE9];

@@ -13,11 +13,11 @@ bool FootClass::unknown_slot171(CoordStruct const &coord)
     if (zone == -1) {
         return true;
     }
-    CellStruct cell = Coord_Cell(coord);
+    Cell cell = Coord_Cell(coord);
     if (cell == unknown_geometry_k) {
         return false;
     }
-    CellStruct here = Coord_Cell(unknown_slot19(0));
+    Cell here = Coord_Cell(unknown_slot19(0));
     return Map.Unknown_0054F7C0(here, cell, zone, unknown_slot46(0),
         (unsigned char)((((UnknownCellClass *)&Map[cell])->Flags >> 8) & 1), unknown_slot189());
 }

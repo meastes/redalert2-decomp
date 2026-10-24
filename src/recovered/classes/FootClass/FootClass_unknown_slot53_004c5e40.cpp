@@ -16,7 +16,7 @@
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
 // @ref ?unknown_slot53@TechnoClass@@UAE_NPBUCoordStruct@@H@Z=006c4610
 // @ref ?Unknown_0051FC80@HouseClass@@QAE_NXZ=0051fc80
-// @ref ?AdjacentCell@@3QBUCellStruct@@B=00851a70
+// @ref ?AdjacentCell@@3QBVCell@@B=00851a70
 // @ref ?unknown_tracker_839ea0@@3UUnknownTracker839EA0@@A=00839ea0
 // @ref ?Unknown_004131E0@UnknownTracker839EA0@@QAEXPAVFootClass@@@Z=004131e0
 
@@ -31,7 +31,7 @@ bool FootClass::unknown_slot53(CoordStruct const *coord, int dir)
         }
         unknown_slot96(House);
         unknown_4d0 = -1;
-        CellStruct cell = unknown_slot104();
+        Cell cell = unknown_slot104();
         for (int facing = 0; facing < 8; facing++) {
             UnknownCellClass *next = (UnknownCellClass *)&Map[Adjacent_Cell(cell, facing)];
             next->unknown_122++;

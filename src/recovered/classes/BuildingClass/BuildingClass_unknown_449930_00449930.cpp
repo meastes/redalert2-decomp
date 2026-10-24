@@ -7,18 +7,18 @@
 #include "shared/cell.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
 
-static inline bool Is_List_End(CellStruct const *offset)
+static inline bool Is_List_End(Cell const *offset)
 {
     return offset->X == 0x7FFF && offset->Y == 0x7FFF;
 }
 
 bool BuildingClass::unknown_449930()
 {
-    CellStruct cell = unknown_slot104();
-    CellStruct const *offset = unknown_slot64(0);
+    Cell cell = unknown_slot104();
+    Cell const *offset = unknown_slot64(0);
     bool found = false;
     while (!Is_List_End(offset)) {
-        CellStruct position = *offset + cell;
+        Cell position = *offset + cell;
         offset++;
         ObjectClass *object = Map[position].OccupierPtr;
         while (object) {

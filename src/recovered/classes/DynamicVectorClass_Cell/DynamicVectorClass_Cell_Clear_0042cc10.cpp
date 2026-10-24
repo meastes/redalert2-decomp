@@ -4,6 +4,6 @@
 #define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
 #include "shared/vector_class.hpp"
 
-struct Cell;
+class Cell;
 
 template class DynamicVectorClass<Cell>;

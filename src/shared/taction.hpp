@@ -17,7 +17,7 @@ extern "C" char *__cdecl strncpy(char *destination, char const *source, unsigned
 class HouseClass;
 class ObjectClass;
 class TriggerClass;
-struct CellStruct;
+class Cell;
 
 class TActionClass : public AbstractClass {
 public:
@@ -39,9 +39,9 @@ public:
     void Set_Text(char const *text);                                    // 0x006B2EC0 (trimmed)
     char const *Get_Text() const;                                       // 0x006B2F20 (0 when empty)
     // Disables every trigger of the type at +0x50; always true (an action handler; name hypothesis).
-    bool unknown_func_6b1f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, CellStruct *cell);   // 0x006B1F90
+    bool unknown_func_6b1f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1F90
     // Springs the triggers of the type at +0x50 (forced, no object); always true (name hypothesis).
-    bool unknown_func_6b1ec0(HouseClass *house, ObjectClass *object, TriggerClass *trigger, CellStruct *cell);   // 0x006B1EC0
+    bool unknown_func_6b1ec0(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1EC0
     static int __fastcall Action_Flags(int type);                       // 0x006B2DF0 (hypothesis)
 
     int unknown_24;                         // +0x24

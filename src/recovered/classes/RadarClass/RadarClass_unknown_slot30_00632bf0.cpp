@@ -5,7 +5,7 @@
 #include "shared/radar.hpp"
 // @ref ?unknown_slot30@DisplayClass@@UAEJPAUIStream@@@Z=0049e810
 // @ref ?Unknown_00405BF0@UnknownList14BC@@QAEXXZ=00405bf0
-// @ref ??0?$VectorClass@UCellStruct@@@@QAE@IPBUCellStruct@@@Z=0042d4a0
+// @ref ??0?$VectorClass@VCell@@@@QAE@IPBVCell@@@Z=0042d4a0
 
 HRESULT RadarClass::unknown_slot30(IStream *stream)
 {
@@ -32,9 +32,9 @@ HRESULT RadarClass::unknown_slot30(IStream *stream)
     if (FAILED(result)) {
         return result;
     }
-    new (&unknown_1220) DynamicVectorClass<CellStruct>;
+    new (&unknown_1220) DynamicVectorClass<Cell>;
     for (index = 0; index < count; index++) {
-        CellStruct cell;
+        Cell cell;
         result = stream->Read(&cell, sizeof(cell), 0);
         if (FAILED(result)) {
             return result;

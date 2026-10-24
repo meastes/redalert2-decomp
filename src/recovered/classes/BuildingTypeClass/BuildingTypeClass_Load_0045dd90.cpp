@@ -4,8 +4,8 @@
 // pointers and images for the scenario's theater.
 #include "shared/building_type.hpp"
 // @ref ??0BuildingTypeClass@@QAE@ABVNoInitClass@@@Z=00458160
-// @ref ?unknown_foundation_cells_84ede8@@3QAY0BO@$$CBUCellStruct@@A=0084ede8
-// @ref ?unknown_foundation_outside_84f848@@3QAY0BO@$$CBUCellStruct@@A=0084f848
+// @ref ?unknown_foundation_cells_84ede8@@3QAY0BO@$$CBVCell@@A=0084ede8
+// @ref ?unknown_foundation_outside_84f848@@3QAY0BO@$$CBVCell@@A=0084f848
 // @ref ?unknown_func_458ea0@BuildingTypeClass@@QAEXH@Z=00458ea0
 // @ref ?unknown_func_459640@BuildingTypeClass@@QAEXXZ=00459640
 

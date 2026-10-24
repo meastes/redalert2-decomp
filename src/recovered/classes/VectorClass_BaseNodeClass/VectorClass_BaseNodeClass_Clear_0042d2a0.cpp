@@ -4,6 +4,6 @@
 #define VECTOR_IMPLEMENT_VECTOR_CLEAR
 #include "shared/vector_class.hpp"
 
-struct BaseNodeClass;
+class BaseNodeClass;
 
 template class VectorClass<BaseNodeClass>;
