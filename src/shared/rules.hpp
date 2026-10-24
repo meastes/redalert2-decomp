@@ -45,7 +45,10 @@ public:
     int                unknown_e4;   // +0xE4 vein damage (AnimClass 0x00422F50)
     char unknown_0e8[0xEC - 0xE8];
     int                unknown_ec;   // +0xEC a sight range (AircraftClass slot 70)
-    char unknown_0f0[0x16C - 0xF0];
+    class OverlayTypeClass *unknown_f0;   // +0xF0 (OverlayClass slot 71: an overlay type placed without a house; hypothesis)
+    class OverlayTypeClass *unknown_f4;   // +0xF4
+    class OverlayTypeClass *unknown_f8;   // +0xF8
+    char unknown_0fc[0x16C - 0xFC];
     int                unknown_16c;   // +0x16C a sound (Tunnel.cpp: a unit surfaces)
     char unknown_170[0x180 - 0x170];
     int                unknown_180;   // +0x180 sound: sidebar shown/hidden (SidebarClass::AI; hypothesis)
@@ -114,7 +117,9 @@ public:
     BuildingTypeClass *unknown_784;   // +0x784 (X neighbours)
     BuildingTypeClass *unknown_788;   // +0x788 (Y neighbours)
     BuildingTypeClass *unknown_78c;   // +0x78C (the surrounding cells' wall overlays)
-    char unknown_790[0x7C8 - 0x790];
+    char unknown_790[0x7BC - 0x790];
+    BuildingTypeClass *unknown_7bc;   // +0x7BC a building type (BuildingClass 0x0044D530: powering it down tells the house)
+    char unknown_7c0[0x7C8 - 0x7C0];
     DynamicVectorClass<BuildingTypeClass *> unknown_7c8;   // +0x7C8 building types a deployed unit may become (UnitClass slot 132; hypothesis: BuildConst)
     char unknown_7e0[0x9EC - 0x7E0];
     DynamicVectorClass<ObjectClass *> unknown_9ec;   // +0x9EC objects a VehicleThief may always take (InfantryClass slot 28; element type hypothesis)
@@ -158,7 +163,9 @@ public:
     double             unknown_d20;   // +0xD20 default TargetDistanceCoefficient
     char unknown_d28[0xE1C - 0xD28];
     int                unknown_e1c;   // +0xE1C default terrain strength (TerrainTypeClass::Read_INI)
-    char unknown_e20[0xFFC - 0xE20];
+    char unknown_e20[0xE28 - 0xE20];
+    double             unknown_e28;   // +0xE28 minutes (TeamClass script handler 0x006BB0F0: how often a team re-aims, times 900 frames; hypothesis)
+    char unknown_e30[0xFFC - 0xE30];
     int *              unknown_ffc;   // +0xFFC per-difficulty minimum (indexed by the house's unknown_c8; AITriggerType 0x0041C990)
     char unknown_1000[0x10A8 - 0x1000];
     int                unknown_10a8;   // +0x10A8 (UnitClass slot 261: compared with the house +0x194)
@@ -168,7 +175,9 @@ public:
     int                unknown_10b8;   // +0x10B8 (TechnoClass slot 90: compared with the house +0x194)
     char unknown_10bc[0x111D - 0x10BC];
     bool               unknown_111d;   // +0x111D computers ally against the humans (House.cpp; hypothesis)
-    char unknown_111e[0x1160 - 0x111E];
+    char unknown_111e[0x1150 - 0x111E];
+    double             unknown_1150;   // +0x1150 minutes (TeamClass 0x006BA8E0: a team's leaving timer, times 900 frames; hypothesis)
+    char unknown_1158[0x1160 - 0x1158];
     int                unknown_1160;   // +0x1160 BuildingClass slot 172
     int                unknown_1164;   // +0x1164 BuildingClass slot 172, owner index 1
     char unknown_1168[0x1178 - 0x1168];
@@ -193,7 +202,9 @@ public:
     double             unknown_1370;   // +0x1370
     char unknown_1378[0x1380 - 0x1378];
     int                unknown_1380;   // +0x1380 how far a unit outside a team may stray when pathing (FootClass 0x004C3000; hypothesis)
-    char unknown_1384[0x1390 - 0x1384];
+    int                unknown_1384;   // +0x1384 (TeamClass 0x006BE6A0: a distance for team scripts; hypothesis)
+    int                unknown_1388;   // +0x1388 (TeamClass 0x006BE6A0)
+    char unknown_138c[0x1390 - 0x138C];
     int                unknown_1390;   // +0x1390 a distance (UnitClass slot 304: crush range; hypothesis)
     char unknown_1394[0x139C - 0x1394];
     int                unknown_139c;   // +0x139C a scatter distance (BulletClass slot 118: twice it bounds a flak bullet's random miss; hypothesis: BallisticScatter)
@@ -205,7 +216,9 @@ public:
     char unknown_13c0[0x13C8 - 0x13C0];
     double             unknown_13c8;   // +0x13C8 minutes to wait after a failed path (FootClass 0x004C3000)
     int                unknown_13d0;   // +0x13D0 frames of the movement timer (FootClass slot 260)
-    char unknown_13d4[0x1410 - 0x13D4];
+    char unknown_13d4[0x13E8 - 0x13D4];
+    int                unknown_13e8;   // +0x13E8 (TeamClass script handler 0x006BC460)
+    char unknown_13ec[0x1410 - 0x13EC];
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
     char unknown_1414[0x1429 - 0x1414];
     bool               unknown_1429;   // +0x1429 (UnitClass 0x006FD3A0)

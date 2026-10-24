@@ -44,7 +44,16 @@ Queued: TechnoType2 s3 (slot 70 as `(bool, bool)`, regenerating on this commit),
 Objs10 terrain-3 and animfile-1. Codex workers on Windows coordinate through
 `C:\ra2\coordination\ra2-recovery-w1` and check with `check_plans.py`
 (portable port of `check_plans.sh`). Parked: BulletClass 0x461C10 (exact only
-with a register-steering cast; best honest 90.8). A shared header that gains a `wchar_t` use brings
+with a register-steering cast; best honest 90.8). RTTI: the original was built with
+`/GR`. `dynamic_cast` is honest source only under a recorded `/GR` option set;
+an Objs12 scratch run matched HouseClass::Detach 0x4E71E0 exactly and found the
+type descriptors at their original addresses (TagClass 0x7DA518,
+AbstractClass 0x7CE240). Owner tool task: add the option set and bind
+`??_R0`-`??_R4` / `.rdata$r` as kept elsewhere; until then dynamic_cast users
+stay parked. Pending rename batches, serialized: TechnoType2 s3c (slot 70 and
+Sight_From as bool, AbstractTypeClass::operator== and ObjectClass 0x5D27D0
+returning bool, 0x53D820 `__fastcall`, with the Radar plan), then Objs12
+(TeamClass 0x6B8FB0 and TechnoClass slot 214 returning bool). A shared header that gains a `wchar_t` use brings
 the `_WCHAR_T_DEFINED` typedef block.
 
 ## Next work, in order

@@ -31,6 +31,7 @@
 // CellClass: the Map units' stand-in is shared/map_cell.hpp (the real
 // shared/cell.hpp brings abstract.hpp's header statics, which Map.cpp has
 // not); the layer classes only need the declaration.
+class AbstractClass;
 class CellClass;
 class HouseClass;
 class ObjectClass;
@@ -164,6 +165,8 @@ public:
     MapClass(NoInitClass const &noinit);                                        // 0x00547A60
     // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
     bool Unknown_0055A660(CellStruct const &cell, bool flag);
+    void Unknown_0055D990(CellStruct const &cell);      // 0x0055D990
+    CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
     bool Unknown_0054AAB0(CellStruct const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
     bool Unknown_0054AB00(CoordStruct const &coord);    // 0x0054AB00 (a coordinate test; InfantryClass 0x005070E0 tests al)
     // Redraws a cell whose shroud changed (0x00568520; DisplayClass slot 37 passes the
@@ -183,6 +186,7 @@ public:
     bool Unknown_0055A740(CellClass *cell, int arg2);   // 0x0055A740 (AircraftClass slot 101)
     bool Unknown_0055A7F0(CoordStruct const &coord);    // 0x0055A7F0 (FootClass slot 282)
     void Unknown_0055ACC0();                            // 0x0055ACC0 increments unknown_1154 (GScreenClass::Flag_To_Redraw)
+    void Unknown_0054FC60(CellStruct const &cell);      // 0x0054FC60
     void Unknown_00566340(CellStruct const &cell);      // 0x00566340
     bool Unknown_005683C0(CoordStruct const &coord);                            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);    // 0x00568140 (AircraftClass slot 101)

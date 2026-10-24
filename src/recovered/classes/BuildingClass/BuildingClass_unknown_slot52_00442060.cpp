@@ -113,10 +113,10 @@ bool BuildingClass::unknown_slot52()
         }
         if (unknown_a40774 == 0) {
             if (Type->SensorArray) {
-                unknown_slot289(unknown_84ed10);
+                unknown_slot289(unknown_geometry_k);
             }
             if (Type->DetectDisguise) {
-                unknown_slot291(unknown_84ed10);
+                unknown_slot291(unknown_geometry_k);
             }
             if (!unknown_slot31()) {
                 unknown_4513b0();
