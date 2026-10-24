@@ -189,7 +189,7 @@ public:
     virtual void unknown_slot243(int arg1, int arg2);  // slot 243 0x004CA8B0
     virtual int unknown_slot246(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);  // slot 246 0x004C9880
     virtual void unknown_slot260(AbstractClass *target, int arg2);  // slot 260 0x004C8030
-    virtual bool unknown_slot261(AbstractClass *target, bool arg2);  // slot 261 0x004C6F10
+    virtual bool unknown_slot261(bool arg1, bool arg2);  // slot 261 0x004C6F10
     virtual int unknown_slot268(UnknownSlot268Arg const *arg);  // slot 268 0x004CD9C0
     virtual void unknown_slot269();  // slot 269 0x004CDA80
     virtual bool unknown_slot270();  // slot 270 0x004CDAA0

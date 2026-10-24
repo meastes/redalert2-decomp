@@ -145,8 +145,8 @@ public:
     virtual CoordStruct __stdcall Head_To_Coord();                              // 0x0053D5A0
     virtual int __stdcall Can_Enter_Cell(CellStruct cell);                      // 0x0053D4F0
     virtual bool __stdcall Is_To_Have_Shadow();                                 // 0x0053D4E0
-    virtual Matrix3D __stdcall Draw_Matrix(int *key);                           // 0x0053D030
-    virtual Matrix3D __stdcall Shadow_Matrix(int *key);                         // 0x0053D0D0
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x0053D030
+    virtual Matrix3D * __stdcall Shadow_Matrix(Matrix3D *matrix, int *key);                         // 0x0053D0D0
     virtual Point2D __stdcall Draw_Point();                                     // 0x0053D4D0
     virtual Point2D __stdcall Shadow_Point();                                   // 0x0053D1C0
     virtual int __stdcall Visual_Character(bool raw);                           // 0x0053D4C0

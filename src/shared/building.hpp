@@ -192,7 +192,7 @@ public:
     virtual int unknown_slot234(int arg1);                            // slot 234 0x0044FB50
     virtual int unknown_slot254(int arg1);                            // slot 254 0x004521B0
     virtual void unknown_slot260(AbstractClass *target, int arg2);     // slot 260 0x00450F00
-    virtual bool unknown_slot261(AbstractClass *target, bool arg2);     // slot 261 0x004490B0
+    virtual bool unknown_slot261(bool arg1, bool arg2);     // slot 261 0x004490B0
     virtual void unknown_slot264();                                   // slot 264 0x00451800
     virtual void unknown_slot265();                                   // slot 265 0x00451860
     virtual void unknown_slot266();                                   // slot 266 0x004518C0

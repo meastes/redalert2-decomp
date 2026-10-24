@@ -37,8 +37,8 @@ public:
     virtual HRESULT __stdcall Link_To_Object(void *object);                     // 0x004BC190
     virtual bool __stdcall Is_Moving();                                         // 0x004BC200
     virtual CoordStruct __stdcall Destination();                                // 0x004BC250
-    virtual Matrix3D __stdcall Draw_Matrix(int *key);                           // 0x004BED90
-    virtual Matrix3D __stdcall Shadow_Matrix(int *key);                         // 0x004BF280
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x004BED90
+    virtual Matrix3D * __stdcall Shadow_Matrix(Matrix3D *matrix, int *key);                         // 0x004BF280
     virtual Point2D __stdcall Draw_Point();                                     // 0x004BEFB0
     virtual Point2D __stdcall Shadow_Point();                                   // 0x004BF0C0
     virtual bool __stdcall Process();                                           // 0x004BC2B0

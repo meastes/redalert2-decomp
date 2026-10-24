@@ -37,9 +37,11 @@ and `CCToolTip *ToolTips`; Aircraft 1359 + ObjectClass slots; BuildingLight
 bl-3 with `CoordStruct::operator-` as a member (BuildingClass slot 129's
 `UnknownVector3` difference is `Coord_Difference`); the Codex pilot's
 CounterClass, TaskForceEntry, FactoryClass rates, description names, alpha
-blends and (via Objs9) the COM connection-point unit. Queued: Unit8 rename set
-(`build/class-work/Unit8/ren/READY`) then `unit-plan-k31`; TechnoType2 s3
-(slot 70 as `(bool, bool)`). Codex workers on Windows coordinate through
+blends and (via Objs9) the COM connection-point unit; Unit8's rename (slot 261
+as `bool(bool, bool)`, Draw_Matrix/Shadow_Matrix as `Matrix3D *(Matrix3D *, int *)`)
+with UnitClass slot 261 and Write_INI; SmudgeClass and TerrainClass units.
+Queued: TechnoType2 s3 (slot 70 as `(bool, bool)`, regenerating on this commit),
+Objs10 terrain-3 and animfile-1. Codex workers on Windows coordinate through
 `C:\ra2\coordination\ra2-recovery-w1` and check with `check_plans.py`
 (portable port of `check_plans.sh`). Parked: BulletClass 0x461C10 (exact only
 with a register-steering cast; best honest 90.8). A shared header that gains a `wchar_t` use brings

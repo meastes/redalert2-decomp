@@ -21,8 +21,8 @@ struct __declspec(novtable) ILocomotion : public IUnknown {
     virtual CoordStruct __stdcall Head_To_Coord() = 0;                           // 6
     virtual int __stdcall Can_Enter_Cell(CellStruct cell) = 0;                   // 7
     virtual bool __stdcall Is_To_Have_Shadow() = 0;                              // 8
-    virtual Matrix3D __stdcall Draw_Matrix(int *key) = 0;                        // 9
-    virtual Matrix3D __stdcall Shadow_Matrix(int *key) = 0;                      // 10
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key) = 0;                        // 9
+    virtual Matrix3D * __stdcall Shadow_Matrix(Matrix3D *matrix, int *key) = 0;                      // 10
     virtual Point2D __stdcall Draw_Point() = 0;                                  // 11
     virtual Point2D __stdcall Shadow_Point() = 0;                                // 12
     virtual int __stdcall Visual_Character(bool raw) = 0;                        // 13

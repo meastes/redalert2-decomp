@@ -43,7 +43,7 @@ public:
     virtual CoordStruct __stdcall Destination();                                // 0x006EFC70
     virtual int __stdcall Can_Enter_Cell(CellStruct cell);                      // 0x006F1230
     virtual bool __stdcall Is_To_Have_Shadow();                                 // 0x006F1200
-    virtual Matrix3D __stdcall Draw_Matrix(int *key);                           // 0x006F0CE0
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x006F0CE0
     virtual int __stdcall Visual_Character(bool raw);                           // 0x006F0390
     virtual int __stdcall Z_Adjust();                                           // 0x006F0FF0
     virtual int __stdcall Z_Gradient();                                         // 0x006F11C0

@@ -26,7 +26,7 @@ public:
 
     virtual bool __stdcall Is_Moving();                                         // 0x0063DB50
     virtual CoordStruct __stdcall Destination();                                // 0x0063DBB0
-    virtual Matrix3D __stdcall Draw_Matrix(int *key);                           // 0x0063EC00
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x0063EC00
     virtual bool __stdcall Process();                                           // 0x0063DE90
     virtual void __stdcall Move_To(CoordStruct to);                             // 0x0063EA80
     virtual void __stdcall Stop_Moving();                                       // 0x0063EB50
