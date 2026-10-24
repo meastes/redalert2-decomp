@@ -165,6 +165,7 @@ public:
     // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
     bool Unknown_0055A660(CellStruct const &cell, bool flag);
     bool Unknown_0054AAB0(CellStruct const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
+    bool Unknown_0054AB00(CoordStruct const &coord);    // 0x0054AB00 (a coordinate test; InfantryClass 0x005070E0 tests al)
     // Redraws a cell whose shroud changed (0x00568520; DisplayClass slot 37 passes the
     // cell, its second argument and whether the cell was already mapped; hypothesis).
     void Unknown_00568520(CellClass *cell, int arg2, bool arg3);

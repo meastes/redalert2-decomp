@@ -69,6 +69,7 @@ public:
     void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, int arg5, int arg6, bool arg7, int arg8);   // 0x0054A110
     void Unknown_00549C50(CoordStruct const &coord, int sight, HouseClass *house, int arg4, bool arg5, bool arg6, bool arg7, bool arg8);   // 0x00549C50 (reveals around coord; TechnoClass slot 70)
     bool Unknown_0054AAB0(CellStruct const &cell);                              // 0x0054AAB0
+    bool Unknown_0054AB00(CoordStruct const &coord);                            // 0x0054AB00
     void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);         // 0x0054AB70
     void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);         // 0x0054AF70
     bool Unknown_0054F7C0(CellStruct const &from, CellStruct const &to, int zone, bool arg4, unsigned char bridge, bool arg6);   // 0x0054F7C0

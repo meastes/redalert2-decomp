@@ -43,6 +43,8 @@ void __fastcall Detach_This_From_All(AbstractClass *object, bool all);          
 
 extern "C" GUID const CLSID_TiberiumClass;     // 0x007A1E60
 
+class OverlayTypeClass;
+
 class TiberiumClass : public AbstractTypeClass {
 public:
     TiberiumClass(char const *ini_name);                        // 0x006E89A0
@@ -69,7 +71,7 @@ public:
     int unknown_bc;                                 // +0x0BC
     int unknown_c0;                                 // +0x0C0
     TypeList<AnimTypeClass *> unknown_c4;           // +0x0C4 (vtable 0x007A3B3C)
-    AbstractClass *Image;                           // +0x0E0 (OverlayTypeClass * in the Cell view)
+    OverlayTypeClass *Image;                        // +0x0E0
     int unknown_e4;                                 // +0x0E4
     int NumFrames;                                  // +0x0E8
     int NumImages;                                  // +0x0EC

@@ -28,6 +28,56 @@
 
 extern "C" GUID const CLSID_InfantryClass;      // 0x007A1BF0
 
+// Shared IPersist conversion used by the Infantry.cpp locomotor checks.
+class UnknownPersistPtr {
+public:
+    UnknownPersistPtr(ILocomotion *other) : Pointer(0)
+    {
+        HRESULT result = Query(other);
+        if (FAILED(result) && result != E_NOINTERFACE) {
+            _com_issue_error(result);
+        }
+    }
+    ~UnknownPersistPtr()
+    {
+        if (Pointer != 0) {
+            Pointer->Release();
+        }
+    }
+    HRESULT Query(ILocomotion *other)
+    {
+        HRESULT result;
+        if (other != 0) {
+            IPersist *pointer;
+            result = other->QueryInterface(unknown_uuid_IPersist_7cf208, (void **)&pointer);
+            if (FAILED(result)) {
+                Attach(0);
+                return result;
+            }
+            Attach(pointer);
+        } else {
+            result = E_NOINTERFACE;
+        }
+        return result;
+    }
+    void Attach(IPersist *pointer)
+    {
+        Release_Held();
+        Pointer = pointer;
+    }
+    void Release_Held();
+    IPersist *operator->() const
+    {
+        if (Pointer == 0) {
+            _com_issue_error(E_POINTER);
+        }
+        return Pointer;
+    }
+    IPersist *Pointer;
+};
+
+class CCINIClass;
+
 class InfantryClass : public FootClass {
 public:
     InfantryClass(InfantryTypeClass *type, HouseClass *house);        // 0x004FF640
@@ -112,6 +162,13 @@ public:
     // New virtuals (slots 310-311).
     virtual bool unknown_slot310();                                   // slot 310 0x00509470
     virtual int unknown_slot311(int arg1, int arg2, int arg3);        // slot 311 0x00504740 (ret 0xC)
+
+    // Sequence classification helpers; ownership inferred from Infantry.cpp and the receiver at 0x509760.
+    bool Is_Prone_Sequence_005096e0(int sequence) const;
+    int Is_Busy_Sequence_00509710(int sequence) const;
+    int Is_Busy_00509760() const;
+
+    static void __fastcall Write_INI(CCINIClass &ini); // 0x00506D70
 
     int unknown_507f70();                       // 0x00507F70 (-1 when it does not apply)
     bool unknown_5090a0() const;                // 0x005090A0 (the type's Deployer flag)
