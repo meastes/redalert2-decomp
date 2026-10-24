@@ -55,12 +55,18 @@ Short-path1202 and qualified-`::Cell`1505 repairs are included; failed originals
 remain evidence. Details: `Owner/gr-land-6e61ae62/owner-metadata-review.json`,
 `OwnerGRRepair/VERIFIED.json` and `OwnerGRReview/`.
 
-Next: sync this isolated source commit and directly notify all four workers;
-then land the separately reviewed `OwnerToolsNext/README.md` tooling runner.
-After its successful runner, apply the reviewed one-line test.command discovery
-fix, require all 111 tests through that entrypoint, commit and sync. Regenerate
-Objs12 bool returns next, then all eight Techno additions, then the latest held
-worker packets below. Keep acceptance serialized; old previews are not ready.
+Cell is committed and Windows-synced in `15fdd70c`; all four workers were
+directly notified. The separate reviewed binder/config repair is installed and
+validated in `OwnerToolsNext/15fdd70c-land/`: 111 tests without skips, 6,000 equal
+ordered-map comparisons, three current real maps and a fresh whole-file exact
+12,576-source build. The one-line test.command discovery correction also passes
+all 111 tests through the standard entrypoint. Source/catalog/config snapshots
+remained unchanged. Commit and sync this tooling checkpoint before queue4;
+Codex2 then supplies a bounded actual new-population `.win` config proof.
+
+Next source work: regenerate Objs12 bool returns from the committed tooling
+HEAD, then all eight Techno additions, then latest held worker packets below.
+Keep acceptance serialized; old previews are not ready.
 
 **Prepared after the existing landing queue.** Private paths below are under
 `build/class-work/`. Latest immutable selection: `OwnerNext/frozen-6e61ae62-v7/`,
@@ -115,13 +121,11 @@ notes preserved, reservation released directly to C1. `EgoDrawOwnerReview-v1/`
 independently verifies828 CFG instructions/body2924 including80switch+1internalNOP,
 plus4 padding to independently referenced4330. Frozen Ego8 is unchanged.
 
-Separate deferred tooling remains `OwnerToolsNext/README.md`: clean committed
-Cell prerequisite,111 tests,6,000 installed-binder ordered-map comparisons,three
-real maps and fresh exact build. Only after runner success, apply the reviewed
-one-line test.command discovery fix and require111 tests through that entrypoint.
-No production tooling change during the current signature freeze. The CONFIGS
-repair adds original-target.win.json; actual new-population Windows proof is a
-post-sync follow-up, with no assembler installation/full Windows build claim.
+The binder optimization and narrow CONFIGS repair are now validated separately
+after the Cell commit; see the owner checkpoint above and `OwnerToolsNext/README.md`.
+The repair includes original-target.win.json. Actual new-population Windows
+proof is a post-sync follow-up; no assembler installation or full Windows build
+success is implied. The Mac continues to supply held packets' whole-file gate.
 
 The user permits direct worker messaging; shared status/deliveries remain evidence.
 C1 may propose minimal WolLadderClient slot7 for481FB0 (slot6/unusedreturn unknown)
