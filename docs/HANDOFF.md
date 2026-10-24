@@ -30,33 +30,135 @@ sessions in one prefix (`parallel_sessions` in the config, default 4); a full
 fresh build takes about 3.7 minutes. Plain Wine 11.18 is the host (see build
 doc); `diff_candidate.py` takes about 2s per run.
 
-## Current (2026-10-23)
+## Owner handoff (2026-10-24)
 
-Landed: the screen layer, EventClass constructors, TAction members, CCToolTip
-and `CCToolTip *ToolTips`; Aircraft 1359 + ObjectClass slots; BuildingLight
-bl-3 with `CoordStruct::operator-` as a member (BuildingClass slot 129's
-`UnknownVector3` difference is `Coord_Difference`); the Codex pilot's
-CounterClass, TaskForceEntry, FactoryClass rates, description names, alpha
-blends and (via Objs9) the COM connection-point unit; Unit8's rename (slot 261
-as `bool(bool, bool)`, Draw_Matrix/Shadow_Matrix as `Matrix3D *(Matrix3D *, int *)`)
-with UnitClass slot 261 and Write_INI; SmudgeClass and TerrainClass units.
-Queued: TechnoType2 s3 (slot 70 as `(bool, bool)`, regenerating on this commit),
-Objs10 terrain-3 and animfile-1. Codex workers on Windows coordinate through
-`C:\ra2\coordination\ra2-recovery-w1` and check with `check_plans.py`
-(portable port of `check_plans.sh`). Parked: BulletClass 0x461C10 (exact only
-with a register-steering cast; best honest 90.8). RTTI: the original was built with
-`/GR`. `dynamic_cast` is honest source only under a recorded `/GR` option set;
-an Objs12 scratch run matched HouseClass::Detach 0x4E71E0 exactly and found the
-type descriptors at their original addresses (TagClass 0x7DA518,
-AbstractClass 0x7CE240). Owner tool task: add the option set and bind
-`??_R0`-`??_R4` / `.rdata$r` as kept elsewhere; until then dynamic_cast users
-stay parked. Pending rename batches, serialized: TechnoType2 s3c (slot 70 and
-Sight_From as bool, AbstractTypeClass::operator== and ObjectClass 0x5D27D0
-returning bool, 0x53D820 `__fastcall`, with the Radar plan), then Objs12
-(TeamClass 0x6B8FB0 and TechnoClass slot 214 returning bool). A shared header that gains a `wchar_t` use brings
-the `_WCHAR_T_DEFINED` typedef block.
+The Claude owner session paused at the weekly usage limit after landing the
+slot-70 rename batch (see the newest commit). A Codex session takes over as
+owner/integrator; the prompt is in "Codex owner prompt" below. Numbers:
+[STATUS.md](STATUS.md).
 
-## Next work, in order
+**Roles.** The owner integrates: canonical manifest, shared headers, build
+logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
+copies from their own folders. Four Codex workers run on the user's Windows PC
+(below); no Claude workers are running.
+
+**Integration loop (the owner's job, in order).**
+1. Take a delivery: plans, drafts and header copies in the worker's folder.
+   Confirm LF line endings and that existing regions keep their manifest
+   `source`/`semantic_name`.
+2. Merge the worker's header copies onto `src/shared` with
+   `git merge-file TREE BASE WORKER` (BASE = the header at the commit the
+   worker based its round on). Never overwrite a tree header wholesale.
+3. Check: `RA2_CONFIG=private/original-target.w3.json
+   private/matching-pilot/20261020T123117Z/env/bin/python
+   tools/original_target/check_plans.py [--build] NAME HEADER_DIR PLAN...`
+   (`--build` whenever shared headers change; it runs the full build in the
+   throwaway worktree). Deliverable only when every plan shows accepted ==
+   candidates and `"missed": []`.
+4. Accept into the tree: copy the merged headers to `src/shared`, then per plan
+   `private/matching-pilot/20261020T123117Z/env/bin/python -B
+   tools/original_target/accept_sources.py --config
+   private/original-target.interactive.json --output
+   private/original-target-20261020/accept-NAME PLAN`. Hand-edited accepted
+   sources or headers need their hashes refreshed: load and dump the manifest
+   with `tools/original_target/catalog_io.py` after updating each region's
+   `source_sha256` (and `regenerate_seeds.sync_headers`).
+5. `RA2_PYTHON=private/matching-pilot/20261020T123117Z/env/bin/python
+   ./build.command` (about 5 minutes; must print `"whole_file_exact": true`
+   and SHA `e6418111...e70f`), then `status.py --write`, `source_index.py`,
+   this file, commit (accepted source, manifest, docs, tools only; never
+   `private/` or `build/`).
+6. Sync Windows: `private/tools/sync_windows.sh` (bundles `main` to the
+   mirror, copies new inventory passes, regenerates the workers' configs), then
+   post a message in the coordination folder telling workers to
+   `git merge --ff-only main`.
+Signature-rename batches (they rewrite manglings in the manifest) land alone:
+freeze other acceptance, apply the batch's headers, run its manifest rewrite,
+accept its plans, build, commit, and only then integrate anything else.
+
+**Windows Codex workers.** `ssh -i ~/.ssh/mike-gaming mike@192.168.4.38`
+(C: is mounted on the Mac at `/Volumes/mike-gaming/`). Mirror `C:\ra2\repo`
+(fed by git bundle; repo-local `core.autocrlf false`); worktrees
+`C:\ra2\w\codex1..4`; coordination `C:\ra2\coordination\ra2-recovery-w1`
+(`SESSION.md`, `WORKER.md`, `BOARD.md`, `assignments/`, `status/`,
+`messages/`, `deliveries/`; the owner writes assignments, the board and
+messages, workers write status and deliveries). Lanes: codex1 unowned
+0x480000-0x4BFFFF, codex2 surfaces/blitters, codex3 WOL sinks, codex4
+InfantryClass. Workers were asked to deliver one cumulative plan per unit
+every few hours. On the Mac, `cp`/`mv`/`rm` are interactive aliases that hang
+background commands: use `/bin/cp -f` etc.
+
+**Landing queue, in order.**
+1. *Codex backlog (ready).* 37 plans, 148 new regions / 28.4 KB, prepared by
+   the integration worker in `build/class-work/Integ/` (report: `Integ/REPORT.md`): headers `Integ/hdr2/shared`, plans
+   `Integ/planlist1.txt` then `Integ/plans/codex1-g1-r38-wait-timer-i.json`.
+   They passed one combined check with a full exact build on the commit before
+   slot-70. Run `python3 build/class-work/Integ/prepare.py --renames` (applies
+   the slot-70 renames to the plan copies and re-merges headers onto the new
+   tree), re-check with `--build`, accept, build, commit. Decisions taken:
+   UnknownTimed's 16-byte timer is `UnknownDurationTimer423F60` deriving from
+   the 12-byte `UnknownTimer423F60`; codex4's casts over header padding are
+   accepted as debt (codex4 was asked to replace them with real fields).
+   Deliveries after 2026-10-24 03:00 are not in this set.
+2. *`/GR` tooling (ready).* `build/class-work/GR1/gr.patch` (tools only,
+   reviewed and approved; README in `build/class-work/GR1/`). Apply with
+   `git apply`, full build, commit. It adds the explicit option set
+   `["/O2","/Ob2","/G5","/Gy","/GR"]` and binds the RTTI structures only
+   through the original's RTTI graph with byte comparison.
+3. *Cell/BaseNodeClass rename + HouseClass under /GR.* RTTI shows the original
+   names `class BaseNodeClass` and `class Cell` (our `CellStruct`; `CellClass`
+   is a different class and stays). GR1's generator
+   `build/class-work/GR1/ren/mk_ren.py` and `build/class-work/GR1/HANDOFF.md`;
+   regenerate on the current commit, check with `--build`, land alone, then
+   accept the HouseClass population with Detach 0x4E71E0 under `/GR`
+   (plan in `build/class-work/GR1/plans/`).
+4. *Objs12 bool returns.* TeamClass 0x6B8FB0 and TechnoClass slot 214 return
+   `bool` (evidence in `build/class-work/Objs12/NOTES.md`); build as a rename
+   batch (renames.json, header copies, regenerated plans, manifest rewrite).
+5. *TechnoType2 next round.* `build/class-work/TechnoType2/t1/d`: eight exact
+   TechnoClass members for population-1414 (see its NOTES "Resume"), plus two
+   evidenced signature changes for a later rename batch
+   (`Unknown_00549C50` arg 4 bool; slot 263 `(bool, bool, bool, HouseClass *)`).
+
+**Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
+(BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
+Objs12 (Overlay slot 71, Team AI, House ctor/AI), Objs11 (Particle/ParticleSystem
+behaviours, Wave ctor), Objs10 (Anim, Terrain), Foot11 (FootClass large
+members), Unit8 (UnitClass), Objs9 (Bullet). Honest-source refusals to keep:
+register-steering casts (BulletClass 0x461C10), hand-written compiler-helper
+calls (`__RTDynamicCast`; use `dynamic_cast` under `/GR`).
+
+**Debt.** Two `Adjacent_Cell` forms; stand-in UnitClass/UnitTypeClass in
+`foot.hpp`; duplicate `UnknownVector3` in `display.hpp` and
+`unknown_vector3.hpp`; repeated `wchar_t` typedef blocks (one shared header
+would be cleaner); `UnknownMap8324E0` vs `Map`; a very long
+`DynamicVectorClass_DiscreteDistributionClass_...` path (225 characters).
+
+### Codex owner prompt
+
+```text
+You are the owner/integrator of the Red Alert 2 exact-match decompilation in
+/Users/user/Code/redalert2-native (macOS; the build runs VC6 under Wine).
+Read AGENTS.md, then docs/HANDOFF.md ("Owner handoff (2026-10-24)" is your
+starting point), docs/ORIGINAL_TARGET_PROCESS.md (workflow, Worker rules,
+completion criteria), docs/ORIGINAL_TARGET_BUILD.md and
+docs/VC6_MATCHING_NOTES.md. Goal: continue the recovery until the full
+executable is recovered, keeping the recovered code clean and organized
+(the text in docs/ORIGINAL_TARGET_GOAL.md). Work the landing queue in
+HANDOFF.md in order, following its integration loop exactly: check every plan
+with tools/original_target/check_plans.py (with --build when shared headers
+change), accept with accept_sources.py, run ./build.command and commit only on
+an exact whole-file build, then sync the Windows mirror with
+private/tools/sync_windows.sh and message the Codex workers through
+C:\ra2\coordination\ra2-recovery-w1 (mounted at /Volumes/mike-gaming/ra2/).
+Integrate the workers' deliveries continuously, reassign lanes as they finish
+(class layers, one cumulative plan per unit), and recover functions yourself
+when the queue is empty. Never stage private/ or build/, never weaken
+acceptance (no masks, no steering source, no hand-written compiler-helper
+calls), use /bin/cp -f, /bin/mv -f and /bin/rm -f, and keep HANDOFF.md current.
+```
+
+## Earlier notes (before 2026-10-24; the landing queue above takes precedence)
 
 State: see STATUS.md. Up to six workers (user, 2026-10-21), each with its own
 compiler prefix: `private/original-target.{sweep-b,wine,w3,w4,w5,permute}.json`;

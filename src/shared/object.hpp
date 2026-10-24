@@ -207,7 +207,7 @@ public:
     virtual void unknown_slot67(int arg1, int arg2) {}                     // slot 67 (+0x10C) kept copy 0x595120 (Mission.cpp)
     virtual void unknown_slot68(int arg1, int arg2);                       // slot 68 (+0x110) 0x5d4e70
     virtual void unknown_slot69();                                         // slot 69 (+0x114) 0x5d2c80
-    virtual void unknown_slot70(bool arg1, int arg2);                       // slot 70 (+0x118) 0x5d2c90
+    virtual void unknown_slot70(bool arg1, bool arg2);                       // slot 70 (+0x118) 0x5d2c90
     virtual bool unknown_slot71(int arg1);                                 // slot 71 (+0x11C) 0x5d4160 (callers test al: TechnoClass 0x006C2550, BulletClass 0x0045F6F0)
     virtual int unknown_slot72(int arg1);                                  // slot 72 (+0x120) 0x5d3060
     virtual Rect unknown_slot73();                                         // slot 73 (+0x124) 0x5d31c0 (the drawn area; ret 4)
@@ -258,7 +258,7 @@ public:
     bool Attach_Tag(TagClass *tag);                                        // 0x005D4430 (name hypothesis)
     bool operator<(ObjectClass const &other) const;                        // 0x005D4AB0 (by slot 45)
     bool operator>(ObjectClass const &other) const;                        // 0x005D4AE0 (by slot 45)
-    int unknown_func_5d27d0(char const *name) const;                        // 0x005D27D0 (type ID compare)
+    bool unknown_func_5d27d0(char const *name) const;                       // 0x005D27D0 (type ID compare)
     int Unknown_005D47D0() const;                                          // 0x005D47D0 (a height level)
     int Distance_Squared(ObjectClass const *other) const;                  // 0x005D4DA0 (x/y; name hypothesis)
     int Distance_Squared(CoordStruct const &coord) const;                  // 0x005D4E00

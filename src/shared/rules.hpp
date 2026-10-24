@@ -21,7 +21,7 @@ class WarheadTypeClass;
 
 class UnknownRulesThemeView {
 public:
-    void Unknown_0053D820();
+    void __fastcall Unknown_0053D820();   // 0x0053D820 (fastcall: RadarClass 0x00633C40 tail-jumps to it)
 };
 
 class RulesClass {
@@ -222,7 +222,8 @@ public:
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
     char unknown_1414[0x1429 - 0x1414];
     bool               unknown_1429;   // +0x1429 (UnitClass 0x006FD3A0)
-    char unknown_142a[0x142C - 0x142A];
+    char unknown_142a;
+    bool               unknown_142b;   // +0x142B (DisplayClass 0x0049E110/0x0049E000: allied buildings too)
     bool               unknown_142c;   // +0x142C BuildingType slots 33/43: no harvester discount
     bool               unknown_142d;   // +0x142D (TechnoClass slot 208: any weapon may target kind 36)
     char unknown_142e;

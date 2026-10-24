@@ -175,7 +175,7 @@ public:
     // Reveals the map around coord for house (0x0054A110; hypothesis:
     // Westwood's Sight_From; the meaning of the last five arguments is
     // unknown).
-    void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, int arg5, int arg6, bool arg7, int arg8);
+    void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, bool arg5, int arg6, bool arg7, int arg8);
     void Unknown_00549C50(CoordStruct const &coord, int sight, HouseClass *house, int arg4, bool arg5, bool arg6, bool arg7, bool arg8);   // 0x00549C50 (reveals around coord; TechnoClass slot 70)
     void Unknown_0054AB70(CellStruct const &cell, ObjectClass *object);   // 0x0054AB70 (FootClass slot 71, cases 1 and 3; hypothesis: occupation)
     void Unknown_0054AF70(CellStruct const &cell, ObjectClass *object);   // 0x0054AF70 (FootClass slot 71, case 0)

@@ -416,7 +416,7 @@ public:
     virtual void unknown_slot65(int arg1, int arg2);            // slot 65 0x006C3B30
     virtual void unknown_slot66(int arg1, int arg2);            // slot 66 0x006C2C40
     virtual void unknown_slot69();                              // slot 69 0x006C2520
-    virtual void unknown_slot70(bool arg1, int arg2);            // slot 70 0x006D5AA0
+    virtual void unknown_slot70(bool arg1, bool arg2);            // slot 70 0x006D5AA0
     virtual bool unknown_slot71(int arg1);                      // slot 71 0x006C2550
     virtual void unknown_slot79(int arg1);                      // slot 79 0x006C7440
     virtual bool unknown_slot80();                              // slot 80 0x006C91C0
