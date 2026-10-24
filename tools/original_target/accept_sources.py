@@ -36,6 +36,7 @@ import diff_candidate as diff
 from inventory import INVENTORY, PASSES, Inventory
 from promote_sweep import CONFIGS, gap_padding, references as seed_references
 from regenerate_seeds import sync_headers
+import catalog_io
 
 SYMBOLS = REPOSITORY / 'manifests/symbols.json'
 
@@ -299,8 +300,8 @@ def main():
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     catalog_path = REPOSITORY / 'manifests/original_target.json'
-    catalog = json.loads(catalog_path.read_bytes())
-    sync_headers(catalog); catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+    catalog = catalog_io.loads(catalog_path.read_bytes())
+    sync_headers(catalog); catalog_io.dump(catalog, catalog_path)
     existing = {r['entry']: r for r in catalog['regions']}
     known = diff.known_references(catalog)
     output = (args.output or REPOSITORY / 'private/original-target-20261020' / ('accept-' + plan['name'])).resolve()
@@ -454,7 +455,7 @@ def main():
                 document['populations'][population_id] = dict(inventory=population['inventory'],
                                                                gaps=str(gaps_path.relative_to(REPOSITORY)))
                 path.write_text(json.dumps(document, indent=2) + '\n')
-    catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+    catalog_io.dump(catalog, catalog_path)
     (output / 'results.json').write_text(json.dumps(results, indent=1))
     print(json.dumps(results, indent=1))
 

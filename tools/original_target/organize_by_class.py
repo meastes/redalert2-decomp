@@ -18,6 +18,7 @@ import sys
 REPOSITORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from class_owners import ClassOwners
+import catalog_io
 
 
 def directory_name(class_name):
@@ -32,7 +33,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     catalog_path = REPOSITORY / 'manifests/original_target.json'
-    catalog = json.loads(catalog_path.read_bytes())
+    catalog = catalog_io.loads(catalog_path.read_bytes())
     owners = ClassOwners(); moved = 0
     for region in catalog['regions']:
         source = Path(region['source'])
@@ -63,7 +64,7 @@ def main():
                 (REPOSITORY / source).rename(REPOSITORY / destination)   # newly promoted, not yet committed
             region['source'] = destination.as_posix()
     if not args.dry_run:
-        catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+        catalog_io.dump(catalog, catalog_path)
     print(json.dumps(dict(moved=moved, dry_run=args.dry_run)))
 
 

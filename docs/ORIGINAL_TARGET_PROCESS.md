@@ -91,6 +91,10 @@ plans; the owner accepts, builds and commits.
 - **Reports.** One consolidated report per round: plans with item counts and
   bytes, header changes, best-score misses, and decisions needed. Append notes
   to your folder's `NOTES` file so a successor can resume.
+- **Shell.** On the owner's Mac `cp`, `mv` and `rm` are interactive aliases
+  that hang background commands at a prompt; use `/bin/cp -f`, `/bin/mv -f`,
+  `/bin/rm -f`. On Windows, `check_plans.py` needs `RA2_CHECK_ROOT` set to a
+  short folder (paths stay under 260 characters).
 - **Keep running.** Send round reports as messages and continue straight into
   the next round; a final hand-back ends the run. End it only when you are
   blocked on an owner decision with nothing else to do, or out of work.

@@ -27,6 +27,7 @@ from coff import Coff
 from inventory import Inventory
 from seed_candidate import MARKER, accepted_sources, seed
 import diff_candidate as diff
+import catalog_io
 
 NAMES = re.compile(r'\b(_?PTR_(?:\w+?_)?[0-9a-f]{8}|_?DAT_[0-9a-f]{8}|LAB_[0-9a-f]{8}|FUN_[0-9a-f]{8}|'
                    r'[su]_\w*_[0-9a-f]{8})\b')
@@ -87,7 +88,7 @@ def main():
     config = json.loads(args.config.read_bytes())
     audit = Audit(REPOSITORY, config['executable'])
     catalog_path = REPOSITORY / 'manifests/original_target.json'
-    catalog = json.loads(catalog_path.read_bytes())
+    catalog = catalog_io.loads(catalog_path.read_bytes())
     accepted = accepted_sources(catalog)
     inventory = Inventory()
     output = args.output.resolve()
@@ -243,7 +244,7 @@ def main():
                                            accepted=len(accepted_doc['accepted']),
                                            body_bytes=accepted_doc['body_bytes'],
                                            padding_bytes=accepted_doc['frozen_padding_bytes']))
-    catalog_path.write_text(json.dumps(catalog, indent=2) + '\n')
+    catalog_io.dump(catalog, catalog_path)
     (output / 'promotion.json').write_text(json.dumps(summary, indent=1))
     print(json.dumps({k: (v if k != 'skipped' else len(v)) for k, v in summary.items()}, indent=1))
 
