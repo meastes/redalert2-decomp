@@ -6,8 +6,8 @@
 
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
-| (discovery: address-named) | 1845 | 54,974 | 0 | 0x004010A0–0x00797198 |
-| [unowned](../src/recovered/unowned/) | 573 | 47,885 | 573 | 0x004011C0–0x0077CB70 |
+| (discovery: address-named) | 1844 | 54,935 | 0 | 0x004010A0–0x00797198 |
+| [unowned](../src/recovered/unowned/) | 571 | 47,865 | 571 | 0x004011C0–0x0077CB70 |
 | [classes/FootClass](../src/recovered/classes/FootClass/) | 99 | 21,723 | 95 | 0x0041B470–0x004CDE10 |
 | [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 124 | 12,956 | 121 | 0x0041B410–0x006D9750 |
 | [classes/CCINIClass](../src/recovered/classes/CCINIClass/) | 80 | 12,184 | 80 | 0x004696B0–0x0046CA80 |
@@ -39,12 +39,12 @@
 | [classes/IPXManagerClass](../src/recovered/classes/IPXManagerClass/) | 54 | 4,305 | 54 | 0x00525030–0x00527850 |
 | [classes/CDControlClass](../src/recovered/classes/CDControlClass/) | 24 | 4,213 | 24 | 0x0046EA40–0x0046FC80 |
 | [classes/AnimTypeClass](../src/recovered/classes/AnimTypeClass/) | 24 | 3,667 | 24 | 0x00424E30–0x004D3DD0 |
+| [classes/TerrainClass](../src/recovered/classes/TerrainClass/) | 23 | 3,628 | 23 | 0x004D3310–0x006E4B50 |
 | [classes/ListClass](../src/recovered/classes/ListClass/) | 29 | 3,612 | 28 | 0x00539BF0–0x0053AA20 |
 | [classes/VoxelAnimTypeClass](../src/recovered/classes/VoxelAnimTypeClass/) | 18 | 3,560 | 18 | 0x004D3F10–0x0070EF40 |
 | [classes/TextPrint](../src/recovered/classes/TextPrint/) | 13 | 3,549 | 13 | 0x00497360–0x00498160 |
 | [classes/MSEngine](../src/recovered/classes/MSEngine/) | 40 | 3,527 | 39 | 0x0058FD90–0x005B3ED0 |
 | [classes/BulletTypeClass](../src/recovered/classes/BulletTypeClass/) | 21 | 3,455 | 21 | 0x004644E0–0x004D3ED0 |
-| [classes/TerrainClass](../src/recovered/classes/TerrainClass/) | 22 | 3,411 | 22 | 0x004D3310–0x006E4B50 |
 | [classes/WorldDominationTour__Voices](../src/recovered/classes/WorldDominationTour__Voices/) | 15 | 3,369 | 15 | 0x007317A0–0x00732A40 |
 | [classes/PKey](../src/recovered/classes/PKey/) | 18 | 3,281 | 18 | 0x0060ED40–0x0060FA20 |
 | [classes/BulletClass](../src/recovered/classes/BulletClass/) | 32 | 3,180 | 32 | 0x0045F310–0x004D3150 |
@@ -81,6 +81,7 @@
 | [word_storage](../src/recovered/word_storage/) | 15 | 1,739 | 15 | 0x0046CE20–0x006C03E0 |
 | [classes/BuildingLightClass](../src/recovered/classes/BuildingLightClass/) | 17 | 1,689 | 17 | 0x00434090–0x004D2F50 |
 | [classes/CDFileClass](../src/recovered/classes/CDFileClass/) | 15 | 1,669 | 13 | 0x00401950–0x0051AD10 |
+| [classes/AnimFile](../src/recovered/classes/AnimFile/) | 16 | 1,636 | 16 | 0x00423F90–0x00424BC0 |
 | [classes/MultiplayerGameMode](../src/recovered/classes/MultiplayerGameMode/) | 45 | 1,604 | 34 | 0x005A2380–0x005B8D40 |
 | [classes/WalkLocomotionClass](../src/recovered/classes/WalkLocomotionClass/) | 30 | 1,602 | 30 | 0x0071DE00–0x0071FEE0 |
 | [classes/WeaponTypeClass](../src/recovered/classes/WeaponTypeClass/) | 16 | 1,590 | 16 | 0x0040F8F0–0x00733FF0 |
@@ -945,7 +946,6 @@
 | [classes/WorldDominationTour__MapSizeGameOption](../src/recovered/classes/WorldDominationTour__MapSizeGameOption/) | 1 | 36 | 0 | 0x00728C30–0x00728C30 |
 | [classes/rc_ptr_WorldDominationTour__Campaign](../src/recovered/classes/rc_ptr_WorldDominationTour__Campaign/) | 1 | 36 | 1 | 0x00728FA0–0x00728FA0 |
 | [classes/MPCooperative](../src/recovered/classes/MPCooperative/) | 2 | 33 | 0 | 0x005A6280–0x005A62B0 |
-| [classes/Animate](../src/recovered/classes/Animate/) | 1 | 32 | 0 | 0x00424B90–0x00424B90 |
 | [classes/ConnManClass](../src/recovered/classes/ConnManClass/) | 1 | 32 | 1 | 0x00527870–0x00527870 |
 | [classes/Mouse](../src/recovered/classes/Mouse/) | 1 | 32 | 1 | 0x00773670–0x00773670 |
 | [classes/RLEBlitTransXlat_unsigned_short](../src/recovered/classes/RLEBlitTransXlat_unsigned_short/) | 1 | 32 | 0 | 0x0048D250–0x0048D250 |
@@ -978,7 +978,6 @@
 | [classes/VectorClass_rc_ptr_WDTTerritory](../src/recovered/classes/VectorClass_rc_ptr_WDTTerritory/) | 1 | 27 | 1 | 0x0072CD60–0x0072CD60 |
 | [classes/VectorClass_rc_ptr_WorldDominationTour__Territory](../src/recovered/classes/VectorClass_rc_ptr_WorldDominationTour__Territory/) | 1 | 27 | 1 | 0x0072B2F0–0x0072B2F0 |
 | [classes/PlayerProfile](../src/recovered/classes/PlayerProfile/) | 1 | 26 | 0 | 0x007395B0–0x007395B0 |
-| [classes/AnimFile](../src/recovered/classes/AnimFile/) | 2 | 25 | 0 | 0x00424370–0x00424BB0 |
 | [classes/bad_typeid](../src/recovered/classes/bad_typeid/) | 1 | 24 | 0 | 0x00783BCC–0x00783BCC |
 | [classes/non_rtti_object](../src/recovered/classes/non_rtti_object/) | 1 | 24 | 0 | 0x00783BB4–0x00783BB4 |
 | [classes/HeaderStatics](../src/recovered/classes/HeaderStatics/) | 1 | 23 | 1 | 0x004800A0–0x004800A0 |
@@ -1012,7 +1011,7 @@
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 | [classes/Vector3](../src/recovered/classes/Vector3/) | 1 | 3 | 1 | 0x00717CD0–0x00717CD0 |
 
-1005 directories, 12242 regions. Generated by `tools/original_target/source_index.py`.
+1004 directories, 12253 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 
