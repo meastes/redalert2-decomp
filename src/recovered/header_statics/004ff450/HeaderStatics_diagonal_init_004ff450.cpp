@@ -32,3 +32,7 @@
 // @ref _unknown_geometry_l=00a410f8
 // @ref _unknown_geometry_sixty=007a33e0
 // @ref _unknown_static_rect=00a410c8
+
+// The recovered COM instance belongs to Infantry.cpp, before Foot instantiates it.
+#include "shared/building.hpp"
+#include "shared/infantry_locomotion_ptr.hpp"

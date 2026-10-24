@@ -6,20 +6,35 @@
 #define _WCHAR_T_DEFINED
 typedef unsigned short wchar_t;
 #endif
-// Observed record size 0x44. The original owning class is unresolved.
+// Cooperative campaign record, 0x44 bytes. The original class name is unresolved.
 struct UnknownDescriptionRecord_00490E00 {
- int unknown_00;
+ int Index;
  wchar_t *Name; // +04
- int unknown_08;
- char *unknown_0c;
- DynamicVectorClass<char *> unknown_10;
- DynamicVectorClass<char *> unknown_28;
- char *unknown_40;
+ signed char MapCount;
+ char unknown_09[3];
+ char *Maps; // MapCount records of 0x30C bytes, each three 260-byte strings.
+ DynamicVectorClass<char *> Players;
+ DynamicVectorClass<char *> Enemies;
+ char *AIName;
 };
 class UnknownDescriptionList_00490E00 {
 public:
+ UnknownDescriptionList_00490E00();
  ~UnknownDescriptionList_00490E00();
+#ifdef DESCRIPTION_LIST_INLINE_GET_RECORD
+ // The actual recovered00490C50 operation, shared by the campaign sender.
+ bool Get_Record_00490C50(int index, UnknownDescriptionRecord_00490E00 **record)
+ {
+     if(index>=0 && index<Count) {
+         *record=&Entries[index];
+         return true;
+     }
+     *record=0;
+     return false;
+ }
+#else
  bool Get_Record_00490C50(int index, UnknownDescriptionRecord_00490E00 **record);
+#endif
  bool Get_Count_00490C90(int *count) const;
  bool Copy_Names(DynamicVectorClass<wchar_t *> &names);
  CCINIClass Ini; // +0, composition hypothesis: canonical sizeof(CCINIClass)==0x50

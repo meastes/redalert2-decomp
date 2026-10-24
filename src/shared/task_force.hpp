@@ -41,6 +41,8 @@ struct TaskForceEntryStruct {
                                                 // infantry, unit and aircraft type lists)
     char const *Text() const;                   // 0x004B4900 ("%d,%s" into a static buffer)
 
+    void Compute_CRC_004B4930(WWCRCEngine &crc) const;
+
     int Amount;                 // +0x00
     TechnoTypeClass *Type;      // +0x04
 };

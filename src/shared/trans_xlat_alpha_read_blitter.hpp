@@ -1,3 +1,4 @@
+#include "shared/alpha_table_cache.hpp"
 // RTTI BlitTransXlatAlphaZRead<unsigned short>; observed palette and alpha-row pointers.
 #ifndef RA2_TRANS_XLAT_ALPHA_READ_BLITTER_HPP
 #define RA2_TRANS_XLAT_ALPHA_READ_BLITTER_HPP
@@ -5,6 +6,9 @@
 template <class T>
 class BlitTransXlatAlphaZRead : public Blitter {
 public:
+    BlitTransXlatAlphaZRead(T const * palette, int count) : Palette(palette), AlphaTable(0) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransXlatAlphaZRead() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -17,6 +21,9 @@ public:
 template <class T>
 class BlitTransLucent75AlphaZRead : public Blitter {
 public:
+    BlitTransLucent75AlphaZRead(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent75AlphaZRead() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -30,6 +37,9 @@ public:
 template <class T>
 class BlitTransLucent50AlphaZRead : public Blitter {
 public:
+    BlitTransLucent50AlphaZRead(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent50AlphaZRead() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -43,6 +53,9 @@ public:
 template <class T>
 class BlitTransLucent25AlphaZRead : public Blitter {
 public:
+    BlitTransLucent25AlphaZRead(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent25AlphaZRead() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -56,6 +69,9 @@ public:
 template <class T>
 class BlitTransZRemapXlatAlphaZRead : public Blitter {
 public:
+    BlitTransZRemapXlatAlphaZRead(unsigned char const *const * remap, T const * palette, int count) : Remap(remap), Palette(palette), AlphaTable(0) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransZRemapXlatAlphaZRead() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,

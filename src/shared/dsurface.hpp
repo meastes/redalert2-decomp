@@ -26,6 +26,7 @@ extern bool unknown_flag_7d6294;
 
 class DSurface : public XSurface {
 public:
+    static DSurface *__fastcall Create_Primary(DSurface **back_buffer); // 004AA660
     DSurface();                                                     // 0x004AA610
     DSurface(int width, int height, bool system_memory);            // 0x004AA4A0
     DSurface(IDirectDrawSurface *surface);                          // 0x004AAB60

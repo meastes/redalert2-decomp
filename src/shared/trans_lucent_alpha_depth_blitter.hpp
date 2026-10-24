@@ -1,3 +1,4 @@
+#include "shared/alpha_table_cache.hpp"
 // RTTI BlitTransXlatAlphaZReadWrite<unsigned short>; observed palette and alpha-row pointers.
 #ifndef RA2_TRANS_LUCENT_ALPHA_DEPTH_BLITTER_HPP
 #define RA2_TRANS_LUCENT_ALPHA_DEPTH_BLITTER_HPP
@@ -5,6 +6,9 @@
 template <class T>
 class BlitTransLucent75AlphaZReadWrite : public Blitter {
 public:
+    BlitTransLucent75AlphaZReadWrite(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent75AlphaZReadWrite() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -18,6 +22,9 @@ public:
 template <class T>
 class BlitTransLucent50AlphaZReadWrite : public Blitter {
 public:
+    BlitTransLucent50AlphaZReadWrite(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent50AlphaZReadWrite() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,
@@ -31,6 +38,9 @@ public:
 template <class T>
 class BlitTransLucent25AlphaZReadWrite : public Blitter {
 public:
+    BlitTransLucent25AlphaZReadWrite(T const * palette, int count, unsigned short mask) : Palette(palette), AlphaTable(0), ChannelMask(mask) { AlphaTable = AlphaTableCache_008315B8.Get(count); }
+    virtual ~BlitTransLucent25AlphaZReadWrite() { AlphaTableCache_008315B8.Release(AlphaTable); AlphaTable = 0; }
+
     virtual void BlitForward(void *target, void const *source, int length,
                              int depth, int depth_buffer, int buffer, int level, int) const;
     virtual void BlitBackward(void *target, void const *source, int length,

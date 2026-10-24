@@ -16,7 +16,7 @@ void FactoryClass::Set_Object_004B95E0(TechnoClass *object)
     Owner = object->House;
     UnspentCost = 0;
     Set_Rate(0);
-    Value = 54;
+    Stage = 54;
     unknown_59 = true;
     unknown_6c = true;
 }

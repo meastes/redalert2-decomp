@@ -7,8 +7,8 @@
 //   +0x000  ObjectClass (0x98)
 //   +0x098  ParticleTypeClass *Class (swizzled; Class_Of returns it)
 //   +0x09C  RGBClass Color (from the type's colour, or a random blend)
-//   +0x0A0  int unknown_a0, +0x0A4 int unknown_a4, +0x0A8 int unknown_a8
-//   +0x0AC..+0x0C0  int unknown_ac..unknown_c0 (0)
+//   +0x0A0  ParticleColorState (16 bytes: index, unknown word, double fraction)
+//   +0x0B0..+0x0C0  movement components
 //   +0x0C4  float unknown_c4 (-1)
 //   +0x0C8, +0x0CC, +0x0D0  int (0)
 //   +0x0D4  float Velocity (the type's +0x2CC; hypothesis)
@@ -48,7 +48,7 @@ class WarheadTypeClass;
 class ParticleTypeClass : public ObjectTypeClass {
 public:
     ParticleTypeClass(char const *ini_name);                            // 0x00621120
-    ParticleTypeClass(NoInitClass const &noinit) : ObjectTypeClass(noinit), StartColor1(noinit), StartColor2(noinit) {}
+    ParticleTypeClass(NoInitClass const &noinit);
     virtual ~ParticleTypeClass();                                       // slot 8 (0x00621E80 scalar deleting)
     virtual HRESULT __stdcall GetClassID(GUID *clsid);                  // 0x00621B50 slot 3
     virtual HRESULT __stdcall Load(IStream *stream);                    // 0x00621B90 slot 5
@@ -102,18 +102,15 @@ public:
 // The BehavesLike= names of particles (0x007EC1B4: five entries).
 extern char const *unknown_particle_behaviour_names_7ec1b4[5];
 
-// Three words at ParticleClass +0xA0; the constructors clear +0x08, then
-// +0x00 (+0x04 is left alone).
-struct UnknownParticleA0 {
-    UnknownParticleA0()
-    {
-        unknown_08 = 0;
-        unknown_00 = 0;
-    }
-    UnknownParticleA0(NoInitClass const &noinit) {}
-    int unknown_00;
+// Particle colour state at +0xA0. Purpose-name hypothesis; original type name
+// is unknown. +0x00 indexes ColorList; +0x08 is a double interpolation fraction
+// (original fld/fadd/fst qword accesses at60932c/609332). +0x04 is not initialized.
+struct ParticleColorState {
+    ParticleColorState() : ColorIndex(0), Fraction(0) {}
+    ParticleColorState(NoInitClass const &noinit) {}
+    int ColorIndex;
     int unknown_04;
-    int unknown_08;
+    double Fraction;                       // +0x08, original qword accesses60932c/609332
 };
 
 extern "C" GUID const CLSID_ParticleClass;    // 0x007A1C70
@@ -123,7 +120,7 @@ class ParticleClass : public ObjectClass {
 public:
     ParticleClass(ParticleTypeClass *type, CoordStruct const &coord, CoordStruct const &target, ParticleSystemClass *system);   // 0x00608440
     ParticleClass();                                                    // 0x00608980
-    ParticleClass(NoInitClass const &noinit) : ObjectClass(noinit), Color(noinit), unknown_a0(noinit) {}   // inline (Load)
+    ParticleClass(NoInitClass const &noinit) : ObjectClass(noinit), Color(noinit), ColorState(noinit) {}   // inline (Load)
     virtual ~ParticleClass();                                           // 0x00608B20
 
     virtual HRESULT __stdcall GetClassID(GUID *clsid)                   // 0x0060A770 slot 3 (inline)
@@ -158,8 +155,7 @@ public:
 
     ParticleTypeClass *Class;               // +0x098
     RGBClass Color;                         // +0x09C
-    UnknownParticleA0 unknown_a0;           // +0x0A0
-    int unknown_ac;                         // +0x0AC
+    ParticleColorState ColorState;           // +0x0A0
     CoordStruct unknown_b0;                 // +0x0B0 step per move (behaviours 0 and 1)
     float unknown_bc;                       // +0x0BC X drift (behaviour 0, every other frame)
     float unknown_c0;                       // +0x0C0 Y drift

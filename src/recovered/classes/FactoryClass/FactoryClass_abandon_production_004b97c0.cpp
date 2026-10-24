@@ -6,7 +6,7 @@ bool FactoryClass::Abandon_Production_004B97C0()
         UnspentCost = 0;
         if (unknown_64) unknown_64 = -1;
         Set_Rate(0);
-        Value = 0;
+        Stage = 0;
         unknown_6c = true;
         unknown_59 = true;
         if (!Owner->Unknown_004F52F0()) {

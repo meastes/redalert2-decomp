@@ -37,11 +37,16 @@ public:
 
 class ABuffer {
 public:
+    // Existing name retained as a hypothesis; this constructor binds instance 00839C6C.
+    ABuffer(Rect area); // original 00775B80, by-value screen rectangle
+    ~ABuffer(); // original 00775CF0
+    void Clear(unsigned short color); // original 00776160
+    void Clear_Region_007761C0(Rect area); // original 007761C0
     unsigned short *Wrap_Pointer(unsigned short *pointer) const {
         if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
         return pointer;
     }
-    unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00776340
+    unsigned short *Get_Buffer_Ptr(Point2D point);       // 0x00776340, by-value point hypothesis
     Rect Area;                  // +0x00
     int BufferOffset;           // +0x10
     BSurface *Surface;          // +0x14
@@ -50,6 +55,7 @@ public:
     int BufferSize;             // +0x20
     int MaxValue;               // +0x24
     int Width;                  // +0x28
+    int Height;                 // +0x2C; original allocation is 0x30 bytes
 };
 
 extern ZBuffer *ZBufferPtr;     // 0x008315B4 (null when no depth buffering)

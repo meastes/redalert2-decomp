@@ -1,14 +1,22 @@
 #ifndef RA2_FACTORY_CLASS_HPP
 #define RA2_FACTORY_CLASS_HPP
 #include "shared/abstract.hpp"
-#include "shared/stage.hpp"
+#include "shared/anim.hpp"
 #include "shared/techno.hpp"
 // FactoryClass: RTTI AbstractClass at +0 and StageClass at +0x24.
-// The existing shared UnknownStage represents that 0x18-byte StageClass.
+// Reuses the real StageClass and StageTimerClass from shared/anim.hpp.
 // Partial layout from the factory state methods 0x004B95E0-0x004B9EB0.
 // Flags and special-production state retain unknown names until evidenced.
-class FactoryClass : public AbstractClass, public UnknownStage {
+class FactoryClass : public AbstractClass, public StageClass {
 public:
+ FactoryClass();
+ FactoryClass(NoInitClass const &noinit) : AbstractClass(noinit),StageClass(noinit) {}
+ virtual ~FactoryClass();
+ virtual HRESULT __stdcall Load(IStream *stream);
+ virtual HRESULT __stdcall Save(IStream *stream,BOOL clear_dirty);
+ virtual int Kind_Of() const;
+ virtual int Size_Of() const;
+ virtual void AI();
  virtual void Compute_CRC(WWCRCEngine &crc) const;
  bool Start_Production_004B9670(bool suspend);
  int Production_Rate_004B9780() const;

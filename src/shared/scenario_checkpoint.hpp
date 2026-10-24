@@ -1,11 +1,14 @@
 #ifndef RA2_SCENARIO_CHECKPOINT_HPP
 #define RA2_SCENARIO_CHECKPOINT_HPP
+struct IStream;
 // Nonpolymorphic scenario-state checkpoint;original class name unresolved.
 class ScenarioCheckpoint_004B5A70 {
 public:
  ScenarioCheckpoint_004B5A70();
  ~ScenarioCheckpoint_004B5A70();
  void Capture_004B5AB0();
+ void Read_004B5C50(IStream *stream);
+ void Write_004B5C70(IStream *stream);
  bool Variables[50];
  int Credits; // +34
  int TimerRemaining; // +38

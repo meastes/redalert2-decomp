@@ -12,7 +12,12 @@ class NoInitClass;
 
 class RGBClass {
 public:
+#ifdef RGB_DECLARE_DEFAULT_CONSTRUCTOR
+    RGBClass();
+#else
     RGBClass() : Red(0), Green(0), Blue(0) {}
+#endif
+    RGBClass(RGBClass const &from, RGBClass const &to, float ratio); // 0x0063CC80, original constructor call at60894e
     RGBClass(NoInitClass const &noinit) {}      // load path (ParticleClass::Load)
     RGBClass(unsigned char red, unsigned char green, unsigned char blue) : Red(red), Green(green), Blue(blue) {}
 
@@ -28,6 +33,8 @@ public:
     // Moves this colour toward target by ratio/256 (0x0063CF20; Westwood's
     // RGBClass::Adjust; accepted as RgbTriplet::BlendRgbTowardTarget_0063cf20).
     void Adjust(int ratio, RGBClass const &target);
+
+    int Difference(RGBClass const &other) const; // 0x0063CFB0 weighted absolute difference
 
     unsigned char Red;      // +0x00
     unsigned char Green;    // +0x01

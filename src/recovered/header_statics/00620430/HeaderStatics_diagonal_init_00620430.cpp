@@ -1,3 +1,6 @@
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
+#define VECTOR_IMPLEMENT_DYNAMIC_ID_OBJECT
 // Header-static dynamic initializers of the unit at 0x00620430:  the
 // shared/unknown_geometry.hpp constants (0x00620430-0x006205F1); the other
 // drafts of this plan are emitted by these includes.
