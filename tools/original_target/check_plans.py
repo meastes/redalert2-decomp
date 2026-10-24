@@ -12,6 +12,8 @@ its own copies of private/original-target.*.json and its own inventory folder
 of private/ is linked. Results go to build/check/NAME/results.txt with each
 plan's JSON reports and compile logs; the worktree is removed afterwards.
 RA2_CONFIG selects the compiler config (default original-target.interactive.json).
+RA2_CHECK_ROOT, if set, holds the throwaway worktree instead (a short path such as
+C:\ra2\c keeps Windows paths under 260 characters).
 """
 import json
 import os
@@ -72,7 +74,7 @@ def main():
     name, headers, plans = sys.argv[1], Path(sys.argv[2]), sys.argv[3:]
     config = Path(os.environ.get('RA2_CONFIG', REPOSITORY / 'private/original-target.interactive.json'))
     base = REPOSITORY / 'build/check' / name
-    worktree = base / 'wt'
+    worktree = Path(os.environ['RA2_CHECK_ROOT']) / name if os.environ.get('RA2_CHECK_ROOT') else base / 'wt'
     os.chdir(REPOSITORY)
     record = REPOSITORY / 'build/check' / (name + '.links')
     RECORD[0] = record

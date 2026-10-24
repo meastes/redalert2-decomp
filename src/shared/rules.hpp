@@ -120,7 +120,9 @@ public:
     DynamicVectorClass<ObjectClass *> unknown_9ec;   // +0x9EC objects a VehicleThief may always take (InfantryClass slot 28; element type hypothesis)
     char unknown_a04[0xA0C - 0xA04];
     TechnoTypeClass ** unknown_a0c;   // +0xA0C a list's storage (harvester types; BuildingType)
-    char unknown_a10[0xA74 - 0xA10];
+    char unknown_a10[0xA44 - 0xA10];
+    AnimTypeClass **unknown_a44;   // +0xA44 animations (Terrain slot 88 picks one of the first two at random; hypothesis: a vector's storage)
+    char unknown_a48[0xA74 - 0xA48];
     AnimTypeClass *    unknown_a74;   // +0xA74 the move-flash animation type (FootClass slot 77; hypothesis)
     AnimTypeClass *    unknown_a78;   // +0xA78 an animation for kind 8 placed by ObjectClass slot 56
     AnimTypeClass *    unknown_a7c;   // +0xA7C an animation for the other kinds (ObjectClass slot 56, 0x4B above)

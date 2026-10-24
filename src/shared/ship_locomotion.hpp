@@ -36,8 +36,8 @@ public:
     virtual bool __stdcall Is_Moving();                                         // 0x00675C30
     virtual CoordStruct __stdcall Destination();                                // 0x00675D40
     virtual CoordStruct __stdcall Head_To_Coord();                              // 0x00675D70
-    virtual Matrix3D __stdcall Draw_Matrix(int *key);                           // 0x00676010
-    virtual Matrix3D __stdcall Shadow_Matrix(int *key);                         // 0x006764C0
+    virtual Matrix3D * __stdcall Draw_Matrix(Matrix3D *matrix, int *key);                           // 0x00676010
+    virtual Matrix3D * __stdcall Shadow_Matrix(Matrix3D *matrix, int *key);                         // 0x006764C0
     virtual int __stdcall Z_Adjust();                                           // 0x0067A780
     virtual int __stdcall Z_Gradient();                                         // 0x0067A790
     virtual bool __stdcall Process();                                           // 0x006765B0
