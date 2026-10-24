@@ -59,7 +59,7 @@ public:
         AbstractClass(noinit), unknown_58(noinit), unknown_64(noinit) {}
     virtual ~TeamClass();                                           // 0x006B7770 (scalar deleting 0x006BE740)
 
-    void Unknown_006B8FB0(FootClass *member, int arg2, int arg3);   // 0x006B8FB0 (removes a member; hypothesis)
+    bool Unknown_006B8FB0(FootClass *member, int arg2, int arg3);   // 0x006B8FB0 (removes a member; hypothesis)
     bool Unknown_006BA990();                                        // 0x006BA990
     int Unknown_006BE6A0();                                         // 0x006BE6A0 (how far a member may stray; FootClass 0x004C3000)
     void Unknown_006B9AA0(FootClass *member, int result, TechnoClass *source);   // 0x006B9AA0 (a member was damaged; hypothesis)

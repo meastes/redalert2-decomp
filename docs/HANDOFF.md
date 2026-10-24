@@ -55,47 +55,60 @@ Short-path1202 and qualified-`::Cell`1505 repairs are included; failed originals
 remain evidence. Details: `Owner/gr-land-6e61ae62/owner-metadata-review.json`,
 `OwnerGRRepair/VERIFIED.json` and `OwnerGRReview/`.
 
-Cell is committed and Windows-synced in `15fdd70c`; all four workers were
-directly notified. The separate reviewed binder/config repair is installed and
-validated in `OwnerToolsNext/15fdd70c-land/`: 111 tests without skips, 6,000 equal
-ordered-map comparisons, three current real maps and a fresh whole-file exact
-12,576-source build. The one-line test.command discovery correction also passes
-all 111 tests through the standard entrypoint. Source/catalog/config snapshots
-remained unchanged. Commit and sync this tooling checkpoint before queue4;
-Codex2 then supplies a bounded actual new-population `.win` config proof.
+Cell is committed and Windows-synced in `15fdd70c`; the separate reviewed
+binder/config repair is committed and synced in `1aa9a637`. All four workers
+were directly notified. Tooling validation: 111 tests without skips through the
+standard entrypoint, 6,000 equal ordered-map comparisons, three current real
+maps and a fresh exact 12,576-source build. Source/catalog snapshots were fixed.
 
-Next source work: regenerate Objs12 bool returns from the committed tooling
-HEAD, then all eight Techno additions, then latest held worker packets below.
-Keep acceptance serialized; old previews are not ready.
+Objs12 bool returns are landed: **33 whole-unit plans / 1,838 items**, every
+strict item accepted without misses, followed by a fresh exact **12,576-source**
+canonical build (250.38 seconds). Receipt:
+`OwnerBools/owner-runs/owner-bools-1aa9a637/landing/VERIFIED.json` under
+`build/class-work/`. TeamClass006B8FB0 and Techno slot 214 now return bool; the latter
+returns its existing bool call. Only two declarations, that return statement
+and seven reference annotations change. All existing paths, exact semantic-name
+presence/value, options and body/padding/full/switch extents are preserved.
+No new regions or matched-body credit. Commit and sync this isolated checkpoint
+before regenerating the eight Techno additions; acceptance stays serialized.
 
 **Prepared after the existing landing queue.** Private paths below are under
-`build/class-work/`. Latest immutable selection: `OwnerNext/frozen-6e61ae62-v7/`,
-**32 packets / 49 delivered plans, 252 proposed regions / 55,268 body bytes**
-against immutable6e61. All2,006 provenance copies rehash; no duplicates, overlaps,
-unknown bounds, omitted current units or accepted source/semantic drift. Older
-captures remain unchanged. These proposals earn no canonical recovery credit.
+`build/class-work/`. Latest immutable capture: `OwnerNext/frozen-1aa9a637-v8/`,
+**34 packets / 51 delivered plans, 263 proposed regions / 60,230 body bytes**.
+All 2,670 provenance copies rehash; no duplicate/overlap, omitted current-unit
+member or body-bound issue. R214 replaces old Conquer, R408 replaces old buffer,
+ParticleR72 replaces R61/R70, InfantryR382 replaces R300; R204 display helpers
+are additive. Old captures and strict/retained-object limits remain preserved
+in `V8Capture-v1/README.md`. These proposals earn no canonical recovery credit.
 
-V7 replaces only the selected predecessors: R192→R140 height, R185→R141/R183
-Conquer, R189→R108 launcher (retain redraw/expansion), R156→R70 callback once,
-R311→R259 RLE, R304→R268 DSurface, ParticleR61→R44/R26/R6, InfantryR300→R293/R187.
-R178/R180 and bufferR361 are additive; R363 replaces only the R311 header overlay,
-leaving R279/R311/Point plans unchanged. See `OwnerNext/V7Capture-v1/` and the
-capture's `CAPTURE_VERIFIED.json`. Read live status before later selection.
+The effective next landing **excludes only FoggedR210**: **33 packets / 50 raw
+plans, 261 proposed regions / 60,088 body bytes**. `FoggedUnitReview-v1/` proves
+the natural 21-member unit including preceding accepted initializer004BFF60. Its 21 selected
+entries and 24 real accepted copies match, but three additional emitted helpers
+still miss (Fetch4C20F0, VectorResize4C2180, DynamicResize4C2330). All 49 emitted functions are accounted for and frozen; no helper suppression or option/padding exception is
+approved. `FoggedOwnerReview-v1/` independently checks all 10 original CFGs,
+NOP padding and 15 contiguous CRT registrations. Keep current Fogged TREE;
+R210's 20-item delivery is held until genuine DrawRecord copy/assignment context
+is recovered. The raw V8 capture stays unchanged.
 
-`OwnerNext/V7Prep-v1/README.md`: guarded preview49 cumulative plans /736items,
-484 existing receipt expectations,859 reproducible proposed files,14 guarded
-resolutions,39 passing compiler-free tests, zero blockers and READY empty.
-Regenerate after the actual committed Cell/tool/bool/Techno8 prerequisites with
-explicit expected HEAD, new bool mangling map, fresh TREE/BASE/WORKER and companion
-pins, exact reviewed tools and current local/w3 population/inventory/gap configs.
-Preserve paths and exact semantic-name presence/value, including Factory/R115/
-Infantry drift. Include the full CURRENT Unit cohort for zero-credit232-byte
-AnimationStage compatibility. Factory bindings stay scoped to evidenced originals.
+`OwnerNext/V8Prep-v1/` is a compiler-free guarded derivative in progress; its
+immutable preview has zero merge/reference blockers and READY empty. Normal
+regeneration requires the actual committed Cell/tool/bool/Techno8 HEAD, current
+config/inventory/gap pins, runtime bool mangling map and fresh TREE/BASE/WORKER/
+companion resolution contexts. Old V7 preparation remains diagnostic evidence.
+Preserve paths and exact semantic-name presence/value: R382 adds fields to 80
+existing canonically absent rows; remove only those additions under fresh
+context guards. Keep new-region metadata and the 30 historical R43/R115
+normalizations distinct. Expand the full CURRENT Unit cohort for zero-credit
+232-byte AnimationStage compatibility; preserve bool slot 214 and Techno8.
+Factory bindings remain scoped to evidenced originals.
 
-Two new minimal merge decisions preserve RGB's TREE constructor guard/Difference
-while adding the interpolation declaration, and leave abstract.hpp exactly TREE
-while exposing only bool22FC in its extracted id_source.hpp owner. Root review:
-`OwnerNext/V7HeaderReview-v1/`. Old contexts never approve later header fields.
+Prior minimal merge decisions preserve RGB's TREE constructor guard/Difference
+while adding only interpolation, and leave abstract.hpp exactly TREE while
+exposing only bool22FC in its extracted id_source.hpp owner. Root evidence:
+`V7HeaderReview-v1/`, plus `V8WOLReview-v1/`, `V8VideoModeReview-v1/` and
+`V8BufferDeltaReview-v1/` for new minimal declarations. Fresh actual-HEAD stock
+strict checks and exact whole-file Mac builds remain mandatory.
 
 Original-unit decisions remain Ego8/Palette20, including accepted statics;
 `OwnerNext/Units8-20-v1/` has complete diagnostic exact output. Existing option
@@ -121,16 +134,21 @@ notes preserved, reservation released directly to C1. `EgoDrawOwnerReview-v1/`
 independently verifies828 CFG instructions/body2924 including80switch+1internalNOP,
 plus4 padding to independently referenced4330. Frozen Ego8 is unchanged.
 
-The binder optimization and narrow CONFIGS repair are now validated separately
-after the Cell commit; see the owner checkpoint above and `OwnerToolsNext/README.md`.
-The repair includes original-target.win.json. Actual new-population Windows
-proof is a post-sync follow-up; no assembler installation or full Windows build
-success is implied. The Mac continues to supply held packets' whole-file gate.
+Actual new-population Windows proof is complete in `OwnerWindowsProof-r416-v1/`:
+5/5 strict at `1aa9a637`, one new population1818 mapping, inventory/gap hashes verified and
+all old mappings/other JSON fields semantically preserved. The writer changes
+LF to CRLF and final-newline formatting; raw-byte identity is not claimed.
+R416 is tooling proof only, not a new selected delivery or recovery credit.
+The later Windows full check passed strict then failed for missing assembler;
+no installation/retry is authorized. The Mac supplies the whole-file gate.
 
 The user permits direct worker messaging; shared status/deliveries remain evidence.
 C1 may propose minimal WolLadderClient slot7 for481FB0 (slot6/unusedreturn unknown)
 and CellClass::unknown_475840(int,int) bool for4BBAA0 (AL/RET8,no const/name claim)
-in new private rounds, with owner merge/review/full gates. C2 owns483B00/GDI and
+in new private rounds, with owner merge/review/full gates. C1 may also propose
+only observed IDirectDraw EnumDisplayModes+20/GetCaps+2C and 316-byte caps fields
+for 495F60/495FC0/4962A0, preserving existing declarations and explicit unknown
+unused slots; compose with C2's Clipper proposal before owner gates. C2 owns483B00/GDI and
 775B80 plus evidenced same-instance buffer members; no broad ZBuffer/ABuffer rename.
 775980/4861C0/487080 remain unclassified without assembly proof. C4's narrow
 base-declaration/storage permission remains in its assignment; R300 carries only
@@ -203,14 +221,11 @@ background commands: use `/bin/cp -f` etc.
    fresh canonical whole-file build is exact. House Detach004E71E0 adds600 body
    bytes. Original class names and all existing metadata/extents are preserved;
    see the owner checkpoint above. Do not accept the GR1 plans again.
-4. *Objs12 bool returns.* TeamClass 0x6B8FB0 and TechnoClass slot 214 return
-   `bool`. Rerunnable preparation: `build/class-work/OwnerBools/README.md` and
-   `mk_bool_batch.py`. After the Cell and separate tooling commits, follow
-   `OwnerBools/OWNER_LANDING.md`: `owner_land.py --check` freezes all artifacts
-   before the stock full check; default verifies, `--land` performs acceptance
-   and the fresh build. Seven private gate tests pass; no compiler/acceptance
-   ran during preparation. The old preview is not checked/accepted. Preserve
-   current metadata and land as an isolated rename.
+4. *Objs12 bool returns (complete).* All 33 cumulative plans / 1,838 existing
+   items passed stock strict/full check and canonical acceptance. Fresh canonical
+   full build is exact at 12,576 sources; see the owner checkpoint above.
+   Commit/sync this isolated rename before queue 5. Do not reuse old previews
+   or reaccept the frozen bool plans.
 5. *TechnoType2 next round.* `build/class-work/TechnoType2/t1/d`: eight exact
    TechnoClass members for population-1414 (see its NOTES "Resume"), plus two
    evidenced signature changes for a later rename batch
@@ -318,6 +333,5 @@ address order with `accept_sources.py`, full build, commit. Record names in
 
 - Python with capstone/pefile: `private/matching-pilot/20261020T123117Z/env/bin/python`
   (set `RA2_PYTHON` for `build.command`/`test.command`).
-- Working copy: `~/Code/redalert2-native` on the internal SSD. The USB copy at
-  `/Volumes/Lesalia/Code/redalert2-native` is the pre-move original; delete it
-  only after confirming the SSD copy builds.
+- Canonical working copy: `/Users/user/Code/redalert2-native` on the
+  internal SSD. Current owner commands use that absolute path.

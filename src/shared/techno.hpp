@@ -526,7 +526,7 @@ public:
     virtual bool unknown_slot211(ObjectClass *target);              // slot 211 (+0x34C) 0x006C4F50
     virtual bool unknown_slot212(AbstractClass *target, int weapon);           // slot 212 (+0x350) 0x006C50A0
     virtual bool unknown_slot213(AbstractClass *target);                   // slot 213 (+0x354) 0x006C5070
-    virtual void unknown_slot214(CoordStruct const &coord);     // slot 214 (+0x358) 0x006C5200
+    virtual bool unknown_slot214(CoordStruct const &coord);     // slot 214 (+0x358) 0x006C5200
     virtual bool unknown_slot215(AbstractClass *target);                        // slot 215 (+0x35C) 0x006C51A0
     virtual void unknown_slot216(int arg1) = 0;                                  // slot 216 (+0x360) 0x004B8960
     virtual int unknown_slot217(AbstractClass *target, int weapon);                // slot 217 (+0x364) 0x006C9240
