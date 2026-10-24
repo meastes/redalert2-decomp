@@ -121,6 +121,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `ccf4843b` | 2026-10-23 23:07 -0500 | 12,324 | 801,628 | +2,865 | 9,063 |
 | `46c8cdb4` | 2026-10-24 02:13 -0500 | 12,421 | 814,363 | +12,735 | 4,112 |
 | `c1dd64d1` | 2026-10-24 06:41 -0500 | 12,427 | 816,336 | +1,973 | 442 |
+| `00a5f0be` | 2026-10-24 07:24 -0500 | 12,575 | 844,713 | +28,377 | 39,186 |
 
 <!-- /generated:status -->
 
@@ -128,7 +129,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/owner-landing1-fresh/`) compiles all 12,575
+  fresh complete build (`build/owner-gr-tooling-fresh/`) compiles all 12,575
   accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain

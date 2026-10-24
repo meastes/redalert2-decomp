@@ -169,7 +169,7 @@ def main():
             (directory / (name + '.cpp')).write_text(text)
             obj = directory / (name + '.obj')
             if obj.exists(): obj.unlink()
-            units.append(['"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + x + '"' for x in diff.BASE_ARGS + option + [
+            units.append(['"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + x + '"' for x in diff.compiler_args(option) + [
                 '/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj), win(directory / (name + '.cpp'))]),
                 win(directory / (name + '.log')))])
         wine_parallel(config, directory, units, 'permute', timeout=3600)

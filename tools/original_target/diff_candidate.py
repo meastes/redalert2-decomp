@@ -26,8 +26,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
            ['/O1', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
-           ['/O2', '/Ob1', '/G5', '/Gy']]
+           ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR']]
 BASE_ARGS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
+
+
+def compiler_args(options):
+    """BASE_ARGS plus an option set; /GR (RTTI) replaces the base /GR-."""
+    from canonical import compiler_arguments
+    return compiler_arguments(options)
 ADDRESS = re.compile(r'0x[0-9a-f]+')
 SOURCE_REF = re.compile(r'@ref\s+([^\s=]+)=(?:0x)?([0-9a-fA-F]+)')
 GHIDRA_NAME = re.compile(r'(?:FUN|DAT|PTR|SUB|LAB|thunk_FUN|switchD)_([0-9a-fA-F]{8})')
@@ -217,7 +223,7 @@ def compile_variants(config, source, output, variants, includes=()):
         directory = output / str(index); directory.mkdir(parents=True, exist_ok=True)
         obj = directory / 'candidate.obj'
         if obj.exists(): obj.unlink()
-        args = (BASE_ARGS + options + ['/I' + win(path) for path in includes] +
+        args = (compiler_args(options) + ['/I' + win(path) for path in includes] +
                 ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj), win(source)])
         commands.append('"' + win(Path(config['compiler_directory']) / 'CL.EXE') + '" ' +
                         ' '.join('"' + a + '"' for a in args) + ' >"' + win(directory / 'compiler.log') + '" 2>&1')
@@ -296,7 +302,7 @@ def main():
     parser.add_argument('--entry', required=True, help='original entry address (hex)')
     parser.add_argument('--length', type=int, help='original body bytes (default: --refs-json frozen bound, else inventory extent)')
     parser.add_argument('--symbol', help='function symbol prefix in the object (default: auto)')
-    parser.add_argument('--options', default='all', help="'all' or comma list of variant indexes 0-4 (3 = /Gr, 4 = /Ob1, only on request)")
+    parser.add_argument('--options', default='all', help="'all' or comma list of variant indexes 0-5 (3 = /Gr, 4 = /Ob1, 5 = /GR RTTI, only on request)")
     parser.add_argument('--ref', action='append', default=[], help='NAME=ADDRESS extra relocation binding')
     parser.add_argument('--include', type=Path, action='append', default=[],
                         help='extra include directory searched before root src/')
@@ -314,6 +320,10 @@ def main():
     audit = Audit(REPOSITORY, config['executable'])
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     references = known_references(json.loads((REPOSITORY / 'manifests/original_target.json').read_bytes()))
+    # RTTI type descriptors (??_R0) and the type_info vtable, read from the
+    # original's RTTI, for dynamic_cast/typeid under the /GR variant.
+    for name, value in audit.original_type_descriptors().items():
+        references.setdefault(name, value)
     args.frozen_lengths = {}
     for path in args.refs_json:
         document = json.loads(path.read_bytes())

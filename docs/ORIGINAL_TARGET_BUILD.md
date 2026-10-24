@@ -55,7 +55,12 @@ configure using a Python with the listed dependencies, then build target
 The accepted-only compiler groups preserve historical population, recorded options
 and relative source order: 39 groups for A10 and40 for A11, one recorded option per source.
 Base flags are `/nologo /c /TP /Zp4 /GX- /GR- /W3`; accepted options are in the
-catalog. No misses or four-option candidate searches run during reproduction.
+catalog. An explicitly recorded `/GR` replaces the base `/GR-`; default
+candidate trials keep RTTI disabled. With `/GR`, emitted RTTI structures bind
+only through the exact original RTTI graph and every resolved structure and
+vtable is byte-compared. Unreachable, conflicting or mismatching structures
+refuse acceptance. Use ordinary C++ casts rather than handwritten compiler
+helper calls. No misses or four-option candidate searches run during reproduction.
 All compile groups run in one Wine session (each group keeps its own source,
 object, `compile.log` and `returncode.txt`); session startup, about 5.5s, had
 dominated the former one-session-per-group build (310s → 45s on the SSD, with

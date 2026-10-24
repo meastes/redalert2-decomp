@@ -13,7 +13,7 @@ import time
 
 from build import check_toolchain, wine_command, win, write_json
 from verify_manifest import local_label_target, switch_data_start
-from canonical import sha, validate_headers, validate_includes
+from canonical import RECORDED_OPTIONS, compiler_arguments, sha, validate_headers, validate_includes
 from coff import Coff
 from verify_manifest import Audit, require, TARGET_SHA256
 import catalog_io
@@ -21,11 +21,14 @@ import catalog_io
 REPOSITORY = Path(__file__).resolve().parents[2]
 OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
            ['/O1', '/Ob2', '/G5', '/Gy']]
-# Option sets a plan may name explicitly but that are never tried by default:
-# /Gr makes __fastcall the default convention (the shell code around
-# 0x006F1A00 was compiled that way); /Ob1 expands only functions marked
-# inline (the audio event code around 0x00403EB0 was compiled that way).
-RECORDED_OPTIONS = OPTIONS + [['/O2', '/Ob2', '/G5', '/Gy', '/Gr'], ['/O2', '/Ob1', '/G5', '/Gy']]
+# Option sets a plan may name explicitly but that are never tried by default
+# (canonical.RECORDED_OPTIONS): /Gr makes __fastcall the default convention
+# (the shell code around 0x006F1A00 was compiled that way); /Ob1 expands only
+# functions marked inline (the audio event code around 0x00403EB0 was compiled
+# that way); /GR enables RTTI for units that use dynamic_cast or typeid (the
+# original was built with it; the audit binds every emitted RTTI structure to
+# its original copy).
+assert all(o in RECORDED_OPTIONS for o in OPTIONS)
 
 
 def trial_options(population):
@@ -180,8 +183,7 @@ def compile_population(manifest_path, output, config, replacing=()):
                  else [('candidates', source)])
         for name, unit in units:
             obj = directory/(name+'.obj'); objects.append((variant, options, name, obj))
-            args = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3', *options,
-                    '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(unit)]
+            args = [*compiler_arguments(options), '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(unit)]
             commands += [compiler + ' '.join('"'+x+'"' for x in args) +
                          ' >"'+win(directory/(name+'.log'))+'" 2>&1',
                          '>"'+win(directory/(name+'.returncode.txt'))+'" echo %errorlevel%']

@@ -263,6 +263,21 @@ def bind(text, known):
     return refs
 
 
+def rtti_references(text, descriptors):
+    """Under /GR: the type_info vtable and the type descriptor (??_R0) of
+    every plain class the source mentions, from the original's RTTI
+    (Audit.original_type_descriptors). A dynamic_cast or typeid relocates
+    them from code; every other RTTI structure the unit emits is bound by
+    the audit from the original's RTTI graph."""
+    words = set(re.findall(r'[A-Za-z_]\w*', text))
+    refs = {'??_7type_info@@6B@': descriptors['??_7type_info@@6B@']}
+    for name, address in descriptors.items():
+        simple = re.fullmatch(r'\?\?_R0\?A[UV](\w+)@@@8', name)
+        if simple and simple[1] in words:
+            refs[name] = address
+    return refs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('plan', type=Path)
@@ -386,10 +401,12 @@ def main():
             # A plan-stated bound may end in the switch tables the code indexes.
             code_size = switch_data_start(audit.decoder, body, entry) if item.get('body_bytes') else None
             switch = {'switch_data_bytes': len(body) - code_size} if code_size else {}
+            rtti = rtti_references(with_headers(text), audit.original_type_descriptors()) if \
+                any('/GR' in options for options in plan.get('options') or []) else {}
             candidates.append(dict(entry=entry, method='%08x' % entry, source=str(path), **switch,
                                    source_sha256=sha(path.read_bytes()), symbol_prefix=item['symbol_prefix'],
-                                   references=dict(bind(with_headers(text), known),
-                                                   **{k: int(v, 16) for k, v in plan.get('references', {}).items()}),
+                                   references={**bind(with_headers(text), known), **rtti,
+                                               **{k: int(v, 16) for k, v in plan.get('references', {}).items()}},
                                    body_bytes=len(body),
                                    body_sha256=sha(body), region_bytes=len(region), region_sha256=sha(region),
                                    padding_hex=pad_hex, padding_provenance=provenance,

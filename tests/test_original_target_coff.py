@@ -84,11 +84,18 @@ class CoffRejections(unittest.TestCase):
             with self.subTest(prefix=prefix):
                 self.assertEqual(coff.function(prefix)[2:], extent)
 
-    def test_prefix_collision_and_duplicate_names_refuse(self):
-        for names in [(b'_foo', b'_foobar'), (b'_foo', b'_foo')]:
+    def test_unique_exact_name_wins_over_longer_prefix_matches(self):
+        coff = Coff(symbols_fixture([
+            (b'_foo', 0, 1, 0x20, 0), (b'_foobar', 4, 1, 0x20, 0)]))
+        symbol, _, start, end = coff.function('_foo')
+        self.assertEqual((symbol['name'], start, end), ('_foo', 0, 4))
+
+    def test_ambiguous_prefix_and_duplicate_names_refuse(self):
+        for prefix, names in [('_fo', (b'_foo', b'_foobar')),
+                              ('_foo', (b'_foo', b'_foo'))]:
             coff = Coff(symbols_fixture([(name, 0, 1, 0x20, 0) for name in names]))
-            with self.subTest(names=names), self.assertRaisesRegex(ValueError, 'ambiguous/missing'):
-                coff.function('_foo')
+            with self.subTest(prefix=prefix, names=names), self.assertRaisesRegex(ValueError, 'ambiguous/missing'):
+                coff.function(prefix)
             with self.assertRaisesRegex(ValueError, 'ambiguous/missing'):
                 coff.function('_absent')
 
