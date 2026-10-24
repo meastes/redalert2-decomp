@@ -15,7 +15,7 @@ import sys
 import time
 
 import pefile
-from canonical import CanonicalAudit, sha, source_path
+from canonical import CanonicalAudit, compiler_arguments, sha, source_path
 from coff import Coff
 from verify_manifest import require
 import catalog_io
@@ -208,7 +208,7 @@ def compile_sources(config, catalog, destination):
         source = directory/'accepted.cpp'
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
         obj = directory/'accepted.obj'
-        args = ['/nologo','/c','/TP','/Zp4','/GX-','/GR-','/W3',*options,'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
+        args = [*compiler_arguments(options),'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
         units.append(['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
                       '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%'])
         planned.append((population, options, rows, directory, source, obj))

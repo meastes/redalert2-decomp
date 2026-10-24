@@ -14,6 +14,25 @@ from source_paths import source_path
 from verify_manifest import Audit, require, TARGET_BYTES, TARGET_SHA256
 
 
+# Compiler option sets a canonical region may be accepted under. /Gr, /Ob1 and
+# /GR are explicit-only (a plan names them; compile_candidates never tries
+# them by default). /GR enables RTTI (the original was built with it); every
+# RTTI structure it emits is bound to the original's copy by the strict audit.
+RECORDED_OPTIONS = [['/O2', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G6', '/Gy'],
+                    ['/O1', '/Ob2', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
+                    ['/O2', '/Ob1', '/G5', '/Gy'], ['/O2', '/Ob2', '/G5', '/Gy', '/GR']]
+BASE_COMPILER_ARGUMENTS = ['/nologo', '/c', '/TP', '/Zp4', '/GX-', '/GR-', '/W3']
+
+
+def compiler_arguments(options):
+    """Base compiler arguments followed by an option set. An option set
+    naming /GR replaces the base /GR- in place (never both on one line)."""
+    options = list(options)
+    if '/GR' in options:
+        return ['/GR' if a == '/GR-' else a for a in BASE_COMPILER_ARGUMENTS] + [o for o in options if o != '/GR']
+    return BASE_COMPILER_ARGUMENTS + options
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -119,11 +138,7 @@ def validate_catalog(repository, catalog):
                     row['semantic_name'].endswith('_%08x' % va),
                     'Understood operation requires descriptive filename and purpose directory')
         require(row['population'] in ids, 'Missing bound population')
-        require(row['options'] in [['/O2', '/Ob2', '/G5', '/Gy'],
-                                  ['/O1', '/Ob2', '/G5', '/Gy'],
-                                  ['/O2', '/Ob2', '/G6', '/Gy'],
-                                  ['/O2', '/Ob2', '/G5', '/Gy', '/Gr'],
-                                  ['/O2', '/Ob1', '/G5', '/Gy']], 'Unsupported accepted options')
+        require(row['options'] in RECORDED_OPTIONS, 'Unsupported accepted options')
         data = source_path(repository, row['source']).read_bytes()
         require(sha(data) == row['source_sha256'], 'Source hash drift')
         validate_includes(data, headers)

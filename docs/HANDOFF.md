@@ -37,12 +37,13 @@ slot-70 rename batch (see the newest commit). A Codex session takes over as
 owner/integrator; the prompt is in "Codex owner prompt" below. Numbers:
 [STATUS.md](STATUS.md).
 
-**Active owner (Codex).** The 37-plan backlog is accepted: 148 new regions,
+**Active owner (Codex).** The 37-plan backlog is committed in `00a5f0be`: 148 new regions,
 28,377 C/C++ body bytes. Existing source paths and semantic names were
 preserved. `build/check/owner-landing1/results.txt`: 357/357, no misses,
 full build exact. Canonical `build/owner-landing1-fresh/build-receipt.json`:
-12,575 sources, whole-file exact SHA256. Next: `/GR` tooling, then the
-isolated Cell/BaseNodeClass rename batch; acceptance stays frozen during
+12,575 sources, whole-file exact SHA256. `/GR` tooling also passed the fresh
+`build/owner-gr-tooling-fresh/` exact build and all 101 synthetic tests. Next:
+the isolated Cell/BaseNodeClass rename batch; acceptance stays frozen during
 signature batches.
 The user authorized direct Codex worker messaging; shared status/delivery
 files remain the evidence record. Missing Windows frozen inventory/gap inputs
@@ -106,11 +107,9 @@ background commands: use `/bin/cp -f` etc.
    passed strict acceptance and the fresh canonical build. Do not accept the
    old Integ set again. UnknownTimed uses `UnknownDurationTimer423F60` deriving
    from the 12-byte `UnknownTimer423F60`; Infantry padding-view debt remains.
-2. *`/GR` tooling (ready).* `build/class-work/GR1/gr.patch` (tools only,
-   reviewed and approved; README in `build/class-work/GR1/`). Apply with
-   `git apply`, full build, commit. It adds the explicit option set
-   `["/O2","/Ob2","/G5","/Gy","/GR"]` and binds the RTTI structures only
-   through the original's RTTI graph with byte comparison.
+2. *`/GR` tooling (complete).* The approved patch is applied with synthetic
+   RTTI graph/flag regression coverage. All 101 tests and the fresh canonical
+   whole-file build pass. `/GR` is explicit-only and RTTI graph bytes stay exact.
 3. *Cell/BaseNodeClass rename + HouseClass under /GR.* RTTI shows the original
    names `class BaseNodeClass` and `class Cell` (our `CellStruct`; `CellClass`
    is a different class and stays). GR1's generator
@@ -119,12 +118,16 @@ background commands: use `/bin/cp -f` etc.
    accept the HouseClass population with Detach 0x4E71E0 under `/GR`
    (plan in `build/class-work/GR1/plans/`).
 4. *Objs12 bool returns.* TeamClass 0x6B8FB0 and TechnoClass slot 214 return
-   `bool` (evidence in `build/class-work/Objs12/NOTES.md`); build as a rename
-   batch (renames.json, header copies, regenerated plans, manifest rewrite).
+   `bool`. Rerunnable preparation: `build/class-work/OwnerBools/README.md` and
+   `mk_bool_batch.py`. Regenerate after the Cell rename; the preview is not
+   checked/accepted. Preserve current metadata and land as an isolated rename.
 5. *TechnoType2 next round.* `build/class-work/TechnoType2/t1/d`: eight exact
    TechnoClass members for population-1414 (see its NOTES "Resume"), plus two
    evidenced signature changes for a later rename batch
    (`Unknown_00549C50` arg 4 bool; slot 263 `(bool, bool, bool, HouseClass *)`).
+   The old `t1x-1414.json` contains only seven additions. Build a fresh current
+   cumulative plan for all eight; fixed bounds and dependencies are recorded
+   in `OwnerBools/README.md` (974 body bytes, no batch accepted yet).
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),

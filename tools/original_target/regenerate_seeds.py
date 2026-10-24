@@ -44,7 +44,7 @@ def verify(pending):
         source = work / ('%08x.cpp' % region['entry']); source.write_text(text)
         obj = source.with_suffix('.obj')
         if obj.exists(): obj.unlink()
-        lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in diff.BASE_ARGS + region['options'] + [
+        lines.append('"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in diff.compiler_args(region['options']) + [
             '/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj), win(source)]), win(source.with_suffix('.log'))))
     wine_command(config, work, lines + ['exit /b 0'], 'regenerate-check', timeout=1800)
     exact = set()

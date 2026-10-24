@@ -16,6 +16,9 @@ from compiler_output import classify
 
 TARGET_SHA256 = 'e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f'
 TARGET_BYTES = 4485392
+# MSVC RTTI structures (/GR): type descriptor, base class descriptor, base
+# class array, class hierarchy descriptor, complete object locator.
+RTTI_STRUCTURES = ('??_R0', '??_R1', '??_R2', '??_R3', '??_R4')
 
 
 def require(condition, reason):
@@ -157,6 +160,161 @@ class Audit:
                         population['inventory_sha256'], population['gap_inventory_sha256'],
                         dependency_headers(self, list(candidates.values())), (inventory, gaps))
 
+    def original_type_descriptors(self):
+        """RTTI type descriptors of the original image: ??_R0 name -> address.
+
+        Every vtable recorded from the original's RTTI
+        (manifests/rtti_classes.json) is preceded by its complete object
+        locator, whose type descriptor starts with the type_info vtable; all
+        of them must agree on it (it is returned as ??_7type_info@@6B@). A
+        type descriptor is then a 4-aligned {that vtable, 0, ".?A...@@"} in
+        initialized data; its symbol is ??_R0 plus the decorated name after
+        the dot plus @8. A name found twice binds nothing. These are only
+        name bindings: the audit still compares every emitted descriptor with
+        the original bytes at its bound address.
+        """
+        if hasattr(self, '_type_descriptors'):
+            return self._type_descriptors
+        word = lambda va: struct.unpack('<I', self.original(va, 4))[0]
+        tables = self.document('manifests/rtti_classes.json')['vtables']
+        shared = {word(word(word(int(t['vtable'], 16) - 4) + 12)) for t in tables}
+        require(len(shared) == 1, 'Original RTTI type descriptors disagree on the type_info vtable')
+        type_info = shared.pop()
+        needle = struct.pack('<II', type_info, 0)
+        found, repeated = {}, set()
+        for section in self.pe.sections:
+            if section.Characteristics & 0x20 or not section.Characteristics & 0x40:
+                continue
+            data = section.get_data()[:min(section.SizeOfRawData, section.Misc_VirtualSize)]
+            position = data.find(needle)
+            while position >= 0:
+                end = data.find(b'\0', position + 8)
+                name = data[position + 8:end]
+                if not position % 4 and end > 0 and name.startswith(b'.?A') and name.endswith(b'@@') and \
+                        all(0x20 < c < 0x7f for c in name):
+                    symbol = '??_R0' + name[1:].decode() + '@8'
+                    if symbol in found:
+                        repeated.add(symbol)
+                    found[symbol] = self.base + section.VirtualAddress + position
+                position = data.find(needle, position + 1)
+        for symbol in repeated:
+            del found[symbol]
+        found['??_7type_info@@6B@'] = type_info
+        self._type_descriptors = found
+        return found
+
+    def merged_references(self, candidates):
+        """All reference bindings of a population (one dict per population)."""
+        cache = self.__dict__.setdefault('_merged_references', {})
+        if id(candidates) not in cache:
+            references = {}
+            for candidate in candidates.values():
+                references.update(candidate.get('references', {}))
+            cache[id(candidates)] = (candidates, references)
+        return cache[id(candidates)][1]
+
+    def rtti_layout(self, coff, candidates):
+        """Original address of every RTTI structure (??_R0-??_R4) the object defines.
+
+        /GR makes VC6 emit, as one COMDAT per structure, the type descriptors,
+        base class descriptors and arrays, hierarchy descriptors and complete
+        object locators of every class it emits a vtable or a dynamic_cast or
+        typeid for, and puts a pointer to the locator in front of each vtable.
+        The original linker kept one copy of each. Addresses come only from
+        the original: a structure named in the population's references (a
+        type descriptor a function's code uses) is bound there; the locator of
+        an emitted vtable bound to its original address V is the word the
+        original holds at V-4; and every structure another bound structure
+        points to is the word the original holds at that pointer's place.
+        A structure bound twice to different addresses, or outside the
+        original's initialized data, binds nothing. The bound addresses are
+        candidates only: original_duplicate still requires every structure's
+        relocated bytes to equal the original bytes there, so the complete
+        emitted RTTI graph must be isomorphic to the original's.
+        """
+        cache = self.__dict__.setdefault('_rtti_layouts', {})
+        key = (id(coff), id(candidates))
+        if key in cache:
+            return cache[key][2]
+        references = self.merged_references(candidates)
+        defined = {s['name']: s for s in coff.symbols.values()
+                   if s['storage'] == 2 and s['section'] > 0 and s['name'] in self.rtti_names(coff)}
+        bound, conflicts, pending = {}, set(), []
+
+        def data_address(value):
+            section = self.pe.get_section_by_rva((value - self.base) & 0xffffffff)
+            return section is not None and not section.Characteristics & 0x20 and section.Characteristics & 0x40
+
+        def assign(name, value):
+            value &= 0xffffffff
+            if name in conflicts:
+                return
+            if not data_address(value) or bound.get(name, value) != value:
+                conflicts.add(name)
+                return
+            if name not in bound:
+                bound[name] = value
+                pending.append(name)
+
+        def word(va):
+            return struct.unpack('<I', self.original(va, 4))[0]
+
+        for name in defined:
+            if name in references:
+                assign(name, references[name])
+        for index, section in enumerate(coff.sections, 1):
+            vtable = self.vtable_with_locator(coff, index, section)
+            if vtable is None:
+                continue
+            address = references.get(vtable) or longest_prefix_binding(references, vtable)
+            locator = coff.symbols[next(t for o, t, k in section['relocs'] if o == 0)]['name']
+            if address and locator in defined:
+                try:
+                    assign(locator, word(address - 4) - struct.unpack_from('<I', section['data'], 0)[0])
+                except ValueError:
+                    conflicts.add(locator)
+        while pending:
+            name = pending.pop()
+            symbol = defined[name]
+            section = coff.sections[symbol['section'] - 1]
+            if name in conflicts or symbol['value'] or not section['flags'] & 0x1000:
+                continue
+            for offset, target, kind in section['relocs']:
+                target_name = coff.symbols[target]['name']
+                if target_name in defined and kind == 6 and offset + 4 <= len(section['data']):
+                    try:
+                        value = word(bound[name] + offset)
+                    except ValueError:
+                        conflicts.add(target_name)
+                        continue
+                    assign(target_name, value - struct.unpack_from('<I', section['data'], offset)[0])
+        layout = {name: value for name, value in bound.items() if name not in conflicts}
+        cache[key] = (coff, candidates, layout)
+        return layout
+
+    def rtti_names(self, coff):
+        """External RTTI structure symbols (??_R0-??_R4) the object defines."""
+        cache = self.__dict__.setdefault('_rtti_names', {})
+        if id(coff) not in cache:
+            cache[id(coff)] = (coff, frozenset(s['name'] for s in coff.symbols.values()
+                                               if s['storage'] == 2 and s['section'] > 0 and
+                                               s['name'].startswith(RTTI_STRUCTURES)))
+        return cache[id(coff)][1]
+
+    @staticmethod
+    def vtable_with_locator(coff, index, section):
+        """The ??_7 name of a /GR vtable COMDAT, else None: one external
+        symbol, a vtable name at offset 4, and offset 0 relocated to a
+        complete object locator (??_R4)."""
+        if not section['flags'] & 0x1000 or section['flags'] & 0x20:
+            return None
+        defined = [s for s in coff.symbols.values() if s['section'] == index and s['storage'] == 2]
+        first = [coff.symbols[t]['name'] for o, t, k in section['relocs'] if o == 0 and k == 6]
+        if len(defined) == 1 and defined[0]['value'] == 4 and defined[0]['name'].startswith('??_7') and \
+                len(first) == 1 and first[0].startswith('??_R4'):
+            return defined[0]['name']
+        return None
+
     def original_duplicate(self, coff, index, section, candidates):
         """A compiler COMDAT that duplicates original bytes exactly.
 
@@ -182,20 +340,34 @@ class Audit:
             return False        # writable data is fine (VC6 string literals), writable code is not
         names = [s['name'] for s in coff.symbols.values()
                  if s['section'] == index and s['storage'] == 2 and s['value'] == 0]
+        # A /GR vtable starts with its locator pointer; its name is at offset 4.
+        vtable = self.vtable_with_locator(coff, index, section)
+        if vtable is not None:
+            names, start = [vtable], 4
+        else:
+            start = 0
         if len(names) != 1:
             return False
-        references = {}
-        for candidate in candidates.values():
-            references.update(candidate.get('references', {}))
-        address = references.get(names[0])
-        if address is None:
-            address = longest_prefix_binding(references, names[0])
+        references = self.merged_references(candidates)
+        layout = self.rtti_layout(coff, candidates)
+        rtti = self.rtti_names(coff)
+        if names[0] in rtti:
+            # An RTTI structure binds only through the original's RTTI graph.
+            address = layout.get(names[0])
+        else:
+            address = references.get(names[0])
+            if address is None:
+                address = longest_prefix_binding(references, names[0])
         if address is None:
             return False
+        address -= start
         data = bytearray(section['data'])
         for offset, symbol_index, kind in section['relocs']:
             target = coff.symbols[symbol_index]; name = target['name']
-            matches = sorted({v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))})
+            if name in rtti:
+                matches = [layout[name]] if name in layout else []
+            else:
+                matches = sorted({v for n, v in references.items() if name == n or (n.startswith('?') and name.startswith(n))})
             if not matches and names[0].startswith('??_7') and kind == 6 and target['section'] == 0 \
                     and offset + 4 <= len(data) and not struct.unpack_from('<I', data, offset)[0]:
                 # A vtable slot naming a virtual function not recovered yet:
@@ -212,7 +384,15 @@ class Audit:
             addend = struct.unpack_from('<I', data, offset)[0]
             value = matches[0] + addend - (address + offset + 4 if kind == 20 else 0)
             struct.pack_into('<I', data, offset, value & 0xffffffff)
-        return bytes(data) == self.original(address, len(data))
+        try:
+            same = bytes(data) == self.original(address, len(data))
+        except ValueError:
+            return False
+        if same and (names[0] in rtti or vtable is not None):
+            # Recorded in the audit result: each RTTI structure and /GR
+            # vtable with the original copy its bytes equal.
+            self.__dict__.setdefault('rtti_original_copies', {})[names[0]] = address + start
+        return same
 
     def defined_data_duplicate(self, coff, index, section, candidates):
         """Initialized data a unit defines (a table written out in source).
@@ -511,7 +691,9 @@ class Audit:
             require(totals[field] == manifest[reported], 'Manifest total differs: ' + field)
         return dict(status='verified-exact-intervals-and-provenance', manifest=str(self.path(manifest_path)), manifest_sha256=self.sha(self.read(manifest_path)), executable_sha256=TARGET_SHA256, **totals, source_function_boundaries_certified=False, regions=result,
                     discarded_compiler_output=getattr(self, 'discarded_outputs', {}),
-                    compiler_generated_kept_elsewhere=sorted(set(getattr(self, 'kept_elsewhere_omitted', []))))
+                    compiler_generated_kept_elsewhere=sorted(set(getattr(self, 'kept_elsewhere_omitted', []))),
+                    **({'rtti_original_copies': {n: '%08x' % a for n, a in sorted(self.rtti_original_copies.items())}}
+                       if getattr(self, 'rtti_original_copies', None) else {}))
 
 
 def main():

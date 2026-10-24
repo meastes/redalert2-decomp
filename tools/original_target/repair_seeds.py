@@ -170,7 +170,7 @@ def compile_all(config, directory, entries, options, timeout):
         obj = directory / ('%08x.obj' % entry); log = directory / ('%08x.log' % entry)
         for path in (obj, log):
             if path.exists(): path.unlink()
-        args = diff.BASE_ARGS + options + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
+        args = diff.compiler_args(options) + ['/I' + win(REPOSITORY / 'src'), '/Fo' + win(obj),
                                            win(directory / ('%08x.cpp' % entry))]
         units.append(['"%s" %s >"%s" 2>&1' % (compiler, ' '.join('"' + a + '"' for a in args), win(log))])
     try:
