@@ -174,7 +174,7 @@ public:
     Vector3 unknown_fc;                     // +0x0FC
     Vector3 unknown_108;                    // +0x108
     ParticleSystemClass *System;            // +0x114
-    short Lifetime;                         // +0x118
+    unsigned short Lifetime;                // +0x118
     short unknown_11a;                      // +0x11A
     char unknown_11c;                       // +0x11C
     char unknown_11d;                       // +0x11D

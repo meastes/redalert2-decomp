@@ -303,6 +303,12 @@ def main():
     catalog = catalog_io.loads(catalog_path.read_bytes())
     sync_headers(catalog); catalog_io.dump(catalog, catalog_path)
     existing = {r['entry']: r for r in catalog['regions']}
+    # A replaced region keeps the bindings it was accepted with (its
+    # population's table); the plan's own references take precedence.
+    for item in plan['sources']:
+        old = existing.get(int(item['entry'], 16))
+        for name, value in (old or {}).get('references', {}).items():
+            plan['references'].setdefault(name, '%08x' % value)
     known = diff.known_references(catalog)
     output = (args.output or REPOSITORY / 'private/original-target-20261020' / ('accept-' + plan['name'])).resolve()
     if output.exists():

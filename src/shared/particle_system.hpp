@@ -133,7 +133,7 @@ public:
     DynamicVectorClass<ParticleClass *> Particles;  // +0x0A8
     CoordStruct TargetCoord;                        // +0x0C0
     ObjectClass *Owner;                             // +0x0CC (a TechnoClass; hypothesis)
-    ObjectClass *unknown_d0;                        // +0x0D0
+    AbstractClass *unknown_d0;                      // +0x0D0
     float unknown_d4;                               // +0x0D4
     int Lifetime;                                   // +0x0D8
     int unknown_dc;                                 // +0x0DC

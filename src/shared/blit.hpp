@@ -20,6 +20,11 @@ class ZBuffer {
 public:
     // Address of the value for screen point x, y (wraps at the ring end).
     unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00411230
+    // Keep a scanline pointer inside the ring after advancing it.
+    unsigned short *Wrap_Pointer(unsigned short *pointer) const {
+        if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
+        return pointer;
+    }
     Rect Area;                  // +0x00 screen area covered
     int BufferOffset;           // +0x10 ring start offset
     BSurface *Surface;          // +0x14

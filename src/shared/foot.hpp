@@ -222,6 +222,10 @@ public:
     virtual void unknown_slot295() {}                           // slot 295 (kept copy 0x0041B500)
     virtual void unknown_slot296() {}                           // slot 296 (kept copy 0x0041B510)
     virtual void unknown_slot297(int arg1) {}                   // slot 297 (kept copy 0x0041B520)
+    CellStruct unknown_4c8af0(CellStruct const &cell);          // 0x004C8AF0 (returns its argument; TeamClass callers)
+    void unknown_4ca1a0();                                      // 0x004CA1A0 (never called: a drop pod locomotor carries the old one)
+    void unknown_4c8c90();                                      // 0x004C8C90 (clears the vector at +0x49C)
+    double unknown_4cafb0() const;                              // 0x004CAFB0
     CellStruct unknown_4cca40(CellStruct const &cell, bool arg2); // 0x004CCA40 (the cell to head for; arg2 passed on to slot 27)
     CellStruct unknown_4cc100(int radius);                      // 0x004CC100 (nearest cell passing 0x004CC260, by rings)
     bool unknown_4cc260(CellStruct &cell, int dx, int dy);      // 0x004CC260

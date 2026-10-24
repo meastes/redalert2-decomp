@@ -9,6 +9,7 @@
 #define RA2_SHARED_WORLD_DOMINATION_TOUR_HPP
 
 #include "shared/reference_counted.hpp"
+#include "shared/wdt_state.hpp"
 #include "shared/wstring.hpp"
 #include "shared/wide_string.hpp"
 #include "shared/string_table.hpp"
@@ -51,20 +52,7 @@ public:
     int unknown_3c;                                 // +0x3C
 };
 
-class WDTState : public ReferenceCounted {
-public:
-    char const *ShortLabel;                         // +0x08
-    char const *LongLabel;                          // +0x0C
-    char const *unknown_10;                         // +0x10
-    unsigned char unknown_14;                       // +0x14
-    int unknown_18;                                 // +0x18
-    char unknown_1c[0x20 - 0x1C];
-    unsigned unknown_20;                            // +0x20
-    unsigned ConflictCount;                         // +0x24
-    char unknown_28[0x2C - 0x28];
-    DynamicVectorClass<rc_ptr<WDTTerritory> > Territories;  // +0x2C
-    void **unknown_44;                              // +0x44
-};
+
 
 // The two-letter code of a faction (0x007686D0; function statics; 1..3,
 // "XX" otherwise). Name hypothesis.

@@ -55,6 +55,13 @@ public:
             _com_issue_error(result);
         }
     }
+    // A copy takes its own reference.
+    UnknownComPtr(UnknownComPtr const &other) : Pointer(other.Pointer)
+    {
+        if (Pointer != 0) {
+            Pointer->AddRef();
+        }
+    }
     ~UnknownComPtr()
     {
         if (Pointer != 0) {
