@@ -35,52 +35,45 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** The isolated CStream migration adds two destructor
-regions /385 body bytes +15 padding. The whole25 plan, shared-header stock
-`--build`, actual COFF/raw/all-output replay, canonical acceptance and a separate
-fresh whole-file build passed: **12,930 regions /937,365 C/C++ body bytes
-(24.87% of .text) /104,746 padding**. The 4,485,392-byte executable matches the
-target SHA256. Proof: `build/class-work/Owner/CStream-aec7efa4-r656-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** SavedMap23 and compatible Building136 add four
+regions /1,514 body bytes +22 padding. Both whole plans, shared-header stock
+`--build`, actual raw/COFF/all-output replay, canonical acceptance and a separate
+fresh whole-file build passed: **12,934 regions /938,879 C/C++ body bytes
+(24.91% of .text) /104,768 padding**. The4,485,392-byte executable matches the
+target SHA256. Proof: `build/class-work/Owner/SavedMapBuilding-059a9961-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-The existing checked-null seed4951D0 becomes the real UnknownStreamPtr member;
-its34+14 bytes earn no new credit. Only its definition/source/quality and one COM
-error operand name migrate, plus the reviewed pending-flush source text. All23
-old physical receipts,21 other old source texts and12,905 unselected rows remain
-fixed; unused old bindings stay available. Seed population45 loses that one row:
-all84 survivors retain exact source/order/options/receipts/ordered refs and their
-actual complete full-build COFF output was independently replayed twice. No seed
-acceptance plan, global alias, output allowance or acceptance-tool change.
+All155 old selected fixed receipts/source texts and12,775 unselected rows,
+including CStream25/seed84, stay fixed. Only Matrix's forward and nonvirtual
+output-reference declaration is merged; all310 other headers remain exact.
+SavedMap's22 raw old body-key omissions remain explicit provenance. No signature
+rewrite, global alias, output allowance or acceptance/build tool change.
 
-The sole cstream.hpp comparison declaration preserves the other310 headers.
-All2,393 compile groups were verified. The scalar destructor is compiler emitted
-from the ordinary destructor definition; the two original interface tables match
-whole. Normal-destructor incoming-caller certification remains a stated evidence
-limit; UnknownStreamPtr name/const/byte-return spelling are source hypotheses.
-The failed private zero-padding read and corrected composition remain frozen.
+The additions are SavedMap's undefined-map query729+7, Building gate93+3,
+direction260+12 and Matrix432+0. Original complete CFGs/ordered stores/constants,
+real class vtables/call chains and exact output extents were reviewed. Source
+return/ref/owner/operation spellings and unproved successor-entry/incoming-caller
+limits remain explicit in the frozen original reviews. Historical raw R989
+availability order differs from canonical; old values/used operands stay fixed,
+current-first scoped plan references preserve unused old int-slot287 names.
 
-**Next queue.** SavedMapR676's header-free23-item query adds729+7. Its22 raw old
-body-key omissions are explicit provenance; keep their exact current extents.
-Then C2R989's compatible whole136 Building packet adds gate93+3, direction260+12
-and Matrix432+0 (785+15 over current133), with only the owned Matrix forward and
-output-reference proposal. Its166-file intake and original/all136/all369 output
-review are sealed at `OwnerNext/BuildingR989Review-aec7efa4-v1`; SavedMap's full
-original/all23/all60 review is `OwnerNext/SavedMapR676OriginalReview-aec7efa4-v1`.
-Post-CStream composition and fresh gates remain. C3R266's published header-free
-setter831+1 follows its own intake;107 stays diagnostic. Its full retained
-capture remains pending. R988/R989 overlap; do not add both alternatives.
+**Next queue.** R950's int-state443D60 body795+5/one accepted slot129 used-name
+change remains a separate signature batch; latest current-AEC R991 overlaps it.
+Review ABI/references and compose over current136 before fresh gates. The new
+gate4490B0 has old bool-name operands+32/+65: state migration now covers three
+used operands across445620 and4490B0, with all physical targets/bytes fixed. C3R266's
+published header-free setter831+1 follows its own intake: main95 is cumulative,
+107 stays diagnostic. R990's factory-bib return signature/body357+11 is separate
+and awaits its own review. Never add overlapping packet totals or mix signature
+migrations. Other private interface requests retain their stated scopes below.
 
-R950 changes443D60 to int-state and one accepted slot129 used symbol at
-00445620+575. That signature batch must land alone after its own ABI/reference
-review. The separate factory-bib signature proposal also awaits its own review.
-Cumulative packets overlap; never add their totals or mix signature migrations.
-
-**Previous checkpoints.** aec7efa4 added14 Building/Unit/Factory/Aircraft regions
-5301+91. 55d6da51 added DropList copy249+7;1a258ca4 refresh630+10;48468737 event684+4;
-92500193 harvesting477+3;b688a677 radial517+11;efe2154a Aircraft2719+113.
-Their exact builds/sync/notices and original refusals remain in git/private
-records. Completed expanded outputs are losslessly archived locally after byte
-verification, retaining final reports/executables in place. No repeated credit
+**Previous checkpoints.** 059a9961 added CStream destructors385+15 plus its
+zero-credit typed-null migration, with seed84 full output replay in both builds.
+aec7efa4 added14 Building/Unit/Factory/Aircraft regions5301+91;55d6da51 DropList249+7;
+1a258ca4 refresh630+10;48468737 event684+4;92500193 harvesting477+3;b688a677 radial517+11;
+efe2154a Aircraft2719+113. Their exact builds/sync/notices/refusals remain in git
+and private evidence. Completed expanded outputs are losslessly archived locally
+after byte verification, retaining final reports/executables. No repeated credit
 or class/full-goal completion.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
@@ -182,8 +175,8 @@ background commands: use `/bin/cp -f` etc.
     complete at the current exact checkpoint above. Building R725 is now complete;
     Unit R135, Building event R752/refresh R783, DropList R500 and the compatible14-method batch are complete; never repeat earlier packet credit.
 
-12. C1 R656 CStream migration/destructors complete; SavedMap R676 and compatible
-    latest Building additions next; signature rewrites remain separate. See above.
+12. C1 R656 CStream, SavedMap R676 and compatible Building R989 complete.
+    Int-state signature, C3 setter and separate bib signature remain queued. See above.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
