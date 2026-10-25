@@ -34,7 +34,9 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Owner handoff (2026-10-24)
 
-Updated 2026-10-25. Codex owner recovery is paused at the fully closed exact
+Updated 2026-10-25. The Claude session is owner again (user decision,
+2026-10-25); codex1's DirectDraw rendering probe 0x4957E0 (R1126, 386+14) has
+landed. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
 current queue and worker identities. No owner integration job is in flight.
