@@ -35,131 +35,124 @@ doc); `diff_candidate.py` takes about 2s per run.
 Codex is the active owner/integrator. The full recovery goal is active and
 incomplete. Current accepted counts are generated in [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** The six post-V8 packets passed all **12 plans /
-370 strict items**, canonical acceptance and a fresh exact **12,868-source**
-executable. They add **23 regions / 10,425 body bytes**. Current coverage is
-**916,800 C/C++ body bytes / 24.32% of .text**. The actual fresh executable is
+**Current exact checkpoint.** Fogged25, current Unit70, Infantry98 and Wave38
+passed **4 plans / 231 strict items**, canonical acceptance and a fresh exact
+**12,875-source** executable. They add **seven regions / 1,795 body bytes**:
+**918,595 C/C++ body bytes / 24.37% of .text**. The actual fresh executable is
 4,485,392 bytes with the target SHA256. Receipt under `build/class-work/`:
-`Owner/PostV8-347a3861/landing/VERIFIED.json`. Original scaffold remains explicit;
-this is not full source recovery or playability evidence.
+`Owner/FoggedWave-b8e76d5f-r2/landing/VERIFIED.json`. Original scaffold remains
+explicit; full source recovery and the later native port remain incomplete.
 
-Every one of the 12,845 previous paths, exact semantic-name presence/value,
-body, switch extent, options and frozen padding/full extent is preserved.
-There are no new option exceptions or padding refinements. The six changed old
-sources equal their checked drafts; all other old source hashes remain fixed.
-Eleven shared headers changed, including the new real Infantry piggyback-pointer
-header. Current Unit's 70-member compatibility cohort was already exact and was
-not reaccepted or credited.
+All 12,868 prior paths, exact semantic-name presence/value, bodies and switch
+extents remain fixed. Only the previously independently reviewed FF60 exception
+changes old options/extents: O1-to-O2, pad0-to9/full39-to48, its39-byte body
+unchanged and zero body credit. Every other old option/padding/full receipt is
+fixed. The Index static's FF60 semantic key remains absent. Current Unit70 and
+Infantry98 are complete companion cohorts; they add no recovered body.
 
-The successful stock check is `build/check/owner-post-v8-347a3861/`; its combined
-whole-file check also matched all 12,868 sources. Actual committed-TREE merge,
-normalization and independent review are sealed under
-`OwnerNext/PostV8Framework-v1/actual-347a3861-normal-v1/` and
-`actual-347a3861-review-v1/`. Current TREE/BASE/WORKER preserved all landed bool,
-Facing, FrameRate, Techno8 and Unit declarations. RGB's true conflict retained
-TREE byte-for-byte because the incoming interpolation declaration already existed.
-Three omitted old switch fields inherit their exact current values; an explicit
-contradiction refuses. Only five BuildingType selector prefixes were normalized
-to actual canonical selectors. No old semantic key was added, removed or renamed.
+**Fogged layer.** The complete bounded25-member layer includes19 old plus six
+new /793 body: Index cleanup64, NoInit constructor78, DrawRecord Fetch41,
+Vector equality82, Vector Resize259 and Dynamic Resize269. Genuine Load and const
+Compute_CRC declarations use their own names/targets; their bodies remain
+unrecovered. True purecall4B8960 and Abstract CRC4101B0 remain distinct. The old
+misleading inherited-name-to-derived-address availability was corrected only in
+this unit's reference map. No global binding policy or compiler-output allowance
+changed. The real Index20 model and DrawRecord16 layout preserve ordered widths;
+copy construction skips padding while implicit assignment copies four DWORDs.
 
-**The six follow-ons are complete.** Do not reaccept old worker packets:
+Fresh strict output and independent original/COFF review pin exactly ten old
+Fogged operand-record changes and three natural static selectors. Four FF60
+field addresses now use Index base865E40 plus4/8/C/10 instead of separate opaque
+names; each effective address/resolved byte is identical. The exact ten records
+are pinned, with no general equivalent-addend or alias rule. All15 original CRT
+slots and selectors E46/E43/E52 were verified from the actual fresh object.
+`OwnerNext/FoggedFF60ReferenceReview-b8e76d5f-v1/` and the landing owner's narrow
+reference decision retain evidence. Its initial diagnostic correctly remained a
+refusal: Index occupies part of shared BSS, not its own20-byte COFF section.
+This is separate from the passed full stock output audit.
 
-1. C1 R305 DirectDraw: seven new / 1,198 body, superseding R233/R222/R218/R204.
-   Current Clipper slots/SetHWnd remain. New Restore+4C and VerticalBlank+58 COM
-   declarations have independent original evidence. The existing display-mode
-   callback uses real vector destructor/accessor macros; no new helper binding.
-2. C1 R339 EMPulse: one new 981-byte Apply, whole 25-member unit. Only the
-   AnimTypeClass pointer at Rules1438 is added; bool1498 remains current.
-3. C3 R144 particles/math: seven plans / 135 items, five new / 297 body.
-   Matrix34 includes the ordinary by-value inverse and real copy constructor;
-   three Vector3 members and the Coord setter complete the increment. Current
-   INI and RGB declarations remain. Earlier strict/retained object distinctions
-   are preserved in ParticlesR144Review-v1 and its RetainedAddendum.
-4. C2 R532/R535 BuildingType: four new / 4,978 body, whole 66-member unit.
-   Point2D animation Offset keeps the same 0x44 layout; genuine pointer fields
-   DoorAnimData11C0/SpecialZOverlayData11C4 and five current selectors are retained.
-   Image loading preserves the roof fallback flag11A4 and original string identity.
-5. C4 R476 Infantry: one new / 763 body, whole 98-member unit. Existing semantic
-   absences/values, real first-unit Building include and extracted Facing/FrameRate
-   remain. The 509860 specialization has its sole consumer at the old unit position.
-   R522 is a later rebase of this placement, not additional recovered body.
-6. C3 WaveR55: five new / 2,208 body, whole 37-member unit; supersedes R45/R36.
-   Full 810/548-byte constructors, tables/direction and 392-byte Damage_Cell are
-   accepted. WaveR55DeltaReview-v1 verifies the actual object and all outputs,
-   six minimal shared deltas and the same-ABI Damage_Cell purpose name at 721EB0.
-   Its two old caller references retain exact target/kind/addend/resolved bytes.
-   The earlier optional R45 physical-storage diagnostic refused the BSS raw-pointer
-   model; this is preserved separately from successful stock semantic accounting.
-   No production verifier/output allowance changed.
+Current Infantry placement506650 is a newly discovered Fogged consumer. Its only
+source compatibility edit replaces DrawRecords[0].unknown[0] with the same DWORD0
+field unknown_00; all763+5 bytes remain exact, zero new credit. The initial
+Fogged/Wave check refused at this old accessor and its full build failed at the
+same compile error. Those reports remain in Owner/FoggedWave-b8e76d5f and the
+matching build/check directory. The successful r2 inputs are frozen separately;
+no failed gate was counted as acceptance. Actual committed-TREE preparation and
+17 compiler-free guards are in FoggedActualPrepFramework-v1; initial a3 output
+without genuine overrides remains diagnostic only and must not be reused.
 
-Independent originals/declarations remain in FollowonOriginalReview-f5e00e6c-v1,
-DirectDrawR305DeclarationReview-v1, ParticlesR144Review-v1,
-BuildingTypeR525Review-v1, InfantryR476Review-v1 and its ContextAddendum,
-WaveR45Review-Final-v1 and WaveR55DeltaReview-v1. Keep object identities explicit:
-R144's strict Matrix object is absent; its distinct retained R142 object was
-replayed under reconstructed refs. R525's distinct R523 retained object has an
-unbound 48-byte iterator kept elsewhere by stock rules, with no new binding or credit.
-R476 has no published COFF. Fresh owner stock and canonical builds supply the
-actual acceptance evidence.
+**Wave increment.** Update_Wave724200 adds1,002+6, full original CFG278
+instructions. Wave now has38 members. Only two projected Point2D fields D8/E0
+replace part of the old hole; E8..117 remains opaque. The real occupied-cell
+operation723360 is declared, with source-name/unused-return hypotheses explicit.
+Three old calls change only the same-ABI724200 purpose name and retain exact
+kind/target/addend/resolved bytes. WaveR80Review-b8e76d5f-v1 independently replays
+all38 full extents, all53 previous function bytes and every54 emitted function /
+126 nonempty semantic section. Its two actual header conflicts were resolved to
+precisely the incoming minimal chunks, preserving all other current TREE bytes.
+R103 is a later rebase of the same update, not another recovered function.
 
-**Next queue, in order.**
+The stock combined check also retained its actual full report/reference.exe,
+verified at12,875 sources before canonical acceptance. The first canonical
+wrapper stopped before writes because three Python selector tuples were compared
+with their JSON lists. FoggedWaveSnapshotReview-b8e76d5f-v1 independently reviews
+the exact three-pair comparison repair and seven guards; all other frozen fields,
+source/tool/header hashes and stock checks remain exact. Stock tools are unchanged.
 
-1. Fogged is separate: prospective 25 members, 19 old plus six new / 793 body.
-   FoggedUnitReview-v1, FoggedCtorProof-v1, FoggedFutureReview-v1,
-   FoggedOwnerDecision-v1.json and FoggedDeclarationOwnerReview-v1.json retain
-   reviewed evidence. Only FF60 may change O1-to-O2/padding0-to9/full39-to48;
-   its 39-byte body earns no new credit. All19 old paths/exact semantic keys and
-   receipts remain. Future Load/const Compute_CRC use genuine own manglings;
-   keep true purecall4B8960/baseCRC4101B0 and existing Save. The old misleading
-   50-output model lacked these overrides and must not be reused. Default
-   construction zeroes members; memberwise copy construction excludes padding,
-   while implicit assignment copies four DWORDs including padding. Fresh actual
-   committed-TREE composition, header/consumer/output review and all owner gates
-   remain. No canonical Fogged increment is claimed.
-2. C3 WaveR80 is a later frozen cumulative38-member proposal rebased on347a3861.
-   Its six pending regions overlap all five now-accepted R55 additions, so only
-   Update_Wave724200 (1,002+6) is prospective new credit. Preserve current 37
-   members and purpose names, actual headers and old receipts. Two real projected
-   Point2D fields D8/E0 are the new own-Wave layout delta; E8..117 stays a hole.
-   Actual original/declaration/output review and all owner gates remain.
+**Next queue, in order.** Freeze new actual committed-TREE contexts after this
+checkpoint before composing; preserve all pending worker packets:
 
-**Prior checkpoint.** V8 landed in 347a3861: 50 plans / 745 strict items,
-261 new /60,088 body and fresh exact12,845 sources. The only reviewed old option
-exceptions were O1-to-O2 at 4B35A0/6010E0/601180, with original padding +3/+9/+12;
-all bodies were unchanged, zero body credit. Those are now fixed current receipts.
-Owner/V9-f5e00e6c retains the fresh exact build and the postaccept Dialog padding
-refusal, original/reference review and narrowly reviewed resume. Earlier failed
-V8 checks and the private wrapper's diagnostic ordering repair remain distinct
-from acceptance. The immutable raw selection and full composition/review remain
-under OwnerNext/frozen-1aa9a637-v8 and OwnerNext/V9Prep-v1.
+1. C1 R388 Factory: cumulative33,32 old plus Start_Next4B9D70 /114 body. Review
+   actual House4E5E30 full1464+8/int-return evidence and the two minimal nonvirtual
+   declarations. The provisional earlier void-return experiment is superseded
+   only by independently verified evidence, not a global signature rewrite.
+2. C2 R636 BuildingType: cumulative68,66 current plus two /272 body, no header
+   changes; supersedes R628. Keep the separate Rect/Read_INI misses and experiments
+   apart from this strict cost packet.
+3. C4 UnitR3: cumulative72,70 current plus two /164 body. Review the two genuine
+   nonvirtual declarations/current whole cohort. The complete32-byte timer wrapper
+   at704A80 overlaps an accepted RET at704A9F and is held separately; no trimming,
+   removing the old leaf or extra credit. Preserve this unresolved original-bound
+   connection for later independent treatment.
 
-**Worker controls.** All four workers received the committed 347a3861 sync notice;
-the current exact checkpoint is committed before its Windows sync/direct notice.
-Fast-forward only after an explicit committed sync notice. Lanes: C1 unowned
-480000-4BFFFF; C2 BuildingTypeClass; C3 WaveClass g3; C4 InfantryClass. Surface,
-Particle and WOL remain parked incomplete with resumable misses. No Windows
-full-build retry, installation or reverse direct-chat retry is requested.
+The previous b8e76d5f checkpoint landed23 /10,425 body through12/370 strict and a
+fresh exact12,868-source build, including R305/R339, ParticleR144, BuildingType
+R532/R535, InfantryR476 and WaveR55. They are already accepted; do not reaccept
+old rebases or count their additions again. Its proof is Owner/PostV8-347a3861.
+Earlier V8 is347a3861,261 /60,088 body through50/745 and fresh12,845 sources.
+Its three reviewed O1-to-O2/padding exceptions at4B35A0/6010E0/601180 are now fixed
+current receipts. All previous original, declaration, strict/retained distinctions
+and preserved failed checks remain under their existing Owner/OwnerNext folders.
 
-New private scopes were directly granted after bounded original checks in
-WorkerPrivateScopes-PostV8-v1: C1 R368 may test the observed nonvirtual House
-4E5E30 call interface (return/fourth argument/full callee ABI remain provisional);
-C2 R616 may extend its genuine Rect/NoInitClass experiment to the BuildingType
-load-constructor initializer; C3 R81 may declare the separate Cell58DB50 comparison
-(two WORDs, full EAX0 equal/1 unequal, RET4) and reuse current Coord Set434820.
-These are private hypotheses, no canonical adoption or credit. Preserve existing
-frozen packets and every required compiler output. Root's House evidence is an
-entry window only, not a complete callee/return proof. Earlier narrow timer,
-DirectDraw/WOL/video and Particle hypotheses retain their recorded limits.
+**Worker controls.** All four workers received the b8e76d5f committed sync notice;
+this new checkpoint is committed before its Windows sync/direct notice. Clean
+fast-forward only after an explicit committed sync notice. Current direct lanes:
+C1 unowned480000-4BFFFF; C2 BuildingTypeClass; C3 WaveClass g3; C4 UnitClass.
+Infantry is parked incomplete after a final bounded drawing pass; preserve its
+resume notes. Surface, Particle and WOL remain parked incomplete. No Windows
+full-build retry, installation, reverse-chat retry or other-chat goal change.
 
-**Storage.** Five inactive old checks and two inactive auto full builds are
+Private source/declaration scopes remain hypotheses, not canonical adoption:
+WorkerPrivateScopes-PostV8-v1 covers C1 House call interface, C2 genuine NoInit
+extension and C3 Cell58DB50 comparison. InfantryR530PrivateScope-b8e76d5f-v1
+covers Tactical6AA510 and scalar-fastcall6A2970. WorkerPrivateScopes2-b8e76d5f-v1
+allows C2 the three real Rect consumer source experiments plus genuine Free_Buildup
+scalar delete, and C3 real CoordStruct To_Cell413770 by-value/const hypothesis.
+The original54-byte body has the hidden-result pointer/RET4 interface; keep its
+accepted explicit-output body/path and free Coord_Cell unchanged. Preserve every
+required output/current cohort and all frozen packets; no helpers/aliases/pragmas,
+output suppression or generic ordinal allowance. C2's no-header cost packet is
+independent of its Rect research. The four workers are notified directly.
+
+**Storage.** Five inactive old checks and eight inactive auto full builds are
 losslessly archived under build/archived-checks and build/archived-builds, with
-per-file restore/hash receipts in Owner/StorageArchive-1d952a23 and
-Owner/StorageArchive-f5e00e6c. No original input or candidate/proof was discarded.
-FreshManifestStorageResearch-347a3861-v1 is sealed compiler-free research only:
-synthetic contracts pass and compact storage is promising, but no production
-schema/tool changes or real-build savings are claimed. Its finish guard records
-concurrent owner acceptance honestly. Any implementation is a separate reviewed
-tooling batch with unchanged acceptance and a fresh exact build.
+per-file restore/hash receipts in Owner/StorageArchive-1d952a23,
+Owner/StorageArchive-f5e00e6c, Owner/StorageArchive-b8e76d5f and
+Owner/StorageArchive-b8e76d5f-2. No original input
+or unique proof/candidate was discarded. FreshManifestStorageResearch-347a3861-v1
+remains sealed compiler-free research only; no production schema/tool change or
+real-build savings is claimed. Any implementation is a separate reviewed tooling
+batch with unchanged acceptance and a fresh exact build.
 
 **Roles.** The owner integrates: canonical manifest, shared headers, build
 logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
@@ -208,7 +201,7 @@ accept its plans, build, commit, and only then integrate anything else.
 `messages/`, `deliveries/`; the owner writes assignments, the board and
 messages, workers write status and deliveries). Lanes: codex1 unowned
 0x480000-0x4BFFFF, codex2 BuildingTypeClass (surfaces/blitters parked incomplete),
-codex3 WaveClass (generation 3; Particle family parked incomplete), codex4 InfantryClass. WOL generation 1 is parked
+codex3 WaveClass (generation 3; Particle family parked incomplete), codex4 UnitClass (Infantry parked incomplete). WOL generation 1 is parked
 incomplete after R168; its frozen R163 held packet is queued (8 new regions /
 1,728 body bytes, including the new 557 counted once). Workers were asked to deliver one cumulative plan per unit
 every few hours. On the Mac, `cp`/`mv`/`rm` are interactive aliases that hang
@@ -226,8 +219,10 @@ background commands: use `/bin/cp -f` etc.
 7. Effective V8 held packets: complete in347a3861 at50/745,261 new/60,088body.
 8. Six cumulative follow-ons: complete at12/370,23 new/10,425body and fresh exact
    12,868-source executable; current checkpoint above. Do not reaccept them.
-9. Separate Fogged25, then later WaveR80 (+1/1,002 after current R55): actual
-   committed-TREE composition and all owner gates; no additional credit yet.
+9. Fogged25 + Wave38: complete at4/231,seven new/1,795body and fresh exact
+   12,875-source executable; current checkpoint above.
+10. New C1 R388 Factory, C2 R636 BuildingType, C4 UnitR3: actual committed-TREE
+   composition and all owner gates; five prospective new/550body, no credit yet.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
