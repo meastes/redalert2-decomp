@@ -422,6 +422,7 @@ class DropListClass : public EditClass {
 public:
     DropListClass(int id, wchar_t *text, int max_len, unsigned flags, int x, int y, int w, int h,
                   void const *up, void const *down);                // 0x004A4DC0
+    DropListClass(DropListClass const &list); // 0x004A5390; original const spelling hypothesis
     virtual ~DropListClass() {}                                     // (inlined into 0x004A55A0)
 
     DropListClass &operator=(DropListClass &list);                  // 0x004A51C0 (near miss)
