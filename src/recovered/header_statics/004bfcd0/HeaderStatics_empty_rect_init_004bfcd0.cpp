@@ -31,8 +31,8 @@ DynamicVectorClass<FoggedObjectClass *> FoggedObjectClass::Array;
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
 // @ref ?unknown_math_4ba5b0@@YANN@Z=004ba5b0
 // @ref ?unknown_sqrt_4ba410@@YANN@Z=004ba410
-// @ref _$E42=004bff00
-// @ref _$S43=00865e54
+// Array cleanup selector must be verified from the fresh CRT/object.
+// Array guard at00865E54; its compiler symbol requires fresh verification.
 // @ref __CIpow=007821b0
 // @ref __ftol=0077f110
 // @ref __real@8@3ff78000000000000000=0079a730
