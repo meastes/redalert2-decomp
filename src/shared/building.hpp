@@ -131,6 +131,7 @@ struct UnknownBuildingSlot105 {
 class BuildingClass : public TechnoClass {
 public:
     BuildingClass(BuildingTypeClass *type, HouseClass *house);         // 0x00438CE0
+    void Set_Turret_Animation_Frame_0043bd40(int frame); // 0x0043BD40, nonvirtual
     BuildingClass(NoInitClass const &noinit);                         // 0x00438C20
     virtual ~BuildingClass();                                         // 0x00439240
 
