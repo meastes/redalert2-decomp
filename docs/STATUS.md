@@ -10,12 +10,12 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 12,961 |
-| Matched C/C++ body bytes | 945,193 (25.07% of .text) |
-| Frozen padding bytes | 104,966 |
-| Original .text scaffold bytes | 2,719,646 |
+| Accepted regions | 12,963 |
+| Matched C/C++ body bytes | 945,369 (25.08% of .text) |
+| Frozen padding bytes | 104,982 |
+| Original .text scaffold bytes | 2,719,454 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 524 |
+| Compiler populations | 526 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -150,6 +150,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `120ed5d3` | 2026-10-25 11:28 -0500 | 12,959 | 944,255 | +821 | 1,161 |
 | `ee8101fb` | 2026-10-25 13:03 -0500 | 12,959 | 944,255 | +0 | 0 |
 | `c854c718` | 2026-10-25 13:39 -0500 | 12,961 | 945,193 | +938 | 1,534 |
+| `e8ee708e` | 2026-10-25 14:31 -0500 | 12,961 | 945,193 | +0 | 0 |
 
 <!-- /generated:status -->
 
@@ -157,8 +158,8 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/Owner/ResetBuilding152-c854c718-v1/landing/fresh-build/`)
-  compiles all 12,961 accepted sources and reproduces every supplied byte; raw linker output
+  fresh complete build (`build/class-work/Owner/BufferStreams-e8ee708e-v1/landing/fresh-build/`)
+  compiles all 12,963 accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain
   scaffold with zero library exceptions; 16 instruction/data-conflict bytes and

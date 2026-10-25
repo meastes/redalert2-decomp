@@ -35,64 +35,59 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** The isolated44E570 definition/signature cleanup
-replaces an existing seed with an ordinary typed laser-fence reset operation.
-The entire header-free cumulative Building152 plan passed strict checking, canonical
-acceptance and a separate fresh whole-file exact build. It earns **zero new
-regions/body/padding credit**: **12,961 regions /945,193 C/C++ body bytes
-(25.07% of .text) /104,966 padding**. The4,485,392-byte executable matches target
-SHA256`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
-Proof:`build/class-work/Owner/ResetBuilding152-c854c718-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** BufferStraw::Get773840 and BufferPipe::Put773730
+add two regions, **176 C/C++ body bytes +16 padding**. Current independent plans,
+new-header stock `--build`, canonical acceptance and a separate fresh whole-file
+build passed. Counts: **12,963 regions /945,369 C/C++ body bytes (25.08% of .text)
+/104,982 padding**. The 4,485,392-byte executable matches target SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Proof:`build/class-work/Owner/BufferStreams-e8ee708e-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-The existing source path`src/recovered/0044e570.cpp`, semantic metadata absence,
-complete36+12 extent, every operand offset/kind/target/addend/resolution and
-original options are preserved. Only the real definition identity/source/hash,
-truthful hand-written quality and its one used global spelling change. The old
-DAT_A40774 binding remains available; the typed operation reuses the existing
-shared global and Building fields, reading the gate before Type and clearing
-+4EC only for a laser-fence post. No wrapper, parallel implementation, alias,
-raw owner shim, helper anchor or data definition is added. All12809 unselected
-rows and ordered maps, including Aircraft97/Radio26, remain verbatim.
-All151 prior Building source/complete physical receipts stay fixed. All311 shared headers remain fixed; the legacy seed cohort stays otherwise intact. The whole current class unit preserves all188 previous compiler functions and210 nontext sections, including its13-entry startup table. The earlier standalone production check refused unaccounted .CRT$XCU data and is retained; no startup output is suppressed or new allowance added.
+Ordinary source performs the original pointer/length gates, signed remaining
+capacity clamp, size-zero unbounded case, memmove direction and copy-before-
+position update. Both methods retain the negative remaining-capacity behavior;
+no invented clamp or guard. Each actual object emits only its complete 96-byte
+transfer function, with no constructor/destructor/vtable or helper output.
+All actual raw/report/accepted/command/script/aggregate/COFF chains and emitted
+sections were replayed. All 12961 old rows/ordered maps and 311 existing headers
+remain verbatim; the only additions are two prefix headers and two class methods.
+The real new-file TREE/BASE/WORKER merges retain every proposed header byte.
 
-Independent original evidence verifies the complete nine-instruction leaf CFG,
-12 frozen NOPs and independently called successor entry. No incoming/primary
-vtable reference is invented; free/static ownership, void return and the original
-developer name remain bounded source hypotheses. The historical150-source packet
-retains its actual raw/accepted/report/COFF/aggregate/command chain and all186 old
-full functions were independently replayed. The current cumulative152 strict check
-and fresh entire executable build validate this isolated replacement. Existing
-two A14 zero-credit output policies are unchanged; no masks or acceptance changes.
+Independent original proof verifies both complete 88-byte/41-instruction CFGs,
+RET8,8 NOPs and independently called successors. RTTI,3/5 vtable slots and primary
+Straw/Pipe bases prove the class interfaces. Original deleting destructors call
+the canonical Buffer destructor on this+C and the canonical primary base.
+Their bodies remain unrecovered emitting-unit support and earn zero source credit.
+The +C/+10/+18 fields establish an observed minimum 1C prefix, without a certified
+allocation or complete class-size claim. No constructor/destructor implementation,
+reserved display/INI caller source, dummy emitter or manual helper call is added.
+Existing two A14 zero-credit output policies stay unchanged. No mask or source
+steering, new allowance, old layout/signature change or whole-class completion.
 
-**Next queue.** Take new exact cumulative class deliveries. C1 R1113 is locally captured
-(267 files) at `C1R1113Intake-c854c718-v1`: its launcher/probe additions
-368+16 remain unaccepted pending original/output review and resolution of repeated
-reference comments and the read-specific volatile handle cast. The worker has
-been told to use a fresh packet. R987/R997/R1097 maps are measured separately;
-resolve supersession and verify the active transfer/trig plans before counting
-any of their proposed bytes. No prior or overlapping proposal credit repeats. C1 has a bounded
-Scope11 pass on globally unrecovered BufferStraw773840 and BufferPipe773730;
-only real Get/Put bodies and fresh derived-header proposals are permitted.
-C2 current Building151 includes fence296+8 and animation642+14; never repeat
-those or reset36+12. Offset owner, turret, selection/name migration and foreign
-interfaces retain separate review scopes. The full1649+15 INI reader was last
-retained as a93.46% miss; its733-byte allocator cut is not accepted. Reassign only
-completed classes; recover locally when the landing queue is empty.
+**Next queue.** Continue active class deliveries. C1 R1113 launcher/probe368+16
+and R997 trig183+25 remain unaccepted pending original/full-output review and
+ordinary-source resolution or concrete semantic justification of read-specific
+volatile qualifiers; duplicated Probe reference comments also need cleanup in a
+fresh packet. R1097 supersedes the earlier R987 transfer proposal; never repeat
+its now canonical 176+16. Scope11 remains limited to Get/Put; constructors/deleting
+destructors need genuine original emitting units and separate scope. C2 current
+Building152 includes reset44E570 at its retained flat path; select full population
+membership. C2 R1199 radius/barrel (521+7) is captured at
+`C2R1199Intake-e8ee708e-v1`; original/API/full-output review and fresh current
+gates remain pending. The separate R1212 turret215+9 refresh was last running
+strict checking; no repeated older turret credit. Merge only independently
+approved compatible additions as one whole current Building plan. Offset owner,
+selection/name migration, new Rules fields and foreign interfaces retain separate
+reviews. Reassign only completed classes; recover locally when
+no deliverable is ready.
 
-C4 Scope12 still permits only the seven private declarations already reviewed
-in`C4R445ABIReview-120ed5d3-v1`. The synced global helpers47FCC0/51FC60 may use
-their exact new identities; no Leaf/seed wrappers.47F600's complete-callee and
-successor hold remains. All source/header/current strict/full-build gates apply.
-
-**Previous checkpoints.** c854c718 added two Building regions,938 body+22 padding,
-with all149 old selected sources/receipts and12810 unselected rows fixed, two own
-nonvirtual declarations and274 header consumers replayed in both full builds.
-ee8101fb normalized two existing helper identities with zero new credit.
-Earlier checkpoints and retained refusals remain in git/private evidence.
-Completed expanded outputs are archived locally only after every member is
-verified, keeping reports and executable. Existing SSH mirror verification is
-used when SMB is absent. Full recovery remains active and incomplete.
+**Previous checkpoints.** e8ee708e recovered a typed reset operation in the whole
+Building152 unit with zero new credit and unchanged startup data. c854c718 added
+Building 938+22; earlier exact checkpoints and refusals remain in git/private
+evidence. Existing SSH mirror transport verifies native files/configs/Git when
+SMB is absent. Expanded outputs are archived locally only after every member is
+verified, retaining reports and executable. Full recovery remains active/incomplete.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -231,6 +226,8 @@ background commands: use `/bin/cp -f` etc.
 14. Building fence traversal and upgrade animation are complete:938 body +22 padding.
 
 15. Existing44E570 reset identity cleanup is complete with zero new credit.
+
+16. BufferStraw Get and BufferPipe Put are complete:176 new body+16 padding; constructors/dtors still pending.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
