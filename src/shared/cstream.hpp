@@ -52,6 +52,8 @@ public:
         return Pointer;
     }
     operator IStream *() const { return Pointer; }
+    unsigned char operator==(int null_value) const; // actual checked-null operation004951D0
+
     void Release()
     {
         if (Pointer == 0) {
