@@ -36,7 +36,14 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 Updated 2026-10-25. The Claude session is owner again (user decision,
 2026-10-25); codex1's DirectDraw rendering probe 0x4957E0 (R1126, 386+14) has
-landed. Codex owner recovery had paused at the fully closed exact
+landed. Since then: Techno13 (Mac, Sonnet) TechnoClass, RadioClass and
+MissionClass::AI rounds; Objs13 (Mac, Sonnet) OverlayClass Read_INI/Load/slot 68
+and TeamTypeClass. The old queue items /GR tooling, Cell/BaseNodeClass with
+HouseClass::Detach and the bool returns of TeamClass 0x6B8FB0 / TechnoClass slot
+214 were already landed by the Codex owner (6e61ae62, 15fdd70c). Pending: a
+Techno13 rename batch (slots 199/263, Is_Busy, Unknown_00549C50, Display
+0x49E000) and an Objs13 TeamClass batch (0x6B3DF0 returns bool; no duplicate
+AITriggerTypeClass view). Lanes: Codex BOARD.md. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
 current queue and worker identities. No owner integration job is in flight.

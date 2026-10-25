@@ -588,6 +588,7 @@ public:
     int unknown_6cfb60();                                       // 0x006CFB60 (times ZFudgeTunnel)
     int unknown_6cfda0();                                       // 0x006CFDA0 (times ZFudgeCliff)
     bool unknown_6cf670();                                      // 0x006CF670 (ZFudgeBridge applies)
+    bool unknown_6cf820();                                      // 0x006CF820
     bool unknown_6d4180();                                      // 0x006D4180
     bool unknown_6d4310();                                      // 0x006D4310
     int unknown_6d5870();                                       // 0x006D5870 (anti-air strength of the secondary weapon / 50)
