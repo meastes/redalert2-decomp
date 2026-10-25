@@ -307,6 +307,7 @@ public:
     int unknown_4508c0();                                             // 0x004508C0 (a mask of the FirestormWall buildings next to this one, bit per facing/2)
     void unknown_44f730();                                            // 0x0044F730 (power restored: starts the Powered animations, creates the PoweredLight ones that are missing)
     void unknown_44f800();                                            // 0x0044F800 (power lost: stops the Powered animations, removes the PoweredLight ones)
+    bool Cell_Is_Impassable_Row_00453af0(CellClass const *cell); // 0x00453AF0, nonvirtual
     bool unknown_452be0();                                            // 0x00452BE0 (whether every cell of the foundation has the cell flag 0x400000)
     int unknown_451930();                                             // 0x00451930 (a radius in cells: PsychicDetectionRadius, a gap generator's, a sensor/cloak's, else the weapon's range)
     int unknown_4521e0(int arg1);                                     // 0x004521E0 (slot 254, then 0x006D86F0 when slot 203 holds)
