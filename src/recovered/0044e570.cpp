@@ -1,26 +1,9 @@
-// 0x0044e570: function not yet identified
-//
-// Body: 36 bytes (frozen inventory bound).
-// Referenced from 0 sites.
-// Ghidra prototype: void __fastcall FUN_0044e570(int param_1)
-//
-// Types and names are Ghidra placeholders (see shared/ghidra_types.hpp);
-// rename and retype as the purpose becomes known.
-//
-// seed-generated: tools/original_target/regenerate_seeds.py may rewrite this file;
-// delete this line when editing it by hand.
-#include "shared/ghidra_types.hpp"
+// 0x0044E570: clear the laser-fence post DWORD at +4EC when the global gate is zero.
+// Free/static ownership and the original developer name remain unknown.
+#include "shared/building.hpp"
 
-namespace seed_0044e570 {
-
-extern "C" undefined4 DAT_00a40774;
-
-void __fastcall FUN_0044e570(int param_1)
+void __fastcall Building_Reset_Fence_Progress_0044e570(BuildingClass *building)
 {
-    if ((DAT_00a40774 == 0) && (*(char *)(*(int *)(param_1 + 0x418) + 0x1358) != '\0')) {
-        *(undefined4 *)(param_1 + 0x4ec) = 0;
-    }
-    return;
+    if(!unknown_a40774 && building->Type->LaserFencePost)
+        building->unknown_4ec=0;
 }
-
-}  // namespace seed_0044e570
