@@ -35,48 +35,58 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** The standalone Building state-signature batch
-adds one region, 795 body bytes and 5 padding bytes. Its cumulative 137-source
-plan, shared-header stock `--build`, complete strict/raw/COFF output replay,
-canonical acceptance and separate fresh whole-file build passed:
-**12,935 regions /939,674 C/C++ body bytes (24.93% of .text) /104,773 padding**.
-The 4,485,392-byte executable matches the target SHA256. Proof:
-`build/class-work/Owner/BuildingState-bcfcd20e-r991-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** Header-free Aircraft97 adds three regions:
+1,423 body bytes in game methods +1 padding, and 136 library-derived COM support bytes
++8 padding. Total new C/C++ coverage is 1,559 body bytes +9 padding. The current
+97-source plan and separate 107-source diagnostic passed the stock checker and
+complete strict/raw/COFF output replay. Only the 97-region unit was canonically accepted; its
+separate fresh full build passed: **12,938 regions /941,233 C/C++ body bytes
+(24.97% of .text) /104,782 padding**. The 4,485,392-byte executable matches the
+target SHA256. Proof: `build/class-work/Owner/Aircraft-7f847ca0-r284-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-The sole header change makes 443D60's state parameter `int`. All 136 old source
-texts, complete physical receipts, paths, options, quality and optional metadata
-stay fixed; exactly three relocation names change from bool to int at 445620+575
-and 4490B0+32/+65. Their targets, addends and resolved original bytes stay exact.
-All 12,798 unselected rows and ordered references, CStream25/seed84, Matrix and
-310 other headers remain fixed. Unused bool availability and the old source
-annotation remain historical. No alias, overload, policy or acceptance tool change.
+All 94 old selected source texts/complete receipts/options/paths/quality/optional
+metadata stay fixed. All 12,841 unselected rows and ordered references, including
+canonical 107/pop1964, remain verbatim. All 311 headers, Building137/int-state,
+CStream25/seed84 and existing output policies remain fixed. Current-first scoped
+plans preserve every old availability value; historical raw reference order is
+not copied into canonical 107. No signature, alias, layout or acceptance tool change.
 
-All three actual Building-header consumers (25+98+137 sources) were replayed in
-both full builds: exactly three genuine int operands across two callers, one
-795+5 definition, no bool uses or hidden helper consumers. The original complete
-CFG, full-width stack input, ordered state/timer/flag reads and writes, Type
-indexing, real vtables and callers support the change. Source int versus enum or
-unsigned, void return and operation/owner spelling remain explicit hypotheses;
-unproved incoming-entry windows do not certify additional bounds.
+The additions are Aircraft destination setter 41A1C0/831+1, carryall passenger
+placement 416420/592+0 and the natural existing COM template 41B650/136+8. The
+latter is source-backed library support, not new game logic: its source includes
+canonical com_ptr.hpp; a real GUID temporary/assignment/destruction emits the
+existing CreateInstance definition. No explicit instantiation or helper anchor.
+Original full CFGs, ordered calls/stores, real RTTI/vtables, exact guarded 8-way
+switch path and successor-entry paths were checked. Caller-path evidence does
+not certify complete parent bounds or all incoming callers. Source names/types,
+void/HRESULT and class associations remain explicit hypotheses.
 
-**Next queue.** C3 R284 supersedes frozen R266 with a header-free MAIN97:
-setter831+1 and passenger592+0 game logic, plus136+8 library-derived COM support.
-Its independent retained intake/review and current composition remain owner
-gates. Compat107 stays diagnostic and canonical-verbatim; prior mission137 has
-zero repeated credit. R266's95/107 original/COFF review remains frozen evidence.
-Then review R990's separate factory-bib return-signature/body357+11 over current
-Building137. Never add overlapping totals or mix signature migrations. Other
-private interface requests retain their stated scopes below.
+All 204 checked regions and complete emitted output were replayed. The 107 plan
+was diagnostic only, with no canonical acceptance/regrouping. The header-free
+stock check built these units; the separate canonical build compiled all current
+groups and reproduced the whole file, with no new output allowance. Frozen
+R266/R284 intake refusals and corrected independent original reviews remain
+available. Earlier mission 137/1024+0 receives no repeated credit.
 
-**Previous checkpoints.** bcfcd20e added SavedMap query729+7 and Building gate,
-direction and Matrix785+15. 059a9961 added CStream destructors385+15 plus its
-zero-credit typed-null migration, with seed84 full output replay in both builds.
+**Next queue.** Review R990's separate factory-bib return-signature/body 357+11
+against current Building137, including its accepted slot129 operand. Its original
+357+11 CFG/AL return and single used operand are independently reviewed at
+`build/class-work/OwnerNext/BuildingR990Review-7f847ca0-v2/`; the current merge,
+strict shared-header build and canonical full build remain pending. Keep this
+signature migration alone. Other worker near misses and private interface
+requests retain their stated scopes below; new deliveries require current full
+unit plans and independent bounds/references. Never add overlapping packet totals.
+
+**Previous checkpoints.** 7f847ca0 added state443D60/795+5 and changed only three
+old operand names/two callers; both builds replayed all260 header-consumer bodies.
+bcfcd20e added SavedMap query729+7 and Building gate/direction/Matrix785+15.
+059a9961 added CStream385+15 plus zero-credit typed-null migration/seed84 replay;
 aec7efa4 added14 Building/Unit/Factory/Aircraft regions5301+91;55d6da51 DropList249+7;
 1a258ca4 refresh630+10;48468737 event684+4;92500193 harvesting477+3;b688a677 radial517+11;
-efe2154a Aircraft2719+113. Their exact builds/sync/notices/refusals remain in git
-and private evidence. Completed expanded outputs are losslessly archived locally
-after full byte verification, retaining final reports/executables. No repeated
+efe2154a Aircraft2719+113. Exact builds/sync/notices/refusals remain in git and
+private evidence. Expanded completed outputs are losslessly archived locally
+with every member verified and final reports/executables retained. No repeated
 credit or class/full-goal completion.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
@@ -193,8 +203,8 @@ background commands: use `/bin/cp -f` etc.
     Unit R135, Building event R752/refresh R783, DropList R500 and the compatible14-method batch are complete; never repeat earlier packet credit.
 
 12. C1 R656 CStream, SavedMap R676, compatible Building R989 and the isolated
-    R991/R950 int-state signature are complete. C3 setter and separate bib signature
-    remain queued. See above.
+    R991/R950 int-state signature and C3 R284 Aircraft97 are complete. The separate
+    bib signature remains queued. See above.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
