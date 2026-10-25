@@ -35,73 +35,68 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** Abstract15, Cargo14 and Radio26 add eight
-regions, 506 C/C++ body bytes and 70 padding bytes. All three current cumulative
-plans passed stock checks, complete strict/raw/COFF output replay, canonical
-acceptance and a separate fresh whole-file build: **12,956 regions / 943,434
-C/C++ body bytes (25.03% of .text) / 104,917 padding**. The 4,485,392-byte
-executable has target SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
-Proof: `build/class-work/Owner/C3-a61bd649-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** Building149 adds three regions, 821 C/C++ body
+bytes and 27 padding bytes. The current cumulative plan, shared-header stock
+`--build`, complete strict/raw/COFF output and all 272 header-consumer sources,
+canonical acceptance and separate fresh whole-file build passed: **12,959 regions
+/ 944,255 C/C++ body bytes (25.05% of .text) / 104,944 padding**. The 4,485,392-byte
+executable matches target SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Proof: `build/class-work/Owner/BuildingINI-59331472-r1101-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-All 47 old selected sources, complete physical receipts, paths, options,
-quality, optional metadata and used names remain fixed. All 12,901 unselected
-rows and ordered references are verbatim, including Aircraft97/compat107,
-Coop24/Building146 and CStream25/seed84. All 311 shared headers are unchanged;
-no signature, layout, vtable, alias, output-policy or acceptance-tool change.
-Two stale VectorClass ID comments in the unchanged Radio noinit source are
-recorded as shadowed by the preserved canonical and worker-plan bindings.
+All 146 old selected sources, complete physical receipts, paths, options,
+quality, optional metadata, signatures and used names stay fixed. All 12,810
+unselected rows and ordered maps remain verbatim, including Aircraft97/compat107,
+Coop24, Abstract15/Cargo14/Radio26 and CStream25/seed84. The only header additions
+are an INIClass forward declaration and one nonvirtual INI writer declaration.
+A real TREE/BASE/WORKER merge preserves every other current TREE byte, including
+bib bool, int-state, Matrix and cell-row. The old displaced comment was restored.
+All 310 other headers stay fixed; no layout, vtable, old-signature, alias, output
+policy or acceptance-tool change.
 
-The additions are Abstract As_Techno40DC20/67+13, Cargo detach4689F0/24+8,
-and Radio contact search636E30/56+8, index lookup636E70/46+2, available link
-636ED0/56+8, any contact636F10/37+11, grow link count636F40/68+12 and the
-naturally emitted scalar deleting destructor636F90/152+8. The body total
-separates 354 game helper bytes from 152 compiler-generated support bytes for
-the game class. Padding is separate. The classifier's 67-byte emitted C++ body
-contains 41 code bytes, 3 alignment bytes and 23 guarded table bytes; the switch
-metadata is preserved. Tables were not disassembled as instructions.
-Ordinary source preserves guard/kind order, linked-list stores, vector length,
-contact tests and grow/zero order. The existing inline destructor is emitted
-through the existing noinit constructor/vtable; no helper call, extra caller,
-instantiation anchor, mask, assembly or bound trim was added. Newly understood
-search/available-link operations have descriptive filenames.
+The additions are detector coverage438A60/276+12, INI wrapper44B200/79+1 and
+writer44B250/466+14. Ordinary typed source preserves player/vector reloads,
+count capture versus live-count loop distinctions, active/coordinate/radius
+read order, uint32 coordinate subtraction and radius wrapping, repeated cell
+queries, light/tag/facing reads, formatting/upgrade append order and normalized
+flag writes. Original strings and data remain external with zero source credit.
+The original full 816-byte BuildingLight constructor, its actual RTTI/vptr writes,
+return value and the Building+4D4 store establish the real light-object cast;
+that constructor remains unrecovered scaffolding and earns no source credit.
+Names, constness, free/static ownership, INI base/derived and reference/pointer
+spellings and ignored void return remain explicit source hypotheses.
 
-Independent original CFGs, guarded dispatch, fixed padding, canonical successor
-intervals and actual accepted Aircraft/Building caller paths support the bounds.
-Original Radio RTTI primary 7A88E8 slot 8 identifies the deleting destructor;
-slot 0 is not its destructor. The raw E70 CALL 4441E2 is an entry witness only,
-without a certified parent CFG/bound. Historical retained reports, accepted
-records and all actual COFF were replayed; absent historical raw files are not
-claimed verified. Fresh current 55 strict/raw/COFF and complete output passed.
-The separate full build compiled every canonical group; the same two existing
-A14 zero-credit policy contexts were independently replayed. Developer names,
-constness and source ABI spellings remain hypotheses where not unique.
-R410 supersedes R405/R391; no repeated round credit or full-class claim.
+Independent complete original CFGs and fixed NOPs support all three bounds.
+The psychic helper's successor is independently entered and its full 145+15
+extent ends at a canonical neighbor; its old allocator truncation is unused.
+The INI wrapper calls the writer, which ends at a canonical neighbor. Stated
+raw incoming windows do not certify their full parents or all incoming callers.
+Historical report-derived149 complete regions and every retained COFF section
+were replayed; absent historical raw/accepted files are not claimed verified.
+Fresh current149 strict/raw/COFF output and all three actual Building-header
+consumers (25+98+149 sources) were replayed in both full builds: exactly one full
+466+14 writer definition and its one genuine wrapper call, with no hidden uses.
+The same two existing A14 zero-credit policy contexts remain independently
+verified; no new output allowance, assembly, mask, trim or helper anchor.
 
-**Next queue.** Review C2's current-base R1100 header-free psychic helper and
-superseding R1101 psychic/INI pair packet. Sealed local intakes are
-`build/class-work/OwnerNext/C2R1100Intake-a61bd649-v1` and
-`C2R1101Intake-a61bd649-v1`; R1101 proposes three regions / 821 body + 27 padding
-and one nonvirtual writer declaration plus an INI forward declaration.
-Original-only review at `C2R1101Original-a61bd649-v2` verifies complete bounds,
-caller windows and real BuildingLight object provenance. Whole-output/header
-review and all fresh shared-header stock/canonical/full-build gates remain
-pending. Restore the displaced old header comment in the owner merge.
-R1100/R1101 overlap; never add their totals. Fence/reset/selection proposals and
-foreign interface requests remain separate. Take further exact cumulative
-packets from the active lanes; C3 Radio636830 and Aircraft418F10 remain misses.
-Reassign only completed classes; recover a class locally when the queue is empty.
-Keep signature migrations separate.
+**Next queue.** Take new exact cumulative packets from the active class lanes.
+C2 fence/reset/selection and foreign interface requests retain separate review
+scopes. C4 has sealed a 38-file R445 nine-interface review request on Windows;
+its local intake and original ABI/scope review remain pending. C1 may work only
+the two private stream methods described in Scope11 below. Otherwise, the selection's compiler-generated-name migration must land alone if
+approved. C3 Radio636830 and Aircraft418F10 remain misses until evidenced and
+accepted. Reassign only completed classes; recover a class locally when the
+landing queue is empty. Never add overlapping round totals.
 
-**Previous checkpoints.** a61bd649 added co-op provider338+14 and eight Building
-methods1000+40, with the sole new nonvirtual cell-row declaration and all 269
-header-consumer sources replayed twice. b76a2aa6 added bib357+11 alone, including
-one old used-name migration. dfa67213 added Aircraft1423+1 and library136+8;
-7f847ca0 added Building state795+5. Earlier exact checkpoints and retained
-refusals remain in git/private evidence. Completed expanded builds are archived
-locally only after every member is verified, retaining final reports/executables.
-The private sync script uses the existing SSH transport when SMB is absent and
-verifies raw copies, configs and native Git. Full recovery remains active.
+**Previous checkpoints.** 59331472 added eight Abstract/Cargo/Radio regions,
+506 body + 70 padding, with the 152-byte deleting-destructor support identified
+separately and the classifier's 23 table bytes explicitly preserved. a61bd649
+added co-op338+14 and Building1000+40 with one new cell-row declaration;
+b76a2aa6 added bib357+11 alone, including its used-name migration. Earlier exact
+checkpoints and retained refusals remain in git/private evidence. Completed
+expanded builds are archived locally only after every member is verified,
+retaining final reports/executables. Existing SSH mirror transport is used when
+SMB is absent, with native raw-byte/config/Git verification. Full goal remains active.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -138,6 +133,18 @@ C3 may also iterate the owned nonvirtual418F10 private declaration using existin
 Abstract types; no Rules1425/Cell/Bullet/foreign fields, slot126 or layout change.
 This grants private exploration only, with original bounds/source ABI evidence
 still required before canonical adoption.
+
+Scope11 at `BufferStreamsOriginal-59331472-v1` permits C1 private recovery of
+BufferStraw::Get773840 and BufferPipe::Put773730 outside its address lane.
+Owner independently verified the original RTTI names, primary Straw/Pipe bases,
+3/5 vtable slots and both observed 88-byte CFGs with +C/+10/+18 field accesses.
+Use existing Straw/Pipe/Buffer types and propose fresh derived-header copies.
+1C is a minimum observed prefix, without a certified allocation/class size;
+complete boundaries, padding and source ABI still need review before adoption.
+No constructor/destructor implementation, reserved display/INI caller source,
+dummy emitter or manual compiler-helper call is authorized. The deleting
+destructors49ED60/49EDD0 remain pending genuine original emitting units.
+This is private scope only, with zero canonical approval or byte credit.
 
 Other C2 Tactical/Techno/BuildingType and C4 Tube/Foot/House requests remain
 separate evidence reviews. Retrieve local frozen files and message workers
@@ -220,7 +227,8 @@ background commands: use `/bin/cp -f` etc.
     R991/R950 int-state signature, C3 R284 Aircraft97 and the isolated R990 bib
     signature, co-op player-score provider and current Building extensions are complete.
     C3 R385 Abstract, R394 Cargo and cumulative R410 Radio are complete at the
-    current checkpoint. New deliveries and interface requests retain their gates.
+    59331472 checkpoint. C2 R1101 psychic/INI is complete at the current checkpoint.
+    New deliveries and interface requests retain their gates.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
