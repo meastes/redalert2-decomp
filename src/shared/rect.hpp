@@ -28,6 +28,7 @@ class Rect {
 public:
     Rect() {}
     Rect(int x, int y, int width, int height) : X(x), Y(y), Width(width), Height(height) {}
+    Rect(Point2D const &point, int width, int height);
 
     bool Is_Valid() const { return Width > 0 && Height > 0; }
 
