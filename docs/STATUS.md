@@ -149,6 +149,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `59331472` | 2026-10-25 10:46 -0500 | 12,956 | 943,434 | +506 | 1,202 |
 | `120ed5d3` | 2026-10-25 11:28 -0500 | 12,959 | 944,255 | +821 | 1,161 |
 | `ee8101fb` | 2026-10-25 13:03 -0500 | 12,959 | 944,255 | +0 | 0 |
+| `c854c718` | 2026-10-25 13:39 -0500 | 12,961 | 945,193 | +938 | 1,534 |
 
 <!-- /generated:status -->
 
@@ -156,7 +157,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/Owner/BuildingFenceAnimation-ee8101fb-v1/landing/fresh-build/`)
+  fresh complete build (`build/class-work/Owner/ResetBuilding152-c854c718-v1/landing/fresh-build/`)
   compiles all 12,961 accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain
