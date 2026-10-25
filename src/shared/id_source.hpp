@@ -7,6 +7,8 @@
 // random.hpp here renumbers every unit's static initializers: Random3Class's
 // static members take compiler counter values), the difficulty at +0x60C
 // (Trigger.cpp), the theater at +0x838 (AnimType.cpp).
+template <class T> class TypeList;
+class TechnoTypeClass;
 class Random2Class;
 class Cell;
 template <class T> class TTimerClass;
@@ -26,6 +28,13 @@ public:
     // The elapsed game-time timer (ApplicationClass slot 7, 0x00426E00; declared by
     // accessor like Random(): the template lives in shared/comm_buffer.hpp).
     TTimerClass<SystemTimerClass> &Elapsed_Time() { return *(TTimerClass<SystemTimerClass> *)((char *)this + 0x614); }   // +0x614
+
+    // Original TypeList vptrs/28-byte stride verified at0066112F/1187/11DF.
+    // Complete types and inline definitions stay in the collection unit;
+    // this widely included header keeps the original opaque physical storage.
+    TypeList<TechnoTypeClass *> &Loadout_Types_2254();
+    TypeList<int> &Loadout_Limits_2270();
+    TypeList<int> &Loadout_Counts_228c();
 
     int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
     char unknown_004[0x60C - 0x4];
