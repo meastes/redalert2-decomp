@@ -282,6 +282,8 @@ public:
     bool unknown_44d900(BuildingTypeClass *upgrade, HouseClass *house);        // 0x0044D900 (whether the upgrade type may power up this building; PowersUpToLevel)
     static void unknown_44df40();                                     // 0x0044DF40 (unknown_44dbe0's work for every laser fence post)
     void unknown_44ab00();                                            // 0x0044AB00 (the house's flags: the OR of the +0x1A8 of its Radar buildings)
+    void unknown_44e260(int facing, bool enabled); // 0x0044E260, nonvirtual RET8
+    bool Advance_Upgrade_Animation_0044c5d0(); // 0x0044C5D0, nonvirtual hypothesis
     void Write_Structure_INI_0044b250(INIClass &ini); // 0x0044B250, nonvirtual
     bool unknown_44c860();                                            // 0x0044C860 (removes the last upgrade; true when there was one)
     void unknown_44d0f0(int value, int frame);                        // 0x0044D0F0 (the animations whose type has +0x318 take the value and frame; all take the layer)
