@@ -35,83 +35,55 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** DropList R500 adds the copy constructor at
-004A5390: **249 body bytes + 7 padding**. One complete 25-item plan joins the
-previous complete 20- and 4-item cohorts without changing their source or fixed
-receipts. Strict checking with the sole merged gadget.hpp declaration and
-mandatory stock --build, canonical acceptance, and a separate fresh whole-file
-build passed: **12,914 regions / 931,679 C/C++ body bytes (24.71% of .text) /
-104,640 padding**. The 4,485,392-byte executable matches the target SHA256.
-Proof: `build/class-work/Owner/DropList-1a258ca4-r500-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** The compatible Building/Unit/Factory/Aircraft batch
+adds **14 regions /5,301 body bytes +91 padding**. Four complete canonical plans
+(Building133, Unit78, Factory34, Aircraft94) passed; the real Aircraft107 plan was
+checked only as a diagnostic. Stock `--build`, actual COFF/raw/all-output replay,
+canonical acceptance and a separate fresh whole-file build passed:
+**12,928 regions /936,980 C/C++ body bytes (24.85% of .text) /104,731 padding**.
+The 4,485,392-byte executable matches the target SHA256. Proof:
+`build/class-work/Owner/Combined-55d6da51-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-All 24 old receipts and 12,889 unselected rows remain fixed. Only the owned
-nonvirtual copy-constructor declaration changed gadget.hpp; all other 310 headers
-remain exact. Removing that line restores TREE byte-for-byte, and the real
-TREE/BASE/WORKER merge was independently reproduced. The actual old dependency
-census found 30 whole groups/1,072 sources; the stock build checked all 2,393 final
-compile groups. Retained actual raw population/COFF/aggregate and independent
-replay cover all 25 complete original bodies, 33 actual functions and 73 semantic
-sections. Original 249+7 bounds/base/member copies/RET4 are reviewed; original
-owner/const spelling remain hypotheses and no genuine incoming caller was proved.
+All 325 old selected fixed receipts and 12,589 unselected rows are preserved;
+the 107 diagnostic rows retain their original grouping and ordered maps. The two
+minimal Building/Aircraft header merges preserve all 309 other headers. Stock
+checks covered 446 complete regions, 1,077 actual functions and 2,335 semantic
+sections; all 2,393 whole compile groups and 311 headers were verified. Only the
+two unchanged zero-credit A14 classifications remain; no acceptance policy,
+alias, original bound or compiler-output allowance changed. Building's old
+unused int-slot287 availability stays intact; no accepted mangling was rewritten.
 
-The stock checker and full build succeeded. Its wrapper subsequently refused a
-list-versus-dict summary error. Preserve the failed PROCESS/refusal unchanged;
-DropListR500SummaryRecovery-1a258ca4-v1 records the actual exit 1, correct singleton
-list, complete output replay and unchanged two zero-credit A14 classifications.
-No compiler rerun, new allowance, alias, mask, bound or production-policy change.
-Commit/sync/all-four direct notice receipts belong beside VERIFIED.json.
+The batch includes R880's nine remaining Building methods and R896's animation
+detach 748+4, UnitR205's two disguise methods 704+16, FactoryR578 Save 101+11, and
+AircraftR168 mission137 1024+0 (including 20 switch bytes). Animation detach keeps
+all 28 switch bytes; old Unit 688/48 and Aircraft4174B0/36 table metadata stay fixed.
+Sources use class directories, descriptive filenames and operation comments;
+original ABI/name hypotheses and broader held interfaces remain explicit.
 
-**Next queue.** Reconcile frozen later deliveries against the committed TREE,
-prefer the latest reviewed cumulative whole unit, and batch compatible units.
-BuildingR880, UnitR205, FactorySaveR578 and AircraftR168 remain unaccepted below;
-shared proposals still need their explicit review/merge and fresh full gates.
-Never repeat event/radial/refresh/DropList credit. Signature batches that rewrite
-accepted manifest manglings still land alone. Keep cumulative plans and misses.
+**Next queue.** Continue with C1R656 CStream's isolated definition/owner/source-
+quality migration and two destructors 385+15; its seed population45 has 85 rows,
+leaving 84 after4951D0 migrates. Review sole checked-null declaration, old pending
+flush 41+7 and complete remaining seed compile context. Then SavedMapR676's
+header-free 23-item query 729+7 and the latest compatible Building cumulative
+packet: R949 adds gate 93+3 and direction 260+12; R952 also adds Matrix 432+0 with
+one owned Matrix forward/output-reference proposal. Frozen intake/original review
+is `OwnerNext/BuildingR949R952OriginalReview-55d6da51-v1`; current-tree composition,
+ABI/header review and fresh gates remain. R676's 22 raw old body-key omissions are
+explicit provenance; retain their exact current extents when composing.
 
-Later intakes and original reviews are references, not accepted increments:
+R950 additionally changes the 443D60 int-state prototype and one accepted slot129
+used symbol at 00445620+575. That signature batch must land alone, after its own
+ABI/reference review. All cumulative packets overlap; never add their totals.
+Keep CStream/Matrix/other pending interface proposals separate until reviewed.
 
-- BuildingR880Intake-48468737-v2:156 published inputs/174 copies, current
-  worker132 strict and retained actual artifacts. Ten pending3,354+70 versus
-  R752 include refresh; after R783 only nine2,724+60 remain new. Owned finder/
-  refresh declarations, frame comment and Building slot287 bool proposal still
-  need explicit header/ABI review and fresh current full gates. It supersedes
-  R812/R875 cumulative comparisons, never additive.
-- BuildingR881Intake-48468737-v2:139 inputs/155 copies, overlapping header-free
-  current125 strict packet with sensor452940/327+9, companion452A90/327+9 and
-  assault4536D0/373+11, total1,027+29. It overlaps R880; accept each address once.
-  Its stale raw122 cohort must gain current refresh from TREE before use.
-- UnitR205Intake-48468737-v1:80 published inputs/103 copies, actual strict
-  artifacts retained, worker 78/current canonical 76. Pending disguise709EC0
-  537+7 and target709C70 167+9. The first original review is
-  UnitR171OriginalReview-92500193-v1; the second is
-  UnitR205OriginalReview-48468737-v1 (genuine slots255/256, complete 57 reachable
-  instructions, two RET4 and9 NOPs). No header delta belongs to R205. Broader
-  Techno target compatibility remains a hypothesis; current owner gates remain.
-- AircraftR168Intake-48468737-v1:205 inputs/234 copies, worker whole 94+107/201
-  strict, actual objects/aggregates/raw reports retained. Mission137414D90 adds
-  1,024+0 including20 switch bytes. AircraftR168OriginalReview-48468737-v1 proves
-  genuine slot137, accepted successor slot146, all296 reachable code instructions
-  and five-way table. CargoABIReview independently observes197 reachable helper
-  instructions/three RET0 exits and the genuine ECX/no-stack-argument caller;
-  no certified full cargo-helper bound is claimed. Two own declarations still
-  require explicit merge/full gates; no Rules/Cell/Bullet overlay or credit.
-- FactorySaveR578Intake-92500193-v1:124 inputs/125 copies, whole 34/33old plus
-  Save4B9B90/101+11, no header delta. Original review verifies genuine
-  IPersistStream slot6 and46 reachable instructions/RET12/11 NOPs. Element-write
-  failure returns S_OK; base/count-write failures propagate. Actual-output
-  replay/current gates remain.
-
-**Previous checkpoints.** 1a258ca4 R783 added refresh 630+10 after strict 123,
-mandatory header build, separate canonical exact build, verified Windows mirror
-and four notices. Its original ledger-wrapper refusal and explicit existing-policy
-recovery remain frozen. 48468737 R752 added event 684+4; its postaccept metadata
-refusal/forward recovery remains preserved without reacceptance. 92500193 UnitR135
-added harvesting 477+3; b688a677 R725 landed radial 517+11 alone with zero-credit
-callback migration; efe2154a AircraftR96 added 2,719+113/12. Details and failed,
-diagnostic or historical evidence remain in git and frozen private proof folders.
-Completed expanded builds are losslessly archived, retaining executable and final
-receipts in place. No repeated credit or class/full-goal completion.
+**Previous checkpoints.** 55d6da51 added DropList copy 249+7; its failed wrapper
+and explicit LIST-summary recovery stay frozen. 1a258ca4 added refresh 630+10;
+48468737 event 684+4; 92500193 harvesting 477+3; b688a677 radial 517+11;
+efe2154a Aircraft 2719+113. Their exact builds/sync/notices and original refusals
+remain in git and private evidence. Completed expanded outputs are losslessly
+archived after byte verification, retaining final reports/executables in place.
+No repeated credit or class/full-goal completion.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -210,7 +182,10 @@ background commands: use `/bin/cp -f` etc.
     six new/1094body and fresh exact12,881; R14 supersedes R3.
 11. R449 collection, Rect/Aircraft/Unit/Building follow-ons and R470/R698/UnitR75:
     complete at the current exact checkpoint above. Building R725 is now complete;
-    Unit R135, Building event R752/refresh R783 and DropList R500 are complete; reconcile later deliveries; never repeat earlier packet credit.
+    Unit R135, Building event R752/refresh R783, DropList R500 and the compatible14-method batch are complete; never repeat earlier packet credit.
+
+12. C1 R656 CStream isolated migration, then SavedMap R676 and compatible latest
+    Building additions; R950 signature rewrite remains separate. See current queue above.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),

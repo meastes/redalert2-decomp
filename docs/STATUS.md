@@ -10,10 +10,10 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 12,914 |
-| Matched C/C++ body bytes | 931,679 (24.71% of .text) |
-| Frozen padding bytes | 104,640 |
-| Original .text scaffold bytes | 2,733,486 |
+| Accepted regions | 12,928 |
+| Matched C/C++ body bytes | 936,980 (24.85% of .text) |
+| Frozen padding bytes | 104,731 |
+| Original .text scaffold bytes | 2,728,094 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 522 |
 
@@ -138,6 +138,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `92500193` | 2026-10-25 00:54 -0500 | 12,911 | 930,116 | +477 | 949 |
 | `48468737` | 2026-10-25 01:47 -0500 | 12,912 | 930,800 | +684 | 778 |
 | `1a258ca4` | 2026-10-25 02:46 -0500 | 12,913 | 931,430 | +630 | 642 |
+| `55d6da51` | 2026-10-25 03:26 -0500 | 12,914 | 931,679 | +249 | 374 |
 
 <!-- /generated:status -->
 
@@ -145,8 +146,8 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/OwnerTechno8/owner-runs/owner-techno8-811a804a/landing/fresh-build/`)
-  compiles all 12,584 accepted sources and reproduces every supplied byte; raw linker output
+  fresh complete build (`build/class-work/Owner/Combined-55d6da51-v1/landing/fresh-build/`)
+  compiles all 12,928 accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain
   scaffold with zero library exceptions; 16 instruction/data-conflict bytes and

@@ -237,7 +237,7 @@ public:
     virtual void unknown_slot284(Point2D const &point, Rect const &bounds);  // slot 284 0x0043ABD0 (draws; ret 8)
     virtual UnknownFacingDir unknown_slot285(AbstractClass *target);  // slot 285 0x0043BBD0 (ret 8: the direction to a target)
     virtual int unknown_slot286(int arg1, int arg2, int arg3, int arg4);  // slot 286 0x0043E270
-    virtual int unknown_slot287();                                    // slot 287 0x00444580
+    virtual bool unknown_slot287();                                    // slot 287 0x00444580
     virtual void unknown_slot288(Cell cell);                            // slot 288 0x00450550
     virtual void unknown_slot289(Cell cell);                            // slot 289 0x00450400
     virtual void unknown_slot290(Cell cell);                            // slot 290 0x004507B0
@@ -260,8 +260,9 @@ public:
     void unknown_4397c0();                                            // 0x004397C0 (slot 60 on each of unknown_49c, then clears them)
     void unknown_440140(Cell const *cell, bool arg2);           // 0x00440140 (slot 77, action 1)
     CoordStruct unknown_44ed60(int weapon, bool arg2);                // 0x0044ED60 (the voxel barrel's fire coordinate; slot 43)
-    int unknown_43be20();                                             // 0x0043BE20 (the drawing palette/converter for slot 68; hypothesis)
+    int unknown_43be20();                                             // 0x0043BE20 selects SHP frame from stage/state, health and occupants
     void unknown_4454b0();                                            // 0x004454B0 (weapons factory guard step; slot 129)
+    BuildingClass *unknown_44ddb0(int facing, bool through_fences, int max_range); // 0x0044DDB0, RET12; arg2 read as byte
     void unknown_44dc40(int arg1);                                    // 0x0044DC40 (laser fence post; slot 52)
     void unknown_4513b0();                                            // 0x004513B0 (slot 52, when slot 31 fails)
     void unknown_44cfd0(int index);                                   // 0x0044CFD0 (-2: all of unknown_454)
