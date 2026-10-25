@@ -33,6 +33,7 @@
 
 class InfantryClass;
 class Matrix3D;
+class INIClass;
 class BuildingClass;
 
 extern bool unknown_flag_a40958;        // 0x00A40958
@@ -281,6 +282,7 @@ public:
     bool unknown_44d900(BuildingTypeClass *upgrade, HouseClass *house);        // 0x0044D900 (whether the upgrade type may power up this building; PowersUpToLevel)
     static void unknown_44df40();                                     // 0x0044DF40 (unknown_44dbe0's work for every laser fence post)
     void unknown_44ab00();                                            // 0x0044AB00 (the house's flags: the OR of the +0x1A8 of its Radar buildings)
+    void Write_Structure_INI_0044b250(INIClass &ini); // 0x0044B250, nonvirtual
     bool unknown_44c860();                                            // 0x0044C860 (removes the last upgrade; true when there was one)
     void unknown_44d0f0(int value, int frame);                        // 0x0044D0F0 (the animations whose type has +0x318 take the value and frame; all take the layer)
     bool unknown_44d7d0();                                            // 0x0044D7D0 (a gate not in mission 24, or not settled, is sent to mission 24; true for a non-gate or an open gate)
