@@ -11,8 +11,8 @@
 | [classes/BuildingClass](../src/recovered/classes/BuildingClass/) | 140 | 29,735 | 140 | 0x00438A60–0x004D3450 |
 | [classes/FootClass](../src/recovered/classes/FootClass/) | 103 | 22,055 | 99 | 0x0041B470–0x004CDE10 |
 | [classes/InfantryClass](../src/recovered/classes/InfantryClass/) | 80 | 21,910 | 80 | 0x004D3390–0x00509810 |
+| [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 142 | 16,197 | 139 | 0x0041B410–0x006D9750 |
 | [classes/UnitClass](../src/recovered/classes/UnitClass/) | 67 | 15,409 | 67 | 0x004D3510–0x0070A330 |
-| [classes/TechnoClass](../src/recovered/classes/TechnoClass/) | 138 | 14,716 | 135 | 0x0041B410–0x006D9750 |
 | [classes/AircraftClass](../src/recovered/classes/AircraftClass/) | 71 | 13,791 | 71 | 0x004139F0–0x004D34D0 |
 | [classes/HouseClass](../src/recovered/classes/HouseClass/) | 89 | 12,719 | 89 | 0x004D3590–0x004F6BA0 |
 | [classes/CCINIClass](../src/recovered/classes/CCINIClass/) | 80 | 12,184 | 80 | 0x004696B0–0x0046CA80 |
@@ -37,9 +37,9 @@
 | [classes/WaveClass](../src/recovered/classes/WaveClass/) | 27 | 5,184 | 27 | 0x004D3090–0x00724600 |
 | [classes/PlanningNodeClass](../src/recovered/classes/PlanningNodeClass/) | 53 | 5,093 | 53 | 0x00610440–0x0061A060 |
 | [classes/MSChoice](../src/recovered/classes/MSChoice/) | 72 | 4,912 | 72 | 0x005B16E0–0x005B2B70 |
+| [classes/TeamTypeClass](../src/recovered/classes/TeamTypeClass/) | 27 | 4,814 | 27 | 0x004D3990–0x006C0280 |
 | [classes/WideString](../src/recovered/classes/WideString/) | 40 | 4,730 | 40 | 0x0076F9B0–0x00771580 |
 | [classes/DSurface](../src/recovered/classes/DSurface/) | 33 | 4,655 | 33 | 0x004AA4A0–0x004B14F0 |
-| [classes/TeamTypeClass](../src/recovered/classes/TeamTypeClass/) | 25 | 4,619 | 25 | 0x004D3990–0x006C0280 |
 | [classes/HouseTypeClass](../src/recovered/classes/HouseTypeClass/) | 23 | 4,609 | 23 | 0x004D3890–0x004FB6D0 |
 | [persistence](../src/recovered/persistence/) | 34 | 4,318 | 34 | 0x006580C0–0x00659140 |
 | [classes/IPXManagerClass](../src/recovered/classes/IPXManagerClass/) | 54 | 4,305 | 54 | 0x00525030–0x00527850 |
@@ -78,6 +78,7 @@
 | [classes/TaskForceClass](../src/recovered/classes/TaskForceClass/) | 23 | 2,275 | 23 | 0x004D3910–0x006B71B0 |
 | [classes/MSVQAnim](../src/recovered/classes/MSVQAnim/) | 10 | 2,268 | 10 | 0x005ADBA0–0x005AFDF0 |
 | [classes/EMPulseClass](../src/recovered/classes/EMPulseClass/) | 17 | 2,249 | 12 | 0x004B4B60–0x004B5410 |
+| [classes/MissionClass](../src/recovered/classes/MissionClass/) | 43 | 2,236 | 42 | 0x004CDDE0–0x00595130 |
 | [classes/ScriptTypeClass](../src/recovered/classes/ScriptTypeClass/) | 19 | 2,212 | 19 | 0x004D3A10–0x00669310 |
 | [classes/SuperClass](../src/recovered/classes/SuperClass/) | 18 | 2,166 | 18 | 0x004D4190–0x0069ECD0 |
 | [classes/WWKeyboardClass](../src/recovered/classes/WWKeyboardClass/) | 20 | 2,081 | 20 | 0x00532130–0x00532E60 |
@@ -91,6 +92,7 @@
 | [classes/TabClass](../src/recovered/classes/TabClass/) | 26 | 1,770 | 25 | 0x006A0460–0x006A20B0 |
 | [classes/AircraftTypeClass](../src/recovered/classes/AircraftTypeClass/) | 24 | 1,745 | 24 | 0x0041BC90–0x004D3CD0 |
 | [word_storage](../src/recovered/word_storage/) | 15 | 1,739 | 15 | 0x0046CE20–0x006C03E0 |
+| [classes/RadioClass](../src/recovered/classes/RadioClass/) | 19 | 1,737 | 19 | 0x006368C0–0x00636F90 |
 | [classes/BuildingLightClass](../src/recovered/classes/BuildingLightClass/) | 17 | 1,689 | 17 | 0x00434090–0x004D2F50 |
 | [classes/CDFileClass](../src/recovered/classes/CDFileClass/) | 15 | 1,669 | 13 | 0x00401950–0x0051AD10 |
 | [classes/CD](../src/recovered/classes/CD/) | 7 | 1,646 | 7 | 0x0046E4A0–0x004985C0 |
@@ -139,7 +141,6 @@
 | [classes/ConnectionPointClass](../src/recovered/classes/ConnectionPointClass/) | 10 | 1,062 | 9 | 0x004926B0–0x00492AD0 |
 | [classes/SideClass](../src/recovered/classes/SideClass/) | 11 | 1,051 | 11 | 0x004D3810–0x0067B1F0 |
 | [classes/TemporalClass](../src/recovered/classes/TemporalClass/) | 13 | 1,039 | 13 | 0x006E1E70–0x006E2A20 |
-| [classes/MissionClass](../src/recovered/classes/MissionClass/) | 42 | 1,032 | 41 | 0x004CDDE0–0x00595130 |
 | [classes/VectorClass_TerrainTypeClass_ptr](../src/recovered/classes/VectorClass_TerrainTypeClass_ptr/) | 16 | 1,032 | 13 | 0x004D5480–0x00654A00 |
 | [classes/VQAClass](../src/recovered/classes/VQAClass/) | 25 | 1,019 | 25 | 0x0071C8A0–0x0071D7B0 |
 | [classes/SHAEngine](../src/recovered/classes/SHAEngine/) | 4 | 1,006 | 4 | 0x00674BF0–0x00674E60 |
@@ -201,7 +202,6 @@
 | [classes/MSShapeAnim](../src/recovered/classes/MSShapeAnim/) | 8 | 668 | 7 | 0x005AC6A0–0x005AFCC0 |
 | [classes/FlyLocomotionClass](../src/recovered/classes/FlyLocomotionClass/) | 16 | 666 | 16 | 0x004BC190–0x004BFB00 |
 | [classes/WorldDominationTour__Territory](../src/recovered/classes/WorldDominationTour__Territory/) | 8 | 666 | 8 | 0x00730B80–0x00731290 |
-| [classes/RadioClass](../src/recovered/classes/RadioClass/) | 13 | 665 | 13 | 0x006368C0–0x00636F90 |
 | [classes/CDownloadEventSink](../src/recovered/classes/CDownloadEventSink/) | 7 | 664 | 7 | 0x007668A0–0x00766B20 |
 | [classes/DynamicVectorClass_BuildingTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_BuildingTypeClass_ptr/) | 10 | 650 | 9 | 0x004D5490–0x006DF8B0 |
 | [classes/DynamicVectorClass_VoxelAnimTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_VoxelAnimTypeClass_ptr/) | 10 | 650 | 9 | 0x004D56D0–0x006DF890 |
@@ -1115,7 +1115,7 @@
 | [classes/MovieHandle](../src/recovered/classes/MovieHandle/) | 1 | 7 | 1 | 0x005A1BA0–0x005A1BA0 |
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 
-1108 directories, 12982 regions. Generated by `tools/original_target/source_index.py`.
+1108 directories, 12995 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 

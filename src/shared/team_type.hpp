@@ -65,6 +65,8 @@ public:
     static void __fastcall Read_Scenario_INI(CCINIClass &ini, int is_global);   // 0x006BFBA0
     static void __fastcall Write_Scenario_INI(CCINIClass &ini, int is_global);  // 0x006BFCA0
     Cell Waypoint_Location() const;                               // 0x006BFA90 (the waypoint's cell; hypothesis)
+    TeamClass *Create_One_Of(HouseClass *house);                  // 0x006BEC80 (a new team of this type; hypothesis)
+    Cell Transport_Waypoint_Location() const;                     // 0x006BFAD0 (the transport waypoint's cell; hypothesis)
     void unknown_func_6c0110(int value) const;                      // 0x006C0110 (each team of this type)
     TeamClass *Find_Team() const;                                   // 0x006C0150 (first team of this type)
 
