@@ -35,131 +35,132 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** Building R752 adds object-action event handling
-at 0043FD30: one new region, **684 body bytes + 4 padding**. One complete
-122-item plan passed strict checking, canonical acceptance and a separate fresh
-whole-file build: **12,912 regions / 930,800 C/C++ body bytes (24.69% of .text)
-/ 104,623 padding bytes**. The complete 4,485,392-byte executable matches the
-target SHA256. Proof: `build/class-work/Owner/Building-92500193-r752-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** Building R783 adds animation-state refresh at
+00453450: **630 body bytes + 10 padding**, one complete current 123 plan.
+Strict checking with the merged shared header and mandatory stock --build,
+canonical acceptance, and a separate fresh whole-file build all passed:
+**12,913 regions / 931,430 C/C++ body bytes (24.71% of .text) / 104,633 padding**.
+The 4,485,392-byte executable matches the target SHA256. Proof:
+`build/class-work/Owner/Building-48468737-r783-v1/landing/VERIFIED.json`.
 Full source recovery and native adaptation remain incomplete.
 
-All 121 previous Building receipts stay fixed: source paths/bytes, exact optional
-semantic and switch metadata, options, natural symbols, used references,
-complete extents and source quality. All 12,790 unselected old rows stay verbatim,
-including Unit76 and the remaining 25 seed siblings. The existing 451BE0 callback
-keeps its legacy path, natural _$E54, hand-written quality, 1+15 extent and empty
-operands. Radial and callback earn zero repeated credit. All 311 headers remain
-byte-identical; no migration, alias, output allowance, mask or bound change.
+All 122 old Building receipts, including event43FD30, radial4519D0 and callback
+451BE0, stay fixed: source paths/bytes, exact optional semantic/switch keys,
+options, quality, natural symbols, used operands and full body/padding extents.
+All 12,790 unselected old rows and existing population records remain unchanged.
+Callback retains its legacy path, natural _$E54, hand-written quality, full 1+15
+and empty operands; it earns no repeated credit. No migration or new allowance.
 
-Fresh actual artifacts retain the raw population, aggregate and COFF. Independent
-replay verifies all 122 complete original extents, 159 actual functions
-and 338 nonempty semantic sections under unchanged stock rules. Prelaunch
-code/input pins were written before the real driver started. Preserve the sealed
-AfterUnitR135BuildingR752Framework-v1, StockFramework-v1, LandingFramework-v1,
-root reviews and STOCK_SOURCE_VERIFIED.json. The stale raw R752 plan supplied
-118 old members; composition supplied the three current companions from TREE.
-Historical R750 same-source callback evidence never substituted for fresh output.
-Root review v1 indexes that included their own empty file were refused; v2
-indexes preserve the same reviewed code/logs with corrected membership. Runtime
-pins, checked inputs and actual compiler output were unchanged.
-Canonical accept122 succeeded, then the landing driver refused a missing
-new_entries metadata key before the build. Preserve that failed run. Forward
-recovery checked the complete accepted tree and previously unreached config/
-inventory branch using the explicit new-receipt keys, without reacceptance or
-policy changes, then ran the required separate fresh whole build.
+Only building.hpp changed: the owned noarg nonvirtual refresh declaration and
+one blank line. Actual TREE/BASE/WORKER merge was independently reproduced;
+removing the insertion restores TREE byte-for-byte. All 310 unrelated headers
+stay exact,311 total. Actual dependency census found three complete affected
+compile groups/245 old sources. The mandatory stock full build verified all
+current groups, not just those consumers; no guessed compatibility acceptance
+plan was added. Keep the actual raw population/COFF/aggregate, complete stock
+build/compile receipts and independent all-output replay: 160 actual
+functions/340 nonempty semantic sections. Prelaunch code/input pins
+preceded the real driver. Source-only and historical120 proofs earn no credit.
 
-Original vtable slot78, the full 207-instruction event body and 684+4 bounds were
-independently verified. Ordered packed-event construction/queue copies, timestamps,
-count/tail updates, independent action4 calls and signed Cell conversion survive.
-Action names, source ownership, parameter/return ABI spelling and semantic names
-remain bounded hypotheses. Existing stock kept-elsewhere output earns no credit.
-The empty overlay needs no stock --build; separate canonical whole-file exactness
-is mandatory. Commit/sync/all-four notice receipts belong beside VERIFIED.json.
+Original630+10 bounds and205-instruction body were independently reviewed.
+The two direct CALL-byte witnesses are verified; full parent-entry provenance
+remains unproved. Class ownership, void-return spelling and names remain source
+hypotheses. Existing ??_H kept-elsewhere classification adds no new allowance.
+The root reviewed complete guard-tail/config/inventory paths with explicit
+selected-new receipt keys. Commit/sync/all-four direct notice receipts belong
+beside VERIFIED.json. Preserve sealed composer, stock/landing adapters, root
+reviews and actual proof folders; no production acceptance/build policy changed.
+The first stock audit wrapper incorrectly required an empty executable-wide
+output ledger; its refusal and sealed runtime remain intact. Recovery replays the
+two existing A14 zero-credit helper omissions with unchanged production classify,
+complete actual COFF/source/header/compiler pins and frozen original evidence.
+Their full records equal the preceding checkpoint apart from temporary paths.
+No additional output allowance, mask, binding or acceptance change was introduced.
 
-**Next queue, in order.** Freeze the committed TREE and compose complete
-current cohorts:
+**Next queue, in order.** Freeze the committed TREE and compose complete cohorts:
 
-1. C2 R783 refresh 453450/630+10: frozen in
-   LaterIntakes-7570d6d0-v2/codex2-r783. BuildingLaterReviews-efe2154a-v1/a2
-   independently verifies the old119, actual120/157 functions/334 sections,
-   complete original205-instruction body, literal bounds and sole owned
-   nonvirtual declaration. Preserve all current122, event, radial and callback.
-   The two original CALL-byte witnesses are verified; full parent-entry
-   provenance remains unproved. Merge TREE/BASE/WORKER, then stock --build.
-2. C1 R500 DropList copy 4A5390/249+7: same frozen intake root. Independent
-   DropListR500Review-7570d6d0-v1 verifies old24, actual25/33 functions/73
-   sections, aligned full body after the false interior Ghidra entry and the
-   sole copy-constructor declaration. Const spelling and incoming-caller
-   provenance remain hypotheses. Fresh current whole25/merged-header --build
-   and separate canonical exact build remain required.
+1. C1 R500 DropList copy4A5390/249+7 in
+   LaterIntakes-7570d6d0-v2/codex1-r500. Independent
+   DropListR500Review-7570d6d0-v1 verifies old 24, actual 25/33 functions/73
+   sections, aligned full body after the false interior Ghidra entry, and sole
+   copy-constructor declaration. Const spelling/incoming-caller provenance
+   remain hypotheses. Fresh whole 25/merged-header --build and separate
+   canonical whole-file exactness remain mandatory.
+2. Reconcile later frozen deliveries against the new TREE. Prefer the latest
+   cumulative whole class unit; do not repeat event/radial/refresh credit.
 
-Later frozen intakes are references, not accepted increments:
+Later intakes and original reviews are references, not accepted increments:
 
-- BuildingR812Intake-92500193-v1: 151 published inputs/152 copies, worker125
-  strict on b688a677. Event, refresh, PowerOn44D3E0/333+3 and frame43BE20/401+15
-  total2,048+32 there. Event is now canonical; never repeat its credit. Refresh
-  precedes the newer power/frame bodies. Raw declaration/comment changes and
-  all125 outputs still need independent/current owner gates. Historical
-  R788/R793 packets remain frozen and are superseded cumulatively by R812.
-- UnitR171Intake-b688a677-v1: 79 inputs/107 copies, worker77 strict on efe2154a.
-  Only disguise AI709EC0/537+7 remains new after harvesting. Original review
-  UnitR171OriginalReview-92500193-v1 proves the genuine accepted Unit AI call,
-  complete158-instruction reachable CFG, all18 branches and7 NOPs. Full fresh
-  actual-output/current gates remain; no new header belongs to that packet.
-- FactorySaveR578Intake-92500193-v1:124 inputs/125 copies, worker whole34/33old
-  plus Save4B9B90/101+11, empty header overlay. Original review verifies the
-  genuine IPersistStream slot6 and complete46-instruction CFG/RET12/NOPs.
-  Element-write failure returns S_OK; base/count-write failures propagate.
-  Actual-output replay/current owner gates remain.
+- BuildingR880Intake-48468737-v2:156 published inputs/174 copies, current
+  worker132 strict and retained actual artifacts. Ten pending3,354+70 versus
+  R752 include refresh; after R783 only nine2,724+60 remain new. Owned finder/
+  refresh declarations, frame comment and Building slot287 bool proposal still
+  need explicit header/ABI review and fresh current full gates. It supersedes
+  R812/R875 cumulative comparisons, never additive.
+- BuildingR881Intake-48468737-v2:139 inputs/155 copies, overlapping header-free
+  current125 strict packet with sensor452940/327+9, companion452A90/327+9 and
+  assault4536D0/373+11, total1,027+29. It overlaps R880; accept each address once.
+  Its stale raw122 cohort must gain current refresh from TREE before use.
+- UnitR205Intake-48468737-v1:80 published inputs/103 copies, actual strict
+  artifacts retained, worker 78/current canonical 76. Pending disguise709EC0
+  537+7 and target709C70 167+9. The first original review is
+  UnitR171OriginalReview-92500193-v1; the second is
+  UnitR205OriginalReview-48468737-v1 (genuine slots255/256, complete 57 reachable
+  instructions, two RET4 and9 NOPs). No header delta belongs to R205. Broader
+  Techno target compatibility remains a hypothesis; current owner gates remain.
+- AircraftR168Intake-48468737-v1:205 inputs/234 copies, worker whole 94+107/201
+  strict, actual objects/aggregates/raw reports retained. Mission137414D90 adds
+  1,024+0 including20 switch bytes. AircraftR168OriginalReview-48468737-v1 proves
+  genuine slot137, accepted successor slot146, all296 reachable code instructions
+  and five-way table. CargoABIReview independently observes197 reachable helper
+  instructions/three RET0 exits and the genuine ECX/no-stack-argument caller;
+  no certified full cargo-helper bound is claimed. Two own declarations still
+  require explicit merge/full gates; no Rules/Cell/Bullet overlay or credit.
+- FactorySaveR578Intake-92500193-v1:124 inputs/125 copies, whole 34/33old plus
+  Save4B9B90/101+11, no header delta. Original review verifies genuine
+  IPersistStream slot6 and46 reachable instructions/RET12/11 NOPs. Element-write
+  failure returns S_OK; base/count-write failures propagate. Actual-output
+  replay/current gates remain.
 
-New worker notices await owner capture and independent review: Aircraft R168
-reports current whole94+107 strict items and mission137 414D90/1,024+0; Unit R205
-reports whole78 and two pending regions versus current Unit76, disguise709EC0
-537+7 and709C70 167+9. They do not reorder R783/DropList or earn accepted credit.
+**Previous checkpoints.** 48468737 R752 added event684+4, whole 122, separate
+canonical exact build, verified Windows mirror and four notices. All 121 old,
+12,790 unselected and311 headers stayed fixed. Its original landing driver
+accepted122 then refused a missing new_entries key before the build. Preserve
+failed PROCESS unchanged. Sealed forward recovery audited the complete accepted
+catalog/config/inventory using explicit receipt keys, then built exact without
+reacceptance or policy changes. Root self-index v1 refusals/v2 corrected indexes
+also stay preserved; code, inputs and compiler output were unchanged. The R752
+expanded build is losslessly archived; executable/build-receipt/fresh-verification
+remain in place. 92500193 UnitR135 added harvesting477+3, whole 76; b688a677 R725
+landed alone with radial517+11 and zero-credit callback selector/quality migration;
+efe2154a AircraftR96 added2,719+113/12. Earlier checkpoints/misses remain in git,
+manifests and frozen private proof folders. No diagnostic/historical repeat credit.
 
-**Previous checkpoints.** 92500193 UnitR135: whole76, new harvesting477+3,
-12,911/930,116/104,619; all75 old and12,835 unselected fixed, original switch48
-and full688 retained. All76/95 functions/214 sections and a separate fresh exact
-build passed. Its owner label refusal and truthful late-pin annotation remain
-frozen; R752 uses strict prelaunch pins. Unit build is losslessly archived;
-reference.exe/build-receipt/fresh-verification remain uncompressed in place.
+**Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
+C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
+and best misses. Other lanes stay parked incomplete. Timer704A80/full 32 overlaps
+accepted RET704A9F; no trim/removal/credit. Anim by-value remains unproved.
 
-b688a677 R725 landed alone: radial517+11, whole121; callback source/hash/selector/
-seed-quality migration had ZERO new callback credit. Full1+15/path/method/optional
-absence/operands/bounds were fixed. MAIN121 and diagnostic CONTROL25 replayed
-all146/387 sections; only MAIN entered canonical. All311 headers stayed fixed.
-Preserve its original bounds/atexit evidence and schema-refusal controls.
-efe2154a AircraftR96 added2,719+113/12, whole200: ordered reads/writes/RNG/x87,
-source-object damage argument and partial layout/source hypotheses remain.
-Earlier checkpoints and misses stay in git/manifests/frozen proof directories.
-No failed, diagnostic or historical run earns additional credit.
-
-**Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2
-BuildingClass generation1, C3 AircraftClass generation1 and C4 UnitClass.
-Reassign when a class lane finishes; preserve cumulative plans and best misses.
-Other class lanes stay parked incomplete. Timer704A80/full32 overlaps the accepted
-RET704A9F: no trim/removal/credit. Anim by-value remains unproved.
-
-Fresh private scopes earn no canonical approval or byte credit. Scope5 permits
+Fresh private scopes give no canonical approval or byte credit. Scope5 permits
 only C3's existing Rules+10E0 byte-hole split and own landing declaration.
-Scope6-v2 permits only House4EF600's nonvirtual vector-reference declaration
-and forward declaration if needed. ECX/RET4/vector reads are verified; const/
-name and caller-entry provenance remain hypotheses. Its v1 refused an incorrect
-slot association: Unit slot132 is702F60, not6FD930;6FD930/6FDFC0 are absent from
-the313-slot primary table. Scope7 permits only fresh private Unit slots310/311
-prototypes with X,Y,16-byte Rect by value and depth, retaining provisional int
-return. Original vtable/RET1C and genuine slot67 copy contexts are independently
-verified; no fields, base, virtual order/count, slot312 or reader changes.
-All combined proposals need explicit scope and normal owner merge/full gates.
+Scope6-v2 permits only real House4EF600 vector-reference declaration/needed
+forward declaration, retaining const/name/caller-entry hypotheses. Its v1 wrong
+slot association was refused: Unit slot132 is702F60;6FD930/6FDFC0 are absent from
+its313-slot primary table. Scope7 permits only Unit slots310/311 prototypes with
+X,Y,16-byte Rect and depth, provisional int return; no slot312/layout/vtable edit.
+Scope8 permits only ZBuffer ctor/destructor/region-fill declarations and Height
++2C in fresh blit.hpp. ABuffer and Surface constructor guards remain outside scope.
 
-Scope8 permits only fresh private ZBuffer ctor/destructor/region-fill declarations
-and Height+2C in current blit.hpp (partial view44 to48). Original allocations,
-field reads/writes and separate ZBuffer/ABuffer return stores are verified.
-No ABuffer change or Surface constructor declaration guard is approved.
-C1 evidence/proposal is at d/g1-r553; canonical buffer changes still need gates. C2 Tactical/Techno/BuildingType proposals and C4 Tube/
-Foot/other House interfaces remain separate review requests. No outside
-publication or reverse-owner-chat retry is needed; retrieve frozen local files
-and message the existing workers directly. No class or full-goal completion.
+Scope9 at WorkerPrivateScopes9-48468737-v1 permits only identical nonvirtual
+MapClass::Unknown_0054E580(Cell,int) declarations in fresh private map.hpp and
+map_view.hpp. Root verified genuine Unit slot86/call6FD178, packed Cell/second
+DWORD,119 reachable callee instructions and two RET8/AL1/0 exits. Source types,
+names and owner remain hypotheses; no certified Map successor/full-bound claim.
+No callee implementation, fields/layout/statics/virtuals/other bodies are approved.
+Combined proposals need explicit scope and normal owner merge/full gates.
+C2 Tactical/Techno/BuildingType and C4 Tube/Foot/other House requests remain
+separate evidence reviews. Retrieve local frozen files and message workers
+directly; no outside publication/reverse-owner retry or goal changes.
 
 **Roles.** The owner integrates: canonical manifest, shared headers, build
 logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
@@ -232,7 +233,7 @@ background commands: use `/bin/cp -f` etc.
     six new/1094body and fresh exact12,881; R14 supersedes R3.
 11. R449 collection, Rect/Aircraft/Unit/Building follow-ons and R470/R698/UnitR75:
     complete at the current exact checkpoint above. Building R725 is now complete;
-    Unit R135 and Building event R752 are complete; refresh R783 and DropList R500 remain queued; never repeat earlier packet credit.
+    Unit R135 and Building event R752/refresh R783 are complete; DropList R500 remains queued; never repeat earlier packet credit.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),

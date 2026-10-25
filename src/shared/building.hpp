@@ -308,6 +308,8 @@ public:
     int unknown_451930();                                             // 0x00451930 (a radius in cells: PsychicDetectionRadius, a gap generator's, a sensor/cloak's, else the weapon's range)
     int unknown_4521e0(int arg1);                                     // 0x004521E0 (slot 254, then 0x006D86F0 when slot 203 holds)
 
+    void Refresh_State_Animations_00453450(); // refreshes present idle/active names for current damage/occupants
+
     BuildingTypeClass *Type;                // +0x418
     AbstractClass *unknown_41c;             // +0x41C (owned; swizzled)
     CDTimerClass<FrameTimerClass> unknown_420;  // +0x420
