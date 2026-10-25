@@ -252,7 +252,7 @@ public:
     Point2D const &unknown_cell_1a0() const { return *(Point2D const *)&unknown_1a0; }
     void unknown_44ca60(char const *name, int index, bool damaged, bool garrisoned, int arg5);  // 0x0044CA60 (starts the animation of an Anims index; hypothesis)
     void unknown_44cce0(AbstractClass *anim);                         // 0x0044CCE0 (Detach, for an animation not in unknown_49c)
-    void unknown_443d60(bool arg1);                                   // 0x00443D60 (Receive_Message 3 passes true)
+    void unknown_443d60(int arg1);                                   // 0x00443D60 (Receive_Message 3 passes true)
     int unknown_4532f0();                                             // 0x004532F0 (TechnoClass slot 168)
     bool Unknown_00452EB0(TechnoClass *techno);                       // 0x00452EB0 (whether techno may enter; InfantryClass slot 132)
     void Unknown_004536D0(InfantryClass *infantry);                   // 0x004536D0 (an Assaulter enters; InfantryClass slot 93)

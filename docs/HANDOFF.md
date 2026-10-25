@@ -35,46 +35,49 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** SavedMap23 and compatible Building136 add four
-regions /1,514 body bytes +22 padding. Both whole plans, shared-header stock
-`--build`, actual raw/COFF/all-output replay, canonical acceptance and a separate
-fresh whole-file build passed: **12,934 regions /938,879 C/C++ body bytes
-(24.91% of .text) /104,768 padding**. The4,485,392-byte executable matches the
-target SHA256. Proof: `build/class-work/Owner/SavedMapBuilding-059a9961-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** The standalone Building state-signature batch
+adds one region, 795 body bytes and 5 padding bytes. Its cumulative 137-source
+plan, shared-header stock `--build`, complete strict/raw/COFF output replay,
+canonical acceptance and separate fresh whole-file build passed:
+**12,935 regions /939,674 C/C++ body bytes (24.93% of .text) /104,773 padding**.
+The 4,485,392-byte executable matches the target SHA256. Proof:
+`build/class-work/Owner/BuildingState-bcfcd20e-r991-v1/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-All155 old selected fixed receipts/source texts and12,775 unselected rows,
-including CStream25/seed84, stay fixed. Only Matrix's forward and nonvirtual
-output-reference declaration is merged; all310 other headers remain exact.
-SavedMap's22 raw old body-key omissions remain explicit provenance. No signature
-rewrite, global alias, output allowance or acceptance/build tool change.
+The sole header change makes 443D60's state parameter `int`. All 136 old source
+texts, complete physical receipts, paths, options, quality and optional metadata
+stay fixed; exactly three relocation names change from bool to int at 445620+575
+and 4490B0+32/+65. Their targets, addends and resolved original bytes stay exact.
+All 12,798 unselected rows and ordered references, CStream25/seed84, Matrix and
+310 other headers remain fixed. Unused bool availability and the old source
+annotation remain historical. No alias, overload, policy or acceptance tool change.
 
-The additions are SavedMap's undefined-map query729+7, Building gate93+3,
-direction260+12 and Matrix432+0. Original complete CFGs/ordered stores/constants,
-real class vtables/call chains and exact output extents were reviewed. Source
-return/ref/owner/operation spellings and unproved successor-entry/incoming-caller
-limits remain explicit in the frozen original reviews. Historical raw R989
-availability order differs from canonical; old values/used operands stay fixed,
-current-first scoped plan references preserve unused old int-slot287 names.
+All three actual Building-header consumers (25+98+137 sources) were replayed in
+both full builds: exactly three genuine int operands across two callers, one
+795+5 definition, no bool uses or hidden helper consumers. The original complete
+CFG, full-width stack input, ordered state/timer/flag reads and writes, Type
+indexing, real vtables and callers support the change. Source int versus enum or
+unsigned, void return and operation/owner spelling remain explicit hypotheses;
+unproved incoming-entry windows do not certify additional bounds.
 
-**Next queue.** R950's int-state443D60 body795+5/one accepted slot129 used-name
-change remains a separate signature batch; latest current-AEC R991 overlaps it.
-Review ABI/references and compose over current136 before fresh gates. The new
-gate4490B0 has old bool-name operands+32/+65: state migration now covers three
-used operands across445620 and4490B0, with all physical targets/bytes fixed. C3R266's
-published header-free setter831+1 follows its own intake: main95 is cumulative,
-107 stays diagnostic. R990's factory-bib return signature/body357+11 is separate
-and awaits its own review. Never add overlapping packet totals or mix signature
-migrations. Other private interface requests retain their stated scopes below.
+**Next queue.** C3 R284 supersedes frozen R266 with a header-free MAIN97:
+setter831+1 and passenger592+0 game logic, plus136+8 library-derived COM support.
+Its independent retained intake/review and current composition remain owner
+gates. Compat107 stays diagnostic and canonical-verbatim; prior mission137 has
+zero repeated credit. R266's95/107 original/COFF review remains frozen evidence.
+Then review R990's separate factory-bib return-signature/body357+11 over current
+Building137. Never add overlapping totals or mix signature migrations. Other
+private interface requests retain their stated scopes below.
 
-**Previous checkpoints.** 059a9961 added CStream destructors385+15 plus its
+**Previous checkpoints.** bcfcd20e added SavedMap query729+7 and Building gate,
+direction and Matrix785+15. 059a9961 added CStream destructors385+15 plus its
 zero-credit typed-null migration, with seed84 full output replay in both builds.
 aec7efa4 added14 Building/Unit/Factory/Aircraft regions5301+91;55d6da51 DropList249+7;
 1a258ca4 refresh630+10;48468737 event684+4;92500193 harvesting477+3;b688a677 radial517+11;
 efe2154a Aircraft2719+113. Their exact builds/sync/notices/refusals remain in git
 and private evidence. Completed expanded outputs are losslessly archived locally
-after byte verification, retaining final reports/executables. No repeated credit
-or class/full-goal completion.
+after full byte verification, retaining final reports/executables. No repeated
+credit or class/full-goal completion.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -98,7 +101,21 @@ DWORD,119 reachable callee instructions and two RET8/AL1/0 exits. Source types,
 names and owner remain hypotheses; no certified Map successor/full-bound claim.
 No callee implementation, fields/layout/statics/virtuals/other bodies are approved.
 Combined proposals need explicit scope and normal owner merge/full gates.
-C2 Tactical/Techno/BuildingType and C4 Tube/Foot/other House requests remain
+Scope10 at WorkerPrivateScope10-bcfcd20e-v1 permits only the paired private
+Techno base/Building override slot170 declarations with existing UnknownFacingDir
+return and Abstract target. Original full 995/376-byte CFGs, RET8, vtables and
+Building13NOP-to-VT285 successor are verified; zero canonical uses. Incoming
+callers and exact source ABI spellings still require review. No base source,
+layout, fields, vtable-count, aliases or availability cleanup is approved.
+C1's R820 statistics-helper request is stale:4A97B0/827+5 is already canonical
+at Draw_Type_Details_004a97b0.cpp; the worker was told to move on.
+
+C3 may also iterate the owned nonvirtual418F10 private declaration using existing
+Abstract types; no Rules1425/Cell/Bullet/foreign fields, slot126 or layout change.
+This grants private exploration only, with original bounds/source ABI evidence
+still required before canonical adoption.
+
+Other C2 Tactical/Techno/BuildingType and C4 Tube/Foot/House requests remain
 separate evidence reviews. Retrieve local frozen files and message workers
 directly; no outside publication/reverse-owner retry or goal changes.
 
@@ -175,8 +192,9 @@ background commands: use `/bin/cp -f` etc.
     complete at the current exact checkpoint above. Building R725 is now complete;
     Unit R135, Building event R752/refresh R783, DropList R500 and the compatible14-method batch are complete; never repeat earlier packet credit.
 
-12. C1 R656 CStream, SavedMap R676 and compatible Building R989 complete.
-    Int-state signature, C3 setter and separate bib signature remain queued. See above.
+12. C1 R656 CStream, SavedMap R676, compatible Building R989 and the isolated
+    R991/R950 int-state signature are complete. C3 setter and separate bib signature
+    remain queued. See above.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),

@@ -10,10 +10,10 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 12,934 |
-| Matched C/C++ body bytes | 938,879 (24.91% of .text) |
-| Frozen padding bytes | 104,768 |
-| Original .text scaffold bytes | 2,726,158 |
+| Accepted regions | 12,935 |
+| Matched C/C++ body bytes | 939,674 (24.93% of .text) |
+| Frozen padding bytes | 104,773 |
+| Original .text scaffold bytes | 2,725,358 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 522 |
 
@@ -141,6 +141,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `55d6da51` | 2026-10-25 03:26 -0500 | 12,914 | 931,679 | +249 | 374 |
 | `aec7efa4` | 2026-10-25 04:44 -0500 | 12,928 | 936,980 | +5,301 | 4,059 |
 | `059a9961` | 2026-10-25 05:24 -0500 | 12,930 | 937,365 | +385 | 578 |
+| `bcfcd20e` | 2026-10-25 06:05 -0500 | 12,934 | 938,879 | +1,514 | 2,200 |
 
 <!-- /generated:status -->
 
@@ -148,8 +149,8 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/Owner/SavedMapBuilding-059a9961-v1/landing/fresh-build/`)
-  compiles all 12,934 accepted sources and reproduces every supplied byte; raw linker output
+  fresh complete build (`build/class-work/Owner/BuildingState-bcfcd20e-r991-v1/landing/fresh-build/`)
+  compiles all 12,935 accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain
   scaffold with zero library exceptions; 16 instruction/data-conflict bytes and
