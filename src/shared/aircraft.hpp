@@ -156,6 +156,8 @@ public:
     static void __fastcall Write_INI_0041A6C0(CCINIClass &ini); // Aircraft section writer; source identity hypothesis
 
     bool Is_Landing_Cell_Available_00419250(Cell const &cell, bool allow_self); // AL0/1, RET8; identity hypothesis
+    AbstractClass *Select_Landing_Destination_004185b0(AbstractClass *desired); // approved private source identity hypothesis
+    void unknown_416420(); // evidenced own ECX receiver/RET0 cargo operation; declaration only
     void unknown_415510();                                            // 0x00415510 (slot 147, over the target)
 
     // IFlyControl
