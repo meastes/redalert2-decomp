@@ -35,129 +35,144 @@ doc); `diff_candidate.py` takes about 2s per run.
 Codex is the active owner/integrator. Full executable recovery is active and
 incomplete. Current accepted counts are generated in [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** C1 R470, C2 R698 and C4 Unit R75 pass **three
-plans / 216 strict items**, canonical acceptance and a separate fresh exact
-executable. They add **three regions / 3,197 body bytes + 19 padding**:
-**12,897 regions, 926,403 C/C++ body bytes / 24.57% of .text**, and 104,492
-padding bytes. The 4,485,392-byte executable has the target SHA256. Proof:
-`build/class-work/Owner/Next-d0e52aa0-v1/landing/VERIFIED.json`.
-Original scaffold remains explicit; full source recovery and the native port
-remain incomplete.
+**Current exact checkpoint.** Aircraft R96 passes **two complete plans / 200
+strict items** (93 main + separate mixed107), canonical acceptance and a
+separate fresh exact executable. It adds **twelve regions / 2,719 body bytes +
+113 padding**: **12,909 regions, 929,122 C/C++ body bytes / 24.65% of .text**,
+and 104,605 padding bytes. The 4,485,392-byte executable has the target SHA256.
+Proof: `build/class-work/Owner/Aircraft-7570d6d0-v1/landing/VERIFIED.json`.
+Original scaffold remains explicit; full source recovery/native port incomplete.
 
-All 213 selected old source paths/bytes, exact optional semantic/switch metadata,
-options, symbols, used operands, complete extents and quality remain fixed.
-All 12,681 unselected old rows remain verbatim, including grouping/reference
-order. R470 combines the complete collection/static20 and counter1 cohorts;
-Building118 and Unit74 also remain complete. Actual fresh owner strict COFFs
-and all nonempty output sections are independently replayed. Stock --build
-and canonical whole builds pass separately. No new output allowance, alias,
-mask, compiler-helper call, trimmed extent or source-quality exception.
+All188 selected old sources/paths, exact optional metadata, quality, options,
+symbols, used operands and full extents remain fixed. All12,709 unselected old
+rows remain verbatim, including source grouping/reference order; Unit6FBC90's
+current688/switch48 stays untouched. Only old raw4174B0's omitted switch field
+is explicitly inherited as current36 against the identical original receipt.
+Actual fresh strict COFFs and all nonempty output sections are independently
+replayed. Stock --build and canonical fresh whole builds pass separately.
+No new mask, alias, output allowance, compiler-helper call, trimmed extent or
+source-quality exception. Both current81+107 cohorts remain whole.
 
-Real TREE/BASE/WORKER merges add only four declarations across three headers:
-Convert selector, Rect point constructor and two owned nonvirtual Unit methods.
-All other bytes of the 310-header context survive, including Aircraft R34 and
-R449's IDSource/UnknownLoadout arrangement. The sole old raw omission,
-Unit6FBC90 switch48, is explicitly inherited against the identical frozen688
-receipt; its 638 code + original8BFF alignment + 48-byte table stay unchanged.
-Unselected Aircraft4174B0 and its current36 remain verbatim.
+Real TREE/BASE/WORKER Aircraft merge preserves the conflict between landed
+INI blank line and new predicate, then resolves only the reviewed additions.
+All current TREE bytes survive, including that blank line: stripping new
+declarations/comment restores TREE exactly. New declarations: six canonical
+Cell methods in the existing partial view (five overrides, one const occupant
+method) and own bool/RET8 landing predicate. No new Cell fields, inline
+Kind/Size bodies, construction or global ABI change. New aircraft_vector_xy.hpp
+contains only the observed16-byte/two-double prefix; full original type/size
+is unknown. Of310 existing headers, only Aircraft changes; final count311. No Bullet,
+Rules, R102/R77, inherited-getter or mission-miss changes are included.
 
-R470 whole22 adds only Draw_Type_Details4A97B0/827+5; R449's422 bytes are
-already landed. Original free-fastcall owner, void return, blit int/pointer
-payload and operation labels remain hypotheses. Ordered reads, two weapon
-lookups and original narrow-name/wide-varargs behavior are preserved.
-Historical raw-population/policy JSON is absent; fresh actual owner proof
-supplies the current whole-unit/all-output gate without inferring that history.
-R698 whole119 adds only cell-action443BA0/446+2. Its full DWORD key load and
-callee low-byte mask, separate map/weapon reads and owner adjustments survive.
-R690's successor-entry provenance limits450F00/447260 remain explicit.
-Unit R75 whole75 adds only AI6FB100/1,924+12. Original577-instruction body,
-Y-before-X RNG calls, coordinate lifetimes and const-reference Anim calls are
-preserved. Two void-return declarations and local450F90 free-fastcall owner
-remain hypotheses. Historical literal external inventory/gap files are absent;
-embedded ranges and fresh owner original/full-build gates were verified.
+Twelve new full original regions: AI4147F0/1,429+11; damage415E70/371+13;
+landing419250/371+13; vector41B630/25+7,41B750/34+14,41B780/49+15;
+velocity41B7C0/45+3,41B7F0/61+3,41B830/34+14,41B860/45+3;
+index41B900/134+10 and41B990/121+7. Growth/search bodies already live in
+shared/techno_index.hpp and emit naturally; comment-only records add no fake
+body/instantiation/keep call. Original RNG/read/write/position ordering and
+real coordinate lifetimes survive. Damage's final virtual call uses the
+original source object, not the old draft's warhead argument. AI uses ordinary
+const-reference bitfield materialization and coordinate copies; exact physical
+output does not establish unique original source spelling.
 
-Composer and actual merge proof: OwnerNext/AfterNextR2Framework-v1 and its
-actual-d0e52aa0-v1 child; independent root review:
-AfterNextR2FrameworkReview-d0e52aa0-v1. Preserve sealed intake reviews
-TypeDetailsR470Review-deeb4e8a-v1, BuildingR698Review-deeb4e8a-v1 and
-UnitR75Review-deeb4e8a-v1. Historical worker controls remain distinct from
-actual fresh owner proof.
+Preserve source/free/member/static/void/behavior hypotheses and x87 stores.
+Predicate's original aligned418F10 caller824+8 is decoded after independently
+vtable-addressed418E00;418F10's own incoming-entry witness is not claimed.
+Original virtual7256C0->41B890 independently witnesses the vector successor.
+Main H48 remains stock unbound kept-elsewhere/no credit despite diagnostic
+40AED0 full42+6 equality; no helper binding was added. Historical actual200
+selected/all1,635 semantic sections remain distinct from fresh owner proof.
+
+Sealed intake review: OwnerNext/AircraftR96Review-d0e52aa0-v1. Composer:
+AfterAircraftR96Framework-v2 and actual-7570d6d0-v2, independent root review,
+and AircraftR96MergeResolution-7570d6d0-v2. V1's blank-line loss was caught
+before actual preparation; V2 fixes it with exact TREE-preservation tests.
+Actual first conflict attempt stays refused/zero-credit. Scratch driver first
+refused before compiler for two missing resolution pins; preserved and fixed
+with explicit sealed inputs, never ignored. Frozen predecessors stay intact.
 
 **Next queue, in order.** Complete commit/sync/all-four notices, freeze the
-new committed TREE, preserve frozen packets and check complete current cohorts:
+new committed TREE, then check complete current cohorts:
 
-1. C3 latest R96 supersedes R60/R75 cumulatively: whole93 Aircraft + separate
-   mixed107,200 worker strict. Beyond landed R34:12 regions/2,719+113;
-   never repeat R34's1,685. Raw244-file/204-input local intake is frozen under
-   OwnerNext/AircraftR96Intake-d0e52aa0-v1. Retained actual objects/aggregates,
-   raw populations and reports are present. AircraftR96Review-d0e52aa0-v1
-   independently verifies all188 old receipts, twelve original complete CFGs
-   and all200 selected/all1,635 semantic sections. Root reviewed the minimal
-   declaration/new-prefix delta; fresh current whole-unit/--build gates remain. It includes full
-   Aircraft AI1,429+11, damage371+13, landing371+13, vector geometry and two
-   naturally emitted index methods. Source/type associations remain explicit
-   hypotheses. Header proposal: own landing declaration, six approved Cell
-   declarations in its existing partial view and a two-double XY prefix view;
-   no Bullet or Rules changes. R60/R75/R34 remain independently frozen.
-2. C2 R725 replaces R698/R690 in full and must land ALONE: radial4519D0 adds
-   517+11 beyond now-landed R698 and migrates existing callback451BE0 into its
-   naturally emitted class context. Old callback1+15 extent/path/optional
-   absence, empty operands and boundary-confidence hypothesis stay fixed.
-   BuildingR725Review-d0e52aa0-v1 independently replays121 selected/all336
-   output sections, original radial517+11/vtable74/atexit registration, and
-   all26 baseline/all25 remaining seed full functions, operands and sources.
-   Explicit selector/source/seed-quality migration is zero callback credit;
-   fresh actual current-unit/remaining-seed/full owner gates remain. Raw:
-   LaterIntakes-deeb4e8a-v1/codex2-r725. No automatic alias/output exception.
+1. C2 R725 replaces R698/R690 in full and must land ALONE. Only radial4519D0
+   adds517+11 beyond landedR698. Existing451BE0 callback moves into naturally
+   emitted Building context with zero new callback credit. Same1+15/full16,
+   legacy source path, optional absence, empty operands and original
+   boundary-confidence hypothesis stay fixed. Explicit source/selector/seed
+   quality migration only; all25 remaining seed-population130 members must
+   stay unchanged. BuildingR725Review-d0e52aa0-v1 independently replays121
+   selected/all336 sections, original radial/vtable74/atexit callback and
+   seed26/25 full functions/sources/operands. OriginalBranchAddendum confirms
+   all156 instructions/eight jump targets. Fresh whole current class121 plus
+   remaining25 seed outputs, strict/full/canonical exact gates remain.
+   Raw: LaterIntakes-deeb4e8a-v1/codex2-r725. No automatic alias/exception.
+2. C4 R135 supersedes R75 cumulatively: whole76, only harvest7013A0/477+3
+   remains new after landedAI. UnitR135Intake-d0e52aa0-v1 frozen93files/79inputs;
+   UnitR135Review-7570d6d0-v1 independently verifies all75 old receipts, raw
+   header equal757, actual76/all214 sections, original139-instruction477+3,
+   vtable137 successor and genuine vtable131/switch->CALL70291F/TEST AL.
+   Its raw plan still omits6FBC90 switch48; future proposal must inherit only
+   identical current48/688, all other optional metadata exact. Actual compiler
+   aggregate07497166... differs from frozen concatenation9ff74e...; use the
+   retained actual artifact. R132 parse failure and R136 reader/Scatter
+   eight-miss diagnostics remain excluded. Fresh whole-current owner gates remain.
+3. C2 event R752 remains separate from required isolatedR725 migration. Its
+   raw134-input/139-file intake is frozen in LaterIntakes-7570d6d0-v2/codex2-r752;
+   worker119/119 carries stale118 plus event43FD30/684+4. Independent review
+   and a fresh complete current Building cohort are pending; preserve every
+   newly landed radial/callback/cell receipt and do not repeat carried credit.
 
-3. C4 R135 supersedes R75 cumulatively: whole76 worker strict, only harvesting
-   7013A0/477+3 remains new after this checkpoint. Local93-file/79-input raw
-   intake UnitR135Intake-d0e52aa0-v1 is frozen; independent original/output
-   review and fresh whole-current owner gates remain. Same two Unit declaration
-   additions are now canonical. R132 parsing failure remains non-deliverable;
-   R136 reader/Scatter diagnostics remain misses outside the packet.
+Fresh later intakes in the same frozen folder also await independent review:
+C2 R783 refresh453450/630+10 (137 inputs/142 files, worker120/120, one owned
+nonvirtual declaration) and C1 R500 DropList copy4A5390/249+7 (82 inputs/84
+files, worker25/25, one copy-constructor declaration). R500 preserves24 old
+members across two cohorts; its corrected aligned entry follows a false Ghidra
+interior entry4A5393. R783 original/current-cohort/header/all-output review remains pending.
+DropListR500Review-7570d6d0-v1 independently verifies the aligned249+7 body,
+all24 retained receipts, all33 actual functions/all73 semantic sections, original
+Edit vtable35 target4A5550 and the sole declaration delta. Const spelling and
+incoming-caller provenance remain hypotheses. Fresh current-cohort/--build/
+canonical owner gates remain for both packets, with zero landed credit.
 
-**Previous checkpoints.** d0e52aa0 landed Rect R664, Aircraft R34 (81+107),
-Unit R49 and Building R690, five/420 strict,ten new/3,095+57,
-12,894/923,206/104,473. Proof Owner/Next-deeb4e8a-r2. Its failed first stock
-run passed420 but refused whole verification for OS no-space; preserve
-Owner/Next-deeb4e8a/REFUSED.json and captured objects. R2 repeated every gate
-after verified lossless archival; no failed run earned credit. Aircraft's two
-static INI declarations/source association/void returns remain hypotheses.
-Rect42BCD0 complete four-int constructor32+0 was naturally emitted; point
-constructor453E40 remains its Leaf source. Building slot67 int/address view
-and successor witnesses remain limited as recorded.
+**Previous checkpoints.** 7570d6d0 landed R470/R698/UnitR75,three/216 strict,
+three new/3,197+19,12,897/926,403/104,492; proof Owner/Next-d0e52aa0-v1.
+R470 merged full collection20+counter1;827+5 type details, provisional original
+freefastcall/void/blit payload. R698446+2 preserves full DWORD key load/low-byte
+callee mask/separate map and weapon reads. UnitAI1,924+12 preserves577 original
+instructions,Y-before-X RNG,real coordinate lifetimes,const-ref Anim; two void
+method and450F90 freefastcall identities remain hypotheses. Shared only four
+declarations in Convert/Rect/Unit; old partial inventory/raw-policy limits stay
+in frozen intake reviews, superseded by actual fresh owner proof for that build.
 
-deeb4e8a landed R449 alone,20 strict/three new422+26,
-12,884/920,111/104,416; proof Owner/Collection-5a4e2a2f-r449. Swizzle void
-return remains provisional (original leaves Count in EAX; caller-result use
-unreviewed); Find association/name and Add4A6940 aligned unreferenced entry
-remain hypotheses/full193+15. External House44-byte view/binding stays fixed.
-Preserve failed R404 missing-template proof and R448 diagnostic; R449 repaired
-include order without policy changes. 5a4e2a2f landed FactoryR388,
-BuildingTypeR636 and UnitR14,six/1,094+58,12,881; ea4ad3c0 Fogged/Wave
-seven/1,795,12,875. Manifests and Git are the ledger; old proofs stay frozen.
+d0e52aa0 landed RectR664/AircraftR34/UnitR49/BuildingR690,five/420,ten new/
+3,095+57,12,894/923,206/104,473; proof Owner/Next-deeb4e8a-r2. Preserve failed
+first OS-no-space run; lossless verified archival preceded R2, zero failed-run
+credit. R34 static INI/void association, slot67 int/address view and Building
+successor limits450F00/447260 stay explicit. deeb4e8a R449 alone added422+26;
+Swizzle void result remains provisional (EAX Count/caller use unreviewed),
+Find association and Add aligned unreferenced entry/full193+15 remain hypotheses.
+External House44-byte view/binding unchanged. Preserve R404/R448 failures and
+R449 include-order fix. Older checkpoints/proofs stay frozen; Git/manifest are
+ledger. Expanded completed builds may be losslessly archived only after per-file
+verification; final receipts/executables remain uncompressed at original paths.
 
-**Worker controls.** Commit/sync/all-four direct-notice receipts live beside
-the current VERIFIED.json. Clean fast-forward only after verified sync.
-Direct lanes: C1 unowned480000-4BFFFF; C2 BuildingClass generation1;
-C3 AircraftClass generation1; C4 UnitClass. Wave, BuildingType, Infantry,
-Surface, Particle and WOL stay parked incomplete. Preserve best-score misses.
-Timer704A80 full32 still overlaps accepted RET704A9F: no trimming/removal/credit.
-Anim by-value remains unproved/out of scope. R76/R89 reader extras stay excluded.
-No class or full-goal completion is claimed.
+**Worker controls.** Commit/sync/all-four notice receipts beside current
+VERIFIED.json; clean fast-forward only after verified sync. Direct lanes:
+C1 unowned480000-4BFFFF; C2 BuildingClass generation1; C3 AircraftClass
+generation1; C4 UnitClass. Continue class sweeps and retain best-score misses.
+Wave/BuildingType/Infantry/Surface/Particle/WOL parked incomplete. No class or
+full-goal completion. Timer704A80 full32 still overlaps accepted RET704A9F:
+no trimming/removal/credit. Anim by-value remains unproved; R76/R89 extras excluded.
 
-Private scopes do not alter frozen packets or earn credit. Scopes3 allows C3
-six exact canonical Cell declarations in its private partial view, with no
-Kind/Size inline bodies, construction or global ABI change. Scopes4 covered
-R470's two declarations. WorkerPrivateScopes5-d0e52aa0-v1 independently
-verified both Rules+10E0 DWORD reads and signed /256 in4185B0/651+5, original
-vtable95 successor418840 and five NOPs. Owner directly authorized a FRESH
-PRIVATE Rules byte-hole split at10E0 (unknown int, same size/offsets/alignment)
-and its own landing-destination declaration only. That uncompiled draft is
-outside R96; other pending Cell/Bullet changes remain unapplied. Earlier
-PostV8/InfantryR530/Scopes2 holds remain. C4's outside-worktree coordination
-publication is unnecessary: read frozen local files and communicate directly.
+Private scopes never alter frozen packets or earn credit. Scopes3's six Cell
+declarations are now landed as above; no inline bodies or global ABI expansion.
+Scopes4's statistics declarations are landed. WorkerPrivateScopes5-d0e52aa0-v1
+allows only FRESH PRIVATE Rules10E0 unknown-int hole split (same offsets/size/
+alignment) and own landing-destination declaration, after independent original
+651+5/two signed DWORD reads/div256/vtable95 successor proof. It is outside
+R96; other pending Cell/Bullet changes stay unapplied. Earlier PostV8/InfantryR530/
+Scopes2 holds remain. Read workers' frozen local files and message directly;
+outside-worktree publication or approval retries are unnecessary for intake.
 
 **Roles.** The owner integrates: canonical manifest, shared headers, build
 logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
@@ -229,8 +244,8 @@ background commands: use `/bin/cp -f` etc.
 10. C1 R388 Factory, C2 R636 BuildingType, C4 UnitR14: complete3/174,
     six new/1094body and fresh exact12,881; R14 supersedes R3.
 11. R449 collection, Rect/Aircraft/Unit/Building follow-ons and R470/R698/UnitR75:
-    complete at the current exact checkpoint above. Aircraft R96 then isolated
-    Building R725 remain queued; never repeat earlier packet credit.
+    complete at the current exact checkpoint above. Isolated Building R725 then
+    Unit R135 remain queued; never repeat earlier packet credit.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),

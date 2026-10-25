@@ -47,6 +47,13 @@ class BuildingClass;
 // shared/cell.hpp): the object standing in it and a passability test.
 class CellClass : public AbstractClass {
 public:
+    // Approved private scope 0c6c96fe: canonical declarations; no partial-layout bodies.
+    virtual HRESULT __stdcall GetClassID(GUID *clsid);
+    virtual HRESULT __stdcall Load(IStream *stream);
+    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);
+    virtual int Kind_Of() const;
+    virtual int Size_Of() const;
+    ObjectClass *unknown_471660(Point2D const &spot, bool alt, ObjectClass *except) const;
     bool Unknown_00478760(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);   // 0x00478760
     BuildingClass *Unknown_004717B0();  // 0x004717B0 (the building in the cell; hypothesis)
     char unknown_024[0xE4 - 0x24];
@@ -148,6 +155,7 @@ public:
     static void __fastcall Read_INI_0041A840(CCINIClass &ini); // Aircraft section reader; source identity hypothesis
     static void __fastcall Write_INI_0041A6C0(CCINIClass &ini); // Aircraft section writer; source identity hypothesis
 
+    bool Is_Landing_Cell_Available_00419250(Cell const &cell, bool allow_self); // AL0/1, RET8; identity hypothesis
     void unknown_415510();                                            // 0x00415510 (slot 147, over the target)
 
     // IFlyControl
