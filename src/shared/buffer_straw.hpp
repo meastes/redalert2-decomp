@@ -6,6 +6,7 @@
 #include "shared/buffer.hpp"
 class BufferStraw : public Straw {
 public:
+    BufferStraw(void *buffer, int length) : Storage(buffer, length), Position(0) {}
     virtual int Get(void *destination,int length);
 private:
     Buffer Storage; // +0x0C: pointer/size/ownership from real Buffer

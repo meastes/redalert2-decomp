@@ -27,6 +27,8 @@ struct CoordStruct {
     // draft), so no other unit sees this declaration.
     int operator==(CoordStruct const &coord) const;
 #endif
+    // Member-wise quotient (0x006D9770 is the Techno unit's out-of-line copy); a zero divisor gives (0, 0, 0).
+    CoordStruct operator/(int divisor) const;  // 0x006D9770
     // EAX=this/ret12; returned-reference source spelling is an ABI hypothesis.
     CoordStruct &Set_00434820(int x, int y, int z);  // 0x00434820
     int X;

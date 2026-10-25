@@ -16,11 +16,17 @@
 #include "shared/overlay_type.hpp"
 #include "shared/map_cell_view.hpp"
 #include "shared/rect.hpp"
+#include "shared/ini_class.hpp"
 
 extern "C" GUID const CLSID_OverlayClass;       // 0x007A1C20
 
 // The house an overlay is placed for (0x007E8A8C; -1 otherwise; hypothesis).
 extern int unknown_placing_house_7e8a8c;
+
+// The scenario INI format (0x00A40D24; terrain and overlay read their packs when above 1; hypothesis).
+extern int unknown_ini_format_a40d24;
+// The INI section name "OVERLAY" (a pointer variable at 0x007A77C0).
+extern char const *unknown_overlay_section_7a77c0;
 
 class OverlayClass : public ObjectClass {
 public:
@@ -47,6 +53,8 @@ public:
 
     static Point2D __fastcall Draw_Offset(int overlay);                 // 0x005DC050 (pixel offset of an overlay image; hypothesis)
     static int __fastcall To_Tiberium(int overlay);                     // 0x005DC0B0 (the tiberium type of an ore overlay, -1)
+    static void __fastcall Read_INI(CCINIClass &ini);                   // 0x005DB670 ([OverlayPack] and [OverlayDataPack])
+    static void __fastcall Write_INI(CCINIClass &ini);                  // 0x005DBA30
     static void unknown_func_5dc180();                                  // 0x005DC180 (clears overlay 0x7E, then a pass over the dense cells)
 
     OverlayTypeClass *Class;                // +0x098
