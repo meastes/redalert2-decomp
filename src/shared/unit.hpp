@@ -160,6 +160,8 @@ public:
     void unknown_704aa0();                                            // 0x00704AA0
     bool unknown_709790(Cell const *from, Cell const *to);   // 0x00709790 (hypothesis: whether a trip should use the path estimator)
     bool unknown_707170(TechnoClass *target);                         // 0x00707170 (hypothesis: may crush the target)
+    void Unknown_006FAA30(); // 0x006FAA30; observed no-argument ECX call
+    void Unknown_00709EC0(); // 0x00709EC0; observed no-argument ECX call
     void unknown_6fd3a0();                                            // 0x006FD3A0 (hypothesis: the death explosion)
     void unknown_6fbf40();                                            // 0x006FBF40 (hypothesis: an idle shuffle of an unmoving unit)
     void unknown_6fb890();                                            // 0x006FB890 (hypothesis: turret and body turning toward the target)
