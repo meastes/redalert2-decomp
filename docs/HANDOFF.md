@@ -3,7 +3,9 @@
 Accepted state: numbers in [STATUS.md](STATUS.md) (generated per commit).
 Workflow: [process](ORIGINAL_TARGET_PROCESS.md). Tools/commands:
 [build](ORIGINAL_TARGET_BUILD.md). Older per-batch detail: [history/](history/).
-The sustained recovery goal is active and incomplete; its text is unchanged.
+The Codex owner goal is paused at the user's request; recovery is incomplete.
+For the prepared transfer back to Claude, start with [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md).
+The goal text and the other workers' goals are unchanged.
 
 ## 2026-10-20 process reset
 
@@ -32,8 +34,11 @@ doc); `diff_candidate.py` takes about 2s per run.
 
 ## Owner handoff (2026-10-24)
 
-Updated 2026-10-25. Codex owns integration. Full executable recovery remains
-active and incomplete. Generated counts: [STATUS.md](STATUS.md).
+Updated 2026-10-25. Codex owner recovery is paused at the fully closed exact
+checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
+[CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
+current queue and worker identities. No owner integration job is in flight.
+Full executable recovery is incomplete. Generated counts: [STATUS.md](STATUS.md).
 
 **Current exact checkpoint.** Launcher validation491A10 and registry probe491B70,
 plus table sine4BA480, cosine4BA4D0 and sine4096 4BA520, add five regions,
@@ -94,8 +99,10 @@ hole split for BuildingTypeClass*+3F0 and signed DWORD+3F8, retaining3F4 and
 original proof covers slot126 full2336 (2290 code/738 instructions,2 internal
 alignment,44 switch data), primary Building VT126 and canonical447240 boundary.
 Pointer/cap meaning remains a hypothesis; zero canonical/source credit. These
-fields alone do not guarantee compilability. Slot221 ABI and Random header/
-compiler-counter issues retain separate holds; no casts through stand-in owners,
+fields alone do not guarantee compilability. Slot221 ABI remains a separate
+review: two evidence files are captured, with no new prototype scope granted.
+C2 reports that Random2 can use the existing header; refresh that report before
+assuming a new header or compiler-counter change is needed. No casts through stand-in owners,
 duplicate classes, foreign implementations or sparse1057 source cut. Normal
 current cumulative/header/full-output/full-build gates still apply.
 
@@ -105,7 +112,7 @@ normalized the existing fence reset with zero new credit. Earlier exact results
 and refusals remain in git/private evidence. Expanded outputs are archived locally
 only after every member is verified, retaining reports and executable. Existing
 SSH mirror verification remains the fallback when SMB is absent. Full recovery
-remains active and incomplete.
+remains incomplete; the owner is paused for handoff.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -199,7 +206,8 @@ freeze other acceptance, apply the batch's headers, run its manifest rewrite,
 accept its plans, build, commit, and only then integrate anything else.
 
 **Windows Codex workers.** `ssh -i ~/.ssh/mike-gaming mike@192.168.4.38`
-(C: is mounted on the Mac at `/Volumes/mike-gaming/`). Mirror `C:\ra2\repo`
+(the usual SMB mount `/Volumes/mike-gaming/ra2/` is currently absent; the existing
+SSH fallback was used and verified at `cec6c563`). Mirror `C:\ra2\repo`
 (fed by git bundle; repo-local `core.autocrlf false`); worktrees
 `C:\ra2\w\codex1..4`; coordination `C:\ra2\coordination\ra2-recovery-w1`
 (`SESSION.md`, `WORKER.md`, `BOARD.md`, `assignments/`, `status/`,
