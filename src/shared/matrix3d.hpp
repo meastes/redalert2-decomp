@@ -62,4 +62,7 @@ public:
 // matrix3d.cpp and called, not expanded, by the Get_* members.
 Vector3 __fastcall operator*(Matrix3D const &matrix, Vector3 const &vector);   // 0x00591380
 
+// Rigid affine inverse; hidden-return ABI evidenced by full-unit exact body. 0x00591420
+Matrix3D __fastcall Matrix3D_Rigid_Inverse_00591420(Matrix3D const &matrix);
+
 #endif

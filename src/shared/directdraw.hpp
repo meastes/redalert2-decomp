@@ -74,6 +74,17 @@ struct DDSURFACEDESC {
     DDSCAPS ddsCaps;                // +0x68
 };
 
+// Only the observed DX3 caps fields are named. All remaining bytes are opaque.
+struct DDCAPS {
+    DWORD dwSize;                 // +0x00; observed size 0x13C
+    DWORD dwCaps;                 // +0x04; capability masks read by 00495FC0
+    unsigned char unknown_08[0x40 - 0x08];
+    DWORD dwVidMemFree;            // +0x40; value returned by 00495F60
+    unsigned char unknown_44[0x13C - 0x44];
+};
+typedef char DDCAPS_size_check[(sizeof(DDCAPS) == 0x13C) ? 1 : -1];
+typedef HRESULT (__stdcall *DDEnumModesCallback)(DDSURFACEDESC *description, void *context);
+
 struct IDirectDrawClipper {
     virtual HRESULT __stdcall QueryInterface(void const *iid, void **object) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
@@ -132,6 +143,26 @@ struct IDirectDraw {
     virtual HRESULT __stdcall CreateClipper(DWORD flags, IDirectDrawClipper **clipper, void *outer) = 0; // +0x10
     virtual HRESULT __stdcall CreatePalette(DWORD flags, void *entries, void **palette, void *outer) = 0; // +0x14
     virtual HRESULT __stdcall CreateSurface(DDSURFACEDESC *desc, IDirectDrawSurface **surface, void *outer) = 0; // +0x18
+    // Unused slots: signatures and return types are explicitly unproved placeholders.
+    virtual void __stdcall Unknown_Slot7() = 0;                                  // +0x1C; never called here
+    virtual HRESULT __stdcall EnumDisplayModes(DWORD flags, DDSURFACEDESC *description,
+        void *context, DDEnumModesCallback callback) = 0;                         // +0x20
+    virtual void __stdcall Unknown_Slot9() = 0;                                  // +0x24; never called here
+    virtual void __stdcall Unknown_Slot10() = 0;                                 // +0x28; never called here
+    virtual HRESULT __stdcall GetCaps(DDCAPS *driver, DDCAPS *emulation) = 0;       // +0x2C
+
+    virtual void __stdcall Unknown_Slot12() = 0; // +0x30; unproved declaration, never called in this packet
+    virtual void __stdcall Unknown_Slot13() = 0; // +0x34; unproved, never called here
+    virtual void __stdcall Unknown_Slot14() = 0; // +0x38; unproved, never called here
+    virtual void __stdcall Unknown_Slot15() = 0; // +0x3C; unproved, never called here
+    virtual void __stdcall Unknown_Slot16() = 0; // +0x40; unproved, never called here
+    virtual void __stdcall Unknown_Slot17() = 0; // +0x44; unproved, never called here
+    virtual void __stdcall Unknown_Slot18() = 0; // +0x48; unproved, never called here
+    virtual HRESULT __stdcall RestoreDisplayMode() = 0; // +0x4C
+    virtual void __stdcall Unknown_Slot20() = 0; // +0x50; unproved declaration, never called in this packet
+    virtual void __stdcall Unknown_Slot21() = 0; // +0x54; unproved declaration, never called in this packet
+    virtual HRESULT __stdcall WaitForVerticalBlank(DWORD flags,void *event) = 0; // +0x58
+
 };
 
 #endif

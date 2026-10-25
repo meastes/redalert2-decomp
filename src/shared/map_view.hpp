@@ -80,6 +80,7 @@ public:
     CellClass *Unknown_0055A490();                                              // 0x0055A490
     void Unknown_0055A550();                                                    // 0x0055A550
     void Unknown_0055D990(Cell const &cell);                              // 0x0055D990
+    void Unknown_00562F50(CellClass *cell); // 00562F50: observed thiscall/RET4; unused return hypothesis
     CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
     bool Unknown_0055A660(Cell const &cell, bool flag);                   // 0x0055A660
     bool Unknown_0055A740(CellClass *cell, int arg2);                           // 0x0055A740

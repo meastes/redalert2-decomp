@@ -223,7 +223,8 @@ public:
     int                unknown_13d0;   // +0x13D0 frames of the movement timer (FootClass slot 260)
     char unknown_13d4[0x13E8 - 0x13D4];
     int                unknown_13e8;   // +0x13E8 (TeamClass script handler 0x006BC460)
-    char unknown_13ec[0x1410 - 0x13EC];
+    char unknown_13ec[0x140C - 0x13EC];
+    int unknown_140c; // +140C signed random threshold (Wave damage)
     int                unknown_1410;   // +0x1410 silo storage (House.cpp; BuildingType slot 29 weeder)
     char unknown_1414[0x1429 - 0x1414];
     bool               unknown_1429;   // +0x1429 (UnitClass 0x006FD3A0)
@@ -237,7 +238,7 @@ public:
     bool               unknown_1431;   // +0x1431 (InfantryClass slot 87: scatter freely)
     char unknown_1432[0x1437 - 0x1432];
     bool               unknown_1437;   // +0x1437 AI triggers wait for the minimum (AITriggerType 0x0041C990; hypothesis)
-    char unknown_1438[0x143C - 0x1438];
+    AnimTypeClass *unknown_1438; // +1438 EMPulse animation, observed 004B4E30
     float              unknown_143c;   // +0x143C an Engineer captures a building above this health ratio (InfantryClass slot 28)
     char unknown_1440[0x1448 - 0x1440];
     int                RadDurationMultiple;   // +0x1448 (RadSiteClass; hypothesis)
