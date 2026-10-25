@@ -143,6 +143,7 @@ struct UnknownTechnoBlock {
     UnknownTechnoBlock() :
         unknown_00(2), unknown_04(1), unknown_08(1), unknown_0c(1),
         unknown_14(0), unknown_18(0) {}
+    void unknown_6d8b90();              // 0x006D8B90
     void unknown_6d8bc0();              // 0x006D8BC0
     int unknown_00;                     // +0x00 amount
     int unknown_04;
@@ -313,6 +314,12 @@ public:
 
 // Map_Cell (the cell object at a coordinate): shared/techno_map.hpp (it
 // needs Map, and Techno.cpp includes gscreen.hpp after this header).
+
+// 0x006D8F60 (fastcall; the kind in ECX, EDX and one stack word unused): maps kind 1 to 0x3E and kind 5 to 0x3F when 0x006F6670 holds.
+int __fastcall Unknown_006D8F60(int kind, int unused_edx, int unused_stack);
+
+// 0x006D7C80 (fastcall; many callers): every techno and team drops the target.
+void __fastcall Unknown_006D7C80(AbstractClass *target);
 
 // Sound effects: enabled flag (0x007D88D6), the effect generator
 // (0x00839218) and the play call (0x00713DB0; argument names hypotheses).
@@ -544,6 +551,7 @@ public:
     virtual bool unknown_slot279() { return false; }           // slot 279 (+0x45C) 0x006D8FC0
 
     void unknown_6d1420(UnknownTechno408 *value);              // 0x006D1420
+    void unknown_6d9670(long delay);                            // 0x006D9670 (restarts the +0x148 timer)
     UnknownTechno408 *unknown_6d1430() const;                   // 0x006D1430
     void unknown_6d6e50(AbstractClass *value);                  // 0x006D6E50
     void Unknown_006D9610(AbstractClass *cell);                 // 0x006D9610 (InfantryClass slot 93: an occupied building, its cell)
