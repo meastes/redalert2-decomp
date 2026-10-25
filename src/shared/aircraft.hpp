@@ -145,6 +145,9 @@ public:
     virtual bool unknown_slot282();                                   // slot 282 0x0041AFD0
     virtual TechnoClass *unknown_slot299(DynamicVectorClass<TechnoTypeClass *> const *types, int arg2, int arg3);    // slot 299 0x0041B1E0
 
+    static void __fastcall Read_INI_0041A840(CCINIClass &ini); // Aircraft section reader; source identity hypothesis
+    static void __fastcall Write_INI_0041A6C0(CCINIClass &ini); // Aircraft section writer; source identity hypothesis
+
     void unknown_415510();                                            // 0x00415510 (slot 147, over the target)
 
     // IFlyControl
