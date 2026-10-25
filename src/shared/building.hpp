@@ -32,6 +32,7 @@
 #include "shared/rect.hpp"
 
 class InfantryClass;
+class Matrix3D;
 class BuildingClass;
 
 extern bool unknown_flag_a40958;        // 0x00A40958
@@ -260,6 +261,7 @@ public:
     void unknown_4397c0();                                            // 0x004397C0 (slot 60 on each of unknown_49c, then clears them)
     void unknown_440140(Cell const *cell, bool arg2);           // 0x00440140 (slot 77, action 1)
     CoordStruct unknown_44ed60(int weapon, bool arg2);                // 0x0044ED60 (the voxel barrel's fire coordinate; slot 43)
+    Matrix3D &unknown_453900(Matrix3D &result); // 00453900: writes/returns48-byte transform output, ABI hypothesis
     int unknown_43be20();                                             // 0x0043BE20 selects SHP frame from stage/state, health and occupants
     void unknown_4454b0();                                            // 0x004454B0 (weapons factory guard step; slot 129)
     BuildingClass *unknown_44ddb0(int facing, bool through_fences, int max_range); // 0x0044DDB0, RET12; arg2 read as byte
