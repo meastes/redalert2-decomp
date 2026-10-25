@@ -1,3 +1,9 @@
+// 0x0047FCC0: return the original signed constant -15 and pop the three coordinate words.
+// The original body does not read its inputs. Global stdcall and CoordStruct-by-value
+// are compatible source spellings; the original owner is not uniquely identified.
+#include "shared/coord.hpp"
 
-class Leaf_47fcc0 { public: unsigned int get(unsigned int a1, unsigned int a2, unsigned int a3); };
-unsigned int Leaf_47fcc0::get(unsigned int a1, unsigned int a2, unsigned int a3) { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = 0xfffffff1; return eax; }
+int __stdcall Unknown_0047FCC0(CoordStruct position)
+{
+    return -15;
+}

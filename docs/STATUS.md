@@ -15,7 +15,7 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Frozen padding bytes | 104,944 |
 | Original .text scaffold bytes | 2,720,606 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 522 |
+| Compiler populations | 524 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -147,6 +147,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `b76a2aa6` | 2026-10-25 08:25 -0500 | 12,939 | 941,590 | +357 | 526 |
 | `a61bd649` | 2026-10-25 10:20 -0500 | 12,948 | 942,928 | +1,338 | 697 |
 | `59331472` | 2026-10-25 10:46 -0500 | 12,956 | 943,434 | +506 | 1,202 |
+| `120ed5d3` | 2026-10-25 11:28 -0500 | 12,959 | 944,255 | +821 | 1,161 |
 
 <!-- /generated:status -->
 
@@ -154,7 +155,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 
 - **Target:** 4,485,392 bytes, SHA256
   `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`. The latest
-  fresh complete build (`build/class-work/Owner/BuildingINI-59331472-r1101-v1/landing/fresh-build/`)
+  fresh complete build (`build/class-work/Owner/HelperIdentity-120ed5d3-v2/landing/fresh-build/`)
   compiles all 12,959 accepted sources and reproduces every supplied byte; raw linker output
   differs and original PE metadata is retained explicitly.
 - **Not source credit:** 8,245 exact archive-identity (library) bytes remain

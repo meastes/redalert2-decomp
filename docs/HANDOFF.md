@@ -35,68 +35,63 @@ doc); `diff_candidate.py` takes about 2s per run.
 Updated 2026-10-25. Codex owns integration. Full executable recovery remains
 active and incomplete. Generated counts: [STATUS.md](STATUS.md).
 
-**Current exact checkpoint.** Building149 adds three regions, 821 C/C++ body
-bytes and 27 padding bytes. The current cumulative plan, shared-header stock
-`--build`, complete strict/raw/COFF output and all 272 header-consumer sources,
-canonical acceptance and separate fresh whole-file build passed: **12,959 regions
-/ 944,255 C/C++ body bytes (25.05% of .text) / 104,944 padding**. The 4,485,392-byte
-executable matches target SHA256 `e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
-Proof: `build/class-work/Owner/BuildingINI-59331472-r1101-v1/landing/VERIFIED.json`.
+**Current exact checkpoint.** An isolated definition/signature cleanup replaces
+the synthetic Leaf47FCC0 class and seed51FC60 namespace with ordinary global
+functions using the reviewed coordinate-by-value/RET12 and bool/noarg contracts.
+Both strict/raw/COFF output checks, canonical acceptance and a separate fresh
+whole-file build passed. This adds **zero regions or body/padding credit**:
+**12,959 regions / 944,255 C/C++ body bytes (25.05% of .text) / 104,944 padding**.
+The 4,485,392-byte executable matches target SHA256
+`e6418111c2c36081a1795fb000e0927beea1630170b334c5013d12102602e70f`.
+Proof: `build/class-work/Owner/HelperIdentity-120ed5d3-v2/landing/VERIFIED.json`.
 Full executable recovery and native adaptation remain incomplete.
 
-All 146 old selected sources, complete physical receipts, paths, options,
-quality, optional metadata, signatures and used names stay fixed. All 12,810
-unselected rows and ordered maps remain verbatim, including Aircraft97/compat107,
-Coop24, Abstract15/Cargo14/Radio26 and CStream25/seed84. The only header additions
-are an INIClass forward declaration and one nonvirtual INI writer declaration.
-A real TREE/BASE/WORKER merge preserves every other current TREE byte, including
-bib bool, int-state, Matrix and cell-row. The old displaced comment was restored.
-All 310 other headers stay fixed; no layout, vtable, old-signature, alias, output
-policy or acceptance-tool change.
+The existing helpers retain their complete 8+8 and 15+1 intervals, original
+options, every physical operand, source paths and optional-metadata presence.
+Only their actual definition identities, source text/hash and truthful source
+quality change; no wrapper, second implementation, dummy input operation or
+manual compiler-helper call.47FCC0 naturally returns signed -15 and ignores the
+three coordinate words; its global stdcall/CoordStruct spelling is compatible,
+with original declaring owner still unknown.51FC60 directly reads the original
+DWORD at A5193C and returns true exactly for one; the state's role remains unknown.
+Neither had a recorded canonical code relocation user. This is not an all-data
+or all-incoming reference claim. Old availability values remain preserved;
+all 12,957 unselected rows and ordered maps, all other source text and all 311
+shared headers are verbatim. Existing two A14 zero-credit policies are unchanged.
+No body range, padding, layout, vtable or acceptance-tool change.
 
-The additions are detector coverage438A60/276+12, INI wrapper44B200/79+1 and
-writer44B250/466+14. Ordinary typed source preserves player/vector reloads,
-count capture versus live-count loop distinctions, active/coordinate/radius
-read order, uint32 coordinate subtraction and radius wrapping, repeated cell
-queries, light/tag/facing reads, formatting/upgrade append order and normalized
-flag writes. Original strings and data remain external with zero source credit.
-The original full 816-byte BuildingLight constructor, its actual RTTI/vptr writes,
-return value and the Building+4D4 store establish the real light-object cast;
-that constructor remains unrecovered scaffolding and earns no source credit.
-Names, constness, free/static ownership, INI base/derived and reference/pointer
-spellings and ignored void return remain explicit source hypotheses.
+The previous leaf/seed populations are diagnostic legacy batches, without any
+hand-written source cohort; the two rewritten definitions become independent
+units. The fresh whole build also verifies every remaining old group after this
+regrouping. Names of ordinary C++ definitions now agree with the proposed Unit
+caller interfaces, without new parallel aliases or source shims. No original
+data earns source credit, and no whole-class/native/playability claim is made.
 
-Independent complete original CFGs and fixed NOPs support all three bounds.
-The psychic helper's successor is independently entered and its full 145+15
-extent ends at a canonical neighbor; its old allocator truncation is unused.
-The INI wrapper calls the writer, which ends at a canonical neighbor. Stated
-raw incoming windows do not certify their full parents or all incoming callers.
-Historical report-derived149 complete regions and every retained COFF section
-were replayed; absent historical raw/accepted files are not claimed verified.
-Fresh current149 strict/raw/COFF output and all three actual Building-header
-consumers (25+98+149 sources) were replayed in both full builds: exactly one full
-466+14 writer definition and its one genuine wrapper call, with no hidden uses.
-The same two existing A14 zero-credit policy contexts remain independently
-verified; no new output allowance, assembly, mask, trim or helper anchor.
+**Next queue.** C4's R445 38-file interface request is captured at
+`build/class-work/OwnerNext/C4R445Intake-120ed5d3-v1`; original CFG/cleanup shapes
+and all13 entry CALL witnesses are independently reviewed at
+`C4R445ABIReview-120ed5d3-v1`. Scope12 permits seven fresh PRIVATE declarations
+only: Cargo query, two world calls47F4D0/47F600, Tactical6AA510, Techno6CC020 and
+the exact two existing Building predicates in the partial view.47F600's complete
+callee/successor hold remains. The two newly normalized canonical helpers may
+be declared by their exact new identities after this checkpoint is synced;
+no old seed wrapper or Leaf view. All normal source/header/full-build gates remain.
+Next, independently review C2 R1120 fence traversal (296+8), R1121 reset
+(36+12) and R1133 animation progression (642+14), then compose compatible
+additions as one current cumulative Building plan. Their worker checks confer
+no canonical credit. R1122 offset ownership, turret, selection and foreign
+interface requests retain separate evidence scopes; keep any compiler-generated
+name migration isolated. C1 Scope11 and C3 misses remain listed below. Reassign
+only completed classes and recover locally when the queue is empty.
 
-**Next queue.** Take new exact cumulative packets from the active class lanes.
-C2 fence/reset/selection and foreign interface requests retain separate review
-scopes. C4 has sealed a 38-file R445 nine-interface review request on Windows;
-its local intake and original ABI/scope review remain pending. C1 may work only
-the two private stream methods described in Scope11 below. Otherwise, the selection's compiler-generated-name migration must land alone if
-approved. C3 Radio636830 and Aircraft418F10 remain misses until evidenced and
-accepted. Reassign only completed classes; recover a class locally when the
-landing queue is empty. Never add overlapping round totals.
-
-**Previous checkpoints.** 59331472 added eight Abstract/Cargo/Radio regions,
-506 body + 70 padding, with the 152-byte deleting-destructor support identified
-separately and the classifier's 23 table bytes explicitly preserved. a61bd649
-added co-op338+14 and Building1000+40 with one new cell-row declaration;
-b76a2aa6 added bib357+11 alone, including its used-name migration. Earlier exact
-checkpoints and retained refusals remain in git/private evidence. Completed
-expanded builds are archived locally only after every member is verified,
-retaining final reports/executables. Existing SSH mirror transport is used when
-SMB is absent, with native raw-byte/config/Git verification. Full goal remains active.
+**Previous checkpoints.**120ed5d3 added Building detector276+12, INI wrapper79+1
+and writer466+14, with a new nonvirtual declaration and272 consumer sources
+replayed in both full builds.59331472 added Abstract/Cargo/Radio506+70, including
+the separately identified152-byte game-class deleting-destructor support and
+explicit classifier tables. Earlier exact checkpoints/refusals remain in git
+and private evidence. Completed expanded outputs are archived locally only after
+every member is verified, retaining final reports/executables. The existing SSH
+mirror fallback verifies native raw files, configs and Git when SMB is absent.
 
 **Worker controls.** Direct lanes remain C1 unowned480000–4BFFFF, C2 Building,
 C3 Aircraft and C4 Unit. Reassign when a class finishes; keep cumulative plans
@@ -229,6 +224,8 @@ background commands: use `/bin/cp -f` etc.
     C3 R385 Abstract, R394 Cargo and cumulative R410 Radio are complete at the
     59331472 checkpoint. C2 R1101 psychic/INI is complete at the current checkpoint.
     New deliveries and interface requests retain their gates.
+
+13. The isolated47FCC0/51FC60 helper definition cleanup is complete with zero new credit.
 
 **Parked lanes with resume notes** (each folder's `NOTES.md`): Bldg12
 (BuildingClass/BuildingTypeClass; Read_INI 0x459A00 translated at 77.7),
