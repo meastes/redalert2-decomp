@@ -27,6 +27,7 @@ public:
  bool Is_Complete_004B9900() const;
  int Cost_Per_Tick_004B9950() const;
  bool Release_Completed_004B9970();
+ void Start_Next_Queued_004B9D70(); // original114-byte queue-start routine
  bool Delete_Queued_004B9DF0(TechnoTypeClass *type);
  int Count_Type_004B9E40(TechnoTypeClass *type) const;
  bool Has_Queued_004B9E80(TechnoTypeClass *type) const;

@@ -344,6 +344,9 @@ public:
     void unknown_func_4e7ee0(int arg1);                    // 0x004E7EE0
     void unknown_func_4e82c0();                            // 0x004E82C0
     FactoryClass *unknown_func_4eb580(int kind, bool naval, int arg3); // 0x004EB580 (the factory per kind)
+    // Original full callee returns32-bit status (including3), RET16.
+    // Arg4 is tested as a byte and forwarded as DWORD; exact type/name provisional.
+    int Unknown_004E5E30(int kind, int index, bool naval, int unknown);
     void unknown_func_4e64f0(int kind, int index, int arg3);   // 0x004E64F0 (abandons production of a type; BuildingClass slot 54)
     void unknown_func_4eb620(int kind, bool naval, int arg3); // 0x004EB620
     void unknown_func_4eb6d0(int kind, bool naval, int arg3); // 0x004EB6D0

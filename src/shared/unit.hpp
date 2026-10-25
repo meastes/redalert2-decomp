@@ -154,6 +154,8 @@ public:
     virtual int unknown_slot312(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7);  // slot 312 0x006FF3E0
     static void __fastcall Write_INI(CCINIClass &ini);                // 0x00706F60 (the [Units] section; hypothesis)
     void unknown_709c30(ObjectTypeClass *type);                       // 0x00709C30 (sets the disguise; hypothesis)
+    bool Clear_Unknown5B4_007049F0();                 // 0x007049F0
+    bool unknown_6fbab0();                           // 0x006FBAB0
     bool unknown_7049c0(int arg1);                                    // 0x007049C0
     void unknown_704aa0();                                            // 0x00704AA0
     bool unknown_709790(Cell const *from, Cell const *to);   // 0x00709790 (hypothesis: whether a trip should use the path estimator)
