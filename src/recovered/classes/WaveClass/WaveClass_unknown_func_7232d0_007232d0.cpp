@@ -4,14 +4,14 @@
 #include "shared/cell.hpp"
 // @ref ?AI@ObjectClass@@UAEXXZ=005d27f0
 // @ref ?unknown_func_724200@WaveClass@@QAEXXZ=00724200
-// @ref ?unknown_func_721eb0@WaveClass@@QAEXABUCoordStruct@@@Z=00721eb0
+// @ref ?Damage_Cell_00721eb0@WaveClass@@QAEXABUCoordStruct@@@Z=00721eb0
 // @ref ?unknown_475d60@CellClass@@QBE?AUCoordStruct@@XZ=00475d60
 
 void WaveClass::unknown_func_7232d0()
 {
     unknown_func_724200();
     for (int index = 0; index < Cells.Count(); index++) {
-        unknown_func_721eb0(Cells[index]->unknown_475d60());
+        Damage_Cell_00721eb0(Cells[index]->unknown_475d60());
     }
     if (--unknown_11c < 0) {
         unknown_slot60();

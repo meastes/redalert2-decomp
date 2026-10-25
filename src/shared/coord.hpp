@@ -27,6 +27,8 @@ struct CoordStruct {
     // draft), so no other unit sees this declaration.
     int operator==(CoordStruct const &coord) const;
 #endif
+    // EAX=this/ret12; returned-reference source spelling is an ABI hypothesis.
+    CoordStruct &Set_00434820(int x, int y, int z);  // 0x00434820
     int X;
     int Y;
     int Z;
@@ -54,6 +56,7 @@ inline bool operator!=(CoordStruct const &left, CoordStruct const &right)
 
 class Cell {
 public:
+    void unknown_47e2b0(); // 0047E2B0 empty RET; nonconst/nonvirtual coordinate operation hypothesis
     Cell() {}
     Cell(short x, short y) : X(x), Y(y) {}
     short X;

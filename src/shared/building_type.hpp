@@ -75,8 +75,7 @@ struct BuildingAnimStruct {
     BuildingAnimName Anim;              // +0x00
     BuildingAnimName Damaged;           // +0x10
     BuildingAnimName Garrisoned;        // +0x20
-    int X;                              // +0x30
-    int Y;                              // +0x34
+    Point2D Offset;                     // +0x30 X/Y animation offset (type hypothesis)
     int ZAdjust;                        // +0x38
     int YSort;                          // +0x3C
     bool Powered;                       // +0x40 (true)
@@ -229,8 +228,8 @@ public:
     bool unknown_11b4;                               // +0x11B4
     void *unknown_11b8;                              // +0x11B8
     bool unknown_11bc;                               // +0x11BC
-    int unknown_11c0;                                // +0x11C0
-    int unknown_11c4;                                // +0x11C4
+    void *DoorAnimData_11c0;                              // +0x11C0 DoorAnim image (hypothesis)
+    void *SpecialZOverlayData_11c4;                              // +0x11C4 SpecialZOverlay image (hypothesis)
     int SpecialZOverlayZAdjust;                      // +0x11C8
     void *unknown_11cc;                              // +0x11CC
     bool unknown_11d0;                               // +0x11D0 11CC owned

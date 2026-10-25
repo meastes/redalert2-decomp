@@ -166,6 +166,7 @@ public:
     // A cell test with a flag (0x0055A660; radar 0x00630340 passes true).
     bool Unknown_0055A660(Cell const &cell, bool flag);
     void Unknown_0055D990(Cell const &cell);      // 0x0055D990
+    void Unknown_00562F50(CellClass *cell); // 00562F50: observed thiscall/RET4; unused return hypothesis
     CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
     bool Unknown_0054AAB0(Cell const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
     bool Unknown_0054AB00(CoordStruct const &coord);    // 0x0054AB00 (a coordinate test; InfantryClass 0x005070E0 tests al)

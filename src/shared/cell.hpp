@@ -149,6 +149,7 @@ struct UnknownCell68 {
 
 class CellClass : public AbstractClass {
 public:
+    int unknown_475fe0(int damage); // 00475FE0: wall mutation, full EAX/RET4; hypothesis
     CellClass();                                                        // 0x00470F10
     CellClass(NoInitClass const &noinit);                               // 0x00470680
     virtual ~CellClass();                                               // 0x00470E80
@@ -196,6 +197,8 @@ public:
     bool unknown_47c300(int house) const;       // 0x0047C300 (a second per-house bit test; UnitClass slot 49)
     void unknown_476920(void const *arg1, bool arg2, bool arg3, bool alt);  // 0x00476920 (scatters the occupants; alt picks AltOccupierPtr; UnitClass slot 302)
     bool unknown_479cc0() const;                // 0x00479CC0 (UnitClass slot 27)
+    bool unknown_479cf0() const;                // 0x00479CF0, no stack arguments; AL result
+    bool unknown_479f70() const;                // 0x00479F70, no stack arguments; AL result
     bool unknown_47a120(TechnoClass *techno) const;   // 0x0047A120 (UnitClass slot 27)
     void Set_House_Bit(int house);              // 0x0047C320
     void Clear_House_Bit(int house);            // 0x0047C340

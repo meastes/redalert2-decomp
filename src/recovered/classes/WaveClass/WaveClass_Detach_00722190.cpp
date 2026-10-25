@@ -5,10 +5,10 @@
 void WaveClass::Detach(AbstractClass *target, bool all)
 {
     ObjectClass::Detach(target, all);
-    if (Target == target) {
-        Target = 0;
-    }
     if (Owner == target) {
         Owner = 0;
+    }
+    if (Target == target) {
+        Target = 0;
     }
 }

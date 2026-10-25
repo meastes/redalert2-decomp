@@ -4,8 +4,8 @@
 //
 // Layout (destructor 0x00721900, Detach 0x00722190, Load 0x007221D0; only
 // the members these use; the rest stays unrecovered):
-//   +0x98   ObjectClass *unknown_98        (detached)
-//   +0x19C  ObjectClass *unknown_19c       (detached)
+//   +0x98   ObjectClass *Target            (detached)
+//   +0x19C  TechnoClass *Owner             (detached)
 //   +0x1B8  DynamicVectorClass<CellClass *> Cells   (saved by Save 0x00722330)
 //   size 0x208 (Size_Of)
 // Every wave is added to Waves (0x00A40BE8).
@@ -25,10 +25,35 @@ extern bool unknown_flag_a40958;                  // 0x00A40958 (shared with bul
 extern DynamicVectorClass<WaveClass *> Waves;     // 0x00A40BE8
 class Surface;
 extern Surface *unknown_surface_83995c;           // 0x0083995C current drawing surface (gscreen.hpp)
+extern bool Wave_Tables_Initialized_00b25554;
+extern unsigned short Wave_Distance_Table_00af9620[300][300];
+extern short Wave_Sine_Table_00af91e4[500];
+extern int Wave_Intensity_Table_00af95d8[13];
+
+// Two real embedded geometry states: 61BE40 receives ECX=input, EDX=scanlines.
+// Names are behavioral hypotheses; no RTTI for these nonvirtual objects.
+struct WavePolygonInput {
+    WavePolygonInput() : Count(0), Points(0) {}
+    WavePolygonInput(NoInitClass const &) : Points(0) {}
+    int Count;
+    Point2D *Points;
+    Point2D InlinePoints[6];
+};
+struct WaveScanlineBuffer {
+    WaveScanlineBuffer() : Count(0), FirstY(0), Spans(0) {}
+    WaveScanlineBuffer(NoInitClass const &) : Spans(0) {}
+    int Count;
+    int FirstY;
+    Point2D *Spans;
+};
+typedef char WavePolygonInput_size[(sizeof(WavePolygonInput) == 0x38) ? 1 : -1];
+typedef char WaveScanlineBuffer_size[(sizeof(WaveScanlineBuffer) == 0x0C) ? 1 : -1];
 
 class WaveClass : public ObjectClass {
 public:
-    WaveClass(NoInitClass const &noinit) : ObjectClass(noinit), unknown_134(0), unknown_170(0) {}    // inline (Load)
+    WaveClass(); // 0x007216D0
+    WaveClass(CoordStruct const &start, CoordStruct const &end, TechnoClass *owner, int type, ObjectClass *target); // 0x007213A0
+    WaveClass(NoInitClass const &noinit) : ObjectClass(noinit), Polygon_130(noinit), Scanlines_168(noinit) {}    // inline (Load)
     virtual ~WaveClass();                                           // 0x00721900
 
     virtual HRESULT __stdcall GetClassID(GUID *clsid);              // 0x007223A0 slot 3
@@ -42,9 +67,11 @@ public:
     virtual ObjectTypeClass *Class_Of() const { return 0; }         // 0x00722400 slot 33 (inline)
     virtual bool unknown_slot52();                                  // 0x007224D0
     virtual bool unknown_slot53(CoordStruct const *coord, int dir);              // 0x00722410
+    void Brighten_Pixel_007219c0(int x, int offset, int row, unsigned short *pixel); // 0x007219C0
     void unknown_func_722040(Cell const &cell);                         // 0x00722040 (adds a cell to Cells once)
     void unknown_func_721cc0();                                        // 0x00721CC0 (neighbour offsets from the surface stride)
-    void unknown_func_721eb0(CoordStruct const &coord);                // 0x00721EB0
+    void Damage_Cell_00721eb0(CoordStruct const &coord);                // 0x00721EB0
+    void unknown_func_7238b0(CoordStruct const &start, CoordStruct const &end); // 0x007238B0
     void unknown_func_724200();                                        // 0x00724200
     void unknown_func_7225b0(int arg1, int arg2);                      // 0x007225B0 (draws type 0)
     void unknown_func_722cb0(int arg1, int arg2);                      // 0x00722CB0 (draws types 1 and 2)
@@ -52,27 +79,30 @@ public:
     void unknown_func_723340();                                        // 0x00723340 (types 1 and 2 step)
     virtual void unknown_slot67(int arg1, int arg2);                // 0x00722530
 
-    ObjectClass *Owner;                         // +0x98
+    ObjectClass *Target;                        // +0x98 (constructorlastarg: firingtarget)
     int Type;                                   // +0x9C (0 sonic wave; 1 and 2 magnetron/beam waves; hypothesis)
     CoordStruct unknown_a0;                     // +0x0A0 start
     CoordStruct unknown_ac;                     // +0x0AC end
-    char unknown_b8[0x11C - 0xB8];
+    Point2D unknown_b8; // +0x0B8 projectedpoint
+    Point2D unknown_c0; // +0x0C0 projectedpoint
+    Point2D unknown_c8; // +0x0C8 projectedpoint
+    Point2D unknown_d0; // +0x0D0 projectedpoint
+    char unknown_d8[0x118 - 0xD8];
+    bool unknown_118; // +0x118 constructortrue
+    bool unknown_119; // +0x119 constructorfalse
+    char unknown_11a[2];
     int unknown_11c;                            // +0x11C frames left (100)
-    char unknown_120[0x134 - 0x120];
-    int *unknown_134;                           // +0x134 (Load points it at +0x138)
-    char unknown_138[0x170 - 0x138];
-    int unknown_170;                            // +0x170
+    double unknown_120; // +0x120 originalQWORD FPloads/stores
+    double unknown_128; // +0x128 originalQWORD FPloads/stores
+    WavePolygonInput Polygon_130; // +0x130 input points/buffer
+    WaveScanlineBuffer Scanlines_168; // +0x168 rasterized spans
     int unknown_174[8];                         // +0x174 screen offsets of the 8 neighbours (Unknown_00721CC0)
     int unknown_194;                            // +0x194 direction (0..7)
     int unknown_198;                            // +0x198 fade (160, counts down by 6)
-    ObjectClass *Target;                        // +0x19C
+    TechnoClass *Owner;                         // +0x19C (constructorarg3: firingTechno)
     FacingClass Facing;                         // +0x1A0
     DynamicVectorClass<CellClass *> Cells;      // +0x1B8
-    int unknown_1d0;                            // +0x1D0
-    int unknown_1d4;                            // +0x1D4
-    int unknown_1d8[5];                         // +0x1D8 the offset of the direction, once
-    int unknown_1ec[3];                         // +0x1EC twice
-    int unknown_1f8[3];                         // +0x1F8 three times
+    int PixelOffsets_1d0[13]; // +0x1D0 zero/neighbor/double/triple offsets, dynamicallyindexed7219C0
     char unknown_204[0x208 - 0x204];
 };
 
