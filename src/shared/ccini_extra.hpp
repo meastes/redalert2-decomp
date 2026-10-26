@@ -12,6 +12,8 @@
 #include "shared/object_type.hpp"
 #include "shared/hsv_class.hpp"
 #include "shared/color_scheme.hpp"
+#include "shared/ini_enums.hpp"
+#include "shared/abilities.hpp"
 
 class TechnoTypeClass : public ObjectTypeClass {
 };
@@ -47,12 +49,7 @@ extern DynamicVectorClass<VoxelAnimTypeClass *> VoxelAnimTypes;     // 0x00A35D4
 extern DynamicVectorClass<AircraftTypeClass *> AircraftTypes;       // 0x00A3D278
 extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;       // 0x00A35CD8
 
-// Movement types, named Foot, Track, Wheel, Hover, Winged, Float,
-// Amphibious, FloatBeach (table 0x007D38A8); names of the values are not
-// recovered.
-enum SpeedType {
-    SPEED_NONE = -1
-};
+// SpeedType, LandType, CategoryType and LevelType: shared/ini_enums.hpp.
 char const *__fastcall Name_From_Speed(SpeedType speed);   // 0x00482F60 ("<none>" when out of range)
 SpeedType __fastcall Speed_From_Name(char const *name);    // 0x00482F20 (-1 when unknown)
 
@@ -63,13 +60,6 @@ enum LayerType {
 char const *__fastcall Name_From_Layer(LayerType layer);   // 0x00482FC0
 LayerType __fastcall Layer_From_Name(char const *name);    // 0x00482F80
 
-// A three-level setting named None, Normal, Strong (name table 0x007D1A98,
-// read by CCINIClass::Get_Level 0x0046C9D0); what it grades is not known.
-enum LevelType {
-    LEVEL_NONE,
-    LEVEL_NORMAL,
-    LEVEL_STRONG
-};
 extern char const *LevelNames[];                            // 0x007D1A98
 
 // The 18 veteran abilities, named FASTER, STRONGER, FIREPOWER, SCATTER,
@@ -78,9 +68,7 @@ extern char const *LevelNames[];                            // 0x007D1A98
 // CRUSHER (table 0x007F9978); one flag each.
 int __fastcall Ability_From_Name(char const *name);        // 0x00713300 (-1 when unknown)
 
-struct AbilitiesStruct {
-    bool Ability[18];
-};
+// AbilitiesStruct: shared/abilities.hpp.
 
 // A reference to a game object: its ID and its kind (Kind_Of, slot 11);
 // kind 0 means none. Five bytes, byte-packed: copies move a dword and a
@@ -133,18 +121,9 @@ enum TheaterType {
 };
 TheaterType __fastcall Theater_From_Name(char const *name); // 0x00482B10
 
-// Land types Clear, Road, Water, Rock, ... (names 0x007D3878).
-enum LandType {
-    LAND_CLEAR
-};
 char const *__fastcall Name_From_Land(LandType land);      // 0x00482F00
 LandType __fastcall Land_From_Name(char const *name);      // 0x00482EB0
 
-// Unit categories Soldier, Civilian, VIP, Recon, AFV, IFV, LRFS, Support,
-// Transport, AirPower, AirLift ({description, name} pairs at 0x007D17E0).
-enum CategoryType {
-    CATEGORY_SOLDIER
-};
 char const *__fastcall Name_From_Category(CategoryType category);   // 0x00468EC0
 CategoryType __fastcall Category_From_Name(char const *name);       // 0x00468EE0
 

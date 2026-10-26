@@ -3,6 +3,7 @@
 // made yet is made empty for the test (and not kept).
 #include "shared/techno.hpp"
 #include "shared/house_views.hpp"
+#include "shared/waypoint_path.hpp"
 // @ref ??0WaypointPathClass@@QAE@XZ=00724b10
 // @ref ??2@YAPAXI@Z=00782017
 
@@ -13,7 +14,7 @@ int HouseClass::unknown_func_4f30d0()
         if (path == 0) {
             path = new WaypointPathClass;
         }
-        if (path->Count == 0) {
+        if (path->Waypoints.Count() == 0) {
             return index;
         }
     }

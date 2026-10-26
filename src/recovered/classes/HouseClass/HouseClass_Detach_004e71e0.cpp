@@ -4,6 +4,7 @@
 #include "shared/house_views.hpp"
 #include "shared/tag.hpp"
 #include "shared/factory_class.hpp"
+#include "shared/waypoint_path.hpp"
 // @ref ___RTDynamicCast=00783ce4
 
 void HouseClass::Detach(AbstractClass *target, bool all)

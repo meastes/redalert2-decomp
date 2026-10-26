@@ -3,6 +3,9 @@
 // connection points and removes it from the global lists and Houses.
 #include "shared/techno.hpp"
 #include "shared/house_views.hpp"
+#include "shared/waypoint_path.hpp"
+// @ref ??_EWaypointClass@@QAEPAXI@Z=0041b890
+// @ref ??_I@YGXPAXIHP6EX0@Z@Z=0040af00
 
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0c80;   // 0x00AC0C80
 extern DynamicVectorClass<ObjectClass *> unknown_objects_ac0c30;   // 0x00AC0C30

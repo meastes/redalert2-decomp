@@ -75,12 +75,9 @@ extern CCINIClass ArtINI;
 extern "C" GUID const CLSID_AnimTypeClass;    // 0x007A1B90
 
 void *__fastcall Load_Alloc_Data(class FileClass &file);            // 0x00495230
-void __cdecl Debug_Printf(char const *format, ...);                 // 0x004068F0
+#include "shared/debug_printf.hpp"
 
-class VocClass {
-public:
-    static int __fastcall From_Name(char const *name);              // 0x00714940 (-1 if none)
-};
+#include "shared/voc_class.hpp"
 
 
 #include "shared/overlay_type.hpp"

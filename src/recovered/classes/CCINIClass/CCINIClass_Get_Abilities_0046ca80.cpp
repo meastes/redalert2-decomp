@@ -7,7 +7,6 @@ AbilitiesStruct CCINIClass::Get_Abilities(char const *section, char const *entry
     char buffer[128];
     if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
         AbilitiesStruct abilities;
-        memset(&abilities, 0, sizeof(abilities));
         for (char *token = strtok(buffer, ","); token != 0 && *token != '\0'; token = strtok(0, ",")) {
             int ability = Ability_From_Name(token);
             if (ability != -1) {

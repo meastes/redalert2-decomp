@@ -14,8 +14,7 @@
 //
 // The paths live in the unit's list at 0x00B25590 (defined with the unit's
 // header statics, HeaderStatics_diagonal_init_00724780.cpp).
-// Proposed shared header: shared/house.hpp's partial WaypointClass and
-// WaypointPathClass declarations would include this instead.
+// shared/house.hpp includes this header (HouseClass keeps the paths).
 #ifndef RA2_SHARED_WAYPOINT_PATH_HPP
 #define RA2_SHARED_WAYPOINT_PATH_HPP
 

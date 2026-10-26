@@ -37,7 +37,6 @@ class ObjectClass;
 class BuildingClass;
 class SuperClass;
 class TagClass;
-class WaypointPathClass;
 class ConnectionPointClass;
 class FactoryClass;
 typedef wchar_t *BSTR;
@@ -120,28 +119,10 @@ struct UnknownTiberiumView {
     int Value;                              // +0xB8 credits per unit (hypothesis)
 };
 // The rules fields House.cpp reads (+0xC74, +0x111D, +0x1410) are in shared/rules.hpp's RulesClass.
-// A waypoint (RTTI DynamicVectorClass<WaypointClass>; layout hypothesis).
-struct WaypointClass {
-    CoordStruct Coord;
-};
-// A waypoint path (RTTI WaypointPathClass : AbstractClass; 0x40 bytes).
-class WaypointPathClass : public AbstractClass {
-public:
-    WaypointPathClass();                    // 0x00724B10 (an empty path)
-    WaypointPathClass(int index);           // 0x00724BF0
-    virtual HRESULT __stdcall GetClassID(GUID *clsid);
-    virtual HRESULT __stdcall Load(IStream *stream);
-    virtual HRESULT __stdcall Save(IStream *stream, BOOL clear_dirty);
-    virtual int Kind_Of() const;
-    virtual int Size_Of() const;
-    void Add_Waypoint(int waypoint);        // 0x00724E30 (hypothesis)
-    WaypointClass *Get_Waypoint(int index); // 0x00724D60 (hypothesis)
-    WaypointClass *Unknown_00724F80(WaypointClass *waypoint);   // 0x00724F80 (the waypoint after one; FootClass slot 194; hypothesis)
-    void unknown_func_724d80(CoordStruct const &coord);   // 0x00724D80 (adds a waypoint at a coordinate; hypothesis)
-    char unknown_24[0x38 - 0x24];
-    int Count;                              // +0x38 waypoints (hypothesis)
-    char unknown_3c[4];
-};
+// WaypointClass and WaypointPathClass: shared/waypoint_path.hpp (the house keeps
+// pointers only).
+struct WaypointClass;
+class WaypointPathClass;
 
 class IApplication;
 #include "shared/connection_points.hpp"
@@ -278,7 +259,7 @@ public:
     double unknown_func_4e5240() const;                    // 0x004E5240 (weed fraction; hypothesis)
     void Make_Ally(ObjectClass *object, bool announce);    // 0x004ECF50 (its owning house)
     void Make_Enemy(ObjectClass *object, bool announce);   // 0x004ECF80
-    void Add_Waypoint(int waypoint);                       // 0x004ED0E0 (to the current path)
+    void Add_Waypoint(CoordStruct const &coord);           // 0x004ED0E0 (selects the waypoint in the current path; name hypothesis)
     void unknown_func_4f5880();                            // 0x004F5880 (the local player's house tells the map)
     int unknown_func_4f30d0();                             // 0x004F30D0 (the first waypoint path without waypoints, else -1)
     void Make_Waypoint_Path(int index);                    // 0x004EE8A0
