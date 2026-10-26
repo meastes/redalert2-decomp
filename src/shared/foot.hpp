@@ -177,7 +177,7 @@ public:
     virtual bool unknown_slot222(int arg1, int arg2);  // slot 222 0x004CA7D0
     virtual bool unknown_slot224(int arg1);  // slot 224 0x004CD4B0
     virtual CoordStruct unknown_slot241();  // slot 241 0x004C71B0
-    virtual void unknown_slot243(int arg1, int arg2);  // slot 243 0x004CA8B0
+    virtual void unknown_slot243(bool arg1, int arg2);  // slot 243 0x004CA8B0
     virtual int unknown_slot246(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9);  // slot 246 0x004C9880
     virtual void unknown_slot260(AbstractClass *target, int arg2);  // slot 260 0x004C8030
     virtual bool unknown_slot261(bool arg1, bool arg2);  // slot 261 0x004C6F10
