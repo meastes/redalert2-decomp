@@ -117,7 +117,6 @@ extern CDControlClass CDControl;    // 0x00850830
 // Set when the Windows 95 (VWIN32) path is used (hypothesis; set elsewhere).
 extern bool unknown_flag_839c4c;    // 0x00839C4C
 
-// Debug output; an empty function in this build (0x004068F0).
-void __cdecl Debug_Printf(char const *format, ...);
+#include "shared/debug_printf.hpp"
 
 #endif

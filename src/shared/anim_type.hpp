@@ -68,10 +68,6 @@ extern TheaterTypeStruct Theaters[];          // 0x0079AB68
 extern int unknown_loaded_theater_7d88dc;
 extern bool unknown_a40d13;
 
-// The art INI (hypothesis: art.ini; 0x008397F0): the image settings
-// "Theater", "NewTheater" and "AltPalette" are read from it.
-extern CCINIClass ArtINI;
-
 extern "C" GUID const CLSID_AnimTypeClass;    // 0x007A1B90
 
 void *__fastcall Load_Alloc_Data(class FileClass &file);            // 0x00495230

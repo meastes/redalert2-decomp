@@ -116,8 +116,7 @@ void Block_Mouse();                             // 0x00773630
 void Unblock_Mouse();                           // 0x00773660
 
 // Outside wwmous.cpp.
-// Debug output; an empty function in this build (0x004068F0).
-void __cdecl Debug_Printf(char const *format, ...);
+#include "shared/debug_printf.hpp"
 // Returns the global 0x00A522AC; when nonzero the mouse keeps its position (0x00522E80).
 int unknown_function_522e80();
 // Draws source through convert onto dest at destpoint clipped to destclip (0x0049F3A0).

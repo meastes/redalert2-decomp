@@ -1,9 +1,6 @@
 // CCINIClass list readers (CCINI unit, 0x0046B1B0-0x0046C87B): comma
 // separated INI values parsed into a TypeList returned by value.
 //
-// Proposal: shared/abstract_type.hpp currently defines an empty CCINIClass;
-// this header is meant to own it (abstract_type.hpp would include it).
-//
 // Each reader is a member (`this` is the INI, used for Get_String
 // 0x0050E9A0), returns the list through a hidden pointer and takes the
 // default list by value (0x1C bytes, destroyed by the callee): `ret 0x28`.
@@ -29,27 +26,20 @@ class Straw;
 class Pipe;
 class ObjectTypeClass;
 class TargetClass;
+class Cell;
+class HSVClass;
+struct AbilitiesStruct;
 enum SpeedType;
 enum LayerType;
 enum LevelType;
-struct AbilitiesStruct;
 enum ArmorType;
 enum CrateType;
 enum SourceType;
 enum TheaterType;
 enum LandType;
 enum CategoryType;
-class Cell;
-class HSVClass;
 enum RTTIType;
 enum BuildCat;
-enum ArmorType;
-enum CrateType;
-enum SourceType;
-enum TheaterType;
-enum LandType;
-enum CategoryType;
-class Cell;
 
 class CCINIClass : public INIClass {
 public:
@@ -64,9 +54,11 @@ public:
     TypeList<int> Get_Integer_List(char const *section, char const *entry, TypeList<int> defvalue);
     // 0x0046B370: writes the integers comma separated ("%d" each).
     bool Put_Integer_List(char const *section, char const *entry, TypeList<int> const &list);
-    // 0x0046B460: animation names (AnimTypes first, then VoxelAnimTypes) as
-    // packed object references (TargetClass, kind in the top byte); names
-    // of neither kind and references of kind 0 are skipped.
+    // 0x0046B460: infantry or vehicle type names (InfantryTypeClass::
+    // From_Name first, then UnitTypeClass::From_Name) as packed object
+    // references (TargetClass, kind in the top byte); names of neither kind
+    // and references of kind 0 are skipped. (The member name predates
+    // identifying the two lists.)
     TypeList<int> Get_Anim_Target_List(char const *section, char const *entry, TypeList<int> defvalue);
     // 0x0046B680: writes the targets' type IDs comma separated.
     bool Put_Anim_Target_List(char const *section, char const *entry, TypeList<int> const &list);
@@ -84,7 +76,7 @@ public:
     // its index, a side name adds every house of the side (SideClass's
     // TypeList<int> at +0x98).
     TypeList<int> Get_House_List(char const *section, char const *entry, TypeList<int> defvalue);
-    // 0x0046C2F0: an anim, voxel anim, aircraft or building type by name
+    // 0x0046C2F0: an infantry, unit, aircraft or building type by name
     // (128-byte buffer, default "<none>"), searched in that order; null
     // when none matches.
     ObjectTypeClass *Get_Object_Type(char const *section, char const *entry);
@@ -106,23 +98,6 @@ public:
     // 0x0046BF60: colours written "(r,g,b)" as three tokens: the first
     // skips its leading character, the last loses its final one.
     TypeList<RGBClass> Get_Color_List(char const *section, char const *entry, TypeList<RGBClass> defvalue);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // BEGIN unit-3 members
     // 0x00469AE0
@@ -248,6 +223,10 @@ public:
     bool IsDigestValid;             // +0x38 Digest is current
     unsigned char Digest[20];       // +0x39 SHA-1 of the saved text
 };
+
+// The art INI (hypothesis: art.ini; 0x008397F0): object images and their
+// settings are read from it.
+extern CCINIClass ArtINI;
 
 // 0x0046C520 (not a member: __fastcall, result pointer in ECX, the INI in
 // EDX): building prerequisites, 128-byte buffer. The group names POWER,

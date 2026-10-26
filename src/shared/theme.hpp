@@ -19,6 +19,10 @@ public:
     void Stop(bool fade = false);           // 0x006E81A0 (argument meaning unknown)
     void Queue_Song(ThemeType theme);       // 0x006E7E20
     void Scan();                            // 0x006E7AF0 (name hypothesis)
+    // The theme whose file name is `name` (0x006E8510) and a theme's file
+    // base name (0x006E7C40); CCINIClass reads and writes themes by name.
+    int From_Name(char const *name) const;
+    char const *Base_Name(int theme) const;
 
     ThemeType Current;      // +0x00 playing theme
     ThemeType Score;        // +0x04 theme that should be playing

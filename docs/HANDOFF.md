@@ -57,7 +57,13 @@ assignment (implicit operator=) at the inline sites rather than removing it. Tem
 hash_string.hpp and vector_elements.hpp redefine element types also defined
 in ccini_extra.hpp / text_print.hpp (no unit includes both yet); unify into
 one definition each. SubzoneTrackingStruct Fetch/Clear/Resize are exact in
-isolation but emit template copies with no original standalone function. Codex owner recovery had paused at the fully closed exact
+isolation but emit template copies with no original standalone function. Naming debt (TType21, 2026-10-26): reference tables
+still carry the old stub names for InfantryTypes (0xA40350, as `AnimTypes` and
+`unknown_InfantryTypeClass_list_00a40350`), UnitTypes (0xA35D48, as
+`VoxelAnimTypes` / `unknown_UnitTypeClass_list_00a35d48`), their From_Name
+functions (0x50A070, 0x70A890, as `Find_Index`) and ArtINI (0x8397F0, as
+`unknown_art_ini_8397f0`). Some units still define/use the placeholder names,
+so a table-only rename breaks the build: rename them as a source batch. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
 current queue and worker identities. No owner integration job is in flight.

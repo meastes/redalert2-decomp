@@ -22,9 +22,6 @@
 class AnimTypeClass;
 class WeaponTypeClass;
 
-// The art INI (0x008397F0).
-extern CCINIClass ArtINI;
-
 extern "C" GUID const CLSID_BulletTypeClass;    // 0x007A1B40
 
 class BulletTypeClass : public ObjectTypeClass {

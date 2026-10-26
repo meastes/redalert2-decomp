@@ -15,7 +15,7 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Frozen padding bytes | 107,134 |
 | Original .text scaffold bytes | 2,656,862 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 535 |
+| Compiler populations | 536 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -184,6 +184,7 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `95782e06` | 2026-10-26 13:26 -0500 | 13,220 | 988,647 | +1,270 | 2,450 |
 | `20f2ff9e` | 2026-10-26 13:43 -0500 | 13,224 | 991,736 | +3,089 | 11,076 |
 | `27d4d89a` | 2026-10-26 14:20 -0500 | 13,238 | 993,150 | +1,414 | 2,284 |
+| `83a2a7ec` | 2026-10-26 16:55 -0500 | 13,239 | 1,005,809 | +12,659 | 4,881 |
 
 <!-- /generated:status -->
 

@@ -59,7 +59,7 @@ extern Surface *unknown_surface_839950;         // 0x00839950
 #include "shared/hicolor.hpp"
 
 int unknown_check_406f30();                     // 0x00406F30 (result unused here; other callers test EAX)
-void __cdecl Debug_Printf(char const *format, ...);                     // 0x004068F0
+#include "shared/debug_printf.hpp"
 extern "C" unsigned int __cdecl wcslen(unsigned short const *string);   // 0x00783605
 
 extern "C" __declspec(dllimport) int __stdcall CharToOemBuffA(char const *source, char *dest, unsigned long length);

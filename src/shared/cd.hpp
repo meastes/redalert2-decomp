@@ -58,7 +58,6 @@ bool VolumeCheck();                            // 0x00715090
 bool __fastcall Unknown_00600C80(wchar_t const *text);   // 0x00600C80
 // Get_CD_Index for the current CD drive (hypothesis).
 int __fastcall Unknown_0046E4C0(int timeout);  // 0x0046E4C0
-// Debug output; an empty function in this build (0x004068F0).
-void __cdecl Debug_Printf(char const *format, ...);
+#include "shared/debug_printf.hpp"
 
 #endif

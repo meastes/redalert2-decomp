@@ -23,7 +23,7 @@
 #include "shared/wstring.hpp"
 #include "shared/wide_string.hpp"
 
-void Debug_Printf(char const *format, ...);     // 0x004068F0
+#include "shared/debug_printf.hpp"
 WIN32_IMPORT HWND WINAPI SetFocus(HWND window);
 
 namespace WOL {

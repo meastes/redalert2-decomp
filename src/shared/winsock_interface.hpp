@@ -24,7 +24,7 @@
 
 WIN32_IMPORT BOOL WINAPI PostMessageA(void *window, unsigned int message, unsigned int wparam, long lparam);   // 0x0079A4A0
 
-void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+#include "shared/debug_printf.hpp"
 
 // WSOCK32 entry points, called through their import thunks.
 typedef unsigned int SOCKET;

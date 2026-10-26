@@ -6,6 +6,7 @@
 #include "shared/ccini_class.hpp"
 #include "shared/anim_type.hpp"
 #include "shared/aircraft_type.hpp"
+// @ref ?ArtINI@@3VCCINIClass@@A=008397f0
 // @ref ??_C@_08NIHI@Civilian?$AA@=007ceb30
 // @ref ??4?$VectorClass@H@@QAEAAV0@ABV0@@Z=0046db60
 // @ref ??_C@_01KMAE@?0?$AA@=007ce9c0
@@ -49,7 +50,6 @@
 // @ref ??_C@_0N@GKGD@VoiceComment?$AA@=007db33c
 // @ref ??_C@_0O@DGEM@TiberiumProof?$AA@=007db278
 
-extern CCINIClass unknown_art_ini_8397f0;
 extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 
 // The voice and sound name lists (0x0050B610; unknown names skipped).
@@ -115,9 +115,9 @@ bool InfantryTypeClass::Read_INI(CCINIClass &ini)
         if (Agent) {
             Infiltrate = true;
         }
-        Crawls = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "Crawls", Crawls);
-        FireUp = unknown_art_ini_8397f0.Get_Int(unknown_1c8, "FireUp", FireUp);
-        FireProne = unknown_art_ini_8397f0.Get_Int(unknown_1c8, "FireProne", FireProne);
+        Crawls = ArtINI.Get_Bool(unknown_1c8, "Crawls", Crawls);
+        FireUp = ArtINI.Get_Int(unknown_1c8, "FireUp", FireUp);
+        FireProne = ArtINI.Get_Int(unknown_1c8, "FireProne", FireProne);
         Read_Sequence();
         return true;
     }

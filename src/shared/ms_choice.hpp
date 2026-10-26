@@ -113,7 +113,7 @@ public:
 };
 
 int unknown_check_406f30();                     // 0x00406F30 sound available
-void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+#include "shared/debug_printf.hpp"
 // Decimal text of a number (0x0076F580, sprintf "%d"; result through ECX).
 Wstring __fastcall Int_To_Wstring(int value);
 // Wstring.cpp helpers used by the MapStage loader (both return through ECX):

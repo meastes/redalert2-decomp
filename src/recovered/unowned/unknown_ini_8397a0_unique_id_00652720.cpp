@@ -5,11 +5,8 @@
 // Assumptions: the function's name is a placeholder.
 // @ref ?Get_Unique_ID@CCINIClass@@QBEHXZ=0046c1c0
 // @ref ?unknown_ini_8397a0@@3VCCINIClass@@A=008397a0
+#include "shared/ccini_class.hpp"
 
-class CCINIClass {
-public:
-    int Get_Unique_ID() const;
-};
 extern CCINIClass unknown_ini_8397a0;      // 0x008397A0
 
 int unknown_ini_8397a0_unique_id()
