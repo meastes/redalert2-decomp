@@ -16,7 +16,7 @@
 // @ref ?Add@?$DynamicVectorClass@H@@QAE_NABH@Z=0046d300
 // @ref ?Clear@?$DynamicVectorClass@H@@UAEXXZ=0046cc80
 // @ref ?Fetch@?$VectorClass@H@@UBEHH@Z=0046ccd0
-// @ref ?Find_Index@BuildingTypeClass@@SIHPBD@Z=004583d0
+// @ref ?From_Name@BuildingTypeClass@@SIHPBD@Z=004583d0
 // @ref ?ID@?$DynamicVectorClass@H@@UAEHABH@Z=0046d350
 // @ref ?ID@?$DynamicVectorClass@H@@UAEHPBH@Z=0046ccb0
 // @ref ?Resize@?$DynamicVectorClass@H@@UAE_NHPBH@Z=0046d250
@@ -55,7 +55,7 @@ TypeList<int> __fastcall Get_Prerequisite_List(CCINIClass &ini, char const *sect
                 found = true;
             }
             if (!found) {
-                int index = BuildingTypeClass::Find_Index(token);
+                int index = BuildingTypeClass::From_Name(token);
                 if (index != -1) {
                     list.Add(index);
                 }

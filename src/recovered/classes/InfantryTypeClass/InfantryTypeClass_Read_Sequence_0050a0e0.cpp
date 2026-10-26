@@ -5,7 +5,7 @@
 #include "shared/infantry_type.hpp"
 #include "shared/aircraft_type.hpp"
 #include "shared/crt_string.hpp"
-// @ref ?unknown_art_ini_8397f0@@3VCCINIClass@@A=008397f0
+// @ref ?ArtINI@@3VCCINIClass@@A=008397f0
 // @ref ?unknown_sequence_names_7daf60@@3PAPBDA=007daf60
 // @ref _sscanf=00783730
 // @ref ??_C@_00A@?$AA@=0083c55c
@@ -28,12 +28,12 @@ extern char const *unknown_sequence_names_7daf60[38];
 void InfantryTypeClass::Read_Sequence()
 {
     char section[32];
-    if (unknown_art_ini_8397f0.Get_String(unknown_1c8, "Sequence", unknown_string_83c55c, section, sizeof(section)) > 0) {
+    if (ArtINI.Get_String(unknown_1c8, "Sequence", unknown_string_83c55c, section, sizeof(section)) > 0) {
         DoInfoStruct *controls = DoControls;
         for (int index = 0; index < 38; index++) {
             char facing[10] = "";
             char value[32];
-            if (unknown_art_ini_8397f0.Get_String(section, unknown_sequence_names_7daf60[index], unknown_string_83c55c, value, sizeof(value)) > 0) {
+            if (ArtINI.Get_String(section, unknown_sequence_names_7daf60[index], unknown_string_83c55c, value, sizeof(value)) > 0) {
                 sscanf(value, "%d,%d,%d,%s", &controls[index].Frame, &controls[index].Count, &controls[index].Jump, facing);
                 if (strcmp("N", facing) == 0) {
                     controls[index].Facing = 0;

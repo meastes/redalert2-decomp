@@ -19,7 +19,7 @@
 #include "shared/system_timer.hpp"
 #include "shared/crt_memory.hpp"
 
-void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+#include "shared/debug_printf.hpp"
 
 // A count-up timer (hypothesis: Westwood's TTimerClass): the accumulated
 // time plus the running time since Started (-1 while stopped).

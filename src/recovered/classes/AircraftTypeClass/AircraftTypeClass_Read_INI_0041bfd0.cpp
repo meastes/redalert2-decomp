@@ -9,7 +9,7 @@
 // @ref ??_C@_07IJCM@Fighter?$AA@=007cea74
 // @ref ??_C@_08MALB@Carryall?$AA@=007cea68
 // @ref ??_C@_06DLIC@Rotors?$AA@=007cea60
-// @ref ?unknown_art_ini_8397f0@@3VCCINIClass@@A=008397f0
+// @ref ?ArtINI@@3VCCINIClass@@A=008397f0
 // @ref ??_C@_0M@NOPE@CustomRotor?$AA@=007cea54
 // @ref ?unknown_string_83c55c@@3PADA=0083c55c
 // @ref ??_C@_07CAOM@Trailer?$AA@=007cea4c
@@ -25,10 +25,10 @@ bool AircraftTypeClass::Read_INI(CCINIClass &ini)
         AirportBound = ini.Get_Bool(ID, "AirportBound", AirportBound);
         Fighter = ini.Get_Bool(ID, "Fighter", Fighter);
         Carryall = ini.Get_Bool(ID, "Carryall", Carryall);
-        Rotors = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "Rotors", Rotors);
-        CustomRotor = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "CustomRotor", CustomRotor);
-        Trailer = Get_Anim_Type(unknown_art_ini_8397f0, unknown_1c8, "Trailer", Trailer);
-        SpawnDelay = unknown_art_ini_8397f0.Get_Int(unknown_1c8, "SpawnDelay", SpawnDelay);
+        Rotors = ArtINI.Get_Bool(unknown_1c8, "Rotors", Rotors);
+        CustomRotor = ArtINI.Get_Bool(unknown_1c8, "CustomRotor", CustomRotor);
+        Trailer = Get_Anim_Type(ArtINI, unknown_1c8, "Trailer", Trailer);
+        SpawnDelay = ArtINI.Get_Int(unknown_1c8, "SpawnDelay", SpawnDelay);
         return true;
     }
     return false;

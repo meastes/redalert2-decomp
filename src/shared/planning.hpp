@@ -32,7 +32,7 @@ struct PlanningLists {
 #include "shared/rgb_class.hpp"
 #include "shared/string_table.hpp"
 
-void __cdecl Debug_Printf(char const *format, ...);     // 0x004068F0
+#include "shared/debug_printf.hpp"
 
 // The tactical area origin (shared/sidebar.hpp).
 extern int unknown_int_839630;

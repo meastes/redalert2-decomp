@@ -50,9 +50,6 @@ public:
 };
 #endif
 
-// The art INI (0x008397F0).
-extern CCINIClass unknown_art_ini_8397f0;
-
 // Shape file retrieval by name (0x005956C0; hypothesis:
 // MFCD::Retrieve-style lookup).
 void *__fastcall Unknown_005956C0(char const *name);

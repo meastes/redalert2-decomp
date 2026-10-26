@@ -10,7 +10,7 @@ WIN32_IMPORT BOOL WINAPI UnmapViewOfFile(LPCVOID address);
 WIN32_IMPORT LONG WINAPI RegOpenKeyExA(HKEY root,LPCSTR subkey,DWORD options,DWORD access,HKEY *key);
 WIN32_IMPORT LONG WINAPI RegCloseKey(HKEY key);
 WIN32_IMPORT LONG WINAPI RegDeleteValueA(HKEY key,LPCSTR name);
-void __cdecl Debug_Printf(char const *format,...);
+#include "shared/debug_printf.hpp"
 extern char const *launcher_message_00851b3c;
 extern char const launcher_notify_log_007d5218[],launcher_event_007d51f0[],launcher_notified_log_007d51dc[],launcher_notify_failed_log_007d51b8[];
 extern char const launcher_received_log_007d5274[],launcher_map_failed_log_007d5254[],launcher_message_log_007d523c[];

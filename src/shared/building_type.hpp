@@ -32,14 +32,10 @@ class BuildingClass;
 class IsometricTileTypeClass;
 
 // Building AI categories DontCare, Tech, Power, Resource, Infrastructure,
-// Combat ({name, value} pairs at 0x007CFC40; also declared in
-// shared/ccini_extra.hpp for CCINIClass).
-#ifndef RA2_BUILDCAT_DECLARED
-#define RA2_BUILDCAT_DECLARED
+// Combat ({name, value} pairs at 0x007CFC40).
 enum BuildCat {
     BUILDCAT_DONTCARE
 };
-#endif
 // The name/value table (original data).
 struct UnknownBuildCatEntry {
     char const *Name;

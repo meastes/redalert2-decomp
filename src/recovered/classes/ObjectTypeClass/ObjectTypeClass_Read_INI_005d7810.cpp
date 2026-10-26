@@ -26,7 +26,7 @@
 // @ref ?Get_ArmorType@CCINIClass@@QBE?AW4ArmorType@@PBD0W42@@Z=0046a8b0
 // @ref ?Get_RGB@CCINIClass@@QBE?AVRGBClass@@PBD0ABV2@@Z=0046a010
 // @ref ?From_Name@VocClass@@SIHPBD@Z=00714940
-// @ref ?unknown_art_ini_8397f0@@3VCCINIClass@@A=008397f0
+// @ref ?ArtINI@@3VCCINIClass@@A=008397f0
 // @ref ?unknown_string_83c55c@@3PADA=0083c55c
 // @ref ?unknown_func_5d7630@ObjectTypeClass@@QAEXXZ=005d7630
 // @ref __makepath=007831f0
@@ -57,7 +57,6 @@
 // @ref ??_C@_08HBNM@Bombable?$AA@=007e81f4
 // @ref ??_C@_09CJEL@Crushable?$AA@=007e8200
 
-extern CCINIClass unknown_art_ini_8397f0;
 extern "C" void __cdecl _makepath(char *path, char const *drive, char const *dir, char const *fname, char const *ext);
 
 bool ObjectTypeClass::Read_INI(CCINIClass &ini)
@@ -100,12 +99,12 @@ bool ObjectTypeClass::Read_INI(CCINIClass &ini)
         RadialColor = ini.Get_RGB(ID, "RadialColor", RadialColor);
         unknown_209 = ini.Get_Bool(ID, "IgnoresFirestorm", unknown_209);
 
-        unknown_20a = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "UseLineTrail", unknown_20a);
-        LineTrailColor = unknown_art_ini_8397f0.Get_RGB(unknown_1c8, "LineTrailColor", LineTrailColor);
-        unknown_210 = unknown_art_ini_8397f0.Get_Int(unknown_1c8, "LineTrailColorDecrement", unknown_210);
-        unknown_1fc = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "Theater", unknown_1fc);
-        unknown_207 = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "NewTheater", unknown_207);
-        unknown_206 = unknown_art_ini_8397f0.Get_Bool(unknown_1c8, "Voxel", unknown_206);
+        unknown_20a = ArtINI.Get_Bool(unknown_1c8, "UseLineTrail", unknown_20a);
+        LineTrailColor = ArtINI.Get_RGB(unknown_1c8, "LineTrailColor", LineTrailColor);
+        unknown_210 = ArtINI.Get_Int(unknown_1c8, "LineTrailColorDecrement", unknown_210);
+        unknown_1fc = ArtINI.Get_Bool(unknown_1c8, "Theater", unknown_1fc);
+        unknown_207 = ArtINI.Get_Bool(unknown_1c8, "NewTheater", unknown_207);
+        unknown_206 = ArtINI.Get_Bool(unknown_1c8, "Voxel", unknown_206);
         if (!unknown_206) {
             unknown_func_5d7630();
         }

@@ -4,8 +4,9 @@
 // shared/object_type.hpp, so a unit including it also gets the
 // unknown_geometry header statics.
 //
-// Find_Index (static, __fastcall) returns the index in the type's global
-// list of the type whose ID equals the name ignoring case, or -1.
+// Find_Index and From_Name (static, __fastcall) return the index in the
+// type's global list of the type whose ID equals the name ignoring case,
+// or -1.
 #ifndef SHARED_CCINI_EXTRA_HPP
 #define SHARED_CCINI_EXTRA_HPP
 
@@ -15,39 +16,17 @@
 #include "shared/ini_enums.hpp"
 #include "shared/abilities.hpp"
 
-class TechnoTypeClass : public ObjectTypeClass {
-};
-
-class AnimTypeClass : public ObjectTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);     // 0x0050A070 (-1 also for "<none>", "none")
-};
-
-class VoxelAnimTypeClass : public ObjectTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);     // 0x0070A890
-};
-
-class AircraftTypeClass : public TechnoTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);     // 0x0041BE60
-};
-
-class BuildingTypeClass : public TechnoTypeClass {
-public:
-    static int __fastcall Find_Index(char const *name);     // 0x004583D0
-};
+// The techno types and their lists (TechnoTypes, InfantryTypes, UnitTypes,
+// AircraftTypes, BuildingTypes) and the From_Name lookups.
+#include "shared/infantry_type.hpp"
+#include "shared/unit_type.hpp"
+#include "shared/aircraft_type.hpp"
+#include "shared/building_type.hpp"
 
 // House (country) types and sides: shared/house_type.hpp, shared/side.hpp.
 #include "shared/house_type.hpp"
 #include "shared/house_screen.hpp"   // HouseClass, Houses (padded view; see house.hpp)
 #include "shared/side.hpp"
-
-extern DynamicVectorClass<TechnoTypeClass *> TechnoTypes;           // 0x00A40AB8 (every techno type)
-extern DynamicVectorClass<AnimTypeClass *> AnimTypes;               // 0x00A40350
-extern DynamicVectorClass<VoxelAnimTypeClass *> VoxelAnimTypes;     // 0x00A35D48
-extern DynamicVectorClass<AircraftTypeClass *> AircraftTypes;       // 0x00A3D278
-extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;       // 0x00A35CD8
 
 // SpeedType, LandType, CategoryType and LevelType: shared/ini_enums.hpp.
 char const *__fastcall Name_From_Speed(SpeedType speed);   // 0x00482F60 ("<none>" when out of range)
@@ -70,32 +49,8 @@ int __fastcall Ability_From_Name(char const *name);        // 0x00713300 (-1 whe
 
 // AbilitiesStruct: shared/abilities.hpp.
 
-// A reference to a game object: its ID and its kind (Kind_Of, slot 11);
-// kind 0 means none. Five bytes, byte-packed: copies move a dword and a
-// byte. Names are hypotheses.
-#pragma pack(push, 1)
-class TargetClass {
-public:
-    TargetClass() : Kind(0) {}
-    TargetClass(AbstractClass *object);                     // 0x006B54A0
-    // Unpacks As_Target's form.
-    TargetClass(int target)
-    {
-        Kind = target >> 24;
-        ID = target & 0x00FFFFFF;
-    }
-
-    // The referenced type object, or null.
-    AbstractTypeClass *As_Type() const;                     // 0x006B5D20
-
-    bool Is_Valid() const { return Kind != 0; }
-    // The packed form: kind in the top byte, the low 24 bits of the ID.
-    int As_Target() const { return (Kind << 24) | (ID & 0x00FFFFFF); }
-
-    int ID;                 // +0x00
-    unsigned char Kind;     // +0x04
-};
-#pragma pack(pop)
+// TargetClass: shared/target.hpp.
+#include "shared/target.hpp"
 
 // ----- unit 3 (CCINI.cpp 0x004696B0-0x0046B0B0) -----
 
@@ -148,13 +103,7 @@ enum RTTIType {
 char const *__fastcall Name_From_RTTI(RTTIType rtti);      // 0x0040DB60
 RTTIType __fastcall RTTI_From_Name(char const *name);      // 0x0040DB90
 
-// Building AI categories DontCare, Tech, Power, Resource, Infrastructure,
-// Combat ({name, value} pairs at 0x007CFC40).
-enum BuildCat {
-    BUILDCAT_DONTCARE
-};
-char const *__fastcall Name_From_BuildCat(BuildCat category);   // 0x00457A50
-BuildCat __fastcall BuildCat_From_Name(char const *name);       // 0x00457A80
+// BuildCat and its names: shared/building_type.hpp.
 
 
 // Owner bits: 1 << the house type's index, or 0 for an unknown name.
@@ -171,13 +120,8 @@ public:
     static int __fastcall Find_Index(char const *name);
 };
 
-// The music player (object 0x00A35D78): theme by file name and back.
-class ThemeClass {
-public:
-    int From_Name(char const *name) const;                  // 0x006E8510
-    char const *Base_Name(int theme) const;                 // 0x006E7C40
-};
-extern ThemeClass Theme;                                    // 0x00A35D78
+// The music player (ThemeClass, Theme): shared/theme.hpp.
+#include "shared/theme.hpp"
 
 // A list of names at 0x00A71050 (what it names is not known); Find_Index
 // 0x00482E60 returns the index of a name, -1 for "<none>" or unknown.
@@ -192,11 +136,6 @@ char const *__fastcall Voc_Name(int voc);
 // Edge names North, East, South, West, Air (0x0079AB50).
 extern char const *SourceNames[];                           // 0x0079AB50
 
-// Theater descriptions, 0x68 bytes each, starting with the name
-// (TEMPERATE, ... at 0x0079AB68); the rest is not recovered.
-struct TheaterDataStruct {
-    char Name[0x68];
-};
-extern TheaterDataStruct Theaters[];                        // 0x0079AB68
+// Theater descriptions (Theaters, 0x0079AB68): shared/anim_type.hpp.
 
 #endif

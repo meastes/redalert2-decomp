@@ -87,7 +87,7 @@ void Unknown_006EA130();
 void __fastcall Unknown_00529710(int unknown1, bool unknown2);
 
 // Used by MapClass::Init_Clear (owners unknown).
-void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
+#include "shared/debug_printf.hpp"
 void unknown_481fb0();                                  // 0x00481FB0 (shared/ms_engine.hpp)
 class Unknown839C6C {
 public:
