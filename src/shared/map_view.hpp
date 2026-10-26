@@ -124,6 +124,7 @@ public:
     void Unknown_0049C980(int control);                                         // 0x0049C980
     void Unknown_0049CA20(int control);                                         // 0x0049CA20
     void Unknown_0049CAC0(int control);                                         // 0x0049CAC0
+    void Unknown_0049CC20();                                                    // 0x0049CC20
 };
 #endif
 

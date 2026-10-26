@@ -6,7 +6,7 @@
 
 | Directory under `src/recovered/` | Regions | Body bytes | Descriptive names | Address range |
 | --- | ---: | ---: | ---: | --- |
-| [unowned](../src/recovered/unowned/) | 670 | 62,860 | 670 | 0x004011C0–0x0077CB70 |
+| [unowned](../src/recovered/unowned/) | 672 | 62,976 | 672 | 0x004011C0–0x0077CB70 |
 | (discovery: address-named) | 1844 | 54,935 | 0 | 0x004010A0–0x00797198 |
 | [classes/BuildingClass](../src/recovered/classes/BuildingClass/) | 140 | 29,735 | 140 | 0x00438A60–0x004D3450 |
 | [classes/FootClass](../src/recovered/classes/FootClass/) | 104 | 22,777 | 100 | 0x0041B470–0x004CDE10 |
@@ -42,8 +42,8 @@
 | [classes/WideString](../src/recovered/classes/WideString/) | 40 | 4,730 | 40 | 0x0076F9B0–0x00771580 |
 | [classes/DSurface](../src/recovered/classes/DSurface/) | 33 | 4,655 | 33 | 0x004AA4A0–0x004B14F0 |
 | [classes/HouseTypeClass](../src/recovered/classes/HouseTypeClass/) | 23 | 4,609 | 23 | 0x004D3890–0x004FB6D0 |
+| [classes/IPXManagerClass](../src/recovered/classes/IPXManagerClass/) | 56 | 4,364 | 56 | 0x004D48D0–0x00527850 |
 | [persistence](../src/recovered/persistence/) | 34 | 4,318 | 34 | 0x006580C0–0x00659140 |
-| [classes/IPXManagerClass](../src/recovered/classes/IPXManagerClass/) | 54 | 4,305 | 54 | 0x00525030–0x00527850 |
 | [classes/CDControlClass](../src/recovered/classes/CDControlClass/) | 24 | 4,213 | 24 | 0x0046EA40–0x0046FC80 |
 | [classes/ParticleClass](../src/recovered/classes/ParticleClass/) | 25 | 4,208 | 25 | 0x004D3210–0x0060A7E0 |
 | [classes/TabClass](../src/recovered/classes/TabClass/) | 36 | 3,896 | 35 | 0x0059FF60–0x006A20B0 |
@@ -89,6 +89,7 @@
 | [classes/WorldDominationTour__Campaign](../src/recovered/classes/WorldDominationTour__Campaign/) | 11 | 2,011 | 11 | 0x00725DE0–0x007269B0 |
 | [classes/ConnectionClass](../src/recovered/classes/ConnectionClass/) | 13 | 1,964 | 13 | 0x00480E20–0x00481610 |
 | [classes/DropListClass](../src/recovered/classes/DropListClass/) | 21 | 1,919 | 21 | 0x004A4DC0–0x004A55A0 |
+| [classes/TActionClass](../src/recovered/classes/TActionClass/) | 35 | 1,900 | 35 | 0x006AD2F0–0x006B30C0 |
 | [classes/TriggerClass](../src/recovered/classes/TriggerClass/) | 26 | 1,816 | 26 | 0x004D2E90–0x006EDBA0 |
 | [library/LZO](../src/recovered/library/LZO/) | 3 | 1,797 | 3 | 0x0053E420–0x0053E970 |
 | [classes/AircraftTypeClass](../src/recovered/classes/AircraftTypeClass/) | 24 | 1,745 | 24 | 0x0041BC90–0x004D3CD0 |
@@ -111,7 +112,6 @@
 | [classes/EditClass](../src/recovered/classes/EditClass/) | 11 | 1,447 | 9 | 0x004A5550–0x004B2F20 |
 | [classes/RandomStraw](../src/recovered/classes/RandomStraw/) | 11 | 1,446 | 11 | 0x0063D2D0–0x0063D890 |
 | [classes/CCFileClass](../src/recovered/classes/CCFileClass/) | 17 | 1,442 | 15 | 0x00401980–0x0051AD20 |
-| [classes/TActionClass](../src/recovered/classes/TActionClass/) | 16 | 1,418 | 16 | 0x006AD2F0–0x006B30C0 |
 | [classes/EBolt](../src/recovered/classes/EBolt/) | 10 | 1,396 | 10 | 0x004B1770–0x004B2580 |
 | [classes/SmudgeClass](../src/recovered/classes/SmudgeClass/) | 14 | 1,381 | 14 | 0x004D3290–0x00687B00 |
 | [classes/VeinholeMonsterClass](../src/recovered/classes/VeinholeMonsterClass/) | 17 | 1,370 | 17 | 0x0070F780–0x00712730 |
@@ -823,6 +823,7 @@
 | [classes/VectorClass_AcceleratorTracker](../src/recovered/classes/VectorClass_AcceleratorTracker/) | 5 | 237 | 3 | 0x005B62C0–0x005B6910 |
 | [classes/VectorClass_EMPulseClass_ptr](../src/recovered/classes/VectorClass_EMPulseClass_ptr/) | 2 | 236 | 2 | 0x004B5510–0x004B5550 |
 | [classes/RLEBlitTransDarkenZRead_unsigned_short](../src/recovered/classes/RLEBlitTransDarkenZRead_unsigned_short/) | 2 | 235 | 2 | 0x00489D90–0x0048D350 |
+| [classes/FirewallSettings](../src/recovered/classes/FirewallSettings/) | 2 | 234 | 2 | 0x005B9E80–0x005BA210 |
 | [classes/RLEBlitTransRemapDestZRead_unsigned_char](../src/recovered/classes/RLEBlitTransRemapDestZRead_unsigned_char/) | 2 | 234 | 2 | 0x004868E0–0x0048C950 |
 | [classes/MSAnimEntry](../src/recovered/classes/MSAnimEntry/) | 1 | 232 | 1 | 0x005B14C0–0x005B14C0 |
 | [classes/MSBitPrintAnim](../src/recovered/classes/MSBitPrintAnim/) | 6 | 231 | 6 | 0x005AE480–0x005AFE50 |
@@ -894,6 +895,7 @@
 | [classes/BlitTransZRemapXlatZRead_unsigned_short](../src/recovered/classes/BlitTransZRemapXlatZRead_unsigned_short/) | 2 | 172 | 2 | 0x004872D0–0x0048CB10 |
 | [classes/FileStraw](../src/recovered/classes/FileStraw/) | 3 | 171 | 3 | 0x0046CBB0–0x00773900 |
 | [classes/CenterTeamCommandClass](../src/recovered/classes/CenterTeamCommandClass/) | 5 | 170 | 5 | 0x0051B440–0x0051B510 |
+| [classes/UnknownPairSecond](../src/recovered/classes/UnknownPairSecond/) | 2 | 170 | 2 | 0x0059EB70–0x0059ED30 |
 | [classes/RLEBlitTransZRemapXlat_unsigned_char](../src/recovered/classes/RLEBlitTransZRemapXlat_unsigned_char/) | 2 | 169 | 2 | 0x00486570–0x0048C8B0 |
 | [classes/RLEBlitTransRemapXlat_unsigned_char](../src/recovered/classes/RLEBlitTransRemapXlat_unsigned_char/) | 2 | 168 | 2 | 0x00486680–0x0048C8F0 |
 | [classes/VectorClass_SwizzlePointerClass](../src/recovered/classes/VectorClass_SwizzlePointerClass/) | 4 | 167 | 3 | 0x0069FE20–0x006A0130 |
@@ -1119,7 +1121,7 @@
 | [classes/MovieHandle](../src/recovered/classes/MovieHandle/) | 1 | 7 | 1 | 0x005A1BA0–0x005A1BA0 |
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 
-1112 directories, 13070 regions. Generated by `tools/original_target/source_index.py`.
+1114 directories, 13097 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 
