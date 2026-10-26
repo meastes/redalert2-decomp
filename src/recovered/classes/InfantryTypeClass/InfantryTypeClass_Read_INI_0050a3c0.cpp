@@ -55,18 +55,7 @@ extern "C" char *__cdecl strtok(char *string, char const *delimiters);
 // The voice and sound name lists (0x0050B610; unknown names skipped).
 TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char const *entry, TypeList<int> defvalue);
 
-// A sound named by the entry, else the default.
-static inline int Get_Sound(CCINIClass &ini, char const *section, char const *entry, int defvalue)
-{
-    char name[128];
-    if (ini.Get_String(section, entry, unknown_string_83c55c, name, sizeof(name))) {
-        int sound = VocClass::From_Name(name);
-        if (sound != -1) {
-            return sound;
-        }
-    }
-    return defvalue;
-}
+// Get_Sound: shared/ccini_class.hpp.
 
 // Animation types named by the entry (comma separated), else the default.
 static inline TypeList<AnimTypeClass *> Get_Anim_List(CCINIClass &ini, char const *section, char const *entry,

@@ -21,6 +21,7 @@
 #include "shared/crt_tokens.hpp"
 #include "shared/type_list.hpp"
 #include "shared/rgb_class.hpp"
+#include "shared/voc_class.hpp"
 
 class TechnoTypeClass;
 class FileClass;
@@ -268,6 +269,20 @@ inline T *Get_Type(CCINIClass &ini, char const *section, char const *entry, T *d
     char buffer[128];
     if (ini.Get_String(section, entry, "", buffer, sizeof(buffer))) {
         return T::Find_Or_Make(buffer);
+    }
+    return defvalue;
+}
+
+// The sound effect named by an entry (a 128-byte buffer; VocClass::From_Name), else the
+// default (also for an unknown name). TechnoTypeClass::Read_INI expands it inline.
+inline int Get_Sound(CCINIClass &ini, char const *section, char const *entry, int defvalue)
+{
+    char buffer[128];
+    if (ini.Get_String(section, entry, "", buffer, sizeof(buffer))) {
+        int voc = VocClass::From_Name(buffer);
+        if (voc != -1) {
+            return voc;
+        }
     }
     return defvalue;
 }

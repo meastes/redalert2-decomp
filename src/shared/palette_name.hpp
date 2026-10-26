@@ -11,4 +11,9 @@ struct PaletteName {
     char Buffer[32];
 };
 
+// The number of extra building palettes loaded so far (0x00603D50; it
+// creates the palette list on first use; hypothesis). TechnoTypeClass::
+// Read_INI allows one.
+int Unknown_00603D50();
+
 #endif

@@ -38,6 +38,8 @@
 #include "shared/weapon_type.hpp"
 class HouseClass;
 #include "shared/crt_memory.hpp"
+#include "shared/abilities.hpp"
+#include "shared/ini_enums.hpp"
 
 class VoxelAnimTypeClass;
 class BuildingTypeClass;
@@ -51,12 +53,7 @@ class TechnoTypeClass;
 
 // HouseClass and the player's house: shared/house.hpp.
 
-// Eighteen veterancy abilities (VeteranAbilities=, EliteAbilities=).
-struct AbilitiesStruct {
-    AbilitiesStruct() { memset(this, 0, sizeof(*this)); }
-    AbilitiesStruct(NoInitClass const &noinit) {}
-    bool Ability[18];
-};
+// The veterancy abilities (VeteranAbilities=, EliteAbilities=): shared/abilities.hpp.
 
 // One weapon slot: weapon, fire offset, barrel size, turret lock (0x1C).
 struct WeaponStruct {
@@ -245,7 +242,7 @@ public:
     bool DistributedFire;                       // +0x5CF
     bool DamageReducesReadiness;                // +0x5D0
     float ReadinessReductionMultiplier;         // +0x5D4
-    TechnoTypeClass *UnloadingClass;            // +0x5D8
+    UnitTypeClass *UnloadingClass;              // +0x5D8
     bool AttackFriendlies;                      // +0x5DC
     bool AttackCursorOnFriendlies;              // +0x5DD
     int UndeployDelay;                          // +0x5E0

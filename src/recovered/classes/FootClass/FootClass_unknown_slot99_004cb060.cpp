@@ -3,6 +3,9 @@
 // (+0x576): the next cell is that waypoint's (+0x420); -1 clears it.
 #include "shared/foot.hpp"
 #include "shared/house.hpp"
+#include "shared/waypoint_path.hpp"
+// @ref ??_EWaypointClass@@QAEPAXI@Z=0041b890
+// @ref ??_I@YGXPAXIHP6EX0@Z@Z=0040af00
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ?Get_Waypoint@WaypointPathClass@@QAEPAUWaypointClass@@H@Z=00724d60
 
