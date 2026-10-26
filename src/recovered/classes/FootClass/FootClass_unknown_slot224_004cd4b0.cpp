@@ -5,7 +5,7 @@
 // object leaves the scenario lists (0x006ECB90). False when slot 108 is 0.
 #include "shared/foot.hpp"
 #include "shared/tag.hpp"
-// @ref ?Unknown_006B3DF0@TagClass@@QAEXHPAVObjectClass@@VCell@@HH@Z=006b3df0
+// @ref ?Unknown_006B3DF0@TagClass@@QAE_NHPAVObjectClass@@VCell@@HH@Z=006b3df0
 // @ref ?unknown_6d3040@TechnoClass@@QAEXPAV1@@Z=006d3040
 // @ref ?unknown_a40774@@3HA=00a40774
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290

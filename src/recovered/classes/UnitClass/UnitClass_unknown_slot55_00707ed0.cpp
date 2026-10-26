@@ -4,7 +4,7 @@
 // behaviour.
 #include "shared/unit.hpp"
 // @ref ?unknown_func_6b41f0@TagClass@@QBE_NXZ=006b41f0
-// @ref ?Unknown_006B3DF0@TagClass@@QAEXHPAVObjectClass@@VCell@@HH@Z=006b3df0
+// @ref ?Unknown_006B3DF0@TagClass@@QAE_NHPAVObjectClass@@VCell@@HH@Z=006b3df0
 // @ref ?unknown_cell_ad0488@@3VCell@@B=00ad0488
 // @ref ?unknown_slot55@TechnoClass@@UAEXPAV1@@Z=006ced90
 

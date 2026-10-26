@@ -19,7 +19,7 @@
 #include "shared/gscreen.hpp"
 #include "shared/techno_map.hpp"
 // @ref ?unknown_cell_ac0148@@3VCell@@A=00ac0148
-// @ref ?Unknown_006B3DF0@TagClass@@QAEXHPAVObjectClass@@VCell@@HH@Z=006b3df0
+// @ref ?Unknown_006B3DF0@TagClass@@QAE_NHPAVObjectClass@@VCell@@HH@Z=006b3df0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z=004e5580
 // @ref ?unknown_7133a0@UnknownTechnoPair@@QBE_NXZ=007133a0
 // @ref ?unknown_713420@UnknownTechnoPair@@QBE_NXZ=00713420
