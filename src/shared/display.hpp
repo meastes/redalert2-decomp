@@ -143,6 +143,10 @@ public:
     // only when one of its foundation cells (by Width and Foundation_Height)
     // is a 0x00568140 cell and the type's +0xBF0 is clear (0x00499390).
     bool Unknown_00499390(BuildingTypeClass *type, int house, int arg3, Cell const *cell);
+    // Packs the map's description (theater, map sizes, set waypoints, the cells' terrain) into a
+    // buffer and returns its size (0x0049DB60); unpacks it again (0x0049DCD0).
+    int Unknown_0049DB60(void *buffer, int arg2);
+    void Unknown_0049DCD0(void *buffer);
     void Unknown_0049E570();                            // 0x0049E570 resets every cell (0x004790F0) and redraws
     // The width and height of a cell list ending with (0x7FFF, 0x7FFF), at
     // least 1 x 1; 0 x 0 for no list (0x00499810).
