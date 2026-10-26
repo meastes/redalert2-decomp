@@ -78,6 +78,11 @@ public:
     static void Unknown_006A1710();
     void Unknown_006A1AB0();                                    // 0x006A1AB0 (slot 54 when the bar is open and the sidebar shows)
     void Unknown_006A1880();                                    // 0x006A1880 (Init_IO, before the two side buttons)
+    void Unknown_006A1DA0();                                    // 0x006A1DA0 removes the open bar's buttons and help regions
+    void Unknown_006A1E20();                                    // 0x006A1E20 shows the closed bar's thumb button
+    void Unknown_006A1EA0();                                    // 0x006A1EA0 hides the thumb button
+    void Unknown_006A1EC0();                                    // 0x006A1EC0 opens the bar
+    void Unknown_006A1F10();                                    // 0x006A1F10 closes the bar
     // Adds (0x006A0D50) or removes (0x006A0D80) the 25 buttons.
     void Unknown_006A0D50();
     void Unknown_006A0D80();
@@ -98,6 +103,9 @@ public:
     bool unknown_4f16;                                  // +0x4F16
 };
 
+// Makes the planning mode's notice sink the object (0x00613E00, __fastcall).
+void __fastcall Unknown_Set_Sink_00613e00(INoticeSink *sink);
+
 // Command names the buttons map to (0x007F67F8, 11 entries: "Team01" ..
 // "Cheer") and the value returned for an unknown name (0x007F67F4, -1).
 extern int unknown_no_command_7f67f4;
@@ -107,6 +115,7 @@ extern char const *unknown_command_names_7f67f8[11];
 extern int unknown_int_abe2a8;      // 0x00ABE2A8 the button shapes' height (slot 53)
 extern int unknown_int_abe2ac;      // 0x00ABE2AC rows
 extern int unknown_int_abe370;      // 0x00ABE370
+extern int unknown_int_abe378;      // 0x00ABE378
 extern int unknown_int_abe374;      // 0x00ABE374 slot top
 extern int unknown_int_abe37c;      // 0x00ABE37C bar top
 extern int unknown_int_abe388;      // 0x00ABE388 slot pitch

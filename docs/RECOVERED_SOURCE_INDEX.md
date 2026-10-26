@@ -55,6 +55,7 @@
 | [classes/TextPrint](../src/recovered/classes/TextPrint/) | 13 | 3,549 | 13 | 0x00497360–0x00498160 |
 | [classes/MSEngine](../src/recovered/classes/MSEngine/) | 40 | 3,527 | 39 | 0x0058FD90–0x005B3ED0 |
 | [classes/BulletTypeClass](../src/recovered/classes/BulletTypeClass/) | 21 | 3,455 | 21 | 0x004644E0–0x004D3ED0 |
+| [classes/TabClass](../src/recovered/classes/TabClass/) | 32 | 3,444 | 31 | 0x006A0460–0x006A20B0 |
 | [classes/ParticleSystemClass](../src/recovered/classes/ParticleSystemClass/) | 22 | 3,377 | 22 | 0x004D2F90–0x0060D030 |
 | [classes/WorldDominationTour__Voices](../src/recovered/classes/WorldDominationTour__Voices/) | 15 | 3,369 | 15 | 0x007317A0–0x00732A40 |
 | [classes/PKey](../src/recovered/classes/PKey/) | 18 | 3,281 | 18 | 0x0060ED40–0x0060FA20 |
@@ -89,7 +90,6 @@
 | [classes/DropListClass](../src/recovered/classes/DropListClass/) | 21 | 1,919 | 21 | 0x004A4DC0–0x004A55A0 |
 | [classes/TriggerClass](../src/recovered/classes/TriggerClass/) | 26 | 1,816 | 26 | 0x004D2E90–0x006EDBA0 |
 | [library/LZO](../src/recovered/library/LZO/) | 3 | 1,797 | 3 | 0x0053E420–0x0053E970 |
-| [classes/TabClass](../src/recovered/classes/TabClass/) | 26 | 1,770 | 25 | 0x006A0460–0x006A20B0 |
 | [classes/AircraftTypeClass](../src/recovered/classes/AircraftTypeClass/) | 24 | 1,745 | 24 | 0x0041BC90–0x004D3CD0 |
 | [word_storage](../src/recovered/word_storage/) | 15 | 1,739 | 15 | 0x0046CE20–0x006C03E0 |
 | [classes/RadioClass](../src/recovered/classes/RadioClass/) | 19 | 1,737 | 19 | 0x006368C0–0x00636F90 |
@@ -152,6 +152,7 @@
 | [classes/WolLadderCache](../src/recovered/classes/WolLadderCache/) | 3 | 981 | 3 | 0x00767160–0x007674B0 |
 | [classes/LCWPipe](../src/recovered/classes/LCWPipe/) | 5 | 978 | 5 | 0x00534EE0–0x00535280 |
 | [classes/FacingClass](../src/recovered/classes/FacingClass/) | 11 | 973 | 11 | 0x004B89D0–0x004B8E90 |
+| [classes/PowerClass](../src/recovered/classes/PowerClass/) | 13 | 970 | 13 | 0x0061C450–0x0061D220 |
 | [classes/ToolTipManager](../src/recovered/classes/ToolTipManager/) | 23 | 968 | 23 | 0x006EB2E0–0x006EC350 |
 | [classes/VectorClass_RGBClass](../src/recovered/classes/VectorClass_RGBClass/) | 9 | 937 | 7 | 0x0046CDA0–0x0046DD20 |
 | [classes/SpecialClass](../src/recovered/classes/SpecialClass/) | 2 | 935 | 2 | 0x0068B430–0x0068B5A0 |
@@ -174,7 +175,6 @@
 | [classes/SliderClass](../src/recovered/classes/SliderClass/) | 11 | 835 | 11 | 0x0053AAE0–0x00684D10 |
 | [classes/VectorClass_int](../src/recovered/classes/VectorClass_int/) | 12 | 835 | 8 | 0x0046CCD0–0x00652810 |
 | [classes/DynamicVectorClass_AnimClass_ptr](../src/recovered/classes/DynamicVectorClass_AnimClass_ptr/) | 12 | 822 | 8 | 0x004D5070–0x00520F50 |
-| [classes/PowerClass](../src/recovered/classes/PowerClass/) | 12 | 821 | 12 | 0x0061C450–0x0061D220 |
 | [classes/DynamicVectorClass_ParticleSystemTypeClass_ptr](../src/recovered/classes/DynamicVectorClass_ParticleSystemTypeClass_ptr/) | 11 | 812 | 10 | 0x00453CC0–0x006DF990 |
 | [classes/VectorClass_AircraftTypeClass_ptr](../src/recovered/classes/VectorClass_AircraftTypeClass_ptr/) | 13 | 806 | 12 | 0x004D5540–0x004FB660 |
 | [classes/VectorClass_UnitTypeClass_ptr](../src/recovered/classes/VectorClass_UnitTypeClass_ptr/) | 13 | 806 | 12 | 0x004D55A0–0x004FB610 |
@@ -240,6 +240,7 @@
 | [classes/RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short](../src/recovered/classes/RLEBlitTransZRemapXlatAlphaZReadWrite_unsigned_short/) | 2 | 527 | 1 | 0x0048C020–0x0048D870 |
 | [classes/RLEBlitTransLucent25AlphaZReadWrite_unsigned_short](../src/recovered/classes/RLEBlitTransLucent25AlphaZReadWrite_unsigned_short/) | 2 | 516 | 1 | 0x0048C5C0–0x0048D930 |
 | [classes/RLEBlitTransLucent75AlphaZReadWrite_unsigned_short](../src/recovered/classes/RLEBlitTransLucent75AlphaZReadWrite_unsigned_short/) | 2 | 516 | 1 | 0x0048C200–0x0048D8B0 |
+| [classes/VectorClass_CellDistribution](../src/recovered/classes/VectorClass_CellDistribution/) | 6 | 514 | 5 | 0x004CDF10–0x004CE6F0 |
 | [classes/RLEBlitTransLucent25AlphaZReadWarp_unsigned_short](../src/recovered/classes/RLEBlitTransLucent25AlphaZReadWarp_unsigned_short/) | 2 | 513 | 1 | 0x0048BCB0–0x0048D7F0 |
 | [classes/RLEBlitTransLucent75AlphaZReadWarp_unsigned_short](../src/recovered/classes/RLEBlitTransLucent75AlphaZReadWarp_unsigned_short/) | 2 | 513 | 1 | 0x0048B920–0x0048D770 |
 | [classes/VectorClass_AbstractClass_ptr](../src/recovered/classes/VectorClass_AbstractClass_ptr/) | 8 | 513 | 6 | 0x004CDE80–0x004CEB90 |
@@ -803,7 +804,6 @@
 | [classes/BlowfishEngine](../src/recovered/classes/BlowfishEngine/) | 5 | 257 | 5 | 0x00435580–0x00435660 |
 | [classes/DynamicVectorClass_AcceleratorTracker](../src/recovered/classes/DynamicVectorClass_AcceleratorTracker/) | 5 | 257 | 2 | 0x005B5E60–0x005B6960 |
 | [classes/RLEBlitTransXlatZReadWrite_unsigned_char](../src/recovered/classes/RLEBlitTransXlatZReadWrite_unsigned_char/) | 2 | 257 | 2 | 0x00486AA0–0x0048C990 |
-| [classes/VectorClass_CellDistribution](../src/recovered/classes/VectorClass_CellDistribution/) | 5 | 257 | 4 | 0x004CDF10–0x004CE6F0 |
 | [classes/TypeList_AnimTypeClass_ptr](../src/recovered/classes/TypeList_AnimTypeClass_ptr/) | 4 | 254 | 4 | 0x0050B100–0x00652B50 |
 | [classes/RLEBlitTransDarkenZReadWrite_unsigned_short](../src/recovered/classes/RLEBlitTransDarkenZReadWrite_unsigned_short/) | 2 | 253 | 2 | 0x0048A6C0–0x0048D470 |
 | [classes/RLEBlitTransRemapDestZReadWrite_unsigned_char](../src/recovered/classes/RLEBlitTransRemapDestZReadWrite_unsigned_char/) | 2 | 253 | 2 | 0x00486CA0–0x0048C9D0 |
@@ -1117,7 +1117,7 @@
 | [classes/MovieHandle](../src/recovered/classes/MovieHandle/) | 1 | 7 | 1 | 0x005A1BA0–0x005A1BA0 |
 | [classes/PlanningModeCommandClass](../src/recovered/classes/PlanningModeCommandClass/) | 1 | 6 | 1 | 0x0051B940–0x0051B940 |
 
-1110 directories, 13030 regions. Generated by `tools/original_target/source_index.py`.
+1110 directories, 13038 regions. Generated by `tools/original_target/source_index.py`.
 
 <!-- /generated:units -->
 
