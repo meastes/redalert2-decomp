@@ -16,6 +16,8 @@
 class ScrollClass : public TabClass {
 public:
     ScrollClass();                                              // 0x006695E0
+    // Restore-in-place form, inline (MouseClass's load constructor reaches TabClass's, 0x0059FF60).
+    ScrollClass(NoInitClass const &noinit) : TabClass(noinit) {}
 
     // Inline; the copy the linker kept is 0x0040D140.
     virtual void Init_IO() { TabClass::Init_IO(); }             // slot 8

@@ -45,6 +45,11 @@ extern CellClass unknown_dummy_cell_a6f9f8;
 // inlined into VectorClass<ZoneConnectionClass>::VectorClass 0x0056CB90).
 struct ZoneConnectionClass {
     ZoneConnectionClass() : From(0, 0), To(0, 0), unknown_08(false), unknown_0c(-1) {}
+    // Member-wise (MouseClass::unknown_slot31 copies the bool as one byte).
+    ZoneConnectionClass(ZoneConnectionClass const &other)
+        : From(other.From), To(other.To), unknown_08(other.unknown_08), unknown_0c(other.unknown_0c)
+    {
+    }
     Cell From;                // +0x00
     Cell To;                  // +0x04
     bool unknown_08;                // +0x08
@@ -159,6 +164,15 @@ public:
 extern Unknown8315B4 *unknown_8315b4;                   // 0x008315B4
 extern Cell unknown_cell_a6f238;                  // 0x00A6F238 copied into every +0x154 entry
 
+// A 4-byte element of the array at MapClass +0x64 (unknown_68 elements;
+// the load fills it with the constructor's values before reading).
+struct UnknownMapElem4 {
+    UnknownMapElem4() : unknown_00(7), unknown_01(0) {}
+    unsigned char unknown_00;
+    unsigned char unknown_01;
+    short unknown_02;
+};
+
 class MapClass : public GScreenClass {
 public:
     MapClass();                                                                 // 0x00547960
@@ -241,10 +255,10 @@ public:
 
     bool unknown_10;                                            // +0x10
     HashTableClass<unsigned int, unsigned int> *unknown_14;     // +0x14 (One_Time)
-    int unknown_18[12];                                         // +0x18 cleared by One_Time
+    void *unknown_18[12];                                       // +0x18 cleared by One_Time; freed and refilled by the load
     int unknown_48;                                             // +0x48
     DynamicVectorClass<ZoneConnectionClass> ZoneConnections;    // +0x4C
-    char *unknown_64;                                           // +0x64 freed by the destructor
+    UnknownMapElem4 *unknown_64;                                // +0x64 freed by the destructor
     int unknown_68;                                             // +0x68
     char *unknown_6c;                                           // +0x6C freed by the destructor
     int unknown_70;                                             // +0x70

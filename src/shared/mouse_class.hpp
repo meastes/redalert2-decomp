@@ -38,6 +38,8 @@ struct MouseStruct {
 class MouseClass : public ScrollClass {
 public:
     MouseClass();                                               // 0x0059F020
+    // Restore-in-place form, inline in MouseClass::unknown_slot30.
+    MouseClass(NoInitClass const &noinit) : ScrollClass(noinit) {}
 
     virtual void One_Time();                                    // slot 5  0x0059F4F0
     virtual void Init_Clear();                                  // slot 7  0x0059F510
@@ -73,6 +75,12 @@ public:
 };
 
 extern MouseStruct unknown_mouse_control_7e2af8[];
+
+// The theater-dependent reinitializers the load runs (0x00529870 with true,
+// 0x0052B650, 0x0052B2E0 with two false arguments); owners unknown.
+void __fastcall Unknown_00529870(int theater, bool arg);
+void Unknown_0052B650();
+void __fastcall Unknown_0052B2E0(bool arg1, bool arg2);
 
 // ole32 stream persistence (as shared/locomotion.hpp declares them).
 WIN32_IMPORT HRESULT __stdcall OleLoadFromStream(IStream *stream, GUID const &iid, void **object);
