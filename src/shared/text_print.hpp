@@ -8,8 +8,7 @@
 //
 // Overlaps to merge: shared/ms_anim.hpp (unknown_bit_font_84e9e8,
 // unknown_bit_printer_84e9d0), shared/font_message_views.hpp (FontDrawState:
-// line height +0x1C, clip box +0x30), shared/ccini_extra.hpp (HSVClass,
-// ColorScheme; this layout extends it), shared/gscreen.hpp
+// line height +0x1C, clip box +0x30), shared/color_scheme.hpp (ColorScheme, HSVClass), shared/gscreen.hpp
 // (unknown_surface_83995c). ConvertClass is shared/convert.hpp's and the
 // pixel shifts are shared/hicolor.hpp's.
 // The Gadgets copy of gadget.hpp includes this header in place of its
@@ -23,6 +22,7 @@
 #include "shared/hicolor.hpp"
 #include "shared/surface.hpp"
 #include "shared/crt_memory.hpp"
+#include "shared/color_scheme.hpp"
 // Inline element access only (ColorSchemes[index]).
 #ifndef VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
@@ -69,35 +69,11 @@ public:
 };
 extern BitTextClass *BitText;               // 0x0084E9D0
 
-// Hue/saturation/value colour (as shared/ccini_extra.hpp's HSVClass).
-class HSVClass {
-public:
-    RGBClass To_RGB() const;                // 0x004FF050 (name hypothesis)
-    unsigned char Hue;
-    unsigned char Saturation;
-    unsigned char Value;
-};
+// HSVClass: shared/hsv_class.hpp.
 
 // The palette converter: shared/convert.hpp (ConvertClass::Convert).
 
-// A colour scheme (ColorSchemes, 0x00AB6EF8): only what the printers use.
-class ColorScheme {
-public:
-    unsigned char unknown_000[0x304];
-    char const *Name;                       // +0x304 (as shared/ccini_extra.hpp)
-    HSVClass BaseColor;                     // +0x308 (name hypothesis)
-    ConvertClass *Converter;                // +0x30C converts the palette indices below
-    int unknown_0x310;                      // +0x310 (1: not chosen by name)
-    int unknown_0x314;
-    int unknown_0x318;
-    // Palette indices Draw_Box (0x004973D0) builds its box styles from.
-    int unknown_color_0x31c;                // +0x31C
-    int unknown_color_0x320;                // +0x320
-    int unknown_color_0x324;                // +0x324
-    int unknown_color_0x328;                // +0x328
-    int unknown_color_0x32c;                // +0x32C
-};
-extern DynamicVectorClass<ColorScheme *> ColorSchemes;      // 0x00AB6EF8 (Vector at 0x00AB6EFC)
+// ColorScheme and ColorSchemes: shared/color_scheme.hpp.
 
 // Screen pixel format shifts: shared/hicolor.hpp.
 

@@ -10,6 +10,8 @@
 #define SHARED_CCINI_EXTRA_HPP
 
 #include "shared/object_type.hpp"
+#include "shared/hsv_class.hpp"
+#include "shared/color_scheme.hpp"
 
 class TechnoTypeClass : public ObjectTypeClass {
 };
@@ -157,17 +159,7 @@ extern NameValueStruct FoundationNames[22];     // 0x007D19B8 1x1, 2x1, ... 0x0
 extern char const *MovementZoneNames[12];       // 0x007D1A68 Normal, Crusher, ... WaterBeach
 extern char const *ActionNames[66];             // 0x0079D888 None, Move, NoMove, ...
 
-// Hue/saturation/value colour: three bytes like RGBClass (CCINIClass::Get_HSV
-// 0x0046A130). Names are hypotheses.
-class HSVClass {
-public:
-    HSVClass(unsigned char hue, unsigned char saturation, unsigned char value)
-        : Hue(hue), Saturation(saturation), Value(value) {}
-
-    unsigned char Hue;          // +0x00
-    unsigned char Saturation;   // +0x01
-    unsigned char Value;        // +0x02
-};
+// HSVClass: shared/hsv_class.hpp.
 
 // AbstractClass kinds <none>, Unit, Aircraft, AircraftType, Anim, ...
 // ({name, value} pairs at 0x007CD978).
@@ -216,16 +208,7 @@ int __fastcall unknown_name_index_482e60(char const *name);
 // Sound effects: the name of a VocType (0x00714A00; "<none>" when out of range).
 char const *__fastcall Voc_Name(int voc);
 
-// Colour schemes (0x00AB6EF8): name pointer at +0x304; schemes whose field
-// +0x310 is 1 are not chosen by name. Names are hypotheses.
-class ColorScheme {
-public:
-    unsigned char unknown_0x000[0x304];
-    char const *Name;                   // +0x304
-    unsigned char unknown_0x308[0x08];
-    int unknown_0x310;                  // +0x310
-};
-extern DynamicVectorClass<ColorScheme *> ColorSchemes;      // 0x00AB6EF8
+// Colour schemes (ColorScheme, ColorSchemes 0x00AB6EF8): shared/color_scheme.hpp.
 
 // Edge names North, East, South, West, Air (0x0079AB50).
 extern char const *SourceNames[];                           // 0x0079AB50
