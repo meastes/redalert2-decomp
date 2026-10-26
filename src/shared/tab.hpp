@@ -73,6 +73,7 @@ public:
     // Flags the bar for a redraw (0x006A1770): +0x4F15 set and the timer at
     // +0x4F08 restarted at 7 frames.
     void Unknown_006A1770();
+    void Unknown_006A17B0();                // 0x006A17B0 (sets +0x4F15 and flags a redraw)
     // Draws the bar's background shape (0x00AC10F8) at the sidebar surface's
     // origin (0x006A1710).
     static void Unknown_006A1710();
