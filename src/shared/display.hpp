@@ -122,6 +122,8 @@ public:
     // 0x0049C7C0 with +0x11AD, Repair_Mode_Control 0x0049CA20 with +0x11AC).
     void Unknown_0049C7C0(int control);
     void Unknown_0049CA20(int control);
+    CoordStruct Unknown_0049CB70(CoordStruct const &coord, bool any);   // 0x0049CB70
+    bool Unknown_0049CBF0(CoordStruct const &coord, bool alt);   // 0x0049CBF0
     // Unmaps a cell for layer 0: clears its visible and fully-shrouded bits
     // and refreshes it and its neighbours (0x0049CF00).
     void Unknown_0049CF00(Cell const &cell);

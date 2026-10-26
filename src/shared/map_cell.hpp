@@ -28,7 +28,9 @@ public:
     int unknown_28;                 // +0x28
     int unknown_2c;                 // +0x2C cleared by MapClass slot 23
     int unknown_30;                 // +0x30 cleared by MapClass slot 23
-    char unknown_34[0x120 - 0x34];
+    char unknown_34[0x11B - 0x34];
+    char unknown_11b;               // +0x11B signed; the bridge height in levels (view of cell.hpp's unknown_11b)
+    char unknown_11c[0x120 - 0x11C];
     unsigned char unknown_120;      // +0x120 the shroud frame of layer 0 (0xFF: fully shrouded; hypothesis)
     unsigned char unknown_121;      // +0x121 the same for layer 1
     char unknown_122[0x12C - 0x122];
@@ -44,6 +46,8 @@ public:
     bool Unknown_00478760(int speed, bool arg2, bool arg3, int arg4, int arg5, int arg6, bool arg7);
     // An object in the cell near a point, or 0 (0x00471660; hypothesis).
     class ObjectClass *Unknown_00471660(Point2D const &point, int arg2, int arg3);
+    CoordStruct Closest_Free_Spot(CoordStruct const &coord, bool any = false, int alt = 0) const;   // 0x004764B0
+    bool unknown_476460(int facing, bool alt) const;   // 0x00476460
     void Unknown_004790F0(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);   // 0x004790F0 (DisplayClass 0x0049E570)
 };
 

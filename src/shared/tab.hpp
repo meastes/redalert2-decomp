@@ -76,6 +76,9 @@ public:
     // Draws the bar's background shape (0x00AC10F8) at the sidebar surface's
     // origin (0x006A1710).
     static void Unknown_006A1710();
+    // Sets up the two side buttons (ids 0xF0 and 0xF1); inlined into Init_IO, whose copy of the
+    // code this is (0x006A19E0, no callers).
+    static void Unknown_006A19E0();
     void Unknown_006A1AB0();                                    // 0x006A1AB0 (slot 54 when the bar is open and the sidebar shows)
     void Unknown_006A1880();                                    // 0x006A1880 (Init_IO, before the two side buttons)
     void Unknown_006A1DA0();                                    // 0x006A1DA0 removes the open bar's buttons and help regions
