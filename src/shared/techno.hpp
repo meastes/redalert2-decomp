@@ -38,6 +38,7 @@
 #include "shared/radio.hpp"
 #include "shared/crt_memory.hpp"
 #include "shared/random.hpp"
+#include "shared/rgb_class.hpp"
 
 class TechnoClass;
 class FootClass;
@@ -513,7 +514,7 @@ public:
     virtual void unknown_slot240();                                 // slot 240 (+0x3C0) 0x0041B400 (kept copy elsewhere)
     virtual CoordStruct unknown_slot241();                      // slot 241 (+0x3C4) 0x006D13B0
     virtual bool unknown_slot242();                             // slot 242 (+0x3C8) 0x006D1460
-    virtual void unknown_slot243(int arg1, int arg2);               // slot 243 (+0x3CC) 0x00453BE0 (kept copy elsewhere)
+    virtual void unknown_slot243(bool arg1, int arg2);               // slot 243 (+0x3CC) 0x00453BE0 (kept copy elsewhere)
     virtual int unknown_slot244(int arg1);                          // slot 244 (+0x3D0) 0x006D8C30
     virtual bool unknown_slot245(HouseClass *house);                // slot 245 (+0x3D4) 0x006D8CE0
     virtual int unknown_slot246(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9); // slot 246 (+0x3D8) 0x006D1D00
@@ -580,6 +581,8 @@ public:
     void unknown_6d95a0(UnknownCellClass *cell);                // 0x006D95A0
     void unknown_6d95d0(UnknownCellClass *cell);                // 0x006D95D0
     bool unknown_6d9710() const;                                // 0x006D9710 (the +0x148 timer has run out)
+    CoordStruct unknown_6d65b0();                               // 0x006D65B0 (FootClass slot 243: the far end of a line to draw)
+    void unknown_6d0510(CoordStruct from, CoordStruct to, RGBClass color, int arg8, int arg9);   // 0x006D0510 (draws a line between two points)
     bool unknown_6d1440();                                      // 0x006D1440 (+0x408 set and its 0x00613B60 positive)
     int unknown_6d8480();                                       // 0x006D8480 (copies +0x100 into +0x104; whether it changed)
     void unknown_6d1470();                                      // 0x006D1470 (0x00615360)
