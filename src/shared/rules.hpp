@@ -250,7 +250,10 @@ public:
     double             unknown_1460;   // +0x1460 tiberium damage factor (FootClass::AI)
     char unknown_1468[0x147C - 0x1468];
     WarheadTypeClass * unknown_147c;   // +0x147C the tiberium damage warhead (FootClass::AI)
-    char unknown_1480[0x1498 - 0x1480];
+    int unknown_1480;                 // +0x1480 (divisor of a height difference; TechnoClass 0x006C4A70)
+    int unknown_1484;
+    double unknown_1488;              // +0x1488 (scale)
+    double unknown_1490;              // +0x1490 (limit)
     bool unknown_1498; // observed condition in wall-transition helper004BBE60
     char unknown_1499[0x14C0 - 0x1499];
 };
