@@ -56,17 +56,7 @@ public:
     char unknown_08[0x1C - 0x08];       // (0x1C bytes: operator new size)
 };
 
-class UnknownPairSecond {
-public:
-    UnknownPairSecond(FileClass *file);  // 0x0059EB70 (a .HVA motion library; hypothesis)
-    ~UnknownPairSecond();               // 0x0059EBA0
-    void unknown_59ed30(float scale);   // 0x0059ED30
-    bool unknown_00;                    // +0x00 load failed (hypothesis)
-    char unknown_01[3];
-    unsigned unknown_section_count; // +04,463A5B
-    unsigned unknown_frame_count;   // +08,463A51
-    class Matrix3D *unknown_transforms; // +0C, frame/section48-byte matrix array
-};
+#include "shared/unknown_pair_second.hpp"
 
 class UnknownObjectPair {
 public:

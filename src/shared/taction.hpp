@@ -42,6 +42,27 @@ public:
     bool unknown_func_6b1f90(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1F90
     // Springs the triggers of the type at +0x50 (forced, no object); always true (name hypothesis).
     bool unknown_func_6b1ec0(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1EC0
+    // Action handlers called by the Execute switch (names are hypotheses; each returns true).
+    bool unknown_set_session_flag_222b(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFB40
+    bool unknown_set_session_flag_222a(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFB60
+    bool unknown_set_session_flag_222c(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFB80
+    bool unknown_player_4e7ee0(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFD30
+    bool unknown_player_4e82c0(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFD70
+    bool unknown_map_49cc20(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0620
+    bool unknown_set_local_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0630
+    bool unknown_clear_local_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0650
+    bool unknown_make_ally(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B04C0
+    bool unknown_make_enemy(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0500
+    bool unknown_set_house_198(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B13E0
+    bool unknown_set_house_137(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1400
+    bool unknown_set_global_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B2000
+    bool unknown_clear_global_variable(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B2020
+    bool unknown_toggle_session_flag_2229(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B2A90
+    bool unknown_create_team(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1420
+    bool unknown_destroy_teams(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1450
+    bool unknown_queue_theme(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1160
+    bool unknown_play_voice(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1180
+    bool unknown_play_sound(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0D70
     static int __fastcall Action_Flags(int type);                       // 0x006B2DF0 (hypothesis)
 
     int unknown_24;                         // +0x24
