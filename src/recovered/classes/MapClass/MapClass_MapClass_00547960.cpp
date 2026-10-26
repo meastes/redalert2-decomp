@@ -17,3 +17,6 @@ MapClass::MapClass()
 // @ref ??_7?$DynamicVectorClass@USubzoneTrackingStruct@@@@6B@=007a59d8
 // @ref ??_7?$DynamicVectorClass@UZoneConnectionClass@@@@6B@=007a59f8
 // @ref ??_7?$VectorClass@PAVCellClass@@@@6B@=007a59b8
+// @ref ??0SubzoneTrackingStruct@@QAE@XZ=0056b9b0
+// @ref ??0ZoneConnectionClass@@QAE@XZ=0056b460
+// @ref ??4?$DynamicVectorClass@USubzoneConnectionStruct@@@@QAEAAV0@ABV0@@Z=0056c9b0

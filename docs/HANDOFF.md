@@ -53,7 +53,11 @@ one Vector3 (needs 0x60A0E0 and ctor 0x608980 re-supplied); CellClass 0x475840
 is bool(unsigned, int) const. Matrix3D: the original both calls the copy
 constructor 0x58FE10 (15 sites) and copies inline (rep movsd) in 0x608BB0,
 0x609540, FootClass slot 246 and 0x718D60; keep the declaration and try
-assignment (implicit operator=) at the inline sites rather than removing it. Codex owner recovery had paused at the fully closed exact
+assignment (implicit operator=) at the inline sites rather than removing it. Template debt (Tmpl18, 2026-10-26): hsv_class.hpp,
+hash_string.hpp and vector_elements.hpp redefine element types also defined
+in ccini_extra.hpp / text_print.hpp (no unit includes both yet); unify into
+one definition each. SubzoneTrackingStruct Fetch/Clear/Resize are exact in
+isolation but emit template copies with no original standalone function. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
 current queue and worker identities. No owner integration job is in flight.

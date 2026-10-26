@@ -4,6 +4,8 @@
 #ifndef RA2_SHARED_HOUSE_NODES_HPP
 #define RA2_SHARED_HOUSE_NODES_HPP
 
+#include "shared/coord.hpp"
+
 class HouseClass;
 
 struct AngerStruct {
@@ -20,6 +22,24 @@ struct ScoutStruct {
     HouseClass *House;
     bool IsPreferred;
 };
+// A planned building of a base plan (RTTI BaseClass's node list, vtable
+// 0x0079C5C0; 0x10-byte elements). Cell ==/!=: shared/coord.hpp.
+class BaseNodeClass {
+public:                      // (layout hypothesis)
+    BaseNodeClass() {}
+    // User copy constructor, member-wise (VectorClass<BaseNodeClass>::Fetch 0x0042CBE0 copies the byte separately).
+    BaseNodeClass(BaseNodeClass const &other)
+        : Type(other.Type), Cell(other.Cell), unknown_08(other.unknown_08), unknown_0c(other.unknown_0c)
+    {
+    }
+    int Type;
+    ::Cell Cell;
+    bool unknown_08;
+    int unknown_0c;              // not compared
+};
+// Compares the type and the cell only (VectorClass<BaseNodeClass>::operator== 0x0042CC80).
+inline bool operator==(BaseNodeClass const &a, BaseNodeClass const &b) { return a.Type == b.Type && a.Cell == b.Cell; }
+inline bool operator!=(BaseNodeClass const &a, BaseNodeClass const &b) { return !(a == b); }
 inline bool operator==(AngerStruct const &a, AngerStruct const &b) { return a.House == b.House && a.Value == b.Value; }
 inline bool operator!=(AngerStruct const &a, AngerStruct const &b) { return !(a == b); }
 inline bool operator==(ScoutStruct const &a, ScoutStruct const &b) { return a.House == b.House && a.IsPreferred == b.IsPreferred; }
