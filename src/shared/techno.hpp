@@ -468,7 +468,7 @@ public:
     virtual void unknown_slot196();                             // slot 196 (+0x310) 0x006D3FA0
     virtual void unknown_slot197();                             // slot 197 (+0x314) 0x006D4000
     virtual void unknown_slot198();                             // slot 198 (+0x318) 0x006D4060
-    virtual int unknown_slot199(int arg1);                          // slot 199 (+0x31C) 0x006CC510
+    virtual bool unknown_slot199(int type);                         // slot 199 (+0x31C) 0x006CC510
     virtual bool unknown_slot200(int arg1, int arg2, int arg3, int arg4); // slot 200 (+0x320) 0x006CC2A0
     virtual bool unknown_slot201() { return unknown_3fc > 0; } // slot 201 (+0x324) 0x006D8E80
     virtual bool unknown_slot202();                             // slot 202 (+0x328) 0x00453BC0 (kept copy elsewhere)
@@ -532,7 +532,7 @@ public:
     virtual void unknown_slot260(AbstractClass *target, int arg2);               // slot 260 (+0x410) 0x006D48E0
     virtual bool unknown_slot261(bool arg1, bool arg2);           // slot 261 (+0x414) 0x006D48F0
     virtual int unknown_slot262(int arg1, int arg2, int arg3, int arg4); // slot 262 (+0x418) 0x006D5C30
-    virtual void unknown_slot263(int arg1, int arg2, bool arg3, HouseClass *house); // slot 263 (+0x41C) 0x006D5E90
+    virtual void unknown_slot263(bool arg1, bool arg2, bool arg3, HouseClass *house); // slot 263 (+0x41C) 0x006D5E90
     virtual void unknown_slot264();                             // slot 264 (+0x420) 0x006D74D0
     virtual void unknown_slot265();                             // slot 265 (+0x424) 0x006D7500
     virtual void unknown_slot266();                             // slot 266 (+0x428) 0x006D7530

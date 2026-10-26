@@ -136,7 +136,7 @@ public:
     // 0x0049CF00, then runs 0x0049E110 (false, 0) and redraws.
     void Unknown_0049CC20();
     void Unknown_0049E110(bool skip_buildings, bool arg2);   // 0x0049E110 (slot 70 over the technos of layer 2)
-    void Unknown_0049E000(bool skip_buildings, int arg2);    // 0x0049E000 (slots 263/236 over every techno)
+    void Unknown_0049E000(bool skip_buildings, bool arg2);    // 0x0049E000 (slots 263/236 over every techno)
     // Whether a building type may be placed for the player at a cell: false
     // only when one of its foundation cells (by Width and Foundation_Height)
     // is a 0x00568140 cell and the type's +0xBF0 is clear (0x00499390).

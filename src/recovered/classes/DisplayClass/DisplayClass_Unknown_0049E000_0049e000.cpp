@@ -1,4 +1,4 @@
-// void DisplayClass::Unknown_0049E000(bool skip_buildings, int arg2) (0x0049E000)
+// void DisplayClass::Unknown_0049E000(bool skip_buildings, bool arg2) (0x0049E000)
 // Over every techno (Technos) out of limbo (buildings left out when asked):
 // the player's own with +0x373 set get slot 263 (0, 0, false, 0) and, as
 // gap generators, slot 236; allied buildings, when the rules' +0x142B
@@ -14,7 +14,7 @@
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540
 
-void DisplayClass::Unknown_0049E000(bool skip_buildings, int arg2)
+void DisplayClass::Unknown_0049E000(bool skip_buildings, bool arg2)
 {
     int count = Technos.Count();
     for (int index = 0; index < count; index++) {

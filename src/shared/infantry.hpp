@@ -168,8 +168,8 @@ public:
 
     // Sequence classification helpers; ownership inferred from Infantry.cpp and the receiver at 0x509760.
     bool Is_Prone_Sequence_005096e0(int sequence) const;
-    int Is_Busy_Sequence_00509710(int sequence) const;
-    int Is_Busy_00509760() const;
+    bool Is_Busy_Sequence_00509710(int sequence) const;
+    bool Is_Busy_00509760() const;
 
     static void __fastcall Read_INI(CCINIClass &ini);  // 0x00506960
     static void __fastcall Write_INI(CCINIClass &ini); // 0x00506D70
