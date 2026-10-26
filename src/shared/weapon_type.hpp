@@ -20,6 +20,7 @@
 
 #include "shared/bullet_type.hpp"
 #include "shared/warhead_type.hpp"
+#include "shared/rgb_class.hpp"
 
 extern "C" GUID const CLSID_WeaponTypeClass;    // 0x007A1DA0
 
@@ -70,17 +71,11 @@ public:
     int unknown_b8;                         // +0x0B8
     TypeList<int> unknown_bc;               // +0x0BC
     TypeList<AnimTypeClass *> Anim;         // +0x0D8
-    int unknown_f4;                         // +0x0F4
-    int unknown_f8;                         // +0x0F8
-    bool unknown_fc;                        // +0x0FC
-    bool unknown_fd;                        // +0x0FD
-    bool unknown_fe;                        // +0x0FE
-    bool unknown_ff;                        // +0x0FF
-    bool unknown_100;                       // +0x100
-    bool unknown_101;                       // +0x101
-    bool unknown_102;                       // +0x102
-    bool unknown_103;                       // +0x103
-    bool unknown_104;                       // +0x104
+    AnimTypeClass *unknown_f4;              // +0x0F4 "AssaultAnim"
+    ParticleSystemTypeClass *unknown_f8;    // +0x0F8 "AttachedParticleSystem"
+    RGBClass unknown_fc;                    // +0x0FC "LaserInnerColor"
+    RGBClass unknown_ff;                    // +0x0FF "LaserOuterColor"
+    RGBClass unknown_102;                   // +0x102 "LaserOuterSpread"
     bool unknown_105;                       // +0x105
     bool unknown_106;                       // +0x106
     bool unknown_107;                       // +0x107
@@ -108,7 +103,7 @@ public:
     bool unknown_121;                       // +0x121
     bool unknown_122;                       // +0x122
     bool unknown_123;                       // +0x123
-    unsigned char unknown_124;              // +0x124
+    char unknown_124;                       // +0x124 "LaserDuration"
     bool unknown_125;                       // +0x125
     bool unknown_126;                       // +0x126
     bool unknown_127;                       // +0x127

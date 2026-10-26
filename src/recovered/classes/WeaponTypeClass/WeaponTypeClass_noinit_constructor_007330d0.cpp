@@ -4,6 +4,9 @@
 WeaponTypeClass::WeaponTypeClass(NoInitClass const &noinit) :
     AbstractTypeClass(noinit),
     unknown_bc(noinit),
-    Anim(noinit)
+    Anim(noinit),
+    unknown_fc(noinit),
+    unknown_ff(noinit),
+    unknown_102(noinit)
 {
 }
