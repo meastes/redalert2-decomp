@@ -1,16 +1,3 @@
-// Header-static dynamic initializers of the unit at 0x00724780 and the
-// unit's WaypointPathClass list; the other drafts of this plan are emitted by this file.
-#include "shared/unknown_geometry.hpp"
-#include "shared/unknown_static_rect.hpp"
-#ifndef VECTOR_IMPLEMENT_ALL
-#define VECTOR_IMPLEMENT_ALL
-#endif
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-// The unit's list of WaypointPathClass objects (0x00B25590; name is a hypothesis).
-DynamicVectorClass<WaypointPathClass *> unknown_WaypointPathClass_list_00b25590;
 // @ref ??3@YAXPAX@Z=00781d3b
 // @ref ??8?$VectorClass@PAVWaypointPathClass@@@@UBE_NABV0@@Z=00725840
 // @ref ??_7?$DynamicVectorClass@PAVWaypointPathClass@@@@6B@=007aeebc
@@ -57,3 +44,15 @@ DynamicVectorClass<WaypointPathClass *> unknown_WaypointPathClass_list_00b25590;
 // @ref _unknown_geometry_l=00b255a8
 // @ref _unknown_geometry_sixty=007aeea8
 // @ref _unknown_static_rect=00b25560
+// Header-static dynamic initializers of the unit at 0x00724780 and the
+// unit's WaypointPathClass list; the other drafts of this plan are emitted by this file.
+#include "shared/unknown_geometry.hpp"
+#include "shared/unknown_static_rect.hpp"
+#ifndef VECTOR_IMPLEMENT_ALL
+#define VECTOR_IMPLEMENT_ALL
+#endif
+#include "shared/waypoint_path.hpp"
+
+// The unit's list of WaypointPathClass objects (0x00B25590; name is a hypothesis).
+DynamicVectorClass<WaypointPathClass *> unknown_WaypointPathClass_list_00b25590;
+

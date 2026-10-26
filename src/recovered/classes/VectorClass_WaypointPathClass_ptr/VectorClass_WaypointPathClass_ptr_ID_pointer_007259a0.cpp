@@ -1,8 +1,2 @@
-// VectorClass<WaypointPathClass *>::ID_pointer (0x007259A0; VectorClass<WaypointPathClass *> vtable 0x007aeedc slot 5).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_VECTOR_ID_POINTER
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-template class VectorClass<WaypointPathClass *>;
+// emitted container member (manifest VectorClass_WaypointPathClass_ptr_ID_pointer_007259a0.cpp) (0x7259A0): compiler generated; emitted by the vtables and member uses of this unit (see
+// WaypointPathClass_constructor_00724b10.cpp and the WaypointClass definitions); no source of its own.

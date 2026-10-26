@@ -136,4 +136,7 @@ WIN32_IMPORT BOOL WINAPI KillTimer(HWND window, UINT id);
 WIN32_IMPORT UINT WINAPI SetTimer(HWND window, UINT id, UINT elapse, TIMERPROC callback);
 WIN32_IMPORT BOOL WINAPI ScreenToClient(HWND window, POINT *point);
 
+// USER32 printf into a buffer (cdecl, variable arguments).
+WIN32_IMPORT int __cdecl wsprintfA(char *buffer, char const *format, ...);
+
 #endif

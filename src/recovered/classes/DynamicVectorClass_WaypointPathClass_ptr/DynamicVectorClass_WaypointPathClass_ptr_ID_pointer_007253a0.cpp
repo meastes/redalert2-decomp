@@ -1,8 +1,2 @@
-// DynamicVectorClass<WaypointPathClass *>::ID_pointer (0x007253A0; DynamicVectorClass<WaypointPathClass *> vtable 0x007aeebc slot 5).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_DYNAMIC_ID_POINTER
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-template class DynamicVectorClass<WaypointPathClass *>;
+// emitted container member (manifest DynamicVectorClass_WaypointPathClass_ptr_ID_pointer_007253a0.cpp) (0x7253A0): compiler generated; emitted by the vtables and member uses of this unit (see
+// WaypointPathClass_constructor_00724b10.cpp and the WaypointClass definitions); no source of its own.

@@ -69,6 +69,12 @@ public:
 
 extern "C" GUID const CLSID_WaypointPathClass;     // 0x007A1DC0
 
+// The unit's list of paths (0x00B25590; name is a hypothesis).
+extern DynamicVectorClass<WaypointPathClass *> unknown_WaypointPathClass_list_00b25590;
+
+extern "C" int __cdecl isalpha(int character);
+extern "C" int __cdecl toupper(int character);
+
 // A waypoint number as letters: 0..25 "A".."Z", then "AA", "AB", ...; -1
 // the empty string (static buffer 0x00B255D0; names hypotheses).
 char const *__fastcall Waypoint_As_String(int index);  // 0x007249F0
