@@ -43,7 +43,17 @@ HouseClass::Detach and the bool returns of TeamClass 0x6B8FB0 / TechnoClass slot
 214 were already landed by the Codex owner (6e61ae62, 15fdd70c). Pending: a
 Techno13 rename batch (slots 199/263, Is_Busy, Unknown_00549C50, Display
 0x49E000) and an Objs13 TeamClass batch (0x6B3DF0 returns bool; no duplicate
-AITriggerTypeClass view). Lanes: Codex BOARD.md. Codex owner recovery had paused at the fully closed exact
+AITriggerTypeClass view). Lanes: Codex BOARD.md.
+
+Open evidence (Objs16, 2026-10-26; drafts in build/class-work/Objs16/):
+0x721B00 is 238 bytes (ret 8 at 0x721BED) and 0x60B670 is 1,277 bytes (ret at
+0x60BB6C), both need stated body_bytes; 0x6A7110 is a TacticalClass member
+(ECX from 0x83996C), not the free unknown_cell_byte_11c; ParticleClass +0xBC is
+one Vector3 (needs 0x60A0E0 and ctor 0x608980 re-supplied); CellClass 0x475840
+is bool(unsigned, int) const. Matrix3D: the original both calls the copy
+constructor 0x58FE10 (15 sites) and copies inline (rep movsd) in 0x608BB0,
+0x609540, FootClass slot 246 and 0x718D60; keep the declaration and try
+assignment (implicit operator=) at the inline sites rather than removing it. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
 current queue and worker identities. No owner integration job is in flight.
