@@ -66,22 +66,7 @@ public:
 
 // Subobjects whose code lives in other units (sizes from the constructor;
 // names are hypotheses).
-struct AngerStruct {
-    AngerStruct() : House(0), Value(0) {}
-    AngerStruct(HouseClass *house, int value) : House(house), Value(value) {}
-    HouseClass *House;
-    int Value;
-};
-struct ScoutStruct {
-    ScoutStruct() : House(0), IsPreferred(false) {}
-    ScoutStruct(HouseClass *house, bool preferred) : House(house), IsPreferred(preferred) {}
-    HouseClass *House;
-    bool IsPreferred;
-};
-inline bool operator==(AngerStruct const &a, AngerStruct const &b) { return a.House == b.House && a.Value == b.Value; }
-inline bool operator!=(AngerStruct const &a, AngerStruct const &b) { return !(a == b); }
-inline bool operator==(ScoutStruct const &a, ScoutStruct const &b) { return a.House == b.House && a.IsPreferred == b.IsPreferred; }
-inline bool operator!=(ScoutStruct const &a, ScoutStruct const &b) { return !(a == b); }
+#include "shared/house_nodes.hpp"
 class UnknownHouseTracker {
 public:
     UnknownHouseTracker();                  // 0x0070C440
