@@ -59,6 +59,7 @@ class AnimClass;
 // arming/timing data). The default constructor is out of line elsewhere.
 class UnknownBulletData {
 public:
+    void Initialize_004cee20(CoordStruct const &from, CoordStruct const &to, int arm, int max); // original this+A4, four stack arguments
     UnknownBulletData();                                // 0x004CEDF0
     UnknownBulletData(NoInitClass const &noinit) : unknown_00(0), unknown_0c(0) {}
 
