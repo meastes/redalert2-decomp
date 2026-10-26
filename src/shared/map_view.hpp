@@ -65,6 +65,7 @@ public:
 class MapClass : public GScreenClass {
 public:
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0
+    CoordStruct Unknown_00569FB0(CoordStruct const &from, CoordStruct const &to, HouseClass *house); // owner0200Z, observed hidden-result thiscall
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
     CellClass &operator[](Cell const &cell);                              // 0x00548070
     void Sight_From(CoordStruct const &coord, int sight, HouseClass *house, bool arg4, bool arg5, int arg6, bool arg7, int arg8);   // 0x0054A110

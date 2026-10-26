@@ -35,6 +35,7 @@ class InfantryClass;
 class Matrix3D;
 class INIClass;
 class BuildingClass;
+class BulletClass;
 
 extern bool unknown_flag_a40958;        // 0x00A40958
 extern bool unknown_flag_a3d340;        // 0x00A3D340 (slot 39)
@@ -130,6 +131,7 @@ struct UnknownBuildingSlot105 {
 
 class BuildingClass : public TechnoClass {
 public:
+    void Unknown_00450CB0(BulletClass *bullet, bool flag); // owner0200Z, declaration only
     BuildingClass(BuildingTypeClass *type, HouseClass *house);         // 0x00438CE0
     void Set_Turret_Animation_Frame_0043bd40(int frame); // 0x0043BD40, nonvirtual
     BuildingClass(NoInitClass const &noinit);                         // 0x00438C20

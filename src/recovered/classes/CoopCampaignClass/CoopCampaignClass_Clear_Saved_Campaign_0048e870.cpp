@@ -5,22 +5,6 @@ extern "C" int __cdecl isalnum(int value);
 extern char unknown_encoded_buffer_00851170[];
 // @ref _isalnum=00782c31
 // @ref ?unknown_encoded_buffer_00851170@@3PADA=00851170
-inline char *__fastcall Quoted_Printable_Encode_0048dec0(char const *input)
-{
-    int length;
-    for(length=0; *input && length < 1021; ++length,++input) {
-        if(!isalnum(*input)) {
-            unknown_encoded_buffer_00851170[length] = '=';
-            ++length;
-            unknown_encoded_buffer_00851170[length] = Hex_Digit_0048de60(*input >> 4);
-            ++length;
-            unknown_encoded_buffer_00851170[length] = Hex_Digit_0048de60(*input & 15);
-        } else unknown_encoded_buffer_00851170[length] = *input;
-    }
-    unknown_encoded_buffer_00851170[length]=0;
-    return unknown_encoded_buffer_00851170;
-}
-
 #include "shared/coop_campaign.hpp"
 #include "shared/cc_file_class.hpp"
 #include "shared/ccini_class.hpp"

@@ -235,6 +235,7 @@ public:
     virtual void unknown_slot29(Rect const &rect);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
 
     // Cell at coord (leptons, 256 per cell), or the dummy cell when off map.
+    CoordStruct Unknown_00569FB0(CoordStruct const &from, CoordStruct const &to, HouseClass *house); // owner0200Z, observed hidden-result thiscall
     CellClass &operator[](CoordStruct const &coord);                            // 0x00548000
     // Cell at cell, or the dummy cell when outside the 512 x 512 index range.
     CellClass &operator[](Cell const &cell);                              // 0x00548070

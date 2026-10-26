@@ -1,3 +1,5 @@
+// Select the actual full BuildingClass before shared/techno.hpp.
+#define RA2_BUILDING_FULL
 // Bullet.cpp: the unit's header-static dynamic initializers and
 // BulletClass::Array (a static data member: its atexit thunk 0x0045F350
 // tests and sets a guard bit, as VC6 does for class statics).
