@@ -4,14 +4,13 @@
 #include "shared/taction.hpp"
 #include "shared/techno.hpp"
 #include "shared/tag.hpp"
-// @ref ?unknown_TechnoClass_list_00a40c20@@3V?$DynamicVectorClass@PAVTechnoClass@@@@A=00a40c20
+// @ref ?Technos@@3V?$DynamicVectorClass@PAVTechnoClass@@@@A=00a40c20
 // @ref ?Is_Trigger_Attached@TagClass@@QBE_NPAVTriggerClass@@@Z=006b3dd0
-extern DynamicVectorClass<TechnoClass *> unknown_TechnoClass_list_00a40c20;
 
 bool TActionClass::unknown_hunt_technos_with_tag(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
-    for (int index = 0; index < unknown_TechnoClass_list_00a40c20.Count(); index++) {
-        TechnoClass *techno = unknown_TechnoClass_list_00a40c20[index];
+    for (int index = 0; index < Technos.Count(); index++) {
+        TechnoClass *techno = Technos[index];
         if (techno->Kind_Of() != 6 && techno->unknown_7d && techno->unknown_74 && techno->unknown_34 != 0
             && techno->unknown_34->Is_Trigger_Attached(trigger)
             && (techno->unknown_slot91() == 0 || techno->unknown_slot91() == 0x17)) {

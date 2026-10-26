@@ -4,7 +4,6 @@
 #include "shared/techno.hpp"
 #include "shared/house_views.hpp"
 
-extern DynamicVectorClass<TechnoClass *> unknown_TechnoClass_list_00a40c20;   // 0x00A40C20 (Technos)
 
 // TeamClass and FootClass as far as this unit calls them (views).
 struct UnknownTeamView {
@@ -23,8 +22,8 @@ inline bool Is_Foot_4ec420(AbstractClass const *object)
 
 HRESULT __stdcall HouseClass::All_To_Hunt()
 {
-    for (int index = unknown_TechnoClass_list_00a40c20.Count() - 1; index >= 0; index--) {
-        TechnoClass *techno = unknown_TechnoClass_list_00a40c20[index];
+    for (int index = Technos.Count() - 1; index >= 0; index--) {
+        TechnoClass *techno = Technos[index];
         if (this == techno->House && techno->unknown_74 && !techno->unknown_76 && techno != 0) {
             bool is_foot = Is_Foot_4ec420(techno);
             if (is_foot) {
