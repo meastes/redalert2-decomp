@@ -255,4 +255,34 @@ public:
 TypeList<int> __fastcall Get_Prerequisite_List(CCINIClass &ini, char const *section, char const *entry,
                                                TypeList<int> defvalue);
 
+// Rules.ini lists of one object type, named by ID (0x00653BD0 BuildingTypeClass, 0x00653E90
+// InfantryTypeClass, 0x00654150 TerrainTypeClass: one template, instantiated per type). The
+// reader is __fastcall like Get_Prerequisite_List: result pointer in ECX, the INI in EDX, the
+// default list by reference. Each token names a type (T::Find_Or_Make makes unknown ones and
+// gives 0 for "none", which is not added); the default list is returned when the entry is missing.
+template <class T>
+class TypeListReader {
+public:
+    static TypeList<T *> __fastcall Get(CCINIClass &ini, char const *section, char const *entry,
+                                        TypeList<T *> const &defvalue);
+};
+
+template <class T>
+TypeList<T *> __fastcall TypeListReader<T>::Get(CCINIClass &ini, char const *section, char const *entry,
+                                                TypeList<T *> const &defvalue)
+{
+    char buffer[128];
+    if (ini.Get_String(section, entry, "", buffer, sizeof(buffer))) {
+        TypeList<T *> list;
+        for (char *token = strtok(buffer, ","); token != 0 && *token != '\0'; token = strtok(0, ",")) {
+            T *type = T::Find_Or_Make(token);
+            if (type != 0) {
+                list.Add(type);
+            }
+        }
+        return list;
+    }
+    return defvalue;
+}
+
 #endif
