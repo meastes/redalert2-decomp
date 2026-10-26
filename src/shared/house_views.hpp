@@ -40,7 +40,7 @@ struct UnknownSuperView {
     bool unknown_55;                        // +0x55
 
     bool unknown_func_69d390(bool is_player);   // 0x0069D390
-    void unknown_func_69d090(bool is_player, bool arg2);   // 0x0069D090
+    void unknown_func_69d090(bool is_player, Cell const *cell);   // 0x0069D090
     void unknown_func_69cfb0(int arg1);     // 0x0069CFB0
     void unknown_func_69cfc0(bool is_player);   // 0x0069CFC0
 };

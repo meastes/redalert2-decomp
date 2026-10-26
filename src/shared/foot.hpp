@@ -128,7 +128,7 @@ public:
     virtual int unknown_slot137();                              // slot 137 0x004C8D70 (MissionClass's)
     virtual bool unknown_slot202();                             // slot 202 0x004CD080 (timer +0x58C running)
     virtual void unknown_slot216(int arg1);                              // slot 216 (TechnoClass pure; FootClass defines it)
-    virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, int arg3);  // slot 219 0x004C8420
+    virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, bool arg3);  // slot 219 0x004C8420
     virtual void unknown_slot259(int arg1);                     // slot 259 0x004C8020
     virtual void unknown_slot119(int mission, int unknown2, int unknown3);  // slot 119 0x004C7AC0
     virtual bool unknown_slot120();                             // slot 120 0x004C7B00
