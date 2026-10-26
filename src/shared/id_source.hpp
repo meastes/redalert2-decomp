@@ -19,6 +19,7 @@ struct UnknownScenarioVariable_004B5AB0 { char unknown_00[40]; bool Value; };
 typedef char ScenarioVariable_stride_check[(sizeof(UnknownScenarioVariable_004B5AB0)==41)?1:-1];
 class UnknownIDSource {
 public:
+    bool Unknown_0051FC50();                    // 0x0051FC50
     long Next_ID();                             // 0x00663170 (name hypothesis)
     CellClass *unknown_6631a0(int waypoint);            // 0x006631A0 (the map cell of a waypoint; hypothesis)
     bool unknown_6612c0(unsigned index, bool value);    // 0x006612C0 (sets one of the 50 local variables; returns the old value; hypothesis)
@@ -59,7 +60,11 @@ public:
     char unknown_2232[6];
     bool unknown_2238;                          // +0x2238 (AITriggerType 0x0041C990: global AI triggers off)
     bool unknown_2239;                          // +0x2239 (PowerClass: shifts the help region5 pixels down)
-    char unknown_223a[0x22FC - 0x223A];
+    char unknown_223a[0x22A8 - 0x223A];
+    int unknown_22a8;                           // +0x22A8 (set from a trigger action's data, 0x006B2260)
+    char unknown_22ac[4];
+    int unknown_22b0;                           // +0x22B0 (receives +0x22A8 unless 0x0051FC50 holds)
+    char unknown_22b4[0x22FC - 0x22B4];
     bool unknown_22fc; // observed byte read by serial progress poll00481F00
     char unknown_22fd[0x2304 - 0x22FD];
     unsigned short unknown_2304;

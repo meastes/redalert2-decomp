@@ -220,6 +220,8 @@ public:
     // null at the end (0x0055A490).
     void Unknown_0055A550();
     CellClass *Unknown_0055A490();
+    bool Unknown_0054E580(Cell cell, int arg2);     // 0x0054E580
+    void Unknown_00559FD0();                        // 0x00559FD0
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0

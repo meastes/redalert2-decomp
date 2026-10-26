@@ -79,7 +79,9 @@ public:
     int Zone(Cell const &cell, int zone_type, bool alt);                  // 0x0054F8F0
     void Unknown_0054FB20(Cell const &cell);                              // 0x0054FB20
     int Unknown_0055A280(CoordStruct const &coord);                             // 0x0055A280
-    CellClass *Unknown_0055A490();                                              // 0x0055A490
+    CellClass *Unknown_0055A490();
+    bool Unknown_0054E580(Cell cell, int arg2);                             // 0x0054E580
+    void Unknown_00559FD0();                                              // 0x00559FD0                                              // 0x0055A490
     void Unknown_0055A550();                                                    // 0x0055A550
     void Unknown_0055D990(Cell const &cell);                              // 0x0055D990
     void Unknown_00562F50(CellClass *cell); // 00562F50: observed thiscall/RET4; unused return hypothesis
@@ -131,6 +133,7 @@ public:
 #ifndef RA2_SHARED_RADAR_HPP
 class RadarClass : public DisplayClass {
 public:
+    virtual bool unknown_slot36(Cell const &cell, int arg2);              // slot 36 0x0062FC80
     void Unknown_00631570(Cell const &cell);                              // 0x00631570
     void Unknown_00631910(TechnoClass *techno, Point2D point);                  // 0x00631910
     void Unknown_00631AF0(TechnoClass *techno, Point2D point);                  // 0x00631AF0
@@ -161,6 +164,7 @@ typedef unsigned short wchar_t;
 class TabClass : public SidebarClass {
 public:
     virtual wchar_t const *unknown_slot33(int id);              // slot 33 0x006A20B0 (the tooltip text; called directly)
+    void Unknown_006A17B0();                                    // 0x006A17B0 (sets +0x4F15 and flags a redraw)
 };
 #endif
 
