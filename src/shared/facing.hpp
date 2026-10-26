@@ -47,7 +47,7 @@ public:
     UnknownFacingDir Current() const;   // 0x004B8BE0 (name hypothesis: the direction now, part way through a turn)
     UnknownFacingDir Difference_To_Desired() const; // 0x004B8D40
     UnknownFacingDir Difference(UnknownFacingDir const &dir) const; // 0x004B8DE0
-    void Set_Current(UnknownFacingDir const &dir);  // 0x004B8B10 (name hypothesis)
+    bool Set_Current(UnknownFacingDir const &dir);  // 0x004B8B10 (name hypothesis)
     bool Is_Rotating() const;           // 0x004B8C90 (name hypothesis)
     char Is_Turning_Positive() const; // 0x004B8CC0
     char Is_Turning_Negative() const; // 0x004B8D00
