@@ -1,4 +1,4 @@
-// AbstractClass *InfantryClass::unknown_slot219(int threat, CoordStruct const *coord, int arg3) (0x00505120, slot 219)
+// AbstractClass *InfantryClass::unknown_slot219(int threat, CoordStruct const *coord, bool arg3) (0x00505120, slot 219)
 // Threat search: engineers of owners failing HouseClass 0x004F52F0 take the
 // house's +0x5410 object within 0xF00 leptons (else add 0x200); vehicle
 // thieves take an active +0x494 (slot 31, not IsTrain) within 0xF00. Then
@@ -11,7 +11,7 @@
 // @ref ?Distance_To@ObjectClass@@QBEHPBVAbstractClass@@@Z=005d4c00
 // @ref ?unknown_func_733a60@WeaponTypeClass@@QBEHXZ=00733a60
 // @ref ?unknown_6d7910@TechnoClass@@QAE_NH@Z=006d7910
-// @ref ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@H@Z=004c8420
+// @ref ?unknown_slot219@FootClass@@UAEPAVAbstractClass@@HPBUCoordStruct@@_N@Z=004c8420
 
 // The length of a coordinate offset, squared in X, Y, Z order (this shape;
 // foot.hpp's Coord_Length converts Z first).
@@ -20,7 +20,7 @@ inline int Coord_Length_XYZ(CoordStruct const &coord)
     return (int)Fast_Sqrt((double)coord.X * coord.X + (double)coord.Y * coord.Y + (double)coord.Z * coord.Z);
 }
 
-AbstractClass *InfantryClass::unknown_slot219(int threat, CoordStruct const *coord, int arg3)
+AbstractClass *InfantryClass::unknown_slot219(int threat, CoordStruct const *coord, bool arg3)
 {
     if (!House->Unknown_004F52F0() && Type->Engineer) {
         ObjectClass *object = (ObjectClass *)House->unknown_5410;

@@ -489,7 +489,7 @@ public:
     virtual void unknown_slot216(int arg1) = 0;                                  // slot 216 (+0x360) 0x004B8960
     virtual int unknown_slot217(AbstractClass *target, int weapon);                // slot 217 (+0x364) 0x006C9240
     virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);      // slot 218 (+0x368) 0x006C9260
-    virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, int arg3);      // slot 219 (+0x36C) 0x006C6530
+    virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, bool arg3);      // slot 219 (+0x36C) 0x006C6530
     virtual void unknown_slot220(AbstractClass *target);                     // slot 220 (+0x370) 0x006C9AF0
     virtual int unknown_slot221(int arg1, int arg2);                // slot 221 (+0x374) 0x006CA890
     virtual bool unknown_slot222(int arg1, int arg2);                // slot 222 (+0x378) 0x006CD940
