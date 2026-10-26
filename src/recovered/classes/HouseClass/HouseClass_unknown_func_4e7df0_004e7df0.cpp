@@ -4,7 +4,6 @@
 #include "shared/techno.hpp"
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 
-extern DynamicVectorClass<TechnoClass *> unknown_TechnoClass_list_00a40c20;   // 0x00A40C20 (Technos)
 
 // The object a techno keeps at +0x230, and the one at +0x20C (views).
 struct UnknownTechno230View {
@@ -20,8 +19,8 @@ void HouseClass::unknown_func_4e7df0()
     int index = 0;
     TechnoClass *last = 0;
     int damage;
-    while (index < unknown_TechnoClass_list_00a40c20.Count()) {
-        TechnoClass *techno = unknown_TechnoClass_list_00a40c20[index];
+    while (index < Technos.Count()) {
+        TechnoClass *techno = Technos[index];
         HouseClass *owner = techno->unknown_234 != 0
             ? ((UnknownTechno230View *)((TechnoClass *)techno->unknown_234)->unknown_230)->unknown_28
             : techno->House;
