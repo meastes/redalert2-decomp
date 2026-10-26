@@ -112,15 +112,15 @@ DynamicVectorClass<SmudgeTypeClass *> unknown_SmudgeTypeClass_list_00a40bc8;
 // The unit's list of TerrainTypeClass (0x00A40320; name is a hypothesis).
 DynamicVectorClass<TerrainTypeClass *> unknown_TerrainTypeClass_list_00a40320;
 // The unit's list of BuildingTypeClass (0x00A35CD8; name is a hypothesis).
-DynamicVectorClass<BuildingTypeClass *> unknown_BuildingTypeClass_list_00a35cd8;
+DynamicVectorClass<BuildingTypeClass *> BuildingTypes;
 // The unit's list of AircraftTypeClass (0x00A3D278; name is a hypothesis).
-DynamicVectorClass<AircraftTypeClass *> unknown_AircraftTypeClass_list_00a3d278;
+DynamicVectorClass<AircraftTypeClass *> AircraftTypes;
 // The unit's list of UnitTypeClass (0x00A35D48; name is a hypothesis).
-DynamicVectorClass<UnitTypeClass *> unknown_UnitTypeClass_list_00a35d48;
+DynamicVectorClass<UnitTypeClass *> UnitTypes;
 // The unit's list of AnimTypeClass (0x008661E0; name is a hypothesis).
 DynamicVectorClass<AnimTypeClass *> unknown_AnimTypeClass_list_008661e0;
 // The unit's list of InfantryTypeClass (0x00A40350; name is a hypothesis).
-DynamicVectorClass<InfantryTypeClass *> unknown_InfantryTypeClass_list_00a40350;
+DynamicVectorClass<InfantryTypeClass *> InfantryTypes;
 // The unit's list of BulletTypeClass (0x00A35CF0; name is a hypothesis).
 DynamicVectorClass<BulletTypeClass *> unknown_BulletTypeClass_list_00a35cf0;
 // The unit's list of VoxelAnimTypeClass (0x00A40AE0; name is a hypothesis).
@@ -781,13 +781,13 @@ DynamicVectorClass<AnimClass *> unknown_AnimClass_list_00a35e60;
 // @ref ?Resize@?$VectorClass@PAVWaveClass@@@@UAE_NHPBQAVWaveClass@@@Z=004d74f0
 // @ref ?unknown_AITriggerTypeClass_list_00a3d260@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
 // @ref ?unknown_AircraftClass_list_00a40398@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A=00a40398
-// @ref ?unknown_AircraftTypeClass_list_00a3d278@@3V?$DynamicVectorClass@PAVAircraftTypeClass@@@@A=00a3d278
+// @ref ?AircraftTypes@@3V?$DynamicVectorClass@PAVAircraftTypeClass@@@@A=00a3d278
 // @ref ?unknown_AnimClass_list_00a35e60@@3V?$DynamicVectorClass@PAVAnimClass@@@@A=00a35e60
 // @ref ?unknown_AnimClass_list_00a40960@@3V?$DynamicVectorClass@PAVAnimClass@@@@A=00a40960
 // @ref ?unknown_AnimTypeClass_list_008661e0@@3V?$DynamicVectorClass@PAVAnimTypeClass@@@@A=008661e0
 // @ref ?unknown_BuildingClass_list_00a40af8@@3V?$DynamicVectorClass@PAVBuildingClass@@@@A=00a40af8
 // @ref ?unknown_BuildingLightClass_list_00866220@@3V?$DynamicVectorClass@PAVBuildingLightClass@@@@A=00866220
-// @ref ?unknown_BuildingTypeClass_list_00a35cd8@@3V?$DynamicVectorClass@PAVBuildingTypeClass@@@@A=00a35cd8
+// @ref ?BuildingTypes@@3V?$DynamicVectorClass@PAVBuildingTypeClass@@@@A=00a35cd8
 // @ref ?unknown_BulletClass_list_00a40ce8@@3V?$DynamicVectorClass@PAVBulletClass@@@@A=00a40ce8
 // @ref ?unknown_BulletTypeClass_list_00a35cf0@@3V?$DynamicVectorClass@PAVBulletTypeClass@@@@A=00a35cf0
 // @ref ?unknown_CampaignClass_list_00a35d60@@3V?$DynamicVectorClass@PAVCampaignClass@@@@A=00a35d60
@@ -795,7 +795,7 @@ DynamicVectorClass<AnimClass *> unknown_AnimClass_list_00a35e60;
 // @ref ?unknown_HouseClass_list_00a32298@@3V?$DynamicVectorClass@PAVHouseClass@@@@A=00a32298
 // @ref ?unknown_HouseTypeClass_list_00a35d08@@3V?$DynamicVectorClass@PAVHouseTypeClass@@@@A=00a35d08
 // @ref ?unknown_InfantryClass_list_00a35e48@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
-// @ref ?unknown_InfantryTypeClass_list_00a40350@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A=00a40350
+// @ref ?InfantryTypes@@3V?$DynamicVectorClass@PAVInfantryTypeClass@@@@A=00a40350
 // @ref ?unknown_IsometricTileTypeClass_list_00a40cd0@@3V?$DynamicVectorClass@PAVIsometricTileTypeClass@@@@A=00a40cd0
 // @ref ?unknown_OverlayClass_list_00a40c00@@3V?$DynamicVectorClass@PAVOverlayClass@@@@A=00a40c00
 // @ref ?unknown_OverlayTypeClass_list_00a35de8@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
@@ -821,7 +821,7 @@ DynamicVectorClass<AnimClass *> unknown_AnimClass_list_00a35e60;
 // @ref ?unknown_TriggerTypeClass_list_00866208@@3V?$DynamicVectorClass@PAVTriggerTypeClass@@@@A=00866208
 // @ref ?unknown_TubeClass_list_008661c8@@3V?$DynamicVectorClass@PAVTubeClass@@@@A=008661c8
 // @ref ?unknown_UnitClass_list_00866198@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
-// @ref ?unknown_UnitTypeClass_list_00a35d48@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A=00a35d48
+// @ref ?UnitTypes@@3V?$DynamicVectorClass@PAVUnitTypeClass@@@@A=00a35d48
 // @ref ?unknown_VoxelAnimTypeClass_list_00a40ae0@@3V?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@A=00a40ae0
 // @ref ?unknown_WaveClass_list_00a40be8@@3V?$DynamicVectorClass@PAVWaveClass@@@@A=00a40be8
 // @ref ?unknown_math_4ba520@@YANN@Z=004ba520
