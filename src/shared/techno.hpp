@@ -545,8 +545,8 @@ public:
     virtual bool unknown_slot271() { return false; }           // slot 271 (+0x43C) 0x006D8EE0
     virtual int unknown_slot272() { return -1; }               // slot 272 (+0x440) 0x006D8EF0
     virtual CoordStruct unknown_slot273() { return CoordStruct(-1, -1, -1); } // slot 273 (+0x444) 0x006D8F00
-    virtual bool unknown_slot274() { return unknown_slot32()->unknown_slot40(); } // slot 274 (+0x448) 0x006D8F20
-    virtual bool unknown_slot275() { return unknown_slot32()->unknown_slot41(); } // slot 275 (+0x44C) 0x006D8F40
+    virtual bool unknown_slot274();  // slot 274 (+0x448) 0x006D8F20
+    virtual bool unknown_slot275();  // slot 275 (+0x44C) 0x006D8F40
     virtual bool unknown_slot276() { return false; }           // slot 276 (+0x450) 0x006D8F90
     virtual bool unknown_slot277() { return false; }           // slot 277 (+0x454) 0x006D8FA0
     virtual void unknown_slot278() {}                          // slot 278 (+0x458) 0x006D8FB0
