@@ -134,6 +134,7 @@ struct WaypointClass {
 // A waypoint path (RTTI WaypointPathClass : AbstractClass; 0x40 bytes).
 class WaypointPathClass : public AbstractClass {
 public:
+    WaypointPathClass();                    // 0x00724B10 (an empty path)
     WaypointPathClass(int index);           // 0x00724BF0
     virtual HRESULT __stdcall GetClassID(GUID *clsid);
     virtual HRESULT __stdcall Load(IStream *stream);
@@ -276,6 +277,7 @@ public:
     void unknown_4ea800(TechnoClass *techno);              // 0x004EA800 (AircraftClass/InfantryClass destructors)
     void unknown_4ea970(TechnoClass *techno);              // 0x004EA970 (AircraftClass::Init)
     void unknown_func_4f4b20();                            // 0x004F4B20 (BuildingClass destructor, for a building with a usable super weapon)
+    int unknown_func_4f52b0();                             // 0x004F52B0 (hypothesis)
     bool unknown_func_4f52f0();                            // 0x004F52F0 (hypothesis)
     static HouseClass *__fastcall As_Pointer(int type);    // 0x004ED760 (the house of a house type index)
     float Harvested(float amount, int type);                // 0x004E5100 (credits for harvested tiberium)
@@ -284,6 +286,8 @@ public:
     void Make_Ally(ObjectClass *object, bool announce);    // 0x004ECF50 (its owning house)
     void Make_Enemy(ObjectClass *object, bool announce);   // 0x004ECF80
     void Add_Waypoint(int waypoint);                       // 0x004ED0E0 (to the current path)
+    void unknown_func_4f5880();                            // 0x004F5880 (the local player's house tells the map)
+    int unknown_func_4f30d0();                             // 0x004F30D0 (the first waypoint path without waypoints, else -1)
     void Make_Waypoint_Path(int index);                    // 0x004EE8A0
     void unknown_func_4e7150();                            // 0x004E7150 (deletes the house, its technos and triggers)
     void Silo_Redraw_Check(int tiberium, int capacity);    // 0x004E5460
