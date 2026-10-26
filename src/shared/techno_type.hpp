@@ -394,16 +394,4 @@ typedef char TechnoTypeClass_size_check[(sizeof(TechnoTypeClass) == 0xB90) ? 1 :
 
 extern DynamicVectorClass<TechnoTypeClass *> TechnoTypes;   // 0x00A40AB8
 
-// The writer of each TypeList member's elements (TechnoType.cpp's copy
-// is 0x006DF7F0).
-template <class T>
-void TypeList<T>::Save(IStream *stream)
-{
-    int count = Count();
-    stream->Write(&count, sizeof(count), 0);
-    for (int index = 0; index < count; index++) {
-        stream->Write(&Vector[index], sizeof(T), 0);
-    }
-}
-
 #endif

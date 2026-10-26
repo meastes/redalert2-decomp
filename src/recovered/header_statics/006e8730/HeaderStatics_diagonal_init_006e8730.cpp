@@ -5,9 +5,7 @@
 #ifndef VECTOR_IMPLEMENT_ALL
 #define VECTOR_IMPLEMENT_ALL
 #endif
-#include "shared/vector_class.hpp"
-
-class TiberiumClass;
+#include "shared/tiberium.hpp"
 
 // The unit's list of TiberiumClass objects (0x00AC0B30; name is a hypothesis).
 DynamicVectorClass<TiberiumClass *> unknown_TiberiumClass_list_00ac0b30;

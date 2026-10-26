@@ -61,8 +61,7 @@
 
 #include "shared/vector_class.hpp"
 
-// The COM stream TypeList::Save writes to (shared/com_persist.hpp).
-struct IStream;
+#include "shared/com_persist.hpp"
 
 template <class T>
 class TypeList : public DynamicVectorClass<T> {
@@ -72,9 +71,13 @@ public:
     TypeList(TypeList<T> const &list);
 
     // Writes Count(), then each active element (TechnoType.cpp copy
-    // 0x006DF7F0; name hypothesis). Defined in shared/techno_type.hpp,
-    // after the COM stream declarations.
+    // 0x006DF7F0; name hypothesis).
     void Save(IStream *stream);
+
+    // Rebuilds the list in place (an empty list) from a saved count and its
+    // elements (WarheadTypeClass 0x00720DB0, TiberiumClass 0x006E9160 expand
+    // it inline; name hypothesis).
+    void Load(IStream *stream);
 
     // +0x18: sizeof(TypeList) is 0x1C (callers reserve 0x1C bytes for a
     // by-value list argument, e.g. 0x006214B1, and the CCINIClass readers
@@ -122,5 +125,31 @@ TypeList<T>::TypeList(TypeList<T> const &list)
 {
 }
 #endif
+
+// The writer of each TypeList member's elements (TechnoType.cpp's copy
+// is 0x006DF7F0; other units expand it inline).
+template <class T>
+void TypeList<T>::Save(IStream *stream)
+{
+    int count = Count();
+    stream->Write(&count, sizeof(count), 0);
+    for (int index = 0; index < count; index++) {
+        stream->Write(&Vector[index], sizeof(T), 0);
+    }
+}
+
+
+template <class T>
+void TypeList<T>::Load(IStream *stream)
+{
+    new (this) TypeList<T>;
+    int count;
+    stream->Read(&count, sizeof(count), 0);
+    for (int index = 0; index < count; index++) {
+        T value;
+        stream->Read(&value, sizeof(value), 0);
+        Add(value);
+    }
+}
 
 #endif
