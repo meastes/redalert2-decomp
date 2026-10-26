@@ -70,13 +70,7 @@ public:
 
 // A velocity vector of three doubles.
 struct BulletVelocity {
-    BulletVelocity &operator+=(BulletVelocity const &other)    // 0x004642A0
-    {
-        X += other.X;
-        Y += other.Y;
-        Z += other.Z;
-        return *this;
-    }
+    BulletVelocity &operator+=(BulletVelocity const &other); // 0x004642A0
 
     double X;       // +0x00
     double Y;       // +0x08
