@@ -55,24 +55,51 @@ starting points for the next class, not guarantees.
   from being expanded into the constructor.
 - Inline header members are emitted at the end of the unit; non-virtual
   accessors the original emits mid-unit were defined in the .cpp.
-- `/Ob2` has a per-caller inline size budget. When the original calls a small
-  function out of line that ours inlines (or the reverse), change the *size*
-  of the source rather than adding pragmas: `if (x) { return true; } return
-  false;` costs more than `x ? true : false` (WWKeyboardClass Buff_Get/Get);
-  `(a & 0x8000) != 0` tests kept Put_Key_Message out of line; one extra
-  trivial inline call in MapSelect::Load moved GenericList's constructor out
-  of line. `#pragma inline_depth` applies to the whole unit as in force at its
-  end, so it cannot target one function.
-- That budget is per caller (400 inline calls in an earlier function change
-  nothing). Within one caller VC6 walks the call sites in *source order* and
-  inlines while the cumulative expansion size fits; after the first site that
-  does not fit, every later site stays a call, small or not. Callees over an
-  individual size cap are skipped without stopping the walk. Tiny sites cost
-  almost nothing, loop sites get no special treatment and multi-site callees
-  no priority (controlled lab, `build/class-work/Sweep3/f/NOTES.txt` round 37;
-  this replaces an earlier "largest expansions go out first" reading). So when
-  the original calls a helper out of line that ours inlines, look for
-  something *earlier* in the original's source that spends budget. RA2's object `Load` functions fix
+- `/Ob2` gives each caller one cumulative inline budget. The budget is
+  max(floor, k x the caller's own size): plain statements, init-list entries
+  and out-of-line calls in the caller all raise it. With 60 equal callees,
+  24 + 0.73 per extra arithmetic statement are inlined; a simple store adds
+  about 0.27 and an out-of-line call about 0.18. Small functions sit at the
+  floor, so their own size does not matter. Later statements count as much as
+  earlier ones (the size is the whole function's). Each site inlines when its
+  cost still fits; it is not "stop at the first miss".
+- **Direct sites first, nested sites after.** VC6 decides every direct call
+  in the caller (in source order) before any call that appears inside an
+  expansion. Then it decides the depth-2 calls in source order, and so on. So
+  any extra direct site pushes nested expansions out of line, even one placed
+  after them in the source. Examples: a DynamicVectorClass member's
+  VectorClass base constructor, a helper's own callees, ToolTip() inside an
+  inlined Tab helper. Examples:
+  - FootClass ctor 0x4C2930 is byte-exact with one extra empty direct inline
+    call anywhere in the body, at the start or after the two Adds (no natural
+    source found yet). The same draft also has to drop `unknown_424(0)`.
+  - A helper that wraps a call turns that call into a nested site. This is
+    why MouseClass Load's `New_Cell_Table()` keeps the template ctor out of
+    line. The helper works the same whether it is defined before or after the
+    caller; VC6 does not "compile it first".
+  - Swizzle_Pointer wrappers are direct sites. They spend budget that the
+    nested sites would otherwise get.
+- What costs budget: any direct call to an inline function, including an
+  empty one; an empty constructor or destructor of a *local* object; a
+  member constructor that has code. Empty *member* constructors (`Cell()
+  {}`, `E() {}`, `~E() {}` members) cost nothing. A local with an empty
+  destructor costs about as much as an empty call. A member array of a class
+  with an empty constructor (`Point2D InlinePoints[6]`) is expensive: once
+  the budget runs out, it becomes a `??_H` vector-constructor-iterator call
+  that no original has.
+- Individual size cap: a non-template function without `inline` is
+  auto-inlined only while it is small: about 5 "statement + if" pairs in the
+  lab. Writing `inline`, defining the function in its class, or making it any
+  template member (in-class, out-of-class, with or without `inline`) lifts
+  the cap to about 60-120 pairs. Spelling does not change the per-site cost.
+  The definition's position (before or after the caller) changes neither the
+  cap nor the cost. The earlier "a later-defined function only expands when
+  declared inline" cases are this size cap.
+- `#pragma inline_depth(1)` stops every nested expansion: FrameTimerClass
+  `operator long` and VectorClass::Length become calls. It cannot explain a
+  unit in which some nested sites inline.
+  (Lab and the status of the open cases: `build/class-work/Inline17/`.)
+- RA2's object `Load` functions fix
   up each pointer through an inline wrapper,
   `template<class T> inline HRESULT Swizzle_Pointer(T *&p) { return
   SwizzleManager.Swizzle((void **)&p); }`, one expansion per pointer; that
