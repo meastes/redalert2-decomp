@@ -35,6 +35,7 @@
 
 #include "shared/object_type.hpp"
 #include "shared/palette_name.hpp"
+#include "shared/leptons.hpp"
 #include "shared/weapon_type.hpp"
 class HouseClass;
 #include "shared/crt_memory.hpp"
@@ -204,7 +205,7 @@ public:
     int ChronoInSound;                          // +0x4F8
     int ChronoOutSound;                         // +0x4FC
     int MovementZone;                           // +0x500
-    int GuardRange;                             // +0x504
+    Leptons GuardRange;                         // +0x504
     int MaxDebris;                              // +0x508
     int MinDebris;                              // +0x50C
     TypeList<AnimTypeClass *> DebrisAnims;      // +0x510
