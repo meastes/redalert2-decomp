@@ -100,7 +100,6 @@
 // @ref ?unknown_slot60@ObjectClass@@UAEXXZ=005d4e90
 // @ref ?unknown_slot61@ObjectClass@@UAEXXZ=005d2c60
 // @ref ?unknown_slot62@ObjectClass@@UAEHPAVTechnoClass@@@Z=005d2c70
-// @ref ?unknown_slot63@ObjectClass@@UAE_NPAVRect@@_N1@Z=0070cf70
 // @ref ?unknown_slot64@VoxelAnimClass@@UAEPBVCell@@H@Z=0070df80
 // @ref ?unknown_slot65@ObjectClass@@UAEXHH@Z=00423dc0
 // @ref ?unknown_slot66@ObjectClass@@UAEXHH@Z=00423dd0

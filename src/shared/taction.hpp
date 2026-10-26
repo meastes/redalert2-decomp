@@ -63,6 +63,14 @@ public:
     bool unknown_queue_theme(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1160
     bool unknown_play_voice(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B1180
     bool unknown_play_sound(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0D70
+    bool unknown_give_units_to_house(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B03E0
+    bool unknown_give_technos_to_house(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B03E0
+    bool unknown_hunt_idle_feet_not_of_house(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFBA0
+    bool unknown_hunt_feet_mission_23_of_house(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFC20
+    bool unknown_hunt_technos_with_tag(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFAB0
+    bool unknown_hunt_technos_of_house_type(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006AFCA0
+    bool unknown_infantry_with_tag_slot294(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0210
+    bool unknown_buildings_with_tag_power_down(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell);   // 0x006B0280
     static int __fastcall Action_Flags(int type);                       // 0x006B2DF0 (hypothesis)
 
     int unknown_24;                         // +0x24
