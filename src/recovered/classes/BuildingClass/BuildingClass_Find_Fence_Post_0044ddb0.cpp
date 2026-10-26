@@ -10,7 +10,7 @@ BuildingClass *BuildingClass::unknown_44ddb0(int facing, bool through_fences, in
     int range=1;
     if(max_range<0) {
         if(Type->LaserFencePost) {
-            range=Type->GuardRange>>8;
+            range=Type->GuardRange.Value>>8;
             if(range<=1) range=1;
         }
     } else range=max_range;

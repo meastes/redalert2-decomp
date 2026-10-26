@@ -13,12 +13,12 @@ int TechnoClass::unknown_slot188(int arg1)
     }
     if (arg1 == 0) {
         bool flag = unknown_slot193();
-        if (unknown_slot32()->GuardRange != 0 && !flag) {
-            return unknown_slot32()->GuardRange;
+        if (unknown_slot32()->GuardRange.Value != 0 && !flag) {
+            return unknown_slot32()->GuardRange.Value;
         }
         return 0;
     }
-    int range = unknown_slot32()->GuardRange;
+    int range = unknown_slot32()->GuardRange.Value;
     if (range == 0) {
         range = (unknown_slot85(0) > unknown_slot85(1)) ? unknown_slot85(0) : unknown_slot85(1);
     }

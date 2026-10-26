@@ -54,7 +54,7 @@ void TechnoTypeClass::Compute_CRC(WWCRCEngine &crc) const
     crc((long)DamageParticleSystems.Count());
     crc((long)DestroyParticleSystems.Count());
     crc((long)MovementZone);
-    crc((long)GuardRange);
+    crc((long)GuardRange.Value);
     crc((long)MaxDebris);
     crc((long)MinDebris);
     crc((long)Passengers);

@@ -329,7 +329,7 @@ bool TechnoTypeClass::Read_INI(CCINIClass &ini)
         MoveToShroud = ini.Get_Bool(ID, "MoveToShroud", MoveToShroud);
         IsTrain = ini.Get_Bool(ID, "IsTrain", IsTrain);
         DoubleOwned = ini.Get_Bool(ID, "DoubleOwned", DoubleOwned);
-        GuardRange = ini.Get_Lepton(ID, "GuardRange", GuardRange);
+        GuardRange.Value = ini.Get_Lepton(ID, "GuardRange", GuardRange.Value);
         Explodes = ini.Get_Bool(ID, "Explodes", Explodes);
         DeathWeapon = Get_Type(ini, ID, "DeathWeapon", DeathWeapon);
         DeathWeaponDamageModifier = ini.Get_Double(ID, "DeathWeaponDamageModifier", DeathWeaponDamageModifier);
