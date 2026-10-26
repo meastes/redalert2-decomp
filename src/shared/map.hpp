@@ -217,7 +217,7 @@ public:
     virtual void unknown_slot25();                                              // slot 25 0x00559D80
     virtual bool unknown_slot26() { return false; }                             // slot 26 0x0049ED10 (kept in Display.CPP)
     virtual void unknown_slot27();                                              // slot 27 0x0054E300
-    virtual void unknown_slot28();                                              // slot 28 0x005484E0
+    virtual void unknown_slot28(Rect const *rect, bool arg2, bool arg3, bool arg4);   // slot 28 0x005484E0 (callee pops 4 arguments, ret 0x10)
     virtual void unknown_slot29(Rect const &rect);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
 
     // Cell at coord (leptons, 256 per cell), or the dummy cell when off map.
