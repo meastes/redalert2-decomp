@@ -255,6 +255,23 @@ public:
 TypeList<int> __fastcall Get_Prerequisite_List(CCINIClass &ini, char const *section, char const *entry,
                                                TypeList<int> defvalue);
 
+// 0x0050B610 (same convention): the sound names of an entry (WeaponType "Report"); each
+// token is looked up by name and its index added.
+TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char const *entry,
+                                      TypeList<int> defvalue);
+
+// The type named by an entry (a 128-byte buffer; T::Find_Or_Make makes unknown types), else
+// the default. WeaponType expands it inline for "AssaultAnim", "Warhead" and "Projectile".
+template <class T>
+inline T *Get_Type(CCINIClass &ini, char const *section, char const *entry, T *defvalue)
+{
+    char buffer[128];
+    if (ini.Get_String(section, entry, "", buffer, sizeof(buffer))) {
+        return T::Find_Or_Make(buffer);
+    }
+    return defvalue;
+}
+
 // Rules.ini lists of one object type, named by ID (0x00653BD0 BuildingTypeClass, 0x00653E90
 // InfantryTypeClass, 0x00654150 TerrainTypeClass: one template, instantiated per type). The
 // reader is __fastcall like Get_Prerequisite_List: result pointer in ECX, the INI in EDX, the
