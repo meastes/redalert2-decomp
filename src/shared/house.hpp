@@ -94,14 +94,7 @@ public:
 };
 // A base plan (RTTI BaseClass, vtable 0x0079C590; 0x78 bytes; Base.cpp).
 // Layout from its constructor 0x0042BF70; the destructor is inline.
-// Cell ==/!=: shared/coord.hpp.
-class BaseNodeClass {
-public:                      // (layout hypothesis)
-    int Type;
-    ::Cell Cell;
-};
-inline bool operator==(BaseNodeClass const &a, BaseNodeClass const &b) { return a.Type == b.Type && a.Cell == b.Cell; }
-inline bool operator!=(BaseNodeClass const &a, BaseNodeClass const &b) { return !(a == b); }
+// BaseNodeClass: shared/house_nodes.hpp.
 class BaseClass {
 public:
     BaseClass();                            // 0x0042BF70

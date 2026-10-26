@@ -41,71 +41,8 @@ class ObjectClass;
 // initializer 0x00547930, atexit destructor 0x00547950.
 extern CellClass unknown_dummy_cell_a6f9f8;
 
-// A connection between two cells' zones (16 bytes; the element constructor
-// inlined into VectorClass<ZoneConnectionClass>::VectorClass 0x0056CB90).
-struct ZoneConnectionClass {
-    ZoneConnectionClass() : From(0, 0), To(0, 0), unknown_08(false), unknown_0c(-1) {}
-    // Member-wise (MouseClass::unknown_slot31 copies the bool as one byte).
-    ZoneConnectionClass(ZoneConnectionClass const &other)
-        : From(other.From), To(other.To), unknown_08(other.unknown_08), unknown_0c(other.unknown_0c)
-    {
-    }
-    Cell From;                // +0x00
-    Cell To;                  // +0x04
-    bool unknown_08;                // +0x08
-    int unknown_0c;                 // +0x0C -1 when unset
-};
-
-// 8-byte element of SubzoneTrackingStruct's list (DynamicVectorClass ID
-// 0x0056AAA0 divides by 8); contents unknown.
-struct SubzoneConnectionStruct {
-    SubzoneConnectionStruct() {}
-    int unknown_00;
-    int unknown_04;
-};
-
-// 0x24-byte element of the three subzone tracking vectors (constructor
-// inlined into VectorClass<SubzoneTrackingStruct>::VectorClass 0x0056CC40,
-// vector deleting destructor 0x0040AFA0).
-struct SubzoneTrackingStruct {
-    SubzoneTrackingStruct() : unknown_18(0), unknown_1c(0), unknown_20(0) {}
-    DynamicVectorClass<SubzoneConnectionStruct> Connections;    // +0x00
-    short unknown_18;               // +0x18
-    int unknown_1c;                 // +0x1C
-    int unknown_20;                 // +0x20
-};
-
-// Key/value element of the map's hash tables (empty constructor).
-template <class K, class V>
-struct HashObject {
-    HashObject() {}
-    K Key;
-    V Value;
-};
-
-// Element comparisons used by the vector ID lookups and operator== (the
-// template members are recovered separately; member-wise comparison is a
-// hypothesis for the element types that have no recovered operator).
-// Cell ==/!=: shared/coord.hpp.
-inline bool operator==(ZoneConnectionClass const &a, ZoneConnectionClass const &b)
-{
-    return a.From == b.From && a.To == b.To && a.unknown_08 == b.unknown_08 && a.unknown_0c == b.unknown_0c;
-}
-inline bool operator!=(ZoneConnectionClass const &a, ZoneConnectionClass const &b) { return !(a == b); }
-inline bool operator==(SubzoneConnectionStruct const &a, SubzoneConnectionStruct const &b)
-{
-    return a.unknown_00 == b.unknown_00 && a.unknown_04 == b.unknown_04;
-}
-inline bool operator!=(SubzoneConnectionStruct const &a, SubzoneConnectionStruct const &b) { return !(a == b); }
-inline bool operator==(SubzoneTrackingStruct const &a, SubzoneTrackingStruct const &b)
-{
-    return a.unknown_18 == b.unknown_18 && a.unknown_1c == b.unknown_1c && a.unknown_20 == b.unknown_20;
-}
-inline bool operator!=(SubzoneTrackingStruct const &a, SubzoneTrackingStruct const &b) { return !(a == b); }
-template <class K, class V>
-inline bool operator==(HashObject<K, V> const &a, HashObject<K, V> const &b) { return a.Key == b.Key && a.Value == b.Value; }
-template <class K, class V>
-inline bool operator!=(HashObject<K, V> const &a, HashObject<K, V> const &b) { return !(a == b); }
+#include "shared/map_elements.hpp"
+#include "shared/subzone_tracking.hpp"
 
 // A hash table of HashObject buckets (16 bytes; built by MapClass::One_Time
 // with 256 buckets, hash function 0x0054F240 and growth step 20; the

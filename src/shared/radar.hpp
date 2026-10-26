@@ -56,6 +56,7 @@ inline bool operator==(RadarTrackingStruct const &a, RadarTrackingStruct const &
 {
     return a.unknown_00 == b.unknown_00 && a.unknown_04 == b.unknown_04;
 }
+inline bool operator!=(RadarTrackingStruct const &a, RadarTrackingStruct const &b) { return !(a == b); }
 class TechnoClass;
 // The bucket vectors compare keys only.
 inline bool operator==(HashObject<RadarTrackingStruct, TechnoClass *> const &a, HashObject<RadarTrackingStruct, TechnoClass *> const &b)

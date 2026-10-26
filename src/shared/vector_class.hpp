@@ -179,6 +179,7 @@ protected:
 #endif
 #ifdef VECTOR_IMPLEMENT_DYNAMIC_RESIZE
 #define VECTOR_IMPLEMENT_VECTOR_RESIZE
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #endif
 #ifdef VECTOR_IMPLEMENT_DYNAMIC_ASSIGN
 #define VECTOR_IMPLEMENT_VECTOR_ASSIGN
@@ -440,8 +441,8 @@ template <class T>
 bool DynamicVectorClass<T>::Resize(int newsize, T const *array)
 {
     if (VectorClass<T>::Resize(newsize, array)) {
-        if (VectorMax < ActiveCount) {
-            ActiveCount = VectorMax;
+        if (Length() < ActiveCount) {
+            ActiveCount = Length();
         }
         return true;
     }
