@@ -39,6 +39,11 @@ void __fastcall Unknown_0051F930(int arg1, int arg2, Cell arg3, int arg4);   // 
 void __fastcall Unknown_006D8FD0(FootClass *member, int arg2);       // 0x006D8FD0
 void __fastcall Unknown_005A07F0(int arg1, int arg2, int arg3, int arg4, int arg5);   // 0x005A07F0
 
+class BuildingTypeClass;
+// Picks the target for a team (0x006BCF70; a fastcall over a building type;
+// hypothesis).
+AbstractClass *__fastcall Unknown_006BCF70(BuildingTypeClass *type, HouseClass *enemy, FootClass *member, int arg4, bool arg5);
+
 extern int unknown_a40774;                                          // 0x00A40774
 
 class CellClass;
@@ -65,6 +70,7 @@ public:
     void Unknown_006B9AA0(FootClass *member, int result, TechnoClass *source);   // 0x006B9AA0 (a member was damaged; hypothesis)
 
     TeamClass(TeamTypeClass *type, HouseClass *owner, int arg3);    // 0x006B7430
+    bool unknown_func_6b8bb0();                                     // 0x006B8BB0 (updates the strength flags after the members changed)
     bool unknown_func_6b8cc0(FootClass *member);                    // 0x006B8CC0 (adds a member)
     bool unknown_func_6b8dc0(FootClass *member, int *slot);         // 0x006B8DC0 (whether member may join; its task force slot)
     void unknown_func_6b9610(AbstractClass **first, AbstractClass **second);   // 0x006B9610
@@ -102,6 +108,7 @@ public:
     void TMission_unknown_6bc5b0(ScriptMissionClass const &mission, int unknown);  // 0x006BC5B0
     void TMission_unknown_6bc5f0(ScriptMissionClass const &mission, int unknown);  // 0x006BC5F0
     void TMission_unknown_6bc660(ScriptMissionClass const &mission, int unknown);  // 0x006BC660
+    void TMission_unknown_6bc6d0(ScriptMissionClass const &mission, bool unknown);  // 0x006BC6D0
     void TMission_unknown_6bc070(ScriptMissionClass const &mission, int unknown);  // 0x006BC070
     void TMission_unknown_6bda70(ScriptMissionClass const &mission, bool unknown);  // 0x006BDA70
     void TMission_unknown_6bb350(ScriptMissionClass const &mission, int unknown);  // 0x006BB350
