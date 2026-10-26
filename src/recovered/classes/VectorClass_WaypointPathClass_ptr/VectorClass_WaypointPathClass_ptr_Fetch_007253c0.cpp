@@ -1,8 +1,2 @@
-// VectorClass<WaypointPathClass *>::Fetch (0x007253C0; VectorClass<WaypointPathClass *> vtable 0x007aeedc slot 6).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_VECTOR_FETCH
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-template class VectorClass<WaypointPathClass *>;
+// emitted container member (manifest VectorClass_WaypointPathClass_ptr_Fetch_007253c0.cpp) (0x7253C0): compiler generated; emitted by the vtables and member uses of this unit (see
+// WaypointPathClass_constructor_00724b10.cpp and the WaypointClass definitions); no source of its own.

@@ -1,8 +1,2 @@
-// DynamicVectorClass<WaypointPathClass *>::Clear (0x00725370; DynamicVectorClass<WaypointPathClass *> vtable 0x007aeebc slot 3).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_DYNAMIC_CLEAR
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-template class DynamicVectorClass<WaypointPathClass *>;
+// emitted container member (manifest DynamicVectorClass_WaypointPathClass_ptr_Clear_00725370.cpp) (0x725370): compiler generated; emitted by the vtables and member uses of this unit (see
+// WaypointPathClass_constructor_00724b10.cpp and the WaypointClass definitions); no source of its own.

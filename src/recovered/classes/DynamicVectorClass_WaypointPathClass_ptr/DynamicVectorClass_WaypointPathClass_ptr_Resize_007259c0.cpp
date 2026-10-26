@@ -1,8 +1,2 @@
-// DynamicVectorClass<WaypointPathClass *>::Resize (0x007259C0; DynamicVectorClass<WaypointPathClass *> vtable 0x007aeebc slot 2).
-// Layout and behaviour: shared/vector_class.hpp.
-#define VECTOR_IMPLEMENT_DYNAMIC_RESIZE
-#include "shared/vector_class.hpp"
-
-class WaypointPathClass;
-
-template class DynamicVectorClass<WaypointPathClass *>;
+// emitted container member (manifest DynamicVectorClass_WaypointPathClass_ptr_Resize_007259c0.cpp) (0x7259C0): compiler generated; emitted by the vtables and member uses of this unit (see
+// WaypointPathClass_constructor_00724b10.cpp and the WaypointClass definitions); no source of its own.
