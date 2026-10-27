@@ -100,11 +100,13 @@ extern Rect unknown_rect_ab6338;
 
 // The session (0x00A3D29C) whose slots 1 and 2 the radar's diplomacy button
 // asks before choosing its mode (meaning not recovered).
+class CCINIClass;
 class UnknownSessionA3D29C {
 public:
     virtual void unknown_slot0();
     virtual bool unknown_slot1();
     virtual bool unknown_slot2();
+    CCINIClass *unknown_ini_005b7840();                 // 0x005B7840 (the session INI)
 };
 extern UnknownSessionA3D29C *unknown_session_a3d29c;     // 0x00A3D29C
 extern int unknown_game_mode_a3d298;                    // 0x00A3D298
