@@ -87,4 +87,14 @@ inline bool operator==(Cell const &a, Cell const &b) { return a.X == b.X && a.Y 
 inline bool operator!=(Cell const &a, Cell const &b) { return !(a == b); }
 #endif
 
+// Member-wise sum of two cells (formerly one guarded copy each in
+// shared/cell.hpp, shared/display.hpp, shared/foot.hpp and shared/terrain.hpp).
+#ifndef RA2_CELLSTRUCT_PLUS
+#define RA2_CELLSTRUCT_PLUS
+inline Cell operator+(Cell const &left, Cell const &right)
+{
+    return Cell(left.X + right.X, left.Y + right.Y);
+}
+#endif
+
 #endif

@@ -330,14 +330,7 @@ extern DynamicVectorClass<FootClass *> unknown_FootClass_list_00865f38;
 // Delete(int) copy is 0x00454B20, kept from another unit).
 extern DynamicVectorClass<TechnoClass *> unknown_list_ac0c18;
 
-// Member-wise cell sum (shared with shared/cell.hpp under the same guard).
-#ifndef RA2_CELLSTRUCT_PLUS
-#define RA2_CELLSTRUCT_PLUS
-inline Cell operator+(Cell const &left, Cell const &right)
-{
-    return Cell(left.X + right.X, left.Y + right.Y);
-}
-#endif
+// Member-wise cell sum: shared/coord.hpp.
 
 // CoordStruct::operator- is a member of coord.hpp.
 

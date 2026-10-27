@@ -190,7 +190,7 @@ extern int const unknown_facings_7ce4c8[8];  // 0x007CE4C8 (slot 182)
 // The cell next to `cell` toward an 8-way facing.
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern Cell const AdjacentCell[8];
+#include "shared/adjacent_cell.hpp"
 
 inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {

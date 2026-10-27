@@ -26,18 +26,12 @@
 extern "C" GUID const CLSID_TerrainClass;       // 0x007A1CB0
 
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell)
-// and the cell next to one toward a facing (the guards are shared with
-// shared/display.hpp, shared/infantry.hpp and shared/aircraft.hpp).
-#ifndef RA2_CELLSTRUCT_PLUS
-#define RA2_CELLSTRUCT_PLUS
-inline Cell operator+(Cell const &left, Cell const &right)
-{
-    return Cell(left.X + right.X, left.Y + right.Y);
-}
-#endif
+// and the cell next to one toward a facing (the guard is shared with
+// shared/display.hpp, shared/infantry.hpp and shared/aircraft.hpp; the cell
+// sum is shared/coord.hpp's).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern Cell const AdjacentCell[8];
+#include "shared/adjacent_cell.hpp"
 inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
     return AdjacentCell[facing & 7] + cell;

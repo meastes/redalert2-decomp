@@ -62,15 +62,7 @@ extern bool unknown_flag_83740c;
 extern int unknown_layers_7d5cdc[3];
 extern int unknown_layers_7d5ce8[3];
 
-// Member-wise sum of two cells (inline). Also proposed by Cell.cpp's cell.hpp:
-// both copies sit under this guard until it moves into coord.hpp.
-#ifndef RA2_CELLSTRUCT_PLUS
-#define RA2_CELLSTRUCT_PLUS
-inline Cell operator+(Cell const &a, Cell const &b)
-{
-    return Cell(a.X + b.X, a.Y + b.Y);
-}
-#endif
+// Member-wise sum of two cells: shared/coord.hpp.
 
 // Square root (0x004BA410; as shared/unknown_geometry.hpp).
 double __cdecl unknown_sqrt_4ba410(double value);
@@ -82,7 +74,7 @@ extern Rect unknown_rect_839630;
 // the same block as shared/infantry.hpp).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern Cell const AdjacentCell[8];
+#include "shared/adjacent_cell.hpp"
 // The cell next to `cell` toward an 8-way facing.
 inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {

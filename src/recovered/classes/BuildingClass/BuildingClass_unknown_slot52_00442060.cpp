@@ -71,14 +71,7 @@ public:
     char unknown_122;                           // +0x122 (buildings counting on the cell)
 };
 
-// Member-wise cell sum (as shared/cell.hpp's proposed Cell::operator+).
-#ifndef RA2_CELLSTRUCT_PLUS
-#define RA2_CELLSTRUCT_PLUS
-inline Cell operator+(Cell const &left, Cell const &right)
-{
-    return Cell(left.X + right.X, left.Y + right.Y);
-}
-#endif
+// Member-wise cell sum: shared/coord.hpp.
 
 #define MAP_CELL(cell) ((UnknownBuildingCell52 &)Cell_At(cell))
 

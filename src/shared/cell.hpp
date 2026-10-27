@@ -61,7 +61,7 @@ extern "C" GUID const CLSID_CellClass;          // 0x007A1E70
 #include "shared/tileset_index.hpp"
 
 // The offsets of the eight neighbouring cells by facing (0x00851A70).
-extern Cell const AdjacentCell[8];
+#include "shared/adjacent_cell.hpp"
 
 // A 0x24-byte table indexed by CellClass +0xEC (0x00850EC0; hypothesis:
 // the land types); only its first flag is read here.
@@ -94,15 +94,8 @@ inline CoordStruct Cell_Center(Cell cell)
 // its element storage pointer at 0x00832618, x + y * 512).
 extern CellClass **unknown_map_cells_832618;
 
-// Member-wise cell sum (proposed Cell::operator+; the multi-cell
-// loops of SmudgeTypeClass copy its result into a local).
-#ifndef RA2_CELLSTRUCT_PLUS
-#define RA2_CELLSTRUCT_PLUS
-inline Cell operator+(Cell const &left, Cell const &right)
-{
-    return Cell(left.X + right.X, left.Y + right.Y);
-}
-#endif
+// Member-wise cell sum: shared/coord.hpp's operator+ (the multi-cell loops
+// of SmudgeTypeClass copy its result into a local).
 
 // Cell equality and comparison: shared/house.hpp defines operator== and
 // operator!= for Cell (merge debt: Cell.cpp's copies differ in !=).
