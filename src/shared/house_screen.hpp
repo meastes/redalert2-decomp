@@ -40,7 +40,9 @@ public:
     bool unknown_13d;                   // +0x13D (radar: forces mode 1 in multiplayer)
     char unknown_13e[0x154 - 0x13E];
     int unknown_154;                    // +0x154 the current waypoint path (-1)
-    char unknown_158[0x19C - 0x158];
+    char unknown_158[0x188 - 0x158];
+    bool unknown_188;                   // +0x188 (cleared by MapClass 0x00559F10 / 0x00559FD0)
+    char unknown_189[0x19C - 0x189];
     DynamicVectorClass<SuperClass *> Supers;    // +0x19C (Vector +0x1A0, ActiveCount +0x1AC)
     char unknown_1b4[0x206 - 0x1B4];
     bool unknown_206;                   // +0x206 (Get_Cameo_Data: infantry alt cameo)
@@ -50,7 +52,8 @@ public:
     char unknown_234[0x52D0 - 0x234];
     int PowerOutput;                    // +0x52D0 (power bar help text; hypothesis)
     int PowerDrain;                     // +0x52D4
-    char unknown_52d8[0x15EE0 - 0x52D8];
+    char unknown_52d8[0x56D0 - 0x52D8];
+    int unknown_56d0[0x4204];           // +0x56D0 a value per 4 x 4 cell block (MapClass 0x0054E3A0)
     char IniName[0x15];                 // +0x15EE0 the [Houses] entry value
 };
 
