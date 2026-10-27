@@ -17,6 +17,9 @@ class MissionControlClass {
 public:
     MissionControlClass();                                      // 0x00594DD0
     char const *Name() const;                                   // 0x00594E10
+    // Reads the mission's own section (its name; NoThreat=, Zombie=, Recruitable=,
+    // Paralyzed=, Retaliate=, Scatter=, Rate=, AARate=).
+    bool Read_INI(CCINIClass &ini);                             // 0x00594E30
 
     int Mission;                // +0x00 (-1)
     bool unknown_04;            // +0x04

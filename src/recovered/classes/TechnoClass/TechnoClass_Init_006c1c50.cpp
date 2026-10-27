@@ -17,6 +17,9 @@
 #include "shared/capture_manager.hpp"
 #include "shared/parasite.hpp"
 #include "shared/temporal.hpp"
+// The infantry type (for the disguise types): InfantryClass itself comes from shared/infantry.hpp.
+#define RA2_INFANTRY_FULL
+#include "shared/infantry_type.hpp"
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?unknown_player_a35db4@@3PAVHouseClass@@A=00a35db4
 // @ref ??2@YAPAXI@Z=00782017

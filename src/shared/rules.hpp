@@ -14,6 +14,7 @@
 
 class CCINIClass;
 class NoInitClass;
+class AbstractClass;
 class AircraftTypeClass;
 class BulletTypeClass;
 class HouseTypeClass;
@@ -77,6 +78,8 @@ class RulesClass {
 public:
     RulesClass(NoInitClass const &noinit);   // 0x00640460 (load: only the lists and colours are built)
     RulesClass();                            // 0x00640B80
+    ~RulesClass();                           // 0x006429E0
+    bool Addition(CCINIClass &ini);          // 0x006437F0 every section, in order
     bool Special_Weapons(CCINIClass &ini);   // 0x00643B80 [SpecialWeapons]
     bool Audio_Visual(CCINIClass &ini);      // 0x00643E10 [AudioVisual]
     bool Crate_Rules(CCINIClass &ini);       // 0x006469B0 [CrateRules]
@@ -112,7 +115,10 @@ public:
     bool IQ(CCINIClass &ini);                // 0x0064D850 [IQ]
     bool Jumpjet_Controls(CCINIClass &ini);  // 0x0064D9E0 [JumpjetControls]
     bool Difficulty(CCINIClass &ini);        // 0x0064DB10 [Easy] [Normal] [Difficult]
+    bool Objects(CCINIClass &ini);           // 0x00652270 each type and mission reads its own section
     void Save(IStream *stream);              // 0x0064DE70 the object, then each list
+    void Load(IStream *stream);              // 0x0064E6B0
+    void Detach(AbstractClass *target, bool all);   // 0x00651290
     int                      DetailMinFrameRateNormal;   // +0x0 DetailMinFrameRateNormal; (radar: made current, 0x0053D820, after a restore)
     int                      DetailMinFrameRateMovie;   // +0x4 DetailMinFrameRateMovie; (radar mode-4 update)
     int                      DetailBufferZoneWidth;   // +0x8
@@ -437,8 +443,8 @@ public:
     TypeList<int>            AllyParaDropNum;   // +0xB18
     TypeList<InfantryTypeClass *> SovParaDropInf;   // +0xB34
     TypeList<int>            SovParaDropNum;   // +0xB50
-    ObjectTypeClass *        unknown_b6c;   // +0xB6C AlliedDisguise; (InfantryClass slot 256, house +0x130 clear)
-    ObjectTypeClass *        unknown_b70;   // +0xB70 SovietDisguise; (InfantryClass slot 256, house +0x130 set)
+    InfantryTypeClass *      unknown_b6c;   // +0xB6C AlliedDisguise; (InfantryClass slot 256, house +0x130 clear)
+    InfantryTypeClass *      unknown_b70;   // +0xB70 SovietDisguise; (InfantryClass slot 256, house +0x130 set)
     int                      SpyPowerBlackout;   // +0xB74
     float                    SpyMoneyStealPercent;   // +0xB78
     bool                     AttackCursorOnDisguise;   // +0xB7C

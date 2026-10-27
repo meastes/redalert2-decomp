@@ -243,7 +243,7 @@ TypeList<int> __fastcall Get_Voc_List(CCINIClass &ini, char const *section, char
 // The type named by an entry (a 128-byte buffer; T::Find_Or_Make makes unknown types), else
 // the default. WeaponType expands it inline for "AssaultAnim", "Warhead" and "Projectile".
 template <class T>
-inline T *Get_Type(CCINIClass &ini, char const *section, char const *entry, T *defvalue)
+inline T *__fastcall Get_Type(CCINIClass &ini, char const *section, char const *entry, T *defvalue)
 {
     char buffer[128];
     if (ini.Get_String(section, entry, "", buffer, sizeof(buffer))) {
