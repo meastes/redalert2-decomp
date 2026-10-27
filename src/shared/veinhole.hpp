@@ -35,11 +35,10 @@ int unknown_cells_428ac0();
 // The veinhole buffers: a shared per-cell table (0x00AD07A0).
 extern unsigned char *unknown_veinhole_buffer_ad07a0;
 
-// Shape file retrieval by name (0x005956C0; also declared by shared/aircraft_type.hpp).
-void *__fastcall Unknown_005956C0(char const *name);
+// Shape file retrieval by name: MixFileClass<CCFileClass>::Retrieve, shared/mix_file_class.hpp.
 
 // The veinhole shape file (0x00AD079C), loaded for the theater.
-extern void *unknown_veinhole_shape_ad079c;
+extern void const *unknown_veinhole_shape_ad079c;
 
 // The rules' vein node count per monster (RulesClass +0xD4).
 inline int Rules_Vein_Node_Count()

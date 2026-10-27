@@ -12,7 +12,7 @@
 //   +0xBA4..+0xBB3  flags (IsTilter true)
 //   +0xBB4..+0xBD4  frame counts (art INI)
 //   +0xBD8  int FiringSyncFrame[2], +0xBE0 int BurstDelay[4]  (-1)
-//   +0xBF0  void *AltImage (loaded from AltImageFile + ".SHP")
+//   +0xBF0  void const *AltImage (loaded from AltImageFile + ".SHP")
 //   +0xBF4  char WalkFrames (12), +0xBF5 char FiringFrames
 //   +0xBF6  FixedString<25> AltImageFile
 //   size 0xC10 (Size_Of, Find_Or_Make's allocation)
@@ -44,8 +44,7 @@ extern "C" GUID const unknown_clsid_unit_type_7a1b00;
 // The height factor slot 31 doubles (0x00AD0600).
 extern int unknown_ad0600;
 
-// Shape file retrieval by name (0x005956C0).
-void *__fastcall Unknown_005956C0(char const *name);
+// Shape file retrieval by name: MixFileClass<CCFileClass>::Retrieve, shared/mix_file_class.hpp.
 // The CRT's _makepath (0x007831F0).
 extern "C" void __cdecl _makepath(char *path, char const *drive, char const *dir, char const *fname, char const *ext);
 
@@ -105,7 +104,7 @@ public:
     int Facings;                            // +0xBD4
     int FiringSyncFrame[2];                 // +0xBD8
     int BurstDelay[4];                      // +0xBE0
-    void *AltImage;                         // +0xBF0
+    void const *AltImage;                   // +0xBF0
     char WalkFrames;                        // +0xBF4
     char FiringFrames;                      // +0xBF5
     FixedString<25> AltImageFile;           // +0xBF6

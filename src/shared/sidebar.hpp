@@ -17,8 +17,7 @@
 #include "shared/power.hpp"
 #include "shared/abstract.hpp"
 
-// Shape file retrieval by name (0x005956C0; MixFileClass<CCFileClass>::Retrieve).
-void const *__fastcall Unknown_005956C0(char const *name);
+// Shape file retrieval by name: MixFileClass<CCFileClass>::Retrieve, shared/mix_file_class.hpp.
 // Unidentified input flag (0x00A40D44; shared/keyboard.hpp, shared/scroll.hpp).
 extern bool unknown_flag_a40d44;
 
