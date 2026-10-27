@@ -37,6 +37,9 @@ public:
     virtual ~CampaignClass();                                   // 0x00465500
 
     static int __fastcall Find_Index(char const *name);         // 0x00465580
+    // Makes (or finds) the campaign of every [Battles] entry and reads its
+    // section (0x004656F0; name hypothesis).
+    static void __fastcall Read_Battles(CCINIClass &ini);
 
     virtual HRESULT __stdcall GetClassID(GUID *classid);        // 0x00465860
     virtual HRESULT __stdcall Load(IStream *stream);            // 0x004658E0
