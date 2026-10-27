@@ -13,7 +13,7 @@ bool TActionClass::unknown_give_technos_to_house(HouseClass *house, ObjectClass 
     for (int index = 0; index < Technos.Count(); index++) {
         TechnoClass *techno = Technos[index];
         if (techno->House == house) {
-            techno->unknown_slot222((int)new_house, 0);
+            techno->unknown_slot222(new_house, 0);
             handled = true;
         }
     }

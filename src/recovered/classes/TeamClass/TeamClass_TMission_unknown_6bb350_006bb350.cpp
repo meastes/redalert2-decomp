@@ -11,7 +11,7 @@ void TeamClass::TMission_unknown_6bb350(ScriptMissionClass const &mission, int u
     FootClass *member = Member;
     while (member != 0) {
         FootClass *next = (FootClass *)member->unknown_4c8;
-        member->unknown_slot222((int)HouseClass::As_Pointer(mission.Data), 1);
+        member->unknown_slot222(HouseClass::As_Pointer(mission.Data), 1);
         member = next;
     }
     StepCompleted = true;

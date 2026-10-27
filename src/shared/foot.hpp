@@ -174,7 +174,7 @@ public:
     virtual bool unknown_slot171(CoordStruct const &coord);  // slot 171 0x004C2EF0
     virtual int unknown_slot176();  // slot 176 0x004C9930
     virtual void unknown_slot194();  // slot 194 0x004CCDF0
-    virtual bool unknown_slot222(int arg1, int arg2);  // slot 222 0x004CA7D0
+    virtual bool unknown_slot222(HouseClass *house, int arg2);  // slot 222 0x004CA7D0
     virtual bool unknown_slot224(int arg1);  // slot 224 0x004CD4B0
     virtual CoordStruct unknown_slot241();  // slot 241 0x004C71B0
     virtual void unknown_slot243(bool arg1, int arg2);  // slot 243 0x004CA8B0
