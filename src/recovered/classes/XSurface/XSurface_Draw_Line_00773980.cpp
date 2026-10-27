@@ -3,10 +3,6 @@
 #include "shared/crt_memory.hpp"
 // @ref ?Clip_Line@@YI_NAAUPoint2D@@0ABVRect@@@Z=00775620
 // @ref ?Intersect@@YI?AVRect@@ABV1@0PAH1@Z=0041fdf0
-inline Point2D Offset_Point(Point2D const &point, Rect const &window)
-{
-    return Point2D(point.X + window.X, point.Y + window.Y);
-}
 bool XSurface::Draw_Line(Rect const &cliprect, Point2D const &startpoint, Point2D const &endpoint, int color)
 {
     Rect clip = cliprect.Intersect(Get_Rect());

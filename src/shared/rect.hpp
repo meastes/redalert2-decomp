@@ -58,6 +58,13 @@ public:
     int Height;     // +0x0C
 };
 
+// The point moved by the window's origin: window-relative to surface
+// coordinates (the clipped line drawers).
+inline Point2D Offset_Point(Point2D const &point, Rect const &window)
+{
+    return Point2D(point.X + window.X, point.Y + window.Y);
+}
+
 // Overlap of two rectangles; x/y (optional) receive the offset adjustments.
 // Hypothesis from the callers (0x0041FDF0): rect1 in EDX, rect2 and the two
 // optional pointers on the stack, the result through the hidden pointer.

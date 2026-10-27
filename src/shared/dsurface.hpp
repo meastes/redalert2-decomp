@@ -48,8 +48,10 @@ public:
     virtual bool Unknown_Slot14(int, int, int, int, int, int, int);        // slot 14, 0x004ABBA0
     virtual bool Unknown_Slot15(int, int, int, int, int, int, int, int, int, int, int);  // slot 15, 0x004AC650
     virtual bool Unknown_Slot16(int, int, int, int, int, int, int);        // slot 16, 0x004ADE00
-    virtual int Unknown_Slot19(int, int, int, int, int, int);              // slot 19, 0x004B0650
-    virtual bool Unknown_Slot20(int, int, int, int);                       // slot 20, 0x004B0D30
+    virtual int Draw_Dashed_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                              bool const *pattern, int phase, bool empty_only);  // slot 19, 0x004B0650
+    virtual bool Draw_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                        bool empty_only);                  // slot 20, 0x004B0D30
     virtual void *Lock(Point2D point = Point2D(0, 0));                              // slot 23, 0x004AAC80
     virtual bool Unlock();                                                 // slot 24, 0x004AAE40
     virtual bool Can_Lock(int x = 0, int y = 0);                           // slot 25, 0x004AADC0
