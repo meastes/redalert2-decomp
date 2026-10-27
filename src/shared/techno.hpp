@@ -464,7 +464,7 @@ public:
     virtual int unknown_slot187(int arg1);                          // slot 187 (+0x2EC) 0x006C9C00
     virtual int unknown_slot188(int arg1);                          // slot 188 (+0x2F0) 0x006D31E0
     virtual bool unknown_slot189();                                 // slot 189 (+0x2F4) 0x00453BA0 (kept copy elsewhere)
-    virtual int unknown_slot190(int arg1);                          // slot 190 (+0x2F8) 0x006D7A10
+    virtual bool unknown_slot190(int *out_kind);                          // slot 190 (+0x2F8) 0x006D7A10
     virtual bool unknown_slot191();                             // slot 191 (+0x2FC) 0x006D7C00
     virtual bool unknown_slot192(HouseClass *house);            // slot 192 (+0x300) 0x006D7C40
     virtual bool unknown_slot193();                                 // slot 193 (+0x304) 0x0041B380 (kept copy elsewhere)

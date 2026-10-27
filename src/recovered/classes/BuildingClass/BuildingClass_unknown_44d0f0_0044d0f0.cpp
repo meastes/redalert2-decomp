@@ -6,9 +6,9 @@
 void BuildingClass::unknown_44d0f0(int value, int frame)
 {
     for (int index = 0; index < 18; index++) {
-        UnknownBuildingAnim *anim = (UnknownBuildingAnim *)unknown_454[index];
+        AnimClass *anim = static_cast<AnimClass *>(unknown_454[index]);
         if (anim != 0) {
-            if (anim->Type != 0 && anim->Type->unknown_318) {
+            if (anim->Class != 0 && anim->Class->ShouldUseCellDrawer) {
                 anim->unknown_bc = value;
                 anim->unknown_e4 = frame;
             }

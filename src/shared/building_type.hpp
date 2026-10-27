@@ -173,6 +173,8 @@ public:
     int unknown_func_45ec90() const;                                    // 0x0045EC90
     Cell const *unknown_45e270() const;                           // 0x0045E270 (the outer-cell list of the foundation; foundation 9 uses 6)
 
+    int unknown_458b10(Cell const &origin,HouseClass *house) const; // complete00458B10
+
     int ArrayIndex;                                  // +0xB90 index in BuildingTypes (slot 16)
     Cell const *FoundationData;                // +0xB94 occupation list (slot 36; set from Foundation= on load)
     void *BuildupData;                               // +0xB98 Buildup= image
@@ -266,8 +268,8 @@ public:
     bool CanBeOccupied;                              // +0x121E
     int MaxNumberOccupants;                          // +0x1220
     bool ShowOccupantPips;                           // +0x1224
-    Point2D MuzzleFlash[10];                         // +0x1228 MuzzleFlash%d= (art; zero)
-    Point2D DamageFireOffset[8];                     // +0x1278 DamageFireOffset%d= (art; zero)
+    UnknownPoint2D MuzzleFlash[10];                         // +0x1228 MuzzleFlash%d= (art; zero)
+    UnknownPoint2D DamageFireOffset[8];                     // +0x1278 DamageFireOffset%d= (art; zero)
     Point2D QueueingCell;                            // +0x12B8 QueueingCell= (art)
     int NumberImpassableRows;                        // +0x12C0 -1
     Point2D AddOccupy[8];                            // +0x12C4 AddOccupy%d= (art; not constructed)
