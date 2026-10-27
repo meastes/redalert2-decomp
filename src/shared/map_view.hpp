@@ -140,6 +140,7 @@ public:
     void Unknown_00631570(Cell const &cell);                              // 0x00631570
     void Unknown_00631910(TechnoClass *techno, Point2D point);                  // 0x00631910
     void Unknown_00631AF0(TechnoClass *techno, Point2D point);                  // 0x00631AF0
+    Point2D Unknown_00631BA0(CoordStruct const &coord, bool clip);              // 0x00631BA0 (the radar point of a coordinate; RadarClass declares it with a Point2D; TechnoClass slot 53)
     void Unknown_00632620(Point2D const &point);                                // 0x00632620
     DynamicVectorClass<Point2D> *Unknown_006328D0(BuildingTypeClass *type);     // 0x006328D0
     bool Unknown_006331A0();                                                    // 0x006331A0
