@@ -69,6 +69,8 @@ double __cdecl unknown_sqrt_4ba410(double value);
 
 // The tactical area: X, Y, width, height (0x00839630; as shared/tool_tip.hpp).
 extern Rect unknown_rect_839630;
+// A copy of the view rectangle (0x0085291C; set by slot 42).
+extern Rect unknown_rect_85291c;
 
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell;
 // the same block as shared/infantry.hpp).

@@ -17,11 +17,13 @@
 // The notice interface TabClass implements at +0x4EE8 (vtable 0x0079AE44
 // for the interface itself).
 #include "shared/notice.hpp"
+#include "shared/mouse.hpp"
 
 // A 16-byte member at TabClass +0x4EEC (constructor 0x00494510 clears it).
 struct UnknownTab4EEC {
     UnknownTab4EEC();
     void Unknown_00494650(int arg);    // 0x00494650 (TabClass::AI, every frame)
+    void Unknown_00494530(bool arg);   // 0x00494530 (TabClass::Draw_It, after the background)
     UnknownTab4EEC(NoInitClass const &noinit) {}
     int unknown_00;
     int unknown_04;     // +0x04 (TabClass +0x4EF0, cleared by slot 53)
@@ -29,6 +31,15 @@ struct UnknownTab4EEC {
     bool unknown_09;
     bool unknown_0a;
     int unknown_0c;
+};
+
+// Draw_It's function-local static: where the mouse was last seen over the bar
+// (0x00ABE348, with an empty destructor registered at exit, 0x006A1700).
+struct UnknownTabSpot {
+    UnknownTabSpot() : X(0), Y(0) {}
+    ~UnknownTabSpot() {}
+    int X;
+    int Y;
 };
 
 class TabClass : public SidebarClass, public INoticeSink {
@@ -133,6 +144,12 @@ bool __fastcall Unknown_Get_Art_006f4590();
 // The bar's background shape (0x00AC10F8; a shell art buffer, as the
 // art loaders name it).
 extern void *unknown_buffer_ac10f8;
+// The bar's other shell art: the left cap (0x00AC1048), the tile of the open
+// bar (0x00AC10A4, repeated 0x00AC0FF4 times) and the right cap (0x00AC10B0).
+extern void *unknown_buffer_ac1048;
+extern void *unknown_buffer_ac10a4;
+extern void *unknown_buffer_ac10b0;
+extern int unknown_int_ac0ff4;
 // The button numbers of the bar's commands (0x00ABE464, 0x00ABE294,
 // 0x00ABD910, 0x00ABE278, 0x00ABE2B8, 0x00ABE36C, 0x00ABE2BC, 0x00ABE290;
 // TabClass::AI compares the pressed button with them).

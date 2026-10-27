@@ -42,6 +42,8 @@ public:
     void Unknown_006AAD40();                       // 0x006AAD40 (Planning.cpp; hypothesis: drops the pending command)
     // Redraws a screen rectangle (0x006A3020; hypothesis; BuildingClass slot 52).
     void Unknown_006A3020(Rect rect, int arg2);
+    // Sets the view rectangle (0x006A65A0; DisplayClass slot 42).
+    void Unknown_006A65A0(Rect const &rect);
 
     char unknown_00[0xB0];
     Point2D unknown_b0;             // +0xB0 the view position (BuildingClass slot 73 caches it)
