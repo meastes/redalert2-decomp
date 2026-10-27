@@ -65,6 +65,16 @@ public:
     short Y;
 };
 
+// The cell at X, Y (Westwood's XY_Cell; the original passes int
+// coordinates, narrowed only when stored).
+inline Cell XY_Cell(int x, int y)
+{
+    Cell cell;
+    cell.X = x;
+    cell.Y = y;
+    return cell;
+}
+
 // Member-wise cell equality (VectorClass<Cell> ID lookups; formerly
 // duplicated in shared/map.hpp and shared/house.hpp).
 #ifndef RA2_CELLSTRUCT_COMPARE
