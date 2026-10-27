@@ -31,9 +31,9 @@ void *BuildingTypeClass::unknown_slot48()
                 int frames=((ShapeFileStruct *)shape)->FrameCount/2;
                 if(Gate) frames=(int)((unsigned int)GateStages+1u);
                 if(frames>0) rate=(int)(Rules->unknown_1178*900.0/frames);
-                unknown_c8c[0].unknown_00=0;
-                unknown_c8c[0].unknown_04=frames;
-                unknown_c8c[0].unknown_08=rate;
+                AnimFrames[0].unknown_00=0;
+                AnimFrames[0].unknown_04=frames;
+                AnimFrames[0].unknown_08=rate;
             }
         }
         return BuildupData;

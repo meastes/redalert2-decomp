@@ -11,26 +11,26 @@
 void BuildingTypeClass::Compute_CRC(WWCRCEngine &crc) const
 {
     TechnoTypeClass::Compute_CRC(crc);
-    crc(unknown_bc0);
+    crc(GateCloseDelay);
     crc((long)LightVisibility);
     crc((long)LightIntensity);
     crc((long)LightRedTint);
     crc((long)LightGreenTint);
     crc((long)LightBlueTint);
     crc(BuildupFile);
-    crc(unknown_c20);
+    crc(PowersUpBuilding);
     crc((long)Adjacent);
     crc((long)Factory);
     crc((long)Power);
-    crc((long)unknown_c6c);
+    crc((long)PowerDrain_c6c);
     crc((long)ExtraPower);
-    crc((long)unknown_c74);
+    crc((long)ExtraPowerDrain_c74);
     crc((long)Foundation);
     crc((long)Height);
     crc((long)OccupyHeight);
     crc((long)MidPoint);
     crc((long)DoorStages);
-    crc(unknown_c8c, sizeof(unknown_c8c));
+    crc(AnimFrames, sizeof(AnimFrames));
     crc(Anims, sizeof(Anims));
     crc((long)Upgrades);
     crc((long)SpecialZOverlayZAdjust);

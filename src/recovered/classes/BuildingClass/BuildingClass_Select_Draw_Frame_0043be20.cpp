@@ -11,9 +11,9 @@ int BuildingClass::unknown_43be20()
     if(type->LaserFence) return unknown_4ec;
     if(type->FirestormWall) return unknown_4f0;
     if(unknown_42c==0) {
-        if(type->Gate) frame=(unsigned int)type->unknown_c8c[0].unknown_04+(unsigned int)type->unknown_c8c[0].unknown_00-frame-1;
+        if(type->Gate) frame=(unsigned int)type->AnimFrames[0].unknown_04+(unsigned int)type->AnimFrames[0].unknown_00-frame-1;
         if(unknown_slot91()==19) {
-            frame=(unsigned int)Type->unknown_c8c[unknown_42c].unknown_04+(unsigned int)Type->unknown_c8c[unknown_42c].unknown_00-frame-1;
+            frame=(unsigned int)Type->AnimFrames[unknown_42c].unknown_04+(unsigned int)Type->AnimFrames[unknown_42c].unknown_00-frame-1;
         }
     } else {
         if(type->CanBeOccupied) {
@@ -28,12 +28,12 @@ int BuildingClass::unknown_43be20()
             if(unknown_42c==1) ++frame;
             else {
             type=Type;
-            int end=(int)((unsigned int)type->unknown_c8c[1].unknown_04+(unsigned int)type->unknown_c8c[1].unknown_00);
-            int other=(int)((unsigned int)type->unknown_c8c[2].unknown_04+(unsigned int)type->unknown_c8c[2].unknown_00);
+            int end=(int)((unsigned int)type->AnimFrames[1].unknown_04+(unsigned int)type->AnimFrames[1].unknown_00);
+            int other=(int)((unsigned int)type->AnimFrames[2].unknown_04+(unsigned int)type->AnimFrames[2].unknown_00);
             if(end<=other) end=other;
-            other=(int)((unsigned int)type->unknown_c8c[4].unknown_04+(unsigned int)type->unknown_c8c[4].unknown_00);
+            other=(int)((unsigned int)type->AnimFrames[4].unknown_04+(unsigned int)type->AnimFrames[4].unknown_00);
             if(end<=other) end=other;
-            other=(int)((unsigned int)type->unknown_c8c[5].unknown_04+(unsigned int)type->unknown_c8c[5].unknown_00);
+            other=(int)((unsigned int)type->AnimFrames[5].unknown_04+(unsigned int)type->AnimFrames[5].unknown_00);
             if(end<=other) end=other;
             frame+=(unsigned int)end;
             }

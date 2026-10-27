@@ -9,7 +9,7 @@
 
 bool BuildingClass::unknown_44d900(BuildingTypeClass *upgrade, HouseClass *house)
 {
-    if (house == House && _stricmp(upgrade->unknown_c20, Type->ID) == 0) {
+    if (house == House && _stricmp(upgrade->PowersUpBuilding, Type->ID) == 0) {
         int level = upgrade->PowersUpToLevel;
         if (level != -1) {
             if (level <= 0 || level > 3) {

@@ -71,9 +71,9 @@ void __fastcall BuildingTypeClass::Init(int theater)
                 if (frames != 0) {
                     rate = 75 / frames;
                 }
-                type->unknown_c8c[0].unknown_00 = 0;
-                type->unknown_c8c[0].unknown_04 = frames;
-                type->unknown_c8c[0].unknown_08 = rate;
+                type->AnimFrames[0].unknown_00 = 0;
+                type->AnimFrames[0].unknown_04 = frames;
+                type->AnimFrames[0].unknown_08 = rate;
             }
         } else if (type->unknown_207) {
             if (type->DemandLoad && type->unknown_a4 != 0) {

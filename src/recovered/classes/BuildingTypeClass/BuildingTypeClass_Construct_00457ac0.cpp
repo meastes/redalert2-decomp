@@ -10,7 +10,7 @@ BuildingTypeClass::BuildingTypeClass(char const *ini_name) :
     BuildCat(0),
     HalfDamageSmokeLocation1(unknown_geometry_l),
     HalfDamageSmokeLocation2(unknown_geometry_l),
-    unknown_bc0(0.0),
+    GateCloseDelay(0.0),
     LightVisibility(5000),
     LightIntensity(0),
     LightRedTint(1000000),
@@ -18,27 +18,27 @@ BuildingTypeClass::BuildingTypeClass(char const *ini_name) :
     LightBlueTint(1000000),
     PrimaryFirePixelOffset(Point2D(65535,65535)),
     SecondaryFirePixelOffset(Point2D(65535,65535)),
-    unknown_bec(0),
+    ToOverlay(0),
     unknown_bf0(0),
-    unknown_c04(-1),
-    unknown_c08(-1),
-    unknown_c0c(-1),
-    unknown_c10(-1),
-    unknown_c14(-1),
-    unknown_c18(-1),
-    unknown_c1c(-1),
+    BuildupSound(-1),
+    PackupSound(-1),
+    CreateUnitSound(-1),
+    UnitEnterSound(-1),
+    UnitExitSound(-1),
+    WorkingSound(-1),
+    NotWorkingSound(-1),
     FreeUnit(0),
     unknown_c3c(-1),
     Adjacent(3),
     Factory(0),
-    unknown_c48(0,0,0),
-    unknown_c54(0,0,0),
+    TargetCoordOffset(0,0,0),
+    ExitCoord(0,0,0),
     FoundationOutside(0),
     unknown_c64(0),
     Power(0),
-    unknown_c6c(0),
+    PowerDrain_c6c(0),
     ExtraPower(0),
-    unknown_c74(0),
+    ExtraPowerDrain_c74(0),
     Foundation(0),
     Height(2),
     OccupyHeight(2),
@@ -175,7 +175,7 @@ BuildingTypeClass::BuildingTypeClass(char const *ini_name) :
         Anims[index].PoweredLight=false;
     }
     BuildupFile[0]=0;
-    unknown_c20[0]=0;
+    PowersUpBuilding[0]=0;
     unknown_13eb[0]=0;
     VoxelBarrelFile[0]=0;
     Trainable=false;
@@ -183,8 +183,8 @@ BuildingTypeClass::BuildingTypeClass(char const *ini_name) :
     unknown_11ac=false;
     unknown_11b4=false;
     unknown_11bc=false;
-    for(int first=0;first<10;++first) unknown_1228[first]=Point2D(unknown_geometry_l.X,unknown_geometry_l.Y);
-    for(int second=0;second<8;++second) unknown_1278[second]=Point2D(unknown_geometry_l.X,unknown_geometry_l.Y);
+    for(int first=0;first<10;++first) MuzzleFlash[first]=Point2D(unknown_geometry_l.X,unknown_geometry_l.Y);
+    for(int second=0;second<8;++second) DamageFireOffset[second]=Point2D(unknown_geometry_l.X,unknown_geometry_l.Y);
     DockingOffsets[0]=TPoint3D<int>(0,0,0);
     ImmuneToPsionics=true;
     Parasiteable=false;

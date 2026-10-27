@@ -18,7 +18,7 @@ bool BuildingClass::unknown_slot195()
     if (!Strength) {
         return false;
     }
-    if (Type->Powered && Type->unknown_c6c > 0 && Type->TogglePower) {
+    if (Type->Powered && Type->PowerDrain_c6c > 0 && Type->TogglePower) {
         if (House->Power_Fraction() < 1.0 && unknown_53c.Count() < 2) {
             return false;
         }

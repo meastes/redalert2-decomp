@@ -6,5 +6,5 @@
 CoordStruct BuildingClass::unknown_slot40()
 {
     CoordStruct center = Center_Coord();
-    return Type->unknown_c48 + center;
+    return Type->TargetCoordOffset + center;
 }

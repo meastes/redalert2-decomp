@@ -19,7 +19,7 @@
 
 void BuildingClass::unknown_44d530()
 {
-    if (unknown_530 && (Type->unknown_c6c > 0 || Type->Powered)) {
+    if (unknown_530 && (Type->PowerDrain_c6c > 0 || Type->Powered)) {
         unknown_530 = false;
         unknown_75 = true;
         House->unknown_5668 = true;

@@ -23,7 +23,7 @@ void const *__fastcall Unknown_Load_Shape_00495270(char const *filename, bool &a
 struct UnknownBuildingType {
     char unknown_00[0xC68];
     int unknown_c68;                // +0xC68 power the building adds
-    int unknown_c6c;                // +0xC6C power the building takes
+    int PowerDrain_c6c;                // +0xC6C power the building takes
 };
 struct UnknownBuilding {
     char unknown_00[0x418];
