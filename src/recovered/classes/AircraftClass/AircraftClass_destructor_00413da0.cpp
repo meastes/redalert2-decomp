@@ -10,7 +10,7 @@
 // @ref ?Unknown_006B8FB0@TeamClass@@QAE_NPAVFootClass@@HH@Z=006b8fb0
 // @ref ?unknown_4ea800@HouseClass@@QAEXPAVTechnoClass@@@Z=004ea800
 // @ref ?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z=006ecb90
-// @ref ?unknown_AircraftClass_list_a40398@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A=00a40398
+// @ref ?Aircraft@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A=00a40398
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref _qsort=00781d46
 // @ref ??1FootClass@@UAE@XZ=004c2cb0
@@ -31,7 +31,7 @@ AircraftClass::~AircraftClass()
         Type = 0;
     }
     Unknown_006ECB90(this, true);
-    unknown_AircraftClass_list_a40398.Delete(this);
+    Aircraft.Delete(this);
     unknown_techno_index_abff58.Remove_Index(Fetch_ID());
     unknown_7d = false;
 }

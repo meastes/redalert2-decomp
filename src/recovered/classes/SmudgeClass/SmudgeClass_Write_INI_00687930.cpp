@@ -15,7 +15,7 @@ void __fastcall SmudgeClass::Write_INI(CCINIClass &ini)
         for (int x = 0; x < 512; x++) {
             CellClass &cell = Map_Cell(Cell((short)x, (short)y));
             if (cell.SmudgeIndex != -1 && cell.SmudgeData == 0) {
-                SmudgeTypeClass *type = unknown_SmudgeTypeClass_list_00a40bc8[cell.SmudgeIndex];
+                SmudgeTypeClass *type = SmudgeTypes[cell.SmudgeIndex];
                 char entry[12];
                 char value[128];
                 sprintf(entry, "%d", index);

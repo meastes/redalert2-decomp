@@ -38,7 +38,7 @@ void __fastcall TriggerTypeClass::Write_Scenario_INI(CCINIClass &ini)
     }
     ini.Clear(unknown_actions_section_7ada54, 0);
 
-    for (index = 0; index < unknown_TriggerTypeClass_list_00866208.Count(); index++) {
-        unknown_TriggerTypeClass_list_00866208[index]->Write_INI(ini);
+    for (index = 0; index < TriggerTypes.Count(); index++) {
+        TriggerTypes[index]->Write_INI(ini);
     }
 }

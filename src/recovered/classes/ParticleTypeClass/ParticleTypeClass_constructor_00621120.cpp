@@ -15,7 +15,7 @@ ParticleTypeClass::ParticleTypeClass(char const *ini_name) :
     StartStateAI(0), StateAIAdvance(4), FinalDamageState(0), Translucent25State(255),
     Translucent50State(255), Normalized(false), NextParticle(-1), BehavesLike(-1)
 {
-    unknown_ParticleTypeClass_list_00a35e00.Add(this);
+    ParticleTypes.Add(this);
     unknown_objects_ac0cb0.Add(this);
     unknown_204 = false;
 }

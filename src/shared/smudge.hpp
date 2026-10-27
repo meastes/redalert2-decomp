@@ -59,6 +59,6 @@ public:
 };
 
 // The list of smudges (0x00A3D240; defined by the unit at 0x004D2BA0).
-extern DynamicVectorClass<SmudgeClass *> unknown_SmudgeClass_list_00a3d240;
+extern DynamicVectorClass<SmudgeClass *> Smudges;
 
 #endif

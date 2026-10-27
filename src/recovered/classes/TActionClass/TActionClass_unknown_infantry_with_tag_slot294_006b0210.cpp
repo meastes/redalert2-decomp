@@ -3,15 +3,15 @@
 #include "shared/taction.hpp"
 #include "shared/infantry.hpp"
 #include "shared/tag.hpp"
-// @ref ?unknown_InfantryClass_list_00a35e48@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
+// @ref ?Infantry@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
 // @ref ?Is_Trigger_Attached@TagClass@@QBE_NPAVTriggerClass@@@Z=006b3dd0
-extern DynamicVectorClass<InfantryClass *> unknown_InfantryClass_list_00a35e48;
+extern DynamicVectorClass<InfantryClass *> Infantry;
 
 bool TActionClass::unknown_infantry_with_tag_slot294(HouseClass *house, ObjectClass *object, TriggerClass *trigger, Cell *cell)
 {
     bool handled = false;
-    for (int index = 0; index < unknown_InfantryClass_list_00a35e48.Count(); index++) {
-        InfantryClass *infantry = unknown_InfantryClass_list_00a35e48[index];
+    for (int index = 0; index < Infantry.Count(); index++) {
+        InfantryClass *infantry = Infantry[index];
         if (infantry->unknown_7d && infantry->unknown_74 && !infantry->unknown_76 && infantry->unknown_34 != 0
             && infantry->unknown_34->Is_Trigger_Attached(trigger)) {
             infantry->unknown_slot294();

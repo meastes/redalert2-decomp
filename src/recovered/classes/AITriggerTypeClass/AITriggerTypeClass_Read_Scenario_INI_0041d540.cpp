@@ -7,7 +7,7 @@
 #include "shared/object.hpp"
 // @ref ?unknown_section_79b748@@3PBDB=0079b748
 // @ref ?unknown_section_79b74c@@3PBDB=0079b74c
-// @ref ?unknown_AITriggerTypeClass_list_00a3d260@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
+// @ref ?AITriggerTypes@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
 // @ref ?Entry_Count@INIClass@@QBEHPBD@Z=0050cb00
 // @ref ?Get_Entry@INIClass@@QBEPBDPBDH@Z=0050ce00
 // @ref ?Get_Bool@INIClass@@QBE_NPBD0_N@Z=0050f410
@@ -19,9 +19,9 @@
 // The named AI trigger type, or 0 (no type is made).
 static inline AITriggerTypeClass *Find_AI_Trigger(char const *name)
 {
-    for (int index = 0; index < unknown_AITriggerTypeClass_list_00a3d260.Count(); index++) {
-        if (!_stricmp(unknown_AITriggerTypeClass_list_00a3d260[index]->ID, name)) {
-            return unknown_AITriggerTypeClass_list_00a3d260[index];
+    for (int index = 0; index < AITriggerTypes.Count(); index++) {
+        if (!_stricmp(AITriggerTypes[index]->ID, name)) {
+            return AITriggerTypes[index];
         }
     }
     return 0;

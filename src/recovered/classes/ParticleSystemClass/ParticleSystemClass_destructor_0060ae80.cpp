@@ -20,7 +20,7 @@ ParticleSystemClass::~ParticleSystemClass()
         Particles.Delete(Particles[0]);
     }
     Class = 0;
-    unknown_ParticleSystemClass_list_00a32280.Delete(this);
+    ParticleSystems.Delete(this);
     unknown_objects_ac0cb0.Delete(this);
     unknown_objects_ac0d60.Delete(this);
 }

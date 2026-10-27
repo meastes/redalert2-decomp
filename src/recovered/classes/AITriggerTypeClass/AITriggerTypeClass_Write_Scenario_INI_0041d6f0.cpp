@@ -5,7 +5,7 @@
 #include "shared/ai_trigger_type.hpp"
 // @ref ?unknown_section_79b748@@3PBDB=0079b748
 // @ref ?unknown_section_79b74c@@3PBDB=0079b74c
-// @ref ?unknown_AITriggerTypeClass_list_00a3d260@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
+// @ref ?AITriggerTypes@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
 // @ref ?Entry_Count@INIClass@@QBEHPBD@Z=0050cb00
 // @ref ?Get_Entry@INIClass@@QBEPBDPBDH@Z=0050ce00
 // @ref ?Clear@INIClass@@QAE_NPBD0@Z=0050b9a0
@@ -23,8 +23,8 @@ void __fastcall AITriggerTypeClass::Write_Scenario_INI(CCINIClass &ini, int is_g
     }
     ini.Clear(unknown_section_79b748, 0);
 
-    for (index = 0; index < unknown_AITriggerTypeClass_list_00a3d260.Count(); index++) {
-        AITriggerTypeClass *type = unknown_AITriggerTypeClass_list_00a3d260[index];
+    for (index = 0; index < AITriggerTypes.Count(); index++) {
+        AITriggerTypeClass *type = AITriggerTypes[index];
         if (type->unknown_9c == is_global) {
             type->Write_INI(ini);
         }
@@ -32,8 +32,8 @@ void __fastcall AITriggerTypeClass::Write_Scenario_INI(CCINIClass &ini, int is_g
 
     if (!is_global) {
         ini.Clear(unknown_section_79b74c, 0);
-        for (index = 0; index < unknown_AITriggerTypeClass_list_00a3d260.Count(); index++) {
-            AITriggerTypeClass *type = unknown_AITriggerTypeClass_list_00a3d260[index];
+        for (index = 0; index < AITriggerTypes.Count(); index++) {
+            AITriggerTypeClass *type = AITriggerTypes[index];
             ini.Put_Bool(unknown_section_79b74c, type->ID, type->unknown_a4);
         }
     }

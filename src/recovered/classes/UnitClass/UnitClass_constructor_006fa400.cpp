@@ -12,7 +12,7 @@
 // @ref ??_7UnitClass@@6BINoticeSource@@@=007addcc
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
-// @ref ?unknown_UnitClass_list_00866198@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
+// @ref ?Units@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
 // @ref ?Current@FacingClass@@QBE?AUUnknownFacingDir@@XZ=004b8be0
 // @ref ?Set_Current@FacingClass@@QAEXABUUnknownFacingDir@@@Z=004b8b10
 // @ref ?Set_ROT@FacingClass@@QAEXH@Z=004b8e90
@@ -42,7 +42,7 @@ UnitClass::UnitClass(UnitTypeClass *type, HouseClass *house) :
     unknown_5cc(0)
 {
     Create_ID();
-    unknown_UnitClass_list_00866198.Add(this);
+    Units.Add(this);
     unknown_2f8.Set_Current(unknown_2e0.Current());
     if (Type) {
         Locomotor = UnknownComPtr<ILocomotion, &unknown_uuid_ILocomotion_7ce600>(Type->Locomotor);

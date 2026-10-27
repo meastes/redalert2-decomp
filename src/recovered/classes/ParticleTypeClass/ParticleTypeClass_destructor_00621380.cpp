@@ -7,5 +7,5 @@ ParticleTypeClass::~ParticleTypeClass()
 {
     Unknown_006ECB90(this, true);
     unknown_objects_ac0cb0.Delete(this);
-    unknown_ParticleTypeClass_list_00a35e00.Delete(this);
+    ParticleTypes.Delete(this);
 }

@@ -21,7 +21,7 @@ public:
     char unknown_000[0x2B0];
     bool unknown_2b0;                       // +0x2B0 (smudges allowed; hypothesis)
 };
-extern DynamicVectorClass<IsometricTileTypeClass *> unknown_IsometricTileTypeClass_list_00a40cd0;
+extern DynamicVectorClass<IsometricTileTypeClass *> IsoTileTypes;
 
 // A game flag the destructors test before ObjectClass slot 52 (0x00A40958;
 // also declared by shared/bullet.hpp and shared/ms_message_box.hpp).

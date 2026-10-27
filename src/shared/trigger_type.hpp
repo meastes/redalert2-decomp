@@ -80,7 +80,7 @@ extern char const *unknown_actions_section_7ada54;
 extern char const *unknown_events_section_7ada58;
 
 // Every trigger type (0x00866208; defined in the globals unit).
-extern DynamicVectorClass<TriggerTypeClass *> unknown_TriggerTypeClass_list_00866208;
+extern DynamicVectorClass<TriggerTypeClass *> TriggerTypes;
 extern "C" GUID const CLSID_TriggerTypeClass;   // 0x007A1D60
 
 #endif

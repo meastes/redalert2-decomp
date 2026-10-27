@@ -83,7 +83,7 @@ public:
 };
 
 // The list of voxel animation types (0x00A40AE0; defined by the unit at 0x004D2BA0).
-extern DynamicVectorClass<VoxelAnimTypeClass *> unknown_VoxelAnimTypeClass_list_00a40ae0;
+extern DynamicVectorClass<VoxelAnimTypeClass *> VoxelAnimTypes;
 
 // The type with this ID in a list, else a new one; null for "<none>" and
 // "none" (0x0070EF40, __fastcall with the list in EDX; the same lookup as

@@ -6,7 +6,7 @@
 
 Point2D __fastcall OverlayClass::Draw_Offset(int overlay)
 {
-    OverlayTypeClass *type = unknown_OverlayTypeClass_list_00a35de8[overlay];
+    OverlayTypeClass *type = OverlayTypes[overlay];
     Point2D offset(0, 0);
     if (type->Tiberium || type->Wall || type->ArrayIndex == 0x7E || type->Crate) {
         offset.Y = -12;

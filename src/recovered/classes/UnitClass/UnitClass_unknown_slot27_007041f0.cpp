@@ -17,13 +17,13 @@
 // @ref ?unknown_slot27@FootClass@@UAEHPBVCell@@_NH@Z=004cc650
 // @ref ?unknown_6c16f0@TechnoClass@@QAEHH@Z=006c16f0
 // @ref ?unknown_id_source_a3d290@@3PAVUnknownIDSource@@A=00a3d290
-// @ref ?unknown_OverlayTypeClass_list_00a35de8@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
+// @ref ?OverlayTypes@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
 // @ref ?unknown_bridge_height_ad057c@@3HA=00ad057c
 // @ref ?unknown_479cc0@CellClass@@QBE_NXZ=00479cc0
 // @ref ?unknown_47a120@CellClass@@QBE_NPAVTechnoClass@@@Z=0047a120
 
 class OverlayTypeClass;
-extern DynamicVectorClass<OverlayTypeClass *> unknown_OverlayTypeClass_list_00a35de8;
+extern DynamicVectorClass<OverlayTypeClass *> OverlayTypes;
 // An overlay type's tiberium flag (a view until shared/overlay_type.hpp is
 // installed).
 struct UnknownUnitOverlayTypeView {
@@ -60,7 +60,7 @@ int UnitClass::unknown_slot27(Cell const *where, bool arg2, int arg3)
     if (!Map.Unknown_00568140(coord)) {
         if (action == 1) {
             if ((cell->unknown_ec == 5 || overlay != -1
-                    && ((UnknownUnitOverlayTypeView *)unknown_OverlayTypeClass_list_00a35de8[overlay])->Tiberium && arg2)
+                    && ((UnknownUnitOverlayTypeView *)OverlayTypes[overlay])->Tiberium && arg2)
                 && Type->Harvester) {
                 return 6;
             }

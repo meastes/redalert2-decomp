@@ -7,11 +7,11 @@
 // @ref ?unknown_ini_8396d0@@3PAVCCINIClass@@A=008396d0
 // @ref ??_C@_06POHH@ToTile?$AA@=007d119c
 // @ref ?Unknown_00529400@@YIHPBD@Z=00529400
-// @ref ?unknown_IsometricTileTypeClass_list_00a40cd0@@3V?$DynamicVectorClass@PAVIsometricTileTypeClass@@@@A=00a40cd0
+// @ref ?IsoTileTypes@@3V?$DynamicVectorClass@PAVIsometricTileTypeClass@@@@A=00a40cd0
 
 class IsometricTileTypeClass;
 extern CCINIClass *unknown_ini_8396d0;                       // 0x008396D0
-extern DynamicVectorClass<IsometricTileTypeClass *> unknown_IsometricTileTypeClass_list_00a40cd0;
+extern DynamicVectorClass<IsometricTileTypeClass *> IsoTileTypes;
 int __fastcall Unknown_00529400(char const *name);           // 0x00529400 (IsometricTileTypeClass: the index by ID)
 
 void BuildingTypeClass::unknown_func_45ebd0()
@@ -22,8 +22,8 @@ void BuildingTypeClass::unknown_func_45ebd0()
         name[0] = 0;
         unknown_ini_8396d0->Get_String(type->ID, "ToTile", 0, name, 60);
         int tile = Unknown_00529400(name);
-        if (tile >= 0 && tile < unknown_IsometricTileTypeClass_list_00a40cd0.Count()) {
-            type->unknown_bf0 = unknown_IsometricTileTypeClass_list_00a40cd0[tile];
+        if (tile >= 0 && tile < IsoTileTypes.Count()) {
+            type->unknown_bf0 = IsoTileTypes[tile];
         }
     }
 }

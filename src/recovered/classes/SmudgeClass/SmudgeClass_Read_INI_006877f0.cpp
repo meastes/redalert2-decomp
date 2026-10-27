@@ -28,7 +28,7 @@ void __fastcall SmudgeClass::Read_INI(CCINIClass &ini)
                 cell.X = x;
                 token = strtok(0, ",");
                 if (token == 0 || atoi(token) == 0) {
-                    new SmudgeClass(unknown_SmudgeTypeClass_list_00a40bc8[type], CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0), -1);
+                    new SmudgeClass(SmudgeTypes[type], CoordStruct(cell.X * 256 + 128, cell.Y * 256 + 128, 0), -1);
                 }
             }
         }

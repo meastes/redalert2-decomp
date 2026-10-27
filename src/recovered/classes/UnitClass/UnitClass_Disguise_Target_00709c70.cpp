@@ -4,7 +4,7 @@
 #include "shared/unit.hpp"
 #include "shared/cell.hpp"
 #include "shared/overlay_type.hpp"
-// @ref ?unknown_OverlayTypeClass_list_00a35de8@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
+// @ref ?OverlayTypes@@3V?$DynamicVectorClass@PAVOverlayTypeClass@@@@A=00a35de8
 // @ref ?unknown_slot255@TechnoClass@@UAEXPAV1@@Z=006d8680
 void UnitClass::unknown_slot255(TechnoClass *target)
 {
@@ -17,7 +17,7 @@ void UnitClass::unknown_slot255(TechnoClass *target)
         break;
     case 11:
         if (!unknown_slot208(target)) return;
-        unknown_40c = unknown_OverlayTypeClass_list_00a35de8[((CellClass *)target)->OverlayIndex];
+        unknown_40c = OverlayTypes[((CellClass *)target)->OverlayIndex];
         unknown_410 = 0;
         break;
     case 36:

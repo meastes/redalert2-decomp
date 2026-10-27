@@ -211,7 +211,7 @@ public:
 };
 
 // Every infantry (0x00A35E48; the global-list unit's name).
-extern DynamicVectorClass<InfantryClass *> unknown_InfantryClass_list_00a35e48;
+extern DynamicVectorClass<InfantryClass *> Infantry;
 
 // The spot (sub-cell) index of a coordinate (0x004763D0; ECX = &coord, so
 // declared fastcall; owner hypothesis CellClass static).

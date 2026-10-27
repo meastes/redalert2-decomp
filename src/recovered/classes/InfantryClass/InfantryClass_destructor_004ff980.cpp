@@ -11,7 +11,7 @@
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
 // @ref ?unknown_slot52@FootClass@@UAE_NXZ=004c9bd0
 // @ref ?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z=006ecb90
-// @ref ?unknown_InfantryClass_list_00a35e48@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
+// @ref ?Infantry@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref _qsort=00781d46
 // @ref ?search_compfunc@?$UnknownIndexClass@JPAVTechnoClass@@@@SAHPBX0@Z=0041ba10
@@ -31,7 +31,7 @@ InfantryClass::~InfantryClass()
         InfantryClass::unknown_slot52();
     }
     Unknown_006ECB90(this, true);
-    unknown_InfantryClass_list_00a35e48.Delete(this);
+    Infantry.Delete(this);
     unknown_techno_index_abff58.Remove_Index(Fetch_ID());
     unknown_7d = false;
 }

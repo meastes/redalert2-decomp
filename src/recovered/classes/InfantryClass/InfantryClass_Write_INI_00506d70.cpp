@@ -3,7 +3,7 @@
 #include "shared/ccini_class.hpp"
 #include "shared/tag.hpp"
 // @ref ?unknown_infantry_section_7a33f0@@3PBDB=007a33f0
-// @ref ?unknown_InfantryClass_list_00a35e48@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
+// @ref ?Infantry@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
 // @ref ??_C@_02MECO@?$CFd?$AA@=007ce9bc
 // @ref ??_C@_04COF@None?$AA@=007ce9b4
 // @ref ??_C@_0CK@MMDL@?$CFs?0?$CFs?0?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFs?0?$CFd?0?$CFs?0?$CFd?0?$CFd@=007daf34
@@ -15,8 +15,8 @@ extern char const *unknown_infantry_section_7a33f0;
 void __fastcall InfantryClass::Write_INI(CCINIClass &ini)
 {
     ini.Clear(unknown_infantry_section_7a33f0, 0);
-    for (int index = 0; index < unknown_InfantryClass_list_00a35e48.Count(); index++) {
-        InfantryClass *infantry = unknown_InfantryClass_list_00a35e48[index];
+    for (int index = 0; index < Infantry.Count(); index++) {
+        InfantryClass *infantry = Infantry[index];
         if (!infantry->unknown_76) {
             char id[12];
             sprintf(id, "%d", index);

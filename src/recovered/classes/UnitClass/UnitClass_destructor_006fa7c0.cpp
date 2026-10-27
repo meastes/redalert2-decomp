@@ -15,7 +15,7 @@
 // @ref ?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A=00a32298
 // @ref ?unknown_4e76a0@HouseClass@@QAEXABVCell@@H@Z=004e76a0
 // @ref ?Unknown_006ECB90@@YIXPAVAbstractClass@@_N@Z=006ecb90
-// @ref ?unknown_UnitClass_list_00866198@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
+// @ref ?Units@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref ?unknown_a40774@@3HA=00a40774
 // @ref ?unknown_4b25c0@UnknownUnit5C4@@QAEXXZ=004b25c0
@@ -51,7 +51,7 @@ UnitClass::~UnitClass()
         }
     }
     Unknown_006ECB90(this, true);
-    unknown_UnitClass_list_00866198.Delete(this);
+    Units.Delete(this);
     unknown_techno_index_abff58.Remove_Index(Fetch_ID());
     unknown_7d = false;
 }

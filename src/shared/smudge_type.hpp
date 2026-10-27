@@ -25,7 +25,7 @@ class SmudgeTypeClass;
 extern "C" GUID const CLSID_SmudgeTypeClass;    // 0x007A1B80
 
 // The type list (0x00A40BC8; the name is the global-list unit's).
-extern DynamicVectorClass<SmudgeTypeClass *> unknown_SmudgeTypeClass_list_00a40bc8;
+extern DynamicVectorClass<SmudgeTypeClass *> SmudgeTypes;
 
 class SmudgeTypeClass : public ObjectTypeClass {
 public:

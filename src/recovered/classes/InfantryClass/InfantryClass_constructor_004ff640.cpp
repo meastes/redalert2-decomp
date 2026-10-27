@@ -7,7 +7,7 @@
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref ?Frame@@3HA=00a40d2c
-// @ref ?unknown_InfantryClass_list_00a35e48@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
+// @ref ?Infantry@@3V?$DynamicVectorClass@PAVInfantryClass@@@@A=00a35e48
 // @ref ?unknown_techno_index_abff58@@3V?$UnknownIndexClass@JPAVTechnoClass@@@@A=00abff58
 // @ref _unknown_uuid_IUnknown_7ce610=007ce610
 // @ref _unknown_uuid_ILocomotion_7ce600=007ce600
@@ -39,7 +39,7 @@ InfantryClass::InfantryClass(InfantryTypeClass *type, HouseClass *house) :
     unknown_5d0(2)
 {
     Create_ID();
-    unknown_InfantryClass_list_00a35e48.Add(this);
+    Infantry.Add(this);
     Init();
     if (Type != 0) {
         Locomotor.CreateInstance(Type->Locomotor, 0, CLSCTX_ALL);
