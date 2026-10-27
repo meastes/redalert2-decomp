@@ -33,7 +33,11 @@ public:
     class TagClass *unknown_3c;     // +0x3C
     char unknown_40[0x44 - 0x40];
     int OverlayIndex;               // +0x44
-    char unknown_48[0x119 - 0x48];
+    char unknown_48[0x4C - 0x48];
+    int unknown_4c;                 // +0x4C (MapClass 0x00565E20 accepts 3 and 4; as shared/cell.hpp)
+    char unknown_50[0xE4 - 0x50];
+    class ObjectClass *OccupierPtr; // +0xE4 (as shared/cell.hpp)
+    char unknown_e8[0x119 - 0xE8];
     char unknown_119;               // +0x119
     char unknown_11a;               // +0x11A
     char unknown_11b;               // +0x11B signed; the bridge height in levels (view of cell.hpp's unknown_11b)

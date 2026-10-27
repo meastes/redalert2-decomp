@@ -117,6 +117,12 @@ struct UnknownMapElem4 {
     unsigned short unknown_02;      // +0x02 (read by 0x0054FA60)
 };
 
+// The 12 x 8 table at 0x007E00C4 and the row of it that best matches two
+// rows: no 2 of either row where it has a 1, the most shared 1s; -1 when no
+// row qualifies (0x0056A900; TechnoClass 0x006C0180 passes two row numbers).
+extern int unknown_table_7e00c4[12][8];
+int __fastcall Unknown_0056A900(int row1, int row2);
+
 class MapClass : public GScreenClass {
 public:
     MapClass();                                                                 // 0x00547960
@@ -200,6 +206,18 @@ public:
     void Unknown_00564B60(ZoneConnectionClass *connection, int arg);   // 0x00564B60
     // Lowers +0x144 to value, not below 0 (0x0056A870).
     void Unknown_0056A870(int value);
+    // From +0x144 13 or more: lowers +0x144 (0x0056A870) to every cell's
+    // +0x11B; returns +0x144 (0x0056A8A0).
+    int Unknown_0056A8A0();
+    // Runs CellClass 0x0047BC80 on every cell without +0x140 bit 1
+    // (0x005685F0) and CellClass 0x0047BE00 on every cell (0x00568650).
+    void Unknown_005685F0();
+    void Unknown_00568650();
+    // Whether any cell within radius of a cell (a square) has an occupier
+    // (0x005680A0).
+    bool Unknown_005680A0(Cell const &cell, int radius);
+    // Whether every cell of a cell rectangle has +0x4C 3 or 4 (0x00565E20).
+    bool Unknown_00565E20(Rect const &rect);
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0
