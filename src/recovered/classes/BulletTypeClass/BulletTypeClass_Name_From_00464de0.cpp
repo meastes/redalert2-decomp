@@ -3,8 +3,8 @@
 
 char const *__fastcall BulletTypeClass::Name_From(int index)
 {
-    if ((unsigned)index < (unsigned)unknown_BulletTypeClass_list_00a35cf0.Count()) {
-        return unknown_BulletTypeClass_list_00a35cf0[index]->ID;
+    if ((unsigned)index < (unsigned)BulletTypes.Count()) {
+        return BulletTypes[index]->ID;
     }
     return 0;
 }

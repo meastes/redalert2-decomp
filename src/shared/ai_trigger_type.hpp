@@ -3,7 +3,7 @@
 // 0x0079B75C, 0x0079B754). Layout from the constructor 0x0041C5C0, Load
 // 0x0041C7B0 (pointer fixups at +0xD8, +0xDC, +0xE0) and Compute_CRC
 // 0x0041C850; Size_Of 0x110, Kind_Of 0x3B. Every type is listed in
-// unknown_AITriggerTypeClass_list_00a3d260 (defined in the unit at 0x004D2BA0).
+// AITriggerTypes (defined in the unit at 0x004D2BA0).
 // Member names are placeholders.
 #ifndef RA2_SHARED_AI_TRIGGER_TYPE_HPP
 #define RA2_SHARED_AI_TRIGGER_TYPE_HPP
@@ -106,6 +106,6 @@ public:
     int unknown_10c;                // +0x10C (size 0x110; not set by the constructor)
 };
 
-extern DynamicVectorClass<AITriggerTypeClass *> unknown_AITriggerTypeClass_list_00a3d260;   // 0x00A3D260
+extern DynamicVectorClass<AITriggerTypeClass *> AITriggerTypes;   // 0x00A3D260
 
 #endif

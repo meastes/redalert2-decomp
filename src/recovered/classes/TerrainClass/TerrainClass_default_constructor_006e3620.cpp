@@ -11,6 +11,6 @@ TerrainClass::TerrainClass() :
     unknown_b5(false),
     unknown_b8(0, 0, 0, 0)
 {
-    unknown_TerrainClass_list_00a40940.Add(this);
+    Terrains.Add(this);
     unknown_object_index_abff58.Add_Index(AbstractClass::Fetch_ID(), this);
 }

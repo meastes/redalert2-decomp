@@ -7,7 +7,7 @@
 #include "shared/ccini_class.hpp"
 #include "shared/mission.hpp"
 #include "shared/tag.hpp"
-// @ref ?unknown_UnitClass_list_00866198@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
+// @ref ?Units@@3V?$DynamicVectorClass@PAVUnitClass@@@@A=00866198
 // @ref ?unknown_units_section_7addc0@@3PBDB=007addc0
 // @ref ??_C@_02MECO@?$CFd?$AA@=007ce9bc
 // @ref ??_C@_04COF@None?$AA@=007ce9b4
@@ -21,12 +21,12 @@ extern char const *unknown_units_section_7addc0;
 void __fastcall UnitClass::Write_INI(CCINIClass &ini)
 {
     ini.Clear(unknown_units_section_7addc0, 0);
-    for (int index = 0; index < unknown_UnitClass_list_00866198.Count(); index++) {
-        UnitClass *unit = unknown_UnitClass_list_00866198[index];
+    for (int index = 0; index < Units.Count(); index++) {
+        UnitClass *unit = Units[index];
         if (unit != 0 && !unit->unknown_76 && unit->unknown_7d) {
             char id[12];
             sprintf(id, "%d", index);
-            int linked = unit->unknown_5b0 != 0 ? unknown_UnitClass_list_00866198.ID((UnitClass *)unit->unknown_5b0) : -1;
+            int linked = unit->unknown_5b0 != 0 ? Units.ID((UnitClass *)unit->unknown_5b0) : -1;
             char const *tag;
             if (unit->unknown_34 != 0 && unit->unknown_34->Class != 0) {
                 tag = (char const *)unit->unknown_34->Class->ID;

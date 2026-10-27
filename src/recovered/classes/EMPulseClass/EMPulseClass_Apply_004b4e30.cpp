@@ -22,7 +22,7 @@
 // @ref ?unknown_44d6c0@BuildingClass@@=0044d6c0
 // @ref ??0UnknownVector3@@=0041b630
 // @ref ?Length@UnknownVector3@@=0041b780
-// @ref ?unknown_AircraftClass_list_a40398@@=00a40398
+// @ref ?Aircraft@@=00a40398
 // @ref ?unknown_id_source_a3d290@@=00a3d290
 
 inline CoordStruct EMPulse_Cell_Center(Cell const &cell)
@@ -39,8 +39,8 @@ void EMPulseClass::Apply_004B4E30(TechnoClass *source)
     Cell cell;
     if (CreatedFrame + Duration > Frame) {
         int radiusSquared = Radius * Radius;
-        for (int index=0; index<unknown_AircraftClass_list_a40398.Count(); ++index) {
-            AircraftClass *aircraft=unknown_AircraftClass_list_a40398[index];
+        for (int index=0; index<Aircraft.Count(); ++index) {
+            AircraftClass *aircraft=Aircraft[index];
             if (aircraft->unknown_74 && !aircraft->unknown_76 && !aircraft->unknown_slot21() && aircraft->Strength>0) {
                 UnknownVector3 delta;
                 delta=EMPulse_Offset(aircraft->Center_Coord(),EMPulse_Cell_Center(Position));

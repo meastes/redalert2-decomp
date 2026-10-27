@@ -10,9 +10,9 @@ TriggerTypeClass *__fastcall TriggerTypeClass::Find_Or_Make(char const *name)
     if (!_stricmp("<none>", name) || !_stricmp("none", name)) {
         return 0;
     }
-    for (int index = 0; index < unknown_TriggerTypeClass_list_00866208.Count(); index++) {
-        if (!_stricmp(unknown_TriggerTypeClass_list_00866208[index]->ID, name)) {
-            return unknown_TriggerTypeClass_list_00866208[index];
+    for (int index = 0; index < TriggerTypes.Count(); index++) {
+        if (!_stricmp(TriggerTypes[index]->ID, name)) {
+            return TriggerTypes[index];
         }
     }
     return new TriggerTypeClass(name);

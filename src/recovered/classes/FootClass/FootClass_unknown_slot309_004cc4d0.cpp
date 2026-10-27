@@ -35,8 +35,8 @@ bool FootClass::unknown_slot309(AbstractClass *target)
         if (!((UnknownCellClass *)&Map[cell])->Unknown_00478760(1, 0, 0, -1, 0, -1, 1)) {
             return false;
         }
-        for (int index = 0; index < unknown_AircraftClass_list_a40398.Count(); index++) {
-            AircraftClass *aircraft = unknown_AircraftClass_list_a40398[index];
+        for (int index = 0; index < Aircraft.Count(); index++) {
+            AircraftClass *aircraft = Aircraft[index];
             if (aircraft->unknown_7d && !aircraft->unknown_76 && aircraft->unknown_494 == target && aircraft != this) {
                 return false;
             }

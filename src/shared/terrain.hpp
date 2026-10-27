@@ -134,6 +134,6 @@ extern int unknown_ini_format_a40d24;
 extern IndexClass<long, ObjectClass *> unknown_object_index_abff58;
 
 // The list of terrain objects (0x00A40940; defined by the unit at 0x004D2BA0).
-extern DynamicVectorClass<TerrainClass *> unknown_TerrainClass_list_00a40940;
+extern DynamicVectorClass<TerrainClass *> Terrains;
 
 #endif

@@ -8,7 +8,7 @@
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
 // @ref ?Fetch_ID@AbstractClass@@UAGJXZ=0040ffc0
 // @ref ?unknown_slot60@ObjectClass@@UAEXXZ=005d4e90
-// @ref ?unknown_TerrainClass_list_00a40940@@3V?$DynamicVectorClass@PAVTerrainClass@@@@A=00a40940
+// @ref ?Terrains@@3V?$DynamicVectorClass@PAVTerrainClass@@@@A=00a40940
 // @ref ?unknown_object_index_abff58@@3V?$IndexClass@JPAVObjectClass@@@@A=00abff58
 // @ref ?Frame@@3HA=00a40d2c
 // @ref ??_7TerrainClass@@6BIPersistStream@@@=007ad3cc
@@ -31,6 +31,6 @@ TerrainClass::TerrainClass(TerrainTypeClass *type, Cell const &cell) :
         }
     }
     Animation.Set_Rate(0);
-    unknown_TerrainClass_list_00a40940.Add(this);
+    Terrains.Add(this);
     unknown_object_index_abff58.Add_Index(AbstractClass::Fetch_ID(), this);
 }

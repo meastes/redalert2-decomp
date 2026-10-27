@@ -395,7 +395,7 @@ public:
 // Every infantry (0x00A35E48; shared/infantry.hpp in the Infantry work) and
 // the one infantry member BuildingClass slot 173 reads (a view until
 // infantry.hpp is installed).
-extern DynamicVectorClass<InfantryClass *> unknown_InfantryClass_list_00a35e48;
+extern DynamicVectorClass<InfantryClass *> Infantry;
 struct UnknownBuildingInfantryView : TechnoClass {
     char unknown_418[0x494 - 0x418];
     ObjectClass *unknown_494;               // +0x494 (the building it heads for; hypothesis)

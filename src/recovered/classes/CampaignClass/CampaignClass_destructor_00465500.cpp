@@ -7,5 +7,5 @@
 CampaignClass::~CampaignClass()
 {
     Detach_This_From_All(this, true);
-    unknown_CampaignClass_list_00a35d60.Delete(this);
+    Campaigns.Delete(this);
 }

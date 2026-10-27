@@ -10,7 +10,7 @@
 // @ref ?unknown_slot53@ObjectClass@@UAE_NABUCoordStruct@@H@Z=005d3890
 // @ref ?unknown_slot60@ObjectClass@@UAEXXZ=005d4e90
 // @ref ?unknown_placing_house_7f4230@@3HA=007f4230
-// @ref ?unknown_SmudgeClass_list_00a3d240@@3V?$DynamicVectorClass@PAVSmudgeClass@@@@A=00a3d240
+// @ref ?Smudges@@3V?$DynamicVectorClass@PAVSmudgeClass@@@@A=00a3d240
 // @ref _unknown_geometry_l=00abcee8
 // @ref ??_7SmudgeClass@@6BIPersistStream@@@=007ab58c
 // @ref ??_7SmudgeClass@@6BIRTTITypeInfo@@@=007ab568
@@ -21,7 +21,7 @@ SmudgeClass::SmudgeClass(SmudgeTypeClass *type, CoordStruct const &coord, int ho
     Class(type)
 {
     AbstractClass::Create_ID();
-    unknown_SmudgeClass_list_00a3d240.Add(this);
+    Smudges.Add(this);
     if (coord.X != unknown_geometry_l.X || coord.Y != unknown_geometry_l.Y || coord.Z != unknown_geometry_l.Z) {
         unknown_placing_house_7f4230 = house;
         if (!ObjectClass::unknown_slot53(&coord, 0)) {

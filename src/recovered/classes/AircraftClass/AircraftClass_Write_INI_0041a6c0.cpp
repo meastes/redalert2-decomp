@@ -13,8 +13,8 @@ extern char const *unknown_aircraft_section_79b0d0;
 void __fastcall AircraftClass::Write_INI_0041A6C0(CCINIClass &ini)
 {
     ini.Clear(unknown_aircraft_section_79b0d0, 0);
-    for (int index = 0; index < unknown_AircraftClass_list_a40398.Count(); index++) {
-        AircraftClass *aircraft = unknown_AircraftClass_list_a40398[index];
+    for (int index = 0; index < Aircraft.Count(); index++) {
+        AircraftClass *aircraft = Aircraft[index];
         if (aircraft && !aircraft->unknown_76 && aircraft->unknown_7d) {
             char id[12];
             sprintf(id, "%d", index);

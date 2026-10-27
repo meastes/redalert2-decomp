@@ -6,8 +6,8 @@
 int __fastcall VoxelAnimTypeClass::From_Name(char const *name)
 {
     if (name != 0) {
-        for (int index = 0; index < unknown_VoxelAnimTypeClass_list_00a40ae0.Count(); index++) {
-            if (_stricmp(unknown_VoxelAnimTypeClass_list_00a40ae0[index]->ID, name) == 0) {
+        for (int index = 0; index < VoxelAnimTypes.Count(); index++) {
+            if (_stricmp(VoxelAnimTypes[index]->ID, name) == 0) {
                 return index;
             }
         }

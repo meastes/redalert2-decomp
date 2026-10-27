@@ -200,6 +200,6 @@ inline Cell Adjacent_Cell(Cell const &cell, int facing)
 #endif
 
 // Every aircraft (0x00A40398).
-extern DynamicVectorClass<AircraftClass *> unknown_AircraftClass_list_a40398;
+extern DynamicVectorClass<AircraftClass *> Aircraft;
 
 #endif

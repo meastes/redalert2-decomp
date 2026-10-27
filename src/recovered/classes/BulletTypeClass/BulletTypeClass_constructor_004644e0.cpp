@@ -5,7 +5,7 @@
 #include "shared/bullet_type.hpp"
 // @ref ??0ObjectTypeClass@@QAE@PBD@Z=005d57f0
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
-// @ref ?unknown_BulletTypeClass_list_00a35cf0@@3V?$DynamicVectorClass@PAVBulletTypeClass@@@@A=00a35cf0
+// @ref ?BulletTypes@@3V?$DynamicVectorClass@PAVBulletTypeClass@@@@A=00a35cf0
 // @ref ?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0cb0
 
 BulletTypeClass::BulletTypeClass(char const *ini_name) :
@@ -61,6 +61,6 @@ BulletTypeClass::BulletTypeClass(char const *ini_name) :
     unknown_202 = true;
     unknown_203 = true;
     unknown_205 = false;
-    unknown_BulletTypeClass_list_00a35cf0.Add(this);
+    BulletTypes.Add(this);
     unknown_objects_ac0cb0.Add(this);
 }

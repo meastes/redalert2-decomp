@@ -2,7 +2,7 @@
 // 0x004659FD; RTTI vtables 0x0079D6A0 primary, 0x0079D684 at +4, 0x0079D67C,
 // 0x0079D674). Layout from the constructor 0x00465450 and Compute_CRC
 // 0x004658A0; Size_Of 0x3A0, Kind_Of 0x0A. Every campaign is listed in
-// unknown_CampaignClass_list_00a35d60 (defined in the unit at 0x004D2BA0).
+// Campaigns (defined in the unit at 0x004D2BA0).
 #ifndef RA2_SHARED_CAMPAIGN_HPP
 #define RA2_SHARED_CAMPAIGN_HPP
 
@@ -52,6 +52,6 @@ public:
     wchar_t Description[0x80];      // +0x2A0
 };
 
-extern DynamicVectorClass<CampaignClass *> unknown_CampaignClass_list_00a35d60;   // 0x00A35D60
+extern DynamicVectorClass<CampaignClass *> Campaigns;   // 0x00A35D60
 
 #endif

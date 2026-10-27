@@ -9,7 +9,7 @@ VoxelAnimTypeClass::~VoxelAnimTypeClass()
 {
     Unknown_006ECB90(this, true);
     unknown_objects_ac0cb0.Delete(this);
-    unknown_VoxelAnimTypeClass_list_00a40ae0.Delete(this);
+    VoxelAnimTypes.Delete(this);
     if (unknown_266) {
         unknown_b0.unknown_00 = 0;
         unknown_b0.unknown_04 = 0;

@@ -34,7 +34,7 @@
 // @ref ?Size_Of@AITriggerTypeClass@@UBEHXZ=0041e280
 // @ref ?What_Am_I@AbstractClass@@UAGHXZ=0040ffb0
 // @ref ?Write_INI@AITriggerTypeClass@@UBE_NAAVCCINIClass@@@Z=0041dd60
-// @ref ?unknown_AITriggerTypeClass_list_00a3d260@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
+// @ref ?AITriggerTypes@@3V?$DynamicVectorClass@PAVAITriggerTypeClass@@@@A=00a3d260
 // @ref ?unknown_slot16@AbstractClass@@UBEHXZ=00410250
 // @ref ?unknown_slot17@AbstractClass@@UBE_NXZ=004101e0
 // @ref ?unknown_slot19@AbstractClass@@UBE?AUCoordStruct@@PAVTechnoClass@@@Z=00410290
@@ -68,5 +68,5 @@ AITriggerTypeClass::AITriggerTypeClass(char const *ini_name) :
     unknown_108(0)
 {
     memset(Comparator, 0, sizeof(Comparator));
-    unknown_AITriggerTypeClass_list_00a3d260.Add(this);
+    AITriggerTypes.Add(this);
 }

@@ -8,8 +8,8 @@
 void __fastcall TerrainClass::Write_INI(CCINIClass &ini)
 {
     ini.Clear(unknown_terrain_section_7ad390);
-    for (int index = 0; index < unknown_TerrainClass_list_00a40940.Count(); index++) {
-        TerrainClass *terrain = unknown_TerrainClass_list_00a40940[index];
+    for (int index = 0; index < Terrains.Count(); index++) {
+        TerrainClass *terrain = Terrains[index];
         if (terrain != 0 && !terrain->unknown_76 && terrain->unknown_7d) {
             Cell cell = terrain->unknown_slot104();
             char entry[12];

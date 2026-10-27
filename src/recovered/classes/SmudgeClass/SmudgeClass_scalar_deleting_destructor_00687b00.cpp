@@ -7,7 +7,7 @@
 // @ref ?unknown_slot52@ObjectClass@@UAEHXZ=005d3700
 // @ref ?unknown_flag_a40958@@3_NA=00a40958
 // @ref ??1ObjectClass@@UAE@XZ=005d2530
-// @ref ?unknown_SmudgeClass_list_00a3d240@@3V?$DynamicVectorClass@PAVSmudgeClass@@@@A=00a3d240
+// @ref ?Smudges@@3V?$DynamicVectorClass@PAVSmudgeClass@@@@A=00a3d240
 // @ref ??_7SmudgeClass@@6BIPersistStream@@@=007ab58c
 // @ref ??_7SmudgeClass@@6BIRTTITypeInfo@@@=007ab568
 // @ref ??_7SmudgeClass@@6BINoticeSink@@@=007ab584

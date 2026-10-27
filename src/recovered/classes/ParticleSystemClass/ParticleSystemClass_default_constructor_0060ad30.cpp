@@ -4,7 +4,7 @@
 #include "shared/particle_system.hpp"
 // @ref ??0ObjectClass@@QAE@XZ=005d22e0
 // @ref ??_7?$DynamicVectorClass@PAVParticleClass@@@@6B@=007a22a4
-// @ref ?unknown_ParticleSystemClass_list_00a32280@@3V?$DynamicVectorClass@PAVParticleSystemClass@@@@A=00a32280
+// @ref ?ParticleSystems@@3V?$DynamicVectorClass@PAVParticleSystemClass@@@@A=00a32280
 // @ref ?unknown_objects_ac0d60@@3V?$DynamicVectorClass@PAVObjectClass@@@@A=00ac0d60
 // @ref ??_7ParticleSystemClass@@6BIPersistStream@@@=007a7f8c
 // @ref ??_7ParticleSystemClass@@6BIRTTITypeInfo@@@=007a7f70
@@ -24,6 +24,6 @@ ParticleSystemClass::ParticleSystemClass() :
     unknown_e5(false)
 {
     Particles.Clear();
-    unknown_ParticleSystemClass_list_00a32280.Add(this);
+    ParticleSystems.Add(this);
     unknown_objects_ac0d60.Add(this);
 }

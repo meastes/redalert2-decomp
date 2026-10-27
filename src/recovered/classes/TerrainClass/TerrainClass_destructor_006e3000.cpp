@@ -12,7 +12,7 @@
 TerrainClass::~TerrainClass()
 {
     Unknown_006ECB90(this, true);
-    unknown_TerrainClass_list_00a40940.Delete(this);
+    Terrains.Delete(this);
     if (unknown_flag_a40958 && Class != 0) {
         unknown_7d = true;
         TerrainClass::unknown_slot52();

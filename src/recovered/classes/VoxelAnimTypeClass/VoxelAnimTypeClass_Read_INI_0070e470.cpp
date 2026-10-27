@@ -67,7 +67,7 @@ static inline VoxelAnimTypeClass *Get_Voxel_Anim(CCINIClass &ini, char const *se
 {
     char name[128];
     if (ini.Get_String(section, entry, unknown_string_83c55c, name, sizeof(name))) {
-        return Find_Or_Make_Type(name, unknown_VoxelAnimTypeClass_list_00a40ae0);
+        return Find_Or_Make_Type(name, VoxelAnimTypes);
     }
     return defvalue;
 }

@@ -32,7 +32,7 @@ class OverlayTypeClass;
 extern "C" GUID const CLSID_OverlayTypeClass;   // 0x007A1B70
 
 // The type list (0x00A35DE8; the name is the global-list unit's).
-extern DynamicVectorClass<OverlayTypeClass *> unknown_OverlayTypeClass_list_00a35de8;
+extern DynamicVectorClass<OverlayTypeClass *> OverlayTypes;
 
 class OverlayTypeClass : public ObjectTypeClass {
 public:

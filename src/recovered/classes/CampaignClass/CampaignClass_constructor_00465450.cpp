@@ -34,7 +34,7 @@
 // @ref ?Size_Of@CampaignClass@@UBEHXZ=00465950
 // @ref ?What_Am_I@AbstractClass@@UAGHXZ=0040ffb0
 // @ref ?Write_INI@AbstractTypeClass@@UBE_NAAVCCINIClass@@@Z=00410910
-// @ref ?unknown_CampaignClass_list_00a35d60@@3V?$DynamicVectorClass@PAVCampaignClass@@@@A=00a35d60
+// @ref ?Campaigns@@3V?$DynamicVectorClass@PAVCampaignClass@@@@A=00a35d60
 // @ref ?unknown_empty_wide_839d4c@@3QB_WB=00839d4c
 // @ref ?unknown_slot16@AbstractClass@@UBEHXZ=00410250
 // @ref ?unknown_slot17@AbstractClass@@UBE_NXZ=004101e0
@@ -51,7 +51,7 @@ CampaignClass::CampaignClass(char const *ini_name) :
     unknown_98(-1),
     unknown_29c(-1)
 {
-    unknown_CampaignClass_list_00a35d60.Add(this);
+    Campaigns.Add(this);
     Scenario[0] = '\0';
     wcscpy(Description, unknown_empty_wide_839d4c);
 }

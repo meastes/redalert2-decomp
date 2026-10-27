@@ -7,9 +7,9 @@ BulletTypeClass *__fastcall BulletTypeClass::Find_Or_Make(char const *name)
     if (!_stricmp("<none>", name) || !_stricmp("none", name)) {
         return 0;
     }
-    for (int index = 0; index < unknown_BulletTypeClass_list_00a35cf0.Count(); index++) {
-        if (!_stricmp(unknown_BulletTypeClass_list_00a35cf0[index]->ID, name)) {
-            return unknown_BulletTypeClass_list_00a35cf0[index];
+    for (int index = 0; index < BulletTypes.Count(); index++) {
+        if (!_stricmp(BulletTypes[index]->ID, name)) {
+            return BulletTypes[index];
         }
     }
     return new BulletTypeClass(name);

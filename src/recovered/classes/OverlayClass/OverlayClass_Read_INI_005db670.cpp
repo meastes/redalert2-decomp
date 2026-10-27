@@ -54,10 +54,10 @@ void __fastcall OverlayClass::Read_INI(CCINIClass &ini)
                     if (overlay != 0xFFFFFFFF) {
                         overlay &= 0xFF;
                         if (overlay != 0xFFFFFFFF) {
-                            if ((unknown_OverlayTypeClass_list_00a35de8[overlay]->unknown_slot39() || unknown_OverlayTypeClass_list_00a35de8[overlay]->CellAnim) && (!unknown_game_mode_a3d298 || !unknown_OverlayTypeClass_list_00a35de8[overlay]->Crate)) {
+                            if ((OverlayTypes[overlay]->unknown_slot39() || OverlayTypes[overlay]->CellAnim) && (!unknown_game_mode_a3d298 || !OverlayTypes[overlay]->Crate)) {
                                 if (Map.Unknown_0054AAB0(cell)) {
                                     unsigned char data = Map_Cell(cell).OverlayData;
-                                    new OverlayClass(unknown_OverlayTypeClass_list_00a35de8[overlay], cell, -1);
+                                    new OverlayClass(OverlayTypes[overlay], cell, -1);
                                     if (overlay == 0x18 || overlay == 0x19 || overlay == 0xED || overlay == 0xEE) {
                                         Map_Cell(cell).OverlayData = data;
                                     }

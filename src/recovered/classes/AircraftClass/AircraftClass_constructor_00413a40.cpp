@@ -11,7 +11,7 @@
 // @ref __imp__CoCreateInstance@20=0079a5f0
 // @ref __imp__OleRun@4=0079a5f4
 // @ref ?_com_issue_error@@YGXJ@Z=00795940
-// @ref ?unknown_AircraftClass_list_a40398@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A=00a40398
+// @ref ?Aircraft@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A=00a40398
 // @ref ?unknown_techno_index_abff58@@3V?$UnknownIndexClass@JPAVTechnoClass@@@@A=00abff58
 // @ref ??_U@YAPAXI@Z=00782017
 // @ref ??_7AircraftClass@@6BIPersistStream@@@=0079b12c
@@ -41,6 +41,6 @@ AircraftClass::AircraftClass(AircraftTypeClass *type, HouseClass *house) :
         Locomotor.Checked()->Link_To_Object(this);
     }
     Init();
-    unknown_AircraftClass_list_a40398.Add(this);
+    Aircraft.Add(this);
     unknown_techno_index_abff58.Add_Index(Fetch_ID(), this);
 }

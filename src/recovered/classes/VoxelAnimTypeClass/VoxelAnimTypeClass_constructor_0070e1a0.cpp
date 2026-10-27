@@ -7,7 +7,7 @@
 // @ref ??0ObjectTypeClass@@QAE@PBD@Z=005d57f0
 // @ref ?Create_ID@AbstractClass@@UAGXXZ=0040ffd0
 // @ref ?unknown_objects_ac0cb0@@3V?$DynamicVectorClass@PAVAbstractClass@@@@A=00ac0cb0
-// @ref ?unknown_VoxelAnimTypeClass_list_00a40ae0@@3V?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@A=00a40ae0
+// @ref ?VoxelAnimTypes@@3V?$DynamicVectorClass@PAVVoxelAnimTypeClass@@@@A=00a40ae0
 // @ref ??_7VoxelAnimTypeClass@@6BIPersistStream@@@=007ae640
 // @ref ??_7VoxelAnimTypeClass@@6BIRTTITypeInfo@@@=007ae624
 // @ref ??_7VoxelAnimTypeClass@@6BINoticeSink@@@=007ae61c
@@ -49,5 +49,5 @@ VoxelAnimTypeClass::VoxelAnimTypeClass(char const *ini_name) :
     unknown_203 = true;
     unknown_205 = false;
     unknown_objects_ac0cb0.Add(this);
-    unknown_VoxelAnimTypeClass_list_00a40ae0.Add(this);
+    VoxelAnimTypes.Add(this);
 }

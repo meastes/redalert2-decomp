@@ -20,8 +20,8 @@
 // The index of an overlay type in OverlayTypes (the list's ID lookup, expanded here).
 inline int Overlay_Type_Index(OverlayTypeClass *type)
 {
-    for (int index = 0; index < unknown_OverlayTypeClass_list_00a35de8.Count(); index++) {
-        if (unknown_OverlayTypeClass_list_00a35de8[index] == type) {
+    for (int index = 0; index < OverlayTypes.Count(); index++) {
+        if (OverlayTypes[index] == type) {
             return index;
         }
     }
@@ -44,7 +44,7 @@ void OverlayClass::unknown_slot68(int arg1, int arg2)
     if (Class->Tiberium) {
         TiberiumClass *tiberium = unknown_TiberiumClass_list_00ac0b30[To_Tiberium(Overlay_Type_Index(Class))];
         ColorScheme *scheme = ColorSchemes[tiberium->unknown_c0];
-        shape = unknown_OverlayTypeClass_list_00a35de8[tiberium->Image->ArrayIndex]->unknown_slot39();
+        shape = OverlayTypes[tiberium->Image->ArrayIndex]->unknown_slot39();
         if (!shape && Class->CellAnim) {
             shape = Class->CellAnim->unknown_slot39();
         }

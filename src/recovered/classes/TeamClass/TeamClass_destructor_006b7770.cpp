@@ -29,12 +29,12 @@ extern DynamicVectorClass<AbstractClass *> unknown_objects_ac0d30;
 
 TeamClass::~TeamClass()
 {
-    for (int index = 0; index < unknown_AITriggerTypeClass_list_00a3d260.Count(); index++) {
-        if (unknown_AITriggerTypeClass_list_00a3d260[index]->unknown_dc == Class) {
+    for (int index = 0; index < AITriggerTypes.Count(); index++) {
+        if (AITriggerTypes[index]->unknown_dc == Class) {
             if (IsSuspended) {
-                unknown_AITriggerTypeClass_list_00a3d260[index]->Register_Success();
+                AITriggerTypes[index]->Register_Success();
             } else {
-                unknown_AITriggerTypeClass_list_00a3d260[index]->Register_Failure();
+                AITriggerTypes[index]->Register_Failure();
             }
         }
     }

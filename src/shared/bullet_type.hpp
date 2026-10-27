@@ -93,6 +93,6 @@ public:
 };
 
 // Every bullet type (0x00A35CF0; defined in the globals unit).
-extern DynamicVectorClass<BulletTypeClass *> unknown_BulletTypeClass_list_00a35cf0;
+extern DynamicVectorClass<BulletTypeClass *> BulletTypes;
 
 #endif

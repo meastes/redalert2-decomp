@@ -187,6 +187,6 @@ public:
 };
 
 // Every unit (0x00866198).
-extern DynamicVectorClass<UnitClass *> unknown_UnitClass_list_00866198;
+extern DynamicVectorClass<UnitClass *> Units;
 
 #endif

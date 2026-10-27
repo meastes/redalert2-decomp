@@ -10,7 +10,7 @@
 SmudgeClass::~SmudgeClass()
 {
     Unknown_006ECB90(this, true);
-    unknown_SmudgeClass_list_00a3d240.Delete(this);
+    Smudges.Delete(this);
     if (unknown_flag_a40958) {
         ObjectClass::unknown_slot52();
     }

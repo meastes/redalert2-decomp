@@ -13,7 +13,7 @@
 int __fastcall OverlayClass::To_Tiberium(int overlay)
 {
     OverlayTypeClass *type;
-    if (overlay != -1 && (type = unknown_OverlayTypeClass_list_00a35de8[overlay])->Tiberium) {
+    if (overlay != -1 && (type = OverlayTypes[overlay])->Tiberium) {
         for (int index = 0; index < unknown_TiberiumClass_list_00ac0b30.Count(); index++) {
             TiberiumClass *tiberium = unknown_TiberiumClass_list_00ac0b30[index];
             int first = tiberium->Image->ArrayIndex;

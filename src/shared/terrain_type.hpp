@@ -31,7 +31,7 @@ class TerrainTypeClass;
 extern "C" GUID const CLSID_TerrainTypeClass;   // 0x007A1B50
 
 // The type list (0x00A40320; the name is the global-list unit's).
-extern DynamicVectorClass<TerrainTypeClass *> unknown_TerrainTypeClass_list_00a40320;
+extern DynamicVectorClass<TerrainTypeClass *> TerrainTypes;
 
 // The occupation lists by foundation (0x00AC0430, ten cells each, ended by
 // 0x7FFF, 0x7FFF); TerrainType.cpp defines and initializes them

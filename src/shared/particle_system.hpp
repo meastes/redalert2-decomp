@@ -83,7 +83,7 @@ extern DynamicVectorClass<ParticleSystemTypeClass *> ParticleSystemTypes;
 extern char const *unknown_behaviour_names_7ebfd8[5];
 
 // The particle types (0x00A35E00; defined by the unit at 0x004D2BA0).
-extern DynamicVectorClass<ParticleTypeClass *> unknown_ParticleTypeClass_list_00a35e00;
+extern DynamicVectorClass<ParticleTypeClass *> ParticleTypes;
 
 extern "C" GUID const CLSID_ParticleSystemClass;  // 0x007A1C30
 
@@ -144,6 +144,6 @@ public:
 };
 
 // The list of particle systems (0x00A32280; defined by the unit at 0x004D2BA0).
-extern DynamicVectorClass<ParticleSystemClass *> unknown_ParticleSystemClass_list_00a32280;
+extern DynamicVectorClass<ParticleSystemClass *> ParticleSystems;
 
 #endif
