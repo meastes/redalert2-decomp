@@ -606,6 +606,8 @@ public:
     bool unknown_6d7d20(int weapon);                            // 0x006D7D20 (TechnoClass slot 170)
     void unknown_6155e0();                                      // 0x006155E0 (out of this unit; TechnoClass slot 222)
     int unknown_6c6350(Cell const *cell);                       // 0x006C6350 (the threat of a wall cell to break; TechnoClass slot 219)
+    bool unknown_6c5570(int method, int arg2, int arg3, ObjectClass *object, int *value, int arg6, CoordStruct const *coord);   // 0x006C5570 (rates an object as a target; TechnoClass slot 219)
+    bool unknown_6c6130(int method, int arg2, Cell const *cell, int arg4, ObjectClass **object, int *value, int zone);   // 0x006C6130 (the best target in a cell; TechnoClass slot 219)
     LaserDrawClass *unknown_6c9df0(AbstractClass *target, int weapon_index, WeaponTypeClass *weapon, CoordStruct const &source);   // 0x006C9DF0 (draws the weapon's laser)
     bool unknown_6d9710() const;                                // 0x006D9710 (the +0x148 timer has run out)
     CoordStruct unknown_6d65b0();                               // 0x006D65B0 (FootClass slot 243: the far end of a line to draw)
@@ -784,7 +786,9 @@ public:
     int unknown_434;                    // +0x434 (TechnoClass slot 55; the full class names it in shared/building.hpp)
     char unknown_438[0x4EC - 0x438];
     int unknown_4ec;                    // +0x4EC (a laser fence's state; FootClass slot 93: below 8 it hurts)
-    char unknown_4f0[0x554 - 0x4F0];
+    char unknown_4f0[0x531 - 0x4F0];
+    bool unknown_531;                   // +0x531 (TechnoClass slot 174: always the secondary weapon)
+    char unknown_532[0x554 - 0x532];
     DynamicVectorClass<InfantryClass *> unknown_554;    // +0x554 (the occupants; InfantryClass 0x005094B0)
 };
 #else
