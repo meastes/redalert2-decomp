@@ -226,3 +226,39 @@ starting points for the next class, not guarantees.
 - `strcmp` is an intrinsic at `/O2` (expanded inline); `memmove` is a call.
 - `operator new`, `operator delete`, `_strdup`, `free` and `memmove` are bound
   through `manifests/symbols.json`.
+
+## Register allocation
+
+Derived from controlled experiments with the real compiler (Regalloc27,
+2026-10-27; lab tools in the ignored build/class-work/Regalloc27/).
+
+- VC6 colours def-use webs (not source variables) greedily by priority; each
+  takes the first of esi, edi, ebx, ebp not held by an interfering web already
+  coloured, else a stack slot (reloaded into eax at each use inside a loop).
+  Values not live across a call use eax/ecx/edx. Reusing a variable for
+  disjoint values gives separate webs; a dead store is dropped.
+- Priority is the reference count: a def or use is 1, `x += y` / `++x` is 1 in
+  total, a use inside an if is about 0.5 (nested ifs do not compound), a use
+  inside a loop about 1.4 (depth 1), 2.5 (depth 2), 5 (depth 3). The
+  instruction length of the range does not count.
+- Ties go to the web spanning fewer basic blocks, then to the one *assigned*
+  first. Declaration order and scope nesting alone change nothing; reordering
+  independent initialisations does.
+- Parameters are live from their first use, not from entry; `this` is defined
+  at entry (`mov esi, ecx`) and wins ties. Copying a parameter into a local at
+  entry moves its start earlier.
+- `char`/`bool` locals live across calls can only use ebx (bl); a second one
+  goes to the stack even with esi/edi free. `short` can use any register.
+- A copy whose source dies is coalesced with it and their counts add
+  (`for (int c = x; ...)` versus looping on `x` changes coalescing). A loop
+  index unused in the body becomes a low-priority countdown temporary.
+- Constant 0 is cached in a register only if an already-saved callee-saved
+  register is free (it never causes a new push); its range runs to the last 0
+  it could serve, including byte compares, so it can push a pointer out of ebx.
+- A global esi/edi permutation means two long webs are tied or near-tied; a
+  statement reorder that changes coalescing can flip all of it.
+- Legitimate knobs: order of independent initialisations, a separate copy
+  variable versus the variable itself, reading a field into a local once versus
+  re-reading, conditional versus unconditional uses, char/bool versus int.
+  Dummy uses, volatile, `register`, dead code and allocation-only casts are
+  steering and are refused.

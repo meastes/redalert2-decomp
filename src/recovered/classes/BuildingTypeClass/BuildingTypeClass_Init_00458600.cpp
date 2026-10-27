@@ -10,8 +10,10 @@
 #include "shared/building_type.hpp"
 #include "shared/surface.hpp"
 #include "shared/anim_type.hpp"
+#include "shared/mix_file_class.hpp"
+#include "shared/cc_file_class.hpp"
 // @ref ?unknown_func_458510@BuildingTypeClass@@SAXXZ=00458510
-// @ref ?Unknown_005956C0@@YIPBXPBD@Z=005956c0
+// @ref ?Retrieve@?$MixFileClass@VCCFileClass@@@@SIPBXPBD@Z=005956c0
 // @ref ?unknown_poweroff_shape_8502a4@@3PBXB=008502a4
 // @ref ?unknown_wrench_shape_8502a8@@3PBXB=008502a8
 // @ref ?BuildingTypes@@3V?$DynamicVectorClass@PAVBuildingTypeClass@@@@A=00a35cd8
@@ -24,8 +26,6 @@
 // @ref ??_C@_0N@PPEK@POWEROFF?4SHP?$AA@=007cfdcc
 // @ref ??_C@_0L@EHK@WRENCH?4SHP?$AA@=007cfdc0
 
-// Shape file retrieval by name (0x005956C0; MixFileClass<CCFileClass>::Retrieve).
-void const *__fastcall Unknown_005956C0(char const *name);
 extern "C" void __cdecl _makepath(char *path, char const *drive, char const *dir, char const *fname, char const *ext);
 
 // A shape file header as read here (its frame count at +0x06).
@@ -39,8 +39,8 @@ struct UnknownBuildupShape {
 void __fastcall BuildingTypeClass::Init(int theater)
 {
     unknown_func_458510();
-    unknown_poweroff_shape_8502a4 = Unknown_005956C0("POWEROFF.SHP");
-    unknown_wrench_shape_8502a8 = Unknown_005956C0("WRENCH.SHP");
+    unknown_poweroff_shape_8502a4 = MixFileClass<CCFileClass>::Retrieve("POWEROFF.SHP");
+    unknown_wrench_shape_8502a8 = MixFileClass<CCFileClass>::Retrieve("WRENCH.SHP");
     int radius = 0;
     for (int index = 0; index < BuildingTypes.Count(); index++) {
         BuildingTypeClass *type = BuildingTypes[index];
@@ -51,7 +51,7 @@ void __fastcall BuildingTypeClass::Init(int theater)
             char fullname[512];
             if (!type->DemandLoad) {
                 _makepath(fullname, 0, 0, type->unknown_1c8, Theaters[theater].Suffix);
-                type->unknown_a4 = (void *)Unknown_005956C0(fullname);
+                type->unknown_a4 = (void *)MixFileClass<CCFileClass>::Retrieve(fullname);
             } else if (type->unknown_a4 != 0) {
                 operator delete(type->unknown_a4);
                 type->unknown_a4 = 0;
@@ -59,7 +59,7 @@ void __fastcall BuildingTypeClass::Init(int theater)
             }
             if (!type->DemandLoadBuildup) {
                 _makepath(fullname, 0, 0, type->BuildupFile, Theaters[theater].Suffix);
-                type->BuildupData = (void *)Unknown_005956C0(fullname);
+                type->BuildupData = (void *)MixFileClass<CCFileClass>::Retrieve(fullname);
             } else if (type->BuildupData != 0) {
                 operator delete(type->BuildupData);
                 type->BuildupData = 0;

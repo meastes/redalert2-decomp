@@ -2,6 +2,7 @@
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/building_type.hpp"
 #include "shared/rules.hpp"
+#include "shared/aircraft_type.hpp"
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 // Genuine mathematical clamp; no original-address binding.
 
@@ -11,9 +12,9 @@ template<class T> inline T Maximum_Cost(T first,T second);
 int BuildingTypeClass::unknown_slot33(int house) const
 {
     int value=TechnoTypeClass::unknown_slot33(house);
-    TechnoTypeClass *first_type=(TechnoTypeClass *)Rules->PadAircraft[0];
+    TechnoTypeClass *first_type=Rules->PadAircraft[0];
     if(this==first_type->Dock[0] && !Rules->unknown_142c) {
-        int average=(int)((unsigned int)((TechnoTypeClass *)Rules->PadAircraft[0])->unknown_slot33(house)+(unsigned int)((TechnoTypeClass *)Rules->PadAircraft[1])->unknown_slot33(house))/2;
+        int average=(int)((unsigned int)Rules->PadAircraft[0]->unknown_slot33(house)+(unsigned int)Rules->PadAircraft[1]->unknown_slot33(house))/2;
         value=(int)((unsigned int)value+(unsigned int)average);
     }
     if(FreeUnit) {

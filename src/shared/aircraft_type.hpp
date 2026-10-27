@@ -50,9 +50,7 @@ public:
 };
 #endif
 
-// Shape file retrieval by name (0x005956C0; hypothesis:
-// MFCD::Retrieve-style lookup).
-void *__fastcall Unknown_005956C0(char const *name);
+// Shape file retrieval by name: MixFileClass<CCFileClass>::Retrieve, shared/mix_file_class.hpp.
 
 // The class ID GetClassID reports (0x007A1B20).
 extern "C" GUID const unknown_clsid_aircraft_type_7a1b20;
@@ -101,7 +99,7 @@ extern DynamicVectorClass<AircraftTypeClass *> AircraftTypes;   // 0x00A3D278
 extern int unknown_83c550;
 
 // The rotor shapes Init loads (0x0083C554, 0x0083C558).
-extern void *unknown_left_rotor_83c554;
-extern void *unknown_right_rotor_83c558;
+extern void const *unknown_left_rotor_83c554;
+extern void const *unknown_right_rotor_83c558;
 
 #endif
