@@ -68,8 +68,20 @@ the globals unit proves a DynamicVectorClass (vtable 0x7A2824), ~92 refs to rety
 unknown_anims_a35e60/supers_a35db8/tubes_8661c8/overlay_types_a35de8 are typed stand-ins;
 IsoTileTypes is declared in isometric_tile.hpp and map_cell_view.hpp. Partial class
 views (house_screen HouseClass) are load-bearing: the full house.hpp adds static
-initializers. Recomp24 (Mac, Sonnet) uses /Volumes/Lesalia/Code/redalert2-recomp
-functions.json (same build, MIT) as boundary hypotheses: build/recomp-crosscheck/. TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
+initializers.
+
+Mac lanes (2026-10-27): Rules23 (Opus; r6 next: Save 0x64DE70 and Sides
+0x64BC10 need TypeList::Save `&(*this)[index]` and DynamicVectorClass::ID
+looping on `index < Count()`, full build first), Screen26 (Opus; MapClass, ~200
+Map.cpp functions left; pending Map slot 25 Detach rename batch, slot 29 0x549AE0
+exact but techno.hpp drags house.hpp static initializers). Finished: Recomp24
+(recomp boundary triage in build/class-work/Recomp24/triage.md, 471 too-short
+inventory rows in inventory_fixes.json; open: command registration 0x5173C0 at
+76.7 holding 47 dtors, Conflict::Init_Options 98.01), Surf25 (resume notes in
+build/class-work/Surf25/NOTES.md; depth/alpha line family blocked on register
+choice), Regalloc27 (rule now in VC6_MATCHING_NOTES.md). The recomp at
+/Volumes/Lesalia/Code/redalert2-recomp (same build, MIT) supplies bound
+hypotheses only: build/recomp-crosscheck/. TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
 Damage_Smoke_Offset ~63. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
