@@ -55,6 +55,8 @@ struct BY_HANDLE_FILE_INFORMATION {
 WIN32_IMPORT HANDLE WINAPI CreateFileA(LPCSTR name, DWORD access, DWORD share, void *security,
                                        DWORD disposition, DWORD flags, HANDLE templateFile);
 WIN32_IMPORT BOOL WINAPI CloseHandle(HANDLE handle);
+WIN32_IMPORT long WINAPI InterlockedIncrement(long *addend);
+WIN32_IMPORT long WINAPI InterlockedDecrement(long *addend);
 WIN32_IMPORT BOOL WINAPI DeleteFileA(LPCSTR name);
 WIN32_IMPORT BOOL WINAPI ReadFile(HANDLE file, LPVOID buffer, DWORD size, DWORD *read, void *overlapped);
 WIN32_IMPORT BOOL WINAPI WriteFile(HANDLE file, LPCVOID buffer, DWORD size, DWORD *written, void *overlapped);

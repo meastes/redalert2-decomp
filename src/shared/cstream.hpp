@@ -15,8 +15,6 @@
 #define E_FAIL ((HRESULT)0x80004005L)
 #endif
 
-WIN32_IMPORT long __stdcall InterlockedIncrement(long *addend);
-WIN32_IMPORT long __stdcall InterlockedDecrement(long *addend);
 
 // Count of live COM objects (shared with LocomotionClass AddRef/Release).
 extern long unknown_com_objects_a6eb14;

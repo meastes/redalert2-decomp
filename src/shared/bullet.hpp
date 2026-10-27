@@ -47,8 +47,6 @@ extern int unknown_level_height_850348;
 // result through ECX; hypothesis: Westwood's Coord_Scatter).
 CoordStruct __fastcall Coord_Scatter(CoordStruct const &coord, int distance, bool lock);
 
-WIN32_IMPORT long __stdcall InterlockedIncrement(long *addend);
-WIN32_IMPORT long __stdcall InterlockedDecrement(long *addend);
 
 class BulletTypeClass;
 class WarheadTypeClass;

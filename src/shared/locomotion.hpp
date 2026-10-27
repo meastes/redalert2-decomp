@@ -21,8 +21,6 @@
 #include "shared/win32_api.hpp"
 #include "shared/map_view.hpp"
 
-WIN32_IMPORT long __stdcall InterlockedIncrement(long *addend);
-WIN32_IMPORT long __stdcall InterlockedDecrement(long *addend);
 
 class Matrix3D;
 
