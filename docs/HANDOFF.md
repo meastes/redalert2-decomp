@@ -230,6 +230,20 @@ logic, `STATUS.md`/`HANDOFF.md`, commits. Workers deliver plans plus header
 copies from their own folders. Four Codex workers run on the user's Windows PC
 (below); no Claude workers are running.
 
+**Tooling since 2026-10-27.** Remote compilation (15066627): set
+`RA2_REMOTE_COMPILE='ssh://mike@192.168.4.38/C:/ra2/remote?identity=~/.ssh/mike-gaming&jobs=6'`
+(ssh needs the sandbox off; the user approved that for these commands only); a full
+build takes ~200 s instead of ~370 s, local Wine is the automatic fallback. Rename
+batches (523dd767): workers deliver an `apply_rename.py` spec (mangling_rewrite +
+source rewrite rules + header copies), not per-population plans; the owner runs
+`apply_rename.py SPEC --dry-run`, then with `--config private/original-target.interactive.json`,
+then the full build. It re-verifies only affected units and refuses on any leftover
+old name (133-population retype: 99 s). Owner landing helper: private/tools/land.sh.
+Pending signature batch: TechnoClass slot 222 first parameter is HouseClass * (codex2
+evidence; still declared int, BuildingClass 0x453300 casts). Debt: UnknownPoint2D
+(techno_type.hpp stand-in) duplicates Point2D; Tactical 0x6A2900 and BuildingType
+MuzzleFlash/DamageFireOffset use it.
+
 **Integration loop (the owner's job, in order).**
 1. Take a delivery: plans, drafts and header copies in the worker's folder.
    Confirm LF line endings and that existing regions keep their manifest
