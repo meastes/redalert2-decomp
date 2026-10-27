@@ -61,13 +61,15 @@ public:
     Wstring unknown_name_34;                                     // +0x34
 };
 
-// An item with a list of keyboard shortcuts (constructor 0x004E0410).
+// An item with a list of keyboard shortcuts (constructor 0x004E0310, made by
+// Create_Shortcut_Item 0x004E0250).
 class GraphicMenuShortcutItem : public GraphicMenuItem {
 public:
+    GraphicMenuShortcutItem(int id, Wstring const &keys);       // 0x004E0310
     virtual ~GraphicMenuShortcutItem();                          // 0x004E0560 (scalar deleting 0x004E0630)
     virtual bool unknown_slot1(int key);                         // 0x004E05B0
 
-    VectorClass<unsigned int> Keys;                              // +0x10 (vtable 0x0079C4FC; hypothesis: key codes)
+    DynamicVectorClass<unsigned int> Keys;                       // +0x10 (vtable 0x0079C4DC, growth step 10; key codes from Parse_Shortcut_Key)
 };
 
 #endif
