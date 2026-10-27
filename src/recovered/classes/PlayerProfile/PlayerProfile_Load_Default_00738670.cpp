@@ -5,7 +5,7 @@
 // original spends one more inline site here (its GenericList constructor stays out of line).
 // @ref ??_C@_0M@BGMB@wolinfo?4ini?$AA@=007fd208
 // @ref ??_7?$rc_ptr@VPlayerProfile@@@@6B@=007af54c
-// @ref ??0PlayerProfile@@QAE@ABVWstring@@HHHHHHHHHH@Z=00738c40
+// @ref ??0PlayerProfile@@QAE@ABVWstring@@H_NHHHHHHHH@Z=00738c40
 // @ref ??_C@_06HCAM@Server?$AA@=007fd200
 // @ref ??_C@_06JMBM@Locale?$AA@=007fd1f8
 // @ref ??_C@_07FNCB@Country?$AA@=007da834
@@ -52,5 +52,5 @@ rc_ptr<PlayerProfile> __fastcall PlayerProfile::Load_Default()
             color = ini.Get_Int(unknown_wstring_b26418, "Color", -2);
         }
     }
-    return rc_ptr<PlayerProfile>(new PlayerProfile(server, locale, 0, 0, country, color, -1, -1, -1, -1, -1));
+    return rc_ptr<PlayerProfile>(new PlayerProfile(server, locale, false, 0, country, color, -1, -1, -1, -1, -1));
 }
