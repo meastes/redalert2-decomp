@@ -9,9 +9,13 @@
 #ifndef RA2_SHARED_RECT_HPP
 #define RA2_SHARED_RECT_HPP
 
+struct INIPoint2D;
+
 struct Point2D {
     Point2D() {}
     Point2D(int x, int y) : X(x), Y(y) {}
+    // From the point an INI reader returns (defined in shared/ini_class.hpp).
+    Point2D(INIPoint2D const &point);
 
     // Not inlined by the original (out-of-line copy 0x00435540, Blit.cpp).
     Point2D operator+(Point2D const &point) const;

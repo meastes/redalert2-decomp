@@ -41,6 +41,8 @@
 
 #include "shared/crt_string.hpp"
 #include "shared/crc_memory.hpp"
+#include "shared/rect.hpp"
+#include "shared/coord.hpp"
 
 extern "C" unsigned int __cdecl strlen(char const *string);
 extern "C" char *__cdecl strchr(char const *string, int character);
@@ -405,7 +407,6 @@ int __fastcall Read_Line(Straw &file, char *buffer, int length, bool &eof);
 
 // Value types read and written by the INIClass typed accessors. Field names
 // are hypotheses; only the layouts (consecutive 32-bit members) are observed.
-struct Point2D;
 
 struct INIRect {
     int X;          // +0x00
@@ -419,11 +420,19 @@ struct INIPoint2D {
     int Y;          // +0x04
 };
 
+// Every caller of Get_Point 0x0050F670 loads both returned members before
+// storing either: the returned point is converted into the game's Point2D.
+// BuildingTypeClass::Read_INI converts 0x0050FA40's result the same way into
+// its CoordStruct offsets (TargetCoordOffset=, ExitCoord=).
+inline Point2D::Point2D(INIPoint2D const &point) : X(point.X), Y(point.Y) {}
+
 struct INIPoint3D {
     int X;          // +0x00
     int Y;          // +0x04
     int Z;          // +0x08
 };
+
+inline CoordStruct::CoordStruct(INIPoint3D const &point) : X(point.X), Y(point.Y), Z(point.Z) {}
 
 // Value initialization and serialized-state restoration of the particle-system direction.
 class NoInitClass;
@@ -548,7 +557,7 @@ public:
     INIRect Get_Rect(Wstring const &section, Wstring const &entry, INIRect const &defvalue) const;
     // 0x0050F670: returns a Point2D (through a hidden pointer: Point2D has
     // constructors).
-    Point2D Get_Point(char const *section, char const *entry, Point2D const &defvalue) const;
+    INIPoint2D Get_Point(char const *section, char const *entry, Point2D const &defvalue) const;
     INIPoint2D Get_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &defvalue) const;
     INIPoint3D Get_Point(char const *section, char const *entry, INIPoint3D const &defvalue) const;
     INIPoint3D Get_Point(Wstring const &section, Wstring const &entry, INIPoint3D const &defvalue) const;

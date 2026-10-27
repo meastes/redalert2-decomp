@@ -31,6 +31,8 @@
 
 class BuildingClass;
 class IsometricTileTypeClass;
+class OverlayTypeClass;
+class UnitTypeClass;
 
 // Building AI categories DontCare, Tech, Power, Resource, Infrastructure,
 // Combat ({name, value} pairs at 0x007CFC40).
@@ -187,7 +189,7 @@ public:
     int LightBlueTint;                               // +0xBD8 LightBlueTint= x 1000
     Point2D PrimaryFirePixelOffset;                  // +0xBDC 0xFFFF
     Point2D SecondaryFirePixelOffset;                // +0xBE4 0xFFFF
-    void *unknown_bec;                               // +0xBEC swizzled by Load
+    OverlayTypeClass *unknown_bec;                   // +0xBEC ToOverlay= (art; swizzled by Load)
     IsometricTileTypeClass *unknown_bf0;             // +0xBF0 the "ToTile" isometric tile type (cleared by Load)
     char BuildupFile[16];                             // +0xBF4 Buildup= name (first byte cleared in the constructor body)
     int unknown_c04;                         // +0xC04 -1
@@ -198,7 +200,7 @@ public:
     int unknown_c18;                         // +0xC18 -1
     int unknown_c1c;                         // +0xC1C -1
     char unknown_c20[24];                            // +0xC20 first byte cleared in the constructor body
-    TechnoTypeClass *FreeUnit;                       // +0xC38 swizzled by Load
+    UnitTypeClass *FreeUnit;                         // +0xC38 FreeUnit= (swizzled by Load)
     int unknown_c3c;                                 // +0xC3C -1
     int Adjacent;                                    // +0xC40 3
     int Factory;                                     // +0xC44
