@@ -5,9 +5,13 @@
 #ifndef RA2_SHARED_COORD_HPP
 #define RA2_SHARED_COORD_HPP
 
+struct INIPoint3D;
+
 struct CoordStruct {
     CoordStruct() {}
     CoordStruct(int x, int y, int z) : X(x), Y(y), Z(z) {}
+    // From the point an INI reader returns (defined in shared/ini_class.hpp).
+    CoordStruct(INIPoint3D const &point);
     // Member-wise difference (0x004348F0 is the out-of-line copy the BuildingLight unit keeps).
     CoordStruct operator-(CoordStruct const &coord) const
     {
