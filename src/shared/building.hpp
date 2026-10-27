@@ -216,7 +216,7 @@ public:
     virtual int unknown_slot176();                                    // slot 176 0x0043B7A0
     virtual CoordStruct unknown_slot181(int arg1);                  // slot 181 0x0044EBF0
     virtual UnknownFacingDir unknown_slot183();                        // slot 183 0x004491E0
-    virtual int unknown_slot184();                                    // slot 184 0x00449FB0
+    virtual InfantryTypeClass *unknown_slot184();                     // slot 184 0x00449FB0
     virtual int unknown_slot190(int arg1);                            // slot 190 0x00452220
     virtual bool unknown_slot195();                                   // slot 195 0x00450360
     virtual void unknown_slot216(int arg1);                            // slot 216 0x00449170

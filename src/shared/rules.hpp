@@ -462,11 +462,11 @@ public:
     TypeList<int>            AIAutoDeployFrameDelay;   // +0xC20
     int                      MaximumBuildingPlacementFailures;   // +0xC3C
     float                    PurifierBonus;   // +0xC40
-    int                      unknown_c44;   // +0xC44 Technician; (TechnoClass slot 184: the default crew)
-    int                      unknown_c48;   // +0xC48 Engineer; BuildingClass slot 184
+    InfantryTypeClass *      Technician;   // +0xC44 (TechnoClass slot 184: the default crew)
+    InfantryTypeClass *      Engineer;   // +0xC48 (BuildingClass slot 184: a factory-type-7 building's crew)
     InfantryTypeClass *      Pilot;   // +0xC4C
-    int                      unknown_c50;   // +0xC50 AlliedCrew; (slot 184: crew for house +0x130 = 0)
-    int                      unknown_c54;   // +0xC54 SovietCrew; (slot 184: crew for house +0x130 = 1)
+    InfantryTypeClass *      AlliedCrew;   // +0xC50 (slot 184: crew for house +0x130 = 0)
+    InfantryTypeClass *      SovietCrew;   // +0xC54 (slot 184: crew for house +0x130 = 1)
     WarheadTypeClass *       FlameDamage;   // +0xC58
     WarheadTypeClass *       FlameDamage2;   // +0xC5C
     WarheadTypeClass *       unknown_c60;   // +0xC60 NukeWarhead; (AnimClass 0x00422BA0)

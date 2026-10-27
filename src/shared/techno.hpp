@@ -361,6 +361,8 @@ public:
 };
 
 
+class InfantryTypeClass;
+
 class TechnoClass : public RadioClass {
 public:
     int Unknown_006C22A0(); // 0x006C22A0 (production time used by factories; hypothesis)
@@ -456,7 +458,7 @@ public:
     virtual CoordStruct unknown_slot181(int arg1);                // slot 181 (+0x2D4) 0x006C1A70
     virtual int unknown_slot182(AbstractClass *object, Cell *cell);    // slot 182 (+0x2D8) 0x006D3EB0
     virtual UnknownFacingDir unknown_slot183();                   // slot 183 (+0x2DC) 0x006D3F80
-    virtual int unknown_slot184();                                  // slot 184 (+0x2E0) 0x006D30B0
+    virtual InfantryTypeClass *unknown_slot184();                   // slot 184 (+0x2E0) 0x006D30B0 the crew type a crewed techno leaves
     virtual bool unknown_slot185();                                  // slot 185 (+0x2E4) 0x006CD300
     virtual int unknown_slot186();                                  // slot 186 (+0x2E8) 0x006CD340
     virtual int unknown_slot187(int arg1);                          // slot 187 (+0x2EC) 0x006C9C00
