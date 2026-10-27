@@ -10,6 +10,8 @@
 #include "shared/directdraw.hpp"
 #include "shared/surface.hpp"
 
+class RGBClass;
+
 // DirectDraw object the surfaces are created with (0x008523CC).
 extern IDirectDraw *DirectDrawObject;
 // Clipper attached to the primary surface, released with it (0x00852FB4).
@@ -58,7 +60,11 @@ public:
     virtual int Bytes_Per_Pixel();                                         // slot 28, 0x004AAC60
     virtual int Stride();                                                  // slot 29, 0x004AAC70
     virtual bool Is_Direct_Draw() { return true; }                         // slot 33, 0x004B14E0
-    virtual bool Unknown_Slot36(int, int, int, int, int, int, int);        // slot 36, 0x004AF650
+    // Draws a 16-bit line whose colour runs from from to to: each pixel takes
+    // the colour at ratio, which advances by step and bounces between 0 and 1.
+    virtual bool Draw_Gradient_Line(Rect const &cliprect, Point2D const &startpoint, Point2D const &endpoint,
+                                    RGBClass const &from, RGBClass const &to, float &step,
+                                    float &ratio);                         // slot 36, 0x004AF650
     // Whether DirectDraw can accept a blit now (GetBltStatus(DDGBS_CANBLT)).
     virtual bool Can_Blit();                                               // slot 37, 0x004AAE20
 
