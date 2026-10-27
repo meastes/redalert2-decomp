@@ -346,6 +346,9 @@ WIN32_IMPORT HWND WINAPI GetDlgItem(HWND dialog, int id);
 
 class PlayerProfile : public ReferenceCounted {
 public:
+    PlayerProfile(Wstring const &server, int locale, int unknown_14, int unknown_18, int country, int color,
+                  int unknown_a, int unknown_b, int unknown_c, int unknown_d, int unknown_e);   // 0x00738C40
+    static rc_ptr<PlayerProfile> __fastcall Load_Default();                          // 0x00738670
     static rc_ptr<PlayerProfile> __fastcall Load_00738880(Wstring const &name);
     void Populate_Dialog_00739b70(HWND dialog, Wstring const &name, bool update);
     char unknown_08[0x10 - 8];
@@ -354,6 +357,7 @@ public:
     char unknown_14[8];
     int unknown_1c;
     int unknown_20;
+    char unknown_24[0x38 - 0x24];   // size 0x38 (operator new in Load_Default 0x00738670)
 };
 struct WolRegistryOptions {
     WolRegistryOptions() : Options(0), HasOptions(false) {}

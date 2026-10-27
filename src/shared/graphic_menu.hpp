@@ -12,6 +12,8 @@
 #include "shared/vector_class.hpp"
 
 struct Point2D;
+struct INIRect;
+class Wstring;
 
 class GraphicMenuItem {
 public:
@@ -32,9 +34,12 @@ public:
     MSSfxEntry *Sound;                                           // +0x0C
 };
 
-// An item showing an animation (constructor 0x004DF5F0).
+// An item showing an animation (constructor 0x004DF5F0, made by Create_Anim_Item 0x004DF350).
 class GraphicMenuAnimItem : public GraphicMenuItem {
 public:
+    // unknown_list receives the loaded animation (0x005B2D60); argument names are hypotheses.
+    GraphicMenuAnimItem(int id, void *unknown_list, Point2D const &origin, INIRect const &area,
+                        Wstring const &image, Wstring const &palette, int rate, bool loop);   // 0x004DF5F0
     virtual ~GraphicMenuAnimItem();                              // 0x004DF740 (scalar deleting 0x004DF7B0)
     virtual bool Contains(Point2D const &point);                 // 0x004DF760
 
@@ -43,9 +48,14 @@ public:
     MSAnim *Anim;                                                // +0x24 (made by 0x005AC560, deleted here)
 };
 
-// An item with three PCX images and a hover sound (constructor 0x004DFB30).
+// An item with three PCX images and a hover sound (constructor 0x004DFB30, made by
+// Create_Image_Item 0x004DF810).
 class GraphicMenuImageItem : public GraphicMenuItem {
 public:
+    // Argument names are hypotheses (Create_Image_Item 0x004DF810 reads them from the menu INI).
+    GraphicMenuImageItem(int id, void *unknown_list, Point2D const &origin, INIRect const &area,
+                         Wstring const &image, Wstring const &highlighted, Wstring const &disabled,
+                         Wstring const &highlight_sound, Wstring const &select_vq);   // 0x004DFB30
     virtual ~GraphicMenuImageItem();                             // 0x004DFCD0 (scalar deleting 0x004DFF10)
     virtual bool Contains(Point2D const &point);                 // 0x004DFD10
     virtual void Play_Sound(int unknown);                        // 0x004DFE70 (vtable 0x007A2BB4 slot 3)

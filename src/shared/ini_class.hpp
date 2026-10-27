@@ -511,6 +511,8 @@ public:
     int Save(Pipe &pipe) const;
 
     INISection *Find_Section(char const *section) const;
+    // Inline Wstring form (PlayerProfile::Load_Default 0x00738670 spends one more inline site here).
+    INISection *Find_Section(Wstring const &section) const { return Find_Section(section.Peek_Buffer()); }
     int Section_Count() const;
     int Entry_Count(char const *section) const;
     INIEntry *Find_Entry(char const *section, char const *entry) const;
@@ -558,7 +560,7 @@ public:
     // 0x0050F670: returns a Point2D (through a hidden pointer: Point2D has
     // constructors).
     INIPoint2D Get_Point(char const *section, char const *entry, Point2D const &defvalue) const;
-    INIPoint2D Get_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &defvalue) const;
+    INIPoint2D Get_Point(Wstring const &section, Wstring const &entry, Point2D const &defvalue) const;  // 0x0050F800 (default a Point2D like the char overload: Create_Anim_Item 0x004DF350)
     INIPoint3D Get_Point(char const *section, char const *entry, INIPoint3D const &defvalue) const;
     INIPoint3D Get_Point(Wstring const &section, Wstring const &entry, INIPoint3D const &defvalue) const;
     INIVector3 Get_Vector(char const *section, char const *entry, INIVector3 const &defvalue) const;
