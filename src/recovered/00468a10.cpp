@@ -1,3 +1,3 @@
-
-class Leaf_468a10 { public: unsigned int get(); };
-unsigned int Leaf_468a10::get() { unsigned int ecx = (unsigned int)this; unsigned int eax; unsigned int edx; eax = *(unsigned int*)(ecx + 4); return eax; }
+// Existing canonical getter00468A10, rewritten with its real current class; zero new credit.
+#include "shared/techno.hpp"
+ObjectClass *UnknownCargo::unknown_468a10() const { return Object; }

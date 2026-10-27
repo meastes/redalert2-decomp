@@ -9,6 +9,8 @@ struct UnknownFacingDir {
     UnknownFacingDir() {}
     UnknownFacingDir(unsigned short raw) : Raw(raw) {}
     UnknownFacingDir(CoordStruct const &from, CoordStruct const &to);   // 0x00423EF0 (the direction from one coordinate to another)
+    // Private source hypothesis for original signed-angle magnitude comparison.
+    bool Magnitude_At_Least_004bfb30(UnknownFacingDir const &other) const;
     unsigned short Raw;
     unsigned short Padding;
 };
