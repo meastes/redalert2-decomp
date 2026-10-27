@@ -46,9 +46,9 @@ void BuildingTypeClass::unknown_func_458ea0(int theater)
             int frames=((ShapeFileStruct *)shape)->FrameCount/2;
             if(Gate) frames=(int)((unsigned int)GateStages+1u);
             if(frames>0) rate=(int)(Rules->unknown_1178*900.0/frames);
-            unknown_c8c[0].unknown_00=0;
-            unknown_c8c[0].unknown_04=frames;
-            unknown_c8c[0].unknown_08=rate;
+            AnimFrames[0].unknown_00=0;
+            AnimFrames[0].unknown_04=frames;
+            AnimFrames[0].unknown_08=rate;
         }
     }
     ArtINI.Get_String(unknown_1c8,"DeployingAnim",unknown_string_83c55c,name,64);

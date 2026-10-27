@@ -70,7 +70,7 @@ void BulletClass::unknown_func_461de0(bool forced)
             } else if (Target != 0 && unknown_5d4c00(Target) < 0x2A) {
                 coord = Target->unknown_slot22();
                 if (Target->Kind_Of() == 6) {
-                    CoordStruct const &offset = ((UnknownBulletTargetBuilding *)Target)->Type->unknown_c48;
+                    CoordStruct const &offset = ((UnknownBulletTargetBuilding *)Target)->Type->TargetCoordOffset;
                     if (offset.X != 0 || offset.Y != 0 || offset.Z != 0) {
                         coord = ((ObjectClass *)Target)->unknown_slot40();
                     }

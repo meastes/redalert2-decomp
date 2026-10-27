@@ -27,7 +27,7 @@ void BuildingClass::unknown_44f8e0()
         if (Type->GapGenerator && !unknown_1fd) {
             unknown_slot235();
         }
-        if (Type->Powered && Type->unknown_c6c > 0 && Type->TogglePower) {
+        if (Type->Powered && Type->PowerDrain_c6c > 0 && Type->TogglePower) {
             unknown_44f730();
         }
     } else {
@@ -45,7 +45,7 @@ void BuildingClass::unknown_44f8e0()
                 unknown_slot235();
             }
         }
-        if (Type->Powered && Type->unknown_c6c > 0 && Type->TogglePower) {
+        if (Type->Powered && Type->PowerDrain_c6c > 0 && Type->TogglePower) {
             unknown_44f800();
         }
     }

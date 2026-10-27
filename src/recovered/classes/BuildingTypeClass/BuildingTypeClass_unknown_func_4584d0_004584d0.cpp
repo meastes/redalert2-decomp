@@ -4,7 +4,7 @@
 
 void BuildingTypeClass::unknown_func_4584d0(int index, int value0, int value1, int value2)
 {
-    unknown_c8c[index].unknown_00 = value0;
-    unknown_c8c[index].unknown_04 = value1;
-    unknown_c8c[index].unknown_08 = value2;
+    AnimFrames[index].unknown_00 = value0;
+    AnimFrames[index].unknown_04 = value1;
+    AnimFrames[index].unknown_08 = value2;
 }

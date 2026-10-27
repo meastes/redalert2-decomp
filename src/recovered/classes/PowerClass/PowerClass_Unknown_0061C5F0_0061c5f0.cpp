@@ -16,7 +16,7 @@ int PowerClass::Unknown_0061C5F0()
     int output = 0;
     for (int index = 0; index < house->Buildings.Count(); index++) {
         UnknownBuilding *building = house->Buildings[index];
-        drain += building->Type->unknown_c6c;
+        drain += building->Type->PowerDrain_c6c;
         output += building->Type->unknown_c68;
     }
     int total = output + drain;

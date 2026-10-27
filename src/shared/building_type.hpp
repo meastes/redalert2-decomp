@@ -181,7 +181,7 @@ public:
     CoordStruct HalfDamageSmokeLocation1;            // +0xBA4
     CoordStruct HalfDamageSmokeLocation2;            // +0xBB0
     int unknown_bbc;                                 // +0xBBC not constructed
-    double unknown_bc0;                              // +0xBC0 (a Get_Double value; CRC hashes it as a double)
+    double GateCloseDelay;                           // +0xBC0 GateCloseDelay= (CRC hashes it as a double)
     int LightVisibility;                             // +0xBC8 5000
     int LightIntensity;                              // +0xBCC LightIntensity= x 1000
     int LightRedTint;                                // +0xBD0 1000000 (LightRedTint= x 1000)
@@ -189,35 +189,36 @@ public:
     int LightBlueTint;                               // +0xBD8 LightBlueTint= x 1000
     Point2D PrimaryFirePixelOffset;                  // +0xBDC 0xFFFF
     Point2D SecondaryFirePixelOffset;                // +0xBE4 0xFFFF
-    OverlayTypeClass *unknown_bec;                   // +0xBEC ToOverlay= (art; swizzled by Load)
+    OverlayTypeClass *ToOverlay;                     // +0xBEC ToOverlay= (art; swizzled by Load)
     IsometricTileTypeClass *unknown_bf0;             // +0xBF0 the "ToTile" isometric tile type (cleared by Load)
     char BuildupFile[16];                             // +0xBF4 Buildup= name (first byte cleared in the constructor body)
-    int unknown_c04;                         // +0xC04 -1
-    int unknown_c08;                         // +0xC08 -1
-    int unknown_c0c;                         // +0xC0C -1
-    int unknown_c10;                         // +0xC10 -1
-    int unknown_c14;                         // +0xC14 -1
-    int unknown_c18;                         // +0xC18 -1
-    int unknown_c1c;                         // +0xC1C -1
-    char unknown_c20[24];                            // +0xC20 first byte cleared in the constructor body
+    int BuildupSound;                                // +0xC04 BuildupSound= (-1)
+    int PackupSound;                                 // +0xC08 PackupSound= (-1)
+    int CreateUnitSound;                             // +0xC0C CreateUnitSound= (-1)
+    int UnitEnterSound;                              // +0xC10 UnitEnterSound= (-1)
+    int UnitExitSound;                               // +0xC14 UnitExitSound= (-1)
+    int WorkingSound;                                // +0xC18 WorkingSound= (-1)
+    int NotWorkingSound;                             // +0xC1C NotWorkingSound= (-1)
+    char PowersUpBuilding[24];                       // +0xC20 PowersUpBuilding= (first byte cleared in the constructor body)
     UnitTypeClass *FreeUnit;                         // +0xC38 FreeUnit= (swizzled by Load)
     int unknown_c3c;                                 // +0xC3C -1
     int Adjacent;                                    // +0xC40 3
     int Factory;                                     // +0xC44
-    CoordStruct unknown_c48;                         // +0xC48 an offset from the center (BuildingClass slot 40)
-    CoordStruct unknown_c54;                         // +0xC54 an offset from the coordinate (BuildingClass slot 44)
+    CoordStruct TargetCoordOffset;                   // +0xC48 TargetCoordOffset= (added to the center by BuildingClass slot 40)
+    CoordStruct ExitCoord;                           // +0xC54 ExitCoord= (added to the coordinate by BuildingClass slot 44)
     Cell const *FoundationOutside;             // +0xC60 outer-cell list (set from Foundation= on load)
     int unknown_c64;                                 // +0xC64
     int Power;                                       // +0xC68
-    int unknown_c6c;                                 // +0xC6C
+    int PowerDrain_c6c;                              // +0xC6C a negative Power= (name a hypothesis)
     int ExtraPower;                                  // +0xC70
-    int unknown_c74;                                 // +0xC74
+    int ExtraPowerDrain_c74;                         // +0xC74 a negative ExtraPower= (name a hypothesis)
     int Foundation;                                  // +0xC78
     int Height;                                      // +0xC7C 2
     int OccupyHeight;                                // +0xC80 2
     int MidPoint;                                    // +0xC84
     int DoorStages;                                  // +0xC88
-    BuildingTriple unknown_c8c[6];                   // +0xC8C 0x0045 84D0 sets one (0, 1, 0 in the constructor body)
+    BuildingTriple AnimFrames[6];                    // +0xC8C [0] buildup (Load_Images), [1] AnimIdle=, [2] AnimActive=,
+                                                     //        [4] AnimAux1=, [5] AnimAux2= (art); 0x004584D0 sets one
     BuildingAnimStruct Anims[18];                    // +0xCD4 ActiveAnim .. IdleAnim (art INI)
     int Upgrades;                                    // +0x119C
     void *unknown_11a0;                              // +0x11A0
@@ -265,8 +266,8 @@ public:
     bool CanBeOccupied;                              // +0x121E
     int MaxNumberOccupants;                          // +0x1220
     bool ShowOccupantPips;                           // +0x1224
-    Point2D unknown_1228[10];                        // +0x1228 zero
-    Point2D unknown_1278[8];                         // +0x1278 zero
+    Point2D MuzzleFlash[10];                         // +0x1228 MuzzleFlash%d= (art; zero)
+    Point2D DamageFireOffset[8];                     // +0x1278 DamageFireOffset%d= (art; zero)
     Point2D QueueingCell;                            // +0x12B8 QueueingCell= (art)
     int NumberImpassableRows;                        // +0x12C0 -1
     Point2D AddOccupy[8];                            // +0x12C4 AddOccupy%d= (art; not constructed)

@@ -11,7 +11,7 @@ void BuildingClass::unknown_443d60(int state)
     if(unknown_42c==-1 || state==0 || unknown_a40774) {
         unknown_430=-1;
         unknown_42c=state;
-        BuildingTriple const *control=&Type->unknown_c8c[state];
+        BuildingTriple const *control=&Type->AnimFrames[state];
         if(unknown_a40774) {
             unknown_44c920(17,Health_Ratio()<=Rules->unknown_1368,unknown_554.Count()>0,0);
             if(unknown_a40774) {

@@ -9,14 +9,14 @@ int BuildingClass::unknown_449dd0()
     if (unknown_slot111() || !unknown_530) {
         return 0;
     }
-    int total = Type->unknown_c6c;
+    int total = Type->PowerDrain_c6c;
     if (unknown_539) {
-        total += Type->unknown_c74;
+        total += Type->ExtraPowerDrain_c74;
     }
     if (unknown_5c6) {
         for (int index = 0; index < 3; index++) {
             if (unknown_4c0[index]) {
-                total += ((BuildingTypeClass *)unknown_4c0[index])->unknown_c6c;
+                total += ((BuildingTypeClass *)unknown_4c0[index])->PowerDrain_c6c;
             }
         }
     }

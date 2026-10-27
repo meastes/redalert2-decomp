@@ -399,17 +399,17 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
         for (index = 0; index < MaxNumberOccupants; index++) {
             strcpy(key, "MuzzleFlash");
             _itoa(index, number, 10);
-            unknown_1228[index] = ArtINI.Get_Point(unknown_1c8, strcat(key, number), Point2D(0xFFFF, 0xFFFF));
-            if (unknown_1228[index] == Point2D(0xFFFF, 0xFFFF)) {
-                unknown_1228[index] = Point2D(0, 0);
+            MuzzleFlash[index] = ArtINI.Get_Point(unknown_1c8, strcat(key, number), Point2D(0xFFFF, 0xFFFF));
+            if (MuzzleFlash[index] == Point2D(0xFFFF, 0xFFFF)) {
+                MuzzleFlash[index] = Point2D(0, 0);
             }
         }
         for (index = 0; index < 8; index++) {
             strcpy(key, "DamageFireOffset");
             _itoa(index, number, 10);
-            unknown_1278[index] = ArtINI.Get_Point(unknown_1c8, strcat(key, number), Point2D(0xFFFF, 0xFFFF));
-            if (unknown_1278[index] == Point2D(0xFFFF, 0xFFFF)) {
-                unknown_1278[index] = Point2D(unknown_geometry_l.X, unknown_geometry_l.Y);
+            DamageFireOffset[index] = ArtINI.Get_Point(unknown_1c8, strcat(key, number), Point2D(0xFFFF, 0xFFFF));
+            if (DamageFireOffset[index] == Point2D(0xFFFF, 0xFFFF)) {
+                DamageFireOffset[index] = Point2D(unknown_geometry_l.X, unknown_geometry_l.Y);
                 break;
             }
         }
@@ -424,13 +424,13 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
         IsTemple = ini.Get_Bool(ID, "IsTemple", IsTemple);
         IsPlug = ini.Get_Bool(ID, "IsPlug", IsPlug);
         TogglePower = ini.Get_Bool(ID, "TogglePower", TogglePower);
-        unknown_c04 = Get_Sound(ini, ID, "BuildupSound", unknown_c04);
-        unknown_c08 = Get_Sound(ini, ID, "PackupSound", unknown_c08);
-        unknown_c0c = Get_Sound(ini, ID, "CreateUnitSound", unknown_c0c);
-        unknown_c14 = Get_Sound(ini, ID, "UnitExitSound", unknown_c14);
-        unknown_c10 = Get_Sound(ini, ID, "UnitEnterSound", unknown_c10);
-        unknown_c18 = Get_Sound(ini, ID, "WorkingSound", unknown_c18);
-        unknown_c1c = Get_Sound(ini, ID, "NotWorkingSound", unknown_c1c);
+        BuildupSound = Get_Sound(ini, ID, "BuildupSound", BuildupSound);
+        PackupSound = Get_Sound(ini, ID, "PackupSound", PackupSound);
+        CreateUnitSound = Get_Sound(ini, ID, "CreateUnitSound", CreateUnitSound);
+        UnitExitSound = Get_Sound(ini, ID, "UnitExitSound", UnitExitSound);
+        UnitEnterSound = Get_Sound(ini, ID, "UnitEnterSound", UnitEnterSound);
+        WorkingSound = Get_Sound(ini, ID, "WorkingSound", WorkingSound);
+        NotWorkingSound = Get_Sound(ini, ID, "NotWorkingSound", NotWorkingSound);
         UnitRepair = ini.Get_Bool(ID, "UnitRepair", UnitRepair);
         UnitReload = ini.Get_Bool(ID, "UnitReload", UnitReload);
         Cloning = ini.Get_Bool(ID, "Cloning", Cloning);
@@ -477,7 +477,7 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
             double value = ini.Get_Double(ID, "LightBlueTint", (double)(LightBlueTint / 1000));
             LightBlueTint = (int)(value * 1000.0 + 0.1);
         }
-        unknown_bc0 = ini.Get_Double(ID, "GateCloseDelay", unknown_bc0);
+        GateCloseDelay = ini.Get_Double(ID, "GateCloseDelay", GateCloseDelay);
         InvisibleInGame = ini.Get_Bool(ID, "InvisibleInGame", InvisibleInGame);
         if (InvisibleInGame) {
             Invisible = true;
@@ -485,7 +485,7 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
         }
         ini.Get_String(ID, "PowersUpBuilding", "", key, 24);
         if (strlen(key) != 0) {
-            strcpy(unknown_c20, key);
+            strcpy(PowersUpBuilding, key);
         }
         PowersUpToLevel = ini.Get_Int(ID, "PowersUpToLevel", PowersUpToLevel);
         BridgeRepairHut = ini.Get_Bool(ID, "BridgeRepairHut", BridgeRepairHut);
@@ -497,28 +497,28 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
         ICBMLauncher = ini.Get_Bool(ID, "ICBMLauncher", ICBMLauncher);
         Artillary = ini.Get_Bool(ID, "Artillary", Artillary);
         {
-            INIPoint3D offset = (INIPoint3D &)unknown_c48;
-            unknown_c48 = ini.Get_Point(ID, "TargetCoordOffset", offset);
+            INIPoint3D offset = (INIPoint3D &)TargetCoordOffset;
+            TargetCoordOffset = ini.Get_Point(ID, "TargetCoordOffset", offset);
         }
         {
-            INIPoint3D offset = (INIPoint3D &)unknown_c54;
-            unknown_c54 = ini.Get_Point(ID, "ExitCoord", offset);
+            INIPoint3D offset = (INIPoint3D &)ExitCoord;
+            ExitCoord = ini.Get_Point(ID, "ExitCoord", offset);
         }
         AIBuildThis = ini.Get_Bool(ID, "AIBuildThis", AIBuildThis);
         IsBaseDefense = ini.Get_Bool(ID, "IsBaseDefense", IsBaseDefense);
         IsThreatRatingNode = ini.Get_Bool(ID, "IsThreatRatingNode", IsThreatRatingNode);
         ConcentricRadialIndicator = ini.Get_Bool(ID, "ConcentricRadialIndicator", ConcentricRadialIndicator);
         RotCount = Turret ? 32 : 1;
-        Power = ini.Get_Int(ID, "Power", Power > 0 ? Power : -unknown_c6c);
+        Power = ini.Get_Int(ID, "Power", Power > 0 ? Power : -PowerDrain_c6c);
         if (Power < 0) {
-            unknown_c6c = -Power;
+            PowerDrain_c6c = -Power;
             Power = 0;
         } else {
-            unknown_c6c = 0;
+            PowerDrain_c6c = 0;
         }
-        ExtraPower = ini.Get_Int(ID, "ExtraPower", ExtraPower > 0 ? ExtraPower : -unknown_c74);
+        ExtraPower = ini.Get_Int(ID, "ExtraPower", ExtraPower > 0 ? ExtraPower : -ExtraPowerDrain_c74);
         if (ExtraPower < 0) {
-            unknown_c74 = -ExtraPower;
+            ExtraPowerDrain_c74 = -ExtraPower;
             ExtraPower = 0;
         }
         Height = ArtINI.Get_Int(unknown_1c8, "Height", Height);
@@ -529,7 +529,7 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
         ChargeAnim = ArtINI.Get_Bool(unknown_1c8, "ChargeAnim", ChargeAnim);
         IsAnimDelayedFire = ArtINI.Get_Bool(unknown_1c8, "IsAnimDelayedFire", IsAnimDelayedFire);
         DelayedFireDelay = ArtINI.Get_Int(unknown_1c8, "DelayedFireDelay", DelayedFireDelay);
-        unknown_bec = Get_Type(ArtINI, unknown_1c8, "ToOverlay", unknown_bec);
+        ToOverlay = Get_Type(ArtINI, unknown_1c8, "ToOverlay", ToOverlay);
         Foundation = ArtINI.Get_Foundation(unknown_1c8, "Foundation", Foundation);
         int foundation = ArtINI.Get_Foundation(ID, "Foundation", Foundation);
         if (foundation != 0) {
@@ -567,21 +567,21 @@ bool BuildingTypeClass::Read_INI(CCINIClass &ini)
             strcpy(BuildupFile, key);
         }
         unknown_func_458ea0(unknown_id_source_a3d290->Theater);
-        sprintf(triple_def, "%d,%d,%d", unknown_c8c[1].unknown_00, unknown_c8c[1].unknown_04, unknown_c8c[1].unknown_08);
+        sprintf(triple_def, "%d,%d,%d", AnimFrames[1].unknown_00, AnimFrames[1].unknown_04, AnimFrames[1].unknown_08);
         if (ArtINI.Get_String(unknown_1c8, "AnimIdle", triple_def, triple_out, 64) > 0) {
-            sscanf(triple_out, "%d,%d,%d", &unknown_c8c[1].unknown_00, &unknown_c8c[1].unknown_04, &unknown_c8c[1].unknown_08);
+            sscanf(triple_out, "%d,%d,%d", &AnimFrames[1].unknown_00, &AnimFrames[1].unknown_04, &AnimFrames[1].unknown_08);
         }
-        sprintf(triple_def, "%d,%d,%d", unknown_c8c[2].unknown_00, unknown_c8c[2].unknown_04, unknown_c8c[2].unknown_08);
+        sprintf(triple_def, "%d,%d,%d", AnimFrames[2].unknown_00, AnimFrames[2].unknown_04, AnimFrames[2].unknown_08);
         if (ArtINI.Get_String(unknown_1c8, "AnimActive", triple_def, triple_out, 64) > 0) {
-            sscanf(triple_out, "%d,%d,%d", &unknown_c8c[2].unknown_00, &unknown_c8c[2].unknown_04, &unknown_c8c[2].unknown_08);
+            sscanf(triple_out, "%d,%d,%d", &AnimFrames[2].unknown_00, &AnimFrames[2].unknown_04, &AnimFrames[2].unknown_08);
         }
-        sprintf(triple_def, "%d,%d,%d", unknown_c8c[4].unknown_00, unknown_c8c[4].unknown_04, unknown_c8c[4].unknown_08);
+        sprintf(triple_def, "%d,%d,%d", AnimFrames[4].unknown_00, AnimFrames[4].unknown_04, AnimFrames[4].unknown_08);
         if (ArtINI.Get_String(unknown_1c8, "AnimAux1", triple_def, triple_out, 64) > 0) {
-            sscanf(triple_out, "%d,%d,%d", &unknown_c8c[4].unknown_00, &unknown_c8c[4].unknown_04, &unknown_c8c[4].unknown_08);
+            sscanf(triple_out, "%d,%d,%d", &AnimFrames[4].unknown_00, &AnimFrames[4].unknown_04, &AnimFrames[4].unknown_08);
         }
-        sprintf(triple_def, "%d,%d,%d", unknown_c8c[5].unknown_00, unknown_c8c[5].unknown_04, unknown_c8c[5].unknown_08);
+        sprintf(triple_def, "%d,%d,%d", AnimFrames[5].unknown_00, AnimFrames[5].unknown_04, AnimFrames[5].unknown_08);
         if (ArtINI.Get_String(unknown_1c8, "AnimAux2", triple_def, triple_out, 64) > 0) {
-            sscanf(triple_out, "%d,%d,%d", &unknown_c8c[5].unknown_00, &unknown_c8c[5].unknown_04, &unknown_c8c[5].unknown_08);
+            sscanf(triple_out, "%d,%d,%d", &AnimFrames[5].unknown_00, &AnimFrames[5].unknown_04, &AnimFrames[5].unknown_08);
         }
         READ_ANIM(3, 3, "ActiveAnim")
         READ_ANIM(4, 4, "ActiveAnimTwo")

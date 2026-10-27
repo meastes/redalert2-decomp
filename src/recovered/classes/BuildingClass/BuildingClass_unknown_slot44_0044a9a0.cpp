@@ -11,9 +11,9 @@ static inline bool Coord_Differs(CoordStruct const &a, CoordStruct const &b)
 
 CoordStruct BuildingClass::unknown_slot44(int arg1)
 {
-    if (Coord_Differs(Type->unknown_c54, unknown_geometry_l)) {
+    if (Coord_Differs(Type->ExitCoord, unknown_geometry_l)) {
         CoordStruct coord = Coord;
-        return coord + Type->unknown_c54;
+        return coord + Type->ExitCoord;
     }
     return Center_Coord();
 }
