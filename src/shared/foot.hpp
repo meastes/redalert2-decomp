@@ -403,12 +403,8 @@ struct UnknownPathType {
     int Length;                                 // +0x08 facings in the buffer
     int unknown_0c[5];
 };
-// The path estimator at 0x008315C8 (0x0042AA30: the length of a path
-// between two cells for a unit; hypothesis).
-struct UnknownPathEstimator {
-    int Unknown_0042AA30(Cell const &from, Cell const &to, FootClass *foot, bool from_bridge, bool to_bridge, int arg6);
-};
-extern UnknownPathEstimator unknown_path_estimator_8315c8;
+// The path estimator at 0x008315C8: shared/path_estimator.hpp.
+#include "shared/path_estimator.hpp"
 // Movement zones by MovementZone (0x007A1200; hypothesis).
 extern int unknown_zone_table_7a1200[];
 
