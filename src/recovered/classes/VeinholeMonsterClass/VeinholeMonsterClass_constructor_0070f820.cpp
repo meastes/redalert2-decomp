@@ -14,7 +14,7 @@
 // @ref ?unknown_cells_428ac0@@YAHXZ=00428ac0
 // @ref ?unknown_veinhole_buffer_ad07a0@@3PAEA=00ad07a0
 
-VeinholeMonsterClass::VeinholeMonsterClass(NoInitClass const &noinit) : ObjectClass(noinit), unknown_a4(Frame), unknown_ac(0), unknown_d4(noinit)
+VeinholeMonsterClass::VeinholeMonsterClass(NoInitClass const &noinit) : ObjectClass(noinit), unknown_bc(noinit), unknown_d4(noinit)
 {
     Array.Add(this);
     unknown_a0 = new UnknownVeinNode[Rules_Vein_Node_Count()];

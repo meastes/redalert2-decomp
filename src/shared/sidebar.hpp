@@ -96,8 +96,14 @@ void Unknown_005A09E0();
 // The shape drawer (0x0049EEA0; shared/palette.hpp's declaration, which
 // this unit cannot include).
 struct ShapeFileStruct;
-// Plays a sound (0x00713DB0; shared/techno.hpp's declaration).
-void __fastcall Unknown_00713DB0(int sound, int flags, float volume, int arg4);
+// Plays a screen-layer sound at full volume (the play call is 0x00713DB0,
+// declared in shared/radar.hpp). Inline: TabClass::AI 0x006A0F30 spends its
+// inline budget on it (with a plain call the bar helpers' nested calls 0x006A0600
+// and 0x006A0D80 are inlined, as they are not in the original).
+inline void Unknown_Play_Sound(int sound)
+{
+    Unknown_00713DB0(sound, 1.0f, 0x2000, 0);
+}
 void __fastcall CC_Draw_Shape(Surface *surface, ConvertClass *drawer, ShapeFileStruct const *shape, int frame,
                               Point2D const &point, Rect const &window, int flags, int unknown8,
                               int unknown9, int unknown10, int brightness, int unknown12,

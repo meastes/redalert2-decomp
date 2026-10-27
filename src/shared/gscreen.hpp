@@ -95,6 +95,11 @@ extern bool unknown_flag_852fd7;                // shared/dsurface.hpp
 class UnknownObjectA3DC70 {
 public:
     void Unknown_005B5B30();
+    // Places the list (0x005B4C60; DisplayClass slot 42 passes the view's
+    // X + 3, Y, 6, 0x62, 0xE, -1, -1, 0, 0x14, 0x62 and its width - 6) and
+    // sets its width (0x005B5C60).
+    void Unknown_005B4C60(int x, int y, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int width);
+    void Unknown_005B5C60(int width);
 };
 extern UnknownObjectA3DC70 unknown_object_a3dc70;
 

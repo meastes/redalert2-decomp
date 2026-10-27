@@ -277,6 +277,9 @@ public:
     // the subzone vectors' growth steps, 0x0054B2E0, 0x0054FDA0, 0x0054EBD0
     // and the subzone tracking (0x00563D40, expanded inline) (0x005499C0).
     void Unknown_005499C0();
+    // The next cell of the walk over the local map rectangle kept in
+    // +0x118/+0x11C that passes 0x0055A660, or null at its end (0x0055A910).
+    CellClass *Unknown_0055A910();
     void Unknown_0054B2E0();                                    // 0x0054B2E0
     void Unknown_0054EBD0();                                    // 0x0054EBD0
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
@@ -344,7 +347,8 @@ public:
     int unknown_10c;                                            // +0x10C
     int unknown_110;                                            // +0x110
     CellClass **unknown_114;                                    // +0x114
-    char unknown_118[0x120 - 0x118];
+    int unknown_118;                                            // +0x118 X of the second cell walk (0x0055A910)
+    int unknown_11c;                                            // +0x11C Y
     int unknown_120;                                            // +0x120 (0x00832600) the map's first cell X (hypothesis: MapCellX)
     int unknown_124;                                            // +0x124 the first cell Y
     int unknown_128;                                            // +0x128 the width in cells
