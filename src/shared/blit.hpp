@@ -18,7 +18,21 @@ class RLEBlitter;
 // blitters (fields +0x00..+0x28; the names follow the use).
 class ZBuffer {
 public:
-    // Address of the value for screen point x, y (wraps at the ring end).
+    ZBuffer(Rect area); // original00410A60; by-value spelling hypothesis
+    ~ZBuffer(); // original00410BD0
+    void Clear_Region_00411090(unsigned short color, Rect area); // original00411090
+    // Copies an area-sized block of values, starting at the ring origin,
+    // into surface at the area's position (0x00410B40).
+    void Copy_To(::Surface &surface, Rect area);
+    // Stores value into count entries from pointer (0x00410BF0).
+    void Fill_Words(unsigned short *pointer, int count, unsigned short value);
+    // Scrolls the ring by dx columns and dy rows, clearing what is exposed
+    // to value (0x00410C50).
+    void Adjust(int dx, int dy, unsigned short value);
+    void Clear(unsigned short value);                   // 0x00411050
+    // Clears a screen rectangle of the ring to 0x7F (0x004110B0).
+    void Clear_Region_004110B0(Rect area);
+    // Address of the value for a screen point (wraps at the ring end).
     unsigned short *Get_Buffer_Ptr(Point2D point);       // 0x00411230, by value (ret 8)
     // Keep a scanline pointer inside the ring after advancing it.
     unsigned short *Wrap_Pointer(unsigned short *pointer) const {
@@ -44,6 +58,7 @@ public:
     int BufferSize;             // +0x20 ring size in bytes
     int MaxValue;               // +0x24
     int Width;                  // +0x28 values per row
+    int Height;                 // +0x2C; original allocation0x30
 };
 
 class ABuffer {
@@ -52,7 +67,16 @@ public:
     ABuffer(Rect area); // original 00775B80, by-value screen rectangle
     ~ABuffer(); // original 00775CF0
     void Clear(unsigned short color); // original 00776160
+    void Clear_Region_007761A0(unsigned short color, Rect area); // original 007761A0
+    // Copies an area-sized block of values, starting at the ring origin,
+    // into surface at the area's position (0x00775C60).
+    void Copy_To(::Surface &surface, Rect area);
+    // Scrolls the ring by dx columns and dy rows, clearing what is exposed
+    // to value (0x00775D60).
+    void Adjust(int dx, int dy, unsigned short value);
     void Clear_Region_007761C0(Rect area); // original 007761C0
+    // Stores value into count entries from pointer (0x00775D00).
+    void Fill_Words(unsigned short *pointer, int count, unsigned short value);
     unsigned short *Wrap_Pointer(unsigned short *pointer) const {
         if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
         return pointer;
