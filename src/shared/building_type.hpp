@@ -21,6 +21,7 @@
 #define RA2_SHARED_BUILDING_TYPE_HPP
 
 #include "shared/techno_type.hpp"
+#include "shared/building_type_list.hpp"
 #include "shared/rect.hpp"
 #include "shared/unknown_static_rect.hpp"
 
@@ -346,6 +347,5 @@ public:
 
 typedef char BuildingTypeClass_size_check[(sizeof(BuildingTypeClass) == 0x1418) ? 1 : -1];
 
-extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;   // 0x00A35CD8
 
 #endif

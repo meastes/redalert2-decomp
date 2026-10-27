@@ -234,7 +234,7 @@ public:
 };
 
 // Bink.cpp helpers and globals (names are hypotheses).
-int unknown_check_406f30();                     // 0x00406F30 sound available
+#include "shared/sound_available.hpp"
 void *unknown_directsound_40a6c0();             // 0x0040A6C0 the DirectSound object
 #include "shared/debug_printf.hpp"
 extern float unknown_volume_a40b48;             // 0x00A40B48 movie volume scale

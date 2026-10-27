@@ -2,8 +2,8 @@
 #include "shared/unknown_description_list.hpp"
 #include "shared/quoted_printable.hpp"
 #include "shared/crt_string.hpp"
+#include "shared/debug_printf.hpp"
 extern "C" char *__cdecl strncpy(char *destination, char const *source, unsigned int count);
-void __cdecl Debug_Printf(char const *format, ...);
 extern char const unknown_set_campaign_log_007d4ff8[];
 // @ref _strncpy=007823d0
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0

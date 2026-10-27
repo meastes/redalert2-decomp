@@ -14,9 +14,9 @@
 // @ref ?Audio_Thread_Running@@3HA=008315a8
 // @ref ?Audio_Thread_Users@@3HC=00831588
 #include "shared/audio.hpp"
+#include "shared/debug_printf.hpp"
 
 extern HWND MainWindow;                                             // 0x00B263D8
-void __cdecl Debug_Printf(char const *format, ...);                 // 0x004068F0
 
 HRESULT __fastcall Audio_DS_Init(AudioDriver *driver)
 {

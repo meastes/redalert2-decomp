@@ -6,8 +6,8 @@
 // @ref ??_C@_04KCBC@Read?$AA@=007ccdd4
 // @ref ??_C@_05DHHK@Write?$AA@=007ccddc
 #include "shared/audio.hpp"
+#include "shared/debug_printf.hpp"
 
-void __cdecl Debug_Printf(char const *format, ...);                 // 0x004068F0
 
 AudioQueue *__fastcall Audio_Ring_Acquire(AudioStream *ring, int index)
 {

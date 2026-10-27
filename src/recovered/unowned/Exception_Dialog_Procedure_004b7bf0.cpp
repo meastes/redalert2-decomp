@@ -1,10 +1,10 @@
 #include "shared/win32_api.hpp"
+#include "shared/debug_printf.hpp"
 WIN32_IMPORT BOOL WINAPI SetDlgItemTextA(HWND window,int item,LPCSTR text);
 WIN32_IMPORT HWND WINAPI SetFocus(HWND window);
 WIN32_IMPORT BOOL WINAPI ShowWindow(HWND window,int command);
 WIN32_IMPORT BOOL WINAPI EndDialog(HWND window,int result);
 WIN32_IMPORT int WINAPI MessageBoxA(HWND window,LPCSTR text,LPCSTR caption,UINT type);
-void __cdecl Debug_Printf(char const *,...);
 void __fastcall Unknown_Center_Window_00737080(HWND child,HWND parent);
 void __fastcall Unknown_Dialog_Added_00522b20(HWND window);
 void __fastcall Unknown_Dialog_Removed_00522b80(HWND window);

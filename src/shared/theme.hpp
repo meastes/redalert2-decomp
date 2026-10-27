@@ -6,8 +6,7 @@
 // swap code saves +0x04, falling back to +0x08, to restart the music after a
 // disk change. 0x006E7AF0 (no arguments) is called after THEME.MIX has been
 // reopened (hypothesis: rescans the theme list). Names are Westwood's RA1
-// vocabulary, not verified on this binary. shared/movie_globals.hpp's
-// ThemeClass declaration (Unknown_006E7E20) would move here.
+// vocabulary, not verified on this binary.
 #ifndef RA2_SHARED_THEME_HPP
 #define RA2_SHARED_THEME_HPP
 

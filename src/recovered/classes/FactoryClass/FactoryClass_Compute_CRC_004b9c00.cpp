@@ -1,7 +1,7 @@
 #define VECTOR_IMPLEMENT_DYNAMIC_ACCESSORS
 #include "shared/factory_class.hpp"
 #include "shared/house.hpp"
-void __cdecl Debug_Printf(char const *format, ...);
+#include "shared/debug_printf.hpp"
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
 // @ref ??RWWCRCEngine@@QAEX_N@Z=00493e80
 // @ref ??RWWCRCEngine@@QAEXJ@Z=00493f30

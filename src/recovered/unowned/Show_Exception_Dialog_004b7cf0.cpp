@@ -1,4 +1,5 @@
 #include "shared/win32_api.hpp"
+#include "shared/debug_printf.hpp"
 struct DLGTEMPLATE;
 typedef int (WINAPI *ExceptionDialogProc)(HWND,UINT,WPARAM,LPARAM);
 WIN32_IMPORT BOOL WINAPI AllocConsole();
@@ -7,7 +8,6 @@ WIN32_IMPORT void WINAPI Sleep(DWORD delay);
 WIN32_IMPORT void WINAPI ExitProcess(UINT status);
 WIN32_IMPORT int WINAPI DialogBoxIndirectParamA(HANDLE instance,DLGTEMPLATE const *dialog,HWND owner,ExceptionDialogProc procedure,LPARAM parameter);
 WIN32_IMPORT int WINAPI DialogBoxParamA(HANDLE instance,LPCSTR name,HWND owner,ExceptionDialogProc procedure,LPARAM parameter);
-void __cdecl Debug_Printf(char const *,...);
 void __cdecl Unknown_00522e10();
 void *__fastcall Load_Resource_004954e0(unsigned int id,LPCSTR type);
 int __stdcall Exception_Dialog_Procedure_004b7bf0(HWND,UINT,WPARAM,LPARAM);

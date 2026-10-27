@@ -58,7 +58,7 @@ extern Surface *unknown_surface_839950;         // 0x00839950
 // Screen pixel format shifts (0x00852FB8-0x00852FCC): shared/hicolor.hpp.
 #include "shared/hicolor.hpp"
 
-int unknown_check_406f30();                     // 0x00406F30 (result unused here; other callers test EAX)
+#include "shared/sound_available.hpp"
 #include "shared/debug_printf.hpp"
 extern "C" unsigned int __cdecl wcslen(unsigned short const *string);   // 0x00783605
 

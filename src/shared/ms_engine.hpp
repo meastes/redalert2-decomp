@@ -81,7 +81,7 @@ extern HWND MainWindow;                         // 0x00B263D8
 void unknown_481fb0();                          // 0x00481FB0 once per frame
 void unknown_4961d0();                          // 0x004961D0 once per frame
 void unknown_5b5ee0();                          // 0x005B5EE0 once per frame and while inactive
-int unknown_check_406f30();                     // 0x00406F30 sound available (callers test EAX)
+#include "shared/sound_available.hpp"
 #include "shared/debug_printf.hpp"
 extern "C" int __cdecl _stricmp(char const *left, char const *right);  // 0x00781F20
 
