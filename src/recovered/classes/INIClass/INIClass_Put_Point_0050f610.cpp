@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Point(Wstring const &section, Wstring const &entry, INIPoint2D const &value)
 {
-    return Put_Point((char const *)section, (char const *)entry, value);
+    return Put_Point(section.Peek_Buffer(), entry.Peek_Buffer(), value);
 }

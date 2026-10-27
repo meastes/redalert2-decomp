@@ -8,7 +8,7 @@
 void Wstring::Trim_Trailing(Wstring const &characters)
 {
     unsigned index = Length();
-    while (index-- && strchr(characters, Buffer[index])) {
+    while (index-- && strchr(characters.Peek_Buffer(), Buffer[index])) {
     }
     index++;
     char const *source = "";
@@ -22,5 +22,5 @@ void Wstring::Trim_Trailing(Wstring const &characters)
         strncpy(result.Buffer, source, index);
     }
     result.Buffer[index] = '\0';
-    *this = (char const *)result;
+    *this = result.Peek_Buffer();
 }

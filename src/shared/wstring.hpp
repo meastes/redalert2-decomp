@@ -92,7 +92,10 @@ public:
     // Character at `index`, or 0 past the end (three identical copies; the
     // two operator names are placeholders for the second and third).
     char Get_Char(unsigned index) const;                // 0x0076E700
-    operator char const *() const;                      // 0x0076E730
+    // A second copy of Get (0x0076E730). Not a conversion operator: the original
+    // calls INIClass's Wstring overloads with string literals, which an implicit
+    // char const * conversion would make ambiguous (Sched29).
+    char const *Peek_Buffer() const;                    // 0x0076E730
     char operator[](unsigned index) const;              // 0x0076E740
     char operator()(unsigned index) const;              // 0x0076E770
     unsigned Length() const;                            // 0x0076E7A0

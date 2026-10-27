@@ -3,5 +3,5 @@
 
 bool Wstring::Contains_Any(Wstring const &characters) const
 {
-    return Contains_Any((char const *)characters);
+    return Contains_Any(characters.Peek_Buffer());
 }

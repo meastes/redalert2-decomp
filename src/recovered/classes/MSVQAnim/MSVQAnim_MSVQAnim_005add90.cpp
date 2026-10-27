@@ -14,7 +14,7 @@ MSVQAnim::MSVQAnim(Wstring const &name, Surface *surface, DynamicVectorClass<MSA
     Done(false)
 {
     if (name != 0 && surface != 0) {
-        Movie = VQA_Unknown_005A1010(name, surface, Rect(0, 0, 0, 0), Rect(0, 0, 0, 0),
+        Movie = VQA_Unknown_005A1010(name.Peek_Buffer(), surface, Rect(0, 0, 0, 0), Rect(0, 0, 0, 0),
                                      (int)(unknown_volume_a40b44 * 255.0), 0);
         if (Movie != 0) {
             Movie->Source = Rect((surface->Get_Width() - 640) / 2, (surface->Get_Height() - 400) / 2, 640, 400);

@@ -37,7 +37,7 @@ HRESULT __stdcall CNetUtilEventSink::OnNewNick(HRESULT result, char const *messa
                 unknown_wstring_b26cb8 = nick;
                 unknown_password_b2a63c = password;
                 HWND edit = GetDlgItem(dialog, 0x72c);
-                SendMessageA(edit, 0x4b4, 0, (LPARAM)(char const *)unknown_password_b2a63c);
+                SendMessageA(edit, 0x4b4, 0, (LPARAM)unknown_password_b2a63c.Peek_Buffer());
                 unknown_7fd374 = true;
                 EnableWindow(GetDlgItem(dialog, 0x539), true);
                 if (!alternate) {

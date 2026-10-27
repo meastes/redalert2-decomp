@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Vector(Wstring const &section, Wstring const &entry, INIVector3 const &value)
 {
-    return Put_Vector((char const *)section, (char const *)entry, value);
+    return Put_Vector(section.Peek_Buffer(), entry.Peek_Buffer(), value);
 }

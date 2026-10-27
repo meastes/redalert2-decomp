@@ -4,5 +4,5 @@
 
 int INIClass::Get_Int(Wstring const &section, Wstring const &entry, int defvalue) const
 {
-    return Get_Int((char const *)section, (char const *)entry, defvalue);
+    return Get_Int(section.Peek_Buffer(), entry.Peek_Buffer(), defvalue);
 }

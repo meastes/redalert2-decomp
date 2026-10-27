@@ -606,7 +606,7 @@ public:
         WOL::User *user = 0;
         for (int i = 0; i < Count; ++i) {
             Get(user, i);
-            if (!_stricmp(name, user->name)) return i;
+            if (!_stricmp(name.Peek_Buffer(), user->name)) return i;
         }
         return -1;
     }

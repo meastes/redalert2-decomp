@@ -4,5 +4,5 @@
 
 int INIClass::Entry_Count(Wstring const &section) const
 {
-    return Entry_Count((char const *)section);
+    return Entry_Count(section.Peek_Buffer());
 }
