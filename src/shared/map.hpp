@@ -179,6 +179,27 @@ public:
     CellClass *Unknown_0055A490();
     bool Unknown_0054E580(Cell cell, int arg2);     // 0x0054E580
     void Unknown_00559FD0();                        // 0x00559FD0
+    // Lets every cell refresh (0x0047C8A0) and clears the visibility bits of
+    // those with +0x130 not negative, then the 0x00559FD0 tail (0x0055A070).
+    void Unknown_0055A070();
+    // Once per game (player +0x188 clear): covers every cell of the global
+    // Map (visibility bits set, +0x130/+0x134 cleared) between DisplayClass
+    // 0x0049E000 and 0x0049DE00, and redraws (0x0055A120).
+    void Unknown_0055A120();
+    // The test of 0x0055A660 against a given rectangle instead of the local
+    // map rectangle (0x0055A840).
+    bool Unknown_0055A840(Rect const &rect, Cell const &cell, bool flag);
+    // Rebuilds the three subzone tracking vectors (each cleared, then
+    // 0x00563D80 with its index, from 2 down) and resets the path estimator
+    // (0x00563D40).
+    void Unknown_00563D40();
+    void Unknown_00563D80(int index);                   // 0x00563D80
+    // Runs 0x00564B60 with arg on every zone connection whose +0x08 is set
+    // (0x00564B20).
+    void Unknown_00564B20(int arg);
+    void Unknown_00564B60(ZoneConnectionClass *connection, int arg);   // 0x00564B60
+    // Lowers +0x144 to value, not below 0 (0x0056A870).
+    void Unknown_0056A870(int value);
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0
