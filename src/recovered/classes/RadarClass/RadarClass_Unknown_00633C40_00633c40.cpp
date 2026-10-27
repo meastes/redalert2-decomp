@@ -13,7 +13,7 @@
 // @ref ?Unknown_00716940@@YAXXZ=00716940
 // @ref ?Unknown_00716950@@YAXXZ=00716950
 // @ref ?unknown_int_af8fe8@@3HA=00af8fe8
-// @ref ?Unknown_0053D820@UnknownRulesThemeView@@QAIXXZ=0053d820
+// @ref ?unknown_set_frame_rate_0053d820@@YIXH@Z=0053d820
 
 void RadarClass::Unknown_00633C40()
 {
@@ -45,7 +45,7 @@ void RadarClass::Unknown_00633C40()
         Unknown_00633000(3, false);
         unknown_14bc.Unknown_00406070();
         unknown_14bc.Unknown_00406100(Unknown_00713DB0(Rules->unknown_618, 1.0f, 0x2000, 0), 0);
-        Rules->unknown_004->Unknown_0053D820();
+        unknown_set_frame_rate_0053d820(Rules->DetailMinFrameRateMovie);
         break;
     }
 }

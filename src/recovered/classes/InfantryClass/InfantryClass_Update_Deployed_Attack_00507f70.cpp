@@ -49,7 +49,7 @@ int InfantryClass::Update_Deployed_Attack_00507f70()
     } else {
         if (!Owning_House()->Unknown_004F52F0() && Type->Deployer && Type->DeployFire &&
             Type->UndeployDelay <= -1 && unknown_494 == 0 &&
-            Rules->unknown_c24[House->unknown_c8] + unknown_ac < Frame) {
+            Rules->AIAutoDeployFrameDelay[House->unknown_c8] + unknown_ac < Frame) {
             if (unknown_1b0 != 0) {
                 if (Coord_Cell(unknown_1b0->Center_Coord()) != Coord_Cell(Center_Coord())) {
                     return -1;

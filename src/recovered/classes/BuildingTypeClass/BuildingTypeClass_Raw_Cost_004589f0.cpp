@@ -9,9 +9,9 @@ template<class T> inline T Maximum_Cost(T first,T second) { return first>second 
 int BuildingTypeClass::Raw_Cost() const
 {
     int value=TechnoTypeClass::Raw_Cost();
-    TechnoTypeClass *first_type=Rules->unknown_a0c[0];
+    TechnoTypeClass *first_type=(TechnoTypeClass *)Rules->PadAircraft[0];
     if(this==first_type->Dock[0] && !Rules->unknown_142c) {
-        int second_cost=Rules->unknown_a0c[1]->Raw_Cost();
+        int second_cost=((TechnoTypeClass *)Rules->PadAircraft[1])->Raw_Cost();
         int first_cost=first_type->Raw_Cost();
         int average=(int)((unsigned int)first_cost+(unsigned int)second_cost)/2;
         value=(int)((unsigned int)value-(unsigned int)average);

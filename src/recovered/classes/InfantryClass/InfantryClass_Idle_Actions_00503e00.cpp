@@ -69,8 +69,8 @@ bool InfantryClass::unknown_slot258()
     if (unknown_slot257()) {
         // Rules +0x1378 is read as a double; the current shared header pads it.
         unknown_130 = CDTimerClass<FrameTimerClass>((long)Infantry_Idle_Interval(
-            *reinterpret_cast<double const *>(Rules->unknown_1378) * 450.0,
-            *reinterpret_cast<double const *>(Rules->unknown_1378) * 1800.0));
+            Rules->IdleActionFrequency * 450.0,
+            Rules->IdleActionFrequency * 1800.0));
         if (Type->Fraidycat && !House->Unknown_004F52F0() && unknown_5bc > 50) {
             unknown_slot87(unknown_invalid_coord_a410f8, true, false);
             return true;

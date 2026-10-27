@@ -19,7 +19,7 @@ Cell RadarClass::unknown_cell_ab6330;
 ShapeButtonClass RadarClass::unknown_button_ab63e8;
 CoordStruct RadarClass::unknown_coord_ab6370;
 ShapeButtonClass RadarClass::unknown_button_ab6380;
-// @ref _$E55=0062ed20
+// @ref _$E61=0062ed20
 // @ref _$E61=0062ed70
 // @ref _$E66=0062edc0
 // @ref _$S56=00ab6308

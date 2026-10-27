@@ -8,7 +8,7 @@
 
 bool AircraftClass::unknown_slot20() const
 {
-    if (Type == Rules->unknown_434 || Type == Rules->unknown_464) {
+    if (Type == Rules->V3Rocket.Type || Type == Rules->DMisl.Type) {
         return !Locomotor.Checked()->Is_Moving_Now();
     }
     return FootClass::unknown_slot20();
