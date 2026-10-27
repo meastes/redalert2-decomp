@@ -209,15 +209,21 @@ class CanonicalAudit(Audit):
                         population['inventory_sha256'], population['gaps_sha256'],
                         dependency_headers(self, list(candidates.values())), (inventory, gaps))
 
-    def verify_fresh(self, destination, compiled_groups):
+    def verify_fresh(self, destination, compiled_groups, complete=True):
         # Full-file equality can hide omitted source behind original scaffold.
         # Require the complete canonical plan before any object is accepted.
+        # A partial check (apply_rename.py) still compiles whole canonical units.
         expected = {}
         separate = separate_unit_populations(self.catalog)
         for row in sorted(self.catalog['regions'], key=lambda r: r['source_order']):
             expected.setdefault(compile_group_key(row, separate), []).append(row)
-        require([rows for rows, _ in compiled_groups] == list(expected.values()),
-                'Fresh compile groups differ from complete canonical source plan')
+        if complete:
+            require([rows for rows, _ in compiled_groups] == list(expected.values()),
+                    'Fresh compile groups differ from complete canonical source plan')
+        else:
+            require(compiled_groups and all(rows == expected.get(compile_group_key(rows[0], separate))
+                                            for rows, _ in compiled_groups),
+                    'Fresh compile groups are not whole canonical units')
         runtime = []
         for index, (rows, object_path) in enumerate(compiled_groups):
             data = object_path.read_bytes()
@@ -248,7 +254,9 @@ class CanonicalAudit(Audit):
                         frozen_padding_bytes=sum(r['padding_bytes'] for r in runtime),
                         full_extent_bytes=sum(r['full_extent_bytes'] for r in runtime))
         path = destination/'fresh-accepted.json'
-        path.write_text(json.dumps(manifest, indent=2)+'\n')
+        # Unindented: each row carries its population's reference table, and
+        # the indenting encoder took most of the verification time.
+        path.write_text(json.dumps(manifest)+'\n')
         result = self.audit(path)
         (destination/'fresh-verification.json').write_text(json.dumps(result, indent=2)+'\n')
         return manifest

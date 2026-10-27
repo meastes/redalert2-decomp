@@ -23,7 +23,7 @@
 // @ref ?Init@TechnoClass@@UAEXXZ=006c1c50
 // @ref ?unknown_713520@UnknownTechnoPair@@QAEX_N@Z=00713520
 // @ref ?unknown_6d83f0@TechnoClass@@QAEXH@Z=006d83f0
-// @ref ?unknown_techno_index_abff58@@3V?$UnknownIndexClass@JPAVTechnoClass@@@@A=00abff58
+// @ref ?unknown_object_index_abff58@@3V?$UnknownIndexClass@JPAVObjectClass@@@@A=00abff58
 
 UnitClass::UnitClass(UnitTypeClass *type, HouseClass *house) :
     FootClass(house),
@@ -82,5 +82,5 @@ UnitClass::UnitClass(UnitTypeClass *type, HouseClass *house) :
             unknown_6d83f0(0);
         }
     }
-    unknown_techno_index_abff58.Add_Index(Fetch_ID(), this);
+    unknown_object_index_abff58.Add_Index(Fetch_ID(), this);
 }

@@ -124,7 +124,7 @@ extern int unknown_ini_format_a40d24;
 
 // The object index keyed by Fetch_ID (0x00ABFF58; buildings and terrain
 // objects join it; the Building worker's header calls it
-// unknown_techno_index_abff58 with its own index template).
+// unknown_object_index_abff58 with its own index template).
 extern IndexClass<long, ObjectClass *> unknown_object_index_abff58;
 
 // The list of terrain objects (0x00A40940; defined by the unit at 0x004D2BA0).
