@@ -272,6 +272,13 @@ public:
     bool Unknown_00550CF0(Cell const &cell, int width, int height, int speed, int arg5, int arg6, int arg7, bool arg8, bool no_overlay);
     void Unknown_00566F90(ZoneConnectionClass *connection);     // 0x00566F90
     void Unknown_005688A0(DynamicVectorClass<Cell> &cells);    // 0x005688A0
+    // Rebuilds the zone data for the map size: the +0x64 and +0x6C arrays
+    // ((width + height + 1) squared elements), the path estimator's size,
+    // the subzone vectors' growth steps, 0x0054B2E0, 0x0054FDA0, 0x0054EBD0
+    // and the subzone tracking (0x00563D40, expanded inline) (0x005499C0).
+    void Unknown_005499C0();
+    void Unknown_0054B2E0();                                    // 0x0054B2E0
+    void Unknown_0054EBD0();                                    // 0x0054EBD0
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0

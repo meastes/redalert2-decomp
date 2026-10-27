@@ -14,11 +14,7 @@
 // The cell value meaning "no cell" (0x00AC01E8).
 extern Cell unknown_cell_ac01e8;
 
-// Member-wise sum of two cells (inline; coord.hpp has none).
-inline Cell operator+(Cell const &a, Cell const &b)
-{
-    return Cell(a.X + b.X, a.Y + b.Y);
-}
+// Member-wise sum of two cells: shared/coord.hpp.
 
 // A building type's flag at +0xBF0 (view).
 struct UnknownBuildingTypeBF0View {

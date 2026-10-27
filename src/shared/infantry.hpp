@@ -243,7 +243,7 @@ inline bool Is_Busy_Sequence(int sequence)
 // The cell offsets of the eight facings (0x00851A70; Westwood's AdjacentCell).
 #ifndef RA2_ADJACENT_CELL
 #define RA2_ADJACENT_CELL
-extern Cell const AdjacentCell[8];
+#include "shared/adjacent_cell.hpp"
 // The cell next to `cell` toward an 8-way facing.
 inline Cell Adjacent_Cell(Cell const &cell, int facing)
 {
