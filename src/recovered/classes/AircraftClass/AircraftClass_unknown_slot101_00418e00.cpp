@@ -7,7 +7,7 @@
 #include "shared/aircraft.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Map@@3VMouseClass@@A=008324e0
-// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@H@Z=0055a740
+// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@_N@Z=0055a740
 // @ref ?Unknown_00568140@MapClass@@QAE_NABUCoordStruct@@@Z=00568140
 // @ref ?Unknown_006BA990@TeamClass@@QAE_NXZ=006ba990
 // @ref ?Is_Ally@HouseClass@@QBE_NPBV1@@Z=004e5540

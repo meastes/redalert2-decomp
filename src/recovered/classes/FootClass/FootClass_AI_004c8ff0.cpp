@@ -13,7 +13,7 @@
 #include "shared/techno_map.hpp"
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
 // @ref ?Unknown_0054A550@MapClass@@QAEXABUCoordStruct@@HHH@Z=0054a550
-// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@H@Z=0055a740
+// @ref ?Unknown_0055A740@MapClass@@QAE_NPAVCellClass@@_N@Z=0055a740
 // @ref ?AI@TechnoClass@@UAEXXZ=006c74c0
 // @ref ?Frame@@3HA=00a40d2c
 // @ref ?Unknown_0047CE70@UnknownCellClass@@QAEHXZ=0047ce70
