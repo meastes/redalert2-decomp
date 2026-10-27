@@ -42,7 +42,8 @@ public:
     int unknown_000;                            // +0x000 flags (0x1000: AircraftClass slot 70)
     char unknown_004[0x60C - 0x4];
     int Difficulty;                             // +0x60C (0 easy, 1 normal, 2 hard; hypothesis)
-    char unknown_610[0x7C8 - 0x610];
+    int unknown_610;                            // +0x610 (the difficulty of computer houses; hypothesis)
+    char unknown_614[0x7C8 - 0x614];
     CDTimerClass<FrameTimerClass> MissionTimer; // +7c8,original countdown
     char unknown_7d4[0x838 - 0x7D4];
     int Theater;                                // +0x838 (theater index; hypothesis)

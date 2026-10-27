@@ -302,6 +302,11 @@ public:
     int unknown_func_4e63f0(int kind, int index, bool naval);   // 0x004E63F0
     bool unknown_func_4e7070(TechnoClass *builder, BuildingClass *building);   // 0x004E7070
     bool Write_INI(CCINIClass &ini);                       // 0x004EC230
+    // Makes the houses listed in [Houses] (or one per house type when there
+    // are none) and reads each house's section (0x004EBA20; name hypothesis).
+    static void __fastcall Read_Scenario_INI(CCINIClass &ini);
+    bool Read_INI(CCINIClass &ini);                        // 0x004EBBB0 (the house's own section)
+    int Assign_Handicap(int difficulty);                   // 0x004E2E40 (sets +0xC8; returns the old value; name after TS)
     static void __fastcall Write_Scenario_INI(CCINIClass &ini);   // 0x004EC180
     BuildingClass *unknown_func_4e5160();                  // 0x004E5160 (the storage building with most free room)
     void unknown_func_4e7df0();                            // 0x004E7DF0 (destroys every techno the house owns)
