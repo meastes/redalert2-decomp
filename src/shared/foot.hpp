@@ -122,7 +122,7 @@ public:
     virtual void unknown_slot103(CoordStruct const &coord);     // slot 103 0x004CA160
     virtual bool unknown_slot154();                             // slot 154 0x004CA6A0
     virtual int unknown_slot177();                              // slot 177 0x004C9A10 (ILocomotion::Z_Gradient)
-    virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);    // slot 77 0x004C69F0
+    virtual bool unknown_slot77(int arg1, int arg2, int arg3, bool arg4);    // slot 77 0x004C69F0
     virtual int unknown_slot126();                              // slot 126 0x004C44C0
     virtual int unknown_slot130();                              // slot 130 0x004C5900
     virtual int unknown_slot137();                              // slot 137 0x004C8D70 (MissionClass's)
@@ -142,8 +142,8 @@ public:
     virtual void AI();  // slot 23 0x004C8FF0
     virtual int unknown_slot25(bool arg1, int arg2);  // slot 25 0x004C8FA0
     virtual void *unknown_slot26();  // slot 26 0x004CD650
-    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);  // slot 27 0x004CC650
-    virtual int unknown_slot28(ObjectClass *object, int arg2);  // slot 28 0x004CC740
+    virtual int unknown_slot27(Cell const *cell, bool arg2, bool arg3);  // slot 27 0x004CC650
+    virtual int unknown_slot28(ObjectClass *object, bool arg2);  // slot 28 0x004CC740
     virtual bool unknown_slot37();  // slot 37 0x004C8940
     virtual bool unknown_slot46(int arg1);  // slot 46 0x004CC4B0
     virtual bool unknown_slot52();  // slot 52 0x004C9BD0
@@ -152,7 +152,7 @@ public:
     virtual void unknown_slot60();  // slot 60 0x004CCE40
     virtual void unknown_slot67(int arg1, int arg2);  // slot 67 0x004C9BC0
     virtual bool unknown_slot71(int arg1);  // slot 71 0x004C2E60
-    virtual bool unknown_slot78(int arg1, int arg2, int arg3);  // slot 78 0x004C61A0
+    virtual bool unknown_slot78(int arg1, int arg2, bool arg3);  // slot 78 0x004C61A0
     virtual void unknown_slot82(int arg1);  // slot 82 0x004CD3F0
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x004C6000
     virtual void unknown_slot93(int arg1);  // slot 93 0x004C7220

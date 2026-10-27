@@ -1,4 +1,4 @@
-// int AircraftClass::unknown_slot28(ObjectClass *object, int arg2) (0x004175A0)
+// int AircraftClass::unknown_slot28(ObjectClass *object, bool arg2) (0x004175A0)
 // The action against an object (hypothesis: What_Action): the foot's
 // answer, adjusted. An airport-bound aircraft does not use action 0x1A. A
 // player's carryall picks up (0x11) an allied empty unit when not carrying,
@@ -15,7 +15,7 @@
 #include "shared/unknown_geometry.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Rules@@3PAVRulesClass@@A=00839848
-// @ref ?unknown_slot28@FootClass@@UAEHPAVObjectClass@@H@Z=004cc740
+// @ref ?unknown_slot28@FootClass@@UAEHPAVObjectClass@@_N@Z=004cc740
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
 // @ref ?Is_Ally@HouseClass@@QBE_NPBVTechnoClass@@@Z=004e5580
 // @ref ?Unknown_00636ED0@RadioClass@@QBE_NPAVTechnoClass@@@Z=00636ed0
@@ -33,7 +33,7 @@ public:
     UnknownAircraftBuilding *Unknown_004717B0();    // 0x004717B0 (the building in the cell)
 };
 
-int AircraftClass::unknown_slot28(ObjectClass *object, int arg2)
+int AircraftClass::unknown_slot28(ObjectClass *object, bool arg2)
 {
     int action = FootClass::unknown_slot28(object, arg2);
     if (action == 8) {

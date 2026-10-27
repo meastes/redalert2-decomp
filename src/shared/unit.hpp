@@ -85,8 +85,8 @@ public:
     virtual int Size_Of() const { return sizeof(UnitClass); }         // slot 12 0x0070A280 (inline)
     virtual void Compute_CRC(WWCRCEngine &crc) const;                 // slot 13 0x00707DF0
     virtual void AI();                                                // slot 23 0x006FB100
-    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);         // slot 27 0x007041F0
-    virtual int unknown_slot28(ObjectClass *object, int arg2);                 // slot 28 0x00703BD0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, bool arg3);         // slot 27 0x007041F0
+    virtual int unknown_slot28(ObjectClass *object, bool arg2);                 // slot 28 0x00703BD0
     virtual bool unknown_slot31();                                    // slot 31 0x00709A00
     virtual ObjectTypeClass *Class_Of() const;                        // slot 33 0x00705020
     virtual wchar_t const *unknown_slot35();                                 // slot 35 0x0070A0E0
@@ -100,8 +100,8 @@ public:
     virtual void unknown_slot59(CoordStruct const &coord);                             // slot 59 0x007079E0
     virtual bool unknown_slot63(Rect *bounds, bool arg2, bool arg3);  // slot 63 0x006FF350
     virtual void unknown_slot67(int arg1, int arg2);                  // slot 67 0x00700E70
-    virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);  // slot 77 0x006FD610
-    virtual bool unknown_slot78(int arg1, int arg2, int arg3);        // slot 78 0x006FD5A0
+    virtual bool unknown_slot77(int arg1, int arg2, int arg3, bool arg4);  // slot 77 0x006FD610
+    virtual bool unknown_slot78(int arg1, int arg2, bool arg3);        // slot 78 0x006FD5A0
     virtual int unknown_slot86(int *damage, int distance, WarheadTypeClass *warhead, TechnoClass *source, bool forced, int arg6);  // slot 86 0x006FCA30
     virtual void unknown_slot87(CoordStruct const &source, bool forced, bool nokidding);        // slot 87 0x007072D0
     virtual void unknown_slot93(int arg1);                            // slot 93 0x006FE610

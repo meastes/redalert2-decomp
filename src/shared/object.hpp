@@ -164,8 +164,8 @@ public:
     virtual bool unknown_slot24();                                         // slot 24 (+0x60) 0x423d10
     virtual int unknown_slot25(bool arg1, int arg2);                        // slot 25 (+0x64) 0x423d20
     virtual void *unknown_slot26();                                        // slot 26 (+0x68) 0x5d27b0
-    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);              // slot 27 (+0x6C) 0x5d2bb0
-    virtual int unknown_slot28(ObjectClass *object, int arg2);                        // slot 28 (+0x70) 0x5d2ba0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, bool arg3);              // slot 27 (+0x6C) 0x5d2bb0
+    virtual int unknown_slot28(ObjectClass *object, bool arg2);                        // slot 28 (+0x70) 0x5d2ba0
     virtual int unknown_slot29() const;                                    // slot 29 (+0x74) 0x5d2bc0
     virtual bool unknown_slot30() const;                                   // slot 30 (+0x78) 0x5d5490
     virtual bool unknown_slot31();                                         // slot 31 (+0x7C) 0x423d30
@@ -214,8 +214,8 @@ public:
     virtual void unknown_slot74(int arg1);                                 // slot 74 (+0x128) 0x41b2f0
     virtual void unknown_slot75();                                         // slot 75 (+0x12C) 0x5d36e0
     virtual bool unknown_slot76();                                         // slot 76 (+0x130) 0x5d54b0
-    virtual bool unknown_slot77(int arg1, int arg2, int arg3, int arg4);   // slot 77 (+0x134) 0x5d2cb0
-    virtual bool unknown_slot78(int arg1, int arg2, int arg3);             // slot 78 (+0x138) 0x5d2ca0
+    virtual bool unknown_slot77(int arg1, int arg2, int arg3, bool arg4);   // slot 77 (+0x134) 0x5d2cb0
+    virtual bool unknown_slot78(int arg1, int arg2, bool arg3);             // slot 78 (+0x138) 0x5d2ca0
     virtual void unknown_slot79(int arg1);                                 // slot 79 (+0x13C) 0x5d2cc0
     virtual bool unknown_slot80();                                         // slot 80 (+0x140) 0x5d2e70
     virtual void unknown_slot81();                                         // slot 81 (+0x144) 0x5d2df0
