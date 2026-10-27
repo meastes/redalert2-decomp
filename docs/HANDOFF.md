@@ -81,7 +81,18 @@ inventory rows in inventory_fixes.json; open: command registration 0x5173C0 at
 build/class-work/Surf25/NOTES.md; depth/alpha line family blocked on register
 choice), Regalloc27 (rule now in VC6_MATCHING_NOTES.md). The recomp at
 /Volumes/Lesalia/Code/redalert2-recomp (same build, MIT) supplies bound
-hypotheses only: build/recomp-crosscheck/. TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
+hypotheses only: build/recomp-crosscheck/.
+Template debt: RulesClass Sides 0x64BC10 is exact only when DynamicVectorClass::ID
+loops on `index < Count()` (likely the real source), but 142 units that recover
+vector copies with `template class DynamicVectorClass<X>;` then emit a Count
+COMDAT the original never had (no out-of-line Count exists; the original was
+linked without identical-code folding). VC6 ignores member-only explicit
+instantiation, so those units need their copies emitted through real uses
+instead (list: build/class-work/Rules23/d/sid/units.json; draft
+Rules23/w/sides_exact_countID.cpp). Map.cpp header statics (population-263)
+merge into the Map unit only once its two table initializers 0x5441D0/0x546190
+(8,102 and 6,028 bytes, Cell spread tables) are recovered: the original
+.CRT$XCU table at 0x7CA7E8 must appear contiguously (Screen26). TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
 Damage_Smoke_Offset ~63. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
