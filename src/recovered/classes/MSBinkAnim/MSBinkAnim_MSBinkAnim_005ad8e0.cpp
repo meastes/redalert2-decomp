@@ -16,7 +16,7 @@ MSBinkAnim::MSBinkAnim(Wstring const &name, Surface *surface, DynamicVectorClass
     unknown_38(unknown_38)
 {
     if (name.Length() > 0) {
-        Movie = new BinkClass(name, surface);
+        Movie = new BinkClass(name.Peek_Buffer(), surface);
         Movie->Unknown_00430280(rect.X, rect.Y);
     }
 }

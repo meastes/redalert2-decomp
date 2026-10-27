@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Rect(Wstring const &section, Wstring const &entry, INIRect const &value)
 {
-    return Put_Rect((char const *)section, (char const *)entry, value);
+    return Put_Rect(section.Peek_Buffer(), entry.Peek_Buffer(), value);
 }

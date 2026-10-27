@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Int(Wstring const &section, Wstring const &entry, int number, int format)
 {
-    return Put_Int((char const *)section, (char const *)entry, number, format);
+    return Put_Int(section.Peek_Buffer(), entry.Peek_Buffer(), number, format);
 }

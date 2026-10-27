@@ -4,5 +4,5 @@
 
 bool Wstring::Concatenate(Wstring const &other)
 {
-    return Concatenate((char const *)other);
+    return Concatenate(other.Peek_Buffer());
 }

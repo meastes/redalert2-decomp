@@ -5,7 +5,7 @@
 bool Wstring::Truncate(unsigned length)
 {
     Wstring part;
-    part.Set(length, *this);
-    *this = (char const *)part;
+    part.Set(length, Peek_Buffer());
+    *this = part.Peek_Buffer();
     return true;
 }

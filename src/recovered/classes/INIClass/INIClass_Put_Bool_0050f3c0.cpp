@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Bool(Wstring const &section, Wstring const &entry, bool value)
 {
-    return Put_Bool((char const *)section, (char const *)entry, value);
+    return Put_Bool(section.Peek_Buffer(), entry.Peek_Buffer(), value);
 }

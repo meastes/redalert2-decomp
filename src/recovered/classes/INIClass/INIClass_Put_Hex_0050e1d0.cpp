@@ -4,5 +4,5 @@
 
 bool INIClass::Put_Hex(Wstring const &section, Wstring const &entry, int number)
 {
-    return Put_Hex((char const *)section, (char const *)entry, number);
+    return Put_Hex(section.Peek_Buffer(), entry.Peek_Buffer(), number);
 }

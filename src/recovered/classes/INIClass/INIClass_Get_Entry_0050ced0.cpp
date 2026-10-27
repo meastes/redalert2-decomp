@@ -5,5 +5,5 @@
 
 Wstring INIClass::Get_Entry(Wstring const &section, int index) const
 {
-    return Get_Entry((char const *)section, index);
+    return Get_Entry(section.Peek_Buffer(), index);
 }
