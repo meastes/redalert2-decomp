@@ -1,6 +1,6 @@
 #ifndef RA2_EBOLT_HPP
 #define RA2_EBOLT_HPP
-#include "shared/unit.hpp"
+#include "shared/foot.hpp"     // UnitClass (shared/unit.hpp when included first)
 // EBolt name from VectorClass<EBolt *> RTTI; layout from original constructor.
 // Start/End and Owner meanings are checked by draw and attachment operations.
 class EBolt {

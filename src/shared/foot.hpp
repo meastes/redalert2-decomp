@@ -367,7 +367,8 @@ inline int Offset_Length(CoordStruct const &coord)
     return (int)unknown_sqrt_4ba410(x * x + z * z + y * y);
 }
 
-// A unit (only the member FootClass slot 303 reads; stand-in for
+class EBolt;
+// A unit (only the members FootClass slot 303 and TechnoClass 0x006CA130 use; stand-in for
 // shared/unit.hpp, which defines RA2_SHARED_UNIT_HPP).
 #ifndef RA2_UNIT_FULL
 #ifndef RA2_SHARED_UNIT_TYPE_HPP
@@ -385,6 +386,8 @@ public:
     FootClass *unknown_5b0;                     // +0x5B0 the next unit of a convoy (FootClass 0x004C3000; hypothesis)
     int unknown_5b4;                            // +0x5B4 (-1; FootClass slot 303 halves the speed when set)
     bool unknown_5b8;                           // +0x5B8 (FootClass 0x004C3000: the convoy does not follow)
+    char unknown_5b9[0x5C4 - 0x5B9];
+    EBolt *unknown_5c4;                         // +0x5C4 the unit's electric bolt (TechnoClass 0x006CA130)
 };
 #endif
 

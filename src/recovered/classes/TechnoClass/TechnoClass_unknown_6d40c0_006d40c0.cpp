@@ -12,11 +12,17 @@
 
 bool TechnoClass::unknown_6d40c0()
 {
-    if ((unsigned)(Frame - unknown_3f4) >= unknown_ac01cc && !unknown_slot113() && unknown_slot32()->CanPassiveAquire
-        && (Kind_Of() != 6 || !((UnknownTechnoBuildingType *)((BuildingClass *)this)->Type)->unknown_121e || ((BuildingClass *)this)->unknown_4532f0() != 0)) {
-        bool busy = unknown_230 != 0 && ((UnknownTechno230 *)unknown_230)->unknown_24 != 0;
-        if ((!unknown_slot193() || !House->Unknown_004F52F0()) && !busy && unknown_slot163()) {
-            return true;
+    if ((unsigned)(Frame - unknown_3f4) >= unknown_ac01cc) {
+        if (!unknown_slot113()) {
+            if (unknown_slot32()->CanPassiveAquire) {
+                if (Kind_Of() != 6 || !((UnknownTechnoBuildingType *)((BuildingClass *)this)->Type)->unknown_121e
+                    || ((BuildingClass *)this)->unknown_4532f0() != 0) {
+                    bool busy = unknown_230 != 0 && ((UnknownTechno230 *)unknown_230)->unknown_24 != 0;
+                    if ((!unknown_slot193() || !House->Unknown_004F52F0()) && !busy && unknown_slot163()) {
+                        return true;
+                    }
+                }
+            }
         }
     }
     return false;

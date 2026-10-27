@@ -245,6 +245,8 @@ public:
     void Make_Enemy(HouseClass *house, bool announce);     // 0x004E5A70
     void unknown_func_4e8300(int color, int arg2, int balance);   // 0x004E8300
     double Power_Fraction() const;                         // 0x004E8330 (1 when power covers the drain)
+    float unknown_func_4f5a70(TechnoTypeClass *type);       // 0x004F5A70 (the owner type's build time multiplier for the type's kind; TechnoClass 0x006C22A0)
+    float unknown_func_4f58a0(TechnoTypeClass *type);       // 0x004F58A0 (the owner type's armor multiplier against the type's kind; TechnoClass 0x006CA6C0)
     // Index in Houses of the house with this name, or -1 (0x004F5B40).
     static int __fastcall Find_Index(char const *name);
     int unknown_4e3660(TechnoTypeClass const *type, int arg2, int arg3);// 0x004E3660 (-1: none left; hypothesis; AircraftClass destructor)
