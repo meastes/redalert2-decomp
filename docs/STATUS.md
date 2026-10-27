@@ -10,12 +10,12 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 13,240 |
-| Matched C/C++ body bytes | 1,008,770 (26.76% of .text) |
-| Frozen padding bytes | 107,149 |
-| Original .text scaffold bytes | 2,653,886 |
+| Accepted regions | 13,384 |
+| Matched C/C++ body bytes | 1,041,766 (27.63% of .text) |
+| Frozen padding bytes | 108,587 |
+| Original .text scaffold bytes | 2,619,452 |
 | Logical .text bytes | 3,769,805 |
-| Compiler populations | 538 |
+| Compiler populations | 551 |
 
 Manifest history (body bytes added per commit, and per hour since the previous commit):
 
@@ -189,6 +189,17 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `400d917e` | 2026-10-26 18:03 -0500 | 13,240 | 1,008,770 | +2,961 | 7,730 |
 | `4bd27d6f` | 2026-10-26 18:21 -0500 | 13,240 | 1,008,770 | +0 | 0 |
 | `40b7ff9b` | 2026-10-26 18:54 -0500 | 13,240 | 1,008,770 | +0 | 0 |
+| `90c39c9d` | 2026-10-26 19:28 -0500 | 13,240 | 1,008,770 | +0 | 0 |
+| `f9a15c48` | 2026-10-26 20:11 -0500 | 13,240 | 1,008,770 | +0 | 0 |
+| `5a172f61` | 2026-10-26 20:26 -0500 | 13,241 | 1,009,052 | +282 | 1,100 |
+| `90e10d24` | 2026-10-26 20:53 -0500 | 13,244 | 1,010,920 | +1,868 | 4,256 |
+| `43ae89e1` | 2026-10-26 21:17 -0500 | 13,321 | 1,018,482 | +7,562 | 18,710 |
+| `16fc3773` | 2026-10-26 21:31 -0500 | 13,334 | 1,018,739 | +257 | 1,067 |
+| `382a315c` | 2026-10-26 22:14 -0500 | 13,366 | 1,035,403 | +16,664 | 23,702 |
+| `5f785a31` | 2026-10-26 22:29 -0500 | 13,367 | 1,036,940 | +1,537 | 6,054 |
+| `e88d9f44` | 2026-10-26 22:53 -0500 | 13,369 | 1,036,952 | +12 | 30 |
+| `628dd35f` | 2026-10-26 23:13 -0500 | 13,383 | 1,041,698 | +4,746 | 14,566 |
+| `10837949` | 2026-10-26 23:22 -0500 | 13,384 | 1,041,766 | +68 | 459 |
 
 <!-- /generated:status -->
 
