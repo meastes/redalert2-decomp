@@ -41,12 +41,12 @@ void BuildingClass::unknown_453300()
                     Unknown_00715B40(unknown_eva_structure_abandoned_007cfc14,-1,-1);
             }
             Refresh_State_Animations_00453450();
-            unknown_slot222((int)civilian,0);
+            unknown_slot222(civilian,0);
         }
     }
     if(unknown_554.Count()>0 && House==civilian) {
         Refresh_State_Animations_00453450();
-        unknown_slot222((int)unknown_554[0]->House,0);
+        unknown_slot222(unknown_554[0]->House,0);
         if(unknown_554[0]->House->Unknown_004F52B0()) {
             Unknown_00715B40(unknown_eva_structure_garrisoned_007cfbfc,-1,-1);
             Unknown_00713E60(Rules->BuildingGarrisonedSound,Center_Coord(),0);

@@ -26,7 +26,7 @@
 // @ref ?Unknown_007141B0@@YIXABUCoordStruct@@PAVUnknownAudioController@@@Z=007141b0
 // @ref ?unknown_random_839218@@3VRandom2Class@@A=00839218
 // @ref ??RRandom2Class@@QAEHXZ=00638840
-// @ref ?unknown_6d7f70@TechnoClass@@QAEXXZ=006d7f70
+// @ref ?unknown_6d7f70@TechnoClass@@QAE_NXZ=006d7f70
 // @ref _unknown_uuid_IPiggyback_7cfc30=007cfc30
 // @ref __com_issue_error@4=00795940
 // @ref ?unknown_slot164@TechnoClass@@UAEHXZ=006d6e60

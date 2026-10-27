@@ -73,7 +73,7 @@ void UnitClass::unknown_slot302(Cell const *where, bool arg2)
                 ObjectClass *next = object->unknown_30;
                 unknown_372 = infantry->unknown_372;
                 unknown_slot54(false);
-                unknown_slot222((int)infantry->House, 1);
+                unknown_slot222(infantry->House, 1);
                 object->unknown_slot60();
                 object = next;
             } else {

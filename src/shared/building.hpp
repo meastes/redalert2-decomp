@@ -210,7 +210,7 @@ public:
     virtual bool unknown_slot161();                                     // slot 161 0x00452A90
     virtual UnknownFacingDir unknown_slot162();                        // slot 162 0x004425A0
     virtual int unknown_slot166();                                    // slot 166 0x00449110
-    virtual int unknown_slot170(int arg1, int arg2);                  // slot 170 0x0043B7E0
+    virtual UnknownFacingDir unknown_slot170(AbstractClass *target);                  // slot 170 0x0043B7E0
     virtual int unknown_slot172();                                    // slot 172 0x0044C520
     virtual void unknown_slot173();                                   // slot 173 0x004528C0
     virtual int unknown_slot176();                                    // slot 176 0x0043B7A0
@@ -223,7 +223,7 @@ public:
     virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);        // slot 218 0x004443B0
     virtual AbstractClass *unknown_slot219(int arg1, CoordStruct const *coord, bool arg3); // slot 219 0x00442650
     virtual void unknown_slot220(AbstractClass *target);               // slot 220 0x00440450
-    virtual bool unknown_slot222(int arg1, int arg2);                  // slot 222 0x00444660
+    virtual bool unknown_slot222(HouseClass *house, int arg2);                  // slot 222 0x00444660
     virtual WeaponStruct *unknown_slot231(int index);                 // slot 231 0x0044D980
     virtual bool unknown_slot232();                                   // slot 232 0x0044D9D0
     virtual int unknown_slot234(int arg1);                            // slot 234 0x0044FB50
