@@ -4,15 +4,13 @@
 #include "shared/map_view.hpp"
 #include "shared/rules.hpp"
 #include "shared/terrain_type.hpp"
-// Rules Read_INI names +CB8 DefaultMirageDisguises (TypeList<TerrainTypeClass*>),
-// and +CD4 InfantryBlinkDisguiseTime. Use the existing opaque Rules span; no header extension.
 static inline TypeList<TerrainTypeClass *> &Unit_Default_Mirage_Disguises()
 {
-    return *(TypeList<TerrainTypeClass *> *)Rules->unknown_cb8;
+    return Rules->DefaultMirageDisguises;
 }
 static inline int Unit_Infantry_Blink_Disguise_Time()
 {
-    return *(int *)(Rules->unknown_cb8 + 0x1C);
+    return Rules->InfantryBlinkDisguiseTime;
 }
 void UnitClass::Unknown_00709EC0()
 {

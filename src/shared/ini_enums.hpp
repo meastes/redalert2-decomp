@@ -22,6 +22,13 @@ enum CategoryType {
     CATEGORY_SOLDIER
 };
 
+// Crate powerups Money, Unit, HealBase, Cloak, ... Pod (names 0x0079DE54;
+// CCINIClass::Get_CrateType 0x0046AE30, RulesClass's [CrateRules]).
+enum CrateType {
+    CRATE_MONEY
+};
+extern char const *CrateNames[];                            // 0x0079DE54
+
 // A three-level setting named None, Normal, Strong (name table 0x007D1A98,
 // read by CCINIClass::Get_Level 0x0046C9D0); TechnoTypeClass reads VHPScan
 // with it.

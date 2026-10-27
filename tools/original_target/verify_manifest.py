@@ -403,7 +403,7 @@ class Audit:
         original bytes there.
         """
         if section['relocs']:
-            return False
+            return self.relocated_data_duplicate(coff, index, section, candidates)
         defined = [(s['value'], s['name']) for s in coff.symbols.values()
                    if s['section'] == index and (s['storage'] == 2 or
                                                 s['storage'] == 3 and not s['name'].startswith('.'))]
@@ -419,6 +419,64 @@ class Audit:
         if address < self.base:
             return False
         return bytes(section['data']) == self.original(address, len(section['data']))
+
+    def relocated_data_duplicate(self, coff, index, section, candidates):
+        """Initialized data with pointers a unit defines (string-name tables,
+        `static char const * const NAME = "...";` section names).
+
+        Accepted, never transferred and never credited, only per symbol:
+        every external or named static symbol the section defines is bound by
+        @ref to an original address, the symbols tile the section from offset
+        0 (each extent runs to the next symbol or the section end), every
+        relocation is a 32-bit absolute pointer whose target is bound by name
+        (a string literal COMDAT is itself verified as an original duplicate),
+        and each symbol's bytes, after resolving its relocations, equal the
+        original bytes at its own address. The original copy must lie in an
+        initialized, non-executable section (never in accepted code). Partial
+        units therefore work: VC6 drops unreferenced statics and the emitted
+        layout need not be the original's. Recorded in the audit result under
+        data_original_copies.
+        """
+        if section['flags'] & 0x20 or not section['flags'] & 0x40:
+            return False
+        defined = sorted((s['value'], s['name']) for s in coff.symbols.values()
+                         if s['section'] == index and (s['storage'] == 2 or
+                                                       s['storage'] == 3 and not s['name'].startswith('.')))
+        if not defined or defined[0][0] != 0 or len({v for v, n in defined}) != len(defined):
+            return False
+        references = self.merged_references(candidates)
+        data = bytes(section['data'])
+        relocs = sorted(section['relocs'])
+        copies = {}
+        for position, (value, name) in enumerate(defined):
+            end = defined[position + 1][0] if position + 1 < len(defined) else len(data)
+            address = references.get(name)
+            if address is None or end <= value:
+                return False
+            target_section = self.pe.get_section_by_rva((address - self.base) & 0xffffffff)
+            if target_section is None or target_section.Characteristics & 0x20000020 or \
+                    not target_section.Characteristics & 0x40:
+                return False
+            piece = bytearray(data[value:end])
+            for offset, symbol_index, kind in relocs:
+                if not value <= offset < end:
+                    continue
+                if kind != 6 or offset + 4 > end:
+                    return False
+                target = coff.symbols[symbol_index]['name']
+                bound = references.get(target)
+                if bound is None:
+                    return False
+                addend = struct.unpack_from('<I', piece, offset - value)[0]
+                struct.pack_into('<I', piece, offset - value, (bound + addend) & 0xffffffff)
+            try:
+                if bytes(piece) != self.original(address, len(piece)):
+                    return False
+            except ValueError:
+                return False
+            copies[name] = address
+        self.__dict__.setdefault('data_original_copies', {}).update(copies)
+        return True
 
     def zero_fill_duplicate(self, coff, index, section, candidates):
         """Uninitialized data: the empty literal "" (a .bss COMDAT) or globals.
@@ -693,7 +751,9 @@ class Audit:
                     discarded_compiler_output=getattr(self, 'discarded_outputs', {}),
                     compiler_generated_kept_elsewhere=sorted(set(getattr(self, 'kept_elsewhere_omitted', []))),
                     **({'rtti_original_copies': {n: '%08x' % a for n, a in sorted(self.rtti_original_copies.items())}}
-                       if getattr(self, 'rtti_original_copies', None) else {}))
+                       if getattr(self, 'rtti_original_copies', None) else {}),
+                    **({'data_original_copies': {n: '%08x' % a for n, a in sorted(self.data_original_copies.items())}}
+                       if getattr(self, 'data_original_copies', None) else {}))
 
 
 def main():

@@ -17,7 +17,7 @@ bool TerrainClass::unknown_slot88()
 {
     if (!unknown_b5 && !unknown_b4 && Class->unknown_9c == 6 && !Class->SpawnsTiberium) {
         int pick = unknown_id_source_a3d290->Random()();
-        AnimClass *anim = new AnimClass(Rules->unknown_a44[pick & 1], Center_Coord() + CoordStruct(0, 0, 80), 0, 255, 0x600, 0);
+        AnimClass *anim = new AnimClass(Rules->TreeFire[pick & 1], Center_Coord() + CoordStruct(0, 0, 80), 0, 255, 0x600, 0);
         if (anim) {
             anim->Attach_To(this);
         }

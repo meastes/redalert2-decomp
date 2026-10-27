@@ -94,7 +94,7 @@ return_capture_action:
             if (target->House != House) {
                 if ((unknown_id_source_a3d290->unknown_000 & 0x800) != 0) {
                     for (int i = 0; i < Rules->unknown_9ec.Count(); ++i) {
-                        if (Rules->unknown_9ec[i] == object) return 7;
+                        if (Rules->unknown_9ec[i] == (UnitTypeClass *)object) return 7;
                     }
                 }
                 return 9;

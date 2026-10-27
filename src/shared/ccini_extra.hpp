@@ -57,11 +57,7 @@ int __fastcall Ability_From_Name(char const *name);        // 0x00713300 (-1 whe
 // ArmorType, ArmorNames and Armor_From_Name: shared/weapon_type.hpp.
 #include "shared/weapon_type.hpp"
 
-// Crate powerups Money, Unit, HealBase, Cloak, ... Pod (names 0x0079DE54).
-enum CrateType {
-    CRATE_MONEY
-};
-extern char const *CrateNames[];                            // 0x0079DE54
+// CrateType and CrateNames: shared/ini_enums.hpp.
 CrateType __fastcall Crate_From_Name(char const *name);    // 0x00482DA0
 
 // Edges North, East, South, West, Air (names 0x0079AB50).
