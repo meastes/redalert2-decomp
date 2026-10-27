@@ -2,6 +2,7 @@
 #define RA2_CONNECTION_POINTS_HPP
 #include "shared/com_api.hpp"
 #include "shared/vector_class.hpp"
+#include "shared/win32_api.hpp"
 struct IConnectionPointContainer;
 struct IEnumConnections;
 struct IEnumConnectionPoints;
@@ -33,8 +34,6 @@ struct __declspec(novtable) IEnumConnectionPoints : IUnknown {
 };
 extern "C" GUID const IID_IEnumConnections, IID_IConnectionPoint, IID_IConnectionPointContainer, IID_IEnumConnectionPoints;
 extern "C" long COMReferences_00a6eb14;
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long *);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long *);
 class EnumConnectionsClass : public IEnumConnections {
 public:
  virtual HRESULT __stdcall QueryInterface(GUID const &,void **);

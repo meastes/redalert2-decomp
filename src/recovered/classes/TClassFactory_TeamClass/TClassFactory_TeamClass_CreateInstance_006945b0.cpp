@@ -7,26 +7,7 @@
 // the virtual destructor occupies slot 8 of the primary vtable.
 // @ref ??2@YAPAXI@Z=00782017
 // @ref ??0TeamClass@@QAE@PAVTeamTypeClass@@PAVHouseClass@@H@Z=006b7430
-#include "shared/com_api.hpp"
-
-#define E_INVALIDARG ((HRESULT)0x80070057L)
-#define E_OUTOFMEMORY ((HRESULT)0x8007000EL)
-#define CLASS_E_NOAGGREGATION ((HRESULT)0x80040110L)
-
-struct __declspec(novtable) IClassFactory : public IUnknown {
-    virtual HRESULT __stdcall CreateInstance(IUnknown *outer, GUID const &iid, void **object) = 0;
-    virtual HRESULT __stdcall LockServer(int lock) = 0;
-};
-
-template <class T>
-class TClassFactory : public IClassFactory {
-public:
-    virtual HRESULT __stdcall QueryInterface(GUID const &iid, void **object);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-    virtual HRESULT __stdcall CreateInstance(IUnknown *outer, GUID const &iid, void **object);
-    virtual HRESULT __stdcall LockServer(int lock);
-};
+#include "shared/class_factory.hpp"
 
 class TeamTypeClass;
 class HouseClass;

@@ -157,8 +157,6 @@ struct __declspec(novtable) IChatEvent : public IUnknown {
 
 // The layout and lifetime of ATL's CComObjectRootEx<CComMultiThreadModel>
 // (0x1C bytes: reference count and critical section).
-WIN32_IMPORT long WINAPI InterlockedDecrement(long *count);
-WIN32_IMPORT long WINAPI InterlockedIncrement(long *count);
 extern long unknown_module_locks_b2930c;
 
 struct AtlRootLayout {
