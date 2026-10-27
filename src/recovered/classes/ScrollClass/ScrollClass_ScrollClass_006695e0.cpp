@@ -16,7 +16,7 @@
 // @ref ?Get_Input@GScreenClass@@UAEXAAH00@Z=004e09d0
 // @ref ?Draw_It@TabClass@@UAEX_N@Z=006a12d0
 // @ref __purecall=004b8960
-// @ref ?unknown_slot25@MapClass@@UAEXXZ=00559d80
+// @ref ?Detach@MapClass@@UAEXPAVAbstractClass@@_N@Z=00559d80
 // @ref ?unknown_slot27@MapClass@@UAEXXZ=0054e300
 // @ref ?unknown_slot28@RadarClass@@UAEXXZ=00630300
 // @ref ?unknown_slot29@RadarClass@@UAEXABVRect@@@Z=00630840

@@ -187,7 +187,10 @@ public:
     virtual void unknown_slot22();                                              // slot 22 0x00548370
     virtual void unknown_slot23();                                              // slot 23 0x005483D0
     virtual void unknown_slot24();                                              // slot 24 0x00548490
-    virtual void unknown_slot25();                                              // slot 25 0x00559D80
+    // Forgets a target (0x00559D80, slot 25, RET 8): for a tag (kind 0x2C)
+    // the cells of +0x1158 carrying it lose it and leave the list, the dummy
+    // cell forgets it (0x0047A340) and it leaves the tag list 0x00866238.
+    virtual void Detach(AbstractClass *target, bool all);
     virtual bool unknown_slot26() { return false; }                             // slot 26 0x0049ED10 (kept in Display.CPP)
     // Every frame: each +0x154 entry with a cell whose countdown ran out is
     // removed and a new one placed (0x0054E410), outside the campaign when
