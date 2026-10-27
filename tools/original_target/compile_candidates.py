@@ -11,7 +11,7 @@ from pathlib import Path
 import struct
 import time
 
-from build import check_toolchain, wine_command, win, write_json
+from build import check_toolchain, compile_units, write_json
 from verify_manifest import local_label_target, switch_data_start
 from canonical import RECORDED_OPTIONS, compiler_arguments, sha, validate_headers, validate_includes
 from coff import Coff
@@ -170,24 +170,21 @@ def compile_population(manifest_path, output, config, replacing=()):
     tools = check_toolchain(config, json.loads((REPOSITORY/'manifests/toolchain.json').read_bytes()))
     dependencies = {str(p.relative_to(REPOSITORY)): sha(p.read_bytes()) for p in
                     [Path(__file__), *[Path(__file__).with_name(n) for n in
-                     ['build.py', 'canonical.py', 'source_paths.py', 'verify_manifest.py', 'coff.py', 'compiler_output.py']]]}
+                     ['build.py', 'remote_compile.py', 'canonical.py', 'source_paths.py', 'verify_manifest.py', 'coff.py', 'compiler_output.py']]]}
     output.mkdir(parents=True)
     source = output / 'candidates.cpp'
     source.write_bytes(b'\n'.join(audit.read(c['source']) for c in population['candidates']))
-    commands = []; objects = []
+    units = []; objects = []
     separate = bool(population.get('separate_units'))
-    compiler = '"'+win(Path(config['compiler_directory'])/'CL.EXE')+'" '
     for variant, options in enumerate(selected_options):
         directory = output / str(variant); directory.mkdir()
-        units = ([(c['method'], audit.path(c['source'])) for c in population['candidates']] if separate
-                 else [('candidates', source)])
-        for name, unit in units:
+        sources = ([(c['method'], audit.path(c['source'])) for c in population['candidates']] if separate
+                   else [('candidates', source)])
+        for name, unit in sources:
             obj = directory/(name+'.obj'); objects.append((variant, options, name, obj))
-            args = [*compiler_arguments(options), '/I'+win(REPOSITORY/'src'), '/Fo'+win(obj), win(unit)]
-            commands += [compiler + ' '.join('"'+x+'"' for x in args) +
-                         ' >"'+win(directory/(name+'.log'))+'" 2>&1',
-                         '>"'+win(directory/(name+'.returncode.txt'))+'" echo %errorlevel%']
-    command = wine_command(config, output, commands + ['exit /b 0'], 'compile-candidates', timeout=3600)
+            units.append(dict(cwd=directory, source=unit, obj=obj, log=directory/(name+'.log'),
+                              returncode=directory/(name+'.returncode.txt'), args=compiler_arguments(options)))
+    command = compile_units(config, output, units, 'compile-candidates', parallel=False, timeout=3600)
     comparison_start = time.monotonic(); results = []; chosen = {}
     by_method = {c['method']: c for c in population['candidates']}
     for variant, options, name, obj in objects:

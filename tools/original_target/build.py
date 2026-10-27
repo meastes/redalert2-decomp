@@ -177,6 +177,49 @@ def wine_parallel(config, directory, units, name, timeout=3600, hang_seconds=600
     return receipt
 
 
+def unit_lines(unit, path, include, compiler):
+    """Cmd lines for one compile unit (dict: cwd, source, obj, log, returncode,
+    args). The compiler runs from the unit's directory with a relative source
+    name: VC6 records the source name as given in the object's .file symbol,
+    so objects then do not depend on where the tree lives (Wine Z:\\ or a
+    remote host). `path` spells a local path for the executing host."""
+    source = os.path.relpath(os.path.abspath(unit['source']), os.path.abspath(unit['cwd'])).replace('/', '\\')
+    require(not any(c in source for c in '\r\n"%!'), 'Unsupported source path')
+    args = [*unit['args'], '/I'+include, '/Fo'+path(unit['obj']), source]
+    return ['cd /d "%s"' % path(unit['cwd']),
+            '"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+path(unit['log'])+'" 2>&1',
+            '>"'+path(unit['returncode'])+'" echo %errorlevel%']
+
+
+def compile_units(config, directory, units, name, parallel=True, timeout=3600, hang_seconds=600):
+    """Compile units with the opt-in remote backend (remote_compile.py), or
+    locally: `parallel_sessions` Wine sessions, or one session if not
+    `parallel`. An unreachable or failing remote host falls back to local."""
+    import remote_compile
+    spec, fallback = remote_compile.settings(config), None
+    if spec and units:
+        try:
+            pinned = json.loads((REPOSITORY/'manifests/toolchain.json').read_text())['compiler']
+            receipt = remote_compile.run(spec, REPOSITORY, directory, units, name, pinned, unit_lines, timeout)
+            write_json(directory/(name+'-command.json'), receipt)
+            return receipt
+        except remote_compile.Unavailable as error:
+            fallback = str(error)
+            print('remote compile unavailable (%s); compiling locally' % fallback, file=sys.stderr, flush=True)
+    rendered = [unit_lines(u, win, win(REPOSITORY/'src'), win(Path(config['compiler_directory'])/'CL.EXE'))
+                for u in units]
+    if parallel:
+        receipt = wine_parallel(config, directory, rendered, name, timeout, hang_seconds)
+    else:
+        receipt = wine_command(config, directory, [l for u in rendered for l in u] + ['exit /b 0'], name, timeout)
+        receipt['killed_hung_compilers'] = []
+    receipt['backend'] = 'local'
+    if fallback:
+        receipt['remote_fallback'] = fallback
+    write_json(directory/(name+'-command.json'), receipt)
+    return receipt
+
+
 def check_toolchain(config, pinned):
     require(Path(config['compiler_directory']).is_absolute() and Path(config['linker']).is_absolute(),
             'Tool paths must be explicit absolute paths')
@@ -197,10 +240,9 @@ def compile_sources(config, catalog, destination):
     separate = separate_unit_populations(catalog)
     for row in sorted(catalog['regions'], key=lambda r:r['source_order']):
         groups.setdefault(compile_group_key(row, separate), []).append(row)
-    # A few concurrent Wine sessions run every group (session startup used to
-    # dominate one-session-per-group builds). Each group keeps its own source,
-    # object, compiler log and exit code; a failure in any group fails the build.
-    compiler = win(Path(config['compiler_directory'])/'CL.EXE')
+    # A few concurrent Wine sessions (or the opt-in remote host) run every
+    # group. Each group keeps its own source, object, compiler log and exit
+    # code; a failure in any group fails the build.
     units, planned = [], []
     for index, (key, rows) in enumerate(groups.items()):
         population, options = key[0], key[1]
@@ -208,16 +250,15 @@ def compile_sources(config, catalog, destination):
         source = directory/'accepted.cpp'
         source.write_bytes(b'\n'.join(source_path(REPOSITORY,r['source']).read_bytes() for r in rows))
         obj = directory/'accepted.obj'
-        args = [*compiler_arguments(options),'/I'+win(REPOSITORY/'src'),'/Fo'+win(obj),win(source)]
-        units.append(['"'+compiler+'" '+' '.join('"'+a+'"' for a in args)+' >"'+win(directory/'compile.log')+'" 2>&1',
-                      '>"'+win(directory/'returncode.txt')+'" echo %errorlevel%'])
+        units.append(dict(cwd=directory, source=source, obj=obj, log=directory/'compile.log',
+                          returncode=directory/'returncode.txt', args=compiler_arguments(options)))
         planned.append((population, options, rows, directory, source, obj))
-    session = wine_parallel(config, destination, units, 'compile')
+    session = compile_units(config, destination, units, 'compile')
     failed = [i for i, p in enumerate(planned) if not (p[3]/'returncode.txt').exists() or
               (p[3]/'returncode.txt').read_text().strip() != '0']
     if failed and session['killed_hung_compilers']:
         # Only a killed (hung) compiler earns a retry; real errors still fail.
-        session['retry'] = wine_parallel(config, destination, [units[i] for i in failed], 'compile-retry')
+        session['retry'] = compile_units(config, destination, [units[i] for i in failed], 'compile-retry')
     outputs, receipts = [], []
     for index, (population, options, rows, directory, source, obj) in enumerate(planned):
         returncode = int((directory/'returncode.txt').read_text().strip())
@@ -226,8 +267,8 @@ def compile_sources(config, catalog, destination):
                              source_sha256=sha(source.read_bytes()), sources=[r['source'] for r in rows],
                              object_sha256=sha(obj.read_bytes())))
         outputs.append((rows,obj))
-    print('Compiled %d groups (%d tracked sources) in %d sessions, %.1fs'%(
-        len(planned), sum(len(p[2]) for p in planned), len(session['sessions']),
+    print('Compiled %d groups (%d tracked sources) in %d %s sessions, %.1fs'%(
+        len(planned), sum(len(p[2]) for p in planned), len(session['sessions']), session['backend'],
         session['seconds'] + session.get('retry', {}).get('seconds', 0)), flush=True)
     write_json(destination/'compile-receipt.json', dict(session=session, groups=receipts))
     return outputs
@@ -405,7 +446,7 @@ def main():
     destination.mkdir(parents=True,exist_ok=False)
     # Pin authored tools and source catalog at build start. Verify again at end.
     inputs=[args.manifest,REPOSITORY/'manifests/toolchain.json',
-            *[Path(__file__).with_name(name) for name in ['build.py','canonical.py','catalog_io.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py']]]
+            *[Path(__file__).with_name(name) for name in ['build.py','remote_compile.py','canonical.py','catalog_io.py','source_paths.py','verify_manifest.py','coff.py','compiler_output.py']]]
     fingerprints={str(p.relative_to(REPOSITORY)):sha(p.read_bytes()) for p in inputs}
     for population in catalog['populations']:
         reference = population.get('compiler_output_policy')
