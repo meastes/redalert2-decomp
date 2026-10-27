@@ -26,6 +26,7 @@ public:
     // The coordinate under a screen point (0x006A2B10) and the cell under it
     // (0x006A6BD0; radar slot 51).
     CoordStruct Unknown_006A2B10(Point2D const &point);
+    CoordStruct Unknown_006A2BF0(Point2D const &point); // original ECX Tactical, hidden CoordStruct result, RET8
     Cell Unknown_006A6BD0(Point2D const &point);
     void Unknown_006A2CB0(CoordStruct const &coord, int arg2);   // 0x006A2CB0 (TeamClass script handler 0x006BC4C0: looks at a coordinate; hypothesis)
     int Unknown_006AA840(int arg1);                 // 0x006AA840 (display slot 41; -1 when none)

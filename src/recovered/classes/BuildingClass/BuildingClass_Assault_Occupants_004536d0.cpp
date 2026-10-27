@@ -22,9 +22,8 @@ void BuildingClass::Unknown_004536D0(InfantryClass *infantry)
             unknown_554[index]->unknown_slot60();
     } else {
         for(int index=unknown_554.Count()-1;index>=0;--index) {
-            // Shared UnknownPoint2D/Point2D are both two ordered int fields; ABI view hypothesis.
             CoordStruct coordinate;
-            Occupant_Offset_To_Coord(coordinate,unknown_tactical_83996c->Unknown_006A2900(reinterpret_cast<UnknownPoint2D const &>(Type->MuzzleFlash[index])));
+            Occupant_Offset_To_Coord(coordinate,unknown_tactical_83996c->Unknown_006A2900(Type->MuzzleFlash[index]));
             coordinate=coordinate+unknown_slot42();
             AnimClass *animation=new AnimClass(reinterpret_cast<AnimTypeClass *>(infantry->unknown_slot231(0)->WeaponType->unknown_f4),coordinate,0,1,0x600,0);
             animation->ZAdjust=-200;

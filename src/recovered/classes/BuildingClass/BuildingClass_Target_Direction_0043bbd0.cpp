@@ -11,16 +11,20 @@ inline UnknownFacingDir Direction_Between_0043bbd0(CoordStruct const &from,Coord
     int target_x=to.X;
     return UnknownFacingDir((unsigned short)(int)((Fast_Atan2((double)from.Y-(double)to.Y,(double)target_x-(double)from.X)-1.5707963267948966)*-10430.060040584269));
 }
+static inline bool Fire_Pixels_Equal_0043bbd0(Point2D const &a,Point2D const &b)
+{ return a.X==b.X && a.Y==b.Y; }
+static inline bool Fire_Pixels_Differ_0043bbd0(Point2D const &a,Point2D const &b)
+{ return !Fire_Pixels_Equal_0043bbd0(a,b); }
 UnknownFacingDir BuildingClass::unknown_slot285(AbstractClass *target)
 {
     CoordStruct offset=unknown_geometry_l;
     Point2D const &pixel=Type->PrimaryFirePixelOffset;
-    if(pixel!=Point2D(65535,65535)) {
+    if(Fire_Pixels_Differ_0043bbd0(pixel,Point2D(65535,65535))) {
         offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900((UnknownPoint2D const &)pixel));
     } else {
-        Point2D turret(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
+        UnknownPoint2D turret(Type->Anims[9].Offset.X,Type->Anims[9].Offset.Y);
         if(turret.X!=0 || turret.Y!=0) {
-            offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900((UnknownPoint2D const &)turret));
+            offset=Projected_Coord_0043bbd0(unknown_tactical_83996c->Unknown_006A2900(turret));
         }
     }
     CoordStruct from=Center_Coord()+offset;

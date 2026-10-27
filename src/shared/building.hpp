@@ -217,7 +217,7 @@ public:
     virtual CoordStruct unknown_slot181(int arg1);                  // slot 181 0x0044EBF0
     virtual UnknownFacingDir unknown_slot183();                        // slot 183 0x004491E0
     virtual InfantryTypeClass *unknown_slot184();                     // slot 184 0x00449FB0
-    virtual int unknown_slot190(int arg1);                            // slot 190 0x00452220
+    virtual bool unknown_slot190(int *out_kind);                            // slot 190 0x00452220
     virtual bool unknown_slot195();                                   // slot 195 0x00450360
     virtual void unknown_slot216(int arg1);                            // slot 216 0x00449170
     virtual int unknown_slot218(AbstractClass *target, int weapon, int arg3);        // slot 218 0x004443B0
@@ -259,6 +259,8 @@ public:
     void unknown_443d60(int arg1);                                   // 0x00443D60 (Receive_Message 3 passes true)
     int unknown_4532f0();                                             // 0x004532F0 (TechnoClass slot 168)
     bool Unknown_00452EB0(TechnoClass *techno);                       // 0x00452EB0 (whether techno may enter; InfantryClass slot 132)
+    void unknown_453300(); // complete00453300, original source-name hypothesis
+    void unknown_452f50(int control); // complete00452F50, raw DWORD-control/void spelling hypothesis
     void Unknown_004536D0(InfantryClass *infantry);                   // 0x004536D0 (an Assaulter enters; InfantryClass slot 93)
     void Unknown_00452390(HouseClass *house);                         // 0x00452390 (an Agent infiltrates for house; InfantryClass slot 93)
     void unknown_44d070(bool damaged);                                // 0x0044D070 (TechnoClass slot 233: health at or below the rules' +0x1368)
@@ -283,7 +285,8 @@ public:
     void unknown_44a000(UnknownBuildingFactory *factory);             // 0x0044A000 (abandons the factory's production when no building can build it)
     void unknown_44c920(int index, bool damaged, bool garrisoned, int arg4);   // 0x0044C920 (starts the animation of an Anims index in the chosen state)
     bool unknown_44d900(BuildingTypeClass *upgrade, HouseClass *house);        // 0x0044D900 (whether the upgrade type may power up this building; PowersUpToLevel)
-    static void unknown_44df40();                                     // 0x0044DF40 (unknown_44dbe0's work for every laser fence post)
+    static void __fastcall unknown_44df40();
+    void Update_Animations_0044BD40(); // owned Building animation-update hypothesis                                     // 0x0044DF40 (unknown_44dbe0's work for every laser fence post)
     void unknown_44ab00();                                            // 0x0044AB00 (the house's flags: the OR of the +0x1A8 of its Radar buildings)
     void unknown_44e260(int facing, bool enabled); // 0x0044E260, nonvirtual RET8
     bool Advance_Upgrade_Animation_0044c5d0(); // 0x0044C5D0, nonvirtual hypothesis
@@ -301,10 +304,12 @@ public:
     void unknown_44c9a0();                                            // 0x0044C9A0 (places each animation at the building's slot 42 coordinate plus its Anims offset)
     void unknown_44d6c0();                                            // 0x0044D6C0 (the reverse of unknown_44d600: clears unknown_5ba, starts the cloak and the powered animations)
     bool unknown_44daa0(ObjectClass *object);                         // 0x0044DAA0 (whether the object's centre is within the type's PsychicDetectionRadius cells)
+    void Spawn_Survivors_0043f8e0(ObjectClass *attacker); // private owned hypothesis, RET4
     bool unknown_44db40(CellClass *cell);                             // 0x0044DB40 (the same for a cell's centre)
     void unknown_44d190();                                            // 0x0044D190 (slot 79's animation refresh: the slot 115 value and the cell's height level to every animation with +0x318, then the layer)
     void unknown_44d3e0();                                            // 0x0044D3E0 (powers the building on)
     void unknown_44d530();                                            // 0x0044D530 (powers the building off)
+    Cell Offset_Toward_Map_Center_0044aa40(int mode); // private nominal class hypothesis, RET8 hidden Cell result
     bool unknown_449930();                                            // 0x00449930 (whether another object stands in a cell of the foundation)
     bool unknown_4444b0(bool take);                                   // 0x004444B0 (makes this the primary of its factory type among the house's buildings; true when unknown_32b changed)
     int unknown_449d40();                                             // 0x00449D40 (the power the building supplies: Power, ExtraPower when unknown_538, and the upgrades', times the health; 0 when off)
@@ -312,6 +317,7 @@ public:
     int unknown_451760();                                             // 0x00451760 (the same for +0x11DC)
     int unknown_4517b0();                                             // 0x004517B0 (the same for +0x11E0)
     int unknown_4508c0();                                             // 0x004508C0 (a mask of the FirestormWall buildings next to this one, bit per facing/2)
+    bool unknown_450cb0(ObjectClass *object, bool damage); // 00450CB0; AL0/1, RET8, collision effects/damage
     void unknown_44f730();                                            // 0x0044F730 (power restored: starts the Powered animations, creates the PoweredLight ones that are missing)
     void unknown_44f800();                                            // 0x0044F800 (power lost: stops the Powered animations, removes the PoweredLight ones)
     bool Cell_Is_Impassable_Row_00453af0(CellClass const *cell); // 0x00453AF0, nonvirtual
@@ -320,6 +326,7 @@ public:
     int unknown_4521e0(int arg1);                                     // 0x004521E0 (slot 254, then 0x006D86F0 when slot 203 holds)
 
     void Refresh_State_Animations_00453450(); // refreshes present idle/active names for current damage/occupants
+
 
     BuildingTypeClass *Type;                // +0x418
     AbstractClass *unknown_41c;             // +0x41C (owned; swizzled)

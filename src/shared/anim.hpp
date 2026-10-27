@@ -145,6 +145,7 @@ public:
     void unknown_func_4228f0();                                         // 0x004228F0 (scorch / crater)
     void unknown_func_422f50();                                         // 0x00422F50 (vein damage)
     void unknown_func_422680(AbstractClass *value);                     // 0x00422680 (sets unknown_15c)
+    void unknown_func_422690(int value); // original DWORD store to existing +0x160, RET4
     void unknown_func_422c10();                                         // 0x00422C10 (unknown_17e = true)
     void unknown_func_422c20();                                         // 0x00422C20 (unknown_17e = false)
 

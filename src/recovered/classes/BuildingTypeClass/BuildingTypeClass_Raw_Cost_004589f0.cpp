@@ -1,6 +1,7 @@
 // BuildingType cost adjustments reconstructed from the exact target.
 #define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 #include "shared/building_type.hpp"
+#include "shared/unit.hpp"
 #include "shared/unit_type.hpp"
 #include "shared/rules.hpp"
 #include "shared/aircraft_type.hpp"
