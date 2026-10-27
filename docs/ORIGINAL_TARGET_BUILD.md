@@ -343,3 +343,46 @@ server). Verified: full fresh build exact in 35s, all 6,886 code/data sections
 and named relocations identical to the CrossOver build. CrossOver remains
 supported via `private/original-target.crossover.json`. Stop the server with
 `WINEPREFIX=private/tools/wine-prefix <wineserver> -k`.
+
+## Optional remote compile host
+
+`build.py` and `compile_candidates.py` (so `accept_sources.py` and
+`check_plans.py`) can send their VC6 compiles to a Windows host over ssh;
+assembly, link, verification and packaging stay local. Opt in per shell or
+per config:
+
+```sh
+export RA2_REMOTE_COMPILE='ssh://USER@HOST/C:/ra2/remote?identity=~/.ssh/KEY&jobs=6'
+# or "remote_compile": "<same URL>" in the private config; RA2_REMOTE_COMPILE=off disables it
+```
+
+`remote_compile.py` stages the units' sources and every non-`.cpp` file under
+`src/` into `ROOT\<job>` with the repository-relative layout, checks the five
+compiler files in `compiler` (default `ROOT/toolchain`) against
+`manifests/toolchain.json` with `certutil`, runs the same command lines in
+`jobs` (default 6, at most 12) concurrent `start /belownormal` cmd sessions,
+streams back only each unit's object, log and exit code and deletes the job
+folder (`RA2_REMOTE_KEEP=1` keeps it). Remote jobs from one Mac serialize on
+`remote-compile.lock` beside the compiler lock; they do not take the Wine
+compiler lock. An unreachable host, ssh/tar failure, toolchain drift or
+missing output falls back to local Wine, recorded as `remote_fallback` in
+the compile receipt (`backend` says which ran). Compile errors are ordinary
+results, not fallbacks.
+
+Every unit compiles from its own directory with a relative source name. VC6
+records the source name exactly as given in the object's `.file` symbol (it
+was the absolute `Z:\...\compile-NNN\accepted.cpp` before), and `/I`, `/Fo`
+and `TMP` paths do not reach the object, so objects no longer depend on the
+host or on the build folder. Remote and local Wine objects for all build
+groups are identical except the COFF header timestamp (bytes 4-7, the compile
+time, which also differs between two local builds and is not read by the
+verifier).
+
+VC6 itself orders some symbol-table entries and COMDAT sections
+nondeterministically (about 1.5% of build groups, under Wine and natively
+alike; section bytes and relocation targets are unchanged), so object hashes
+can differ between any two compiles; the verifier binds by name and the
+packaged file stays exact. Measured on a 20-thread Windows PC (2026-10-27):
+all 2,784 build groups compile in about 18 s with six sessions (29 s
+including staging and fetch) against about 200 s in four local Wine sessions
+on an idle Mac; host CPU rose by roughly a quarter during the run.
