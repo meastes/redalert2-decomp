@@ -32,6 +32,6 @@ AircraftClass::~AircraftClass()
     }
     Unknown_006ECB90(this, true);
     Aircraft.Delete(this);
-    unknown_techno_index_abff58.Remove_Index(Fetch_ID());
+    unknown_object_index_abff58.Remove_Index(Fetch_ID());
     unknown_7d = false;
 }

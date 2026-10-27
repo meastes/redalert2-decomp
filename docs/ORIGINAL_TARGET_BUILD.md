@@ -285,6 +285,38 @@ packaged-byte verification and independent artifact review pass and are recorded
 name-list/filter/projection/INI parser recipes and unsupported original gaps remain
 private evidence; ordinary reproduction compiles accepted sources only.
 
+## Rename batches
+
+A signature or name change (a parameter retyped, a function, field or global
+renamed, a template argument retyped) changes source text and manglings in many
+accepted populations but no original byte. `apply_rename.py` lands it in one
+pass instead of one whole-population plan per population:
+
+```sh
+$RA2_PYTHON -B tools/original_target/apply_rename.py SPEC.json --dry-run
+$RA2_PYTHON -B tools/original_target/apply_rename.py SPEC.json \
+  --config private/original-target.interactive.json
+./build.command
+```
+
+The spec names old -> new manglings (`renames`, or `mangling_rewrite` regex
+rules expanded over every name in the catalog and symbols.json), regex text
+rules for sources and headers (`rewrite`), worker header copies merged with
+`git merge-file` against `header_base`, whole-file `sources` and file `moves`.
+The tool renames the catalog, its reference tables, relocation receipts and
+symbols.json exactly; recompiles every population that holds a changed source
+or names an old mangling, as the build's whole compile groups with recorded
+options (through `compile_units`, so `RA2_REMOTE_COMPILE` applies); requires every region to reproduce its complete original extent; and
+runs the canonical V4 audit over those groups (`CanonicalAudit.verify_fresh`
+with `complete=False`). `--header-users` also verifies unchanged units that
+include a changed header. Population ids, inventories, source order, options
+and semantic names stay as accepted; the population's `historical_*` hashes
+point at the rename receipts under `private/original-target-20261020/rename-NAME/`.
+Any miss, unbound reference or old name left anywhere restores every written
+file and leaves the catalog untouched. The full build remains the final gate;
+the batch still lands alone. New regions in the same round go through
+`accept_sources.py` afterwards as usual.
+
 ## Iteration tools
 
 All write only to ignored `build/` directories and never touch the canonical

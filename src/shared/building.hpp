@@ -78,7 +78,7 @@ struct UnknownBuildingUnitView : TechnoClass {
 
 // The techno index keyed by Fetch_ID (0x00ABFF58; its constructor runs at
 // 0x006B5440).
-extern UnknownIndexClass<long, TechnoClass *> unknown_techno_index_abff58;
+extern UnknownIndexClass<long, ObjectClass *> unknown_object_index_abff58;
 
 // The owned object at +0x4E8 (detached by 0x00537560, then deleted).
 class UnknownBuilding4E8 : public AbstractClass {
