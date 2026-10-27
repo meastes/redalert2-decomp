@@ -56,6 +56,16 @@ public:
         Rate = rate;
     }
 
+    // Inline StageClass operations observed in FactoryClass::AI (0x004B9300); names are hypotheses.
+    bool Ready_For_Advance() const { return StageTimer.Value()==0 && Rate!=0; }
+    bool Advance_Stage_When_Ready()
+    {
+        if(!Ready_For_Advance()) return false;
+        Stage=(int)((unsigned int)Stage+(unsigned int)Step);
+        StageTimer=Rate;
+        return true;
+    }
+
     int Stage;                                  // +0x00
     StageTimerClass StageTimer;                 // +0x04
     int Rate;                                   // +0x10
