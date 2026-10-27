@@ -71,6 +71,9 @@ public:
 // (hypothesis: CDTimerClass's NoInitClass form); Init_Clear stops it.
 struct UnknownMapEntry154 {
     UnknownMapEntry154() : Timer(NoInitClass()), Cell(0, 0) {}
+    // Removes the entry's crate from its cell and forgets the cell
+    // (0x00493930; hypothesis: CrateClass::Remove_It).
+    bool Unknown_00493930();
     CDTimerClass<FrameTimerClass> Timer;    // +0x00 (Started, Timer, DelayTime)
     ::Cell Cell;                        // +0x0C
 };
@@ -100,6 +103,10 @@ public:
 };
 extern Unknown8315B4 *unknown_8315b4;                   // 0x008315B4
 extern Cell unknown_cell_a6f238;                  // 0x00A6F238 copied into every +0x154 entry
+// The game mode (0 for the campaign) and a game option byte that enables the
+// +0x154 entries (crates; hypothesis) (0x00A3D298, 0x00A3D2C1).
+extern int unknown_game_mode_a3d298;
+extern bool unknown_flag_a3d2c1;
 
 // A 4-byte element of the array at MapClass +0x64 (unknown_68 elements;
 // the load fills it with the constructor's values before reading).
@@ -107,7 +114,7 @@ struct UnknownMapElem4 {
     UnknownMapElem4() : unknown_00(7), unknown_01(0) {}
     unsigned char unknown_00;
     unsigned char unknown_01;
-    short unknown_02;
+    unsigned short unknown_02;      // +0x02 (read by 0x0054FA60)
 };
 
 class MapClass : public GScreenClass {
@@ -121,6 +128,15 @@ public:
     CellClass *Unknown_005629D0(AbstractClass *object);                         // 0x005629D0 (the cell under an object; hypothesis)
     bool Unknown_0054AAB0(Cell const &cell);      // 0x0054AAB0 (a cell test: on the map; hypothesis)
     bool Unknown_0054AB00(CoordStruct const &coord);    // 0x0054AB00 (a coordinate test; InfantryClass 0x005070E0 tests al)
+    // The +0x02 value of the cell's +0x64 element (0x0054FA60); the cell's
+    // index in that array, clamped to it (0x0054FAB0), and unclamped
+    // (0x0054FAF0): Y * (width + height + 1) + X.
+    int Unknown_0054FA60(Cell const &cell);
+    int Unknown_0054FAB0(Cell const &cell);
+    int Unknown_0054FAF0(Cell const &cell);
+    // The house's +0x56D0 value for the 4 x 4 block of a cell (0x0054E3A0;
+    // the block index is 0x0054E370's).
+    int Unknown_0054E3A0(Cell const &cell, HouseClass *house);
     // Redraws a cell whose shroud changed (0x00568520; DisplayClass slot 37 passes the
     // cell, its second argument and whether the cell was already mapped; hypothesis).
     void Unknown_00568520(CellClass *cell, int arg2, bool arg3);
@@ -137,14 +153,18 @@ public:
     void Unknown_0054FB20(Cell const &cell);      // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);     // 0x0055A280 (ground height; hypothesis)
     bool Unknown_0055A740(CellClass *cell, int arg2);   // 0x0055A740 (AircraftClass slot 101)
-    bool Unknown_0055A7F0(CoordStruct const &coord);    // 0x0055A7F0 (FootClass slot 282)
+    // The cell test 0x0055A660 (with true) for the cell of a lepton position
+    // (0x0055A7F0; FootClass slot 282 and others).
+    bool Unknown_0055A7F0(CoordStruct const &coord);
     void Unknown_0055ACC0();                            // 0x0055ACC0 increments unknown_1154 (GScreenClass::Flag_To_Redraw)
     void Unknown_0054FC60(Cell const &cell);      // 0x0054FC60
     void Unknown_00566340(Cell const &cell);      // 0x00566340
     bool Unknown_005683C0(CoordStruct const &coord);                            // 0x005683C0 (Tunnel.cpp)
     bool Unknown_00568140(CoordStruct const &coord);    // 0x00568140 (AircraftClass slot 101)
     void Unknown_0054A550(CoordStruct const &coord, int arg2, int arg3, int arg4);   // 0x0054A550 (InfantryClass slot 93)
-    int Unknown_0054E370(Cell const &cell);       // 0x0054E370 (a cell's zone or region; FootClass slot 93)
+    // The index of a cell's 4 x 4 block in a 130 x 130 grid with a one-block
+    // border, the layout of HouseClass +0x56D0 (0x0054E370; FootClass slot 93).
+    int Unknown_0054E370(Cell const &cell);
     // A reachable cell near `cell` for a speed type and zone (0x005502E0;
     // hypothesis: Westwood's Nearby_Location; FootClass 0x004CCA40).
     Cell Unknown_005502E0(Cell const &cell, int speed, int zone_index, int zone, bool bridge, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11, Cell const &arg12, int arg13);
@@ -169,7 +189,13 @@ public:
     virtual void unknown_slot24();                                              // slot 24 0x00548490
     virtual void unknown_slot25();                                              // slot 25 0x00559D80
     virtual bool unknown_slot26() { return false; }                             // slot 26 0x0049ED10 (kept in Display.CPP)
+    // Every frame: each +0x154 entry with a cell whose countdown ran out is
+    // removed and a new one placed (0x0054E410), outside the campaign when
+    // the 0x00A3D2C1 option is on (0x0054E300; hypothesis: Logic for crates).
     virtual void unknown_slot27();                                              // slot 27 0x0054E300
+    // Places a new +0x154 entry on a random cell (0x0054E410; hypothesis:
+    // Place_Random_Crate).
+    bool Unknown_0054E410();
     virtual void unknown_slot28(Rect const *rect, bool arg2, bool arg3, bool arg4);   // slot 28 0x005484E0 (callee pops 4 arguments, ret 0x10)
     virtual void unknown_slot29(Rect const &rect);                                      // slot 29 0x00549AE0 (sets the map size; hypothesis)
 
@@ -209,7 +235,13 @@ public:
     DynamicVectorClass<Cell> unknown_d0;                  // +0xD0
     Rect MapSize;                                               // +0xE8 (Width +0xF0)
     Rect MapLocalSize;                                          // +0xF8 (X +0xF8, Y +0xFC)
-    char unknown_108[0x120 - 0x108];
+    // The state of the cell walk 0x0055A550 / 0x0055A490: the current cell's
+    // X and Y, the cells left in its diagonal row and its slot in Cells.
+    int unknown_108;                                            // +0x108
+    int unknown_10c;                                            // +0x10C
+    int unknown_110;                                            // +0x110
+    CellClass **unknown_114;                                    // +0x114
+    char unknown_118[0x120 - 0x118];
     int unknown_120;                                            // +0x120 (0x00832600) the map's first cell X (hypothesis: MapCellX)
     int unknown_124;                                            // +0x124 the first cell Y
     int unknown_128;                                            // +0x128 the width in cells

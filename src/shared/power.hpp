@@ -71,6 +71,9 @@ public:
     // Steps one counter down toward its target: +0x1528 first, then
     // +0x1530, then +0x152C (0x0061CB50).
     void Unknown_0061CB50();
+    // Steps one counter up toward its target: +0x1530 first, then +0x1528,
+    // then +0x152C (0x0061CBC0; no direct callers).
+    void Unknown_0061CBC0();
     // Restarts the first timer at 3 ticks with 10 on its counter (0x0061C5B0).
     void Unknown_0061C5B0();
 

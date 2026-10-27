@@ -45,7 +45,9 @@ public:
     unsigned char unknown_121;      // +0x121 the same for layer 1
     char unknown_122[0x12C - 0x122];
     unsigned int unknown_12c;       // +0x12C flags; bit 3 answers IGameMap::Is_Visible
-    char unknown_130[0x140 - 0x130];
+    int unknown_130;                // +0x130 (1 after MapClass 0x00559F10)
+    int unknown_134;                // +0x134 (0 after MapClass 0x00559F10)
+    char unknown_138[0x140 - 0x138];
     unsigned int unknown_140;       // +0x140 flags (bit 1: mapped, bit 0 set when layer 1 is fully shrouded)
     void unknown_47bc80();          // 0x0047BC80 (DisplayClass 0x0049CDB0, for a cell that was mapped)
     void unknown_47be00();          // 0x0047BE00 (as shared/cell.hpp)
