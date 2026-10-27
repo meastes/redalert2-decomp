@@ -5,7 +5,7 @@
 #include "shared/building_type.hpp"
 #include "shared/map_view.hpp"
 // @ref ?Unknown_004F52B0@HouseClass@@QAE_NXZ=004f52b0
-// @ref ?unknown_slot27@FootClass@@UAEHPBVCell@@_NH@Z=004cc650
+// @ref ?unknown_slot27@FootClass@@UAEHPBVCell@@_N1@Z=004cc650
 // @ref ?unknown_6c16f0@TechnoClass@@QAEHH@Z=006c16f0
 // @ref ?unknown_479cf0@CellClass@@QBE_NXZ=00479cf0
 // @ref ?unknown_479f70@CellClass@@QBE_NXZ=00479f70
@@ -17,7 +17,7 @@ inline BuildingTypeClass *Fogged_Building_Type(FoggedObjectClass const *object)
 {
     return object->unknown_30 == 6 ? (BuildingTypeClass *)object->DrawRecords[0].unknown_00 : 0;
 }
-int InfantryClass::unknown_slot27(Cell const *cell, bool arg2, int arg3)
+int InfantryClass::unknown_slot27(Cell const *cell, bool arg2, bool arg3)
 {
     if (!House->Unknown_004F52B0()) {
         return 0;

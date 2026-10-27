@@ -32,7 +32,7 @@ inline bool Infantry_Key_Down(int key)
 {
     return WWKeyboard->Down(key);
 }
-int InfantryClass::unknown_slot28(ObjectClass *object, int ignore_modifiers)
+int InfantryClass::unknown_slot28(ObjectClass *object, bool ignore_modifiers)
 {
     bool force_move;
     bool force_fire;

@@ -387,8 +387,8 @@ public:
     virtual void AI();                                          // slot 23 0x006C74C0
     virtual bool unknown_slot24();                              // slot 24 0x006C1320
     virtual int unknown_slot25(bool arg1, int arg2);             // slot 25 0x006CF3C0
-    virtual int unknown_slot27(Cell const *cell, bool arg2, int arg3);   // slot 27 0x006CCCE0
-    virtual int unknown_slot28(ObjectClass *object, int arg2);             // slot 28 0x006CC5D0
+    virtual int unknown_slot27(Cell const *cell, bool arg2, bool arg3);   // slot 27 0x006CCCE0
+    virtual int unknown_slot28(ObjectClass *object, bool arg2);             // slot 28 0x006CC5D0
     virtual TechnoTypeClass *unknown_slot32();                  // slot 32 0x006C12C0 (Class_Of as a techno type)
     virtual int unknown_slot34();                               // slot 34 0x006D3E40
     virtual bool unknown_slot36();                              // slot 36 0x006CD690

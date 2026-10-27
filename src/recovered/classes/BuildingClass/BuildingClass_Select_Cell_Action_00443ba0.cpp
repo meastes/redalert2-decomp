@@ -15,7 +15,7 @@
 // @ref ??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z=00548070
 // @ref ?Unknown_004F52B0@HouseClass@@=004f52b0
 inline bool Building_Key_Down(int key) { return WWKeyboard->Down(key); }
-int BuildingClass::unknown_slot27(Cell const *cell,bool alternate,int mode)
+int BuildingClass::unknown_slot27(Cell const *cell,bool alternate,bool mode)
 {
     if(Type->InvisibleInGame) return 0;
     int action;
