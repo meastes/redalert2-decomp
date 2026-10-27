@@ -39,7 +39,10 @@
 #include "shared/crt_memory.hpp"
 #include "shared/random.hpp"
 #include "shared/rgb_class.hpp"
+#include "shared/system_timer.hpp"
 
+class LaserDrawClass;
+class EBolt;
 class TechnoClass;
 class FootClass;
 class InfantryClass;
@@ -258,6 +261,8 @@ class UnknownCellClass {
 public:
     UnknownCellClass *Unknown_00476AC0(int facing);  // 0x00476AC0 (the adjacent cell toward a facing)
     int Unknown_0047CE70();             // 0x0047CE70 (the tiberium damage of the cell; FootClass::AI)
+    bool unknown_47c2c0(int house) const;   // 0x0047C2C0 (CellClass::Is_House_Bit; TechnoClass slot 161)
+    CoordStruct unknown_475d60() const;     // 0x00475D60 (CellClass: the centre at the middle's height; TechnoClass 0x006CA340)
     bool unknown_47c2e0(int house);     // 0x0047C2E0
     bool unknown_47c300(int house);     // 0x0047C300 (FootClass slot 26: the house's index)
     void unknown_47bb30();              // 0x0047BB30 (TechnoClass slot 93)
@@ -335,6 +340,11 @@ extern int unknown_b263d8;              // 0x00B263D8
 extern double const unknown_double_79b610;
 extern bool unknown_bool_7f7110;        // 0x007F7110
 extern CDTimerClass<FrameTimerClass> unknown_timer_ac0178;  // 0x00AC0178
+// The talk-bubble timer (0x00AC0168; a system-clock timer), techno
+// (0x00AC01C4) and value (0x00AC01C8) that TechnoClass 0x006D8FD0 sets.
+extern CDTimerClass<SystemTimerClass> unknown_timer_ac0168;    // 0x00AC0168
+extern TechnoClass *unknown_talk_techno_ac01c4;                 // 0x00AC01C4
+extern int unknown_talk_value_ac01c8;                           // 0x00AC01C8
 
 // The owned object at +0x230 (only +0x24 is read here).
 class UnknownTechno230 : public AbstractClass {
@@ -561,6 +571,7 @@ public:
     void unknown_6d6e50(AbstractClass *value);                  // 0x006D6E50
     void Unknown_006D9610(AbstractClass *cell);                 // 0x006D9610 (InfantryClass slot 93: an occupied building, its cell)
     void unknown_6d7f70();                                      // 0x006D7F70 (FootClass::AI, after the movement)
+    int unknown_6d7e20(int extra);                              // 0x006D7E20 (fires the death weapon at itself; returns the damage)
     int Unknown_006D21E0(int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11);  // 0x006D21E0 (the shadow draw; FootClass 0x004C9A40)
     int unknown_6d6750();                                       // 0x006D6750
     bool unknown_6d83d0();                                      // 0x006D83D0
@@ -571,6 +582,7 @@ public:
     void unknown_615360();                                      // 0x00615360 (out of this unit)
     static void __fastcall unknown_6d79c0(bool value);          // 0x006D79C0
     static void unknown_6d7990();                               // 0x006D7990 (restarts unknown_timer_ac0178 at 25)
+    static void __fastcall unknown_6d8fd0(TechnoClass *techno, int value);   // 0x006D8FD0 (sets the talk-bubble techno and restarts its timer)
     void unknown_6145e0();                                      // 0x006145E0 (out of this unit)
     bool Unknown_006D8640(WeaponStruct *weapon);                // 0x006D8640 (InfantryClass slot 137)
     void unknown_6c8300();                                      // 0x006C8300
@@ -583,6 +595,14 @@ public:
     void unknown_6cdc00(HouseClass *house);                     // 0x006CDC00 (sets House; +0x372 when it is the player's)
     void unknown_6d95a0(UnknownCellClass *cell);                // 0x006D95A0
     void unknown_6d95d0(UnknownCellClass *cell);                // 0x006D95D0
+    void unknown_6d2ca0(int x, int y);                           // 0x006D2CA0 (sets the draw depth +0x322; never called)
+    int unknown_6d46b0(int mission);                            // 0x006D46B0 (mission neither 5 nor 6; never called)
+    EBolt *unknown_6ca020(AbstractClass *target, WeaponTypeClass *weapon, CoordStruct const &source);   // 0x006CA020 (a new electric bolt from source to target)
+    EBolt *unknown_6ca130(AbstractClass *target);               // 0x006CA130 (fires an electric bolt; never called)
+    void unknown_6ca1d0(AbstractClass *target, int chrono);     // 0x006CA1D0 (draws a rad or chrono beam to the target)
+    int unknown_6ca6c0(TechnoClass *target, WeaponTypeClass *weapon);   // 0x006CA6C0 (the damage a weapon would do to target)
+    void unknown_6ca340(int spread);                            // 0x006CA340 (rad beams to the eight cells around at a spread)
+    LaserDrawClass *unknown_6c9df0(AbstractClass *target, int weapon_index, WeaponTypeClass *weapon, CoordStruct const &source);   // 0x006C9DF0 (draws the weapon's laser)
     bool unknown_6d9710() const;                                // 0x006D9710 (the +0x148 timer has run out)
     CoordStruct unknown_6d65b0();                               // 0x006D65B0 (FootClass slot 243: the far end of a line to draw)
     void unknown_6d0510(CoordStruct from, CoordStruct to, RGBClass color, int arg8, int arg9);   // 0x006D0510 (draws a line between two points)
