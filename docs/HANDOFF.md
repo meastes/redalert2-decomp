@@ -59,12 +59,17 @@ in ccini_extra.hpp / text_print.hpp (no unit includes both yet); unify into
 one definition each. SubzoneTrackingStruct Fetch/Clear/Resize are exact in
 isolation but emit template copies with no original standalone function. Naming (TType21 r4, landed): InfantryTypes, UnitTypes,
 AircraftTypes, BuildingTypes, their From_Name and ArtINI now carry real names
-everywhere. Remaining duplicate debt: the globals unit still names ~30 more
-lists by placeholder (TechnoTypes, Houses, Anims, Teams, HouseTypes, ...);
-ai_trigger_type.hpp re-declares BuildingTypes; movie_globals.hpp has its own
-ThemeClass; unknown_check_406f30 is declared in 4 headers; 17 sources declare
-Debug_Printf locally; partial class views remain (house_screen HouseClass,
-map_view). TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
+everywhere. Clean22 (r1-r3, f9a15c48) named 32 more global lists, single-declared
+Debug_Printf, unknown_check_406f30 (sound_available.hpp), BuildingTypes
+(building_type_list.hpp) and ThemeClass. Remaining naming debt: Triggers, Particles,
+Bullets, Overlays and Buildings keep placeholders because the names collide with
+class members (would rebind silently); anim_type.hpp types AnimTypes as TypeList but
+the globals unit proves a DynamicVectorClass (vtable 0x7A2824), ~92 refs to retype;
+unknown_anims_a35e60/supers_a35db8/tubes_8661c8/overlay_types_a35de8 are typed stand-ins;
+IsoTileTypes is declared in isometric_tile.hpp and map_cell_view.hpp. Partial class
+views (house_screen HouseClass) are load-bearing: the full house.hpp adds static
+initializers. Recomp24 (Mac, Sonnet) uses /Volumes/Lesalia/Code/redalert2-recomp
+functions.json (same build, MIT) as boundary hypotheses: build/recomp-crosscheck/. TechnoType Load 0x6DE260 is at 98.19 (ebx/ebp choice),
 Damage_Smoke_Offset ~63. Codex owner recovery had paused at the fully closed exact
 checkpoint `cec6c563`. The next owner handoff is prepared for Claude in
 [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md); that document records the pause boundary,
