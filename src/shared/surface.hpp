@@ -55,8 +55,13 @@ public:
     // Draws the line with a 16-entry on/off pattern; returns the pattern phase.
     virtual int Draw_Dashed_Line(Point2D const &startpoint, Point2D const &endpoint, int color,
                                  bool const *pattern, int offset) = 0;         // slot 18 (+0x48)
-    virtual int Unknown_Slot19(int, int, int, int, int, int) = 0;              // slot 19 (+0x4C)
-    virtual bool Unknown_Slot20(int, int, int, int) = 0;                       // slot 20 (+0x50)
+    // Draw_Dashed_Line limited by the depth buffer like Draw_Line_Depth_Masked.
+    virtual int Draw_Dashed_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                              bool const *pattern, int phase, bool empty_only) = 0;  // slot 19 (+0x4C)
+    // Draw_Line limited by the depth buffer: plots only where the depth value
+    // is zero (empty_only) or only where it is not (16-bit surfaces only).
+    virtual bool Draw_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                        bool empty_only) = 0;                    // slot 20 (+0x50)
     virtual bool Draw_Rect(Rect const &rect, int color) = 0;                   // slot 22 (+0x58)
     virtual bool Draw_Rect(Rect const &cliprect, Rect const &rect, int color) = 0;  // slot 21 (+0x54)
     virtual void *Lock(Point2D point = Point2D(0, 0)) = 0;                              // slot 23 (+0x5C)
@@ -106,8 +111,10 @@ public:
                            void (__fastcall *plotter)(Point2D const &));
     virtual int Draw_Dashed_Line(Point2D const &startpoint, Point2D const &endpoint, int color,
                                  bool const *pattern, int offset);
-    virtual int Unknown_Slot19(int, int, int, int, int, int);
-    virtual bool Unknown_Slot20(int, int, int, int);
+    virtual int Draw_Dashed_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                              bool const *pattern, int phase, bool empty_only);
+    virtual bool Draw_Line_Depth_Masked(Point2D const &startpoint, Point2D const &endpoint, int color,
+                                        bool empty_only);
     virtual bool Draw_Rect(Rect const &cliprect, Rect const &rect, int color);
     virtual bool Draw_Rect(Rect const &rect, int color);
     virtual void *Lock(Point2D point = Point2D(0, 0)) { LockLevel++; return 0; }      // 0x004112E0

@@ -19,11 +19,22 @@ class RLEBlitter;
 class ZBuffer {
 public:
     // Address of the value for screen point x, y (wraps at the ring end).
-    unsigned short *Get_Buffer_Ptr(int x, int y);       // 0x00411230
+    unsigned short *Get_Buffer_Ptr(Point2D point);       // 0x00411230, by value (ret 8)
     // Keep a scanline pointer inside the ring after advancing it.
     unsigned short *Wrap_Pointer(unsigned short *pointer) const {
         if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
         return pointer;
+    }
+    // Advance a scanline pointer by count values and keep it inside the ring,
+    // wrapping at the end when direction is positive, at the start otherwise.
+    void Advance_Pointer(unsigned short *&pointer, int count, int direction) const {
+        if (direction > 0) {
+            pointer += count;
+            if ((char *)pointer >= BufferTail) pointer = (unsigned short *)((char *)pointer - BufferSize);
+        } else {
+            pointer += count;
+            if ((char *)pointer < BufferHead) pointer = (unsigned short *)((char *)pointer + BufferSize);
+        }
     }
     Rect Area;                  // +0x00 screen area covered
     int BufferOffset;           // +0x10 ring start offset
