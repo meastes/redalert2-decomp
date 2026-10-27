@@ -1,4 +1,5 @@
 #include "shared/dsurface.hpp"
+#include "shared/debug_printf.hpp"
 extern bool direct_draw_overlap_enabled_007d6295;
 extern char const color_fill_test_log_007d5a44[];
 extern char const color_fill_enabled_007d5a40[];
@@ -7,7 +8,6 @@ extern char const color_fill_result_format_007d5a34[];
 extern char const overlap_test_log_007d5a0c[];
 extern char const overlap_failed_007d5a00[];
 extern char const overlap_passed_007d59fc[];
-void __cdecl Debug_Printf(char const *format,...);
 void __cdecl Video_Debug_Log_00496460(char const *format,...);
 // @ref ?direct_draw_overlap_enabled_007d6295@@=007d6295
 // @ref ?unknown_flag_7d6294@@=007d6294

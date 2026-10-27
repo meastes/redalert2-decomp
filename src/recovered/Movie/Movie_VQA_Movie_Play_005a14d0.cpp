@@ -11,7 +11,7 @@
 // @ref ?Unknown_0071D210@VQAClass@@QAEXXZ=0071d210
 // @ref ?WWMouse@@3PAVMouse@@A=00839c68
 // @ref ?Theme@@3VThemeClass@@A=00a35d78
-// @ref ?Unknown_006E7E20@ThemeClass@@QAEXH@Z=006e7e20
+// @ref ?Queue_Song@ThemeClass@@QAEXH@Z=006e7e20
 #include "shared/movie.hpp"
 #include "shared/movie_globals.hpp"
 
@@ -47,7 +47,7 @@ void __fastcall VQA_Movie_Play(VQAMovie *movie, bool hide, int theme, int unknow
         WWMouse->Hide_Mouse();
     }
     if (theme != -1) {
-        Theme.Unknown_006E7E20(theme);
+        Theme.Queue_Song(theme);
     }
 
     do {

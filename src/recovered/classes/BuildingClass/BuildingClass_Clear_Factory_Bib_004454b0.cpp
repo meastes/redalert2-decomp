@@ -3,6 +3,7 @@
 #include "shared/gscreen.hpp"
 #include "shared/building_map.hpp"
 #include "shared/cell.hpp"
+#include "shared/debug_printf.hpp"
 // @ref ?Factory_Exit_Message@@=007cf99c
 // @ref ?Factory_Bib_Message@@=007cf970
 // @ref ?Debug_Printf@@=004068f0
@@ -12,7 +13,6 @@
 // @ref ??AMapClass@@QAEAAVCellClass@@ABVCell@@@Z=00548070
 extern char const Factory_Exit_Message[];
 extern char const Factory_Bib_Message[];
-void __cdecl Debug_Printf(char const *format,...);
 // @ref ?unknown_4454b0@BuildingClass@@QAE_NXZ=004454b0
 bool BuildingClass::unknown_4454b0()
 {

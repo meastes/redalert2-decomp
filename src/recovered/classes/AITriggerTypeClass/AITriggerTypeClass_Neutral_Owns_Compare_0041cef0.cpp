@@ -5,6 +5,7 @@
 #include "shared/ai_trigger_type.hpp"
 #include "shared/house.hpp"
 #include "shared/side.hpp"
+#include "shared/debug_printf.hpp"
 // @ref ?Houses@@3V?$DynamicVectorClass@PAVHouseClass@@@@A=00a32298
 // @ref ?Find_Index@SideClass@@SIHPBD@Z=0067af90
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
@@ -12,7 +13,6 @@
 // @ref ??_C@_08NIHI@Civilian?$AA@=007ceb30
 // @ref ?unknown_func_491d10@UnknownHouseCounter@@QAEHH@Z=00491d10
 
-void __cdecl Debug_Printf(char const *format, ...);    // 0x004068F0
 
 bool AITriggerTypeClass::Neutral_Owns_Compare(HouseClass *house, HouseClass *enemy) const
 {

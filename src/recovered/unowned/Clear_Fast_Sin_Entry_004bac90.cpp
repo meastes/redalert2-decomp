@@ -1,6 +1,7 @@
 #include "shared/win32_api.hpp"
 #include "shared/fast_math.hpp"
 #include "shared/crt_memory.hpp"
+#include "shared/debug_printf.hpp"
 
 struct MEMORY_BASIC_INFORMATION {
     void *BaseAddress;
@@ -15,7 +16,6 @@ WIN32_IMPORT unsigned int WINAPI VirtualQuery(LPCVOID address, MEMORY_BASIC_INFO
 WIN32_IMPORT BOOL WINAPI VirtualProtect(LPVOID address, unsigned int length, DWORD protection, DWORD *oldProtection);
 WIN32_IMPORT HANDLE WINAPI GetCurrentProcess();
 WIN32_IMPORT BOOL WINAPI FlushInstructionCache(HANDLE process, LPCVOID address, unsigned int length);
-void __cdecl Debug_Printf(char const *,...);
 extern char const memory_protection_error_007d8050[];
 // @ref ?Fast_Sin@@=004ba480
 // @ref ?memory_protection_error_007d8050@@=007d8050

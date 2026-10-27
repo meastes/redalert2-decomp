@@ -5,10 +5,10 @@
 #include "shared/overlay.hpp"
 // @ref ??_C@_0CA@JBKJ@Overlay?5?$CFs?5not?5really?5tiberium?6?$AA@=007e8b60
 #include "shared/tiberium.hpp"
+#include "shared/debug_printf.hpp"
 // @ref ?unknown_TiberiumClass_list_00ac0b30@@3V?$DynamicVectorClass@PAVTiberiumClass@@@@A=00ac0b30
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
 
-void __cdecl Debug_Printf(char const *format, ...);
 
 int __fastcall OverlayClass::To_Tiberium(int overlay)
 {

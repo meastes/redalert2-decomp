@@ -4,16 +4,13 @@
 
 #include "shared/mouse.hpp"
 #include "shared/surface.hpp"
+#include "shared/theme.hpp"
 #include "shared/win32_window.hpp"
 
 // The mouse object at 0x00839C68 is WWMouse (shared/mouse.hpp).
 
-// The object at 0x00A35D78; other callers pass it the theme name "INTRO".
-class ThemeClass {
-public:
-    void Unknown_006E7E20(int theme);   // 0x006E7E20
-};
-extern ThemeClass Theme;                // 0x00A35D78
+// The movie unit queues a theme on the ThemeClass object at 0x00A35D78
+// (shared/theme.hpp).
 
 // Surfaces: the movie is blitted to the one at 0x00839950 at screen
 // coordinates; the one at 0x00839958 is cleared first.

@@ -38,9 +38,10 @@ char *__fastcall strtrim(char *buffer);                     // 0x006EEF10
 #include "shared/unit_type.hpp"
 #include "shared/aircraft_type.hpp"
 // BuildingTypeClass::From_Name (0x004583D0) by its address: building_type.hpp
-// would add the static rectangle initializer this unit does not have.
-class BuildingTypeClass;
-extern DynamicVectorClass<BuildingTypeClass *> BuildingTypes;   // 0x00A35CD8
+// would add the static rectangle initializer this unit does not have, so only
+// the list (building_type_list.hpp, which building_type.hpp also includes) is
+// taken.
+#include "shared/building_type_list.hpp"
 int __fastcall BuildingType_From_Name_4583d0(char const *name);  // 0x004583D0
 #include "shared/house_type.hpp"
 

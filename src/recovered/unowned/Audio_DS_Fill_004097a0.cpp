@@ -16,8 +16,8 @@
 // @ref ??_C@_0CD@CFEI@Buffer?5management?5out?5by?5?$CFd?5byte@=007cd1d8
 #include "shared/crt_memory.hpp"
 #include "shared/audio.hpp"
+#include "shared/debug_printf.hpp"
 
-void __cdecl Debug_Printf(char const *format, ...);                 // 0x004068F0
 
 int __fastcall Audio_DS_Fill(AudioChannelBuffer *record, int bytes)
 {

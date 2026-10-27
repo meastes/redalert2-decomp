@@ -1,8 +1,8 @@
 #include "shared/surface.hpp"
 #include "shared/win32_api.hpp"
+#include "shared/debug_printf.hpp"
 WIN32_IMPORT int WINAPI lstrlenA(LPCSTR string);
 WIN32_IMPORT DWORD WINAPI GetCurrentThreadId();
-void __cdecl Debug_Printf(char const *,...);
 void __cdecl Unknown_00522e10();
 struct _EXCEPTION_POINTERS;
 void __fastcall Dump_Exception_004b7df0(_EXCEPTION_POINTERS *information);

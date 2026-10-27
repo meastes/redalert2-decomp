@@ -6,9 +6,9 @@
 // not stored (as in the original).
 // @ref _stricmp=00781f20
 // @ref ?unknown_check_406f30@@YAHXZ=00406f30
+#include "shared/sound_available.hpp"
 
 extern "C" int __cdecl _stricmp(char const *left, char const *right);
-int unknown_check_406f30();
 
 struct UnknownNamed_006677f0 {
     char const *Name;

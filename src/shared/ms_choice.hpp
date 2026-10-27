@@ -112,7 +112,7 @@ public:
     DynamicVectorClass<MSSfxEntry *> Sounds;            // +0x44
 };
 
-int unknown_check_406f30();                     // 0x00406F30 sound available
+#include "shared/sound_available.hpp"
 #include "shared/debug_printf.hpp"
 // Decimal text of a number (0x0076F580, sprintf "%d"; result through ECX).
 Wstring __fastcall Int_To_Wstring(int value);

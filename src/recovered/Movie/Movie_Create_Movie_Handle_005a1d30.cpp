@@ -10,10 +10,10 @@
 // @ref ?VQA_Unknown_005A1010@@YIPAVVQAMovie@@PBDPAVSurface@@VRect@@2HH@Z=005a1010
 #include "shared/movie.hpp"
 #include "shared/crt_string.hpp"
+#include "shared/debug_printf.hpp"
 
 extern "C" char *__cdecl strrchr(char const *string, int character);
 extern "C" int __cdecl _stricmp(char const *string1, char const *string2);
-void __cdecl Debug_Printf(char const *format, ...);   // 0x004068F0 (empty in this build)
 VQAMovie *__fastcall VQA_Unknown_005A1010(char const *filename, Surface *surface, Rect unknown1, Rect area,
                                           int unknown2, int unknown3);   // 0x005A1010
 

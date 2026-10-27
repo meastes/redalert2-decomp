@@ -7,6 +7,7 @@
 // 0x0053FB90, 0x0065CCC2, 0x0074F8C1); the error print's last argument is
 // the failed result (0), as in the original.
 #include "shared/win32_api.hpp"
+#include "shared/debug_printf.hpp"
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
 // @ref __imp__WaitForMultipleObjects@16=0079a134
 // @ref __imp__TerminateProcess@8=0079a258
@@ -18,7 +19,6 @@
 
 WIN32_IMPORT DWORD WINAPI WaitForMultipleObjects(DWORD count, HANDLE const *handles, BOOL all, DWORD timeout);
 WIN32_IMPORT BOOL WINAPI TerminateProcess(HANDLE process, unsigned int code);
-void __cdecl Debug_Printf(char const *format, ...);
 
 class UnknownRouterOwner_63fd70 {
 public:

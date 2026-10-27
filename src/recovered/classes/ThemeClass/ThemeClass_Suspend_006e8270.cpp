@@ -11,11 +11,11 @@
 // @ref ?Debug_Printf@@YAXPBDZZ=004068f0
 // @ref ?unknown_stop_sample_407e60@@YIXPAX@Z=00407e60
 // @ref ??_C@_0BE@KPIN@Theme?3?3Suspend?$CI?$CFd?$CJ?6?$AA@=007f841c
+#include "shared/debug_printf.hpp"
+#include "shared/sound_available.hpp"
 
 extern char unknown_sound_enabled_a40c18;
 extern char unknown_flag_a40d0c;
-int unknown_check_406f30();
-void __cdecl Debug_Printf(char const *format, ...);
 void __fastcall unknown_stop_sample_407e60(void *sample);
 
 class ThemeClass {
