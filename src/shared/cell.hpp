@@ -57,31 +57,8 @@ class FoggedObjectClass;
 
 extern "C" GUID const CLSID_CellClass;          // 0x007A1E70
 
-// Isometric tile set start indices (set from the theater's tile sets; the
-// predicates below test IsoTileIndex against [start, start + count)).
-extern int unknown_tileset_a52580;
-extern int unknown_tileset_a52584;
-extern int unknown_tileset_a52590;
-extern int unknown_tileset_a52c60;
-extern int unknown_tileset_a52c68;
-extern int unknown_tileset_a52c70;
-extern int unknown_tileset_a52c74;
-extern int unknown_tileset_a52ea0;
-extern int unknown_tileset_a52ea8;
-extern int unknown_tileset_a52ee4;
-extern int unknown_tileset_a52ef0;
-extern int unknown_tileset_a52ef4;
-extern int unknown_tileset_a52efc;
-extern int unknown_tileset_a6cb68;
-extern int unknown_tileset_a6cb6c;
-extern int unknown_tileset_a6cb74;
-extern int unknown_tileset_a6cf58;
-extern int unknown_tileset_a6dd08;
-extern int unknown_tileset_a6dd0c;
-extern int unknown_tileset_a6e014;
-extern int unknown_tileset_a6e018;
-extern int unknown_tileset_a6e0e0;
-extern int unknown_tileset_a6e0f8;
+// Isometric tile set start indices: shared/tileset_index.hpp.
+#include "shared/tileset_index.hpp"
 
 // The offsets of the eight neighbouring cells by facing (0x00851A70).
 extern Cell const AdjacentCell[8];

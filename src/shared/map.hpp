@@ -128,11 +128,25 @@ int __fastcall Unknown_0056A900(int row1, int row2);
 int __fastcall Unknown_00562930(Cell const &cell);
 int __fastcall Unknown_00562980(Cell const &cell);
 
-// The first index of a tile set (as shared/cell.hpp declares it; this unit
-// uses the map_cell.hpp view instead of cell.hpp).
-extern int unknown_tileset_a6cb74;
+// Tile set start indices: shared/tileset_index.hpp (the tile tests
+// 0x0055AF60 and 0x0055AF80).
+#include "shared/tileset_index.hpp"
 // Whether a tile is one of the 42 of the tile set at 0x00A6CB74 (0x0055AF60).
 bool __fastcall Unknown_0055AF60(int tile);
+// Whether a tile is passable in direction kind: the sets at 0x00A52E68 (40)
+// and 0x00A6DD00 (20) always, the four-tile sets at 0x00A52584, 0x00A6CF58,
+// 0x00A52EA0 and 0x00A52EF0 except their first and last tile for two of the
+// four kinds each (0x0055AF80).
+bool __fastcall Unknown_0055AF80(int tile, int kind);
+// Flags from the overlays of a cell's X - 1 and X + 1 neighbours (of the
+// global Map): 1 or 2 by the right one, 4 or 8 added by the left one
+// (0x0055DA70).
+int __fastcall Unknown_0055DA70(Cell const &cell);
+// The same for the Y - 1 and Y + 1 neighbours and two other overlay sets
+// (0x0055DB90, 0x0055ECA0).
+int __fastcall Unknown_0055DB90(Cell const &cell);
+int __fastcall Unknown_0055EB70(Cell const &cell);      // 0x0055EB70 (as 0x0055DA70, other overlays)
+int __fastcall Unknown_0055ECA0(Cell const &cell);
 
 class MapClass : public GScreenClass {
 public:
