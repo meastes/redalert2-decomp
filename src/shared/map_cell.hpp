@@ -35,7 +35,9 @@ public:
     int OverlayIndex;               // +0x44
     char unknown_48[0x4C - 0x48];
     int unknown_4c;                 // +0x4C (MapClass 0x00565E20 accepts 3 and 4; as shared/cell.hpp)
-    char unknown_50[0xE4 - 0x50];
+    char unknown_50[0xDC - 0x50];
+    int unknown_dc;                 // +0xDC per-house bits (as shared/cell.hpp)
+    char unknown_e0[0xE4 - 0xE0];
     class ObjectClass *OccupierPtr; // +0xE4 (as shared/cell.hpp)
     char unknown_e8[0x119 - 0xE8];
     char unknown_119;               // +0x119
@@ -58,6 +60,8 @@ public:
     void unknown_47c840();          // 0x0047C840 (as shared/cell.hpp)
     void unknown_47c8a0();          // 0x0047C8A0 (as shared/cell.hpp)
     void Unknown_004798F0();        // 0x004798F0 (run over every cell by DisplayClass 0x0049E5E0)
+    class ObjectClass *unknown_4717b0() const;  // 0x004717B0 the building in the cell (as shared/cell.hpp)
+    class ObjectClass *Cell_Terrain(bool alt = false) const;   // 0x004717E0 (as shared/cell.hpp)
     // Whether the cell can be entered (0x00478760; hypothesis: Is_Clear_To_Move).
     bool Unknown_00478760(int speed, bool arg2, bool arg3, int arg4, int arg5, int arg6, bool arg7);
     // An object in the cell near a point, or 0 (0x00471660; hypothesis).
