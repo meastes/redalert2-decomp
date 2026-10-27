@@ -35,6 +35,8 @@ struct CoordStruct {
     CoordStruct operator/(int divisor) const;  // 0x006D9770
     // EAX=this/ret12; returned-reference source spelling is an ABI hypothesis.
     CoordStruct &Set_00434820(int x, int y, int z);  // 0x00434820
+    // XY-only comparison; name/const spelling are source hypotheses for004BFB60.
+    int Equal_XY_004bfb60(CoordStruct const &other) const;
     int X;
     int Y;
     int Z;

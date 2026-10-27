@@ -29,6 +29,7 @@
 #define RA2_SHARED_OBJECT_HPP
 
 #include "shared/abstract_type.hpp"
+#include "shared/rgb_class.hpp"
 class HouseClass;
 class BuildingClass;
 extern HouseClass *unknown_player_a35db4;                 // 0x00A35DB4 the player's house (shared/house.hpp)
@@ -87,10 +88,24 @@ public:
     HouseClass *unknown_28;             // +0x28 (the planting house; BuildingClass slot 78)
 };
 
+// Original non-polymorphic trail layout; name/field meanings remain hypotheses.
+struct UnknownTrailPoint_005393E0 {
+    CoordStruct Coord;                       // +0x00 constructor copies three words
+    int unknown_0c;                          // +0x0C constructor clears it
+};
 class UnknownObject5394F0 {
 public:
-    void Unknown_005394F0();            // 0x005394F0
+    UnknownObject5394F0();                   // 0x005393E0, ECX receiver,RET0,EAX=this
+    void Unknown_005394F0();                 // 0x005394F0
+    void Unknown_00539510(int value);        // 0x00539510, RET4; stores configured size
+    RGBClass Color;                          // +0x00, default128/128/128
+    char unknown_003;
+    ObjectClass *Owner;                      // +0x04
+    int unknown_008;                         // +0x08,default16
+    int unknown_00c;                         // +0x0C,default0
+    UnknownTrailPoint_005393E0 unknown_010[32]; // +0x10..20F
 };
+typedef char UnknownObject5394F0_size_210[(sizeof(UnknownObject5394F0) == 0x210) ? 1 : -1];
 
 // Object.cpp's copies of the geometry header statics: the zero coordinate
 // unknown_geometry_l (0x00A72F00), unknown_geometry_g (0x00A72F40) and

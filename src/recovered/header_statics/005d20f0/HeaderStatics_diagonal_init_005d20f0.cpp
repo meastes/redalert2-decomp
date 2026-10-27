@@ -1,3 +1,5 @@
+// Expose the real canonical vector accessors for this complete Object unit.
+#define VECTOR_IMPLEMENT_VECTOR_ACCESSORS
 // Header-static dynamic initializers of the unit at 0x005D20F0:  the
 // shared/unknown_geometry.hpp constants (0x005D20F0-0x005D22B1); the other
 // drafts of this plan are emitted by these includes.

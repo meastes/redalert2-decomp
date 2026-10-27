@@ -98,6 +98,23 @@ public:
 
 
 
+    // This operation consumes a byte of an already partial word.
+    void Append_Partial_Byte(char value)
+    {
+        StagingBuffer.Buffer[Index++]=value;
+        if(Index==4) { CRC=Value(); Index=0; }
+    }
+
+    void const *Consume_Whole_Words(void const *cursor,unsigned int words,int &remaining)
+    {
+        while(words--) {
+            CRC=CRC_Memory_00494190(cursor,4,CRC);
+            cursor=(char const *)cursor+4;
+            remaining-=4;
+        }
+        return cursor;
+    }
+
 private:
     long CRC;               // +0x00
     int Index;              // +0x04
