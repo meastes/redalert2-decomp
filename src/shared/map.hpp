@@ -123,6 +123,17 @@ struct UnknownMapElem4 {
 extern int unknown_table_7e00c4[12][8];
 int __fastcall Unknown_0056A900(int row1, int row2);
 
+// Whether a cell's overlay is in 0x4A..0x65 (0x00562930) or in 0xCD..0xE8
+// (0x00562980); the cell of the global Map (two overlay ranges; hypothesis).
+int __fastcall Unknown_00562930(Cell const &cell);
+int __fastcall Unknown_00562980(Cell const &cell);
+
+// The first index of a tile set (as shared/cell.hpp declares it; this unit
+// uses the map_cell.hpp view instead of cell.hpp).
+extern int unknown_tileset_a6cb74;
+// Whether a tile is one of the 42 of the tile set at 0x00A6CB74 (0x0055AF60).
+bool __fastcall Unknown_0055AF60(int tile);
+
 class MapClass : public GScreenClass {
 public:
     MapClass();                                                                 // 0x00547960
@@ -192,6 +203,9 @@ public:
     // Map (visibility bits set, +0x130/+0x134 cleared) between DisplayClass
     // 0x0049E000 and 0x0049DE00, and redraws (0x0055A120).
     void Unknown_0055A120();
+    // Whether all four corner cells of a cell rectangle pass 0x0055A660
+    // (0x0055A590).
+    bool Unknown_0055A590(Rect const &rect, bool flag);
     // The test of 0x0055A660 against a given rectangle instead of the local
     // map rectangle (0x0055A840).
     bool Unknown_0055A840(Rect const &rect, Cell const &cell, bool flag);
@@ -218,6 +232,32 @@ public:
     bool Unknown_005680A0(Cell const &cell, int radius);
     // Whether every cell of a cell rectangle has +0x4C 3 or 4 (0x00565E20).
     bool Unknown_00565E20(Rect const &rect);
+    // Collects the cells of a cell rectangle (column by column) and passes
+    // them to 0x005688A0 (0x005687B0).
+    void Unknown_005687B0(Rect const &rect);
+    // Whether a cell rectangle is free for the house: no terrain, no house
+    // bit in +0xDC, no overlay, +0x4C and +0x11C clear, no building, and all
+    // four corners inside the local map (0x0055A590) (0x005686B0).
+    bool Unknown_005686B0(Rect const &rect, int house);
+    // The first zone connection from start on whose unset (+0x0C 0)
+    // straight segment passes within distance of a cell, or -1 (0x005500D0).
+    int Unknown_005500D0(Cell const &cell, int distance, int start);
+    void Unknown_0054FDA0();                                    // 0x0054FDA0
+    void Unknown_00566C30(ZoneConnectionClass *connection);     // 0x00566C30
+    // Runs 0x00566C30 on (and clears +0x08 of) every flagged connection
+    // within 3 of a cell, rebuilding (0x0054FDA0) once when none is found;
+    // whether any was flagged (0x005501A0).
+    bool Unknown_005501A0(Cell const &cell);
+    // Flags every unflagged connection within 3 of a cell (+0x08 set,
+    // 0x00566F90) and tests its path (0x0054F7C0); whether any path failed
+    // (0x00550230).
+    bool Unknown_00550230(Cell const &cell);
+    // Whether every cell of a width x height block from a cell can be
+    // entered (CellClass 0x00478760 with the movement arguments) and, with
+    // the last flag, has no overlay (0x00550CF0).
+    bool Unknown_00550CF0(Cell const &cell, int width, int height, int speed, int arg5, int arg6, int arg7, bool arg8, bool no_overlay);
+    void Unknown_00566F90(ZoneConnectionClass *connection);     // 0x00566F90
+    void Unknown_005688A0(DynamicVectorClass<Cell> &cells);    // 0x005688A0
     virtual ~MapClass();                                                        // 0x00547B90 (??_G 0x0056A9D0)
 
     virtual long __stdcall Is_Visible(Cell cell);                         // slot 3 0x00547FA0

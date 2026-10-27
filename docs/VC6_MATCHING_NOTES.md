@@ -262,3 +262,30 @@ Derived from controlled experiments with the real compiler (Regalloc27,
   re-reading, conditional versus unconditional uses, char/bool versus int.
   Dummy uses, volatile, `register`, dead code and allocation-only casts are
   steering and are refused.
+
+## Call-argument scheduling
+
+Derived from controlled experiments with the real compiler (Sched29, 2026-10-27; lab in
+the ignored build/class-work/Sched29/).
+
+- Without scheduling (/G6) VC6 pushes arguments right to left, computes each address
+  (`lea eax, local`) just before its push and loads ecx (this) last. /G5 moves an address
+  `lea` up by one push to pair it and hoists argument memory loads; /G3, /G4, /GB and no
+  /G schedule identically.
+- In a `__fastcall` function (free or static member), after a callee-pops call (thiscall,
+  virtual, stdcall or fastcall, even without arguments) the next call's register setups
+  (`lea ecx, object`, `lea eax, &local`, `mov ecx/edx, imm`) come before all of its pushes:
+  `call; lea ecx, file; push "ART.INI"; call ctor`; `lea eax, file; mov ecx, ArtINI;
+  push 0; push 0; push eax`; `mov edx, flag; lea ecx, result; push getter; call Create`.
+  Other callers push first. An `add esp` after a cdecl call has the same effect in every
+  caller; a cdecl call without arguments does not. The convention of the function being
+  compiled decides, not the callee's or an inlined function's.
+- So a register-first setup in a free or static function without parameters (whose call
+  sites cannot show the convention) is evidence that it is `__fastcall` (Read_Art_INI,
+  Coop_Camp_Unique_ID, 0x6525F0, Conflict::Init_Options).
+- A temporary built by an out-of-line constructor and passed to a `T const &` parameter is
+  pushed as the constructor's return value (`push eax`) when the source casts explicitly
+  (`Add(T(x))`) and as a fresh `lea` of the temporary when the conversion is implicit
+  (`Add(x)`). The implicit form also enlarges the caller (more inline budget).
+- Independent global stores are sunk towards the next call (between `mov ecx` and `call`);
+  their source position before a call does not show in the order.
