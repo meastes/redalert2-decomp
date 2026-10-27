@@ -145,6 +145,7 @@ public:
     int Width() const;                                                  // 0x00458930
     int Foundation_Height(bool bib) const;                              // 0x00458940
     void unknown_func_459640();                                         // 0x00459640
+    void unknown_func_45eaa0();                                         // 0x0045EAA0 (RulesClass::Objects calls it for every type)
     void unknown_func_458ea0(int theater);                              // 0x00458EA0
     static BuildingTypeClass *__fastcall Find_Or_Make(char const *name); // 0x0045E0E0
     void Free_Buildup();                                                // 0x0045E920
