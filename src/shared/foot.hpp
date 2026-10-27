@@ -377,6 +377,8 @@ public:
     int ArrayIndex;                             // +0xB90 index in UnitTypes (TechnoClass slot 55)
     char unknown_b94[0xBAA - 0xB94];
     bool DeployToFire;                          // +0xBAA
+    char unknown_bab[0xBE0 - 0xBAB];
+    int BurstDelay[4];                          // +0xBE0 (TechnoClass slot 187)
 };
 #endif
 class UnitClass : public FootClass {
