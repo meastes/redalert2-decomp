@@ -183,7 +183,7 @@ public:
     int Zone(Cell const &cell, int zone_type, bool alt); // 0x0054F8F0 (the cell's movement zone; hypothesis)
     void Unknown_0054FB20(Cell const &cell);      // 0x0054FB20 (after a tiberium cell is cleared; AnimClass)
     int Unknown_0055A280(CoordStruct const &coord);     // 0x0055A280 (ground height; hypothesis)
-    bool Unknown_0055A740(CellClass *cell, int arg2);   // 0x0055A740 (AircraftClass slot 101)
+    bool Unknown_0055A740(CellClass *cell, bool flag);  // 0x0055A740 (AircraftClass slot 101; 0x0055A660 for a cell object, flag read as a byte)
     // The cell test 0x0055A660 (with true) for the cell of a lepton position
     // (0x0055A7F0; FootClass slot 282 and others).
     bool Unknown_0055A7F0(CoordStruct const &coord);
