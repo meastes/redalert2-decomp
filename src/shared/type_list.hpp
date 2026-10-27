@@ -134,7 +134,7 @@ void TypeList<T>::Save(IStream *stream)
     int count = Count();
     stream->Write(&count, sizeof(count), 0);
     for (int index = 0; index < count; index++) {
-        stream->Write(&Vector[index], sizeof(T), 0);
+        stream->Write(&(*this)[index], sizeof(T), 0);
     }
 }
 
