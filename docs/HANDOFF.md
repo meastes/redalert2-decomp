@@ -8,10 +8,10 @@ Earlier owner periods: [history/HANDOFF_CODEX_OWNER_20261024.md](history/HANDOFF
 
 ## Owner and lanes
 
-Claude (Mac) owns integration. Usage is constrained until the Nov 1 reset (the weekly limit was hit
-on 2026-10-28): Mac lanes Seed79, Seed81, Big80 are finishing their in-flight rounds and stopping;
-no new Mac lanes until then. Resume points for each lane are in `build/class-work/<Lane>/NOTES*`
-(Seed79 below 0x500000, Seed82 0x500000-0x67FFFF, Seed81 0x680000 up, Big80 1-4 KB). Windows: one Codex lead
+Claude (Mac) owns integration. Until the Nov 1 usage reset, Mac lanes run mostly on Sonnet (user
+direction 2026-10-28: use the week's capacity, Sonnet first): Seed83 (100-1500 B below 0x500000),
+Seed84 (0x500000-0x67FFFF), Seed85 (0x680000 up), all Sonnet, and Big86 (Opus, 1-4 KB: MapClass
+0x55CEF0-0x562450). Shared lane instructions: `build/class-work/LANE_BRIEF.md`. Windows: one Codex lead
 (LEAD.md in the coordination folder) staffing codex1 (Sol) pathfinding
 0x570000-0x58FFFF, codex2 (Sol) BuildingClass, codex3 (Terra) bound evidence;
 the lead itself owns seed tooling and sweeps. BOARD.md is the lane authority.
