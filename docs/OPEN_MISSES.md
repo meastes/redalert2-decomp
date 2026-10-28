@@ -107,3 +107,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   `INIClass ini;` inlines them), the same unit inline-budget problem as 0x5B7840. ABI debt: the draft
   const_casts to call non-const Create through a const & parameter (fix: const Create, 6 rows, or a non-const
   parameter, which renames register used by init_modes).
+- TechnoClass slot 43 0x6C1830 (576 B) 98.30, 176/176 instructions (Techno127 w/best_6c1830.cpp, plan pl/t.json in
+  population-2648): fire coordinate through Matrix3D. One scheduling tie: the original stores/fild's the turret
+  int after `shr ecx,1; and ecx,0x1F` with its fmul after the second store. Untried: an inline TechnoClass member
+  for the turret angle, another FacingClass accessor for +0x2E0. Windows near-miss work.
