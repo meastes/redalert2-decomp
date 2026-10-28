@@ -383,3 +383,15 @@ the ignored build/class-work/Study42/, `f.sh` prints a function's frame map).
   statements picked to hit a count (owner ruling 2026-10-27, landed 5ccf5f93).
 - VC6 numbers a unit's header-static initializers (`_$E`n) in order of first inclusion,
   so include order inside a unit with header statics is part of the match.
+
+## Macro clamps and member accessors (Big51)
+
+- VC6 compiles a parenthesized member `(x)` in a ternary differently from bare `x`: `x = (x) < c ?
+  (x) : c` keeps a copy of the stored value (`fld st(0); fcomp`) and a `je/jmp` pair over the false arm,
+  where `x = x < c ? x : c` gives `fcom` and an inverted branch. Westwood clamps are macros
+  (`#define Min(a, b) ((a) < (b) ? (a) : (b))`); write them as the macro (Read_Basic 0x00661980,
+  RulesClass::General DropPodAngle).
+- An accessor that stands in for a member (`T &List() { return *(T *)((char *)this + 0x2270); }`) is
+  a direct inline site at every use and spends the caller's budget; the original had a member. Declare
+  container members with their real types (shared/vector_class_decl.hpp, shared/type_list_decl.hpp
+  give the class declarations without the member definitions) (UnknownIDSource::Read_Basic).
