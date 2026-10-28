@@ -86,7 +86,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
 - Tactical projection family parked (Seed113, Seed114, Seed123 NOTES): 0x6A2870 82.14 and 0x6A27A0 73.24
   hinge on a dead store of the projected X at the lowest frame slot that no `int[2]`/struct layout reproduces
   (VC6 keeps only the highest element's store). The same shape blocks 0x6A29D0, 0x6A66B0, 0x6AA180, 0x6AA300,
-  0x6AADD0, 0x6A92A0. Untried: a references signature for 0x6A6800, an in-place TacticalProjection/Point2D member.
+  0x6AADD0, 0x6A92A0, 0x6A8560 (Seed125: X/256 dead store to the CellClass* slot at 0x6A8813). Untried: a references signature for 0x6A6800, an in-place TacticalProjection/Point2D member.
 - Voc_Static_Save 0x714A90 74.12 (Seed118 w/voc2/save.cpp): register allocation only (-1 index in esi, node
   and result registers swapped); the callee-pops `lea` rule that fixed the loads does not apply.
 - CD unit (Cd121, Cd124): Find_Disk_Drive 0x715090 85.61 (Cd121 dr/w_0_1.cpp, `i` wrongly at function scope);
@@ -96,3 +96,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   It inlines Drive_Info yet precedes it in population-2880; check emission order. Inventory debt: the function
   list splits 0x715230 at 0x715244 and 0x715300 at 0x715463 (last FindClose bytes; accepted with body_bytes
   201 and 369); the sweep/seed lists should drop 0x715244 and 0x715463.
+- Tactical 0x6AAFD0 82.94 (Seed125 w/best_6aafd0.cpp, plan pl/t.json in population-2856, header overlays in
+  hdr/shared: tactical.hpp declaration, rect.hpp Point2D::Unknown_006AC850 in-place difference): selected
+  buildings' dashed target lines. Register/schedule ties only (b4/b0 load order, ctor X push register, a
+  folded `lea` for `to += area; +2`, phase/vtable registers in the three draw calls), so Windows near-miss work.
