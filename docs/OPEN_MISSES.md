@@ -100,3 +100,10 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   hdr/shared: tactical.hpp declaration, rect.hpp Point2D::Unknown_006AC850 in-place difference): selected
   buildings' dashed target lines. Register/schedule ties only (b4/b0 load order, ctor X push register, a
   folded `lea` for `to += area; +2`, phase/vtable registers in the three draw calls), so Windows near-miss work.
+- MultiplayerGameMode 0x5B8490 (1838 B) 61.28 (Coop122 w/r8490.cpp with hdr/; needs
+  VECTOR_IMPLEMENT_DYNAMIC_INSERT_AFTER in the modes() 0x5B6C30 source). Shape is right: without the unit's
+  LIST/INDEX_DECLARE_CONSTRUCTOR it is 71.06 at 100% shape, only stack slots differ, but ctor 0x5B6CD0 then
+  drops to 74.15 (its `new CCINIClass` must call the List/Index ctors out of line while 0x5B8490's
+  `INIClass ini;` inlines them), the same unit inline-budget problem as 0x5B7840. ABI debt: the draft
+  const_casts to call non-const Create through a const & parameter (fix: const Create, 6 rows, or a non-const
+  parameter, which renames register used by init_modes).
