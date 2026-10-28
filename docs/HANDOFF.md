@@ -10,7 +10,7 @@ Earlier owner periods: [history/HANDOFF_CODEX_OWNER_20261024.md](history/HANDOFF
 
 Claude (Mac) owns integration. Until the Nov 1 usage reset, Mac lanes run on Opus with fewer lanes
 (user direction 2026-10-28): Coop115 (MultiplayerGameMode and derived modes, MessageListClass) and
-Seed116 (100-1500 B from 0x680000: sound-handle rename and Voc_Play_At, Vox speech). MPGameMode.cpp
+Seed117 (100-1500 B from 0x680000: VoxClass::Find_Index, IStream read rule, fresh list). MPGameMode.cpp
 and MPCoop.cpp compile as one unit (population-2861), so MPCooperative functions that call a base body
 need separate units. Shared lane instructions: `build/class-work/LANE_BRIEF.md`. Windows: one Codex lead
 (LEAD.md in the coordination folder) staffing codex1 (Sol) pathfinding
