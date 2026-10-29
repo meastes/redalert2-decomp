@@ -166,3 +166,9 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   Not started: 0x416C20 (Air63 85.93), 0x4178A0, 0x4185B0, 0x4198B0, 0x416010 (no inventory row; tail jump of
   0x415FF0). Rule: an identical tail written in both the branch and after the if/else is merged by VC6 and gives
   the original's registers (slot 147).
+- InfantryClass own members parked (Inf148, zero bytes; score drafts inside the whole unit, standalone scores
+  mislead because the unit inlines later helpers): slot 87 0x504120 65.59 (Inf65 w/504120_a.cpp; constant 1 kept
+  in edi/ebp only on part of the function), slot 86 0x4FFB70 83.76 (w/f2.cpp; the original places the post code
+  between the NotHuman block and the switch), slot 67 0x500550 62.78 (w/p0.cpp, still has dead Map_Cell_At calls),
+  slot 260 0x501CE0 70.74 (Cell ctor 0x42AD30 out of line: inline budget spent earlier), slot 101 0x503190 77.82,
+  slot 93 0x500AA0 drafts stale. Needs a controlled study of partial-function constant registers first.
