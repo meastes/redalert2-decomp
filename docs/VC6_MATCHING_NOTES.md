@@ -658,3 +658,6 @@ verified on the target.
   `<BuildingTypeClass *>` (0x7A2F28/0x7A2F08) compiled outside the Factory population fails with "Unsupported
   allocatable data section" and its slot names bind to another copy. @ref both vtables and every slot name to the
   original vtable dwords (House208 refs.py generates the lines; refs_tt.txt, refs_bt.txt).
+
+- (UICmnds210) A function called through a function-pointer type inlines through the constant pointer only when
+  the parameter count matches the pointer type; return type and pointee type differences do not block it.
