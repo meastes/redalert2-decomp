@@ -447,3 +447,8 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   and table; clamp head, case order and quadrant bitfield write match; left: bitfield store/reload as movsx word, case-0
   x/y swap, Cell ctor 0x42AD30 out of line in the original, frame 0x34 vs 0x44). +0x5640..+0x5650 is BaseClass
   unknown_50/unknown_54, +0x15F44 an int grid pointer. Map 0x568D60 returns Cell by hidden pointer.
+- Session.CPP after Session205 (zero bytes; build/class-work/Session205, NOTES): dtor 0x66EB20 byte-exact (d/r1, 50/50
+  accepted) but the full build fails "Function symbol ambiguous/missing: _$E2" after the UnknownSessionState header
+  additions (CCFileClass RecordFile +0x2304, two NodeNameType lists, ~UnknownSessionState, ~MessageListClass) - cause
+  unknown. Ctor 0x66E380 98.59 (w/ctor_best.cpp, inc_a: three-instruction scheduling diff; needs six inline DVC ctors,
+  unknown_geometry_l and a long @ref set). 0x673090 disassembled only.
