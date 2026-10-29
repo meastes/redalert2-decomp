@@ -19,7 +19,8 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - The owner session restarts from this file when its context passes about 200K tokens.
 
-Running Mac lanes: Unit155 (Opus) UnitClass drawing family (slots 310/311/312 rename, then 0x6FF3E0, 0x700E70, 0x7005B0,
+Running Mac lanes: Inline156 (Opus) applies the Study152 inline rule to Bullet shrapnel 0x462C50,
+MSPrintAnim::Draw 0x5AF030 and the BuildingLight ctor 0x432FC0; Unit155 (Opus) UnitClass drawing family (slots 310/311/312 rename, then 0x6FF3E0, 0x700E70, 0x7005B0,
 0x6FF690). Debt154 merged the two 0x4F52B0 names
 (b24cc60c). Inf148 (InfantryClass) parked, zero bytes.
 Landed this evening: Modem141, Base142 (Base unit complete), Ref143 (Release 0x639720, CampaignProperties and
