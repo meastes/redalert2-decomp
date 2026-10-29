@@ -344,8 +344,8 @@ the ignored build/class-work/Sched29/).
   DynamicVectorClass<ZoneConnectionClass>::Resize 0x0056B330 calling it for To).
 - The budget is proportional to the caller's size (a fixed fraction of equal sites inlines for
   any table length) up to an absolute cap past which the inlined count falls as the caller
-  grows. A callee's cost is its own unexpanded IL; nested sites are decided depth-first (see Study152 above), not after all direct
-  ones and get only what is left, except free callees, which always expand.
+  grows. A callee's cost is its own unexpanded IL; nested sites are decided depth-first and
+  pay for the sites still pending above them (Study152, above), except free callees, which always expand.
 - A dynamic initializer is `_$E(n+1): jmp _$E(n)` for large objects; small ones are expanded
   into the .CRT$XCU entry itself, which makes their constructor calls depth-2 sites with only
   the entry's floor budget (Map 0x0055B520: 8 of 40 constructions inline).
