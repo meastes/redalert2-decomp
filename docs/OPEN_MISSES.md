@@ -160,3 +160,9 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   virtual unknown_slot67(int, int), unknown_f4 HouseClass*), raised.Z recomputed from esi in the original vs an
   `inc eax` reuse here; ctor 0x70C800 85.37 (w/c_0.cpp), cached-zero ebx kept through the meteor path (Study37
   pattern). Random_Pick (id_source.hpp) is worth trying wherever the original adds a random range result last.
+- AircraftClass (Air146 best/, hdr/shared overlay; NOTES has the symbols): 0x418F10 99.21 (dest.Y load order),
+  0x41B6E0 97.14 (pitch helper, 2-byte non-POD direction return; lands only with slot 221 0x415790, not started),
+  radio slot 95 0x418840 93.01 (case 18 slot116 vptr register), render slot 67 0x4141C0 90.30 (Head_To_Coord copy).
+  Not started: 0x416C20 (Air63 85.93), 0x4178A0, 0x4185B0, 0x4198B0, 0x416010 (no inventory row; tail jump of
+  0x415FF0). Rule: an identical tail written in both the branch and after the if/else is merged by VC6 and gives
+  the original's registers (slot 147).
