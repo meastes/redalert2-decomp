@@ -20,7 +20,7 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - The owner session restarts from this file when its context passes about 200K tokens.
 
 Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): House171 House.CPP small functions;
-Init176 Init.CPP remainder; Null175 NullDlg/NullMgr.CPP; Terrain160 landed
+Init176 Init.CPP remainder; PlanMgr178 PlanMgr.cpp;Null175 NullDlg/NullMgr.CPP; Terrain160 landed
 slots 86/67 (TerrainClass complete but two near misses); Types161 landed UnitTypeClass slot 32 0x70A9D0;
 Anim162 zero bytes (AnimClass ctor 95.68); Left163
 landed Smudge slot 71 0x687750; Team159 landed 11 TeamClass functions (6.6 KB) with the
@@ -56,7 +56,7 @@ a plan names: codex2's d/ is about 30 GB). Bounds rounds (r18, r26, r28, r31, r3
 (0x715230), Cd124 (0x715300), Coop122 (fill combo 0x5B70B0, fill list 0x5B71E0; 0x5B8490 open), Seed123 and
 Seed125 (zero bytes; Tactical family parked; 0x6AAFD0 is a register-tie near miss for Windows). Their misses
 are in OPEN_MISSES.md.
-Next-lane candidates (ranked unit table: build/class-work/Survey170/UNITS.md): PlanMgr.cpp, netshare.cpp, CampScor.cpp; Voc_Static_Save 0x714A90 74.12, Seed116's fresh.json (613 functions in 0x680000-0x770000; sweep work, so
+Next-lane candidates (ranked unit table: build/class-work/Survey170/UNITS.md): netshare.cpp, CampScor.cpp; Voc_Static_Save 0x714A90 74.12, Seed116's fresh.json (613 functions in 0x680000-0x770000; sweep work, so
 Windows), the rest of OPEN_MISSES.md.
 
 Windows: one Codex lead (LEAD.md in the coordination folder) staffing codex1 pathfinding
