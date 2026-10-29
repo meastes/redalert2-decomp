@@ -528,3 +528,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
 - ownrdraw.cpp after OwnrDraw224 (one TU 0x5DE660-0x605F30, build/class-work/OwnrDraw224/NOTES.md, c/): 0x5E1640 89.80
   (original jumps from the kind 0x94 test into the 0x72B compare, no stored bool), 0x5E8BA0 67.67 (parent width before
   `test bl`, dx in ebp; six placement siblings share it).
+- Init 0x5173C0 after Init227 (zero bytes; build/class-work/Init227/NOTES.md, u/): a one-call-wide inline budget
+  window. Unsigned operator[]: 99.48, exact only with 6 extra out-of-line calls; int operator[]: exact, but WDT
+  Conflict::Init_Options 0x727480 drops to 73.75 (sixth rc_ptr<FlagGameOption> temporary's dtor inlines). Get_Building
+  0x42C0A0 is exact under both headers with `BaseNodeClass const &node = Nodes[index]; Cell cell = node.Cell;`.
