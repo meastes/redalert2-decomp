@@ -532,3 +532,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   window. Unsigned operator[]: 99.48, exact only with 6 extra out-of-line calls; int operator[]: exact, but WDT
   Conflict::Init_Options 0x727480 drops to 73.75 (sixth rc_ptr<FlagGameOption> temporary's dtor inlines). Get_Building
   0x42C0A0 is exact under both headers with `BaseNodeClass const &node = Nodes[index]; Cell cell = node.Cell;`.
+- Queue.CPP after Queue228 (zero bytes; build/class-work/Queue228/NOTES.md, u-misses/): Print_CRCs 0x62A360 (11,223 B)
+  92.24, shape 99.84; needs MonoClass::Clear 0x59E290 and Set_Cursor 0x59E240 declared out of line with the Mono
+  population taking over their transliterated rows (re-check ctor 0x59E190, View, Text_Print). Remaining: frame slot
+  order and register allocation in the map-layer/logic loops. Queue_AI group not started.
