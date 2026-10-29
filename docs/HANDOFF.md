@@ -19,7 +19,9 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - The owner session restarts from this file when its context passes about 200K tokens.
 
-Running Mac lanes (Opus, unit-sized): Bullet151 the BulletClass unit (0x462110, 0x462C50, then AI 0x45F710);
+Running Mac lanes: Study152 (Opus, study, ~400K output tokens) the VC6 /Ob2 inline-budget rule behind five open
+misses (BuildingLight ctor, Campaign and WDT Map ctors, MultiplayerGameMode 0x5B8490, MSPrintAnim::Draw);
+unit-sized (Opus): Bullet151 the BulletClass unit (0x462110, 0x462C50, then AI 0x45F710);
 Unit149 UnitClass group 0x7025A0/0x703040/0x703BD0/0x7072D0; Unit147 UnitClass group 0x6FCA30/0x6FE610/0x700E70. Inf148 (InfantryClass) parked, zero bytes.
 Landed this evening: Modem141, Base142 (Base unit complete), Ref143 (Release 0x639720, CampaignProperties and
 Territory ctors), Score144 (CampaignScoreClass ctor 0x465BF0), VoxAnim145 (VoxelAnimClass::AI 0x70D380), Air146
