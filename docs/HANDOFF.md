@@ -19,7 +19,8 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - The owner session restarts from this file when its context passes about 200K tokens.
 
-Running Mac lanes (Opus, unit-sized): BLight150 the BuildingLightClass unit; Unit149 UnitClass group 0x7025A0/0x703040/0x703BD0/0x7072D0; Unit147 UnitClass group 0x6FCA30/0x6FE610/0x700E70. Inf148 (InfantryClass) parked, zero bytes.
+Running Mac lanes (Opus, unit-sized): Bullet151 the BulletClass unit (0x462110, 0x462C50, then AI 0x45F710);
+BLight150 the BuildingLightClass unit; Unit149 UnitClass group 0x7025A0/0x703040/0x703BD0/0x7072D0; Unit147 UnitClass group 0x6FCA30/0x6FE610/0x700E70. Inf148 (InfantryClass) parked, zero bytes.
 Landed this evening: Modem141, Base142 (Base unit complete), Ref143 (Release 0x639720, CampaignProperties and
 Territory ctors), Score144 (CampaignScoreClass ctor 0x465BF0), VoxAnim145 (VoxelAnimClass::AI 0x70D380), Air146
 (AircraftClass slot 147 0x415210). Landed: Light137 Set_Tint 0x538AA0, Light140 ~LightConvertClass 0x538F20, Modem138
