@@ -19,7 +19,7 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - The owner session restarts from this file when its context passes about 200K tokens.
 
-Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): Queue168 the rest of
+Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): Conquer169 the Conquer.CPP unit; Queue168 the rest of
 Queue.CPP (Compute_Game_CRC, Execute_DoList, packets, Queue_AI). Terrain160 landed
 slots 86/67 (TerrainClass complete but two near misses); Types161 landed UnitTypeClass slot 32 0x70A9D0;
 Anim162 zero bytes (AnimClass ctor 95.68); Left163
