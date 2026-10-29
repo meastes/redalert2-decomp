@@ -9,9 +9,10 @@ Earlier owner periods are in [history/](history/).
 
 Claude (Mac) owns integration; a Codex session on the Mac may take over as standby owner using this
 file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
-- At most four Mac lanes. Each lane gets one function or one small family, hands back when it lands
-  or its time box ends, and the next target gets a fresh lane (shared brief:
-  `build/class-work/LANE_BRIEF.md`, "Scope and budget").
+- At most four Mac lanes. Each lane gets one class unit or family sharing one recovered layout (one lane per
+  large sibling family when a class exceeds a few KB), runs the whole unit, delivers every 1-3 KB, and the next
+  unit gets a fresh lane (brief: `build/class-work/LANE_BRIEF.md`, "Scope and budget"). Revised 2026-10-28:
+  one-function lanes landed 300-900 B each at about 3x the tokens per KB of unit-sized lanes.
 - Stop a lane past about 150 output tokens per landed byte or after two zero-byte handbacks;
   record its best score and draft in its NOTES.
 - Sweep promotion and near-miss hill-climbing are the Windows lead's (Codex) work.
