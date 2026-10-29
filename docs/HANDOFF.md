@@ -19,7 +19,9 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - The owner session restarts from this file when its context passes about 200K tokens.
 
-Running Mac lanes: MSAnim157 (Opus) the rest of the MSAnim.cpp unit 0x5AC540-0x5AFEE0. Debt154 merged the two 0x4F52B0 names
+Running Mac lanes: MSAnim157 (Opus) the rest of the MSAnim.cpp unit 0x5AC540-0x5AFEE0; Study158 (Opus, study,
+~200K) wwlib inline_depth(255) and WWINLINE __forceinline hypotheses (report only; __forceinline or a library
+inline_depth pragma needs a user ruling). Lanes read docs/WESTWOOD_SOURCES.md before drafting library members. Debt154 merged the two 0x4F52B0 names
 (b24cc60c). Inf148 (InfantryClass) parked, zero bytes.
 Landed this evening: Modem141, Base142 (Base unit complete), Ref143 (Release 0x639720, CampaignProperties and
 Territory ctors), Score144 (CampaignScoreClass ctor 0x465BF0), VoxAnim145 (VoxelAnimClass::AI 0x70D380), Air146
