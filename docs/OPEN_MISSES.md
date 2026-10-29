@@ -482,3 +482,8 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   registers, cached zero in edi used in case 0x653). Landing needs Init_Null_Modem 0x5CEA30 moved from population-2402
   into the unit under its real name, Options.Seed as int in queue.hpp, SetCommBreak/ClearCommBreak, new phone_ed.hpp /
   serial_ed.hpp. Register-allocation work: Windows lead 2 queue. 0x5CFDB0 (31 B) lands with it.
+- House.CPP after House212 (build/class-work/House212/w, NOTES; parked): AI_Building 0x4E9660 99.42 (original reads Type
+  before the Cell store but stores Type after it; ~15 copy forms tried), AI_Raise_Money 0x4E90F0 87.22 (w/rm_best.cpp,
+  overlay i6: the original keeps Factories.Vector in eax across the Suspend/Abandon/delete loop, loading before and
+  reloading after the delete - same blocker as 0x4E8D80 and the function near 0x4F4128; only `if (Factories[f]) delete
+  Factories[f];` reproduces it in tests, with an extra null test). Place_Object 0x4E6950, 0x4E77F0 not started.
