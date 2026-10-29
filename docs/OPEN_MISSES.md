@@ -232,3 +232,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   the shared local inside each branch from different registers; ours merges the store after the join). Both
   Windows near-miss work. Rules: an if/else on a file-level inline predicate keeps a flags ternary from being
   if-converted (slot 67); a by-value inline accessor gives one hoisted Coord copy per use (slot 86).
+- Type-class readers (Types161 dr/, NOTES): WarheadTypeClass::Read_INI 0x7204E0 99.80 (Verses loop: the shared
+  fstp [ebx] sits after the two strtok pushes in the original), TechnoTypeClass::Load 0x6DE260 99.64 (palette at
+  point of use: shape 100, cached zero in ebx vs ebp), UnitTypeClass::Read_INI 0x70AB40 50.00 (shape 93.4, register
+  assignment of this/ini/ID/art section differs throughout). Windows near-miss work.
