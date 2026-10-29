@@ -21,7 +21,7 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
   fresh lane from NOTES. At most four lanes, Opus at full speed (user 2026-10-29); when the Claude week runs out, hand over to the
   Codex standby owner (commit, HANDOFF refresh, board message, one owner at a time).
 
-Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): Session209 Session.CPP dtor/ctor (Opus); NullDlg213 NullDlg.CPP/NullMgr.CPP (Opus); TAction211 TAction.CPP (Opus); House212 House.CPP AI_Building and production (Opus). Terrain160 landed
+Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): Session209 Session.CPP dtor/ctor (Opus); NullDlg213 NullDlg.CPP/NullMgr.CPP (Opus); Session214 session header split and Session.CPP dtor (Opus); TAction211 TAction.CPP (Opus); House212 House.CPP AI_Building and production (Opus). Terrain160 landed
 slots 86/67 (TerrainClass complete but two near misses); Types161 landed UnitTypeClass slot 32 0x70A9D0;
 Anim162 zero bytes (AnimClass ctor 95.68); Left163
 landed Smudge slot 71 0x687750; Team159 landed 11 TeamClass functions (6.6 KB) with the
