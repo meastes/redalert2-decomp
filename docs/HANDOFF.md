@@ -17,7 +17,9 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
   record its best score and draft in its NOTES.
 - Sweep promotion and near-miss hill-climbing are the Windows lead's (Codex) work.
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
-- The owner session restarts from this file when its context passes about 200K tokens.
+- Lanes hand back at about 200 tool calls or 200K context, whichever first; the owner continues the unit in a
+  fresh lane from NOTES. At most four lanes (usage pacing 2026-10-29); move mechanical lanes to Sonnet if the
+  weekly burn stays above about 0.8% per hour.
 
 Running Mac lanes (Opus, unit-sized, using the Red Alert reference files): Session194 Session.CPP; Ion195 Ion.cpp; RcPtr192 rc_ptr chain study (WDTSel.cpp); House193 House.CPP. Terrain160 landed
 slots 86/67 (TerrainClass complete but two near misses); Types161 landed UnitTypeClass slot 32 0x70A9D0;
