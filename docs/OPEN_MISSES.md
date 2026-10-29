@@ -503,3 +503,9 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   latency timer ctor inlines; original calls 0x4DE1E0), LdPrgMgr 0x5359E0 61.74 / 0x535AB0 69.16 (registers), WorldDom
   Mouse_Move 0x768840 64.00 (soviet block before allied). Startup.CPP is WinMain 0x68E280 (~10 KB, EH frame) and shutdown
   0x6909E0 (2345 B): each needs its own lane. LdPrgMgr 0x535BF0 is one 3978 B function (inventory splits it).
+- Init.CPP after Init219 (build/class-work/Init219, NOTES, d/r2-blocked): 0x5173C0 command registration (7807 B) and four
+  template rows (DVC<CommandClass const *>::Add 0x51E360, IndexClass<int,CommandClass*> Add_Index/Remove_Index/Is_Present)
+  are exact only with wwlib VECTOR.H's `T & operator[](int)` and `(*this)[ActiveCount++] = object` in Add; that header
+  change makes WDT Conflict::Init_Options 0x727480 inline rc_ptr<FlagGameOption>'s dtor and the build fails: needs a
+  whole-tree impact study (lane Vector223). Select_Game 0x5135F0 is 4516 B with a 40-entry table (inventory stops before
+  it); Init_Game 0x5116A0 (4420) not drafted.
