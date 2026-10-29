@@ -509,3 +509,7 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   change makes WDT Conflict::Init_Options 0x727480 inline rc_ptr<FlagGameOption>'s dtor and the build fails: needs a
   whole-tree impact study (lane Vector223). Select_Game 0x5135F0 is 4516 B with a 40-entry table (inventory stops before
   it); Init_Game 0x5116A0 (4420) not drafted.
+- Skirmish.cpp after Skirmish222 (zero bytes; build/class-work/Skirmish222/misses, NOTES, score in the unit with sc.sh):
+  0x683FC0 97.43 (shape 100; the slot loop's strength-reduced pointer starts at Slots[1][1] in the original, ours at
+  Slots[1][0]), 0x6829F0 78.89 (the original calls Skirmish_Is_Computer 0x6836B0 in the player-type case; ours inlines it).
+  LdPrgMgr 0x535BF0 (3978 B) not started (disassembly Small218/o_535bf0.s).
