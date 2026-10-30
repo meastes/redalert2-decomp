@@ -18,7 +18,7 @@ file, BOARD.md on Windows and git. Usage rules (2026-10-28 review, Pro plan):
 - Near misses in a unit belong to whoever holds the unit (BOARD.md); Windows workers hold units like Mac lanes.
 - Opus for class lanes with recovered layouts; Sonnet for mechanical loops.
 - Lanes hand back at about 200 tool calls or 200K context, whichever first; the owner continues the unit in a
-  fresh lane from NOTES. Two Mac lanes since 2026-10-30 (user cut, to extend the week), Opus; when the Claude week runs out, hand over to the
+  fresh lane from NOTES. Mac lanes go to zero once Foot305 and Hdr306 hand back (user, 2026-10-30): the owner then only lands Windows deliveries, keeps assignments/BOARD current and steers codex1-4; no new Mac lanes; when the Claude week runs out, hand over to the
   Codex standby owner (commit, HANDOFF refresh, board message, one owner at a time).
 
 Running Mac lanes (two; Opus, unit-sized; TibSun first, then Red Alert): Foot305 FootClass continuation (0x4CB110 first); Hdr306 make 'Complete compiler extent differs' name its unit, then land Map303's exact 0x549C50. Landed 2026-10-30: Map303 r1 (2,219 B), Foot304 r3 (5,255 B, slots 78/93, 0x4CCA40), Foot302 r2 (1,432 B, slots 54/77), Map298 r5 (10,138 B + 0x54F7C0 bool rename), Cell301 r1 (1,403 B + Init_Drawer rename), Tactical300 r1 (1,071 B; owner dropped its file-local Point2D operator+, now a rect.hpp member). Next lane candidates: Tactical rest (Tactical300 NOTES), Cell rest (Cell301 NOTES), Techno.CPP, TeamClass, Sidebar. Terrain160 landed
