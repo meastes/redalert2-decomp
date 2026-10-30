@@ -759,3 +759,4 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   needs DiscreteDistributionClass and the unit's COMDATs 0x4CE710/0x4CEA90/0x4CEAF0/0x4CEB30) undrafted.
 - Header cleanups unblocked by Hdr306 (no byte credit, full builds passed at 55325943): Point2D::operator/(int) into
   rect.hpp (c2/hdrA + c2/w/6a33f0.cpp), Rect::operator+= (c2/hdrB), CellClass::Fetch_CellID member (c3/hdr).
+- TechnoClass (Techno320 NOTES, 0 bytes): slot 248 health bar 0x6C3F00 40.61/85.8 shape (rename spec ren/techno320-ren1.json retypes slots 248/249; operator/ ctor goes out of line only with ~16 more pending inline sites), 0x6D7D20 Should_Use_High_Arc 89.87/100 shape (operand load order), 0x6CA340 96.08.
