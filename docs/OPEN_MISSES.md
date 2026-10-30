@@ -588,3 +588,11 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   misses. New: BuildingLightClass::AI 0x433970 71.88 (bl/ai5.cpp; CoordStruct ctor 0x41B630 out of line in the original
   inside the inlined 434530->434610->operator- chain), BulletClass::Detach 0x461520 74.38. Fresh large targets: Bullet AI
   0x45F710 (6438), Anim AI 0x421710, Team AI 0x6B7AD0 (3222; needs Foot/Techno slot declarations, coordinate with Windows).
+- wonline.cpp after Wonline244 (NOTES): OnPublicGameOptions 0x761890 66.78 in the population (/Ob2 inlines
+  Unknown_0074DA60, the original calls it; atexit 0x765980 + guard go with it), deleting dtors 0x765A60/0x765AC0 and
+  ctor 0x765AA0 come from the unaccepted create-game dialog proc near 0x7459A0, OnLadderList 0x75D330 87.38.
+  Special_Dialog_00481850.cpp declares Unknown_0073C230 locally as cdecl (it is __fastcall).
+- Display hierarchy after Display245 (NOTES: 17 open members, 19.2 KB; class_inventory double-counts inherited slots):
+  ScrollClass edge autoscroll 0x669EC0 82.07, PowerClass::Draw_It 0x61C8C0 89.69, RadarClass 0x62F310 90.22, 0x633000
+  87.43, GScreenClass::Get_Input 0x4E09D0 82.81. Cell sums written as the member `AdjacentCell[f].unknown_42add0(cell)`
+  load the table operand first like the original.
