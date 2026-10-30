@@ -10,10 +10,10 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 15,720 |
-| Matched C/C++ body bytes | 1,766,535 (46.86% of .text) |
-| Frozen padding bytes | 125,788 |
-| Original .text scaffold bytes | 1,877,482 |
+| Accepted regions | 15,721 |
+| Matched C/C++ body bytes | 1,771,711 (47.00% of .text) |
+| Frozen padding bytes | 125,796 |
+| Original .text scaffold bytes | 1,872,298 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 631 |
 
