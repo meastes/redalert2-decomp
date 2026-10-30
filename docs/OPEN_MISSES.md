@@ -596,3 +596,8 @@ Resumable near misses, plateaus and type/name debt, with the lane folder (`build
   ScrollClass edge autoscroll 0x669EC0 82.07, PowerClass::Draw_It 0x61C8C0 89.69, RadarClass 0x62F310 90.22, 0x633000
   87.43, GScreenClass::Get_Input 0x4E09D0 82.81. Cell sums written as the member `AdjacentCell[f].unknown_42add0(cell)`
   load the table operand first like the original.
+- netshare.cpp after Netshare247 (zero bytes; NOTES, c/, t/us.sh scores in the whole unit): Lobby_Dialog_Proc 0x5C69E0
+  63.75 (four static helpers reproduce the 0x583/0x497 inline decisions; the 0x6EB case still inlines the local
+  DynamicVectorClass ctor/Add the original calls; landing moves 0x5C7160 from population-2392 into netshare and renames
+  MultiplayerGameMode slot 3 to take WideString*). 0x5CBF20 43.42 (the refusal path keeps `previous` on the stack in the
+  original). 0x5C3FF0 (7,887 B) not started.
