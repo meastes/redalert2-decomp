@@ -71,7 +71,7 @@ lead 1 was told to finish or freeze its in-flight delivery and stop (messages/20
 workers codex1-4 work under WORKER.md (the Mac lane brief adapted for Windows), one unit each, reserved on BOARD.md:
 codex1 pathfinding + map generation 0x570000-0x58FFFF; codex2 Queue.CPP (Print_CRCs with the MonoClass prerequisite,
 Queue_AI); codex3 BuildingClass; codex4 House.CPP, plus seed tooling between units. codex5/6 unused. Two workers run on
-Astra and two on Sol with identical briefs. Westwood reference clones for them are at C:\ra2\reference\ (copied without .git). Deliveries arrive as deliveries/codexN-rN.md pointing at a frozen
+Astra and two on Sol with identical briefs. Westwood reference clones for them are at C:\ra2\reference\ (copied without .git). 2026-10-30 20:24: the shared C:\ra2\repo\private\compiler and private\original-target-20261020 were emptied by a recursive delete through junctions (most likely the removal of the lead worktree C:\Users\Mike\.codex\worktrees\ra2-seed-lead, whose private folders were junctions; check trees under C:\ra2\c have the same junctions). Restored from the Mac (game.exe hash verified, 2719 inventory passes). Lead r66 (map reset 0x57BEA0, 545 B) was lost with that worktree. Never delete a Windows worktree or check tree recursively without removing its junctions first. Deliveries arrive as deliveries/codexN-rN.md pointing at a frozen
 build\class-work\codexN\d\rN (BASE, README with body bytes, shared/, plans, unit/); land them with land_round.sh
 after rewriting the C:/ prefix, as for lead packets. The owner keeps assignments/codexN-next.md current for hand-backs.
 First line for each new Codex thread (N = 1..4):
