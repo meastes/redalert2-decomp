@@ -19,7 +19,7 @@ hypothesis taken from them is verified on the exact target like any other
 | Repository | Pinned commit | Checked out |
 |---|---|---|
 | `electronicarts/CnC_Red_Alert` | `0dc09bb1d6188d1ec79ab4765b22a48b75ffee32` | everything: `CODE/` (1996-97 game and library classes), `WIN32LIB/`, `IPX/`, `WINVQ/`, `WWFLAT32/` |
-| `electronicarts/CnC_Renegade` | `3e00c3a1b97381bb28be89a35b856375e0629a08` | sparse: `Code/wwlib` (2001-02 library), `Code/WWOnline`, `Code/wwsaveload`, `Code/wwnet`, `Code/wwutil`, `Code/wwdebug` |
+| `electronicarts/CnC_Renegade` | `3e00c3a1b97381bb28be89a35b856375e0629a08` | sparse: `Code/wwlib` (2001-02 library), `Code/WWOnline`, `Code/wwsaveload`, `Code/wwnet`, `Code/wwutil`, `Code/wwdebug`, `Code/WWMath` (added 2026-10-30) |
 | `electronicarts/CnC_Tiberian_Dawn` | `e0d372dc582c053a699114942b984dad0457f9b3` | repository only, no checkout (older copy of the Red Alert code) |
 
 Not cloned: `CnC_Remastered_Collection` (the 2020 release of the same two
@@ -90,4 +90,4 @@ Paths are relative to `private/reference/CnC_Red_Alert/CODE/` (RA1),
 | gadget, check_list, color_list, game_options_dialog, game_controls_dialog | RA1 GADGET.H, CONTROL.H, TOGGLE.H, TEXTBTN.H, SHAPEBTN.H, LIST.H, CHEKLIST.H, COLRLIST.H, EDIT.H, SLIDER.H, GAUGE.H, MSGBOX.H, GOPTIONS.H, GAMEDLG.H |
 | ipx_address, ipx_conn, ipx_global_conn, ipx_manager, ipx_interface, connection, conn_man, comm_buffer, null_modem, session_blocks, packet_field | RA1 IPXADDR.H, IPXCONN.H, IPXGCONN.H, IPXMGR.H, CONNECT.H, CONNMGR.H, COMBUF.H, NULLCONN.H, NULLMGR.H, SESSION.H, FIELD.H, PACKET.H; RG wwnet/ |
 | movie, audio, sound_play, shape_file, buffer, dial8 | RA1 MOVIE.H, AUDIO.H, DIAL8.H; W32 MOVIE/, AUDIO/, SHAPE/, BUFFER.H |
-| vector3, matrix3d, quaternion | RG Code/WWMath (add to the sparse checkout) |
+| vector3, matrix3d, quaternion | RG Code/WWMath |
