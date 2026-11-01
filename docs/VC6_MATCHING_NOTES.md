@@ -901,3 +901,12 @@ copies exactly.
   after the push and `this` setup at every inlined caller: a change to one helper body re-scores all its inliners.
 - RA2 Direction-style code subtracts in ints and negates: `int dy = to.Y - from.Y; atan2((double)-dy, (double)dx)`
   gives the original's `sub; neg`.
+
+## Switch cases do not share temporaries (Loco468, 2026-11-01)
+
+Lab-confirmed (build/class-work/Loco468/lab/t1-t3.cpp): unnamed temporaries in different `case`s of one `switch` never
+share a stack slot, while the same code as plain `if`s does, and temporaries inside inlined helpers share even within
+a switch. In a big state-machine Process (Rocket 0x63DE90), routing each `LinkedTo->Center_Coord()`-style temporary
+through a file-static helper (Ground_Distance, Direction_To, Distance_To) cut the frame from 0x9C-0xAC to the
+original 0x84. A real arithmetic helper (`static inline int Square(int)`) adds inline sites and can push a later
+constructor out of line, as the original did (CoordStruct ctor 0x41B630 in 0x63DE10's inlined copies).
