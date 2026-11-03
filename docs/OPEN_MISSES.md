@@ -1345,3 +1345,8 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 ## Scout615 (2026-11-03, closed; 3,526 B landed: TechnoClass::AI 0x6C74C0 from TibSun techno.cpp)
 - TechnoClass::AI needed: techno.hpp unknown_376 as unsigned char; FlasherClass::Process 0x4BBF00 declared and bound; @refs for every vtable slot of a local DynamicVectorClass<ParticleSystemTypeClass const *> and its base (otherwise "Unsupported allocatable data section .rdata"); a file-local Is_Foot helper at two of the three sites.
 - NoInit ctor 0x6C1F10: 67.89 (w/ni2.cpp). The original calls the three VectorClass base ctors out of line; about 3-4 natural sites after the DVC members are missing. Draw_Post_Render 0x6C2C40: not attempted (codex3 36.14).
+
+## Scout616 (2026-11-03, closed; 0 B; comip model PARKED after three zero-byte lanes; resume in build/class-work/Scout616/NOTES.md)
+- Model v1 rebased on HEAD (model/shared: com_ptr.hpp with the core renamed Query_From, the accepted 0x6591C0 name; locomotion.hpp checked operator->; UnknownFlyPtr a typedef; overlays in unit/). com_ptr.hpp now reaches 53 populations; 47 are object-identical under the model.
+- Six still differ: FootClass::Load 0x4C9D10 85.41 (3 sites), Is_JumpJet 0x508D00 78.57 (1-3), UnitClass Per_Cell_Process 0x6FE610 85.65 (exactly 2 after the persist ctor), BuildingClass slot 141 0x447260 81.63 (budget already lower before the ctor), Fly Process_Landing 0x4BDFB0 64.78 (needs more budget), Print_CRCs 0x62A360 (one load; type-count sensitivity).
+- When the model lands, 0x454BF0 and 0x454C70 (out-of-line Query_From) become new rows. Resume order: Per_Cell_Process, 0x508D00, Foot Load, Building slot 141, Fly; then popcmp.sh and check_plans over the 13 changed populations.
