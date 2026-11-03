@@ -1248,3 +1248,8 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 
 ## Scout593 (2026-11-03, closed; 6,798 B landed: Get_Join_Responses 0x5C08A0, __fastcall confirmed)
 - Lobby refresh 0x5BBDD0: 82.76, unchanged after about 20 variants (import wrappers, MAKELONG, alias convention probes, orders). The residue is a one-step scratch rotation at the 0x4A8 column sends, then ebp/edi in the LobbyNameSet cleanup. Untried: the `game_index == 0` else-branch first, a helper for the 0x4A8 sends, the cell/LobbyNameSet layout.
+
+## Scout594 (2026-11-03, closed; 0 B; resume in build/class-work/Scout594/NOTES.md)
+- Dropship_Screen 0x4A6B90 (pass 7: one function, 10,797 B, 0x4A6B90..0x4A95BC plus 3 NOP; the old 0x4A9450 row is a fragment of it). It is TibSun dropship.cpp 281-1070. Draft 80.86, shape 99.44, 2962/2967 instructions, frame 0x660 exact (w/ds_best_80.86.cpp, no overlay; the caller's name Unknown_004A6B90 is kept). About 2 h of its 4 h box is left.
+- Left: frame slot order (about 270 offset lines; IL-level weights, the slot table is in NOTES); `input` in edi where the original has esi; the out-of-line Surface ctor 0x49ED90 at the old_surface site (budget); register choices in the cross-dissolve and green-shape loops.
+- Every other row of population-2427 is accepted.
