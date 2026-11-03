@@ -1201,3 +1201,12 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - LAN lobby refresh 0x5BBDD0 (1,552 B): 82.76, shape 95.44, frame exact. An inline Find_Lobby_Dialog(HWND &) places the tail. From 0x5BC11A the scratch registers are rotated by one. It needs declarations for 0x5C8680 and the globals 0xA71DE8/0xA71E18/0xA71E28.
 - Save_List_Selection 0x5C5FF0 (793 B): 94.38; the name and index frame slots are swapped. OWNER ITEM: the accepted 0x5CDA50 Grow_Table (codex3 r259) is an explicit specialization, which makes the original's inlined Grow at site 2 a call (the row drops to 76.60). Landing 0x5C5FF0 needs Grow_Table back as an instantiation of the template. Reconcile the names Unknown_005c5ff0 (0x73FEE0) and Save_List_Selection_005c5ff0.
 - Motion_Capture 0x53F490 97.63 and Skirmish_Message_497 0x683FC0 97.43: no change; parked (VC6 normalises every slot-pointer form).
+
+## Scout585 (2026-11-03, closed; 0 B; resume points in build/class-work/Scout585/NOTES.md)
+- Spark AI 0x60B670 (1,277 B): 86.56 (w/spark_best_86.56.cpp with EXTRA 0x60B190=w/b190t.cpp). A register rotation and one store/load order after the first Random call are left.
+- Railgun AI 0x60C050 (1,904 B): 67.39. The original does not reuse the squared terms between its two Fast_Sqrt calls; ours does.
+- ParticleClass ctor 0x608440: 94.69, unchanged (two 12-byte locals swapped).
+- Spawn_Particle 0x60B190 in TibSun's early-return form is exact on its own (w/b190t.cpp) and gives the original's layout at both inline sites. Land it in the same plan as the first exact system AI.
+- Still open in the family: 0x608BB0 (1,601 B), 0x609540 (1,069 B, TibSun Spark_Behavior_AI particle.cpp:441, with RA2_MATRIX3D_INLINE_COPY) and 0x609D10 (964 B). 0x620FDB (24 B) is a bogus row in header-statics padding.
+- fast_math.hpp may have Fast_Acos and Fast_Asin (0x4BA550/0x4BA580) swapped; check before anyone relies on them.
+- OWNER DECISION (coord.hpp, reversible): the inline CoordStruct ctor stays the default. Units that see the out-of-line ctors (0x434820, 0x41B630; Particle 0x609540 calls both) bind them per unit through RA2_COORD_TPOINT3D / UnknownCoord434820. Fire_AI 0x60C7C0 (codex4 r42, memcpy helper) moves to that form when next touched. This no longer blocks Particle.
