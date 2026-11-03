@@ -1472,3 +1472,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - Repair_Bridge 0x555A60: 99.75. Its Y sum is origin-first; every accepted hoisted-address loop is table-first, and the only other origin-first case is 0x55730D in Destroy_Low_Bridge2_Span 0x557090. Copy that shape when 0x557090 goes exact. Destroy_Train_Bridge_Span 0x553000: 78.79 (signature stays `(Cell const &, FacingType, Rect *)`). Damage_Train_Bridge 0x5539B0: 66.07.
 - Scout647 w/scan_all.txt lists 73 original loops with a hoisted AdjacentCell address.
 - 2026-11-03 ~01:00Z (Nov 4): Map.CPP 0x556000-0x56CEF0 moves from codex1 (now on FlyLocomotionClass) to the Mac lanes.
+
+## Scout646 (2026-11-04, closed; TechnoClass DistributedFire 0x6D4400 673 B landed)
+- Slot 186 0x6CD340: 80.18, parked after two lanes. Its overlay (w/h1: foot.hpp UnitTypeClass `bool IsSimpleDeployer` at +0xBAB, building_type_class.hpp `bool unknown_45ec40() const`) is probe-clean and accepted.
+- Tunnel depth 0x6CFB60: 80.77 (w/x1.cpp; `Map[Adjacent_Cell(cell, facing)]` for all six sums plus named MapCoords copies before each sum). Left: the first step's X-into-position store order and one esi/edi swap.
