@@ -1306,3 +1306,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - BuildingClass Read_INI 0x44AB80 (1,649 B, pass 7): 99.79 (w/ri_best_99.79.cpp with EXTRA 44d3e0=w/to1.cpp 44d600=w/po2.cpp 43bce0=w/tf2b.cpp). The extras are TibSun-shape rewrites of accepted rows, exact in the joined unit: 0x44D3E0 is TibSun Turn_On, 0x44D600 is Power_On, 0x44FA40 is Adjust_House_Power, 0x43BCE0 is Set_Turret_Frame. Left: one SIB operand order in the inlined anim loop ([ecx+edi+0xd14] vs ours [edi+ecx+0xd14]).
 - Slot 126 Do_MISSION_ATTACK 0x446920 (2,336 B, 11-entry jump table at 0x447214): 79.45 (frame 0x48 vs 0x58). 0x44B770 delayed fire: 60.27 (naming `int delay` in Create_Laser 0x446820 keeps it out of line).
 - Slot 142 Mission_Missile 0x448400 (3,036 B, bound verified) and slot 53 Unlimbo 0x43D3A0 (3,777 B): not drafted. 0x43DC50 (1,393 B) is a bogus tail of Unlimbo.
+
+## Scout606 (2026-11-03, closed; 0 B; DSurface trail line PARKED; resume in build/class-work/Scout606/NOTES.md)
+- Draw_Trail_Line 0x4AE9C0: 89.22 (fragile; any extra live local flips it to 81). The block-2 slot fix (w/b1.cpp) swaps the green/blue slots and the Build_Hicolor_Pixel argument order (79-82). w/b8.cpp scores 87.61. The original must hold both states at once, so another source difference is left, most likely in the dz loop. feat.py counts mismatches per region. LineTrail::Draw 0x5395C0 still waits on it; LineTrail ctor/AI are already accepted.
+- Slot 15 0x4AC650: 28.79 (frame 0xD4 vs 0xC4: 16 extra bytes).
