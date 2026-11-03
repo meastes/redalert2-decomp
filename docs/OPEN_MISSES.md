@@ -1277,3 +1277,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 
 ## Scout599 (2026-11-03, closed; 3,689 B landed: BuildingLight ctor 0x432FC0, IPXGlobalConn slot 17 0x524870, TechnoTypeClass::Load 0x6DE260)
 - Resume list: Scout599/LIST.md. Scout601 continues it. Anim Next_Flaming_Guy_Coord 0x4237B0: 96.95. Foot Can_Reach 0x4C8730: 98.31 (TibSun bitfield bridge tests, header change untried). IPXGlobalConn Receive_Packet 0x5243D0: 80.65 (deferred pushes). BuildingLight AI 0x433970: 78.68. Overlay Mark 0x5DA970: 80.07.
+
+## Scout600 (2026-11-03, closed; 2,754 B landed: DSurface slot 16 0x4ADE00, plus the slot 14 Draw_Depth_Glow_Line rename)
+- DSurface is now population-3881 (pop-2657 is empty). Slot 14 0x4ABBA0: 99.60 (w/s14_best_99.60.cpp, HDR=h3). Three instructions are left at the top of the dy loop. Trail line 0x4AE9C0: 67.30. Slot 15 0x4AC650: 16.11 (frame 0xD4 vs 0xC4). Scout602 continues.
+- OWNER DECISION: a shared src/shared/always.hpp with TibSun's min/max templates is accepted; it arrives with the first round that needs it.
