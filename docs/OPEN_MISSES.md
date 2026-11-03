@@ -1421,3 +1421,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - OWNER DECISION (reversible): Seed_Lake took over Map_Clamped_Gaussian 0x5798F0 from hand-written population-2543 with allow_split. None of the four rows left in 2543 uses it, and the full build passes.
 - The shared fragile probe is now build/class-work/Scout633/fragile_probe.py, with 0x589AC0 added; LANE_BRIEF points to it.
 - NE corner 0x574930: 99.26 (keep/ne_574930_9926.cpp; one X-sum operand order). Grow_Water_Region 0x5820B0: 67.01 (the original calls operator+ 0x42ADD0 and ??_GUnknownVeinHeap 0x58DB20 out of line; it needs 0x5798D0 taken from population-953). Not attempted: 0x58A1B0, 0x586340, SE 0x5743F0, Urban 0x587CF0.
+
+## Scout634 (2026-11-03, closed; 0 B; Coord-model rows PARKED after Scout632/634)
+- Verdict: Coord (`class Coord : public CoordStruct` with base-copy conversions) belongs in opt-in selection_coord.hpp (overlay Scout632 hA). Appending it to coord.hpp flips Print_CRCs (+0x638, +0x9A8) and Pick_Lobby (+0x2AA) through the declaration counter. coord.hpp's UnknownCoord434820 (20 users) is the same class with a member-wise conversion; merging them needs a full build.
+- Draw_Pre_Render 0x6C3B30: 95.68 (w/u3.cpp with `CoordStruct const &lepton = ...; ::Coord dim = lepton;` is one natural late free site short; u3i 95.55). BuildingLight Draw_It 65.85 and Hover Process 62.05: the model gives no sites there (derived-to-base is not a site). Fire_At 99.81 with ::Coord replacing the file-local OffsetCoord.
