@@ -1329,3 +1329,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - Radar Compute_Background 0x630B70: 99.29 (about 100 variants). Ours puts the min argument in ftol's eax (`inc eax`); the original merges it into ebp (`lea ebp,[eax+1]`). The lever is probably a use count or an earlier variable's lifetime.
 - Read_PCX_File 0x60D110: 89.68. In branch 3 the original keeps width*height in edi and reloads file into esi at each loop top.
 - SpotLight One_Time 0x5DD760: 37.01. The original never keeps 1 in a register for the whole function; the cause lies before the constant.
+
+## Scout612 (2026-11-03, closed; 0 B; InfantryClass population-3236; resume in build/class-work/Scout612/LIST.md, NOTES.md)
+- Five rows (about 10.6 KB) left, all at plateaus; codex3's drafts already follow TibSun (on the Windows mount codex3/infantryclass/<row>/). Per_Cell_Process 0x500AA0 (4,617 B): 93.45 (w/pd3.cpp); the capture test is left (find a building use the original has). Scatter 0x504120 (1,563 B; the inventory's 544 B is wrong): 91.44. Assign_Destination 0x501CE0: 84.93. JumpJet_To_Walk 0x508AB0: 69.52 (comip model). Tunnel_AI 0x5025C0: 56.50 (Coord-type model).
+- Cross-cutting blockers now: the comip / COM-pointer model (JumpJet_To_Walk, Assign_Destination, SuperClass::Place, ComPtr297/299) and the Coord-type model (Scout605). Scout614 studies comip.
