@@ -1324,3 +1324,8 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 ## Scout610 (2026-11-03, closed; 825 B: Update_Laser_Fence_Connections 0x44DC40 landed, Docking_Coord 0x4440E0 landing; BuildingClass is now population-3894)
 - OWNER DECISION: Docking_Coord keeps its file-local `operator+(CoordStruct const &, TPoint3D<int> const &)`, because DockingOffsets are TPoint3D<int>. It is a hypothesis helper; move it to coord.hpp when a second unit needs it.
 - Mission_Missile 0x448400: 84.70 (w/mm8a.cpp, file-local Velocity class from TibSun velocity.h). It needs a `case 4:` to keep the 5-entry table; the dead-block form used now is not natural. Parked at its time box. Connect_Laser_Fence 0x44DFC0: 66.67. Barrel_Pitch 0x43B7E0: 72.32 (frame 0x3C vs 0x44). 0x4444B0: 34.78.
+
+## Scout611 (2026-11-03, closed; 0 B; all three PARKED after two lanes each; resume in build/class-work/Scout611/NOTES.md)
+- Radar Compute_Background 0x630B70: 99.29 (about 100 variants). Ours puts the min argument in ftol's eax (`inc eax`); the original merges it into ebp (`lea ebp,[eax+1]`). The lever is probably a use count or an earlier variable's lifetime.
+- Read_PCX_File 0x60D110: 89.68. In branch 3 the original keeps width*height in edi and reloads file into esi at each loop top.
+- SpotLight One_Time 0x5DD760: 37.01. The original never keeps 1 in a register for the whole function; the cause lies before the constant.
