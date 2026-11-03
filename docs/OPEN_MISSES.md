@@ -1195,3 +1195,9 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - Rect family (Node_At 0x615D30, Pick_Node 0x616070): an inline IPW(Rect const &, int x, int y) helper fixes the add-order register diff; the inline split needs the Rect() subtree budget at about 166-181 units against the natural 250. 0x616070's true extent is 207 B (to 0x61613F), and the 0x616132 row is bogus.
 - 0x6130B0: 78.61 (Scout583 w/rl1, hi2, ut3, h4). 0x613330: 50.13 on its first attempt (w/ts2). 0x616B40: 98.51. Branch_Color/Loop_Color: unchanged.
 - Diplomacy dialog 0x6340F0: 65.66, shape 98.27 (Scout584 w/r40f0j1.cpp); a callee-saved register permutation is left. 0x5BBDD0 (netdlg2) was surveyed only; it needs 0x5C5FF0 first.
+
+## Scout586 (2026-11-03, closed; 0 B; resume points in build/class-work/Scout586/NOTES.md)
+- LdPrgMgr draw 0x535BF0 (3,978 B): 63.42 (Small467 had 57.39), w/best_535bf0_i2_63.42.cpp with the 0x536D30 rewrite w/d30.cpp (its byte identity is unchecked). The call sequence is exact through an inline Scheme_Pixel helper, which spends IL before the RGBClass ctor site. The frame is 0x1180 against 0x1184.
+- LAN lobby refresh 0x5BBDD0 (1,552 B): 82.76, shape 95.44, frame exact. An inline Find_Lobby_Dialog(HWND &) places the tail. From 0x5BC11A the scratch registers are rotated by one. It needs declarations for 0x5C8680 and the globals 0xA71DE8/0xA71E18/0xA71E28.
+- Save_List_Selection 0x5C5FF0 (793 B): 94.38; the name and index frame slots are swapped. OWNER ITEM: the accepted 0x5CDA50 Grow_Table (codex3 r259) is an explicit specialization, which makes the original's inlined Grow at site 2 a call (the row drops to 76.60). Landing 0x5C5FF0 needs Grow_Table back as an instantiation of the template. Reconcile the names Unknown_005c5ff0 (0x73FEE0) and Save_List_Selection_005c5ff0.
+- Motion_Capture 0x53F490 97.63 and Skirmish_Message_497 0x683FC0 97.43: no change; parked (VC6 normalises every slot-pointer form).
