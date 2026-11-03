@@ -1341,3 +1341,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 - Under the ComPtr299 comip model, Aircraft 0x416420 is exact via the position accessor (w/a1.cpp, HDR=build/class-work/ComPtr299/model). Comip regressions left: FootClass::Load 0x4C9D10 and Is_JumpJet 0x508D00 (true body 194 B, 78.57). Once both are exact the model can land and unblock JumpJet_To_Walk, Assign_Destination and SuperClass::Place. Scout616 holds it.
 - Hover Process k1/k2/k3 (accessor and Contact wrapper candidates) are unscored; the k1 compile hung while the disk was full.
 - 2026-11-03 ~05:00Z: the Mac main drive filled and wedged Wine; the host was rebooted. r99 was re-landed from a clean tree after a stale runner lock was cleared. The monitor now alerts below 30 GiB free.
+
+## Scout615 (2026-11-03, closed; 3,526 B landed: TechnoClass::AI 0x6C74C0 from TibSun techno.cpp)
+- TechnoClass::AI needed: techno.hpp unknown_376 as unsigned char; FlasherClass::Process 0x4BBF00 declared and bound; @refs for every vtable slot of a local DynamicVectorClass<ParticleSystemTypeClass const *> and its base (otherwise "Unsupported allocatable data section .rdata"); a file-local Is_Foot helper at two of the three sites.
+- NoInit ctor 0x6C1F10: 67.89 (w/ni2.cpp). The original calls the three VectorClass base ctors out of line; about 3-4 natural sites after the DVC members are missing. Draw_Post_Render 0x6C2C40: not attempted (codex3 36.14).
