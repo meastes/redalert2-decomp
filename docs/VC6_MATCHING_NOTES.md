@@ -1225,3 +1225,10 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `while (true) { ...; k++; if (k >= 3) break; }` gives `jge out; jmp top`. A plain named temporary (`int id = over[i];`) moves the scratch rotation by one.
 - 46 repeated `X = -1` stores put -1 in a register, and later uses go through it, including inline strlen; pushes alone do not.
 - Dropping named locals lowers S and can stand in for one more inline site.
+
+## Region and ramp forms (Scout669)
+- `(second-Cell(span,0)).X-first.X-5` through operator- keeps the word subtracts on X-field rows; North also needs `bias.X =` rather than `bias +=`.
+- `Rect rect2 = rect1` gives register copies. `for (; tries < 200; tries++) { if (result) break;` keeps a head test that do-while rotates away. A single flat do-while with `||` restores frame and index CSE.
+- `if (fail) x = false; if (x && y) {...}` as two statements stops a cross-jump. Repeating `Is_Valid()` in both arms keeps a second test that nesting threads away.
+- The block scope of one Cell can decide constant caching across a whole function, so test scope before constant probes: `Cell end` declared in each loop body took 0x587330 from 78.56 to 99.06.
+- Unused file-local inlines are not budget sites. Count with Nop probes, then replace them with real helpers.
