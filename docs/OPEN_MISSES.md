@@ -1586,3 +1586,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 
 ## Scout671 (2026-11-04, closed; 2,903 B: Cell_Color 0x4712C0, Get_Height 0x4706C0; drafts build/class-work/Scout671/w/keep/; Scout674 continues)
 - Place_Tiberium 0x47C3A0 98.91, shape 100 (one eax/ebx pair at +0x3CC). Fixup_LAT 0x471D10 97.74 with 6 Nop probes, clean 69.63 (needs a rename to bool Fixup_LAT() and 6 real root sites). Is_Clear_To_Build 0x4718B0 71.99 (needs 0x471830 rewritten so it auto-inlines). Optional rename: unknown_4706c0 to Get_Height.
+
+## Scout673 (2026-11-04, closed; Seed_River 0x57ECF0 4,386 B, the largest open map generator row; drafts build/class-work/Scout673/w/keep/, overlay h2 with bool Place_Waterfall; Scout675 continues)
+- OWNER DECISION: `Clear_River_Region(int region, int const &height_source)`, the written-out Gaussians, `unsigned char success` and `unknown_lake_chance_7a5cb0` stay as landed. Retyping Unknown_0055C2C0 to bool is a later rename.
+- Place_Waterfall 0x57FF20 (6,413 B) 33.08, shape 59.54; resume from waterfall_57ff20_rect_ctor.cpp (22.55, closer register pattern); the four inner cases 0x1000-0x2400 are most of the diff; return type bool. 0x57C780 70.06 (land_mass_57c780_7006.cpp; while form 66.29 has correct jumps). 0x57C9E0 53.92, shape 94.04 (arm 2's `Width` needs ebx; frame 0xb0 vs 0xb8). 0x576420 not attempted (stack IndexClass with qsort; no TibSun twin). Grow_Water 84.24 unchanged.
