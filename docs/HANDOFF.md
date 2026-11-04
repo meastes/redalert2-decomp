@@ -1,6 +1,6 @@
 # Handoff — original-target decompilation
 
-Current state only (2026-11-04 08:30Z). Numbers: [STATUS.md](STATUS.md). Workflow:
+Current state only (2026-11-04 07:50Z). Numbers: [STATUS.md](STATUS.md). Workflow:
 [process](ORIGINAL_TARGET_PROCESS.md). Commands: [build](ORIGINAL_TARGET_BUILD.md). Matching rules:
 [VC6 notes](VC6_MATCHING_NOTES.md). Open misses and debt: [OPEN_MISSES.md](OPEN_MISSES.md).
 Earlier owner periods are in [history/](history/).
