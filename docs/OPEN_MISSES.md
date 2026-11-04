@@ -1690,3 +1690,4 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 ## codex3 r289-v3 (2026-11-04; Queue_AI_Multiplayer 0x623B00 3,388 B)
 - OWNER DECISION: zero-credit takeover of the 1-byte row 0x624840 from population-3817 as the compiler's `_$E79` is approved, the same class as Scout679's and Scout680's atexit moves.
 - Queue_AI 0x623770 can land next: it was waiting on this row.
+- OWNER DECISION (r290): zero-credit takeover of Next 0x62E9E0 from population-42 as QueueClass<EventClass,128>::Next, and QAM file-static under RA2_QUEUE_STATICS, are approved; same ABI and mangling, all accepted Queue rows exact, full build exact.
