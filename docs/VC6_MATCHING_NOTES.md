@@ -1189,3 +1189,7 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - A rotated top-register tie unmoved by k probes was init order: `int attempt = 0` after the random offset.
 - Rows accepted in another population can expand through file-local `inline` definitions in the draft, with no allow_split.
 - Stack slot order is weighted by references that survive to final code; code-free references do nothing.
+
+## Cross-jump and callee-saved swaps (Scout664)
+- Reading both coordinates of a const& into named ints before the arithmetic keeps Y in a callee-saved register and can flip a whole-function callee-saved swap (0x566340).
+- In a cross-jump the first copy in layout stays unless a later one falls into the join. Scheduling runs after tail merge. A rotated loop, or a second call at the bottom, adds one frame ref (the copy's lea) without changing the tail. Loop-bottom tests known true fold before tail merge, so the join block stays empty.
