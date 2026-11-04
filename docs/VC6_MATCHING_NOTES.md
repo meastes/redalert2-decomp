@@ -1459,3 +1459,10 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `Point2D delta; delta.X = offset.X; delta.Y = offset.Y; int dy = -delta.Y;` took a row from 64 to 99.9.
 - A temp's slot follows first fit: a block-lived named or `$S` result conflicts with the earlier temp and pulls an 8 B double into its 12 B slot.
 - In /FAs listings a pointer load hoisted above a guard can mark an unmerged return path.
+
+## Temps, call order and arm folds (Scout708)
+- `CoordStruct x; if (a) x = f(); else x = g();` shares one return temp across arms; a ternary keeps two.
+- `Random_Pick(0, X)` computes the Random `this` after the pushes; `Random()(0, X)` before.
+- A named `float length = (float)sqrt(sum); return length;` inside an inline Length sinks the fstp past the next load.
+- A member-style inline for a field read stops CSE across a virtual call (83 to 94).
+- Per-arm `faceto = Dir_To_256(...)` keeps the `and eax,0xff` that a single assignment folds into movsx. `int facing = 0` before the first test gives a shared zero web.
