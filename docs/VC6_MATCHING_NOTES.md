@@ -1306,3 +1306,10 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - Coord_To_Pixel with its result ignored expands with the compares dead; a site's depth decides which nested callees stay out of line.
 - Point2D-local sums (`Point2D offset(0,2); a += offset; b += offset;`) supply pending inline sites and emit nothing extra. Find the count with Nop probes, then use real statements.
 - The Print_CRCs counter depends on which real declarations land with a header change: over one header, k=2, 4, 5, 7 extra decls were good and 1, 3, 6, 8 bad.
+
+## Constant webs by threshold (Scout682, Ship 0x676F60)
+- Constant webs compete by use count, not by a pseudo at the peak (this corrects Scout655): one more zero use at the tail makes `xor edi,edi` win, which flips the head immediate and the edge defs. A literal 0 one inline level down counts; nesting it through a helper leaves a local `xor edx,edx`.
+- A named `CoordStruct partial(0,0,0)` is block-live, and that alone fixed three slot groups.
+- `double x, y, z` in that order with `x*x + (y*y + z*z)` gives X,Y,Z fild order.
+- `Point2D offset = ptr[..].Offset` direct-init reads X first; assignment reads Y first. The right operand of != is evaluated first, so `Cell here = pos.As_Cell(); if (here != head.As_Cell())` gives left-first order.
+- Scout682's om.py maps each frame object to its original slot, with push depth corrected. scan.py runs a source toggle across all 8 T phases.
