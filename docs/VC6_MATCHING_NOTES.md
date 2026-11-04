@@ -1378,3 +1378,10 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - IL costs: `{}` adds none, a pointer double cast a little, a real call +4, a named local +6; a window can be 2 units wide.
 - A reload on a single-predecessor edge means a missing def: `result = 5;` falling into `if (result == 5) return 5;` gives both the reload and `mov eax,5` through threading.
 - `CoordStruct half = dim / 2` with an inline operator/ refuses only the second nested ctor, because the zero-divisor ctor folds.
+
+## Declare-then-assign and slot lifetime (Scout693)
+- `T r; r = f();` in an inlined helper fixes reload order across arms, and the out-of-line copy stays exact.
+- Temporaries and distinct named Cells share one slot by linear lifetime. A repeated store to one slot means separate objects.
+- A named copy of a returned struct adds a register copy and rotates following code; `a + (Map[c].f() - b)` removes it.
+- A default-first pointer (`p = &A; if (...) p = &B;`) keeps the source live, so `p` cannot coalesce and gives a register compare.
+- `Distance(Point2D(a), Point2D(b))` reads the right argument's coordinates before a virtual call on the left.
