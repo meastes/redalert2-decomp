@@ -1540,3 +1540,7 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - An inline taking `Rect box` by value and intersecting inside gives crossed Rect slots with no named local.
 - `Cell offset(ox, oy)` and fieldwise stores each fix only one add destination; a ctor for X plus a separate Y update fixes both.
 - `test ah,N` where `test esi,imm` was expected means the test is on a masked value, not the raw one.
+
+## Consumption before a dtor (Scout725)
+- Missing IL can be consumption before a ??_G site rather than a bigger dtor: `int size = (wcslen(text) + 1) * 2;` plus a per-arm `next` kept the delete out of line, where an `if (p) { delete p; p = 0; }` form stopped the dtor inlining elsewhere.
+- Rect ctor charges can be the root budget: which Rects are field-assigned reproduces the arm pattern. A `while (length && w > max) text[--length]` loop gives the hoisted pointer and rotation.

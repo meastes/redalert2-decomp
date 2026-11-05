@@ -1797,3 +1797,7 @@ Resume notes are in build/class-work/Scout527/NOTES.md (lab w/u).
 ## Scout723 (2026-11-05, closed; 906 B: aim point 0x6D65B0, rad beams 0x6CA340; drafts build/class-work/Scout723/w/keep/; Scout726 continues)
 - OWNER DECISION: file-local Move_Coord in 0x6D65B0 and `Cell offset(ox, spread); offset.Y *= y;` in 0x6CA340 stay as landed (flagged, no dead stores).
 - Draw_Action_Line 0x4CAB90 92.49, shape 100 (dal_j0_9249.cpp; one slot flip; `Clipped_Fill` would be new). Draw_Voxel 0x6FF690 52.54 (dv_h_5091_shape8537.cpp; cache lookup must inline at the first site). Rock 0x6D5F40 64.37. Area_Modify 96.38 flat.
+
+## Scout725 (2026-11-05, closed; 0 B; drafts build/class-work/Scout725/w/keep/; Scout727 continues)
+- ComboDrop 0x5EAD20 87.20, shape 99.12, frame right, calls 165/165 (e10_8743.cpp, overlay w/keep/h, rows r601950s, r601c50i, rd35, r5ded60n). Left: row loop 0x6EE-0x977 register roles, arm 1 Shrink, frame order above 0xAC, case 0x7E8. No check_plans yet; new Set_Wide_Text and remove_node forms unchecked in 0x5DEE00, 0x5ED180, 0x5ECC90, 0x5ECF40, 0x6005C0. `Get_Item_Text`, `UnknownScrollInfo`, `UnknownListItem` are invented names.
+- Send_Statistics_Packet 0x698D00 (5,136 B) landed by Scout726 r1.
