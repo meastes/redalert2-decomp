@@ -1762,3 +1762,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `while (BucketCount > Min)` versus `Get_Size() > Min` is a /G5 load-order flip visible in a COMDAT.
 - A row emitted as a refused inline must carry its callee as an inline too.
 - Two-level Remove_Head into Remove(T&,int): the free outer level lets the inner Get be refused while the two-arg stays accepted.
+
+## By-value returns and global reads (Scout757)
+- `Cell const &exitcell = f()`, binding a reference to a by-value return, gave better reads (75.48 to 77.37).
+- A global read twice in one call (`Cell(Map.X, -Map.X)`) is CSE'd without field forwarding, so the temp's store and reload survive; a local copy forwards and loses them.
+- `short x1, x2` in a Direction(Cell, Cell) helper gives the 16-bit load with a late movsx.
+- A nested virtual call hoists the outer vptr read above the argument call; a named result moves it after the call.
