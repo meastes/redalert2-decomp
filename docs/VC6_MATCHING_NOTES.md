@@ -1798,3 +1798,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `mov [m],0` versus `xor edx,edx`: a by-value return helper forwards a temp field, an in-place temp keeps the immediate.
 - Register webs need refs that survive to allocation. Threaded or folded tests add none; only a real loop level adds weight.
 - diff_candidate can read 98.75 on an exact row when only switch table `$L` relocations differ: trust check_plans.
+
+## Tail duplication and push depth (Scout761)
+- Check push depth before calling a store dead: `[esp+0x1c]` under a live push was a function-level variable.
+- One statement after an if/else can be tail-duplicated into each arm, each ending in `jmp`. A one-register rotation across arms points at this.
+- `int i, j` reuse across loops fixes frame slot grouping.
+- Object count is strictly mod 4 and position-independent; dead keys count per function only.
