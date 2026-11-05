@@ -1559,3 +1559,8 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - A block-scoped redeclaration of a local in the last else moved two frame slots. A `char *` local picked the original induction variable. `int id2 = Players[i]->ID` fixed a load order and about 50 diff rows.
 - Build_Hicolor_Pixel with constant args: the original evaluates shifts r|b|g, not header order.
 - Original bugs to keep: the fame test reads hallfame[i].score with i stale at 10.
+
+## Strength reduction and reused Rects (Scout727)
+- An uncollapsed `row - row_base` can be `for (int index = first; ...)` with `(index - first) * height` written twice: VC6 distributes and strength-reduces, one imul feeds two slots, no CSE of the subs. No row variable exists.
+- A Rect that looks new per row can be the frame Rect reused from case scope: `outer = dest_rect; outer.Width += w;` then `outer.X/.Y` in the loop. A real escape keeps X and Y in memory and gives a double Width store and a shared slot.
+- `int length = wcslen(text); text_28 = new((length + 1) * 2);` is the Set_Wide_Text form that holds in all its users.
