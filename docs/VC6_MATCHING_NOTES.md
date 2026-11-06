@@ -1985,3 +1985,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `result = K; return result;` in one block folds to `xor eax,eax` or `or eax,-1`; in a later block it gives `mov eax,edi` tail copies.
 - An inline boundary stops threading: `T *data = Get_Record(window); if (!data)` keeps the zero init and test; plain `Get(key, data); if (!data)` threads past it.
 - Targets colour per region: a variable can hold a register only in one switch tree.
+
+## Batch labs and store order (Scout791)
+- Scout791 lab.py and lc.py compile hundreds of whole-body variants in one TU as vK functions and parse /FAs: 700+ variants of a 1.8 KB body in 34 s. Confirm hits with s.py.
+- VC6 reorders stores within a block, so source store order is not preserved. A one-call `mov r,imm` hoists past exactly one neighbour in every form tried.
+- Any `T &r` local inside a block moves a store ahead of memset setup, whichever store it aliases.
+- In a sum with a folded if/else or ternary, the operand tree is canonicalised before source grouping: named copies and order are neutral.
