@@ -2080,3 +2080,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout790 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout790/; Scout791 continues)
 - The survey does not apply to 0x616A50 (77.83, `test` label vs js peephole), AudioEvent Create 0x405170 (70.27, `type` must win ebx), Queue cache 0x6279D0 (86.47, keep/q5.cpp): all ties, not budget gaps. keep/q36.cpp 90.15 is a steering guard, not deliverable. src/shared/audio_event.hpp's comment says /Ob1, but population-4087 is /O2 /Ob2.
+
+## Scout789 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout789/; Scout792 continues)
+- ComboBox 0x5F4BA0: 62.04, shape 90.74, 1714/1884, frame right (keep/k3_6204.cpp); resume from keep/s1_5983.cpp (59.83, entry code exact), overlay hc/, first row keep/first.cpp. Tail placement closed by the flag form (rename forward to call_default). Open: message in esi, paint eviction, 0x600410 in Remove's temp dtor. ListBox: Ghidra treats SendMessageA as noreturn, so the decompile stops at each call; a draft needs raw disassembly, about 3,900 instructions.
