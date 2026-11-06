@@ -1898,3 +1898,12 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `cond ? f(x) : ""` initialising a Wstring gives a copy ctor plus temp-flag dtors; slot order wants the implicit WideString conversion.
 - Root sites move refusals monotonically: a deep site refused with a later shallower one accepted can't come from the root; the site lies between them.
 - Moving a local class view into a header can renumber `_$S`/`_$E`, shown only at acceptance as "Unsupported allocatable data section .CRT$XCU".
+
+## Loop exit values and member-wise statements (Scout778)
+- When a pointer's exit value is computed in the inner guard (`add ebp,edx` before the loop), the source is `source[index]; index++`, not `*source++`.
+- A named `int offset = ...` before an inner loop, used as `target[offset + column]`, gives `[ecx-2]` cursor code with the base calculated before the guard; a named pointer does not.
+- `W/2, H/2, +X, +Y, +dx, +dy` order means member-wise Point2D statements.
+- `mov edi,[home]` just before an `if` at the tail means a new variable, not the parameter reused.
+- To load an array element before a virtual call, declare `int house = ...; int sum = ...` in that order.
+- `if (name == 0 || *best == 0)` threads the first test past the second.
+- Tool traps: `grep -v` on an @ref misses because `$` is an anchor, use -F; with two conflicting @ref lines the row-local score can read 100 while acceptance takes the first binding; a false inventory end shows as "expected_bytes 24".
