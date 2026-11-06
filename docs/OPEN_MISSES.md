@@ -2053,3 +2053,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 ## Scout782 (2026-11-05, closed; 423 B: Unload_Image 0x68CB30; NOTES and keep/ in build/class-work/Scout782/; Scout784 moves to OwnerDraw holes)
 - Assign_Destination 0x7053F0: 79.36, loose 89.09, shape 99.86 (keep/ad_w7n_7936.cpp, overlay keep/h_ad), box spent. Left: frame 0x84 vs 0x80 (keep/ad_w7u_lab8480.cpp reaches 0x80 at 84.80), `useplan` in al (int or short gives the form, bool stays in memory: sharpest lead), edi reload before Plan_Route. Still to replace: RA2_COM_PTR_CREATE_OUT, extern 0x832530. Slot 260 R spec unwritten. `bool const &ns=needsswap;` needs a ruling if it lands: its real cause is unknown.
 - Write 0x68C040 84.24 (keep/wr_8424.cpp). 0x5C3FF0 is Receive_Game_Options, 64.86, two zero-byte handbacks, stop rule applies.
+
+## Scout783 (2026-11-05, closed; 6,672 B: Goodie_Check 0x476CC0, parked at 89.32 with box spent; NOTES, fa.py, vs.py in build/class-work/Scout783/; Scout785 continues)
+- OWNER DECISION: accessor overload `CellClass const &Adjacent_Cell(FacingType)` (TibSun cell.h shape), two Length helpers (Length3, Length3_YZX), and the uninitialised `bool x; if (this != 0)` in Is_Techno and Is_Foot (Cell364 additive) stay. RA2_CELL_GOODIE_CHECK guards headers. `FootClass *object = (FootClass *)crate_object;` stays until a Goodie_Check(FootClass *) rename.
+- Mech 0x5919A0 88.22, loose 91.05, shape 99.40, 1664/1664 (keep/d1_8822.cpp keeps a goto; structured forms p2, p3 score 86.36). Walk 0x71E220 57.01, blocked on `and esp,-8`.
