@@ -1999,3 +1999,8 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - `push K` in a branch before a shared call comes from two full call statements cross-jumped, not a ternary argument.
 - A two-use import CSE web in one cold arm can flip a global edi/ebx colouring; cold reference counts do not.
 - `if (node) return true; return false;` in a bool inline threads into `if (!Present(...))`; `return node != 0` keeps `setne`.
+
+## Guard loops and zero stores (Scout793)
+- `if (n>0) { i=0; do ... }` gives a literal guard compare on the zero web and stops a for loop evicting a memory `result` into a register.
+- A zero store to a memory home right after `test eax,eax; jne` becomes `mov [m],eax` when no zero register is live.
+- `i=0` bounds a zero web: a later zero use starts a second one. A zero web can depend on a store inside a loop that no longer uses it in final code.
