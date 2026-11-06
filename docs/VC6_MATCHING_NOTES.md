@@ -1967,3 +1967,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - Moving a large case last can leave its layout position unchanged while moving inline decisions. The after-switch tail is pulled up with its loop and stays attached to one case.
 - A bool set true and only conditionally cleared gives the eviction reload `mov bl,[slot]`; a read-only copy folds.
 - Register choice in a short block can be two things: a scratch cursor for temporaries and separate colouring for named values. A lab statement rotates only the first.
+
+## Pending-site survey (Scout787)
+- On a row whose extra instructions sit inside one inlined callee, add lab Nop sites, read the window (3-8, 5-8), then fill it with natural accessors: 87.40 and 85.26 went straight to exact.
+- Inlined rows in a family supply budget a private draft had to fake.
+- Dropping one inline `operator==` site in a loop frees budget for a ctor at an earlier site (94.38 to exact).
+- `if (Y < -20) return true; return false;` keeps a row exact and flips `jns`/`jmp` to `js`/`jmp` in its inlined caller.
