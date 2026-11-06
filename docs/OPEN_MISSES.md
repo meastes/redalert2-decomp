@@ -2089,3 +2089,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout792 (2026-11-05, closed; 0 B; NOTES, env.sh, keep/ in build/class-work/Scout792/; continues)
 - ComboBox 0x5F4BA0: 68.37, shape 94.04, 1777/1884, frame right (keep/d_6837.cpp, overlay hc/). Lab-only 72.20. Open: colours (ours data=edi, result=ebx; a real second def of proc in the 0x4BE arm is untested), ??_G 0x601430 at the Remove temp needs 6-8 natural pending sites after 0x14F, paint eviction. Static 86.15 unchanged. Place_Veins' draft is in Scout674.
+
+## Scout793 (2026-11-05, closed; 0 B; NOTES in build/class-work/Scout793/; Scout795 continues)
+- IPX Service 0x525F60 97.99, shape 99.94 (w/l1.cpp, overlay hi/, codex1 r1192 draft): zero web gets edi where target has ebp. Wave 0x7238B0 98.18, shape 99.05 (w/w3.cpp, codex4 draft): dead `fst dword` at 0x3D6, 0x62C. Cloaking not attempted: h3 needs rebasing, slot 234 int-to-void change with 0x6C89C0, setup in Scout697 NOTES.md. Draw_Trail, PlaceVeins not reached.
