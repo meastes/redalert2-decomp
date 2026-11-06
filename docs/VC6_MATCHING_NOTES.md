@@ -1979,3 +1979,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - A second `if (save)` stops threading only when its condition differs at IL level (`== true`, `& 1`); casts, `!!`, `!= 0`, wrappers and named copies all thread.
 - Passing `&local` or a reference to an inline does not keep the local in memory once inlined.
 - A constant hoist such as `mov bl,0x80` needs ebx already in use.
+
+## Flag forms and regional colouring (Scout789)
+- `bool forward = true; ... result = K; forward = false; break; ... if (forward) {...} return result;`: threading removes the test everywhere except the case with a non-constant flag, and the after-switch tail lands right after that case. TibSun's `char call_default` is this.
+- `result = K; return result;` in one block folds to `xor eax,eax` or `or eax,-1`; in a later block it gives `mov eax,edi` tail copies.
+- An inline boundary stops threading: `T *data = Get_Record(window); if (!data)` keeps the zero init and test; plain `Get(key, data); if (!data)` threads past it.
+- Targets colour per region: a variable can hold a register only in one switch tree.
