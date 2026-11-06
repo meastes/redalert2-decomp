@@ -2086,3 +2086,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout791 (2026-11-05, closed; 0 B; NOTES, lab.py, lc.py, w/, f/ in build/class-work/Scout791/; Scout793 continues)
 - Session ctor 0x66E380 99.72 (w/se0.cpp): about 13,000 lab variants, no hit; `mov eax,15` hoists past one instruction, target past two. Create_Reinforcement 0x63A050 99.55 (w/cr0.cpp): needs loop 1 from probe k=1 with loop 2 from k=0: a real inline expansion between the loops. Sidebar slot 54 0x67E210 99.04 (w/sb0.cpp): 62c must load before the ternary diamond. 0x428CF0: no 98.72 draft found. IPX 0x525F60 draft in f/ipx/ unscored; Wave RESUME in f/wave/.
+
+## Scout792 (2026-11-05, closed; 0 B; NOTES, env.sh, keep/ in build/class-work/Scout792/; continues)
+- ComboBox 0x5F4BA0: 68.37, shape 94.04, 1777/1884, frame right (keep/d_6837.cpp, overlay hc/). Lab-only 72.20. Open: colours (ours data=edi, result=ebx; a real second def of proc in the 0x4BE arm is untested), ??_G 0x601430 at the Remove temp needs 6-8 natural pending sites after 0x14F, paint eviction. Static 86.15 unchanged. Place_Veins' draft is in Scout674.
