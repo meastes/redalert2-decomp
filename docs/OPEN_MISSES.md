@@ -2045,3 +2045,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout780 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout780/; Scout782 continues)
 - 0x7053F0 is UnitClass::Assign_Destination, slot 260: twin TibSun unit.cpp:5117, plus BalloonHover preamble, harvester dock and Teleporter blocks. body_bytes 5651, last ret 0x706A00; 0x705480, 0x705546 are interior. 79.04, loose 88.95, shape 99.71 (keep/ad_7904_g1.cpp, ad_e3_shape9977.cpp, overlays keep/h/), solo compile only. Left: frame 0x84 vs 0x80, the slot-19 temp at 0x706260 needs its own slot; `useplan` in al and `target` in edi second-chance registers. Landing needs slot 260's second parameter int to bool in six headers. To replace first: RA2_COM_PTR_CREATE_OUT forcing CreateInstance out of line (not a budget outcome), Length's copies, stand-in extern at 0x832530 (should be Map+0x50), `bool ok`.
+
+## Scout781 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout781/; Scout783 continues)
+- MechLocomotion 0x5919A0 (5,575 B): 88.10, loose 90.99, shape 99.52, 1664/1664 (keep/p1_8810.cpp, w/mdef5.cpp). Left: tail store of 0x57A, adjacent sites 0xE22, 0x11FA, 0x1539, frame low group 4 too low. Replace `goto done` with a structured form before delivery. Next: Walk 0x71E220 55.78 should get the same tail and tube changes.
+- Corrections: Bullet 0x45F710's 80.11 was an ms.py metric, diff_candidate 43.13; IsoTile's 81.25 is Preview_Tile 0x52E390, Draw_Tile 0x52C230 is 28.53. Both drafts need overlays rebased.

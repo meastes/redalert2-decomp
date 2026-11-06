@@ -1921,3 +1921,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - The generic `UnknownComPtr<IPiggyback>` gives the target's inline destructors with Release_Held; a specialization does not.
 - `(contact==0 || proceed==true)` keeps a bool's store and `cmp byte,1`, because threading crosses only the contact test.
 - Temps in `if` `&&` chains share a slot; temps in a value context or `?:` do not.
+
+## Tail copies and the scratch cursor (Scout781)
+- A single statement at a function end reached by fall-through is copied into every predecessor after allocation, so all copies share one register: the likely source of repeated final statements, including twin doubles (to 1664/1664).
+- Scratch registers roughly follow a cursor across blocks: a block's first register depends on the previous block in final layout order, not source order. `if (!x) { ...; return; }` first can fix a block head.
+- `else { Cell what ... }` lets a local share the first slot with earlier sibling arms.
+- In tube blocks the count is read after the coordinate is built, and `CoordStruct(exit, 0)` in place keeps the Z immediate.
