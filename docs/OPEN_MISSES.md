@@ -2083,3 +2083,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout789 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout789/; Scout792 continues)
 - ComboBox 0x5F4BA0: 62.04, shape 90.74, 1714/1884, frame right (keep/k3_6204.cpp); resume from keep/s1_5983.cpp (59.83, entry code exact), overlay hc/, first row keep/first.cpp. Tail placement closed by the flag form (rename forward to call_default). Open: message in esi, paint eviction, 0x600410 in Remove's temp dtor. ListBox: Ghidra treats SendMessageA as noreturn, so the decompile stops at each call; a draft needs raw disassembly, about 3,900 instructions.
+
+## Scout791 (2026-11-05, closed; 0 B; NOTES, lab.py, lc.py, w/, f/ in build/class-work/Scout791/; Scout793 continues)
+- Session ctor 0x66E380 99.72 (w/se0.cpp): about 13,000 lab variants, no hit; `mov eax,15` hoists past one instruction, target past two. Create_Reinforcement 0x63A050 99.55 (w/cr0.cpp): needs loop 1 from probe k=1 with loop 2 from k=0: a real inline expansion between the loops. Sidebar slot 54 0x67E210 99.04 (w/sb0.cpp): 62c must load before the ternary diamond. 0x428CF0: no 98.72 draft found. IPX 0x525F60 draft in f/ipx/ unscored; Wave RESUME in f/wave/.
