@@ -2073,3 +2073,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 ## Scout788 (2026-11-05, closed; 0 B; NOTES and keep/ in build/class-work/Scout788/; Scout789 continues ComboBox)
 - ComboBox 0x5F4BA0: 56.53, loose 65.25, shape 85.77 (keep/cb6_5653.cpp, overlay keep/hc; cs.sh, m.sh, sb.py, ord.py). Open: switch tail after 0x14E, globals esi=message, edi=result, frame order, 0x600410 call in Remove's temp dtor. Needs @ref for 0x00A7343C, binding for 0x6FA0C0.
 - Static 86.15: the fault is the width/height pair: H=ecx, W=eax in every state, target wants H=eax, W=ecx; needs a new idea. ScrollBar 67.42: [0x8C]=ebp stores the zero web after GetParent. ListBox not reached.
+
+## Scout787 (2026-11-05, closed; 2,721 B: Planning update 0x614010 (codex4 draft), Scan_Place_Object 0x660B60 (codex3 draft), ParasiteClass 0x607980 (codex4 draft), Team 0x6BE010 (codex1 draft); NOTES and scan/ in build/class-work/Scout787/; Scout790 continues)
+- OWNER DECISION: file-local accessors Unknown_1f4_Of_00607980, Set_Parasite_00607980 and Complete_Step_006be010 stay as budget from accessors, flagged: those rows are their only users. r2's written-out cell test and twin `int skip` stay.
+- Windows scan: no other unaccepted row has a private exact draft; Urban 0x587CF0 was retired and is 90.73. Ranked open rows are in NOTES. Parked: Anim 0x421710 99.61 per Windows draft anim-ai421710-const-union300 (four Union registers, a tie), Ego 0x4B37C0 98.62, House 0x4E9660 99.42, Bullet Draw 99.27.
