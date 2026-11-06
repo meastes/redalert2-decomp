@@ -1991,3 +1991,11 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - VC6 reorders stores within a block, so source store order is not preserved. A one-call `mov r,imm` hoists past exactly one neighbour in every form tried.
 - Any `T &r` local inside a block moves a store ahead of memset setup, whichever store it aliases.
 - In a sum with a folded if/else or ternary, the operand tree is canonicalised before source grouping: named copies and order are neutral.
+
+## All-flag tails and cold import webs (Scout792)
+- `result = K; call_default = false; break;` at every site with one final `return result` gives unfolded tails; a direct `return result` after a def in the same block elides the def into eax. Const prop runs before tail duplication.
+- Replacing a by-value key `.Get((unsigned int)x, p)` with an inline Get_Record(x) removes a dedicated temp slot.
+- `LRESULT r = -1; if (p) {... r = Send(...);} return r;` gives `or eax,-1; test; je epilogue`.
+- `push K` in a branch before a shared call comes from two full call statements cross-jumped, not a ternary argument.
+- A two-use import CSE web in one cold arm can flip a global edi/ebx colouring; cold reference counts do not.
+- `if (node) return true; return false;` in a bool inline threads into `if (!Present(...))`; `return node != 0` keeps `setne`.
