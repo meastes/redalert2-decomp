@@ -1973,3 +1973,9 @@ lab/h1.py, r1.py random 4-level trees, v2.cpp), plus in-place probes of Draw_Nod
 - Inlined rows in a family supply budget a private draft had to fake.
 - Dropping one inline `operator==` site in a loop frees budget for a ctor at an earlier site (94.38 to exact).
 - `if (Y < -20) return true; return false;` keeps a row exact and flips `jns`/`jmp` to `js`/`jmp` in its inlined caller.
+
+## Threading order and hoisted constants (Scout790)
+- A kept `test r,r` after `add` means the block still had a label when the js peephole ran.
+- A second `if (save)` stops threading only when its condition differs at IL level (`== true`, `& 1`); casts, `!!`, `!= 0`, wrappers and named copies all thread.
+- Passing `&local` or a reference to an inline does not keep the local in memory once inlined.
+- A constant hoist such as `mov bl,0x80` needs ebx already in use.
