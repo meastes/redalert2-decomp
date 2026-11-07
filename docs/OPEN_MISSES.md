@@ -2415,3 +2415,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout878 (2026-11-07, closed; 0 B; Captured 0x444660 76.83 to 78.35 (w/cu2.cpp, TibSun-shaped `captured` flag); block relocation rule in VC6 notes)
 - Next: fix newowner's register (the original keeps it in ebp; ours spills it, which also moves the Is_Present found arm to the function end), together with Scout875's zero-register and ebx/ebp swap.
+
+## Scout880 (2026-11-07, closed; 3,777 B: Unlimbo 0x43D3A0, TibSun/YR twin shapes; NOTES in build/class-work/Scout880/)
+- Flags accepted: `Cell(occupy->operator+(cell))` in Should_Fog 0x452BE0 because 0x442060's file-local free operator+(Cell, Cell) would otherwise bind (drop that local operator later); Scout753's stand-in UnknownCellObjectMap cast for 0x49A5B0 Cell_Object (owner class unproven); two free __fastcall helpers kept. RA2_COORD_AS_CELL now in the Building first row.
+- Mechanism: TibSun's REFRESH_EOL loop test `while (*occupy != Cell(32767, 32767))` together with `coord->As_Cell()` fixed the cross-jump direction (either alone drops to about 61); reading Position_Coord through the inline by-value accessor fixed the particle sum and reload order. Try the REFRESH_EOL + As_Cell pair on other Occupy_List or foundation loops.
