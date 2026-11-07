@@ -2704,3 +2704,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout956 (2026-11-07, closed; 0 B; NOTES, w/ in build/class-work/Scout956/)
 - Laser 0x6C9DF0 (560 B; bound: ret 10h at 0x6CA01D, ends at accepted 0x6CA020) 78.05: the residue is one register decision (our cached 0 in ebp beats `depth`, original keeps depth in edi); about 30 natural forms flat. Evaluate_Object 0x6C5570 91.81 (method web in eax vs edx at the 0x800 test). Area_Modify 0x6C5270 96.38: VC6 normalises source operand order of the sums; the difference is a register-tuple tie at site 4. Tunnel depth 0x6CFB60 was already accepted.
+
+## Scout957 (2026-11-07, closed; 0 B; NOTES, w/h4v.cpp, w/hm3.cpp, fa.py in build/class-work/Scout957/)
+- Damage_Train_Bridge 0x5539B0 76.60 uniform (w/h4v.cpp: pa plus a file-static `Zone_Update(map, cell)` helper in all six per-case tails; NS Clear now out of line, but the two NS operator+ calls go out of line too). The helper in 2-3 of the six tails gives 87.44 shape 100 with the exact call sequence (not deliverable: mixed tails, and Zone_Update has no evidence). TibSun's own tail forms get the inline decisions right but not the arm registers. Damage_High_Bridge 0x559000 stays at 56.15 (the EW/NS group tails differ only by the &MapCoords reload register, eax vs ecx). OWNER DECISION: both parked after two lanes.
