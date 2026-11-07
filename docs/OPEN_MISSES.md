@@ -2958,3 +2958,6 @@ New rulings are recorded at their rows as before.
 ## Scout1021 (2026-11-07, closed; 0 B; LoadProgressManager draw 0x535BF0 63.76 -> 69.60; NOTES, keep/, bchk.py, slots.py in build/class-work/Scout1021/)
 - Bound proven: 3,978 B, rets at 0x536182 and 0x536B79, 6 B padding to 0x536B80; 0x535F90 is a false row. Ported to the Rect members; Pixel_To_RGB2 replaced by two exact re-rolls (0x536ED0 in the RGBClass ctor form, 0x536D30 calling it), land only with the draw. Unit_Area per-arm stores and X-then-Y campaign origin give 69.60.
 - Left: frame 0x1180 vs 0x1184 (one extra 4-byte slot below screen; multiplayer `side` alone at 0x58; return temps at 0x5C), the stored-then-reloaded point copy at every 0x6F1AE0 site, BitFont spill at inlined 0x536D30 sites; inline budget at its edge.
+
+## codex1 r1334 (2026-11-07, Astra; LANDED Build_Region_Border_Cell_List 0x581EE0 459 B + 5 padding)
+- Uses the existing In_Zone_Map_Bounds helper from Create_Zone_Region. Same helper in the batch: 0x57D3A0 74.12, Forest 0x585DC0 98.58 (still expands the deleting destructor), Water 0x5820B0 69.17 (Mac best 84.67 stands).
