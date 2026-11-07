@@ -2871,4 +2871,4 @@ New rulings are recorded at their rows as before.
 
 ## codex2/codex3 hand-over (user ended both workers 2026-11-07 ~21:00Z; claims released)
 - Windows drafts copied to build/class-work/handover-20261107/ (Mac) and worked by Scout1005: Building 0x448400 99.88 (codex2; weapon-argument PUSH/load schedule), MapClass Nearby_Location 0x5502E0 99.72 (codex2; commuted Y/radius loads), VoxelAnim ctor 0x70C800 98.67 (codex2; vector-growth ADD/PUSH, abs/angular FP schedule), Netshare 0x5C69E0 94.87 (codex3; middle/final VectorClass::Clear inline decisions swapped).
-- Also parked by codex2 (on Windows C:/ra2/w/codex2/build/class-work/codex2/): Animation 91.36, BuildingLight 0x447... 57.27, Sidebar batch r2875 (above). codex3: Bullet AI 0x45F710 own draft 70.41 (Mac Scout950 w/z2.cpp 87.78 is the better start).
+- Also parked by codex2 (on Windows C:/ra2/w/codex2/build/class-work/codex2/): Animation 91.36, BuildingLight 57.27 (address in codex2 status), Sidebar batch r2875 (above). codex3: Bullet AI 0x45F710 own draft 70.41 (Mac Scout950 w/z2.cpp 87.78 is the better start).
