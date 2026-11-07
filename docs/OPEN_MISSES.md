@@ -2764,3 +2764,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout972 (2026-11-07, closed; 0 B; frame-slot lab; MODEL.md, lab/, lab.py, kr.py, xsim.py in build/class-work/Scout972/)
 - Tested frame-slot model recorded in docs/VC6_MATCHING_NOTES.md. Team 0x6BDAA0's predicted fix (a block scope for `point`) scores 100 but the row was already exact on HEAD (codex3 r298). Explosion_Damage 0x47E2C0: every strict density inequality reproduced; all 12 mismatches are density ties, but the reconstructed pass-1 input order is wrong (member sizes in mixed slots); next: re-run xsim.py with real member sizes. 0x569320: `search` needs 4+ refs or an earlier last reference.
+
+## Scout975 (2026-11-07, closed; 0 B; NOTES, w/ot3.cpp in build/class-work/Scout975/)
+- Barrel_Pitch 0x43B7E0 was already landed (Scout852 r1, 53c5566d3; brief stale). IonBlast One_Time 0x521A90 93.29 (ot3 shape 99.36): one scratch-register rotation in the write block and end copy; about 45 natural variants flat; not count-driven; no twin. Untried: inline forms of the BSurface/XSurface ctor and Point2D(int,int) (shared headers). Parked.
