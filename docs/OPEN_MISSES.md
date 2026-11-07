@@ -2776,3 +2776,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout978 (2026-11-07, closed; 0 B; Draw_Tile 0x52C230 still 49.64 / 87.77; NOTES, fm.py, lab/dc.cpp-dd.cpp, keep/probe_k6.cpp in build/class-work/Scout978/)
 - Every frame-slot difference follows from two register-allocation differences (extra-region callee-saved registers: target record in ebx and surface in ebp; main wrapped depth loop: target spills `run`, keeps AlphaPtr in edx). Next: a clamp form that forwards ClipTop and reloads ClipLeft (probe k6 gains light/span/set/extra but loses clamp/bufs/main), the extra prologue's record/surface registers, the main loop's AlphaPtr.
+
+## Scout980 (2026-11-07, closed; 0 B; MODEL2.md, eg/run.sh, slot.py, same.py in build/class-work/Scout980/)
+- Egos 0x4B37C0 99.54: a register-allocator question (T3), not a frame tie-break. Deleting the Copy_From block ranks frame last; then `int step;` without an initialiser (W1), pixels declared before step (V3) or step inside the if (W6) gives the target reload order. Needed: a code-identical form in frame's live range that ranks it last (none found). Explosion_Damage: T1 explains the shared cptr-before-m order; the extra hit inversion has no duplicated tail to merge.
