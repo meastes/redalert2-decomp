@@ -2872,3 +2872,7 @@ New rulings are recorded at their rows as before.
 ## codex2/codex3 hand-over (user ended both workers 2026-11-07 ~21:00Z; claims released)
 - Windows drafts copied to build/class-work/handover-20261107/ (Mac) and worked by Scout1005: Building 0x448400 99.88 (codex2; weapon-argument PUSH/load schedule), MapClass Nearby_Location 0x5502E0 99.72 (codex2; commuted Y/radius loads), VoxelAnim ctor 0x70C800 98.67 (codex2; vector-growth ADD/PUSH, abs/angular FP schedule), Netshare 0x5C69E0 94.87 (codex3; middle/final VectorClass::Clear inline decisions swapped).
 - Also parked by codex2 (on Windows C:/ra2/w/codex2/build/class-work/codex2/): Animation 91.36, BuildingLight 57.27 (address in codex2 status), Sidebar batch r2875 (above). codex3: Bullet AI 0x45F710 own draft 70.41 (Mac Scout950 w/z2.cpp 87.78 is the better start).
+
+## Scout1003 (2026-11-07, closed; 0 B; siblings.py, uu.py, NOTES, x/table.md in build/class-work/Scout1003/)
+- Sibling finder (opcode stream with placeholders + normalised pass-6a decompile, difflib, size +-15%): of 130 in-scope unaccepted rows >= 40 B (171,667 B), only five have an accepted sibling at >= 0.85: 0x558660 (landed), 0x555A60 <-> Repair_Train_Bridge 0x552570, 0x70C0A0 <-> UnVQ2_C4 (parked 75.95, Scout845), and two unreferenced `??_E` copies 0x73A680/0x682540 (no element-type evidence). Repair_Bridge 0x555A60 stays 99.75 (walk-loop Y sum: original loads origin.Y from [esp+0x1a] first).
+- OWNER DECISION: the sibling mechanism is spent as a sweep (stop rule); lanes still check siblings per row.
