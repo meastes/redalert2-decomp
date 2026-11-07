@@ -2825,3 +2825,6 @@ Most "pending" mentions in this file are pending inline sites (measurements), no
 - Set_Map_Dimensions Map unit header swap (Scout936): HELD as a layout-completion task (Map is a candidate for the standing layout slot).
 - UICmnds 0x6F7020 declaration question (Scout991): DEFERRED to the next lane that works it with the true 353 B body.
 New rulings are recorded at their rows as before.
+
+## Scout993 (2026-11-07, closed; 0 B; RadBeam 0x636130 95.83 / 0x635C30 96.92 parked; NOTES, scan.py, w/ in build/class-work/Scout993/)
+- Two separate causes: (1) a channel read through the inlined `RGBClass const &from` cannot move above the `fst [esi+0xa8]`; a direct this-based `Color.Red` can (aliasing); (2) the `xor` zero-extends interleaved into the abs sequence are a back-end scheduling effect after a call-fed abs; a non-intrinsic abs gives the interleave but not cdq. Only 0x636255 in the binary has a xor inside a call-fed abs. Parked.
