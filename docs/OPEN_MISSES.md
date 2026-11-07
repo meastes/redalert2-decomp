@@ -2848,3 +2848,6 @@ New rulings are recorded at their rows as before.
 - cell_class.hpp now documents the full 0x148 layout with TibSun/YR names (YR-identical to +0x144; +0x144 RA2-only, not copied by the implicit operator=). Bit names under `RA2_CELL_FLAG_NAMES` only: any extra union member moves AI_Build_Defense 0x4F1190 to 99.89.
 - No Cell row is missing an offset; re-scores: Place_Veins 0x47AD00 78.39, Is_Clear_To_Build 0x4718B0 69.21 (calls all match; 3 duplicated `xor al,al` epilogues), Place_Tiberium 0x47C3A0 98.92, Reduce_Tiberium 0x475DB0 76.76.
 - OWNER DECISION: the remaining layout task is the Map unit's swap from map_cell.hpp to CellClass (Set_Map_Dimensions 0x5484E0 94.54, held). It is a project, not a header edit: ~12 stand-in manglings to keep, Display shroud rows 0x499BB0/0x499FC0/0x49A0F0/0x49A370/0x49CDB0 compare +0x120/+0x121 as unsigned (char in TibSun/YR). Next layout slot goes to it only with that scope.
+
+## codex2 r2875 (2026-11-07, Sidebar batch, 0 B; drafts in C:/ra2/w/codex2/build/class-work/codex2/d/r2875 README)
+- 0x67C530 72.12 (was 51.87), 0x67CA50 59.51, 0x67DC90 62.90 (was 57.77), 0x6819A0 94.60 unchanged, 0x6802D0 (Recalc) 30.30 refused (0x6809F0 control 97/98; old 25.62 stands). A natural visible-count member helps Add, but Scout624's two free inline sites still have no evidenced source form. All five now have 2+ attempts.
