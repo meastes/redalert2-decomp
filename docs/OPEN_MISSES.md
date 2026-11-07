@@ -2767,3 +2767,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout975 (2026-11-07, closed; 0 B; NOTES, w/ot3.cpp in build/class-work/Scout975/)
 - Barrel_Pitch 0x43B7E0 was already landed (Scout852 r1, 53c5566d3; brief stale). IonBlast One_Time 0x521A90 93.29 (ot3 shape 99.36): one scratch-register rotation in the write block and end copy; about 45 natural variants flat; not count-driven; no twin. Untried: inline forms of the BSurface/XSurface ctor and Point2D(int,int) (shared headers). Parked.
+
+## Scout976 (2026-11-07, closed; 0 B; Building Mission_Attack 0x446920 81.94 -> 85.32; NOTES, w/b5.cpp, w/b6.cpp in build/class-work/Scout976/)
+- FP-spill residue fixed with `TPoint3D<float> difference(...); int dist = (int)difference.Length();` under RA2_POINT3D_TIBSUN (frame 0x58 matches); TibSun `Current() - dir` facing tests; b6 (84.79) has the TibSun prism-loop `continue` form fixing the loop. Left: turret block rot register, a 4-byte slot pair (SAM temp vs bestdist; use the Scout972 frame model), loop count guard, two inline 0x44B870 sites. Flags: file-local Direction helpers (Can_Fire precedent), As_Aircraft helper for TibSun's dynamic_cast.
