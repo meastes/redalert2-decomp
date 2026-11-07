@@ -2434,3 +2434,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout885 (2026-11-07, closed; 0 B; measurement; per-member IL table in build/class-work/Scout885/NOTES.md)
 - Refuted: our container templates charge the same IL as Westwood's (TibSun, ra2-decomp, Renegade) within 0-6 units per member; destructors are free in every form (the "dtor 74" is VectorClass::Clear in the chain); layout, in-class definition, virtual dtors and /Zi have no effect. The missing late-site budget in Take_Damage, Captured, Grow_Water and Dropship comes from each function's own statements or non-container helpers.
+
+## Scout884 (2026-11-07, closed; 0 B; Dropship_Screen 0x4A6B90 parked at 99.93; NOTES, w/MP2.cpp, h/shared in build/class-work/Scout884/)
+- No real clock helper: all 17 sites call timeGetTime directly (TibSun too). The original has about 8 more depth-1 inline sites after the third `new BSurface`; natural ones found: TibSun's `dest_slot->Get_Shape_Data()` (3), Westwood _xmouse.h Hide_Mouse/Show_Mouse forwards (2), `Get_Mouse_Point()` (1), `money_point = screen_origin + Point2D(500, 385)` (1). OWNER DECISION: all four approved as natural (Westwood _xmouse.h inlines under RA2_XMOUSE_WRAPPERS, the accessor under RA2_SHAPE_BUTTON_SHAPE_DATA, the approved Point2D idiom); still one tail site and the "unit" at 0x1171/0x11C6 missing.
