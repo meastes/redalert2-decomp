@@ -2574,3 +2574,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout918 (2026-11-07, closed; 0 B; Projectile_Motion 0x593870 parked; NOTES, h/a overlay, w/s0.cpp, w/p0.json in build/class-work/Scout918/)
 - Ported onto shared headers (guards RA2_DIR_MISSILE_INLINE, RA2_BULLET_MISSILE_TVELOCITY, RA2_TPOINT3D_TIMES; TibSun face.h/velocity.h text): joined 95.86; operator+ 0x5940B0 then inlines. pmD1's `target_coord == Coord(unknown_geometry_l)` costs about 45 IL units that keep operator+ out of line; no natural source for that site found (ra2-decomp's YR row also sits at 95.3). The two FP ties stay flat at 99.22 (not type-count sensitive). OWNER DECISION: parked after two zero-byte lanes (Scout914, 918); reopen with a TibSun Coord class kept separate from CoordStruct or a measured budget window.
+
+## Scout919 (2026-11-07, closed; 0 B; Building Take_Damage 0x43EE70 parked at 88.74; NOTES, rd/pp.sh, rs.sh, rp.py in build/class-work/Scout919/)
+- The twin tree has the same miss (Length out of line at site 2), so region swaps cannot help. Budget probes: our root 3262, site-2 R2 2494, N2 17, b2 146; Deconstruction 0x445B30 (exact) needs b_D 143 out of line, so with one shared chain the inline-Length window's lower edge must sit in (143, 146] (now 180). Needs about +283 code-free IL, 4 fewer root sites after site 2, or such a chain-size change; none natural found. Parked.
+- Tool: macOS `clang -E` preprocesses a ra2-decomp-tree TU into one file that scores remotely (rd/pp.sh, rs.sh), no local Wine.
