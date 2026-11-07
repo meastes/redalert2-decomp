@@ -2528,3 +2528,7 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout908 (2026-11-07, closed; 0 B; rescore table in build/class-work/Scout908/NOTES.md, x/results.jsonl)
 - No parked draft moved under SP3 (Scout818 had already rescored 60 rows at 90+ on 2026-11-06; my brief missed that). 707 unaccepted rows, 340,877 B. Older NOTES "90+" figures are mostly shape/loose scores; real scores there are 60-88. Rename-fixed drafts in w/fix/. The SP3 rescore idea is spent.
+
+## Scout899 (2026-11-07, closed; r1 Dropship_Screen 0x4A6B90 10,797 B queued; NOTES, ds/ tools (rdc2.py, g2.sh, sr.sh) in build/class-work/Scout899/)
+- Exact in the TibSun dropship.cpp shape without the clock stand-in: the target never calls Find_Type_Index 0x4A6B50 or Add_Type 0x4A6940; /Ob2 inlines them (5 sites, final loop), so the callee's source form sets Dropship's two count ties. Find_Type_Index re-rolled to one `TypeList<TechnoTypeClass *> &units` reference (stays exact with Add_Type/Remove_Index/Clear). Pilot roll through Random_Pick(0, 0x7FFFFFFE). ButtonFadeEffect/CrossDissolveEffect are `struct` (RTTI PAU). First row 0x4A6720 defines SHAPE_FILE_EMPTY_RECT and the four guard macros at line 1.
+- OWNER DECISION: accepted. The `&units` reference is a used local (three uses), not an alias chain; Random_Pick is the existing template for TibSun's RandomNumber; Scout884's approved sites carried over. Earlier "tail sites + 30 symbols" calibration was a stand-in for the inlined callee's form.
