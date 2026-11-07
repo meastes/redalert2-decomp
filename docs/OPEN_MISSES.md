@@ -2886,3 +2886,8 @@ New rulings are recorded at their rows as before.
 
 ## codex4 r165 (2026-11-07; rename landed 2dbd8ba79, 0 B)
 - WaveClass Draw_Sonic 0x7225B0 / Draw_Laser 0x722CB0 now take their real reference parameters (the prerequisite Scout1004 named). Batch misses: Sidebar Recalc 0x6802D0 26.72 fresh baseline (24.80 corrected receiver), Draw_Sonic 38.43, Smoke AI 0x60BB70 37.95 -> 53.12, AlphaShape Draw_All 0x41F5E0 35.08.
+
+## Scout1006 (2026-11-07, closed; 0 B; NOTES, keep/, jn.py/ps.sh in build/class-work/Scout1006/)
+- TechnoClass arc link line 0x6D0990 46.96 (pads) -> 70.83 natural (keep/q2_7083.cpp; joined in population-4309, anchor 0x6D0510): end-marker code in its own block; loop-local `Point2D start, end;` keeps both Rect ctor calls 0x453E40 out of line and the frame at 0x90; `for (int i=1;i<=32;i++)` with `32-i`, `i*8-phase` gives the i/j/k reduction. Left: loop registers (original i=esi, k=ebp, phase in memory, tests k against 256), block slot offsets, and `fchs; fadd 1.0` after t*t (every `-(t*t)+1.0` spelling folds to fsubr).
+- Find_Path_Regular 0x427370 78.55 and Draw_Pixel_Effects 0x6A7E80 86.26 unchanged. 0x68FEE0 and 0x6D10BD are not rows (0x68FEE0 starts mid-instruction inside a Startup.CPP frame; 0x6D10BD is inside 0x6D0DC0).
+- NEW ROW 0x6D0DC0: TechnoClass line helper, real body 1,508 B (ret 0x20 at 0x6D13A1; plan needs body_bytes 1508 + bound_evidence), 8 argument dwords, likely (CoordStruct from, CoordStruct to, RGBClass color, bool shadow); combines 0x6D0510's shadow markers and 0x6D0990's end markers with a 64-step gradient loop. Never drafted.
