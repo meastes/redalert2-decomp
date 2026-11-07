@@ -2803,3 +2803,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout989 (2026-11-07, closed; r1 OnPublicGameOptions 0x761890 946 B queued (new population with the 0x765980 atexit thunk); NOTES, lab/ in build/class-work/Scout989/)
 - Exact: preview else-arm without a return, then `if (request) { ...; return S_OK; } return S_OK;` (TibSun Handle_Public_Game_Options ends the request block with `return(S_OK)`). OWNER DECISION: accepted with flags (file-local inline copies of accepted 0x73C3C0/0x73C340/0x73C370 per the 0x761C50 precedent; the request block's own return; the inherited `goto checked`).
+
+## Scout991 (2026-11-07, closed; 0 B; NOTES, w/, ovz/ in build/class-work/Scout991/)
+- RadBeam 0x636130 (429 B) 71.90 on HEAD -> 95.83 (`StepDelta * step` under RA2_COORD_TIMES; needs crt_memory.hpp and the deg-to-rad extern in rad_beam.hpp); sibling 0x635C30 96.92. Both miss only the colour tail (the original loads Red before the a8 fmul/fdiv/fst, Green/Blue after); one fix would close both (885 B). Zone_Reset 0x54EBD0 84.41 needs Scout641's clamp form of 0x54FAB0, which costs Collapse_Cliff 0x562F50. Populate_Dialog 0x739B70 85.55, UnVQ1_4x2_Table 0x70C0A0 75.95 unchanged.
