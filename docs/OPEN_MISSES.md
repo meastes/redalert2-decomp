@@ -2812,3 +2812,16 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout992 (2026-11-07, closed; r1 Pick_Random_Tile_Variant 0x55D640 848 B queued; NOTES, keep/ in build/class-work/Scout992/)
 - Exact from the jump-threading rule (predicted, first compile): the last arm ends with a `place` flag whose threaded `if (place)` test lays the Set/region run after the main return (TibSun's `continue` stays at 82.49; the layout is the evidence; flagged). Headers: map_isotile.hpp `int ArrayIndex` at +0x264 (TibSun HeapID), map_cell.hpp `unknown_47b7c0` declaration. OWNER DECISION: accepted. Upload_Map_Preview 0x5C7EF0 76.90 -> 88.77 (keep/upload_k7_8877.cpp; `direct &&` in the player-loop condition). Get_Z_Adjust 0x6CFEA0 81.20 is not a threading case. Stale: 0x516F00, 0x55CEF0, 0x629220, 0x466A50, 0x467330 are already accepted.
+
+## OWNER RULINGS SITTING (2026-11-07 ~19:00Z, per the endgame process)
+Most "pending" mentions in this file are pending inline sites (measurements), not rulings. The real open rulings and their decisions:
+- RulesClass::Process 0x6433A0 returns void (rename pending, line ~24): APPROVED as a rename round when the row is next worked.
+- AI_Build_Wall (unknown_func_4f2350, Scout680) and Update_Present_Super_Weapons (unknown_func_4f4b20): APPROVED renames (TibSun names), land with the next House round.
+- Init_Drawer rename (LightConvertClass *, line ~730): APPROVED (evidenced type).
+- Barrel 0x43B7E0 file-local XY helper: moot (landed by Scout852 with the helper flagged).
+- Main_Game 0x481BF0 (YR twin with an `__asm` block storing esp/ebp/return label): HELD for the evidenced-assembly ledger (AGENTS.md: no original inline assembly in C candidates; such bodies go to the separate ledger category, which is a user-level project).
+- Scenario NoInit ctor 0x65B780 (Scout906 empty ctor): HELD (stands).
+- Get_Row_Text helper (ListBox, Scout941): REJECTED (stands). Spring_Light/Is_Light_Target (Scout933): REJECTED, superseded by Scout942.
+- Set_Map_Dimensions Map unit header swap (Scout936): HELD as a layout-completion task (Map is a candidate for the standing layout slot).
+- UICmnds 0x6F7020 declaration question (Scout991): DEFERRED to the next lane that works it with the true 353 B body.
+New rulings are recorded at their rows as before.
