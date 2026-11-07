@@ -2761,3 +2761,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout973 (2026-11-07, closed; 0 B; Read_Text_File 0x6F9790 82.14 natural (was 82.59 with steering); NOTES, keep/n1_8214.cpp, keep/diag.cpp in build/class-work/Scout973/)
 - Budget blocker solved naturally: Convert_String walks its own parameters and the letter-run loop is `char c; while ((c = *next++) != 0)`; Collapse_White_Space and the in-loop Reverse inline, the final Reverse stays out (robust to +12 stores). The `duplicate` placeholder is gone. Left: registers inside the inlined Convert_String (original out=edi, escape=ebp, in=esi; run=ecx with a separate start copy); triggers found only change code (two extra constant stores, `(unsigned char)*in`, a rotated Reverse loop). No twin.
+
+## Scout972 (2026-11-07, closed; 0 B; frame-slot lab; MODEL.md, lab/, lab.py, kr.py, xsim.py in build/class-work/Scout972/)
+- Tested frame-slot model recorded in docs/VC6_MATCHING_NOTES.md. Team 0x6BDAA0's predicted fix (a block scope for `point`) scores 100 but the row was already exact on HEAD (codex3 r298). Explosion_Damage 0x47E2C0: every strict density inequality reproduced; all 12 mismatches are density ties, but the reconstructed pass-1 input order is wrong (member sizes in mixed slots); next: re-run xsim.py with real member sizes. 0x569320: `search` needs 4+ refs or an earlier last reference.
