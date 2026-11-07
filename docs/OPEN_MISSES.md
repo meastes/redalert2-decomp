@@ -2393,3 +2393,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout871 (2026-11-07, closed; 0 B; NOTES and rd/ in build/class-work/Scout871/)
 - Host_Dialog_Proc 0x5BEFE0 99.07: ra2-decomp's YR text with their headers reproduces the tooltip schedule but allocates message=edi, lparam=ebx (our hd1 result), and our RA2 body in their names gives the same swap: no declaration to bisect. Two extra lparam uses flip it (lab): the original weights lparam about one use more; about 80 natural variants neutral. Stale entries: 0x74E070, Compute_Background 0x630B70 and Quaternion 0x622400 are accepted. 0x68CCE0 and 0x6F81B0 use real globals, not stand-ins.
+
+## Scout869 (2026-11-07, closed; 0 B; Take_Damage 0x43EE70 parked at 89.46; site map and p.py in build/class-work/Scout869/)
+- Root budget about 3262 (IL about 1630); site 2 gets 146 with 17 sites to the end and needs about 182; the original expands the same 17 sites (TibSun and the YR twin agree), so it has more root budget or smaller charges before site 2, not fewer sites. Untested leads: the shared VectorClass/DynamicVectorClass ctor (76) and dtor (74) IL sizes (if free, about +370 at site 2; project-wide effect), or an RA2-only statement before site 2 with IL but no code. Parked after three lanes.
