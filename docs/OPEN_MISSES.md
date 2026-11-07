@@ -2390,3 +2390,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout870 (2026-11-07, closed; 0 B; stand-in extern constant audit; w/users.txt, lit.py, jn.py in build/class-work/Scout870/)
 - 27 addresses (51 extern names) are POOLED-HERE stand-ins (the same address bound as __real@ elsewhere), 26 are real data (value pooled at another address: keep as externs), about 20 unbound. Only one inline helper with a parked caller: Angle_Score 0x582970 inside Grow_Water_Region 0x5820B0 (the parked draft's overlay is stale). Rescores with literals moved nothing (Find_Dirt_Road_Tile 96.57; Fire_At 84.03 at best). The cleanup list of accepted rows using pooled stand-ins is in w/users.txt (bullet.hpp's inline helpers matter most); stale `__real` @ref labels listed in NOTES.
+
+## Scout871 (2026-11-07, closed; 0 B; NOTES and rd/ in build/class-work/Scout871/)
+- Host_Dialog_Proc 0x5BEFE0 99.07: ra2-decomp's YR text with their headers reproduces the tooltip schedule but allocates message=edi, lparam=ebx (our hd1 result), and our RA2 body in their names gives the same swap: no declaration to bisect. Two extra lparam uses flip it (lab): the original weights lparam about one use more; about 80 natural variants neutral. Stale entries: 0x74E070, Compute_Background 0x630B70 and Quaternion 0x622400 are accepted. 0x68CCE0 and 0x6F81B0 use real globals, not stand-ins.
