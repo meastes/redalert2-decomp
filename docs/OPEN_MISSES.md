@@ -2961,3 +2961,8 @@ New rulings are recorded at their rows as before.
 
 ## codex1 r1334 (2026-11-07, Astra; LANDED Build_Region_Border_Cell_List 0x581EE0 459 B + 5 padding)
 - Uses the existing In_Zone_Map_Bounds helper from Create_Zone_Region. Same helper in the batch: 0x57D3A0 74.12, Forest 0x585DC0 98.58 (still expands the deleting destructor), Water 0x5820B0 69.17 (Mac best 84.67 stands).
+
+## Scout1024 (2026-11-07, closed; 0 B; LoadProgressManager draw 0x535BF0 69.60 -> 90.55 (loose 97.16, shape 99.20), frame 0x1184 and every inline decision matching; keep/ld_u3_9055.cpp, s.sh, NOTES in build/class-work/Scout1024/)
+- 0x536C70 takes `Point2D point` by value; `Rect area = Rect(point.X, point.Y, w, h);` keeps it under the ~175-unit auto-inline cap (exact; `Rect area(...)` 66.67). Briefing/Unit_Name/Country_Name as if-return chains with a trailing `return 0;` restore the budget. 0x536D30 with `BitFontClass *font = BitFont;` first reproduces the BitFont spill (exact). Name_Area/Unit_Area: X/Y in the arms, Width/Height once after.
+- Left: Text_Color_Scheme 0x61EE80 is called before To_RGB's hidden return pointer is pushed in the original; every order-correct form swaps ebx/ebp globally and grows the frame to 0x1188.
+- Landing needs a signature spec first (0x536C70 `int x, int y` -> `Point2D point`) plus the three exact re-rolls (c70, d30 font-local, ed0).
