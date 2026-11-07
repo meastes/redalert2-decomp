@@ -2525,3 +2525,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 - Mech Movement_AI 0x5919A0 88.22 (keep/mech_v1_8822_goto.cpp; still has goto/empty-block steering, not deliverable): residue is frame-slot assignment (target slot map in NOTES). Lead: mech_h3b_8323_frame4c.cpp makes the 0x30 slot's members exact by using `CoordStruct(Cell(tube_ptr->ExitCell), 0)` but the frame shrinks to 0x4c; something keeps the 12 B temps out of the angle's slot. Natural same-score forms listed for cleanup.
 - Walk Movement_AI 0x71E220 57.72 / shape 93.06 (keep/walk_W4_5772_shape9296.cpp): blocked by `and esp,-8` alignment (target plain `sub esp,0x38`, ebp = this). Ctor 0x41B630 out of line only at the first Adjacent site implies a deeper chain there or more inline sites later.
 - OWNER DECISION: both parked; reopen only with a new mechanism (frame alignment trigger for Walk; slot packing for Mech).
+
+## Scout908 (2026-11-07, closed; 0 B; rescore table in build/class-work/Scout908/NOTES.md, x/results.jsonl)
+- No parked draft moved under SP3 (Scout818 had already rescored 60 rows at 90+ on 2026-11-06; my brief missed that). 707 unaccepted rows, 340,877 B. Older NOTES "90+" figures are mostly shape/loose scores; real scores there are 60-88. Rename-fixed drafts in w/fix/. The SP3 rescore idea is spent.
