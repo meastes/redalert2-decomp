@@ -2773,3 +2773,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout977 (2026-11-07, closed; 0 B; NOTES, bf.c, same.sh, lab.sh in build/class-work/Scout977/)
 - Explosion_Damage 0x47E2C0: slot -64 is headed by `double force` (8 B); best-fit model treats the fild spill as a joining codegen temp; ours needs two inversions from R1 (hit before isbridge/ion, cptr before m), the target only cptr/m, which fits a layout-time reference later removed (e.g. by cross-jumping). TibSun bridge retry do/while form is code-identical. Egos 0x4B37C0: 256-byte frame (density mode); the miss is which slot $T6422 joins in pass 1: three 2-ref webs with the same last-reference group need the reverse processing order, which R1's keys cannot separate. Next: a lab to find R1's further tie-break.
+
+## Scout978 (2026-11-07, closed; 0 B; Draw_Tile 0x52C230 still 49.64 / 87.77; NOTES, fm.py, lab/dc.cpp-dd.cpp, keep/probe_k6.cpp in build/class-work/Scout978/)
+- Every frame-slot difference follows from two register-allocation differences (extra-region callee-saved registers: target record in ebx and surface in ebp; main wrapped depth loop: target spills `run`, keeps AlphaPtr in edx). Next: a clamp form that forwards ClipTop and reloads ClipLeft (probe k6 gains light/span/set/extra but loses clamp/bufs/main), the extra prologue's record/surface registers, the main loop's AlphaPtr.

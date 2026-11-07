@@ -2133,3 +2133,4 @@ Measured with VC6 SP3, superseding the partial rules above where they disagree:
 - R6 frames over 128 bytes keep pass-1 slots and re-sort them by (sum of member refs) / slot size, densest lowest; R7 the sort is the K&R qsort (middle pivot, Lomuto, strict <) over pass-1 creation order, which decides density ties.
 - R8 placement runs from the frame top downward in reverse list order.
 - R9-R10 `and esp,-8` is triggered by a non-address-taken double kept in memory with about 4+ uses; then double slots are 8-aligned and rounded up (4-byte holes).
+R2 refinement (Scout978 lab): dead argument slots are offered in R1 order too (access size asc, refs desc, earlier last reference); "first-dead first" is only the last tie-break; a bool read as a dword sorts as 4 bytes; R3's class rule does not seem to apply to argument slots.
