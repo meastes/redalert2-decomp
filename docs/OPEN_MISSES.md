@@ -2927,3 +2927,8 @@ New rulings are recorded at their rows as before.
 
 ## Scout1014 (2026-11-07, closed; r1 Select_Serial_Dialog 0x5CDF00 2,580 B LANDED ee452133c; NOTES in build/class-work/Scout1014/)
 - The 0x5CEBA0 regression was an include-order effect, not an inline budget: the new row became the unit's first include of vector_class.hpp, so the VECTOR_IMPLEMENT_* defines in later rows came after the include guard and Delete was only declared. Fix: the four defines before the new row's includes. Header changes landed unguarded as layout facts (PhoneEdit 0x8C, queue Options.Seed int). Endgame cleanup: 0x5CE920's "first include" comment is stale.
+
+## Scout1016 (2026-11-07, closed; 0 B; NOTES, w/, hJ/ in build/class-work/Scout1016/)
+- All three rows had already been scored at full size by earlier lanes (Scout749, Scout609, Scout984); the short inventory bound was not their blocker. Bounds proven: OnChannelJoin 0x75F530 5,780 B (holds false rows 0x75F9C1/0x760853/0x760B9F), Read_PCX_File 0x60D110 1,635 B, CacheBMP 0x68C040 1,460 B.
+- CacheBMP 84.24 -> 85.14 (w/c4.cpp): TibSun srfcache.cpp:137 SurfaceCacheClass::CacheBMP (argument 1 is the cache key) and `int source = (biHeight-1-y)*row;`; left: the inner loop's source+x before `cmp format,2` without strength reduction to a stepping pointer. Read_PCX_File 89.68 unchanged (branch-three register roles). OnChannelJoin 94.15 (Add operand commute and memmove cluster; needs a guarded wol_sink.hpp overlay).
+- Lesson: before briefing a bound-sweep row, check `misses_index.py --entry` for an earlier full-size attempt; the (a) list includes rows whose drafts already covered the real body.
