@@ -2779,3 +2779,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout980 (2026-11-07, closed; 0 B; MODEL2.md, eg/run.sh, slot.py, same.py in build/class-work/Scout980/)
 - Egos 0x4B37C0 99.54: a register-allocator question (T3), not a frame tie-break. Deleting the Copy_From block ranks frame last; then `int step;` without an initialiser (W1), pixels declared before step (V3) or step inside the if (W6) gives the target reload order. Needed: a code-identical form in frame's live range that ranks it last (none found). Explosion_Damage: T1 explains the shared cptr-before-m order; the extra hit inversion has no duplicated tail to merge.
+
+## Scout982 (2026-11-07, closed; 0 B; T1 merged-tail sweep; NOTES, w/ch2.cpp, w/lz2.cpp, w/p2.cpp, w/c4.cpp in build/class-work/Scout982/)
+- Do_Chrono_Reinforcements 0x63A880 83.71 -> 88.45 (`tries++` at the end of both is_unit arms; the target really has two advance copies; registers fixed, the zero web in eax left). Laser 0x6C9DF0 78.05 -> 87.50 (`depth = 0;` in each arm; the target has one top init plus about one hidden depth reference). Per_Cell_Process 0x500AA0 86.18: the lever is one more 0 or this-member use in the engineer block (not a building ref); a repeated join tail ending in return is never cross-jumped. Net2Set, Upload_Map_Preview, Bounce unchanged.
