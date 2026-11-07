@@ -2557,3 +2557,8 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout915 (2026-11-07, closed; 0 B; NOTES, rss.py (remote sweep_seeds), sweep/queue.md in build/class-work/Scout915/)
 - Fresh SP3 seed sweep with the current seed_candidate over 201 unaccepted rows (252,826 B; 705 rows, 339,850 B in all): 0 byte-exact, none at 95+; every parked draft beats its seed. The automated seed queue is spent for game code. Preview_Tile 0x52E390 (52 B) flat at 81.25 (pt/w1.cpp; `level` load order before `pop esi`). Fill_Color_Combo 0x4D2080's 53 B bound is a Ghidra no-return cut; real body is the Near517 draft at 86.09.
+
+## Scout914 (2026-11-07, closed; 0 B; NOTES, t/, w/pm*.cpp, h/all, h/u1 in build/class-work/Scout914/)
+- Westwood `return(e);` across all 1,203 shared-header sites (lab overlay h/all) and TibSun's Union text moved none of AnimClass AI, Place_Tiberium, Bounce, Repair_Bridge, 0x569320, Mech. Ship Draw_Matrix: TibSun's whole timer chain leaves the natural Slope_Ratio at 82.37; parked.
+- Projectile_Motion 0x593870 (2,101 B) 99.22 (w/pmD1.cpp): with double-returning sqrt/atan2 helpers, bare returns give 97.19 and `return(...)` restores 99.22; outer parentheses on As_Radian cost 97.34. Two FP scheduling ties left (sub esp,8 placement after 0x41B630; delta.Z load order). Landing needs porting onto shared dir_type.hpp / bullet_velocity.hpp / TPoint3D under first-row guards (0x593680).
+- RA2_DIR_MISSILE_ANGLES in dir_type.hpp writes As_Radian as `double(...)` (TibSun `(double)(...)`); rows inlining As_Radian should be scored with the C-style form.
