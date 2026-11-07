@@ -2752,3 +2752,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout968 (2026-11-07, closed; 0 B; Damage_Low_Bridge family parked at 98.77; NOTES, fa.py (remote /FAs) in build/class-work/Scout968/)
 - The four family rows share the same rect2-first compare at +0x16F (one fix would cover all four; each calls its own Spring out of line: 0x55EA50, 0x55E930, 0x55FB90, 0x55FA60; only the EW Spring has a natural out-of-line form). Frame slot sharing matches the original exactly, so it is not the lever; compare source order does not matter (operand weights decide). In a small test the tie behaves like a hidden counter of Map[] lookups and piece calls, but the full function is in the spilled regime. Parked after two zero-byte lanes.
+
+## Scout971 (2026-11-07, closed; 0 B; netshare; NOTES, c/, dx/, t/probe.py in build/class-work/Scout971/)
+- 0x5CB8D0 and 0x5CA6C0 were already landed (brief stale); 0x5CBF20 is codex1's (R1293). Upload_Map_Preview 0x5C7EF0 76.90 (c/u1.cpp): a one-use weight tie (original gives ebx to 0x1C7, ours to the zero constant; deleting any one zero use fixes it); the NAT/IP block placement differs; landing needs the member-vs-free rename. Lobby_Dialog_Proc 0x5C69E0 65.90 lscore: budget probe says the mode-list vector fill sits under an inline helper (depth 2+) in the original. Netshare parked (two zero-byte lanes).
