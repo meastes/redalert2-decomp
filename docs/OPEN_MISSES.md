@@ -2624,3 +2624,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout932 (2026-11-07, closed; 0 B; NOTES, keep/ in build/class-work/Scout932/)
 - Do_Chrono_Reinforcements 0x63A880 83.71 with RA2_SHIP_MOVE_TO_VALUE (94.67 without): a weight near-tie of the object web vs the cellptr web for esi; one extra depth-2 cellptr use (lab) fixes all registers. About 25 natural variants flat; not count-driven. Net2SetHouseAndColor 0x5BCCF0 shape 98.88 (keep/n1.cpp, twin slot_name local): ebp near-tie between who and house (about 0.5 weight). Both parked.
+
+## Scout934 (2026-11-07, closed; 0 B; NOTES, inside.py, gap.py in build/class-work/Scout934/)
+- Correction to Scout922/929 and my brief: the plan `retire` key only acts on accepted catalog regions (codex4 r106's 0x75272B was a 1-byte seed region). Inventory rows inside accepted extents are already skipped by the unaccepted count (831 such rows at 0c1b9736f). Already covered, no action: 0x4D0020, 0x4EAB37, 0x50FCF0, 0x6221F8, 0x68633A, 0x6B224E, 0x704A9F, 0x712E30, 0x73B683, 0x75272B, 0x764B30, 0x6CEA7F. The other 19 fragment rows sit in gaps of unaccepted functions and drop out when those land. Unaccepted: 694 rows, 330,040 B.
