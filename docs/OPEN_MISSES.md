@@ -2674,3 +2674,6 @@ Unknown_Cell_Score_0056dff0 is really a thiscall member.
 
 ## Scout946 (2026-11-07, closed; 0 B; NOTES, s.py, fa.sh in build/class-work/Scout946/)
 - Frame maps: 0x68CCE0 99.37 is a loop-exit reload order, not a slot; 0x569320 99.49 needs `search` processed before the first-loop Map[] temps (more weight, not tie-break); IPX Service 0x525F60 97.99 is register coalescing (cached zero in ebp doubles as `i`); Team 0x6BDAA0 98.70 and Wait_Callback 0x73E100 96.51 need a missing weight/ref. Radar 0x634670, RadBeam 0x635C30, Repair_Bridge 0x555A60 and Peer 0x74E5E0 residues are not slots. Two zero-byte lanes on slot residue (Scout944, 946): parked.
+
+## Scout943 (2026-11-07, closed; 0 B; Exit_Object 0x440520 still 92.27; NOTES, run.sh, gen.py, gl.py in build/class-work/Scout943/)
+- No ra2-decomp BuildingClass::Exit_Object (only Aircraft/Techno/Object versions); TibSun building.cpp:2784 is the only shape source. Both ties follow the total symbol count only (dead locals inside an inlined helper count the same as function locals); Scout891's windows never overlap. About 25 natural spellings neutral, about 10 worse. Untried: re-rolling shared inline helpers that expand here (Dir_To_256/Dir_To_8, Random_Pick, vector Count()/operator[], the CBI Coord ctor) under a Building guard. Parked.
