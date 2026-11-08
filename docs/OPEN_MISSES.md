@@ -3049,3 +3049,6 @@ New rulings are recorded at their rows as before.
 ## Scout1041 (2026-11-08, closed; lab; NOTES, lab/c0-c29 in build/class-work/Scout1041/)
 - Mechanism recorded in VC6_MATCHING_NOTES (split-web reload at an emptied if-join, counted per edge). Held-out: 76.5% -> 77.5% (small frames all-pairs 79.1% -> 81.3% with Scout1039's moved-block key). Remaining classes: 8/12-byte slot order, `$T` temporaries, density/size interplay. 0x710BB0's `top` (plain memory web, 2 refs) still sorts ahead of key/steps.
 - OWNER DECISION: the frame-tie lab line stops here (three labs, +1 point each); further frame work happens per row with these notes.
+
+## Scout1043 (2026-11-08, closed; 0 B; NOTES, w/ in build/class-work/Scout1043/)
+- The new frame notes moved no slot: Wait_Callback 0x73E100 96.51 (block 1 needs one hidden layout ref on i1 and first1; memory webs, so the per-edge rule gives no lever), Explosion_Damage 0x47E2C0 97.92 (14/14 density tie), Egos 0x4B37C0 99.54 (frame/step homes swapped; untested: second loop with its own counter), MapClass 0x569320 99.49 (address-taken `search`; cross-jumped tail). Bullet AI, Mech, Exit_Object, Shrapnel and Draw_Matrix skipped (causes outside the notes or under owner decisions).
