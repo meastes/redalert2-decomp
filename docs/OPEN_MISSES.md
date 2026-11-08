@@ -3175,3 +3175,9 @@ New rulings are recorded at their rows as before.
 - Damage_Low_Bridge family 0x55DEF0/0x55E410/0x55F020/0x55F540 98.73: first inlined Union third compare, original computes rect2 sum first. Unused locals (1-32) change nothing; 5+ initialised dead locals inline the second Union.
 - Do_Chrono_Reinforcements 0x63A880 88.45 (ch2; index 94.67 was pre-SP3): original keeps zero in eax across the loop, which needs a single latch; single-latch ch0 swaps esi/edi (83.71).
 - 0x5E9410 99.79 (e9_k111A): one eax/ecx step in `height != old_height`.
+
+## Scout1096 (2026-11-08, 0 B; NOTES and keep/ in build/class-work/Scout1096/)
+- Colouring-time-block sweep. Lab probe `if (zz1) zz2 = 1;` locates where one vanishing block flips colours; only duplicated tails merged after colouring vanish (jump threading runs before colouring).
+- Net2SetHouseAndColor 0x5BCCF0 86.25: flip zones after the slot loop / in its break arm; `if (i < 8) slot = i;` form gets all registers but keeps `cmp ebx,8; jge` (91.85).
+- Do_Chrono_Reinforcements 0x63A880 88.45: RA2_SHIP_MOVE_TO_VALUE macro not needed (keep/chrono_zm2_8845_nomacro.cpp); one extra zero use after `int tries = 0;` gives loose 99.90 (lab).
+- Bounce AI 0x4370E0 99.77: flip window between `double elasticity` and the gravity line has no if.
