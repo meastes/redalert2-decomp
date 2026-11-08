@@ -3181,3 +3181,8 @@ New rulings are recorded at their rows as before.
 - Net2SetHouseAndColor 0x5BCCF0 86.25: flip zones after the slot loop / in its break arm; `if (i < 8) slot = i;` form gets all registers but keeps `cmp ebx,8; jge` (91.85).
 - Do_Chrono_Reinforcements 0x63A880 88.45: RA2_SHIP_MOVE_TO_VALUE macro not needed (keep/chrono_zm2_8845_nomacro.cpp); one extra zero use after `int tries = 0;` gives loose 99.90 (lab).
 - Bounce AI 0x4370E0 99.77: flip window between `double elasticity` and the gravity line has no if.
+
+## Scout1097 (2026-11-08, 0 B; NOTES and keep/ in build/class-work/Scout1097/)
+- StripClass draw 0x67F800 91.18 (keep/strip_67f800_s0_9118.cpp): VC6 rewrites `row*2 + ID*60` as `(row + ID*30)*2`; only `int slot = row*2;` in the row loop stops it (89.18) but slot is hoisted. Dead IL padding is flat (not IL-gated).
+- Shrapnel 0x462C50 now 76.03 at HEAD (recorded 88.69: metric or header drift unexplained): frame 0xB0 vs 0xA8, original shares slot 0x4C between the first-loop Cell copy and the inlined Create_Bullet spill.
+- MISSES_INDEX 0x52C230 81.25 is Preview_Tile's score; Draw_Tile is 49.64.
