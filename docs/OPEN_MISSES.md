@@ -3147,3 +3147,6 @@ New rulings are recorded at their rows as before.
 
 ## Scout1078 (2026-11-08, closed; 0 B; Pixel_To_Cell 0x6A6BD0 79.35 -> 93.70, shape 98.90, 365/365 instructions, call list and frame exact; keep/ptc_xy1_9370.cpp, s.sh, NOTES in build/class-work/Scout1078/)
 - TibSun forms together: bridge statements inline (no Bridge_Edges helper), TibSun Coord_Fraction, `Cell_Coord(...) - CoordStruct(128,128,0)`, `top.Y += 30*h/-2` (new note), operator-form xy. Inline budget at the second Coord_To_Pixel measured (must stay < 102). Left: one zero register held in esi across the first Coord_To_Pixel, and the Cell copy registers in three returns (likely one allocation cause).
+
+## Scout1085 (2026-11-08, closed; 0 B; NOTES, ion/, w/ in build/class-work/Scout1085/)
+- IonBlast One_Time 0x521A90 89.61/94.19: one scratch-cursor shift from `row` (VC6 allocates mirror before row; the original row first with mirror still computed after the stores); ~20 natural forms flat. Wait_For_Players 0x65C520: TibSun order with no-hp form 91.92 (w/wfp_t0_9192.cpp; all callee-saved roles right; second Players.Vector load in ecx, dec placement). Exact needs both more weight on i and two hidden cursor steps; only the ruled-out both-arm i-- supplies the first. Parked pending a new mechanism for loop-variable weight.
