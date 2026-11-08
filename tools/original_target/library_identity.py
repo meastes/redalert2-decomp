@@ -197,6 +197,15 @@ def main():
             j += 1
         run = text[i:j]
         kind = 'fill' if run.strip(b'\xcc\x90\x00') == b'' else 'code/data'
+        if kind == 'code/data':                   # linker import thunks: jmp dword ptr [IAT] between fill bytes
+            k = thunks = 0
+            while k < len(run) and (run[k] in (0xCC, 0x90, 0x00) or run[k:k + 2] == b'\xff\x25'):
+                if run[k:k + 2] == b'\xff\x25':
+                    thunks += 1; k += 6
+                else:
+                    k += 1
+            if k >= len(run) and thunks:
+                kind = 'import thunks (%d)' % thunks
         gaps.append(dict(va=base + i, bytes=j - i, kind=kind))
         i = j
     first_lib = min((p['va'] for p in placements if lo <= p['va'] < hi), default=lo)
@@ -247,6 +256,7 @@ def main():
                    unexplained_runs=len([g for g in gaps if g['kind'] == 'code/data']),
                    unexplained_bytes=sum(g['bytes'] for g in gaps if g['kind'] == 'code/data'),
                    before_first_member_bytes=sum(g['bytes'] for g in gaps if g['kind'] == 'before first library member'),
+                   import_thunk_bytes=sum(g['bytes'] for g in gaps if g['kind'].startswith('import thunks')),
                    fill_bytes=sum(g['bytes'] for g in gaps if g['kind'] == 'fill'),
                    near_identity=len(near), ambiguous_sections=len(ambiguous),
                    accepted_overlaps=len(overlaps), accepted_overlap_bytes=sum(o['bytes'] for o in overlaps))
