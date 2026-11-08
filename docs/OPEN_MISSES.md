@@ -3052,3 +3052,8 @@ New rulings are recorded at their rows as before.
 
 ## Scout1043 (2026-11-08, closed; 0 B; NOTES, w/ in build/class-work/Scout1043/)
 - The new frame notes moved no slot: Wait_Callback 0x73E100 96.51 (block 1 needs one hidden layout ref on i1 and first1; memory webs, so the per-edge rule gives no lever), Explosion_Damage 0x47E2C0 97.92 (14/14 density tie), Egos 0x4B37C0 99.54 (frame/step homes swapped; untested: second loop with its own counter), MapClass 0x569320 99.49 (address-taken `search`; cross-jumped tail). Bullet AI, Mech, Exit_Object, Shrapnel and Draw_Matrix skipped (causes outside the notes or under owner decisions).
+
+## Scout1042 (2026-11-08, closed; 0 B; OwnerDraw CtrlProc 0x5EE460 55.31, census {}, trackbar exact; NOTES, w/best42.cpp, w/y1.cpp in build/class-work/Scout1042/)
+- `BOOL allow_proc = 1;` before `int anim_state = 0;`; owner block with a `skip_paint:` label inside the `state < 1` arm. Key finding: the register assignment flips (64.60 diagnostic, R3 exact) when about two `x += y` statements' worth of code is removed between Contains and the update_rect block, while probes at the top, after Add or in cleanup do not matter: the draft carries extra code in R3/R4 that the original lacks (or lacks something before Contains). Next: block-by-block comparison of R3/R4 (inlined Contains/Remove/Add from preU1, the in_focus block, Get_Record).
+- Two full StringTable arms reproduce the arm code (55.76) but break tail merging (census 1/2, 3/4). TibSun data form 59.62 drops the key copy (not a real gain).
+- OWNER DECISION: four lanes have moved CtrlProc 51 -> 55 with the structure now right; continue only with the R3/R4 block comparison as the brief.
