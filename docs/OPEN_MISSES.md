@@ -3153,3 +3153,6 @@ New rulings are recorded at their rows as before.
 
 ## Scout1084 (2026-11-08, closed; 0 B; Sidebar slot 54 0x67E210 99.04 unchanged; NOTES, keep/D1.cpp in build/class-work/Scout1084/)
 - Likely original shape: the hide branch is `Column[unknown_4ed8].Deactivate();` (TibSun Activate/Deactivate pair), inlining 0x67E9A0 -> 0x6820F0 -> 0x6820A0, byte-identical to s0 (99.04). The miss is a context effect: at the hide site ebx/edi are free so VC6 puts abcd64 in a free callee-saved register and subtracts it first; in 0x67CF80 and 0x67F800 every callee-saved register is busy at the sum. Next: truncation bisection of 0x67F800 to find what keeps abcd64 out of a free callee-saved register. Population is now 4357 (anchor 0x67F7C0); slot 34 defines Max_Visible_Cameos.
+
+## Scout1086 (2026-11-08, closed; lab; NOTES, lab/, corp*.py in build/class-work/Scout1086/)
+- Scratch-cursor rule recorded in VC6_MATCHING_NOTES. Wait_For_Players 0x65C520 stays 91.92 (natural): V2 stays in ecx in ~30 natural variants; next is a Players.Vector second use removed after allocation (cross-jumped duplicate in an RA2-only arm).
