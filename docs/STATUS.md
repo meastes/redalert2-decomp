@@ -10,16 +10,16 @@ original code is still scaffold. Per-batch evidence through A15 is in
 
 | Measure | Value |
 | --- | ---: |
-| Accepted regions | 17,957 |
-| Matched C/C++ body bytes | 3,204,404 (85.00% of .text) |
+| Accepted regions | 17,958 |
+| Matched C/C++ body bytes | 3,204,616 (85.01% of .text) |
 | Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, not C/C++ credit) | 1,721 (0.05% of .text) |
-| Frozen padding bytes | 142,601 |
+| Frozen padding bytes | 142,613 |
 | C runtime / library bytes (.text >= 0x781000; library ledger, not source credit) | 98,395 (2.61% of .text; 3,688 matched) |
 | Handwritten blitter/codec assembly bytes (7 owner-ruled ranges plus evidenced inline asm; own ledger) | 12,660 (0.34% of .text) |
-| In-scope matched C/C++ bytes (of .text minus CRT, handwritten assembly and in-scope padding) | 3,200,716 of 3,516,169 (91.03%) |
+| In-scope matched C/C++ bytes (of .text minus CRT, handwritten assembly and in-scope padding) | 3,200,928 of 3,516,157 (91.03%) |
 | In-scope functions matched (game code below 0x781000, handwritten ranges and known false rows excluded) | 17,846 of 17,996 (99.17%) |
 | Partial-match average (unmatched functions at best recorded score, 0 if none, sized by inventory bounds; 125 of 150 scored) | 98.74% by bytes, 99.73% per function |
-| Original .text scaffold bytes | 421,079 |
+| Original .text scaffold bytes | 420,855 |
 | Logical .text bytes | 3,769,805 |
 | Compiler populations | 693 |
 
