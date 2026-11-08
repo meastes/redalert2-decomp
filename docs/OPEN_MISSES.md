@@ -3045,3 +3045,7 @@ New rulings are recorded at their rows as before.
 ## Scout1040 (2026-11-08, closed; 0 B; OwnerDraw CtrlProc 0x5EE460 53.45 -> 55.15, length 7248/7252, frame 0x370 vs 0x36C, census still {}; masked 97.24%; NOTES, w/best.cpp, sdiff.py, align.py in build/class-work/Scout1040/)
 - Paint `else` block with one `RECT intersect;` and `Rect sibling_rect;` shared by the tooltip and sibling IntersectRect calls (the missing slots); `HWND topwindow = 0;`; TibSun tail `if (message == 0x110) { result = 0; } return result;`; TibSun min/max reset and owner/state block; `anim_state >= 1`. Trackbar 0x5FB270 exact with this draft (a lucky tie: recheck after every CtrlProc change).
 - Left: global register assignment (original: data ebx, zero esi, message reloaded; constant 1 cached in ebp only from 0x5AB; anim_state not propagated on the null-ownerdata path); 4 B frame surplus follows from `changed` in bl and the WideString temp slot.
+
+## Scout1041 (2026-11-08, closed; lab; NOTES, lab/c0-c29 in build/class-work/Scout1041/)
+- Mechanism recorded in VC6_MATCHING_NOTES (split-web reload at an emptied if-join, counted per edge). Held-out: 76.5% -> 77.5% (small frames all-pairs 79.1% -> 81.3% with Scout1039's moved-block key). Remaining classes: 8/12-byte slot order, `$T` temporaries, density/size interplay. 0x710BB0's `top` (plain memory web, 2 refs) still sorts ahead of key/steps.
+- OWNER DECISION: the frame-tie lab line stops here (three labs, +1 point each); further frame work happens per row with these notes.
