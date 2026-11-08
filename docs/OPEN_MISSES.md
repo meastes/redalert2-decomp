@@ -3025,3 +3025,7 @@ New rulings are recorded at their rows as before.
 
 ## codex1 r1378 (2026-11-08, Astra; LANDED Place_Forest 0x585DC0 1,267 B + 13 padding)
 - Uses the cell-record lookup from Init_Start_Points at seed and neighbour. Batch: Starting Points 0x576420 64.79, Land 0x57D3A0 74.41, Water 0x5820B0 90.35 (prior 93.72 draft retained).
+
+## Handwritten assembly ledger (review session, merged 3e177d422; owner landing 2026-11-08)
+- Twelve TibSun .asm files and three .inc tables adopted unchanged in src/recovered/asm/; MASM 6.15.8803 (Processor Pack, user-approved, hash-pinned) assembles 51 procedures, 16,999 B, each proved against .text. 19 more seed-C CRT rows (403 B) retired to the library ledger (878 sections, 88,941 B). Reproduced .text 91.66%.
+- OWNER DECISION on adapted archive text (Iso_Blit_Asm1 with RA2's `add eax,[ebp]` where TibSun has `add eax,48`; Detect_MMX_Availability): NOT accepted under the current rules. The user's exception (2026-11-07) admits "the archive's instructions only"; lines taken from the binary instead of the archive are not evidenced source. They stay scaffold in the handwritten ledger unless the user extends the exception.
