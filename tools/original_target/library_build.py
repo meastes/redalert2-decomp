@@ -66,15 +66,25 @@ def _sections(path):
     return out
 
 
-def parts(audit, library):
+def parts(audit, library, accepted=()):
     """[(section name, bytes)] and receipts for every library region, each proven
-    against the original image."""
+    against the original image. A row that an accepted source region now covers
+    (a landing since the manifest was generated) is skipped and reported, so the
+    catalog stays authoritative; regenerate library.json to drop it for good."""
     if not library:
         return [], []
+    extents = sorted((r['entry'], r['entry'] + r['full_extent_bytes']) for r in accepted)
+    import bisect
+    starts = [a for a, _ in extents]
     cache, shorts = {}, {}
     parts, receipts = [], []
+    superseded = []
     for row in sorted(library['regions'], key=lambda r: int(r['entry'], 16)):
         entry = int(row['entry'], 16)
+        i = bisect.bisect_right(starts, entry + row['bytes'] - 1)
+        if any(a < entry + row['bytes'] and entry < b for a, b in extents[max(0, i - 2):i + 1]):
+            superseded.append(dict(entry=entry, bytes=row['bytes'], member=row['member'], reason='covered by an accepted source region'))
+            continue
         path = library['files'][row['archive_sha256']]
         if row.get('kind') == 'linker-import-thunk':
             # Short-format import object: the archive names the import, the linker's fixed
@@ -103,4 +113,6 @@ def parts(audit, library):
                              archive_sha256=row['archive_sha256'], member=row['member'], section_index=row['section_index'],
                              symbols=row['symbols'][:3], transferred_sha256=row['sha256'], credit='library',
                              kind=row.get('kind', 'archive-section')))
+    if superseded:
+        receipts.append(dict(superseded_by_accepted_source=superseded))
     return parts, receipts

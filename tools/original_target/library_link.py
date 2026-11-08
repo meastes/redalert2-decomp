@@ -189,6 +189,13 @@ def import_thunks(text, base, executable, covered, accepted):
         if slot not in iat:
             continue
         va = base + off
+        # A lone `jmp [IAT]` inside game code can be a compiled tail call (MSTimerClass::operator long
+        # is one); only runs of thunks, or thunks in the library/tail bands, are linker output.
+        def is_thunk(o):
+            return 0 <= o < len(text) - 6 and text[o] == 0xFF and text[o + 1] == 0x25 and struct.unpack_from('<I', text, o + 2)[0] in iat
+        if va < 0x781000 and not (is_thunk(off - 6) or is_thunk(off + 6)):
+            skipped.append(dict(entry='%08x' % va, bytes=6, reason='isolated jmp [IAT] in game code: left to the catalog (compiled tail call?)'))
+            continue
         if any(covered[off:off + 6]) or any(a < va + 6 and va < b for a, b, _ in accepted):
             continue
         dll, name = iat[slot]
