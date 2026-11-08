@@ -225,11 +225,16 @@ def text_bytes(executable):
 
 def render(catalog, text, rows, funcs=None, lib=None):
     now = coverage(catalog)
-    scaffold = text - now['body'] - now['padding'] - now['evidenced_inline_asm']
+    scaffold = text - now['body'] - now['padding'] - now['evidenced_inline_asm'] - (lib['bytes'] if lib else 0)
     populations = Counter(r['population'] for r in catalog['regions'])
     split = ledger(catalog, text)
+    lib_bytes = lib['bytes'] if lib else 0
+    reproduced = now['body'] + now['evidenced_inline_asm'] + now['padding'] + lib_bytes
     lines = [BEGIN, '',
              '| Measure | Value |', '| --- | ---: |',
+             '| **Reproduced .text** (built from real inputs, not copied from the original: C/C++ source + '
+             'evidenced inline asm + frozen padding + linked library members; 100% when done) '
+             '| **{:,} of {:,} ({:.2f}%)** |'.format(reproduced, text, 100.0 * reproduced / text),
              '| Accepted regions | {:,} |'.format(now['regions']),
              '| Matched C/C++ body bytes | {:,} ({:.2f}% of .text) |'.format(now['body'], 100.0 * now['body'] / text),
              '| Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, '
