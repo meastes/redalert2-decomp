@@ -10,7 +10,7 @@
    "name": "LIBCMT.LIB",
    "role": "VC6 SP3",
    "sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
-   "members_used": 534
+   "members_used": 539
   },
   {
    "name": "COMSUPP.LIB",
@@ -8241,6 +8241,29 @@
    "sha256": "1c28dee985509288e03e7cb39ad98f4d8bd7eb9c7cc58863a5d697c84615b7ce"
   },
   {
+   "entry": "00782dfd",
+   "bytes": 11,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "atox.obj",
+   "member_index": 5,
+   "section_index": 1,
+   "assignment": "by position between placed sections of the member",
+   "section": ".text",
+   "symbols": [
+    "_atoi"
+   ],
+   "relocations": [
+    {
+     "offset": 5,
+     "type": 20,
+     "resolved": 4294967148
+    }
+   ],
+   "sha256": "de8e53f3edb8d03fe276f4726fdf910ba2b7b005346cdbdad94cf3cb7728cff7"
+  },
+  {
    "entry": "00782e08",
    "bytes": 186,
    "archive": "LIBCMT.LIB",
@@ -10234,6 +10257,29 @@
    "sha256": "34d87eec0fcf304ea2dc5d19e57e00ae4dcdde1c05da775a6a52f95e21beb545"
   },
   {
+   "entry": "00784455",
+   "bytes": 9,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "fflush.obj",
+   "member_index": 391,
+   "section_index": 3,
+   "assignment": "by position between placed sections of the member",
+   "section": ".text",
+   "symbols": [
+    "__flushall"
+   ],
+   "relocations": [
+    {
+     "offset": 3,
+     "type": 20,
+     "resolved": 2
+    }
+   ],
+   "sha256": "7727cf1cb5a5144037ec6202bde31bb3f9b026e35b009c17c76e42132ed915b7"
+  },
+  {
    "entry": "0078445e",
    "bytes": 164,
    "archive": "LIBCMT.LIB",
@@ -11555,6 +11601,52 @@
     }
    ],
    "sha256": "7bfdfc4a41fc4194ba95cbfbd69acc3fe99c0bdaeff66e3f4679388ec5b2a4cf"
+  },
+  {
+   "entry": "00784fc1",
+   "bytes": 9,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0dat.obj",
+   "member_index": 338,
+   "section_index": 6,
+   "assignment": "by position between placed sections of the member",
+   "section": ".text",
+   "symbols": [
+    "__lockexit"
+   ],
+   "relocations": [
+    {
+     "offset": 3,
+     "type": 20,
+     "resolved": 3262
+    }
+   ],
+   "sha256": "04b177fcd43a3ee9324887d6be5aa897248c47932914438a6830a3c10d2b8a8d"
+  },
+  {
+   "entry": "00784fca",
+   "bytes": 9,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "crt0dat.obj",
+   "member_index": 338,
+   "section_index": 7,
+   "assignment": "by position between placed sections of the member",
+   "section": ".text",
+   "symbols": [
+    "__unlockexit"
+   ],
+   "relocations": [
+    {
+     "offset": 3,
+     "type": 20,
+     "resolved": 3350
+    }
+   ],
+   "sha256": "f908224b1b984b7648900977697ed0813fe14a8d80fb0331321c0c4a4fd2bc7c"
   },
   {
    "entry": "00784fd3",
@@ -13462,6 +13554,23 @@
     }
    ],
    "sha256": "0bb75a8aa437384da5c97611869b4d4e957dda19472f026aa537cd70381280a4"
+  },
+  {
+   "entry": "007862d6",
+   "bytes": 3,
+   "archive": "LIBCMT.LIB",
+   "archive_role": "VC6 SP3",
+   "archive_sha256": "7922ed5dfd9da6d945a601f28b17e1cd67db97a87d995b579bfcade16e6e5765",
+   "member": "setlocal.obj",
+   "member_index": 310,
+   "section_index": 4,
+   "assignment": "by position between placed sections of the member",
+   "section": ".text",
+   "symbols": [
+    "___init_dummy"
+   ],
+   "relocations": [],
+   "sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
   },
   {
    "entry": "007862d9",
@@ -34415,58 +34524,7 @@
    "import_": "KERNEL32.DLL!WriteConsoleA"
   }
  ],
- "skipped_overlapping_accepted": [
-  {
-   "entry": "00782dfd",
-   "bytes": 11,
-   "member": "atox.obj",
-   "symbols": [
-    "_atoi"
-   ],
-   "accepted_entry": "00782dfd",
-   "accepted_symbol": "?FUN_00782dfd@seed_00782dfd@@YAXI@Z"
-  },
-  {
-   "entry": "00784455",
-   "bytes": 9,
-   "member": "fflush.obj",
-   "symbols": [
-    "__flushall"
-   ],
-   "accepted_entry": "00784455",
-   "accepted_symbol": "?FUN_00784455@seed_00784455@@YAXXZ"
-  },
-  {
-   "entry": "00784fc1",
-   "bytes": 9,
-   "member": "crt0dat.obj",
-   "symbols": [
-    "__lockexit"
-   ],
-   "accepted_entry": "00784fc1",
-   "accepted_symbol": "?FUN_00784fc1@seed_00784fc1@@YAXXZ"
-  },
-  {
-   "entry": "00784fca",
-   "bytes": 9,
-   "member": "crt0dat.obj",
-   "symbols": [
-    "__unlockexit"
-   ],
-   "accepted_entry": "00784fca",
-   "accepted_symbol": "?FUN_00784fca@seed_00784fca@@YAXXZ"
-  },
-  {
-   "entry": "007862d6",
-   "bytes": 3,
-   "member": "setlocal.obj",
-   "symbols": [
-    "___init_dummy"
-   ],
-   "accepted_entry": "007862d6",
-   "accepted_symbol": "?get@Leaf_7862d6@@QAEHXZ"
-  }
- ],
+ "skipped_overlapping_accepted": [],
  "skipped_other": [
   {
    "entry": "005b6a20",
