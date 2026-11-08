@@ -3041,3 +3041,7 @@ New rulings are recorded at their rows as before.
 
 ## Scout1039 (2026-11-08, closed; lab; NOTES, lab/, ev.py, vw.py in build/class-work/Scout1039/)
 - Layout counts final instructions (mechanism recorded in VC6_MATCHING_NOTES). IL-proxy keys do worse on held-out (46.8-62%); a moved-block correction adds one function (77.0%). Unexplained violations: 0x411D80 (outer web reloaded after an inlined helper sorts ahead) and 0x710BB0 (2-ref webs ahead of 3-ref load/add/store webs). Next lever: reduce those two functions in a lab until the violation disappears.
+
+## Scout1040 (2026-11-08, closed; 0 B; OwnerDraw CtrlProc 0x5EE460 53.45 -> 55.15, length 7248/7252, frame 0x370 vs 0x36C, census still {}; masked 97.24%; NOTES, w/best.cpp, sdiff.py, align.py in build/class-work/Scout1040/)
+- Paint `else` block with one `RECT intersect;` and `Rect sibling_rect;` shared by the tooltip and sibling IntersectRect calls (the missing slots); `HWND topwindow = 0;`; TibSun tail `if (message == 0x110) { result = 0; } return result;`; TibSun min/max reset and owner/state block; `anim_state >= 1`. Trackbar 0x5FB270 exact with this draft (a lucky tie: recheck after every CtrlProc change).
+- Left: global register assignment (original: data ebx, zero esi, message reloaded; constant 1 cached in ebp only from 0x5AB; anim_state not propagated on the null-ownerdata path); 4 B frame surplus follows from `changed` in bl and the WideString temp slot.
