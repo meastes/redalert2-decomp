@@ -3186,3 +3186,7 @@ New rulings are recorded at their rows as before.
 - StripClass draw 0x67F800 91.18 (keep/strip_67f800_s0_9118.cpp): VC6 rewrites `row*2 + ID*60` as `(row + ID*30)*2`; only `int slot = row*2;` in the row loop stops it (89.18) but slot is hoisted. Dead IL padding is flat (not IL-gated).
 - Shrapnel 0x462C50 now 76.03 at HEAD (recorded 88.69: metric or header drift unexplained): frame 0xB0 vs 0xA8, original shares slot 0x4C between the first-loop Cell copy and the inlined Create_Bullet spill.
 - MISSES_INDEX 0x52C230 81.25 is Preview_Tile's score; Draw_Tile is 49.64.
+
+## Scout1099 (2026-11-08, 0 B; NOTES and keep/ in build/class-work/Scout1099/)
+- Get_Z_Adjust 0x6CFEA0 81.20 -> 91.41 (keep/zA_9141.cpp): rock return as a flag (new note). Left: one scratch-rotation step from the first loop's `return zadjust - 1` (target's own copy in edx), the -2 return and single ramp2 return follow from it; `behind` Cell sum operand order is a tie-break.
+- Walk 0x71E220 57.72 -> 74.48 (keep/walk_W5f_7448_float_angle.cpp, Scout905 W5 base): `float angle` removes `and esp,-8` (new note). Left: frame 0x54 vs 0x38, CoordStruct ctor 0x41B630 inlined at the first Adjacent_Coord site (target calls it), 0xd4-0x13e +0x480/+0x48 virtual call order.
