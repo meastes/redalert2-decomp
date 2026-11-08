@@ -48,6 +48,9 @@ HANDWRITTEN = (
     # BlitTrans BlitForward specialisations (TibSun blitblit.h `__asm`; Surf66 list, Scout848 ruling); 45 B and 70 B.
     (0x775980, 0x7759AD, 'BlitTrans<uchar>::BlitForward'),
     (0x4861C0, 0x486206, 'BlitTrans BlitForward'),
+    # BlitForward with a C prologue and an `__asm` 50% translucent blend (owner, 2026-11-08, Scout1030): TibSun's
+    # BlitTransLucent50 is plain C, so the evidenced inline-asm exception does not apply; 90 B.
+    (0x487080, 0x4870DA, 'BlitTransLucent50 BlitForward'),
     # VQA32 MASM tail: AudioUnzap, VQA_LCW_Uncompress, sosCODEC, ASM_UnVQ_*, cpuid/rdtsc/FPU helpers
     # (OPEN_MISSES Abuf490, Scout845, Scout848 ruling, Scout922: ra2-decomp .asm twins). Extended to 0x781C8C (owner,
     # 2026-11-07): library_identity.py finds no archive member before typinfo.obj at 0x781C8C and the run jumps back
