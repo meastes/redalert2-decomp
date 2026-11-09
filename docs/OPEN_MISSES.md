@@ -3356,3 +3356,7 @@ Awaiting user ruling on keeping these two flagged or reverting.
 
 ## Scout1189 (2026-11-09, 0 B; NOTES, keep/, ovs/, ov566/ in build/class-work/Scout1189/)
 - Compute_Zone_Connections 0x54FDA0 62.12 (TibSun loop shape now; cptr ebx vs ebp). Update_Cell_Subzones 0x566340 cleaned to 64.18 (invented helpers removed; Cell_Passability as a MapClass inline accessor, needs a guard). Set_Map_Dimensions 0x5484E0 94.60 on HEAD (overlays rebased); lead: ra2-decomp reached 99.7 on the YR twin after a header merge; the bit-field copy depends on CellClass's member list before the bit fields; compare their member list with ours. Damage_Low_Bridge 98.73 (operator[] forms flat).
+
+## Scout1190 (2026-11-09, 0 B; NOTES, exp-del/ in build/class-work/Scout1190/)
+- Signed-index holdouts unchanged (12 populations, 16 rows): shared inlines already carry the original operator[]/Add text; residues are inline-limit and operand-order ties the int signature moves (Presentation and Fire_At need opposite Add orders, decided per function).
+- Westwood `Delete(int)` form `(*this)[i] = (*this)[i+1]` makes Remove_Member 0x610E70 exact under int; whole-tree it costs UnknownSessionState dtor 0x66EB20 and SuperClass dtor 0x69C8B0 (net -623 B as a plain flip). Owner: apply the migration-switch precedent instead (Westwood Delete as default, those two populations as holdouts) -> Scout1193.
