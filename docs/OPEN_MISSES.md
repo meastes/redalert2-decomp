@@ -3306,3 +3306,7 @@ New rulings are recorded at their rows as before.
 - Is_At 0x611310: no natural exact form; Execute 0x614BA0 needs Is_At expanded at 0x2A and called at 0x2C, which only the four-alias chain gives (natural `here = Coord(); return here == coord;` keeps Is_At exact but Execute 89.13). No twin.
 - Slot 34 0x6819A0: no single-name spelling is exact with Sidebar AI in the unit; the mixed int/rect names make the two sums distinct expressions (not a count window). unknown_int_839634/839638 are further second names of unknown_rect_839630 in unknown_globals.hpp (397 includers).
 Awaiting user ruling on keeping these two flagged or reverting.
+
+## Scout1166 (2026-11-09, 0 B; NOTES, keep/, yr/ in build/class-work/Scout1166/)
+- Place_Veins 0x47AD00 stays 78.39 (shape 98.66, frame identical): whole-function ebx/ebp swap (`this` ebp, `dir` ebx in the original); YR twin 0x485AF0 identical; Is_Solid_Vein charge keeps the ramp-branch Rect/Union out of line.
+- Subzone_Span 0x564290 42.47 -> 43.70 (keep/subzone_span_4370.cpp + h/shared/map.hpp; needs the declaration under a unit guard): YR twin 0x5824A0 identical; begin/end subzone share one slot, original never stores the packed key into entry.Value.
