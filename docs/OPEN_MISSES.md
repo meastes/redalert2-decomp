@@ -3240,3 +3240,6 @@ New rulings are recorded at their rows as before.
 
 ## Scout1135 (2026-11-09, 0 B; NOTES, w/wm9.cpp, lab/bk.sh in build/class-work/Scout1135/)
 - WinMain 0x68E280 89.78 -> 90.41 (w/wm9.cpp, standalone): TibSun names in RegisterClasses, `retval`; top-level and RegisterClasses slots now at the original's offsets (new VC6 note: SEH frames sort by name hash). Left: if-block slots (original has hidden bucket-0 locals after `options` and differently named or scoped rects; 0x70/0x3c gaps are named locals, not temporaries) and INIClass() 0x51AD50 inline in Init_Keys (needs ~1000-1600 IL natural charge before it or ~14 pending sites after).
+
+## Scout1137 (2026-11-09, 0 B; NOTES, w/wm10.cpp, hash/bh.py in build/class-work/Scout1137/)
+- WinMain 0x68E280 stays 90.41 (w/wm10.cpp; DestNet block at the original's offsets with `netnum`/`netnode`/`i`). SEH name hash solved (VC6 note). If-block: original's block is 0x100 B vs ours 0x50 and its temp group holds only IPX + 4, so ~0xa0 of our temps (window-Rect, ABuffer/ZBuffer, `new` statements) are named if-block storage in the original; identity unknown (TibSun names cannot give the order). INIClass() 0x51AD50 unchanged.
