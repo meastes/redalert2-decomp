@@ -3284,3 +3284,7 @@ New rulings are recorded at their rows as before.
 - Damage_Low_Bridge family 98.73 and Place_Tiberium 0x47C3A0 98.91: Union tie is not a count tie (inline budget has no slack: dead locals inside helpers change code). Parked.
 - Sidebar slot 54 0x67E210 99.04: exact at +9..13 local symbols before the tie; Action 0x6809F0 tolerates only 0-4 (or 28-68) unit-counter shift. Calls to existing helpers (`Activate_Tab(unknown_4ed8);`, code-identical) count for slot 54 only; four more such forms needed.
 - Per_Cell_Process 0x500AA0 86.18 natural refreshed for HEAD (keep/pc4.cpp); reference-weight margin, not a count tie.
+
+## Scout1157 (2026-11-09, 0 B; NOTES, keep/, yr/ in build/class-work/Scout1157/)
+- Damage_High_Bridge 0x559000 56.15 -> 91.17 (keep/high_rt_pa_9117.cpp): earlier drafts had a semantic bug, the original returns TRUE after a middle span collapses (TibSun too; Train 0x5539B0 falls through). Scout953's per-case full-tail switch form plus `return(true)` reproduces registers, frame and tails. Left: the m2 block's DynamicVectorClass dtor inlines Clear 0x42CFB0 (original calls it); needs 3-6 natural inline sites after it or ~170 IL less budget (lab with empty sites: 100.00).
+- Damage_Train_Bridge 0x5539B0 stays 76.60 (Scout957 h4v); lab residue is frame slots (ittype vs the dead `cell` arg slot). YR twins 0x576BA0/0x571490 identical.
