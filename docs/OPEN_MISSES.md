@@ -3257,3 +3257,6 @@ New rulings are recorded at their rows as before.
 
 ## Scout1141 (2026-11-09, 0 B; NOTES, w/wm12.cpp, ov/, lab/ in build/class-work/Scout1141/)
 - WinMain 0x68E280 97.75 -> 98.98 (w/wm12.cpp, still has diagnostic pad_a). pad_b solved from RA1 STARTUP.CPP's DestNet locals (`net_ptr`, `found`, `net`/`node`, `x`). INIClass() now out of line via WinVersion.Is_WinNTx(), CD::Get_Required_CD(), CDList.Get_First_CD_Drive(), ABufferPtr->Set_Scroll(0x8000) and a speculative empty inline ~WolRegistryOptions(). Frame 8 B over at the bottom; SEH cost rule: a member inline call costs a 4-byte bottom slot per non-constant argument, non-constant `this`, or return value passed as an argument (free/static inlines cost nothing). The `mov edi,[cfile]` reload is a declaration-count tie (7/64 good), read from check_plans once exact. Lab: everything else gives 100.00.
+
+## Scout1143 (2026-11-09, 0 B; NOTES, keep/, kp.py/kp2.py in build/class-work/Scout1143/) - Sidebar Recalc parked
+- Recalc 0x6802D0 best 62.52 natural (63.03 with lab sites): `int last = BuildableCount - 1;` reset block byte-exact; refusing UnknownStage() 0x682520 at the vector new needs 3 more inline sites under the TibSun/YR `Timer(0)` stage ctor overlay (ovB) or ~40 IL less; none natural found. Even then Action 0x6809F0's window moves (+24 declarations). Parked after 1128/1131/1136/1140/1143.
