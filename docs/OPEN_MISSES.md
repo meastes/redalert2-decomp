@@ -3294,3 +3294,7 @@ New rulings are recorded at their rows as before.
 - Tactical::Render 0x6A45A0 stays 64.69: same 57 calls as the original; whole-function allocation (original re-indexes Supers[i]/Houses[i], never caches Frame, keeps fullredraw on the stack).
 - Draw_Voxel 0x6FF690 86.76 -> 99.44 (keep/dv_b1_9926.cpp): YR twin text (ra2-decomp Unit_Draw_Voxel), Westwood IndexClass Set_Archive/Invalidate_Archive spellings, RA2_LOCOMOTION_COM_VALUE_TYPES population-wide, twin Adjacent_Cell(FACING_N/W) and statement shapes put it inside a ~90-unit /Ob2 window. Left: 8 insns of FP scheduling at barrel.Translate(-translation). Delivery needs locomotion.hpp and cell_class.hpp header changes plus fragile probe.
 - Exit_Object 0x440520 92.27: untried idea, a charged spend between 0xB62 and 0x111B to test whether the ties are budget-coupled.
+
+## Scout1164 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1164/) - Exit_Object and Render parked
+- Exit_Object 0x440520 92.27: /Ob2 budget ruled out (spends to 2000 units change no inline decision); at least three coupled count-like ties (B62, refinery, factory arm 0xD2E-0xD54), statements count as well as symbols.
+- Tactical::Render 0x6A45A0 64.69: address-taking forms inert; original keeps Items ebx, i edi, line in memory in the timer loops (ours line ebx, Frame edi); re-indexing Houses[i] gives the exact loop body but worse allocation. Lead: a YR-shaped SuperClass GetRechargeTime member.
