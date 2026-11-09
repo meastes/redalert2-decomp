@@ -3223,3 +3223,8 @@ New rulings are recorded at their rows as before.
 - Only 17 rows untouched since before 11-07; all blocked (WinMain 0x68E280 needs SEH acceptance support; XSurface/DSurface parked; CRT; codex1 range; 0x4BBAF0 10 tries) or tiny.
 - Compute_Zone_Connections 0x54FDA0 60.63 -> 62.12 (keep/czc_r1_6212.cpp): shared `index != -1 && _bridge_subtiles2[index] == SubTile` test reproduces the cross-jumped arm. Left: cptr must win ebp (one extra cptr use in the walk gives 83.37 in lab); lead: TibSun's `const` In_Radar (header change, Map-wide rescore).
 - Projectile_Motion 0x593870 tie 1 is emission order: a named `float sq` in TVelocity3D::Speed moves `sub esp,8` but the FP pops follow (98.91).
+
+## Scout1128 (2026-11-09, 0 B; NOTES, keep/, tools in build/class-work/Scout1128/; Sidebar unit now population-4410)
+- Sidebar AI 0x67DC90 62.90 -> 91.11 (keep/ai_9111.cpp, calls 22/22): direct Voc_Play, strip Page(false/true) for the scroll buttons, TibSun `xy - Point2D(...)`. Left: visible-rows value term-first in the original (18/26 subtracted before abcd64; two unmerged copies).
+- StripClass::Recalc 0x6802D0 30.30 -> 37.12 (keep/rc1.cpp; needs TibSun BuildType ctor/operators in sidebar.hpp, unprobed). Blocker: original inlines CA50 0x67CA50, ours measures 193-196 IL above the ~175 auto-inline cap; with CA50 inline (diag) 59.13 and calls 26/26.
+- VC6 lab: a non-inline function is never auto-inlined above ~174-180 IL units (27 global stores inline, 28 do not).
