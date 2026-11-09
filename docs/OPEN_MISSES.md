@@ -3214,3 +3214,7 @@ New rulings are recorded at their rows as before.
 
 ## Scout1124 (2026-11-09, 0 B; NOTES, keep/, ca.sh/ad.sh in build/class-work/Scout1124/)
 - Sidebar Select_Tab system (population-4392): Add 0x67C530 72.12 -> 75.53 and CA50 0x67CA50 59.51 -> 66.67 natural-only; both reach 100.00 with two /Ob2 size pads (not deliverable). Natural pieces: Select_Tab 0x67D990 writes out Activate_Tab's body (YR SetTab 0x6A7590 shape, byte-exact standalone), C850 compares against Unknown_006820F0(), CA50 does its own strip-search loop. Open: Select_Tab needs ~149-166 /Ob2 units (written-out form is 130); F0 0x6820F0 needs > 40 units while keeping `this->A0()` (`Map.` form is 42 but loads `mov ecx, Map`).
+
+## Scout1127 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1127/)
+- Smoke AI 0x60BB70 49.78 -> 54.23 (keep/smoke_5423_m6.cpp, no Spread helper): TibSun third block with a held `Random2Class &random` reference, loop spreads written out (`Random()()` and `Random() % 6` mix), `CoordStruct const &coord` reads. Left: register priority (original reads x/y/z via `lea edx,[esi+0x88]`, x edi, y ebp, Z stored into a 12-byte temp sharing Center_Coord's slot, `this` spilled to [esp+0x14]). Native draft should take this text.
+- Draw_In_Area 0x41F1C0 41.92: extra 8 B is one dead 8-byte object (dx slot at 0x90); r1.Y kept as a scalar at 0x54; TibSun `r1 += Top_Left()` identical. Next: an inline taking a Point2D temporary as `this`.
