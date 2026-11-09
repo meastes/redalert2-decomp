@@ -3301,3 +3301,8 @@ New rulings are recorded at their rows as before.
 
 ## Scout1163 (2026-11-09, 0 B; NOTES, keep/, d/r1 header round in build/class-work/Scout1163/)
 - Draw_Voxel 0x6FF690 stays 99.44: one FP scheduling difference (negY fstp/fld issued after the barrel copy setup in the original, right after fchs in ours); forms that fix it break slot311 0x7005B0. Byte-neutral header round d/r1 (locomotion.hpp COM value-type overrides, cell_class.hpp Adjacent_Cell under RA2_CELL_ADJACENT_FACING) verified (fragile ok, 108/108, whole_file_exact) but held as a prerequisite for the body round.
+
+## Scout1165 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1165/)
+- Is_At 0x611310: no natural exact form; Execute 0x614BA0 needs Is_At expanded at 0x2A and called at 0x2C, which only the four-alias chain gives (natural `here = Coord(); return here == coord;` keeps Is_At exact but Execute 89.13). No twin.
+- Slot 34 0x6819A0: no single-name spelling is exact with Sidebar AI in the unit; the mixed int/rect names make the two sums distinct expressions (not a count window). unknown_int_839634/839638 are further second names of unknown_rect_839630 in unknown_globals.hpp (397 includers).
+Awaiting user ruling on keeping these two flagged or reverting.
