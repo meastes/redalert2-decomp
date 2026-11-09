@@ -3218,3 +3218,8 @@ New rulings are recorded at their rows as before.
 ## Scout1127 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1127/)
 - Smoke AI 0x60BB70 49.78 -> 54.23 (keep/smoke_5423_m6.cpp, no Spread helper): TibSun third block with a held `Random2Class &random` reference, loop spreads written out (`Random()()` and `Random() % 6` mix), `CoordStruct const &coord` reads. Left: register priority (original reads x/y/z via `lea edx,[esi+0x88]`, x edi, y ebp, Z stored into a 12-byte temp sharing Center_Coord's slot, `this` spilled to [esp+0x14]). Native draft should take this text.
 - Draw_In_Area 0x41F1C0 41.92: extra 8 B is one dead 8-byte object (dx slot at 0x90); r1.Y kept as a scalar at 0x54; TibSun `r1 += Top_Left()` identical. Next: an inline taking a Point2D temporary as `this`.
+
+## Scout1129 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1129/)
+- Only 17 rows untouched since before 11-07; all blocked (WinMain 0x68E280 needs SEH acceptance support; XSurface/DSurface parked; CRT; codex1 range; 0x4BBAF0 10 tries) or tiny.
+- Compute_Zone_Connections 0x54FDA0 60.63 -> 62.12 (keep/czc_r1_6212.cpp): shared `index != -1 && _bridge_subtiles2[index] == SubTile` test reproduces the cross-jumped arm. Left: cptr must win ebp (one extra cptr use in the walk gives 83.37 in lab); lead: TibSun's `const` In_Radar (header change, Map-wide rescore).
+- Projectile_Motion 0x593870 tie 1 is emission order: a named `float sq` in TVelocity3D::Speed moves `sub esp,8` but the FP pops follow (98.91).
