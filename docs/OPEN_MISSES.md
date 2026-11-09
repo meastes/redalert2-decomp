@@ -3360,3 +3360,6 @@ Awaiting user ruling on keeping these two flagged or reverting.
 ## Scout1190 (2026-11-09, 0 B; NOTES, exp-del/ in build/class-work/Scout1190/)
 - Signed-index holdouts unchanged (12 populations, 16 rows): shared inlines already carry the original operator[]/Add text; residues are inline-limit and operand-order ties the int signature moves (Presentation and Fire_At need opposite Add orders, decided per function).
 - Westwood `Delete(int)` form `(*this)[i] = (*this)[i+1]` makes Remove_Member 0x610E70 exact under int; whole-tree it costs UnknownSessionState dtor 0x66EB20 and SuperClass dtor 0x69C8B0 (net -623 B as a plain flip). Owner: apply the migration-switch precedent instead (Westwood Delete as default, those two populations as holdouts) -> Scout1193.
+
+## Scout1192 (2026-11-09, 0 B; NOTES, mkcomplete.py in build/class-work/Scout1192/)
+- Complete CellClass declaration does not help: Set_Map_Dimensions 0x5484E0 stays 94.60, Get_Obstacle 97.00 (members come after the class symbol); unguarding all members moves Print_CRCs and 0x4F1190. Data members already match ra2-decomp's cell.h one for one. 0x5484E0's residue is body register allocation (cellcount store placement, bit-copy scheduling). Complete CellClass deferred to endgame cleanup. +0x144: likely /Zp8 padding (YR Fetch_Object_Size 0x487E70 would settle).
