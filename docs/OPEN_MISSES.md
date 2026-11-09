@@ -3363,3 +3363,6 @@ Awaiting user ruling on keeping these two flagged or reverting.
 
 ## Scout1192 (2026-11-09, 0 B; NOTES, mkcomplete.py in build/class-work/Scout1192/)
 - Complete CellClass declaration does not help: Set_Map_Dimensions 0x5484E0 stays 94.60, Get_Obstacle 97.00 (members come after the class symbol); unguarding all members moves Print_CRCs and 0x4F1190. Data members already match ra2-decomp's cell.h one for one. 0x5484E0's residue is body register allocation (cellcount store placement, bit-copy scheduling). Complete CellClass deferred to endgame cleanup. +0x144: likely /Zp8 padding (YR Fetch_Object_Size 0x487E70 would settle).
+
+## Scout1196 (2026-11-09, 0 B; NOTES in build/class-work/Scout1196/)
+- 95-99.9 pool outside today's lanes is used up. Wait_For_Players 0x65C520 stays 96.97 unnatural / 91.92 natural (YR twin 0x684370 identical). 0x682540 = UnknownBuildable30 vector deleting dtor, lands as an empty compiler-generated row once Recalc 0x6802D0 is exact.
