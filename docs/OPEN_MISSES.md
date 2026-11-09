@@ -3250,3 +3250,7 @@ New rulings are recorded at their rows as before.
 
 ## Scout1139 (2026-11-09, 0 B; NOTES, w/wm11.cpp, ov/ in build/class-work/Scout1139/)
 - WinMain 0x68E280 90.41 -> 97.75 with two diagnostic pads (not deliverable). Frame solved in structure: DestNet in an inline Read_Destination_Network(), window rects named in their branch blocks, surface rects in their own block, S1 names ordered by bucket, Mix/Mouse `new` in inline Init_Language()/Init_Mouse() (provisional helpers). Left: pad_a (0xc nested bytes before the surface block), pad_b (4 bytes between DestNet `x` and the IPX temp), INIClass() needs ~2 more natural inline sites after Init_Keys (TibSun CDList.Get_First_CD_Drive() is one), then the `mov edi,[config]` reload (TibSun `ABufferPtr->Set_Scroll(0x8000)` fixes it but is fragile).
+
+## Scout1140 (2026-11-09, 0 B; NOTES, keep/, ov/, ks2.py/szb.sh in build/class-work/Scout1140/)
+- Sidebar population-4411: budget-consistent natural world W3 found (FS-call CA50, C850 IL 158, Select_Tab with button refs, C910 `int first = Unknown_00681980();` nested, AI unbraced with one `int index`, A0 unbraced); all rows exact except the fragile pair (windows need re-measuring once Recalc exists).
+- Recalc 0x6802D0 37.12 -> 62.52 (keep/rc_r1.cpp in W3 + ov/ BuildType overlay): TibSun `int max_visible = Map.Unknown_006820F0();` fixes the rows order. Left: original calls UnknownStage() 0x682520 per vector-new element (needs 3-4 more natural inline sites after the new; `last.Stage.Set_Stage(0)` is one), then frame slots and registers.
