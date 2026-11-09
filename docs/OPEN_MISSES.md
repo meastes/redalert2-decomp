@@ -3243,3 +3243,7 @@ New rulings are recorded at their rows as before.
 
 ## Scout1137 (2026-11-09, 0 B; NOTES, w/wm10.cpp, hash/bh.py in build/class-work/Scout1137/)
 - WinMain 0x68E280 stays 90.41 (w/wm10.cpp; DestNet block at the original's offsets with `netnum`/`netnode`/`i`). SEH name hash solved (VC6 note). If-block: original's block is 0x100 B vs ours 0x50 and its temp group holds only IPX + 4, so ~0xa0 of our temps (window-Rect, ABuffer/ZBuffer, `new` statements) are named if-block storage in the original; identity unknown (TibSun names cannot give the order). INIClass() 0x51AD50 unchanged.
+
+## Scout1136 (2026-11-09, 0 B; NOTES, keep/, sz.sh/spend.py/ws.py/grid.py in build/class-work/Scout1136/; Sidebar unit now population-4411)
+- Recalc 0x6802D0: CA50 under the inline cap is the YR FS-call form (`int first = Unknown_00681980();`, 148-152 IL); with it Recalc has the original's call sequence (59.13 in world W2), but FS's ~70 IL charge breaks CA50/Add/AI. 84-world grid: a consistent world needs a natural C850 of about 142 IL or less (padded diag confirms), or a lower AI budget.
+- Slot 54 0x67E210 stays 99.04: only top-level locals before the tie count toward Action's window (flip at +8).
