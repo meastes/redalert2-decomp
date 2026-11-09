@@ -3298,3 +3298,6 @@ New rulings are recorded at their rows as before.
 ## Scout1164 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1164/) - Exit_Object and Render parked
 - Exit_Object 0x440520 92.27: /Ob2 budget ruled out (spends to 2000 units change no inline decision); at least three coupled count-like ties (B62, refinery, factory arm 0xD2E-0xD54), statements count as well as symbols.
 - Tactical::Render 0x6A45A0 64.69: address-taking forms inert; original keeps Items ebx, i edi, line in memory in the timer loops (ours line ebx, Frame edi); re-indexing Houses[i] gives the exact loop body but worse allocation. Lead: a YR-shaped SuperClass GetRechargeTime member.
+
+## Scout1163 (2026-11-09, 0 B; NOTES, keep/, d/r1 header round in build/class-work/Scout1163/)
+- Draw_Voxel 0x6FF690 stays 99.44: one FP scheduling difference (negY fstp/fld issued after the barrel copy setup in the original, right after fchs in ours); forms that fix it break slot311 0x7005B0. Byte-neutral header round d/r1 (locomotion.hpp COM value-type overrides, cell_class.hpp Adjacent_Cell under RA2_CELL_ADJACENT_FACING) verified (fragile ok, 108/108, whole_file_exact) but held as a prerequisite for the body round.
