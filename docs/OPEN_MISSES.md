@@ -3271,3 +3271,6 @@ New rulings are recorded at their rows as before.
 ## Scout1148 (2026-11-09, 0 B; NOTES, w/, h3/, lab/ in build/class-work/Scout1148/)
 - BulletClass::AI 0x45F710 stays 87.78 (Scout950 z2 rebased; h0d is the better native text). YR twin gamemd 0x4666E0 matches apart from the ROT branch. Budget measured: the ballistic block needs a remaining /Ob2 budget of ~44-88 (ours ~6,650 at AI level), so the original has one more nesting level above it; no natural source found. No depth limit on auto-inlining (lab: depth 3 expands). Rebased h3/shared/bullet.hpp overlay.
 - Mech 0x5919A0: YR twin gamemd 0x5B01C0 is instruction-identical after masking constants; not iterated (resume Scout970 keep/mech_r1_8822_natural.cpp).
+
+## Scout1151 (2026-11-09, 0 B; NOTES, keep/ in build/class-work/Scout1151/)
+- Mech 0x5919A0 stays 88.22 but the draft is now clean (keep/mech_s2_8822_clean.cpp: rebased to HEAD names, static inline Step_Along instead of a bare scope; better native text). YR twin 0x5B01C0 is identical in mnemonics, offsets and registers, so it adds nothing. Left: frame packing (target keeps temp group C at 0x44 separate from the angle slot D; candidate: escaped `visual_cell` conflicting with D, untested) and one scratch-cursor step at 0x1539 and the 57a tail.
