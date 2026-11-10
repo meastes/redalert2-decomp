@@ -2494,3 +2494,5 @@ parameter's priority against the short claimants, not the spelling of its uses.
 Refinement (Scout1217 labs P5/P6): VC6 does not promote a parameter web across a stretch between two consecutive references that
 contains two or more loops whose counters live across calls; one such loop, a nested pair, call-free loops or loops outside the web's
 range do not count, and any reference inside the stretch resets the count. The web is then re-read per use everywhere.
+
+- **CSE'd member-address webs rank last among callee-saved candidates** (Scout1217 lab U, 2026-11-10; build/class-work/Scout1217/lab/U1.cpp). An address such as `&cell->MapCoords` passed by reference to a call and re-read later takes a callee-saved register only if one is free when it is coloured; otherwise it becomes a scratch with a frame home. If it lands in a callee-saved register in ours, look for which scalar lost instead (Find_Path_Regular 0x427370: ours forwards from_index's def register in ecx to its first use; the original re-reads it).
