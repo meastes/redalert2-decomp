@@ -2410,3 +2410,11 @@ VC6 picks a byte-indexed jump table or a direct table from the number of distinc
 DisplayClass Mouse_Left_Up 0x49B0F0, 34 bodies give a byte-indexed table and 40 or more a direct one; ungrouped bodies that are
 identical cross-jump back into one block, so instruction counts stay equal. Note: diff_candidate decodes our jump tables as
 instructions, so scores on switch-heavy rows are only roughly comparable (count with fa.py, which skips DD/DB).
+
+## By-value struct temporaries in frame layout (Scout1214 labs)
+`T __fastcall operator*(T const&, T const&)` returning a non-POD 48-byte T: ecx = hidden return, edx = first operand, a chain's
+second operands pre-pushed right-to-left before the first call, the next product takes the result via `mov edx, eax` (a POD T pushes
+the hidden pointer and copies every chained result into a second temporary, so POD labs are not faithful to Matrix3D). Layout-time
+references are exactly the listing's esp-relative ones (one per lea or direct access; consuming a returned pointer adds nothing;
+merged tails still count). Pass-1 order among equal temporaries follows the IL pre-push order: outermost second operand first, the
+innermost last, then the hidden-return temporaries in call order.
