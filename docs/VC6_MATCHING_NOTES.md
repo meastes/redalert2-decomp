@@ -2447,3 +2447,9 @@ With two loop-invariant global pointers and calls (__ftol) in the body, VC6 keep
 use: the one whose wrap/step statement comes last in the loop body is kept. Stores of any width, pointers derived from either global
 and member stores do not change the choice (not aliasing). Both stay hoisted only when one's pre-loop web reaches the loop without a
 call in between.
+
+## Invariant global loads across sibling loops are one function-wide web each (Scout1214 labs al6/al7)
+Which loop-invariant global loads stay in registers per loop is decided by register-allocation priority on one function-wide web per
+global, not by a hoisting budget; a global that loses is rematerialised from its address at each use (never a stack home). A priority
+change anywhere (an extra reference in one loop) re-orders the competition in every loop. A per-use reload pattern in the original
+means a competing web or a missing reference somewhere in the function, not in that loop's text.
