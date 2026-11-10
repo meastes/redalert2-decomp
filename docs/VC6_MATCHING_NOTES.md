@@ -2468,3 +2468,16 @@ means a competing web or a missing reference somewhere in the function, not in t
 A multi-block address web with no call in its range (lea of a member, byte reads, a store) gets the first free scratch register when
 VC6 colours it before the block's temporaries, and a callee-saved register when it is coloured after them. With bl unavailable,
 byte pieces move to other registers via `xor r16,r16; mov r8,r8` zero-extension.
+
+## Candidate (round 17f): dead parameter slots as spill homes
+VC6 (/O2 /G5, esp frames) reuses the stack slots of parameters that are already dead as homes for spilled
+webs. The slots form a pool ordered by the parameter's death point (its last read in machine order; for
+call arguments that is the push order, so the LAST argument of `h6(p0,...,p5)` dies first). Spilled webs,
+ordered by earlier last reference (the same key the frame model uses), take the pool in that order, one dword
+slot each whatever their size (a char spill occupies a whole parameter slot as BYTE PTR). A slot whose
+parameter is still live when the web is created is skipped, and once the pool is exhausted fresh local slots
+are allocated. Declaration order, name order and parameter position do not decide. Evidence:
+build/class-work/Scout1218/ft/lab/d1.cpp, d2.cpp and their /FAs listings (out/d1.asm, out/d2.asm); Draw_Tile
+0x52C230 shows the mechanism (image/run/row in cell_variation's 0x60, row in brightness's 0x58, col in fog's
+0x6c, clip_right in height's 0x54, clip_bottom in subtile's 0x34, a product temp in fog's 0x6c) but its first
+reuse (0x58 before 0x60) is not yet explained by the pure-spill rule.
