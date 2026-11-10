@@ -2260,3 +2260,10 @@ A `MIN(a,b)`/`MAX(a,b)` macro clamp keeps both operands as temporaries across th
 `if (x >= b) x = b;` spills x at both definitions. The macro operands are callee-saved candidates that can push a loop bound below
 the in-loop webs (Draw_Sonic 0x7225B0: four macro clamps make the original lend ebp to ypos and the xoff/yoff reloads; 42.65 -> 61.38).
 When a target computes the clamp bound first and stores once, write the macro.
+
+## One declaration, several exclusive loops: one frame symbol with summed references (Scout1212)
+A variable declared once at an outer scope and assigned in several exclusive loops is one frame symbol whose reference count is the
+sum over its webs; it is processed earlier and takes the first dead argument slot or an earlier local slot, and its later webs join
+it. Per-loop declarations give separate low-count symbols that scatter. When the target's dead argument slot holds the same loop
+variable from several branches, the source declared it once (Draw_Sonic 0x7225B0: y, zval, points declared at branch scope,
+61.38 -> 68.12). A dead argument slot goes to the spilled web with the most memory references among compatible ones.
