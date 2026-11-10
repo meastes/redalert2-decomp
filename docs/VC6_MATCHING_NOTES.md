@@ -2483,3 +2483,11 @@ build/class-work/Scout1218/ft/lab/d1.cpp, d2.cpp and their /FAs listings (out/d1
 reuse (0x58 before 0x60) is not yet explained by the pure-spill rule.
 Refinement (Scout1218 round 17g): a parameter's slot enters the dead-slot pool at its last slot read, or at the variable's death when
 the parameter is assigned anywhere; a parameter rematerialised into a later expression never frees its slot.
+
+## A pointer parameter is promoted whole or re-read per use; split webs come from eviction (Scout1217 lab P)
+A pointer parameter used two or more times across calls takes a callee-saved register (one slot load, no home store) when one is free
+over its whole range, at any distance. When all four are claimed over its range, even by short loop counters, it is re-read from its
+slot into a scratch at every use; VC6 never fits a web into holes between shorter claimants. An original showing a parameter in ebx
+with slot reloads at segment starts and holes where temporaries use ebx (Render 0x6A45A0 surface, Mouse_Left_Up 0x49B0F0 cell)
+coloured the parameter before those temporaries and was evicted locally; ours colours the temporaries first. The lever is the
+parameter's priority against the short claimants, not the spelling of its uses.
