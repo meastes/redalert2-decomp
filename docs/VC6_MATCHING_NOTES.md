@@ -2418,3 +2418,21 @@ the hidden pointer and copies every chained result into a second temporary, so P
 references are exactly the listing's esp-relative ones (one per lea or direct access; consuming a returned pointer adds nothing;
 merged tails still count). Pass-1 order among equal temporaries follows the IL pre-push order: outermost second operand first, the
 innermost last, then the hidden-return temporaries in call order.
+
+## Spill-home creation order follows reload position, not colouring priority (Scout1218 round 14 lab; build/class-work/Scout1218/ft, gen2-gen7.py, fsim actual layouts)
+Under heavy call-crossing pressure (six to eight long-lived locals), two whole-spilled webs with equal reference
+counts take their slots in the order of their reloads in the code: swapping the use order swaps the slots
+(dAB_uABBA vs dAB_uBAAB, three webs likewise), while swapping the definition order (the def stores) does not
+(ctl_AB = ctl_BA), nor does a rename (A -> Z), nor doubled uses served by one reload (`h2(B, B)` twice), nor
+candidates in a loop that only one web is live through (preA/preB c0-c3: both webs keep their order, only the
+joinable loop temporaries change). So the frame pass does not see the allocator's priority: it orders by (size
+class, references, reload position), consistent with Scout1215's "earlier last reference" (in these labs each web has
+one reload, so first and last coincide). A load folded into a compare could not be forced under this pressure (the
+compared web keeps a callee-saved register), so whether a folded operand counts as a reference stays untested.
+Draw_Sonic 0x7225B0 consequence: the original's 5-reference group right (0x14), zwidth (0x18), surfptr (0x1c),
+yoff (0x20) is exactly the last-reference order (0x4b4, 0x537, 0x60f, 0x620) once `zwidth` is one 5-reference symbol,
+i.e. `int zwidth;` declared once at the branch scope like y/zval/points (u1zo, score-neutral until the other two
+slots move). The two remaining violations (starty before the equal-count forward xstop; the dest/zptr/endy group
+before right) are count-level in the original, not tie-level: both resolve at once if folded compare operands
+(`cmp edx,[xstop]`, `cmp eax,[right]`) are not counted (xstop_f 6 < starty 7; right 4 < zptr 5), which is the lab
+left to build with a spilled compared web.
