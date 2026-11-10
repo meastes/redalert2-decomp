@@ -2463,3 +2463,8 @@ means a competing web or a missing reference somewhere in the function, not in t
 - Dead parameter slots are spill homes (Draw_Tile: image/run/row in cell_variation's 0x60, row in brightness's
   0x58). A reconstruction that names the parameter instead (TibSun isotype.cpp `- (unsigned char *)drawer`) is
   a calibration, not evidence of the source.
+
+## Address webs: scratch if coloured before block temporaries, callee-saved if after (Scout1217 labs G/H)
+A multi-block address web with no call in its range (lea of a member, byte reads, a store) gets the first free scratch register when
+VC6 colours it before the block's temporaries, and a callee-saved register when it is coloured after them. With bl unavailable,
+byte pieces move to other registers via `xor r16,r16; mov r8,r8` zero-extension.
