@@ -2491,3 +2491,6 @@ slot into a scratch at every use; VC6 never fits a web into holes between shorte
 with slot reloads at segment starts and holes where temporaries use ebx (Render 0x6A45A0 surface, Mouse_Left_Up 0x49B0F0 cell)
 coloured the parameter before those temporaries and was evicted locally; ours colours the temporaries first. The lever is the
 parameter's priority against the short claimants, not the spelling of its uses.
+Refinement (Scout1217 labs P5/P6): VC6 does not promote a parameter web across a stretch between two consecutive references that
+contains two or more loops whose counters live across calls; one such loop, a nested pair, call-free loops or loops outside the web's
+range do not count, and any reference inside the stretch resets the count. The web is then re-read per use everywhere.
