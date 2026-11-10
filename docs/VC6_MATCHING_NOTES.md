@@ -2481,3 +2481,5 @@ build/class-work/Scout1218/ft/lab/d1.cpp, d2.cpp and their /FAs listings (out/d1
 0x52C230 shows the mechanism (image/run/row in cell_variation's 0x60, row in brightness's 0x58, col in fog's
 0x6c, clip_right in height's 0x54, clip_bottom in subtile's 0x34, a product temp in fog's 0x6c) but its first
 reuse (0x58 before 0x60) is not yet explained by the pure-spill rule.
+Refinement (Scout1218 round 17g): a parameter's slot enters the dead-slot pool at its last slot read, or at the variable's death when
+the parameter is assigned anywhere; a parameter rematerialised into a later expression never frees its slot.
