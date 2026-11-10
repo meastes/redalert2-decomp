@@ -2404,3 +2404,9 @@ not advance). Measured on the `h(GA); <construct>; h(GB);` shape, GB's register 
   lands on eax after `point.X`, which gives the original's ecx for r3.Y; ours has one more temporary in the r3 window;
   `Rect r3(point, 60, 30)` (TibSun TRect(TPoint2D const &, T, T); needs RA2_WDT_MAP_LOAD_LAYOUT) is byte-identical,
   named Point2D operands identical, r3 as an unnamed Intersect argument 32.43, r3 built before r1 35.84.
+
+## Switch table kind follows the number of case groups (Scout1217)
+VC6 picks a byte-indexed jump table or a direct table from the number of distinct case bodies (groups) in the source: in
+DisplayClass Mouse_Left_Up 0x49B0F0, 34 bodies give a byte-indexed table and 40 or more a direct one; ungrouped bodies that are
+identical cross-jump back into one block, so instruction counts stay equal. Note: diff_candidate decodes our jump tables as
+instructions, so scores on switch-heavy rows are only roughly comparable (count with fa.py, which skips DD/DB).
