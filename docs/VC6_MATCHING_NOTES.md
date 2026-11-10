@@ -2441,3 +2441,9 @@ left to build with a spilled compared web.
 A dword web live across byte-typed temporaries that must survive a call (`unsigned char lo, hi` used across a call) is coloured into
 ebp, not ebx; with int-typed temporaries stored as bytes the usual esi, edi, ebx, ebp order holds. ebx, the only callee-saved register
 with byte halves, is reserved for the byte webs; byte temporaries outside the dword web's range do not matter.
+
+## Which invariant global stays hoisted across a loop with calls (Scout1214 lab al1/al2)
+With two loop-invariant global pointers and calls (__ftol) in the body, VC6 keeps exactly one hoisted and re-reads the other at each
+use: the one whose wrap/step statement comes last in the loop body is kept. Stores of any width, pointers derived from either global
+and member stores do not change the choice (not aliasing). Both stay hoisted only when one's pre-loop web reaches the loop without a
+call in between.
