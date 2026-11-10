@@ -2342,3 +2342,13 @@ statement order with signs flipped (`zptr -= zwidth; dest -= stride; zval++; poi
 slots 0x00-0x0c = the original's membership. Still open (strict refs-desc violations no count key gives): starty(7)
 created before the equal-count forward xstop, a 4-5 reference backward web opening a slot before right(5), and
 index8/zwidth opening one before surfptr/yoff; declaration order and position are inert.
+
+## Narrowed chain order is an inventory tie, landed by an evidenced local elsewhere (Scout1218 round 2)
+Lab (build/class-work/Scout1218/lab/C): for `(unsigned short)(M - a) - b - 2` the later-defined operand takes the
+16-bit first subtraction; a named copy flips it and every other chain on that variable; use counts, address-taking,
+`base_z` locals and every inline `Get_Scroll_Delta` signature are inert (a plain variable argument is substituted,
+no parameter copy). With several chains in one function the order flips with the OTHER chains' spelling at
+identical code (one `base_z` site vs two), i.e. a tie over the function's temporary inventory. Draw_Sonic
+0x7225B0: TibSun's `int zy = y - TacticalRect.Y;` in both slow loops (feeding the `Point2D zpos` cursor) sets all
+three chains to the original's order, 71.04 -> 79.12 (build/class-work/Scout1218/keep/sonic_H2_7912.cpp); TibSun's
+full `int xpos; int zy;` cursor gives the chains but loses the slow loops' memory layout (58.03).
