@@ -2377,3 +2377,30 @@ stores; accesses through a copied pointer register do not). Equal-size, equal-re
 (earlier IL last reference first; right-to-left argument evaluation, so `two(&A,&B)` and `two(&B,&A)` swap two 48-byte slots with
 identical code) and are then scrambled by the K&R qsort (three slots A,B,C -> B,C,A). To fix a tie, reorder the operands or
 statements carrying the tied temporaries' last references; never add references.
+
+## Scratch-cursor refinements (Scout1218 round 10 lab; build/class-work/Scout1218/sc, lab_A/B/C, rd.py)
+Extends Scout1086's rule (cursor temps advance eax -> ecx -> edx; shared or branch-tested values take first-free and do
+not advance). Measured on the `h(GA); <construct>; h(GB);` shape, GB's register as readout (baseline ecx):
+- No resets. The cursor runs on through a label with a backward goto, a for/do-while loop body, a switch (every case's
+  temporaries count), an if/else (both arms count, in turn), a forward goto over a statement (the skipped statement's
+  temporaries still count), a nested if and an early return (lab_A: 18 shapes, all exactly the summed count mod 3).
+- Rotation, not last-freed: three single-use loads return the cursor to its start (rr3), a value held across other
+  temporaries keeps its register while the cursor skips it (live2/3/4: `t = X` ... later uses) and the next free is
+  taken in rotation order after the busy one.
+- Allocation order is the IL order after optimisation, not the listing order: a copy `int t = X;` propagated to its
+  use is allocated at the use (live3: X's load, first in source, is emitted last and takes the register after Y and Z);
+  a value with two IL uses takes first-free even when one use is folded in place (live1/live4: `G = Y; ... Y + 1`
+  puts Y in eax and does not advance).
+- Steps per construct (lab_C, mod 3): ternary `X ? Y : Z` 2 (test first-free, two loads); `(short)/(char)` load 1;
+  `X / Y` 0 (eax/edx precoloured), `X % 3` 1; `X * Y`, `-X`, `~X`, `X & 7`, `X >> 2`, `UX * 3` 1 each; `(X + Y) * Z` 2;
+  `PA[X]` 0 (= 3), `*PA` and `PA[2]` 2, `PA + X` 0 (= 3), `&PA[X]` 0 (= 3), `PA[X] + PB[Y]` 0 (= 6); `&G` as an
+  argument 0; `(double)X` 0, `(int)GD` 0 (ftol result), `hd(GD)` 2 (the two dword halves), `hd((double)X)` 0;
+  `X > Y` 2, `X == 0` 1, `X && Y` 0, `(X > 3) ? 1 : 0` 1; `f(X)` and `h(X)` 1 (the argument load), `GV->vf()` 2
+  (object and vtable loads), `GV->vg(X)` 0 (= 3); `GSTR = "lit"` 0; `GS = GS2` (8 bytes) 2; `GS.a = X` 1; `PA++` 0
+  (memory RMW); `UX >>= 2` on a global 0 (memory RMW).
+- Reading a one-step residue: the two compiles' prefixes are identical code, so the extra or missing step is a
+  classification difference (a value single-use in one IL and shared in the other) or an IL-order difference (a
+  propagated copy allocated at its use), never a reset. Draw_In_Area 0x41F1C0: the cursor simulated over the prefix
+  lands on eax after `point.X`, which gives the original's ecx for r3.Y; ours has one more temporary in the r3 window;
+  `Rect r3(point, 60, 30)` (TibSun TRect(TPoint2D const &, T, T); needs RA2_WDT_MAP_LOAD_LAYOUT) is byte-identical,
+  named Point2D operands identical, r3 as an unnamed Intersect argument 32.43, r3 built before r1 35.84.
