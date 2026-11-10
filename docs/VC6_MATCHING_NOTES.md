@@ -2288,3 +2288,19 @@ neither 27 under memory liveness of the parameter); the two hand-checked rows (D
 fit "newest-dead compatible slot, parameter live while its value sits in a register". Use the simulator to read a
 target's frame (which symbols the original grouped, which slot a web joined), not to predict one: on Draw_Sonic the
 best key reproduces our own layout at 503/528 same-slot pairs and the original's at 482/528.
+
+## Reloads merged from several edges count once per edge in the frame order (Scout1215 lab, 2026-11-10)
+Refines Scout1041 and explains part of the "allocator residue" in frame-slot order. When a register web with a frame
+home must be reloaded on several incoming edges of a join (the failed arms of an `&&` chain, skipped if-arms), VC6
+inserts one reload per edge at layout time and merges them afterwards into one block that contains nothing but the
+reload (`$L9490: mov ebx,[from]` falling into the join). The frame order uses the pre-merge count: such a reload counts
+once per predecessor edge; a reload at the head of a block that carries a statement (a call, the loop increment, a
+loop header) counts once. Check_Map 0x569B60: `from` has 5 listing references but 2 + 1 + 4 + 2 = 9 at layout, above
+`this` (7) and `file` (6), giving the original order mzone, from, this, file; removing the fprintf arms one by one
+(build/class-work/Scout1215/lab/CM) moves every variant exactly as the rule predicts. Isolated split webs otherwise
+follow size class, refs desc, earlier last reference (204/204 lab functions); the loop-exit reload group is emitted in
+reverse definition order with the last-defined web reloaded at its own later use, and webs without a pre-loop use are
+reloaded at use in use order. On 440 accepted functions the per-edge count raises web order agreement from 74.0% to
+75.1% (exact layouts 56 to 60 of 127); implemented as key `r1b` in build/class-work/Scout1215/fsim.py. Still open:
+ties whose last reference is a loop-exit reload (Load_MFCI 0x77A4C0 orders by the last reference inside the loop) and
+Draw_Sonic's third slot.
