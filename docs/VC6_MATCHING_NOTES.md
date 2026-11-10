@@ -2370,3 +2370,10 @@ after a constant-zero web shares the zero's register (and drops the xor) only wh
 A constant-zero web runs to its last use: a final `if (result)` on a spilled result compiles as `cmp eax, zeroreg` when the zero can
 reach it. Reading rows: a register difference between builds is always an IL web-range or priority-order difference, never the
 register name; list which earlier-coloured web holds each register over the mismatched web's range.
+
+## Large-frame slot order: density, lea counts, IL last reference (Scout1214 labs)
+In frames over 128 B the density key is total member references / slot size (lea address references count exactly like loads and
+stores; accesses through a copied pointer register do not). Equal-size, equal-reference temporaries keep pass-1 creation order
+(earlier IL last reference first; right-to-left argument evaluation, so `two(&A,&B)` and `two(&B,&A)` swap two 48-byte slots with
+identical code) and are then scrambled by the K&R qsort (three slots A,B,C -> B,C,A). To fix a tie, reorder the operands or
+statements carrying the tied temporaries' last references; never add references.
