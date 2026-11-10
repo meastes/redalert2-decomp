@@ -2224,3 +2224,6 @@ CDTimer/TTimer(NoInit) ctor 52; a class-typed array (any length) 50; PauseTimer 
 `CDTimerClass(int set=0)`); `FixedString(NoInit) {}` 0. An address-only inline accessor in the body counts as a site (raises
 N). The caller's own body size does not change the root budget. Lab tools: build/class-work/Scout1211/ (pat.py reads per-site
 inline/refuse patterns; one score can hide different patterns).
+Root budget is size-bound: B = max(1000, 2S), S the caller's own IL. Adding non-site IL (stores) to Draw_Placement_Cursor 0x473F20
+makes Find_Object inline once S rises ~48 units, position-independent. Code-neutral evidenced spellings can supply IL: ra2-decomp's
+`CoordStruct coord = CoordStruct(MapCoords, 0);` is byte-identical and adds 18-30 units (Scout1211).
