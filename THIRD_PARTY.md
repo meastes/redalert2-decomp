@@ -83,6 +83,13 @@ inspection tools; VC6 and CrossOver are legitimate user-supplied local build too
   under the ignored `private/reference/`. No header, implementation or data was
   incorporated; they supply naming, member-order and idiom hypotheses that are
   verified on the base executable like every other reference.
+  Exception (user decision, 2026-11-09): Renegade text may be adopted into `src/` with
+  attribution, like TibSun, ra2-decomp and mischa85: an adopted file keeps the SPDX and
+  copyright lines and the EA notice, is marked modified, and the commit subject says
+  "from Renegade <file>". First use: the Westwood Online API headers `Code/wolapi/`
+  (WOLAPI.h, WOLAPI_i.c, chatdefs.h, netutildefs.h, downloaddefs.h; text files only,
+  not the DLLs), fetched into the ignored `private/reference/renegade-wolapi-3e00c3a/`.
+  Acceptance is unchanged.
 
 - **TibSun reconstruction** (`OpenTS-Developers/TibSun` commit `dbfbfbfaac40364ce7e1cd8fad7bcade5c6fb0d4`,
   `code/` only; read-only shape reference, see [docs/WESTWOOD_SOURCES.md](docs/WESTWOOD_SOURCES.md)): a community
