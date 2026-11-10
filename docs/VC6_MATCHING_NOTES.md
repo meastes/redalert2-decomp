@@ -2316,3 +2316,7 @@ declaration-count window: find the original's state with evidenced forms, never 
 Correction (Scout1216 unit 3): symbol numbering is not the counter (unused declarations are inert); the lab's period-3 stepping is the
 scratch-register cursor choosing eax/ecx/edx for each copy. Once registers match, the residue is the scheduler sliding fstp/fld past
 independent stores, perturbed hash-like by address-taken temporaries before the block (Draw_Voxel 0x6FF690 stays 99.54).
+
+## The loop-exit restore group of lent webs is emitted in descending web weight (Scout1217 lab E)
+At a loop exit where several lent webs are restored, the reloads run in descending web weight; a depth-2 use of an enclosing-loop
+counter ranks it first; candidate counts in its range do not move it (Egos 0x4B37C0 frame/step order; build/class-work/Scout1217/lab).
