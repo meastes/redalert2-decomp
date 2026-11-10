@@ -2453,3 +2453,13 @@ Which loop-invariant global loads stay in registers per loop is decided by regis
 global, not by a hoisting budget; a global that loses is rematerialised from its address at each use (never a stack home). A priority
 change anywhere (an extra reference in one loop) re-orders the competition in every loop. A per-use reload pattern in the original
 means a competing web or a missing reference somewhere in the function, not in that loop's text.
+
+## Candidate (round 17): store position across a branch is source order; `for` counters are two webs
+- A global store that sits in the basic block after a wrap's `jb` (Draw_Tile 0a78 RowAlpha) cannot have been
+  scheduled there: VC6 does not sink stores across branches, so the statement follows the wrap in source.
+- `for (int n = *p; n > 0; --n)` compiles to an init temp (tested, in eax) plus a copy into the counter's home
+  (`mov reg/mem, eax` right after the `jle`); `int n = *p; if (n > 0) do {...; --n;} while (n != 0);` is one web
+  with no copy. Use the `for` form when the original shows the copy.
+- Dead parameter slots are spill homes (Draw_Tile: image/run/row in cell_variation's 0x60, row in brightness's
+  0x58). A reconstruction that names the parameter instead (TibSun isotype.cpp `- (unsigned char *)drawer`) is
+  a calibration, not evidence of the source.
