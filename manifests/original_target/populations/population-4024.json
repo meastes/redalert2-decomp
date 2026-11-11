@@ -4,8 +4,8 @@
     "id": "population-4024",
     "inventory_sha256": "c734339134e35827fbabdbeba35d05353e0bf3279b8f6187d7f2bd2dd6378f27",
     "gaps_sha256": "623c5c15bcda158362dbaded8cf3118973a0b5b6c6b583129443d8dab6a42099",
-    "historical_population_sha256": "b663ed1d1ca109c1f04a5a1c84683997365f143398b59f7104ecce23f63ea8eb",
-    "historical_acceptance_sha256": "f565f1da6b6a359dbcc61eb38f049fa2276ffc65cc4dd0c147d94663cdbd85a9"
+    "historical_population_sha256": "d4b8f322ce6632ef8d3f4fd3ed2c0c95998eb84ea747861710eed298c512623e",
+    "historical_acceptance_sha256": "2b2f1031b9b66537749030f685f8eac93a1ffd2c42fe6daf5961f81724d76d15"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -3987,7 +3987,7 @@
     "?Set_Char@UnknownWideString_00770950@@QAE_NGI@Z": 7801168,
     "?Set_Char@WideString@@QAE_NGI@Z": 7801168,
     "?Set_Char@Wstring@@QAE_NDI@Z": 7794080,
-    "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
     "?Set_Date_Time@CCFileClass@@UAE_NK@Z": 4625408,
     "?Set_Date_Time@FileClass@@UAE_NK@Z": 6522560,
     "?Set_Date_Time@RAMFileClass@@UAE_NK@Z": 6522432,
@@ -5637,10 +5637,10 @@
     "??1FactoryClass@@UAE@XZ": 4952560,
     "?Load@FactoryClass@@UAGJPAUIStream@@@Z": 4954688,
     "??_GFactoryClass@@UAEPAXI@Z": 4955968,
-    "?unknown_4b8c80@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951168,
-    "?Is_Turning_Positive@FacingClass@@QBEDXZ": 4951232,
-    "?Is_Turning_Negative@FacingClass@@QBEDXZ": 4951296,
-    "?Difference_To_Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951168,
+    "?Is_Rotating_CW@FacingClass@@QBEDXZ": 4951232,
+    "?Is_Rotating_CCW@FacingClass@@QBEDXZ": 4951296,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
     "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@ABU2@@Z": 4951520,
     "??_7CCINIClass@@6B@": 7973604,
     "??RCRCEngine@@QAEXD@Z": 4799984,
@@ -15700,7 +15700,7 @@
         {
           "offset": 2817,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4293136555
@@ -16394,7 +16394,7 @@
           "resolved": 6782551
         }
       ],
-      "source_sha256": "cdb0e3a43590f8d557ab11fc0f751840923005a21d8b0540fa381422d7b4ed8c",
+      "source_sha256": "7a91fd2905b7c18807d0a19c3e92025f518df50f5fb2cb7164bfc2f7edf47e63",
       "switch_data_bytes": 28,
       "source": "src/recovered/classes/ShipLocomotionClass/ShipLocomotionClass_While_Moving_00676f60.cpp",
       "population": "population-4024",
