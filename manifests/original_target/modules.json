@@ -113,5 +113,14 @@
   "source_gaps": [
    "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
   ]
+ },
+ "rle": {
+  "source": "src/recovered/rle.cpp",
+  "header": "src/shared/rle_engine.hpp",
+  "twin": "mischa85/RedAlert2 src/rle.cpp (exact target; this file keeps the accepted bodies); TibSun rle.cpp; ra2-decomp rle.cpp (YR)",
+  "data": [],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
+  ]
  }
 }
