@@ -2826,8 +2826,6 @@ alignas(16) unsigned char ra2_orig_0878[112] __asm__("_unknown_dominator_delay_7
 alignas(16) unsigned char ra2_orig_0879[16] __asm__("_DAT_007ddc68");
 // row	_DAT_007ddc6c	0x007DDC6C	4	bytes	DAT_007ddc6c	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0880[16] __asm__("_DAT_007ddc6c");
-// row	_IPXProtocol	0x007DDC70	4	bytes	IPXProtocol	src/recovered/classes/MultiplayerBattle/MultiplayerBattle_unknown_slot12_005a2370.cpp
-alignas(16) unsigned char ra2_orig_0881[16] __asm__("_IPXProtocol");
 // row	_s_Error___Connection__d_has_gone_b_007de060	0x007DE060	36	bytes	s_Error___Connection__d_has_gone_b_007de060	native/drafts/00525f60.cpp
 alignas(16) unsigned char ra2_orig_0882[48] __asm__("_s_Error___Connection__d_has_gone_b_007de060");
 // row	_s_Multicast_channel_has_gone_bad_007de084	0x007DE084	32	bytes	s_Multicast_channel_has_gone_bad_007de084	native/drafts/00525f60.cpp
@@ -4950,7 +4948,6 @@ extern "C" unsigned char ra2_place_2041[] __asm__("_DAT_00a522d4");
 extern "C" unsigned char ra2_place_2042[] __asm__("_DAT_00a522d8");
 extern "C" unsigned char ra2_place_2043[] __asm__("_DAT_00a522dc");
 extern "C" unsigned char ra2_place_2044[] __asm__("_DAT_00a522e0");
-extern "C" unsigned char ra2_place_2045[] __asm__("_unknown_address_text_a522e4");
 extern "C" unsigned char ra2_place_2046[] __asm__("__ZN12IPXConnClass14unknown_a52370E");
 extern "C" unsigned char ra2_place_2047[] __asm__("__ZN12IPXConnClass14unknown_a52398E");
 extern "C" unsigned char ra2_place_2048[] __asm__("__ZN12IPXConnClass13ConnectionNumE");
@@ -6700,7 +6697,6 @@ extern "C" const ra2_original_global ra2_original_globals[] = {
     {ra2_orig_0878, 0x007DDB1Cu, 104u, 0},
     {ra2_orig_0879, 0x007DDC68u, 4u, 0},
     {ra2_orig_0880, 0x007DDC6Cu, 4u, 0},
-    {ra2_orig_0881, 0x007DDC70u, 4u, 0},
     {ra2_orig_0882, 0x007DE060u, 36u, 0},
     {ra2_orig_0883, 0x007DE084u, 32u, 0},
     {ra2_orig_0884, 0x007DE0A4u, 44u, 0},
@@ -8411,7 +8407,6 @@ extern "C" const ra2_original_place ra2_original_storage[] = {
     {0x007DDB1Cu, 104u, ra2_orig_0878, 0},
     {0x007DDC68u, 4u, ra2_orig_0879, 0},
     {0x007DDC6Cu, 4u, ra2_orig_0880, 0},
-    {0x007DDC70u, 4u, ra2_orig_0881, 0},
     {0x007DE060u, 36u, ra2_orig_0882, 0},
     {0x007DE084u, 32u, ra2_orig_0883, 0},
     {0x007DE0A4u, 44u, ra2_orig_0884, 0},
@@ -9575,7 +9570,6 @@ extern "C" const ra2_original_place ra2_original_storage[] = {
     {0x00A522D8u, 8u, ra2_place_2042, 0},
     {0x00A522DCu, 8u, ra2_place_2043, 0},
     {0x00A522E0u, 8u, ra2_place_2044, 0},
-    {0x00A522E4u, 140u, ra2_place_2045, 0},
     {0x00A52370u, 40u, ra2_place_2046, 0},
     {0x00A52398u, 24u, ra2_place_2047, 0},
     {0x00A523B0u, 20u, ra2_place_2048, 0},
