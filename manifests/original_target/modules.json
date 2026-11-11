@@ -41,5 +41,11 @@
    "The sizes are long, not int (the constructors' parameters, Size, Get_Size): int changes Dropship_Screen (5,660 bytes)",
    "operator void * and operator char * are not declared: with them Print_CRCs, HouseClass::AI_Build_Defense, WinMain, the bitmap writer's Load_Image, SidebarClass::Reposition_Sidebar and two owner-draw procedures change (7 regions)"
   ]
+ },
+ "buffer": {
+  "source": "src/recovered/buffer.cpp",
+  "header": "src/shared/buffer_class.hpp",
+  "twin": "mischa85/RedAlert2 src/buffer.cpp (exact target, adopted text); TibSun buffer.cpp; ra2-decomp buffer.cpp (YR)",
+  "data": []
  }
 }
