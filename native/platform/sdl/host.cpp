@@ -625,6 +625,42 @@ void finger_event(SDL_TouchFingerEvent const &f, Uint32 type)
 // the pause held for good. When the app has been active again for half a second, or a
 // finger reaches the game view (only an active app gets those), the host ends both
 // itself, as a foreground would (the game then hears WM_ACTIVATEAPP once more).
+// A finger whose lift never reached the gestures (Scout1274; user report: on the Duo the
+// taps stopped working for good while the game ran on): touch.cpp then waited for it, a
+// two-finger gesture never ended and every later touch was ignored. After the queue is
+// drained SDL's own finger lists are current; a finger the gestures hold that no touch
+// device has listed for 250 ms is forgotten. iOS only (system_toolbar): scripted fingers
+// on the Mac are in no SDL list.
+void forget_lost_fingers()
+{
+    static uint64_t missing_id = 0;
+    static Uint64 missing_since = 0;
+    if (!system_toolbar || !touch::active()) { missing_since = 0; return; }
+    uint64_t held[10];
+    int n = touch::finger_list(held, 10);
+    int devices = 0;
+    SDL_TouchID *ids = SDL_GetTouchDevices(&devices);
+    uint64_t lost = 0;
+    bool found_lost = false;
+    for (int i = 0; i < n && !found_lost; ++i) {
+        bool listed = false;
+        for (int d = 0; d < devices && !listed; ++d) {
+            int count = 0;
+            SDL_Finger **fingers = SDL_GetTouchFingers(ids[d], &count);
+            for (int k = 0; k < count && !listed; ++k) listed = fingers[k]->id == (SDL_FingerID)held[i];
+            SDL_free(fingers);
+        }
+        if (!listed) { lost = held[i]; found_lost = true; }
+    }
+    SDL_free(ids);
+    Uint64 now = SDL_GetTicks();
+    if (!found_lost) { missing_since = 0; return; }
+    if (!missing_since || missing_id != lost) { missing_id = lost; missing_since = now; return; }
+    if (now - missing_since < 250) return;
+    touch::forget_finger(lost, now, touch_out);
+    missing_since = 0;
+}
+
 void resume_unreported_foreground()
 {
     static Uint64 active_since = 0;
@@ -791,6 +827,7 @@ void pump_events()
     // control's focus or the KEYS toggle; the layout follows rotation, folding and the
     // safe area (Scout1248).
     touch::tick(SDL_GetTicks(), touch_out);
+    forget_lost_fingers();
     touch_moves_due();
     static const bool keep_cursor = getenv("RA2_NATIVE_TOUCH_CURSOR") != nullptr;
     if (touch_ui && !keep_cursor) ra2_native_hide_game_cursor();
