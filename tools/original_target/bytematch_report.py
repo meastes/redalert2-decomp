@@ -8,7 +8,7 @@ posts them through ByteMatch's upload API.
 Input is build/treemap.json (treemap.py --json, regenerated at each landing) plus the canonical
 manifest for source paths. The report holds only names, addresses, sizes and match percentages; no
 bytes from the target. Scope matches STATUS "In-scope functions matched": game code below the C
-runtime, handwritten-assembly ranges and known false rows excluded. Accepted handwritten assembly
+runtime, handwritten-assembly ranges, evidenced inline-asm regions and known false rows excluded. Accepted handwritten assembly
 procedures count as matched, as they do in the treemap.
 
 One unit per treemap group (class, recovered directory or original source file). A function counts as
@@ -88,13 +88,20 @@ def wire(m):
     return {k: (v if isinstance(v, float) else str(v)) for k, v in m.items()}
 
 
-def sources():
-    catalog = catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+def load_catalog():
+    return catalog_io.load(catalog_io.locate(REPOSITORY), references=False)
+
+
+def sources(catalog):
     return {r['entry']: r['source'] for r in catalog['regions'] if r.get('source')}
 
 
-def in_scope(rows):
-    asm = [(a, b) for a, b, _ in status.HANDWRITTEN]
+def in_scope(rows, catalog):
+    """STATUS's in-scope set: below the CRT, outside handwritten ranges and accepted evidenced
+    inline-asm regions (status.ledger counts both as assembly), known false rows excluded."""
+    asm = [(a, b) for a, b, _ in status.HANDWRITTEN] + [
+        (r['entry'], r['entry'] + r['body_bytes']) for r in catalog['regions']
+        if 'entry' in r and status.evidenced_inline_asm(r)]
     false_path = REPOSITORY / 'manifests/original_target/false_rows.json'
     false_rows = {int(r['entry'], 16) for r in json.loads(false_path.read_text())['rows']} if false_path.exists() else set()
     return [r for r in rows if r['entry'] < status.CRT_START and r['entry'] not in false_rows
@@ -141,9 +148,10 @@ def reconcile(units):
 
 def build(treemap):
     best = status.best_scores(REPOSITORY / 'docs/MISSES_INDEX.md', REPOSITORY / 'build/sweep-6b/results.jsonl')
-    src = sources()
+    catalog = load_catalog()
+    src = sources(catalog)
     groups = defaultdict(list)
-    for r in in_scope(treemap):
+    for r in in_scope(treemap, catalog):
         groups[r['group']].append(r)
 
     units, names = [], Counter()
