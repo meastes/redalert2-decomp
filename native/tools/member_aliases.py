@@ -500,6 +500,13 @@ def map_member(child, rel, nodes32, off64, l32, l64):
         if run_preserved(chain, rel, ndims, want, nodes32, off64):
             row.update(offset64=off64[path], kind='range')
             return row
+    if (not dims and off == rel and not ndims and want in SCALAR and etyp in SCALAR and SCALAR[want] > SCALAR[etyp]
+            and run_preserved(chain, rel, [1], want, nodes32, off64)):
+        # A wider scalar name over a run of narrower scalar members that keeps its
+        # relative layout (a GUID's Data2 and Data3 read as one unsigned int by a
+        # GetClassID body, Scout1288): one read covers the same bytes on both targets.
+        row.update(offset64=off64[path], kind='range')
+        return row
     return row
 
 
