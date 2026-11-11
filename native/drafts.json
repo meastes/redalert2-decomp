@@ -11,16 +11,16 @@
    "last_lane_score": 97.99,
    "draft_found_by": "search",
    "host_source": "src/recovered/classes/IPXManagerClass/IPXManagerClass_unknown_525dc0_00525dc0.cpp",
-   "raw_seed": true,
-   "native": "blocked: typedef redefinition with different types ('unsigned int' vs 'RA2_LONG' )",
-   "origin": "build/class-work/Scout915/sweep/1/00525f60.cpp",
-   "author": "Scout915",
-   "draft": null,
+   "raw_seed": false,
+   "native": "compiles",
+   "origin": "build/class-work/Scout1257/d4/r545/draft.cpp",
+   "author": "codex4",
+   "draft": "native/drafts/00525f60.cpp",
    "behaviour_verdict": "differs",
    "behaviour_checked_by": "codex4 r545 (r530)",
    "behaviour_checked_date": "2026-11-11",
    "behaviour_checked_head": "64bd7c3ec8e18e6c97871a3ca77edc5d1f313fc1",
-   "notes": "codex4 r530: no draft text to check (draft null; Scout915 sweep/1/00525f60.cpp and its overlay not mirrored); independent bound 2691 B + 13 NOP. codex4 r545: the origin is a raw seed that is wrong on any initialised manager (calls the address constructor 0x523410 on the manager, 1024-byte short packet storage, wrong member/virtual ABI, void return). codex4 supplies a typed repair (73.15) that needs IPXManagerClass +0x8C split out as char *CurDataBuf in src/shared/ipx_manager.hpp; not carried natively (no native copy, the native build traps here)."
+   "notes": "codex4 r530: no draft text to check (draft null; Scout915 sweep/1/00525f60.cpp and its overlay not mirrored); independent bound 2691 B + 13 NOP. codex4 r545: the origin is a raw seed that is wrong on any initialised manager (calls the address constructor 0x523410 on the manager, 1024-byte short packet storage, wrong member/virtual ABI, void return). codex4 supplies a typed repair (73.15) that needs IPXManagerClass +0x8C split out as char *CurDataBuf in src/shared/ipx_manager.hpp. Carried natively since codex4 r545 integration (Scout1257): the repair replaces the LAN-only behaviour rewrite (native/link/behaviour_r8_lan.cpp) and the field is switched on per unit (RA2_IPX_MANAGER_CUR_DATA_BUF, IPXManagerClass constructor unit). The verdict is for the raw seed; the repair itself agrees with the original on codex4's 201 caller probes."
   },
   {
    "entry": "0x5E9410",

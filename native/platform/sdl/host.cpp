@@ -584,11 +584,14 @@ void press_toggle(int i)
 // SDL's finger events: direct touches only (a Mac trackpad's touches are its mouse and
 // wheel). Window-normalised coordinates to points, then to game pixels; scripted fingers
 // (input script tdown/tmove/tup) are in game pixels already.
+bool unreported_finger = false;   // a finger reached the game during a lifecycle pause (resume_unreported_foreground)
 void finger_event(SDL_TouchFingerEvent const &f, Uint32 type)
 {
     bool scripted = f.touchID == script_touch;
     if (!scripted && (!touch_ui || SDL_GetTouchDeviceType(f.touchID) != SDL_TOUCH_DEVICE_DIRECT)) return;
     float gx = f.x, gy = f.y;
+    if (!scripted && type == SDL_EVENT_FINGER_DOWN && (in_background || (pause_on_focus_loss && !window_focused)))
+        unreported_finger = true;     // resume_unreported_foreground
     if (!scripted) {
         int ww = 0, wh = 0;
         SDL_GetWindowSize(window, &ww, &wh);
@@ -612,6 +615,38 @@ void finger_event(SDL_TouchFingerEvent const &f, Uint32 type)
     if (type == SDL_EVENT_FINGER_DOWN) touch::finger_down(f.fingerID, gx, gy, now, touch_out);
     else if (type == SDL_EVENT_FINGER_MOTION) touch::finger_move(f.fingerID, gx, gy, now, touch_out);
     else touch::finger_up(f.fingerID, gx, gy, now, touch_out);
+}
+
+// A lifecycle pause whose end SDL never reported (Scout1274; user report: on the iPhone
+// Duo the game froze after the glass toolbar was closed). SDL turns the scene's resign
+// active into WILL_ENTER_BACKGROUND and a keyboard focus loss, and only its become active
+// into the foreground and the focus back. The Duo's logs show "host: background" and
+// "focus lost: pause" with touches still reaching the game afterwards and no foreground:
+// the pause held for good. When the app has been active again for half a second, or a
+// finger reaches the game view (only an active app gets those), the host ends both
+// itself, as a foreground would (the game then hears WM_ACTIVATEAPP once more).
+void resume_unreported_foreground()
+{
+    static Uint64 active_since = 0;
+    bool stuck = in_background || (pause_on_focus_loss && !window_focused);
+    if (!stuck || !touch_ui) { active_since = 0; unreported_finger = false; return; }
+    Uint64 now = SDL_GetTicks();
+    bool active = hostos::app_active();
+    if (!active) active_since = 0;
+    else if (!active_since) active_since = now;
+    if (!unreported_finger && !(active_since && now - active_since >= 500)) return;
+    fprintf(stderr, "host: active again with no foreground from SDL (%s): resume\n", unreported_finger ? "a touch" : "app active");
+    unreported_finger = false;
+    active_since = 0;
+    if (in_background) {
+        in_background = false;
+        layout_dirty = true;
+        update_pause();
+    }
+    if (!window_focused) {
+        window_focused = true;
+        window_focus_ms = now - kFocusSettleMs;
+    }
 }
 
 void pump_events()
@@ -737,6 +772,7 @@ void pump_events()
             break;
         }
     }
+    resume_unreported_foreground();
     if (window_focused != game_active && SDL_GetTicks() - window_focus_ms >= kFocusSettleMs) {
         game_active = window_focused;
         ra2port::post_message(w, 0x001C, game_active ? 1 : 0, 0);   // WM_ACTIVATEAPP
