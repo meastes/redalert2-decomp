@@ -928,7 +928,7 @@ the last item picks the interface scale (1x, 1.25x, 1.5x; next start). On the Ma
 (`RA2_NATIVE_TOUCH_UI=1`, tests) the host draws a plain column of the same toggles. The
 touch app hides the game's own cursor (`link/native_touch_cursor.cpp`: one extra
 WWMouseClass::Hide_Mouse whenever it is shown; `RA2_NATIVE_TOUCH_CURSOR=1` keeps it). Input scripts take `tdown|tmove|tup X Y
-[finger]`; `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
+[finger]` (or an `@ID` point, as for the mouse: Scout1295); `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
 The picture is drawn into the largest landscape rectangle clear of the safe area and the
 device's reserved regions (`hostos::usable_rect`; the renderer no longer uses SDL's logical
 presentation, the host converts coordinates itself). The in-game resolution (RA2.INI
