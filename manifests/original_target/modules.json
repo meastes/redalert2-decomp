@@ -237,5 +237,24 @@
   "source_gaps": [
    "#pragma auto_inline(off) around the destructor: the population also compiles the kept scalar deleting destructor 0x49ED40 (from another object), which calls the destructor; pipe.cpp needs no pragma because its copy 0x49EDB0 compiles in another population"
   ]
+ },
+ "ipxaddr": {
+  "source": "src/recovered/ipxaddr.cpp",
+  "header": "src/shared/ipx_address.hpp",
+  "twin": "mischa85/RedAlert2 src/ipxaddr.cpp (exact target, adopted text); TibSun ipxaddr.cpp",
+  "data": [
+   [
+    "007ddc70",
+    "007ddcbc"
+   ]
+  ],
+  "header_gaps": [
+   "As_String returns char * and takes IPXAddressClass const * (template: const char *, IPXAddressClass *)",
+   "The protocol setter is the static member Set_Protocol (template: the free function Set_Address_Protocol)",
+   "Per-unit macros IPX_ADDRESS_DESTRUCTOR and RA2_CONQUER_IPX_CALL_BACK still show different member sets (an empty destructor, an inline Get_Port) to two units"
+  ],
+  "data_notes": [
+   "As_String's static buffer _addr_str (0xA522E4) is zero-initialised storage"
+  ]
  }
 }
