@@ -169,5 +169,22 @@
     "007cf3c0"
    ]
   ]
+ },
+ "milsectmr": {
+  "source": "src/recovered/milsectmr.cpp",
+  "header": "src/shared/milsectmr.hpp",
+  "twin": "mischa85/RedAlert2 src/milsectmr.cpp (exact target, adopted text); TibSun milsectmr.cpp",
+  "data": [
+   [
+    "007e1d04",
+    "007e1d34"
+   ]
+  ],
+  "header_gaps": [
+   "Get_CPU_Rate takes unsigned int * (template: unsigned int &) and Get_CPU_Info keeps its name and pointer parameters (template Get_CPU_Type with references): the getcpu and mpu modules are not converted"
+  ],
+  "data_notes": [
+   "has_mmx (0xA70BCC) is zero-initialised storage; the ledger proves only the initialised range"
+  ]
  }
 }
