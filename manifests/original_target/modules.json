@@ -201,5 +201,20 @@
    "The table stays the global CategoryNames declared in ini_enums.hpp (template: file-static _categories): removing the declaration and its struct changes HouseClass::AI_Build_Defense (4 B), StripClass::SelectClass::Action 0x6809F0 (4 B), Reposition_Sidebar (2 B) and the trackbar 0x5FB270 (8 B)",
    "CategoryType has no CATEGORY_FIRST or incdec.h operators; the loop starts at CATEGORY_SOLDIER and steps by hand"
   ]
+ },
+ "ccfile": {
+  "source": "src/recovered/ccfile.cpp",
+  "header": "src/shared/cc_file_class.hpp",
+  "twin": "mischa85/RedAlert2 src/ccfile.cpp (exact target; this file keeps the accepted bodies); TibSun ccfile.cpp; ra2-decomp ccfile.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "Read, Write, Seek, Size, Get_Date_Time and Set_Date_Time keep long and unsigned long (template: int, unsigned): the FileClass hierarchy's virtuals change together (int sizes changed Dropship_Screen under buffer.hpp)"
+  ],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (int signatures)"
+  ],
+  "notes": [
+   "Open(char const *, int) at 0x401980 and the scalar deleting destructor at 0x4019A0 are this unit's rows whose kept copies the linker placed outside the module's range"
+  ]
  }
 }
