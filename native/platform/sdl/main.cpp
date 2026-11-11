@@ -10,6 +10,9 @@
 // Game data comes from the user's installation at run time (--data-dir or
 // RA2_DATA_DIR); nothing from it is built in.
 #include <SDL3/SDL.h>
+// On iOS SDL's own main starts UIKit and calls this file's main (as SDL_main) on
+// the main thread; elsewhere main stays the program's entry (Scout1247).
+#include <SDL3/SDL_main.h>
 #include <stdio.h>
 #include "ra2port/win32_port.hpp"
 
@@ -38,6 +41,7 @@ void ra2_install_sdl_host();
 #ifdef RA2_NATIVE_GAME
 void ra2_sdl_host_options(bool app, bool fullscreen, void (*on_quit)());
 bool ra2_sdl_host_fullscreen();
+void ra2_sdl_host_use_window(SDL_Window *window);
 #endif
 extern "C" int ra2port_initterm_last(int *units);
 extern "C" void ra2port_run_to(const char *target, int seconds);
@@ -49,8 +53,9 @@ extern "C" void ra2port_set_frames(int frames);
 #include <sys/stat.h>
 #include <string.h>
 #include <unistd.h>
-// The Mac app mode needs the game (host.cpp is linked with it only).
-#if defined(__APPLE__) && defined(RA2_NATIVE_GAME)
+// The app mode needs the game (host.cpp is linked with it only). Its platform
+// services come from host_os.hpp (Scout1247).
+#if defined(RA2_NATIVE_GAME)
 #define RA2_APP_MODE 1
 #include "app_mode.hpp"
 #endif
@@ -175,7 +180,19 @@ int main(int argc, char **argv)
         std::string folder, exe;
         bool force = setup_flag || (getenv("RA2_NATIVE_SETUP") && *getenv("RA2_NATIVE_SETUP") == '1');
         if (data && !force) app_settings.values["data_dir"] = data;    // --data-dir / RA2_DATA_DIR win
-        if (!app::setup(app_settings, force, folder, exe)) {
+        bool ready;
+        if (hostos::imports_game_files()) {
+            // iOS (Scout1247): the game's window first (the picker and the messages are shown
+            // over it); the game's CreateWindowExA takes it over.
+            SDL_Window *window = SDL_CreateWindow("Red Alert 2", 800, 600, SDL_WINDOW_FULLSCREEN | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+            if (!window) fprintf(stderr, "app: window: %s\n", SDL_GetError());
+            ra2_sdl_host_use_window(window);
+            void *native = window ? SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_UIKIT_WINDOW_POINTER, nullptr) : nullptr;
+            ready = app::setup_imported(native, force, folder, exe);
+        } else {
+            ready = app::setup(app_settings, force, folder, exe);
+        }
+        if (!ready) {
             fprintf(stderr, "app: setup cancelled\n");
             SDL_Quit();
             return 0;
@@ -188,7 +205,7 @@ int main(int argc, char **argv)
         // Writes (RA2.INI, saved games) beside the settings, never into the installation.
         if (!write_dir) {
             static std::string game_writes;
-            game_writes = app::support_dir() + "/Game";
+            game_writes = app::game_write_dir();
             app::make_dirs(game_writes);
             ra2port::set_write_dir(game_writes.c_str());
             fprintf(stderr, "app: writes go to %s\n", game_writes.c_str());

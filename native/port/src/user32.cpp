@@ -603,6 +603,8 @@ BOOL PeekMessageA(MSG *msg, HWND hwnd, UINT first, UINT last, UINT remove)
         return 1;
     }
     idle_backoff(now, next_pump);
+    // The host pause (Scout1247) holds the game here, where it found nothing to do.
+    hold_if_paused();
     return 0;
 }
 

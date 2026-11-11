@@ -11,11 +11,9 @@
 #include <string>
 #include <vector>
 #include <atomic>
-#if defined(__APPLE__)
-#include <dlfcn.h>   // the Objective-C runtime, looked up at run time (its headers define BOOL, as the Win32 port does)
-#endif
 
 #include "ra2port/win32_port.hpp"
+#include "host_os.hpp"
 
 namespace ra2port { void set_key_state(int vk, bool down); }
 // A scripted point "@ID..." as game pixels (port/src/run_progress.cpp asks the
@@ -34,6 +32,10 @@ extern "C" __attribute__((weak)) int ra2_native_scroll_map(int, int, int, int) {
 // game's settings (RA2.INI) as the main menu's Exit Game does, through this
 // hook (weak default: nothing to save; native/link may define it).
 extern "C" __attribute__((weak)) void ra2_native_save_settings(void) {}
+// A network game runs (LAN lobby or game; native/link may define it): the host pause
+// on focus loss would stall the other players, so the game goes on in the background
+// there, as the original does on Windows. Weak default: no network game.
+extern "C" __attribute__((weak)) int ra2_native_network_game(void) { return 0; }
 extern "C" int ra2port_last_frame(void);
 extern "C" __attribute__((weak)) bool ra2port_presents_held(void);   // port/src/user32.cpp
 
@@ -54,6 +56,11 @@ int tex_w = 0, tex_h = 0;
 // before quitting a game; what to save before a quit ends the process.
 bool want_fullscreen = false;
 bool app_mode = false;
+// The host pause (ra2port::request_pause, Scout1247) when the window loses the focus:
+// on in the app, off in test runs; RA2_NATIVE_FOCUS_PAUSE=1 or 0 overrides either.
+bool pause_on_focus_loss = false;
+// iOS: the app is in the background (nothing may be drawn there).
+bool in_background = false;
 void (*before_exit)() = nullptr;     // the app's settings (main.cpp)
 // The last pointer position in game pixels (the trackpad hook's cursor).
 float pointer_x = 0, pointer_y = 0;
@@ -160,7 +167,7 @@ SDL_Mutex *deferred_lock = nullptr;
 
 void *create_window(const char *title, int width, int height)
 {
-    if (!window) {
+    if (!renderer) {
         // Resizable, HiDPI (the renderer draws in device pixels; the picture
         // keeps its aspect, letterboxed).
         SDL_SetHint(SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES, "0");
@@ -168,7 +175,9 @@ void *create_window(const char *title, int width, int height)
         // (WM_MOUSEACTIVATE answered MA_ACTIVATE): a click on the lobby's name field with
         // another app in front was lost (Scout1223).
         SDL_SetHint(SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH, "1");
-        window = SDL_CreateWindow(title, width, height, SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_RESIZABLE);
+        // A window the app made already (iOS: the import's; ra2_sdl_host_use_window) is the game's.
+        if (window) SDL_SetWindowTitle(window, title);
+        else window = SDL_CreateWindow(title, width, height, SDL_WINDOW_HIGH_PIXEL_DENSITY | SDL_WINDOW_RESIZABLE);
         renderer = window ? SDL_CreateRenderer(window, nullptr) : nullptr;
         if (window) {
             SDL_SetWindowMinimumSize(window, 320, 240);
@@ -183,7 +192,9 @@ void *create_window(const char *title, int width, int height)
         // The logical size follows the presented surface (present below), so
         // mouse positions convert to the game's pixels.
         if (renderer) SDL_SetRenderLogicalPresentation(renderer, width, height, SDL_LOGICAL_PRESENTATION_LETTERBOX);
-        SDL_StartTextInput(window);
+        // Text input (WM_CHAR) from a keyboard; not where it would raise the on-screen
+        // keyboard over the game (iOS, Scout1247).
+        if (!SDL_HasScreenKeyboardSupport()) SDL_StartTextInput(window);
     }
     return window;
 }
@@ -279,12 +290,12 @@ void release_held_buttons()
         if (held[b].release_pending && seen_held(b)) release_button(b);
 }
 
-#if defined(__APPLE__)
 // RA2_NATIVE_NSEVENT_KEYS="<ms>:<text>[;<ms>:<text>...]" (test scaffolding, Scout1223): at that
-// many milliseconds after start the host posts key-down and key-up NSEvents for each character
-// ('<' is Backspace, '|' Return; a text "@X,Y" is a left click at game pixel X, Y) into the application's own event queue, so they take the real keyboard's
-// path (NSApplication sendEvent, SDL's key handling and text input) without the Accessibility
-// permission that posting system keyboard events needs.
+// many milliseconds after start the host posts key-down and key-up events for each character
+// ('<' is Backspace, '|' Return; a text "@X,Y" is a left click at game pixel X, Y) into the
+// application's own event queue (hostos::post_system_keys/_click: AppKit events on the Mac), so
+// they take the real keyboard's path (NSApplication sendEvent, SDL's key handling and text input)
+// without the Accessibility permission that posting system keyboard events needs.
 void post_nsevent_keys()
 {
     struct Group { Uint64 ms; std::string text; };
@@ -303,58 +314,22 @@ void post_nsevent_keys()
         }
     }
     if (groups.empty() || !window || SDL_GetTicks() < groups.front().ms) return;
-    typedef void *(*Lookup)(const char *);
-    static Lookup objc_getClass = (Lookup)dlsym(RTLD_DEFAULT, "objc_getClass");
-    static Lookup sel_registerName = (Lookup)dlsym(RTLD_DEFAULT, "sel_registerName");
-    static void *objc_msgSend = dlsym(RTLD_DEFAULT, "objc_msgSend");
-    if (!objc_getClass || !sel_registerName || !objc_msgSend) return;
     std::string text = groups.front().text;
     groups.erase(groups.begin());
-    void *nswindow = SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr);
-    void *app = ((void *(*)(void *, void *))objc_msgSend)(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
-    if (!nswindow || !app) return;
-    long number = ((long (*)(void *, void *))objc_msgSend)(nswindow, sel_registerName("windowNumber"));
+    void *native = SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr);
+    if (!native) return;
     if (text[0] == '@') {
-        // "@X,Y": a left click at game pixel X, Y (mouse-down and mouse-up NSEvents).
+        // "@X,Y": a left click at game pixel X, Y.
         float gx = 0, gy = 0, wx = 0, wy = 0;
-        int ww = 0, wh = 0;
         if (sscanf(text.c_str() + 1, "%f,%f", &gx, &gy) != 2 || !renderer) return;
         SDL_RenderCoordinatesToWindow(renderer, gx, gy, &wx, &wy);
-        SDL_GetWindowSize(window, &ww, &wh);
-        struct Point { double x, y; } at = {wx, (double)wh - wy};   // window coordinates: origin at the bottom left
         SDL_WarpMouseInWindow(window, wx, wy);   // AppKit reads the pointer's own position for the click
-        for (int step = 0; step < 3; ++step) {
-            static unsigned long const types[3] = {5, 1, 2};   // NSEventTypeMouseMoved, LeftMouseDown, LeftMouseUp
-            void *ev = ((void *(*)(void *, void *, unsigned long, Point, unsigned long, double, long, void *, long, long, float))objc_msgSend)(
-                objc_getClass("NSEvent"), sel_registerName("mouseEventWithType:location:modifierFlags:timestamp:windowNumber:context:eventNumber:clickCount:pressure:"),
-                types[step], at, 0ul, 0.0, number, nullptr, 0l, step ? 1l : 0l, step == 1 ? 1.0f : 0.0f);
-            if (ev) ((void (*)(void *, void *, void *, signed char))objc_msgSend)(app, sel_registerName("postEvent:atStart:"), ev, (signed char)0);
-        }
-        fprintf(stderr, "nsevent-keys: clicked %g,%g (window %g,%g)\n", gx, gy, wx, wy);
+        if (hostos::post_system_click(native, wx, wy))
+            fprintf(stderr, "nsevent-keys: clicked %g,%g (window %g,%g)\n", gx, gy, wx, wy);
         return;
     }
-    static const char letters[] = "asdfhgzxcv?bqweryt";   // macOS virtual key codes 0-17
-    for (char c : text) {
-        unsigned short code = 0;
-        char chars[2] = {c, 0};
-        if (c == '<') { code = 51; chars[0] = 0x7F; }
-        else if (c == '|') { code = 36; chars[0] = '\r'; }   // Return (Scout1231: the in-game chat line)
-        else if (const char *at = strchr(letters, c)) code = (unsigned short)(at - letters);
-        else continue;
-        void *str = ((void *(*)(void *, void *, const char *))objc_msgSend)(objc_getClass("NSString"), sel_registerName("stringWithUTF8String:"), chars);
-        for (int up = 0; up < 2; ++up) {
-            struct Point { double x, y; } at = {10, 10};
-            void *ev = ((void *(*)(void *, void *, unsigned long, Point, unsigned long, double, long, void *, void *, void *, signed char, unsigned short))objc_msgSend)(
-                objc_getClass("NSEvent"), sel_registerName("keyEventWithType:location:modifierFlags:timestamp:windowNumber:context:characters:charactersIgnoringModifiers:isARepeat:keyCode:"),
-                up ? 11ul : 10ul, at, 0ul, 0.0, number, nullptr, str, str, (signed char)0, code);   // NSEventTypeKeyDown / KeyUp
-            if (ev) ((void (*)(void *, void *, void *, signed char))objc_msgSend)(app, sel_registerName("postEvent:atStart:"), ev, (signed char)0);
-        }
-    }
-    fprintf(stderr, "nsevent-keys: posted \"%s\"\n", text.c_str());
+    if (hostos::post_system_keys(native, text.c_str())) fprintf(stderr, "nsevent-keys: posted \"%s\"\n", text.c_str());
 }
-#else
-void post_nsevent_keys() {}
-#endif
 
 void pump_events()
 {
@@ -485,11 +460,35 @@ void pump_events()
             window_focused = e.type == SDL_EVENT_WINDOW_FOCUS_GAINED;
             window_focus_ms = SDL_GetTicks();
             break;
+        // iOS (Scout1247): the app goes to the background (home gesture, another app, the
+        // device locked): the host pause holds the game there and nothing is drawn until it
+        // comes back.
+        case SDL_EVENT_WILL_ENTER_BACKGROUND: case SDL_EVENT_DID_ENTER_BACKGROUND:
+            if (!in_background) fprintf(stderr, "host: background\n");
+            in_background = true;
+            ra2port::request_pause(true);
+            break;
+        case SDL_EVENT_WILL_ENTER_FOREGROUND: case SDL_EVENT_DID_ENTER_FOREGROUND:
+            if (in_background) fprintf(stderr, "host: foreground\n");
+            in_background = false;
+            if (window_focused || !pause_on_focus_loss) ra2port::request_pause(false);
+            break;
         }
     }
     if (window_focused != game_active && SDL_GetTicks() - window_focus_ms >= kFocusSettleMs) {
         game_active = window_focused;
         ra2port::post_message(w, 0x001C, game_active ? 1 : 0, 0);   // WM_ACTIVATEAPP
+        // The host pause (Scout1247): the game stops where it is while another app is in
+        // front, its clocks with it (a mission's timers and the movies do not run on), once
+        // it has read the WM_ACTIVATEAPP above (the pause takes hold at the next empty
+        // queue read). Not in a network game, which the other players' games pace.
+        if (pause_on_focus_loss) {
+            bool pause = !game_active && !ra2_native_network_game();
+            if (pause != ra2port::pause_requested() && !in_background) {
+                fprintf(stderr, "host: focus %s: %s\n", game_active ? "back" : "lost", pause ? "pause" : "resume");
+                ra2port::request_pause(pause);
+            }
+        }
     }
 }
 
@@ -517,6 +516,7 @@ void present(const void *pixels, int width, int height, int pitch, int bits)
 
 void present_now(const void *pixels, int width, int height, int pitch)
 {
+    if (in_background) return;     // iOS: no drawing in the background
     last_present_ms = SDL_GetTicks();
     if (!texture || tex_w != width || tex_h != height) {
         if (texture) SDL_DestroyTexture(texture);
@@ -563,6 +563,7 @@ void set_relative_cursor(bool show)
 // Audio: an SDL3 playback stream (stereo, signed 16-bit) that asks the port's
 // DirectSound mixer for every block the device consumes.
 void (*audio_mix)(short *out, int frames) = nullptr;
+SDL_AudioStream *audio_stream = nullptr;
 void SDLCALL audio_callback(void *, SDL_AudioStream *stream, int additional, int)
 {
     short block[2048 * 2];
@@ -591,6 +592,7 @@ bool open_audio(int rate, void (*mix)(short *out, int frames))
         return false;
     }
     SDL_ResumeAudioStreamDevice(stream);
+    audio_stream = stream;
     const char *device = SDL_GetAudioDeviceName(SDL_GetAudioStreamDevice(stream));
     fprintf(stderr, "audio: playing on \"%s\" (driver %s, %d Hz stereo)\n", device ? device : "default", SDL_GetCurrentAudioDriver(), rate);
     return true;
@@ -919,10 +921,25 @@ void keep_alive()
     if (SDL_IsMainThread()) SDL_PumpEvents();
 }
 
-const ra2port::Host sdl_host = {create_window, pump_events, present, set_relative_cursor, open_audio, frame, wait_begins, keep_alive};
+// Host::held: the port's pause hold began or ended (Scout1247). The audio device stops
+// with it (the mixer's play cursors stand still, as the game's clocks do) and starts again.
+void game_held(bool on)
+{
+    if (audio_stream) {
+        if (on) SDL_PauseAudioStreamDevice(audio_stream);
+        else SDL_ResumeAudioStreamDevice(audio_stream);
+    }
+    fprintf(stderr, "host: game %s\n", on ? "held (paused)" : "running again");
+}
+
+const ra2port::Host sdl_host = {create_window, pump_events, present, set_relative_cursor, open_audio, frame, wait_begins, keep_alive, game_held};
 }  // namespace
 
-void ra2_install_sdl_host() { ra2port::set_host(&sdl_host); }
+void ra2_install_sdl_host()
+{
+    ra2port::set_host(&sdl_host);
+    if (const char *v = getenv("RA2_NATIVE_FOCUS_PAUSE")) pause_on_focus_loss = *v == '1';
+}
 // Mac app (main.cpp): start in fullscreen; what to save before a quit ends the
 // process.
 void ra2_sdl_host_options(bool app, bool fullscreen, void (*on_quit)())
@@ -930,6 +947,10 @@ void ra2_sdl_host_options(bool app, bool fullscreen, void (*on_quit)())
     app_mode = app;
     want_fullscreen = fullscreen;
     before_exit = on_quit;
+    pause_on_focus_loss = app;
 }
+// The app's own window becomes the game's (iOS: made before the game starts, for
+// the import; Scout1247).
+void ra2_sdl_host_use_window(SDL_Window *made) { window = made; }
 // The window's fullscreen state at exit (remembered in the settings).
 bool ra2_sdl_host_fullscreen() { return is_fullscreen(); }
