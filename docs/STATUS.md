@@ -17,7 +17,7 @@ original code is still scaffold. Per-batch evidence through A15 is in
 | Count-calibrated C/C++ bytes (rows whose named locals were chosen by count calibration under the user's three conditions, 2026-11-09; own category, included in the matched C/C++ bytes above) | 14,606 in 7 regions (0.39% of .text) |
 | Evidenced inline assembly body bytes (cited TibSun `__asm`; own category beside library code, not C/C++ credit) | 2,514 (0.07% of .text) |
 | Frozen padding bytes | 142,984 |
-| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 3 module(s): 29 functions, 3,424 code bytes; **783 data bytes compiler-emitted and proven at their original addresses** in 6 sections, 100 bytes of vtable/RTTI copies kept elsewhere; own ledger, no .text credit (buff, random, version) |
+| Module form (sources in original translation-unit form, no addresses; manifests/original_target/modules/) | 15 module(s): 65 functions, 8,800 code bytes; **783 data bytes compiler-emitted and proven at their original addresses** in 6 sections, 100 bytes of vtable/RTTI copies kept elsewhere; 16 header gaps (withheld template details, modules.json header_gaps; no bytes) in 10 module(s); own ledger, no .text credit (b64pipe, b64straw, blowpipe, blwstraw, buff, buffer, cstraw, facing, lzo1x_c, lzo1x_d, random, rle, shapipe, shastraw, version) |
 | C runtime / library bytes (.text >= 0x781000; library ledger, not source credit) | 87,989 (2.33% of .text; 110 matched) |
 | Linked library bytes (identified archive members built from the pinned SP3 LIBCMT/COMSUPP and VC98 import libraries; manifests/original_target/library.json; not source credit) | 89,127 in 899 sections (2.36% of .text) |
 | Handwritten assembly reproduced from adopted TibSun .asm sources (manifests/original_target/assembly.json; own ledger) | 16,999 in 51 procedures |
@@ -2355,6 +2355,21 @@ Manifest history (body bytes added per commit, and per hour since the previous c
 | `d4fe8d188` | 2026-11-11 09:43 -0600 | 17,904 | 3,270,592 | +0 | 0 |
 | `61bd12e93` | 2026-11-11 11:06 -0600 | 17,904 | 3,270,592 | +0 | 0 |
 | `11bbfff52` | 2026-11-11 11:06 -0600 | 17,904 | 3,270,592 | +0 | 0 |
+| `1fa84e26e` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 | 0 |
+| `f00492f1f` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 | 0 |
+| `344f67ea7` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `1a037ba0c` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `fa09f00a9` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `5da5c86ad` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `c45d7ad25` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `27d31cbe9` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `e7b947a36` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `60bd3544d` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `ee9f830e9` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `27994ad04` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `e8520582e` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `d60e81a68` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
+| `bbcf0f1c0` | 2026-11-11 12:23 -0600 | 17,904 | 3,270,592 | +0 |  |
 
 <!-- /generated:status -->
 
