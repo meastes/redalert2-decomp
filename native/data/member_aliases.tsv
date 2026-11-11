@@ -241,3 +241,7 @@ _unknown_screen_height_a40b3c	_Options	36	36	exact	unknown_screen_height_a40b3c	
 _unknown_screen_width_a40b38	_Options	32	32	exact	unknown_screen_width_a40b38	Options	GameSpeed.ScreenWidth	int	int	172
 _unknown_session_a3d2c4	_unknown_session_a3d298	56	44	range	unknown_session_a3d2c4	unknown_session_a3d298	(anon).unknown_2c	int	_Bool	12592
 _unknown_session_a3d340	_unknown_session_a3d298	180	168	range	unknown_session_a3d340	unknown_session_a3d298	(anon).unknown_a8	int	_Bool	12592
+_unknown_a3d29c	_unknown_session_a3d298	8	4	compatible	unknown_a3d29c	unknown_session_a3d298	(anon).(anon).Type.Mode	UnknownA3D29CView*	MultiplayerGameMode *	12592
+_unknown_session_a3d29c	_unknown_session_a3d298	8	4	compatible	unknown_session_a3d29c	unknown_session_a3d298	(anon).(anon).Type.Mode	UnknownSessionA3D29C*	MultiplayerGameMode *	12592
+_unknown_connection_a409c4	_unknown_ipx_manager_a40978	120	76	compatible	unknown_connection_a409c4	unknown_ipx_manager_a40978	base:class ConnManClass.unknown_4c	ConnectionClass*	IPXGlobalConnClass *	232
+_unknown_profile_b28cc4	_unknown_profile_ptr_b28cc0	8	4	compatible	unknown_profile_b28cc4	unknown_profile_ptr_b28cc0	base:class rc_ptr_base.(vptr).Pointer	PlayerProfile*	ReferenceCounted *	16
