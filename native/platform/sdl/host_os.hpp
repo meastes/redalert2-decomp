@@ -68,6 +68,17 @@ bool usable_rect(void *native_window, Rect *out);
 // the callback gets true when one begins and false when it ends, on the main
 // thread. Nothing elsewhere.
 void watch_audio_interruptions(void (*callback)(bool interrupted));
+// The touch controls' toolbar (Scout1249, iOS): a Liquid Glass "…" button at the
+// usable area's top left that slides a glass capsule of items in and out (the
+// look of the user's duo-vnc toolbar: UIGlassEffect, capsule corners, dark glass,
+// light SF Symbols). `tapped` gets an item's index on the main thread. False where
+// there is no system toolbar (macOS: the host draws its own toggles for tests).
+struct ToolbarItem { const char *symbol; const char *title; };
+bool toolbar_create(void *native_window, ToolbarItem const *items, int count, void (*tapped)(int index));
+// An item's state: on (accent tint) or off, and its title (the scale: "1x").
+void toolbar_set(int index, bool on, const char *title);
+// The usable area moved (window points): the toolbar keeps to its top left.
+void toolbar_place(Rect usable);
 // The device's memory footprint and thermal state, for the log (iOS: phys_footprint,
 // NSProcessInfo.thermalState); empty elsewhere.
 std::string device_report();
