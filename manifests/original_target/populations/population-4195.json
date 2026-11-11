@@ -4,8 +4,8 @@
     "id": "population-4195",
     "inventory_sha256": "31d639dbaf9424d5a06d0d3dff0394405aaf49af7f8c2ec587c0c470a7bde64e",
     "gaps_sha256": "c39982183334853b1d09bc43d6f8f5b7a3ee17249bfc4054e8b26a97dfef201c",
-    "historical_population_sha256": "3424da8d275da968d885a9ba3c33e1bb21fa56679f7293b6a60706d0a66b9a85",
-    "historical_acceptance_sha256": "7dda462ba2a1219c84c80f57b1e14e4c58b58a6dfeb31cebcc7c2287814beb15"
+    "historical_population_sha256": "049f662e8e285b9643eb9e89b30c666073fdf6296bb1364a9dd62bd19fff3c60",
+    "historical_acceptance_sha256": "8c59f337a780891217d913472d4dd1fd88015f98a7b96438bbf5689ac4f179a3"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -1991,7 +1991,7 @@
     "?unknown_basic_section_7a9204@@3PBDB": 8032772,
     "?unknown_variable_names_section_7a9200@@3PBDB": 8032768,
     "?Get_CPU_Info@@YIXPAHPAEPADI@Z": 5057056,
-    "?Performance_Frequency_005abf20@@YIIPAI@Z": 5947168,
+    "?Get_CPU_Rate@@YIIPAI@Z": 5947168,
     "?unknown_cpu_delay_scale_7a9208@@3NB": 8032776,
     "?unknown_cpu_delay_factor_7a9210@@3NB": 8032784,
     "??_C@_09DFBC@Waypoints?$AA@": 8270812,
@@ -13827,7 +13827,10 @@
     "?Restore@Anim@Voices@WorldDominationTour@@UAEXH@Z": 7547936,
     "?Restore@MSOverlayAnim@@UAEXH@Z": 5953600,
     "?Restore@MSVQAnim@@UAEXH@Z": 5956496,
-    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624
+    "?Restore@MSPCXAnim@@UAEXH@Z": 5962624,
+    "__encoder": 7980576,
+    "__pad": 7980572,
+    "__decoder": 7980580
   },
   "regions": [
     {
@@ -24500,7 +24503,7 @@
         {
           "offset": 63,
           "kind": 20,
-          "symbol": "?Performance_Frequency_005abf20@@YIIPAI@Z",
+          "symbol": "?Get_CPU_Rate@@YIIPAI@Z",
           "target": 5947168,
           "addend": 0,
           "resolved": 4294218109
@@ -24546,7 +24549,7 @@
           "resolved": 1164055
         }
       ],
-      "source_sha256": "4a4d8e6da5547f5aef11c9cb537d3d7906c080de4b086401dde6b623179cc2bc",
+      "source_sha256": "a1c2cb1d3e83e0bf6b8d4e37b0251138681c65d42146fb223ff8f0b0a94104fe",
       "source": "src/recovered/classes/UnknownIDSource/CPU_Scaled_Delay_00662d60.cpp",
       "population": "population-4195",
       "padding_sha256": "e65ca7c06ae3e9bacd16f6d87026d2fd51447f87f8771676568af93c6313d707",
