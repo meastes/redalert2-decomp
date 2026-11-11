@@ -569,7 +569,8 @@ bool setup_imported(void *native_window, bool force, std::string &data_dir, std:
 // chose (1, 1.25 or 1.5), the width a multiple of 8, but never below 800x600: the
 // game keeps its 800x600 menus on the same primary surface, and a smaller one cut
 // them off (Scout1248, a 656x480 trial). Below that the same aspect is enlarged and
-// the picture scaled down to fit (on the iPhone Duo, 594x432 points clear: 824x600).
+// the picture scaled down to fit (on the iPhone Duo, 594x432 points clear: 824x600,
+// then 800x600 below).
 void game_resolution(double usable_w, double usable_h, double scale, int &w, int &h)
 {
     if (scale < 1) scale = 1;
@@ -578,6 +579,10 @@ void game_resolution(double usable_w, double usable_h, double scale, int &w, int
     if (gw < 800) { gh *= 800 / gw; gw = 800; }
     w = ((int)(gw + 0.5)) & ~7;
     h = ((int)(gh + 0.5)) & ~1;
+    // Just wider than 800 at 600 high, the menus (800 wide) leave strips the game never
+    // paints, which showed old surface contents as coloured noise beside the shell
+    // (Scout1249, the Duo's 824x600): 800x600 then, the picture letterboxed by a few points.
+    if (h == 600 && w < 864) w = 800;
 }
 // Writes ScreenWidth/ScreenHeight into the game's RA2.INI in its write folder
 // (made from the imported ra2.ini the first time), keeping every other line.

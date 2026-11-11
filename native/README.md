@@ -912,18 +912,26 @@ swipe over the map pans it (`ra2_native_scroll_map`), over the sidebar it turns 
 wheel; holding about 400 ms and then dragging draws a selection box (the drag's moves
 wait until the game has seen the button held); holding and releasing on the map, holding
 on a sidebar cameo, and a two-finger tap are right clicks. A touch never leaves the
-pointer within 10 pixels of the picture's edge (no edge scrolling from touches). A column
-of toggles at the left of the usable area holds Ctrl (FIRE: force fire), Alt (MOVE: force
-move) and Shift (ADD: add to the selection) while on, shows the keyboard (KEYS; it also
-appears while an edit control has the focus, `ra2port_text_input_wanted`) and picks the
-interface scale (1x, 1.25x, 1.5x; next start). Input scripts take `tdown|tmove|tup X Y
+pointer within 10 pixels of the picture's edge (no edge scrolling from touches). The toggles
+(Scout1249: a Liquid Glass toolbar, `hostos::toolbar_create` in host_apple.mm, in the
+look of the user's duo-vnc toolbar: dark interactive UIGlassEffect, capsule corners, SF
+Symbols) sit under a "…" button at the usable area's top left that slides them in and out,
+so nothing stays over the map: Fire holds Ctrl (force fire), Move holds Alt (force move)
+and Add holds Shift (add to the selection) while on (accent tint), Keys shows the keyboard
+(it also appears while an edit control has the focus, `ra2port_text_input_wanted`) and
+the last item picks the interface scale (1x, 1.25x, 1.5x; next start). On the Mac
+(`RA2_NATIVE_TOUCH_UI=1`, tests) the host draws a plain column of the same toggles. The
+touch app hides the game's own cursor (`link/native_touch_cursor.cpp`: one extra
+WWMouseClass::Hide_Mouse whenever it is shown; `RA2_NATIVE_TOUCH_CURSOR=1` keeps it). Input scripts take `tdown|tmove|tup X Y
 [finger]`; `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
 The picture is drawn into the largest landscape rectangle clear of the safe area and the
 device's reserved regions (`hostos::usable_rect`; the renderer no longer uses SDL's logical
 presentation, the host converts coordinates itself). The in-game resolution (RA2.INI
 [Video], written before the game starts) is that rectangle divided by the scale, at least
 800x600 (the menus share the primary surface: 656x480 cut them off); on the iPhone Duo
-(594x432 points clear in the Simulator) it is 824x600 at every scale.
+(594x432 points clear in the Simulator) that is 824x600, and a width just over 800 (under
+864) at 600 high becomes 800: the 800-wide menus left strips the game never paints, which
+showed old surface contents as coloured noise (Scout1249).
 The host pause's reasons are combined (`update_pause`): the background (an SDL event
 watch, so it takes effect before the game reads its queue again), the focus lost, a
 folded or upright device (usable area under 480x320 points or portrait; a note is drawn

@@ -37,6 +37,9 @@ extern "C" __attribute__((weak)) void ra2_native_save_settings(void) {}
 // on focus loss would stall the other players, so the game goes on in the background
 // there, as the original does on Windows. Weak default: no network game.
 extern "C" __attribute__((weak)) int ra2_native_network_game(void) { return 0; }
+// The touch app hides the game's own cursor, each mouse the game makes once (Scout1249;
+// link/native_touch_cursor.cpp). Weak default: nothing to hide.
+extern "C" __attribute__((weak)) int ra2_native_hide_game_cursor(void) { return 1; }
 extern "C" int ra2port_last_frame(void);
 extern "C" int ra2port_text_input_wanted(void);   // port/src/user32.cpp: an edit control has the focus
 extern "C" int ra2port_menu_shown(void);          // port/src/user32.cpp: a menu dialog is shown (no sidebar)
@@ -87,6 +90,7 @@ bool layout_dirty = true;
 // force fire (Ctrl), force move (Alt), add to the selection (Shift) stay held while
 // on; the keyboard; the interface scale (takes effect at the next start).
 bool touch_ui = false;
+bool system_toolbar = false;   // the iOS glass toolbar holds the toggles (hostos::toolbar_create; Scout1249)
 struct Toggle { const char *label; int vk; bool on; };
 Toggle toggles[] = {{"FIRE", 0x11, false}, {"MOVE", 0x12, false}, {"ADD", 0x10, false}, {"KEYS", 0, false}, {"SCALE", 0, false}};
 constexpr int kToggleCount = 5, kKeysToggle = 3, kScaleToggle = 4;
@@ -199,6 +203,8 @@ Deferred deferred;
 Uint64 last_present_ms = 0;
 SDL_Mutex *deferred_lock = nullptr;
 
+void sync_toolbar();
+void toolbar_tapped(int i);
 float pixel_density()
 {
     int ww = 0, wh = 0, pw = 0, ph = 0;
@@ -221,6 +227,14 @@ void update_layout()
     bool was = folded;
     folded = device && (usable.w < 480 || usable.h < 320 || usable.w < usable.h);
     if (folded != was) fprintf(stderr, "host: usable area %.0fx%.0f points: %s\n", usable.w, usable.h, folded ? "too small (folded?): pause" : "fits");
+    if (touch_ui && !system_toolbar && native) {
+        static const hostos::ToolbarItem items[kToggleCount] = {
+            {"scope", "Fire"}, {"arrow.up.and.down.and.arrow.left.and.right", "Move"},
+            {"plus.square.on.square", "Add"}, {"keyboard", "Keys"}, {"textformat.size", "1x"}};
+        system_toolbar = hostos::toolbar_create(native, items, kToggleCount, toolbar_tapped);
+        if (system_toolbar) sync_toolbar();
+    }
+    if (system_toolbar) hostos::toolbar_place(usable);
     double scale = SDL_min(usable.w / pic_w, usable.h / pic_h);
     picture = hostos::Rect{usable.x + (usable.w - pic_w * scale) / 2, usable.y + (usable.h - pic_h * scale) / 2, pic_w * scale, pic_h * scale};
 }
@@ -257,7 +271,7 @@ hostos::Rect toggle_rect(int i)
 }
 int toggle_at(float wx, float wy)
 {
-    if (!touch_ui) return -1;
+    if (!touch_ui || system_toolbar) return -1;
     for (int i = 0; i < kToggleCount; ++i) {
         hostos::Rect r = toggle_rect(i);
         if (wx >= r.x && wx < r.x + r.w && wy >= r.y && wy < r.y + r.h) return i;
@@ -536,6 +550,17 @@ void touch_moves_due()
 const touch::Output touch_out = {touch_move, touch_button, touch_pan_logged, touch_wheel_logged};
 
 void redraw();
+// The glass toolbar shows the toggles' states and the scale (Scout1249).
+void sync_toolbar()
+{
+    if (!system_toolbar) return;
+    char scale[8];
+    snprintf(scale, sizeof scale, "%gx", ui_scale);
+    for (int i = 0; i < kToggleCount; ++i)
+        hostos::toolbar_set(i, toggles[i].on || (i == kKeysToggle && text_input_on), i == kScaleToggle ? scale : nullptr);
+}
+void press_toggle(int i);
+void toolbar_tapped(int i) { press_toggle(i); }
 void press_toggle(int i)
 {
     Toggle &t = toggles[i];
@@ -552,6 +577,7 @@ void press_toggle(int i)
         }
         fprintf(stderr, "host: toggle %s %s\n", t.label, t.on ? "on" : "off");
     }
+    sync_toolbar();
     redraw();
 }
 
@@ -730,11 +756,14 @@ void pump_events()
     // safe area (Scout1248).
     touch::tick(SDL_GetTicks(), touch_out);
     touch_moves_due();
+    static const bool keep_cursor = getenv("RA2_NATIVE_TOUCH_CURSOR") != nullptr;
+    if (touch_ui && !keep_cursor) ra2_native_hide_game_cursor();
     if (SDL_HasScreenKeyboardSupport() && window) {
         bool want = toggles[kKeysToggle].on || ra2port_text_input_wanted();
         if (want != text_input_on) {
             text_input_on = want;
             if (want) SDL_StartTextInput(window); else SDL_StopTextInput(window);
+            sync_toolbar();
         }
     }
     if (layout_dirty) {
@@ -780,7 +809,7 @@ void draw_overlay(float density)
         SDL_SetRenderScale(renderer, 1, 1);
         return;
     }
-    if (!touch_ui) return;
+    if (!touch_ui || system_toolbar) return;
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
     for (int i = 0; i < kToggleCount; ++i) {
         hostos::Rect r = toggle_rect(i);

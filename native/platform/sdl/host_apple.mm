@@ -150,6 +150,9 @@ bool imports_game_files() { return false; }
 bool usable_rect(void *, Rect *) { return false; }
 void watch_audio_interruptions(void (*)(bool)) {}
 std::string device_report() { return ""; }
+bool toolbar_create(void *, ToolbarItem const *, int, void (*)(int)) { return false; }
+void toolbar_set(int, bool, const char *) {}
+void toolbar_place(Rect) {}
 
 #elif TARGET_OS_IOS
 // ---- iOS -------------------------------------------------------------------
@@ -295,6 +298,152 @@ void watch_audio_interruptions(void (*callback)(bool))
         NSUInteger type = [note.userInfo[AVAudioSessionInterruptionTypeKey] unsignedIntegerValue];
         callback(type == AVAudioSessionInterruptionTypeBegan);
     }];
+}
+
+}  // namespace hostos
+
+// ---- the touch controls' toolbar (Scout1249) --------------------------------
+// A view whose own empty area passes touches to the game below.
+@interface RA2PassView : UIView
+@end
+@implementation RA2PassView
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event
+{
+    UIView *hit = [super hitTest:point withEvent:event];
+    return hit == self ? nil : hit;
+}
+@end
+
+@interface RA2Toolbar : NSObject
+@property(nonatomic, strong) UIView *holder;               // follows the usable area's top left
+@property(nonatomic, strong) UIVisualEffectView *more;     // the "…" button's glass circle
+@property(nonatomic, strong) UIVisualEffectView *pill;     // the items' glass capsule
+@property(nonatomic, strong) NSMutableArray<UIButton *> *buttons;
+@property(nonatomic) BOOL open;
+@property(nonatomic) void (*tapped)(int);
+@end
+
+namespace {
+RA2Toolbar *toolbar = nil;
+const CGFloat kBar = 48, kGap = 8, kItem = 58;
+UIColor *text_colour() { return [UIColor colorWithWhite:0.95 alpha:1]; }
+UIColor *accent_colour() { return [UIColor colorWithRed:0xF5 / 255.0 green:0x9E / 255.0 blue:0x8B / 255.0 alpha:1]; }
+// Dark interactive glass, as duo-vnc's toolbar (a blur before iOS 26).
+UIVisualEffectView *glass_view(BOOL capsule)
+{
+    UIVisualEffectView *v = [[UIVisualEffectView alloc] initWithEffect:nil];
+    if (@available(iOS 26.0, *)) {
+        UIGlassEffect *effect = [UIGlassEffect effectWithStyle:UIGlassEffectStyleRegular];
+        effect.interactive = YES;
+        v.effect = effect;
+        v.cornerConfiguration = [UICornerConfiguration capsuleConfiguration];
+    } else {
+        v.effect = [UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterialDark];
+        v.layer.cornerRadius = kBar / 2;
+        v.clipsToBounds = YES;
+    }
+    (void)capsule;
+    v.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
+    return v;
+}
+}  // namespace
+
+@implementation RA2Toolbar
+- (void)toggleOpen
+{
+    self.open = !self.open;
+    if (self.open) self.pill.hidden = NO;
+    [UIView animateWithDuration:0.25 delay:0 usingSpringWithDamping:0.85 initialSpringVelocity:0 options:0 animations:^{
+        self.pill.alpha = self.open ? 1 : 0;
+        self.pill.transform = self.open ? CGAffineTransformIdentity : CGAffineTransformMakeTranslation(-self.pill.bounds.size.width / 2, 0);
+    } completion:^(BOOL) { if (!self.open) self.pill.hidden = YES; }];
+}
+- (void)itemTapped:(UIButton *)button
+{
+    if (self.tapped) self.tapped((int)button.tag);
+}
+@end
+
+namespace hostos {
+
+bool toolbar_create(void *native_window, ToolbarItem const *items, int count, void (*tapped)(int))
+{
+    UIWindow *window = (__bridge UIWindow *)native_window;
+    UIView *view = window.rootViewController.view;
+    if (!view || toolbar) return toolbar != nil;
+    RA2Toolbar *t = [RA2Toolbar new];
+    t.tapped = tapped;
+    t.buttons = [NSMutableArray array];
+    t.holder = [[RA2PassView alloc] initWithFrame:CGRectMake(0, 0, kBar + kGap + count * kItem + 16, kBar)];
+    t.holder.backgroundColor = UIColor.clearColor;
+    // The holder lets touches between its controls reach the game.
+    t.holder.userInteractionEnabled = YES;
+    t.more = glass_view(YES);
+    t.more.frame = CGRectMake(0, 0, kBar, kBar);
+    UIButton *more = [UIButton buttonWithType:UIButtonTypeSystem];
+    more.frame = t.more.contentView.bounds;
+    more.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    [more setImage:[UIImage systemImageNamed:@"ellipsis"] forState:UIControlStateNormal];
+    more.tintColor = text_colour();
+    more.accessibilityLabel = @"Controls";
+    [more addTarget:t action:@selector(toggleOpen) forControlEvents:UIControlEventTouchUpInside];
+    [t.more.contentView addSubview:more];
+    [t.holder addSubview:t.more];
+    t.pill = glass_view(YES);
+    t.pill.frame = CGRectMake(kBar + kGap, 0, count * kItem + 16, kBar);
+    for (int i = 0; i < count; ++i) {
+        UIButton *b = [UIButton buttonWithType:UIButtonTypeSystem];
+        UIButtonConfiguration *c = [UIButtonConfiguration plainButtonConfiguration];
+        c.image = [UIImage systemImageNamed:[NSString stringWithUTF8String:items[i].symbol]];
+        c.preferredSymbolConfigurationForImage = [UIImageSymbolConfiguration configurationWithPointSize:15 weight:UIImageSymbolWeightSemibold];
+        c.title = [NSString stringWithUTF8String:items[i].title];
+        c.imagePlacement = NSDirectionalRectEdgeTop;
+        c.imagePadding = 2;
+        c.contentInsets = NSDirectionalEdgeInsetsMake(2, 2, 2, 2);
+        c.titleTextAttributesTransformer = ^NSDictionary *(NSDictionary *in) {
+            NSMutableDictionary *out = [in mutableCopy];
+            out[NSFontAttributeName] = [UIFont systemFontOfSize:10 weight:UIFontWeightSemibold];
+            return out;
+        };
+        b.configuration = c;
+        b.tintColor = text_colour();
+        b.tag = i;
+        b.frame = CGRectMake(8 + i * kItem, 2, kItem, kBar - 4);
+        b.accessibilityLabel = c.title;
+        [b addTarget:t action:@selector(itemTapped:) forControlEvents:UIControlEventTouchUpInside];
+        [t.pill.contentView addSubview:b];
+        [t.buttons addObject:b];
+    }
+    [t.holder addSubview:t.pill];
+    t.pill.hidden = YES;
+    t.pill.alpha = 0;
+    t.open = NO;
+    [view addSubview:t.holder];
+    toolbar = t;
+    return true;
+}
+
+void toolbar_set(int index, bool on, const char *title)
+{
+    if (!toolbar || index < 0 || index >= (int)toolbar.buttons.count) return;
+    UIButton *b = toolbar.buttons[index];
+    UIButtonConfiguration *c = b.configuration;
+    if (title) c.title = [NSString stringWithUTF8String:title];
+    c.baseForegroundColor = on ? accent_colour() : text_colour();
+    c.background.backgroundColor = on ? [accent_colour() colorWithAlphaComponent:0.22] : UIColor.clearColor;
+    c.background.cornerRadius = 10;
+    b.configuration = c;
+    b.accessibilityValue = on ? @"on" : @"off";
+}
+
+void toolbar_place(Rect usable)
+{
+    if (!toolbar) return;
+    UIView *view = toolbar.holder.superview;
+    CGRect in_view = view ? [view convertRect:CGRectMake(usable.x, usable.y, usable.w, usable.h) fromView:nil] : CGRectZero;
+    CGRect f = toolbar.holder.frame;
+    f.origin = CGPointMake(in_view.origin.x + 8, in_view.origin.y + 8);
+    toolbar.holder.frame = f;
 }
 
 bool pick_import_folder(void *native_window, void (*done)(void *, const char *), void *user)
