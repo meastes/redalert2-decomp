@@ -616,7 +616,17 @@ void finger_event(SDL_TouchFingerEvent const &f, Uint32 type)
     // quick taps became a two-finger tap. SDL's event timestamps share SDL_GetTicks' clock
     // (nanoseconds); scripted fingers carry none.
     Uint64 now = SDL_GetTicks();
-    if (f.timestamp && f.timestamp / 1000000 <= now) now = f.timestamp / 1000000;
+    if (f.timestamp && f.timestamp / 1000000 <= now) {
+        // A touch read late (a long frame: loading, the first frame of a game) is logged
+        // with its lag, so a gesture decided on these times can be checked (Scout1281).
+        if (type != SDL_EVENT_FINGER_MOTION && now - f.timestamp / 1000000 > 150)
+            fprintf(stderr, "touch: %s read %llu ms late\n", type == SDL_EVENT_FINGER_DOWN ? "down" : "lift",
+                    (unsigned long long)(now - f.timestamp / 1000000));
+        now = f.timestamp / 1000000;
+    }
+    if (type != SDL_EVENT_FINGER_MOTION)
+        fprintf(stderr, "touch: %s %llx at %.0f,%.0f (%llu ms)\n", type == SDL_EVENT_FINGER_DOWN ? "down" : type == SDL_EVENT_FINGER_UP ? "lift" : "cancel",
+                (unsigned long long)f.fingerID, gx, gy, (unsigned long long)now);
     if (type == SDL_EVENT_FINGER_DOWN) touch::finger_down(f.fingerID, gx, gy, now, touch_out);
     else if (type == SDL_EVENT_FINGER_MOTION) touch::finger_move(f.fingerID, gx, gy, now, touch_out);
     else touch::finger_up(f.fingerID, gx, gy, now, touch_out);
