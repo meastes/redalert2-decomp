@@ -99,7 +99,7 @@ target_include_directories(ra2_dialect INTERFACE "${RA2_NATIVE_GEN}/overlay")
 #    archive is only for the small checks.
 add_library(ra2_recovered_objs OBJECT ${RA2_NATIVE_UNITS})
 target_link_libraries(ra2_recovered_objs PUBLIC ra2_dialect)
-add_library(ra2_recovered STATIC $<TARGET_OBJECTS:ra2_recovered_objs> data/random3_tables.cpp)
+add_library(ra2_recovered STATIC $<TARGET_OBJECTS:ra2_recovered_objs>)
 target_link_libraries(ra2_recovered PUBLIC ra2_dialect)
 
 # Native definitions of the data the recovered code reads but does not define

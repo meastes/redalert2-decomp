@@ -14,5 +14,22 @@
    "src/shared/version.hpp",
    "src/shared/lobby.hpp"
   ]
+ },
+ "random": {
+  "source": "src/recovered/random.cpp",
+  "header": "src/shared/random.hpp",
+  "twin": "mischa85/RedAlert2 src/random.cpp (exact target); TibSun random.cpp; ra2-decomp random.cpp (YR)",
+  "data": [
+   [
+    "007ee4ac",
+    "007ee54c"
+   ]
+  ],
+  "header_gaps": [
+   "Random2Class is declared in src/shared/random2.hpp, not random.hpp: merging it flips 153 regions (units that include only random2.hpp see random.hpp's anonymous enums and renumber their _$E initializers)",
+   "Pick_Random_Number precedes the classes: the template's position after them changes SidebarClass::Reposition_Sidebar (2 bytes) and the owner-draw trackbar procedure (8 bytes)",
+   "TABLE_SIZE enumerators are spelled 20 and 250: adding them changes SidebarClass::Reposition_Sidebar (2 bytes)",
+   "RandomClass's constructor is inline outside the module (RA2_RANDOM_UNIT): the out-of-line declaration alone changes Print_CRCs (4 bytes)"
+  ]
  }
 }

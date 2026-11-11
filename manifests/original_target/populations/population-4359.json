@@ -4,8 +4,8 @@
     "id": "population-4359",
     "inventory_sha256": "4356c23576f5e4315f7fb3ff7b4c46822e08be8511ca5b1eea5fd37063919827",
     "gaps_sha256": "3f5cac400ea4b813dd16b2bafefb3066a51586ff705934a2b33625bb8d597c70",
-    "historical_population_sha256": "66804f4e07351394871233fd6b7fefb7ffa44ad5a9066e7e078fe0e4ac4c41da",
-    "historical_acceptance_sha256": "b8d82a85d7f91d85a262d2b16be0295ff7d4a4013e465d0484164c8f5339ef6c"
+    "historical_population_sha256": "e97d4704c5ae3c1924ea04fd8b55babe8f3e3ac20e73b00688ff690a957b4270",
+    "historical_acceptance_sha256": "00274e9f30f13f940713176e88276cd6df01f00d9fc3b788121b4e47b939f1f7"
   },
   "references": {
     "?unknown_math_4ba520@@YANN@Z": 4957472,
@@ -8760,8 +8760,8 @@
     "?Fill_Rect@DSurface@@UAE_NABVRect@@H@Z": 4895984,
     "?Fill_Rect@DSurface@@UAE_NABVRect@@0H@Z": 4896032,
     "??RRandomClass@@QAEHHH@Z": 6522656,
-    "?Mix1@Random3Class@@0PAKA": 8316076,
-    "?Mix2@Random3Class@@0PAKA": 8316156,
+    "?Mix1@Random3Class@@1PAHA": 8316076,
+    "?Mix2@Random3Class@@1PAHA": 8316156,
     "?Get_Pixel@XSurface@@UAEHABUPoint2D@@ABVRect@@@Z": 7815808,
     "?Put_Pixel@XSurface@@UAE_NABUPoint2D@@HABVRect@@@Z": 7815936,
     "?Unlock@DSurface@@UAE_NXZ": 4894272,
