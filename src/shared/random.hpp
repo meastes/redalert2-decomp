@@ -9,7 +9,7 @@
 //
 // Known differences from the template header, each kept because the template form changes other
 // units' code (manifests/original_target/modules.json): Random2Class is declared in random2.hpp; the
-// template precedes the classes; the TABLE_SIZE enumerators are spelled as their values; units other
+// template precedes the classes; Random2Class spells TABLE_SIZE as 250; units other
 // than the module see RandomClass's constructor inline.
 #ifndef RA2_SHARED_RANDOM_HPP
 #define RA2_SHARED_RANDOM_HPP
@@ -80,12 +80,13 @@ public:
     int operator()(int minval, int maxval);
 
     enum {
+        TABLE_SIZE = 20,
         SIGNIFICANT_BITS = 32
     };
 
 protected:
-    static int Mix1[20];
-    static int Mix2[20];
+    static int Mix1[TABLE_SIZE];
+    static int Mix2[TABLE_SIZE];
     int Seed;
     int Index;
 };
