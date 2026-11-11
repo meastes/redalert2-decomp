@@ -329,13 +329,17 @@ RA2Toolbar *toolbar = nil;
 const CGFloat kBar = 48, kGap = 8, kItem = 58;
 UIColor *text_colour() { return [UIColor colorWithWhite:0.95 alpha:1]; }
 UIColor *accent_colour() { return [UIColor colorWithRed:0xF5 / 255.0 green:0x9E / 255.0 blue:0x8B / 255.0 alpha:1]; }
-// Dark interactive glass, as duo-vnc's toolbar (a blur before iOS 26).
+// Dark glass, as duo-vnc's toolbar (a blur before iOS 26).
 UIVisualEffectView *glass_view(BOOL capsule)
 {
     UIVisualEffectView *v = [[UIVisualEffectView alloc] initWithEffect:nil];
     if (@available(iOS 26.0, *)) {
         UIGlassEffect *effect = [UIGlassEffect effectWithStyle:UIGlassEffectStyleRegular];
-        effect.interactive = YES;
+        // Not interactive (Scout1274; user report: on the Duo the "…" button sometimes stayed
+        // pressed, grey, and the toolbar did not open): interactive glass tracks touches with
+        // its own recognizer, which can take the touch from the button inside it (no touch up
+        // inside) and leave its pressed look on. The buttons highlight themselves.
+        effect.interactive = NO;
         v.effect = effect;
         v.cornerConfiguration = [UICornerConfiguration capsuleConfiguration];
     } else {

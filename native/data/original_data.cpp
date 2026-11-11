@@ -2837,6 +2837,36 @@ alignas(16) unsigned char ra2_orig_0895[16] __asm__("_DAT_007ddc68");
 alignas(16) unsigned char ra2_orig_0896[16] __asm__("_DAT_007ddc6c");
 // row	_IPXProtocol	0x007DDC70	4	bytes	IPXProtocol	src/recovered/classes/MultiplayerBattle/MultiplayerBattle_unknown_slot12_005a2370.cpp
 alignas(16) unsigned char ra2_orig_0897[16] __asm__("_IPXProtocol");
+// row	_s_Error___Connection__d_has_gone_b_007de060	0x007DE060	36	bytes	s_Error___Connection__d_has_gone_b_007de060	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_00[48] __asm__("_s_Error___Connection__d_has_gone_b_007de060");
+// row	_s_Multicast_channel_has_gone_bad_007de084	0x007DE084	32	bytes	s_Multicast_channel_has_gone_bad_007de084	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_01[32] __asm__("_s_Multicast_channel_has_gone_bad_007de084");
+// row	_s_RouterChannel_recive_buffer_over_007de0a4	0x007DE0A4	44	bytes	s_RouterChannel_recive_buffer_over_007de0a4	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_02[48] __asm__("_s_RouterChannel_recive_buffer_over_007de0a4");
+// row	_s_GlobalChannel_recive_buffer_over_007de0d0	0x007DE0D0	44	bytes	s_GlobalChannel_recive_buffer_over_007de0d0	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_03[48] __asm__("_s_GlobalChannel_recive_buffer_over_007de0d0");
+// row	_s_Reecive_buffer_overflow__d_007de0fc	0x007DE0FC	28	bytes	s_Reecive_buffer_overflow__d_007de0fc	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_04[32] __asm__("_s_Reecive_buffer_overflow__d_007de0fc");
+// row	_s_Receive_buffer_overflow__d_007de118	0x007DE118	28	bytes	s_Receive_buffer_overflow__d_007de118	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_05[32] __asm__("_s_Receive_buffer_overflow__d_007de118");
+// row	_s_Adding_DATA_ACK_packet__d_from___007de134	0x007DE134	60	bytes	s_Adding_DATA_ACK_packet__d_from___007de134	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_06[64] __asm__("_s_Adding_DATA_ACK_packet__d_from___007de134");
+// row	_s_Adding_DATA_NOACK_packet__d_from_007de170	0x007DE170	64	bytes	s_Adding_DATA_NOACK_packet__d_from_007de170	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_07[64] __asm__("_s_Adding_DATA_NOACK_packet__d_from_007de170");
+// row	_s_Adding_ACK_packet__d_from__s_____007de1b0	0x007DE1B0	56	bytes	s_Adding_ACK_packet__d_from__s_____007de1b0	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_08[64] __asm__("_s_Adding_ACK_packet__d_from__s_____007de1b0");
+// row	_s_Adding_____packet__d_from__s_____007de1e8	0x007DE1E8	56	bytes	s_Adding_____packet__d_from__s_____007de1e8	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_09[64] __asm__("_s_Adding_____packet__d_from__s_____007de1e8");
+// row	_s_Frame__d__Router_apparently_chan_007de220	0x007DE220	60	bytes	s_Frame__d__Router_apparently_chan_007de220	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_10[64] __asm__("_s_Frame__d__Router_apparently_chan_007de220");
+// row	_s_Set_address_for_connection__d_to_007de25c	0x007DE25C	40	bytes	s_Set_address_for_connection__d_to_007de25c	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_11[48] __asm__("_s_Set_address_for_connection__d_to_007de25c");
+// row	_s_Player__s_is_having_his_port_tra_007de284	0x007DE284	48	bytes	s_Player__s_is_having_his_port_tra_007de284	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_12[48] __asm__("_s_Player__s_is_having_his_port_tra_007de284");
+// row	_s_NAT_Alert___port_number_fiddling_007de2b4	0x007DE2B4	44	bytes	s_NAT_Alert___port_number_fiddling_007de2b4	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_13[48] __asm__("_s_NAT_Alert___port_number_fiddling_007de2b4");
+// row	_s_Adding_packet_from__s____d_to_gl_007de2e0	0x007DE2E0	44	bytes	s_Adding_packet_from__s____d_to_gl_007de2e0	native/drafts/00525f60.cpp
+alignas(16) unsigned char ra2_orig_ipx_14[48] __asm__("_s_Adding_packet_from__s____d_to_gl_007de2e0");
 // row	_unknown_table_7de4ec	0x007DE4EC	64	bytes	unknown_table_7de4ec	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0898[64] __asm__("_unknown_table_7de4ec");
 // row	_session_no_name	0x007DEE7C	8	bytes	session_no_name	src/recovered/header_statics/0066e0a0/HeaderStatics_empty_rect_init_0066e0a0.cpp
@@ -6704,6 +6734,21 @@ extern "C" const ra2_original_global ra2_original_globals[] = {
     {ra2_orig_0895, 0x007DDC68u, 4u, 0},
     {ra2_orig_0896, 0x007DDC6Cu, 4u, 0},
     {ra2_orig_0897, 0x007DDC70u, 4u, 0},
+    {ra2_orig_ipx_00, 0x007DE060u, 36u, 0},
+    {ra2_orig_ipx_01, 0x007DE084u, 32u, 0},
+    {ra2_orig_ipx_02, 0x007DE0A4u, 44u, 0},
+    {ra2_orig_ipx_03, 0x007DE0D0u, 44u, 0},
+    {ra2_orig_ipx_04, 0x007DE0FCu, 28u, 0},
+    {ra2_orig_ipx_05, 0x007DE118u, 28u, 0},
+    {ra2_orig_ipx_06, 0x007DE134u, 60u, 0},
+    {ra2_orig_ipx_07, 0x007DE170u, 64u, 0},
+    {ra2_orig_ipx_08, 0x007DE1B0u, 56u, 0},
+    {ra2_orig_ipx_09, 0x007DE1E8u, 56u, 0},
+    {ra2_orig_ipx_10, 0x007DE220u, 60u, 0},
+    {ra2_orig_ipx_11, 0x007DE25Cu, 40u, 0},
+    {ra2_orig_ipx_12, 0x007DE284u, 48u, 0},
+    {ra2_orig_ipx_13, 0x007DE2B4u, 44u, 0},
+    {ra2_orig_ipx_14, 0x007DE2E0u, 44u, 0},
     {ra2_orig_0898, 0x007DE4ECu, 64u, 0},
     {ra2_orig_0899, 0x007DEE7Cu, 8u, 0},
     {ra2_orig_0900, 0x007DF370u, 248u, 1},
@@ -8405,6 +8450,21 @@ extern "C" const ra2_original_place ra2_original_storage[] = {
     {0x007DDC68u, 4u, ra2_orig_0895, 0},
     {0x007DDC6Cu, 4u, ra2_orig_0896, 0},
     {0x007DDC70u, 4u, ra2_orig_0897, 0},
+    {0x007DE060u, 36u, ra2_orig_ipx_00, 0},
+    {0x007DE084u, 32u, ra2_orig_ipx_01, 0},
+    {0x007DE0A4u, 44u, ra2_orig_ipx_02, 0},
+    {0x007DE0D0u, 44u, ra2_orig_ipx_03, 0},
+    {0x007DE0FCu, 28u, ra2_orig_ipx_04, 0},
+    {0x007DE118u, 28u, ra2_orig_ipx_05, 0},
+    {0x007DE134u, 60u, ra2_orig_ipx_06, 0},
+    {0x007DE170u, 64u, ra2_orig_ipx_07, 0},
+    {0x007DE1B0u, 56u, ra2_orig_ipx_08, 0},
+    {0x007DE1E8u, 56u, ra2_orig_ipx_09, 0},
+    {0x007DE220u, 60u, ra2_orig_ipx_10, 0},
+    {0x007DE25Cu, 40u, ra2_orig_ipx_11, 0},
+    {0x007DE284u, 48u, ra2_orig_ipx_12, 0},
+    {0x007DE2B4u, 44u, ra2_orig_ipx_13, 0},
+    {0x007DE2E0u, 44u, ra2_orig_ipx_14, 0},
     {0x007DE4ECu, 64u, ra2_orig_0898, 0},
     {0x007DEE7Cu, 8u, ra2_orig_0899, 0},
     {0x007DF370u, 4u, ra2_orig_0900, 1},

@@ -579,16 +579,8 @@ void game_resolution(double usable_w, double usable_h, double scale, int &w, int
     if (gw < 800) { gh *= 800 / gw; gw = 800; }
     w = ((int)(gw + 0.5)) & ~7;
     h = ((int)(gh + 0.5)) & ~1;
-    // Just wider than 800 at 600 high, the menus (800 wide) leave strips the game never
-    // paints, which showed old surface contents as coloured noise beside the shell
-    // (Scout1249, the Duo's 824x600): 800x600 then, the picture letterboxed by a few points.
-    // The main menu lays out whole only at 800x600 and 1024x768 (centred there): at the
-    // Duo's 944x634 (also 944x636, 1024x688) its art and its dialog land at different
-    // places and the rest is unpainted noise (Scout1274, Simulator with
-    // RA2_NATIVE_USABLE_POINTS). So 1024x768 when that much fits, else 800x600; both are
-    // 4:3, the picture letterboxed.
-    if (w >= 1024 && h >= 768) { w = 1024; h = 768; }
-    else { w = 800; h = 600; }
+    // Any size: the menu panel is centred above 800x600 (the interface layout's fixup,
+    // Scout1274; before it only 800x600 and 1024x768 laid out whole, Scout1249/r27).
 }
 // Writes ScreenWidth/ScreenHeight into the game's RA2.INI in its write folder
 // (made from the imported ra2.ini the first time), keeping every other line.
