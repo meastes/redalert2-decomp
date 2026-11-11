@@ -319,6 +319,15 @@ extern "C" void ra2port_sleep_until_ns(uint64_t deadline);
 // frame's end: the old floor overshot by about 1.5 ms a frame (57 frames per
 // second measured with 3 AIs, not the intended 62). A frame that ran late starts
 // a new deadline from now (no catch-up burst).
+// The host asks before it pauses the game on focus loss (platform/sdl/host.cpp,
+// Scout1247): not in a network session (lobby or game), which the other players'
+// games pace; single player (0) and skirmish (5) may pause. Not original code.
+extern "C" int ra2_native_network_game(void)
+{
+    int type = unknown_session_a3d298.Type;
+    return type != 0 && type != 5;
+}
+
 static void Native_Frame_Floor()
 {
     static int uncapped = -1;

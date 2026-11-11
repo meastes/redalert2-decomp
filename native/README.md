@@ -866,6 +866,53 @@ repeat the last three until `bss_globals.cpp` no longer changes.
    VC6 select-any semantics at link (`tools/weaken_duplicates.py`). Until the tree
    is closed, `RA2_NATIVE_LINK_CLOSURE` adds traps/placeholders for what is still
    unrecovered (`tools/link_closure.py`, never shipped).
+   **Host services** (Scout1247): what the host needs from the operating system
+   beyond SDL and POSIX is declared in `platform/sdl/host_os.hpp` (paths for the
+   settings, the game's writes and the log; the executable; the crash dialog's new
+   process; showing a file; the test keyboard's AppKit events; the iOS folder
+   picker) and implemented for macOS and iOS in `platform/sdl/host_apple.mm`, the
+   host's only file with Apple-only calls (the port's is `port/src/os_apple.cpp`).
+   `app_mode.hpp` (the app's setup, settings, log and crash dialog) uses only
+   those. No SDL in `port/` or `link/`.
+   **Host pause**: `ra2port::request_pause` (win32_port.hpp) holds the game's main
+   thread inside its next read of an empty message queue, pumping host events,
+   until the host lifts it; meanwhile `ra2port::game_clock_ns` (timeGetTime,
+   GetTickCount, QueryPerformanceCounter, the virtual TSC, the Bink clock, silent
+   DirectSound cursors) stands still, the multimedia timers skip their callbacks
+   and the host stops its audio device (Host::held). No game code changes; it
+   works in menus, movies and missions. The Mac app pauses on focus loss (not in a
+   network session: `ra2_native_network_game`, link/harness_skirmish.cpp); iOS
+   when the app goes to the background.
+
+## iOS (Scout1247, first boot)
+
+`native/build-ios.command [simulator|device]` builds `RA2.app` for iOS (arm64)
+with Ninja and `CMAKE_SYSTEM_NAME=iOS`: the same tree, link closure and host as
+the Mac app, SDL 3.4.2 built statically from `RA2_SDL_SOURCE` (default
+`private/vendor/SDL3-3.4.2`, extracted from the tarball after its SHA-256 check;
+nothing is downloaded). The Simulator build is signed ad hoc; a device build needs
+the team id on the command line (`RA2_IOS_TEAM`, never in Git) and is a later
+step. `packaging/audit_ios_bundle.py` checks the bundle: an allowlist (the
+executable, Info.plist, SDL's licence, the signature), no game files, no
+libraries outside the system, and with `RA2_GAME_EXE` that no sampled piece of
+game.exe's code or resources is in the executable.
+First start: the app asks for the game folder once (Files' folder picker), copies
+the files the game reads (base MIX files, map packs and maps, INI/CSF/PKT files,
+game.exe and BINKW32.DLL; Yuri's Revenge files stay behind) into
+`Library/Application Support/RA2Native/GameData` with lower-case names (excluded
+from backups), checks them (the four base MIX files, a supported game.exe,
+BINKW32.DLL) and swaps them in by rename; later starts skip the picker.
+`RA2_NATIVE_IMPORT=<folder>` (tests: `SIMCTL_CHILD_RA2_NATIVE_IMPORT`) imports
+without the picker. The game's writes (RA2.INI, saved games) go to
+`Documents/Game`, visible in Files. Port lookups ignore case on the
+case-sensitive container volume, also in the write folder.
+iOS rules checked before the port started (Scout1247): no memory is mapped at
+fixed addresses (game.exe is read into an ordinary buffer), the executable has
+the standard 4 GB __PAGEZERO and segments (no -pagezero_size, -segaddr or
+-image_base), no page is writable and executable (no JIT; writable literals are
+plain __DATA), nothing loads code at run time (no dlopen; LoadLibraryA answers
+only comctl32's version from the port), and the only fork/exec (the Mac crash
+dialog) and /usr/bin/open (Show Log) are macOS-only in host_apple.mm.
 
 `historical/native-reconstruction/` stays preserved as reference (SDL3 choice,
 MIX/SHP readers usable as test oracles); its own simulation is not reused.
