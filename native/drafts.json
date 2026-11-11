@@ -1708,11 +1708,11 @@
    "origin": "build/class-work/Scout595/w/best_5befe0_95.68.cpp",
    "author": "Scout595",
    "draft": "native/drafts/005befe0.cpp",
-   "notes": "NATIVE edits: includes shared/session_state.hpp; Unknown_005cb8d0 and Unknown_00737060 renamed to their accepted names (Change_Scenario_Slots_005cb8d0, unknown_center_on_owner_737060). Scout1209 r9",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "notes": "NATIVE edits: includes shared/session_state.hpp; Unknown_005cb8d0 and Unknown_00737060 renamed to their accepted names (Change_Scenario_Slots_005cb8d0, unknown_center_on_owner_737060). Scout1209 r9 Scout1274 static review: both jump tables decoded; 0x5BF9B0 pre-call, message returns, command ids (slot combos, cancel, 0x588, chat 0x540, country/colour ids), map choice, 0x497 init, tooltip layout match; native handle edits intended",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c"
   },
   {
    "entry": "0x5CBF20",
@@ -1729,10 +1729,11 @@
    "origin": "build/class-work/Netshare247/c/best_5cbf20.cpp",
    "author": "Netshare247",
    "draft": "native/drafts/005cbf20.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "differs",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c",
+   "notes": "Scout1274 static review: the computer-entry and previous-computer blocks are if / else if (0x005CC608 jmp 0x005CC632); the draft ran both, so changing a slot from one AI difficulty to another reset it to -1/-1/-1. Fixed in native/drafts/005cbf20.cpp"
   },
   {
    "entry": "0x5C3FF0",
@@ -1749,11 +1750,11 @@
    "origin": "build/class-work/Netshare385/c/3ff0.cpp",
    "author": "Netshare385",
    "draft": "native/drafts/005c3ff0.cpp",
-   "notes": "NATIVE edit: defined under the callers' name Decode_Pub_Gameopt_005c3ff0. Scout1209 r9",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "notes": "NATIVE edit: defined under the callers' name Decode_Pub_Gameopt_005c3ff0. Scout1209 r9 Scout1274 static review: the L (slot names) non-observer branch fills the side combo only when a game mode is set and its slot 1 is false (0x005C4A13: test ecx; je); the draft tested == 0 ||. Fixed in native/drafts/005c3ff0.cpp. All received option values (map, credits, units, speed, flags, slots, AI table) matched",
+   "behaviour_verdict": "differs",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c"
   },
   {
    "entry": "0x6282D0",
@@ -1770,11 +1771,11 @@
    "origin": "build/class-work/Scout1174/keep/extract_ex2_5762.cpp",
    "author": "Scout1174",
    "draft": "native/drafts/006282d0.cpp",
-   "notes": "NATIVE edit (Scout1223 r19): records whose type, length, 0x1F data size or megamission slot/unit count run past the packet or the event stop the decode and are logged with the packet bytes (a stack overrun here aborted a two-Mac LAN game). NATIVE edit (Scout1209 r10): the type 0x1F data address is a 32-bit handle in the field at +0x07 (native/link/native_event_data.cpp) instead of the overlay's Data.Variable.Pointer, so EventClass keeps the original 0x6F-byte layout and wire format. A Fable lane works the exact match; src/ untouched.",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "notes": "NATIVE edit (Scout1223 r19): records whose type, length, 0x1F data size or megamission slot/unit count run past the packet or the event stop the decode and are logged with the packet bytes (a stack overrun here aborted a two-Mac LAN game). NATIVE edit (Scout1209 r10): the type 0x1F data address is a 32-bit handle in the field at +0x07 (native/link/native_event_data.cpp) instead of the overlay's Data.Variable.Pointer, so EventClass keeps the original 0x6F-byte layout and wire format. A Fable lane works the exact match; src/ untouched. Scout1274 static review: same on well-formed packets (size table 48 entries, 0x1F handle/size at +0x07/+0x0B, megamission lists, DoList add, returns); the native bounds checks never trip on valid data; relies on native_units.py making long 32-bit",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c"
   },
   {
    "entry": "0x626CB0",
@@ -1791,10 +1792,11 @@
    "origin": "build/class-work/Scout1181/keep/dsb_r2_7578.cpp",
    "author": "Scout1181",
    "draft": "native/drafts/00626cb0.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c",
+   "notes": "Scout1274 static review: body 0x626CB0-0x626F94 (741 B, one RET); loop bound, rectangle, colour thresholds, bar width and draw order match; the original reads Players[i]->ID before the Session.Type test (no effect)"
   },
   {
    "entry": "0x47AD00",
@@ -1811,11 +1813,11 @@
    "origin": "build/class-work/Scout1166/keep/place_veins_7839.cpp",
    "author": "Scout1166",
    "draft": "native/drafts/0047ad00.cpp",
-   "notes": "Scout1209 r16: reachable from Read_Scenario_INI (OverlayClass::unknown_func_5dc180) on maps with veins; the lane's overlay names mapped to current src/shared names.",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "notes": "Scout1209 r16: reachable from Read_Scenario_INI (OverlayClass::unknown_func_5dc180) on maps with veins; the lane's overlay names mapped to current src/shared names. Scout1274 static review: 16 call sites in order, Union argument order, OverlayIndex/OverlayData/+0x11C fields, skip rule and frame branch match (verdicts/0047ad00)",
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "Scout1274 (static: capstone disassembly + Ghidra vs draft)",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "aee5c0b5c"
   }
  ]
 }

@@ -611,7 +611,12 @@ void finger_event(SDL_TouchFingerEvent const &f, Uint32 type)
         window_to_game(wx, wy, &gx, &gy);
     }
     touch::set_screen(pic_w, pic_h, ra2port_menu_shown() ? 0 : pic_w - 168);
+    // When the finger moved, not when the game read the queue (Scout1274): taps queued during
+    // one long frame (menus pump seldom) were otherwise read at one time, and two separate
+    // quick taps became a two-finger tap. SDL's event timestamps share SDL_GetTicks' clock
+    // (nanoseconds); scripted fingers carry none.
     Uint64 now = SDL_GetTicks();
+    if (f.timestamp && f.timestamp / 1000000 <= now) now = f.timestamp / 1000000;
     if (type == SDL_EVENT_FINGER_DOWN) touch::finger_down(f.fingerID, gx, gy, now, touch_out);
     else if (type == SDL_EVENT_FINGER_MOTION) touch::finger_move(f.fingerID, gx, gy, now, touch_out);
     else touch::finger_up(f.fingerID, gx, gy, now, touch_out);
