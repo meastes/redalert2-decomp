@@ -35,6 +35,7 @@
 #include <unistd.h>
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "ra2port/game_builds.hpp"
@@ -525,7 +526,14 @@ bool setup_imported(void *native_window, bool force, std::string &data_dir, std:
     std::string dir = game_data_dir();
     const char *scripted = getenv("RA2_NATIVE_IMPORT");
     if (scripted && *scripted && (force || !imported_problem(dir).empty())) {
-        std::string error = import_game_files(scripted);
+        // A relative folder is in the app's Documents (a device test copies the files
+        // there: xcrun devicectl device copy to ... --destination "Documents/<folder>").
+        std::string source = scripted;
+        if (source[0] != '/') {
+            std::string writes = game_write_dir();
+            source = writes.substr(0, writes.rfind('/') + 1) + source;
+        }
+        std::string error = import_game_files(source);
         if (!error.empty()) fprintf(stderr, "app: RA2_NATIVE_IMPORT failed: %s\n", error.c_str());
     }
     std::string problem = force ? "import requested" : imported_problem(dir);
@@ -552,6 +560,68 @@ bool setup_imported(void *native_window, bool force, std::string &data_dir, std:
     data_dir = dir;
     game_exe = dir + "/game.exe";
     return true;
+}
+
+// ---- iOS: the in-game resolution from the screen (Scout1248) ----------------
+// The game's resolution in play is RA2.INI's [Video] ScreenWidth/ScreenHeight (the
+// menus are 800x600 whatever it says). On a phone it is the usable part of the
+// screen (hostos::usable_rect, points) divided by the interface scale the player
+// chose (1, 1.25 or 1.5), the width a multiple of 8, but never below 800x600: the
+// game keeps its 800x600 menus on the same primary surface, and a smaller one cut
+// them off (Scout1248, a 656x480 trial). Below that the same aspect is enlarged and
+// the picture scaled down to fit (on the iPhone Duo, 594x432 points clear: 824x600).
+void game_resolution(double usable_w, double usable_h, double scale, int &w, int &h)
+{
+    if (scale < 1) scale = 1;
+    double gw = usable_w / scale, gh = usable_h / scale;
+    if (gh < 600) { gw *= 600 / gh; gh = 600; }
+    if (gw < 800) { gh *= 800 / gw; gw = 800; }
+    w = ((int)(gw + 0.5)) & ~7;
+    h = ((int)(gh + 0.5)) & ~1;
+}
+// Writes ScreenWidth/ScreenHeight into the game's RA2.INI in its write folder
+// (made from the imported ra2.ini the first time), keeping every other line.
+void set_ini_resolution(std::string const &write_dir, std::string const &data_dir, int w, int h)
+{
+    std::string path = write_dir + "/RA2.INI";
+    std::vector<std::string> lines;
+    FILE *f = fopen(path.c_str(), "r");
+    if (!f) f = fopen((data_dir + "/ra2.ini").c_str(), "r");
+    if (f) {
+        char line[1024];
+        while (fgets(line, sizeof line, f)) {
+            size_t n = strlen(line);
+            while (n && (line[n - 1] == '\n' || line[n - 1] == '\r')) line[--n] = 0;
+            lines.push_back(line);
+        }
+        fclose(f);
+    }
+    std::string width = "ScreenWidth=" + std::to_string(w), height = "ScreenHeight=" + std::to_string(h);
+    bool in_video = false, have_video = false, wrote_w = false, wrote_h = false;
+    std::vector<std::string> out;
+    auto finish_video = [&]() {
+        if (!wrote_w) out.push_back(width);
+        if (!wrote_h) out.push_back(height);
+        wrote_w = wrote_h = true;
+    };
+    for (std::string const &line : lines) {
+        if (!line.empty() && line[0] == '[') {
+            if (in_video) finish_video();
+            in_video = !strcasecmp(line.c_str(), "[Video]");
+            have_video = have_video || in_video;
+        } else if (in_video && !strncasecmp(line.c_str(), "ScreenWidth=", 12)) { out.push_back(width); wrote_w = true; continue; }
+        else if (in_video && !strncasecmp(line.c_str(), "ScreenHeight=", 13)) { out.push_back(height); wrote_h = true; continue; }
+        out.push_back(line);
+    }
+    if (in_video) finish_video();
+    if (!have_video) { out.push_back("[Video]"); finish_video(); }
+    std::string tmp = path + ".tmp";
+    if (FILE *o = fopen(tmp.c_str(), "w")) {
+        for (std::string const &line : out) fprintf(o, "%s\r\n", line.c_str());
+        fclose(o);
+        rename(tmp.c_str(), path.c_str());
+        fprintf(stderr, "app: in-game resolution %dx%d (RA2.INI [Video])\n", w, h);
+    }
 }
 
 // ---- log file and crash dialog -----------------------------------------

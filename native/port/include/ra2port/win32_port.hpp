@@ -134,6 +134,12 @@ bool held();                 // the main thread is in the hold now
 void hold_if_paused();       // the queue reads call it when they find nothing
 // The game's clock: the monotonic clock less the time spent held (nanoseconds).
 uint64_t game_clock_ns();
+// Checkpoint saves (Scout1248): the host asks for one (the iOS app when it goes to
+// the background, and periodically); the game side takes the request at the end of
+// its next Main_Loop pass (ra2port_take_checkpoint, link/harness_save.cpp) and saves
+// a single-player or skirmish game. A pause requested with a checkpoint waits for it
+// up to one second before it holds the game.
+void request_checkpoint();
 
 // File-system operations on the game's behalf (Scout1209 diagnostics): counted
 // per kind for RA2_NATIVE_PERF_LOG, and slowed by RA2_NATIVE_FS_LATENCY_US

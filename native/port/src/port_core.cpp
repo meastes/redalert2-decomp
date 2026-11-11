@@ -336,7 +336,14 @@ std::mutex game_clock_lock;
 uint64_t held_since_ns = 0;      // monotonic time the hold began (0: not held)
 uint64_t held_total_ns = 0;      // time spent in earlier holds
 }
+std::atomic<bool> checkpoint_wanted{false};
+std::atomic<uint64_t> checkpoint_asked_ns{0};
 void request_pause(bool on) { pause_wanted = on; }
+void request_checkpoint()
+{
+    checkpoint_asked_ns = os::monotonic_ns();
+    checkpoint_wanted = true;
+}
 bool pause_requested() { return pause_wanted; }
 bool held() { return holding; }
 uint64_t game_clock_ns()
@@ -347,6 +354,9 @@ uint64_t game_clock_ns()
 void hold_if_paused()
 {
     if (!pause_wanted || holding) return;
+    // A checkpoint asked for with the pause is saved first (its Main_Loop pass ends
+    // after this read), unless no game takes it within a second (menus, movies).
+    if (checkpoint_wanted && os::monotonic_ns() - checkpoint_asked_ns < 1000000000u) return;
     const Host *h = host();
     {
         std::lock_guard<std::mutex> g(game_clock_lock);
@@ -372,6 +382,9 @@ void hold_if_paused()
 }
 
 }  // namespace ra2port
+
+// The game side's end of a Main_Loop pass takes a checkpoint request (Scout1248).
+extern "C" int ra2port_take_checkpoint(void) { return ra2port::checkpoint_wanted.exchange(false) ? 1 : 0; }
 
 extern "C" {
 DWORD GetLastError(void) { return ra2port::last_error; }

@@ -57,6 +57,20 @@ bool imports_game_files();
 // folder is readable (inside the picker's security scope), on the main thread.
 // False when no picker can be shown (macOS uses SDL's dialogs).
 bool pick_import_folder(void *native_window, void (*done)(void *user, const char *path), void *user);
+// The part of the window the game may draw in and take touches from (Scout1248):
+// the largest landscape rectangle, in window points, clear of the safe-area
+// insets and the device's reserved regions (the iPhone Duo's hinge and its
+// camera occlusion; UIView reserved regions, iOS 27.1). False where the whole
+// window is usable (macOS).
+struct Rect { double x, y, w, h; };
+bool usable_rect(void *native_window, Rect *out);
+// Audio-session interruptions (iOS: a call, Siri, another app's audio session):
+// the callback gets true when one begins and false when it ends, on the main
+// thread. Nothing elsewhere.
+void watch_audio_interruptions(void (*callback)(bool interrupted));
+// The device's memory footprint and thermal state, for the log (iOS: phys_footprint,
+// NSProcessInfo.thermalState); empty elsewhere.
+std::string device_report();
 // Excludes a file or folder from device backups (iOS: the imported game files,
 // which the user can import again). Nothing elsewhere.
 void exclude_from_backup(const char *path);

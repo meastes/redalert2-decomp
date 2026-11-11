@@ -80,7 +80,10 @@ def system_exports(sdk='', frameworks=('Foundation', 'AppKit'), libs=()):
     # A sanitizer build (-fsanitize=address/undefined) links the toolchain's
     # runtime dylib: its entry points are not unrecovered code.
     clang_rt = subprocess.run(['xcrun', 'clang', '--print-resource-dir'], capture_output=True, text=True).stdout.strip()
-    for lib in glob.glob(clang_rt + '/lib/darwin/libclang_rt.*san_osx_dynamic.dylib'):
+    # The compiler's builtins (libclang_rt.osx/ios/iossim.a: __isPlatformVersionAtLeast
+    # behind @available, the host's .mm; Scout1248) are linked by the driver.
+    rt_libs = [clang_rt + '/lib/darwin/libclang_rt.%s.a' % os_name for os_name in ('osx', 'ios', 'iossim')]
+    for lib in glob.glob(clang_rt + '/lib/darwin/libclang_rt.*san_osx_dynamic.dylib') + [l for l in rt_libs if os.path.exists(l)]:
         out = subprocess.run(['nm', '-gU', lib], capture_output=True, text=True).stdout
         names.update(l.split()[-1] for l in out.splitlines() if l.strip())
     return names
