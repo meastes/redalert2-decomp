@@ -1698,8 +1698,6 @@ alignas(16) unsigned char ra2_orig_0536[224] __asm__("_unknown_score_controls_7d
 // row	_ladder_number_format_007d1598	0x007D1598	8	bytes	ladder_number_format_007d1598	src/recovered/header_statics/0073a6f0/HeaderStatics_diagonal_init_0073a6f0.cpp
 alignas(16) unsigned char ra2_orig_0537[16] __asm__("_PTR_LAB_007d1598");
 __asm__(".globl _ladder_number_format_007d1598\n.set _ladder_number_format_007d1598, _PTR_LAB_007d1598\n");
-// row	_CategoryNames	0x007D17E0	88	ptrs	CategoryNames	src/recovered/header_statics/006b4300/HeaderStatics_diagonal_init_006b4300.cpp
-alignas(16) unsigned char ra2_orig_0538[176] __asm__("_CategoryNames");
 // row	_PipNames	0x007D1970	40	rec:p4	PipNames	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
 alignas(16) unsigned char ra2_orig_0539[80] __asm__("_PipNames");
 // row	_PipScaleNames	0x007D1998	32	rec:p4	PipScaleNames	src/recovered/header_statics/0058f320/HeaderStatics_empty_rect_init_0058f320.cpp
@@ -6360,7 +6358,6 @@ extern "C" const ra2_original_global ra2_original_globals[] = {
     {ra2_orig_0535, 0x007D1484u, 32u, 0},
     {ra2_orig_0536, 0x007D1498u, 212u, 0},
     {ra2_orig_0537, 0x007D1598u, 8u, 1},
-    {ra2_orig_0538, 0x007D17E0u, 88u, 2},
     {ra2_orig_0539, 0x007D1970u, 40u, 0x123u},
     {ra2_orig_0540, 0x007D1998u, 32u, 0x123u},
     {ra2_orig_0541, 0x007D19B8u, 176u, 0x123u},
@@ -8072,7 +8069,6 @@ extern "C" const ra2_original_place ra2_original_storage[] = {
     {0x007D1484u, 32u, ra2_orig_0535, 0},
     {0x007D1498u, 212u, ra2_orig_0536, 0},
     {0x007D1598u, 4u, ra2_orig_0537, 1},
-    {0x007D17E0u, 88u, ra2_orig_0538, 1},
     {0x007D1970u, 4u, ra2_orig_0539, 0},
     {0x007D1998u, 4u, ra2_orig_0540, 0},
     {0x007D19B8u, 4u, ra2_orig_0541, 0},
