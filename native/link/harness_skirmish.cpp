@@ -265,6 +265,7 @@ bool Native_Skirmish_Menu_Bypass()
 void Native_Harness_Orders(int frame);   // harness_orders.cpp
 void Native_Harness_Input(int frame);    // harness_input.cpp
 void Native_Harness_Save(int frame);     // harness_save.cpp
+void Native_Checkpoint();               // harness_save.cpp (host checkpoints)
 void Native_Harness_Event_Test(int frame);   // harness_event_test.cpp (RA2_NATIVE_EVENT_TEST)
 void Native_Harness_Theme_Test(int frame);   // harness_theme_test.cpp (RA2_NATIVE_THEME_TEST)
 // RA2_NATIVE_FILE_DUMP="<name>:<out path>[;...]" (Scout1236, test scaffolding): at the
@@ -374,6 +375,7 @@ bool Native_Main_Loop_Seam()
         Native_Harness_Orders(frames_done);
         Native_Harness_Input(frames_done);
         Native_Harness_Save(frames_done);
+        Native_Checkpoint();
         Native_Harness_Event_Test(frames_done);
         Native_Harness_File_Dump(frames_done);
         Native_Harness_Theme_Test(frames_done);

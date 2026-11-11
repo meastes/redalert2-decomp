@@ -20,6 +20,9 @@
 #elif TARGET_OS_IOS
 #import <UIKit/UIKit.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
+#import <AVFAudio/AVFAudio.h>
+#include <mach/mach.h>
+#include <stdio.h>
 #endif
 
 namespace hostos {
@@ -144,6 +147,9 @@ bool post_system_keys(void *native_window, const char *text)
 
 bool pick_import_folder(void *, void (*)(void *, const char *), void *) { return false; }
 bool imports_game_files() { return false; }
+bool usable_rect(void *, Rect *) { return false; }
+void watch_audio_interruptions(void (*)(bool)) {}
+std::string device_report() { return ""; }
 
 #elif TARGET_OS_IOS
 // ---- iOS -------------------------------------------------------------------
@@ -224,6 +230,72 @@ RA2ImportPicker *active_picker = nil;
 @end
 
 namespace hostos {
+
+// The largest rectangle of `area` that avoids `obstacle`: the area itself when
+// they do not meet, else the biggest of the four strips beside the obstacle
+// (landscape strips first when sizes tie).
+static CGRect clear_of(CGRect area, CGRect obstacle)
+{
+    CGRect cut = CGRectIntersection(area, obstacle);
+    if (CGRectIsNull(cut) || CGRectIsEmpty(cut)) return area;
+    CGRect strips[4] = {
+        CGRectMake(area.origin.x, area.origin.y, CGRectGetMinX(cut) - area.origin.x, area.size.height),   // left
+        CGRectMake(CGRectGetMaxX(cut), area.origin.y, CGRectGetMaxX(area) - CGRectGetMaxX(cut), area.size.height),   // right
+        CGRectMake(area.origin.x, area.origin.y, area.size.width, CGRectGetMinY(cut) - area.origin.y),    // above
+        CGRectMake(area.origin.x, CGRectGetMaxY(cut), area.size.width, CGRectGetMaxY(area) - CGRectGetMaxY(cut)),   // below
+    };
+    CGRect best = CGRectZero;
+    for (CGRect r : strips) {
+        if (r.size.width <= 0 || r.size.height <= 0) continue;
+        double a = r.size.width * r.size.height, b = best.size.width * best.size.height;
+        if (a > b || (a == b && r.size.width >= r.size.height)) best = r;
+    }
+    return best;
+}
+
+bool usable_rect(void *native_window, Rect *out)
+{
+    UIWindow *window = (__bridge UIWindow *)native_window;
+    UIView *view = window.rootViewController.view;
+    if (!view) return false;
+    CGRect area = UIEdgeInsetsInsetRect(view.bounds, view.safeAreaInsets);
+    if (@available(iOS 27.1, *)) {
+        for (UIViewReservedRegionKind *kind in @[[UIViewReservedRegionKind occlusionRegionKind], [UIViewReservedRegionKind divisionRegionKind]])
+            for (UIViewReservedRegion *region in [view reservedRegionsOfKind:kind])
+                if (region.active) area = clear_of(area, region.frame);
+    }
+    CGRect in_window = [view convertRect:area toView:nil];
+    *out = Rect{in_window.origin.x, in_window.origin.y, in_window.size.width, in_window.size.height};
+    return true;
+}
+
+std::string device_report()
+{
+    task_vm_info_data_t info = {};
+    mach_msg_type_number_t count = TASK_VM_INFO_COUNT;
+    unsigned long long footprint = task_info(mach_task_self(), TASK_VM_INFO, (task_info_t)&info, &count) == KERN_SUCCESS ? info.phys_footprint : 0;
+    const char *thermal = "unknown";
+    switch (NSProcessInfo.processInfo.thermalState) {
+    case NSProcessInfoThermalStateNominal: thermal = "nominal"; break;
+    case NSProcessInfoThermalStateFair: thermal = "fair"; break;
+    case NSProcessInfoThermalStateSerious: thermal = "serious"; break;
+    case NSProcessInfoThermalStateCritical: thermal = "critical"; break;
+    }
+    char text[96];
+    snprintf(text, sizeof text, "memory %llu MB, thermal %s", footprint >> 20, thermal);
+    return text;
+}
+
+void watch_audio_interruptions(void (*callback)(bool))
+{
+    static id observer = nil;
+    if (observer || !callback) return;
+    observer = [NSNotificationCenter.defaultCenter addObserverForName:AVAudioSessionInterruptionNotification object:nil
+                                                                 queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
+        NSUInteger type = [note.userInfo[AVAudioSessionInterruptionTypeKey] unsignedIntegerValue];
+        callback(type == AVAudioSessionInterruptionTypeBegan);
+    }];
+}
 
 bool pick_import_folder(void *native_window, void (*done)(void *, const char *), void *user)
 {

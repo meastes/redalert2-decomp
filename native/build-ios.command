@@ -6,14 +6,17 @@
 #   native/build-ios.command [simulator|device] [CMake options]
 # Xcode is used through DEVELOPER_DIR for this command only (never xcode-select,
 # never a licence acceptance). The Simulator build is signed ad hoc. A device
-# build needs the user's team id in RA2_IOS_TEAM, given on the command line and
-# never stored in Git (the device pass is a later step).
+# build is signed with the user's team id in RA2_IOS_TEAM, given on the command
+# line and never stored in Git (packaging/ios_sign.py: a development profile and
+# identity Xcode already made; none is created here). Install with
+#   xcrun devicectl device install app --device <udid> build/ios-device/RA2.app
 #
 # Ninja, not Xcode's generator: the link closure and the duplicate weakening
 # read the objects' paths at build time (native/CMakeLists.txt), which Xcode's
 # generator leaves as $(CURRENT_ARCH)/$(EFFECTIVE_PLATFORM_NAME) placeholders.
 #
-# No build type: the same compiler options as the Mac app's build (native/README.md).
+# Optimised with -O2 (RA2_IOS_OPT; Scout1248: the Mac tree at -O2 passes the census
+# and the skirmish like the -O0 build); no build type, so no NDEBUG.
 #
 # SDL: RA2_SDL_SOURCE, else private/vendor/SDL3-3.4.2 (extracted from
 # private/vendor/SDL3-3.4.2.tar.gz after its SHA-256 is checked). This script
@@ -51,15 +54,17 @@ sdl=$(cd "$sdl" && pwd)
 
 config=(-S native -B "$build" -G Ninja -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT="$sdk"
   -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET="${RA2_IOS_MIN:-17.0}"
-  -DRA2_NATIVE_SUBSYSTEM=all -DRA2_NATIVE_LINK_CLOSURE=ON -DRA2_NATIVE_SDL_SOURCE="$sdl")
+  -DRA2_NATIVE_SUBSYSTEM=all -DRA2_NATIVE_LINK_CLOSURE=ON -DRA2_NATIVE_SDL_SOURCE="$sdl"
+  -DCMAKE_C_FLAGS="${RA2_IOS_OPT--O2}" -DCMAKE_CXX_FLAGS="${RA2_IOS_OPT--O2}" -DCMAKE_OBJCXX_FLAGS="${RA2_IOS_OPT--O2}")
 cmake "${config[@]}" "$@"
 cmake --build "$build" --target ra2-native
 app="$build/RA2.app"
 if [[ "$platform" == simulator ]]; then
   codesign --force --sign - --timestamp=none "$app"
 elif [[ -n "${RA2_IOS_TEAM:-}" ]]; then
-  echo "build-ios: device signing (team ${RA2_IOS_TEAM:0:2}…) is the device pass's step: not done here" >&2
-  exit 1
+  # The user's own device: a development profile of the team and its identity
+  # (packaging/ios_sign.py; RA2_IOS_PROFILE names another profile).
+  python3 -I "$here/packaging/ios_sign.py" "$app" --team "$RA2_IOS_TEAM" ${RA2_IOS_PROFILE:+--profile "$RA2_IOS_PROFILE"}
 else
   echo "build-ios: device build left unsigned (set RA2_IOS_TEAM on the command line for the device pass)"
 fi

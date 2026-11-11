@@ -906,6 +906,40 @@ BINKW32.DLL) and swaps them in by rename; later starts skip the picker.
 without the picker. The game's writes (RA2.INI, saved games) go to
 `Documents/Game`, visible in Files. Port lookups ignore case on the
 case-sensitive container volume, also in the write folder.
+**Touch, layout and lifecycle (Scout1248).** Touches make their own gestures
+(`platform/sdl/touch.cpp`; SDL's mouse-from-touch is off): a tap is a left click; a
+swipe over the map pans it (`ra2_native_scroll_map`), over the sidebar it turns the
+wheel; holding about 400 ms and then dragging draws a selection box (the drag's moves
+wait until the game has seen the button held); holding and releasing on the map, holding
+on a sidebar cameo, and a two-finger tap are right clicks. A touch never leaves the
+pointer within 10 pixels of the picture's edge (no edge scrolling from touches). A column
+of toggles at the left of the usable area holds Ctrl (FIRE: force fire), Alt (MOVE: force
+move) and Shift (ADD: add to the selection) while on, shows the keyboard (KEYS; it also
+appears while an edit control has the focus, `ra2port_text_input_wanted`) and picks the
+interface scale (1x, 1.25x, 1.5x; next start). Input scripts take `tdown|tmove|tup X Y
+[finger]`; `RA2_NATIVE_TOUCH_UI=1` shows the toggles on the Mac.
+The picture is drawn into the largest landscape rectangle clear of the safe area and the
+device's reserved regions (`hostos::usable_rect`; the renderer no longer uses SDL's logical
+presentation, the host converts coordinates itself). The in-game resolution (RA2.INI
+[Video], written before the game starts) is that rectangle divided by the scale, at least
+800x600 (the menus share the primary surface: 656x480 cut them off); on the iPhone Duo
+(594x432 points clear in the Simulator) it is 824x600 at every scale.
+The host pause's reasons are combined (`update_pause`): the background (an SDL event
+watch, so it takes effect before the game reads its queue again), the focus lost, a
+folded or upright device (usable area under 480x320 points or portrait; a note is drawn
+instead of the game) and audio-session interruptions (`hostos::watch_audio_interruptions`).
+Checkpoints (`ra2port::request_checkpoint`; link/harness_save.cpp `Native_Checkpoint`): when
+the app goes to the background, and every 3 minutes of play, the end of the Main_Loop pass
+saves CHECKPT.SAV ("Checkpoint", listed by Load Saved Game, read by the Mac app too) unless
+a network game runs; a pause asked for with a checkpoint waits for it up to a second.
+`RA2_NATIVE_CHECKPOINT_SECONDS=N` sets the period (tests: also on the Mac). Every 30 s of
+play the log gets the frame rate and, on iOS, memory footprint and thermal state.
+The iOS build is optimised at -O2 (`RA2_IOS_OPT`); the Mac tree at -O2 passes the census.
+Two template members that only -O0 builds emitted out of line are instantiated in
+`link/template_instances*.cpp`. Device builds: `RA2_IOS_TEAM=<team> native/build-ios.command
+device` signs with an existing development profile and identity (`packaging/ios_sign.py`),
+then `xcrun devicectl device install app --device <udid> build/ios-device/RA2.app`.
+
 iOS rules checked before the port started (Scout1247): no memory is mapped at
 fixed addresses (game.exe is read into an ordinary buffer), the executable has
 the standard 4 GB __PAGEZERO and segments (no -pagezero_size, -segaddr or
