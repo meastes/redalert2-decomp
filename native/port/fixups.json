@@ -2474,6 +2474,24 @@
    "old": "class UnknownA3D29CView {\npublic:\n    virtual void unknown_slot0();",
    "new": "class UnknownA3D29CView {\npublic:\n    virtual ~UnknownA3D29CView();   /* NATIVE: slot 0 is the mode's virtual destructor (two arm64 vtable entries) */",
    "why": "Native only (Scout1288): the game mode object at 0x00A3D29C (the session's Mode, a MultiplayerGameMode) has a virtual destructor in slot 0 (VC6: one scalar deleting destructor entry). This view lists slot 0 as a plain virtual; under the arm64 (Itanium) C++ ABI a virtual destructor takes two vtable entries, so through the view slot N reached the real class's slot N-1 (HouseClass 0x004EC5E0's slot 1 query reached the destructor's first entry) once unknown_session_a3d29c is bound to the session's Mode (member_aliases.tsv). Declaring slot 0 as the virtual destructor keeps every later slot on the original's index. Nothing calls slot 0 through the view."
+  },
+  {
+   "source": "src/shared/radsite.hpp",
+   "old": "    virtual void unknown_slot7();\n    virtual void unknown_slot8();",
+   "new": "    virtual void unknown_slot7();\n    virtual void native_what_am_i_pad(); virtual void native_fetch_id_pad(); virtual void native_create_id_pad(); virtual void native_notice_sink_pad(); virtual void native_notice_source_pad();   /* NATIVE: the real AbstractClass's secondary-base overriders (arm64 vtable) */\n    virtual ~RadSiteCell();   /* NATIVE: slot 8 is the cell's virtual destructor (two arm64 entries) */",
+   "why": "Native only (Scout1288): RadSiteCell, RadSiteClass's plain-virtual view of the map's CellClass (Get_Rad_Level_At 0x006379B0 and 0x00637640 call Center_Coord, slot 18) (an AbstractClass). VC6 lays AbstractClass's primary vtable out as the eight IPersistStream entries, the destructor (slot 8), Init, Detach, ... Center_Coord (slot 18). Under the arm64 (Itanium) ABI the real class's primary vtable also holds the overriders of its secondary bases (IRTTITypeInfo What_Am_I, Fetch_ID, Create_ID; INoticeSink, INoticeSource) before the destructor, and the destructor takes two entries, so VC6 slot n >= 9 is native entry n + 6 (dumped with -fdump-vtable-layouts: CellClass::Center_Coord is entry 24). Through this view slot 18 reached Size_Of. The native view declares the five secondary-base entries and the destructor where the real class has them; every view slot keeps the original's index."
+  },
+  {
+   "source": "src/shared/map_cell.hpp",
+   "old": "    virtual ~CellClass();           // slot 8 (0x00470E80 is the destructor proper)",
+   "new": "    virtual void native_what_am_i_pad(); virtual void native_fetch_id_pad(); virtual void native_create_id_pad(); virtual void native_notice_sink_pad(); virtual void native_notice_source_pad();   /* NATIVE: the real AbstractClass's secondary-base overriders (arm64 vtable) */\n    virtual ~CellClass();           // slot 8 (0x00470E80 is the destructor proper)",
+   "why": "Native only (Scout1288): map_cell.hpp's CellClass stand-in (seed units on shared/ghidra_types.hpp), a plain-virtual view of the map's CellClass (an AbstractClass). VC6 lays AbstractClass's primary vtable out as the eight IPersistStream entries, the destructor (slot 8), Init, Detach, ... Center_Coord (slot 18). Under the arm64 (Itanium) ABI the real class's primary vtable also holds the overriders of its secondary bases (IRTTITypeInfo What_Am_I, Fetch_ID, Create_ID; INoticeSink, INoticeSource) before the destructor, and the destructor takes two entries, so VC6 slot n >= 9 is native entry n + 6 (dumped with -fdump-vtable-layouts: CellClass::Center_Coord is entry 24). Through this view slot 18 reached Size_Of. Its slot 8 is already the destructor; the native view adds the five secondary-base entries before it where the real class has them; every view slot keeps the original's index."
+  },
+  {
+   "source": "src/shared/anim.hpp",
+   "old": "class UnknownPaletteSource {\npublic:\n    virtual void unknown_slot0();",
+   "new": "class UnknownPaletteSource {\npublic:\n    virtual ~UnknownPaletteSource();   /* NATIVE: slot 0 is DynamicVectorClass's virtual destructor (two arm64 entries) */",
+   "why": "Native only (Scout1288): PaletteName::Load 0x00603380 returns a DynamicVectorClass<ColorScheme *> (the scheme table's list); AnimClass::Load 0x00422C30 calls its slot 6 (VectorClass::Fetch) through this view. VectorClass's slot 0 is its virtual destructor, two arm64 vtable entries, so through the view slot 6 reached ID(T const &) (native entry 6) and the loaded animation's colour scheme was an index read as a pointer. Declaring slot 0 as the destructor keeps slot 6 on Fetch. Nothing calls slot 0 through the view."
   }
  ]
 }
