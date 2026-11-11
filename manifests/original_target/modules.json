@@ -216,5 +216,14 @@
   "notes": [
    "Open(char const *, int) at 0x401980 and the scalar deleting destructor at 0x4019A0 are this unit's rows whose kept copies the linker placed outside the module's range"
   ]
+ },
+ "pipe": {
+  "source": "src/recovered/pipe.cpp",
+  "header": "src/shared/pipe.hpp",
+  "twin": "mischa85/RedAlert2 src/pipe.cpp (exact target, adopted text); TibSun pipe.cpp; ra2-decomp pipe.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The private copy constructor and assignment the template declares are not declared (not tried this round)"
+  ]
  }
 }
