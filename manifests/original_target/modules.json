@@ -92,5 +92,14 @@
   "header_gaps": [
    "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
   ]
+ },
+ "blowpipe": {
+  "source": "src/recovered/blowpipe.cpp",
+  "header": "src/shared/blow_pipe.hpp",
+  "twin": "mischa85/RedAlert2 src/blowpipe.cpp (exact target, adopted text); TibSun blowpipe.cpp; ra2-decomp blowpipe.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
+  ]
  }
 }
