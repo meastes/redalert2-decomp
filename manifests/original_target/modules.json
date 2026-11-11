@@ -140,5 +140,19 @@
   "source_gaps": [
    "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
   ]
+ },
+ "facing": {
+  "source": "src/recovered/facing.cpp",
+  "header": "src/shared/facing.hpp",
+  "twin": "mischa85/RedAlert2 src/facing.cpp (exact target; this file keeps the accepted bodies); TibSun facing.cpp; ra2-decomp facing.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The directions are UnknownFacingDir, not DirType: the face module (DirType and its per-unit macros) is not converted",
+   "The members are 16-bit values with padding words, not DirType: retyping them changes Print_CRCs (4 bytes)",
+   "Is_Rotating_CW/CCW return char, not bool, and Difference stays const (the template forms were only tried together with the retyped members)"
+  ],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (the twin text needs DirType)"
+  ]
  }
 }

@@ -4,8 +4,8 @@
     "id": "population-4325",
     "inventory_sha256": "f7ddb0b6b92bf7dd251e04394e53c5f3a442a680a103437bef94a8752db862b8",
     "gaps_sha256": "b1744b441d9fceece2cf859d039bac44c5a258fd3868c2929580b1a2c3f9cf04",
-    "historical_population_sha256": "fb64bb1807befb18576b10d73a30195ad990510bbf6af24faf6384a352136358",
-    "historical_acceptance_sha256": "df2e722ad726f1aa2f04bc51fdac0f291062004bff1cc7f9dbf37e6475128fb7"
+    "historical_population_sha256": "e2421046115b85498cf466762f4ff199a2c855138fb5bead2b6e7f6bf7bd6209",
+    "historical_acceptance_sha256": "0a418dd5fbb17b7f04c10dd645bfe39dd7f83e9eb29fb53e94a25bddac4906dd"
   },
   "references": {
     "__real@8@40078000000000000000": 7972608,
@@ -13287,7 +13287,7 @@
     "_unknown_uuid_ILocomotion_7ce600": 8185344,
     "?Init@AircraftClass@@UAEXXZ": 4275360,
     "?unknown_AircraftClass_list_a40398@@3V?$DynamicVectorClass@PAVAircraftClass@@@@A": 10748824,
-    "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
+    "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z": 4950800,
     "?unknown_4ea970@HouseClass@@QAEXPAVTechnoClass@@@Z": 5155184,
     "?unknown_6d3040@TechnoClass@@QAEXPAV1@@Z": 7155776,
     "?QueryInterface@AircraftClass@@UAGJABUGUID@@PAPAX@Z": 4276128,
@@ -16820,10 +16820,10 @@
     "?Load@FactoryClass@@UAGJPAUIStream@@@Z": 4954688,
     "??_GFactoryClass@@UAEPAXI@Z": 4955968,
     "?Action@EditClass@@UAEHIAAI@Z": 4926272,
-    "?unknown_4b8c80@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951168,
-    "?Is_Turning_Positive@FacingClass@@QBEDXZ": 4951232,
-    "?Is_Turning_Negative@FacingClass@@QBEDXZ": 4951296,
-    "?Difference_To_Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
+    "?Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951168,
+    "?Is_Rotating_CW@FacingClass@@QBEDXZ": 4951232,
+    "?Is_Rotating_CCW@FacingClass@@QBEDXZ": 4951296,
+    "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@XZ": 4951360,
     "?Difference@FacingClass@@QBE?AUUnknownFacingDir@@ABU2@@Z": 4951520,
     "??0?$List@PAUINISection@INIClass@@@@QAE@XZ": 4788208,
     "??0?$IndexClass@HPAUINISection@INIClass@@@@QAE@XZ": 4788416,
@@ -24528,7 +24528,7 @@
         {
           "offset": 254,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4292601358
@@ -24782,7 +24782,7 @@
           "resolved": 11272028
         }
       ],
-      "source_sha256": "bc34a4acb9f146e0baf864dc64d59d30e9034ce9884a55a8c278296d9911aa4e",
+      "source_sha256": "d61d3a5c1d1bcb1e486ac03b319ce680436f1b61b9b029329d65ad3b4482c166",
       "source": "src/recovered/classes/UnitClass/UnitClass_constructor_006fa400.cpp",
       "population": "population-4325",
       "padding_sha256": "ab16a4264a14a2fd326c262e20ab7a8d0e67bc1658371fe45c446f311cdb6dbd",
@@ -24926,7 +24926,7 @@
         {
           "offset": 51,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4292592025
@@ -24964,7 +24964,7 @@
           "resolved": 10751276
         }
       ],
-      "source_sha256": "4d5e8ef7961d563ba8f4d6b1ea06bf646fced7cffb5e6ddf7325f809e4f92035",
+      "source_sha256": "5e4438bc7434dc7e97c9e23667a269ca0d6d4d3f135118d632e3dd398373db7e",
       "source": "src/recovered/classes/UnitClass/UnitClass_Unlimbo_006fc940.cpp",
       "population": "population-4325",
       "padding_sha256": "9e8376b4aa602de084708bf231f7ab5bd700e3d623bcf47a3851ce49cbe46f08",
@@ -28690,7 +28690,7 @@
         {
           "offset": 321,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4292596027
@@ -28752,7 +28752,7 @@
           "resolved": 4292596209
         }
       ],
-      "source_sha256": "fabcca878f1ea8bff8e58fd37ba050a455d74a4fbcd6a657b5de4f946b5bea9b",
+      "source_sha256": "fd6dae7a60a4b6942bcbcef2e8d915360bab835ac05932fe86843eaefdddcdd4",
       "source": "src/recovered/classes/UnitClass/UnitClass_unknown_6fb890_006fb890.cpp",
       "population": "population-4325",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -28943,7 +28943,7 @@
         {
           "offset": 553,
           "kind": 20,
-          "symbol": "?unknown_4b8c80@FacingClass@@QBE?AUUnknownFacingDir@@XZ",
+          "symbol": "?Desired@FacingClass@@QBE?AUUnknownFacingDir@@XZ",
           "target": 4951168,
           "addend": 0,
           "resolved": 4292595139
@@ -29061,7 +29061,7 @@
           "resolved": 7323370
         }
       ],
-      "source_sha256": "e9f37d2c7fe77d40cf2cb17009e70dc0a3f7ec17e1418db3f2b004288e4236d1",
+      "source_sha256": "7fd038409e2c08efd22465ecfa9bb4bcced7090dad33364de219d448a7298f3d",
       "switch_data_bytes": 48,
       "source": "src/recovered/classes/UnitClass/UnitClass_unknown_6fbc90_006fbc90.cpp",
       "population": "population-4325",
@@ -32211,7 +32211,7 @@
         {
           "offset": 1088,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4292585228
@@ -32281,7 +32281,7 @@
           "resolved": 619390
         }
       ],
-      "source_sha256": "cb703421972923a206de0e61661fdd3c23aaf595070d147d4bcfbc8462bb999b",
+      "source_sha256": "aee2039b16a91ccf4ffe52336f6898efa5b153eae8df4ac31ce2175de7b1c6f9",
       "source": "src/recovered/classes/UnitClass/UnitClass_unknown_6fdfc0_006fdfc0.cpp",
       "population": "population-4325",
       "padding_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -34089,7 +34089,7 @@
         {
           "offset": 1347,
           "kind": 20,
-          "symbol": "?Set_Current@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
+          "symbol": "?Set@FacingClass@@QAE_NABUUnknownFacingDir@@@Z",
           "target": 4950800,
           "addend": 0,
           "resolved": 4292575257
@@ -34239,7 +34239,7 @@
           "resolved": 4294765561
         }
       ],
-      "source_sha256": "f5dd9a9ca7d9bded1ec23dcf51438bb69f2d75b8c90fd688152828bb81c047d3",
+      "source_sha256": "a59639433afaaf28a405c3f0180c8c4329164533a7488abacfac79ca9985bb26",
       "source": "src/recovered/classes/UnitClass/UnitClass_unknown_slot311_007005b0.cpp",
       "population": "population-4325",
       "padding_sha256": "e61d6a793b42951d4e466a18683567c9011cd840b03559c0cc9e94c761995098",
