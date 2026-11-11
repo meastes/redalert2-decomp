@@ -47,5 +47,14 @@
   "header": "src/shared/buffer_class.hpp",
   "twin": "mischa85/RedAlert2 src/buffer.cpp (exact target, adopted text); TibSun buffer.cpp; ra2-decomp buffer.cpp (YR)",
   "data": []
+ },
+ "shapipe": {
+  "source": "src/recovered/shapipe.cpp",
+  "header": "src/shared/sha_pipe.hpp",
+  "twin": "mischa85/RedAlert2 src/shapipe.cpp (exact target, adopted text); TibSun shapipe.cpp; ra2-decomp shapipe.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
+  ]
  }
 }
