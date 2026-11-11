@@ -1246,10 +1246,11 @@
    "origin": "build/class-work/Sidebar361/w/rc_0.cpp",
    "author": "Sidebar361",
    "draft": "native/drafts/006802d0.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "differs",
+   "behaviour_checked_by": "codex4 r558",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381",
+   "notes": "codex4 r558: the original clears only the removed icon snapshot id/type (+0x00/+0x04); the draft assigned UnknownBuildable30(), which VC6 leaves indeterminate (fixed; natively value-initialisation zeroed the whole entry)."
   },
   {
    "entry": "0x4718B0",
@@ -1328,10 +1329,11 @@
    "author": "Scout612",
    "draft": "native/drafts/00500aa0.cpp",
    "adapted": "its own unit",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r560",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381",
+   "notes": "codex4 r560: same callbacks in the VC6 caller; C4Delay double(1/900) counts down to 0 in the original and 1 in the portable model (x87 64-bit-significand original vs a 53-bit portable model; shared native FP follow-up with r556/r557/r560/r562)."
   },
   {
    "entry": "0x427370",
@@ -1349,10 +1351,11 @@
    "author": "Scout965 (keep/a0.cpp 78.55; native adaptation Scout1103)",
    "draft": "native/drafts/00427370.cpp",
    "adapted": "its own unit: population macros at the top; the lane's private path_estimator.hpp queue helpers and +0x30/+0x34 names spelled in the file; Map.Cells through link/behaviour_m10_map.cpp",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "differs",
+   "behaviour_checked_by": "codex4 r561",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381",
+   "notes": "codex4 r561: the original INC at 0x00427939 overwrites the score-compare ZF, so with a valid queue count it always queues the prior temporary node; the draft compared scores (fixed to the original rule)."
   },
   {
    "entry": "0x4370E0",
@@ -1390,10 +1393,11 @@
    "author": "Scout1104 (Scout1101 89.52 and Scout1099 74.48 before it)",
    "draft": "native/drafts/0071e220.cpp",
    "adapted": "its own unit: population macros spelled at the top",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r562",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381",
+   "notes": "codex4 r562: same in equal-precision callers; Rules.PathDelay double(1/900) gives 0 retry ticks in the original and 1 in the portable model (x87 64-bit-significand original vs a 53-bit portable model; shared native FP follow-up with r556/r557/r560/r562)."
   },
   {
    "entry": "0x566340",
@@ -1453,10 +1457,11 @@
    "author": "Scout1127 (54.23, shape 93.54; earlier Scout1123 49.78, Scout588/Scout1000 37.95, Scout1005 53.12 text not kept)",
    "draft": "native/drafts/0060bb70.cpp",
    "adapted": "its own unit; text unchanged",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r557",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381",
+   "notes": "codex4 r557: same in the VC6 caller under equal FP precision; a float-precision case (interval 4.0f, slowdown 2^-24) ends the smoke in the original and not in the portable model (x87 64-bit-significand original vs a 53-bit portable model; shared native FP follow-up with r556/r557/r560/r562)."
   },
   {
    "entry": "0x4ECA50",
@@ -1474,10 +1479,11 @@
    "author": "Scout705 rz3 (Scout1046 rescore; House204 before)",
    "draft": "native/drafts/004eca50.cpp",
    "adapted": "its own unit; text unchanged",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "cannot tell",
+   "behaviour_checked_by": "codex4 r556",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "6eb7f5f04da51f5c6b5d837933af4592602f0524",
+   "notes": "codex4 r556: same as the original in the VC6 caller under equal FP precision; the native question is precision: BaseCenter(2560,2560,0), radius 768 picks (9,13) in the original, (10,13) in the portable model (x87 64-bit-significand original vs a 53-bit portable model; shared native FP follow-up with r556/r557/r560/r562)."
   },
   {
    "entry": "0x617340",
@@ -1517,10 +1523,10 @@
    "author": "Scout620/Scout1075",
    "draft": "native/drafts/004994d0.cpp",
    "adapted": "RadarClass slot 51 through a link adapter (Native_Radar_Cell_At), unknown_a40d13 spelled Debug_Map; joined to Passes_Shroud_Check 0x00499390's unit",
-   "behaviour_verdict": null,
-   "behaviour_checked_by": null,
-   "behaviour_checked_date": null,
-   "behaviour_checked_head": null
+   "behaviour_verdict": "same",
+   "behaviour_checked_by": "codex4 r559",
+   "behaviour_checked_date": "2026-11-11",
+   "behaviour_checked_head": "8f7ead839468473a5e7a15519bb62644f2dc2381"
   },
   {
    "entry": "0x45F710",
