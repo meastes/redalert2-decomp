@@ -83,5 +83,14 @@
   "header_gaps": [
    "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
   ]
+ },
+ "blwstraw": {
+  "source": "src/recovered/blwstraw.cpp",
+  "header": "src/shared/blow_straw.hpp",
+  "twin": "mischa85/RedAlert2 src/blwstraw.cpp (exact target, adopted text); TibSun blwstraw.cpp; ra2-decomp blwstraw.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
+  ]
  }
 }
