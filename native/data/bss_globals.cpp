@@ -422,7 +422,6 @@ alignas(16) unsigned char ra2_bss_0332[16] __asm__("_DAT_00a522d4");  // 0x00A52
 alignas(16) unsigned char ra2_bss_0333[16] __asm__("_DAT_00a522d8");  // 0x00A522D8 DAT_00a522d8
 alignas(16) unsigned char ra2_bss_0334[16] __asm__("_DAT_00a522dc");  // 0x00A522DC DAT_00a522dc
 alignas(16) unsigned char ra2_bss_0335[16] __asm__("_DAT_00a522e0");  // 0x00A522E0 DAT_00a522e0
-alignas(16) unsigned char ra2_bss_0336[280] __asm__("_unknown_address_text_a522e4");  // 0x00A522E4 unknown_address_text_a522e4 (?unknown_address_text_a522e4@@3PADA)
 alignas(16) unsigned char ra2_bss_0337[80] __asm__("__ZN12IPXConnClass14unknown_a52370E");  // 0x00A52370 IPXConnClass::unknown_a52370 (?unknown_a52370@IPXConnClass@@2HA)
 alignas(16) unsigned char ra2_bss_0338[48] __asm__("__ZN12IPXConnClass14unknown_a52398E");  // 0x00A52398 IPXConnClass::unknown_a52398 (?unknown_a52398@IPXConnClass@@2HA)
 alignas(16) unsigned char ra2_bss_0339[40] __asm__("__ZN12IPXConnClass13ConnectionNumE");  // 0x00A523B0 IPXConnClass::ConnectionNum (?ConnectionNum@IPXConnClass@@2HA)
