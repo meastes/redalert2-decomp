@@ -928,10 +928,12 @@ The picture is drawn into the largest landscape rectangle clear of the safe area
 device's reserved regions (`hostos::usable_rect`; the renderer no longer uses SDL's logical
 presentation, the host converts coordinates itself). The in-game resolution (RA2.INI
 [Video], written before the game starts) is that rectangle divided by the scale, at least
-800x600 (the menus share the primary surface: 656x480 cut them off); on the iPhone Duo
-(594x432 points clear in the Simulator) that is 824x600, and a width just over 800 (under
-864) at 600 high becomes 800: the 800-wide menus left strips the game never paints, which
-showed old surface contents as coloured noise (Scout1249).
+800x600 (the menus share the primary surface: 656x480 cut them off), and then 1024x768
+when that much fits, else 800x600: the main menu lays out whole only at those two sizes
+(centred at 1024x768). Just over 800 wide (the Duo's 824x600, Scout1249) it left strips the
+game never paints, coloured noise; at the Duo's 944x634 (also 944x636, 1024x688) its art and
+its dialog landed apart over noise (Scout1274). `RA2_NATIVE_USABLE_POINTS=<w>x<h>` (tests)
+picks the resolution as if that much of the screen were clear.
 The host pause's reasons are combined (`update_pause`): the background (an SDL event
 watch, so it takes effect before the game reads its queue again), the focus lost, a
 folded or upright device (usable area under 480x320 points or portrait; a note is drawn

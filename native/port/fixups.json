@@ -2385,6 +2385,13 @@
    "new": "{ unsigned int length=strlen(wol_useroptions_b29ad4); if(length!=0) wol_useroptions_b29ad4[length-1]=':'; }   /* NATIVE: the empty-list index wrap (Scout1246) */",
    "why": "The player loop leaves the options text empty when the session player list is empty, and the original then writes ':' at [strlen - 1]: strlen is unsigned 32-bit, so the index is 0xFFFFFFFF and the 32-bit address wraps to the byte before the buffer (0x00A71BDB / 0x00B29AD3), a stray but harmless store. Natively the unsigned index is zero-extended and the store lands 4 GiB past the buffer: the intermittent LAN host fault Build_Game_Options_005bc940+564 (fault address = net2_useroptions + 0xFFFFFFFF, Scout1242 crawl lan-054: the lobby's periodic options send, Net_Join_Dialog 0x005BD070 -> Unknown_005C3810, with the host's list emptied). Natively the stray store before the buffer is skipped; the text is unchanged in every case. Scout1246.",
    "verified": false
+  },
+  {
+   "source": "src/shared/ipx_manager.hpp",
+   "old": "#ifdef RA2_IPX_MANAGER_CUR_DATA_BUF\n",
+   "new": "#if 1   /* NATIVE: CurDataBuf in every unit (one layout) */\n",
+   "why": "The exact build declares IPXManagerClass::CurDataBuf (+0x8C) only in the IPXManagerClass unit (RA2_IPX_MANAGER_CUR_DATA_BUF): one more member declaration elsewhere makes the WinMain unit emit an extra .rdata $T section. Under VC6 both spellings have the same 0x94-byte layout, so the switch changes nothing at run time. Natively the pointer is 8 bytes, so the split and unsplit spellings lay the class out differently; natively every unit uses the split one, so the constructor, the global object 0x00A40978 and Service (draft 0x00525F60, codex4 r545) agree. Scout1257.",
+   "verified": false
   }
  ]
 }
