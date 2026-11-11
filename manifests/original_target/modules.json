@@ -74,5 +74,14 @@
   "header_gaps": [
    "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
   ]
+ },
+ "b64pipe": {
+  "source": "src/recovered/b64pipe.cpp",
+  "header": "src/shared/base64_pipe.hpp",
+  "twin": "mischa85/RedAlert2 src/b64pipe.cpp (exact target, adopted text); TibSun b64pipe.cpp; ra2-decomp b64pipe.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
+  ]
  }
 }
