@@ -154,5 +154,20 @@
   "source_gaps": [
    "The source keeps the accepted bodies, not the twin's text (the twin text needs DirType)"
   ]
+ },
+ "base64": {
+  "source": "src/recovered/base64.cpp",
+  "header": "src/shared/base64.hpp",
+  "twin": "mischa85/RedAlert2 src/base64.cpp (exact target, adopted text); TibSun base64.cpp; ra2-decomp base64.cpp (YR)",
+  "data": [
+   [
+    "0079c61c",
+    "0079c724"
+   ],
+   [
+    "007cf378",
+    "007cf3c0"
+   ]
+  ]
  }
 }
