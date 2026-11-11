@@ -1,6 +1,9 @@
+// Westwood cstraw.cpp in one source (twins: mischa85/RedAlert2 src/cstraw.cpp, TibSun cstraw.cpp).
+
 #include "shared/cache_straw.hpp"
 #include "shared/crt_memory.hpp"
-// @ref ?Get@Straw@@UAEHPAXH@Z=0069b0a0
+
+
 int CacheStraw::Get(void *buffer,int length)
 {
  int total=0;
