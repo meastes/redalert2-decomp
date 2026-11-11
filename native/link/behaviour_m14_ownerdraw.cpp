@@ -829,7 +829,13 @@ LRESULT __stdcall unknown_combo_proc_5f4ba0(HWND window, UINT message, WPARAM wp
             want[wlen] = 0;
             int count = (int)Original(window, 0x146, 0, 0);
             if (count <= 0) return count < 0 ? 0 : -1;
-            for (int i = (int)wparam + 1 < 0 ? 0 : (int)wparam + 1; i < count; ++i) {
+            // As Win32's CB_FINDSTRING: the search starts after wparam and wraps round to the
+            // start, so every item is tried once (Scout1281: the random map dialog finds with
+            // wparam 0, and an item at index 0 was never found: Temperate, Afternoon, Small,
+            // Continent and Low showed blank, and Generate Map read climate -1 and faulted).
+            int start = (int)wparam + 1 < 0 || (int)wparam + 1 >= count ? 0 : (int)wparam + 1;
+            for (int n = 0; n < count; ++n) {
+                int i = (start + n) % count;
                 ComboItem *item = Combo_Item(window, i);
                 if (!item || !item->text) continue;
                 bool match = true;
