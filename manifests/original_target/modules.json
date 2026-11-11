@@ -101,5 +101,17 @@
   "header_gaps": [
    "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
   ]
+ },
+ "cstraw": {
+  "source": "src/recovered/cstraw.cpp",
+  "header": "src/shared/cache_straw.hpp",
+  "twin": "mischa85/RedAlert2 src/cstraw.cpp (exact target; this file keeps the accepted bodies); TibSun cstraw.cpp; ra2-decomp cstraw.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The class's BASECLASS typedef is not declared; the source names the base class (typedef not tried against other units this round)"
+  ],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
+  ]
  }
 }
