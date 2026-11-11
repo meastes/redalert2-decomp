@@ -224,3 +224,5 @@ _unknown_int_83964c	_unknown_window_839640	12	12	exact	unknown_int_83964c	unknow
 _unknown_module_locks_b2930c	_wol_module_b292f8	40	20	exact	unknown_module_locks_b2930c	wol_module_b292f8	cbSize.m_nLockCnt	int	RA2_LONG	240
 _unknown_vegetation_min_a6fff0	_RandomMapGen	784	648	exact	unknown_vegetation_min_a6fff0	RandomMapGen	RMGVegetationMinimums.base:class DynamicVectorClass<int>.base:class VectorClass<int>.Vector	int*	int*	968
 _unknown_vegetation_max_a7000c	_RandomMapGen	824	676	exact	unknown_vegetation_max_a7000c	RandomMapGen	RMGVegetationMaximums.base:class DynamicVectorClass<int>.base:class VectorClass<int>.Vector	int*	int*	968
+_unknown_video_width_a6ec58	_unknown_options_a6ec38	32	32	exact	unknown_video_width_a6ec58	unknown_options_a6ec38	GameSpeed.ScreenWidth	int	int	172
+_unknown_video_height_a6ec5c	_unknown_options_a6ec38	36	36	exact	unknown_video_height_a6ec5c	unknown_options_a6ec38	GameSpeed.ScreenHeight	int	int	172
