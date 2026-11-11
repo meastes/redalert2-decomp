@@ -256,5 +256,21 @@
   "data_notes": [
    "As_String's static buffer _addr_str (0xA522E4) is zero-initialised storage"
   ]
+ },
+ "rawfile": {
+  "source": "src/recovered/rawfile.cpp",
+  "header": "src/shared/raw_file_class.hpp",
+  "twin": "mischa85/RedAlert2 src/rawfile.cpp (exact target; this file keeps the accepted bodies); TibSun rawfile.cpp; ra2-decomp rawfile.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "FileClass/RawFileClass Read, Write, Seek, Size, Raw_Seek and the date-time pair keep long and unsigned long (template: int, unsigned): the virtuals of the whole file hierarchy change together; not tried this round (int sizes flipped Dropship_Screen under buffer.hpp)",
+   "The per-unit macro RA2_STATS_UNIT still shows Get_File_Handle to the Stats unit only (every other unit's declaration count: Print_CRCs)"
+  ],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (int signatures)"
+  ],
+  "notes": [
+   "The unit's rows include the kept copies FileClass::Get_Date_Time/Set_Date_Time (0x6386B0, 0x6386C0), FileClass's and RawFileClass's scalar deleting destructors (0x6386D0, 0x639450) and RawFileClass::Is_Open (0x6394D0), placed by the linker outside the module's range"
+  ]
  }
 }
