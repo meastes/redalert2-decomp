@@ -1,9 +1,13 @@
-// lzo1x_decompress(in, in_len, out, out_len, wrkmem) (0x0053E970)
+// Westwood lzo1x_d.cpp in one source (twins: mischa85/RedAlert2 src/lzo1x_d.cpp, TibSun lzo1x_d.cpp).
+
+#include "shared/lzo.hpp"
+
+
+// lzo1x_decompress(in, in_len, out, out_len, wrkmem)
 // LZO1X decompressor (no bounds checking): literal runs and back
 // references until the end-of-stream marker; *out_len receives the output
 // size. Returns 0 (LZO_E_OK) when exactly in_len bytes were consumed, else
 // -1 (LZO_E_ERROR). wrkmem is unused. Identified library code (LZO 1.0x).
-#include "shared/lzo.hpp"
 
 #define LZO_E_OK 0
 #define LZO_E_ERROR (-1)

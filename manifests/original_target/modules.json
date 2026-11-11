@@ -122,5 +122,14 @@
   "source_gaps": [
    "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
   ]
+ },
+ "lzo1x_d": {
+  "source": "src/recovered/lzo1x_d.cpp",
+  "header": "src/shared/lzo.hpp",
+  "twin": "mischa85/RedAlert2 src/lzo1x_d.cpp (exact target; this file keeps the accepted bodies); TibSun lzo1x_d.cpp; ra2-decomp lzo1x_d.cpp (YR)",
+  "data": [],
+  "source_gaps": [
+   "The source keeps the accepted bodies, not the twin's text (the twin text does not compile against the current headers)"
+  ]
  }
 }
