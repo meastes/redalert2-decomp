@@ -186,5 +186,20 @@
   "data_notes": [
    "has_mmx (0xA70BCC) is zero-initialised storage; the ledger proves only the initialised range"
   ]
+ },
+ "category": {
+  "source": "src/recovered/category.cpp",
+  "header": "src/shared/ini_enums.hpp",
+  "twin": "mischa85/RedAlert2 src/category.cpp (exact target, adopted text); TibSun category.cpp",
+  "data": [
+   [
+    "007d17e0",
+    "007d1940"
+   ]
+  ],
+  "header_gaps": [
+   "The table stays the global CategoryNames declared in ini_enums.hpp (template: file-static _categories): removing the declaration and its struct changes HouseClass::AI_Build_Defense (4 B), StripClass::SelectClass::Action 0x6809F0 (4 B), Reposition_Sidebar (2 B) and the trackbar 0x5FB270 (8 B)",
+   "CategoryType has no CATEGORY_FIRST or incdec.h operators; the loop starts at CATEGORY_SOLDIER and steps by hand"
+  ]
  }
 }
