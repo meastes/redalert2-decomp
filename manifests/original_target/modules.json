@@ -225,5 +225,17 @@
   "header_gaps": [
    "The private copy constructor and assignment the template declares are not declared (not tried this round)"
   ]
+ },
+ "straw": {
+  "source": "src/recovered/straw.cpp",
+  "header": "src/shared/straw.hpp",
+  "twin": "mischa85/RedAlert2 src/straw.cpp (exact target, adopted text); TibSun straw.cpp; ra2-decomp straw.cpp (YR)",
+  "data": [],
+  "header_gaps": [
+   "The private copy constructor and assignment the template declares are not declared (not tried this round)"
+  ],
+  "source_gaps": [
+   "#pragma auto_inline(off) around the destructor: the population also compiles the kept scalar deleting destructor 0x49ED40 (from another object), which calls the destructor; pipe.cpp needs no pragma because its copy 0x49EDB0 compiles in another population"
+  ]
  }
 }
