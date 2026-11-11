@@ -2462,6 +2462,18 @@
    "new": "RandomMapGen.SeedData.unknown_14=(intptr_t)callback;   /* NATIVE: pointer-sized (Scout1281) */",
    "why": "0x00577880 stores the progress callback in LoadOptionsClass +0x14 (unknown_14, intptr_t natively by the 0x0053B770 fixup), which LoadOptionsClass::Dialog 0x0053B770 calls while the random map dialog's Load/Save/Delete Map dialogs run. The (int) cast cut the 64-bit code address to its low 32 bits: Save Map faulted calling 0x0063543C (Scout1281; skirmish, Customize Battle, Random Map, Generate Map, Save Map). Same meaning: the original's int holds the whole 32-bit address; the exact build is unchanged (fixups apply to the native overlay only).",
    "verified": true
+  },
+  {
+   "source": "src/shared/unknown_globals.hpp",
+   "old": "class UnknownSessionA3D29C {\npublic:\n    virtual void unknown_slot0();",
+   "new": "class UnknownSessionA3D29C {\npublic:\n    virtual ~UnknownSessionA3D29C();   /* NATIVE: slot 0 is the mode's virtual destructor (two arm64 vtable entries) */",
+   "why": "Native only (Scout1288): the game mode object at 0x00A3D29C (the session's Mode, a MultiplayerGameMode) has a virtual destructor in slot 0 (VC6: one scalar deleting destructor entry). This view lists slot 0 as a plain virtual; under the arm64 (Itanium) C++ ABI a virtual destructor takes two vtable entries, so through the view slot N reached the real class's slot N-1 (the lobby's Change_Scenario_Slots 0x005CB8D0 hung in slot 12, the scenario start crashed) once unknown_session_a3d29c is bound to the session's Mode (member_aliases.tsv). Declaring slot 0 as the virtual destructor keeps every later slot on the original's index. Nothing calls slot 0 through the view."
+  },
+  {
+   "source": "src/recovered/classes/HouseClass/HouseClass_unknown_func_4ec5e0_004ec5e0.cpp",
+   "old": "class UnknownA3D29CView {\npublic:\n    virtual void unknown_slot0();",
+   "new": "class UnknownA3D29CView {\npublic:\n    virtual ~UnknownA3D29CView();   /* NATIVE: slot 0 is the mode's virtual destructor (two arm64 vtable entries) */",
+   "why": "Native only (Scout1288): the game mode object at 0x00A3D29C (the session's Mode, a MultiplayerGameMode) has a virtual destructor in slot 0 (VC6: one scalar deleting destructor entry). This view lists slot 0 as a plain virtual; under the arm64 (Itanium) C++ ABI a virtual destructor takes two vtable entries, so through the view slot N reached the real class's slot N-1 (HouseClass 0x004EC5E0's slot 1 query reached the destructor's first entry) once unknown_session_a3d29c is bound to the session's Mode (member_aliases.tsv). Declaring slot 0 as the virtual destructor keeps every later slot on the original's index. Nothing calls slot 0 through the view."
   }
  ]
 }
