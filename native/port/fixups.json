@@ -247,21 +247,21 @@
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_restore_child_window_007368f0.cpp",
+   "source": "src/recovered/winfix.cpp",
    "old": "BOOL __stdcall unknown_restore_child_window_7368f0(HWND window, long parameter)\n",
    "new": "BOOL __stdcall unknown_restore_child_window_7368f0(HWND window, LPARAM parameter)\n",
    "why": "EnumChildWindows callback and its LPARAM: on Win32 `long` and LPARAM are one type and the parameter carries an INIClass pointer; natively LPARAM is pointer-sized, so the callback and the cast are spelled LPARAM (identical on VC6).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_save_child_window_00736b40.cpp",
+   "source": "src/recovered/winfix.cpp",
    "old": "BOOL __stdcall unknown_save_child_window(HWND window, long parameter)\n",
    "new": "BOOL __stdcall unknown_save_child_window(HWND window, LPARAM parameter)\n",
    "why": "EnumChildWindows callback and its LPARAM: on Win32 `long` and LPARAM are one type and the parameter carries an INIClass pointer; natively LPARAM is pointer-sized, so the callback and the cast are spelled LPARAM (identical on VC6).",
    "verified": true
   },
   {
-   "source": "src/recovered/unowned/unknown_restore_window_position_00736a70.cpp",
+   "source": "src/recovered/winfix.cpp",
    "old": "(long)&ini",
    "new": "(LPARAM)&ini",
    "why": "EnumChildWindows callback and its LPARAM: on Win32 `long` and LPARAM are one type and the parameter carries an INIClass pointer; natively LPARAM is pointer-sized, so the callback and the cast are spelled LPARAM (identical on VC6).",

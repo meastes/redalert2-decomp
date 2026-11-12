@@ -36995,5 +36995,80 @@
    }
   ],
   "unit_functions": 34
+ },
+ "winfix": {
+  "source": "src/recovered/winfix.cpp",
+  "route": "A",
+  "unit": "winfix.cpp",
+  "data": [],
+  "population": "population-4391",
+  "form": "one include block",
+  "switches": [],
+  "include_blocks": [
+   {
+    "before": "00736230",
+    "lines": 7
+   }
+  ],
+  "joined": [],
+  "residuals": [
+   {
+    "kind": "split",
+    "entry": "00736210",
+    "bytes": 23,
+    "population": "population-09",
+    "source": "src/recovered/00736210.cpp",
+    "cause": "held by population-09 under another option set (/O1 /Ob2 /G5 /Gy)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736880",
+    "bytes": 28,
+    "population": "population-3817",
+    "source": "src/recovered/00736880.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736cd0",
+    "bytes": 98,
+    "population": "population-1642",
+    "source": "src/recovered/unowned/unknown_save_window_position_00736cd0.cpp",
+    "cause": "frozen in another population's inventory pass (population-1642)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736d40",
+    "bytes": 56,
+    "population": "population-1642",
+    "source": "src/recovered/unowned/unknown_format_name_number_00736d40.cpp",
+    "cause": "frozen in another population's inventory pass (population-1642)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736d80",
+    "bytes": 143,
+    "population": "population-2837",
+    "source": "src/recovered/unowned/unknown_clamp_rect_to_screen_00736d80.cpp",
+    "cause": "frozen in another population's inventory pass (population-2837)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736ea0",
+    "bytes": 1,
+    "population": "population-3817",
+    "source": "src/recovered/00736ea0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3817)"
+   },
+   {
+    "kind": "split",
+    "entry": "00736eb0",
+    "bytes": 139,
+    "population": "population-3042",
+    "source": "src/recovered/classes/WindowsVersionInfo/WindowsVersionInfo_constructor_00736eb0.cpp",
+    "cause": "frozen in another population's inventory pass (population-3042)"
+   }
+  ],
+  "unit_functions": 37
  }
 }
