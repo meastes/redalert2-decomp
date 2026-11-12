@@ -274,15 +274,26 @@ def module_form(repository=REPOSITORY):
                 data_bytes=sum(e['data_bytes_proven'] for e in entries),
                 data_sections=sum(len(e['data']) - len(e['kept_elsewhere']) for e in entries),
                 kept_elsewhere_bytes=sum(c['bytes'] for e in entries for c in e['kept_elsewhere']),
-                names=[e['module'] for e in entries], **route_a_form(entries))
+                names=[e['module'] for e in entries], **route_a_form(entries, source_reader(repository)))
 
 
-def route_a_form(entries):
+def source_reader(repository):
+    def read(path):
+        try:
+            return (repository / path).read_text(errors='replace')
+        except OSError:
+            return None
+    return read
+
+
+def route_a_form(entries, read=None):
     """Route A units among the module maps (refile_unit.py): rows of those units that stay in
     their own files, by kind. 'split' rows are held by another frozen population (their bytes
     are the known ceiling of what joining can still move into unit files); 'flipped' rows were
     moved and were not exact; 'kept' rows stay by rule. Stand-in references are other units'
-    spellings of a unit's functions (the declaration-cleanup work list)."""
+    spellings of a unit's functions (the declaration-cleanup work list). With `read`
+    (path -> text or None) the split rows are also broken down by cause, read statically
+    from each row's file against its unit's header state (refile_unit.split_class)."""
     units = [e for e in entries if e.get('route') == 'A']
     out = dict(route_a_units=len(units), route_a_functions=sum(len(e['code']) for e in units),
                route_a_code_bytes=sum(e['code_bytes'] for e in units),
@@ -292,7 +303,27 @@ def route_a_form(entries):
         rows = [r for e in units for r in e.get('residuals', []) if r.get('kind') == kind]
         out['route_a_%s_rows' % kind] = len(rows)
         out['route_a_%s_bytes' % kind] = sum(r['bytes'] for r in rows)
+    if read is not None:
+        import refile_unit
+        classes = refile_unit.split_classes(units, read)
+        for key, _ in refile_unit.SPLIT_CLASSES:
+            out['route_a_split_%s_rows' % key], out['route_a_split_%s_bytes' % key] = classes[key]
     return out
+
+
+def route_a_split_causes(modules):
+    """' Split rows by cause: ...' for the Route A line, or '' when the breakdown was not read."""
+    import refile_unit
+    if any('route_a_split_%s_rows' % key not in modules for key, _ in refile_unit.SPLIT_CLASSES):
+        return ''
+    notes = dict(template='the file sets a container implementation switch such as VECTOR_IMPLEMENT_* or '
+                          'instantiates a template',
+                 header_state='another switch, another include or ghidra_types.hpp',
+                 stand_in='placeholder-form rows', unclassified='nothing in the text decides')
+    return ' Split rows by cause (read from each row\'s file, no compile): ' + '; '.join(
+        '{} {:,} rows, {:,} bytes ({})'.format(label, modules['route_a_split_%s_rows' % key],
+                                               modules['route_a_split_%s_bytes' % key], notes[key])
+        for key, label in refile_unit.SPLIT_CLASSES) + '.'
 
 
 def route_a_line(modules):
@@ -300,12 +331,12 @@ def route_a_line(modules):
             'part of the Module form line) | {:,} unit(s): {:,} functions, {:,} code bytes; residual rows in their own '
             'files: **split {:,} rows, {:,} bytes** (held by another frozen population; the known ceiling of what '
             'joining can still move), **flipped {:,} rows, {:,} bytes** (not exact when moved), kept by rule {:,} rows, '
-            '{:,} bytes; {:,} per-unit switches kept; {:,} stand-in references from other units |'.format(
+            '{:,} bytes; {:,} per-unit switches kept; {:,} stand-in references from other units.{} |'.format(
                 modules['route_a_units'], modules['route_a_functions'], modules['route_a_code_bytes'],
                 modules['route_a_split_rows'], modules['route_a_split_bytes'],
                 modules['route_a_flipped_rows'], modules['route_a_flipped_bytes'],
                 modules['route_a_kept_rows'], modules['route_a_kept_bytes'],
-                modules['route_a_switches'], modules['route_a_stand_in_references']))
+                modules['route_a_switches'], modules['route_a_stand_in_references'], route_a_split_causes(modules)))
 
 
 def render(catalog, text, rows, funcs=None, lib=None, asm=None):
