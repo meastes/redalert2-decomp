@@ -1851,7 +1851,7 @@
   {"index": 1844, "slot": "0x007CACD4", "entry": "0x005AFEF0", "symbol": "_$E2", "source": "src/recovered/mschoice.cpp", "kind": "implicit"},
   {"index": 1845, "slot": "0x007CACD8", "entry": "0x005B2BC0", "symbol": "_$E2", "source": "src/recovered/msengine.cpp", "kind": "implicit"},
   {"index": 1846, "slot": "0x007CACDC", "entry": "0x005B3F20", "symbol": "_$E2", "source": "src/recovered/classes/MSFont/MSFont_globals_init_005b3f20.cpp", "kind": "implicit"},
-  {"index": 1847, "slot": "0x007CACE0", "entry": "0x005B4690", "symbol": "_$E2", "source": "src/recovered/MessageBox/MsgBox_globals_init_005b4690.cpp", "kind": "implicit"},
+  {"index": 1847, "slot": "0x007CACE0", "entry": "0x005B4690", "symbol": "_$E2", "source": "src/recovered/msgbox.cpp", "kind": "implicit"},
   {"index": 1848, "slot": "0x007CACE4", "entry": "0x005B49E0", "symbol": "_$E2", "source": "src/recovered/header_statics/005b49e0/HeaderStatics_empty_rect_init_005b49e0.cpp", "kind": "implicit"},
   {"index": 1849, "slot": "0x007CACE8", "entry": "0x005B4A00", "symbol": "_$E5", "source": "src/recovered/header_statics/005b49e0/HeaderStatics_diagonal_init_005b4a00.cpp", "kind": "implicit"},
   {"index": 1850, "slot": "0x007CACEC", "entry": "0x005B4A30", "symbol": "_$E8", "source": "src/recovered/header_statics/005b49e0/HeaderStatics_b_init_005b4a30.cpp", "kind": "implicit"},

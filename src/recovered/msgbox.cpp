@@ -1,8 +1,21 @@
+// msgbox.cpp: the original translation unit re-filed as one source (Route A): the accepted
+// bodies of its canonical compile group in address order, under the unit's own header
+// state (its switches and includes in their original order). The module map
+// manifests/original_target/modules/msgbox.json carries the addresses and the rows that
+// stay in their own files.
+
+
+#include "shared/ms_message_box.hpp"
+
+
+// Dynamic initializer of unknown_empty_rect (0x005B4690, _$E), the file-local
+// empty Rect from shared/shape_file.hpp (0x00A71878 in this unit).
+
+
 // int WWMessageBox::Process(unsigned short const *text, unsigned short const *button1,
 //     unsigned short const *button2, unsigned short const *button3, bool unknown5) (0x005B46B0)
 // Shows the message box dialog (0xCE, 0x120 with a second, 0x121 with a
 // third button), waits for a button and restores the mouse hide count.
-#include "shared/ms_message_box.hpp"
 
 int WWMessageBox::Process(unsigned short const *text, unsigned short const *button1,
                           unsigned short const *button2, unsigned short const *button3, bool unknown5)
@@ -66,4 +79,54 @@ int WWMessageBox::Process(unsigned short const *text, unsigned short const *butt
         WWMouse->Hide_Mouse();
     }
     return result;
+}
+
+
+// int __stdcall Message_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam) (0x005B48C0)
+// Dialog procedure of the message box: the shared handler first, then
+// WM_COMMAND (Message_Box_Command, expanded inline) and WM_MOVING.
+
+int __stdcall Message_Box_Proc(HWND window, UINT message, WPARAM wparam, LPARAM lparam)
+{
+    int handled = unknown_dialog_proc_5ffb00(window, message, wparam, lparam);
+    if (handled != 0) {
+        return handled;
+    }
+    switch (message) {
+        case 0x111:
+            Message_Box_Command(window, wparam & 0xFFFF, (HWND)lparam, wparam >> 16);
+            break;
+        case 0x216:
+            return unknown_moving_736d80(window, wparam, (Rect *)lparam);
+    }
+    return 0;
+}
+
+
+// void __fastcall Message_Box_Command(HWND window, int id, HWND control, unsigned code) (0x005B4980)
+// WM_COMMAND of the message box: stores the pressed button's result through
+// the DWL_USER pointer (0x5AE: 0, IDOK/IDCANCEL: 1, 0x5AF: 2). Expanded into
+// Message_Box_Proc; this out-of-line copy has no callers.
+
+void __fastcall Message_Box_Command(HWND window, int id, HWND control, unsigned code)
+{
+    int *result = (int *)GetWindowLongA(window, 8);
+    switch (id) {
+        case 1:
+        case 2:
+            if (code == 0) {
+                *result = 1;
+            }
+            break;
+        case 0x5AE:
+            if (code == 0) {
+                *result = 0;
+            }
+            break;
+        case 0x5AF:
+            if (code == 0) {
+                *result = 2;
+            }
+            break;
+    }
 }
